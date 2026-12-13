@@ -6,7 +6,7 @@
 
 Un petit outil Windows avec interface graphique (Python + Tkinter) qui parcourt **votre propre** bibliothèque Steam et laisse Steam comptabiliser du temps de jeu pour chaque jeu – sans réellement lancer le jeu.
 
-> ⚠️ **Statut : bêta (v0.18.0).** Exécutables Windows (installateur et `.exe` portable), analyse locale complète, vues d'ensemble temps de jeu & succès, cadence des succès et dossier partagé prêts. Les finitions et le manuel complet suivront dans la v1.0.0 – voir la [Feuille de route](#feuille-de-route).
+> ⚠️ **Statut : bêta (v0.19.0).** Exécutables Windows (installateur et `.exe` portable), analyse locale complète, vues d'ensemble temps de jeu & succès, cadence des succès et dossier partagé prêts. Les finitions et le manuel complet suivront dans la v1.0.0 – voir la [Feuille de route](#feuille-de-route).
 
 ## Ce qu'il fera
 
@@ -67,6 +67,7 @@ Un petit outil Windows avec interface graphique (Python + Tkinter) qui parcourt 
 | 0.16.0 | **🎁 Free Packages dans Vue d'ensemble, Paramètres épurés et test auto de cooldown :** Vue compacte dans Vue d'ensemble (`⏱` / `🏆` / `🎁`), session et pipeline déplacés dans Paramètres, test auto toutes les 60 s et reprise depuis le début sans perte | ✅ |
 | 0.17.0 | **Pool partagé de 32 emplacements, démarrage/arrêt indépendants, mode `0 = désactivé` / infini et flux en direct de TOUS les Free Packages + cache :** Exécution indépendante Temps de jeu / Succès / Free Packages avec alerte `32/32`, case Succès retirée d'Extras et cache `free_cache.json` sans limite `x/50` | ✅ |
 | 0.18.0 | **ETA adaptative dans les 3 modes (`eta_stats.json`) :** Durée restante et date/heure de fin pour Temps de jeu, Succès et Free Packages (apprend le rythme réel sur plusieurs jours et devient toujours plus précise) + ETA de scan | ✅ |
+| 0.19.0 | **Tableaux virtualisés complets (`VirtualTable`, 60 FPS pour 66 000+ lignes) :** Limite de 450 lignes supprimée – tous les Free Packages défilables avec colonne `#` et plage en direct + tableau bibliothèque virtualisé et cache `packageinfo.vdf` | ✅ |
 | 1.0.0 | Finitions et manuel complet | ⏳ |
 
 ## Avertissement

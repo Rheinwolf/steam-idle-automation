@@ -4,6 +4,14 @@
 
 Bu projedeki tüm önemli değişiklikler bu dosyada belgelenir. Biçim [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) standardını izler ve proje [Anlamsal Sürümleme](https://semver.org/lang/tr/) kullanır.
 
+## [0.19.0] – 2026-12-14
+
+### Eklendi
+- **Sanallaştırılmış tam katalog tabloları (`src/steam_idle/virtual_table.py`) – TÜM paketler 60 FPS kaydırılabilir:**
+  - **🎁 Free Packages:** Eski 450 satırlık görüntüleme sınırı tamamen kaldırıldı. Yüklenen ve içe aktarılan her paket (10.000–66.000+ öğe) artık kaydırılabilir listede – Aktif → tüm Bekleyenler → tüm Eklenen/Atlananlar → tüm Sahip Olunanlar – yeni **`#`** sıra sütunu ve canlı satır aralığı göstergesiyle yer alıyor.
+  - **⏱ Oynama Süresi & 🏆 Başarımlar:** Kütüphane genel bakış tablosu da `VirtualTable` ile 10.000+ oyunda dahi akıcı çalışır.
+  - **Önbellekli sahiplik kontrolü:** Yerel `packageinfo.vdf` okumaları 30 sn önbelleğe alınarak 66.000+ paketin canlı akışında arayüz donmaları önlenir.
+
 ## [0.18.0] – 2026-12-14
 
 ### Eklendi
