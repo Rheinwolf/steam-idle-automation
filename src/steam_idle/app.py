@@ -203,8 +203,7 @@ class App:
         buttons.pack(fill="x")
         self.btn: dict[str, ttk.Button] = {}
         for key, command, style in (("start", self.on_start, "Accent.TButton"), ("stop", self.on_stop, "Danger.TButton"),
-                                    ("show", self.on_show, "TButton"), ("test", self.on_test, "TButton"),
-                                    ("ach_only", self.on_achievements, "TButton")):
+                                    ("show", self.on_show, "TButton"), ("test", self.on_test, "TButton")):
             self.btn[key] = ttk.Button(buttons, text=t(key), command=command, style=style)
             self.btn[key].pack(side="left", padx=(0, 8))
         self.btn["stop"].state(["disabled"])
@@ -216,7 +215,8 @@ class App:
                            style="Accent.TButton" if mode == self.view_mode else "TButton")
             b.pack(side="left", padx=(6, 0))
             self.btn_view[mode] = b
-        ttk.Label(tab, text="💡 " + t("start_hint"), style="Hint.TLabel").pack(fill="x", pady=(8, 10))
+        self.start_hint_var = tk.StringVar(value="💡 " + t("start_hint"))
+        ttk.Label(tab, textvariable=self.start_hint_var, style="Hint.TLabel").pack(fill="x", pady=(8, 10))
 
         cards = ttk.Frame(tab)
         cards.pack(fill="x")
@@ -372,11 +372,17 @@ class App:
         ttk.Spinbox(pacing_row, from_=0, to=86400, increment=5, width=6,
                     textvariable=self.vars["achievements_delay_seconds"]).pack(side="left", padx=(6, 0))
         field(extras, 1, "achievements_pacing", pacing_row, t("hint_achievements_pacing"))
+        self.vars["pacing_preview"] = tk.StringVar(value="")
+        ttk.Label(extras, textvariable=self.vars["pacing_preview"], style="Hint.TLabel"
+                  ).grid(row=2, column=1, columnspan=2, sticky="w", pady=(0, 3))
+        self.vars["achievements_max"].trace_add("write", lambda *_: self._update_pacing_preview())
+        self.vars["achievements_delay_seconds"].trace_add("write", lambda *_: self._update_pacing_preview())
+        self._update_pacing_preview()
         self.vars["test_appid"] = tk.StringVar(value=str(s.test_appid))
-        field(extras, 2, "test_appid", ttk.Entry(extras, textvariable=self.vars["test_appid"], width=10),
+        field(extras, 3, "test_appid", ttk.Entry(extras, textvariable=self.vars["test_appid"], width=10),
               t("hint_test_appid"))
         self.vars["language"] = tk.StringVar(value=LANGUAGE_NAMES[self.t.language])
-        field(extras, 3, "language", ttk.Combobox(extras, values=list(LANGUAGE_NAMES.values()), width=12,
+        field(extras, 4, "language", ttk.Combobox(extras, values=list(LANGUAGE_NAMES.values()), width=12,
                                                   textvariable=self.vars["language"], state="readonly"),
               t("hint_language"))
 
@@ -408,10 +414,14 @@ class App:
         for key, button in self.btn_view.items():
             button.configure(style="Accent.TButton" if key == mode else "TButton")
         if mode == "achievements":
+            self.btn["start"].configure(text=t("start_ach"))
+            self.start_hint_var.set("💡 " + t("start_hint_ach"))
             self.card_done_title.set(t("card_done_ach").upper())
             self.overall_title.set(t("overall_ach"))
             self.table.heading("played", text=t("col_achievements"), anchor="e")
         else:
+            self.btn["start"].configure(text=t("start"))
+            self.start_hint_var.set("💡 " + t("start_hint"))
             self.card_done_title.set(t("card_done").upper())
             self.overall_title.set(t("overall"))
             self.table.heading("played", text=t("col_played"), anchor="e")
@@ -574,6 +584,26 @@ class App:
             self._render(self.last_snapshot)
         self.root.after(200, self._poll)
 
+    def _update_pacing_preview(self) -> None:
+        try:
+            max_cnt = int(str(self.vars["achievements_max"].get()).strip())
+            delay = float(str(self.vars["achievements_delay_seconds"].get()).replace(",", ".").strip())
+        except ValueError:
+            self.vars["pacing_preview"].set("")
+            return
+        if max_cnt < 0 or delay < 0:
+            self.vars["pacing_preview"].set("")
+            return
+        if max_cnt == 0 and delay == 0:
+            text = self.t("pacing_preview_all_instant")
+        elif max_cnt == 0:
+            text = self.t("pacing_preview_all_delay", sec=f"{delay:g}")
+        elif delay == 0:
+            text = self.t("pacing_preview_cap_instant", max=max_cnt)
+        else:
+            text = self.t("pacing_preview_cap_delay", max=max_cnt, sec=f"{delay:g}")
+        self.vars["pacing_preview"].set(text)
+
     def _selected_storage_mode(self) -> str:
         chosen = self.vars["storage_mode"].get()
         return next((m for m, label in self._storage_labels.items() if label == chosen), STORAGE_DOCUMENTS)
@@ -666,7 +696,7 @@ class App:
             return None
 
     def _set_running(self, running: bool) -> None:
-        for button in (self.btn["test"], self.btn["start"], self.btn["ach_only"], self.btn["reload"], self.btn_reset):
+        for button in (self.btn["test"], self.btn["start"], self.btn["reload"], self.btn_reset):
             button.state(["disabled"] if running else ["!disabled"])
         self.btn["stop"].state(["!disabled"] if running else ["disabled"])
         self.pill.configure(text=self.t("pill_running") if running else self.t("pill_idle"),
@@ -822,6 +852,9 @@ class App:
         scroll.pack(side="right", fill="y")
 
     def on_start(self) -> None:
+        if self.view_mode == "achievements":
+            self.on_achievements()
+            return
         if self.scheduler is not None:
             messagebox.showinfo(self.t("title"), self.t("busy"))
             return

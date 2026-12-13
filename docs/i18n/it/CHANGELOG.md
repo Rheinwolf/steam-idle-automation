@@ -4,6 +4,13 @@
 
 Tutte le modifiche rilevanti a questo progetto sono documentate in questo file. Il formato segue [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/) e il progetto usa il [Versionamento Semantico](https://semver.org/lang/it/).
 
+## [0.10.1] – 2026-12-13
+
+### Corretto
+- Cliccando su **Avvia (Start)** nella vista **🏆 Achievement** ora si avvia direttamente la modalità achievement (invece di tornare al tempo di gioco) e l'etichetta del pulsante si adatta automaticamente.
+- Aggiunta un'anteprima dal vivo in **Impostazioni → Ritmo achievement** per chiarire subito `Max. per gioco (0 = tutti)` e `Intervallo (sec.)`.
+- La modalità tempo di gioco con achievement attivi ora salta i giochi senza achievement aperti e gli achievement protetti dal server non bloccano più il completamento.
+
 ## [0.10.0] – 2026-12-13
 
 ### Aggiunto

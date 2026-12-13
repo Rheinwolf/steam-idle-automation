@@ -352,10 +352,12 @@ class Steamworks:
 
         batch = locked[:max_count] if max_count > 0 else locked
         unlocked = 0
+        attempted = 0
         if delay_seconds <= 0:
             for name in batch:
                 if should_stop():
                     break
+                attempted += 1
                 if set_ach(stats, name):
                     unlocked += 1
                     if on_unlock is not None:
@@ -366,6 +368,7 @@ class Steamworks:
             for idx, name in enumerate(batch):
                 if should_stop():
                     break
+                attempted += 1
                 if set_ach(stats, name):
                     unlocked += 1
                     self._store_stats(stats, store)
@@ -381,7 +384,7 @@ class Steamworks:
                     if should_stop():
                         break
         self.run_callbacks()
-        return unlocked, total, max(0, len(locked) - unlocked)
+        return unlocked, total, max(0, len(locked) - attempted)
 
     def unlock_all_achievements(self) -> tuple[int, int]:
         """Unlock every achievement at once. Returns (newly_unlocked, total)."""

@@ -4,6 +4,13 @@
 
 Bu projedeki tüm önemli değişiklikler bu dosyada belgelenir. Biçim [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) standardını izler ve proje [Anlamsal Sürümleme](https://semver.org/lang/tr/) kullanır.
 
+## [0.10.1] – 2026-12-13
+
+### Düzeltildi
+- **🏆 Başarımlar** görünümündeyken **Başlat (Start)** düğmesine basmak artık oynama süresine dönmek yerine doğrudan başarım modunu başlatır ve düğme etiketi otomatik uyarlanır.
+- **Ayarlar → Başarım hızı** altına canlı önizleme eklendi; böylece `Oyun başına en fazla (0 = hepsi)` ve `Bekleme (sn.)` ayarları anında anlaşılır.
+- Başarımlar açıkken oynama süresi modu açık başarımı olmayan oyunları atlar ve sunucu korumalı başarımlar tamamlanmayı artık sonsuza dek engellemez.
+
 ## [0.10.0] – 2026-12-13
 
 ### Eklendi

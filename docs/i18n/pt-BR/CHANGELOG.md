@@ -4,6 +4,13 @@
 
 Todas as alterações relevantes deste projeto são documentadas neste arquivo. O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o projeto usa [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [0.10.1] – 2026-12-13
+
+### Corrigido
+- Clicar em **Iniciar (Start)** na visão **🏆 Conquistas** agora inicia diretamente o modo de conquistas (em vez de voltar para tempo de jogo) e o texto do botão se adapta automaticamente.
+- Adicionada prévia ao vivo em **Configurações → Ritmo de conquistas** para deixar claro de imediato `Máx. por jogo (0 = todas)` e `Intervalo (seg.)`.
+- O modo de tempo de jogo com conquistas ativadas agora pula jogos sem conquistas abertas e conquistas protegidas pelo servidor não impedem mais a conclusão.
+
 ## [0.10.0] – 2026-12-13
 
 ### Adicionado

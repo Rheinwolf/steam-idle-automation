@@ -4,6 +4,13 @@
 
 Alle noemenswaardige wijzigingen in dit project worden in dit bestand vastgelegd. Het formaat volgt [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/) en het project gebruikt [Semantic Versioning](https://semver.org/lang/nl/).
 
+## [0.10.1] – 2026-12-13
+
+### Opgelost
+- Klikken op **Start** in het **🏆 Achievements**-overzicht start nu direct de achievements-modus (in plaats van terug te springen naar speeltijd) en de knoptekst past zich automatisch aan.
+- Live voorbeeld toegevoegd onder **Instellingen → Achievement-tempo** zodat `Max. per game (0 = alle)` en `Pauze (sec.)` direct duidelijk zijn.
+- Speeltijd-idlen met achievements ingeschakeld slaat games zonder open achievements nu over en server-beveiligde achievements blokkeren voltooiing niet langer permanent.
+
 ## [0.10.0] – 2026-12-13
 
 ### Toegevoegd
