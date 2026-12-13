@@ -6,7 +6,7 @@
 
 Ein kleines Windows-Tool mit grafischer Oberfläche (Python + Tkinter), das **deine eigene** Steam-Bibliothek abarbeitet und Steam für jedes Spiel Spielzeit zählen lässt – ohne dass das Spiel wirklich startet.
 
-> ⚠️ **Status: Beta (v0.18.0).** Fertige Windows-Programme (Installer & Portable-`.exe`), vollständiger lokaler Bibliotheks-Scan, Spielzeit- & Achievements-Gesamtübersicht, Achievement-Tempo und gemeinsamer Speicherort `Dokumente\Steam Idle Automation` sind fertig. Feinschliff und vollständige Anleitung folgen in v1.0.0 – siehe [Fahrplan](#fahrplan).
+> ⚠️ **Status: Beta (v0.19.0).** Fertige Windows-Programme (Installer & Portable-`.exe`), vollständiger lokaler Bibliotheks-Scan, Spielzeit- & Achievements-Gesamtübersicht, Achievement-Tempo und gemeinsamer Speicherort `Dokumente\Steam Idle Automation` sind fertig. Feinschliff und vollständige Anleitung folgen in v1.0.0 – siehe [Fahrplan](#fahrplan).
 
 ## Was es können wird
 
@@ -72,6 +72,7 @@ Ein kleines Windows-Tool mit grafischer Oberfläche (Python + Tkinter), das **de
 | 0.16.0 | **🎁 Free Packages unter Übersicht, aufgeräumte Einstellungen & Cooldown-Auto-Test:** Kompakte Übersicht & Filter als 3. Reiter unter Übersicht (`⏱` / `🏆` / `🎁`), Web-Session & Pipeline in den Einstellungen, einstellbarer 60-Sek.-Cooldown-Test & Neustart von vorne | ✅ |
 | 0.17.0 | **Gemeinsamer 32-Slot-Pool, getrenntes Start/Stop, `0 = aus` / Endlos-Modus & Live-Stream für ALLE Free Packages + Cache:** Unabhängige Runner für Spielzeit, Achievements & Free Packages inkl. `32/32`-Warnung, Extras-Checkbox entfernt, Echtzeit-Stream & `free_cache.json` ohne `x/50`-Grenze | ✅ |
 | 0.18.0 | **Lernende ETA in allen 3 Modi (`eta_stats.json`):** Restdauer & Fertig-Zeitpunkt für Spielzeit, Achievements & Free Packages (mit grober Startschätzung & mehrtägiger Rhythmus-Kalibrierung, die immer genauer wird) + Live-Scan-ETA | ✅ |
+| 0.19.0 | **Virtualisierte Komplett-Listen (`VirtualTable`, 60 FPS für 66.000+ Einträge):** Altes 450-Zeilen-Limit entfernt – alle geladenen Free Packages inkl. `#`-Rangspalte & Live-Zeilenbereich scrollbar + virtualisierte Spielzeit-/Achievement-Tabelle & `packageinfo.vdf`-Cache | ✅ |
 | 1.0.0 | Feinschliff und vollständige Anleitung | ⏳ |
 
 ## Haftungsausschluss

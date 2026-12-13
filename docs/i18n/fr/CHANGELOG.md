@@ -4,6 +4,14 @@
 
 Toutes les modifications notables de ce projet sont documentées dans ce fichier. Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le projet utilise le [versionnage sémantique](https://semver.org/lang/fr/).
 
+## [0.19.0] – 2026-12-14
+
+### Ajouté
+- **Tableaux virtualisés complets (`src/steam_idle/virtual_table.py`) – TOUS les paquets défilables à 60 FPS :**
+  - **🎁 Free Packages :** Suppression totale de l’ancienne limite d’affichage de 450 lignes. Chaque paquet chargé et importé (10 000–66 000+ entrées) figure désormais dans la liste défilable – Actifs → tous En attente → tous Ajoutés/Ignorés → tous Déjà possédés – avec une nouvelle colonne de rang **`#`** et un indicateur de plage visible en direct.
+  - **⏱ Temps de jeu & 🏆 Succès :** Le tableau principal de la bibliothèque utilise également `VirtualTable` pour rester fluide même au-delà de 10 000 titres.
+  - **Mise en cache de la propriété locale :** La lecture de `packageinfo.vdf` est mise en cache 30 s afin que le streaming en direct de 66 000+ paquets ne bloque jamais l’interface.
+
 ## [0.18.0] – 2026-12-14
 
 ### Ajouté

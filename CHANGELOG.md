@@ -2,6 +2,14 @@
 
 All notable changes to this project are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.19.0] – 2026-12-14
+
+### Added
+- **Virtualized full-catalog tables (`src/steam_idle/virtual_table.py`) – ALL packages scrollable at 60 FPS:**
+  - **🎁 Free Packages:** Completely removed the old 450-row display cap (`active`/`pending`/`done` limits). Every single loaded and imported package (10,000–66,000+ entries) is now in the scrollable list – ordered Active → all Open/Waiting → all Added/Skipped → all Already Owned – with a new **`#`** rank column and a live viewport range indicator (`Rows 1–18 of 66,122`).
+  - **⏱ Playtime & 🏆 Achievements:** Backed the library overview table with `VirtualTable` as well, keeping libraries with 10,000+ titles smooth without lag.
+  - **Fast cached ownership lookup:** Cached local Steam `packageinfo.vdf` ownership lookups (30 s TTL, invalidated on library reload) so real-time streaming of 66,000+ packages never stalls the UI thread.
+
 ## [0.18.0] – 2026-12-14
 
 ### Added

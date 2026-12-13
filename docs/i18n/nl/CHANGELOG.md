@@ -4,6 +4,14 @@
 
 Alle noemenswaardige wijzigingen in dit project worden in dit bestand vastgelegd. Het formaat volgt [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/) en het project gebruikt [Semantic Versioning](https://semver.org/lang/nl/).
 
+## [0.19.0] – 2026-12-14
+
+### Toegevoegd
+- **Gevirtualiseerde volledige tabellen (`src/steam_idle/virtual_table.py`) – ALLE pakketten vloeiend met 60 FPS scrollbaar:**
+  - **🎁 Free Packages:** De oude weergavelimiet van 450 rijen is volledig verwijderd. Elk geladen en geïmporteerd pakket (10.000–66.000+ items) staat nu in de scrollbare lijst – Actief → alle Open/Wachtend → alle Toegevoegd/Overgeslagen → alle Al in bezit – met een nieuwe **`#`**-rangkolom en live bereikindicator.
+  - **⏱ Speeltijd & 🏆 Prestaties:** Ook het bibliotheekoverzicht gebruikt nu `VirtualTable`, zodat bibliotheken met meer dan 10.000 titels vloeiend blijven.
+  - **Gecachte eigendomscontrole:** Lokale `packageinfo.vdf`-opzoekingen worden 30 s gecachet zodat live streamen van 66.000+ pakketten de interface nooit vertraagt.
+
 ## [0.18.0] – 2026-12-14
 
 ### Toegevoegd
