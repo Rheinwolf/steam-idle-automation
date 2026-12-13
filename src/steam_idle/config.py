@@ -39,6 +39,14 @@ class Settings:
     unlock_achievements: bool = False
     language: str = ""  # "" = automatic
     test_appid: int = 480
+    # What counts as "library" (all on by default = really everything)
+    include_games: bool = True
+    include_free: bool = True       # free licenses (free-to-play, free weekends kept, …)
+    include_apps: bool = True       # installed apps, tools and software found in the Steam folder
+    include_extra: bool = True      # AppIDs typed in by hand
+    extra_appids: list[int] = field(default_factory=list)
+    name_filter: str = ""           # only titles whose name contains this text
+    steam_path: str = ""            # "" = find the Steam folder automatically
 
     def validate(self) -> list[str]:
         """Return a list of problems (empty if everything is fine)."""
@@ -83,6 +91,7 @@ def load_settings(path: Path = CONFIG_FILE) -> Settings:
             setattr(settings, key, value)
     settings.max_parallel = max(1, min(int(settings.max_parallel), STEAM_PARALLEL_LIMIT))
     settings.excluded = [int(x) for x in settings.excluded]
+    settings.extra_appids = [int(x) for x in settings.extra_appids]
     return settings
 
 
