@@ -4,6 +4,12 @@
 
 本项目的所有重要变更都记录在此文件中。格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，项目采用[语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [0.8.2] – 2026-12-13
+
+### 修复
+- 成就解锁现已支持未导出 `SteamAPI_SteamUserStats_v011` 或 `SteamUserStats()` 的 SDK 1.35–1.49 `steam_api64.dll`：封装层现在会根据 DLL 导出符号精确识别 ABI 版本，并通过 `SteamClient()` → `SteamAPI_ISteamClient_GetISteamUserStats` 获取 `ISteamUserStats`。
+- `load_stats()` 现在会等待 Steam 返回用户真实的成就状态（而非仅返回数量），必要时会在处理回调后重试一次 `StoreStats()`，且自动查找 DLL 时会跳过缺少扁平 API 的极旧 DLL。
+
 ## [0.8.1] – 2026-12-13
 
 ### 修复

@@ -4,6 +4,12 @@
 
 Tutte le modifiche rilevanti a questo progetto sono documentate in questo file. Il formato segue [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/) e il progetto usa il [Versionamento Semantico](https://semver.org/lang/it/).
 
+## [0.8.2] – 2026-12-13
+
+### Corretto
+- Gli achievement ora funzionano anche con copie di `steam_api64.dll` dell'SDK 1.35–1.49 che non esportano `SteamAPI_SteamUserStats_v011` né `SteamUserStats()`: il wrapper ora ottiene `ISteamUserStats` tramite `SteamClient()` → `SteamAPI_ISteamClient_GetISteamUserStats` con la versione ABI esatta rilevata dagli export della DLL.
+- `load_stats()` ora attende che lo stato reale degli achievement dell'utente arrivi da Steam (non solo il conteggio), ritenta `StoreStats()` una volta se necessario e salta le vecchissime DLL senza API flat durante la ricerca automatica.
+
 ## [0.8.1] – 2026-12-13
 
 ### Corretto

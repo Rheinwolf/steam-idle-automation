@@ -4,6 +4,12 @@
 
 Alle noemenswaardige wijzigingen in dit project worden in dit bestand vastgelegd. Het formaat volgt [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/) en het project gebruikt [Semantic Versioning](https://semver.org/lang/nl/).
 
+## [0.8.2] – 2026-12-13
+
+### Opgelost
+- Achievements werken nu ook met `steam_api64.dll`-kopieën uit SDK 1.35–1.49 die geen `SteamAPI_SteamUserStats_v011` of `SteamUserStats()` exporteren: de wrapper haalt `ISteamUserStats` nu op via `SteamClient()` → `SteamAPI_ISteamClient_GetISteamUserStats` met de exacte ABI-versie uit de DLL-exports.
+- `load_stats()` wacht nu tot de echte achievement-status van de gebruiker door Steam is geladen (niet alleen het aantal), probeert `StoreStats()` zo nodig nog eenmaal en slaat bij automatisch zoeken zeer oude DLL's zonder flat API over.
+
 ## [0.8.1] – 2026-12-13
 
 ### Opgelost

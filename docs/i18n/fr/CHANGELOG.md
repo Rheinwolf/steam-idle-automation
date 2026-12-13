@@ -4,6 +4,12 @@
 
 Toutes les modifications notables de ce projet sont documentées dans ce fichier. Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le projet utilise le [versionnage sémantique](https://semver.org/lang/fr/).
 
+## [0.8.2] – 2026-12-13
+
+### Corrigé
+- Les succès fonctionnent désormais aussi avec les `steam_api64.dll` du SDK 1.35–1.49 qui n'exportent ni `SteamAPI_SteamUserStats_v011` ni `SteamUserStats()` : le wrapper récupère `ISteamUserStats` via `SteamClient()` → `SteamAPI_ISteamClient_GetISteamUserStats` avec la version d'ABI exacte déduite des exports de la DLL.
+- `load_stats()` attend désormais que l'état réel des succès de l'utilisateur soit reçu de Steam (et pas seulement le nombre), réessaie `StoreStats()` une fois si nécessaire et ignore les très anciennes DLL sans API plate lors de la détection automatique.
+
 ## [0.8.1] – 2026-12-13
 
 ### Corrigé

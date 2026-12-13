@@ -37,6 +37,7 @@ class SteamworksTests(unittest.TestCase):
         cls.tmp = Path(tempfile.mkdtemp())
         cls.modern = build("MODERN", cls.tmp)
         cls.legacy = build("LEGACY", cls.tmp)
+        cls.client = build("CLIENT", cls.tmp)
         cls.empty = build("NONE", cls.tmp)
 
     @classmethod
@@ -59,6 +60,14 @@ class SteamworksTests(unittest.TestCase):
         steam = Steamworks(self.legacy, log=lambda m: None)
         self.assertEqual(steam.init(), "SteamAPI_Init")
         self.assertEqual(steam.unlock_all_achievements(), (2, 3))
+        self.assertEqual(steam.lib.fake_state(4), 1)  # RequestCurrentStats was used
+        steam.shutdown()
+
+    def test_client_sdk_via_isteamclient_v011(self):
+        steam = Steamworks(self.client, log=lambda m: None)
+        self.assertEqual(steam.init(), "SteamAPI_Init")
+        self.assertEqual(steam.unlock_all_achievements(), (2, 3))
+        self.assertEqual(steam.lib.fake_state(3), 1)  # StoreStats called once
         self.assertEqual(steam.lib.fake_state(4), 1)  # RequestCurrentStats was used
         steam.shutdown()
 
@@ -159,16 +168,22 @@ class AutoDllDiscoveryTests(unittest.TestCase):
             g1 = steam / "steamapps" / "common" / "AAA_32bit"
             g1.mkdir(parents=True)
             (g1 / "steam_api64.dll").write_bytes(self._fake_pe(0x014C, b"SteamAPI_InitFlat"))
-            # 2) Legacy 64-bit DLL (valid fallback)
+            # 2) Ancient 64-bit DLL without flat achievement exports should be skipped
+            g_old = steam / "steamapps" / "common" / "AAB_Ancient"
+            g_old.mkdir(parents=True)
+            (g_old / "steam_api64.dll").write_bytes(self._fake_pe(0x8664, b"SteamAPI_Init\x00SteamUserStats"))
+            # 3) Legacy 64-bit DLL with flat achievement exports (valid fallback)
             g2 = steam / "steamapps" / "common" / "BBB_Legacy"
             g2.mkdir(parents=True)
             legacy_dll = g2 / "steam_api64.dll"
-            legacy_dll.write_bytes(self._fake_pe(0x8664, b"SteamAPI_Init"))
-            # 3) Modern 64-bit DLL (preferred)
+            legacy_dll.write_bytes(self._fake_pe(
+                0x8664, b"SteamAPI_Init\x00SteamAPI_ISteamUserStats_SetAchievement\x00SteamAPI_ISteamUserStats_StoreStats"))
+            # 4) Modern 64-bit DLL (preferred)
             g3 = steam / "steamapps" / "common" / "CCC_Modern" / "bin"
             g3.mkdir(parents=True)
             modern_dll = g3 / "steam_api64.dll"
-            modern_dll.write_bytes(self._fake_pe(0x8664, b"SteamAPI_InitFlat\x00SteamAPI_ISteamUserStats_v013"))
+            modern_dll.write_bytes(self._fake_pe(
+                0x8664, b"SteamAPI_InitFlat\x00SteamAPI_ISteamUserStats_SetAchievement\x00SteamAPI_ISteamUserStats_StoreStats"))
 
             self.assertFalse(_is_pe64(g1 / "steam_api64.dll"))
             self.assertTrue(_is_pe64(legacy_dll))
