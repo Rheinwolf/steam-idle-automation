@@ -222,6 +222,7 @@ class Snapshot:
     completed_unlocked: dict[int, int] = field(default_factory=dict)  # appid -> newly unlocked in ended jobs
     known_totals: dict[int, int] = field(default_factory=dict)  # appid -> total achievements reported by worker
     endless: bool = False
+    waiting_for_games: bool = False
 
     @property
     def fraction(self) -> float:
@@ -341,7 +342,8 @@ class Scheduler:
                  on_cleanup: Optional[Callable[[set[int]], None]] = None,
                  cleanup_delay: float = 3.0, slot_pool: Optional[SteamSlotPool] = None,
                  allow_achievements: Optional[bool] = None,
-                 on_job_done: Optional[Callable[[int, str, float, float, int], None]] = None) -> None:
+                 on_job_done: Optional[Callable[[int, str, float, float, int], None]] = None,
+                 watch_mode: bool = False) -> None:
         self.pending = list(games)
         self.total = len(games)
         self.settings = settings
@@ -358,7 +360,10 @@ class Scheduler:
         self.slot_pool = slot_pool
         self.allow_achievements = allow_achievements
         self.on_job_done = on_job_done
+        self.watch_mode = bool(watch_mode)
+        self._seen_appids: set[int] = {g.appid for g in games}
         self._cleanup_queue: dict[int, float] = {}  # appid -> earliest monotonic time to clean
+        self._standby_cleanup_flushed = False
         self.jobs: list[Job] = []
         self.history: list[tuple[str, str, str]] = []
         self.unlocked = 0  # achievements unlocked in this run
@@ -367,6 +372,7 @@ class Scheduler:
         self.known_totals: dict[int, int] = {}
         self.finished = 0
         self._stop = threading.Event()
+        self._wake = threading.Event()
         self._lock = threading.Lock()
         self._stop_dir = Path(tempfile.mkdtemp(prefix="steam_idle_"))
         self._thread = threading.Thread(target=self._loop, daemon=True)
@@ -378,6 +384,7 @@ class Scheduler:
     def stop(self, wait: float = 15.0) -> None:
         """Ask every worker to shut down cleanly; kill whatever is left after ``wait``."""
         self._stop.set()
+        self._wake.set()
         with self._lock:
             jobs = list(self.jobs)
         for job in jobs:
@@ -404,6 +411,46 @@ class Scheduler:
     def is_alive(self) -> bool:
         return self._thread.is_alive()
 
+    @property
+    def is_waiting_for_games(self) -> bool:
+        with self._lock:
+            return bool(self.watch_mode and not self.jobs and not self.pending and not self._stop.is_set())
+
+    def enqueue_games(self, games: Iterable[Game]) -> list[Game]:
+        """Append newly discovered games into the live queue and wake Standby immediately.
+
+        Skips AppIDs that are already running, pending, done, or were already queued during
+        this scheduler run (prevents re-spinning sliced/errored titles in a tight loop).
+        """
+        added: list[Game] = []
+        with self._lock:
+            if self._stop.is_set():
+                return []
+            active_ids = {j.game.appid for j in self.jobs} | {g.appid for g in self.pending}
+            for game in games:
+                if game.appid in self._seen_appids or game.appid in active_ids or game.appid in self.done:
+                    continue
+                self._seen_appids.add(game.appid)
+                active_ids.add(game.appid)
+                self.pending.append(game)
+                added.append(game)
+            if added:
+                self.total += len(added)
+                self._standby_cleanup_flushed = False
+        if added:
+            self._wake.set()
+            self._notify()
+        return added
+
+    def flush_completed_deltas(self) -> tuple[dict[int, float], dict[int, int]]:
+        """Atomically read and clear completed playtime/unlock deltas after a fresh library merge."""
+        with self._lock:
+            comp = dict(self.completed)
+            comp_u = dict(self.completed_unlocked)
+            self.completed.clear()
+            self.completed_unlocked.clear()
+            return comp, comp_u
+
     def seconds_for(self, game: Game) -> float:
         if self.fixed_seconds is not None:
             return self.fixed_seconds
@@ -425,11 +472,13 @@ class Scheduler:
             completed = dict(self.completed)
             completed_unlocked = dict(self.completed_unlocked)
             known_totals = dict(self.known_totals)
+            waiting = bool(self.watch_mode and not self.jobs and not self.pending and not self._stop.is_set())
         endless = (self.fixed_seconds is None and self.mode != MODE_ACHIEVEMENTS and is_endless_mode(self.settings))
         remaining = 0.0 if endless else estimate_remaining([j.remaining for j in running],
                                                            [self.seconds_for(g) for g in pending], self.parallel_limit)
         return Snapshot(running, pending, history, finished, self.total, remaining,
-                        completed, completed_unlocked, known_totals, endless=endless)
+                        completed, completed_unlocked, known_totals, endless=endless,
+                        waiting_for_games=waiting)
 
     # -- internals -----------------------------------------------------------
     def _notify(self) -> None:
@@ -547,8 +596,19 @@ class Scheduler:
             self._flush_cleanup(force=False)
             self._fill()
             if not self.pending and not self.jobs:
-                break
-            time.sleep(0.5)
+                if not self.watch_mode:
+                    break
+                if not self._standby_cleanup_flushed and self._cleanup_queue:
+                    deadline = max(self._cleanup_queue.values())
+                    wait_sec = max(0.0, deadline - time.monotonic())
+                    if wait_sec > 0:
+                        self._wake.wait(min(wait_sec, 0.5))
+                        self._wake.clear()
+                        continue
+                    self._flush_cleanup(force=True)
+                    self._standby_cleanup_flushed = True
+            self._wake.wait(0.5)
+            self._wake.clear()
         self._reap()
         if self.on_cleanup is not None and self._cleanup_queue and not self._stop.is_set():
             deadline = max(self._cleanup_queue.values())

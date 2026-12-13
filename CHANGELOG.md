@@ -2,6 +2,15 @@
 
 All notable changes to this project are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.20.0] – 2026-12-14
+
+### Added
+- **Auto-Refresh on Start & While Running + Standby / Watch Mode for New Games:**
+  - **Fresh library on Start:** Clicking **▶ Start** in **⏱ Playtime** or **🏆 Achievements** now always fetches your latest Steam library first (including up-to-date achievement progress for Achievements) so newly added games are picked up right away.
+  - **Live periodic Auto-Refresh (`auto_refresh_minutes`, default `3 min`, `0 = off`):** While Playtime or Achievements is active or in Standby, the library refreshes automatically in the background (with safe delta merging so progress never double-counts or flickers backwards) and immediately queues newly discovered games into running schedulers.
+  - **Instant Free Packages wakeup:** When **🎁 Free Packages** claims new games, a debounced background refresh automatically wakes **🏆 Achievements** and **⏱ Playtime** so new games are unlocked and idled seamlessly.
+  - **Standby / Pause Mode (`watch_for_new_games`, on by default):** When Playtime or Achievements finishes all open games (or starts with 0 open games), it stays armed in **⏸ Standby** (amber header pill + live next-check countdown) waiting for new games until you manually click **■ Stop**. **Reload** now also works live during runs and Standby.
+
 ## [0.19.0] – 2026-12-14
 
 ### Added

@@ -4,6 +4,15 @@
 
 Alle wichtigen Änderungen an diesem Projekt werden in dieser Datei dokumentiert. Das Format folgt [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), und das Projekt verwendet [Semantic Versioning](https://semver.org/lang/de/).
 
+## [0.20.0] – 2026-12-14
+
+### Hinzugefügt
+- **Auto-Aktualisierung (Start & im Lauf) + Standby-/Pause-Modus für neue Spiele:**
+  - **Immer aktuell beim Start:** Ein Klick auf **▶ Start** in **⏱ Spielzeit** oder **🏆 Achievements** lädt die Steam-Bibliothek ab sofort immer frisch neu (bei Achievements inkl. aktuellem Achievement-Stand), damit neu hinzugekommene Spiele sofort dabei sind.
+  - **Live-Auto-Aktualisierung (`auto_refresh_minutes`, Standard `3 Min.`, `0 = aus`):** Während Spielzeit oder Achievements läuft bzw. im Standby wartet, aktualisiert sich die Bibliothek automatisch im Hintergrund (mit sauberem Delta-Merge ohne Doppelzählung) und reiht neu gefundene Spiele sofort ein.
+  - **Sofort-Wecker durch Free Packages:** Sobald **🎁 Free Packages** neue Spiele hinzufügt, stößt ein gedrosselter Hintergrund-Refresh automatisch **🏆 Achievements** und **⏱ Spielzeit** an, damit neue Titel nahtlos entsperrt und geidlet werden.
+  - **Standby-/Pause-Modus (`watch_for_new_games`, standardmäßig aktiv):** Sind alle offenen Spiele erledigt (oder beim Start aktuell keine offen), gehen Spielzeit und Achievements automatisch in **⏸ Standby** (amberfarbenes Badge + Live-Countdown bis zum nächsten Check) und warten auf neue Spiele, bis sie manuell per **■ Stop** beendet werden. Auch **Neu laden** funktioniert jetzt live während des Laufs.
+
 ## [0.19.0] – 2026-12-14
 
 ### Hinzugefügt

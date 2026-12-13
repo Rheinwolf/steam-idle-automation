@@ -126,6 +126,7 @@ def apply_theme(root: tk.Tk) -> ttk.Style:
     style.configure("MiniCardSub.TLabel", background=CARD, foreground=ACCENT, font=(family, 8))
     style.configure("Pill.TLabel", background=CARD, foreground=TEXT, padding=(12, 4), font=(family, 10, "bold"))
     style.configure("PillRun.TLabel", background=GREEN, foreground=BG, padding=(12, 4), font=(family, 10, "bold"))
+    style.configure("PillStandby.TLabel", background="#e0a82e", foreground=BG, padding=(12, 4), font=(family, 10, "bold"))
     style.configure("PillWarn.TLabel", background=RED, foreground="white", padding=(12, 4), font=(family, 10, "bold"))
     style.configure("Status.TLabel", background=BG, foreground=MUTED, padding=(12, 4))
     style.configure("TLabelframe", background=PANEL, bordercolor=CARD)
@@ -195,6 +196,11 @@ class App:
         self.loading = False
         self.ach_loading = False
         self._library_gen = 0
+        self._pending_load_callbacks: list[tuple] = []
+        self._next_auto_refresh_at = 0.0
+        self._free_claim_refresh_at = 0.0
+        self._playtime_was_standby = False
+        self._ach_was_standby = False
         self.pipeline_active = False
         self.pipeline_stop = threading.Event()
         self._pipeline_thread: Optional[threading.Thread] = None
@@ -613,6 +619,13 @@ class App:
         self.slot_pool_lbl.grid(row=4, column=0, columnspan=3, sticky="w", pady=(0, 3))
         self.vars["excluded"] = tk.StringVar(value=", ".join(str(x) for x in s.excluded))
         field(run, 5, "excluded", ttk.Entry(run, textvariable=self.vars["excluded"]), t("hint_excluded"))
+        self.vars["auto_refresh_minutes"] = tk.StringVar(value=str(s.auto_refresh_minutes))
+        field(run, 6, "auto_refresh_minutes",
+              ttk.Spinbox(run, from_=0, to=1440, increment=1, width=8, textvariable=self.vars["auto_refresh_minutes"]),
+              t("hint_auto_refresh"))
+        self.vars["watch_for_new_games"] = tk.BooleanVar(value=s.watch_for_new_games)
+        ttk.Checkbutton(run, text=t("watch_for_new_games"), variable=self.vars["watch_for_new_games"]
+                        ).grid(row=7, column=0, columnspan=3, sticky="w", pady=(3, 2))
         self.vars["hours_per_game"].trace_add("write", lambda *_: self._update_playtime_mode_preview())
         self.vars["skip_above_hours"].trace_add("write", lambda *_: self._update_playtime_mode_preview())
         self.vars["max_parallel"].trace_add("write", lambda *_: self._update_slot_pool_preview())
@@ -891,27 +904,42 @@ class App:
             snap = self.ach_snapshot if is_ach_view else self.playtime_snapshot
         active = sched is not None
         running = snap.running if snap and active else []
+        waiting_standby = bool(active and snap and snap.waiting_for_games)
         limit = (sched.parallel_limit if active
                  else (self.settings.achievements_max_parallel if is_ach_view else self.settings.max_parallel))
-        self.card_vars["card_running"].set(f"{len(running)} / {limit}")
-        self.card_vars["card_queue"].set(str(len(snap.pending)) if snap and active else "–")
+        if waiting_standby:
+            self.card_vars["card_running"].set(t("standby_card_value"))
+            self.card_vars["card_queue"].set("0")
+        else:
+            self.card_vars["card_running"].set(f"{len(running)} / {limit}")
+            self.card_vars["card_queue"].set(str(len(snap.pending)) if snap and active else "–")
 
         # Shared 32-slot pool aware effective parallelism for accurate live ETA
         _, per_owner = self.slot_pool.counts()
         other_slots = per_owner.get(MODE_IDLE if is_ach_view else MODE_ACHIEVEMENTS, 0)
         eff_parallel = min(limit, max(1, STEAM_PARALLEL_LIMIT - other_slots))
-        with self._eta_lock:
-            if is_ach_view:
-                eta = estimate_achievements_eta(
-                    self.games, self.ach_done, self.settings, snap if active else None,
-                    active, self.eta_stats, effective_parallel=eff_parallel,
-                )
+        if waiting_standby:
+            eta_val = t("standby_eta_value")
+            if self.loading:
+                eta_sub = t("standby_checking_now")
+            elif self.settings.auto_refresh_minutes > 0 and self._next_auto_refresh_at > 0:
+                left = max(0.0, self._next_auto_refresh_at - time.monotonic())
+                eta_sub = t("standby_next_check", clock=format_clock(left))
             else:
-                eta = estimate_playtime_eta(
-                    self.games, self.done, self.settings, snap if active else None,
-                    active, self.eta_stats, effective_parallel=eff_parallel,
-                )
-        eta_val, eta_sub = self._format_eta_card(eta)
+                eta_sub = t("standby_manual_hint")
+        else:
+            with self._eta_lock:
+                if is_ach_view:
+                    eta = estimate_achievements_eta(
+                        self.games, self.ach_done, self.settings, snap if active else None,
+                        active, self.eta_stats, effective_parallel=eff_parallel,
+                    )
+                else:
+                    eta = estimate_playtime_eta(
+                        self.games, self.done, self.settings, snap if active else None,
+                        active, self.eta_stats, effective_parallel=eff_parallel,
+                    )
+            eta_val, eta_sub = self._format_eta_card(eta)
         self.card_vars["card_remaining"].set(eta_val)
         self.card_eta_sub.set(eta_sub)
 
@@ -996,8 +1024,52 @@ class App:
         now = time.monotonic()
         if self.playtime_scheduler is not None:
             self.playtime_snapshot = self.playtime_scheduler.snapshot()
+            if self.playtime_snapshot.waiting_for_games:
+                if not self._playtime_was_standby:
+                    self._playtime_was_standby = True
+                    self._append(self.t("standby_entered_playtime"))
+                    self._append(self.t("steam_installed_log_hint"))
+            else:
+                self._playtime_was_standby = False
+        else:
+            self._playtime_was_standby = False
+
         if self.ach_scheduler is not None:
             self.ach_snapshot = self.ach_scheduler.snapshot()
+            if self.ach_snapshot.waiting_for_games:
+                if not self._ach_was_standby:
+                    self._ach_was_standby = True
+                    self._append(self.t("standby_entered_ach"))
+                    self._append(self.t("steam_installed_log_hint"))
+            else:
+                self._ach_was_standby = False
+        else:
+            self._ach_was_standby = False
+
+        # Live auto-refresh while Playtime or Achievements is active (running or Standby)
+        any_watched = (
+            (self.playtime_scheduler is not None and not self._pipeline_owns_playtime
+             and self.playtime_scheduler.fixed_seconds is None)
+            or (self.ach_scheduler is not None and not self._pipeline_owns_ach)
+        )
+        if any_watched:
+            interval_sec = max(0, int(self.settings.auto_refresh_minutes)) * 60.0
+            if interval_sec > 0 and self._next_auto_refresh_at <= 0.0:
+                self._next_auto_refresh_at = now + interval_sec
+            due_claim = self._free_claim_refresh_at > 0.0 and now >= self._free_claim_refresh_at
+            due_periodic = interval_sec > 0 and self._next_auto_refresh_at > 0.0 and now >= self._next_auto_refresh_at
+            if (due_claim or due_periodic) and not self.loading:
+                self._free_claim_refresh_at = 0.0
+                self._load_library(
+                    lambda _games: None,
+                    force=True,
+                    include_achievements=(self.ach_scheduler is not None),
+                    silent=True,
+                )
+        else:
+            self._next_auto_refresh_at = 0.0
+            self._free_claim_refresh_at = 0.0
+
         # Accumulate real wall-clock Free Packages runtime (including cooldown & pipeline) for rhythm ETA
         if self.pipeline_active:
             if self._free_eta_last_tick is not None:
@@ -1046,7 +1118,11 @@ class App:
                     self._append(data[0])
                 elif kind == "status":
                     running, done, total = data
-                    self.status.set(self.t("status", running=running, done=done, total=total))
+                    active_sched = self.ach_scheduler if self.view_mode == "achievements" else self.playtime_scheduler
+                    if running == 0 and active_sched is not None and active_sched.is_waiting_for_games:
+                        self.status.set(self.t("standby_manual_hint"))
+                    else:
+                        self.status.set(self.t("status", running=running, done=done, total=total))
                 elif kind == "call":
                     data[0]()
         except queue.Empty:
@@ -1257,6 +1333,8 @@ class App:
         s.achievements_delay_seconds = number("achievements_delay_seconds", float)
         s.test_appid = number("test_appid", int)
         s.excluded = parse_excluded(self.vars["excluded"].get())
+        s.auto_refresh_minutes = number("auto_refresh_minutes", int)
+        s.watch_for_new_games = bool(self.vars["watch_for_new_games"].get())
         s.extra_appids = parse_excluded(self.vars["extra_appids"].get())
         s.steam_path = self.vars["steam_path"].get().strip()
         s.unlock_achievements = False
@@ -1294,7 +1372,7 @@ class App:
             self.btn["start"].state(["disabled"] if playtime_on else ["!disabled"])
             self.btn["stop"].state(["!disabled"] if playtime_on else ["disabled"])
         self.btn["test"].state(["disabled"] if playtime_on else ["!disabled"])
-        self.btn["reload"].state(["disabled"] if steam_busy else ["!disabled"])
+        self.btn["reload"].state(["disabled"] if self.loading else ["!disabled"])
 
         for b in (self.btn_reset, self.btn_cleanup, self.btn_restart_steam):
             b.state(["disabled"] if steam_busy else ["!disabled"])
@@ -1306,17 +1384,23 @@ class App:
         self.btn_free_clear.state(["disabled"] if (free_on or scan_on) else ["!disabled"])
 
         used, per_owner = self.slot_pool.counts()
+        pt_standby = bool(playtime_on and self.playtime_scheduler is not None
+                          and self.playtime_scheduler.is_waiting_for_games)
+        ach_standby = bool(ach_on and self.ach_scheduler is not None
+                           and self.ach_scheduler.is_waiting_for_games)
         parts: list[str] = []
         if playtime_on:
-            parts.append(f"⏱{per_owner.get(MODE_IDLE, len(self.playtime_scheduler.jobs) if self.playtime_scheduler else 0)}")
+            parts.append("⏱⏸" if pt_standby else f"⏱{per_owner.get(MODE_IDLE, len(self.playtime_scheduler.jobs) if self.playtime_scheduler else 0)}")
         if ach_on:
-            parts.append(f"🏆{per_owner.get(MODE_ACHIEVEMENTS, len(self.ach_scheduler.jobs) if self.ach_scheduler else 0)}")
+            parts.append("🏆⏸" if ach_standby else f"🏆{per_owner.get(MODE_ACHIEVEMENTS, len(self.ach_scheduler.jobs) if self.ach_scheduler else 0)}")
         if free_on:
             parts.append("🎁")
         parts_str = " · ".join(parts)
 
         if used >= STEAM_PARALLEL_LIMIT:
             self.pill.configure(text=self.t("pill_pool_full", parts=parts_str or "32"), style="PillWarn.TLabel")
+        elif steam_busy and used == 0 and (pt_standby or ach_standby):
+            self.pill.configure(text=self.t("pill_standby", parts=parts_str), style="PillStandby.TLabel")
         elif steam_busy:
             self.pill.configure(text=self.t("pill_pool", used=used, parts=parts_str), style="PillRun.TLabel")
         elif free_on:
@@ -1327,16 +1411,102 @@ class App:
     def _set_running(self, _running: bool) -> None:
         self._update_controls()
 
-    def _load_library(self, then) -> None:
+    def _merge_live_library(self, fresh_games: list[Game]) -> list[Game]:
+        """Merge freshly fetched Steam library data safely while runners may be active.
+
+        Folds completed playtime/unlock deltas via ``max(...)`` and flushes scheduler delta maps
+        so progress never double-counts and never flickers backwards if Steam Web API lags.
+        """
+        old_by_id = {g.appid: g for g in (self.games or [])}
+        comp_sec: dict[int, float] = dict(self.session_seconds)
+        comp_unl: dict[int, int] = dict(self.session_unlocked)
+        known_tot: dict[int, int] = dict(self.session_ach_totals)
+
+        if self.playtime_scheduler is not None:
+            p_sec, _ = self.playtime_scheduler.flush_completed_deltas()
+            for aid, secs in p_sec.items():
+                comp_sec[aid] = comp_sec.get(aid, 0.0) + secs
+        if self.ach_scheduler is not None:
+            _, a_unl = self.ach_scheduler.flush_completed_deltas()
+            for aid, cnt in a_unl.items():
+                comp_unl[aid] = comp_unl.get(aid, 0) + cnt
+            snap_a = self.ach_scheduler.snapshot()
+            for aid, tot in snap_a.known_totals.items():
+                known_tot[aid] = tot
+
+        merged: list[Game] = []
+        for g in fresh_games:
+            old = old_by_id.get(g.appid)
+            play_min = g.playtime_minutes
+            if old is not None:
+                prev_min = old.playtime_minutes + int(round(comp_sec.get(g.appid, 0.0) / 60.0))
+                play_min = max(play_min, prev_min)
+            ach_tot = g.achievements_total
+            ach_unl = g.achievements_unlocked
+            if ach_tot is None:
+                if g.appid in known_tot:
+                    ach_tot = known_tot[g.appid]
+                elif old is not None and old.achievements_total is not None:
+                    ach_tot = old.achievements_total
+            if old is not None:
+                prev_unl = old.achievements_unlocked + comp_unl.get(g.appid, 0)
+                ach_unl = max(ach_unl, prev_unl)
+            if ach_tot is not None and ach_tot >= 0:
+                ach_unl = min(ach_unl, ach_tot)
+            merged.append(Game(
+                appid=g.appid,
+                name=g.name,
+                playtime_minutes=play_min,
+                has_stats=g.has_stats,
+                kind=g.kind,
+                achievements_unlocked=ach_unl,
+                achievements_total=ach_tot,
+            ))
+
+        self.session_seconds = {}
+        self.session_unlocked = {}
+        self.session_ach_totals = {}
+        return merged
+
+    def _feed_active_schedulers(self, games: list[Game]) -> tuple[int, int]:
+        """Push any newly discovered eligible games directly into running/Standby schedulers."""
+        added_pt = 0
+        added_ach = 0
+        if (self.playtime_scheduler is not None and not self._pipeline_owns_playtime
+                and self.playtime_scheduler.fixed_seconds is None):
+            sel_p = select_games(games, self.done, self.settings)
+            new_p = self.playtime_scheduler.enqueue_games(sel_p.todo)
+            added_pt = len(new_p)
+            if added_pt:
+                self._playtime_was_standby = False
+                self._append(self.t("auto_refresh_enqueued_playtime", count=added_pt))
+                self.playtime_snapshot = self.playtime_scheduler.snapshot()
+        if self.ach_scheduler is not None and not self._pipeline_owns_ach:
+            sel_a = select_achievement_games(games, self.ach_done, self.settings)
+            new_a = self.ach_scheduler.enqueue_games(sel_a.todo)
+            added_ach = len(new_a)
+            if added_ach:
+                self._ach_was_standby = False
+                self._append(self.t("auto_refresh_enqueued_ach", count=added_ach))
+                self.ach_snapshot = self.ach_scheduler.snapshot()
+        if added_pt or added_ach:
+            self._update_controls()
+        return added_pt, added_ach
+
+    def _load_library(self, then, *, force: bool = False, include_achievements: bool = False,
+                      silent: bool = False) -> None:
         """Fetch the library in a background thread, then call ``then(games)`` in the UI thread."""
-        if self.games is not None:
+        if not force and self.games is not None:
             then(self.games)
             return
         if self.loading:
+            self._pending_load_callbacks.append((then, include_achievements))
             return
         self.loading = True
-        self._append(self.t("loading"))
-        self.status.set(self.t("loading"))
+        self._update_controls()
+        if not silent:
+            self._append(self.t("loading"))
+            self.status.set(self.t("loading"))
         self._render()
         settings = self.settings
 
@@ -1346,37 +1516,75 @@ class App:
                                       settings.extra_appids, log=self.log)
             except LibraryError as exc:
                 message = str(exc)  # "exc" is deleted when the except block ends
-                self.loading = False
-                self.log(message)
-                self.events.put(("call", lambda: messagebox.showerror(self.t("title"), message)))
-                self.events.put(("call", lambda: self._render()))
+
+                def fail():
+                    self.loading = False
+                    self._pending_load_callbacks.clear()
+                    if self.settings.auto_refresh_minutes > 0:
+                        self._next_auto_refresh_at = time.monotonic() + self.settings.auto_refresh_minutes * 60.0
+                    self._update_controls()
+                    self._append(message)
+                    if not silent:
+                        messagebox.showerror(self.t("title"), message)
+                    self._render()
+
+                self.events.put(("call", fail))
                 return
+
+            progress: dict[int, tuple[int, int]] = {}
+            if include_achievements:
+                appids = [g.appid for g in games if g.has_stats]
+                if appids:
+                    progress = fetch_achievement_progress(
+                        settings.api_key, settings.steam_id, appids,
+                        steam_path=settings.steam_path, log=self.log,
+                    )
+                    if progress:
+                        games = apply_achievement_progress(games, progress)
 
             def done():
                 self.loading = False
                 self._library_gen += 1
                 gen = self._library_gen
-                self.games = games
+                if self.settings.auto_refresh_minutes > 0:
+                    self._next_auto_refresh_at = time.monotonic() + self.settings.auto_refresh_minutes * 60.0
+                merged = self._merge_live_library(games)
+                self.games = merged
                 self._invalidate_owned_cache()
-                self.session_seconds = {}  # the new playtimes from Steam already contain it
-                self.session_unlocked = {}
-                self.session_ach_totals = {}
-                counts = {kind: sum(1 for g in games if g.kind == kind) for kind in ("game", "free", "app", "extra")}
-                self._append(self.t("loaded_detail", count=len(games), **counts))
-                self.status.set(self.t("loaded", count=len(games)))
+                if not silent:
+                    counts = {kind: sum(1 for g in merged if g.kind == kind) for kind in ("game", "free", "app", "extra")}
+                    self._append(self.t("loaded_detail", count=len(merged), **counts))
+                    self.status.set(self.t("loaded", count=len(merged)))
+                    if include_achievements and progress:
+                        done_cnt = sum(1 for u, tot in progress.values() if tot > 0 and u >= tot)
+                        open_cnt = sum(1 for u, tot in progress.values() if tot > 0 and u < tot)
+                        self._append(self.t("ach_progress_loaded", done=done_cnt, open=open_cnt,
+                                            total=done_cnt + open_cnt))
+                self._feed_active_schedulers(merged)
+                self._update_controls()
                 self._render()
-                self._load_achievement_progress(games, gen)
-                then(games)
+                pending_cbs = list(self._pending_load_callbacks)
+                self._pending_load_callbacks.clear()
+                ready_cbs = [cb for cb, need_ach in pending_cbs if include_achievements or not need_ach]
+                ach_cbs = [cb for cb, need_ach in pending_cbs if need_ach and not include_achievements]
+                if not include_achievements:
+                    self._load_achievement_progress(merged, gen, silent=silent, then_list=ach_cbs)
+                then(merged)
+                for cb in ready_cbs:
+                    cb(merged)
 
             self.events.put(("call", done))
 
         threading.Thread(target=work, daemon=True).start()
 
-    def _load_achievement_progress(self, games: list[Game], gen: int) -> None:
+    def _load_achievement_progress(self, games: list[Game], gen: int, silent: bool = False,
+                                   then_list: Optional[list] = None) -> None:
         """Fetch real (unlocked, total) achievement counts in the background for the overview."""
         appids = [g.appid for g in games if g.has_stats]
         if not appids:
             self.ach_loading = False
+            for cb in (then_list or []):
+                cb(games)
             return
         self.ach_loading = True
         api_key, steam_id, steam_path = self.settings.api_key, self.settings.steam_id, self.settings.steam_path
@@ -1390,11 +1598,15 @@ class App:
                 self.ach_loading = False
                 if progress:
                     self.games = apply_achievement_progress(self.games, progress)
-                    done_cnt = sum(1 for u, tot in progress.values() if tot > 0 and u >= tot)
-                    open_cnt = sum(1 for u, tot in progress.values() if tot > 0 and u < tot)
-                    self._append(self.t("ach_progress_loaded", done=done_cnt, open=open_cnt,
-                                        total=done_cnt + open_cnt))
+                    if not silent:
+                        done_cnt = sum(1 for u, tot in progress.values() if tot > 0 and u >= tot)
+                        open_cnt = sum(1 for u, tot in progress.values() if tot > 0 and u < tot)
+                        self._append(self.t("ach_progress_loaded", done=done_cnt, open=open_cnt,
+                                            total=done_cnt + open_cnt))
+                    self._feed_active_schedulers(self.games)
                 self._render()
+                for cb in (then_list or []):
+                    cb(self.games)
 
             self.events.put(("call", apply))
 
@@ -1404,18 +1616,20 @@ class App:
     def on_save(self) -> None:
         if self._read_form() is not None:
             self.status.set(self.t("save"))
+            if self.settings.auto_refresh_minutes > 0 and (self.playtime_scheduler is not None or self.ach_scheduler is not None):
+                self._next_auto_refresh_at = time.monotonic() + self.settings.auto_refresh_minutes * 60.0
             if self.playtime_scheduler is None and self.ach_scheduler is None and not self.pipeline_active:
                 self.games = None  # account, extra AppIDs or Steam folder may have changed
-                self._load_library(lambda games: None)
+                self._load_library(lambda games: None, force=True)
 
     def on_reload(self) -> None:
-        if self.playtime_scheduler is not None or self.ach_scheduler is not None:
-            messagebox.showinfo(self.t("title"), self.t("busy"))
-            return
         if self._read_form() is None:
             return
-        self.games = None
-        self._load_library(lambda games: None)
+        self._load_library(
+            lambda _games: None,
+            force=True,
+            include_achievements=(self.view_mode == "achievements" or self.ach_scheduler is not None),
+        )
 
     def on_show(self) -> None:
         if self._read_form() is None:
@@ -1491,7 +1705,7 @@ class App:
         dll = self._dll()
         if dll is None:
             return
-        self._load_library(lambda games: self._start_run(games, dll))
+        self._load_library(lambda games: self._start_run(games, dll), force=True)
 
     def _cleanup_callback(self):
         if not self.settings.cleanup_steam_leftovers:
@@ -1537,32 +1751,43 @@ class App:
             return
         if not messagebox.askyesno(self.t("title"), self.t("confirm_ach_only", pacing=self._pacing_summary())):
             return
-        self._load_library(lambda games: self._start_achievements(games, dll))
+        self._load_library(lambda games: self._start_achievements(games, dll), force=True, include_achievements=True)
 
     def _start_achievements(self, games: list[Game], dll: str) -> None:
         sel = select_achievement_games(games, self.ach_done, self.settings)
-        if not sel.todo:
+        watch = bool(self.settings.watch_for_new_games)
+        if not sel.todo and not watch:
             self._append(self.t("ach_nothing"))
             self.status.set(self.t("ach_nothing"))
             return
         self._set_view_mode("achievements")
-        self._append(self.t("ach_started", todo=len(sel.todo), parallel=self.settings.achievements_max_parallel,
-                            no_stats=len(sel.skipped[SKIP_NO_STATS]), done=len(sel.skipped[SKIP_DONE])))
+        self._ach_was_standby = not sel.todo
+        if sel.todo:
+            self._append(self.t("ach_started", todo=len(sel.todo), parallel=self.settings.achievements_max_parallel,
+                                no_stats=len(sel.skipped[SKIP_NO_STATS]), done=len(sel.skipped[SKIP_DONE])))
+        else:
+            self._append(self.t("standby_started_ach"))
+            self.status.set(self.t("standby_started_ach"))
         self._run_ach(Scheduler(sel.todo, self.settings, self.ach_done, log=self.log,
                                 on_change=lambda r, d, n: self.events.put(("status", r, d, n)), dll=dll,
                                 done_file=cfg.ACHIEVEMENTS_DONE_FILE, mode=MODE_ACHIEVEMENTS,
                                 on_cleanup=self._cleanup_callback(), slot_pool=self.slot_pool,
-                                on_job_done=self._on_job_done))
+                                on_job_done=self._on_job_done, watch_mode=watch))
 
     def _start_run(self, games: list[Game], dll: str) -> None:
         sel = select_games(games, self.done, self.settings)
-        if not sel.todo:
+        watch = bool(self.settings.watch_for_new_games)
+        if not sel.todo and not watch:
             self._append(self.t("nothing"))
             self.status.set(self.t("nothing"))
             return
         self._set_view_mode("playtime")
+        self._playtime_was_standby = not sel.todo
         s = self.settings
-        if is_endless_mode(s):
+        if not sel.todo:
+            self._append(self.t("standby_started_playtime"))
+            self.status.set(self.t("standby_started_playtime"))
+        elif is_endless_mode(s):
             self._append(self.t("started_endless", todo=len(sel.todo), parallel=s.max_parallel))
         elif s.skip_above_hours > 0 and s.hours_per_game <= 0:
             self._append(self.t("started_target_unlimited", todo=len(sel.todo), parallel=s.max_parallel,
@@ -1573,7 +1798,7 @@ class App:
         else:
             self._append(self.t("started", todo=len(sel.todo), parallel=s.max_parallel,
                                 hours=f"{s.hours_per_game:g}"))
-        self._run_playtime(self._new_scheduler(sel.todo, dll))
+        self._run_playtime(self._new_scheduler(sel.todo, dll, watch_mode=watch))
 
     def on_test(self) -> None:
         if self.playtime_scheduler is not None:
@@ -1593,6 +1818,8 @@ class App:
     def _run_playtime(self, scheduler: Scheduler) -> None:
         self._pipeline_owns_playtime = False
         self.playtime_scheduler = scheduler
+        if self.settings.auto_refresh_minutes > 0 and scheduler.fixed_seconds is None:
+            self._next_auto_refresh_at = time.monotonic() + self.settings.auto_refresh_minutes * 60.0
         self._update_controls()
         self.tabs.select(self.dashboard_tab)
         scheduler.start()
@@ -1602,6 +1829,8 @@ class App:
     def _run_ach(self, scheduler: Scheduler) -> None:
         self._pipeline_owns_ach = False
         self.ach_scheduler = scheduler
+        if self.settings.auto_refresh_minutes > 0:
+            self._next_auto_refresh_at = time.monotonic() + self.settings.auto_refresh_minutes * 60.0
         self._update_controls()
         self.tabs.select(self.dashboard_tab)
         scheduler.start()
@@ -2427,6 +2656,11 @@ class App:
                     if st_code == CLAIM_OK:
                         with self._eta_lock:
                             self.eta_stats.record_free_progress(claimed=1, processed=1)
+                        # Wake Standby / running Achievements & Playtime ~12 s after a newly claimed game
+                        if self._free_claim_refresh_at <= 0.0 and (
+                            self.playtime_scheduler is not None or self.ach_scheduler is not None
+                        ):
+                            self._free_claim_refresh_at = time.monotonic() + 12.0
                     elif st_code == CLAIM_SKIPPED:
                         with self._eta_lock:
                             self.eta_stats.record_free_progress(processed=1)
@@ -2532,6 +2766,8 @@ class App:
                         exhausted = (not self._free_scan_active and self._free_scan_complete
                                      and not remaining_now and not last_rejected)
                     next_claim_at = time.monotonic() + s.free_cooldown_minutes * 60.0
+                    if stats.claimed > 0 and (self.playtime_scheduler is not None or self.ach_scheduler is not None):
+                        self._free_claim_refresh_at = time.monotonic() + 5.0
                     ui(lambda c=self._free_session_claimed, sk=self._free_session_skipped: (
                         self.free_card_vars["free_card_claimed"].set(str(c)),
                         self.free_card_vars["free_card_skipped"].set(t("free_sub_skipped", skipped=f"{sk:,}")),
@@ -2560,11 +2796,10 @@ class App:
 
                         def _set_games(glist=loaded):
                             self._library_gen += 1
-                            self.games = glist
+                            merged = self._merge_live_library(glist)
+                            self.games = merged
                             self._invalidate_owned_cache()
-                            self.session_seconds = {}
-                            self.session_unlocked = {}
-                            self.session_ach_totals = {}
+                            self._feed_active_schedulers(merged)
                             self._render()
                         ui(_set_games)
                         self.log(t("loaded", count=len(loaded)))
@@ -2834,6 +3069,11 @@ class App:
         s.api_key = self.vars["api_key"].get().strip()
         s.steam_id = self.vars["steam_id"].get().strip()
         s.excluded = parse_excluded(self.vars["excluded"].get())
+        s.watch_for_new_games = bool(self.vars["watch_for_new_games"].get())
+        try:
+            s.auto_refresh_minutes = max(0, min(int(str(self.vars["auto_refresh_minutes"].get()).strip()), 1440))
+        except (KeyError, ValueError):
+            pass
         s.unlock_achievements = False
         s.cleanup_steam_leftovers = bool(self.vars["cleanup_steam_leftovers"].get())
         self._sync_free_vars_to_settings()

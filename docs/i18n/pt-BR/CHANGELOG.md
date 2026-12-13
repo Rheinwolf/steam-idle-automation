@@ -4,6 +4,15 @@
 
 Todas as alterações relevantes deste projeto são documentadas neste arquivo. O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o projeto usa [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [0.20.0] – 2026-12-14
+
+### Adicionado
+- **Atualização automática (ao iniciar e em execução) + Modo Standby / Pausa para novos jogos:**
+  - **Biblioteca atualizada ao iniciar:** Clicar em **▶ Iniciar** em **⏱ Tempo de jogo** ou **🏆 Conquistas** sempre recarrega sua biblioteca Steam (incluindo o progresso de conquistas).
+  - **Atualização periódica ao vivo (`auto_refresh_minutes`, padrão `3 min`, `0 = desativado`):** Enquanto ativo ou em standby, atualiza a biblioteca em segundo plano e enfileira novos jogos automaticamente.
+  - **Despertar imediato pelo Free Packages:** Quando **🎁 Free Packages** adiciona novos jogos, uma atualização automática desperta **🏆 Conquistas** e **⏱ Tempo de jogo** na hora.
+  - **Modo Standby / Pausa (`watch_for_new_games`, ativo por padrão):** Ao concluir todos os jogos abertos, permanece em **⏸ Standby** (selo âmbar + contagem regressiva) aguardando novos jogos até clicar em **■ Parar**. **Recarregar** agora também funciona ao vivo.
+
 ## [0.19.0] – 2026-12-14
 
 ### Adicionado
