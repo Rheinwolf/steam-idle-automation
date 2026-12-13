@@ -119,8 +119,11 @@ def select_achievement_games(games: Iterable[Game], done: set[int], settings: Se
 
 
 def worker_command(appid: int, seconds: float, achievements: bool, dll: Optional[str],
-                   stop_file: Optional[str], achievements_only: bool = False) -> list[str]:
-    cmd = [sys.executable, "-m", "steam_idle.worker", "--appid", str(appid),
+                   stop_file: Optional[str], achievements_only: bool = False,
+                   frozen: Optional[bool] = None) -> list[str]:
+    is_exe = bool(getattr(sys, "frozen", False)) if frozen is None else frozen
+    prefix = [sys.executable, "--worker"] if is_exe else [sys.executable, "-m", "steam_idle.worker"]
+    cmd = [*prefix, "--appid", str(appid),
            "--minutes", f"{seconds / 60:.4f}", "--parent-pid", str(os.getpid())]
     if achievements_only:
         cmd.append("--achievements-only")
@@ -201,7 +204,8 @@ class Job:
         self.final_status: Optional[str] = None
         self.achievements: Optional[tuple[int, int]] = None  # (newly unlocked, total)
         env = environment_for(game.appid)
-        env["PYTHONPATH"] = str(SRC_DIR) + os.pathsep + env.get("PYTHONPATH", "")
+        if not getattr(sys, "frozen", False):
+            env["PYTHONPATH"] = str(SRC_DIR) + os.pathsep + env.get("PYTHONPATH", "")
         env["PYTHONIOENCODING"] = "utf-8"
         env["PYTHONUNBUFFERED"] = "1"
         self.process = subprocess.Popen(

@@ -1,16 +1,73 @@
-"""Settings (config.json) and progress (done.json) stored next to start.bat."""
+"""Settings (config.json) and progress (done.json) stored in the app or user data folder."""
 
 from __future__ import annotations
 
 import json
 import os
+import sys
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
+from typing import Optional
 
+APP_NAME = "Steam Idle Automation"
 ROOT = Path(__file__).resolve().parent.parent.parent
-CONFIG_FILE = ROOT / "config.json"
-DONE_FILE = ROOT / "done.json"
-ACHIEVEMENTS_DONE_FILE = ROOT / "achievements_done.json"
+
+
+def is_frozen() -> bool:
+    """True when running inside a packaged executable (e.g. PyInstaller)."""
+    return bool(getattr(sys, "frozen", False))
+
+
+def app_dir() -> Path:
+    """Folder containing the executable (frozen) or the repository root (source)."""
+    if is_frozen():
+        return Path(sys.executable).resolve().parent
+    return ROOT
+
+
+def _is_writable(folder: Path) -> bool:
+    try:
+        folder.mkdir(parents=True, exist_ok=True)
+        probe = folder / f".write_test_{os.getpid()}"
+        probe.write_text("", encoding="utf-8")
+        probe.unlink()
+        return True
+    except OSError:
+        return False
+
+
+def resolve_data_dir(frozen: Optional[bool] = None, executable_dir: Optional[Path] = None,
+                     appdata: Optional[str] = None, home: Optional[Path] = None,
+                     platform: Optional[str] = None) -> Path:
+    """Choose where user data (config, progress, logs) is stored.
+
+    * Source run: project root (next to ``start.bat``).
+    * Portable EXE (default when frozen and writable, or with ``portable.flag``):
+      next to the executable.
+    * Installed EXE (marked by ``installed.flag`` or in a read-only folder like
+      ``Program Files``): ``%APPDATA%\\Steam Idle Automation`` on Windows.
+    """
+    frozen = is_frozen() if frozen is None else frozen
+    if not frozen:
+        return ROOT
+    exe_dir = app_dir() if executable_dir is None else Path(executable_dir)
+    if (exe_dir / "portable.flag").is_file():
+        return exe_dir
+    if not (exe_dir / "installed.flag").is_file() and _is_writable(exe_dir):
+        return exe_dir
+    plat = sys.platform if platform is None else platform
+    home_dir = Path.home() if home is None else Path(home)
+    if plat == "win32":
+        base = Path(appdata) if appdata else Path(os.environ.get("APPDATA") or (home_dir / "AppData" / "Roaming"))
+        return base / APP_NAME
+    return home_dir / ".config" / "steam-idle-automation"
+
+
+DATA_DIR = resolve_data_dir()
+CONFIG_FILE = DATA_DIR / "config.json"
+DONE_FILE = DATA_DIR / "done.json"
+ACHIEVEMENTS_DONE_FILE = DATA_DIR / "achievements_done.json"
+LOG_FILE = DATA_DIR / "steam_idle.log"
 
 STEAM_PARALLEL_LIMIT = 32  # Steam refuses more games at the same time
 
@@ -75,6 +132,7 @@ def parse_excluded(text: str) -> list[int]:
 
 
 def _write_json(path: Path, data) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(path.suffix + ".tmp")
     tmp.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
     os.replace(tmp, path)

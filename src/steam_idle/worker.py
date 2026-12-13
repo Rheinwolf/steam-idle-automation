@@ -78,7 +78,8 @@ def parse_args(argv: Optional[list[str]] = None) -> argparse.Namespace:
 
 
 def say(appid: int, message: str) -> None:
-    print(f"[{appid}] {message}", flush=True)
+    if sys.stdout is not None:
+        print(f"[{appid}] {message}", flush=True)
 
 
 def status(appid: int, state: str, detail: str = "") -> None:
@@ -123,11 +124,18 @@ def relaunch_with_environment(argv: list[str], appid: int) -> int:
     The Steam DLL reads these variables from the process environment when it
     initializes, so they have to exist before the process starts.
     """
-    cmd = [sys.executable, "-m", "steam_idle.worker", *argv]
+    frozen = bool(getattr(sys, "frozen", False))
+    cmd = [sys.executable, "--worker", *argv] if frozen else [sys.executable, "-m", "steam_idle.worker", *argv]
     env = environment_for(appid)
-    src = str(Path(__file__).resolve().parent.parent)
-    env["PYTHONPATH"] = src + os.pathsep + env.get("PYTHONPATH", "")
-    child = subprocess.Popen(cmd, env=env)
+    if not frozen:
+        src = str(Path(__file__).resolve().parent.parent)
+        env["PYTHONPATH"] = src + os.pathsep + env.get("PYTHONPATH", "")
+    kwargs = {}
+    if sys.stdout is not None:
+        kwargs["stdout"] = sys.stdout
+    if sys.stderr is not None:
+        kwargs["stderr"] = sys.stderr
+    child = subprocess.Popen(cmd, env=env, **kwargs)
     try:
         return child.wait()
     except KeyboardInterrupt:

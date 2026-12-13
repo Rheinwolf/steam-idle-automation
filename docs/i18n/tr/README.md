@@ -6,7 +6,7 @@
 
 **Kendi** Steam kütüphanenizi tek tek işleyen ve oyunu gerçekten başlatmadan Steam'in her oyun için oynama süresi saymasını sağlayan, grafik arayüzlü (Python + Tkinter) küçük bir Windows aracı.
 
-> ⚠️ **Durum: beta (v0.0.9).** Grafik arayüzlü aracın tamamı hazır. Son rötuşlar, eksiksiz kılavuz ve isteğe bağlı `.exe` v0.3.8 sürümünde gelecek – [Yol Haritası](#yol-haritası) bölümüne bakın.
+> ⚠️ **Durum: beta (v0.1.0).** Kullanıma hazır Windows çalıştırılabilir dosyaları (kurulum ve taşınabilir `.exe`) ile tam yerel Steam kütüphane taraması hazır. Son rötuşlar ve eksiksiz kılavuz v0.3.8 sürümünde gelecek – [Yol Haritası](#yol-haritası) bölümüne bakın.
 
 ## Neler yapacak
 
@@ -45,7 +45,8 @@
 | 0.0.7 | Hedef oyun süresi: her oyun yalnızca hedefi biraz geçene kadar çalışır, en kısalar önce | ✅ |
 | 0.0.8 | “Yalnızca başarımlar” modu: oyun süresi biriktirmeden başarımları açma | ✅ |
 | 0.0.9 | Tüm kütüphane: ücretsiz lisanslar, kurulu uygulamalar/araçlar, kendi AppID'ler, filtreler, kütüphane geneli ilerleme | ✅ |
-| 0.3.8 | Son rötuşlar, eksiksiz kılavuz, isteğe bağlı `.exe` (PyInstaller) | ⏳ |
+| 0.1.0 | Tam yerel Steam kütüphanesi (`appinfo.vdf` / `packageinfo.vdf` / `localconfig.vdf`), otomatik `steam_api64.dll`, taşınabilir ve kurulum `.exe` | ✅ |
+| 0.3.8 | Son rötuşlar ve eksiksiz kılavuz | ⏳ |
 
 ## Sorumluluk reddi
 

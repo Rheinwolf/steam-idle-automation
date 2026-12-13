@@ -6,7 +6,7 @@
 
 Een kleine Windows-tool met grafische interface (Python + Tkinter) die **je eigen** Steam-bibliotheek afwerkt en Steam voor elk spel speeltijd laat tellen – zonder dat het spel echt start.
 
-> ⚠️ **Status: bèta (v0.0.9).** De complete tool met grafische interface is klaar. Afwerking, een volledige handleiding en een optionele `.exe` volgen in v0.3.8 – zie de [Roadmap](#roadmap).
+> ⚠️ **Status: bèta (v0.1.0).** Kant-en-klare Windows-bestanden (installer en portable `.exe`) en de volledige lokale Steam-bibliotheekscan zijn klaar. Afwerking en volledige handleiding volgen in v0.3.8 – zie de [Roadmap](#roadmap).
 
 ## Wat het gaat doen
 
@@ -45,7 +45,8 @@ Een kleine Windows-tool met grafische interface (Python + Tkinter) die **je eige
 | 0.0.7 | Doelspeeltijd: elke game loopt alleen tot net voorbij het doel, kortste eerst | ✅ |
 | 0.0.8 | Modus ‘Alleen prestaties’: prestaties ontgrendelen zonder speeltijd te verzamelen | ✅ |
 | 0.0.9 | Hele bibliotheek: gratis licenties, geïnstalleerde apps/tools, eigen AppID's, filters, voortgang over alles | ✅ |
-| 0.3.8 | Afwerking, volledige handleiding, optionele `.exe` (PyInstaller) | ⏳ |
+| 0.1.0 | Volledige lokale Steam-bibliotheek (`appinfo.vdf` / `packageinfo.vdf` / `localconfig.vdf`), automatische `steam_api64.dll`, portable & installer `.exe` | ✅ |
+| 0.3.8 | Afwerking en volledige handleiding | ⏳ |
 
 ## Disclaimer
 

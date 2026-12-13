@@ -13,11 +13,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from steam_idle.config import Settings, load_done, load_settings, parse_excluded, save_done, save_settings  # noqa: E402
+from steam_idle.config import (APP_NAME, ROOT as CFG_ROOT, Settings, load_done, load_settings,  # noqa: E402
+                               parse_excluded, resolve_data_dir, save_done, save_settings)
 from steam_idle.library import Game, LibraryError, parse_owned_games  # noqa: E402
 from steam_idle.scheduler import (SKIP_DONE, SKIP_EXCLUDED, SKIP_PLAYTIME, Scheduler,  # noqa: E402
                                   MODE_ACHIEVEMENTS, SKIP_NO_STATS, estimate_remaining, reaches_target,
-                                  run_seconds, select_achievement_games, select_games)
+                                  run_seconds, select_achievement_games, select_games, worker_command)
 
 CC = shutil.which("gcc") or shutil.which("cc")
 
@@ -49,6 +50,36 @@ class ConfigTests(unittest.TestCase):
             path = Path(tmp) / "done.json"
             save_done({3, 1}, path)
             self.assertEqual(load_done(path), {1, 3})
+
+    def test_resolve_data_dir_modes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            exe_dir = Path(tmp) / "app"
+            exe_dir.mkdir()
+            appdata = Path(tmp) / "Roaming"
+            home = Path(tmp) / "Home"
+            # Source run stays in project root
+            self.assertEqual(resolve_data_dir(frozen=False), CFG_ROOT)
+            # Writable frozen folder defaults to portable (next to the exe)
+            self.assertEqual(resolve_data_dir(frozen=True, executable_dir=exe_dir, appdata=str(appdata),
+                                              home=home, platform="win32"), exe_dir)
+            # installed.flag switches to %APPDATA%\Steam Idle Automation on Windows
+            (exe_dir / "installed.flag").write_text("", encoding="utf-8")
+            self.assertEqual(resolve_data_dir(frozen=True, executable_dir=exe_dir, appdata=str(appdata),
+                                              home=home, platform="win32"), appdata / APP_NAME)
+            self.assertEqual(resolve_data_dir(frozen=True, executable_dir=exe_dir, appdata="",
+                                              home=home, platform="linux"), home / ".config" / "steam-idle-automation")
+            # portable.flag overrides installed.flag
+            (exe_dir / "portable.flag").write_text("", encoding="utf-8")
+            self.assertEqual(resolve_data_dir(frozen=True, executable_dir=exe_dir, appdata=str(appdata),
+                                              home=home, platform="win32"), exe_dir)
+
+    def test_worker_command_frozen_vs_source(self):
+        src_cmd = worker_command(480, 120, False, None, None, frozen=False)
+        self.assertEqual(src_cmd[:3], [sys.executable, "-m", "steam_idle.worker"])
+        exe_cmd = worker_command(480, 120, True, "foo.dll", "stop", frozen=True)
+        self.assertEqual(exe_cmd[:2], [sys.executable, "--worker"])
+        self.assertIn("--achievements", exe_cmd)
+        self.assertIn("foo.dll", exe_cmd)
 
 
 class LibraryTests(unittest.TestCase):
