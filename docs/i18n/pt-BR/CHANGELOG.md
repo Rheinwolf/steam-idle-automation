@@ -4,6 +4,17 @@
 
 Todas as alterações relevantes deste projeto são documentadas neste arquivo. O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o projeto usa [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [0.15.0] – 2026-12-13
+
+### Adicionado
+- **Visão ao vivo detalhada em 🎁 Free Packages:** tabela colorida de 6 colunas com motivo/detalhe, barra de progresso e banner de cooldown.
+- **Ordenação `🏆 Mais conquistas primeiro`:** busca a contagem exata de conquistas e ordena em ordem decrescente.
+- **Botão ✔ Testar sessão:** valida `sessionid` e `steamLoginSecure` em `store.steampowered.com/account/licenses/`.
+
+### Corrigido
+- **Sessão real com `CookieJar`:** corrige o loop 302 que fazia todas as páginas serem puladas.
+- **Detecção confiável do cooldown (50/h):** reconhece HTTP 429, códigos 53/84 e 3 rejeições seguidas sem gravar falhas em `claimed_free.json`.
+
 ## [0.14.0] – 2026-12-13
 
 ### Adicionado

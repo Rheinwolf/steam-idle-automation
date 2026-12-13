@@ -4,6 +4,17 @@
 
 Bu projedeki tüm önemli değişiklikler bu dosyada belgelenir. Biçim [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) standardını izler ve proje [Anlamsal Sürümleme](https://semver.org/lang/tr/) kullanır.
 
+## [0.15.0] – 2026-12-13
+
+### Eklendi
+- **🎁 Ücretsiz Paketler sekmesinde ayrıntılı canlı genel bakış:** neden/ayrıntı gösteren 6 sütunlu renkli canlı tablo, ilerleme çubuğu ve bekleme bandı.
+- **`🏆 Önce en çok başarım` sıralaması:** ücretsiz oyunların kesin başarım sayısını alıp azalan sırada ekler.
+- **✔ Oturumu test et düğmesi:** `store.steampowered.com/account/licenses/` üzerinden çerezleri doğrular.
+
+### Düzeltildi
+- **Gerçek `CookieJar` oturumu:** mağaza sayfalarının atlanmasına yol açan 302 yönlendirme döngüsü düzeltildi.
+- **Güvenilir 50/saat bekleme algılama:** HTTP 429, 53/84 kodları ve art arda 3 reddi bekleme olarak algılar ve `claimed_free.json` içine kalıcı olarak gömmez.
+
 ## [0.14.0] – 2026-12-13
 
 ### Eklendi

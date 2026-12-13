@@ -4,6 +4,17 @@
 
 Alle noemenswaardige wijzigingen in dit project worden in dit bestand vastgelegd. Het formaat volgt [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/) en het project gebruikt [Semantic Versioning](https://semver.org/lang/nl/).
 
+## [0.15.0] – 2026-12-13
+
+### Toegevoegd
+- **Uitgebreid live-overzicht in 🎁 Free Packages:** 6-koloms kleurtabel met exacte reden/detail, voortgangsbalk en cooldown-banner.
+- **Sortering `🏆 Meeste achievements eerst`:** haalt exacte achievement-aantallen op en sorteert aflopend.
+- **Knop ✔ Sessie testen:** controleert `sessionid` + `steamLoginSecure` op `store.steampowered.com/account/licenses/`.
+
+### Opgelost
+- **Echte `CookieJar`-sessie:** verhelpt de 302-redirectlus waardoor winkelpagina's werden overgeslagen.
+- **Betrouwbare 50/uur cooldown-detectie:** herkent HTTP 429, codes 53/84 en 3 opeenvolgende weigeringen zonder ze blijvend in `claimed_free.json` te verbergen.
+
 ## [0.14.0] – 2026-12-13
 
 ### Toegevoegd

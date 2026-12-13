@@ -4,6 +4,19 @@
 
 Alle wichtigen Änderungen an diesem Projekt werden in dieser Datei dokumentiert. Das Format folgt [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), und das Projekt verwendet [Semantic Versioning](https://semver.org/lang/de/).
 
+## [0.15.0] – 2026-12-13
+
+### Hinzugefügt
+- **Detaillierte Live-Übersicht im Tab 🎁 Free Packages:**
+  - Farbcodierte 6-Spalten-Tabelle (`Spiel / Paket`, `App / SubID`, `🏆 Achievements`, `Quelle`, `Status`, `Grund / Detail`) mit Live-Updates direkt in der Zeile (`○ Wartet` → `⏳ Prüfe…` → `▶ Füge hinzu…` → `✔ Hinzugefügt` / `● Vorhanden` / `⏸ Cooldown` / `– Übersprungen` / `✖ Fehler`), Fortschrittsbalken und deutlichem Cooldown-Banner.
+- **Sortierung `🏆 Meiste Achievements zuerst` (Standard bei Achievement-Presets):**
+  - Lädt in ~2 Sek. die exakte Achievement-Anzahl auch für noch nicht besessene Gratis-Spiele (`GetTopAchievementsForGames` per Batch bzw. öffentliche Global-API ohne Key) und sortiert strikt absteigend.
+- **Button ✔ Session prüfen & automatische Vorab-Prüfung:** Prüft `sessionid` + `steamLoginSecure` gegen `store.steampowered.com/account/licenses/`, zeigt den eingeloggten Accountnamen an und übernimmt automatisch eine aktuelle `g_sessionID`.
+
+### Behoben
+- **Echtes `CookieJar` statt statischem Cookie-Header (behebt 302-Weiterleitungsschleife):** Steam-Store-Seiten liefern jetzt zuverlässig `200 OK` und jede eingeloggte F2P-Seite löst ihre echte `AddFreeLicense(subid)` auf.
+- **Zuverlässige Cooldown-Erkennung (50/Std.-Limit):** Erkennt HTTP 429, `success == 84`, `purchaseresultdetail` / `purchase_result_detail == 53`, deutsche & englische Limit-Meldungen sowie 3 aufeinanderfolgende Ablehnungen (z. B. HTTP 500) als Cooldown – ohne abgelehnte Titel dauerhaft in `claimed_free.json` zu sperren.
+
 ## [0.14.0] – 2026-12-13
 
 ### Hinzugefügt

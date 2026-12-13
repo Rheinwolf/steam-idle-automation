@@ -1,19 +1,22 @@
-"""Steam Free Packages search, SteamDB SubID import, and rate-limited claiming.
+"""Steam Free Packages search, SteamDB SubID import, achievement ranking, and claiming.
 
 Discovers free Steam items through Valve's public Store search endpoint with
 detailed category/feature filters (All packages, All without Demos, Without Demos
-+ Achievements, Games + Achievements, or any custom combination), or imports
-SubID lists pasted from SteamDB (https://steamdb.info/freepackages/).
++ Achievements, Games + Achievements, or any custom combination), ranks them
+optionally by highest achievement count descending, or imports SubID lists pasted
+from SteamDB (https://steamdb.info/freepackages/).
 
-Claiming uses Steam's own ``AddFreeLicense`` web endpoint with the user's
-``sessionid`` + ``steamLoginSecure`` cookies and respects Valve's 50 packages/hour
-limit with automatic cooldowns in a background thread (never paused like a
-background browser tab).
+Claiming uses a proper ``http.cookiejar.CookieJar`` session against Valve's
+``AddFreeLicense`` web endpoint with the user's ``sessionid`` +
+``steamLoginSecure`` cookies and respects Valve's 50 packages/hour limit with
+accurate cooldown detection and automatic background waiting.
 """
 
 from __future__ import annotations
 
+import concurrent.futures
 import html as html_mod
+import http.cookiejar
 import json
 import re
 import threading
@@ -27,12 +30,17 @@ from typing import Callable, Iterable, Optional
 
 STORE_SEARCH_URL = "https://store.steampowered.com/search/results/"
 STORE_APP_URL = "https://store.steampowered.com/app/{appid}/"
+STORE_LICENSES_URL = "https://store.steampowered.com/account/licenses/"
 STORE_APPDETAILS_URL = "https://store.steampowered.com/api/appdetails"
 ADD_FREE_LICENSE_URL = "https://store.steampowered.com/freelicense/addfreelicense/{subid}"
 CHECKOUT_FREE_LICENSE_URL = "https://store.steampowered.com/checkout/addfreelicense"
+TOP_ACHIEVEMENTS_URL = "https://api.steampowered.com/IPlayerService/GetTopAchievementsForGames/v1/"
+GLOBAL_ACH_PCT_URL = "https://api.steampowered.com/ISteamUserStats/GetGlobalAchievementPercentagesForApp/v2/"
 
-USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
-AGE_COOKIES = "birthtime=568022401; wants_mature_content=1; lastagecheckage=1-0-1988; Steam_Language=english"
+USER_AGENT = (
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+    "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+)
 
 # Steam Store category1 codes (content types)
 CAT_GAMES = 998
@@ -46,7 +54,12 @@ CAT_MODS = 997
 FEAT_ACHIEVEMENTS = 22
 FEAT_TRADING_CARDS = 29
 
+# Special client-side sort key for descending achievement count
+SORT_MOST_ACHIEVEMENTS = "achievements_desc"
+
 # Claim result status codes
+CLAIM_CHECKING = "checking"
+CLAIM_CLAIMING = "claiming"
 CLAIM_OK = "claimed"
 CLAIM_OWNED = "already_owned"
 CLAIM_RATE_LIMITED = "rate_limited"
@@ -59,6 +72,7 @@ STEAM_FREE_HOURLY_LIMIT = 50
 DEFAULT_BATCH_SIZE = 45
 DEFAULT_COOLDOWN_MINUTES = 61
 DEFAULT_REQUEST_DELAY = 1.5
+CONSECUTIVE_ERRORS_FOR_COOLDOWN = 3
 
 _ROW_RE = re.compile(
     r'<a\b([^>]*\bclass="[^"]*\bsearch_result_row\b[^"]*"[^>]*)>(.*?)</a>',
@@ -83,10 +97,10 @@ class FreeSearchFilter:
     include_software: bool = True
     include_soundtracks: bool = False
     include_mods: bool = False
-    only_achievements: bool = False
+    only_achievements: bool = True
     only_trading_cards: bool = False
     term: str = ""
-    sort_by: str = ""  # "" = relevance, "Released_DESC" = newest, "Reviews_DESC" = top rated
+    sort_by: str = SORT_MOST_ACHIEVEMENTS  # "" | "achievements_desc" | "Released_DESC" | "Reviews_DESC"
     skip_owned: bool = True
 
     def all_types_selected(self) -> bool:
@@ -127,9 +141,9 @@ class FreeSearchFilter:
         }
         if self.term.strip():
             params["term"] = self.term.strip()
-        if self.sort_by.strip():
+        # Client-side sort key (achievements_desc) is applied after fetching exact achievement counts
+        if self.sort_by.strip() and self.sort_by.strip() != SORT_MOST_ACHIEVEMENTS:
             params["sort_by"] = self.sort_by.strip()
-        # When all 6 content types are ticked, omit category1 so Steam returns literally ALL free packages
         if not self.all_types_selected():
             cats = self.selected_category1()
             if cats:
@@ -146,25 +160,25 @@ def preset_filter(name: str) -> FreeSearchFilter:
         return FreeSearchFilter(
             include_games=True, include_demos=True, include_dlc=True,
             include_software=True, include_soundtracks=True, include_mods=True,
-            only_achievements=False,
+            only_achievements=False, sort_by="",
         )
     if name == "no_demos":
         return FreeSearchFilter(
             include_games=True, include_demos=False, include_dlc=True,
             include_software=True, include_soundtracks=True, include_mods=True,
-            only_achievements=False,
+            only_achievements=False, sort_by="",
         )
     if name == "no_demos_ach":
         return FreeSearchFilter(
             include_games=True, include_demos=False, include_dlc=True,
             include_software=True, include_soundtracks=False, include_mods=True,
-            only_achievements=True,
+            only_achievements=True, sort_by=SORT_MOST_ACHIEVEMENTS,
         )
     # "games_ach"
     return FreeSearchFilter(
         include_games=True, include_demos=False, include_dlc=False,
         include_software=False, include_soundtracks=False, include_mods=False,
-        only_achievements=True,
+        only_achievements=True, sort_by=SORT_MOST_ACHIEVEMENTS,
     )
 
 
@@ -174,6 +188,7 @@ class FreeItem:
     subid: Optional[int] = None
     name: str = ""
     source: str = "store"  # "store" | "import"
+    achievements: Optional[int] = None
 
     @property
     def display_name(self) -> str:
@@ -183,23 +198,68 @@ class FreeItem:
             return f"SubID {self.subid}"
         return f"AppID {self.appid}"
 
+    @property
+    def key(self) -> str:
+        if self.appid is not None:
+            return f"app:{self.appid}"
+        return f"sub:{self.subid}"
 
-@dataclass
+
 class SteamWebSession:
-    sessionid: str = ""
-    steam_login_secure: str = ""
+    """CookieJar-backed Steam Store HTTP session.
+
+    Using a real ``http.cookiejar.CookieJar`` is essential: ``store.steampowered.com``
+    sets auxiliary cookies (such as ``steamCountry`` or ``browserid``) via a 302
+    self-redirect on the first request. A static ``Cookie`` header overrides
+    ``HTTPCookieProcessor`` and causes an infinite 302 loop.
+    """
+
+    def __init__(self, sessionid: str = "", steam_login_secure: str = "") -> None:
+        self.sessionid = sessionid.strip()
+        self.steam_login_secure = steam_login_secure.strip()
+        self._jar: Optional[http.cookiejar.CookieJar] = None
+        self._opener: Optional[urllib.request.OpenerDirector] = None
 
     @property
     def is_configured(self) -> bool:
-        return bool(self.sessionid.strip() and self.steam_login_secure.strip())
+        return bool(self.sessionid and self.steam_login_secure)
 
-    def cookie_header(self) -> str:
-        parts = [AGE_COOKIES]
-        if self.sessionid.strip():
-            parts.append(f"sessionid={self.sessionid.strip()}")
-        if self.steam_login_secure.strip():
-            parts.append(f"steamLoginSecure={self.steam_login_secure.strip()}")
-        return "; ".join(parts)
+    def _make_cookie(self, name: str, value: str) -> http.cookiejar.Cookie:
+        return http.cookiejar.Cookie(
+            version=0, name=name, value=value, port=None, port_specified=False,
+            domain="store.steampowered.com", domain_specified=True, domain_initial_dot=False,
+            path="/", path_specified=True, secure=True, expires=None, discard=True,
+            comment=None, comment_url=None, rest={}, rfc2109=False,
+        )
+
+    def build_opener(self) -> urllib.request.OpenerDirector:
+        if self._opener is not None:
+            return self._opener
+        jar = http.cookiejar.CookieJar()
+        for name, value in (
+            ("birthtime", "568022401"),
+            ("wants_mature_content", "1"),
+            ("lastagecheckage", "1-0-1988"),
+        ):
+            jar.set_cookie(self._make_cookie(name, value))
+        if self.sessionid:
+            jar.set_cookie(self._make_cookie("sessionid", self.sessionid))
+        if self.steam_login_secure:
+            jar.set_cookie(self._make_cookie("steamLoginSecure", self.steam_login_secure))
+        self._jar = jar
+        self._opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(jar))
+        return self._opener
+
+    def current_sessionid(self) -> str:
+        """Return the latest ``sessionid`` cookie from the jar (in case Steam rotated it)."""
+        if self._jar is not None:
+            for cookie in self._jar:
+                if cookie.name == "sessionid" and cookie.value:
+                    return cookie.value
+        return self.sessionid
+
+    def open(self, req: urllib.request.Request, timeout: float = 20.0):
+        return self.build_opener().open(req, timeout=timeout)
 
 
 class FreePackagesError(RuntimeError):
@@ -266,6 +326,146 @@ def search_free_store_page(flt: FreeSearchFilter, start: int = 0, count: int = 5
     return total, items
 
 
+def fetch_free_achievement_counts(
+    appids: Iterable[int],
+    api_key: str = "",
+    steam_id: str = "",
+    stop_event: Optional[threading.Event] = None,
+    opener: Optional[Callable[..., object]] = None,
+) -> dict[int, int]:
+    """Fetch exact total achievement counts for unowned/free AppIDs.
+
+    * With a Steam Web API key + SteamID64, queries ``IPlayerService/GetTopAchievementsForGames/v1``
+      in batches of 100 (~1.5 s for 500 games).
+    * Without an API key, falls back to the public ``GetGlobalAchievementPercentagesForApp/v2``
+      endpoint in parallel.
+    """
+    unique = list(dict.fromkeys(int(a) for a in appids if int(a) > 0))
+    if not unique:
+        return {}
+    fetch = urllib.request.urlopen if opener is None else opener
+    stop = stop_event or threading.Event()
+    counts: dict[int, int] = {}
+
+    if len(api_key.strip()) == 32 and steam_id.strip().isdigit():
+        batches = [unique[i:i + 100] for i in range(0, len(unique), 100)]
+
+        def fetch_batch(batch: list[int]) -> dict[int, int]:
+            if stop.is_set():
+                return {}
+            params = [("key", api_key.strip()), ("steamid", steam_id.strip()), ("max_achievements", "1")]
+            for i, aid in enumerate(batch):
+                params.append((f"appids[{i}]", str(aid)))
+            url = TOP_ACHIEVEMENTS_URL + "?" + urllib.parse.urlencode(params)
+            req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+            try:
+                with fetch(req, timeout=20) as resp:  # type: ignore[operator]
+                    data = json.loads(resp.read().decode("utf-8", errors="replace"))
+            except (urllib.error.URLError, ValueError, TimeoutError, OSError):
+                return {}
+            out: dict[int, int] = {}
+            for entry in (data.get("response") or {}).get("games") or []:
+                aid = entry.get("appid")
+                total = entry.get("total_achievements")
+                if aid is not None and total is not None:
+                    out[int(aid)] = int(total)
+            return out
+
+        with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+            for part in pool.map(fetch_batch, batches):
+                counts.update(part)
+        return counts
+
+    # Keyless fallback: public global percentages endpoint (returns all achievement names -> exact count)
+    def fetch_one(aid: int) -> tuple[int, Optional[int]]:
+        if stop.is_set():
+            return aid, None
+        url = f"{GLOBAL_ACH_PCT_URL}?gameid={aid}"
+        req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+        try:
+            with fetch(req, timeout=12) as resp:  # type: ignore[operator]
+                data = json.loads(resp.read().decode("utf-8", errors="replace"))
+            achs = (data.get("achievementpercentages") or {}).get("achievements")
+            if isinstance(achs, list):
+                return aid, len(achs)
+        except (urllib.error.URLError, ValueError, TimeoutError, OSError):
+            pass
+        return aid, None
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
+        for aid, cnt in pool.map(fetch_one, unique):
+            if cnt is not None:
+                counts[aid] = cnt
+    return counts
+
+
+def collect_store_candidates(
+    flt: FreeSearchFilter,
+    *,
+    start_offset: int = 0,
+    pool_size: int = 200,
+    owned_appids: Optional[set[int]] = None,
+    history_appids: Optional[set[int]] = None,
+    api_key: str = "",
+    steam_id: str = "",
+    fetch_achievements: bool = False,
+    stop_event: Optional[threading.Event] = None,
+    search_fn: Callable[[FreeSearchFilter, int, int], tuple[int, list[FreeItem]]] = search_free_store_page,
+    ach_fn: Optional[Callable[[Iterable[int]], dict[int, int]]] = None,
+) -> tuple[int, list[FreeItem], int, bool]:
+    """Fetch up to ``pool_size`` store items, optionally enrich with achievement counts and rank descending.
+
+    Returns ``(total_store_matches, items, next_offset, exhausted)``.
+    """
+    stop = stop_event or threading.Event()
+    owned = owned_appids or set()
+    seen_hist = history_appids or set()
+    collected: list[FreeItem] = []
+    seen_apps: set[int] = set()
+    offset = max(0, start_offset)
+    total = 0
+    exhausted = False
+    page_size = min(100, max(25, pool_size))
+    max_pages = max(1, (pool_size // page_size) + 4)
+
+    for _ in range(max_pages):
+        if stop.is_set() or len(collected) >= pool_size:
+            break
+        total, page_items = search_fn(flt, offset, page_size)
+        if not page_items:
+            exhausted = True
+            break
+        offset += len(page_items)
+        for item in page_items:
+            if item.appid is not None:
+                if item.appid in seen_apps:
+                    continue
+                seen_apps.add(item.appid)
+                if flt.skip_owned and (item.appid in owned or item.appid in seen_hist):
+                    continue
+            collected.append(item)
+            if len(collected) >= pool_size:
+                break
+        if total > 0 and offset >= total:
+            exhausted = True
+            break
+
+    need_ach = fetch_achievements or flt.sort_by == SORT_MOST_ACHIEVEMENTS
+    if need_ach and collected and not stop.is_set():
+        appids = [it.appid for it in collected if it.appid is not None]
+        if ach_fn is not None:
+            counts = ach_fn(appids)
+        else:
+            counts = fetch_free_achievement_counts(appids, api_key=api_key, steam_id=steam_id, stop_event=stop)
+        for item in collected:
+            if item.appid is not None and item.appid in counts:
+                item.achievements = counts[item.appid]
+        if flt.sort_by == SORT_MOST_ACHIEVEMENTS:
+            collected.sort(key=lambda it: (-(it.achievements if it.achievements is not None else -1), it.display_name.lower()))
+
+    return total, collected, offset, exhausted
+
+
 def parse_subid_import(text: str) -> list[int]:
     """Parse SubIDs from a SteamDB Free Packages script, URL list, CSV, or plain numbers.
 
@@ -303,7 +503,42 @@ def parse_subid_import(text: str) -> list[int]:
     return found
 
 
-# -- SubID resolution & claiming ---------------------------------------------
+# -- session verification, SubID resolution & claiming -----------------------
+
+def verify_session(session: SteamWebSession,
+                   opener: Optional[Callable[..., object]] = None) -> tuple[bool, str]:
+    """Check whether ``sessionid`` + ``steamLoginSecure`` are logged into ``store.steampowered.com``.
+
+    Also refreshes ``session.sessionid`` from ``g_sessionID`` if Steam rotated it.
+    Returns ``(ok, account_name_or_reason)``.
+    """
+    if not session.is_configured:
+        return False, "sessionid / steamLoginSecure missing"
+    req = urllib.request.Request(
+        STORE_LICENSES_URL,
+        headers={"User-Agent": USER_AGENT, "Referer": "https://store.steampowered.com/"},
+    )
+    fetch = session.open if opener is None else opener
+    try:
+        with fetch(req, timeout=20) as resp:  # type: ignore[operator]
+            final_url = str(getattr(resp, "geturl", lambda: "")())
+            if "/login" in final_url.lower():
+                return False, "redirected to login"
+            page = resp.read().decode("utf-8", errors="replace")
+    except urllib.error.HTTPError as exc:
+        return False, f"HTTP {exc.code}"
+    except (urllib.error.URLError, TimeoutError, OSError) as exc:
+        return False, str(exc)
+
+    if "account_pulldown" not in page:
+        return False, "not signed in (cookies expired or invalid)"
+    sess_m = re.search(r'g_sessionID\s*=\s*"([0-9a-fA-F]+)"', page)
+    if sess_m:
+        session.sessionid = sess_m.group(1)
+    user_m = re.search(r'id="account_pulldown"[^>]*>([^<]+)<', page)
+    name = html_mod.unescape(user_m.group(1)).strip() if user_m else "Steam"
+    return True, name
+
 
 def extract_free_subid_from_store_html(page_html: str) -> tuple[Optional[int], str]:
     """Parse a logged-in Steam app page for ownership or its free-license SubID."""
@@ -328,24 +563,21 @@ def resolve_free_subid(appid: int, session: SteamWebSession,
     """Find the claimable free ``subid`` for ``appid``.
 
     Returns ``(subid, status)`` where ``status`` is ``"ok"``, ``"already_owned"``,
-    ``"auth_error"``, ``"no_free_sub"``, or ``"error"``.
+    ``"auth_error"``, ``"rate_limited"``, ``"no_free_sub"``, or ``"error"``.
     """
-    fetch = urllib.request.urlopen if opener is None else opener
-    # 1. Authenticated app page (renders AddFreeLicense(subid) even for F2P games without store packages)
+    fetch = session.open if opener is None else opener
     req = urllib.request.Request(
         STORE_APP_URL.format(appid=appid),
-        headers={
-            "User-Agent": USER_AGENT,
-            "Cookie": session.cookie_header(),
-            "Referer": "https://store.steampowered.com/",
-        },
+        headers={"User-Agent": USER_AGENT, "Referer": "https://store.steampowered.com/"},
     )
     try:
         with fetch(req, timeout=20) as resp:  # type: ignore[operator]
-            final_url = getattr(resp, "geturl", lambda: "")()
-            if "/login" in str(final_url).lower():
+            final_url = str(getattr(resp, "geturl", lambda: "")())
+            if "/login" in final_url.lower():
                 return None, CLAIM_AUTH_ERROR
             page = resp.read().decode("utf-8", errors="replace")
+        if "account_pulldown" not in page and "login_btn_signin" in page.lower():
+            return None, CLAIM_AUTH_ERROR
         subid, status = extract_free_subid_from_store_html(page)
         if subid is not None or status == CLAIM_OWNED:
             return subid, status
@@ -357,15 +589,19 @@ def resolve_free_subid(appid: int, session: SteamWebSession,
     except (urllib.error.URLError, TimeoutError, OSError):
         return None, CLAIM_ERROR
 
-    # 2. Fallback: public appdetails JSON (for free DLCs / promotional zero-price packages)
+    # Fallback: public appdetails JSON (for free DLCs / zero-price packages; skip PC Café licenses)
     url = f"{STORE_APPDETAILS_URL}?appids={appid}&cc=us&l=en"
     req2 = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    fetch_pub = urllib.request.urlopen if opener is None else opener
     try:
-        with fetch(req2, timeout=20) as resp2:  # type: ignore[operator]
+        with fetch_pub(req2, timeout=20) as resp2:  # type: ignore[operator]
             data = json.loads(resp2.read().decode("utf-8", errors="replace"))
         app_data = (data.get(str(appid)) or {}).get("data") or {}
         for pg in app_data.get("package_groups") or []:
             for sub in pg.get("subs") or []:
+                opt_text = str(sub.get("option_text") or "").lower()
+                if "café" in opt_text or "cafe" in opt_text:
+                    continue
                 if sub.get("is_free_license") or sub.get("price_in_cents_with_discount") == 0:
                     pid = sub.get("packageid")
                     if pid:
@@ -378,12 +614,26 @@ def resolve_free_subid(appid: int, session: SteamWebSession,
     return None, "no_free_sub"
 
 
+def _extract_result_detail(obj: dict) -> Optional[int]:
+    for key in ("purchaseresultdetail", "purchase_result_detail"):
+        val = obj.get(key)
+        if val is not None:
+            try:
+                return int(val)
+            except (TypeError, ValueError):
+                pass
+    return None
+
+
 def _interpret_claim_response(body: str, http_code: int = 200, final_url: str = "") -> tuple[str, str]:
-    """Classify Valve's response to ``addfreelicense``."""
+    """Classify Valve's response to ``addfreelicense`` (EN + DE, JSON + HTML)."""
     if http_code == 429:
-        return CLAIM_RATE_LIMITED, "HTTP 429 (rate limit)"
+        return CLAIM_RATE_LIMITED, "HTTP 429 (Steam rate limit)"
     if http_code in (401, 403) or "/login" in final_url.lower():
         return CLAIM_AUTH_ERROR, f"HTTP {http_code} (login required)"
+    if http_code >= 500:
+        return CLAIM_ERROR, f"HTTP {http_code} (Steam rejected – possible cooldown)"
+
     trimmed = body.strip()
     if trimmed:
         try:
@@ -391,67 +641,79 @@ def _interpret_claim_response(body: str, http_code: int = 200, final_url: str = 
         except ValueError:
             parsed = None
         if isinstance(parsed, list):
-            # Steam's /freelicense/addfreelicense/<subid> returns `[]` (empty array) on clean success!
+            # Steam's /freelicense/addfreelicense/<subid> returns `[]` on clean success!
             if not parsed:
                 return CLAIM_OK, "added"
             first = parsed[0] if isinstance(parsed[0], dict) else {}
-            detail = first.get("purchaseresultdetail")
+            detail = _extract_result_detail(first)
             if detail in (0, None):
                 return CLAIM_OK, "added"
             if detail == 9:
-                return CLAIM_OWNED, "already owned"
+                return CLAIM_OWNED, "already owned (code 9)"
             if detail == 53:
                 return CLAIM_RATE_LIMITED, "rate limited (code 53)"
-            return CLAIM_SKIPPED, f"result detail {detail}"
+            if detail == 24:
+                return CLAIM_SKIPPED, "base game required (code 24)"
+            return CLAIM_ERROR, f"result detail {detail}"
         if isinstance(parsed, dict):
             success = parsed.get("success")
-            detail = parsed.get("purchaseresultdetail")
-            if detail == 53:
-                return CLAIM_RATE_LIMITED, "rate limited (code 53)"
+            detail = _extract_result_detail(parsed)
+            if success == 84 or detail == 53:
+                return CLAIM_RATE_LIMITED, f"rate limited (success={success}, detail={detail})"
             if detail == 9:
-                return CLAIM_OWNED, "already owned"
+                return CLAIM_OWNED, "already owned (code 9)"
+            if detail == 24:
+                return CLAIM_SKIPPED, "base game required (code 24)"
             if success in (1, True) and detail in (0, None):
                 return CLAIM_OK, "added"
             if parsed.get("error"):
                 err = str(parsed["error"])
                 low_err = err.lower()
-                if "too many" in low_err or "rate" in low_err or "limit" in low_err:
+                if any(k in low_err for k in ("too many", "rate", "limit", "try again later",
+                                              "zu viele", "später erneut", "versuche es später",
+                                              "problem adding", "problem beim hinzufügen")):
                     return CLAIM_RATE_LIMITED, err
-                if "already" in low_err:
+                if any(k in low_err for k in ("already", "bereits")):
                     return CLAIM_OWNED, err
-                if "log in" in low_err or "sign in" in low_err or "session" in low_err:
+                if any(k in low_err for k in ("log in", "sign in", "session", "anmeld")):
                     return CLAIM_AUTH_ERROR, err
-                return CLAIM_SKIPPED, err
+                if any(k in low_err for k in ("base game", "basisspiel", "requires ownership")):
+                    return CLAIM_SKIPPED, err
+                return CLAIM_ERROR, err
+            if success is not None and success not in (1, True):
+                return CLAIM_ERROR, f"Steam error (success={success}, detail={detail})"
 
     low = trimmed.lower()
-    if "too many" in low or "rate limit" in low or "try again later" in low:
-        return CLAIM_RATE_LIMITED, "rate limited"
-    if "already own" in low or "already in your steam library" in low:
+    if any(k in low for k in ("too many", "rate limit", "try again later", "zu viele",
+                              "später erneut", "versuchen sie es später", "versuche es später")):
+        return CLAIM_RATE_LIMITED, "Steam rate limit / cooldown"
+    if any(k in low for k in ("already own", "already in your steam library",
+                              "bereits in ihrer steam-bibliothek", "besitzen dieses produkt bereits")):
         return CLAIM_OWNED, "already owned"
-    if "please sign in" in low or "must be logged in" in low or "login_btn_signin" in low:
+    if any(k in low for k in ("please sign in", "must be logged in", "login_btn_signin", "bitte melden sie sich an")):
         return CLAIM_AUTH_ERROR, "session expired"
-    if "has been added to your account" in low or "add_free_license_success" in low:
+    if any(k in low for k in ("base game", "basisspiel", "requires ownership", "benötigt das hauptspiel")):
+        return CLAIM_SKIPPED, "base game required"
+    if any(k in low for k in ("has been added to your account", "add_free_license_success",
+                              "wurde ihrem account hinzugefügt", "ihrem steam-account hinzugefügt")):
         return CLAIM_OK, "added"
+    if any(k in low for k in ("there was a problem adding this product", "es gab ein problem beim hinzufügen")):
+        return CLAIM_ERROR, "Steam rejected request (possible 50/h cooldown)"
     if http_code == 200 and not trimmed:
         return CLAIM_OK, "added"
-    return CLAIM_SKIPPED, f"HTTP {http_code}"
+    return CLAIM_ERROR, f"unexpected HTTP {http_code}"
 
 
 def claim_free_license(subid: int, session: SteamWebSession,
                        opener: Optional[Callable[..., object]] = None) -> tuple[str, str]:
-    """Claim one free package ``subid`` using the user's Steam web session cookies.
-
-    Calls Valve's ``/freelicense/addfreelicense/<subid>`` endpoint (matching
-    ``store.steampowered.com``'s own ``AddFreeLicense`` JS) with a fallback to
-    ``/checkout/addfreelicense``.
-    """
+    """Claim one free package ``subid`` using the CookieJar-backed Steam web session."""
     if not session.is_configured:
         return CLAIM_AUTH_ERROR, "sessionid / steamLoginSecure missing"
 
-    fetch = urllib.request.urlopen if opener is None else opener
+    fetch = session.open if opener is None else opener
+    sid = session.current_sessionid()
     headers = {
         "User-Agent": USER_AGENT,
-        "Cookie": session.cookie_header(),
         "Referer": "https://store.steampowered.com/account/licenses/",
         "Origin": "https://store.steampowered.com",
         "X-Requested-With": "XMLHttpRequest",
@@ -459,50 +721,54 @@ def claim_free_license(subid: int, session: SteamWebSession,
     }
 
     # Primary endpoint used by Steam's main.js AddFreeLicense()
-    body_bytes = urllib.parse.urlencode({"ajax": "true", "sessionid": session.sessionid.strip()}).encode("utf-8")
+    body_bytes = urllib.parse.urlencode({"ajax": "true", "sessionid": sid}).encode("utf-8")
     req = urllib.request.Request(ADD_FREE_LICENSE_URL.format(subid=subid), data=body_bytes, headers=headers, method="POST")
     try:
         with fetch(req, timeout=20) as resp:  # type: ignore[operator]
             text = resp.read().decode("utf-8", errors="replace")
-            status, detail = _interpret_claim_response(text, getattr(resp, "status", 200),
-                                                       str(getattr(resp, "geturl", lambda: "")()))
-            if status != CLAIM_SKIPPED:
+            status, detail = _interpret_claim_response(
+                text, getattr(resp, "status", 200), str(getattr(resp, "geturl", lambda: "")())
+            )
+            if status in (CLAIM_OK, CLAIM_OWNED, CLAIM_RATE_LIMITED, CLAIM_AUTH_ERROR, CLAIM_SKIPPED):
                 return status, detail
+            primary_err = detail
     except urllib.error.HTTPError as exc:
         err_body = ""
         try:
             err_body = exc.read().decode("utf-8", errors="replace")
         except Exception:
             pass
-        if exc.code == 429:
-            return CLAIM_RATE_LIMITED, "HTTP 429"
-        if exc.code in (401, 403):
-            return CLAIM_AUTH_ERROR, f"HTTP {exc.code}"
-        if exc.code not in (404, 405):
-            return _interpret_claim_response(err_body, exc.code)
+        st, det = _interpret_claim_response(err_body, exc.code)
+        if st in (CLAIM_RATE_LIMITED, CLAIM_AUTH_ERROR, CLAIM_OWNED, CLAIM_SKIPPED):
+            return st, det
+        if exc.code >= 500:
+            return CLAIM_ERROR, det
+        primary_err = det
     except (urllib.error.URLError, TimeoutError, OSError) as exc:
         return CLAIM_ERROR, str(exc)
 
     # Fallback endpoint (/checkout/addfreelicense)
     fb_bytes = urllib.parse.urlencode({
         "action": "add_to_cart",
-        "sessionid": session.sessionid.strip(),
+        "sessionid": sid,
         "subid": str(subid),
     }).encode("utf-8")
     req2 = urllib.request.Request(CHECKOUT_FREE_LICENSE_URL, data=fb_bytes, headers=headers, method="POST")
     try:
         with fetch(req2, timeout=20) as resp2:  # type: ignore[operator]
             text2 = resp2.read().decode("utf-8", errors="replace")
-            return _interpret_claim_response(text2, getattr(resp2, "status", 200),
-                                             str(getattr(resp2, "geturl", lambda: "")()))
+            return _interpret_claim_response(
+                text2, getattr(resp2, "status", 200), str(getattr(resp2, "geturl", lambda: "")())
+            )
     except urllib.error.HTTPError as exc:
-        if exc.code == 429:
-            return CLAIM_RATE_LIMITED, "HTTP 429"
-        if exc.code in (401, 403):
-            return CLAIM_AUTH_ERROR, f"HTTP {exc.code}"
-        return CLAIM_SKIPPED, f"HTTP {exc.code}"
+        err_body2 = ""
+        try:
+            err_body2 = exc.read().decode("utf-8", errors="replace")
+        except Exception:
+            pass
+        return _interpret_claim_response(err_body2, exc.code)
     except (urllib.error.URLError, TimeoutError, OSError) as exc:
-        return CLAIM_ERROR, str(exc)
+        return CLAIM_ERROR, primary_err or str(exc)
 
 
 # -- claimed history persistence ---------------------------------------------
@@ -533,7 +799,7 @@ def save_claimed(history: ClaimedHistory, path: Path) -> None:
     tmp.replace(path)
 
 
-# -- batch claim engine (rate-limit aware, never pauses in background) -------
+# -- batch claim engine (rate-limit aware, transparent per-item status) ------
 
 @dataclass
 class BatchClaimStats:
@@ -542,6 +808,7 @@ class BatchClaimStats:
     skipped: int = 0
     errors: int = 0
     rate_limited: bool = False
+    rate_limit_reason: str = ""
     auth_error: bool = False
     exhausted: bool = False
     next_store_offset: int = 0
@@ -557,6 +824,7 @@ def claim_free_batch(
     history: ClaimedHistory,
     *,
     imported_subids: Optional[list[int]] = None,
+    preloaded_items: Optional[list[FreeItem]] = None,
     use_store_search: bool = True,
     batch_size: int = DEFAULT_BATCH_SIZE,
     request_delay: float = DEFAULT_REQUEST_DELAY,
@@ -564,19 +832,24 @@ def claim_free_batch(
     stop_event: Optional[threading.Event] = None,
     log: Callable[[str], None] = lambda _m: None,
     on_progress: Optional[Callable[[BatchClaimStats, str], None]] = None,
+    on_item_event: Optional[Callable[[FreeItem, str, str], None]] = None,
     save_history: Optional[Callable[[ClaimedHistory], None]] = None,
     search_fn: Callable[[FreeSearchFilter, int, int], tuple[int, list[FreeItem]]] = search_free_store_page,
     resolve_fn: Callable[[int, SteamWebSession], tuple[Optional[int], str]] = resolve_free_subid,
     claim_fn: Callable[[int, SteamWebSession], tuple[str, str]] = claim_free_license,
 ) -> BatchClaimStats:
-    """Claim up to ``batch_size`` new free packages from imported SubIDs and/or Steam Store search.
+    """Claim up to ``batch_size`` new free packages with full per-item status and cooldown detection.
 
-    Respects ``stop_event``, Steam's 50/hour rate limit, and skips all already-owned
-    or previously processed AppIDs/SubIDs.
+    * Emits ``on_item_event(item, status, detail)`` for every processed candidate so the UI
+      overview stays 100 % transparent.
+    * Never buries rate-limited or transient-error items in ``history``.
+    * Detects Valve's 50/hour cooldown both from explicit rate-limit signals (HTTP 429,
+      code 53/84, EN/DE messages) and from 3 consecutive rejections on valid SubIDs.
     """
     stats = BatchClaimStats(next_store_offset=max(0, start_offset))
     stop = stop_event or threading.Event()
     limit = max(1, min(int(batch_size), STEAM_FREE_HOURLY_LIMIT))
+    consecutive_errors = 0
 
     def sleep_coop(seconds: float) -> None:
         if seconds <= 0:
@@ -596,39 +869,58 @@ def claim_free_batch(
         if on_progress is not None:
             on_progress(stats, current)
 
+    def emit(item: FreeItem, status: str, detail: str) -> None:
+        if on_item_event is not None:
+            on_item_event(item, status, detail)
+
     def handle_one(item: FreeItem) -> bool:
-        """Process one candidate. Returns False when the batch must abort (rate limit / auth / stop)."""
+        nonlocal consecutive_errors
         if stop.is_set():
             return False
         if flt.skip_owned:
             if item.subid is not None and (item.subid in owned_subids or item.subid in history.subids):
                 stats.already_owned += 1
+                emit(item, CLAIM_OWNED, "already in library / history")
                 return True
             if item.appid is not None and (item.appid in owned_appids or item.appid in history.appids):
                 stats.already_owned += 1
+                emit(item, CLAIM_OWNED, "already in library / history")
                 return True
 
         subid = item.subid
         if subid is None and item.appid is not None:
-            notify(f"{item.display_name} …")
+            emit(item, CLAIM_CHECKING, "resolving free SubID …")
+            notify(f"Checking {item.display_name} …")
             resolved, rstatus = resolve_fn(item.appid, session)
             if rstatus == CLAIM_AUTH_ERROR:
                 stats.auth_error = True
-                log("Free Packages: Steam web session expired or invalid – please update sessionid / steamLoginSecure.")
+                emit(item, CLAIM_AUTH_ERROR, "session expired / invalid")
+                log("Free Packages: Steam web session expired or invalid – please refresh sessionid / steamLoginSecure.")
                 return False
             if rstatus == CLAIM_RATE_LIMITED:
                 stats.rate_limited = True
-                log("Free Packages: Steam rate limit reached while resolving SubID – switching to cooldown.")
+                stats.rate_limit_reason = "HTTP 429 while reading store page"
+                emit(item, CLAIM_RATE_LIMITED, stats.rate_limit_reason)
+                log(f"Free Packages: Cooldown detected ({stats.rate_limit_reason}).")
                 return False
             if rstatus == CLAIM_OWNED:
                 stats.already_owned += 1
                 history.appids.add(item.appid)
                 persist()
+                emit(item, CLAIM_OWNED, "already in Steam library")
+                return True
+            if rstatus == CLAIM_ERROR:
+                stats.errors += 1
+                emit(item, CLAIM_ERROR, "store page network error")
+                log(f"Free Packages: store lookup failed for {item.display_name} (App {item.appid}) – will retry later.")
+                sleep_coop(request_delay)
                 return True
             if resolved is None:
                 stats.skipped += 1
                 history.appids.add(item.appid)
                 persist()
+                emit(item, CLAIM_SKIPPED, "no free SubID on store page")
+                log(f"Free Packages: skipped {item.display_name} (App {item.appid}) – no claimable free SubID.")
                 return True
             subid = resolved
             item.subid = subid
@@ -636,15 +928,20 @@ def claim_free_batch(
                 stats.already_owned += 1
                 history.appids.add(item.appid)
                 persist()
+                emit(item, CLAIM_OWNED, f"SubID {subid} already owned")
                 return True
 
         if subid is None:
             stats.skipped += 1
+            emit(item, CLAIM_SKIPPED, "no SubID")
             return True
 
-        notify(f"{item.display_name} (SubID {subid})")
+        emit(item, CLAIM_CLAIMING, f"AddFreeLicense({subid}) …")
+        notify(f"Adding {item.display_name} (SubID {subid}) …")
         status, detail = claim_fn(subid, session)
+
         if status == CLAIM_OK:
+            consecutive_errors = 0
             stats.claimed += 1
             stats.claimed_items.append(item)
             history.subids.add(subid)
@@ -653,60 +950,101 @@ def claim_free_batch(
                 history.appids.add(item.appid)
                 owned_appids.add(item.appid)
             persist()
-            log(f"Free Packages: + {item.display_name} (SubID {subid}) [{stats.claimed}/{limit}]")
-            notify(f"+ {item.display_name}")
+            emit(item, CLAIM_OK, f"SubID {subid} added")
+            log(f"Free Packages: ✔ + {item.display_name} (SubID {subid}) [{stats.claimed}/{limit}]")
+            notify(f"✔ + {item.display_name}")
             sleep_coop(request_delay)
             return True
+
         if status == CLAIM_OWNED:
+            consecutive_errors = 0
             stats.already_owned += 1
             history.subids.add(subid)
             owned_subids.add(subid)
             if item.appid is not None:
                 history.appids.add(item.appid)
             persist()
+            emit(item, CLAIM_OWNED, detail)
             return True
+
         if status == CLAIM_RATE_LIMITED:
             stats.rate_limited = True
-            log(f"Free Packages: Steam rate limit reached ({detail}) – pausing for cooldown.")
+            stats.rate_limit_reason = detail
+            emit(item, CLAIM_RATE_LIMITED, detail)
+            log(f"Free Packages: ⏸ Steam Cooldown detected ({detail}) – switching to cooldown timer.")
             return False
+
         if status == CLAIM_AUTH_ERROR:
             stats.auth_error = True
-            log(f"Free Packages: Steam session invalid/expired ({detail}).")
+            emit(item, CLAIM_AUTH_ERROR, detail)
+            log(f"Free Packages: ✖ Steam session invalid/expired ({detail}).")
             return False
-        if status == CLAIM_ERROR:
-            stats.errors += 1
-            log(f"Free Packages: error for {item.display_name} (SubID {subid}): {detail}")
-            sleep_coop(request_delay)
+
+        if status == CLAIM_SKIPPED:
+            consecutive_errors = 0
+            stats.skipped += 1
+            history.subids.add(subid)
+            if item.appid is not None:
+                history.appids.add(item.appid)
+            persist()
+            emit(item, CLAIM_SKIPPED, detail)
+            log(f"Free Packages: skipped {item.display_name} (SubID {subid}): {detail}")
+            sleep_coop(min(0.5, request_delay))
             return True
-        # CLAIM_SKIPPED (unavailable, region locked, requires base game, etc.)
-        stats.skipped += 1
-        history.subids.add(subid)
-        if item.appid is not None:
-            history.appids.add(item.appid)
-        persist()
-        sleep_coop(min(0.5, request_delay))
+
+        # CLAIM_ERROR (HTTP 500, generic Steam failure, network error): do NOT save to history!
+        stats.errors += 1
+        consecutive_errors += 1
+        emit(item, CLAIM_ERROR, detail)
+        log(f"Free Packages: ✖ {item.display_name} (SubID {subid}): {detail}")
+        if consecutive_errors >= CONSECUTIVE_ERRORS_FOR_COOLDOWN:
+            stats.rate_limited = True
+            stats.rate_limit_reason = f"{consecutive_errors} consecutive Steam rejections ({detail}) – likely 50/h cooldown"
+            emit(item, CLAIM_RATE_LIMITED, stats.rate_limit_reason)
+            log(f"Free Packages: ⏸ {stats.rate_limit_reason}.")
+            return False
+        sleep_coop(request_delay)
         return True
 
     # 1. Process imported SubIDs first (e.g. pasted from SteamDB Free Packages)
     if imported_subids is not None:
         remaining_imports = False
-        for idx, sid in enumerate(imported_subids):
+        for sid in imported_subids:
             if stop.is_set():
                 return stats
             if stats.claimed >= limit:
                 remaining_imports = True
                 break
-            ok = handle_one(FreeItem(subid=sid, source="import"))
-            if not ok:
+            if not handle_one(FreeItem(subid=sid, source="import")):
                 return stats
-        if not use_store_search:
+        if not use_store_search and preloaded_items is None:
             if not remaining_imports:
                 stats.exhausted = True
             return stats
         if stats.claimed >= limit:
             return stats
 
-    # 2. Stream pages from Valve's public Steam Store free search
+    # 2. Process preloaded ranked queue (e.g. sorted descending by achievement count)
+    if preloaded_items is not None:
+        remaining_preloaded = False
+        while preloaded_items and not stop.is_set():
+            if stats.claimed >= limit:
+                remaining_preloaded = True
+                break
+            item = preloaded_items[0]
+            ok = handle_one(item)
+            if not ok:
+                # Keep rate-limited / auth-error item at the head so it retries after cooldown!
+                return stats
+            preloaded_items.pop(0)
+        if not use_store_search:
+            if not remaining_preloaded and not preloaded_items:
+                stats.exhausted = True
+            return stats
+        if stats.claimed >= limit:
+            return stats
+
+    # 3. Stream remaining pages from Valve's public Steam Store free search
     if not use_store_search or (not flt.selected_category1() and not flt.all_types_selected()):
         stats.exhausted = True
         return stats
@@ -726,14 +1064,10 @@ def claim_free_batch(
             stats.next_store_offset = offset
             break
         for idx, item in enumerate(page_items):
-            if stop.is_set():
+            if stop.is_set() or stats.claimed >= limit:
                 stats.next_store_offset = offset + idx
                 return stats
-            if stats.claimed >= limit:
-                stats.next_store_offset = offset + idx
-                return stats
-            ok = handle_one(item)
-            if not ok:
+            if not handle_one(item):
                 stats.next_store_offset = offset + idx
                 return stats
         offset += len(page_items)

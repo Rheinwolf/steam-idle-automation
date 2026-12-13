@@ -15,22 +15,26 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 from steam_idle.config import Settings, load_settings, save_settings
 from steam_idle.freepackages import (
     CLAIM_AUTH_ERROR,
+    CLAIM_ERROR,
     CLAIM_OK,
     CLAIM_OWNED,
     CLAIM_RATE_LIMITED,
     CLAIM_SKIPPED,
+    SORT_MOST_ACHIEVEMENTS,
     ClaimedHistory,
     FreeItem,
     FreeSearchFilter,
     SteamWebSession,
     _interpret_claim_response,
     claim_free_batch,
+    collect_store_candidates,
     extract_free_subid_from_store_html,
     load_claimed,
     parse_search_results_html,
     parse_subid_import,
     preset_filter,
     save_claimed,
+    verify_session,
 )
 from steam_idle.library import read_owned_package_ids
 
@@ -124,10 +128,103 @@ class FreePackagesTests(unittest.TestCase):
         self.assertEqual(_interpret_claim_response("[]", 200)[0], CLAIM_OK)
         self.assertEqual(_interpret_claim_response('[{"purchaseresultdetail": 9}]', 200)[0], CLAIM_OWNED)
         self.assertEqual(_interpret_claim_response('[{"purchaseresultdetail": 53}]', 200)[0], CLAIM_RATE_LIMITED)
+        self.assertEqual(_interpret_claim_response('{"success": 84}', 200)[0], CLAIM_RATE_LIMITED)
+        self.assertEqual(_interpret_claim_response('{"success": 2, "purchase_result_detail": 53}', 200)[0], CLAIM_RATE_LIMITED)
+        self.assertEqual(_interpret_claim_response('{"success": 2, "purchase_result_detail": 24}', 200)[0], CLAIM_SKIPPED)
         self.assertEqual(_interpret_claim_response("{}", 429)[0], CLAIM_RATE_LIMITED)
+        self.assertEqual(_interpret_claim_response("Server error", 500)[0], CLAIM_ERROR)
+        self.assertEqual(_interpret_claim_response("Zu viele Anfragen, bitte versuchen Sie es später erneut.", 200)[0], CLAIM_RATE_LIMITED)
         self.assertEqual(_interpret_claim_response("<html>login</html>", 200, "https://store.steampowered.com/login/")[0], CLAIM_AUTH_ERROR)
         self.assertEqual(_interpret_claim_response('{"success": 1}', 200)[0], CLAIM_OK)
         self.assertEqual(_interpret_claim_response('{"error": "You already own this item"}', 200)[0], CLAIM_OWNED)
+
+    def test_consecutive_errors_trigger_cooldown_and_do_not_bury_subids(self) -> None:
+        session = SteamWebSession("s", "l")
+        history = ClaimedHistory()
+        queue = [
+            FreeItem(appid=1, subid=101, name="A"),
+            FreeItem(appid=2, subid=102, name="B"),
+            FreeItem(appid=3, subid=103, name="C"),
+            FreeItem(appid=4, subid=104, name="D"),
+        ]
+        events: list[tuple[str, str]] = []
+        stats = claim_free_batch(
+            preset_filter("all"),
+            session,
+            set(),
+            set(),
+            history,
+            preloaded_items=queue,
+            use_store_search=False,
+            request_delay=0.0,
+            on_item_event=lambda it, st, _d: events.append((it.name, st)),
+            claim_fn=lambda *_: (CLAIM_ERROR, "HTTP 500"),
+        )
+        self.assertTrue(stats.rate_limited)
+        self.assertEqual(stats.errors, 3)
+        self.assertEqual(history.subids, set())  # NEVER buried in history!
+        self.assertIn(("C", CLAIM_RATE_LIMITED), events)
+        # Item C (where cooldown triggered) and D stay in queue to retry after cooldown
+        self.assertEqual([it.subid for it in queue], [103, 104])
+
+    def test_collect_store_candidates_sorts_by_most_achievements_desc(self) -> None:
+        flt = preset_filter("no_demos_ach")
+        self.assertEqual(flt.sort_by, SORT_MOST_ACHIEVEMENTS)
+        self.assertNotIn("sort_by", flt.to_query_params())
+
+        def fake_search(_flt, start, _count):
+            all_items = [
+                FreeItem(appid=10, name="Low"),
+                FreeItem(appid=20, name="Huge"),
+                FreeItem(appid=30, name="Medium"),
+                FreeItem(appid=40, name="Owned"),
+            ]
+            return len(all_items), all_items[start:]
+
+        total, items, _off, exhausted = collect_store_candidates(
+            flt,
+            pool_size=10,
+            owned_appids={40},
+            search_fn=fake_search,
+            ach_fn=lambda ids: {10: 5, 20: 512, 30: 88},
+        )
+        self.assertEqual(total, 4)
+        self.assertTrue(exhausted)
+        self.assertEqual([(it.appid, it.achievements) for it in items], [(20, 512), (30, 88), (10, 5)])
+
+    def test_verify_session_and_cookie_jar(self) -> None:
+        sess = SteamWebSession("old_sess", "fake_login")
+        sess.build_opener()
+        self.assertEqual(sess.current_sessionid(), "old_sess")
+
+        class FakeResp:
+            def __init__(self, html: str, url: str = "https://store.steampowered.com/account/licenses/") -> None:
+                self._html = html
+                self._url = url
+            def read(self) -> bytes:
+                return self._html.encode("utf-8")
+            def geturl(self) -> str:
+                return self._url
+            def __enter__(self):
+                return self
+            def __exit__(self, *a):
+                return False
+
+        ok, name = verify_session(
+            sess,
+            opener=lambda req, timeout=20: FakeResp(
+                '<span id="account_pulldown">Rheinwolf</span><script>g_sessionID = "abcdef123456";</script>'
+            ),
+        )
+        self.assertTrue(ok)
+        self.assertEqual(name, "Rheinwolf")
+        self.assertEqual(sess.sessionid, "abcdef123456")
+
+        ok2, _reason = verify_session(
+            sess,
+            opener=lambda req, timeout=20: FakeResp("<html>login</html>", "https://store.steampowered.com/login/"),
+        )
+        self.assertFalse(ok2)
 
     def test_claim_free_batch_import_store_rate_limit_and_history(self) -> None:
         session = SteamWebSession("sess123", "login456")
