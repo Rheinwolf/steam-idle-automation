@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import concurrent.futures
 import json
 import re
 import struct
@@ -14,6 +15,7 @@ from pathlib import Path
 from typing import Iterable, Mapping, Optional
 
 API_URL = "https://api.steampowered.com/IPlayerService/GetOwnedGames/v1/"
+TOP_ACHIEVEMENTS_URL = "https://api.steampowered.com/IPlayerService/GetTopAchievementsForGames/v1/"
 
 
 # Where a title comes from
@@ -52,10 +54,18 @@ class Game:
     playtime_minutes: int = 0
     has_stats: bool = True  # False when Steam says the game has no stats/achievements
     kind: str = KIND_GAME
+    achievements_unlocked: int = 0
+    achievements_total: Optional[int] = None  # None = not loaded yet; 0 = confirmed no achievements
 
     @property
     def playtime_hours(self) -> float:
         return self.playtime_minutes / 60
+
+    @property
+    def has_achievements(self) -> bool:
+        if self.achievements_total is not None:
+            return self.achievements_total > 0
+        return self.has_stats
 
 
 def parse_owned_games(payload: dict) -> list[Game]:
@@ -103,6 +113,75 @@ def fetch_owned_games(api_key: str, steam_id: str, timeout: float = 30.0, free_s
     except ValueError as exc:
         raise LibraryError("The Steam Web API sent an invalid answer.") from exc
     return parse_owned_games(payload)
+
+
+def parse_achievement_progress(payload: dict) -> dict[int, tuple[int, int]]:
+    """Parse ``IPlayerService/GetTopAchievementsForGames`` into ``{appid: (unlocked, total)}``."""
+    games = payload.get("response", {}).get("games")
+    if not isinstance(games, list):
+        return {}
+    progress: dict[int, tuple[int, int]] = {}
+    for entry in games:
+        try:
+            appid = int(entry["appid"])
+            total = max(0, int(entry.get("total_achievements", 0)))
+            unlocked = len(entry.get("achievements") or ())
+        except (KeyError, TypeError, ValueError):
+            continue
+        progress[appid] = (min(unlocked, total) if total > 0 else 0, total)
+    return progress
+
+
+def fetch_achievement_progress(api_key: str, steam_id: str, appids: Iterable[int],
+                               batch_size: int = 100, timeout: float = 30.0,
+                               max_workers: int = 6,
+                               log=lambda message: None) -> dict[int, tuple[int, int]]:
+    """Fetch ``(unlocked, total)`` achievement counts in batches of 100 titles."""
+    unique = list(dict.fromkeys(int(a) for a in appids if int(a) > 0))
+    if not unique or not api_key.strip() or not steam_id.strip():
+        return {}
+    batches = [unique[i:i + batch_size] for i in range(0, len(unique), batch_size)]
+
+    def _fetch_batch(batch: list[int]) -> dict[int, tuple[int, int]]:
+        params: dict[str, object] = {
+            "key": api_key.strip(),
+            "steamid": steam_id.strip(),
+            "max_achievements": 10000,
+        }
+        for idx, appid in enumerate(batch):
+            params[f"appids[{idx}]"] = appid
+        query = urllib.parse.urlencode(params)
+        req = urllib.request.Request(f"{TOP_ACHIEVEMENTS_URL}?{query}",
+                                     headers={"User-Agent": "steam-idle-automation"})
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as answer:
+                payload = json.loads(answer.read().decode("utf-8"))
+            return parse_achievement_progress(payload)
+        except (urllib.error.URLError, TimeoutError, OSError, ValueError) as exc:
+            log(f"Achievement progress batch skipped: {exc}")
+            return {}
+
+    result: dict[int, tuple[int, int]] = {}
+    workers = max(1, min(max_workers, len(batches)))
+    with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
+        for part in pool.map(_fetch_batch, batches):
+            result.update(part)
+    return result
+
+
+def apply_achievement_progress(games: Iterable[Game],
+                               progress: Mapping[int, tuple[int, int]]) -> list[Game]:
+    """Return a copy of ``games`` enriched with fetched ``(unlocked, total)`` counts."""
+    out: list[Game] = []
+    for game in games:
+        counts = progress.get(game.appid)
+        if counts is None:
+            out.append(game)
+        else:
+            unlocked, total = counts
+            out.append(replace(game, achievements_unlocked=unlocked, achievements_total=total,
+                               has_stats=(total > 0)))
+    return out
 
 
 # -- installed apps and tools ---------------------------------------------------

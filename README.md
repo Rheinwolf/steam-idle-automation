@@ -4,7 +4,7 @@
 
 A small Windows tool with a graphical interface (Python + Tkinter) that works through **your own** Steam library and lets Steam count playtime for each game – without actually starting the game.
 
-> ⚠️ **Status: beta (v0.1.3).** Ready-to-use Windows executables (Installer & Portable `.exe`), complete local Steam library scan, achievement pacing and shared `Documents\Steam Idle Automation` settings are ready. Final polish and a full manual follow in v0.3.8 – see the [Roadmap](#roadmap).
+> ⚠️ **Status: beta (v0.1.4).** Ready-to-use Windows executables (Installer & Portable `.exe`), complete local Steam library scan, playtime & achievements overviews, achievement pacing and shared `Documents\Steam Idle Automation` settings are ready. Final polish and a full manual follow in v0.3.8 – see the [Roadmap](#roadmap).
 
 ## What it will do
 
@@ -48,6 +48,7 @@ A small Windows tool with a graphical interface (Python + Tkinter) that works th
 | 0.0.9 | Whole library: free licenses, installed apps/tools, own AppIDs, filters, library-wide progress | ✅ |
 | 0.1.0 | Complete local Steam library (`appinfo.vdf` / `packageinfo.vdf` / `localconfig.vdf`), auto `steam_api64.dll`, Portable & Installer `.exe` | ✅ |
 | 0.1.3 | Achievement pacing (max per game + delay in seconds) & selectable shared data folder (`Documents\Steam Idle Automation`) | ✅ |
+| 0.1.4 | Complete Achievements overview (`unlocked / total`, progress bars, open & finished games, live updates) | ✅ |
 | 0.3.8 | Polishing and full manual | ⏳ |
 
 ## For developers

@@ -11,10 +11,13 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from steam_idle.config import Settings  # noqa: E402
 from steam_idle.library import (KIND_APP, KIND_EXTRA, KIND_FREE, KIND_GAME, STEAMID64_BASE, Game,  # noqa: E402
-                                find_steam_folder, installed_apps, library_folders, local_steam_library,
-                                merge_library, read_appinfo, read_local_playtimes, read_packageinfo)
-from steam_idle.progress import (ROW_DONE, ROW_EXCLUDED, ROW_FILTERED, ROW_OPEN, ROW_RUNNING,  # noqa: E402
-                                 ROW_WAITING, build_view)
+                                apply_achievement_progress, find_steam_folder, installed_apps,
+                                library_folders, local_steam_library, merge_library,
+                                parse_achievement_progress, read_appinfo, read_local_playtimes,
+                                read_packageinfo)
+from steam_idle.progress import (ROW_DONE, ROW_EXCLUDED, ROW_FILTERED, ROW_NO_ACHIEVEMENTS,  # noqa: E402
+                                 ROW_OPEN, ROW_RUNNING, ROW_WAITING, build_achievement_view,
+                                 build_view)
 from steam_idle.scheduler import JobView, SKIP_FILTERED, Snapshot, passes_filter, select_games  # noqa: E402
 
 
@@ -228,6 +231,44 @@ class ViewTests(unittest.TestCase):
         view = build_view([Game(1, "a"), Game(2, "b")], Settings(skip_above_hours=0, excluded=[]), {1}, None)
         self.assertEqual({r.appid: r.state for r in view.rows}, {1: ROW_DONE, 2: ROW_OPEN})
         self.assertAlmostEqual(view.fraction, 0.5)
+
+    def test_achievement_progress_parse_and_view(self):
+        payload = {"response": {"games": [
+            {"appid": 1, "total_achievements": 10, "achievements": [{"bit": 0}] * 4},
+            {"appid": 2, "total_achievements": 20, "achievements": [{"bit": 0}] * 15},
+            {"appid": 3, "total_achievements": 5, "achievements": [{"bit": 0}] * 5},
+            {"appid": 4, "total_achievements": 10, "achievements": []},
+            {"appid": 5, "total_achievements": 0},
+        ]}}
+        parsed = parse_achievement_progress(payload)
+        self.assertEqual(parsed, {1: (4, 10), 2: (15, 20), 3: (5, 5), 4: (0, 10), 5: (0, 0)})
+
+        games = apply_achievement_progress([
+            Game(1, "running"), Game(2, "open_high"), Game(3, "done"),
+            Game(4, "open_low"), Game(5, "zero_ach"), Game(6, "no_stats", has_stats=False),
+            Game(7, "excluded"), Game(8, "filtered_tool", kind=KIND_APP),
+        ], parsed)
+        self.assertFalse(next(g for g in games if g.appid == 5).has_achievements)
+
+        s = Settings(excluded=[7], include_apps=False)
+        snap = Snapshot([JobView(1, "running", "achievements", 5, 10, 15, unlocked_now=2, achievements_total=10)],
+                        [], [], 0, 1, 10, completed_unlocked={4: 1})
+        view = build_achievement_view(games, s, set(), snap, session_unlocked={4: 2}, active=True)
+        states = {r.appid: r.state for r in view.rows}
+        self.assertEqual(states, {
+            1: ROW_RUNNING, 2: ROW_OPEN, 3: ROW_DONE, 4: ROW_OPEN,
+            5: ROW_NO_ACHIEVEMENTS, 6: ROW_NO_ACHIEVEMENTS,
+            7: ROW_EXCLUDED, 8: ROW_FILTERED,
+        })
+        # Order: running (1), open closest-to-100% first (2: 75%, then 4: 30%), done (3), no_ach (5,6), excluded (7), filtered (8)
+        self.assertEqual([r.appid for r in view.rows][:4], [1, 2, 4, 3])
+        by_id = {r.appid: r for r in view.rows}
+        self.assertEqual((by_id[1].unlocked, by_id[1].total_achievements), (6, 10))  # 4 + 2 live
+        self.assertEqual((by_id[4].unlocked, by_id[4].total_achievements), (3, 10))  # 0 + 2 session + 1 completed
+        # Counted: 1 (6/10=0.6), 2 (15/20=0.75), 3 (5/5=1.0), 4 (3/10=0.3) -> 4 counted, 1 done
+        self.assertEqual((view.counted, view.done), (4, 1))
+        self.assertEqual((view.unlocked_total, view.achievements_total), (29, 45))
+        self.assertAlmostEqual(view.fraction, (0.6 + 0.75 + 1.0 + 0.3) / 4)
 
 
 if __name__ == "__main__":
