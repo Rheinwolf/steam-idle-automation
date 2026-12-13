@@ -4,6 +4,13 @@
 
 Alle wichtigen Änderungen an diesem Projekt werden in dieser Datei dokumentiert. Das Format folgt [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), und das Projekt verwendet [Semantic Versioning](https://semver.org/lang/de/).
 
+## [0.21.0] – 2026-12-14
+
+### Behoben
+- **Free-Packages-Scan bricht nach ein paar Tausend Einträgen nicht mehr ab (`src/steam_idle/freepackages.py`):**
+  - **Automatisches `HTTP 429`-Weiterlaufen mit Live-Countdown:** Steams Store-Suche drosselt nach ~20–30 Seiten für 1–3 Minuten (zuvor brach der Scan nach 30 Sek. Backoff ab). Der Scanner speichert den Cache sofort, drosselt sein Seitentempo adaptiv (`0,4 Sek.` Basis), wartet das Rate-Limit automatisch ab (`15 s → 30 s → 60 s …`) inkl. Live-Countdown in der Statuszeile und läuft nahtlos bis 100 % durch.
+  - **Wiederherstellung bei `5xx`, `IncompleteRead` & leeren Zwischenseiten:** Fängt jetzt `http.client.HTTPException` ab, wiederholt transiente Netzwerk-/JSON-Fehler sowie leere Seiten mitten im Katalog automatisch (statt den Scan verfrüht als „komplett“ zu beenden) und verhindert lautlose Abbrüche im UI-Thread.
+
 ## [0.20.0] – 2026-12-14
 
 ### Hinzugefügt

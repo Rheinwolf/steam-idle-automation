@@ -6,7 +6,7 @@
 
 Ein kleines Windows-Tool mit grafischer Oberfläche (Python + Tkinter), das **deine eigene** Steam-Bibliothek abarbeitet und Steam für jedes Spiel Spielzeit zählen lässt – ohne dass das Spiel wirklich startet.
 
-> ⚠️ **Status: Beta (v0.20.0).** Fertige Windows-Programme (Installer & Portable-`.exe`), vollständiger lokaler Bibliotheks-Scan, Spielzeit- & Achievements-Gesamtübersicht, Achievement-Tempo und gemeinsamer Speicherort `Dokumente\Steam Idle Automation` sind fertig. Feinschliff und vollständige Anleitung folgen in v1.0.0 – siehe [Fahrplan](#fahrplan).
+> ⚠️ **Status: Beta (v0.21.0).** Fertige Windows-Programme (Installer & Portable-`.exe`), vollständiger lokaler Bibliotheks-Scan, Spielzeit- & Achievements-Gesamtübersicht, Achievement-Tempo und gemeinsamer Speicherort `Dokumente\Steam Idle Automation` sind fertig. Feinschliff und vollständige Anleitung folgen in v1.0.0 – siehe [Fahrplan](#fahrplan).
 
 ## Was es können wird
 
@@ -74,6 +74,7 @@ Ein kleines Windows-Tool mit grafischer Oberfläche (Python + Tkinter), das **de
 | 0.18.0 | **Lernende ETA in allen 3 Modi (`eta_stats.json`):** Restdauer & Fertig-Zeitpunkt für Spielzeit, Achievements & Free Packages (mit grober Startschätzung & mehrtägiger Rhythmus-Kalibrierung, die immer genauer wird) + Live-Scan-ETA | ✅ |
 | 0.19.0 | **Virtualisierte Komplett-Listen (`VirtualTable`, 60 FPS für 66.000+ Einträge):** Altes 450-Zeilen-Limit entfernt – alle geladenen Free Packages inkl. `#`-Rangspalte & Live-Zeilenbereich scrollbar + virtualisierte Spielzeit-/Achievement-Tabelle & `packageinfo.vdf`-Cache | ✅ |
 | 0.20.0 | **Auto-Aktualisierung (Start & im Lauf) + Standby-Modus:** Lädt beim Start immer frisch, aktualisiert im Lauf regelmäßig (Standard 3 Min.) sowie direkt nach Free-Packages-Claims und wartet nach Abschluss in **⏸ Standby** auf neue Spiele bis zum manuellen Stop | ✅ |
+| 0.21.0 | **Ausfallsicherer 100-%-Free-Packages-Scanner:** Automatisches `HTTP 429`-Abwarten mit Live-Countdown & adaptivem Tempo sowie Auto-Retry bei `5xx` / Timeouts / `IncompleteRead` & leeren Zwischenseiten, damit Scans über 10.000–66.000+ Pakete ohne Abbruch bis 100 % durchlaufen | ✅ |
 | 1.0.0 | Feinschliff und vollständige Anleitung | ⏳ |
 
 ## Haftungsausschluss

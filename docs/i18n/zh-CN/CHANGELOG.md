@@ -4,6 +4,13 @@
 
 本项目的所有重要变更都记录在此文件中。格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，项目采用[语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [0.21.0] – 2026-12-14
+
+### 修复
+- **修复 Free Packages 扫描在数千条后意外停止的问题（`src/steam_idle/freepackages.py`）：**
+  - **带实时倒计时的 `HTTP 429` 自动续扫：** 触发 Steam 商店搜索限流时立即保存缓存、动态放缓翻页节奏（基础 `0.4 秒`），自动耐心等待限流解除（`15 秒 → 30 秒 → 60 秒 …`）并在状态栏显示倒计时，无缝跑满 100 %。
+  - **`5xx`、`IncompleteRead` 与中途空页自动恢复：** 捕获 `http.client.HTTPException`，自动重试临时网络/JSON 故障及目录中途空响应，杜绝扫描静默中断。
+
 ## [0.20.0] – 2026-12-14
 
 ### 新增

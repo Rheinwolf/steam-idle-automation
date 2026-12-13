@@ -4,6 +4,13 @@
 
 Todas as alterações relevantes deste projeto são documentadas neste arquivo. O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o projeto usa [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [0.21.0] – 2026-12-14
+
+### Corrigido
+- **A varredura de Free Packages não para mais após alguns milhares de itens (`src/steam_idle/freepackages.py`):**
+  - **Retomada automática após `HTTP 429` com contagem regressiva:** Salva o cache imediatamente, ajusta o ritmo adaptativamente (`0,4 s` base), aguarda o limite do Steam (`15 s → 30 s → 60 s …`) com contagem regressiva ao vivo e continua até 100 %.
+  - **Recuperação de `5xx`, `IncompleteRead` e páginas vazias:** Captura `http.client.HTTPException`, repete automaticamente falhas temporárias de rede/JSON e páginas vazias no meio do catálogo sem encerrar a varredura silenciosamente.
+
 ## [0.20.0] – 2026-12-14
 
 ### Adicionado

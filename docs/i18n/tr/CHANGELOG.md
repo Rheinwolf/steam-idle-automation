@@ -4,6 +4,13 @@
 
 Bu projedeki tüm önemli değişiklikler bu dosyada belgelenir. Biçim [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) standardını izler ve proje [Anlamsal Sürümleme](https://semver.org/lang/tr/) kullanır.
 
+## [0.21.0] – 2026-12-14
+
+### Düzeltildi
+- **Free Packages taraması artık birkaç bin öğeden sonra durmuyor (`src/steam_idle/freepackages.py`):**
+  - **Canlı geri sayımlı `HTTP 429` otomatik devamı:** Önbelleği hemen kaydeder, sayfa hızını uyarlar (`0,4 sn` taban), Steam hız sınırını canlı geri sayımla (`15 sn → 30 sn → 60 sn …`) bekler ve %100’e kadar otomatik devam eder.
+  - **`5xx`, `IncompleteRead` ve boş ara sayfa kurtarması:** `http.client.HTTPException` hatalarını yakalar, geçici ağ/JSON hatalarını ve katalog ortasındaki boş sayfaları otomatik yeniden dener.
+
 ## [0.20.0] – 2026-12-14
 
 ### Eklendi

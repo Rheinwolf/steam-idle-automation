@@ -4,6 +4,13 @@
 
 Alle noemenswaardige wijzigingen in dit project worden in dit bestand vastgelegd. Het formaat volgt [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/) en het project gebruikt [Semantic Versioning](https://semver.org/lang/nl/).
 
+## [0.21.0] – 2026-12-14
+
+### Opgelost
+- **Free Packages-scan stopt niet meer na een paar duizend items (`src/steam_idle/freepackages.py`):**
+  - **Automatisch hervatten bij `HTTP 429` met live aftelklok:** Slaat de cache direct op, past het paginatempo adaptief aan (`0,4 s` basis), wacht de Steam-limiet automatisch af (`15 s → 30 s → 60 s …`) met live aftelklok en gaat door tot 100 %.
+  - **Herstel bij `5xx`, `IncompleteRead` en lege tussenpagina’s:** Vangt `http.client.HTTPException` op, herprobeert tijdelijke netwerk-/JSON-fouten en lege pagina’s midden in de catalogus zonder stil af te breken.
+
 ## [0.20.0] – 2026-12-14
 
 ### Toegevoegd

@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.21.0] – 2026-12-14
+
+### Fixed
+- **Free Packages scanner no longer stops after a few thousand items (`src/steam_idle/freepackages.py`):**
+  - **Patient `HTTP 429` auto-resume with live countdown:** Valve's Store search rate-limits rapid requests after ~20–30 pages for 1–3 minutes (which previously exceeded the 30 s backoff cap and aborted the scan). The scanner now saves the cache immediately, slows page pacing adaptively (`0.4 s` base, gently backing off after 429s), waits out Valve's rate limit automatically (`15 s → 30 s → 60 s …`) with a live status countdown, and resumes seamlessly until 100 % complete (or manual Pause).
+  - **Transient network, `IncompleteRead` & mid-catalog empty-page recovery:** Now catches `http.client.HTTPException` (e.g. `IncompleteRead`), retries `5xx` / timeout / truncated-JSON responses automatically, retries empty pages received mid-catalog instead of falsely marking the scan complete early, and catches any unexpected scan exception in the UI worker so scans never terminate silently.
+
 ## [0.20.0] – 2026-12-14
 
 ### Added

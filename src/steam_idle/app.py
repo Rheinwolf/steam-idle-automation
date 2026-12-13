@@ -2358,6 +2358,20 @@ class App:
                 self.events.put(("call", lambda m=status_msg: self.free_status_var.set(m)))
             self._schedule_free_table_render(force=complete)
 
+        last_logged_wait: list = ["", 0]
+
+        def on_wait(kind: str, remaining_sec: float, attempt: int, loaded: int, total: int) -> None:
+            clock = format_clock(remaining_sec)
+            if kind == "rate_limit":
+                msg = self.t("free_scan_rate_limit", loaded=f"{loaded:,}", total=f"{total:,}", clock=clock)
+            else:
+                msg = self.t("free_scan_retry", attempt=attempt, loaded=f"{loaded:,}", total=f"{total:,}", clock=clock)
+            if last_logged_wait != [kind, attempt]:
+                last_logged_wait[:] = [kind, attempt]
+                self.log(msg)
+            if not self.pipeline_active:
+                self.events.put(("call", lambda m=msg: self.free_status_var.set(m)))
+
         def work() -> None:
             err_msg: Optional[str] = None
             entry = None
@@ -2374,9 +2388,10 @@ class App:
                     save_every_pages=5,
                     stop_event=self._free_scan_stop,
                     on_page=on_page,
+                    on_wait=on_wait,
                 )
-            except FreePackagesError as exc:
-                err_msg = str(exc)
+            except Exception as exc:
+                err_msg = str(exc) or type(exc).__name__
             finally:
                 def finish() -> None:
                     self._free_scan_active = False
