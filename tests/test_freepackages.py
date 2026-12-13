@@ -2,12 +2,14 @@
 
 from __future__ import annotations
 
+import http.client
 import json
 import struct
 import sys
 import tempfile
 import threading
 import unittest
+import urllib.error
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
@@ -24,6 +26,7 @@ from steam_idle.freepackages import (
     ClaimedHistory,
     FreeItem,
     FreePackageCache,
+    FreePackagesError,
     FreeSearchFilter,
     SteamWebSession,
     _interpret_claim_response,
@@ -39,6 +42,7 @@ from steam_idle.freepackages import (
     probe_cooldown_ready,
     save_claimed,
     save_free_cache,
+    search_free_store_page,
     stream_all_store_packages,
     verify_session,
 )
@@ -553,6 +557,72 @@ class FreePackagesTests(unittest.TestCase):
         self.assertEqual(claimed_order, [1001, 1099, 1002])
         self.assertEqual(stats.claimed, 3)
         self.assertTrue(stats.exhausted)
+
+    def test_search_free_store_page_retryable_errors(self) -> None:
+        flt = preset_filter("no_demos_ach")
+
+        def raise_429(_req, timeout=20):
+            raise urllib.error.HTTPError(
+                "https://store.steampowered.com/search/results/",
+                429, "Too Many Requests", {"Retry-After": "45"}, None,
+            )
+
+        with self.assertRaises(FreePackagesError) as ctx429:
+            search_free_store_page(flt, opener=raise_429)
+        self.assertEqual(ctx429.exception.status_code, 429)
+        self.assertEqual(ctx429.exception.retry_after, 45.0)
+        self.assertTrue(ctx429.exception.retryable)
+
+        def raise_incomplete(_req, timeout=20):
+            raise http.client.IncompleteRead(b"partial")
+
+        with self.assertRaises(FreePackagesError) as ctx_inc:
+            search_free_store_page(flt, opener=raise_incomplete)
+        self.assertTrue(ctx_inc.exception.retryable)
+
+    def test_stream_all_store_packages_survives_429_transient_and_empty_pages(self) -> None:
+        flt = preset_filter("no_demos_ach")
+        all_items = [FreeItem(appid=500 + i, name=f"Game {i}") for i in range(1, 31)]
+        state = {"rl_left": 6, "err_left": 2, "empty_left": 2}
+        waits: list[tuple[str, int, int]] = []
+
+        def flaky_search(_f, start, count):
+            # Hit 6 consecutive HTTP 429s mid-scan (would have aborted after 4 under old 30s cap!)
+            if start == 10 and state["rl_left"] > 0:
+                state["rl_left"] -= 1
+                raise FreePackagesError("HTTP Error 429: Too Many Requests", status_code=429, retryable=True)
+            # Hit 2 transient 503 errors at offset 20
+            if start == 20 and state["err_left"] > 0:
+                state["err_left"] -= 1
+                raise FreePackagesError("HTTP Error 503: Service Unavailable", status_code=503, retryable=True)
+            # Hit 2 transient empty pages mid-catalog at offset 10 (total=30)
+            if start == 10 and state["empty_left"] > 0:
+                state["empty_left"] -= 1
+                return len(all_items), []
+            return len(all_items), [FreeItem(appid=it.appid, name=it.name) for it in all_items[start:start + count]]
+
+        with tempfile.TemporaryDirectory() as tmp:
+            cache_file = Path(tmp) / "free_cache.json"
+            cache = FreePackageCache()
+            entry = stream_all_store_packages(
+                flt,
+                cache,
+                cache_path=cache_file,
+                page_size=10,
+                page_delay=0.0,
+                rate_limit_backoff_base=0.0,
+                transient_backoff_base=0.0,
+                fetch_achievements=False,
+                search_fn=flaky_search,
+                on_wait=lambda kind, _rem, att, loaded, _tot: waits.append((kind, att, loaded)),
+            )
+            self.assertTrue(entry.complete)
+            self.assertEqual(len(entry.items), 30)
+            self.assertEqual(sum(1 for k, _, _ in waits if k == "rate_limit"), 6)
+            self.assertEqual(sum(1 for k, _, _ in waits if k == "retry"), 4)
+            # Cache persisted safely across rate-limit waits
+            reloaded = load_free_cache(cache_file)
+            self.assertEqual(len(reloaded.searches[filter_cache_key(flt)].items), 30)
 
 
 if __name__ == "__main__":

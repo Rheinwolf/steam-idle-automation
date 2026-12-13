@@ -6,7 +6,7 @@
 
 Un petit outil Windows avec interface graphique (Python + Tkinter) qui parcourt **votre propre** bibliothèque Steam et laisse Steam comptabiliser du temps de jeu pour chaque jeu – sans réellement lancer le jeu.
 
-> ⚠️ **Statut : bêta (v0.2.5).** Exécutables Windows (installateur et `.exe` portable), analyse locale complète, vues d'ensemble temps de jeu & succès, cadence des succès et dossier partagé prêts. Les finitions et le manuel complet suivront dans la v0.3.8 – voir la [Feuille de route](#feuille-de-route).
+> ⚠️ **Statut : bêta (v0.2.6).** Exécutables Windows (installateur et `.exe` portable), analyse locale complète, vues d'ensemble temps de jeu & succès, cadence des succès et dossier partagé prêts. Les finitions et le manuel complet suivront dans la v0.3.8 – voir la [Feuille de route](#feuille-de-route).
 
 ## Ce qu'il fera
 
@@ -69,6 +69,7 @@ Un petit outil Windows avec interface graphique (Python + Tkinter) qui parcourt 
 | 0.2.3 | **ETA adaptative dans les 3 modes (`eta_stats.json`) :** Durée restante et date/heure de fin pour Temps de jeu, Succès et Free Packages (apprend le rythme réel sur plusieurs jours et devient toujours plus précise) + ETA de scan | ✅ |
 | 0.2.4 | **Tableaux virtualisés complets (`VirtualTable`, 60 FPS pour 66 000+ lignes) :** Limite de 450 lignes supprimée – tous les Free Packages défilables avec colonne `#` et plage en direct + tableau bibliothèque virtualisé et cache `packageinfo.vdf` | ✅ |
 | 0.2.5 | **Actualisation auto (démarrage & direct) + Mode Veille :** Recharge toujours au démarrage, actualise périodiquement (3 min par défaut) et dès que Free Packages ajoute des jeux, puis reste en **⏸ Veille** jusqu’à l’arrêt manuel | ✅ |
+| 0.2.6 | **Scanner Free Packages résilient à 100 % :** Reprise automatique `HTTP 429` avec compte à rebours & cadence adaptative, plus réessais auto sur `5xx` / `IncompleteRead` / pages vides pour scanner 10 000–66 000+ paquets sans coupure | ✅ |
 | 0.3.8 | Finitions et manuel complet | ⏳ |
 
 ## Avertissement
