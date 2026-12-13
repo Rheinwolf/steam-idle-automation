@@ -6,7 +6,7 @@
 
 Małe narzędzie dla Windows z interfejsem graficznym (Python + Tkinter), które przechodzi przez **Twoją własną** bibliotekę Steam i sprawia, że Steam nalicza czas gry dla każdej gry – bez faktycznego uruchamiania gry.
 
-> ⚠️ **Status: beta (v0.20.0).** Pliki Windows (instalator i `.exe` portable), pełna lokalna biblioteka, przeglądy godzin i osiągnięć, tempo osiągnięć i wspólny folder danych są gotowe. Dopracowanie i pełna instrukcja pojawią się w v1.0.0 – zobacz [Plan rozwoju](#plan-rozwoju).
+> ⚠️ **Status: beta (v0.21.0).** Pliki Windows (instalator i `.exe` portable), pełna lokalna biblioteka, przeglądy godzin i osiągnięć, tempo osiągnięć i wspólny folder danych są gotowe. Dopracowanie i pełna instrukcja pojawią się w v1.0.0 – zobacz [Plan rozwoju](#plan-rozwoju).
 
 ## Co będzie robić
 
@@ -69,6 +69,7 @@ Małe narzędzie dla Windows z interfejsem graficznym (Python + Tkinter), które
 | 0.18.0 | **Adaptacyjne ETA we wszystkich 3 trybach (`eta_stats.json`):** Pozostały czas i przewidywana data/godzina ukończenia dla Czasu gry, Osiągnięć i Free Packages (uczy się realnego rytmu przez godziny i dni, stale zwiększając dokładność) + ETA skanowania | ✅ |
 | 0.19.0 | **Wirtualizowane pełne tabele (`VirtualTable`, 60 FPS dla 66 000+ wierszy):** Usunięto limit 450 wierszy – wszystkie Free Packages przewijalne z kolumną `#` i zakresem na żywo + wirtualizowana tabela biblioteki i bufor `packageinfo.vdf` | ✅ |
 | 0.20.0 | **Auto-odświeżanie (start i na żywo) + Tryb czuwania:** Zawsze odświeża przy starcie, okresowo (domyślnie 3 min) oraz po Free Packages, a po zakończeniu czeka w **⏸ Standby** na nowe gry aż do ręcznego Stop | ✅ |
+| 0.21.0 | **Niezawodny skaner 100% Free Packages:** Automatyczne wznawianie `HTTP 429` z odliczaniem i adaptacyjnym tempem oraz ponawianie przy `5xx` / `IncompleteRead` / pustych stronach dla pełnego skanu 10 000–66 000+ pakietów | ✅ |
 | 1.0.0 | Dopracowanie i pełna instrukcja | ⏳ |
 
 ## Zastrzeżenie

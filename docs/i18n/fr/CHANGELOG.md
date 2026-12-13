@@ -4,6 +4,13 @@
 
 Toutes les modifications notables de ce projet sont documentées dans ce fichier. Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le projet utilise le [versionnage sémantique](https://semver.org/lang/fr/).
 
+## [0.21.0] – 2026-12-14
+
+### Corrigé
+- **Le scan Free Packages ne s’arrête plus après quelques milliers d’éléments (`src/steam_idle/freepackages.py`) :**
+  - **Reprise automatique après `HTTP 429` avec compte à rebours :** Sauvegarde immédiate du cache, cadence adaptative (`0,4 s` de base), attente patiente de la limite Steam (`15 s → 30 s → 60 s …`) avec compte à rebours en direct et reprise automatique jusqu’à 100 %.
+  - **Récupération des erreurs `5xx`, `IncompleteRead` et pages vides :** Capture `http.client.HTTPException`, réessaie automatiquement les erreurs réseau/JSON transitoires ainsi que les pages vides en milieu de catalogue, sans jamais couper le scan silencieusement.
+
 ## [0.20.0] – 2026-12-14
 
 ### Ajouté

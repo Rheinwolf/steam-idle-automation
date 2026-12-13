@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import concurrent.futures
 import html as html_mod
+import http.client
 import http.cookiejar
 import json
 import re
@@ -266,6 +267,13 @@ class SteamWebSession:
 class FreePackagesError(RuntimeError):
     """Raised when querying the Steam Store fails."""
 
+    def __init__(self, message: str, *, status_code: Optional[int] = None,
+                 retry_after: Optional[float] = None, retryable: bool = False) -> None:
+        super().__init__(message)
+        self.status_code = status_code
+        self.retry_after = retry_after
+        self.retryable = retryable
+
 
 # -- search & parsing --------------------------------------------------------
 
@@ -316,12 +324,37 @@ def search_free_store_page(flt: FreeSearchFilter, start: int = 0, count: int = 1
     try:
         with fetch(req, timeout=20) as resp:  # type: ignore[operator]
             raw = resp.read().decode("utf-8", errors="replace")
-    except (urllib.error.URLError, TimeoutError, OSError) as exc:
-        raise FreePackagesError(f"Could not query Steam Store search: {exc}") from exc
+    except urllib.error.HTTPError as exc:
+        retry_after: Optional[float] = None
+        if exc.headers:
+            ra_raw = exc.headers.get("Retry-After")
+            if ra_raw:
+                try:
+                    retry_after = max(1.0, float(ra_raw.strip()))
+                except ValueError:
+                    pass
+        retryable = exc.code in (408, 429, 500, 502, 503, 504)
+        reason = exc.reason
+        code = exc.code
+        try:
+            exc.close()
+        except Exception:
+            pass
+        raise FreePackagesError(
+            f"Could not query Steam Store search: HTTP Error {code}: {reason}",
+            status_code=code,
+            retry_after=retry_after,
+            retryable=retryable,
+        ) from exc
+    except (urllib.error.URLError, TimeoutError, OSError, http.client.HTTPException) as exc:
+        raise FreePackagesError(
+            f"Could not query Steam Store search: {exc}",
+            retryable=True,
+        ) from exc
     try:
         payload = json.loads(raw)
     except ValueError as exc:
-        raise FreePackagesError("Steam Store search returned invalid JSON.") from exc
+        raise FreePackagesError("Steam Store search returned invalid JSON.", retryable=True) from exc
     total = int(payload.get("total_count") or 0)
     items = parse_search_results_html(str(payload.get("results_html") or ""))
     return total, items
@@ -447,9 +480,13 @@ def stream_all_store_packages(
     fetch_achievements: bool = True,
     page_size: int = 100,
     save_every_pages: int = 5,
-    page_delay: float = 0.12,
+    page_delay: float = 0.4,
+    rate_limit_backoff_base: float = 15.0,
+    transient_backoff_base: float = 3.0,
+    max_transient_errors: int = 12,
     stop_event: Optional[threading.Event] = None,
     on_page: Optional[Callable[[int, int, list[FreeItem], list[FreeItem], bool], None]] = None,
+    on_wait: Optional[Callable[[str, float, int, int, int], None]] = None,
     search_fn: Callable[[FreeSearchFilter, int, int], tuple[int, list[FreeItem]]] = search_free_store_page,
     ach_fn: Optional[Callable[[Iterable[int]], dict[int, int]]] = None,
 ) -> CachedSearch:
@@ -457,8 +494,12 @@ def stream_all_store_packages(
 
     * Resumes cleanly from ``cache.searches[key].next_offset`` unless ``force_refresh=True``.
     * Fetches achievement counts only for AppIDs not already in ``cache.achievements``.
+    * Automatically waits out Steam Store ``HTTP 429`` rate limits (never giving up early
+      until ``stop_event`` is set), retries transient network/5xx/empty-page hiccups, and
+      adapts pacing automatically so 10,000–66,000+ item scans run to 100 % completion.
     * Calls ``on_page(loaded_count, total_count, new_items, sorted_all, complete)``
-      after every page so the UI can display & re-sort items live in real time.
+      after every page and ``on_wait(kind, remaining_sec, attempt, loaded, total)``
+      while waiting out rate limits or transient retries.
     * Persists ``free_cache.json`` incrementally so no scan progress is ever lost.
     """
     stop = stop_event or threading.Event()
@@ -477,6 +518,25 @@ def stream_all_store_packages(
                 save_free_cache(cache, cache_path)
             except OSError:
                 pass
+
+    def wait_with_countdown(kind: str, seconds: float, attempt: int) -> None:
+        persist_cache()
+        loaded_now = len(entry.items)
+        total_now = max(entry.total, loaded_now)
+        if seconds <= 0.0:
+            if on_wait is not None:
+                on_wait(kind, 0.0, attempt, loaded_now, total_now)
+            return
+        deadline = time.monotonic() + seconds
+        last_report = -1.0
+        while not stop.is_set():
+            left = deadline - time.monotonic()
+            if left <= 0.0:
+                break
+            if on_wait is not None and (last_report < 0.0 or last_report - left >= 0.9):
+                last_report = left
+                on_wait(kind, left, attempt, loaded_now, total_now)
+            time.sleep(min(0.2, max(0.0, left)))
 
     def resolve_ach(items_batch: list[FreeItem]) -> None:
         if not fetch_achievements:
@@ -514,30 +574,72 @@ def stream_all_store_packages(
 
     offset = entry.next_offset
     pages_fetched = 0
-    backoff = 2.0
+    clean_streak = 0
+    rl_attempts = 0
+    transient_errors = 0
+    empty_retries = 0
+    consecutive_empty_pages = 0
+    current_delay = max(0.0, float(page_delay))
 
     while not stop.is_set():
         try:
             total, page_items = search_fn(flt, offset, page_size)
-            backoff = 2.0
         except FreePackagesError as exc:
             msg = str(exc)
-            if "429" in msg and backoff <= 16.0 and not stop.is_set():
-                deadline = time.monotonic() + backoff
-                while not stop.is_set() and time.monotonic() < deadline:
-                    time.sleep(0.2)
-                backoff *= 2.0
+            is_429 = exc.status_code == 429 or "429" in msg
+            if is_429 and not stop.is_set():
+                rl_attempts += 1
+                transient_errors = 0
+                clean_streak = 0
+                if page_delay > 0:
+                    current_delay = min(2.0, max(current_delay * 1.5, 1.0))
+                if exc.retry_after and exc.retry_after > 0:
+                    wait_sec = exc.retry_after
+                else:
+                    wait_sec = min(60.0, rate_limit_backoff_base * (2 ** min(rl_attempts - 1, 2)))
+                wait_with_countdown("rate_limit", wait_sec, rl_attempts)
+                continue
+            is_retryable = exc.retryable or any(code in msg for code in ("500", "502", "503", "504", "timed out", "Timeout"))
+            if is_retryable and transient_errors < max_transient_errors and not stop.is_set():
+                transient_errors += 1
+                clean_streak = 0
+                wait_sec = min(60.0, transient_backoff_base * (2 ** min(transient_errors - 1, 4)))
+                wait_with_countdown("retry", wait_sec, transient_errors)
                 continue
             persist_cache()
             raise
 
+        rl_attempts = 0
+        transient_errors = 0
         if total > 0:
             entry.total = max(entry.total, total)
+
         if not page_items:
+            # Mid-catalog empty response (transient hiccup or non-app bundle page): retry before advancing!
+            if entry.total > 0 and offset + page_size < entry.total:
+                if empty_retries < 3 and not stop.is_set():
+                    empty_retries += 1
+                    wait_sec = min(15.0, transient_backoff_base * empty_retries)
+                    wait_with_countdown("retry", wait_sec, empty_retries)
+                    continue
+                empty_retries = 0
+                consecutive_empty_pages += 1
+                if consecutive_empty_pages < 3:
+                    offset += page_size
+                    entry.next_offset = offset
+                    entry.updated_at = time.time()
+                    continue
             entry.complete = True
             entry.next_offset = offset
             entry.updated_at = time.time()
             break
+
+        empty_retries = 0
+        consecutive_empty_pages = 0
+        clean_streak += 1
+        if current_delay > page_delay and clean_streak >= 10:
+            current_delay = max(page_delay, current_delay * 0.9)
+            clean_streak = 0
 
         new_items: list[FreeItem] = []
         for it in page_items:
@@ -567,8 +669,8 @@ def stream_all_store_packages(
         if entry.complete:
             break
 
-        if page_delay > 0:
-            deadline = time.monotonic() + page_delay
+        if current_delay > 0:
+            deadline = time.monotonic() + current_delay
             while not stop.is_set() and time.monotonic() < deadline:
                 time.sleep(min(0.1, max(0.0, deadline - time.monotonic())))
 
