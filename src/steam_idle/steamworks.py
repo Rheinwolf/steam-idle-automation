@@ -21,7 +21,7 @@ import os
 import struct
 import sys
 import time
-from ctypes import POINTER, c_bool, c_char_p, c_int, c_uint32, c_void_p, create_string_buffer
+from ctypes import POINTER, c_bool, c_char_p, c_int, c_int32, c_uint32, c_void_p, create_string_buffer
 from pathlib import Path
 from typing import Callable, Optional
 
@@ -67,7 +67,16 @@ def _has_modern_exports(path: Path) -> bool:
         blob = path.read_bytes()
     except OSError:
         return False
-    return b"SteamAPI_InitFlat" in blob and b"SteamAPI_ISteamUserStats_" in blob
+    return b"SteamAPI_InitFlat" in blob and b"SteamAPI_ISteamUserStats_SetAchievement" in blob
+
+
+def _has_flat_user_stats(path: Path) -> bool:
+    """True when the DLL exports the flat achievement API (not an ancient pre-1.24 SDK)."""
+    try:
+        blob = path.read_bytes()
+    except OSError:
+        return False
+    return b"SteamAPI_ISteamUserStats_SetAchievement" in blob and b"SteamAPI_ISteamUserStats_StoreStats" in blob
 
 
 def find_steam_dll(steam_folder: Optional[Path], max_candidates: int = 12) -> Optional[Path]:
@@ -98,7 +107,7 @@ def find_steam_dll(steam_folder: Optional[Path], max_candidates: int = 12) -> Op
                     checked += 1
                     if _has_modern_exports(entry):
                         return entry
-                    if fallback is None:
+                    if fallback is None and _has_flat_user_stats(entry):
                         fallback = entry
                     if checked >= max_candidates:
                         break
@@ -215,6 +224,20 @@ class Steamworks:
         self.initialized = False
 
     # -- achievements ------------------------------------------------------
+    def _client_user_stats_versions(self) -> tuple[bytes, ...]:
+        """Infer the exact ISteamUserStats ABI version compiled into this DLL.
+
+        Asking ``ISteamClient::GetISteamUserStats`` for the wrong version causes a
+        vtable slot mismatch (e.g. v013 removed ``RequestCurrentStats``), so we
+        derive the interface version from the DLL's own exported flat wrappers.
+        """
+        if self._fn("SteamAPI_ISteamUserStats_RequestCurrentStats", c_bool, [c_void_p]) is None:
+            return (b"STEAMUSERSTATS_INTERFACE_VERSION013",)
+        if self._fn("SteamAPI_ISteamUserStats_GetAchievementProgressLimitsInt32", c_bool,
+                    [c_void_p, c_char_p, POINTER(c_int32), POINTER(c_int32)]) is not None:
+            return (b"STEAMUSERSTATS_INTERFACE_VERSION012",)
+        return (b"STEAMUSERSTATS_INTERFACE_VERSION011", b"STEAMUSERSTATS_INTERFACE_VERSION010")
+
     def _user_stats(self) -> int:
         if self._stats:
             return self._stats
@@ -233,6 +256,22 @@ class Steamworks:
                 self.log("Using legacy SteamUserStats() accessor")
                 self._stats = ptr
                 return ptr
+        # SDK 1.35–1.49 DLLs expose the flat ISteamUserStats_* functions without a
+        # standalone accessor; acquire the matching interface pointer via ISteamClient.
+        steam_client = self._fn("SteamClient", c_void_p)
+        get_user = self._fn("SteamAPI_GetHSteamUser", c_int32) or self._fn("GetHSteamUser", c_int32)
+        get_pipe = self._fn("SteamAPI_GetHSteamPipe", c_int32) or self._fn("GetHSteamPipe", c_int32)
+        get_us = self._fn("SteamAPI_ISteamClient_GetISteamUserStats", c_void_p,
+                          [c_void_p, c_int32, c_int32, c_char_p])
+        if steam_client and get_user and get_pipe and get_us:
+            client, huser, hpipe = steam_client(), get_user(), get_pipe()
+            if client and huser and hpipe:
+                for iface in self._client_user_stats_versions():
+                    ptr = get_us(client, huser, hpipe, iface)
+                    if ptr:
+                        self.log(f"Using {iface.decode('ascii')} via ISteamClient")
+                        self._stats = ptr
+                        return ptr
         raise SteamworksError("No ISteamUserStats interface found in this DLL.")
 
     def _stats_fn(self, method: str, restype, argtypes=()):
@@ -247,14 +286,23 @@ class Steamworks:
         get_num = self._stats_fn("GetNumAchievements", c_uint32)
         if get_num is None:
             raise SteamworksError("GetNumAchievements is missing in this DLL.")
+        get_name = self._stats_fn("GetAchievementName", c_char_p, [c_uint32])
+        get_state = self._stats_fn("GetAchievement", c_bool, [c_char_p, POINTER(c_bool)])
         deadline = time.monotonic() + timeout
         count = 0
         while time.monotonic() < deadline:
             self.run_callbacks()
             count = get_num(stats)
             if count:
-                break
-            time.sleep(0.25)
+                if get_name is None or get_state is None:
+                    break
+                # Wait until UserStatsReceived_t has actually populated user state,
+                # not just the cached schema count, so StoreStats succeeds reliably.
+                first = get_name(stats, 0)
+                achieved = c_bool(False)
+                if first and get_state(stats, first, ctypes.byref(achieved)):
+                    break
+            time.sleep(0.2)
         return count
 
     def unlock_all_achievements(self) -> tuple[int, int]:
@@ -280,8 +328,13 @@ class Steamworks:
                     continue
             if set_ach(stats, name):
                 unlocked += 1
-        if unlocked and not store(stats):
-            raise SteamworksError("StoreStats failed – achievements may not be saved.")
+        if unlocked:
+            self.run_callbacks()
+            if not store(stats):
+                time.sleep(0.5)
+                self.run_callbacks()
+                if not store(stats):
+                    raise SteamworksError("StoreStats failed – achievements may not be saved.")
         self.run_callbacks()
         return unlocked, total
 

@@ -191,7 +191,7 @@ def run(args: argparse.Namespace) -> int:
             if now - last_report >= 600:  # progress every 10 minutes
                 say(appid, f"Running for {format_duration(now - started)}, {format_duration(end - now)} left")
                 last_report = now
-            time.sleep(1)
+            time.sleep(0.25 if args.achievements_only else 1.0)
         finished = time.monotonic() >= end
     finally:
         steam.shutdown()
