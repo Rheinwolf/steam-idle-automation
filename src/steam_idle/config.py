@@ -172,18 +172,20 @@ DONE_FILE = DATA_DIR / "done.json"
 ACHIEVEMENTS_DONE_FILE = DATA_DIR / "achievements_done.json"
 CLAIMED_FREE_FILE = DATA_DIR / "claimed_free.json"
 FREE_CACHE_FILE = DATA_DIR / "free_cache.json"
+ETA_STATS_FILE = DATA_DIR / "eta_stats.json"
 LOG_FILE = DATA_DIR / "steam_idle.log"
 
 
 def set_data_dir(path: Path) -> Path:
     """Update the active data paths in place (used when switching storage in Settings)."""
-    global DATA_DIR, CONFIG_FILE, DONE_FILE, ACHIEVEMENTS_DONE_FILE, CLAIMED_FREE_FILE, FREE_CACHE_FILE, LOG_FILE
+    global DATA_DIR, CONFIG_FILE, DONE_FILE, ACHIEVEMENTS_DONE_FILE, CLAIMED_FREE_FILE, FREE_CACHE_FILE, ETA_STATS_FILE, LOG_FILE
     DATA_DIR = Path(path)
     CONFIG_FILE = DATA_DIR / "config.json"
     DONE_FILE = DATA_DIR / "done.json"
     ACHIEVEMENTS_DONE_FILE = DATA_DIR / "achievements_done.json"
     CLAIMED_FREE_FILE = DATA_DIR / "claimed_free.json"
     FREE_CACHE_FILE = DATA_DIR / "free_cache.json"
+    ETA_STATS_FILE = DATA_DIR / "eta_stats.json"
     LOG_FILE = DATA_DIR / "steam_idle.log"
     return DATA_DIR
 

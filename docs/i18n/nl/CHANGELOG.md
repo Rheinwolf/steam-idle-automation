@@ -4,6 +4,14 @@
 
 Alle noemenswaardige wijzigingen in dit project worden in dit bestand vastgelegd. Het formaat volgt [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/) en het project gebruikt [Semantic Versioning](https://semver.org/lang/nl/).
 
+## [0.18.0] – 2026-12-14
+
+### Toegevoegd
+- **Zelflerende ETA in alle 3 modi (`eta.py` + `eta_stats.json`):**
+  - **⏱ Speeltijd:** Resterende duur en verwachte eindtijd zowel vooraf als live, rekening houdend met de 32-slotpool (of `∞` in eindeloze modus).
+  - **🏆 Achievements:** Gebaseerd op open achievements, ingestelde pauze en geleerde Steam-overhead (`grof` → `lerend` → `precies`).
+  - **🎁 Free Packages:** Eigen **ETA**-kaart met grove startschatting, burst-bescherming voor de eerste 90 s en meerdaagse ritme-kalibratie opgeslagen in `eta_stats.json` + live scan-ETA.
+
 ## [0.17.0] – 2026-12-13
 
 ### Toegevoegd

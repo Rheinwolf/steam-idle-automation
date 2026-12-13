@@ -4,6 +4,14 @@
 
 Bu projedeki tüm önemli değişiklikler bu dosyada belgelenir. Biçim [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) standardını izler ve proje [Anlamsal Sürümleme](https://semver.org/lang/tr/) kullanır.
 
+## [0.18.0] – 2026-12-14
+
+### Eklendi
+- **3 modun tamamında öğrenen ETA (`eta.py` + `eta_stats.json`):**
+  - **⏱ Oyun Süresi:** Başlamadan önce ve canlı çalışırken kalan süre ve bitiş tarih/saati (32 slot havuzu dahil, sonsuz modda `∞`).
+  - **🏆 Başarımlar:** Açık başarım sayısı, ayarlanan gecikme ve öğrenilen oyun başına süreyle hesaplanır (`kabaca` → `öğreniyor` → `kesin`).
+  - **🎁 Free Packages:** Başlangıçta kaba tahmin, ilk 90 saniye sıçrama koruması ve günler boyunca `eta_stats.json` içine kaydedilen gerçek ritim öğrenmesi + canlı tarama ETA.
+
 ## [0.17.0] – 2026-12-13
 
 ### Eklendi

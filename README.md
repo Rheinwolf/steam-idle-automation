@@ -4,7 +4,7 @@
 
 A small Windows tool with a graphical interface (Python + Tkinter) that works through **your own** Steam library and lets Steam count playtime for each game – without actually starting the game.
 
-> ⚠️ **Status: beta (v0.17.0).** Works out of the box without an API key (local Steam client mode) or with an optional Steam Web API key for full cloud accuracy, with ready-to-use Windows executables (Installer & Portable `.exe`), independently controllable **⏱ Playtime**, **🏆 Achievements**, and **🎁 Free Packages** views sharing a single 32-slot Steam pool (with `32/32` real-game warning), `0 = off` per-pass / endless playtime mode, live real-time streaming & disk caching of **ALL** Free Packages (`Documents\Steam Idle Automation\free_cache.json`), automatic Steam leftover cleanup and shared `Documents\Steam Idle Automation` settings. Final polish and a full manual follow in v1.0.0 – see the [Roadmap](#roadmap).
+> ⚠️ **Status: beta (v0.18.0).** Works out of the box without an API key (local Steam client mode) or with an optional Steam Web API key for full cloud accuracy, with ready-to-use Windows executables (Installer & Portable `.exe`), independently controllable **⏱ Playtime**, **🏆 Achievements**, and **🎁 Free Packages** views sharing a single 32-slot Steam pool, **adaptive learning ETAs** across all 3 modes (persisted in `eta_stats.json`), `0 = off` / endless playtime mode, live real-time streaming & disk caching of **ALL** Free Packages (`free_cache.json`), automatic Steam leftover cleanup and shared `Documents\Steam Idle Automation` settings. Final polish and a full manual follow in v1.0.0 – see the [Roadmap](#roadmap).
 
 ## What it will do
 
@@ -69,6 +69,7 @@ A small Windows tool with a graphical interface (Python + Tkinter) that works th
 | 0.15.0 | **🎁 Free Packages Live Overview & Most-Achievements-First Sorting:** 6-column color-coded live table, `🏆 Most Achievements first` ranking, CookieJar session fix, `✔ Test session`, and reliable 50/h Cooldown detection | ✅ |
 | 0.16.0 | **🎁 Free Packages under Overview, Settings cleanup & Cooldown Auto-Probe:** Compact Free Packages view inside Overview (`⏱` / `🏆` / `🎁`), session & pipeline settings moved to Settings, configurable 60 s Cooldown auto-test & lossless restart from front | ✅ |
 | 0.17.0 | **Shared 32-Slot Pool, Independent Start/Stop, `0 = off` / Endless Mode & Live ALL Free Packages Stream + Cache:** Independent Playtime / Achievements / Free Packages runners with `32/32` warning, removed legacy Extras achievements checkbox, live real-time streaming & `free_cache.json` disk cache for ALL free packages without `x/50` batch cap | ✅ |
+| 0.18.0 | **Adaptive Learning ETA in all 3 modes (`eta_stats.json`):** Completion duration & date/time in Playtime, Achievements & Free Packages (with burst-guarded multi-day rhythm learning that gets more accurate over time) + live Scan ETA | ✅ |
 | 1.0.0 | Polishing and full manual | ⏳ |
 
 ## For developers

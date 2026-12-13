@@ -4,6 +4,14 @@
 
 Toutes les modifications notables de ce projet sont documentées dans ce fichier. Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le projet utilise le [versionnage sémantique](https://semver.org/lang/fr/).
 
+## [0.18.0] – 2026-12-14
+
+### Ajouté
+- **ETA adaptative dans les 3 modes (`eta.py` + `eta_stats.json`) :**
+  - **⏱ Temps de jeu :** Durée restante et date/heure de fin estimée avant et pendant l'exécution, en tenant compte du pool de 32 emplacements (ou `∞` en mode infini).
+  - **🏆 Succès :** Calcule l'ETA à partir des succès restants, du délai configuré et du temps réel appris par jeu (`approx.` → `apprentissage` → `précis`).
+  - **🎁 Free Packages :** Carte **ETA** dédiée avec estimation initiale, protection contre le pic des 90 premières secondes et apprentissage du rythme sur plusieurs jours enregistré dans `eta_stats.json` + ETA de scan en direct.
+
 ## [0.17.0] – 2026-12-13
 
 ### Ajouté
