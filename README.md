@@ -4,11 +4,11 @@
 
 A small Windows tool with a graphical interface (Python + Tkinter) that works through **your own** Steam library and lets Steam count playtime for each game – without actually starting the game.
 
-> ⚠️ **Status: beta (v0.7.0).** The complete tool with graphical interface is ready. Final polish, a full manual and an optional `.exe` follow in v1.0.0 – see the [Roadmap](#roadmap).
+> ⚠️ **Status: beta (v0.8.0).** Ready-to-use Windows executables (Installer & Portable `.exe`) and the full local Steam library scan are ready. Final polish and a full manual follow in v1.0.0 – see the [Roadmap](#roadmap).
 
 ## What it will do
 
-- Loads your complete Steam library via the Steam Web API (`IPlayerService/GetOwnedGames`, including played free-to-play games).
+- Loads your complete Steam library from both the Steam Web API (`IPlayerService/GetOwnedGames`) and your local Steam client cache (`appinfo.vdf`, `packageinfo.vdf`, `localconfig.vdf`) – including unplayed/low-playtime free licenses, apps and tools that the Web API omits.
 - Starts one invisible background process per game. The process registers with Steam under the game's AppID through `steam_api64.dll` (Steamworks Flat API via `ctypes`), so Steam shows the game as "running" and counts playtime.
 - **Optional:** unlocks all achievements of the game (**off by default**).
 - Runs each game for an adjustable time (default: 12 hours), then shuts it down cleanly.
@@ -18,19 +18,21 @@ A small Windows tool with a graphical interface (Python + Tkinter) that works th
 
 ## Requirements
 
-- Windows 10 or 11
-- [Python 3.10 or newer](https://www.python.org/downloads/) (tick **"Add python.exe to PATH"** during installation)
+- Windows 10 or 11 (64-bit)
 - The Steam client, running and logged in
 - A Steam Web API key and your SteamID64 (see below)
-- A copy of `steam_api64.dll` (see below – it is **not** included in this repository because it belongs to Valve)
+- *(Only if running from source instead of the `.exe`)* [Python 3.10 or newer](https://www.python.org/downloads/) (tick **"Add python.exe to PATH"**)
+- `steam_api64.dll` is now found **automatically** in your installed Steam games (you can still copy it manually next to the program if needed; it is **not** included in this repository because it belongs to Valve)
 
 ## Installation (step by step)
 
-1. **Download:** On this page, click the green **Code** button → **Download ZIP**, or download the latest ZIP from [Releases](https://github.com/Rheinwolf/steam-idle-automation/releases). Extract it to a folder of your choice.
-2. **Get `steam_api64.dll`:** Open your Steam library folder (e.g. `C:\Program Files (x86)\Steam\steamapps\common`), search for `steam_api64.dll` in any installed game folder and **copy** it into the tool's folder (next to `start.bat`).
-3. **Get your API key:** Open <https://steamcommunity.com/dev/apikey>, log in, enter `localhost` as domain name, accept the terms and click **Register**. Keep the key secret.
-4. **Find your SteamID64:** In the Steam client, click your name (top right) → **Account details**. The 17-digit number starting with `7656119…` is your SteamID64.
-5. **Start:** Double-click `start.bat`. Enter your API key and SteamID64, click **Test (2 min)** to check that Steam shows the game as running, then **Show list** to see which games will be idled and how long it takes, and finally **Start**. You can close the window at any time – running games are stopped cleanly and the next start continues where you left off. `test_worker.bat` remains available for a quick test without the interface.
+1. **Download:** Open [Releases](https://github.com/Rheinwolf/steam-idle-automation/releases) and pick either:
+   - **Installer (`SteamIdleAutomation-v…-setup.exe`)** – installs to Windows with Start Menu entry and uninstaller (stores settings in `%APPDATA%\Steam Idle Automation`), or
+   - **Portable (`SteamIdleAutomation-v…-portable.exe`)** – single `.exe`, no installation needed (stores settings right next to the `.exe`), or
+   - **Source ZIP** – extract and run `start.bat` with Python.
+2. **Get your API key:** Open <https://steamcommunity.com/dev/apikey>, log in, enter `localhost` as domain name, accept the terms and click **Register**. Keep the key secret.
+3. **Find your SteamID64:** In the Steam client, click your name (top right) → **Account details**. The 17-digit number starting with `7656119…` is your SteamID64.
+4. **Start:** Launch **Steam Idle Automation** (or double-click `start.bat`). Enter your API key and SteamID64, click **Save** to load your full library, click **Test (2 min)** to verify Steam shows the test game as running, and finally **Start**. You can close the window at any time – running games are stopped cleanly and the next start continues where you left off.
 
 ## Roadmap
 
@@ -43,7 +45,8 @@ A small Windows tool with a graphical interface (Python + Tkinter) that works th
 | 0.5.0 | Target playtime: each game runs only until just past the target, shortest first | ✅ |
 | 0.6.0 | “Achievements only” mode: unlock achievements without idling playtime | ✅ |
 | 0.7.0 | Whole library: free licenses, installed apps/tools, own AppIDs, filters, library-wide progress | ✅ |
-| 1.0.0 | Polishing, full manual, optional `.exe` (PyInstaller) | ⏳ |
+| 0.8.0 | Complete local Steam library (`appinfo.vdf` / `packageinfo.vdf` / `localconfig.vdf`), auto `steam_api64.dll`, Portable & Installer `.exe` | ✅ |
+| 1.0.0 | Polishing and full manual | ⏳ |
 
 ## For developers
 
@@ -52,6 +55,7 @@ set PYTHONPATH=src
 python -m steam_idle.worker --appid 480 --minutes 2 [--achievements] [--dll PATH] [--stop-file PATH] [--parent-pid PID]
 python -m steam_idle.app          # the GUI (same as start.bat)
 python -m unittest discover -s tests
+python packaging\build.py         # builds Portable .exe and Setup.exe (requires PyInstaller + Inno Setup)
 ```
 
 Modules: `library` (Web API), `config` (config.json / done.json), `scheduler` (selection and parallel workers), `worker` + `steamworks` (one game), `app` + `i18n` (Tkinter GUI, English/German).

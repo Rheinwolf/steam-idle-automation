@@ -4,6 +4,20 @@
 
 本项目的所有重要变更都记录在此文件中。格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，项目采用[语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [0.8.0] – 2026-12-13
+
+### 新增
+- 本地 Steam 客户端缓存读取器（`appcache/appinfo.vdf`、`appcache/packageinfo.vdf` 与 `userdata/<id>/config/localconfig.vdf`）：可发现 Steam Web API 遗漏的免费许可、未游玩或游玩时间很少的游戏以及已拥有的应用/工具，并附带真实本地游玩时长与成就信息。
+- 开箱即用的 Windows 可执行文件——无需安装 Python：
+  - **便携版（Portable）**（`SteamIdleAutomation-v0.8.0-portable.exe`）：单个独立 `.exe`，将设置、进度和日志直接保存在同目录。
+  - **安装版（Installer）**（`SteamIdleAutomation-v0.8.0-setup.exe`）：带开始菜单快捷方式、可选桌面图标与卸载程序的 Inno Setup 安装包，用户数据规范保存在 `%APPDATA%\Steam Idle Automation`。
+- 从已安装的 Steam 游戏中自动查找 `steam_api64.dll`（优先选择支持成就的现代 64 位 DLL；手动放在程序旁的 DLL 仍具有最高优先级）。
+- 应用图标（`assets/icon.ico`）、本地打包脚本（`packaging/build.py`）以及 GitHub Actions 中的自动 Windows 发布构建。
+
+### 变更
+- 打包后的可执行文件使用 `--worker` 启动后台工作进程，而非 `python -m steam_idle.worker`。
+- 日志中的游戏库摘要现统计所有本地发现的应用与工具，不再仅限已安装项。
+
 ## [0.7.0] – 2026-12-13
 
 ### 新增

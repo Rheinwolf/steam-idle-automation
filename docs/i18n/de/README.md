@@ -6,11 +6,11 @@
 
 Ein kleines Windows-Tool mit grafischer Oberfläche (Python + Tkinter), das **deine eigene** Steam-Bibliothek abarbeitet und Steam für jedes Spiel Spielzeit zählen lässt – ohne dass das Spiel wirklich startet.
 
-> ⚠️ **Status: Beta (v0.7.0).** Das komplette Tool mit grafischer Oberfläche ist fertig. Feinschliff, vollständige Anleitung und eine optionale `.exe` folgen in v1.0.0 – siehe [Fahrplan](#fahrplan).
+> ⚠️ **Status: Beta (v0.8.0).** Fertige Windows-Programme (Installer & Portable-`.exe`) und der vollständige lokale Steam-Bibliotheks-Scan sind fertig. Feinschliff und vollständige Anleitung folgen in v1.0.0 – siehe [Fahrplan](#fahrplan).
 
 ## Was es können wird
 
-- Lädt deine komplette Steam-Bibliothek über die Steam Web API (`IPlayerService/GetOwnedGames`, inklusive gespielter Free-to-play-Spiele).
+- Lädt deine komplette Steam-Bibliothek sowohl über die Steam Web API (`IPlayerService/GetOwnedGames`) als auch aus deinem lokalen Steam-Client-Cache (`appinfo.vdf`, `packageinfo.vdf`, `localconfig.vdf`) – inklusive ungespielter/kaum gespielter kostenloser Lizenzen, Apps und Werkzeuge, die die Web API weglässt.
 - Startet pro Spiel einen unsichtbaren Hintergrundprozess. Dieser meldet sich über `steam_api64.dll` (Steamworks Flat API per `ctypes`) mit der AppID des Spiels bei Steam an, sodass Steam das Spiel als „läuft“ anzeigt und Spielzeit zählt.
 - **Optional:** schaltet alle Achievements des Spiels frei (**standardmäßig aus**).
 - Lässt jedes Spiel eine einstellbare Zeit laufen (Standard: 12 Stunden) und beendet es dann sauber.
@@ -20,19 +20,21 @@ Ein kleines Windows-Tool mit grafischer Oberfläche (Python + Tkinter), das **de
 
 ## Voraussetzungen
 
-- Windows 10 oder 11
-- [Python 3.10 oder neuer](https://www.python.org/downloads/) (bei der Installation **„Add python.exe to PATH“** anhaken)
+- Windows 10 oder 11 (64-Bit)
 - Der Steam-Client, gestartet und angemeldet
 - Ein Steam-Web-API-Key und deine SteamID64 (siehe unten)
-- Eine Kopie von `steam_api64.dll` (siehe unten – sie ist **nicht** in diesem Repository enthalten, weil sie Valve gehört)
+- *(Nur bei Start aus dem Quellcode statt per `.exe`)* [Python 3.10 oder neuer](https://www.python.org/downloads/) (bei der Installation **„Add python.exe to PATH“** anhaken)
+- `steam_api64.dll` wird jetzt **automatisch** in deinen installierten Steam-Spielen gefunden (du kannst sie bei Bedarf weiterhin manuell neben das Programm kopieren; sie ist **nicht** in diesem Repository enthalten, weil sie Valve gehört)
 
 ## Installation (Schritt für Schritt)
 
-1. **Herunterladen:** Klicke auf der Projektseite auf den grünen Knopf **Code** → **Download ZIP**, oder lade die neueste ZIP unter [Releases](https://github.com/Rheinwolf/steam-idle-automation/releases) herunter. Entpacke sie in einen Ordner deiner Wahl.
-2. **`steam_api64.dll` besorgen:** Öffne deinen Steam-Bibliotheksordner (z. B. `C:\Program Files (x86)\Steam\steamapps\common`), suche in einem beliebigen installierten Spielordner nach `steam_api64.dll` und **kopiere** sie in den Ordner des Tools (neben `start.bat`).
-3. **API-Key holen:** Öffne <https://steamcommunity.com/dev/apikey>, melde dich an, trage als Domänenname `localhost` ein, akzeptiere die Bedingungen und klicke auf **Registrieren**. Halte den Key geheim.
-4. **SteamID64 finden:** Klicke im Steam-Client oben rechts auf deinen Namen → **Kontodetails**. Die 17-stellige Zahl, die mit `7656119…` beginnt, ist deine SteamID64.
-5. **Starten:** Doppelklicke auf `start.bat`. Trage API-Key und SteamID64 ein, klicke auf **Test (2 Min.)**, um zu prüfen, ob Steam das Spiel als laufend anzeigt, dann auf **Liste anzeigen**, um zu sehen, welche Spiele abgearbeitet werden und wie lange das dauert, und zum Schluss auf **Start**. Du kannst das Fenster jederzeit schließen – laufende Spiele werden sauber beendet, und beim nächsten Start geht es dort weiter, wo du aufgehört hast. `test_worker.bat` bleibt für einen schnellen Test ohne Oberfläche erhalten.
+1. **Herunterladen:** Öffne [Releases](https://github.com/Rheinwolf/steam-idle-automation/releases) und wähle eine der drei Varianten:
+   - **Installer (`SteamIdleAutomation-v…-setup.exe`)** – klassische Windows-Installation mit Startmenü-Eintrag und Deinstaller (speichert Einstellungen in `%APPDATA%\Steam Idle Automation`), oder
+   - **Portable (`SteamIdleAutomation-v…-portable.exe`)** – einzelne `.exe` ohne Installation (speichert Einstellungen direkt neben der `.exe`), oder
+   - **Quellcode-ZIP** – entpacken und `start.bat` mit Python starten.
+2. **API-Key holen:** Öffne <https://steamcommunity.com/dev/apikey>, melde dich an, trage als Domänenname `localhost` ein, akzeptiere die Bedingungen und klicke auf **Registrieren**. Halte den Key geheim.
+3. **SteamID64 finden:** Klicke im Steam-Client oben rechts auf deinen Namen → **Kontodetails**. Die 17-stellige Zahl, die mit `7656119…` beginnt, ist deine SteamID64.
+4. **Starten:** Starte **Steam Idle Automation** (oder doppelklicke auf `start.bat`). Trage API-Key und SteamID64 ein, klicke auf **Speichern**, um deine ganze Bibliothek zu laden, prüfe mit **Test (2 Min.)**, ob Steam das Spiel als laufend anzeigt, und klicke auf **Start**. Du kannst das Fenster jederzeit schließen – laufende Spiele werden sauber beendet, und beim nächsten Start geht es dort weiter, wo du aufgehört hast.
 
 ## Fahrplan
 
@@ -45,7 +47,8 @@ Ein kleines Windows-Tool mit grafischer Oberfläche (Python + Tkinter), das **de
 | 0.5.0 | Ziel-Spielzeit: jedes Spiel läuft nur bis knapp über das Ziel, die kürzesten zuerst | ✅ |
 | 0.6.0 | Modus „Nur Achievements“: Achievements freischalten ohne Spielzeit zu sammeln | ✅ |
 | 0.7.0 | Ganze Bibliothek: kostenlose Lizenzen, installierte Apps/Werkzeuge, eigene AppIDs, Filter, Fortschritt über die ganze Bibliothek | ✅ |
-| 1.0.0 | Feinschliff, vollständige Anleitung, optionale `.exe` (PyInstaller) | ⏳ |
+| 0.8.0 | Vollständige lokale Steam-Bibliothek (`appinfo.vdf` / `packageinfo.vdf` / `localconfig.vdf`), automatische `steam_api64.dll`-Suche, Portable- & Installer-`.exe` | ✅ |
+| 1.0.0 | Feinschliff und vollständige Anleitung | ⏳ |
 
 ## Haftungsausschluss
 

@@ -17,7 +17,8 @@ if __package__ in (None, ""):
     __package__ = "steam_idle"  # noqa: A001
 
 from . import __version__
-from .config import ACHIEVEMENTS_DONE_FILE, ROOT, STEAM_PARALLEL_LIMIT, Settings, load_done, load_settings, parse_excluded, save_done, save_settings
+from .config import (ACHIEVEMENTS_DONE_FILE, LOG_FILE, ROOT, STEAM_PARALLEL_LIMIT, Settings, load_done,
+                     load_settings, parse_excluded, save_done, save_settings)
 from .i18n import LANGUAGE_NAMES, Translator
 from .library import Game, LibraryError, fetch_library
 from .progress import ROW_DONE, ROW_EXCLUDED, ROW_FILTERED, ROW_OPEN, ROW_RUNNING, ROW_WAITING, build_view
@@ -404,7 +405,8 @@ class App:
     def _append(self, message: str) -> None:
         stamp = time.strftime("%H:%M:%S")
         try:  # keep a copy on disk so nothing is lost when the window closes
-            with open(ROOT / "steam_idle.log", "a", encoding="utf-8") as fh:
+            LOG_FILE.parent.mkdir(parents=True, exist_ok=True)
+            with open(LOG_FILE, "a", encoding="utf-8") as fh:
                 fh.write(time.strftime("%Y-%m-%d ") + stamp + " " + message + "\n")
         except OSError:
             pass
@@ -474,7 +476,7 @@ class App:
 
     def _dll(self) -> Optional[str]:
         try:
-            return str(find_dll())
+            return str(find_dll(steam_path=self.settings.steam_path))
         except SteamworksError:
             messagebox.showerror(self.t("title"), self.t("dll_missing"))
             return None
@@ -691,8 +693,23 @@ class App:
         save_settings(s)
 
 
+def _find_icon() -> Optional[Path]:
+    bases = [Path(getattr(sys, "_MEIPASS", ROOT)), ROOT]
+    for base in bases:
+        candidate = base / "assets" / "icon.ico"
+        if candidate.is_file():
+            return candidate
+    return None
+
+
 def main() -> None:
     root = tk.Tk()
+    icon = _find_icon()
+    if icon is not None and sys.platform == "win32":
+        try:
+            root.iconbitmap(default=str(icon))
+        except tk.TclError:
+            pass
     apply_theme(root)
     App(root)
     root.mainloop()

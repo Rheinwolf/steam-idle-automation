@@ -1,5 +1,6 @@
 """Tests for the library sources (installed apps, merging) and the overview rows."""
 
+import struct
 import sys
 import tempfile
 import unittest
@@ -9,11 +10,81 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
 from steam_idle.config import Settings  # noqa: E402
-from steam_idle.library import (KIND_APP, KIND_EXTRA, KIND_FREE, KIND_GAME, Game,  # noqa: E402
-                                find_steam_folder, installed_apps, library_folders, merge_library)
+from steam_idle.library import (KIND_APP, KIND_EXTRA, KIND_FREE, KIND_GAME, STEAMID64_BASE, Game,  # noqa: E402
+                                find_steam_folder, installed_apps, library_folders, local_steam_library,
+                                merge_library, read_appinfo, read_local_playtimes, read_packageinfo)
 from steam_idle.progress import (ROW_DONE, ROW_EXCLUDED, ROW_FILTERED, ROW_OPEN, ROW_RUNNING,  # noqa: E402
                                  ROW_WAITING, build_view)
 from steam_idle.scheduler import JobView, SKIP_FILTERED, Snapshot, passes_filter, select_games  # noqa: E402
+
+
+def _bvdf(data: dict, strtab: list[str] | None = None) -> bytes:
+    """Serialize a small nested dict as Steam binary VDF for tests."""
+    out = bytearray()
+    for key, val in data.items():
+        if isinstance(val, dict):
+            kind = 0
+        elif isinstance(val, str):
+            kind = 1
+        elif isinstance(val, int):
+            kind = 2
+        else:
+            raise TypeError(type(val))
+        out.append(kind)
+        if strtab is not None:
+            if key not in strtab:
+                strtab.append(key)
+            out += struct.pack("<I", strtab.index(key))
+        else:
+            out += key.encode("utf-8") + b"\x00"
+        if kind == 0:
+            out += _bvdf(val, strtab)
+        elif kind == 1:
+            out += val.encode("utf-8") + b"\x00"
+        elif kind == 2:
+            out += struct.pack("<i", val)
+    out.append(8)
+    return bytes(out)
+
+
+def _write_appinfo_v29(steam: Path, entries: dict[int, dict]) -> None:
+    appcache = steam / "appcache"
+    appcache.mkdir(parents=True, exist_ok=True)
+    strtab: list[str] = []
+    body = bytearray()
+    for appid, common in entries.items():
+        payload = b"\x00" * 60 + _bvdf({"appinfo": {"common": common}}, strtab)
+        body += struct.pack("<II", appid, len(payload)) + payload
+    body += struct.pack("<I", 0)
+    strtab_off = 16 + len(body)
+    table = bytearray(struct.pack("<I", len(strtab)))
+    for s in strtab:
+        table += s.encode("utf-8") + b"\x00"
+    header = struct.pack("<IIQ", 0x07564429, 1, strtab_off)
+    (appcache / "appinfo.vdf").write_bytes(header + body + table)
+
+
+def _write_appinfo_v28(steam: Path, entries: dict[int, dict]) -> None:
+    appcache = steam / "appcache"
+    appcache.mkdir(parents=True, exist_ok=True)
+    body = bytearray()
+    for appid, common in entries.items():
+        payload = b"\x00" * 60 + _bvdf({"appinfo": {"common": common}}, None)
+        body += struct.pack("<II", appid, len(payload)) + payload
+    body += struct.pack("<I", 0)
+    header = struct.pack("<II", 0x07564428, 1)
+    (appcache / "appinfo.vdf").write_bytes(header + body)
+
+
+def _write_packageinfo_v28(steam: Path, packages: list[tuple[int, int, list[int]]]) -> None:
+    appcache = steam / "appcache"
+    appcache.mkdir(parents=True, exist_ok=True)
+    buf = bytearray(struct.pack("<II", 0x06565528, 1))
+    for pkgid, billing, appids in packages:
+        buf += struct.pack("<I", pkgid) + b"\x00" * 32
+        buf += _bvdf({str(pkgid): {"billingtype": billing, "appids": {str(i): a for i, a in enumerate(appids)}}}, None)
+    buf += struct.pack("<I", 0xFFFFFFFF)
+    (appcache / "packageinfo.vdf").write_bytes(bytes(buf))
 
 
 def manifest(folder: Path, appid: int, name: str) -> None:
@@ -42,6 +113,70 @@ class InstalledAppsTests(unittest.TestCase):
 
     def test_no_steam(self):
         self.assertEqual(installed_apps(None), [])
+
+
+class LocalSteamCacheTests(unittest.TestCase):
+    def test_appinfo_packageinfo_and_localconfig_v29(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            steam = Path(tmp) / "Steam"
+            account_id = 123456
+            steam_id = str(STEAMID64_BASE + account_id)
+            _write_appinfo_v29(steam, {
+                100: {"name": "Paid Indie", "type": "Game", "community_visible_stats": 1},
+                200: {"name": "Free Quest", "type": "Game", "community_visible_stats": 1},
+                300: {"name": "Blender", "type": "Application"},
+                400: {"name": "Some DLC", "type": "DLC"},
+                440: {"name": "Team Fortress 2", "type": "Game"},
+                480: {"name": "Spacewar", "type": "Game"},
+                999: {"name": "Unplayed Pkg0 Server", "type": "Tool"},
+                228980: {"name": "Steamworks Common Redistributables", "type": "Tool"},
+            })
+            _write_packageinfo_v28(steam, [
+                (0, 0, [440, 480, 999]),
+                (5001, 1, [100, 400]),        # paid game + DLC
+                (5002, 12, [200]),            # FreeOnDemand game
+                (5003, 12, [300, 228980]),    # app + system redist
+            ])
+            cfg_dir = steam / "userdata" / str(account_id) / "config"
+            cfg_dir.mkdir(parents=True, exist_ok=True)
+            (cfg_dir / "localconfig.vdf").write_text(
+                '"UserLocalConfigStore"\n{\n\t"Software"\n\t{\n\t\t"Valve"\n\t\t{\n\t\t\t"Steam"\n\t\t\t{\n'
+                '\t\t\t\t"apps"\n\t\t\t\t{\n'
+                '\t\t\t\t\t"200"\n\t\t\t\t\t{\n\t\t\t\t\t\t"Playtime"\t\t"12"\n\t\t\t\t\t}\n'
+                '\t\t\t\t\t"440"\n\t\t\t\t\t{\n\t\t\t\t\t\t"Playtime"\t\t"5"\n\t\t\t\t\t}\n'
+                '\t\t\t\t\t"480"\n\t\t\t\t\t{\n\t\t\t\t\t\t"Playtime"\t\t"2"\n\t\t\t\t\t}\n'
+                '\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n}\n',
+                encoding="utf-8",
+            )
+            self.assertEqual(read_local_playtimes(steam, steam_id), {200: 12, 440: 5, 480: 2})
+            self.assertIn(100, read_packageinfo(steam))
+            self.assertNotIn(999, read_packageinfo(steam))  # Package 0 excluded
+
+            games, playtimes, names = local_steam_library(steam, steam_id)
+            by_id = {g.appid: g for g in games}
+            # 100 (paid game), 200 (free game, 12m), 300 (app), 440 (played pkg0 game, 5m)
+            # Excluded: 400 (DLC), 480 (Spacewar), 999 (unplayed pkg0), 228980 (system)
+            self.assertEqual(set(by_id), {100, 200, 300, 440})
+            self.assertEqual((by_id[100].kind, by_id[100].has_stats), (KIND_GAME, True))
+            self.assertEqual((by_id[200].kind, by_id[200].playtime_minutes, by_id[200].has_stats), (KIND_FREE, 12, True))
+            self.assertEqual(by_id[300].kind, KIND_APP)
+            self.assertEqual((by_id[440].kind, by_id[440].playtime_minutes), (KIND_FREE, 5))
+            self.assertEqual(names[100], "Paid Indie")
+
+            # Merging enriches owned game with higher local playtime and names extra AppIDs
+            merged = {g.appid: g for g in merge_library(
+                [Game(100, "Paid Indie", 10)], [], [], [480],
+                local=games, local_playtimes={100: 45, **playtimes}, extra_names=names,
+            )}
+            self.assertEqual(merged[100].playtime_minutes, 45)
+            self.assertEqual((merged[480].kind, merged[480].name, merged[480].playtime_minutes), (KIND_EXTRA, "Spacewar", 2))
+
+    def test_appinfo_v28_without_string_table(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            steam = Path(tmp) / "Steam"
+            _write_appinfo_v28(steam, {77: {"name": "Legacy Title", "type": "Game", "isfreeapp": 1}})
+            info = read_appinfo(steam)
+            self.assertEqual(info[77], {"name": "Legacy Title", "type": "game", "free": True, "has_stats": False})
 
 
 class MergeTests(unittest.TestCase):

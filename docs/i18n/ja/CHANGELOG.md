@@ -4,6 +4,20 @@
 
 このプロジェクトの主な変更はすべてこのファイルに記録されます。形式は [Keep a Changelog](https://keepachangelog.com/ja/1.1.0/) に従い、[セマンティック バージョニング](https://semver.org/lang/ja/) を採用しています。
 
+## [0.8.0] – 2026-12-13
+
+### 追加
+- ローカル Steam クライアントキャッシュの読み込み機能（`appcache/appinfo.vdf`、`appcache/packageinfo.vdf`、`userdata/<id>/config/localconfig.vdf`）：Steam Web API が省略する無料ライセンス、未プレイ・プレイ時間の短いゲーム、所有アプリ/ツールを実際のローカルプレイ時間や実績情報とともに取得します。
+- すぐに使える Windows 実行ファイル（Python のインストール不要）：
+  - **ポータブル版**（`SteamIdleAutomation-v0.8.0-portable.exe`）：単体の `.exe` で、設定・進捗・ログを同じフォルダに保存します。
+  - **インストーラー版**（`SteamIdleAutomation-v0.8.0-setup.exe`）：スタートメニュー登録・任意のデスクトップショートカット・アンインストーラーを備えた Inno Setup インストーラーで、ユーザーデータは `%APPDATA%\Steam Idle Automation` に保存されます。
+- インストール済み Steam ゲームから `steam_api64.dll` を自動検出（実績対応の新しい 64 ビット DLL を優先。プログラムの隣に手動配置した DLL が引き続き最優先されます）。
+- アプリアイコン（`assets/icon.ico`）、ローカルビルドスクリプト（`packaging/build.py`）、GitHub Actions での Windows 自動リリースビルド。
+
+### 変更
+- パッケージ化された実行ファイルは、`python -m steam_idle.worker` の代わりに `--worker` でバックグラウンドワーカーを起動します。
+- ログのライブラリ集計で、インストール済みだけでなくローカルで検出されたすべてのアプリとツールを数えるようになりました。
+
 ## [0.7.0] – 2026-12-13
 
 ### 追加

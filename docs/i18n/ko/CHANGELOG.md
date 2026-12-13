@@ -4,6 +4,20 @@
 
 이 프로젝트의 주요 변경 사항은 모두 이 파일에 기록됩니다. 형식은 [Keep a Changelog](https://keepachangelog.com/ko/1.1.0/)를 따르며, 프로젝트는 [유의적 버전](https://semver.org/lang/ko/)을 사용합니다.
 
+## [0.8.0] – 2026-12-13
+
+### 추가됨
+- 로컬 Steam 클라이언트 캐시 리더(`appcache/appinfo.vdf`, `appcache/packageinfo.vdf`, `userdata/<id>/config/localconfig.vdf`): Steam Web API에서 누락되는 무료 라이선스, 미플레이/플레이 시간이 적은 게임, 보유 앱/도구를 실제 로컬 플레이 시간 및 도전 과제 정보와 함께 불러옵니다.
+- 바로 실행할 수 있는 Windows 실행 파일(Python 설치 불필요):
+  - **포터블(Portable)** (`SteamIdleAutomation-v0.8.0-portable.exe`): 설정, 진행 상황, 로그를 실행 파일 바로 옆에 저장하는 단일 `.exe`.
+  - **설치 프로그램(Installer)** (`SteamIdleAutomation-v0.8.0-setup.exe`): 시작 메뉴 항목, 선택적 바탕 화면 바로 가기, 제거 프로그램을 포함하며 사용자 데이터를 `%APPDATA%\Steam Idle Automation`에 깔끔하게 저장하는 Inno Setup 설치 프로그램.
+- 설치된 Steam 게임 폴더에서 `steam_api64.dll` 자동 탐색(도전 과제를 지원하는 최신 64비트 DLL 우선, 프로그램 옆에 직접 복사한 DLL이 여전히 최우선).
+- 앱 아이콘(`assets/icon.ico`), 로컬 빌드 스크립트(`packaging/build.py`) 및 GitHub Actions의 자동 Windows 릴리스 빌드.
+
+### 변경됨
+- 패키징된 실행 파일은 `python -m steam_idle.worker` 대신 `--worker` 옵션으로 백그라운드 워커를 실행합니다.
+- 로그의 라이브러리 요약이 설치된 항목뿐 아니라 로컬에서 감지된 모든 앱/도구를 함께 표시합니다.
+
 ## [0.7.0] – 2026-12-13
 
 ### 추가됨
