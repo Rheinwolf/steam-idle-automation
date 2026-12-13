@@ -4,6 +4,17 @@
 
 Todos los cambios relevantes de este proyecto se documentan en este archivo. El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
+## [0.9.0] – 2026-12-13
+
+### Añadido
+- Ritmo configurable para logros (tanto en **Solo logros** como al acumular horas):
+  - **Máx. por juego** (`--achievements-max`, `0 = todos`): limita cuántos logros se desbloquean por juego en cada ejecución; los juegos con logros pendientes no se marcan como completados en `achievements_done.json`.
+  - **Espera (seg.)** (`--achievements-delay`, `0 = instantáneo`): espera los segundos indicados entre cada logro y llama a `StoreStats()` tras cada desbloqueo para obtener marcas de tiempo distintas, respondiendo al instante al detener.
+- **Carpeta de datos** compartida y seleccionable en Ajustes (por defecto: `Documents\Steam Idle Automation`, compartida entre instalador, `.exe` portátil y código fuente), con opciones **Documentos (compartida)**, **Junto al programa (portátil)**, **AppData** y **Carpeta personalizada…** con botones **Examinar** y **Abrir**, e importación automática inicial.
+
+### Cambiado
+- La pestaña de Ajustes ahora tiene desplazamiento vertical para que Guardar y Restablecer sean siempre accesibles en pantallas pequeñas o con alto DPI.
+
 ## [0.8.2] – 2026-12-13
 
 ### Corregido

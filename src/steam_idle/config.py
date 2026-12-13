@@ -1,16 +1,25 @@
-"""Settings (config.json) and progress (done.json) stored in the app or user data folder."""
+"""Settings (config.json) and progress (done.json) stored in a selectable shared or local folder."""
 
 from __future__ import annotations
 
+import ctypes
 import json
 import os
+import shutil
 import sys
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
-from typing import Optional
+from typing import Iterable, Optional
 
 APP_NAME = "Steam Idle Automation"
 ROOT = Path(__file__).resolve().parent.parent.parent
+
+STORAGE_DOCUMENTS = "documents"
+STORAGE_LOCAL = "local"
+STORAGE_APPDATA = "appdata"
+STORAGE_CUSTOM = "custom"
+STORAGE_MODES = (STORAGE_DOCUMENTS, STORAGE_LOCAL, STORAGE_APPDATA, STORAGE_CUSTOM)
+DATA_FILES = ("config.json", "done.json", "achievements_done.json")
 
 
 def is_frozen() -> bool:
@@ -25,6 +34,44 @@ def app_dir() -> Path:
     return ROOT
 
 
+def documents_dir(home: Optional[Path] = None, platform: Optional[str] = None) -> Path:
+    """Return the user's Documents folder (respecting Windows folder redirection)."""
+    plat = sys.platform if platform is None else platform
+    if plat == "win32" and home is None:
+        try:
+            buf = ctypes.create_unicode_buffer(260)
+            # CSIDL_PERSONAL = 5 (My Documents / Dokumente)
+            if ctypes.windll.shell32.SHGetFolderPathW(None, 5, None, 0, buf) == 0 and buf.value:  # type: ignore[attr-defined]
+                return Path(buf.value)
+        except (AttributeError, OSError):
+            pass
+    home_dir = Path.home() if home is None else Path(home)
+    return home_dir / "Documents"
+
+
+def appdata_dir(appdata: Optional[str] = None, home: Optional[Path] = None,
+                platform: Optional[str] = None) -> Path:
+    plat = sys.platform if platform is None else platform
+    home_dir = Path.home() if home is None else Path(home)
+    if plat == "win32":
+        base = Path(appdata) if appdata else Path(os.environ.get("APPDATA") or (home_dir / "AppData" / "Roaming"))
+        return base / APP_NAME
+    return home_dir / ".config" / "steam-idle-automation"
+
+
+def location_pointer_file(localappdata: Optional[str] = None, home: Optional[Path] = None,
+                          platform: Optional[str] = None) -> Path:
+    """Small per-user pointer storing which data folder mode the user selected."""
+    plat = sys.platform if platform is None else platform
+    home_dir = Path.home() if home is None else Path(home)
+    if plat == "win32":
+        base = Path(localappdata) if localappdata else Path(
+            os.environ.get("LOCALAPPDATA") or os.environ.get("APPDATA") or (home_dir / "AppData" / "Local")
+        )
+        return base / APP_NAME / "location.json"
+    return home_dir / ".config" / "steam-idle-automation" / "location.json"
+
+
 def _is_writable(folder: Path) -> bool:
     try:
         folder.mkdir(parents=True, exist_ok=True)
@@ -36,31 +83,87 @@ def _is_writable(folder: Path) -> bool:
         return False
 
 
-def resolve_data_dir(frozen: Optional[bool] = None, executable_dir: Optional[Path] = None,
-                     appdata: Optional[str] = None, home: Optional[Path] = None,
-                     platform: Optional[str] = None) -> Path:
-    """Choose where user data (config, progress, logs) is stored.
-
-    * Source run: project root (next to ``start.bat``).
-    * Portable EXE (default when frozen and writable, or with ``portable.flag``):
-      next to the executable.
-    * Installed EXE (marked by ``installed.flag`` or in a read-only folder like
-      ``Program Files``): ``%APPDATA%\\Steam Idle Automation`` on Windows.
-    """
-    frozen = is_frozen() if frozen is None else frozen
-    if not frozen:
-        return ROOT
+def load_storage_choice(pointer_file: Optional[Path] = None,
+                        executable_dir: Optional[Path] = None) -> tuple[str, str]:
+    """Return ``(mode, custom_dir)``. Default is ``documents`` (shared across all versions)."""
     exe_dir = app_dir() if executable_dir is None else Path(executable_dir)
     if (exe_dir / "portable.flag").is_file():
-        return exe_dir
-    if not (exe_dir / "installed.flag").is_file() and _is_writable(exe_dir):
-        return exe_dir
-    plat = sys.platform if platform is None else platform
-    home_dir = Path.home() if home is None else Path(home)
-    if plat == "win32":
-        base = Path(appdata) if appdata else Path(os.environ.get("APPDATA") or (home_dir / "AppData" / "Roaming"))
-        return base / APP_NAME
-    return home_dir / ".config" / "steam-idle-automation"
+        return STORAGE_LOCAL, ""
+    ptr = location_pointer_file() if pointer_file is None else Path(pointer_file)
+    try:
+        data = json.loads(ptr.read_text(encoding="utf-8"))
+        mode = str(data.get("mode", STORAGE_DOCUMENTS))
+        custom = str(data.get("custom_dir", "")).strip()
+        if mode in STORAGE_MODES:
+            return mode, custom
+    except (OSError, ValueError, AttributeError):
+        pass
+    return STORAGE_DOCUMENTS, ""
+
+
+def save_storage_choice(mode: str, custom_dir: str = "", pointer_file: Optional[Path] = None) -> None:
+    if mode not in STORAGE_MODES:
+        raise ValueError(f"Unknown storage mode: {mode}")
+    ptr = location_pointer_file() if pointer_file is None else Path(pointer_file)
+    _write_json(ptr, {"mode": mode, "custom_dir": custom_dir.strip()})
+
+
+def resolve_data_dir(mode: Optional[str] = None, custom_dir: str = "",
+                     frozen: Optional[bool] = None, executable_dir: Optional[Path] = None,
+                     appdata: Optional[str] = None, home: Optional[Path] = None,
+                     platform: Optional[str] = None, pointer_file: Optional[Path] = None) -> Path:
+    """Resolve the active data directory for config, progress and logs.
+
+    * ``documents`` (default): ``Documents\\Steam Idle Automation`` – shared by
+      Installer, Portable EXE and source runs alike.
+    * ``local``: next to the executable / ``start.bat`` (falls back to ``documents``
+      if that folder is read-only, e.g. under ``Program Files``).
+    * ``appdata``: ``%APPDATA%\\Steam Idle Automation`` (Windows) / ``~/.config/…``.
+    * ``custom``: user-picked folder path.
+    """
+    exe_dir = app_dir() if executable_dir is None else Path(executable_dir)
+    if mode is None:
+        mode, saved_custom = load_storage_choice(pointer_file=pointer_file, executable_dir=exe_dir)
+        if not custom_dir:
+            custom_dir = saved_custom
+    if mode == STORAGE_CUSTOM and custom_dir.strip():
+        return Path(custom_dir.strip())
+    if mode == STORAGE_APPDATA:
+        return appdata_dir(appdata=appdata, home=home, platform=platform)
+    if mode == STORAGE_LOCAL:
+        is_exe = is_frozen() if frozen is None else frozen
+        if not is_exe or (not (exe_dir / "installed.flag").is_file() and _is_writable(exe_dir)):
+            return exe_dir
+        if (exe_dir / "portable.flag").is_file():
+            return exe_dir
+    return documents_dir(home=home, platform=platform) / APP_NAME
+
+
+def migrate_data_files(target_dir: Path, sources: Iterable[Path], overwrite: bool = False) -> list[str]:
+    """Copy existing config/progress files into ``target_dir`` without deleting originals."""
+    target_dir.mkdir(parents=True, exist_ok=True)
+    target_resolved = target_dir.resolve()
+    copied: list[str] = []
+    for src in sources:
+        try:
+            if not src.is_dir() or src.resolve() == target_resolved:
+                continue
+        except OSError:
+            continue
+        found_any = False
+        for name in DATA_FILES:
+            src_file = src / name
+            dst_file = target_dir / name
+            if src_file.is_file() and (overwrite or not dst_file.is_file()):
+                try:
+                    shutil.copy2(src_file, dst_file)
+                    copied.append(name)
+                    found_any = True
+                except OSError:
+                    pass
+        if found_any:
+            break
+    return copied
 
 
 DATA_DIR = resolve_data_dir()
@@ -68,6 +171,25 @@ CONFIG_FILE = DATA_DIR / "config.json"
 DONE_FILE = DATA_DIR / "done.json"
 ACHIEVEMENTS_DONE_FILE = DATA_DIR / "achievements_done.json"
 LOG_FILE = DATA_DIR / "steam_idle.log"
+
+
+def set_data_dir(path: Path) -> Path:
+    """Update the active data paths in place (used when switching storage in Settings)."""
+    global DATA_DIR, CONFIG_FILE, DONE_FILE, ACHIEVEMENTS_DONE_FILE, LOG_FILE
+    DATA_DIR = Path(path)
+    CONFIG_FILE = DATA_DIR / "config.json"
+    DONE_FILE = DATA_DIR / "done.json"
+    ACHIEVEMENTS_DONE_FILE = DATA_DIR / "achievements_done.json"
+    LOG_FILE = DATA_DIR / "steam_idle.log"
+    return DATA_DIR
+
+
+def ensure_data_dir() -> list[str]:
+    """Ensure the active data folder exists and import existing data on first launch."""
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    if CONFIG_FILE.is_file():
+        return []
+    return migrate_data_files(DATA_DIR, [app_dir(), appdata_dir()])
 
 STEAM_PARALLEL_LIMIT = 32  # Steam refuses more games at the same time
 
@@ -94,6 +216,8 @@ class Settings:
     skip_above_hours: float = 100.0  # 0 = never skip because of playtime
     excluded: list[int] = field(default_factory=lambda: sorted(DEFAULT_EXCLUDED))
     unlock_achievements: bool = False
+    achievements_max: int = 0             # 0 = unlock all achievements per game
+    achievements_delay_seconds: float = 0.0  # 0 = instant; >0 = wait N seconds between achievements
     language: str = ""  # "" = automatic
     test_appid: int = 480
     # What counts as "library" (all on by default = really everything)
@@ -118,6 +242,10 @@ class Settings:
             problems.append("max_parallel")
         if self.skip_above_hours < 0:
             problems.append("skip_above_hours")
+        if self.achievements_max < 0:
+            problems.append("achievements_max")
+        if self.achievements_delay_seconds < 0:
+            problems.append("achievements_delay_seconds")
         return problems
 
 
@@ -138,31 +266,35 @@ def _write_json(path: Path, data) -> None:
     os.replace(tmp, path)
 
 
-def load_settings(path: Path = CONFIG_FILE) -> Settings:
+def load_settings(path: Optional[Path] = None) -> Settings:
+    target = CONFIG_FILE if path is None else Path(path)
     settings = Settings()
     try:
-        data = json.loads(path.read_text(encoding="utf-8"))
+        data = json.loads(target.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return settings
     for key, value in data.items():
         if hasattr(settings, key):
             setattr(settings, key, value)
     settings.max_parallel = max(1, min(int(settings.max_parallel), STEAM_PARALLEL_LIMIT))
+    settings.achievements_max = max(0, int(settings.achievements_max))
+    settings.achievements_delay_seconds = max(0.0, float(settings.achievements_delay_seconds))
     settings.excluded = [int(x) for x in settings.excluded]
     settings.extra_appids = [int(x) for x in settings.extra_appids]
     return settings
 
 
-def save_settings(settings: Settings, path: Path = CONFIG_FILE) -> None:
-    _write_json(path, asdict(settings))
+def save_settings(settings: Settings, path: Optional[Path] = None) -> None:
+    _write_json(CONFIG_FILE if path is None else Path(path), asdict(settings))
 
 
-def load_done(path: Path = DONE_FILE) -> set[int]:
+def load_done(path: Optional[Path] = None) -> set[int]:
+    target = DONE_FILE if path is None else Path(path)
     try:
-        return {int(x) for x in json.loads(path.read_text(encoding="utf-8"))}
+        return {int(x) for x in json.loads(target.read_text(encoding="utf-8"))}
     except (OSError, ValueError, TypeError):
         return set()
 
 
-def save_done(done: set[int], path: Path = DONE_FILE) -> None:
-    _write_json(path, sorted(done))
+def save_done(done: set[int], path: Optional[Path] = None) -> None:
+    _write_json(DONE_FILE if path is None else Path(path), sorted(done))

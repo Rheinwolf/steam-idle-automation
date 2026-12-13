@@ -4,6 +4,17 @@
 
 Toutes les modifications notables de ce projet sont documentées dans ce fichier. Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le projet utilise le [versionnage sémantique](https://semver.org/lang/fr/).
 
+## [0.9.0] – 2026-12-13
+
+### Ajouté
+- Cadence réglable des succès (en mode **Succès uniquement** comme en mode temps de jeu) :
+  - **Max. par jeu** (`--achievements-max`, `0 = tous`) : limite le nombre de succès débloqués par jeu lors d'une session ; un jeu avec des succès restants n'est pas marqué terminé dans `achievements_done.json`.
+  - **Délai (sec.)** (`--achievements-delay`, `0 = immédiat`) : attend le nombre de secondes choisi entre chaque succès et appelle `StoreStats()` après chaque déblocage pour des horodatages distincts, tout en réagissant immédiatement à l'arrêt.
+- **Dossier de données** partagé et sélectionnable dans les Paramètres (par défaut : `Documents\Steam Idle Automation`, commun à l'installateur, au `.exe` portable et aux sources), avec les options **Documents (partagé)**, **À côté du programme (portable)**, **AppData** et **Dossier personnalisé…** (boutons **Parcourir** et **Ouvrir**) ainsi que l'importation automatique au premier lancement.
+
+### Modifié
+- L'onglet Paramètres est désormais défilable afin que les boutons Enregistrer et Réinitialiser restent accessibles sur petit écran ou fort DPI.
+
 ## [0.8.2] – 2026-12-13
 
 ### Corrigé

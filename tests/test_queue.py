@@ -13,8 +13,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from steam_idle.config import (APP_NAME, ROOT as CFG_ROOT, Settings, load_done, load_settings,  # noqa: E402
-                               parse_excluded, resolve_data_dir, save_done, save_settings)
+from steam_idle.config import (APP_NAME, ROOT as CFG_ROOT, STORAGE_APPDATA, STORAGE_CUSTOM,  # noqa: E402
+                               STORAGE_DOCUMENTS, STORAGE_LOCAL, Settings, load_done, load_settings,
+                               load_storage_choice, migrate_data_files, parse_excluded, resolve_data_dir,
+                               save_done, save_settings, save_storage_choice)
 from steam_idle.library import Game, LibraryError, parse_owned_games  # noqa: E402
 from steam_idle.scheduler import (SKIP_DONE, SKIP_EXCLUDED, SKIP_PLAYTIME, Scheduler,  # noqa: E402
                                   MODE_ACHIEVEMENTS, SKIP_NO_STATS, estimate_remaining, reaches_target,
@@ -57,28 +59,74 @@ class ConfigTests(unittest.TestCase):
             exe_dir.mkdir()
             appdata = Path(tmp) / "Roaming"
             home = Path(tmp) / "Home"
-            # Source run stays in project root
-            self.assertEqual(resolve_data_dir(frozen=False), CFG_ROOT)
-            # Writable frozen folder defaults to portable (next to the exe)
-            self.assertEqual(resolve_data_dir(frozen=True, executable_dir=exe_dir, appdata=str(appdata),
-                                              home=home, platform="win32"), exe_dir)
-            # installed.flag switches to %APPDATA%\Steam Idle Automation on Windows
-            (exe_dir / "installed.flag").write_text("", encoding="utf-8")
-            self.assertEqual(resolve_data_dir(frozen=True, executable_dir=exe_dir, appdata=str(appdata),
-                                              home=home, platform="win32"), appdata / APP_NAME)
-            self.assertEqual(resolve_data_dir(frozen=True, executable_dir=exe_dir, appdata="",
-                                              home=home, platform="linux"), home / ".config" / "steam-idle-automation")
-            # portable.flag overrides installed.flag
-            (exe_dir / "portable.flag").write_text("", encoding="utf-8")
-            self.assertEqual(resolve_data_dir(frozen=True, executable_dir=exe_dir, appdata=str(appdata),
-                                              home=home, platform="win32"), exe_dir)
+            custom = Path(tmp) / "CustomData"
+            ptr = Path(tmp) / "location.json"
 
-    def test_worker_command_frozen_vs_source(self):
-        src_cmd = worker_command(480, 120, False, None, None, frozen=False)
+            # Default mode is shared Documents\Steam Idle Automation
+            self.assertEqual(load_storage_choice(pointer_file=ptr, executable_dir=exe_dir), (STORAGE_DOCUMENTS, ""))
+            self.assertEqual(resolve_data_dir(frozen=False, executable_dir=exe_dir, home=home,
+                                              platform="win32", pointer_file=ptr),
+                             home / "Documents" / APP_NAME)
+            self.assertEqual(resolve_data_dir(frozen=True, executable_dir=exe_dir, home=home,
+                                              platform="win32", pointer_file=ptr),
+                             home / "Documents" / APP_NAME)
+
+            # Selecting local mode stores next to the executable / start.bat
+            save_storage_choice(STORAGE_LOCAL, "", pointer_file=ptr)
+            self.assertEqual(resolve_data_dir(frozen=True, executable_dir=exe_dir, home=home,
+                                              platform="win32", pointer_file=ptr), exe_dir)
+            # installed.flag prevents writing into Program Files even if local was selected
+            (exe_dir / "installed.flag").write_text("", encoding="utf-8")
+            self.assertEqual(resolve_data_dir(frozen=True, executable_dir=exe_dir, home=home,
+                                              platform="win32", pointer_file=ptr),
+                             home / "Documents" / APP_NAME)
+
+            # AppData and Custom modes
+            save_storage_choice(STORAGE_APPDATA, "", pointer_file=ptr)
+            self.assertEqual(resolve_data_dir(frozen=True, executable_dir=exe_dir, appdata=str(appdata),
+                                              home=home, platform="win32", pointer_file=ptr), appdata / APP_NAME)
+            self.assertEqual(resolve_data_dir(frozen=True, executable_dir=exe_dir, appdata="",
+                                              home=home, platform="linux", pointer_file=ptr),
+                             home / ".config" / "steam-idle-automation")
+            save_storage_choice(STORAGE_CUSTOM, str(custom), pointer_file=ptr)
+            self.assertEqual(resolve_data_dir(frozen=True, executable_dir=exe_dir, home=home,
+                                              platform="win32", pointer_file=ptr), custom)
+
+            # portable.flag next to executable always forces local portable mode
+            (exe_dir / "portable.flag").write_text("", encoding="utf-8")
+            self.assertEqual(load_storage_choice(pointer_file=ptr, executable_dir=exe_dir), (STORAGE_LOCAL, ""))
+            self.assertEqual(resolve_data_dir(frozen=True, executable_dir=exe_dir, home=home,
+                                              platform="win32", pointer_file=ptr), exe_dir)
+
+    def test_migrate_data_files(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            old_dir = Path(tmp) / "old"
+            new_dir = Path(tmp) / "docs" / APP_NAME
+            old_dir.mkdir()
+            save_settings(Settings(api_key="a" * 32, achievements_max=5, achievements_delay_seconds=12.5),
+                          old_dir / "config.json")
+            save_done({10, 20}, old_dir / "done.json")
+            copied = migrate_data_files(new_dir, [old_dir])
+            self.assertEqual(sorted(copied), ["config.json", "done.json"])
+            loaded = load_settings(new_dir / "config.json")
+            self.assertEqual((loaded.achievements_max, loaded.achievements_delay_seconds), (5, 12.5))
+            self.assertEqual(load_done(new_dir / "done.json"), {10, 20})
+            # Original files stay intact as backup
+            self.assertTrue((old_dir / "config.json").is_file())
+
+    def test_worker_command_frozen_vs_source_and_pacing(self):
+        src_cmd = worker_command(480, 120, False, None, None, frozen=False,
+                                 achievements_max=5, achievements_delay=10)
         self.assertEqual(src_cmd[:3], [sys.executable, "-m", "steam_idle.worker"])
-        exe_cmd = worker_command(480, 120, True, "foo.dll", "stop", frozen=True)
+        self.assertNotIn("--achievements-max", src_cmd)
+        exe_cmd = worker_command(480, 120, True, "foo.dll", "stop", frozen=True,
+                                 achievements_max=5, achievements_delay=10.5)
         self.assertEqual(exe_cmd[:2], [sys.executable, "--worker"])
         self.assertIn("--achievements", exe_cmd)
+        self.assertIn("--achievements-max", exe_cmd)
+        self.assertIn("5", exe_cmd)
+        self.assertIn("--achievements-delay", exe_cmd)
+        self.assertIn("10.5", exe_cmd)
         self.assertIn("foo.dll", exe_cmd)
 
 
@@ -267,6 +315,19 @@ class SchedulerTests(unittest.TestCase):
         self.assertEqual(snap.finished, 3)
         self.assertTrue(all(status == "finished" and detail.endswith("/3") for _, status, detail in snap.history))
         self.assertGreaterEqual(sched.unlocked, 2)
+
+    def test_achievements_mode_partial_batch_not_marked_done(self):
+        done = set()
+        s = Settings(max_parallel=2, achievements_max=1, achievements_delay_seconds=0.1)
+        sched = Scheduler([Game(31, "a")], s, done, log=lambda m: None, on_change=lambda *a: None,
+                          dll=str(self.dll), done_file=self.tmp / "ach_partial.json", mode=MODE_ACHIEVEMENTS)
+        sched.start()
+        deadline = time.monotonic() + 60
+        while sched.is_alive() and time.monotonic() < deadline:
+            time.sleep(0.2)
+        # fake_steam has 2 locked achievements, max=1 leaves 1 remaining -> must NOT be marked done
+        self.assertEqual(done, set())
+        self.assertEqual(sched.unlocked, 1)
 
     def test_stop_does_not_mark_done(self):
         sched, lines, changes, done = self._run([Game(11, "x"), Game(12, "y")], parallel=2,

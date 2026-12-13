@@ -6,7 +6,7 @@
 
 Een kleine Windows-tool met grafische interface (Python + Tkinter) die **je eigen** Steam-bibliotheek afwerkt en Steam voor elk spel speeltijd laat tellen – zonder dat het spel echt start.
 
-> ⚠️ **Status: bèta (v0.8.2).** Kant-en-klare Windows-bestanden (installer en portable `.exe`) en de volledige lokale Steam-bibliotheekscan zijn klaar. Afwerking en volledige handleiding volgen in v1.0.0 – zie de [Roadmap](#roadmap).
+> ⚠️ **Status: bèta (v0.9.0).** Windows-bestanden (installer en portable `.exe`), volledige lokale bibliotheekscan, achievement-tempo en gedeelde map `Documents\Steam Idle Automation` zijn klaar. Afwerking en volledige handleiding volgen in v1.0.0 – zie de [Roadmap](#roadmap).
 
 ## Wat het gaat doen
 
@@ -46,6 +46,7 @@ Een kleine Windows-tool met grafische interface (Python + Tkinter) die **je eige
 | 0.6.0 | Modus ‘Alleen prestaties’: prestaties ontgrendelen zonder speeltijd te verzamelen | ✅ |
 | 0.7.0 | Hele bibliotheek: gratis licenties, geïnstalleerde apps/tools, eigen AppID's, filters, voortgang over alles | ✅ |
 | 0.8.0 | Volledige lokale Steam-bibliotheek (`appinfo.vdf` / `packageinfo.vdf` / `localconfig.vdf`), automatische `steam_api64.dll`, portable & installer `.exe` | ✅ |
+| 0.9.0 | Achievement-tempo (max. per game + pauze in sec.) en kiesbare gedeelde gegevensmap (`Documents\Steam Idle Automation`) | ✅ |
 | 1.0.0 | Afwerking en volledige handleiding | ⏳ |
 
 ## Disclaimer

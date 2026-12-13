@@ -4,6 +4,17 @@
 
 Alle wichtigen Änderungen an diesem Projekt werden in dieser Datei dokumentiert. Das Format folgt [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), und das Projekt verwendet [Semantic Versioning](https://semver.org/lang/de/).
 
+## [0.9.0] – 2026-12-13
+
+### Hinzugefügt
+- Einstellbares Achievement-Tempo (sowohl für **Nur Achievements** als auch beim Spielzeit-Idlen):
+  - **Max. pro Spiel** (`--achievements-max`, `0 = alle`): begrenzt, wie viele Achievements pro Spiel in einem Durchgang freigeschaltet werden. Spiele mit noch offenen Achievements landen erst in `achievements_done.json`, wenn wirklich alle erledigt sind.
+  - **Abstand (Sek.)** (`--achievements-delay`, `0 = sofort`): wartet eine einstellbare Anzahl Sekunden zwischen jedem einzelnen Achievement und ruft nach jedem einzelnen `StoreStats()` auf, sodass Steam getrennte Zeitstempel speichert – Stop reagiert trotzdem sofort.
+- Auswählbarer gemeinsamer **Speicherort** in den Einstellungen (Standard: `Dokumente\Steam Idle Automation` – gemeinsam für Installer, Portable-`.exe` und Start aus dem Quellcode), umschaltbar zwischen **Dokumente (für alle Versionen)**, **Neben dem Programm (Portable)**, **AppData** und **Eigener Ordner…** inkl. **Wählen…** und **Öffnen**. Vorhandene `config.json` / `done.json` / `achievements_done.json` werden beim ersten Start automatisch übernommen, ohne die Originale zu löschen.
+
+### Geändert
+- Der Reiter „Einstellungen“ ist jetzt scrollbar, damit Speichern und Zurücksetzen auch bei kleineren Fenstern oder hoher Windows-Skalierung (DPI) immer erreichbar bleiben.
+
 ## [0.8.2] – 2026-12-13
 
 ### Behoben

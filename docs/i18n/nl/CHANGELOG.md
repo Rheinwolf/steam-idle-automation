@@ -4,6 +4,17 @@
 
 Alle noemenswaardige wijzigingen in dit project worden in dit bestand vastgelegd. Het formaat volgt [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/) en het project gebruikt [Semantic Versioning](https://semver.org/lang/nl/).
 
+## [0.9.0] – 2026-12-13
+
+### Toegevoegd
+- Instelbaar achievement-tempo (voor zowel **Alleen achievements** als speeltijd-idlen):
+  - **Max. per game** (`--achievements-max`, `0 = alle`): beperkt hoeveel achievements per game in één run worden ontgrendeld; games met resterende achievements worden nog niet als klaar gemarkeerd in `achievements_done.json`.
+  - **Pauze (sec.)** (`--achievements-delay`, `0 = direct`): wacht het ingestelde aantal seconden tussen elke achievement en roept na elke ontgrendeling `StoreStats()` aan voor aparte tijdstempels, terwijl Stop direct reageert.
+- Kiesbare gedeelde **Gegevensmap** in Instellingen (standaard: `Documents\Steam Idle Automation`, gedeeld door Installer, Portable `.exe` en broncode), met keuze uit **Documenten (gedeeld)**, **Naast het programma (portable)**, **AppData** en **Eigen map…** incl. **Bladeren** en **Openen** en automatische eenmalige import.
+
+### Gewijzigd
+- Het tabblad Instellingen is nu schuifbaar zodat Opslaan en Resetten altijd bereikbaar blijven op kleinere schermen of bij hoge DPI-schaling.
+
 ## [0.8.2] – 2026-12-13
 
 ### Opgelost
