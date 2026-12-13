@@ -4,6 +4,12 @@
 
 Alle noemenswaardige wijzigingen in dit project worden in dit bestand vastgelegd. Het formaat volgt [Keep a Changelog](https://keepachangelog.com/nl/0.3.9/) en het project gebruikt [Semantic Versioning](https://semver.org/lang/nl/).
 
+## [0.1.6] – 2026-12-13
+
+### Toegevoegd
+- Aparte instelling **Games tegelijk (1–32)** voor de achievements-modus (`achievements_max_parallel`, standaard: **1**), volledig los van de limiet voor speeltijd.
+- Live voorbeeld, bevestigingsvenster en de tegel **Actief** tonen nu de eigen parallelle limiet voor achievements.
+
 ## [0.1.5] – 2026-12-13
 
 ### Opgelost

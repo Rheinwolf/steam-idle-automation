@@ -4,6 +4,12 @@
 
 Bu projedeki tüm önemli değişiklikler bu dosyada belgelenir. Biçim [Keep a Changelog](https://keepachangelog.com/tr-TR/0.3.9/) standardını izler ve proje [Anlamsal Sürümleme](https://semver.org/lang/tr/) kullanır.
 
+## [0.1.6] – 2026-12-13
+
+### Eklendi
+- Başarımlar modu için oynama süresi sınırından tamamen bağımsız **Aynı anda oyun (1–32)** ayarı (`achievements_max_parallel`, varsayılan: **1**) eklendi.
+- Canlı önizleme, onay penceresi ve **Şu an çalışan** kartı artık başarımlar modunun kendi eşzamanlılık sınırını gösteriyor.
+
 ## [0.1.5] – 2026-12-13
 
 ### Düzeltildi

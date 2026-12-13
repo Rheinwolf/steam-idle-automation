@@ -338,6 +338,10 @@ class Scheduler:
         self._reap()
         self._notify()
 
+    @property
+    def parallel_limit(self) -> int:
+        return self.settings.achievements_max_parallel if self.mode == MODE_ACHIEVEMENTS else self.settings.max_parallel
+
     def is_alive(self) -> bool:
         return self._thread.is_alive()
 
@@ -363,7 +367,7 @@ class Scheduler:
             completed_unlocked = dict(self.completed_unlocked)
             known_totals = dict(self.known_totals)
         remaining = estimate_remaining([j.remaining for j in running],
-                                       [self.seconds_for(g) for g in pending], self.settings.max_parallel)
+                                       [self.seconds_for(g) for g in pending], self.parallel_limit)
         return Snapshot(running, pending, history, finished, self.total, remaining,
                         completed, completed_unlocked, known_totals)
 
@@ -419,7 +423,7 @@ class Scheduler:
     def _fill(self) -> None:
         with self._lock:
             started = False
-            while self.pending and len(self.jobs) < self.settings.max_parallel and not self._stop.is_set():
+            while self.pending and len(self.jobs) < self.parallel_limit and not self._stop.is_set():
                 game = self.pending.pop(0)
                 try:
                     ach_only = self.mode == MODE_ACHIEVEMENTS

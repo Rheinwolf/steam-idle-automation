@@ -216,7 +216,8 @@ class Settings:
     skip_above_hours: float = 100.0  # 0 = never skip because of playtime
     excluded: list[int] = field(default_factory=lambda: sorted(DEFAULT_EXCLUDED))
     unlock_achievements: bool = False
-    achievements_max: int = 0             # 0 = unlock all achievements per game
+    achievements_max_parallel: int = 1       # separate concurrency for Achievements mode (1–32)
+    achievements_max: int = 0                # 0 = unlock all achievements per game
     achievements_delay_seconds: float = 0.0  # 0 = instant; >0 = wait N seconds between achievements
     language: str = ""  # "" = automatic
     test_appid: int = 480
@@ -242,6 +243,8 @@ class Settings:
             problems.append("max_parallel")
         if self.skip_above_hours < 0:
             problems.append("skip_above_hours")
+        if not 1 <= self.achievements_max_parallel <= STEAM_PARALLEL_LIMIT:
+            problems.append("achievements_max_parallel")
         if self.achievements_max < 0:
             problems.append("achievements_max")
         if self.achievements_delay_seconds < 0:
@@ -277,6 +280,7 @@ def load_settings(path: Optional[Path] = None) -> Settings:
         if hasattr(settings, key):
             setattr(settings, key, value)
     settings.max_parallel = max(1, min(int(settings.max_parallel), STEAM_PARALLEL_LIMIT))
+    settings.achievements_max_parallel = max(1, min(int(settings.achievements_max_parallel), STEAM_PARALLEL_LIMIT))
     settings.achievements_max = max(0, int(settings.achievements_max))
     settings.achievements_delay_seconds = max(0.0, float(settings.achievements_delay_seconds))
     settings.excluded = [int(x) for x in settings.excluded]

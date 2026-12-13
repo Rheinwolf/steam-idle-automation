@@ -4,6 +4,12 @@
 
 Wszystkie istotne zmiany w tym projekcie są dokumentowane w tym pliku. Format jest zgodny z [Keep a Changelog](https://keepachangelog.com/pl/0.3.9/), a projekt stosuje [wersjonowanie semantyczne](https://semver.org/lang/pl/).
 
+## [0.1.6] – 2026-12-13
+
+### Dodano
+- Oddzielne ustawienie **Gry jednocześnie (1–32)** dla trybu osiągnięć (`achievements_max_parallel`, domyślnie: **1**), całkowicie niezależne od limitu czasu gry.
+- Podgląd na żywo, okno potwierdzenia i kafelek **Uruchomione** pokazują teraz dedykowany limit dla osiągnięć.
+
 ## [0.1.5] – 2026-12-13
 
 ### Naprawiono
