@@ -1,0 +1,52 @@
+# Steam Idle Automation
+
+> 🌍 [English](../../../README.md) · [Deutsch](../de/README.md) · [Français](../fr/README.md) · [Español](../es/README.md) · [Italiano](../it/README.md) · [Português (BR)](../pt-BR/README.md) · [Nederlands](../nl/README.md) · [Polski](../pl/README.md) · [Русский](../ru/README.md) · [Українська](../uk/README.md) · [Türkçe](../tr/README.md) · [日本語](../ja/README.md) · [简体中文](../zh-CN/README.md) · [繁體中文](../zh-TW/README.md) · **한국어** · [العربية](../ar/README.md) · [हिन्दी](../hi/README.md)
+
+> ℹ️ 이 문서는 번역본입니다. 영어 원문이 기준입니다.
+
+**본인의** Steam 라이브러리를 차례로 처리하며, 실제로 게임을 실행하지 않고도 Steam이 각 게임의 플레이 시간을 집계하게 하는 GUI 기반의 작은 Windows 도구(Python + Tkinter)입니다.
+
+> ⚠️ **상태: 초기 개발 단계(v0.1.0).** 이 릴리스에는 프로젝트 골격만 포함되어 있습니다. 도구 자체는 단계적으로 개발 중입니다. [로드맵](#로드맵)을 참고하세요.
+
+## 제공할 기능
+
+- Steam Web API(`IPlayerService/GetOwnedGames`, 플레이한 무료 게임 포함)를 통해 전체 Steam 라이브러리를 불러옵니다.
+- 게임마다 보이지 않는 백그라운드 프로세스를 시작합니다. 이 프로세스는 `steam_api64.dll`(`ctypes`를 통한 Steamworks Flat API)로 게임의 AppID를 사용해 Steam에 등록되므로, Steam은 게임을 "실행 중"으로 표시하고 플레이 시간을 집계합니다.
+- **선택 사항:** 게임의 모든 도전 과제를 달성 처리합니다(**기본값: 꺼짐**).
+- 각 게임을 설정 가능한 시간(기본값: 12시간) 동안 실행한 뒤 정상적으로 종료합니다.
+- 최대 30개 게임 동시 실행(Steam 제한은 32개), 변경 가능.
+- 이미 완료한 게임(진행 상황이 저장되므로 중단 후 나중에 이어서 할 수 있음), 플레이 시간 한도를 넘은 게임, 제외 목록(기본값: CS2, Dota 2, TF2, PUBG, Apex 레전드, Rust, 레인보우 식스 시즈, GTA V 등 멀티플레이/안티치트 게임)을 건너뜁니다.
+- 실시간 로그 창, 상태 표시줄, `config.json`에 설정 저장, `start.bat` 더블 클릭으로 실행.
+
+## 요구 사항
+
+- Windows 10 또는 11
+- [Python 3.10 이상](https://www.python.org/downloads/)(설치 시 **"Add python.exe to PATH"** 체크)
+- 실행 중이며 로그인된 Steam 클라이언트
+- Steam Web API 키와 SteamID64(아래 참고)
+- `steam_api64.dll` 사본(아래 참고 – Valve 소유이므로 이 저장소에는 **포함되어 있지 않습니다**)
+
+## 설치(단계별)
+
+1. **다운로드:** 프로젝트 페이지에서 초록색 **Code** 버튼 → **Download ZIP**을 클릭하거나, [Releases](https://github.com/Rheinwolf/steam-idle-automation/releases)에서 최신 ZIP을 내려받아 원하는 폴더에 압축을 풉니다.
+2. **`steam_api64.dll` 준비:** Steam 라이브러리 폴더(예: `C:\Program Files (x86)\Steam\steamapps\common`)를 열고, 설치된 아무 게임 폴더에서 `steam_api64.dll`을 찾아 도구 폴더(`start.bat` 옆)에 **복사**합니다.
+3. **API 키 발급:** <https://steamcommunity.com/dev/apikey>를 열고 로그인한 뒤, 도메인 이름에 `localhost`를 입력하고 약관에 동의한 후 **등록**을 클릭합니다. 키는 비밀로 유지하세요.
+4. **SteamID64 확인:** Steam 클라이언트 오른쪽 위의 이름 → **계정 세부 정보**를 클릭합니다. `7656119…`로 시작하는 17자리 숫자가 SteamID64입니다.
+5. **실행:** `start.bat`을 더블 클릭하고(v0.3.0부터 제공), 키와 SteamID64를 입력한 다음 **Test**를 클릭합니다.
+
+## 로드맵
+
+| 버전 | 내용 | 상태 |
+|---|---|---|
+| 0.1.0 | 프로젝트 골격, 라이선스, 문서, 번역 | ✅ |
+| 0.2.0 | 백그라운드 워커(`ctypes`를 통한 `steam_api64.dll`, 여러 SDK 버전 지원, 선택적 도전 과제) | ⏳ |
+| 0.3.0 | Tkinter GUI, 라이브러리 불러오기, 필터, 대기열, 진행 파일, `start.bat` | ⏳ |
+| 1.0.0 | 마무리 작업, 전체 설명서, 선택적 `.exe`(PyInstaller) | ⏳ |
+
+## 면책 조항
+
+이 프로젝트는 **본인의** Steam 계정에서만 사용하도록 만들어졌습니다. 플레이 시간 방치 누적과 도전 과제 달성 처리는 Steam 구독자 계약의 취지와 개별 게임의 규칙에 어긋날 수 있습니다. 안티치트 보호가 있는 게임에서는 절대 사용하지 마세요. 사용에 따른 책임은 본인에게 있습니다. 이 프로젝트는 Valve Corporation과 관련이 없습니다. Steam 및 Steam 로고는 Valve Corporation의 상표입니다.
+
+## 라이선스
+
+[MIT](../../../LICENSE) – 법적 효력은 영어 라이선스 원문에만 있습니다.

@@ -1,0 +1,52 @@
+# Steam Idle Automation
+
+> 🌍 [English](../../../README.md) · [Deutsch](../de/README.md) · [Français](../fr/README.md) · [Español](../es/README.md) · [Italiano](../it/README.md) · [Português (BR)](../pt-BR/README.md) · [Nederlands](../nl/README.md) · **Polski** · [Русский](../ru/README.md) · [Українська](../uk/README.md) · [Türkçe](../tr/README.md) · [日本語](../ja/README.md) · [简体中文](../zh-CN/README.md) · [繁體中文](../zh-TW/README.md) · [한국어](../ko/README.md) · [العربية](../ar/README.md) · [हिन्दी](../hi/README.md)
+
+> ℹ️ To jest tłumaczenie. Wiążąca jest wersja angielska.
+
+Małe narzędzie dla Windows z interfejsem graficznym (Python + Tkinter), które przechodzi przez **Twoją własną** bibliotekę Steam i sprawia, że Steam nalicza czas gry dla każdej gry – bez faktycznego uruchamiania gry.
+
+> ⚠️ **Status: wczesny etap rozwoju (v0.1.0).** Ta wersja zawiera tylko szkielet projektu. Samo narzędzie powstaje krok po kroku – zobacz [Plan rozwoju](#plan-rozwoju).
+
+## Co będzie robić
+
+- Wczytuje całą Twoją bibliotekę Steam przez Steam Web API (`IPlayerService/GetOwnedGames`, łącznie z uruchamianymi grami free-to-play).
+- Dla każdej gry uruchamia niewidoczny proces w tle. Proces rejestruje się w Steam z AppID gry przez `steam_api64.dll` (Steamworks Flat API przez `ctypes`), dzięki czemu Steam pokazuje grę jako „uruchomioną” i nalicza czas gry.
+- **Opcjonalnie:** odblokowuje wszystkie osiągnięcia gry (**domyślnie wyłączone**).
+- Utrzymuje każdą grę przez ustawiany czas (domyślnie: 12 godzin), a potem poprawnie ją zamyka.
+- Do 30 gier jednocześnie (limit Steam to 32), z możliwością zmiany.
+- Pomija gry już ukończone (postęp jest zapisywany, więc możesz przerwać i kontynuować później), gry powyżej limitu godzin oraz listę wykluczeń (domyślnie gry wieloosobowe/z anti-cheatem, takie jak CS2, Dota 2, TF2, PUBG, Apex Legends, Rust, Rainbow Six Siege i GTA V).
+- Okno dziennika na żywo, pasek stanu, ustawienia zapisywane w `config.json`, uruchamianie podwójnym kliknięciem `start.bat`.
+
+## Wymagania
+
+- Windows 10 lub 11
+- [Python 3.10 lub nowszy](https://www.python.org/downloads/) (podczas instalacji zaznacz **„Add python.exe to PATH”**)
+- Klient Steam – uruchomiony i zalogowany
+- Klucz Steam Web API i Twój SteamID64 (patrz niżej)
+- Kopia `steam_api64.dll` (patrz niżej – **nie** ma jej w tym repozytorium, ponieważ należy do Valve)
+
+## Instalacja (krok po kroku)
+
+1. **Pobierz:** na stronie projektu kliknij zielony przycisk **Code** → **Download ZIP** albo pobierz najnowszy ZIP z [Releases](https://github.com/Rheinwolf/steam-idle-automation/releases). Rozpakuj go do wybranego folderu.
+2. **Zdobądź `steam_api64.dll`:** otwórz folder biblioteki Steam (np. `C:\Program Files (x86)\Steam\steamapps\common`), wyszukaj `steam_api64.dll` w folderze dowolnej zainstalowanej gry i **skopiuj** go do folderu narzędzia (obok `start.bat`).
+3. **Uzyskaj klucz API:** otwórz <https://steamcommunity.com/dev/apikey>, zaloguj się, wpisz `localhost` jako nazwę domeny, zaakceptuj warunki i kliknij **Zarejestruj**. Zachowaj klucz w tajemnicy.
+4. **Znajdź swój SteamID64:** w kliencie Steam kliknij swoją nazwę (prawy górny róg) → **Szczegóły konta**. 17-cyfrowa liczba zaczynająca się od `7656119…` to Twój SteamID64.
+5. **Uruchom:** kliknij dwukrotnie `start.bat` (dostępne od v0.3.0), wpisz klucz i SteamID64, a następnie kliknij **Test**.
+
+## Plan rozwoju
+
+| Wersja | Zawartość | Status |
+|---|---|---|
+| 0.1.0 | Szkielet projektu, licencja, dokumentacja, tłumaczenia | ✅ |
+| 0.2.0 | Proces w tle (`steam_api64.dll` przez `ctypes`, różne wersje SDK, opcjonalne osiągnięcia) | ⏳ |
+| 0.3.0 | Interfejs Tkinter, wczytywanie biblioteki, filtry, kolejka, plik postępu, `start.bat` | ⏳ |
+| 1.0.0 | Dopracowanie, pełna instrukcja, opcjonalny `.exe` (PyInstaller) | ⏳ |
+
+## Zastrzeżenie
+
+Ten projekt jest przeznaczony wyłącznie do użytku z **Twoim własnym** kontem Steam. Nabijanie czasu gry i odblokowywanie osiągnięć może być sprzeczne z duchem Umowy Subskrybenta Steam i zasadami poszczególnych gier. Nigdy nie używaj go z grami chronionymi przez anti-cheat. Używasz na własne ryzyko. Ten projekt nie jest powiązany z Valve Corporation. Steam i logo Steam są znakami towarowymi Valve Corporation.
+
+## Licencja
+
+[MIT](../../../LICENSE) – prawnie wiążący jest wyłącznie angielski tekst licencji.

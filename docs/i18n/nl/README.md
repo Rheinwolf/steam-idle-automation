@@ -1,0 +1,52 @@
+# Steam Idle Automation
+
+> 🌍 [English](../../../README.md) · [Deutsch](../de/README.md) · [Français](../fr/README.md) · [Español](../es/README.md) · [Italiano](../it/README.md) · [Português (BR)](../pt-BR/README.md) · **Nederlands** · [Polski](../pl/README.md) · [Русский](../ru/README.md) · [Українська](../uk/README.md) · [Türkçe](../tr/README.md) · [日本語](../ja/README.md) · [简体中文](../zh-CN/README.md) · [繁體中文](../zh-TW/README.md) · [한국어](../ko/README.md) · [العربية](../ar/README.md) · [हिन्दी](../hi/README.md)
+
+> ℹ️ Dit is een vertaling. De Engelse versie is leidend.
+
+Een kleine Windows-tool met grafische interface (Python + Tkinter) die **je eigen** Steam-bibliotheek afwerkt en Steam voor elk spel speeltijd laat tellen – zonder dat het spel echt start.
+
+> ⚠️ **Status: vroege ontwikkeling (v0.1.0).** Deze versie bevat alleen het projectgeraamte. De tool zelf wordt stap voor stap gebouwd – zie de [Roadmap](#roadmap).
+
+## Wat het gaat doen
+
+- Laadt je volledige Steam-bibliotheek via de Steam Web API (`IPlayerService/GetOwnedGames`, inclusief gespeelde free-to-play-spellen).
+- Start per spel een onzichtbaar achtergrondproces. Dat proces meldt zich via `steam_api64.dll` (Steamworks Flat API via `ctypes`) met de AppID van het spel aan bij Steam, zodat Steam het spel als „actief” toont en speeltijd telt.
+- **Optioneel:** ontgrendelt alle prestaties van het spel (**standaard uit**).
+- Laat elk spel een instelbare tijd draaien (standaard: 12 uur) en sluit het daarna netjes af.
+- Tot 30 spellen tegelijk (de Steam-limiet is 32), instelbaar.
+- Slaat spellen over die al klaar zijn (de voortgang wordt opgeslagen, dus je kunt stoppen en later verdergaan), spellen boven een speeltijdgrens en een uitsluitingslijst (standaard multiplayer-/anti-cheatspellen zoals CS2, Dota 2, TF2, PUBG, Apex Legends, Rust, Rainbow Six Siege en GTA V).
+- Live logvenster, statusregel, instellingen opgeslagen in `config.json`, starten met dubbelklik op `start.bat`.
+
+## Vereisten
+
+- Windows 10 of 11
+- [Python 3.10 of nieuwer](https://www.python.org/downloads/) (vink tijdens de installatie **„Add python.exe to PATH”** aan)
+- De Steam-client, gestart en ingelogd
+- Een Steam Web API-sleutel en je SteamID64 (zie hieronder)
+- Een kopie van `steam_api64.dll` (zie hieronder – deze zit **niet** in deze repository omdat hij van Valve is)
+
+## Installatie (stap voor stap)
+
+1. **Downloaden:** klik op de projectpagina op de groene knop **Code** → **Download ZIP**, of download de nieuwste ZIP via [Releases](https://github.com/Rheinwolf/steam-idle-automation/releases). Pak hem uit in een map naar keuze.
+2. **`steam_api64.dll` regelen:** open je Steam-bibliotheekmap (bijv. `C:\Program Files (x86)\Steam\steamapps\common`), zoek in de map van een willekeurig geïnstalleerd spel naar `steam_api64.dll` en **kopieer** die naar de map van de tool (naast `start.bat`).
+3. **API-sleutel ophalen:** open <https://steamcommunity.com/dev/apikey>, log in, vul `localhost` in als domeinnaam, accepteer de voorwaarden en klik op **Registreren**. Houd de sleutel geheim.
+4. **SteamID64 vinden:** klik in de Steam-client rechtsboven op je naam → **Accountgegevens**. Het getal van 17 cijfers dat begint met `7656119…` is je SteamID64.
+5. **Starten:** dubbelklik op `start.bat` (beschikbaar vanaf v0.3.0), vul sleutel en SteamID64 in en klik op **Test**.
+
+## Roadmap
+
+| Versie | Inhoud | Status |
+|---|---|---|
+| 0.1.0 | Projectgeraamte, licentie, documentatie, vertalingen | ✅ |
+| 0.2.0 | Achtergrondproces (`steam_api64.dll` via `ctypes`, meerdere SDK-versies, optionele prestaties) | ⏳ |
+| 0.3.0 | Tkinter-interface, bibliotheek laden, filters, wachtrij, voortgangsbestand, `start.bat` | ⏳ |
+| 1.0.0 | Afwerking, volledige handleiding, optionele `.exe` (PyInstaller) | ⏳ |
+
+## Disclaimer
+
+Dit project is alleen bedoeld voor gebruik met **je eigen** Steam-account. Speeltijd laten oplopen en prestaties ontgrendelen kan ingaan tegen de geest van de Steam-abonneeovereenkomst en de regels van afzonderlijke spellen. Gebruik het nooit met spellen die anti-cheatbeveiliging hebben. Gebruik op eigen risico. Dit project is niet verbonden aan Valve Corporation. Steam en het Steam-logo zijn handelsmerken van Valve Corporation.
+
+## Licentie
+
+[MIT](../../../LICENSE) – alleen de Engelse licentietekst is juridisch bindend.

@@ -1,0 +1,52 @@
+# Steam Idle Automation
+
+> 🌍 [English](../../../README.md) · [Deutsch](../de/README.md) · [Français](../fr/README.md) · [Español](../es/README.md) · [Italiano](../it/README.md) · [Português (BR)](../pt-BR/README.md) · [Nederlands](../nl/README.md) · [Polski](../pl/README.md) · [Русский](../ru/README.md) · [Українська](../uk/README.md) · [Türkçe](../tr/README.md) · [日本語](../ja/README.md) · **简体中文** · [繁體中文](../zh-TW/README.md) · [한국어](../ko/README.md) · [العربية](../ar/README.md) · [हिन्दी](../hi/README.md)
+
+> ℹ️ 这是翻译版本，以英文版本为准。
+
+一个带图形界面的小型 Windows 工具（Python + Tkinter），它会逐个处理**你自己的** Steam 游戏库，让 Steam 为每款游戏累计游戏时长——而无需真正启动游戏。
+
+> ⚠️ **状态：早期开发（v0.1.0）。** 此版本仅包含项目框架。工具本身正在逐步开发中——请参阅[路线图](#路线图)。
+
+## 它将具备的功能
+
+- 通过 Steam Web API（`IPlayerService/GetOwnedGames`，包括玩过的免费游戏）加载你的完整 Steam 游戏库。
+- 为每款游戏启动一个不可见的后台进程。该进程通过 `steam_api64.dll`（经由 `ctypes` 调用 Steamworks Flat API）以游戏的 AppID 向 Steam 注册，因此 Steam 会将游戏显示为“正在运行”并累计游戏时长。
+- **可选：**解锁游戏的全部成就（**默认关闭**）。
+- 让每款游戏运行一段可调节的时间（默认：12 小时），然后正常关闭。
+- 最多同时运行 30 款游戏（Steam 上限为 32），可调节。
+- 跳过已完成的游戏（进度会被保存，因此可以中断后继续）、超过时长上限的游戏以及排除列表中的游戏（默认包括 CS2、Dota 2、TF2、PUBG、Apex 英雄、Rust、彩虹六号：围攻和 GTA V 等多人/反作弊游戏）。
+- 实时日志窗口、状态栏、设置保存在 `config.json` 中，双击 `start.bat` 即可启动。
+
+## 系统要求
+
+- Windows 10 或 11
+- [Python 3.10 或更高版本](https://www.python.org/downloads/)（安装时勾选 **“Add python.exe to PATH”**）
+- 已启动并登录的 Steam 客户端
+- 一个 Steam Web API 密钥和你的 SteamID64（见下文）
+- 一份 `steam_api64.dll`（见下文——它属于 Valve，因此**不**包含在本仓库中）
+
+## 安装（分步说明）
+
+1. **下载：**在项目页面点击绿色的 **Code** 按钮 → **Download ZIP**，或从 [Releases](https://github.com/Rheinwolf/steam-idle-automation/releases) 下载最新的 ZIP，解压到你选择的文件夹。
+2. **获取 `steam_api64.dll`：**打开你的 Steam 游戏库文件夹（例如 `C:\Program Files (x86)\Steam\steamapps\common`），在任意已安装游戏的文件夹中搜索 `steam_api64.dll`，并将其**复制**到工具文件夹（与 `start.bat` 放在一起）。
+3. **获取 API 密钥：**打开 <https://steamcommunity.com/dev/apikey>，登录后在域名处填写 `localhost`，接受条款并点击**注册**。请妥善保管密钥。
+4. **查找你的 SteamID64：**在 Steam 客户端中点击右上角的用户名 → **账户明细**。以 `7656119…` 开头的 17 位数字就是你的 SteamID64。
+5. **启动：**双击 `start.bat`（自 v0.3.0 起提供），输入密钥和 SteamID64，然后点击 **Test**。
+
+## 路线图
+
+| 版本 | 内容 | 状态 |
+|---|---|---|
+| 0.1.0 | 项目框架、许可证、文档、翻译 | ✅ |
+| 0.2.0 | 后台工作进程（经由 `ctypes` 调用 `steam_api64.dll`、支持多个 SDK 版本、可选成就解锁） | ⏳ |
+| 0.3.0 | Tkinter 界面、加载游戏库、筛选、队列、进度文件、`start.bat` | ⏳ |
+| 1.0.0 | 完善细节、完整手册、可选的 `.exe`（PyInstaller） | ⏳ |
+
+## 免责声明
+
+本项目仅供在**你自己的** Steam 账户上使用。挂机累计游戏时长和解锁成就可能违背 Steam 订户协议的精神以及部分游戏的规则。切勿在带有反作弊保护的游戏中使用。使用风险自负。本项目与 Valve Corporation 无关。Steam 及 Steam 标志是 Valve Corporation 的商标。
+
+## 许可证
+
+[MIT](../../../LICENSE)——仅英文许可证文本具有法律效力。

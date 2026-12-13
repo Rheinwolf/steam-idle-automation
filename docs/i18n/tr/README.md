@@ -1,0 +1,52 @@
+# Steam Idle Automation
+
+> 🌍 [English](../../../README.md) · [Deutsch](../de/README.md) · [Français](../fr/README.md) · [Español](../es/README.md) · [Italiano](../it/README.md) · [Português (BR)](../pt-BR/README.md) · [Nederlands](../nl/README.md) · [Polski](../pl/README.md) · [Русский](../ru/README.md) · [Українська](../uk/README.md) · **Türkçe** · [日本語](../ja/README.md) · [简体中文](../zh-CN/README.md) · [繁體中文](../zh-TW/README.md) · [한국어](../ko/README.md) · [العربية](../ar/README.md) · [हिन्दी](../hi/README.md)
+
+> ℹ️ Bu bir çeviridir. Esas alınan sürüm İngilizce olandır.
+
+**Kendi** Steam kütüphanenizi tek tek işleyen ve oyunu gerçekten başlatmadan Steam'in her oyun için oynama süresi saymasını sağlayan, grafik arayüzlü (Python + Tkinter) küçük bir Windows aracı.
+
+> ⚠️ **Durum: erken geliştirme (v0.1.0).** Bu sürüm yalnızca proje iskeletini içerir. Aracın kendisi adım adım geliştiriliyor – [Yol Haritası](#yol-haritası) bölümüne bakın.
+
+## Neler yapacak
+
+- Steam Web API üzerinden tüm Steam kütüphanenizi yükler (`IPlayerService/GetOwnedGames`, oynanmış ücretsiz oyunlar dahil).
+- Her oyun için görünmez bir arka plan işlemi başlatır. Bu işlem `steam_api64.dll` (`ctypes` ile Steamworks Flat API) aracılığıyla oyunun AppID'si ile Steam'e kaydolur; böylece Steam oyunu "çalışıyor" olarak gösterir ve oynama süresini sayar.
+- **İsteğe bağlı:** oyunun tüm başarımlarının kilidini açar (**varsayılan olarak kapalı**).
+- Her oyunu ayarlanabilir bir süre çalıştırır (varsayılan: 12 saat), ardından düzgünce kapatır.
+- Aynı anda en fazla 30 oyun (Steam sınırı 32), ayarlanabilir.
+- Tamamlanmış oyunları (ilerleme kaydedilir, böylece durdurup daha sonra devam edebilirsiniz), belirli bir oynama süresinin üzerindeki oyunları ve bir hariç tutma listesini atlar (varsayılan olarak CS2, Dota 2, TF2, PUBG, Apex Legends, Rust, Rainbow Six Siege ve GTA V gibi çok oyunculu/hile korumalı oyunlar).
+- Canlı günlük penceresi, durum satırı, `config.json` içinde saklanan ayarlar, `start.bat` dosyasına çift tıklayarak başlatma.
+
+## Gereksinimler
+
+- Windows 10 veya 11
+- [Python 3.10 veya üzeri](https://www.python.org/downloads/) (kurulum sırasında **"Add python.exe to PATH"** seçeneğini işaretleyin)
+- Açık ve oturum açılmış Steam istemcisi
+- Bir Steam Web API anahtarı ve SteamID64 numaranız (aşağıya bakın)
+- `steam_api64.dll` dosyasının bir kopyası (aşağıya bakın – Valve'a ait olduğu için bu depoda **bulunmaz**)
+
+## Kurulum (adım adım)
+
+1. **İndirin:** Proje sayfasında yeşil **Code** düğmesine → **Download ZIP** seçeneğine tıklayın veya en son ZIP'i [Releases](https://github.com/Rheinwolf/steam-idle-automation/releases) sayfasından indirin. İstediğiniz bir klasöre çıkarın.
+2. **`steam_api64.dll` edinin:** Steam kütüphane klasörünüzü açın (ör. `C:\Program Files (x86)\Steam\steamapps\common`), yüklü herhangi bir oyunun klasöründe `steam_api64.dll` dosyasını arayın ve aracın klasörüne (`start.bat` dosyasının yanına) **kopyalayın**.
+3. **API anahtarınızı alın:** <https://steamcommunity.com/dev/apikey> adresini açın, giriş yapın, alan adı olarak `localhost` yazın, şartları kabul edin ve **Kaydol** düğmesine tıklayın. Anahtarı gizli tutun.
+4. **SteamID64 numaranızı bulun:** Steam istemcisinde sağ üstteki adınıza tıklayın → **Hesap ayrıntıları**. `7656119…` ile başlayan 17 haneli sayı sizin SteamID64 numaranızdır.
+5. **Başlatın:** `start.bat` dosyasına çift tıklayın (v0.3.0 itibarıyla mevcut), anahtarı ve SteamID64'ü girin ve **Test** düğmesine tıklayın.
+
+## Yol Haritası
+
+| Sürüm | İçerik | Durum |
+|---|---|---|
+| 0.1.0 | Proje iskeleti, lisans, belgeler, çeviriler | ✅ |
+| 0.2.0 | Arka plan işlemi (`ctypes` ile `steam_api64.dll`, birden çok SDK sürümü, isteğe bağlı başarımlar) | ⏳ |
+| 0.3.0 | Tkinter arayüzü, kütüphane yükleme, filtreler, kuyruk, ilerleme dosyası, `start.bat` | ⏳ |
+| 1.0.0 | Son rötuşlar, eksiksiz kılavuz, isteğe bağlı `.exe` (PyInstaller) | ⏳ |
+
+## Sorumluluk reddi
+
+Bu proje yalnızca **kendi** Steam hesabınızla kullanılmak içindir. Oynama süresi biriktirmek ve başarımların kilidini açmak, Steam Abone Sözleşmesi'nin ruhuna ve bazı oyunların kurallarına aykırı olabilir. Hile koruması olan oyunlarla asla kullanmayın. Kullanım riski size aittir. Bu proje Valve Corporation ile bağlantılı değildir. Steam ve Steam logosu Valve Corporation'ın ticari markalarıdır.
+
+## Lisans
+
+[MIT](../../../LICENSE) – yalnızca lisansın İngilizce metni hukuken bağlayıcıdır.
