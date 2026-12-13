@@ -4,6 +4,13 @@
 
 Wszystkie istotne zmiany w tym projekcie są dokumentowane w tym pliku. Format jest zgodny z [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), a projekt stosuje [wersjonowanie semantyczne](https://semver.org/lang/pl/).
 
+## [0.10.1] – 2026-12-13
+
+### Naprawiono
+- Kliknięcie **Start** w widoku **🏆 Osiągnięcia** uruchamia teraz bezpośrednio tryb osiągnięć (zamiast wracać do czasu gry), a etykieta przycisku dopasowuje się automatycznie.
+- Dodano podgląd na żywo w **Ustawienia → Tempo osiągnięć**, aby od razu było jasne działanie `Maks. na grę (0 = wszystkie)` i `Odstęp (sek.)`.
+- Zbieranie czasu z włączonymi osiągnięciami pomija teraz gry bez otwartych osiągnięć, a osiągnięcia chronione po stronie serwera nie blokują już trwale ukończenia.
+
 ## [0.10.0] – 2026-12-13
 
 ### Dodano

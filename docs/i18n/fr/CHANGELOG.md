@@ -4,6 +4,13 @@
 
 Toutes les modifications notables de ce projet sont documentées dans ce fichier. Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le projet utilise le [versionnage sémantique](https://semver.org/lang/fr/).
 
+## [0.10.1] – 2026-12-13
+
+### Corrigé
+- Cliquer sur **Démarrer (Start)** dans la vue **🏆 Succès** lance désormais directement le mode succès (au lieu de revenir au temps de jeu) et le libellé du bouton s'adapte automatiquement.
+- Ajout d'un aperçu en direct sous **Paramètres → Cadence des succès** pour distinguer clairement `Max. par jeu (0 = tous)` et `Délai (sec.)`.
+- Le mode temps de jeu avec succès activés ignore désormais les jeux sans succès restants et les succès protégés côté serveur ne bloquent plus indéfiniment la complétion.
+
 ## [0.10.0] – 2026-12-13
 
 ### Ajouté

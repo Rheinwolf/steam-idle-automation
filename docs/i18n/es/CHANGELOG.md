@@ -4,6 +4,13 @@
 
 Todos los cambios relevantes de este proyecto se documentan en este archivo. El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
+## [0.10.1] – 2026-12-13
+
+### Corregido
+- Al pulsar **Iniciar (Start)** en la vista **🏆 Logros** ahora se inicia directamente el modo de logros (en lugar de volver a tiempo de juego) y la etiqueta del botón se adapta automáticamente.
+- Se añadió una vista previa en vivo en **Ajustes → Ritmo de logros** para aclarar de inmediato `Máx. por juego (0 = todos)` y `Espera (seg.)`.
+- El modo de tiempo de juego con logros activados ahora omite juegos sin logros pendientes y los logros protegidos por servidor ya no impiden marcar juegos como completados.
+
 ## [0.10.0] – 2026-12-13
 
 ### Añadido

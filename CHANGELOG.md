@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.10.1] – 2026-12-13
+
+### Fixed
+- Clicking **Start** while on the **🏆 Achievements** overview now starts the Achievements mode directly (instead of switching back to Playtime), and the button label adapts automatically (**▶ Start (Playtime)** / **▶ Start (Achievements)**).
+- Added a live plain-text preview under **Settings → Achievement pacing** so `Max. per game (0 = all)` vs. `Delay (sec.)` is immediately clear at a glance.
+- Playtime idling with achievements enabled now skips querying stats on games without open achievements, and server-protected achievements no longer keep games uncompleted forever.
+
 ## [0.10.0] – 2026-12-13
 
 ### Added
