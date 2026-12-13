@@ -4,6 +4,20 @@
 
 Wszystkie istotne zmiany w tym projekcie są dokumentowane w tym pliku. Format jest zgodny z [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), a projekt stosuje [wersjonowanie semantyczne](https://semver.org/lang/pl/).
 
+## [0.7.0] – 2026-12-13
+
+### Dodano
+- Więcej źródeł: darmowe licencje (`include_free_sub`), tytuły jeszcze niesprawdzone przez Valve, wszystkie aplikacje/narzędzia/programy zainstalowane w dowolnym folderze biblioteki Steam oraz własne AppID.
+- Filtry w przeglądzie: Gry, Darmowe, Aplikacje i narzędzia, Własne AppID oraz wyszukiwanie po nazwie. Uruchamiane są tylko tytuły, które przejdą filtry.
+- Przycisk 🔄 Odśwież; biblioteka wczytuje się automatycznie po otwarciu okna.
+
+### Zmieniono
+- Przegląd zawsze pokazuje całą bibliotekę: typ, godziny (rozegrane / cel), postęp w procentach i status (działa, czeka, otwarte, ukończone, wykluczone, odfiltrowane) każdego tytułu. Uruchomione tytuły są na górze.
+- Ogólny pasek postępu obejmuje teraz całą bibliotekę (wykluczone i odfiltrowane tytuły się nie liczą).
+
+### Naprawiono
+- Komunikat o błędzie przy wczytywaniu biblioteki mógł zamknąć okno zamiast się wyświetlić.
+
 ## [0.6.0] – 2026-12-13
 
 ### Dodano

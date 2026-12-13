@@ -4,6 +4,20 @@
 
 Bu projedeki tüm önemli değişiklikler bu dosyada belgelenir. Biçim [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) standardını izler ve proje [Anlamsal Sürümleme](https://semver.org/lang/tr/) kullanır.
 
+## [0.7.0] – 2026-12-13
+
+### Eklendi
+- Daha fazla kaynak: ücretsiz lisanslar (`include_free_sub`), Valve'ın henüz incelemediği oyunlar, herhangi bir Steam kütüphane klasörüne kurulu tüm uygulamalar/araçlar/yazılımlar ve kendi AppID'lerin.
+- Genel bakışta filtreler: Oyunlar, Ücretsiz, Uygulamalar ve araçlar, Kendi AppID'ler ve ada göre arama. Yalnızca filtreden geçenler çalıştırılır.
+- 🔄 Yeniden yükle düğmesi; kütüphane pencere açılınca otomatik yüklenir.
+
+### Değiştirildi
+- Genel bakış her zaman tüm kütüphaneyi gösterir: tür, saat (oynanan / hedef), yüzde olarak ilerleme ve durum (çalışıyor, bekliyor, açık, bitti, hariç, filtrelendi). Çalışanlar en üstte.
+- Genel ilerleme çubuğu artık tüm kütüphaneyi kapsar (hariç tutulan ve filtrelenenler sayılmaz).
+
+### Düzeltildi
+- Kütüphane yüklenirken çıkan bir hata mesajı gösterilmek yerine pencereyi çökertebiliyordu.
+
 ## [0.6.0] – 2026-12-13
 
 ### Eklendi

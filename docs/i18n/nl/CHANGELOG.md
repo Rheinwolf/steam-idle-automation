@@ -4,6 +4,20 @@
 
 Alle noemenswaardige wijzigingen in dit project worden in dit bestand vastgelegd. Het formaat volgt [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/) en het project gebruikt [Semantic Versioning](https://semver.org/lang/nl/).
 
+## [0.7.0] – 2026-12-13
+
+### Toegevoegd
+- Meer bronnen: gratis licenties (`include_free_sub`), titels die Valve nog niet heeft beoordeeld, alle apps/tools/software in elke Steam-bibliotheekmap en je eigen AppID's.
+- Filters in het overzicht: Games, Gratis, Apps & tools, Eigen AppID's, plus zoeken op naam. Alleen titels die door de filters komen worden geïdled.
+- Knop 🔄 Opnieuw laden; de bibliotheek laadt automatisch bij het openen van het venster.
+
+### Gewijzigd
+- Het overzicht toont altijd de hele bibliotheek: type, uren (gespeeld / doel), voortgang in procent en status (loopt, wacht, open, klaar, uitgesloten, uitgefilterd) per titel. Lopende titels staan bovenaan.
+- De totale voortgangsbalk geldt nu voor de hele bibliotheek (uitgesloten en uitgefilterde titels tellen niet mee).
+
+### Opgelost
+- Een foutmelding bij het laden van de bibliotheek kon het venster laten crashen in plaats van getoond te worden.
+
 ## [0.6.0] – 2026-12-13
 
 ### Toegevoegd

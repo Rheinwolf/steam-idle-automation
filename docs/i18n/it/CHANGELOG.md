@@ -4,6 +4,20 @@
 
 Tutte le modifiche rilevanti a questo progetto sono documentate in questo file. Il formato segue [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/) e il progetto usa il [Versionamento Semantico](https://semver.org/lang/it/).
 
+## [0.7.0] – 2026-12-13
+
+### Aggiunto
+- Più fonti: licenze gratuite (`include_free_sub`), titoli non ancora verificati da Valve, tutte le app/strumenti/programmi installati in qualsiasi cartella della libreria Steam e i tuoi AppID.
+- Filtri nella panoramica: Giochi, Gratis, App e strumenti, AppID propri, più una ricerca per nome. Vengono avviati solo i titoli che superano i filtri.
+- Pulsante 🔄 Ricarica; la libreria si carica automaticamente all'apertura della finestra.
+
+### Modificato
+- La panoramica mostra sempre l'intera libreria: tipo, ore (giocate / obiettivo), avanzamento in percentuale e stato (in corso, in attesa, aperto, completato, escluso, filtrato) per ogni titolo. I titoli in corso sono in cima.
+- La barra di avanzamento complessiva ora copre l'intera libreria (i titoli esclusi e filtrati non contano).
+
+### Corretto
+- Un messaggio di errore durante il caricamento della libreria poteva far chiudere la finestra invece di essere mostrato.
+
 ## [0.6.0] – 2026-12-13
 
 ### Aggiunto

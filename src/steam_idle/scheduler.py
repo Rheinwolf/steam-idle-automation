@@ -34,12 +34,24 @@ SKIP_DONE = "done"
 SKIP_EXCLUDED = "excluded"
 SKIP_PLAYTIME = "playtime"
 SKIP_NO_STATS = "no_stats"
+SKIP_FILTERED = "filtered"
+
+
+def passes_filter(game: Game, settings: Settings) -> bool:
+    """Type checkboxes and the name search from the settings."""
+    allowed = {"game": settings.include_games, "free": settings.include_free,
+               "app": settings.include_apps, "extra": settings.include_extra}
+    if not allowed.get(game.kind, True):
+        return False
+    needle = settings.name_filter.strip().lower()
+    return not needle or needle in game.name.lower()
 
 
 @dataclass
 class Selection:
     todo: list[Game] = field(default_factory=list)
-    skipped: dict[str, list[Game]] = field(default_factory=lambda: {SKIP_DONE: [], SKIP_EXCLUDED: [], SKIP_PLAYTIME: []})
+    skipped: dict[str, list[Game]] = field(default_factory=lambda: {
+        SKIP_DONE: [], SKIP_EXCLUDED: [], SKIP_PLAYTIME: [], SKIP_FILTERED: [], SKIP_NO_STATS: []})
 
     def estimated_hours(self, settings: Settings) -> float:
         """How long the whole queue takes when every free slot takes the next game."""
@@ -72,7 +84,9 @@ def select_games(games: Iterable[Game], done: set[int], settings: Settings) -> S
     selection = Selection()
     excluded = set(settings.excluded)
     for game in games:
-        if game.appid in done:
+        if not passes_filter(game, settings):
+            selection.skipped[SKIP_FILTERED].append(game)
+        elif game.appid in done:
             selection.skipped[SKIP_DONE].append(game)
         elif game.appid in excluded:
             selection.skipped[SKIP_EXCLUDED].append(game)
@@ -88,10 +102,11 @@ def select_games(games: Iterable[Game], done: set[int], settings: Settings) -> S
 def select_achievement_games(games: Iterable[Game], done: set[int], settings: Settings) -> Selection:
     """Achievements mode: every game with achievements that is not excluded or already handled."""
     selection = Selection()
-    selection.skipped[SKIP_NO_STATS] = []
     excluded = set(settings.excluded)
     for game in games:
-        if game.appid in excluded:
+        if not passes_filter(game, settings):
+            selection.skipped[SKIP_FILTERED].append(game)
+        elif game.appid in excluded:
             selection.skipped[SKIP_EXCLUDED].append(game)
         elif game.appid in done:
             selection.skipped[SKIP_DONE].append(game)
@@ -142,6 +157,7 @@ class Snapshot:
     finished: int
     total: int
     remaining_seconds: float
+    completed: dict[int, float] = field(default_factory=dict)  # appid -> seconds run, for ended games
 
     @property
     def fraction(self) -> float:
@@ -258,6 +274,7 @@ class Scheduler:
         self.jobs: list[Job] = []
         self.history: list[tuple[str, str, str]] = []
         self.unlocked = 0  # achievements unlocked in this run
+        self.completed: dict[int, float] = {}
         self.finished = 0
         self._stop = threading.Event()
         self._lock = threading.Lock()
@@ -306,9 +323,10 @@ class Scheduler:
             pending = list(self.pending)
             history = list(self.history)
             finished = self.finished
+            completed = dict(self.completed)
         remaining = estimate_remaining([j.remaining for j in running],
                                        [self.seconds_for(g) for g in pending], self.settings.max_parallel)
-        return Snapshot(running, pending, history, finished, self.total, remaining)
+        return Snapshot(running, pending, history, finished, self.total, remaining, completed)
 
     # -- internals -----------------------------------------------------------
     def _notify(self) -> None:
@@ -325,6 +343,8 @@ class Scheduler:
                     still.append(job)
                     continue
                 job.finish()
+                if self.mode != MODE_ACHIEVEMENTS and job.state != "starting":
+                    self.completed[job.game.appid] = self.completed.get(job.game.appid, 0.0) + job.elapsed()
                 detail = ""
                 if job.achievements is not None:
                     self.unlocked += job.achievements[0]
