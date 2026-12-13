@@ -2,6 +2,20 @@
 
 All notable changes to this project are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.16.0] – 2026-12-13
+
+### Added
+- **Automatic Cooldown Probe (`free_cooldown_probe_enabled`, every 60 s by default):**
+  - Configurable under **Settings → 🎁 Free Packages – Auto-Pipeline & Cooldown**: tests the first rejected package every N seconds (default 60 s) during Valve's rolling 50/hour cooldown. If slots free up early (e.g., after adding packages earlier in a browser or SteamDB), claiming resumes immediately instead of waiting a full 61 minutes.
+- **Lossless restart from the front after cooldown (`probe_cooldown_ready` & `rejected_items`):**
+  - Every package rejected during or right before cooldown (whether explicit rate-limit or consecutive HTTP 500 rejections) is preserved and retried from index 0 in descending achievement order once cooldown ends – no game is ever left behind.
+
+### Changed
+- **🎁 Free Packages moved into Overview as a 3rd sub-view (`⏱ Playtime` | `🏆 Achievements` | `🎁 Free Packages`):**
+  - Cleaner top-level navigation (`Overview`, `Settings`, `Log`) and a sleek, compact Free Packages overview + search/filter section leaving maximum room for the live 6-column table.
+- **Web session & Auto-Pipeline settings moved into Settings:**
+  - `sessionid` / `steamLoginSecure`, `✔ Test session`, cookie storage, batch/cooldown/delay limits, auto-probe interval, and pipeline stages now live cleanly under **Settings**, reachable in one click via **⚙ Session & Pipeline**.
+
 ## [0.15.0] – 2026-12-13
 
 ### Added

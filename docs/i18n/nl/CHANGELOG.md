@@ -4,6 +4,16 @@
 
 Alle noemenswaardige wijzigingen in dit project worden in dit bestand vastgelegd. Het formaat volgt [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/) en het project gebruikt [Semantic Versioning](https://semver.org/lang/nl/).
 
+## [0.16.0] – 2026-12-13
+
+### Toegevoegd
+- **Automatische cooldown-test (`free_cooldown_probe_enabled`, standaard elke 60 s):**
+  - Test regelmatig het eerste afgewezen pakket tijdens Steam's 50/uur-limiet zodat het claimen direct hervat zodra er eerder ruimte vrijkomt in plaats van 61 minuten te wachten.
+- **Verliesvrij herstarten vanaf het begin na cooldown:** Alle door cooldown (of opeenvolgende HTTP 500-fouten) afgewezen spellen blijven bewaard en worden vanaf het begin op aflopende achievements opnieuw geprobeerd.
+
+### Gewijzigd
+- **🎁 Free Packages verplaatst naar Overzicht (`⏱` / `🏆` / `🎁`):** Compacter overzicht en zoekfilters; websessie- en pipeline-instellingen verplaatst naar **Instellingen** (met snelknop **⚙ Session & Pipeline**).
+
 ## [0.15.0] – 2026-12-13
 
 ### Toegevoegd

@@ -4,6 +4,16 @@
 
 Bu projedeki tüm önemli değişiklikler bu dosyada belgelenir. Biçim [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) standardını izler ve proje [Anlamsal Sürümleme](https://semver.org/lang/tr/) kullanır.
 
+## [0.16.0] – 2026-12-13
+
+### Eklendi
+- **Otomatik Cooldown testi (`free_cooldown_probe_enabled`, varsayılan 60 sn'de bir):**
+  - Steam'in kayan 50/saat limiti sırasında reddedilen ilk paketi düzenli olarak test eder; limit erken açılırsa 61 dakika beklemeden hemen devam eder.
+- **Cooldown sonrası kayıpsız baştan başlatma:** Cooldown veya ardışık HTTP 500 nedeniyle reddedilen tüm oyunlar korunur ve başarım sayısına göre azalan sırada listenin en başından tekrar denenir.
+
+### Değiştirildi
+- **🎁 Free Packages Genel Bakış içine taşındı (`⏱` / `🏆` / `🎁`):** Daha kompakt genel bakış ve arama filtreleri; web oturumu ve işlem hattı ayarları **Ayarlar** sekmesine taşındı.
+
 ## [0.15.0] – 2026-12-13
 
 ### Eklendi

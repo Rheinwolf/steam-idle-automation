@@ -4,6 +4,16 @@
 
 Toutes les modifications notables de ce projet sont documentées dans ce fichier. Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le projet utilise le [versionnage sémantique](https://semver.org/lang/fr/).
 
+## [0.16.0] – 2026-12-13
+
+### Ajouté
+- **Test automatique de fin de cooldown (`free_cooldown_probe_enabled`, toutes les 60 s par défaut) :**
+  - Teste régulièrement le premier paquet refusé pendant la fenêtre glissante de 50/heure de Steam afin de reprendre dès qu'un créneau se libère, sans attendre inutilement 61 minutes.
+- **Reprise depuis le début sans perte après cooldown :** Tous les jeux refusés à cause du cooldown sont conservés et relancés depuis le haut de la liste par ordre décroissant de succès.
+
+### Modifié
+- **🎁 Free Packages intégré dans Vue d'ensemble (`⏱` / `🏆` / `🎁`) :** Vue globale et filtres plus compacts ; la session web et les réglages du pipeline sont déplacés dans **Paramètres** (avec raccourci **⚙ Session & Pipeline**).
+
 ## [0.15.0] – 2026-12-13
 
 ### Ajouté
