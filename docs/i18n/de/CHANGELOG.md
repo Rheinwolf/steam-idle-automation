@@ -4,6 +4,20 @@
 
 Alle wichtigen Änderungen an diesem Projekt werden in dieser Datei dokumentiert. Das Format folgt [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), und das Projekt verwendet [Semantic Versioning](https://semver.org/lang/de/).
 
+## [0.7.0] – 2026-12-13
+
+### Hinzugefügt
+- Mehr Quellen: kostenlose Lizenzen (`include_free_sub`), noch nicht von Valve geprüfte Titel, alle in einem Steam-Bibliotheksordner installierten Apps/Werkzeuge/Programme und eigene AppIDs.
+- Filter in der Übersicht: Spiele, Kostenlos, Apps & Werkzeuge, Eigene AppIDs, dazu eine Namenssuche. Geidlet wird nur, was durch die Filter kommt.
+- Knopf 🔄 Neu laden; die Bibliothek lädt beim Öffnen des Fensters automatisch.
+
+### Geändert
+- Die Übersicht zeigt immer die ganze Bibliothek: Typ, Stunden (gespielt / Ziel), Fortschritt in Prozent und Status (läuft, wartet, offen, fertig, ausgeschlossen, ausgefiltert) für jeden Titel. Laufende Titel stehen oben.
+- Der Gesamtfortschrittsbalken gilt jetzt für die ganze Bibliothek (ausgeschlossene und ausgefilterte Titel zählen nicht mit).
+
+### Behoben
+- Eine Fehlermeldung beim Laden der Bibliothek konnte das Fenster abstürzen lassen, statt angezeigt zu werden.
+
 ## [0.6.0] – 2026-12-13
 
 ### Hinzugefügt

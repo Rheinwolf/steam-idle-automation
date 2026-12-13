@@ -6,7 +6,7 @@
 
 Una pequeña herramienta para Windows con interfaz gráfica (Python + Tkinter) que recorre **tu propia** biblioteca de Steam y hace que Steam cuente tiempo de juego para cada juego, sin iniciar realmente el juego.
 
-> ⚠️ **Estado: beta (v0.6.0).** La herramienta completa con interfaz gráfica está lista. El pulido final, un manual completo y un `.exe` opcional llegarán en la v1.0.0; consulta la [Hoja de ruta](#hoja-de-ruta).
+> ⚠️ **Estado: beta (v0.7.0).** La herramienta completa con interfaz gráfica está lista. El pulido final, un manual completo y un `.exe` opcional llegarán en la v1.0.0; consulta la [Hoja de ruta](#hoja-de-ruta).
 
 ## Qué hará
 
@@ -44,6 +44,7 @@ Una pequeña herramienta para Windows con interfaz gráfica (Python + Tkinter) q
 | 0.4.0 | Interfaz oscura moderna con vista general en directo: juegos en ejecución, tiempo restante, barras de progreso | ✅ |
 | 0.5.0 | Tiempo de juego objetivo: cada juego corre solo hasta superar el objetivo, los más cortos primero | ✅ |
 | 0.6.0 | Modo «Solo logros»: desbloquear logros sin acumular tiempo de juego | ✅ |
+| 0.7.0 | Biblioteca completa: licencias gratuitas, apps/herramientas instaladas, AppID propios, filtros, progreso global | ✅ |
 | 1.0.0 | Pulido final, manual completo, `.exe` opcional (PyInstaller) | ⏳ |
 
 ## Aviso legal

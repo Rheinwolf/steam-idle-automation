@@ -19,7 +19,8 @@ if __package__ in (None, ""):
 from . import __version__
 from .config import ACHIEVEMENTS_DONE_FILE, ROOT, STEAM_PARALLEL_LIMIT, Settings, load_done, load_settings, parse_excluded, save_done, save_settings
 from .i18n import LANGUAGE_NAMES, Translator
-from .library import Game, LibraryError, fetch_owned_games
+from .library import Game, LibraryError, fetch_library
+from .progress import ROW_DONE, ROW_EXCLUDED, ROW_FILTERED, ROW_OPEN, ROW_RUNNING, ROW_WAITING, build_view
 from .scheduler import (MODE_ACHIEVEMENTS, SKIP_DONE, SKIP_EXCLUDED, SKIP_NO_STATS, SKIP_PLAYTIME, Scheduler, Snapshot,
                         run_seconds, select_achievement_games, select_games)
 from .steamworks import SteamworksError, find_dll
@@ -139,12 +140,16 @@ class App:
         self.games: Optional[list[Game]] = None
         self.scheduler: Optional[Scheduler] = None
         self.last_snapshot: Optional[Snapshot] = None
+        self.session_seconds: dict[int, float] = {}  # idled in this window since the library was loaded
+        self.loading = False
         self.events: "queue.Queue[tuple]" = queue.Queue()
         self.vars: dict[str, tk.Variable] = {}
         self._build()
         self.root.protocol("WM_DELETE_WINDOW", self.on_close)
         if not self.settings.api_key or not self.settings.steam_id:
             self.tabs.select(self.settings_tab)  # first start: fill in the account first
+        elif not self.settings.validate():
+            self._load_library(lambda games: None)  # show the whole library right away
         self.root.after(200, self._poll)
         self.root.after(REFRESH_MS, self._tick)
 
@@ -209,37 +214,41 @@ class App:
         self.overall_bar = ttk.Progressbar(tab, style="Green.Horizontal.TProgressbar", maximum=1000)
         self.overall_bar.pack(fill="x")
 
-        ttk.Label(tab, text=t("running_games"), style="Section.TLabel").pack(anchor="w", pady=(14, 6))
-        columns = ("name", "state", "elapsed", "remaining", "progress")
+        # filters: what belongs to the run (saved in the settings)
+        filters = ttk.Frame(tab)
+        filters.pack(fill="x", pady=(14, 6))
+        ttk.Label(filters, text=t("library"), style="Section.TLabel").pack(side="left")
+        ttk.Label(filters, text="   " + t("filter_label"), style="Muted.TLabel").pack(side="left")
+        for key in ("include_games", "include_free", "include_apps", "include_extra"):
+            self.vars[key] = tk.BooleanVar(value=getattr(self.settings, key))
+            ttk.Checkbutton(filters, text=t(key), variable=self.vars[key], command=self._filters_changed
+                            ).pack(side="left", padx=(8, 0))
+        self.vars["name_filter"] = tk.StringVar(value=self.settings.name_filter)
+        search = ttk.Entry(filters, textvariable=self.vars["name_filter"], width=18)
+        search.pack(side="right")
+        ttk.Label(filters, text="🔍", style="Muted.TLabel").pack(side="right", padx=(0, 4))
+        self.vars["name_filter"].trace_add("write", lambda *_: self._filters_changed())
+        self.btn["reload"] = ttk.Button(filters, text=t("reload"), command=self.on_reload)
+        self.btn["reload"].pack(side="right", padx=(0, 10))
+
+        columns = ("name", "kind", "played", "progress", "state")
         table_frame = ttk.Frame(tab)
         table_frame.pack(fill="both", expand=True)
-        self.table = ttk.Treeview(table_frame, columns=columns, show="headings", height=7, selectmode="none")
-        for col, width, anchor in (("name", 300, "w"), ("state", 130, "w"), ("elapsed", 90, "center"),
-                                   ("remaining", 90, "center"), ("progress", 200, "w")):
+        self.table = ttk.Treeview(table_frame, columns=columns, show="headings", height=10, selectmode="none")
+        for col, width, anchor in (("name", 320, "w"), ("kind", 110, "w"), ("played", 110, "e"),
+                                   ("progress", 200, "w"), ("state", 150, "w")):
             self.table.heading(col, text=t("col_" + col), anchor=anchor)
             self.table.column(col, width=width, anchor=anchor, stretch=(col == "name"))
         self.table.tag_configure("muted", foreground=MUTED)
+        self.table.tag_configure("running", foreground=GREEN)
+        self.table.tag_configure("done", foreground=ACCENT)
         scroll = ttk.Scrollbar(table_frame, orient="vertical", command=self.table.yview)
         self.table.configure(yscrollcommand=scroll.set)
         self.table.pack(side="left", fill="both", expand=True)
         scroll.pack(side="right", fill="y")
-
-        lists = ttk.Frame(tab)
-        lists.pack(fill="x", pady=(12, 0))
-        lists.columnconfigure(0, weight=1, uniform="lists")
-        lists.columnconfigure(1, weight=1, uniform="lists")
-        self.next_list = self._small_list(lists, 0, t("next_up"))
-        self.history_list = self._small_list(lists, 1, t("recently_done"))
+        self._rows_cache: dict[str, tuple] = {}
+        self._order_cache: list[str] = []
         self._render(None)
-
-    def _small_list(self, parent: ttk.Frame, column: int, title: str) -> tk.Listbox:
-        frame = ttk.Frame(parent)
-        frame.grid(row=0, column=column, sticky="nsew", padx=(0 if column == 0 else 8, 0))
-        ttk.Label(frame, text=title, style="Section.TLabel").pack(anchor="w", pady=(0, 4))
-        box = tk.Listbox(frame, height=4, bg=CARD, fg=TEXT, bd=0, highlightthickness=0,
-                         selectbackground=CARD, selectforeground=TEXT, activestyle="none")
-        box.pack(fill="x")
-        return box
 
     def _build_settings(self, tab: ttk.Frame) -> None:
         t, s = self.t, self.settings
@@ -283,7 +292,13 @@ class App:
         self.vars["excluded"] = tk.StringVar(value=", ".join(str(x) for x in s.excluded))
         field(run, 3, "excluded", ttk.Entry(run, textvariable=self.vars["excluded"]), t("hint_excluded"))
 
-        extras = group(2, "group_extras")
+        source = group(2, "group_library")
+        self.vars["extra_appids"] = tk.StringVar(value=", ".join(str(x) for x in s.extra_appids))
+        field(source, 0, "extra_appids", ttk.Entry(source, textvariable=self.vars["extra_appids"]), t("hint_extra_appids"))
+        self.vars["steam_path"] = tk.StringVar(value=s.steam_path)
+        field(source, 1, "steam_path", ttk.Entry(source, textvariable=self.vars["steam_path"]), t("hint_steam_path"))
+
+        extras = group(3, "group_extras")
         self.vars["achievements"] = tk.BooleanVar(value=s.unlock_achievements)
         ttk.Checkbutton(extras, text=t("achievements"), variable=self.vars["achievements"]
                         ).grid(row=0, column=0, columnspan=3, sticky="w", pady=3)
@@ -296,7 +311,7 @@ class App:
               t("hint_language"))
 
         actions = ttk.Frame(tab)
-        actions.grid(row=3, column=0, sticky="w")
+        actions.grid(row=4, column=0, sticky="w")
         ttk.Button(actions, text=t("save_button"), style="Accent.TButton", command=self.on_save).pack(side="left")
         self.btn_reset = ttk.Button(actions, text=t("reset"), command=self.on_reset)
         self.btn_reset.pack(side="left", padx=(8, 0))
@@ -311,49 +326,69 @@ class App:
                   "finished": "state_finished", "stopped": "state_stopped", "error": "state_error",
                   "saving": "state_saving"}
 
+    ROW_KEYS = {ROW_RUNNING: "row_running", ROW_WAITING: "row_waiting", ROW_OPEN: "row_open",
+                ROW_DONE: "row_done", ROW_EXCLUDED: "row_excluded", ROW_FILTERED: "row_filtered"}
+
     def _render(self, snap: Optional[Snapshot]) -> None:
         t = self.t
-        running = snap.running if snap else []
-        limit = self.settings.max_parallel
-        self.card_vars["card_running"].set(f"{len(running)} / {limit}")
-        self.card_vars["card_queue"].set(str(len(snap.pending)) if snap else "–")
-        self.card_vars["card_done"].set(f"{snap.finished} / {snap.total}" if snap else "–")
         active = self.scheduler is not None
+        running = snap.running if snap and active else []
+        self.card_vars["card_running"].set(f"{len(running)} / {self.settings.max_parallel}")
+        self.card_vars["card_queue"].set(str(len(snap.pending)) if snap and active else "–")
         self.card_vars["card_remaining"].set(format_long(t, snap.remaining_seconds) if snap and active else "–")
-        fraction = snap.fraction if snap else 0.0
-        self.overall_bar["value"] = int(fraction * 1000)
-        self.overall_text.set(f"{fraction * 100:.1f} %")
 
-        wanted = {}
-        for job in running:
-            wanted[str(job.appid)] = (job.name, t(self.STATE_KEYS.get(job.state, "state_starting")),
-                                      format_clock(job.elapsed), format_clock(job.remaining), progress_bar(job.fraction))
-        if not wanted:
-            wanted["_empty"] = (t("empty_table"), "", "", "", "")
-        for iid in self.table.get_children():
+        if self.games is None:
+            self.card_vars["card_done"].set("–")
+            self.overall_bar["value"] = 0
+            self.overall_text.set(t("library_loading") if self.loading else t("library_missing"))
+            self._show_rows([("_empty", (t("library_loading") if self.loading else t("library_missing"), "", "", "", ""),
+                              ("muted",))])
+            return
+        done = self.ach_done if active and self.scheduler.mode == MODE_ACHIEVEMENTS else self.done
+        view = build_view(self.games, self.settings, done, snap if active else None, self.session_seconds, active)
+        self.card_vars["card_done"].set(f"{view.done} / {view.counted}")
+        self.overall_bar["value"] = int(view.fraction * 1000)
+        self.overall_text.set(t("overall_text", percent=f"{view.fraction * 100:.1f}", done=view.done,
+                                total=view.counted, all=len(view.rows)))
+        target = self.settings.skip_above_hours
+        rows = []
+        for row in view.rows:
+            state = t(self.ROW_KEYS[row.state])
+            if row.state == ROW_RUNNING and row.detail:
+                state = t(self.STATE_KEYS.get(row.detail, "state_running"))
+            played = f"{row.played_hours:.1f}" + (f" / {target:g}" if target > 0 else "")
+            tag = {ROW_RUNNING: "running", ROW_DONE: "done", ROW_EXCLUDED: "muted", ROW_FILTERED: "muted"}.get(row.state, "")
+            rows.append((str(row.appid), (row.name, t("kind_" + row.kind), played, progress_bar(row.fraction), state),
+                         (tag,) if tag else ()))
+        self._show_rows(rows)
+
+    def _show_rows(self, rows: list[tuple[str, tuple, tuple]]) -> None:
+        """Update the table in place: only changed rows are touched, so thousands of titles stay smooth."""
+        wanted = {iid for iid, _, _ in rows}
+        for iid in list(self._rows_cache):
             if iid not in wanted:
                 self.table.delete(iid)
-        for iid, values in wanted.items():
-            if self.table.exists(iid):
-                self.table.item(iid, values=values)
-            else:
-                self.table.insert("", "end", iid=iid, values=values, tags=("muted",) if iid == "_empty" else ())
+                del self._rows_cache[iid]
+        for iid, values, tags in rows:
+            cached = self._rows_cache.get(iid)
+            if cached is None:
+                self.table.insert("", "end", iid=iid, values=values, tags=tags)
+            elif cached != (values, tags):
+                self.table.item(iid, values=values, tags=tags)
+            self._rows_cache[iid] = (values, tags)
+        order = [iid for iid, _, _ in rows]
+        if order != self._order_cache:
+            for index, iid in enumerate(order):
+                self.table.move(iid, "", index)
+            self._order_cache = order
 
-        self._fill_list(self.next_list, [g.name for g in (snap.pending[:50] if snap else [])], t("list_empty"))
-        icons = {"finished": "✔", "stopped": "■", "error": "✖"}
-        history = [f"{icons.get(status, '•')}  {name}" + (f"   🏆 {detail}" if detail else "")
-                   for name, status, detail in reversed(snap.history[-50:])] if snap else []
-        self._fill_list(self.history_list, history, t("list_empty"))
-
-    @staticmethod
-    def _fill_list(box: tk.Listbox, items: list[str], empty: str) -> None:
-        current = list(box.get(0, "end"))
-        items = items or [empty]
-        if current != items:
-            box.delete(0, "end")
-            for item in items:
-                box.insert("end", item)
-            box.itemconfig(0, foreground=MUTED if items == [empty] else TEXT)
+    def _filters_changed(self) -> None:
+        s = self.settings
+        for key in ("include_games", "include_free", "include_apps", "include_extra"):
+            setattr(s, key, bool(self.vars[key].get()))
+        s.name_filter = self.vars["name_filter"].get()
+        save_settings(s)
+        self._render(self.last_snapshot)
 
     def _tick(self) -> None:
         if self.scheduler is not None:
@@ -396,6 +431,8 @@ class App:
             if self.scheduler.mode == MODE_ACHIEVEMENTS:
                 self._append(self.t("ach_summary", count=self.scheduler.unlocked))
             self.last_snapshot = self.scheduler.snapshot()
+            for appid, seconds in self.last_snapshot.completed.items():
+                self.session_seconds[appid] = self.session_seconds.get(appid, 0.0) + seconds
             self.scheduler = None
             self._set_running(False)
             message = self.t("finished") if finished_all else self.t("stopped")
@@ -422,6 +459,8 @@ class App:
         s.skip_above_hours = number("skip_above_hours", float)
         s.test_appid = number("test_appid", int)
         s.excluded = parse_excluded(self.vars["excluded"].get())
+        s.extra_appids = parse_excluded(self.vars["extra_appids"].get())
+        s.steam_path = self.vars["steam_path"].get().strip()
         s.unlock_achievements = bool(self.vars["achievements"].get())
         chosen = self.vars["language"].get()
         s.language = next((code for code, name in LANGUAGE_NAMES.items() if name == chosen), "")
@@ -441,7 +480,7 @@ class App:
             return None
 
     def _set_running(self, running: bool) -> None:
-        for button in (self.btn["test"], self.btn["start"], self.btn["ach_only"], self.btn_reset):
+        for button in (self.btn["test"], self.btn["start"], self.btn["ach_only"], self.btn["reload"], self.btn_reset):
             button.state(["disabled"] if running else ["!disabled"])
         self.btn["stop"].state(["!disabled"] if running else ["disabled"])
         self.pill.configure(text=self.t("pill_running") if running else self.t("pill_idle"),
@@ -452,27 +491,56 @@ class App:
         if self.games is not None:
             then(self.games)
             return
+        if self.loading:
+            return
+        self.loading = True
         self._append(self.t("loading"))
         self.status.set(self.t("loading"))
+        self._render(self.last_snapshot)
         settings = self.settings
 
         def work():
             try:
-                games = fetch_owned_games(settings.api_key, settings.steam_id)
+                games = fetch_library(settings.api_key, settings.steam_id, settings.steam_path,
+                                      settings.extra_appids, log=self.log)
             except LibraryError as exc:
-                self.events.put(("call", lambda: messagebox.showerror(self.t("title"), str(exc))))
+                message = str(exc)  # "exc" is deleted when the except block ends
+                self.loading = False
+                self.log(message)
+                self.events.put(("call", lambda: messagebox.showerror(self.t("title"), message)))
+                self.events.put(("call", lambda: self._render(self.last_snapshot)))
                 return
-            self.games = games
-            self.log(self.t("loaded", count=len(games)))
-            self.events.put(("call", lambda: then(games)))
+
+            def done():
+                self.loading = False
+                self.games = games
+                self.session_seconds = {}  # the new playtimes from Steam already contain it
+                counts = {kind: sum(1 for g in games if g.kind == kind) for kind in ("game", "free", "app", "extra")}
+                self._append(self.t("loaded_detail", count=len(games), **counts))
+                self.status.set(self.t("loaded", count=len(games)))
+                self._render(self.last_snapshot)
+                then(games)
+
+            self.events.put(("call", done))
 
         threading.Thread(target=work, daemon=True).start()
 
     # -- buttons -------------------------------------------------------------
     def on_save(self) -> None:
         if self._read_form() is not None:
-            self.games = None  # account may have changed
             self.status.set(self.t("save"))
+            if self.scheduler is None:
+                self.games = None  # account, extra AppIDs or Steam folder may have changed
+                self._load_library(lambda games: None)
+
+    def on_reload(self) -> None:
+        if self.scheduler is not None:
+            messagebox.showinfo(self.t("title"), self.t("busy"))
+            return
+        if self._read_form() is None:
+            return
+        self.games = None
+        self._load_library(lambda games: None)
 
     def on_show(self) -> None:
         if self._read_form() is None:

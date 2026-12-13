@@ -2,6 +2,20 @@
 
 All notable changes to this project are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.7.0] – 2026-12-13
+
+### Added
+- More sources: free licenses (`include_free_sub`), titles Valve has not reviewed yet, every app/tool/software installed in any Steam library folder, and your own AppIDs.
+- Filters on the overview: Games, Free, Apps & tools, Own AppIDs, plus a name search. Only titles that pass the filters are idled.
+- 🔄 Reload button; the library loads automatically when the window opens.
+
+### Changed
+- The overview always shows the whole library: type, hours (played / target), progress in percent and status (running, waiting, open, done, excluded, filtered out) for every title. Running titles are listed first.
+- The overall progress bar now covers the whole library (excluded and filtered titles do not count).
+
+### Fixed
+- An error message when loading the library could crash the window instead of being shown.
+
 ## [0.6.0] – 2026-12-13
 
 ### Added
