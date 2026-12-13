@@ -4,6 +4,11 @@
 
 Все заметные изменения проекта документируются в этом файле. Формат основан на [Keep a Changelog](https://keepachangelog.com/ru/1.1.0/), а проект использует [семантическое версионирование](https://semver.org/lang/ru/).
 
+## [0.8.1] – 2026-12-13
+
+### Исправлено
+- Windows-workflow релизов теперь запускает быструю проверку `.exe`-файлов через `python packaging/build.py --smoke-test` (`subprocess.run`) вместо PowerShell, благодаря чему портативный `.exe` и установщик `Setup.exe` надёжно загружаются в GitHub Releases.
+
 ## [0.8.0] – 2026-12-13
 
 ### Добавлено

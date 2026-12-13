@@ -4,6 +4,11 @@
 
 本專案的所有重要變更都記錄在此檔案中。格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/)，專案採用[語意化版本](https://semver.org/lang/zh-TW/)。
 
+## [0.8.1] – 2026-12-13
+
+### 修正
+- Windows 發行工作流程現改以 `python packaging/build.py --smoke-test`（`subprocess.run`）取代 PowerShell 執行 `.exe` 冒煙測試，確保可攜版 `.exe` 與安裝版 `Setup.exe` 可穩定上傳至 GitHub Releases。
+
 ## [0.8.0] – 2026-12-13
 
 ### 新增

@@ -4,6 +4,11 @@
 
 このプロジェクトの主な変更はすべてこのファイルに記録されます。形式は [Keep a Changelog](https://keepachangelog.com/ja/1.1.0/) に従い、[セマンティック バージョニング](https://semver.org/lang/ja/) を採用しています。
 
+## [0.8.1] – 2026-12-13
+
+### 修正
+- Windows リリースワークフローで実行ファイルのスモークテストを PowerShell の代わりに `python packaging/build.py --smoke-test`（`subprocess.run`）で実行するようにし、ポータブル版 `.exe` と `Setup.exe` が確実に GitHub Releases にアップロードされるようにしました。
+
 ## [0.8.0] – 2026-12-13
 
 ### 追加

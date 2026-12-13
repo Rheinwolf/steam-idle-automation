@@ -4,6 +4,11 @@
 
 Alle noemenswaardige wijzigingen in dit project worden in dit bestand vastgelegd. Het formaat volgt [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/) en het project gebruikt [Semantic Versioning](https://semver.org/lang/nl/).
 
+## [0.8.1] – 2026-12-13
+
+### Opgelost
+- De Windows-releaseworkflow voert de rooktest van de `.exe`-bestanden nu uit via `python packaging/build.py --smoke-test` (`subprocess.run`) in plaats van PowerShell, zodat de portable `.exe` en `Setup.exe` betrouwbaar naar GitHub Releases worden geüpload.
+
 ## [0.8.0] – 2026-12-13
 
 ### Toegevoegd
