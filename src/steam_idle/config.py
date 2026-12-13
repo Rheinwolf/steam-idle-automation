@@ -242,7 +242,7 @@ class Settings:
     free_only_achievements: bool = True
     free_only_trading_cards: bool = False
     free_search_term: str = ""
-    free_sort_by: str = ""
+    free_sort_by: str = "achievements_desc"
     free_skip_owned: bool = True
     free_batch_size: int = 45       # Valve hard limit is 50 free packages / hour
     free_cooldown_minutes: int = 61

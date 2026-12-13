@@ -4,6 +4,17 @@
 
 Wszystkie istotne zmiany w tym projekcie są dokumentowane w tym pliku. Format jest zgodny z [Keep a Changelog](https://keepachangelog.com/pl/0.3.9/), a projekt stosuje [wersjonowanie semantyczne](https://semver.org/lang/pl/).
 
+## [0.2.0] – 2026-12-13
+
+### Dodano
+- **Szczegółowy podgląd na żywo w 🎁 Darmowe pakiety:** 6-kolumnowa kolorowa tabela z powodem/szczegółem, pasek postępu i baner cooldownu.
+- **Sortowanie `🏆 Najwięcej osiągnięć najpierw`:** pobiera dokładną liczbę osiągnięć i sortuje malejąco.
+- **Przycisk ✔ Testuj sesję:** weryfikuje `sessionid` i `steamLoginSecure` na `store.steampowered.com/account/licenses/`.
+
+### Naprawiono
+- **Prawdziwa obsługa `CookieJar`:** naprawiono pętlę przekierowań 302 blokującą odczyt `AddFreeLicense(subid)`.
+- **Niezawodne wykrywanie cooldownu (50/godz.):** rozpoznaje HTTP 429, kody 53/84 oraz 3 kolejne odrzucenia bez trwałego zapisywania ich w `claimed_free.json`.
+
 ## [0.1.9] – 2026-12-13
 
 ### Dodano

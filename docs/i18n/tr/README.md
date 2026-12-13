@@ -6,7 +6,7 @@
 
 **Kendi** Steam kütüphanenizi tek tek işleyen ve oyunu gerçekten başlatmadan Steam'in her oyun için oynama süresi saymasını sağlayan, grafik arayüzlü (Python + Tkinter) küçük bir Windows aracı.
 
-> ⚠️ **Durum: beta (v0.1.9).** Windows dosyaları (kurulum ve taşınabilir `.exe`), tam yerel kütüphane, oynama süresi ve başarımlar genel bakışı, başarım hızı ve ortak veri klasörü hazır. Son rötuşlar ve eksiksiz kılavuz v0.3.8 sürümünde gelecek – [Yol Haritası](#yol-haritası) bölümüne bakın.
+> ⚠️ **Durum: beta (v0.2.0).** Windows dosyaları (kurulum ve taşınabilir `.exe`), tam yerel kütüphane, oynama süresi ve başarımlar genel bakışı, başarım hızı ve ortak veri klasörü hazır. Son rötuşlar ve eksiksiz kılavuz v0.3.8 sürümünde gelecek – [Yol Haritası](#yol-haritası) bölümüne bakın.
 
 ## Neler yapacak
 
@@ -63,6 +63,7 @@
 | 0.1.7 | İsteğe bağlı API anahtarı (anında yerel Steam modu + artı/eksi karşılaştırması, anahtarla hibrit mod) | ✅ |
 | 0.1.8 | Yüklü olmayan oyunlar için otomatik Steam kalıntı temizliği (boş `shadercache` ve kayıt defteri), arayüz ipucu ve tek tıkla Steam yeniden başlatma | ✅ |
 | 0.1.9 | **🎁 Ücretsiz Paketler ve Oto-Boru Hattı:** ayrıntılı arama ve filtreler (TÜMÜ / demosuz / başarımlar / SteamDB içe aktarma) → ekleme (arka planda 50/saat döngü) → yenileme → başarımlar → oynama süresi | ✅ |
+| 0.2.0 | **🎁 Ücretsiz Paketler Canlı Önizleme ve En Çok Başarım Sıralaması:** 6 sütunlu canlı tablo, `🏆 Önce en çok başarım`, CookieJar düzeltmesi, oturum testi ve güvenilir 50/saat bekleme algılama | ✅ |
 | 0.3.8 | Son rötuşlar ve eksiksiz kılavuz | ⏳ |
 
 ## Sorumluluk reddi
