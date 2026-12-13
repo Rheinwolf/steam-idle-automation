@@ -4,6 +4,13 @@
 
 Todos los cambios relevantes de este proyecto se documentan en este archivo. El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
+## [0.5.0] – 2026-12-13
+
+### Cambiado
+- «Omitir a partir de» es ahora el **tiempo de juego objetivo**: cada juego solo corre hasta superar ligeramente el objetivo (+6 minutos de margen), p. ej. 12,5 h jugadas y objetivo 13 h → corre 0,6 h. «Horas por juego» es ahora el límite de una ronda.
+- La cola empieza por los juegos más cercanos al objetivo. La lista muestra cuánto correrá cada juego y la estimación del tiempo restante usa la duración de cada juego.
+- Un juego cortado por el límite no se marca como terminado y continúa en la siguiente ronda.
+
 ## [0.4.0] – 2026-12-13
 
 ### Añadido

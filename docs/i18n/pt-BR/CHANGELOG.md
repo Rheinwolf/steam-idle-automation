@@ -4,6 +4,13 @@
 
 Todas as alterações relevantes deste projeto são documentadas neste arquivo. O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o projeto usa [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [0.5.0] – 2026-12-13
+
+### Alterado
+- “Pular acima de” agora é o **tempo de jogo alvo**: cada jogo roda só até passar um pouco do alvo (+6 minutos de margem), ex.: 12,5 h jogadas e alvo 13 h → roda 0,6 h. “Horas por jogo” agora é o limite de uma rodada.
+- A fila começa pelos jogos mais próximos do alvo. A lista mostra quanto tempo cada jogo vai rodar, e a estimativa do tempo restante usa a duração de cada jogo.
+- Um jogo interrompido pelo limite não é marcado como concluído e continua na próxima rodada.
+
 ## [0.4.0] – 2026-12-13
 
 ### Adicionado

@@ -4,6 +4,13 @@
 
 Tutte le modifiche rilevanti a questo progetto sono documentate in questo file. Il formato segue [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/) e il progetto usa il [Versionamento Semantico](https://semver.org/lang/it/).
 
+## [0.5.0] – 2026-12-13
+
+### Modificato
+- «Salta oltre» è ora il **tempo di gioco obiettivo**: ogni gioco gira solo finché supera di poco l'obiettivo (+6 minuti di margine), ad es. 12,5 h giocate e obiettivo 13 h → gira 0,6 h. «Ore per gioco» è ora il limite per una sessione.
+- La coda inizia dai giochi più vicini all'obiettivo. L'elenco mostra quanto girerà ogni gioco e la stima del tempo rimanente usa la durata di ciascun gioco.
+- Un gioco interrotto dal limite non viene segnato come completato e riprende alla sessione successiva.
+
 ## [0.4.0] – 2026-12-13
 
 ### Aggiunto

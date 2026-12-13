@@ -4,6 +4,13 @@
 
 Toutes les modifications notables de ce projet sont documentées dans ce fichier. Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le projet utilise le [versionnage sémantique](https://semver.org/lang/fr/).
 
+## [0.5.0] – 2026-12-13
+
+### Modifié
+- « Ignorer au-delà de » devient le **temps de jeu cible** : chaque jeu ne tourne que jusqu'à dépasser légèrement la cible (+6 minutes de marge), p. ex. 12,5 h jouées et cible 13 h → 0,6 h. « Heures par jeu » est désormais la limite pour une session.
+- La file commence par les jeux les plus proches de la cible. La liste affiche la durée de chaque jeu, et l'estimation du temps restant utilise la durée propre à chaque jeu.
+- Un jeu interrompu par la limite n'est pas marqué comme terminé et reprend à la session suivante.
+
 ## [0.4.0] – 2026-12-13
 
 ### Ajouté
