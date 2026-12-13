@@ -6,7 +6,7 @@
 
 **Kendi** Steam kütüphanenizi tek tek işleyen ve oyunu gerçekten başlatmadan Steam'in her oyun için oynama süresi saymasını sağlayan, grafik arayüzlü (Python + Tkinter) küçük bir Windows aracı.
 
-> ⚠️ **Durum: erken geliştirme (v0.1.0).** Bu sürüm yalnızca proje iskeletini içerir. Aracın kendisi adım adım geliştiriliyor – [Yol Haritası](#yol-haritası) bölümüne bakın.
+> ⚠️ **Durum: erken geliştirme (v0.1.1).** Bu sürüm yalnızca proje iskeletini içerir. Aracın kendisi adım adım geliştiriliyor – [Yol Haritası](#yol-haritası) bölümüne bakın.
 
 ## Neler yapacak
 

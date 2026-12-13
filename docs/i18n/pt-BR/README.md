@@ -6,7 +6,7 @@
 
 Uma pequena ferramenta para Windows com interface gráfica (Python + Tkinter) que percorre a **sua própria** biblioteca Steam e faz o Steam contar tempo de jogo para cada jogo – sem realmente iniciar o jogo.
 
-> ⚠️ **Status: desenvolvimento inicial (v0.1.0).** Esta versão contém apenas a estrutura do projeto. A ferramenta em si está sendo construída passo a passo – veja o [Roteiro](#roteiro).
+> ⚠️ **Status: desenvolvimento inicial (v0.1.1).** Esta versão contém apenas a estrutura do projeto. A ferramenta em si está sendo construída passo a passo – veja o [Roteiro](#roteiro).
 
 ## O que ela fará
 

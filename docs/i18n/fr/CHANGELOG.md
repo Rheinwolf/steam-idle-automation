@@ -4,6 +4,11 @@
 
 Toutes les modifications notables de ce projet sont documentées dans ce fichier. Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le projet utilise le [versionnage sémantique](https://semver.org/lang/fr/).
 
+## [0.1.1] – 2026-12-13
+
+### Corrigé
+- Le workflow de publication récupère désormais le code avec git directement, car `actions/checkout` ne prend pas en charge les dépôts SHA-256.
+
 ## [0.1.0] – 2026-12-13
 
 ### Ajouté
