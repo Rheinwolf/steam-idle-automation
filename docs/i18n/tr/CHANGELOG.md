@@ -4,6 +4,11 @@
 
 Bu projedeki tüm önemli değişiklikler bu dosyada belgelenir. Biçim [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) standardını izler ve proje [Anlamsal Sürümleme](https://semver.org/lang/tr/) kullanır.
 
+## [0.1.1] – 2026-12-13
+
+### Düzeltildi
+- Sürüm iş akışı artık kodu doğrudan git ile alıyor, çünkü `actions/checkout` SHA-256 depolarını desteklemiyor.
+
 ## [0.1.0] – 2026-12-13
 
 ### Eklendi

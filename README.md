@@ -4,7 +4,7 @@
 
 A small Windows tool with a graphical interface (Python + Tkinter) that works through **your own** Steam library and lets Steam count playtime for each game – without actually starting the game.
 
-> ⚠️ **Status: early development (v0.1.0).** This release only contains the project skeleton. The tool itself is being built step by step – see the [Roadmap](#roadmap).
+> ⚠️ **Status: early development (v0.1.1).** This release only contains the project skeleton. The tool itself is being built step by step – see the [Roadmap](#roadmap).
 
 ## What it will do
 

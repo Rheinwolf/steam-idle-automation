@@ -4,6 +4,11 @@
 
 本專案的所有重要變更都記錄在此檔案中。格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/)，專案採用[語意化版本](https://semver.org/lang/zh-TW/)。
 
+## [0.1.1] – 2026-12-13
+
+### 修正
+- 由於 `actions/checkout` 不支援 SHA-256 儲存庫，發布工作流程現改為直接使用 git 取得程式碼。
+
 ## [0.1.0] – 2026-12-13
 
 ### 新增
