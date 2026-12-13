@@ -4,6 +4,17 @@
 
 Alle wichtigen Änderungen an diesem Projekt werden in dieser Datei dokumentiert. Das Format folgt [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), und das Projekt verwendet [Semantic Versioning](https://semver.org/lang/de/).
 
+## [0.10.0] – 2026-12-13
+
+### Hinzugefügt
+- Vollständige **Achievements-Gesamtübersicht** analog zur Stunden-Übersicht, direkt umschaltbar in der Übersicht (**⏱ Spielzeit** | **🏆 Achievements**):
+  - Zeigt alle Spiele deiner Bibliothek – laufende oben, dann Spiele mit offenen Achievements (fast fertige zuerst), bereits fertige (100 %), Spiele ohne Achievements, ausgeschlossene und ausgefilterte Titel – jeweils mit `freigeschaltet / gesamt`, eigenem Fortschrittsbalken und Status.
+  - Gesamtfortschrittsbalken für Achievements über die ganze Bibliothek (inkl. erledigter Spiele und Summe `freigeschaltet / gesamt`), automatisches Hintergrund-Laden per Steam-Batch-API (`GetTopAchievementsForGames`) und Live-Updates bei jedem freigeschalteten Achievement.
+- **Liste anzeigen** passt sich jetzt dem aktiven Modus an (zeigt entweder die Spielzeit-Warteschlange oder alle Spiele mit offenen Achievements inkl. Restanzahl).
+
+### Geändert
+- **🏆 Nur Achievements** überspringt bereits zu 100 % fertige Spiele (sowie Titel mit 0 Achievements) jetzt automatisch ohne unnötige Worker-Starts, startet fast fertige Spiele zuerst und schaltet die Übersicht automatisch auf **🏆 Achievements**.
+
 ## [0.9.0] – 2026-12-13
 
 ### Hinzugefügt

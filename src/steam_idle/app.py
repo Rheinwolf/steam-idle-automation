@@ -23,8 +23,10 @@ from .config import (ROOT, STEAM_PARALLEL_LIMIT, STORAGE_APPDATA, STORAGE_CUSTOM
                      STORAGE_LOCAL, STORAGE_MODES, Settings, load_done, load_settings, parse_excluded,
                      save_done, save_settings)
 from .i18n import LANGUAGE_NAMES, Translator
-from .library import Game, LibraryError, fetch_library
-from .progress import ROW_DONE, ROW_EXCLUDED, ROW_FILTERED, ROW_OPEN, ROW_RUNNING, ROW_WAITING, build_view
+from .library import (Game, LibraryError, apply_achievement_progress, fetch_achievement_progress,
+                      fetch_library)
+from .progress import (ROW_DONE, ROW_EXCLUDED, ROW_FILTERED, ROW_NO_ACHIEVEMENTS, ROW_OPEN,
+                       ROW_RUNNING, ROW_WAITING, build_achievement_view, build_view)
 from .scheduler import (MODE_ACHIEVEMENTS, SKIP_DONE, SKIP_EXCLUDED, SKIP_NO_STATS, SKIP_PLAYTIME, Scheduler, Snapshot,
                         run_seconds, select_achievement_games, select_games)
 from .steamworks import SteamworksError, find_dll
@@ -147,7 +149,12 @@ class App:
         self.scheduler: Optional[Scheduler] = None
         self.last_snapshot: Optional[Snapshot] = None
         self.session_seconds: dict[int, float] = {}  # idled in this window since the library was loaded
+        self.session_unlocked: dict[int, int] = {}   # achievements unlocked in this window since load
+        self.session_ach_totals: dict[int, int] = {}
+        self.view_mode = "playtime"  # "playtime" | "achievements"
         self.loading = False
+        self.ach_loading = False
+        self._library_gen = 0
         self.events: "queue.Queue[tuple]" = queue.Queue()
         self.vars: dict[str, tk.Variable] = {}
         self._build()
@@ -165,8 +172,8 @@ class App:
     def _build(self) -> None:
         t = self.t
         self.root.title(f"{t('title')} v{__version__}")
-        self.root.geometry("980x750")
-        self.root.minsize(860, 620)
+        self.root.geometry("1040x750")
+        self.root.minsize(960, 620)
 
         header = ttk.Frame(self.root, style="Root.TFrame", padding=(16, 12, 16, 4))
         header.pack(fill="x")
@@ -201,22 +208,35 @@ class App:
             self.btn[key] = ttk.Button(buttons, text=t(key), command=command, style=style)
             self.btn[key].pack(side="left", padx=(0, 8))
         self.btn["stop"].state(["disabled"])
+        view_toggle = ttk.Frame(buttons)
+        view_toggle.pack(side="right")
+        self.btn_view: dict[str, ttk.Button] = {}
+        for mode, key in (("playtime", "view_playtime"), ("achievements", "view_achievements")):
+            b = ttk.Button(view_toggle, text=t(key), command=lambda m=mode: self._set_view_mode(m),
+                           style="Accent.TButton" if mode == self.view_mode else "TButton")
+            b.pack(side="left", padx=(6, 0))
+            self.btn_view[mode] = b
         ttk.Label(tab, text="💡 " + t("start_hint"), style="Hint.TLabel").pack(fill="x", pady=(8, 10))
 
         cards = ttk.Frame(tab)
         cards.pack(fill="x")
         self.card_vars: dict[str, tk.StringVar] = {}
+        self.card_done_title = tk.StringVar(value=t("card_done").upper())
         for i, key in enumerate(("card_running", "card_queue", "card_done", "card_remaining")):
             cards.columnconfigure(i, weight=1, uniform="cards")
             card = ttk.Frame(cards, style="Card.TFrame", padding=(14, 10))
             card.grid(row=0, column=i, sticky="nsew", padx=(0 if i == 0 else 8, 0))
-            ttk.Label(card, text=t(key).upper(), style="CardTitle.TLabel").pack(anchor="w")
+            if key == "card_done":
+                ttk.Label(card, textvariable=self.card_done_title, style="CardTitle.TLabel").pack(anchor="w")
+            else:
+                ttk.Label(card, text=t(key).upper(), style="CardTitle.TLabel").pack(anchor="w")
             self.card_vars[key] = tk.StringVar(value="–")
             ttk.Label(card, textvariable=self.card_vars[key], style="CardValue.TLabel").pack(anchor="w")
 
         overall = ttk.Frame(tab)
         overall.pack(fill="x", pady=(14, 6))
-        ttk.Label(overall, text=t("overall"), style="Section.TLabel").pack(side="left")
+        self.overall_title = tk.StringVar(value=t("overall"))
+        ttk.Label(overall, textvariable=self.overall_title, style="Section.TLabel").pack(side="left")
         self.overall_text = tk.StringVar(value="0 %")
         ttk.Label(overall, textvariable=self.overall_text, style="Muted.TLabel").pack(side="right")
         self.overall_bar = ttk.Progressbar(tab, style="Green.Horizontal.TProgressbar", maximum=1000)
@@ -377,7 +397,25 @@ class App:
                   "saving": "state_saving"}
 
     ROW_KEYS = {ROW_RUNNING: "row_running", ROW_WAITING: "row_waiting", ROW_OPEN: "row_open",
-                ROW_DONE: "row_done", ROW_EXCLUDED: "row_excluded", ROW_FILTERED: "row_filtered"}
+                ROW_DONE: "row_done", ROW_NO_ACHIEVEMENTS: "row_no_achievements",
+                ROW_EXCLUDED: "row_excluded", ROW_FILTERED: "row_filtered"}
+
+    def _set_view_mode(self, mode: str) -> None:
+        if mode not in ("playtime", "achievements"):
+            return
+        self.view_mode = mode
+        t = self.t
+        for key, button in self.btn_view.items():
+            button.configure(style="Accent.TButton" if key == mode else "TButton")
+        if mode == "achievements":
+            self.card_done_title.set(t("card_done_ach").upper())
+            self.overall_title.set(t("overall_ach"))
+            self.table.heading("played", text=t("col_achievements"), anchor="e")
+        else:
+            self.card_done_title.set(t("card_done").upper())
+            self.overall_title.set(t("overall"))
+            self.table.heading("played", text=t("col_played"), anchor="e")
+        self._render(self.last_snapshot)
 
     def _render(self, snap: Optional[Snapshot]) -> None:
         t = self.t
@@ -394,8 +432,48 @@ class App:
             self._show_rows([("_empty", (t("library_loading") if self.loading else t("library_missing"), "", "", "", ""),
                               ("muted",))])
             return
-        done = self.ach_done if active and self.scheduler.mode == MODE_ACHIEVEMENTS else self.done
-        view = build_view(self.games, self.settings, done, snap if active else None, self.session_seconds, active)
+
+        if self.view_mode == "achievements":
+            active_ach = active and (self.scheduler.mode == MODE_ACHIEVEMENTS or self.settings.unlock_achievements)
+            view = build_achievement_view(
+                self.games, self.settings, self.ach_done, snap if active_ach else None,
+                self.session_unlocked, active_ach, self.session_ach_totals,
+            )
+            self.card_vars["card_done"].set(f"{view.done} / {view.counted}")
+            self.overall_bar["value"] = int(view.fraction * 1000)
+            if view.achievements_total > 0:
+                summary = t("overall_ach_text", percent=f"{view.fraction * 100:.1f}", done=view.done,
+                            total=view.counted, unlocked=view.unlocked_total,
+                            ach_total=view.achievements_total, all=len(view.rows))
+            else:
+                summary = t("overall_text", percent=f"{view.fraction * 100:.1f}", done=view.done,
+                            total=view.counted, all=len(view.rows))
+            if self.ach_loading:
+                summary += "  ·  " + t("ach_progress_loading")
+            self.overall_text.set(summary)
+            rows = []
+            for row in view.rows:
+                state = t(self.ROW_KEYS[row.state])
+                if row.state == ROW_RUNNING and row.detail:
+                    state = t(self.STATE_KEYS.get(row.detail, "state_achievements"))
+                if row.state == ROW_NO_ACHIEVEMENTS:
+                    metric, bar = "–", "–"
+                elif row.total_achievements is not None and row.total_achievements > 0:
+                    metric = f"{row.unlocked} / {row.total_achievements}"
+                    bar = progress_bar(row.fraction)
+                else:
+                    metric = "…" if self.ach_loading else "?"
+                    bar = progress_bar(row.fraction)
+                tag = {ROW_RUNNING: "running", ROW_DONE: "done", ROW_NO_ACHIEVEMENTS: "muted",
+                       ROW_EXCLUDED: "muted", ROW_FILTERED: "muted"}.get(row.state, "")
+                rows.append((str(row.appid), (row.name, t("kind_" + row.kind), metric, bar, state),
+                             (tag,) if tag else ()))
+            self._show_rows(rows)
+            return
+
+        active_playtime = active and self.scheduler.mode != MODE_ACHIEVEMENTS
+        view = build_view(self.games, self.settings, self.done, snap if active_playtime else None,
+                          self.session_seconds, active_playtime)
         self.card_vars["card_done"].set(f"{view.done} / {view.counted}")
         self.overall_bar["value"] = int(view.fraction * 1000)
         self.overall_text.set(t("overall_text", percent=f"{view.fraction * 100:.1f}", done=view.done,
@@ -484,6 +562,10 @@ class App:
             self.last_snapshot = self.scheduler.snapshot()
             for appid, seconds in self.last_snapshot.completed.items():
                 self.session_seconds[appid] = self.session_seconds.get(appid, 0.0) + seconds
+            for appid, count in self.last_snapshot.completed_unlocked.items():
+                self.session_unlocked[appid] = self.session_unlocked.get(appid, 0) + count
+            for appid, total in self.last_snapshot.known_totals.items():
+                self.session_ach_totals[appid] = total
             self.scheduler = None
             self._set_running(False)
             message = self.t("finished") if finished_all else self.t("stopped")
@@ -617,15 +699,48 @@ class App:
 
             def done():
                 self.loading = False
+                self._library_gen += 1
+                gen = self._library_gen
                 self.games = games
                 self.session_seconds = {}  # the new playtimes from Steam already contain it
+                self.session_unlocked = {}
+                self.session_ach_totals = {}
                 counts = {kind: sum(1 for g in games if g.kind == kind) for kind in ("game", "free", "app", "extra")}
                 self._append(self.t("loaded_detail", count=len(games), **counts))
                 self.status.set(self.t("loaded", count=len(games)))
                 self._render(self.last_snapshot)
+                self._load_achievement_progress(games, gen)
                 then(games)
 
             self.events.put(("call", done))
+
+        threading.Thread(target=work, daemon=True).start()
+
+    def _load_achievement_progress(self, games: list[Game], gen: int) -> None:
+        """Fetch real (unlocked, total) achievement counts in the background for the overview."""
+        appids = [g.appid for g in games if g.has_stats]
+        if not appids:
+            self.ach_loading = False
+            return
+        self.ach_loading = True
+        api_key, steam_id = self.settings.api_key, self.settings.steam_id
+
+        def work():
+            progress = fetch_achievement_progress(api_key, steam_id, appids, log=self.log)
+
+            def apply():
+                if gen != self._library_gen or self.games is None:
+                    return
+                self.ach_loading = False
+                if progress:
+                    self.games = apply_achievement_progress(self.games, progress)
+                    done_cnt = sum(1 for u, tot in progress.values() if tot > 0 and u >= tot)
+                    open_cnt = sum(1 for u, tot in progress.values() if tot > 0 and u < tot)
+                    self._append(self.t("ach_progress_loaded", done=done_cnt, open=open_cnt,
+                                        total=done_cnt + open_cnt))
+                self._render(self.last_snapshot)
+
+            self.events.put(("call", apply))
 
         threading.Thread(target=work, daemon=True).start()
 
@@ -649,7 +764,37 @@ class App:
     def on_show(self) -> None:
         if self._read_form() is None:
             return
-        self._load_library(self._show_list)
+        if self.view_mode == "achievements":
+            self._load_library(self._show_achievement_list)
+        else:
+            self._load_library(self._show_list)
+
+    def _show_achievement_list(self, games: list[Game]) -> None:
+        sel = select_achievement_games(games, self.ach_done, self.settings)
+        win = tk.Toplevel(self.root)
+        win.title(self.t("ach_list_title"))
+        win.geometry("700x520")
+        win.configure(bg=PANEL)
+        summary = self.t("ach_list_summary", todo=len(sel.todo), done=len(sel.skipped[SKIP_DONE]),
+                         excluded=len(sel.skipped[SKIP_EXCLUDED]), no_stats=len(sel.skipped[SKIP_NO_STATS]))
+        ttk.Label(win, text=summary, padding=12, justify="left").pack(fill="x")
+        frame = ttk.Frame(win)
+        frame.pack(fill="both", expand=True, padx=12, pady=(0, 12))
+        tree = ttk.Treeview(frame, columns=("appid", "name", "achievements", "open"), show="headings")
+        for col, width, anchor in (("appid", 80, "w"), ("name", 360, "w"), ("achievements", 120, "e"), ("open", 90, "e")):
+            tree.heading(col, text=self.t("col_" + col), anchor=anchor)
+            tree.column(col, width=width, anchor=anchor)
+        for game in sel.todo:
+            if game.achievements_total is not None and game.achievements_total > 0:
+                ach_col = f"{game.achievements_unlocked} / {game.achievements_total}"
+                open_col = str(max(0, game.achievements_total - game.achievements_unlocked))
+            else:
+                ach_col, open_col = "?", "?"
+            tree.insert("", "end", values=(game.appid, game.name, ach_col, open_col))
+        scroll = ttk.Scrollbar(frame, orient="vertical", command=tree.yview)
+        tree.configure(yscrollcommand=scroll.set)
+        tree.pack(side="left", fill="both", expand=True)
+        scroll.pack(side="right", fill="y")
 
     def _show_list(self, games: list[Game]) -> None:
         sel = select_games(games, self.done, self.settings)
@@ -721,6 +866,7 @@ class App:
             self._append(self.t("ach_nothing"))
             self.status.set(self.t("ach_nothing"))
             return
+        self._set_view_mode("achievements")
         self._append(self.t("ach_started", todo=len(sel.todo), parallel=self.settings.max_parallel,
                             no_stats=len(sel.skipped[SKIP_NO_STATS]), done=len(sel.skipped[SKIP_DONE])))
         self._run(Scheduler(sel.todo, self.settings, self.ach_done, log=self.log,
@@ -733,6 +879,7 @@ class App:
             self._append(self.t("nothing"))
             self.status.set(self.t("nothing"))
             return
+        self._set_view_mode("playtime")
         if self.settings.skip_above_hours > 0:
             self._append(self.t("started_target", todo=len(sel.todo), parallel=self.settings.max_parallel,
                                 target=f"{self.settings.skip_above_hours:g}"))

@@ -4,6 +4,17 @@
 
 Tutte le modifiche rilevanti a questo progetto sono documentate in questo file. Il formato segue [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/) e il progetto usa il [Versionamento Semantico](https://semver.org/lang/it/).
 
+## [0.10.0] – 2026-12-13
+
+### Aggiunto
+- **Panoramica completa degli achievement** accanto a quella delle ore di gioco, commutabile direttamente (**⏱ Tempo di gioco** | **🏆 Achievement**):
+  - Mostra tutta la libreria (in esecuzione, con achievement aperti, completati al 100 %, senza achievement, esclusi e filtrati) con `sbloccati / totali`, barra di avanzamento per gioco e stato.
+  - Barra di avanzamento globale degli achievement caricata in background tramite l'API batch di Steam (`GetTopAchievementsForGames`), con aggiornamenti in tempo reale a ogni sblocco.
+- **Mostra elenco** ora si adatta alla vista attiva (coda delle ore o giochi con achievement aperti).
+
+### Modificato
+- **🏆 Solo achievement** ora salta automaticamente i giochi già al 100 % (e quelli con 0 achievement) senza avviare worker inutili e passa automaticamente alla vista **🏆 Achievement**.
+
 ## [0.9.0] – 2026-12-13
 
 ### Aggiunto

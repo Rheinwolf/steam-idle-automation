@@ -4,6 +4,17 @@
 
 Alle noemenswaardige wijzigingen in dit project worden in dit bestand vastgelegd. Het formaat volgt [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/) en het project gebruikt [Semantic Versioning](https://semver.org/lang/nl/).
 
+## [0.10.0] – 2026-12-13
+
+### Toegevoegd
+- Compleet **Achievements-overzicht** naast het speeltijdoverzicht, direct om te schakelen (**⏱ Speeltijd** | **🏆 Achievements**):
+  - Toont elke titel in je bibliotheek (actief, met open achievements, 100% voltooid, zonder achievements, uitgesloten en uitgefilterd) met `ontgrendeld / totaal`, voortgangsbalk en status.
+  - Totale achievement-voortgangsbalk geladen op de achtergrond via Steam's batch-API (`GetTopAchievementsForGames`), met live updates bij elke ontgrendeling.
+- **Lijst tonen** past zich nu aan de actieve weergave aan (speeltijdwachtrij of games met open achievements).
+
+### Gewijzigd
+- **🏆 Alleen achievements** slaat games die al op 100% staan (en games met 0 achievements) automatisch over zonder onnodige workers en schakelt direct naar **🏆 Achievements**.
+
 ## [0.9.0] – 2026-12-13
 
 ### Toegevoegd

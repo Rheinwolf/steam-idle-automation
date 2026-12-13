@@ -2,6 +2,18 @@
 
 All notable changes to this project are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.10.0] – 2026-12-13
+
+### Added
+- Complete **Achievements overview** alongside the playtime overview, toggled directly on the Overview tab (**⏱ Playtime** | **🏆 Achievements**):
+  - Shows every title in your library – running games first, then games with open achievements (closest to 100 % first), finished games (100 %), games without achievements, excluded, and filtered titles – with `unlocked / total`, per-game progress bar and status.
+  - Overall achievement progress bar across all counted games with achievements, showing both finished games and total `unlocked / total` achievements.
+  - Automatic background loading of achievement counts across your entire library via Steam's batch API (`IPlayerService/GetTopAchievementsForGames/v1/`), plus live table and progress updates as each achievement unlocks.
+- **Show list** now adapts to the active overview mode (showing either the playtime queue or games with open achievements and remaining counts).
+
+### Changed
+- **🏆 Achievements only** automatically skips games that are already at 100 % achievements (and games with 0 achievements) without launching unnecessary workers, prioritizes games closest to 100 %, and switches the overview to **🏆 Achievements**.
+
 ## [0.9.0] – 2026-12-13
 
 ### Added

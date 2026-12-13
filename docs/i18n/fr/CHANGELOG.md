@@ -4,6 +4,17 @@
 
 Toutes les modifications notables de ce projet sont documentées dans ce fichier. Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le projet utilise le [versionnage sémantique](https://semver.org/lang/fr/).
 
+## [0.10.0] – 2026-12-13
+
+### Ajouté
+- **Vue d'ensemble complète des succès** aux côtés du temps de jeu, avec bascule directe (**⏱ Temps de jeu** | **🏆 Succès**) :
+  - Affiche toute votre bibliothèque (en cours, succès restants, terminés à 100 %, sans succès, exclus et filtrés) avec `débloqués / total`, barre de progression par jeu et statut.
+  - Barre de progression globale des succès chargée en arrière-plan via l'API par lots de Steam (`GetTopAchievementsForGames`), avec mise à jour en direct à chaque déblocage.
+- **Afficher la liste** s'adapte désormais au mode actif (file d'attente de temps de jeu ou jeux avec succès restants).
+
+### Modifié
+- **🏆 Succès uniquement** ignore automatiquement les jeux déjà à 100 % (et ceux avec 0 succès) sans lancer de processus inutiles et bascule la vue sur **🏆 Succès**.
+
 ## [0.9.0] – 2026-12-13
 
 ### Ajouté

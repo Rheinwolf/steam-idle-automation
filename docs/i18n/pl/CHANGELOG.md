@@ -4,6 +4,17 @@
 
 Wszystkie istotne zmiany w tym projekcie są dokumentowane w tym pliku. Format jest zgodny z [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), a projekt stosuje [wersjonowanie semantyczne](https://semver.org/lang/pl/).
 
+## [0.10.0] – 2026-12-13
+
+### Dodano
+- Pełny **przegląd osiągnięć** obok przeglądu godzin gry z przełącznikiem bezpośrednio na karcie Przegląd (**⏱ Czas gry** | **🏆 Osiągnięcia**):
+  - Pokazuje całą bibliotekę (uruchomione, z otwartymi osiągnięciami, ukończone w 100%, bez osiągnięć, wykluczone i odfiltrowane) wraz z `odblokowane / łącznie`, paskiem postępu i statusem.
+  - Ogólny pasek postępu osiągnięć pobierany w tle przez zbiorcze API Steam (`GetTopAchievementsForGames`) z aktualizacją na żywo przy każdym odblokowaniu.
+- **Pokaż listę** dostosowuje się teraz do aktywnego trybu widoku (kolejka godzin lub gry z otwartymi osiągnięciami).
+
+### Zmieniono
+- Tryb **🏆 Tylko osiągnięcia** automatycznie pomija gry ukończone już w 100% (oraz z 0 osiągnięć) bez zbędnego uruchamiania workerów i przełącza widok na **🏆 Osiągnięcia**.
+
 ## [0.9.0] – 2026-12-13
 
 ### Dodano
