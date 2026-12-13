@@ -2,6 +2,15 @@
 
 All notable changes to this project are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.4.0] – 2026-12-13
+
+### Added
+- Live overview: table of running games with status, time run, time left and a progress bar; cards for running, waiting, done and total time left; overall progress bar; lists “Up next” and “Finished in this run”.
+- Modern dark design with tabs (Overview, Settings, Log).
+
+### Changed
+- Settings are grouped and explained; the test AppID field is clearly marked as only for the Test button, and the overview says that Start loads the whole library automatically.
+
 ## [0.3.0] – 2026-12-13
 
 ### Added

@@ -15,7 +15,8 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from steam_idle.config import Settings, load_done, load_settings, parse_excluded, save_done, save_settings  # noqa: E402
 from steam_idle.library import Game, LibraryError, parse_owned_games  # noqa: E402
-from steam_idle.scheduler import SKIP_DONE, SKIP_EXCLUDED, SKIP_PLAYTIME, Scheduler, select_games  # noqa: E402
+from steam_idle.scheduler import (SKIP_DONE, SKIP_EXCLUDED, SKIP_PLAYTIME, Scheduler,  # noqa: E402
+                                  estimate_remaining, select_games)
 
 CC = shutil.which("gcc") or shutil.which("cc")
 
@@ -78,6 +79,32 @@ class SelectionTests(unittest.TestCase):
         self.assertEqual(len(sel.todo), 1)
 
 
+class EstimateTests(unittest.TestCase):
+    def test_nothing_left(self):
+        self.assertEqual(estimate_remaining([], 0, 100, 2), 0)
+
+    def test_running_only(self):
+        self.assertEqual(estimate_remaining([30, 80], 0, 100, 2), 80)
+
+    def test_pending_fill_the_first_free_slot(self):
+        # slot A free after 30 s, slot B after 80 s; 3 games of 100 s wait
+        # A: 30 -> 130 -> 230, B: 80 -> 180  => everything done after 230 s
+        self.assertEqual(estimate_remaining([30, 80], 3, 100, 2), 230)
+
+    def test_idle_slots_start_immediately(self):
+        self.assertEqual(estimate_remaining([], 4, 100, 2), 200)
+
+
+class FormatTests(unittest.TestCase):
+    def test_formatting(self):
+        from steam_idle.app import format_clock, format_long, progress_bar
+        from steam_idle.i18n import Translator
+        self.assertEqual(format_clock(3 * 3600 + 5 * 60 + 7), "3:05:07")
+        self.assertEqual(format_long(Translator("en"), 26 * 3600 + 60), "1 d 2 h")
+        self.assertEqual(format_long(Translator("de"), 4 * 3600 + 12 * 60), "4 Std. 12 Min.")
+        self.assertTrue(progress_bar(0.5, 10).startswith("█████░░░░░"))
+
+
 @unittest.skipUnless(CC and sys.platform != "win32", "needs a C compiler on Linux/macOS")
 class SchedulerTests(unittest.TestCase):
     @classmethod
@@ -118,7 +145,36 @@ class SchedulerTests(unittest.TestCase):
         self.assertTrue(all(running <= 2 for running, _, _ in changes))
         self.assertEqual(changes[-1], (0, 5, 5))
         self.assertTrue(any("STATUS finished" in line for line in lines))
+        snap = sched.snapshot()
+        self.assertEqual((snap.finished, snap.total, snap.running, snap.pending), (5, 5, [], []))
+        self.assertEqual(sorted(name for name, _ in snap.history), [f"g{i}" for i in range(1, 6)])
+        self.assertTrue(all(status == "finished" for _, status in snap.history))
+        self.assertEqual(snap.fraction, 1.0)
         self.assertEqual(load_done(self.tmp / "done.json"), {1, 2, 3, 4, 5})
+
+    def test_snapshot_while_running(self):
+        games = [Game(21, "a"), Game(22, "b"), Game(23, "c")]
+        s = Settings(max_parallel=2)
+        sched = Scheduler(games, s, set(), log=lambda m: None, on_change=lambda *a: None,
+                          dll=str(self.dll), seconds=120, remember=False)
+        sched.start()
+        try:
+            deadline = time.monotonic() + 20
+            while time.monotonic() < deadline:
+                snap = sched.snapshot()
+                if len(snap.running) == 2 and all(j.state == "running" for j in snap.running):
+                    break
+                time.sleep(0.2)
+            self.assertEqual([j.appid for j in snap.running], [21, 22])
+            self.assertEqual([g.appid for g in snap.pending], [23])
+            for job in snap.running:
+                self.assertAlmostEqual(job.elapsed + job.remaining, 120, delta=0.01)
+                self.assertLess(job.elapsed, 20)
+            # third game starts when a slot frees up, so the queue is done after ~240 s
+            self.assertGreater(snap.remaining_seconds, 200)
+            self.assertLessEqual(snap.remaining_seconds, 240)
+        finally:
+            sched.stop(wait=10)
 
     def test_stop_does_not_mark_done(self):
         sched, lines, changes, done = self._run([Game(11, "x"), Game(12, "y")], parallel=2,
