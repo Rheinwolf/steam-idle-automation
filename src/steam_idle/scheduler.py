@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import heapq
-import math
 import os
 import subprocess
 import sys
@@ -21,6 +20,9 @@ from .steamworks import environment_for
 SRC_DIR = Path(__file__).resolve().parent.parent
 CREATE_NO_WINDOW = 0x08000000 if sys.platform == "win32" else 0
 
+# Each game runs a little past the target so Steam's rounding never leaves it just below.
+TARGET_BUFFER_HOURS = 0.1  # 6 minutes
+
 # Reasons why a game is skipped
 SKIP_DONE = "done"
 SKIP_EXCLUDED = "excluded"
@@ -33,11 +35,30 @@ class Selection:
     skipped: dict[str, list[Game]] = field(default_factory=lambda: {SKIP_DONE: [], SKIP_EXCLUDED: [], SKIP_PLAYTIME: []})
 
     def estimated_hours(self, settings: Settings) -> float:
-        """Games run in waves of ``max_parallel``; each wave takes ``hours_per_game``."""
-        if not self.todo:
-            return 0.0
-        waves = math.ceil(len(self.todo) / max(1, settings.max_parallel))
-        return waves * settings.hours_per_game
+        """How long the whole queue takes when every free slot takes the next game."""
+        durations = [run_seconds(g, settings) for g in self.todo]
+        return estimate_remaining([], durations, settings.max_parallel) / 3600
+
+
+def run_seconds(game: Game, settings: Settings) -> float:
+    """How long one game runs.
+
+    With a target (``skip_above_hours`` > 0) a game only runs until it is just past the
+    target: 12.5 h played, target 13 h -> 0.6 h. ``hours_per_game`` is the upper limit
+    for one run. Without a target every game runs ``hours_per_game``.
+    """
+    limit = settings.hours_per_game
+    if settings.skip_above_hours > 0:
+        needed = settings.skip_above_hours - game.playtime_hours + TARGET_BUFFER_HOURS
+        return max(60.0, min(limit, needed) * 3600)
+    return limit * 3600
+
+
+def reaches_target(game: Game, settings: Settings) -> bool:
+    """False when ``hours_per_game`` cuts the run short; such a game comes back next time."""
+    if settings.skip_above_hours <= 0:
+        return True
+    return settings.skip_above_hours - game.playtime_hours + TARGET_BUFFER_HOURS <= settings.hours_per_game
 
 
 def select_games(games: Iterable[Game], done: set[int], settings: Settings) -> Selection:
@@ -52,6 +73,8 @@ def select_games(games: Iterable[Game], done: set[int], settings: Settings) -> S
             selection.skipped[SKIP_PLAYTIME].append(game)
         else:
             selection.todo.append(game)
+    # games closest to the target first, so they are finished soonest
+    selection.todo.sort(key=lambda g: (run_seconds(g, settings), g.name.lower()))
     return selection
 
 
@@ -101,15 +124,18 @@ class Snapshot:
         return min(1.0, (self.finished + part) / self.total)
 
 
-def estimate_remaining(running_remaining: Iterable[float], pending: int, seconds: float, slots: int) -> float:
-    """Seconds until the whole queue is done: each pending game takes the next free slot."""
+def estimate_remaining(running_remaining: Iterable[float], pending: Iterable[float], slots: int) -> float:
+    """Seconds until the whole queue is done: each pending game takes the next free slot.
+
+    ``pending`` holds the run time of every waiting game, in queue order.
+    """
     free_at = sorted(running_remaining)
     slots = max(1, slots)
     while len(free_at) < slots:
         free_at.append(0.0)
     heapq.heapify(free_at)
     end = max(free_at) if free_at else 0.0
-    for _ in range(pending):
+    for seconds in pending:
         start = heapq.heappop(free_at)
         heapq.heappush(free_at, start + seconds)
         end = max(end, start + seconds)
@@ -191,7 +217,7 @@ class Scheduler:
         self.log = log
         self.on_change = on_change
         self.dll = dll
-        self.seconds = seconds if seconds is not None else settings.hours_per_game * 3600
+        self.fixed_seconds = seconds  # tests and the Test button use a fixed time
         self.done_file = done_file
         self.remember = remember
         self.jobs: list[Job] = []
@@ -230,6 +256,9 @@ class Scheduler:
     def is_alive(self) -> bool:
         return self._thread.is_alive()
 
+    def seconds_for(self, game: Game) -> float:
+        return self.fixed_seconds if self.fixed_seconds is not None else run_seconds(game, self.settings)
+
     def snapshot(self) -> Snapshot:
         with self._lock:
             running = [JobView(j.game.appid, j.game.name, j.state, j.elapsed(), j.remaining(), j.seconds)
@@ -237,8 +266,8 @@ class Scheduler:
             pending = list(self.pending)
             history = list(self.history)
             finished = self.finished
-        remaining = estimate_remaining([j.remaining for j in running], len(pending),
-                                       self.seconds, self.settings.max_parallel)
+        remaining = estimate_remaining([j.remaining for j in running],
+                                       [self.seconds_for(g) for g in pending], self.settings.max_parallel)
         return Snapshot(running, pending, history, finished, self.total, remaining)
 
     # -- internals -----------------------------------------------------------
@@ -259,7 +288,7 @@ class Scheduler:
                 self.history.append((job.game.name, job.final_status or "error"))
                 if job.final_status == "finished":
                     self.finished += 1
-                    if self.remember:
+                    if self.remember and (self.fixed_seconds is not None or reaches_target(job.game, self.settings)):
                         self.done.add(job.game.appid)
                         if self.done_file is not None:
                             save_done(self.done, self.done_file)
@@ -280,7 +309,7 @@ class Scheduler:
             while self.pending and len(self.jobs) < self.settings.max_parallel and not self._stop.is_set():
                 game = self.pending.pop(0)
                 try:
-                    self.jobs.append(Job(game, self.seconds, self.settings.unlock_achievements,
+                    self.jobs.append(Job(game, self.seconds_for(game), self.settings.unlock_achievements,
                                          self.dll, self._stop_dir, self._on_line))
                     started = True
                 except OSError as exc:

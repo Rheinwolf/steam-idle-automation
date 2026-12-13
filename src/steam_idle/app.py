@@ -20,7 +20,7 @@ from . import __version__
 from .config import ROOT, STEAM_PARALLEL_LIMIT, Settings, load_done, load_settings, parse_excluded, save_done, save_settings
 from .i18n import LANGUAGE_NAMES, Translator
 from .library import Game, LibraryError, fetch_owned_games
-from .scheduler import SKIP_DONE, SKIP_EXCLUDED, SKIP_PLAYTIME, Scheduler, Snapshot, select_games
+from .scheduler import SKIP_DONE, SKIP_EXCLUDED, SKIP_PLAYTIME, Scheduler, Snapshot, run_seconds, select_games
 from .steamworks import SteamworksError, find_dll
 
 # Colours inspired by the Steam client
@@ -270,13 +270,13 @@ class App:
         run = group(1, "group_run")
         self.vars["hours_per_game"] = tk.StringVar(value=f"{s.hours_per_game:g}")
         field(run, 0, "hours_per_game", ttk.Spinbox(run, from_=0.1, to=1000, increment=1, width=8,
-                                                     textvariable=self.vars["hours_per_game"]))
+                                                     textvariable=self.vars["hours_per_game"]), t("hint_hours_per_game"))
         self.vars["max_parallel"] = tk.StringVar(value=str(s.max_parallel))
         field(run, 1, "max_parallel", ttk.Spinbox(run, from_=1, to=STEAM_PARALLEL_LIMIT, increment=1, width=8,
                                                    textvariable=self.vars["max_parallel"]))
         self.vars["skip_above_hours"] = tk.StringVar(value=f"{s.skip_above_hours:g}")
-        field(run, 2, "skip_above_hours", ttk.Spinbox(run, from_=0, to=100000, increment=10, width=8,
-                                                       textvariable=self.vars["skip_above_hours"]))
+        field(run, 2, "skip_above_hours", ttk.Spinbox(run, from_=0, to=100000, increment=1, width=8,
+                                                       textvariable=self.vars["skip_above_hours"]), t("hint_target"))
         self.vars["excluded"] = tk.StringVar(value=", ".join(str(x) for x in s.excluded))
         field(run, 3, "excluded", ttk.Entry(run, textvariable=self.vars["excluded"]), t("hint_excluded"))
 
@@ -485,12 +485,13 @@ class App:
         ttk.Label(win, text=summary, padding=12, justify="left").pack(fill="x")
         frame = ttk.Frame(win)
         frame.pack(fill="both", expand=True, padx=12, pady=(0, 12))
-        tree = ttk.Treeview(frame, columns=("appid", "name", "hours"), show="headings")
-        for col, width, anchor in (("appid", 90, "w"), ("name", 440, "w"), ("hours", 100, "e")):
+        tree = ttk.Treeview(frame, columns=("appid", "name", "hours", "runs"), show="headings")
+        for col, width, anchor in (("appid", 80, "w"), ("name", 360, "w"), ("hours", 110, "e"), ("runs", 110, "e")):
             tree.heading(col, text=self.t("col_" + col), anchor=anchor)
             tree.column(col, width=width, anchor=anchor)
-        for game in sel.todo:
-            tree.insert("", "end", values=(game.appid, game.name, f"{game.playtime_hours:.1f}"))
+        for game in sel.todo:  # already sorted: closest to the target first
+            tree.insert("", "end", values=(game.appid, game.name, f"{game.playtime_hours:.1f}",
+                                           format_clock(run_seconds(game, self.settings))))
         scroll = ttk.Scrollbar(frame, orient="vertical", command=tree.yview)
         tree.configure(yscrollcommand=scroll.set)
         tree.pack(side="left", fill="both", expand=True)
@@ -519,8 +520,12 @@ class App:
             self._append(self.t("nothing"))
             self.status.set(self.t("nothing"))
             return
-        self._append(self.t("started", todo=len(sel.todo), parallel=self.settings.max_parallel,
-                            hours=f"{self.settings.hours_per_game:g}"))
+        if self.settings.skip_above_hours > 0:
+            self._append(self.t("started_target", todo=len(sel.todo), parallel=self.settings.max_parallel,
+                                target=f"{self.settings.skip_above_hours:g}"))
+        else:
+            self._append(self.t("started", todo=len(sel.todo), parallel=self.settings.max_parallel,
+                                hours=f"{self.settings.hours_per_game:g}"))
         self._run(self._new_scheduler(sel.todo, dll))
 
     def on_test(self) -> None:

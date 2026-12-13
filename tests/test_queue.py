@@ -16,7 +16,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from steam_idle.config import Settings, load_done, load_settings, parse_excluded, save_done, save_settings  # noqa: E402
 from steam_idle.library import Game, LibraryError, parse_owned_games  # noqa: E402
 from steam_idle.scheduler import (SKIP_DONE, SKIP_EXCLUDED, SKIP_PLAYTIME, Scheduler,  # noqa: E402
-                                  estimate_remaining, select_games)
+                                  estimate_remaining, reaches_target, run_seconds, select_games)
 
 CC = shutil.which("gcc") or shutil.which("cc")
 
@@ -72,6 +72,7 @@ class SelectionTests(unittest.TestCase):
         self.assertEqual([g.appid for g in sel.skipped[SKIP_DONE]], [4])
         self.assertEqual([g.appid for g in sel.skipped[SKIP_EXCLUDED]], [730])
         self.assertEqual([g.appid for g in sel.skipped[SKIP_PLAYTIME]], [2])
+        # target 100 h: both games need 100.1 h, capped at 12 h per run
         self.assertEqual(sel.estimated_hours(s), 12)
 
     def test_playtime_limit_off(self):
@@ -81,18 +82,45 @@ class SelectionTests(unittest.TestCase):
 
 class EstimateTests(unittest.TestCase):
     def test_nothing_left(self):
-        self.assertEqual(estimate_remaining([], 0, 100, 2), 0)
+        self.assertEqual(estimate_remaining([], [], 2), 0)
 
     def test_running_only(self):
-        self.assertEqual(estimate_remaining([30, 80], 0, 100, 2), 80)
+        self.assertEqual(estimate_remaining([30, 80], [], 2), 80)
 
     def test_pending_fill_the_first_free_slot(self):
         # slot A free after 30 s, slot B after 80 s; 3 games of 100 s wait
         # A: 30 -> 130 -> 230, B: 80 -> 180  => everything done after 230 s
-        self.assertEqual(estimate_remaining([30, 80], 3, 100, 2), 230)
+        self.assertEqual(estimate_remaining([30, 80], [100, 100, 100], 2), 230)
 
     def test_idle_slots_start_immediately(self):
-        self.assertEqual(estimate_remaining([], 4, 100, 2), 200)
+        self.assertEqual(estimate_remaining([], [100] * 4, 2), 200)
+
+    def test_different_lengths(self):
+        self.assertEqual(estimate_remaining([], [10, 20, 30], 2), 40)
+
+
+class TargetTests(unittest.TestCase):
+    def test_runs_only_until_just_past_the_target(self):
+        s = Settings(skip_above_hours=13, hours_per_game=12)
+        self.assertAlmostEqual(run_seconds(Game(1, "a", int(12.5 * 60)), s), 0.6 * 3600)
+        self.assertTrue(reaches_target(Game(1, "a", int(12.5 * 60)), s))
+
+    def test_capped_by_hours_per_game(self):
+        s = Settings(skip_above_hours=100, hours_per_game=12)
+        self.assertEqual(run_seconds(Game(1, "a", 0), s), 12 * 3600)
+        self.assertFalse(reaches_target(Game(1, "a", 0), s))
+
+    def test_without_target(self):
+        s = Settings(skip_above_hours=0, hours_per_game=5)
+        self.assertEqual(run_seconds(Game(1, "a", 999 * 60), s), 5 * 3600)
+        self.assertTrue(reaches_target(Game(1, "a", 0), s))
+
+    def test_closest_to_target_first(self):
+        s = Settings(skip_above_hours=13, hours_per_game=24, excluded=[])
+        games = [Game(1, "far", 60), Game(2, "close", 12 * 60 + 50), Game(3, "middle", 6 * 60), Game(4, "over", 14 * 60)]
+        sel = select_games(games, set(), s)
+        self.assertEqual([g.name for g in sel.todo], ["close", "middle", "far"])
+        self.assertEqual([g.name for g in sel.skipped[SKIP_PLAYTIME]], ["over"])
 
 
 class FormatTests(unittest.TestCase):
