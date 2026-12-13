@@ -4,6 +4,15 @@
 
 Toutes les modifications notables de ce projet sont documentées dans ce fichier. Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le projet utilise le [versionnage sémantique](https://semver.org/lang/fr/).
 
+## [0.20.0] – 2026-12-14
+
+### Ajouté
+- **Actualisation automatique (au démarrage et en cours) + Mode Veille / Pause pour nouveaux jeux :**
+  - **Bibliothèque fraîche au démarrage :** Cliquer sur **▶ Démarrer** dans **⏱ Temps de jeu** ou **🏆 Succès** recharge toujours votre bibliothèque Steam (y compris l’avancement exact des succès).
+  - **Actualisation périodique en direct (`auto_refresh_minutes`, défaut `3 min`, `0 = désactivé`) :** Pendant l’exécution ou en veille, la bibliothèque s’actualise en arrière-plan et ajoute immédiatement les nouveaux jeux aux files actives.
+  - **Réveil instantané via Free Packages :** Lorsque **🎁 Free Packages** réclame de nouveaux jeux, une actualisation automatique réveille aussitôt **🏆 Succès** et **⏱ Temps de jeu**.
+  - **Mode Veille / Pause (`watch_for_new_games`, activé par défaut) :** Une fois les jeux ouverts terminés, le mode passe en **⏸ Veille** (badge ambre + compte à rebours) en attendant de nouveaux jeux jusqu’à un **■ Stop** manuel. **Recharger** fonctionne aussi en direct.
+
 ## [0.19.0] – 2026-12-14
 
 ### Ajouté

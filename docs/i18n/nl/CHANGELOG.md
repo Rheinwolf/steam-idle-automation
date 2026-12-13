@@ -4,6 +4,15 @@
 
 Alle noemenswaardige wijzigingen in dit project worden in dit bestand vastgelegd. Het formaat volgt [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/) en het project gebruikt [Semantic Versioning](https://semver.org/lang/nl/).
 
+## [0.20.0] – 2026-12-14
+
+### Toegevoegd
+- **Automatisch vernieuwen (bij start & tijdens uitvoering) + Stand-by-/Pauzemodus voor nieuwe games:**
+  - **Altijd vers bij starten:** Klikken op **▶ Start** in **⏱ Speeltijd** of **🏆 Prestaties** laadt altijd eerst je nieuwste Steam-bibliotheek (inclusief prestatie-voortgang).
+  - **Periodiek live vernieuwen (`auto_refresh_minutes`, standaard `3 min`, `0 = uit`):** Tijdens het draaien of in stand-by wordt de bibliotheek op de achtergrond vernieuwd en worden nieuwe games direct toegevoegd.
+  - **Direct wakker via Free Packages:** Zodra **🎁 Free Packages** nieuwe games claimt, wekt een achtergrondvernieuwing meteen **🏆 Prestaties** en **⏱ Speeltijd**.
+  - **Stand-by-/Pauzemodus (`watch_for_new_games`, standaard aan):** Als alle open games klaar zijn, blijft de modus in **⏸ Stand-by** (amberkleurige badge + aftelklok) wachten op nieuwe games tot je handmatig op **■ Stop** klikt. **Herladen** werkt nu ook live.
+
 ## [0.19.0] – 2026-12-14
 
 ### Toegevoegd

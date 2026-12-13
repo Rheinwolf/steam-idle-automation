@@ -4,6 +4,15 @@
 
 Tutte le modifiche rilevanti a questo progetto sono documentate in questo file. Il formato segue [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/) e il progetto usa il [Versionamento Semantico](https://semver.org/lang/it/).
 
+## [0.20.0] – 2026-12-14
+
+### Aggiunto
+- **Aggiornamento automatico (all’avvio e in esecuzione) + Modalità Standby / Pausa per nuovi giochi:**
+  - **Libreria aggiornata all’avvio:** Cliccare **▶ Avvia** in **⏱ Tempo di gioco** o **🏆 Obiettivi** ricarica sempre la libreria Steam (incluso lo stato aggiornato degli obiettivi).
+  - **Aggiornamento periodico live (`auto_refresh_minutes`, predefinito `3 min`, `0 = disattivo`):** Durante l’esecuzione o in standby aggiorna la libreria in background e accoda subito i nuovi giochi.
+  - **Risveglio immediato da Free Packages:** Quando **🎁 Free Packages** riscatta nuovi giochi, un aggiornamento automatico risveglia subito **🏆 Obiettivi** e **⏱ Tempo di gioco**.
+  - **Modalità Standby / Pausa (`watch_for_new_games`, attiva di default):** Terminati i giochi aperti, resta in **⏸ Standby** (badge ambra + conto alla rovescia) in attesa di nuovi giochi fino allo **■ Stop** manuale. **Ricarica** funziona anche dal vivo.
+
 ## [0.19.0] – 2026-12-14
 
 ### Aggiunto

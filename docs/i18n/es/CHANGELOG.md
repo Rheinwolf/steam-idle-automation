@@ -4,6 +4,15 @@
 
 Todos los cambios relevantes de este proyecto se documentan en este archivo. El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
+## [0.20.0] – 2026-12-14
+
+### Añadido
+- **Actualización automática (al iniciar y en ejecución) + Modo Espera / Pausa para nuevos juegos:**
+  - **Biblioteca siempre fresca al iniciar:** Pulsar **▶ Iniciar** en **⏱ Tiempo de juego** o **🏆 Logros** recarga siempre la biblioteca de Steam (incluyendo el progreso de logros).
+  - **Autoactualización periódica (`auto_refresh_minutes`, por defecto `3 min`, `0 = desactivado`):** Mientras está activo o en espera, actualiza la biblioteca en segundo plano y encola automáticamente los nuevos juegos.
+  - **Despertar automático desde Free Packages:** Cuando **🎁 Free Packages** añade nuevos juegos, una actualización automática despierta al instante **🏆 Logros** y **⏱ Tiempo de juego**.
+  - **Modo Espera / Pausa (`watch_for_new_games`, activado por defecto):** Al terminar todos los juegos abiertos, entra en **⏸ Espera** (insignia ámbar + cuenta regresiva) aguardando nuevos juegos hasta pulsar **■ Detener** manualmente. **Recargar** también funciona en directo.
+
 ## [0.19.0] – 2026-12-14
 
 ### Añadido

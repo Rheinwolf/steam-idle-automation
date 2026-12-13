@@ -4,6 +4,15 @@
 
 Bu projedeki tüm önemli değişiklikler bu dosyada belgelenir. Biçim [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) standardını izler ve proje [Anlamsal Sürümleme](https://semver.org/lang/tr/) kullanır.
 
+## [0.20.0] – 2026-12-14
+
+### Eklendi
+- **Otomatik Yenileme (Başlangıçta & Çalışırken) + Yeni Oyunlar İçin Bekleme (Standby) Modu:**
+  - **Başlangıçta güncel kütüphane:** **⏱ Oynama Süresi** veya **🏆 Başarımlar** altında **▶ Başlat** tıklandığında Steam kütüphanesi (başarım ilerlemesiyle birlikte) her zaman taze olarak yenilenir.
+  - **Canlı periyodik yenileme (`auto_refresh_minutes`, varsayılan `3 dk`, `0 = kapalı`):** Çalışırken veya beklemedeyken kütüphane arka planda yenilenir ve yeni eklenen oyunlar anında kuyruğa alınır.
+  - **Free Packages anlık uyandırma:** **🎁 Free Packages** yeni oyun eklediğinde otomatik yenileme **🏆 Başarımlar** ve **⏱ Oynama Süresi** modlarını hemen uyandırır.
+  - **Bekleme / Duraklatma Modu (`watch_for_new_games`, varsayılan açık):** Açık oyunlar bittiğinde mod **⏸ Standby** durumuna geçer (kehribar rozet + geri sayım) ve manuel **■ Durdur** basılana kadar yeni oyunları bekler. **Yenile** artık çalışma sırasında da kullanılır.
+
 ## [0.19.0] – 2026-12-14
 
 ### Eklendi

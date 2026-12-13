@@ -236,6 +236,8 @@ class Settings:
     name_filter: str = ""           # only titles whose name contains this text
     steam_path: str = ""            # "" = find the Steam folder automatically
     cleanup_steam_leftovers: bool = True  # remove empty shadercache dirs & orphaned registry keys for uninstalled games
+    auto_refresh_minutes: int = 3         # 0 = off; periodically refresh library while Playtime/Achievements is active
+    watch_for_new_games: bool = True      # when finished, stay in Standby/Pause waiting for new games until Stop
     # Free Packages discovery & Auto-Pipeline settings
     free_include_games: bool = True
     free_include_demos: bool = False
@@ -292,6 +294,8 @@ class Settings:
             problems.append("achievements_max")
         if self.achievements_delay_seconds < 0:
             problems.append("achievements_delay_seconds")
+        if not 0 <= self.auto_refresh_minutes <= 1440:
+            problems.append("auto_refresh_minutes")
         return problems
 
 
@@ -332,6 +336,8 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     settings.free_cooldown_probe_enabled = bool(settings.free_cooldown_probe_enabled)
     settings.free_cooldown_probe_seconds = max(15, min(int(settings.free_cooldown_probe_seconds), 3600))
     settings.free_request_delay = max(0.5, float(settings.free_request_delay))
+    settings.auto_refresh_minutes = max(0, min(int(settings.auto_refresh_minutes), 1440))
+    settings.watch_for_new_games = bool(settings.watch_for_new_games)
     settings.excluded = [int(x) for x in settings.excluded]
     settings.extra_appids = [int(x) for x in settings.extra_appids]
     return settings

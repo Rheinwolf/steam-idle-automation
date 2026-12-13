@@ -4,6 +4,15 @@
 
 Wszystkie istotne zmiany w tym projekcie są dokumentowane w tym pliku. Format jest zgodny z [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), a projekt stosuje [wersjonowanie semantyczne](https://semver.org/lang/pl/).
 
+## [0.20.0] – 2026-12-14
+
+### Dodano
+- **Automatyczne odświeżanie (przy starcie i w trakcie) + Tryb czuwania / pauzy dla nowych gier:**
+  - **Świeża biblioteka przy starcie:** Kliknięcie **▶ Start** w **⏱ Czas gry** lub **🏆 Osiągnięcia** zawsze najpierw odświeża bibliotekę Steam (wraz z postępem osiągnięć).
+  - **Okresowe odświeżanie w tle (`auto_refresh_minutes`, domyślnie `3 min`, `0 = wył.`):** Podczas działania lub czuwania biblioteka odświeża się w tle i od razu dopisuje nowe gry do kolejki.
+  - **Natychmiastowe wybudzanie z Free Packages:** Gdy **🎁 Free Packages** odbierze nowe gry, automatyczne odświeżenie od razu wybudza **🏆 Osiągnięcia** i **⏱ Czas gry**.
+  - **Tryb czuwania / pauzy (`watch_for_new_games`, domyślnie włączony):** Po ukończeniu wszystkich otwartych gier tryb przechodzi w **⏸ Standby** (bursztynowa plakietka + odliczanie) i czeka na nowe gry aż do ręcznego **■ Stop**. **Odśwież** działa teraz także w trakcie pracy.
+
 ## [0.19.0] – 2026-12-14
 
 ### Dodano

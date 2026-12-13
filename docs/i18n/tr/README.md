@@ -6,7 +6,7 @@
 
 **Kendi** Steam kütüphanenizi tek tek işleyen ve oyunu gerçekten başlatmadan Steam'in her oyun için oynama süresi saymasını sağlayan, grafik arayüzlü (Python + Tkinter) küçük bir Windows aracı.
 
-> ⚠️ **Durum: beta (v0.19.0).** Windows dosyaları (kurulum ve taşınabilir `.exe`), tam yerel kütüphane, oynama süresi ve başarımlar genel bakışı, başarım hızı ve ortak veri klasörü hazır. Son rötuşlar ve eksiksiz kılavuz v1.0.0 sürümünde gelecek – [Yol Haritası](#yol-haritası) bölümüne bakın.
+> ⚠️ **Durum: beta (v0.20.0).** Windows dosyaları (kurulum ve taşınabilir `.exe`), tam yerel kütüphane, oynama süresi ve başarımlar genel bakışı, başarım hızı ve ortak veri klasörü hazır. Son rötuşlar ve eksiksiz kılavuz v1.0.0 sürümünde gelecek – [Yol Haritası](#yol-haritası) bölümüne bakın.
 
 ## Neler yapacak
 
@@ -68,6 +68,7 @@
 | 0.17.0 | **Ortak 32 slot havuzu, bağımsız başlat/durdur, `0 = kapalı` / sonsuz mod ve TÜM Free Packages canlı akışı + önbellek:** `32/32` uyarısıyla bağımsız kontrol, Ekstralar'daki eski kutucuk kaldırıldı ve `x/50` sınırı olmadan `free_cache.json` canlı önbellek | ✅ |
 | 0.18.0 | **3 modun tamamında öğrenen ETA (`eta_stats.json`):** Oyun Süresi, Başarımlar ve Free Packages için kalan süre ve tahmini bitiş tarih/saati (saatler ve günler içinde gerçek ritmi öğrenerek sürekli hassaslaşır) + canlı tarama ETA | ✅ |
 | 0.19.0 | **Sanallaştırılmış tam katalog tabloları (`VirtualTable`, 66.000+ satırda 60 FPS):** 450 satır sınırı kaldırıldı – `#` sıra sütunu ve canlı aralıkla tüm Free Packages kaydırılabilir + sanallaştırılmış kütüphane tablosu ve `packageinfo.vdf` önbelleği | ✅ |
+| 0.20.0 | **Otomatik Yenileme (Başlangıç & Canlı) + Bekleme Modu:** Başlangıçta her zaman yeniler, periyodik olarak (varsayılan 3 dk) ve Free Packages sonrası günceller, bitince manuel Durdur’a kadar **⏸ Standby** modunda bekler | ✅ |
 | 1.0.0 | Son rötuşlar ve eksiksiz kılavuz | ⏳ |
 
 ## Sorumluluk reddi
