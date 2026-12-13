@@ -4,6 +4,14 @@
 
 Bu projedeki tüm önemli değişiklikler bu dosyada belgelenir. Biçim [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) standardını izler ve proje [Anlamsal Sürümleme](https://semver.org/lang/tr/) kullanır.
 
+## [0.14.0] – 2026-12-13
+
+### Eklendi
+- **🎁 Ücretsiz Paketler ve Oto-Boru Hattı sekmesi (tarayıcı sekmesi gibi arka planda duraklamaz):**
+  - Hazır ayarlarla ayrıntılı Steam Mağaza araması (**TÜM paketler**, **Demosuz tümü**, **Demosuz + başarımlar**, **Oyunlar + başarımlar**), tür/özellik filtreleri, anahtar kelime ve canlı önizleme.
+  - `packageinfo.vdf` üzerinden zaten sahip olunan paketleri otomatik atlayan **SteamDB** (`steamdb.info/freepackages/`) liste/betik içe aktarma.
+  - Saatlik **50 paket** sınırına ve otomatik bekleme süresine uyan **1. Ücretsiz paket ekle → 2. Kütüphaneyi yenile → 3. Başarımları aç → 4. Oynama süresi kas** zinciri (çerezler varsayılan olarak yalnızca RAM'de tutulur).
+
 ## [0.13.0] – 2026-12-13
 
 ### Eklendi
