@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.11.0] – 2026-12-13
+
+### Added
+- Separate **Games at once (1–32)** setting for Achievements mode (`achievements_max_parallel`, default: **1**), completely independent from playtime idling's parallel game limit.
+- The live pacing preview, confirmation dialog, and **Running now** card (`0 / 1` in Achievements view vs. `0 / 30` in Playtime view) now reflect the dedicated Achievements concurrency limit.
+
 ## [0.10.1] – 2026-12-13
 
 ### Fixed

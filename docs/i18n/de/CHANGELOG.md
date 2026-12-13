@@ -4,6 +4,12 @@
 
 Alle wichtigen Änderungen an diesem Projekt werden in dieser Datei dokumentiert. Das Format folgt [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), und das Projekt verwendet [Semantic Versioning](https://semver.org/lang/de/).
 
+## [0.11.0] – 2026-12-13
+
+### Hinzugefügt
+- Eigene Einstellung **Spiele gleichzeitig (1–32)** speziell für den Achievements-Modus (`achievements_max_parallel`, Standard: **1**), komplett unabhängig vom Parallel-Limit der Spielzeit.
+- Live-Vorschau, Bestätigungsdialog und die Kachel **Läuft gerade** (`0 / 1` in der Achievements-Ansicht vs. `0 / 30` bei Spielzeit) zeigen jetzt das eigene Achievements-Limit an.
+
 ## [0.10.1] – 2026-12-13
 
 ### Behoben

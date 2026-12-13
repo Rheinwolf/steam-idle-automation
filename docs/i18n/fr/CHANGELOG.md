@@ -4,6 +4,12 @@
 
 Toutes les modifications notables de ce projet sont documentées dans ce fichier. Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le projet utilise le [versionnage sémantique](https://semver.org/lang/fr/).
 
+## [0.11.0] – 2026-12-13
+
+### Ajouté
+- Réglage distinct **Jeux simultanés (1–32)** pour le mode succès (`achievements_max_parallel`, par défaut : **1**), totalement indépendant de la limite du mode temps de jeu.
+- L'aperçu en direct, la boîte de confirmation et la carte **En cours** reflètent désormais cette limite dédiée aux succès.
+
 ## [0.10.1] – 2026-12-13
 
 ### Corrigé

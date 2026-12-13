@@ -4,6 +4,12 @@
 
 Todas as alterações relevantes deste projeto são documentadas neste arquivo. O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o projeto usa [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [0.11.0] – 2026-12-13
+
+### Adicionado
+- Configuração separada **Jogos ao mesmo tempo (1–32)** para o modo de conquistas (`achievements_max_parallel`, padrão: **1**), totalmente independente do limite de tempo de jogo.
+- A prévia ao vivo, a caixa de confirmação e o cartão **Em execução** agora refletem o limite dedicado às conquistas.
+
 ## [0.10.1] – 2026-12-13
 
 ### Corrigido
