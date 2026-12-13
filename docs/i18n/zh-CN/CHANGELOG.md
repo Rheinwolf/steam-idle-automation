@@ -4,6 +4,16 @@
 
 本项目的所有重要变更都记录在此文件中。格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，项目采用[语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [0.13.0] – 2026-12-13
+
+### 新增
+- **自动清理 Steam 残留（`cleanup_steam_leftovers`，默认开启）：** 未安装的游戏运行结束后，自动删除空目录 `steamapps/shadercache/<appid>`（0 个文件）和孤立注册表项 `HKCU\Software\Valve\Steam\Apps\<appid>`，绝不触碰已实际安装的游戏。
+- **设置中的一键维护按钮：** **🧹 立即清理 Steam 残留** 与 **🔄 重启 Steam**（不退出登录的安全重启，立即清除 Steam 内存中临时的“已安装”显示）。
+- 在总览、设置和日志中添加清晰提示：未安装游戏仅在 Steam 客户端内存中临时显示为已安装（磁盘占用 0 字节），重启 Steam 即可恢复。
+
+### 变更
+- 后台 Worker 不再设置 `SteamOverlayGameId`，避免 Steam 叠加层无故挂钩后台进程。
+
 ## [0.12.0] – 2026-12-13
 
 ### 新增

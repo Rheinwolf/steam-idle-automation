@@ -19,12 +19,13 @@ if __package__ in (None, ""):
     __package__ = "steam_idle"  # noqa: A001
 
 from . import __version__, config as cfg
+from .cleanup import cleanup_steam_leftovers, restart_steam
 from .config import (ROOT, STEAM_PARALLEL_LIMIT, STORAGE_APPDATA, STORAGE_CUSTOM, STORAGE_DOCUMENTS,
                      STORAGE_LOCAL, STORAGE_MODES, Settings, load_done, load_settings, parse_excluded,
                      save_done, save_settings)
 from .i18n import LANGUAGE_NAMES, Translator
 from .library import (Game, LibraryError, apply_achievement_progress, fetch_achievement_progress,
-                      fetch_library)
+                      fetch_library, find_steam_folder)
 from .progress import (ROW_DONE, ROW_EXCLUDED, ROW_FILTERED, ROW_NO_ACHIEVEMENTS, ROW_OPEN,
                        ROW_RUNNING, ROW_WAITING, build_achievement_view, build_view)
 from .scheduler import (MODE_ACHIEVEMENTS, SKIP_DONE, SKIP_EXCLUDED, SKIP_NO_STATS, SKIP_PLAYTIME, Scheduler, Snapshot,
@@ -274,6 +275,8 @@ class App:
         self.table.configure(yscrollcommand=scroll.set)
         self.table.pack(side="left", fill="both", expand=True)
         scroll.pack(side="right", fill="y")
+        ttk.Label(tab, text=t("steam_installed_hint"), style="Muted.TLabel",
+                  wraplength=960, justify="left").pack(fill="x", pady=(8, 0))
         self._rows_cache: dict[str, tuple] = {}
         self._order_cache: list[str] = []
         self._render(None)
@@ -399,6 +402,17 @@ class App:
         field(extras, 4, "language", ttk.Combobox(extras, values=list(LANGUAGE_NAMES.values()), width=12,
                                                   textvariable=self.vars["language"], state="readonly"),
               t("hint_language"))
+        self.vars["cleanup_steam_leftovers"] = tk.BooleanVar(value=s.cleanup_steam_leftovers)
+        ttk.Checkbutton(extras, text=t("cleanup_steam_leftovers"), variable=self.vars["cleanup_steam_leftovers"]
+                        ).grid(row=5, column=0, columnspan=3, sticky="w", pady=(6, 2))
+        cleanup_row = ttk.Frame(extras)
+        self.btn_cleanup = ttk.Button(cleanup_row, text=t("cleanup_now_btn"), command=self.on_cleanup_steam)
+        self.btn_cleanup.pack(side="left")
+        self.btn_restart_steam = ttk.Button(cleanup_row, text=t("restart_steam_btn"), command=self.on_restart_steam)
+        self.btn_restart_steam.pack(side="left", padx=(8, 0))
+        cleanup_row.grid(row=6, column=0, columnspan=3, sticky="w", pady=(2, 4))
+        ttk.Label(extras, text=t("steam_installed_hint"), style="Muted.TLabel",
+                  wraplength=820, justify="left").grid(row=7, column=0, columnspan=3, sticky="w", pady=(0, 2))
 
         actions = ttk.Frame(inner)
         actions.grid(row=4, column=0, sticky="w", pady=(2, 4))
@@ -597,6 +611,7 @@ class App:
             self._set_running(False)
             message = self.t("finished") if finished_all else self.t("stopped")
             self._append(message)
+            self._append(self.t("steam_installed_log_hint"))
             self.status.set(message)
             self._render(self.last_snapshot)
         self.root.after(200, self._poll)
@@ -721,6 +736,7 @@ class App:
         s.extra_appids = parse_excluded(self.vars["extra_appids"].get())
         s.steam_path = self.vars["steam_path"].get().strip()
         s.unlock_achievements = bool(self.vars["achievements"].get())
+        s.cleanup_steam_leftovers = bool(self.vars["cleanup_steam_leftovers"].get())
         chosen = self.vars["language"].get()
         s.language = next((code for code, name in LANGUAGE_NAMES.items() if name == chosen), "")
         problems += s.validate()
@@ -739,7 +755,8 @@ class App:
             return None
 
     def _set_running(self, running: bool) -> None:
-        for button in (self.btn["test"], self.btn["start"], self.btn["reload"], self.btn_reset):
+        for button in (self.btn["test"], self.btn["start"], self.btn["reload"],
+                       self.btn_reset, self.btn_cleanup, self.btn_restart_steam):
             button.state(["disabled"] if running else ["!disabled"])
         self.btn["stop"].state(["!disabled"] if running else ["disabled"])
         self.pill.configure(text=self.t("pill_running") if running else self.t("pill_idle"),
@@ -910,7 +927,23 @@ class App:
             return
         self._load_library(lambda games: self._start_run(games, dll))
 
+    def _cleanup_callback(self):
+        if not self.settings.cleanup_steam_leftovers:
+            return None
+        steam_path = self.settings.steam_path
+
+        def clean(appids: set[int]) -> None:
+            steam = find_steam_folder(steam_path)
+            if steam is None:
+                return
+            res = cleanup_steam_leftovers(steam, appids=appids)
+            if res.total > 0:
+                self.log(self.t("cleanup_auto_log", shader=res.shadercache_removed, reg=res.registry_removed))
+
+        return clean
+
     def _new_scheduler(self, games: list[Game], dll: str, **extra) -> Scheduler:
+        extra.setdefault("on_cleanup", self._cleanup_callback())
         return Scheduler(games, self.settings, self.done, log=self.log,
                          on_change=lambda r, d, n: self.events.put(("status", r, d, n)), dll=dll, **extra)
 
@@ -948,7 +981,8 @@ class App:
                             no_stats=len(sel.skipped[SKIP_NO_STATS]), done=len(sel.skipped[SKIP_DONE])))
         self._run(Scheduler(sel.todo, self.settings, self.ach_done, log=self.log,
                             on_change=lambda r, d, n: self.events.put(("status", r, d, n)), dll=dll,
-                            done_file=cfg.ACHIEVEMENTS_DONE_FILE, mode=MODE_ACHIEVEMENTS))
+                            done_file=cfg.ACHIEVEMENTS_DONE_FILE, mode=MODE_ACHIEVEMENTS,
+                            on_cleanup=self._cleanup_callback()))
 
     def _start_run(self, games: list[Game], dll: str) -> None:
         sel = select_games(games, self.done, self.settings)
@@ -997,6 +1031,68 @@ class App:
         scheduler = self.scheduler
         threading.Thread(target=scheduler.stop, daemon=True).start()
 
+    def on_cleanup_steam(self) -> None:
+        if self.scheduler is not None:
+            messagebox.showinfo(self.t("title"), self.t("busy"))
+            return
+        steam = find_steam_folder(self.vars["steam_path"].get().strip())
+        if steam is None:
+            messagebox.showwarning(self.t("title"), self.t("steam_not_found"))
+            return
+        self.btn_cleanup.state(["disabled"])
+
+        def work():
+            res = cleanup_steam_leftovers(steam)
+
+            def done():
+                if self.scheduler is None:
+                    self.btn_cleanup.state(["!disabled"])
+                msg = (self.t("cleanup_done", shader=res.shadercache_removed, reg=res.registry_removed)
+                       if res.total > 0 else self.t("cleanup_nothing"))
+                self._append(msg)
+                self.status.set(msg)
+                messagebox.showinfo(self.t("title"), msg)
+
+            self.events.put(("call", done))
+
+        threading.Thread(target=work, daemon=True).start()
+
+    def on_restart_steam(self) -> None:
+        if self.scheduler is not None:
+            messagebox.showinfo(self.t("title"), self.t("busy"))
+            return
+        steam = find_steam_folder(self.vars["steam_path"].get().strip())
+        if steam is None:
+            messagebox.showwarning(self.t("title"), self.t("steam_not_found"))
+            return
+        if not messagebox.askyesno(self.t("title"), self.t("confirm_restart_steam")):
+            return
+        self.btn_restart_steam.state(["disabled"])
+        self._append(self.t("restarting_steam"))
+        self.status.set(self.t("restarting_steam"))
+
+        def work():
+            ok, code = restart_steam(steam)
+
+            def done():
+                if self.scheduler is None:
+                    self.btn_restart_steam.state(["!disabled"])
+                key = {
+                    "restarted": "restart_steam_ok",
+                    "shutdown_timeout": "restart_steam_timeout",
+                    "unsupported": "restart_steam_unsupported",
+                    "steam_not_found": "steam_not_found",
+                }.get(code, "restart_steam_error")
+                msg = self.t(key)
+                self._append(msg)
+                self.status.set(msg)
+                if not ok:
+                    messagebox.showwarning(self.t("title"), msg)
+
+            self.events.put(("call", done))
+
+        threading.Thread(target=work, daemon=True).start()
+
     def on_reset(self) -> None:
         if messagebox.askyesno(self.t("title"), self.t("confirm_reset")):
             self.done.clear()
@@ -1025,6 +1121,7 @@ class App:
         s.steam_id = self.vars["steam_id"].get().strip()
         s.excluded = parse_excluded(self.vars["excluded"].get())
         s.unlock_achievements = bool(self.vars["achievements"].get())
+        s.cleanup_steam_leftovers = bool(self.vars["cleanup_steam_leftovers"].get())
         try:
             s.achievements_max_parallel = max(1, min(int(str(self.vars["achievements_max_parallel"].get()).strip()), STEAM_PARALLEL_LIMIT))
         except ValueError:

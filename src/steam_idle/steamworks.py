@@ -393,9 +393,13 @@ class Steamworks:
 
 
 def environment_for(appid: int, base: Optional[dict] = None) -> dict:
-    """Return a copy of the environment with the Steam AppID variables set."""
+    """Return a copy of the environment with the Steam AppID variables set.
+
+    ``SteamOverlayGameId`` is intentionally omitted so Steam's game overlay
+    renderer does not hook the headless background worker.
+    """
     env = dict(os.environ if base is None else base)
     env["SteamAppId"] = str(appid)
     env["SteamGameId"] = str(appid)
-    env["SteamOverlayGameId"] = str(appid)
+    env.pop("SteamOverlayGameId", None)
     return env

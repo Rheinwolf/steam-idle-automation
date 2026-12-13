@@ -4,6 +4,16 @@
 
 이 프로젝트의 주요 변경 사항은 모두 이 파일에 기록됩니다. 형식은 [Keep a Changelog](https://keepachangelog.com/ko/1.1.0/)를 따르며, 프로젝트는 [유의적 버전](https://semver.org/lang/ko/)을 사용합니다.
 
+## [0.13.0] – 2026-12-13
+
+### 추가됨
+- **Steam 잔여물 자동 정리 (`cleanup_steam_leftovers`, 기본 활성화):** 미설치 게임 실행 종료 후 빈 `steamapps/shadercache/<appid>` 폴더(파일 0개)와 고아 레지스트리 키 `HKCU\Software\Valve\Steam\Apps\<appid>`를 자동 삭제합니다(실제 설치된 게임은 건드리지 않음).
+- **설정 내 원클릭 유지보수 버튼:** **🧹 지금 Steam 잔여물 정리** 및 **🔄 Steam 재시작**(로그아웃 없이 깔끔하게 재시작하여 임시 «설치됨» 표시 즉시 초기화).
+- 대시보드·설정·로그에 미설치 게임은 0바이트이며 Steam 재시작 시 정상 표시로 돌아온다는 안내 추가.
+
+### 변경됨
+- 워커가 더 이상 `SteamOverlayGameId`를 설정하지 않아 Steam 오버레이의 불필요한 후킹을 방지합니다.
+
 ## [0.12.0] – 2026-12-13
 
 ### 추가됨
