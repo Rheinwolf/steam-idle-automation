@@ -6,7 +6,7 @@
 
 Un piccolo strumento per Windows con interfaccia grafica (Python + Tkinter) che scorre la **tua** libreria Steam e fa conteggiare a Steam il tempo di gioco per ogni titolo, senza avviare davvero il gioco.
 
-> ⚠️ **Stato: beta (v0.2.1).** Eseguibili Windows (installer e `.exe` portatile), libreria locale completa, panoramiche ore di gioco & achievement, ritmo achievement e cartella condivisa pronti. Rifinitura e manuale completo arriveranno nella v0.3.8: vedi la [Tabella di marcia](#tabella-di-marcia).
+> ⚠️ **Stato: beta (v0.2.2).** Eseguibili Windows (installer e `.exe` portatile), libreria locale completa, panoramiche ore di gioco & achievement, ritmo achievement e cartella condivisa pronti. Rifinitura e manuale completo arriveranno nella v0.3.8: vedi la [Tabella di marcia](#tabella-di-marcia).
 
 ## Cosa farà
 
@@ -65,6 +65,7 @@ Un piccolo strumento per Windows con interfaccia grafica (Python + Tkinter) che 
 | 0.1.9 | **🎁 Free Packages & Pipeline automatica:** ricerca dettagliata e filtri (TUTTI / senza demo / achievement / import SteamDB) → aggiunta (ciclo 50/ora in background) → ricarica → achievement → ore di gioco | ✅ |
 | 0.2.0 | **🎁 Panoramica live Free Packages e ordine per più achievement:** tabella live a 6 colonne con dettagli, `🏆 Più achievement prima`, fix CookieJar, test sessione e rilevamento cooldown affidabile | ✅ |
 | 0.2.1 | **🎁 Free Packages in Panoramica, Impostazioni pulite e test automatico cooldown:** Vista compatta in Panoramica (`⏱` / `🏆` / `🎁`), sessione e pipeline spostate in Impostazioni, controllo automatico ogni 60 s e riavvio dall'inizio senza perdere giochi | ✅ |
+| 0.2.2 | **Pool condiviso da 32 slot, avvio/arresto indipendenti, modalità `0 = disattivo` / infinita e streaming live di TUTTI i Free Packages + cache:** Avvio e stop separati con avviso `32/32`, rimossa vecchia spunta in Extra e cache `free_cache.json` senza limite `x/50` | ✅ |
 | 0.3.8 | Rifinitura e manuale completo | ⏳ |
 
 ## Esclusione di responsabilità

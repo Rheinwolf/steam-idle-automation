@@ -28,16 +28,19 @@ from .freepackages import (CLAIM_AUTH_ERROR, CLAIM_CHECKING, CLAIM_CLAIMING, CLA
                            CLAIM_OWNED, CLAIM_RATE_LIMITED, CLAIM_SKIPPED, DEFAULT_BATCH_SIZE,
                            DEFAULT_COOLDOWN_MINUTES, DEFAULT_COOLDOWN_PROBE_SECONDS, DEFAULT_REQUEST_DELAY,
                            SORT_MOST_ACHIEVEMENTS, STEAM_FREE_HOURLY_LIMIT, BatchClaimStats, ClaimedHistory,
-                           FreeItem, FreePackagesError, FreeSearchFilter, SteamWebSession, claim_free_batch,
-                           collect_store_candidates, load_claimed, parse_subid_import, preset_filter,
-                           probe_cooldown_ready, save_claimed, search_free_store_page, verify_session)
+                           FreeItem, FreePackageCache, FreePackagesError, FreeSearchFilter, SteamWebSession,
+                           apply_cached_achievements, claim_free_batch, collect_store_candidates,
+                           filter_cache_key, load_claimed, load_free_cache, parse_subid_import,
+                           preset_filter, probe_cooldown_ready, save_claimed, save_free_cache,
+                           search_free_store_page, sort_free_items, stream_all_store_packages, verify_session)
 from .i18n import LANGUAGE_NAMES, Translator
 from .library import (Game, LibraryError, apply_achievement_progress, fetch_achievement_progress,
                       fetch_library, find_steam_folder, read_owned_package_ids, read_packageinfo)
 from .progress import (ROW_DONE, ROW_EXCLUDED, ROW_FILTERED, ROW_NO_ACHIEVEMENTS, ROW_OPEN,
                        ROW_RUNNING, ROW_WAITING, build_achievement_view, build_view)
-from .scheduler import (MODE_ACHIEVEMENTS, SKIP_DONE, SKIP_EXCLUDED, SKIP_NO_STATS, SKIP_PLAYTIME, Scheduler, Snapshot,
-                        run_seconds, select_achievement_games, select_games)
+from .scheduler import (MODE_ACHIEVEMENTS, MODE_IDLE, SKIP_DONE, SKIP_EXCLUDED, SKIP_NO_STATS, SKIP_PLAYTIME,
+                        Scheduler, Snapshot, SteamSlotPool, is_endless_mode, run_seconds,
+                        select_achievement_games, select_games)
 from .steamworks import SteamworksError, find_dll
 
 # Colours inspired by the Steam client
@@ -106,6 +109,8 @@ def apply_theme(root: tk.Tk) -> ttk.Style:
     style.configure("TLabel", background=PANEL, foreground=TEXT)
     style.configure("Muted.TLabel", background=PANEL, foreground=MUTED)
     style.configure("Hint.TLabel", background=PANEL, foreground=ACCENT)
+    style.configure("Warn.TLabel", background=PANEL, foreground="#ffb84d", font=(family, 9, "bold"))
+    style.configure("Danger.TLabel", background=PANEL, foreground=RED, font=(family, 9, "bold"))
     style.configure("Header.TLabel", background=BG, foreground=TEXT, font=(family, 16, "bold"))
     style.configure("HeaderMuted.TLabel", background=BG, foreground=MUTED)
     style.configure("Section.TLabel", background=PANEL, foreground=TEXT, font=(family, 11, "bold"))
@@ -115,6 +120,7 @@ def apply_theme(root: tk.Tk) -> ttk.Style:
     style.configure("MiniCardValue.TLabel", background=CARD, foreground=TEXT, font=(family, 13, "bold"))
     style.configure("Pill.TLabel", background=CARD, foreground=TEXT, padding=(12, 4), font=(family, 10, "bold"))
     style.configure("PillRun.TLabel", background=GREEN, foreground=BG, padding=(12, 4), font=(family, 10, "bold"))
+    style.configure("PillWarn.TLabel", background=RED, foreground="white", padding=(12, 4), font=(family, 10, "bold"))
     style.configure("Status.TLabel", background=BG, foreground=MUTED, padding=(12, 4))
     style.configure("TLabelframe", background=PANEL, bordercolor=CARD)
     style.configure("TLabelframe.Label", background=PANEL, foreground=ACCENT, font=(family, 10, "bold"))
@@ -168,8 +174,14 @@ class App:
         self.done = load_done()
         self.ach_done = load_done(cfg.ACHIEVEMENTS_DONE_FILE)
         self.games: Optional[list[Game]] = None
-        self.scheduler: Optional[Scheduler] = None
-        self.last_snapshot: Optional[Snapshot] = None
+        # Shared 32-slot Steam process pool across independent Playtime & Achievements runners
+        self.slot_pool = SteamSlotPool(STEAM_PARALLEL_LIMIT)
+        self.playtime_scheduler: Optional[Scheduler] = None
+        self.playtime_snapshot: Optional[Snapshot] = None
+        self.ach_scheduler: Optional[Scheduler] = None
+        self.ach_snapshot: Optional[Snapshot] = None
+        self._pipeline_owns_playtime = False
+        self._pipeline_owns_ach = False
         self.session_seconds: dict[int, float] = {}  # idled in this window since the library was loaded
         self.session_unlocked: dict[int, int] = {}   # achievements unlocked in this window since load
         self.session_ach_totals: dict[int, int] = {}
@@ -180,13 +192,20 @@ class App:
         self.pipeline_active = False
         self.pipeline_stop = threading.Event()
         self._pipeline_thread: Optional[threading.Thread] = None
+        self._free_lock = threading.Lock()
+        self._free_cache: FreePackageCache = load_free_cache(cfg.FREE_CACHE_FILE)
         self._free_imported_subids: list[int] = []
-        self._free_master_pool: list[FreeItem] = []
-        self._free_ranked_queue: list[FreeItem] = []
-        self._free_ranked_sig: Optional[tuple] = None
+        self._free_catalog_items: list[FreeItem] = []
+        self._free_item_states: dict[str, tuple[str, str]] = {}
         self._free_table_rows: dict[str, str] = {}
-        self._free_store_offset = 0
-        self._free_pool_exhausted = False
+        self._free_table_cache: dict[str, tuple] = {}
+        self._free_table_order: list[str] = []
+        self._free_scan_active = False
+        self._free_scan_stop = threading.Event()
+        self._free_scan_thread: Optional[threading.Thread] = None
+        self._free_scan_complete = False
+        self._free_render_pending = False
+        self._free_last_render = 0.0
         self._free_total_matches = 0
         self._free_session_claimed = 0
         self._free_session_skipped = 0
@@ -262,18 +281,21 @@ class App:
         self.btn["stop"].state(["disabled"])
         self.lib_actions.pack(side="left")
 
-        # Left action bar for Free Packages sub-view
+        # Left action bar for Free Packages sub-view (independent Start / Stop + Live ALL Streamer)
         self.free_actions = ttk.Frame(top_bar)
         self.btn_free_start = ttk.Button(self.free_actions, text=t("free_start"), style="CompactAccent.TButton",
                                          command=self.on_start_pipeline)
         self.btn_free_start.pack(side="left", padx=(0, 6))
         self.btn_free_stop = ttk.Button(self.free_actions, text=t("free_stop"), style="CompactDanger.TButton",
-                                        command=self.on_stop)
+                                        command=self.on_stop_free)
         self.btn_free_stop.pack(side="left", padx=(0, 6))
         self.btn_free_stop.state(["disabled"])
         self.btn_free_preview = ttk.Button(self.free_actions, text=t("free_preview_btn"), style="Compact.TButton",
                                            command=self.on_free_preview)
         self.btn_free_preview.pack(side="left", padx=(0, 6))
+        self.btn_free_rescan = ttk.Button(self.free_actions, text=t("free_rescan_btn"), style="Compact.TButton",
+                                          command=self.on_free_rescan)
+        self.btn_free_rescan.pack(side="left", padx=(0, 6))
         self.btn_free_import = ttk.Button(self.free_actions, text=t("free_import_btn"), style="Compact.TButton",
                                           command=self.on_free_import_dialog)
         self.btn_free_import.pack(side="left")
@@ -350,7 +372,7 @@ class App:
         # Body panel 2: Free Packages (compact overview + search/filter + live table)
         self.free_panel = ttk.Frame(tab)
         self._build_free_packages(self.free_panel)
-        self._render(None)
+        self._render()
 
     def _build_free_packages(self, panel: ttk.Frame) -> None:
         t, s = self.t, self.settings
@@ -377,25 +399,25 @@ class App:
 
         # Compact progress header + session badge + Reset history & Settings shortcuts
         prog_hdr = ttk.Frame(panel)
-        prog_hdr.grid(row=1, column=0, sticky="we", pady=(0, 3))
+        prog_hdr.grid(row=1, column=0, sticky="we", pady=(0, 2))
         ttk.Label(prog_hdr, text=t("free_overview_title"), style="Section.TLabel").pack(side="left")
+        self.free_session_badge = tk.StringVar(value="")
+        ttk.Label(prog_hdr, textvariable=self.free_session_badge, style="Hint.TLabel").pack(side="left", padx=(12, 0))
         ttk.Button(prog_hdr, text=t("free_open_settings_btn"), style="Compact.TButton",
                    command=self._open_free_settings).pack(side="right", padx=(6, 0))
         self.btn_free_clear = ttk.Button(prog_hdr, text=t("free_clear_history_btn"), style="Compact.TButton",
                                          command=self.on_free_clear_history)
         self.btn_free_clear.pack(side="right", padx=(6, 0))
-        self.free_session_badge = tk.StringVar(value="")
-        ttk.Label(prog_hdr, textvariable=self.free_session_badge, style="Hint.TLabel").pack(side="right", padx=(8, 0))
-        self.free_progress_var = tk.StringVar(value="")
-        ttk.Label(prog_hdr, textvariable=self.free_progress_var, style="Muted.TLabel").pack(side="right")
 
         prog_box = ttk.Frame(panel)
         prog_box.grid(row=2, column=0, sticky="we", pady=(0, 6))
+        self.free_progress_var = tk.StringVar(value="")
+        ttk.Label(prog_box, textvariable=self.free_progress_var, style="Muted.TLabel").pack(anchor="e", pady=(0, 2))
         self.free_bar = ttk.Progressbar(prog_box, style="Green.Horizontal.TProgressbar", maximum=1000)
-        self.free_bar.pack(fill="x", pady=(0, 4))
+        self.free_bar.pack(fill="x", pady=(0, 3))
         self.free_status_var = tk.StringVar(value=t("free_pipeline_hint"))
         self.free_status_lbl = ttk.Label(prog_box, textvariable=self.free_status_var, style="Hint.TLabel",
-                                         wraplength=940, justify="left")
+                                         wraplength=920, justify="left")
         self.free_status_lbl.pack(anchor="w")
 
         # Compact Search & Filter options (Session + Pipeline settings live in Settings tab)
@@ -552,7 +574,7 @@ class App:
 
         run = group(1, "group_run")
         self.vars["hours_per_game"] = tk.StringVar(value=f"{s.hours_per_game:g}")
-        field(run, 0, "hours_per_game", ttk.Spinbox(run, from_=0.1, to=1000, increment=1, width=8,
+        field(run, 0, "hours_per_game", ttk.Spinbox(run, from_=0, to=1000, increment=1, width=8,
                                                      textvariable=self.vars["hours_per_game"]), t("hint_hours_per_game"))
         self.vars["max_parallel"] = tk.StringVar(value=str(s.max_parallel))
         field(run, 1, "max_parallel", ttk.Spinbox(run, from_=1, to=STEAM_PARALLEL_LIMIT, increment=1, width=8,
@@ -560,8 +582,20 @@ class App:
         self.vars["skip_above_hours"] = tk.StringVar(value=f"{s.skip_above_hours:g}")
         field(run, 2, "skip_above_hours", ttk.Spinbox(run, from_=0, to=100000, increment=1, width=8,
                                                        textvariable=self.vars["skip_above_hours"]), t("hint_target"))
+        self.vars["playtime_mode_preview"] = tk.StringVar(value="")
+        self.playtime_mode_lbl = ttk.Label(run, textvariable=self.vars["playtime_mode_preview"],
+                                           style="Hint.TLabel", wraplength=780, justify="left")
+        self.playtime_mode_lbl.grid(row=3, column=0, columnspan=3, sticky="w", pady=(2, 2))
+        self.vars["slot_pool_preview"] = tk.StringVar(value="")
+        self.slot_pool_lbl = ttk.Label(run, textvariable=self.vars["slot_pool_preview"],
+                                       style="Hint.TLabel", wraplength=780, justify="left")
+        self.slot_pool_lbl.grid(row=4, column=0, columnspan=3, sticky="w", pady=(0, 3))
         self.vars["excluded"] = tk.StringVar(value=", ".join(str(x) for x in s.excluded))
-        field(run, 3, "excluded", ttk.Entry(run, textvariable=self.vars["excluded"]), t("hint_excluded"))
+        field(run, 5, "excluded", ttk.Entry(run, textvariable=self.vars["excluded"]), t("hint_excluded"))
+        self.vars["hours_per_game"].trace_add("write", lambda *_: self._update_playtime_mode_preview())
+        self.vars["skip_above_hours"].trace_add("write", lambda *_: self._update_playtime_mode_preview())
+        self.vars["max_parallel"].trace_add("write", lambda *_: self._update_slot_pool_preview())
+        self._update_playtime_mode_preview()
 
         source = group(2, "group_library")
         self.vars["extra_appids"] = tk.StringVar(value=", ".join(str(x) for x in s.extra_appids))
@@ -586,9 +620,6 @@ class App:
         self._update_storage_preview()
 
         extras = group(3, "group_extras")
-        self.vars["achievements"] = tk.BooleanVar(value=s.unlock_achievements)
-        ttk.Checkbutton(extras, text=t("achievements"), variable=self.vars["achievements"]
-                        ).grid(row=0, column=0, columnspan=3, sticky="w", pady=3)
         pacing_row = ttk.Frame(extras)
         ttk.Label(pacing_row, text=t("achievements_max_parallel") + ":").pack(side="left")
         self.vars["achievements_max_parallel"] = tk.StringVar(value=str(s.achievements_max_parallel))
@@ -602,33 +633,36 @@ class App:
         self.vars["achievements_delay_seconds"] = tk.StringVar(value=f"{s.achievements_delay_seconds:g}")
         ttk.Spinbox(pacing_row, from_=0, to=86400, increment=5, width=5,
                     textvariable=self.vars["achievements_delay_seconds"]).pack(side="left", padx=(6, 0))
-        ttk.Label(extras, text=t("achievements_pacing")).grid(row=1, column=0, sticky="w", pady=2, padx=(0, 12))
-        pacing_row.grid(row=1, column=1, columnspan=2, sticky="w", pady=2)
+        ttk.Label(extras, text=t("achievements_pacing")).grid(row=0, column=0, sticky="w", pady=2, padx=(0, 12))
+        pacing_row.grid(row=0, column=1, columnspan=2, sticky="w", pady=2)
         self.vars["pacing_preview"] = tk.StringVar(value="")
         ttk.Label(extras, textvariable=self.vars["pacing_preview"], style="Hint.TLabel"
-                  ).grid(row=2, column=1, columnspan=2, sticky="w", pady=(0, 3))
-        self.vars["achievements_max_parallel"].trace_add("write", lambda *_: self._update_pacing_preview())
+                  ).grid(row=1, column=1, columnspan=2, sticky="w", pady=(0, 3))
+        self.vars["achievements_max_parallel"].trace_add("write", lambda *_: (
+            self._update_pacing_preview(), self._update_slot_pool_preview()
+        ))
         self.vars["achievements_max"].trace_add("write", lambda *_: self._update_pacing_preview())
         self.vars["achievements_delay_seconds"].trace_add("write", lambda *_: self._update_pacing_preview())
         self._update_pacing_preview()
+        self._update_slot_pool_preview()
         self.vars["test_appid"] = tk.StringVar(value=str(s.test_appid))
-        field(extras, 3, "test_appid", ttk.Entry(extras, textvariable=self.vars["test_appid"], width=10),
+        field(extras, 2, "test_appid", ttk.Entry(extras, textvariable=self.vars["test_appid"], width=10),
               t("hint_test_appid"))
         self.vars["language"] = tk.StringVar(value=LANGUAGE_NAMES[self.t.language])
-        field(extras, 4, "language", ttk.Combobox(extras, values=list(LANGUAGE_NAMES.values()), width=12,
+        field(extras, 3, "language", ttk.Combobox(extras, values=list(LANGUAGE_NAMES.values()), width=12,
                                                   textvariable=self.vars["language"], state="readonly"),
               t("hint_language"))
         self.vars["cleanup_steam_leftovers"] = tk.BooleanVar(value=s.cleanup_steam_leftovers)
         ttk.Checkbutton(extras, text=t("cleanup_steam_leftovers"), variable=self.vars["cleanup_steam_leftovers"]
-                        ).grid(row=5, column=0, columnspan=3, sticky="w", pady=(6, 2))
+                        ).grid(row=4, column=0, columnspan=3, sticky="w", pady=(6, 2))
         cleanup_row = ttk.Frame(extras)
         self.btn_cleanup = ttk.Button(cleanup_row, text=t("cleanup_now_btn"), command=self.on_cleanup_steam)
         self.btn_cleanup.pack(side="left")
         self.btn_restart_steam = ttk.Button(cleanup_row, text=t("restart_steam_btn"), command=self.on_restart_steam)
         self.btn_restart_steam.pack(side="left", padx=(8, 0))
-        cleanup_row.grid(row=6, column=0, columnspan=3, sticky="w", pady=(2, 4))
+        cleanup_row.grid(row=5, column=0, columnspan=3, sticky="w", pady=(2, 4))
         ttk.Label(extras, text=t("steam_installed_hint"), style="Muted.TLabel",
-                  wraplength=820, justify="left").grid(row=7, column=0, columnspan=3, sticky="w", pady=(0, 2))
+                  wraplength=820, justify="left").grid(row=6, column=0, columnspan=3, sticky="w", pady=(0, 2))
 
         # Group 4: Free Packages – Steam web session (moved from Overview into Settings)
         sess_grp = group(4, "free_group_session")
@@ -672,7 +706,7 @@ class App:
                         ).pack(side="left", padx=(0, 14))
         ttk.Label(p_row1, text=t("free_batch_size")).pack(side="left")
         self.vars["free_batch_size"] = tk.StringVar(value=str(s.free_batch_size))
-        ttk.Spinbox(p_row1, from_=1, to=STEAM_FREE_HOURLY_LIMIT, increment=5, width=4,
+        ttk.Spinbox(p_row1, from_=0, to=STEAM_FREE_HOURLY_LIMIT, increment=5, width=4,
                     textvariable=self.vars["free_batch_size"]).pack(side="left", padx=(4, 12))
         ttk.Label(p_row1, text=t("free_cooldown_minutes")).pack(side="left")
         self.vars["free_cooldown_minutes"] = tk.StringVar(value=str(s.free_cooldown_minutes))
@@ -741,6 +775,9 @@ class App:
             self.library_panel.pack_forget()
             self.free_actions.pack(side="left")
             self.free_panel.pack(fill="both", expand=True)
+            self._update_controls()
+            if not self._free_catalog_items and not self._free_scan_active:
+                self._load_free_cache_for_current_filter()
             return
         self.free_actions.pack_forget()
         self.free_panel.pack_forget()
@@ -758,7 +795,8 @@ class App:
             self.card_done_title.set(t("card_done").upper())
             self.overall_title.set(t("overall"))
             self.table.heading("played", text=t("col_played"), anchor="e")
-        self._render(self.last_snapshot)
+        self._update_controls()
+        self._render()
 
     def _open_free_settings(self) -> None:
         self.tabs.select(self.settings_tab)
@@ -778,16 +816,23 @@ class App:
         else:
             self.free_session_badge.set(self.t("free_session_missing_badge"))
 
-    def _render(self, snap: Optional[Snapshot]) -> None:
+    def _render(self, snap: Optional[Snapshot] = None) -> None:
         t = self.t
-        active = self.scheduler is not None
+        is_ach_view = self.view_mode == "achievements"
+        sched = self.ach_scheduler if is_ach_view else self.playtime_scheduler
+        if snap is None:
+            snap = self.ach_snapshot if is_ach_view else self.playtime_snapshot
+        active = sched is not None
         running = snap.running if snap and active else []
-        limit = (self.scheduler.parallel_limit if active
-                 else (self.settings.achievements_max_parallel if self.view_mode == "achievements"
-                       else self.settings.max_parallel))
+        limit = (sched.parallel_limit if active
+                 else (self.settings.achievements_max_parallel if is_ach_view else self.settings.max_parallel))
         self.card_vars["card_running"].set(f"{len(running)} / {limit}")
         self.card_vars["card_queue"].set(str(len(snap.pending)) if snap and active else "–")
-        self.card_vars["card_remaining"].set(format_long(t, snap.remaining_seconds) if snap and active else "–")
+        if snap and active:
+            rem_text = t("endless_label") if snap.endless else format_long(t, snap.remaining_seconds)
+        else:
+            rem_text = "–"
+        self.card_vars["card_remaining"].set(rem_text)
 
         if self.games is None:
             self.card_vars["card_done"].set("–")
@@ -797,11 +842,10 @@ class App:
                               ("muted",))])
             return
 
-        if self.view_mode == "achievements":
-            active_ach = active and (self.scheduler.mode == MODE_ACHIEVEMENTS or self.settings.unlock_achievements)
+        if is_ach_view:
             view = build_achievement_view(
-                self.games, self.settings, self.ach_done, snap if active_ach else None,
-                self.session_unlocked, active_ach, self.session_ach_totals,
+                self.games, self.settings, self.ach_done, snap if active else None,
+                self.session_unlocked, active, self.session_ach_totals,
             )
             self.card_vars["card_done"].set(f"{view.done} / {view.counted}")
             self.overall_bar["value"] = int(view.fraction * 1000)
@@ -835,9 +879,8 @@ class App:
             self._show_rows(rows)
             return
 
-        active_playtime = active and self.scheduler.mode != MODE_ACHIEVEMENTS
-        view = build_view(self.games, self.settings, self.done, snap if active_playtime else None,
-                          self.session_seconds, active_playtime)
+        view = build_view(self.games, self.settings, self.done, snap if active else None,
+                          self.session_seconds, active)
         self.card_vars["card_done"].set(f"{view.done} / {view.counted}")
         self.overall_bar["value"] = int(view.fraction * 1000)
         self.overall_text.set(t("overall_text", percent=f"{view.fraction * 100:.1f}", done=view.done,
@@ -849,8 +892,9 @@ class App:
             if row.state == ROW_RUNNING and row.detail:
                 state = t(self.STATE_KEYS.get(row.detail, "state_running"))
             played = f"{row.played_hours:.1f}" + (f" / {target:g}" if target > 0 else "")
+            bar = t("endless_label") if (row.state == ROW_RUNNING and snap and snap.endless) else progress_bar(row.fraction)
             tag = {ROW_RUNNING: "running", ROW_DONE: "done", ROW_EXCLUDED: "muted", ROW_FILTERED: "muted"}.get(row.state, "")
-            rows.append((str(row.appid), (row.name, t("kind_" + row.kind), played, progress_bar(row.fraction), state),
+            rows.append((str(row.appid), (row.name, t("kind_" + row.kind), played, bar, state),
                          (tag,) if tag else ()))
         self._show_rows(rows)
 
@@ -880,12 +924,16 @@ class App:
             setattr(s, key, bool(self.vars[key].get()))
         s.name_filter = self.vars["name_filter"].get()
         save_settings(s)
-        self._render(self.last_snapshot)
+        self._render()
 
     def _tick(self) -> None:
-        if self.scheduler is not None:
-            self.last_snapshot = self.scheduler.snapshot()
-        self._render(self.last_snapshot)
+        if self.playtime_scheduler is not None:
+            self.playtime_snapshot = self.playtime_scheduler.snapshot()
+        if self.ach_scheduler is not None:
+            self.ach_snapshot = self.ach_scheduler.snapshot()
+        self._update_controls()
+        if self.view_mode != "free":
+            self._render()
         self.root.after(REFRESH_MS, self._tick)
 
     # -- helpers -------------------------------------------------------------
@@ -919,25 +967,90 @@ class App:
                     data[0]()
         except queue.Empty:
             pass
-        if not self.pipeline_active and self.scheduler is not None and not self.scheduler.is_alive() and not self.scheduler.jobs:
-            finished_all = not self.scheduler._stop.is_set()
-            if self.scheduler.mode == MODE_ACHIEVEMENTS:
-                self._append(self.t("ach_summary", count=self.scheduler.unlocked))
-            self.last_snapshot = self.scheduler.snapshot()
-            for appid, seconds in self.last_snapshot.completed.items():
+        # Reap independently finished Playtime / Achievements runners
+        if (not self._pipeline_owns_playtime and self.playtime_scheduler is not None
+                and not self.playtime_scheduler.is_alive() and not self.playtime_scheduler.jobs):
+            sched = self.playtime_scheduler
+            finished_all = not sched._stop.is_set()
+            snap = sched.snapshot()
+            self.playtime_snapshot = snap
+            for appid, seconds in snap.completed.items():
                 self.session_seconds[appid] = self.session_seconds.get(appid, 0.0) + seconds
-            for appid, count in self.last_snapshot.completed_unlocked.items():
-                self.session_unlocked[appid] = self.session_unlocked.get(appid, 0) + count
-            for appid, total in self.last_snapshot.known_totals.items():
-                self.session_ach_totals[appid] = total
-            self.scheduler = None
-            self._set_running(False)
-            message = self.t("finished") if finished_all else self.t("stopped")
+            self.playtime_scheduler = None
+            self._update_controls()
+            message = self.t("finished_playtime") if finished_all else self.t("stopped_playtime")
             self._append(message)
             self._append(self.t("steam_installed_log_hint"))
             self.status.set(message)
-            self._render(self.last_snapshot)
+            self._render()
+        if (not self._pipeline_owns_ach and self.ach_scheduler is not None
+                and not self.ach_scheduler.is_alive() and not self.ach_scheduler.jobs):
+            sched = self.ach_scheduler
+            finished_all = not sched._stop.is_set()
+            self._append(self.t("ach_summary", count=sched.unlocked))
+            snap = sched.snapshot()
+            self.ach_snapshot = snap
+            for appid, count in snap.completed_unlocked.items():
+                self.session_unlocked[appid] = self.session_unlocked.get(appid, 0) + count
+            for appid, total in snap.known_totals.items():
+                self.session_ach_totals[appid] = total
+            self.ach_scheduler = None
+            self._update_controls()
+            message = self.t("finished_ach") if finished_all else self.t("stopped_ach")
+            self._append(message)
+            self._append(self.t("steam_installed_log_hint"))
+            self.status.set(message)
+            self._render()
         self.root.after(200, self._poll)
+
+    def _update_playtime_mode_preview(self) -> None:
+        if "playtime_mode_preview" not in self.vars:
+            return
+        try:
+            max_h = float(str(self.vars["hours_per_game"].get()).replace(",", ".").strip())
+            target_h = float(str(self.vars["skip_above_hours"].get()).replace(",", ".").strip())
+        except ValueError:
+            self.vars["playtime_mode_preview"].set("")
+            return
+        if max_h < 0 or target_h < 0:
+            self.vars["playtime_mode_preview"].set("")
+            return
+        if max_h == 0 and target_h == 0:
+            self.vars["playtime_mode_preview"].set(self.t("playtime_mode_endless"))
+            self.playtime_mode_lbl.configure(style="Danger.TLabel")
+        elif max_h == 0:
+            self.vars["playtime_mode_preview"].set(self.t("playtime_mode_target_only", target=f"{target_h:g}"))
+            self.playtime_mode_lbl.configure(style="Hint.TLabel")
+        elif target_h == 0:
+            self.vars["playtime_mode_preview"].set(self.t("playtime_mode_pass_only", hours=f"{max_h:g}"))
+            self.playtime_mode_lbl.configure(style="Hint.TLabel")
+        else:
+            self.vars["playtime_mode_preview"].set(
+                self.t("playtime_mode_both", target=f"{target_h:g}", hours=f"{max_h:g}")
+            )
+            self.playtime_mode_lbl.configure(style="Hint.TLabel")
+
+    def _update_slot_pool_preview(self) -> None:
+        if "slot_pool_preview" not in self.vars or "achievements_max_parallel" not in self.vars:
+            return
+        try:
+            idle_n = int(str(self.vars["max_parallel"].get()).strip())
+            ach_n = int(str(self.vars["achievements_max_parallel"].get()).strip())
+        except ValueError:
+            self.vars["slot_pool_preview"].set("")
+            return
+        total = idle_n + ach_n
+        if total > STEAM_PARALLEL_LIMIT:
+            self.vars["slot_pool_preview"].set(self.t("slot_pool_over", total=total))
+            self.slot_pool_lbl.configure(style="Danger.TLabel")
+        elif total == STEAM_PARALLEL_LIMIT:
+            self.vars["slot_pool_preview"].set(self.t("slot_pool_full"))
+            self.slot_pool_lbl.configure(style="Danger.TLabel")
+        else:
+            self.vars["slot_pool_preview"].set(
+                self.t("slot_pool_ok", idle=idle_n, ach=ach_n, total=total, free=STEAM_PARALLEL_LIMIT - total)
+            )
+            self.slot_pool_lbl.configure(style="Hint.TLabel")
 
     def _update_api_mode_status(self) -> None:
         key = self.vars["api_key"].get().strip()
@@ -1031,6 +1144,7 @@ class App:
         self.storage_mode, self.custom_data_dir = new_mode, new_custom
         self.done = load_done()
         self.ach_done = load_done(cfg.ACHIEVEMENTS_DONE_FILE)
+        self._free_cache = load_free_cache(cfg.FREE_CACHE_FILE)
         self._update_storage_preview()
         self._append(self.t("storage_changed", path=str(new_dir)))
 
@@ -1058,7 +1172,7 @@ class App:
         s.excluded = parse_excluded(self.vars["excluded"].get())
         s.extra_appids = parse_excluded(self.vars["extra_appids"].get())
         s.steam_path = self.vars["steam_path"].get().strip()
-        s.unlock_achievements = bool(self.vars["achievements"].get())
+        s.unlock_achievements = False
         s.cleanup_steam_leftovers = bool(self.vars["cleanup_steam_leftovers"].get())
         self._sync_free_vars_to_settings()
         chosen = self.vars["language"].get()
@@ -1078,15 +1192,53 @@ class App:
             messagebox.showerror(self.t("title"), self.t("dll_missing"))
             return None
 
-    def _set_running(self, running: bool) -> None:
-        for button in (self.btn["test"], self.btn["start"], self.btn["reload"],
-                       self.btn_reset, self.btn_cleanup, self.btn_restart_steam,
-                       self.btn_free_start, self.btn_free_clear):
-            button.state(["disabled"] if running else ["!disabled"])
-        self.btn["stop"].state(["!disabled"] if running else ["disabled"])
-        self.btn_free_stop.state(["!disabled"] if running else ["disabled"])
-        self.pill.configure(text=self.t("pill_running") if running else self.t("pill_idle"),
-                            style="PillRun.TLabel" if running else "Pill.TLabel")
+    def _update_controls(self) -> None:
+        """Update per-mode Start/Stop buttons independently and refresh the shared 32-slot pill."""
+        playtime_on = self.playtime_scheduler is not None
+        ach_on = self.ach_scheduler is not None
+        free_on = self.pipeline_active
+        scan_on = self._free_scan_active
+        steam_busy = playtime_on or ach_on
+
+        if self.view_mode == "achievements":
+            self.btn["start"].state(["disabled"] if ach_on else ["!disabled"])
+            self.btn["stop"].state(["!disabled"] if ach_on else ["disabled"])
+        else:
+            self.btn["start"].state(["disabled"] if playtime_on else ["!disabled"])
+            self.btn["stop"].state(["!disabled"] if playtime_on else ["disabled"])
+        self.btn["test"].state(["disabled"] if playtime_on else ["!disabled"])
+        self.btn["reload"].state(["disabled"] if steam_busy else ["!disabled"])
+
+        for b in (self.btn_reset, self.btn_cleanup, self.btn_restart_steam):
+            b.state(["disabled"] if steam_busy else ["!disabled"])
+
+        self.btn_free_start.state(["disabled"] if free_on else ["!disabled"])
+        self.btn_free_stop.state(["!disabled"] if free_on else ["disabled"])
+        self.btn_free_preview.configure(text=self.t("free_scan_stop_btn") if scan_on else self.t("free_preview_btn"))
+        self.btn_free_rescan.state(["disabled"] if scan_on else ["!disabled"])
+        self.btn_free_clear.state(["disabled"] if (free_on or scan_on) else ["!disabled"])
+
+        used, per_owner = self.slot_pool.counts()
+        parts: list[str] = []
+        if playtime_on:
+            parts.append(f"⏱{per_owner.get(MODE_IDLE, len(self.playtime_scheduler.jobs) if self.playtime_scheduler else 0)}")
+        if ach_on:
+            parts.append(f"🏆{per_owner.get(MODE_ACHIEVEMENTS, len(self.ach_scheduler.jobs) if self.ach_scheduler else 0)}")
+        if free_on:
+            parts.append("🎁")
+        parts_str = " · ".join(parts)
+
+        if used >= STEAM_PARALLEL_LIMIT:
+            self.pill.configure(text=self.t("pill_pool_full", parts=parts_str or "32"), style="PillWarn.TLabel")
+        elif steam_busy:
+            self.pill.configure(text=self.t("pill_pool", used=used, parts=parts_str), style="PillRun.TLabel")
+        elif free_on:
+            self.pill.configure(text=self.t("pill_free_only"), style="PillRun.TLabel")
+        else:
+            self.pill.configure(text=self.t("pill_idle"), style="Pill.TLabel")
+
+    def _set_running(self, _running: bool) -> None:
+        self._update_controls()
 
     def _load_library(self, then) -> None:
         """Fetch the library in a background thread, then call ``then(games)`` in the UI thread."""
@@ -1098,7 +1250,7 @@ class App:
         self.loading = True
         self._append(self.t("loading"))
         self.status.set(self.t("loading"))
-        self._render(self.last_snapshot)
+        self._render()
         settings = self.settings
 
         def work():
@@ -1110,7 +1262,7 @@ class App:
                 self.loading = False
                 self.log(message)
                 self.events.put(("call", lambda: messagebox.showerror(self.t("title"), message)))
-                self.events.put(("call", lambda: self._render(self.last_snapshot)))
+                self.events.put(("call", lambda: self._render()))
                 return
 
             def done():
@@ -1124,7 +1276,7 @@ class App:
                 counts = {kind: sum(1 for g in games if g.kind == kind) for kind in ("game", "free", "app", "extra")}
                 self._append(self.t("loaded_detail", count=len(games), **counts))
                 self.status.set(self.t("loaded", count=len(games)))
-                self._render(self.last_snapshot)
+                self._render()
                 self._load_achievement_progress(games, gen)
                 then(games)
 
@@ -1154,7 +1306,7 @@ class App:
                     open_cnt = sum(1 for u, tot in progress.values() if tot > 0 and u < tot)
                     self._append(self.t("ach_progress_loaded", done=done_cnt, open=open_cnt,
                                         total=done_cnt + open_cnt))
-                self._render(self.last_snapshot)
+                self._render()
 
             self.events.put(("call", apply))
 
@@ -1164,12 +1316,12 @@ class App:
     def on_save(self) -> None:
         if self._read_form() is not None:
             self.status.set(self.t("save"))
-            if self.scheduler is None and not self.pipeline_active:
+            if self.playtime_scheduler is None and self.ach_scheduler is None and not self.pipeline_active:
                 self.games = None  # account, extra AppIDs or Steam folder may have changed
                 self._load_library(lambda games: None)
 
     def on_reload(self) -> None:
-        if self.scheduler is not None or self.pipeline_active:
+        if self.playtime_scheduler is not None or self.ach_scheduler is not None:
             messagebox.showinfo(self.t("title"), self.t("busy"))
             return
         if self._read_form() is None:
@@ -1218,8 +1370,9 @@ class App:
         win.title(self.t("list_title"))
         win.geometry("700x520")
         win.configure(bg=PANEL)
+        endless = is_endless_mode(self.settings)
         summary = self.t("list_summary", todo=len(sel.todo),
-                         duration=format_duration(self.t, sel.estimated_hours(self.settings)),
+                         duration=self.t("endless_label") if endless else format_duration(self.t, sel.estimated_hours(self.settings)),
                          done=len(sel.skipped[SKIP_DONE]), excluded=len(sel.skipped[SKIP_EXCLUDED]),
                          playtime=len(sel.skipped[SKIP_PLAYTIME]))
         ttk.Label(win, text=summary, padding=12, justify="left").pack(fill="x")
@@ -1230,8 +1383,9 @@ class App:
             tree.heading(col, text=self.t("col_" + col), anchor=anchor)
             tree.column(col, width=width, anchor=anchor)
         for game in sel.todo:  # already sorted: closest to the target first
+            secs = run_seconds(game, self.settings)
             tree.insert("", "end", values=(game.appid, game.name, f"{game.playtime_hours:.1f}",
-                                           format_clock(run_seconds(game, self.settings))))
+                                           self.t("endless_label") if secs <= 0 else format_clock(secs)))
         scroll = ttk.Scrollbar(frame, orient="vertical", command=tree.yview)
         tree.configure(yscrollcommand=scroll.set)
         tree.pack(side="left", fill="both", expand=True)
@@ -1241,15 +1395,13 @@ class App:
         if self.view_mode == "achievements":
             self.on_achievements()
             return
-        if self.scheduler is not None or self.pipeline_active:
-            messagebox.showinfo(self.t("title"), self.t("busy"))
+        if self.playtime_scheduler is not None:
+            messagebox.showinfo(self.t("title"), self.t("busy_playtime"))
             return
         if self._read_form() is None:
             return
         dll = self._dll()
         if dll is None:
-            return
-        if self.settings.unlock_achievements and not messagebox.askyesno(self.t("title"), self.t("confirm_achievements")):
             return
         self._load_library(lambda games: self._start_run(games, dll))
 
@@ -1270,6 +1422,8 @@ class App:
 
     def _new_scheduler(self, games: list[Game], dll: str, **extra) -> Scheduler:
         extra.setdefault("on_cleanup", self._cleanup_callback())
+        extra.setdefault("slot_pool", self.slot_pool)
+        extra.setdefault("allow_achievements", False)
         return Scheduler(games, self.settings, self.done, log=self.log,
                          on_change=lambda r, d, n: self.events.put(("status", r, d, n)), dll=dll, **extra)
 
@@ -1284,8 +1438,8 @@ class App:
         return self.t("pacing_summary_custom", par=par_label, max=max_text, delay=delay_text)
 
     def on_achievements(self) -> None:
-        if self.scheduler is not None or self.pipeline_active:
-            messagebox.showinfo(self.t("title"), self.t("busy"))
+        if self.ach_scheduler is not None:
+            messagebox.showinfo(self.t("title"), self.t("busy_ach"))
             return
         if self._read_form() is None:
             return
@@ -1305,10 +1459,10 @@ class App:
         self._set_view_mode("achievements")
         self._append(self.t("ach_started", todo=len(sel.todo), parallel=self.settings.achievements_max_parallel,
                             no_stats=len(sel.skipped[SKIP_NO_STATS]), done=len(sel.skipped[SKIP_DONE])))
-        self._run(Scheduler(sel.todo, self.settings, self.ach_done, log=self.log,
-                            on_change=lambda r, d, n: self.events.put(("status", r, d, n)), dll=dll,
-                            done_file=cfg.ACHIEVEMENTS_DONE_FILE, mode=MODE_ACHIEVEMENTS,
-                            on_cleanup=self._cleanup_callback()))
+        self._run_ach(Scheduler(sel.todo, self.settings, self.ach_done, log=self.log,
+                                on_change=lambda r, d, n: self.events.put(("status", r, d, n)), dll=dll,
+                                done_file=cfg.ACHIEVEMENTS_DONE_FILE, mode=MODE_ACHIEVEMENTS,
+                                on_cleanup=self._cleanup_callback(), slot_pool=self.slot_pool))
 
     def _start_run(self, games: list[Game], dll: str) -> None:
         sel = select_games(games, self.done, self.settings)
@@ -1317,17 +1471,23 @@ class App:
             self.status.set(self.t("nothing"))
             return
         self._set_view_mode("playtime")
-        if self.settings.skip_above_hours > 0:
-            self._append(self.t("started_target", todo=len(sel.todo), parallel=self.settings.max_parallel,
-                                target=f"{self.settings.skip_above_hours:g}"))
+        s = self.settings
+        if is_endless_mode(s):
+            self._append(self.t("started_endless", todo=len(sel.todo), parallel=s.max_parallel))
+        elif s.skip_above_hours > 0 and s.hours_per_game <= 0:
+            self._append(self.t("started_target_unlimited", todo=len(sel.todo), parallel=s.max_parallel,
+                                target=f"{s.skip_above_hours:g}"))
+        elif s.skip_above_hours > 0:
+            self._append(self.t("started_target", todo=len(sel.todo), parallel=s.max_parallel,
+                                target=f"{s.skip_above_hours:g}"))
         else:
-            self._append(self.t("started", todo=len(sel.todo), parallel=self.settings.max_parallel,
-                                hours=f"{self.settings.hours_per_game:g}"))
-        self._run(self._new_scheduler(sel.todo, dll))
+            self._append(self.t("started", todo=len(sel.todo), parallel=s.max_parallel,
+                                hours=f"{s.hours_per_game:g}"))
+        self._run_playtime(self._new_scheduler(sel.todo, dll))
 
     def on_test(self) -> None:
-        if self.scheduler is not None or self.pipeline_active:
-            messagebox.showinfo(self.t("title"), self.t("busy"))
+        if self.playtime_scheduler is not None:
+            messagebox.showinfo(self.t("title"), self.t("busy_playtime"))
             return
         if self._read_form() is None and self.settings.test_appid <= 0:
             return
@@ -1338,27 +1498,57 @@ class App:
         name = next((g.name for g in self.games or [] if g.appid == appid),
                     "Spacewar" if appid == 480 else f"App {appid}")
         self._append(self.t("test_started", appid=appid))
-        self._run(self._new_scheduler([Game(appid, name)], dll, seconds=120, remember=False))
+        self._run_playtime(self._new_scheduler([Game(appid, name)], dll, seconds=120, remember=False))
 
-    def _run(self, scheduler: Scheduler) -> None:
-        self.scheduler = scheduler
-        self._set_running(True)
+    def _run_playtime(self, scheduler: Scheduler) -> None:
+        self._pipeline_owns_playtime = False
+        self.playtime_scheduler = scheduler
+        self._update_controls()
         self.tabs.select(self.dashboard_tab)
         scheduler.start()
-        self.last_snapshot = scheduler.snapshot()
-        self._render(self.last_snapshot)
+        self.playtime_snapshot = scheduler.snapshot()
+        self._render()
+
+    def _run_ach(self, scheduler: Scheduler) -> None:
+        self._pipeline_owns_ach = False
+        self.ach_scheduler = scheduler
+        self._update_controls()
+        self.tabs.select(self.dashboard_tab)
+        scheduler.start()
+        self.ach_snapshot = scheduler.snapshot()
+        self._render()
 
     def on_stop(self) -> None:
-        if self.scheduler is None and not self.pipeline_active:
+        """Stop ONLY the runner belonging to the active Overview sub-view (Playtime OR Achievements)."""
+        if self.view_mode == "achievements":
+            sched = self.ach_scheduler
+            if sched is None:
+                return
+            self._append(self.t("stopping_ach"))
+            self.status.set(self.t("stopping_ach"))
+            self.btn["stop"].state(["disabled"])
+            threading.Thread(target=sched.stop, daemon=True).start()
             return
-        self._append(self.t("stopping"))
-        self.status.set(self.t("stopping"))
+        sched = self.playtime_scheduler
+        if sched is None:
+            return
+        self._append(self.t("stopping_playtime"))
+        self.status.set(self.t("stopping_playtime"))
         self.btn["stop"].state(["disabled"])
+        threading.Thread(target=sched.stop, daemon=True).start()
+
+    def on_stop_free(self) -> None:
+        """Stop ONLY Free Packages / Pipeline (leaving manually started Playtime / Achievements running)."""
+        if not self.pipeline_active:
+            return
+        self._append(self.t("stopping_free"))
+        self.status.set(self.t("stopping_free"))
         self.btn_free_stop.state(["disabled"])
         self.pipeline_stop.set()
-        scheduler = self.scheduler
-        if scheduler is not None:
-            threading.Thread(target=scheduler.stop, daemon=True).start()
+        if self._pipeline_owns_ach and self.ach_scheduler is not None:
+            threading.Thread(target=self.ach_scheduler.stop, daemon=True).start()
+        if self._pipeline_owns_playtime and self.playtime_scheduler is not None:
+            threading.Thread(target=self.playtime_scheduler.stop, daemon=True).start()
 
     # -- Free Packages & Auto-Pipeline ---------------------------------------
     def _sync_free_vars_to_settings(self) -> None:
@@ -1382,7 +1572,7 @@ class App:
         if "free_steam_login_secure" in self.vars:
             s.free_steam_login_secure = self.vars["free_steam_login_secure"].get().strip()
         try:
-            s.free_batch_size = max(1, min(int(str(self.vars["free_batch_size"].get()).strip()), STEAM_FREE_HOURLY_LIMIT))
+            s.free_batch_size = max(0, min(int(str(self.vars["free_batch_size"].get()).strip()), STEAM_FREE_HOURLY_LIMIT))
         except (KeyError, ValueError):
             pass
         try:
@@ -1425,12 +1615,15 @@ class App:
             flt.term.strip().lower(), flt.sort_by, flt.skip_owned,
         )
 
-    def _invalidate_free_queue(self) -> None:
-        self._free_master_pool = []
-        self._free_ranked_queue = []
-        self._free_ranked_sig = None
-        self._free_store_offset = 0
-        self._free_pool_exhausted = False
+    def _invalidate_free_queue(self, reload_cache: bool = True) -> None:
+        if self._free_scan_active:
+            self._free_scan_stop.set()
+        with self._free_lock:
+            self._free_catalog_items = []
+            self._free_total_matches = 0
+            self._free_scan_complete = False
+        if reload_cache and hasattr(self, "free_table"):
+            self._load_free_cache_for_current_filter()
 
     def _apply_free_preset(self, preset_name: str) -> None:
         flt = preset_filter(preset_name)
@@ -1443,11 +1636,10 @@ class App:
         self.vars["free_only_achievements"].set(flt.only_achievements)
         self.vars["free_only_trading_cards"].set(flt.only_trading_cards)
         self.vars["free_sort_by"].set(self._free_sort_map.get(flt.sort_by, self.t("free_sort_relevance")))
-        self._invalidate_free_queue()
         self._update_free_filter_summary()
 
     def _update_free_filter_summary(self) -> None:
-        self._invalidate_free_queue()
+        self._invalidate_free_queue(reload_cache=True)
         t = self.t
         parts = []
         type_map = (
@@ -1476,11 +1668,13 @@ class App:
 
     def _update_free_matches_card(self) -> None:
         imp = len(self._free_imported_subids)
-        tot = self._free_total_matches
+        with self._free_lock:
+            loaded = len(self._free_catalog_items)
+            tot = max(self._free_total_matches, loaded)
         if tot and imp:
-            self.free_card_vars["free_card_matches"].set(f"{tot:,} + {imp}")
+            self.free_card_vars["free_card_matches"].set(f"{loaded:,}/{tot:,} +{imp}")
         elif tot:
-            self.free_card_vars["free_card_matches"].set(f"{tot:,}")
+            self.free_card_vars["free_card_matches"].set(f"{loaded:,} / {tot:,}")
         elif imp:
             self.free_card_vars["free_card_matches"].set(f"{imp} Import")
         else:
@@ -1594,9 +1788,10 @@ class App:
         for child in self.free_table.get_children():
             self.free_table.delete(child)
         self._free_table_rows.clear()
+        self._free_table_cache.clear()
+        self._free_table_order.clear()
 
-    def _upsert_free_row(self, item: FreeItem, status_code: str, detail: str = "",
-                         at_top: bool = False, scroll_into_view: bool = False) -> None:
+    def _format_free_row(self, item: FreeItem, status_code: str, detail: str = "") -> tuple[tuple, tuple[str, ...]]:
         if item.appid and item.subid:
             id_str = f"App {item.appid} · Sub {item.subid}"
         elif item.appid:
@@ -1606,105 +1801,314 @@ class App:
         ach_str = f"🏆 {item.achievements:,}" if item.achievements is not None else "–"
         src_str = "SteamDB" if item.source == "import" else "Steam Store"
         st_label, tags = self._free_row_style(status_code)
-        vals = (item.display_name, id_str, ach_str, src_str, st_label, detail)
+        return (item.display_name, id_str, ach_str, src_str, st_label, detail), tags
+
+    def _upsert_free_row(self, item: FreeItem, status_code: str, detail: str = "",
+                         at_top: bool = False, scroll_into_view: bool = False) -> None:
         key = item.key
+        with self._free_lock:
+            self._free_item_states[key] = (status_code, detail)
+        vals, tags = self._format_free_row(item, status_code, detail)
         existing = self._free_table_rows.get(key)
         if existing and self.free_table.exists(existing):
             self.free_table.item(existing, values=vals, tags=tags)
+            self._free_table_cache[existing] = (vals, tags)
             iid = existing
         else:
-            iid = self.free_table.insert("", 0 if at_top else "end", values=vals, tags=tags)
+            iid = self.free_table.insert("", 0 if at_top else "end", iid=key, values=vals, tags=tags)
             self._free_table_rows[key] = iid
+            self._free_table_cache[iid] = (vals, tags)
+            if at_top:
+                self._free_table_order.insert(0, iid)
+            else:
+                self._free_table_order.append(iid)
         if scroll_into_view:
             self.free_table.see(iid)
 
-    def _update_free_progress_bar(self, claimed: int, limit: int, queue_len: int,
-                                  skipped: int, errors: int) -> None:
-        frac = 0.0 if limit <= 0 else min(1.0, claimed / limit)
-        self.free_bar["value"] = int(round(frac * 1000))
-        self.free_progress_var.set(self.t(
-            "free_progress_text", claimed=claimed, limit=limit,
-            percent=int(round(frac * 100)), queue=queue_len, skipped=skipped, errors=errors,
+    def _owned_sets_fast(self) -> tuple[set[int], set[int], ClaimedHistory]:
+        owned_apps = {g.appid for g in (self.games or [])}
+        steam = find_steam_folder(self.settings.steam_path)
+        if steam is not None:
+            owned_apps |= set(read_packageinfo(steam).keys())
+            owned_subs = read_owned_package_ids(steam)
+        else:
+            owned_subs = set()
+        hist = load_claimed(cfg.CLAIMED_FREE_FILE)
+        return owned_apps, owned_subs, hist
+
+    def _top_free_label(self, items: list[FreeItem]) -> str:
+        for it in items:
+            if it.achievements is not None and it.achievements > 0:
+                return f"🏆 {it.achievements:,} {it.display_name[:28]}"
+        return items[0].display_name[:28] if items else "–"
+
+    def _load_free_cache_for_current_filter(self) -> None:
+        """Instantly hydrate the live overview from Documents\\Steam Idle Automation\\free_cache.json."""
+        flt = self._current_free_filter()
+        ckey = filter_cache_key(flt)
+        entry = self._free_cache.searches.get(ckey)
+        if entry is None or not entry.items:
+            self._update_free_matches_card()
+            self._clear_free_table()
+            self.free_bar["value"] = 0
+            self.free_progress_var.set("")
+            return
+        apply_cached_achievements(entry.items, self._free_cache)
+        sorted_items = sort_free_items(entry.items, flt.sort_by)
+        with self._free_lock:
+            self._free_catalog_items = sorted_items
+            self._free_total_matches = max(entry.total, len(sorted_items))
+            self._free_scan_complete = entry.complete
+        self._update_free_matches_card()
+        self._render_free_table(force=True)
+        state_txt = self.t("free_cache_complete") if entry.complete else self.t("free_cache_partial")
+        self.free_status_var.set(self.t(
+            "free_cache_loaded",
+            loaded=f"{len(sorted_items):,}",
+            total=f"{max(entry.total, len(sorted_items)):,}",
+            state=state_txt,
+            top=self._top_free_label(sorted_items),
         ))
 
-    def on_free_preview(self) -> None:
+    def _schedule_free_table_render(self, force: bool = False) -> None:
+        now = time.monotonic()
+        if not force and (self._free_render_pending or now - self._free_last_render < 0.22):
+            return
+        self._free_render_pending = True
+
+        def _do():
+            self._free_render_pending = False
+            self._render_free_table(force=force)
+
+        self.events.put(("call", _do))
+
+    def _render_free_table(self, force: bool = False) -> None:
+        """Smoothly update the live top-450 Hackerman table in place + overall progress bar."""
+        self._free_last_render = time.monotonic()
+        with self._free_lock:
+            catalog = list(self._free_catalog_items)
+            states = dict(self._free_item_states)
+            total_matches = max(self._free_total_matches, len(catalog))
+        imported = list(self._free_imported_subids)
+        owned_apps, owned_subs, hist = self._owned_sets_fast()
+        skip_owned = bool(self.vars["free_skip_owned"].get()) if "free_skip_owned" in self.vars else True
+
+        active_rows: list[tuple[str, tuple, tuple[str, ...]]] = []
+        pending_rows: list[tuple[str, tuple, tuple[str, ...]]] = []
+        done_rows: list[tuple[str, tuple, tuple[str, ...]]] = []
+        seen_keys: set[str] = set()
+
+        total_done = 0
+        total_open = 0
+        max_rows = 450
+
+        def classify(item: FreeItem) -> None:
+            nonlocal total_done, total_open
+            key = item.key
+            if key in seen_keys:
+                return
+            seen_keys.add(key)
+            st_pair = states.get(key)
+            already = ((item.appid is not None and (item.appid in owned_apps or item.appid in hist.appids))
+                       or (item.subid is not None and (item.subid in owned_subs or item.subid in hist.subids)))
+            if st_pair is not None:
+                st_code, detail = st_pair
+            elif already:
+                st_code, detail = CLAIM_OWNED, "already in library"
+            else:
+                st_code, detail = "waiting", ""
+
+            if st_code in (CLAIM_OK, CLAIM_OWNED, CLAIM_SKIPPED):
+                total_done += 1
+            else:
+                total_open += 1
+
+            if st_code in (CLAIM_CHECKING, CLAIM_CLAIMING, CLAIM_RATE_LIMITED, CLAIM_ERROR, CLAIM_AUTH_ERROR):
+                if len(active_rows) < 100:
+                    vals, tags = self._format_free_row(item, st_code, detail)
+                    active_rows.append((key, vals, tags))
+            elif st_code == "waiting":
+                if len(pending_rows) < 350:
+                    vals, tags = self._format_free_row(item, st_code, detail)
+                    pending_rows.append((key, vals, tags))
+            else:
+                if (not skip_owned or st_code in (CLAIM_OK, CLAIM_SKIPPED)) and len(done_rows) < 150:
+                    vals, tags = self._format_free_row(item, st_code, detail)
+                    done_rows.append((key, vals, tags))
+
+        for sid in imported:
+            classify(FreeItem(subid=sid, source="import"))
+        for it in catalog:
+            classify(it)
+
+        combined = (active_rows + pending_rows + done_rows)[:max_rows]
+        wanted = {iid for iid, _, _ in combined}
+        for iid in list(self._free_table_cache):
+            if iid not in wanted:
+                if self.free_table.exists(iid):
+                    self.free_table.delete(iid)
+                del self._free_table_cache[iid]
+                self._free_table_rows.pop(iid, None)
+        for iid, values, tags in combined:
+            cached = self._free_table_cache.get(iid)
+            if cached is None or not self.free_table.exists(iid):
+                self.free_table.insert("", "end", iid=iid, values=values, tags=tags)
+                self._free_table_rows[iid] = iid
+            elif cached != (values, tags):
+                self.free_table.item(iid, values=values, tags=tags)
+            self._free_table_cache[iid] = (values, tags)
+        order = [iid for iid, _, _ in combined]
+        if order != self._free_table_order:
+            for index, iid in enumerate(order):
+                self.free_table.move(iid, "", index)
+            self._free_table_order = order
+
+        # Overall progress across ALL packages (no artificial X / 50 batch cap!)
+        grand_total = max(total_matches + len(imported), total_done + total_open)
+        self._update_free_matches_card()
+        if self._free_scan_active and not self.pipeline_active and grand_total > 0:
+            loaded = len(catalog) + len(imported)
+            frac = min(1.0, loaded / grand_total)
+            self.free_bar["value"] = int(round(frac * 1000))
+            self.free_progress_var.set(self.t(
+                "free_progress_text",
+                done=f"{total_done:,}", total=f"{grand_total:,}",
+                percent=int(round(frac * 100)),
+                claimed=f"{self._free_session_claimed:,}",
+                open=f"{max(0, grand_total - total_done):,}",
+                skipped=f"{self._free_session_skipped:,}",
+            ))
+        elif grand_total > 0:
+            frac = min(1.0, total_done / grand_total)
+            self.free_bar["value"] = int(round(frac * 1000))
+            self.free_progress_var.set(self.t(
+                "free_progress_text",
+                done=f"{total_done:,}", total=f"{grand_total:,}",
+                percent=int(round(frac * 100)),
+                claimed=f"{self._free_session_claimed:,}",
+                open=f"{max(0, grand_total - total_done):,}",
+                skipped=f"{self._free_session_skipped:,}",
+            ))
+        else:
+            self.free_bar["value"] = 0
+            self.free_progress_var.set("")
+
+    def _start_free_scan(self, force_refresh: bool = False) -> None:
         flt = self._current_free_filter()
         if not flt.selected_category1() and not flt.all_types_selected():
             messagebox.showinfo(self.t("title"), self.t("free_need_source"))
             return
-        self.btn_free_preview.state(["disabled"])
-        sort_by_ach = flt.sort_by == SORT_MOST_ACHIEVEMENTS
-        self.free_status_var.set(self.t("free_searching_ach") if sort_by_ach else self.t("free_searching"))
+        if self._free_scan_active:
+            return
+        self._free_scan_active = True
+        self._free_scan_stop.clear()
+        self._update_controls()
         s = self.settings
         api_key, steam_id = s.api_key, s.steam_id
-        pool_size = 250 if sort_by_ach else 60
+        self.free_status_var.set(self.t("free_searching_ach") if flt.sort_by == SORT_MOST_ACHIEVEMENTS
+                                 else self.t("free_searching"))
 
-        def work():
-            steam = find_steam_folder(s.steam_path)
-            owned_apps = {g.appid for g in (self.games or [])} | set(read_packageinfo(steam).keys())
-            hist = load_claimed(cfg.CLAIMED_FREE_FILE)
+        def on_page(loaded: int, total: int, _new_items: list[FreeItem],
+                    sorted_all: list[FreeItem], complete: bool) -> None:
+            with self._free_lock:
+                self._free_catalog_items = list(sorted_all)
+                self._free_total_matches = max(total, loaded)
+                self._free_scan_complete = complete
+            pct = int(round(min(1.0, loaded / max(1, total)) * 100))
+            top_lbl = self._top_free_label(sorted_all)
+            if not self.pipeline_active:
+                status_msg = self.t("free_stream_live", loaded=f"{loaded:,}", total=f"{max(total, loaded):,}",
+                                    percent=pct, top=top_lbl)
+                self.events.put(("call", lambda m=status_msg: self.free_status_var.set(m)))
+            self._schedule_free_table_render(force=complete)
+
+        def work() -> None:
+            err_msg: Optional[str] = None
+            entry = None
             try:
-                total, items, next_off, _exh = collect_store_candidates(
+                entry = stream_all_store_packages(
                     flt,
-                    start_offset=0,
-                    pool_size=pool_size,
-                    owned_appids=owned_apps if flt.skip_owned else set(),
-                    history_appids=hist.appids if flt.skip_owned else set(),
+                    self._free_cache,
+                    cache_path=cfg.FREE_CACHE_FILE,
+                    force_refresh=force_refresh,
                     api_key=api_key,
                     steam_id=steam_id,
                     fetch_achievements=True,
+                    page_size=100,
+                    save_every_pages=5,
+                    stop_event=self._free_scan_stop,
+                    on_page=on_page,
                 )
             except FreePackagesError as exc:
-                err = str(exc)
+                err_msg = str(exc)
+            finally:
+                def finish() -> None:
+                    self._free_scan_active = False
+                    self._update_controls()
+                    if err_msg:
+                        self.free_status_var.set(err_msg)
+                        self._append(f"Free Packages scan error: {err_msg}")
+                    elif entry is not None:
+                        with self._free_lock:
+                            self._free_catalog_items = list(entry.items)
+                            self._free_total_matches = max(entry.total, len(entry.items))
+                            self._free_scan_complete = entry.complete
+                        self._render_free_table(force=True)
+                        owned_apps, owned_subs, hist = self._owned_sets_fast()
+                        owned_cnt = sum(
+                            1 for it in entry.items
+                            if (it.appid is not None and (it.appid in owned_apps or it.appid in hist.appids))
+                            or (it.subid is not None and (it.subid in owned_subs or it.subid in hist.subids))
+                        )
+                        open_cnt = max(0, len(entry.items) - owned_cnt)
+                        top_lbl = self._top_free_label(entry.items)
+                        if not self.pipeline_active:
+                            if entry.complete:
+                                msg = self.t("free_stream_done", loaded=f"{len(entry.items):,}",
+                                             total=f"{max(entry.total, len(entry.items)):,}",
+                                             open=f"{open_cnt:,}", owned=f"{owned_cnt:,}", top=top_lbl)
+                            else:
+                                msg = self.t("free_cache_loaded", loaded=f"{len(entry.items):,}",
+                                             total=f"{max(entry.total, len(entry.items)):,}",
+                                             state=self.t("free_cache_partial"), top=top_lbl)
+                            self.free_status_var.set(msg)
+                            self._append(msg)
+                self.events.put(("call", finish))
 
-                def fail():
-                    self.btn_free_preview.state(["!disabled"])
-                    self.free_status_var.set(err)
-                    messagebox.showerror(self.t("title"), err)
+        self._free_scan_thread = threading.Thread(target=work, daemon=True)
+        self._free_scan_thread.start()
 
-                self.events.put(("call", fail))
-                return
+    def on_free_preview(self) -> None:
+        if self._free_scan_active:
+            self._free_scan_stop.set()
+            return
+        self._start_free_scan(force_refresh=False)
 
-            sig = self._free_filter_signature(flt)
-            sort_label = self._free_sort_map.get(flt.sort_by, self.t("free_sort_relevance"))
-
-            def apply():
-                self.btn_free_preview.state(["!disabled"])
-                self._free_total_matches = total
-                self._free_master_pool = list(items)
-                self._free_ranked_queue = list(items)
-                self._free_ranked_sig = sig
-                self._free_store_offset = next_off
-                self._free_pool_exhausted = _exh
-                self._update_free_matches_card()
-                self._clear_free_table()
-                for item in items:
-                    already = ((item.appid is not None and (item.appid in owned_apps or item.appid in hist.appids))
-                               or (item.subid is not None and item.subid in hist.subids))
-                    self._upsert_free_row(item, CLAIM_OWNED if already else "waiting",
-                                          "already in library" if already else "")
-                self._update_free_progress_bar(0, s.free_batch_size, len(items), 0, 0)
-                msg = self.t("free_search_done", total=f"{total:,}", shown=len(items), sort=sort_label)
-                self.free_status_var.set(msg)
-                self._append(msg)
-
-            self.events.put(("call", apply))
-
-        threading.Thread(target=work, daemon=True).start()
+    def on_free_rescan(self) -> None:
+        if self._free_scan_active:
+            return
+        self._start_free_scan(force_refresh=True)
 
     def on_free_clear_history(self) -> None:
-        if self.pipeline_active or self.scheduler is not None:
-            messagebox.showinfo(self.t("title"), self.t("busy"))
+        if self.pipeline_active or self._free_scan_active:
+            messagebox.showinfo(self.t("title"), self.t("busy_free"))
             return
         if not messagebox.askyesno(self.t("title"), self.t("free_confirm_clear_history")):
             return
         save_claimed(ClaimedHistory(), cfg.CLAIMED_FREE_FILE)
-        self._invalidate_free_queue()
+        self._free_cache = FreePackageCache()
+        save_free_cache(self._free_cache, cfg.FREE_CACHE_FILE)
+        with self._free_lock:
+            self._free_catalog_items = []
+            self._free_item_states.clear()
+            self._free_total_matches = 0
+            self._free_scan_complete = False
         self._free_session_claimed = 0
         self._free_session_skipped = 0
         self._free_session_errors = 0
         self.free_card_vars["free_card_claimed"].set("0")
         self.free_card_vars["free_card_skipped"].set("0")
+        self._update_free_matches_card()
         self.free_bar["value"] = 0
         self.free_progress_var.set("")
         self._clear_free_table()
@@ -1713,8 +2117,8 @@ class App:
         self._append(msg)
 
     def on_start_pipeline(self) -> None:
-        if self.scheduler is not None or self.pipeline_active:
-            messagebox.showinfo(self.t("title"), self.t("busy"))
+        if self.pipeline_active:
+            messagebox.showinfo(self.t("title"), self.t("busy_free"))
             return
         if self._read_form() is None:
             return
@@ -1758,7 +2162,14 @@ class App:
         self._free_session_errors = 0
         self.free_card_vars["free_card_claimed"].set("0")
         self.free_card_vars["free_card_skipped"].set("0")
-        self._set_running(True)
+        self._update_controls()
+
+        # Automatically start streaming ALL matching store packages in background while claiming!
+        if s.pipeline_claim and use_store and (flt.selected_category1() or flt.all_types_selected()):
+            if not self._free_catalog_items:
+                self._load_free_cache_for_current_filter()
+            if not self._free_scan_complete and not self._free_scan_active:
+                self._start_free_scan(force_refresh=False)
 
         self._pipeline_thread = threading.Thread(
             target=self._pipeline_worker,
@@ -1784,14 +2195,40 @@ class App:
                     self.status.set(status_line)
             ui(_apply)
 
-        def run_scheduler_stage(sched: Scheduler, view_mode: str) -> None:
+        def run_scheduler_stage(sched: Scheduler, stage: str) -> None:
+            """Attach a pipeline-owned scheduler without colliding with manually-started runners."""
+            attached = threading.Event()
+            skipped_busy = [False]
+
             def _attach():
-                self.scheduler = sched
-                self._set_view_mode(view_mode)
+                if stage == "achievements":
+                    if self.ach_scheduler is not None:
+                        skipped_busy[0] = True
+                        attached.set()
+                        return
+                    self._pipeline_owns_ach = True
+                    self.ach_scheduler = sched
+                else:
+                    if self.playtime_scheduler is not None:
+                        skipped_busy[0] = True
+                        attached.set()
+                        return
+                    self._pipeline_owns_playtime = True
+                    self.playtime_scheduler = sched
+                self._update_controls()
                 sched.start()
-                self.last_snapshot = sched.snapshot()
-                self._render(self.last_snapshot)
+                if stage == "achievements":
+                    self.ach_snapshot = sched.snapshot()
+                else:
+                    self.playtime_snapshot = sched.snapshot()
+                self._render()
+                attached.set()
+
             ui(_attach)
+            attached.wait(timeout=5.0)
+            if skipped_busy[0]:
+                return
+
             for _ in range(50):
                 if sched.is_alive() or stop.is_set():
                     break
@@ -1807,28 +2244,31 @@ class App:
             def _detach():
                 if sched.mode == MODE_ACHIEVEMENTS:
                     self._append(t("ach_summary", count=sched.unlocked))
-                self.last_snapshot = snap
-                for aid, secs in snap.completed.items():
-                    self.session_seconds[aid] = self.session_seconds.get(aid, 0.0) + secs
-                for aid, cnt in snap.completed_unlocked.items():
-                    self.session_unlocked[aid] = self.session_unlocked.get(aid, 0) + cnt
-                for aid, tot in snap.known_totals.items():
-                    self.session_ach_totals[aid] = tot
-                self.scheduler = None
-                self._render(self.last_snapshot)
+                    self.ach_snapshot = snap
+                    for aid, cnt in snap.completed_unlocked.items():
+                        self.session_unlocked[aid] = self.session_unlocked.get(aid, 0) + cnt
+                    for aid, tot in snap.known_totals.items():
+                        self.session_ach_totals[aid] = tot
+                    self.ach_scheduler = None
+                    self._pipeline_owns_ach = False
+                else:
+                    self.playtime_snapshot = snap
+                    for aid, secs in snap.completed.items():
+                        self.session_seconds[aid] = self.session_seconds.get(aid, 0.0) + secs
+                    self.playtime_scheduler = None
+                    self._pipeline_owns_playtime = False
+                self._update_controls()
+                self._render()
             ui(_detach)
 
-        def build_pending_store_queue(owned_apps: set[int], owned_subs: set[int],
-                                      history: ClaimedHistory) -> list[FreeItem]:
-            """Rebuild the pending store queue from index 0 of ``_free_master_pool``.
-
-            Any game rejected during cooldown (not saved to history) automatically
-            reappears right at the very front in descending achievement order!
-            """
+        def pending_store_snapshot(owned_apps: set[int], owned_subs: set[int],
+                                   history: ClaimedHistory) -> list[FreeItem]:
+            with self._free_lock:
+                catalog = list(self._free_catalog_items)
             if not flt.skip_owned:
-                return list(self._free_master_pool)
+                return catalog
             pending: list[FreeItem] = []
-            for it in self._free_master_pool:
+            for it in catalog:
                 if it.appid is not None and (it.appid in owned_apps or it.appid in history.appids):
                     continue
                 if it.subid is not None and (it.subid in owned_subs or it.subid in history.subids):
@@ -1857,14 +2297,6 @@ class App:
                     self._refresh_free_session_badge(m),
                 ))
 
-            flt_sig = self._free_filter_signature(flt)
-            if self._free_ranked_sig != flt_sig:
-                self._free_master_pool = []
-                self._free_ranked_queue = []
-                self._free_ranked_sig = flt_sig
-                self._free_store_offset = 0
-                self._free_pool_exhausted = False
-
             loop_idx = 0
             restarted_after_cooldown = False
             probe_pre_claimed = 0
@@ -1878,118 +2310,87 @@ class App:
                 last_rejected: list[FreeItem] = []
 
                 def on_item(item: FreeItem, st_code: str, detail: str) -> None:
+                    with self._free_lock:
+                        self._free_item_states[item.key] = (st_code, detail)
                     ui(lambda it=item, sc=st_code, dt=detail: self._upsert_free_row(
-                        it, sc, dt, scroll_into_view=(sc in (CLAIM_CHECKING, CLAIM_CLAIMING, CLAIM_OK, CLAIM_RATE_LIMITED))
+                        it, sc, dt, at_top=(sc in (CLAIM_CHECKING, CLAIM_CLAIMING)),
+                        scroll_into_view=(sc in (CLAIM_CHECKING, CLAIM_CLAIMING, CLAIM_OK, CLAIM_RATE_LIMITED)),
                     ))
 
-                # Stage 1: Claim free packages (always starting from the front of all pending/rejected items!)
+                # Stage 1: Claim free packages continuously from the live-sorted full catalog!
                 if s.pipeline_claim:
                     steam = find_steam_folder(s.steam_path)
                     owned_apps = {g.appid for g in (self.games or [])} | set(read_packageinfo(steam).keys())
                     owned_subs = read_owned_package_ids(steam)
                     history = load_claimed(cfg.CLAIMED_FREE_FILE)
 
-                    # Always rebuild from index 0 of _free_master_pool so cooldown-rejected games are never left behind
-                    if use_store and (flt.selected_category1() or flt.all_types_selected()):
-                        self._free_ranked_queue = build_pending_store_queue(owned_apps, owned_subs, history)
-                        if not self._free_ranked_queue and not self._free_pool_exhausted:
-                            sort_ach = flt.sort_by == SORT_MOST_ACHIEVEMENTS
-                            set_phase(t("free_searching"), t("free_searching_ach") if sort_ach else t("free_searching"))
-                            try:
-                                total_m, batch_pool, next_off, pool_exh = collect_store_candidates(
-                                    flt,
-                                    start_offset=self._free_store_offset,
-                                    pool_size=300 if sort_ach else 100,
-                                    owned_appids=owned_apps if flt.skip_owned else set(),
-                                    history_appids=history.appids if flt.skip_owned else set(),
-                                    api_key=s.api_key,
-                                    steam_id=s.steam_id,
-                                    fetch_achievements=True,
-                                    stop_event=stop,
-                                )
-                                self._free_store_offset = next_off
-                                self._free_pool_exhausted = pool_exh
-                                seen_keys = {it.key for it in self._free_master_pool}
-                                for it in batch_pool:
-                                    if it.key not in seen_keys:
-                                        self._free_master_pool.append(it)
-                                        seen_keys.add(it.key)
-                                self._free_ranked_queue = build_pending_store_queue(owned_apps, owned_subs, history)
-                                exhausted = pool_exh and not self._free_ranked_queue
-
-                                def _load_overview(tot=total_m, items=list(self._free_ranked_queue)):
-                                    self._free_total_matches = tot
-                                    self._update_free_matches_card()
-                                    self._clear_free_table()
-                                    for imp_sid in imported_subids:
-                                        if flt.skip_owned and (imp_sid in owned_subs or imp_sid in history.subids):
-                                            continue
-                                        self._upsert_free_row(FreeItem(subid=imp_sid, source="import"), "waiting")
-                                    for it in items:
-                                        self._upsert_free_row(it, "waiting")
-                                    self._update_free_progress_bar(0, s.free_batch_size, len(items) + len(imported_subids), 0, 0)
-                                ui(_load_overview)
-                            except FreePackagesError as exc:
-                                self.log(f"Free Packages: {exc}")
+                    # Wait briefly for the first wave of items if background stream just started
+                    if use_store and not imported_subids:
+                        wait_until = time.monotonic() + 15.0
+                        while not stop.is_set() and time.monotonic() < wait_until:
+                            with self._free_lock:
+                                have_any = bool(self._free_catalog_items)
+                            if have_any or not self._free_scan_active:
                                 break
-                        elif not self._free_ranked_queue and self._free_pool_exhausted:
-                            exhausted = True
-
-                    if imported_subids and not self._free_table_rows:
-                        def _load_imp():
-                            self._clear_free_table()
-                            for imp_sid in imported_subids:
-                                if flt.skip_owned and (imp_sid in owned_subs or imp_sid in history.subids):
-                                    continue
-                                self._upsert_free_row(FreeItem(subid=imp_sid, source="import"), "waiting")
-                        ui(_load_imp)
+                            time.sleep(0.2)
 
                     if restarted_after_cooldown:
                         self.log(t("free_restarting_from_front"))
-                        def _reset_retry_rows(items=list(self._free_ranked_queue),
-                                              imps=[sid for sid in imported_subids
-                                                    if not (flt.skip_owned and (sid in owned_subs or sid in history.subids))]):
-                            for sid in imps:
-                                self._upsert_free_row(FreeItem(subid=sid, source="import"), "waiting", "")
-                            for it in items:
-                                self._upsert_free_row(it, "waiting", "")
-                        ui(_reset_retry_rows)
+                        with self._free_lock:
+                            for k, (st_c, _d) in list(self._free_item_states.items()):
+                                if st_c in (CLAIM_RATE_LIMITED, CLAIM_ERROR):
+                                    self._free_item_states.pop(k, None)
+                        self._schedule_free_table_render(force=True)
                         restarted_after_cooldown = False
 
                     if stop.is_set():
                         break
 
-                    base_claimed_in_batch = probe_pre_claimed
+                    base_claimed = probe_pre_claimed
                     probe_pre_claimed = 0
-                    effective_limit = max(0, s.free_batch_size - base_claimed_in_batch)
-                    set_phase(t("free_phase_claim", done=base_claimed_in_batch, limit=s.free_batch_size))
+                    # batch_size == 0 -> nonstop until Steam 50/h cooldown or catalog exhausted!
+                    if s.free_batch_size > 0:
+                        effective_limit = max(0, s.free_batch_size - base_claimed)
+                        run_claim = effective_limit > 0
+                    else:
+                        effective_limit = 0
+                        run_claim = True
+
+                    set_phase(t("free_phase_claim", done=self._free_session_claimed))
 
                     def on_prog(st: BatchClaimStats, current: str) -> None:
                         tot_c = self._free_session_claimed + st.claimed
                         tot_s = self._free_session_skipped + st.already_owned + st.skipped
-                        tot_e = self._free_session_errors + st.errors
-                        q_left = len(self._free_ranked_queue)
-                        in_batch = base_claimed_in_batch + st.claimed
 
                         def _u():
                             self.free_card_vars["free_card_claimed"].set(str(tot_c))
                             self.free_card_vars["free_card_skipped"].set(str(tot_s))
-                            self.free_card_vars["free_card_phase"].set(
-                                t("free_phase_claim", done=in_batch, limit=s.free_batch_size)
-                            )
+                            self.free_card_vars["free_card_phase"].set(t("free_phase_claim", done=tot_c))
                             self.free_status_var.set(current)
-                            self._update_free_progress_bar(in_batch, s.free_batch_size, q_left, tot_s, tot_e)
+                            self._render_free_table()
                         ui(_u)
 
-                    if effective_limit > 0:
+                    def live_item_provider(attempted_keys: set[str]) -> Optional[FreeItem]:
+                        """Always pull the current #1 highest-achievement unowned item from the live catalog."""
+                        while not stop.is_set():
+                            for cand in pending_store_snapshot(owned_apps, owned_subs, history):
+                                if cand.key not in attempted_keys:
+                                    return cand
+                            # If the background scanner is still streaming more pages, wait for the next wave!
+                            if self._free_scan_active:
+                                time.sleep(0.3)
+                                continue
+                            return None
+                        return None
+
+                    if run_claim:
                         stats = claim_free_batch(
                             flt, session, owned_apps, owned_subs, history,
                             imported_subids=imported_subids or None,
-                            preloaded_items=self._free_ranked_queue if use_store else None,
+                            item_provider=live_item_provider if use_store else None,
                             use_store_search=False,
                             batch_size=effective_limit,
                             request_delay=s.free_request_delay,
-                            start_offset=self._free_store_offset,
                             stop_event=stop,
                             log=self.log,
                             on_progress=on_prog,
@@ -1998,6 +2399,7 @@ class App:
                         )
                     else:
                         stats = BatchClaimStats()
+
                     self._free_session_claimed += stats.claimed
                     self._free_session_skipped += stats.already_owned + stats.skipped
                     self._free_session_errors += stats.errors
@@ -2005,16 +2407,17 @@ class App:
                     hit_rate_limit = stats.rate_limited
                     cooldown_reason = stats.rate_limit_reason
                     last_rejected = list(stats.rejected_items)
+                    remaining_now = pending_store_snapshot(owned_apps, owned_subs, history) if use_store else []
                     if not use_store:
                         exhausted = stats.exhausted and not last_rejected
                     else:
-                        exhausted = self._free_pool_exhausted and not self._free_ranked_queue and not last_rejected
+                        exhausted = (not self._free_scan_active and self._free_scan_complete
+                                     and not remaining_now and not last_rejected)
                     next_claim_at = time.monotonic() + s.free_cooldown_minutes * 60.0
-                    ui(lambda c=self._free_session_claimed, sk=self._free_session_skipped,
-                       er=self._free_session_errors, bc=batch_claimed, q=len(self._free_ranked_queue): (
+                    ui(lambda c=self._free_session_claimed, sk=self._free_session_skipped: (
                         self.free_card_vars["free_card_claimed"].set(str(c)),
                         self.free_card_vars["free_card_skipped"].set(str(sk)),
-                        self._update_free_progress_bar(bc, s.free_batch_size, q, sk, er),
+                        self._render_free_table(force=True),
                     ))
                     if stats.auth_error:
                         ui(lambda: messagebox.showwarning(t("title"), t("free_auth_failed")))
@@ -2043,7 +2446,7 @@ class App:
                             self.session_seconds = {}
                             self.session_unlocked = {}
                             self.session_ach_totals = {}
-                            self._render(self.last_snapshot)
+                            self._render()
                         ui(_set_games)
                         self.log(t("loaded", count=len(loaded)))
                     except LibraryError as exc:
@@ -2063,7 +2466,7 @@ class App:
                             sel.todo, s, self.ach_done, log=self.log,
                             on_change=lambda r, d, n: self.events.put(("status", r, d, n)),
                             dll=dll, done_file=cfg.ACHIEVEMENTS_DONE_FILE, mode=MODE_ACHIEVEMENTS,
-                            on_cleanup=self._cleanup_callback(),
+                            on_cleanup=self._cleanup_callback(), slot_pool=self.slot_pool,
                         )
                         run_scheduler_stage(sched, "achievements")
                     if stop.is_set():
@@ -2073,7 +2476,12 @@ class App:
                     sel = select_games(games, self.done, s)
                     if sel.todo:
                         set_phase(t("free_phase_playtime"))
-                        if s.skip_above_hours > 0:
+                        if is_endless_mode(s):
+                            self.log(t("started_endless", todo=len(sel.todo), parallel=s.max_parallel))
+                        elif s.skip_above_hours > 0 and s.hours_per_game <= 0:
+                            self.log(t("started_target_unlimited", todo=len(sel.todo), parallel=s.max_parallel,
+                                       target=f"{s.skip_above_hours:g}"))
+                        elif s.skip_above_hours > 0:
                             self.log(t("started_target", todo=len(sel.todo), parallel=s.max_parallel,
                                        target=f"{s.skip_above_hours:g}"))
                         else:
@@ -2089,7 +2497,7 @@ class App:
                 # Decide whether to wait out cooldown & loop again
                 if not s.pipeline_loop or not s.pipeline_claim or exhausted:
                     break
-                if batch_claimed == 0 and not hit_rate_limit and not last_rejected and not self._free_ranked_queue:
+                if batch_claimed == 0 and not hit_rate_limit and not last_rejected and not remaining_now:
                     break
 
                 # Build ordered probe list starting with the first cooldown-rejected item!
@@ -2109,13 +2517,10 @@ class App:
                     if imp_item.key not in probe_keys:
                         probe_candidates.append(imp_item)
                         probe_keys.add(imp_item.key)
-                for it in build_pending_store_queue(owned_apps, owned_subs, history):
+                for it in pending_store_snapshot(owned_apps, owned_subs, history)[:50]:
                     if it.key not in probe_keys:
                         probe_candidates.append(it)
                         probe_keys.add(it.key)
-
-                # Switch back to Free Packages sub-view so cooldown/probes are visible
-                ui(lambda: self._set_view_mode("free"))
 
                 probe_interval = max(15, int(s.free_cooldown_probe_seconds))
                 next_probe_at = time.monotonic() + probe_interval
@@ -2151,6 +2556,7 @@ class App:
                             ui(lambda c=self._free_session_claimed, m=msg: (
                                 self.free_card_vars["free_card_claimed"].set(str(c)),
                                 self.free_status_var.set(m),
+                                self._render_free_table(force=True),
                             ))
                             break
                         if outcome == "ready_retry":
@@ -2162,7 +2568,6 @@ class App:
                         if outcome == "exhausted":
                             exhausted = True
                             break
-                        # Still in cooldown -> wait another probe_interval seconds
                         cooldown_reason = p_detail or cooldown_reason
                         next_probe_at = time.monotonic() + probe_interval
 
@@ -2188,7 +2593,7 @@ class App:
 
             def _finish():
                 self.pipeline_active = False
-                self._set_running(False)
+                self._update_controls()
                 phase = t("free_phase_stopped") if stopped else t("free_phase_done")
                 msg = (t("free_pipeline_stopped", claimed=self._free_session_claimed, skipped=self._free_session_skipped)
                        if stopped else t("free_pipeline_finished", claimed=self._free_session_claimed, skipped=self._free_session_skipped))
@@ -2197,10 +2602,11 @@ class App:
                 self._append(msg)
                 self._append(t("steam_installed_log_hint"))
                 self.status.set(msg)
+                self._render_free_table(force=True)
             ui(_finish)
 
     def on_cleanup_steam(self) -> None:
-        if self.scheduler is not None or self.pipeline_active:
+        if self.playtime_scheduler is not None or self.ach_scheduler is not None:
             messagebox.showinfo(self.t("title"), self.t("busy"))
             return
         steam = find_steam_folder(self.vars["steam_path"].get().strip())
@@ -2213,8 +2619,7 @@ class App:
             res = cleanup_steam_leftovers(steam)
 
             def done():
-                if self.scheduler is None:
-                    self.btn_cleanup.state(["!disabled"])
+                self._update_controls()
                 msg = (self.t("cleanup_done", shader=res.shadercache_removed, reg=res.registry_removed)
                        if res.total > 0 else self.t("cleanup_nothing"))
                 self._append(msg)
@@ -2226,7 +2631,7 @@ class App:
         threading.Thread(target=work, daemon=True).start()
 
     def on_restart_steam(self) -> None:
-        if self.scheduler is not None or self.pipeline_active:
+        if self.playtime_scheduler is not None or self.ach_scheduler is not None:
             messagebox.showinfo(self.t("title"), self.t("busy"))
             return
         steam = find_steam_folder(self.vars["steam_path"].get().strip())
@@ -2243,8 +2648,7 @@ class App:
             ok, code = restart_steam(steam)
 
             def done():
-                if self.scheduler is None:
-                    self.btn_restart_steam.state(["!disabled"])
+                self._update_controls()
                 key = {
                     "restarted": "restart_steam_ok",
                     "shutdown_timeout": "restart_steam_timeout",
@@ -2271,16 +2675,23 @@ class App:
             self.status.set(self.t("reset_done"))
 
     def on_close(self) -> None:
-        if self.scheduler is not None or self.pipeline_active:
+        any_active = (self.playtime_scheduler is not None or self.ach_scheduler is not None
+                      or self.pipeline_active or self._free_scan_active)
+        if any_active:
             if not messagebox.askyesno(self.t("title"), self.t("confirm_quit")):
                 return
             self.status.set(self.t("stopping"))
             self.root.update_idletasks()
             self.pipeline_stop.set()
-            if self.scheduler is not None:
-                self.scheduler.stop()
+            self._free_scan_stop.set()
+            if self.playtime_scheduler is not None:
+                self.playtime_scheduler.stop()
+            if self.ach_scheduler is not None:
+                self.ach_scheduler.stop()
             if self._pipeline_thread is not None and self._pipeline_thread.is_alive():
                 self._pipeline_thread.join(timeout=5)
+            if self._free_scan_thread is not None and self._free_scan_thread.is_alive():
+                self._free_scan_thread.join(timeout=3)
         try:
             self._read_form_silently()
         finally:
@@ -2292,9 +2703,13 @@ class App:
         s.api_key = self.vars["api_key"].get().strip()
         s.steam_id = self.vars["steam_id"].get().strip()
         s.excluded = parse_excluded(self.vars["excluded"].get())
-        s.unlock_achievements = bool(self.vars["achievements"].get())
+        s.unlock_achievements = False
         s.cleanup_steam_leftovers = bool(self.vars["cleanup_steam_leftovers"].get())
         self._sync_free_vars_to_settings()
+        try:
+            s.hours_per_game = max(0.0, float(str(self.vars["hours_per_game"].get()).replace(",", ".").strip()))
+        except ValueError:
+            pass
         try:
             s.achievements_max_parallel = max(1, min(int(str(self.vars["achievements_max_parallel"].get()).strip()), STEAM_PARALLEL_LIMIT))
         except ValueError:

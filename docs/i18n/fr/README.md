@@ -6,7 +6,7 @@
 
 Un petit outil Windows avec interface graphique (Python + Tkinter) qui parcourt **votre propre** bibliothèque Steam et laisse Steam comptabiliser du temps de jeu pour chaque jeu – sans réellement lancer le jeu.
 
-> ⚠️ **Statut : bêta (v0.2.1).** Exécutables Windows (installateur et `.exe` portable), analyse locale complète, vues d'ensemble temps de jeu & succès, cadence des succès et dossier partagé prêts. Les finitions et le manuel complet suivront dans la v0.3.8 – voir la [Feuille de route](#feuille-de-route).
+> ⚠️ **Statut : bêta (v0.2.2).** Exécutables Windows (installateur et `.exe` portable), analyse locale complète, vues d'ensemble temps de jeu & succès, cadence des succès et dossier partagé prêts. Les finitions et le manuel complet suivront dans la v0.3.8 – voir la [Feuille de route](#feuille-de-route).
 
 ## Ce qu'il fera
 
@@ -65,6 +65,7 @@ Un petit outil Windows avec interface graphique (Python + Tkinter) qui parcourt 
 | 0.1.9 | **🎁 Free Packages & Pipeline auto :** recherche détaillée et filtres (TOUS / sans démos / succès / import SteamDB) → ajout (boucle 50/h en arrière-plan) → rechargement → succès → temps de jeu | ✅ |
 | 0.2.0 | **🎁 Vue en direct Free Packages et tri par plus de succès :** tableau 6 colonnes en direct avec détails, `🏆 Plus de succès d'abord`, correctif CookieJar, test de session et détection fiable du cooldown | ✅ |
 | 0.2.1 | **🎁 Free Packages dans Vue d'ensemble, Paramètres épurés et test auto de cooldown :** Vue compacte dans Vue d'ensemble (`⏱` / `🏆` / `🎁`), session et pipeline déplacés dans Paramètres, test auto toutes les 60 s et reprise depuis le début sans perte | ✅ |
+| 0.2.2 | **Pool partagé de 32 emplacements, démarrage/arrêt indépendants, mode `0 = désactivé` / infini et flux en direct de TOUS les Free Packages + cache :** Exécution indépendante Temps de jeu / Succès / Free Packages avec alerte `32/32`, case Succès retirée d'Extras et cache `free_cache.json` sans limite `x/50` | ✅ |
 | 0.3.8 | Finitions et manuel complet | ⏳ |
 
 ## Avertissement

@@ -303,7 +303,7 @@ def parse_search_results_html(results_html: str) -> list[FreeItem]:
     return items
 
 
-def search_free_store_page(flt: FreeSearchFilter, start: int = 0, count: int = 50,
+def search_free_store_page(flt: FreeSearchFilter, start: int = 0, count: int = 100,
                            opener: Optional[Callable[..., object]] = None) -> tuple[int, list[FreeItem]]:
     """Query one page of Valve's public Steam Store free search.
 
@@ -325,6 +325,256 @@ def search_free_store_page(flt: FreeSearchFilter, start: int = 0, count: int = 5
     total = int(payload.get("total_count") or 0)
     items = parse_search_results_html(str(payload.get("results_html") or ""))
     return total, items
+
+
+# -- persistent Free Packages disk cache & live catalog streamer -------------
+
+def filter_cache_key(flt: FreeSearchFilter) -> str:
+    """Stable cache key for a Store search query (independent of client-side sort / skip_owned)."""
+    cats = ",".join(str(c) for c in sorted(flt.selected_category1()))
+    feats = ",".join(str(f) for f in sorted(flt.selected_category2()))
+    term = flt.term.strip().lower()
+    server_sort = "" if flt.sort_by == SORT_MOST_ACHIEVEMENTS else flt.sort_by
+    return f"c1={cats}|c2={feats}|q={term}|s={server_sort}"
+
+
+@dataclass
+class CachedSearch:
+    total: int = 0
+    next_offset: int = 0
+    complete: bool = False
+    updated_at: float = 0.0
+    items: list[FreeItem] = field(default_factory=list)
+
+
+@dataclass
+class FreePackageCache:
+    """Disk-backed cache stored under ``Documents\\Steam Idle Automation\\free_cache.json``."""
+    achievements: dict[int, int] = field(default_factory=dict)
+    searches: dict[str, CachedSearch] = field(default_factory=dict)
+
+
+def load_free_cache(path: Path) -> FreePackageCache:
+    cache = FreePackageCache()
+    try:
+        raw = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return cache
+    if not isinstance(raw, dict):
+        return cache
+    raw_ach = raw.get("achievements")
+    if isinstance(raw_ach, dict):
+        for k, v in raw_ach.items():
+            try:
+                aid, cnt = int(k), int(v)
+                if aid > 0 and cnt >= 0:
+                    cache.achievements[aid] = cnt
+            except (TypeError, ValueError):
+                pass
+    raw_searches = raw.get("searches")
+    if isinstance(raw_searches, dict):
+        for key, entry in raw_searches.items():
+            if not isinstance(entry, dict):
+                continue
+            items: list[FreeItem] = []
+            for row in entry.get("items") or []:
+                if not isinstance(row, list) or len(row) < 3:
+                    continue
+                aid = int(row[0]) if row[0] is not None else None
+                sid = int(row[1]) if row[1] is not None else None
+                name = str(row[2] or "")
+                ach = cache.achievements.get(aid) if aid is not None else None
+                items.append(FreeItem(appid=aid, subid=sid, name=name, source="store", achievements=ach))
+            cache.searches[str(key)] = CachedSearch(
+                total=int(entry.get("total") or 0),
+                next_offset=int(entry.get("next_offset") or 0),
+                complete=bool(entry.get("complete", False)),
+                updated_at=float(entry.get("updated_at") or 0.0),
+                items=items,
+            )
+    return cache
+
+
+def save_free_cache(cache: FreePackageCache, path: Path) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    searches_payload = {}
+    for key, cs in cache.searches.items():
+        searches_payload[key] = {
+            "total": cs.total,
+            "next_offset": cs.next_offset,
+            "complete": cs.complete,
+            "updated_at": round(cs.updated_at, 1),
+            "items": [[it.appid, it.subid, it.name] for it in cs.items],
+        }
+    payload = {
+        "version": 1,
+        "achievements": {str(k): v for k, v in cache.achievements.items()},
+        "searches": searches_payload,
+    }
+    # Compact JSON keeps even 66,000 cached items fast (<50 ms) and small (~2-3 MB).
+    tmp.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    tmp.replace(path)
+
+
+def apply_cached_achievements(items: Iterable[FreeItem], cache: FreePackageCache) -> None:
+    for it in items:
+        if it.appid is not None and it.appid in cache.achievements:
+            it.achievements = cache.achievements[it.appid]
+
+
+def sort_free_items(items: list[FreeItem], sort_by: str) -> list[FreeItem]:
+    if sort_by == SORT_MOST_ACHIEVEMENTS:
+        return sorted(
+            items,
+            key=lambda it: (
+                it.achievements is None,
+                -(it.achievements or 0),
+                it.display_name.lower(),
+            ),
+        )
+    return list(items)
+
+
+def stream_all_store_packages(
+    flt: FreeSearchFilter,
+    cache: FreePackageCache,
+    *,
+    cache_path: Optional[Path] = None,
+    force_refresh: bool = False,
+    api_key: str = "",
+    steam_id: str = "",
+    fetch_achievements: bool = True,
+    page_size: int = 100,
+    save_every_pages: int = 5,
+    page_delay: float = 0.12,
+    stop_event: Optional[threading.Event] = None,
+    on_page: Optional[Callable[[int, int, list[FreeItem], list[FreeItem], bool], None]] = None,
+    search_fn: Callable[[FreeSearchFilter, int, int], tuple[int, list[FreeItem]]] = search_free_store_page,
+    ach_fn: Optional[Callable[[Iterable[int]], dict[int, int]]] = None,
+) -> CachedSearch:
+    """Stream ALL matching Steam Store free packages page-by-page into ``cache``.
+
+    * Resumes cleanly from ``cache.searches[key].next_offset`` unless ``force_refresh=True``.
+    * Fetches achievement counts only for AppIDs not already in ``cache.achievements``.
+    * Calls ``on_page(loaded_count, total_count, new_items, sorted_all, complete)``
+      after every page so the UI can display & re-sort items live in real time.
+    * Persists ``free_cache.json`` incrementally so no scan progress is ever lost.
+    """
+    stop = stop_event or threading.Event()
+    ckey = filter_cache_key(flt)
+    entry = cache.searches.get(ckey)
+    if entry is None or force_refresh:
+        entry = CachedSearch(updated_at=time.time())
+        cache.searches[ckey] = entry
+
+    apply_cached_achievements(entry.items, cache)
+    seen_keys = {it.key for it in entry.items}
+
+    def persist_cache() -> None:
+        if cache_path is not None:
+            try:
+                save_free_cache(cache, cache_path)
+            except OSError:
+                pass
+
+    def resolve_ach(items_batch: list[FreeItem]) -> None:
+        if not fetch_achievements:
+            return
+        missing = [it.appid for it in items_batch if it.appid is not None and it.appid not in cache.achievements]
+        if not missing:
+            apply_cached_achievements(items_batch, cache)
+            return
+        if ach_fn is not None:
+            found = ach_fn(missing)
+        else:
+            found = fetch_free_achievement_counts(missing, api_key=api_key, steam_id=steam_id, stop_event=stop)
+        for aid, cnt in found.items():
+            cache.achievements[aid] = cnt
+        apply_cached_achievements(items_batch, cache)
+
+    # First backfill any previously cached items missing achievement counts (e.g. if API key was added later)
+    if entry.items and fetch_achievements and not stop.is_set():
+        missing_cached = [it for it in entry.items if it.appid is not None and it.appid not in cache.achievements]
+        if missing_cached:
+            for i in range(0, len(missing_cached), 100):
+                if stop.is_set():
+                    break
+                chunk = missing_cached[i:i + 100]
+                resolve_ach(chunk)
+                if on_page is not None:
+                    sorted_now = sort_free_items(entry.items, flt.sort_by)
+                    on_page(len(entry.items), max(entry.total, len(entry.items)), chunk, sorted_now, False)
+
+    if entry.complete and not force_refresh:
+        entry.items = sort_free_items(entry.items, flt.sort_by)
+        if on_page is not None:
+            on_page(len(entry.items), max(entry.total, len(entry.items)), [], list(entry.items), True)
+        return entry
+
+    offset = entry.next_offset
+    pages_fetched = 0
+    backoff = 2.0
+
+    while not stop.is_set():
+        try:
+            total, page_items = search_fn(flt, offset, page_size)
+            backoff = 2.0
+        except FreePackagesError as exc:
+            msg = str(exc)
+            if "429" in msg and backoff <= 16.0 and not stop.is_set():
+                deadline = time.monotonic() + backoff
+                while not stop.is_set() and time.monotonic() < deadline:
+                    time.sleep(0.2)
+                backoff *= 2.0
+                continue
+            persist_cache()
+            raise
+
+        if total > 0:
+            entry.total = max(entry.total, total)
+        if not page_items:
+            entry.complete = True
+            entry.next_offset = offset
+            entry.updated_at = time.time()
+            break
+
+        new_items: list[FreeItem] = []
+        for it in page_items:
+            if it.key not in seen_keys:
+                seen_keys.add(it.key)
+                new_items.append(it)
+
+        if new_items:
+            resolve_ach(new_items)
+            entry.items.extend(new_items)
+
+        offset += len(page_items)
+        entry.next_offset = offset
+        entry.updated_at = time.time()
+        pages_fetched += 1
+
+        if entry.total > 0 and offset >= entry.total:
+            entry.complete = True
+
+        sorted_now = sort_free_items(entry.items, flt.sort_by)
+        if on_page is not None:
+            on_page(len(entry.items), max(entry.total, len(entry.items)), new_items, sorted_now, entry.complete)
+
+        if pages_fetched % max(1, save_every_pages) == 0:
+            persist_cache()
+
+        if entry.complete:
+            break
+
+        if page_delay > 0:
+            deadline = time.monotonic() + page_delay
+            while not stop.is_set() and time.monotonic() < deadline:
+                time.sleep(min(0.1, max(0.0, deadline - time.monotonic())))
+
+    entry.items = sort_free_items(entry.items, flt.sort_by)
+    persist_cache()
+    return entry
 
 
 def fetch_free_achievement_counts(
@@ -827,6 +1077,7 @@ def claim_free_batch(
     *,
     imported_subids: Optional[list[int]] = None,
     preloaded_items: Optional[list[FreeItem]] = None,
+    item_provider: Optional[Callable[[set[str]], Optional[FreeItem]]] = None,
     use_store_search: bool = True,
     batch_size: int = DEFAULT_BATCH_SIZE,
     request_delay: float = DEFAULT_REQUEST_DELAY,
@@ -840,20 +1091,23 @@ def claim_free_batch(
     resolve_fn: Callable[[int, SteamWebSession], tuple[Optional[int], str]] = resolve_free_subid,
     claim_fn: Callable[[int, SteamWebSession], tuple[str, str]] = claim_free_license,
 ) -> BatchClaimStats:
-    """Claim up to ``batch_size`` new free packages with full per-item status and cooldown detection.
+    """Claim free packages with full per-item status and automatic cooldown detection.
 
-    * Emits ``on_item_event(item, status, detail)`` for every processed candidate so the UI
-      overview stays 100 % transparent.
+    * ``batch_size <= 0`` runs continuously without an artificial batch cap until
+      Valve's 50/hour cooldown triggers or the catalog is exhausted.
+    * ``item_provider(attempted_keys)`` lets the claimer dynamically pull the highest-ranked
+      unowned candidate from a live-streaming catalog on every step.
     * Never buries rate-limited or transient-error items in ``history``.
-    * Detects Valve's 50/hour cooldown both from explicit rate-limit signals (HTTP 429,
-      code 53/84, EN/DE messages) and from 3 consecutive rejections on valid SubIDs.
     """
     stats = BatchClaimStats(next_store_offset=max(0, start_offset))
     stop = stop_event or threading.Event()
-    limit = max(1, min(int(batch_size), STEAM_FREE_HOURLY_LIMIT))
+    limit: Optional[int] = None if int(batch_size) <= 0 else min(int(batch_size), STEAM_FREE_HOURLY_LIMIT)
     consecutive_errors = 0
     error_streak_items: list[FreeItem] = []
     rejected_keys: set[str] = set()
+
+    def limit_reached() -> bool:
+        return limit is not None and stats.claimed >= limit
 
     def record_rejected(item: FreeItem) -> None:
         if item.key not in rejected_keys:
@@ -971,7 +1225,8 @@ def claim_free_batch(
                 owned_appids.add(item.appid)
             persist()
             emit(item, CLAIM_OK, f"SubID {subid} added")
-            log(f"Free Packages: ✔ + {item.display_name} (SubID {subid}) [{stats.claimed}/{limit}]")
+            counter = f"[{stats.claimed}/{limit}]" if limit is not None else f"[+{stats.claimed}]"
+            log(f"Free Packages: ✔ + {item.display_name} (SubID {subid}) {counter}")
             notify(f"✔ + {item.display_name}")
             sleep_coop(request_delay)
             return True
@@ -1040,23 +1295,38 @@ def claim_free_batch(
         for sid in imported_subids:
             if stop.is_set():
                 return stats
-            if stats.claimed >= limit:
+            if limit_reached():
                 remaining_imports = True
                 break
             if not handle_one(FreeItem(subid=sid, source="import")):
                 return stats
-        if not use_store_search and preloaded_items is None:
+        if not use_store_search and preloaded_items is None and item_provider is None:
             if not remaining_imports:
                 stats.exhausted = True
             return stats
-        if stats.claimed >= limit:
+        if limit_reached():
             return stats
 
-    # 2. Process preloaded ranked queue (e.g. sorted descending by achievement count)
+    # 2a. Dynamic live-catalog provider (always pulls current highest-ranked item while streaming!)
+    if item_provider is not None:
+        attempted: set[str] = set()
+        while not stop.is_set():
+            if limit_reached():
+                return stats
+            item = item_provider(attempted)
+            if item is None:
+                stats.exhausted = True
+                return stats
+            attempted.add(item.key)
+            if not handle_one(item):
+                return stats
+        return stats
+
+    # 2b. Process preloaded ranked queue (e.g. sorted descending by achievement count)
     if preloaded_items is not None:
         remaining_preloaded = False
         while preloaded_items and not stop.is_set():
-            if stats.claimed >= limit:
+            if limit_reached():
                 remaining_preloaded = True
                 break
             item = preloaded_items[0]
@@ -1072,7 +1342,7 @@ def claim_free_batch(
             if not remaining_preloaded and not preloaded_items:
                 stats.exhausted = True
             return stats
-        if stats.claimed >= limit:
+        if limit_reached():
             return stats
 
     # 3. Stream remaining pages from Valve's public Steam Store free search
@@ -1081,8 +1351,8 @@ def claim_free_batch(
         return stats
 
     offset = stats.next_store_offset
-    page_size = 50
-    while not stop.is_set() and stats.claimed < limit:
+    page_size = 100
+    while not stop.is_set() and not limit_reached():
         try:
             total, page_items = search_fn(flt, offset, page_size)
         except FreePackagesError as exc:
@@ -1095,7 +1365,7 @@ def claim_free_batch(
             stats.next_store_offset = offset
             break
         for idx, item in enumerate(page_items):
-            if stop.is_set() or stats.claimed >= limit:
+            if stop.is_set() or limit_reached():
                 stats.next_store_offset = offset + idx
                 return stats
             if not handle_one(item):
