@@ -16,7 +16,8 @@ sys.path.insert(0, str(ROOT / "src"))
 from steam_idle.config import Settings, load_done, load_settings, parse_excluded, save_done, save_settings  # noqa: E402
 from steam_idle.library import Game, LibraryError, parse_owned_games  # noqa: E402
 from steam_idle.scheduler import (SKIP_DONE, SKIP_EXCLUDED, SKIP_PLAYTIME, Scheduler,  # noqa: E402
-                                  estimate_remaining, reaches_target, run_seconds, select_games)
+                                  MODE_ACHIEVEMENTS, SKIP_NO_STATS, estimate_remaining, reaches_target,
+                                  run_seconds, select_achievement_games, select_games)
 
 CC = shutil.which("gcc") or shutil.which("cc")
 
@@ -58,6 +59,11 @@ class LibraryTests(unittest.TestCase):
         self.assertEqual([g.appid for g in games], [10, 20])
         self.assertEqual(games[1].playtime_hours, 2)
 
+    def test_has_stats(self):
+        games = parse_owned_games({"response": {"games": [
+            {"appid": 1, "name": "a", "has_community_visible_stats": True}, {"appid": 2, "name": "b"}]}})
+        self.assertEqual([g.has_stats for g in games], [True, False])
+
     def test_private_profile(self):
         with self.assertRaisesRegex(LibraryError, "Public"):
             parse_owned_games({"response": {}})
@@ -78,6 +84,17 @@ class SelectionTests(unittest.TestCase):
     def test_playtime_limit_off(self):
         sel = select_games([Game(2, "b", 10**6)], set(), Settings(skip_above_hours=0))
         self.assertEqual(len(sel.todo), 1)
+
+
+class AchievementSelectionTests(unittest.TestCase):
+    def test_select(self):
+        games = [Game(1, "b"), Game(2, "a", 10**6), Game(3, "none", 0, False), Game(730, "cs"), Game(5, "done")]
+        sel = select_achievement_games(games, {5}, Settings(skip_above_hours=13))
+        # playtime and target do not matter in this mode
+        self.assertEqual([g.appid for g in sel.todo], [2, 1])
+        self.assertEqual([g.appid for g in sel.skipped[SKIP_NO_STATS]], [3])
+        self.assertEqual([g.appid for g in sel.skipped[SKIP_EXCLUDED]], [730])
+        self.assertEqual([g.appid for g in sel.skipped[SKIP_DONE]], [5])
 
 
 class EstimateTests(unittest.TestCase):
@@ -175,8 +192,8 @@ class SchedulerTests(unittest.TestCase):
         self.assertTrue(any("STATUS finished" in line for line in lines))
         snap = sched.snapshot()
         self.assertEqual((snap.finished, snap.total, snap.running, snap.pending), (5, 5, [], []))
-        self.assertEqual(sorted(name for name, _ in snap.history), [f"g{i}" for i in range(1, 6)])
-        self.assertTrue(all(status == "finished" for _, status in snap.history))
+        self.assertEqual(sorted(name for name, _, _ in snap.history), [f"g{i}" for i in range(1, 6)])
+        self.assertTrue(all(status == "finished" for _, status, _ in snap.history))
         self.assertEqual(snap.fraction, 1.0)
         self.assertEqual(load_done(self.tmp / "done.json"), {1, 2, 3, 4, 5})
 
@@ -203,6 +220,22 @@ class SchedulerTests(unittest.TestCase):
             self.assertLessEqual(snap.remaining_seconds, 240)
         finally:
             sched.stop(wait=10)
+
+    def test_achievements_mode(self):
+        done = set()
+        sched = Scheduler([Game(31, "a"), Game(32, "b"), Game(33, "c")], Settings(max_parallel=2), done,
+                          log=lambda m: None, on_change=lambda *a: None, dll=str(self.dll),
+                          done_file=self.tmp / "ach.json", mode=MODE_ACHIEVEMENTS)
+        sched.start()
+        deadline = time.monotonic() + 60
+        while sched.is_alive() and time.monotonic() < deadline:
+            time.sleep(0.2)
+        self.assertEqual(done, {31, 32, 33})
+        self.assertEqual(load_done(self.tmp / "ach.json"), {31, 32, 33})
+        snap = sched.snapshot()
+        self.assertEqual(snap.finished, 3)
+        self.assertTrue(all(status == "finished" and detail.endswith("/3") for _, status, detail in snap.history))
+        self.assertGreaterEqual(sched.unlocked, 2)
 
     def test_stop_does_not_mark_done(self):
         sched, lines, changes, done = self._run([Game(11, "x"), Game(12, "y")], parallel=2,

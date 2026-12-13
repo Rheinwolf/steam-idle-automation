@@ -4,6 +4,13 @@
 
 Wszystkie istotne zmiany w tym projekcie są dokumentowane w tym pliku. Format jest zgodny z [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), a projekt stosuje [wersjonowanie semantyczne](https://semver.org/lang/pl/).
 
+## [0.6.0] – 2026-12-13
+
+### Dodano
+- Przycisk „🏆 Tylko osiągnięcia”: odblokowuje wszystkie osiągnięcia każdej gry, która je ma, bez nabijania czasu gry. Każda gra jest otwarta tylko kilka sekund, maksymalnie tyle naraz, ile ustawiono. Lista wykluczeń nadal obowiązuje; gry bez osiągnięć są pomijane.
+- Osobny plik postępu `achievements_done.json`; lista ukończonych pokazuje odblokowane osiągnięcia dla każdej gry, a dziennik sumę z rundy.
+- Opcja workera `--achievements-only`.
+
 ## [0.5.0] – 2026-12-13
 
 ### Zmieniono

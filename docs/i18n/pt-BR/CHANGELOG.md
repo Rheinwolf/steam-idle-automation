@@ -4,6 +4,13 @@
 
 Todas as alterações relevantes deste projeto são documentadas neste arquivo. O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o projeto usa [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [0.6.0] – 2026-12-13
+
+### Adicionado
+- Botão “🏆 Só conquistas”: desbloqueia todas as conquistas de cada jogo que as tenha, sem acumular tempo de jogo. Cada jogo fica aberto só alguns segundos, até o número definido ao mesmo tempo. A lista de exclusão continua valendo; jogos sem conquistas são pulados.
+- Arquivo de progresso próprio `achievements_done.json`; a lista de concluídos mostra as conquistas desbloqueadas por jogo e o registro o total da rodada.
+- Opção do worker `--achievements-only`.
+
 ## [0.5.0] – 2026-12-13
 
 ### Alterado

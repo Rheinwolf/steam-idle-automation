@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.6.0] – 2026-12-13
+
+### Added
+- “🏆 Achievements only” button: unlocks all achievements of every game that has any, without idling playtime. Each game is open for only a few seconds, up to the set number at the same time. The exclusion list still applies; games without achievements are skipped.
+- Separate progress file `achievements_done.json`; the finished list shows the unlocked achievements per game, and the log shows the total for the run.
+- Worker option `--achievements-only`.
+
 ## [0.5.0] – 2026-12-13
 
 ### Changed

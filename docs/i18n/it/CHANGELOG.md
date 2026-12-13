@@ -4,6 +4,13 @@
 
 Tutte le modifiche rilevanti a questo progetto sono documentate in questo file. Il formato segue [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/) e il progetto usa il [Versionamento Semantico](https://semver.org/lang/it/).
 
+## [0.6.0] – 2026-12-13
+
+### Aggiunto
+- Pulsante «🏆 Solo obiettivi»: sblocca tutti gli obiettivi di ogni gioco che ne ha, senza accumulare tempo di gioco. Ogni gioco resta aperto solo pochi secondi, fino al numero impostato in contemporanea. La lista di esclusione resta valida; i giochi senza obiettivi vengono saltati.
+- File di avanzamento separato `achievements_done.json`; l'elenco dei completati mostra gli obiettivi sbloccati per gioco e il registro il totale della sessione.
+- Opzione del worker `--achievements-only`.
+
 ## [0.5.0] – 2026-12-13
 
 ### Modificato

@@ -4,6 +4,13 @@
 
 Alle noemenswaardige wijzigingen in dit project worden in dit bestand vastgelegd. Het formaat volgt [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/) en het project gebruikt [Semantic Versioning](https://semver.org/lang/nl/).
 
+## [0.6.0] – 2026-12-13
+
+### Toegevoegd
+- Knop ‘🏆 Alleen prestaties’: ontgrendelt alle prestaties van elke game die ze heeft, zonder speeltijd te verzamelen. Elke game is maar enkele seconden open, tot het ingestelde aantal tegelijk. De uitsluitingslijst blijft gelden; games zonder prestaties worden overgeslagen.
+- Eigen voortgangsbestand `achievements_done.json`; de klaarlijst toont de ontgrendelde prestaties per game en het logboek het totaal van de ronde.
+- Worker-optie `--achievements-only`.
+
 ## [0.5.0] – 2026-12-13
 
 ### Gewijzigd

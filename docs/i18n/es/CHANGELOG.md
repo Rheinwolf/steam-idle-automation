@@ -4,6 +4,13 @@
 
 Todos los cambios relevantes de este proyecto se documentan en este archivo. El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
+## [0.6.0] – 2026-12-13
+
+### Añadido
+- Botón «🏆 Solo logros»: desbloquea todos los logros de cada juego que los tenga, sin acumular tiempo de juego. Cada juego se abre solo unos segundos, hasta el número configurado a la vez. La lista de exclusión sigue activa; los juegos sin logros se omiten.
+- Archivo de progreso propio `achievements_done.json`; la lista de terminados muestra los logros desbloqueados por juego y el registro el total de la ronda.
+- Opción del worker `--achievements-only`.
+
 ## [0.5.0] – 2026-12-13
 
 ### Cambiado
