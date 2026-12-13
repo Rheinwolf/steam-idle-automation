@@ -4,6 +4,15 @@
 
 Bu projedeki tüm önemli değişiklikler bu dosyada belgelenir. Biçim [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) standardını izler ve proje [Anlamsal Sürümleme](https://semver.org/lang/tr/) kullanır.
 
+## [0.4.0] – 2026-12-13
+
+### Eklendi
+- Canlı genel bakış: durum, geçen süre, kalan süre ve ilerleme çubuğuyla çalışan oyunlar tablosu; çalışan, bekleyen, biten ve toplam kalan süre kartları; genel ilerleme çubuğu; “Sıradakiler” ve “Bu turda bitenler” listeleri.
+- Sekmeli modern koyu tasarım (Genel bakış, Ayarlar, Günlük).
+
+### Değiştirildi
+- Ayarlar gruplandı ve açıklandı; test AppID alanı açıkça yalnızca Test düğmesi için işaretlendi ve genel bakış, Başlat'ın tüm kütüphaneyi otomatik yüklediğini belirtiyor.
+
 ## [0.3.0] – 2026-12-13
 
 ### Eklendi

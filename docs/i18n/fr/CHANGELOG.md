@@ -4,6 +4,15 @@
 
 Toutes les modifications notables de ce projet sont documentées dans ce fichier. Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le projet utilise le [versionnage sémantique](https://semver.org/lang/fr/).
 
+## [0.4.0] – 2026-12-13
+
+### Ajouté
+- Vue d'ensemble en direct : tableau des jeux en cours avec statut, durée écoulée, temps restant et barre de progression ; cartes pour en cours, en attente, terminés et temps restant total ; barre de progression globale ; listes « À suivre » et « Terminés pendant cette session ».
+- Design sombre moderne avec onglets (Vue d'ensemble, Paramètres, Journal).
+
+### Modifié
+- Les paramètres sont regroupés et expliqués ; le champ AppID de test est clairement réservé au bouton Test, et la vue d'ensemble indique que Démarrer charge automatiquement toute la bibliothèque.
+
 ## [0.3.0] – 2026-12-13
 
 ### Ajouté

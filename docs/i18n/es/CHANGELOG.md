@@ -4,6 +4,15 @@
 
 Todos los cambios relevantes de este proyecto se documentan en este archivo. El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
+## [0.4.0] – 2026-12-13
+
+### Añadido
+- Vista general en directo: tabla de juegos en ejecución con estado, tiempo transcurrido, tiempo restante y barra de progreso; tarjetas de en ejecución, en espera, terminados y tiempo restante total; barra de progreso global; listas «A continuación» y «Terminados en esta ronda».
+- Diseño oscuro moderno con pestañas (Vista general, Ajustes, Registro).
+
+### Cambiado
+- Los ajustes están agrupados y explicados; el campo AppID de prueba indica claramente que es solo para el botón Prueba, y la vista general explica que Iniciar carga toda la biblioteca automáticamente.
+
 ## [0.3.0] – 2026-12-13
 
 ### Añadido

@@ -4,6 +4,15 @@
 
 Alle noemenswaardige wijzigingen in dit project worden in dit bestand vastgelegd. Het formaat volgt [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/) en het project gebruikt [Semantic Versioning](https://semver.org/lang/nl/).
 
+## [0.4.0] – 2026-12-13
+
+### Toegevoegd
+- Live-overzicht: tabel met lopende games met status, verstreken tijd, resterende tijd en voortgangsbalk; kaarten voor lopend, wachtend, klaar en totale resterende tijd; totale voortgangsbalk; lijsten ‘Hierna’ en ‘Klaar in deze ronde’.
+- Modern donker ontwerp met tabbladen (Overzicht, Instellingen, Logboek).
+
+### Gewijzigd
+- Instellingen zijn gegroepeerd en uitgelegd; het test-AppID-veld is duidelijk alleen voor de Test-knop, en het overzicht vermeldt dat Start de hele bibliotheek automatisch laadt.
+
 ## [0.3.0] – 2026-12-13
 
 ### Toegevoegd

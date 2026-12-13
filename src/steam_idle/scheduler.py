@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import heapq
 import math
 import os
 import subprocess
@@ -67,12 +68,63 @@ def worker_command(appid: int, seconds: float, achievements: bool, dll: Optional
     return cmd
 
 
+@dataclass
+class JobView:
+    """What the window shows for one running game."""
+    appid: int
+    name: str
+    state: str
+    elapsed: float
+    remaining: float
+    total: float
+
+    @property
+    def fraction(self) -> float:
+        return 0.0 if self.total <= 0 else min(1.0, self.elapsed / self.total)
+
+
+@dataclass
+class Snapshot:
+    """A consistent picture of a run, taken under the scheduler's lock."""
+    running: list[JobView]
+    pending: list[Game]
+    history: list[tuple[str, str]]  # (game name, "finished" | "stopped" | "error")
+    finished: int
+    total: int
+    remaining_seconds: float
+
+    @property
+    def fraction(self) -> float:
+        if self.total <= 0:
+            return 0.0
+        part = sum(j.fraction for j in self.running)
+        return min(1.0, (self.finished + part) / self.total)
+
+
+def estimate_remaining(running_remaining: Iterable[float], pending: int, seconds: float, slots: int) -> float:
+    """Seconds until the whole queue is done: each pending game takes the next free slot."""
+    free_at = sorted(running_remaining)
+    slots = max(1, slots)
+    while len(free_at) < slots:
+        free_at.append(0.0)
+    heapq.heapify(free_at)
+    end = max(free_at) if free_at else 0.0
+    for _ in range(pending):
+        start = heapq.heappop(free_at)
+        heapq.heappush(free_at, start + seconds)
+        end = max(end, start + seconds)
+    return end
+
+
 class Job:
     """One running worker process."""
 
     def __init__(self, game: Game, seconds: float, achievements: bool, dll: Optional[str],
                  stop_dir: Path, on_line: Callable[["Job", str], None]) -> None:
         self.game = game
+        self.seconds = seconds
+        self.started = time.monotonic()
+        self.state = "starting"
         self.stop_file = stop_dir / f"stop_{game.appid}"
         self.final_status: Optional[str] = None
         env = environment_for(game.appid)
@@ -93,12 +145,23 @@ class Job:
             line = raw.decode("utf-8", "replace").rstrip()
             if " STATUS " in f" {line} ":
                 parts = line.split("STATUS ", 1)[1].split()
+                if parts:
+                    if parts[0] == "running" and self.state != "running":
+                        # the clock starts when Steam has accepted the game
+                        self.started = time.monotonic()
+                    self.state = parts[0]
                 if parts and parts[0] in ("finished", "stopped", "error"):
                     self.final_status = parts[0]
             on_line(self, line)
 
     def running(self) -> bool:
         return self.process.poll() is None
+
+    def elapsed(self) -> float:
+        return min(self.seconds, max(0.0, time.monotonic() - self.started))
+
+    def remaining(self) -> float:
+        return max(0.0, self.seconds - self.elapsed())
 
     def request_stop(self) -> None:
         try:
@@ -132,6 +195,7 @@ class Scheduler:
         self.done_file = done_file
         self.remember = remember
         self.jobs: list[Job] = []
+        self.history: list[tuple[str, str]] = []
         self.finished = 0
         self._stop = threading.Event()
         self._lock = threading.Lock()
@@ -166,6 +230,17 @@ class Scheduler:
     def is_alive(self) -> bool:
         return self._thread.is_alive()
 
+    def snapshot(self) -> Snapshot:
+        with self._lock:
+            running = [JobView(j.game.appid, j.game.name, j.state, j.elapsed(), j.remaining(), j.seconds)
+                       for j in self.jobs]
+            pending = list(self.pending)
+            history = list(self.history)
+            finished = self.finished
+        remaining = estimate_remaining([j.remaining for j in running], len(pending),
+                                       self.seconds, self.settings.max_parallel)
+        return Snapshot(running, pending, history, finished, self.total, remaining)
+
     # -- internals -----------------------------------------------------------
     def _notify(self) -> None:
         self.on_change(len(self.jobs), self.finished, self.total)
@@ -181,6 +256,7 @@ class Scheduler:
                     still.append(job)
                     continue
                 job.finish()
+                self.history.append((job.game.name, job.final_status or "error"))
                 if job.final_status == "finished":
                     self.finished += 1
                     if self.remember:

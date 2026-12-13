@@ -4,6 +4,15 @@
 
 Wszystkie istotne zmiany w tym projekcie są dokumentowane w tym pliku. Format jest zgodny z [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), a projekt stosuje [wersjonowanie semantyczne](https://semver.org/lang/pl/).
 
+## [0.4.0] – 2026-12-13
+
+### Dodano
+- Podgląd na żywo: tabela uruchomionych gier ze statusem, czasem działania, pozostałym czasem i paskiem postępu; kafelki: uruchomione, oczekujące, ukończone i łączny pozostały czas; ogólny pasek postępu; listy „Następne” i „Ukończone w tej rundzie”.
+- Nowoczesny ciemny wygląd z kartami (Przegląd, Ustawienia, Dziennik).
+
+### Zmieniono
+- Ustawienia są pogrupowane i opisane; pole testowego AppID jest wyraźnie oznaczone jako tylko dla przycisku Test, a przegląd informuje, że Start automatycznie wczytuje całą bibliotekę.
+
 ## [0.3.0] – 2026-12-13
 
 ### Dodano

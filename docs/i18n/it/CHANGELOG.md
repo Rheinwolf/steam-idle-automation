@@ -4,6 +4,15 @@
 
 Tutte le modifiche rilevanti a questo progetto sono documentate in questo file. Il formato segue [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/) e il progetto usa il [Versionamento Semantico](https://semver.org/lang/it/).
 
+## [0.4.0] – 2026-12-13
+
+### Aggiunto
+- Panoramica dal vivo: tabella dei giochi in corso con stato, tempo trascorso, tempo rimanente e barra di avanzamento; schede per in corso, in attesa, completati e tempo rimanente totale; barra di avanzamento complessiva; elenchi “Prossimi” e “Completati in questa sessione”.
+- Design scuro moderno con schede (Panoramica, Impostazioni, Registro).
+
+### Modificato
+- Le impostazioni sono raggruppate e spiegate; il campo AppID di test è chiaramente indicato come solo per il pulsante Test, e la panoramica spiega che Avvia carica automaticamente l'intera libreria.
+
 ## [0.3.0] – 2026-12-13
 
 ### Aggiunto
