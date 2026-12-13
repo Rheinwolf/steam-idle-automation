@@ -4,6 +4,11 @@
 
 Tutte le modifiche rilevanti a questo progetto sono documentate in questo file. Il formato segue [Keep a Changelog](https://keepachangelog.com/it-IT/0.3.9/) e il progetto usa il [Versionamento Semantico](https://semver.org/lang/it/).
 
+## [0.0.3] – 2026-12-13
+
+### Corretto
+- Il workflow di rilascio ora scarica il codice con git direttamente, perché `actions/checkout` non supporta i repository SHA-256.
+
 ## [0.0.2] – 2026-12-13
 
 ### Aggiunto

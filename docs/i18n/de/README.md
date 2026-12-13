@@ -6,7 +6,7 @@
 
 Ein kleines Windows-Tool mit grafischer Oberfläche (Python + Tkinter), das **deine eigene** Steam-Bibliothek abarbeitet und Steam für jedes Spiel Spielzeit zählen lässt – ohne dass das Spiel wirklich startet.
 
-> ⚠️ **Status: frühe Entwicklung (v0.0.2).** Diese Version enthält nur das Projektgerüst. Das eigentliche Tool entsteht Schritt für Schritt – siehe [Fahrplan](#fahrplan).
+> ⚠️ **Status: frühe Entwicklung (v0.0.3).** Diese Version enthält nur das Projektgerüst. Das eigentliche Tool entsteht Schritt für Schritt – siehe [Fahrplan](#fahrplan).
 
 ## Was es können wird
 

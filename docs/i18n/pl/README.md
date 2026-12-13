@@ -6,7 +6,7 @@
 
 Małe narzędzie dla Windows z interfejsem graficznym (Python + Tkinter), które przechodzi przez **Twoją własną** bibliotekę Steam i sprawia, że Steam nalicza czas gry dla każdej gry – bez faktycznego uruchamiania gry.
 
-> ⚠️ **Status: wczesny etap rozwoju (v0.0.2).** Ta wersja zawiera tylko szkielet projektu. Samo narzędzie powstaje krok po kroku – zobacz [Plan rozwoju](#plan-rozwoju).
+> ⚠️ **Status: wczesny etap rozwoju (v0.0.3).** Ta wersja zawiera tylko szkielet projektu. Samo narzędzie powstaje krok po kroku – zobacz [Plan rozwoju](#plan-rozwoju).
 
 ## Co będzie robić
 
