@@ -6,7 +6,7 @@
 
 Una pequeña herramienta para Windows con interfaz gráfica (Python + Tkinter) que recorre **tu propia** biblioteca de Steam y hace que Steam cuente tiempo de juego para cada juego, sin iniciar realmente el juego.
 
-> ⚠️ **Estado: beta (v0.1.7).** Ejecutables de Windows (instalador y `.exe` portátil), lectura completa de la biblioteca local, vistas generales de tiempo de juego y logros, ritmo de logros y carpeta compartida listos. El pulido final y el manual completo llegarán en la v0.3.8; consulta la [Hoja de ruta](#hoja-de-ruta).
+> ⚠️ **Estado: beta (v0.1.8).** Ejecutables de Windows (instalador y `.exe` portátil), lectura completa de la biblioteca local, vistas generales de tiempo de juego y logros, ritmo de logros y carpeta compartida listos. El pulido final y el manual completo llegarán en la v0.3.8; consulta la [Hoja de ruta](#hoja-de-ruta).
 
 ## Qué hará
 
@@ -61,6 +61,7 @@ Una pequeña herramienta para Windows con interfaz gráfica (Python + Tkinter) q
 | 0.1.4 | Vista general completa de logros (`desbloqueados / total`, barras de progreso, juegos abiertos y completados, actualizaciones en vivo) | ✅ |
 | 0.1.6 | Límite independiente de juegos simultáneos para logros (por defecto 1) | ✅ |
 | 0.1.7 | API key opcional (modo Steam local inmediato + comparativa de pros y contras, modo híbrido con clave) | ✅ |
+| 0.1.8 | Limpieza automática de restos de Steam (carpetas `shadercache` vacías y registro de juegos no instalados), aviso en la interfaz y reinicio de Steam con un clic | ✅ |
 | 0.3.8 | Pulido final y manual completo | ⏳ |
 
 ## Aviso legal

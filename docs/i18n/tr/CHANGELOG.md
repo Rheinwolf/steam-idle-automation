@@ -4,6 +4,16 @@
 
 Bu projedeki tüm önemli değişiklikler bu dosyada belgelenir. Biçim [Keep a Changelog](https://keepachangelog.com/tr-TR/0.3.9/) standardını izler ve proje [Anlamsal Sürümleme](https://semver.org/lang/tr/) kullanır.
 
+## [0.1.8] – 2026-12-13
+
+### Eklendi
+- **Otomatik Steam kalıntı temizliği (`cleanup_steam_leftovers`, varsayılan olarak açık):** yüklü olmayan bir oyun tamamlandıktan sonra boş `steamapps/shadercache/<appid>` klasörünü (0 dosya) ve sahipsiz `HKCU\Software\Valve\Steam\Apps\<appid>` kayıt defteri anahtarını otomatik temizler; kurulu oyunlara asla dokunmaz.
+- **Ayarlar altında tek tık bakım düğmeleri:** **🧹 Steam kalıntılarını şimdi temizle** ve **🔄 Steam'i yeniden başlat** (oturumdan çıkmadan temiz yeniden başlatma ile geçici «yüklü» görüntüsünü anında sıfırlar).
+- Pano, Ayarlar ve günlükte yüklü olmayan oyunların 0 bayt yer kapladığını ve Steam yeniden başlatıldığında normale döndüğünü açıklayan ipucu.
+
+### Değiştirildi
+- Arka plan worker'ları artık `SteamOverlayGameId` ayarlamıyor; böylece Steam Arayüzü gereksiz yere bağlanmıyor.
+
 ## [0.1.7] – 2026-12-13
 
 ### Eklendi

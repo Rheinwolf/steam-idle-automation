@@ -229,6 +229,7 @@ class Settings:
     extra_appids: list[int] = field(default_factory=list)
     name_filter: str = ""           # only titles whose name contains this text
     steam_path: str = ""            # "" = find the Steam folder automatically
+    cleanup_steam_leftovers: bool = True  # remove empty shadercache dirs & orphaned registry keys for uninstalled games
 
     @property
     def has_web_api(self) -> bool:
