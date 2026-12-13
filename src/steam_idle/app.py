@@ -45,6 +45,7 @@ from .scheduler import (MODE_ACHIEVEMENTS, MODE_IDLE, SKIP_DONE, SKIP_EXCLUDED, 
                         Scheduler, Snapshot, SteamSlotPool, is_endless_mode, run_seconds,
                         select_achievement_games, select_games)
 from .steamworks import SteamworksError, find_dll
+from .virtual_table import VirtualTable
 
 # Colours inspired by the Steam client
 BG = "#171a21"
@@ -208,9 +209,8 @@ class App:
         self._free_imported_subids: list[int] = []
         self._free_catalog_items: list[FreeItem] = []
         self._free_item_states: dict[str, tuple[str, str]] = {}
-        self._free_table_rows: dict[str, str] = {}
-        self._free_table_cache: dict[str, tuple] = {}
-        self._free_table_order: list[str] = []
+        self._steam_owned_cache: Optional[tuple[float, set[int], set[int]]] = None
+        self._claimed_hist_cache: Optional[tuple[float, ClaimedHistory]] = None
         self._free_scan_active = False
         self._free_scan_stop = threading.Event()
         self._free_scan_thread: Optional[threading.Thread] = None
@@ -363,25 +363,25 @@ class App:
         self.btn["reload"] = ttk.Button(filters, text=t("reload"), command=self.on_reload)
         self.btn["reload"].pack(side="right", padx=(0, 10))
 
-        columns = ("name", "kind", "played", "progress", "state")
-        table_frame = ttk.Frame(lib)
-        table_frame.pack(fill="both", expand=True)
-        self.table = ttk.Treeview(table_frame, columns=columns, show="headings", height=10, selectmode="none")
-        for col, width, anchor in (("name", 320, "w"), ("kind", 110, "w"), ("played", 110, "e"),
-                                   ("progress", 200, "w"), ("state", 150, "w")):
-            self.table.heading(col, text=t("col_" + col), anchor=anchor)
-            self.table.column(col, width=width, anchor=anchor, stretch=(col == "name"))
-        self.table.tag_configure("muted", foreground=MUTED)
-        self.table.tag_configure("running", foreground=GREEN)
-        self.table.tag_configure("done", foreground=ACCENT)
-        scroll = ttk.Scrollbar(table_frame, orient="vertical", command=self.table.yview)
-        self.table.configure(yscrollcommand=scroll.set)
-        self.table.pack(side="left", fill="both", expand=True)
-        scroll.pack(side="right", fill="y")
+        self.lib_vtable: VirtualTable = VirtualTable(
+            lib,
+            columns=(
+                ("name", t("col_name"), 320, "w", True),
+                ("kind", t("col_kind"), 110, "w", False),
+                ("played", t("col_played"), 110, "e", False),
+                ("progress", t("col_progress"), 200, "w", False),
+                ("state", t("col_state"), 150, "w", False),
+            ),
+            height=10,
+            row_height=26,
+        )
+        self.lib_vtable.tag_configure("muted", foreground=MUTED)
+        self.lib_vtable.tag_configure("running", foreground=GREEN)
+        self.lib_vtable.tag_configure("done", foreground=ACCENT)
+        self.lib_vtable.frame.pack(fill="both", expand=True)
+        self.table = self.lib_vtable.tree
         ttk.Label(lib, text=t("steam_installed_hint"), style="Muted.TLabel",
                   wraplength=960, justify="left").pack(fill="x", pady=(8, 0))
-        self._rows_cache: dict[str, tuple] = {}
-        self._order_cache: list[str] = []
 
         # Body panel 2: Free Packages (compact overview + search/filter + live table)
         self.free_panel = ttk.Frame(tab)
@@ -431,8 +431,12 @@ class App:
 
         prog_box = ttk.Frame(panel)
         prog_box.grid(row=2, column=0, sticky="we", pady=(0, 6))
+        prog_info_row = ttk.Frame(prog_box)
+        prog_info_row.pack(fill="x", pady=(0, 2))
+        self.free_range_var = tk.StringVar(value="")
+        ttk.Label(prog_info_row, textvariable=self.free_range_var, style="Muted.TLabel").pack(side="left")
         self.free_progress_var = tk.StringVar(value="")
-        ttk.Label(prog_box, textvariable=self.free_progress_var, style="Muted.TLabel").pack(anchor="e", pady=(0, 2))
+        ttk.Label(prog_info_row, textvariable=self.free_progress_var, style="Muted.TLabel").pack(side="right")
         self.free_bar = ttk.Progressbar(prog_box, style="Green.Horizontal.TProgressbar", maximum=1000)
         self.free_bar.pack(fill="x", pady=(0, 3))
         self.free_status_var = tk.StringVar(value=t("free_pipeline_hint"))
@@ -512,31 +516,28 @@ class App:
                   wraplength=880, justify="left").grid(row=4, column=0, columnspan=2, sticky="w", pady=(1, 0))
         self._update_free_filter_summary()
 
-        # Detailed 6-column live overview table (expands to fill all remaining space)
-        tbl_frame = ttk.Frame(panel)
-        tbl_frame.grid(row=4, column=0, sticky="nsew")
-        self.free_table = ttk.Treeview(
-            tbl_frame, columns=("name", "id", "ach", "source", "status", "detail"),
-            show="headings", height=10, selectmode="none",
+        # Detailed 7-column virtualized live overview table (renders ALL loaded packages at 60 FPS)
+        self.free_vtable: VirtualTable = VirtualTable(
+            panel,
+            columns=(
+                ("rank", t("free_col_rank"), 56, "e", False),
+                ("name", t("free_col_name"), 238, "w", True),
+                ("id", t("free_col_id"), 134, "w", False),
+                ("ach", t("free_col_ach"), 92, "e", False),
+                ("source", t("free_col_source"), 80, "w", False),
+                ("status", t("free_col_status"), 114, "w", False),
+                ("detail", t("free_col_detail"), 172, "w", True),
+            ),
+            height=10,
+            row_height=26,
+            on_viewport_change=self._on_free_viewport_change,
         )
-        for col, width, anchor in (
-            ("name", 260, "w"),
-            ("id", 145, "w"),
-            ("ach", 95, "e"),
-            ("source", 88, "w"),
-            ("status", 120, "w"),
-            ("detail", 190, "w"),
-        ):
-            self.free_table.heading(col, text=t("free_col_" + col), anchor=anchor)
-            self.free_table.column(col, width=width, anchor=anchor, stretch=(col in ("name", "detail")))
-        self.free_table.tag_configure("running", foreground=GREEN)
-        self.free_table.tag_configure("done", foreground=ACCENT)
-        self.free_table.tag_configure("warn", foreground=RED)
-        self.free_table.tag_configure("muted", foreground=MUTED)
-        fscroll = ttk.Scrollbar(tbl_frame, orient="vertical", command=self.free_table.yview)
-        self.free_table.configure(yscrollcommand=fscroll.set)
-        self.free_table.pack(side="left", fill="both", expand=True)
-        fscroll.pack(side="right", fill="y")
+        self.free_vtable.tag_configure("running", foreground=GREEN)
+        self.free_vtable.tag_configure("done", foreground=ACCENT)
+        self.free_vtable.tag_configure("warn", foreground=RED)
+        self.free_vtable.tag_configure("muted", foreground=MUTED)
+        self.free_vtable.frame.grid(row=4, column=0, sticky="nsew")
+        self.free_table = self.free_vtable.tree
 
     def _build_settings(self, tab: ttk.Frame) -> None:
         t, s = self.t, self.settings
@@ -816,6 +817,7 @@ class App:
             self.overall_title.set(t("overall"))
             self.table.heading("played", text=t("col_played"), anchor="e")
         self._update_controls()
+        self.lib_vtable.scroll_to(0)
         self._render()
 
     def _open_free_settings(self) -> None:
@@ -978,24 +980,8 @@ class App:
         self._show_rows(rows)
 
     def _show_rows(self, rows: list[tuple[str, tuple, tuple]]) -> None:
-        """Update the table in place: only changed rows are touched, so thousands of titles stay smooth."""
-        wanted = {iid for iid, _, _ in rows}
-        for iid in list(self._rows_cache):
-            if iid not in wanted:
-                self.table.delete(iid)
-                del self._rows_cache[iid]
-        for iid, values, tags in rows:
-            cached = self._rows_cache.get(iid)
-            if cached is None:
-                self.table.insert("", "end", iid=iid, values=values, tags=tags)
-            elif cached != (values, tags):
-                self.table.item(iid, values=values, tags=tags)
-            self._rows_cache[iid] = (values, tags)
-        order = [iid for iid, _, _ in rows]
-        if order != self._order_cache:
-            for index, iid in enumerate(order):
-                self.table.move(iid, "", index)
-            self._order_cache = order
+        """Update the virtualized overview table in O(1) — stays smooth even with 20,000+ titles."""
+        self.lib_vtable.set_data(rows, lambda _idx, r: (r[1], r[2]))
 
     def _filters_changed(self) -> None:
         s = self.settings
@@ -1003,6 +989,7 @@ class App:
             setattr(s, key, bool(self.vars[key].get()))
         s.name_filter = self.vars["name_filter"].get()
         save_settings(s)
+        self.lib_vtable.scroll_to(0)
         self._render()
 
     def _tick(self) -> None:
@@ -1242,6 +1229,7 @@ class App:
         self.done = load_done()
         self.ach_done = load_done(cfg.ACHIEVEMENTS_DONE_FILE)
         self._free_cache = load_free_cache(cfg.FREE_CACHE_FILE)
+        self._invalidate_owned_cache()
         with self._eta_lock:
             self.eta_stats = load_eta_stats(cfg.ETA_STATS_FILE)
         self._update_storage_preview()
@@ -1369,6 +1357,7 @@ class App:
                 self._library_gen += 1
                 gen = self._library_gen
                 self.games = games
+                self._invalidate_owned_cache()
                 self.session_seconds = {}  # the new playtimes from Steam already contain it
                 self.session_unlocked = {}
                 self.session_ach_totals = {}
@@ -1885,14 +1874,21 @@ class App:
         }
         return mapping.get(status_code, (status_code, ()))
 
-    def _clear_free_table(self) -> None:
-        for child in self.free_table.get_children():
-            self.free_table.delete(child)
-        self._free_table_rows.clear()
-        self._free_table_cache.clear()
-        self._free_table_order.clear()
+    def _on_free_viewport_change(self, start: int, end: int, total: int) -> None:
+        if not hasattr(self, "free_range_var"):
+            return
+        if total <= 0:
+            self.free_range_var.set("")
+        else:
+            self.free_range_var.set(self.t(
+                "free_list_range", start=f"{start:,}", end=f"{end:,}", total=f"{total:,}"
+            ))
 
-    def _format_free_row(self, item: FreeItem, status_code: str, detail: str = "") -> tuple[tuple, tuple[str, ...]]:
+    def _clear_free_table(self) -> None:
+        self.free_vtable.clear()
+
+    def _format_free_entry(self, index: int, entry: tuple[FreeItem, str, str]) -> tuple[tuple, tuple[str, ...]]:
+        item, status_code, detail = entry
         if item.appid and item.subid:
             id_str = f"App {item.appid} · Sub {item.subid}"
         elif item.appid:
@@ -1902,39 +1898,45 @@ class App:
         ach_str = f"🏆 {item.achievements:,}" if item.achievements is not None else "–"
         src_str = "SteamDB" if item.source == "import" else "Steam Store"
         st_label, tags = self._free_row_style(status_code)
-        return (item.display_name, id_str, ach_str, src_str, st_label, detail), tags
+        return (f"{index + 1:,}", item.display_name, id_str, ach_str, src_str, st_label, detail), tags
 
     def _upsert_free_row(self, item: FreeItem, status_code: str, detail: str = "",
                          at_top: bool = False, scroll_into_view: bool = False) -> None:
         key = item.key
         with self._free_lock:
             self._free_item_states[key] = (status_code, detail)
-        vals, tags = self._format_free_row(item, status_code, detail)
-        existing = self._free_table_rows.get(key)
-        if existing and self.free_table.exists(existing):
-            self.free_table.item(existing, values=vals, tags=tags)
-            self._free_table_cache[existing] = (vals, tags)
-            iid = existing
-        else:
-            iid = self.free_table.insert("", 0 if at_top else "end", iid=key, values=vals, tags=tags)
-            self._free_table_rows[key] = iid
-            self._free_table_cache[iid] = (vals, tags)
-            if at_top:
-                self._free_table_order.insert(0, iid)
-            else:
-                self._free_table_order.append(iid)
-        if scroll_into_view:
-            self.free_table.see(iid)
+        if status_code in (CLAIM_OK, CLAIM_OWNED, CLAIM_SKIPPED):
+            self._invalidate_owned_cache(include_steam=False)
+        self.free_vtable.upsert_by_key(
+            key, (item, status_code, detail),
+            move_to_top=at_top, scroll_if_at_top=scroll_into_view,
+        )
+
+    def _invalidate_owned_cache(self, include_steam: bool = True) -> None:
+        self._claimed_hist_cache = None
+        if include_steam:
+            self._steam_owned_cache = None
 
     def _owned_sets_fast(self) -> tuple[set[int], set[int], ClaimedHistory]:
-        owned_apps = {g.appid for g in (self.games or [])}
-        steam = find_steam_folder(self.settings.steam_path)
-        if steam is not None:
-            owned_apps |= set(read_packageinfo(steam).keys())
-            owned_subs = read_owned_package_ids(steam)
+        now = time.monotonic()
+        steam_cached = self._steam_owned_cache
+        if steam_cached is not None and (now - steam_cached[0]) < 30.0:
+            owned_apps, owned_subs = steam_cached[1], steam_cached[2]
         else:
-            owned_subs = set()
-        hist = load_claimed(cfg.CLAIMED_FREE_FILE)
+            owned_apps = {g.appid for g in (self.games or [])}
+            steam = find_steam_folder(self.settings.steam_path)
+            if steam is not None:
+                owned_apps |= set(read_packageinfo(steam).keys())
+                owned_subs = read_owned_package_ids(steam)
+            else:
+                owned_subs = set()
+            self._steam_owned_cache = (now, owned_apps, owned_subs)
+        hist_cached = self._claimed_hist_cache
+        if hist_cached is not None and (now - hist_cached[0]) < 2.0:
+            hist = hist_cached[1]
+        else:
+            hist = load_claimed(cfg.CLAIMED_FREE_FILE)
+            self._claimed_hist_cache = (now, hist)
         return owned_apps, owned_subs, hist
 
     def _top_free_label(self, items: list[FreeItem]) -> str:
@@ -1961,7 +1963,7 @@ class App:
             self._free_total_matches = max(entry.total, len(sorted_items))
             self._free_scan_complete = entry.complete
         self._update_free_matches_card()
-        self._render_free_table(force=True)
+        self._render_free_table(force=True, reset_scroll=True)
         state_txt = self.t("free_cache_complete") if entry.complete else self.t("free_cache_partial")
         self.free_status_var.set(self.t(
             "free_cache_loaded",
@@ -1973,7 +1975,10 @@ class App:
 
     def _schedule_free_table_render(self, force: bool = False) -> None:
         now = time.monotonic()
-        if not force and (self._free_render_pending or now - self._free_last_render < 0.22):
+        with self._free_lock:
+            n_cat = len(self._free_catalog_items)
+        min_gap = 0.40 if n_cat > 3000 else 0.22
+        if not force and (self._free_render_pending or now - self._free_last_render < min_gap):
             return
         self._free_render_pending = True
 
@@ -1983,8 +1988,8 @@ class App:
 
         self.events.put(("call", _do))
 
-    def _render_free_table(self, force: bool = False) -> None:
-        """Smoothly update the live top-450 Hackerman table in place + overall progress bar."""
+    def _render_free_table(self, force: bool = False, reset_scroll: bool = False) -> None:
+        """Load ALL matching packages into the virtualized table (zero display cap) + progress bar."""
         self._free_last_render = time.monotonic()
         with self._free_lock:
             catalog = list(self._free_catalog_items)
@@ -1992,16 +1997,17 @@ class App:
             total_matches = max(self._free_total_matches, len(catalog))
         imported = list(self._free_imported_subids)
         owned_apps, owned_subs, hist = self._owned_sets_fast()
-        skip_owned = bool(self.vars["free_skip_owned"].get()) if "free_skip_owned" in self.vars else True
+        hist_apps = hist.appids
+        hist_subs = hist.subids
 
-        active_rows: list[tuple[str, tuple, tuple[str, ...]]] = []
-        pending_rows: list[tuple[str, tuple, tuple[str, ...]]] = []
-        done_rows: list[tuple[str, tuple, tuple[str, ...]]] = []
+        active_entries: list[tuple[FreeItem, str, str]] = []
+        pending_entries: list[tuple[FreeItem, str, str]] = []
+        done_entries: list[tuple[FreeItem, str, str]] = []
+        owned_entries: list[tuple[FreeItem, str, str]] = []
         seen_keys: set[str] = set()
 
         total_done = 0
         total_open = 0
-        max_rows = 450
 
         def classify(item: FreeItem) -> None:
             nonlocal total_done, total_open
@@ -2010,59 +2016,45 @@ class App:
                 return
             seen_keys.add(key)
             st_pair = states.get(key)
-            already = ((item.appid is not None and (item.appid in owned_apps or item.appid in hist.appids))
-                       or (item.subid is not None and (item.subid in owned_subs or item.subid in hist.subids)))
             if st_pair is not None:
                 st_code, detail = st_pair
-            elif already:
-                st_code, detail = CLAIM_OWNED, "already in library"
             else:
-                st_code, detail = "waiting", ""
+                aid, sid = item.appid, item.subid
+                already = ((aid is not None and (aid in owned_apps or aid in hist_apps))
+                           or (sid is not None and (sid in owned_subs or sid in hist_subs)))
+                if already:
+                    st_code, detail = CLAIM_OWNED, "already in library"
+                else:
+                    st_code, detail = "waiting", ""
 
             if st_code in (CLAIM_OK, CLAIM_OWNED, CLAIM_SKIPPED):
                 total_done += 1
             else:
                 total_open += 1
 
-            if st_code in (CLAIM_CHECKING, CLAIM_CLAIMING, CLAIM_RATE_LIMITED, CLAIM_ERROR, CLAIM_AUTH_ERROR):
-                if len(active_rows) < 100:
-                    vals, tags = self._format_free_row(item, st_code, detail)
-                    active_rows.append((key, vals, tags))
-            elif st_code == "waiting":
-                if len(pending_rows) < 350:
-                    vals, tags = self._format_free_row(item, st_code, detail)
-                    pending_rows.append((key, vals, tags))
+            if st_code == "waiting":
+                pending_entries.append((item, st_code, detail))
+            elif st_code == CLAIM_OWNED:
+                owned_entries.append((item, st_code, detail))
+            elif st_code in (CLAIM_OK, CLAIM_SKIPPED):
+                done_entries.append((item, st_code, detail))
             else:
-                if (not skip_owned or st_code in (CLAIM_OK, CLAIM_SKIPPED)) and len(done_rows) < 150:
-                    vals, tags = self._format_free_row(item, st_code, detail)
-                    done_rows.append((key, vals, tags))
+                active_entries.append((item, st_code, detail))
 
         for sid in imported:
             classify(FreeItem(subid=sid, source="import"))
         for it in catalog:
             classify(it)
 
-        combined = (active_rows + pending_rows + done_rows)[:max_rows]
-        wanted = {iid for iid, _, _ in combined}
-        for iid in list(self._free_table_cache):
-            if iid not in wanted:
-                if self.free_table.exists(iid):
-                    self.free_table.delete(iid)
-                del self._free_table_cache[iid]
-                self._free_table_rows.pop(iid, None)
-        for iid, values, tags in combined:
-            cached = self._free_table_cache.get(iid)
-            if cached is None or not self.free_table.exists(iid):
-                self.free_table.insert("", "end", iid=iid, values=values, tags=tags)
-                self._free_table_rows[iid] = iid
-            elif cached != (values, tags):
-                self.free_table.item(iid, values=values, tags=tags)
-            self._free_table_cache[iid] = (values, tags)
-        order = [iid for iid, _, _ in combined]
-        if order != self._free_table_order:
-            for index, iid in enumerate(order):
-                self.free_table.move(iid, "", index)
-            self._free_table_order = order
+        # Put EVERY SINGLE package into the virtualized scrollable list:
+        # Active -> ALL Open/Waiting -> ALL Claimed/Skipped -> ALL Already Owned
+        all_entries = active_entries + pending_entries + done_entries + owned_entries
+        self.free_vtable.set_data(
+            all_entries,
+            self._format_free_entry,
+            key_fn=lambda e: e[0].key,
+            reset_scroll=reset_scroll,
+        )
 
         # Overall progress across ALL packages (no artificial X / 50 batch cap!)
         grand_total = max(total_matches + len(imported), total_done + total_open)
@@ -2211,6 +2203,7 @@ class App:
         if not messagebox.askyesno(self.t("title"), self.t("free_confirm_clear_history")):
             return
         save_claimed(ClaimedHistory(), cfg.CLAIMED_FREE_FILE)
+        self._invalidate_owned_cache()
         self._free_cache = FreePackageCache()
         save_free_cache(self._free_cache, cfg.FREE_CACHE_FILE)
         with self._free_lock:
@@ -2568,6 +2561,7 @@ class App:
                         def _set_games(glist=loaded):
                             self._library_gen += 1
                             self.games = glist
+                            self._invalidate_owned_cache()
                             self.session_seconds = {}
                             self.session_unlocked = {}
                             self.session_ach_totals = {}

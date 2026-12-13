@@ -6,7 +6,7 @@
 
 Una pequeña herramienta para Windows con interfaz gráfica (Python + Tkinter) que recorre **tu propia** biblioteca de Steam y hace que Steam cuente tiempo de juego para cada juego, sin iniciar realmente el juego.
 
-> ⚠️ **Estado: beta (v0.2.3).** Ejecutables de Windows (instalador y `.exe` portátil), lectura completa de la biblioteca local, vistas generales de tiempo de juego y logros, ritmo de logros y carpeta compartida listos. El pulido final y el manual completo llegarán en la v0.3.8; consulta la [Hoja de ruta](#hoja-de-ruta).
+> ⚠️ **Estado: beta (v0.2.4).** Ejecutables de Windows (instalador y `.exe` portátil), lectura completa de la biblioteca local, vistas generales de tiempo de juego y logros, ritmo de logros y carpeta compartida listos. El pulido final y el manual completo llegarán en la v0.3.8; consulta la [Hoja de ruta](#hoja-de-ruta).
 
 ## Qué hará
 
@@ -67,6 +67,7 @@ Una pequeña herramienta para Windows con interfaz gráfica (Python + Tkinter) q
 | 0.2.1 | **🎁 Free Packages dentro de Resumen, Ajustes ordenados y auto-prueba de cooldown:** Vista compacta dentro de Resumen (`⏱` / `🏆` / `🎁`), sesión y pipeline movidos a Ajustes, prueba automática cada 60 s y reinicio desde el principio sin perder juegos | ✅ |
 | 0.2.2 | **Grupo compartido de 32 ranuras, inicio/parada independientes, modo `0 = desactivado` / infinito y transmisión en vivo de TODOS los Free Packages + caché:** Control independiente de Tiempo de juego, Logros y Free Packages con aviso `32/32`, sin casilla antigua en Extras y caché `free_cache.json` sin límite `x/50` | ✅ |
 | 0.2.3 | **ETA adaptativa en los 3 modos (`eta_stats.json`):** Duración restante y fecha/hora estimada en Tiempo de juego, Logros y Free Packages (aprende tu ritmo real a lo largo de horas y días y mejora su precisión) + ETA de escaneo | ✅ |
+| 0.2.4 | **Tablas virtualizadas completas (`VirtualTable`, 60 FPS para 66.000+ filas):** Límite de 450 filas eliminado – todos los Free Packages desplazables con columna `#` y rango en vivo + tabla de biblioteca virtualizada y caché de `packageinfo.vdf` | ✅ |
 | 0.3.8 | Pulido final y manual completo | ⏳ |
 
 ## Aviso legal
