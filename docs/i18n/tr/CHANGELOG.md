@@ -4,6 +4,12 @@
 
 Bu projedeki tüm önemli değişiklikler bu dosyada belgelenir. Biçim [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) standardını izler ve proje [Anlamsal Sürümleme](https://semver.org/lang/tr/) kullanır.
 
+## [0.8.2] – 2026-12-13
+
+### Düzeltildi
+- Başarımlar artık `SteamAPI_SteamUserStats_v011` veya `SteamUserStats()` dışa aktarmayan SDK 1.35–1.49 `steam_api64.dll` kopyalarıyla da çalışıyor: sarmalayıcı artık DLL dışa aktarımlarından tam ABI sürümünü algılayarak `SteamClient()` → `SteamAPI_ISteamClient_GetISteamUserStats` üzerinden `ISteamUserStats` arayüzünü alıyor.
+- `load_stats()` artık yalnızca sayıyı değil, kullanıcının gerçek başarım durumunun Steam'den gelmesini bekliyor; gerekirse `StoreStats()` çağrısını bir kez yeniden deniyor ve otomatik DLL aramasında düz API içermeyen çok eski DLL'leri atlıyor.
+
 ## [0.8.1] – 2026-12-13
 
 ### Düzeltildi

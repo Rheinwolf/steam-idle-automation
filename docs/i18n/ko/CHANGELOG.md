@@ -4,6 +4,12 @@
 
 이 프로젝트의 주요 변경 사항은 모두 이 파일에 기록됩니다. 형식은 [Keep a Changelog](https://keepachangelog.com/ko/1.1.0/)를 따르며, 프로젝트는 [유의적 버전](https://semver.org/lang/ko/)을 사용합니다.
 
+## [0.8.2] – 2026-12-13
+
+### 수정됨
+- `SteamAPI_SteamUserStats_v011`이나 `SteamUserStats()`를 내보내지 않는 SDK 1.35–1.49 `steam_api64.dll`에서도 도전 과제 해제가 작동하도록 수정했습니다. DLL의 내보내기 심볼에서 정확한 ABI 버전을 판별해 `SteamClient()` → `SteamAPI_ISteamClient_GetISteamUserStats`로 `ISteamUserStats`를 가져옵니다.
+- `load_stats()`가 개수뿐 아니라 사용자의 실제 도전 과제 상태가 Steam에서 수신될 때까지 기다리며, 필요 시 `StoreStats()`를 한 번 재시도하고 자동 DLL 탐색에서 플랫 API가 없는 구형 DLL을 건너뜁니다.
+
 ## [0.8.1] – 2026-12-13
 
 ### 수정됨

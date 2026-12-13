@@ -4,6 +4,12 @@
 
 Todos los cambios relevantes de este proyecto se documentan en este archivo. El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
+## [0.8.2] – 2026-12-13
+
+### Corregido
+- Los logros ahora funcionan con copias de `steam_api64.dll` del SDK 1.35–1.49 que no exportan `SteamAPI_SteamUserStats_v011` ni `SteamUserStats()`: el envoltorio ahora obtiene `ISteamUserStats` mediante `SteamClient()` → `SteamAPI_ISteamClient_GetISteamUserStats` usando la versión ABI exacta detectada en los exports de la DLL.
+- `load_stats()` ahora espera hasta recibir el estado real de logros del usuario desde Steam (no solo el recuento), reintenta `StoreStats()` una vez tras procesar callbacks si hace falta y omite DLLs antiguas sin API plana en la búsqueda automática.
+
 ## [0.8.1] – 2026-12-13
 
 ### Corregido

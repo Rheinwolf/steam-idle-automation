@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.8.2] – 2026-12-13
+
+### Fixed
+- Achievements now work with SDK 1.35–1.49 `steam_api64.dll` copies that do not export `SteamAPI_SteamUserStats_v011` or `SteamUserStats()`: the wrapper now acquires `ISteamUserStats` via `SteamClient()` → `SteamAPI_ISteamClient_GetISteamUserStats` using the exact ABI version detected from the DLL's exports (preventing vtable mismatches).
+- `load_stats()` now waits until the user's achievement state is actually received from Steam (not just the schema count), retries `StoreStats()` once after pumping callbacks if needed, and skips ancient pre-1.24 DLLs without flat achievement exports during automatic DLL discovery.
+
 ## [0.8.1] – 2026-12-13
 
 ### Fixed

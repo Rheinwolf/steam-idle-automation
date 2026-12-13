@@ -4,6 +4,12 @@
 
 このプロジェクトの主な変更はすべてこのファイルに記録されます。形式は [Keep a Changelog](https://keepachangelog.com/ja/1.1.0/) に従い、[セマンティック バージョニング](https://semver.org/lang/ja/) を採用しています。
 
+## [0.8.2] – 2026-12-13
+
+### 修正
+- `SteamAPI_SteamUserStats_v011` や `SteamUserStats()` をエクスポートしない SDK 1.35–1.49 の `steam_api64.dll` でも実績解除が動作するようになりました。DLL のエクスポートから正確な ABI バージョンを判別し、`SteamClient()` → `SteamAPI_ISteamClient_GetISteamUserStats` 経由で `ISteamUserStats` を取得します。
+- `load_stats()` が件数だけでなくユーザーの実績状態の受信完了まで待つようになり、必要に応じて `StoreStats()` を 1 回再試行し、DLL 自動検出でフラット API のない古い DLL を除外するようになりました。
+
 ## [0.8.1] – 2026-12-13
 
 ### 修正
