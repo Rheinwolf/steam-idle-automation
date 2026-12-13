@@ -4,6 +4,14 @@
 
 Tutte le modifiche rilevanti a questo progetto sono documentate in questo file. Il formato segue [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/) e il progetto usa il [Versionamento Semantico](https://semver.org/lang/it/).
 
+## [0.14.0] – 2026-12-13
+
+### Aggiunto
+- **Scheda 🎁 Free Packages & Pipeline automatica (gira in background senza mai sospendersi come una scheda browser):**
+  - Ricerca dettagliata su Steam Store con preset (**TUTTI**, **Tutti senza demo**, **Senza demo + achievement**, **Giochi + achievement**), filtri per tipo, parola chiave e anteprima live.
+  - Importazione di liste/script **SteamDB** (`steamdb.info/freepackages/`) saltando i pacchetti già posseduti da `packageinfo.vdf`.
+  - Collega **1. Aggiunta Free Packages (limite 50/ora + cooldown automatico) → 2. Ricarica libreria → 3. Achievement → 4. Ore di gioco** con ciclo continuo opzionale; cookie solo in RAM per default.
+
 ## [0.13.0] – 2026-12-13
 
 ### Aggiunto

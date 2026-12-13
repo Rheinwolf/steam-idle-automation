@@ -4,6 +4,14 @@
 
 Alle wichtigen Änderungen an diesem Projekt werden in dieser Datei dokumentiert. Das Format folgt [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), und das Projekt verwendet [Semantic Versioning](https://semver.org/lang/de/).
 
+## [0.14.0] – 2026-12-13
+
+### Hinzugefügt
+- **Tab 🎁 Free Packages & Automatik-Pipeline (läuft im Hintergrund durch – pausiert nie wie ein Browser-Tab):**
+  - **Detaillierte Steam-Store-Suche & Filter:** Schnell-Presets (**📦 ALLE Pakete**, **🎮 Alle ohne Demos**, **🏆 Ohne Demos + Achievements**, **🎯 Nur Spiele + Achievements**), einzelne Typ-Häkchen (`Spiele`, `Demos`, `DLCs`, `Software / Tools`, `Soundtracks`, `Mods`), Optionen (`Nur mit Achievements`, `Nur mit Sammelkarten`, `Bereits besessene überspringen`), Suchbegriff, Sortierung und Live-Vorschau.
+  - **SteamDB- / SubID-Import:** Script oder SubID-Liste von `https://steamdb.info/freepackages/` einfach einfügen – bereits besessene Pakete werden direkt über `appcache/packageinfo.vdf` (<10 ms) übersprungen.
+  - **Automatik-Pipeline mit 50/Std.-Cooldown:** Verkettet **1. Free Packages hinzufügen → 2. Bibliothek aktualisieren → 3. Achievements freischalten → 4. Spielzeit idlen** inkl. optionaler **Dauerlauf-Schleife**; Web-Cookies bleiben standardmäßig nur im RAM (optional speicherbar, niemals im Log).
+
 ## [0.13.0] – 2026-12-13
 
 ### Hinzugefügt

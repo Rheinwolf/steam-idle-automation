@@ -4,6 +4,14 @@
 
 Toutes les modifications notables de ce projet sont documentées dans ce fichier. Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le projet utilise le [versionnage sémantique](https://semver.org/lang/fr/).
 
+## [0.14.0] – 2026-12-13
+
+### Ajouté
+- **Onglet 🎁 Free Packages & Pipeline auto (tourne en arrière-plan sans jamais se mettre en pause comme un onglet navigateur) :**
+  - Recherche détaillée sur le magasin Steam avec préréglages (**TOUS**, **Tous sans démos**, **Sans démos + succès**, **Jeux + succès**), filtres par type, succès/cartes, mot-clé et aperçu en direct.
+  - Import de listes/scripts **SteamDB** (`steamdb.info/freepackages/`) en ignorant instantanément les paquets déjà possédés via `packageinfo.vdf`.
+  - Enchaîne **1. Ajout des Free Packages (limite 50/h + cooldown auto) → 2. Rechargement de la bibliothèque → 3. Succès → 4. Temps de jeu** avec boucle continue optionnelle ; cookies conservés uniquement en RAM par défaut.
+
 ## [0.13.0] – 2026-12-13
 
 ### Ajouté

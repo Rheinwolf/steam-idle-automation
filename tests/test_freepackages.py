@@ -1,0 +1,241 @@
+"""Unit tests for Free Packages search, SteamDB SubID parsing, claiming, and cookie privacy."""
+
+from __future__ import annotations
+
+import json
+import struct
+import sys
+import tempfile
+import threading
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
+
+from steam_idle.config import Settings, load_settings, save_settings
+from steam_idle.freepackages import (
+    CLAIM_AUTH_ERROR,
+    CLAIM_OK,
+    CLAIM_OWNED,
+    CLAIM_RATE_LIMITED,
+    CLAIM_SKIPPED,
+    ClaimedHistory,
+    FreeItem,
+    FreeSearchFilter,
+    SteamWebSession,
+    _interpret_claim_response,
+    claim_free_batch,
+    extract_free_subid_from_store_html,
+    load_claimed,
+    parse_search_results_html,
+    parse_subid_import,
+    preset_filter,
+    save_claimed,
+)
+from steam_idle.library import read_owned_package_ids
+
+
+class FreePackagesTests(unittest.TestCase):
+    def test_presets_and_query_params(self) -> None:
+        all_p = preset_filter("all").to_query_params(start=0, count=50)
+        self.assertEqual(all_p["maxprice"], "free")
+        self.assertNotIn("category1", all_p)
+        self.assertNotIn("category2", all_p)
+
+        no_demos = preset_filter("no_demos").to_query_params()
+        cats = no_demos["category1"].split(",")
+        self.assertIn("998", cats)
+        self.assertIn("21", cats)
+        self.assertNotIn("10", cats)
+        self.assertNotIn("category2", no_demos)
+
+        no_demos_ach = preset_filter("no_demos_ach").to_query_params()
+        self.assertNotIn("10", no_demos_ach["category1"].split(","))
+        self.assertEqual(no_demos_ach["category2"], "22")
+
+        games_ach = preset_filter("games_ach")
+        games_ach.term = "puzzle"
+        games_ach.sort_by = "Released_DESC"
+        games_ach.only_trading_cards = True
+        qp = games_ach.to_query_params(start=50, count=25)
+        self.assertEqual(qp["category1"], "998")
+        self.assertEqual(qp["category2"], "22,29")
+        self.assertEqual(qp["term"], "puzzle")
+        self.assertEqual(qp["sort_by"], "Released_DESC")
+        self.assertEqual(qp["start"], "50")
+
+    def test_parse_search_results_html(self) -> None:
+        html = """
+        <a href="https://store.steampowered.com/app/230410/" data-ds-appid="230410" class="search_result_row ds_collapse_flag">
+            <span class="title">Warframe &amp; Friends</span>
+        </a>
+        <a href="https://store.steampowered.com/sub/199291/" data-ds-appid="230410" class="search_result_row">
+            <span class="title">Duplicate App</span>
+        </a>
+        <a href="https://store.steampowered.com/app/2767030/" data-ds-appid="2767030" data-ds-packageid="555001" class="search_result_row">
+            <span class="title">Marvel Rivals</span>
+        </a>
+        """
+        items = parse_search_results_html(html)
+        self.assertEqual(len(items), 2)
+        self.assertEqual(items[0].appid, 230410)
+        self.assertIsNone(items[0].subid)
+        self.assertEqual(items[0].name, "Warframe & Friends")
+        self.assertEqual(items[1].appid, 2767030)
+        self.assertEqual(items[1].subid, 555001)
+        self.assertEqual(items[1].name, "Marvel Rivals")
+
+    def test_parse_subid_import_steamdb_script_and_plain(self) -> None:
+        js_snippet = """
+        (function() {
+            var freePackages = [12345, 67890, 12345, 999999];
+            var limit = 50;
+            var delay = 3600;
+            for (var i = 0; i < limit; i++) {}
+        })();
+        """
+        self.assertEqual(parse_subid_import(js_snippet), [12345, 67890, 999999])
+
+        urls = "https://steamdb.info/sub/11111/\nAddFreeLicense(22222)\ns/33333"
+        self.assertEqual(parse_subid_import(urls), [11111, 22222, 33333])
+
+        plain = "44444, 55555\n66666; 44444"
+        self.assertEqual(parse_subid_import(plain), [44444, 55555, 66666])
+
+    def test_extract_free_subid_from_store_html(self) -> None:
+        self.assertEqual(
+            extract_free_subid_from_store_html('<div class="game_area_already_owned">Owned</div>'),
+            (None, CLAIM_OWNED),
+        )
+        self.assertEqual(
+            extract_free_subid_from_store_html('<a href="javascript:AddFreeLicense( 777123, \'Test\' )">Add</a>'),
+            (777123, "ok"),
+        )
+        self.assertEqual(
+            extract_free_subid_from_store_html('<a href="/freelicense/addfreelicense/888456">Add</a>'),
+            (888456, "ok"),
+        )
+        self.assertEqual(
+            extract_free_subid_from_store_html("<html>no button</html>"),
+            (None, "no_free_sub"),
+        )
+
+    def test_interpret_claim_response(self) -> None:
+        self.assertEqual(_interpret_claim_response("[]", 200)[0], CLAIM_OK)
+        self.assertEqual(_interpret_claim_response('[{"purchaseresultdetail": 9}]', 200)[0], CLAIM_OWNED)
+        self.assertEqual(_interpret_claim_response('[{"purchaseresultdetail": 53}]', 200)[0], CLAIM_RATE_LIMITED)
+        self.assertEqual(_interpret_claim_response("{}", 429)[0], CLAIM_RATE_LIMITED)
+        self.assertEqual(_interpret_claim_response("<html>login</html>", 200, "https://store.steampowered.com/login/")[0], CLAIM_AUTH_ERROR)
+        self.assertEqual(_interpret_claim_response('{"success": 1}', 200)[0], CLAIM_OK)
+        self.assertEqual(_interpret_claim_response('{"error": "You already own this item"}', 200)[0], CLAIM_OWNED)
+
+    def test_claim_free_batch_import_store_rate_limit_and_history(self) -> None:
+        session = SteamWebSession("sess123", "login456")
+        history = ClaimedHistory(subids={1001})
+        owned_apps = {20}
+        owned_subs = {1002}
+        claimed_calls: list[int] = []
+
+        def fake_search(_flt, start, _count):
+            all_items = [
+                FreeItem(appid=20, name="Already Owned"),
+                FreeItem(appid=21, name="Game A"),
+                FreeItem(appid=22, name="Game B"),
+                FreeItem(appid=23, name="Game C"),
+            ]
+            return len(all_items), all_items[start:]
+
+        def fake_resolve(appid, _sess):
+            return {21: (2021, "ok"), 22: (2022, "ok"), 23: (2023, "ok")}[appid]
+
+        def fake_claim(subid, _sess):
+            claimed_calls.append(subid)
+            if subid == 2022:
+                return CLAIM_RATE_LIMITED, "HTTP 429"
+            return CLAIM_OK, "added"
+
+        stats = claim_free_batch(
+            preset_filter("games_ach"),
+            session,
+            owned_apps,
+            owned_subs,
+            history,
+            imported_subids=[1001, 1002, 1003],
+            use_store_search=True,
+            batch_size=10,
+            request_delay=0.0,
+            search_fn=fake_search,
+            resolve_fn=fake_resolve,
+            claim_fn=fake_claim,
+        )
+        # 1001 (history) + 1002 (owned) skipped; 1003 claimed; app 20 owned; 2021 claimed; 2022 hit rate limit!
+        self.assertEqual(claimed_calls, [1003, 2021, 2022])
+        self.assertEqual(stats.claimed, 2)
+        self.assertEqual(stats.already_owned, 3)
+        self.assertTrue(stats.rate_limited)
+        self.assertFalse(stats.auth_error)
+        self.assertIn(1003, history.subids)
+        self.assertIn(2021, history.subids)
+        self.assertNotIn(2022, history.subids)  # rate-limited subid must be retried next cycle
+
+    def test_claim_free_batch_respects_stop_event(self) -> None:
+        stop = threading.Event()
+        stop.set()
+        stats = claim_free_batch(
+            preset_filter("all"),
+            SteamWebSession("s", "l"),
+            set(),
+            set(),
+            ClaimedHistory(),
+            imported_subids=[111, 222],
+            use_store_search=False,
+            stop_event=stop,
+            claim_fn=lambda *_: (CLAIM_OK, "ok"),
+        )
+        self.assertEqual(stats.claimed, 0)
+
+    def test_save_settings_hides_cookies_unless_opted_in(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            cfg_path = Path(tmp) / "config.json"
+            s = Settings(
+                free_save_cookies=False,
+                free_sessionid="secret_sess",
+                free_steam_login_secure="secret_login",
+            )
+            save_settings(s, cfg_path)
+            raw = json.loads(cfg_path.read_text(encoding="utf-8"))
+            self.assertEqual(raw["free_sessionid"], "")
+            self.assertEqual(raw["free_steam_login_secure"], "")
+
+            s.free_save_cookies = True
+            save_settings(s, cfg_path)
+            reloaded = load_settings(cfg_path)
+            self.assertEqual(reloaded.free_sessionid, "secret_sess")
+            self.assertEqual(reloaded.free_steam_login_secure, "secret_login")
+
+    def test_claimed_history_roundtrip(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / "claimed_free.json"
+            save_claimed(ClaimedHistory(subids={5, 10}, appids={440, 730}), p)
+            loaded = load_claimed(p)
+            self.assertEqual(loaded.subids, {5, 10})
+            self.assertEqual(loaded.appids, {440, 730})
+
+    def test_read_owned_package_ids_v28(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            steam = Path(tmp)
+            (steam / "appcache").mkdir(parents=True)
+            # Minimal valid packageinfo.vdf v28 with package 0 (ignored) and packages 42 & 999
+            buf = bytearray(struct.pack("<II", 0x06565528, 1))
+            for pkgid in (0, 42, 999):
+                buf += struct.pack("<I", pkgid)
+                buf += b"\x00" * 32  # sha1(20) + change_number(4) + pics_token(8)
+                # Empty binary VDF root table terminated by 0x08
+                buf += b"\x08"
+            buf += struct.pack("<I", 0xFFFFFFFF)
+            (steam / "appcache" / "packageinfo.vdf").write_bytes(bytes(buf))
+            self.assertEqual(read_owned_package_ids(steam), {42, 999})
+
+
+if __name__ == "__main__":
+    unittest.main()

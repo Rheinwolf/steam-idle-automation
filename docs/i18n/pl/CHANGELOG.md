@@ -4,6 +4,14 @@
 
 Wszystkie istotne zmiany w tym projekcie są dokumentowane w tym pliku. Format jest zgodny z [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), a projekt stosuje [wersjonowanie semantyczne](https://semver.org/lang/pl/).
 
+## [0.14.0] – 2026-12-13
+
+### Dodano
+- **Zakładka 🎁 Darmowe pakiety i auto-pipeline (działa w tle bez pauzowania jak karta przeglądarki):**
+  - Szczegółowe wyszukiwanie w sklepie Steam z presetami (**WSZYSTKIE**, **Bez dem**, **Bez dem + osiągnięcia**, **Gry + osiągnięcia**), filtrami typów, słowem kluczowym i podglądem.
+  - Import list/skryptów ze **SteamDB** (`steamdb.info/freepackages/`) z automatycznym pomijaniem posiadanych pakietów przez `packageinfo.vdf`.
+  - Łączy **1. Dodawanie darmowych pakietów (limit 50/godz. + automatyczna przerwa) → 2. Odświeżenie biblioteki → 3. Osiągnięcia → 4. Czas gry** z opcjonalną pętlą ciągłą; ciasteczka domyślnie tylko w RAM.
+
 ## [0.13.0] – 2026-12-13
 
 ### Dodano

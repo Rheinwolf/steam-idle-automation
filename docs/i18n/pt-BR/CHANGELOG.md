@@ -4,6 +4,14 @@
 
 Todas as alterações relevantes deste projeto são documentadas neste arquivo. O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o projeto usa [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [0.14.0] – 2026-12-13
+
+### Adicionado
+- **Aba 🎁 Free Packages e Pipeline automática (roda em segundo plano sem pausar como abas do navegador):**
+  - Busca detalhada na loja Steam com predefinições (**TODOS**, **Todos sem demos**, **Sem demos + conquistas**, **Jogos + conquistas**), filtros por tipo, palavra-chave e pré-visualização.
+  - Importação de listas/scripts do **SteamDB** (`steamdb.info/freepackages/`) pulando pacotes já possuídos via `packageinfo.vdf`.
+  - Encadeia **1. Adicionar Free Packages (limite 50/h + cooldown automático) → 2. Recarregar biblioteca → 3. Conquistas → 4. Tempo de jogo** com loop contínuo opcional; cookies ficam apenas na RAM por padrão.
+
 ## [0.13.0] – 2026-12-13
 
 ### Adicionado

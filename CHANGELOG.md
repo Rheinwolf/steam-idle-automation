@@ -2,6 +2,18 @@
 
 All notable changes to this project are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.14.0] – 2026-12-13
+
+### Added
+- **🎁 Free Packages & Auto-Pipeline tab (runs continuously in background – never pauses like a browser tab):**
+  - **Detailed Steam Store free-package search & filters:**
+    - 1-click presets: **📦 ALL packages** (~66k+), **🎮 All without Demos** (~29k+), **🏆 No Demos + Achievements** (~10k+), and **🎯 Games + Achievements** (~7.6k+).
+    - Granular type checkboxes (`Games`, `Demos`, `DLCs`, `Software / Tools`, `Soundtracks`, `Mods`), feature filters (`Only with Steam Achievements`, `Only with Trading Cards`, `Skip already owned`), optional keyword search, sorting (`Relevance`, `Newest first`, `Best rated`), and live preview table.
+  - **SteamDB / SubID import:** Paste SubIDs or the script from `https://steamdb.info/freepackages/` – extracts SubIDs cleanly and skips already-owned packages directly via `appcache/packageinfo.vdf` (<10 ms).
+  - **Rate-limit-aware `AddFreeLicense` claimer:** Respects Valve's 50 free packages/hour limit with configurable batch size (default 45), cooldown (default 61 min), request delay, HTTP 429 handling, and `claimed_free.json` persistence.
+  - **End-to-end Auto-Pipeline:** Seamlessly chains **1. Add Free Packages → 2. Reload library → 3. Unlock Achievements → 4. Idle Playtime** with an optional **Continuous loop** that waits out the hourly cooldown in the background and automatically grabs the next batch.
+  - **Privacy-first Steam web session handling:** `sessionid` and `steamLoginSecure` stay in RAM only by default (never logged, never written to `config.json` unless the user explicitly enables *Save cookies*).
+
 ## [0.13.0] – 2026-12-13
 
 ### Added

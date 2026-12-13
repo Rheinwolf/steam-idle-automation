@@ -4,6 +4,14 @@
 
 Alle noemenswaardige wijzigingen in dit project worden in dit bestand vastgelegd. Het formaat volgt [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/) en het project gebruikt [Semantic Versioning](https://semver.org/lang/nl/).
 
+## [0.14.0] – 2026-12-13
+
+### Toegevoegd
+- **Tabblad 🎁 Free Packages & Auto-Pipeline (draait op de achtergrond door zonder browsertab-pauze):**
+  - Uitgebreide Steam Store-zoekfunctie met presets (**ALLE pakketten**, **Alle zonder demo's**, **Zonder demo's + achievements**, **Spellen + achievements**), type-/optiefilters, trefwoord en live voorbeeld.
+  - **SteamDB**-import (`steamdb.info/freepackages/`) waarbij reeds gekochte/geclaimde pakketten direct via `packageinfo.vdf` worden overgeslagen.
+  - Koppelt **1. Free Packages toevoegen (50/uur-limiet + cooldown) → 2. Bibliotheek herladen → 3. Achievements → 4. Speeltijd** met optionele doorlopende lus; cookies standaard alleen in RAM.
+
 ## [0.13.0] – 2026-12-13
 
 ### Toegevoegd
