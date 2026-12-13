@@ -4,6 +4,16 @@
 
 Todos los cambios relevantes de este proyecto se documentan en este archivo. El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
+## [0.17.0] – 2026-12-13
+
+### Añadido
+- **Grupo compartido de 32 ranuras (`SteamSlotPool`) e inicio/parada independientes:** **⏱ Tiempo de juego**, **🏆 Logros** y **🎁 Free Packages** se inician y detienen por separado, con aviso en vivo al llegar a `32 / 32` de que los juegos reales adicionales no registrarán tiempo.
+- **Máx. horas por pase `0 = desactivado` y modo infinito (`∞`):** Con `0` solo aplica el objetivo de horas; con ambos en `0` funciona de forma infinita hasta detener manualmente (con advertencia clara).
+- **Carga en vivo de TODOS los Free Packages + caché en disco (`free_cache.json`):** Sin límite de 250 ni `x/50`: transmite y ordena en tiempo real todos los paquetes en la tabla y guarda el catálogo en Documentos.
+
+### Cambiado
+- **Eliminada la antigua casilla «Desbloquear logros» de Extras:** Tiempo de juego y Logros quedan completamente separados en sus propias pestañas.
+
 ## [0.16.0] – 2026-12-13
 
 ### Añadido

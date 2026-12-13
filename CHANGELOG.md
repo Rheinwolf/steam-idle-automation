@@ -2,6 +2,22 @@
 
 All notable changes to this project are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.17.0] – 2026-12-13
+
+### Added
+- **Shared 32-slot Steam pool (`SteamSlotPool`) & fully independent Start / Stop:**
+  - **⏱ Playtime**, **🏆 Achievements**, and **🎁 Free Packages** can now be started and stopped completely independently – stopping one no longer stops the others, and Playtime + Achievements can run concurrently while sharing Valve's hard 32-process limit without AppID collisions.
+  - Live **32-slot warning** in both Settings and the top header pill whenever the combined allocation reaches `32 / 32` (e.g. `31 Playtime + 1 Achievements`) warning that any additional real game launched on Steam will not track playtime.
+- **Unlimited per-pass hours (`hours_per_game = 0`) & Endless mode:**
+  - Setting **Max. hours per pass** to `0` disables the per-pass cap so only **Target playtime** applies (each game runs straight to target + 6 min).
+  - Setting both **Max. hours per pass** and **Target playtime** to `0` enables endless idling (`∞`) until Stop, accompanied by a clear warning in Settings that games will not rotate automatically.
+- **Load ALL Free Packages in real time + persistent disk cache (`Documents\Steam Idle Automation\free_cache.json`):**
+  - Streams **all** matching free packages (no 250-item cap!) in 100-item pages with live achievement fetching, live descending re-sorting right in the table as higher-achievement titles arrive, instant cache hydration on restart/filter switch, and pause/resume support (`⚡ Load ALL` / `🔄 Rescan`).
+  - Claiming now runs continuously (`free_batch_size = 0` default) straight from the live-sorted catalog while new pages stream in, replacing `Batch x/50` with an overall progress bar across all matching packages.
+
+### Changed
+- **Removed legacy "Unlock achievements" checkbox from Settings → Extras:** Playtime idling and Achievements unlocking are now 100 % cleanly separated via their dedicated Overview sub-views.
+
 ## [0.16.0] – 2026-12-13
 
 ### Added

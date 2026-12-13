@@ -4,6 +4,16 @@
 
 Bu projedeki tüm önemli değişiklikler bu dosyada belgelenir. Biçim [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) standardını izler ve proje [Anlamsal Sürümleme](https://semver.org/lang/tr/) kullanır.
 
+## [0.17.0] – 2026-12-13
+
+### Eklendi
+- **Ortak 32 slot havuzu (`SteamSlotPool`) ve bağımsız başlat/durdur:** **⏱ Oyun Süresi**, **🏆 Başarımlar** ve **🎁 Free Packages** artık birbirinden tamamen bağımsız başlatılıp durdurulabilir; `32 / 32` dolduğunda gerçek oyunların süre kaydetmeyeceği canlı olarak uyarılır.
+- **Tur başına maks. saat `0 = kapalı` ve sonsuz mod (`∞`):** `0` yapıldığında yalnızca hedef süre geçerli olur; ikisi de `0` olursa Durdur'a kadar sonsuz çalışır (uyarı ile).
+- **TÜM Free Packages canlı akışı + yerel önbellek (`free_cache.json`):** 250 ve `x/50` sınırı kaldırıldı; tüm paketler canlı sıralanıp Belgeler klasörüne önbelleklenir.
+
+### Değiştirildi
+- **Ayarlar → Ekstralar altındaki eski «Başarımları aç» kutucuğu kaldırıldı.**
+
 ## [0.16.0] – 2026-12-13
 
 ### Eklendi

@@ -19,8 +19,10 @@ from steam_idle.config import (APP_NAME, ROOT as CFG_ROOT, STORAGE_APPDATA, STOR
                                save_done, save_settings, save_storage_choice)
 from steam_idle.library import Game, LibraryError, parse_owned_games  # noqa: E402
 from steam_idle.scheduler import (SKIP_DONE, SKIP_EXCLUDED, SKIP_PLAYTIME, Scheduler,  # noqa: E402
-                                  MODE_ACHIEVEMENTS, SKIP_NO_STATS, estimate_remaining, reaches_target,
+                                  MODE_ACHIEVEMENTS, MODE_IDLE, SKIP_NO_STATS, SteamSlotPool,
+                                  estimate_remaining, is_endless_mode, reaches_target,
                                   run_seconds, select_achievement_games, select_games, worker_command)
+from steam_idle.worker import parse_args as parse_worker_args  # noqa: E402
 
 CC = shutil.which("gcc") or shutil.which("cc")
 
@@ -242,6 +244,44 @@ class TargetTests(unittest.TestCase):
         sel = select_games(games, set(), s)
         self.assertEqual([g.name for g in sel.todo], ["close", "middle", "far"])
         self.assertEqual([g.name for g in sel.skipped[SKIP_PLAYTIME]], ["over"])
+
+    def test_hours_per_game_zero_and_endless_mode(self):
+        # hours_per_game = 0 with target -> only target playtime applies (no per-pass cap)
+        s_target = Settings(hours_per_game=0, skip_above_hours=100)
+        self.assertEqual(s_target.validate(), [])
+        self.assertFalse(is_endless_mode(s_target))
+        self.assertAlmostEqual(run_seconds(Game(1, "a", 0), s_target), 100.1 * 3600)
+        self.assertTrue(reaches_target(Game(1, "a", 0), s_target))
+
+        # Both 0 -> endless mode (0.0 sentinel)
+        s_endless = Settings(hours_per_game=0, skip_above_hours=0)
+        self.assertEqual(s_endless.validate(), [])
+        self.assertTrue(is_endless_mode(s_endless))
+        self.assertEqual(run_seconds(Game(1, "a", 500), s_endless), 0.0)
+        self.assertFalse(reaches_target(Game(1, "a", 0), s_endless))
+
+        # Negative hours_per_game is still invalid
+        self.assertIn("hours_per_game", Settings(hours_per_game=-1).validate())
+
+        # Worker CLI accepts --minutes 0 for endless mode
+        args = parse_worker_args(["--appid", "480", "--minutes", "0"])
+        self.assertEqual(args.seconds, 0.0)
+
+    def test_shared_steam_slot_pool(self):
+        pool = SteamSlotPool(max_slots=32)
+        for appid in range(1, 32):  # 31 playtime slots
+            self.assertTrue(pool.try_acquire(appid, MODE_IDLE))
+        # Duplicate AppID across achievements runner is blocked
+        self.assertFalse(pool.try_acquire(1, MODE_ACHIEVEMENTS))
+        # 1 achievement slot fills the shared 32-slot pool (31 + 1 = 32)
+        self.assertTrue(pool.try_acquire(999, MODE_ACHIEVEMENTS))
+        total, by_owner = pool.counts()
+        self.assertEqual(total, 32)
+        self.assertEqual(by_owner, {MODE_IDLE: 31, MODE_ACHIEVEMENTS: 1})
+        # 33rd slot is rejected until a slot is freed
+        self.assertFalse(pool.try_acquire(1000, MODE_IDLE))
+        pool.release(999)
+        self.assertTrue(pool.try_acquire(1000, MODE_IDLE))
 
 
 class FormatTests(unittest.TestCase):

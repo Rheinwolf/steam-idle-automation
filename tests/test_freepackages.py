@@ -23,18 +23,23 @@ from steam_idle.freepackages import (
     SORT_MOST_ACHIEVEMENTS,
     ClaimedHistory,
     FreeItem,
+    FreePackageCache,
     FreeSearchFilter,
     SteamWebSession,
     _interpret_claim_response,
     claim_free_batch,
     collect_store_candidates,
     extract_free_subid_from_store_html,
+    filter_cache_key,
     load_claimed,
+    load_free_cache,
     parse_search_results_html,
     parse_subid_import,
     preset_filter,
     probe_cooldown_ready,
     save_claimed,
+    save_free_cache,
+    stream_all_store_packages,
     verify_session,
 )
 from steam_idle.library import read_owned_package_ids
@@ -462,6 +467,92 @@ class FreePackagesTests(unittest.TestCase):
             reloaded2 = load_settings(cfg_path)
             self.assertTrue(reloaded2.free_cooldown_probe_enabled)
             self.assertEqual(reloaded2.free_cooldown_probe_seconds, 90)
+
+    def test_stream_all_store_packages_caches_resumes_and_sorts_live(self) -> None:
+        flt = preset_filter("no_demos_ach")
+        all_items = [
+            FreeItem(appid=100 + i, name=f"Free Game {i}")
+            for i in range(1, 26)
+        ]
+        ach_counts = {100 + i: i * 10 for i in range(1, 26)}  # later pages have HIGHER achievements!
+        pages_seen: list[tuple[int, int, int]] = []
+        stop = threading.Event()
+
+        def fake_search(_f, start, count):
+            return len(all_items), [FreeItem(appid=it.appid, name=it.name) for it in all_items[start:start + count]]
+
+        with tempfile.TemporaryDirectory() as tmp:
+            cache_file = Path(tmp) / "free_cache.json"
+            cache = FreePackageCache()
+
+            # Pause right after page 1 (first 10 items)
+            def on_page_stop(loaded, total, _new, sorted_all, complete):
+                pages_seen.append((loaded, total, sorted_all[0].achievements or 0))
+                if loaded >= 10:
+                    stop.set()
+
+            entry1 = stream_all_store_packages(
+                flt, cache, cache_path=cache_file, page_size=10, page_delay=0.0,
+                stop_event=stop, on_page=on_page_stop, search_fn=fake_search,
+                ach_fn=lambda ids: {a: ach_counts[a] for a in ids},
+            )
+            self.assertFalse(entry1.complete)
+            self.assertEqual(len(entry1.items), 10)
+            self.assertEqual(entry1.next_offset, 10)
+            self.assertTrue(cache_file.is_file())
+
+            # Reload from disk and resume streaming from offset=10 -> 25!
+            cache2 = load_free_cache(cache_file)
+            self.assertEqual(len(cache2.searches[filter_cache_key(flt)].items), 10)
+            entry2 = stream_all_store_packages(
+                flt, cache2, cache_path=cache_file, page_size=10, page_delay=0.0,
+                search_fn=fake_search,
+                ach_fn=lambda ids: {a: ach_counts[a] for a in ids},
+            )
+            self.assertTrue(entry2.complete)
+            self.assertEqual(len(entry2.items), 25)
+            # Item 125 (250 achievements) from page 3 must now rank #1!
+            self.assertEqual((entry2.items[0].appid, entry2.items[0].achievements), (125, 250))
+            self.assertEqual((entry2.items[-1].appid, entry2.items[-1].achievements), (101, 10))
+
+    def test_claim_free_batch_nonstop_and_dynamic_item_provider(self) -> None:
+        session = SteamWebSession("s", "l")
+        history = ClaimedHistory()
+        owned_apps: set[int] = set()
+        owned_subs: set[int] = set()
+        # Simulate live streaming: starts with 2 items, and a 999-achievement item arrives mid-run!
+        live_pool = [
+            FreeItem(appid=1, subid=1001, name="Game 1", achievements=50),
+            FreeItem(appid=2, subid=1002, name="Game 2", achievements=20),
+        ]
+        claimed_order: list[int] = []
+
+        def provider(attempted: set[str]):
+            for it in live_pool:
+                if it.key not in attempted and it.subid not in history.subids:
+                    return it
+            return None
+
+        def fake_claim(subid, _s):
+            claimed_order.append(subid)
+            if subid == 1001:
+                # Streamer just found a 999-achievement game and sorted it to #1!
+                live_pool.insert(0, FreeItem(appid=99, subid=1099, name="Mega Ach", achievements=999))
+            return CLAIM_OK, "added"
+
+        stats = claim_free_batch(
+            preset_filter("games_ach"),
+            session, owned_apps, owned_subs, history,
+            item_provider=provider,
+            use_store_search=False,
+            batch_size=0,  # 0 = nonstop (no artificial X/50 cap!)
+            request_delay=0.0,
+            claim_fn=fake_claim,
+        )
+        # Picked up 1001, then immediately grabbed the newly streamed #1 (1099), then 1002!
+        self.assertEqual(claimed_order, [1001, 1099, 1002])
+        self.assertEqual(stats.claimed, 3)
+        self.assertTrue(stats.exhausted)
 
 
 if __name__ == "__main__":

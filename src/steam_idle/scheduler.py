@@ -14,7 +14,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Callable, Iterable, Optional
 
-from .config import Settings, save_done
+from .config import STEAM_PARALLEL_LIMIT, Settings, save_done
 from .library import Game
 from .steamworks import environment_for
 
@@ -60,24 +60,67 @@ class Selection:
 
 
 def run_seconds(game: Game, settings: Settings) -> float:
-    """How long one game runs.
+    """How long one game runs (``0.0`` means endless until stopped).
 
-    With a target (``skip_above_hours`` > 0) a game only runs until it is just past the
-    target: 12.5 h played, target 13 h -> 0.6 h. ``hours_per_game`` is the upper limit
-    for one run. Without a target every game runs ``hours_per_game``.
+    * ``skip_above_hours > 0`` and ``hours_per_game > 0``: runs until just past the
+      target, capped at ``hours_per_game`` per pass.
+    * ``skip_above_hours > 0`` and ``hours_per_game == 0``: only target playtime
+      applies – each game runs straight until ``skip_above_hours + 0.1 h``.
+    * ``skip_above_hours == 0`` and ``hours_per_game > 0``: runs ``hours_per_game``.
+    * Both ``0``: endless mode (``0.0`` seconds sentinel) until stopped manually.
     """
     limit = settings.hours_per_game
     if settings.skip_above_hours > 0:
         needed = settings.skip_above_hours - game.playtime_hours + TARGET_BUFFER_HOURS
-        return max(60.0, min(limit, needed) * 3600)
-    return limit * 3600
+        hours = min(limit, needed) if limit > 0 else needed
+        return max(60.0, hours * 3600)
+    if limit > 0:
+        return limit * 3600
+    return 0.0
 
 
 def reaches_target(game: Game, settings: Settings) -> bool:
-    """False when ``hours_per_game`` cuts the run short; such a game comes back next time."""
+    """False when ``hours_per_game`` cuts the run short or both limits are off (endless)."""
     if settings.skip_above_hours <= 0:
+        return settings.hours_per_game > 0
+    if settings.hours_per_game <= 0:
         return True
     return settings.skip_above_hours - game.playtime_hours + TARGET_BUFFER_HOURS <= settings.hours_per_game
+
+
+def is_endless_mode(settings: Settings) -> bool:
+    return settings.hours_per_game <= 0 and settings.skip_above_hours <= 0
+
+
+class SteamSlotPool:
+    """Shared thread-safe pool enforcing Steam's 32 concurrent-app limit across all runners."""
+
+    def __init__(self, max_slots: int = STEAM_PARALLEL_LIMIT) -> None:
+        self.max_slots = max(1, int(max_slots))
+        self._lock = threading.Lock()
+        self._active: dict[int, str] = {}  # appid -> owner tag ("idle" | "achievements" | "test")
+
+    def try_acquire(self, appid: int, owner: str) -> bool:
+        with self._lock:
+            if appid in self._active or len(self._active) >= self.max_slots:
+                return False
+            self._active[appid] = owner
+            return True
+
+    def release(self, appid: int) -> None:
+        with self._lock:
+            self._active.pop(appid, None)
+
+    def counts(self) -> tuple[int, dict[str, int]]:
+        with self._lock:
+            per_owner: dict[str, int] = {}
+            for owner in self._active.values():
+                per_owner[owner] = per_owner.get(owner, 0) + 1
+            return len(self._active), per_owner
+
+    def active_appids(self) -> set[int]:
+        with self._lock:
+            return set(self._active)
 
 
 def select_games(games: Iterable[Game], done: set[int], settings: Settings) -> Selection:
@@ -94,8 +137,11 @@ def select_games(games: Iterable[Game], done: set[int], settings: Settings) -> S
             selection.skipped[SKIP_PLAYTIME].append(game)
         else:
             selection.todo.append(game)
-    # games closest to the target first, so they are finished soonest
-    selection.todo.sort(key=lambda g: (run_seconds(g, settings), g.name.lower()))
+    # games closest to the target first, so they are finished soonest (or least played in endless mode)
+    if is_endless_mode(settings):
+        selection.todo.sort(key=lambda g: (g.playtime_hours, g.name.lower()))
+    else:
+        selection.todo.sort(key=lambda g: (run_seconds(g, settings), g.name.lower()))
     return selection
 
 
@@ -175,6 +221,7 @@ class Snapshot:
     completed: dict[int, float] = field(default_factory=dict)  # appid -> seconds run, for ended games
     completed_unlocked: dict[int, int] = field(default_factory=dict)  # appid -> newly unlocked in ended jobs
     known_totals: dict[int, int] = field(default_factory=dict)  # appid -> total achievements reported by worker
+    endless: bool = False
 
     @property
     def fraction(self) -> float:
@@ -264,10 +311,11 @@ class Job:
         return self.process.poll() is None
 
     def elapsed(self) -> float:
-        return min(self.seconds, max(0.0, time.monotonic() - self.started))
+        raw = max(0.0, time.monotonic() - self.started)
+        return raw if self.seconds <= 0 else min(self.seconds, raw)
 
     def remaining(self) -> float:
-        return max(0.0, self.seconds - self.elapsed())
+        return 0.0 if self.seconds <= 0 else max(0.0, self.seconds - self.elapsed())
 
     def request_stop(self) -> None:
         try:
@@ -291,7 +339,8 @@ class Scheduler:
                  dll: Optional[str] = None, seconds: Optional[float] = None,
                  done_file: Optional[Path] = None, remember: bool = True, mode: str = MODE_IDLE,
                  on_cleanup: Optional[Callable[[set[int]], None]] = None,
-                 cleanup_delay: float = 3.0) -> None:
+                 cleanup_delay: float = 3.0, slot_pool: Optional[SteamSlotPool] = None,
+                 allow_achievements: Optional[bool] = None) -> None:
         self.pending = list(games)
         self.total = len(games)
         self.settings = settings
@@ -305,6 +354,8 @@ class Scheduler:
         self.remember = remember
         self.on_cleanup = on_cleanup
         self.cleanup_delay = max(0.0, cleanup_delay)
+        self.slot_pool = slot_pool
+        self.allow_achievements = allow_achievements
         self._cleanup_queue: dict[int, float] = {}  # appid -> earliest monotonic time to clean
         self.jobs: list[Job] = []
         self.history: list[tuple[str, str, str]] = []
@@ -372,10 +423,11 @@ class Scheduler:
             completed = dict(self.completed)
             completed_unlocked = dict(self.completed_unlocked)
             known_totals = dict(self.known_totals)
-        remaining = estimate_remaining([j.remaining for j in running],
-                                       [self.seconds_for(g) for g in pending], self.parallel_limit)
+        endless = (self.fixed_seconds is None and self.mode != MODE_ACHIEVEMENTS and is_endless_mode(self.settings))
+        remaining = 0.0 if endless else estimate_remaining([j.remaining for j in running],
+                                                           [self.seconds_for(g) for g in pending], self.parallel_limit)
         return Snapshot(running, pending, history, finished, self.total, remaining,
-                        completed, completed_unlocked, known_totals)
+                        completed, completed_unlocked, known_totals, endless=endless)
 
     # -- internals -----------------------------------------------------------
     def _notify(self) -> None:
@@ -392,6 +444,8 @@ class Scheduler:
                     still.append(job)
                     continue
                 job.finish()
+                if self.slot_pool is not None:
+                    self.slot_pool.release(job.game.appid)
                 if self.mode != MODE_ACHIEVEMENTS and job.state != "starting":
                     self.completed[job.game.appid] = self.completed.get(job.game.appid, 0.0) + job.elapsed()
                 detail = ""
@@ -447,13 +501,23 @@ class Scheduler:
     def _fill(self) -> None:
         with self._lock:
             started = False
-            while self.pending and len(self.jobs) < self.parallel_limit and not self._stop.is_set():
-                game = self.pending.pop(0)
+            idx = 0
+            while idx < len(self.pending) and len(self.jobs) < self.parallel_limit and not self._stop.is_set():
+                game = self.pending[idx]
+                if self.slot_pool is not None and not self.slot_pool.try_acquire(game.appid, self.mode):
+                    # Either the shared 32-slot Steam pool is full or another runner is currently using this AppID
+                    total_active, _ = self.slot_pool.counts()
+                    if total_active >= self.slot_pool.max_slots:
+                        break
+                    idx += 1
+                    continue
+                self.pending.pop(idx)
                 try:
                     ach_only = self.mode == MODE_ACHIEVEMENTS
                     already_100 = (game.achievements_total is not None and game.achievements_total > 0
                                    and game.achievements_unlocked >= game.achievements_total)
-                    want_ach = self.settings.unlock_achievements and game.has_achievements and not already_100
+                    allow_ach = self.settings.unlock_achievements if self.allow_achievements is None else self.allow_achievements
+                    want_ach = allow_ach and game.has_achievements and not already_100
                     self.jobs.append(Job(game, self.seconds_for(game), want_ach,
                                          self.dll, self._stop_dir, self._on_line,
                                          achievements_only=ach_only,
@@ -461,6 +525,8 @@ class Scheduler:
                                          achievements_delay=self.settings.achievements_delay_seconds))
                     started = True
                 except OSError as exc:
+                    if self.slot_pool is not None:
+                        self.slot_pool.release(game.appid)
                     self.log(f"{game.name}: could not start worker: {exc}")
                     self.finished += 1
         if started:
