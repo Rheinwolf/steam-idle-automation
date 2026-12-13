@@ -106,21 +106,8 @@ jobs:
             choco install innosetup -y --no-progress
           }
 
-      - name: Build Portable EXE and Windows Installer
-        run: python packaging/build.py
-
-      - name: Smoke-test executables
-        shell: pwsh
-        run: |
-          $v = "${{ needs.release.outputs.version }}"
-          $env:SteamAppId = "480"
-          $env:SteamGameId = "480"
-          foreach ($exe in @("dist\SteamIdleAutomation-v$v-portable.exe", "dist\SteamIdleAutomation\SteamIdleAutomation.exe")) {
-            $out = & $exe --worker --appid 480 --minutes 1 --dll "C:\nonexistent\steam_api64.dll" 2>&1 | Out-String
-            if ($LASTEXITCODE -ne 2 -or $out -notmatch "STATUS starting") {
-              throw "Smoke test failed for $exe (exit=$LASTEXITCODE, out=$out)"
-            }
-          }
+      - name: Build and smoke-test Portable EXE and Windows Installer
+        run: python packaging/build.py --smoke-test
 
       - name: Upload Windows executables to release
         shell: bash
@@ -128,4 +115,4 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           tag="v${{ needs.release.outputs.version }}"
-          gh release upload "$tag" dist/SteamIdleAutomation-v*.exe --clobber
+          gh release upload "$tag" "dist/SteamIdleAutomation-v${{ needs.release.outputs.version }}-portable.exe" "dist/SteamIdleAutomation-v${{ needs.release.outputs.version }}-setup.exe" --clobber
