@@ -4,6 +4,20 @@
 
 Bu projedeki tüm önemli değişiklikler bu dosyada belgelenir. Biçim [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) standardını izler ve proje [Anlamsal Sürümleme](https://semver.org/lang/tr/) kullanır.
 
+## [0.8.0] – 2026-12-13
+
+### Eklendi
+- Yerel Steam istemci önbellek okuyucusu (`appcache/appinfo.vdf`, `appcache/packageinfo.vdf` ve `userdata/<id>/config/localconfig.vdf`): Steam Web API'nin atladığı ücretsiz lisansları, hiç oynanmamış veya az oynanmış oyunları ve sahip olunan uygulama/araçları gerçek yerel oynama süreleri ve başarım bilgileriyle birlikte bulur.
+- Kullanıma hazır Windows çalıştırılabilir dosyaları – Python kurulumu gerektirmez:
+  - **Taşınabilir (Portable)** (`SteamIdleAutomation-v0.8.0-portable.exe`): ayarları, ilerlemeyi ve günlüğü hemen yanına kaydeden tek bağımsız `.exe`.
+  - **Kurulum (Installer)** (`SteamIdleAutomation-v0.8.0-setup.exe`): Başlat Menüsü kısayolu, isteğe bağlı masaüstü kısayolu, kaldırıcı ve `%APPDATA%\Steam Idle Automation` içinde düzenli veri saklama sunan Inno Setup kurulumu.
+- Kurulu Steam oyunlarınızdan otomatik `steam_api64.dll` bulma (başarım destekli modern 64-bit DLL tercih edilir; programın yanına elle koyulan DLL hâlâ önceliklidir).
+- Uygulama simgesi (`assets/icon.ico`), yerel derleme betiği (`packaging/build.py`) ve GitHub Actions üzerinde otomatik Windows sürüm derlemeleri.
+
+### Değiştirildi
+- Paketlenmiş `.exe` dosyaları arka plan işçilerini `python -m steam_idle.worker` yerine `--worker` ile başlatır.
+- Günlükteki kütüphane özeti artık yalnızca kurulu olanları değil, yerel olarak bulunan tüm uygulama ve araçları sayar.
+
 ## [0.7.0] – 2026-12-13
 
 ### Eklendi

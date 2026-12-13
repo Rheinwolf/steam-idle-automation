@@ -4,6 +4,20 @@
 
 Alle noemenswaardige wijzigingen in dit project worden in dit bestand vastgelegd. Het formaat volgt [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/) en het project gebruikt [Semantic Versioning](https://semver.org/lang/nl/).
 
+## [0.8.0] – 2026-12-13
+
+### Toegevoegd
+- Lokale lezer voor de Steam-clientcache (`appcache/appinfo.vdf`, `appcache/packageinfo.vdf` en `userdata/<id>/config/localconfig.vdf`): vindt gratis licenties, ongespeelde of kort gespeelde games en apps/tools die de Steam Web API weglaat, inclusief echte lokale speeltijd en achievement-informatie.
+- Kant-en-klare Windows-uitvoerbare bestanden – geen Python-installatie meer nodig:
+  - **Portable** (`SteamIdleAutomation-v0.8.0-portable.exe`): één losse `.exe` die instellingen, voortgang en logboek naast zichzelf opslaat.
+  - **Installer** (`SteamIdleAutomation-v0.8.0-setup.exe`): Inno Setup-installatieprogramma met Startmenu-snelkoppeling, optioneel bureaubladpictogram, verwijderprogramma en gebruikersgegevens netjes in `%APPDATA%\Steam Idle Automation`.
+- Automatische detectie van `steam_api64.dll` in geïnstalleerde Steam-games (met voorkeur voor een moderne 64-bits DLL met achievement-ondersteuning; een handmatig naast het programma geplaatste DLL heeft nog steeds voorrang).
+- App-pictogram (`assets/icon.ico`), lokaal buildscript (`packaging/build.py`) en automatische Windows-builds in GitHub Actions.
+
+### Gewijzigd
+- Verpakte `.exe`-bestanden starten achtergrondworkers via `--worker` in plaats van `python -m steam_idle.worker`.
+- De bibliotheeksamenvatting in het logboek telt nu alle lokaal gevonden apps en tools, niet alleen de geïnstalleerde.
+
 ## [0.7.0] – 2026-12-13
 
 ### Toegevoegd

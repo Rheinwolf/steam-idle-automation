@@ -4,6 +4,20 @@
 
 Wszystkie istotne zmiany w tym projekcie są dokumentowane w tym pliku. Format jest zgodny z [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), a projekt stosuje [wersjonowanie semantyczne](https://semver.org/lang/pl/).
 
+## [0.8.0] – 2026-12-13
+
+### Dodano
+- Lokalny czytnik pamięci podręcznej klienta Steam (`appcache/appinfo.vdf`, `appcache/packageinfo.vdf` i `userdata/<id>/config/localconfig.vdf`): wykrywa darmowe licencje, gry nieuruchamiane lub z niewielkim czasem gry oraz posiadane aplikacje/narzędzia pomijane przez Steam Web API – wraz z rzeczywistym lokalnym czasem gry i danymi o osiągnięciach.
+- Gotowe pliki wykonywalne dla Windows – bez konieczności instalowania Pythona:
+  - **Portable** (`SteamIdleAutomation-v0.8.0-portable.exe`): pojedynczy samodzielny plik `.exe`, zapisujący ustawienia, postęp i dziennik obok siebie.
+  - **Instalator** (`SteamIdleAutomation-v0.8.0-setup.exe`): instalator Inno Setup ze skrótem w menu Start, opcjonalnym skrótem na pulpicie, deinstalatorem i zapisem danych użytkownika w `%APPDATA%\Steam Idle Automation`.
+- Automatyczne wyszukiwanie `steam_api64.dll` w zainstalowanych grach Steam (z preferencją dla nowoczesnej 64-bitowej biblioteki DLL z obsługą osiągnięć; ręcznie skopiowana DLL obok programu nadal ma pierwszeństwo).
+- Ikona aplikacji (`assets/icon.ico`), lokalny skrypt budowania (`packaging/build.py`) oraz automatyczne kompilacje Windows w GitHub Actions.
+
+### Zmieniono
+- Spakowane pliki `.exe` uruchamiają procesy robocze w tle przez `--worker` zamiast `python -m steam_idle.worker`.
+- Podsumowanie biblioteki w dzienniku zlicza teraz wszystkie lokalnie wykryte aplikacje i narzędzia, nie tylko zainstalowane.
+
 ## [0.7.0] – 2026-12-13
 
 ### Dodano

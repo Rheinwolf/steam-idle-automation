@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
 from steam_idle import worker  # noqa: E402
-from steam_idle.steamworks import Steamworks, SteamworksError, find_dll  # noqa: E402
+from steam_idle.steamworks import Steamworks, SteamworksError, _is_pe64, find_dll, find_steam_dll  # noqa: E402
 
 SOURCE = ROOT / "tests" / "fake_steam" / "fake_steam_api.c"
 CC = shutil.which("gcc") or shutil.which("cc")
@@ -141,6 +141,42 @@ class ArgumentTests(unittest.TestCase):
 
     def test_format_duration(self):
         self.assertEqual(worker.format_duration(3725), "1:02:05")
+
+
+class AutoDllDiscoveryTests(unittest.TestCase):
+    @staticmethod
+    def _fake_pe(machine: int, payload: bytes = b"") -> bytes:
+        header = bytearray(0x40)
+        header[:2] = b"MZ"
+        header[0x3C:0x40] = (0x40).to_bytes(4, "little")
+        pe = b"PE\x00\x00" + machine.to_bytes(2, "little") + b"\x00" * 16
+        return bytes(header) + pe + payload
+
+    def test_find_steam_dll_prefers_modern_64bit(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            steam = Path(tmp) / "Steam"
+            # 1) 32-bit DLL should be ignored
+            g1 = steam / "steamapps" / "common" / "AAA_32bit"
+            g1.mkdir(parents=True)
+            (g1 / "steam_api64.dll").write_bytes(self._fake_pe(0x014C, b"SteamAPI_InitFlat"))
+            # 2) Legacy 64-bit DLL (valid fallback)
+            g2 = steam / "steamapps" / "common" / "BBB_Legacy"
+            g2.mkdir(parents=True)
+            legacy_dll = g2 / "steam_api64.dll"
+            legacy_dll.write_bytes(self._fake_pe(0x8664, b"SteamAPI_Init"))
+            # 3) Modern 64-bit DLL (preferred)
+            g3 = steam / "steamapps" / "common" / "CCC_Modern" / "bin"
+            g3.mkdir(parents=True)
+            modern_dll = g3 / "steam_api64.dll"
+            modern_dll.write_bytes(self._fake_pe(0x8664, b"SteamAPI_InitFlat\x00SteamAPI_ISteamUserStats_v013"))
+
+            self.assertFalse(_is_pe64(g1 / "steam_api64.dll"))
+            self.assertTrue(_is_pe64(legacy_dll))
+            self.assertEqual(find_steam_dll(steam), modern_dll)
+
+            # Without modern DLL, falls back to valid 64-bit legacy DLL
+            modern_dll.unlink()
+            self.assertEqual(find_steam_dll(steam), legacy_dll)
 
 
 if __name__ == "__main__":

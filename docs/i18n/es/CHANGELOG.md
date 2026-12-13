@@ -4,6 +4,20 @@
 
 Todos los cambios relevantes de este proyecto se documentan en este archivo. El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
+## [0.8.0] – 2026-12-13
+
+### Añadido
+- Lector local de la caché del cliente de Steam (`appcache/appinfo.vdf`, `appcache/packageinfo.vdf` y `userdata/<id>/config/localconfig.vdf`): encuentra licencias gratuitas, juegos sin jugar o con pocos minutos y aplicaciones/herramientas que la Steam Web API omite, junto con su tiempo de juego local real y datos de logros.
+- Ejecutables de Windows listos para usar – sin necesidad de instalar Python:
+  - **Portable** (`SteamIdleAutomation-v0.8.0-portable.exe`): un único `.exe` independiente que guarda la configuración, el progreso y el registro junto a sí mismo.
+  - **Instalador** (`SteamIdleAutomation-v0.8.0-setup.exe`): instalador Inno Setup con entrada en el menú Inicio, acceso directo opcional en el escritorio, desinstalador y almacenamiento limpio en `%APPDATA%\Steam Idle Automation`.
+- Detección automática de `steam_api64.dll` en tus juegos de Steam instalados (prefiriendo una DLL moderna de 64 bits con soporte de logros; una DLL colocada manualmente junto al programa sigue teniendo prioridad).
+- Icono de la aplicación (`assets/icon.ico`), script de compilación local (`packaging/build.py`) y compilación automática para Windows en GitHub Actions.
+
+### Cambiado
+- Los ejecutables empaquetados inician los procesos en segundo plano mediante `--worker` en lugar de `python -m steam_idle.worker`.
+- El resumen de la biblioteca en el registro ahora cuenta todas las aplicaciones y herramientas detectadas localmente, no solo las instaladas.
+
 ## [0.7.0] – 2026-12-13
 
 ### Añadido

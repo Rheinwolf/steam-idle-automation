@@ -18,11 +18,14 @@ from __future__ import annotations
 
 import ctypes
 import os
+import struct
 import sys
 import time
 from ctypes import POINTER, c_bool, c_char_p, c_int, c_uint32, c_void_p, create_string_buffer
 from pathlib import Path
 from typing import Callable, Optional
+
+from .config import DATA_DIR, app_dir
 
 DLL_NAMES = ("steam_api64.dll", "steam_api.dll", "libsteam_api.so", "libsteam_api.dylib")
 USER_STATS_VERSIONS = ("v013", "v012", "v011", "v010")
@@ -40,11 +43,77 @@ class SteamworksError(RuntimeError):
     """Raised when the Steamworks library cannot be loaded or initialized."""
 
 
-def find_dll(explicit: Optional[str] = None) -> Path:
+def _is_pe64(path: Path) -> bool:
+    """True when ``path`` is a 64-bit (AMD64) Windows PE binary."""
+    try:
+        with path.open("rb") as fh:
+            dos = fh.read(64)
+            if len(dos) < 64 or dos[:2] != b"MZ":
+                return False
+            (pe_off,) = struct.unpack_from("<I", dos, 0x3C)
+            fh.seek(pe_off)
+            pe = fh.read(6)
+            if len(pe) < 6 or pe[:4] != b"PE\x00\x00":
+                return False
+            (machine,) = struct.unpack_from("<H", pe, 4)
+            return machine == 0x8664
+    except OSError:
+        return False
+
+
+def _has_modern_exports(path: Path) -> bool:
+    """Prefer DLLs with SteamAPI_InitFlat + ISteamUserStats exports (modern SDK)."""
+    try:
+        blob = path.read_bytes()
+    except OSError:
+        return False
+    return b"SteamAPI_InitFlat" in blob and b"SteamAPI_ISteamUserStats_" in blob
+
+
+def find_steam_dll(steam_folder: Optional[Path], max_candidates: int = 12) -> Optional[Path]:
+    """Search installed Steam games under ``steamapps/common`` for a 64-bit ``steam_api64.dll``."""
+    if steam_folder is None:
+        return None
+    from .library import library_folders
+
+    fallback: Optional[Path] = None
+    checked = 0
+    for lib in library_folders(steam_folder):
+        common = lib / "steamapps" / "common"
+        if not common.is_dir():
+            continue
+        # Bounded depth walk (game root + up to 3 sublevels) keeps discovery fast even with 100+ games
+        stack: list[tuple[Path, int]] = [(common, 0)]
+        while stack and checked < max_candidates:
+            folder, depth = stack.pop()
+            try:
+                entries = sorted(folder.iterdir(), key=lambda p: p.name.lower())
+            except OSError:
+                continue
+            subdirs: list[Path] = []
+            for entry in entries:
+                if entry.is_file() and entry.name.lower() == "steam_api64.dll":
+                    if not _is_pe64(entry):
+                        continue
+                    checked += 1
+                    if _has_modern_exports(entry):
+                        return entry
+                    if fallback is None:
+                        fallback = entry
+                    if checked >= max_candidates:
+                        break
+                elif depth < 3 and entry.is_dir():
+                    subdirs.append(entry)
+            for sub in reversed(subdirs):
+                stack.append((sub, depth + 1))
+    return fallback
+
+
+def find_dll(explicit: Optional[str] = None, steam_path: str = "") -> Path:
     """Return the path to the Steamworks DLL.
 
-    Search order: ``explicit`` argument, the current working directory, the
-    project root (two levels above this file) and this package's folder.
+    Search order: ``explicit`` argument, user data folder, executable/project folder,
+    current working directory, package folder, and (on Windows) installed Steam games.
     """
     if explicit:
         path = Path(explicit)
@@ -52,14 +121,24 @@ def find_dll(explicit: Optional[str] = None) -> Path:
             return path
         raise SteamworksError(f"DLL not found: {path}")
     here = Path(__file__).resolve().parent
-    for folder in (Path.cwd(), here.parent.parent, here.parent, here):
+    seen: set[Path] = set()
+    for folder in (DATA_DIR, app_dir(), Path.cwd(), here.parent.parent, here.parent, here):
+        if folder in seen:
+            continue
+        seen.add(folder)
         for name in DLL_NAMES:
             candidate = folder / name
             if candidate.is_file():
                 return candidate
+    if sys.platform == "win32":
+        from .library import find_steam_folder
+
+        found = find_steam_dll(find_steam_folder(steam_path))
+        if found is not None:
+            return found
     raise SteamworksError(
         "steam_api64.dll not found. Copy it from any installed game folder "
-        "(Steam\\steamapps\\common\\<game>) next to start.bat."
+        "(Steam\\steamapps\\common\\<game>) next to the program."
     )
 
 
