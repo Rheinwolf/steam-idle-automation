@@ -4,13 +4,13 @@
 
 A small Windows tool with a graphical interface (Python + Tkinter) that works through **your own** Steam library and lets Steam count playtime for each game – without actually starting the game.
 
-> ⚠️ **Status: beta (v0.8.2).** Ready-to-use Windows executables (Installer & Portable `.exe`) and the full local Steam library scan are ready. Final polish and a full manual follow in v1.0.0 – see the [Roadmap](#roadmap).
+> ⚠️ **Status: beta (v0.9.0).** Ready-to-use Windows executables (Installer & Portable `.exe`), complete local Steam library scan, achievement pacing and shared `Documents\Steam Idle Automation` settings are ready. Final polish and a full manual follow in v1.0.0 – see the [Roadmap](#roadmap).
 
 ## What it will do
 
 - Loads your complete Steam library from both the Steam Web API (`IPlayerService/GetOwnedGames`) and your local Steam client cache (`appinfo.vdf`, `packageinfo.vdf`, `localconfig.vdf`) – including unplayed/low-playtime free licenses, apps and tools that the Web API omits.
 - Starts one invisible background process per game. The process registers with Steam under the game's AppID through `steam_api64.dll` (Steamworks Flat API via `ctypes`), so Steam shows the game as "running" and counts playtime.
-- **Optional:** unlocks all achievements of the game (**off by default**).
+- **Optional:** unlocks achievements of a game (**off by default**) – configurable maximum per game and delay in seconds between unlocks.
 - Runs each game for an adjustable time (default: 12 hours), then shuts it down cleanly.
 - Up to 30 games at the same time (Steam's limit is 32), adjustable.
 - Skips games that are already done (progress is saved, so you can stop and continue later), games above a playtime limit, and an exclusion list (by default multiplayer/anti-cheat games such as CS2, Dota 2, TF2, PUBG, Apex Legends, Rust, Rainbow Six Siege and GTA V).
@@ -27,9 +27,10 @@ A small Windows tool with a graphical interface (Python + Tkinter) that works th
 ## Installation (step by step)
 
 1. **Download:** Open [Releases](https://github.com/Rheinwolf/steam-idle-automation/releases) and pick either:
-   - **Installer (`SteamIdleAutomation-v…-setup.exe`)** – installs to Windows with Start Menu entry and uninstaller (stores settings in `%APPDATA%\Steam Idle Automation`), or
-   - **Portable (`SteamIdleAutomation-v…-portable.exe`)** – single `.exe`, no installation needed (stores settings right next to the `.exe`), or
+   - **Installer (`SteamIdleAutomation-v…-setup.exe`)** – installs to Windows with Start Menu entry and uninstaller, or
+   - **Portable (`SteamIdleAutomation-v…-portable.exe`)** – single `.exe`, no installation needed, or
    - **Source ZIP** – extract and run `start.bat` with Python.
+   *(By default all variants share `Documents\Steam Idle Automation` for settings and progress – you can switch to a local portable folder, `AppData` or a custom folder under **Settings**.)*
 2. **Get your API key:** Open <https://steamcommunity.com/dev/apikey>, log in, enter `localhost` as domain name, accept the terms and click **Register**. Keep the key secret.
 3. **Find your SteamID64:** In the Steam client, click your name (top right) → **Account details**. The 17-digit number starting with `7656119…` is your SteamID64.
 4. **Start:** Launch **Steam Idle Automation** (or double-click `start.bat`). Enter your API key and SteamID64, click **Save** to load your full library, click **Test (2 min)** to verify Steam shows the test game as running, and finally **Start**. You can close the window at any time – running games are stopped cleanly and the next start continues where you left off.
@@ -46,6 +47,7 @@ A small Windows tool with a graphical interface (Python + Tkinter) that works th
 | 0.6.0 | “Achievements only” mode: unlock achievements without idling playtime | ✅ |
 | 0.7.0 | Whole library: free licenses, installed apps/tools, own AppIDs, filters, library-wide progress | ✅ |
 | 0.8.0 | Complete local Steam library (`appinfo.vdf` / `packageinfo.vdf` / `localconfig.vdf`), auto `steam_api64.dll`, Portable & Installer `.exe` | ✅ |
+| 0.9.0 | Achievement pacing (max per game + delay in seconds) & selectable shared data folder (`Documents\Steam Idle Automation`) | ✅ |
 | 1.0.0 | Polishing and full manual | ⏳ |
 
 ## For developers

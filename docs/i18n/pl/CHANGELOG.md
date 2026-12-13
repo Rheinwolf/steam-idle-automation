@@ -4,6 +4,17 @@
 
 Wszystkie istotne zmiany w tym projekcie są dokumentowane w tym pliku. Format jest zgodny z [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), a projekt stosuje [wersjonowanie semantyczne](https://semver.org/lang/pl/).
 
+## [0.9.0] – 2026-12-13
+
+### Dodano
+- Regulacja tempa odblokowywania osiągnięć (zarówno w trybie **Tylko osiągnięcia**, jak i podczas zbierania czasu):
+  - **Maks. na grę** (`--achievements-max`, `0 = wszystkie`): ogranicza liczbę osiągnięć odblokowywanych na grę w jednym przebiegu; gry z pozostałymi osiągnięciami nie są oznaczane jako ukończone w `achievements_done.json`.
+  - **Odstęp (sek.)** (`--achievements-delay`, `0 = natychmiast`): czeka określoną liczbę sekund między osiągnięciami i wywołuje `StoreStats()` po każdym z osobna, zapewniając osobne znaczniki czasu przy natychmiastowej reakcji na Stop.
+- Wybierany wspólny **Folder danych** w Ustawieniach (domyślnie: `Documents\Steam Idle Automation` – wspólny dla Instalatora, Portable `.exe` i wersji ze źródeł): **Dokumenty (wspólny)**, **Obok programu (portable)**, **AppData** lub **Własny folder…** z przyciskami **Przeglądaj** i **Otwórz** oraz automatycznym importem istniejących plików.
+
+### Zmieniono
+- Zakładka Ustawienia jest teraz przewijana, dzięki czemu przyciski Zapisz i Resetuj są zawsze dostępne na mniejszych ekranach i przy wysokim skalowaniu DPI.
+
 ## [0.8.2] – 2026-12-13
 
 ### Naprawiono

@@ -2,6 +2,17 @@
 
 All notable changes to this project are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.9.0] – 2026-12-13
+
+### Added
+- Achievement pacing settings (for both **Achievements only** and playtime idling):
+  - **Max. per game** (`--achievements-max`, `0 = all`): cap how many achievements are unlocked per game in one run. Games with remaining locked achievements are not marked done in `achievements_done.json`, so the next run continues cleanly.
+  - **Delay (sec.)** (`--achievements-delay`, `0 = instant`): wait a configurable number of seconds between each unlocked achievement, calling `StoreStats()` after every individual unlock so Steam records distinct timestamps while Stop still reacts immediately.
+- Selectable shared **Data folder** in Settings (default: `Documents\Steam Idle Automation` – shared across Installer, Portable `.exe` and source runs), switchable between **Documents (shared)**, **Next to program (portable)**, **AppData**, and **Custom folder…** with **Browse…** and **Open** buttons. Existing `config.json` / `done.json` / `achievements_done.json` files are imported automatically on first start without deleting originals.
+
+### Changed
+- The Settings tab is now scrollable so Save and Reset remain reachable on smaller screens or high Windows DPI scaling.
+
 ## [0.8.2] – 2026-12-13
 
 ### Fixed

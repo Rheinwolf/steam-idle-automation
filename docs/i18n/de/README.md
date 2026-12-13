@@ -6,13 +6,13 @@
 
 Ein kleines Windows-Tool mit grafischer Oberfläche (Python + Tkinter), das **deine eigene** Steam-Bibliothek abarbeitet und Steam für jedes Spiel Spielzeit zählen lässt – ohne dass das Spiel wirklich startet.
 
-> ⚠️ **Status: Beta (v0.8.2).** Fertige Windows-Programme (Installer & Portable-`.exe`) und der vollständige lokale Steam-Bibliotheks-Scan sind fertig. Feinschliff und vollständige Anleitung folgen in v1.0.0 – siehe [Fahrplan](#fahrplan).
+> ⚠️ **Status: Beta (v0.9.0).** Fertige Windows-Programme (Installer & Portable-`.exe`), vollständiger lokaler Bibliotheks-Scan, einstellbares Achievement-Tempo und der gemeinsame Speicherort `Dokumente\Steam Idle Automation` sind fertig. Feinschliff und vollständige Anleitung folgen in v1.0.0 – siehe [Fahrplan](#fahrplan).
 
 ## Was es können wird
 
 - Lädt deine komplette Steam-Bibliothek sowohl über die Steam Web API (`IPlayerService/GetOwnedGames`) als auch aus deinem lokalen Steam-Client-Cache (`appinfo.vdf`, `packageinfo.vdf`, `localconfig.vdf`) – inklusive ungespielter/kaum gespielter kostenloser Lizenzen, Apps und Werkzeuge, die die Web API weglässt.
 - Startet pro Spiel einen unsichtbaren Hintergrundprozess. Dieser meldet sich über `steam_api64.dll` (Steamworks Flat API per `ctypes`) mit der AppID des Spiels bei Steam an, sodass Steam das Spiel als „läuft“ anzeigt und Spielzeit zählt.
-- **Optional:** schaltet alle Achievements des Spiels frei (**standardmäßig aus**).
+- **Optional:** schaltet Achievements eines Spiels frei (**standardmäßig aus**) – mit einstellbarer Höchstzahl pro Spiel und Sekunden-Abstand zwischen jedem Unlock.
 - Lässt jedes Spiel eine einstellbare Zeit laufen (Standard: 12 Stunden) und beendet es dann sauber.
 - Bis zu 30 Spiele gleichzeitig (Steam-Limit: 32), einstellbar.
 - Überspringt bereits erledigte Spiele (der Fortschritt wird gespeichert, du kannst also abbrechen und später weitermachen), Spiele über einer Spielzeitgrenze und eine Ausschlussliste (standardmäßig Multiplayer-/Anti-Cheat-Spiele wie CS2, Dota 2, TF2, PUBG, Apex Legends, Rust, Rainbow Six Siege und GTA V).
@@ -29,9 +29,10 @@ Ein kleines Windows-Tool mit grafischer Oberfläche (Python + Tkinter), das **de
 ## Installation (Schritt für Schritt)
 
 1. **Herunterladen:** Öffne [Releases](https://github.com/Rheinwolf/steam-idle-automation/releases) und wähle eine der drei Varianten:
-   - **Installer (`SteamIdleAutomation-v…-setup.exe`)** – klassische Windows-Installation mit Startmenü-Eintrag und Deinstaller (speichert Einstellungen in `%APPDATA%\Steam Idle Automation`), oder
-   - **Portable (`SteamIdleAutomation-v…-portable.exe`)** – einzelne `.exe` ohne Installation (speichert Einstellungen direkt neben der `.exe`), oder
+   - **Installer (`SteamIdleAutomation-v…-setup.exe`)** – klassische Windows-Installation mit Startmenü-Eintrag und Deinstaller, oder
+   - **Portable (`SteamIdleAutomation-v…-portable.exe`)** – einzelne `.exe` ohne Installation, oder
    - **Quellcode-ZIP** – entpacken und `start.bat` mit Python starten.
+   *(Standardmäßig teilen sich alle Varianten `Dokumente\Steam Idle Automation` für Einstellungen und Fortschritt – unter **Einstellungen** kannst du jederzeit auf Programmordner/Portable, `AppData` oder einen eigenen Ordner wechseln.)*
 2. **API-Key holen:** Öffne <https://steamcommunity.com/dev/apikey>, melde dich an, trage als Domänenname `localhost` ein, akzeptiere die Bedingungen und klicke auf **Registrieren**. Halte den Key geheim.
 3. **SteamID64 finden:** Klicke im Steam-Client oben rechts auf deinen Namen → **Kontodetails**. Die 17-stellige Zahl, die mit `7656119…` beginnt, ist deine SteamID64.
 4. **Starten:** Starte **Steam Idle Automation** (oder doppelklicke auf `start.bat`). Trage API-Key und SteamID64 ein, klicke auf **Speichern**, um deine ganze Bibliothek zu laden, prüfe mit **Test (2 Min.)**, ob Steam das Spiel als laufend anzeigt, und klicke auf **Start**. Du kannst das Fenster jederzeit schließen – laufende Spiele werden sauber beendet, und beim nächsten Start geht es dort weiter, wo du aufgehört hast.
@@ -48,6 +49,7 @@ Ein kleines Windows-Tool mit grafischer Oberfläche (Python + Tkinter), das **de
 | 0.6.0 | Modus „Nur Achievements“: Achievements freischalten ohne Spielzeit zu sammeln | ✅ |
 | 0.7.0 | Ganze Bibliothek: kostenlose Lizenzen, installierte Apps/Werkzeuge, eigene AppIDs, Filter, Fortschritt über die ganze Bibliothek | ✅ |
 | 0.8.0 | Vollständige lokale Steam-Bibliothek (`appinfo.vdf` / `packageinfo.vdf` / `localconfig.vdf`), automatische `steam_api64.dll`-Suche, Portable- & Installer-`.exe` | ✅ |
+| 0.9.0 | Achievement-Tempo (Max. pro Spiel & Abstand in Sek.) und auswählbarer gemeinsamer Speicherort (`Dokumente\Steam Idle Automation`) | ✅ |
 | 1.0.0 | Feinschliff und vollständige Anleitung | ⏳ |
 
 ## Haftungsausschluss

@@ -4,6 +4,17 @@
 
 Todas as alterações relevantes deste projeto são documentadas neste arquivo. O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o projeto usa [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [0.9.0] – 2026-12-13
+
+### Adicionado
+- Ritmo configurável para conquistas (tanto em **Somente conquistas** quanto ao acumular horas):
+  - **Máx. por jogo** (`--achievements-max`, `0 = todas`): limita quantas conquistas são desbloqueadas por jogo por execução; jogos com conquistas restantes não são marcados como concluídos em `achievements_done.json`.
+  - **Intervalo (seg.)** (`--achievements-delay`, `0 = imediato`): aguarda os segundos definidos entre cada conquista e chama `StoreStats()` a cada desbloqueio para gerar horários distintos, respondendo imediatamente ao botão Parar.
+- **Pasta de dados** compartilhada e selecionável nas Configurações (padrão: `Documents\Steam Idle Automation`, compartilhada entre Instalador, `.exe` portátil e código-fonte), alternável entre **Documentos (compartilhada)**, **Ao lado do programa (portátil)**, **AppData** e **Pasta personalizada…** com botões **Procurar** e **Abrir** e importação automática inicial.
+
+### Alterado
+- A aba Configurações agora possui rolagem para manter Salvar e Redefinir sempre acessíveis em telas menores ou com alto DPI.
+
 ## [0.8.2] – 2026-12-13
 
 ### Corrigido

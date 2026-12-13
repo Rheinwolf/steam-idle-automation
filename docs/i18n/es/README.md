@@ -6,7 +6,7 @@
 
 Una pequeña herramienta para Windows con interfaz gráfica (Python + Tkinter) que recorre **tu propia** biblioteca de Steam y hace que Steam cuente tiempo de juego para cada juego, sin iniciar realmente el juego.
 
-> ⚠️ **Estado: beta (v0.8.2).** Ya están listos los ejecutables de Windows (instalador y `.exe` portátil) y la lectura completa de la biblioteca local de Steam. El pulido final y el manual completo llegarán en la v1.0.0; consulta la [Hoja de ruta](#hoja-de-ruta).
+> ⚠️ **Estado: beta (v0.9.0).** Ejecutables de Windows (instalador y `.exe` portátil), lectura completa de la biblioteca local, ritmo de logros y carpeta compartida `Documents\Steam Idle Automation` listos. El pulido final y el manual completo llegarán en la v1.0.0; consulta la [Hoja de ruta](#hoja-de-ruta).
 
 ## Qué hará
 
@@ -46,6 +46,7 @@ Una pequeña herramienta para Windows con interfaz gráfica (Python + Tkinter) q
 | 0.6.0 | Modo «Solo logros»: desbloquear logros sin acumular tiempo de juego | ✅ |
 | 0.7.0 | Biblioteca completa: licencias gratuitas, apps/herramientas instaladas, AppID propios, filtros, progreso global | ✅ |
 | 0.8.0 | Biblioteca local completa de Steam (`appinfo.vdf` / `packageinfo.vdf` / `localconfig.vdf`), `steam_api64.dll` automática, `.exe` portátil e instalador | ✅ |
+| 0.9.0 | Ritmo de logros (máx. por juego y espera en seg.) y carpeta de datos compartida seleccionable (`Documents\Steam Idle Automation`) | ✅ |
 | 1.0.0 | Pulido final y manual completo | ⏳ |
 
 ## Aviso legal

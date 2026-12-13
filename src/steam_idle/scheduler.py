@@ -120,7 +120,8 @@ def select_achievement_games(games: Iterable[Game], done: set[int], settings: Se
 
 def worker_command(appid: int, seconds: float, achievements: bool, dll: Optional[str],
                    stop_file: Optional[str], achievements_only: bool = False,
-                   frozen: Optional[bool] = None) -> list[str]:
+                   frozen: Optional[bool] = None, achievements_max: int = 0,
+                   achievements_delay: float = 0.0) -> list[str]:
     is_exe = bool(getattr(sys, "frozen", False)) if frozen is None else frozen
     prefix = [sys.executable, "--worker"] if is_exe else [sys.executable, "-m", "steam_idle.worker"]
     cmd = [*prefix, "--appid", str(appid),
@@ -129,6 +130,11 @@ def worker_command(appid: int, seconds: float, achievements: bool, dll: Optional
         cmd.append("--achievements-only")
     elif achievements:
         cmd.append("--achievements")
+    if achievements or achievements_only:
+        if achievements_max > 0:
+            cmd += ["--achievements-max", str(achievements_max)]
+        if achievements_delay > 0:
+            cmd += ["--achievements-delay", f"{achievements_delay:g}"]
     if dll:
         cmd += ["--dll", dll]
     if stop_file:
@@ -188,14 +194,15 @@ def estimate_remaining(running_remaining: Iterable[float], pending: Iterable[flo
     return end
 
 
-ACHIEVEMENT_LINE = re.compile(r"Achievements: (\d+) newly unlocked, (\d+) in total")
+ACHIEVEMENT_LINE = re.compile(r"Achievements: (\d+) newly unlocked, (\d+) in total(?:, (\d+) remaining)?")
 
 
 class Job:
     """One running worker process."""
 
     def __init__(self, game: Game, seconds: float, achievements: bool, dll: Optional[str],
-                 stop_dir: Path, on_line: Callable[["Job", str], None], achievements_only: bool = False) -> None:
+                 stop_dir: Path, on_line: Callable[["Job", str], None], achievements_only: bool = False,
+                 achievements_max: int = 0, achievements_delay: float = 0.0) -> None:
         self.game = game
         self.seconds = seconds
         self.started = time.monotonic()
@@ -203,13 +210,15 @@ class Job:
         self.stop_file = stop_dir / f"stop_{game.appid}"
         self.final_status: Optional[str] = None
         self.achievements: Optional[tuple[int, int]] = None  # (newly unlocked, total)
+        self.achievements_remaining: Optional[int] = None
         env = environment_for(game.appid)
         if not getattr(sys, "frozen", False):
             env["PYTHONPATH"] = str(SRC_DIR) + os.pathsep + env.get("PYTHONPATH", "")
         env["PYTHONIOENCODING"] = "utf-8"
         env["PYTHONUNBUFFERED"] = "1"
         self.process = subprocess.Popen(
-            worker_command(game.appid, seconds, achievements, dll, str(self.stop_file), achievements_only),
+            worker_command(game.appid, seconds, achievements, dll, str(self.stop_file), achievements_only,
+                           achievements_max=achievements_max, achievements_delay=achievements_delay),
             env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
             stdin=subprocess.DEVNULL, creationflags=CREATE_NO_WINDOW,
         )
@@ -223,6 +232,7 @@ class Job:
             found = ACHIEVEMENT_LINE.search(line)
             if found:
                 self.achievements = (int(found.group(1)), int(found.group(2)))
+                self.achievements_remaining = int(found.group(3)) if found.group(3) is not None else 0
             if " STATUS " in f" {line} ":
                 parts = line.split("STATUS ", 1)[1].split()
                 if parts:
@@ -317,6 +327,9 @@ class Scheduler:
         if self.fixed_seconds is not None:
             return self.fixed_seconds
         if self.mode == MODE_ACHIEVEMENTS:
+            if self.settings.achievements_delay_seconds > 0:
+                est_count = self.settings.achievements_max if self.settings.achievements_max > 0 else 10
+                return max(ACHIEVEMENT_SECONDS, est_count * self.settings.achievements_delay_seconds + 5.0)
             return ACHIEVEMENT_SECONDS
         return run_seconds(game, self.settings)
 
@@ -356,8 +369,12 @@ class Scheduler:
                 self.history.append((job.game.name, job.final_status or "error", detail))
                 if job.final_status == "finished":
                     self.finished += 1
-                    complete = (self.fixed_seconds is not None or self.mode == MODE_ACHIEVEMENTS
-                                or reaches_target(job.game, self.settings))
+                    if self.fixed_seconds is not None:
+                        complete = True
+                    elif self.mode == MODE_ACHIEVEMENTS:
+                        complete = job.achievements_remaining in (None, 0)
+                    else:
+                        complete = reaches_target(job.game, self.settings)
                     if self.remember and complete:
                         self.done.add(job.game.appid)
                         if self.done_file is not None:
@@ -381,7 +398,9 @@ class Scheduler:
                 try:
                     self.jobs.append(Job(game, self.seconds_for(game), self.settings.unlock_achievements,
                                          self.dll, self._stop_dir, self._on_line,
-                                         achievements_only=self.mode == MODE_ACHIEVEMENTS))
+                                         achievements_only=self.mode == MODE_ACHIEVEMENTS,
+                                         achievements_max=self.settings.achievements_max,
+                                         achievements_delay=self.settings.achievements_delay_seconds))
                     started = True
                 except OSError as exc:
                     self.log(f"{game.name}: could not start worker: {exc}")

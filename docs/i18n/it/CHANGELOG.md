@@ -4,6 +4,17 @@
 
 Tutte le modifiche rilevanti a questo progetto sono documentate in questo file. Il formato segue [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/) e il progetto usa il [Versionamento Semantico](https://semver.org/lang/it/).
 
+## [0.9.0] – 2026-12-13
+
+### Aggiunto
+- Ritmo configurabile degli achievement (sia per **Solo achievement** sia per il tempo di gioco):
+  - **Max. per gioco** (`--achievements-max`, `0 = tutti`): limita quanti achievement sbloccare per gioco in una sessione; i giochi con achievement ancora bloccati non vengono segnati come completati in `achievements_done.json`.
+  - **Intervallo (sec.)** (`--achievements-delay`, `0 = istantaneo`): attende i secondi impostati tra uno sblocco e l'altro chiamando `StoreStats()` dopo ogni singolo achievement per ottenere timestamp separati, con arresto immediato.
+- **Cartella dati** condivisa e selezionabile nelle Impostazioni (predefinita: `Documents\Steam Idle Automation`, condivisa tra installer, `.exe` portatile e sorgenti), scegliendo tra **Documenti (condivisa)**, **Accanto al programma (portatile)**, **AppData** e **Cartella personalizzata…** con pulsanti **Sfoglia** e **Apri** e importazione automatica iniziale.
+
+### Modificato
+- La scheda Impostazioni è ora scorrevole così Salva e Ripristina restano sempre raggiungibili anche su schermi piccoli o con DPI elevato.
+
 ## [0.8.2] – 2026-12-13
 
 ### Corretto

@@ -4,6 +4,17 @@
 
 Bu projedeki tüm önemli değişiklikler bu dosyada belgelenir. Biçim [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) standardını izler ve proje [Anlamsal Sürümleme](https://semver.org/lang/tr/) kullanır.
 
+## [0.9.0] – 2026-12-13
+
+### Eklendi
+- Ayarlanabilir başarım hızı (hem **Yalnızca başarımlar** hem de oynama süresi modu için):
+  - **Oyun başına en fazla** (`--achievements-max`, `0 = hepsi`): tek seferde oyun başına kaç başarım açılacağını sınırlar; kilitli başarımı kalan oyunlar `achievements_done.json` içine tamamlandı olarak eklenmez.
+  - **Bekleme (sn.)** (`--achievements-delay`, `0 = anında`): her başarım arasında ayarlanan saniye kadar bekler ve ayrı zaman damgaları için her açılışta `StoreStats()` çağırır; Durdur düğmesine anında yanıt verir.
+- Ayarlar'da seçilebilir ortak **Veri klasörü** (varsayılan: `Documents\Steam Idle Automation` – Kurulum, Taşınabilir `.exe` ve kaynak kod sürümleri arasında ortak): **Belgeler (ortak)**, **Programın yanında (taşınabilir)**, **AppData** veya **Özel klasör…**, **Gözat** ve **Aç** düğmeleri ile ilk çalıştırmada otomatik veri aktarımı.
+
+### Değiştirildi
+- Küçük ekranlarda veya yüksek Windows DPI ölçeklemesinde Kaydet ve Sıfırla düğmelerine her zaman erişilebilmesi için Ayarlar sekmesi artık kaydırılabilir.
+
 ## [0.8.2] – 2026-12-13
 
 ### Düzeltildi
