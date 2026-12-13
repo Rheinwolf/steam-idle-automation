@@ -283,6 +283,62 @@ class TargetTests(unittest.TestCase):
         pool.release(999)
         self.assertTrue(pool.try_acquire(1000, MODE_IDLE))
 
+    def test_auto_refresh_and_watch_settings(self):
+        s = Settings()
+        self.assertEqual(s.auto_refresh_minutes, 3)
+        self.assertTrue(s.watch_for_new_games)
+        self.assertEqual(s.validate(), [])
+        self.assertEqual(Settings(auto_refresh_minutes=0).validate(), [])
+        self.assertEqual(Settings(auto_refresh_minutes=1440).validate(), [])
+        self.assertIn("auto_refresh_minutes", Settings(auto_refresh_minutes=-1).validate())
+        self.assertIn("auto_refresh_minutes", Settings(auto_refresh_minutes=9999).validate())
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "config.json"
+            save_settings(Settings(auto_refresh_minutes=9999, watch_for_new_games=False), path)
+            loaded = load_settings(path)
+            self.assertEqual(loaded.auto_refresh_minutes, 1440)
+            self.assertFalse(loaded.watch_for_new_games)
+
+    def test_scheduler_watch_mode_standby_enqueue_and_stop(self):
+        # watch_mode=False exits immediately when empty
+        s_off = Scheduler([], Settings(), set(), log=lambda m: None, on_change=lambda *a: None, watch_mode=False)
+        s_off.start()
+        s_off._thread.join(timeout=2.0)
+        self.assertFalse(s_off.is_alive())
+
+        # watch_mode=True enters Standby and waits until stop() is called
+        s_on = Scheduler([], Settings(), {50}, log=lambda m: None, on_change=lambda *a: None, watch_mode=True)
+        s_on.completed[7] = 120.0
+        s_on.completed_unlocked[7] = 3
+        comp_s, comp_u = s_on.flush_completed_deltas()
+        self.assertEqual(comp_s, {7: 120.0})
+        self.assertEqual(comp_u, {7: 3})
+        self.assertEqual(s_on.flush_completed_deltas(), ({}, {}))
+
+        # Test enqueue_games filtering (skips done, duplicates, and previously seen AppIDs) before start
+        added1 = s_on.enqueue_games([Game(50, "done"), Game(101, "new A"), Game(101, "dup A")])
+        self.assertEqual([g.appid for g in added1], [101])
+        self.assertEqual(s_on.total, 1)
+        # Re-enqueueing same AppID is ignored even if pending is emptied (prevents rotation/crash loops)
+        s_on.pending.clear()
+        added2 = s_on.enqueue_games([Game(101, "seen A"), Game(102, "new B")])
+        self.assertEqual([g.appid for g in added2], [102])
+        s_on.pending.clear()
+
+        s_on.start()
+        deadline = time.monotonic() + 2.0
+        while not s_on.is_waiting_for_games and time.monotonic() < deadline:
+            time.sleep(0.05)
+        self.assertTrue(s_on.is_alive())
+        self.assertTrue(s_on.is_waiting_for_games)
+        self.assertTrue(s_on.snapshot().waiting_for_games)
+
+        t0 = time.monotonic()
+        s_on.stop()
+        self.assertFalse(s_on.is_alive())
+        self.assertFalse(s_on.is_waiting_for_games)
+        self.assertLess(time.monotonic() - t0, 2.0)
+
 
 class FormatTests(unittest.TestCase):
     def test_formatting(self):

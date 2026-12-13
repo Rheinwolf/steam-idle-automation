@@ -6,7 +6,7 @@
 
 Uma pequena ferramenta para Windows com interface gráfica (Python + Tkinter) que percorre a **sua própria** biblioteca Steam e faz o Steam contar tempo de jogo para cada jogo – sem realmente iniciar o jogo.
 
-> ⚠️ **Status: beta (v0.2.4).** Executáveis Windows (instalador e `.exe` portátil), biblioteca local completa, visões gerais de horas e conquistas, ritmo de conquistas e pasta compartilhada prontos. Acabamento e manual completo vêm na v0.3.8 – veja o [Roteiro](#roteiro).
+> ⚠️ **Status: beta (v0.2.5).** Executáveis Windows (instalador e `.exe` portátil), biblioteca local completa, visões gerais de horas e conquistas, ritmo de conquistas e pasta compartilhada prontos. Acabamento e manual completo vêm na v0.3.8 – veja o [Roteiro](#roteiro).
 
 ## O que ela fará
 
@@ -68,6 +68,7 @@ Uma pequena ferramenta para Windows com interface gráfica (Python + Tkinter) qu
 | 0.2.2 | **Pool compartilhado de 32 slots, iniciar/parar independentes, modo `0 = desligado` / infinito e stream ao vivo de TODOS os Free Packages + cache:** Controle independente com aviso `32/32`, opção antiga removida de Extras e cache `free_cache.json` sem limite `x/50` | ✅ |
 | 0.2.3 | **ETA adaptativa nos 3 modos (`eta_stats.json`):** Tempo restante e data/hora prevista em Tempo de jogo, Conquistas e Free Packages (aprende o ritmo real ao longo de horas e dias ficando cada vez mais precisa) + ETA de escaneamento | ✅ |
 | 0.2.4 | **Tabelas virtualizadas completas (`VirtualTable`, 60 FPS para 66.000+ linhas):** Limite de 450 linhas removido – todos os Free Packages roláveis com coluna `#` e intervalo ao vivo + tabela da biblioteca virtualizada e cache `packageinfo.vdf` | ✅ |
+| 0.2.5 | **Atualização auto (início & ao vivo) + Modo Standby:** Sempre recarrega ao iniciar, atualiza periodicamente (3 min padrão) e após Free Packages, ficando em **⏸ Standby** aguardando novos jogos até clicar em Parar | ✅ |
 | 0.3.8 | Acabamento e manual completo | ⏳ |
 
 ## Aviso legal

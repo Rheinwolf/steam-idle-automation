@@ -6,7 +6,7 @@
 
 Een kleine Windows-tool met grafische interface (Python + Tkinter) die **je eigen** Steam-bibliotheek afwerkt en Steam voor elk spel speeltijd laat tellen – zonder dat het spel echt start.
 
-> ⚠️ **Status: bèta (v0.2.4).** Windows-bestanden (installer en portable `.exe`), volledige lokale bibliotheek, speeltijd- & achievements-overzicht, achievement-tempo en gedeelde map zijn klaar. Afwerking en volledige handleiding volgen in v0.3.8 – zie de [Roadmap](#roadmap).
+> ⚠️ **Status: bèta (v0.2.5).** Windows-bestanden (installer en portable `.exe`), volledige lokale bibliotheek, speeltijd- & achievements-overzicht, achievement-tempo en gedeelde map zijn klaar. Afwerking en volledige handleiding volgen in v0.3.8 – zie de [Roadmap](#roadmap).
 
 ## Wat het gaat doen
 
@@ -68,6 +68,7 @@ Een kleine Windows-tool met grafische interface (Python + Tkinter) die **je eige
 | 0.2.2 | **Gedeelde 32-slotpool, los starten/stoppen, `0 = uit` / eindeloze modus & live stream voor ALLE Free Packages + cache:** Onafhankelijke aansturing met `32/32`-waarschuwing, oude Extra-optie verwijderd en realtime `free_cache.json`-cache zonder `x/50`-limiet | ✅ |
 | 0.2.3 | **Zelflerende ETA in alle 3 modi (`eta_stats.json`):** Resterende tijd en verwachte einddatum/-tijd voor Speeltijd, Achievements & Free Packages (leert het echte ritme over uren en dagen en wordt steeds nauwkeuriger) + live scan-ETA | ✅ |
 | 0.2.4 | **Gevirtualiseerde volledige tabellen (`VirtualTable`, 60 FPS voor 66.000+ rijen):** Limiet van 450 rijen verwijderd – alle Free Packages scrollbaar met `#`-kolom en live bereik + gevirtualiseerde bibliotheektabel en `packageinfo.vdf`-cache | ✅ |
+| 0.2.5 | **Automatisch vernieuwen (start & live) + Stand-bymodus:** Ververst altijd bij start, periodiek (standaard 3 min) en na Free Packages-claims, en blijft in **⏸ Stand-by** wachten op nieuwe games tot handmatige Stop | ✅ |
 | 0.3.8 | Afwerking en volledige handleiding | ⏳ |
 
 ## Disclaimer
