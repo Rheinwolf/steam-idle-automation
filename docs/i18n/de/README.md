@@ -6,7 +6,7 @@
 
 Ein kleines Windows-Tool mit grafischer Oberfläche (Python + Tkinter), das **deine eigene** Steam-Bibliothek abarbeitet und Steam für jedes Spiel Spielzeit zählen lässt – ohne dass das Spiel wirklich startet.
 
-> ⚠️ **Status: frühe Entwicklung (v0.2.0).** Der Hintergrund-Worker ist fertig und lässt sich mit `test_worker.bat` testen (siehe Schritt 5). Die grafische Oberfläche folgt in v0.3.0 – siehe [Fahrplan](#fahrplan).
+> ⚠️ **Status: Beta (v0.3.0).** Das komplette Tool mit grafischer Oberfläche ist fertig. Feinschliff, vollständige Anleitung und eine optionale `.exe` folgen in v1.0.0 – siehe [Fahrplan](#fahrplan).
 
 ## Was es können wird
 
@@ -32,7 +32,7 @@ Ein kleines Windows-Tool mit grafischer Oberfläche (Python + Tkinter), das **de
 2. **`steam_api64.dll` besorgen:** Öffne deinen Steam-Bibliotheksordner (z. B. `C:\Program Files (x86)\Steam\steamapps\common`), suche in einem beliebigen installierten Spielordner nach `steam_api64.dll` und **kopiere** sie in den Ordner des Tools (neben `start.bat`).
 3. **API-Key holen:** Öffne <https://steamcommunity.com/dev/apikey>, melde dich an, trage als Domänenname `localhost` ein, akzeptiere die Bedingungen und klicke auf **Registrieren**. Halte den Key geheim.
 4. **SteamID64 finden:** Klicke im Steam-Client oben rechts auf deinen Namen → **Kontodetails**. Die 17-stellige Zahl, die mit `7656119…` beginnt, ist deine SteamID64.
-5. **Schnelltest (v0.2.0):** Starte Steam, doppelklicke auf `test_worker.bat` und drücke Enter, um AppID 480 zu nehmen (Spacewar, Valves kostenloses Testspiel). Zwei Minuten lang zeigt dein Steam-Profil „Spielt Spacewar“. Ab v0.3.0 startest du das komplette Tool mit `start.bat`.
+5. **Starten:** Doppelklicke auf `start.bat`. Trage API-Key und SteamID64 ein, klicke auf **Test (2 Min.)**, um zu prüfen, ob Steam das Spiel als laufend anzeigt, dann auf **Liste anzeigen**, um zu sehen, welche Spiele abgearbeitet werden und wie lange das dauert, und zum Schluss auf **Start**. Du kannst das Fenster jederzeit schließen – laufende Spiele werden sauber beendet, und beim nächsten Start geht es dort weiter, wo du aufgehört hast. `test_worker.bat` bleibt für einen schnellen Test ohne Oberfläche erhalten.
 
 ## Fahrplan
 
@@ -40,7 +40,7 @@ Ein kleines Windows-Tool mit grafischer Oberfläche (Python + Tkinter), das **de
 |---|---|---|
 | 0.1.0 | Projektgerüst, Lizenz, Dokumentation, Übersetzungen | ✅ |
 | 0.2.0 | Hintergrund-Worker (`steam_api64.dll` per `ctypes`, mehrere SDK-Versionen, optionale Achievements) | ✅ |
-| 0.3.0 | Tkinter-Oberfläche, Bibliothek laden, Filter, Warteschlange, Fortschrittsdatei, `start.bat` | ⏳ |
+| 0.3.0 | Tkinter-Oberfläche, Bibliothek laden, Filter, Warteschlange, Fortschrittsdatei, `start.bat` | ✅ |
 | 1.0.0 | Feinschliff, vollständige Anleitung, optionale `.exe` (PyInstaller) | ⏳ |
 
 ## Haftungsausschluss

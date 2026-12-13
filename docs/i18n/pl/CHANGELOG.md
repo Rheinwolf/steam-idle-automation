@@ -4,6 +4,16 @@
 
 Wszystkie istotne zmiany w tym projekcie są dokumentowane w tym pliku. Format jest zgodny z [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), a projekt stosuje [wersjonowanie semantyczne](https://semver.org/lang/pl/).
 
+## [0.3.0] – 2026-12-13
+
+### Dodano
+- Interfejs graficzny (`start.bat`): pola na klucz API (ukryty), SteamID64, godziny na grę, liczbę gier jednocześnie, limit godzin, listę wykluczeń, osiągnięcia i język; przyciski Test, Pokaż listę, Start, Stop i Wyczyść listę ukończonych; dziennik na żywo i pasek stanu.
+- Wczytywanie biblioteki przez `IPlayerService/GetOwnedGames`, łącznie z uruchamianymi grami free-to-play, z jasnymi komunikatami przy błędnym kluczu lub prywatnym profilu.
+- Kolejka do 32 gier jednocześnie, pomijająca gry ukończone, wykluczone i długo grane; postęp w `done.json`, ustawienia w `config.json`.
+- Szacowany łączny czas w widoku listy.
+- Poprawne zamykanie wszystkich gier po kliknięciu Stop i przy zamykaniu okna.
+- Pliki dziennika `steam_idle.log` (interfejs) i `test_worker.log` (skrypt testowy).
+
 ## [0.2.0] – 2026-12-13
 
 ### Dodano

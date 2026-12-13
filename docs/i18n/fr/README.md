@@ -6,7 +6,7 @@
 
 Un petit outil Windows avec interface graphique (Python + Tkinter) qui parcourt **votre propre** bibliothèque Steam et laisse Steam comptabiliser du temps de jeu pour chaque jeu – sans réellement lancer le jeu.
 
-> ⚠️ **Statut : développement précoce (v0.2.0).** Le processus d'arrière-plan est prêt et peut être testé avec `test_worker.bat` (voir l'étape 5). L'interface graphique suivra dans la v0.3.0 – voir la [Feuille de route](#feuille-de-route).
+> ⚠️ **Statut : bêta (v0.3.0).** L'outil complet avec interface graphique est prêt. Les finitions, un manuel complet et un `.exe` optionnel suivront dans la v1.0.0 – voir la [Feuille de route](#feuille-de-route).
 
 ## Ce qu'il fera
 
@@ -32,7 +32,7 @@ Un petit outil Windows avec interface graphique (Python + Tkinter) qui parcourt 
 2. **Obtenir `steam_api64.dll` :** ouvrez votre dossier de bibliothèque Steam (p. ex. `C:\Program Files (x86)\Steam\steamapps\common`), cherchez `steam_api64.dll` dans le dossier d'un jeu installé et **copiez-la** dans le dossier de l'outil (à côté de `start.bat`).
 3. **Obtenir votre clé API :** ouvrez <https://steamcommunity.com/dev/apikey>, connectez-vous, saisissez `localhost` comme nom de domaine, acceptez les conditions et cliquez sur **Enregistrer**. Gardez la clé secrète.
 4. **Trouver votre SteamID64 :** dans le client Steam, cliquez sur votre nom (en haut à droite) → **Détails du compte**. Le nombre à 17 chiffres commençant par `7656119…` est votre SteamID64.
-5. **Test rapide (v0.2.0) :** lancez Steam, double-cliquez sur `test_worker.bat` et appuyez sur Entrée pour utiliser l'AppID 480 (Spacewar, le jeu de test gratuit de Valve). Pendant deux minutes, votre profil Steam affiche « En train de jouer à Spacewar ». À partir de la v0.3.0, vous lancerez l'outil complet avec `start.bat`.
+5. **Démarrer :** double-cliquez sur `start.bat`. Saisissez votre clé API et votre SteamID64, cliquez sur **Test (2 min)** pour vérifier que Steam affiche le jeu comme en cours, puis sur **Show list** pour voir quels jeux seront traités et combien de temps cela prendra, et enfin sur **Start**. Vous pouvez fermer la fenêtre à tout moment : les jeux en cours sont arrêtés proprement et le prochain démarrage reprend là où vous vous êtes arrêté. `test_worker.bat` reste disponible pour un test rapide sans interface.
 
 ## Feuille de route
 
@@ -40,7 +40,7 @@ Un petit outil Windows avec interface graphique (Python + Tkinter) qui parcourt 
 |---|---|---|
 | 0.1.0 | Structure du projet, licence, documentation, traductions | ✅ |
 | 0.2.0 | Processus d'arrière-plan (`steam_api64.dll` via `ctypes`, plusieurs versions du SDK, succès optionnels) | ✅ |
-| 0.3.0 | Interface Tkinter, chargement de la bibliothèque, filtres, file d'attente, fichier de progression, `start.bat` | ⏳ |
+| 0.3.0 | Interface Tkinter, chargement de la bibliothèque, filtres, file d'attente, fichier de progression, `start.bat` | ✅ |
 | 1.0.0 | Finitions, manuel complet, `.exe` optionnel (PyInstaller) | ⏳ |
 
 ## Avertissement

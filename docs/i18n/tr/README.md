@@ -6,7 +6,7 @@
 
 **Kendi** Steam kütüphanenizi tek tek işleyen ve oyunu gerçekten başlatmadan Steam'in her oyun için oynama süresi saymasını sağlayan, grafik arayüzlü (Python + Tkinter) küçük bir Windows aracı.
 
-> ⚠️ **Durum: erken geliştirme (v0.2.0).** Arka plan işlemi hazır ve `test_worker.bat` ile denenebilir (5. adıma bakın). Grafik arayüz v0.3.0 sürümünde gelecek – [Yol Haritası](#yol-haritası) bölümüne bakın.
+> ⚠️ **Durum: beta (v0.3.0).** Grafik arayüzlü aracın tamamı hazır. Son rötuşlar, eksiksiz kılavuz ve isteğe bağlı `.exe` v1.0.0 sürümünde gelecek – [Yol Haritası](#yol-haritası) bölümüne bakın.
 
 ## Neler yapacak
 
@@ -32,7 +32,7 @@
 2. **`steam_api64.dll` edinin:** Steam kütüphane klasörünüzü açın (ör. `C:\Program Files (x86)\Steam\steamapps\common`), yüklü herhangi bir oyunun klasöründe `steam_api64.dll` dosyasını arayın ve aracın klasörüne (`start.bat` dosyasının yanına) **kopyalayın**.
 3. **API anahtarınızı alın:** <https://steamcommunity.com/dev/apikey> adresini açın, giriş yapın, alan adı olarak `localhost` yazın, şartları kabul edin ve **Kaydol** düğmesine tıklayın. Anahtarı gizli tutun.
 4. **SteamID64 numaranızı bulun:** Steam istemcisinde sağ üstteki adınıza tıklayın → **Hesap ayrıntıları**. `7656119…` ile başlayan 17 haneli sayı sizin SteamID64 numaranızdır.
-5. **Hızlı test (v0.2.0):** Steam'i açın, `test_worker.bat` dosyasına çift tıklayın ve AppID 480'i (Spacewar, Valve'ın ücretsiz test oyunu) kullanmak için Enter'a basın. İki dakika boyunca Steam profiliniz "Spacewar oynuyor" gösterir. v0.3.0 itibarıyla aracın tamamını `start.bat` ile başlatacaksınız.
+5. **Başlatın:** `start.bat` dosyasına çift tıklayın. API anahtarınızı ve SteamID64'ünüzü girin, Steam'in oyunu çalışıyor olarak gösterip göstermediğini kontrol etmek için **Test (2 min)** düğmesine, hangi oyunların işleneceğini ve ne kadar süreceğini görmek için **Show list** düğmesine, son olarak da **Start** düğmesine tıklayın. Pencereyi istediğiniz zaman kapatabilirsiniz – çalışan oyunlar düzgünce durdurulur ve bir sonraki başlatmada kaldığınız yerden devam edilir. `test_worker.bat`, arayüz olmadan hızlı test için kullanılmaya devam eder.
 
 ## Yol Haritası
 
@@ -40,7 +40,7 @@
 |---|---|---|
 | 0.1.0 | Proje iskeleti, lisans, belgeler, çeviriler | ✅ |
 | 0.2.0 | Arka plan işlemi (`ctypes` ile `steam_api64.dll`, birden çok SDK sürümü, isteğe bağlı başarımlar) | ✅ |
-| 0.3.0 | Tkinter arayüzü, kütüphane yükleme, filtreler, kuyruk, ilerleme dosyası, `start.bat` | ⏳ |
+| 0.3.0 | Tkinter arayüzü, kütüphane yükleme, filtreler, kuyruk, ilerleme dosyası, `start.bat` | ✅ |
 | 1.0.0 | Son rötuşlar, eksiksiz kılavuz, isteğe bağlı `.exe` (PyInstaller) | ⏳ |
 
 ## Sorumluluk reddi

@@ -1,0 +1,225 @@
+"""Chooses which games to idle and runs up to N workers at the same time."""
+
+from __future__ import annotations
+
+import math
+import os
+import subprocess
+import sys
+import tempfile
+import threading
+import time
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Callable, Iterable, Optional
+
+from .config import Settings, save_done
+from .library import Game
+from .steamworks import environment_for
+
+SRC_DIR = Path(__file__).resolve().parent.parent
+CREATE_NO_WINDOW = 0x08000000 if sys.platform == "win32" else 0
+
+# Reasons why a game is skipped
+SKIP_DONE = "done"
+SKIP_EXCLUDED = "excluded"
+SKIP_PLAYTIME = "playtime"
+
+
+@dataclass
+class Selection:
+    todo: list[Game] = field(default_factory=list)
+    skipped: dict[str, list[Game]] = field(default_factory=lambda: {SKIP_DONE: [], SKIP_EXCLUDED: [], SKIP_PLAYTIME: []})
+
+    def estimated_hours(self, settings: Settings) -> float:
+        """Games run in waves of ``max_parallel``; each wave takes ``hours_per_game``."""
+        if not self.todo:
+            return 0.0
+        waves = math.ceil(len(self.todo) / max(1, settings.max_parallel))
+        return waves * settings.hours_per_game
+
+
+def select_games(games: Iterable[Game], done: set[int], settings: Settings) -> Selection:
+    selection = Selection()
+    excluded = set(settings.excluded)
+    for game in games:
+        if game.appid in done:
+            selection.skipped[SKIP_DONE].append(game)
+        elif game.appid in excluded:
+            selection.skipped[SKIP_EXCLUDED].append(game)
+        elif settings.skip_above_hours > 0 and game.playtime_hours >= settings.skip_above_hours:
+            selection.skipped[SKIP_PLAYTIME].append(game)
+        else:
+            selection.todo.append(game)
+    return selection
+
+
+def worker_command(appid: int, seconds: float, achievements: bool, dll: Optional[str],
+                   stop_file: Optional[str]) -> list[str]:
+    cmd = [sys.executable, "-m", "steam_idle.worker", "--appid", str(appid),
+           "--minutes", f"{seconds / 60:.4f}", "--parent-pid", str(os.getpid())]
+    if achievements:
+        cmd.append("--achievements")
+    if dll:
+        cmd += ["--dll", dll]
+    if stop_file:
+        cmd += ["--stop-file", stop_file]
+    return cmd
+
+
+class Job:
+    """One running worker process."""
+
+    def __init__(self, game: Game, seconds: float, achievements: bool, dll: Optional[str],
+                 stop_dir: Path, on_line: Callable[["Job", str], None]) -> None:
+        self.game = game
+        self.stop_file = stop_dir / f"stop_{game.appid}"
+        self.final_status: Optional[str] = None
+        env = environment_for(game.appid)
+        env["PYTHONPATH"] = str(SRC_DIR) + os.pathsep + env.get("PYTHONPATH", "")
+        env["PYTHONIOENCODING"] = "utf-8"
+        env["PYTHONUNBUFFERED"] = "1"
+        self.process = subprocess.Popen(
+            worker_command(game.appid, seconds, achievements, dll, str(self.stop_file)),
+            env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+            stdin=subprocess.DEVNULL, creationflags=CREATE_NO_WINDOW,
+        )
+        self._reader = threading.Thread(target=self._read, args=(on_line,), daemon=True)
+        self._reader.start()
+
+    def _read(self, on_line) -> None:
+        assert self.process.stdout is not None
+        for raw in self.process.stdout:
+            line = raw.decode("utf-8", "replace").rstrip()
+            if " STATUS " in f" {line} ":
+                parts = line.split("STATUS ", 1)[1].split()
+                if parts and parts[0] in ("finished", "stopped", "error"):
+                    self.final_status = parts[0]
+            on_line(self, line)
+
+    def running(self) -> bool:
+        return self.process.poll() is None
+
+    def request_stop(self) -> None:
+        try:
+            self.stop_file.write_text("stop")
+        except OSError:
+            pass
+
+    def kill(self) -> None:
+        if self.running():
+            self.process.kill()
+
+    def finish(self) -> None:
+        self._reader.join(timeout=5)
+
+
+class Scheduler:
+    """Runs the selected games in the background, ``max_parallel`` at a time."""
+
+    def __init__(self, games: list[Game], settings: Settings, done: set[int],
+                 log: Callable[[str], None], on_change: Callable[[int, int, int], None],
+                 dll: Optional[str] = None, seconds: Optional[float] = None,
+                 done_file: Optional[Path] = None, remember: bool = True) -> None:
+        self.pending = list(games)
+        self.total = len(games)
+        self.settings = settings
+        self.done = done
+        self.log = log
+        self.on_change = on_change
+        self.dll = dll
+        self.seconds = seconds if seconds is not None else settings.hours_per_game * 3600
+        self.done_file = done_file
+        self.remember = remember
+        self.jobs: list[Job] = []
+        self.finished = 0
+        self._stop = threading.Event()
+        self._lock = threading.Lock()
+        self._stop_dir = Path(tempfile.mkdtemp(prefix="steam_idle_"))
+        self._thread = threading.Thread(target=self._loop, daemon=True)
+
+    # -- public ------------------------------------------------------------
+    def start(self) -> None:
+        self._thread.start()
+
+    def stop(self, wait: float = 15.0) -> None:
+        """Ask every worker to shut down cleanly; kill whatever is left after ``wait``."""
+        self._stop.set()
+        with self._lock:
+            jobs = list(self.jobs)
+        for job in jobs:
+            job.request_stop()
+        deadline = time.monotonic() + wait
+        while time.monotonic() < deadline and any(j.running() for j in jobs):
+            time.sleep(0.2)
+        for job in jobs:
+            job.kill()
+        self._thread.join(timeout=5)
+        for job in jobs:
+            try:
+                job.process.wait(timeout=5)
+            except subprocess.TimeoutExpired:
+                pass
+        self._reap()
+        self._notify()
+
+    def is_alive(self) -> bool:
+        return self._thread.is_alive()
+
+    # -- internals -----------------------------------------------------------
+    def _notify(self) -> None:
+        self.on_change(len(self.jobs), self.finished, self.total)
+
+    def _on_line(self, job: Job, line: str) -> None:
+        self.log(f"{job.game.name}: {line.split('] ', 1)[-1]}")
+
+    def _reap(self) -> None:
+        with self._lock:
+            still = []
+            for job in self.jobs:
+                if job.running():
+                    still.append(job)
+                    continue
+                job.finish()
+                if job.final_status == "finished":
+                    self.finished += 1
+                    if self.remember:
+                        self.done.add(job.game.appid)
+                        if self.done_file is not None:
+                            save_done(self.done, self.done_file)
+                        else:
+                            save_done(self.done)
+                elif job.final_status != "stopped":
+                    self.log(f"{job.game.name}: worker ended without finishing (exit code {job.process.returncode})")
+                    if not self._stop.is_set():
+                        self.finished += 1  # count it so the run can complete
+            changed = len(still) != len(self.jobs)
+            self.jobs = still
+        if changed:
+            self._notify()
+
+    def _fill(self) -> None:
+        with self._lock:
+            started = False
+            while self.pending and len(self.jobs) < self.settings.max_parallel and not self._stop.is_set():
+                game = self.pending.pop(0)
+                try:
+                    self.jobs.append(Job(game, self.seconds, self.settings.unlock_achievements,
+                                         self.dll, self._stop_dir, self._on_line))
+                    started = True
+                except OSError as exc:
+                    self.log(f"{game.name}: could not start worker: {exc}")
+                    self.finished += 1
+        if started:
+            self._notify()
+
+    def _loop(self) -> None:
+        self._notify()
+        while not self._stop.is_set():
+            self._reap()
+            self._fill()
+            if not self.pending and not self.jobs:
+                break
+            time.sleep(0.5)
+        self._reap()
+        self._notify()
