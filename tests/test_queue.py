@@ -43,7 +43,11 @@ class ConfigTests(unittest.TestCase):
         self.assertIn(730, s.excluded)
 
     def test_validate(self):
+        self.assertEqual(Settings().validate(), [])  # keyless local mode is valid
+        self.assertFalse(Settings().has_web_api)
         self.assertEqual(Settings(api_key="a" * 32, steam_id="7" * 17).validate(), [])
+        self.assertTrue(Settings(api_key="a" * 32, steam_id="7" * 17).has_web_api)
+        self.assertIn("api_key", Settings(api_key="short").validate())
         self.assertIn("steam_id", Settings(api_key="a" * 32, steam_id="123").validate())
 
     def test_parse_excluded(self):

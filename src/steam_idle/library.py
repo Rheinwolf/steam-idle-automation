@@ -134,18 +134,25 @@ def parse_achievement_progress(payload: dict) -> dict[int, tuple[int, int]]:
 
 def fetch_achievement_progress(api_key: str, steam_id: str, appids: Iterable[int],
                                batch_size: int = 100, timeout: float = 30.0,
-                               max_workers: int = 6,
+                               max_workers: int = 6, steam_path: str = "",
                                log=lambda message: None) -> dict[int, tuple[int, int]]:
-    """Fetch ``(unlocked, total)`` achievement counts in batches of 100 titles."""
+    """Fetch ``(unlocked, total)`` achievement counts via Web API batches or local Steam cache."""
     unique = list(dict.fromkeys(int(a) for a in appids if int(a) > 0))
-    if not unique or not api_key.strip() or not steam_id.strip():
+    if not unique:
         return {}
+    key = api_key.strip()
+    steam = find_steam_folder(steam_path)
+    effective_sid = steam_id.strip() or detect_local_steam_id(steam)
+    if not key or not effective_sid:
+        local = read_local_achievement_progress(steam, effective_sid)
+        return {aid: local[aid] for aid in unique if aid in local}
+
     batches = [unique[i:i + batch_size] for i in range(0, len(unique), batch_size)]
 
     def _fetch_batch(batch: list[int]) -> dict[int, tuple[int, int]]:
         params: dict[str, object] = {
-            "key": api_key.strip(),
-            "steamid": steam_id.strip(),
+            "key": key,
+            "steamid": effective_sid,
             "max_achievements": 10000,
         }
         for idx, appid in enumerate(batch):
@@ -166,6 +173,13 @@ def fetch_achievement_progress(api_key: str, steam_id: str, appids: Iterable[int
     with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
         for part in pool.map(_fetch_batch, batches):
             result.update(part)
+    # Fill any gaps (e.g. unlisted/private titles) from local Steam cache if present
+    missing = [aid for aid in unique if aid not in result]
+    if missing and steam is not None:
+        local = read_local_achievement_progress(steam, effective_sid)
+        for aid in missing:
+            if aid in local:
+                result[aid] = local[aid]
     return result
 
 
@@ -539,21 +553,218 @@ def merge_library(owned: Iterable[Game], free: Iterable[Game], installed: Iterab
     return sorted(result.values(), key=lambda g: g.name.lower())
 
 
+_LOGINUSER_BLOCK = re.compile(r'"(7656\d{13})"\s*\{')
+_MOST_RECENT_RE = re.compile(r'"MostRecent"\s+"(\d+)"', re.I)
+_TIMESTAMP_RE = re.compile(r'"Timestamp"\s+"(\d+)"', re.I)
+
+
+def detect_local_steam_id(steam: Optional[Path]) -> str:
+    """Detect the active SteamID64 from ``config/loginusers.vdf`` (or ``userdata/``)."""
+    if steam is None:
+        return ""
+    loginusers = steam / "config" / "loginusers.vdf"
+    try:
+        text = loginusers.read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        text = ""
+    candidates: list[tuple[int, int, str]] = []
+    for match in _LOGINUSER_BLOCK.finditer(text):
+        sid = match.group(1)
+        i, depth = match.end(), 1
+        while i < len(text) and depth > 0:
+            ch = text[i]
+            if ch == "{":
+                depth += 1
+            elif ch == "}":
+                depth -= 1
+            i += 1
+        block = text[match.end():i - 1]
+        mr = _MOST_RECENT_RE.search(block)
+        ts = _TIMESTAMP_RE.search(block)
+        candidates.append((1 if (mr and mr.group(1) == "1") else 0,
+                           int(ts.group(1)) if ts else 0, sid))
+    if candidates:
+        candidates.sort(reverse=True)
+        return candidates[0][2]
+
+    userdata = steam / "userdata"
+    if userdata.is_dir():
+        ud_candidates: list[tuple[float, str]] = []
+        for entry in userdata.iterdir():
+            if entry.is_dir() and entry.name.isdigit() and int(entry.name) > 0:
+                cfg = entry / "config" / "localconfig.vdf"
+                try:
+                    mtime = cfg.stat().st_mtime if cfg.is_file() else entry.stat().st_mtime
+                except OSError:
+                    mtime = 0.0
+                ud_candidates.append((mtime, str(STEAMID64_BASE + int(entry.name))))
+        if ud_candidates:
+            ud_candidates.sort(reverse=True)
+            return ud_candidates[0][1]
+    return ""
+
+
+def _skip_bvdf(buf: bytes, pos: int) -> int:
+    """Skip one nested Steam binary VDF object without allocating strings."""
+    length = len(buf)
+    while pos < length:
+        kind = buf[pos]
+        pos += 1
+        if kind in (8, 11):
+            return pos
+        pos = buf.index(b"\x00", pos) + 1
+        if kind == 0:
+            pos = _skip_bvdf(buf, pos)
+        elif kind == 1:
+            pos = buf.index(b"\x00", pos) + 1
+        elif kind in (2, 3, 4, 6):
+            pos += 4
+        elif kind == 5:
+            while pos + 1 < length and (buf[pos] or buf[pos + 1]):
+                pos += 2
+            pos += 2
+        elif kind in (7, 10):
+            pos += 8
+        else:
+            raise ValueError(f"Unsupported binary VDF field type {kind}")
+    return pos
+
+
+def _read_bvdf_skipping(buf: bytes, pos: int, skip_keys: set[str]) -> tuple[dict, int]:
+    """Parse binary VDF while skipping heavy subtrees such as localized ``display`` blocks."""
+    out: dict = {}
+    length = len(buf)
+    while pos < length:
+        kind = buf[pos]
+        pos += 1
+        if kind in (8, 11):
+            break
+        key, pos = _read_cstring(buf, pos)
+        key_l = key.lower()
+        if kind == 0:
+            if key_l in skip_keys:
+                pos = _skip_bvdf(buf, pos)
+                continue
+            val, pos = _read_bvdf_skipping(buf, pos, skip_keys)
+        elif kind == 1:
+            val, pos = _read_cstring(buf, pos)
+        elif kind == 2:
+            (val,) = struct.unpack_from("<i", buf, pos)
+            pos += 4
+        elif kind == 3:
+            (val,) = struct.unpack_from("<f", buf, pos)
+            pos += 4
+        elif kind in (4, 6):
+            (val,) = struct.unpack_from("<I", buf, pos)
+            pos += 4
+        elif kind == 5:
+            end = pos
+            while end + 1 < length and (buf[end] or buf[end + 1]):
+                end += 2
+            val = buf[pos:end].decode("utf-16-le", "replace")
+            pos = end + 2
+        elif kind == 7:
+            (val,) = struct.unpack_from("<Q", buf, pos)
+            pos += 8
+        elif kind == 10:
+            (val,) = struct.unpack_from("<q", buf, pos)
+            pos += 8
+        else:
+            raise ValueError(f"Unsupported binary VDF field type {kind}")
+        out[key_l] = val
+    return out, pos
+
+
+def read_local_achievement_progress(steam: Optional[Path], steam_id: str) -> dict[int, tuple[int, int]]:
+    """Read cached ``(unlocked, total)`` achievement counts from ``appcache/stats/*.bin``.
+
+    Used when running without a Steam Web API key (or as a fallback for titles the Web API
+    did not report). Skips localized ``display`` blocks so hundreds of schemas parse in <1 s.
+    """
+    if steam is None:
+        return {}
+    stats_dir = steam / "appcache" / "stats"
+    if not stats_dir.is_dir():
+        return {}
+    account_id = int(steam_id.strip()) - STEAMID64_BASE if steam_id.strip().isdigit() else 0
+    progress: dict[int, tuple[int, int]] = {}
+    for schema_path in stats_dir.glob("UserGameStatsSchema_*.bin"):
+        aid_str = schema_path.stem.rsplit("_", 1)[-1]
+        if not aid_str.isdigit():
+            continue
+        appid = int(aid_str)
+        try:
+            skv, _ = _read_bvdf_skipping(schema_path.read_bytes(), 0, {"display", "progress"})
+        except (OSError, ValueError, struct.error, IndexError):
+            continue
+        root = skv.get(str(appid)) or (next(iter(skv.values())) if skv else {})
+        stats_block = root.get("stats", {}) if isinstance(root, dict) else {}
+        ach_bits: dict[str, set[int]] = {}
+        if isinstance(stats_block, dict):
+            for stat_id, sdef in stats_block.items():
+                if not isinstance(sdef, dict):
+                    continue
+                bits = sdef.get("bits")
+                if isinstance(bits, dict) and bits:
+                    ach_bits[str(stat_id)] = {int(b) for b in bits if str(b).isdigit()}
+        total = sum(len(b) for b in ach_bits.values())
+        unlocked = 0
+        if total > 0 and account_id > 0:
+            user_path = stats_dir / f"UserGameStats_{account_id}_{appid}.bin"
+            if user_path.is_file():
+                try:
+                    ukv, _ = _read_bvdf(user_path.read_bytes(), 0)
+                    cache = ukv.get("cache", {}) if isinstance(ukv, dict) else {}
+                    if isinstance(cache, dict):
+                        for stat_id, valid_bits in ach_bits.items():
+                            entry = cache.get(stat_id)
+                            if isinstance(entry, dict):
+                                mask = int(entry.get("data", 0)) & 0xFFFFFFFF
+                                for bit in valid_bits:
+                                    if mask & (1 << bit):
+                                        unlocked += 1
+                except (OSError, ValueError, struct.error, IndexError):
+                    pass
+        progress[appid] = (min(unlocked, total), total)
+    return progress
+
+
 def fetch_library(api_key: str, steam_id: str, steam_path: str = "", extra_ids: Iterable[int] = (),
                   log=lambda message: None) -> list[Game]:
-    """The whole library from every source. Only the first Web API call may fail hard."""
-    owned = fetch_owned_games(api_key, steam_id)
-    try:
-        free = fetch_owned_games(api_key, steam_id, free_sub=True)
-    except LibraryError as exc:
-        log(f"Free licenses skipped: {exc}")
-        free = []
+    """The whole library from every available source.
+
+    * With API key (+ SteamID64, auto-detected from Steam if left empty): merges Steam Web API
+      cloud data with the local Steam client cache for maximum accuracy and completeness.
+    * Without API key: reads the entire library locally from the Steam client cache
+      (``appinfo.vdf``, ``packageinfo.vdf``, ``localconfig.vdf``, installed manifests).
+    """
     steam = find_steam_folder(steam_path)
+    key = api_key.strip()
+    effective_sid = steam_id.strip() or detect_local_steam_id(steam)
+    owned: list[Game] = []
+    free: list[Game] = []
+
+    if key:
+        if not effective_sid:
+            raise LibraryError("SteamID64 could not be detected – enter your 17-digit SteamID64 under Settings.")
+        owned = fetch_owned_games(key, effective_sid)
+        try:
+            free = fetch_owned_games(key, effective_sid, free_sub=True)
+        except LibraryError as exc:
+            log(f"Free licenses skipped: {exc}")
+    else:
+        if steam is None:
+            raise LibraryError(
+                "Steam folder not found and no Steam Web API key configured. "
+                "Start Steam, set the Steam folder under Settings, or enter an API key."
+            )
+        log("Local Steam mode (no API key): loading library directly from the local Steam client.")
+
     if steam is None:
         log("Steam folder not found – local library cache and installed apps are skipped.")
         local, local_playtimes, extra_names, installed = [], {}, {}, []
     else:
-        local, local_playtimes, extra_names = local_steam_library(steam, steam_id)
+        local, local_playtimes, extra_names = local_steam_library(steam, effective_sid)
         installed = installed_apps(steam)
     return merge_library(owned, free, installed, extra_ids, local=local,
                          local_playtimes=local_playtimes, extra_names=extra_names)
