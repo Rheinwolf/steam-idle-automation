@@ -6,6 +6,16 @@
 
 تُوثَّق جميع التغييرات المهمة في هذا المشروع في هذا الملف. يتبع التنسيق [Keep a Changelog](https://keepachangelog.com/ar/1.1.0/)، ويستخدم المشروع [الإصدار الدلالي](https://semver.org/lang/ar/).
 
+## [0.2.0] – 2026-12-13
+
+### أُضيف
+- العامل الخلفي `steam_idle.worker`: يسجّل نفسه لدى Steam برقم AppID الخاص بلعبة عبر `steam_api64.dll` (ctypes)، ويعمل لمدة محددة ثم يُغلق بشكل سليم.
+- دعم إصدارات مختلفة من SDK (‏`SteamAPI_InitFlat` و`SteamAPI_Init` و`SteamInternal_SteamAPI_Init`؛ ‏ISteamUserStats من v010 إلى v013 والوصول القديم؛ ‏`RequestCurrentStats` اختياري).
+- فتح جميع الإنجازات اختياريًا (`--achievements`، معطّل افتراضيًا).
+- الإيقاف عبر ملف إيقاف، أو مراقبة العملية الأم، أو Ctrl+C.
+- `test_worker.bat`: اختبار بنقرة مزدوجة باستخدام AppID 480 ‏(Spacewar) لمدة دقيقتين.
+- اختبارات تلقائية بمكتبات Steam محاكاة وسير عمل للاختبارات.
+
 ## [0.1.1] – 2026-12-13
 
 ### أُصلح

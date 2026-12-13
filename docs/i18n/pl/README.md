@@ -6,7 +6,7 @@
 
 Małe narzędzie dla Windows z interfejsem graficznym (Python + Tkinter), które przechodzi przez **Twoją własną** bibliotekę Steam i sprawia, że Steam nalicza czas gry dla każdej gry – bez faktycznego uruchamiania gry.
 
-> ⚠️ **Status: wczesny etap rozwoju (v0.1.1).** Ta wersja zawiera tylko szkielet projektu. Samo narzędzie powstaje krok po kroku – zobacz [Plan rozwoju](#plan-rozwoju).
+> ⚠️ **Status: wczesny etap rozwoju (v0.2.0).** Proces w tle jest gotowy i można go przetestować za pomocą `test_worker.bat` (patrz krok 5). Interfejs graficzny pojawi się w v0.3.0 – zobacz [Plan rozwoju](#plan-rozwoju).
 
 ## Co będzie robić
 
@@ -32,14 +32,14 @@ Małe narzędzie dla Windows z interfejsem graficznym (Python + Tkinter), które
 2. **Zdobądź `steam_api64.dll`:** otwórz folder biblioteki Steam (np. `C:\Program Files (x86)\Steam\steamapps\common`), wyszukaj `steam_api64.dll` w folderze dowolnej zainstalowanej gry i **skopiuj** go do folderu narzędzia (obok `start.bat`).
 3. **Uzyskaj klucz API:** otwórz <https://steamcommunity.com/dev/apikey>, zaloguj się, wpisz `localhost` jako nazwę domeny, zaakceptuj warunki i kliknij **Zarejestruj**. Zachowaj klucz w tajemnicy.
 4. **Znajdź swój SteamID64:** w kliencie Steam kliknij swoją nazwę (prawy górny róg) → **Szczegóły konta**. 17-cyfrowa liczba zaczynająca się od `7656119…` to Twój SteamID64.
-5. **Uruchom:** kliknij dwukrotnie `start.bat` (dostępne od v0.3.0), wpisz klucz i SteamID64, a następnie kliknij **Test**.
+5. **Szybki test (v0.2.0):** uruchom Steam, kliknij dwukrotnie `test_worker.bat` i naciśnij Enter, aby użyć AppID 480 (Spacewar, darmowa gra testowa Valve). Przez dwie minuty Twój profil Steam pokaże „Gra w Spacewar”. Od v0.3.0 pełne narzędzie uruchomisz przez `start.bat`.
 
 ## Plan rozwoju
 
 | Wersja | Zawartość | Status |
 |---|---|---|
 | 0.1.0 | Szkielet projektu, licencja, dokumentacja, tłumaczenia | ✅ |
-| 0.2.0 | Proces w tle (`steam_api64.dll` przez `ctypes`, różne wersje SDK, opcjonalne osiągnięcia) | ⏳ |
+| 0.2.0 | Proces w tle (`steam_api64.dll` przez `ctypes`, różne wersje SDK, opcjonalne osiągnięcia) | ✅ |
 | 0.3.0 | Interfejs Tkinter, wczytywanie biblioteki, filtry, kolejka, plik postępu, `start.bat` | ⏳ |
 | 1.0.0 | Dopracowanie, pełna instrukcja, opcjonalny `.exe` (PyInstaller) | ⏳ |
 

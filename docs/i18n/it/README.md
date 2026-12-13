@@ -6,7 +6,7 @@
 
 Un piccolo strumento per Windows con interfaccia grafica (Python + Tkinter) che scorre la **tua** libreria Steam e fa conteggiare a Steam il tempo di gioco per ogni titolo, senza avviare davvero il gioco.
 
-> ⚠️ **Stato: sviluppo iniziale (v0.1.1).** Questa versione contiene solo la struttura del progetto. Lo strumento vero e proprio viene costruito passo dopo passo: vedi la [Tabella di marcia](#tabella-di-marcia).
+> ⚠️ **Stato: sviluppo iniziale (v0.2.0).** Il processo in background è pronto e si può provare con `test_worker.bat` (vedi il passo 5). L'interfaccia grafica arriverà nella v0.3.0: vedi la [Tabella di marcia](#tabella-di-marcia).
 
 ## Cosa farà
 
@@ -32,14 +32,14 @@ Un piccolo strumento per Windows con interfaccia grafica (Python + Tkinter) che 
 2. **Procurarsi `steam_api64.dll`:** apri la cartella della libreria Steam (ad es. `C:\Program Files (x86)\Steam\steamapps\common`), cerca `steam_api64.dll` nella cartella di un gioco installato e **copiala** nella cartella dello strumento (accanto a `start.bat`).
 3. **Ottenere la chiave API:** apri <https://steamcommunity.com/dev/apikey>, accedi, inserisci `localhost` come nome di dominio, accetta i termini e fai clic su **Registra**. Tieni segreta la chiave.
 4. **Trovare il tuo SteamID64:** nel client Steam fai clic sul tuo nome (in alto a destra) → **Dettagli account**. Il numero di 17 cifre che inizia con `7656119…` è il tuo SteamID64.
-5. **Avviare:** fai doppio clic su `start.bat` (disponibile dalla v0.3.0), inserisci chiave e SteamID64 e fai clic su **Test**.
+5. **Test rapido (v0.2.0):** avvia Steam, fai doppio clic su `test_worker.bat` e premi Invio per usare l'AppID 480 (Spacewar, il gioco di prova gratuito di Valve). Per due minuti il tuo profilo Steam mostrerà «Sta giocando a Spacewar». Dalla v0.3.0 avvierai lo strumento completo con `start.bat`.
 
 ## Tabella di marcia
 
 | Versione | Contenuto | Stato |
 |---|---|---|
 | 0.1.0 | Struttura del progetto, licenza, documentazione, traduzioni | ✅ |
-| 0.2.0 | Processo in background (`steam_api64.dll` via `ctypes`, più versioni dell'SDK, obiettivi facoltativi) | ⏳ |
+| 0.2.0 | Processo in background (`steam_api64.dll` via `ctypes`, più versioni dell'SDK, obiettivi facoltativi) | ✅ |
 | 0.3.0 | Interfaccia Tkinter, caricamento della libreria, filtri, coda, file dei progressi, `start.bat` | ⏳ |
 | 1.0.0 | Rifinitura, manuale completo, `.exe` facoltativo (PyInstaller) | ⏳ |
 

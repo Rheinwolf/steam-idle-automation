@@ -4,6 +4,16 @@
 
 Wszystkie istotne zmiany w tym projekcie są dokumentowane w tym pliku. Format jest zgodny z [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), a projekt stosuje [wersjonowanie semantyczne](https://semver.org/lang/pl/).
 
+## [0.2.0] – 2026-12-13
+
+### Dodano
+- Proces w tle `steam_idle.worker`: rejestruje się w Steam z AppID gry przez `steam_api64.dll` (ctypes), działa przez ustalony czas i poprawnie się zamyka.
+- Obsługa różnych wersji SDK (`SteamAPI_InitFlat`, `SteamAPI_Init`, `SteamInternal_SteamAPI_Init`; ISteamUserStats v010–v013 i stary dostęp; opcjonalne `RequestCurrentStats`).
+- Opcjonalne odblokowanie wszystkich osiągnięć (`--achievements`, domyślnie wyłączone).
+- Zatrzymanie przez plik stopu, nadzór procesu nadrzędnego lub Ctrl+C.
+- `test_worker.bat`: test podwójnym kliknięciem z AppID 480 (Spacewar) przez 2 minuty.
+- Testy automatyczne z udawanymi bibliotekami Steam i proces testowy.
+
 ## [0.1.1] – 2026-12-13
 
 ### Naprawiono

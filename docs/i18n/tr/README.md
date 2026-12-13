@@ -6,7 +6,7 @@
 
 **Kendi** Steam kütüphanenizi tek tek işleyen ve oyunu gerçekten başlatmadan Steam'in her oyun için oynama süresi saymasını sağlayan, grafik arayüzlü (Python + Tkinter) küçük bir Windows aracı.
 
-> ⚠️ **Durum: erken geliştirme (v0.1.1).** Bu sürüm yalnızca proje iskeletini içerir. Aracın kendisi adım adım geliştiriliyor – [Yol Haritası](#yol-haritası) bölümüne bakın.
+> ⚠️ **Durum: erken geliştirme (v0.2.0).** Arka plan işlemi hazır ve `test_worker.bat` ile denenebilir (5. adıma bakın). Grafik arayüz v0.3.0 sürümünde gelecek – [Yol Haritası](#yol-haritası) bölümüne bakın.
 
 ## Neler yapacak
 
@@ -32,14 +32,14 @@
 2. **`steam_api64.dll` edinin:** Steam kütüphane klasörünüzü açın (ör. `C:\Program Files (x86)\Steam\steamapps\common`), yüklü herhangi bir oyunun klasöründe `steam_api64.dll` dosyasını arayın ve aracın klasörüne (`start.bat` dosyasının yanına) **kopyalayın**.
 3. **API anahtarınızı alın:** <https://steamcommunity.com/dev/apikey> adresini açın, giriş yapın, alan adı olarak `localhost` yazın, şartları kabul edin ve **Kaydol** düğmesine tıklayın. Anahtarı gizli tutun.
 4. **SteamID64 numaranızı bulun:** Steam istemcisinde sağ üstteki adınıza tıklayın → **Hesap ayrıntıları**. `7656119…` ile başlayan 17 haneli sayı sizin SteamID64 numaranızdır.
-5. **Başlatın:** `start.bat` dosyasına çift tıklayın (v0.3.0 itibarıyla mevcut), anahtarı ve SteamID64'ü girin ve **Test** düğmesine tıklayın.
+5. **Hızlı test (v0.2.0):** Steam'i açın, `test_worker.bat` dosyasına çift tıklayın ve AppID 480'i (Spacewar, Valve'ın ücretsiz test oyunu) kullanmak için Enter'a basın. İki dakika boyunca Steam profiliniz "Spacewar oynuyor" gösterir. v0.3.0 itibarıyla aracın tamamını `start.bat` ile başlatacaksınız.
 
 ## Yol Haritası
 
 | Sürüm | İçerik | Durum |
 |---|---|---|
 | 0.1.0 | Proje iskeleti, lisans, belgeler, çeviriler | ✅ |
-| 0.2.0 | Arka plan işlemi (`ctypes` ile `steam_api64.dll`, birden çok SDK sürümü, isteğe bağlı başarımlar) | ⏳ |
+| 0.2.0 | Arka plan işlemi (`ctypes` ile `steam_api64.dll`, birden çok SDK sürümü, isteğe bağlı başarımlar) | ✅ |
 | 0.3.0 | Tkinter arayüzü, kütüphane yükleme, filtreler, kuyruk, ilerleme dosyası, `start.bat` | ⏳ |
 | 1.0.0 | Son rötuşlar, eksiksiz kılavuz, isteğe bağlı `.exe` (PyInstaller) | ⏳ |
 

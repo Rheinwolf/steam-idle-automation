@@ -1,0 +1,193 @@
+"""Background worker: pretends to be one Steam game for a given time.
+
+Usage (from the project folder)::
+
+    python -m steam_idle.worker --appid 440 --minutes 2
+    python -m steam_idle.worker --appid 440 --hours 12 --achievements
+
+The worker registers with the running Steam client under the given AppID, so
+Steam shows the game as running and counts playtime. The real game is never
+started. When the time is up – or when it is asked to stop – it shuts the
+Steam API down cleanly.
+
+Every status line starts with ``STATUS <state>`` so that the GUI can read it:
+``starting``, ``running``, ``achievements``, ``finished``, ``stopped``, ``error``.
+
+Exit codes: 0 = finished or stopped, 2 = DLL problem, 3 = Steam init failed.
+"""
+
+from __future__ import annotations
+
+import argparse
+import os
+import signal
+import subprocess
+import sys
+import time
+from pathlib import Path
+from typing import Optional
+
+if __package__ in (None, ""):  # allow "python worker.py" as well
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+    from steam_idle.steamworks import Steamworks, SteamworksError, environment_for, find_dll  # noqa: E402
+else:
+    from .steamworks import Steamworks, SteamworksError, environment_for, find_dll
+
+EXIT_OK = 0
+EXIT_DLL = 2
+EXIT_INIT = 3
+
+_stop_requested = False
+
+
+def _request_stop(*_args) -> None:
+    global _stop_requested
+    _stop_requested = True
+
+
+def parse_args(argv: Optional[list[str]] = None) -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="Idle one Steam game in the background.")
+    parser.add_argument("--appid", type=int, required=True, help="Steam AppID of the game")
+    duration = parser.add_mutually_exclusive_group()
+    duration.add_argument("--hours", type=float, help="how long to run (default: 12)")
+    duration.add_argument("--minutes", type=float, help="how long to run, in minutes")
+    parser.add_argument("--achievements", action="store_true", help="unlock all achievements")
+    parser.add_argument("--dll", help="path to steam_api64.dll")
+    parser.add_argument("--parent-pid", type=int, help="stop when this process exits")
+    parser.add_argument("--stop-file", help="stop as soon as this file exists")
+    args = parser.parse_args(argv)
+    if args.appid <= 0:
+        parser.error("--appid must be a positive number")
+    if args.minutes is not None:
+        args.seconds = args.minutes * 60
+    else:
+        args.seconds = (args.hours if args.hours is not None else 12.0) * 3600
+    if args.seconds <= 0:
+        parser.error("the duration must be greater than zero")
+    return args
+
+
+def say(appid: int, message: str) -> None:
+    print(f"[{appid}] {message}", flush=True)
+
+
+def status(appid: int, state: str, detail: str = "") -> None:
+    say(appid, f"STATUS {state}" + (f" {detail}" if detail else ""))
+
+
+def parent_alive(pid: int) -> bool:
+    """Return True while the process ``pid`` is still running."""
+    if sys.platform == "win32":
+        import ctypes
+
+        kernel32 = ctypes.windll.kernel32  # type: ignore[attr-defined]
+        PROCESS_QUERY_LIMITED_INFORMATION = 0x1000
+        STILL_ACTIVE = 259
+        handle = kernel32.OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, False, pid)
+        if not handle:
+            return False
+        try:
+            code = ctypes.c_ulong()
+            if not kernel32.GetExitCodeProcess(handle, ctypes.byref(code)):
+                return False
+            return code.value == STILL_ACTIVE
+        finally:
+            kernel32.CloseHandle(handle)
+    try:
+        os.kill(pid, 0)
+    except OSError:
+        return False
+    return True
+
+
+def format_duration(seconds: float) -> str:
+    seconds = int(round(seconds))
+    hours, rest = divmod(seconds, 3600)
+    minutes, secs = divmod(rest, 60)
+    return f"{hours}:{minutes:02d}:{secs:02d}"
+
+
+def relaunch_with_environment(argv: list[str], appid: int) -> int:
+    """Start this worker again with SteamAppId/SteamGameId in its environment.
+
+    The Steam DLL reads these variables from the process environment when it
+    initializes, so they have to exist before the process starts.
+    """
+    cmd = [sys.executable, "-m", "steam_idle.worker", *argv]
+    env = environment_for(appid)
+    src = str(Path(__file__).resolve().parent.parent)
+    env["PYTHONPATH"] = src + os.pathsep + env.get("PYTHONPATH", "")
+    child = subprocess.Popen(cmd, env=env)
+    try:
+        return child.wait()
+    except KeyboardInterrupt:
+        child.wait()
+        return EXIT_OK
+
+
+def run(args: argparse.Namespace) -> int:
+    appid = args.appid
+    status(appid, "starting", f"duration={format_duration(args.seconds)}")
+    try:
+        dll = find_dll(args.dll)
+        steam = Steamworks(dll, log=lambda m: say(appid, m))
+    except SteamworksError as exc:
+        status(appid, "error", str(exc))
+        return EXIT_DLL
+
+    try:
+        method = steam.init()
+    except SteamworksError as exc:
+        status(appid, "error", str(exc))
+        return EXIT_INIT
+
+    try:
+        say(appid, f"Connected to Steam via {method} ({dll.name})")
+        if args.achievements:
+            status(appid, "achievements")
+            try:
+                unlocked, total = steam.unlock_all_achievements()
+                say(appid, f"Achievements: {unlocked} newly unlocked, {total} in total")
+            except SteamworksError as exc:
+                say(appid, f"Achievements skipped: {exc}")
+
+        status(appid, "running")
+        started = time.monotonic()
+        end = started + args.seconds
+        last_report = started
+        while not _stop_requested:
+            now = time.monotonic()
+            if now >= end:
+                break
+            if args.stop_file and os.path.exists(args.stop_file):
+                say(appid, "Stop file found")
+                break
+            if args.parent_pid and not parent_alive(args.parent_pid):
+                say(appid, "Parent process is gone")
+                break
+            steam.run_callbacks()
+            if now - last_report >= 600:  # progress every 10 minutes
+                say(appid, f"Running for {format_duration(now - started)}, {format_duration(end - now)} left")
+                last_report = now
+            time.sleep(1)
+        finished = time.monotonic() >= end
+    finally:
+        steam.shutdown()
+    status(appid, "finished" if finished else "stopped")
+    return EXIT_OK
+
+
+def main(argv: Optional[list[str]] = None) -> int:
+    argv = list(sys.argv[1:] if argv is None else argv)
+    args = parse_args(argv)
+    if os.environ.get("SteamAppId") != str(args.appid):
+        return relaunch_with_environment(argv, args.appid)
+    signal.signal(signal.SIGINT, _request_stop)
+    signal.signal(signal.SIGTERM, _request_stop)
+    if hasattr(signal, "SIGBREAK"):
+        signal.signal(signal.SIGBREAK, _request_stop)  # Ctrl+Break / console close on Windows
+    return run(args)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
