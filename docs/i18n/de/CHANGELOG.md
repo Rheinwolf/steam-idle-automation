@@ -4,6 +4,17 @@
 
 Alle wichtigen Änderungen an diesem Projekt werden in dieser Datei dokumentiert. Das Format folgt [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), und das Projekt verwendet [Semantic Versioning](https://semver.org/lang/de/).
 
+## [0.12.0] – 2026-12-13
+
+### Hinzugefügt
+- **Optionaler API-Key & SteamID64 (sofort startklar auch ohne Einrichtung):**
+  - Bleibt der Steam-Web-API-Key leer, erkennt die App den aktiven Steam-Account automatisch aus `config/loginusers.vdf` (mit `userdata/`-Fallback), lädt die gesamte Bibliothek direkt aus dem lokalen Steam-Client-Cache und liest lokal gecachte Achievement-Stände per schnellem Skip-Parser aus `appcache/stats/*.bin` (<1 Sek.).
+  - Ist ein API-Key eingetragen, bleibt er im **Hybrid-Modus** (Steam Web API + lokaler Cache) aktiv – für echte Cloud-Spielzeiten über alle Geräte und vollständige Achievement-Zahlen vorab.
+- Live-Anzeige **Aktiver Modus** und ausführlicher Dialog **ℹ️ Vorteile & Nachteile** unter **Einstellungen → Steam-Konto (optional)** sowie eine Vergleichstabelle in `README.md`.
+
+### Geändert
+- Beim ersten Start wird ohne API-Key nicht mehr zwangsweise auf den Reiter „Einstellungen“ gesprungen – die Bibliothek lädt sofort lokal aus Steam.
+
 ## [0.11.0] – 2026-12-13
 
 ### Hinzugefügt

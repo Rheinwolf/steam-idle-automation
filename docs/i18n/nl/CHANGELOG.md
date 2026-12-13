@@ -4,6 +4,17 @@
 
 Alle noemenswaardige wijzigingen in dit project worden in dit bestand vastgelegd. Het formaat volgt [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/) en het project gebruikt [Semantic Versioning](https://semver.org/lang/nl/).
 
+## [0.12.0] – 2026-12-13
+
+### Toegevoegd
+- **Optionele API-key & SteamID64 (werkt direct zonder instellen):**
+  - Zonder Steam Web API-key detecteert de app automatisch het actieve account via `config/loginusers.vdf` (of `userdata/`), laadt de hele bibliotheek lokaal uit de Steam-client en leest gecachte achievements uit `appcache/stats/*.bin` in <1 s.
+  - Met API-key blijft de **hybride modus** (Web API + lokale cache) actief voor nauwkeurige cloud-speeltijden en volledige achievement-tellingen.
+- Live indicator voor de **actieve modus**, dialoogvenster **ℹ️ Voor- en nadelen** in Instellingen en vergelijkingstabel in `README.md`.
+
+### Gewijzigd
+- Bij de eerste start zonder API-key wordt niet langer geforceerd naar Instellingen gegaan – de lokale bibliotheek laadt direct.
+
 ## [0.11.0] – 2026-12-13
 
 ### Toegevoegd

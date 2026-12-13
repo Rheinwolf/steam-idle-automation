@@ -6,7 +6,7 @@
 
 Małe narzędzie dla Windows z interfejsem graficznym (Python + Tkinter), które przechodzi przez **Twoją własną** bibliotekę Steam i sprawia, że Steam nalicza czas gry dla każdej gry – bez faktycznego uruchamiania gry.
 
-> ⚠️ **Status: beta (v0.11.0).** Pliki Windows (instalator i `.exe` portable), pełna lokalna biblioteka, przeglądy godzin i osiągnięć, tempo osiągnięć i wspólny folder danych są gotowe. Dopracowanie i pełna instrukcja pojawią się w v1.0.0 – zobacz [Plan rozwoju](#plan-rozwoju).
+> ⚠️ **Status: beta (v0.12.0).** Pliki Windows (instalator i `.exe` portable), pełna lokalna biblioteka, przeglądy godzin i osiągnięć, tempo osiągnięć i wspólny folder danych są gotowe. Dopracowanie i pełna instrukcja pojawią się w v1.0.0 – zobacz [Plan rozwoju](#plan-rozwoju).
 
 ## Co będzie robić
 
@@ -25,6 +25,17 @@ Małe narzędzie dla Windows z interfejsem graficznym (Python + Tkinter), które
 - Klient Steam – uruchomiony i zalogowany
 - Klucz Steam Web API i Twój SteamID64 (patrz niżej)
 - Kopia `steam_api64.dll` (patrz niżej – **nie** ma jej w tym repozytorium, ponieważ należy do Valve)
+
+## Tryb lokalny (bez klucza API) vs klucz Steam Web API
+
+| Aspekt | ⚡ Tylko lokalny klient Steam (bez klucza) | ✔ Klucz Steam Web API + lokalny cache *(zalecane)* |
+|---|---|---|
+| **Konfiguracja** | Brak – uruchamia się od razu, wykrywa konto z `loginusers.vdf` | Darmowy klucz z <https://steamcommunity.com/dev/apikey> |
+| **Prywatny profil Steam** | ✅ Działa nawet przy prywatnych *Szczegółach gier* | ❌ Wymaga *Szczegóły gier → Publiczne* |
+| **Kompletność biblioteki** | Wszystkie lokalnie zbuforowane gry, darmowe licencje, aplikacje i narzędzia (`packageinfo.vdf` / `appinfo.vdf`) | Pełne Web API + lokalny cache razem (nic nie znika) |
+| **Dokładność czasu gry** | Lokalne czasy gry zsynchronizowane na **tym PC** (`localconfig.vdf`) | ✅ Dokładne **czasy w chmurze** ze wszystkich PC / Steam Deck |
+| **Podgląd osiągnięć z góry** | Tylko gry już zapisane w `appcache/stats/*.bin` (pozostałe pokazują `?`) | ✅ Dokładne `odblokowane / łącznie` dla **każdej** gry (~3 s), automatycznie pomija 100% |
+| **Idling i odblokowywanie** | ✅ 100% identyczne (przez działającego klienta Steam + `steam_api64.dll`) | ✅ 100% identyczne (przez działającego klienta Steam + `steam_api64.dll`) |
 
 ## Instalacja (krok po kroku)
 
@@ -49,6 +60,7 @@ Małe narzędzie dla Windows z interfejsem graficznym (Python + Tkinter), które
 | 0.9.0 | Tempo osiągnięć (maks. na grę + odstęp w sek.) i wybierany wspólny folder danych (`Documents\Steam Idle Automation`) | ✅ |
 | 0.10.0 | Pełny przegląd osiągnięć (`odblokowane / łącznie`, paski postępu, gry otwarte i ukończone, aktualizacje na żywo) | ✅ |
 | 0.11.0 | Oddzielny limit gier jednocześnie dla osiągnięć (domyślnie 1), niezależny od czasu gry | ✅ |
+| 0.12.0 | Opcjonalny klucz API (natychmiastowy tryb lokalny Steam + porównanie zalet i wad, tryb hybrydowy z kluczem) | ✅ |
 | 1.0.0 | Dopracowanie i pełna instrukcja | ⏳ |
 
 ## Zastrzeżenie

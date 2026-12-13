@@ -4,7 +4,7 @@
 
 A small Windows tool with a graphical interface (Python + Tkinter) that works through **your own** Steam library and lets Steam count playtime for each game – without actually starting the game.
 
-> ⚠️ **Status: beta (v0.11.0).** Ready-to-use Windows executables (Installer & Portable `.exe`), complete local Steam library scan, playtime & achievements overviews, independent achievement concurrency/pacing and shared `Documents\Steam Idle Automation` settings are ready. Final polish and a full manual follow in v1.0.0 – see the [Roadmap](#roadmap).
+> ⚠️ **Status: beta (v0.12.0).** Works out of the box without an API key (local Steam client mode) or with an optional Steam Web API key for full cloud accuracy, with ready-to-use Windows executables (Installer & Portable `.exe`), playtime & achievements overviews, independent concurrency/pacing and shared `Documents\Steam Idle Automation` settings. Final polish and a full manual follow in v1.0.0 – see the [Roadmap](#roadmap).
 
 ## What it will do
 
@@ -19,10 +19,21 @@ A small Windows tool with a graphical interface (Python + Tkinter) that works th
 ## Requirements
 
 - Windows 10 or 11 (64-bit)
-- The Steam client, running and logged in
-- A Steam Web API key and your SteamID64 (see below)
+- The Steam client, running and logged in *(always required for idling and unlocking achievements; your Steam password / Steam Guard code is never needed)*
+- *(Optional, recommended for highest accuracy)* A Steam Web API key and your SteamID64 – see comparison below
 - *(Only if running from source instead of the `.exe`)* [Python 3.10 or newer](https://www.python.org/downloads/) (tick **"Add python.exe to PATH"**)
-- `steam_api64.dll` is now found **automatically** in your installed Steam games (you can still copy it manually next to the program if needed; it is **not** included in this repository because it belongs to Valve)
+- `steam_api64.dll` is found **automatically** in your installed Steam games (you can still copy it manually next to the program if needed; it is **not** included in this repository because it belongs to Valve)
+
+## Local mode (no API key) vs. Steam Web API key
+
+| Aspect | ⚡ Local Steam client (no API key) | ✔ Steam Web API key + local cache *(recommended)* |
+|---|---|---|
+| **Setup** | Zero setup – starts immediately, auto-detects account from `loginusers.vdf` | Free API key from <https://steamcommunity.com/dev/apikey> (non-limited account) |
+| **Private Steam profile** | ✅ Works even with private Game details | ❌ Requires *Game details → Public* |
+| **Library completeness** | All locally cached owned/free games, apps & tools (`packageinfo.vdf` / `appinfo.vdf`) | Full Web API + local cache combined (nothing missed) |
+| **Playtime accuracy** | Local playtimes synced on **this PC** (`localconfig.vdf`) | ✅ Exact **cloud playtimes** across all PCs / Steam Deck |
+| **Upfront achievement counts** | Only games already cached in `appcache/stats/*.bin` (others show `?` until run) | ✅ Exact `unlocked / total` for **every** game upfront (~3 s), auto-skips 100 % games |
+| **Idling & unlocking** | ✅ 100 % identical (via running Steam client + `steam_api64.dll`) | ✅ 100 % identical (via running Steam client + `steam_api64.dll`) |
 
 ## Installation (step by step)
 
@@ -31,9 +42,9 @@ A small Windows tool with a graphical interface (Python + Tkinter) that works th
    - **Portable (`SteamIdleAutomation-v…-portable.exe`)** – single `.exe`, no installation needed, or
    - **Source ZIP** – extract and run `start.bat` with Python.
    *(By default all variants share `Documents\Steam Idle Automation` for settings and progress – you can switch to a local portable folder, `AppData` or a custom folder under **Settings**.)*
-2. **Get your API key:** Open <https://steamcommunity.com/dev/apikey>, log in, enter `localhost` as domain name, accept the terms and click **Register**. Keep the key secret.
-3. **Find your SteamID64:** In the Steam client, click your name (top right) → **Account details**. The 17-digit number starting with `7656119…` is your SteamID64.
-4. **Start:** Launch **Steam Idle Automation** (or double-click `start.bat`). Enter your API key and SteamID64, click **Save** to load your full library, click **Test (2 min)** to verify Steam shows the test game as running, and finally **Start**. You can close the window at any time – running games are stopped cleanly and the next start continues where you left off.
+2. **Start right away (no API key needed):** Make sure Steam is running and logged in, then launch **Steam Idle Automation** – your local Steam library loads automatically.
+3. *(Optional, for full cloud accuracy)* **Add API key & SteamID64:** Open <https://steamcommunity.com/dev/apikey>, log in, enter `localhost` as domain name and click **Register**. Enter the key under **Settings** (your 17-digit SteamID64 is auto-detected from Steam, or found under Steam → **Account details**) and click **Save**.
+4. **Run:** Use **Test (2 min)** to verify Steam shows the test game as running, switch between **⏱ Playtime** and **🏆 Achievements** as desired, and click **▶ Start**. You can close the window at any time – running games stop cleanly and the next start continues where you left off.
 
 ## Roadmap
 
@@ -50,6 +61,7 @@ A small Windows tool with a graphical interface (Python + Tkinter) that works th
 | 0.9.0 | Achievement pacing (max per game + delay in seconds) & selectable shared data folder (`Documents\Steam Idle Automation`) | ✅ |
 | 0.10.0 | Complete Achievements overview (`unlocked / total`, progress bars, open & finished games, live updates) | ✅ |
 | 0.11.0 | Separate Achievements concurrency (`Games at once`, default 1) independent from playtime idling | ✅ |
+| 0.12.0 | Optional API key (instant local Steam client mode + Pros/Cons comparison, hybrid API mode kept active) | ✅ |
 | 1.0.0 | Polishing and full manual | ⏳ |
 
 ## For developers

@@ -11,9 +11,10 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from steam_idle.config import Settings  # noqa: E402
 from steam_idle.library import (KIND_APP, KIND_EXTRA, KIND_FREE, KIND_GAME, STEAMID64_BASE, Game,  # noqa: E402
-                                apply_achievement_progress, find_steam_folder, installed_apps,
-                                library_folders, local_steam_library, merge_library,
-                                parse_achievement_progress, read_appinfo, read_local_playtimes,
+                                apply_achievement_progress, detect_local_steam_id, fetch_library,
+                                find_steam_folder, installed_apps, library_folders,
+                                local_steam_library, merge_library, parse_achievement_progress,
+                                read_appinfo, read_local_achievement_progress, read_local_playtimes,
                                 read_packageinfo)
 from steam_idle.progress import (ROW_DONE, ROW_EXCLUDED, ROW_FILTERED, ROW_NO_ACHIEVEMENTS,  # noqa: E402
                                  ROW_OPEN, ROW_RUNNING, ROW_WAITING, build_achievement_view,
@@ -180,6 +181,43 @@ class LocalSteamCacheTests(unittest.TestCase):
             _write_appinfo_v28(steam, {77: {"name": "Legacy Title", "type": "Game", "isfreeapp": 1}})
             info = read_appinfo(steam)
             self.assertEqual(info[77], {"name": "Legacy Title", "type": "game", "free": True, "has_stats": False})
+
+    def test_detect_local_steam_id_and_local_achievements_without_api_key(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            steam = Path(tmp) / "Steam"
+            (steam / "steamapps").mkdir(parents=True)
+            (steam / "config").mkdir(parents=True)
+            acc_id = 555123
+            sid = str(STEAMID64_BASE + acc_id)
+            other_sid = str(STEAMID64_BASE + 111)
+            (steam / "config" / "loginusers.vdf").write_text(
+                f'"users"\n{{\n\t"{other_sid}"\n\t{{\n\t\t"Timestamp"\t\t"100"\n\t}}\n'
+                f'\t"{sid}"\n\t{{\n\t\t"MostRecent"\t\t"1"\n\t\t"Timestamp"\t\t"200"\n\t}}\n}}\n',
+                encoding="utf-8",
+            )
+            self.assertEqual(detect_local_steam_id(steam), sid)
+
+            # Build fake local schema with heavy display block + user bitmask (bits 0 and 2 unlocked = 0b101 = 5)
+            stats_dir = steam / "appcache" / "stats"
+            stats_dir.mkdir(parents=True)
+            schema = _bvdf({"480": {"stats": {"0": {
+                "type": "ACHIEVEMENTS",
+                "bits": {
+                    "0": {"name": "A0", "display": {"name": {"english": "Zero", "german": "Null"}}},
+                    "1": {"name": "A1", "display": {"name": {"english": "One"}}},
+                    "2": {"name": "A2", "display": {"name": {"english": "Two"}}},
+                },
+            }}}})
+            (stats_dir / "UserGameStatsSchema_480.bin").write_bytes(schema)
+            user_stats = _bvdf({"cache": {"0": {"data": 5}}})
+            (stats_dir / f"UserGameStats_{acc_id}_480.bin").write_bytes(user_stats)
+            self.assertEqual(read_local_achievement_progress(steam, sid), {480: (2, 3)})
+
+            # Full keyless fetch_library works offline with empty api_key and steam_id
+            _write_appinfo_v29(steam, {100: {"name": "Offline Game", "type": "Game", "community_visible_stats": 1}})
+            _write_packageinfo_v28(steam, [(5001, 1, [100])])
+            games = fetch_library("", "", steam_path=str(steam))
+            self.assertEqual([(g.appid, g.name, g.kind) for g in games], [(100, "Offline Game", KIND_GAME)])
 
 
 class MergeTests(unittest.TestCase):

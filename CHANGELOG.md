@@ -2,6 +2,17 @@
 
 All notable changes to this project are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.12.0] – 2026-12-13
+
+### Added
+- **Optional API key & SteamID64 (works out of the box without setup):**
+  - When no Steam Web API key is entered, the app automatically detects the active Steam account from `config/loginusers.vdf` (with `userdata/` fallback), loads the entire library directly from the local Steam client cache, and reads locally cached achievement counts from `appcache/stats/*.bin` using a fast skip-parser (<1 s for hundreds of games).
+  - When an API key is configured, it stays active in **Hybrid mode** (Steam Web API + local cache) for full cloud playtimes across all devices and 100 % complete upfront achievement counts.
+- Live **Active mode** indicator and **ℹ️ Pros & Cons** comparison dialog under **Settings → Steam account (optional)**, plus a detailed comparison table in `README.md`.
+
+### Changed
+- First launch no longer forces the Settings tab when no API key is configured – the library loads immediately from the local Steam client.
+
 ## [0.11.0] – 2026-12-13
 
 ### Added

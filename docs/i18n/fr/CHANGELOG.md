@@ -4,6 +4,17 @@
 
 Toutes les modifications notables de ce projet sont documentées dans ce fichier. Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le projet utilise le [versionnage sémantique](https://semver.org/lang/fr/).
 
+## [0.12.0] – 2026-12-13
+
+### Ajouté
+- **Clé API et SteamID64 optionnels (prêt à l'emploi sans configuration) :**
+  - Sans clé Steam Web API, l'application détecte automatiquement le compte actif dans `config/loginusers.vdf` (ou `userdata/`), charge la bibliothèque depuis le client Steam local et lit les succès en cache dans `appcache/stats/*.bin` en moins d'une seconde.
+  - Avec une clé API, le **mode hybride** (Web API + cache local) reste actif pour les temps de jeu cloud multi-appareils et le décompte complet des succès.
+- Indicateur de **Mode actif**, fenêtre **ℹ️ Avantages et inconvénients** dans les Paramètres et tableau comparatif dans `README.md`.
+
+### Modifié
+- Le premier lancement ne force plus l'onglet Paramètres en l'absence de clé API : la bibliothèque locale se charge immédiatement.
+
 ## [0.11.0] – 2026-12-13
 
 ### Ajouté

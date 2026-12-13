@@ -4,6 +4,17 @@
 
 Tutte le modifiche rilevanti a questo progetto sono documentate in questo file. Il formato segue [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/) e il progetto usa il [Versionamento Semantico](https://semver.org/lang/it/).
 
+## [0.12.0] – 2026-12-13
+
+### Aggiunto
+- **Chiave API e SteamID64 facoltativi (funziona subito senza configurazione):**
+  - Senza chiave Steam Web API, l'app rileva automaticamente l'account attivo da `config/loginusers.vdf` (o `userdata/`), carica la libreria dal client Steam locale e legge gli achievement in cache da `appcache/stats/*.bin` in meno di 1 s.
+  - Con chiave API inserita, resta attiva in **modalità ibrida** (Web API + cache locale) per ore cloud complete su tutti i dispositivi e conteggio totale degli achievement.
+- Indicatore **Modalità attiva**, finestra **ℹ️ Pro e contro** nelle Impostazioni e tabella comparativa in `README.md`.
+
+### Modificato
+- Al primo avvio senza chiave API non viene più forzata la scheda Impostazioni: la libreria locale si carica subito.
+
 ## [0.11.0] – 2026-12-13
 
 ### Aggiunto

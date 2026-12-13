@@ -6,7 +6,7 @@
 
 **Kendi** Steam kütüphanenizi tek tek işleyen ve oyunu gerçekten başlatmadan Steam'in her oyun için oynama süresi saymasını sağlayan, grafik arayüzlü (Python + Tkinter) küçük bir Windows aracı.
 
-> ⚠️ **Durum: beta (v0.11.0).** Windows dosyaları (kurulum ve taşınabilir `.exe`), tam yerel kütüphane, oynama süresi ve başarımlar genel bakışı, başarım hızı ve ortak veri klasörü hazır. Son rötuşlar ve eksiksiz kılavuz v1.0.0 sürümünde gelecek – [Yol Haritası](#yol-haritası) bölümüne bakın.
+> ⚠️ **Durum: beta (v0.12.0).** Windows dosyaları (kurulum ve taşınabilir `.exe`), tam yerel kütüphane, oynama süresi ve başarımlar genel bakışı, başarım hızı ve ortak veri klasörü hazır. Son rötuşlar ve eksiksiz kılavuz v1.0.0 sürümünde gelecek – [Yol Haritası](#yol-haritası) bölümüne bakın.
 
 ## Neler yapacak
 
@@ -25,6 +25,17 @@
 - Açık ve oturum açılmış Steam istemcisi
 - Bir Steam Web API anahtarı ve SteamID64 numaranız (aşağıya bakın)
 - `steam_api64.dll` dosyasının bir kopyası (aşağıya bakın – Valve'a ait olduğu için bu depoda **bulunmaz**)
+
+## Yerel mod (API anahtarsız) vs Steam Web API anahtarı
+
+| Özellik | ⚡ Yalnızca yerel Steam istemcisi (anahtarsız) | ✔ Steam Web API anahtarı + yerel önbellek *(önerilen)* |
+|---|---|---|
+| **Kurulum** | Kurulum yok – anında başlar, hesabı `loginusers.vdf` dosyasından otomatik algılar | <https://steamcommunity.com/dev/apikey> adresinden ücretsiz anahtar |
+| **Gizli Steam profili** | ✅ *Oyun detayları* gizliyken bile çalışır | ❌ *Oyun detayları → Herkese Açık* gerektirir |
+| **Kütüphane** | Yerel önbellekteki tüm sahip olunan/ücretsiz oyunlar, uygulamalar ve araçlar (`packageinfo.vdf` / `appinfo.vdf`) | Tam Web API + yerel önbellek birlikte (eksik oyun yok) |
+| **Oynama süresi doğruluğu** | **Bu bilgisayarda** eşitlenen yerel süreler (`localconfig.vdf`) | ✅ Tüm PC / Steam Deck cihazlarında kesin **bulut oynama süreleri** |
+| **Önceden başarım sayısı** | Yalnızca `appcache/stats/*.bin` önbelleğindeki oyunlar (diğerleri `?` gösterir) | ✅ **Her** oyun için kesin `açılan / toplam` (~3 sn), %100 bitenleri otomatik atlar |
+| **Süre kasma ve başarım açma** | ✅ %100 aynı (çalışan Steam istemcisi + `steam_api64.dll` üzerinden) | ✅ %100 aynı (çalışan Steam istemcisi + `steam_api64.dll` üzerinden) |
 
 ## Kurulum (adım adım)
 
@@ -49,6 +60,7 @@
 | 0.9.0 | Başarım hızı (oyun başına sınır + saniye bekleme) ve seçilebilir ortak veri klasörü (`Documents\Steam Idle Automation`) | ✅ |
 | 0.10.0 | Tam başarımlar genel bakışı (`açılan / toplam`, ilerleme çubukları, açık ve tamamlanan oyunlar, canlı güncellemeler) | ✅ |
 | 0.11.0 | Başarımlar için ayrı eşzamanlı oyun sınırı (varsayılan 1), oynama süresinden bağımsız | ✅ |
+| 0.12.0 | İsteğe bağlı API anahtarı (anında yerel Steam modu + artı/eksi karşılaştırması, anahtarla hibrit mod) | ✅ |
 | 1.0.0 | Son rötuşlar ve eksiksiz kılavuz | ⏳ |
 
 ## Sorumluluk reddi

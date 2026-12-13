@@ -6,7 +6,7 @@
 
 Una pequeña herramienta para Windows con interfaz gráfica (Python + Tkinter) que recorre **tu propia** biblioteca de Steam y hace que Steam cuente tiempo de juego para cada juego, sin iniciar realmente el juego.
 
-> ⚠️ **Estado: beta (v0.11.0).** Ejecutables de Windows (instalador y `.exe` portátil), lectura completa de la biblioteca local, vistas generales de tiempo de juego y logros, ritmo de logros y carpeta compartida listos. El pulido final y el manual completo llegarán en la v1.0.0; consulta la [Hoja de ruta](#hoja-de-ruta).
+> ⚠️ **Estado: beta (v0.12.0).** Ejecutables de Windows (instalador y `.exe` portátil), lectura completa de la biblioteca local, vistas generales de tiempo de juego y logros, ritmo de logros y carpeta compartida listos. El pulido final y el manual completo llegarán en la v1.0.0; consulta la [Hoja de ruta](#hoja-de-ruta).
 
 ## Qué hará
 
@@ -25,6 +25,17 @@ Una pequeña herramienta para Windows con interfaz gráfica (Python + Tkinter) q
 - El cliente de Steam, abierto y con la sesión iniciada
 - Una clave de la Steam Web API y tu SteamID64 (ver abajo)
 - Una copia de `steam_api64.dll` (ver abajo; **no** está incluida en este repositorio porque pertenece a Valve)
+
+## Modo local (sin clave API) vs. clave Steam Web API
+
+| Aspecto | ⚡ Solo cliente local de Steam (sin clave) | ✔ Clave Steam Web API + caché local *(recomendado)* |
+|---|---|---|
+| **Configuración** | Cero configuración: arranca al instante y detecta la cuenta desde `loginusers.vdf` | Clave gratuita en <https://steamcommunity.com/dev/apikey> |
+| **Perfil privado de Steam** | ✅ Funciona incluso con *Detalles de los juegos* en privado | ❌ Requiere *Detalles de los juegos → Público* |
+| **Biblioteca** | Todos los juegos, licencias gratuitas, apps y herramientas en caché local (`packageinfo.vdf` / `appinfo.vdf`) | Web API completa + caché local combinadas (no falta ningún título) |
+| **Precisión del tiempo de juego** | Tiempos locales sincronizados en **este PC** (`localconfig.vdf`) | ✅ **Tiempos exactos en la nube** en todos tus PC / Steam Deck |
+| **Conteo previo de logros** | Solo juegos ya cacheados en `appcache/stats/*.bin` (otros muestran `?`) | ✅ `desbloqueados / total` exactos para **todos** los juegos (~3 s), omite los al 100 % |
+| **Tiempo de juego y desbloqueo** | ✅ 100 % idéntico (mediante el cliente Steam + `steam_api64.dll`) | ✅ 100 % idéntico (mediante el cliente Steam + `steam_api64.dll`) |
 
 ## Instalación (paso a paso)
 
@@ -49,6 +60,7 @@ Una pequeña herramienta para Windows con interfaz gráfica (Python + Tkinter) q
 | 0.9.0 | Ritmo de logros (máx. por juego y espera en seg.) y carpeta de datos compartida seleccionable (`Documents\Steam Idle Automation`) | ✅ |
 | 0.10.0 | Vista general completa de logros (`desbloqueados / total`, barras de progreso, juegos abiertos y completados, actualizaciones en vivo) | ✅ |
 | 0.11.0 | Límite independiente de juegos simultáneos para logros (por defecto 1) | ✅ |
+| 0.12.0 | API key opcional (modo Steam local inmediato + comparativa de pros y contras, modo híbrido con clave) | ✅ |
 | 1.0.0 | Pulido final y manual completo | ⏳ |
 
 ## Aviso legal

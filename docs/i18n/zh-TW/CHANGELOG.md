@@ -4,6 +4,17 @@
 
 本專案的所有重要變更都記錄在此檔案中。格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/)，專案採用[語意化版本](https://semver.org/lang/zh-TW/)。
 
+## [0.12.0] – 2026-12-13
+
+### 新增
+- **API 金鑰與 SteamID64 改為選填（免設定開箱即用）：**
+  - 未輸入 Steam Web API 金鑰時，程式會自動從 `config/loginusers.vdf`（或 `userdata/`）偵測目前帳號，直接從本機 Steam 用戶端快取載入完整收藏庫，並於 1 秒內從 `appcache/stats/*.bin` 讀取本機快取的成就數量。
+  - 已填入 API 金鑰時維持**混合模式**（Web API + 本機快取），享有跨裝置雲端時數與完整的成就總覽。
+- 設定中新增即時**目前模式**提示與 **ℹ️ 優缺點比較** 視窗，並於 `README.md` 補充比較表。
+
+### 變更
+- 未設定 API 金鑰的首次啟動不再強制跳至設定頁，而是立即載入本機 Steam 收藏庫。
+
 ## [0.11.0] – 2026-12-13
 
 ### 新增

@@ -161,10 +161,10 @@ class App:
         if migrated:
             self._append(self.t("storage_migrated", path=str(cfg.DATA_DIR), files=", ".join(migrated)))
         self.root.protocol("WM_DELETE_WINDOW", self.on_close)
-        if not self.settings.api_key or not self.settings.steam_id:
-            self.tabs.select(self.settings_tab)  # first start: fill in the account first
-        elif not self.settings.validate():
-            self._load_library(lambda games: None)  # show the whole library right away
+        if not self.settings.validate():
+            self._load_library(lambda games: None)  # works both with API key and in local Steam mode
+        else:
+            self.tabs.select(self.settings_tab)
         self.root.after(200, self._poll)
         self.root.after(REFRESH_MS, self._tick)
 
@@ -322,6 +322,14 @@ class App:
         field(account, 0, "api_key", key_frame, t("hint_api_key"))
         self.vars["steam_id"] = tk.StringVar(value=s.steam_id)
         field(account, 1, "steam_id", ttk.Entry(account, textvariable=self.vars["steam_id"]), t("hint_steam_id"))
+        mode_row = ttk.Frame(account)
+        self.vars["api_mode_status"] = tk.StringVar(value="")
+        ttk.Label(mode_row, textvariable=self.vars["api_mode_status"], style="Hint.TLabel").pack(side="left")
+        ttk.Button(mode_row, text=t("compare_modes_btn"), command=self.on_compare_modes).pack(side="right", padx=(10, 0))
+        ttk.Label(account, text=t("api_mode_label")).grid(row=2, column=0, sticky="w", pady=(4, 2), padx=(0, 12))
+        mode_row.grid(row=2, column=1, columnspan=2, sticky="we", pady=(4, 2))
+        self.vars["api_key"].trace_add("write", lambda *_: self._update_api_mode_status())
+        self._update_api_mode_status()
 
         run = group(1, "group_run")
         self.vars["hours_per_game"] = tk.StringVar(value=f"{s.hours_per_game:g}")
@@ -593,6 +601,26 @@ class App:
             self._render(self.last_snapshot)
         self.root.after(200, self._poll)
 
+    def _update_api_mode_status(self) -> None:
+        key = self.vars["api_key"].get().strip()
+        if not key:
+            self.vars["api_mode_status"].set(self.t("api_mode_local"))
+        elif len(key) == 32:
+            self.vars["api_mode_status"].set(self.t("api_mode_hybrid"))
+        else:
+            self.vars["api_mode_status"].set(self.t("api_mode_invalid"))
+
+    def on_compare_modes(self) -> None:
+        win = tk.Toplevel(self.root)
+        win.title(self.t("compare_modes_title"))
+        win.geometry("680x470")
+        win.configure(bg=PANEL)
+        box = scrolledtext.ScrolledText(win, wrap="word", bg=CARD, fg=TEXT, bd=0,
+                                        highlightthickness=0, padx=14, pady=12)
+        box.insert("1.0", self.t("compare_modes_body"))
+        box.config(state="disabled")
+        box.pack(fill="both", expand=True, padx=12, pady=12)
+
     def _par_text(self, n: int) -> str:
         return self.t("par_one") if n == 1 else self.t("par_many", n=n)
 
@@ -768,10 +796,10 @@ class App:
             self.ach_loading = False
             return
         self.ach_loading = True
-        api_key, steam_id = self.settings.api_key, self.settings.steam_id
+        api_key, steam_id, steam_path = self.settings.api_key, self.settings.steam_id, self.settings.steam_path
 
         def work():
-            progress = fetch_achievement_progress(api_key, steam_id, appids, log=self.log)
+            progress = fetch_achievement_progress(api_key, steam_id, appids, steam_path=steam_path, log=self.log)
 
             def apply():
                 if gen != self._library_gen or self.games is None:

@@ -4,6 +4,17 @@
 
 Wszystkie istotne zmiany w tym projekcie są dokumentowane w tym pliku. Format jest zgodny z [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), a projekt stosuje [wersjonowanie semantyczne](https://semver.org/lang/pl/).
 
+## [0.12.0] – 2026-12-13
+
+### Dodano
+- **Opcjonalny klucz API i SteamID64 (działa od razu bez konfiguracji):**
+  - Bez klucza Steam Web API aplikacja automatycznie wykrywa aktywne konto z `config/loginusers.vdf` (lub `userdata/`), wczytuje całą bibliotekę z lokalnego klienta Steam i odczytuje zapisane osiągnięcia z `appcache/stats/*.bin` w <1 s.
+  - Z kluczem API pozostaje aktywny **tryb hybrydowy** (Web API + lokalna pamięć podręczna) zapewniający dokładne czasy z chmury i pełne liczby osiągnięć.
+- Wskaźnik **aktywnego trybu**, okno **ℹ️ Zalety i wady** w Ustawieniach oraz tabela porównawcza w `README.md`.
+
+### Zmieniono
+- Pierwsze uruchomienie bez klucza API nie wymusza już otwarcia zakładki Ustawienia – lokalna biblioteka ładuje się od razu.
+
 ## [0.11.0] – 2026-12-13
 
 ### Dodano

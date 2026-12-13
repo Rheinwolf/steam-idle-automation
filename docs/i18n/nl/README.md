@@ -6,7 +6,7 @@
 
 Een kleine Windows-tool met grafische interface (Python + Tkinter) die **je eigen** Steam-bibliotheek afwerkt en Steam voor elk spel speeltijd laat tellen – zonder dat het spel echt start.
 
-> ⚠️ **Status: bèta (v0.11.0).** Windows-bestanden (installer en portable `.exe`), volledige lokale bibliotheek, speeltijd- & achievements-overzicht, achievement-tempo en gedeelde map zijn klaar. Afwerking en volledige handleiding volgen in v1.0.0 – zie de [Roadmap](#roadmap).
+> ⚠️ **Status: bèta (v0.12.0).** Windows-bestanden (installer en portable `.exe`), volledige lokale bibliotheek, speeltijd- & achievements-overzicht, achievement-tempo en gedeelde map zijn klaar. Afwerking en volledige handleiding volgen in v1.0.0 – zie de [Roadmap](#roadmap).
 
 ## Wat het gaat doen
 
@@ -25,6 +25,17 @@ Een kleine Windows-tool met grafische interface (Python + Tkinter) die **je eige
 - De Steam-client, gestart en ingelogd
 - Een Steam Web API-sleutel en je SteamID64 (zie hieronder)
 - Een kopie van `steam_api64.dll` (zie hieronder – deze zit **niet** in deze repository omdat hij van Valve is)
+
+## Lokale modus (zonder API-sleutel) vs. Steam Web API-sleutel
+
+| Aspect | ⚡ Alleen lokale Steam-client (geen sleutel) | ✔ Steam Web API-sleutel + lokale cache *(aanbevolen)* |
+|---|---|---|
+| **Instelling** | Geen setup – start direct, detecteert account uit `loginusers.vdf` | Gratis sleutel op <https://steamcommunity.com/dev/apikey> |
+| **Privé Steam-profiel** | ✅ Werkt ook bij privé *Spelgegevens* | ❌ Vereist *Spelgegevens → Openbaar* |
+| **Bibliotheek** | Alle lokaal gecachete spellen, gratis licenties, apps & tools (`packageinfo.vdf` / `appinfo.vdf`) | Volledige Web API + lokale cache gecombineerd (niets gemist) |
+| **Nauwkeurigheid speeltijd** | Lokale speeltijden gesynchroniseerd op **deze pc** (`localconfig.vdf`) | ✅ Exacte **cloud-speeltijden** over alle pc's / Steam Deck |
+| **Achievements vooraf** | Alleen spellen al gecachet in `appcache/stats/*.bin` (overige tonen `?`) | ✅ Exacte `ontgrendeld / totaal` voor **alle** spellen (~3 s), slaat 100%-spellen direct over |
+| **Idlen & ontgrendelen** | ✅ 100 % identiek (via draaiende Steam-client + `steam_api64.dll`) | ✅ 100 % identiek (via draaiende Steam-client + `steam_api64.dll`) |
 
 ## Installatie (stap voor stap)
 
@@ -49,6 +60,7 @@ Een kleine Windows-tool met grafische interface (Python + Tkinter) die **je eige
 | 0.9.0 | Achievement-tempo (max. per game + pauze in sec.) en kiesbare gedeelde gegevensmap (`Documents\Steam Idle Automation`) | ✅ |
 | 0.10.0 | Compleet achievements-overzicht (`ontgrendeld / totaal`, voortgangsbalken, open & voltooide games, live updates) | ✅ |
 | 0.11.0 | Aparte parallelle limiet voor achievements (standaard 1), los van speeltijd | ✅ |
+| 0.12.0 | Optionele API-key (directe lokale Steam-modus + voor-/nadelenvergelijking, hybride modus met key) | ✅ |
 | 1.0.0 | Afwerking en volledige handleiding | ⏳ |
 
 ## Disclaimer

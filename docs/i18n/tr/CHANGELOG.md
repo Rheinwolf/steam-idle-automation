@@ -4,6 +4,17 @@
 
 Bu projedeki tüm önemli değişiklikler bu dosyada belgelenir. Biçim [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) standardını izler ve proje [Anlamsal Sürümleme](https://semver.org/lang/tr/) kullanır.
 
+## [0.12.0] – 2026-12-13
+
+### Eklendi
+- **İsteğe bağlı API anahtarı ve SteamID64 (kurulumsuz anında çalışır):**
+  - Steam Web API anahtarı girilmediğinde uygulama etkin hesabı `config/loginusers.vdf` (veya `userdata/`) üzerinden otomatik algılar, kütüphaneyi yerel Steam istemcisinden yükler ve `appcache/stats/*.bin` önbelleğindeki başarımları 1 saniyeden kısa sürede okur.
+  - API anahtarı girildiğinde tüm cihazlardaki bulut oynama süreleri ve eksiksiz başarım sayıları için **hibrit mod** (Web API + yerel önbellek) etkin kalır.
+- Ayarlar'da canlı **Etkin mod** göstergesi, **ℹ️ Artılar ve Eksiler** karşılaştırma penceresi ve `README.md` içinde karşılaştırma tablosu eklendi.
+
+### Değiştirildi
+- API anahtarı olmadan ilk açılışta artık zorla Ayarlar sekmesine geçilmiyor – yerel kütüphane hemen yükleniyor.
+
 ## [0.11.0] – 2026-12-13
 
 ### Eklendi
