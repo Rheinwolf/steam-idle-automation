@@ -6,7 +6,7 @@
 
 **Kendi** Steam kütüphanenizi tek tek işleyen ve oyunu gerçekten başlatmadan Steam'in her oyun için oynama süresi saymasını sağlayan, grafik arayüzlü (Python + Tkinter) küçük bir Windows aracı.
 
-> ⚠️ **Durum: beta (v0.9.0).** Windows dosyaları (kurulum ve taşınabilir `.exe`), tam yerel kütüphane taraması, başarım hızı ve ortak `Documents\Steam Idle Automation` klasörü hazır. Son rötuşlar ve eksiksiz kılavuz v1.0.0 sürümünde gelecek – [Yol Haritası](#yol-haritası) bölümüne bakın.
+> ⚠️ **Durum: beta (v0.10.0).** Windows dosyaları (kurulum ve taşınabilir `.exe`), tam yerel kütüphane, oynama süresi ve başarımlar genel bakışı, başarım hızı ve ortak veri klasörü hazır. Son rötuşlar ve eksiksiz kılavuz v1.0.0 sürümünde gelecek – [Yol Haritası](#yol-haritası) bölümüne bakın.
 
 ## Neler yapacak
 
@@ -47,6 +47,7 @@
 | 0.7.0 | Tüm kütüphane: ücretsiz lisanslar, kurulu uygulamalar/araçlar, kendi AppID'ler, filtreler, kütüphane geneli ilerleme | ✅ |
 | 0.8.0 | Tam yerel Steam kütüphanesi (`appinfo.vdf` / `packageinfo.vdf` / `localconfig.vdf`), otomatik `steam_api64.dll`, taşınabilir ve kurulum `.exe` | ✅ |
 | 0.9.0 | Başarım hızı (oyun başına sınır + saniye bekleme) ve seçilebilir ortak veri klasörü (`Documents\Steam Idle Automation`) | ✅ |
+| 0.10.0 | Tam başarımlar genel bakışı (`açılan / toplam`, ilerleme çubukları, açık ve tamamlanan oyunlar, canlı güncellemeler) | ✅ |
 | 1.0.0 | Son rötuşlar ve eksiksiz kılavuz | ⏳ |
 
 ## Sorumluluk reddi

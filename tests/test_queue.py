@@ -175,6 +175,18 @@ class AchievementSelectionTests(unittest.TestCase):
         self.assertEqual([g.appid for g in sel.skipped[SKIP_EXCLUDED]], [730])
         self.assertEqual([g.appid for g in sel.skipped[SKIP_DONE]], [5])
 
+    def test_select_skips_100_percent_and_zero_total(self):
+        games = [
+            Game(1, "far", achievements_unlocked=1, achievements_total=10),
+            Game(2, "close", achievements_unlocked=9, achievements_total=10),
+            Game(3, "complete", achievements_unlocked=5, achievements_total=5),
+            Game(4, "empty", achievements_unlocked=0, achievements_total=0),
+        ]
+        sel = select_achievement_games(games, set(), Settings(excluded=[]))
+        self.assertEqual([g.appid for g in sel.todo], [2, 1])  # closest to 100% first
+        self.assertEqual([g.appid for g in sel.skipped[SKIP_DONE]], [3])
+        self.assertEqual([g.appid for g in sel.skipped[SKIP_NO_STATS]], [4])
+
 
 class EstimateTests(unittest.TestCase):
     def test_nothing_left(self):

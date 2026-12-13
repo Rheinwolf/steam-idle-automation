@@ -1,9 +1,9 @@
-"""The whole library as rows for the overview table, with progress per title and overall."""
+"""The whole library as rows for the overview table (playtime and achievements), with overall progress."""
 
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Iterable, Optional
+from typing import Iterable, Mapping, Optional
 
 from .config import Settings
 from .library import Game
@@ -14,9 +14,18 @@ ROW_RUNNING = "running"
 ROW_WAITING = "waiting"
 ROW_OPEN = "open"
 ROW_DONE = "done"
+ROW_NO_ACHIEVEMENTS = "no_achievements"
 ROW_EXCLUDED = "excluded"
 ROW_FILTERED = "filtered"
-ORDER = {ROW_RUNNING: 0, ROW_WAITING: 1, ROW_OPEN: 2, ROW_DONE: 3, ROW_EXCLUDED: 4, ROW_FILTERED: 5}
+ORDER = {
+    ROW_RUNNING: 0,
+    ROW_WAITING: 1,
+    ROW_OPEN: 2,
+    ROW_DONE: 3,
+    ROW_NO_ACHIEVEMENTS: 4,
+    ROW_EXCLUDED: 5,
+    ROW_FILTERED: 6,
+}
 
 
 @dataclass
@@ -28,11 +37,13 @@ class Row:
     played_hours: float
     fraction: float
     detail: str = ""  # e.g. worker state or achievements
+    unlocked: int = 0
+    total_achievements: Optional[int] = None
 
     @property
     def counts(self) -> bool:
-        """Excluded and filtered titles do not count towards the overall progress."""
-        return self.state not in (ROW_EXCLUDED, ROW_FILTERED)
+        """Excluded, filtered and no-achievement titles do not count towards overall progress."""
+        return self.state not in (ROW_EXCLUDED, ROW_FILTERED, ROW_NO_ACHIEVEMENTS)
 
 
 @dataclass
@@ -41,12 +52,15 @@ class LibraryView:
     fraction: float  # overall progress of every counted title
     counted: int
     done: int
+    unlocked_total: int = 0
+    achievements_total: int = 0
 
 
 def build_view(games: Iterable[Game], settings: Settings, done: set[int], snapshot: Optional[Snapshot],
                session_seconds: Optional[dict[int, float]] = None, active: bool = False) -> LibraryView:
-    """``session_seconds``: time already idled in this session for titles whose run has ended.
+    """Playtime overview of the whole library.
 
+    ``session_seconds``: time already idled in this session for titles whose run has ended.
     Playtime from the Web API only changes when the library is loaded again, so the
     window adds what it has idled itself to show up-to-date numbers.
     """
@@ -89,3 +103,80 @@ def build_view(games: Iterable[Game], settings: Settings, done: set[int], snapsh
     counted = [r for r in rows if r.counts]
     overall = sum(r.fraction for r in counted) / len(counted) if counted else 0.0
     return LibraryView(rows, overall, len(counted), sum(1 for r in counted if r.state == ROW_DONE))
+
+
+def build_achievement_view(games: Iterable[Game], settings: Settings, ach_done: set[int],
+                           snapshot: Optional[Snapshot] = None,
+                           session_unlocked: Optional[Mapping[int, int]] = None,
+                           active: bool = False,
+                           session_totals: Optional[Mapping[int, int]] = None) -> LibraryView:
+    """Achievements overview of the whole library: running, waiting, open, done and no-achievement titles."""
+    extra_unlocked = dict(session_unlocked or {})
+    totals_map = dict(session_totals or {})
+    running = {}
+    pending = set()
+    if snapshot is not None:
+        for appid, count in snapshot.completed_unlocked.items():
+            extra_unlocked[appid] = extra_unlocked.get(appid, 0) + count
+        for appid, total in snapshot.known_totals.items():
+            totals_map[appid] = total
+        if active:
+            running = {job.appid: job for job in snapshot.running}
+            pending = {g.appid for g in snapshot.pending}
+
+    excluded = set(settings.excluded)
+    rows: list[Row] = []
+    for game in games:
+        job = running.get(game.appid)
+        total = game.achievements_total
+        if total is None:
+            if job is not None and job.achievements_total is not None:
+                total = job.achievements_total
+            elif game.appid in totals_map:
+                total = totals_map[game.appid]
+
+        live_add = extra_unlocked.get(game.appid, 0) + (job.unlocked_now if job else 0)
+        unlocked = game.achievements_unlocked + live_add
+        if total is not None and total >= 0:
+            unlocked = min(unlocked, total)
+
+        has_ach = (total > 0) if total is not None else game.has_stats
+        is_complete = (
+            (total is not None and total > 0 and unlocked >= total)
+            or (total is None and has_ach and game.appid in ach_done)
+        )
+
+        if not has_ach:
+            fraction = 0.0
+        elif total is not None and total > 0:
+            fraction = min(1.0, unlocked / total)
+        elif is_complete:
+            fraction = 1.0
+        else:
+            fraction = 0.0
+
+        if not passes_filter(game, settings):
+            state = ROW_FILTERED
+        elif game.appid in excluded:
+            state = ROW_EXCLUDED
+        elif job is not None:
+            state = ROW_RUNNING
+        elif game.appid in pending:
+            state = ROW_WAITING
+        elif not has_ach:
+            state = ROW_NO_ACHIEVEMENTS
+        elif is_complete:
+            state = ROW_DONE
+        else:
+            state = ROW_OPEN
+
+        rows.append(Row(game.appid, game.name, game.kind, state, game.playtime_hours, fraction,
+                        job.state if job else "", unlocked=unlocked, total_achievements=total))
+
+    rows.sort(key=lambda r: (ORDER[r.state], -r.fraction if r.state == ROW_OPEN else 0, r.name.lower()))
+    counted = [r for r in rows if r.counts]
+    overall = sum(r.fraction for r in counted) / len(counted) if counted else 0.0
+    unlocked_sum = sum(r.unlocked for r in counted if r.total_achievements)
+    total_sum = sum(r.total_achievements for r in counted if r.total_achievements)
+    return LibraryView(rows, overall, len(counted), sum(1 for r in counted if r.state == ROW_DONE),
+                       unlocked_total=unlocked_sum, achievements_total=total_sum)

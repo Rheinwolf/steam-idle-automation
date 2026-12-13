@@ -4,6 +4,17 @@
 
 Todos los cambios relevantes de este proyecto se documentan en este archivo. El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
+## [0.10.0] – 2026-12-13
+
+### Añadido
+- **Vista general completa de logros** junto a la de tiempo de juego, con selector directo (**⏱ Tiempo de juego** | **🏆 Logros**):
+  - Muestra toda tu biblioteca (en ejecución, con logros pendientes, completados al 100 %, sin logros, excluidos y filtrados) con `desbloqueados / total`, barra de progreso individual y estado.
+  - Barra de progreso global de logros cargada en segundo plano mediante la API por lotes de Steam (`GetTopAchievementsForGames`), con actualización en vivo en cada desbloqueo.
+- **Mostrar lista** se adapta al modo activo (cola de horas o juegos con logros pendientes).
+
+### Cambiado
+- **🏆 Solo logros** omite automáticamente los juegos ya al 100 % (y los de 0 logros) sin lanzar procesos innecesarios y cambia automáticamente a la vista **🏆 Logros**.
+
 ## [0.9.0] – 2026-12-13
 
 ### Añadido

@@ -100,7 +100,7 @@ def select_games(games: Iterable[Game], done: set[int], settings: Settings) -> S
 
 
 def select_achievement_games(games: Iterable[Game], done: set[int], settings: Settings) -> Selection:
-    """Achievements mode: every game with achievements that is not excluded or already handled."""
+    """Achievements mode: every game with open achievements that is not excluded or already done."""
     selection = Selection()
     excluded = set(settings.excluded)
     for game in games:
@@ -108,13 +108,17 @@ def select_achievement_games(games: Iterable[Game], done: set[int], settings: Se
             selection.skipped[SKIP_FILTERED].append(game)
         elif game.appid in excluded:
             selection.skipped[SKIP_EXCLUDED].append(game)
-        elif game.appid in done:
+        elif game.appid in done or (game.achievements_total is not None and game.achievements_total > 0
+                                    and game.achievements_unlocked >= game.achievements_total):
             selection.skipped[SKIP_DONE].append(game)
-        elif not game.has_stats:
+        elif not game.has_achievements:
             selection.skipped[SKIP_NO_STATS].append(game)
         else:
             selection.todo.append(game)
-    selection.todo.sort(key=lambda g: g.name.lower())
+    selection.todo.sort(key=lambda g: (
+        -(g.achievements_unlocked / g.achievements_total) if g.achievements_total else 0.0,
+        g.name.lower(),
+    ))
     return selection
 
 
@@ -151,6 +155,8 @@ class JobView:
     elapsed: float
     remaining: float
     total: float
+    unlocked_now: int = 0
+    achievements_total: Optional[int] = None
 
     @property
     def fraction(self) -> float:
@@ -167,6 +173,8 @@ class Snapshot:
     total: int
     remaining_seconds: float
     completed: dict[int, float] = field(default_factory=dict)  # appid -> seconds run, for ended games
+    completed_unlocked: dict[int, int] = field(default_factory=dict)  # appid -> newly unlocked in ended jobs
+    known_totals: dict[int, int] = field(default_factory=dict)  # appid -> total achievements reported by worker
 
     @property
     def fraction(self) -> float:
@@ -195,6 +203,7 @@ def estimate_remaining(running_remaining: Iterable[float], pending: Iterable[flo
 
 
 ACHIEVEMENT_LINE = re.compile(r"Achievements: (\d+) newly unlocked, (\d+) in total(?:, (\d+) remaining)?")
+SINGLE_ACHIEVEMENT_LINE = re.compile(r"Achievement (\d+)/(\d+):")
 
 
 class Job:
@@ -211,6 +220,8 @@ class Job:
         self.final_status: Optional[str] = None
         self.achievements: Optional[tuple[int, int]] = None  # (newly unlocked, total)
         self.achievements_remaining: Optional[int] = None
+        self.unlocked_now = 0
+        self.achievements_total: Optional[int] = game.achievements_total
         env = environment_for(game.appid)
         if not getattr(sys, "frozen", False):
             env["PYTHONPATH"] = str(SRC_DIR) + os.pathsep + env.get("PYTHONPATH", "")
@@ -229,9 +240,14 @@ class Job:
         assert self.process.stdout is not None
         for raw in self.process.stdout:
             line = raw.decode("utf-8", "replace").rstrip()
+            single = SINGLE_ACHIEVEMENT_LINE.search(line)
+            if single:
+                self.unlocked_now = max(self.unlocked_now, int(single.group(1)))
             found = ACHIEVEMENT_LINE.search(line)
             if found:
                 self.achievements = (int(found.group(1)), int(found.group(2)))
+                self.unlocked_now = max(self.unlocked_now, int(found.group(1)))
+                self.achievements_total = int(found.group(2))
                 self.achievements_remaining = int(found.group(3)) if found.group(3) is not None else 0
             if " STATUS " in f" {line} ":
                 parts = line.split("STATUS ", 1)[1].split()
@@ -289,6 +305,8 @@ class Scheduler:
         self.history: list[tuple[str, str, str]] = []
         self.unlocked = 0  # achievements unlocked in this run
         self.completed: dict[int, float] = {}
+        self.completed_unlocked: dict[int, int] = {}
+        self.known_totals: dict[int, int] = {}
         self.finished = 0
         self._stop = threading.Event()
         self._lock = threading.Lock()
@@ -335,15 +353,19 @@ class Scheduler:
 
     def snapshot(self) -> Snapshot:
         with self._lock:
-            running = [JobView(j.game.appid, j.game.name, j.state, j.elapsed(), j.remaining(), j.seconds)
+            running = [JobView(j.game.appid, j.game.name, j.state, j.elapsed(), j.remaining(), j.seconds,
+                               j.unlocked_now, j.achievements_total)
                        for j in self.jobs]
             pending = list(self.pending)
             history = list(self.history)
             finished = self.finished
             completed = dict(self.completed)
+            completed_unlocked = dict(self.completed_unlocked)
+            known_totals = dict(self.known_totals)
         remaining = estimate_remaining([j.remaining for j in running],
                                        [self.seconds_for(g) for g in pending], self.settings.max_parallel)
-        return Snapshot(running, pending, history, finished, self.total, remaining, completed)
+        return Snapshot(running, pending, history, finished, self.total, remaining,
+                        completed, completed_unlocked, known_totals)
 
     # -- internals -----------------------------------------------------------
     def _notify(self) -> None:
@@ -363,6 +385,10 @@ class Scheduler:
                 if self.mode != MODE_ACHIEVEMENTS and job.state != "starting":
                     self.completed[job.game.appid] = self.completed.get(job.game.appid, 0.0) + job.elapsed()
                 detail = ""
+                if job.unlocked_now > 0:
+                    self.completed_unlocked[job.game.appid] = self.completed_unlocked.get(job.game.appid, 0) + job.unlocked_now
+                if job.achievements_total is not None:
+                    self.known_totals[job.game.appid] = job.achievements_total
                 if job.achievements is not None:
                     self.unlocked += job.achievements[0]
                     detail = f"{job.achievements[0]}/{job.achievements[1]}"

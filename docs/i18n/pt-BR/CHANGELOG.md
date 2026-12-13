@@ -4,6 +4,17 @@
 
 Todas as alterações relevantes deste projeto são documentadas neste arquivo. O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o projeto usa [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [0.10.0] – 2026-12-13
+
+### Adicionado
+- **Visão geral completa de conquistas** ao lado da visão de horas, alternável diretamente (**⏱ Tempo de jogo** | **🏆 Conquistas**):
+  - Mostra toda a sua biblioteca (em execução, com conquistas abertas, concluídos 100%, sem conquistas, excluídos e filtrados) com `desbloqueadas / total`, barra de progresso e status.
+  - Barra de progresso geral de conquistas carregada em segundo plano pela API em lote do Steam (`GetTopAchievementsForGames`), com atualizações ao vivo a cada desbloqueio.
+- **Mostrar lista** agora se adapta ao modo ativo (fila de horas ou jogos com conquistas abertas).
+
+### Alterado
+- **🏆 Somente conquistas** pula automaticamente jogos já em 100% (e jogos com 0 conquistas) sem abrir workers desnecessários e alterna para **🏆 Conquistas**.
+
 ## [0.9.0] – 2026-12-13
 
 ### Adicionado

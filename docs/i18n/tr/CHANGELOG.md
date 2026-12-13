@@ -4,6 +4,17 @@
 
 Bu projedeki tüm önemli değişiklikler bu dosyada belgelenir. Biçim [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) standardını izler ve proje [Anlamsal Sürümleme](https://semver.org/lang/tr/) kullanır.
 
+## [0.10.0] – 2026-12-13
+
+### Eklendi
+- Oynama süresi görünümünün yanında tam **Başarımlar genel bakışı** (**⏱ Oynama süresi** | **🏆 Başarımlar** geçişiyle):
+  - Kütüphanenizdeki tüm oyunları (çalışanlar, açık başarımı olanlar, %100 tamamlananlar, başarımı olmayanlar, hariç tutulanlar ve filtrelenenler) `açılan / toplam`, ilerleme çubuğu ve durumla listeler.
+  - Steam toplu API (`GetTopAchievementsForGames`) ile arka planda yüklenen genel başarım ilerleme çubuğu ve her açılışta canlı güncelleme.
+- **Listeyi göster** artık etkin görünüme göre (oynama süresi kuyruğu veya açık başarımı olan oyunlar) uyum sağlar.
+
+### Değiştirildi
+- **🏆 Yalnızca başarımlar** modu, halihazırda %100 tamamlanmış (ve 0 başarımlı) oyunları gereksiz işçi başlatmadan otomatik atlar ve görünümü **🏆 Başarımlar** sekmesine geçirir.
+
 ## [0.9.0] – 2026-12-13
 
 ### Eklendi
