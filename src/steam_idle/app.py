@@ -26,11 +26,11 @@ from .config import (ROOT, STEAM_PARALLEL_LIMIT, STORAGE_APPDATA, STORAGE_CUSTOM
                      save_done, save_settings)
 from .freepackages import (CLAIM_AUTH_ERROR, CLAIM_CHECKING, CLAIM_CLAIMING, CLAIM_ERROR, CLAIM_OK,
                            CLAIM_OWNED, CLAIM_RATE_LIMITED, CLAIM_SKIPPED, DEFAULT_BATCH_SIZE,
-                           DEFAULT_COOLDOWN_MINUTES, DEFAULT_REQUEST_DELAY, SORT_MOST_ACHIEVEMENTS,
-                           STEAM_FREE_HOURLY_LIMIT, BatchClaimStats, ClaimedHistory, FreeItem,
-                           FreePackagesError, FreeSearchFilter, SteamWebSession, claim_free_batch,
+                           DEFAULT_COOLDOWN_MINUTES, DEFAULT_COOLDOWN_PROBE_SECONDS, DEFAULT_REQUEST_DELAY,
+                           SORT_MOST_ACHIEVEMENTS, STEAM_FREE_HOURLY_LIMIT, BatchClaimStats, ClaimedHistory,
+                           FreeItem, FreePackagesError, FreeSearchFilter, SteamWebSession, claim_free_batch,
                            collect_store_candidates, load_claimed, parse_subid_import, preset_filter,
-                           save_claimed, search_free_store_page, verify_session)
+                           probe_cooldown_ready, save_claimed, search_free_store_page, verify_session)
 from .i18n import LANGUAGE_NAMES, Translator
 from .library import (Game, LibraryError, apply_achievement_progress, fetch_achievement_progress,
                       fetch_library, find_steam_folder, read_owned_package_ids, read_packageinfo)
@@ -111,6 +111,8 @@ def apply_theme(root: tk.Tk) -> ttk.Style:
     style.configure("Section.TLabel", background=PANEL, foreground=TEXT, font=(family, 11, "bold"))
     style.configure("CardTitle.TLabel", background=CARD, foreground=MUTED, font=(family, 9))
     style.configure("CardValue.TLabel", background=CARD, foreground=TEXT, font=(family, 18, "bold"))
+    style.configure("MiniCardTitle.TLabel", background=CARD, foreground=MUTED, font=(family, 8))
+    style.configure("MiniCardValue.TLabel", background=CARD, foreground=TEXT, font=(family, 13, "bold"))
     style.configure("Pill.TLabel", background=CARD, foreground=TEXT, padding=(12, 4), font=(family, 10, "bold"))
     style.configure("PillRun.TLabel", background=GREEN, foreground=BG, padding=(12, 4), font=(family, 10, "bold"))
     style.configure("Status.TLabel", background=BG, foreground=MUTED, padding=(12, 4))
@@ -126,11 +128,22 @@ def apply_theme(root: tk.Tk) -> ttk.Style:
     style.configure("TButton", background=CARD, foreground=TEXT, padding=(14, 7), borderwidth=0)
     style.map("TButton", background=[("disabled", PANEL), ("pressed", FIELD), ("active", FIELD)],
               foreground=[("disabled", MUTED)])
+    style.configure("Compact.TButton", background=CARD, foreground=TEXT, padding=(9, 5), borderwidth=0)
+    style.map("Compact.TButton", background=[("disabled", PANEL), ("pressed", FIELD), ("active", FIELD)],
+              foreground=[("disabled", MUTED)])
     style.configure("Accent.TButton", background=ACCENT, foreground=BG, font=(family, 10, "bold"))
     style.map("Accent.TButton", background=[("disabled", PANEL), ("pressed", "#4aa3d6"), ("active", "#8ed0f8")],
               foreground=[("disabled", MUTED)])
+    style.configure("CompactAccent.TButton", background=ACCENT, foreground=BG, padding=(9, 5),
+                    font=(family, 10, "bold"), borderwidth=0)
+    style.map("CompactAccent.TButton", background=[("disabled", PANEL), ("pressed", "#4aa3d6"), ("active", "#8ed0f8")],
+              foreground=[("disabled", MUTED)])
     style.configure("Danger.TButton", background=RED, foreground="white", font=(family, 10, "bold"))
     style.map("Danger.TButton", background=[("disabled", PANEL), ("pressed", "#b33f3b"), ("active", "#e46f6b")],
+              foreground=[("disabled", MUTED)])
+    style.configure("CompactDanger.TButton", background=RED, foreground="white", padding=(9, 5),
+                    font=(family, 10, "bold"), borderwidth=0)
+    style.map("CompactDanger.TButton", background=[("disabled", PANEL), ("pressed", "#b33f3b"), ("active", "#e46f6b")],
               foreground=[("disabled", MUTED)])
     style.configure("TNotebook", background=BG, borderwidth=0, tabmargins=(10, 6, 10, 0))
     style.configure("TNotebook.Tab", background=BG, foreground=MUTED, padding=(16, 7), borderwidth=0)
@@ -160,7 +173,7 @@ class App:
         self.session_seconds: dict[int, float] = {}  # idled in this window since the library was loaded
         self.session_unlocked: dict[int, int] = {}   # achievements unlocked in this window since load
         self.session_ach_totals: dict[int, int] = {}
-        self.view_mode = "playtime"  # "playtime" | "achievements"
+        self.view_mode = "playtime"  # "playtime" | "achievements" | "free"
         self.loading = False
         self.ach_loading = False
         self._library_gen = 0
@@ -168,10 +181,12 @@ class App:
         self.pipeline_stop = threading.Event()
         self._pipeline_thread: Optional[threading.Thread] = None
         self._free_imported_subids: list[int] = []
+        self._free_master_pool: list[FreeItem] = []
         self._free_ranked_queue: list[FreeItem] = []
         self._free_ranked_sig: Optional[tuple] = None
         self._free_table_rows: dict[str, str] = {}
         self._free_store_offset = 0
+        self._free_pool_exhausted = False
         self._free_total_matches = 0
         self._free_session_claimed = 0
         self._free_session_skipped = 0
@@ -206,15 +221,12 @@ class App:
         self.tabs = ttk.Notebook(self.root)
         self.tabs.pack(fill="both", expand=True)
         self.dashboard_tab = ttk.Frame(self.tabs, padding=14)
-        self.free_tab = ttk.Frame(self.tabs, padding=14)
         self.settings_tab = ttk.Frame(self.tabs, padding=14)
         self.log_tab = ttk.Frame(self.tabs, padding=14)
         self.tabs.add(self.dashboard_tab, text=t("tab_dashboard"))
-        self.tabs.add(self.free_tab, text=t("tab_free"))
         self.tabs.add(self.settings_tab, text=t("tab_settings"))
         self.tabs.add(self.log_tab, text=t("tab_log"))
         self._build_dashboard(self.dashboard_tab)
-        self._build_free_packages(self.free_tab)
         self._build_settings(self.settings_tab)
         self._build_log(self.log_tab)
 
@@ -223,26 +235,58 @@ class App:
 
     def _build_dashboard(self, tab: ttk.Frame) -> None:
         t = self.t
-        buttons = ttk.Frame(tab)
-        buttons.pack(fill="x")
-        self.btn: dict[str, ttk.Button] = {}
-        for key, command, style in (("start", self.on_start, "Accent.TButton"), ("stop", self.on_stop, "Danger.TButton"),
-                                    ("show", self.on_show, "TButton"), ("test", self.on_test, "TButton")):
-            self.btn[key] = ttk.Button(buttons, text=t(key), command=command, style=style)
-            self.btn[key].pack(side="left", padx=(0, 8))
-        self.btn["stop"].state(["disabled"])
-        view_toggle = ttk.Frame(buttons)
+        top_bar = ttk.Frame(tab)
+        top_bar.pack(fill="x")
+
+        # Mode switcher pinned at top-right of Overview (Playtime | Achievements | Free Packages)
+        view_toggle = ttk.Frame(top_bar)
         view_toggle.pack(side="right")
         self.btn_view: dict[str, ttk.Button] = {}
-        for mode, key in (("playtime", "view_playtime"), ("achievements", "view_achievements")):
-            b = ttk.Button(view_toggle, text=t(key), command=lambda m=mode: self._set_view_mode(m),
-                           style="Accent.TButton" if mode == self.view_mode else "TButton")
-            b.pack(side="left", padx=(6, 0))
+        for mode, key in (("playtime", "view_playtime"), ("achievements", "view_achievements"), ("free", "view_free")):
+            b = ttk.Button(
+                view_toggle, text=t(key), command=lambda m=mode: self._set_view_mode(m),
+                style="CompactAccent.TButton" if mode == self.view_mode else "Compact.TButton",
+            )
+            b.pack(side="left", padx=(5, 0))
             self.btn_view[mode] = b
-        self.start_hint_var = tk.StringVar(value="💡 " + t("start_hint"))
-        ttk.Label(tab, textvariable=self.start_hint_var, style="Hint.TLabel").pack(fill="x", pady=(8, 10))
 
-        cards = ttk.Frame(tab)
+        # Left action bar for Playtime / Achievements
+        self.lib_actions = ttk.Frame(top_bar)
+        self.btn: dict[str, ttk.Button] = {}
+        for key, command, style in (("start", self.on_start, "CompactAccent.TButton"),
+                                    ("stop", self.on_stop, "CompactDanger.TButton"),
+                                    ("show", self.on_show, "Compact.TButton"),
+                                    ("test", self.on_test, "Compact.TButton")):
+            self.btn[key] = ttk.Button(self.lib_actions, text=t(key), command=command, style=style)
+            self.btn[key].pack(side="left", padx=(0, 6))
+        self.btn["stop"].state(["disabled"])
+        self.lib_actions.pack(side="left")
+
+        # Left action bar for Free Packages sub-view
+        self.free_actions = ttk.Frame(top_bar)
+        self.btn_free_start = ttk.Button(self.free_actions, text=t("free_start"), style="CompactAccent.TButton",
+                                         command=self.on_start_pipeline)
+        self.btn_free_start.pack(side="left", padx=(0, 6))
+        self.btn_free_stop = ttk.Button(self.free_actions, text=t("free_stop"), style="CompactDanger.TButton",
+                                        command=self.on_stop)
+        self.btn_free_stop.pack(side="left", padx=(0, 6))
+        self.btn_free_stop.state(["disabled"])
+        self.btn_free_preview = ttk.Button(self.free_actions, text=t("free_preview_btn"), style="Compact.TButton",
+                                           command=self.on_free_preview)
+        self.btn_free_preview.pack(side="left", padx=(0, 6))
+        self.btn_free_import = ttk.Button(self.free_actions, text=t("free_import_btn"), style="Compact.TButton",
+                                          command=self.on_free_import_dialog)
+        self.btn_free_import.pack(side="left")
+
+        # Body panel 1: Playtime / Achievements
+        self.library_panel = ttk.Frame(tab)
+        self.library_panel.pack(fill="both", expand=True)
+        lib = self.library_panel
+
+        self.start_hint_var = tk.StringVar(value="💡 " + t("start_hint"))
+        ttk.Label(lib, textvariable=self.start_hint_var, style="Hint.TLabel").pack(fill="x", pady=(8, 10))
+
+        cards = ttk.Frame(lib)
         cards.pack(fill="x")
         self.card_vars: dict[str, tk.StringVar] = {}
         self.card_done_title = tk.StringVar(value=t("card_done").upper())
@@ -257,17 +301,17 @@ class App:
             self.card_vars[key] = tk.StringVar(value="–")
             ttk.Label(card, textvariable=self.card_vars[key], style="CardValue.TLabel").pack(anchor="w")
 
-        overall = ttk.Frame(tab)
+        overall = ttk.Frame(lib)
         overall.pack(fill="x", pady=(14, 6))
         self.overall_title = tk.StringVar(value=t("overall"))
         ttk.Label(overall, textvariable=self.overall_title, style="Section.TLabel").pack(side="left")
         self.overall_text = tk.StringVar(value="0 %")
         ttk.Label(overall, textvariable=self.overall_text, style="Muted.TLabel").pack(side="right")
-        self.overall_bar = ttk.Progressbar(tab, style="Green.Horizontal.TProgressbar", maximum=1000)
+        self.overall_bar = ttk.Progressbar(lib, style="Green.Horizontal.TProgressbar", maximum=1000)
         self.overall_bar.pack(fill="x")
 
         # filters: what belongs to the run (saved in the settings)
-        filters = ttk.Frame(tab)
+        filters = ttk.Frame(lib)
         filters.pack(fill="x", pady=(14, 6))
         ttk.Label(filters, text=t("library"), style="Section.TLabel").pack(side="left")
         ttk.Label(filters, text="   " + t("filter_label"), style="Muted.TLabel").pack(side="left")
@@ -284,7 +328,7 @@ class App:
         self.btn["reload"].pack(side="right", padx=(0, 10))
 
         columns = ("name", "kind", "played", "progress", "state")
-        table_frame = ttk.Frame(tab)
+        table_frame = ttk.Frame(lib)
         table_frame.pack(fill="both", expand=True)
         self.table = ttk.Treeview(table_frame, columns=columns, show="headings", height=10, selectmode="none")
         for col, width, anchor in (("name", 320, "w"), ("kind", 110, "w"), ("played", 110, "e"),
@@ -298,51 +342,25 @@ class App:
         self.table.configure(yscrollcommand=scroll.set)
         self.table.pack(side="left", fill="both", expand=True)
         scroll.pack(side="right", fill="y")
-        ttk.Label(tab, text=t("steam_installed_hint"), style="Muted.TLabel",
+        ttk.Label(lib, text=t("steam_installed_hint"), style="Muted.TLabel",
                   wraplength=960, justify="left").pack(fill="x", pady=(8, 0))
         self._rows_cache: dict[str, tuple] = {}
         self._order_cache: list[str] = []
+
+        # Body panel 2: Free Packages (compact overview + search/filter + live table)
+        self.free_panel = ttk.Frame(tab)
+        self._build_free_packages(self.free_panel)
         self._render(None)
 
-    def _build_free_packages(self, tab: ttk.Frame) -> None:
+    def _build_free_packages(self, panel: ttk.Frame) -> None:
         t, s = self.t, self.settings
-        canvas = tk.Canvas(tab, bg=PANEL, highlightthickness=0, bd=0)
-        vscroll = ttk.Scrollbar(tab, orient="vertical", command=canvas.yview)
-        inner = ttk.Frame(canvas)
-        win_id = canvas.create_window((0, 0), window=inner, anchor="nw")
-        canvas.configure(yscrollcommand=vscroll.set)
-        inner.bind("<Configure>", lambda *_: canvas.configure(scrollregion=canvas.bbox("all")))
-        canvas.bind("<Configure>", lambda e: canvas.itemconfigure(win_id, width=e.width))
-        canvas.pack(side="left", fill="both", expand=True)
-        vscroll.pack(side="right", fill="y")
+        panel.columnconfigure(0, weight=1)
+        panel.rowconfigure(4, weight=1)
+        self._free_inner = panel
 
-        def _on_wheel(event):
-            if self.tabs.select() == str(tab):
-                canvas.yview_scroll(int(-1 * (event.delta / 120)), "units")
-        canvas.bind_all("<MouseWheel>", _on_wheel, add="+")
-        inner.columnconfigure(0, weight=1)
-        self._free_inner = inner
-
-        # Top action bar
-        top_btns = ttk.Frame(inner)
-        top_btns.grid(row=0, column=0, sticky="we", pady=(0, 8))
-        self.btn_free_start = ttk.Button(top_btns, text=t("free_start"), style="Accent.TButton",
-                                         command=self.on_start_pipeline)
-        self.btn_free_start.pack(side="left", padx=(0, 8))
-        self.btn_free_stop = ttk.Button(top_btns, text=t("free_stop"), style="Danger.TButton",
-                                        command=self.on_stop)
-        self.btn_free_stop.pack(side="left", padx=(0, 8))
-        self.btn_free_stop.state(["disabled"])
-        self.btn_free_preview = ttk.Button(top_btns, text=t("free_preview_btn"), command=self.on_free_preview)
-        self.btn_free_preview.pack(side="left", padx=(0, 8))
-        self.btn_free_import = ttk.Button(top_btns, text=t("free_import_btn"), command=self.on_free_import_dialog)
-        self.btn_free_import.pack(side="left", padx=(0, 8))
-        self.btn_free_clear = ttk.Button(top_btns, text=t("free_clear_history_btn"), command=self.on_free_clear_history)
-        self.btn_free_clear.pack(side="right")
-
-        # 4 KPI cards
-        cards = ttk.Frame(inner)
-        cards.grid(row=1, column=0, sticky="we", pady=(0, 8))
+        # Compact 4 KPI cards
+        cards = ttk.Frame(panel)
+        cards.grid(row=0, column=0, sticky="we", pady=(8, 6))
         self.free_card_vars: dict[str, tk.StringVar] = {}
         for i, (key, default) in enumerate((
             ("free_card_matches", "–"),
@@ -351,48 +369,54 @@ class App:
             ("free_card_phase", t("free_phase_idle")),
         )):
             cards.columnconfigure(i, weight=1, uniform="freecard")
-            card = ttk.Frame(cards, style="Card.TFrame", padding=(12, 8))
-            card.grid(row=0, column=i, sticky="nsew", padx=(0 if i == 0 else 8, 0))
-            ttk.Label(card, text=t(key).upper(), style="CardTitle.TLabel").pack(anchor="w")
+            card = ttk.Frame(cards, style="Card.TFrame", padding=(10, 5))
+            card.grid(row=0, column=i, sticky="nsew", padx=(0 if i == 0 else 6, 0))
+            ttk.Label(card, text=t(key).upper(), style="MiniCardTitle.TLabel").pack(anchor="w")
             self.free_card_vars[key] = tk.StringVar(value=default)
-            ttk.Label(card, textvariable=self.free_card_vars[key], style="CardValue.TLabel").pack(anchor="w")
+            ttk.Label(card, textvariable=self.free_card_vars[key], style="MiniCardValue.TLabel").pack(anchor="w")
 
-        # Batch progress bar + live status/cooldown line
-        prog_hdr = ttk.Frame(inner)
-        prog_hdr.grid(row=2, column=0, sticky="we", pady=(0, 3))
+        # Compact progress header + session badge + Reset history & Settings shortcuts
+        prog_hdr = ttk.Frame(panel)
+        prog_hdr.grid(row=1, column=0, sticky="we", pady=(0, 3))
         ttk.Label(prog_hdr, text=t("free_overview_title"), style="Section.TLabel").pack(side="left")
+        ttk.Button(prog_hdr, text=t("free_open_settings_btn"), style="Compact.TButton",
+                   command=self._open_free_settings).pack(side="right", padx=(6, 0))
+        self.btn_free_clear = ttk.Button(prog_hdr, text=t("free_clear_history_btn"), style="Compact.TButton",
+                                         command=self.on_free_clear_history)
+        self.btn_free_clear.pack(side="right", padx=(6, 0))
+        self.free_session_badge = tk.StringVar(value="")
+        ttk.Label(prog_hdr, textvariable=self.free_session_badge, style="Hint.TLabel").pack(side="right", padx=(8, 0))
         self.free_progress_var = tk.StringVar(value="")
         ttk.Label(prog_hdr, textvariable=self.free_progress_var, style="Muted.TLabel").pack(side="right")
-        self.free_bar = ttk.Progressbar(inner, style="Green.Horizontal.TProgressbar", maximum=1000)
-        self.free_bar.grid(row=3, column=0, sticky="we", pady=(0, 6))
 
+        prog_box = ttk.Frame(panel)
+        prog_box.grid(row=2, column=0, sticky="we", pady=(0, 6))
+        self.free_bar = ttk.Progressbar(prog_box, style="Green.Horizontal.TProgressbar", maximum=1000)
+        self.free_bar.pack(fill="x", pady=(0, 4))
         self.free_status_var = tk.StringVar(value=t("free_pipeline_hint"))
-        self.free_status_lbl = ttk.Label(inner, textvariable=self.free_status_var, style="Hint.TLabel",
-                                         wraplength=880, justify="left")
-        self.free_status_lbl.grid(row=4, column=0, sticky="w", pady=(0, 8))
+        self.free_status_lbl = ttk.Label(prog_box, textvariable=self.free_status_var, style="Hint.TLabel",
+                                         wraplength=940, justify="left")
+        self.free_status_lbl.pack(anchor="w")
 
-        def group(row: int, key: str) -> ttk.Labelframe:
-            frame = ttk.Labelframe(inner, text=t(key), padding=(10, 6))
-            frame.grid(row=row, column=0, sticky="we", pady=(0, 8))
-            frame.columnconfigure(1, weight=1)
-            return frame
+        # Compact Search & Filter options (Session + Pipeline settings live in Settings tab)
+        flt_grp = ttk.Labelframe(panel, text=t("free_group_filter"), padding=(8, 4))
+        flt_grp.grid(row=3, column=0, sticky="we", pady=(0, 6))
+        flt_grp.columnconfigure(1, weight=1)
 
-        # Group 1: Detailed search & filter
-        flt_grp = group(5, "free_group_filter")
         preset_row = ttk.Frame(flt_grp)
-        ttk.Label(flt_grp, text=t("free_presets")).grid(row=0, column=0, sticky="w", padx=(0, 10), pady=2)
+        ttk.Label(flt_grp, text=t("free_presets")).grid(row=0, column=0, sticky="w", padx=(0, 8), pady=1)
         for preset_key, label_key in (
             ("all", "free_preset_all"),
             ("no_demos", "free_preset_no_demos"),
             ("no_demos_ach", "free_preset_no_demos_ach"),
             ("games_ach", "free_preset_games_ach"),
         ):
-            ttk.Button(preset_row, text=t(label_key),
-                       command=lambda p=preset_key: self._apply_free_preset(p)).pack(side="left", padx=(0, 6))
-        preset_row.grid(row=0, column=1, sticky="w", pady=2)
+            ttk.Button(preset_row, text=t(label_key), style="Compact.TButton",
+                       command=lambda p=preset_key: self._apply_free_preset(p)).pack(side="left", padx=(0, 5))
+        preset_row.grid(row=0, column=1, sticky="w", pady=1)
 
         types_row = ttk.Frame(flt_grp)
-        ttk.Label(flt_grp, text=t("free_types")).grid(row=1, column=0, sticky="w", padx=(0, 10), pady=2)
+        ttk.Label(flt_grp, text=t("free_types")).grid(row=1, column=0, sticky="w", padx=(0, 8), pady=1)
         for attr, label_key in (
             ("free_include_games", "free_type_games"),
             ("free_include_demos", "free_type_demos"),
@@ -403,11 +427,11 @@ class App:
         ):
             self.vars[attr] = tk.BooleanVar(value=getattr(s, attr))
             ttk.Checkbutton(types_row, text=t(label_key), variable=self.vars[attr],
-                            command=self._update_free_filter_summary).pack(side="left", padx=(0, 10))
-        types_row.grid(row=1, column=1, sticky="w", pady=2)
+                            command=self._update_free_filter_summary).pack(side="left", padx=(0, 8))
+        types_row.grid(row=1, column=1, sticky="w", pady=1)
 
         feat_row = ttk.Frame(flt_grp)
-        ttk.Label(flt_grp, text=t("free_features")).grid(row=2, column=0, sticky="w", padx=(0, 10), pady=2)
+        ttk.Label(flt_grp, text=t("free_features")).grid(row=2, column=0, sticky="w", padx=(0, 8), pady=1)
         for attr, label_key in (
             ("free_only_achievements", "free_only_achievements"),
             ("free_only_trading_cards", "free_only_trading_cards"),
@@ -415,17 +439,17 @@ class App:
         ):
             self.vars[attr] = tk.BooleanVar(value=getattr(s, attr))
             ttk.Checkbutton(feat_row, text=t(label_key), variable=self.vars[attr],
-                            command=self._update_free_filter_summary).pack(side="left", padx=(0, 12))
+                            command=self._update_free_filter_summary).pack(side="left", padx=(0, 10))
         self.vars["free_use_store_search"] = tk.BooleanVar(value=True)
         ttk.Checkbutton(feat_row, text=t("free_use_store_search"), variable=self.vars["free_use_store_search"],
                         command=self._update_free_filter_summary).pack(side="left")
-        feat_row.grid(row=2, column=1, sticky="w", pady=2)
+        feat_row.grid(row=2, column=1, sticky="w", pady=1)
 
         search_row = ttk.Frame(flt_grp)
-        ttk.Label(flt_grp, text=t("free_search_term")).grid(row=3, column=0, sticky="w", padx=(0, 10), pady=2)
+        ttk.Label(flt_grp, text=t("free_search_term")).grid(row=3, column=0, sticky="w", padx=(0, 8), pady=1)
         self.vars["free_search_term"] = tk.StringVar(value=s.free_search_term)
-        ttk.Entry(search_row, textvariable=self.vars["free_search_term"], width=26).pack(side="left", padx=(0, 14))
-        ttk.Label(search_row, text=t("free_sort_by")).pack(side="left", padx=(0, 6))
+        ttk.Entry(search_row, textvariable=self.vars["free_search_term"], width=20).pack(side="left", padx=(0, 10))
+        ttk.Label(search_row, text=t("free_sort_by")).pack(side="left", padx=(0, 5))
         self._free_sort_map = {
             SORT_MOST_ACHIEVEMENTS: t("free_sort_achievements"),
             "": t("free_sort_relevance"),
@@ -436,84 +460,22 @@ class App:
             value=self._free_sort_map.get(s.free_sort_by, t("free_sort_achievements"))
         )
         sort_combo = ttk.Combobox(search_row, textvariable=self.vars["free_sort_by"],
-                                  values=list(self._free_sort_map.values()), width=26, state="readonly")
+                                  values=list(self._free_sort_map.values()), width=25, state="readonly")
         sort_combo.pack(side="left")
         sort_combo.bind("<<ComboboxSelected>>", lambda *_: self._invalidate_free_queue())
-        search_row.grid(row=3, column=1, sticky="w", pady=2)
+        search_row.grid(row=3, column=1, sticky="w", pady=1)
 
         self.vars["free_filter_summary"] = tk.StringVar(value="")
-        ttk.Label(flt_grp, textvariable=self.vars["free_filter_summary"], style="Muted.TLabel"
-                  ).grid(row=4, column=0, columnspan=2, sticky="w", pady=(2, 0))
+        ttk.Label(flt_grp, textvariable=self.vars["free_filter_summary"], style="Muted.TLabel",
+                  wraplength=880, justify="left").grid(row=4, column=0, columnspan=2, sticky="w", pady=(1, 0))
         self._update_free_filter_summary()
 
-        # Group 2: Steam web session (for AddFreeLicense)
-        sess_grp = group(6, "free_group_session")
-        self.vars["free_sessionid"] = tk.StringVar(value=s.free_sessionid)
-        sess_row = ttk.Frame(sess_grp)
-        self.free_sess_entry = ttk.Entry(sess_row, textvariable=self.vars["free_sessionid"], show="•", width=28)
-        self.free_sess_entry.pack(side="left", fill="x", expand=True)
-        self.vars["free_show_cookies"] = tk.BooleanVar(value=False)
-        ttk.Checkbutton(sess_row, text=t("show_key"), variable=self.vars["free_show_cookies"],
-                        command=self._toggle_cookie_mask).pack(side="left", padx=(8, 6))
-        self.btn_free_verify = ttk.Button(sess_row, text=t("free_verify_btn"), command=self.on_verify_session)
-        self.btn_free_verify.pack(side="left", padx=(0, 6))
-        ttk.Button(sess_row, text=t("free_cookie_help_btn"), command=self.on_cookie_help).pack(side="left")
-        ttk.Label(sess_grp, text=t("free_sessionid")).grid(row=0, column=0, sticky="w", padx=(0, 10), pady=2)
-        sess_row.grid(row=0, column=1, sticky="we", pady=2)
-
-        self.vars["free_steam_login_secure"] = tk.StringVar(value=s.free_steam_login_secure)
-        self.free_login_entry = ttk.Entry(sess_grp, textvariable=self.vars["free_steam_login_secure"], show="•")
-        ttk.Label(sess_grp, text=t("free_steam_login_secure")).grid(row=1, column=0, sticky="w", padx=(0, 10), pady=2)
-        self.free_login_entry.grid(row=1, column=1, sticky="we", pady=2)
-
-        save_sess_row = ttk.Frame(sess_grp)
-        self.vars["free_save_cookies"] = tk.BooleanVar(value=s.free_save_cookies)
-        ttk.Checkbutton(save_sess_row, text=t("free_save_cookies"), variable=self.vars["free_save_cookies"]
-                        ).pack(side="left")
-        self.free_session_status = tk.StringVar(value="")
-        ttk.Label(save_sess_row, textvariable=self.free_session_status, style="Hint.TLabel"
-                  ).pack(side="right", padx=(10, 0))
-        save_sess_row.grid(row=2, column=0, columnspan=2, sticky="we", pady=(3, 0))
-        ttk.Label(sess_grp, text=t("free_cookie_note"), style="Muted.TLabel"
-                  ).grid(row=3, column=0, columnspan=2, sticky="w", pady=(0, 2))
-
-        # Group 3: Pipeline stages & rate-limit settings
-        pipe_grp = group(7, "free_group_pipeline")
-        p_row1 = ttk.Frame(pipe_grp)
-        self.vars["pipeline_claim"] = tk.BooleanVar(value=s.pipeline_claim)
-        ttk.Checkbutton(p_row1, text=t("free_step_claim"), variable=self.vars["pipeline_claim"]
-                        ).pack(side="left", padx=(0, 14))
-        ttk.Label(p_row1, text=t("free_batch_size")).pack(side="left")
-        self.vars["free_batch_size"] = tk.StringVar(value=str(s.free_batch_size))
-        ttk.Spinbox(p_row1, from_=1, to=STEAM_FREE_HOURLY_LIMIT, increment=5, width=4,
-                    textvariable=self.vars["free_batch_size"]).pack(side="left", padx=(4, 12))
-        ttk.Label(p_row1, text=t("free_cooldown_minutes")).pack(side="left")
-        self.vars["free_cooldown_minutes"] = tk.StringVar(value=str(s.free_cooldown_minutes))
-        ttk.Spinbox(p_row1, from_=1, to=1440, increment=5, width=5,
-                    textvariable=self.vars["free_cooldown_minutes"]).pack(side="left", padx=(4, 12))
-        ttk.Label(p_row1, text=t("free_request_delay")).pack(side="left")
-        self.vars["free_request_delay"] = tk.StringVar(value=f"{s.free_request_delay:g}")
-        ttk.Spinbox(p_row1, from_=0.5, to=60, increment=0.5, width=4,
-                    textvariable=self.vars["free_request_delay"]).pack(side="left", padx=(4, 0))
-        p_row1.grid(row=0, column=0, columnspan=2, sticky="w", pady=2)
-
-        p_row2 = ttk.Frame(pipe_grp)
-        for attr, label_key in (
-            ("pipeline_reload", "free_step_reload"),
-            ("pipeline_achievements", "free_step_achievements"),
-            ("pipeline_playtime", "free_step_playtime"),
-            ("pipeline_loop", "free_step_loop"),
-        ):
-            self.vars[attr] = tk.BooleanVar(value=getattr(s, attr))
-            ttk.Checkbutton(p_row2, text=t(label_key), variable=self.vars[attr]).pack(side="left", padx=(0, 12))
-        p_row2.grid(row=1, column=0, columnspan=2, sticky="w", pady=(3, 2))
-
-        # Detailed 6-column live overview table
-        tbl_frame = ttk.Frame(inner)
-        tbl_frame.grid(row=8, column=0, sticky="nsew", pady=(2, 4))
+        # Detailed 6-column live overview table (expands to fill all remaining space)
+        tbl_frame = ttk.Frame(panel)
+        tbl_frame.grid(row=4, column=0, sticky="nsew")
         self.free_table = ttk.Treeview(
             tbl_frame, columns=("name", "id", "ach", "source", "status", "detail"),
-            show="headings", height=11, selectmode="none",
+            show="headings", height=10, selectmode="none",
         )
         for col, width, anchor in (
             ("name", 260, "w"),
@@ -538,6 +500,7 @@ class App:
         t, s = self.t, self.settings
         # Scrollable container so Save/Reset stay reachable even on small screens or high Windows DPI
         canvas = tk.Canvas(tab, bg=PANEL, highlightthickness=0, bd=0)
+        self._settings_canvas = canvas
         vscroll = ttk.Scrollbar(tab, orient="vertical", command=canvas.yview)
         inner = ttk.Frame(canvas)
         win_id = canvas.create_window((0, 0), window=inner, anchor="nw")
@@ -667,8 +630,87 @@ class App:
         ttk.Label(extras, text=t("steam_installed_hint"), style="Muted.TLabel",
                   wraplength=820, justify="left").grid(row=7, column=0, columnspan=3, sticky="w", pady=(0, 2))
 
+        # Group 4: Free Packages – Steam web session (moved from Overview into Settings)
+        sess_grp = group(4, "free_group_session")
+        self.vars["free_sessionid"] = tk.StringVar(value=s.free_sessionid)
+        sess_row = ttk.Frame(sess_grp)
+        self.free_sess_entry = ttk.Entry(sess_row, textvariable=self.vars["free_sessionid"], show="•", width=28)
+        self.free_sess_entry.pack(side="left", fill="x", expand=True)
+        self.vars["free_show_cookies"] = tk.BooleanVar(value=False)
+        ttk.Checkbutton(sess_row, text=t("show_key"), variable=self.vars["free_show_cookies"],
+                        command=self._toggle_cookie_mask).pack(side="left", padx=(8, 6))
+        self.btn_free_verify = ttk.Button(sess_row, text=t("free_verify_btn"), command=self.on_verify_session)
+        self.btn_free_verify.pack(side="left", padx=(0, 6))
+        ttk.Button(sess_row, text=t("free_cookie_help_btn"), command=self.on_cookie_help).pack(side="left")
+        ttk.Label(sess_grp, text=t("free_sessionid")).grid(row=0, column=0, sticky="w", padx=(0, 12), pady=2)
+        sess_row.grid(row=0, column=1, columnspan=2, sticky="we", pady=2)
+
+        self.vars["free_steam_login_secure"] = tk.StringVar(value=s.free_steam_login_secure)
+        self.free_login_entry = ttk.Entry(sess_grp, textvariable=self.vars["free_steam_login_secure"], show="•")
+        ttk.Label(sess_grp, text=t("free_steam_login_secure")).grid(row=1, column=0, sticky="w", padx=(0, 12), pady=2)
+        self.free_login_entry.grid(row=1, column=1, columnspan=2, sticky="we", pady=2)
+
+        save_sess_row = ttk.Frame(sess_grp)
+        self.vars["free_save_cookies"] = tk.BooleanVar(value=s.free_save_cookies)
+        ttk.Checkbutton(save_sess_row, text=t("free_save_cookies"), variable=self.vars["free_save_cookies"]
+                        ).pack(side="left")
+        self.free_session_status = tk.StringVar(value="")
+        ttk.Label(save_sess_row, textvariable=self.free_session_status, style="Hint.TLabel"
+                  ).pack(side="right", padx=(10, 0))
+        save_sess_row.grid(row=2, column=0, columnspan=3, sticky="we", pady=(3, 0))
+        ttk.Label(sess_grp, text=t("free_cookie_note"), style="Muted.TLabel"
+                  ).grid(row=3, column=0, columnspan=3, sticky="w", pady=(0, 2))
+        self.vars["free_sessionid"].trace_add("write", lambda *_: self._refresh_free_session_badge())
+        self.vars["free_steam_login_secure"].trace_add("write", lambda *_: self._refresh_free_session_badge())
+        self._refresh_free_session_badge()
+
+        # Group 5: Free Packages – Auto-Pipeline & Cooldown Auto-Probe
+        pipe_grp = group(5, "free_group_pipeline")
+        p_row1 = ttk.Frame(pipe_grp)
+        self.vars["pipeline_claim"] = tk.BooleanVar(value=s.pipeline_claim)
+        ttk.Checkbutton(p_row1, text=t("free_step_claim"), variable=self.vars["pipeline_claim"]
+                        ).pack(side="left", padx=(0, 14))
+        ttk.Label(p_row1, text=t("free_batch_size")).pack(side="left")
+        self.vars["free_batch_size"] = tk.StringVar(value=str(s.free_batch_size))
+        ttk.Spinbox(p_row1, from_=1, to=STEAM_FREE_HOURLY_LIMIT, increment=5, width=4,
+                    textvariable=self.vars["free_batch_size"]).pack(side="left", padx=(4, 12))
+        ttk.Label(p_row1, text=t("free_cooldown_minutes")).pack(side="left")
+        self.vars["free_cooldown_minutes"] = tk.StringVar(value=str(s.free_cooldown_minutes))
+        ttk.Spinbox(p_row1, from_=1, to=1440, increment=5, width=5,
+                    textvariable=self.vars["free_cooldown_minutes"]).pack(side="left", padx=(4, 12))
+        ttk.Label(p_row1, text=t("free_request_delay")).pack(side="left")
+        self.vars["free_request_delay"] = tk.StringVar(value=f"{s.free_request_delay:g}")
+        ttk.Spinbox(p_row1, from_=0.5, to=60, increment=0.5, width=4,
+                    textvariable=self.vars["free_request_delay"]).pack(side="left", padx=(4, 0))
+        p_row1.grid(row=0, column=0, columnspan=3, sticky="w", pady=2)
+
+        probe_row = ttk.Frame(pipe_grp)
+        self.vars["free_cooldown_probe_enabled"] = tk.BooleanVar(value=s.free_cooldown_probe_enabled)
+        ttk.Checkbutton(probe_row, text=t("free_cooldown_probe_enabled"),
+                        variable=self.vars["free_cooldown_probe_enabled"]).pack(side="left", padx=(0, 12))
+        ttk.Label(probe_row, text=t("free_cooldown_probe_seconds")).pack(side="left")
+        self.vars["free_cooldown_probe_seconds"] = tk.StringVar(value=str(s.free_cooldown_probe_seconds))
+        ttk.Spinbox(probe_row, from_=15, to=3600, increment=15, width=5,
+                    textvariable=self.vars["free_cooldown_probe_seconds"]).pack(side="left", padx=(4, 0))
+        probe_row.grid(row=1, column=0, columnspan=3, sticky="w", pady=(3, 1))
+        ttk.Label(pipe_grp, text=t("free_cooldown_probe_hint"), style="Muted.TLabel",
+                  wraplength=820, justify="left").grid(row=2, column=0, columnspan=3, sticky="w", pady=(0, 3))
+
+        p_row2 = ttk.Frame(pipe_grp)
+        for attr, label_key in (
+            ("pipeline_reload", "free_step_reload"),
+            ("pipeline_achievements", "free_step_achievements"),
+            ("pipeline_playtime", "free_step_playtime"),
+        ):
+            self.vars[attr] = tk.BooleanVar(value=getattr(s, attr))
+            ttk.Checkbutton(p_row2, text=t(label_key), variable=self.vars[attr]).pack(side="left", padx=(0, 14))
+        p_row2.grid(row=3, column=0, columnspan=3, sticky="w", pady=(2, 1))
+        self.vars["pipeline_loop"] = tk.BooleanVar(value=s.pipeline_loop)
+        ttk.Checkbutton(pipe_grp, text=t("free_step_loop"), variable=self.vars["pipeline_loop"]
+                        ).grid(row=4, column=0, columnspan=3, sticky="w", pady=(1, 2))
+
         actions = ttk.Frame(inner)
-        actions.grid(row=4, column=0, sticky="w", pady=(2, 4))
+        actions.grid(row=6, column=0, sticky="w", pady=(2, 6))
         ttk.Button(actions, text=t("save_button"), style="Accent.TButton", command=self.on_save).pack(side="left")
         self.btn_reset = ttk.Button(actions, text=t("reset"), command=self.on_reset)
         self.btn_reset.pack(side="left", padx=(8, 0))
@@ -688,12 +730,22 @@ class App:
                 ROW_EXCLUDED: "row_excluded", ROW_FILTERED: "row_filtered"}
 
     def _set_view_mode(self, mode: str) -> None:
-        if mode not in ("playtime", "achievements"):
+        if mode not in ("playtime", "achievements", "free"):
             return
         self.view_mode = mode
         t = self.t
         for key, button in self.btn_view.items():
-            button.configure(style="Accent.TButton" if key == mode else "TButton")
+            button.configure(style="CompactAccent.TButton" if key == mode else "Compact.TButton")
+        if mode == "free":
+            self.lib_actions.pack_forget()
+            self.library_panel.pack_forget()
+            self.free_actions.pack(side="left")
+            self.free_panel.pack(fill="both", expand=True)
+            return
+        self.free_actions.pack_forget()
+        self.free_panel.pack_forget()
+        self.lib_actions.pack(side="left")
+        self.library_panel.pack(fill="both", expand=True)
         if mode == "achievements":
             self.btn["start"].configure(text=t("start_ach"))
             self.start_hint_var.set("💡 " + t("start_hint_ach"))
@@ -707,6 +759,24 @@ class App:
             self.overall_title.set(t("overall"))
             self.table.heading("played", text=t("col_played"), anchor="e")
         self._render(self.last_snapshot)
+
+    def _open_free_settings(self) -> None:
+        self.tabs.select(self.settings_tab)
+        self.root.update_idletasks()
+        self._settings_canvas.yview_moveto(1.0)
+
+    def _refresh_free_session_badge(self, verified_text: Optional[str] = None) -> None:
+        if not hasattr(self, "free_session_badge"):
+            return
+        if verified_text:
+            self.free_session_badge.set(verified_text)
+            return
+        sid = self.vars["free_sessionid"].get().strip() if "free_sessionid" in self.vars else ""
+        sec = self.vars["free_steam_login_secure"].get().strip() if "free_steam_login_secure" in self.vars else ""
+        if sid and sec:
+            self.free_session_badge.set(self.t("free_session_ready_badge"))
+        else:
+            self.free_session_badge.set(self.t("free_session_missing_badge"))
 
     def _render(self, snap: Optional[Snapshot]) -> None:
         t = self.t
@@ -1094,7 +1164,7 @@ class App:
     def on_save(self) -> None:
         if self._read_form() is not None:
             self.status.set(self.t("save"))
-            if self.scheduler is None:
+            if self.scheduler is None and not self.pipeline_active:
                 self.games = None  # account, extra AppIDs or Steam folder may have changed
                 self._load_library(lambda games: None)
 
@@ -1297,8 +1367,8 @@ class App:
             "free_include_games", "free_include_demos", "free_include_dlc",
             "free_include_software", "free_include_soundtracks", "free_include_mods",
             "free_only_achievements", "free_only_trading_cards", "free_skip_owned",
-            "free_save_cookies", "pipeline_claim", "pipeline_reload",
-            "pipeline_achievements", "pipeline_playtime", "pipeline_loop",
+            "free_save_cookies", "free_cooldown_probe_enabled", "pipeline_claim",
+            "pipeline_reload", "pipeline_achievements", "pipeline_playtime", "pipeline_loop",
         ):
             if attr in self.vars:
                 setattr(s, attr, bool(self.vars[attr].get()))
@@ -1317,6 +1387,12 @@ class App:
             pass
         try:
             s.free_cooldown_minutes = max(1, min(int(str(self.vars["free_cooldown_minutes"].get()).strip()), 1440))
+        except (KeyError, ValueError):
+            pass
+        try:
+            s.free_cooldown_probe_seconds = max(
+                15, min(int(str(self.vars["free_cooldown_probe_seconds"].get()).strip()), 3600)
+            )
         except (KeyError, ValueError):
             pass
         try:
@@ -1350,9 +1426,11 @@ class App:
         )
 
     def _invalidate_free_queue(self) -> None:
+        self._free_master_pool = []
         self._free_ranked_queue = []
         self._free_ranked_sig = None
         self._free_store_offset = 0
+        self._free_pool_exhausted = False
 
     def _apply_free_preset(self, preset_name: str) -> None:
         flt = preset_filter(preset_name)
@@ -1490,6 +1568,7 @@ class App:
                 else:
                     msg = self.t("free_verify_fail", reason=info)
                 self.free_session_status.set(msg)
+                self._refresh_free_session_badge(msg)
                 self._append(f"Free Packages: {msg}")
 
             self.events.put(("call", done))
@@ -1592,9 +1671,11 @@ class App:
             def apply():
                 self.btn_free_preview.state(["!disabled"])
                 self._free_total_matches = total
+                self._free_master_pool = list(items)
                 self._free_ranked_queue = list(items)
                 self._free_ranked_sig = sig
                 self._free_store_offset = next_off
+                self._free_pool_exhausted = _exh
                 self._update_free_matches_card()
                 self._clear_free_table()
                 for item in items:
@@ -1648,6 +1729,7 @@ class App:
         if s.pipeline_claim:
             if not session.is_configured:
                 messagebox.showwarning(self.t("title"), self.t("free_need_cookies"))
+                self._open_free_settings()
                 return
             if not imported and (not use_store or (not flt.selected_category1() and not flt.all_types_selected())):
                 messagebox.showwarning(self.t("title"), self.t("free_need_source"))
@@ -1736,6 +1818,24 @@ class App:
                 self._render(self.last_snapshot)
             ui(_detach)
 
+        def build_pending_store_queue(owned_apps: set[int], owned_subs: set[int],
+                                      history: ClaimedHistory) -> list[FreeItem]:
+            """Rebuild the pending store queue from index 0 of ``_free_master_pool``.
+
+            Any game rejected during cooldown (not saved to history) automatically
+            reappears right at the very front in descending achievement order!
+            """
+            if not flt.skip_owned:
+                return list(self._free_master_pool)
+            pending: list[FreeItem] = []
+            for it in self._free_master_pool:
+                if it.appid is not None and (it.appid in owned_apps or it.appid in history.appids):
+                    continue
+                if it.subid is not None and (it.subid in owned_subs or it.subid in history.subids):
+                    continue
+                pending.append(it)
+            return pending
+
         try:
             # Verify web session once upfront so expired cookies fail cleanly right away
             if s.pipeline_claim:
@@ -1746,68 +1846,96 @@ class App:
                     self.log(f"Free Packages: {msg}")
                     ui(lambda m=msg: (
                         self.free_session_status.set(m),
+                        self._refresh_free_session_badge(m),
                         messagebox.showwarning(t("title"), t("free_auth_failed") + f"\n\n({sess_info})"),
                     ))
                     return
                 ok_msg = t("free_verify_ok", user=sess_info)
                 self.log(f"Free Packages: {ok_msg}")
-                ui(lambda m=ok_msg: self.free_session_status.set(m))
+                ui(lambda m=ok_msg: (
+                    self.free_session_status.set(m),
+                    self._refresh_free_session_badge(m),
+                ))
 
             flt_sig = self._free_filter_signature(flt)
             if self._free_ranked_sig != flt_sig:
+                self._free_master_pool = []
                 self._free_ranked_queue = []
                 self._free_ranked_sig = flt_sig
                 self._free_store_offset = 0
+                self._free_pool_exhausted = False
+
+            loop_idx = 0
+            restarted_after_cooldown = False
+            probe_pre_claimed = 0
 
             while not stop.is_set():
                 next_claim_at = 0.0
                 cooldown_reason = ""
                 exhausted = False
-                batch_claimed = 0
+                batch_claimed = probe_pre_claimed
+                hit_rate_limit = False
+                last_rejected: list[FreeItem] = []
 
-                # Stage 1: Claim free packages (ranked by most achievements when selected!)
+                def on_item(item: FreeItem, st_code: str, detail: str) -> None:
+                    ui(lambda it=item, sc=st_code, dt=detail: self._upsert_free_row(
+                        it, sc, dt, scroll_into_view=(sc in (CLAIM_CHECKING, CLAIM_CLAIMING, CLAIM_OK, CLAIM_RATE_LIMITED))
+                    ))
+
+                # Stage 1: Claim free packages (always starting from the front of all pending/rejected items!)
                 if s.pipeline_claim:
                     steam = find_steam_folder(s.steam_path)
                     owned_apps = {g.appid for g in (self.games or [])} | set(read_packageinfo(steam).keys())
                     owned_subs = read_owned_package_ids(steam)
                     history = load_claimed(cfg.CLAIMED_FREE_FILE)
 
-                    # Refill ranked queue from Steam Store (sorted descending by achievement count if enabled)
-                    if use_store and not self._free_ranked_queue and (flt.selected_category1() or flt.all_types_selected()):
-                        sort_ach = flt.sort_by == SORT_MOST_ACHIEVEMENTS
-                        set_phase(t("free_searching"), t("free_searching_ach") if sort_ach else t("free_searching"))
-                        try:
-                            total_m, batch_pool, next_off, pool_exh = collect_store_candidates(
-                                flt,
-                                start_offset=self._free_store_offset,
-                                pool_size=300 if sort_ach else 100,
-                                owned_appids=owned_apps if flt.skip_owned else set(),
-                                history_appids=history.appids if flt.skip_owned else set(),
-                                api_key=s.api_key,
-                                steam_id=s.steam_id,
-                                fetch_achievements=True,
-                                stop_event=stop,
-                            )
-                            self._free_store_offset = next_off
-                            self._free_ranked_queue = batch_pool
-                            exhausted = pool_exh and not batch_pool
+                    # Always rebuild from index 0 of _free_master_pool so cooldown-rejected games are never left behind
+                    if use_store and (flt.selected_category1() or flt.all_types_selected()):
+                        self._free_ranked_queue = build_pending_store_queue(owned_apps, owned_subs, history)
+                        if not self._free_ranked_queue and not self._free_pool_exhausted:
+                            sort_ach = flt.sort_by == SORT_MOST_ACHIEVEMENTS
+                            set_phase(t("free_searching"), t("free_searching_ach") if sort_ach else t("free_searching"))
+                            try:
+                                total_m, batch_pool, next_off, pool_exh = collect_store_candidates(
+                                    flt,
+                                    start_offset=self._free_store_offset,
+                                    pool_size=300 if sort_ach else 100,
+                                    owned_appids=owned_apps if flt.skip_owned else set(),
+                                    history_appids=history.appids if flt.skip_owned else set(),
+                                    api_key=s.api_key,
+                                    steam_id=s.steam_id,
+                                    fetch_achievements=True,
+                                    stop_event=stop,
+                                )
+                                self._free_store_offset = next_off
+                                self._free_pool_exhausted = pool_exh
+                                seen_keys = {it.key for it in self._free_master_pool}
+                                for it in batch_pool:
+                                    if it.key not in seen_keys:
+                                        self._free_master_pool.append(it)
+                                        seen_keys.add(it.key)
+                                self._free_ranked_queue = build_pending_store_queue(owned_apps, owned_subs, history)
+                                exhausted = pool_exh and not self._free_ranked_queue
 
-                            def _load_overview(tot=total_m, items=list(batch_pool)):
-                                self._free_total_matches = tot
-                                self._update_free_matches_card()
-                                self._clear_free_table()
-                                for imp_sid in imported_subids:
-                                    if flt.skip_owned and (imp_sid in owned_subs or imp_sid in history.subids):
-                                        continue
-                                    self._upsert_free_row(FreeItem(subid=imp_sid, source="import"), "waiting")
-                                for it in items:
-                                    self._upsert_free_row(it, "waiting")
-                                self._update_free_progress_bar(0, s.free_batch_size, len(items) + len(imported_subids), 0, 0)
-                            ui(_load_overview)
-                        except FreePackagesError as exc:
-                            self.log(f"Free Packages: {exc}")
-                            break
-                    elif imported_subids and not self._free_table_rows:
+                                def _load_overview(tot=total_m, items=list(self._free_ranked_queue)):
+                                    self._free_total_matches = tot
+                                    self._update_free_matches_card()
+                                    self._clear_free_table()
+                                    for imp_sid in imported_subids:
+                                        if flt.skip_owned and (imp_sid in owned_subs or imp_sid in history.subids):
+                                            continue
+                                        self._upsert_free_row(FreeItem(subid=imp_sid, source="import"), "waiting")
+                                    for it in items:
+                                        self._upsert_free_row(it, "waiting")
+                                    self._update_free_progress_bar(0, s.free_batch_size, len(items) + len(imported_subids), 0, 0)
+                                ui(_load_overview)
+                            except FreePackagesError as exc:
+                                self.log(f"Free Packages: {exc}")
+                                break
+                        elif not self._free_ranked_queue and self._free_pool_exhausted:
+                            exhausted = True
+
+                    if imported_subids and not self._free_table_rows:
                         def _load_imp():
                             self._clear_free_table()
                             for imp_sid in imported_subids:
@@ -1816,56 +1944,74 @@ class App:
                                 self._upsert_free_row(FreeItem(subid=imp_sid, source="import"), "waiting")
                         ui(_load_imp)
 
+                    if restarted_after_cooldown:
+                        self.log(t("free_restarting_from_front"))
+                        def _reset_retry_rows(items=list(self._free_ranked_queue),
+                                              imps=[sid for sid in imported_subids
+                                                    if not (flt.skip_owned and (sid in owned_subs or sid in history.subids))]):
+                            for sid in imps:
+                                self._upsert_free_row(FreeItem(subid=sid, source="import"), "waiting", "")
+                            for it in items:
+                                self._upsert_free_row(it, "waiting", "")
+                        ui(_reset_retry_rows)
+                        restarted_after_cooldown = False
+
                     if stop.is_set():
                         break
 
-                    set_phase(t("free_phase_claim", done=0, limit=s.free_batch_size))
-
-                    def on_item(item: FreeItem, st_code: str, detail: str) -> None:
-                        ui(lambda it=item, sc=st_code, dt=detail: self._upsert_free_row(
-                            it, sc, dt, scroll_into_view=(sc in (CLAIM_CHECKING, CLAIM_CLAIMING, CLAIM_OK, CLAIM_RATE_LIMITED))
-                        ))
+                    base_claimed_in_batch = probe_pre_claimed
+                    probe_pre_claimed = 0
+                    effective_limit = max(0, s.free_batch_size - base_claimed_in_batch)
+                    set_phase(t("free_phase_claim", done=base_claimed_in_batch, limit=s.free_batch_size))
 
                     def on_prog(st: BatchClaimStats, current: str) -> None:
                         tot_c = self._free_session_claimed + st.claimed
                         tot_s = self._free_session_skipped + st.already_owned + st.skipped
                         tot_e = self._free_session_errors + st.errors
                         q_left = len(self._free_ranked_queue)
+                        in_batch = base_claimed_in_batch + st.claimed
 
                         def _u():
                             self.free_card_vars["free_card_claimed"].set(str(tot_c))
                             self.free_card_vars["free_card_skipped"].set(str(tot_s))
                             self.free_card_vars["free_card_phase"].set(
-                                t("free_phase_claim", done=st.claimed, limit=s.free_batch_size)
+                                t("free_phase_claim", done=in_batch, limit=s.free_batch_size)
                             )
                             self.free_status_var.set(current)
-                            self._update_free_progress_bar(st.claimed, s.free_batch_size, q_left, tot_s, tot_e)
+                            self._update_free_progress_bar(in_batch, s.free_batch_size, q_left, tot_s, tot_e)
                         ui(_u)
 
-                    stats = claim_free_batch(
-                        flt, session, owned_apps, owned_subs, history,
-                        imported_subids=imported_subids or None,
-                        preloaded_items=self._free_ranked_queue if use_store else None,
-                        use_store_search=False,  # store pagination is managed cleanly via collect_store_candidates above
-                        batch_size=s.free_batch_size,
-                        request_delay=s.free_request_delay,
-                        start_offset=self._free_store_offset,
-                        stop_event=stop,
-                        log=self.log,
-                        on_progress=on_prog,
-                        on_item_event=on_item,
-                        save_history=lambda h: save_claimed(h, cfg.CLAIMED_FREE_FILE),
-                    )
+                    if effective_limit > 0:
+                        stats = claim_free_batch(
+                            flt, session, owned_apps, owned_subs, history,
+                            imported_subids=imported_subids or None,
+                            preloaded_items=self._free_ranked_queue if use_store else None,
+                            use_store_search=False,
+                            batch_size=effective_limit,
+                            request_delay=s.free_request_delay,
+                            start_offset=self._free_store_offset,
+                            stop_event=stop,
+                            log=self.log,
+                            on_progress=on_prog,
+                            on_item_event=on_item,
+                            save_history=lambda h: save_claimed(h, cfg.CLAIMED_FREE_FILE),
+                        )
+                    else:
+                        stats = BatchClaimStats()
                     self._free_session_claimed += stats.claimed
                     self._free_session_skipped += stats.already_owned + stats.skipped
                     self._free_session_errors += stats.errors
-                    batch_claimed = stats.claimed
+                    batch_claimed += stats.claimed
+                    hit_rate_limit = stats.rate_limited
                     cooldown_reason = stats.rate_limit_reason
+                    last_rejected = list(stats.rejected_items)
                     if not use_store:
-                        exhausted = stats.exhausted
+                        exhausted = stats.exhausted and not last_rejected
+                    else:
+                        exhausted = self._free_pool_exhausted and not self._free_ranked_queue and not last_rejected
                     next_claim_at = time.monotonic() + s.free_cooldown_minutes * 60.0
                     ui(lambda c=self._free_session_claimed, sk=self._free_session_skipped,
-                       er=self._free_session_errors, bc=stats.claimed, q=len(self._free_ranked_queue): (
+                       er=self._free_session_errors, bc=batch_claimed, q=len(self._free_ranked_queue): (
                         self.free_card_vars["free_card_claimed"].set(str(c)),
                         self.free_card_vars["free_card_skipped"].set(str(sk)),
                         self._update_free_progress_bar(bc, s.free_batch_size, q, sk, er),
@@ -1876,9 +2022,10 @@ class App:
                     if stop.is_set():
                         break
 
-                # Stage 2: Reload Steam library (+ achievement counts)
+                # Stage 2-4: Reload → Achievements → Playtime (skip redundant cycles when 0 claimed during cooldown retries)
+                run_downstream = (not s.pipeline_claim) or (batch_claimed > 0) or (loop_idx == 0)
                 games = self.games
-                if s.pipeline_reload or games is None:
+                if run_downstream and (s.pipeline_reload or games is None):
                     set_phase(t("free_phase_reload"), t("loading"))
                     try:
                         loaded = fetch_library(s.api_key, s.steam_id, s.steam_path, s.extra_appids, log=self.log)
@@ -1904,8 +2051,7 @@ class App:
                     if stop.is_set():
                         break
 
-                # Stage 3: Unlock achievements for open games
-                if s.pipeline_achievements and games and dll and not stop.is_set():
+                if run_downstream and s.pipeline_achievements and games and dll and not stop.is_set():
                     sel = select_achievement_games(games, self.ach_done, s)
                     if sel.todo:
                         set_phase(t("free_phase_achievements"),
@@ -1923,8 +2069,7 @@ class App:
                     if stop.is_set():
                         break
 
-                # Stage 4: Idle playtime to target hours
-                if s.pipeline_playtime and games and dll and not stop.is_set():
+                if run_downstream and s.pipeline_playtime and games and dll and not stop.is_set():
                     sel = select_games(games, self.done, s)
                     if sel.todo:
                         set_phase(t("free_phase_playtime"))
@@ -1939,22 +2084,105 @@ class App:
                     if stop.is_set():
                         break
 
-                # Decide whether to loop for the next hourly Free Packages batch
+                loop_idx += 1
+
+                # Decide whether to wait out cooldown & loop again
                 if not s.pipeline_loop or not s.pipeline_claim or exhausted:
                     break
-                if batch_claimed == 0 and not cooldown_reason and not self._free_ranked_queue:
+                if batch_claimed == 0 and not hit_rate_limit and not last_rejected and not self._free_ranked_queue:
                     break
 
-                # Wait out remaining Steam 50/hour cooldown in background without pausing
+                # Build ordered probe list starting with the first cooldown-rejected item!
+                steam = find_steam_folder(s.steam_path)
+                owned_apps = {g.appid for g in (self.games or [])} | set(read_packageinfo(steam).keys())
+                owned_subs = read_owned_package_ids(steam)
+                history = load_claimed(cfg.CLAIMED_FREE_FILE)
+
+                probe_candidates: list[FreeItem] = []
+                probe_keys: set[str] = set()
+                for it in last_rejected:
+                    if it.key not in probe_keys:
+                        probe_candidates.append(it)
+                        probe_keys.add(it.key)
+                for sid in imported_subids:
+                    imp_item = FreeItem(subid=sid, source="import")
+                    if imp_item.key not in probe_keys:
+                        probe_candidates.append(imp_item)
+                        probe_keys.add(imp_item.key)
+                for it in build_pending_store_queue(owned_apps, owned_subs, history):
+                    if it.key not in probe_keys:
+                        probe_candidates.append(it)
+                        probe_keys.add(it.key)
+
+                # Switch back to Free Packages sub-view so cooldown/probes are visible
+                ui(lambda: self._set_view_mode("free"))
+
+                probe_interval = max(15, int(s.free_cooldown_probe_seconds))
+                next_probe_at = time.monotonic() + probe_interval
+                probe_attempt = 0
+                auth_failed_in_probe = False
+
+                # Wait out cooldown in background, optionally probing every N seconds for early unlock!
                 while not stop.is_set():
-                    left = next_claim_at - time.monotonic()
+                    now = time.monotonic()
+                    left = next_claim_at - now
                     if left <= 0:
                         break
+                    probe_enabled = bool(s.free_cooldown_probe_enabled)
+                    probe_interval = max(15, int(s.free_cooldown_probe_seconds))
+
+                    if probe_enabled and probe_candidates and now >= next_probe_at:
+                        probe_attempt += 1
+                        set_phase(
+                            t("free_phase_cooldown", clock=format_clock(left)),
+                            t("free_cooldown_probing", attempt=probe_attempt),
+                        )
+                        outcome, p_item, p_detail = probe_cooldown_ready(
+                            probe_candidates, session, owned_apps, owned_subs, history,
+                            skip_owned=flt.skip_owned,
+                            log=self.log,
+                            on_item_event=on_item,
+                            save_history=lambda h: save_claimed(h, cfg.CLAIMED_FREE_FILE),
+                        )
+                        if outcome == "ready_claimed":
+                            self._free_session_claimed += 1
+                            probe_pre_claimed = 1
+                            msg = t("free_cooldown_early_ok", name=p_item.display_name if p_item else "Package")
+                            ui(lambda c=self._free_session_claimed, m=msg: (
+                                self.free_card_vars["free_card_claimed"].set(str(c)),
+                                self.free_status_var.set(m),
+                            ))
+                            break
+                        if outcome == "ready_retry":
+                            break
+                        if outcome == "auth_error":
+                            auth_failed_in_probe = True
+                            ui(lambda: messagebox.showwarning(t("title"), t("free_auth_failed")))
+                            break
+                        if outcome == "exhausted":
+                            exhausted = True
+                            break
+                        # Still in cooldown -> wait another probe_interval seconds
+                        cooldown_reason = p_detail or cooldown_reason
+                        next_probe_at = time.monotonic() + probe_interval
+
+                    now = time.monotonic()
+                    left = max(0.0, next_claim_at - now)
                     clock = format_clock(left)
-                    banner = (t("free_cooldown_banner", reason=cooldown_reason, clock=clock)
-                              if cooldown_reason else t("free_phase_cooldown", clock=clock))
+                    if probe_enabled and probe_candidates:
+                        p_clock = format_clock(max(0.0, next_probe_at - now))
+                        banner = t("free_cooldown_probe_banner",
+                                   reason=cooldown_reason or "50/h",
+                                   probe_clock=p_clock, attempt=probe_attempt + 1, clock=clock)
+                    else:
+                        banner = (t("free_cooldown_banner", reason=cooldown_reason, clock=clock)
+                                  if cooldown_reason else t("free_phase_cooldown", clock=clock))
                     set_phase(t("free_phase_cooldown", clock=clock), banner)
                     time.sleep(min(1.0, max(0.2, left)))
+
+                if auth_failed_in_probe or exhausted:
+                    break
+                restarted_after_cooldown = True
         finally:
             stopped = stop.is_set()
 

@@ -6,7 +6,7 @@
 
 Ein kleines Windows-Tool mit grafischer Oberfläche (Python + Tkinter), das **deine eigene** Steam-Bibliothek abarbeitet und Steam für jedes Spiel Spielzeit zählen lässt – ohne dass das Spiel wirklich startet.
 
-> ⚠️ **Status: Beta (v0.15.0).** Fertige Windows-Programme (Installer & Portable-`.exe`), vollständiger lokaler Bibliotheks-Scan, Spielzeit- & Achievements-Gesamtübersicht, Achievement-Tempo und gemeinsamer Speicherort `Dokumente\Steam Idle Automation` sind fertig. Feinschliff und vollständige Anleitung folgen in v1.0.0 – siehe [Fahrplan](#fahrplan).
+> ⚠️ **Status: Beta (v0.16.0).** Fertige Windows-Programme (Installer & Portable-`.exe`), vollständiger lokaler Bibliotheks-Scan, Spielzeit- & Achievements-Gesamtübersicht, Achievement-Tempo und gemeinsamer Speicherort `Dokumente\Steam Idle Automation` sind fertig. Feinschliff und vollständige Anleitung folgen in v1.0.0 – siehe [Fahrplan](#fahrplan).
 
 ## Was es können wird
 
@@ -69,6 +69,7 @@ Ein kleines Windows-Tool mit grafischer Oberfläche (Python + Tkinter), das **de
 | 0.13.0 | Automatisches Aufräumen von Steam-Resten (leerer Shader-Cache & Registry bei nicht installierten Spielen), UI-Hinweis & Steam-Neustart per Klick | ✅ |
 | 0.14.0 | **🎁 Free Packages & Automatik-Pipeline:** Detaillierte Suche & Filter (ALLE / ohne Demos / Achievements / SteamDB-Import) → Hinzufügen (50/Std.-Hintergrund-Loop) → Reload → Achievements → Spielzeit | ✅ |
 | 0.15.0 | **🎁 Free-Packages-Live-Übersicht & Sortierung nach meisten Achievements:** 6-Spalten-Live-Tabelle mit Grund/Detail, `🏆 Meiste Achievements zuerst`, CookieJar-Fix, Session-Test & zuverlässige Cooldown-Erkennung | ✅ |
+| 0.16.0 | **🎁 Free Packages unter Übersicht, aufgeräumte Einstellungen & Cooldown-Auto-Test:** Kompakte Übersicht & Filter als 3. Reiter unter Übersicht (`⏱` / `🏆` / `🎁`), Web-Session & Pipeline in den Einstellungen, einstellbarer 60-Sek.-Cooldown-Test & Neustart von vorne | ✅ |
 | 1.0.0 | Feinschliff und vollständige Anleitung | ⏳ |
 
 ## Haftungsausschluss

@@ -4,6 +4,20 @@
 
 Alle wichtigen Änderungen an diesem Projekt werden in dieser Datei dokumentiert. Das Format folgt [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), und das Projekt verwendet [Semantic Versioning](https://semver.org/lang/de/).
 
+## [0.16.0] – 2026-12-13
+
+### Hinzugefügt
+- **Einstellbarer Cooldown-Auto-Test (`free_cooldown_probe_enabled`, Standard: alle 60 Sek.):**
+  - Unter **Einstellungen → 🎁 Free Packages – Automatik-Pipeline & Cooldown** konfigurierbar: testet während des 50/Std.-Cooldowns regelmäßig mit dem ersten abgelehnten Spiel, ob Steams gleitendes Zeitfenster schon wieder frei ist (z. B. nach vorherigen Browser-/SteamDB-Hinzufügungen), statt unnötig 61 Minuten zu warten.
+- **Verlustfreier Neustart von vorne nach Cooldown (`probe_cooldown_ready` & `rejected_items`):**
+  - Jedes wegen Cooldown (oder aufeinanderfolgender HTTP-500-Ablehnungen) abgelehnte Spiel bleibt erhalten und wird nach Ende des Cooldowns wieder ganz von vorne in absteigender Achievement-Reihenfolge abgearbeitet – kein Titel bleibt draußen.
+
+### Geändert
+- **🎁 Free Packages als 3. Reiter unter Übersicht (`⏱ Spielzeit` | `🏆 Achievements` | `🎁 Free Packages`):**
+  - Aufgeräumte Haupt-Tabs (`Übersicht`, `Einstellungen`, `Protokoll`) sowie kompaktere Gesamtübersicht und Suchfilter, damit maximaler Platz für die 6-Spalten-Live-Tabelle bleibt.
+- **Web-Session & Automatik-Pipeline in die Einstellungen verschoben:**
+  - `sessionid` / `steamLoginSecure`, `✔ Session prüfen`, Cookie-Speicherung, Batch-/Cooldown-/Auto-Test-Optionen und Pipeline-Stufen liegen jetzt gesammelt unter **Einstellungen** (mit Ein-Klick-Sprungbutton **⚙ Session & Pipeline**).
+
 ## [0.15.0] – 2026-12-13
 
 ### Hinzugefügt

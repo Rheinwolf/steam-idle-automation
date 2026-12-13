@@ -4,6 +4,16 @@
 
 Wszystkie istotne zmiany w tym projekcie są dokumentowane w tym pliku. Format jest zgodny z [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), a projekt stosuje [wersjonowanie semantyczne](https://semver.org/lang/pl/).
 
+## [0.16.0] – 2026-12-13
+
+### Dodano
+- **Automatyczny test zakończenia cooldownu (`free_cooldown_probe_enabled`, domyślnie co 60 s):**
+  - Okresowo sprawdza pierwszy odrzucony pakiet podczas ruchomego limitu 50/godz. Steam i wznawia od razu po zwolnieniu limitu zamiast czekać pełne 61 minut.
+- **Bezstratny restart od początku listy po cooldownie:** Wszystkie gry odrzucone podczas cooldownu są zachowywane i ponawiane od samego początku listy malejąco według liczby osiągnięć.
+
+### Zmieniono
+- **🎁 Free Packages przeniesione do Przeglądu (`⏱` / `🏆` / `🎁`):** Bardziej zwarty przegląd i filtry wyszukiwania; sesja webowa oraz ustawienia potoku przeniesione do **Ustawień**.
+
 ## [0.15.0] – 2026-12-13
 
 ### Dodano

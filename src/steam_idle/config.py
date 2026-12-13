@@ -246,6 +246,8 @@ class Settings:
     free_skip_owned: bool = True
     free_batch_size: int = 45       # Valve hard limit is 50 free packages / hour
     free_cooldown_minutes: int = 61
+    free_cooldown_probe_enabled: bool = True
+    free_cooldown_probe_seconds: int = 60
     free_request_delay: float = 1.5
     free_save_cookies: bool = False
     free_sessionid: str = ""
@@ -322,6 +324,8 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     settings.achievements_delay_seconds = max(0.0, float(settings.achievements_delay_seconds))
     settings.free_batch_size = max(1, min(int(settings.free_batch_size), 50))
     settings.free_cooldown_minutes = max(1, min(int(settings.free_cooldown_minutes), 1440))
+    settings.free_cooldown_probe_enabled = bool(settings.free_cooldown_probe_enabled)
+    settings.free_cooldown_probe_seconds = max(15, min(int(settings.free_cooldown_probe_seconds), 3600))
     settings.free_request_delay = max(0.5, float(settings.free_request_delay))
     settings.excluded = [int(x) for x in settings.excluded]
     settings.extra_appids = [int(x) for x in settings.extra_appids]
