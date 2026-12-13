@@ -4,6 +4,11 @@
 
 Wszystkie istotne zmiany w tym projekcie są dokumentowane w tym pliku. Format jest zgodny z [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), a projekt stosuje [wersjonowanie semantyczne](https://semver.org/lang/pl/).
 
+## [0.8.1] – 2026-12-13
+
+### Naprawiono
+- Przepływ wydań Windows uruchamia teraz test weryfikacyjny plików `.exe` przez `python packaging/build.py --smoke-test` (`subprocess.run`) zamiast PowerShell, dzięki czemu wersja portable `.exe` i instalator `Setup.exe` są niezawodnie przesyłane do GitHub Releases.
+
 ## [0.8.0] – 2026-12-13
 
 ### Dodano

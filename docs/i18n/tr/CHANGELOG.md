@@ -4,6 +4,11 @@
 
 Bu projedeki tüm önemli değişiklikler bu dosyada belgelenir. Biçim [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) standardını izler ve proje [Anlamsal Sürümleme](https://semver.org/lang/tr/) kullanır.
 
+## [0.8.1] – 2026-12-13
+
+### Düzeltildi
+- Windows sürüm iş akışı artık çalıştırılabilir dosya testlerini PowerShell yerine `python packaging/build.py --smoke-test` (`subprocess.run`) ile çalıştırıyor; böylece taşınabilir `.exe` ve `Setup.exe` dosyaları GitHub Releases'a güvenilir biçimde yükleniyor.
+
 ## [0.8.0] – 2026-12-13
 
 ### Eklendi

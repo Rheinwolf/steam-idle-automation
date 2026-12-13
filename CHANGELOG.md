@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.8.1] – 2026-12-13
+
+### Fixed
+- Windows release workflow now runs the executable smoke tests via `python packaging/build.py --smoke-test` (`subprocess.run`) instead of PowerShell, ensuring Portable `.exe` and Setup `.exe` are uploaded reliably to GitHub Releases.
+
 ## [0.8.0] – 2026-12-13
 
 ### Added

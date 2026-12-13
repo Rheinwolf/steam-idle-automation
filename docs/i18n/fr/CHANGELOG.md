@@ -4,6 +4,11 @@
 
 Toutes les modifications notables de ce projet sont documentées dans ce fichier. Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le projet utilise le [versionnage sémantique](https://semver.org/lang/fr/).
 
+## [0.8.1] – 2026-12-13
+
+### Corrigé
+- Le workflow de publication Windows exécute désormais le test rapide des exécutables via `python packaging/build.py --smoke-test` (`subprocess.run`) au lieu de PowerShell, garantissant le téléversement fiable du `.exe` portable et de l'installateur `Setup.exe` dans les releases GitHub.
+
 ## [0.8.0] – 2026-12-13
 
 ### Ajouté

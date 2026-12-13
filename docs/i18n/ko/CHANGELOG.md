@@ -4,6 +4,11 @@
 
 이 프로젝트의 주요 변경 사항은 모두 이 파일에 기록됩니다. 형식은 [Keep a Changelog](https://keepachangelog.com/ko/1.1.0/)를 따르며, 프로젝트는 [유의적 버전](https://semver.org/lang/ko/)을 사용합니다.
 
+## [0.8.1] – 2026-12-13
+
+### 수정됨
+- Windows 릴리스 워크플로가 PowerShell 대신 `python packaging/build.py --smoke-test`(`subprocess.run`)로 실행 파일 스모크 테스트를 수행하도록 수정하여 포터블 `.exe`와 `Setup.exe`가 GitHub Releases에 안정적으로 업로드되도록 했습니다.
+
 ## [0.8.0] – 2026-12-13
 
 ### 추가됨

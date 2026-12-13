@@ -4,6 +4,11 @@
 
 इस प्रोजेक्ट के सभी उल्लेखनीय परिवर्तन इस फ़ाइल में दर्ज किए जाते हैं। प्रारूप [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) का पालन करता है और प्रोजेक्ट [सिमैंटिक वर्ज़निंग](https://semver.org/lang/hi/) का उपयोग करता है।
 
+## [0.8.1] – 2026-12-13
+
+### ठीक किया गया
+- Windows रिलीज़ वर्कफ़्लो अब PowerShell के बजाय `python packaging/build.py --smoke-test` (`subprocess.run`) से `.exe` स्मोक-टेस्ट चलाता है, ताकि Portable `.exe` और Setup `.exe` विश्वसनीय रूप से GitHub Releases पर अपलोड हों।
+
 ## [0.8.0] – 2026-12-13
 
 ### जोड़ा गया
