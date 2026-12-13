@@ -6,7 +6,7 @@
 
 Un petit outil Windows avec interface graphique (Python + Tkinter) qui parcourt **votre propre** bibliothèque Steam et laisse Steam comptabiliser du temps de jeu pour chaque jeu – sans réellement lancer le jeu.
 
-> ⚠️ **Statut : bêta (v0.1.8).** Exécutables Windows (installateur et `.exe` portable), analyse locale complète, vues d'ensemble temps de jeu & succès, cadence des succès et dossier partagé prêts. Les finitions et le manuel complet suivront dans la v0.3.8 – voir la [Feuille de route](#feuille-de-route).
+> ⚠️ **Statut : bêta (v0.1.9).** Exécutables Windows (installateur et `.exe` portable), analyse locale complète, vues d'ensemble temps de jeu & succès, cadence des succès et dossier partagé prêts. Les finitions et le manuel complet suivront dans la v0.3.8 – voir la [Feuille de route](#feuille-de-route).
 
 ## Ce qu'il fera
 
@@ -62,6 +62,7 @@ Un petit outil Windows avec interface graphique (Python + Tkinter) qui parcourt 
 | 0.1.6 | Limite de jeux simultanés dédiée aux succès (par défaut 1), indépendante du temps de jeu | ✅ |
 | 0.1.7 | Clé API optionnelle (mode Steam local immédiat + comparatif avantages/inconvénients, mode hybride avec clé) | ✅ |
 | 0.1.8 | Nettoyage automatique des résidus Steam (`shadercache` vides et registre des jeux non installés), info-bulle UI et redémarrage Steam en un clic | ✅ |
+| 0.1.9 | **🎁 Free Packages & Pipeline auto :** recherche détaillée et filtres (TOUS / sans démos / succès / import SteamDB) → ajout (boucle 50/h en arrière-plan) → rechargement → succès → temps de jeu | ✅ |
 | 0.3.8 | Finitions et manuel complet | ⏳ |
 
 ## Avertissement

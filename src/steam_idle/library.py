@@ -440,6 +440,45 @@ def read_packageinfo(steam: Optional[Path]) -> dict[int, set[int]]:
     return owned_apps
 
 
+def read_owned_package_ids(steam: Optional[Path]) -> set[int]:
+    """Return every non-zero SubID (package ID) present in ``appcache/packageinfo.vdf``."""
+    if steam is None:
+        return set()
+    path = steam / "appcache" / "packageinfo.vdf"
+    try:
+        buf = path.read_bytes()
+    except OSError:
+        return set()
+    if len(buf) < 8:
+        return set()
+    magic, _universe = struct.unpack_from("<II", buf, 0)
+    if magic == _PKGINFO_V28:
+        pkg_header = 32
+    elif magic == _PKGINFO_V27:
+        pkg_header = 24
+    else:
+        return set()
+
+    pos = 8
+    length = len(buf)
+    owned: set[int] = set()
+    while pos + 4 <= length:
+        (pkgid,) = struct.unpack_from("<I", buf, pos)
+        pos += 4
+        if pkgid == 0xFFFFFFFF:
+            break
+        if pos + pkg_header >= length:
+            break
+        pos += pkg_header
+        try:
+            pos = _skip_bvdf(buf, pos)
+        except (ValueError, struct.error, IndexError):
+            break
+        if pkgid > 0:
+            owned.add(pkgid)
+    return owned
+
+
 _VDF_TOKEN = re.compile(r'"([^"\\]*(?:\\.[^"\\]*)*)"|\{|\}')
 _PLAYTIME_RE = re.compile(r'"Playtime"\s+"(\d+)"', re.I)
 

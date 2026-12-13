@@ -19,7 +19,7 @@ STORAGE_LOCAL = "local"
 STORAGE_APPDATA = "appdata"
 STORAGE_CUSTOM = "custom"
 STORAGE_MODES = (STORAGE_DOCUMENTS, STORAGE_LOCAL, STORAGE_APPDATA, STORAGE_CUSTOM)
-DATA_FILES = ("config.json", "done.json", "achievements_done.json")
+DATA_FILES = ("config.json", "done.json", "achievements_done.json", "claimed_free.json")
 
 
 def is_frozen() -> bool:
@@ -170,16 +170,18 @@ DATA_DIR = resolve_data_dir()
 CONFIG_FILE = DATA_DIR / "config.json"
 DONE_FILE = DATA_DIR / "done.json"
 ACHIEVEMENTS_DONE_FILE = DATA_DIR / "achievements_done.json"
+CLAIMED_FREE_FILE = DATA_DIR / "claimed_free.json"
 LOG_FILE = DATA_DIR / "steam_idle.log"
 
 
 def set_data_dir(path: Path) -> Path:
     """Update the active data paths in place (used when switching storage in Settings)."""
-    global DATA_DIR, CONFIG_FILE, DONE_FILE, ACHIEVEMENTS_DONE_FILE, LOG_FILE
+    global DATA_DIR, CONFIG_FILE, DONE_FILE, ACHIEVEMENTS_DONE_FILE, CLAIMED_FREE_FILE, LOG_FILE
     DATA_DIR = Path(path)
     CONFIG_FILE = DATA_DIR / "config.json"
     DONE_FILE = DATA_DIR / "done.json"
     ACHIEVEMENTS_DONE_FILE = DATA_DIR / "achievements_done.json"
+    CLAIMED_FREE_FILE = DATA_DIR / "claimed_free.json"
     LOG_FILE = DATA_DIR / "steam_idle.log"
     return DATA_DIR
 
@@ -230,6 +232,29 @@ class Settings:
     name_filter: str = ""           # only titles whose name contains this text
     steam_path: str = ""            # "" = find the Steam folder automatically
     cleanup_steam_leftovers: bool = True  # remove empty shadercache dirs & orphaned registry keys for uninstalled games
+    # Free Packages discovery & Auto-Pipeline settings
+    free_include_games: bool = True
+    free_include_demos: bool = False
+    free_include_dlc: bool = True
+    free_include_software: bool = True
+    free_include_soundtracks: bool = False
+    free_include_mods: bool = False
+    free_only_achievements: bool = True
+    free_only_trading_cards: bool = False
+    free_search_term: str = ""
+    free_sort_by: str = ""
+    free_skip_owned: bool = True
+    free_batch_size: int = 45       # Valve hard limit is 50 free packages / hour
+    free_cooldown_minutes: int = 61
+    free_request_delay: float = 1.5
+    free_save_cookies: bool = False
+    free_sessionid: str = ""
+    free_steam_login_secure: str = ""
+    pipeline_claim: bool = True
+    pipeline_reload: bool = True
+    pipeline_achievements: bool = True
+    pipeline_playtime: bool = True
+    pipeline_loop: bool = True
 
     @property
     def has_web_api(self) -> bool:
@@ -295,13 +320,21 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     settings.achievements_max_parallel = max(1, min(int(settings.achievements_max_parallel), STEAM_PARALLEL_LIMIT))
     settings.achievements_max = max(0, int(settings.achievements_max))
     settings.achievements_delay_seconds = max(0.0, float(settings.achievements_delay_seconds))
+    settings.free_batch_size = max(1, min(int(settings.free_batch_size), 50))
+    settings.free_cooldown_minutes = max(1, min(int(settings.free_cooldown_minutes), 1440))
+    settings.free_request_delay = max(0.5, float(settings.free_request_delay))
     settings.excluded = [int(x) for x in settings.excluded]
     settings.extra_appids = [int(x) for x in settings.extra_appids]
     return settings
 
 
 def save_settings(settings: Settings, path: Optional[Path] = None) -> None:
-    _write_json(CONFIG_FILE if path is None else Path(path), asdict(settings))
+    data = asdict(settings)
+    if not settings.free_save_cookies:
+        # Keep Steam web cookies strictly in RAM unless the user explicitly opted into disk storage.
+        data["free_sessionid"] = ""
+        data["free_steam_login_secure"] = ""
+    _write_json(CONFIG_FILE if path is None else Path(path), data)
 
 
 def load_done(path: Optional[Path] = None) -> set[int]:
