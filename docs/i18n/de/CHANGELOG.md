@@ -4,6 +4,13 @@
 
 Alle wichtigen Änderungen an diesem Projekt werden in dieser Datei dokumentiert. Das Format folgt [Keep a Changelog](https://keepachangelog.com/de/0.3.9/), und das Projekt verwendet [Semantic Versioning](https://semver.org/lang/de/).
 
+## [0.1.5] – 2026-12-13
+
+### Behoben
+- Ein Klick auf **Start** in der **🏆 Achievements**-Übersicht startet jetzt direkt den Achievements-Modus (statt auf Spielzeit zurückzuspringen), und der Knopf passt seine Beschriftung automatisch an (**▶ Start (Spielzeit)** / **▶ Start (Achievements)**).
+- Live-Vorschau unter **Einstellungen → Achievement-Tempo** ergänzt, sodass sofort klar ist, was `Max. pro Spiel (0 = alle)` und `Abstand (Sek.)` bewirken.
+- Im Spielzeit-Modus mit aktivierten Achievements werden Spiele ohne offene Achievements jetzt übersprungen, und servergeschützte Erfolge blockieren `achievements_done.json` nicht mehr dauerhaft.
+
 ## [0.1.4] – 2026-12-13
 
 ### Hinzugefügt

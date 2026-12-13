@@ -243,6 +243,14 @@ class PacingLogicTests(unittest.TestCase):
         self.assertEqual(len(stores), 1)
         self.assertLess(time.monotonic() - t0, 2.0)
 
+    def test_server_protected_achievements_do_not_leave_unattempted(self):
+        sw, stores = self._make_fake_steamworks()
+        orig = sw._stats_fn
+        sw._stats_fn = lambda m, *a, **kw: (lambda _s, _n: False) if m == "SetAchievement" else orig(m, *a, **kw)
+        unlocked, total, remaining = sw.unlock_achievements(max_count=0, delay_seconds=0.0)
+        self.assertEqual((unlocked, total, remaining), (0, 4, 0))
+        self.assertEqual(len(stores), 0)
+
 
 class AutoDllDiscoveryTests(unittest.TestCase):
     @staticmethod

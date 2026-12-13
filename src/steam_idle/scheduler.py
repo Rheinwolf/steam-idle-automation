@@ -422,9 +422,13 @@ class Scheduler:
             while self.pending and len(self.jobs) < self.settings.max_parallel and not self._stop.is_set():
                 game = self.pending.pop(0)
                 try:
-                    self.jobs.append(Job(game, self.seconds_for(game), self.settings.unlock_achievements,
+                    ach_only = self.mode == MODE_ACHIEVEMENTS
+                    already_100 = (game.achievements_total is not None and game.achievements_total > 0
+                                   and game.achievements_unlocked >= game.achievements_total)
+                    want_ach = self.settings.unlock_achievements and game.has_achievements and not already_100
+                    self.jobs.append(Job(game, self.seconds_for(game), want_ach,
                                          self.dll, self._stop_dir, self._on_line,
-                                         achievements_only=self.mode == MODE_ACHIEVEMENTS,
+                                         achievements_only=ach_only,
                                          achievements_max=self.settings.achievements_max,
                                          achievements_delay=self.settings.achievements_delay_seconds))
                     started = True
