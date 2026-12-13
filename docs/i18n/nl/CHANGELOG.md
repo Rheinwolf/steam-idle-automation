@@ -4,6 +4,16 @@
 
 Alle noemenswaardige wijzigingen in dit project worden in dit bestand vastgelegd. Het formaat volgt [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/) en het project gebruikt [Semantic Versioning](https://semver.org/lang/nl/).
 
+## [0.17.0] – 2026-12-13
+
+### Toegevoegd
+- **Gedeelde 32-slotpool (`SteamSlotPool`) & onafhankelijk starten/stoppen:** **⏱ Speeltijd**, **🏆 Achievements** en **🎁 Free Packages** zijn nu volledig los van elkaar te starten en te stoppen, met live waarschuwing bij `32 / 32` dat extra echte spellen geen speeltijd meer opslaan.
+- **Max. uren per ronde `0 = uit` & eindeloze modus (`∞`):** Bij `0` geldt alleen de doelspeeltijd; bij beide `0` draait het oneindig door tot Stop (met duidelijke waarschuwing).
+- **ALLE Free Packages realtime streamen & lokaal cachen (`free_cache.json`):** Geen 250-limiet en geen `x/50` meer: streamt en sorteert alle pakketten live in de tabel met lokale cache in Documenten.
+
+### Gewijzigd
+- **Oud vinkje „Achievements ontgrendelen“ verwijderd uit Instellingen → Extra's.**
+
 ## [0.16.0] – 2026-12-13
 
 ### Toegevoegd

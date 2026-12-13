@@ -6,7 +6,7 @@
 
 Una pequeña herramienta para Windows con interfaz gráfica (Python + Tkinter) que recorre **tu propia** biblioteca de Steam y hace que Steam cuente tiempo de juego para cada juego, sin iniciar realmente el juego.
 
-> ⚠️ **Estado: beta (v0.16.0).** Ejecutables de Windows (instalador y `.exe` portátil), lectura completa de la biblioteca local, vistas generales de tiempo de juego y logros, ritmo de logros y carpeta compartida listos. El pulido final y el manual completo llegarán en la v1.0.0; consulta la [Hoja de ruta](#hoja-de-ruta).
+> ⚠️ **Estado: beta (v0.17.0).** Ejecutables de Windows (instalador y `.exe` portátil), lectura completa de la biblioteca local, vistas generales de tiempo de juego y logros, ritmo de logros y carpeta compartida listos. El pulido final y el manual completo llegarán en la v1.0.0; consulta la [Hoja de ruta](#hoja-de-ruta).
 
 ## Qué hará
 
@@ -65,6 +65,7 @@ Una pequeña herramienta para Windows con interfaz gráfica (Python + Tkinter) q
 | 0.14.0 | **🎁 Free Packages y Pipeline automática:** búsqueda detallada y filtros (TODOS / sin demos / logros / importar SteamDB) → añadir (bucle 50/h en segundo plano) → recargar → logros → tiempo de juego | ✅ |
 | 0.15.0 | **🎁 Vista en vivo de Free Packages y orden por más logros:** tabla en vivo de 6 columnas con motivos, `🏆 Más logros primero`, corrección CookieJar, prueba de sesión y detección fiable del cooldown | ✅ |
 | 0.16.0 | **🎁 Free Packages dentro de Resumen, Ajustes ordenados y auto-prueba de cooldown:** Vista compacta dentro de Resumen (`⏱` / `🏆` / `🎁`), sesión y pipeline movidos a Ajustes, prueba automática cada 60 s y reinicio desde el principio sin perder juegos | ✅ |
+| 0.17.0 | **Grupo compartido de 32 ranuras, inicio/parada independientes, modo `0 = desactivado` / infinito y transmisión en vivo de TODOS los Free Packages + caché:** Control independiente de Tiempo de juego, Logros y Free Packages con aviso `32/32`, sin casilla antigua en Extras y caché `free_cache.json` sin límite `x/50` | ✅ |
 | 1.0.0 | Pulido final y manual completo | ⏳ |
 
 ## Aviso legal

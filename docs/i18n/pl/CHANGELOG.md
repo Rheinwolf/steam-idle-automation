@@ -4,6 +4,16 @@
 
 Wszystkie istotne zmiany w tym projekcie są dokumentowane w tym pliku. Format jest zgodny z [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), a projekt stosuje [wersjonowanie semantyczne](https://semver.org/lang/pl/).
 
+## [0.17.0] – 2026-12-13
+
+### Dodano
+- **Wspólna pula 32 slotów (`SteamSlotPool`) i niezależny start/stop:** **⏱ Czas gry**, **🏆 Osiągnięcia** i **🎁 Free Packages** można teraz uruchamiać i zatrzymywać osobno, z ostrzeżeniem na żywo przy `32 / 32`, że kolejne prawdziwe gry nie będą zliczać czasu.
+- **Maks. godzin na przebieg `0 = wył.` i tryb nieskończony (`∞`):** Przy `0` działa tylko docelowy czas gry; przy obu wartościach `0` gry działają bez końca do ręcznego zatrzymania (z ostrzeżeniem).
+- **Strumieniowanie na żywo WSZYSTKICH Free Packages + pamięć podręczna (`free_cache.json`):** Koniec z limitem 250 i `x/50` – pobiera, sortuje na żywo i zapisuje wszystkie pakiety w Dokumentach.
+
+### Zmieniono
+- **Usunięto stare pole „Odblokuj osiągnięcia“ z Ustawienia → Dodatki.**
+
 ## [0.16.0] – 2026-12-13
 
 ### Dodano

@@ -77,8 +77,8 @@ def parse_args(argv: Optional[list[str]] = None) -> argparse.Namespace:
         args.seconds = args.minutes * 60
     else:
         args.seconds = (args.hours if args.hours is not None else 12.0) * 3600
-    if args.seconds <= 0:
-        parser.error("the duration must be greater than zero")
+    if args.seconds < 0:
+        parser.error("the duration must be zero or greater")
     if args.achievements_only:
         args.achievements = True
         args.seconds = ACHIEVEMENT_FLUSH_SECONDS
@@ -153,7 +153,8 @@ def relaunch_with_environment(argv: list[str], appid: int) -> int:
 
 def run(args: argparse.Namespace) -> int:
     appid = args.appid
-    status(appid, "starting", f"duration={format_duration(args.seconds)}")
+    endless = args.seconds == 0 and not args.achievements_only
+    status(appid, "starting", "duration=endless" if endless else f"duration={format_duration(args.seconds)}")
     try:
         dll = find_dll(args.dll)
         steam = Steamworks(dll, log=lambda m: say(appid, m))
@@ -210,18 +211,21 @@ def run(args: argparse.Namespace) -> int:
         else:
             status(appid, "saving" if args.achievements_only else "running")
             started = time.monotonic()
-            end = started + args.seconds
+            end = None if endless else (started + args.seconds)
             last_report = started
             while not should_stop():
                 now = time.monotonic()
-                if now >= end:
+                if end is not None and now >= end:
                     break
                 steam.run_callbacks()
                 if now - last_report >= 600:  # progress every 10 minutes
-                    say(appid, f"Running for {format_duration(now - started)}, {format_duration(end - now)} left")
+                    if end is None:
+                        say(appid, f"Running for {format_duration(now - started)} (endless)")
+                    else:
+                        say(appid, f"Running for {format_duration(now - started)}, {format_duration(end - now)} left")
                     last_report = now
                 time.sleep(0.25 if args.achievements_only else 1.0)
-            finished = time.monotonic() >= end
+            finished = end is not None and time.monotonic() >= end
     finally:
         steam.shutdown()
     status(appid, "finished" if finished else "stopped")

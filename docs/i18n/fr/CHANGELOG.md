@@ -4,6 +4,16 @@
 
 Toutes les modifications notables de ce projet sont documentées dans ce fichier. Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le projet utilise le [versionnage sémantique](https://semver.org/lang/fr/).
 
+## [0.17.0] – 2026-12-13
+
+### Ajouté
+- **Pool partagé de 32 emplacements (`SteamSlotPool`) et démarrage/arrêt indépendants :** **⏱ Temps de jeu**, **🏆 Succès** et **🎁 Free Packages** se pilotent séparément, avec avertissement en direct à `32 / 32` indiquant que les jeux réels supplémentaires n'enregistreront plus de temps de jeu.
+- **Heures max par session `0 = désactivé` et mode infini (`∞`) :** À `0`, seul l'objectif d'heures s'applique ; avec les deux à `0`, l'exécution continue indéfiniment jusqu'à l'arrêt manuel (avec avertissement clair).
+- **Flux en direct de TOUS les Free Packages + cache disque (`free_cache.json`) :** Plus de limite à 250 ni de `x/50` : charge et trie en temps réel tous les paquets dans le tableau tout en les mettant en cache dans Documents.
+
+### Modifié
+- **Suppression de l'ancienne case « Débloquer les succès » dans Extras :** Temps de jeu et Succès sont désormais totalement indépendants.
+
 ## [0.16.0] – 2026-12-13
 
 ### Ajouté

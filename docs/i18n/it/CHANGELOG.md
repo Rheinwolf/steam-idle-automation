@@ -4,6 +4,16 @@
 
 Tutte le modifiche rilevanti a questo progetto sono documentate in questo file. Il formato segue [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/) e il progetto usa il [Versionamento Semantico](https://semver.org/lang/it/).
 
+## [0.17.0] – 2026-12-13
+
+### Aggiunto
+- **Pool condiviso da 32 slot (`SteamSlotPool`) e avvio/arresto indipendenti:** **⏱ Tempo di gioco**, **🏆 Achievement** e **🎁 Free Packages** ora si avviano e fermano separatamente, con avviso in tempo reale a `32 / 32` che eventuali altri giochi reali non registreranno tempo.
+- **Ore max per sessione `0 = disattivo` e modalità infinita (`∞`):** Impostando `0` vale solo l'obiettivo ore; con entrambi a `0` continua all'infinito fino a Stop (con avviso chiaro).
+- **Streaming live di TUTTI i Free Packages + cache su disco (`free_cache.json`):** Nessun limite a 250 né `x/50`: carica e ordina in tempo reale tutti i pacchetti nella tabella salvando la cache in Documenti.
+
+### Modificato
+- **Rimossa la vecchia casella «Sblocca achievement» da Extra:** Tempo di gioco e Achievement sono ora del tutto separati.
+
 ## [0.16.0] – 2026-12-13
 
 ### Aggiunto

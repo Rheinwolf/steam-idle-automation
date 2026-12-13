@@ -4,6 +4,16 @@
 
 Todas as alterações relevantes deste projeto são documentadas neste arquivo. O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o projeto usa [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [0.17.0] – 2026-12-13
+
+### Adicionado
+- **Pool compartilhado de 32 slots (`SteamSlotPool`) e iniciar/parar independentes:** **⏱ Tempo de jogo**, **🏆 Conquistas** e **🎁 Free Packages** agora podem ser iniciados e parados separadamente, com aviso ao vivo em `32 / 32` de que jogos reais extras não registrarão tempo.
+- **Máx. horas por ciclo `0 = desligado` e modo infinito (`∞`):** Em `0` vale apenas o tempo alvo; com ambos em `0` roda infinitamente até parar (com aviso claro).
+- **Stream ao vivo de TODOS os Free Packages + cache em disco (`free_cache.json`):** Sem limite de 250 nem `x/50`: carrega, ordena em tempo real e salva o catálogo em Documentos.
+
+### Alterado
+- **Removida a antiga caixa «Desbloquear conquistas» de Configurações → Extras.**
+
 ## [0.16.0] – 2026-12-13
 
 ### Adicionado

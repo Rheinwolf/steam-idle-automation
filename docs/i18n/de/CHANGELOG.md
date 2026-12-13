@@ -4,6 +4,21 @@
 
 Alle wichtigen Änderungen an diesem Projekt werden in dieser Datei dokumentiert. Das Format folgt [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), und das Projekt verwendet [Semantic Versioning](https://semver.org/lang/de/).
 
+## [0.17.0] – 2026-12-13
+
+### Hinzugefügt
+- **Gemeinsamer 32-Slot-Steam-Pool (`SteamSlotPool`) & getrenntes Starten / Stoppen:**
+  - **⏱ Spielzeit**, **🏆 Achievements** und **🎁 Free Packages** lassen sich jetzt völlig unabhängig voneinander starten und stoppen (inkl. gleichzeitigem Betrieb von Spielzeit + Achievements ohne doppelte AppIDs).
+  - Live-Warnung in den Einstellungen und oben im Status-Badge bei `32 / 32` belegten Slots (z. B. `31 Spielzeit + 1 Achievements`), dass weitere echte Spiele auf Steam keine Spielzeit mehr speichern.
+- **Max. Stunden pro Spiel auf `0 = aus` & Endlos-Modus:**
+  - Bei `Max. Stunden pro Spiel = 0` greift nur noch die **Ziel-Spielzeit** (jedes Spiel läuft am Stück bis zum Ziel + 6 Min.).
+  - Stehen beide Werte auf `0`, läuft der **Endlos-Modus (`∞`)** bis zum manuellen Stop – mit deutlichem Hinweis, dass dann nicht mehr automatisch gewechselt wird.
+- **ALLE Free Packages in Echtzeit laden, live sortieren & lokal cachen (`Dokumente\Steam Idle Automation\free_cache.json`):**
+  - Kein 250er-Limit und kein `Durchgang x/50` mehr: streamt **alle** passenden Pakete in 100er-Seiten live in die Übersicht, sortiert höhere Achievement-Treffer in Echtzeit an die Spitze, speichert alles im lokalen Cache (`⚡ ALLE laden` / `🔄 Neu laden`) und zeigt den Gesamtfortschritt über alle Pakete.
+
+### Geändert
+- **Alte Checkbox „Achievements freischalten“ aus Einstellungen → Extras entfernt:** Spielzeit-Idlen und Achievements sind jetzt 100 % sauber über ihre eigenen Reiter getrennt.
+
 ## [0.16.0] – 2026-12-13
 
 ### Hinzugefügt
