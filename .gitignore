@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Build output (PyInstaller)
+build/
+dist/
+*.spec
+
+# Valve's Steamworks library – never commit, copy it from a game folder
+steam_api64.dll
+steam_api.dll
+steam_appid.txt
+
+# Personal data – contains your API key and progress
+config.json
+done.json
+progress.json
+*.log
+
+# OS / editor
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
