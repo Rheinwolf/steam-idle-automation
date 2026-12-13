@@ -2,6 +2,19 @@
 
 All notable changes to this project are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.13.0] – 2026-12-13
+
+### Added
+- **Automatic Steam leftover cleanup (`cleanup_steam_leftovers`, on by default):**
+  - After a worker finishes an **uninstalled** game (no `appmanifest_<appid>.acf` in any Steam library), the app automatically cleans up the empty `steamapps/shadercache/<appid>` skeleton folder (0 files) and the orphaned `HKCU\Software\Valve\Steam\Apps\<appid>` registry key created by Steam – genuinely installed games and non-empty caches are never touched.
+- **One-click Steam maintenance buttons under Settings:**
+  - **🧹 Clean Steam leftovers now** cleans up any previously accumulated empty shader cache folders and orphaned registry keys across all Steam libraries.
+  - **🔄 Restart Steam** gracefully restarts the Steam client (`steam.exe -shutdown` → relaunch without signing out) to immediately clear Steam's in-memory "installed" display quirk.
+- Clear UI tip (on the Dashboard, in Settings, and in the log after a run) explaining that uninstalled games temporarily appearing as "installed" in Steam use 0 bytes on disk and reset immediately upon restarting Steam.
+
+### Changed
+- Workers no longer set `SteamOverlayGameId` so Steam's game overlay renderer does not needlessly hook the headless background worker.
+
 ## [0.12.0] – 2026-12-13
 
 ### Added

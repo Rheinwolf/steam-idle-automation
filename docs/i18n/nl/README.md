@@ -6,7 +6,7 @@
 
 Een kleine Windows-tool met grafische interface (Python + Tkinter) die **je eigen** Steam-bibliotheek afwerkt en Steam voor elk spel speeltijd laat tellen – zonder dat het spel echt start.
 
-> ⚠️ **Status: bèta (v0.12.0).** Windows-bestanden (installer en portable `.exe`), volledige lokale bibliotheek, speeltijd- & achievements-overzicht, achievement-tempo en gedeelde map zijn klaar. Afwerking en volledige handleiding volgen in v1.0.0 – zie de [Roadmap](#roadmap).
+> ⚠️ **Status: bèta (v0.13.0).** Windows-bestanden (installer en portable `.exe`), volledige lokale bibliotheek, speeltijd- & achievements-overzicht, achievement-tempo en gedeelde map zijn klaar. Afwerking en volledige handleiding volgen in v1.0.0 – zie de [Roadmap](#roadmap).
 
 ## Wat het gaat doen
 
@@ -61,6 +61,7 @@ Een kleine Windows-tool met grafische interface (Python + Tkinter) die **je eige
 | 0.10.0 | Compleet achievements-overzicht (`ontgrendeld / totaal`, voortgangsbalken, open & voltooide games, live updates) | ✅ |
 | 0.11.0 | Aparte parallelle limiet voor achievements (standaard 1), los van speeltijd | ✅ |
 | 0.12.0 | Optionele API-key (directe lokale Steam-modus + voor-/nadelenvergelijking, hybride modus met key) | ✅ |
+| 0.13.0 | Automatisch opruimen van Steam-resten (lege `shadercache` & register voor niet-geïnstalleerde spellen), UI-tip & Steam-herstart met één klik | ✅ |
 | 1.0.0 | Afwerking en volledige handleiding | ⏳ |
 
 ## Disclaimer

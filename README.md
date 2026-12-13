@@ -4,7 +4,7 @@
 
 A small Windows tool with a graphical interface (Python + Tkinter) that works through **your own** Steam library and lets Steam count playtime for each game – without actually starting the game.
 
-> ⚠️ **Status: beta (v0.12.0).** Works out of the box without an API key (local Steam client mode) or with an optional Steam Web API key for full cloud accuracy, with ready-to-use Windows executables (Installer & Portable `.exe`), playtime & achievements overviews, independent concurrency/pacing and shared `Documents\Steam Idle Automation` settings. Final polish and a full manual follow in v1.0.0 – see the [Roadmap](#roadmap).
+> ⚠️ **Status: beta (v0.13.0).** Works out of the box without an API key (local Steam client mode) or with an optional Steam Web API key for full cloud accuracy, with ready-to-use Windows executables (Installer & Portable `.exe`), playtime & achievements overviews, independent concurrency/pacing, automatic Steam leftover cleanup and shared `Documents\Steam Idle Automation` settings. Final polish and a full manual follow in v1.0.0 – see the [Roadmap](#roadmap).
 
 ## What it will do
 
@@ -14,6 +14,7 @@ A small Windows tool with a graphical interface (Python + Tkinter) that works th
 - Runs each game for an adjustable time (default: 12 hours), then shuts it down cleanly.
 - Up to 30 games at the same time (Steam's limit is 32), adjustable.
 - Skips games that are already done (progress is saved, so you can stop and continue later), games above a playtime limit, and an exclusion list (by default multiplayer/anti-cheat games such as CS2, Dota 2, TF2, PUBG, Apex Legends, Rust, Rainbow Six Siege and GTA V).
+- Automatically cleans up empty `steamapps/shadercache/<appid>` folders and orphaned registry keys that Steam creates for uninstalled games (without ever touching genuinely installed games), plus one-click **Clean Steam leftovers now** and **Restart Steam** buttons in Settings.
 - Live log window, status line, settings stored in `config.json`, start via double-click on `start.bat`.
 
 ## Requirements
@@ -62,6 +63,7 @@ A small Windows tool with a graphical interface (Python + Tkinter) that works th
 | 0.10.0 | Complete Achievements overview (`unlocked / total`, progress bars, open & finished games, live updates) | ✅ |
 | 0.11.0 | Separate Achievements concurrency (`Games at once`, default 1) independent from playtime idling | ✅ |
 | 0.12.0 | Optional API key (instant local Steam client mode + Pros/Cons comparison, hybrid API mode kept active) | ✅ |
+| 0.13.0 | Automatic Steam leftover cleanup (empty shader cache & orphaned registry for uninstalled games), UI tip & one-click Steam restart | ✅ |
 | 1.0.0 | Polishing and full manual | ⏳ |
 
 ## For developers
@@ -74,7 +76,7 @@ python -m unittest discover -s tests
 python packaging\build.py         # builds Portable .exe and Setup.exe (requires PyInstaller + Inno Setup)
 ```
 
-Modules: `library` (Web API), `config` (config.json / done.json), `scheduler` (selection and parallel workers), `worker` + `steamworks` (one game), `app` + `i18n` (Tkinter GUI, English/German).
+Modules: `library` (Web API + local Steam cache), `config` (config.json / done.json), `cleanup` (safe leftover cleanup & Steam restart), `scheduler` (selection and parallel workers), `worker` + `steamworks` (one game), `app` + `i18n` (Tkinter GUI, English/German).
 
 The worker prints `STATUS starting|achievements|running|finished|stopped|error` lines; exit codes: `0` finished/stopped, `2` DLL problem, `3` Steam init failed. The tests use a fake Steam library compiled with gcc (Linux/macOS).
 

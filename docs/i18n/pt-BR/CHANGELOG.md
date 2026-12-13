@@ -4,6 +4,16 @@
 
 Todas as alterações relevantes deste projeto são documentadas neste arquivo. O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o projeto usa [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [0.13.0] – 2026-12-13
+
+### Adicionado
+- **Limpeza automática de resíduos do Steam (`cleanup_steam_leftovers`, ativada por padrão):** remove após cada jogo não instalado a pasta vazia `steamapps/shadercache/<appid>` (0 arquivos) e a chave órfã do registro `HKCU\Software\Valve\Steam\Apps\<appid>`, sem tocar em jogos realmente instalados.
+- **Botões de manutenção em Configurações:** **🧹 Limpar resíduos do Steam agora** e **🔄 Reiniciar o Steam** (reinício limpo sem desconectar a conta para redefinir imediatamente o status temporário de «instalado»).
+- Aviso claro no painel, nas configurações e no log explicando que jogos não instalados ocupam 0 bytes e voltam ao normal ao reiniciar o Steam.
+
+### Alterado
+- Os workers não definem mais `SteamOverlayGameId`, evitando o hook desnecessário do Steam Overlay.
+
 ## [0.12.0] – 2026-12-13
 
 ### Adicionado

@@ -4,6 +4,19 @@
 
 Alle wichtigen Änderungen an diesem Projekt werden in dieser Datei dokumentiert. Das Format folgt [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), und das Projekt verwendet [Semantic Versioning](https://semver.org/lang/de/).
 
+## [0.13.0] – 2026-12-13
+
+### Hinzugefügt
+- **Automatisches Aufräumen von Steam-Resten (`cleanup_steam_leftovers`, standardmäßig aktiv):**
+  - Entfernt nach jedem beendeten **nicht installierten** Spiel (kein `appmanifest_<appid>.acf`) automatisch den leeren `steamapps/shadercache/<appid>`-Ordner (0 Dateien) und den verwaisten Registry-Key `HKCU\Software\Valve\Steam\Apps\<appid>` – echt installierte Spiele und nicht-leere Caches bleiben unberührt.
+- **Ein-Klick-Wartung in den Einstellungen:**
+  - **🧹 Steam-Reste jetzt aufräumen** bereinigt auch alle bereits vorhandenen leeren Shader-Cache-Ordner und verwaisten Registry-Einträge.
+  - **🔄 Steam neu starten** startet Steam sauber neu (`steam.exe -shutdown` → Neustart ohne Ausloggen), um Steams RAM-Anzeige („installiert“) sofort zurückzusetzen.
+- Klarer Hinweis auf der Übersicht, in den Einstellungen und im Log, dass nicht installierte Spiele 0 Bytes belegen und nach einem Steam-Neustart wieder normal auf „Installieren“ stehen.
+
+### Geändert
+- Worker setzen `SteamOverlayGameId` nicht mehr, sodass das Steam-Overlay den Hintergrundprozess nicht unnötig einhakt.
+
 ## [0.12.0] – 2026-12-13
 
 ### Hinzugefügt

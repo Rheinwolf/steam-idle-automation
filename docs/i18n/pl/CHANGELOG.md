@@ -4,6 +4,16 @@
 
 Wszystkie istotne zmiany w tym projekcie są dokumentowane w tym pliku. Format jest zgodny z [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), a projekt stosuje [wersjonowanie semantyczne](https://semver.org/lang/pl/).
 
+## [0.13.0] – 2026-12-13
+
+### Dodano
+- **Automatyczne czyszczenie pozostałości Steam (`cleanup_steam_leftovers`, domyślnie włączone):** po zakończeniu niezainstalowanej gry usuwa pusty folder `steamapps/shadercache/<appid>` (0 plików) i osierocony klucz rejestru `HKCU\Software\Valve\Steam\Apps\<appid>`, nie ruszając zainstalowanych gier.
+- **Przyciski konserwacji w Ustawieniach:** **🧹 Wyczyść pozostałości Steam teraz** oraz **🔄 Uruchom ponownie Steam** (bez wylogowywania, aby natychmiast zresetować tymczasowy status «zainstalowane»).
+- Czytelna wskazówka na pulpicie, w ustawieniach i w dzienniku, że niezainstalowane gry zajmują 0 bajtów i po restarcie Steam wracają do «Zainstaluj».
+
+### Zmieniono
+- Procesy w tle nie ustawiają już `SteamOverlayGameId`, dzięki czemu nakładka Steam nie podłącza się niepotrzebnie.
+
 ## [0.12.0] – 2026-12-13
 
 ### Dodano

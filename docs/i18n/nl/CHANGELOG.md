@@ -4,6 +4,16 @@
 
 Alle noemenswaardige wijzigingen in dit project worden in dit bestand vastgelegd. Het formaat volgt [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/) en het project gebruikt [Semantic Versioning](https://semver.org/lang/nl/).
 
+## [0.13.0] – 2026-12-13
+
+### Toegevoegd
+- **Automatisch opruimen van Steam-resten (`cleanup_steam_leftovers`, standaard aan):** verwijdert na elk niet-geïnstalleerd spel automatisch de lege map `steamapps/shadercache/<appid>` (0 bestanden) en de verweesde registersleutel `HKCU\Software\Valve\Steam\Apps\<appid>` zonder ooit echt geïnstalleerde spellen aan te raken.
+- **Onderhoudsknoppen in Instellingen:** **🧹 Steam-resten nu opruimen** en **🔄 Steam herstarten** (netjes herstarten zonder uitloggen om de tijdelijke status 'geïnstalleerd' direct te resetten).
+- Duidelijke tip in dashboard, instellingen en log dat niet-geïnstalleerde spellen 0 bytes innemen en na een Steam-herstart direct weer op 'Installeren' staan.
+
+### Gewijzigd
+- Workers zetten `SteamOverlayGameId` niet langer, zodat Steam Overlay niet onnodig aankoppelt.
+
 ## [0.12.0] – 2026-12-13
 
 ### Toegevoegd

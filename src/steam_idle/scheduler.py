@@ -289,7 +289,9 @@ class Scheduler:
     def __init__(self, games: list[Game], settings: Settings, done: set[int],
                  log: Callable[[str], None], on_change: Callable[[int, int, int], None],
                  dll: Optional[str] = None, seconds: Optional[float] = None,
-                 done_file: Optional[Path] = None, remember: bool = True, mode: str = MODE_IDLE) -> None:
+                 done_file: Optional[Path] = None, remember: bool = True, mode: str = MODE_IDLE,
+                 on_cleanup: Optional[Callable[[set[int]], None]] = None,
+                 cleanup_delay: float = 3.0) -> None:
         self.pending = list(games)
         self.total = len(games)
         self.settings = settings
@@ -301,6 +303,9 @@ class Scheduler:
         self.mode = mode
         self.done_file = done_file
         self.remember = remember
+        self.on_cleanup = on_cleanup
+        self.cleanup_delay = max(0.0, cleanup_delay)
+        self._cleanup_queue: dict[int, float] = {}  # appid -> earliest monotonic time to clean
         self.jobs: list[Job] = []
         self.history: list[tuple[str, str, str]] = []
         self.unlocked = 0  # achievements unlocked in this run
@@ -336,6 +341,7 @@ class Scheduler:
             except subprocess.TimeoutExpired:
                 pass
         self._reap()
+        self._flush_cleanup(force=True)
         self._notify()
 
     @property
@@ -415,10 +421,28 @@ class Scheduler:
                     self.log(f"{job.game.name}: worker ended without finishing (exit code {job.process.returncode})")
                     if not self._stop.is_set():
                         self.finished += 1  # count it so the run can complete
+                if self.on_cleanup is not None:
+                    self._cleanup_queue[job.game.appid] = time.monotonic() + self.cleanup_delay
             changed = len(still) != len(self.jobs)
             self.jobs = still
         if changed:
             self._notify()
+
+    def _flush_cleanup(self, force: bool = False) -> None:
+        if self.on_cleanup is None:
+            return
+        now = time.monotonic()
+        with self._lock:
+            active = {j.game.appid for j in self.jobs}
+            ready = {aid for aid, due in self._cleanup_queue.items()
+                     if aid not in active and (force or due <= now)}
+            for aid in ready:
+                self._cleanup_queue.pop(aid, None)
+        if ready:
+            try:
+                self.on_cleanup(ready)
+            except Exception:
+                pass
 
     def _fill(self) -> None:
         with self._lock:
@@ -446,9 +470,15 @@ class Scheduler:
         self._notify()
         while not self._stop.is_set():
             self._reap()
+            self._flush_cleanup(force=False)
             self._fill()
             if not self.pending and not self.jobs:
                 break
             time.sleep(0.5)
         self._reap()
+        if self.on_cleanup is not None and self._cleanup_queue and not self._stop.is_set():
+            deadline = max(self._cleanup_queue.values())
+            while not self._stop.is_set() and time.monotonic() < deadline:
+                time.sleep(0.2)
+        self._flush_cleanup(force=True)
         self._notify()
