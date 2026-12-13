@@ -33,6 +33,7 @@ from steam_idle.freepackages import (
     parse_search_results_html,
     parse_subid_import,
     preset_filter,
+    probe_cooldown_ready,
     save_claimed,
     verify_session,
 )
@@ -164,8 +165,8 @@ class FreePackagesTests(unittest.TestCase):
         self.assertEqual(stats.errors, 3)
         self.assertEqual(history.subids, set())  # NEVER buried in history!
         self.assertIn(("C", CLAIM_RATE_LIMITED), events)
-        # Item C (where cooldown triggered) and D stay in queue to retry after cooldown
-        self.assertEqual([it.subid for it in queue], [103, 104])
+        # ALL rejected items (A, B, C) plus D stay at the front of the queue to retry from the start after cooldown
+        self.assertEqual([it.subid for it in queue], [101, 102, 103, 104])
 
     def test_collect_store_candidates_sorts_by_most_achievements_desc(self) -> None:
         flt = preset_filter("no_demos_ach")
@@ -332,6 +333,135 @@ class FreePackagesTests(unittest.TestCase):
             buf += struct.pack("<I", 0xFFFFFFFF)
             (steam / "appcache" / "packageinfo.vdf").write_bytes(bytes(buf))
             self.assertEqual(read_owned_package_ids(steam), {42, 999})
+
+    def test_cooldown_restores_all_rejected_items_to_front_for_retry(self) -> None:
+        session = SteamWebSession("s", "l")
+        history = ClaimedHistory()
+        owned_apps: set[int] = set()
+        owned_subs: set[int] = set()
+        # A & B succeed; C, D, E fail with HTTP 500 triggering 3-consecutive-error cooldown; F untouched
+        queue = [
+            FreeItem(appid=1, subid=101, name="Game A", achievements=500),
+            FreeItem(appid=2, subid=102, name="Game B", achievements=400),
+            FreeItem(appid=3, subid=103, name="Game C", achievements=300),
+            FreeItem(appid=4, subid=104, name="Game D", achievements=200),
+            FreeItem(appid=5, subid=105, name="Game E", achievements=100),
+            FreeItem(appid=6, subid=106, name="Game F", achievements=50),
+        ]
+        events: list[tuple[int, str]] = []
+
+        def fake_claim_cd(subid, _sess):
+            if subid in (101, 102):
+                return CLAIM_OK, "added"
+            return CLAIM_ERROR, "HTTP 500 (Steam rejected)"
+
+        stats = claim_free_batch(
+            preset_filter("games_ach"),
+            session,
+            owned_apps,
+            owned_subs,
+            history,
+            preloaded_items=queue,
+            use_store_search=False,
+            batch_size=10,
+            request_delay=0.0,
+            claim_fn=fake_claim_cd,
+            on_item_event=lambda it, st, _d: events.append((it.subid or 0, st)),
+        )
+        self.assertTrue(stats.rate_limited)
+        self.assertEqual(stats.claimed, 2)
+        self.assertEqual([it.subid for it in stats.rejected_items], [103, 104, 105])
+        # ALL 3 rejected items must be restored to the VERY FRONT in original order!
+        self.assertEqual([it.subid for it in queue], [103, 104, 105, 106])
+        self.assertEqual(history.subids, {101, 102})
+        # All 3 consecutive rejected items should also have been marked rate_limited in UI events
+        cd_subids = {sid for sid, st in events if st == CLAIM_RATE_LIMITED}
+        self.assertEqual(cd_subids, {103, 104, 105})
+
+        # After cooldown ends, next batch retries right from C (103) through F (106)!
+        retry_calls: list[int] = []
+
+        def fake_claim_ok(subid, _sess):
+            retry_calls.append(subid)
+            return CLAIM_OK, "added"
+
+        stats2 = claim_free_batch(
+            preset_filter("games_ach"),
+            session,
+            owned_apps,
+            owned_subs,
+            history,
+            preloaded_items=queue,
+            use_store_search=False,
+            batch_size=10,
+            request_delay=0.0,
+            claim_fn=fake_claim_ok,
+        )
+        self.assertEqual(retry_calls, [103, 104, 105, 106])
+        self.assertEqual(stats2.claimed, 4)
+        self.assertTrue(stats2.exhausted)
+        self.assertEqual(history.subids, {101, 102, 103, 104, 105, 106})
+
+    def test_probe_cooldown_ready_behavior(self) -> None:
+        session = SteamWebSession("s", "l")
+        history = ClaimedHistory()
+        owned_apps: set[int] = set()
+        owned_subs: set[int] = set()
+        candidates = [
+            FreeItem(appid=10, subid=210, name="First Rejected", achievements=300),
+            FreeItem(appid=11, subid=211, name="Second Rejected", achievements=200),
+        ]
+
+        # 1. Still in cooldown -> sends exactly 1 claim call, does NOT mutate history
+        calls1: list[int] = []
+        outcome, item, _det = probe_cooldown_ready(
+            candidates, session, owned_apps, owned_subs, history,
+            claim_fn=lambda sid, _s: (calls1.append(sid) or (CLAIM_RATE_LIMITED, "code 53")),
+        )
+        self.assertEqual(outcome, "still_cooldown")
+        self.assertEqual(calls1, [210])
+        self.assertEqual(item.subid if item else None, 210)
+        self.assertEqual(history.subids, set())
+
+        # 2. First candidate was claimed manually elsewhere -> skips owned and unlocks on 2nd!
+        calls2: list[int] = []
+
+        def claim_owned_then_ok(sid, _s):
+            calls2.append(sid)
+            if sid == 210:
+                return CLAIM_OWNED, "already owned (code 9)"
+            return CLAIM_OK, "added"
+
+        outcome2, item2, _det2 = probe_cooldown_ready(
+            candidates, session, owned_apps, owned_subs, history,
+            claim_fn=claim_owned_then_ok,
+        )
+        self.assertEqual(outcome2, "ready_claimed")
+        self.assertEqual(calls2, [210, 211])
+        self.assertEqual(item2.subid if item2 else None, 211)
+        self.assertEqual(history.subids, {210, 211})
+
+        # 3. Auth error stops cleanly
+        outcome3, _item3, _det3 = probe_cooldown_ready(
+            [FreeItem(appid=12, subid=212, name="Third")], session, owned_apps, owned_subs, history,
+            claim_fn=lambda _sid, _s: (CLAIM_AUTH_ERROR, "session expired"),
+        )
+        self.assertEqual(outcome3, "auth_error")
+
+    def test_cooldown_probe_settings_roundtrip_and_clamp(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            cfg_path = Path(tmp) / "config.json"
+            s = Settings(free_cooldown_probe_enabled=False, free_cooldown_probe_seconds=5)
+            save_settings(s, cfg_path)
+            reloaded = load_settings(cfg_path)
+            self.assertFalse(reloaded.free_cooldown_probe_enabled)
+            self.assertEqual(reloaded.free_cooldown_probe_seconds, 15)  # clamped to minimum 15s
+
+            s2 = Settings(free_cooldown_probe_enabled=True, free_cooldown_probe_seconds=90)
+            save_settings(s2, cfg_path)
+            reloaded2 = load_settings(cfg_path)
+            self.assertTrue(reloaded2.free_cooldown_probe_enabled)
+            self.assertEqual(reloaded2.free_cooldown_probe_seconds, 90)
 
 
 if __name__ == "__main__":

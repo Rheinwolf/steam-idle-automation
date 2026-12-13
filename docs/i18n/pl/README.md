@@ -6,7 +6,7 @@
 
 Małe narzędzie dla Windows z interfejsem graficznym (Python + Tkinter), które przechodzi przez **Twoją własną** bibliotekę Steam i sprawia, że Steam nalicza czas gry dla każdej gry – bez faktycznego uruchamiania gry.
 
-> ⚠️ **Status: beta (v0.2.0).** Pliki Windows (instalator i `.exe` portable), pełna lokalna biblioteka, przeglądy godzin i osiągnięć, tempo osiągnięć i wspólny folder danych są gotowe. Dopracowanie i pełna instrukcja pojawią się w v0.3.8 – zobacz [Plan rozwoju](#plan-rozwoju).
+> ⚠️ **Status: beta (v0.2.1).** Pliki Windows (instalator i `.exe` portable), pełna lokalna biblioteka, przeglądy godzin i osiągnięć, tempo osiągnięć i wspólny folder danych są gotowe. Dopracowanie i pełna instrukcja pojawią się w v0.3.8 – zobacz [Plan rozwoju](#plan-rozwoju).
 
 ## Co będzie robić
 
@@ -64,6 +64,7 @@ Małe narzędzie dla Windows z interfejsem graficznym (Python + Tkinter), które
 | 0.1.8 | Automatyczne czyszczenie pozostałości Steam (puste foldery `shadercache` i rejestr dla niezainstalowanych gier), wskazówka w UI i restart Steam jednym kliknięciem | ✅ |
 | 0.1.9 | **🎁 Darmowe pakiety i auto-pipeline:** szczegółowe wyszukiwanie i filtry (WSZYSTKIE / bez dem / osiągnięcia / import SteamDB) → dodawanie (pętla 50/godz. w tle) → odświeżenie → osiągnięcia → czas gry | ✅ |
 | 0.2.0 | **🎁 Podgląd na żywo Free Packages i sortowanie wg liczby osiągnięć:** 6-kolumnowa tabela na żywo ze szczegółami, `🏆 Najwięcej osiągnięć najpierw`, poprawka CookieJar, test sesji i niezawodne wykrywanie cooldownu | ✅ |
+| 0.2.1 | **🎁 Free Packages w Przeglądzie, porządek w Ustawieniach i auto-test cooldownu:** Kompaktowy widok w Przeglądzie (`⏱` / `🏆` / `🎁`), sesja i potok przeniesione do Ustawień, automatyczny test co 60 s i wznowienie od początku bez pominięć | ✅ |
 | 0.3.8 | Dopracowanie i pełna instrukcja | ⏳ |
 
 ## Zastrzeżenie

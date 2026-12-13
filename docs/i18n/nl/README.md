@@ -6,7 +6,7 @@
 
 Een kleine Windows-tool met grafische interface (Python + Tkinter) die **je eigen** Steam-bibliotheek afwerkt en Steam voor elk spel speeltijd laat tellen – zonder dat het spel echt start.
 
-> ⚠️ **Status: bèta (v0.2.0).** Windows-bestanden (installer en portable `.exe`), volledige lokale bibliotheek, speeltijd- & achievements-overzicht, achievement-tempo en gedeelde map zijn klaar. Afwerking en volledige handleiding volgen in v0.3.8 – zie de [Roadmap](#roadmap).
+> ⚠️ **Status: bèta (v0.2.1).** Windows-bestanden (installer en portable `.exe`), volledige lokale bibliotheek, speeltijd- & achievements-overzicht, achievement-tempo en gedeelde map zijn klaar. Afwerking en volledige handleiding volgen in v0.3.8 – zie de [Roadmap](#roadmap).
 
 ## Wat het gaat doen
 
@@ -64,6 +64,7 @@ Een kleine Windows-tool met grafische interface (Python + Tkinter) die **je eige
 | 0.1.8 | Automatisch opruimen van Steam-resten (lege `shadercache` & register voor niet-geïnstalleerde spellen), UI-tip & Steam-herstart met één klik | ✅ |
 | 0.1.9 | **🎁 Free Packages & Auto-Pipeline:** uitgebreide zoekfunctie & filters (ALLE / zonder demo's / achievements / SteamDB-import) → toevoegen (50/u achtergrondlus) → herladen → achievements → speeltijd | ✅ |
 | 0.2.0 | **🎁 Free Packages live-overzicht & sortering op meeste achievements:** 6-koloms live-tabel met details, `🏆 Meeste achievements eerst`, CookieJar-fix, sessietest & betrouwbare cooldown-detectie | ✅ |
+| 0.2.1 | **🎁 Free Packages onder Overzicht, opgeruimde Instellingen & Cooldown-autotest:** Compacte weergave in Overzicht (`⏱` / `🏆` / `🎁`), sessie & pipeline naar Instellingen verplaatst, instelbare 60 s-cooldown-test & herstart vanaf het begin | ✅ |
 | 0.3.8 | Afwerking en volledige handleiding | ⏳ |
 
 ## Disclaimer

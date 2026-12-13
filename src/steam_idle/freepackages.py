@@ -71,6 +71,7 @@ CLAIM_ERROR = "error"
 STEAM_FREE_HOURLY_LIMIT = 50
 DEFAULT_BATCH_SIZE = 45
 DEFAULT_COOLDOWN_MINUTES = 61
+DEFAULT_COOLDOWN_PROBE_SECONDS = 60
 DEFAULT_REQUEST_DELAY = 1.5
 CONSECUTIVE_ERRORS_FOR_COOLDOWN = 3
 
@@ -814,6 +815,7 @@ class BatchClaimStats:
     next_store_offset: int = 0
     total_store_matches: int = 0
     claimed_items: list[FreeItem] = field(default_factory=list)
+    rejected_items: list[FreeItem] = field(default_factory=list)
 
 
 def claim_free_batch(
@@ -850,6 +852,21 @@ def claim_free_batch(
     stop = stop_event or threading.Event()
     limit = max(1, min(int(batch_size), STEAM_FREE_HOURLY_LIMIT))
     consecutive_errors = 0
+    error_streak_items: list[FreeItem] = []
+    rejected_keys: set[str] = set()
+
+    def record_rejected(item: FreeItem) -> None:
+        if item.key not in rejected_keys:
+            rejected_keys.add(item.key)
+            stats.rejected_items.append(item)
+
+    def restore_rejected_to_front(queue_list: list[FreeItem]) -> None:
+        if not stats.rejected_items:
+            return
+        prepend = list(stats.rejected_items)
+        prepend_keys = {it.key for it in prepend}
+        rest = [it for it in queue_list if it.key not in prepend_keys]
+        queue_list[:] = prepend + rest
 
     def sleep_coop(seconds: float) -> None:
         if seconds <= 0:
@@ -900,6 +917,7 @@ def claim_free_batch(
             if rstatus == CLAIM_RATE_LIMITED:
                 stats.rate_limited = True
                 stats.rate_limit_reason = "HTTP 429 while reading store page"
+                record_rejected(item)
                 emit(item, CLAIM_RATE_LIMITED, stats.rate_limit_reason)
                 log(f"Free Packages: Cooldown detected ({stats.rate_limit_reason}).")
                 return False
@@ -911,6 +929,7 @@ def claim_free_batch(
                 return True
             if rstatus == CLAIM_ERROR:
                 stats.errors += 1
+                record_rejected(item)
                 emit(item, CLAIM_ERROR, "store page network error")
                 log(f"Free Packages: store lookup failed for {item.display_name} (App {item.appid}) – will retry later.")
                 sleep_coop(request_delay)
@@ -942,6 +961,7 @@ def claim_free_batch(
 
         if status == CLAIM_OK:
             consecutive_errors = 0
+            error_streak_items.clear()
             stats.claimed += 1
             stats.claimed_items.append(item)
             history.subids.add(subid)
@@ -958,6 +978,7 @@ def claim_free_batch(
 
         if status == CLAIM_OWNED:
             consecutive_errors = 0
+            error_streak_items.clear()
             stats.already_owned += 1
             history.subids.add(subid)
             owned_subids.add(subid)
@@ -970,6 +991,9 @@ def claim_free_batch(
         if status == CLAIM_RATE_LIMITED:
             stats.rate_limited = True
             stats.rate_limit_reason = detail
+            record_rejected(item)
+            for prev in error_streak_items:
+                emit(prev, CLAIM_RATE_LIMITED, detail)
             emit(item, CLAIM_RATE_LIMITED, detail)
             log(f"Free Packages: ⏸ Steam Cooldown detected ({detail}) – switching to cooldown timer.")
             return False
@@ -982,6 +1006,7 @@ def claim_free_batch(
 
         if status == CLAIM_SKIPPED:
             consecutive_errors = 0
+            error_streak_items.clear()
             stats.skipped += 1
             history.subids.add(subid)
             if item.appid is not None:
@@ -995,12 +1020,15 @@ def claim_free_batch(
         # CLAIM_ERROR (HTTP 500, generic Steam failure, network error): do NOT save to history!
         stats.errors += 1
         consecutive_errors += 1
+        record_rejected(item)
+        error_streak_items.append(item)
         emit(item, CLAIM_ERROR, detail)
         log(f"Free Packages: ✖ {item.display_name} (SubID {subid}): {detail}")
         if consecutive_errors >= CONSECUTIVE_ERRORS_FOR_COOLDOWN:
             stats.rate_limited = True
             stats.rate_limit_reason = f"{consecutive_errors} consecutive Steam rejections ({detail}) – likely 50/h cooldown"
-            emit(item, CLAIM_RATE_LIMITED, stats.rate_limit_reason)
+            for prev in error_streak_items:
+                emit(prev, CLAIM_RATE_LIMITED, stats.rate_limit_reason)
             log(f"Free Packages: ⏸ {stats.rate_limit_reason}.")
             return False
         sleep_coop(request_delay)
@@ -1034,9 +1062,12 @@ def claim_free_batch(
             item = preloaded_items[0]
             ok = handle_one(item)
             if not ok:
-                # Keep rate-limited / auth-error item at the head so it retries after cooldown!
+                # Restore ALL cooldown/error-rejected items to the very front so none are left out!
+                restore_rejected_to_front(preloaded_items)
                 return stats
             preloaded_items.pop(0)
+        # Also keep any earlier transient-error items at the front for the next cycle
+        restore_rejected_to_front(preloaded_items)
         if not use_store_search:
             if not remaining_preloaded and not preloaded_items:
                 stats.exhausted = True
@@ -1077,3 +1108,141 @@ def claim_free_batch(
             break
 
     return stats
+
+
+def probe_cooldown_ready(
+    candidates: Iterable[FreeItem],
+    session: SteamWebSession,
+    owned_appids: set[int],
+    owned_subids: set[int],
+    history: ClaimedHistory,
+    *,
+    skip_owned: bool = True,
+    max_skips: int = 5,
+    log: Callable[[str], None] = lambda _m: None,
+    on_item_event: Optional[Callable[[FreeItem, str, str], None]] = None,
+    save_history: Optional[Callable[[ClaimedHistory], None]] = None,
+    resolve_fn: Callable[[int, SteamWebSession], tuple[Optional[int], str]] = resolve_free_subid,
+    claim_fn: Callable[[int, SteamWebSession], tuple[str, str]] = claim_free_license,
+) -> tuple[str, Optional[FreeItem], str]:
+    """Send at most one real ``AddFreeLicense`` probe during cooldown to detect early unlock.
+
+    Because Steam enforces a rolling 60-minute window (50 free licenses/hour),
+    slots added earlier in a browser or SteamDB may expire long before a full
+    61-minute timer elapses.
+
+    Returns ``(outcome, item, detail)`` where ``outcome`` is:
+      * ``"ready_claimed"``  – cooldown ended early and ``item`` was claimed!
+      * ``"still_cooldown"`` – Steam still rejected the probe (stay in cooldown).
+      * ``"auth_error"``     – session expired/invalid.
+      * ``"ready_retry"``    – only already-owned/ineligible items were encountered; restart scan.
+      * ``"exhausted"``      – no pending candidates left to probe.
+    """
+    def persist() -> None:
+        if save_history is not None:
+            try:
+                save_history(history)
+            except OSError:
+                pass
+
+    def emit(item: FreeItem, status: str, detail: str) -> None:
+        if on_item_event is not None:
+            on_item_event(item, status, detail)
+
+    skips = 0
+    for item in candidates:
+        if skip_owned:
+            if item.subid is not None and (item.subid in owned_subids or item.subid in history.subids):
+                continue
+            if item.appid is not None and (item.appid in owned_appids or item.appid in history.appids):
+                continue
+
+        subid = item.subid
+        if subid is None and item.appid is not None:
+            emit(item, CLAIM_CHECKING, "cooldown probe: resolving SubID …")
+            resolved, rstatus = resolve_fn(item.appid, session)
+            if rstatus == CLAIM_AUTH_ERROR:
+                emit(item, CLAIM_AUTH_ERROR, "session expired / invalid")
+                return "auth_error", item, "session expired / invalid"
+            if rstatus == CLAIM_RATE_LIMITED:
+                emit(item, CLAIM_RATE_LIMITED, "probe: HTTP 429")
+                return "still_cooldown", item, "HTTP 429"
+            if rstatus == CLAIM_OWNED:
+                history.appids.add(item.appid)
+                persist()
+                emit(item, CLAIM_OWNED, "already in Steam library")
+                skips += 1
+                if skips >= max_skips:
+                    return "ready_retry", item, "skipped already-owned items"
+                continue
+            if rstatus == CLAIM_ERROR:
+                emit(item, CLAIM_RATE_LIMITED, "probe: store lookup error")
+                return "still_cooldown", item, "store lookup error"
+            if resolved is None:
+                history.appids.add(item.appid)
+                persist()
+                emit(item, CLAIM_SKIPPED, "no free SubID on store page")
+                skips += 1
+                if skips >= max_skips:
+                    return "ready_retry", item, "skipped ineligible items"
+                continue
+            subid = resolved
+            item.subid = subid
+            if skip_owned and (subid in owned_subids or subid in history.subids):
+                history.appids.add(item.appid)
+                persist()
+                emit(item, CLAIM_OWNED, f"SubID {subid} already owned")
+                skips += 1
+                if skips >= max_skips:
+                    return "ready_retry", item, "skipped already-owned items"
+                continue
+
+        if subid is None:
+            continue
+
+        emit(item, CLAIM_CLAIMING, f"Cooldown probe: AddFreeLicense({subid}) …")
+        status, detail = claim_fn(subid, session)
+
+        if status == CLAIM_OK:
+            history.subids.add(subid)
+            owned_subids.add(subid)
+            if item.appid is not None:
+                history.appids.add(item.appid)
+                owned_appids.add(item.appid)
+            persist()
+            emit(item, CLAIM_OK, f"SubID {subid} added (cooldown ended early)")
+            log(f"Free Packages: 🎉 Cooldown ended early! + {item.display_name} (SubID {subid}) – restarting from front.")
+            return "ready_claimed", item, f"SubID {subid} added"
+
+        if status == CLAIM_AUTH_ERROR:
+            emit(item, CLAIM_AUTH_ERROR, detail)
+            return "auth_error", item, detail
+
+        if status == CLAIM_OWNED:
+            history.subids.add(subid)
+            owned_subids.add(subid)
+            if item.appid is not None:
+                history.appids.add(item.appid)
+            persist()
+            emit(item, CLAIM_OWNED, detail)
+            skips += 1
+            if skips >= max_skips:
+                return "ready_retry", item, detail
+            continue
+
+        if status == CLAIM_SKIPPED:
+            history.subids.add(subid)
+            if item.appid is not None:
+                history.appids.add(item.appid)
+            persist()
+            emit(item, CLAIM_SKIPPED, detail)
+            skips += 1
+            if skips >= max_skips:
+                return "ready_retry", item, detail
+            continue
+
+        # CLAIM_RATE_LIMITED or CLAIM_ERROR -> still in cooldown; never bury in history!
+        emit(item, CLAIM_RATE_LIMITED, f"probe: {detail}")
+        return "still_cooldown", item, detail
+
+    return "exhausted", None, "no pending items"
