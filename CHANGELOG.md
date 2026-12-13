@@ -2,6 +2,14 @@
 
 All notable changes to this project are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.18.0] – 2026-12-14
+
+### Added
+- **Adaptive ETA across all 3 modes (`src/steam_idle/eta.py` + persistent `eta_stats.json`):**
+  - **⏱ Playtime:** Shows remaining duration and expected completion date/time (`Today HH:MM`, `Tomorrow HH:MM`, weekday or date) both upfront and live while running, taking the shared 32-slot pool and calibrated worker overhead into account (or `∞` in endless mode).
+  - **🏆 Achievements:** Uses known open achievement counts per game + configured delay + learned per-game Steam client overhead, showing estimated duration, finish timestamp, games/hour rate, and accuracy tier (`rough` → `learning` → `precise`).
+  - **🎁 Free Packages:** Dedicated **ETA (all open)** KPI card with an immediate rough ballpark estimate at start, burst protection during the first 90-second 50/h window, and Empirical-Bayes rhythm convergence across hours & multi-day runs persisted in `Documents\Steam Idle Automation\eta_stats.json` (so after 2+ days of running, the ETA reflects your exact long-term rhythm across restarts), plus a live **Scan ETA** during `⚡ Load ALL`.
+
 ## [0.17.0] – 2026-12-13
 
 ### Added

@@ -4,6 +4,14 @@
 
 Wszystkie istotne zmiany w tym projekcie są dokumentowane w tym pliku. Format jest zgodny z [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), a projekt stosuje [wersjonowanie semantyczne](https://semver.org/lang/pl/).
 
+## [0.18.0] – 2026-12-14
+
+### Dodano
+- **Adaptacyjne ETA we wszystkich 3 trybach (`eta.py` + `eta_stats.json`):**
+  - **⏱ Czas gry:** Pozostały czas i przewidywana godzina/data zakończenia przed startem i na żywo (z uwzględnieniem wspólnej puli 32 slotów lub `∞`).
+  - **🏆 Osiągnięcia:** Wyliczane z liczby otwartych osiągnięć, opóźnienia i zmierzonego narzutu na grę (`wstępne` → `uczy się` → `dokładne`).
+  - **🎁 Free Packages:** Dedykowana karta **ETA** ze wstępnym szacunkiem, ochroną przed skokiem w pierwszych 90 s i wielodniowym uczeniem rytmu zapisywanym w `eta_stats.json` + ETA skanowania na żywo.
+
 ## [0.17.0] – 2026-12-13
 
 ### Dodano

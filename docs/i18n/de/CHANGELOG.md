@@ -4,6 +4,14 @@
 
 Alle wichtigen Änderungen an diesem Projekt werden in dieser Datei dokumentiert. Das Format folgt [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), und das Projekt verwendet [Semantic Versioning](https://semver.org/lang/de/).
 
+## [0.18.0] – 2026-12-14
+
+### Hinzugefügt
+- **Lernende ETA in allen 3 Modi (`src/steam_idle/eta.py` + persistente `eta_stats.json`):**
+  - **⏱ Spielzeit:** Zeigt Restdauer und voraussichtlichen Fertig-Zeitpunkt (`Heute HH:MM`, `Morgen HH:MM`, Wochentag oder Datum) schon vor dem Start und live während des Laufs – inkl. gemeinsamem 32-Slot-Pool & Kalibrierung (oder `∞` im Endlos-Modus).
+  - **🏆 Achievements:** Berechnet die ETA aus den offenen Achievements pro Spiel, dem eingestellten Abstand und dem gelernten Steam-Overhead pro Spiel – inkl. Tempo (`/Std.`) und Genauigkeitsstufe (`grob` → `lernend` → `präzise`).
+  - **🎁 Free Packages:** Eigene **ETA (alle offen)**-Karte mit grober Startschätzung, Burst-Schutz für die ersten 90 Sekunden (50/Std.-Limit) und mehrtägiger Rhythmus-Kalibrierung in `Dokumente\Steam Idle Automation\eta_stats.json` (nach z. B. 2 Tagen Laufzeit extrem genau, bleibt auch nach Neustarts erhalten) + Live-**Scan-ETA** bei `⚡ ALLE laden`.
+
 ## [0.17.0] – 2026-12-13
 
 ### Hinzugefügt

@@ -4,6 +4,14 @@
 
 Todas as alterações relevantes deste projeto são documentadas neste arquivo. O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o projeto usa [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [0.18.0] – 2026-12-14
+
+### Adicionado
+- **ETA adaptativa nos 3 modos (`eta.py` + `eta_stats.json`):**
+  - **⏱ Tempo de jogo:** Duração restante e data/hora prevista antes e durante a execução, considerando o pool de 32 slots (ou `∞` no modo infinito).
+  - **🏆 Conquistas:** Usa conquistas abertas, atraso configurado e tempo real aprendido por jogo (`aprox.` → `aprendendo` → `precisa`).
+  - **🎁 Free Packages:** Cartão **ETA** com estimativa inicial, proteção contra pico nos primeiros 90 s e aprendizado de ritmo ao longo de horas/dias salvo em `eta_stats.json` + ETA de escaneamento ao vivo.
+
 ## [0.17.0] – 2026-12-13
 
 ### Adicionado
