@@ -24,6 +24,9 @@ from .cleanup import cleanup_steam_leftovers, restart_steam
 from .config import (ROOT, STEAM_PARALLEL_LIMIT, STORAGE_APPDATA, STORAGE_CUSTOM, STORAGE_DOCUMENTS,
                      STORAGE_LOCAL, STORAGE_MODES, Settings, load_done, load_settings, parse_excluded,
                      save_done, save_settings)
+from .eta import (CONF_EXACT, EtaEstimate, EtaStats, estimate_achievements_eta, estimate_free_eta,
+                  estimate_playtime_eta, estimate_scan_eta, format_eta_duration, format_eta_finish,
+                  load_eta_stats, save_eta_stats)
 from .freepackages import (CLAIM_AUTH_ERROR, CLAIM_CHECKING, CLAIM_CLAIMING, CLAIM_ERROR, CLAIM_OK,
                            CLAIM_OWNED, CLAIM_RATE_LIMITED, CLAIM_SKIPPED, DEFAULT_BATCH_SIZE,
                            DEFAULT_COOLDOWN_MINUTES, DEFAULT_COOLDOWN_PROBE_SECONDS, DEFAULT_REQUEST_DELAY,
@@ -116,8 +119,10 @@ def apply_theme(root: tk.Tk) -> ttk.Style:
     style.configure("Section.TLabel", background=PANEL, foreground=TEXT, font=(family, 11, "bold"))
     style.configure("CardTitle.TLabel", background=CARD, foreground=MUTED, font=(family, 9))
     style.configure("CardValue.TLabel", background=CARD, foreground=TEXT, font=(family, 18, "bold"))
+    style.configure("CardSub.TLabel", background=CARD, foreground=ACCENT, font=(family, 8))
     style.configure("MiniCardTitle.TLabel", background=CARD, foreground=MUTED, font=(family, 8))
     style.configure("MiniCardValue.TLabel", background=CARD, foreground=TEXT, font=(family, 13, "bold"))
+    style.configure("MiniCardSub.TLabel", background=CARD, foreground=ACCENT, font=(family, 8))
     style.configure("Pill.TLabel", background=CARD, foreground=TEXT, padding=(12, 4), font=(family, 10, "bold"))
     style.configure("PillRun.TLabel", background=GREEN, foreground=BG, padding=(12, 4), font=(family, 10, "bold"))
     style.configure("PillWarn.TLabel", background=RED, foreground="white", padding=(12, 4), font=(family, 10, "bold"))
@@ -193,6 +198,12 @@ class App:
         self.pipeline_stop = threading.Event()
         self._pipeline_thread: Optional[threading.Thread] = None
         self._free_lock = threading.Lock()
+        self._eta_lock = threading.Lock()
+        self.eta_stats: EtaStats = load_eta_stats(cfg.ETA_STATS_FILE)
+        self._free_eta_last_tick: Optional[float] = None
+        self._free_eta_last_save = time.monotonic()
+        self._free_scan_started_at = 0.0
+        self._free_last_open_count = 0
         self._free_cache: FreePackageCache = load_free_cache(cfg.FREE_CACHE_FILE)
         self._free_imported_subids: list[int] = []
         self._free_catalog_items: list[FreeItem] = []
@@ -312,9 +323,10 @@ class App:
         cards.pack(fill="x")
         self.card_vars: dict[str, tk.StringVar] = {}
         self.card_done_title = tk.StringVar(value=t("card_done").upper())
+        self.card_eta_sub = tk.StringVar(value="")
         for i, key in enumerate(("card_running", "card_queue", "card_done", "card_remaining")):
             cards.columnconfigure(i, weight=1, uniform="cards")
-            card = ttk.Frame(cards, style="Card.TFrame", padding=(14, 10))
+            card = ttk.Frame(cards, style="Card.TFrame", padding=(14, 8))
             card.grid(row=0, column=i, sticky="nsew", padx=(0 if i == 0 else 8, 0))
             if key == "card_done":
                 ttk.Label(card, textvariable=self.card_done_title, style="CardTitle.TLabel").pack(anchor="w")
@@ -322,6 +334,8 @@ class App:
                 ttk.Label(card, text=t(key).upper(), style="CardTitle.TLabel").pack(anchor="w")
             self.card_vars[key] = tk.StringVar(value="–")
             ttk.Label(card, textvariable=self.card_vars[key], style="CardValue.TLabel").pack(anchor="w")
+            if key == "card_remaining":
+                ttk.Label(card, textvariable=self.card_eta_sub, style="CardSub.TLabel").pack(anchor="w")
 
         overall = ttk.Frame(lib)
         overall.pack(fill="x", pady=(14, 6))
@@ -380,15 +394,16 @@ class App:
         panel.rowconfigure(4, weight=1)
         self._free_inner = panel
 
-        # Compact 4 KPI cards
+        # Compact 4 KPI cards with live sublines (Matches | Added/Skipped | Phase | Adaptive ETA)
         cards = ttk.Frame(panel)
         cards.grid(row=0, column=0, sticky="we", pady=(8, 6))
         self.free_card_vars: dict[str, tk.StringVar] = {}
+        self.free_card_subs: dict[str, tk.StringVar] = {}
         for i, (key, default) in enumerate((
             ("free_card_matches", "–"),
             ("free_card_claimed", "0"),
-            ("free_card_skipped", "0"),
             ("free_card_phase", t("free_phase_idle")),
+            ("free_card_eta", "–"),
         )):
             cards.columnconfigure(i, weight=1, uniform="freecard")
             card = ttk.Frame(cards, style="Card.TFrame", padding=(10, 5))
@@ -396,6 +411,11 @@ class App:
             ttk.Label(card, text=t(key).upper(), style="MiniCardTitle.TLabel").pack(anchor="w")
             self.free_card_vars[key] = tk.StringVar(value=default)
             ttk.Label(card, textvariable=self.free_card_vars[key], style="MiniCardValue.TLabel").pack(anchor="w")
+            self.free_card_subs[key] = tk.StringVar(value="")
+            ttk.Label(card, textvariable=self.free_card_subs[key], style="MiniCardSub.TLabel").pack(anchor="w")
+        # Keep alias so existing updates to skipped count display cleanly under the Added card
+        self.free_card_vars["free_card_skipped"] = self.free_card_subs["free_card_claimed"]
+        self.free_card_subs["free_card_claimed"].set(t("free_sub_skipped", skipped=0))
 
         # Compact progress header + session badge + Reset history & Settings shortcuts
         prog_hdr = ttk.Frame(panel)
@@ -816,6 +836,51 @@ class App:
         else:
             self.free_session_badge.set(self.t("free_session_missing_badge"))
 
+    def _format_eta_card(self, est: EtaEstimate) -> tuple[str, str]:
+        t = self.t
+        if est.endless:
+            return t("endless_label"), t("eta_endless_sub")
+        if est.done:
+            return t("eta_done"), ""
+        if est.finish_ts is None:
+            return "–", ""
+        prefix = "" if est.confidence == CONF_EXACT else "~"
+        val = prefix + format_eta_duration(t, est.remaining_seconds)
+        when = format_eta_finish(t, est.finish_ts)
+        if est.rate_per_hour is not None and est.rate_per_hour > 0:
+            rate_str = f"{est.rate_per_hour:.0f}" if est.rate_per_hour >= 10 else f"{est.rate_per_hour:.1f}"
+            sub = t("eta_finish_rate", when=when, rate=rate_str, conf=t("eta_conf_" + est.confidence))
+        else:
+            sub = t("eta_finish_at", when=when)
+        return val, sub
+
+    def _on_job_done(self, _appid: int, mode: str, planned_sec: float, actual_sec: float, unlocked: int) -> None:
+        with self._eta_lock:
+            if mode == MODE_ACHIEVEMENTS:
+                self.eta_stats.record_achievement_game(actual_sec, unlocked, self.settings.achievements_delay_seconds)
+            else:
+                self.eta_stats.record_playtime_sample(planned_sec, actual_sec)
+            try:
+                save_eta_stats(self.eta_stats, cfg.ETA_STATS_FILE)
+            except OSError:
+                pass
+
+    def _update_free_eta_card(self) -> None:
+        if not hasattr(self, "free_card_vars") or "free_card_eta" not in self.free_card_vars:
+            return
+        remaining_open = self._free_last_open_count
+        with self._free_lock:
+            has_catalog = bool(self._free_catalog_items) or self._free_total_matches > 0
+        if not has_catalog and not self._free_imported_subids:
+            self.free_card_vars["free_card_eta"].set("–")
+            self.free_card_subs["free_card_eta"].set("")
+            return
+        with self._eta_lock:
+            est = estimate_free_eta(remaining_open, self.settings, self.eta_stats)
+        val, sub = self._format_eta_card(est)
+        self.free_card_vars["free_card_eta"].set(val)
+        self.free_card_subs["free_card_eta"].set(sub)
+
     def _render(self, snap: Optional[Snapshot] = None) -> None:
         t = self.t
         is_ach_view = self.view_mode == "achievements"
@@ -828,11 +893,25 @@ class App:
                  else (self.settings.achievements_max_parallel if is_ach_view else self.settings.max_parallel))
         self.card_vars["card_running"].set(f"{len(running)} / {limit}")
         self.card_vars["card_queue"].set(str(len(snap.pending)) if snap and active else "–")
-        if snap and active:
-            rem_text = t("endless_label") if snap.endless else format_long(t, snap.remaining_seconds)
-        else:
-            rem_text = "–"
-        self.card_vars["card_remaining"].set(rem_text)
+
+        # Shared 32-slot pool aware effective parallelism for accurate live ETA
+        _, per_owner = self.slot_pool.counts()
+        other_slots = per_owner.get(MODE_IDLE if is_ach_view else MODE_ACHIEVEMENTS, 0)
+        eff_parallel = min(limit, max(1, STEAM_PARALLEL_LIMIT - other_slots))
+        with self._eta_lock:
+            if is_ach_view:
+                eta = estimate_achievements_eta(
+                    self.games, self.ach_done, self.settings, snap if active else None,
+                    active, self.eta_stats, effective_parallel=eff_parallel,
+                )
+            else:
+                eta = estimate_playtime_eta(
+                    self.games, self.done, self.settings, snap if active else None,
+                    active, self.eta_stats, effective_parallel=eff_parallel,
+                )
+        eta_val, eta_sub = self._format_eta_card(eta)
+        self.card_vars["card_remaining"].set(eta_val)
+        self.card_eta_sub.set(eta_sub)
 
         if self.games is None:
             self.card_vars["card_done"].set("–")
@@ -927,12 +1006,30 @@ class App:
         self._render()
 
     def _tick(self) -> None:
+        now = time.monotonic()
         if self.playtime_scheduler is not None:
             self.playtime_snapshot = self.playtime_scheduler.snapshot()
         if self.ach_scheduler is not None:
             self.ach_snapshot = self.ach_scheduler.snapshot()
+        # Accumulate real wall-clock Free Packages runtime (including cooldown & pipeline) for rhythm ETA
+        if self.pipeline_active:
+            if self._free_eta_last_tick is not None:
+                dt = max(0.0, min(10.0, now - self._free_eta_last_tick))
+                with self._eta_lock:
+                    self.eta_stats.record_free_progress(active_sec=dt)
+                    if now - self._free_eta_last_save >= 30.0:
+                        self._free_eta_last_save = now
+                        try:
+                            save_eta_stats(self.eta_stats, cfg.ETA_STATS_FILE)
+                        except OSError:
+                            pass
+            self._free_eta_last_tick = now
+        else:
+            self._free_eta_last_tick = None
         self._update_controls()
-        if self.view_mode != "free":
+        if self.view_mode == "free":
+            self._update_free_eta_card()
+        else:
             self._render()
         self.root.after(REFRESH_MS, self._tick)
 
@@ -1145,6 +1242,8 @@ class App:
         self.done = load_done()
         self.ach_done = load_done(cfg.ACHIEVEMENTS_DONE_FILE)
         self._free_cache = load_free_cache(cfg.FREE_CACHE_FILE)
+        with self._eta_lock:
+            self.eta_stats = load_eta_stats(cfg.ETA_STATS_FILE)
         self._update_storage_preview()
         self._append(self.t("storage_changed", path=str(new_dir)))
 
@@ -1424,6 +1523,7 @@ class App:
         extra.setdefault("on_cleanup", self._cleanup_callback())
         extra.setdefault("slot_pool", self.slot_pool)
         extra.setdefault("allow_achievements", False)
+        extra.setdefault("on_job_done", self._on_job_done)
         return Scheduler(games, self.settings, self.done, log=self.log,
                          on_change=lambda r, d, n: self.events.put(("status", r, d, n)), dll=dll, **extra)
 
@@ -1462,7 +1562,8 @@ class App:
         self._run_ach(Scheduler(sel.todo, self.settings, self.ach_done, log=self.log,
                                 on_change=lambda r, d, n: self.events.put(("status", r, d, n)), dll=dll,
                                 done_file=cfg.ACHIEVEMENTS_DONE_FILE, mode=MODE_ACHIEVEMENTS,
-                                on_cleanup=self._cleanup_callback(), slot_pool=self.slot_pool))
+                                on_cleanup=self._cleanup_callback(), slot_pool=self.slot_pool,
+                                on_job_done=self._on_job_done))
 
     def _start_run(self, games: list[Game], dll: str) -> None:
         sel = select_games(games, self.done, self.settings)
@@ -1965,7 +2066,14 @@ class App:
 
         # Overall progress across ALL packages (no artificial X / 50 batch cap!)
         grand_total = max(total_matches + len(imported), total_done + total_open)
+        open_remaining = max(0, grand_total - total_done)
+        self._free_last_open_count = open_remaining
         self._update_free_matches_card()
+        if grand_total > 0:
+            self.free_card_subs["free_card_matches"].set(self.t("free_sub_open", open=f"{open_remaining:,}"))
+        else:
+            self.free_card_subs["free_card_matches"].set("")
+        self._update_free_eta_card()
         if self._free_scan_active and not self.pipeline_active and grand_total > 0:
             loaded = len(catalog) + len(imported)
             frac = min(1.0, loaded / grand_total)
@@ -1975,7 +2083,7 @@ class App:
                 done=f"{total_done:,}", total=f"{grand_total:,}",
                 percent=int(round(frac * 100)),
                 claimed=f"{self._free_session_claimed:,}",
-                open=f"{max(0, grand_total - total_done):,}",
+                open=f"{open_remaining:,}",
                 skipped=f"{self._free_session_skipped:,}",
             ))
         elif grand_total > 0:
@@ -1986,7 +2094,7 @@ class App:
                 done=f"{total_done:,}", total=f"{grand_total:,}",
                 percent=int(round(frac * 100)),
                 claimed=f"{self._free_session_claimed:,}",
-                open=f"{max(0, grand_total - total_done):,}",
+                open=f"{open_remaining:,}",
                 skipped=f"{self._free_session_skipped:,}",
             ))
         else:
@@ -2002,6 +2110,8 @@ class App:
             return
         self._free_scan_active = True
         self._free_scan_stop.clear()
+        self._free_scan_started_at = time.monotonic()
+        scan_start_loaded = 0 if force_refresh else len(self._free_catalog_items)
         self._update_controls()
         s = self.settings
         api_key, steam_id = s.api_key, s.steam_id
@@ -2019,6 +2129,11 @@ class App:
             if not self.pipeline_active:
                 status_msg = self.t("free_stream_live", loaded=f"{loaded:,}", total=f"{max(total, loaded):,}",
                                     percent=pct, top=top_lbl)
+                delta_loaded = max(0, loaded - scan_start_loaded)
+                delta_total = max(delta_loaded, max(total, loaded) - scan_start_loaded)
+                scan_eta = estimate_scan_eta(delta_loaded, delta_total, time.monotonic() - self._free_scan_started_at)
+                if scan_eta is not None and not complete:
+                    status_msg += self.t("free_scan_eta_suffix", dur=format_eta_duration(self.t, scan_eta.remaining_seconds))
                 self.events.put(("call", lambda m=status_msg: self.free_status_var.set(m)))
             self._schedule_free_table_render(force=complete)
 
@@ -2106,9 +2221,12 @@ class App:
         self._free_session_claimed = 0
         self._free_session_skipped = 0
         self._free_session_errors = 0
+        self._free_last_open_count = 0
         self.free_card_vars["free_card_claimed"].set("0")
-        self.free_card_vars["free_card_skipped"].set("0")
+        self.free_card_vars["free_card_skipped"].set(self.t("free_sub_skipped", skipped=0))
+        self.free_card_subs["free_card_matches"].set("")
         self._update_free_matches_card()
+        self._update_free_eta_card()
         self.free_bar["value"] = 0
         self.free_progress_var.set("")
         self._clear_free_table()
@@ -2157,11 +2275,12 @@ class App:
 
         self.pipeline_active = True
         self.pipeline_stop.clear()
+        self._free_eta_last_tick = time.monotonic()
         self._free_session_claimed = 0
         self._free_session_skipped = 0
         self._free_session_errors = 0
         self.free_card_vars["free_card_claimed"].set("0")
-        self.free_card_vars["free_card_skipped"].set("0")
+        self.free_card_vars["free_card_skipped"].set(self.t("free_sub_skipped", skipped=0))
         self._update_controls()
 
         # Automatically start streaming ALL matching store packages in background while claiming!
@@ -2312,6 +2431,12 @@ class App:
                 def on_item(item: FreeItem, st_code: str, detail: str) -> None:
                     with self._free_lock:
                         self._free_item_states[item.key] = (st_code, detail)
+                    if st_code == CLAIM_OK:
+                        with self._eta_lock:
+                            self.eta_stats.record_free_progress(claimed=1, processed=1)
+                    elif st_code == CLAIM_SKIPPED:
+                        with self._eta_lock:
+                            self.eta_stats.record_free_progress(processed=1)
                     ui(lambda it=item, sc=st_code, dt=detail: self._upsert_free_row(
                         it, sc, dt, at_top=(sc in (CLAIM_CHECKING, CLAIM_CLAIMING)),
                         scroll_into_view=(sc in (CLAIM_CHECKING, CLAIM_CLAIMING, CLAIM_OK, CLAIM_RATE_LIMITED)),
@@ -2364,7 +2489,7 @@ class App:
 
                         def _u():
                             self.free_card_vars["free_card_claimed"].set(str(tot_c))
-                            self.free_card_vars["free_card_skipped"].set(str(tot_s))
+                            self.free_card_vars["free_card_skipped"].set(t("free_sub_skipped", skipped=f"{tot_s:,}"))
                             self.free_card_vars["free_card_phase"].set(t("free_phase_claim", done=tot_c))
                             self.free_status_var.set(current)
                             self._render_free_table()
@@ -2416,7 +2541,7 @@ class App:
                     next_claim_at = time.monotonic() + s.free_cooldown_minutes * 60.0
                     ui(lambda c=self._free_session_claimed, sk=self._free_session_skipped: (
                         self.free_card_vars["free_card_claimed"].set(str(c)),
-                        self.free_card_vars["free_card_skipped"].set(str(sk)),
+                        self.free_card_vars["free_card_skipped"].set(t("free_sub_skipped", skipped=f"{sk:,}")),
                         self._render_free_table(force=True),
                     ))
                     if stats.auth_error:
@@ -2467,6 +2592,7 @@ class App:
                             on_change=lambda r, d, n: self.events.put(("status", r, d, n)),
                             dll=dll, done_file=cfg.ACHIEVEMENTS_DONE_FILE, mode=MODE_ACHIEVEMENTS,
                             on_cleanup=self._cleanup_callback(), slot_pool=self.slot_pool,
+                            on_job_done=self._on_job_done,
                         )
                         run_scheduler_stage(sched, "achievements")
                     if stop.is_set():
@@ -2590,9 +2716,15 @@ class App:
                 restarted_after_cooldown = True
         finally:
             stopped = stop.is_set()
+            with self._eta_lock:
+                try:
+                    save_eta_stats(self.eta_stats, cfg.ETA_STATS_FILE)
+                except OSError:
+                    pass
 
             def _finish():
                 self.pipeline_active = False
+                self._free_eta_last_tick = None
                 self._update_controls()
                 phase = t("free_phase_stopped") if stopped else t("free_phase_done")
                 msg = (t("free_pipeline_stopped", claimed=self._free_session_claimed, skipped=self._free_session_skipped)
@@ -2693,6 +2825,11 @@ class App:
             if self._free_scan_thread is not None and self._free_scan_thread.is_alive():
                 self._free_scan_thread.join(timeout=3)
         try:
+            with self._eta_lock:
+                try:
+                    save_eta_stats(self.eta_stats, cfg.ETA_STATS_FILE)
+                except OSError:
+                    pass
             self._read_form_silently()
         finally:
             self.root.destroy()

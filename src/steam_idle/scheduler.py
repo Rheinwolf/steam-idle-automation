@@ -340,7 +340,8 @@ class Scheduler:
                  done_file: Optional[Path] = None, remember: bool = True, mode: str = MODE_IDLE,
                  on_cleanup: Optional[Callable[[set[int]], None]] = None,
                  cleanup_delay: float = 3.0, slot_pool: Optional[SteamSlotPool] = None,
-                 allow_achievements: Optional[bool] = None) -> None:
+                 allow_achievements: Optional[bool] = None,
+                 on_job_done: Optional[Callable[[int, str, float, float, int], None]] = None) -> None:
         self.pending = list(games)
         self.total = len(games)
         self.settings = settings
@@ -356,6 +357,7 @@ class Scheduler:
         self.cleanup_delay = max(0.0, cleanup_delay)
         self.slot_pool = slot_pool
         self.allow_achievements = allow_achievements
+        self.on_job_done = on_job_done
         self._cleanup_queue: dict[int, float] = {}  # appid -> earliest monotonic time to clean
         self.jobs: list[Job] = []
         self.history: list[tuple[str, str, str]] = []
@@ -459,6 +461,12 @@ class Scheduler:
                 self.history.append((job.game.name, job.final_status or "error", detail))
                 if job.final_status == "finished":
                     self.finished += 1
+                    if self.on_job_done is not None:
+                        try:
+                            actual = max(0.0, time.monotonic() - job.started)
+                            self.on_job_done(job.game.appid, self.mode, job.seconds, actual, job.unlocked_now)
+                        except Exception:
+                            pass
                     if self.fixed_seconds is not None:
                         complete = True
                     elif self.mode == MODE_ACHIEVEMENTS:
