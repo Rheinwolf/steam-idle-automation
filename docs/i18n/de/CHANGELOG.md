@@ -4,6 +4,15 @@
 
 Alle wichtigen Änderungen an diesem Projekt werden in dieser Datei dokumentiert. Das Format folgt [Keep a Changelog](https://keepachangelog.com/de/0.3.9/), und das Projekt verwendet [Semantic Versioning](https://semver.org/lang/de/).
 
+## [0.0.6] – 2026-12-13
+
+### Hinzugefügt
+- Live-Übersicht: Tabelle der laufenden Spiele mit Status, Laufzeit, Restzeit und Fortschrittsbalken; Kacheln für laufend, wartend, fertig und Gesamt-Restzeit; Gesamtfortschrittsbalken; Listen „Als Nächstes“ und „In diesem Durchgang fertig“.
+- Modernes dunkles Design mit Reitern (Übersicht, Einstellungen, Protokoll).
+
+### Geändert
+- Einstellungen sind gruppiert und erklärt; das Test-AppID-Feld ist klar als „nur für den Test-Knopf“ markiert, und die Übersicht sagt, dass Start die ganze Bibliothek automatisch lädt.
+
 ## [0.0.5] – 2026-12-13
 
 ### Hinzugefügt

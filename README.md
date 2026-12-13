@@ -4,7 +4,7 @@
 
 A small Windows tool with a graphical interface (Python + Tkinter) that works through **your own** Steam library and lets Steam count playtime for each game – without actually starting the game.
 
-> ⚠️ **Status: beta (v0.0.5).** The complete tool with graphical interface is ready. Final polish, a full manual and an optional `.exe` follow in v0.3.8 – see the [Roadmap](#roadmap).
+> ⚠️ **Status: beta (v0.0.6).** The complete tool with graphical interface is ready. Final polish, a full manual and an optional `.exe` follow in v0.3.8 – see the [Roadmap](#roadmap).
 
 ## What it will do
 
@@ -39,6 +39,7 @@ A small Windows tool with a graphical interface (Python + Tkinter) that works th
 | 0.0.2 | Project skeleton, license, documentation, translations | ✅ |
 | 0.0.4 | Background worker (`steam_api64.dll` via `ctypes`, multiple SDK versions, optional achievements) | ✅ |
 | 0.0.5 | Tkinter GUI, library loading, filters, queue, progress file, `start.bat` | ✅ |
+| 0.0.6 | Modern dark interface with live overview: running games, time left, progress bars | ✅ |
 | 0.3.8 | Polishing, full manual, optional `.exe` (PyInstaller) | ⏳ |
 
 ## For developers

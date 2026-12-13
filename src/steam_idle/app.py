@@ -8,6 +8,7 @@ import threading
 import time
 import tkinter as tk
 from pathlib import Path
+from tkinter import font as tkfont
 from tkinter import messagebox, scrolledtext, ttk
 from typing import Optional
 
@@ -19,13 +20,112 @@ from . import __version__
 from .config import ROOT, STEAM_PARALLEL_LIMIT, Settings, load_done, load_settings, parse_excluded, save_done, save_settings
 from .i18n import LANGUAGE_NAMES, Translator
 from .library import Game, LibraryError, fetch_owned_games
-from .scheduler import SKIP_DONE, SKIP_EXCLUDED, SKIP_PLAYTIME, Scheduler, select_games
+from .scheduler import SKIP_DONE, SKIP_EXCLUDED, SKIP_PLAYTIME, Scheduler, Snapshot, select_games
 from .steamworks import SteamworksError, find_dll
+
+# Colours inspired by the Steam client
+BG = "#171a21"
+PANEL = "#1b2838"
+CARD = "#22344a"
+FIELD = "#32465e"
+ACCENT = "#66c0f4"
+GREEN = "#a4d007"
+RED = "#d9534f"
+TEXT = "#e3eaf0"
+MUTED = "#8f98a0"
+
+REFRESH_MS = 1000
 
 
 def format_duration(t: Translator, hours: float) -> str:
     total = int(round(hours))
     return t("duration", days=total // 24, hours=total % 24)
+
+
+def format_clock(seconds: float) -> str:
+    """11:42:05 – used for the time of a single game."""
+    seconds = int(round(max(0.0, seconds)))
+    return f"{seconds // 3600}:{seconds % 3600 // 60:02d}:{seconds % 60:02d}"
+
+
+def format_long(t: Translator, seconds: float) -> str:
+    """'1 d 4 h' or '4 h 12 min' – used for the whole queue."""
+    minutes = int(round(max(0.0, seconds) / 60))
+    days, rest = divmod(minutes, 24 * 60)
+    hours, minutes = divmod(rest, 60)
+    if days:
+        return t("duration", days=days, hours=hours)
+    return t("duration_short", hours=hours, minutes=minutes)
+
+
+def progress_bar(fraction: float, width: int = 12) -> str:
+    """A text progress bar for table cells, e.g. ``███████░░░░░  58 %``."""
+    fraction = min(1.0, max(0.0, fraction))
+    full = int(round(fraction * width))
+    return "█" * full + "░" * (width - full) + f"  {int(fraction * 100):3d} %"
+
+
+def apply_theme(root: tk.Tk) -> ttk.Style:
+    style = ttk.Style(root)
+    try:
+        style.theme_use("clam")  # the only built-in theme that accepts custom colours everywhere
+    except tk.TclError:
+        pass
+    root.configure(bg=BG)
+    base = ("Segoe UI", 10) if sys.platform == "win32" else ("DejaVu Sans", 10)
+    family = base[0]
+    for name in ("TkDefaultFont", "TkTextFont", "TkHeadingFont", "TkMenuFont"):
+        try:  # change the named fonts instead of the option database, which would override ttk styles
+            tkfont.nametofont(name).configure(family=family, size=base[1])
+        except tk.TclError:
+            pass
+    root.option_add("*TCombobox*Listbox.background", FIELD)
+    root.option_add("*TCombobox*Listbox.foreground", TEXT)
+    style.configure(".", background=PANEL, foreground=TEXT, fieldbackground=FIELD, bordercolor=CARD,
+                    lightcolor=PANEL, darkcolor=PANEL, troughcolor=BG, focuscolor=ACCENT, font=base)
+    style.configure("Root.TFrame", background=BG)
+    style.configure("TFrame", background=PANEL)
+    style.configure("Card.TFrame", background=CARD)
+    style.configure("TLabel", background=PANEL, foreground=TEXT)
+    style.configure("Muted.TLabel", background=PANEL, foreground=MUTED)
+    style.configure("Hint.TLabel", background=PANEL, foreground=ACCENT)
+    style.configure("Header.TLabel", background=BG, foreground=TEXT, font=(family, 16, "bold"))
+    style.configure("HeaderMuted.TLabel", background=BG, foreground=MUTED)
+    style.configure("Section.TLabel", background=PANEL, foreground=TEXT, font=(family, 11, "bold"))
+    style.configure("CardTitle.TLabel", background=CARD, foreground=MUTED, font=(family, 9))
+    style.configure("CardValue.TLabel", background=CARD, foreground=TEXT, font=(family, 18, "bold"))
+    style.configure("Pill.TLabel", background=CARD, foreground=TEXT, padding=(12, 4), font=(family, 10, "bold"))
+    style.configure("PillRun.TLabel", background=GREEN, foreground=BG, padding=(12, 4), font=(family, 10, "bold"))
+    style.configure("Status.TLabel", background=BG, foreground=MUTED, padding=(12, 4))
+    style.configure("TLabelframe", background=PANEL, bordercolor=CARD)
+    style.configure("TLabelframe.Label", background=PANEL, foreground=ACCENT, font=(family, 10, "bold"))
+    style.configure("TCheckbutton", background=PANEL, foreground=TEXT)
+    style.map("TCheckbutton", background=[("active", PANEL)], indicatorcolor=[("selected", ACCENT), ("!selected", FIELD)])
+    style.configure("TEntry", fieldbackground=FIELD, foreground=TEXT, insertcolor=TEXT, bordercolor=CARD)
+    style.configure("TSpinbox", fieldbackground=FIELD, foreground=TEXT, insertcolor=TEXT, arrowcolor=TEXT,
+                    background=CARD, bordercolor=CARD)
+    style.configure("TCombobox", fieldbackground=FIELD, foreground=TEXT, arrowcolor=TEXT, background=CARD)
+    style.map("TCombobox", fieldbackground=[("readonly", FIELD)], foreground=[("readonly", TEXT)])
+    style.configure("TButton", background=CARD, foreground=TEXT, padding=(14, 7), borderwidth=0)
+    style.map("TButton", background=[("disabled", PANEL), ("pressed", FIELD), ("active", FIELD)],
+              foreground=[("disabled", MUTED)])
+    style.configure("Accent.TButton", background=ACCENT, foreground=BG, font=(family, 10, "bold"))
+    style.map("Accent.TButton", background=[("disabled", PANEL), ("pressed", "#4aa3d6"), ("active", "#8ed0f8")],
+              foreground=[("disabled", MUTED)])
+    style.configure("Danger.TButton", background=RED, foreground="white", font=(family, 10, "bold"))
+    style.map("Danger.TButton", background=[("disabled", PANEL), ("pressed", "#b33f3b"), ("active", "#e46f6b")],
+              foreground=[("disabled", MUTED)])
+    style.configure("TNotebook", background=BG, borderwidth=0, tabmargins=(10, 6, 10, 0))
+    style.configure("TNotebook.Tab", background=BG, foreground=MUTED, padding=(16, 7), borderwidth=0)
+    style.map("TNotebook.Tab", background=[("selected", PANEL)], foreground=[("selected", TEXT)])
+    style.configure("Treeview", background=CARD, fieldbackground=CARD, foreground=TEXT, rowheight=26, borderwidth=0)
+    style.map("Treeview", background=[("selected", FIELD)], foreground=[("selected", TEXT)])
+    style.configure("Treeview.Heading", background=PANEL, foreground=MUTED, relief="flat", font=(family, 9, "bold"))
+    style.map("Treeview.Heading", background=[("active", PANEL)])
+    style.configure("Green.Horizontal.TProgressbar", background=GREEN, troughcolor=CARD, bordercolor=CARD,
+                    lightcolor=GREEN, darkcolor=GREEN, thickness=14)
+    style.configure("Vertical.TScrollbar", background=CARD, troughcolor=PANEL, arrowcolor=MUTED, bordercolor=PANEL)
+    return style
 
 
 class App:
@@ -36,66 +136,225 @@ class App:
         self.done = load_done()
         self.games: Optional[list[Game]] = None
         self.scheduler: Optional[Scheduler] = None
+        self.last_snapshot: Optional[Snapshot] = None
         self.events: "queue.Queue[tuple]" = queue.Queue()
         self.vars: dict[str, tk.Variable] = {}
         self._build()
         self.root.protocol("WM_DELETE_WINDOW", self.on_close)
+        if not self.settings.api_key or not self.settings.steam_id:
+            self.tabs.select(self.settings_tab)  # first start: fill in the account first
         self.root.after(200, self._poll)
+        self.root.after(REFRESH_MS, self._tick)
 
     # -- layout --------------------------------------------------------------
     def _build(self) -> None:
-        t, s = self.t, self.settings
+        t = self.t
         self.root.title(f"{t('title')} v{__version__}")
-        self.root.minsize(760, 560)
-        form = ttk.Frame(self.root, padding=10)
-        form.pack(fill="x")
-        form.columnconfigure(1, weight=1)
+        self.root.geometry("980x700")
+        self.root.minsize(860, 600)
 
-        def row(r: int, key: str, widget: tk.Widget) -> None:
-            ttk.Label(form, text=t(key)).grid(row=r, column=0, sticky="w", pady=2, padx=(0, 8))
-            widget.grid(row=r, column=1, sticky="we", pady=2)
+        header = ttk.Frame(self.root, style="Root.TFrame", padding=(16, 12, 16, 4))
+        header.pack(fill="x")
+        ttk.Label(header, text="🎮  " + t("title"), style="Header.TLabel").pack(side="left")
+        ttk.Label(header, text=f"  v{__version__}", style="HeaderMuted.TLabel").pack(side="left", pady=(6, 0))
+        self.pill = ttk.Label(header, text=t("pill_idle"), style="Pill.TLabel")
+        self.pill.pack(side="right")
 
+        self.tabs = ttk.Notebook(self.root)
+        self.tabs.pack(fill="both", expand=True)
+        self.dashboard_tab = ttk.Frame(self.tabs, padding=14)
+        self.settings_tab = ttk.Frame(self.tabs, padding=14)
+        self.log_tab = ttk.Frame(self.tabs, padding=14)
+        self.tabs.add(self.dashboard_tab, text=t("tab_dashboard"))
+        self.tabs.add(self.settings_tab, text=t("tab_settings"))
+        self.tabs.add(self.log_tab, text=t("tab_log"))
+        self._build_dashboard(self.dashboard_tab)
+        self._build_settings(self.settings_tab)
+        self._build_log(self.log_tab)
+
+        self.status = tk.StringVar(value=t("idle"))
+        ttk.Label(self.root, textvariable=self.status, style="Status.TLabel", anchor="w").pack(fill="x")
+
+    def _build_dashboard(self, tab: ttk.Frame) -> None:
+        t = self.t
+        buttons = ttk.Frame(tab)
+        buttons.pack(fill="x")
+        self.btn: dict[str, ttk.Button] = {}
+        for key, command, style in (("start", self.on_start, "Accent.TButton"), ("stop", self.on_stop, "Danger.TButton"),
+                                    ("show", self.on_show, "TButton"), ("test", self.on_test, "TButton")):
+            self.btn[key] = ttk.Button(buttons, text=t(key), command=command, style=style)
+            self.btn[key].pack(side="left", padx=(0, 8))
+        self.btn["stop"].state(["disabled"])
+        ttk.Label(tab, text="💡 " + t("start_hint"), style="Hint.TLabel").pack(fill="x", pady=(8, 10))
+
+        cards = ttk.Frame(tab)
+        cards.pack(fill="x")
+        self.card_vars: dict[str, tk.StringVar] = {}
+        for i, key in enumerate(("card_running", "card_queue", "card_done", "card_remaining")):
+            cards.columnconfigure(i, weight=1, uniform="cards")
+            card = ttk.Frame(cards, style="Card.TFrame", padding=(14, 10))
+            card.grid(row=0, column=i, sticky="nsew", padx=(0 if i == 0 else 8, 0))
+            ttk.Label(card, text=t(key).upper(), style="CardTitle.TLabel").pack(anchor="w")
+            self.card_vars[key] = tk.StringVar(value="–")
+            ttk.Label(card, textvariable=self.card_vars[key], style="CardValue.TLabel").pack(anchor="w")
+
+        overall = ttk.Frame(tab)
+        overall.pack(fill="x", pady=(14, 6))
+        ttk.Label(overall, text=t("overall"), style="Section.TLabel").pack(side="left")
+        self.overall_text = tk.StringVar(value="0 %")
+        ttk.Label(overall, textvariable=self.overall_text, style="Muted.TLabel").pack(side="right")
+        self.overall_bar = ttk.Progressbar(tab, style="Green.Horizontal.TProgressbar", maximum=1000)
+        self.overall_bar.pack(fill="x")
+
+        ttk.Label(tab, text=t("running_games"), style="Section.TLabel").pack(anchor="w", pady=(14, 6))
+        columns = ("name", "state", "elapsed", "remaining", "progress")
+        table_frame = ttk.Frame(tab)
+        table_frame.pack(fill="both", expand=True)
+        self.table = ttk.Treeview(table_frame, columns=columns, show="headings", height=7, selectmode="none")
+        for col, width, anchor in (("name", 300, "w"), ("state", 130, "w"), ("elapsed", 90, "center"),
+                                   ("remaining", 90, "center"), ("progress", 200, "w")):
+            self.table.heading(col, text=t("col_" + col), anchor=anchor)
+            self.table.column(col, width=width, anchor=anchor, stretch=(col == "name"))
+        self.table.tag_configure("muted", foreground=MUTED)
+        scroll = ttk.Scrollbar(table_frame, orient="vertical", command=self.table.yview)
+        self.table.configure(yscrollcommand=scroll.set)
+        self.table.pack(side="left", fill="both", expand=True)
+        scroll.pack(side="right", fill="y")
+
+        lists = ttk.Frame(tab)
+        lists.pack(fill="x", pady=(12, 0))
+        lists.columnconfigure(0, weight=1, uniform="lists")
+        lists.columnconfigure(1, weight=1, uniform="lists")
+        self.next_list = self._small_list(lists, 0, t("next_up"))
+        self.history_list = self._small_list(lists, 1, t("recently_done"))
+        self._render(None)
+
+    def _small_list(self, parent: ttk.Frame, column: int, title: str) -> tk.Listbox:
+        frame = ttk.Frame(parent)
+        frame.grid(row=0, column=column, sticky="nsew", padx=(0 if column == 0 else 8, 0))
+        ttk.Label(frame, text=title, style="Section.TLabel").pack(anchor="w", pady=(0, 4))
+        box = tk.Listbox(frame, height=4, bg=CARD, fg=TEXT, bd=0, highlightthickness=0,
+                         selectbackground=CARD, selectforeground=TEXT, activestyle="none")
+        box.pack(fill="x")
+        return box
+
+    def _build_settings(self, tab: ttk.Frame) -> None:
+        t, s = self.t, self.settings
+        tab.columnconfigure(0, weight=1)
+
+        def group(row: int, key: str) -> ttk.Labelframe:
+            frame = ttk.Labelframe(tab, text=t(key), padding=(12, 8))
+            frame.grid(row=row, column=0, sticky="we", pady=(0, 10))
+            frame.columnconfigure(1, weight=1)
+            return frame
+
+        def field(frame: ttk.Labelframe, r: int, key: str, widget: tk.Widget, hint: str = "") -> None:
+            ttk.Label(frame, text=t(key)).grid(row=r, column=0, sticky="w", pady=3, padx=(0, 12))
+            widget.grid(row=r, column=1, sticky="we", pady=3)
+            if hint:
+                ttk.Label(frame, text=hint, style="Muted.TLabel").grid(row=r, column=2, sticky="w", padx=(10, 0))
+
+        account = group(0, "group_account")
         self.vars["api_key"] = tk.StringVar(value=s.api_key)
-        key_frame = ttk.Frame(form)
+        key_frame = ttk.Frame(account)
         self.key_entry = ttk.Entry(key_frame, textvariable=self.vars["api_key"], show="•")
         self.key_entry.pack(side="left", fill="x", expand=True)
         self.vars["show_key"] = tk.BooleanVar(value=False)
         ttk.Checkbutton(key_frame, text=t("show_key"), variable=self.vars["show_key"],
                         command=lambda: self.key_entry.config(show="" if self.vars["show_key"].get() else "•")
-                        ).pack(side="left", padx=(6, 0))
-        row(0, "api_key", key_frame)
-
+                        ).pack(side="left", padx=(8, 0))
+        field(account, 0, "api_key", key_frame, t("hint_api_key"))
         self.vars["steam_id"] = tk.StringVar(value=s.steam_id)
-        row(1, "steam_id", ttk.Entry(form, textvariable=self.vars["steam_id"]))
+        field(account, 1, "steam_id", ttk.Entry(account, textvariable=self.vars["steam_id"]), t("hint_steam_id"))
+
+        run = group(1, "group_run")
         self.vars["hours_per_game"] = tk.StringVar(value=f"{s.hours_per_game:g}")
-        row(2, "hours_per_game", ttk.Spinbox(form, from_=0.1, to=1000, increment=1, textvariable=self.vars["hours_per_game"]))
+        field(run, 0, "hours_per_game", ttk.Spinbox(run, from_=0.1, to=1000, increment=1, width=8,
+                                                     textvariable=self.vars["hours_per_game"]))
         self.vars["max_parallel"] = tk.StringVar(value=str(s.max_parallel))
-        row(3, "max_parallel", ttk.Spinbox(form, from_=1, to=STEAM_PARALLEL_LIMIT, increment=1, textvariable=self.vars["max_parallel"]))
+        field(run, 1, "max_parallel", ttk.Spinbox(run, from_=1, to=STEAM_PARALLEL_LIMIT, increment=1, width=8,
+                                                   textvariable=self.vars["max_parallel"]))
         self.vars["skip_above_hours"] = tk.StringVar(value=f"{s.skip_above_hours:g}")
-        row(4, "skip_above_hours", ttk.Spinbox(form, from_=0, to=100000, increment=10, textvariable=self.vars["skip_above_hours"]))
+        field(run, 2, "skip_above_hours", ttk.Spinbox(run, from_=0, to=100000, increment=10, width=8,
+                                                       textvariable=self.vars["skip_above_hours"]))
         self.vars["excluded"] = tk.StringVar(value=", ".join(str(x) for x in s.excluded))
-        row(5, "excluded", ttk.Entry(form, textvariable=self.vars["excluded"]))
-        self.vars["test_appid"] = tk.StringVar(value=str(s.test_appid))
-        row(6, "test_appid", ttk.Entry(form, textvariable=self.vars["test_appid"], width=12))
+        field(run, 3, "excluded", ttk.Entry(run, textvariable=self.vars["excluded"]), t("hint_excluded"))
+
+        extras = group(2, "group_extras")
         self.vars["achievements"] = tk.BooleanVar(value=s.unlock_achievements)
-        ttk.Checkbutton(form, text=t("achievements"), variable=self.vars["achievements"]).grid(row=7, column=1, sticky="w", pady=2)
-        names = list(LANGUAGE_NAMES.values())
+        ttk.Checkbutton(extras, text=t("achievements"), variable=self.vars["achievements"]
+                        ).grid(row=0, column=0, columnspan=3, sticky="w", pady=3)
+        self.vars["test_appid"] = tk.StringVar(value=str(s.test_appid))
+        field(extras, 1, "test_appid", ttk.Entry(extras, textvariable=self.vars["test_appid"], width=10),
+              t("hint_test_appid"))
         self.vars["language"] = tk.StringVar(value=LANGUAGE_NAMES[self.t.language])
-        row(8, "language", ttk.Combobox(form, values=names, textvariable=self.vars["language"], state="readonly", width=12))
+        field(extras, 2, "language", ttk.Combobox(extras, values=list(LANGUAGE_NAMES.values()), width=12,
+                                                  textvariable=self.vars["language"], state="readonly"),
+              t("hint_language"))
 
-        buttons = ttk.Frame(self.root, padding=(10, 0))
-        buttons.pack(fill="x")
-        self.btn = {}
-        for key, command in (("test", self.on_test), ("show", self.on_show), ("start", self.on_start),
-                             ("stop", self.on_stop), ("reset", self.on_reset)):
-            self.btn[key] = ttk.Button(buttons, text=t(key), command=command)
-            self.btn[key].pack(side="left", padx=(0, 6), pady=6)
-        self.btn["stop"].state(["disabled"])
+        actions = ttk.Frame(tab)
+        actions.grid(row=3, column=0, sticky="w")
+        ttk.Button(actions, text=t("save_button"), style="Accent.TButton", command=self.on_save).pack(side="left")
+        self.btn_reset = ttk.Button(actions, text=t("reset"), command=self.on_reset)
+        self.btn_reset.pack(side="left", padx=(8, 0))
 
-        self.log_box = scrolledtext.ScrolledText(self.root, height=16, state="disabled", wrap="word")
-        self.log_box.pack(fill="both", expand=True, padx=10)
-        self.status = tk.StringVar(value=t("idle"))
-        ttk.Label(self.root, textvariable=self.status, anchor="w", padding=(10, 4)).pack(fill="x")
+    def _build_log(self, tab: ttk.Frame) -> None:
+        self.log_box = scrolledtext.ScrolledText(tab, state="disabled", wrap="word", bg=CARD, fg=TEXT,
+                                                 insertbackground=TEXT, bd=0, highlightthickness=0, padx=8, pady=6)
+        self.log_box.pack(fill="both", expand=True)
+
+    # -- live view -----------------------------------------------------------
+    STATE_KEYS = {"starting": "state_starting", "achievements": "state_achievements", "running": "state_running",
+                  "finished": "state_finished", "stopped": "state_stopped", "error": "state_error"}
+
+    def _render(self, snap: Optional[Snapshot]) -> None:
+        t = self.t
+        running = snap.running if snap else []
+        limit = self.settings.max_parallel
+        self.card_vars["card_running"].set(f"{len(running)} / {limit}")
+        self.card_vars["card_queue"].set(str(len(snap.pending)) if snap else "–")
+        self.card_vars["card_done"].set(f"{snap.finished} / {snap.total}" if snap else "–")
+        active = self.scheduler is not None
+        self.card_vars["card_remaining"].set(format_long(t, snap.remaining_seconds) if snap and active else "–")
+        fraction = snap.fraction if snap else 0.0
+        self.overall_bar["value"] = int(fraction * 1000)
+        self.overall_text.set(f"{fraction * 100:.1f} %")
+
+        wanted = {}
+        for job in running:
+            wanted[str(job.appid)] = (job.name, t(self.STATE_KEYS.get(job.state, "state_starting")),
+                                      format_clock(job.elapsed), format_clock(job.remaining), progress_bar(job.fraction))
+        if not wanted:
+            wanted["_empty"] = (t("empty_table"), "", "", "", "")
+        for iid in self.table.get_children():
+            if iid not in wanted:
+                self.table.delete(iid)
+        for iid, values in wanted.items():
+            if self.table.exists(iid):
+                self.table.item(iid, values=values)
+            else:
+                self.table.insert("", "end", iid=iid, values=values, tags=("muted",) if iid == "_empty" else ())
+
+        self._fill_list(self.next_list, [g.name for g in (snap.pending[:50] if snap else [])], t("list_empty"))
+        icons = {"finished": "✔", "stopped": "■", "error": "✖"}
+        history = [f"{icons.get(status, '•')}  {name}" for name, status in reversed(snap.history[-50:])] if snap else []
+        self._fill_list(self.history_list, history, t("list_empty"))
+
+    @staticmethod
+    def _fill_list(box: tk.Listbox, items: list[str], empty: str) -> None:
+        current = list(box.get(0, "end"))
+        items = items or [empty]
+        if current != items:
+            box.delete(0, "end")
+            for item in items:
+                box.insert("end", item)
+            box.itemconfig(0, foreground=MUTED if items == [empty] else TEXT)
+
+    def _tick(self) -> None:
+        if self.scheduler is not None:
+            self.last_snapshot = self.scheduler.snapshot()
+        self._render(self.last_snapshot)
+        self.root.after(REFRESH_MS, self._tick)
 
     # -- helpers -------------------------------------------------------------
     def log(self, message: str) -> None:
@@ -103,13 +362,14 @@ class App:
         self.events.put(("log", message))
 
     def _append(self, message: str) -> None:
+        stamp = time.strftime("%H:%M:%S")
         try:  # keep a copy on disk so nothing is lost when the window closes
             with open(ROOT / "steam_idle.log", "a", encoding="utf-8") as fh:
-                fh.write(time.strftime("%Y-%m-%d %H:%M:%S ") + message + "\n")
+                fh.write(time.strftime("%Y-%m-%d ") + stamp + " " + message + "\n")
         except OSError:
             pass
         self.log_box.config(state="normal")
-        self.log_box.insert("end", message + "\n")
+        self.log_box.insert("end", f"{stamp}  {message}\n")
         self.log_box.see("end")
         self.log_box.config(state="disabled")
 
@@ -128,9 +388,13 @@ class App:
             pass
         if self.scheduler is not None and not self.scheduler.is_alive() and not self.scheduler.jobs:
             finished_all = not self.scheduler._stop.is_set()
+            self.last_snapshot = self.scheduler.snapshot()
             self.scheduler = None
             self._set_running(False)
-            self._append(self.t("finished") if finished_all else self.t("stopped"))
+            message = self.t("finished") if finished_all else self.t("stopped")
+            self._append(message)
+            self.status.set(message)
+            self._render(self.last_snapshot)
         self.root.after(200, self._poll)
 
     def _read_form(self) -> Optional[Settings]:
@@ -157,6 +421,7 @@ class App:
         problems += s.validate()
         save_settings(s)
         if problems:
+            self.tabs.select(self.settings_tab)
             messagebox.showwarning(self.t("title"), self.t("invalid", fields=", ".join(self.t(p) for p in dict.fromkeys(problems))))
             return None
         return s
@@ -169,9 +434,11 @@ class App:
             return None
 
     def _set_running(self, running: bool) -> None:
-        for key in ("test", "start", "reset"):
-            self.btn[key].state(["disabled"] if running else ["!disabled"])
+        for button in (self.btn["test"], self.btn["start"], self.btn_reset):
+            button.state(["disabled"] if running else ["!disabled"])
         self.btn["stop"].state(["!disabled"] if running else ["disabled"])
+        self.pill.configure(text=self.t("pill_running") if running else self.t("pill_idle"),
+                            style="PillRun.TLabel" if running else "Pill.TLabel")
 
     def _load_library(self, then) -> None:
         """Fetch the library in a background thread, then call ``then(games)`` in the UI thread."""
@@ -179,6 +446,7 @@ class App:
             then(self.games)
             return
         self._append(self.t("loading"))
+        self.status.set(self.t("loading"))
         settings = self.settings
 
         def work():
@@ -194,6 +462,11 @@ class App:
         threading.Thread(target=work, daemon=True).start()
 
     # -- buttons -------------------------------------------------------------
+    def on_save(self) -> None:
+        if self._read_form() is not None:
+            self.games = None  # account may have changed
+            self.status.set(self.t("save"))
+
     def on_show(self) -> None:
         if self._read_form() is None:
             return
@@ -203,19 +476,25 @@ class App:
         sel = select_games(games, self.done, self.settings)
         win = tk.Toplevel(self.root)
         win.title(self.t("list_title"))
-        win.geometry("640x480")
+        win.geometry("700x520")
+        win.configure(bg=PANEL)
         summary = self.t("list_summary", todo=len(sel.todo),
                          duration=format_duration(self.t, sel.estimated_hours(self.settings)),
                          done=len(sel.skipped[SKIP_DONE]), excluded=len(sel.skipped[SKIP_EXCLUDED]),
                          playtime=len(sel.skipped[SKIP_PLAYTIME]))
-        ttk.Label(win, text=summary, padding=8, justify="left").pack(fill="x")
-        tree = ttk.Treeview(win, columns=("appid", "name", "hours"), show="headings")
-        for col, width in (("appid", 90), ("name", 400), ("hours", 90)):
-            tree.heading(col, text={"appid": "AppID", "name": "Name", "hours": "h"}[col])
-            tree.column(col, width=width, anchor="w")
+        ttk.Label(win, text=summary, padding=12, justify="left").pack(fill="x")
+        frame = ttk.Frame(win)
+        frame.pack(fill="both", expand=True, padx=12, pady=(0, 12))
+        tree = ttk.Treeview(frame, columns=("appid", "name", "hours"), show="headings")
+        for col, width, anchor in (("appid", 90, "w"), ("name", 440, "w"), ("hours", 100, "e")):
+            tree.heading(col, text=self.t("col_" + col), anchor=anchor)
+            tree.column(col, width=width, anchor=anchor)
         for game in sel.todo:
             tree.insert("", "end", values=(game.appid, game.name, f"{game.playtime_hours:.1f}"))
-        tree.pack(fill="both", expand=True, padx=8, pady=(0, 8))
+        scroll = ttk.Scrollbar(frame, orient="vertical", command=tree.yview)
+        tree.configure(yscrollcommand=scroll.set)
+        tree.pack(side="left", fill="both", expand=True)
+        scroll.pack(side="right", fill="y")
 
     def on_start(self) -> None:
         if self.scheduler is not None:
@@ -230,15 +509,19 @@ class App:
             return
         self._load_library(lambda games: self._start_run(games, dll))
 
+    def _new_scheduler(self, games: list[Game], dll: str, **extra) -> Scheduler:
+        return Scheduler(games, self.settings, self.done, log=self.log,
+                         on_change=lambda r, d, n: self.events.put(("status", r, d, n)), dll=dll, **extra)
+
     def _start_run(self, games: list[Game], dll: str) -> None:
         sel = select_games(games, self.done, self.settings)
         if not sel.todo:
             self._append(self.t("nothing"))
+            self.status.set(self.t("nothing"))
             return
         self._append(self.t("started", todo=len(sel.todo), parallel=self.settings.max_parallel,
                             hours=f"{self.settings.hours_per_game:g}"))
-        self._run(Scheduler(sel.todo, self.settings, self.done, log=self.log,
-                            on_change=lambda r, d, n: self.events.put(("status", r, d, n)), dll=dll))
+        self._run(self._new_scheduler(sel.todo, dll))
 
     def on_test(self) -> None:
         if self.scheduler is not None:
@@ -250,21 +533,24 @@ class App:
         if dll is None:
             return
         appid = self.settings.test_appid
-        name = next((g.name for g in self.games or [] if g.appid == appid), f"App {appid}")
+        name = next((g.name for g in self.games or [] if g.appid == appid),
+                    "Spacewar" if appid == 480 else f"App {appid}")
         self._append(self.t("test_started", appid=appid))
-        self._run(Scheduler([Game(appid, name)], self.settings, self.done, log=self.log,
-                            on_change=lambda r, d, n: self.events.put(("status", r, d, n)),
-                            dll=dll, seconds=120, remember=False))
+        self._run(self._new_scheduler([Game(appid, name)], dll, seconds=120, remember=False))
 
     def _run(self, scheduler: Scheduler) -> None:
         self.scheduler = scheduler
         self._set_running(True)
+        self.tabs.select(self.dashboard_tab)
         scheduler.start()
+        self.last_snapshot = scheduler.snapshot()
+        self._render(self.last_snapshot)
 
     def on_stop(self) -> None:
         if self.scheduler is None:
             return
         self._append(self.t("stopping"))
+        self.status.set(self.t("stopping"))
         self.btn["stop"].state(["disabled"])
         scheduler = self.scheduler
         threading.Thread(target=scheduler.stop, daemon=True).start()
@@ -274,6 +560,7 @@ class App:
             self.done.clear()
             save_done(self.done)
             self._append(self.t("reset_done"))
+            self.status.set(self.t("reset_done"))
 
     def on_close(self) -> None:
         if self.scheduler is not None:
@@ -299,10 +586,7 @@ class App:
 
 def main() -> None:
     root = tk.Tk()
-    try:
-        ttk.Style(root).theme_use("vista" if sys.platform == "win32" else "clam")
-    except tk.TclError:
-        pass
+    apply_theme(root)
     App(root)
     root.mainloop()
 
