@@ -6,7 +6,7 @@
 
 Uma pequena ferramenta para Windows com interface gráfica (Python + Tkinter) que percorre a **sua própria** biblioteca Steam e faz o Steam contar tempo de jogo para cada jogo – sem realmente iniciar o jogo.
 
-> ⚠️ **Status: desenvolvimento inicial (v0.2.0).** O processo em segundo plano está pronto e pode ser testado com `test_worker.bat` (veja o passo 5). A interface gráfica vem na v0.3.0 – veja o [Roteiro](#roteiro).
+> ⚠️ **Status: beta (v0.3.0).** A ferramenta completa com interface gráfica está pronta. Acabamento, manual completo e um `.exe` opcional vêm na v1.0.0 – veja o [Roteiro](#roteiro).
 
 ## O que ela fará
 
@@ -32,7 +32,7 @@ Uma pequena ferramenta para Windows com interface gráfica (Python + Tkinter) qu
 2. **Obter a `steam_api64.dll`:** abra a pasta da sua biblioteca Steam (ex.: `C:\Program Files (x86)\Steam\steamapps\common`), procure `steam_api64.dll` na pasta de qualquer jogo instalado e **copie-a** para a pasta da ferramenta (ao lado de `start.bat`).
 3. **Obter sua chave de API:** abra <https://steamcommunity.com/dev/apikey>, faça login, digite `localhost` como nome de domínio, aceite os termos e clique em **Registrar**. Mantenha a chave em segredo.
 4. **Encontrar seu SteamID64:** no cliente Steam, clique no seu nome (canto superior direito) → **Detalhes da conta**. O número de 17 dígitos que começa com `7656119…` é o seu SteamID64.
-5. **Teste rápido (v0.2.0):** abra o Steam, clique duas vezes em `test_worker.bat` e pressione Enter para usar o AppID 480 (Spacewar, o jogo de teste gratuito da Valve). Por dois minutos seu perfil Steam mostrará "Jogando Spacewar". A partir da v0.3.0 você iniciará a ferramenta completa com `start.bat`.
+5. **Iniciar:** clique duas vezes em `start.bat`. Digite sua chave de API e seu SteamID64, clique em **Test (2 min)** para verificar se o Steam mostra o jogo em execução, depois em **Show list** para ver quais jogos serão processados e quanto tempo levará, e por fim em **Start**. Você pode fechar a janela a qualquer momento – os jogos em execução são encerrados corretamente e o próximo início continua de onde parou. `test_worker.bat` continua disponível para um teste rápido sem interface.
 
 ## Roteiro
 
@@ -40,7 +40,7 @@ Uma pequena ferramenta para Windows com interface gráfica (Python + Tkinter) qu
 |---|---|---|
 | 0.1.0 | Estrutura do projeto, licença, documentação, traduções | ✅ |
 | 0.2.0 | Processo em segundo plano (`steam_api64.dll` via `ctypes`, várias versões do SDK, conquistas opcionais) | ✅ |
-| 0.3.0 | Interface Tkinter, carregamento da biblioteca, filtros, fila, arquivo de progresso, `start.bat` | ⏳ |
+| 0.3.0 | Interface Tkinter, carregamento da biblioteca, filtros, fila, arquivo de progresso, `start.bat` | ✅ |
 | 1.0.0 | Acabamento, manual completo, `.exe` opcional (PyInstaller) | ⏳ |
 
 ## Aviso legal

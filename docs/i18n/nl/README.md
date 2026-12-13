@@ -6,7 +6,7 @@
 
 Een kleine Windows-tool met grafische interface (Python + Tkinter) die **je eigen** Steam-bibliotheek afwerkt en Steam voor elk spel speeltijd laat tellen – zonder dat het spel echt start.
 
-> ⚠️ **Status: vroege ontwikkeling (v0.2.0).** Het achtergrondproces is klaar en kan worden getest met `test_worker.bat` (zie stap 5). De grafische interface volgt in v0.3.0 – zie de [Roadmap](#roadmap).
+> ⚠️ **Status: bèta (v0.3.0).** De complete tool met grafische interface is klaar. Afwerking, een volledige handleiding en een optionele `.exe` volgen in v1.0.0 – zie de [Roadmap](#roadmap).
 
 ## Wat het gaat doen
 
@@ -32,7 +32,7 @@ Een kleine Windows-tool met grafische interface (Python + Tkinter) die **je eige
 2. **`steam_api64.dll` regelen:** open je Steam-bibliotheekmap (bijv. `C:\Program Files (x86)\Steam\steamapps\common`), zoek in de map van een willekeurig geïnstalleerd spel naar `steam_api64.dll` en **kopieer** die naar de map van de tool (naast `start.bat`).
 3. **API-sleutel ophalen:** open <https://steamcommunity.com/dev/apikey>, log in, vul `localhost` in als domeinnaam, accepteer de voorwaarden en klik op **Registreren**. Houd de sleutel geheim.
 4. **SteamID64 vinden:** klik in de Steam-client rechtsboven op je naam → **Accountgegevens**. Het getal van 17 cijfers dat begint met `7656119…` is je SteamID64.
-5. **Snelle test (v0.2.0):** start Steam, dubbelklik op `test_worker.bat` en druk op Enter om AppID 480 te gebruiken (Spacewar, het gratis testspel van Valve). Twee minuten lang toont je Steam-profiel „Speelt Spacewar”. Vanaf v0.3.0 start je de volledige tool met `start.bat`.
+5. **Starten:** dubbelklik op `start.bat`. Vul je API-sleutel en SteamID64 in, klik op **Test (2 min)** om te controleren of Steam het spel als actief toont, daarna op **Show list** om te zien welke spellen worden afgewerkt en hoe lang dat duurt, en tot slot op **Start**. Je kunt het venster altijd sluiten – lopende spellen worden netjes gestopt en bij de volgende start ga je verder waar je was gebleven. `test_worker.bat` blijft beschikbaar voor een snelle test zonder interface.
 
 ## Roadmap
 
@@ -40,7 +40,7 @@ Een kleine Windows-tool met grafische interface (Python + Tkinter) die **je eige
 |---|---|---|
 | 0.1.0 | Projectgeraamte, licentie, documentatie, vertalingen | ✅ |
 | 0.2.0 | Achtergrondproces (`steam_api64.dll` via `ctypes`, meerdere SDK-versies, optionele prestaties) | ✅ |
-| 0.3.0 | Tkinter-interface, bibliotheek laden, filters, wachtrij, voortgangsbestand, `start.bat` | ⏳ |
+| 0.3.0 | Tkinter-interface, bibliotheek laden, filters, wachtrij, voortgangsbestand, `start.bat` | ✅ |
 | 1.0.0 | Afwerking, volledige handleiding, optionele `.exe` (PyInstaller) | ⏳ |
 
 ## Disclaimer

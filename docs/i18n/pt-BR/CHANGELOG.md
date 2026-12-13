@@ -4,6 +4,16 @@
 
 Todas as alterações relevantes deste projeto são documentadas neste arquivo. O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o projeto usa [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [0.3.0] – 2026-12-13
+
+### Adicionado
+- Interface gráfica (`start.bat`): campos para chave de API (oculta), SteamID64, horas por jogo, jogos simultâneos, limite de horas, lista de exclusão, conquistas e idioma; botões Testar, Mostrar lista, Iniciar, Parar e Redefinir lista de concluídos; log ao vivo e linha de status.
+- Carregamento da biblioteca via `IPlayerService/GetOwnedGames`, incluindo jogos free-to-play jogados, com mensagens claras para chave errada ou perfil privado.
+- Fila com até 32 jogos simultâneos, pulando jogos concluídos, excluídos e muito jogados; progresso salvo em `done.json`, configurações em `config.json`.
+- Duração total estimada na visualização da lista.
+- Encerramento correto de todos os jogos ao parar e ao fechar a janela.
+- Arquivos de log `steam_idle.log` (interface) e `test_worker.log` (script de teste).
+
 ## [0.2.0] – 2026-12-13
 
 ### Adicionado

@@ -4,7 +4,7 @@
 
 A small Windows tool with a graphical interface (Python + Tkinter) that works through **your own** Steam library and lets Steam count playtime for each game – without actually starting the game.
 
-> ⚠️ **Status: early development (v0.2.0).** The background worker is ready and can be tested with `test_worker.bat` (see step 5). The graphical interface follows in v0.3.0 – see the [Roadmap](#roadmap).
+> ⚠️ **Status: beta (v0.3.0).** The complete tool with graphical interface is ready. Final polish, a full manual and an optional `.exe` follow in v1.0.0 – see the [Roadmap](#roadmap).
 
 ## What it will do
 
@@ -30,7 +30,7 @@ A small Windows tool with a graphical interface (Python + Tkinter) that works th
 2. **Get `steam_api64.dll`:** Open your Steam library folder (e.g. `C:\Program Files (x86)\Steam\steamapps\common`), search for `steam_api64.dll` in any installed game folder and **copy** it into the tool's folder (next to `start.bat`).
 3. **Get your API key:** Open <https://steamcommunity.com/dev/apikey>, log in, enter `localhost` as domain name, accept the terms and click **Register**. Keep the key secret.
 4. **Find your SteamID64:** In the Steam client, click your name (top right) → **Account details**. The 17-digit number starting with `7656119…` is your SteamID64.
-5. **Quick test (v0.2.0):** Start Steam, double-click `test_worker.bat` and press Enter to use AppID 480 (Spacewar, Valve's free test game). For two minutes your Steam profile shows "Playing Spacewar". From v0.3.0 on you will start the full tool with `start.bat`.
+5. **Start:** Double-click `start.bat`. Enter your API key and SteamID64, click **Test (2 min)** to check that Steam shows the game as running, then **Show list** to see which games will be idled and how long it takes, and finally **Start**. You can close the window at any time – running games are stopped cleanly and the next start continues where you left off. `test_worker.bat` remains available for a quick test without the interface.
 
 ## Roadmap
 
@@ -38,7 +38,7 @@ A small Windows tool with a graphical interface (Python + Tkinter) that works th
 |---|---|---|
 | 0.1.0 | Project skeleton, license, documentation, translations | ✅ |
 | 0.2.0 | Background worker (`steam_api64.dll` via `ctypes`, multiple SDK versions, optional achievements) | ✅ |
-| 0.3.0 | Tkinter GUI, library loading, filters, queue, progress file, `start.bat` | ⏳ |
+| 0.3.0 | Tkinter GUI, library loading, filters, queue, progress file, `start.bat` | ✅ |
 | 1.0.0 | Polishing, full manual, optional `.exe` (PyInstaller) | ⏳ |
 
 ## For developers
@@ -46,8 +46,11 @@ A small Windows tool with a graphical interface (Python + Tkinter) that works th
 ```bat
 set PYTHONPATH=src
 python -m steam_idle.worker --appid 480 --minutes 2 [--achievements] [--dll PATH] [--stop-file PATH] [--parent-pid PID]
+python -m steam_idle.app          # the GUI (same as start.bat)
 python -m unittest discover -s tests
 ```
+
+Modules: `library` (Web API), `config` (config.json / done.json), `scheduler` (selection and parallel workers), `worker` + `steamworks` (one game), `app` + `i18n` (Tkinter GUI, English/German).
 
 The worker prints `STATUS starting|achievements|running|finished|stopped|error` lines; exit codes: `0` finished/stopped, `2` DLL problem, `3` Steam init failed. The tests use a fake Steam library compiled with gcc (Linux/macOS).
 

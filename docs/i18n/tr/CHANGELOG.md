@@ -4,6 +4,16 @@
 
 Bu projedeki tüm önemli değişiklikler bu dosyada belgelenir. Biçim [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) standardını izler ve proje [Anlamsal Sürümleme](https://semver.org/lang/tr/) kullanır.
 
+## [0.3.0] – 2026-12-13
+
+### Eklendi
+- Grafik arayüz (`start.bat`): API anahtarı (gizli), SteamID64, oyun başına saat, aynı anda oyun sayısı, oynama süresi sınırı, hariç tutma listesi, başarımlar ve dil alanları; Test, Listeyi göster, Başlat, Durdur ve Tamamlananları sıfırla düğmeleri; canlı günlük ve durum satırı.
+- Oynanmış ücretsiz oyunlar dahil `IPlayerService/GetOwnedGames` ile kütüphane yükleme; yanlış anahtar veya gizli profil için anlaşılır mesajlar.
+- Tamamlanan, hariç tutulan ve uzun süre oynanan oyunları atlayan, aynı anda en fazla 32 oyunluk kuyruk; ilerleme `done.json`, ayarlar `config.json` içinde.
+- Liste görünümünde tahmini toplam süre.
+- Durdur'a basıldığında ve pencere kapatıldığında tüm oyunların düzgünce kapatılması.
+- Günlük dosyaları `steam_idle.log` (arayüz) ve `test_worker.log` (test betiği).
+
 ## [0.2.0] – 2026-12-13
 
 ### Eklendi

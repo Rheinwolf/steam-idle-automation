@@ -4,6 +4,16 @@
 
 Alle noemenswaardige wijzigingen in dit project worden in dit bestand vastgelegd. Het formaat volgt [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/) en het project gebruikt [Semantic Versioning](https://semver.org/lang/nl/).
 
+## [0.3.0] – 2026-12-13
+
+### Toegevoegd
+- Grafische interface (`start.bat`): velden voor API-sleutel (verborgen), SteamID64, uren per spel, spellen tegelijk, speeltijdgrens, uitsluitingslijst, prestaties en taal; knoppen Test, Lijst tonen, Start, Stop en Klaar-lijst wissen; live log en statusregel.
+- Bibliotheek laden via `IPlayerService/GetOwnedGames` inclusief gespeelde free-to-play-spellen, met duidelijke meldingen bij een verkeerde sleutel of een privéprofiel.
+- Wachtrij met tot 32 spellen tegelijk die klaar, uitgesloten en veel gespeelde spellen overslaat; voortgang in `done.json`, instellingen in `config.json`.
+- Geschatte totale duur in de lijstweergave.
+- Alle spellen netjes stoppen bij Stop en bij het sluiten van het venster.
+- Logbestanden `steam_idle.log` (interface) en `test_worker.log` (testscript).
+
 ## [0.2.0] – 2026-12-13
 
 ### Toegevoegd

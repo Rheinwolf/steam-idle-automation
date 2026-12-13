@@ -13,7 +13,9 @@ echo.
 set APPID=480
 set /p APPID=AppID to test [480]: 
 set PYTHONPATH=%~dp0src
-python -m steam_idle.worker --appid %APPID% --minutes 2
+rem Output is shown here AND saved to test_worker.log (including messages from the Steam DLL)
+powershell -NoProfile -ExecutionPolicy Bypass -Command "python -m steam_idle.worker --appid %APPID% --minutes 2 2>&1 | Tee-Object -FilePath 'test_worker.log'"
 echo.
-echo  Done. Press any key to close this window.
+echo  Done. Everything above was saved to test_worker.log in this folder.
+echo  Press any key to close this window.
 pause >nul

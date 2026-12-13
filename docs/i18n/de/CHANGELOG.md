@@ -4,6 +4,16 @@
 
 Alle wichtigen Änderungen an diesem Projekt werden in dieser Datei dokumentiert. Das Format folgt [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), und das Projekt verwendet [Semantic Versioning](https://semver.org/lang/de/).
 
+## [0.3.0] – 2026-12-13
+
+### Hinzugefügt
+- Grafische Oberfläche (`start.bat`): Felder für API-Key (versteckt), SteamID64, Stunden pro Spiel, Spiele gleichzeitig, Spielzeitgrenze, Ausschlussliste, Achievements und Sprache; Knöpfe Test, Liste anzeigen, Start, Stop und Erledigt-Liste zurücksetzen; Live-Log und Statuszeile.
+- Laden der Bibliothek über `IPlayerService/GetOwnedGames` inklusive gespielter Free-to-play-Spiele, mit klaren Meldungen bei falschem Key oder privatem Profil.
+- Warteschlange mit bis zu 32 Spielen gleichzeitig, überspringt erledigte, ausgeschlossene und lange gespielte Spiele; Fortschritt in `done.json`, Einstellungen in `config.json`.
+- Geschätzte Gesamtdauer in der Listenansicht.
+- Sauberes Beenden aller Spiele bei Stop und beim Schließen des Fensters.
+- Logdateien `steam_idle.log` (Oberfläche) und `test_worker.log` (Testskript).
+
 ## [0.2.0] – 2026-12-13
 
 ### Hinzugefügt
