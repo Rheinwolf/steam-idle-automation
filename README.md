@@ -1,1 +1,50 @@
-# steam-idle-automation
+# Steam Idle Automation
+
+> 🌍 **Translations:** [Deutsch](docs/i18n/de/README.md) · [Français](docs/i18n/fr/README.md) · [Español](docs/i18n/es/README.md) · [Italiano](docs/i18n/it/README.md) · [Português (BR)](docs/i18n/pt-BR/README.md) · [Nederlands](docs/i18n/nl/README.md) · [Polski](docs/i18n/pl/README.md) · [Русский](docs/i18n/ru/README.md) · [Українська](docs/i18n/uk/README.md) · [Türkçe](docs/i18n/tr/README.md) · [日本語](docs/i18n/ja/README.md) · [简体中文](docs/i18n/zh-CN/README.md) · [繁體中文](docs/i18n/zh-TW/README.md) · [한국어](docs/i18n/ko/README.md) · [العربية](docs/i18n/ar/README.md) · [हिन्दी](docs/i18n/hi/README.md)
+
+A small Windows tool with a graphical interface (Python + Tkinter) that works through **your own** Steam library and lets Steam count playtime for each game – without actually starting the game.
+
+> ⚠️ **Status: early development (v0.1.0).** This release only contains the project skeleton. The tool itself is being built step by step – see the [Roadmap](#roadmap).
+
+## What it will do
+
+- Loads your complete Steam library via the Steam Web API (`IPlayerService/GetOwnedGames`, including played free-to-play games).
+- Starts one invisible background process per game. The process registers with Steam under the game's AppID through `steam_api64.dll` (Steamworks Flat API via `ctypes`), so Steam shows the game as "running" and counts playtime.
+- **Optional:** unlocks all achievements of the game (**off by default**).
+- Runs each game for an adjustable time (default: 12 hours), then shuts it down cleanly.
+- Up to 30 games at the same time (Steam's limit is 32), adjustable.
+- Skips games that are already done (progress is saved, so you can stop and continue later), games above a playtime limit, and an exclusion list (by default multiplayer/anti-cheat games such as CS2, Dota 2, TF2, PUBG, Apex Legends, Rust, Rainbow Six Siege and GTA V).
+- Live log window, status line, settings stored in `config.json`, start via double-click on `start.bat`.
+
+## Requirements
+
+- Windows 10 or 11
+- [Python 3.10 or newer](https://www.python.org/downloads/) (tick **"Add python.exe to PATH"** during installation)
+- The Steam client, running and logged in
+- A Steam Web API key and your SteamID64 (see below)
+- A copy of `steam_api64.dll` (see below – it is **not** included in this repository because it belongs to Valve)
+
+## Installation (step by step)
+
+1. **Download:** On this page, click the green **Code** button → **Download ZIP**, or download the latest ZIP from [Releases](https://github.com/Rheinwolf/steam-idle-automation/releases). Extract it to a folder of your choice.
+2. **Get `steam_api64.dll`:** Open your Steam library folder (e.g. `C:\Program Files (x86)\Steam\steamapps\common`), search for `steam_api64.dll` in any installed game folder and **copy** it into the tool's folder (next to `start.bat`).
+3. **Get your API key:** Open <https://steamcommunity.com/dev/apikey>, log in, enter `localhost` as domain name, accept the terms and click **Register**. Keep the key secret.
+4. **Find your SteamID64:** In the Steam client, click your name (top right) → **Account details**. The 17-digit number starting with `7656119…` is your SteamID64.
+5. **Start:** Double-click `start.bat` (available from v0.3.0 on), enter key and SteamID64, and click **Test**.
+
+## Roadmap
+
+| Version | Content | Status |
+|---|---|---|
+| 0.1.0 | Project skeleton, license, documentation, translations | ✅ |
+| 0.2.0 | Background worker (`steam_api64.dll` via `ctypes`, multiple SDK versions, optional achievements) | ⏳ |
+| 0.3.0 | Tkinter GUI, library loading, filters, queue, progress file, `start.bat` | ⏳ |
+| 1.0.0 | Polishing, full manual, optional `.exe` (PyInstaller) | ⏳ |
+
+## Disclaimer
+
+This project is meant for use with **your own** Steam account only. Idling playtime and unlocking achievements may go against the spirit of the Steam Subscriber Agreement and individual game rules. Never use it with games that have anti-cheat protection. Use at your own risk. This project is not affiliated with Valve Corporation. Steam and the Steam logo are trademarks of Valve Corporation.
+
+## License
+
+[MIT](LICENSE) – translations of this README are provided for convenience; the English version is authoritative.

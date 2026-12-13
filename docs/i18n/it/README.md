@@ -1,0 +1,52 @@
+# Steam Idle Automation
+
+> 🌍 [English](../../../README.md) · [Deutsch](../de/README.md) · [Français](../fr/README.md) · [Español](../es/README.md) · **Italiano** · [Português (BR)](../pt-BR/README.md) · [Nederlands](../nl/README.md) · [Polski](../pl/README.md) · [Русский](../ru/README.md) · [Українська](../uk/README.md) · [Türkçe](../tr/README.md) · [日本語](../ja/README.md) · [简体中文](../zh-CN/README.md) · [繁體中文](../zh-TW/README.md) · [한국어](../ko/README.md) · [العربية](../ar/README.md) · [हिन्दी](../hi/README.md)
+
+> ℹ️ Questa è una traduzione. Fa fede la versione inglese.
+
+Un piccolo strumento per Windows con interfaccia grafica (Python + Tkinter) che scorre la **tua** libreria Steam e fa conteggiare a Steam il tempo di gioco per ogni titolo, senza avviare davvero il gioco.
+
+> ⚠️ **Stato: sviluppo iniziale (v0.1.0).** Questa versione contiene solo la struttura del progetto. Lo strumento vero e proprio viene costruito passo dopo passo: vedi la [Tabella di marcia](#tabella-di-marcia).
+
+## Cosa farà
+
+- Carica l'intera libreria Steam tramite la Steam Web API (`IPlayerService/GetOwnedGames`, inclusi i giochi free-to-play già avviati).
+- Avvia un processo invisibile in background per ogni gioco. Il processo si registra su Steam con l'AppID del gioco tramite `steam_api64.dll` (Steamworks Flat API via `ctypes`), così Steam mostra il gioco come «in esecuzione» e conteggia il tempo di gioco.
+- **Facoltativo:** sblocca tutti gli obiettivi del gioco (**disattivato per impostazione predefinita**).
+- Tiene in esecuzione ogni gioco per un tempo regolabile (predefinito: 12 ore), poi lo chiude in modo pulito.
+- Fino a 30 giochi contemporaneamente (il limite di Steam è 32), regolabile.
+- Salta i giochi già completati (i progressi vengono salvati, quindi puoi interrompere e riprendere più tardi), i giochi oltre un limite di ore e una lista di esclusione (per impostazione predefinita giochi multigiocatore/con anti-cheat come CS2, Dota 2, TF2, PUBG, Apex Legends, Rust, Rainbow Six Siege e GTA V).
+- Finestra di log in tempo reale, riga di stato, impostazioni salvate in `config.json`, avvio con doppio clic su `start.bat`.
+
+## Requisiti
+
+- Windows 10 o 11
+- [Python 3.10 o successivo](https://www.python.org/downloads/) (durante l'installazione spunta **«Add python.exe to PATH»**)
+- Il client Steam, avviato e con accesso effettuato
+- Una chiave Steam Web API e il tuo SteamID64 (vedi sotto)
+- Una copia di `steam_api64.dll` (vedi sotto: **non** è inclusa in questo repository perché appartiene a Valve)
+
+## Installazione (passo dopo passo)
+
+1. **Scaricare:** nella pagina del progetto fai clic sul pulsante verde **Code** → **Download ZIP**, oppure scarica lo ZIP più recente da [Releases](https://github.com/Rheinwolf/steam-idle-automation/releases). Estrailo in una cartella a tua scelta.
+2. **Procurarsi `steam_api64.dll`:** apri la cartella della libreria Steam (ad es. `C:\Program Files (x86)\Steam\steamapps\common`), cerca `steam_api64.dll` nella cartella di un gioco installato e **copiala** nella cartella dello strumento (accanto a `start.bat`).
+3. **Ottenere la chiave API:** apri <https://steamcommunity.com/dev/apikey>, accedi, inserisci `localhost` come nome di dominio, accetta i termini e fai clic su **Registra**. Tieni segreta la chiave.
+4. **Trovare il tuo SteamID64:** nel client Steam fai clic sul tuo nome (in alto a destra) → **Dettagli account**. Il numero di 17 cifre che inizia con `7656119…` è il tuo SteamID64.
+5. **Avviare:** fai doppio clic su `start.bat` (disponibile dalla v0.3.0), inserisci chiave e SteamID64 e fai clic su **Test**.
+
+## Tabella di marcia
+
+| Versione | Contenuto | Stato |
+|---|---|---|
+| 0.1.0 | Struttura del progetto, licenza, documentazione, traduzioni | ✅ |
+| 0.2.0 | Processo in background (`steam_api64.dll` via `ctypes`, più versioni dell'SDK, obiettivi facoltativi) | ⏳ |
+| 0.3.0 | Interfaccia Tkinter, caricamento della libreria, filtri, coda, file dei progressi, `start.bat` | ⏳ |
+| 1.0.0 | Rifinitura, manuale completo, `.exe` facoltativo (PyInstaller) | ⏳ |
+
+## Esclusione di responsabilità
+
+Questo progetto è pensato solo per il **tuo** account Steam. Accumulare tempo di gioco in background e sbloccare obiettivi può essere contrario allo spirito dell'Accordo di sottoscrizione di Steam e alle regole di alcuni giochi. Non usarlo mai con giochi protetti da anti-cheat. Uso a proprio rischio. Questo progetto non è affiliato a Valve Corporation. Steam e il logo Steam sono marchi di Valve Corporation.
+
+## Licenza
+
+[MIT](../../../LICENSE) – solo il testo inglese della licenza è giuridicamente vincolante.
