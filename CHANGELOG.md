@@ -2,6 +2,19 @@
 
 All notable changes to this project are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.15.0] – 2026-12-13
+
+### Added
+- **Detailed Live Overview on the 🎁 Free Packages tab:**
+  - Full 6-column color-coded overview table (`Game / Package`, `App / SubID`, `🏆 Achievements`, `Source`, `Status`, `Detail / Reason`) updating live in-place (`○ Waiting` → `⏳ Checking…` → `▶ Adding…` → `✔ Added` / `● Owned` / `⏸ Cooldown` / `– Skipped` / `✖ Error`) with a batch progress bar and prominent Cooldown countdown banner.
+- **🏆 Most Achievements first sorting (`achievements_desc`, default for achievement presets):**
+  - Fetches exact total achievement counts for unowned free packages in ~2 s (`IPlayerService/GetTopAchievementsForGames/v1` in batches of 100 with API key, or parallel public `GetGlobalAchievementPercentagesForApp/v2` without key) and ranks candidates strictly descending so games with the most achievements are claimed first.
+- **✔ Test session button & automatic startup verification (`verify_session`):** Confirms your `sessionid` + `steamLoginSecure` cookies against `store.steampowered.com/account/licenses/`, shows your signed-in account name, and refreshes `g_sessionID` automatically.
+
+### Fixed
+- **CookieJar session handling (fixes 302 redirect loop that caused all Store pages to be skipped):** `SteamWebSession` now uses a real `http.cookiejar.CookieJar` so Steam's `Set-Cookie` redirects succeed cleanly and every logged-in Free-to-Play store page resolves its exact `AddFreeLicense(subid)`.
+- **Accurate Steam 50/hour Cooldown detection:** Recognizes HTTP 429, JSON `success == 84`, `purchaseresultdetail` / `purchase_result_detail == 53`, English & German rate-limit messages, and 3 consecutive rejections (e.g. HTTP 500) as Cooldown – and never permanently buries rate-limited or errored items in `claimed_free.json`.
+
 ## [0.14.0] – 2026-12-13
 
 ### Added

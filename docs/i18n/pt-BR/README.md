@@ -6,7 +6,7 @@
 
 Uma pequena ferramenta para Windows com interface gráfica (Python + Tkinter) que percorre a **sua própria** biblioteca Steam e faz o Steam contar tempo de jogo para cada jogo – sem realmente iniciar o jogo.
 
-> ⚠️ **Status: beta (v0.14.0).** Executáveis Windows (instalador e `.exe` portátil), biblioteca local completa, visões gerais de horas e conquistas, ritmo de conquistas e pasta compartilhada prontos. Acabamento e manual completo vêm na v1.0.0 – veja o [Roteiro](#roteiro).
+> ⚠️ **Status: beta (v0.15.0).** Executáveis Windows (instalador e `.exe` portátil), biblioteca local completa, visões gerais de horas e conquistas, ritmo de conquistas e pasta compartilhada prontos. Acabamento e manual completo vêm na v1.0.0 – veja o [Roteiro](#roteiro).
 
 ## O que ela fará
 
@@ -63,6 +63,7 @@ Uma pequena ferramenta para Windows com interface gráfica (Python + Tkinter) qu
 | 0.12.0 | Chave API opcional (modo Steam local imediato + comparativo prós/contras, modo híbrido com chave) | ✅ |
 | 0.13.0 | Limpeza automática de resíduos do Steam (`shadercache` vazio e registro de jogos não instalados), aviso na interface e reinício do Steam com um clique | ✅ |
 | 0.14.0 | **🎁 Free Packages e Pipeline automática:** busca detalhada e filtros (TODOS / sem demos / conquistas / importar SteamDB) → adicionar (loop 50/h em segundo plano) → recarregar → conquistas → tempo de jogo | ✅ |
+| 0.15.0 | **🎁 Visão ao vivo de Free Packages e ordem por mais conquistas:** tabela ao vivo de 6 colunas com motivos, `🏆 Mais conquistas primeiro`, correção CookieJar, teste de sessão e detecção confiável de cooldown | ✅ |
 | 1.0.0 | Acabamento e manual completo | ⏳ |
 
 ## Aviso legal

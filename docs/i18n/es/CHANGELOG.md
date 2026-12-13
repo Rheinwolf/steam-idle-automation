@@ -4,6 +4,17 @@
 
 Todos los cambios relevantes de este proyecto se documentan en este archivo. El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
+## [0.15.0] – 2026-12-13
+
+### Añadido
+- **Vista en vivo detallada en 🎁 Free Packages:** tabla de 6 columnas con colores y motivo/detalle por juego, barra de progreso y aviso de cooldown.
+- **Orden `🏆 Más logros primero`:** obtiene el total exacto de logros de los juegos gratuitos y los ordena de mayor a menor.
+- **Botón ✔ Probar sesión:** verifica `sessionid` y `steamLoginSecure` en `store.steampowered.com/account/licenses/`.
+
+### Corregido
+- **Sesión real con `CookieJar`:** corrige el bucle 302 que impedía leer las páginas de Steam y resolver `AddFreeLicense(subid)`.
+- **Detección fiable del cooldown (50/h):** detecta HTTP 429, códigos 53/84, mensajes de límite y 3 rechazos seguidos sin marcarlos como descartados permanentes.
+
 ## [0.14.0] – 2026-12-13
 
 ### Añadido

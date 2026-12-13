@@ -4,7 +4,7 @@
 
 A small Windows tool with a graphical interface (Python + Tkinter) that works through **your own** Steam library and lets Steam count playtime for each game – without actually starting the game.
 
-> ⚠️ **Status: beta (v0.14.0).** Works out of the box without an API key (local Steam client mode) or with an optional Steam Web API key for full cloud accuracy, with ready-to-use Windows executables (Installer & Portable `.exe`), playtime & achievements overviews, **🎁 Free Packages search & Auto-Pipeline** (Claim → Reload → Achievements → Playtime), independent concurrency/pacing, automatic Steam leftover cleanup and shared `Documents\Steam Idle Automation` settings. Final polish and a full manual follow in v1.0.0 – see the [Roadmap](#roadmap).
+> ⚠️ **Status: beta (v0.15.0).** Works out of the box without an API key (local Steam client mode) or with an optional Steam Web API key for full cloud accuracy, with ready-to-use Windows executables (Installer & Portable `.exe`), playtime & achievements overviews, **🎁 Free Packages live overview, most-achievements-first sorting & Auto-Pipeline** (Claim → Reload → Achievements → Playtime), independent concurrency/pacing, automatic Steam leftover cleanup and shared `Documents\Steam Idle Automation` settings. Final polish and a full manual follow in v1.0.0 – see the [Roadmap](#roadmap).
 
 ## What it will do
 
@@ -66,6 +66,7 @@ A small Windows tool with a graphical interface (Python + Tkinter) that works th
 | 0.12.0 | Optional API key (instant local Steam client mode + Pros/Cons comparison, hybrid API mode kept active) | ✅ |
 | 0.13.0 | Automatic Steam leftover cleanup (empty shader cache & orphaned registry for uninstalled games), UI tip & one-click Steam restart | ✅ |
 | 0.14.0 | **🎁 Free Packages & Auto-Pipeline:** Detailed free-package search & filters (ALL / No Demos / Achievements / SteamDB import) → Claim (50/h background loop) → Reload → Achievements → Playtime | ✅ |
+| 0.15.0 | **🎁 Free Packages Live Overview & Most-Achievements-First Sorting:** 6-column color-coded live table, `🏆 Most Achievements first` ranking, CookieJar session fix, `✔ Test session`, and reliable 50/h Cooldown detection | ✅ |
 | 1.0.0 | Polishing and full manual | ⏳ |
 
 ## For developers
