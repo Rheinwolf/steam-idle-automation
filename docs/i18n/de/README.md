@@ -6,7 +6,7 @@
 
 Ein kleines Windows-Tool mit grafischer Oberfläche (Python + Tkinter), das **deine eigene** Steam-Bibliothek abarbeitet und Steam für jedes Spiel Spielzeit zählen lässt – ohne dass das Spiel wirklich startet.
 
-> ⚠️ **Status: frühe Entwicklung (v0.1.1).** Diese Version enthält nur das Projektgerüst. Das eigentliche Tool entsteht Schritt für Schritt – siehe [Fahrplan](#fahrplan).
+> ⚠️ **Status: frühe Entwicklung (v0.2.0).** Der Hintergrund-Worker ist fertig und lässt sich mit `test_worker.bat` testen (siehe Schritt 5). Die grafische Oberfläche folgt in v0.3.0 – siehe [Fahrplan](#fahrplan).
 
 ## Was es können wird
 
@@ -32,14 +32,14 @@ Ein kleines Windows-Tool mit grafischer Oberfläche (Python + Tkinter), das **de
 2. **`steam_api64.dll` besorgen:** Öffne deinen Steam-Bibliotheksordner (z. B. `C:\Program Files (x86)\Steam\steamapps\common`), suche in einem beliebigen installierten Spielordner nach `steam_api64.dll` und **kopiere** sie in den Ordner des Tools (neben `start.bat`).
 3. **API-Key holen:** Öffne <https://steamcommunity.com/dev/apikey>, melde dich an, trage als Domänenname `localhost` ein, akzeptiere die Bedingungen und klicke auf **Registrieren**. Halte den Key geheim.
 4. **SteamID64 finden:** Klicke im Steam-Client oben rechts auf deinen Namen → **Kontodetails**. Die 17-stellige Zahl, die mit `7656119…` beginnt, ist deine SteamID64.
-5. **Starten:** Doppelklicke auf `start.bat` (ab v0.3.0 verfügbar), trage Key und SteamID64 ein und klicke auf **Test**.
+5. **Schnelltest (v0.2.0):** Starte Steam, doppelklicke auf `test_worker.bat` und drücke Enter, um AppID 480 zu nehmen (Spacewar, Valves kostenloses Testspiel). Zwei Minuten lang zeigt dein Steam-Profil „Spielt Spacewar“. Ab v0.3.0 startest du das komplette Tool mit `start.bat`.
 
 ## Fahrplan
 
 | Version | Inhalt | Status |
 |---|---|---|
 | 0.1.0 | Projektgerüst, Lizenz, Dokumentation, Übersetzungen | ✅ |
-| 0.2.0 | Hintergrund-Worker (`steam_api64.dll` per `ctypes`, mehrere SDK-Versionen, optionale Achievements) | ⏳ |
+| 0.2.0 | Hintergrund-Worker (`steam_api64.dll` per `ctypes`, mehrere SDK-Versionen, optionale Achievements) | ✅ |
 | 0.3.0 | Tkinter-Oberfläche, Bibliothek laden, Filter, Warteschlange, Fortschrittsdatei, `start.bat` | ⏳ |
 | 1.0.0 | Feinschliff, vollständige Anleitung, optionale `.exe` (PyInstaller) | ⏳ |
 

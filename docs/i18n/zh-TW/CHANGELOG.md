@@ -4,6 +4,16 @@
 
 本專案的所有重要變更都記錄在此檔案中。格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/)，專案採用[語意化版本](https://semver.org/lang/zh-TW/)。
 
+## [0.2.0] – 2026-12-13
+
+### 新增
+- 背景工作程序 `steam_idle.worker`：透過 `steam_api64.dll`（ctypes）以遊戲的 AppID 向 Steam 註冊，執行設定時間後正常關閉。
+- 支援不同的 SDK 版本（`SteamAPI_InitFlat`、`SteamAPI_Init`、`SteamInternal_SteamAPI_Init`；ISteamUserStats v010–v013 及舊版存取方式；選用的 `RequestCurrentStats`）。
+- 選用解鎖所有成就（`--achievements`，預設關閉）。
+- 可透過停止檔案、父程序監控或 Ctrl+C 停止。
+- `test_worker.bat`：按兩下即可用 AppID 480（Spacewar）測試 2 分鐘。
+- 使用模擬 Steam 函式庫的自動化測試及測試工作流程。
+
 ## [0.1.1] – 2026-12-13
 
 ### 修正
