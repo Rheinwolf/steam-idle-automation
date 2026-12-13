@@ -4,6 +4,13 @@
 
 Bu projedeki tüm önemli değişiklikler bu dosyada belgelenir. Biçim [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) standardını izler ve proje [Anlamsal Sürümleme](https://semver.org/lang/tr/) kullanır.
 
+## [0.5.0] – 2026-12-13
+
+### Değiştirildi
+- “Şunun üzerindekileri atla” artık **hedef oyun süresi**: her oyun hedefi biraz geçene kadar çalışır (+6 dakika pay), ör. 12,5 saat oynanmış ve hedef 13 saat → 0,6 saat çalışır. “Oyun başına saat” artık bir tur için üst sınır.
+- Kuyruk hedefe en yakın oyunlarla başlar. Liste her oyunun ne kadar çalışacağını gösterir ve kalan süre tahmini her oyunun kendi süresini kullanır.
+- Üst sınır nedeniyle yarıda kalan oyun bitti sayılmaz ve sonraki turda devam eder.
+
 ## [0.4.0] – 2026-12-13
 
 ### Eklendi

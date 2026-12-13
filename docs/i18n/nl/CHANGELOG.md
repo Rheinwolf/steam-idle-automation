@@ -4,6 +4,13 @@
 
 Alle noemenswaardige wijzigingen in dit project worden in dit bestand vastgelegd. Het formaat volgt [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/) en het project gebruikt [Semantic Versioning](https://semver.org/lang/nl/).
 
+## [0.5.0] – 2026-12-13
+
+### Gewijzigd
+- ‘Overslaan boven’ is nu de **doelspeeltijd**: elke game loopt alleen tot net voorbij het doel (+6 minuten marge), bijv. 12,5 u gespeeld en doel 13 u → loopt 0,6 u. ‘Uren per game’ is nu de bovengrens voor één ronde.
+- De wachtrij begint met de games die het dichtst bij het doel zitten. De lijst toont hoelang elke game loopt en de resterende-tijdschatting gebruikt de looptijd per game.
+- Een game die door de bovengrens wordt afgebroken, telt niet als klaar en gaat de volgende ronde verder.
+
 ## [0.4.0] – 2026-12-13
 
 ### Toegevoegd

@@ -4,6 +4,13 @@
 
 Alle wichtigen Änderungen an diesem Projekt werden in dieser Datei dokumentiert. Das Format folgt [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), und das Projekt verwendet [Semantic Versioning](https://semver.org/lang/de/).
 
+## [0.5.0] – 2026-12-13
+
+### Geändert
+- „Überspringen ab“ ist jetzt die **Ziel-Spielzeit**: Jedes Spiel läuft nur, bis es knapp über dem Ziel liegt (+6 Minuten Puffer), z. B. 12,5 Std. gespielt und Ziel 13 Std. → läuft 0,6 Std. „Stunden pro Spiel“ ist jetzt die Obergrenze für einen Durchgang.
+- Die Warteschlange beginnt mit den Spielen, die dem Ziel am nächsten sind. Die Listenansicht zeigt, wie lange jedes Spiel läuft, und die Restzeit-Schätzung nutzt die Laufzeit jedes einzelnen Spiels.
+- Ein Spiel, das von der Obergrenze abgeschnitten wird, gilt nicht als erledigt und wird beim nächsten Durchgang fortgesetzt.
+
 ## [0.4.0] – 2026-12-13
 
 ### Hinzugefügt

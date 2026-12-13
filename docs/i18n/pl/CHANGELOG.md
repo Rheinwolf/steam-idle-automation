@@ -4,6 +4,13 @@
 
 Wszystkie istotne zmiany w tym projekcie są dokumentowane w tym pliku. Format jest zgodny z [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), a projekt stosuje [wersjonowanie semantyczne](https://semver.org/lang/pl/).
 
+## [0.5.0] – 2026-12-13
+
+### Zmieniono
+- „Pomijaj powyżej” to teraz **docelowy czas gry**: każda gra działa tylko do lekkiego przekroczenia celu (+6 minut zapasu), np. 12,5 h i cel 13 h → działa 0,6 h. „Godziny na grę” to teraz górny limit jednej rundy.
+- Kolejka zaczyna od gier najbliższych celu. Lista pokazuje, jak długo będzie działać każda gra, a szacowany pozostały czas uwzględnia czas każdej gry.
+- Gra przerwana przez limit nie jest oznaczana jako ukończona i jest kontynuowana w następnej rundzie.
+
 ## [0.4.0] – 2026-12-13
 
 ### Dodano

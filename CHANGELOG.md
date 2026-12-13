@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.5.0] – 2026-12-13
+
+### Changed
+- “Skip games above” is now the **target playtime**: each game runs only until it is just past the target (+6 minutes buffer), e.g. 12.5 h played and target 13 h → runs 0.6 h. “Hours per game” is now the upper limit for one run.
+- The queue starts with the games closest to the target. The list view shows how long each game will run, and the time-left estimate uses each game's own run time.
+- A game cut short by the upper limit is not marked as done, so the next run continues it.
+
 ## [0.4.0] – 2026-12-13
 
 ### Added
