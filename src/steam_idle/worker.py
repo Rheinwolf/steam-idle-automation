@@ -4,6 +4,7 @@ Usage (from the project folder)::
 
     python -m steam_idle.worker --appid 440 --minutes 2
     python -m steam_idle.worker --appid 440 --hours 12 --achievements
+    python -m steam_idle.worker --appid 440 --achievements-only
 
 The worker registers with the running Steam client under the given AppID, so
 Steam shows the game as running and counts playtime. The real game is never
@@ -37,6 +38,10 @@ EXIT_OK = 0
 EXIT_DLL = 2
 EXIT_INIT = 3
 
+# In achievements-only mode the worker keeps Steam's callbacks running this long after
+# StoreStats, so the client has time to send the unlocks to the Steam servers.
+ACHIEVEMENT_FLUSH_SECONDS = 5.0
+
 _stop_requested = False
 
 
@@ -52,6 +57,8 @@ def parse_args(argv: Optional[list[str]] = None) -> argparse.Namespace:
     duration.add_argument("--hours", type=float, help="how long to run (default: 12)")
     duration.add_argument("--minutes", type=float, help="how long to run, in minutes")
     parser.add_argument("--achievements", action="store_true", help="unlock all achievements")
+    parser.add_argument("--achievements-only", action="store_true",
+                        help="unlock all achievements, then quit at once (no playtime idling)")
     parser.add_argument("--dll", help="path to steam_api64.dll")
     parser.add_argument("--parent-pid", type=int, help="stop when this process exits")
     parser.add_argument("--stop-file", help="stop as soon as this file exists")
@@ -64,6 +71,9 @@ def parse_args(argv: Optional[list[str]] = None) -> argparse.Namespace:
         args.seconds = (args.hours if args.hours is not None else 12.0) * 3600
     if args.seconds <= 0:
         parser.error("the duration must be greater than zero")
+    if args.achievements_only:
+        args.achievements = True
+        args.seconds = ACHIEVEMENT_FLUSH_SECONDS
     return args
 
 
@@ -150,8 +160,12 @@ def run(args: argparse.Namespace) -> int:
                 say(appid, f"Achievements: {unlocked} newly unlocked, {total} in total")
             except SteamworksError as exc:
                 say(appid, f"Achievements skipped: {exc}")
+                if args.achievements_only:
+                    steam.shutdown()
+                    status(appid, "error", str(exc))
+                    return EXIT_OK
 
-        status(appid, "running")
+        status(appid, "saving" if args.achievements_only else "running")
         started = time.monotonic()
         end = started + args.seconds
         last_report = started

@@ -10,6 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent.parent
 CONFIG_FILE = ROOT / "config.json"
 DONE_FILE = ROOT / "done.json"
+ACHIEVEMENTS_DONE_FILE = ROOT / "achievements_done.json"
 
 STEAM_PARALLEL_LIMIT = 32  # Steam refuses more games at the same time
 

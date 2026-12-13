@@ -9,6 +9,7 @@ import os
 import shutil
 import subprocess
 import sys
+import time
 import tempfile
 import unittest
 from pathlib import Path
@@ -89,6 +90,22 @@ class SteamworksTests(unittest.TestCase):
         self.assertIn("2 newly unlocked, 3 in total", proc.stdout)
         self.assertIn("STATUS finished", proc.stdout)
 
+    def test_worker_achievements_only(self):
+        env = dict(os.environ, PYTHONPATH=str(ROOT / "src"))
+        env.pop("SteamAppId", None)
+        started = time.monotonic()
+        proc = subprocess.run(
+            [sys.executable, "-m", "steam_idle.worker", "--appid", "480", "--achievements-only",
+             "--dll", str(self.modern)],
+            env=env, capture_output=True, text=True, timeout=60,
+        )
+        self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+        self.assertIn("2 newly unlocked, 3 in total", proc.stdout)
+        self.assertIn("STATUS saving", proc.stdout)
+        self.assertNotIn("STATUS running", proc.stdout)
+        self.assertIn("STATUS finished", proc.stdout)
+        self.assertLess(time.monotonic() - started, 30)
+
     def test_worker_stop_file(self):
         stop = self.tmp / "stop"
         stop.write_text("x")
@@ -116,6 +133,11 @@ class ArgumentTests(unittest.TestCase):
 
     def test_minutes(self):
         self.assertEqual(worker.parse_args(["--appid", "480", "--minutes", "2"]).seconds, 120)
+
+    def test_achievements_only_is_short(self):
+        args = worker.parse_args(["--appid", "480", "--achievements-only"])
+        self.assertTrue(args.achievements)
+        self.assertEqual(args.seconds, worker.ACHIEVEMENT_FLUSH_SECONDS)
 
     def test_format_duration(self):
         self.assertEqual(worker.format_duration(3725), "1:02:05")

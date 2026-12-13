@@ -17,10 +17,11 @@ if __package__ in (None, ""):
     __package__ = "steam_idle"  # noqa: A001
 
 from . import __version__
-from .config import ROOT, STEAM_PARALLEL_LIMIT, Settings, load_done, load_settings, parse_excluded, save_done, save_settings
+from .config import ACHIEVEMENTS_DONE_FILE, ROOT, STEAM_PARALLEL_LIMIT, Settings, load_done, load_settings, parse_excluded, save_done, save_settings
 from .i18n import LANGUAGE_NAMES, Translator
 from .library import Game, LibraryError, fetch_owned_games
-from .scheduler import SKIP_DONE, SKIP_EXCLUDED, SKIP_PLAYTIME, Scheduler, Snapshot, run_seconds, select_games
+from .scheduler import (MODE_ACHIEVEMENTS, SKIP_DONE, SKIP_EXCLUDED, SKIP_NO_STATS, SKIP_PLAYTIME, Scheduler, Snapshot,
+                        run_seconds, select_achievement_games, select_games)
 from .steamworks import SteamworksError, find_dll
 
 # Colours inspired by the Steam client
@@ -134,6 +135,7 @@ class App:
         self.settings = load_settings()
         self.t = Translator(self.settings.language)
         self.done = load_done()
+        self.ach_done = load_done(ACHIEVEMENTS_DONE_FILE)
         self.games: Optional[list[Game]] = None
         self.scheduler: Optional[Scheduler] = None
         self.last_snapshot: Optional[Snapshot] = None
@@ -181,7 +183,8 @@ class App:
         buttons.pack(fill="x")
         self.btn: dict[str, ttk.Button] = {}
         for key, command, style in (("start", self.on_start, "Accent.TButton"), ("stop", self.on_stop, "Danger.TButton"),
-                                    ("show", self.on_show, "TButton"), ("test", self.on_test, "TButton")):
+                                    ("show", self.on_show, "TButton"), ("test", self.on_test, "TButton"),
+                                    ("ach_only", self.on_achievements, "TButton")):
             self.btn[key] = ttk.Button(buttons, text=t(key), command=command, style=style)
             self.btn[key].pack(side="left", padx=(0, 8))
         self.btn["stop"].state(["disabled"])
@@ -305,7 +308,8 @@ class App:
 
     # -- live view -----------------------------------------------------------
     STATE_KEYS = {"starting": "state_starting", "achievements": "state_achievements", "running": "state_running",
-                  "finished": "state_finished", "stopped": "state_stopped", "error": "state_error"}
+                  "finished": "state_finished", "stopped": "state_stopped", "error": "state_error",
+                  "saving": "state_saving"}
 
     def _render(self, snap: Optional[Snapshot]) -> None:
         t = self.t
@@ -337,7 +341,8 @@ class App:
 
         self._fill_list(self.next_list, [g.name for g in (snap.pending[:50] if snap else [])], t("list_empty"))
         icons = {"finished": "✔", "stopped": "■", "error": "✖"}
-        history = [f"{icons.get(status, '•')}  {name}" for name, status in reversed(snap.history[-50:])] if snap else []
+        history = [f"{icons.get(status, '•')}  {name}" + (f"   🏆 {detail}" if detail else "")
+                   for name, status, detail in reversed(snap.history[-50:])] if snap else []
         self._fill_list(self.history_list, history, t("list_empty"))
 
     @staticmethod
@@ -388,6 +393,8 @@ class App:
             pass
         if self.scheduler is not None and not self.scheduler.is_alive() and not self.scheduler.jobs:
             finished_all = not self.scheduler._stop.is_set()
+            if self.scheduler.mode == MODE_ACHIEVEMENTS:
+                self._append(self.t("ach_summary", count=self.scheduler.unlocked))
             self.last_snapshot = self.scheduler.snapshot()
             self.scheduler = None
             self._set_running(False)
@@ -434,7 +441,7 @@ class App:
             return None
 
     def _set_running(self, running: bool) -> None:
-        for button in (self.btn["test"], self.btn["start"], self.btn_reset):
+        for button in (self.btn["test"], self.btn["start"], self.btn["ach_only"], self.btn_reset):
             button.state(["disabled"] if running else ["!disabled"])
         self.btn["stop"].state(["!disabled"] if running else ["disabled"])
         self.pill.configure(text=self.t("pill_running") if running else self.t("pill_idle"),
@@ -514,6 +521,31 @@ class App:
         return Scheduler(games, self.settings, self.done, log=self.log,
                          on_change=lambda r, d, n: self.events.put(("status", r, d, n)), dll=dll, **extra)
 
+    def on_achievements(self) -> None:
+        if self.scheduler is not None:
+            messagebox.showinfo(self.t("title"), self.t("busy"))
+            return
+        if self._read_form() is None:
+            return
+        dll = self._dll()
+        if dll is None:
+            return
+        if not messagebox.askyesno(self.t("title"), self.t("confirm_ach_only")):
+            return
+        self._load_library(lambda games: self._start_achievements(games, dll))
+
+    def _start_achievements(self, games: list[Game], dll: str) -> None:
+        sel = select_achievement_games(games, self.ach_done, self.settings)
+        if not sel.todo:
+            self._append(self.t("ach_nothing"))
+            self.status.set(self.t("ach_nothing"))
+            return
+        self._append(self.t("ach_started", todo=len(sel.todo), parallel=self.settings.max_parallel,
+                            no_stats=len(sel.skipped[SKIP_NO_STATS]), done=len(sel.skipped[SKIP_DONE])))
+        self._run(Scheduler(sel.todo, self.settings, self.ach_done, log=self.log,
+                            on_change=lambda r, d, n: self.events.put(("status", r, d, n)), dll=dll,
+                            done_file=ACHIEVEMENTS_DONE_FILE, mode=MODE_ACHIEVEMENTS))
+
     def _start_run(self, games: list[Game], dll: str) -> None:
         sel = select_games(games, self.done, self.settings)
         if not sel.todo:
@@ -564,6 +596,8 @@ class App:
         if messagebox.askyesno(self.t("title"), self.t("confirm_reset")):
             self.done.clear()
             save_done(self.done)
+            self.ach_done.clear()
+            save_done(self.ach_done, ACHIEVEMENTS_DONE_FILE)
             self._append(self.t("reset_done"))
             self.status.set(self.t("reset_done"))
 
