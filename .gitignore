@@ -18,6 +18,7 @@ steam_appid.txt
 # Personal data – contains your API key and progress
 config.json
 done.json
+achievements_done.json
 progress.json
 *.log
 

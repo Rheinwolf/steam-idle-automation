@@ -4,6 +4,13 @@
 
 Toutes les modifications notables de ce projet sont documentées dans ce fichier. Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le projet utilise le [versionnage sémantique](https://semver.org/lang/fr/).
 
+## [0.6.0] – 2026-12-13
+
+### Ajouté
+- Bouton « 🏆 Succès uniquement » : débloque tous les succès de chaque jeu qui en possède, sans accumuler de temps de jeu. Chaque jeu n'est ouvert que quelques secondes, jusqu'au nombre choisi en parallèle. La liste d'exclusion reste active ; les jeux sans succès sont ignorés.
+- Fichier de progression séparé `achievements_done.json` ; la liste des jeux terminés affiche les succès débloqués par jeu et le journal le total de la session.
+- Option du worker `--achievements-only`.
+
 ## [0.5.0] – 2026-12-13
 
 ### Modifié

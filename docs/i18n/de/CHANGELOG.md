@@ -4,6 +4,13 @@
 
 Alle wichtigen Änderungen an diesem Projekt werden in dieser Datei dokumentiert. Das Format folgt [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), und das Projekt verwendet [Semantic Versioning](https://semver.org/lang/de/).
 
+## [0.6.0] – 2026-12-13
+
+### Hinzugefügt
+- Knopf „🏆 Nur Achievements“: schaltet alle Achievements aller Spiele frei, die welche haben, ohne Spielzeit zu sammeln. Jedes Spiel ist nur wenige Sekunden offen, bis zur eingestellten Anzahl gleichzeitig. Die Ausschlussliste gilt weiter; Spiele ohne Achievements werden übersprungen.
+- Eigene Fortschrittsdatei `achievements_done.json`; die Fertig-Liste zeigt die freigeschalteten Achievements pro Spiel, das Protokoll die Summe des Durchgangs.
+- Worker-Option `--achievements-only`.
+
 ## [0.5.0] – 2026-12-13
 
 ### Geändert

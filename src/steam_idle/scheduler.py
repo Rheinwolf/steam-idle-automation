@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import heapq
+import re
 import os
 import subprocess
 import sys
@@ -23,10 +24,16 @@ CREATE_NO_WINDOW = 0x08000000 if sys.platform == "win32" else 0
 # Each game runs a little past the target so Steam's rounding never leaves it just below.
 TARGET_BUFFER_HOURS = 0.1  # 6 minutes
 
+# Achievements mode: how long one game is expected to take (only used for estimates).
+ACHIEVEMENT_SECONDS = 15.0
+MODE_IDLE = "idle"
+MODE_ACHIEVEMENTS = "achievements"
+
 # Reasons why a game is skipped
 SKIP_DONE = "done"
 SKIP_EXCLUDED = "excluded"
 SKIP_PLAYTIME = "playtime"
+SKIP_NO_STATS = "no_stats"
 
 
 @dataclass
@@ -78,11 +85,31 @@ def select_games(games: Iterable[Game], done: set[int], settings: Settings) -> S
     return selection
 
 
+def select_achievement_games(games: Iterable[Game], done: set[int], settings: Settings) -> Selection:
+    """Achievements mode: every game with achievements that is not excluded or already handled."""
+    selection = Selection()
+    selection.skipped[SKIP_NO_STATS] = []
+    excluded = set(settings.excluded)
+    for game in games:
+        if game.appid in excluded:
+            selection.skipped[SKIP_EXCLUDED].append(game)
+        elif game.appid in done:
+            selection.skipped[SKIP_DONE].append(game)
+        elif not game.has_stats:
+            selection.skipped[SKIP_NO_STATS].append(game)
+        else:
+            selection.todo.append(game)
+    selection.todo.sort(key=lambda g: g.name.lower())
+    return selection
+
+
 def worker_command(appid: int, seconds: float, achievements: bool, dll: Optional[str],
-                   stop_file: Optional[str]) -> list[str]:
+                   stop_file: Optional[str], achievements_only: bool = False) -> list[str]:
     cmd = [sys.executable, "-m", "steam_idle.worker", "--appid", str(appid),
            "--minutes", f"{seconds / 60:.4f}", "--parent-pid", str(os.getpid())]
-    if achievements:
+    if achievements_only:
+        cmd.append("--achievements-only")
+    elif achievements:
         cmd.append("--achievements")
     if dll:
         cmd += ["--dll", dll]
@@ -111,7 +138,7 @@ class Snapshot:
     """A consistent picture of a run, taken under the scheduler's lock."""
     running: list[JobView]
     pending: list[Game]
-    history: list[tuple[str, str]]  # (game name, "finished" | "stopped" | "error")
+    history: list[tuple[str, str, str]]  # (game name, "finished" | "stopped" | "error", detail)
     finished: int
     total: int
     remaining_seconds: float
@@ -142,23 +169,27 @@ def estimate_remaining(running_remaining: Iterable[float], pending: Iterable[flo
     return end
 
 
+ACHIEVEMENT_LINE = re.compile(r"Achievements: (\d+) newly unlocked, (\d+) in total")
+
+
 class Job:
     """One running worker process."""
 
     def __init__(self, game: Game, seconds: float, achievements: bool, dll: Optional[str],
-                 stop_dir: Path, on_line: Callable[["Job", str], None]) -> None:
+                 stop_dir: Path, on_line: Callable[["Job", str], None], achievements_only: bool = False) -> None:
         self.game = game
         self.seconds = seconds
         self.started = time.monotonic()
         self.state = "starting"
         self.stop_file = stop_dir / f"stop_{game.appid}"
         self.final_status: Optional[str] = None
+        self.achievements: Optional[tuple[int, int]] = None  # (newly unlocked, total)
         env = environment_for(game.appid)
         env["PYTHONPATH"] = str(SRC_DIR) + os.pathsep + env.get("PYTHONPATH", "")
         env["PYTHONIOENCODING"] = "utf-8"
         env["PYTHONUNBUFFERED"] = "1"
         self.process = subprocess.Popen(
-            worker_command(game.appid, seconds, achievements, dll, str(self.stop_file)),
+            worker_command(game.appid, seconds, achievements, dll, str(self.stop_file), achievements_only),
             env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
             stdin=subprocess.DEVNULL, creationflags=CREATE_NO_WINDOW,
         )
@@ -169,6 +200,9 @@ class Job:
         assert self.process.stdout is not None
         for raw in self.process.stdout:
             line = raw.decode("utf-8", "replace").rstrip()
+            found = ACHIEVEMENT_LINE.search(line)
+            if found:
+                self.achievements = (int(found.group(1)), int(found.group(2)))
             if " STATUS " in f" {line} ":
                 parts = line.split("STATUS ", 1)[1].split()
                 if parts:
@@ -209,7 +243,7 @@ class Scheduler:
     def __init__(self, games: list[Game], settings: Settings, done: set[int],
                  log: Callable[[str], None], on_change: Callable[[int, int, int], None],
                  dll: Optional[str] = None, seconds: Optional[float] = None,
-                 done_file: Optional[Path] = None, remember: bool = True) -> None:
+                 done_file: Optional[Path] = None, remember: bool = True, mode: str = MODE_IDLE) -> None:
         self.pending = list(games)
         self.total = len(games)
         self.settings = settings
@@ -218,10 +252,12 @@ class Scheduler:
         self.on_change = on_change
         self.dll = dll
         self.fixed_seconds = seconds  # tests and the Test button use a fixed time
+        self.mode = mode
         self.done_file = done_file
         self.remember = remember
         self.jobs: list[Job] = []
-        self.history: list[tuple[str, str]] = []
+        self.history: list[tuple[str, str, str]] = []
+        self.unlocked = 0  # achievements unlocked in this run
         self.finished = 0
         self._stop = threading.Event()
         self._lock = threading.Lock()
@@ -257,7 +293,11 @@ class Scheduler:
         return self._thread.is_alive()
 
     def seconds_for(self, game: Game) -> float:
-        return self.fixed_seconds if self.fixed_seconds is not None else run_seconds(game, self.settings)
+        if self.fixed_seconds is not None:
+            return self.fixed_seconds
+        if self.mode == MODE_ACHIEVEMENTS:
+            return ACHIEVEMENT_SECONDS
+        return run_seconds(game, self.settings)
 
     def snapshot(self) -> Snapshot:
         with self._lock:
@@ -285,10 +325,16 @@ class Scheduler:
                     still.append(job)
                     continue
                 job.finish()
-                self.history.append((job.game.name, job.final_status or "error"))
+                detail = ""
+                if job.achievements is not None:
+                    self.unlocked += job.achievements[0]
+                    detail = f"{job.achievements[0]}/{job.achievements[1]}"
+                self.history.append((job.game.name, job.final_status or "error", detail))
                 if job.final_status == "finished":
                     self.finished += 1
-                    if self.remember and (self.fixed_seconds is not None or reaches_target(job.game, self.settings)):
+                    complete = (self.fixed_seconds is not None or self.mode == MODE_ACHIEVEMENTS
+                                or reaches_target(job.game, self.settings))
+                    if self.remember and complete:
                         self.done.add(job.game.appid)
                         if self.done_file is not None:
                             save_done(self.done, self.done_file)
@@ -310,7 +356,8 @@ class Scheduler:
                 game = self.pending.pop(0)
                 try:
                     self.jobs.append(Job(game, self.seconds_for(game), self.settings.unlock_achievements,
-                                         self.dll, self._stop_dir, self._on_line))
+                                         self.dll, self._stop_dir, self._on_line,
+                                         achievements_only=self.mode == MODE_ACHIEVEMENTS))
                     started = True
                 except OSError as exc:
                     self.log(f"{game.name}: could not start worker: {exc}")

@@ -4,6 +4,13 @@
 
 Bu projedeki tüm önemli değişiklikler bu dosyada belgelenir. Biçim [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) standardını izler ve proje [Anlamsal Sürümleme](https://semver.org/lang/tr/) kullanır.
 
+## [0.6.0] – 2026-12-13
+
+### Eklendi
+- “🏆 Yalnızca başarımlar” düğmesi: başarımı olan her oyunun tüm başarımlarını oyun süresi biriktirmeden açar. Her oyun yalnızca birkaç saniye açık kalır, aynı anda en fazla ayarlanan sayı kadar. Hariç tutma listesi geçerli kalır; başarımı olmayan oyunlar atlanır.
+- Ayrı ilerleme dosyası `achievements_done.json`; bitenler listesi oyun başına açılan başarımları, günlük ise turun toplamını gösterir.
+- Worker seçeneği `--achievements-only`.
+
 ## [0.5.0] – 2026-12-13
 
 ### Değiştirildi

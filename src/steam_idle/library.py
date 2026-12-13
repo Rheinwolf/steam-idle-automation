@@ -20,6 +20,7 @@ class Game:
     appid: int
     name: str
     playtime_minutes: int = 0
+    has_stats: bool = True  # False when Steam says the game has no stats/achievements
 
     @property
     def playtime_hours(self) -> float:
@@ -37,7 +38,8 @@ def parse_owned_games(payload: dict) -> list[Game]:
             "privacy settings, then try again."
         )
     games = [
-        Game(int(g["appid"]), str(g.get("name") or f"App {g['appid']}"), int(g.get("playtime_forever", 0)))
+        Game(int(g["appid"]), str(g.get("name") or f"App {g['appid']}"), int(g.get("playtime_forever", 0)),
+             bool(g.get("has_community_visible_stats", False)))
         for g in response["games"]
     ]
     return sorted(games, key=lambda g: g.name.lower())
