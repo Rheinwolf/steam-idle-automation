@@ -363,18 +363,24 @@ class App:
         ttk.Checkbutton(extras, text=t("achievements"), variable=self.vars["achievements"]
                         ).grid(row=0, column=0, columnspan=3, sticky="w", pady=3)
         pacing_row = ttk.Frame(extras)
+        ttk.Label(pacing_row, text=t("achievements_max_parallel") + ":").pack(side="left")
+        self.vars["achievements_max_parallel"] = tk.StringVar(value=str(s.achievements_max_parallel))
+        ttk.Spinbox(pacing_row, from_=1, to=STEAM_PARALLEL_LIMIT, increment=1, width=4,
+                    textvariable=self.vars["achievements_max_parallel"]).pack(side="left", padx=(6, 12))
         ttk.Label(pacing_row, text=t("achievements_max") + ":").pack(side="left")
         self.vars["achievements_max"] = tk.StringVar(value=str(s.achievements_max))
-        ttk.Spinbox(pacing_row, from_=0, to=10000, increment=1, width=6,
-                    textvariable=self.vars["achievements_max"]).pack(side="left", padx=(6, 14))
+        ttk.Spinbox(pacing_row, from_=0, to=10000, increment=1, width=5,
+                    textvariable=self.vars["achievements_max"]).pack(side="left", padx=(6, 12))
         ttk.Label(pacing_row, text=t("achievements_delay_seconds") + ":").pack(side="left")
         self.vars["achievements_delay_seconds"] = tk.StringVar(value=f"{s.achievements_delay_seconds:g}")
-        ttk.Spinbox(pacing_row, from_=0, to=86400, increment=5, width=6,
+        ttk.Spinbox(pacing_row, from_=0, to=86400, increment=5, width=5,
                     textvariable=self.vars["achievements_delay_seconds"]).pack(side="left", padx=(6, 0))
-        field(extras, 1, "achievements_pacing", pacing_row, t("hint_achievements_pacing"))
+        ttk.Label(extras, text=t("achievements_pacing")).grid(row=1, column=0, sticky="w", pady=2, padx=(0, 12))
+        pacing_row.grid(row=1, column=1, columnspan=2, sticky="w", pady=2)
         self.vars["pacing_preview"] = tk.StringVar(value="")
         ttk.Label(extras, textvariable=self.vars["pacing_preview"], style="Hint.TLabel"
                   ).grid(row=2, column=1, columnspan=2, sticky="w", pady=(0, 3))
+        self.vars["achievements_max_parallel"].trace_add("write", lambda *_: self._update_pacing_preview())
         self.vars["achievements_max"].trace_add("write", lambda *_: self._update_pacing_preview())
         self.vars["achievements_delay_seconds"].trace_add("write", lambda *_: self._update_pacing_preview())
         self._update_pacing_preview()
@@ -431,7 +437,10 @@ class App:
         t = self.t
         active = self.scheduler is not None
         running = snap.running if snap and active else []
-        self.card_vars["card_running"].set(f"{len(running)} / {self.settings.max_parallel}")
+        limit = (self.scheduler.parallel_limit if active
+                 else (self.settings.achievements_max_parallel if self.view_mode == "achievements"
+                       else self.settings.max_parallel))
+        self.card_vars["card_running"].set(f"{len(running)} / {limit}")
         self.card_vars["card_queue"].set(str(len(snap.pending)) if snap and active else "–")
         self.card_vars["card_remaining"].set(format_long(t, snap.remaining_seconds) if snap and active else "–")
 
@@ -584,24 +593,29 @@ class App:
             self._render(self.last_snapshot)
         self.root.after(200, self._poll)
 
+    def _par_text(self, n: int) -> str:
+        return self.t("par_one") if n == 1 else self.t("par_many", n=n)
+
     def _update_pacing_preview(self) -> None:
         try:
+            par = int(str(self.vars["achievements_max_parallel"].get()).strip())
             max_cnt = int(str(self.vars["achievements_max"].get()).strip())
             delay = float(str(self.vars["achievements_delay_seconds"].get()).replace(",", ".").strip())
         except ValueError:
             self.vars["pacing_preview"].set("")
             return
-        if max_cnt < 0 or delay < 0:
+        if not 1 <= par <= STEAM_PARALLEL_LIMIT or max_cnt < 0 or delay < 0:
             self.vars["pacing_preview"].set("")
             return
+        par_label = self._par_text(par)
         if max_cnt == 0 and delay == 0:
-            text = self.t("pacing_preview_all_instant")
+            text = self.t("pacing_preview_all_instant", par=par_label)
         elif max_cnt == 0:
-            text = self.t("pacing_preview_all_delay", sec=f"{delay:g}")
+            text = self.t("pacing_preview_all_delay", par=par_label, sec=f"{delay:g}")
         elif delay == 0:
-            text = self.t("pacing_preview_cap_instant", max=max_cnt)
+            text = self.t("pacing_preview_cap_instant", par=par_label, max=max_cnt)
         else:
-            text = self.t("pacing_preview_cap_delay", max=max_cnt, sec=f"{delay:g}")
+            text = self.t("pacing_preview_cap_delay", par=par_label, max=max_cnt, sec=f"{delay:g}")
         self.vars["pacing_preview"].set(text)
 
     def _selected_storage_mode(self) -> str:
@@ -671,6 +685,7 @@ class App:
         s.hours_per_game = number("hours_per_game", float)
         s.max_parallel = number("max_parallel", int)
         s.skip_above_hours = number("skip_above_hours", float)
+        s.achievements_max_parallel = number("achievements_max_parallel", int)
         s.achievements_max = number("achievements_max", int)
         s.achievements_delay_seconds = number("achievements_delay_seconds", float)
         s.test_appid = number("test_appid", int)
@@ -873,12 +888,13 @@ class App:
 
     def _pacing_summary(self) -> str:
         s = self.settings
+        par_label = self._par_text(s.achievements_max_parallel)
         if s.achievements_max <= 0 and s.achievements_delay_seconds <= 0:
-            return self.t("pacing_summary_all_instant")
+            return self.t("pacing_summary_all_instant", par=par_label)
         max_text = str(s.achievements_max) if s.achievements_max > 0 else self.t("pacing_all")
         delay_text = (self.t("pacing_every", sec=f"{s.achievements_delay_seconds:g}")
                       if s.achievements_delay_seconds > 0 else self.t("pacing_instant"))
-        return self.t("pacing_summary_custom", max=max_text, delay=delay_text)
+        return self.t("pacing_summary_custom", par=par_label, max=max_text, delay=delay_text)
 
     def on_achievements(self) -> None:
         if self.scheduler is not None:
@@ -900,7 +916,7 @@ class App:
             self.status.set(self.t("ach_nothing"))
             return
         self._set_view_mode("achievements")
-        self._append(self.t("ach_started", todo=len(sel.todo), parallel=self.settings.max_parallel,
+        self._append(self.t("ach_started", todo=len(sel.todo), parallel=self.settings.achievements_max_parallel,
                             no_stats=len(sel.skipped[SKIP_NO_STATS]), done=len(sel.skipped[SKIP_DONE])))
         self._run(Scheduler(sel.todo, self.settings, self.ach_done, log=self.log,
                             on_change=lambda r, d, n: self.events.put(("status", r, d, n)), dll=dll,
@@ -981,6 +997,10 @@ class App:
         s.steam_id = self.vars["steam_id"].get().strip()
         s.excluded = parse_excluded(self.vars["excluded"].get())
         s.unlock_achievements = bool(self.vars["achievements"].get())
+        try:
+            s.achievements_max_parallel = max(1, min(int(str(self.vars["achievements_max_parallel"].get()).strip()), STEAM_PARALLEL_LIMIT))
+        except ValueError:
+            pass
         try:
             s.achievements_max = max(0, int(str(self.vars["achievements_max"].get()).strip()))
         except ValueError:

@@ -4,6 +4,12 @@
 
 Todos los cambios relevantes de este proyecto se documentan en este archivo. El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
+## [0.11.0] – 2026-12-13
+
+### Añadido
+- Ajuste independiente **Juegos a la vez (1–32)** para el modo de logros (`achievements_max_parallel`, por defecto: **1**), totalmente separado del límite de tiempo de juego.
+- La vista previa en vivo, el diálogo de confirmación y la tarjeta **En ejecución** ahora muestran el límite propio del modo de logros.
+
 ## [0.10.1] – 2026-12-13
 
 ### Corregido

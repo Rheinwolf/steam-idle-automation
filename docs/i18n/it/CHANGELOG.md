@@ -4,6 +4,12 @@
 
 Tutte le modifiche rilevanti a questo progetto sono documentate in questo file. Il formato segue [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/) e il progetto usa il [Versionamento Semantico](https://semver.org/lang/it/).
 
+## [0.11.0] – 2026-12-13
+
+### Aggiunto
+- Impostazione separata **Giochi contemporaneamente (1–32)** per la modalità achievement (`achievements_max_parallel`, predefinito: **1**), del tutto indipendente dal limite del tempo di gioco.
+- L'anteprima dal vivo, la finestra di conferma e la scheda **In esecuzione** mostrano ora il limite dedicato agli achievement.
+
 ## [0.10.1] – 2026-12-13
 
 ### Corretto

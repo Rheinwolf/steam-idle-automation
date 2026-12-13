@@ -29,14 +29,16 @@ class ConfigTests(unittest.TestCase):
     def test_roundtrip_and_clamp(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "config.json"
-            save_settings(Settings(api_key="k" * 32, max_parallel=99), path)
+            save_settings(Settings(api_key="k" * 32, max_parallel=99, achievements_max_parallel=50), path)
             loaded = load_settings(path)
             self.assertEqual(loaded.api_key, "k" * 32)
             self.assertEqual(loaded.max_parallel, 32)
+            self.assertEqual(loaded.achievements_max_parallel, 32)
 
     def test_missing_file_gives_defaults(self):
         s = load_settings(Path("/nonexistent/config.json"))
         self.assertEqual(s.hours_per_game, 12.0)
+        self.assertEqual(s.achievements_max_parallel, 1)
         self.assertFalse(s.unlock_achievements)
         self.assertIn(730, s.excluded)
 
@@ -113,6 +115,13 @@ class ConfigTests(unittest.TestCase):
             self.assertEqual(load_done(new_dir / "done.json"), {10, 20})
             # Original files stay intact as backup
             self.assertTrue((old_dir / "config.json").is_file())
+
+    def test_scheduler_parallel_limit_by_mode(self):
+        s = Settings(max_parallel=30, achievements_max_parallel=1)
+        idle_sched = Scheduler([], s, set(), log=lambda m: None, on_change=lambda *a: None)
+        ach_sched = Scheduler([], s, set(), log=lambda m: None, on_change=lambda *a: None, mode=MODE_ACHIEVEMENTS)
+        self.assertEqual(idle_sched.parallel_limit, 30)
+        self.assertEqual(ach_sched.parallel_limit, 1)
 
     def test_worker_command_frozen_vs_source_and_pacing(self):
         src_cmd = worker_command(480, 120, False, None, None, frozen=False,
@@ -313,18 +322,21 @@ class SchedulerTests(unittest.TestCase):
             sched.stop(wait=10)
 
     def test_achievements_mode(self):
-        done = set()
-        sched = Scheduler([Game(31, "a"), Game(32, "b"), Game(33, "c")], Settings(max_parallel=2), done,
-                          log=lambda m: None, on_change=lambda *a: None, dll=str(self.dll),
+        done, changes = set(), []
+        s = Settings(max_parallel=30, achievements_max_parallel=1)
+        sched = Scheduler([Game(31, "a"), Game(32, "b")], s, done,
+                          log=lambda m: None, on_change=lambda *a: changes.append(a), dll=str(self.dll),
                           done_file=self.tmp / "ach.json", mode=MODE_ACHIEVEMENTS)
         sched.start()
         deadline = time.monotonic() + 60
         while sched.is_alive() and time.monotonic() < deadline:
             time.sleep(0.2)
-        self.assertEqual(done, {31, 32, 33})
-        self.assertEqual(load_done(self.tmp / "ach.json"), {31, 32, 33})
+        self.assertEqual(done, {31, 32})
+        self.assertEqual(load_done(self.tmp / "ach.json"), {31, 32})
+        # Respects achievements_max_parallel=1 even though playtime max_parallel=30
+        self.assertTrue(all(running <= 1 for running, _, _ in changes))
         snap = sched.snapshot()
-        self.assertEqual(snap.finished, 3)
+        self.assertEqual(snap.finished, 2)
         self.assertTrue(all(status == "finished" and detail.endswith("/3") for _, status, detail in snap.history))
         self.assertGreaterEqual(sched.unlocked, 2)
 
