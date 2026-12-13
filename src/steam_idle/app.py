@@ -2,13 +2,15 @@
 
 from __future__ import annotations
 
+import os
 import queue
+import subprocess
 import sys
 import threading
 import time
 import tkinter as tk
 from pathlib import Path
-from tkinter import font as tkfont
+from tkinter import filedialog, font as tkfont
 from tkinter import messagebox, scrolledtext, ttk
 from typing import Optional
 
@@ -16,9 +18,10 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
     __package__ = "steam_idle"  # noqa: A001
 
-from . import __version__
-from .config import (ACHIEVEMENTS_DONE_FILE, LOG_FILE, ROOT, STEAM_PARALLEL_LIMIT, Settings, load_done,
-                     load_settings, parse_excluded, save_done, save_settings)
+from . import __version__, config as cfg
+from .config import (ROOT, STEAM_PARALLEL_LIMIT, STORAGE_APPDATA, STORAGE_CUSTOM, STORAGE_DOCUMENTS,
+                     STORAGE_LOCAL, STORAGE_MODES, Settings, load_done, load_settings, parse_excluded,
+                     save_done, save_settings)
 from .i18n import LANGUAGE_NAMES, Translator
 from .library import Game, LibraryError, fetch_library
 from .progress import ROW_DONE, ROW_EXCLUDED, ROW_FILTERED, ROW_OPEN, ROW_RUNNING, ROW_WAITING, build_view
@@ -134,10 +137,12 @@ def apply_theme(root: tk.Tk) -> ttk.Style:
 class App:
     def __init__(self, root: tk.Tk) -> None:
         self.root = root
+        migrated = cfg.ensure_data_dir()
+        self.storage_mode, self.custom_data_dir = cfg.load_storage_choice()
         self.settings = load_settings()
         self.t = Translator(self.settings.language)
         self.done = load_done()
-        self.ach_done = load_done(ACHIEVEMENTS_DONE_FILE)
+        self.ach_done = load_done(cfg.ACHIEVEMENTS_DONE_FILE)
         self.games: Optional[list[Game]] = None
         self.scheduler: Optional[Scheduler] = None
         self.last_snapshot: Optional[Snapshot] = None
@@ -146,6 +151,8 @@ class App:
         self.events: "queue.Queue[tuple]" = queue.Queue()
         self.vars: dict[str, tk.Variable] = {}
         self._build()
+        if migrated:
+            self._append(self.t("storage_migrated", path=str(cfg.DATA_DIR), files=", ".join(migrated)))
         self.root.protocol("WM_DELETE_WINDOW", self.on_close)
         if not self.settings.api_key or not self.settings.steam_id:
             self.tabs.select(self.settings_tab)  # first start: fill in the account first
@@ -158,8 +165,8 @@ class App:
     def _build(self) -> None:
         t = self.t
         self.root.title(f"{t('title')} v{__version__}")
-        self.root.geometry("980x700")
-        self.root.minsize(860, 600)
+        self.root.geometry("980x750")
+        self.root.minsize(860, 620)
 
         header = ttk.Frame(self.root, style="Root.TFrame", padding=(16, 12, 16, 4))
         header.pack(fill="x")
@@ -253,17 +260,33 @@ class App:
 
     def _build_settings(self, tab: ttk.Frame) -> None:
         t, s = self.t, self.settings
-        tab.columnconfigure(0, weight=1)
+        # Scrollable container so Save/Reset stay reachable even on small screens or high Windows DPI
+        canvas = tk.Canvas(tab, bg=PANEL, highlightthickness=0, bd=0)
+        vscroll = ttk.Scrollbar(tab, orient="vertical", command=canvas.yview)
+        inner = ttk.Frame(canvas)
+        win_id = canvas.create_window((0, 0), window=inner, anchor="nw")
+        canvas.configure(yscrollcommand=vscroll.set)
+        inner.bind("<Configure>", lambda *_: canvas.configure(scrollregion=canvas.bbox("all")))
+        canvas.bind("<Configure>", lambda e: canvas.itemconfigure(win_id, width=e.width))
+        canvas.pack(side="left", fill="both", expand=True)
+        vscroll.pack(side="right", fill="y")
+
+        def _on_wheel(event):
+            if self.tabs.select() == str(tab):
+                canvas.yview_scroll(int(-1 * (event.delta / 120)), "units")
+        canvas.bind_all("<MouseWheel>", _on_wheel, add="+")
+        inner.columnconfigure(0, weight=1)
+        self._settings_inner = inner
 
         def group(row: int, key: str) -> ttk.Labelframe:
-            frame = ttk.Labelframe(tab, text=t(key), padding=(12, 8))
-            frame.grid(row=row, column=0, sticky="we", pady=(0, 10))
+            frame = ttk.Labelframe(inner, text=t(key), padding=(10, 6))
+            frame.grid(row=row, column=0, sticky="we", pady=(0, 7))
             frame.columnconfigure(1, weight=1)
             return frame
 
         def field(frame: ttk.Labelframe, r: int, key: str, widget: tk.Widget, hint: str = "") -> None:
-            ttk.Label(frame, text=t(key)).grid(row=r, column=0, sticky="w", pady=3, padx=(0, 12))
-            widget.grid(row=r, column=1, sticky="we", pady=3)
+            ttk.Label(frame, text=t(key)).grid(row=r, column=0, sticky="w", pady=2, padx=(0, 12))
+            widget.grid(row=r, column=1, sticky="we", pady=2)
             if hint:
                 ttk.Label(frame, text=hint, style="Muted.TLabel").grid(row=r, column=2, sticky="w", padx=(10, 0))
 
@@ -299,20 +322,46 @@ class App:
         self.vars["steam_path"] = tk.StringVar(value=s.steam_path)
         field(source, 1, "steam_path", ttk.Entry(source, textvariable=self.vars["steam_path"]), t("hint_steam_path"))
 
+        self._storage_labels = {mode: t("storage_" + mode) for mode in STORAGE_MODES}
+        storage_row = ttk.Frame(source)
+        self.vars["storage_mode"] = tk.StringVar(value=self._storage_labels.get(self.storage_mode, self._storage_labels[STORAGE_DOCUMENTS]))
+        storage_combo = ttk.Combobox(storage_row, values=list(self._storage_labels.values()), width=28,
+                                     textvariable=self.vars["storage_mode"], state="readonly")
+        storage_combo.pack(side="left")
+        storage_combo.bind("<<ComboboxSelected>>", lambda *_: self._update_storage_preview())
+        self.btn_browse = ttk.Button(storage_row, text=t("storage_browse"), command=self.on_browse_data_dir)
+        self.btn_browse.pack(side="left", padx=(6, 0))
+        ttk.Button(storage_row, text=t("storage_open"), command=self.on_open_data_dir).pack(side="left", padx=(6, 0))
+        self.vars["storage_preview"] = tk.StringVar(value=str(cfg.DATA_DIR))
+        field(source, 2, "storage_mode", storage_row)
+        ttk.Label(source, textvariable=self.vars["storage_preview"], style="Muted.TLabel"
+                  ).grid(row=3, column=1, columnspan=2, sticky="w", pady=(0, 2))
+        self._update_storage_preview()
+
         extras = group(3, "group_extras")
         self.vars["achievements"] = tk.BooleanVar(value=s.unlock_achievements)
         ttk.Checkbutton(extras, text=t("achievements"), variable=self.vars["achievements"]
                         ).grid(row=0, column=0, columnspan=3, sticky="w", pady=3)
+        pacing_row = ttk.Frame(extras)
+        ttk.Label(pacing_row, text=t("achievements_max") + ":").pack(side="left")
+        self.vars["achievements_max"] = tk.StringVar(value=str(s.achievements_max))
+        ttk.Spinbox(pacing_row, from_=0, to=10000, increment=1, width=6,
+                    textvariable=self.vars["achievements_max"]).pack(side="left", padx=(6, 14))
+        ttk.Label(pacing_row, text=t("achievements_delay_seconds") + ":").pack(side="left")
+        self.vars["achievements_delay_seconds"] = tk.StringVar(value=f"{s.achievements_delay_seconds:g}")
+        ttk.Spinbox(pacing_row, from_=0, to=86400, increment=5, width=6,
+                    textvariable=self.vars["achievements_delay_seconds"]).pack(side="left", padx=(6, 0))
+        field(extras, 1, "achievements_pacing", pacing_row, t("hint_achievements_pacing"))
         self.vars["test_appid"] = tk.StringVar(value=str(s.test_appid))
-        field(extras, 1, "test_appid", ttk.Entry(extras, textvariable=self.vars["test_appid"], width=10),
+        field(extras, 2, "test_appid", ttk.Entry(extras, textvariable=self.vars["test_appid"], width=10),
               t("hint_test_appid"))
         self.vars["language"] = tk.StringVar(value=LANGUAGE_NAMES[self.t.language])
-        field(extras, 2, "language", ttk.Combobox(extras, values=list(LANGUAGE_NAMES.values()), width=12,
+        field(extras, 3, "language", ttk.Combobox(extras, values=list(LANGUAGE_NAMES.values()), width=12,
                                                   textvariable=self.vars["language"], state="readonly"),
               t("hint_language"))
 
-        actions = ttk.Frame(tab)
-        actions.grid(row=4, column=0, sticky="w")
+        actions = ttk.Frame(inner)
+        actions.grid(row=4, column=0, sticky="w", pady=(2, 4))
         ttk.Button(actions, text=t("save_button"), style="Accent.TButton", command=self.on_save).pack(side="left")
         self.btn_reset = ttk.Button(actions, text=t("reset"), command=self.on_reset)
         self.btn_reset.pack(side="left", padx=(8, 0))
@@ -405,8 +454,8 @@ class App:
     def _append(self, message: str) -> None:
         stamp = time.strftime("%H:%M:%S")
         try:  # keep a copy on disk so nothing is lost when the window closes
-            LOG_FILE.parent.mkdir(parents=True, exist_ok=True)
-            with open(LOG_FILE, "a", encoding="utf-8") as fh:
+            cfg.LOG_FILE.parent.mkdir(parents=True, exist_ok=True)
+            with open(cfg.LOG_FILE, "a", encoding="utf-8") as fh:
                 fh.write(time.strftime("%Y-%m-%d ") + stamp + " " + message + "\n")
         except OSError:
             pass
@@ -443,6 +492,56 @@ class App:
             self._render(self.last_snapshot)
         self.root.after(200, self._poll)
 
+    def _selected_storage_mode(self) -> str:
+        chosen = self.vars["storage_mode"].get()
+        return next((m for m, label in self._storage_labels.items() if label == chosen), STORAGE_DOCUMENTS)
+
+    def _update_storage_preview(self) -> None:
+        mode = self._selected_storage_mode()
+        preview = cfg.resolve_data_dir(mode=mode, custom_dir=self.custom_data_dir)
+        self.vars["storage_preview"].set(str(preview))
+
+    def on_browse_data_dir(self) -> None:
+        initial = self.custom_data_dir or str(cfg.DATA_DIR)
+        chosen = filedialog.askdirectory(parent=self.root, initialdir=initial, title=self.t("storage_mode"))
+        if chosen:
+            self.custom_data_dir = chosen
+            self.vars["storage_mode"].set(self._storage_labels[STORAGE_CUSTOM])
+            self._update_storage_preview()
+
+    def on_open_data_dir(self) -> None:
+        target = cfg.resolve_data_dir(mode=self._selected_storage_mode(), custom_dir=self.custom_data_dir)
+        target.mkdir(parents=True, exist_ok=True)
+        try:
+            if sys.platform == "win32":
+                os.startfile(str(target))  # type: ignore[attr-defined]
+            elif sys.platform == "darwin":
+                subprocess.Popen(["open", str(target)])
+            else:
+                subprocess.Popen(["xdg-open", str(target)])
+        except OSError:
+            pass
+
+    def _apply_storage_choice(self) -> None:
+        new_mode = self._selected_storage_mode()
+        new_custom = self.custom_data_dir if new_mode == STORAGE_CUSTOM else ""
+        if new_mode == STORAGE_CUSTOM and not new_custom:
+            new_mode = STORAGE_DOCUMENTS
+            self.vars["storage_mode"].set(self._storage_labels[STORAGE_DOCUMENTS])
+        new_dir = cfg.resolve_data_dir(mode=new_mode, custom_dir=new_custom)
+        old_dir = cfg.DATA_DIR
+        changed = (new_mode != self.storage_mode or new_custom != self.custom_data_dir or new_dir != old_dir)
+        if not changed:
+            return
+        cfg.migrate_data_files(new_dir, [old_dir], overwrite=False)
+        cfg.save_storage_choice(new_mode, new_custom)
+        cfg.set_data_dir(new_dir)
+        self.storage_mode, self.custom_data_dir = new_mode, new_custom
+        self.done = load_done()
+        self.ach_done = load_done(cfg.ACHIEVEMENTS_DONE_FILE)
+        self._update_storage_preview()
+        self._append(self.t("storage_changed", path=str(new_dir)))
+
     def _read_form(self) -> Optional[Settings]:
         s = self.settings
         problems = []
@@ -454,11 +553,14 @@ class App:
                 problems.append(key)
                 return getattr(s, key)
 
+        self._apply_storage_choice()
         s.api_key = self.vars["api_key"].get().strip()
         s.steam_id = self.vars["steam_id"].get().strip()
         s.hours_per_game = number("hours_per_game", float)
         s.max_parallel = number("max_parallel", int)
         s.skip_above_hours = number("skip_above_hours", float)
+        s.achievements_max = number("achievements_max", int)
+        s.achievements_delay_seconds = number("achievements_delay_seconds", float)
         s.test_appid = number("test_appid", int)
         s.excluded = parse_excluded(self.vars["excluded"].get())
         s.extra_appids = parse_excluded(self.vars["extra_appids"].get())
@@ -591,6 +693,15 @@ class App:
         return Scheduler(games, self.settings, self.done, log=self.log,
                          on_change=lambda r, d, n: self.events.put(("status", r, d, n)), dll=dll, **extra)
 
+    def _pacing_summary(self) -> str:
+        s = self.settings
+        if s.achievements_max <= 0 and s.achievements_delay_seconds <= 0:
+            return self.t("pacing_summary_all_instant")
+        max_text = str(s.achievements_max) if s.achievements_max > 0 else self.t("pacing_all")
+        delay_text = (self.t("pacing_every", sec=f"{s.achievements_delay_seconds:g}")
+                      if s.achievements_delay_seconds > 0 else self.t("pacing_instant"))
+        return self.t("pacing_summary_custom", max=max_text, delay=delay_text)
+
     def on_achievements(self) -> None:
         if self.scheduler is not None:
             messagebox.showinfo(self.t("title"), self.t("busy"))
@@ -600,7 +711,7 @@ class App:
         dll = self._dll()
         if dll is None:
             return
-        if not messagebox.askyesno(self.t("title"), self.t("confirm_ach_only")):
+        if not messagebox.askyesno(self.t("title"), self.t("confirm_ach_only", pacing=self._pacing_summary())):
             return
         self._load_library(lambda games: self._start_achievements(games, dll))
 
@@ -614,7 +725,7 @@ class App:
                             no_stats=len(sel.skipped[SKIP_NO_STATS]), done=len(sel.skipped[SKIP_DONE])))
         self._run(Scheduler(sel.todo, self.settings, self.ach_done, log=self.log,
                             on_change=lambda r, d, n: self.events.put(("status", r, d, n)), dll=dll,
-                            done_file=ACHIEVEMENTS_DONE_FILE, mode=MODE_ACHIEVEMENTS))
+                            done_file=cfg.ACHIEVEMENTS_DONE_FILE, mode=MODE_ACHIEVEMENTS))
 
     def _start_run(self, games: list[Game], dll: str) -> None:
         sel = select_games(games, self.done, self.settings)
@@ -667,7 +778,7 @@ class App:
             self.done.clear()
             save_done(self.done)
             self.ach_done.clear()
-            save_done(self.ach_done, ACHIEVEMENTS_DONE_FILE)
+            save_done(self.ach_done, cfg.ACHIEVEMENTS_DONE_FILE)
             self._append(self.t("reset_done"))
             self.status.set(self.t("reset_done"))
 
@@ -690,6 +801,14 @@ class App:
         s.steam_id = self.vars["steam_id"].get().strip()
         s.excluded = parse_excluded(self.vars["excluded"].get())
         s.unlock_achievements = bool(self.vars["achievements"].get())
+        try:
+            s.achievements_max = max(0, int(str(self.vars["achievements_max"].get()).strip()))
+        except ValueError:
+            pass
+        try:
+            s.achievements_delay_seconds = max(0.0, float(str(self.vars["achievements_delay_seconds"].get()).replace(",", ".")))
+        except ValueError:
+            pass
         save_settings(s)
 
 

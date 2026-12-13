@@ -71,6 +71,22 @@ class SteamworksTests(unittest.TestCase):
         self.assertEqual(steam.lib.fake_state(4), 1)  # RequestCurrentStats was used
         steam.shutdown()
 
+    def test_paced_achievements_limit_and_per_unlock_store(self):
+        # Run in a fresh subprocess so static achieved[] state starts clean
+        env = dict(os.environ, PYTHONPATH=str(ROOT / "src"))
+        env.pop("SteamAppId", None)
+        started = time.monotonic()
+        proc = subprocess.run(
+            [sys.executable, "-m", "steam_idle.worker", "--appid", "480", "--achievements-only",
+             "--achievements-max", "1", "--achievements-delay", "0.2", "--dll", str(self.modern)],
+            env=env, capture_output=True, text=True, timeout=60,
+        )
+        self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+        self.assertIn("Achievement 1/1: ACH_ONE", proc.stdout)
+        self.assertIn("Achievements: 1 newly unlocked, 3 in total, 1 remaining", proc.stdout)
+        self.assertIn("STATUS finished", proc.stdout)
+        self.assertLess(time.monotonic() - started, 30)
+
     def test_initflat_error_message(self):
         os.environ["SteamAppId"] = "1"
         steam = Steamworks(self.modern, log=lambda m: None)
@@ -147,9 +163,85 @@ class ArgumentTests(unittest.TestCase):
         args = worker.parse_args(["--appid", "480", "--achievements-only"])
         self.assertTrue(args.achievements)
         self.assertEqual(args.seconds, worker.ACHIEVEMENT_FLUSH_SECONDS)
+        self.assertEqual((args.achievements_max, args.achievements_delay), (0, 0.0))
+
+    def test_achievements_pacing_args(self):
+        args = worker.parse_args(["--appid", "480", "--achievements-only",
+                                  "--achievements-max", "5", "--achievements-delay", "12.5"])
+        self.assertEqual(args.achievements_max, 5)
+        self.assertEqual(args.achievements_delay, 12.5)
 
     def test_format_duration(self):
         self.assertEqual(worker.format_duration(3725), "1:02:05")
+
+
+class PacingLogicTests(unittest.TestCase):
+    """Cross-platform test of unlock_achievements limit, per-achievement StoreStats, and stop."""
+
+    def _make_fake_steamworks(self):
+        sw = Steamworks.__new__(Steamworks)
+        sw.log = lambda m: None
+        sw._stats = 1
+        sw.initialized = True
+        achieved = {b"A1": False, b"A2": True, b"A3": False, b"A4": False}
+        names = [b"A1", b"A2", b"A3", b"A4"]
+        stores: list[list[bytes]] = []
+        sw.run_callbacks = lambda: None
+        sw._user_stats = lambda: 1
+        sw.load_stats = lambda timeout=15.0: len(names)
+
+        def get_name(_s, i):
+            return names[i]
+
+        def get_state(_s, n, ptr):
+            ctypes.cast(ptr, ctypes.POINTER(ctypes.c_bool)).contents.value = achieved[n]
+            return True
+
+        def set_ach(_s, n):
+            achieved[n] = True
+            return True
+
+        def store(_s):
+            stores.append([k for k, v in achieved.items() if v])
+            return True
+
+        mapping = {
+            "GetAchievementName": get_name,
+            "GetAchievement": get_state,
+            "SetAchievement": set_ach,
+            "StoreStats": store,
+        }
+        sw._stats_fn = lambda method, *_a, **_kw: mapping.get(method)
+        return sw, stores
+
+    def test_max_count_and_per_achievement_store(self):
+        sw, stores = self._make_fake_steamworks()
+        events = []
+        t0 = time.monotonic()
+        unlocked, total, remaining = sw.unlock_achievements(
+            max_count=2, delay_seconds=0.08, on_unlock=lambda n, p, name: events.append((n, p, name))
+        )
+        elapsed = time.monotonic() - t0
+        self.assertEqual((unlocked, total, remaining), (2, 4, 1))
+        self.assertEqual(len(stores), 2)  # stored after EACH individual unlock
+        self.assertEqual(events, [(1, 2, "A1"), (2, 2, "A3")])
+        self.assertGreaterEqual(elapsed, 0.06)
+
+    def test_stop_interrupts_delay_immediately(self):
+        sw, stores = self._make_fake_steamworks()
+        stop_flag = [False]
+
+        def on_unlock(n, _p, _name):
+            if n == 1:
+                stop_flag[0] = True
+
+        t0 = time.monotonic()
+        unlocked, total, remaining = sw.unlock_achievements(
+            max_count=3, delay_seconds=30.0, should_stop=lambda: stop_flag[0], on_unlock=on_unlock
+        )
+        self.assertEqual((unlocked, total, remaining), (1, 4, 2))
+        self.assertEqual(len(stores), 1)
+        self.assertLess(time.monotonic() - t0, 2.0)
 
 
 class AutoDllDiscoveryTests(unittest.TestCase):

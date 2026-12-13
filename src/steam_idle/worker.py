@@ -56,15 +56,23 @@ def parse_args(argv: Optional[list[str]] = None) -> argparse.Namespace:
     duration = parser.add_mutually_exclusive_group()
     duration.add_argument("--hours", type=float, help="how long to run (default: 12)")
     duration.add_argument("--minutes", type=float, help="how long to run, in minutes")
-    parser.add_argument("--achievements", action="store_true", help="unlock all achievements")
+    parser.add_argument("--achievements", action="store_true", help="unlock achievements")
     parser.add_argument("--achievements-only", action="store_true",
-                        help="unlock all achievements, then quit at once (no playtime idling)")
+                        help="unlock achievements, then quit at once (no playtime idling)")
+    parser.add_argument("--achievements-max", type=int, default=0,
+                        help="maximum achievements to unlock per run (0 = all)")
+    parser.add_argument("--achievements-delay", type=float, default=0.0,
+                        help="seconds to wait between each unlocked achievement (0 = instant)")
     parser.add_argument("--dll", help="path to steam_api64.dll")
     parser.add_argument("--parent-pid", type=int, help="stop when this process exits")
     parser.add_argument("--stop-file", help="stop as soon as this file exists")
     args = parser.parse_args(argv)
     if args.appid <= 0:
         parser.error("--appid must be a positive number")
+    if args.achievements_max < 0:
+        parser.error("--achievements-max must be zero or positive")
+    if args.achievements_delay < 0:
+        parser.error("--achievements-delay must be zero or positive")
     if args.minutes is not None:
         args.seconds = args.minutes * 60
     else:
@@ -159,13 +167,37 @@ def run(args: argparse.Namespace) -> int:
         status(appid, "error", str(exc))
         return EXIT_INIT
 
+    stop_logged = False
+
+    def should_stop() -> bool:
+        nonlocal stop_logged
+        if _stop_requested:
+            return True
+        if args.stop_file and os.path.exists(args.stop_file):
+            if not stop_logged:
+                say(appid, "Stop file found")
+                stop_logged = True
+            return True
+        if args.parent_pid and not parent_alive(args.parent_pid):
+            if not stop_logged:
+                say(appid, "Parent process is gone")
+                stop_logged = True
+            return True
+        return False
+
     try:
         say(appid, f"Connected to Steam via {method} ({dll.name})")
         if args.achievements:
             status(appid, "achievements")
             try:
-                unlocked, total = steam.unlock_all_achievements()
-                say(appid, f"Achievements: {unlocked} newly unlocked, {total} in total")
+                on_unlock = (lambda n, planned, name: say(appid, f"Achievement {n}/{planned}: {name}")) if args.achievements_delay > 0 else None
+                unlocked, total, remaining = steam.unlock_achievements(
+                    max_count=args.achievements_max,
+                    delay_seconds=args.achievements_delay,
+                    should_stop=should_stop,
+                    on_unlock=on_unlock,
+                )
+                say(appid, f"Achievements: {unlocked} newly unlocked, {total} in total, {remaining} remaining")
             except SteamworksError as exc:
                 say(appid, f"Achievements skipped: {exc}")
                 if args.achievements_only:
@@ -173,26 +205,23 @@ def run(args: argparse.Namespace) -> int:
                     status(appid, "error", str(exc))
                     return EXIT_OK
 
-        status(appid, "saving" if args.achievements_only else "running")
-        started = time.monotonic()
-        end = started + args.seconds
-        last_report = started
-        while not _stop_requested:
-            now = time.monotonic()
-            if now >= end:
-                break
-            if args.stop_file and os.path.exists(args.stop_file):
-                say(appid, "Stop file found")
-                break
-            if args.parent_pid and not parent_alive(args.parent_pid):
-                say(appid, "Parent process is gone")
-                break
-            steam.run_callbacks()
-            if now - last_report >= 600:  # progress every 10 minutes
-                say(appid, f"Running for {format_duration(now - started)}, {format_duration(end - now)} left")
-                last_report = now
-            time.sleep(0.25 if args.achievements_only else 1.0)
-        finished = time.monotonic() >= end
+        if should_stop():
+            finished = False
+        else:
+            status(appid, "saving" if args.achievements_only else "running")
+            started = time.monotonic()
+            end = started + args.seconds
+            last_report = started
+            while not should_stop():
+                now = time.monotonic()
+                if now >= end:
+                    break
+                steam.run_callbacks()
+                if now - last_report >= 600:  # progress every 10 minutes
+                    say(appid, f"Running for {format_duration(now - started)}, {format_duration(end - now)} left")
+                    last_report = now
+                time.sleep(0.25 if args.achievements_only else 1.0)
+            finished = time.monotonic() >= end
     finally:
         steam.shutdown()
     status(appid, "finished" if finished else "stopped")

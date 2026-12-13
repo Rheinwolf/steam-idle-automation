@@ -25,7 +25,7 @@ from ctypes import POINTER, c_bool, c_char_p, c_int, c_int32, c_uint32, c_void_p
 from pathlib import Path
 from typing import Callable, Optional
 
-from .config import DATA_DIR, app_dir
+from . import config as cfg
 
 DLL_NAMES = ("steam_api64.dll", "steam_api.dll", "libsteam_api.so", "libsteam_api.dylib")
 USER_STATS_VERSIONS = ("v013", "v012", "v011", "v010")
@@ -131,7 +131,7 @@ def find_dll(explicit: Optional[str] = None, steam_path: str = "") -> Path:
         raise SteamworksError(f"DLL not found: {path}")
     here = Path(__file__).resolve().parent
     seen: set[Path] = set()
-    for folder in (DATA_DIR, app_dir(), Path.cwd(), here.parent.parent, here.parent, here):
+    for folder in (cfg.DATA_DIR, cfg.app_dir(), Path.cwd(), here.parent.parent, here.parent, here):
         if folder in seen:
             continue
         seen.add(folder)
@@ -305,11 +305,29 @@ class Steamworks:
             time.sleep(0.2)
         return count
 
-    def unlock_all_achievements(self) -> tuple[int, int]:
-        """Unlock every achievement. Returns (newly_unlocked, total)."""
+    def _store_stats(self, stats: int, store) -> None:
+        self.run_callbacks()
+        if store(stats):
+            self.run_callbacks()
+            return
+        time.sleep(0.5)
+        self.run_callbacks()
+        if not store(stats):
+            raise SteamworksError("StoreStats failed – achievements may not be saved.")
+        self.run_callbacks()
+
+    def unlock_achievements(self, max_count: int = 0, delay_seconds: float = 0.0,
+                            should_stop: Callable[[], bool] = lambda: False,
+                            on_unlock: Optional[Callable[[int, int, str], None]] = None) -> tuple[int, int, int]:
+        """Unlock achievements, optionally capped at ``max_count`` and spaced by ``delay_seconds``.
+
+        Returns ``(newly_unlocked, total, remaining_locked)``. When ``delay_seconds`` > 0,
+        ``StoreStats`` is called after each individual achievement so Steam records
+        distinct unlock timestamps, and waiting aborts promptly when ``should_stop`` triggers.
+        """
         total = self.load_stats()
         if total == 0:
-            return 0, 0
+            return 0, 0, 0
         stats = self._user_stats()
         get_name = self._stats_fn("GetAchievementName", c_char_p, [c_uint32])
         get_state = self._stats_fn("GetAchievement", c_bool, [c_char_p, POINTER(c_bool)])
@@ -317,7 +335,8 @@ class Steamworks:
         store = self._stats_fn("StoreStats", c_bool)
         if not (get_name and set_ach and store):
             raise SteamworksError("Achievement functions are missing in this DLL.")
-        unlocked = 0
+
+        locked: list[bytes] = []
         for index in range(total):
             name = get_name(stats, index)
             if not name:
@@ -326,16 +345,47 @@ class Steamworks:
                 achieved = c_bool(False)
                 if get_state(stats, name, ctypes.byref(achieved)) and achieved.value:
                     continue
-            if set_ach(stats, name):
-                unlocked += 1
-        if unlocked:
-            self.run_callbacks()
-            if not store(stats):
-                time.sleep(0.5)
-                self.run_callbacks()
-                if not store(stats):
-                    raise SteamworksError("StoreStats failed – achievements may not be saved.")
+            locked.append(name)
+
+        if not locked:
+            return 0, total, 0
+
+        batch = locked[:max_count] if max_count > 0 else locked
+        unlocked = 0
+        if delay_seconds <= 0:
+            for name in batch:
+                if should_stop():
+                    break
+                if set_ach(stats, name):
+                    unlocked += 1
+                    if on_unlock is not None:
+                        on_unlock(unlocked, len(batch), name.decode("utf-8", "replace"))
+            if unlocked:
+                self._store_stats(stats, store)
+        else:
+            for idx, name in enumerate(batch):
+                if should_stop():
+                    break
+                if set_ach(stats, name):
+                    unlocked += 1
+                    self._store_stats(stats, store)
+                    if on_unlock is not None:
+                        on_unlock(unlocked, len(batch), name.decode("utf-8", "replace"))
+                if idx + 1 < len(batch):
+                    wait_until = time.monotonic() + delay_seconds
+                    while time.monotonic() < wait_until:
+                        if should_stop():
+                            break
+                        self.run_callbacks()
+                        time.sleep(min(0.25, max(0.0, wait_until - time.monotonic())))
+                    if should_stop():
+                        break
         self.run_callbacks()
+        return unlocked, total, max(0, len(locked) - unlocked)
+
+    def unlock_all_achievements(self) -> tuple[int, int]:
+        """Unlock every achievement at once. Returns (newly_unlocked, total)."""
+        unlocked, total, _ = self.unlock_achievements()
         return unlocked, total
 
 
