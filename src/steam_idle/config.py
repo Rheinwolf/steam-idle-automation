@@ -230,12 +230,23 @@ class Settings:
     name_filter: str = ""           # only titles whose name contains this text
     steam_path: str = ""            # "" = find the Steam folder automatically
 
+    @property
+    def has_web_api(self) -> bool:
+        """True when a Steam Web API key is configured (enables cloud playtimes & full achievement counts)."""
+        return len(self.api_key.strip()) == 32
+
     def validate(self) -> list[str]:
-        """Return a list of problems (empty if everything is fine)."""
+        """Return a list of problems (empty if everything is fine).
+
+        ``api_key`` and ``steam_id`` are optional: when omitted the tool loads the
+        library directly from the local Steam client; when entered they are validated.
+        """
         problems = []
-        if len(self.api_key.strip()) != 32:
+        key = self.api_key.strip()
+        sid = self.steam_id.strip()
+        if key and len(key) != 32:
             problems.append("api_key")
-        if not (self.steam_id.strip().isdigit() and len(self.steam_id.strip()) == 17):
+        if sid and not (sid.isdigit() and len(sid) == 17):
             problems.append("steam_id")
         if self.hours_per_game <= 0:
             problems.append("hours_per_game")

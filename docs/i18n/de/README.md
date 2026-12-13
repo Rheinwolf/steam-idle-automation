@@ -6,7 +6,7 @@
 
 Ein kleines Windows-Tool mit grafischer Oberfläche (Python + Tkinter), das **deine eigene** Steam-Bibliothek abarbeitet und Steam für jedes Spiel Spielzeit zählen lässt – ohne dass das Spiel wirklich startet.
 
-> ⚠️ **Status: Beta (v0.11.0).** Fertige Windows-Programme (Installer & Portable-`.exe`), vollständiger lokaler Bibliotheks-Scan, Spielzeit- & Achievements-Gesamtübersicht, Achievement-Tempo und gemeinsamer Speicherort `Dokumente\Steam Idle Automation` sind fertig. Feinschliff und vollständige Anleitung folgen in v1.0.0 – siehe [Fahrplan](#fahrplan).
+> ⚠️ **Status: Beta (v0.12.0).** Fertige Windows-Programme (Installer & Portable-`.exe`), vollständiger lokaler Bibliotheks-Scan, Spielzeit- & Achievements-Gesamtübersicht, Achievement-Tempo und gemeinsamer Speicherort `Dokumente\Steam Idle Automation` sind fertig. Feinschliff und vollständige Anleitung folgen in v1.0.0 – siehe [Fahrplan](#fahrplan).
 
 ## Was es können wird
 
@@ -21,10 +21,21 @@ Ein kleines Windows-Tool mit grafischer Oberfläche (Python + Tkinter), das **de
 ## Voraussetzungen
 
 - Windows 10 oder 11 (64-Bit)
-- Der Steam-Client, gestartet und angemeldet
-- Ein Steam-Web-API-Key und deine SteamID64 (siehe unten)
+- Der Steam-Client, gestartet und angemeldet *(zum Idlen und Achievements-Freischalten immer erforderlich; dein Steam-Passwort oder Steam Guard wird niemals benötigt)*
+- *(Optional, empfohlen für höchste Genauigkeit)* Ein Steam-Web-API-Key und deine SteamID64 – siehe Vergleich unten
 - *(Nur bei Start aus dem Quellcode statt per `.exe`)* [Python 3.10 oder neuer](https://www.python.org/downloads/) (bei der Installation **„Add python.exe to PATH“** anhaken)
-- `steam_api64.dll` wird jetzt **automatisch** in deinen installierten Steam-Spielen gefunden (du kannst sie bei Bedarf weiterhin manuell neben das Programm kopieren; sie ist **nicht** in diesem Repository enthalten, weil sie Valve gehört)
+- `steam_api64.dll` wird **automatisch** in deinen installierten Steam-Spielen gefunden (du kannst sie bei Bedarf weiterhin manuell neben das Programm kopieren; sie ist **nicht** in diesem Repository enthalten, weil sie Valve gehört)
+
+## Lokal-Modus (ohne API-Key) vs. Steam Web API-Key
+
+| Punkt | ⚡ Nur lokaler Steam-Client (ohne Key) | ✔ Steam Web API-Key + lokaler Cache *(empfohlen)* |
+|---|---|---|
+| **Einrichtung** | Keine – startet sofort, erkennt Account automatisch aus `loginusers.vdf` | Kostenloser Key unter <https://steamcommunity.com/dev/apikey> (kein eingeschränktes Konto) |
+| **Privates Steam-Profil** | ✅ Funktioniert auch bei privaten Spieldetails | ❌ Erfordert *Spieldetails → Öffentlich* |
+| **Bibliothek** | Alle lokal gecachten Spiele, kostenlose Lizenzen, Apps & Tools (`packageinfo.vdf` / `appinfo.vdf`) | Komplette Web API + lokaler Cache kombiniert (kein Titel fehlt) |
+| **Spielzeit-Genauigkeit** | Lokale Spielzeiten auf **diesem PC** (`localconfig.vdf`) | ✅ Echte **Cloud-Spielzeiten** über alle PCs / Steam Deck |
+| **Achievement-Stand vorab** | Nur für Spiele im lokalen `appcache/stats/*.bin`-Cache (andere zeigen `?`) | ✅ Exaktes `freigeschaltet / gesamt` für **alle** Spiele (~3 Sek.), überspringt 100-%-Spiele sofort |
+| **Idlen & Freischalten** | ✅ 100 % identisch (über laufenden Steam-Client + `steam_api64.dll`) | ✅ 100 % identisch (über laufenden Steam-Client + `steam_api64.dll`) |
 
 ## Installation (Schritt für Schritt)
 
@@ -33,9 +44,9 @@ Ein kleines Windows-Tool mit grafischer Oberfläche (Python + Tkinter), das **de
    - **Portable (`SteamIdleAutomation-v…-portable.exe`)** – einzelne `.exe` ohne Installation, oder
    - **Quellcode-ZIP** – entpacken und `start.bat` mit Python starten.
    *(Standardmäßig teilen sich alle Varianten `Dokumente\Steam Idle Automation` für Einstellungen und Fortschritt – unter **Einstellungen** kannst du jederzeit auf Programmordner/Portable, `AppData` oder einen eigenen Ordner wechseln.)*
-2. **API-Key holen:** Öffne <https://steamcommunity.com/dev/apikey>, melde dich an, trage als Domänenname `localhost` ein, akzeptiere die Bedingungen und klicke auf **Registrieren**. Halte den Key geheim.
-3. **SteamID64 finden:** Klicke im Steam-Client oben rechts auf deinen Namen → **Kontodetails**. Die 17-stellige Zahl, die mit `7656119…` beginnt, ist deine SteamID64.
-4. **Starten:** Starte **Steam Idle Automation** (oder doppelklicke auf `start.bat`). Trage API-Key und SteamID64 ein, klicke auf **Speichern**, um deine ganze Bibliothek zu laden, prüfe mit **Test (2 Min.)**, ob Steam das Spiel als laufend anzeigt, und klicke auf **Start**. Du kannst das Fenster jederzeit schließen – laufende Spiele werden sauber beendet, und beim nächsten Start geht es dort weiter, wo du aufgehört hast.
+2. **Sofort starten (ohne API-Key):** Achte darauf, dass Steam läuft und angemeldet ist, und starte **Steam Idle Automation** – deine lokale Steam-Bibliothek lädt sofort automatisch.
+3. *(Optional, für höchste Cloud-Genauigkeit)* **API-Key eintragen:** Öffne <https://steamcommunity.com/dev/apikey>, melde dich an, trage `localhost` als Domänenname ein und klicke auf **Registrieren**. Trag den Key unter **Einstellungen** ein (die 17-stellige SteamID64 wird automatisch erkannt oder steht bei Steam unter **Kontodetails**) und klicke auf **Speichern**.
+4. **Loslegen:** Prüfe mit **Test (2 Min.)**, ob Steam das Spiel als laufend anzeigt, schalte oben zwischen **⏱ Spielzeit** und **🏆 Achievements** um und klicke auf **▶ Start**. Du kannst das Fenster jederzeit schließen – laufende Spiele werden sauber beendet, und beim nächsten Start geht es dort weiter, wo du aufgehört hast.
 
 ## Fahrplan
 
@@ -52,6 +63,7 @@ Ein kleines Windows-Tool mit grafischer Oberfläche (Python + Tkinter), das **de
 | 0.9.0 | Achievement-Tempo (Max. pro Spiel & Abstand in Sek.) und auswählbarer gemeinsamer Speicherort (`Dokumente\Steam Idle Automation`) | ✅ |
 | 0.10.0 | Vollständige Achievements-Übersicht (`freigeschaltet / gesamt`, Fortschrittsbalken, offene & fertige Spiele, Live-Updates) | ✅ |
 | 0.11.0 | Eigenes `Spiele gleichzeitig` für Achievements (Standard 1), unabhängig von Spielzeit | ✅ |
+| 0.12.0 | Optionaler API-Key (sofortiger Lokal-Modus + Vor-/Nachteile-Vergleich, Hybrid-Modus bleibt bei Key aktiv) | ✅ |
 | 1.0.0 | Feinschliff und vollständige Anleitung | ⏳ |
 
 ## Haftungsausschluss

@@ -4,6 +4,17 @@
 
 Todas as alterações relevantes deste projeto são documentadas neste arquivo. O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o projeto usa [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [0.12.0] – 2026-12-13
+
+### Adicionado
+- **Chave de API e SteamID64 opcionais (funciona imediatamente sem configuração):**
+  - Sem chave da Steam Web API, o app detecta automaticamente a conta ativa em `config/loginusers.vdf` (ou `userdata/`), carrega toda a biblioteca do cliente Steam local e lê conquistas em cache de `appcache/stats/*.bin` em <1 s.
+  - Com chave de API preenchida, o **modo híbrido** (Web API + cache local) continua ativo para horas na nuvem em todos os dispositivos e contagem completa de conquistas.
+- Indicador de **Modo ativo**, janela **ℹ️ Prós e contras** nas Configurações e tabela comparativa no `README.md`.
+
+### Alterado
+- A primeira execução sem chave de API não força mais a aba Configurações – a biblioteca local carrega imediatamente.
+
 ## [0.11.0] – 2026-12-13
 
 ### Adicionado

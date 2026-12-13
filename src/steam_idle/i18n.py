@@ -84,11 +84,39 @@ TEXTS = {
         "state_stopped": "■ stopped",
         "state_error": "✖ error",
         "duration_short": "{hours} h {minutes} min",
-        "group_account": "Steam account",
+        "group_account": "Steam account (optional – works without API key too)",
         "group_run": "How to idle",
         "group_extras": "Extras",
-        "hint_api_key": "steamcommunity.com/dev/apikey",
-        "hint_steam_id": "17 digits, starts with 7656…",
+        "hint_api_key": "optional · steamcommunity.com/dev/apikey",
+        "hint_steam_id": "optional · 17 digits, auto-detected from Steam",
+        "api_mode_label": "Active mode",
+        "api_mode_hybrid": "✔ Steam Web API + local cache (most accurate – recommended)",
+        "api_mode_local": "⚡ Local Steam client only (no API key needed)",
+        "api_mode_invalid": "⚠ API key must be 32 characters (or leave empty for local mode)",
+        "compare_modes_btn": "ℹ️ Pros & Cons",
+        "compare_modes_title": "Local Steam mode vs. Steam Web API key",
+        "compare_modes_body": (
+            "1. With Steam Web API key + local cache (recommended when available)\n"
+            "  + Highest accuracy: real cloud playtimes across all PCs / Steam Deck directly from Valve.\n"
+            "  + Complete upfront achievement overview (unlocked / total) for every game in ~3 seconds.\n"
+            "  + Already-100 % games are skipped automatically without launching workers.\n"
+            "  + Still merged with your local Steam cache, so free/unplayed titles are never missed.\n"
+            "  - Requires registering a free API key at steamcommunity.com/dev/apikey (non-limited account).\n"
+            "  - Steam privacy setting 'Game details' must be set to Public.\n\n"
+            "2. Without API key – local Steam client only (similar to SAM)\n"
+            "  + Zero setup: works right away with no API key and no SteamID64.\n"
+            "  + Works even if your Steam profile / Game details are Private.\n"
+            "  + Reads your active account (loginusers.vdf), library (packageinfo/appinfo.vdf),\n"
+            "    local playtimes (localconfig.vdf) and cached achievements (appcache/stats/*.bin) offline.\n"
+            "  + Idling playtime and unlocking achievements work 100 % identically.\n"
+            "  - Playtimes only include what Steam synced locally on this PC (games played only on\n"
+            "    another device may show 0.0 h until synced).\n"
+            "  - Upfront achievement counts are only shown for games already cached in appcache/stats;\n"
+            "    other games show '?' until started once.\n\n"
+            "Important for BOTH modes:\n"
+            "  • The Steam client must be running and logged in to idle playtime or unlock achievements.\n"
+            "  • Your Steam password and Steam Guard code are NEVER requested or needed."
+        ),
         "hint_excluded": "games that are never started",
         "hint_test_appid": "only for the Test button (480 = Spacewar)",
         "hint_language": "applies after a restart",
@@ -114,7 +142,7 @@ TEXTS = {
         "row_filtered": "– filtered out",
         "overall_text": "{percent} %  ·  {done} of {total} titles done  ·  {all} in the library",
         "library_loading": "Loading your library …",
-        "library_missing": "Library not loaded yet – enter your API key and SteamID64 under Settings and click Save.",
+        "library_missing": "Library not loaded yet – make sure Steam is installed (or enter an API key under Settings) and click Reload.",
         "loaded_detail": "{count} titles loaded: {game} games, {free} free, {app} apps/tools, {extra} own AppIDs.",
         "group_library": "Library & data folder",
         "extra_appids": "Own AppIDs",
@@ -238,11 +266,39 @@ TEXTS = {
         "state_stopped": "■ gestoppt",
         "state_error": "✖ Fehler",
         "duration_short": "{hours} Std. {minutes} Min.",
-        "group_account": "Steam-Konto",
+        "group_account": "Steam-Konto (optional – funktioniert auch ohne API-Key)",
         "group_run": "Ablauf",
         "group_extras": "Extras",
-        "hint_api_key": "steamcommunity.com/dev/apikey",
-        "hint_steam_id": "17 Ziffern, beginnt mit 7656…",
+        "hint_api_key": "optional · steamcommunity.com/dev/apikey",
+        "hint_steam_id": "optional · 17 Ziffern, sonst automatisch aus Steam",
+        "api_mode_label": "Aktiver Modus",
+        "api_mode_hybrid": "✔ Steam Web API + lokaler Cache (am genauesten – empfohlen)",
+        "api_mode_local": "⚡ Nur lokaler Steam-Client (kein API-Key nötig)",
+        "api_mode_invalid": "⚠ API-Key muss 32 Zeichen haben (oder leer lassen für Lokal-Modus)",
+        "compare_modes_btn": "ℹ️ Vorteile & Nachteile",
+        "compare_modes_title": "Lokal-Modus (ohne Key) vs. Steam Web API-Key",
+        "compare_modes_body": (
+            "1. Mit Steam Web API-Key + lokalem Cache (empfohlen, wenn vorhanden)\n"
+            "  + Höchste Genauigkeit: echte Cloud-Spielzeiten über alle PCs / Steam Deck direkt von Valve.\n"
+            "  + Vollständiger Achievement-Stand (freigeschaltet / gesamt) für ALLE Spiele vorab in ~3 Sek.\n"
+            "  + Bereits zu 100 % fertige Spiele werden automatisch ohne Worker-Start übersprungen.\n"
+            "  + Wird zusätzlich mit dem lokalen Steam-Cache kombiniert – kein Titel geht verloren.\n"
+            "  - Kostenloser API-Key unter steamcommunity.com/dev/apikey nötig (kein eingeschränktes Konto).\n"
+            "  - Steam-Datenschutz „Spieldetails“ muss auf Öffentlich stehen.\n\n"
+            "2. Ohne API-Key – nur lokaler Steam-Client (ähnlich wie SAM)\n"
+            "  + Keine Einrichtung: startet sofort ohne API-Key und ohne SteamID64.\n"
+            "  + Funktioniert auch bei privatem Steam-Profil (Spieldetails privat).\n"
+            "  + Liest aktiven Account (loginusers.vdf), Bibliothek (packageinfo/appinfo.vdf),\n"
+            "    lokale Spielzeiten (localconfig.vdf) und gecachte Erfolge (appcache/stats/*.bin) rein lokal.\n"
+            "  + Spielzeit-Idlen und Achievements-Freischalten funktionieren 100 % identisch.\n"
+            "  - Spielzeiten zeigen nur den Stand, den Steam lokal auf diesem PC kennt (auf anderen\n"
+            "    Geräten gespielte Titel stehen evtl. bei 0,0 Std.).\n"
+            "  - Achievement-Zahlen vorab nur für Spiele, die Steam schon in appcache/stats zwischengespeichert\n"
+            "    hat; andere zeigen „?“, bis sie einmal gestartet werden.\n\n"
+            "Wichtig für BEIDE Modi:\n"
+            "  • Zum Idlen und Achievements-Freischalten muss der Steam-Client immer laufen und angemeldet sein.\n"
+            "  • Dein Steam-Passwort oder Steam-Guard-Code wird NIEMALS benötigt."
+        ),
         "hint_excluded": "Spiele, die nie gestartet werden",
         "hint_test_appid": "nur für den Test-Knopf (480 = Spacewar)",
         "hint_language": "gilt nach einem Neustart",
@@ -268,7 +324,7 @@ TEXTS = {
         "row_filtered": "– ausgefiltert",
         "overall_text": "{percent} %  ·  {done} von {total} Titeln fertig  ·  {all} in der Bibliothek",
         "library_loading": "Lade deine Bibliothek …",
-        "library_missing": "Bibliothek noch nicht geladen – trag unter Einstellungen API-Key und SteamID64 ein und klick auf Speichern.",
+        "library_missing": "Bibliothek noch nicht geladen – stelle sicher, dass Steam installiert ist (oder trag einen API-Key ein) und klicke auf Neu laden.",
         "loaded_detail": "{count} Titel geladen: {game} Spiele, {free} kostenlose, {app} Apps/Werkzeuge, {extra} eigene AppIDs.",
         "group_library": "Bibliothek & Speicherort",
         "extra_appids": "Eigene AppIDs",
