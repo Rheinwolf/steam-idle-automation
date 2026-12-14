@@ -4,6 +4,12 @@
 
 Toutes les modifications notables de ce projet sont documentées dans ce fichier. Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le projet utilise le [versionnage sémantique](https://semver.org/lang/fr/).
 
+## [0.26.0] – 2026-12-14
+
+### Ajouté
+- **Menu contextuel clic droit pour ignorer manuellement un paquet (`src/steam_idle/app.py`, `src/steam_idle/virtual_table.py`) :**
+  - Clic droit sur n’importe quelle ligne de **🎁 Free Packages** pour **⏭ Ignorer le paquet** (ou annuler), ouvrir la page Steam ou copier AppID/SubID ; prend effet en direct même pendant un cooldown et s’affiche sous **👤 Ignoré manuellement** dans **`X ignorés ↗`**.
+
 ## [0.25.1] – 2026-12-14
 
 ### Amélioré

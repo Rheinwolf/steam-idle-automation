@@ -4,6 +4,14 @@
 
 Alle wichtigen Änderungen an diesem Projekt werden in dieser Datei dokumentiert. Das Format folgt [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), und das Projekt verwendet [Semantic Versioning](https://semver.org/lang/de/).
 
+## [0.26.0] – 2026-12-14
+
+### Hinzugefügt
+- **Rechtsklick-Kontextmenü zum manuellen Überspringen bei Free Packages (`src/steam_idle/app.py`, `src/steam_idle/virtual_table.py`, `src/steam_idle/freepackages.py`):**
+  - Ein Rechtsklick auf eine beliebige Zeile in **🎁 Free Packages** markiert das Paket sofort und öffnet ein dunkles Steam-Kontextmenü mit **⏭ Paket überspringen** (bzw. **↻ Überspringen rückgängig machen**), **🌐 Steam-Store-Seite öffnen** und **📋 AppID / SubID kopieren**.
+  - **Wirkt live – sogar während eines laufenden Cooldowns:** Ein Thread-sicheres Live-Overlay synchronisiert manuell übersprungene Pakete sofort in die aktive Pipeline und die Cooldown-Probes, ohne stoppen oder neu starten zu müssen.
+  - **Eigene Kategorie „👤 Manuell übersprungen“ (`SKIP_CAT_MANUAL`):** Dauerhaft in `claimed_free.json` gespeichert, in der Haupttabelle klar als *Übersprungen – Manuell übersprungen* angezeigt und im klickbaren **`X übersprungen ↗`**-Fenster mit eigenem Filter & **↻ Erneut versuchen** sichtbar.
+
 ## [0.25.1] – 2026-12-14
 
 ### Verbessert

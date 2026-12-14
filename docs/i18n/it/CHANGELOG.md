@@ -4,6 +4,12 @@
 
 Tutte le modifiche rilevanti a questo progetto sono documentate in questo file. Il formato segue [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/) e il progetto usa il [Versionamento Semantico](https://semver.org/lang/it/).
 
+## [0.26.0] – 2026-12-14
+
+### Aggiunto
+- **Menu contestuale con clic destro per saltare pacchetti manualmente (`src/steam_idle/app.py`, `src/steam_idle/virtual_table.py`):**
+  - Clic destro su qualsiasi riga di **🎁 Free Packages** per **⏭ Salta pacchetto** (o annulla), aprire la pagina Steam o copiare AppID/SubID; ha effetto immediato anche durante un cooldown e appare come **👤 Saltato manualmente** in **`X saltati ↗`**.
+
 ## [0.25.1] – 2026-12-14
 
 ### Migliorato

@@ -6,7 +6,7 @@
 
 Uma pequena ferramenta para Windows com interface gráfica (Python + Tkinter) que percorre a **sua própria** biblioteca Steam e faz o Steam contar tempo de jogo para cada jogo – sem realmente iniciar o jogo.
 
-> ⚠️ **Status: beta (v0.25.1).** Executáveis Windows (instalador e `.exe` portátil), biblioteca local completa, visões gerais de horas e conquistas, ritmo de conquistas e pasta compartilhada prontos. Acabamento e manual completo vêm na v1.0.0 – veja o [Roteiro](#roteiro).
+> ⚠️ **Status: beta (v0.26.0).** Executáveis Windows (instalador e `.exe` portátil), biblioteca local completa, visões gerais de horas e conquistas, ritmo de conquistas e pasta compartilhada prontos. Acabamento e manual completo vêm na v1.0.0 – veja o [Roteiro](#roteiro).
 
 ## O que ela fará
 
@@ -76,6 +76,7 @@ Uma pequena ferramenta para Windows com interface gráfica (Python + Tkinter) qu
 | 0.24.0 | **Log de depuração contínuo (`debug_log.py`):** 3 níveis (**Desativado** / **Apenas importante** / **Tudo** incl. `worker --debug`, HTTP/CDP/pool/exceções) em um `steam_idle.log` contínuo com linhas em branco a cada reinício, ocultação de segredos e barra rápida em **📜 Log** | ✅ |
 | 0.25.0 | **Pulo automático após 3 rejeições fora de cooldown e diálogo «Pulados ↗» clicável:** Pula pacotes bloqueados/regionais após 3 rejeições confirmadas (sondas rotativas), salva motivos em `claimed_free.json` e torna **`X pulados ↗`** clicável sob **Adicionados** (filtro, busca, link Steam e **↻ Tentar novamente**) | ✅ |
 | 0.25.1 | **Barras de rolagem sempre visíveis e maiores:** Altura mínima de 10 % (`virtual_table.py`) mesmo em 25.000–100.000+ linhas, estilo azul-aço permanente de ~19 px com pegada, sem cortes e barra fixa em **📜 Log** | ✅ |
+| 0.26.0 | **Menu de contexto para pular manualmente:** Botão direito em qualquer linha de **🎁 Free Packages** para pular/desfazer, abrir Steam ou copiar ID — funciona ao vivo mesmo em cooldown e aparece como **👤 Pulado manualmente** em **`X pulados ↗`** | ✅ |
 | 1.0.0 | Acabamento e manual completo | ⏳ |
 
 ## Aviso legal

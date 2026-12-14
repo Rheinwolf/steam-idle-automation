@@ -4,6 +4,12 @@
 
 本项目的所有重要变更都记录在此文件中。格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，项目采用[语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [0.26.0] – 2026-12-14
+
+### 新增
+- **Free Packages 右键手动跳过菜单 (`src/steam_idle/app.py`, `src/steam_idle/virtual_table.py`)：**
+  - 在 **🎁 Free Packages** 列表中右键任意行即可 **⏭ 跳过此包**（或撤销）、打开 Steam 商店页或复制 AppID/SubID；即使在冷却期间也能实时生效，并在 **`X 已跳过 ↗`** 窗口中显示为 **👤 手动跳过**。
+
 ## [0.25.1] – 2026-12-14
 
 ### 改进

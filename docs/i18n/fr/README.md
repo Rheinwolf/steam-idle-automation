@@ -6,7 +6,7 @@
 
 Un petit outil Windows avec interface graphique (Python + Tkinter) qui parcourt **votre propre** bibliothèque Steam et laisse Steam comptabiliser du temps de jeu pour chaque jeu – sans réellement lancer le jeu.
 
-> ⚠️ **Statut : bêta (v0.25.1).** Exécutables Windows (installateur et `.exe` portable), analyse locale complète, vues d'ensemble temps de jeu & succès, cadence des succès et dossier partagé prêts. Les finitions et le manuel complet suivront dans la v1.0.0 – voir la [Feuille de route](#feuille-de-route).
+> ⚠️ **Statut : bêta (v0.26.0).** Exécutables Windows (installateur et `.exe` portable), analyse locale complète, vues d'ensemble temps de jeu & succès, cadence des succès et dossier partagé prêts. Les finitions et le manuel complet suivront dans la v1.0.0 – voir la [Feuille de route](#feuille-de-route).
 
 ## Ce qu'il fera
 
@@ -76,6 +76,7 @@ Un petit outil Windows avec interface graphique (Python + Tkinter) qui parcourt 
 | 0.24.0 | **Journal de débogage continu (`debug_log.py`) :** 3 niveaux (**Désactivé** / **Important uniquement** / **Tout** incl. `worker --debug`, HTTP/CDP/pool/crashs) dans un `steam_idle.log` continu avec lignes vides à chaque redémarrage, masquage des secrets et barre rapide **📜 Journal** | ✅ |
 | 0.25.0 | **Ignorer auto après 3 rejets hors cooldown et fenêtre « Ignorés ↗ » cliquable :** Ignore automatiquement les paquets bloqués/régionaux après 3 rejets confirmés (sondes rotatives), enregistre les motifs dans `claimed_free.json` et rend **`X ignorés ↗`** cliquable sous **Ajoutés** (filtre, recherche, lien Steam & **↻ Réessayer**) | ✅ |
 | 0.25.1 | **Barres de défilement toujours visibles et plus grandes :** Hauteur minimale de 10 % (`virtual_table.py`) même sur 25 000–100 000+ lignes, style bleu acier permanent de ~19 px avec stries, sans rognage et barre fixe dans **📜 Journal** | ✅ |
+| 0.26.0 | **Menu contextuel pour ignorer manuellement :** Clic droit sur une ligne de **🎁 Free Packages** pour ignorer/annuler, ouvrir Steam ou copier l’ID — actif en direct même pendant un cooldown et affiché sous **👤 Ignoré manuellement** dans **`X ignorés ↗`** | ✅ |
 | 1.0.0 | Finitions et manuel complet | ⏳ |
 
 ## Avertissement

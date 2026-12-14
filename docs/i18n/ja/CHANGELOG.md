@@ -4,6 +4,12 @@
 
 このプロジェクトの主な変更はすべてこのファイルに記録されます。形式は [Keep a Changelog](https://keepachangelog.com/ja/1.1.0/) に従い、[セマンティック バージョニング](https://semver.org/lang/ja/) を採用しています。
 
+## [0.26.0] – 2026-12-14
+
+### 追加
+- **Free Packages の右クリック手動スキップメニュー (`src/steam_idle/app.py`, `src/steam_idle/virtual_table.py`):**
+  - 任意の行を右クリックして **⏭ パッケージをスキップ**（または解除）、Steamストアを開く、AppID/SubIDコピーが可能。クールダウン中でも即時反映され、**`X スキップ ↗`** 一覧に **👤 手動スキップ** として表示されます。
+
 ## [0.25.1] – 2026-12-14
 
 ### 改善
