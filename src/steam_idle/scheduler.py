@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+import hashlib
 import heapq
-import re
 import os
+import random
+import re
 import subprocess
 import sys
 import tempfile
@@ -12,9 +14,21 @@ import threading
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Callable, Iterable, Optional
+from typing import Callable, Iterable, Mapping, Optional
 
-from .config import STEAM_PARALLEL_LIMIT, Settings, save_done
+from .config import (
+    ACH_ORDER_LEAST,
+    ACH_ORDER_MOST,
+    ACH_ORDER_MOST_OPEN,
+    ACH_ORDER_NAME_ASC,
+    ACH_ORDER_NAME_DESC,
+    ACH_ORDER_PROGRESS,
+    ACH_ORDER_RANDOM,
+    STEAM_PARALLEL_LIMIT,
+    Settings,
+    normalize_achievements_order,
+    save_done,
+)
 from .debug_log import LVL_DEBUG, LVL_INFO, LVL_WARN, dlog_debug, dlog_error, dlog_info, dlog_warn, get_logger, is_debug_all
 from .library import Game
 from .steamworks import environment_for
@@ -151,7 +165,83 @@ def select_games(games: Iterable[Game], done: set[int], settings: Settings) -> S
     return selection
 
 
-def select_achievement_games(games: Iterable[Game], done: set[int], settings: Settings) -> Selection:
+class _ReverseText:
+    """Comparable wrapper that orders strings in descending lexicographical order."""
+
+    __slots__ = ("value",)
+
+    def __init__(self, value: str) -> None:
+        self.value = value
+
+    def __lt__(self, other: object) -> bool:
+        if not isinstance(other, _ReverseText):
+            return NotImplemented
+        return self.value > other.value
+
+    def __gt__(self, other: object) -> bool:
+        if not isinstance(other, _ReverseText):
+            return NotImplemented
+        return self.value < other.value
+
+    def __le__(self, other: object) -> bool:
+        if not isinstance(other, _ReverseText):
+            return NotImplemented
+        return self.value >= other.value
+
+    def __ge__(self, other: object) -> bool:
+        if not isinstance(other, _ReverseText):
+            return NotImplemented
+        return self.value <= other.value
+
+    def __eq__(self, other: object) -> bool:
+        if not isinstance(other, _ReverseText):
+            return NotImplemented
+        return self.value == other.value
+
+
+def achievement_sort_key(
+    appid: int,
+    name: str,
+    unlocked: int,
+    total: Optional[int],
+    order: str,
+    *,
+    random_seed: Optional[int] = None,
+) -> tuple:
+    """Return a consistent sort key for both the Achievements queue and overview table."""
+    mode = normalize_achievements_order(order)
+    low = name.lower()
+    if mode == ACH_ORDER_NAME_ASC:
+        return (low, appid)
+    if mode == ACH_ORDER_NAME_DESC:
+        return (_ReverseText(low), appid)
+    if mode == ACH_ORDER_RANDOM:
+        seed = 0 if random_seed is None else int(random_seed)
+        digest = hashlib.blake2b(f"{seed}:{appid}".encode("ascii"), digest_size=8).digest()
+        return (digest, appid)
+    if mode == ACH_ORDER_MOST:
+        if total is not None and total > 0:
+            return (0, -total, -unlocked, low, appid)
+        return (1, 0, 0, low, appid)
+    if mode == ACH_ORDER_LEAST:
+        if total is not None and total > 0:
+            return (0, total, -unlocked, low, appid)
+        return (1, 0, 0, low, appid)
+    if mode == ACH_ORDER_MOST_OPEN:
+        if total is not None and total > 0:
+            return (0, -max(0, total - unlocked), -total, low, appid)
+        return (1, 0, 0, low, appid)
+    # Default: ACH_ORDER_PROGRESS – closest to 100 % first, then A–Z
+    return (-(unlocked / total) if total is not None and total > 0 else 0.0, low, appid)
+
+
+def select_achievement_games(
+    games: Iterable[Game],
+    done: set[int],
+    settings: Settings,
+    *,
+    random_seed: Optional[int] = None,
+) -> Selection:
     """Achievements mode: every game with open achievements that is not excluded or already done."""
     selection = Selection()
     excluded = set(settings.excluded)
@@ -167,10 +257,16 @@ def select_achievement_games(games: Iterable[Game], done: set[int], settings: Se
             selection.skipped[SKIP_NO_STATS].append(game)
         else:
             selection.todo.append(game)
-    selection.todo.sort(key=lambda g: (
-        -(g.achievements_unlocked / g.achievements_total) if g.achievements_total else 0.0,
-        g.name.lower(),
-    ))
+    order = normalize_achievements_order(settings.achievements_order)
+    seed = random_seed
+    if order == ACH_ORDER_RANDOM and seed is None:
+        seed = random.randrange(1, 2**31)
+    selection.todo.sort(
+        key=lambda g: achievement_sort_key(
+            g.appid, g.name, g.achievements_unlocked, g.achievements_total,
+            order, random_seed=seed,
+        )
+    )
     return selection
 
 
@@ -439,11 +535,19 @@ class Scheduler:
         with self._lock:
             return bool(self.watch_mode and not self.jobs and not self.pending and not self._stop.is_set())
 
-    def enqueue_games(self, games: Iterable[Game]) -> list[Game]:
+    def enqueue_games(
+        self,
+        games: Iterable[Game],
+        *,
+        sort_order: Optional[str] = None,
+        random_seed: Optional[int] = None,
+    ) -> list[Game]:
         """Append newly discovered games into the live queue and wake Standby immediately.
 
         Skips AppIDs that are already running, pending, done, or were already queued during
         this scheduler run (prevents re-spinning sliced/errored titles in a tight loop).
+        When ``sort_order`` is provided (Achievements mode), re-sorts ``self.pending`` so
+        newly discovered games slot into the active ordering right away.
         """
         added: list[Game] = []
         with self._lock:
@@ -458,6 +562,15 @@ class Scheduler:
                 self.pending.append(game)
                 added.append(game)
             if added:
+                if sort_order is not None:
+                    order = normalize_achievements_order(sort_order)
+                    seed = random.randrange(1, 2**31) if (order == ACH_ORDER_RANDOM and random_seed is None) else random_seed
+                    self.pending.sort(
+                        key=lambda g: achievement_sort_key(
+                            g.appid, g.name, g.achievements_unlocked, g.achievements_total,
+                            order, random_seed=seed,
+                        )
+                    )
                 self.total += len(added)
                 self._standby_cleanup_flushed = False
         if added:
@@ -466,6 +579,30 @@ class Scheduler:
             self._wake.set()
             self._notify()
         return added
+
+    def reorder_pending(
+        self,
+        order: str,
+        *,
+        random_seed: Optional[int] = None,
+        games_by_id: Optional[Mapping[int, Game]] = None,
+    ) -> int:
+        """Live re-sort waiting games in ``self.pending`` without interrupting active jobs."""
+        mode = normalize_achievements_order(order)
+        seed = random.randrange(1, 2**31) if (mode == ACH_ORDER_RANDOM and random_seed is None) else random_seed
+        with self._lock:
+            if games_by_id:
+                self.pending = [games_by_id.get(g.appid, g) for g in self.pending]
+            self.pending.sort(
+                key=lambda g: achievement_sort_key(
+                    g.appid, g.name, g.achievements_unlocked, g.achievements_total,
+                    mode, random_seed=seed,
+                )
+            )
+            count = len(self.pending)
+        dlog_debug("sched", f"Reordered {count} pending game(s) in mode={self.mode} -> order={mode}")
+        self._notify()
+        return count
 
     def flush_completed_deltas(self) -> tuple[dict[int, float], dict[int, int]]:
         """Atomically read and clear completed playtime/unlock deltas after a fresh library merge."""

@@ -9,7 +9,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from steam_idle.config import Settings  # noqa: E402
+from steam_idle.config import (ACH_ORDER_LEAST, ACH_ORDER_MOST, ACH_ORDER_NAME_ASC,  # noqa: E402
+                               ACH_ORDER_NAME_DESC, ACH_ORDER_RANDOM, Settings)
 from steam_idle.library import (KIND_APP, KIND_EXTRA, KIND_FREE, KIND_GAME, STEAMID64_BASE, Game,  # noqa: E402
                                 apply_achievement_progress, detect_local_steam_id, fetch_library,
                                 find_steam_folder, installed_apps, library_folders,
@@ -19,7 +20,8 @@ from steam_idle.library import (KIND_APP, KIND_EXTRA, KIND_FREE, KIND_GAME, STEA
 from steam_idle.progress import (ROW_DONE, ROW_EXCLUDED, ROW_FILTERED, ROW_NO_ACHIEVEMENTS,  # noqa: E402
                                  ROW_OPEN, ROW_RUNNING, ROW_WAITING, build_achievement_view,
                                  build_view)
-from steam_idle.scheduler import JobView, SKIP_FILTERED, Snapshot, passes_filter, select_games  # noqa: E402
+from steam_idle.scheduler import (JobView, SKIP_FILTERED, Snapshot, passes_filter,  # noqa: E402
+                                  select_achievement_games, select_games)
 
 
 def _bvdf(data: dict, strtab: list[str] | None = None) -> bytes:
@@ -307,6 +309,49 @@ class ViewTests(unittest.TestCase):
         self.assertEqual((view.counted, view.done), (4, 1))
         self.assertEqual((view.unlocked_total, view.achievements_total), (29, 45))
         self.assertAlmostEqual(view.fraction, (0.6 + 0.75 + 1.0 + 0.3) / 4)
+
+    def test_achievement_view_respects_order_and_live_pending_queue(self):
+        games = [
+            Game(1, "Charlie", achievements_unlocked=0, achievements_total=50),
+            Game(2, "Alpha", achievements_unlocked=0, achievements_total=10),
+            Game(3, "Bravo", achievements_unlocked=0, achievements_total=500),
+            Game(4, "Done Game", achievements_unlocked=5, achievements_total=5),
+        ]
+        # Idle view sorted by most_achievements -> Bravo (500), Charlie (50), Alpha (10), then Done Game
+        s_most = Settings(excluded=[], achievements_order=ACH_ORDER_MOST)
+        v_most = build_achievement_view(games, s_most, set())
+        self.assertEqual([r.appid for r in v_most.rows], [3, 1, 2, 4])
+
+        # Idle view sorted by least_achievements -> Alpha (10), Charlie (50), Bravo (500), then Done Game
+        s_least = Settings(excluded=[], achievements_order=ACH_ORDER_LEAST)
+        v_least = build_achievement_view(games, s_least, set())
+        self.assertEqual([r.appid for r in v_least.rows], [2, 1, 3, 4])
+
+        # Idle view sorted by name_asc / name_desc
+        v_az = build_achievement_view(games, Settings(excluded=[], achievements_order=ACH_ORDER_NAME_ASC), set())
+        self.assertEqual([r.appid for r in v_az.rows[:3]], [2, 3, 1])
+        v_za = build_achievement_view(games, Settings(excluded=[], achievements_order=ACH_ORDER_NAME_DESC), set())
+        self.assertEqual([r.appid for r in v_za.rows[:3]], [1, 3, 2])
+
+        # Random with same seed matches select_achievement_games 1:1
+        s_rand = Settings(excluded=[], achievements_order=ACH_ORDER_RANDOM)
+        sel_rand = select_achievement_games(games, set(), s_rand, random_seed=777)
+        v_rand = build_achievement_view(games, s_rand, set(), random_seed=777)
+        self.assertEqual([r.appid for r in v_rand.rows[:3]], [g.appid for g in sel_rand.todo])
+
+        # Active view: ROW_WAITING preserves exact snapshot.pending order (e.g. [1, 3, 2])
+        snap = Snapshot(
+            running=[],
+            pending=[games[0], games[2], games[1]],  # 1, 3, 2
+            history=[],
+            finished=0,
+            total=3,
+            remaining_seconds=45.0,
+        )
+        v_active = build_achievement_view(games, s_most, set(), snapshot=snap, active=True)
+        self.assertEqual([(r.appid, r.state) for r in v_active.rows], [
+            (1, ROW_WAITING), (3, ROW_WAITING), (2, ROW_WAITING), (4, ROW_DONE),
+        ])
 
 
 if __name__ == "__main__":

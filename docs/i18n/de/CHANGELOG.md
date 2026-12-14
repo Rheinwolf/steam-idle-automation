@@ -4,6 +4,19 @@
 
 Alle wichtigen Änderungen an diesem Projekt werden in dieser Datei dokumentiert. Das Format folgt [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), und das Projekt verwendet [Semantic Versioning](https://semver.org/lang/de/).
 
+## [0.27.0] – 2026-12-14
+
+### Hinzugefügt
+- **Einstellbare Reihenfolge für Achievements-Übersicht & Freischaltung (`src/steam_idle/config.py`, `src/steam_idle/scheduler.py`, `src/steam_idle/progress.py`, `src/steam_idle/app.py`):**
+  - Neues **Reihenfolge**-Dropdown direkt über der **🏆 Achievements**-Tabelle (und synchronisiert in **Einstellungen → Extras**), dauerhaft als `achievements_order` in `config.json` gespeichert, mit **7 Sortiermodi**:
+    - **📈 Fortschritt (fast fertig zuerst)** *(Standard)*
+    - **🏆 Meiste Erfolge zuerst (meiste → wenigste)** – meiste Trophäen pro Spiel absteigend
+    - **🏆 Wenigste Erfolge zuerst (wenigste → meiste)**
+    - **🎯 Meiste offene Erfolge zuerst**
+    - **🔤 Name (A → Z)** und **🔤 Name (Z → A)**
+    - **🎲 Zufällig** – stabil ohne Flackern beim Aktualisieren, inkl. eigenem **🔀 Neu mischen**-Button
+  - **Live-Umsortierung & exakte Synchronisation:** Eine Änderung (oder Klick auf **🔀 Neu mischen**) aktualisiert sofort Übersichtstabelle, Warteschlangen-Vorschau und eine **bereits laufende** Achievements-Warteschlange (`Scheduler.reorder_pending`), ohne laufende Spiele zu unterbrechen; neu erkannte Spiele sortieren sich automatisch an der passenden Stelle ein.
+
 ## [0.26.2] – 2026-12-14
 
 ### Behoben

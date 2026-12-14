@@ -4,6 +4,19 @@
 
 Alle noemenswaardige wijzigingen in dit project worden in dit bestand vastgelegd. Het formaat volgt [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/) en het project gebruikt [Semantic Versioning](https://semver.org/lang/nl/).
 
+## [0.27.0] – 2026-12-14
+
+### Toegevoegd
+- **Instelbare volgorde voor prestatie-overzicht en ontgrendeling (`src/steam_idle/config.py`, `src/steam_idle/scheduler.py`, `src/steam_idle/progress.py`, `src/steam_idle/app.py`):**
+  - Nieuwe keuzelijst **Volgorde** direct boven de tabel **🏆 Achievements** (gesynchroniseerd in **Instellingen → Extra's**), opgeslagen als `achievements_order` in `config.json`, met **7 sorteerstanden**:
+    - **📈 Voortgang (dichtst bij 100 %)** *(standaard)*
+    - **🏆 Meeste achievements eerst (hoog → laag)**
+    - **🏆 Minste achievements eerst (laag → hoog)**
+    - **🎯 Meeste open achievements eerst**
+    - **🔤 Naam (A → Z)** en **🔤 Naam (Z → A)**
+    - **🎲 Willekeurig** – stabiel bij verversen met een eigen **🔀 Opnieuw schudden**-knop
+  - **Live hersorteren en exacte synchronisatie:** Het wijzigen van de volgorde werkt meteen de tabel, wachtrij-voorvertoning en elke **lopende** achievements-wachtrij bij (`Scheduler.reorder_pending`) zonder actieve spellen te onderbreken.
+
 ## [0.26.2] – 2026-12-14
 
 ### Opgelost
