@@ -1,0 +1,320 @@
+import 'dart:convert';
+import 'dart:io';
+
+import '../models.dart';
+import 'config_store.dart';
+
+class FreeCacheLoadResult {
+  const FreeCacheLoadResult({
+    required this.packages,
+    required this.skippedCount,
+    required this.claimedHistoryCount,
+  });
+
+  final List<PreviewFreePackage> packages;
+  final int skippedCount;
+  final int claimedHistoryCount;
+}
+
+class ClaimOutcome {
+  const ClaimOutcome(this.status, this.detail, {this.resolvedSubId});
+
+  /// 'ok' | 'owned' | 'rate_limited' | 'auth_error' | 'skipped' | 'error'
+  final String status;
+  final String detail;
+  final int? resolvedSubId;
+}
+
+/// Pure-Dart Free Packages cache loader & Steam Store `AddFreeLicense` client.
+/// 100% compatible with v1.2.1's `free_cache.json` and `claimed_free.json`.
+class FreePackagesService {
+  static Future<FreeCacheLoadResult> loadCachedPackages(
+    String dataDir,
+    Set<int> ownedAppIds,
+  ) async {
+    final cacheFile = File('$dataDir${Platform.pathSeparator}free_cache.json');
+    final claimedFile = File('$dataDir${Platform.pathSeparator}claimed_free.json');
+
+    final claimedAppIds = <int>{};
+    final claimedSubIds = <int>{};
+    final skippedReasons = <String, String>{};
+
+    if (await claimedFile.exists()) {
+      try {
+        final raw = jsonDecode(await claimedFile.readAsString());
+        if (raw is Map<String, dynamic>) {
+          for (final a in (raw['appids'] as List? ?? const [])) {
+            final id = int.tryParse(a.toString());
+            if (id != null) claimedAppIds.add(id);
+          }
+          for (final s in (raw['subids'] as List? ?? const [])) {
+            final id = int.tryParse(s.toString());
+            if (id != null) claimedSubIds.add(id);
+          }
+          final sk = raw['skipped'];
+          if (sk is Map) {
+            for (final e in sk.entries) {
+              final val = e.value;
+              if (val is Map && val['reason'] != null) {
+                skippedReasons[e.key.toString()] = val['reason'].toString();
+              } else {
+                skippedReasons[e.key.toString()] = val.toString();
+              }
+            }
+          }
+        }
+      } catch (_) {}
+    }
+
+    if (!await cacheFile.exists()) {
+      return FreeCacheLoadResult(
+        packages: const [],
+        skippedCount: skippedReasons.length,
+        claimedHistoryCount: claimedAppIds.length,
+      );
+    }
+
+    final pkgs = <PreviewFreePackage>[];
+    try {
+      final raw = jsonDecode(await cacheFile.readAsString());
+      final itemsMap = (raw is Map<String, dynamic>) ? raw['items'] : null;
+      final achCounts = (raw is Map<String, dynamic> && raw['achievement_counts'] is Map)
+          ? (raw['achievement_counts'] as Map)
+          : const <String, dynamic>{};
+
+      if (itemsMap is Map) {
+        for (final entry in itemsMap.entries) {
+          final v = entry.value;
+          if (v is! Map) continue;
+          final appid = int.tryParse((v['appid'] ?? '').toString()) ?? 0;
+          final subid = int.tryParse((v['subid'] ?? '').toString()) ?? 0;
+          if (appid <= 0 && subid <= 0) continue;
+
+          final name = (v['name'] ?? 'App $appid').toString();
+          var ach = int.tryParse((v['achievements'] ?? '').toString()) ?? 0;
+          if (ach <= 0 && appid > 0 && achCounts['$appid'] != null) {
+            ach = int.tryParse(achCounts['$appid'].toString()) ?? 0;
+          }
+          final itemType = (v['item_type'] ?? '').toString().toLowerCase();
+          final isDemo = itemType == 'demo' || name.toLowerCase().contains(' demo');
+
+          final key = appid > 0 ? 'app:$appid' : 'sub:$subid';
+          var state = FreePkgState.waiting;
+          var detail = ach > 0 ? '$ach Achievements • Steam Store' : 'Steam Store';
+
+          if (skippedReasons.containsKey(key)) {
+            state = FreePkgState.skipped;
+            detail = skippedReasons[key]!;
+          } else if ((appid > 0 && (ownedAppIds.contains(appid) || claimedAppIds.contains(appid))) ||
+              (subid > 0 && claimedSubIds.contains(subid))) {
+            state = FreePkgState.claimed;
+            detail = 'Bereits in Bibliothek';
+          }
+
+          pkgs.add(PreviewFreePackage(
+            appid: appid,
+            subid: subid,
+            name: name,
+            achievements: ach,
+            isDemo: isDemo,
+            state: state,
+            detail: detail,
+          ));
+        }
+      }
+    } catch (_) {}
+
+    // Sort: waiting items with most achievements first, then claimed/skipped below
+    pkgs.sort((a, b) {
+      final sa = a.state == FreePkgState.waiting ? 0 : 1;
+      final sb = b.state == FreePkgState.waiting ? 0 : 1;
+      if (sa != sb) return sa.compareTo(sb);
+      final ac = b.achievements.compareTo(a.achievements);
+      if (ac != 0) return ac;
+      return a.name.toLowerCase().compareTo(b.name.toLowerCase());
+    });
+
+    return FreeCacheLoadResult(
+      packages: pkgs,
+      skippedCount: skippedReasons.length,
+      claimedHistoryCount: claimedAppIds.length,
+    );
+  }
+
+  /// Resolves a free SubID from the Steam Store page and sends `AddFreeLicense`.
+  static Future<ClaimOutcome> claimPackage(
+    PreviewFreePackage pkg,
+    AppConfig cfg,
+  ) async {
+    if (!cfg.hasFreeSession) {
+      return const ClaimOutcome('auth_error', 'Keine Steam-Web-Session konfiguriert');
+    }
+
+    final cookieHeader =
+        'sessionid=${cfg.freeSessionId}; steamLoginSecure=${cfg.freeSteamLoginSecure}; birthtime=631152001; lastagecheckage=1-0-1990; wants_mature_content=1';
+
+    final client = HttpClient()..connectionTimeout = const Duration(seconds: 10);
+    try {
+      var subid = pkg.subid;
+      if (subid <= 0 && pkg.appid > 0) {
+        final storeUri = Uri.https('store.steampowered.com', '/app/${pkg.appid}/');
+        final sReq = await client.getUrl(storeUri);
+        sReq.headers.set(HttpHeaders.cookieHeader, cookieHeader);
+        sReq.headers.set(HttpHeaders.userAgentHeader, 'Mozilla/5.0');
+        final sResp = await sReq.close().timeout(const Duration(seconds: 12));
+        final html = await sResp.transform(utf8.decoder).join();
+        if (sResp.statusCode == 429) {
+          return const ClaimOutcome('rate_limited', 'HTTP 429 (Store-Rate-Limit)');
+        }
+        if (html.contains('game_area_already_owned')) {
+          return const ClaimOutcome('owned', 'Bereits in Steam-Bibliothek');
+        }
+        final m = RegExp(r'AddFreeLicense\(\s*(\d+)').firstMatch(html);
+        if (m == null) {
+          return const ClaimOutcome('skipped', 'Kein kostenloser SubID auf Store-Seite');
+        }
+        subid = int.tryParse(m.group(1)!) ?? 0;
+      }
+
+      if (subid <= 0) {
+        return const ClaimOutcome('skipped', 'Fehlende SubID');
+      }
+
+      final uri = Uri.https('store.steampowered.com', '/checkout/addfreelicense');
+      final req = await client.postUrl(uri);
+      req.headers.set(HttpHeaders.cookieHeader, cookieHeader);
+      req.headers.set(HttpHeaders.contentTypeHeader, 'application/x-www-form-urlencoded');
+      req.headers.set(HttpHeaders.userAgentHeader, 'Mozilla/5.0');
+      req.write('action=add_to_cart&sessionid=${Uri.encodeQueryComponent(cfg.freeSessionId)}&subid=$subid');
+
+      final resp = await req.close().timeout(const Duration(seconds: 12));
+      final body = await resp.transform(utf8.decoder).join();
+
+      if (resp.statusCode == 401 || resp.statusCode == 403 || body.contains('/login/')) {
+        return const ClaimOutcome('auth_error', 'Steam-Web-Session abgelaufen');
+      }
+      if (resp.statusCode == 429 || resp.statusCode == 500) {
+        return ClaimOutcome('rate_limited', 'HTTP ${resp.statusCode} (Cooldown / abgelehnt)', resolvedSubId: subid);
+      }
+      if (resp.statusCode == 200 &&
+          (body.contains('add_free_content_success') || body.contains('added to your account'))) {
+        return ClaimOutcome('ok', 'SubID $subid hinzugefügt', resolvedSubId: subid);
+      }
+      if (body.contains('already in your Steam library') || body.contains('bereits in Ihrer Steam-Bibliothek')) {
+        return ClaimOutcome('owned', 'Bereits in Bibliothek', resolvedSubId: subid);
+      }
+      return ClaimOutcome('rate_limited', 'HTTP ${resp.statusCode} (Cooldown möglich)', resolvedSubId: subid);
+    } catch (e) {
+      return ClaimOutcome('error', 'Netzwerkfehler: $e');
+    } finally {
+      client.close(force: true);
+    }
+  }
+
+  /// Persists a claimed or skipped package into `claimed_free.json` (compatible with v1.2.1).
+  static Future<void> recordHistory({
+    required String dataDir,
+    required PreviewFreePackage pkg,
+    required bool claimed,
+    String reason = '',
+    String category = 'manual',
+  }) async {
+    if (dataDir.isEmpty) return;
+    final file = File('$dataDir${Platform.pathSeparator}claimed_free.json');
+    try {
+      final map = <String, dynamic>{'appids': <int>[], 'subids': <int>[], 'skipped': <String, dynamic>{}};
+      if (await file.exists()) {
+        final raw = jsonDecode(await file.readAsString());
+        if (raw is Map<String, dynamic>) {
+          map.addAll(raw);
+        }
+      }
+      final key = pkg.appid > 0 ? 'app:${pkg.appid}' : 'sub:${pkg.subid}';
+      if (claimed) {
+        final appids = (map['appids'] as List? ?? []).map((e) => int.tryParse(e.toString())).whereType<int>().toSet();
+        final subids = (map['subids'] as List? ?? []).map((e) => int.tryParse(e.toString())).whereType<int>().toSet();
+        if (pkg.appid > 0) appids.add(pkg.appid);
+        if (pkg.subid > 0) subids.add(pkg.subid);
+        map['appids'] = appids.toList()..sort();
+        map['subids'] = subids.toList()..sort();
+        if (map['skipped'] is Map) {
+          (map['skipped'] as Map).remove(key);
+        }
+      } else {
+        final skipped = (map['skipped'] is Map)
+            ? Map<String, dynamic>.from(map['skipped'] as Map)
+            : <String, dynamic>{};
+        skipped[key] = {
+          'name': pkg.name,
+          'appid': pkg.appid > 0 ? pkg.appid : null,
+          'subid': pkg.subid > 0 ? pkg.subid : null,
+          'reason': reason,
+          'category': category,
+          'ts': DateTime.now().millisecondsSinceEpoch ~/ 1000,
+        };
+        map['skipped'] = skipped;
+      }
+      const encoder = JsonEncoder.withIndent('  ');
+      await file.writeAsString('${encoder.convert(map)}\n');
+    } catch (_) {}
+  }
+
+  /// Streams live free packages from the Steam Store search endpoint.
+  static Future<int> scanStoreQuick({
+    required Set<int> existingAppIds,
+    required void Function(List<PreviewFreePackage> newItems) onBatch,
+    bool Function()? isCancelled,
+    int maxPages = 6,
+  }) async {
+    final client = HttpClient()..connectionTimeout = const Duration(seconds: 10);
+    var addedTotal = 0;
+    final rowRe = RegExp(
+      r'data-ds-appid="(\d+)"[\s\S]*?<span class="title">([^<]+)</span>',
+    );
+    try {
+      for (var page = 0; page < maxPages; page++) {
+        if (isCancelled != null && isCancelled()) break;
+        final uri = Uri.https('store.steampowered.com', '/search/results/', {
+          'query': '',
+          'start': '${page * 50}',
+          'count': '50',
+          'maxprice': 'free',
+          'infinite': '1',
+        });
+        final req = await client.getUrl(uri);
+        req.headers.set(HttpHeaders.userAgentHeader, 'Mozilla/5.0');
+        final resp = await req.close().timeout(const Duration(seconds: 12));
+        if (resp.statusCode != 200) break;
+        final body = await resp.transform(utf8.decoder).join();
+        final decoded = jsonDecode(body);
+        final html = (decoded is Map && decoded['results_html'] is String)
+            ? decoded['results_html'] as String
+            : '';
+        if (html.isEmpty) break;
+        final batch = <PreviewFreePackage>[];
+        for (final m in rowRe.allMatches(html)) {
+          final appid = int.tryParse(m.group(1)!) ?? 0;
+          if (appid <= 0 || existingAppIds.contains(appid)) continue;
+          existingAppIds.add(appid);
+          final name = m.group(2)!.trim();
+          batch.add(PreviewFreePackage(
+            appid: appid,
+            subid: 0,
+            name: name,
+            achievements: 0,
+            isDemo: name.toLowerCase().contains(' demo'),
+            detail: 'Live Steam Store Scan',
+          ));
+        }
+        if (batch.isNotEmpty) {
+          addedTotal += batch.length;
+          onBatch(batch);
+        }
+        await Future<void>.delayed(const Duration(milliseconds: 350));
+      }
+    } catch (_) {} finally {
+      client.close(force: true);
+    }
+    return addedTotal;
+  }
+}

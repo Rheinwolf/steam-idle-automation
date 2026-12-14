@@ -4,6 +4,12 @@
 
 このプロジェクトの主な変更はすべてこのファイルに記録されます。形式は [Keep a Changelog](https://keepachangelog.com/ja/1.1.0/) に従い、[セマンティック バージョニング](https://semver.org/lang/ja/) を採用しています。
 
+## [2.0.0] – 2026-12-15
+
+### 追加 – 100% Flutter + Dart ネイティブデスクトップ版 (`flutter_preview/`)
+- **3 種類のライブ切替テーマを備えたモダン Flutter UI:** **Steam Neon** / **Arcade Trophy** / **Minimal Studio**、ディスクキャッシュ付き Steam バナー表示の 38 px 高密度テーブル (`cover_cache.dart`)、**MSI Afterburner OSD-Safe-Zone**、バックグラウンド自動停止アンビエントアニメーションを搭載。
+- **100% 純 Dart Steam エンジン (`steam_worker.exe`):** 32 スロット共有プールと `dart:ffi` によるプレイ時間・実績解除 (`ISteamUserStats`)、Steam Web API + `packageinfo.vdf` ライブラリと実実績数取得、無料パッケージのライブスキャン・リアルタイム連携・CDP ミニブラウザログイン・Steam クリーンアップに対応。
+
 ## [1.2.1] – 2026-12-14
 
 ### 修正

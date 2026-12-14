@@ -6,6 +6,12 @@
 
 تُوثَّق جميع التغييرات المهمة في هذا المشروع في هذا الملف. يتبع التنسيق [Keep a Changelog](https://keepachangelog.com/ar/1.1.0/)، ويستخدم المشروع [الإصدار الدلالي](https://semver.org/lang/ar/).
 
+## [2.0.0] – 2026-12-15
+
+### جديد – إصدار سطح المكتب الأصلي 100 % بـ Flutter + Dart (`flutter_preview/`)
+- **واجهة Flutter حديثة مع 3 سمات قابلة للتبديل الفوري:** **Steam Neon** و**Arcade Trophy** و**Minimal Studio**، مع جداول عالية الكثافة (38 بكسل) وأغلفة Steam المخزنة محليًا (`cover_cache.dart`) ومنطقة **MSI Afterburner OSD-Safe-Zone** ورسوم متحركة محيطية تتوقف تلقائيًا في الخلفية.
+- **محرك Steam أصلي بالكامل بـ Dart (`steam_worker.exe`):** عامل `dart:ffi` لوقت اللعب وفتح الإنجازات (`ISteamUserStats`) ضمن مجمع 32 فتحة، مع قراءة Steam Web API و`packageinfo.vdf` وتقدم الإنجازات الحقيقي، وحزم مجانية مع مسح مباشر للمتجر ودفع فوري وتسجيل دخول عبر متصفح Steam المصغر وتنظيف بقايا Steam وتوافق كامل مع `Documents/Steam Idle Automation`.
+
 ## [1.2.1] – 2026-12-14
 
 ### إصلاحات

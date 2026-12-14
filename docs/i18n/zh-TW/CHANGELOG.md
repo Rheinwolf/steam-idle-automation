@@ -4,6 +4,12 @@
 
 本專案的所有重要變更都記錄在此檔案中。格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/)，專案採用[語意化版本](https://semver.org/lang/zh-TW/)。
 
+## [2.0.0] – 2026-12-15
+
+### 新增 – 100% Flutter + Dart 原生桌面版 (`flutter_preview/`)
+- **支援 3 套即時切換主題的現代 Flutter 介面：** **Steam Neon**、**Arcade Trophy** 與 **Minimal Studio**，內建本機磁碟封面快取（`cover_cache.dart`）的高密度 38 px 表格、**MSI Afterburner OSD 安全區**，以及背景自動暫停的微動效。
+- **100% 純 Dart 原生 Steam 引擎（`steam_worker.exe`）：** 基於 32 槽位共享池的 `dart:ffi` 時數與成就解鎖（`ISteamUserStats`）、Steam Web API + `packageinfo.vdf` 完整遊戲庫與真實成就進度、免費禮包即時商店掃描與 0 ms 即時推送、內建 CDP 迷你瀏覽器登入及 Steam 殘留清理。
+
 ## [1.2.1] – 2026-12-14
 
 ### 修正

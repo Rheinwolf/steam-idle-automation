@@ -4,6 +4,13 @@
 
 Alle wichtigen Änderungen an diesem Projekt werden in dieser Datei dokumentiert. Das Format folgt [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), und das Projekt verwendet [Semantic Versioning](https://semver.org/lang/de/).
 
+## [2.0.0] – 2026-12-15
+
+### Neu – 100 % Flutter + Dart Native Desktop Edition (`flutter_preview/`)
+- **Moderne GPU-beschleunigte Flutter-Oberfläche mit 3 live umschaltbaren Themes:** **🎮 Steam Neon** (Steam-Blau + Neon-Glow), **🕹️ Arcade Trophy** (verspielt mit Lila/Gold & XP-/Level-Badges) und **✨ Minimal Studio** (ruhiges Graphit) – nahtlos umschaltbar ohne Scroll-Verlust.
+- **Kompakte 38-px-Überblickstabellen als Standard** in allen 3 Modi (20–30+ Spiele gleichzeitig auf 4K) mit Umschalter (*Kompakt-Tabelle* · *Mittel-Karten* · *Große Cover*), lokalem gedrosseltem **Disk-Cover-Cache** (`cover_cache.dart`), **📊 MSI Afterburner / RTSS OSD-Safe-Zone** (1-Klick-Button + Abstands-Slider) und **Ambient-Animationen** (pausieren automatisch auf 0 % GPU im Hintergrund).
+- **100 % reine Dart-Steam-Engine (`steam_worker.exe` + `lib/core/`):** Kompilierter `dart:ffi`-Steamworks-Worker für Spielzeit & `ISteamUserStats`-Achievements im gemeinsamen 32-Slot-Pool, echte Steam-Web-API- + `packageinfo.vdf`-Bibliothek & echte Achievement-Zahlen, Free Packages mit Live-Store-Scan, 3× Auto-Skip, manuellem Skip, 1-Min-Cooldown-Probe, 0-ms-Echtzeit-Übergabe, integriertem CDP-Mini-Browser-Login, Steam-Cleanup, Live-Log-Tab und voller Kompatibilität zu `Documents/Steam Idle Automation`.
+
 ## [1.2.1] – 2026-12-14
 
 ### Behoben
