@@ -15,6 +15,7 @@ from pathlib import Path
 from typing import Callable, Iterable, Optional
 
 from .config import STEAM_PARALLEL_LIMIT, Settings, save_done
+from .debug_log import LVL_DEBUG, LVL_INFO, LVL_WARN, dlog_debug, dlog_error, dlog_info, dlog_warn, get_logger, is_debug_all
 from .library import Game
 from .steamworks import environment_for
 
@@ -103,13 +104,18 @@ class SteamSlotPool:
     def try_acquire(self, appid: int, owner: str) -> bool:
         with self._lock:
             if appid in self._active or len(self._active) >= self.max_slots:
+                reason = f"already owned by {self._active[appid]}" if appid in self._active else "pool full"
+                dlog_debug("pool", f"acquire DENIED appid={appid} owner={owner} ({len(self._active)}/{self.max_slots}, {reason})")
                 return False
             self._active[appid] = owner
+            dlog_debug("pool", f"acquire OK appid={appid} owner={owner} ({len(self._active)}/{self.max_slots})")
             return True
 
     def release(self, appid: int) -> None:
         with self._lock:
-            self._active.pop(appid, None)
+            prev = self._active.pop(appid, None)
+            if prev is not None:
+                dlog_debug("pool", f"release appid={appid} owner={prev} ({len(self._active)}/{self.max_slots})")
 
     def counts(self) -> tuple[int, dict[str, int]]:
         with self._lock:
@@ -171,7 +177,7 @@ def select_achievement_games(games: Iterable[Game], done: set[int], settings: Se
 def worker_command(appid: int, seconds: float, achievements: bool, dll: Optional[str],
                    stop_file: Optional[str], achievements_only: bool = False,
                    frozen: Optional[bool] = None, achievements_max: int = 0,
-                   achievements_delay: float = 0.0) -> list[str]:
+                   achievements_delay: float = 0.0, debug: bool = False) -> list[str]:
     is_exe = bool(getattr(sys, "frozen", False)) if frozen is None else frozen
     prefix = [sys.executable, "--worker"] if is_exe else [sys.executable, "-m", "steam_idle.worker"]
     cmd = [*prefix, "--appid", str(appid),
@@ -189,6 +195,8 @@ def worker_command(appid: int, seconds: float, achievements: bool, dll: Optional
         cmd += ["--dll", dll]
     if stop_file:
         cmd += ["--stop-file", stop_file]
+    if debug:
+        cmd.append("--debug")
     return cmd
 
 
@@ -259,7 +267,7 @@ class Job:
 
     def __init__(self, game: Game, seconds: float, achievements: bool, dll: Optional[str],
                  stop_dir: Path, on_line: Callable[["Job", str], None], achievements_only: bool = False,
-                 achievements_max: int = 0, achievements_delay: float = 0.0) -> None:
+                 achievements_max: int = 0, achievements_delay: float = 0.0, debug: bool = False) -> None:
         self.game = game
         self.seconds = seconds
         self.started = time.monotonic()
@@ -275,11 +283,18 @@ class Job:
             env["PYTHONPATH"] = str(SRC_DIR) + os.pathsep + env.get("PYTHONPATH", "")
         env["PYTHONIOENCODING"] = "utf-8"
         env["PYTHONUNBUFFERED"] = "1"
+        cmd = worker_command(game.appid, seconds, achievements, dll, str(self.stop_file), achievements_only,
+                             achievements_max=achievements_max, achievements_delay=achievements_delay, debug=debug)
         self.process = subprocess.Popen(
-            worker_command(game.appid, seconds, achievements, dll, str(self.stop_file), achievements_only,
-                           achievements_max=achievements_max, achievements_delay=achievements_delay),
+            cmd,
             env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
             stdin=subprocess.DEVNULL, creationflags=CREATE_NO_WINDOW,
+        )
+        dlog_debug(
+            "sched",
+            f"spawned worker pid={self.process.pid} appid={game.appid} name={game.name!r} "
+            f"seconds={seconds:.1f} ach={achievements} ach_only={achievements_only} "
+            f"ach_max={achievements_max} ach_delay={achievements_delay}",
         )
         self._reader = threading.Thread(target=self._read, args=(on_line,), daemon=True)
         self._reader.start()
@@ -379,10 +394,16 @@ class Scheduler:
 
     # -- public ------------------------------------------------------------
     def start(self) -> None:
+        dlog_info(
+            "sched",
+            f"Scheduler start mode={self.mode} total={self.total} parallel={self.parallel_limit} "
+            f"watch_mode={self.watch_mode} remember={self.remember}",
+        )
         self._thread.start()
 
     def stop(self, wait: float = 15.0) -> None:
         """Ask every worker to shut down cleanly; kill whatever is left after ``wait``."""
+        dlog_info("sched", f"Scheduler stop requested mode={self.mode} active_jobs={len(self.jobs)} pending={len(self.pending)}")
         self._stop.set()
         self._wake.set()
         with self._lock:
@@ -393,6 +414,8 @@ class Scheduler:
         while time.monotonic() < deadline and any(j.running() for j in jobs):
             time.sleep(0.2)
         for job in jobs:
+            if job.running():
+                dlog_warn("sched", f"Force-killing unresponsive worker pid={job.process.pid} appid={job.game.appid}")
             job.kill()
         self._thread.join(timeout=5)
         for job in jobs:
@@ -438,6 +461,8 @@ class Scheduler:
                 self.total += len(added)
                 self._standby_cleanup_flushed = False
         if added:
+            dlog_info("sched", f"Enqueued {len(added)} new game(s) into mode={self.mode} (total={self.total})")
+            dlog_debug("sched", f"Enqueued appids={[(g.appid, g.name) for g in added[:20]]}")
             self._wake.set()
             self._notify()
         return added
@@ -485,7 +510,18 @@ class Scheduler:
         self.on_change(len(self.jobs), self.finished, self.total)
 
     def _on_line(self, job: Job, line: str) -> None:
-        self.log(f"{job.game.name}: {line.split('] ', 1)[-1]}")
+        body = line.split("] ", 1)[-1]
+        if body.startswith("DEBUG "):
+            dlog_debug("worker", f"[{job.game.appid}] {job.game.name}: {body[6:]}")
+            return
+        if "STATUS error" in body or body.startswith("Achievements skipped:"):
+            sev = LVL_WARN
+        elif body.startswith("Achievements: ") or body.startswith("STATUS finished") or body.startswith("STATUS stopped"):
+            sev = LVL_INFO
+        else:
+            sev = LVL_DEBUG
+        get_logger().log(sev, "worker", f"[{job.game.appid}] {job.game.name}: {body}")
+        self.log(f"{job.game.name}: {body}")
 
     def _reap(self) -> None:
         with self._lock:
@@ -529,9 +565,17 @@ class Scheduler:
                         else:
                             save_done(self.done)
                 elif job.final_status != "stopped":
-                    self.log(f"{job.game.name}: worker ended without finishing (exit code {job.process.returncode})")
+                    err_msg = f"{job.game.name}: worker ended without finishing (exit code {job.process.returncode})"
+                    dlog_warn("worker", f"[{job.game.appid}] {err_msg}")
+                    self.log(err_msg)
                     if not self._stop.is_set():
                         self.finished += 1  # count it so the run can complete
+                dlog_debug(
+                    "sched",
+                    f"reaped appid={job.game.appid} name={job.game.name!r} mode={self.mode} "
+                    f"final={job.final_status} rc={job.process.returncode} elapsed={job.elapsed():.1f}s "
+                    f"unlocked={job.unlocked_now} remaining_ach={job.achievements_remaining}",
+                )
                 if self.on_cleanup is not None:
                     self._cleanup_queue[job.game.appid] = time.monotonic() + self.cleanup_delay
             changed = len(still) != len(self.jobs)
@@ -579,12 +623,15 @@ class Scheduler:
                                          self.dll, self._stop_dir, self._on_line,
                                          achievements_only=ach_only,
                                          achievements_max=self.settings.achievements_max,
-                                         achievements_delay=self.settings.achievements_delay_seconds))
+                                         achievements_delay=self.settings.achievements_delay_seconds,
+                                         debug=is_debug_all()))
                     started = True
                 except OSError as exc:
                     if self.slot_pool is not None:
                         self.slot_pool.release(game.appid)
-                    self.log(f"{game.name}: could not start worker: {exc}")
+                    err_msg = f"{game.name}: could not start worker: {exc}"
+                    dlog_error("sched", f"[{game.appid}] {err_msg}", exc_info=exc)
+                    self.log(err_msg)
                     self.finished += 1
         if started:
             self._notify()

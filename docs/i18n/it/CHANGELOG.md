@@ -4,6 +4,14 @@
 
 Tutte le modifiche rilevanti a questo progetto sono documentate in questo file. Il formato segue [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/) e il progetto usa il [Versionamento Semantico](https://semver.org/lang/it/).
 
+## [0.24.0] – 2026-12-14
+
+### Aggiunto
+- **Log di debug continuo configurabile (`src/steam_idle/debug_log.py`):**
+  - **Tre livelli di registrazione** selezionabili in **Impostazioni → Extra** e direttamente nella barra della scheda **📜 Log** (`off` nessun file, `important` predefinito per eventi principali/errori, e `all` con traccia completa di tutti i sottosistemi inclusi `worker --debug`, HTTP, CDP, pool 32 slot e hook per eccezioni).
+  - **File unico continuo con righe vuote a ogni riavvio:** Tutti i log vengono accodati a `steam_idle.log` senza mai sovrascrivere, inserendo **3 righe vuote** e un banner di sessione a ogni avvio.
+  - **Oscuramento automatico dei segreti** (chiave API, `sessionid`, `steamLoginSecure`) e nuova barra strumenti in **📜 Log** (apri file/cartella, mostra dettagli debug nella finestra, dimensione live, svuota).
+
 ## [0.23.1] – 2026-12-14
 
 ### Risolto

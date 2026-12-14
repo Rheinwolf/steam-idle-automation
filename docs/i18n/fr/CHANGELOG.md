@@ -4,6 +4,14 @@
 
 Toutes les modifications notables de ce projet sont documentées dans ce fichier. Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le projet utilise le [versionnage sémantique](https://semver.org/lang/fr/).
 
+## [0.24.0] – 2026-12-14
+
+### Ajouté
+- **Journal de débogage continu configurable (`src/steam_idle/debug_log.py`) :**
+  - **Trois niveaux de journalisation** réglables dans **Paramètres → Extras** et directement dans l’onglet **📜 Journal** (`off` aucun fichier, `important` par défaut pour les événements importants/erreurs, et `all` pour une trace complète de tous les sous-systèmes incluant `worker --debug`, HTTP, CDP, pool 32 emplacements et exceptions non capturées).
+  - **Fichier unique continu avec lignes vides à chaque redémarrage :** Chaque lancement ajoute **3 lignes vides** suivies d’une bannière de session dans `steam_idle.log` sans jamais écraser l’historique.
+  - **Masquage automatique des secrets** (clé API, `sessionid`, `steamLoginSecure`) et barre d’outils enrichie dans **📜 Journal** (ouvrir le fichier/dossier, afficher les détails debug en direct, taille du fichier, effacer).
+
 ## [0.23.1] – 2026-12-14
 
 ### Corrigé

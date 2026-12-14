@@ -4,6 +4,14 @@
 
 Alle noemenswaardige wijzigingen in dit project worden in dit bestand vastgelegd. Het formaat volgt [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/) en het project gebruikt [Semantic Versioning](https://semver.org/lang/nl/).
 
+## [0.24.0] – 2026-12-14
+
+### Toegevoegd
+- **Instelbare doorlopende debug-logging (`src/steam_idle/debug_log.py`):**
+  - **Drie logniveaus** kiesbaar onder **Instellingen → Extra's** en direct in de balk van het tabblad **📜 Logboek** (`off` geen bestand, `important` standaard voor belangrijke meldingen/fouten, en `all` voor volledige trace van alle subsystemen incl. `worker --debug`, HTTP, CDP, 32-slot-pool en crash-hooks).
+  - **Eén doorlopend logbestand met lege regels bij elke herstart:** Alles wordt doorlopend toegevoegd aan `steam_idle.log` (nooit overschreven) met **3 lege regels** en een sessiebanner bij iedere start.
+  - **Automatische redactie van geheimen** (API-sleutel, `sessionid`, `steamLoginSecure`) en uitgebreide **📜 Logboek**-werkbalk (bestand/map openen, live debug-regels tonen, bestandsgrootte en legen).
+
 ## [0.23.1] – 2026-12-14
 
 ### Opgelost
