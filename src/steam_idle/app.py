@@ -109,6 +109,52 @@ def _hex_to_colorref(color: str) -> int:
     return (b << 16) | (g << 8) | r
 
 
+def enable_windows_dpi_awareness() -> bool:
+    """Enable Per-Monitor V2 DPI awareness on Windows before creating ``tk.Tk()``.
+
+    Prevents blurry DWM bitmap scaling on 4K/HiDPI displays and eliminates the
+    Windows 10/11 mixed-DPI maximized top-right corner hit-test bug where
+    clicking the close (X) button can click through to a maximized window behind.
+    """
+    if sys.platform != "win32":
+        return False
+    try:
+        user32 = ctypes.windll.user32  # type: ignore[attr-defined]
+        # DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2 = (DPI_AWARENESS_CONTEXT)-4
+        user32.SetProcessDpiAwarenessContext.argtypes = [ctypes.c_void_p]
+        user32.SetProcessDpiAwarenessContext.restype = ctypes.c_bool
+        if user32.SetProcessDpiAwarenessContext(ctypes.c_void_p(-4)):
+            return True
+    except Exception:
+        pass
+    try:
+        # PROCESS_PER_MONITOR_DPI_AWARE = 2 (Windows 8.1+)
+        if ctypes.windll.shcore.SetProcessDpiAwareness(2) == 0:  # type: ignore[attr-defined]
+            return True
+    except Exception:
+        pass
+    try:
+        return bool(ctypes.windll.user32.SetProcessDPIAware())  # type: ignore[attr-defined]
+    except Exception:
+        return False
+
+
+def get_ui_scale(win: tk.Misc) -> float:
+    """Return the Windows DPI scale factor (e.g. 1.25 at 125 % DPI), or 1.0 elsewhere."""
+    if sys.platform != "win32":
+        return 1.0
+    try:
+        win.update_idletasks()
+        wid = win.winfo_id()
+        hwnd = ctypes.windll.user32.GetParent(wid) or wid  # type: ignore[attr-defined]
+        dpi = int(ctypes.windll.user32.GetDpiForWindow(hwnd))  # type: ignore[attr-defined]
+        if dpi >= 96:
+            return max(1.0, min(3.0, dpi / 96.0))
+    except Exception:
+        pass
+    return 1.0
+
+
 def apply_dark_titlebar(win: tk.Misc) -> bool:
     """Force a dark Windows 10/11 titlebar that stays dark even when the window loses focus."""
     if sys.platform != "win32":
@@ -255,7 +301,9 @@ def apply_theme(root: tk.Tk) -> ttk.Style:
     style.configure("TNotebook", background=BG, borderwidth=0, tabmargins=(10, 6, 10, 0))
     style.configure("TNotebook.Tab", background=BG, foreground=MUTED, padding=(16, 7), borderwidth=0)
     style.map("TNotebook.Tab", background=[("selected", PANEL)], foreground=[("selected", TEXT)])
-    style.configure("Treeview", background=CARD, fieldbackground=CARD, foreground=TEXT, rowheight=26, borderwidth=0)
+    scale = get_ui_scale(root)
+    style.configure("Treeview", background=CARD, fieldbackground=CARD, foreground=TEXT,
+                    rowheight=max(24, int(round(26 * scale))), borderwidth=0)
     style.map("Treeview", background=[("selected", "#2e5c8a")], foreground=[("selected", "#ffffff")])
     style.configure("Treeview.Heading", background=PANEL, foreground=MUTED, relief="flat", font=(family, 9, "bold"))
     style.map("Treeview.Heading", background=[("active", PANEL)])
@@ -329,6 +377,7 @@ class App:
         self._free_claim_refresh_at = 0.0
         self._realtime_claimed_games: dict[int, Game] = {}
         self._realtime_feed_after_id: Optional[str] = None
+        self._closing = False
         self._playtime_was_standby = False
         self._ach_was_standby = False
         self.pipeline_active = False
@@ -380,9 +429,15 @@ class App:
     # -- layout --------------------------------------------------------------
     def _build(self) -> None:
         t = self.t
+        self._ui_scale = get_ui_scale(self.root)
+        px = lambda n: max(1, int(round(n * self._ui_scale)))
         self.root.title(f"{t('title')} v{__version__}")
-        self.root.geometry("1040x750")
-        self.root.minsize(960, 620)
+        sw = self.root.winfo_screenwidth()
+        sh = self.root.winfo_screenheight()
+        w = min(px(1040), max(960, sw - 80))
+        h = min(px(750), max(620, sh - 100))
+        self.root.geometry(f"{w}x{h}")
+        self.root.minsize(min(px(960), w), min(px(620), h))
 
         header = ttk.Frame(self.root, style="Root.TFrame", padding=(16, 12, 16, 4))
         header.pack(fill="x")
@@ -542,7 +597,7 @@ class App:
                 ("state", t("col_state"), 175, "w", False),
             ),
             height=10,
-            row_height=26,
+            row_height=max(24, int(round(26 * getattr(self, "_ui_scale", 1.0)))),
             selectmode="browse",
             on_activate=self._on_lib_row_activate,
             on_context_menu=self._on_lib_row_context_menu,
@@ -714,7 +769,7 @@ class App:
                 ("detail", t("free_col_detail"), 172, "w", True),
             ),
             height=10,
-            row_height=26,
+            row_height=max(24, int(round(26 * getattr(self, "_ui_scale", 1.0)))),
             selectmode="browse",
             on_viewport_change=self._on_free_viewport_change,
             on_activate=self._on_free_row_activate,
@@ -4532,13 +4587,22 @@ class App:
             self._append(self.t("reset_done"))
             self.status.set(self.t("reset_done"))
 
-    def on_close(self) -> None:
+    def _finish_destroy(self) -> None:
+        try:
+            self.root.destroy()
+        except tk.TclError:
+            pass
+
+    def on_close(self, *, defer_destroy_ms: int = 50) -> None:
+        if getattr(self, "_closing", False):
+            return
         self._login_stop.set()
         any_active = (self.playtime_scheduler is not None or self.ach_scheduler is not None
                       or self.pipeline_active or self._free_scan_active)
         if any_active:
             if not messagebox.askyesno(self.t("title"), self.t("confirm_quit")):
                 return
+            self._closing = True
             self.status.set(self.t("stopping"))
             self.root.update_idletasks()
             self.pipeline_stop.set()
@@ -4551,6 +4615,14 @@ class App:
                 self._pipeline_thread.join(timeout=5)
             if self._free_scan_thread is not None and self._free_scan_thread.is_alive():
                 self._free_scan_thread.join(timeout=3)
+        else:
+            self._closing = True
+        if getattr(self, "_realtime_feed_after_id", None) is not None:
+            try:
+                self.root.after_cancel(self._realtime_feed_after_id)  # type: ignore[arg-type]
+            except Exception:
+                pass
+            self._realtime_feed_after_id = None
         try:
             with self._eta_lock:
                 try:
@@ -4561,7 +4633,13 @@ class App:
             self._dlog.remove_listener(self._on_dlog_entry)
             self._dlog.end_session("clean shutdown")
         finally:
-            self.root.destroy()
+            if defer_destroy_ms > 0:
+                try:
+                    self.root.after(defer_destroy_ms, self._finish_destroy)
+                except tk.TclError:
+                    self._finish_destroy()
+            else:
+                self._finish_destroy()
 
     def _read_form_silently(self) -> None:
         """Save what is in the form without nagging about invalid fields."""
@@ -4609,6 +4687,7 @@ def _find_icon(filename: str = "icon.ico") -> Optional[Path]:
 
 
 def main() -> None:
+    enable_windows_dpi_awareness()
     root = tk.Tk()
     if sys.platform == "win32":
         icon = _find_icon("icon.ico")

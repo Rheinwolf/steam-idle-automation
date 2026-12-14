@@ -9,7 +9,7 @@ from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
-from steam_idle.app import App
+from steam_idle.app import App, enable_windows_dpi_awareness, get_ui_scale
 from steam_idle.config import ACH_ORDER_MOST, Settings
 from steam_idle.freepackages import FreeItem
 from steam_idle.i18n import Translator
@@ -20,10 +20,17 @@ from steam_idle.scheduler import MODE_ACHIEVEMENTS, MODE_IDLE, Scheduler
 class _FakeRoot:
     def __init__(self) -> None:
         self.scheduled: list[tuple[int, object]] = []
+        self.destroyed = False
 
     def after(self, ms: int, fn):
         self.scheduled.append((ms, fn))
         return f"after-{len(self.scheduled)}"
+
+    def after_cancel(self, _aid: str) -> None:
+        pass
+
+    def destroy(self) -> None:
+        self.destroyed = True
 
 
 def _make_harness(games: list[Game] | None, *, view_mode: str = "playtime") -> App:
@@ -172,6 +179,44 @@ class RealtimeFreeHandoffTests(unittest.TestCase):
 
         self.assertEqual([g.appid for g in (app.games or [])], [100])
         self.assertGreater(app._free_claim_refresh_at, 0.0)
+
+    def test_on_close_defers_destroy_and_guards_reentry(self) -> None:
+        import threading
+        from unittest import mock
+
+        app = _make_harness([Game(100, "Alpha")])
+        app._closing = False
+        app._login_stop = threading.Event()
+        app.pipeline_active = False
+        app._free_scan_active = False
+        app._eta_lock = threading.Lock()
+        app.eta_stats = SimpleNamespace()  # type: ignore[assignment]
+        app._read_form_silently = lambda: None  # type: ignore[assignment]
+        app._dlog = SimpleNamespace(remove_listener=lambda _fn: None, end_session=lambda _r: None)  # type: ignore[assignment]
+        app._on_dlog_entry = lambda *_a: None  # type: ignore[assignment]
+
+        with mock.patch("steam_idle.app.save_eta_stats"):
+            app.on_close()
+            # Must NOT destroy synchronously during WM_CLOSE (prevents click-through to window behind)
+            self.assertFalse(app.root.destroyed)  # type: ignore[attr-defined]
+            self.assertEqual(len(app.root.scheduled), 1)  # type: ignore[attr-defined]
+            delay_ms, cb = app.root.scheduled[0]  # type: ignore[attr-defined]
+            self.assertEqual(delay_ms, 50)
+
+            # Second call while already closing is ignored
+            app.on_close()
+            self.assertEqual(len(app.root.scheduled), 1)  # type: ignore[attr-defined]
+
+            # Firing the deferred callback destroys root cleanly
+            cb()
+            self.assertTrue(app.root.destroyed)  # type: ignore[attr-defined]
+
+    def test_dpi_helpers_return_valid_values(self) -> None:
+        res = enable_windows_dpi_awareness()
+        self.assertIsInstance(res, bool)
+        scale = get_ui_scale(_FakeRoot())  # type: ignore[arg-type]
+        self.assertGreaterEqual(scale, 1.0)
+        self.assertLessEqual(scale, 3.0)
 
 
 if __name__ == "__main__":
