@@ -6,7 +6,7 @@
 
 **Kendi** Steam kütüphanenizi tek tek işleyen ve oyunu gerçekten başlatmadan Steam'in her oyun için oynama süresi saymasını sağlayan, grafik arayüzlü (Python + Tkinter) küçük bir Windows aracı.
 
-> ⚠️ **Durum: beta (v0.2.6).** Windows dosyaları (kurulum ve taşınabilir `.exe`), tam yerel kütüphane, oynama süresi ve başarımlar genel bakışı, başarım hızı ve ortak veri klasörü hazır. Son rötuşlar ve eksiksiz kılavuz v0.3.8 sürümünde gelecek – [Yol Haritası](#yol-haritası) bölümüne bakın.
+> ⚠️ **Durum: beta (v0.2.7).** Windows dosyaları (kurulum ve taşınabilir `.exe`), tam yerel kütüphane, oynama süresi ve başarımlar genel bakışı, başarım hızı ve ortak veri klasörü hazır. Son rötuşlar ve eksiksiz kılavuz v0.3.8 sürümünde gelecek – [Yol Haritası](#yol-haritası) bölümüne bakın.
 
 ## Neler yapacak
 
@@ -70,6 +70,7 @@
 | 0.2.4 | **Sanallaştırılmış tam katalog tabloları (`VirtualTable`, 66.000+ satırda 60 FPS):** 450 satır sınırı kaldırıldı – `#` sıra sütunu ve canlı aralıkla tüm Free Packages kaydırılabilir + sanallaştırılmış kütüphane tablosu ve `packageinfo.vdf` önbelleği | ✅ |
 | 0.2.5 | **Otomatik Yenileme (Başlangıç & Canlı) + Bekleme Modu:** Başlangıçta her zaman yeniler, periyodik olarak (varsayılan 3 dk) ve Free Packages sonrası günceller, bitince manuel Durdur’a kadar **⏸ Standby** modunda bekler | ✅ |
 | 0.2.6 | **Dayanıklı %100 Free Packages Tarayıcısı:** Canlı geri sayımlı `HTTP 429` otomatik devamı, uyarlanabilir hız ve `5xx` / `IncompleteRead` / boş sayfa yeniden denemeleriyle 10.000–66.000+ paketi kesintisiz tarar | ✅ |
+| 0.2.7 | **Satır Vurgulama + Çift Tıkla Steam, Worker UTF-8 Düzeltmesi ve %100 Tarama:** Tıklama satırı vurgular, çift tık Steam’i açar; `cp1252` çökmesi giderildi; tekrarsız `Released_DESC` taraması + engellemeyen oturum uyarısı | ✅ |
 | 0.3.8 | Son rötuşlar ve eksiksiz kılavuz | ⏳ |
 
 ## Sorumluluk reddi

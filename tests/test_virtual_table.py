@@ -120,6 +120,36 @@ class VirtualTableWidgetTests(unittest.TestCase):
         self.assertEqual(vt.viewport_range(), (0, 0, 0))
         self.assertEqual(ranges[-1], (0, 0, 0))
 
+    def test_selection_tracks_key_across_scroll_and_activate(self) -> None:
+        activated: list[tuple[int, tuple[str, str]]] = []
+        vt: VirtualTable[tuple[str, str]] = VirtualTable(
+            self.root,
+            columns=(("rank", "#", 40, "e", False), ("name", "Name", 180, "w", True)),
+            height=5,
+            row_height=26,
+            on_activate=lambda idx, item: activated.append((idx, item)),
+        )
+        items = [(f"k{i}", f"Game {i}") for i in range(20)]
+        vt.set_data(items, lambda idx, it: ((str(idx + 1), it[1]), ()), key_fn=lambda it: it[0])
+
+        # Select row 2 ("k2") -> slot vslot_2 highlighted
+        vt.select_index(2)
+        self.assertEqual(vt.selected_item(), (2, ("k2", "Game 2")))
+        self.assertEqual(vt.tree.selection(), ("vslot_2",))
+
+        # Scroll past row 2 -> no wrong slot remains highlighted
+        vt.scroll_to(10)
+        self.assertEqual(vt.tree.selection(), ())
+        self.assertEqual(vt.selected_item(), (2, ("k2", "Game 2")))
+
+        # Scroll back so row 2 sits in vslot_1 -> highlight follows the logical item!
+        vt.scroll_to(1)
+        self.assertEqual(vt.tree.selection(), ("vslot_1",))
+
+        # Pressing Enter activates the selected item
+        vt._on_return(None)  # type: ignore[arg-type]
+        self.assertEqual(activated, [(2, ("k2", "Game 2"))])
+
 
 if __name__ == "__main__":
     unittest.main()

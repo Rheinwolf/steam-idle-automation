@@ -6,7 +6,7 @@
 
 Un piccolo strumento per Windows con interfaccia grafica (Python + Tkinter) che scorre la **tua** libreria Steam e fa conteggiare a Steam il tempo di gioco per ogni titolo, senza avviare davvero il gioco.
 
-> ⚠️ **Stato: beta (v0.2.6).** Eseguibili Windows (installer e `.exe` portatile), libreria locale completa, panoramiche ore di gioco & achievement, ritmo achievement e cartella condivisa pronti. Rifinitura e manuale completo arriveranno nella v0.3.8: vedi la [Tabella di marcia](#tabella-di-marcia).
+> ⚠️ **Stato: beta (v0.2.7).** Eseguibili Windows (installer e `.exe` portatile), libreria locale completa, panoramiche ore di gioco & achievement, ritmo achievement e cartella condivisa pronti. Rifinitura e manuale completo arriveranno nella v0.3.8: vedi la [Tabella di marcia](#tabella-di-marcia).
 
 ## Cosa farà
 
@@ -70,6 +70,7 @@ Un piccolo strumento per Windows con interfaccia grafica (Python + Tkinter) che 
 | 0.2.4 | **Tabelle virtualizzate complete (`VirtualTable`, 60 FPS per 66.000+ righe):** Limite di 450 righe rimosso – tutti i Free Packages scorrevoli con colonna `#` e intervallo live + tabella libreria virtualizzata e cache `packageinfo.vdf` | ✅ |
 | 0.2.5 | **Aggiornamento auto (avvio & live) + Modalità Standby:** Ricarica sempre all’avvio, aggiorna periodicamente (3 min default) e dopo i claim di Free Packages, restando in **⏸ Standby** in attesa di nuovi giochi fino allo Stop manuale | ✅ |
 | 0.2.6 | **Scanner Free Packages resiliente al 100 %:** Ripresa automatica `HTTP 429` con conto alla rovescia e ritmo adattivo, più retry su `5xx` / `IncompleteRead` / pagine vuote per completare 10.000–66.000+ pacchetti senza interruzioni | ✅ |
+| 0.2.7 | **Evidenziazione + Doppio clic Steam, Fix UTF-8 worker & Scan 100 %:** Clic evidenzia riga, doppio clic apre Steam; risolto crash `cp1252`; scansione deterministica `Released_DESC` senza duplicati + avviso sessione non bloccante | ✅ |
 | 0.3.8 | Rifinitura e manuale completo | ⏳ |
 
 ## Esclusione di responsabilità

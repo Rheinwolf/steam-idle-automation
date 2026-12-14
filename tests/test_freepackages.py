@@ -624,6 +624,41 @@ class FreePackagesTests(unittest.TestCase):
             reloaded = load_free_cache(cache_file)
             self.assertEqual(len(reloaded.searches[filter_cache_key(flt)].items), 30)
 
+    def test_stream_all_uses_deterministic_sort_and_upgrades_legacy_cache(self) -> None:
+        from steam_idle.freepackages import CachedSearch
+
+        flt = preset_filter("no_demos")  # sort_by == "" (Relevance)
+        self.assertEqual(flt.sort_by, "")
+        all_items = [FreeItem(appid=700 + i, name=f"Title {i}") for i in range(1, 21)]
+        seen_sort_keys: list[str] = []
+
+        def fake_search(qflt, start, count):
+            seen_sort_keys.append(qflt.sort_by)
+            return len(all_items), [FreeItem(appid=it.appid, name=it.name) for it in all_items[start:start + count]]
+
+        with tempfile.TemporaryDirectory() as tmp:
+            cache_file = Path(tmp) / "free_cache.json"
+            # Legacy non-deterministic cache that stopped with 10/20 items marked complete=True
+            cache = FreePackageCache(
+                achievements={701: 99},
+                searches={
+                    filter_cache_key(flt): CachedSearch(
+                        total=20, next_offset=20, complete=True, deterministic=False,
+                        items=[FreeItem(appid=700 + i, name=f"Title {i}") for i in range(1, 11)],
+                    )
+                },
+            )
+            entry = stream_all_store_packages(
+                flt, cache, cache_path=cache_file, page_size=10, page_delay=0.0,
+                fetch_achievements=False, search_fn=fake_search,
+            )
+            # Automatically switched to deterministic Released_DESC and filled all 20 unique items!
+            self.assertTrue(entry.complete)
+            self.assertTrue(entry.deterministic)
+            self.assertEqual(len(entry.items), 20)
+            self.assertEqual(seen_sort_keys, ["Released_DESC", "Released_DESC"])
+            self.assertEqual(cache.achievements[701], 99)
+
 
 if __name__ == "__main__":
     unittest.main()

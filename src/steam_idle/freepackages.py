@@ -378,6 +378,7 @@ class CachedSearch:
     complete: bool = False
     updated_at: float = 0.0
     items: list[FreeItem] = field(default_factory=list)
+    deterministic: bool = False
 
 
 @dataclass
@@ -424,6 +425,7 @@ def load_free_cache(path: Path) -> FreePackageCache:
                 complete=bool(entry.get("complete", False)),
                 updated_at=float(entry.get("updated_at") or 0.0),
                 items=items,
+                deterministic=bool(entry.get("deterministic", False)),
             )
     return cache
 
@@ -438,6 +440,7 @@ def save_free_cache(cache: FreePackageCache, path: Path) -> None:
             "next_offset": cs.next_offset,
             "complete": cs.complete,
             "updated_at": round(cs.updated_at, 1),
+            "deterministic": cs.deterministic,
             "items": [[it.appid, it.subid, it.name] for it in cs.items],
         }
     payload = {
@@ -505,9 +508,35 @@ def stream_all_store_packages(
     stop = stop_event or threading.Event()
     ckey = filter_cache_key(flt)
     entry = cache.searches.get(ckey)
+    # Steam Store's default Relevance sort shuffles across pages (~15–35 % duplicates -> missing items).
+    # Use deterministic Released_DESC pagination for Relevance / Most-Achievements scans so ~100 % of items load!
+    if flt.sort_by in ("", SORT_MOST_ACHIEVEMENTS):
+        query_flt = FreeSearchFilter(
+            include_games=flt.include_games,
+            include_demos=flt.include_demos,
+            include_dlc=flt.include_dlc,
+            include_software=flt.include_software,
+            include_soundtracks=flt.include_soundtracks,
+            include_mods=flt.include_mods,
+            only_achievements=flt.only_achievements,
+            only_trading_cards=flt.only_trading_cards,
+            term=flt.term,
+            sort_by="Released_DESC",
+            skip_owned=flt.skip_owned,
+        )
+    else:
+        query_flt = flt
+
     if entry is None or force_refresh:
-        entry = CachedSearch(updated_at=time.time())
+        entry = CachedSearch(updated_at=time.time(), deterministic=True)
         cache.searches[ckey] = entry
+    elif not entry.deterministic:
+        # Upgrade legacy Relevance-scanned caches cleanly: keep all already-loaded items & achievement counts,
+        # but re-walk deterministically from offset 0 so all previously skipped Relevance duplicates are filled in!
+        if entry.total > 0 and len(entry.items) < int(entry.total * 0.95):
+            entry.complete = False
+            entry.next_offset = 0
+        entry.deterministic = True
 
     apply_cached_achievements(entry.items, cache)
     seen_keys = {it.key for it in entry.items}
@@ -583,7 +612,7 @@ def stream_all_store_packages(
 
     while not stop.is_set():
         try:
-            total, page_items = search_fn(flt, offset, page_size)
+            total, page_items = search_fn(query_flt, offset, page_size)
         except FreePackagesError as exc:
             msg = str(exc)
             is_429 = exc.status_code == 429 or "429" in msg
@@ -1060,6 +1089,18 @@ def _interpret_claim_response(body: str, http_code: int = 200, final_url: str = 
 def claim_free_license(subid: int, session: SteamWebSession,
                        opener: Optional[Callable[..., object]] = None) -> tuple[str, str]:
     """Claim one free package ``subid`` using the CookieJar-backed Steam web session."""
+    status, detail = _claim_free_license_once(subid, session, opener=opener)
+    if status == CLAIM_AUTH_ERROR and opener is None and session.is_configured:
+        # Verify whether Steam merely rotated sessionid or had a transient redirect before declaring expiry
+        ok_sess, _info = verify_session(session)
+        if ok_sess:
+            return _claim_free_license_once(subid, session, opener=None)
+    return status, detail
+
+
+def _claim_free_license_once(subid: int, session: SteamWebSession,
+                             opener: Optional[Callable[..., object]] = None) -> tuple[str, str]:
+    """Single attempt to claim one free package ``subid``."""
     if not session.is_configured:
         return CLAIM_AUTH_ERROR, "sessionid / steamLoginSecure missing"
 

@@ -339,6 +339,20 @@ class TargetTests(unittest.TestCase):
         self.assertFalse(s_on.is_waiting_for_games)
         self.assertLess(time.monotonic() - t0, 2.0)
 
+    def test_worker_say_handles_unicode_on_cp1252_stdout(self):
+        import io
+        from unittest import mock
+        from steam_idle.worker import say
+
+        raw = io.BytesIO()
+        cp1252_stream = io.TextIOWrapper(raw, encoding="cp1252", errors="strict")
+        with mock.patch("sys.stdout", cp1252_stream):
+            say(480, "Achievement 1/10: 日本語テスト 中文 🎮")
+        cp1252_stream.flush()
+        output = raw.getvalue().decode("utf-8", errors="replace")
+        self.assertIn("[480]", output)
+        self.assertIn("日本語テスト", output)
+
 
 class FormatTests(unittest.TestCase):
     def test_formatting(self):
