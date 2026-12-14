@@ -44,6 +44,7 @@ from .progress import (ROW_DONE, ROW_EXCLUDED, ROW_FILTERED, ROW_NO_ACHIEVEMENTS
 from .scheduler import (MODE_ACHIEVEMENTS, MODE_IDLE, SKIP_DONE, SKIP_EXCLUDED, SKIP_NO_STATS, SKIP_PLAYTIME,
                         Scheduler, Snapshot, SteamSlotPool, is_endless_mode, run_seconds,
                         select_achievement_games, select_games)
+from .steam_login import capture_steam_login, clear_login_profile, refresh_steam_cookies_headless
 from .steamworks import SteamworksError, find_dll
 from .virtual_table import VirtualTable
 
@@ -204,6 +205,9 @@ class App:
         self.pipeline_active = False
         self.pipeline_stop = threading.Event()
         self._pipeline_thread: Optional[threading.Thread] = None
+        self._login_active = False
+        self._login_stop = threading.Event()
+        self._login_thread: Optional[threading.Thread] = None
         self._free_lock = threading.Lock()
         self._eta_lock = threading.Lock()
         self.eta_stats: EtaStats = load_eta_stats(cfg.ETA_STATS_FILE)
@@ -436,6 +440,9 @@ class App:
         self.btn_free_clear = ttk.Button(prog_hdr, text=t("free_clear_history_btn"), style="Compact.TButton",
                                          command=self.on_free_clear_history)
         self.btn_free_clear.pack(side="right", padx=(6, 0))
+        self.btn_free_login_top = ttk.Button(prog_hdr, text=t("free_mini_login_btn"), style="CompactAccent.TButton",
+                                             command=self.on_steam_mini_login)
+        self.btn_free_login_top.pack(side="right", padx=(6, 0))
 
         prog_box = ttk.Frame(panel)
         prog_box.grid(row=2, column=0, sticky="we", pady=(0, 6))
@@ -702,8 +709,21 @@ class App:
         ttk.Label(extras, text=t("steam_installed_hint"), style="Muted.TLabel",
                   wraplength=820, justify="left").grid(row=6, column=0, columnspan=3, sticky="w", pady=(0, 2))
 
-        # Group 4: Free Packages – Steam web session (moved from Overview into Settings)
+        # Group 4: Free Packages – Steam web session (Mini-Browser one-click login + optional manual fields)
         sess_grp = group(4, "free_group_session")
+        login_bar = ttk.Frame(sess_grp)
+        self.btn_free_login_settings = ttk.Button(
+            login_bar, text=t("free_mini_login_long_btn"), style="Accent.TButton", command=self.on_steam_mini_login
+        )
+        self.btn_free_login_settings.pack(side="left")
+        self.btn_free_clear_profile = ttk.Button(
+            login_bar, text=t("free_clear_profile_btn"), command=self.on_clear_login_profile
+        )
+        self.btn_free_clear_profile.pack(side="left", padx=(8, 0))
+        login_bar.grid(row=0, column=0, columnspan=3, sticky="w", pady=(0, 2))
+        ttk.Label(sess_grp, text=t("free_mini_login_hint"), style="Hint.TLabel",
+                  wraplength=820, justify="left").grid(row=1, column=0, columnspan=3, sticky="w", pady=(0, 5))
+
         self.vars["free_sessionid"] = tk.StringVar(value=s.free_sessionid)
         sess_row = ttk.Frame(sess_grp)
         self.free_sess_entry = ttk.Entry(sess_row, textvariable=self.vars["free_sessionid"], show="•", width=28)
@@ -714,13 +734,13 @@ class App:
         self.btn_free_verify = ttk.Button(sess_row, text=t("free_verify_btn"), command=self.on_verify_session)
         self.btn_free_verify.pack(side="left", padx=(0, 6))
         ttk.Button(sess_row, text=t("free_cookie_help_btn"), command=self.on_cookie_help).pack(side="left")
-        ttk.Label(sess_grp, text=t("free_sessionid")).grid(row=0, column=0, sticky="w", padx=(0, 12), pady=2)
-        sess_row.grid(row=0, column=1, columnspan=2, sticky="we", pady=2)
+        ttk.Label(sess_grp, text=t("free_sessionid")).grid(row=2, column=0, sticky="w", padx=(0, 12), pady=2)
+        sess_row.grid(row=2, column=1, columnspan=2, sticky="we", pady=2)
 
         self.vars["free_steam_login_secure"] = tk.StringVar(value=s.free_steam_login_secure)
         self.free_login_entry = ttk.Entry(sess_grp, textvariable=self.vars["free_steam_login_secure"], show="•")
-        ttk.Label(sess_grp, text=t("free_steam_login_secure")).grid(row=1, column=0, sticky="w", padx=(0, 12), pady=2)
-        self.free_login_entry.grid(row=1, column=1, columnspan=2, sticky="we", pady=2)
+        ttk.Label(sess_grp, text=t("free_steam_login_secure")).grid(row=3, column=0, sticky="w", padx=(0, 12), pady=2)
+        self.free_login_entry.grid(row=3, column=1, columnspan=2, sticky="we", pady=2)
 
         save_sess_row = ttk.Frame(sess_grp)
         self.vars["free_save_cookies"] = tk.BooleanVar(value=s.free_save_cookies)
@@ -729,9 +749,9 @@ class App:
         self.free_session_status = tk.StringVar(value="")
         ttk.Label(save_sess_row, textvariable=self.free_session_status, style="Hint.TLabel"
                   ).pack(side="right", padx=(10, 0))
-        save_sess_row.grid(row=2, column=0, columnspan=3, sticky="we", pady=(3, 0))
+        save_sess_row.grid(row=4, column=0, columnspan=3, sticky="we", pady=(3, 0))
         ttk.Label(sess_grp, text=t("free_cookie_note"), style="Muted.TLabel"
-                  ).grid(row=3, column=0, columnspan=3, sticky="w", pady=(0, 2))
+                  ).grid(row=5, column=0, columnspan=3, sticky="w", pady=(0, 2))
         self.vars["free_sessionid"].trace_add("write", lambda *_: self._refresh_free_session_badge())
         self.vars["free_steam_login_secure"].trace_add("write", lambda *_: self._refresh_free_session_badge())
         self._refresh_free_session_badge()
@@ -1406,6 +1426,16 @@ class App:
         self.btn_free_preview.configure(text=self.t("free_scan_stop_btn") if scan_on else self.t("free_preview_btn"))
         self.btn_free_rescan.state(["disabled"] if scan_on else ["!disabled"])
         self.btn_free_clear.state(["disabled"] if (free_on or scan_on) else ["!disabled"])
+        if hasattr(self, "btn_free_login_top"):
+            self.btn_free_login_top.configure(
+                text=self.t("free_mini_login_cancel_btn") if self._login_active else self.t("free_mini_login_btn")
+            )
+        if hasattr(self, "btn_free_login_settings"):
+            self.btn_free_login_settings.configure(
+                text=self.t("free_mini_login_cancel_btn") if self._login_active else self.t("free_mini_login_long_btn")
+            )
+        if hasattr(self, "btn_free_clear_profile"):
+            self.btn_free_clear_profile.state(["disabled"] if self._login_active else ["!disabled"])
 
         used, per_owner = self.slot_pool.counts()
         pt_standby = bool(playtime_on and self.playtime_scheduler is not None
@@ -2083,6 +2113,93 @@ class App:
         ttk.Button(btns, text=t("free_import_open_steamdb"),
                    command=lambda: webbrowser.open("https://steamdb.info/freepackages/")).pack(side="right")
 
+    def on_steam_mini_login(self) -> None:
+        """Launch the built-in chromeless Steam Mini-Browser and capture session cookies automatically."""
+        if self._login_active:
+            self._login_stop.set()
+            return
+        self._sync_free_vars_to_settings()
+        self._login_active = True
+        self._login_stop.clear()
+        self._update_controls()
+        open_msg = self.t("free_mini_login_opening")
+        self.free_session_status.set(open_msg)
+        self.free_status_var.set(open_msg)
+        self.status.set(open_msg)
+        self._append(open_msg)
+        profile_dir = cfg.LOGIN_PROFILE_DIR
+        prev_token = self.settings.free_steam_login_secure
+
+        def on_st(phase: str) -> None:
+            if phase == "waiting_login":
+                msg = self.t("free_mini_login_waiting")
+                self.events.put(("call", lambda m=msg: (
+                    self.free_session_status.set(m),
+                    self.free_status_var.set(m) if not self.pipeline_active else None,
+                    self.status.set(m),
+                )))
+
+        def work() -> None:
+            res = capture_steam_login(
+                profile_dir,
+                headless=False,
+                timeout_seconds=300.0,
+                ignore_expired_token=prev_token,
+                stop_event=self._login_stop,
+                on_status=on_st,
+            )
+
+            def finish() -> None:
+                self._login_active = False
+                self._update_controls()
+                if res.ok:
+                    self.settings.free_sessionid = res.sessionid
+                    self.settings.free_steam_login_secure = res.steam_login_secure
+                    self.vars["free_sessionid"].set(res.sessionid)
+                    self.vars["free_steam_login_secure"].set(res.steam_login_secure)
+                    save_settings(self.settings)
+                    badge = self.t("free_verify_ok", user=res.account_name)
+                    msg = self.t("free_mini_login_ok", user=res.account_name)
+                    self.free_session_status.set(badge)
+                    self._refresh_free_session_badge(badge)
+                    if not self.pipeline_active:
+                        self.free_status_var.set(msg)
+                    self.status.set(msg)
+                    self._append(f"Free Packages: {msg}")
+                elif res.cancelled:
+                    msg = self.t("free_mini_login_cancelled")
+                    self.free_session_status.set(msg)
+                    if not self.pipeline_active:
+                        self.free_status_var.set(msg)
+                    self.status.set(msg)
+                    self._append(msg)
+                else:
+                    msg = self.t("free_mini_login_fail", reason=res.reason)
+                    self.free_session_status.set(msg)
+                    if not self.pipeline_active:
+                        self.free_status_var.set(msg)
+                    self.status.set(msg)
+                    self._append(msg)
+                    messagebox.showwarning(self.t("title"), msg)
+
+            self.events.put(("call", finish))
+
+        self._login_thread = threading.Thread(target=work, daemon=True)
+        self._login_thread.start()
+
+    def on_clear_login_profile(self) -> None:
+        if self._login_active:
+            return
+        if not cfg.LOGIN_PROFILE_DIR.exists():
+            messagebox.showinfo(self.t("title"), self.t("free_clear_profile_none"))
+            return
+        if not messagebox.askyesno(self.t("title"), self.t("free_clear_profile_confirm")):
+            return
+        clear_login_profile(cfg.LOGIN_PROFILE_DIR)
+        msg = self.t("free_clear_profile_done")
+        self.free_session_status.set(msg)
+        self._append(msg)
+
     def on_verify_session(self) -> None:
         self._sync_free_vars_to_settings()
         sess = SteamWebSession(self.settings.free_sessionid, self.settings.free_steam_login_secure)
@@ -2511,9 +2628,15 @@ class App:
         imported = list(self._free_imported_subids)
         if s.pipeline_claim:
             if not session.is_configured:
-                messagebox.showwarning(self.t("title"), self.t("free_need_cookies"))
-                self._open_free_settings()
-                return
+                if cfg.LOGIN_PROFILE_DIR.is_dir():
+                    # Allow pipeline to auto-renew silently from saved Mini-Browser profile!
+                    pass
+                elif messagebox.askyesno(self.t("title"), self.t("free_need_cookies_prompt")):
+                    self.on_steam_mini_login()
+                    return
+                else:
+                    self._open_free_settings()
+                    return
             if not imported and (not use_store or (not flt.selected_category1() and not flt.all_types_selected())):
                 messagebox.showwarning(self.t("title"), self.t("free_need_source"))
                 return
@@ -2656,13 +2779,51 @@ class App:
                 pending.append(it)
             return pending
 
+        def try_auto_renew_session() -> bool:
+            """Silently renew expired 24h cookies via the saved Mini-Browser profile (if present)."""
+            if not cfg.LOGIN_PROFILE_DIR.is_dir() or stop.is_set():
+                return False
+            self.log(t("free_auto_renew_trying"))
+            set_phase(t("free_verify_checking"), t("free_auto_renew_trying"))
+            res = refresh_steam_cookies_headless(
+                cfg.LOGIN_PROFILE_DIR,
+                ignore_expired_token=session.steam_login_secure,
+                stop_event=stop,
+                timeout_seconds=22.0,
+            )
+            if not res.ok:
+                return False
+            session.sessionid = res.sessionid
+            session.steam_login_secure = res.steam_login_secure
+            session._opener = None  # rebuild CookieJar with the fresh cookies
+            session._jar = None
+            ok_badge = t("free_verify_ok", user=res.account_name)
+            renew_msg = t("free_auto_renew_ok", user=res.account_name)
+            self.log(f"Free Packages: {renew_msg}")
+
+            def _apply_renewed():
+                self.settings.free_sessionid = res.sessionid
+                self.settings.free_steam_login_secure = res.steam_login_secure
+                self.vars["free_sessionid"].set(res.sessionid)
+                self.vars["free_steam_login_secure"].set(res.steam_login_secure)
+                save_settings(self.settings)
+                self.free_session_status.set(ok_badge)
+                self._refresh_free_session_badge(ok_badge)
+                self.free_status_var.set(renew_msg)
+
+            ui(_apply_renewed)
+            return True
+
         auth_expired = False
         try:
-            # Verify web session once upfront so expired cookies fail cleanly right away
+            # Verify web session once upfront (and silently renew from Mini-Browser profile if expired!)
             if s.pipeline_claim:
                 set_phase(t("free_verify_checking"), t("free_verify_checking"))
-                ok_sess, sess_info = verify_session(session)
+                ok_sess, sess_info = verify_session(session) if session.is_configured else (False, "missing")
+                if not ok_sess and try_auto_renew_session():
+                    ok_sess, sess_info = verify_session(session)
                 if not ok_sess:
+                    auth_expired = True
                     msg = t("free_verify_fail", reason=sess_info)
                     self.log(f"Free Packages: {msg}")
                     ui(lambda m=msg: (
@@ -2814,6 +2975,9 @@ class App:
                         self._render_free_table(force=True),
                     ))
                     if stats.auth_error:
+                        if try_auto_renew_session():
+                            restarted_after_cooldown = True
+                            continue
                         auth_expired = True
                         self.log(t("free_auth_failed"))
                         ui(lambda: (
@@ -2962,6 +3126,9 @@ class App:
                         if outcome == "ready_retry":
                             break
                         if outcome == "auth_error":
+                            if try_auto_renew_session():
+                                next_probe_at = time.monotonic() + 2.0
+                                continue
                             auth_failed_in_probe = True
                             auth_expired = True
                             self.log(t("free_auth_failed"))
@@ -3092,6 +3259,7 @@ class App:
             self.status.set(self.t("reset_done"))
 
     def on_close(self) -> None:
+        self._login_stop.set()
         any_active = (self.playtime_scheduler is not None or self.ach_scheduler is not None
                       or self.pipeline_active or self._free_scan_active)
         if any_active:

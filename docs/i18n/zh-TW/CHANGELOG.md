@@ -4,6 +4,14 @@
 
 本專案的所有重要變更都記錄在此檔案中。格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/)，專案採用[語意化版本](https://semver.org/lang/zh-TW/)。
 
+## [0.23.0] – 2026-12-14
+
+### 新增
+- **內建 Steam 迷你瀏覽器登入與 24 小時工作階段自動續期（`src/steam_idle/steam_login.py`）：**
+  - 在 **🎁 Free Packages** 與 **設定** 新增一鍵 **`🌐 Steam Login`** 按鈕，再也不必開 F12 手動複製 `sessionid` 與 `steamLoginSecure`！
+  - 以獨立設定檔（`steam_login_profile`）透過無邊框迷你瀏覽器（Edge/Chrome/Brave）開啟官方 `store.steampowered.com/login/`，自動擷取並驗證 Cookie 後自動關閉視窗。
+  - **夜間 24 小時自動續期：** 勾選「記住我」後，Cookie 過期時系統會在背景靜默（`--headless=new`）自動更新並持續運作，亦提供清除登入設定檔按鈕。
+
 ## [0.22.0] – 2026-12-14
 
 ### 新增

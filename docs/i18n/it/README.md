@@ -6,7 +6,7 @@
 
 Un piccolo strumento per Windows con interfaccia grafica (Python + Tkinter) che scorre la **tua** libreria Steam e fa conteggiare a Steam il tempo di gioco per ogni titolo, senza avviare davvero il gioco.
 
-> ⚠️ **Stato: beta (v0.22.0).** Eseguibili Windows (installer e `.exe` portatile), libreria locale completa, panoramiche ore di gioco & achievement, ritmo achievement e cartella condivisa pronti. Rifinitura e manuale completo arriveranno nella v1.0.0: vedi la [Tabella di marcia](#tabella-di-marcia).
+> ⚠️ **Stato: beta (v0.23.0).** Eseguibili Windows (installer e `.exe` portatile), libreria locale completa, panoramiche ore di gioco & achievement, ritmo achievement e cartella condivisa pronti. Rifinitura e manuale completo arriveranno nella v1.0.0: vedi la [Tabella di marcia](#tabella-di-marcia).
 
 ## Cosa farà
 
@@ -71,6 +71,7 @@ Un piccolo strumento per Windows con interfaccia grafica (Python + Tkinter) che 
 | 0.20.0 | **Aggiornamento auto (avvio & live) + Modalità Standby:** Ricarica sempre all’avvio, aggiorna periodicamente (3 min default) e dopo i claim di Free Packages, restando in **⏸ Standby** in attesa di nuovi giochi fino allo Stop manuale | ✅ |
 | 0.21.0 | **Scanner Free Packages resiliente al 100 %:** Ripresa automatica `HTTP 429` con conto alla rovescia e ritmo adattivo, più retry su `5xx` / `IncompleteRead` / pagine vuote per completare 10.000–66.000+ pacchetti senza interruzioni | ✅ |
 | 0.22.0 | **Evidenziazione + Doppio clic Steam, Fix UTF-8 worker & Scan 100 %:** Clic evidenzia riga, doppio clic apre Steam; risolto crash `cp1252`; scansione deterministica `Released_DESC` senza duplicati + avviso sessione non bloccante | ✅ |
+| 0.23.0 | **Mini-Browser Steam Login e rinnovo auto 24 h (`steam_login.py`):** Pulsante `🌐 Steam Login` che acquisisce e verifica `sessionid` + `steamLoginSecure` senza F12 + rinnovo silenzioso 24 h in background | ✅ |
 | 1.0.0 | Rifinitura e manuale completo | ⏳ |
 
 ## Esclusione di responsabilità

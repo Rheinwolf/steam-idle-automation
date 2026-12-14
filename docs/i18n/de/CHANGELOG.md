@@ -4,6 +4,14 @@
 
 Alle wichtigen Änderungen an diesem Projekt werden in dieser Datei dokumentiert. Das Format folgt [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), und das Projekt verwendet [Semantic Versioning](https://semver.org/lang/de/).
 
+## [0.23.0] – 2026-12-14
+
+### Hinzugefügt
+- **Integrierter Steam-Mini-Browser-Login & automatische 24-Std.-Session-Erneuerung (`src/steam_idle/steam_login.py`):**
+  - **Ein-Klick-Button `🌐 Steam-Login`** direkt in **🎁 Free Packages** und unter **Einstellungen → Free Packages** – kein mühsames Fischen von `sessionid` und `steamLoginSecure` mehr über die Browser-DevTools (F12)!
+  - Öffnet ein schlankes, rahmenloses Mini-Browser-Fenster (über Windows’ vorinstallierten Edge oder Chrome/Brave) direkt auf der offiziellen `store.steampowered.com/login/`-Seite mit eigenem isoliertem Profil (`Dokumente\Steam Idle Automation\steam_login_profile`). Unterstützt Passwort, Steam Guard und Steam-Mobile-QR-Code, liest & prüft beide Cookies lokal über CDP und schließt das Fenster automatisch nach dem Login.
+  - **Automatische nächtliche 24-Std.-Cookie-Erneuerung:** Wenn du im Mini-Browser einmal „Angemeldet bleiben“ anhakst, erneuert die Free-Packages-Pipeline abgelaufene 24-Std.-Cookies nachts unsichtbar im Hintergrund (`--headless=new`) und läuft ohne Unterbrechung weiter. In den Einstellungen gibt es zudem **✖ Login-Profil löschen** zum sauberen Abmelden.
+
 ## [0.22.0] – 2026-12-14
 
 ### Hinzugefügt

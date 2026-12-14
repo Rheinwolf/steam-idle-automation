@@ -4,6 +4,14 @@
 
 Alle noemenswaardige wijzigingen in dit project worden in dit bestand vastgelegd. Het formaat volgt [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/) en het project gebruikt [Semantic Versioning](https://semver.org/lang/nl/).
 
+## [0.23.0] – 2026-12-14
+
+### Toegevoegd
+- **Ingebouwde Steam Mini-Browser-login & automatische 24-uurs sessievernieuwing (`src/steam_idle/steam_login.py`):**
+  - **Eén-klik-knop `🌐 Steam Login`** in **🎁 Free Packages** en **Instellingen** – nooit meer handmatig `sessionid` en `steamLoginSecure` uit F12 kopiëren!
+  - Opent een strakke mini-browser (Edge/Chrome/Brave) op `store.steampowered.com/login/` met geïsoleerd profiel (`steam_login_profile`), leest en verifieert beide cookies automatisch en sluit zelf af.
+  - **Automatische nachtelijke 24-uurs vernieuwing:** Met “Onthoud mij” vernieuwt de pipeline verlopen cookies stil op de achtergrond (`--headless=new`). Inclusief knop om het inlogprofiel te wissen.
+
 ## [0.22.0] – 2026-12-14
 
 ### Toegevoegd

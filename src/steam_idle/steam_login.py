@@ -1,0 +1,417 @@
+"""Built-in Mini-Browser Steam Login & automatic session renewal (zero third-party deps).
+
+Launches Microsoft Edge (pre-installed on Windows 10/11) or Chrome/Brave in a clean
+chromeless ``--app`` popup window backed by an isolated profile folder under
+``Documents\\Steam Idle Automation\\steam_login_profile``.
+
+* The user logs in directly on Valve's official HTTPS ``store.steampowered.com/login/``
+  page (password, Steam Guard, or mobile QR code) — this app never sees the password.
+* While the Mini-Browser is open, a localhost-only DevTools Protocol (CDP) WebSocket
+  reads ``sessionid`` + ``steamLoginSecure`` (including ``HttpOnly`` cookies) and
+  verifies them via ``verify_session()`` before auto-closing the Mini-Browser.
+* When the user ticks Steam's "Remember me" option, ``refresh_steam_cookies_headless()``
+  can silently renew expired 24-hour ``steamLoginSecure`` tokens overnight without
+  re-entering credentials.
+"""
+
+from __future__ import annotations
+
+import base64
+import json
+import os
+import shutil
+import socket
+import struct
+import subprocess
+import sys
+import threading
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Callable, Iterable, Optional
+
+from .freepackages import SteamWebSession, verify_session
+
+STEAM_LOGIN_URL = "https://store.steampowered.com/login/?redir=account%2Flicenses%2F"
+STEAM_REFRESH_URL = "https://store.steampowered.com/account/licenses/"
+CREATE_NO_WINDOW = 0x08000000 if sys.platform == "win32" else 0
+
+
+@dataclass
+class LoginCaptureResult:
+    ok: bool
+    sessionid: str = ""
+    steam_login_secure: str = ""
+    account_name: str = ""
+    reason: str = ""
+    cancelled: bool = False
+
+
+def find_chromium_browser(extra_paths: Optional[Iterable[Path]] = None) -> Optional[Path]:
+    """Locate Microsoft Edge, Chrome, Brave, or Chromium for the Mini-Browser window."""
+    candidates: list[Path] = list(extra_paths or [])
+    if sys.platform == "win32":
+        pf86 = os.environ.get("ProgramFiles(x86)", "")
+        pf = os.environ.get("ProgramFiles", "")
+        local = os.environ.get("LocalAppData", "")
+        for base, rel in (
+            (pf86, "Microsoft/Edge/Application/msedge.exe"),
+            (pf, "Microsoft/Edge/Application/msedge.exe"),
+            (local, "Microsoft/Edge/Application/msedge.exe"),
+            (pf, "Google/Chrome/Application/chrome.exe"),
+            (pf86, "Google/Chrome/Application/chrome.exe"),
+            (local, "Google/Chrome/Application/chrome.exe"),
+            (pf, "BraveSoftware/Brave-Browser/Application/brave.exe"),
+            (local, "BraveSoftware/Brave-Browser/Application/brave.exe"),
+            (local, "Vivaldi/Application/vivaldi.exe"),
+        ):
+            if base:
+                candidates.append(Path(base) / rel)
+    elif sys.platform == "darwin":
+        candidates.extend([
+            Path("/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge"),
+            Path("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"),
+            Path("/Applications/Brave Browser.app/Contents/MacOS/Brave Browser"),
+        ])
+    else:
+        for cmd in ("microsoft-edge", "microsoft-edge-stable", "google-chrome",
+                    "google-chrome-stable", "chromium", "chromium-browser", "brave-browser"):
+            found = shutil.which(cmd)
+            if found:
+                candidates.append(Path(found))
+
+    for path in candidates:
+        try:
+            if path.is_file():
+                return path
+        except OSError:
+            continue
+    return None
+
+
+def _pick_free_port() -> int:
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:
+        sock.bind(("127.0.0.1", 0))
+        return int(sock.getsockname()[1])
+
+
+# -- minimal RFC 6455 WebSocket client for localhost CDP ---------------------
+
+def encode_ws_frame(payload: bytes, opcode: int = 0x1, mask_key: Optional[bytes] = None) -> bytes:
+    """Encode one masked client->server WebSocket frame (RFC 6455)."""
+    mask = mask_key if (mask_key is not None and len(mask_key) == 4) else os.urandom(4)
+    header = bytearray([0x80 | (opcode & 0x0F)])
+    n = len(payload)
+    if n < 126:
+        header.append(0x80 | n)
+    elif n < 65536:
+        header.append(0x80 | 126)
+        header += struct.pack("!H", n)
+    else:
+        header.append(0x80 | 127)
+        header += struct.pack("!Q", n)
+    header += mask
+    masked = bytes(b ^ mask[i % 4] for i, b in enumerate(payload))
+    return bytes(header) + masked
+
+
+def _recv_exact(sock: socket.socket, n: int) -> bytes:
+    out = bytearray()
+    while len(out) < n:
+        chunk = sock.recv(n - len(out))
+        if not chunk:
+            raise EOFError("WebSocket closed")
+        out += chunk
+    return bytes(out)
+
+
+def recv_ws_message(sock: socket.socket) -> str:
+    """Receive one full text message (handling fragmentation and Ping/Pong frames)."""
+    fragments: list[bytes] = []
+    while True:
+        b1, b2 = _recv_exact(sock, 2)
+        fin = bool(b1 & 0x80)
+        opcode = b1 & 0x0F
+        masked = bool(b2 & 0x80)
+        length = b2 & 0x7F
+        if length == 126:
+            length = struct.unpack("!H", _recv_exact(sock, 2))[0]
+        elif length == 127:
+            length = struct.unpack("!Q", _recv_exact(sock, 8))[0]
+        mask = _recv_exact(sock, 4) if masked else b""
+        data = _recv_exact(sock, length)
+        if masked:
+            data = bytes(b ^ mask[i % 4] for i, b in enumerate(data))
+
+        if opcode == 0x8:  # Close
+            raise EOFError("WebSocket closed by peer")
+        if opcode == 0x9:  # Ping -> reply Pong
+            sock.sendall(encode_ws_frame(data, opcode=0xA))
+            continue
+        if opcode == 0xA:  # Pong
+            continue
+        if opcode in (0x0, 0x1, 0x2):
+            fragments.append(data)
+            if fin:
+                return b"".join(fragments).decode("utf-8", errors="replace")
+
+
+def _cdp_websocket_url(port: int, timeout: float = 1.5) -> Optional[str]:
+    url = f"http://127.0.0.1:{port}/json/version"
+    try:
+        with urllib.request.urlopen(url, timeout=timeout) as resp:
+            info = json.loads(resp.read().decode("utf-8", errors="replace"))
+        ws = info.get("webSocketDebuggerUrl")
+        return str(ws) if ws else None
+    except (urllib.error.URLError, TimeoutError, OSError, ValueError):
+        return None
+
+
+def _cdp_fetch_cookies(ws_url: str, timeout: float = 4.0) -> list[dict]:
+    """Query ``Storage.getCookies`` over localhost CDP WebSocket."""
+    parsed = urllib.parse.urlparse(ws_url)
+    host = parsed.hostname or "127.0.0.1"
+    port = parsed.port or 80
+    path = parsed.path or "/"
+    if parsed.query:
+        path += "?" + parsed.query
+
+    sock = socket.create_connection((host, port), timeout=timeout)
+    sock.settimeout(timeout)
+    try:
+        key = base64.b64encode(os.urandom(16)).decode("ascii")
+        handshake = (
+            f"GET {path} HTTP/1.1\r\n"
+            f"Host: {host}:{port}\r\n"
+            "Upgrade: websocket\r\n"
+            "Connection: Upgrade\r\n"
+            f"Sec-WebSocket-Key: {key}\r\n"
+            "Sec-WebSocket-Version: 13\r\n\r\n"
+        )
+        sock.sendall(handshake.encode("ascii"))
+        buf = b""
+        while b"\r\n\r\n" not in buf:
+            chunk = sock.recv(4096)
+            if not chunk:
+                return []
+            buf += chunk
+        status_line = buf.split(b"\r\n", 1)[0]
+        if b"101 " not in status_line:
+            return []
+
+        req_id = 1
+        sock.sendall(encode_ws_frame(json.dumps({"id": req_id, "method": "Storage.getCookies"}).encode("utf-8")))
+        deadline = time.monotonic() + timeout
+        while time.monotonic() < deadline:
+            msg = json.loads(recv_ws_message(sock))
+            if msg.get("id") == req_id:
+                cookies = (msg.get("result") or {}).get("cookies")
+                return cookies if isinstance(cookies, list) else []
+        return []
+    except (OSError, EOFError, ValueError):
+        return []
+    finally:
+        try:
+            sock.close()
+        except OSError:
+            pass
+
+
+def extract_steam_store_cookies(cookies: Iterable[dict]) -> tuple[str, str]:
+    """Extract ``(sessionid, steamLoginSecure)`` for ``store.steampowered.com`` from CDP cookie dicts."""
+    best_sid = ""
+    best_sid_rank = -1
+    best_login = ""
+    best_login_rank = -1
+
+    for c in cookies:
+        if not isinstance(c, dict):
+            continue
+        name = str(c.get("name") or "")
+        value = str(c.get("value") or "").strip()
+        if not value or name not in ("sessionid", "steamLoginSecure"):
+            continue
+        domain = str(c.get("domain") or "").lower().lstrip(".")
+        if domain == "store.steampowered.com":
+            rank = 3
+        elif domain == "steampowered.com":
+            rank = 2
+        elif domain.endswith(".steampowered.com") and not domain.startswith(("help.", "login.", "checkout.")):
+            rank = 1
+        else:
+            continue
+
+        if name == "sessionid" and rank > best_sid_rank:
+            best_sid, best_sid_rank = value, rank
+        elif name == "steamLoginSecure" and ("%7C%7C" in value or "||" in value) and rank > best_login_rank:
+            best_login, best_login_rank = value, rank
+
+    return best_sid, best_login
+
+
+def clear_login_profile(profile_dir: Path) -> bool:
+    """Remove the isolated Mini-Browser profile directory (signs out saved Steam login)."""
+    if not profile_dir.exists():
+        return False
+    try:
+        shutil.rmtree(profile_dir)
+        return True
+    except OSError:
+        return False
+
+
+def _terminate_process(proc: subprocess.Popen) -> None:
+    if proc.poll() is not None:
+        return
+    try:
+        proc.terminate()
+        proc.wait(timeout=3.0)
+    except Exception:
+        try:
+            proc.kill()
+            proc.wait(timeout=2.0)
+        except Exception:
+            pass
+
+
+def capture_steam_login(
+    profile_dir: Path,
+    *,
+    headless: bool = False,
+    timeout_seconds: float = 300.0,
+    ignore_expired_token: str = "",
+    stop_event: Optional[threading.Event] = None,
+    on_status: Optional[Callable[[str], None]] = None,
+    browser_path: Optional[Path] = None,
+    verify_fn: Callable[[SteamWebSession], tuple[bool, str]] = verify_session,
+) -> LoginCaptureResult:
+    """Open the Steam Login Mini-Browser (or silent headless refresh) and capture valid cookies.
+
+    Only returns ``ok=True`` once ``verify_fn`` confirms the captured ``sessionid`` +
+    ``steamLoginSecure`` pair is genuinely signed in on ``store.steampowered.com``.
+    """
+    stop = stop_event or threading.Event()
+    exe = browser_path or find_chromium_browser()
+    if exe is None:
+        return LoginCaptureResult(ok=False, reason="No Chromium browser (Edge/Chrome/Brave) found.")
+
+    profile_dir.mkdir(parents=True, exist_ok=True)
+    port = _pick_free_port()
+    target_url = STEAM_REFRESH_URL if headless else STEAM_LOGIN_URL
+
+    cmd = [
+        str(exe),
+        f"--user-data-dir={profile_dir}",
+        f"--remote-debugging-port={port}",
+        "--remote-debugging-address=127.0.0.1",
+        "--no-first-run",
+        "--no-default-browser-check",
+        "--disable-extensions",
+        "--disable-sync",
+    ]
+    if headless:
+        cmd.extend(["--headless=new", "--disable-gpu", target_url])
+    else:
+        cmd.extend([f"--app={target_url}", "--window-size=540,740"])
+
+    creationflags = CREATE_NO_WINDOW if headless else 0
+    try:
+        proc = subprocess.Popen(
+            cmd,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            stdin=subprocess.DEVNULL,
+            creationflags=creationflags,
+        )
+    except OSError as exc:
+        return LoginCaptureResult(ok=False, reason=str(exc))
+
+    try:
+        if on_status is not None:
+            on_status("starting")
+        ws_url: Optional[str] = None
+        ws_deadline = time.monotonic() + 15.0
+        while not stop.is_set() and time.monotonic() < ws_deadline:
+            if proc.poll() is not None:
+                return LoginCaptureResult(ok=False, cancelled=True, reason="window_closed")
+            ws_url = _cdp_websocket_url(port)
+            if ws_url:
+                break
+            time.sleep(0.25)
+
+        if stop.is_set():
+            return LoginCaptureResult(ok=False, cancelled=True, reason="cancelled")
+        if not ws_url:
+            return LoginCaptureResult(ok=False, reason="Mini-Browser DevTools port did not respond.")
+
+        if on_status is not None:
+            on_status("waiting_login")
+
+        deadline = time.monotonic() + max(5.0, float(timeout_seconds))
+        last_failed_pair: tuple[str, str] = ("", ignore_expired_token.strip())
+        last_verify_at = 0.0
+
+        while not stop.is_set() and time.monotonic() < deadline:
+            if proc.poll() is not None:
+                return LoginCaptureResult(ok=False, cancelled=True, reason="window_closed")
+
+            cookies = _cdp_fetch_cookies(ws_url, timeout=3.0)
+            sid, login_sec = extract_steam_store_cookies(cookies)
+            if login_sec:
+                # Avoid hammering verify_session on an unchanged expired token
+                now = time.monotonic()
+                pair = (sid, login_sec)
+                should_check = (
+                    (login_sec != ignore_expired_token.strip() and pair != last_failed_pair)
+                    or (now - last_verify_at >= 4.0)
+                )
+                if should_check:
+                    last_verify_at = now
+                    sess = SteamWebSession(sid or "pending", login_sec)
+                    ok, info = verify_fn(sess)
+                    if ok:
+                        # verify_session refreshes sess.sessionid from g_sessionID even if sid was still empty!
+                        final_sid = sess.current_sessionid() or sid
+                        if final_sid and final_sid != "pending":
+                            return LoginCaptureResult(
+                                ok=True,
+                                sessionid=final_sid,
+                                steam_login_secure=login_sec,
+                                account_name=info,
+                            )
+                    last_failed_pair = pair
+
+            # Sleep cooperatively so cancel / window close reacts immediately
+            step_end = time.monotonic() + 0.8
+            while not stop.is_set() and time.monotonic() < step_end:
+                if proc.poll() is not None:
+                    return LoginCaptureResult(ok=False, cancelled=True, reason="window_closed")
+                time.sleep(0.15)
+
+        if stop.is_set():
+            return LoginCaptureResult(ok=False, cancelled=True, reason="cancelled")
+        return LoginCaptureResult(ok=False, reason="timeout")
+    finally:
+        _terminate_process(proc)
+
+
+def refresh_steam_cookies_headless(
+    profile_dir: Path,
+    *,
+    ignore_expired_token: str = "",
+    stop_event: Optional[threading.Event] = None,
+    timeout_seconds: float = 20.0,
+) -> LoginCaptureResult:
+    """Silently renew ``sessionid`` + ``steamLoginSecure`` using the saved Mini-Browser profile."""
+    if not profile_dir.is_dir():
+        return LoginCaptureResult(ok=False, reason="no_profile")
+    return capture_steam_login(
+        profile_dir,
+        headless=True,
+        timeout_seconds=timeout_seconds,
+        ignore_expired_token=ignore_expired_token,
+        stop_event=stop_event,
+    )

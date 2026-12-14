@@ -6,7 +6,7 @@
 
 Een kleine Windows-tool met grafische interface (Python + Tkinter) die **je eigen** Steam-bibliotheek afwerkt en Steam voor elk spel speeltijd laat tellen – zonder dat het spel echt start.
 
-> ⚠️ **Status: bèta (v0.22.0).** Windows-bestanden (installer en portable `.exe`), volledige lokale bibliotheek, speeltijd- & achievements-overzicht, achievement-tempo en gedeelde map zijn klaar. Afwerking en volledige handleiding volgen in v1.0.0 – zie de [Roadmap](#roadmap).
+> ⚠️ **Status: bèta (v0.23.0).** Windows-bestanden (installer en portable `.exe`), volledige lokale bibliotheek, speeltijd- & achievements-overzicht, achievement-tempo en gedeelde map zijn klaar. Afwerking en volledige handleiding volgen in v1.0.0 – zie de [Roadmap](#roadmap).
 
 ## Wat het gaat doen
 
@@ -71,6 +71,7 @@ Een kleine Windows-tool met grafische interface (Python + Tkinter) die **je eige
 | 0.20.0 | **Automatisch vernieuwen (start & live) + Stand-bymodus:** Ververst altijd bij start, periodiek (standaard 3 min) en na Free Packages-claims, en blijft in **⏸ Stand-by** wachten op nieuwe games tot handmatige Stop | ✅ |
 | 0.21.0 | **Betrouwbare 100%-Free-Packages-scanner:** Automatisch hervatten bij `HTTP 429` met live aftelklok & adaptief tempo, plus auto-retry bij `5xx` / `IncompleteRead` / lege pagina’s om 10.000–66.000+ pakketten volledig te laden | ✅ |
 | 0.22.0 | **Rijmarkering + Dubbelklik Steam-pagina, Worker-UTF-8-fix & 100%-scan:** Klik markeert rij, dubbelklik opent Steam; `cp1252`-crash opgelost; deterministische `Released_DESC`-scan zonder duplicaten + niet-blokkerende sessiemelding | ✅ |
+| 0.23.0 | **Ingebouwde Steam Mini-Browser-login & 24-uurs auto-vernieuwing (`steam_login.py`):** Eén-klik `🌐 Steam Login` haalt `sessionid` + `steamLoginSecure` op zonder F12 + stille 24-uurs achtergrondvernieuwing | ✅ |
 | 1.0.0 | Afwerking en volledige handleiding | ⏳ |
 
 ## Disclaimer

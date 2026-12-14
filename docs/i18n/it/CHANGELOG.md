@@ -4,6 +4,14 @@
 
 Tutte le modifiche rilevanti a questo progetto sono documentate in questo file. Il formato segue [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/) e il progetto usa il [Versionamento Semantico](https://semver.org/lang/it/).
 
+## [0.23.0] – 2026-12-14
+
+### Aggiunto
+- **Mini-Browser integrato per login Steam e rinnovo automatico 24 h (`src/steam_idle/steam_login.py`):**
+  - **Pulsante one-click `🌐 Steam Login`** in **🎁 Free Packages** e **Impostazioni** – basta copiare manualmente `sessionid` e `steamLoginSecure` da F12!
+  - Apre un mini-browser pulito (Edge/Chrome/Brave) su `store.steampowered.com/login/` con profilo isolato (`steam_login_profile`), acquisisce e verifica automaticamente i due cookie e si chiude da solo.
+  - **Rinnovo automatico notturno 24 h:** Con «Ricordami» attivo, la pipeline rinnova in background (`--headless=new`) i cookie scaduti senza fermarsi. Include pulsante per eliminare il profilo.
+
 ## [0.22.0] – 2026-12-14
 
 ### Aggiunto

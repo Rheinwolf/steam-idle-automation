@@ -4,6 +4,14 @@
 
 Bu projedeki tüm önemli değişiklikler bu dosyada belgelenir. Biçim [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) standardını izler ve proje [Anlamsal Sürümleme](https://semver.org/lang/tr/) kullanır.
 
+## [0.23.0] – 2026-12-14
+
+### Eklendi
+- **Yerleşik Steam Mini-Tarayıcı Girişi ve Otomatik 24 Saatlik Oturum Yenileme (`src/steam_idle/steam_login.py`):**
+  - **Tek tıkla `🌐 Steam Login` düğmesi** (**🎁 Free Packages** ve **Ayarlar** altında) – artık F12 Geliştirici Araçlarından `sessionid` ve `steamLoginSecure` kopyalamaya gerek yok!
+  - İzole profille (`steam_login_profile`) doğrudan `store.steampowered.com/login/` üzerinde sade bir mini tarayıcı (Edge/Chrome/Brave) açar, iki çerezi otomatik yakalayıp doğrular ve pencereyi kapatır.
+  - **Otomatik 24 saatlik arka plan yenileme:** “Beni hatırla” işaretliyse süresi dolan çerezler arka planda (`--headless=new`) sessizce yenilenir. Giriş profilini silme düğmesi de eklendi.
+
 ## [0.22.0] – 2026-12-14
 
 ### Eklendi
