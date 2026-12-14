@@ -4,6 +4,18 @@
 
 Bu projedeki tüm önemli değişiklikler bu dosyada belgelenir. Biçim [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) standardını izler ve proje [Anlamsal Sürümleme](https://semver.org/lang/tr/) kullanır.
 
+## [0.22.0] – 2026-12-14
+
+### Eklendi
+- **Tıklamayla satır vurgulama ve çift tıklamayla Steam sayfasını açma (`VirtualTable`):**
+  - **🎁 Free Packages**, **⏱ Oynama Süresi** veya **🏆 Başarımlar** listesinde herhangi bir satıra tıklamak tüm satırı (`#2e5c8a`) vurgular ve kaydırma/sıralama sırasında o oyunu takip eder.
+  - Çift tıklama (veya `Enter`) ilgili Steam Mağaza sayfasını doğrudan tarayıcıda açar (`/app/<appid>/` veya `/sub/<subid>/`).
+
+### Düzeltildi
+- **`.exe` içinde `UnicodeEncodeError: 'charmap'` worker çökmesi (`entry.py` & `worker.py`):** `stdout`/`stderr` için UTF-8 (`errors="replace"`) zorunlu kılındı; Unicode/emoji başarım adları artık hata penceresi açmıyor.
+- **Free Packages taramasında %100 katalog kapsamı:** Alaka sıralamasındaki %15–35 sayfa tekrarlarını önlemek için deterministik `Released_DESC` kullanılır ve eski eksik önbellekler otomatik tamamlanır.
+- **Gece oturum süresi dolduğunda engellemeyen uyarı ve otomatik `sessionid` yenileme:** Durmadan önce `verify_session()` kontrol edilir ve pencereyi kilitlemeyen satır içi uyarı gösterilir.
+
 ## [0.21.0] – 2026-12-14
 
 ### Düzeltildi

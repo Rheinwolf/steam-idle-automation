@@ -4,6 +4,18 @@
 
 本项目的所有重要变更都记录在此文件中。格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，项目采用[语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [0.22.0] – 2026-12-14
+
+### 新增
+- **单击整行高亮与双击打开 Steam 商店页面（`VirtualTable`）：**
+  - 在 **🎁 Free Packages**、**⏱ 游戏时长** 或 **🏆 成就** 列表中单击任意行即可整行高亮（`#2e5c8a`），滚动或实时重排时高亮始终跟随该游戏。
+  - 双击行（或按 `Enter`）可直接用浏览器打开对应的 Steam 商店页面（`/app/<appid>/` 或 `/sub/<subid>/`）。
+
+### 修复
+- **修复 `.exe` 后台进程 `UnicodeEncodeError: 'charmap'` 崩溃（`entry.py`、`worker.py`）：** 强制为 `stdout`/`stderr` 启用 UTF-8（`errors="replace"`），包含中文/日文/表情符号的成就名不再触发 PyInstaller 报错弹窗。
+- **Free Packages 100 % 完整目录扫描：** 改用确定性的 `Released_DESC` 分页消除默认相关性排序导致的 15–35 % 跨页重复漏抓，并自动补全旧的不完整缓存。
+- **夜间会话过期非阻塞提醒与 `sessionid` 自动刷新：** 中止前先调用 `verify_session()` 复核，真正过期时改为内联提示而不弹窗卡死界面。
+
 ## [0.21.0] – 2026-12-14
 
 ### 修复

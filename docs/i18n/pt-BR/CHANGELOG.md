@@ -4,6 +4,18 @@
 
 Todas as alterações relevantes deste projeto são documentadas neste arquivo. O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o projeto usa [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [0.22.0] – 2026-12-14
+
+### Adicionado
+- **Destaque de linha ao clicar e duplo clique para abrir a página da Steam (`VirtualTable`):**
+  - Clicar em qualquer linha em **🎁 Free Packages**, **⏱ Tempo de jogo** ou **🏆 Conquistas** destaca a linha inteira (`#2e5c8a`) acompanhando o item ao rolar ou reordenar.
+  - Duplo clique (ou `Enter`) abre diretamente a página da Steam Store (`/app/<appid>/` ou `/sub/<subid>/`).
+
+### Corrigido
+- **Crash `UnicodeEncodeError: 'charmap'` do worker no `.exe` (`entry.py` e `worker.py`):** Força UTF-8 (`errors="replace"`) em `stdout`/`stderr` para que conquistas com Unicode/emojis nunca mais exibam popup de erro.
+- **Cobertura completa de 100 % na varredura Free Packages:** Usa ordenação determinística `Released_DESC` eliminando os 15–35 % de duplicados da ordenação por Relevância e atualiza caches antigos incompletos automaticamente.
+- **Aviso não bloqueante de sessão expirada à noite e renovação automática de `sessionid`:** Revalida `verify_session()` antes de parar e exibe aviso inline sem travar a janela.
+
 ## [0.21.0] – 2026-12-14
 
 ### Corrigido

@@ -4,6 +4,18 @@
 
 Alle wichtigen Änderungen an diesem Projekt werden in dieser Datei dokumentiert. Das Format folgt [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), und das Projekt verwendet [Semantic Versioning](https://semver.org/lang/de/).
 
+## [0.22.0] – 2026-12-14
+
+### Hinzugefügt
+- **Zeilenmarkierung per Klick & Doppelklick auf die Steam-Seite in allen Übersichten (`VirtualTable`):**
+  - Ein Klick auf ein Paket/Spiel in **🎁 Free Packages**, **⏱ Spielzeit** oder **🏆 Achievements** markiert die gesamte Zeile durchgehend von links nach rechts (`#2e5c8a`) – die Markierung bleibt auch beim Scrollen und Live-Neusortieren fest an diesem Spiel.
+  - Ein Doppelklick (oder `Enter`) öffnet direkt die passende Steam-Store-Seite im Browser (`store.steampowered.com/app/<AppID>/` bzw. `/sub/<SubID>/`).
+
+### Behoben
+- **Worker-Crash `UnicodeEncodeError: 'charmap'` in der gepackten `.exe` (`entry.py` & `worker.py`):** Erzwingt UTF-8 (`errors="replace"`) für `stdout`/`stderr`, ergänzt einen UTF-8-Buffer-Fallback in `say()` und fängt Worker-Fehler ab, sodass Unicode-/Emoji-Achievement-Namen nie wieder ein PyInstaller-Fehlerfenster auslösen.
+- **Volle 100-%-Abdeckung beim Free-Packages-Scan (`29.082 / 29.082` statt `20.704 / 29.082`):** Nutzt für Relevanz-/Meiste-Achievements-Scans die deterministische Steam-Sortierung `Released_DESC` (beseitigt die ~15–35 % Seiten-Duplikate der Relevanz-Suche) und ergänzt alte unvollständige Cache-Einträge automatisch unter Erhalt aller gecachten Achievement-Zahlen.
+- **Nicht-blockierende Session-Ablauf-Warnung über Nacht & automatischer `sessionid`-Refresh:** Prüft bei `CLAIM_AUTH_ERROR` einmalig `verify_session()`, um rotierte `sessionid`-Cookies automatisch aufzufrischen; läuft der ~24-Std.-Cookie über Nacht wirklich ab, erscheint eine klare Inline-Warnung statt eines blockierenden Popups, während Spielzeit & Achievements ungestört weiterlaufen.
+
 ## [0.21.0] – 2026-12-14
 
 ### Behoben

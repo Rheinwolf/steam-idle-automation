@@ -4,6 +4,18 @@
 
 Toutes les modifications notables de ce projet sont documentées dans ce fichier. Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le projet utilise le [versionnage sémantique](https://semver.org/lang/fr/).
 
+## [0.22.0] – 2026-12-14
+
+### Ajouté
+- **Surlignage de ligne au clic et double-clic vers la page Steam (`VirtualTable`) :**
+  - Cliquer sur une ligne dans **🎁 Free Packages**, **⏱ Temps de jeu** ou **🏆 Succès** la surligne de gauche à droite (`#2e5c8a`) tout en suivant l’élément lors du défilement ou du tri en direct.
+  - Double-cliquer (ou `Entrée`) ouvre directement la page Steam Store correspondante (`/app/<appid>/` ou `/sub/<subid>/`).
+
+### Corrigé
+- **Crash `UnicodeEncodeError: 'charmap'` du worker dans l’`.exe` (`entry.py` & `worker.py`) :** Force UTF-8 (`errors="replace"`) sur `stdout`/`stderr` pour que les succès avec caractères Unicode/émojis ne fassent plus planter le worker.
+- **Couverture complète à 100 % du scan Free Packages :** Utilise le tri déterministe `Released_DESC` pour éviter les 15–35 % de doublons de pagination du tri Pertinence et met à niveau les anciens caches incomplets automatiquement.
+- **Expiration de session non bloquante la nuit & renouvellement auto de `sessionid` :** Re-vérifie `verify_session()` avant d’abandonner et affiche un avertissement intégré sans figer l’interface.
+
 ## [0.21.0] – 2026-12-14
 
 ### Corrigé

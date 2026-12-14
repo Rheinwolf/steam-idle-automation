@@ -2,6 +2,18 @@
 
 All notable changes to this project are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.22.0] – 2026-12-14
+
+### Added
+- **Full-row selection highlight & double-click Steam Store link across all overview tables (`VirtualTable`):**
+  - Clicking any row in **🎁 Free Packages**, **⏱ Playtime**, or **🏆 Achievements** highlights the entire row from left to right (`#2e5c8a`) and keeps the selection glued to that exact game even while scrolling or live re-sorting.
+  - Double-clicking a row (or pressing `Enter`) opens the game's or package's Steam Store page directly in your browser (`store.steampowered.com/app/<appid>/` or `/sub/<subid>/`).
+
+### Fixed
+- **Worker `UnicodeEncodeError: 'charmap'` crash in packaged `.exe` (`entry.py` & `worker.py`):** Forced UTF-8 with `errors="replace"` on `stdout`/`stderr`, added a UTF-8 buffer fallback in `say()`, and guarded `--worker` startup so non-Latin / emoji achievement names never trigger a PyInstaller exception popup again.
+- **Complete 100 % Free Packages catalog coverage (`29,082 / 29,082` instead of `20,704 / 29,082`):** Switched full-catalog pagination for Relevance / Most-Achievements scans to Valve's deterministic `Released_DESC` ordering (eliminating the ~15–35 % cross-page duplicates from Steam's shifting Relevance index) and automatically upgrades incomplete legacy cache entries while keeping all cached achievement counts.
+- **Non-blocking overnight Steam session expiry & auto `sessionid` refresh:** Before stopping on `CLAIM_AUTH_ERROR`, `claim_free_license` now re-checks `verify_session()` once to refresh rotated `sessionid` cookies or rule out transient glitches; if cookies genuinely expire overnight (~24 h Steam limit), Free Packages displays an inline status/badge warning instead of freezing the UI with a modal popup while Playtime & Achievements keep running.
+
 ## [0.21.0] – 2026-12-14
 
 ### Fixed

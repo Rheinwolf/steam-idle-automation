@@ -4,6 +4,18 @@
 
 이 프로젝트의 주요 변경 사항은 모두 이 파일에 기록됩니다. 형식은 [Keep a Changelog](https://keepachangelog.com/ko/1.1.0/)를 따르며, 프로젝트는 [유의적 버전](https://semver.org/lang/ko/)을 사용합니다.
 
+## [0.22.0] – 2026-12-14
+
+### 추가됨
+- **클릭 시 전체 행 강조 표시 & 더블클릭으로 Steam 페이지 열기(`VirtualTable`):**
+  - **🎁 Free Packages**, **⏱ 플레이 시간**, **🏆 도전 과제** 목록에서 행을 클릭하면 좌우 전체가 강조(`#2e5c8a`)되며 스크롤·실시간 정렬 중에도 해당 게임을 계속 추적합니다.
+  - 행을 더블클릭(또는 `Enter`)하면 해당 Steam 상점 페이지(`/app/<appid>/` 또는 `/sub/<subid>/`)가 브라우저에서 바로 열립니다.
+
+### 수정됨
+- **`.exe` 워커의 `UnicodeEncodeError: 'charmap'` 충돌 수정(`entry.py`, `worker.py`):** `stdout`/`stderr`에 UTF-8(`errors="replace"`)을 강제 적용해 한글·한자·이모지 도전 과제 이름에서도 오류 팝업이 뜨지 않습니다.
+- **Free Packages 100% 전체 카탈로그 수집:** 관련도 정렬의 15~35% 중복 누락을 없애기 위해 결정적 `Released_DESC` 페이지네이션으로 전환하고 기존 미완성 캐시도 자동 보완합니다.
+- **야간 세션 만료 비차단 경고 및 `sessionid` 자동 갱신:** 중단 전 `verify_session()`을 재확인하고 창을 막는 팝업 대신 인라인 경고만 표시합니다.
+
 ## [0.21.0] – 2026-12-14
 
 ### 수정됨

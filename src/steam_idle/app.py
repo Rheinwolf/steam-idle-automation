@@ -162,7 +162,7 @@ def apply_theme(root: tk.Tk) -> ttk.Style:
     style.configure("TNotebook.Tab", background=BG, foreground=MUTED, padding=(16, 7), borderwidth=0)
     style.map("TNotebook.Tab", background=[("selected", PANEL)], foreground=[("selected", TEXT)])
     style.configure("Treeview", background=CARD, fieldbackground=CARD, foreground=TEXT, rowheight=26, borderwidth=0)
-    style.map("Treeview", background=[("selected", FIELD)], foreground=[("selected", TEXT)])
+    style.map("Treeview", background=[("selected", "#2e5c8a")], foreground=[("selected", "#ffffff")])
     style.configure("Treeview.Heading", background=PANEL, foreground=MUTED, relief="flat", font=(family, 9, "bold"))
     style.map("Treeview.Heading", background=[("active", PANEL)])
     style.configure("Green.Horizontal.TProgressbar", background=GREEN, troughcolor=CARD, bordercolor=CARD,
@@ -380,6 +380,8 @@ class App:
             ),
             height=10,
             row_height=26,
+            selectmode="browse",
+            on_activate=self._on_lib_row_activate,
         )
         self.lib_vtable.tag_configure("muted", foreground=MUTED)
         self.lib_vtable.tag_configure("running", foreground=GREEN)
@@ -536,7 +538,9 @@ class App:
             ),
             height=10,
             row_height=26,
+            selectmode="browse",
             on_viewport_change=self._on_free_viewport_change,
+            on_activate=self._on_free_row_activate,
         )
         self.free_vtable.tag_configure("running", foreground=GREEN)
         self.free_vtable.tag_configure("done", foreground=ACCENT)
@@ -1007,9 +1011,29 @@ class App:
                          (tag,) if tag else ()))
         self._show_rows(rows)
 
+    def _on_lib_row_activate(self, _index: int, row: tuple[str, tuple, tuple]) -> None:
+        appid_str = row[0]
+        if not appid_str.isdigit():
+            return
+        name = str(row[1][0]) if row[1] else f"App {appid_str}"
+        url = f"https://store.steampowered.com/app/{appid_str}/"
+        webbrowser.open(url)
+        self.status.set(self.t("open_steam_page", name=name))
+
+    def _on_free_row_activate(self, _index: int, entry: tuple[FreeItem, str, str]) -> None:
+        item = entry[0]
+        if item.appid:
+            url = f"https://store.steampowered.com/app/{item.appid}/"
+        elif item.subid:
+            url = f"https://store.steampowered.com/sub/{item.subid}/"
+        else:
+            return
+        webbrowser.open(url)
+        self.status.set(self.t("open_steam_page", name=item.display_name))
+
     def _show_rows(self, rows: list[tuple[str, tuple, tuple]]) -> None:
         """Update the virtualized overview table in O(1) — stays smooth even with 20,000+ titles."""
-        self.lib_vtable.set_data(rows, lambda _idx, r: (r[1], r[2]))
+        self.lib_vtable.set_data(rows, lambda _idx, r: (r[1], r[2]), key_fn=lambda r: r[0])
 
     def _filters_changed(self) -> None:
         s = self.settings
@@ -2632,6 +2656,7 @@ class App:
                 pending.append(it)
             return pending
 
+        auth_expired = False
         try:
             # Verify web session once upfront so expired cookies fail cleanly right away
             if s.pipeline_claim:
@@ -2789,7 +2814,12 @@ class App:
                         self._render_free_table(force=True),
                     ))
                     if stats.auth_error:
-                        ui(lambda: messagebox.showwarning(t("title"), t("free_auth_failed")))
+                        auth_expired = True
+                        self.log(t("free_auth_failed"))
+                        ui(lambda: (
+                            self.free_session_status.set(t("free_session_expired_badge")),
+                            self._refresh_free_session_badge(t("free_session_expired_badge")),
+                        ))
                         break
                     if stop.is_set():
                         break
@@ -2933,7 +2963,12 @@ class App:
                             break
                         if outcome == "auth_error":
                             auth_failed_in_probe = True
-                            ui(lambda: messagebox.showwarning(t("title"), t("free_auth_failed")))
+                            auth_expired = True
+                            self.log(t("free_auth_failed"))
+                            ui(lambda: (
+                                self.free_session_status.set(t("free_session_expired_badge")),
+                                self._refresh_free_session_badge(t("free_session_expired_badge")),
+                            ))
                             break
                         if outcome == "exhausted":
                             exhausted = True
@@ -2970,9 +3005,15 @@ class App:
                 self.pipeline_active = False
                 self._free_eta_last_tick = None
                 self._update_controls()
-                phase = t("free_phase_stopped") if stopped else t("free_phase_done")
-                msg = (t("free_pipeline_stopped", claimed=self._free_session_claimed, skipped=self._free_session_skipped)
-                       if stopped else t("free_pipeline_finished", claimed=self._free_session_claimed, skipped=self._free_session_skipped))
+                if auth_expired:
+                    phase = t("free_phase_auth_expired")
+                    msg = t("free_auth_failed")
+                elif stopped:
+                    phase = t("free_phase_stopped")
+                    msg = t("free_pipeline_stopped", claimed=self._free_session_claimed, skipped=self._free_session_skipped)
+                else:
+                    phase = t("free_phase_done")
+                    msg = t("free_pipeline_finished", claimed=self._free_session_claimed, skipped=self._free_session_skipped)
                 self.free_card_vars["free_card_phase"].set(phase)
                 self.free_status_var.set(msg)
                 self._append(msg)
