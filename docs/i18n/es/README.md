@@ -6,7 +6,7 @@
 
 Una pequeña herramienta para Windows con interfaz gráfica (Python + Tkinter) que recorre **tu propia** biblioteca de Steam y hace que Steam cuente tiempo de juego para cada juego, sin iniciar realmente el juego.
 
-> ⚠️ **Estado: beta (v0.25.0).** Ejecutables de Windows (instalador y `.exe` portátil), lectura completa de la biblioteca local, vistas generales de tiempo de juego y logros, ritmo de logros y carpeta compartida listos. El pulido final y el manual completo llegarán en la v1.0.0; consulta la [Hoja de ruta](#hoja-de-ruta).
+> ⚠️ **Estado: beta (v0.25.1).** Ejecutables de Windows (instalador y `.exe` portátil), lectura completa de la biblioteca local, vistas generales de tiempo de juego y logros, ritmo de logros y carpeta compartida listos. El pulido final y el manual completo llegarán en la v1.0.0; consulta la [Hoja de ruta](#hoja-de-ruta).
 
 ## Qué hará
 
@@ -75,6 +75,7 @@ Una pequeña herramienta para Windows con interfaz gráfica (Python + Tkinter) q
 | 0.23.1 | **Fix Edge Windows 11 para Mini-Navegador:** Corrige cancelación temprana (`--edge-skip-compat-layer-relaunch`), control vía CDP, cierre limpio `Browser.close` sin procesos huérfanos y redirección a portada Steam | ✅ |
 | 0.24.0 | **Registro de depuración continuo (`debug_log.py`):** 3 niveles (**Desactivado** / **Solo importante** / **Todo** incl. `worker --debug`, HTTP/CDP/pool/excepciones) en un `steam_idle.log` continuo con líneas en blanco en cada reinicio, ocultación de secretos y barra rápida en **📜 Registro** | ✅ |
 | 0.25.0 | **Omisión automática segura tras 3 rechazos y diálogo «Omitidos ↗» clicable:** Omite paquetes bloqueados por región tras 3 rechazos confirmados fuera de cooldown (con sondas rotativas), guarda motivos en `claimed_free.json` y hace clicable **`X omitidos ↗`** bajo **Añadidos** (filtro, búsqueda, enlace Steam y **↻ Reintentar**) | ✅ |
+| 0.25.1 | **Barras de desplazamiento siempre visibles y más grandes:** Altura mínima del 10 % (`virtual_table.py`) incluso con 25.000–100.000+ filas, diseño azul acero permanente de ~19 px con agarre, sin recortes y barra fija en **📜 Registro** | ✅ |
 | 1.0.0 | Pulido final y manual completo | ⏳ |
 
 ## Aviso legal

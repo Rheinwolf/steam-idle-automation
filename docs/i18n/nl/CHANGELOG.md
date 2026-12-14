@@ -4,6 +4,12 @@
 
 Alle noemenswaardige wijzigingen in dit project worden in dit bestand vastgelegd. Het formaat volgt [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/) en het project gebruikt [Semantic Versioning](https://semver.org/lang/nl/).
 
+## [0.25.1] – 2026-12-14
+
+### Verbeterd
+- **Altijd zichtbare, grotere scrollbalken met hoog contrast (`src/steam_idle/virtual_table.py`, `src/steam_idle/app.py`):**
+  - Minimale duimhoogte van 10 % zelfs bij 25.000–100.000+ rijen, permanente breedte (~19 px) in staalblauw met griplijnen, rechts vast verankerd zonder wegvallen en vervanging van de automatisch verbergende scrollbalk in **📜 Logboek**.
+
 ## [0.25.0] – 2026-12-14
 
 ### Toegevoegd

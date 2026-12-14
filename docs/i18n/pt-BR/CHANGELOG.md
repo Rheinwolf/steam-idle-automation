@@ -4,6 +4,12 @@
 
 Todas as alterações relevantes deste projeto são documentadas neste arquivo. O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o projeto usa [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [0.25.1] – 2026-12-14
+
+### Melhorado
+- **Barras de rolagem sempre visíveis, maiores e com alto contraste (`src/steam_idle/virtual_table.py`, `src/steam_idle/app.py`):**
+  - Altura mínima de 10 % para o controle mesmo com 25.000–100.000+ linhas, largura permanente de ~19 px azul-aço com linhas de pegada, ancoragem prioritária à direita e substituição da barra ocultável na aba **📜 Log**.
+
 ## [0.25.0] – 2026-12-14
 
 ### Adicionado

@@ -4,6 +4,14 @@
 
 Alle wichtigen Änderungen an diesem Projekt werden in dieser Datei dokumentiert. Das Format folgt [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), und das Projekt verwendet [Semantic Versioning](https://semver.org/lang/de/).
 
+## [0.25.1] – 2026-12-14
+
+### Verbessert
+- **Dauerhaft sichtbare, größere & kontrastreiche Scrollbalken auch bei riesigen Listen (`src/steam_idle/virtual_table.py`, `src/steam_idle/app.py`):**
+  - **Mindesthöhe von 10 % (`MIN_THUMB_FRACTION = 0.10`):** Selbst bei 25.000–100.000+ Einträgen in **🎁 Free Packages** bleibt der Anfasser immer ca. 35–45 px hoch und leicht greifbar statt auf 1–2 px zu schrumpfen – bei exakt linearer Navigation von Zeile 1 bis zum Ende.
+  - **Breiter (~19 px), kontrastreicher Steam-Stil:** Stahlblauer Griff (`#5a84ab` mit 3 Griff-Linien, beim Darüberfahren/Ziehen helles `#7cc7f4` / `#66c0f4`) auf dunkler Schiene (`#12161d`), der niemals automatisch verschwindet oder im Hintergrund untergeht.
+  - **Überall gegen Abschneiden geschützt:** Scrollbalken werden in allen Tabellen, Einstellungen und Dialogen vorrangig rechts verankert; im **📜 Protokoll**-Tab ersetzt dieselbe dauerhafte `ttk.Scrollbar` den automatisch ausblendenden Windows-Scrollbalken.
+
 ## [0.25.0] – 2026-12-14
 
 ### Hinzugefügt

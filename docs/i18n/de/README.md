@@ -6,7 +6,7 @@
 
 Ein kleines Windows-Tool mit grafischer Oberfläche (Python + Tkinter), das **deine eigene** Steam-Bibliothek abarbeitet und Steam für jedes Spiel Spielzeit zählen lässt – ohne dass das Spiel wirklich startet.
 
-> ⚠️ **Status: Beta (v0.25.0).** Fertige Windows-Programme (Installer & Portable-`.exe`), vollständiger lokaler Bibliotheks-Scan, Spielzeit- & Achievements-Gesamtübersicht, Achievement-Tempo und gemeinsamer Speicherort `Dokumente\Steam Idle Automation` sind fertig. Feinschliff und vollständige Anleitung folgen in v1.0.0 – siehe [Fahrplan](#fahrplan).
+> ⚠️ **Status: Beta (v0.25.1).** Fertige Windows-Programme (Installer & Portable-`.exe`), vollständiger lokaler Bibliotheks-Scan, Spielzeit- & Achievements-Gesamtübersicht, Achievement-Tempo und gemeinsamer Speicherort `Dokumente\Steam Idle Automation` sind fertig. Feinschliff und vollständige Anleitung folgen in v1.0.0 – siehe [Fahrplan](#fahrplan).
 
 ## Was es können wird
 
@@ -80,6 +80,7 @@ Ein kleines Windows-Tool mit grafischer Oberfläche (Python + Tkinter), das **de
 | 0.23.1 | **Mini-Browser Windows-11-Edge-Fix:** Behebt vorzeitigen Abbruch durch Edges Compat-Layer-Relaunch (`--edge-skip-compat-layer-relaunch`), überwacht Fenster direkt per CDP, schließt sauber über `Browser.close` ohne Altprozesse und leitet auf Steam-Store-Startseite um | ✅ |
 | 0.24.0 | **Einstellbares fortlaufendes Debug-Protokoll (`debug_log.py`):** 3 wählbare Stufen (**Aus** / **Nur Wichtiges** / **Komplett ALLES** inkl. `worker --debug`, HTTP/CDP/Pool/Crash-Hooks) in einer fortlaufenden `steam_idle.log` mit Leerzeilen-Trenner bei jedem Neustart, automatischer Geheimnis-Schwärzung & schneller **📜 Protokoll**-Toolbar | ✅ |
 | 0.25.0 | **Cooldown-sicheres 3×-Auto-Überspringen & klickbare „Übersprungen“-Detail-Liste:** Überspringt einzelne nicht einlösbare / regional gesperrte Free Packages automatisch nach 3 bestätigten Einzel-Ablehnungen (mit rotierenden Cooldown-Probes), speichert alle Gründe in `claimed_free.json` und macht **`X übersprungen ↗`** unter **Hinzugefügt** anklickbar (Filter, Suche, Steam-Link & **↻ Erneut versuchen**) | ✅ |
+| 0.25.1 | **Dauerhaft sichtbare, größere & kontrastreiche Scrollbalken:** 10-%-Mindesthöhe (`virtual_table.py`) auch bei 25.000–100.000+ Zeilen (nie wieder 1-px-Strich), breiter (~19 px) stahlblauer Steam-Stil mit Griff-Linien, vorrangige Rechts-Verankerung und dauerhafter Scrollbalken im **📜 Protokoll**-Tab | ✅ |
 | 1.0.0 | Feinschliff und vollständige Anleitung | ⏳ |
 
 ## Haftungsausschluss

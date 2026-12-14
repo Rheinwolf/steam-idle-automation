@@ -4,6 +4,12 @@
 
 Wszystkie istotne zmiany w tym projekcie są dokumentowane w tym pliku. Format jest zgodny z [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), a projekt stosuje [wersjonowanie semantyczne](https://semver.org/lang/pl/).
 
+## [0.25.1] – 2026-12-14
+
+### Ulepszono
+- **Zawsze widoczne, większe paski przewijania o wysokim kontraście (`src/steam_idle/virtual_table.py`, `src/steam_idle/app.py`):**
+  - Minimalna wysokość suwaka 10 % nawet przy 25 000–100 000+ wierszach, stała szerokość ~19 px w stalowoniebieskim stylu z liniami chwytu, brak ucinania po prawej oraz stały pasek także w zakładce **📜 Dziennik**.
+
 ## [0.25.0] – 2026-12-14
 
 ### Dodano

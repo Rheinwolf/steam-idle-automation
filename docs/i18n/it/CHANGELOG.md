@@ -4,6 +4,12 @@
 
 Tutte le modifiche rilevanti a questo progetto sono documentate in questo file. Il formato segue [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/) e il progetto usa il [Versionamento Semantico](https://semver.org/lang/it/).
 
+## [0.25.1] – 2026-12-14
+
+### Migliorato
+- **Barre di scorrimento sempre visibili, più grandi e ad alto contrasto (`src/steam_idle/virtual_table.py`, `src/steam_idle/app.py`):**
+  - Altezza minima del 10 % del cursore anche con 25.000–100.000+ righe, larghezza permanente ~19 px blu acciaio con linee di presa, layout protetto da ritagli e sostituzione della barra a scomparsa nella scheda **📜 Log**.
+
 ## [0.25.0] – 2026-12-14
 
 ### Aggiunto

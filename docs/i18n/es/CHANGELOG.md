@@ -4,6 +4,12 @@
 
 Todos los cambios relevantes de este proyecto se documentan en este archivo. El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
+## [0.25.1] – 2026-12-14
+
+### Mejorado
+- **Barras de desplazamiento siempre visibles, más grandes y de alto contraste (`src/steam_idle/virtual_table.py`, `src/steam_idle/app.py`):**
+  - Altura mínima del 10 % para el control deslizante incluso con 25.000–100.000+ filas, ancho permanente de ~19 px en azul acero con líneas de agarre, prioridad de anclaje a la derecha sin recortes y reemplazo de la barra autoocultable en la pestaña **📜 Registro**.
+
 ## [0.25.0] – 2026-12-14
 
 ### Añadido
