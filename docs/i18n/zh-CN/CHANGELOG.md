@@ -6,12 +6,12 @@
 
 ## [1.0.0] – 2026-12-14
 
-### 新增 – 首个跨平台稳定正式版（Windows x64、macOS Apple Silicon ARM64、Linux x86_64 与 ARM64）
-- **全面支持 macOS Apple Silicon (ARM64) 与 Linux (x86_64 + ARM64)：**
-  - **跨平台 Steamworks 自动发现（`steamworks.py`）：** 自动查找并校验匹配架构的库——Windows PE64 `steam_api64.dll`、macOS Mach-O `arm64` / Universal2 `libsteam_api.dylib`（支持深入 `.app`/`.bundle` 目录）及 Linux ELF64（`x86_64` / `aarch64`）`libsteam_api.so`。
+### 新增 – 首个跨平台稳定正式版（Windows x64、macOS Apple Silicon ARM64、Linux x86_64）
+- **全面支持 macOS Apple Silicon (ARM64) 与 Linux (x86_64)：**
+  - **跨平台 Steamworks 自动发现（`steamworks.py`）：** 自动查找并校验匹配架构的库——Windows PE64 `steam_api64.dll`、macOS Mach-O `arm64` / Universal2 `libsteam_api.dylib`（支持深入 `.app`/`.bundle` 目录）及 Linux ELF64（`x86_64`）`libsteam_api.so`。
   - **Steam 路径、配置、清理与登录（`library.py`, `config.py`, `cleanup.py`, `steam_login.py`）：** 自动识别 macOS（`~/Library/Application Support/Steam`）与 Linux（原生、Flatpak、Snap）Steam 目录，支持 macOS/Linux 重启 Steam 及 POSIX 迷你浏览器清理。
   - **macOS 与 Linux 界面优化（`virtual_table.py`, `app.py`, `start.sh`）：** 支持 macOS 右键（`<Button-2>` / `Ctrl+点击`）、触控板与 Linux X11 滚轮滚动、PNG 窗口图标及 `start.sh` 启动脚本。
-- **全平台自动打包与 4 系统 CI：** 自动生成 `.ico`/`.png`/`.icns` 图标并在每次发布中构建上传 **8 个发行资产**：Windows 便携版/安装版 `.exe`、macOS ARM64 `.dmg`、Linux x86_64 与 ARM64 `.tar.gz`（含 `install.sh`）与 `.deb`、源码 ZIP 及 GHCR 镜像。
+- **全平台自动打包与 3 系统 CI：** 自动生成 `.ico`/`.png`/`.icns` 图标并在每次发布中构建上传 **6 个发行资产**：Windows 便携版/安装版 `.exe`、macOS ARM64 `.dmg`、Linux x86_64 `.tar.gz`（含 `install.sh`）与 `.deb`、源码 ZIP 及 GHCR 镜像。
 
 ## [0.27.1] – 2026-12-14
 

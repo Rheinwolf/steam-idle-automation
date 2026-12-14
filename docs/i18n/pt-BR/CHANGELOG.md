@@ -6,12 +6,12 @@ Todas as alterações relevantes deste projeto são documentadas neste arquivo. 
 
 ## [1.0.0] – 2026-12-14
 
-### Adicionado – Primeira versão estável multiplataforma (Windows x64, macOS Apple Silicon ARM64, Linux x86_64 e ARM64)
-- **Suporte completo a macOS Apple Silicon (ARM64) e Linux (x86_64 + ARM64):**
+### Adicionado – Primeira versão estável multiplataforma (Windows x64, macOS Apple Silicon ARM64, Linux x86_64)
+- **Suporte completo a macOS Apple Silicon (ARM64) e Linux (x86_64):**
   - **Detecção multiplataforma do Steamworks (`steamworks.py`):** encontra e valida automaticamente `steam_api64.dll` (Windows PE64), `libsteam_api.dylib` (macOS Mach-O `arm64` / Universal2, inclusive em pacotes `.app`/`.bundle`) e `libsteam_api.so` (Linux ELF64 `x86_64` e `aarch64`).
   - **Pastas do Steam, configurações, limpeza e login (`library.py`, `config.py`, `cleanup.py`, `steam_login.py`):** detecção automática no macOS (`~/Library/Application Support/Steam`) e Linux (nativo, Flatpak e Snap), reinício do Steam no macOS/Linux e limpeza POSIX do mini-navegador.
   - **Polimento de interface para macOS e Linux (`virtual_table.py`, `app.py`, `start.sh`):** clique direito no macOS (`<Button-2>` / `Ctrl+Clique`), rolagem suave de trackpad e X11, ícone PNG e lançador `start.sh`.
-- **Empacotamento multiplataforma e CI em 4 sistemas:** gera `.ico`/`.png`/`.icns` e publica automaticamente **8 artefatos**: Windows (`.exe` portátil e instalador), macOS ARM64 (`.dmg`), Linux x86_64 e ARM64 (`.tar.gz` + `install.sh` e `.deb`), ZIP fonte e pacote GHCR.
+- **Empacotamento multiplataforma e CI em 4 sistemas:** gera `.ico`/`.png`/`.icns` e publica automaticamente **8 artefatos**: Windows (`.exe` portátil e instalador), macOS ARM64 (`.dmg`), Linux x86_64 (`.tar.gz` + `install.sh` e `.deb`), ZIP fonte e pacote GHCR.
 
 ## [0.27.1] – 2026-12-14
 

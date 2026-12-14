@@ -6,12 +6,12 @@
 
 ## [1.0.0] – 2026-12-14
 
-### जोड़ा गया – पहला स्थिर क्रॉस-प्लेटफ़ॉर्म रिलीज़ (Windows x64, macOS Apple Silicon ARM64, Linux x86_64 व ARM64)
-- **macOS Apple Silicon (ARM64) व Linux (x86_64 + ARM64) का पूर्ण समर्थन:**
-  - **क्रॉस-प्लेटफ़ॉर्म Steamworks खोज (`steamworks.py`):** Windows PE64 `steam_api64.dll`, macOS Mach-O `arm64` / Universal2 `libsteam_api.dylib` (`.app`/`.bundle` सहित) और Linux ELF64 (`x86_64` / `aarch64`) `libsteam_api.so` को स्वचालित रूप से खोजता और सत्यापित करता है।
+### जोड़ा गया – पहला स्थिर क्रॉस-प्लेटफ़ॉर्म रिलीज़ (Windows x64, macOS Apple Silicon ARM64, Linux x86_64)
+- **macOS Apple Silicon (ARM64) व Linux (x86_64) का पूर्ण समर्थन:**
+  - **क्रॉस-प्लेटफ़ॉर्म Steamworks खोज (`steamworks.py`):** Windows PE64 `steam_api64.dll`, macOS Mach-O `arm64` / Universal2 `libsteam_api.dylib` (`.app`/`.bundle` सहित) और Linux ELF64 (`x86_64`) `libsteam_api.so` को स्वचालित रूप से खोजता और सत्यापित करता है।
   - **Steam पथ, सेटिंग्स, क्लीनअप व लॉगिन (`library.py`, `config.py`, `cleanup.py`, `steam_login.py`):** macOS (`~/Library/Application Support/Steam`) और Linux (नेटिव, Flatpak, Snap) का ऑटो-डिटेक्शन, macOS/Linux पर Steam रीस्टार्ट व POSIX मिनी-ब्राउज़र क्लीनअप।
   - **macOS व Linux UI पॉलिश (`virtual_table.py`, `app.py`, `start.sh`):** macOS राइट-क्लिक (`<Button-2>` / `Ctrl+Click`), स्मूथ ट्रैकपैड व X11 स्क्रॉलिंग, PNG विंडो आइकन और `start.sh`।
-- **मल्टी-प्लेटफ़ॉर्म पैकेजिंग व 4-OS CI:** `.ico`/`.png`/`.icns` जनरेशन तथा हर रिलीज़ पर **8 एसेट** स्वचालित रूप से प्रकाशित: Windows (`.exe`), macOS ARM64 (`.dmg`), Linux x86_64 व ARM64 (`.tar.gz` + `install.sh` व `.deb`), सोर्स ZIP और GHCR पैकेज।
+- **मल्टी-प्लेटफ़ॉर्म पैकेजिंग व 3-OS CI:** `.ico`/`.png`/`.icns` जनरेशन तथा हर रिलीज़ पर **6 एसेट** स्वचालित रूप से प्रकाशित: Windows (`.exe`), macOS ARM64 (`.dmg`), Linux x86_64 (`.tar.gz` + `install.sh` व `.deb`), सोर्स ZIP और GHCR पैकेज।
 
 ## [0.27.1] – 2026-12-14
 

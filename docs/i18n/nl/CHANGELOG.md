@@ -6,12 +6,12 @@ Alle noemenswaardige wijzigingen in dit project worden in dit bestand vastgelegd
 
 ## [1.0.0] – 2026-12-14
 
-### Toegevoegd – Eerste stabiele cross-platform release (Windows x64, macOS Apple Silicon ARM64, Linux x86_64 & ARM64)
-- **Volledige ondersteuning voor macOS Apple Silicon (ARM64) & Linux (x86_64 + ARM64):**
+### Toegevoegd – Eerste stabiele cross-platform release (Windows x64, macOS Apple Silicon ARM64, Linux x86_64)
+- **Volledige ondersteuning voor macOS Apple Silicon (ARM64) & Linux (x86_64):**
   - **Cross-platform Steamworks-detectie (`steamworks.py`):** vindt en valideert automatisch `steam_api64.dll` (Windows PE64), `libsteam_api.dylib` (macOS Mach-O `arm64` / Universal2, ook in `.app`/`.bundle`) en `libsteam_api.so` (Linux ELF64 `x86_64` & `aarch64`).
   - **Steam-mappen, instellingen, opschoning & login (`library.py`, `config.py`, `cleanup.py`, `steam_login.py`):** ondersteunt macOS (`~/Library/Application Support/Steam`) en Linux (native, Flatpak & Snap), Steam herstarten op macOS/Linux en POSIX-opschoning van de mini-browser.
   - **macOS- & Linux-UI-afwerking (`virtual_table.py`, `app.py`, `start.sh`):** macOS-rechtermuisklik (`<Button-2>` / `Ctrl+Klik`), vloeiend trackpad- & X11-scrollen, PNG-pictogram en `start.sh`.
-- **Multi-platform packaging & 4-OS CI:** genereert `.ico`/`.png`/`.icns` en publiceert **8 bestanden** per release: Windows (`.exe` portable & setup), macOS ARM64 (`.dmg`), Linux x86_64 & ARM64 (`.tar.gz` + `install.sh` & `.deb`), bron-ZIP en GHCR-pakket.
+- **Multi-platform packaging & 3-OS CI:** genereert `.ico`/`.png`/`.icns` en publiceert **6 bestanden** per release: Windows (`.exe` portable & setup), macOS ARM64 (`.dmg`), Linux x86_64 (`.tar.gz` + `install.sh` & `.deb`), bron-ZIP en GHCR-pakket.
 
 ## [0.27.1] – 2026-12-14
 
