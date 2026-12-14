@@ -80,6 +80,7 @@ CONSECUTIVE_ERRORS_FOR_COOLDOWN = 3
 DEFAULT_MAX_ITEM_REJECTIONS = 3
 
 # Persistent skip categories (shown in the clickable "Skipped" overview dialog)
+SKIP_CAT_MANUAL = "manual"           # manually skipped by the user via right-click context menu
 SKIP_CAT_REJECTED = "rejected"       # single package rejected N times while other claims succeeded (e.g. region lock)
 SKIP_CAT_BASE_GAME = "base_game"     # requires ownership of a base game (Steam code 24)
 SKIP_CAT_NO_FREE_SUB = "no_free_sub" # store page had no claimable free SubID

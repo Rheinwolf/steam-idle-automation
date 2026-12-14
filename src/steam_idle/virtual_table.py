@@ -17,6 +17,7 @@ T = TypeVar("T")
 RowFormatter = Callable[[int, T], tuple[tuple[Any, ...], tuple[str, ...]]]
 ViewportCallback = Callable[[int, int, int], None]
 ActivateCallback = Callable[[int, T], None]
+ContextMenuCallback = Callable[[int, T, tk.Event], None]
 
 # Guarantee the draggable scrollbar thumb stays at least 10 % of track height (~35–45 px)
 # even when browsing 25,000–100,000+ rows so it never shrinks to an invisible sliver.
@@ -95,6 +96,7 @@ class VirtualTable(Generic[T]):
         selectmode: str = "browse",
         on_viewport_change: Optional[ViewportCallback] = None,
         on_activate: Optional[ActivateCallback[T]] = None,
+        on_context_menu: Optional[ContextMenuCallback[T]] = None,
     ) -> None:
         self.frame = ttk.Frame(parent)
         self._row_height = max(12, int(row_height))
@@ -109,6 +111,7 @@ class VirtualTable(Generic[T]):
         self._slot_cache: dict[str, tuple[tuple[Any, ...], tuple[str, ...]]] = {}
         self._on_viewport_change = on_viewport_change
         self._on_activate = on_activate
+        self._on_context_menu = on_context_menu
         self._selected_key: Optional[str] = None
         self._selected_index: Optional[int] = None
         self._measured_bbox = False
@@ -141,6 +144,7 @@ class VirtualTable(Generic[T]):
         self.vscroll.bind("<Button-4>", self._on_wheel_up)
         self.vscroll.bind("<Button-5>", self._on_wheel_down)
         self.tree.bind("<Button-1>", self._on_click, add="+")
+        self.tree.bind("<Button-3>", self._on_right_click)
         self.tree.bind("<Double-1>", self._on_double_click)
         self.tree.bind("<Return>", self._on_return)
         self.tree.bind("<Up>", lambda _e: self._key_scroll(-1))
@@ -385,6 +389,20 @@ class VirtualTable(Generic[T]):
         data_idx = self._data_index_for_event(event)
         if data_idx is not None:
             self.select_index(data_idx)
+
+    def _on_right_click(self, event: tk.Event) -> Optional[str]:
+        try:
+            self.tree.focus_set()
+        except tk.TclError:
+            pass
+        data_idx = self._data_index_for_event(event)
+        if data_idx is None:
+            return None
+        self.select_index(data_idx)
+        if self._on_context_menu is not None:
+            self._on_context_menu(data_idx, self._items[data_idx], event)
+            return "break"
+        return None
 
     def _on_double_click(self, event: tk.Event) -> Optional[str]:
         data_idx = self._data_index_for_event(event)

@@ -4,6 +4,12 @@
 
 Wszystkie istotne zmiany w tym projekcie są dokumentowane w tym pliku. Format jest zgodny z [Keep a Changelog](https://keepachangelog.com/pl/0.3.9/), a projekt stosuje [wersjonowanie semantyczne](https://semver.org/lang/pl/).
 
+## [0.3.3] – 2026-12-14
+
+### Dodano
+- **Menu kontekstowe pod prawym przyciskiem myszy do ręcznego pomijania pakietów (`src/steam_idle/app.py`, `src/steam_idle/virtual_table.py`):**
+  - Prawy przycisk na dowolnym wierszu w **🎁 Free Packages** pozwala kliknąć **⏭ Pomiń pakiet** (lub cofnąć), otworzyć stronę Steam lub skopiować AppID/SubID; działa na żywo nawet podczas cooldownu i trafia do kategorii **👤 Pominięto ręcznie** w oknie **`X pominięto ↗`**.
+
 ## [0.3.2] – 2026-12-14
 
 ### Ulepszono

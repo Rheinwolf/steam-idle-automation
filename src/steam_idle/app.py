@@ -33,14 +33,14 @@ from .eta import (CONF_EXACT, EtaEstimate, EtaStats, estimate_achievements_eta, 
 from .freepackages import (CLAIM_AUTH_ERROR, CLAIM_CHECKING, CLAIM_CLAIMING, CLAIM_ERROR, CLAIM_OK,
                            CLAIM_OWNED, CLAIM_RATE_LIMITED, CLAIM_SKIPPED, DEFAULT_BATCH_SIZE,
                            DEFAULT_COOLDOWN_MINUTES, DEFAULT_COOLDOWN_PROBE_SECONDS, DEFAULT_MAX_ITEM_REJECTIONS,
-                           DEFAULT_REQUEST_DELAY, SKIP_CAT_BASE_GAME, SKIP_CAT_NO_FREE_SUB, SKIP_CAT_OTHER,
-                           SKIP_CAT_OWNED, SKIP_CAT_REJECTED, SORT_MOST_ACHIEVEMENTS, STEAM_FREE_HOURLY_LIMIT,
-                           BatchClaimStats, ClaimedHistory, FreeItem, FreePackageCache, FreePackagesError,
-                           FreeSearchFilter, SkippedEntry, SteamWebSession, apply_cached_achievements,
-                           claim_free_batch, collect_store_candidates, filter_cache_key, load_claimed,
-                           load_free_cache, parse_subid_import, preset_filter, probe_cooldown_ready,
-                           save_claimed, save_free_cache, search_free_store_page, sort_free_items,
-                           stream_all_store_packages, verify_session)
+                           DEFAULT_REQUEST_DELAY, SKIP_CAT_BASE_GAME, SKIP_CAT_MANUAL, SKIP_CAT_NO_FREE_SUB,
+                           SKIP_CAT_OTHER, SKIP_CAT_OWNED, SKIP_CAT_REJECTED, SORT_MOST_ACHIEVEMENTS,
+                           STEAM_FREE_HOURLY_LIMIT, BatchClaimStats, ClaimedHistory, FreeItem, FreePackageCache,
+                           FreePackagesError, FreeSearchFilter, SkippedEntry, SteamWebSession,
+                           apply_cached_achievements, claim_free_batch, collect_store_candidates,
+                           filter_cache_key, load_claimed, load_free_cache, parse_subid_import,
+                           preset_filter, probe_cooldown_ready, save_claimed, save_free_cache,
+                           search_free_store_page, sort_free_items, stream_all_store_packages, verify_session)
 from .i18n import LANGUAGE_NAMES, Translator
 from .library import (Game, LibraryError, apply_achievement_progress, fetch_achievement_progress,
                       fetch_library, find_steam_folder, read_owned_package_ids, read_packageinfo)
@@ -249,6 +249,8 @@ class App:
         self._login_stop = threading.Event()
         self._login_thread: Optional[threading.Thread] = None
         self._free_lock = threading.Lock()
+        self._claimed_lock = threading.Lock()
+        self._manual_skip_overlay: dict[str, Optional[SkippedEntry]] = {}
         self._eta_lock = threading.Lock()
         self.eta_stats: EtaStats = load_eta_stats(cfg.ETA_STATS_FILE)
         self._free_eta_last_tick: Optional[float] = None
@@ -598,6 +600,7 @@ class App:
             selectmode="browse",
             on_viewport_change=self._on_free_viewport_change,
             on_activate=self._on_free_row_activate,
+            on_context_menu=self._on_free_row_context_menu,
         )
         self.free_vtable.tag_configure("running", foreground=GREEN)
         self.free_vtable.tag_configure("done", foreground=ACCENT)
@@ -1154,8 +1157,132 @@ class App:
             url = f"https://store.steampowered.com/sub/{item.subid}/"
         else:
             return
+        dlog_debug("ui", f"Opening Free Package Steam URL: {url}")
         webbrowser.open(url)
         self.status.set(self.t("open_steam_page", name=item.display_name))
+
+    def _apply_manual_skip_overlay(self, hist: ClaimedHistory) -> None:
+        """Merge live UI manual skip / unskip actions into an active ``ClaimedHistory`` instance."""
+        with self._claimed_lock:
+            overlay = dict(self._manual_skip_overlay)
+        for key, entry in overlay.items():
+            if entry is None:
+                hist.unskip(key)
+            else:
+                if entry.subid is not None:
+                    hist.subids.add(entry.subid)
+                if entry.appid is not None:
+                    hist.appids.add(entry.appid)
+                hist.fail_counts.pop(key, None)
+                hist.skipped[key] = entry
+
+    def _save_claimed_safe(self, hist: ClaimedHistory) -> None:
+        """Thread-safe save that preserves any concurrent manual skip/unskip actions."""
+        with self._claimed_lock:
+            for key, entry in self._manual_skip_overlay.items():
+                if entry is None:
+                    hist.unskip(key)
+                else:
+                    if entry.subid is not None:
+                        hist.subids.add(entry.subid)
+                    if entry.appid is not None:
+                        hist.appids.add(entry.appid)
+                    hist.fail_counts.pop(key, None)
+                    hist.skipped[key] = entry
+            save_claimed(hist, cfg.CLAIMED_FREE_FILE)
+
+    def _refresh_open_skipped_dialog(self) -> None:
+        dlg = getattr(self, "_skipped_dialog", None)
+        if dlg is not None:
+            try:
+                if dlg.winfo_exists():
+                    fn = getattr(dlg, "_refresh_skipped", None)
+                    if callable(fn):
+                        fn()
+            except tk.TclError:
+                pass
+
+    def _manual_skip_free_item(self, item: FreeItem) -> SkippedEntry:
+        """Manually skip a Free Package right away (even while pipeline/cooldown is running)."""
+        reason = self.t("free_manual_skip_reason")
+        with self._claimed_lock:
+            hist = load_claimed(cfg.CLAIMED_FREE_FILE)
+            entry = hist.record_skipped(item, reason, category=SKIP_CAT_MANUAL, attempts=1)
+            self._manual_skip_overlay[item.key] = entry
+            save_claimed(hist, cfg.CLAIMED_FREE_FILE)
+        with self._free_lock:
+            self._free_item_states[item.key] = (CLAIM_SKIPPED, reason)
+        self._invalidate_owned_cache()
+        self._refresh_skipped_card_count()
+        self._render_free_table(force=True)
+        self._refresh_open_skipped_dialog()
+        id_parts = []
+        if item.appid is not None:
+            id_parts.append(f"App {item.appid}")
+        if item.subid is not None:
+            id_parts.append(f"Sub {item.subid}")
+        id_label = " / ".join(id_parts) or item.key
+        msg = self.t("free_manual_skipped_log", name=item.display_name, id_label=id_label)
+        self.status.set(msg)
+        self._append(msg)
+        return entry
+
+    def _unskip_free_item(self, key: str) -> Optional[SkippedEntry]:
+        """Remove a package from skipped history so it will be attempted again."""
+        with self._claimed_lock:
+            hist = load_claimed(cfg.CLAIMED_FREE_FILE)
+            removed = hist.unskip(key)
+            self._manual_skip_overlay[key] = None
+            if removed is not None:
+                save_claimed(hist, cfg.CLAIMED_FREE_FILE)
+        if removed is None:
+            return None
+        with self._free_lock:
+            self._free_item_states.pop(key, None)
+        self._invalidate_owned_cache()
+        self._free_session_skipped = max(0, self._free_session_skipped - 1)
+        self._refresh_skipped_card_count()
+        self._render_free_table(force=True)
+        self._refresh_open_skipped_dialog()
+        msg = self.t("free_skipped_retried_one", name=removed.display_name)
+        self.status.set(msg)
+        self._append(msg)
+        return removed
+
+    def _on_free_row_context_menu(self, _index: int, entry: tuple[FreeItem, str, str], event: tk.Event) -> None:
+        item = entry[0]
+        t = self.t
+        with self._claimed_lock:
+            hist = load_claimed(cfg.CLAIMED_FREE_FILE)
+            already_skipped = item.key in hist.skipped
+        menu = tk.Menu(
+            self.root, tearoff=0, bg=CARD, fg=TEXT,
+            activebackground="#2e5c8a", activeforeground="#ffffff",
+            relief="flat", bd=1,
+        )
+        if already_skipped:
+            menu.add_command(label=t("free_ctx_unskip"), command=lambda k=item.key: self._unskip_free_item(k))
+        else:
+            menu.add_command(label=t("free_ctx_skip"), command=lambda it=item: self._manual_skip_free_item(it))
+        menu.add_separator()
+        if item.appid or item.subid:
+            menu.add_command(label=t("free_ctx_open_steam"), command=lambda e=entry: self._on_free_row_activate(0, e))
+            id_text = str(item.appid) if item.appid else str(item.subid)
+            id_label = f"App {item.appid}" if item.appid else f"Sub {item.subid}"
+
+            def _copy_id(val: str = id_text, lbl: str = id_label) -> None:
+                try:
+                    self.root.clipboard_clear()
+                    self.root.clipboard_append(val)
+                    self.status.set(t("free_copied_id", id_label=lbl))
+                except tk.TclError:
+                    pass
+
+            menu.add_command(label=t("free_ctx_copy_id"), command=_copy_id)
+        try:
+            menu.tk_popup(event.x_root, event.y_root)
+        finally:
+            menu.grab_release()
 
     def _show_rows(self, rows: list[tuple[str, tuple, tuple]]) -> None:
         """Update the virtualized overview table in O(1) — stays smooth even with 20,000+ titles."""
@@ -2602,13 +2729,17 @@ class App:
             if st_pair is not None:
                 st_code, detail = st_pair
             else:
-                aid, sid = item.appid, item.subid
-                already = ((aid is not None and (aid in owned_apps or aid in hist_apps))
-                           or (sid is not None and (sid in owned_subs or sid in hist_subs)))
-                if already:
-                    st_code, detail = CLAIM_OWNED, "already in library"
+                skipped_e = hist.skipped.get(key)
+                if skipped_e is not None and skipped_e.category != SKIP_CAT_OWNED:
+                    st_code, detail = CLAIM_SKIPPED, skipped_e.reason
                 else:
-                    st_code, detail = "waiting", ""
+                    aid, sid = item.appid, item.subid
+                    already = ((aid is not None and (aid in owned_apps or aid in hist_apps))
+                               or (sid is not None and (sid in owned_subs or sid in hist_subs)))
+                    if already:
+                        st_code, detail = CLAIM_OWNED, "already in library"
+                    else:
+                        st_code, detail = "waiting", ""
 
             if st_code in (CLAIM_OK, CLAIM_OWNED, CLAIM_SKIPPED):
                 total_done += 1
@@ -2800,7 +2931,9 @@ class App:
             return
         if not messagebox.askyesno(self.t("title"), self.t("free_confirm_clear_history")):
             return
-        save_claimed(ClaimedHistory(), cfg.CLAIMED_FREE_FILE)
+        with self._claimed_lock:
+            self._manual_skip_overlay.clear()
+            save_claimed(ClaimedHistory(), cfg.CLAIMED_FREE_FILE)
         self._invalidate_owned_cache()
         self._free_cache = FreePackageCache()
         save_free_cache(self._free_cache, cfg.FREE_CACHE_FILE)
@@ -2862,6 +2995,7 @@ class App:
         win.configure(bg=PANEL)
 
         cat_keys = (
+            SKIP_CAT_MANUAL,
             SKIP_CAT_REJECTED,
             SKIP_CAT_BASE_GAME,
             SKIP_CAT_NO_FREE_SUB,
@@ -2900,6 +3034,7 @@ class App:
         for cid, heading, width, anchor, stretch in col_specs:
             tree.heading(cid, text=heading, anchor=anchor)
             tree.column(cid, width=width, minwidth=40, anchor=anchor, stretch=stretch)
+        tree.tag_configure("manual", foreground="#c59bff")
         tree.tag_configure("rejected", foreground="#ff7a76")
         tree.tag_configure("base_game", foreground="#ffb84d")
         tree.tag_configure("owned", foreground=ACCENT)
@@ -2976,6 +3111,7 @@ class App:
                     "free_skipped_summary",
                     shown=len(filtered),
                     total=len(all_entries),
+                    manual=counts[SKIP_CAT_MANUAL],
                     rejected=counts[SKIP_CAT_REJECTED],
                     base_game=counts[SKIP_CAT_BASE_GAME],
                     no_sub=counts[SKIP_CAT_NO_FREE_SUB],
@@ -2984,7 +3120,7 @@ class App:
 
             for idx, e in enumerate(filtered, start=1):
                 ecat = e.category if e.category in cat_labels else SKIP_CAT_OTHER
-                tag = ecat if ecat in ("rejected", "base_game", "owned") else "muted"
+                tag = ecat if ecat in ("manual", "rejected", "base_game", "owned") else "muted"
                 iid = tree.insert(
                     "", "end",
                     values=(idx, e.display_name, fmt_id(e), cat_labels[ecat], e.reason, fmt_time(e.timestamp)),
@@ -3019,27 +3155,19 @@ class App:
             entry = entries_by_iid.get(sel[0])
             if entry is None:
                 return
-            hist = load_claimed(cfg.CLAIMED_FREE_FILE)
-            removed = hist.unskip(entry.key)
-            if removed is None:
-                return
-            save_claimed(hist, cfg.CLAIMED_FREE_FILE)
-            with self._free_lock:
-                self._free_item_states.pop(entry.key, None)
-            self._invalidate_owned_cache()
-            self._free_session_skipped = max(0, self._free_session_skipped - 1)
-            self._refresh_skipped_card_count()
-            self._render_free_table(force=True)
-            self._append(t("free_skipped_retried_one", name=removed.display_name))
-            render_rows()
+            if self._unskip_free_item(entry.key) is not None:
+                render_rows()
 
         def retry_all_rejected() -> None:
-            hist = load_claimed(cfg.CLAIMED_FREE_FILE)
-            rejected_keys = [k for k, e in hist.skipped.items() if e.category == SKIP_CAT_REJECTED]
-            n = hist.unskip_category(SKIP_CAT_REJECTED)
-            if n <= 0:
-                return
-            save_claimed(hist, cfg.CLAIMED_FREE_FILE)
+            with self._claimed_lock:
+                hist = load_claimed(cfg.CLAIMED_FREE_FILE)
+                rejected_keys = [k for k, e in hist.skipped.items() if e.category == SKIP_CAT_REJECTED]
+                n = hist.unskip_category(SKIP_CAT_REJECTED)
+                if n <= 0:
+                    return
+                for k in rejected_keys:
+                    self._manual_skip_overlay[k] = None
+                save_claimed(hist, cfg.CLAIMED_FREE_FILE)
             with self._free_lock:
                 for k in rejected_keys:
                     self._free_item_states.pop(k, None)
@@ -3226,12 +3354,15 @@ class App:
 
         def pending_store_snapshot(owned_apps: set[int], owned_subs: set[int],
                                    history: ClaimedHistory) -> list[FreeItem]:
+            self._apply_manual_skip_overlay(history)
             with self._free_lock:
                 catalog = list(self._free_catalog_items)
             if not flt.skip_owned:
-                return catalog
+                return [it for it in catalog if it.key not in history.skipped]
             pending: list[FreeItem] = []
             for it in catalog:
+                if it.key in history.skipped:
+                    continue
                 if it.appid is not None and (it.appid in owned_apps or it.appid in history.appids):
                     continue
                 if it.subid is not None and (it.subid in owned_subs or it.subid in history.subids):
@@ -3411,7 +3542,7 @@ class App:
                             log=self.log,
                             on_progress=on_prog,
                             on_item_event=on_item,
-                            save_history=lambda h: save_claimed(h, cfg.CLAIMED_FREE_FILE),
+                            save_history=self._save_claimed_safe,
                         )
                     else:
                         stats = BatchClaimStats()
@@ -3568,10 +3699,21 @@ class App:
                     probe_interval = max(15, int(s.free_cooldown_probe_seconds))
 
                     if probe_enabled and probe_candidates and now >= next_probe_at:
+                        self._apply_manual_skip_overlay(history)
+                        active_probes = [
+                            it for it in probe_candidates
+                            if it.key not in history.skipped
+                            and (it.appid is None or it.appid not in history.appids)
+                            and (it.subid is None or it.subid not in history.subids)
+                        ]
+                        if not active_probes:
+                            probe_candidates.clear()
+                            exhausted = True
+                            break
                         probe_attempt += 1
                         # Rotate starting probe candidate each attempt so no single region-locked item stalls probes
-                        rot = (probe_attempt - 1) % len(probe_candidates)
-                        rotated_probes = probe_candidates[rot:] + probe_candidates[:rot]
+                        rot = (probe_attempt - 1) % len(active_probes)
+                        rotated_probes = active_probes[rot:] + active_probes[:rot]
                         set_phase(
                             t("free_phase_cooldown", clock=format_clock(left)),
                             t("free_cooldown_probing", attempt=probe_attempt),
@@ -3581,7 +3723,7 @@ class App:
                             skip_owned=flt.skip_owned,
                             log=self.log,
                             on_item_event=on_item,
-                            save_history=lambda h: save_claimed(h, cfg.CLAIMED_FREE_FILE),
+                            save_history=self._save_claimed_safe,
                         )
                         if outcome == "ready_claimed":
                             self._free_session_claimed += 1
