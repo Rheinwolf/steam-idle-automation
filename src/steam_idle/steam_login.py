@@ -8,7 +8,11 @@ chromeless ``--app`` popup window backed by an isolated profile folder under
   page (password, Steam Guard, or mobile QR code) — this app never sees the password.
 * While the Mini-Browser is open, a localhost-only DevTools Protocol (CDP) WebSocket
   reads ``sessionid`` + ``steamLoginSecure`` (including ``HttpOnly`` cookies) and
-  verifies them via ``verify_session()`` before auto-closing the Mini-Browser.
+  verifies them via ``verify_session()`` before gracefully closing the browser via
+  CDP ``Browser.close`` (flushing cookies cleanly and leaving zero orphan processes).
+* Resilient to Microsoft Edge's Windows 11 compat-layer relauncher (passes
+  ``--edge-skip-compat-layer-relaunch`` and tracks browser liveness via CDP rather
+  than trusting the initial launcher PID alone).
 * When the user ticks Steam's "Remember me" option, ``refresh_steam_cookies_headless()``
   can silently renew expired 24-hour ``steamLoginSecure`` tokens overnight without
   re-entering credentials.
@@ -35,7 +39,7 @@ from typing import Callable, Iterable, Optional
 
 from .freepackages import SteamWebSession, verify_session
 
-STEAM_LOGIN_URL = "https://store.steampowered.com/login/?redir=account%2Flicenses%2F"
+STEAM_LOGIN_URL = "https://store.steampowered.com/login/?redir="
 STEAM_REFRESH_URL = "https://store.steampowered.com/account/licenses/"
 CREATE_NO_WINDOW = 0x08000000 if sys.platform == "win32" else 0
 
@@ -170,8 +174,22 @@ def _cdp_websocket_url(port: int, timeout: float = 1.5) -> Optional[str]:
         return None
 
 
-def _cdp_fetch_cookies(ws_url: str, timeout: float = 4.0) -> list[dict]:
-    """Query ``Storage.getCookies`` over localhost CDP WebSocket."""
+def _cdp_has_open_pages(port: int, timeout: float = 1.5) -> Optional[bool]:
+    """Return True if at least one page target is open, False if all closed, None if CDP is unreachable."""
+    url = f"http://127.0.0.1:{port}/json/list"
+    try:
+        with urllib.request.urlopen(url, timeout=timeout) as resp:
+            targets = json.loads(resp.read().decode("utf-8", errors="replace"))
+        if not isinstance(targets, list):
+            return False
+        return any(isinstance(t, dict) and t.get("type") == "page" for t in targets)
+    except (urllib.error.URLError, TimeoutError, OSError, ValueError):
+        return None
+
+
+def _cdp_command(ws_url: str, method: str, params: Optional[dict] = None,
+                 timeout: float = 4.0) -> Optional[dict]:
+    """Send one CDP JSON-RPC command over localhost WebSocket and return its ``result`` dict."""
     parsed = urllib.parse.urlparse(ws_url)
     host = parsed.hostname or "127.0.0.1"
     port = parsed.port or 80
@@ -196,28 +214,45 @@ def _cdp_fetch_cookies(ws_url: str, timeout: float = 4.0) -> list[dict]:
         while b"\r\n\r\n" not in buf:
             chunk = sock.recv(4096)
             if not chunk:
-                return []
+                return None
             buf += chunk
         status_line = buf.split(b"\r\n", 1)[0]
         if b"101 " not in status_line:
-            return []
+            return None
 
         req_id = 1
-        sock.sendall(encode_ws_frame(json.dumps({"id": req_id, "method": "Storage.getCookies"}).encode("utf-8")))
+        payload: dict = {"id": req_id, "method": method}
+        if params:
+            payload["params"] = params
+        sock.sendall(encode_ws_frame(json.dumps(payload).encode("utf-8")))
         deadline = time.monotonic() + timeout
         while time.monotonic() < deadline:
             msg = json.loads(recv_ws_message(sock))
             if msg.get("id") == req_id:
-                cookies = (msg.get("result") or {}).get("cookies")
-                return cookies if isinstance(cookies, list) else []
-        return []
+                res = msg.get("result")
+                return res if isinstance(res, dict) else {}
+        return None
     except (OSError, EOFError, ValueError):
-        return []
+        return None
     finally:
         try:
             sock.close()
         except OSError:
             pass
+
+
+def _cdp_fetch_cookies(ws_url: str, timeout: float = 4.0) -> Optional[list[dict]]:
+    """Query ``Storage.getCookies`` over localhost CDP WebSocket. Returns ``None`` if unreachable."""
+    res = _cdp_command(ws_url, "Storage.getCookies", timeout=timeout)
+    if res is None:
+        return None
+    cookies = res.get("cookies")
+    return cookies if isinstance(cookies, list) else []
+
+
+def _cdp_browser_close(ws_url: str) -> None:
+    """Gracefully ask Chromium/Edge to flush cookies and close the entire isolated instance."""
+    _cdp_command(ws_url, "Browser.close", timeout=2.0)
 
 
 def extract_steam_store_cookies(cookies: Iterable[dict]) -> tuple[str, str]:
@@ -252,8 +287,36 @@ def extract_steam_store_cookies(cookies: Iterable[dict]) -> tuple[str, str]:
     return best_sid, best_login
 
 
+def _cleanup_stale_profile_processes(profile_dir: Path) -> None:
+    """Close any leftover Mini-Browser process holding a lock on ``profile_dir`` (never touches user's browser)."""
+    if sys.platform != "win32":
+        return
+    marker = str(profile_dir.resolve()).lower()
+    if "steam_login_profile" not in marker:
+        return  # safety guard: only ever target our dedicated isolated profile folder
+    ps = (
+        "$m = '" + marker.replace("'", "''") + "'; "
+        "Get-CimInstance Win32_Process -Filter \"Name='msedge.exe' OR Name='chrome.exe' OR Name='brave.exe'\" "
+        "-ErrorAction SilentlyContinue | "
+        "Where-Object { $_.CommandLine -and $_.CommandLine.ToLower().Contains($m) } | "
+        "ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }"
+    )
+    try:
+        subprocess.run(
+            ["powershell", "-NoProfile", "-NonInteractive", "-WindowStyle", "Hidden", "-Command", ps],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            stdin=subprocess.DEVNULL,
+            timeout=5,
+            creationflags=CREATE_NO_WINDOW,
+        )
+    except Exception:
+        pass
+
+
 def clear_login_profile(profile_dir: Path) -> bool:
     """Remove the isolated Mini-Browser profile directory (signs out saved Steam login)."""
+    _cleanup_stale_profile_processes(profile_dir)
     if not profile_dir.exists():
         return False
     try:
@@ -299,6 +362,9 @@ def capture_steam_login(
         return LoginCaptureResult(ok=False, reason="No Chromium browser (Edge/Chrome/Brave) found.")
 
     profile_dir.mkdir(parents=True, exist_ok=True)
+    # Clear any stale orphan still locking our isolated profile folder so Edge/Chrome opens cleanly
+    if browser_path is None:
+        _cleanup_stale_profile_processes(profile_dir)
     port = _pick_free_port()
     target_url = STEAM_REFRESH_URL if headless else STEAM_LOGIN_URL
 
@@ -311,7 +377,12 @@ def capture_steam_login(
         "--no-default-browser-check",
         "--disable-extensions",
         "--disable-sync",
+        "--disable-background-mode",
+        "--no-service-autorun",
     ]
+    if exe.name.lower() == "msedge.exe":
+        # Prevent Windows 11 Edge compat-layer from re-spawning a child PID and exiting the launcher immediately
+        cmd.append("--edge-skip-compat-layer-relaunch")
     if headless:
         cmd.extend(["--headless=new", "--disable-gpu", target_url])
     else:
@@ -329,17 +400,23 @@ def capture_steam_login(
     except OSError as exc:
         return LoginCaptureResult(ok=False, reason=str(exc))
 
+    ws_url: Optional[str] = None
     try:
         if on_status is not None:
             on_status("starting")
-        ws_url: Optional[str] = None
+        # Wait for CDP to come up — DO NOT abort immediately on proc.poll() != None because
+        # Edge/Chrome launchers can re-parent into a child process that keeps CDP alive!
         ws_deadline = time.monotonic() + 15.0
+        proc_exited_at: Optional[float] = None
         while not stop.is_set() and time.monotonic() < ws_deadline:
-            if proc.poll() is not None:
-                return LoginCaptureResult(ok=False, cancelled=True, reason="window_closed")
             ws_url = _cdp_websocket_url(port)
             if ws_url:
                 break
+            if proc.poll() is not None:
+                if proc_exited_at is None:
+                    proc_exited_at = time.monotonic()
+                elif time.monotonic() - proc_exited_at >= 5.0:
+                    return LoginCaptureResult(ok=False, cancelled=True, reason="window_closed")
             time.sleep(0.25)
 
         if stop.is_set():
@@ -353,48 +430,59 @@ def capture_steam_login(
         deadline = time.monotonic() + max(5.0, float(timeout_seconds))
         last_failed_pair: tuple[str, str] = ("", ignore_expired_token.strip())
         last_verify_at = 0.0
+        cdp_miss_streak = 0
+        no_page_streak = 0
 
         while not stop.is_set() and time.monotonic() < deadline:
-            if proc.poll() is not None:
-                return LoginCaptureResult(ok=False, cancelled=True, reason="window_closed")
-
             cookies = _cdp_fetch_cookies(ws_url, timeout=3.0)
-            sid, login_sec = extract_steam_store_cookies(cookies)
-            if login_sec:
-                # Avoid hammering verify_session on an unchanged expired token
-                now = time.monotonic()
-                pair = (sid, login_sec)
-                should_check = (
-                    (login_sec != ignore_expired_token.strip() and pair != last_failed_pair)
-                    or (now - last_verify_at >= 4.0)
-                )
-                if should_check:
-                    last_verify_at = now
-                    sess = SteamWebSession(sid or "pending", login_sec)
-                    ok, info = verify_fn(sess)
-                    if ok:
-                        # verify_session refreshes sess.sessionid from g_sessionID even if sid was still empty!
-                        final_sid = sess.current_sessionid() or sid
-                        if final_sid and final_sid != "pending":
-                            return LoginCaptureResult(
-                                ok=True,
-                                sessionid=final_sid,
-                                steam_login_secure=login_sec,
-                                account_name=info,
-                            )
-                    last_failed_pair = pair
+            if cookies is None:
+                cdp_miss_streak += 1
+                if cdp_miss_streak >= 2:
+                    return LoginCaptureResult(ok=False, cancelled=True, reason="window_closed")
+            else:
+                cdp_miss_streak = 0
+                if not headless:
+                    has_pages = _cdp_has_open_pages(port, timeout=1.5)
+                    if has_pages is False:
+                        no_page_streak += 1
+                        if no_page_streak >= 2:
+                            return LoginCaptureResult(ok=False, cancelled=True, reason="window_closed")
+                    elif has_pages is True:
+                        no_page_streak = 0
 
-            # Sleep cooperatively so cancel / window close reacts immediately
+                sid, login_sec = extract_steam_store_cookies(cookies)
+                if login_sec:
+                    now = time.monotonic()
+                    pair = (sid, login_sec)
+                    should_check = (
+                        (login_sec != ignore_expired_token.strip() and pair != last_failed_pair)
+                        or (now - last_verify_at >= 4.0)
+                    )
+                    if should_check:
+                        last_verify_at = now
+                        sess = SteamWebSession(sid or "pending", login_sec)
+                        ok, info = verify_fn(sess)
+                        if ok:
+                            final_sid = sess.current_sessionid() or sid
+                            if final_sid and final_sid != "pending":
+                                return LoginCaptureResult(
+                                    ok=True,
+                                    sessionid=final_sid,
+                                    steam_login_secure=login_sec,
+                                    account_name=info,
+                                )
+                        last_failed_pair = pair
+
             step_end = time.monotonic() + 0.8
             while not stop.is_set() and time.monotonic() < step_end:
-                if proc.poll() is not None:
-                    return LoginCaptureResult(ok=False, cancelled=True, reason="window_closed")
                 time.sleep(0.15)
 
         if stop.is_set():
             return LoginCaptureResult(ok=False, cancelled=True, reason="cancelled")
         return LoginCaptureResult(ok=False, reason="timeout")
     finally:
+        if ws_url:
+            _cdp_browser_close(ws_url)
         _terminate_process(proc)
 
 
