@@ -6,7 +6,7 @@
 
 Un petit outil Windows avec interface graphique (Python + Tkinter) qui parcourt **votre propre** bibliothèque Steam et laisse Steam comptabiliser du temps de jeu pour chaque jeu – sans réellement lancer le jeu.
 
-> ⚠️ **Statut : bêta (v0.23.0).** Exécutables Windows (installateur et `.exe` portable), analyse locale complète, vues d'ensemble temps de jeu & succès, cadence des succès et dossier partagé prêts. Les finitions et le manuel complet suivront dans la v1.0.0 – voir la [Feuille de route](#feuille-de-route).
+> ⚠️ **Statut : bêta (v0.23.1).** Exécutables Windows (installateur et `.exe` portable), analyse locale complète, vues d'ensemble temps de jeu & succès, cadence des succès et dossier partagé prêts. Les finitions et le manuel complet suivront dans la v1.0.0 – voir la [Feuille de route](#feuille-de-route).
 
 ## Ce qu'il fera
 
@@ -72,6 +72,7 @@ Un petit outil Windows avec interface graphique (Python + Tkinter) qui parcourt 
 | 0.21.0 | **Scanner Free Packages résilient à 100 % :** Reprise automatique `HTTP 429` avec compte à rebours & cadence adaptative, plus réessais auto sur `5xx` / `IncompleteRead` / pages vides pour scanner 10 000–66 000+ paquets sans coupure | ✅ |
 | 0.22.0 | **Surlignage + Double-clic page Steam, Correctif UTF-8 worker & Scan 100 % :** Clic surligne la ligne, double-clic ouvre Steam ; crash `cp1252` corrigé ; pagination déterministe `Released_DESC` sans doublons + alerte session non bloquante | ✅ |
 | 0.23.0 | **Mini-navigateur de connexion Steam & renouvellement auto 24 h (`steam_login.py`) :** Bouton `🌐 Steam Login` capturant `sessionid` + `steamLoginSecure` sans F12 + renouvellement silencieux 24 h en arrière-plan | ✅ |
+| 0.23.1 | **Correctif Edge Windows 11 pour Mini-Navigateur :** Résout l’annulation précoce (`--edge-skip-compat-layer-relaunch`), suivi CDP, fermeture propre `Browser.close` sans orphelins et redirection vers l’accueil Steam | ✅ |
 | 1.0.0 | Finitions et manuel complet | ⏳ |
 
 ## Avertissement

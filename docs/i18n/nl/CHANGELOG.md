@@ -4,6 +4,12 @@
 
 Alle noemenswaardige wijzigingen in dit project worden in dit bestand vastgelegd. Het formaat volgt [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/) en het project gebruikt [Semantic Versioning](https://semver.org/lang/nl/).
 
+## [0.23.1] – 2026-12-14
+
+### Opgelost
+- **Cookie-overname van de Mini-Browser met Microsoft Edge op Windows 11 (`src/steam_idle/steam_login.py`):**
+  - Lost vroegtijdig afbreken door Edge’s compat-layer relauncher op (`--edge-skip-compat-layer-relaunch`), controleert via CDP of het venster open is, sluit netjes af met `Browser.close` (geen achterblijvende processen) en stuurt naar de Steam Store-startpagina i.p.v. `/account/licenses/`.
+
 ## [0.23.0] – 2026-12-14
 
 ### Toegevoegd

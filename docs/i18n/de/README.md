@@ -6,7 +6,7 @@
 
 Ein kleines Windows-Tool mit grafischer Oberfläche (Python + Tkinter), das **deine eigene** Steam-Bibliothek abarbeitet und Steam für jedes Spiel Spielzeit zählen lässt – ohne dass das Spiel wirklich startet.
 
-> ⚠️ **Status: Beta (v0.23.0).** Fertige Windows-Programme (Installer & Portable-`.exe`), vollständiger lokaler Bibliotheks-Scan, Spielzeit- & Achievements-Gesamtübersicht, Achievement-Tempo und gemeinsamer Speicherort `Dokumente\Steam Idle Automation` sind fertig. Feinschliff und vollständige Anleitung folgen in v1.0.0 – siehe [Fahrplan](#fahrplan).
+> ⚠️ **Status: Beta (v0.23.1).** Fertige Windows-Programme (Installer & Portable-`.exe`), vollständiger lokaler Bibliotheks-Scan, Spielzeit- & Achievements-Gesamtübersicht, Achievement-Tempo und gemeinsamer Speicherort `Dokumente\Steam Idle Automation` sind fertig. Feinschliff und vollständige Anleitung folgen in v1.0.0 – siehe [Fahrplan](#fahrplan).
 
 ## Was es können wird
 
@@ -77,6 +77,7 @@ Ein kleines Windows-Tool mit grafischer Oberfläche (Python + Tkinter), das **de
 | 0.21.0 | **Ausfallsicherer 100-%-Free-Packages-Scanner:** Automatisches `HTTP 429`-Abwarten mit Live-Countdown & adaptivem Tempo sowie Auto-Retry bei `5xx` / Timeouts / `IncompleteRead` & leeren Zwischenseiten, damit Scans über 10.000–66.000+ Pakete ohne Abbruch bis 100 % durchlaufen | ✅ |
 | 0.22.0 | **Zeilenmarkierung + Doppelklick auf Steam-Seite, Worker-UTF-8-Fix & 100-%-Scan:** Klick markiert ganze Zeile, Doppelklick (`Enter`) öffnet Steam-Store-Seite; `cp1252`-Crash im Worker behoben; deterministischer `Released_DESC`-Scan ohne ~30-%-Relevanz-Duplikate + nicht-blockierende Session-Warnung | ✅ |
 | 0.23.0 | **Integrierter Steam-Mini-Browser-Login & automatische 24-Std.-Erneuerung (`steam_login.py`):** Ein-Klick-Button `🌐 Steam-Login` (Edge/Chrome/Brave) liest & prüft `sessionid` + `steamLoginSecure` automatisch ohne F12-DevTools + stille 24-Std.-Erneuerung im Hintergrund | ✅ |
+| 0.23.1 | **Mini-Browser Windows-11-Edge-Fix:** Behebt vorzeitigen Abbruch durch Edges Compat-Layer-Relaunch (`--edge-skip-compat-layer-relaunch`), überwacht Fenster direkt per CDP, schließt sauber über `Browser.close` ohne Altprozesse und leitet auf Steam-Store-Startseite um | ✅ |
 | 1.0.0 | Feinschliff und vollständige Anleitung | ⏳ |
 
 ## Haftungsausschluss

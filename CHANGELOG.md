@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.23.1] – 2026-12-14
+
+### Fixed
+- **Mini-Browser Login cookie capture on Windows 11 Microsoft Edge (`src/steam_idle/steam_login.py`):**
+  - On Windows 11, Edge's compat-layer relauncher spawned a child process (`--edge-skip-compat-layer-relaunch`) and exited the initial launcher PID after ~0.3 s, causing `capture_steam_login()` to report "cancelled" while the login window remained open and never capture the cookies after sign-in.
+  - Now passes `--edge-skip-compat-layer-relaunch`, `--disable-background-mode`, and `--no-service-autorun`, tracks Mini-Browser liveness via CDP (`/json/list` & WebSocket) instead of trusting the launcher PID, closes the isolated instance gracefully via CDP `Browser.close` (leaving zero orphan processes and flushing cookies cleanly), clears any stale `steam_login_profile` lock before launch, and opens the regular Steam Store landing page instead of `/account/licenses/` before auto-closing.
+
 ## [0.23.0] – 2026-12-14
 
 ### Added
