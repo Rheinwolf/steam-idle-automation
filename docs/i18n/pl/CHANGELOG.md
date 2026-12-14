@@ -4,6 +4,15 @@
 
 Wszystkie istotne zmiany w tym projekcie są dokumentowane w tym pliku. Format jest zgodny z [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), a projekt stosuje [wersjonowanie semantyczne](https://semver.org/lang/pl/).
 
+## [0.27.1] – 2026-12-14
+
+### Naprawiono
+- **Tabela Osiągnięć i kolejka startowa są teraz zgodne 1:1 (brak przeskakiwania po uruchomieniu) (`src/steam_idle/progress.py`, `src/steam_idle/app.py`):**
+  - Wcześniej gry zapisane w `achievements_done.json` z pozostałymi chronionymi/DLC osiągnięciami były pokazywane na górze jako **`○ otwarte`**, a po starcie pomijane, co powodowało nagłe przeskakiwanie listy.
+  - Teraz mają własny status **`✔ sprawdzone (chronione)`** (`ROW_CHECKED`) poniżej naprawdę otwartych gier, dzięki czemu kolejność w tabeli i w kolejce jest identyczna.
+- **Menu kontekstowe pod prawym przyciskiem w tabeli (`src/steam_idle/app.py`, `src/steam_idle/scheduler.py`):**
+  - Prawy klik na sprawdzonej/ukończonej grze w **🏆 Osiągnięcia** pozwala wybrać **↻ Sprawdź ponownie osiągnięcia** (również na żywo w działającej kolejce), obok otwarcia strony Steam i skopiowania AppID.
+
 ## [0.27.0] – 2026-12-14
 
 ### Dodano

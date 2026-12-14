@@ -4,6 +4,15 @@
 
 Toutes les modifications notables de ce projet sont documentées dans ce fichier. Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le projet utilise le [versionnage sémantique](https://semver.org/lang/fr/).
 
+## [0.27.1] – 2026-12-14
+
+### Corrigé
+- **Synchronisation exacte 1:1 entre le tableau Succès et la file de démarrage (plus de saut au lancement) (`src/steam_idle/progress.py`, `src/steam_idle/app.py`) :**
+  - Auparavant, les jeux déjà présents dans `achievements_done.json` mais ayant encore des succès protégés/DLC apparaissaient en haut comme **`○ ouvert`** avant le démarrage, puis étaient ignorés au lancement, faisant brusquement basculer la liste.
+  - Ces titres disposent désormais de leur propre statut **`✔ vérifié (protégé)`** (`ROW_CHECKED`) sous les vrais jeux ouverts, afin que l'ordre affiché corresponde exactement à la file de démarrage.
+- **Menu contextuel clic droit dans le tableau (`src/steam_idle/app.py`, `src/steam_idle/scheduler.py`) :**
+  - Un clic droit sur un jeu vérifié/terminé dans **🏆 Succès** propose **↻ Revérifier les succès** (avec remise en file en direct), en plus d'ouvrir la page Steam et de copier l'AppID.
+
 ## [0.27.0] – 2026-12-14
 
 ### Ajouté

@@ -285,6 +285,14 @@ class AchievementSelectionTests(unittest.TestCase):
         self.assertEqual([g.appid for g in added], [4])
         self.assertEqual([g.appid for g in sched.snapshot().pending], [1, 4, 2, 3])
 
+        # Explicit user re-queue (force_requeue=True) re-inserts a previously seen game in sorted order
+        g5 = Game(5, "Requeued Giant", achievements_unlocked=0, achievements_total=750)
+        sched._seen_appids.add(5)
+        self.assertEqual(sched.enqueue_games([g5], sort_order=ACH_ORDER_MOST), [])
+        readded = sched.enqueue_games([g5], sort_order=ACH_ORDER_MOST, force_requeue=True)
+        self.assertEqual([g.appid for g in readded], [5])
+        self.assertEqual([g.appid for g in sched.snapshot().pending], [1, 5, 4, 2, 3])
+
 
 class EstimateTests(unittest.TestCase):
     def test_nothing_left(self):

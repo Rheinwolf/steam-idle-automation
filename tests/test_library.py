@@ -17,7 +17,7 @@ from steam_idle.library import (KIND_APP, KIND_EXTRA, KIND_FREE, KIND_GAME, STEA
                                 local_steam_library, merge_library, parse_achievement_progress,
                                 read_appinfo, read_local_achievement_progress, read_local_playtimes,
                                 read_packageinfo)
-from steam_idle.progress import (ROW_DONE, ROW_EXCLUDED, ROW_FILTERED, ROW_NO_ACHIEVEMENTS,  # noqa: E402
+from steam_idle.progress import (ROW_CHECKED, ROW_DONE, ROW_EXCLUDED, ROW_FILTERED, ROW_NO_ACHIEVEMENTS,  # noqa: E402
                                  ROW_OPEN, ROW_RUNNING, ROW_WAITING, build_achievement_view,
                                  build_view)
 from steam_idle.scheduler import (JobView, SKIP_FILTERED, Snapshot, passes_filter,  # noqa: E402
@@ -351,6 +351,52 @@ class ViewTests(unittest.TestCase):
         v_active = build_achievement_view(games, s_most, set(), snapshot=snap, active=True)
         self.assertEqual([(r.appid, r.state) for r in v_active.rows], [
             (1, ROW_WAITING), (3, ROW_WAITING), (2, ROW_WAITING), (4, ROW_DONE),
+        ])
+
+    def test_checked_protected_games_never_jump_ahead_of_real_open_queue(self):
+        """Games already in ach_done with partial protected achievements must be ROW_CHECKED below ROW_OPEN,
+        so idle overview order matches select_achievement_games() 1:1 and never jumps when Start is clicked."""
+        games = [
+            Game(100, "Protected Giant", achievements_unlocked=244, achievements_total=1001),
+            Game(200, "Protected MMO", achievements_unlocked=0, achievements_total=867),
+            Game(300, "Bounty Below", achievements_unlocked=4, achievements_total=297),
+            Game(400, "BrainBread 2", achievements_unlocked=0, achievements_total=101),
+            Game(500, "Fully Complete", achievements_unlocked=50, achievements_total=50),
+        ]
+        ach_done = {100, 200}
+        s = Settings(excluded=[], achievements_order=ACH_ORDER_MOST)
+
+        idle_view = build_achievement_view(games, s, ach_done)
+        sel = select_achievement_games(games, ach_done, s)
+
+        # Idle ROW_OPEN list matches start queue 1:1!
+        idle_open_ids = [r.appid for r in idle_view.rows if r.state == ROW_OPEN]
+        self.assertEqual(idle_open_ids, [g.appid for g in sel.todo])
+        self.assertEqual(idle_open_ids, [300, 400])
+
+        # Protected already-checked games appear as ROW_CHECKED below ROW_OPEN and above ROW_DONE
+        self.assertEqual([(r.appid, r.state) for r in idle_view.rows], [
+            (300, ROW_OPEN),
+            (400, ROW_OPEN),
+            (100, ROW_CHECKED),
+            (200, ROW_CHECKED),
+            (500, ROW_DONE),
+        ])
+        self.assertEqual((idle_view.counted, idle_view.done), (5, 3))
+
+        # When Start is clicked, top order stays identical (no jumping!)
+        snap = Snapshot(
+            running=[JobView(300, "Bounty Below", "achievements", 1, 14, 15, achievements_total=297)],
+            pending=[games[3]],  # BrainBread 2
+            history=[],
+            finished=0,
+            total=2,
+            remaining_seconds=30.0,
+        )
+        active_view = build_achievement_view(games, s, ach_done, snapshot=snap, active=True)
+        self.assertEqual([r.appid for r in active_view.rows], [r.appid for r in idle_view.rows])
+        self.assertEqual([r.state for r in active_view.rows], [
+            ROW_RUNNING, ROW_WAITING, ROW_CHECKED, ROW_CHECKED, ROW_DONE,
         ])
 
 
