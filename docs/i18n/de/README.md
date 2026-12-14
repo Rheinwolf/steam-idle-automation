@@ -6,7 +6,7 @@
 
 Ein kleines Windows-Tool mit grafischer Oberfläche (Python + Tkinter), das **deine eigene** Steam-Bibliothek abarbeitet und Steam für jedes Spiel Spielzeit zählen lässt – ohne dass das Spiel wirklich startet.
 
-> ✅ **Stabiles Release v1.0.0 – Windows x64, macOS Apple Silicon (ARM64), Linux x86_64 & Linux ARM64.** Fertige Pakete für alle 4 Plattformen (Windows `.exe` Installer & Portable, macOS ARM64 `.dmg`, Linux `.tar.gz` + `.deb`), vollständiger lokaler & Web-API-Scan, Spielzeit-, Achievements- (7 Reihenfolgen + Live-Umsortierung) & Free-Packages-Automatik mit Mini-Browser-Login und gemeinsamem Datenordner `Dokumente/Steam Idle Automation`.
+> ✅ **Stabiles Release v1.1.0 – Windows x64, macOS Apple Silicon (ARM64), Linux x86_64 & Linux ARM64.** Fertige Pakete für alle 4 Plattformen (Windows `.exe` Installer & Portable, macOS ARM64 `.dmg`, Linux `.tar.gz` + `.deb`), vollständiger lokaler & Web-API-Scan, Spielzeit-, Achievements- (7 Reihenfolgen + Live-Umsortierung) & Free-Packages-Automatik mit Mini-Browser-Login und gemeinsamem Datenordner `Dokumente/Steam Idle Automation`.
 
 ## Was es können wird
 

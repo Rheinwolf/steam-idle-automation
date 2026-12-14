@@ -4,6 +4,13 @@
 
 이 프로젝트의 주요 변경 사항은 모두 이 파일에 기록됩니다. 형식은 [Keep a Changelog](https://keepachangelog.com/ko/1.1.0/)를 따르며, 프로젝트는 [유의적 버전](https://semver.org/lang/ko/)을 사용합니다.
 
+## [1.1.0] – 2026-12-14
+
+### 추가 및 개선
+- **포커스를 잃어도 하얘지지 않는 Windows 10/11 다크 제목 표시줄 (`src/steam_idle/app.py`):** 메인 창과 모든 대화상자에 네이티브 DWM 속성(`DWMWA_USE_IMMERSIVE_DARK_MODE`, `DWMWA_CAPTION_COLOR = #171a21`) 적용.
+- **파란 선택 하이라이트가 남지 않는 깔끔한 드롭다운 (`src/steam_idle/app.py`):** `TCombobox` 선택 색상을 다크 테마에 맞추고 선택 직후 텍스트 선택을 자동 해제.
+- **3가지 모드 모두 우클릭 개별 실행/추가 지원 (`app.py`, `scheduler.py`):** **⏱ 플레이 시간**, **🏆 도전 과제**, **🎁 Free Packages**에서 개별 게임/패키지를 즉시 실행하거나 추가 가능.
+
 ## [1.0.0] – 2026-12-14
 
 ### 추가됨 – 첫 정식 크로스 플랫폼 릴리스 (Windows x64, macOS Apple Silicon ARM64, Linux x86_64 및 ARM64)

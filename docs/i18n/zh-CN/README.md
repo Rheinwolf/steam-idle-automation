@@ -6,7 +6,7 @@
 
 一个带图形界面的小型 Windows 工具（Python + Tkinter），它会逐个处理**你自己的** Steam 游戏库，让 Steam 为每款游戏累计游戏时长——而无需真正启动游戏。
 
-> ✅ **稳定正式版 v1.0.0 – Windows x64、macOS Apple Silicon (ARM64)、Linux x86_64 与 Linux ARM64。** 提供全 4 平台开箱即用安装包（Windows `.exe`、macOS ARM64 `.dmg`、Linux `.tar.gz` + `.deb`），支持本地/API 游戏库、游戏时长、成就（7 种排序）、带内置登录的 Free Packages 以及共享数据目录 `Documents/Steam Idle Automation`。
+> ✅ **稳定正式版 v1.1.0 – Windows x64、macOS Apple Silicon (ARM64)、Linux x86_64 与 Linux ARM64。** 提供全 4 平台开箱即用安装包（Windows `.exe`、macOS ARM64 `.dmg`、Linux `.tar.gz` + `.deb`），支持本地/API 游戏库、游戏时长、成就（7 种排序）、带内置登录的 Free Packages 以及共享数据目录 `Documents/Steam Idle Automation`。
 
 ## 它将具备的功能
 
