@@ -4,6 +4,15 @@
 
 Bu projedeki tüm önemli değişiklikler bu dosyada belgelenir. Biçim [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) standardını izler ve proje [Anlamsal Sürümleme](https://semver.org/lang/tr/) kullanır.
 
+## [0.27.1] – 2026-12-14
+
+### Düzeltildi
+- **Başarımlar tablosu ve başlangıç kuyruğu artık 1:1 eşleşiyor (Başlat'a basınca liste atlamıyor) (`src/steam_idle/progress.py`, `src/steam_idle/app.py`):**
+  - Önceden `achievements_done.json` içinde yer alıp sunucu korumalı/DLC başarımları kalan oyunlar Başlat öncesinde üstte **`○ açık`** görünüyordu ve başlayınca atlandıkları için liste aniden değişiyordu.
+  - Bu oyunlar artık gerçek açık oyunların altında kendi **`✔ kontrol edildi (korumalı)`** (`ROW_CHECKED`) durumunu alıyor; tablo ve başlangıç sırası birebir aynı kalıyor.
+- **Genel bakış tablosunda sağ tık menüsü (`src/steam_idle/app.py`, `src/steam_idle/scheduler.py`):**
+  - **🏆 Başarımlar** sekmesinde kontrol edilmiş/tamamlanmış bir oyuna sağ tıklayarak **↻ Başarımları yeniden kontrol et** seçeneğiyle oyunu canlı kuyruğa geri alabilir, Steam sayfasını açabilir veya AppID kopyalayabilirsiniz.
+
 ## [0.27.0] – 2026-12-14
 
 ### Eklendi

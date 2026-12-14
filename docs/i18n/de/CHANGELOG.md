@@ -4,6 +4,15 @@
 
 Alle wichtigen Änderungen an diesem Projekt werden in dieser Datei dokumentiert. Das Format folgt [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), und das Projekt verwendet [Semantic Versioning](https://semver.org/lang/de/).
 
+## [0.27.1] – 2026-12-14
+
+### Behoben
+- **Achievements-Tabelle & Start-Warteschlange stimmen jetzt 1:1 überein (kein Umspringen beim Starten) (`src/steam_idle/progress.py`, `src/steam_idle/app.py`):**
+  - Bisher wurden Spiele, die bereits in `achievements_done.json` standen, aber noch servergeschützte oder DLC-Erfolge übrig hatten (z. B. `244 / 1001`), vor dem Start weiter als **`○ offen`** ganz oben angezeigt – beim Starten übersprang der Scheduler sie dann, wodurch die Liste plötzlich auf andere Spiele sprang und bei Stopp wieder zurücksprang.
+  - Diese bereits geprüften Titel erhalten nun den eigenen Status **`✔ geprüft (geschützt)`** (`ROW_CHECKED`) unterhalb der echt offenen Spiele, sodass Übersicht, KPI-Zähler und Start-Reihenfolge exakt übereinstimmen.
+- **Rechtsklick-Kontextmenü in der Bibliotheks-Übersicht (`src/steam_idle/app.py`, `src/steam_idle/scheduler.py`):**
+  - Per Rechtsklick auf ein geprüftes/fertiges Spiel unter **🏆 Achievements** lässt sich **↻ Erneut für Achievements prüfen** auswählen (entfernt es aus `achievements_done.json` und reiht es bei laufendem Scheduler sofort live wieder ein), zusätzlich zu **🌐 Steam-Store-Seite öffnen** und **📋 AppID kopieren**.
+
 ## [0.27.0] – 2026-12-14
 
 ### Hinzugefügt

@@ -4,6 +4,15 @@
 
 Todas as alterações relevantes deste projeto são documentadas neste arquivo. O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o projeto usa [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [0.27.1] – 2026-12-14
+
+### Corrigido
+- **Tabela de Conquistas e fila de início agora coincidem 1:1 (sem pulos ao iniciar) (`src/steam_idle/progress.py`, `src/steam_idle/app.py`):**
+  - Antes, jogos já gravados em `achievements_done.json` mas com conquistas protegidas/DLC apareciam no topo como **`○ aberto`** antes de iniciar e eram pulados ao começar, fazendo a lista mudar abruptamente.
+  - Agora esses jogos recebem o status **`✔ verificado (protegido)`** (`ROW_CHECKED`) abaixo dos jogos realmente abertos, mantendo a ordem idêntica ao iniciar e parar.
+- **Menu de contexto com botão direito na tabela (`src/steam_idle/app.py`, `src/steam_idle/scheduler.py`):**
+  - Clicar com o botão direito em um jogo verificado/concluído em **🏆 Conquistas** oferece **↻ Verificar conquistas novamente** (recolocando na fila ao vivo), além de abrir a página Steam e copiar o AppID.
+
 ## [0.27.0] – 2026-12-14
 
 ### Adicionado

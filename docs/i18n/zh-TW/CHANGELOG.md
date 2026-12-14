@@ -4,6 +4,15 @@
 
 本專案的所有重要變更都記錄在此檔案中。格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/)，專案採用[語意化版本](https://semver.org/lang/zh-TW/)。
 
+## [0.27.1] – 2026-12-14
+
+### 修正
+- **成就總覽表與啟動佇列現已 1:1 完全一致（點擊開始不再跳動） (`src/steam_idle/progress.py`, `src/steam_idle/app.py`)：**
+  - 此前已記錄在 `achievements_done.json` 中但仍有伺服器保護/DLC 成就的遊戲，在開始前仍以 **`○ 未完成`** 排在頂部，點擊開始後被略過導致清單突然跳動。
+  - 現在這類遊戲會在真正未完成的遊戲下方顯示專屬狀態 **`✔ 已檢查（受保護）`**（`ROW_CHECKED`），開始前後的排序與統計完全一致。
+- **總覽表右鍵選單 (`src/steam_idle/app.py`, `src/steam_idle/scheduler.py`)：**
+  - 在 **🏆 成就**中右鍵已檢查/已完成的遊戲可選擇 **↻ 重新檢查成就**（支援即時重新加入執行中的佇列），以及開啟 Steam 商店頁與複製 AppID。
+
 ## [0.27.0] – 2026-12-14
 
 ### 新增

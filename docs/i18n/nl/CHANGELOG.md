@@ -4,6 +4,15 @@
 
 Alle noemenswaardige wijzigingen in dit project worden in dit bestand vastgelegd. Het formaat volgt [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/) en het project gebruikt [Semantic Versioning](https://semver.org/lang/nl/).
 
+## [0.27.1] – 2026-12-14
+
+### Opgelost
+- **Achievements-tabel en startwachtrij komen nu 1:1 overeen (geen verspringen bij starten) (`src/steam_idle/progress.py`, `src/steam_idle/app.py`):**
+  - Voorheen bleven spellen uit `achievements_done.json` met beschermde/DLC-achievements bovenaan staan als **`○ open`**, waarna ze bij starten werden overgeslagen en de lijst versprong.
+  - Deze spellen krijgen nu de eigen status **`✔ gecontroleerd (beveiligd)`** (`ROW_CHECKED`) onder de echt open spellen, zodat tabel en wachtrij exact gelijk blijven.
+- **Rechtermuisklik-menu in de overzichtstabel (`src/steam_idle/app.py`, `src/steam_idle/scheduler.py`):**
+  - Rechtsklikken op een gecontroleerd/voltooid spel in **🏆 Achievements** biedt **↻ Opnieuw controleren op achievements** (ook live in de lopende wachtrij), naast Steam-pagina openen en AppID kopiëren.
+
 ## [0.27.0] – 2026-12-14
 
 ### Toegevoegd

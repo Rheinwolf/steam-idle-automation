@@ -2,6 +2,15 @@
 
 All notable changes to this project are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.27.1] – 2026-12-14
+
+### Fixed
+- **Achievements Table & Start Queue Now Match 1:1 (No Jumping When Clicking Start) (`src/steam_idle/progress.py`, `src/steam_idle/app.py`):**
+  - Previously, games already stored in `achievements_done.json` that still had remaining server-protected / DLC achievements (e.g. `244 / 1001`) were still displayed as **`○ open`** at the top of the **🏆 Achievements** table before clicking Start — then skipped when clicking Start, making the entire list jump to a completely different set of games and jump back again on Stop.
+  - Those already-processed titles now get their own clear **`✔ checked (protected)`** (`ROW_CHECKED`) state directly below genuine open titles, so the open rows shown before Start match `select_achievement_games()` 1:1 (in the exact selected order) and never jump when starting or stopping, and the **Done** KPI card matches the exact remaining count.
+- **Right-Click Context Menu in Overview Table (`src/steam_idle/app.py`, `src/steam_idle/scheduler.py`):**
+  - Right-clicking any **`✔ checked (protected)`** / **`✔ done`** game in **🏆 Achievements** offers **↻ Re-check for achievements** (removes it from `achievements_done.json` and live-enqueues it if the Achievements runner is active), alongside **🌐 Open Steam Store page** and **📋 Copy AppID**.
+
 ## [0.27.0] – 2026-12-14
 
 ### Added

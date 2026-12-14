@@ -4,6 +4,15 @@
 
 Tutte le modifiche rilevanti a questo progetto sono documentate in questo file. Il formato segue [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/) e il progetto usa il [Versionamento Semantico](https://semver.org/lang/it/).
 
+## [0.27.1] – 2026-12-14
+
+### Corretto
+- **Tabella Achievement e coda di avvio ora coincidono 1:1 (nessun salto all'avvio) (`src/steam_idle/progress.py`, `src/steam_idle/app.py`):**
+  - In precedenza i giochi già in `achievements_done.json` con achievement protetti/DLC residui comparivano in cima come **`○ aperto`** prima dell'avvio e venivano poi saltati allo start, facendo cambiare bruscamente la lista.
+  - Ora ricevono lo stato dedicato **`✔ verificato (protetto)`** (`ROW_CHECKED`) sotto i veri giochi aperti, così l'ordine in tabella corrisponde esattamente alla coda di avvio.
+- **Menu contestuale con clic destro nella tabella (`src/steam_idle/app.py`, `src/steam_idle/scheduler.py`):**
+  - Clic destro su un gioco verificato/completato in **🏆 Achievement** offre **↻ Ricontrolla achievement** (rimettendolo in coda dal vivo), oltre ad aprire la pagina Steam e copiare l'AppID.
+
 ## [0.27.0] – 2026-12-14
 
 ### Aggiunto
