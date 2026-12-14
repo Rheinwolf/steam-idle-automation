@@ -4,6 +4,14 @@
 
 Todas as alterações relevantes deste projeto são documentadas neste arquivo. O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o projeto usa [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [1.2.0] – 2026-12-14
+
+### Adicionado e melhorado
+- **Envio em tempo real de Pacotes Grátis para Tempo de jogo e Conquistas (`src/steam_idle/app.py`, `src/steam_idle/i18n.py`):**
+  - Cada pacote resgatado com sucesso pela thread **🎁 Free Packages** (pipeline contínuo, sonda antecipada de cooldown ou resgate individual com botão direito) é enviado **imediatamente em tempo real (0 ms)** para as listas, contadores e ETAs de **⏱ Playtime** e **🏆 Achievements**, mesmo em repouso e sem esperar o cache da API Web do Steam.
+  - Agendadores ativos inserem o novo jogo direto nas filas ao vivo (respeitando a ordenação ativa de Conquistas), enquanto agendadores em **⏸ Standby** acordam automaticamente após um breve intervalo de 2,5 s para o cliente Steam local registrar a licença.
+  - `_merge_live_library()` preserva jogos recém-adicionados mesmo com atraso da API Web do Steam, e importações somente por SubID agendam reconciliação automática em segundo plano.
+
 ## [1.1.0] – 2026-12-14
 
 ### Adicionado e Melhorado

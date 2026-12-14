@@ -4,6 +4,14 @@
 
 Bu projedeki tüm önemli değişiklikler bu dosyada belgelenir. Biçim [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) standardını izler ve proje [Anlamsal Sürümleme](https://semver.org/lang/tr/) kullanır.
 
+## [1.2.0] – 2026-12-14
+
+### Eklendi ve İyileştirildi
+- **Ücretsiz Paketlerden Oynama Süresi ve Başarımlara Gerçek Zamanlı Aktarım (`src/steam_idle/app.py`, `src/steam_idle/i18n.py`):**
+  - **🎁 Free Packages** iş parçacığı tarafından başarıyla eklenen her paket (sürekli işlem hattı, erken bekleme süresi yoklaması veya sağ tıkla tekli ekleme) **anında gerçek zamanlı (0 ms)** olarak **⏱ Playtime** ve **🏆 Achievements** listelerine, sayaçlarına ve tahmini sürelere (ETA) aktarılır — boşta olsalar bile Steam Web API önbelleğini beklemeden.
+  - Çalışan zamanlayıcılar yeni oyunu doğrudan canlı kuyruklara ekler (aktif Başarım sıralamasını koruyarak); **⏸ Standby** modundaki zamanlayıcılar ise yerel Steam istemcisinin lisansı alması için kısa bir 2,5 sn gecikmeden sonra otomatik uyanır.
+  - `_merge_live_library()` geciken Steam Web API yanıtlarında yeni eklenen oyunları korur; yalnızca SubID içe aktarmaları arka planda otomatik eşitleme planlar.
+
 ## [1.1.0] – 2026-12-14
 
 ### Eklendi ve İyileştirildi

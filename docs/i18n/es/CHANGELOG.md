@@ -4,6 +4,14 @@
 
 Todos los cambios relevantes de este proyecto se documentan en este archivo. El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
+## [1.2.0] – 2026-12-14
+
+### Añadido y mejorado
+- **Envío en tiempo real de Paquetes Gratis a Tiempo de juego y Logros (`src/steam_idle/app.py`, `src/steam_idle/i18n.py`):**
+  - Cada paquete reclamado correctamente por el hilo de **🎁 Free Packages** (flujo continuo, sondeo anticipado de enfriamiento o reclamo individual con clic derecho) se envía **al instante (0 ms)** a las tablas, contadores y ETAs de **⏱ Playtime** y **🏆 Achievements**, incluso en reposo y sin esperar la caché de la API web de Steam.
+  - Los planificadores activos añaden el juego directamente a sus colas en vivo (respetando el orden activo de Logros), y los que están en **⏸ Standby** despiertan automáticamente tras una breve pausa de 2,5 s para que el cliente local de Steam registre la licencia.
+  - `_merge_live_library()` conserva los juegos recién añadidos aunque la API web de Steam tarde en reflejarlos, y las importaciones solo con SubID programan una reconciliación en segundo plano.
+
 ## [1.1.0] – 2026-12-14
 
 ### Añadido y Mejorado

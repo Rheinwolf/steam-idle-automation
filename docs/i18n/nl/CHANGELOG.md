@@ -4,6 +4,14 @@
 
 Alle noemenswaardige wijzigingen in dit project worden in dit bestand vastgelegd. Het formaat volgt [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/) en het project gebruikt [Semantic Versioning](https://semver.org/lang/nl/).
 
+## [1.2.0] – 2026-12-14
+
+### Toegevoegd en verbeterd
+- **Realtime doorgifte van Gratis pakketten naar Speeltijd & Prestaties (`src/steam_idle/app.py`, `src/steam_idle/i18n.py`):**
+  - Elk pakket dat succesvol wordt geclaimd door de **🎁 Free Packages**-thread (continue pipeline, vroege cooldown-probe of enkel pakket via rechtermuisklik) wordt **direct in realtime (0 ms)** doorgezet naar de overzichten, tellers en ETA's van **⏱ Playtime** en **🏆 Achievements** – ook in rust, zonder te wachten op de Steam Web API-cache.
+  - Actieve planners voegen het nieuwe spel direct toe aan hun live wachtrijen (met behoud van de actieve Prestaties-sortering), terwijl planners in **⏸ Standby** na een korte wachttijd van 2,5 s automatisch ontwaken zodra Steam de licentie lokaal heeft geregistreerd.
+  - `_merge_live_library()` behoudt realtime toegevoegde spellen bij vertraagde Steam Web API-antwoorden, en SubID-only imports plannen automatisch een achtergrond-synchronisatie in.
+
 ## [1.1.0] – 2026-12-14
 
 ### Toegevoegd & Verbeterd

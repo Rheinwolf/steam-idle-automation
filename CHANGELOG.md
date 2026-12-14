@@ -2,6 +2,14 @@
 
 All notable changes to this project are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.2.0] – 2026-12-14
+
+### Added & Improved
+- **Real-Time Free Packages → Playtime & Achievements Live Push (`src/steam_idle/app.py`, `src/steam_idle/i18n.py`):**
+  - Every package successfully claimed by the **🎁 Free Packages** thread — whether from the continuous batch pipeline, an early cooldown-unlock probe, or a right-click single-package claim — is now pushed **immediately in real time (0 ms)** directly into `self.games` and both the **⏱ Playtime** and **🏆 Achievements** overview tables, KPI counters, and ETAs (even when Playtime/Achievements are idle, without waiting for a manual reload or Steam's Web API cache).
+  - Running **⏱ Playtime** and **🏆 Achievements** schedulers receive the newly claimed game directly into their live queues (honoring the active Achievements sort order); idle **⏸ Standby** schedulers wake automatically after a short 2.5 s license-settle delay so the local Steam client has registered the new license before `SteamAPI_Init`.
+  - `_merge_live_library()` preserves freshly pushed real-time games across lagging Steam Web API responses so a newly claimed game never flickers out, and SubID-only imports automatically schedule a background library reconciliation.
+
 ## [1.1.0] – 2026-12-14
 
 ### Added & Improved

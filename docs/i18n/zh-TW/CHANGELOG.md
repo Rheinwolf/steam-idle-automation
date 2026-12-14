@@ -4,6 +4,14 @@
 
 本專案的所有重要變更都記錄在此檔案中。格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/)，專案採用[語意化版本](https://semver.org/lang/zh-TW/)。
 
+## [1.2.0] – 2026-12-14
+
+### 新增與改進
+- **免費禮包至遊戲時數與成就的即時推送 (`src/steam_idle/app.py`, `src/steam_idle/i18n.py`)：**
+  - **🎁 Free Packages** 執行緒成功領取的每個禮包（持續流水線、冷卻提前偵測或右鍵單獨領取）現在都會**立即即時（0 ms）**同步到 **⏱ Playtime** 與 **🏆 Achievements** 的清單、統計計數與預估完成時間（ETA）——即使處於閒置狀態，也無需等待手動重新載入或 Steam Web API 快取。
+  - 執行中的排程器會直接將新遊戲加入即時佇列（維持目前成就排序），而處於 **⏸ Standby** 的排程器會在 2.5 秒的短暫本機授權同步延遲後自動喚醒。
+  - `_merge_live_library()` 會在 Steam Web API 延遲回應時保留剛即時推送的遊戲，僅含 SubID 的匯入則會自動排程背景資料庫同步。
+
 ## [1.1.0] – 2026-12-14
 
 ### 新增與改進
