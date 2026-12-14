@@ -6,7 +6,7 @@
 
 Ein kleines Windows-Tool mit grafischer Oberfläche (Python + Tkinter), das **deine eigene** Steam-Bibliothek abarbeitet und Steam für jedes Spiel Spielzeit zählen lässt – ohne dass das Spiel wirklich startet.
 
-> ⚠️ **Status: Beta (v0.2.7).** Fertige Windows-Programme (Installer & Portable-`.exe`), vollständiger lokaler Bibliotheks-Scan, Spielzeit- & Achievements-Gesamtübersicht, Achievement-Tempo und gemeinsamer Speicherort `Dokumente\Steam Idle Automation` sind fertig. Feinschliff und vollständige Anleitung folgen in v0.3.8 – siehe [Fahrplan](#fahrplan).
+> ⚠️ **Status: Beta (v0.2.8).** Fertige Windows-Programme (Installer & Portable-`.exe`), vollständiger lokaler Bibliotheks-Scan, Spielzeit- & Achievements-Gesamtübersicht, Achievement-Tempo und gemeinsamer Speicherort `Dokumente\Steam Idle Automation` sind fertig. Feinschliff und vollständige Anleitung folgen in v0.3.8 – siehe [Fahrplan](#fahrplan).
 
 ## Was es können wird
 
@@ -76,6 +76,7 @@ Ein kleines Windows-Tool mit grafischer Oberfläche (Python + Tkinter), das **de
 | 0.2.5 | **Auto-Aktualisierung (Start & im Lauf) + Standby-Modus:** Lädt beim Start immer frisch, aktualisiert im Lauf regelmäßig (Standard 3 Min.) sowie direkt nach Free-Packages-Claims und wartet nach Abschluss in **⏸ Standby** auf neue Spiele bis zum manuellen Stop | ✅ |
 | 0.2.6 | **Ausfallsicherer 100-%-Free-Packages-Scanner:** Automatisches `HTTP 429`-Abwarten mit Live-Countdown & adaptivem Tempo sowie Auto-Retry bei `5xx` / Timeouts / `IncompleteRead` & leeren Zwischenseiten, damit Scans über 10.000–66.000+ Pakete ohne Abbruch bis 100 % durchlaufen | ✅ |
 | 0.2.7 | **Zeilenmarkierung + Doppelklick auf Steam-Seite, Worker-UTF-8-Fix & 100-%-Scan:** Klick markiert ganze Zeile, Doppelklick (`Enter`) öffnet Steam-Store-Seite; `cp1252`-Crash im Worker behoben; deterministischer `Released_DESC`-Scan ohne ~30-%-Relevanz-Duplikate + nicht-blockierende Session-Warnung | ✅ |
+| 0.2.8 | **Integrierter Steam-Mini-Browser-Login & automatische 24-Std.-Erneuerung (`steam_login.py`):** Ein-Klick-Button `🌐 Steam-Login` (Edge/Chrome/Brave) liest & prüft `sessionid` + `steamLoginSecure` automatisch ohne F12-DevTools + stille 24-Std.-Erneuerung im Hintergrund | ✅ |
 | 0.3.8 | Feinschliff und vollständige Anleitung | ⏳ |
 
 ## Haftungsausschluss

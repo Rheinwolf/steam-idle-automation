@@ -1,0 +1,173 @@
+"""Unit tests for the built-in Steam Mini-Browser login & CDP WebSocket client."""
+
+from __future__ import annotations
+
+import socket
+import struct
+import sys
+import tempfile
+import threading
+import unittest
+from pathlib import Path
+from unittest import mock
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+
+from steam_idle.steam_login import (  # noqa: E402
+    LoginCaptureResult,
+    capture_steam_login,
+    clear_login_profile,
+    encode_ws_frame,
+    extract_steam_store_cookies,
+    find_chromium_browser,
+    recv_ws_message,
+    refresh_steam_cookies_headless,
+)
+
+
+def _server_ws_frame(payload: bytes, opcode: int = 0x1, fin: bool = True) -> bytes:
+    """Build an unmasked server->client WebSocket frame for testing."""
+    b1 = (0x80 if fin else 0x00) | (opcode & 0x0F)
+    n = len(payload)
+    if n < 126:
+        return bytes([b1, n]) + payload
+    if n < 65536:
+        return bytes([b1, 126]) + struct.pack("!H", n) + payload
+    return bytes([b1, 127]) + struct.pack("!Q", n) + payload
+
+
+class SteamLoginTests(unittest.TestCase):
+    def test_extract_steam_store_cookies_prefers_store_domain(self) -> None:
+        cookies = [
+            {"domain": "steamcommunity.com", "name": "sessionid", "value": "comm_sid"},
+            {"domain": "steamcommunity.com", "name": "steamLoginSecure", "value": "76561198000000000%7C%7Ccomm_jwt"},
+            {"domain": ".steampowered.com", "name": "sessionid", "value": "root_sid"},
+            {"domain": "store.steampowered.com", "name": "sessionid", "value": "store_sid"},
+            {"domain": "store.steampowered.com", "name": "steamLoginSecure", "value": "76561198000000000%7C%7Cstore_jwt"},
+            {"domain": "help.steampowered.com", "name": "sessionid", "value": "help_sid"},
+        ]
+        sid, login = extract_steam_store_cookies(cookies)
+        self.assertEqual(sid, "store_sid")
+        self.assertEqual(login, "76561198000000000%7C%7Cstore_jwt")
+
+        # Ignores invalid steamLoginSecure without SteamID||JWT separator
+        sid2, login2 = extract_steam_store_cookies([
+            {"domain": "store.steampowered.com", "name": "steamLoginSecure", "value": "deleted"},
+        ])
+        self.assertEqual((sid2, login2), ("", ""))
+
+    def test_ws_frame_encode_and_fragmented_ping_decode(self) -> None:
+        frame = encode_ws_frame(b"hello", mask_key=b"\x01\x02\x03\x04")
+        self.assertEqual(frame[0], 0x81)
+        self.assertEqual(frame[1], 0x80 | 5)
+        self.assertEqual(frame[2:6], b"\x01\x02\x03\x04")
+        unmasked = bytes(b ^ frame[2 + (i % 4)] for i, b in enumerate(frame[6:]))
+        self.assertEqual(unmasked, b"hello")
+
+        # Test receiving: Ping (must auto-reply Pong) + 2 fragmented extended frames!
+        s_client, s_server = socket.socketpair()
+        try:
+            part1 = b'{"id":1,"result":{"cookies":[' + b"x" * 200
+            part2 = b"]}}"
+            s_server.sendall(
+                _server_ws_frame(b"ping", opcode=0x9, fin=True)
+                + _server_ws_frame(part1, opcode=0x1, fin=False)
+                + _server_ws_frame(part2, opcode=0x0, fin=True)
+            )
+            msg = recv_ws_message(s_client)
+            self.assertEqual(msg, (part1 + part2).decode("utf-8"))
+            # Verify Pong frame was written back to server
+            pong_hdr = s_server.recv(10)
+            self.assertEqual(pong_hdr[0], 0x8A)
+        finally:
+            s_client.close()
+            s_server.close()
+
+    def test_find_browser_and_clear_profile(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            fake_exe = Path(tmp) / "msedge.exe"
+            fake_exe.write_bytes(b"")
+            self.assertEqual(find_chromium_browser(extra_paths=[fake_exe]), fake_exe)
+
+            prof = Path(tmp) / "steam_login_profile"
+            prof.mkdir()
+            (prof / "Cookies").write_text("x", encoding="utf-8")
+            self.assertTrue(clear_login_profile(prof))
+            self.assertFalse(prof.exists())
+            self.assertFalse(clear_login_profile(prof))
+
+    def test_refresh_headless_returns_no_profile_if_missing(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            res = refresh_steam_cookies_headless(Path(tmp) / "nonexistent")
+            self.assertFalse(res.ok)
+            self.assertEqual(res.reason, "no_profile")
+
+    def test_capture_steam_login_ignores_old_expired_token_then_captures_fresh(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            fake_exe = Path(tmp) / "msedge.exe"
+            fake_exe.write_bytes(b"")
+            prof = Path(tmp) / "profile"
+
+            class FakeProc:
+                def __init__(self):
+                    self.terminated = False
+
+                def poll(self):
+                    return None
+
+                def terminate(self):
+                    self.terminated = True
+
+                def wait(self, timeout=None):
+                    return 0
+
+                def kill(self):
+                    self.terminated = True
+
+            fake_proc = FakeProc()
+            poll_count = [0]
+
+            def fake_cdp_cookies(_ws, timeout=3.0):
+                poll_count[0] += 1
+                if poll_count[0] == 1:
+                    # First poll still sees yesterday's expired cookie
+                    return [
+                        {"domain": "store.steampowered.com", "name": "sessionid", "value": "old_sid"},
+                        {"domain": "store.steampowered.com", "name": "steamLoginSecure", "value": "7656%7C%7COLD"},
+                    ]
+                # Second poll sees brand-new login cookie (even without sessionid yet!)
+                return [
+                    {"domain": "store.steampowered.com", "name": "steamLoginSecure", "value": "7656%7C%7CFRESH"},
+                ]
+
+            def fake_verify(sess):
+                if sess.steam_login_secure == "7656%7C%7CFRESH":
+                    sess.sessionid = "fresh_sid_from_html"
+                    return True, "Rheinwolf"
+                return False, "expired"
+
+            with mock.patch("steam_idle.steam_login.subprocess.Popen", return_value=fake_proc), \
+                 mock.patch("steam_idle.steam_login._cdp_websocket_url", return_value="ws://127.0.0.1:9999/devtools/browser/x"), \
+                 mock.patch("steam_idle.steam_login._cdp_fetch_cookies", side_effect=fake_cdp_cookies):
+                res = capture_steam_login(
+                    prof,
+                    headless=False,
+                    timeout_seconds=10.0,
+                    ignore_expired_token="7656%7C%7COLD",
+                    browser_path=fake_exe,
+                    verify_fn=fake_verify,
+                )
+            self.assertEqual(
+                res,
+                LoginCaptureResult(
+                    ok=True,
+                    sessionid="fresh_sid_from_html",
+                    steam_login_secure="7656%7C%7CFRESH",
+                    account_name="Rheinwolf",
+                ),
+            )
+            self.assertTrue(fake_proc.terminated)
+
+
+if __name__ == "__main__":
+    unittest.main()
