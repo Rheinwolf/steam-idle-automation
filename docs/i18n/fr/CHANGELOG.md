@@ -4,6 +4,14 @@
 
 Toutes les modifications notables de ce projet sont documentées dans ce fichier. Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le projet utilise le [versionnage sémantique](https://semver.org/lang/fr/).
 
+## [0.25.0] – 2026-12-14
+
+### Ajouté
+- **Ignorer automatiquement les paquets gratuits bloqués après 3 rejets confirmés (`src/steam_idle/freepackages.py`) :**
+  - Si un paquet individuel échoue 3 fois hors cooldown réel (confirmé par un autre ajout réussi, ex. restriction régionale `HTTP 500`, réglable dans **Paramètres → Free Packages**), il est automatiquement ignoré et les sondes de cooldown tournent pour éviter tout blocage.
+- **Lien cliquable « X ignorés ↗ » sous « Ajoutés » (`src/steam_idle/app.py`) :**
+  - Ouvre la liste détaillée de tous les paquets ignorés avec raison, catégorie, recherche, double-clic vers Steam et boutons **↻ Réessayer**.
+
 ## [0.24.0] – 2026-12-14
 
 ### Ajouté

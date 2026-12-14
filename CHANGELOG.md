@@ -2,6 +2,16 @@
 
 All notable changes to this project are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.25.0] – 2026-12-14
+
+### Added
+- **Auto-Skip Unclaimable / Region-Locked Free Packages After 3 Confirmed Rejections (`src/steam_idle/freepackages.py`):**
+  - If a single free package fails individually with a Steam error (e.g. `HTTP 500` due to a regional restriction, age gate, or broken license) **3 times** (configurable via `Auto-skip after failures`, `0 = off` in **Settings → Free Packages**), it is automatically skipped and saved to `claimed_free.json` so it no longer blocks the front of the queue.
+  - **100 % cooldown-safe:** Rejection counts are **only** incremented when a subsequent claim in the same run succeeds (`CLAIM_OK`), proving Steam is not in a 50/h cooldown — valid packages rejected together during a real cooldown are never falsely skipped. Single-fail retries are interleaved safely with working packages, and cooldown probes rotate past previously failed items so no broken package can stall early cooldown detection.
+- **Clickable „Skipped ↗“ Detail Dialog under „Added“ (`src/steam_idle/app.py`):**
+  - Clicking **`X skipped ↗`** directly below the **Added** card in **🎁 Free Packages** opens a searchable, category-filterable overview listing **every** skipped package along with its AppID/SubID, category (**✖ Rejected (3×)**, **🔒 Base game req.**, **– No free SubID**, **● Already owned**), exact reason, and timestamp.
+  - Includes **double-click / `Enter`** to open the package's Steam Store page plus one-click **↻ Retry selected** and **↻ Retry all rejected** buttons.
+
 ## [0.24.0] – 2026-12-14
 
 ### Added

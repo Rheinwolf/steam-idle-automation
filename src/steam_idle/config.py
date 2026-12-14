@@ -259,6 +259,7 @@ class Settings:
     free_cooldown_minutes: int = 61
     free_cooldown_probe_enabled: bool = True
     free_cooldown_probe_seconds: int = 60
+    free_max_item_rejections: int = 3  # 0 = never auto-skip; N = skip a single package after N confirmed non-cooldown rejections
     free_request_delay: float = 1.5
     free_save_cookies: bool = False
     free_sessionid: str = ""
@@ -342,6 +343,7 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     settings.free_cooldown_minutes = max(1, min(int(settings.free_cooldown_minutes), 1440))
     settings.free_cooldown_probe_enabled = bool(settings.free_cooldown_probe_enabled)
     settings.free_cooldown_probe_seconds = max(15, min(int(settings.free_cooldown_probe_seconds), 3600))
+    settings.free_max_item_rejections = max(0, min(int(settings.free_max_item_rejections), 20))
     settings.free_request_delay = max(0.5, float(settings.free_request_delay))
     settings.auto_refresh_minutes = max(0, min(int(settings.auto_refresh_minutes), 1440))
     settings.watch_for_new_games = bool(settings.watch_for_new_games)

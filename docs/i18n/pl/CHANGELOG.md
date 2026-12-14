@@ -4,6 +4,14 @@
 
 Wszystkie istotne zmiany w tym projekcie są dokumentowane w tym pliku. Format jest zgodny z [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), a projekt stosuje [wersjonowanie semantyczne](https://semver.org/lang/pl/).
 
+## [0.25.0] – 2026-12-14
+
+### Dodano
+- **Automatyczne pomijanie problematycznych darmowych pakietów po 3 potwierdzonych odrzuceniach (`src/steam_idle/freepackages.py`):**
+  - Gdy pojedynczy pakiet zostanie odrzucony 3× poza prawdziwym cooldownem (potwierdzone udanym dodaniem kolejnego pakietu, np. blokada regionalna `HTTP 500`, konfigurowalne w **Ustawienia → Free Packages**), jest automatycznie pomijany, a sondy cooldownu rotują dalej.
+- **Klikalny link «X pominięto ↗» pod «Dodano» (`src/steam_idle/app.py`):**
+  - Otwiera szczegółową listę pominiętych pakietów z powodem, kategorią, wyszukiwaniem, podwójnym kliknięciem do sklepu Steam oraz przyciskami **↻ Spróbuj ponownie**.
+
 ## [0.24.0] – 2026-12-14
 
 ### Dodano

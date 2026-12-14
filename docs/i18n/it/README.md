@@ -6,7 +6,7 @@
 
 Un piccolo strumento per Windows con interfaccia grafica (Python + Tkinter) che scorre la **tua** libreria Steam e fa conteggiare a Steam il tempo di gioco per ogni titolo, senza avviare davvero il gioco.
 
-> ⚠️ **Stato: beta (v0.24.0).** Eseguibili Windows (installer e `.exe` portatile), libreria locale completa, panoramiche ore di gioco & achievement, ritmo achievement e cartella condivisa pronti. Rifinitura e manuale completo arriveranno nella v1.0.0: vedi la [Tabella di marcia](#tabella-di-marcia).
+> ⚠️ **Stato: beta (v0.25.0).** Eseguibili Windows (installer e `.exe` portatile), libreria locale completa, panoramiche ore di gioco & achievement, ritmo achievement e cartella condivisa pronti. Rifinitura e manuale completo arriveranno nella v1.0.0: vedi la [Tabella di marcia](#tabella-di-marcia).
 
 ## Cosa farà
 
@@ -74,6 +74,7 @@ Un piccolo strumento per Windows con interfaccia grafica (Python + Tkinter) che 
 | 0.23.0 | **Mini-Browser Steam Login e rinnovo auto 24 h (`steam_login.py`):** Pulsante `🌐 Steam Login` che acquisisce e verifica `sessionid` + `steamLoginSecure` senza F12 + rinnovo silenzioso 24 h in background | ✅ |
 | 0.23.1 | **Fix Edge Windows 11 per Mini-Browser:** Risolve annullamento precoce (`--edge-skip-compat-layer-relaunch`), monitoraggio CDP, chiusura pulita `Browser.close` senza orfani e redirect alla home Steam | ✅ |
 | 0.24.0 | **Log di debug continuo (`debug_log.py`):** 3 livelli (**Disattivato** / **Solo importanti** / **Tutto** incl. `worker --debug`, HTTP/CDP/pool/eccezioni) in un `steam_idle.log` continuo con righe vuote a ogni riavvio, oscuramento segreti e barra rapida in **📜 Log** | ✅ |
+| 0.25.0 | **Salto automatico dopo 3 rifiuti fuori cooldown e finestra «Saltati ↗» cliccabile:** Salta pacchetti bloccati/regionali dopo 3 rifiuti confermati (sonde rotanti), salva i motivi in `claimed_free.json` e rende cliccabile **`X saltati ↗`** sotto **Aggiunti** (filtro, ricerca, link Steam e **↻ Riprova**) | ✅ |
 | 1.0.0 | Rifinitura e manuale completo | ⏳ |
 
 ## Esclusione di responsabilità

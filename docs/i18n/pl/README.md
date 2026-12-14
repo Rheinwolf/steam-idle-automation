@@ -6,7 +6,7 @@
 
 Małe narzędzie dla Windows z interfejsem graficznym (Python + Tkinter), które przechodzi przez **Twoją własną** bibliotekę Steam i sprawia, że Steam nalicza czas gry dla każdej gry – bez faktycznego uruchamiania gry.
 
-> ⚠️ **Status: beta (v0.24.0).** Pliki Windows (instalator i `.exe` portable), pełna lokalna biblioteka, przeglądy godzin i osiągnięć, tempo osiągnięć i wspólny folder danych są gotowe. Dopracowanie i pełna instrukcja pojawią się w v1.0.0 – zobacz [Plan rozwoju](#plan-rozwoju).
+> ⚠️ **Status: beta (v0.25.0).** Pliki Windows (instalator i `.exe` portable), pełna lokalna biblioteka, przeglądy godzin i osiągnięć, tempo osiągnięć i wspólny folder danych są gotowe. Dopracowanie i pełna instrukcja pojawią się w v1.0.0 – zobacz [Plan rozwoju](#plan-rozwoju).
 
 ## Co będzie robić
 
@@ -74,6 +74,7 @@ Małe narzędzie dla Windows z interfejsem graficznym (Python + Tkinter), które
 | 0.23.0 | **Wbudowany mini-przeglądarkowy login Steam i auto-odnawianie 24 h (`steam_login.py`):** Przycisk `🌐 Steam Login` automatycznie pobiera `sessionid` + `steamLoginSecure` bez F12 + ciche odnawianie 24 h w tle | ✅ |
 | 0.23.1 | **Poprawka Edge Windows 11 dla Mini-Przeglądarki:** Usuwa wczesne anulowanie (`--edge-skip-compat-layer-relaunch`), śledzenie CDP, czyste zamykanie `Browser.close` i przekierowanie na stronę główną Steam | ✅ |
 | 0.24.0 | **Ciągłe logowanie debugowe (`debug_log.py`):** 3 poziomy (**Wyłączone** / **Tylko ważne** / **Wszystko** z `worker --debug`, HTTP/CDP/pulą/błędami) w ciągłym `steam_idle.log` z pustymi liniami przy każdym restarcie, ukrywaniem sekretów i paskiem w **📜 Dziennik** | ✅ |
+| 0.25.0 | **Bezpieczne autopomijanie po 3 odrzuceniach i klikalne okno «Pominięto ↗»:** Pomija zablokowane regionalnie pakiety po 3 potwierdzonych odrzuceniach poza cooldownem (rotujące sondy), zapisuje powody w `claimed_free.json` i udostępnia klikalne **`X pominięto ↗`** pod **Dodano** (filtr, szukanie, link Steam i **↻ Ponów**) | ✅ |
 | 1.0.0 | Dopracowanie i pełna instrukcja | ⏳ |
 
 ## Zastrzeżenie

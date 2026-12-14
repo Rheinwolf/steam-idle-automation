@@ -4,6 +4,14 @@
 
 Alle noemenswaardige wijzigingen in dit project worden in dit bestand vastgelegd. Het formaat volgt [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/) en het project gebruikt [Semantic Versioning](https://semver.org/lang/nl/).
 
+## [0.25.0] – 2026-12-14
+
+### Toegevoegd
+- **Automatisch overslaan van niet-claimbare gratis pakketten na 3 bevestigde afwijzingen (`src/steam_idle/freepackages.py`):**
+  - Als één pakket 3× individueel mislukt buiten een echte cooldown (bevestigd doordat een volgend pakket wel lukt, bijv. regioblokkade `HTTP 500`, instelbaar onder **Instellingen → Free Packages**), wordt het automatisch overgeslagen en roteren cooldown-probes verder.
+- **Klikbare «X overgeslagen ↗»-link onder «Toegevoegd» (`src/steam_idle/app.py`):**
+  - Opent een doorzoekbaar overzicht met alle overgeslagen pakketten, categorie, reden, dubbelklik naar Steam en knoppen **↻ Opnieuw proberen**.
+
 ## [0.24.0] – 2026-12-14
 
 ### Toegevoegd

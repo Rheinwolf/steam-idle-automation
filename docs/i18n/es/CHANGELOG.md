@@ -4,6 +4,14 @@
 
 Todos los cambios relevantes de este proyecto se documentan en este archivo. El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
+## [0.25.0] – 2026-12-14
+
+### Añadido
+- **Omisión automática de paquetes gratuitos no reclamables tras 3 rechazos confirmados (`src/steam_idle/freepackages.py`):**
+  - Si un paquete individual falla 3 veces fuera de un cooldown real (confirmado porque otro paquete sí se añade, p. ej. por bloqueo regional `HTTP 500`, configurable en **Configuración → Free Packages**), se omite automáticamente y las sondas de cooldown rotan para no atascarse nunca.
+- **Enlace clicable «X omitidos ↗» debajo de «Añadidos» (`src/steam_idle/app.py`):**
+  - Muestra la lista completa de paquetes omitidos con motivo, categoría, búsqueda, doble clic para abrir la página de Steam y botones **↻ Reintentar**.
+
 ## [0.24.0] – 2026-12-14
 
 ### Añadido
