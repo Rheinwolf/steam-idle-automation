@@ -7,7 +7,7 @@ from typing import Iterable, Mapping, Optional
 
 from .config import Settings
 from .library import Game
-from .scheduler import Snapshot, passes_filter
+from .scheduler import Snapshot, achievement_sort_key, passes_filter
 
 # Row states, in the order they are sorted in the table
 ROW_RUNNING = "running"
@@ -109,12 +109,14 @@ def build_achievement_view(games: Iterable[Game], settings: Settings, ach_done: 
                            snapshot: Optional[Snapshot] = None,
                            session_unlocked: Optional[Mapping[int, int]] = None,
                            active: bool = False,
-                           session_totals: Optional[Mapping[int, int]] = None) -> LibraryView:
+                           session_totals: Optional[Mapping[int, int]] = None,
+                           *,
+                           random_seed: Optional[int] = None) -> LibraryView:
     """Achievements overview of the whole library: running, waiting, open, done and no-achievement titles."""
     extra_unlocked = dict(session_unlocked or {})
     totals_map = dict(session_totals or {})
     running = {}
-    pending = set()
+    pending_pos: dict[int, int] = {}
     if snapshot is not None:
         for appid, count in snapshot.completed_unlocked.items():
             extra_unlocked[appid] = extra_unlocked.get(appid, 0) + count
@@ -122,7 +124,7 @@ def build_achievement_view(games: Iterable[Game], settings: Settings, ach_done: 
             totals_map[appid] = total
         if active:
             running = {job.appid: job for job in snapshot.running}
-            pending = {g.appid for g in snapshot.pending}
+            pending_pos = {g.appid: idx for idx, g in enumerate(snapshot.pending)}
 
     excluded = set(settings.excluded)
     rows: list[Row] = []
@@ -161,7 +163,7 @@ def build_achievement_view(games: Iterable[Game], settings: Settings, ach_done: 
             state = ROW_EXCLUDED
         elif job is not None:
             state = ROW_RUNNING
-        elif game.appid in pending:
+        elif game.appid in pending_pos:
             state = ROW_WAITING
         elif not has_ach:
             state = ROW_NO_ACHIEVEMENTS
@@ -173,7 +175,20 @@ def build_achievement_view(games: Iterable[Game], settings: Settings, ach_done: 
         rows.append(Row(game.appid, game.name, game.kind, state, game.playtime_hours, fraction,
                         job.state if job else "", unlocked=unlocked, total_achievements=total))
 
-    rows.sort(key=lambda r: (ORDER[r.state], -r.fraction if r.state == ROW_OPEN else 0, r.name.lower()))
+    def _row_sort_key(r: Row) -> tuple:
+        if r.state == ROW_WAITING:
+            return (ORDER[r.state], pending_pos.get(r.appid, 0))
+        if r.state == ROW_OPEN:
+            return (
+                ORDER[r.state],
+                achievement_sort_key(
+                    r.appid, r.name, r.unlocked, r.total_achievements,
+                    settings.achievements_order, random_seed=random_seed,
+                ),
+            )
+        return (ORDER[r.state], r.name.lower(), r.appid)
+
+    rows.sort(key=_row_sort_key)
     counted = [r for r in rows if r.counts]
     overall = sum(r.fraction for r in counted) / len(counted) if counted else 0.0
     unlocked_sum = sum(r.unlocked for r in counted if r.total_achievements)

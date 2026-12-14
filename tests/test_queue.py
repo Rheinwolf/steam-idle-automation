@@ -13,10 +13,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from steam_idle.config import (APP_NAME, ROOT as CFG_ROOT, STORAGE_APPDATA, STORAGE_CUSTOM,  # noqa: E402
+from steam_idle.config import (ACH_ORDER_LEAST, ACH_ORDER_MODES, ACH_ORDER_MOST, ACH_ORDER_MOST_OPEN,  # noqa: E402
+                               ACH_ORDER_NAME_ASC, ACH_ORDER_NAME_DESC, ACH_ORDER_PROGRESS, ACH_ORDER_RANDOM,
+                               APP_NAME, ROOT as CFG_ROOT, STORAGE_APPDATA, STORAGE_CUSTOM,
                                STORAGE_DOCUMENTS, STORAGE_LOCAL, Settings, load_done, load_settings,
-                               load_storage_choice, migrate_data_files, parse_excluded, resolve_data_dir,
-                               save_done, save_settings, save_storage_choice)
+                               load_storage_choice, migrate_data_files, normalize_achievements_order,
+                               parse_excluded, resolve_data_dir, save_done, save_settings, save_storage_choice)
 from steam_idle.library import Game, LibraryError, parse_owned_games  # noqa: E402
 from steam_idle.scheduler import (SKIP_DONE, SKIP_EXCLUDED, SKIP_PLAYTIME, Scheduler,  # noqa: E402
                                   MODE_ACHIEVEMENTS, MODE_IDLE, SKIP_NO_STATS, SteamSlotPool,
@@ -201,6 +203,87 @@ class AchievementSelectionTests(unittest.TestCase):
         self.assertEqual([g.appid for g in sel.todo], [2, 1])  # closest to 100% first
         self.assertEqual([g.appid for g in sel.skipped[SKIP_DONE]], [3])
         self.assertEqual([g.appid for g in sel.skipped[SKIP_NO_STATS]], [4])
+
+    def test_achievements_order_all_modes(self):
+        games = [
+            Game(10, "Zelda-like", achievements_unlocked=1, achievements_total=50),     # 2%, 50 total, 49 open
+            Game(20, "Alpha", achievements_unlocked=8, achievements_total=10),          # 80%, 10 total, 2 open
+            Game(30, "Middle", achievements_unlocked=100, achievements_total=500),      # 20%, 500 total, 400 open
+            Game(40, "Tiny", achievements_unlocked=0, achievements_total=3),            # 0%, 3 total, 3 open
+            Game(50, "Unknown Count", achievements_unlocked=0, achievements_total=None),
+        ]
+
+        def order_ids(mode: str, seed=None):
+            s = Settings(excluded=[], achievements_order=mode)
+            return [g.appid for g in select_achievement_games(games, set(), s, random_seed=seed).todo]
+
+        # Progress (default): highest % first, then 0%/unknown A-Z
+        self.assertEqual(order_ids(ACH_ORDER_PROGRESS), [20, 30, 10, 40, 50])
+        # Most achievements total first (high -> low), unknown at end
+        self.assertEqual(order_ids(ACH_ORDER_MOST), [30, 10, 20, 40, 50])
+        # Fewest achievements total first (low -> high), unknown at end
+        self.assertEqual(order_ids(ACH_ORDER_LEAST), [40, 20, 10, 30, 50])
+        # Most open achievements first (400, 49, 3, 2, unknown)
+        self.assertEqual(order_ids(ACH_ORDER_MOST_OPEN), [30, 10, 40, 20, 50])
+        # Name A -> Z
+        self.assertEqual(order_ids(ACH_ORDER_NAME_ASC), [20, 30, 40, 50, 10])
+        # Name Z -> A
+        self.assertEqual(order_ids(ACH_ORDER_NAME_DESC), [10, 50, 40, 30, 20])
+        # Random: deterministic for the same seed, changes across seeds, preserves all games
+        r1 = order_ids(ACH_ORDER_RANDOM, seed=12345)
+        r1_again = order_ids(ACH_ORDER_RANDOM, seed=12345)
+        self.assertEqual(r1, r1_again)
+        self.assertEqual(set(r1), {10, 20, 30, 40, 50})
+        other_orders = {tuple(order_ids(ACH_ORDER_RANDOM, seed=s)) for s in (1, 2, 3, 4, 5, 999)}
+        self.assertGreater(len(other_orders), 1)
+
+    def test_achievements_order_settings_roundtrip_and_normalize(self):
+        self.assertEqual(normalize_achievements_order("MOST_ACHIEVEMENTS"), ACH_ORDER_MOST)
+        self.assertEqual(normalize_achievements_order("bogus"), ACH_ORDER_PROGRESS)
+        self.assertEqual(normalize_achievements_order(None), ACH_ORDER_PROGRESS)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "config.json"
+            s = Settings(achievements_order=ACH_ORDER_MOST)
+            self.assertEqual(s.validate(), [])
+            save_settings(s, path)
+            loaded = load_settings(path)
+            self.assertEqual(loaded.achievements_order, ACH_ORDER_MOST)
+
+            # Invalid value in config.json falls back cleanly to progress
+            path.write_text('{"achievements_order": "invalid_mode"}', encoding="utf-8")
+            self.assertEqual(load_settings(path).achievements_order, ACH_ORDER_PROGRESS)
+
+        bad = Settings(achievements_order="invalid_mode")
+        self.assertIn("achievements_order", bad.validate())
+
+    def test_scheduler_reorder_pending_and_sorted_enqueue(self):
+        g1 = Game(1, "Alpha", achievements_unlocked=0, achievements_total=10)
+        g2 = Game(2, "Zeta", achievements_unlocked=0, achievements_total=200)
+        g3 = Game(3, "Beta", achievements_unlocked=0, achievements_total=50)
+        s = Settings(excluded=[], achievements_order=ACH_ORDER_NAME_ASC)
+        sched = Scheduler([g1, g3, g2], s, set(), log=lambda _m: None, on_change=lambda *_: None,
+                          mode=MODE_ACHIEVEMENTS)
+
+        # Live reorder to most_achievements -> 200, 50, 10
+        sched.reorder_pending(ACH_ORDER_MOST)
+        self.assertEqual([g.appid for g in sched.snapshot().pending], [2, 3, 1])
+
+        # Live reorder with updated achievement metadata (e.g. background load finished)
+        g1_updated = Game(1, "Alpha", achievements_unlocked=0, achievements_total=1000)
+        sched.reorder_pending(ACH_ORDER_MOST, games_by_id={1: g1_updated})
+        self.assertEqual([g.appid for g in sched.snapshot().pending], [1, 2, 3])
+
+        # Live reorder to random with seed -> deterministic & reshuffles with new seed
+        sched.reorder_pending(ACH_ORDER_RANDOM, random_seed=42)
+        rand_first = [g.appid for g in sched.snapshot().pending]
+        self.assertEqual(set(rand_first), {1, 2, 3})
+
+        # Enqueue a newly claimed 500-achievement game under most_achievements -> slots between 1000 and 200
+        sched.reorder_pending(ACH_ORDER_MOST)
+        g4 = Game(4, "Fresh Free Game", achievements_unlocked=0, achievements_total=500)
+        added = sched.enqueue_games([g4], sort_order=ACH_ORDER_MOST)
+        self.assertEqual([g.appid for g in added], [4])
+        self.assertEqual([g.appid for g in sched.snapshot().pending], [1, 4, 2, 3])
 
 
 class EstimateTests(unittest.TestCase):
