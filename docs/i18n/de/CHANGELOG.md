@@ -4,6 +4,15 @@
 
 Alle wichtigen Änderungen an diesem Projekt werden in dieser Datei dokumentiert. Das Format folgt [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), und das Projekt verwendet [Semantic Versioning](https://semver.org/lang/de/).
 
+## [0.26.1] – 2026-12-14
+
+### Verbessert
+- **Zufälliger Gesamtlisten-Kontrolltest gegen Blöcke aus 3+ gesperrten Paketen (`src/steam_idle/freepackages.py`, `src/steam_idle/app.py`):**
+  - Bevor nach 3 aufeinanderfolgenden Ablehnungen (`HTTP 500`) ein 50/Std.-Cooldown ausgerufen wird, testet der Claimer jetzt bis zu **2 frische Zufallspakete aus der gesamten offenen Liste** (bei jedem Versuch ein neues, noch nie getestetes Paket).
+  - Klappt ein Zufallspaket (`CLAIM_OK`), ist 100 % bewiesen, dass **kein** Cooldown aktiv ist: Alle 3 blockierenden Pakete zählen sofort hoch (`1/3 → 2/3 → 3/3` = automatisch übersprungen) und der Lauf geht ohne falsche Cooldown-Pause weiter – selbst wenn 10+ regional/altersgesperrte Spiele direkt hintereinander ganz oben stehen (und sogar wenn Zufallstest #1 aus Pech ebenfalls ein gesperrtes Paket erwischt!).
+  - Auch die Cooldown-Probes wählen ihre Testpakete jetzt zufällig aus dem gesamten offenen Katalog.
+- **Saubere `debug_log.py`-Settings-Ausgabe:** Redaction-Regex verfeinert, sodass Platzhalter wie `free_sessionid=<set len=24>` nicht mehr doppelt ersetzt werden.
+
 ## [0.26.0] – 2026-12-14
 
 ### Hinzugefügt

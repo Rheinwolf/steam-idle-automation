@@ -4,6 +4,12 @@
 
 Bu projedeki tüm önemli değişiklikler bu dosyada belgelenir. Biçim [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) standardını izler ve proje [Anlamsal Sürümleme](https://semver.org/lang/tr/) kullanır.
 
+## [0.26.1] – 2026-12-14
+
+### İyileştirildi
+- **3+ engelli paket kümelerine karşı tüm katalogdan rastgele doğrulama testi (`src/steam_idle/freepackages.py`, `src/steam_idle/app.py`):**
+  - Üst üste 3 `HTTP 500` reddinden sonra bekleme süresi başlatmadan önce **tüm listeden en fazla 2 yeni rastgele paket** dener (biri başarılı olursa bekleme olmadığını kanıtlar ve 3× otomatik atlamayı ilerletir); bekleme testleri de rastgele seçilir.
+
 ## [0.26.0] – 2026-12-14
 
 ### Eklendi

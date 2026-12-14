@@ -6,7 +6,7 @@
 
 **Kendi** Steam kütüphanenizi tek tek işleyen ve oyunu gerçekten başlatmadan Steam'in her oyun için oynama süresi saymasını sağlayan, grafik arayüzlü (Python + Tkinter) küçük bir Windows aracı.
 
-> ⚠️ **Durum: beta (v0.26.0).** Windows dosyaları (kurulum ve taşınabilir `.exe`), tam yerel kütüphane, oynama süresi ve başarımlar genel bakışı, başarım hızı ve ortak veri klasörü hazır. Son rötuşlar ve eksiksiz kılavuz v1.0.0 sürümünde gelecek – [Yol Haritası](#yol-haritası) bölümüne bakın.
+> ⚠️ **Durum: beta (v0.26.1).** Windows dosyaları (kurulum ve taşınabilir `.exe`), tam yerel kütüphane, oynama süresi ve başarımlar genel bakışı, başarım hızı ve ortak veri klasörü hazır. Son rötuşlar ve eksiksiz kılavuz v1.0.0 sürümünde gelecek – [Yol Haritası](#yol-haritası) bölümüne bakın.
 
 ## Neler yapacak
 
@@ -77,6 +77,7 @@
 | 0.25.0 | **Bekleme güvenli 3× otomatik atlama ve tıklanabilir «Atlandı ↗» penceresi:** Bölge kısıtlı/bozuk paketleri bekleme dışındaki 3 doğrulanmış redden sonra otomatik atlar (dönen testler), nedenleri `claimed_free.json` içine kaydeder ve **Eklendi** altındaki **`X atlandı ↗`** bağlantısını tıklanabilir yapar (filtre, arama, Steam ve **↻ Yeniden dene**) | ✅ |
 | 0.25.1 | **Her zaman görünür, daha büyük kaydırma çubukları:** 25.000–100.000+ satırda en az %10 tutamak yüksekliği (`virtual_table.py`), ~19 px kalıcı çelik mavisi tasarım ve **📜 Günlük** sekmesinde kalıcı kaydırma çubuğu | ✅ |
 | 0.26.0 | **Elle atlama için sağ tık menüsü:** **🎁 Free Packages** satırına sağ tıklayarak atla/geri al, Steam aç veya ID kopyala — bekleme sırasında bile anında etki eder ve **`X atlandı ↗`** içinde **👤 Elle atlandı** olarak görünür | ✅ |
+| 0.26.1 | **3+ engelli paket kümesine karşı tüm katalogdan rastgele doğrulama:** 3× `HTTP 500` sonrası bekleme öncesi tüm listeden en fazla 2 yeni rastgele paket dener (10+ engelli oyunda bile takılmaz; bekleme testleri de rastgele) | ✅ |
 | 1.0.0 | Son rötuşlar ve eksiksiz kılavuz | ⏳ |
 
 ## Sorumluluk reddi

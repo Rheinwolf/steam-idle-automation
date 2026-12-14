@@ -1392,6 +1392,7 @@ def claim_free_batch(
     imported_subids: Optional[list[int]] = None,
     preloaded_items: Optional[list[FreeItem]] = None,
     item_provider: Optional[Callable[[set[str]], Optional[FreeItem]]] = None,
+    deep_probe_provider: Optional[Callable[[set[str]], Optional[FreeItem]]] = None,
     use_store_search: bool = True,
     batch_size: int = DEFAULT_BATCH_SIZE,
     request_delay: float = DEFAULT_REQUEST_DELAY,
@@ -1425,6 +1426,7 @@ def claim_free_batch(
     error_streak_items: list[tuple[FreeItem, str]] = []
     retry_queue: list[FreeItem] = []
     rejected_keys: set[str] = set()
+    deep_probe_tried: set[str] = set()
 
     def limit_reached() -> bool:
         return limit is not None and stats.claimed >= limit
@@ -1462,6 +1464,117 @@ def claim_free_batch(
                 log(f"Free Packages: ⚠ {prev_item.display_name} individually rejected ({cnt}/{max_rej} – will retry)")
         if changed:
             persist()
+
+    def run_deep_sanity_probe() -> str:
+        """Before declaring 50/h cooldown on 3 consecutive errors, test up to 2 fresh
+        random candidates from across the entire catalog to distinguish a real cooldown
+        from a cluster of 3+ broken / region-locked packages sitting back-to-back.
+        """
+        if deep_probe_provider is None or stop.is_set():
+            return "cooldown"
+        exclude = set(rejected_keys) | deep_probe_tried | {it.key for it, _ in error_streak_items}
+        error_verdicts = 0
+        for _ in range(5):  # up to 5 pulls so owned/DLC skips don't waste the 2 real claim checks
+            if stop.is_set():
+                return "cooldown"
+            cand = deep_probe_provider(exclude)
+            if cand is None:
+                return "cooldown"
+            exclude.add(cand.key)
+            deep_probe_tried.add(cand.key)
+            dlog_debug(
+                "free",
+                f"Random sanity probe #{error_verdicts + 1} testing candidate: {cand.display_name!r} "
+                f"(appid={cand.appid}, subid={cand.subid})",
+            )
+            log(
+                f"Free Packages: 🎲 {CONSECUTIVE_ERRORS_FOR_COOLDOWN}× rejected in a row – "
+                f"testing random package '{cand.display_name}' (#{error_verdicts + 1}/2) to distinguish region-lock cluster from cooldown …"
+            )
+
+            subid = cand.subid
+            if subid is None and cand.appid is not None:
+                resolved, rstatus = resolve_fn(cand.appid, session)
+                if rstatus == CLAIM_AUTH_ERROR:
+                    stats.auth_error = True
+                    emit(cand, CLAIM_AUTH_ERROR, "session expired / invalid")
+                    return "auth_error"
+                if rstatus == CLAIM_RATE_LIMITED:
+                    return "cooldown"
+                if rstatus == CLAIM_OWNED:
+                    stats.already_owned += 1
+                    history.record_skipped(cand, "already in Steam library", category=SKIP_CAT_OWNED)
+                    persist()
+                    emit(cand, CLAIM_OWNED, "already in Steam library")
+                    continue
+                if rstatus == CLAIM_ERROR:
+                    error_verdicts += 1
+                    if error_verdicts >= 2:
+                        return "cooldown"
+                    continue
+                if resolved is None:
+                    stats.skipped += 1
+                    history.record_skipped(cand, "no free SubID on store page", category=SKIP_CAT_NO_FREE_SUB)
+                    persist()
+                    emit(cand, CLAIM_SKIPPED, "no free SubID on store page")
+                    continue
+                subid = resolved
+                cand.subid = subid
+                if flt.skip_owned and (subid in owned_subids or subid in history.subids):
+                    stats.already_owned += 1
+                    history.record_skipped(cand, f"SubID {subid} already owned", category=SKIP_CAT_OWNED)
+                    persist()
+                    emit(cand, CLAIM_OWNED, f"SubID {subid} already owned")
+                    continue
+            if subid is None:
+                continue
+
+            emit(cand, CLAIM_CLAIMING, f"Random probe: AddFreeLicense({subid}) …")
+            p_status, p_detail = claim_fn(subid, session)
+            if p_status == CLAIM_OK:
+                confirm_streak_non_cooldown()
+                error_streak_items.clear()
+                unrecord_rejected(cand)
+                stats.claimed += 1
+                stats.claimed_items.append(cand)
+                history.record_success(cand)
+                owned_subids.add(subid)
+                if cand.appid is not None:
+                    owned_appids.add(cand.appid)
+                persist()
+                emit(cand, CLAIM_OK, f"SubID {subid} added (not in cooldown)")
+                counter = f"[{stats.claimed}/{limit}]" if limit is not None else f"[+{stats.claimed}]"
+                log(f"Free Packages: ✔ + {cand.display_name} (SubID {subid}) {counter} (not in cooldown – continuing!)")
+                notify(f"✔ + {cand.display_name}")
+                return "not_cooldown"
+            if p_status == CLAIM_AUTH_ERROR:
+                stats.auth_error = True
+                emit(cand, CLAIM_AUTH_ERROR, p_detail)
+                return "auth_error"
+            if p_status == CLAIM_RATE_LIMITED:
+                dlog_debug("free", f"Random sanity probe got explicit rate limit ({p_detail}) -> confirmed 50/h cooldown")
+                return "cooldown"
+            if p_status == CLAIM_OWNED:
+                stats.already_owned += 1
+                history.record_skipped(cand, p_detail, category=SKIP_CAT_OWNED)
+                owned_subids.add(subid)
+                persist()
+                emit(cand, CLAIM_OWNED, p_detail)
+                continue
+            if p_status == CLAIM_SKIPPED:
+                stats.skipped += 1
+                history.record_skipped(cand, p_detail)
+                persist()
+                emit(cand, CLAIM_SKIPPED, p_detail)
+                continue
+            # Generic CLAIM_ERROR (e.g. HTTP 500): allow 1 second independent random package in case
+            # the first random pick unluckily landed on another region-locked package!
+            error_verdicts += 1
+            dlog_debug("free", f"Random sanity probe #{error_verdicts}/2 rejected ({p_status}: {p_detail})")
+            if error_verdicts >= 2:
+                dlog_debug("free", "2 independent random sanity probes rejected -> confirmed real 50/h cooldown")
+                return "cooldown"
+        return "cooldown"
 
     def restore_rejected_to_front(queue_list: list[FreeItem]) -> None:
         if not stats.rejected_items:
@@ -1631,6 +1744,14 @@ def claim_free_batch(
         emit(item, CLAIM_ERROR, detail)
         log(f"Free Packages: ✖ {item.display_name} (SubID {subid}): {detail}")
         if consecutive_errors >= CONSECUTIVE_ERRORS_FOR_COOLDOWN:
+            verdict = run_deep_sanity_probe()
+            if verdict == "not_cooldown":
+                consecutive_errors = 0
+                sleep_coop(request_delay)
+                return True
+            if verdict == "auth_error":
+                log("Free Packages: ✖ Steam session invalid/expired during cooldown sanity check.")
+                return False
             stats.rate_limited = True
             stats.rate_limit_reason = f"{consecutive_errors} consecutive Steam rejections ({detail}) – likely 50/h cooldown"
             for prev_it, _prev_det in error_streak_items:

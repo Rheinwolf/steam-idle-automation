@@ -6,7 +6,7 @@
 
 Ein kleines Windows-Tool mit grafischer Oberfläche (Python + Tkinter), das **deine eigene** Steam-Bibliothek abarbeitet und Steam für jedes Spiel Spielzeit zählen lässt – ohne dass das Spiel wirklich startet.
 
-> ⚠️ **Status: Beta (v0.26.0).** Fertige Windows-Programme (Installer & Portable-`.exe`), vollständiger lokaler Bibliotheks-Scan, Spielzeit- & Achievements-Gesamtübersicht, Achievement-Tempo und gemeinsamer Speicherort `Dokumente\Steam Idle Automation` sind fertig. Feinschliff und vollständige Anleitung folgen in v1.0.0 – siehe [Fahrplan](#fahrplan).
+> ⚠️ **Status: Beta (v0.26.1).** Fertige Windows-Programme (Installer & Portable-`.exe`), vollständiger lokaler Bibliotheks-Scan, Spielzeit- & Achievements-Gesamtübersicht, Achievement-Tempo und gemeinsamer Speicherort `Dokumente\Steam Idle Automation` sind fertig. Feinschliff und vollständige Anleitung folgen in v1.0.0 – siehe [Fahrplan](#fahrplan).
 
 ## Was es können wird
 
@@ -82,6 +82,7 @@ Ein kleines Windows-Tool mit grafischer Oberfläche (Python + Tkinter), das **de
 | 0.25.0 | **Cooldown-sicheres 3×-Auto-Überspringen & klickbare „Übersprungen“-Detail-Liste:** Überspringt einzelne nicht einlösbare / regional gesperrte Free Packages automatisch nach 3 bestätigten Einzel-Ablehnungen (mit rotierenden Cooldown-Probes), speichert alle Gründe in `claimed_free.json` und macht **`X übersprungen ↗`** unter **Hinzugefügt** anklickbar (Filter, Suche, Steam-Link & **↻ Erneut versuchen**) | ✅ |
 | 0.25.1 | **Dauerhaft sichtbare, größere & kontrastreiche Scrollbalken:** 10-%-Mindesthöhe (`virtual_table.py`) auch bei 25.000–100.000+ Zeilen (nie wieder 1-px-Strich), breiter (~19 px) stahlblauer Steam-Stil mit Griff-Linien, vorrangige Rechts-Verankerung und dauerhafter Scrollbalken im **📜 Protokoll**-Tab | ✅ |
 | 0.26.0 | **Rechtsklick-Kontextmenü zum manuellen Überspringen:** Rechtsklick auf jedes Paket in **🎁 Free Packages** bietet **⏭ Paket überspringen** (bzw. rückgängig), Steam-Link & ID-Kopie – wirkt sofort auch im laufenden Cooldown und steht als **👤 Manuell übersprungen** in **`X übersprungen ↗`** | ✅ |
+| 0.26.1 | **Zufälliger Gesamtlisten-Kontrolltest gegen 3+ gesperrte Pakete in Folge:** Prüft vor einem Cooldown bei 3× `HTTP 500` bis zu 2 frische Zufallspakete aus dem gesamten Katalog (auch bei 10+ gesperrten Spielen ganz oben kein Hängenbleiben; Cooldown-Probes ebenfalls zufällig) | ✅ |
 | 1.0.0 | Feinschliff und vollständige Anleitung | ⏳ |
 
 ## Haftungsausschluss

@@ -965,6 +965,132 @@ class FreePackagesTests(unittest.TestCase):
             cfg.set_data_dir(orig_data_dir)
             dlog.configure(path=orig_path, level=orig_level)
 
+    def test_cluster_of_ten_broken_packages_at_top_auto_skips_without_cooldown(self) -> None:
+        """Even 10 back-to-back geo-blocked packages at the top must auto-skip cleanly without deadlocking."""
+        from steam_idle.freepackages import SKIP_CAT_REJECTED
+
+        session = SteamWebSession("s", "l")
+        history = ClaimedHistory()
+        broken = [FreeItem(appid=100 + i, subid=9000 + i, name=f"Blocked #{i}") for i in range(1, 11)]
+        good = [FreeItem(appid=200 + i, subid=8000 + i, name=f"Good #{i}") for i in range(1, 25)]
+        catalog = broken + good
+        broken_subs = {it.subid for it in broken}
+
+        def provider(attempted: set[str]):
+            for it in catalog:
+                if it.subid in history.subids or it.appid in history.appids or it.key in attempted:
+                    continue
+                return it
+            return None
+
+        def deep_probe(exclude: set[str]):
+            pool = [
+                it for it in catalog
+                if it.subid not in history.subids and it.appid not in history.appids and it.key not in exclude
+            ]
+            if not pool:
+                return None
+            fresh = [c for c in pool if history.fail_counts.get(c.key, 0) == 0]
+            src = fresh if fresh else pool
+            return src[min(15, len(src) - 1)]
+
+        def fake_claim(subid: int, _sess):
+            if subid in broken_subs:
+                return CLAIM_ERROR, "HTTP 500 (Steam rejected – possible cooldown)"
+            return CLAIM_OK, "added"
+
+        stats = claim_free_batch(
+            preset_filter("all"), session, set(), set(), history,
+            item_provider=provider, deep_probe_provider=deep_probe,
+            use_store_search=False, batch_size=0, request_delay=0.0,
+            max_item_rejections=3, claim_fn=fake_claim,
+        )
+        self.assertFalse(stats.rate_limited)
+        self.assertEqual(stats.claimed, 24)
+        self.assertEqual(stats.skipped, 10)
+        self.assertEqual(len(history.skipped), 10)
+        for b in broken:
+            self.assertIn(b.key, history.skipped)
+            self.assertEqual(history.skipped[b.key].category, SKIP_CAT_REJECTED)
+            self.assertEqual(history.skipped[b.key].attempts, 3)
+        self.assertEqual(history.fail_counts, {})
+        self.assertEqual(stats.rejected_items, [])
+
+    def test_deep_sanity_probe_confirms_real_cooldown_with_zero_false_skips(self) -> None:
+        session = SteamWebSession("s", "l")
+        history = ClaimedHistory()
+        catalog = [FreeItem(appid=300 + i, subid=7000 + i, name=f"Game #{i}") for i in range(1, 26)]
+
+        def provider(attempted: set[str]):
+            for it in catalog:
+                if it.subid in history.subids or it.key in attempted:
+                    continue
+                return it
+            return None
+
+        def deep_probe(exclude: set[str]):
+            pool = [it for it in catalog if it.subid not in history.subids and it.key not in exclude]
+            return pool[min(15, len(pool) - 1)] if pool else None
+
+        stats = claim_free_batch(
+            preset_filter("all"), session, set(), set(), history,
+            item_provider=provider, deep_probe_provider=deep_probe,
+            use_store_search=False, batch_size=0, request_delay=0.0,
+            max_item_rejections=3,
+            claim_fn=lambda *_: (CLAIM_ERROR, "HTTP 500"),
+        )
+        self.assertTrue(stats.rate_limited)
+        self.assertEqual(stats.claimed, 0)
+        self.assertEqual(stats.skipped, 0)
+        self.assertEqual(history.skipped, {})
+        self.assertEqual(history.fail_counts, {})
+        self.assertEqual(history.subids, set())
+
+    def test_random_sanity_probe_recovers_when_first_random_pick_is_also_blocked(self) -> None:
+        """Even if random probe #1 unluckily picks ANOTHER blocked package, probe #2 picks a fresh one and succeeds."""
+        from steam_idle.freepackages import SKIP_CAT_REJECTED
+
+        session = SteamWebSession("s", "l")
+        history = ClaimedHistory()
+        broken_top = [FreeItem(appid=10 + i, subid=910 + i, name=f"TopBlocked #{i}") for i in range(1, 4)]
+        unlucky_random = FreeItem(appid=50, subid=950, name="Unlucky Random Blocked")
+        good = [FreeItem(appid=100 + i, subid=800 + i, name=f"Working #{i}") for i in range(1, 12)]
+        catalog = broken_top + [unlucky_random] + good
+        broken_subs = {911, 912, 913, 950}
+        probe_picks: list[int] = []
+
+        def provider(attempted: set[str]):
+            for it in catalog:
+                if it.subid in history.subids or it.key in attempted:
+                    continue
+                return it
+            return None
+
+        def scripted_random_probe(exclude: set[str]):
+            # First probe deliberately hits the unlucky blocked package; subsequent picks choose fresh working ones!
+            ordered = [unlucky_random] + list(reversed(good))
+            for cand in ordered:
+                if cand.subid not in history.subids and cand.key not in exclude:
+                    probe_picks.append(cand.subid or 0)
+                    return cand
+            return None
+
+        stats = claim_free_batch(
+            preset_filter("all"), session, set(), set(), history,
+            item_provider=provider, deep_probe_provider=scripted_random_probe,
+            use_store_search=False, batch_size=0, request_delay=0.0,
+            max_item_rejections=3,
+            claim_fn=lambda sid, _s: (CLAIM_ERROR, "HTTP 500") if sid in broken_subs else (CLAIM_OK, "added"),
+        )
+        # First probe hit 950 (unlucky blocked), 2nd probe hit a fresh working game and broke the cluster!
+        self.assertEqual(probe_picks[0], 950)
+        self.assertNotEqual(probe_picks[1], 950)
+        self.assertFalse(stats.rate_limited)
+        self.assertEqual(stats.claimed, len(good))
+        for b in broken_top:
+            self.assertIn(b.key, history.skipped)
+            self.assertEqual(history.skipped[b.key].category, SKIP_CAT_REJECTED)
+
 
 if __name__ == "__main__":
     unittest.main()

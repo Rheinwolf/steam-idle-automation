@@ -43,8 +43,8 @@ BANNER_LINE = "=" * 80
 
 _SECRET_PATTERNS: tuple[tuple[re.Pattern[str], str], ...] = (
     (re.compile(r"(?i)([?&;]key=)([0-9a-f]{16,64})"), r"\1<REDACTED>"),
-    (re.compile(r"(?i)(steamLoginSecure\s*=\s*)([^\s;\"',&]+)"), r"\1<REDACTED>"),
-    (re.compile(r"(?i)(sessionid\s*=\s*)([^\s;\"',&]+)"), r"\1<REDACTED>"),
+    (re.compile(r"(?i)(?<![a-z_])(steamLoginSecure\s*=\s*)(?!<)([^\s;\"',&]+)"), r"\1<REDACTED>"),
+    (re.compile(r"(?i)(?<![a-z_])(sessionid\s*=\s*)(?!<)([^\s;\"',&]+)"), r"\1<REDACTED>"),
     (re.compile(r"\b7656\d{13}(?:%7C%7C|\|\|)[^\s\"'&;,<>]+"), "<REDACTED_STEAM_TOKEN>"),
 )
 

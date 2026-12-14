@@ -2,6 +2,15 @@
 
 All notable changes to this project are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.26.1] – 2026-12-14
+
+### Improved
+- **Random Full-Catalog Sanity Probe Against Clusters of 3+ Blocked Free Packages (`src/steam_idle/freepackages.py`, `src/steam_idle/app.py`):**
+  - Before entering a 50/h cooldown after 3 consecutive Steam rejections (`HTTP 500`), the claimer now tests up to **2 fresh random packages** drawn from across the **entire** remaining catalog (picking a brand-new random package on every attempt, never repeating previously tried items).
+  - If a random package succeeds (`CLAIM_OK`), Steam is 100 % proven **not** in cooldown: all 3 consecutive failures immediately increment toward their 3× auto-skip limit and claiming continues without a false cooldown — even when 3, 10, or more region-locked / age-gated packages sit back-to-back at the very top of the catalog (and even if random probe #1 unluckily hits another blocked item!).
+  - Cooldown auto-probes also sample randomly across the full pending catalog so no cluster at the front can ever stall early cooldown detection.
+- **Cleaner `debug_log.py` Settings Summary:** Refined the `sessionid=` / `steamLoginSecure=` redaction regex so sanitized placeholders like `free_sessionid=<set len=24>` aren't double-rewritten while still redacting every real credential value.
+
 ## [0.26.0] – 2026-12-14
 
 ### Added
