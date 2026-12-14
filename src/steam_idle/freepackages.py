@@ -77,6 +77,14 @@ DEFAULT_COOLDOWN_MINUTES = 61
 DEFAULT_COOLDOWN_PROBE_SECONDS = 60
 DEFAULT_REQUEST_DELAY = 1.5
 CONSECUTIVE_ERRORS_FOR_COOLDOWN = 3
+DEFAULT_MAX_ITEM_REJECTIONS = 3
+
+# Persistent skip categories (shown in the clickable "Skipped" overview dialog)
+SKIP_CAT_REJECTED = "rejected"       # single package rejected N times while other claims succeeded (e.g. region lock)
+SKIP_CAT_BASE_GAME = "base_game"     # requires ownership of a base game (Steam code 24)
+SKIP_CAT_NO_FREE_SUB = "no_free_sub" # store page had no claimable free SubID
+SKIP_CAT_OWNED = "owned"             # already owned according to Steam during claim/lookup
+SKIP_CAT_OTHER = "skipped"           # any other skip reason
 
 _ROW_RE = re.compile(
     r'<a\b([^>]*\bclass="[^"]*\bsearch_result_row\b[^"]*"[^>]*)>(.*?)</a>',
@@ -1196,9 +1204,96 @@ def _claim_free_license_once(subid: int, session: SteamWebSession,
 # -- claimed history persistence ---------------------------------------------
 
 @dataclass
+class SkippedEntry:
+    key: str
+    name: str
+    appid: Optional[int] = None
+    subid: Optional[int] = None
+    reason: str = ""
+    category: str = SKIP_CAT_OTHER
+    attempts: int = 1
+    timestamp: float = 0.0
+
+    @property
+    def display_name(self) -> str:
+        if self.name:
+            return self.name
+        if self.appid is not None:
+            return f"App {self.appid}"
+        if self.subid is not None:
+            return f"Sub {self.subid}"
+        return self.key
+
+
+def _classify_skip_category(detail: str) -> str:
+    low = (detail or "").lower()
+    if "code 24" in low or "base game" in low or "basisspiel" in low or "requires ownership" in low:
+        return SKIP_CAT_BASE_GAME
+    if "no free subid" in low or "no_free_sub" in low:
+        return SKIP_CAT_NO_FREE_SUB
+    if "already" in low or "code 9" in low or "owned" in low or "bereits" in low:
+        return SKIP_CAT_OWNED
+    return SKIP_CAT_OTHER
+
+
+@dataclass
 class ClaimedHistory:
     subids: set[int] = field(default_factory=set)
     appids: set[int] = field(default_factory=set)
+    skipped: dict[str, SkippedEntry] = field(default_factory=dict)
+    fail_counts: dict[str, int] = field(default_factory=dict)
+
+    def record_success(self, item: FreeItem) -> None:
+        if item.subid is not None:
+            self.subids.add(item.subid)
+        if item.appid is not None:
+            self.appids.add(item.appid)
+        self.fail_counts.pop(item.key, None)
+        self.skipped.pop(item.key, None)
+
+    def record_skipped(
+        self,
+        item: FreeItem,
+        reason: str,
+        *,
+        category: Optional[str] = None,
+        attempts: int = 1,
+    ) -> SkippedEntry:
+        if item.subid is not None:
+            self.subids.add(item.subid)
+        if item.appid is not None:
+            self.appids.add(item.appid)
+        self.fail_counts.pop(item.key, None)
+        cat = category or _classify_skip_category(reason)
+        entry = SkippedEntry(
+            key=item.key,
+            name=item.display_name,
+            appid=item.appid,
+            subid=item.subid,
+            reason=reason,
+            category=cat,
+            attempts=max(1, int(attempts)),
+            timestamp=time.time(),
+        )
+        self.skipped[item.key] = entry
+        return entry
+
+    def unskip(self, key: str) -> Optional[SkippedEntry]:
+        """Remove a skipped item so the claimer can retry it on the next run."""
+        entry = self.skipped.pop(key, None)
+        self.fail_counts.pop(key, None)
+        if entry is not None:
+            if entry.subid is not None:
+                self.subids.discard(entry.subid)
+            if entry.appid is not None:
+                self.appids.discard(entry.appid)
+        return entry
+
+    def unskip_category(self, category: str) -> int:
+        keys = [k for k, e in self.skipped.items() if e.category == category]
+        for k in keys:
+            self.unskip(k)
+        return len(keys)
 
 
 def load_claimed(path: Path) -> ClaimedHistory:
@@ -1210,14 +1305,61 @@ def load_claimed(path: Path) -> ClaimedHistory:
         return ClaimedHistory()
     subs = {int(x) for x in raw.get("subids", []) if str(x).isdigit()}
     apps = {int(x) for x in raw.get("appids", []) if str(x).isdigit()}
-    return ClaimedHistory(subids=subs, appids=apps)
+    skipped: dict[str, SkippedEntry] = {}
+    raw_skipped = raw.get("skipped")
+    if isinstance(raw_skipped, dict):
+        for k, v in raw_skipped.items():
+            if not isinstance(v, dict):
+                continue
+            key_s = str(k)
+            aid = v.get("appid")
+            sid = v.get("subid")
+            skipped[key_s] = SkippedEntry(
+                key=key_s,
+                name=str(v.get("name") or ""),
+                appid=int(aid) if str(aid or "").isdigit() else None,
+                subid=int(sid) if str(sid or "").isdigit() else None,
+                reason=str(v.get("reason") or ""),
+                category=str(v.get("category") or SKIP_CAT_OTHER),
+                attempts=max(1, int(v.get("attempts") or 1)),
+                timestamp=float(v.get("timestamp") or 0.0),
+            )
+    fail_counts: dict[str, int] = {}
+    raw_fails = raw.get("fail_counts")
+    if isinstance(raw_fails, dict):
+        for k, v in raw_fails.items():
+            try:
+                cnt = int(v)
+                if cnt > 0:
+                    fail_counts[str(k)] = cnt
+            except (TypeError, ValueError):
+                pass
+    return ClaimedHistory(subids=subs, appids=apps, skipped=skipped, fail_counts=fail_counts)
 
 
 def save_claimed(history: ClaimedHistory, path: Path) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(path.suffix + ".tmp")
-    payload = {"subids": sorted(history.subids), "appids": sorted(history.appids)}
-    tmp.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    skipped_out = {
+        k: {
+            "name": e.name,
+            "appid": e.appid,
+            "subid": e.subid,
+            "reason": e.reason,
+            "category": e.category,
+            "attempts": e.attempts,
+            "timestamp": e.timestamp,
+        }
+        for k, e in history.skipped.items()
+    }
+    fails_out = {k: int(v) for k, v in history.fail_counts.items() if int(v) > 0}
+    payload = {
+        "subids": sorted(history.subids),
+        "appids": sorted(history.appids),
+        "skipped": skipped_out,
+        "fail_counts": fails_out,
+    }
+    tmp.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     tmp.replace(path)
 
 
@@ -1252,6 +1394,7 @@ def claim_free_batch(
     use_store_search: bool = True,
     batch_size: int = DEFAULT_BATCH_SIZE,
     request_delay: float = DEFAULT_REQUEST_DELAY,
+    max_item_rejections: int = DEFAULT_MAX_ITEM_REJECTIONS,
     start_offset: int = 0,
     stop_event: Optional[threading.Event] = None,
     log: Callable[[str], None] = lambda _m: None,
@@ -1262,19 +1405,24 @@ def claim_free_batch(
     resolve_fn: Callable[[int, SteamWebSession], tuple[Optional[int], str]] = resolve_free_subid,
     claim_fn: Callable[[int, SteamWebSession], tuple[str, str]] = claim_free_license,
 ) -> BatchClaimStats:
-    """Claim free packages with full per-item status and automatic cooldown detection.
+    """Claim free packages with full per-item status, cooldown detection & auto-skip.
 
     * ``batch_size <= 0`` runs continuously without an artificial batch cap until
       Valve's 50/hour cooldown triggers or the catalog is exhausted.
     * ``item_provider(attempted_keys)`` lets the claimer dynamically pull the highest-ranked
       unowned candidate from a live-streaming catalog on every step.
-    * Never buries rate-limited or transient-error items in ``history``.
+    * ``max_item_rejections`` (>0, default 3): automatically skips a single unclaimable /
+      region-locked package after N **confirmed non-cooldown** rejections (only counted when
+      a subsequent claim in the same pass succeeds, so real 50/h cooldowns never falsely skip
+      valid games!).
     """
     stats = BatchClaimStats(next_store_offset=max(0, start_offset))
     stop = stop_event or threading.Event()
     limit: Optional[int] = None if int(batch_size) <= 0 else min(int(batch_size), STEAM_FREE_HOURLY_LIMIT)
+    max_rej = max(0, int(max_item_rejections))
     consecutive_errors = 0
-    error_streak_items: list[FreeItem] = []
+    error_streak_items: list[tuple[FreeItem, str]] = []
+    retry_queue: list[FreeItem] = []
     rejected_keys: set[str] = set()
 
     def limit_reached() -> bool:
@@ -1284,6 +1432,35 @@ def claim_free_batch(
         if item.key not in rejected_keys:
             rejected_keys.add(item.key)
             stats.rejected_items.append(item)
+
+    def unrecord_rejected(item: FreeItem) -> None:
+        if item.key in rejected_keys:
+            rejected_keys.discard(item.key)
+            stats.rejected_items[:] = [it for it in stats.rejected_items if it.key != item.key]
+
+    def confirm_streak_non_cooldown() -> None:
+        """Called when a subsequent ``CLAIM_OK`` proves Steam is NOT in cooldown."""
+        if not error_streak_items or max_rej <= 0:
+            return
+        changed = False
+        for prev_item, prev_detail in error_streak_items:
+            cnt = history.fail_counts.get(prev_item.key, 0) + 1
+            history.fail_counts[prev_item.key] = cnt
+            changed = True
+            if cnt >= max_rej:
+                reason = f"{cnt}× rejected by Steam ({prev_detail}) – likely region-locked or unavailable"
+                history.record_skipped(prev_item, reason, category=SKIP_CAT_REJECTED, attempts=cnt)
+                stats.skipped += 1
+                unrecord_rejected(prev_item)
+                retry_queue[:] = [q for q in retry_queue if q.key != prev_item.key]
+                emit(prev_item, CLAIM_SKIPPED, reason)
+                log(f"Free Packages: ⏭ skipped {prev_item.display_name} ({reason})")
+            else:
+                if all(q.key != prev_item.key for q in retry_queue):
+                    retry_queue.append(prev_item)
+                log(f"Free Packages: ⚠ {prev_item.display_name} individually rejected ({cnt}/{max_rej} – will retry)")
+        if changed:
+            persist()
 
     def restore_rejected_to_front(queue_list: list[FreeItem]) -> None:
         if not stats.rejected_items:
@@ -1349,7 +1526,7 @@ def claim_free_batch(
                 return False
             if rstatus == CLAIM_OWNED:
                 stats.already_owned += 1
-                history.appids.add(item.appid)
+                history.record_skipped(item, "already in Steam library", category=SKIP_CAT_OWNED)
                 persist()
                 emit(item, CLAIM_OWNED, "already in Steam library")
                 return True
@@ -1362,7 +1539,7 @@ def claim_free_batch(
                 return True
             if resolved is None:
                 stats.skipped += 1
-                history.appids.add(item.appid)
+                history.record_skipped(item, "no free SubID on store page", category=SKIP_CAT_NO_FREE_SUB)
                 persist()
                 emit(item, CLAIM_SKIPPED, "no free SubID on store page")
                 log(f"Free Packages: skipped {item.display_name} (App {item.appid}) – no claimable free SubID.")
@@ -1371,13 +1548,15 @@ def claim_free_batch(
             item.subid = subid
             if flt.skip_owned and (subid in owned_subids or subid in history.subids):
                 stats.already_owned += 1
-                history.appids.add(item.appid)
+                history.record_skipped(item, f"SubID {subid} already owned", category=SKIP_CAT_OWNED)
                 persist()
                 emit(item, CLAIM_OWNED, f"SubID {subid} already owned")
                 return True
 
         if subid is None:
             stats.skipped += 1
+            history.record_skipped(item, "no SubID", category=SKIP_CAT_NO_FREE_SUB)
+            persist()
             emit(item, CLAIM_SKIPPED, "no SubID")
             return True
 
@@ -1387,13 +1566,14 @@ def claim_free_batch(
 
         if status == CLAIM_OK:
             consecutive_errors = 0
+            confirm_streak_non_cooldown()
             error_streak_items.clear()
+            unrecord_rejected(item)
             stats.claimed += 1
             stats.claimed_items.append(item)
-            history.subids.add(subid)
+            history.record_success(item)
             owned_subids.add(subid)
             if item.appid is not None:
-                history.appids.add(item.appid)
                 owned_appids.add(item.appid)
             persist()
             emit(item, CLAIM_OK, f"SubID {subid} added")
@@ -1406,11 +1586,10 @@ def claim_free_batch(
         if status == CLAIM_OWNED:
             consecutive_errors = 0
             error_streak_items.clear()
+            unrecord_rejected(item)
             stats.already_owned += 1
-            history.subids.add(subid)
+            history.record_skipped(item, detail, category=SKIP_CAT_OWNED)
             owned_subids.add(subid)
-            if item.appid is not None:
-                history.appids.add(item.appid)
             persist()
             emit(item, CLAIM_OWNED, detail)
             return True
@@ -1419,8 +1598,8 @@ def claim_free_batch(
             stats.rate_limited = True
             stats.rate_limit_reason = detail
             record_rejected(item)
-            for prev in error_streak_items:
-                emit(prev, CLAIM_RATE_LIMITED, detail)
+            for prev_it, _prev_det in error_streak_items:
+                emit(prev_it, CLAIM_RATE_LIMITED, detail)
             emit(item, CLAIM_RATE_LIMITED, detail)
             log(f"Free Packages: ⏸ Steam Cooldown detected ({detail}) – switching to cooldown timer.")
             return False
@@ -1434,28 +1613,27 @@ def claim_free_batch(
         if status == CLAIM_SKIPPED:
             consecutive_errors = 0
             error_streak_items.clear()
+            unrecord_rejected(item)
             stats.skipped += 1
-            history.subids.add(subid)
-            if item.appid is not None:
-                history.appids.add(item.appid)
+            history.record_skipped(item, detail)
             persist()
             emit(item, CLAIM_SKIPPED, detail)
             log(f"Free Packages: skipped {item.display_name} (SubID {subid}): {detail}")
             sleep_coop(min(0.5, request_delay))
             return True
 
-        # CLAIM_ERROR (HTTP 500, generic Steam failure, network error): do NOT save to history!
+        # CLAIM_ERROR (HTTP 500, generic Steam failure, network error): do NOT bury immediately!
         stats.errors += 1
         consecutive_errors += 1
         record_rejected(item)
-        error_streak_items.append(item)
+        error_streak_items.append((item, detail))
         emit(item, CLAIM_ERROR, detail)
         log(f"Free Packages: ✖ {item.display_name} (SubID {subid}): {detail}")
         if consecutive_errors >= CONSECUTIVE_ERRORS_FOR_COOLDOWN:
             stats.rate_limited = True
             stats.rate_limit_reason = f"{consecutive_errors} consecutive Steam rejections ({detail}) – likely 50/h cooldown"
-            for prev in error_streak_items:
-                emit(prev, CLAIM_RATE_LIMITED, stats.rate_limit_reason)
+            for prev_it, _prev_det in error_streak_items:
+                emit(prev_it, CLAIM_RATE_LIMITED, stats.rate_limit_reason)
             log(f"Free Packages: ⏸ {stats.rate_limit_reason}.")
             return False
         sleep_coop(request_delay)
@@ -1485,6 +1663,14 @@ def claim_free_batch(
         while not stop.is_set():
             if limit_reached():
                 return stats
+            # Interleave at most 1 confirmed-single-fail retry between fresh working items
+            # so a permanently broken / region-locked package is verified & auto-skipped quickly
+            # without ever stacking retries into a false cooldown!
+            if retry_queue and consecutive_errors == 0:
+                retry_item = retry_queue.pop(0)
+                if not handle_one(retry_item):
+                    return stats
+                continue
             item = item_provider(attempted)
             if item is None:
                 stats.exhausted = True
@@ -1497,9 +1683,17 @@ def claim_free_batch(
     # 2b. Process preloaded ranked queue (e.g. sorted descending by achievement count)
     if preloaded_items is not None:
         remaining_preloaded = False
-        while preloaded_items and not stop.is_set():
+        while (preloaded_items or (retry_queue and consecutive_errors == 0)) and not stop.is_set():
             if limit_reached():
-                remaining_preloaded = True
+                remaining_preloaded = bool(preloaded_items)
+                break
+            if retry_queue and consecutive_errors == 0:
+                retry_item = retry_queue.pop(0)
+                if not handle_one(retry_item):
+                    restore_rejected_to_front(preloaded_items)
+                    return stats
+                continue
+            if not preloaded_items:
                 break
             item = preloaded_items[0]
             ok = handle_one(item)
@@ -1611,7 +1805,7 @@ def probe_cooldown_ready(
                 emit(item, CLAIM_RATE_LIMITED, "probe: HTTP 429")
                 return "still_cooldown", item, "HTTP 429"
             if rstatus == CLAIM_OWNED:
-                history.appids.add(item.appid)
+                history.record_skipped(item, "already in Steam library", category=SKIP_CAT_OWNED)
                 persist()
                 emit(item, CLAIM_OWNED, "already in Steam library")
                 skips += 1
@@ -1622,7 +1816,7 @@ def probe_cooldown_ready(
                 emit(item, CLAIM_RATE_LIMITED, "probe: store lookup error")
                 return "still_cooldown", item, "store lookup error"
             if resolved is None:
-                history.appids.add(item.appid)
+                history.record_skipped(item, "no free SubID on store page", category=SKIP_CAT_NO_FREE_SUB)
                 persist()
                 emit(item, CLAIM_SKIPPED, "no free SubID on store page")
                 skips += 1
@@ -1632,7 +1826,7 @@ def probe_cooldown_ready(
             subid = resolved
             item.subid = subid
             if skip_owned and (subid in owned_subids or subid in history.subids):
-                history.appids.add(item.appid)
+                history.record_skipped(item, f"SubID {subid} already owned", category=SKIP_CAT_OWNED)
                 persist()
                 emit(item, CLAIM_OWNED, f"SubID {subid} already owned")
                 skips += 1
@@ -1647,10 +1841,9 @@ def probe_cooldown_ready(
         status, detail = claim_fn(subid, session)
 
         if status == CLAIM_OK:
-            history.subids.add(subid)
+            history.record_success(item)
             owned_subids.add(subid)
             if item.appid is not None:
-                history.appids.add(item.appid)
                 owned_appids.add(item.appid)
             persist()
             emit(item, CLAIM_OK, f"SubID {subid} added (cooldown ended early)")
@@ -1662,10 +1855,8 @@ def probe_cooldown_ready(
             return "auth_error", item, detail
 
         if status == CLAIM_OWNED:
-            history.subids.add(subid)
+            history.record_skipped(item, detail, category=SKIP_CAT_OWNED)
             owned_subids.add(subid)
-            if item.appid is not None:
-                history.appids.add(item.appid)
             persist()
             emit(item, CLAIM_OWNED, detail)
             skips += 1
@@ -1674,9 +1865,7 @@ def probe_cooldown_ready(
             continue
 
         if status == CLAIM_SKIPPED:
-            history.subids.add(subid)
-            if item.appid is not None:
-                history.appids.add(item.appid)
+            history.record_skipped(item, detail)
             persist()
             emit(item, CLAIM_SKIPPED, detail)
             skips += 1

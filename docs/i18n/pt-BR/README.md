@@ -6,7 +6,7 @@
 
 Uma pequena ferramenta para Windows com interface gráfica (Python + Tkinter) que percorre a **sua própria** biblioteca Steam e faz o Steam contar tempo de jogo para cada jogo – sem realmente iniciar o jogo.
 
-> ⚠️ **Status: beta (v0.3.0).** Executáveis Windows (instalador e `.exe` portátil), biblioteca local completa, visões gerais de horas e conquistas, ritmo de conquistas e pasta compartilhada prontos. Acabamento e manual completo vêm na v0.3.8 – veja o [Roteiro](#roteiro).
+> ⚠️ **Status: beta (v0.3.1).** Executáveis Windows (instalador e `.exe` portátil), biblioteca local completa, visões gerais de horas e conquistas, ritmo de conquistas e pasta compartilhada prontos. Acabamento e manual completo vêm na v0.3.8 – veja o [Roteiro](#roteiro).
 
 ## O que ela fará
 
@@ -74,6 +74,7 @@ Uma pequena ferramenta para Windows com interface gráfica (Python + Tkinter) qu
 | 0.2.8 | **Mini-Navegador Steam Login e renovação auto 24 h (`steam_login.py`):** Botão `🌐 Steam Login` que captura e valida `sessionid` + `steamLoginSecure` sem F12 + renovação silenciosa 24 h em segundo plano | ✅ |
 | 0.2.9 | **Fix Edge Windows 11 para Mini-Navegador:** Corrige cancelamento precoce (`--edge-skip-compat-layer-relaunch`), monitoramento CDP, encerramento limpo `Browser.close` sem órfãos e redirecionamento à home Steam | ✅ |
 | 0.3.0 | **Log de depuração contínuo (`debug_log.py`):** 3 níveis (**Desativado** / **Apenas importante** / **Tudo** incl. `worker --debug`, HTTP/CDP/pool/exceções) em um `steam_idle.log` contínuo com linhas em branco a cada reinício, ocultação de segredos e barra rápida em **📜 Log** | ✅ |
+| 0.3.1 | **Pulo automático após 3 rejeições fora de cooldown e diálogo «Pulados ↗» clicável:** Pula pacotes bloqueados/regionais após 3 rejeições confirmadas (sondas rotativas), salva motivos em `claimed_free.json` e torna **`X pulados ↗`** clicável sob **Adicionados** (filtro, busca, link Steam e **↻ Tentar novamente**) | ✅ |
 | 0.3.8 | Acabamento e manual completo | ⏳ |
 
 ## Aviso legal
