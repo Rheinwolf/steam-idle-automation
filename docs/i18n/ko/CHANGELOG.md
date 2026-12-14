@@ -4,6 +4,12 @@
 
 이 프로젝트의 주요 변경 사항은 모두 이 파일에 기록됩니다. 형식은 [Keep a Changelog](https://keepachangelog.com/ko/1.1.0/)를 따르며, 프로젝트는 [유의적 버전](https://semver.org/lang/ko/)을 사용합니다.
 
+## [2.0.0] – 2026-12-15
+
+### 추가 – 100% Flutter + Dart 네이티브 데스크톱 에디션 (`flutter_preview/`)
+- **3가지 실시간 전환 테마의 모던 Flutter UI:** **Steam Neon**, **Arcade Trophy**, **Minimal Studio** 지원, 디스크 캐시 Steam 배너가 포함된 고밀도 38 px 테이블(`cover_cache.dart`), **MSI Afterburner OSD-Safe-Zone**, 백그라운드 자동 일시정지 앰비언트 애니메이션.
+- **100% 순수 Dart Steam 엔진 (`steam_worker.exe`):** 32슬롯 풀 기반 `dart:ffi` 플레이 시간·도전 과제 해제(`ISteamUserStats`), Steam Web API + `packageinfo.vdf` 라이브러리 및 실제 도전 과제 수치, 무료 패키지 라이브 스캔·실시간 푸시·CDP 미니 브라우저 로그인·Steam 정리 기능 지원.
+
 ## [1.2.1] – 2026-12-14
 
 ### 수정

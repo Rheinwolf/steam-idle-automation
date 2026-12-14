@@ -4,6 +4,12 @@
 
 Bu projedeki tüm önemli değişiklikler bu dosyada belgelenir. Biçim [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) standardını izler ve proje [Anlamsal Sürümleme](https://semver.org/lang/tr/) kullanır.
 
+## [2.0.0] – 2026-12-15
+
+### Eklendi – %100 Flutter + Dart Yerel Masaüstü Sürümü (`flutter_preview/`)
+- **3 Canlı Değiştirilebilir Temalı Modern Flutter Arayüzü:** **Steam Neon**, **Arcade Trophy** ve **Minimal Studio**, disk önbellekli Steam kapaklı 38 px yoğun tablolar (`cover_cache.dart`), **MSI Afterburner OSD-Safe-Zone** ve arka planda otomatik duran ortam animasyonları.
+- **%100 Saf Dart Steam Motoru (`steam_worker.exe`):** 32 yuvalı ortak havuzlu `dart:ffi` oynama süresi ve başarım (`ISteamUserStats`) çalışanı, gerçek Steam Web API + `packageinfo.vdf` kütüphane ve başarım sayıları, canlı mağaza taramalı ve gerçek zamanlı aktarımlı Ücretsiz Paketler, dahili CDP Mini-Tarayıcı girişi ve Steam temizliği.
+
 ## [1.2.1] – 2026-12-14
 
 ### Düzeltildi

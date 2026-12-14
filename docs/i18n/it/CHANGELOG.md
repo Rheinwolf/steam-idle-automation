@@ -4,6 +4,12 @@
 
 Tutte le modifiche rilevanti a questo progetto sono documentate in questo file. Il formato segue [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/) e il progetto usa il [Versionamento Semantico](https://semver.org/lang/it/).
 
+## [2.0.0] – 2026-12-15
+
+### Aggiunto – Edizione Desktop nativa 100 % Flutter + Dart (`flutter_preview/`)
+- **Interfaccia Flutter moderna con 3 temi commutabili dal vivo:** **Steam Neon**, **Arcade Trophy** e **Minimal Studio**, tabelle compatte da 38 px con cache locale delle copertine Steam (`cover_cache.dart`), **MSI Afterburner OSD-Safe-Zone** e animazioni ambientali in pausa automatica in background.
+- **Motore Steam 100 % Dart (`steam_worker.exe`):** Worker nativo `dart:ffi` per tempo di gioco e obiettivi (`ISteamUserStats`) con pool da 32 slot, libreria Steam Web API + `packageinfo.vdf` con progressi reali, Pacchetti gratuiti con scansione live, push in tempo reale, login Mini-Browser CDP, pulizia Steam e piena compatibilità con `Documents/Steam Idle Automation`.
+
 ## [1.2.1] – 2026-12-14
 
 ### Risolto

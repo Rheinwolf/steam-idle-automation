@@ -2,6 +2,20 @@
 
 All notable changes to this project are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [2.0.0] – 2026-12-15
+
+### Added – Full Flutter + Dart Native Desktop Edition (`flutter_preview/`)
+- **Modern GPU-Accelerated Flutter UI with 3 Live-Switchable Themes (`flutter_preview/lib/theme.dart`, `flutter_preview/lib/main.dart`):**
+  - Switch instantaneously between **🎮 Steam Neon** (dark Steam blue + neon glow), **🕹️ Arcade Trophy** (playful purple/magenta/gold + XP/Level badges), and **✨ Minimal Studio** (clean slate graphite) without losing scroll position.
+  - **High-Density 38 px Overview Tables** as default across **⏱ Playtime**, **🏆 Achievements**, and **🎁 Free Packages** (20–30+ games visible at once on 4K) with 1-click view switching (**Compact Table** · **Medium Cards** · **Large Covers**), quick status filters, click-to-highlight, and double-click Steam Store links.
+  - **📊 MSI Afterburner / RTSS OSD-Safe-Zone** (1-click `OSD-Safe` toggle + top/sidebar spacing sliders) and **Ambient Pulse Animations** (keeps GPU FPS overlays responsive in foreground, automatically pauses to 0 % GPU when minimized/backgrounded).
+  - **Crash-Safe Throttled Disk Cover Cache (`flutter_preview/lib/core/cover_cache.dart`):** Loads official Steam game banners (`header.jpg`) without an API key, with max 6 concurrent downloads, 45 ms scroll debounce, 64 MB memory cap, and local disk caching for smooth 60/120 FPS scrolling across 500+ games and 60,000+ Free Packages.
+- **100 % Pure-Dart Native Steam Engine (`flutter_preview/lib/core/`, `flutter_preview/bin/steam_worker.dart`):**
+  - **Native Dart-FFI Steamworks Worker (`steam_worker.exe`):** Compiled standalone Dart binary using `dart:ffi` (`SteamAPI_InitFlat` + legacy `SteamAPI_Init` + `ISteamUserStats` paced achievement unlocking + `SteamOverlayGameId` leftover protection) managed by a shared **32-Slot Steam Pool**.
+  - **Steam Library + Real Achievement Progress (`steam_library.dart`, `vdf_reader.dart`):** Merges Steam Web API (`GetOwnedGames` + parallel `GetPlayerAchievements`), local `appmanifest_*.acf`, and binary `appcache/packageinfo.vdf`.
+  - **Free Packages + Live Store Scan + Mini-Browser Login (`free_packages.dart`, `steam_login.dart`):** Reads & writes `Documents/Steam Idle Automation/` (`config.json`, `free_cache.json`, `claimed_free.json`) with 100 % compatibility to `v1.x`, supports real `AddFreeLicense`, 3× Auto-Skip, manual skip, 1-minute cooldown probe, 0 ms real-time push into Playtime & Achievements, and built-in CDP WebSocket Mini-Browser Steam Login.
+  - **Steam Leftover Cleanup & Live Log Tab (`cleanup.dart`):** Clean empty `shadercache` folders and monitor live timestamped events directly in the app.
+
 ## [1.2.1] – 2026-12-14
 
 ### Fixed
