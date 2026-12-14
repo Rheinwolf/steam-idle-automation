@@ -2,6 +2,14 @@
 
 All notable changes to this project are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.25.1] – 2026-12-14
+
+### Improved
+- **Always-visible, larger, high-contrast scrollbars for giant catalogs (`src/steam_idle/virtual_table.py`, `src/steam_idle/app.py`):**
+  - **Minimum 10 % thumb size (`MIN_THUMB_FRACTION = 0.10`):** Even with 25,000–100,000+ rows in **🎁 Free Packages**, the draggable scrollbar handle stays generously sized (~35–45 px tall) instead of shrinking to a microscopic 1–2 px sliver, while mapping the full list linearly from row #1 to the very last row.
+  - **Permanent, wider (~19 px), high-contrast styling:** Steel-blue handle (`#5a84ab` with 3 grip lines, brightening to `#7cc7f4` / `#66c0f4` on hover/drag) on a dark `#12161d` track — never blends into the panel or auto-hides.
+  - **Clip-proof layout everywhere:** Packed vertical scrollbars first (`side="right"`) in `VirtualTable`, Settings, Skipped dialog, queue dialogs, and replaced the Log tab's native auto-hiding `ScrolledText` scrollbar with the same permanent `ttk.Scrollbar`.
+
 ## [0.25.0] – 2026-12-14
 
 ### Added

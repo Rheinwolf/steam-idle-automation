@@ -11,6 +11,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from steam_idle.virtual_table import (  # noqa: E402
+    MIN_THUMB_FRACTION,
     VirtualTable,
     clamp_offset,
     offset_from_moveto,
@@ -33,16 +34,17 @@ class VirtualScrollMathTests(unittest.TestCase):
         self.assertEqual(scrollbar_fractions(0, 0, vis), (0.0, 1.0))
         self.assertEqual(scrollbar_fractions(0, 10, vis), (0.0, 1.0))
 
-        # Top, middle, and exact very bottom
+        # Top, middle, and exact very bottom — thumb MUST stay >= MIN_THUMB_FRACTION even on 66k rows!
         for target in (0, 1, 500, 10_160, 33_000, total - vis):
             first, last = scrollbar_fractions(target, total, vis)
             self.assertGreaterEqual(first, 0.0)
             self.assertLessEqual(last, 1.0)
-            self.assertLess(first, last)
+            self.assertGreaterEqual(last - first, MIN_THUMB_FRACTION - 1e-9)
             back = offset_from_moveto(first, total, vis)
             self.assertEqual(back, target)
 
-        # Dragging past 1.0 still clamps cleanly to the very last page
+        # Dragging to the exact bottom edge (1.0 - MIN_THUMB_FRACTION) or past 1.0 clamps cleanly to the very last page
+        self.assertEqual(offset_from_moveto(1.0 - MIN_THUMB_FRACTION, total, vis), total - vis)
         self.assertEqual(offset_from_moveto(1.0, total, vis), total - vis)
         self.assertEqual(offset_from_moveto(-0.2, total, vis), 0)
 
@@ -88,8 +90,10 @@ class VirtualTableWidgetTests(unittest.TestCase):
         self.assertEqual(vt.tree.item(vt.tree.get_children()[0], "values"), ("1", "Free Game #1"))
         self.assertLess(elapsed_ms, 200.0)
 
-        # Scroll to the middle via scrollbar moveto
-        vt._on_vscroll("moveto", str(33_000 / total))
+        # Scroll to the middle via scrollbar moveto (using actual thumb top fraction with min thumb height)
+        mid_first, mid_last = scrollbar_fractions(33_000, total, 12)
+        self.assertGreaterEqual(mid_last - mid_first, MIN_THUMB_FRACTION - 1e-9)
+        vt._on_vscroll("moveto", str(mid_first))
         self.assertEqual(vt.offset, 33_000)
         self.assertEqual(vt.viewport_range(), (33_001, 33_012, total))
         self.assertEqual(vt.tree.item(vt.tree.get_children()[0], "values"), ("33,001", "Free Game #33001"))

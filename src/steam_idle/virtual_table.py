@@ -18,6 +18,10 @@ RowFormatter = Callable[[int, T], tuple[tuple[Any, ...], tuple[str, ...]]]
 ViewportCallback = Callable[[int, int, int], None]
 ActivateCallback = Callable[[int, T], None]
 
+# Guarantee the draggable scrollbar thumb stays at least 10 % of track height (~35–45 px)
+# even when browsing 25,000–100,000+ rows so it never shrinks to an invisible sliver.
+MIN_THUMB_FRACTION = 0.10
+
 
 def clamp_offset(offset: int, total: int, visible: int) -> int:
     """Clamp a 0-based scroll offset to ``[0, max(0, total - visible)]``."""
@@ -25,25 +29,52 @@ def clamp_offset(offset: int, total: int, visible: int) -> int:
     return max(0, min(int(offset), max_off))
 
 
-def scrollbar_fractions(offset: int, total: int, visible: int) -> tuple[float, float]:
-    """Return ``(first, last)`` fractions in ``[0.0, 1.0]`` for ``ttk.Scrollbar.set``."""
+def scrollbar_fractions(
+    offset: int,
+    total: int,
+    visible: int,
+    *,
+    min_thumb: float = MIN_THUMB_FRACTION,
+) -> tuple[float, float]:
+    """Return ``(first, last)`` fractions in ``[0.0, 1.0]`` for ``ttk.Scrollbar.set``.
+
+    Enforces a minimum draggable thumb fraction (``min_thumb``) while mapping the
+    scroll range ``[0, total - visible]`` linearly across ``[0.0, 1.0 - thumb]``.
+    """
     vis = max(1, visible)
     if total <= 0 or total <= vis:
         return 0.0, 1.0
+    max_off = total - vis
     off = clamp_offset(offset, total, vis)
-    first = off / total
-    last = min(1.0, (off + vis) / total)
+    floor = max(0.0, min(0.5, float(min_thumb)))
+    thumb = min(1.0, max(vis / total, floor))
+    travel = max(0.0, 1.0 - thumb)
+    progress = off / max_off
+    first = progress * travel
+    last = min(1.0, first + thumb)
     return first, last
 
 
-def offset_from_moveto(fraction: float, total: int, visible: int) -> int:
+def offset_from_moveto(
+    fraction: float,
+    total: int,
+    visible: int,
+    *,
+    min_thumb: float = MIN_THUMB_FRACTION,
+) -> int:
     """Convert a Tk scrollbar ``moveto`` fraction back to a 0-based row offset."""
     vis = max(1, visible)
     if total <= vis:
         return 0
-    frac = max(0.0, min(1.0, float(fraction)))
-    # Tk sends moveto in [0, 1 - vis/total] as the thumb travels from top to bottom.
-    return clamp_offset(int(round(frac * total)), total, vis)
+    max_off = total - vis
+    floor = max(0.0, min(0.5, float(min_thumb)))
+    thumb = min(1.0, max(vis / total, floor))
+    travel = 1.0 - thumb
+    if travel <= 0.0:
+        return 0
+    # Tk sends moveto in [0, 1 - thumb] as the thumb travels from top to bottom.
+    progress = max(0.0, min(1.0, float(fraction) / travel))
+    return clamp_offset(int(round(progress * max_off)), total, vis)
 
 
 class VirtualTable(Generic[T]):
@@ -94,9 +125,11 @@ class VirtualTable(Generic[T]):
             self.tree.heading(col_id, text=heading, anchor=anchor)
             self.tree.column(col_id, width=width, anchor=anchor, stretch=stretch)
 
+        # Pack the vertical scrollbar FIRST so wide columns or small window sizes
+        # can NEVER push or clip the scrollbar off the right edge!
         self.vscroll = ttk.Scrollbar(self.frame, orient="vertical", command=self._on_vscroll)
-        self.tree.pack(side="left", fill="both", expand=True)
         self.vscroll.pack(side="right", fill="y")
+        self.tree.pack(side="left", fill="both", expand=True)
         self.vscroll.set(0.0, 1.0)
 
         # Bind all scrolling inputs directly to our virtual offset so Tk never fights us

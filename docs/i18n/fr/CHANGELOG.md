@@ -4,6 +4,12 @@
 
 Toutes les modifications notables de ce projet sont documentées dans ce fichier. Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le projet utilise le [versionnage sémantique](https://semver.org/lang/fr/).
 
+## [0.25.1] – 2026-12-14
+
+### Amélioré
+- **Barres de défilement toujours visibles, plus grandes et très contrastées (`src/steam_idle/virtual_table.py`, `src/steam_idle/app.py`) :**
+  - Hauteur minimale de 10 % pour le curseur même sur 25 000–100 000+ lignes, largeur permanente d’environ 19 px bleu acier avec stries de préhension, ancrage prioritaire à droite sans rognage et remplacement de la barre masquable de l’onglet **📜 Journal**.
+
 ## [0.25.0] – 2026-12-14
 
 ### Ajouté
