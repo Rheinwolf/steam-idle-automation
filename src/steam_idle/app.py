@@ -46,7 +46,7 @@ from .freepackages import (CLAIM_AUTH_ERROR, CLAIM_CHECKING, CLAIM_CLAIMING, CLA
 from .i18n import LANGUAGE_NAMES, Translator
 from .library import (Game, LibraryError, apply_achievement_progress, fetch_achievement_progress,
                       fetch_library, find_steam_folder, read_owned_package_ids, read_packageinfo)
-from .progress import (ROW_DONE, ROW_EXCLUDED, ROW_FILTERED, ROW_NO_ACHIEVEMENTS, ROW_OPEN,
+from .progress import (ROW_CHECKED, ROW_DONE, ROW_EXCLUDED, ROW_FILTERED, ROW_NO_ACHIEVEMENTS, ROW_OPEN,
                        ROW_RUNNING, ROW_WAITING, build_achievement_view, build_view)
 from .scheduler import (MODE_ACHIEVEMENTS, MODE_IDLE, SKIP_DONE, SKIP_EXCLUDED, SKIP_NO_STATS, SKIP_PLAYTIME,
                         Scheduler, Snapshot, SteamSlotPool, is_endless_mode, run_seconds,
@@ -449,19 +449,21 @@ class App:
         self.lib_vtable: VirtualTable = VirtualTable(
             lib,
             columns=(
-                ("name", t("col_name"), 320, "w", True),
+                ("name", t("col_name"), 310, "w", True),
                 ("kind", t("col_kind"), 110, "w", False),
                 ("played", t("col_played"), 110, "e", False),
-                ("progress", t("col_progress"), 200, "w", False),
-                ("state", t("col_state"), 150, "w", False),
+                ("progress", t("col_progress"), 195, "w", False),
+                ("state", t("col_state"), 175, "w", False),
             ),
             height=10,
             row_height=26,
             selectmode="browse",
             on_activate=self._on_lib_row_activate,
+            on_context_menu=self._on_lib_row_context_menu,
         )
         self.lib_vtable.tag_configure("muted", foreground=MUTED)
         self.lib_vtable.tag_configure("running", foreground=GREEN)
+        self.lib_vtable.tag_configure("checked", foreground="#7ea8cc")
         self.lib_vtable.tag_configure("done", foreground=ACCENT)
         self.lib_vtable.frame.pack(fill="both", expand=True)
         self.table = self.lib_vtable.tree
@@ -963,7 +965,7 @@ class App:
                   "saving": "state_saving"}
 
     ROW_KEYS = {ROW_RUNNING: "row_running", ROW_WAITING: "row_waiting", ROW_OPEN: "row_open",
-                ROW_DONE: "row_done", ROW_NO_ACHIEVEMENTS: "row_no_achievements",
+                ROW_CHECKED: "row_checked", ROW_DONE: "row_done", ROW_NO_ACHIEVEMENTS: "row_no_achievements",
                 ROW_EXCLUDED: "row_excluded", ROW_FILTERED: "row_filtered"}
 
     def _set_view_mode(self, mode: str) -> None:
@@ -1206,8 +1208,8 @@ class App:
                 else:
                     metric = "…" if self.ach_loading else "?"
                     bar = progress_bar(row.fraction)
-                tag = {ROW_RUNNING: "running", ROW_DONE: "done", ROW_NO_ACHIEVEMENTS: "muted",
-                       ROW_EXCLUDED: "muted", ROW_FILTERED: "muted"}.get(row.state, "")
+                tag = {ROW_RUNNING: "running", ROW_CHECKED: "checked", ROW_DONE: "done",
+                       ROW_NO_ACHIEVEMENTS: "muted", ROW_EXCLUDED: "muted", ROW_FILTERED: "muted"}.get(row.state, "")
                 rows.append((str(row.appid), (row.name, t("kind_" + row.kind), metric, bar, state),
                              (tag,) if tag else ()))
             self._show_rows(rows)
@@ -1240,6 +1242,61 @@ class App:
         url = f"https://store.steampowered.com/app/{appid_str}/"
         webbrowser.open(url)
         self.status.set(self.t("open_steam_page", name=name))
+
+    def _requeue_achievement_game(self, appid: int, name: str) -> None:
+        self.ach_done.discard(appid)
+        save_done(self.ach_done, cfg.ACHIEVEMENTS_DONE_FILE)
+        dlog_info("ui", f"Re-queued achievement game appid={appid} ({name})")
+        if self.ach_scheduler is not None and not self._pipeline_owns_ach and self.games is not None:
+            game = next((g for g in self.games if g.appid == appid), None)
+            if game is not None:
+                self.ach_scheduler.enqueue_games(
+                    [game],
+                    sort_order=self.settings.achievements_order,
+                    random_seed=self._ach_random_seed,
+                    force_requeue=True,
+                )
+                self._ach_was_standby = False
+                self.ach_snapshot = self.ach_scheduler.snapshot()
+        self._update_controls()
+        self._render()
+        msg = self.t("lib_ctx_requeued_ach", name=name)
+        self.status.set(msg)
+        self._append(msg)
+
+    def _on_lib_row_context_menu(self, _index: int, row: tuple[str, tuple, tuple], event: tk.Event) -> None:
+        appid_str = row[0]
+        if not appid_str.isdigit():
+            return
+        appid = int(appid_str)
+        name = str(row[1][0]) if row[1] else f"App {appid}"
+        t = self.t
+        menu = tk.Menu(
+            self.root, tearoff=0, bg=CARD, fg=TEXT,
+            activebackground="#2e5c8a", activeforeground="#ffffff",
+            relief="flat", bd=1,
+        )
+        if self.view_mode == "achievements" and appid in self.ach_done:
+            menu.add_command(
+                label=t("lib_ctx_requeue_ach"),
+                command=lambda aid=appid, nm=name: self._requeue_achievement_game(aid, nm),
+            )
+            menu.add_separator()
+        menu.add_command(label=t("free_ctx_open_steam"), command=lambda r=row: self._on_lib_row_activate(0, r))
+
+        def _copy_appid(val: str = appid_str) -> None:
+            try:
+                self.root.clipboard_clear()
+                self.root.clipboard_append(val)
+                self.status.set(t("free_copied_id", id_label=f"App {val}"))
+            except tk.TclError:
+                pass
+
+        menu.add_command(label=t("lib_ctx_copy_appid", appid=appid), command=_copy_appid)
+        try:
+            menu.tk_popup(event.x_root, event.y_root)
+        finally:
+            menu.grab_release()
 
     def _on_free_row_activate(self, _index: int, entry: tuple[FreeItem, str, str]) -> None:
         item = entry[0]

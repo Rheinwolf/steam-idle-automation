@@ -541,11 +541,12 @@ class Scheduler:
         *,
         sort_order: Optional[str] = None,
         random_seed: Optional[int] = None,
+        force_requeue: bool = False,
     ) -> list[Game]:
         """Append newly discovered games into the live queue and wake Standby immediately.
 
         Skips AppIDs that are already running, pending, done, or were already queued during
-        this scheduler run (prevents re-spinning sliced/errored titles in a tight loop).
+        this scheduler run (unless ``force_requeue=True`` for explicit user re-queue).
         When ``sort_order`` is provided (Achievements mode), re-sorts ``self.pending`` so
         newly discovered games slot into the active ordering right away.
         """
@@ -555,7 +556,9 @@ class Scheduler:
                 return []
             active_ids = {j.game.appid for j in self.jobs} | {g.appid for g in self.pending}
             for game in games:
-                if game.appid in self._seen_appids or game.appid in active_ids or game.appid in self.done:
+                if game.appid in active_ids or game.appid in self.done:
+                    continue
+                if not force_requeue and game.appid in self._seen_appids:
                     continue
                 self._seen_appids.add(game.appid)
                 active_ids.add(game.appid)

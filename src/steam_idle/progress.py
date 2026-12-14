@@ -13,6 +13,7 @@ from .scheduler import Snapshot, achievement_sort_key, passes_filter
 ROW_RUNNING = "running"
 ROW_WAITING = "waiting"
 ROW_OPEN = "open"
+ROW_CHECKED = "checked"
 ROW_DONE = "done"
 ROW_NO_ACHIEVEMENTS = "no_achievements"
 ROW_EXCLUDED = "excluded"
@@ -21,10 +22,11 @@ ORDER = {
     ROW_RUNNING: 0,
     ROW_WAITING: 1,
     ROW_OPEN: 2,
-    ROW_DONE: 3,
-    ROW_NO_ACHIEVEMENTS: 4,
-    ROW_EXCLUDED: 5,
-    ROW_FILTERED: 6,
+    ROW_CHECKED: 3,
+    ROW_DONE: 4,
+    ROW_NO_ACHIEVEMENTS: 5,
+    ROW_EXCLUDED: 6,
+    ROW_FILTERED: 7,
 }
 
 
@@ -143,10 +145,12 @@ def build_achievement_view(games: Iterable[Game], settings: Settings, ach_done: 
             unlocked = min(unlocked, total)
 
         has_ach = (total > 0) if total is not None else game.has_stats
+        in_done = has_ach and game.appid in ach_done
         is_complete = (
             (total is not None and total > 0 and unlocked >= total)
-            or (total is None and has_ach and game.appid in ach_done)
+            or (total is None and in_done)
         )
+        is_checked_partial = (not is_complete) and in_done
 
         if not has_ach:
             fraction = 0.0
@@ -169,6 +173,8 @@ def build_achievement_view(games: Iterable[Game], settings: Settings, ach_done: 
             state = ROW_NO_ACHIEVEMENTS
         elif is_complete:
             state = ROW_DONE
+        elif is_checked_partial:
+            state = ROW_CHECKED
         else:
             state = ROW_OPEN
 
@@ -193,5 +199,6 @@ def build_achievement_view(games: Iterable[Game], settings: Settings, ach_done: 
     overall = sum(r.fraction for r in counted) / len(counted) if counted else 0.0
     unlocked_sum = sum(r.unlocked for r in counted if r.total_achievements)
     total_sum = sum(r.total_achievements for r in counted if r.total_achievements)
-    return LibraryView(rows, overall, len(counted), sum(1 for r in counted if r.state == ROW_DONE),
+    done_count = sum(1 for r in counted if r.state in (ROW_DONE, ROW_CHECKED))
+    return LibraryView(rows, overall, len(counted), done_count,
                        unlocked_total=unlocked_sum, achievements_total=total_sum)
