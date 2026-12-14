@@ -4,6 +4,14 @@
 
 이 프로젝트의 주요 변경 사항은 모두 이 파일에 기록됩니다. 형식은 [Keep a Changelog](https://keepachangelog.com/ko/1.1.0/)를 따르며, 프로젝트는 [유의적 버전](https://semver.org/lang/ko/)을 사용합니다.
 
+## [0.23.0] – 2026-12-14
+
+### 추가됨
+- **내장 Steam 미니 브라우저 로그인 및 24시간 세션 자동 갱신(`src/steam_idle/steam_login.py`):**
+  - **원클릭 `🌐 Steam Login` 버튼**을 **🎁 Free Packages**와 **설정**에 추가 – 더 이상 브라우저 F12에서 `sessionid`와 `steamLoginSecure`를 직접 복사할 필요가 없습니다!
+  - 격리된 프로필(`steam_login_profile`)로 공식 `store.steampowered.com/login/`을 깔끔한 미니 브라우저(Edge/Chrome/Brave)로 열어 두 쿠키를 자동 수집·검증한 뒤 창을 자동으로 닫습니다.
+  - **야간 24시간 자동 갱신:** “로그인 유지”를 체크하면 만료된 쿠키를 백그라운드(`--headless=new`)에서 자동 갱신해 중단 없이 이어갑니다. 로그인 프로필 삭제 버튼도 포함.
+
 ## [0.22.0] – 2026-12-14
 
 ### 추가됨

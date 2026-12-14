@@ -6,7 +6,7 @@
 
 **Kendi** Steam kütüphanenizi tek tek işleyen ve oyunu gerçekten başlatmadan Steam'in her oyun için oynama süresi saymasını sağlayan, grafik arayüzlü (Python + Tkinter) küçük bir Windows aracı.
 
-> ⚠️ **Durum: beta (v0.22.0).** Windows dosyaları (kurulum ve taşınabilir `.exe`), tam yerel kütüphane, oynama süresi ve başarımlar genel bakışı, başarım hızı ve ortak veri klasörü hazır. Son rötuşlar ve eksiksiz kılavuz v1.0.0 sürümünde gelecek – [Yol Haritası](#yol-haritası) bölümüne bakın.
+> ⚠️ **Durum: beta (v0.23.0).** Windows dosyaları (kurulum ve taşınabilir `.exe`), tam yerel kütüphane, oynama süresi ve başarımlar genel bakışı, başarım hızı ve ortak veri klasörü hazır. Son rötuşlar ve eksiksiz kılavuz v1.0.0 sürümünde gelecek – [Yol Haritası](#yol-haritası) bölümüne bakın.
 
 ## Neler yapacak
 
@@ -71,6 +71,7 @@
 | 0.20.0 | **Otomatik Yenileme (Başlangıç & Canlı) + Bekleme Modu:** Başlangıçta her zaman yeniler, periyodik olarak (varsayılan 3 dk) ve Free Packages sonrası günceller, bitince manuel Durdur’a kadar **⏸ Standby** modunda bekler | ✅ |
 | 0.21.0 | **Dayanıklı %100 Free Packages Tarayıcısı:** Canlı geri sayımlı `HTTP 429` otomatik devamı, uyarlanabilir hız ve `5xx` / `IncompleteRead` / boş sayfa yeniden denemeleriyle 10.000–66.000+ paketi kesintisiz tarar | ✅ |
 | 0.22.0 | **Satır Vurgulama + Çift Tıkla Steam, Worker UTF-8 Düzeltmesi ve %100 Tarama:** Tıklama satırı vurgular, çift tık Steam’i açar; `cp1252` çökmesi giderildi; tekrarsız `Released_DESC` taraması + engellemeyen oturum uyarısı | ✅ |
+| 0.23.0 | **Yerleşik Steam Mini-Tarayıcı Girişi ve 24s Otomatik Yenileme (`steam_login.py`):** Tek tık `🌐 Steam Login` F12 olmadan `sessionid` + `steamLoginSecure` yakalar + arka planda 24s otomatik yenileme | ✅ |
 | 1.0.0 | Son rötuşlar ve eksiksiz kılavuz | ⏳ |
 
 ## Sorumluluk reddi

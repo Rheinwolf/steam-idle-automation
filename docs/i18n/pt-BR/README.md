@@ -6,7 +6,7 @@
 
 Uma pequena ferramenta para Windows com interface gráfica (Python + Tkinter) que percorre a **sua própria** biblioteca Steam e faz o Steam contar tempo de jogo para cada jogo – sem realmente iniciar o jogo.
 
-> ⚠️ **Status: beta (v0.22.0).** Executáveis Windows (instalador e `.exe` portátil), biblioteca local completa, visões gerais de horas e conquistas, ritmo de conquistas e pasta compartilhada prontos. Acabamento e manual completo vêm na v1.0.0 – veja o [Roteiro](#roteiro).
+> ⚠️ **Status: beta (v0.23.0).** Executáveis Windows (instalador e `.exe` portátil), biblioteca local completa, visões gerais de horas e conquistas, ritmo de conquistas e pasta compartilhada prontos. Acabamento e manual completo vêm na v1.0.0 – veja o [Roteiro](#roteiro).
 
 ## O que ela fará
 
@@ -71,6 +71,7 @@ Uma pequena ferramenta para Windows com interface gráfica (Python + Tkinter) qu
 | 0.20.0 | **Atualização auto (início & ao vivo) + Modo Standby:** Sempre recarrega ao iniciar, atualiza periodicamente (3 min padrão) e após Free Packages, ficando em **⏸ Standby** aguardando novos jogos até clicar em Parar | ✅ |
 | 0.21.0 | **Scanner Free Packages resiliente 100 %:** Retomada automática em `HTTP 429` com contagem regressiva e ritmo adaptativo, mais retentativas em `5xx` / `IncompleteRead` / páginas vazias para concluir 10.000–66.000+ pacotes sem parar | ✅ |
 | 0.22.0 | **Destaque + Duplo clique Steam, Fix UTF-8 worker e Varredura 100 %:** Clique destaca a linha, duplo clique abre Steam; corrigido crash `cp1252`; paginação determinística `Released_DESC` sem duplicados + aviso de sessão não bloqueante | ✅ |
+| 0.23.0 | **Mini-Navegador Steam Login e renovação auto 24 h (`steam_login.py`):** Botão `🌐 Steam Login` que captura e valida `sessionid` + `steamLoginSecure` sem F12 + renovação silenciosa 24 h em segundo plano | ✅ |
 | 1.0.0 | Acabamento e manual completo | ⏳ |
 
 ## Aviso legal

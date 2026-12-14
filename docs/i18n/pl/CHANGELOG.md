@@ -4,6 +4,14 @@
 
 Wszystkie istotne zmiany w tym projekcie są dokumentowane w tym pliku. Format jest zgodny z [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), a projekt stosuje [wersjonowanie semantyczne](https://semver.org/lang/pl/).
 
+## [0.23.0] – 2026-12-14
+
+### Dodano
+- **Wbudowany mini-przeglądarkowy login Steam i automatyczne odnawianie sesji 24 h (`src/steam_idle/steam_login.py`):**
+  - **Przycisk jednego kliknięcia `🌐 Steam Login`** w **🎁 Free Packages** i **Ustawieniach** – koniec z ręcznym kopiowaniem `sessionid` i `steamLoginSecure` przez F12!
+  - Otwiera czyste okno mini-przeglądarki (Edge/Chrome/Brave) na `store.steampowered.com/login/` z odizolowanym profilem (`steam_login_profile`), automatycznie pobiera i weryfikuje oba ciasteczka oraz zamyka okno.
+  - **Automatyczne nocne odnawianie 24 h:** Po zaznaczeniu „Zapamiętaj mnie” pipeline w tle (`--headless=new`) odnawia wygasłe tokeny bez przerywania pracy. Dodano przycisk usuwania profilu.
+
 ## [0.22.0] – 2026-12-14
 
 ### Dodano
