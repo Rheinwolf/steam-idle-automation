@@ -105,7 +105,12 @@ def apply_theme(root: tk.Tk) -> ttk.Style:
     except tk.TclError:
         pass
     root.configure(bg=BG)
-    base = ("Segoe UI", 10) if sys.platform == "win32" else ("DejaVu Sans", 10)
+    if sys.platform == "win32":
+        base = ("Segoe UI", 10)
+    elif sys.platform == "darwin":
+        base = ("Helvetica Neue", 11)
+    else:
+        base = ("DejaVu Sans", 10)
     family = base[0]
     for name in ("TkDefaultFont", "TkTextFont", "TkHeadingFont", "TkMenuFont"):
         try:  # change the named fonts instead of the option database, which would override ttk styles
@@ -657,8 +662,26 @@ class App:
 
         def _on_wheel(event):
             if self.tabs.select() == str(tab):
-                canvas.yview_scroll(int(-1 * (event.delta / 120)), "units")
+                delta = getattr(event, "delta", 0)
+                if not delta:
+                    return
+                if sys.platform == "darwin":
+                    step = -int(delta)
+                else:
+                    step = int(-delta / 120) if abs(delta) >= 120 else (-1 if delta > 0 else 1)
+                canvas.yview_scroll(step, "units")
+
+        def _on_x11_up(_event):
+            if self.tabs.select() == str(tab):
+                canvas.yview_scroll(-3, "units")
+
+        def _on_x11_down(_event):
+            if self.tabs.select() == str(tab):
+                canvas.yview_scroll(3, "units")
+
         canvas.bind_all("<MouseWheel>", _on_wheel, add="+")
+        canvas.bind_all("<Button-4>", _on_x11_up, add="+")
+        canvas.bind_all("<Button-5>", _on_x11_down, add="+")
         inner.columnconfigure(0, weight=1)
         self._settings_inner = inner
 
@@ -1880,8 +1903,8 @@ class App:
     def _dll(self) -> Optional[str]:
         try:
             return str(find_dll(steam_path=self.settings.steam_path))
-        except SteamworksError:
-            messagebox.showerror(self.t("title"), self.t("dll_missing"))
+        except SteamworksError as exc:
+            messagebox.showerror(self.t("title"), f"{self.t('dll_missing')}\n\n{exc}")
             return None
 
     def _update_controls(self) -> None:
@@ -4144,10 +4167,10 @@ class App:
         save_settings(s)
 
 
-def _find_icon() -> Optional[Path]:
+def _find_icon(filename: str = "icon.ico") -> Optional[Path]:
     bases = [Path(getattr(sys, "_MEIPASS", ROOT)), ROOT]
     for base in bases:
-        candidate = base / "assets" / "icon.ico"
+        candidate = base / "assets" / filename
         if candidate.is_file():
             return candidate
     return None
@@ -4155,12 +4178,22 @@ def _find_icon() -> Optional[Path]:
 
 def main() -> None:
     root = tk.Tk()
-    icon = _find_icon()
-    if icon is not None and sys.platform == "win32":
-        try:
-            root.iconbitmap(default=str(icon))
-        except tk.TclError:
-            pass
+    if sys.platform == "win32":
+        icon = _find_icon("icon.ico")
+        if icon is not None:
+            try:
+                root.iconbitmap(default=str(icon))
+            except tk.TclError:
+                pass
+    else:
+        icon_png = _find_icon("icon.png")
+        if icon_png is not None:
+            try:
+                photo = tk.PhotoImage(file=str(icon_png))
+                root.iconphoto(True, photo)
+                root._icon_photo = photo  # type: ignore[attr-defined]  # keep strong reference
+            except tk.TclError:
+                pass
     apply_theme(root)
     App(root)
     root.mainloop()

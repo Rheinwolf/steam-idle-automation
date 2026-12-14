@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import ctypes
 import os
+import platform as _platform
 import struct
 import sys
 import time
@@ -30,6 +31,12 @@ from . import config as cfg
 DLL_NAMES = ("steam_api64.dll", "steam_api.dll", "libsteam_api.so", "libsteam_api.dylib")
 USER_STATS_VERSIONS = ("v013", "v012", "v011", "v010")
 STEAM_ERR_MSG_SIZE = 1024  # typedef char SteamErrMsg[1024]
+
+# Binary architecture constants for cross-platform Steamworks library validation
+ELF_MACHINE_X86_64 = 0x003E
+ELF_MACHINE_AARCH64 = 0x00B7
+MACHO_CPU_TYPE_X86_64 = 0x01000007
+MACHO_CPU_TYPE_ARM64 = 0x0100000C
 
 INIT_RESULTS = {
     0: "OK",
@@ -61,8 +68,82 @@ def _is_pe64(path: Path) -> bool:
         return False
 
 
+def _is_elf_arch(path: Path, expected_machine: int = ELF_MACHINE_X86_64) -> bool:
+    """True when ``path`` is a 64-bit little-endian ELF shared object matching ``expected_machine``."""
+    try:
+        with path.open("rb") as fh:
+            hdr = fh.read(20)
+            if len(hdr) < 20 or hdr[:4] != b"\x7fELF":
+                return False
+            if hdr[4] != 2 or hdr[5] != 1:  # ELFCLASS64 + ELFDATA2LSB
+                return False
+            (machine,) = struct.unpack_from("<H", hdr, 18)
+            return machine == expected_machine
+    except OSError:
+        return False
+
+
+def _is_macho_arch(path: Path, expected_cputype: int = MACHO_CPU_TYPE_ARM64) -> bool:
+    """True when ``path`` is a 64-bit Mach-O or Universal/Fat binary containing ``expected_cputype``."""
+    try:
+        with path.open("rb") as fh:
+            hdr = fh.read(8)
+            if len(hdr) < 8:
+                return False
+            magic_be = struct.unpack_from(">I", hdr, 0)[0]
+            if magic_be == 0xFEEDFACF:  # 64-bit Mach-O big-endian
+                return struct.unpack_from(">I", hdr, 4)[0] == expected_cputype
+            if magic_be == 0xCFFAEDFE:  # 64-bit Mach-O little-endian (standard on arm64 & x86_64)
+                return struct.unpack_from("<I", hdr, 4)[0] == expected_cputype
+            if magic_be in (0xCAFEBABE, 0xBEBAFECA, 0xCAFEBABF, 0xBFBAFECA):
+                # Universal (Fat) Mach-O binary – check every architecture slice
+                endian = ">" if magic_be in (0xCAFEBABE, 0xCAFEBABF) else "<"
+                nfat = struct.unpack_from(f"{endian}I", hdr, 4)[0]
+                if nfat <= 0 or nfat > 32:
+                    return False
+                entry_size = 32 if magic_be in (0xCAFEBABF, 0xBFBAFECA) else 20
+                slices = fh.read(nfat * entry_size)
+                if len(slices) < nfat * entry_size:
+                    return False
+                for i in range(nfat):
+                    cputype = struct.unpack_from(f"{endian}I", slices, i * entry_size)[0]
+                    if cputype == expected_cputype:
+                        return True
+                return False
+            return False
+    except OSError:
+        return False
+
+
+def _is_arm64_machine(machine: Optional[str] = None) -> bool:
+    arch = (_platform.machine() if machine is None else machine).strip().lower()
+    return arch in ("arm64", "aarch64")
+
+
+def platform_library_names(plat: Optional[str] = None) -> tuple[str, ...]:
+    """Preferred Steamworks shared library filenames for ``plat``."""
+    target = sys.platform if plat is None else plat
+    if target == "win32":
+        return ("steam_api64.dll", "steam_api.dll")
+    if target == "darwin":
+        return ("libsteam_api.dylib",)
+    return ("libsteam_api.so",)
+
+
+def _binary_matches_host(path: Path, plat: Optional[str] = None, machine: Optional[str] = None) -> bool:
+    """Validate that a Steamworks shared library matches the target OS & CPU architecture."""
+    target = sys.platform if plat is None else plat
+    if target == "win32":
+        return _is_pe64(path)
+    if target == "darwin":
+        cpu = MACHO_CPU_TYPE_ARM64 if _is_arm64_machine(machine) else MACHO_CPU_TYPE_X86_64
+        return _is_macho_arch(path, cpu)
+    elf_m = ELF_MACHINE_AARCH64 if _is_arm64_machine(machine) else ELF_MACHINE_X86_64
+    return _is_elf_arch(path, elf_m)
+
+
 def _has_modern_exports(path: Path) -> bool:
-    """Prefer DLLs with SteamAPI_InitFlat + ISteamUserStats exports (modern SDK)."""
+    """Prefer libraries with SteamAPI_InitFlat + ISteamUserStats exports (modern SDK)."""
     try:
         blob = path.read_bytes()
     except OSError:
@@ -71,7 +152,7 @@ def _has_modern_exports(path: Path) -> bool:
 
 
 def _has_flat_user_stats(path: Path) -> bool:
-    """True when the DLL exports the flat achievement API (not an ancient pre-1.24 SDK)."""
+    """True when the library exports the flat achievement API (not an ancient pre-1.24 SDK)."""
     try:
         blob = path.read_bytes()
     except OSError:
@@ -79,11 +160,21 @@ def _has_flat_user_stats(path: Path) -> bool:
     return b"SteamAPI_ISteamUserStats_SetAchievement" in blob and b"SteamAPI_ISteamUserStats_StoreStats" in blob
 
 
-def find_steam_dll(steam_folder: Optional[Path], max_candidates: int = 12) -> Optional[Path]:
-    """Search installed Steam games under ``steamapps/common`` for a 64-bit ``steam_api64.dll``."""
+def find_steam_dll(steam_folder: Optional[Path], max_candidates: int = 16,
+                   *, platform: Optional[str] = None, machine: Optional[str] = None) -> Optional[Path]:
+    """Search installed Steam games under ``steamapps/common`` for a matching Steamworks library.
+
+    * Windows: 64-bit ``steam_api64.dll`` (PE64 AMD64)
+    * macOS: ``libsteam_api.dylib`` (Mach-O matching ``arm64`` / ``x86_64`` or Universal2; descends into ``.app`` bundles)
+    * Linux: ``libsteam_api.so`` (ELF64 matching ``x86_64`` or ``aarch64``)
+    """
     if steam_folder is None:
         return None
     from .library import library_folders
+
+    plat = sys.platform if platform is None else platform
+    target_name = platform_library_names(plat)[0].lower()
+    max_depth = 8 if plat == "darwin" else (4 if plat != "win32" else 3)
 
     fallback: Optional[Path] = None
     checked = 0
@@ -91,7 +182,7 @@ def find_steam_dll(steam_folder: Optional[Path], max_candidates: int = 12) -> Op
         common = lib / "steamapps" / "common"
         if not common.is_dir():
             continue
-        # Bounded depth walk (game root + up to 3 sublevels) keeps discovery fast even with 100+ games
+        # Bounded depth walk keeps discovery fast even with 100+ installed games
         stack: list[tuple[Path, int]] = [(common, 0)]
         while stack and checked < max_candidates:
             folder, depth = stack.pop()
@@ -101,8 +192,8 @@ def find_steam_dll(steam_folder: Optional[Path], max_candidates: int = 12) -> Op
                 continue
             subdirs: list[Path] = []
             for entry in entries:
-                if entry.is_file() and entry.name.lower() == "steam_api64.dll":
-                    if not _is_pe64(entry):
+                if entry.is_file() and entry.name.lower() == target_name:
+                    if not _binary_matches_host(entry, plat=plat, machine=machine):
                         continue
                     checked += 1
                     if _has_modern_exports(entry):
@@ -111,40 +202,57 @@ def find_steam_dll(steam_folder: Optional[Path], max_candidates: int = 12) -> Op
                         fallback = entry
                     if checked >= max_candidates:
                         break
-                elif depth < 3 and entry.is_dir():
+                elif depth < max_depth and entry.is_dir() and not entry.is_symlink():
                     subdirs.append(entry)
             for sub in reversed(subdirs):
                 stack.append((sub, depth + 1))
     return fallback
 
 
-def find_dll(explicit: Optional[str] = None, steam_path: str = "") -> Path:
-    """Return the path to the Steamworks DLL.
+def find_dll(explicit: Optional[str] = None, steam_path: str = "",
+             *, platform: Optional[str] = None, machine: Optional[str] = None) -> Path:
+    """Return the path to the Steamworks shared library for the current OS & CPU architecture.
 
     Search order: ``explicit`` argument, user data folder, executable/project folder,
-    current working directory, package folder, and (on Windows) installed Steam games.
+    current working directory, package folder, and installed Steam games.
     """
     if explicit:
         path = Path(explicit)
         if path.is_file():
             return path
-        raise SteamworksError(f"DLL not found: {path}")
+        raise SteamworksError(f"Steamworks library not found: {path}")
+
+    plat = sys.platform if platform is None else platform
+    names = platform_library_names(plat)
     here = Path(__file__).resolve().parent
     seen: set[Path] = set()
     for folder in (cfg.DATA_DIR, cfg.app_dir(), Path.cwd(), here.parent.parent, here.parent, here):
         if folder in seen:
             continue
         seen.add(folder)
-        for name in DLL_NAMES:
+        for name in names:
             candidate = folder / name
-            if candidate.is_file():
+            if candidate.is_file() and _binary_matches_host(candidate, plat=plat, machine=machine):
                 return candidate
-    if sys.platform == "win32":
-        from .library import find_steam_folder
 
-        found = find_steam_dll(find_steam_folder(steam_path))
-        if found is not None:
-            return found
+    from .library import find_steam_folder
+
+    found = find_steam_dll(find_steam_folder(steam_path, platform=plat), platform=plat, machine=machine)
+    if found is not None:
+        return found
+
+    if plat == "darwin":
+        arch_hint = "arm64 / Universal2" if _is_arm64_machine(machine) else "x86_64 / Universal2"
+        raise SteamworksError(
+            f"libsteam_api.dylib ({arch_hint}) not found. Install a macOS Steam game shipping a "
+            f"Universal2/arm64 Steamworks SDK (1.52+) or copy libsteam_api.dylib into {cfg.DATA_DIR}."
+        )
+    if plat != "win32":
+        arch_hint = "aarch64" if _is_arm64_machine(machine) else "x86_64"
+        raise SteamworksError(
+            f"libsteam_api.so ({arch_hint}) not found. Install any native Linux Steam game or copy "
+            f"libsteam_api.so into {cfg.DATA_DIR}."
+        )
     raise SteamworksError(
         "steam_api64.dll not found. Copy it from any installed game folder "
         "(Steam\\steamapps\\common\\<game>) next to the program."

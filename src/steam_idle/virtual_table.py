@@ -9,6 +9,7 @@ mouse-wheel and keyboard bindings.
 
 from __future__ import annotations
 
+import sys
 import tkinter as tk
 from tkinter import ttk
 from typing import Any, Callable, Generic, Optional, Sequence, TypeVar
@@ -145,6 +146,10 @@ class VirtualTable(Generic[T]):
         self.vscroll.bind("<Button-5>", self._on_wheel_down)
         self.tree.bind("<Button-1>", self._on_click, add="+")
         self.tree.bind("<Button-3>", self._on_right_click)
+        if sys.platform == "darwin":
+            # On macOS Tk, right-click is Button-2 (and Ctrl+Click is Control-Button-1)
+            self.tree.bind("<Button-2>", self._on_right_click)
+            self.tree.bind("<Control-Button-1>", self._on_right_click)
         self.tree.bind("<Double-1>", self._on_double_click)
         self.tree.bind("<Return>", self._on_return)
         self.tree.bind("<Up>", lambda _e: self._key_scroll(-1))
@@ -351,6 +356,10 @@ class VirtualTable(Generic[T]):
     def _on_mousewheel(self, event: tk.Event) -> str:
         delta = getattr(event, "delta", 0)
         if delta == 0:
+            return "break"
+        if sys.platform == "darwin":
+            # macOS sends fine-grained ±1..N trackpad/wheel deltas directly
+            self.scroll_by(-int(delta))
             return "break"
         notches = int(-delta / 120) if abs(delta) >= 120 else (-1 if delta > 0 else 1)
         self.scroll_by(notches * self._wheel_step)

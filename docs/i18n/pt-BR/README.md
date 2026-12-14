@@ -6,7 +6,7 @@
 
 Uma pequena ferramenta para Windows com interface gráfica (Python + Tkinter) que percorre a **sua própria** biblioteca Steam e faz o Steam contar tempo de jogo para cada jogo – sem realmente iniciar o jogo.
 
-> ⚠️ **Status: beta (v0.3.7).** Executáveis Windows (instalador e `.exe` portátil), biblioteca local completa, visões gerais de horas e conquistas, ritmo de conquistas e pasta compartilhada prontos. Acabamento e manual completo vêm na v0.3.8 – veja o [Roteiro](#roteiro).
+> ✅ **Versão estável v0.3.8 – Windows x64, macOS Apple Silicon (ARM64), Linux x86_64 e Linux ARM64.** Pacotes prontos para as 4 plataformas (Windows `.exe`, macOS ARM64 `.dmg`, Linux `.tar.gz` + `.deb`), biblioteca local/API, tempo de jogo, conquistas (7 ordens), Free Packages com mini-navegador e pasta compartilhada `Documents/Steam Idle Automation`.
 
 ## O que ela fará
 
@@ -78,7 +78,7 @@ Uma pequena ferramenta para Windows com interface gráfica (Python + Tkinter) qu
 | 0.3.2 | **Barras de rolagem sempre visíveis e maiores:** Altura mínima de 10 % (`virtual_table.py`) mesmo em 25.000–100.000+ linhas, estilo azul-aço permanente de ~19 px com pegada, sem cortes e barra fixa em **📜 Log** | ✅ |
 | 0.3.3 | **Menu de contexto para pular manualmente:** Botão direito em qualquer linha de **🎁 Free Packages** para pular/desfazer, abrir Steam ou copiar ID — funciona ao vivo mesmo em cooldown e aparece como **👤 Pulado manualmente** em **`X pulados ↗`** | ✅ |
 | 0.3.4 | **Teste aleatório em todo o catálogo contra 3+ pacotes bloqueados seguidos:** Antes do cooldown após 3 `HTTP 500`, testa até 2 novos pacotes aleatórios de toda a lista (sem travar mesmo com 10+ jogos bloqueados seguidos; sondas aleatórias) | ✅ |
-| 0.3.8 | Acabamento e manual completo | ⏳ |
+| 0.3.8 | Acabamento e manual completo | ✅ |
 
 ## Aviso legal
 

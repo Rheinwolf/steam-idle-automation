@@ -16,9 +16,10 @@ sys.path.insert(0, str(ROOT / "src"))
 from steam_idle.config import (ACH_ORDER_LEAST, ACH_ORDER_MODES, ACH_ORDER_MOST, ACH_ORDER_MOST_OPEN,  # noqa: E402
                                ACH_ORDER_NAME_ASC, ACH_ORDER_NAME_DESC, ACH_ORDER_PROGRESS, ACH_ORDER_RANDOM,
                                APP_NAME, ROOT as CFG_ROOT, STORAGE_APPDATA, STORAGE_CUSTOM,
-                               STORAGE_DOCUMENTS, STORAGE_LOCAL, Settings, load_done, load_settings,
-                               load_storage_choice, migrate_data_files, normalize_achievements_order,
-                               parse_excluded, resolve_data_dir, save_done, save_settings, save_storage_choice)
+                               STORAGE_DOCUMENTS, STORAGE_LOCAL, Settings, appdata_dir, load_done,
+                               load_settings, load_storage_choice, location_pointer_file, migrate_data_files,
+                               normalize_achievements_order, parse_excluded, resolve_data_dir,
+                               save_done, save_settings, save_storage_choice)
 from steam_idle.library import Game, LibraryError, parse_owned_games  # noqa: E402
 from steam_idle.scheduler import (SKIP_DONE, SKIP_EXCLUDED, SKIP_PLAYTIME, Scheduler,  # noqa: E402
                                   MODE_ACHIEVEMENTS, MODE_IDLE, SKIP_NO_STATS, SteamSlotPool,
@@ -292,6 +293,35 @@ class AchievementSelectionTests(unittest.TestCase):
         readded = sched.enqueue_games([g5], sort_order=ACH_ORDER_MOST, force_requeue=True)
         self.assertEqual([g.appid for g in readded], [5])
         self.assertEqual([g.appid for g in sched.snapshot().pending], [1, 5, 4, 2, 3])
+
+    def test_macos_and_linux_config_paths_and_icon_generator(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            home = Path(tmp)
+            self.assertEqual(
+                appdata_dir(home=home, platform="darwin"),
+                home / "Library" / "Application Support" / APP_NAME,
+            )
+            self.assertEqual(
+                location_pointer_file(home=home, platform="darwin"),
+                home / "Library" / "Application Support" / APP_NAME / "location.json",
+            )
+            self.assertEqual(
+                appdata_dir(home=home, platform="linux"),
+                home / ".config" / "steam-idle-automation",
+            )
+
+            # Verify stdlib icon generator produces valid ICO, PNG, and Apple ICNS files
+            sys.path.insert(0, str(ROOT / "packaging"))
+            import make_icon  # noqa: E402
+            ico = make_icon.build_ico(home / "icon.ico")
+            png = make_icon.build_png(home / "icon.png", size=64)
+            icns = make_icon.build_icns(home / "icon.icns")
+            self.assertEqual(ico.read_bytes()[:4], b"\x00\x00\x01\x00")
+            self.assertEqual(png.read_bytes()[:8], b"\x89PNG\r\n\x1a\n")
+            icns_bytes = icns.read_bytes()
+            self.assertEqual(icns_bytes[:4], b"icns")
+            for tag in (b"icp4", b"icp5", b"icp6", b"ic07", b"ic08", b"ic09"):
+                self.assertIn(tag, icns_bytes)
 
 
 class EstimateTests(unittest.TestCase):

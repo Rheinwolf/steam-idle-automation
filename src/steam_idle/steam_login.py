@@ -76,17 +76,31 @@ def find_chromium_browser(extra_paths: Optional[Iterable[Path]] = None) -> Optio
             if base:
                 candidates.append(Path(base) / rel)
     elif sys.platform == "darwin":
-        candidates.extend([
-            Path("/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge"),
-            Path("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"),
-            Path("/Applications/Brave Browser.app/Contents/MacOS/Brave Browser"),
-        ])
+        for apps_root in (Path("/Applications"), Path.home() / "Applications"):
+            candidates.extend([
+                apps_root / "Google Chrome.app/Contents/MacOS/Google Chrome",
+                apps_root / "Microsoft Edge.app/Contents/MacOS/Microsoft Edge",
+                apps_root / "Brave Browser.app/Contents/MacOS/Brave Browser",
+                apps_root / "Chromium.app/Contents/MacOS/Chromium",
+                apps_root / "Vivaldi.app/Contents/MacOS/Vivaldi",
+            ])
     else:
-        for cmd in ("microsoft-edge", "microsoft-edge-stable", "google-chrome",
-                    "google-chrome-stable", "chromium", "chromium-browser", "brave-browser"):
+        for cmd in (
+            "google-chrome", "google-chrome-stable", "chromium", "chromium-browser",
+            "brave-browser", "microsoft-edge", "microsoft-edge-stable", "vivaldi", "vivaldi-stable",
+        ):
             found = shutil.which(cmd)
             if found:
                 candidates.append(Path(found))
+        for fixed in (
+            Path("/usr/bin/google-chrome"),
+            Path("/usr/bin/chromium"),
+            Path("/usr/bin/chromium-browser"),
+            Path("/snap/bin/chromium"),
+            Path("/usr/bin/brave-browser"),
+            Path("/usr/bin/microsoft-edge"),
+        ):
+            candidates.append(fixed)
 
     for path in candidates:
         try:
@@ -290,12 +304,25 @@ def extract_steam_store_cookies(cookies: Iterable[dict]) -> tuple[str, str]:
 
 def _cleanup_stale_profile_processes(profile_dir: Path) -> None:
     """Close any leftover Mini-Browser process holding a lock on ``profile_dir`` (never touches user's browser)."""
-    if sys.platform != "win32":
-        return
-    marker = str(profile_dir.resolve()).lower()
+    resolved = str(profile_dir.resolve())
+    marker = resolved.lower()
     if "steam_login_profile" not in marker:
         return  # safety guard: only ever target our dedicated isolated profile folder
     dlog_debug("login", f"Checking stale browser processes locking profile: {profile_dir}")
+    if sys.platform != "win32":
+        pkill = shutil.which("pkill")
+        if pkill:
+            try:
+                subprocess.run(
+                    [pkill, "-f", "--", resolved],
+                    stdout=subprocess.DEVNULL,
+                    stderr=subprocess.DEVNULL,
+                    stdin=subprocess.DEVNULL,
+                    timeout=5,
+                )
+            except Exception as exc:
+                dlog_debug("login", f"POSIX stale profile cleanup skipped/error: {exc}")
+        return
     ps = (
         "$m = '" + marker.replace("'", "''") + "'; "
         "Get-CimInstance Win32_Process -Filter \"Name='msedge.exe' OR Name='chrome.exe' OR Name='brave.exe'\" "

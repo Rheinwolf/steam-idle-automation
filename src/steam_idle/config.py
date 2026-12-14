@@ -30,9 +30,22 @@ def is_frozen() -> bool:
 
 
 def app_dir() -> Path:
-    """Folder containing the executable (frozen) or the repository root (source)."""
+    """Folder containing the executable (frozen) or the repository root (source).
+
+    Inside a macOS ``.app`` bundle (``Foo.app/Contents/MacOS/Foo``), returns the
+    parent folder containing ``Foo.app`` so ``portable.flag`` and user-supplied
+    ``libsteam_api.dylib`` placed next to the app bundle are picked up cleanly.
+    """
     if is_frozen():
-        return Path(sys.executable).resolve().parent
+        exe_dir = Path(sys.executable).resolve().parent
+        if (
+            sys.platform == "darwin"
+            and exe_dir.name == "MacOS"
+            and exe_dir.parent.name == "Contents"
+            and exe_dir.parent.parent.suffix == ".app"
+        ):
+            return exe_dir.parent.parent.parent
+        return exe_dir
     return ROOT
 
 
@@ -58,7 +71,11 @@ def appdata_dir(appdata: Optional[str] = None, home: Optional[Path] = None,
     if plat == "win32":
         base = Path(appdata) if appdata else Path(os.environ.get("APPDATA") or (home_dir / "AppData" / "Roaming"))
         return base / APP_NAME
-    return home_dir / ".config" / "steam-idle-automation"
+    if plat == "darwin":
+        return home_dir / "Library" / "Application Support" / APP_NAME
+    xdg = os.environ.get("XDG_CONFIG_HOME", "").strip() if home is None else ""
+    base = Path(xdg) if xdg else (home_dir / ".config")
+    return base / "steam-idle-automation"
 
 
 def location_pointer_file(localappdata: Optional[str] = None, home: Optional[Path] = None,
@@ -71,7 +88,11 @@ def location_pointer_file(localappdata: Optional[str] = None, home: Optional[Pat
             os.environ.get("LOCALAPPDATA") or os.environ.get("APPDATA") or (home_dir / "AppData" / "Local")
         )
         return base / APP_NAME / "location.json"
-    return home_dir / ".config" / "steam-idle-automation" / "location.json"
+    if plat == "darwin":
+        return home_dir / "Library" / "Application Support" / APP_NAME / "location.json"
+    xdg = os.environ.get("XDG_CONFIG_HOME", "").strip() if home is None else ""
+    base = Path(xdg) if xdg else (home_dir / ".config")
+    return base / "steam-idle-automation" / "location.json"
 
 
 def _is_writable(folder: Path) -> bool:
