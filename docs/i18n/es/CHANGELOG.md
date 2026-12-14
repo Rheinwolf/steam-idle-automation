@@ -4,6 +4,14 @@
 
 Todos los cambios relevantes de este proyecto se documentan en este archivo. El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
+## [0.24.0] – 2026-12-14
+
+### Añadido
+- **Registro de depuración continuo configurable (`src/steam_idle/debug_log.py`):**
+  - **Tres niveles de registro** seleccionables en **Configuración → Extras** y directamente en la barra de la pestaña **📜 Registro** (`off` sin archivo, `important` por defecto con eventos clave/errores, y `all` con traza completa en todos los subsistemas incluyendo `worker --debug`, HTTP, CDP, pool de 32 ranuras y capturadores de excepciones).
+  - **Archivo único continuo con líneas en blanco en cada reinicio:** Todo se añade de forma continua a `steam_idle.log` (nunca se sobrescribe) insertando **3 líneas en blanco** y un encabezado de sesión en cada inicio.
+  - **Ocultación automática de secretos** (API key, `sessionid`, `steamLoginSecure`) y barra mejorada en la pestaña **📜 Registro** (abrir archivo/carpeta, ver detalles de depuración en vivo, tamaño del archivo y vaciado).
+
 ## [0.23.1] – 2026-12-14
 
 ### Corregido

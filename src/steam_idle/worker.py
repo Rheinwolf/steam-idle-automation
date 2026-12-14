@@ -66,6 +66,7 @@ def parse_args(argv: Optional[list[str]] = None) -> argparse.Namespace:
     parser.add_argument("--dll", help="path to steam_api64.dll")
     parser.add_argument("--parent-pid", type=int, help="stop when this process exits")
     parser.add_argument("--stop-file", help="stop as soon as this file exists")
+    parser.add_argument("--debug", action="store_true", help="emit verbose DEBUG lines for full trace logging")
     args = parser.parse_args(argv)
     if args.appid <= 0:
         parser.error("--appid must be a positive number")
@@ -173,10 +174,21 @@ def relaunch_with_environment(argv: list[str], appid: int) -> int:
 
 def run(args: argparse.Namespace) -> int:
     appid = args.appid
+    debug = bool(getattr(args, "debug", False))
     endless = args.seconds == 0 and not args.achievements_only
+    if debug:
+        say(
+            appid,
+            f"DEBUG start pid={os.getpid()} seconds={args.seconds:.1f} endless={endless} "
+            f"ach={args.achievements} ach_only={args.achievements_only} "
+            f"ach_max={args.achievements_max} ach_delay={args.achievements_delay} "
+            f"parent_pid={args.parent_pid} stop_file={bool(args.stop_file)}",
+        )
     status(appid, "starting", "duration=endless" if endless else f"duration={format_duration(args.seconds)}")
     try:
         dll = find_dll(args.dll)
+        if debug:
+            say(appid, f"DEBUG dll={dll}")
         steam = Steamworks(dll, log=lambda m: say(appid, m))
     except SteamworksError as exc:
         status(appid, "error", str(exc))
@@ -211,7 +223,12 @@ def run(args: argparse.Namespace) -> int:
         if args.achievements:
             status(appid, "achievements")
             try:
-                on_unlock = (lambda n, planned, name: say(appid, f"Achievement {n}/{planned}: {name}")) if args.achievements_delay > 0 else None
+                if args.achievements_delay > 0:
+                    on_unlock = lambda n, planned, name: say(appid, f"Achievement {n}/{planned}: {name}")
+                elif debug:
+                    on_unlock = lambda n, planned, name: say(appid, f"DEBUG Achievement {n}/{planned}: {name}")
+                else:
+                    on_unlock = None
                 unlocked, total, remaining = steam.unlock_achievements(
                     max_count=args.achievements_max,
                     delay_seconds=args.achievements_delay,
@@ -247,6 +264,8 @@ def run(args: argparse.Namespace) -> int:
                 time.sleep(0.25 if args.achievements_only else 1.0)
             finished = end is not None and time.monotonic() >= end
     finally:
+        if debug:
+            say(appid, f"DEBUG shutdown stop_requested={_stop_requested}")
         steam.shutdown()
     status(appid, "finished" if finished else "stopped")
     return EXIT_OK

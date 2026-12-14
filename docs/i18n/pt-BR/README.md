@@ -6,7 +6,7 @@
 
 Uma pequena ferramenta para Windows com interface gráfica (Python + Tkinter) que percorre a **sua própria** biblioteca Steam e faz o Steam contar tempo de jogo para cada jogo – sem realmente iniciar o jogo.
 
-> ⚠️ **Status: beta (v0.23.1).** Executáveis Windows (instalador e `.exe` portátil), biblioteca local completa, visões gerais de horas e conquistas, ritmo de conquistas e pasta compartilhada prontos. Acabamento e manual completo vêm na v1.0.0 – veja o [Roteiro](#roteiro).
+> ⚠️ **Status: beta (v0.24.0).** Executáveis Windows (instalador e `.exe` portátil), biblioteca local completa, visões gerais de horas e conquistas, ritmo de conquistas e pasta compartilhada prontos. Acabamento e manual completo vêm na v1.0.0 – veja o [Roteiro](#roteiro).
 
 ## O que ela fará
 
@@ -73,6 +73,7 @@ Uma pequena ferramenta para Windows com interface gráfica (Python + Tkinter) qu
 | 0.22.0 | **Destaque + Duplo clique Steam, Fix UTF-8 worker e Varredura 100 %:** Clique destaca a linha, duplo clique abre Steam; corrigido crash `cp1252`; paginação determinística `Released_DESC` sem duplicados + aviso de sessão não bloqueante | ✅ |
 | 0.23.0 | **Mini-Navegador Steam Login e renovação auto 24 h (`steam_login.py`):** Botão `🌐 Steam Login` que captura e valida `sessionid` + `steamLoginSecure` sem F12 + renovação silenciosa 24 h em segundo plano | ✅ |
 | 0.23.1 | **Fix Edge Windows 11 para Mini-Navegador:** Corrige cancelamento precoce (`--edge-skip-compat-layer-relaunch`), monitoramento CDP, encerramento limpo `Browser.close` sem órfãos e redirecionamento à home Steam | ✅ |
+| 0.24.0 | **Log de depuração contínuo (`debug_log.py`):** 3 níveis (**Desativado** / **Apenas importante** / **Tudo** incl. `worker --debug`, HTTP/CDP/pool/exceções) em um `steam_idle.log` contínuo com linhas em branco a cada reinício, ocultação de segredos e barra rápida em **📜 Log** | ✅ |
 | 1.0.0 | Acabamento e manual completo | ⏳ |
 
 ## Aviso legal

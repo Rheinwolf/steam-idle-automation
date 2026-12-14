@@ -29,6 +29,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Callable, Iterable, Optional
 
+from .debug_log import dlog_debug, dlog_info, dlog_warn
+
 STORE_SEARCH_URL = "https://store.steampowered.com/search/results/"
 STORE_APP_URL = "https://store.steampowered.com/app/{appid}/"
 STORE_LICENSES_URL = "https://store.steampowered.com/account/licenses/"
@@ -321,6 +323,7 @@ def search_free_store_page(flt: FreeSearchFilter, start: int = 0, count: int = 1
     url = STORE_SEARCH_URL + "?" + urllib.parse.urlencode(params)
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "application/json"})
     fetch = urllib.request.urlopen if opener is None else opener
+    t0 = time.monotonic()
     try:
         with fetch(req, timeout=20) as resp:  # type: ignore[operator]
             raw = resp.read().decode("utf-8", errors="replace")
@@ -336,6 +339,7 @@ def search_free_store_page(flt: FreeSearchFilter, start: int = 0, count: int = 1
         retryable = exc.code in (408, 429, 500, 502, 503, 504)
         reason = exc.reason
         code = exc.code
+        dlog_debug("free", f"search_free_store_page HTTP {code} ({reason}) start={start} count={count} retry_after={retry_after} ms={(time.monotonic() - t0) * 1000:.0f}")
         try:
             exc.close()
         except Exception:
@@ -347,6 +351,7 @@ def search_free_store_page(flt: FreeSearchFilter, start: int = 0, count: int = 1
             retryable=retryable,
         ) from exc
     except (urllib.error.URLError, TimeoutError, OSError, http.client.HTTPException) as exc:
+        dlog_debug("free", f"search_free_store_page network error start={start}: {exc}")
         raise FreePackagesError(
             f"Could not query Steam Store search: {exc}",
             retryable=True,
@@ -354,9 +359,11 @@ def search_free_store_page(flt: FreeSearchFilter, start: int = 0, count: int = 1
     try:
         payload = json.loads(raw)
     except ValueError as exc:
+        dlog_warn("free", f"search_free_store_page invalid JSON start={start} bytes={len(raw)}")
         raise FreePackagesError("Steam Store search returned invalid JSON.", retryable=True) from exc
     total = int(payload.get("total_count") or 0)
     items = parse_search_results_html(str(payload.get("results_html") or ""))
+    dlog_debug("free", f"search_free_store_page OK start={start} count={count} got={len(items)} total={total} sort={params.get('sort_by', '')} ms={(time.monotonic() - t0) * 1000:.0f}")
     return total, items
 
 
@@ -626,6 +633,7 @@ def stream_all_store_packages(
                     wait_sec = exc.retry_after
                 else:
                     wait_sec = min(60.0, rate_limit_backoff_base * (2 ** min(rl_attempts - 1, 2)))
+                dlog_warn("free", f"Store scan HTTP 429 at offset={offset} (loaded={len(entry.items)}/{entry.total}); backoff={wait_sec:.1f}s attempt={rl_attempts} next_delay={current_delay:.2f}s")
                 wait_with_countdown("rate_limit", wait_sec, rl_attempts)
                 continue
             is_retryable = exc.retryable or any(code in msg for code in ("500", "502", "503", "504", "timed out", "Timeout"))
@@ -633,8 +641,10 @@ def stream_all_store_packages(
                 transient_errors += 1
                 clean_streak = 0
                 wait_sec = min(60.0, transient_backoff_base * (2 ** min(transient_errors - 1, 4)))
+                dlog_warn("free", f"Store scan transient error #{transient_errors} at offset={offset}: {msg}; retry in {wait_sec:.1f}s")
                 wait_with_countdown("retry", wait_sec, transient_errors)
                 continue
+            dlog_warn("free", f"Store scan aborted at offset={offset}: {msg}")
             persist_cache()
             raise
 
@@ -901,24 +911,30 @@ def verify_session(session: SteamWebSession,
         headers={"User-Agent": USER_AGENT, "Referer": "https://store.steampowered.com/"},
     )
     fetch = session.open if opener is None else opener
+    t0 = time.monotonic()
     try:
         with fetch(req, timeout=20) as resp:  # type: ignore[operator]
             final_url = str(getattr(resp, "geturl", lambda: "")())
             if "/login" in final_url.lower():
+                dlog_debug("free", f"verify_session redirected to login ({final_url}) ms={(time.monotonic() - t0) * 1000:.0f}")
                 return False, "redirected to login"
             page = resp.read().decode("utf-8", errors="replace")
     except urllib.error.HTTPError as exc:
+        dlog_debug("free", f"verify_session HTTP {exc.code} ms={(time.monotonic() - t0) * 1000:.0f}")
         return False, f"HTTP {exc.code}"
     except (urllib.error.URLError, TimeoutError, OSError) as exc:
+        dlog_debug("free", f"verify_session network error: {exc}")
         return False, str(exc)
 
     if "account_pulldown" not in page:
+        dlog_debug("free", f"verify_session failed: account_pulldown not found (bytes={len(page)}, final_url={final_url})")
         return False, "not signed in (cookies expired or invalid)"
     sess_m = re.search(r'g_sessionID\s*=\s*"([0-9a-fA-F]+)"', page)
     if sess_m:
         session.sessionid = sess_m.group(1)
     user_m = re.search(r'id="account_pulldown"[^>]*>([^<]+)<', page)
     name = html_mod.unescape(user_m.group(1)).strip() if user_m else "Steam"
+    dlog_debug("free", f"verify_session OK account={name!r} ms={(time.monotonic() - t0) * 1000:.0f}")
     return True, name
 
 
@@ -948,6 +964,7 @@ def resolve_free_subid(appid: int, session: SteamWebSession,
     ``"auth_error"``, ``"rate_limited"``, ``"no_free_sub"``, or ``"error"``.
     """
     fetch = session.open if opener is None else opener
+    t0 = time.monotonic()
     req = urllib.request.Request(
         STORE_APP_URL.format(appid=appid),
         headers={"User-Agent": USER_AGENT, "Referer": "https://store.steampowered.com/"},
@@ -956,19 +973,24 @@ def resolve_free_subid(appid: int, session: SteamWebSession,
         with fetch(req, timeout=20) as resp:  # type: ignore[operator]
             final_url = str(getattr(resp, "geturl", lambda: "")())
             if "/login" in final_url.lower():
+                dlog_debug("free", f"resolve_free_subid appid={appid} -> auth_error (redirected to login)")
                 return None, CLAIM_AUTH_ERROR
             page = resp.read().decode("utf-8", errors="replace")
         if "account_pulldown" not in page and "login_btn_signin" in page.lower():
+            dlog_debug("free", f"resolve_free_subid appid={appid} -> auth_error (not signed in)")
             return None, CLAIM_AUTH_ERROR
         subid, status = extract_free_subid_from_store_html(page)
         if subid is not None or status == CLAIM_OWNED:
+            dlog_debug("free", f"resolve_free_subid appid={appid} -> subid={subid} status={status} (html, ms={(time.monotonic() - t0) * 1000:.0f})")
             return subid, status
     except urllib.error.HTTPError as exc:
+        dlog_debug("free", f"resolve_free_subid appid={appid} HTTP {exc.code}")
         if exc.code == 429:
             return None, CLAIM_RATE_LIMITED
         if exc.code in (401, 403):
             return None, CLAIM_AUTH_ERROR
-    except (urllib.error.URLError, TimeoutError, OSError):
+    except (urllib.error.URLError, TimeoutError, OSError) as exc:
+        dlog_debug("free", f"resolve_free_subid appid={appid} network error: {exc}")
         return None, CLAIM_ERROR
 
     # Fallback: public appdetails JSON (for free DLCs / zero-price packages; skip PC Café licenses)
@@ -987,12 +1009,15 @@ def resolve_free_subid(appid: int, session: SteamWebSession,
                 if sub.get("is_free_license") or sub.get("price_in_cents_with_discount") == 0:
                     pid = sub.get("packageid")
                     if pid:
+                        dlog_debug("free", f"resolve_free_subid appid={appid} -> subid={pid} status=ok (appdetails, ms={(time.monotonic() - t0) * 1000:.0f})")
                         return int(pid), "ok"
     except urllib.error.HTTPError as exc:
+        dlog_debug("free", f"resolve_free_subid appdetails appid={appid} HTTP {exc.code}")
         if exc.code == 429:
             return None, CLAIM_RATE_LIMITED
-    except (urllib.error.URLError, ValueError, TimeoutError, OSError):
-        pass
+    except (urllib.error.URLError, ValueError, TimeoutError, OSError) as exc:
+        dlog_debug("free", f"resolve_free_subid appdetails appid={appid} error: {exc}")
+    dlog_debug("free", f"resolve_free_subid appid={appid} -> no_free_sub (ms={(time.monotonic() - t0) * 1000:.0f})")
     return None, "no_free_sub"
 
 
@@ -1089,12 +1114,15 @@ def _interpret_claim_response(body: str, http_code: int = 200, final_url: str = 
 def claim_free_license(subid: int, session: SteamWebSession,
                        opener: Optional[Callable[..., object]] = None) -> tuple[str, str]:
     """Claim one free package ``subid`` using the CookieJar-backed Steam web session."""
+    t0 = time.monotonic()
     status, detail = _claim_free_license_once(subid, session, opener=opener)
     if status == CLAIM_AUTH_ERROR and opener is None and session.is_configured:
         # Verify whether Steam merely rotated sessionid or had a transient redirect before declaring expiry
+        dlog_debug("free", f"claim_free_license subid={subid} got auth_error ({detail}); re-verifying session before giving up")
         ok_sess, _info = verify_session(session)
         if ok_sess:
-            return _claim_free_license_once(subid, session, opener=None)
+            status, detail = _claim_free_license_once(subid, session, opener=None)
+    dlog_debug("free", f"claim_free_license subid={subid} -> status={status} detail={detail!r} ms={(time.monotonic() - t0) * 1000:.0f}")
     return status, detail
 
 
@@ -1284,6 +1312,7 @@ def claim_free_batch(
             on_progress(stats, current)
 
     def emit(item: FreeItem, status: str, detail: str) -> None:
+        dlog_debug("free", f"claim item={item.display_name!r} appid={item.appid} subid={item.subid} -> {status} ({detail})")
         if on_item_event is not None:
             on_item_event(item, status, detail)
 
@@ -1559,6 +1588,7 @@ def probe_cooldown_ready(
                 pass
 
     def emit(item: FreeItem, status: str, detail: str) -> None:
+        dlog_debug("free", f"cooldown_probe item={item.display_name!r} appid={item.appid} subid={item.subid} -> {status} ({detail})")
         if on_item_event is not None:
             on_item_event(item, status, detail)
 

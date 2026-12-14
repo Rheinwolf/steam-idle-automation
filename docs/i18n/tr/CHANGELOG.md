@@ -4,6 +4,14 @@
 
 Bu projedeki tüm önemli değişiklikler bu dosyada belgelenir. Biçim [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) standardını izler ve proje [Anlamsal Sürümleme](https://semver.org/lang/tr/) kullanır.
 
+## [0.24.0] – 2026-12-14
+
+### Eklendi
+- **Ayarlanabilir sürekli hata ayıklama günlüğü (`src/steam_idle/debug_log.py`):**
+  - **Üç günlük seviyesi** (**Ayarlar → Ekstralar** ve doğrudan **📜 Günlük** sekmesi araç çubuğundan seçilebilir): `off` (dosya yok), `important` (varsayılan — önemli olaylar/hatalar) ve `all` (`worker --debug`, HTTP, CDP, 32 slot havuzu ve çökme kancaları dahil tam izleme).
+  - **Her yeniden başlatmada boş satırlarla devam eden tek dosya:** Tüm kayıtlar `steam_idle.log` dosyasına üzerine yazmadan sürekli eklenir; her açılışta **3 boş satır** ve oturum başlığı eklenir.
+  - **Otomatik gizli bilgi sansürleme** (API anahtarı, `sessionid`, `steamLoginSecure`) ve gelişmiş **📜 Günlük** araç çubuğu (dosyayı/klasörü aç, canlı debug satırlarını göster, boyut bilgisi, temizle).
+
 ## [0.23.1] – 2026-12-14
 
 ### Düzeltildi

@@ -4,6 +4,18 @@
 
 Alle wichtigen Änderungen an diesem Projekt werden in dieser Datei dokumentiert. Das Format folgt [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), und das Projekt verwendet [Semantic Versioning](https://semver.org/lang/de/).
 
+## [0.24.0] – 2026-12-14
+
+### Hinzugefügt
+- **Einstellbares fortlaufendes Debug-Protokoll (`src/steam_idle/debug_log.py`):**
+  - **Drei Log-Stufen** wählbar unter **Einstellungen → Extras** sowie direkt in der Schnell-Toolbar im **📜 Protokoll**-Tab (wirkt sofort und wird in `config.json` gespeichert):
+    - **Aus (`off`):** Schreibt überhaupt nichts auf die Festplatte (es wird keine Log-Datei angelegt).
+    - **Nur Wichtiges (`important`, Standard):** Protokolliert Sitzungsstart/-ende, Einstellungs- & Speicherort-Änderungen, Bibliotheks-Ladevorgänge, Start/Stop/Standby/Zusammenfassungen, Warnungen, Fehler sowie unbehandelte Abstürze.
+    - **Komplett ALLES (`all`):** Vollständiges Diagnose-Log über alle Subsysteme (`app`, `config`, `ui`, `lib`, `sched`, `pool`, `worker --debug`, `login`-CDP, `free`-Store-HTTP/Retries/429/SubID/Claim/Cooldown-Tests, `cleanup`, `crash`/`tk`-Exception-Hooks).
+  - **Eine fortlaufende Datei mit Leerzeilen bei jedem Neustart:** Alle Einträge werden fortlaufend an `steam_idle.log` angehängt (niemals überschrieben); jeder Neustart fügt **3 Leerzeilen** und ein klares Sitzungs-Banner (Version, PID, OS, Python, Log-Stufe, Datenordner) ein.
+  - **Automatische Schwärzung von Geheimnissen:** Steam-Web-API-Keys, `sessionid`, `steamLoginSecure` und rohe Steam-Tokens werden vor dem Schreiben und Anzeigen immer automatisch durch `<REDACTED>` ersetzt.
+  - **Erweiterter 📜 Protokoll-Tab:** Live-Level-Auswahl, optionale Checkbox **Debug-Details hier anzeigen**, Live-Dateipfad & Dateigröße sowie Ein-Klick-Buttons **📄 Log-Datei öffnen**, **📂 Ordner öffnen**, **🧹 Fenster leeren** und **🗑 Datei leeren**.
+
 ## [0.23.1] – 2026-12-14
 
 ### Behoben

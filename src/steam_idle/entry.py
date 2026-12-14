@@ -34,7 +34,15 @@ def main() -> None:
             sys.exit(1)
     from steam_idle.app import main as app_main
 
-    app_main()
+    try:
+        app_main()
+    except Exception as exc:
+        try:
+            from steam_idle.debug_log import dlog_error
+            dlog_error("crash", f"Fatal unhandled GUI error: {exc}", exc_info=True)
+        except Exception:
+            pass
+        raise
 
 
 if __name__ == "__main__":

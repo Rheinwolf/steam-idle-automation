@@ -2,6 +2,18 @@
 
 All notable changes to this project are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.24.0] – 2026-12-14
+
+### Added
+- **Configurable Continuous Debug Logging (`src/steam_idle/debug_log.py`):**
+  - **Three log levels** selectable in **Settings → Extras** and directly in the **📜 Log** tab toolbar (takes effect immediately and persists in `config.json`):
+    - **Off (`off`):** Writes nothing to disk at all (zero log file created).
+    - **Important only (`important`, default):** Records session start/end, settings/storage changes, library loads, starts/stops/standby/summaries, warnings, errors, and uncaught exceptions.
+    - **Everything (`all`):** Full diagnostic trace across every subsystem (`app`, `config`, `ui`, `lib`, `sched`, `pool`, `worker --debug`, `login` CDP, `free` Store HTTP/retries/429/SubID/claim/cooldown probes, `cleanup`, `crash`/`tk` exception hooks).
+  - **Single continuous file with blank-line session breaks:** All logs append continuously to `steam_idle.log` (never overwritten on restart); every new launch inserts **3 blank lines** and a clear session banner (version, PID, OS, Python, level, data folder).
+  - **Automatic secret redaction:** Steam Web API keys, `sessionid`, `steamLoginSecure`, and raw Steam tokens are always scrubbed (`<REDACTED>`) before writing to disk or displaying in the UI.
+  - **Upgraded 📜 Log tab toolbar:** Live level switcher, optional **Show debug details here** checkbox (for watching `[DEBUG/...]` traces in-window), live file path & size display, plus one-click **📄 Open log file**, **📂 Open folder**, **🧹 Clear window**, and **🗑 Clear file** buttons.
+
 ## [0.23.1] – 2026-12-14
 
 ### Fixed
