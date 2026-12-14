@@ -4,6 +4,16 @@
 
 Alle wichtigen Änderungen an diesem Projekt werden in dieser Datei dokumentiert. Das Format folgt [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), und das Projekt verwendet [Semantic Versioning](https://semver.org/lang/de/).
 
+## [0.26.2] – 2026-12-14
+
+### Behoben
+- **Fehlgeschlagene Zufalls- & Cooldown-Probes kehren sofort auf ihren Originalplatz zurück (keine hängenden grünen Zeilen mehr) (`src/steam_idle/freepackages.py`, `src/steam_idle/app.py`):**
+  - Bisher setzten fehlgeschlagene Zufalls-Kontrolltests in `run_deep_sanity_probe()` den Status auf `CLAIM_CLAIMING` (grün oben angepinnt) und räumten ihn bei Fehlschlag nicht wieder auf, sodass sich abgelehnte Zufalls-Probes dauerhaft oben in der Liste stapelten.
+  - Fehlgeschlagene Zufalls-Kontrolltests (`CLAIM_ERROR` / `CLAIM_RATE_LIMITED`) sowie fehlgeschlagene Hintergrund-Cooldown-Probes setzen ihren Status jetzt sofort auf `waiting` zurück und springen wieder exakt an ihren ursprünglichen sortierten Platz (`○ Wartet`).
+  - Eine Race-Condition zwischen Worker- und UI-Thread in `_upsert_free_row(..., update_state=False)` wurde behoben, und beim Neustart nach Cooldown oder Stoppen werden alle übrigen `CLAIM_CHECKING`-/ `CLAIM_CLAIMING`-Reste automatisch bereinigt.
+- **Klarere Statusfarben in der Free-Packages-Tabelle (`src/steam_idle/app.py`):**
+  - **Bernstein/Gelb (`#f0b429`)** markiert laufende Anfragen (`⏳ Prüfe…` / `▶ Füge hinzu…`), während **Grün (`#a4d007`)** ausschließlich für **tatsächlich hinzugefügte Pakete** (`✔ Hinzugefügt`) verwendet wird.
+
 ## [0.26.1] – 2026-12-14
 
 ### Verbessert

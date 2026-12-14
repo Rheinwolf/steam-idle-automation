@@ -4,6 +4,16 @@
 
 Bu projedeki tüm önemli değişiklikler bu dosyada belgelenir. Biçim [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) standardını izler ve proje [Anlamsal Sürümleme](https://semver.org/lang/tr/) kullanır.
 
+## [0.26.2] – 2026-12-14
+
+### Düzeltildi
+- **Başarısız rastgele ve bekleme süresi (cooldown) yoklamaları anında orijinal sırasına döner (takılı kalan yeşil satırlar giderildi) (`src/steam_idle/freepackages.py`, `src/steam_idle/app.py`):**
+  - Daha önce `run_deep_sanity_probe()` içindeki rastgele yoklamalar başarısız olduğunda `CLAIM_CLAIMING` durumunda (üstte yeşil olarak sabitlenmiş) kalıyor ve listenin en üstünde birikiyordu.
+  - Artık başarısız rastgele yoklamalar (`CLAIM_ERROR` / `CLAIM_RATE_LIMITED`) ve arka plan cooldown yoklamaları anında `waiting` yayarak her paketi tam olarak orijinal sıralı konumuna (`○ Bekliyor`) geri döndürür.
+  - `_upsert_free_row(..., update_state=False)` içindeki iş parçacığı-arayüz yarış durumu giderildi; cooldown sonrası yeniden başlatmada veya durdurmada kalan `CLAIM_CHECKING` / `CLAIM_CLAIMING` durumları otomatik temizlenir.
+- **Free Packages tablosunda daha net durum renkleri (`src/steam_idle/app.py`):**
+  - **Kehribar (`#f0b429`)** artık devam eden istekleri (`⏳ Kontrol…` / `▶ Ekleniyor…`) gösterirken, **Yeşil (`#a4d007`)** yalnızca **gerçekten eklenen** paketler (`✔ Eklendi`) için kullanılır.
+
 ## [0.26.1] – 2026-12-14
 
 ### İyileştirildi

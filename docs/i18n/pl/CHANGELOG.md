@@ -4,6 +4,16 @@
 
 Wszystkie istotne zmiany w tym projekcie są dokumentowane w tym pliku. Format jest zgodny z [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), a projekt stosuje [wersjonowanie semantyczne](https://semver.org/lang/pl/).
 
+## [0.26.2] – 2026-12-14
+
+### Naprawiono
+- **Nieudane losowe testy i sondy cooldownu natychmiast wracają na swoje oryginalne miejsce (koniec z zablokowanymi zielonymi wierszami) (`src/steam_idle/freepackages.py`, `src/steam_idle/app.py`):**
+  - Wcześniej losowe sondy w `run_deep_sanity_probe()` ustawiały status `CLAIM_CLAIMING` (przypięte na górze na zielono) i nie resetowały go po niepowodzeniu, przez co odrzucone pakiety gromadziły się na szczycie listy.
+  - Teraz nieudane losowe sondy (`CLAIM_ERROR` / `CLAIM_RATE_LIMITED`) oraz sondy cooldownu w tle natychmiast emitują `waiting`, przywracając każdy pakiet dokładnie na jego pierwotną posortowaną pozycję (`○ Oczekuje`).
+  - Wyeliminowano wyścig między wątkiem roboczym a interfejsem w `_upsert_free_row(..., update_state=False)` oraz dodano czyszczenie pozostałych stanów `CLAIM_CHECKING` / `CLAIM_CLAIMING` po wznowieniu z cooldownu lub zatrzymaniu.
+- **Czytelniejsze kolory statusów w tabeli Free Packages (`src/steam_idle/app.py`):**
+  - **Bursztynowy (`#f0b429`)** oznacza teraz aktywne żądania (`⏳ Sprawdzanie…` / `▶ Dodawanie…`), natomiast **Zielony (`#a4d007`)** jest zarezerwowany wyłącznie dla pakietów **faktycznie dodanych** (`✔ Dodano`).
+
 ## [0.26.1] – 2026-12-14
 
 ### Ulepszono

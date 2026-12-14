@@ -61,6 +61,7 @@ CARD = "#22344a"
 FIELD = "#32465e"
 ACCENT = "#66c0f4"
 GREEN = "#a4d007"
+AMBER = "#f0b429"
 RED = "#d9534f"
 TEXT = "#e3eaf0"
 MUTED = "#8f98a0"
@@ -603,8 +604,8 @@ class App:
             on_activate=self._on_free_row_activate,
             on_context_menu=self._on_free_row_context_menu,
         )
-        self.free_vtable.tag_configure("running", foreground=GREEN)
-        self.free_vtable.tag_configure("done", foreground=ACCENT)
+        self.free_vtable.tag_configure("running", foreground=AMBER)
+        self.free_vtable.tag_configure("done", foreground=GREEN)
         self.free_vtable.tag_configure("warn", foreground=RED)
         self.free_vtable.tag_configure("muted", foreground=MUTED)
         self.free_vtable.frame.grid(row=4, column=0, sticky="nsew")
@@ -2612,10 +2613,15 @@ class App:
         return (f"{index + 1:,}", item.display_name, id_str, ach_str, src_str, st_label, detail), tags
 
     def _upsert_free_row(self, item: FreeItem, status_code: str, detail: str = "",
-                         at_top: bool = False, scroll_into_view: bool = False) -> None:
+                         at_top: bool = False, scroll_into_view: bool = False,
+                         update_state: bool = True) -> None:
         key = item.key
         with self._free_lock:
-            self._free_item_states[key] = (status_code, detail)
+            if update_state:
+                self._free_item_states[key] = (status_code, detail)
+            elif self._free_item_states.get(key) != (status_code, detail):
+                # State was already superseded or reset to "waiting" by the worker thread; skip stale UI paint.
+                return
         if status_code in (CLAIM_OK, CLAIM_OWNED, CLAIM_SKIPPED):
             self._invalidate_owned_cache(include_steam=False)
         self.free_vtable.upsert_by_key(
@@ -3445,6 +3451,11 @@ class App:
                 last_rejected: list[FreeItem] = []
 
                 def on_item(item: FreeItem, st_code: str, detail: str) -> None:
+                    if st_code == "waiting":
+                        with self._free_lock:
+                            self._free_item_states.pop(item.key, None)
+                        self._schedule_free_table_render(force=True)
+                        return
                     with self._free_lock:
                         self._free_item_states[item.key] = (st_code, detail)
                     if st_code == CLAIM_OK:
@@ -3461,6 +3472,7 @@ class App:
                     ui(lambda it=item, sc=st_code, dt=detail: self._upsert_free_row(
                         it, sc, dt, at_top=(sc in (CLAIM_CHECKING, CLAIM_CLAIMING)),
                         scroll_into_view=(sc in (CLAIM_CHECKING, CLAIM_CLAIMING, CLAIM_OK, CLAIM_RATE_LIMITED)),
+                        update_state=False,
                     ))
 
                 # Stage 1: Claim free packages continuously from the live-sorted full catalog!
@@ -3484,7 +3496,7 @@ class App:
                         self.log(t("free_restarting_from_front"))
                         with self._free_lock:
                             for k, (st_c, _d) in list(self._free_item_states.items()):
-                                if st_c in (CLAIM_RATE_LIMITED, CLAIM_ERROR):
+                                if st_c in (CLAIM_RATE_LIMITED, CLAIM_ERROR, CLAIM_CHECKING, CLAIM_CLAIMING):
                                     self._free_item_states.pop(k, None)
                         self._schedule_free_table_render(force=True)
                         restarted_after_cooldown = False
@@ -3693,6 +3705,7 @@ class App:
                 # Prefer items without prior individual failures first so a broken/region-locked item
                 # (like a 1x-failed package) never blocks cooldown detection!
                 ordered_rejected = sorted(last_rejected, key=lambda it: history.fail_counts.get(it.key, 0))
+                top_rejected_keys = {it.key for it in ordered_rejected}
                 for it in ordered_rejected:
                     if it.key not in probe_keys:
                         probe_candidates.append(it)
@@ -3780,6 +3793,10 @@ class App:
                         if outcome == "exhausted":
                             exhausted = True
                             break
+                        # If a random background probe from deep in the catalog failed during cooldown,
+                        # immediately return it to its original rank instead of pinning it at the top!
+                        if p_item is not None and p_item.key not in top_rejected_keys:
+                            on_item(p_item, "waiting", "")
                         cooldown_reason = p_detail or cooldown_reason
                         next_probe_at = time.monotonic() + probe_interval
 
@@ -3809,6 +3826,10 @@ class App:
                     pass
 
             def _finish():
+                with self._free_lock:
+                    for k, (st_c, _d) in list(self._free_item_states.items()):
+                        if st_c in (CLAIM_CHECKING, CLAIM_CLAIMING):
+                            self._free_item_states.pop(k, None)
                 self.pipeline_active = False
                 self._free_eta_last_tick = None
                 self._update_controls()

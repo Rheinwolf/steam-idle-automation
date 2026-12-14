@@ -17,6 +17,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 from steam_idle.config import Settings, load_settings, save_settings
 from steam_idle.freepackages import (
     CLAIM_AUTH_ERROR,
+    CLAIM_CHECKING,
+    CLAIM_CLAIMING,
     CLAIM_ERROR,
     CLAIM_OK,
     CLAIM_OWNED,
@@ -1032,11 +1034,13 @@ class FreePackagesTests(unittest.TestCase):
             pool = [it for it in catalog if it.subid not in history.subids and it.key not in exclude]
             return pool[min(15, len(pool) - 1)] if pool else None
 
+        last_event_by_key: dict[str, str] = {}
         stats = claim_free_batch(
             preset_filter("all"), session, set(), set(), history,
             item_provider=provider, deep_probe_provider=deep_probe,
             use_store_search=False, batch_size=0, request_delay=0.0,
             max_item_rejections=3,
+            on_item_event=lambda it, st, _d: last_event_by_key.__setitem__(it.key, st),
             claim_fn=lambda *_: (CLAIM_ERROR, "HTTP 500"),
         )
         self.assertTrue(stats.rate_limited)
@@ -1045,6 +1049,10 @@ class FreePackagesTests(unittest.TestCase):
         self.assertEqual(history.skipped, {})
         self.assertEqual(history.fail_counts, {})
         self.assertEqual(history.subids, set())
+        # Failed random sanity probes MUST reset to "waiting" (NEVER stay stuck in CLAIM_CLAIMING!)
+        for k, final_st in last_event_by_key.items():
+            self.assertNotEqual(final_st, CLAIM_CLAIMING, f"Probe {k} left stuck in CLAIM_CLAIMING!")
+        self.assertIn("waiting", last_event_by_key.values())
 
     def test_random_sanity_probe_recovers_when_first_random_pick_is_also_blocked(self) -> None:
         """Even if random probe #1 unluckily picks ANOTHER blocked package, probe #2 picks a fresh one and succeeds."""
@@ -1090,6 +1098,51 @@ class FreePackagesTests(unittest.TestCase):
         for b in broken_top:
             self.assertIn(b.key, history.skipped)
             self.assertEqual(history.skipped[b.key].category, SKIP_CAT_REJECTED)
+
+    def test_failed_random_probe_on_explicit_rate_limit_resets_to_waiting(self) -> None:
+        """If a random sanity probe gets CLAIM_RATE_LIMITED (HTTP 429), it MUST emit 'waiting' so it returns to rank."""
+        session = SteamWebSession("s", "l")
+        history = ClaimedHistory()
+        catalog = [FreeItem(appid=400 + i, subid=8000 + i, name=f"Pkg #{i}") for i in range(1, 15)]
+
+        def provider(attempted: set[str]):
+            for it in catalog:
+                if it.subid in history.subids or it.key in attempted:
+                    continue
+                return it
+            return None
+
+        picked: list[str] = []
+
+        def deep_probe(exclude: set[str]):
+            for it in reversed(catalog):
+                if it.subid not in history.subids and it.key not in exclude:
+                    picked.append(it.key)
+                    return it
+            return None
+
+        events_by_key: dict[str, list[str]] = {}
+
+        def on_ev(it: FreeItem, st: str, _d: str) -> None:
+            events_by_key.setdefault(it.key, []).append(st)
+
+        def fake_claim(sid: int, _s: SteamWebSession) -> tuple[str, str]:
+            # Top 3 items fail with HTTP 500 -> triggers random probe -> probe returns explicit HTTP 429
+            if sid >= 8010:
+                return CLAIM_RATE_LIMITED, "HTTP 429"
+            return CLAIM_ERROR, "HTTP 500"
+
+        stats = claim_free_batch(
+            preset_filter("all"), session, set(), set(), history,
+            item_provider=provider, deep_probe_provider=deep_probe,
+            use_store_search=False, batch_size=0, request_delay=0.0,
+            max_item_rejections=3, on_item_event=on_ev, claim_fn=fake_claim,
+        )
+        self.assertTrue(stats.rate_limited)
+        self.assertEqual(len(picked), 1)
+        self.assertEqual(events_by_key[picked[0]][-1], "waiting")
+        self.assertNotIn(CLAIM_CLAIMING, [evs[-1] for evs in events_by_key.values()])
+
 
 
 if __name__ == "__main__":
