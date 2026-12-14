@@ -4,6 +4,14 @@
 
 Bu projedeki tüm önemli değişiklikler bu dosyada belgelenir. Biçim [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) standardını izler ve proje [Anlamsal Sürümleme](https://semver.org/lang/tr/) kullanır.
 
+## [0.25.0] – 2026-12-14
+
+### Eklendi
+- **3 doğrulanmış reddedilmeden sonra alınamayan ücretsiz paketleri otomatik atlama (`src/steam_idle/freepackages.py`):**
+  - Tek bir paket gerçek bekleme süresi dışında 3 kez reddedilirse (sonraki paketin eklenmesiyle doğrulanır, örn. bölge kısıtlaması `HTTP 500`, **Ayarlar → Free Packages** altında ayarlanabilir), otomatik atlanır ve bekleme testleri dönerek takılmayı önler.
+- **«Eklendi» altında tıklanabilir «X atlandı ↗» bağlantısı (`src/steam_idle/app.py`):**
+  - Atlanan tüm paketleri neden, kategori, arama, çift tıklamayla Steam sayfası ve **↻ Yeniden dene** düğmeleriyle gösterir.
+
 ## [0.24.0] – 2026-12-14
 
 ### Eklendi

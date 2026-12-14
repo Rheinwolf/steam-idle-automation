@@ -4,6 +4,16 @@
 
 Alle wichtigen Änderungen an diesem Projekt werden in dieser Datei dokumentiert. Das Format folgt [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), und das Projekt verwendet [Semantic Versioning](https://semver.org/lang/de/).
 
+## [0.25.0] – 2026-12-14
+
+### Hinzugefügt
+- **Automatisches Überspringen nicht einlösbarer / regional gesperrter Free Packages nach 3 bestätigten Ablehnungen (`src/steam_idle/freepackages.py`):**
+  - Wird ein einzelnes kostenloses Paket **3×** (einstellbar unter **Einstellungen → Free Packages → Auto-Überspringen ab Fehlern**, `0 = aus`) einzeln von Steam abgelehnt (z. B. `HTTP 500` wegen Regions- oder Altersbeschränkung), wird es automatisch übersprungen und in `claimed_free.json` vermerkt, damit es die Warteschlange nicht mehr blockiert.
+  - **100 % Cooldown-sicher:** Fehlversuche werden **nur** gezählt, wenn danach im selben Lauf ein anderer Claim erfolgreich ist (`CLAIM_OK`), also garantiert kein 50/Std.-Cooldown aktiv ist – gültige Spiele während eines echten Cooldowns werden niemals fälschlich übersprungen. Zusätzlich rotieren die Cooldown-Probes an bereits fehlgeschlagenen Paketen vorbei.
+- **Klickbares „X übersprungen ↗“ mit Detail-Dialog direkt unter „Hinzugefügt“ (`src/steam_idle/app.py`):**
+  - Ein Klick auf **`X übersprungen ↗`** öffnet eine durchsuchbare Übersicht mit Kategorie-Filter (**✖ Abgelehnt (3×)**, **🔒 Basisspiel fehlt**, **– Keine freie SubID**, **● Bereits vorhanden**), genauem Grund/Detail und Zeitpunkt.
+  - Enthält **Doppelklick / `Enter`** zum direkten Öffnen der Steam-Store-Seite sowie die Buttons **↻ Ausgewähltes erneut versuchen** und **↻ Alle abgelehnten erneut versuchen**.
+
 ## [0.24.0] – 2026-12-14
 
 ### Hinzugefügt

@@ -659,6 +659,250 @@ class FreePackagesTests(unittest.TestCase):
             self.assertEqual(seen_sort_keys, ["Released_DESC", "Released_DESC"])
             self.assertEqual(cache.achievements[701], 99)
 
+    def test_single_unclaimable_item_auto_skipped_after_three_confirmed_rejections(self) -> None:
+        """Exact Easy Quiz scenario: 1 broken/region-locked game fails 3x while working games succeed."""
+        from steam_idle.freepackages import SKIP_CAT_REJECTED
+
+        session = SteamWebSession("s", "l")
+        history = ClaimedHistory()
+        catalog = [
+            FreeItem(appid=100, subid=650847, name="Easy Quiz - This One Is Free"),
+            FreeItem(appid=101, subid=1001, name="EAT THE RICH"),
+            FreeItem(appid=102, subid=1002, name="Endless Furry Ping-Pong"),
+            FreeItem(appid=103, subid=1003, name="Geobeast"),
+            FreeItem(appid=104, subid=1004, name="God of Fortune"),
+        ]
+        calls: list[int] = []
+
+        def provider(attempted: set[str]):
+            for it in catalog:
+                if it.subid in history.subids or it.appid in history.appids or it.key in attempted:
+                    continue
+                return it
+            return None
+
+        def fake_claim(subid: int, _sess):
+            calls.append(subid)
+            if subid == 650847:
+                return CLAIM_ERROR, "HTTP 500 (Steam rejected – possible cooldown)"
+            return CLAIM_OK, "added"
+
+        stats = claim_free_batch(
+            preset_filter("all"), session, set(), set(), history,
+            item_provider=provider, use_store_search=False,
+            batch_size=0, request_delay=0.0, max_item_rejections=3,
+            claim_fn=fake_claim,
+        )
+        self.assertFalse(stats.rate_limited)
+        self.assertEqual(stats.claimed, 4)
+        self.assertEqual(stats.skipped, 1)
+        # Easy Quiz tried 3 times interleaved with working games, then auto-skipped!
+        self.assertEqual(calls.count(650847), 3)
+        self.assertIn(650847, history.subids)
+        self.assertIn("app:100", history.skipped)
+        entry = history.skipped["app:100"]
+        self.assertEqual(entry.category, SKIP_CAT_REJECTED)
+        self.assertEqual(entry.attempts, 3)
+        self.assertIn("HTTP 500", entry.reason)
+        self.assertEqual(stats.rejected_items, [])
+        self.assertNotIn("app:100", history.fail_counts)
+
+    def test_transient_single_error_succeeds_on_retry_and_clears_fail_count(self) -> None:
+        session = SteamWebSession("s", "l")
+        history = ClaimedHistory()
+        queue = [
+            FreeItem(appid=10, subid=5010, name="Flaky Once"),
+            FreeItem(appid=11, subid=5011, name="Steady A"),
+            FreeItem(appid=12, subid=5012, name="Steady B"),
+        ]
+        flaky_attempts = [0]
+
+        def fake_claim(subid: int, _sess):
+            if subid == 5010:
+                flaky_attempts[0] += 1
+                if flaky_attempts[0] == 1:
+                    return CLAIM_ERROR, "HTTP 500"
+            return CLAIM_OK, "added"
+
+        stats = claim_free_batch(
+            preset_filter("all"), session, set(), set(), history,
+            preloaded_items=queue, use_store_search=False,
+            batch_size=10, request_delay=0.0, max_item_rejections=3,
+            claim_fn=fake_claim,
+        )
+        self.assertEqual(flaky_attempts[0], 2)
+        self.assertEqual(stats.claimed, 3)
+        self.assertEqual(stats.skipped, 0)
+        self.assertEqual(history.skipped, {})
+        self.assertEqual(history.fail_counts, {})
+        self.assertEqual(history.subids, {5010, 5011, 5012})
+
+    def test_real_cooldown_never_increments_fail_counts_or_falsely_skips(self) -> None:
+        """Repeated 3-error cooldown passes (e.g. 1-min cooldown) must NEVER falsely skip valid games."""
+        session = SteamWebSession("s", "l")
+        history = ClaimedHistory()
+        queue = [
+            FreeItem(appid=1, subid=101, name="Kicking Upwards"),
+            FreeItem(appid=2, subid=102, name="Koruxa- IDLE RPG"),
+            FreeItem(appid=3, subid=103, name="LaVonne's Bouncing Idle"),
+            FreeItem(appid=4, subid=104, name="Valid Next"),
+        ]
+        for _ in range(5):
+            stats = claim_free_batch(
+                preset_filter("all"), session, set(), set(), history,
+                preloaded_items=queue, use_store_search=False,
+                batch_size=0, request_delay=0.0, max_item_rejections=3,
+                claim_fn=lambda *_: (CLAIM_ERROR, "HTTP 500"),
+            )
+            self.assertTrue(stats.rate_limited)
+            self.assertEqual(stats.skipped, 0)
+            self.assertEqual(history.skipped, {})
+            self.assertEqual(history.fail_counts, {})
+            self.assertEqual(history.subids, set())
+            self.assertEqual([it.subid for it in queue], [101, 102, 103, 104])
+
+    def test_cross_batch_rolling_slot_skips_after_three_passes(self) -> None:
+        """If only 1 rolling slot opens per pass after Easy Quiz fails, fail_counts persists across passes."""
+        from steam_idle.freepackages import SKIP_CAT_REJECTED
+
+        session = SteamWebSession("s", "l")
+        with tempfile.TemporaryDirectory() as tmp:
+            hist_path = Path(tmp) / "claimed_free.json"
+            catalog = [
+                FreeItem(appid=200, subid=650847, name="Easy Quiz"),
+                FreeItem(appid=201, subid=2001, name="Slot 1 Game"),
+                FreeItem(appid=202, subid=2002, name="Slot 2 Game"),
+                FreeItem(appid=203, subid=2003, name="Slot 3 Game"),
+                FreeItem(appid=204, subid=2004, name="Cooldown A"),
+                FreeItem(appid=205, subid=2005, name="Cooldown B"),
+                FreeItem(appid=206, subid=2006, name="Cooldown C"),
+            ]
+            for pass_idx, allowed_sub in enumerate((2001, 2002, 2003), start=1):
+                history = load_claimed(hist_path)
+
+                def provider(attempted: set[str], h=history):
+                    for it in catalog:
+                        if it.subid in h.subids or it.appid in h.appids or it.key in attempted:
+                            continue
+                        return it
+                    return None
+
+                def claim_one(subid: int, _sess, ok_sub=allowed_sub):
+                    if subid == ok_sub:
+                        return CLAIM_OK, "added"
+                    return CLAIM_ERROR, "HTTP 500"
+
+                stats = claim_free_batch(
+                    preset_filter("all"), session, set(), set(), history,
+                    item_provider=provider, use_store_search=False,
+                    batch_size=0, request_delay=0.0, max_item_rejections=3,
+                    save_history=lambda h: save_claimed(h, hist_path),
+                    claim_fn=claim_one,
+                )
+                self.assertEqual(stats.claimed, 1)
+                reloaded = load_claimed(hist_path)
+                if pass_idx < 3:
+                    self.assertEqual(reloaded.fail_counts.get("app:200"), pass_idx)
+                    self.assertNotIn("app:200", reloaded.skipped)
+                else:
+                    self.assertIn("app:200", reloaded.skipped)
+                    self.assertEqual(reloaded.skipped["app:200"].category, SKIP_CAT_REJECTED)
+                    self.assertNotIn("app:200", reloaded.fail_counts)
+
+    def test_claimed_history_skipped_roundtrip_legacy_compat_and_unskip(self) -> None:
+        from steam_idle.freepackages import SKIP_CAT_BASE_GAME, SKIP_CAT_REJECTED
+
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / "claimed_free.json"
+            # Legacy v0.24 file (no 'skipped' or 'fail_counts' keys)
+            p.write_text('{"subids": [10], "appids": [20]}\n', encoding="utf-8")
+            legacy = load_claimed(p)
+            self.assertEqual(legacy.subids, {10})
+            self.assertEqual(legacy.appids, {20})
+            self.assertEqual(legacy.skipped, {})
+            self.assertEqual(legacy.fail_counts, {})
+
+            # Record skipped entries & fail_counts, roundtrip, then unskip
+            it_rej = FreeItem(appid=301, subid=401, name="Region Locked")
+            it_dlc = FreeItem(appid=302, subid=402, name="Free DLC")
+            legacy.record_skipped(it_rej, "3× rejected (HTTP 500)", category=SKIP_CAT_REJECTED, attempts=3)
+            legacy.record_skipped(it_dlc, "base game required (code 24)")
+            legacy.fail_counts["app:999"] = 2
+            save_claimed(legacy, p)
+
+            loaded = load_claimed(p)
+            self.assertEqual(len(loaded.skipped), 2)
+            self.assertEqual(loaded.skipped["app:301"].category, SKIP_CAT_REJECTED)
+            self.assertEqual(loaded.skipped["app:301"].attempts, 3)
+            self.assertEqual(loaded.skipped["app:302"].category, SKIP_CAT_BASE_GAME)
+            self.assertEqual(loaded.fail_counts, {"app:999": 2})
+
+            # Unskip only rejected items -> DLC stays skipped, rejected item re-enabled!
+            n = loaded.unskip_category(SKIP_CAT_REJECTED)
+            self.assertEqual(n, 1)
+            self.assertNotIn("app:301", loaded.skipped)
+            self.assertNotIn(401, loaded.subids)
+            self.assertNotIn(301, loaded.appids)
+            self.assertIn("app:302", loaded.skipped)
+
+            # Settings free_max_item_rejections roundtrip & clamping
+            cfg_path = Path(tmp) / "config.json"
+            save_settings(Settings(free_max_item_rejections=99), cfg_path)
+            self.assertEqual(load_settings(cfg_path).free_max_item_rejections, 20)
+            save_settings(Settings(free_max_item_rejections=0), cfg_path)
+            self.assertEqual(load_settings(cfg_path).free_max_item_rejections, 0)
+
+    def test_gui_clickable_skipped_dialog_isolated(self) -> None:
+        import os
+        if sys.platform != "win32" and not os.environ.get("DISPLAY"):
+            self.skipTest("No display available for Tk smoke test")
+        import tkinter as tk
+        from steam_idle import config as cfg
+        from steam_idle.app import App, apply_theme
+        from steam_idle.debug_log import get_logger
+        from steam_idle.freepackages import SKIP_CAT_BASE_GAME, SKIP_CAT_REJECTED
+
+        orig_data_dir = cfg.DATA_DIR
+        dlog = get_logger()
+        orig_level, orig_path = dlog.level, dlog.path
+        try:
+            with tempfile.TemporaryDirectory() as tmp:
+                cfg.set_data_dir(Path(tmp))
+                save_settings(Settings(debug_log_level="off", steam_path="__nonexistent__"), cfg.CONFIG_FILE)
+                hist = ClaimedHistory()
+                hist.record_skipped(
+                    FreeItem(appid=501, subid=650847, name="Easy Quiz - This One Is Free"),
+                    "3× rejected by Steam (HTTP 500)", category=SKIP_CAT_REJECTED, attempts=3,
+                )
+                hist.record_skipped(
+                    FreeItem(appid=502, subid=650848, name="Some Free DLC"),
+                    "base game required (code 24)", category=SKIP_CAT_BASE_GAME,
+                )
+                save_claimed(hist, cfg.CLAIMED_FREE_FILE)
+
+                root = tk.Tk()
+                root.withdraw()
+                apply_theme(root)
+                app = App(root)
+                try:
+                    self.assertIn("2", app.free_card_vars["free_card_skipped"].get())
+                    win = app.on_show_skipped_free_dialog()
+                    tree = win._skipped_tree
+                    self.assertEqual(len(tree.get_children()), 2)
+                    # Re-enable all rejected items -> Easy Quiz removed, DLC stays!
+                    win._retry_all_rejected()
+                    self.assertEqual(len(tree.get_children()), 1)
+                    self.assertIn("1", app.free_card_vars["free_card_skipped"].get())
+                    self.assertNotIn("app:501", load_claimed(cfg.CLAIMED_FREE_FILE).skipped)
+                    self.assertIn("app:502", load_claimed(cfg.CLAIMED_FREE_FILE).skipped)
+                    win.destroy()
+                finally:
+                    app._dlog.remove_listener(app._on_dlog_entry)
+                    root.destroy()
+        finally:
+            cfg.set_data_dir(orig_data_dir)
+            dlog.configure(path=orig_path, level=orig_level)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -4,6 +4,14 @@
 
 Todas as alterações relevantes deste projeto são documentadas neste arquivo. O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o projeto usa [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [0.25.0] – 2026-12-14
+
+### Adicionado
+- **Pulo automático de pacotes gratuitos bloqueados após 3 rejeições confirmadas (`src/steam_idle/freepackages.py`):**
+  - Se um pacote individual falhar 3 vezes fora de um cooldown real (confirmado por outro resgate bem-sucedido, ex. bloqueio regional `HTTP 500`, configurável em **Configurações → Free Packages**), ele é pulado automaticamente e as sondas de cooldown alternam para não travar.
+- **Link clicável «X pulados ↗» abaixo de «Adicionados» (`src/steam_idle/app.py`):**
+  - Abre a lista completa de pacotes pulados com motivo, categoria, busca, clique duplo para a página Steam e botões **↻ Tentar novamente**.
+
 ## [0.24.0] – 2026-12-14
 
 ### Adicionado

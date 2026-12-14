@@ -4,6 +4,14 @@
 
 Tutte le modifiche rilevanti a questo progetto sono documentate in questo file. Il formato segue [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/) e il progetto usa il [Versionamento Semantico](https://semver.org/lang/it/).
 
+## [0.25.0] – 2026-12-14
+
+### Aggiunto
+- **Salto automatico dei pacchetti gratuiti non riscattabili dopo 3 rifiuti confermati (`src/steam_idle/freepackages.py`):**
+  - Se un singolo pacchetto fallisce 3 volte fuori da un cooldown reale (confermato da un altro riscatto riuscito, es. blocco regionale `HTTP 500`, configurabile in **Impostazioni → Free Packages**), viene saltato automaticamente e i test di cooldown ruotano per evitare blocchi.
+- **Link cliccabile «X saltati ↗» sotto «Aggiunti» (`src/steam_idle/app.py`):**
+  - Apre l'elenco dettagliato dei pacchetti saltati con motivo, categoria, ricerca, doppio clic sulla pagina Steam e pulsanti **↻ Riprova**.
+
 ## [0.24.0] – 2026-12-14
 
 ### Aggiunto
