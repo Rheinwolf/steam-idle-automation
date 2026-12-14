@@ -175,7 +175,24 @@ def apply_theme(root: tk.Tk) -> ttk.Style:
     style.map("Treeview.Heading", background=[("active", PANEL)])
     style.configure("Green.Horizontal.TProgressbar", background=GREEN, troughcolor=CARD, bordercolor=CARD,
                     lightcolor=GREEN, darkcolor=GREEN, thickness=14)
-    style.configure("Vertical.TScrollbar", background=CARD, troughcolor=PANEL, arrowcolor=MUTED, bordercolor=PANEL)
+    # Permanent, wide (~19 px), high-contrast scrollbar that never auto-hides or blends into the panel
+    style.configure(
+        "Vertical.TScrollbar",
+        background="#5a84ab",
+        troughcolor="#12161d",
+        arrowcolor=TEXT,
+        bordercolor=PANEL,
+        darkcolor="#476c8f",
+        lightcolor="#74a3cc",
+        gripcount=3,
+        arrowsize=18,
+        relief="flat",
+    )
+    style.map(
+        "Vertical.TScrollbar",
+        background=[("pressed", ACCENT), ("active", "#7cc7f4")],
+        arrowcolor=[("pressed", BG), ("active", "#ffffff")],
+    )
     return style
 
 
@@ -600,8 +617,8 @@ class App:
         canvas.configure(yscrollcommand=vscroll.set)
         inner.bind("<Configure>", lambda *_: canvas.configure(scrollregion=canvas.bbox("all")))
         canvas.bind("<Configure>", lambda e: canvas.itemconfigure(win_id, width=e.width))
-        canvas.pack(side="left", fill="both", expand=True)
         vscroll.pack(side="right", fill="y")
+        canvas.pack(side="left", fill="both", expand=True)
 
         def _on_wheel(event):
             if self.tabs.select() == str(tab):
@@ -885,10 +902,18 @@ class App:
                    command=self.on_clear_log_view).pack(side="right")
         self._update_log_file_info()
 
-        self.log_box = scrolledtext.ScrolledText(tab, state="disabled", wrap="word", bg=CARD, fg=TEXT,
-                                                 insertbackground=TEXT, bd=0, highlightthickness=0, padx=8, pady=6)
+        log_frame = ttk.Frame(tab)
+        log_frame.pack(fill="both", expand=True)
+        log_scroll = ttk.Scrollbar(log_frame, orient="vertical")
+        log_scroll.pack(side="right", fill="y")
+        self.log_box = tk.Text(
+            log_frame, state="disabled", wrap="word", bg=CARD, fg=TEXT,
+            insertbackground=TEXT, bd=0, highlightthickness=0, padx=8, pady=6,
+            yscrollcommand=log_scroll.set,
+        )
+        log_scroll.configure(command=self.log_box.yview)
         self.log_box.tag_configure("debug", foreground=MUTED)
-        self.log_box.pack(fill="both", expand=True)
+        self.log_box.pack(side="left", fill="both", expand=True)
 
     # -- live view -----------------------------------------------------------
     STATE_KEYS = {"starting": "state_starting", "achievements": "state_achievements", "running": "state_running",
@@ -1898,8 +1923,8 @@ class App:
             tree.insert("", "end", values=(game.appid, game.name, ach_col, open_col))
         scroll = ttk.Scrollbar(frame, orient="vertical", command=tree.yview)
         tree.configure(yscrollcommand=scroll.set)
-        tree.pack(side="left", fill="both", expand=True)
         scroll.pack(side="right", fill="y")
+        tree.pack(side="left", fill="both", expand=True)
 
     def _show_list(self, games: list[Game]) -> None:
         sel = select_games(games, self.done, self.settings)
@@ -1925,8 +1950,8 @@ class App:
                                            self.t("endless_label") if secs <= 0 else format_clock(secs)))
         scroll = ttk.Scrollbar(frame, orient="vertical", command=tree.yview)
         tree.configure(yscrollcommand=scroll.set)
-        tree.pack(side="left", fill="both", expand=True)
         scroll.pack(side="right", fill="y")
+        tree.pack(side="left", fill="both", expand=True)
 
     def on_start(self) -> None:
         if self.view_mode == "achievements":
@@ -2881,8 +2906,8 @@ class App:
         tree.tag_configure("muted", foreground=MUTED)
         scroll = ttk.Scrollbar(body, orient="vertical", command=tree.yview)
         tree.configure(yscrollcommand=scroll.set)
-        tree.pack(side="left", fill="both", expand=True)
         scroll.pack(side="right", fill="y")
+        tree.pack(side="left", fill="both", expand=True)
 
         entries_by_iid: dict[str, SkippedEntry] = {}
         filter_label_to_cat: dict[str, Optional[str]] = {}

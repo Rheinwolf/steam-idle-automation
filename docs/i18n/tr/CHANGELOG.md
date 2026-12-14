@@ -4,6 +4,12 @@
 
 Bu projedeki tüm önemli değişiklikler bu dosyada belgelenir. Biçim [Keep a Changelog](https://keepachangelog.com/tr-TR/0.3.9/) standardını izler ve proje [Anlamsal Sürümleme](https://semver.org/lang/tr/) kullanır.
 
+## [0.3.2] – 2026-12-14
+
+### İyileştirildi
+- **Dev listeler için her zaman görünür, daha büyük ve yüksek kontrastlı kaydırma çubukları (`src/steam_idle/virtual_table.py`, `src/steam_idle/app.py`):**
+  - 25.000–100.000+ satırda bile en az %10 tutamak yüksekliği, ~19 px kalıcı çelik mavisi tasarım, sağ kenardan kırpılmaya karşı koruma ve **📜 Günlük** sekmesinde otomatik gizlenmeyen kalıcı çubuk.
+
 ## [0.3.1] – 2026-12-14
 
 ### Eklendi

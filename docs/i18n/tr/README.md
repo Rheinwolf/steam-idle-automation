@@ -6,7 +6,7 @@
 
 **Kendi** Steam kütüphanenizi tek tek işleyen ve oyunu gerçekten başlatmadan Steam'in her oyun için oynama süresi saymasını sağlayan, grafik arayüzlü (Python + Tkinter) küçük bir Windows aracı.
 
-> ⚠️ **Durum: beta (v0.3.1).** Windows dosyaları (kurulum ve taşınabilir `.exe`), tam yerel kütüphane, oynama süresi ve başarımlar genel bakışı, başarım hızı ve ortak veri klasörü hazır. Son rötuşlar ve eksiksiz kılavuz v0.3.8 sürümünde gelecek – [Yol Haritası](#yol-haritası) bölümüne bakın.
+> ⚠️ **Durum: beta (v0.3.2).** Windows dosyaları (kurulum ve taşınabilir `.exe`), tam yerel kütüphane, oynama süresi ve başarımlar genel bakışı, başarım hızı ve ortak veri klasörü hazır. Son rötuşlar ve eksiksiz kılavuz v0.3.8 sürümünde gelecek – [Yol Haritası](#yol-haritası) bölümüne bakın.
 
 ## Neler yapacak
 
@@ -75,6 +75,7 @@
 | 0.2.9 | **Mini-Tarayıcı Windows 11 Edge Düzeltmesi:** Erken iptali (`--edge-skip-compat-layer-relaunch`) giderir, CDP ile izler, `Browser.close` ile temizce kapatır ve Steam ana sayfasına yönlendirir | ✅ |
 | 0.3.0 | **Sürekli hata ayıklama günlüğü (`debug_log.py`):** 3 seviye (**Kapalı** / **Yalnızca önemli** / **Tümü** — `worker --debug`, HTTP/CDP/havuz/çökme dahil), her yeniden başlatmada boş satırla devam eden `steam_idle.log`, otomatik sansür ve hızlı **📜 Günlük** çubuğu | ✅ |
 | 0.3.1 | **Bekleme güvenli 3× otomatik atlama ve tıklanabilir «Atlandı ↗» penceresi:** Bölge kısıtlı/bozuk paketleri bekleme dışındaki 3 doğrulanmış redden sonra otomatik atlar (dönen testler), nedenleri `claimed_free.json` içine kaydeder ve **Eklendi** altındaki **`X atlandı ↗`** bağlantısını tıklanabilir yapar (filtre, arama, Steam ve **↻ Yeniden dene**) | ✅ |
+| 0.3.2 | **Her zaman görünür, daha büyük kaydırma çubukları:** 25.000–100.000+ satırda en az %10 tutamak yüksekliği (`virtual_table.py`), ~19 px kalıcı çelik mavisi tasarım ve **📜 Günlük** sekmesinde kalıcı kaydırma çubuğu | ✅ |
 | 0.3.8 | Son rötuşlar ve eksiksiz kılavuz | ⏳ |
 
 ## Sorumluluk reddi
