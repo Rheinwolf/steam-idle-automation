@@ -4,6 +4,12 @@
 
 이 프로젝트의 주요 변경 사항은 모두 이 파일에 기록됩니다. 형식은 [Keep a Changelog](https://keepachangelog.com/ko/1.1.0/)를 따르며, 프로젝트는 [유의적 버전](https://semver.org/lang/ko/)을 사용합니다.
 
+## [0.26.0] – 2026-12-14
+
+### 추가됨
+- **Free Packages 우클릭 수동 건너뛰기 메뉴 (`src/steam_idle/app.py`, `src/steam_idle/virtual_table.py`):**
+  - **🎁 Free Packages** 목록에서 행을 우클릭해 **⏭ 패키지 건너뛰기**(또는 취소), Steam 페이지 열기, AppID/SubID 복사가 가능하며 쿨다운 중에도 즉시 반영되고 **`X 건너뜀 ↗`** 창에 **👤 수동 건너뜀**으로 표시됩니다.
+
 ## [0.25.1] – 2026-12-14
 
 ### 개선됨

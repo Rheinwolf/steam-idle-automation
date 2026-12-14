@@ -4,6 +4,12 @@
 
 Todos los cambios relevantes de este proyecto se documentan en este archivo. El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
+## [0.26.0] – 2026-12-14
+
+### Añadido
+- **Menú contextual con clic derecho para omitir paquetes manualmente (`src/steam_idle/app.py`, `src/steam_idle/virtual_table.py`):**
+  - Clic derecho en cualquier fila de **🎁 Free Packages** para **⏭ Omitir paquete** (o deshacer), abrir la página de Steam o copiar AppID/SubID; actúa al instante incluso durante un cooldown activo y aparece en **👤 Omitido manualmente** dentro de **`X omitidos ↗`**.
+
 ## [0.25.1] – 2026-12-14
 
 ### Mejorado

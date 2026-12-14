@@ -4,6 +4,12 @@
 
 Alle noemenswaardige wijzigingen in dit project worden in dit bestand vastgelegd. Het formaat volgt [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/) en het project gebruikt [Semantic Versioning](https://semver.org/lang/nl/).
 
+## [0.26.0] – 2026-12-14
+
+### Toegevoegd
+- **Rechtermuisklik-menu om pakketten handmatig over te slaan (`src/steam_idle/app.py`, `src/steam_idle/virtual_table.py`):**
+  - Klik met rechts op een rij in **🎁 Free Packages** voor **⏭ Pakket overslaan** (of ongedaan maken), Steam-pagina openen of AppID/SubID kopiëren; werkt direct zelfs tijdens een actieve cooldown en verschijnt als **👤 Handmatig overgeslagen** onder **`X overgeslagen ↗`**.
+
 ## [0.25.1] – 2026-12-14
 
 ### Verbeterd

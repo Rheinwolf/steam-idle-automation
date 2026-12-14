@@ -4,6 +4,12 @@
 
 Todas as alterações relevantes deste projeto são documentadas neste arquivo. O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o projeto usa [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [0.26.0] – 2026-12-14
+
+### Adicionado
+- **Menu de contexto com botão direito para pular pacotes manualmente (`src/steam_idle/app.py`, `src/steam_idle/virtual_table.py`):**
+  - Botão direito em qualquer linha de **🎁 Free Packages** para **⏭ Pular pacote** (ou desfazer), abrir a página Steam ou copiar AppID/SubID; funciona ao vivo mesmo durante um cooldown e aparece em **👤 Pulado manualmente** dentro de **`X pulados ↗`**.
+
 ## [0.25.1] – 2026-12-14
 
 ### Melhorado

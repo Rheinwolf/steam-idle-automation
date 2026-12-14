@@ -4,6 +4,12 @@
 
 Bu projedeki tüm önemli değişiklikler bu dosyada belgelenir. Biçim [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) standardını izler ve proje [Anlamsal Sürümleme](https://semver.org/lang/tr/) kullanır.
 
+## [0.26.0] – 2026-12-14
+
+### Eklendi
+- **Ücretsiz paketleri elle atlamak için sağ tık bağlam menüsü (`src/steam_idle/app.py`, `src/steam_idle/virtual_table.py`):**
+  - **🎁 Free Packages** listesinde herhangi bir satıra sağ tıklayarak **⏭ Paketi atla** (veya geri al), Steam sayfasını aç veya AppID/SubID kopyala; aktif bekleme sırasında bile anında etki eder ve **`X atlandı ↗`** penceresinde **👤 Elle atlandı** olarak görünür.
+
 ## [0.25.1] – 2026-12-14
 
 ### İyileştirildi

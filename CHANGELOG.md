@@ -2,6 +2,14 @@
 
 All notable changes to this project are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.26.0] – 2026-12-14
+
+### Added
+- **Right-Click Manual Skip Context Menu for Free Packages (`src/steam_idle/app.py`, `src/steam_idle/virtual_table.py`, `src/steam_idle/freepackages.py`):**
+  - Right-clicking any row in **🎁 Free Packages** immediately selects it and opens a dark Steam-themed context menu with **⏭ Skip package** (or **↻ Undo skip** if already skipped), **🌐 Open Steam Store page**, and **📋 Copy AppID / SubID**.
+  - **Works live even during an active Cooldown:** A thread-safe live overlay syncs manual skips directly into any running Free Packages pipeline / cooldown probe loop so a stuck package is skipped on the very next probe without stopping or restarting.
+  - **Dedicated „👤 Manually skipped“ category (`SKIP_CAT_MANUAL`):** Persisted in `claimed_free.json`, shown accurately as *Skipped – Manually skipped* in the main table (even after restart), and listed under its own color-coded category & filter inside the clickable **`X skipped ↗`** details dialog (with one-click **↻ Retry selected**).
+
 ## [0.25.1] – 2026-12-14
 
 ### Improved

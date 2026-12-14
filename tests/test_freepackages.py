@@ -903,6 +903,68 @@ class FreePackagesTests(unittest.TestCase):
             cfg.set_data_dir(orig_data_dir)
             dlog.configure(path=orig_path, level=orig_level)
 
+    def test_gui_manual_skip_and_unskip_live_overlay_isolated(self) -> None:
+        import os
+        if sys.platform != "win32" and not os.environ.get("DISPLAY"):
+            self.skipTest("No display available for Tk smoke test")
+        import tkinter as tk
+        from steam_idle import config as cfg
+        from steam_idle.app import App, apply_theme
+        from steam_idle.debug_log import get_logger
+        from steam_idle.freepackages import SKIP_CAT_MANUAL
+
+        orig_data_dir = cfg.DATA_DIR
+        dlog = get_logger()
+        orig_level, orig_path = dlog.level, dlog.path
+        try:
+            with tempfile.TemporaryDirectory() as tmp:
+                cfg.set_data_dir(Path(tmp))
+                save_settings(Settings(debug_log_level="off", steam_path="__nonexistent__"), cfg.CONFIG_FILE)
+                root = tk.Tk()
+                root.withdraw()
+                apply_theme(root)
+                app = App(root)
+                try:
+                    easy = FreeItem(appid=777, subid=650847, name="Easy Quiz - This One Is Free")
+                    with app._free_lock:
+                        app._free_catalog_items = [easy]
+
+                    # Manually skip item -> saved as SKIP_CAT_MANUAL and visible in Skipped dialog
+                    entry = app._manual_skip_free_item(easy)
+                    self.assertEqual(entry.category, SKIP_CAT_MANUAL)
+                    persisted = load_claimed(cfg.CLAIMED_FREE_FILE)
+                    self.assertIn("app:777", persisted.skipped)
+                    self.assertEqual(persisted.skipped["app:777"].category, SKIP_CAT_MANUAL)
+                    self.assertIn(650847, persisted.subids)
+
+                    # Live overlay immediately updates an already-running pipeline's in-memory history!
+                    live_hist = ClaimedHistory()
+                    app._apply_manual_skip_overlay(live_hist)
+                    self.assertIn("app:777", live_hist.skipped)
+                    self.assertIn(650847, live_hist.subids)
+
+                    win = app.on_show_skipped_free_dialog()
+                    self.assertEqual(len(win._skipped_tree.get_children()), 1)
+                    first_iid = win._skipped_tree.get_children()[0]
+                    vals = win._skipped_tree.item(first_iid, "values")
+                    self.assertEqual(vals[1], "Easy Quiz - This One Is Free")
+
+                    # Undo manual skip -> removed from disk, live overlay, and open dialog!
+                    removed = app._unskip_free_item("app:777")
+                    self.assertIsNotNone(removed)
+                    self.assertEqual(len(win._skipped_tree.get_children()), 0)
+                    self.assertNotIn("app:777", load_claimed(cfg.CLAIMED_FREE_FILE).skipped)
+                    app._apply_manual_skip_overlay(live_hist)
+                    self.assertNotIn("app:777", live_hist.skipped)
+                    self.assertNotIn(650847, live_hist.subids)
+                    win.destroy()
+                finally:
+                    app._dlog.remove_listener(app._on_dlog_entry)
+                    root.destroy()
+        finally:
+            cfg.set_data_dir(orig_data_dir)
+            dlog.configure(path=orig_path, level=orig_level)
+
 
 if __name__ == "__main__":
     unittest.main()
