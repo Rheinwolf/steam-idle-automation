@@ -16,7 +16,7 @@ All notable changes to this project are documented in this file. The format foll
     - Native macOS right-click (`<Button-2>` and `Ctrl+Click`), smooth macOS trackpad scrolling & Linux X11 `<Button-4>`/`<Button-5>` mouse-wheel scrolling everywhere, OS-appropriate fonts, PNG window icons (`root.iconphoto`), platform-neutral `dll_missing` messages, and an executable `start.sh` source launcher.
 - **Automated Multi-Platform Packaging & 4-OS CI (`packaging/make_icon.py`, `packaging/build.py`, `.github/workflows/tests.yml`, `.github/workflows/release.yml`):**
   - Pure-stdlib icon generator producing `assets/icon.ico`, `assets/icon.png` (256×256), and Apple `assets/icon.icns` (16–512 px).
-  - Every release now builds, smoke-tests, and publishes **8 assets** across 4 native GitHub Actions runners (`windows-latest`, `macos-15`, `ubuntu-latest`, `ubuntu-24.04-arm`):
+  - Every release now builds, smoke-tests, and publishes **8 assets** across 4 native GitHub Actions runners (`windows-latest`, `macos-latest`, `ubuntu-latest`, `ubuntu-24.04-arm`):
     - **Windows x64:** `SteamIdleAutomation-v1.0.0-portable.exe` & `SteamIdleAutomation-v1.0.0-setup.exe`
     - **macOS Apple Silicon (ARM64):** `SteamIdleAutomation-v1.0.0-macos-arm64.dmg` (ad-hoc signed `.app` bundle + `Applications` symlink + first-launch note)
     - **Linux x86_64:** `SteamIdleAutomation-v1.0.0-linux-x86_64.tar.gz` (portable + `install.sh` / `uninstall.sh` / `.desktop`) & `SteamIdleAutomation-v1.0.0-linux-amd64.deb`

@@ -125,7 +125,7 @@ jobs:
 
   build-macos-arm64:
     needs: release
-    runs-on: macos-15
+    runs-on: macos-latest
     permissions:
       contents: write
     steps:
