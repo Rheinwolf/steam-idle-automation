@@ -4,6 +4,18 @@
 
 Todos los cambios relevantes de este proyecto se documentan en este archivo. El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
+## [0.22.0] – 2026-12-14
+
+### Añadido
+- **Resaltado de fila al hacer clic y doble clic para abrir la página de Steam (`VirtualTable`):**
+  - Hacer clic en cualquier fila en **🎁 Free Packages**, **⏱ Tiempo de juego** o **🏆 Logros** resalta la fila completa de izquierda a derecha (`#2e5c8a`) y sigue al juego al desplazarse o reordenar.
+  - Hacer doble clic (o `Enter`) abre directamente la página de Steam Store correspondiente (`/app/<appid>/` o `/sub/<subid>/`).
+
+### Corregido
+- **Cierre `UnicodeEncodeError: 'charmap'` del worker en el `.exe` (`entry.py` y `worker.py`):** Fuerza UTF-8 (`errors="replace"`) en `stdout`/`stderr` para que nombres de logros con caracteres Unicode/emojis nunca vuelvan a lanzar una ventana de error.
+- **Cobertura completa del 100 % en el escaneo Free Packages:** Usa el orden determinista `Released_DESC` para eliminar los 15–35 % de duplicados de paginación por Relevancia y actualiza cachés antiguas incompletas automáticamente.
+- **Aviso no bloqueante al expirar la sesión nocturna y renovación automática de `sessionid`:** Comprueba `verify_session()` antes de detenerse y muestra el aviso integrado sin congelar la interfaz.
+
 ## [0.21.0] – 2026-12-14
 
 ### Corregido

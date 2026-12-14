@@ -85,9 +85,29 @@ def parse_args(argv: Optional[list[str]] = None) -> argparse.Namespace:
     return args
 
 
+def _configure_utf8_stdio() -> None:
+    for name in ("stdout", "stderr"):
+        stream = getattr(sys, name, None)
+        if stream is not None and hasattr(stream, "reconfigure"):
+            try:
+                stream.reconfigure(encoding="utf-8", errors="replace")
+            except Exception:
+                pass
+
+
 def say(appid: int, message: str) -> None:
-    if sys.stdout is not None:
-        print(f"[{appid}] {message}", flush=True)
+    if sys.stdout is None:
+        return
+    line = f"[{appid}] {message}"
+    try:
+        print(line, flush=True)
+    except UnicodeEncodeError:
+        buf = getattr(sys.stdout, "buffer", None)
+        if buf is not None:
+            buf.write((line + "\n").encode("utf-8", "replace"))
+            buf.flush()
+        else:
+            print(line.encode("ascii", "replace").decode("ascii"), flush=True)
 
 
 def status(appid: int, state: str, detail: str = "") -> None:
@@ -233,6 +253,7 @@ def run(args: argparse.Namespace) -> int:
 
 
 def main(argv: Optional[list[str]] = None) -> int:
+    _configure_utf8_stdio()
     argv = list(sys.argv[1:] if argv is None else argv)
     args = parse_args(argv)
     if os.environ.get("SteamAppId") != str(args.appid):

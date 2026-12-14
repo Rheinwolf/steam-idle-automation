@@ -6,7 +6,7 @@
 
 Una pequeña herramienta para Windows con interfaz gráfica (Python + Tkinter) que recorre **tu propia** biblioteca de Steam y hace que Steam cuente tiempo de juego para cada juego, sin iniciar realmente el juego.
 
-> ⚠️ **Estado: beta (v0.21.0).** Ejecutables de Windows (instalador y `.exe` portátil), lectura completa de la biblioteca local, vistas generales de tiempo de juego y logros, ritmo de logros y carpeta compartida listos. El pulido final y el manual completo llegarán en la v1.0.0; consulta la [Hoja de ruta](#hoja-de-ruta).
+> ⚠️ **Estado: beta (v0.22.0).** Ejecutables de Windows (instalador y `.exe` portátil), lectura completa de la biblioteca local, vistas generales de tiempo de juego y logros, ritmo de logros y carpeta compartida listos. El pulido final y el manual completo llegarán en la v1.0.0; consulta la [Hoja de ruta](#hoja-de-ruta).
 
 ## Qué hará
 
@@ -70,6 +70,7 @@ Una pequeña herramienta para Windows con interfaz gráfica (Python + Tkinter) q
 | 0.19.0 | **Tablas virtualizadas completas (`VirtualTable`, 60 FPS para 66.000+ filas):** Límite de 450 filas eliminado – todos los Free Packages desplazables con columna `#` y rango en vivo + tabla de biblioteca virtualizada y caché de `packageinfo.vdf` | ✅ |
 | 0.20.0 | **Autoactualización (inicio y en vivo) + Modo Espera:** Recarga siempre al iniciar, actualiza periódicamente (3 min por defecto) y tras Free Packages, y permanece en **⏸ Espera** aguardando nuevos juegos hasta detener manualmente | ✅ |
 | 0.21.0 | **Escáner Free Packages resiliente al 100 %:** Reanudación automática ante `HTTP 429` con cuenta regresiva y ritmo adaptativo, más reintentos ante `5xx` / `IncompleteRead` / páginas vacías para completar 10.000–66.000+ paquetes sin paradas | ✅ |
+| 0.22.0 | **Resaltado + Doble clic a Steam, Fix UTF-8 del worker y Escaneo 100 %:** Clic resalta fila, doble clic abre Steam; corregido fallo `cp1252`; paginación determinista `Released_DESC` sin duplicados + aviso de sesión no bloqueante | ✅ |
 | 1.0.0 | Pulido final y manual completo | ⏳ |
 
 ## Aviso legal

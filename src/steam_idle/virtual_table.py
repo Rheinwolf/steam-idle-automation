@@ -16,6 +16,7 @@ from typing import Any, Callable, Generic, Optional, Sequence, TypeVar
 T = TypeVar("T")
 RowFormatter = Callable[[int, T], tuple[tuple[Any, ...], tuple[str, ...]]]
 ViewportCallback = Callable[[int, int, int], None]
+ActivateCallback = Callable[[int, T], None]
 
 
 def clamp_offset(offset: int, total: int, visible: int) -> int:
@@ -60,8 +61,9 @@ class VirtualTable(Generic[T]):
         height: int = 10,
         row_height: int = 26,
         wheel_step: int = 3,
-        selectmode: str = "none",
+        selectmode: str = "browse",
         on_viewport_change: Optional[ViewportCallback] = None,
+        on_activate: Optional[ActivateCallback[T]] = None,
     ) -> None:
         self.frame = ttk.Frame(parent)
         self._row_height = max(12, int(row_height))
@@ -75,6 +77,9 @@ class VirtualTable(Generic[T]):
         self._slot_iids: list[str] = []
         self._slot_cache: dict[str, tuple[tuple[Any, ...], tuple[str, ...]]] = {}
         self._on_viewport_change = on_viewport_change
+        self._on_activate = on_activate
+        self._selected_key: Optional[str] = None
+        self._selected_index: Optional[int] = None
         self._measured_bbox = False
 
         col_ids = tuple(c[0] for c in columns)
@@ -103,6 +108,8 @@ class VirtualTable(Generic[T]):
         self.vscroll.bind("<Button-4>", self._on_wheel_up)
         self.vscroll.bind("<Button-5>", self._on_wheel_down)
         self.tree.bind("<Button-1>", self._on_click, add="+")
+        self.tree.bind("<Double-1>", self._on_double_click)
+        self.tree.bind("<Return>", self._on_return)
         self.tree.bind("<Up>", lambda _e: self._key_scroll(-1))
         self.tree.bind("<Down>", lambda _e: self._key_scroll(1))
         self.tree.bind("<Prior>", lambda _e: self._key_scroll(-max(1, self._visible_rows - 1)))
@@ -162,8 +169,37 @@ class VirtualTable(Generic[T]):
     def clear(self) -> None:
         self._items = []
         self._key_index = None
+        self._selected_key = None
+        self._selected_index = None
         self._offset = 0
         self._refresh()
+
+    def select_index(self, index: int) -> None:
+        """Highlight a specific 0-based data row (tracks by key across scrolls & re-sorts)."""
+        if not (0 <= index < len(self._items)):
+            self._selected_key = None
+            self._selected_index = None
+            self._sync_selection()
+            return
+        self._selected_index = index
+        self._selected_key = self._key_fn(self._items[index]) if self._key_fn is not None else None
+        self._sync_selection()
+
+    def selected_item(self) -> Optional[tuple[int, T]]:
+        """Return ``(index, item)`` for the currently highlighted row, or ``None``."""
+        if not self._items:
+            return None
+        if self._selected_key is not None and self._key_fn is not None:
+            if self._key_index is None:
+                self._key_index = {self._key_fn(it): idx for idx, it in enumerate(self._items)}
+            idx = self._key_index.get(self._selected_key)
+            if idx is not None and 0 <= idx < len(self._items):
+                self._selected_index = idx
+                return idx, self._items[idx]
+            return None
+        if self._selected_index is not None and 0 <= self._selected_index < len(self._items):
+            return self._selected_index, self._items[self._selected_index]
+        return None
 
     def scroll_to(self, offset: int) -> None:
         new_off = clamp_offset(offset, len(self._items), self._visible_rows)
@@ -291,9 +327,68 @@ class VirtualTable(Generic[T]):
         self.scroll_by(self._wheel_step)
         return "break"
 
-    def _on_click(self, _event: tk.Event) -> None:
+    def _data_index_for_event(self, event: tk.Event) -> Optional[int]:
+        try:
+            region = self.tree.identify_region(event.x, event.y)
+            if region not in ("cell", "tree"):
+                return None
+            row_iid = self.tree.identify_row(event.y)
+        except tk.TclError:
+            return None
+        if not row_iid or not row_iid.startswith("vslot_"):
+            return None
+        try:
+            slot_idx = int(row_iid.split("_", 1)[1])
+        except ValueError:
+            return None
+        data_idx = self._offset + slot_idx
+        return data_idx if 0 <= data_idx < len(self._items) else None
+
+    def _on_click(self, event: tk.Event) -> None:
         try:
             self.tree.focus_set()
+        except tk.TclError:
+            pass
+        data_idx = self._data_index_for_event(event)
+        if data_idx is not None:
+            self.select_index(data_idx)
+
+    def _on_double_click(self, event: tk.Event) -> Optional[str]:
+        data_idx = self._data_index_for_event(event)
+        if data_idx is None:
+            return None
+        self.select_index(data_idx)
+        if self._on_activate is not None:
+            self._on_activate(data_idx, self._items[data_idx])
+        return "break"
+
+    def _on_return(self, _event: tk.Event) -> Optional[str]:
+        sel = self.selected_item()
+        if sel is not None and self._on_activate is not None:
+            self._on_activate(sel[0], sel[1])
+            return "break"
+        return None
+
+    def _sync_selection(self) -> None:
+        """Keep the Tk Treeview highlight glued to the selected logical item across scroll & re-sort."""
+        target_slot: Optional[str] = None
+        total = len(self._items)
+        end = min(total, self._offset + len(self._slot_iids))
+        if self._selected_key is not None and self._key_fn is not None:
+            for slot_idx, data_idx in enumerate(range(self._offset, end)):
+                if self._key_fn(self._items[data_idx]) == self._selected_key:
+                    target_slot = self._slot_iids[slot_idx]
+                    self._selected_index = data_idx
+                    break
+        elif self._selected_index is not None and self._offset <= self._selected_index < end:
+            target_slot = self._slot_iids[self._selected_index - self._offset]
+        try:
+            current = self.tree.selection()
+            if target_slot is not None:
+                if current != (target_slot,):
+                    self.tree.selection_set(target_slot)
+            elif current:
+                self.tree.selection_remove(current)
         except tk.TclError:
             pass
 
@@ -345,6 +440,7 @@ class VirtualTable(Generic[T]):
             self.tree.yview_moveto(0.0)
         except tk.TclError:
             pass
+        self._sync_selection()
         if needed > 0 and not self._measured_bbox:
             try:
                 self.tree.after_idle(self._sync_height)

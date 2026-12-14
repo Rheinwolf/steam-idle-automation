@@ -4,6 +4,18 @@
 
 Alle noemenswaardige wijzigingen in dit project worden in dit bestand vastgelegd. Het formaat volgt [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/) en het project gebruikt [Semantic Versioning](https://semver.org/lang/nl/).
 
+## [0.22.0] – 2026-12-14
+
+### Toegevoegd
+- **Rijmarkering bij klikken & dubbelklikken naar de Steam-pagina (`VirtualTable`):**
+  - Klikken op een rij in **🎁 Free Packages**, **⏱ Speeltijd** of **🏆 Prestaties** markeert de hele rij (`#2e5c8a`) en blijft dat spel volgen tijdens scrollen en live sorteren.
+  - Dubbelklikken (of `Enter`) opent direct de bijbehorende Steam Store-pagina (`/app/<appid>/` of `/sub/<subid>/`).
+
+### Opgelost
+- **Worker-crash `UnicodeEncodeError: 'charmap'` in de `.exe` (`entry.py` & `worker.py`):** Forceert UTF-8 (`errors="replace"`) op `stdout`/`stderr` zodat Unicode-/emoji-prestaties nooit meer een foutvenster tonen.
+- **Volledige 100%-dekking bij Free Packages-scan:** Gebruikt deterministische `Released_DESC`-paginering (geen 15–35 % duplicaten meer uit Relevantie-sortering) en vult oudere onvolledige caches automatisch aan.
+- **Niet-blokkerende melding bij verlopen sessie ’s nachts & auto-refresh van `sessionid`:** Controleert eerst `verify_session()` en toont een inline waarschuwing zonder de UI te blokkeren.
+
 ## [0.21.0] – 2026-12-14
 
 ### Opgelost

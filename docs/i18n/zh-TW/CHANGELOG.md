@@ -4,6 +4,18 @@
 
 本專案的所有重要變更都記錄在此檔案中。格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/)，專案採用[語意化版本](https://semver.org/lang/zh-TW/)。
 
+## [0.22.0] – 2026-12-14
+
+### 新增
+- **單擊整列高亮與雙擊開啟 Steam 商店頁面（`VirtualTable`）：**
+  - 在 **🎁 Free Packages**、**⏱ 遊玩時間** 或 **🏆 成就** 清單中單擊任一列即可整列高亮（`#2e5c8a`），捲動或即時重排時仍鎖定該遊戲。
+  - 雙擊列（或按 `Enter`）即可直接開啟對應的 Steam 商店頁面（`/app/<appid>/` 或 `/sub/<subid>/`）。
+
+### 修正
+- **修正 `.exe` 背景程式 `UnicodeEncodeError: 'charmap'` 當機（`entry.py`、`worker.py`）：** 強制對 `stdout`/`stderr` 啟用 UTF-8（`errors="replace"`），含中日韓字元或表情符號的成就名稱不再跳出錯誤視窗。
+- **Free Packages 100 % 完整目錄掃描：** 改採確定性的 `Released_DESC` 分頁，消除相關性排序造成的 15–35 % 跨頁重複漏抓，並自動補齊舊版不完整快取。
+- **夜間工作階段過期非阻斷警告與 `sessionid` 自動重新整理：** 停止前先呼叫 `verify_session()` 驗證，過期時改用內嵌提示，不再彈窗卡住介面。
+
 ## [0.21.0] – 2026-12-14
 
 ### 修正

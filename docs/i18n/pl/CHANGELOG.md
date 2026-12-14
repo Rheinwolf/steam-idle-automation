@@ -4,6 +4,18 @@
 
 Wszystkie istotne zmiany w tym projekcie są dokumentowane w tym pliku. Format jest zgodny z [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), a projekt stosuje [wersjonowanie semantyczne](https://semver.org/lang/pl/).
 
+## [0.22.0] – 2026-12-14
+
+### Dodano
+- **Podświetlanie wiersza kliknięciem i dwuklik otwierający stronę Steam (`VirtualTable`):**
+  - Kliknięcie wiersza w **🎁 Free Packages**, **⏱ Czas gry** lub **🏆 Osiągnięcia** podświetla cały wiersz (`#2e5c8a`) i utrzymuje zaznaczenie na wybranej grze podczas przewijania i sortowania.
+  - Dwuklik (lub `Enter`) otwiera stronę gry/pakietu w sklepie Steam (`/app/<appid>/` lub `/sub/<subid>/`).
+
+### Naprawiono
+- **Awaria `UnicodeEncodeError: 'charmap'` w pliku `.exe` (`entry.py` i `worker.py`):** Wymuszono UTF-8 (`errors="replace"`) dla `stdout`/`stderr`, dzięki czemu osiągnięcia z Unicode/emoji nie wywołują już okna błędu PyInstaller.
+- **Pełne 100 % pokrycia katalogu Free Packages:** Deterministyczne stronicowanie `Released_DESC` usuwa 15–35 % duplikatów z sortowania Trafność i automatycznie uzupełnia starsze niepełne pamięci podręczne.
+- **Nieblokujące powiadomienie o wygasłej sesji w nocy i odświeżanie `sessionid`:** Ponowna weryfikacja `verify_session()` przed zatrzymaniem i ostrzeżenie w pasku bez blokowania okna.
+
 ## [0.21.0] – 2026-12-14
 
 ### Naprawiono

@@ -4,6 +4,18 @@
 
 Tutte le modifiche rilevanti a questo progetto sono documentate in questo file. Il formato segue [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/) e il progetto usa il [Versionamento Semantico](https://semver.org/lang/it/).
 
+## [0.22.0] – 2026-12-14
+
+### Aggiunto
+- **Evidenziazione riga al clic e doppio clic per aprire la pagina Steam (`VirtualTable`):**
+  - Cliccare una riga in **🎁 Free Packages**, **⏱ Tempo di gioco** o **🏆 Obiettivi** evidenzia l’intera riga (`#2e5c8a`) mantenendo la selezione legata al titolo anche durante scorrimento e riordino live.
+  - Doppio clic (o `Invio`) apre direttamente la pagina Steam Store (`/app/<appid>/` o `/sub/<subid>/`).
+
+### Risolto
+- **Crash `UnicodeEncodeError: 'charmap'` del worker nell’`.exe` (`entry.py` & `worker.py`):** Forza UTF-8 (`errors="replace"`) su `stdout`/`stderr` così gli obiettivi con caratteri Unicode/emoji non causano più popup di errore.
+- **Copertura catalogo Free Packages al 100 %:** Usa l’ordinamento deterministico `Released_DESC` eliminando il 15–35 % di duplicati della ricerca per Rilevanza e aggiorna automaticamente le vecchie cache incomplete.
+- **Avviso non bloccante per sessione scaduta di notte e refresh automatico di `sessionid`:** Riesegue `verify_session()` prima di fermarsi e mostra un avviso inline senza bloccare l’interfaccia.
+
 ## [0.21.0] – 2026-12-14
 
 ### Risolto
