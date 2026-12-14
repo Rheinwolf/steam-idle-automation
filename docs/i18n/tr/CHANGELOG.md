@@ -4,6 +4,13 @@
 
 Bu projedeki tüm önemli değişiklikler bu dosyada belgelenir. Biçim [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) standardını izler ve proje [Anlamsal Sürümleme](https://semver.org/lang/tr/) kullanır.
 
+## [1.1.0] – 2026-12-14
+
+### Eklendi ve İyileştirildi
+- **Odak dışındayken bile koyu kalan Windows 10/11 başlık çubuğu (`src/steam_idle/app.py`):** Ana pencere ve tüm iletişim kutuları için yerel DWM öznitelikleri (`DWMWA_USE_IMMERSIVE_DARK_MODE`, `DWMWA_CAPTION_COLOR = #171a21`).
+- **Mavi metin vurgusu bırakmayan temiz açılır listeler (`src/steam_idle/app.py`):** `TCombobox` seçim renkleri koyu temaya uyarlandı ve seçim sonrası otomatik temizleme eklendi.
+- **Tüm 3 modda sağ tıkla tekil başlatma / ekleme (`app.py`, `scheduler.py`):** **⏱ Oynama süresi**, **🏆 Başarımlar** ve **🎁 Free Packages**.
+
 ## [1.0.0] – 2026-12-14
 
 ### Eklendi – İlk Kararlı Çapraz Platform Sürümü (Windows x64, macOS Apple Silicon ARM64, Linux x86_64 & ARM64)

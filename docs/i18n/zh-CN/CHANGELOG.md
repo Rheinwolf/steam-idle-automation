@@ -4,6 +4,13 @@
 
 本项目的所有重要变更都记录在此文件中。格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，项目采用[语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [1.1.0] – 2026-12-14
+
+### 新增与改进
+- **失焦后依然保持深色的 Windows 10/11 标题栏 (`src/steam_idle/app.py`)：** 为主窗口及所有对话框应用原生 DWM 属性（`DWMWA_USE_IMMERSIVE_DARK_MODE`、`DWMWA_CAPTION_COLOR = #171a21`），不再在切换窗口时变白。
+- **更干净的下拉框显示（无残留蓝色选中高亮）(`src/steam_idle/app.py`)：** 统一 `TCombobox` 选中背景/前景色并在选择后自动清除文本高亮。
+- **全部 3 种模式支持右键单独启动/领取 (`app.py`, `scheduler.py`)：** **⏱ 游戏时长**、**🏆 成就**与 **🎁 Free Packages** 均支持右键直接启动单个游戏或单独领取单个免费包。
+
 ## [1.0.0] – 2026-12-14
 
 ### 新增 – 首个跨平台稳定正式版（Windows x64、macOS Apple Silicon ARM64、Linux x86_64 与 ARM64）

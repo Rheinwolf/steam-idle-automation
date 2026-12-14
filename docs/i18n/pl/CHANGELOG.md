@@ -4,6 +4,13 @@
 
 Wszystkie istotne zmiany w tym projekcie są dokumentowane w tym pliku. Format jest zgodny z [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), a projekt stosuje [wersjonowanie semantyczne](https://semver.org/lang/pl/).
 
+## [1.1.0] – 2026-12-14
+
+### Dodano i Ulepszono
+- **Ciemny pasek tytułu Windows 10/11 nawet bez fokusu (`src/steam_idle/app.py`):** Natywne atrybuty DWM (`DWMWA_USE_IMMERSIVE_DARK_MODE`, `DWMWA_CAPTION_COLOR = #171a21`) dla okna głównego i wszystkich okien dialogowych.
+- **Czyste listy rozwijane bez trwałego niebieskiego zaznaczenia (`src/steam_idle/app.py`):** Dopasowane kolory zaznaczenia `TCombobox` i automatyczne czyszczenie zaznaczenia po wyborze.
+- **Pojedyncze uruchamianie / dodawanie prawym przyciskiem we wszystkich 3 trybach (`app.py`, `scheduler.py`):** **⏱ Czas gry**, **🏆 Osiągnięcia** i **🎁 Free Packages**.
+
 ## [1.0.0] – 2026-12-14
 
 ### Dodano – Pierwsze stabilne wydanie wieloplatformowe (Windows x64, macOS Apple Silicon ARM64, Linux x86_64 i ARM64)

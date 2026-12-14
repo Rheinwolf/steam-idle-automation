@@ -4,6 +4,13 @@
 
 Alle noemenswaardige wijzigingen in dit project worden in dit bestand vastgelegd. Het formaat volgt [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/) en het project gebruikt [Semantic Versioning](https://semver.org/lang/nl/).
 
+## [1.1.0] – 2026-12-14
+
+### Toegevoegd & Verbeterd
+- **Donkere Windows 10/11-titelbalk, ook zonder focus (`src/steam_idle/app.py`):** Native DWM-attributen (`DWMWA_USE_IMMERSIVE_DARK_MODE`, `DWMWA_CAPTION_COLOR = #171a21`) voor hoofdvenster en alle dialoogvensters.
+- **Schone keuzelijsten zonder blijvende blauwe markering (`src/steam_idle/app.py`):** `TCombobox`-selectiekleuren aangepast en automatische selectie-opschoning na keuze.
+- **Individueel starten / claimen per rechtermuisklik in alle 3 modi (`app.py`, `scheduler.py`):** **⏱ Speeltijd**, **🏆 Achievements** en **🎁 Free Packages** (*Dit pakket nu toevoegen*).
+
 ## [1.0.0] – 2026-12-14
 
 ### Toegevoegd – Eerste stabiele cross-platform release (Windows x64, macOS Apple Silicon ARM64, Linux x86_64 & ARM64)

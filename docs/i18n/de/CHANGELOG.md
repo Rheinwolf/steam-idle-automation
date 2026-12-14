@@ -4,6 +4,13 @@
 
 Alle wichtigen Änderungen an diesem Projekt werden in dieser Datei dokumentiert. Das Format folgt [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), und das Projekt verwendet [Semantic Versioning](https://semver.org/lang/de/).
 
+## [1.1.0] – 2026-12-14
+
+### Hinzugefügt & Verbessert
+- **Dunkle Windows-10/11-Titelleiste (auch bei Fokusverlust) (`src/steam_idle/app.py`):** Native Windows-DWM-Attribute (`DWMWA_USE_IMMERSIVE_DARK_MODE`, `DWMWA_CAPTION_COLOR = #171a21`, Text- & Rahmenfarbe) für Hauptfenster und alle Dialoge – der obere Fensterrand wird beim Wegklicken nicht mehr weiß.
+- **Saubere Dropdown-Auswahl ohne hängende Markierung (`src/steam_idle/app.py`):** `TCombobox`-Auswahlfarben ans dunkle Theme angepasst und Textmarkierung nach Auswahl automatisch entfernt.
+- **Einzelnes Spiel / Paket direkt starten & hinzufügen in allen 3 Modi (`src/steam_idle/app.py`, `src/steam_idle/scheduler.py`):** Rechtsklick unter **⏱ Spielzeit** (*▶ Dieses Spiel jetzt idlen*), **🏆 Achievements** (*🏆 Achievements für dieses Spiel jetzt freischalten* – startet sofort oder drängelt sich ganz nach vorne) und **🎁 Free Packages** (*➕ Paket jetzt einzeln hinzufügen*).
+
 ## [1.0.0] – 2026-12-14
 
 ### Hinzugefügt – Erstes stabiles Cross-Platform-Release (Windows x64, macOS Apple Silicon ARM64, Linux x86_64 & ARM64)

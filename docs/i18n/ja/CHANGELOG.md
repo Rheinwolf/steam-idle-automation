@@ -4,6 +4,13 @@
 
 このプロジェクトの主な変更はすべてこのファイルに記録されます。形式は [Keep a Changelog](https://keepachangelog.com/ja/1.1.0/) に従い、[セマンティック バージョニング](https://semver.org/lang/ja/) を採用しています。
 
+## [1.1.0] – 2026-12-14
+
+### 追加・改善
+- **非フォーカス時も白くならない Windows 10/11 ダークタイトルバー (`src/steam_idle/app.py`)：** メインウィンドウと全ダイアログにネイティブ DWM 属性（`DWMWA_USE_IMMERSIVE_DARK_MODE` / `DWMWA_CAPTION_COLOR = #171a21`）を適用。
+- **選択後に青いハイライトが残らないドロップダウン (`src/steam_idle/app.py`)：** `TCombobox` の選択色をダークテーマに統一し、選択直後にテキスト選択を自動解除。
+- **全 3 モードで右クリックから単体開始・追加 (`app.py`, `scheduler.py`)：** **⏱ プレイ時間**、**🏆 実績**、**🎁 Free Packages** の各行を右クリックして個別に即時開始／追加可能。
+
 ## [1.0.0] – 2026-12-14
 
 ### 追加 – 初のクロスプラットフォーム安定版（Windows x64 / macOS Apple Silicon ARM64 / Linux x86_64・ARM64）

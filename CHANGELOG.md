@@ -2,6 +2,18 @@
 
 All notable changes to this project are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.1.0] – 2026-12-14
+
+### Added & Improved
+- **Dark Windows 10/11 Titlebar That Stays Dark When Unfocused (`src/steam_idle/app.py`):**
+  - Applied native Windows DWM attributes (`DWMWA_USE_IMMERSIVE_DARK_MODE`, `DWMWA_CAPTION_COLOR = #171a21`, `DWMWA_TEXT_COLOR`, `DWMWA_BORDER_COLOR`) to the main window and every dialog (`tk.Toplevel`), eliminating the bright white top bar when the window loses focus.
+- **Clean Dropdown / Combobox Selection Without Sticky Blue Highlight (`src/steam_idle/app.py`):**
+  - Styled `TCombobox` `selectbackground` / `selectforeground` to match the dark field theme and automatically clear text selection after `<<ComboboxSelected>>` across every dropdown (Achievements order, Free Packages sort, Settings, Debug level, etc.).
+- **Right-Click Single-Item Start & Claim Across All 3 Modes (`src/steam_idle/app.py`, `src/steam_idle/scheduler.py`, `src/steam_idle/i18n.py`):**
+  - **⏱ Playtime:** Right-click any game → **▶ Idle this game now** (starts a focused single-game run, or promotes it to the very front of an active playtime queue via `enqueue_games(..., front=True)`).
+  - **🏆 Achievements:** Right-click any game → **🏆 Unlock achievements for this game now** (starts immediately or promotes to the front of an active achievements queue).
+  - **🎁 Free Packages:** Right-click any package → **➕ Claim this package now** (resolves SubID if needed, claims directly in the background, updates the live table & `claimed_free.json`, and wakes running Playtime/Achievements).
+
 ## [1.0.0] – 2026-12-14
 
 ### Added – First Stable Cross-Platform Release (Windows x64, macOS Apple Silicon ARM64, Linux x86_64 & ARM64)
