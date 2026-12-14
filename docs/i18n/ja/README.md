@@ -6,7 +6,7 @@
 
 **ご自身の** Steam ライブラリを順番に処理し、実際にゲームを起動することなく、各ゲームのプレイ時間を Steam にカウントさせる、GUI 付きの小さな Windows ツール（Python + Tkinter）です。
 
-> ✅ **安定版リリース v1.1.0 – Windows x64 / macOS Apple Silicon (ARM64) / Linux x86_64・ARM64。** 4 プラットフォーム向けネイティブパッケージ（Windows `.exe`、macOS ARM64 `.dmg`、Linux `.tar.gz` + `.deb`）、ローカル/Web API ライブラリ、プレイ時間・実績（7 種の並び順）・Free Packages 自動化と共有データフォルダ `Documents/Steam Idle Automation` に対応。
+> ✅ **安定版リリース v1.2.0 – Windows x64 / macOS Apple Silicon (ARM64) / Linux x86_64・ARM64。** 4 プラットフォーム向けネイティブパッケージ（Windows `.exe`、macOS ARM64 `.dmg`、Linux `.tar.gz` + `.deb`）、ローカル/Web API ライブラリ、プレイ時間・実績（7 種の並び順）・Free Packages 自動化と共有データフォルダ `Documents/Steam Idle Automation` に対応。
 
 ## できるようになること
 

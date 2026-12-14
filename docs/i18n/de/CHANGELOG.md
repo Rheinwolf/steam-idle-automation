@@ -4,6 +4,14 @@
 
 Alle wichtigen Änderungen an diesem Projekt werden in dieser Datei dokumentiert. Das Format folgt [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), und das Projekt verwendet [Semantic Versioning](https://semver.org/lang/de/).
 
+## [1.2.0] – 2026-12-14
+
+### Neu & verbessert
+- **Echtzeit-Übergabe von Free Packages direkt an Spielzeit & Achievements (`src/steam_idle/app.py`, `src/steam_idle/i18n.py`):**
+  - Jedes erfolgreich hinzugefügte Paket aus dem **🎁 Free Packages**-Thread (Endlos-Pipeline, Cooldown-Frühprüfung oder Einzel-Hinzufügen per Rechtsklick) wird jetzt **sofort in Echtzeit (0 ms)** direkt in `self.games` sowie in beide Übersichtslisten (**⏱ Spielzeit** und **🏆 Achievements**), KPI-Zähler und ETAs übernommen – auch wenn beide Modi pausiert/idle sind, ohne auf manuelles Neuladen oder den Steam-Web-API-Cache zu warten.
+  - Laufende **⏱ Spielzeit**- und **🏆 Achievements**-Scheduler erhalten das neue Spiel direkt in ihre Live-Warteschlange (inklusive aktiver Achievement-Sortierung); Scheduler im **⏸ Standby** wachen nach einer kurzen 2,5-Sekunden-Lizenz-Wartezeit automatisch auf, damit der lokale Steam-Client die neue Lizenz vor `SteamAPI_Init` empfangen hat.
+  - `_merge_live_library()` schützt frisch in Echtzeit übergebene Spiele gegen verzögerte Steam-Web-API-Antworten, sodass kein neu hinzugefügtes Spiel wieder verschwindet; reine SubID-Importe planen automatisch eine Hintergrund-Aktualisierung ein.
+
 ## [1.1.0] – 2026-12-14
 
 ### Hinzugefügt & Verbessert

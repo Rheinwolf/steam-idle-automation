@@ -4,6 +4,14 @@
 
 Wszystkie istotne zmiany w tym projekcie są dokumentowane w tym pliku. Format jest zgodny z [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), a projekt stosuje [wersjonowanie semantyczne](https://semver.org/lang/pl/).
 
+## [1.2.0] – 2026-12-14
+
+### Dodano i ulepszono
+- **Przekazywanie w czasie rzeczywistym z Darmowych pakietów do Czasu gry i Osiągnięć (`src/steam_idle/app.py`, `src/steam_idle/i18n.py`):**
+  - Każdy pakiet odebrany przez wątek **🎁 Free Packages** (ciągły pipeline, wczesna sonda cooldownu lub pojedyncze dodanie prawym przyciskiem myszy) trafia **natychmiast w czasie rzeczywistym (0 ms)** do list, liczników i ETA trybów **⏱ Playtime** oraz **🏆 Achievements** – nawet w stanie bezczynności, bez czekania na pamięć podręczną Steam Web API.
+  - Aktywne harmonogramy dodają nową grę bezpośrednio do kolejki na żywo (z zachowaniem aktywnego sortowania Osiągnięć), a harmonogramy w trybie **⏸ Standby** budzą się automatycznie po krótkim 2,5-sekundowym opóźnieniu na synchronizację licencji w lokalnym kliencie Steam.
+  - `_merge_live_library()` chroni świeżo dodane gry przed opóźnionymi odpowiedziami Steam Web API, a importy samych SubID automatycznie planują odświeżenie w tle.
+
 ## [1.1.0] – 2026-12-14
 
 ### Dodano i Ulepszono

@@ -46,7 +46,7 @@ from .freepackages import (CLAIM_AUTH_ERROR, CLAIM_CHECKING, CLAIM_CLAIMING, CLA
                            save_claimed, save_free_cache, search_free_store_page, sort_free_items,
                            stream_all_store_packages, verify_session)
 from .i18n import LANGUAGE_NAMES, Translator
-from .library import (Game, LibraryError, apply_achievement_progress, fetch_achievement_progress,
+from .library import (KIND_FREE, Game, LibraryError, apply_achievement_progress, fetch_achievement_progress,
                       fetch_library, find_steam_folder, read_owned_package_ids, read_packageinfo)
 from .progress import (ROW_CHECKED, ROW_DONE, ROW_EXCLUDED, ROW_FILTERED, ROW_NO_ACHIEVEMENTS, ROW_OPEN,
                        ROW_RUNNING, ROW_WAITING, build_achievement_view, build_view)
@@ -327,6 +327,8 @@ class App:
         self._pending_load_callbacks: list[tuple] = []
         self._next_auto_refresh_at = 0.0
         self._free_claim_refresh_at = 0.0
+        self._realtime_claimed_games: dict[int, Game] = {}
+        self._realtime_feed_after_id: Optional[str] = None
         self._playtime_was_standby = False
         self._ach_was_standby = False
         self.pipeline_active = False
@@ -1521,20 +1523,17 @@ class App:
                         save_claimed(hist, cfg.CLAIMED_FREE_FILE)
                         self._manual_skip_overlay[item.key] = None
                     self._free_session_claimed += 1
-                    if self._free_claim_refresh_at <= 0.0 and (
-                        self.playtime_scheduler is not None or self.ach_scheduler is not None
-                    ):
-                        self._free_claim_refresh_at = time.monotonic() + 12.0
                     msg = self.t("free_single_ok", name=name)
-                    ui(lambda c=self._free_session_claimed, s_id=subid, m=msg: (
+                    ui(lambda c=self._free_session_claimed, s_id=subid, m=msg, it=item: (
                         self.free_card_vars["free_card_claimed"].set(str(c)),
                         self._refresh_skipped_card_count(),
-                        self._upsert_free_row(item, CLAIM_OK, f"SubID {s_id} added"),
+                        self._upsert_free_row(it, CLAIM_OK, f"SubID {s_id} added"),
                         self._invalidate_owned_cache(include_steam=False),
                         self._render_free_table(force=True),
                         self._refresh_open_skipped_dialog(),
                         self._append(m),
                         self.status.set(m),
+                        self._on_free_item_claimed_realtime(it),
                     ))
                 elif status == CLAIM_OWNED:
                     with self._claimed_lock:
@@ -1799,29 +1798,36 @@ class App:
         else:
             self._ach_was_standby = False
 
-        # Live auto-refresh while Playtime or Achievements is active (running or Standby)
+        # Live auto-refresh while Playtime or Achievements is active (running or Standby),
+        # plus debounced background reconciliation for SubID-only or metadata-incomplete claims.
         any_watched = (
             (self.playtime_scheduler is not None and not self._pipeline_owns_playtime
              and self.playtime_scheduler.fixed_seconds is None)
             or (self.ach_scheduler is not None and not self._pipeline_owns_ach)
         )
+        due_claim = (
+            self._free_claim_refresh_at > 0.0
+            and now >= self._free_claim_refresh_at
+            and (any_watched or self.games is not None)
+        )
+        due_periodic = False
         if any_watched:
             interval_sec = max(0, int(self.settings.auto_refresh_minutes)) * 60.0
             if interval_sec > 0 and self._next_auto_refresh_at <= 0.0:
                 self._next_auto_refresh_at = now + interval_sec
-            due_claim = self._free_claim_refresh_at > 0.0 and now >= self._free_claim_refresh_at
             due_periodic = interval_sec > 0 and self._next_auto_refresh_at > 0.0 and now >= self._next_auto_refresh_at
-            if (due_claim or due_periodic) and not self.loading:
-                self._free_claim_refresh_at = 0.0
-                self._load_library(
-                    lambda _games: None,
-                    force=True,
-                    include_achievements=(self.ach_scheduler is not None),
-                    silent=True,
-                )
         else:
             self._next_auto_refresh_at = 0.0
+            if self.games is None:
+                self._free_claim_refresh_at = 0.0
+        if (due_claim or due_periodic) and not self.loading:
             self._free_claim_refresh_at = 0.0
+            self._load_library(
+                lambda _games: None,
+                force=True,
+                include_achievements=(self.ach_scheduler is not None or self.view_mode == "achievements"),
+                silent=True,
+            )
 
         # Accumulate real wall-clock Free Packages runtime (including cooldown & pipeline) for rhythm ETA
         if self.pipeline_active:
@@ -2299,7 +2305,10 @@ class App:
                 known_tot[aid] = tot
 
         merged: list[Game] = []
+        seen_ids: set[int] = set()
         for g in fresh_games:
+            seen_ids.add(g.appid)
+            rt = self._realtime_claimed_games.pop(g.appid, None)
             old = old_by_id.get(g.appid)
             play_min = g.playtime_minutes
             if old is not None:
@@ -2312,6 +2321,8 @@ class App:
                     ach_tot = known_tot[g.appid]
                 elif old is not None and old.achievements_total is not None:
                     ach_tot = old.achievements_total
+                elif rt is not None and rt.achievements_total is not None:
+                    ach_tot = rt.achievements_total
             if old is not None:
                 prev_unl = old.achievements_unlocked + comp_unl.get(g.appid, 0)
                 ach_unl = max(ach_unl, prev_unl)
@@ -2321,16 +2332,136 @@ class App:
                 appid=g.appid,
                 name=g.name,
                 playtime_minutes=play_min,
-                has_stats=g.has_stats,
+                has_stats=g.has_stats or (ach_tot is not None and ach_tot > 0),
                 kind=g.kind,
                 achievements_unlocked=ach_unl,
                 achievements_total=ach_tot,
             ))
 
+        # Keep freshly claimed real-time Free Packages visible even if Steam's Web API lags behind!
+        added_rt = False
+        for aid, rt in list(self._realtime_claimed_games.items()):
+            if aid in seen_ids:
+                continue
+            old = old_by_id.get(aid)
+            play_min = rt.playtime_minutes
+            if old is not None:
+                play_min = max(play_min, old.playtime_minutes + int(round(comp_sec.get(aid, 0.0) / 60.0)))
+            ach_tot = known_tot.get(aid, rt.achievements_total)
+            if ach_tot is None and old is not None:
+                ach_tot = old.achievements_total
+            ach_unl = rt.achievements_unlocked
+            if old is not None:
+                ach_unl = max(ach_unl, old.achievements_unlocked + comp_unl.get(aid, 0))
+            if ach_tot is not None and ach_tot >= 0:
+                ach_unl = min(ach_unl, ach_tot)
+            merged.append(Game(
+                appid=rt.appid,
+                name=rt.name,
+                playtime_minutes=play_min,
+                has_stats=rt.has_stats or (ach_tot is not None and ach_tot > 0),
+                kind=rt.kind,
+                achievements_unlocked=ach_unl,
+                achievements_total=ach_tot,
+            ))
+            added_rt = True
+        if added_rt:
+            merged.sort(key=lambda g: g.name.lower())
+
         self.session_seconds = {}
         self.session_unlocked = {}
         self.session_ach_totals = {}
         return merged
+
+    def _flush_realtime_schedulers(self) -> None:
+        """Feed any real-time claimed games into active/Standby Playtime & Achievements schedulers."""
+        self._realtime_feed_after_id = None
+        if self.games is not None:
+            self._feed_active_schedulers(self.games)
+            if self.view_mode != "free":
+                self._render()
+
+    def _on_free_item_claimed_realtime(self, item: FreeItem, *, feed_delay_ms: int = 2500) -> None:
+        """Push a freshly claimed Free Package straight to Playtime & Achievements in real time.
+
+        Updates ``self.games``, both overview lists, KPIs, and ETAs immediately (0 ms) without
+        waiting for Steam's Web API cache, and feeds running/Standby schedulers right away
+        (with a brief non-blocking settle delay when waking an idle Standby scheduler so the
+        local Steam client receives the new license before ``SteamAPI_Init``).
+        """
+        appid = item.appid
+        if appid is None or appid <= 0:
+            # SubID-only import (e.g. SteamDB list): schedule background library reload to discover AppID
+            if self._free_claim_refresh_at <= 0.0:
+                self._free_claim_refresh_at = time.monotonic() + 12.0
+            return
+
+        ach_tot = item.achievements if item.achievements is not None else None
+        has_stats = True if ach_tot is None else (ach_tot > 0)
+        game = Game(
+            appid=appid,
+            name=item.display_name,
+            playtime_minutes=0,
+            has_stats=has_stats,
+            kind=KIND_FREE,
+            achievements_unlocked=0,
+            achievements_total=ach_tot,
+        )
+        self._realtime_claimed_games[appid] = game
+        self._invalidate_owned_cache(include_steam=True)
+
+        inserted = False
+        if self.games is not None:
+            idx = next((i for i, g in enumerate(self.games) if g.appid == appid), None)
+            if idx is None:
+                self.games = sorted([*self.games, game], key=lambda g: g.name.lower())
+                inserted = True
+            else:
+                existing = self.games[idx]
+                if existing.achievements_total is None and ach_tot is not None:
+                    self.games[idx] = Game(
+                        appid=existing.appid,
+                        name=existing.name,
+                        playtime_minutes=existing.playtime_minutes,
+                        has_stats=existing.has_stats or (ach_tot > 0),
+                        kind=existing.kind,
+                        achievements_unlocked=existing.achievements_unlocked,
+                        achievements_total=ach_tot,
+                    )
+                    inserted = True
+
+        dlog_info("free", f"realtime handoff appid={appid} name={game.name!r} ach_total={ach_tot} inserted={inserted}")
+        if inserted:
+            self._append(self.t("free_realtime_pushed", name=game.name, appid=appid))
+
+        # Feed running / Standby Playtime & Achievements schedulers
+        if self.games is not None:
+            has_pt = (
+                self.playtime_scheduler is not None
+                and not self._pipeline_owns_playtime
+                and self.playtime_scheduler.fixed_seconds is None
+            )
+            has_ach = self.ach_scheduler is not None and not self._pipeline_owns_ach
+            if has_pt or has_ach:
+                pt_snap = self.playtime_scheduler.snapshot() if (has_pt and self.playtime_scheduler is not None) else None
+                ach_snap = self.ach_scheduler.snapshot() if (has_ach and self.ach_scheduler is not None) else None
+                pt_standby = bool(pt_snap is not None and not pt_snap.running and not pt_snap.pending)
+                ach_standby = bool(ach_snap is not None and not ach_snap.running and not ach_snap.pending)
+                if (pt_standby or ach_standby) and feed_delay_ms > 0:
+                    if self._realtime_feed_after_id is None:
+                        self._realtime_feed_after_id = self.root.after(
+                            feed_delay_ms, self._flush_realtime_schedulers
+                        )
+                else:
+                    self._feed_active_schedulers(self.games)
+
+        # Gentle background reconciliation only when achievement count is unknown
+        if ach_tot is None and self._free_claim_refresh_at <= 0.0:
+            self._free_claim_refresh_at = time.monotonic() + 20.0
+
+        self._update_controls()
+        if self.view_mode != "free":
+            self._render()
 
     def _feed_active_schedulers(self, games: list[Game]) -> tuple[int, int]:
         """Push any newly discovered eligible games directly into running/Standby schedulers."""
@@ -3946,11 +4077,8 @@ class App:
                     if st_code == CLAIM_OK:
                         with self._eta_lock:
                             self.eta_stats.record_free_progress(claimed=1, processed=1)
-                        # Wake Standby / running Achievements & Playtime ~12 s after a newly claimed game
-                        if self._free_claim_refresh_at <= 0.0 and (
-                            self.playtime_scheduler is not None or self.ach_scheduler is not None
-                        ):
-                            self._free_claim_refresh_at = time.monotonic() + 12.0
+                        # Push freshly claimed game immediately in real time to Playtime & Achievements!
+                        ui(lambda it=item: self._on_free_item_claimed_realtime(it))
                     elif st_code == CLAIM_SKIPPED:
                         with self._eta_lock:
                             self.eta_stats.record_free_progress(processed=1)

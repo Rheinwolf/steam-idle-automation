@@ -4,6 +4,14 @@
 
 Tutte le modifiche rilevanti a questo progetto sono documentate in questo file. Il formato segue [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/) e il progetto usa il [Versionamento Semantico](https://semver.org/lang/it/).
 
+## [1.2.0] – 2026-12-14
+
+### Aggiunto e migliorato
+- **Invio in tempo reale da Pacchetti gratuiti a Tempo di gioco e Obiettivi (`src/steam_idle/app.py`, `src/steam_idle/i18n.py`):**
+  - Ogni pacchetto riscattato con successo dal thread **🎁 Free Packages** (pipeline continua, sonda anticipata di cooldown o riscatto singolo con clic destro) viene inviato **immediatamente in tempo reale (0 ms)** nelle tabelle, nei contatori e negli ETA di **⏱ Playtime** e **🏆 Achievements**, anche quando sono inattivi senza attendere la cache dell'API Web di Steam.
+  - Gli scheduler attivi inseriscono subito il nuovo gioco nelle code live (rispettando l'ordinamento attivo degli Obiettivi), mentre quelli in **⏸ Standby** si risvegliano automaticamente dopo una breve attesa di 2,5 s per la sincronizzazione locale della licenza Steam.
+  - `_merge_live_library()` preserva i giochi aggiunti in tempo reale in caso di ritardo dell'API Web di Steam, e le importazioni solo SubID pianificano una riconciliazione in background.
+
 ## [1.1.0] – 2026-12-14
 
 ### Aggiunto e Migliorato
