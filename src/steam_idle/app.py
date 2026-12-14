@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import ctypes
 import os
 import queue
 import random
@@ -39,10 +40,11 @@ from .freepackages import (CLAIM_AUTH_ERROR, CLAIM_CHECKING, CLAIM_CLAIMING, CLA
                            SKIP_CAT_OTHER, SKIP_CAT_OWNED, SKIP_CAT_REJECTED, SORT_MOST_ACHIEVEMENTS,
                            STEAM_FREE_HOURLY_LIMIT, BatchClaimStats, ClaimedHistory, FreeItem, FreePackageCache,
                            FreePackagesError, FreeSearchFilter, SkippedEntry, SteamWebSession,
-                           apply_cached_achievements, claim_free_batch, collect_store_candidates,
-                           filter_cache_key, load_claimed, load_free_cache, parse_subid_import,
-                           preset_filter, probe_cooldown_ready, save_claimed, save_free_cache,
-                           search_free_store_page, sort_free_items, stream_all_store_packages, verify_session)
+                           apply_cached_achievements, claim_free_batch, claim_free_license,
+                           collect_store_candidates, filter_cache_key, load_claimed, load_free_cache,
+                           parse_subid_import, preset_filter, probe_cooldown_ready, resolve_free_subid,
+                           save_claimed, save_free_cache, search_free_store_page, sort_free_items,
+                           stream_all_store_packages, verify_session)
 from .i18n import LANGUAGE_NAMES, Translator
 from .library import (Game, LibraryError, apply_achievement_progress, fetch_achievement_progress,
                       fetch_library, find_steam_folder, read_owned_package_ids, read_packageinfo)
@@ -96,6 +98,42 @@ def progress_bar(fraction: float, width: int = 12) -> str:
     fraction = min(1.0, max(0.0, fraction))
     full = int(round(fraction * width))
     return "█" * full + "░" * (width - full) + f"  {int(fraction * 100):3d} %"
+
+
+def _hex_to_colorref(color: str) -> int:
+    """Convert ``#RRGGBB`` to a Windows GDI ``COLORREF`` (``0x00BBGGRR``)."""
+    raw = color.strip().lstrip("#")
+    r = int(raw[0:2], 16)
+    g = int(raw[2:4], 16)
+    b = int(raw[4:6], 16)
+    return (b << 16) | (g << 8) | r
+
+
+def apply_dark_titlebar(win: tk.Misc) -> bool:
+    """Force a dark Windows 10/11 titlebar that stays dark even when the window loses focus."""
+    if sys.platform != "win32":
+        return False
+    try:
+        win.update_idletasks()
+        wid = win.winfo_id()
+        hwnd = ctypes.windll.user32.GetParent(wid) or wid  # type: ignore[attr-defined]
+        if not hwnd:
+            return False
+        dwmapi = ctypes.windll.dwmapi  # type: ignore[attr-defined]
+        dark = ctypes.c_int(1)
+        # DWMWA_USE_IMMERSIVE_DARK_MODE (20 on Win10 20H1+/Win11, 19 on older Win10)
+        for attr in (20, 19):
+            dwmapi.DwmSetWindowAttribute(hwnd, attr, ctypes.byref(dark), ctypes.sizeof(dark))
+        # Win11 explicit caption/text/border colours keep the top bar dark even when unfocused!
+        caption = ctypes.c_int(_hex_to_colorref(BG))
+        text_col = ctypes.c_int(_hex_to_colorref(TEXT))
+        border_col = ctypes.c_int(_hex_to_colorref(CARD))
+        dwmapi.DwmSetWindowAttribute(hwnd, 35, ctypes.byref(caption), ctypes.sizeof(caption))     # DWMWA_CAPTION_COLOR
+        dwmapi.DwmSetWindowAttribute(hwnd, 36, ctypes.byref(text_col), ctypes.sizeof(text_col))   # DWMWA_TEXT_COLOR
+        dwmapi.DwmSetWindowAttribute(hwnd, 34, ctypes.byref(border_col), ctypes.sizeof(border_col))  # DWMWA_BORDER_COLOR
+        return True
+    except Exception:
+        return False
 
 
 def apply_theme(root: tk.Tk) -> ttk.Style:
@@ -152,8 +190,48 @@ def apply_theme(root: tk.Tk) -> ttk.Style:
     style.configure("TEntry", fieldbackground=FIELD, foreground=TEXT, insertcolor=TEXT, bordercolor=CARD)
     style.configure("TSpinbox", fieldbackground=FIELD, foreground=TEXT, insertcolor=TEXT, arrowcolor=TEXT,
                     background=CARD, bordercolor=CARD)
-    style.configure("TCombobox", fieldbackground=FIELD, foreground=TEXT, arrowcolor=TEXT, background=CARD)
-    style.map("TCombobox", fieldbackground=[("readonly", FIELD)], foreground=[("readonly", TEXT)])
+    style.configure("TCombobox", fieldbackground=FIELD, foreground=TEXT, arrowcolor=TEXT,
+                    background=CARD, selectbackground=FIELD, selectforeground=TEXT)
+    style.map(
+        "TCombobox",
+        fieldbackground=[("readonly", FIELD), ("focus", FIELD)],
+        foreground=[("readonly", TEXT), ("focus", TEXT)],
+        selectbackground=[("readonly", FIELD), ("focus", FIELD), ("!focus", FIELD)],
+        selectforeground=[("readonly", TEXT), ("focus", TEXT), ("!focus", TEXT)],
+    )
+
+    def _clear_combo_selection(event: tk.Event) -> None:
+        w = event.widget
+        try:
+            w.selection_clear()
+        except tk.TclError:
+            pass
+
+        def _finish_clear(widget=w) -> None:
+            try:
+                widget.selection_clear()
+                if widget.master is not None:
+                    widget.master.focus_set()
+            except tk.TclError:
+                pass
+
+        try:
+            w.after_idle(_finish_clear)
+        except tk.TclError:
+            pass
+
+    root.bind_class("TCombobox", "<<ComboboxSelected>>", _clear_combo_selection, add="+")
+    root.bind_class("TCombobox", "<FocusOut>", lambda e: e.widget.selection_clear(), add="+")
+    if sys.platform == "win32":
+        def _on_toplevel_map(event: tk.Event) -> None:
+            w = event.widget
+            if isinstance(w, (tk.Tk, tk.Toplevel)) and not getattr(w, "_dwm_dark_applied", False):
+                w._dwm_dark_applied = True  # type: ignore[attr-defined]
+                apply_dark_titlebar(w)
+
+        root.bind_class("Tk", "<Map>", _on_toplevel_map, add="+")
+        root.bind_class("Toplevel", "<Map>", _on_toplevel_map, add="+")
+        apply_dark_titlebar(root)
     style.configure("TButton", background=CARD, foreground=TEXT, padding=(14, 7), borderwidth=0)
     style.map("TButton", background=[("disabled", PANEL), ("pressed", FIELD), ("active", FIELD)],
               foreground=[("disabled", MUTED)])
@@ -260,6 +338,7 @@ class App:
         self._free_lock = threading.Lock()
         self._claimed_lock = threading.Lock()
         self._manual_skip_overlay: dict[str, Optional[SkippedEntry]] = {}
+        self._single_claim_keys: set[str] = set()
         self._eta_lock = threading.Lock()
         self.eta_stats: EtaStats = load_eta_stats(cfg.ETA_STATS_FILE)
         self._free_eta_last_tick: Optional[float] = None
@@ -1287,6 +1366,218 @@ class App:
         self.status.set(msg)
         self._append(msg)
 
+    def _start_single_playtime(self, appid: int, name: str) -> None:
+        game = next((g for g in (self.games or []) if g.appid == appid), None) or Game(appid, name)
+        if self.playtime_scheduler is not None:
+            snap = self.playtime_scheduler.snapshot()
+            if any(j.appid == appid for j in snap.running):
+                msg = self.t("single_already_running", name=game.name)
+                self.status.set(msg)
+                return
+            if appid in self.done:
+                self.done.discard(appid)
+                save_done(self.done)
+            self.playtime_scheduler.enqueue_games([game], force_requeue=True, front=True)
+            self._playtime_was_standby = False
+            self.playtime_snapshot = self.playtime_scheduler.snapshot()
+            self._update_controls()
+            self._render()
+            msg = self.t("single_playtime_queued_front", name=game.name)
+            self._append(msg)
+            self.status.set(msg)
+            return
+        if self._read_form() is None:
+            return
+        dll = self._dll()
+        if dll is None:
+            return
+        if appid in self.done:
+            self.done.discard(appid)
+            save_done(self.done)
+        self._set_view_mode("playtime")
+        self._playtime_was_standby = False
+        msg = self.t("single_playtime_started", name=game.name)
+        self._append(msg)
+        self.status.set(msg)
+        self._run_playtime(self._new_scheduler([game], dll, watch_mode=False))
+
+    def _start_single_achievements(self, appid: int, name: str) -> None:
+        game = next((g for g in (self.games or []) if g.appid == appid), None) or Game(appid, name)
+        if self.ach_scheduler is not None:
+            snap = self.ach_scheduler.snapshot()
+            if any(j.appid == appid for j in snap.running):
+                msg = self.t("single_already_running", name=game.name)
+                self.status.set(msg)
+                return
+            if appid in self.ach_done:
+                self.ach_done.discard(appid)
+                save_done(self.ach_done, cfg.ACHIEVEMENTS_DONE_FILE)
+            self.ach_scheduler.enqueue_games([game], force_requeue=True, front=True)
+            self._ach_was_standby = False
+            self.ach_snapshot = self.ach_scheduler.snapshot()
+            self._update_controls()
+            self._render()
+            msg = self.t("single_ach_queued_front", name=game.name)
+            self._append(msg)
+            self.status.set(msg)
+            return
+        if self._read_form() is None:
+            return
+        dll = self._dll()
+        if dll is None:
+            return
+        if appid in self.ach_done:
+            self.ach_done.discard(appid)
+            save_done(self.ach_done, cfg.ACHIEVEMENTS_DONE_FILE)
+        self._set_view_mode("achievements")
+        self._ach_was_standby = False
+        msg = self.t("single_ach_started", name=game.name)
+        self._append(msg)
+        self.status.set(msg)
+        self._run_ach(Scheduler(
+            [game], self.settings, self.ach_done, log=self._log_ui_only,
+            on_change=lambda r, d, n: self.events.put(("status", r, d, n)), dll=dll,
+            done_file=cfg.ACHIEVEMENTS_DONE_FILE, mode=MODE_ACHIEVEMENTS,
+            on_cleanup=self._cleanup_callback(), slot_pool=self.slot_pool,
+            on_job_done=self._on_job_done, watch_mode=False,
+        ))
+
+    def _claim_single_free_item(self, item: FreeItem) -> None:
+        sid = self.vars["free_sessionid"].get().strip() if "free_sessionid" in self.vars else ""
+        sec = self.vars["free_steam_login_secure"].get().strip() if "free_steam_login_secure" in self.vars else ""
+        if not sid or not sec:
+            messagebox.showwarning(self.t("title"), self.t("free_need_cookies"))
+            return
+        with self._free_lock:
+            if item.key in self._single_claim_keys:
+                self.status.set(self.t("free_single_already_busy", name=item.display_name))
+                return
+            self._single_claim_keys.add(item.key)
+
+        session = SteamWebSession(sid, sec)
+        name = item.display_name
+        start_msg = self.t("free_single_claiming", name=name)
+        self.status.set(start_msg)
+        self._append(start_msg)
+        self._upsert_free_row(item, CLAIM_CLAIMING, "AddFreeLicense …", at_top=True, scroll_into_view=True)
+
+        def work() -> None:
+            def ui(fn) -> None:
+                self.events.put(("call", fn))
+
+            try:
+                subid = item.subid
+                if subid is None and item.appid is not None:
+                    ui(lambda: self._upsert_free_row(item, CLAIM_CHECKING, "Resolving SubID …", at_top=True))
+                    resolved, rstatus = resolve_free_subid(item.appid, session)
+                    if rstatus == CLAIM_AUTH_ERROR:
+                        ui(lambda: (
+                            self._upsert_free_row(item, CLAIM_AUTH_ERROR, "session expired / invalid"),
+                            self.free_session_status.set(self.t("free_session_expired_badge")),
+                            self._refresh_free_session_badge(self.t("free_session_expired_badge")),
+                            self._append(self.t("free_auth_failed")),
+                            self.status.set(self.t("free_auth_failed")),
+                        ))
+                        return
+                    if rstatus == CLAIM_OWNED:
+                        with self._claimed_lock:
+                            hist = load_claimed(cfg.CLAIMED_FREE_FILE)
+                            hist.record_skipped(item, "already in Steam library", category=SKIP_CAT_OWNED)
+                            save_claimed(hist, cfg.CLAIMED_FREE_FILE)
+                            self._manual_skip_overlay[item.key] = None
+                        msg = self.t("free_single_owned", name=name)
+                        ui(lambda m=msg: (
+                            self._upsert_free_row(item, CLAIM_OWNED, "already in Steam library"),
+                            self._invalidate_owned_cache(include_steam=False),
+                            self._render_free_table(force=True),
+                            self._append(m),
+                            self.status.set(m),
+                        ))
+                        return
+                    if resolved is None:
+                        detail = "no free SubID on store page" if rstatus == CLAIM_SKIPPED else rstatus
+                        msg = self.t("free_single_failed", name=name, detail=detail)
+                        ui(lambda d=detail, m=msg: (
+                            self._upsert_free_row(item, CLAIM_SKIPPED, d),
+                            self._append(m),
+                            self.status.set(m),
+                        ))
+                        return
+                    subid = resolved
+                    item.subid = subid
+
+                if subid is None:
+                    msg = self.t("free_single_failed", name=name, detail="missing SubID")
+                    ui(lambda m=msg: (self._upsert_free_row(item, CLAIM_ERROR, "missing SubID"), self._append(m), self.status.set(m)))
+                    return
+
+                ui(lambda s_id=subid: self._upsert_free_row(item, CLAIM_CLAIMING, f"AddFreeLicense({s_id}) …", at_top=True))
+                status, detail = claim_free_license(subid, session)
+
+                if status == CLAIM_OK:
+                    with self._claimed_lock:
+                        hist = load_claimed(cfg.CLAIMED_FREE_FILE)
+                        hist.record_success(item)
+                        save_claimed(hist, cfg.CLAIMED_FREE_FILE)
+                        self._manual_skip_overlay[item.key] = None
+                    self._free_session_claimed += 1
+                    if self._free_claim_refresh_at <= 0.0 and (
+                        self.playtime_scheduler is not None or self.ach_scheduler is not None
+                    ):
+                        self._free_claim_refresh_at = time.monotonic() + 12.0
+                    msg = self.t("free_single_ok", name=name)
+                    ui(lambda c=self._free_session_claimed, s_id=subid, m=msg: (
+                        self.free_card_vars["free_card_claimed"].set(str(c)),
+                        self._refresh_skipped_card_count(),
+                        self._upsert_free_row(item, CLAIM_OK, f"SubID {s_id} added"),
+                        self._invalidate_owned_cache(include_steam=False),
+                        self._render_free_table(force=True),
+                        self._refresh_open_skipped_dialog(),
+                        self._append(m),
+                        self.status.set(m),
+                    ))
+                elif status == CLAIM_OWNED:
+                    with self._claimed_lock:
+                        hist = load_claimed(cfg.CLAIMED_FREE_FILE)
+                        hist.record_skipped(item, detail, category=SKIP_CAT_OWNED)
+                        save_claimed(hist, cfg.CLAIMED_FREE_FILE)
+                        self._manual_skip_overlay[item.key] = None
+                    msg = self.t("free_single_owned", name=name)
+                    ui(lambda d=detail, m=msg: (
+                        self._upsert_free_row(item, CLAIM_OWNED, d),
+                        self._invalidate_owned_cache(include_steam=False),
+                        self._render_free_table(force=True),
+                        self._append(m),
+                        self.status.set(m),
+                    ))
+                elif status == CLAIM_RATE_LIMITED:
+                    msg = self.t("free_single_cooldown", name=name, detail=detail)
+                    ui(lambda d=detail, m=msg: (
+                        self._upsert_free_row(item, CLAIM_RATE_LIMITED, d),
+                        self._append(m),
+                        self.status.set(m),
+                    ))
+                elif status == CLAIM_AUTH_ERROR:
+                    ui(lambda d=detail: (
+                        self._upsert_free_row(item, CLAIM_AUTH_ERROR, d),
+                        self.free_session_status.set(self.t("free_session_expired_badge")),
+                        self._refresh_free_session_badge(self.t("free_session_expired_badge")),
+                        self._append(self.t("free_auth_failed")),
+                        self.status.set(self.t("free_auth_failed")),
+                    ))
+                else:
+                    msg = self.t("free_single_failed", name=name, detail=detail)
+                    ui(lambda sc=status, d=detail, m=msg: (
+                        self._upsert_free_row(item, sc, d),
+                        self._append(m),
+                        self.status.set(m),
+                    ))
+            finally:
+                with self._free_lock:
+                    self._single_claim_keys.discard(item.key)
+
+        threading.Thread(target=work, daemon=True).start()
+
     def _on_lib_row_context_menu(self, _index: int, row: tuple[str, tuple, tuple], event: tk.Event) -> None:
         appid_str = row[0]
         if not appid_str.isdigit():
@@ -1299,10 +1590,21 @@ class App:
             activebackground="#2e5c8a", activeforeground="#ffffff",
             relief="flat", bd=1,
         )
-        if self.view_mode == "achievements" and appid in self.ach_done:
+        if self.view_mode == "achievements":
             menu.add_command(
-                label=t("lib_ctx_requeue_ach"),
-                command=lambda aid=appid, nm=name: self._requeue_achievement_game(aid, nm),
+                label=t("lib_ctx_start_ach"),
+                command=lambda aid=appid, nm=name: self._start_single_achievements(aid, nm),
+            )
+            if appid in self.ach_done:
+                menu.add_command(
+                    label=t("lib_ctx_requeue_ach"),
+                    command=lambda aid=appid, nm=name: self._requeue_achievement_game(aid, nm),
+                )
+            menu.add_separator()
+        else:
+            menu.add_command(
+                label=t("lib_ctx_start_playtime"),
+                command=lambda aid=appid, nm=name: self._start_single_playtime(aid, nm),
             )
             menu.add_separator()
         menu.add_command(label=t("free_ctx_open_steam"), command=lambda r=row: self._on_lib_row_activate(0, r))
@@ -1432,6 +1734,8 @@ class App:
             activebackground="#2e5c8a", activeforeground="#ffffff",
             relief="flat", bd=1,
         )
+        menu.add_command(label=t("free_ctx_claim_now"), command=lambda it=item: self._claim_single_free_item(it))
+        menu.add_separator()
         if already_skipped:
             menu.add_command(label=t("free_ctx_unskip"), command=lambda k=item.key: self._unskip_free_item(k))
         else:

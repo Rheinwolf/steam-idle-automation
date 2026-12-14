@@ -542,30 +542,47 @@ class Scheduler:
         sort_order: Optional[str] = None,
         random_seed: Optional[int] = None,
         force_requeue: bool = False,
+        front: bool = False,
     ) -> list[Game]:
-        """Append newly discovered games into the live queue and wake Standby immediately.
+        """Append (or prepend when ``front=True``) games into the live queue and wake Standby.
 
-        Skips AppIDs that are already running, pending, done, or were already queued during
+        Skips AppIDs that are already running, done, or were already queued during
         this scheduler run (unless ``force_requeue=True`` for explicit user re-queue).
-        When ``sort_order`` is provided (Achievements mode), re-sorts ``self.pending`` so
-        newly discovered games slot into the active ordering right away.
+        When ``front=True``, games already waiting further back in ``self.pending`` are
+        promoted to the very front (index 0) so they start next.
+        When ``sort_order`` is provided (Achievements mode) and ``front=False``, re-sorts
+        ``self.pending`` so newly discovered games slot into the active ordering right away.
         """
         added: list[Game] = []
+        promoted = False
         with self._lock:
             if self._stop.is_set():
                 return []
-            active_ids = {j.game.appid for j in self.jobs} | {g.appid for g in self.pending}
+            running_ids = {j.game.appid for j in self.jobs}
+            pending_ids = {g.appid for g in self.pending}
+            to_prepend: list[Game] = []
             for game in games:
-                if game.appid in active_ids or game.appid in self.done:
+                if game.appid in running_ids or game.appid in self.done:
+                    continue
+                if game.appid in pending_ids:
+                    if front:
+                        self.pending = [g for g in self.pending if g.appid != game.appid]
+                        to_prepend.append(game)
+                        promoted = True
                     continue
                 if not force_requeue and game.appid in self._seen_appids:
                     continue
                 self._seen_appids.add(game.appid)
-                active_ids.add(game.appid)
-                self.pending.append(game)
+                pending_ids.add(game.appid)
+                if front:
+                    to_prepend.append(game)
+                else:
+                    self.pending.append(game)
                 added.append(game)
+            if to_prepend:
+                self.pending = to_prepend + self.pending
             if added:
-                if sort_order is not None:
+                if sort_order is not None and not front:
                     order = normalize_achievements_order(sort_order)
                     seed = random.randrange(1, 2**31) if (order == ACH_ORDER_RANDOM and random_seed is None) else random_seed
                     self.pending.sort(
@@ -576,12 +593,12 @@ class Scheduler:
                     )
                 self.total += len(added)
                 self._standby_cleanup_flushed = False
-        if added:
-            dlog_info("sched", f"Enqueued {len(added)} new game(s) into mode={self.mode} (total={self.total})")
-            dlog_debug("sched", f"Enqueued appids={[(g.appid, g.name) for g in added[:20]]}")
+        if added or promoted:
+            dlog_info("sched", f"Enqueued {len(added)} new game(s) (promoted={promoted}, front={front}) into mode={self.mode} (total={self.total})")
+            dlog_debug("sched", f"Enqueued appids={[(g.appid, g.name) for g in (added or to_prepend)[:20]]}")
             self._wake.set()
             self._notify()
-        return added
+        return added or (to_prepend if promoted else [])
 
     def reorder_pending(
         self,

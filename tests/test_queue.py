@@ -294,6 +294,17 @@ class AchievementSelectionTests(unittest.TestCase):
         self.assertEqual([g.appid for g in readded], [5])
         self.assertEqual([g.appid for g in sched.snapshot().pending], [1, 5, 4, 2, 3])
 
+        # Single-item priority start (front=True) promotes an existing queued game to index 0
+        promoted = sched.enqueue_games([g3], force_requeue=True, front=True)
+        self.assertEqual([g.appid for g in promoted], [3])
+        self.assertEqual([g.appid for g in sched.snapshot().pending], [3, 1, 5, 4, 2])
+
+        # front=True also prepends a brand-new single game ahead of everything else
+        g6 = Game(6, "Urgent Single", achievements_unlocked=0, achievements_total=5)
+        urgent = sched.enqueue_games([g6], sort_order=ACH_ORDER_MOST, force_requeue=True, front=True)
+        self.assertEqual([g.appid for g in urgent], [6])
+        self.assertEqual([g.appid for g in sched.snapshot().pending], [6, 3, 1, 5, 4, 2])
+
     def test_macos_and_linux_config_paths_and_icon_generator(self):
         with tempfile.TemporaryDirectory() as tmp:
             home = Path(tmp)
