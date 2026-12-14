@@ -4,6 +4,13 @@
 
 Alle wichtigen Änderungen an diesem Projekt werden in dieser Datei dokumentiert. Das Format folgt [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), und das Projekt verwendet [Semantic Versioning](https://semver.org/lang/de/).
 
+## [1.2.1] – 2026-12-14
+
+### Behoben
+- **Durchklicken auf maximiertes Fenster dahinter beim Schließen (X) unter Windows 10/11 HiDPI & Multi-Monitor (`src/steam_idle/app.py`):**
+  - Natives Windows **Per-Monitor V2 DPI Awareness** (`SetProcessDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2)`) vor `tk.Tk()` aktiviert und Fenstergröße sowie Tabellen-Zeilenhöhen sauber per `get_ui_scale()` skaliert. Dadurch wird der bekannte Windows-10/11-Hit-Test-Fehler bei gemischter Skalierung (z. B. 125 % + 100 %) behoben, bei dem ein Klick auf das **X** oben rechts das maximierte Fenster dahinter (z. B. den Browser) schließen konnte – zusätzlich wird die Oberfläche auf 4K/HiDPI-Displays gestochen scharf.
+  - Re-Entry-Schutz (`_closing`) und um 50 ms verzögertes `root.destroy()` in `on_close()`, damit Windows den `WM_NCLBUTTONUP`-/Schließen-Zyklus sicher auf unserem Fenster abschließt, bevor das Fenster verschwindet.
+
 ## [1.2.0] – 2026-12-14
 
 ### Neu & verbessert

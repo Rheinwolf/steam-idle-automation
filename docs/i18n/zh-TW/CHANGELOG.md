@@ -4,6 +4,13 @@
 
 本專案的所有重要變更都記錄在此檔案中。格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/)，專案採用[語意化版本](https://semver.org/lang/zh-TW/)。
 
+## [1.2.1] – 2026-12-14
+
+### 修正
+- **修正 Windows 10/11 HiDPI 與多螢幕最大化時點擊右上角關閉 (X) 穿透關閉後方視窗的問題 (`src/steam_idle/app.py`)：**
+  - 在建立 `tk.Tk()` 前啟用原生 Windows **Per-Monitor V2 DPI Awareness**，並透過 `get_ui_scale()` 縮放視窗尺寸與表格列高，消除混合縮放下最大化右上角命中偏差導致誤關後方瀏覽器視窗的問題，同時讓 4K 顯示更清晰。
+  - 在 `on_close()` 中加入防重入保護（`_closing`）與 50 ms 延遲 `root.destroy()`，確保 Windows 在銷毀視窗前完整結束 `WM_NCLBUTTONUP` 事件週期。
+
 ## [1.2.0] – 2026-12-14
 
 ### 新增與改進

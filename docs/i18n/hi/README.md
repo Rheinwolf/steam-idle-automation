@@ -6,7 +6,7 @@
 
 ग्राफ़िकल इंटरफ़ेस (Python + Tkinter) वाला एक छोटा Windows टूल, जो **आपकी अपनी** Steam लाइब्रेरी को एक-एक करके चलाता है और Steam से हर गेम का प्लेटाइम गिनवाता है – गेम को असल में शुरू किए बिना।
 
-> ✅ **स्थिर रिलीज़ v1.2.0 – Windows x64, macOS Apple Silicon (ARM64), Linux x86_64 व Linux ARM64।** सभी 4 प्लेटफ़ॉर्म के लिए तैयार पैकेज (Windows `.exe`, macOS ARM64 `.dmg`, Linux `.tar.gz` + `.deb`), लोकल/API लाइब्रेरी, प्ले-टाइम, अचीवमेंट्स (7 क्रम), मिनी-ब्राउज़र Free Packages और साझा फ़ोल्डर `Documents/Steam Idle Automation`।
+> ✅ **स्थिर रिलीज़ v1.2.1 – Windows x64, macOS Apple Silicon (ARM64), Linux x86_64 व Linux ARM64।** सभी 4 प्लेटफ़ॉर्म के लिए तैयार पैकेज (Windows `.exe`, macOS ARM64 `.dmg`, Linux `.tar.gz` + `.deb`), लोकल/API लाइब्रेरी, प्ले-टाइम, अचीवमेंट्स (7 क्रम), मिनी-ब्राउज़र Free Packages और साझा फ़ोल्डर `Documents/Steam Idle Automation`।
 
 ## यह क्या करेगा
 

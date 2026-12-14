@@ -4,6 +4,13 @@
 
 Bu projedeki tüm önemli değişiklikler bu dosyada belgelenir. Biçim [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) standardını izler ve proje [Anlamsal Sürümleme](https://semver.org/lang/tr/) kullanır.
 
+## [1.2.1] – 2026-12-14
+
+### Düzeltildi
+- **Windows 10/11 HiDPI ve Çoklu Monitörde Tam Ekran Kapatma (X) Tıklamasının Arkadaki Pencereyi Kapatması (`src/steam_idle/app.py`):**
+  - `tk.Tk()` öncesinde yerel Windows **Per-Monitor V2 DPI Awareness** etkinleştirildi ve pencere/satır yükseklikleri `get_ui_scale()` ile ölçeklendi; böylece sağ üst **X** tıklamasının arkadaki tam ekran pencereyi (örn. tarayıcı) kapatması sorunu giderildi ve 4K ekranlarda keskin görünüm sağlandı.
+  - `on_close()` içine yeniden giriş koruması (`_closing`) ve 50 ms gecikmeli `root.destroy()` eklendi.
+
 ## [1.2.0] – 2026-12-14
 
 ### Eklendi ve İyileştirildi
