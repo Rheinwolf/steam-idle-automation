@@ -2,6 +2,16 @@
 
 All notable changes to this project are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.26.2] – 2026-12-14
+
+### Fixed
+- **Failed Random Sanity & Cooldown Probes Immediately Return to Original Rank (No Stuck Green Rows) (`src/steam_idle/freepackages.py`, `src/steam_idle/app.py`):**
+  - Previously, random sanity probes in `run_deep_sanity_probe()` emitted `CLAIM_CLAIMING` (pinning the package at the top of the **🎁 Free Packages** list in green) and never reset it when the probe failed, causing rejected random probes to pile up permanently at the top of the list across cooldown cycles.
+  - Failed random sanity probes (`CLAIM_ERROR` / `CLAIM_RATE_LIMITED`) and failed background cooldown probes from deep in the catalog now immediately emit `"waiting"`, snapping each rejected probe right back to its exact original sorted rank (`○ Waiting`) without pinning it at the top.
+  - Eliminated a worker-vs-UI race condition in `_upsert_free_row(..., update_state=False)` so a queued `CLAIM_CLAIMING` paint can never overwrite a state that the worker already reset to `"waiting"`, and cleared any lingering `CLAIM_CHECKING` / `CLAIM_CLAIMING` states when restarting after cooldown or stopping the pipeline.
+- **Clearer Status Colors in Free Packages Table (`src/steam_idle/app.py`):**
+  - **Warm Amber (`#f0b429`)** is now used for in-flight requests (`⏳ Checking…` / `▶ Adding…`), while **Green (`#a4d007`)** is reserved strictly for packages that were **actually added** (`✔ Added`) — preventing in-flight probes from looking like added packages.
+
 ## [0.26.1] – 2026-12-14
 
 ### Improved

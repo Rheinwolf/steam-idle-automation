@@ -4,6 +4,16 @@
 
 이 프로젝트의 주요 변경 사항은 모두 이 파일에 기록됩니다. 형식은 [Keep a Changelog](https://keepachangelog.com/ko/1.1.0/)를 따르며, 프로젝트는 [유의적 버전](https://semver.org/lang/ko/)을 사용합니다.
 
+## [0.26.2] – 2026-12-14
+
+### 수정됨
+- **실패한 랜덤 프로브 및 쿨다운 프로브가 즉시 원래 순위 위치로 복귀 (상단 초록색 행 고착 버그 수정) (`src/steam_idle/freepackages.py`, `src/steam_idle/app.py`):**
+  - 이전에는 `run_deep_sanity_probe()`의 랜덤 프로브가 `CLAIM_CLAIMING`(상단에 초록색 고정)을 표시한 뒤 실패 시 초기화되지 않아 거부된 항목들이 목록 맨 위에 계속 쌓였습니다.
+  - 이제 실패한 랜덤 프로브(`CLAIM_ERROR` / `CLAIM_RATE_LIMITED`)와 백그라운드 쿨다운 프로브는 즉시 `waiting`을 발생시켜 각 패키지를 원래 정렬 순위(`○ 대기 중`)로 되돌립니다.
+  - `_upsert_free_row(..., update_state=False)`의 워커-UI 스레드 경쟁 조건을 제거하고, 쿨다운 후 재시작하거나 중지할 때 남은 `CLAIM_CHECKING` / `CLAIM_CLAIMING` 상태를 자동 정리합니다.
+- **Free Packages 테이블 상태 색상 개선 (`src/steam_idle/app.py`):**
+  - 진행 중인 요청(`⏳ 확인 중…` / `▶ 추가 중…`)은 **호박색(`#f0b429`)**으로 표시하고, **초록색(`#a4d007`)**은 **실제로 추가된 패키지**(`✔ 추가됨`)에만 사용합니다.
+
 ## [0.26.1] – 2026-12-14
 
 ### 개선됨

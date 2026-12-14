@@ -4,6 +4,16 @@
 
 Alle noemenswaardige wijzigingen in dit project worden in dit bestand vastgelegd. Het formaat volgt [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/) en het project gebruikt [Semantic Versioning](https://semver.org/lang/nl/).
 
+## [0.26.2] – 2026-12-14
+
+### Opgelost
+- **Mislukte willekeurige en cooldown-probes keren direct terug naar hun oorspronkelijke plaats (geen vastzittende groene rijen meer) (`src/steam_idle/freepackages.py`, `src/steam_idle/app.py`):**
+  - Voorheen zetten willekeurige controles in `run_deep_sanity_probe()` de status op `CLAIM_CLAIMING` (groen bovenaan vastgezet) zonder die bij een fout te resetten, waardoor mislukte probes zich bovenaan bleven opstapelen.
+  - Mislukte willekeurige probes (`CLAIM_ERROR` / `CLAIM_RATE_LIMITED`) en mislukte achtergrond-cooldown-probes geven nu direct `waiting` af, zodat elk pakket meteen terugkeert naar zijn oorspronkelijke gesorteerde rang (`○ Wachtend`).
+  - Een race-condition tussen worker en UI in `_upsert_free_row(..., update_state=False)` is opgelost en overgebleven `CLAIM_CHECKING`-/ `CLAIM_CLAIMING`-statussen worden bij herstart na cooldown of stoppen opgeruimd.
+- **Duidelijkere statuskleuren in de Free Packages-tabel (`src/steam_idle/app.py`):**
+  - **Amber (`#f0b429`)** wordt nu gebruikt voor lopende verzoeken (`⏳ Controleren…` / `▶ Toevoegen…`), terwijl **Groen (`#a4d007`)** uitsluitend geldt voor **daadwerkelijk toegevoegde** pakketten (`✔ Toegevoegd`).
+
 ## [0.26.1] – 2026-12-14
 
 ### Verbeterd

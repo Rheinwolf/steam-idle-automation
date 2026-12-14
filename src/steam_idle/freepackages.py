@@ -1552,6 +1552,7 @@ def claim_free_batch(
                 emit(cand, CLAIM_AUTH_ERROR, p_detail)
                 return "auth_error"
             if p_status == CLAIM_RATE_LIMITED:
+                emit(cand, "waiting", "")
                 dlog_debug("free", f"Random sanity probe got explicit rate limit ({p_detail}) -> confirmed 50/h cooldown")
                 return "cooldown"
             if p_status == CLAIM_OWNED:
@@ -1567,8 +1568,9 @@ def claim_free_batch(
                 persist()
                 emit(cand, CLAIM_SKIPPED, p_detail)
                 continue
-            # Generic CLAIM_ERROR (e.g. HTTP 500): allow 1 second independent random package in case
-            # the first random pick unluckily landed on another region-locked package!
+            # Generic CLAIM_ERROR (e.g. HTTP 500): restore cand immediately back to normal waiting rank
+            # so it never stays stuck green/pinned at the top, and allow 1 second independent random pick!
+            emit(cand, "waiting", "")
             error_verdicts += 1
             dlog_debug("free", f"Random sanity probe #{error_verdicts}/2 rejected ({p_status}: {p_detail})")
             if error_verdicts >= 2:

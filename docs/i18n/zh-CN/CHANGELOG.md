@@ -4,6 +4,16 @@
 
 本项目的所有重要变更都记录在此文件中。格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，项目采用[语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [0.26.2] – 2026-12-14
+
+### 修复
+- **失败的随机探测与冷却探测立即回到原始排名位置（不再出现卡在顶部的绿色行） (`src/steam_idle/freepackages.py`, `src/steam_idle/app.py`)：**
+  - 此前 `run_deep_sanity_probe()` 中的随机探测会发出 `CLAIM_CLAIMING`（绿色置顶）但在失败时未重置，导致被拒绝的随机探测项不断堆积在列表顶部。
+  - 现在失败的随机探测（`CLAIM_ERROR` / `CLAIM_RATE_LIMITED`）以及后台冷却探测会立即发出 `waiting`，让该包立刻返回其原始排序位置（`○ 等待中`）。
+  - 修复了 `_upsert_free_row(..., update_state=False)` 中工作线程与 UI 线程的竞态条件，并在冷却结束重启或停止流水线时自动清理残留的 `CLAIM_CHECKING` / `CLAIM_CLAIMING` 状态。
+- **Free Packages 表格状态颜色更清晰 (`src/steam_idle/app.py`)：**
+  - **琥珀色（`#f0b429`）**用于表示正在进行的请求（`⏳ 检查中…` / `▶ 添加中…`），**绿色（`#a4d007`）**仅用于**真正已添加**的软件包（`✔ 已添加`）。
+
 ## [0.26.1] – 2026-12-14
 
 ### 改进
