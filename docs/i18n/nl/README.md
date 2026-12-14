@@ -6,7 +6,7 @@
 
 Een kleine Windows-tool met grafische interface (Python + Tkinter) die **je eigen** Steam-bibliotheek afwerkt en Steam voor elk spel speeltijd laat tellen – zonder dat het spel echt start.
 
-> ⚠️ **Status: bèta (v0.3.3).** Windows-bestanden (installer en portable `.exe`), volledige lokale bibliotheek, speeltijd- & achievements-overzicht, achievement-tempo en gedeelde map zijn klaar. Afwerking en volledige handleiding volgen in v0.3.8 – zie de [Roadmap](#roadmap).
+> ⚠️ **Status: bèta (v0.3.4).** Windows-bestanden (installer en portable `.exe`), volledige lokale bibliotheek, speeltijd- & achievements-overzicht, achievement-tempo en gedeelde map zijn klaar. Afwerking en volledige handleiding volgen in v0.3.8 – zie de [Roadmap](#roadmap).
 
 ## Wat het gaat doen
 
@@ -77,6 +77,7 @@ Een kleine Windows-tool met grafische interface (Python + Tkinter) die **je eige
 | 0.3.1 | **Cooldown-veilig 3× auto-overslaan & klikbaar «Overgeslagen ↗»-overzicht:** Slaat onclaimbare/regio-geblokkeerde pakketten automatisch over na 3 bevestigde afwijzingen (met roterende probes), slaat redenen op in `claimed_free.json` en maakt **`X overgeslagen ↗`** klikbaar onder **Toegevoegd** (filter, zoeken, Steam-link & **↻ Opnieuw**) | ✅ |
 | 0.3.2 | **Altijd zichtbare, grotere scrollbalken:** 10 %-minimumhoogte (`virtual_table.py`) bij 25.000–100.000+ rijen, permanente ~19 px staalblauwe stijl met griplijnen, rechts vast verankerd en vaste scrollbalk in **📜 Logboek** | ✅ |
 | 0.3.3 | **Rechtermuisklik-menu voor handmatig overslaan:** Rechtsklik op een rij in **🎁 Free Packages** om over te slaan/ongedaan te maken, Steam te openen of ID te kopiëren — werkt direct tijdens cooldown en verschijnt als **👤 Handmatig overgeslagen** in **`X overgeslagen ↗`** | ✅ |
+| 0.3.4 | **Willekeurige catalogus-check tegen 3+ geblokkeerde pakketten op rij:** Test voor cooldown bij 3× `HTTP 500` tot 2 nieuwe willekeurige pakketten uit de hele lijst (geen vastlopen zelfs bij 10+ geblokkeerde spellen; ook willekeurige cooldown-probes) | ✅ |
 | 0.3.8 | Afwerking en volledige handleiding | ⏳ |
 
 ## Disclaimer

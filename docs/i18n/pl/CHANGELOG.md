@@ -4,6 +4,12 @@
 
 Wszystkie istotne zmiany w tym projekcie są dokumentowane w tym pliku. Format jest zgodny z [Keep a Changelog](https://keepachangelog.com/pl/0.3.9/), a projekt stosuje [wersjonowanie semantyczne](https://semver.org/lang/pl/).
 
+## [0.3.4] – 2026-12-14
+
+### Ulepszono
+- **Losowy test w całym katalogu chroniący przed blokami 3+ zablokowanych pakietów (`src/steam_idle/freepackages.py`, `src/steam_idle/app.py`):**
+  - Przed ogłoszeniem cooldownu po 3 kolejnych błędach `HTTP 500` sprawdza do **2 nowych losowych pakietów z całej listy** (sukces dowodzi braku cooldownu i automatycznie pomija cały zablokowany blok po 3×); sondy cooldownu również losują z całego katalogu.
+
 ## [0.3.3] – 2026-12-14
 
 ### Dodano
