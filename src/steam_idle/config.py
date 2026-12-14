@@ -11,6 +11,8 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Iterable, Optional
 
+from .debug_log import LOG_ALL, LOG_IMPORTANT, LOG_LEVELS, LOG_OFF, normalize_log_level
+
 APP_NAME = "Steam Idle Automation"
 ROOT = Path(__file__).resolve().parent.parent.parent
 
@@ -240,6 +242,7 @@ class Settings:
     cleanup_steam_leftovers: bool = True  # remove empty shadercache dirs & orphaned registry keys for uninstalled games
     auto_refresh_minutes: int = 3         # 0 = off; periodically refresh library while Playtime/Achievements is active
     watch_for_new_games: bool = True      # when finished, stay in Standby/Pause waiting for new games until Stop
+    debug_log_level: str = LOG_IMPORTANT  # "off" | "important" | "all" – continuous file logging level
     # Free Packages discovery & Auto-Pipeline settings
     free_include_games: bool = True
     free_include_demos: bool = False
@@ -298,6 +301,8 @@ class Settings:
             problems.append("achievements_delay_seconds")
         if not 0 <= self.auto_refresh_minutes <= 1440:
             problems.append("auto_refresh_minutes")
+        if self.debug_log_level not in LOG_LEVELS:
+            problems.append("debug_log_level")
         return problems
 
 
@@ -340,6 +345,7 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     settings.free_request_delay = max(0.5, float(settings.free_request_delay))
     settings.auto_refresh_minutes = max(0, min(int(settings.auto_refresh_minutes), 1440))
     settings.watch_for_new_games = bool(settings.watch_for_new_games)
+    settings.debug_log_level = normalize_log_level(settings.debug_log_level)
     settings.excluded = [int(x) for x in settings.excluded]
     settings.extra_appids = [int(x) for x in settings.extra_appids]
     return settings

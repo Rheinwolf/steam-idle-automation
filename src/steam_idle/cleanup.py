@@ -24,6 +24,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Iterable, Optional, Protocol
 
+from .debug_log import dlog_debug, dlog_info, dlog_warn
 from .library import library_folders
 
 STEAM_APPS_REG_PATH = r"Software\Valve\Steam\Apps"
@@ -185,8 +186,9 @@ def cleanup_steam_leftovers(steam_folder: Optional[Path], appids: Optional[Itera
                 try:
                     shutil.rmtree(folder)
                     result.shadercache_removed += 1
-                except OSError:
-                    pass
+                    dlog_debug("cleanup", f"Removed empty shadercache dir: {folder}")
+                except OSError as exc:
+                    dlog_debug("cleanup", f"Could not remove shadercache dir {folder}: {exc}")
 
     # 2. Remove orphaned HKCU\Software\Valve\Steam\Apps\<appid> keys (Windows or injected backend)
     if clean_registry:
@@ -204,7 +206,10 @@ def cleanup_steam_leftovers(steam_folder: Optional[Path], appids: Optional[Itera
                 values, subkeys = info
                 if _is_orphaned_registry_entry(values, subkeys) and backend.delete_app(aid):
                     result.registry_removed += 1
+                    dlog_debug("cleanup", f"Removed orphaned registry key: HKCU\\{STEAM_APPS_REG_PATH}\\{aid}")
 
+    if result.total > 0:
+        dlog_debug("cleanup", f"cleanup_steam_leftovers finished: shadercache={result.shadercache_removed}, registry={result.registry_removed}")
     return result
 
 
@@ -241,6 +246,7 @@ def restart_steam(steam_folder: Optional[Path], wait_seconds: float = 20.0) -> t
         return False, "steam_not_found"
     try:
         if steam_is_running():
+            dlog_info("cleanup", f"Sending -shutdown to {steam_exe}")
             subprocess.Popen([str(steam_exe), "-shutdown"], creationflags=CREATE_NO_WINDOW)
             deadline = time.monotonic() + wait_seconds
             while time.monotonic() < deadline:
@@ -248,13 +254,16 @@ def restart_steam(steam_folder: Optional[Path], wait_seconds: float = 20.0) -> t
                     break
                 time.sleep(0.5)
             else:
+                dlog_warn("cleanup", f"Steam did not exit within {wait_seconds:.0f}s during restart.")
                 return False, "shutdown_timeout"
             time.sleep(0.5)
+        dlog_info("cleanup", f"Relaunching Steam silently: {steam_exe} -silent")
         subprocess.Popen(
             [str(steam_exe), "-silent"],
             creationflags=DETACHED_PROCESS | CREATE_NEW_PROCESS_GROUP,
             close_fds=True,
         )
         return True, "restarted"
-    except OSError:
+    except OSError as exc:
+        dlog_warn("cleanup", f"restart_steam failed: {exc}")
         return False, "error"

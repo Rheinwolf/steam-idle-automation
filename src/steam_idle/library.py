@@ -7,12 +7,15 @@ import json
 import re
 import struct
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
 from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Iterable, Mapping, Optional
+
+from .debug_log import dlog_debug, dlog_info, dlog_warn
 
 API_URL = "https://api.steampowered.com/IPlayerService/GetOwnedGames/v1/"
 TOP_ACHIEVEMENTS_URL = "https://api.steampowered.com/IPlayerService/GetTopAchievementsForGames/v1/"
@@ -99,20 +102,26 @@ def fetch_owned_games(api_key: str, steam_id: str, timeout: float = 30.0, free_s
         }
     )
     request = urllib.request.Request(f"{API_URL}?{query}", headers={"User-Agent": "steam-idle-automation"})
+    t0 = time.monotonic()
     try:
         with urllib.request.urlopen(request, timeout=timeout) as answer:
             payload = json.loads(answer.read().decode("utf-8"))
     except urllib.error.HTTPError as exc:
+        dlog_warn("lib", f"GetOwnedGames(free_sub={free_sub}) HTTP {exc.code} ms={(time.monotonic() - t0) * 1000:.0f}")
         if exc.code in (401, 403):
             raise LibraryError("Steam rejected the API key (HTTP %d). Check the key." % exc.code) from exc
         if exc.code == 400:
             raise LibraryError("Steam rejected the request (HTTP 400). Check the SteamID64.") from exc
         raise LibraryError(f"Steam Web API error: HTTP {exc.code}") from exc
     except (urllib.error.URLError, TimeoutError, OSError) as exc:
+        dlog_warn("lib", f"GetOwnedGames(free_sub={free_sub}) network error: {exc}")
         raise LibraryError(f"Could not reach the Steam Web API: {exc}") from exc
     except ValueError as exc:
+        dlog_warn("lib", f"GetOwnedGames(free_sub={free_sub}) invalid JSON response")
         raise LibraryError("The Steam Web API sent an invalid answer.") from exc
-    return parse_owned_games(payload)
+    games = parse_owned_games(payload)
+    dlog_debug("lib", f"GetOwnedGames(free_sub={free_sub}) returned {len(games)} games in {(time.monotonic() - t0) * 1000:.0f}ms")
+    return games
 
 
 def parse_achievement_progress(payload: dict) -> dict[int, tuple[int, int]]:
@@ -144,10 +153,15 @@ def fetch_achievement_progress(api_key: str, steam_id: str, appids: Iterable[int
     steam = find_steam_folder(steam_path)
     effective_sid = steam_id.strip() or detect_local_steam_id(steam)
     if not key or not effective_sid:
+        t0 = time.monotonic()
         local = read_local_achievement_progress(steam, effective_sid)
-        return {aid: local[aid] for aid in unique if aid in local}
+        out = {aid: local[aid] for aid in unique if aid in local}
+        dlog_debug("lib", f"Local achievement progress: {len(out)}/{len(unique)} matched in {(time.monotonic() - t0) * 1000:.0f}ms")
+        return out
 
     batches = [unique[i:i + batch_size] for i in range(0, len(unique), batch_size)]
+    t_all = time.monotonic()
+    dlog_debug("lib", f"Fetching achievement progress via Web API: {len(unique)} apps in {len(batches)} batches")
 
     def _fetch_batch(batch: list[int]) -> dict[int, tuple[int, int]]:
         params: dict[str, object] = {
@@ -165,6 +179,7 @@ def fetch_achievement_progress(api_key: str, steam_id: str, appids: Iterable[int
                 payload = json.loads(answer.read().decode("utf-8"))
             return parse_achievement_progress(payload)
         except (urllib.error.URLError, TimeoutError, OSError, ValueError) as exc:
+            dlog_warn("lib", f"Achievement progress batch ({len(batch)} apps) failed: {exc}")
             log(f"Achievement progress batch skipped: {exc}")
             return {}
 
@@ -180,6 +195,7 @@ def fetch_achievement_progress(api_key: str, steam_id: str, appids: Iterable[int
         for aid in missing:
             if aid in local:
                 result[aid] = local[aid]
+    dlog_debug("lib", f"Achievement progress complete: {len(result)}/{len(unique)} resolved in {(time.monotonic() - t_all) * 1000:.0f}ms")
     return result
 
 
@@ -777,9 +793,11 @@ def fetch_library(api_key: str, steam_id: str, steam_path: str = "", extra_ids: 
     * Without API key: reads the entire library locally from the Steam client cache
       (``appinfo.vdf``, ``packageinfo.vdf``, ``localconfig.vdf``, installed manifests).
     """
+    t0 = time.monotonic()
     steam = find_steam_folder(steam_path)
     key = api_key.strip()
     effective_sid = steam_id.strip() or detect_local_steam_id(steam)
+    dlog_debug("lib", f"fetch_library start: steam={steam} has_api_key={bool(key)} steam_id={effective_sid or '<none>'} extra_ids={len(list(extra_ids)) if hasattr(extra_ids, '__len__') else '?'}")
     owned: list[Game] = []
     free: list[Game] = []
 
@@ -803,7 +821,11 @@ def fetch_library(api_key: str, steam_id: str, steam_path: str = "", extra_ids: 
         log("Steam folder not found – local library cache and installed apps are skipped.")
         local, local_playtimes, extra_names, installed = [], {}, {}, []
     else:
+        t_loc = time.monotonic()
         local, local_playtimes, extra_names = local_steam_library(steam, effective_sid)
         installed = installed_apps(steam)
-    return merge_library(owned, free, installed, extra_ids, local=local,
-                         local_playtimes=local_playtimes, extra_names=extra_names)
+        dlog_debug("lib", f"Local Steam scan: local_games={len(local)} playtimes={len(local_playtimes)} names={len(extra_names)} installed={len(installed)} in {(time.monotonic() - t_loc) * 1000:.0f}ms")
+    merged = merge_library(owned, free, installed, extra_ids, local=local,
+                           local_playtimes=local_playtimes, extra_names=extra_names)
+    dlog_info("lib", f"fetch_library complete: merged={len(merged)} (api_owned={len(owned)}, api_free={len(free)}, local={len(local)}, installed={len(installed)}) in {(time.monotonic() - t0) * 1000:.0f}ms")
+    return merged

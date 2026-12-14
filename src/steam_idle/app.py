@@ -24,6 +24,9 @@ from .cleanup import cleanup_steam_leftovers, restart_steam
 from .config import (ROOT, STEAM_PARALLEL_LIMIT, STORAGE_APPDATA, STORAGE_CUSTOM, STORAGE_DOCUMENTS,
                      STORAGE_LOCAL, STORAGE_MODES, Settings, load_done, load_settings, parse_excluded,
                      save_done, save_settings)
+from .debug_log import (LOG_ALL, LOG_IMPORTANT, LOG_LEVELS, LOG_OFF, LVL_DEBUG, LVL_INFO,
+                        dlog_debug, dlog_info, format_file_size, format_settings_summary,
+                        get_logger, normalize_log_level)
 from .eta import (CONF_EXACT, EtaEstimate, EtaStats, estimate_achievements_eta, estimate_free_eta,
                   estimate_playtime_eta, estimate_scan_eta, format_eta_duration, format_eta_finish,
                   load_eta_stats, save_eta_stats)
@@ -178,6 +181,22 @@ class App:
         migrated = cfg.ensure_data_dir()
         self.storage_mode, self.custom_data_dir = cfg.load_storage_choice()
         self.settings = load_settings()
+        self._dlog = get_logger()
+        self._show_debug_in_window_flag = False
+        self._sync_log_secrets()
+        self._dlog.install_exception_hooks(self.root)
+        header_extra = (
+            [f"Settings: {format_settings_summary(self.settings)}"]
+            if self.settings.debug_log_level == LOG_ALL else []
+        )
+        self._dlog.configure(
+            path=cfg.LOG_FILE,
+            level=self.settings.debug_log_level,
+            start_session=True,
+            header_lines=header_extra,
+            app_version=__version__,
+            storage_mode=self.storage_mode,
+        )
         self.t = Translator(self.settings.language)
         self.done = load_done()
         self.ach_done = load_done(cfg.ACHIEVEMENTS_DONE_FILE)
@@ -234,6 +253,7 @@ class App:
         self.events: "queue.Queue[tuple]" = queue.Queue()
         self.vars: dict[str, tk.Variable] = {}
         self._build()
+        self._dlog.add_listener(self._on_dlog_entry)
         if migrated:
             self._append(self.t("storage_migrated", path=str(cfg.DATA_DIR), files=", ".join(migrated)))
         self.root.protocol("WM_DELETE_WINDOW", self.on_close)
@@ -697,17 +717,25 @@ class App:
         field(extras, 3, "language", ttk.Combobox(extras, values=list(LANGUAGE_NAMES.values()), width=12,
                                                   textvariable=self.vars["language"], state="readonly"),
               t("hint_language"))
+        self._debug_labels = {lvl: t("debug_level_" + lvl) for lvl in LOG_LEVELS}
+        self.vars["debug_log_level"] = tk.StringVar(
+            value=self._debug_labels.get(s.debug_log_level, self._debug_labels[LOG_IMPORTANT])
+        )
+        debug_combo = ttk.Combobox(extras, values=list(self._debug_labels.values()), width=32,
+                                   textvariable=self.vars["debug_log_level"], state="readonly")
+        debug_combo.bind("<<ComboboxSelected>>", lambda *_: self._on_debug_level_changed())
+        field(extras, 4, "debug_log_level", debug_combo, t("hint_debug_log"))
         self.vars["cleanup_steam_leftovers"] = tk.BooleanVar(value=s.cleanup_steam_leftovers)
         ttk.Checkbutton(extras, text=t("cleanup_steam_leftovers"), variable=self.vars["cleanup_steam_leftovers"]
-                        ).grid(row=4, column=0, columnspan=3, sticky="w", pady=(6, 2))
+                        ).grid(row=5, column=0, columnspan=3, sticky="w", pady=(6, 2))
         cleanup_row = ttk.Frame(extras)
         self.btn_cleanup = ttk.Button(cleanup_row, text=t("cleanup_now_btn"), command=self.on_cleanup_steam)
         self.btn_cleanup.pack(side="left")
         self.btn_restart_steam = ttk.Button(cleanup_row, text=t("restart_steam_btn"), command=self.on_restart_steam)
         self.btn_restart_steam.pack(side="left", padx=(8, 0))
-        cleanup_row.grid(row=5, column=0, columnspan=3, sticky="w", pady=(2, 4))
+        cleanup_row.grid(row=6, column=0, columnspan=3, sticky="w", pady=(2, 4))
         ttk.Label(extras, text=t("steam_installed_hint"), style="Muted.TLabel",
-                  wraplength=820, justify="left").grid(row=6, column=0, columnspan=3, sticky="w", pady=(0, 2))
+                  wraplength=820, justify="left").grid(row=7, column=0, columnspan=3, sticky="w", pady=(0, 2))
 
         # Group 4: Free Packages – Steam web session (Mini-Browser one-click login + optional manual fields)
         sess_grp = group(4, "free_group_session")
@@ -808,8 +836,41 @@ class App:
         self.btn_reset.pack(side="left", padx=(8, 0))
 
     def _build_log(self, tab: ttk.Frame) -> None:
+        t = self.t
+        bar1 = ttk.Frame(tab)
+        bar1.pack(fill="x", pady=(0, 4))
+        ttk.Label(bar1, text=t("debug_log_level") + ":").pack(side="left", padx=(0, 6))
+        log_level_combo = ttk.Combobox(
+            bar1, values=list(self._debug_labels.values()), width=34,
+            textvariable=self.vars["debug_log_level"], state="readonly",
+        )
+        log_level_combo.pack(side="left")
+        log_level_combo.bind("<<ComboboxSelected>>", lambda *_: self._on_debug_level_changed())
+
+        self.vars["log_show_debug"] = tk.BooleanVar(value=False)
+        ttk.Checkbutton(
+            bar1, text=t("log_show_debug"), variable=self.vars["log_show_debug"],
+            command=self._on_toggle_show_debug,
+        ).pack(side="left", padx=(10, 0))
+
+        ttk.Button(bar1, text=t("log_open_folder"), style="Compact.TButton",
+                   command=self.on_open_data_dir).pack(side="right", padx=(5, 0))
+        ttk.Button(bar1, text=t("log_open_file"), style="CompactAccent.TButton",
+                   command=self.on_open_log_file).pack(side="right")
+
+        bar2 = ttk.Frame(tab)
+        bar2.pack(fill="x", pady=(0, 6))
+        self.log_file_info_var = tk.StringVar(value="")
+        ttk.Label(bar2, textvariable=self.log_file_info_var, style="Muted.TLabel", anchor="w").pack(side="left", fill="x", expand=True)
+        ttk.Button(bar2, text=t("log_clear_file"), style="Compact.TButton",
+                   command=self.on_clear_log_file).pack(side="right", padx=(5, 0))
+        ttk.Button(bar2, text=t("log_clear_view"), style="Compact.TButton",
+                   command=self.on_clear_log_view).pack(side="right")
+        self._update_log_file_info()
+
         self.log_box = scrolledtext.ScrolledText(tab, state="disabled", wrap="word", bg=CARD, fg=TEXT,
                                                  insertbackground=TEXT, bd=0, highlightthickness=0, padx=8, pady=6)
+        self.log_box.tag_configure("debug", foreground=MUTED)
         self.log_box.pack(fill="both", expand=True)
 
     # -- live view -----------------------------------------------------------
@@ -824,6 +885,8 @@ class App:
     def _set_view_mode(self, mode: str) -> None:
         if mode not in ("playtime", "achievements", "free"):
             return
+        if mode != self.view_mode:
+            dlog_debug("ui", f"Switched Overview mode: {self.view_mode} -> {mode}")
         self.view_mode = mode
         t = self.t
         for key, button in self.btn_view.items():
@@ -1134,25 +1197,112 @@ class App:
             self._update_free_eta_card()
         else:
             self._render()
+        if hasattr(self, "log_tab") and self.tabs.select() == str(self.log_tab):
+            self._update_log_file_info()
         self.root.after(REFRESH_MS, self._tick)
 
     # -- helpers -------------------------------------------------------------
-    def log(self, message: str) -> None:
-        """Thread-safe: worker threads put messages on the queue."""
-        self.events.put(("log", message))
+    def _sync_log_secrets(self) -> None:
+        s = self.settings
+        self._dlog.set_secrets((s.api_key, s.free_sessionid, s.free_steam_login_secure))
 
-    def _append(self, message: str) -> None:
-        stamp = time.strftime("%H:%M:%S")
-        try:  # keep a copy on disk so nothing is lost when the window closes
-            cfg.LOG_FILE.parent.mkdir(parents=True, exist_ok=True)
-            with open(cfg.LOG_FILE, "a", encoding="utf-8") as fh:
-                fh.write(time.strftime("%Y-%m-%d ") + stamp + " " + message + "\n")
+    def _selected_debug_level(self) -> str:
+        chosen = self.vars["debug_log_level"].get()
+        return next((lvl for lvl, label in self._debug_labels.items() if label == chosen), LOG_IMPORTANT)
+
+    def _on_toggle_show_debug(self) -> None:
+        self._show_debug_in_window_flag = bool(self.vars["log_show_debug"].get())
+        dlog_debug("ui", f"Show debug details in Log window = {self._show_debug_in_window_flag}")
+
+    def _on_debug_level_changed(self) -> None:
+        new_level = self._selected_debug_level()
+        self.settings.debug_log_level = new_level
+        header_extra = [f"Settings: {format_settings_summary(self.settings)}"] if new_level == LOG_ALL else []
+        changed = self._dlog.set_level(new_level, header_lines=header_extra)
+        try:
+            save_settings(self.settings)
         except OSError:
             pass
+        self._update_log_file_info()
+        if changed:
+            self._append_box_line(
+                time.strftime("%H:%M:%S"),
+                self.t("log_level_changed", level=self._debug_labels[new_level]),
+            )
+
+    def _update_log_file_info(self) -> None:
+        if not hasattr(self, "log_file_info_var"):
+            return
+        path_str = str(cfg.LOG_FILE)
+        if self._dlog.is_off():
+            self.log_file_info_var.set(self.t("log_file_info_off", path=path_str))
+        else:
+            size_str = format_file_size(self._dlog.file_size())
+            self.log_file_info_var.set(self.t("log_file_info", path=path_str, size=size_str))
+
+    def on_open_log_file(self) -> None:
+        target = cfg.LOG_FILE
+        if not target.is_file():
+            messagebox.showinfo(self.t("title"), self.t("log_file_missing", path=str(target)))
+            return
+        dlog_debug("ui", f"Opening log file: {target}")
+        try:
+            if sys.platform == "win32":
+                os.startfile(str(target))  # type: ignore[attr-defined]
+            elif sys.platform == "darwin":
+                subprocess.Popen(["open", str(target)])
+            else:
+                subprocess.Popen(["xdg-open", str(target)])
+        except OSError:
+            pass
+
+    def on_clear_log_view(self) -> None:
         self.log_box.config(state="normal")
-        self.log_box.insert("end", f"{stamp}  {message}\n")
+        self.log_box.delete("1.0", "end")
+        self.log_box.config(state="disabled")
+
+    def on_clear_log_file(self) -> None:
+        target = cfg.LOG_FILE
+        if not target.is_file() or self._dlog.file_size() == 0:
+            messagebox.showinfo(self.t("title"), self.t("log_file_missing", path=str(target)))
+            return
+        if not messagebox.askyesno(self.t("title"), self.t("log_clear_file_confirm", path=str(target))):
+            return
+        self._dlog.clear_file()
+        self._update_log_file_info()
+
+    def _on_dlog_entry(self, stamp: str, severity: str, component: str, message: str) -> None:
+        if severity == LVL_DEBUG and self._show_debug_in_window_flag:
+            self.events.put(("debug_ui", stamp, f"[DEBUG/{component}] {message}"))
+
+    def log(self, message: str) -> None:
+        """Thread-safe: worker threads put user-facing messages on the queue."""
+        self.events.put(("log", message))
+
+    def _log_ui_only(self, message: str) -> None:
+        """Thread-safe UI-only log line (used when the caller already wrote to ``DebugLogger``)."""
+        self.events.put(("ui_log", message))
+
+    def _append_box_line(self, stamp: str, message: str, *, tag: str = "") -> None:
+        clean = self._dlog.redact(message)
+        self.log_box.config(state="normal")
+        if tag:
+            self.log_box.insert("end", f"{stamp}  {clean}\n", (tag,))
+        else:
+            self.log_box.insert("end", f"{stamp}  {clean}\n")
+        try:
+            total_lines = int(self.log_box.index("end-1c").split(".", 1)[0])
+            if total_lines > 4000:
+                self.log_box.delete("1.0", f"{total_lines - 3500}.0")
+        except Exception:
+            pass
         self.log_box.see("end")
         self.log_box.config(state="disabled")
+
+    def _append(self, message: str, *, level: str = LVL_INFO, component: str = "app") -> None:
+        stamp = time.strftime("%H:%M:%S")
+        self._dlog.log(level, component, message)
+        self._append_box_line(stamp, message)
 
     def _poll(self) -> None:
         try:
@@ -1160,6 +1310,10 @@ class App:
                 kind, *data = self.events.get_nowait()
                 if kind == "log":
                     self._append(data[0])
+                elif kind == "ui_log":
+                    self._append_box_line(time.strftime("%H:%M:%S"), data[0])
+                elif kind == "debug_ui":
+                    self._append_box_line(data[0], data[1], tag="debug")
                 elif kind == "status":
                     running, done, total = data
                     active_sched = self.ach_scheduler if self.view_mode == "achievements" else self.playtime_scheduler
@@ -1346,6 +1500,9 @@ class App:
         cfg.save_storage_choice(new_mode, new_custom)
         cfg.set_data_dir(new_dir)
         self.storage_mode, self.custom_data_dir = new_mode, new_custom
+        header_extra = [f"Settings: {format_settings_summary(self.settings)}"] if self.settings.debug_log_level == LOG_ALL else []
+        self._dlog.set_path(cfg.LOG_FILE, header_lines=header_extra)
+        self._update_log_file_info()
         self.done = load_done()
         self.ach_done = load_done(cfg.ACHIEVEMENTS_DONE_FILE)
         self._free_cache = load_free_cache(cfg.FREE_CACHE_FILE)
@@ -1383,11 +1540,17 @@ class App:
         s.steam_path = self.vars["steam_path"].get().strip()
         s.unlock_achievements = False
         s.cleanup_steam_leftovers = bool(self.vars["cleanup_steam_leftovers"].get())
+        s.debug_log_level = normalize_log_level(self._selected_debug_level())
         self._sync_free_vars_to_settings()
+        self._sync_log_secrets()
         chosen = self.vars["language"].get()
         s.language = next((code for code, name in LANGUAGE_NAMES.items() if name == chosen), "")
         problems += s.validate()
         save_settings(s)
+        header_extra = [f"Settings: {format_settings_summary(s)}"] if s.debug_log_level == LOG_ALL else []
+        self._dlog.set_level(s.debug_log_level, header_lines=header_extra)
+        self._update_log_file_info()
+        dlog_debug("config", f"Settings saved: {format_settings_summary(s)}")
         if problems:
             self.tabs.select(self.settings_tab)
             messagebox.showwarning(self.t("title"), self.t("invalid", fields=", ".join(self.t(p) for p in dict.fromkeys(problems))))
@@ -1781,7 +1944,7 @@ class App:
         extra.setdefault("slot_pool", self.slot_pool)
         extra.setdefault("allow_achievements", False)
         extra.setdefault("on_job_done", self._on_job_done)
-        return Scheduler(games, self.settings, self.done, log=self.log,
+        return Scheduler(games, self.settings, self.done, log=self._log_ui_only,
                          on_change=lambda r, d, n: self.events.put(("status", r, d, n)), dll=dll, **extra)
 
     def _pacing_summary(self) -> str:
@@ -1822,7 +1985,7 @@ class App:
         else:
             self._append(self.t("standby_started_ach"))
             self.status.set(self.t("standby_started_ach"))
-        self._run_ach(Scheduler(sel.todo, self.settings, self.ach_done, log=self.log,
+        self._run_ach(Scheduler(sel.todo, self.settings, self.ach_done, log=self._log_ui_only,
                                 on_change=lambda r, d, n: self.events.put(("status", r, d, n)), dll=dll,
                                 done_file=cfg.ACHIEVEMENTS_DONE_FILE, mode=MODE_ACHIEVEMENTS,
                                 on_cleanup=self._cleanup_callback(), slot_pool=self.slot_pool,
@@ -2155,6 +2318,7 @@ class App:
                 if res.ok:
                     self.settings.free_sessionid = res.sessionid
                     self.settings.free_steam_login_secure = res.steam_login_secure
+                    self._sync_log_secrets()
                     self.vars["free_sessionid"].set(res.sessionid)
                     self.vars["free_steam_login_secure"].set(res.steam_login_secure)
                     save_settings(self.settings)
@@ -2804,6 +2968,7 @@ class App:
             def _apply_renewed():
                 self.settings.free_sessionid = res.sessionid
                 self.settings.free_steam_login_secure = res.steam_login_secure
+                self._sync_log_secrets()
                 self.vars["free_sessionid"].set(res.sessionid)
                 self.vars["free_steam_login_secure"].set(res.steam_login_secure)
                 save_settings(self.settings)
@@ -3026,7 +3191,7 @@ class App:
                         self.log(t("ach_started", todo=len(sel.todo), parallel=s.achievements_max_parallel,
                                    no_stats=len(sel.skipped[SKIP_NO_STATS]), done=len(sel.skipped[SKIP_DONE])))
                         sched = Scheduler(
-                            sel.todo, s, self.ach_done, log=self.log,
+                            sel.todo, s, self.ach_done, log=self._log_ui_only,
                             on_change=lambda r, d, n: self.events.put(("status", r, d, n)),
                             dll=dll, done_file=cfg.ACHIEVEMENTS_DONE_FILE, mode=MODE_ACHIEVEMENTS,
                             on_cleanup=self._cleanup_callback(), slot_pool=self.slot_pool,
@@ -3284,6 +3449,8 @@ class App:
                 except OSError:
                     pass
             self._read_form_silently()
+            self._dlog.remove_listener(self._on_dlog_entry)
+            self._dlog.end_session("clean shutdown")
         finally:
             self.root.destroy()
 
@@ -3300,7 +3467,9 @@ class App:
             pass
         s.unlock_achievements = False
         s.cleanup_steam_leftovers = bool(self.vars["cleanup_steam_leftovers"].get())
+        s.debug_log_level = normalize_log_level(self._selected_debug_level())
         self._sync_free_vars_to_settings()
+        self._sync_log_secrets()
         try:
             s.hours_per_game = max(0.0, float(str(self.vars["hours_per_game"].get()).replace(",", ".").strip()))
         except ValueError:

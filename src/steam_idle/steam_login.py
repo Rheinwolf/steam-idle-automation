@@ -37,6 +37,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable, Iterable, Optional
 
+from .debug_log import dlog_debug, dlog_info, dlog_warn
 from .freepackages import SteamWebSession, verify_session
 
 STEAM_LOGIN_URL = "https://store.steampowered.com/login/?redir="
@@ -294,6 +295,7 @@ def _cleanup_stale_profile_processes(profile_dir: Path) -> None:
     marker = str(profile_dir.resolve()).lower()
     if "steam_login_profile" not in marker:
         return  # safety guard: only ever target our dedicated isolated profile folder
+    dlog_debug("login", f"Checking stale browser processes locking profile: {profile_dir}")
     ps = (
         "$m = '" + marker.replace("'", "''") + "'; "
         "Get-CimInstance Win32_Process -Filter \"Name='msedge.exe' OR Name='chrome.exe' OR Name='brave.exe'\" "
@@ -310,19 +312,22 @@ def _cleanup_stale_profile_processes(profile_dir: Path) -> None:
             timeout=5,
             creationflags=CREATE_NO_WINDOW,
         )
-    except Exception:
-        pass
+    except Exception as exc:
+        dlog_debug("login", f"Stale profile cleanup skipped/error: {exc}")
 
 
 def clear_login_profile(profile_dir: Path) -> bool:
     """Remove the isolated Mini-Browser profile directory (signs out saved Steam login)."""
     _cleanup_stale_profile_processes(profile_dir)
     if not profile_dir.exists():
+        dlog_debug("login", f"clear_login_profile: directory does not exist ({profile_dir})")
         return False
     try:
         shutil.rmtree(profile_dir)
+        dlog_info("login", f"Cleared Mini-Browser login profile: {profile_dir}")
         return True
-    except OSError:
+    except OSError as exc:
+        dlog_warn("login", f"Could not clear Mini-Browser login profile ({profile_dir}): {exc}")
         return False
 
 
@@ -359,6 +364,7 @@ def capture_steam_login(
     stop = stop_event or threading.Event()
     exe = browser_path or find_chromium_browser()
     if exe is None:
+        dlog_warn("login", "No Chromium browser (Edge/Chrome/Brave) found for Mini-Browser login.")
         return LoginCaptureResult(ok=False, reason="No Chromium browser (Edge/Chrome/Brave) found.")
 
     profile_dir.mkdir(parents=True, exist_ok=True)
@@ -388,6 +394,9 @@ def capture_steam_login(
     else:
         cmd.extend([f"--app={target_url}", "--window-size=540,740"])
 
+    dlog_info("login", f"Launching Mini-Browser ({exe.name}, headless={headless}, port={port}, target={target_url})")
+    dlog_debug("login", f"Mini-Browser cmd={cmd}")
+
     creationflags = CREATE_NO_WINDOW if headless else 0
     try:
         proc = subprocess.Popen(
@@ -398,8 +407,10 @@ def capture_steam_login(
             creationflags=creationflags,
         )
     except OSError as exc:
+        dlog_warn("login", f"Failed to start Mini-Browser ({exe}): {exc}")
         return LoginCaptureResult(ok=False, reason=str(exc))
 
+    dlog_debug("login", f"Mini-Browser started pid={getattr(proc, 'pid', None)}")
     ws_url: Optional[str] = None
     try:
         if on_status is not None:
@@ -411,17 +422,23 @@ def capture_steam_login(
         while not stop.is_set() and time.monotonic() < ws_deadline:
             ws_url = _cdp_websocket_url(port)
             if ws_url:
+                dlog_debug("login", f"CDP ready on port={port} ws_url={ws_url}")
                 break
             if proc.poll() is not None:
+                rc = getattr(proc, "returncode", None)
                 if proc_exited_at is None:
                     proc_exited_at = time.monotonic()
+                    dlog_debug("login", f"Initial browser launcher pid={getattr(proc, 'pid', None)} exited (rc={rc}); still waiting up to 5s for child CDP on port={port}")
                 elif time.monotonic() - proc_exited_at >= 5.0:
+                    dlog_warn("login", f"Mini-Browser exited before CDP became reachable (rc={rc})")
                     return LoginCaptureResult(ok=False, cancelled=True, reason="window_closed")
             time.sleep(0.25)
 
         if stop.is_set():
+            dlog_info("login", "Mini-Browser login cancelled before CDP ready.")
             return LoginCaptureResult(ok=False, cancelled=True, reason="cancelled")
         if not ws_url:
+            dlog_warn("login", f"Mini-Browser DevTools port={port} did not respond within 15s.")
             return LoginCaptureResult(ok=False, reason="Mini-Browser DevTools port did not respond.")
 
         if on_status is not None:
@@ -430,6 +447,7 @@ def capture_steam_login(
         deadline = time.monotonic() + max(5.0, float(timeout_seconds))
         last_failed_pair: tuple[str, str] = ("", ignore_expired_token.strip())
         last_verify_at = 0.0
+        last_cookie_sig: Optional[tuple[int, bool, bool]] = None
         cdp_miss_streak = 0
         no_page_streak = 0
 
@@ -437,7 +455,9 @@ def capture_steam_login(
             cookies = _cdp_fetch_cookies(ws_url, timeout=3.0)
             if cookies is None:
                 cdp_miss_streak += 1
+                dlog_debug("login", f"CDP Storage.getCookies returned None (streak={cdp_miss_streak})")
                 if cdp_miss_streak >= 2:
+                    dlog_info("login", "Mini-Browser closed (CDP unreachable).")
                     return LoginCaptureResult(ok=False, cancelled=True, reason="window_closed")
             else:
                 cdp_miss_streak = 0
@@ -445,12 +465,22 @@ def capture_steam_login(
                     has_pages = _cdp_has_open_pages(port, timeout=1.5)
                     if has_pages is False:
                         no_page_streak += 1
+                        dlog_debug("login", f"CDP /json/list reported 0 open pages (streak={no_page_streak})")
                         if no_page_streak >= 2:
+                            dlog_info("login", "Mini-Browser window closed by user (0 open pages).")
                             return LoginCaptureResult(ok=False, cancelled=True, reason="window_closed")
                     elif has_pages is True:
                         no_page_streak = 0
 
                 sid, login_sec = extract_steam_store_cookies(cookies)
+                sig = (len(cookies), bool(sid), bool(login_sec))
+                if sig != last_cookie_sig:
+                    dlog_debug(
+                        "login",
+                        f"CDP cookies snapshot: total={len(cookies)} sessionid={'len=' + str(len(sid)) if sid else 'none'} "
+                        f"steamLoginSecure={'len=' + str(len(login_sec)) if login_sec else 'none'}",
+                    )
+                    last_cookie_sig = sig
                 if login_sec:
                     now = time.monotonic()
                     pair = (sid, login_sec)
@@ -462,9 +492,11 @@ def capture_steam_login(
                         last_verify_at = now
                         sess = SteamWebSession(sid or "pending", login_sec)
                         ok, info = verify_fn(sess)
+                        dlog_debug("login", f"verify_session on captured cookies -> ok={ok} info={info!r}")
                         if ok:
                             final_sid = sess.current_sessionid() or sid
                             if final_sid and final_sid != "pending":
+                                dlog_info("login", f"Mini-Browser login verified for account={info!r} (headless={headless})")
                                 return LoginCaptureResult(
                                     ok=True,
                                     sessionid=final_sid,
@@ -478,12 +510,16 @@ def capture_steam_login(
                 time.sleep(0.15)
 
         if stop.is_set():
+            dlog_info("login", "Mini-Browser login cancelled via stop_event.")
             return LoginCaptureResult(ok=False, cancelled=True, reason="cancelled")
+        dlog_warn("login", f"Mini-Browser login timed out after {timeout_seconds:.0f}s (headless={headless}).")
         return LoginCaptureResult(ok=False, reason="timeout")
     finally:
         if ws_url:
+            dlog_debug("login", "Sending CDP Browser.close to flush cookies cleanly.")
             _cdp_browser_close(ws_url)
         _terminate_process(proc)
+        dlog_debug("login", f"Mini-Browser cleanup done pid={getattr(proc, 'pid', None)} rc={proc.poll()}")
 
 
 def refresh_steam_cookies_headless(
