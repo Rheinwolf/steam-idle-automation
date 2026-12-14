@@ -2,29 +2,29 @@
 
 > 🌍 **Translations:** [Deutsch](docs/i18n/de/README.md) · [Français](docs/i18n/fr/README.md) · [Español](docs/i18n/es/README.md) · [Italiano](docs/i18n/it/README.md) · [Português (BR)](docs/i18n/pt-BR/README.md) · [Nederlands](docs/i18n/nl/README.md) · [Polski](docs/i18n/pl/README.md) · [Русский](docs/i18n/ru/README.md) · [Українська](docs/i18n/uk/README.md) · [Türkçe](docs/i18n/tr/README.md) · [日本語](docs/i18n/ja/README.md) · [简体中文](docs/i18n/zh-CN/README.md) · [繁體中文](docs/i18n/zh-TW/README.md) · [한국어](docs/i18n/ko/README.md) · [العربية](docs/i18n/ar/README.md) · [हिन्दी](docs/i18n/hi/README.md)
 
-A small Windows tool with a graphical interface (Python + Tkinter) that works through **your own** Steam library and lets Steam count playtime for each game – without actually starting the game.
+A lightweight cross-platform desktop tool (Windows, macOS Apple Silicon & Linux — Python + Tkinter) that works through **your own** Steam library, accumulates playtime, unlocks achievements at your chosen pace and order, and claims free Steam packages in the background – without actually launching any game.
 
-> ⚠️ **Status: beta (v0.27.1).** Works out of the box without an API key (local Steam client mode) or with an optional Steam Web API key for full cloud accuracy, with ready-to-use Windows executables (Installer & Portable `.exe`), independently controllable **⏱ Playtime**, **🏆 Achievements** (with 7 selectable unlock/display orders including **Most achievements first**, **A–Z**, **Z–A**, and **Random + Reshuffle**), and **🎁 Free Packages** views sharing a single 32-slot Steam pool, **built-in Steam Mini-Browser login** (no manual F12 cookie copying + automatic 24h background session renewal), **cooldown-safe 3× auto-skip (with random full-catalog cluster probes) + right-click manual skip** and a **clickable Skipped details dialog**, **configurable 3-level continuous debug logging** (`Off` / `Important` / `Everything`, with blank-line restart separators & automatic secret redaction), **auto-refreshing Standby / Watch mode**, **adaptive learning ETAs** across all 3 modes (`eta_stats.json`), `0 = off` / endless playtime mode, deterministic 100 % live streaming & disk caching of **ALL** Free Packages (`free_cache.json`) with automatic 429 rate-limit recovery in **virtualized 60 FPS tables** (with always-visible high-contrast scrollbars, click-to-highlight & double-click Steam Store links), automatic Steam leftover cleanup and shared `Documents\Steam Idle Automation` settings. Final polish and a full manual follow in v1.0.0 – see the [Roadmap](#roadmap).
+> ✅ **Stable Release v1.0.0 — Windows x64, macOS Apple Silicon (ARM64), Linux x86_64 & Linux ARM64.** Works out of the box without an API key (local Steam client mode) or with an optional Steam Web API key for full cloud accuracy, with ready-to-use native installers & portable packages for all 4 platforms, independently controllable **⏱ Playtime**, **🏆 Achievements** (with 7 selectable unlock/display orders including **Most achievements first**, **A–Z**, **Z–A**, and **Random + Reshuffle**, plus right-click re-queue), and **🎁 Free Packages** views sharing a single 32-slot Steam pool, **built-in Steam Mini-Browser login** (no manual F12 cookie copying + automatic 24h background session renewal), **cooldown-safe 3× auto-skip (with random full-catalog cluster probes) + right-click manual skip** and a **clickable Skipped details dialog**, **configurable 3-level continuous debug logging** (`Off` / `Important` / `Everything`, with blank-line restart separators & automatic secret redaction), **auto-refreshing Standby / Watch mode**, **adaptive learning ETAs** across all 3 modes (`eta_stats.json`), `0 = off` / endless playtime mode, deterministic 100 % live streaming & disk caching of **ALL** Free Packages (`free_cache.json`) with automatic 429 rate-limit recovery in **virtualized 60 FPS tables** (with always-visible high-contrast scrollbars, click-to-highlight & double-click Steam Store links), automatic Steam leftover cleanup and shared `Documents/Steam Idle Automation` settings.
 
 ## What it will do
 
 - Loads your complete Steam library from both the Steam Web API (`IPlayerService/GetOwnedGames`) and your local Steam client cache (`appinfo.vdf`, `packageinfo.vdf`, `localconfig.vdf`) – including unplayed/low-playtime free licenses, apps and tools that the Web API omits.
-- Starts one invisible background process per game. The process registers with Steam under the game's AppID through `steam_api64.dll` (Steamworks Flat API via `ctypes`), so Steam shows the game as "running" and counts playtime.
+- Starts one invisible background process per game. The process registers with Steam under the game's AppID through the native Steamworks library (`steam_api64.dll` on Windows, `libsteam_api.dylib` on macOS ARM64, `libsteam_api.so` on Linux via `ctypes`), so Steam shows the game as "running" and counts playtime.
 - **Optional:** unlocks achievements of a game (**off by default**) – configurable maximum per game and delay in seconds between unlocks.
 - Runs each game for an adjustable time (default: 12 hours), then shuts it down cleanly.
 - Up to 30 games at the same time (Steam's limit is 32), adjustable.
 - Skips games that are already done (progress is saved, so you can stop and continue later), games above a playtime limit, and an exclusion list (by default multiplayer/anti-cheat games such as CS2, Dota 2, TF2, PUBG, Apex Legends, Rust, Rainbow Six Siege and GTA V).
 - **🎁 Free Packages & Auto-Pipeline:** Searches free Steam packages with detailed filters (**ALL packages**, **All without Demos**, **No Demos + Achievements**, custom type/feature filters, or pasted **SteamDB** SubID lists), claims up to Valve's 50/hour limit in the background (never pausing like a browser tab), reloads your library, unlocks achievements, and idles playtime automatically.
 - Automatically cleans up empty `steamapps/shadercache/<appid>` folders and orphaned registry keys that Steam creates for uninstalled games (without ever touching genuinely installed games), plus one-click **Clean Steam leftovers now** and **Restart Steam** buttons in Settings.
-- Live log window, status line, settings stored in `config.json`, start via double-click on `start.bat`.
+- Live log window, status line, settings stored in `config.json`, start via `start.bat` (Windows) or `./start.sh` (macOS / Linux).
 
 ## Requirements
 
-- Windows 10 or 11 (64-bit)
-- The Steam client, running and logged in *(always required for idling and unlocking achievements; your Steam password / Steam Guard code is never needed)*
+- **Windows 10/11 (64-bit)**, **macOS 12+ (Apple Silicon ARM64)**, or **Linux (`x86_64` — incl. Steam Deck/SteamOS — or `arm64`)**
+- The Steam client, running and logged in *(required for idling and unlocking achievements; Free Packages & Web API features also work without a local Steam client; your Steam password / Steam Guard code is never needed by the app)*
 - *(Optional, recommended for highest accuracy)* A Steam Web API key and your SteamID64 – see comparison below
-- *(Only if running from source instead of the `.exe`)* [Python 3.10 or newer](https://www.python.org/downloads/) (tick **"Add python.exe to PATH"**)
-- `steam_api64.dll` is found **automatically** in your installed Steam games (you can still copy it manually next to the program if needed; it is **not** included in this repository because it belongs to Valve)
+- *(Only if running from source instead of the packaged installers)* [Python 3.10 or newer](https://www.python.org/downloads/) with Tkinter (`python3-tk` on Debian/Ubuntu, `python-tk` via Homebrew on macOS)
+- The native Steamworks library (`steam_api64.dll` / Universal2 `libsteam_api.dylib` / `libsteam_api.so`) is found **automatically** in your installed Steam games (you can still copy it manually into your data folder if needed; it is **not** included in this repository because it belongs to Valve)
 
 ## Local mode (no API key) vs. Steam Web API key
 
@@ -39,11 +39,17 @@ A small Windows tool with a graphical interface (Python + Tkinter) that works th
 
 ## Installation (step by step)
 
-1. **Download:** Open [Releases](https://github.com/Rheinwolf/steam-idle-automation/releases) and pick either:
-   - **Installer (`SteamIdleAutomation-v…-setup.exe`)** – installs to Windows with Start Menu entry and uninstaller, or
-   - **Portable (`SteamIdleAutomation-v…-portable.exe`)** – single `.exe`, no installation needed, or
-   - **Source ZIP** – extract and run `start.bat` with Python.
-   *(By default all variants share `Documents\Steam Idle Automation` for settings and progress – you can switch to a local portable folder, `AppData` or a custom folder under **Settings**.)*
+1. **Download:** Open [Releases](https://github.com/Rheinwolf/steam-idle-automation/releases) and pick the package for your system:
+
+| Platform | Ready-to-use Downloads | Notes |
+|---|---|---|
+| **Windows (x64)** | `SteamIdleAutomation-v…-setup.exe` *(Installer)* or `…-portable.exe` *(Portable)* | Zero Python needed |
+| **macOS Apple Silicon (ARM64)** | `SteamIdleAutomation-v…-macos-arm64.dmg` | Drag `.app` to *Applications*. First launch (ad-hoc signed): right-click → **Open** or run `xattr -cr /Applications/SteamIdleAutomation.app`. Local idling needs a Universal2/ARM64 `libsteam_api.dylib` (Steamworks SDK 1.52+). |
+| **Linux (`x86_64` / Steam Deck)** | `SteamIdleAutomation-v…-linux-amd64.deb` or `…-linux-x86_64.tar.gz` *(incl. `install.sh`)* | Install `.deb` via `sudo apt install ./SteamIdleAutomation-…deb`, or extract `.tar.gz` and run `./install.sh` (no `sudo` needed). Supports native, Flatpak & Snap Steam. |
+| **Linux (`arm64`)** | `SteamIdleAutomation-v…-linux-arm64.deb` or `…-linux-arm64.tar.gz` *(incl. `install.sh`)* | Full GUI, Free Packages & Web API natively on ARM64 Linux |
+| **Source (all OS)** | `steam-idle-automation-….zip` | Extract and run `start.bat` (Windows) or `./start.sh` (macOS / Linux) |
+
+   *(By default all variants share `Documents/Steam Idle Automation` for settings and progress – you can switch to a local portable folder, OS AppData/Application Support/`~/.config`, or a custom folder under **Settings**.)*
 2. **Start right away (no API key needed):** Make sure Steam is running and logged in, then launch **Steam Idle Automation** – your local Steam library loads automatically.
 3. *(Optional, for full cloud accuracy)* **Add API key & SteamID64:** Open <https://steamcommunity.com/dev/apikey>, log in, enter `localhost` as domain name and click **Register**. Enter the key under **Settings** (your 17-digit SteamID64 is auto-detected from Steam, or found under Steam → **Account details**) and click **Save**.
 4. **Run:** Use **Test (2 min)** to verify Steam shows the test game as running, switch between **⏱ Playtime** and **🏆 Achievements** as desired, and click **▶ Start**. You can close the window at any time – running games stop cleanly and the next start continues where you left off.
@@ -81,7 +87,10 @@ A small Windows tool with a graphical interface (Python + Tkinter) that works th
 | 0.25.1 | **Always-Visible, Larger, High-Contrast Scrollbars:** Enforces a 10 % minimum thumb height (`virtual_table.py`) so 25,000–100,000+ row lists never shrink the handle to 1 px, upgrades all scrollbars to a permanent ~19 px steel-blue Steam style with grip lines, packs them first so they never clip, and replaces the Log tab's native auto-hiding scrollbar | ✅ |
 | 0.26.0 | **Right-Click Manual Skip Context Menu for Free Packages:** Right-click any package row to skip (or undo skip), open its Steam page, or copy its AppID/SubID — takes effect live even during an active cooldown and appears under **👤 Manually skipped** in the clickable **`X skipped ↗`** dialog | ✅ |
 | 0.26.1 | **Random Full-Catalog Sanity Probe Against 3+ Blocked Clusters:** Before declaring cooldown on 3 consecutive `HTTP 500`s, tests up to 2 fresh random packages from across the entire catalog — cleanly breaks deadlocks even with 10+ consecutive region-locked games at the top (and randomizes cooldown probes too) | ✅ |
-| 1.0.0 | Polishing and full manual | ⏳ |
+| 0.26.2 | **Failed Random Probe Cleanup & Clearer Table Colors:** Failed random sanity & cooldown probes immediately reset to `"waiting"` at their original rank (no stuck green rows) with race-free UI updates; warm amber for in-flight requests, green strictly for added packages | ✅ |
+| 0.27.0 | **Configurable Achievements Unlock & Overview Order (7 Modes + Live Reshuffle):** Selectable order dropdown in **🏆 Achievements** & Settings (`Progress`, `Most achievements first`, `Fewest first`, `Most open first`, `Name A→Z`, `Name Z→A`, `Random + Reshuffle`) with live queue re-sorting | ✅ |
+| 0.27.1 | **1:1 Achievements Table ↔ Queue Sync & Right-Click Re-Queue:** Already-checked titles with server-protected achievements appear cleanly under `✔ checked (protected)` below genuine open games (zero jumping on Start/Stop), with right-click **↻ Re-check for achievements** | ✅ |
+| 1.0.0 | **Cross-Platform Stable Release (Windows x64, macOS Apple Silicon ARM64, Linux x86_64 & ARM64):** Full macOS/Linux Steamworks (`libsteam_api.dylib` Universal2/ARM64 & `libsteam_api.so` ELF64), Steam folders (incl. Flatpak/Snap), macOS/Linux UI polish, `.dmg` / `.tar.gz` / `.deb` packaging & 4-OS CI/Release pipeline | ✅ |
 
 ## For developers
 

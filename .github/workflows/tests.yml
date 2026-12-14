@@ -10,10 +10,24 @@ permissions:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    name: test (${{ matrix.label }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: linux-x86_64
+            os: ubuntu-latest
+          - label: linux-arm64
+            os: ubuntu-24.04-arm
+          - label: macos-arm64
+            os: macos-14
+          - label: windows-x64
+            os: windows-latest
     steps:
       # SHA-256 repository: actions/checkout is not supported, use plain git.
       - name: Check out (SHA-256 repository)
+        shell: bash
         env:
           TOKEN: ${{ github.token }}
         run: |
@@ -22,12 +36,35 @@ jobs:
           git fetch -q --depth 1 origin "$GITHUB_REF"
           git checkout -q FETCH_HEAD
 
-      - uses: actions/setup-python@v5
+      - name: Set up Python (Windows)
+        if: runner.os == 'Windows'
+        uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
-      - name: Compile
-        run: python -m compileall -q src tests
+      - name: Set up Python + Tkinter (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y python3 python3-tk gcc
+          echo "PYTHON_BIN=$(command -v python3)" >> "$GITHUB_ENV"
+
+      - name: Set up Python + Tkinter (macOS ARM64)
+        if: runner.os == 'macOS'
+        run: |
+          brew install python@3.12 python-tk@3.12
+          echo "PYTHON_BIN=$(brew --prefix python@3.12)/libexec/bin/python3" >> "$GITHUB_ENV"
+
+      - name: Compile & verify Tkinter
+        shell: bash
+        run: |
+          PY="${PYTHON_BIN:-python}"
+          "$PY" --version
+          "$PY" -c "import platform, tkinter; print(platform.system(), platform.machine(), 'Tk', tkinter.TkVersion)"
+          "$PY" -m compileall -q src tests packaging
 
       - name: Unit tests
-        run: python -m unittest discover -s tests -v
+        shell: bash
+        run: |
+          PY="${PYTHON_BIN:-python}"
+          "$PY" -m unittest discover -s tests -v

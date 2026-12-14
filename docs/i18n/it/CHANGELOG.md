@@ -4,6 +4,15 @@
 
 Tutte le modifiche rilevanti a questo progetto sono documentate in questo file. Il formato segue [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/) e il progetto usa il [Versionamento Semantico](https://semver.org/lang/it/).
 
+## [1.0.0] – 2026-12-14
+
+### Aggiunto – Prima release stabile multipiattaforma (Windows x64, macOS Apple Silicon ARM64, Linux x86_64 e ARM64)
+- **Supporto completo per macOS Apple Silicon (ARM64) e Linux (x86_64 + ARM64):**
+  - **Rilevamento Steamworks multipiattaforma (`steamworks.py`):** individua e valida automaticamente `steam_api64.dll` (Windows PE64), `libsteam_api.dylib` (macOS Mach-O `arm64` / Universal2 anche nei bundle `.app`/`.bundle`) e `libsteam_api.so` (Linux ELF64 `x86_64` e `aarch64`).
+  - **Cartelle Steam, configurazione, pulizia e login (`library.py`, `config.py`, `cleanup.py`, `steam_login.py`):** supporto macOS (`~/Library/Application Support/Steam`) e Linux (nativo, Flatpak e Snap), riavvio di Steam su macOS/Linux e pulizia POSIX del mini-browser.
+  - **Rifinitura UI macOS e Linux (`virtual_table.py`, `app.py`, `start.sh`):** clic destro macOS (`<Button-2>` / `Ctrl+Clic`), scorrimento fluido trackpad & X11, icona PNG e script `start.sh`.
+- **Packaging multipiattaforma e CI su 4 OS:** genera `.ico`/`.png`/`.icns` e pubblica **8 asset** a ogni release: Windows (`.exe` portatile e installer), macOS ARM64 (`.dmg`), Linux x86_64 e ARM64 (`.tar.gz` + `install.sh` e `.deb`), ZIP sorgente e pacchetto GHCR.
+
 ## [0.27.1] – 2026-12-14
 
 ### Corretto

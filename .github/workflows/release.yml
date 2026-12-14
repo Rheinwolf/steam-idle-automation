@@ -1,8 +1,11 @@
 name: Release and package
 
-# Every push to main becomes a GitHub release (tag v<VERSION>) with a source ZIP,
-# ready-to-use Windows executables (Portable .exe and Setup.exe), plus a package
-# on the GitHub Container Registry (ghcr.io).
+# Every push to main becomes a GitHub release (tag v<VERSION>) with:
+# - Source ZIP + GHCR Docker package
+# - Windows x64: Portable .exe & Setup.exe
+# - macOS Apple Silicon (ARM64): .dmg (.app bundle)
+# - Linux x86_64: Portable .tar.gz (+ install.sh) & amd64 .deb
+# - Linux ARM64:  Portable .tar.gz (+ install.sh) & arm64 .deb
 on:
   push:
     branches: [main]
@@ -115,4 +118,91 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           tag="v${{ needs.release.outputs.version }}"
-          gh release upload "$tag" "dist/SteamIdleAutomation-v${{ needs.release.outputs.version }}-portable.exe" "dist/SteamIdleAutomation-v${{ needs.release.outputs.version }}-setup.exe" --clobber
+          gh release upload "$tag" \
+            "dist/SteamIdleAutomation-v${{ needs.release.outputs.version }}-portable.exe" \
+            "dist/SteamIdleAutomation-v${{ needs.release.outputs.version }}-setup.exe" \
+            --clobber
+
+  build-macos-arm64:
+    needs: release
+    runs-on: macos-14
+    permissions:
+      contents: write
+    steps:
+      - name: Check out (SHA-256 repository)
+        shell: bash
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth 1 origin "$GITHUB_REF"
+          git checkout -q FETCH_HEAD
+
+      - name: Set up Python 3.12 + Tkinter + PyInstaller (Apple Silicon)
+        run: |
+          brew install python@3.12 python-tk@3.12
+          PY="$(brew --prefix python@3.12)/libexec/bin/python3"
+          "$PY" -m venv .venv
+          .venv/bin/python -c "import platform, tkinter; print(platform.machine(), 'Tk', tkinter.TkVersion)"
+          .venv/bin/python -m pip install --upgrade pip pyinstaller
+
+      - name: Build and smoke-test macOS ARM64 .app and .dmg
+        run: .venv/bin/python packaging/build.py --smoke-test
+
+      - name: Upload macOS ARM64 DMG to release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="v${{ needs.release.outputs.version }}"
+          gh release upload "$tag" \
+            "dist/SteamIdleAutomation-v${{ needs.release.outputs.version }}-macos-arm64.dmg" \
+            --clobber
+
+  build-linux:
+    name: build-linux (${{ matrix.tar_arch }})
+    needs: release
+    runs-on: ${{ matrix.os }}
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            tar_arch: x86_64
+            deb_arch: amd64
+          - os: ubuntu-24.04-arm
+            tar_arch: arm64
+            deb_arch: arm64
+    steps:
+      - name: Check out (SHA-256 repository)
+        shell: bash
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth 1 origin "$GITHUB_REF"
+          git checkout -q FETCH_HEAD
+
+      - name: Install Python 3 + Tkinter + PyInstaller + packaging tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y python3 python3-tk python3-venv python3-pip binutils dpkg-dev
+          python3 -m venv .venv
+          .venv/bin/python -c "import platform, tkinter; print(platform.machine(), 'Tk', tkinter.TkVersion)"
+          .venv/bin/python -m pip install --upgrade pip pyinstaller
+
+      - name: Build and smoke-test Linux tarball and .deb package
+        run: .venv/bin/python packaging/build.py --smoke-test
+
+      - name: Upload Linux packages to release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="v${{ needs.release.outputs.version }}"
+          gh release upload "$tag" \
+            "dist/SteamIdleAutomation-v${{ needs.release.outputs.version }}-linux-${{ matrix.tar_arch }}.tar.gz" \
+            "dist/SteamIdleAutomation-v${{ needs.release.outputs.version }}-linux-${{ matrix.deb_arch }}.deb" \
+            --clobber

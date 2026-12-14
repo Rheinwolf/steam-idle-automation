@@ -4,6 +4,16 @@
 
 Alle wichtigen Änderungen an diesem Projekt werden in dieser Datei dokumentiert. Das Format folgt [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), und das Projekt verwendet [Semantic Versioning](https://semver.org/lang/de/).
 
+## [1.0.0] – 2026-12-14
+
+### Hinzugefügt – Erstes stabiles Cross-Platform-Release (Windows x64, macOS Apple Silicon ARM64, Linux x86_64 & ARM64)
+- **Volle Unterstützung für macOS Apple Silicon (ARM64) & Linux (x86_64 + ARM64):**
+  - **Plattformübergreifende Steamworks-Suche (`src/steam_idle/steamworks.py`):** Findet und validiert automatisch die passende Steamworks-Bibliothek – **Windows** PE64 `steam_api64.dll`, **macOS** Mach-O `arm64` / Universal2 `libsteam_api.dylib` (inkl. `.app`- & Unity-`.bundle`-Strukturen) sowie **Linux** ELF64 (`x86_64` & `aarch64`) `libsteam_api.so`.
+  - **Steam-Ordner, Speicherorte, Cleanup & Login (`library.py`, `config.py`, `cleanup.py`, `steam_login.py`):** Erkennt Steam automatisch unter **macOS** (`~/Library/Application Support/Steam`) und **Linux** (nativ, **Flatpak** & **Snap**), nutzt native OS-Konfigurationspfade, unterstützt **Steam neu starten** auch unter macOS/Linux und bereinigt isolierte Mini-Browser-Prozesse plattformübergreifend.
+  - **macOS- & Linux-UI-Feinschliff (`virtual_table.py`, `app.py`, `start.sh`):** Nativer macOS-Rechtsklick (`<Button-2>` / `Ctrl+Klick`), flüssiges macOS-Trackpad- & Linux-X11-Scrollen, passende Systemschriften, PNG-Fenstericon sowie `start.sh`.
+- **Automatisiertes Multi-Plattform-Packaging & 4-OS-CI (`packaging/make_icon.py`, `packaging/build.py`, `.github/workflows/`):**
+  - Generiert `icon.ico`, `icon.png` und Apple `icon.icns` (reines stdlib) und veröffentlicht bei jedem Release **8 Assets** über 4 native GitHub-Actions-Runner: Windows (`.exe` Portable & Setup), macOS ARM64 (`.dmg` mit ad-hoc signierter `.app`), Linux x86_64 & ARM64 (`.tar.gz` inkl. `install.sh` + `.deb`), Source-ZIP und GHCR-Package.
+
 ## [0.27.1] – 2026-12-14
 
 ### Behoben
