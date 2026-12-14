@@ -4,6 +4,19 @@
 
 Bu projedeki tüm önemli değişiklikler bu dosyada belgelenir. Biçim [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) standardını izler ve proje [Anlamsal Sürümleme](https://semver.org/lang/tr/) kullanır.
 
+## [0.27.0] – 2026-12-14
+
+### Eklendi
+- **Başarımlar genel bakışı ve açma sırası için yapılandırılabilir sıralama (`src/steam_idle/config.py`, `src/steam_idle/scheduler.py`, `src/steam_idle/progress.py`, `src/steam_idle/app.py`):**
+  - **🏆 Başarımlar** tablosunun hemen üstünde (ve **Ayarlar → Ekstralar** ile senkronize) `config.json` içinde `achievements_order` olarak saklanan **7 sıralama modu**:
+    - **📈 İlerleme (%100'e en yakın)** *(varsayılan)*
+    - **🏆 En çok başarım önce (yüksek → düşük)**
+    - **🏆 En az başarım önce (düşük → yüksek)**
+    - **🎯 En çok açık başarım önce**
+    - **🔤 Ad (A → Z)** ve **🔤 Ad (Z → A)**
+    - **🎲 Rastgele** – yenilemelerde sabit kalır ve özel **🔀 Yeniden karıştır** düğmesi sunar
+  - **Canlı kuyruk yeniden sıralama ve tam senkronizasyon:** Sıralamayı değiştirmek tabloyu, kuyruk önizlemesini ve **halihazırda çalışan** başarım kuyruğunu (`Scheduler.reorder_pending`) aktif oyunları kesmeden anında günceller.
+
 ## [0.26.2] – 2026-12-14
 
 ### Düzeltildi

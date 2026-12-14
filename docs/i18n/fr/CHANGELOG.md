@@ -4,6 +4,19 @@
 
 Toutes les modifications notables de ce projet sont documentées dans ce fichier. Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le projet utilise le [versionnage sémantique](https://semver.org/lang/fr/).
 
+## [0.27.0] – 2026-12-14
+
+### Ajouté
+- **Ordre configurable pour l'aperçu et le déblocage des succès (`src/steam_idle/config.py`, `src/steam_idle/scheduler.py`, `src/steam_idle/progress.py`, `src/steam_idle/app.py`) :**
+  - Nouveau menu déroulant **Ordre** juste au-dessus du tableau **🏆 Succès** (synchronisé dans **Paramètres → Extras**), enregistré sous `achievements_order` dans `config.json`, avec **7 modes de tri** :
+    - **📈 Progression (les plus proches de 100 %)** *(par défaut)*
+    - **🏆 Plus grand nombre de succès d'abord (du plus grand au plus petit)**
+    - **🏆 Plus petit nombre de succès d'abord (du plus petit au plus grand)**
+    - **🎯 Plus grand nombre de succès restants d'abord**
+    - **🔤 Nom (A → Z)** et **🔤 Nom (Z → A)**
+    - **🎲 Aléatoire** – ordre stable lors des rafraîchissements avec bouton **🔀 Remélanger**
+  - **Réorganisation en direct et synchronisation exacte :** Changer l'ordre met immédiatement à jour le tableau, l'aperçu et toute file de succès **en cours d'exécution** (`Scheduler.reorder_pending`) sans interrompre les jeux actifs.
+
 ## [0.26.2] – 2026-12-14
 
 ### Corrigé

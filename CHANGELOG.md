@@ -2,6 +2,19 @@
 
 All notable changes to this project are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.27.0] – 2026-12-14
+
+### Added
+- **Configurable Achievements Unlock & Overview Order (`src/steam_idle/config.py`, `src/steam_idle/scheduler.py`, `src/steam_idle/progress.py`, `src/steam_idle/app.py`):**
+  - New **Order** dropdown right above the **🏆 Achievements** table (and synchronized in **Settings → Extras**), persisted as `achievements_order` in `config.json`, supporting **7 sorting modes**:
+    - **📈 Progress (closest to 100 %)** *(default)*
+    - **🏆 Most achievements first (high → low)** — highest total trophies per game down to fewest
+    - **🏆 Fewest achievements first (low → high)**
+    - **🎯 Most open achievements first**
+    - **🔤 Name (A → Z)** and **🔤 Name (Z → A)**
+    - **🎲 Random** — stable across refreshes with a dedicated **🔀 Reshuffle** button that generates a fresh random order on click
+  - **Live queue reordering & exact table sync:** Changing the order (or clicking **🔀 Reshuffle**) immediately updates the overview table, queue preview dialog, and any **currently running** Achievements queue (`Scheduler.reorder_pending`) without interrupting active games; newly claimed/discovered games auto-slot into the chosen order, and waiting rows display in exact execution order.
+
 ## [0.26.2] – 2026-12-14
 
 ### Fixed

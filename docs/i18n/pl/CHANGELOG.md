@@ -4,6 +4,19 @@
 
 Wszystkie istotne zmiany w tym projekcie są dokumentowane w tym pliku. Format jest zgodny z [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), a projekt stosuje [wersjonowanie semantyczne](https://semver.org/lang/pl/).
 
+## [0.27.0] – 2026-12-14
+
+### Dodano
+- **Konfigurowalna kolejność podglądu i odblokowywania osiągnięć (`src/steam_idle/config.py`, `src/steam_idle/scheduler.py`, `src/steam_idle/progress.py`, `src/steam_idle/app.py`):**
+  - Nowa lista **Kolejność** bezpośrednio nad tabelą **🏆 Osiągnięcia** (zsynchronizowana w **Ustawienia → Dodatki**), zapisywana jako `achievements_order` w `config.json`, z **7 trybami sortowania**:
+    - **📈 Postęp (najbliżej 100 %)** *(domyślnie)*
+    - **🏆 Najwięcej osiągnięć najpierw (malejąco)**
+    - **🏆 Najmniej osiągnięć najpierw (rosnąco)**
+    - **🎯 Najwięcej otwartych osiągnięć najpierw**
+    - **🔤 Nazwa (A → Z)** oraz **🔤 Nazwa (Z → A)**
+    - **🎲 Losowo** – stabilne przy odświeżaniu, z przyciskiem **🔀 Wymieszaj ponownie**
+  - **Zmiana kolejności na żywo i pełna synchronizacja:** Zmiana trybu natychmiast aktualizuje tabelę, podgląd kolejki i każdą **aktualnie działającą** kolejkę osiągnięć (`Scheduler.reorder_pending`) bez przerywania aktywnych gier.
+
 ## [0.26.2] – 2026-12-14
 
 ### Naprawiono

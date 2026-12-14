@@ -22,8 +22,9 @@ if __package__ in (None, ""):
 
 from . import __version__, config as cfg
 from .cleanup import cleanup_steam_leftovers, restart_steam
-from .config import (ROOT, STEAM_PARALLEL_LIMIT, STORAGE_APPDATA, STORAGE_CUSTOM, STORAGE_DOCUMENTS,
-                     STORAGE_LOCAL, STORAGE_MODES, Settings, load_done, load_settings, parse_excluded,
+from .config import (ACH_ORDER_MODES, ACH_ORDER_PROGRESS, ACH_ORDER_RANDOM, ROOT, STEAM_PARALLEL_LIMIT,
+                     STORAGE_APPDATA, STORAGE_CUSTOM, STORAGE_DOCUMENTS, STORAGE_LOCAL, STORAGE_MODES,
+                     Settings, load_done, load_settings, normalize_achievements_order, parse_excluded,
                      save_done, save_settings)
 from .debug_log import (LOG_ALL, LOG_IMPORTANT, LOG_LEVELS, LOG_OFF, LVL_DEBUG, LVL_INFO,
                         dlog_debug, dlog_info, format_file_size, format_settings_summary,
@@ -236,6 +237,7 @@ class App:
         self.session_unlocked: dict[int, int] = {}   # achievements unlocked in this window since load
         self.session_ach_totals: dict[int, int] = {}
         self.view_mode = "playtime"  # "playtime" | "achievements" | "free"
+        self._ach_random_seed = random.randrange(1, 2**31)
         self.loading = False
         self.ach_loading = False
         self._library_gen = 0
@@ -417,6 +419,32 @@ class App:
         self.vars["name_filter"].trace_add("write", lambda *_: self._filters_changed())
         self.btn["reload"] = ttk.Button(filters, text=t("reload"), command=self.on_reload)
         self.btn["reload"].pack(side="right", padx=(0, 10))
+
+        # Achievements-only ordering bar (shown directly above table in 🏆 Achievements view)
+        self._ach_order_labels = {code: t("ach_order_" + code) for code in ACH_ORDER_MODES}
+        cur_order = normalize_achievements_order(self.settings.achievements_order)
+        self.vars["achievements_order"] = tk.StringVar(
+            value=self._ach_order_labels.get(cur_order, self._ach_order_labels[ACH_ORDER_PROGRESS])
+        )
+        self.ach_order_bar = ttk.Frame(lib)
+        ttk.Label(self.ach_order_bar, text=t("achievements_order") + ":", style="Muted.TLabel").pack(side="left")
+        self.ach_order_combo = ttk.Combobox(
+            self.ach_order_bar,
+            values=list(self._ach_order_labels.values()),
+            width=40,
+            textvariable=self.vars["achievements_order"],
+            state="readonly",
+        )
+        self.ach_order_combo.pack(side="left", padx=(6, 8))
+        self.ach_order_combo.bind("<<ComboboxSelected>>", lambda *_: self._on_ach_order_changed())
+        self.btn_ach_reshuffle = ttk.Button(
+            self.ach_order_bar,
+            text=t("ach_order_reshuffle"),
+            style="Compact.TButton",
+            command=self.on_reshuffle_achievements,
+        )
+        self.ach_order_hint_lbl = ttk.Label(self.ach_order_bar, text=t("hint_ach_order"), style="Muted.TLabel")
+        self._update_ach_order_controls()
 
         self.lib_vtable: VirtualTable = VirtualTable(
             lib,
@@ -745,11 +773,20 @@ class App:
         self.vars["achievements_delay_seconds"].trace_add("write", lambda *_: self._update_pacing_preview())
         self._update_pacing_preview()
         self._update_slot_pool_preview()
+        ach_order_settings_combo = ttk.Combobox(
+            extras,
+            values=list(self._ach_order_labels.values()),
+            width=38,
+            textvariable=self.vars["achievements_order"],
+            state="readonly",
+        )
+        ach_order_settings_combo.bind("<<ComboboxSelected>>", lambda *_: self._on_ach_order_changed())
+        field(extras, 2, "achievements_order", ach_order_settings_combo, t("hint_ach_order"))
         self.vars["test_appid"] = tk.StringVar(value=str(s.test_appid))
-        field(extras, 2, "test_appid", ttk.Entry(extras, textvariable=self.vars["test_appid"], width=10),
+        field(extras, 3, "test_appid", ttk.Entry(extras, textvariable=self.vars["test_appid"], width=10),
               t("hint_test_appid"))
         self.vars["language"] = tk.StringVar(value=LANGUAGE_NAMES[self.t.language])
-        field(extras, 3, "language", ttk.Combobox(extras, values=list(LANGUAGE_NAMES.values()), width=12,
+        field(extras, 4, "language", ttk.Combobox(extras, values=list(LANGUAGE_NAMES.values()), width=12,
                                                   textvariable=self.vars["language"], state="readonly"),
               t("hint_language"))
         self._debug_labels = {lvl: t("debug_level_" + lvl) for lvl in LOG_LEVELS}
@@ -759,18 +796,18 @@ class App:
         debug_combo = ttk.Combobox(extras, values=list(self._debug_labels.values()), width=32,
                                    textvariable=self.vars["debug_log_level"], state="readonly")
         debug_combo.bind("<<ComboboxSelected>>", lambda *_: self._on_debug_level_changed())
-        field(extras, 4, "debug_log_level", debug_combo, t("hint_debug_log"))
+        field(extras, 5, "debug_log_level", debug_combo, t("hint_debug_log"))
         self.vars["cleanup_steam_leftovers"] = tk.BooleanVar(value=s.cleanup_steam_leftovers)
         ttk.Checkbutton(extras, text=t("cleanup_steam_leftovers"), variable=self.vars["cleanup_steam_leftovers"]
-                        ).grid(row=5, column=0, columnspan=3, sticky="w", pady=(6, 2))
+                        ).grid(row=6, column=0, columnspan=3, sticky="w", pady=(6, 2))
         cleanup_row = ttk.Frame(extras)
         self.btn_cleanup = ttk.Button(cleanup_row, text=t("cleanup_now_btn"), command=self.on_cleanup_steam)
         self.btn_cleanup.pack(side="left")
         self.btn_restart_steam = ttk.Button(cleanup_row, text=t("restart_steam_btn"), command=self.on_restart_steam)
         self.btn_restart_steam.pack(side="left", padx=(8, 0))
-        cleanup_row.grid(row=6, column=0, columnspan=3, sticky="w", pady=(2, 4))
+        cleanup_row.grid(row=7, column=0, columnspan=3, sticky="w", pady=(2, 4))
         ttk.Label(extras, text=t("steam_installed_hint"), style="Muted.TLabel",
-                  wraplength=820, justify="left").grid(row=7, column=0, columnspan=3, sticky="w", pady=(0, 2))
+                  wraplength=820, justify="left").grid(row=8, column=0, columnspan=3, sticky="w", pady=(0, 2))
 
         # Group 4: Free Packages – Steam web session (Mini-Browser one-click login + optional manual fields)
         sess_grp = group(4, "free_group_session")
@@ -958,15 +995,67 @@ class App:
             self.card_done_title.set(t("card_done_ach").upper())
             self.overall_title.set(t("overall_ach"))
             self.table.heading("played", text=t("col_achievements"), anchor="e")
+            if not self.ach_order_bar.winfo_manager():
+                self.ach_order_bar.pack(fill="x", pady=(0, 6), before=self.lib_vtable.frame)
+            self._update_ach_order_controls()
         else:
             self.btn["start"].configure(text=t("start"))
             self.start_hint_var.set("💡 " + t("start_hint"))
             self.card_done_title.set(t("card_done").upper())
             self.overall_title.set(t("overall"))
             self.table.heading("played", text=t("col_played"), anchor="e")
+            if self.ach_order_bar.winfo_manager():
+                self.ach_order_bar.pack_forget()
         self._update_controls()
         self.lib_vtable.scroll_to(0)
         self._render()
+
+    def _selected_ach_order(self) -> str:
+        chosen = self.vars["achievements_order"].get() if "achievements_order" in self.vars else ""
+        for code, label in getattr(self, "_ach_order_labels", {}).items():
+            if label == chosen:
+                return code
+        return normalize_achievements_order(self.settings.achievements_order)
+
+    def _update_ach_order_controls(self) -> None:
+        if not hasattr(self, "btn_ach_reshuffle"):
+            return
+        is_random = self._selected_ach_order() == ACH_ORDER_RANDOM
+        self.btn_ach_reshuffle.pack_forget()
+        self.ach_order_hint_lbl.pack_forget()
+        if is_random:
+            self.btn_ach_reshuffle.pack(side="left", padx=(0, 8))
+        self.ach_order_hint_lbl.pack(side="left", padx=(4, 0))
+
+    def _apply_live_ach_order(self) -> None:
+        if self.ach_scheduler is not None:
+            games_map = {g.appid: g for g in (self.games or [])}
+            self.ach_scheduler.reorder_pending(
+                self.settings.achievements_order,
+                random_seed=self._ach_random_seed,
+                games_by_id=games_map,
+            )
+            self.ach_snapshot = self.ach_scheduler.snapshot()
+        if self.view_mode == "achievements":
+            self.lib_vtable.scroll_to(0)
+        self._render()
+
+    def _on_ach_order_changed(self) -> None:
+        order = self._selected_ach_order()
+        self.settings.achievements_order = order
+        if order == ACH_ORDER_RANDOM:
+            self._ach_random_seed = random.randrange(1, 2**31)
+        save_settings(self.settings)
+        self._update_ach_order_controls()
+        dlog_info("ui", f"Achievements order changed -> {order}")
+        self._apply_live_ach_order()
+        self.status.set(self.t("ach_order_changed", order=self._ach_order_labels.get(order, order)))
+
+    def on_reshuffle_achievements(self) -> None:
+        self._ach_random_seed = random.randrange(1, 2**31)
+        dlog_info("ui", f"Achievements random order reshuffled (seed={self._ach_random_seed})")
+        self._apply_live_ach_order()
+        self.status.set(self.t("ach_order_reshuffled"))
 
     def _open_free_settings(self) -> None:
         self.tabs.select(self.settings_tab)
@@ -1090,6 +1179,7 @@ class App:
             view = build_achievement_view(
                 self.games, self.settings, self.ach_done, snap if active else None,
                 self.session_unlocked, active, self.session_ach_totals,
+                random_seed=self._ach_random_seed,
             )
             self.card_vars["card_done"].set(f"{view.done} / {view.counted}")
             self.overall_bar["value"] = int(view.fraction * 1000)
@@ -1704,6 +1794,7 @@ class App:
         s.achievements_max_parallel = number("achievements_max_parallel", int)
         s.achievements_max = number("achievements_max", int)
         s.achievements_delay_seconds = number("achievements_delay_seconds", float)
+        s.achievements_order = normalize_achievements_order(self._selected_ach_order())
         s.test_appid = number("test_appid", int)
         s.excluded = parse_excluded(self.vars["excluded"].get())
         s.auto_refresh_minutes = number("auto_refresh_minutes", int)
@@ -1871,13 +1962,23 @@ class App:
                 self._append(self.t("auto_refresh_enqueued_playtime", count=added_pt))
                 self.playtime_snapshot = self.playtime_scheduler.snapshot()
         if self.ach_scheduler is not None and not self._pipeline_owns_ach:
-            sel_a = select_achievement_games(games, self.ach_done, self.settings)
-            new_a = self.ach_scheduler.enqueue_games(sel_a.todo)
+            sel_a = select_achievement_games(games, self.ach_done, self.settings, random_seed=self._ach_random_seed)
+            new_a = self.ach_scheduler.enqueue_games(
+                sel_a.todo,
+                sort_order=self.settings.achievements_order,
+                random_seed=self._ach_random_seed,
+            )
             added_ach = len(new_a)
+            # Refresh pending game metadata (e.g. newly loaded achievement totals) & keep active order in sync
+            self.ach_scheduler.reorder_pending(
+                self.settings.achievements_order,
+                random_seed=self._ach_random_seed,
+                games_by_id={g.appid: g for g in games},
+            )
             if added_ach:
                 self._ach_was_standby = False
                 self._append(self.t("auto_refresh_enqueued_ach", count=added_ach))
-                self.ach_snapshot = self.ach_scheduler.snapshot()
+            self.ach_snapshot = self.ach_scheduler.snapshot()
         if added_pt or added_ach:
             self._update_controls()
         return added_pt, added_ach
@@ -2029,7 +2130,7 @@ class App:
             self._load_library(self._show_list)
 
     def _show_achievement_list(self, games: list[Game]) -> None:
-        sel = select_achievement_games(games, self.ach_done, self.settings)
+        sel = select_achievement_games(games, self.ach_done, self.settings, random_seed=self._ach_random_seed)
         win = tk.Toplevel(self.root)
         win.title(self.t("ach_list_title"))
         win.geometry("700x520")
@@ -2143,7 +2244,7 @@ class App:
         self._load_library(lambda games: self._start_achievements(games, dll), force=True, include_achievements=True)
 
     def _start_achievements(self, games: list[Game], dll: str) -> None:
-        sel = select_achievement_games(games, self.ach_done, self.settings)
+        sel = select_achievement_games(games, self.ach_done, self.settings, random_seed=self._ach_random_seed)
         watch = bool(self.settings.watch_for_new_games)
         if not sel.todo and not watch:
             self._append(self.t("ach_nothing"))
@@ -3648,7 +3749,7 @@ class App:
                         break
 
                 if run_downstream and s.pipeline_achievements and games and dll and not stop.is_set():
-                    sel = select_achievement_games(games, self.ach_done, s)
+                    sel = select_achievement_games(games, self.ach_done, s, random_seed=self._ach_random_seed)
                     if sel.todo:
                         set_phase(t("free_phase_achievements"),
                                   t("ach_started", todo=len(sel.todo), parallel=s.achievements_max_parallel,
@@ -3982,6 +4083,7 @@ class App:
             s.achievements_delay_seconds = max(0.0, float(str(self.vars["achievements_delay_seconds"].get()).replace(",", ".")))
         except ValueError:
             pass
+        s.achievements_order = normalize_achievements_order(self._selected_ach_order())
         save_settings(s)
 
 

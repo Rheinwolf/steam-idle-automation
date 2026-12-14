@@ -4,6 +4,19 @@
 
 Tutte le modifiche rilevanti a questo progetto sono documentate in questo file. Il formato segue [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/) e il progetto usa il [Versionamento Semantico](https://semver.org/lang/it/).
 
+## [0.27.0] – 2026-12-14
+
+### Aggiunto
+- **Ordine configurabile per panoramica e sblocco degli achievement (`src/steam_idle/config.py`, `src/steam_idle/scheduler.py`, `src/steam_idle/progress.py`, `src/steam_idle/app.py`):**
+  - Nuovo menu **Ordine** subito sopra la tabella **🏆 Achievement** (sincronizzato in **Impostazioni → Extra**), salvato come `achievements_order` in `config.json`, con **7 modalità**:
+    - **📈 Avanzamento (più vicini al 100 %)** *(predefinito)*
+    - **🏆 Più achievement prima (dal più alto al più basso)**
+    - **🏆 Meno achievement prima (dal più basso al più alto)**
+    - **🎯 Più achievement aperti prima**
+    - **🔤 Nome (A → Z)** e **🔤 Nome (Z → A)**
+    - **🎲 Casuale** – stabile tra gli aggiornamenti con pulsante **🔀 Rimescola**
+  - **Riordino dal vivo e sincronizzazione esatta:** Cambiare ordine aggiorna subito la tabella, l'anteprima e qualsiasi coda achievement **già attiva** (`Scheduler.reorder_pending`) senza interrompere i giochi in corso.
+
 ## [0.26.2] – 2026-12-14
 
 ### Corretto

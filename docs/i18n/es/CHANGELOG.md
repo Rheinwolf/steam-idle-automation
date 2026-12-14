@@ -4,6 +4,19 @@
 
 Todos los cambios relevantes de este proyecto se documentan en este archivo. El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
+## [0.27.0] – 2026-12-14
+
+### Añadido
+- **Orden configurable para la vista y desbloqueo de logros (`src/steam_idle/config.py`, `src/steam_idle/scheduler.py`, `src/steam_idle/progress.py`, `src/steam_idle/app.py`):**
+  - Nuevo selector **Orden** directamente sobre la tabla **🏆 Logros** (sincronizado en **Ajustes → Extras**), guardado como `achievements_order` en `config.json`, con **7 modos**:
+    - **📈 Progreso (más cerca del 100 %)** *(predeterminado)*
+    - **🏆 Más logros primero (de más a menos)**
+    - **🏆 Menos logros primero (de menos a más)**
+    - **🎯 Más logros pendientes primero**
+    - **🔤 Nombre (A → Z)** y **🔤 Nombre (Z → A)**
+    - **🎲 Aleatorio** – estable entre actualizaciones con botón **🔀 Mezclar de nuevo**
+  - **Reordenación en vivo y sincronización exacta:** Cambiar el orden actualiza al instante la tabla, la vista previa y cualquier cola de logros **en ejecución** (`Scheduler.reorder_pending`) sin interrumpir los juegos activos.
+
 ## [0.26.2] – 2026-12-14
 
 ### Corregido

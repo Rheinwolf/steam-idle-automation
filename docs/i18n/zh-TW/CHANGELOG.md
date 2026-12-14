@@ -4,6 +4,19 @@
 
 本專案的所有重要變更都記錄在此檔案中。格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/)，專案採用[語意化版本](https://semver.org/lang/zh-TW/)。
 
+## [0.27.0] – 2026-12-14
+
+### 新增
+- **可自訂成就清單與解鎖順序 (`src/steam_idle/config.py`, `src/steam_idle/scheduler.py`, `src/steam_idle/progress.py`, `src/steam_idle/app.py`)：**
+  - 在 **🏆 成就**表格上方新增**順序**下拉選單（與**設定 → 附加項目**同步，儲存為 `config.json` 中的 `achievements_order`），支援 **7 種排序模式**：
+    - **📈 進度（最接近 100 % 優先）** *(預設)*
+    - **🏆 成就最多優先（多 → 少）**
+    - **🏆 成就最少優先（少 → 多）**
+    - **🎯 未解鎖成就最多優先**
+    - **🔤 名稱（A → Z）** 與 **🔤 名稱（Z → A）**
+    - **🎲 隨機** – 重新整理時順序穩定，並提供專屬**🔀 重新隨機**按鈕
+  - **即時重排與精確同步：** 切換順序或重新隨機後，會立即更新總覽表、佇列預覽以及**正在執行**的成就佇列（`Scheduler.reorder_pending`），不會中斷目前執行中的遊戲。
+
 ## [0.26.2] – 2026-12-14
 
 ### 修正
