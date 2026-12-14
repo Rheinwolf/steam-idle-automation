@@ -6,12 +6,12 @@
 
 ## [1.0.0] – 2026-12-14
 
-### 추가됨 – 첫 정식 크로스 플랫폼 릴리스 (Windows x64, macOS Apple Silicon ARM64, Linux x86_64)
-- **macOS Apple Silicon(ARM64) 및 Linux(x86_64) 완벽 지원:**
-  - **크로스 플랫폼 Steamworks 탐색(`steamworks.py`):** Windows PE64 `steam_api64.dll`, macOS Mach-O `arm64` / Universal2 `libsteam_api.dylib`(`.app`/`.bundle` 내부 포함), Linux ELF64(`x86_64`) `libsteam_api.so`를 자동 탐색·검증합니다.
+### 추가됨 – 첫 정식 크로스 플랫폼 릴리스 (Windows x64, macOS Apple Silicon ARM64, Linux x86_64 및 ARM64)
+- **macOS Apple Silicon(ARM64) 및 Linux(x86_64 + ARM64) 완벽 지원:**
+  - **크로스 플랫폼 Steamworks 탐색(`steamworks.py`):** Windows PE64 `steam_api64.dll`, macOS Mach-O `arm64` / Universal2 `libsteam_api.dylib`(`.app`/`.bundle` 내부 포함), Linux ELF64(`x86_64` / `aarch64`) `libsteam_api.so`를 자동 탐색·검증합니다.
   - **Steam 경로·설정·정리·로그인(`library.py`, `config.py`, `cleanup.py`, `steam_login.py`):** macOS(`~/Library/Application Support/Steam`) 및 Linux(네이티브·Flatpak·Snap) Steam 자동 감지, macOS/Linux Steam 재시작, POSIX 미니 브라우저 정리를 지원합니다.
   - **macOS 및 Linux UI 다듬기(`virtual_table.py`, `app.py`, `start.sh`):** macOS 우클릭(`<Button-2>` / `Ctrl+클릭`), 부드러운 트랙패드 및 X11 스크롤, PNG 창 아이콘, `start.sh` 실행 스크립트를 추가했습니다.
-- **멀티 플랫폼 패키징 및 3개 OS CI:** `.ico`/`.png`/`.icns` 아이콘 생성과 매 릴리스 **6개 에셋** 자동 빌드·업로드(Windows `.exe`, macOS ARM64 `.dmg`, Linux x86_64 `.tar.gz` + `.deb`, 소스 ZIP, GHCR 패키지).
+- **멀티 플랫폼 패키징 및 4개 OS CI:** `.ico`/`.png`/`.icns` 아이콘 생성과 매 릴리스 **8개 에셋** 자동 빌드·업로드(Windows `.exe`, macOS ARM64 `.dmg`, Linux x86_64·ARM64 `.tar.gz` + `.deb`, 소스 ZIP, GHCR 패키지).
 
 ## [0.27.1] – 2026-12-14
 

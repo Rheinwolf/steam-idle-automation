@@ -6,12 +6,12 @@
 
 ## [1.0.0] – 2026-12-14
 
-### 追加 – 初のクロスプラットフォーム安定版（Windows x64 / macOS Apple Silicon ARM64 / Linux x86_64）
-- **macOS Apple Silicon (ARM64) および Linux (x86_64) に完全対応：**
-  - **クロスプラットフォーム Steamworks 検出（`steamworks.py`）：** Windows PE64 `steam_api64.dll`、macOS Mach-O `arm64` / Universal2 `libsteam_api.dylib`（`.app`/`.bundle` 内も探索）、Linux ELF64（`x86_64`）`libsteam_api.so` を自動検出・検証。
+### 追加 – 初のクロスプラットフォーム安定版（Windows x64 / macOS Apple Silicon ARM64 / Linux x86_64・ARM64）
+- **macOS Apple Silicon (ARM64) および Linux (x86_64 + ARM64) に完全対応：**
+  - **クロスプラットフォーム Steamworks 検出（`steamworks.py`）：** Windows PE64 `steam_api64.dll`、macOS Mach-O `arm64` / Universal2 `libsteam_api.dylib`（`.app`/`.bundle` 内も探索）、Linux ELF64（`x86_64` / `aarch64`）`libsteam_api.so` を自動検出・検証。
   - **Steam フォルダ・設定・クリーンアップ・ログイン（`library.py`, `config.py`, `cleanup.py`, `steam_login.py`）：** macOS（`~/Library/Application Support/Steam`）や Linux（ネイティブ・Flatpak・Snap）を自動検出し、macOS/Linux での Steam 再起動と POSIX ミニブラウザの後処理に対応。
   - **macOS / Linux UI 仕上げ（`virtual_table.py`, `app.py`, `start.sh`）：** macOS 右クリック（`<Button-2>` / `Ctrl+クリック`）、トラックパッドおよび X11 スクロール、PNG アイコン、`start.sh` を追加。
-- **マルチプラットフォームパッケージ化と 3 OS CI：** `.ico`/`.png`/`.icns` 生成と毎リリース **6 アセット**の自動ビルド・公開（Windows `.exe`、macOS ARM64 `.dmg`、Linux x86_64 `.tar.gz` + `.deb`、ソース ZIP、GHCR パッケージ）。
+- **マルチプラットフォームパッケージ化と 4 OS CI：** `.ico`/`.png`/`.icns` 生成と毎リリース **8 アセット**の自動ビルド・公開（Windows `.exe`、macOS ARM64 `.dmg`、Linux x86_64 & ARM64 `.tar.gz` + `.deb`、ソース ZIP、GHCR パッケージ）。
 
 ## [0.27.1] – 2026-12-14
 

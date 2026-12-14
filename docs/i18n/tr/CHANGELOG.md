@@ -6,12 +6,12 @@ Bu projedeki tüm önemli değişiklikler bu dosyada belgelenir. Biçim [Keep a 
 
 ## [1.0.0] – 2026-12-14
 
-### Eklendi – İlk Kararlı Çapraz Platform Sürümü (Windows x64, macOS Apple Silicon ARM64, Linux x86_64)
-- **Tam macOS Apple Silicon (ARM64) ve Linux (x86_64) Desteği:**
+### Eklendi – İlk Kararlı Çapraz Platform Sürümü (Windows x64, macOS Apple Silicon ARM64, Linux x86_64 & ARM64)
+- **Tam macOS Apple Silicon (ARM64) ve Linux (x86_64 + ARM64) Desteği:**
   - **Çapraz Platform Steamworks Algılama (`steamworks.py`):** `steam_api64.dll` (Windows PE64), `libsteam_api.dylib` (macOS Mach-O `arm64` / Universal2, `.app`/`.bundle` içi dahil) ve `libsteam_api.so` (Linux ELF64 `x86_64` & `aarch64`) dosyalarını otomatik bulup doğrular.
   - **Steam Klasörleri, Yapılandırma, Temizlik ve Giriş (`library.py`, `config.py`, `cleanup.py`, `steam_login.py`):** macOS (`~/Library/Application Support/Steam`) ve Linux (yerel, Flatpak ve Snap) Steam algılama, macOS/Linux Steam yeniden başlatma ve POSIX mini tarayıcı temizliği.
   - **macOS & Linux Arayüz İyileştirmeleri (`virtual_table.py`, `app.py`, `start.sh`):** macOS sağ tık (`<Button-2>` / `Ctrl+Tık`), akıcı trackpad ve X11 kaydırma, PNG pencere simgesi ve `start.sh`.
-- **Çoklu Platform Paketleme ve 3 İşletim Sistemli CI:** `.ico`/`.png`/`.icns` üretir ve her sürümde **6 dosya** yayınlar: Windows (`.exe` taşınabilir & kurulum), macOS ARM64 (`.dmg`), Linux x86_64 (`.tar.gz` + `install.sh` ve `.deb`), kaynak ZIP ve GHCR paketi.
+- **Çoklu Platform Paketleme ve 4 İşletim Sistemli CI:** `.ico`/`.png`/`.icns` üretir ve her sürümde **8 dosya** yayınlar: Windows (`.exe` taşınabilir & kurulum), macOS ARM64 (`.dmg`), Linux x86_64 & ARM64 (`.tar.gz` + `install.sh` ve `.deb`), kaynak ZIP ve GHCR paketi.
 
 ## [0.27.1] – 2026-12-14
 

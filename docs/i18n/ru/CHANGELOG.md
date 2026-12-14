@@ -6,12 +6,12 @@
 
 ## [1.0.0] – 2026-12-14
 
-### Добавлено – Первый стабильный кроссплатформенный релиз (Windows x64, macOS Apple Silicon ARM64, Linux x86_64)
-- **Полная поддержка macOS Apple Silicon (ARM64) и Linux (x86_64):**
+### Добавлено – Первый стабильный кроссплатформенный релиз (Windows x64, macOS Apple Silicon ARM64, Linux x86_64 и ARM64)
+- **Полная поддержка macOS Apple Silicon (ARM64) и Linux (x86_64 + ARM64):**
   - **Кроссплатформенный поиск Steamworks (`steamworks.py`):** автоматически находит и проверяет `steam_api64.dll` (Windows PE64), `libsteam_api.dylib` (macOS Mach-O `arm64` / Universal2, включая `.app`/`.bundle`) и `libsteam_api.so` (Linux ELF64 `x86_64` и `aarch64`).
   - **Пути Steam, конфигурация, очистка и вход (`library.py`, `config.py`, `cleanup.py`, `steam_login.py`):** автоопределение Steam на macOS (`~/Library/Application Support/Steam`) и Linux (нативный, Flatpak и Snap), перезапуск Steam на macOS/Linux и POSIX-очистка мини-браузера.
   - **Доработка интерфейса для macOS и Linux (`virtual_table.py`, `app.py`, `start.sh`):** правый клик на macOS (`<Button-2>` / `Ctrl+Click`), плавная прокрутка трекпадом и X11, PNG-иконка окна и скрипт `start.sh`.
-- **Мультиплатформенная сборка и CI на 3 ОС:** генерация `.ico`/`.png`/`.icns` и автоматическая публикация **6 артефактов**: Windows (`.exe` portable и установщик), macOS ARM64 (`.dmg`), Linux x86_64 (`.tar.gz` + `install.sh` и `.deb`), ZIP с исходниками и пакет GHCR.
+- **Мультиплатформенная сборка и CI на 4 ОС:** генерация `.ico`/`.png`/`.icns` и автоматическая публикация **8 артефактов**: Windows (`.exe` portable и установщик), macOS ARM64 (`.dmg`), Linux x86_64 и ARM64 (`.tar.gz` + `install.sh` и `.deb`), ZIP с исходниками и пакет GHCR.
 
 ## [0.27.1] – 2026-12-14
 

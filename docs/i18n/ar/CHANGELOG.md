@@ -8,12 +8,12 @@
 
 ## [1.0.0] – 2026-12-14
 
-### إضافات – أول إصدار مستقر متعدد المنصات (Windows x64 و macOS Apple Silicon ARM64 و Linux x86_64)
-- **دعم كامل لنظامَي macOS Apple Silicon (ARM64) و Linux (x86_64):**
+### إضافات – أول إصدار مستقر متعدد المنصات (Windows x64 و macOS Apple Silicon ARM64 و Linux x86_64 و ARM64)
+- **دعم كامل لنظامَي macOS Apple Silicon (ARM64) و Linux (x86_64 + ARM64):**
   - **اكتشاف Steamworks عبر المنصات (`steamworks.py`):** يبحث تلقائياً ويتحقق من `steam_api64.dll` (Windows PE64) و `libsteam_api.dylib` (macOS Mach-O `arm64` / Universal2 بما في ذلك حزم `.app`/`.bundle`) و `libsteam_api.so` (Linux ELF64 `x86_64` و `aarch64`).
   - **مسارات Steam والإعدادات والتنظيف وتسجيل الدخول (`library.py`, `config.py`, `cleanup.py`, `steam_login.py`):** اكتشاف تلقائي لـ Steam على macOS (`~/Library/Application Support/Steam`) و Linux (الأصلي و Flatpak و Snap)، إعادة تشغيل Steam على macOS/Linux وتنظيف المتصفح المصغّر على POSIX.
   - **تحسينات واجهة macOS و Linux (`virtual_table.py`, `app.py`, `start.sh`):** النقر بزر الفأرة الأيمن على macOS (`<Button-2>` / `Ctrl+Click`)، تمرير سلس للوحة اللمس و X11، أيقونة PNG وملف `start.sh`.
-- **تغليف متعدد المنصات و CI لـ 3 أنظمة:** توليد أيقونات `.ico`/`.png`/`.icns` ونشر **6 ملفات** تلقائياً في كل إصدار: Windows (`.exe`)، macOS ARM64 (`.dmg`)، Linux x86_64 (`.tar.gz` + `.deb`)، أرشيف المصدر وحزمة GHCR.
+- **تغليف متعدد المنصات و CI لـ 4 أنظمة:** توليد أيقونات `.ico`/`.png`/`.icns` ونشر **8 ملفات** تلقائياً في كل إصدار: Windows (`.exe`)، macOS ARM64 (`.dmg`)، Linux x86_64 و ARM64 (`.tar.gz` + `.deb`)، أرشيف المصدر وحزمة GHCR.
 
 ## [0.27.1] – 2026-12-14
 
