@@ -4,6 +4,13 @@
 
 이 프로젝트의 주요 변경 사항은 모두 이 파일에 기록됩니다. 형식은 [Keep a Changelog](https://keepachangelog.com/ko/1.1.0/)를 따르며, 프로젝트는 [유의적 버전](https://semver.org/lang/ko/)을 사용합니다.
 
+## [1.2.1] – 2026-12-14
+
+### 수정
+- **Windows 10/11 HiDPI 및 멀티 모니터 최대화 창 닫기(X) 클릭 관통 문제 수정 (`src/steam_idle/app.py`):**
+  - `tk.Tk()` 생성 전 기본 Windows **Per-Monitor V2 DPI Awareness**를 활성화하고 `get_ui_scale()`로 창 크기와 행 높이를 스케일링하여, 최대화 상태의 오른쪽 상단 **X** 클릭 시 뒤의 최대화된 창(예: 브라우저)이 닫히는 문제를 해결하고 4K 화면에서 선명하게 표시되도록 개선했습니다.
+  - `on_close()`에 재진입 방지(`_closing`)와 50 ms 지연 `root.destroy()`를 추가하여 Windows가 `WM_NCLBUTTONUP` 처리를 완전히 마친 뒤 창을 닫도록 했습니다.
+
 ## [1.2.0] – 2026-12-14
 
 ### 추가 및 개선

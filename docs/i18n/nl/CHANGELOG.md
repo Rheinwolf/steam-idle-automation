@@ -4,6 +4,13 @@
 
 Alle noemenswaardige wijzigingen in dit project worden in dit bestand vastgelegd. Het formaat volgt [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/) en het project gebruikt [Semantic Versioning](https://semver.org/lang/nl/).
 
+## [1.2.1] – 2026-12-14
+
+### Opgelost
+- **Doorklikken op gemaximaliseerd venster erachter bij sluiten (X) op Windows 10/11 HiDPI & multi-monitor (`src/steam_idle/app.py`):**
+  - Native Windows **Per-Monitor V2 DPI Awareness** ingeschakeld vóór `tk.Tk()` met automatische schaling van venster- en rijhoogtes (`get_ui_scale()`). Dit verhelpt de Windows 10/11 mixed-DPI hit-test bug waarbij klikken op **X** rechtsboven het gemaximaliseerde venster erachter (bijv. de browser) kon sluiten, en maakt de UI haarscherp op 4K-schermen.
+  - Re-entry-beveiliging (`_closing`) en 50 ms uitgestelde `root.destroy()` in `on_close()` zodat Windows `WM_NCLBUTTONUP` afrondt vóór het venster verdwijnt.
+
 ## [1.2.0] – 2026-12-14
 
 ### Toegevoegd en verbeterd

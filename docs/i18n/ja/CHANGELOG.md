@@ -4,6 +4,13 @@
 
 このプロジェクトの主な変更はすべてこのファイルに記録されます。形式は [Keep a Changelog](https://keepachangelog.com/ja/1.1.0/) に従い、[セマンティック バージョニング](https://semver.org/lang/ja/) を採用しています。
 
+## [1.2.1] – 2026-12-14
+
+### 修正
+- **Windows 10/11 HiDPI・マルチモニター環境で最大化時の閉じる (X) が背後のウィンドウまで閉じる問題を修正 (`src/steam_idle/app.py`):**
+  - `tk.Tk()` 生成前にネイティブ Windows **Per-Monitor V2 DPI Awareness** を有効化し、`get_ui_scale()` でウィンドウサイズと行高をスケーリングしました。これにより混在 DPI 環境で最大化時の右上 **X** クリックが背後のウィンドウ（ブラウザ等）へ抜ける現象を防止し、4K 表示もくっきりします。
+  - `on_close()` に二重実行ガード (`_closing`) と 50 ms 遅延 `root.destroy()` を追加し、`WM_NCLBUTTONUP` 完了前にウィンドウが破棄されないようにしました。
+
 ## [1.2.0] – 2026-12-14
 
 ### 追加・改善

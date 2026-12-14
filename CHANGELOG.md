@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.2.1] – 2026-12-14
+
+### Fixed
+- **Maximized Close Button Click-Through on Windows 10/11 HiDPI & Multi-Monitor Setups (`src/steam_idle/app.py`):**
+  - Enabled native Windows **Per-Monitor V2 DPI Awareness** (`SetProcessDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2)` with fallback) before `tk.Tk()` creation and scaled window geometry & table row heights cleanly via `get_ui_scale()`. This eliminates the Windows 10/11 mixed-DPI non-client hit-test mismatch where clicking the top-right **X** button of a maximized window could click through and close a maximized window behind it (e.g. a browser), while also making the UI crisp on 4K/HiDPI displays.
+  - Added a re-entry guard (`_closing`) and a 50 ms deferred `root.destroy()` in `on_close()` so Windows always finishes the `WM_NCLBUTTONUP` / `WM_SYSCOMMAND(SC_CLOSE)` event cycle on our window before unmapping it.
+
 ## [1.2.0] – 2026-12-14
 
 ### Added & Improved

@@ -4,6 +4,13 @@
 
 Todos los cambios relevantes de este proyecto se documentan en este archivo. El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
+## [1.2.1] – 2026-12-14
+
+### Corregido
+- **Clic traspasado al cerrar la ventana maximizada en Windows 10/11 HiDPI y multimonitor (`src/steam_idle/app.py`):**
+  - Activado **Per-Monitor V2 DPI Awareness** nativo de Windows antes de crear `tk.Tk()`, con escalado de geometría y altura de filas (`get_ui_scale()`), eliminando el error de hit-test en la esquina superior derecha donde hacer clic en **X** cerraba la ventana maximizada detrás (p. ej., el navegador) y logrando una interfaz nítida en 4K.
+  - Protección contra reentrada (`_closing`) y `root.destroy()` diferido 50 ms en `on_close()` para que Windows complete `WM_NCLBUTTONUP` antes de cerrar la ventana.
+
 ## [1.2.0] – 2026-12-14
 
 ### Añadido y mejorado

@@ -4,6 +4,13 @@
 
 Wszystkie istotne zmiany w tym projekcie są dokumentowane w tym pliku. Format jest zgodny z [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), a projekt stosuje [wersjonowanie semantyczne](https://semver.org/lang/pl/).
 
+## [1.2.1] – 2026-12-14
+
+### Poprawiono
+- **Przebijanie kliknięcia przycisku zamknięcia (X) na zmaksymalizowane okno pod spodem w Windows 10/11 HiDPI i przy wielu monitorach (`src/steam_idle/app.py`):**
+  - Włączono natywne **Per-Monitor V2 DPI Awareness** w Windows przed utworzeniem `tk.Tk()` oraz skalowanie geometrii okna i wysokości wierszy (`get_ui_scale()`), co usuwa błąd hit-testu w prawym górnym rogu (zamykanie zmaksymalizowanej przeglądarki pod spodem) i zapewnia ostry obraz na ekranach 4K.
+  - Dodano blokadę ponownego wejścia (`_closing`) oraz opóźnienie `root.destroy()` o 50 ms w `on_close()`, aby Windows zdążył zakończyć cykl `WM_NCLBUTTONUP`.
+
 ## [1.2.0] – 2026-12-14
 
 ### Dodano i ulepszono

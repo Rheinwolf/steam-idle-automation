@@ -4,6 +4,13 @@
 
 Tutte le modifiche rilevanti a questo progetto sono documentate in questo file. Il formato segue [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/) e il progetto usa il [Versionamento Semantico](https://semver.org/lang/it/).
 
+## [1.2.1] – 2026-12-14
+
+### Risolto
+- **Click-through sul pulsante Chiudi (X) a schermo intero su Windows 10/11 HiDPI e multi-monitor (`src/steam_idle/app.py`):**
+  - Abilitato **Per-Monitor V2 DPI Awareness** nativo di Windows prima di `tk.Tk()` con scalatura pulita di geometria e altezze delle righe (`get_ui_scale()`), eliminando il bug Windows 10/11 per cui cliccare **X** in alto a destra poteva chiudere la finestra massimizzata dietro (es. il browser) e rendendo nitida la UI su schermi 4K.
+  - Aggiunti protezione da rientro (`_closing`) e `root.destroy()` differito di 50 ms in `on_close()` così Windows completa `WM_NCLBUTTONUP` prima di chiudere la finestra.
+
 ## [1.2.0] – 2026-12-14
 
 ### Aggiunto e migliorato

@@ -4,6 +4,13 @@
 
 本项目的所有重要变更都记录在此文件中。格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，项目采用[语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [1.2.1] – 2026-12-14
+
+### 修复
+- **修复 Windows 10/11 HiDPI 与多显示器最大化时点击右上角关闭 (X) 穿透关闭后方窗口的问题 (`src/steam_idle/app.py`)：**
+  - 在创建 `tk.Tk()` 前启用原生 Windows **Per-Monitor V2 DPI Awareness**，并通过 `get_ui_scale()` 缩放窗口尺寸与表格行高，消除混合缩放下最大化右上角命中偏差导致误关后方浏览器窗口的问题，同时让 4K 画面更清晰。
+  - 在 `on_close()` 中加入防重入保护（`_closing`）及 50 ms 延迟 `root.destroy()`，确保 Windows 在销毁窗口前完整结束 `WM_NCLBUTTONUP` 事件周期。
+
 ## [1.2.0] – 2026-12-14
 
 ### 新增与改进
