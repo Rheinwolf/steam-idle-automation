@@ -148,6 +148,8 @@ class SteamLoginTests(unittest.TestCase):
 
             with mock.patch("steam_idle.steam_login.subprocess.Popen", return_value=fake_proc), \
                  mock.patch("steam_idle.steam_login._cdp_websocket_url", return_value="ws://127.0.0.1:9999/devtools/browser/x"), \
+                 mock.patch("steam_idle.steam_login._cdp_has_open_pages", return_value=True), \
+                 mock.patch("steam_idle.steam_login._cdp_browser_close") as mock_close, \
                  mock.patch("steam_idle.steam_login._cdp_fetch_cookies", side_effect=fake_cdp_cookies):
                 res = capture_steam_login(
                     prof,
@@ -166,7 +168,74 @@ class SteamLoginTests(unittest.TestCase):
                     account_name="Rheinwolf",
                 ),
             )
+            mock_close.assert_called_once()
             self.assertTrue(fake_proc.terminated)
+
+    def test_capture_survives_edge_launcher_reparent_exit_and_detects_cdp_close(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            fake_exe = Path(tmp) / "msedge.exe"
+            fake_exe.write_bytes(b"")
+            prof = Path(tmp) / "profile"
+
+            class ImmediateExitLauncher:
+                """Simulates Edge's Windows 11 compat-layer launcher exiting immediately with code 0."""
+
+                def poll(self):
+                    return 0
+
+                def terminate(self):
+                    pass
+
+                def wait(self, timeout=None):
+                    return 0
+
+                def kill(self):
+                    pass
+
+            # 1. Even though launcher exited immediately (poll() == 0), CDP is alive -> succeeds!
+            ws_calls = [0]
+
+            def ws_ready_second_try(_port):
+                ws_calls[0] += 1
+                return "ws://127.0.0.1:9999/devtools/browser/child" if ws_calls[0] >= 2 else None
+
+            with mock.patch("steam_idle.steam_login.subprocess.Popen", return_value=ImmediateExitLauncher()) as popen_mock, \
+                 mock.patch("steam_idle.steam_login._cdp_websocket_url", side_effect=ws_ready_second_try), \
+                 mock.patch("steam_idle.steam_login._cdp_has_open_pages", return_value=True), \
+                 mock.patch("steam_idle.steam_login._cdp_browser_close") as mock_close, \
+                 mock.patch(
+                     "steam_idle.steam_login._cdp_fetch_cookies",
+                     return_value=[
+                         {"domain": "store.steampowered.com", "name": "sessionid", "value": "sid123"},
+                         {"domain": "store.steampowered.com", "name": "steamLoginSecure", "value": "7656%7C%7CTOK"},
+                     ],
+                 ):
+                res = capture_steam_login(
+                    prof,
+                    headless=False,
+                    timeout_seconds=10.0,
+                    browser_path=fake_exe,
+                    verify_fn=lambda _s: (True, "Rheinwolf"),
+                )
+            self.assertTrue(res.ok)
+            self.assertEqual(res.account_name, "Rheinwolf")
+            self.assertIn("--edge-skip-compat-layer-relaunch", popen_mock.call_args[0][0])
+            mock_close.assert_called_once()
+
+            # 2. When the user closes the Mini-Browser window, CDP becomes unreachable -> clean cancel
+            with mock.patch("steam_idle.steam_login.subprocess.Popen", return_value=ImmediateExitLauncher()), \
+                 mock.patch("steam_idle.steam_login._cdp_websocket_url", return_value="ws://127.0.0.1:9999/devtools/browser/x"), \
+                 mock.patch("steam_idle.steam_login._cdp_browser_close"), \
+                 mock.patch("steam_idle.steam_login._cdp_fetch_cookies", return_value=None):
+                res_closed = capture_steam_login(
+                    prof,
+                    headless=False,
+                    timeout_seconds=10.0,
+                    browser_path=fake_exe,
+                )
+            self.assertFalse(res_closed.ok)
+            self.assertTrue(res_closed.cancelled)
+            self.assertEqual(res_closed.reason, "window_closed")
 
 
 if __name__ == "__main__":

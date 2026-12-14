@@ -4,6 +4,12 @@
 
 本项目的所有重要变更都记录在此文件中。格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，项目采用[语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [0.23.1] – 2026-12-14
+
+### 修复
+- **修复 Windows 11 Microsoft Edge 迷你浏览器登录 Cookie 抓取（`src/steam_idle/steam_login.py`）：**
+  - 传入 `--edge-skip-compat-layer-relaunch` 解决 Edge 兼容层重启导致误判取消的问题，改由 CDP 检测窗口存活并通过 `Browser.close` 干净关闭（无残留进程），登录后跳转至 Steam 商店主页而非 `/account/licenses/`。
+
 ## [0.23.0] – 2026-12-14
 
 ### 新增

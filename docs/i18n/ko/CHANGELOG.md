@@ -4,6 +4,12 @@
 
 이 프로젝트의 주요 변경 사항은 모두 이 파일에 기록됩니다. 형식은 [Keep a Changelog](https://keepachangelog.com/ko/1.1.0/)를 따르며, 프로젝트는 [유의적 버전](https://semver.org/lang/ko/)을 사용합니다.
 
+## [0.23.1] – 2026-12-14
+
+### 수정됨
+- **Windows 11 Microsoft Edge 미니 브라우저 쿠키 수집 수정(`src/steam_idle/steam_login.py`):**
+  - Edge 호환 계층 재실행으로 인한 조기 취소(`--edge-skip-compat-layer-relaunch`)를 해결하고 CDP로 창 상태를 추적하며 `Browser.close`로 깔끔히 종료(잔여 프로세스 없음)하고 `/account/licenses/` 대신 Steam 상점 홈으로 이동합니다.
+
 ## [0.23.0] – 2026-12-14
 
 ### 추가됨

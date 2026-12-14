@@ -4,6 +4,13 @@
 
 Alle wichtigen Änderungen an diesem Projekt werden in dieser Datei dokumentiert. Das Format folgt [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), und das Projekt verwendet [Semantic Versioning](https://semver.org/lang/de/).
 
+## [0.23.1] – 2026-12-14
+
+### Behoben
+- **Mini-Browser-Login Cookie-Übernahme mit Microsoft Edge unter Windows 11 (`src/steam_idle/steam_login.py`):**
+  - Unter Windows 11 startete Edge per Compat-Layer einen Kindprozess (`--edge-skip-compat-layer-relaunch`) und beendete die Start-PID nach ~0,3 Sek., sodass der Login-Watcher fälschlich „abgebrochen“ meldete und die Cookies nach dem Login nicht mehr auslas.
+  - Übergibt jetzt `--edge-skip-compat-layer-relaunch`, `--disable-background-mode` und `--no-service-autorun`, prüft das offene Fenster direkt über CDP (`/json/list` & WebSocket), beendet die isolierte Instanz sauber per CDP `Browser.close` (ohne verwaiste Prozesse), bereinigt vor dem Start eventuell blockierende Altprozesse auf `steam_login_profile` und leitet statt auf `/account/licenses/` auf die normale Steam-Store-Startseite um, bevor sich das Fenster automatisch schließt.
+
 ## [0.23.0] – 2026-12-14
 
 ### Hinzugefügt

@@ -4,6 +4,12 @@
 
 Bu projedeki tüm önemli değişiklikler bu dosyada belgelenir. Biçim [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) standardını izler ve proje [Anlamsal Sürümleme](https://semver.org/lang/tr/) kullanır.
 
+## [0.23.1] – 2026-12-14
+
+### Düzeltildi
+- **Windows 11 Microsoft Edge ile Mini-Tarayıcı çerez yakalama (`src/steam_idle/steam_login.py`):**
+  - Edge uyumluluk yeniden başlatıcısının neden olduğu erken iptali (`--edge-skip-compat-layer-relaunch`) düzeltir, pencere durumunu CDP üzerinden izler, `Browser.close` ile temizce kapatır ve `/account/licenses/` yerine Steam ana sayfasına yönlendirir.
+
 ## [0.23.0] – 2026-12-14
 
 ### Eklendi

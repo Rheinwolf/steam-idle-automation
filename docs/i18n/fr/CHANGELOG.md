@@ -4,6 +4,12 @@
 
 Toutes les modifications notables de ce projet sont documentées dans ce fichier. Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le projet utilise le [versionnage sémantique](https://semver.org/lang/fr/).
 
+## [0.23.1] – 2026-12-14
+
+### Corrigé
+- **Capture des cookies du Mini-Navigateur avec Microsoft Edge sous Windows 11 (`src/steam_idle/steam_login.py`) :**
+  - Corrige l’annulation prématurée causée par le relanceur compat-layer d’Edge (`--edge-skip-compat-layer-relaunch`), suit l’état via CDP, ferme proprement avec `Browser.close` (zéro processus orphelin) et redirige vers l’accueil Steam Store plutôt que `/account/licenses/`.
+
 ## [0.23.0] – 2026-12-14
 
 ### Ajouté

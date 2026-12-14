@@ -4,6 +4,12 @@
 
 Wszystkie istotne zmiany w tym projekcie są dokumentowane w tym pliku. Format jest zgodny z [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), a projekt stosuje [wersjonowanie semantyczne](https://semver.org/lang/pl/).
 
+## [0.23.1] – 2026-12-14
+
+### Naprawiono
+- **Pobieranie ciasteczek z Mini-Przeglądarki w Microsoft Edge na Windows 11 (`src/steam_idle/steam_login.py`):**
+  - Naprawia przedwczesne anulowanie przez mechanizm relaunch Edge (`--edge-skip-compat-layer-relaunch`), monitoruje stan okna przez CDP, zamyka czysto przez `Browser.close` (bez osieroconych procesów) i kieruje na stronę główną Steam zamiast `/account/licenses/`.
+
 ## [0.23.0] – 2026-12-14
 
 ### Dodano
