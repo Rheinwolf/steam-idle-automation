@@ -1,27 +1,41 @@
-"""Build Windows executables: Portable (.exe) and Installer (Setup.exe via Inno Setup).
+"""Cross-platform builder for Steam Idle Automation release packages.
+
+Builds native standalone packages for whichever OS it runs on:
+  * **Windows:** Portable ``.exe`` + Inno Setup ``-setup.exe``
+  * **macOS (Apple Silicon ARM64 / Intel):** ``SteamIdleAutomation.app`` bundle
+    (ad-hoc signed) packaged inside ``SteamIdleAutomation-v<V>-macos-<arch>.dmg``
+  * **Linux (x86_64 / ARM64):** Portable ``.tar.gz`` (with ``install.sh``,
+    ``uninstall.sh`` and ``.desktop`` entry) + Debian/Ubuntu ``.deb`` package
 
 Usage::
 
-    python packaging/build.py              # build portable + installer (if Inno Setup is found)
-    python packaging/build.py --portable   # only portable standalone .exe
-    python packaging/build.py --installer  # only onedir + Inno Setup installer
+    python packaging/build.py --smoke-test       # build all formats for current OS + smoke-test
+    python packaging/build.py --portable         # Windows: portable .exe / Linux: .tar.gz
+    python packaging/build.py --installer        # Windows: setup.exe / macOS: .dmg / Linux: .deb
 """
 
 from __future__ import annotations
 
 import argparse
 import os
+import platform
+import plistlib
 import shutil
+import stat
 import subprocess
 import sys
+import tarfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist"
 BUILD = ROOT / "build"
 ENTRY = ROOT / "src" / "steam_idle" / "entry.py"
-ICON = ROOT / "assets" / "icon.ico"
+ICON_ICO = ROOT / "assets" / "icon.ico"
+ICON_PNG = ROOT / "assets" / "icon.png"
+ICON_ICNS = ROOT / "assets" / "icon.icns"
 ISS = ROOT / "packaging" / "installer.iss"
+MACOS_BUNDLE_ID = "io.github.rheinwolf.steam-idle-automation"
 
 EXCLUDES = [
     "doctest", "unittest", "pydoc", "pydoc_data", "pdb", "test", "idlelib",
@@ -32,6 +46,21 @@ EXCLUDES = [
 
 def read_version() -> str:
     return (ROOT / "VERSION").read_text(encoding="utf-8").strip()
+
+
+def host_arch() -> tuple[str, str]:
+    """Return ``(release_arch, deb_arch)`` for the current machine."""
+    raw = platform.machine().strip().lower()
+    if raw in ("arm64", "aarch64"):
+        return "arm64", "arm64"
+    if raw in ("x86_64", "amd64"):
+        return "x86_64", "amd64"
+    return raw or "unknown", raw or "unknown"
+
+
+def ensure_icons() -> None:
+    if not ICON_ICO.is_file() or not ICON_PNG.is_file() or not ICON_ICNS.is_file():
+        subprocess.run([sys.executable, str(ROOT / "packaging" / "make_icon.py")], cwd=ROOT, check=True)
 
 
 def find_iscc() -> Path | None:
@@ -49,25 +78,38 @@ def find_iscc() -> Path | None:
     return None
 
 
-def _pyinstaller_common(version: str) -> list[str]:
+def _pyinstaller_common(version: str, *, windowed: bool = True) -> list[str]:
     cmd = [
         sys.executable, "-m", "PyInstaller",
-        "--noconfirm", "--clean", "--windowed",
+        "--noconfirm", "--clean",
         "--paths", str(ROOT / "src"),
-        "--add-data", f"{ICON}{os.pathsep}assets",
-        "--icon", str(ICON),
         "--hidden-import", "steam_idle.worker",
         "--hidden-import", "steam_idle.app",
     ]
+    if windowed:
+        cmd.append("--windowed")
+    if sys.platform == "win32":
+        cmd += ["--add-data", f"{ICON_ICO}{os.pathsep}assets"]
+        cmd += ["--add-data", f"{ICON_PNG}{os.pathsep}assets"]
+        cmd += ["--icon", str(ICON_ICO)]
+    elif sys.platform == "darwin":
+        cmd += ["--add-data", f"{ICON_PNG}{os.pathsep}assets"]
+        cmd += ["--add-data", f"{ICON_ICNS}{os.pathsep}assets"]
+        cmd += ["--icon", str(ICON_ICNS)]
+        cmd += ["--osx-bundle-identifier", MACOS_BUNDLE_ID]
+    else:
+        cmd += ["--add-data", f"{ICON_PNG}{os.pathsep}assets"]
     for mod in EXCLUDES:
         cmd += ["--exclude-module", mod]
     return cmd
 
 
+# -- Windows -----------------------------------------------------------------
+
 def build_portable(version: str) -> Path:
     name = f"SteamIdleAutomation-v{version}-portable"
     cmd = [
-        *_pyinstaller_common(version),
+        *_pyinstaller_common(version, windowed=True),
         "--onefile",
         "--name", name,
         "--workpath", str(BUILD / "portable"),
@@ -79,9 +121,9 @@ def build_portable(version: str) -> Path:
     return DIST / f"{name}.exe"
 
 
-def build_onedir(version: str) -> Path:
+def build_onedir(version: str, *, windowed: bool = True) -> Path:
     cmd = [
-        *_pyinstaller_common(version),
+        *_pyinstaller_common(version, windowed=windowed),
         "--onedir",
         "--name", "SteamIdleAutomation",
         "--workpath", str(BUILD / "onedir"),
@@ -109,64 +151,332 @@ def build_installer(version: str, require_iscc: bool = True) -> Path | None:
     return DIST / f"SteamIdleAutomation-v{version}-setup.exe"
 
 
+# -- macOS (Apple Silicon ARM64 / Intel) -------------------------------------
+
+def build_macos_app(version: str) -> Path:
+    app_bundle = DIST / "SteamIdleAutomation.app"
+    if app_bundle.exists():
+        shutil.rmtree(app_bundle)
+    build_onedir(version, windowed=True)
+    if not app_bundle.is_dir():
+        raise FileNotFoundError(f"PyInstaller did not produce {app_bundle}")
+
+    plist_path = app_bundle / "Contents" / "Info.plist"
+    if plist_path.is_file():
+        with plist_path.open("rb") as fh:
+            info = plistlib.load(fh)
+        info["CFBundleDisplayName"] = "Steam Idle Automation"
+        info["CFBundleName"] = "Steam Idle Automation"
+        info["CFBundleIdentifier"] = MACOS_BUNDLE_ID
+        info["CFBundleShortVersionString"] = version
+        info["CFBundleVersion"] = version
+        info["NSHighResolutionCapable"] = True
+        info["LSMinimumSystemVersion"] = "12.0"
+        with plist_path.open("wb") as fh:
+            plistlib.dump(info, fh)
+
+    exe = app_bundle / "Contents" / "MacOS" / "SteamIdleAutomation"
+    if shutil.which("lipo"):
+        out = subprocess.check_output(["lipo", "-archs", str(exe)], text=True).strip()
+        print(f"macOS executable architectures: {out}")
+
+    # Apple Silicon requires at least an ad-hoc code signature to launch cleanly
+    subprocess.run(["codesign", "--force", "--deep", "--sign", "-", str(app_bundle)], check=True)
+    return app_bundle
+
+
+def build_macos_dmg(version: str, app_bundle: Path) -> Path:
+    arch, _ = host_arch()
+    dmg_path = DIST / f"SteamIdleAutomation-v{version}-macos-{arch}.dmg"
+    staging = BUILD / "dmg_staging"
+    if staging.exists():
+        shutil.rmtree(staging)
+    staging.mkdir(parents=True, exist_ok=True)
+
+    # Use cp -a to preserve bundle symlinks and ad-hoc code signatures intact
+    subprocess.run(["cp", "-a", str(app_bundle), str(staging / app_bundle.name)], check=True)
+    os.symlink("/Applications", staging / "Applications")
+
+    readme = (
+        f"Steam Idle Automation v{version} (macOS {arch})\n"
+        "==============================================\n\n"
+        "1. Drag SteamIdleAutomation.app into the Applications folder.\n"
+        "2. First launch (Gatekeeper): Because this open-source app is ad-hoc signed\n"
+        "   without a paid Apple Developer certificate, macOS may block the first launch.\n"
+        "   Either right-click the app -> Open, OR run once in Terminal:\n\n"
+        "       xattr -cr /Applications/SteamIdleAutomation.app\n\n"
+        "3. Local idling & achievements require the Steam desktop client plus at least\n"
+        "   one installed macOS game shipping a Universal2/arm64 libsteam_api.dylib\n"
+        "   (Steamworks SDK 1.52+). Free Packages and Web API features work standalone.\n"
+    )
+    (staging / "First Launch (macOS).txt").write_text(readme, encoding="utf-8", newline="\n")
+
+    if dmg_path.exists():
+        dmg_path.unlink()
+    subprocess.run(
+        [
+            "hdiutil", "create",
+            "-volname", f"Steam Idle Automation {version}",
+            "-srcfolder", str(staging),
+            "-ov",
+            "-format", "UDZO",
+            str(dmg_path),
+        ],
+        check=True,
+    )
+    return dmg_path
+
+
+# -- Linux (x86_64 & ARM64) --------------------------------------------------
+
+def _linux_desktop_entry(exec_path: str, icon_name: str) -> str:
+    return (
+        "[Desktop Entry]\n"
+        "Type=Application\n"
+        "Name=Steam Idle Automation\n"
+        "Comment=Idle your own Steam library, unlock achievements and claim free packages\n"
+        f"Exec={exec_path}\n"
+        f"Icon={icon_name}\n"
+        "Terminal=false\n"
+        "Categories=Game;Utility;\n"
+        "StartupWMClass=SteamIdleAutomation\n"
+    )
+
+
+def build_linux_tarball(version: str, onedir: Path) -> Path:
+    arch, _ = host_arch()
+    pkg_name = f"SteamIdleAutomation-v{version}-linux-{arch}"
+    tar_path = DIST / f"{pkg_name}.tar.gz"
+    staging_root = BUILD / "linux_tar_staging"
+    pkg_dir = staging_root / pkg_name
+    if staging_root.exists():
+        shutil.rmtree(staging_root)
+    shutil.copytree(onedir, pkg_dir, symlinks=True)
+    shutil.copy2(ICON_PNG, pkg_dir / "icon.png")
+
+    desktop = _linux_desktop_entry("steam-idle-automation", "steam-idle-automation")
+    (pkg_dir / "steam-idle-automation.desktop").write_text(desktop, encoding="utf-8", newline="\n")
+
+    install_sh = """#!/usr/bin/env bash
+set -euo pipefail
+SRC="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+APP_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/steam-idle-automation"
+BIN_DIR="$HOME/.local/bin"
+APPS_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/applications"
+ICON_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/icons/hicolor/256x256/apps"
+
+rm -rf "$APP_DIR"
+mkdir -p "$APP_DIR" "$BIN_DIR" "$APPS_DIR" "$ICON_DIR"
+cp -a "$SRC/." "$APP_DIR/"
+chmod +x "$APP_DIR/SteamIdleAutomation"
+cat > "$BIN_DIR/steam-idle-automation" <<'EOF'
+#!/usr/bin/env bash
+exec "${XDG_DATA_HOME:-$HOME/.local/share}/steam-idle-automation/SteamIdleAutomation" "$@"
+EOF
+chmod +x "$BIN_DIR/steam-idle-automation"
+cp "$SRC/icon.png" "$ICON_DIR/steam-idle-automation.png"
+sed "s|^Exec=.*|Exec=$BIN_DIR/steam-idle-automation|" "$SRC/steam-idle-automation.desktop" > "$APPS_DIR/steam-idle-automation.desktop"
+command -v update-desktop-database >/dev/null 2>&1 && update-desktop-database "$APPS_DIR" || true
+echo "Installed Steam Idle Automation to $APP_DIR"
+echo "Run via your application menu or: $BIN_DIR/steam-idle-automation"
+"""
+    uninstall_sh = """#!/usr/bin/env bash
+set -euo pipefail
+APP_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/steam-idle-automation"
+rm -rf "$APP_DIR"
+rm -f "$HOME/.local/bin/steam-idle-automation"
+rm -f "${XDG_DATA_HOME:-$HOME/.local/share}/applications/steam-idle-automation.desktop"
+rm -f "${XDG_DATA_HOME:-$HOME/.local/share}/icons/hicolor/256x256/apps/steam-idle-automation.png"
+echo "Uninstalled Steam Idle Automation (settings in ~/Documents/Steam Idle Automation were kept)."
+"""
+    for script_name, content in (("install.sh", install_sh), ("uninstall.sh", uninstall_sh)):
+        p = pkg_dir / script_name
+        p.write_text(content, encoding="utf-8", newline="\n")
+        p.chmod(p.stat().st_mode | stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH)
+
+    with tarfile.open(tar_path, "w:gz") as tf:
+        tf.add(pkg_dir, arcname=pkg_name)
+    return tar_path
+
+
+def build_linux_deb(version: str, onedir: Path) -> Path | None:
+    dpkg_deb = shutil.which("dpkg-deb")
+    if not dpkg_deb:
+        print("dpkg-deb not found – skipping .deb build.")
+        return None
+    _, deb_arch = host_arch()
+    deb_path = DIST / f"SteamIdleAutomation-v{version}-linux-{deb_arch}.deb"
+    staging = BUILD / "linux_deb_staging"
+    if staging.exists():
+        shutil.rmtree(staging)
+
+    debian_dir = staging / "DEBIAN"
+    opt_dir = staging / "opt" / "steam-idle-automation"
+    bin_dir = staging / "usr" / "bin"
+    apps_dir = staging / "usr" / "share" / "applications"
+    icon_dir = staging / "usr" / "share" / "icons" / "hicolor" / "256x256" / "apps"
+
+    debian_dir.mkdir(parents=True)
+    shutil.copytree(onedir, opt_dir, symlinks=True)
+    (opt_dir / "installed.flag").write_text("installed\n", encoding="utf-8", newline="\n")
+    bin_dir.mkdir(parents=True)
+    apps_dir.mkdir(parents=True)
+    icon_dir.mkdir(parents=True)
+
+    wrapper = bin_dir / "steam-idle-automation"
+    wrapper.write_text(
+        "#!/usr/bin/env bash\nexec /opt/steam-idle-automation/SteamIdleAutomation \"$@\"\n",
+        encoding="utf-8", newline="\n",
+    )
+    wrapper.chmod(0o755)
+    (opt_dir / "SteamIdleAutomation").chmod(0o755)
+
+    desktop = apps_dir / "steam-idle-automation.desktop"
+    desktop.write_text(
+        _linux_desktop_entry("/usr/bin/steam-idle-automation", "steam-idle-automation"),
+        encoding="utf-8", newline="\n",
+    )
+    desktop.chmod(0o644)
+
+    icon_dst = icon_dir / "steam-idle-automation.png"
+    shutil.copy2(ICON_PNG, icon_dst)
+    icon_dst.chmod(0o644)
+
+    total_bytes = sum(p.stat().st_size for p in staging.rglob("*") if p.is_file() and not p.is_symlink())
+    installed_kb = max(1, (total_bytes + 1023) // 1024)
+
+    control = (
+        "Package: steam-idle-automation\n"
+        f"Version: {version}\n"
+        "Section: utils\n"
+        "Priority: optional\n"
+        f"Architecture: {deb_arch}\n"
+        f"Installed-Size: {installed_kb}\n"
+        "Maintainer: Rheinwolf <https://github.com/Rheinwolf/steam-idle-automation>\n"
+        "Homepage: https://github.com/Rheinwolf/steam-idle-automation\n"
+        "Depends: libc6, libx11-6\n"
+        "Description: Idle your own Steam library, unlock achievements & claim free packages\n"
+        " Graphical desktop tool (Python + Tkinter) to accumulate Steam playtime,\n"
+        " unlock achievements with configurable pacing/order, and claim free Steam packages.\n"
+    )
+    control_path = debian_dir / "control"
+    control_path.write_text(control, encoding="utf-8", newline="\n")
+    debian_dir.chmod(0o755)
+    control_path.chmod(0o644)
+
+    if deb_path.exists():
+        deb_path.unlink()
+    subprocess.run([dpkg_deb, "--build", "--root-owner-group", str(staging), str(deb_path)], check=True)
+    return deb_path
+
+
+# -- Smoke tests -------------------------------------------------------------
+
+def _smoke_worker_binary(label: str, exe: Path) -> None:
+    if not exe.is_file():
+        raise FileNotFoundError(f"Expected built executable missing: {exe}")
+    missing_lib = (
+        r"C:\nonexistent\steam_api64.dll"
+        if sys.platform == "win32"
+        else ("/nonexistent/libsteam_api.dylib" if sys.platform == "darwin" else "/nonexistent/libsteam_api.so")
+    )
+    for mode, with_appid in (("direct", True), ("relaunch", False)):
+        env = dict(os.environ, PYTHONIOENCODING="utf-8", PYTHONUNBUFFERED="1")
+        if with_appid:
+            env["SteamAppId"] = "480"
+            env["SteamGameId"] = "480"
+        else:
+            env.pop("SteamAppId", None)
+            env.pop("SteamGameId", None)
+        proc = subprocess.run(
+            [str(exe), "--worker", "--appid", "480", "--minutes", "1", "--dll", missing_lib],
+            env=env, capture_output=True, text=True, timeout=60,
+        )
+        if proc.returncode != 2 or "STATUS starting" not in proc.stdout or "STATUS error" not in proc.stdout:
+            raise RuntimeError(
+                f"Smoke test failed for {label} ({mode}): exit={proc.returncode}, "
+                f"stdout={proc.stdout!r}, stderr={proc.stderr!r}"
+            )
+        print(f"Smoke test OK: {label} ({mode})")
+
+
 def smoke_test(version: str, portable: bool = True, installer: bool = True) -> None:
     """Verify packaged executables dispatch ``--worker`` and stream STATUS lines cleanly."""
-    targets: list[tuple[str, Path]] = []
-    if portable:
-        targets.append(("portable", DIST / f"SteamIdleAutomation-v{version}-portable.exe"))
-    if installer:
-        targets.append(("onedir", DIST / "SteamIdleAutomation" / "SteamIdleAutomation.exe"))
-    for label, exe in targets:
-        if not exe.is_file():
-            raise FileNotFoundError(f"Expected built executable missing: {exe}")
-        for mode, with_appid in (("direct", True), ("relaunch", False)):
-            env = dict(os.environ, PYTHONIOENCODING="utf-8", PYTHONUNBUFFERED="1")
-            if with_appid:
-                env["SteamAppId"] = "480"
-                env["SteamGameId"] = "480"
-            else:
-                env.pop("SteamAppId", None)
-                env.pop("SteamGameId", None)
-            proc = subprocess.run(
-                [str(exe), "--worker", "--appid", "480", "--minutes", "1", "--dll", r"C:\nonexistent\steam_api64.dll"],
-                env=env, capture_output=True, text=True, timeout=60,
-            )
-            if proc.returncode != 2 or "STATUS starting" not in proc.stdout or "STATUS error" not in proc.stdout:
-                raise RuntimeError(
-                    f"Smoke test failed for {label} ({mode}): exit={proc.returncode}, "
-                    f"stdout={proc.stdout!r}, stderr={proc.stderr!r}"
-                )
-            print(f"Smoke test OK: {label} ({mode})")
+    if sys.platform == "win32":
+        if portable:
+            _smoke_worker_binary("portable", DIST / f"SteamIdleAutomation-v{version}-portable.exe")
+        if installer:
+            _smoke_worker_binary("onedir", DIST / "SteamIdleAutomation" / "SteamIdleAutomation.exe")
+    elif sys.platform == "darwin":
+        _smoke_worker_binary("macos-app", DIST / "SteamIdleAutomation.app" / "Contents" / "MacOS" / "SteamIdleAutomation")
+        arch, _ = host_arch()
+        dmg = DIST / f"SteamIdleAutomation-v{version}-macos-{arch}.dmg"
+        if installer and (not dmg.is_file() or dmg.stat().st_size < 100_000):
+            raise RuntimeError(f"macOS DMG missing or too small: {dmg}")
+        print(f"Smoke test OK: macos-dmg ({dmg.name})")
+    else:
+        _smoke_worker_binary("linux-onedir", DIST / "SteamIdleAutomation" / "SteamIdleAutomation")
+        arch, deb_arch = host_arch()
+        if portable:
+            tar_path = DIST / f"SteamIdleAutomation-v{version}-linux-{arch}.tar.gz"
+            with tarfile.open(tar_path, "r:gz") as tf:
+                names = tf.getnames()
+            if not any(n.endswith("/install.sh") for n in names) or not any(n.endswith("/SteamIdleAutomation") for n in names):
+                raise RuntimeError(f"Linux tarball missing expected files: {tar_path}")
+            print(f"Smoke test OK: linux-tarball ({tar_path.name})")
+        if installer:
+            deb_path = DIST / f"SteamIdleAutomation-v{version}-linux-{deb_arch}.deb"
+            if deb_path.is_file() and shutil.which("dpkg-deb"):
+                subprocess.run(["dpkg-deb", "--info", str(deb_path)], check=True, stdout=subprocess.DEVNULL)
+                print(f"Smoke test OK: linux-deb ({deb_path.name})")
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Build Windows portable and installer executables.")
-    parser.add_argument("--portable", action="store_true", help="Build portable single-file .exe")
-    parser.add_argument("--installer", action="store_true", help="Build onedir bundle and Inno Setup installer")
+    parser = argparse.ArgumentParser(description="Build standalone Steam Idle Automation packages for the current OS.")
+    parser.add_argument("--portable", action="store_true", help="Windows: portable .exe / Linux: .tar.gz")
+    parser.add_argument("--installer", action="store_true", help="Windows: setup.exe / macOS: .dmg / Linux: .deb")
     parser.add_argument("--smoke-test", action="store_true", help="Smoke-test built executables after building")
     args = parser.parse_args()
     do_portable = args.portable or not args.installer
     do_installer = args.installer or not args.portable
 
-    if not ICON.is_file():
-        subprocess.run([sys.executable, str(ROOT / "packaging" / "make_icon.py")], cwd=ROOT, check=True)
-
+    ensure_icons()
     version = read_version()
     DIST.mkdir(parents=True, exist_ok=True)
     outputs: list[Path] = []
-    if do_portable:
-        outputs.append(build_portable(version))
-    if do_installer:
-        build_onedir(version)
-        setup = build_installer(version, require_iscc=True)
-        if setup is not None:
-            outputs.append(setup)
+
+    if sys.platform == "win32":
+        if do_portable:
+            outputs.append(build_portable(version))
+        if do_installer:
+            build_onedir(version, windowed=True)
+            setup = build_installer(version, require_iscc=True)
+            if setup is not None:
+                outputs.append(setup)
+    elif sys.platform == "darwin":
+        app_bundle = build_macos_app(version)
+        if do_installer:
+            outputs.append(build_macos_dmg(version, app_bundle))
+        else:
+            outputs.append(app_bundle)
+    else:
+        onedir = build_onedir(version, windowed=False)
+        if do_portable:
+            outputs.append(build_linux_tarball(version, onedir))
+        if do_installer:
+            deb = build_linux_deb(version, onedir)
+            if deb is not None:
+                outputs.append(deb)
+
     if args.smoke_test:
         smoke_test(version, portable=do_portable, installer=do_installer)
 
     print("\nBuilt artifacts:")
     for path in outputs:
-        print(f"  {path}  ({path.stat().st_size / (1024 * 1024):.1f} MB)")
+        if path.is_file():
+            print(f"  {path}  ({path.stat().st_size / (1024 * 1024):.1f} MB)")
+        else:
+            print(f"  {path}")
     return 0
 
 

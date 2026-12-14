@@ -9,6 +9,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "assets" / "icon.ico"
+OUT_PNG = ROOT / "assets" / "icon.png"
+OUT_ICNS = ROOT / "assets" / "icon.icns"
 
 # Steam-inspired palette matching app.py
 BG_TOP = (0x1B, 0x28, 0x38)
@@ -131,6 +133,37 @@ def build_ico(path: Path = OUT) -> Path:
     return path
 
 
+def build_png(path: Path = OUT_PNG, size: int = 256) -> Path:
+    """Write a standalone PNG icon (used on Linux/macOS window & desktop entries)."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(_render_icon(size))
+    return path
+
+
+def build_icns(path: Path = OUT_ICNS) -> Path:
+    """Write a modern PNG-backed Apple ICNS icon for macOS ``.app`` bundles (stdlib only)."""
+    # Modern macOS (10.7 through macOS 15+) natively decodes PNG payloads inside these ICNS chunk types.
+    chunks = bytearray()
+    for tag, size in (
+        (b"icp4", 16),
+        (b"icp5", 32),
+        (b"icp6", 64),
+        (b"ic07", 128),
+        (b"ic08", 256),
+        (b"ic09", 512),
+    ):
+        png = _render_icon(size)
+        chunks += tag + struct.pack(">I", 8 + len(png)) + png
+    header = b"icns" + struct.pack(">I", 8 + len(chunks))
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(header + bytes(chunks))
+    return path
+
+
+def build_all() -> tuple[Path, Path, Path]:
+    return build_ico(), build_png(), build_icns()
+
+
 if __name__ == "__main__":
-    out = build_ico()
-    print(f"Wrote {out} ({out.stat().st_size} bytes)")
+    for out in build_all():
+        print(f"Wrote {out} ({out.stat().st_size} bytes)")

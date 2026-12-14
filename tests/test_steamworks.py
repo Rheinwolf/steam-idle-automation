@@ -18,7 +18,10 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
 from steam_idle import worker  # noqa: E402
-from steam_idle.steamworks import Steamworks, SteamworksError, _is_pe64, find_dll, find_steam_dll  # noqa: E402
+from steam_idle.steamworks import (ELF_MACHINE_AARCH64, ELF_MACHINE_X86_64,  # noqa: E402
+                                   MACHO_CPU_TYPE_ARM64, MACHO_CPU_TYPE_X86_64,
+                                   Steamworks, SteamworksError, _is_elf_arch, _is_macho_arch,
+                                   _is_pe64, find_dll, find_steam_dll)
 
 SOURCE = ROOT / "tests" / "fake_steam" / "fake_steam_api.c"
 CC = shutil.which("gcc") or shutil.which("cc")
@@ -287,11 +290,100 @@ class AutoDllDiscoveryTests(unittest.TestCase):
 
             self.assertFalse(_is_pe64(g1 / "steam_api64.dll"))
             self.assertTrue(_is_pe64(legacy_dll))
-            self.assertEqual(find_steam_dll(steam), modern_dll)
+            self.assertEqual(find_steam_dll(steam, platform="win32"), modern_dll)
 
             # Without modern DLL, falls back to valid 64-bit legacy DLL
             modern_dll.unlink()
-            self.assertEqual(find_steam_dll(steam), legacy_dll)
+            self.assertEqual(find_steam_dll(steam, platform="win32"), legacy_dll)
+
+    @staticmethod
+    def _fake_elf64(machine: int, payload: bytes = b"") -> bytes:
+        hdr = bytearray(64)
+        hdr[:4] = b"\x7fELF"
+        hdr[4] = 2  # ELFCLASS64
+        hdr[5] = 1  # ELFDATA2LSB
+        hdr[18:20] = machine.to_bytes(2, "little")
+        return bytes(hdr) + payload
+
+    @staticmethod
+    def _fake_macho64(cputype: int, payload: bytes = b"") -> bytes:
+        # Little-endian 64-bit Mach-O header (magic 0xFEEDFACF stored LE -> CF FA ED FE)
+        hdr = (0xFEEDFACF).to_bytes(4, "little") + cputype.to_bytes(4, "little") + b"\x00" * 24
+        return hdr + payload
+
+    @staticmethod
+    def _fake_macho_universal(cputypes: tuple[int, ...], payload: bytes = b"") -> bytes:
+        # Big-endian Fat Mach-O header (0xCAFEBABE) + nfat_arch + 20-byte fat_arch entries
+        hdr = (0xCAFEBABE).to_bytes(4, "big") + len(cputypes).to_bytes(4, "big")
+        entries = b"".join(cpu.to_bytes(4, "big") + b"\x00" * 16 for cpu in cputypes)
+        return hdr + entries + payload
+
+    def test_find_steam_dll_macos_arm64_and_universal2_in_app_bundles(self):
+        modern_syms = b"SteamAPI_InitFlat\x00SteamAPI_ISteamUserStats_SetAchievement\x00SteamAPI_ISteamUserStats_StoreStats"
+        legacy_syms = b"SteamAPI_Init\x00SteamAPI_ISteamUserStats_SetAchievement\x00SteamAPI_ISteamUserStats_StoreStats"
+        with tempfile.TemporaryDirectory() as tmp:
+            steam = Path(tmp) / "Steam"
+            # 1) Intel-only x86_64 dylib must be ignored on Apple Silicon arm64
+            intel_dir = steam / "steamapps" / "common" / "AAA_IntelOnly" / "Game.app" / "Contents" / "MacOS"
+            intel_dir.mkdir(parents=True)
+            intel_dylib = intel_dir / "libsteam_api.dylib"
+            intel_dylib.write_bytes(self._fake_macho64(MACHO_CPU_TYPE_X86_64, modern_syms))
+            self.assertFalse(_is_macho_arch(intel_dylib, MACHO_CPU_TYPE_ARM64))
+            self.assertTrue(_is_macho_arch(intel_dylib, MACHO_CPU_TYPE_X86_64))
+
+            # 2) Legacy arm64-only dylib (valid fallback)
+            arm_dir = steam / "steamapps" / "common" / "BBB_ArmLegacy" / "Game.app" / "Contents" / "Frameworks"
+            arm_dir.mkdir(parents=True)
+            arm_legacy = arm_dir / "libsteam_api.dylib"
+            arm_legacy.write_bytes(self._fake_macho64(MACHO_CPU_TYPE_ARM64, legacy_syms))
+            self.assertTrue(_is_macho_arch(arm_legacy, MACHO_CPU_TYPE_ARM64))
+
+            # 3) Modern Universal2 (x86_64 + arm64) dylib deep inside a Unity .app/.bundle (preferred!)
+            uni_dir = (steam / "steamapps" / "common" / "CCC_Universal" / "Game.app"
+                       / "Contents" / "Plugins" / "steam_api.bundle" / "Contents" / "MacOS")
+            uni_dir.mkdir(parents=True)
+            uni_dylib = uni_dir / "libsteam_api.dylib"
+            uni_dylib.write_bytes(self._fake_macho_universal(
+                (MACHO_CPU_TYPE_X86_64, MACHO_CPU_TYPE_ARM64), modern_syms
+            ))
+            self.assertTrue(_is_macho_arch(uni_dylib, MACHO_CPU_TYPE_ARM64))
+            self.assertTrue(_is_macho_arch(uni_dylib, MACHO_CPU_TYPE_X86_64))
+
+            self.assertEqual(find_steam_dll(steam, platform="darwin", machine="arm64"), uni_dylib)
+            # Without universal modern dylib, falls back to arm64 legacy (still skipping Intel-only!)
+            uni_dylib.unlink()
+            self.assertEqual(find_steam_dll(steam, platform="darwin", machine="arm64"), arm_legacy)
+            # On Intel macOS, Intel-only modern dylib IS selected
+            self.assertEqual(find_steam_dll(steam, platform="darwin", machine="x86_64"), intel_dylib)
+
+    def test_find_steam_dll_linux_x86_64_and_arm64(self):
+        modern_syms = b"SteamAPI_InitFlat\x00SteamAPI_ISteamUserStats_SetAchievement\x00SteamAPI_ISteamUserStats_StoreStats"
+        with tempfile.TemporaryDirectory() as tmp:
+            steam = Path(tmp) / "Steam"
+            # 1) 32-bit ELF should be ignored
+            g32 = steam / "steamapps" / "common" / "AAA_32bit" / "linux32"
+            g32.mkdir(parents=True)
+            so32 = g32 / "libsteam_api.so"
+            so32.write_bytes(b"\x7fELF\x01\x01" + b"\x00" * 58 + modern_syms)
+            self.assertFalse(_is_elf_arch(so32, ELF_MACHINE_X86_64))
+
+            # 2) x86_64 ELF64
+            gx64 = steam / "steamapps" / "common" / "BBB_Linux64" / "bin" / "linux64"
+            gx64.mkdir(parents=True)
+            so_x64 = gx64 / "libsteam_api.so"
+            so_x64.write_bytes(self._fake_elf64(ELF_MACHINE_X86_64, modern_syms))
+            self.assertTrue(_is_elf_arch(so_x64, ELF_MACHINE_X86_64))
+            self.assertFalse(_is_elf_arch(so_x64, ELF_MACHINE_AARCH64))
+
+            # 3) aarch64 ELF64
+            garm = steam / "steamapps" / "common" / "CCC_LinuxArm" / "lib"
+            garm.mkdir(parents=True)
+            so_arm = garm / "libsteam_api.so"
+            so_arm.write_bytes(self._fake_elf64(ELF_MACHINE_AARCH64, modern_syms))
+            self.assertTrue(_is_elf_arch(so_arm, ELF_MACHINE_AARCH64))
+
+            self.assertEqual(find_steam_dll(steam, platform="linux", machine="x86_64"), so_x64)
+            self.assertEqual(find_steam_dll(steam, platform="linux", machine="aarch64"), so_arm)
 
 
 if __name__ == "__main__":

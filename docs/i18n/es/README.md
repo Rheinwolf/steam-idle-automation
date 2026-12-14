@@ -6,7 +6,7 @@
 
 Una pequeña herramienta para Windows con interfaz gráfica (Python + Tkinter) que recorre **tu propia** biblioteca de Steam y hace que Steam cuente tiempo de juego para cada juego, sin iniciar realmente el juego.
 
-> ⚠️ **Estado: beta (v0.27.1).** Ejecutables de Windows (instalador y `.exe` portátil), lectura completa de la biblioteca local, vistas generales de tiempo de juego y logros, ritmo de logros y carpeta compartida listos. El pulido final y el manual completo llegarán en la v1.0.0; consulta la [Hoja de ruta](#hoja-de-ruta).
+> ✅ **Versión estable v1.0.0 – Windows x64, macOS Apple Silicon (ARM64), Linux x86_64 y Linux ARM64.** Paquetes listos para las 4 plataformas (Windows `.exe`, macOS ARM64 `.dmg`, Linux `.tar.gz` + `.deb`), biblioteca local/API, tiempo de juego, logros (7 órdenes), Free Packages con mini-navegador y carpeta compartida `Documents/Steam Idle Automation`.
 
 ## Qué hará
 
@@ -78,7 +78,7 @@ Una pequeña herramienta para Windows con interfaz gráfica (Python + Tkinter) q
 | 0.25.1 | **Barras de desplazamiento siempre visibles y más grandes:** Altura mínima del 10 % (`virtual_table.py`) incluso con 25.000–100.000+ filas, diseño azul acero permanente de ~19 px con agarre, sin recortes y barra fija en **📜 Registro** | ✅ |
 | 0.26.0 | **Menú contextual para omitir manualmente:** Clic derecho en cualquier fila de **🎁 Free Packages** para omitir/deshacer, abrir Steam o copiar ID — actúa al instante incluso en cooldown y aparece como **👤 Omitido manualmente** en **`X omitidos ↗`** | ✅ |
 | 0.26.1 | **Prueba aleatoria en todo el catálogo contra bloques de 3+ paquetes bloqueados:** Antes de declarar cooldown tras 3 `HTTP 500`, prueba hasta 2 paquetes aleatorios nuevos de toda la lista (sin bloqueos ni con 10+ juegos restringidos seguidos; sondas aleatorias) | ✅ |
-| 1.0.0 | Pulido final y manual completo | ⏳ |
+| 1.0.0 | Pulido final y manual completo | ✅ |
 
 ## Aviso legal
 

@@ -399,6 +399,21 @@ class ViewTests(unittest.TestCase):
             ROW_RUNNING, ROW_WAITING, ROW_CHECKED, ROW_CHECKED, ROW_DONE,
         ])
 
+    def test_find_steam_folder_macos_and_linux_flatpak(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            home = Path(tmp)
+            mac_steam = home / "Library" / "Application Support" / "Steam"
+            (mac_steam / "steamapps").mkdir(parents=True)
+            self.assertEqual(find_steam_folder(platform="darwin", home=home), mac_steam)
+
+            flatpak_steam = home / ".var" / "app" / "com.valvesoftware.Steam" / ".local" / "share" / "Steam"
+            (flatpak_steam / "steamapps").mkdir(parents=True)
+            self.assertEqual(find_steam_folder(platform="linux", home=home), flatpak_steam)
+
+            native_steam = home / ".steam" / "steam"
+            (native_steam / "steamapps").mkdir(parents=True)
+            self.assertEqual(find_steam_folder(platform="linux", home=home), native_steam)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -2,6 +2,27 @@
 
 All notable changes to this project are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.0.0] – 2026-12-14
+
+### Added – First Stable Cross-Platform Release (Windows x64, macOS Apple Silicon ARM64, Linux x86_64 & ARM64)
+- **Full macOS Apple Silicon (ARM64) & Linux (x86_64 + ARM64) Support:**
+  - **Cross-Platform Steamworks Discovery (`src/steam_idle/steamworks.py`):** Automatically locates and validates native Steamworks libraries matching host OS & CPU architecture — **Windows** PE64 `steam_api64.dll`, **macOS** Mach-O `arm64` / Universal2 `libsteam_api.dylib` (descending cleanly into `.app` & Unity `.bundle` trees), and **Linux** ELF64 (`x86_64` & `aarch64`) `libsteam_api.so`.
+  - **Cross-Platform Steam Folders, Config & Cleanup (`src/steam_idle/library.py`, `src/steam_idle/config.py`, `src/steam_idle/cleanup.py`, `src/steam_idle/steam_login.py`):**
+    - Auto-detects Steam on **macOS** (`~/Library/Application Support/Steam`) and **Linux** (native `~/.steam/steam`, `~/.local/share/Steam`, plus **Flatpak** and **Snap** installations).
+    - Native OS config paths (`~/Library/Application Support/Steam Idle Automation` on macOS, `$XDG_CONFIG_HOME/steam-idle-automation` on Linux, macOS `.app` bundle-aware `app_dir()`).
+    - Cross-platform Steam client detection (`pgrep`) and graceful **Restart Steam** on macOS (`Steam.app`) and Linux (native & Flatpak).
+    - Extended macOS & Linux Chromium/Chrome/Edge/Brave/Vivaldi Mini-Browser discovery and safe POSIX stale-profile cleanup.
+  - **macOS & Linux Tkinter UI Polish (`src/steam_idle/virtual_table.py`, `src/steam_idle/app.py`, `start.sh`):**
+    - Native macOS right-click (`<Button-2>` and `Ctrl+Click`), smooth macOS trackpad scrolling & Linux X11 `<Button-4>`/`<Button-5>` mouse-wheel scrolling everywhere, OS-appropriate fonts, PNG window icons (`root.iconphoto`), platform-neutral `dll_missing` messages, and an executable `start.sh` source launcher.
+- **Automated Multi-Platform Packaging & 4-OS CI (`packaging/make_icon.py`, `packaging/build.py`, `.github/workflows/tests.yml`, `.github/workflows/release.yml`):**
+  - Pure-stdlib icon generator producing `assets/icon.ico`, `assets/icon.png` (256×256), and Apple `assets/icon.icns` (16–512 px).
+  - Every release now builds, smoke-tests, and publishes **8 assets** across 4 native GitHub Actions runners (`windows-latest`, `macos-latest`, `ubuntu-latest`, `ubuntu-24.04-arm`):
+    - **Windows x64:** `SteamIdleAutomation-v1.0.0-portable.exe` & `SteamIdleAutomation-v1.0.0-setup.exe`
+    - **macOS Apple Silicon (ARM64):** `SteamIdleAutomation-v1.0.0-macos-arm64.dmg` (ad-hoc signed `.app` bundle + `Applications` symlink + first-launch note)
+    - **Linux x86_64:** `SteamIdleAutomation-v1.0.0-linux-x86_64.tar.gz` (portable + `install.sh` / `uninstall.sh` / `.desktop`) & `SteamIdleAutomation-v1.0.0-linux-amd64.deb`
+    - **Linux ARM64:** `SteamIdleAutomation-v1.0.0-linux-arm64.tar.gz` (portable + `install.sh` / `uninstall.sh` / `.desktop`) & `SteamIdleAutomation-v1.0.0-linux-arm64.deb`
+    - **Source ZIP & GHCR Package:** `steam-idle-automation-1.0.0.zip` & `ghcr.io/rheinwolf/steam-idle-automation:1.0.0`
+
 ## [0.27.1] – 2026-12-14
 
 ### Fixed

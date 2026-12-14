@@ -216,25 +216,40 @@ def apply_achievement_progress(games: Iterable[Game],
 
 # -- installed apps and tools ---------------------------------------------------
 
-def find_steam_folder(configured: str = "") -> Optional[Path]:
-    """The Steam installation folder: the configured one, the registry, or common places."""
+def find_steam_folder(configured: str = "", *, platform: Optional[str] = None,
+                      home: Optional[Path] = None) -> Optional[Path]:
+    """The Steam installation folder: configured path, Windows registry, or standard OS locations."""
+    plat = sys.platform if platform is None else platform
+    home_dir = Path.home() if home is None else Path(home)
     candidates: list[Path] = []
     if configured.strip():
         candidates.append(Path(configured.strip()))
-    if sys.platform == "win32":
-        try:
-            import winreg
+    if plat == "win32":
+        if platform is None:
+            try:
+                import winreg
 
-            with winreg.OpenKey(winreg.HKEY_CURRENT_USER, r"Software\Valve\Steam") as key:
-                candidates.append(Path(winreg.QueryValueEx(key, "SteamPath")[0]))
-        except OSError:
-            pass
+                with winreg.OpenKey(winreg.HKEY_CURRENT_USER, r"Software\Valve\Steam") as key:
+                    candidates.append(Path(winreg.QueryValueEx(key, "SteamPath")[0]))
+            except OSError:
+                pass
         for drive in "CDEFG":
             candidates += [Path(f"{drive}:/Program Files (x86)/Steam"), Path(f"{drive}:/Program Files/Steam"),
                            Path(f"{drive}:/Steam"), Path(f"{drive}:/SteamLibrary")]
+    elif plat == "darwin":
+        candidates += [
+            home_dir / "Library" / "Application Support" / "Steam",
+        ]
     else:
-        home = Path.home()
-        candidates += [home / ".steam/steam", home / ".local/share/Steam"]
+        candidates += [
+            home_dir / ".steam" / "steam",
+            home_dir / ".local" / "share" / "Steam",
+            home_dir / ".steam" / "root",
+            home_dir / ".var" / "app" / "com.valvesoftware.Steam" / ".local" / "share" / "Steam",
+            home_dir / ".var" / "app" / "com.valvesoftware.Steam" / ".steam" / "steam",
+            home_dir / "snap" / "steam" / "common" / ".local" / "share" / "Steam",
+            home_dir / "snap" / "steam" / "common" / ".steam" / "steam",
+        ]
     for path in candidates:
         if (path / "steamapps").is_dir():
             return path

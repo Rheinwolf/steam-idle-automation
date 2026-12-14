@@ -214,56 +214,148 @@ def cleanup_steam_leftovers(steam_folder: Optional[Path], appids: Optional[Itera
 
 
 def steam_is_running() -> bool:
-    """True when ``steam.exe`` is running on Windows."""
-    if sys.platform != "win32":
-        return False
+    """True when the Steam client is running on Windows, macOS, or Linux."""
+    if sys.platform == "win32":
+        try:
+            out = subprocess.check_output(
+                ["tasklist", "/FI", "IMAGENAME eq steam.exe", "/NH"],
+                creationflags=CREATE_NO_WINDOW,
+                stderr=subprocess.DEVNULL,
+                text=True,
+                encoding="utf-8",
+                errors="replace",
+            )
+            return "steam.exe" in out.lower()
+        except OSError:
+            return False
+    proc_name = "steam_osx" if sys.platform == "darwin" else "steam"
     try:
-        out = subprocess.check_output(
-            ["tasklist", "/FI", "IMAGENAME eq steam.exe", "/NH"],
-            creationflags=CREATE_NO_WINDOW,
+        res = subprocess.run(
+            ["pgrep", "-x", proc_name],
+            stdout=subprocess.DEVNULL,
             stderr=subprocess.DEVNULL,
-            text=True,
-            encoding="utf-8",
-            errors="replace",
+            timeout=5,
         )
-        return "steam.exe" in out.lower()
-    except OSError:
+        return res.returncode == 0
+    except (OSError, subprocess.TimeoutExpired):
         return False
+
+
+def _linux_steam_command(steam_folder: Optional[Path]) -> Optional[list[str]]:
+    if steam_folder is not None and ".var/app/com.valvesoftware.Steam" in str(steam_folder):
+        flatpak = shutil.which("flatpak")
+        if flatpak:
+            return [flatpak, "run", "com.valvesoftware.Steam"]
+    steam_bin = shutil.which("steam")
+    if steam_bin:
+        return [steam_bin]
+    flatpak = shutil.which("flatpak")
+    if flatpak:
+        return [flatpak, "run", "com.valvesoftware.Steam"]
+    return None
 
 
 def restart_steam(steam_folder: Optional[Path], wait_seconds: float = 20.0) -> tuple[bool, str]:
-    """Gracefully shut down and relaunch the Windows Steam client without signing out.
+    """Gracefully shut down and relaunch the Steam client without signing out.
 
+    Works on Windows, macOS, and Linux (native + Flatpak).
     Returns ``(ok, code)`` where ``code`` is one of ``"restarted"``, ``"unsupported"``,
     ``"steam_not_found"``, ``"shutdown_timeout"``, or ``"error"``.
     """
-    if sys.platform != "win32":
-        return False, "unsupported"
-    if steam_folder is None:
-        return False, "steam_not_found"
-    steam_exe = Path(steam_folder) / "steam.exe"
-    if not steam_exe.is_file():
+    if sys.platform == "win32":
+        if steam_folder is None:
+            return False, "steam_not_found"
+        steam_exe = Path(steam_folder) / "steam.exe"
+        if not steam_exe.is_file():
+            return False, "steam_not_found"
+        try:
+            if steam_is_running():
+                dlog_info("cleanup", f"Sending -shutdown to {steam_exe}")
+                subprocess.Popen([str(steam_exe), "-shutdown"], creationflags=CREATE_NO_WINDOW)
+                deadline = time.monotonic() + wait_seconds
+                while time.monotonic() < deadline:
+                    if not steam_is_running():
+                        break
+                    time.sleep(0.5)
+                else:
+                    dlog_warn("cleanup", f"Steam did not exit within {wait_seconds:.0f}s during restart.")
+                    return False, "shutdown_timeout"
+                time.sleep(0.5)
+            dlog_info("cleanup", f"Relaunching Steam silently: {steam_exe} -silent")
+            subprocess.Popen(
+                [str(steam_exe), "-silent"],
+                creationflags=DETACHED_PROCESS | CREATE_NEW_PROCESS_GROUP,
+                close_fds=True,
+            )
+            return True, "restarted"
+        except OSError as exc:
+            dlog_warn("cleanup", f"restart_steam failed: {exc}")
+            return False, "error"
+
+    if sys.platform == "darwin":
+        steam_app = Path("/Applications/Steam.app")
+        if not steam_app.exists() and not (Path.home() / "Applications" / "Steam.app").exists():
+            return False, "steam_not_found"
+        try:
+            if steam_is_running():
+                dlog_info("cleanup", "Sending graceful quit to macOS Steam.app")
+                subprocess.run(
+                    ["osascript", "-e", 'tell application "Steam" to quit'],
+                    stdout=subprocess.DEVNULL,
+                    stderr=subprocess.DEVNULL,
+                    timeout=10,
+                )
+                deadline = time.monotonic() + wait_seconds
+                while time.monotonic() < deadline:
+                    if not steam_is_running():
+                        break
+                    time.sleep(0.5)
+                else:
+                    dlog_warn("cleanup", f"macOS Steam did not exit within {wait_seconds:.0f}s.")
+                    return False, "shutdown_timeout"
+                time.sleep(0.5)
+            dlog_info("cleanup", "Relaunching macOS Steam silently")
+            subprocess.Popen(
+                ["open", "-g", "-a", "Steam", "--args", "-silent"],
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                start_new_session=True,
+                close_fds=True,
+            )
+            return True, "restarted"
+        except (OSError, subprocess.TimeoutExpired) as exc:
+            dlog_warn("cleanup", f"macOS restart_steam failed: {exc}")
+            return False, "error"
+
+    cmd = _linux_steam_command(steam_folder)
+    if cmd is None:
         return False, "steam_not_found"
     try:
         if steam_is_running():
-            dlog_info("cleanup", f"Sending -shutdown to {steam_exe}")
-            subprocess.Popen([str(steam_exe), "-shutdown"], creationflags=CREATE_NO_WINDOW)
+            dlog_info("cleanup", f"Sending -shutdown via {' '.join(cmd)}")
+            subprocess.Popen(
+                [*cmd, "-shutdown"],
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+            )
             deadline = time.monotonic() + wait_seconds
             while time.monotonic() < deadline:
                 if not steam_is_running():
                     break
                 time.sleep(0.5)
             else:
-                dlog_warn("cleanup", f"Steam did not exit within {wait_seconds:.0f}s during restart.")
+                dlog_warn("cleanup", f"Linux Steam did not exit within {wait_seconds:.0f}s.")
                 return False, "shutdown_timeout"
             time.sleep(0.5)
-        dlog_info("cleanup", f"Relaunching Steam silently: {steam_exe} -silent")
+        dlog_info("cleanup", f"Relaunching Linux Steam silently: {' '.join(cmd)} -silent")
         subprocess.Popen(
-            [str(steam_exe), "-silent"],
-            creationflags=DETACHED_PROCESS | CREATE_NEW_PROCESS_GROUP,
+            [*cmd, "-silent"],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            start_new_session=True,
             close_fds=True,
         )
         return True, "restarted"
     except OSError as exc:
-        dlog_warn("cleanup", f"restart_steam failed: {exc}")
+        dlog_warn("cleanup", f"Linux restart_steam failed: {exc}")
         return False, "error"
