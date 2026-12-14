@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import os
 import queue
+import random
 import subprocess
 import sys
 import threading
@@ -3529,11 +3530,33 @@ class App:
                             return None
                         return None
 
+                    def live_deep_probe_provider(exclude_keys: set[str]) -> Optional[FreeItem]:
+                        """Pick a brand-new random unowned candidate from the entire catalog on every check."""
+                        pool: list[FreeItem] = []
+                        if use_store:
+                            for cand in pending_store_snapshot(owned_apps, owned_subs, history):
+                                if cand.key not in exclude_keys:
+                                    pool.append(cand)
+                        if not pool and imported_subids:
+                            self._apply_manual_skip_overlay(history)
+                            for sid in imported_subids:
+                                if sid in owned_subs or sid in history.subids:
+                                    continue
+                                imp = FreeItem(subid=sid, source="import")
+                                if imp.key not in exclude_keys and imp.key not in history.skipped:
+                                    pool.append(imp)
+                        if not pool:
+                            return None
+                        fresh = [c for c in pool if history.fail_counts.get(c.key, 0) == 0]
+                        src = fresh if fresh else pool
+                        return random.choice(src)
+
                     if run_claim:
                         stats = claim_free_batch(
                             flt, session, owned_apps, owned_subs, history,
                             imported_subids=imported_subids or None,
                             item_provider=live_item_provider if use_store else None,
+                            deep_probe_provider=live_deep_probe_provider,
                             use_store_search=False,
                             batch_size=effective_limit,
                             request_delay=s.free_request_delay,
@@ -3679,10 +3702,15 @@ class App:
                     if imp_item.key not in probe_keys:
                         probe_candidates.append(imp_item)
                         probe_keys.add(imp_item.key)
-                for it in pending_store_snapshot(owned_apps, owned_subs, history)[:50]:
-                    if it.key not in probe_keys:
-                        probe_candidates.append(it)
-                        probe_keys.add(it.key)
+                all_pending_for_probe = pending_store_snapshot(owned_apps, owned_subs, history)
+                sample_pool = [it for it in all_pending_for_probe if it.key not in probe_keys]
+                if len(sample_pool) > 50:
+                    sample_pool = random.sample(sample_pool, 50)
+                else:
+                    random.shuffle(sample_pool)
+                for it in sample_pool:
+                    probe_candidates.append(it)
+                    probe_keys.add(it.key)
 
                 probe_interval = max(15, int(s.free_cooldown_probe_seconds))
                 next_probe_at = time.monotonic() + probe_interval

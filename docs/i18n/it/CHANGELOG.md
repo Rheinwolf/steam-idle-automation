@@ -4,6 +4,12 @@
 
 Tutte le modifiche rilevanti a questo progetto sono documentate in questo file. Il formato segue [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/) e il progetto usa il [Versionamento Semantico](https://semver.org/lang/it/).
 
+## [0.26.1] – 2026-12-14
+
+### Migliorato
+- **Test casuale sull'intero catalogo contro blocchi di 3+ pacchetti bloccati (`src/steam_idle/freepackages.py`, `src/steam_idle/app.py`):**
+  - Prima di dichiarare cooldown dopo 3 rifiuti `HTTP 500` consecutivi, testa fino a **2 nuovi pacchetti casuali da tutta la lista** (se uno riesce, conferma che non c'è cooldown e fa avanzare il salto automatico 3×); anche le sonde di cooldown scelgono pacchetti casuali.
+
 ## [0.26.0] – 2026-12-14
 
 ### Aggiunto

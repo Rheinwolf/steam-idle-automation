@@ -4,6 +4,12 @@
 
 Alle noemenswaardige wijzigingen in dit project worden in dit bestand vastgelegd. Het formaat volgt [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/) en het project gebruikt [Semantic Versioning](https://semver.org/lang/nl/).
 
+## [0.26.1] – 2026-12-14
+
+### Verbeterd
+- **Willekeurige catalogus-check tegen clusters van 3+ geblokkeerde pakketten (`src/steam_idle/freepackages.py`, `src/steam_idle/app.py`):**
+  - Test voor het starten van een cooldown na 3 opeenvolgende `HTTP 500`-afwijzingen tot **2 nieuwe willekeurige pakketten uit de hele lijst** (slaagt er één, dan is er geen cooldown en lopen de 3×-skip-tellers direct op); ook cooldown-probes kiezen willekeurig uit de hele lijst.
+
 ## [0.26.0] – 2026-12-14
 
 ### Toegevoegd
