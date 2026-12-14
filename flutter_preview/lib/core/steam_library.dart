@@ -1,0 +1,308 @@
+import 'dart:convert';
+import 'dart:io';
+
+import '../models.dart';
+import 'config_store.dart';
+import 'vdf_reader.dart';
+
+class LibraryLoadResult {
+  const LibraryLoadResult({
+    required this.games,
+    required this.sourceLabel,
+    required this.usedWebApi,
+  });
+
+  final List<PreviewGame> games;
+  final String sourceLabel;
+  final bool usedWebApi;
+}
+
+/// Pure-Dart Steam library loader:
+/// 1) Fetches full owned library via Steam Web API (`GetOwnedGames`) when API key + SteamID64 are available.
+/// 2) Merges locally installed Steam manifests (`libraryfolders.vdf` + `appmanifest_*.acf`) and local playtimes.
+class SteamLibraryService {
+  static const Set<int> _systemAppIds = {
+    228980, 1070560, 1391110, 1628350, 1493710, 1826330, 2180100, 2230260, 961940, 1420170, 480,
+  };
+
+  static final RegExp _systemNameRe = RegExp(
+    r'redistributable|steamworks common|proton|steam linux runtime|steamvr',
+    caseSensitive: false,
+  );
+
+  static Future<LibraryLoadResult> loadRealLibrary(LoadedUserState userState) async {
+    final cfg = userState.config;
+    final byId = <int, PreviewGame>{};
+    var usedWebApi = false;
+
+    // 1. Steam Web API (complete library incl. unplayed & free licenses)
+    if (cfg.hasWebApi) {
+      try {
+        final apiGames = await _fetchWebApiGames(cfg, userState);
+        for (final g in apiGames) {
+          byId[g.appid] = g;
+        }
+        if (apiGames.isNotEmpty) usedWebApi = true;
+      } catch (_) {
+        // Fall through cleanly to local Steam manifests
+      }
+    }
+
+    // 2. Local Steam library manifests (adds installed/local titles not returned by Web API)
+    final localGames = await _readLocalManifests(cfg, userState);
+    for (final g in localGames) {
+      byId.putIfAbsent(g.appid, () => g);
+    }
+
+    // 3. Local Steam packageinfo.vdf (adds any extra owned/free licenses cached locally)
+    final steamDir = await _findSteamDir(cfg.steamPath);
+    if (steamDir != null) {
+      final pkg = await SteamVdfReader.readPackageInfo(steamDir);
+      for (final aid in pkg.appIds) {
+        if (_systemAppIds.contains(aid) || byId.containsKey(aid)) continue;
+        byId[aid] = PreviewGame(
+          appid: aid,
+          name: 'Steam App $aid',
+          playtimeMinutes: 0,
+          targetMinutes: cfg.targetMinutes,
+          achUnlocked: 0,
+          achTotal: -1,
+          isFree: true,
+          state: cfg.excluded.contains(aid)
+              ? GameRunState.excluded
+              : (userState.doneAppIds.contains(aid) ? GameRunState.done : GameRunState.queued),
+        );
+      }
+    }
+
+    final list = byId.values.toList()
+      ..sort((a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()));
+
+    final src = usedWebApi
+        ? 'Steam Web API + Lokal (${list.length} Spiele)'
+        : 'Lokale Steam-Bibliothek (${list.length} Spiele)';
+
+    return LibraryLoadResult(games: list, sourceLabel: src, usedWebApi: usedWebApi);
+  }
+
+  static Future<List<PreviewGame>> _fetchWebApiGames(
+    AppConfig cfg,
+    LoadedUserState userState,
+  ) async {
+    final uri = Uri.https(
+      'api.steampowered.com',
+      '/IPlayerService/GetOwnedGames/v1/',
+      {
+        'key': cfg.apiKey,
+        'steamid': cfg.steamId,
+        'include_appinfo': '1',
+        'include_played_free_games': '1',
+        'include_free_sub': '1',
+        'format': 'json',
+      },
+    );
+
+    final client = HttpClient()..connectionTimeout = const Duration(seconds: 10);
+    try {
+      final req = await client.getUrl(uri);
+      final resp = await req.close().timeout(const Duration(seconds: 15));
+      if (resp.statusCode != 200) return [];
+      final body = await resp.transform(utf8.decoder).join();
+      final decoded = jsonDecode(body);
+      if (decoded is! Map<String, dynamic>) return [];
+      final response = decoded['response'];
+      if (response is! Map<String, dynamic>) return [];
+      final rawGames = response['games'];
+      if (rawGames is! List) return [];
+
+      final targetMin = cfg.targetMinutes;
+      final out = <PreviewGame>[];
+      for (final item in rawGames) {
+        if (item is! Map) continue;
+        final appid = int.tryParse((item['appid'] ?? '').toString());
+        if (appid == null || appid <= 0 || _systemAppIds.contains(appid)) continue;
+        final name = (item['name'] ?? 'App $appid').toString().trim();
+        if (_systemNameRe.hasMatch(name)) continue;
+        final playtime = (item['playtime_forever'] is num)
+            ? (item['playtime_forever'] as num).toDouble()
+            : 0.0;
+        final hasStats = item['has_community_visible_stats'] == true;
+
+        final isExcluded = cfg.excluded.contains(appid);
+        final isDone = userState.doneAppIds.contains(appid) ||
+            (cfg.skipAboveHours > 0 && playtime >= cfg.skipAboveHours * 60.0);
+
+        out.add(PreviewGame(
+          appid: appid,
+          name: name.isEmpty ? 'App $appid' : name,
+          playtimeMinutes: playtime,
+          targetMinutes: targetMin,
+          achUnlocked: 0,
+          achTotal: hasStats ? -1 : 0,
+          state: isExcluded
+              ? GameRunState.excluded
+              : (isDone ? GameRunState.done : GameRunState.queued),
+        ));
+      }
+      return out;
+    } finally {
+      client.close(force: true);
+    }
+  }
+
+  static Future<Directory?> _findSteamDir(String customSteamPath) async {
+    final candidates = <String>[
+      if (customSteamPath.isNotEmpty) customSteamPath,
+      r'C:\Program Files (x86)\Steam',
+      r'C:\Program Files\Steam',
+    ];
+    for (final path in candidates) {
+      final d = Directory(path);
+      if (await d.exists()) return d;
+    }
+    return null;
+  }
+
+  static Future<List<PreviewGame>> _readLocalManifests(
+    AppConfig cfg,
+    LoadedUserState userState,
+  ) async {
+    final steamDir = await _findSteamDir(cfg.steamPath);
+    if (steamDir == null) return [];
+
+    final libraryDirs = <Directory>[Directory('${steamDir.path}\\steamapps')];
+    final libVdf = File('${steamDir.path}\\steamapps\\libraryfolders.vdf');
+    if (await libVdf.exists()) {
+      try {
+        final text = await libVdf.readAsString();
+        final pathRe = RegExp(r'"path"\s+"([^"]+)"');
+        for (final m in pathRe.allMatches(text)) {
+          final raw = m.group(1)!.replaceAll(r'\\', r'\');
+          final sa = Directory('$raw\\steamapps');
+          if (await sa.exists()) libraryDirs.add(sa);
+        }
+      } catch (_) {}
+    }
+
+    final seen = <int>{};
+    final out = <PreviewGame>[];
+    final appidRe = RegExp(r'"appid"\s+"(\d+)"');
+    final nameRe = RegExp(r'"name"\s+"([^"]+)"');
+
+    for (final dir in libraryDirs) {
+      if (!await dir.exists()) continue;
+      await for (final entity in dir.list(followLinks: false)) {
+        if (entity is! File) continue;
+        final base = entity.uri.pathSegments.isEmpty ? '' : entity.uri.pathSegments.last;
+        if (!base.startsWith('appmanifest_') || !base.endsWith('.acf')) continue;
+        try {
+          final txt = await entity.readAsString();
+          final am = appidRe.firstMatch(txt);
+          final nm = nameRe.firstMatch(txt);
+          if (am == null || nm == null) continue;
+          final appid = int.tryParse(am.group(1)!);
+          if (appid == null || appid <= 0 || seen.contains(appid) || _systemAppIds.contains(appid)) {
+            continue;
+          }
+          final name = nm.group(1)!;
+          if (_systemNameRe.hasMatch(name)) continue;
+          seen.add(appid);
+          final isExcluded = cfg.excluded.contains(appid);
+          final isDone = userState.doneAppIds.contains(appid);
+          out.add(PreviewGame(
+            appid: appid,
+            name: name,
+            playtimeMinutes: 0,
+            targetMinutes: cfg.targetMinutes,
+            achUnlocked: 0,
+            achTotal: -1,
+            state: isExcluded
+                ? GameRunState.excluded
+                : (isDone ? GameRunState.done : GameRunState.queued),
+          ));
+        } catch (_) {}
+      }
+    }
+    return out;
+  }
+
+  /// Fetches real per-game `unlocked / total` achievement counts from Steam Web API
+  /// (`ISteamUserStats/GetPlayerAchievements/v1`) in parallel batches, streaming updates
+  /// back to the UI via [onBatch] so 500+ games populate smoothly in seconds.
+  static Future<void> fetchAchievementProgress({
+    required AppConfig cfg,
+    required List<int> appIds,
+    required void Function(Map<int, (int unlocked, int total)> batch) onBatch,
+    bool Function()? isCancelled,
+  }) async {
+    if (!cfg.hasWebApi || appIds.isEmpty) return;
+
+    final client = HttpClient()
+      ..connectionTimeout = const Duration(seconds: 8)
+      ..maxConnectionsPerHost = 8;
+
+    var cursor = 0;
+    final pending = <int, (int, int)>{};
+
+    Future<void> worker() async {
+      while (true) {
+        if (isCancelled != null && isCancelled()) return;
+        if (cursor >= appIds.length) return;
+        final appid = appIds[cursor++];
+        try {
+          final uri = Uri.https(
+            'api.steampowered.com',
+            '/ISteamUserStats/GetPlayerAchievements/v1/',
+            {
+              'key': cfg.apiKey,
+              'steamid': cfg.steamId,
+              'appid': '$appid',
+            },
+          );
+          final req = await client.getUrl(uri);
+          final resp = await req.close().timeout(const Duration(seconds: 10));
+          final body = await resp.transform(utf8.decoder).join();
+          if (resp.statusCode == 200) {
+            final decoded = jsonDecode(body);
+            final stats = (decoded is Map) ? decoded['playerstats'] : null;
+            if (stats is Map && stats['success'] == true) {
+              final list = stats['achievements'];
+              if (list is List) {
+                var unl = 0;
+                for (final a in list) {
+                  if (a is Map && (a['achieved'] == 1 || a['achieved'] == true)) {
+                    unl++;
+                  }
+                }
+                pending[appid] = (unl, list.length);
+              } else {
+                pending[appid] = (0, 0);
+              }
+            } else {
+              pending[appid] = (0, 0);
+            }
+          } else if (resp.statusCode == 400) {
+            // Game has no achievements / stats
+            pending[appid] = (0, 0);
+          }
+        } catch (_) {}
+
+        if (pending.length >= 12) {
+          final flush = Map<int, (int, int)>.from(pending);
+          pending.clear();
+          onBatch(flush);
+        }
+      }
+    }
+
+    try {
+      await Future.wait(List.generate(8, (_) => worker()));
+      if (pending.isNotEmpty) {
+        onBatch(Map<int, (int, int)>.from(pending));
+        pending.clear();
+      }
+    } finally {
+      client.close(force: true);
+    }
+  }
+}
