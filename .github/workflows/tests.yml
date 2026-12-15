@@ -68,3 +68,31 @@ jobs:
         run: |
           PY="${PYTHON_BIN:-python}"
           "$PY" -m unittest discover -s tests -v
+
+  flutter-test:
+    name: flutter test (linux-x86_64)
+    runs-on: ubuntu-latest
+    steps:
+      # SHA-256 repository: actions/checkout is not supported, use plain git.
+      - name: Check out (SHA-256 repository)
+        shell: bash
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth 1 origin "$GITHUB_REF"
+          git checkout -q FETCH_HEAD
+
+      - name: Set up Flutter (stable)
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Analyze & run Flutter/Dart tests
+        working-directory: flutter_preview
+        run: |
+          flutter pub get
+          flutter analyze --no-fatal-infos
+          flutter test
