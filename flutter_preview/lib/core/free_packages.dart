@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math' as math;
 
 import '../models.dart';
 import 'config_store.dart';
@@ -259,38 +260,157 @@ class FreePackagesService {
     } catch (_) {}
   }
 
-  /// Streams live free packages from the Steam Store search endpoint.
-  static Future<int> scanStoreQuick({
+  /// Removes a package from the persisted `skipped` list in `claimed_free.json` (Unskip).
+  static Future<void> unskipPackage(String dataDir, PreviewFreePackage pkg) async {
+    if (dataDir.isEmpty) return;
+    final file = File('$dataDir${Platform.pathSeparator}claimed_free.json');
+    if (!await file.exists()) return;
+    try {
+      final raw = jsonDecode(await file.readAsString());
+      if (raw is! Map<String, dynamic>) return;
+      final key = pkg.appid > 0 ? 'app:${pkg.appid}' : 'sub:${pkg.subid}';
+      if (raw['skipped'] is Map) {
+        (raw['skipped'] as Map).remove(key);
+        await file.writeAsString('${const JsonEncoder.withIndent('  ').convert(raw)}\n');
+      }
+    } catch (_) {}
+  }
+
+  /// Parses SubIDs pasted from SteamDB's Free Packages script or plain comma/line lists.
+  static List<int> parseSubIdImport(String rawText) {
+    final seen = <int>{};
+    final out = <int>[];
+    for (final m in RegExp(r'\b(\d{3,9})\b').allMatches(rawText)) {
+      final id = int.tryParse(m.group(1)!);
+      if (id != null && id > 0 && seen.add(id)) {
+        out.add(id);
+      }
+    }
+    return out;
+  }
+
+  /// Picks a brand-new random waiting candidate from the full catalog (excluding [excludeKeys])
+  /// for deep cooldown sanity probing, preventing clusters of broken/geo-locked packages at
+  /// the top of the list from deadlocking cooldown detection.
+  static PreviewFreePackage? pickRandomDeepProbe(
+    List<PreviewFreePackage> catalog, {
+    required Set<String> excludeKeys,
+    required Map<String, int> failCounts,
+    math.Random? rng,
+  }) {
+    final pool = <PreviewFreePackage>[];
+    for (final p in catalog) {
+      if (p.state != FreePkgState.waiting) continue;
+      final key = p.appid > 0 ? 'app:${p.appid}' : 'sub:${p.subid}';
+      if (excludeKeys.contains(key)) continue;
+      pool.add(p);
+    }
+    if (pool.isEmpty) return null;
+    final fresh = pool.where((p) {
+      final key = p.appid > 0 ? 'app:${p.appid}' : 'sub:${p.subid}';
+      return (failCounts[key] ?? 0) == 0;
+    }).toList();
+    final src = fresh.isNotEmpty ? fresh : pool;
+    final r = rng ?? math.Random();
+    return src[r.nextInt(src.length)];
+  }
+
+  /// Evaluates a failed claim with a random deep sanity probe:
+  /// - If [probeOutcome.status] == `'ok'` or `'owned'`, the account is NOT in cooldown:
+  ///   increment [failCounts] for [original] and auto-skip once `>= maxItemRejections`.
+  /// - Otherwise we are genuinely in Steam's 50/h cooldown: keep [original] retryable and
+  ///   reset [probeItem] immediately back to `FreePkgState.waiting` at its original rank!
+  static ({bool isRealCooldown, bool autoSkippedOriginal}) resolveRejectionWithProbe({
+    required PreviewFreePackage original,
+    required PreviewFreePackage? probeItem,
+    required ClaimOutcome? probeOutcome,
+    required Map<String, int> failCounts,
+    int maxItemRejections = 3,
+  }) {
+    final origKey = original.appid > 0 ? 'app:${original.appid}' : 'sub:${original.subid}';
+
+    // If random probe succeeded (or was owned), we are NOT rate-limited -> original is broken/geo-locked!
+    if (probeOutcome != null && (probeOutcome.status == 'ok' || probeOutcome.status == 'owned')) {
+      final count = (failCounts[origKey] ?? 0) + 1;
+      failCounts[origKey] = count;
+      if (count >= maxItemRejections) {
+        original.state = FreePkgState.skipped;
+        original.detail = '$maxItemRejections× von Steam abgelehnt (Auto-Skip)';
+        return (isRealCooldown: false, autoSkippedOriginal: true);
+      }
+      original.state = FreePkgState.waiting;
+      original.detail = 'Abgelehnt ($count/$maxItemRejections) – erneut prüfen';
+      return (isRealCooldown: false, autoSkippedOriginal: false);
+    }
+
+    // Genuine 50/h cooldown: NEVER bury original, and reset failed random probe back to waiting!
+    if (probeItem != null) {
+      probeItem.state = FreePkgState.waiting;
+      probeItem.detail = probeItem.achievements > 0
+          ? '${probeItem.achievements} Achievements • Steam Store'
+          : 'Steam Store';
+    }
+    original.state = FreePkgState.cooldown;
+    return (isRealCooldown: true, autoSkippedOriginal: false);
+  }
+
+  /// Streams ALL free packages from Steam Store search with automatic HTTP 429 recovery
+  /// (never cuts off artificially at 6 pages or 20,000 items) and saves incrementally to `free_cache.json`.
+  static Future<int> scanAllStorePackages({
+    required String dataDir,
     required Set<int> existingAppIds,
-    required void Function(List<PreviewFreePackage> newItems) onBatch,
+    required void Function(List<PreviewFreePackage> newItems, int scannedTotal) onBatch,
     bool Function()? isCancelled,
-    int maxPages = 6,
+    int maxPages = 0, // 0 = ALL pages until Steam returns empty results!
   }) async {
     final client = HttpClient()..connectionTimeout = const Duration(seconds: 10);
     var addedTotal = 0;
     final rowRe = RegExp(
       r'data-ds-appid="(\d+)"[\s\S]*?<span class="title">([^<]+)</span>',
     );
+    var start = 0;
+    var emptyPages = 0;
+    var page = 0;
+    var backoffSec = 2;
+
     try {
-      for (var page = 0; page < maxPages; page++) {
+      while (true) {
         if (isCancelled != null && isCancelled()) break;
+        if (maxPages > 0 && page >= maxPages) break;
+
         final uri = Uri.https('store.steampowered.com', '/search/results/', {
           'query': '',
-          'start': '${page * 50}',
-          'count': '50',
+          'start': '$start',
+          'count': '100',
           'maxprice': 'free',
           'infinite': '1',
         });
         final req = await client.getUrl(uri);
         req.headers.set(HttpHeaders.userAgentHeader, 'Mozilla/5.0');
-        final resp = await req.close().timeout(const Duration(seconds: 12));
+        final resp = await req.close().timeout(const Duration(seconds: 15));
+
+        if (resp.statusCode == 429 || resp.statusCode >= 500) {
+          await resp.drain<void>();
+          await Future<void>.delayed(Duration(seconds: backoffSec));
+          backoffSec = (backoffSec * 2).clamp(2, 30);
+          continue;
+        }
+        backoffSec = 2;
         if (resp.statusCode != 200) break;
-        final body = await resp.transform(utf8.decoder).join();
+
+        final body = await resp.transform(const Utf8Decoder(allowMalformed: true)).join();
         final decoded = jsonDecode(body);
         final html = (decoded is Map && decoded['results_html'] is String)
             ? decoded['results_html'] as String
             : '';
-        if (html.isEmpty) break;
+        if (html.trim().isEmpty) {
+          emptyPages++;
+          if (emptyPages >= 2) break;
+          start += 100;
+          continue;
+        }
+        emptyPages = 0;
+
         final batch = <PreviewFreePackage>[];
         for (final m in rowRe.allMatches(html)) {
           final appid = int.tryParse(m.group(1)!) ?? 0;
@@ -308,13 +428,45 @@ class FreePackagesService {
         }
         if (batch.isNotEmpty) {
           addedTotal += batch.length;
-          onBatch(batch);
+          onBatch(batch, existingAppIds.length);
+          if (page % 5 == 0) {
+            await _appendToFreeCache(dataDir, batch);
+          }
         }
-        await Future<void>.delayed(const Duration(milliseconds: 350));
+        page++;
+        start += 100;
+        await Future<void>.delayed(const Duration(milliseconds: 280));
       }
     } catch (_) {} finally {
       client.close(force: true);
     }
     return addedTotal;
+  }
+
+  static Future<void> _appendToFreeCache(String dataDir, List<PreviewFreePackage> batch) async {
+    if (dataDir.isEmpty || batch.isEmpty) return;
+    final file = File('$dataDir${Platform.pathSeparator}free_cache.json');
+    try {
+      final root = <String, dynamic>{'items': <String, dynamic>{}};
+      if (await file.exists()) {
+        final decoded = jsonDecode(await file.readAsString());
+        if (decoded is Map<String, dynamic>) root.addAll(decoded);
+      }
+      final items = (root['items'] is Map)
+          ? Map<String, dynamic>.from(root['items'] as Map)
+          : <String, dynamic>{};
+      for (final p in batch) {
+        final k = 'app:${p.appid}';
+        items.putIfAbsent(k, () => {
+              'appid': p.appid,
+              'subid': p.subid > 0 ? p.subid : null,
+              'name': p.name,
+              'achievements': p.achievements > 0 ? p.achievements : null,
+              'item_type': p.isDemo ? 'demo' : 'game',
+            });
+      }
+      root['items'] = items;
+      await file.writeAsString(jsonEncode(root));
+    } catch (_) {}
   }
 }

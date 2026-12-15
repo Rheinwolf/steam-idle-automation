@@ -25,6 +25,8 @@ class AppConfig {
     this.uiOsdSidebarPad = 240.0,
     this.uiOsdMainPad = 140.0,
     this.uiAmbientEnabled = true,
+    this.debugLogLevel = 'important',
+    this.watchForNewGames = true,
     this.excluded = const {},
     this.dataDirPath = '',
   });
@@ -49,6 +51,8 @@ class AppConfig {
   final double uiOsdSidebarPad;
   final double uiOsdMainPad;
   final bool uiAmbientEnabled;
+  final String debugLogLevel;
+  final bool watchForNewGames;
   final Set<int> excluded;
   final String dataDirPath;
 
@@ -122,6 +126,8 @@ class ConfigStore {
             uiOsdSidebarPad: _toDouble(raw['ui_osd_sidebar_pad'], 240.0).clamp(100.0, 380.0),
             uiOsdMainPad: _toDouble(raw['ui_osd_main_pad'], 140.0).clamp(40.0, 280.0),
             uiAmbientEnabled: raw['ui_ambient_enabled'] != false,
+            debugLogLevel: (raw['debug_log_level'] ?? 'important').toString(),
+            watchForNewGames: raw['watch_for_new_games'] != false,
             excluded: excl,
             dataDirPath: dirPath,
           );
@@ -165,6 +171,18 @@ class ConfigStore {
     } catch (_) {
       return false;
     }
+  }
+
+  static Future<void> saveIdSet(String filename, Set<int> ids, {String? customDir}) async {
+    final dirPath = (customDir != null && customDir.isNotEmpty) ? customDir : defaultDocumentsDir();
+    if (dirPath.isEmpty) return;
+    try {
+      final dir = Directory(dirPath);
+      if (!await dir.exists()) await dir.create(recursive: true);
+      final file = File('$dirPath${Platform.pathSeparator}$filename');
+      final sorted = ids.toList()..sort();
+      await file.writeAsString('${const JsonEncoder.withIndent('  ').convert(sorted)}\n');
+    } catch (_) {}
   }
 
   static Future<Set<int>> _readIdSet(File file) async {

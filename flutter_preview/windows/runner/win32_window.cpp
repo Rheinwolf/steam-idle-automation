@@ -179,6 +179,20 @@ Win32Window::MessageHandler(HWND hwnd,
                             WPARAM const wparam,
                             LPARAM const lparam) noexcept {
   switch (message) {
+    case WM_CLOSE:
+      // Defer actual HWND destruction by 50ms so Windows finishes WM_NCLBUTTONUP / SC_CLOSE
+      // on our window and never leaks the close click to a maximized window behind it.
+      SetTimer(hwnd, 0x5A1E, 50, nullptr);
+      return 0;
+
+    case WM_TIMER:
+      if (wparam == 0x5A1E) {
+        KillTimer(hwnd, 0x5A1E);
+        DestroyWindow(hwnd);
+        return 0;
+      }
+      break;
+
     case WM_DESTROY:
       window_handle_ = nullptr;
       Destroy();
@@ -273,16 +287,18 @@ void Win32Window::OnDestroy() {
 }
 
 void Win32Window::UpdateTheme(HWND const window) {
-  DWORD light_mode;
-  DWORD light_mode_size = sizeof(light_mode);
-  LSTATUS result = RegGetValue(HKEY_CURRENT_USER, kGetPreferredBrightnessRegKey,
-                               kGetPreferredBrightnessRegValue,
-                               RRF_RT_REG_DWORD, nullptr, &light_mode,
-                               &light_mode_size);
-
-  if (result == ERROR_SUCCESS) {
-    BOOL enable_dark_mode = light_mode == 0;
-    DwmSetWindowAttribute(window, DWMWA_USE_IMMERSIVE_DARK_MODE,
-                          &enable_dark_mode, sizeof(enable_dark_mode));
-  }
+  // Always apply dark titlebar + explicit Win11 caption/text/border colours so
+  // the top bar stays dark even when the window loses focus or OS uses Light Mode.
+  BOOL enable_dark_mode = TRUE;
+  DwmSetWindowAttribute(window, DWMWA_USE_IMMERSIVE_DARK_MODE,
+                        &enable_dark_mode, sizeof(enable_dark_mode));
+  DWORD caption_color = 0x001D140E;  // #0E141D (COLORREF 0x00BBGGRR)
+  DWORD text_color = 0x00FAF3EC;     // #ECF3FA
+  DWORD border_color = 0x00452F1E;   // #1E2F45
+  DwmSetWindowAttribute(window, 35 /* DWMWA_CAPTION_COLOR */,
+                        &caption_color, sizeof(caption_color));
+  DwmSetWindowAttribute(window, 36 /* DWMWA_TEXT_COLOR */,
+                        &text_color, sizeof(text_color));
+  DwmSetWindowAttribute(window, 34 /* DWMWA_BORDER_COLOR */,
+                        &border_color, sizeof(border_color));
 }
