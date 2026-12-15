@@ -4,6 +4,16 @@
 
 Todas as alterações relevantes deste projeto são documentadas neste arquivo. O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o projeto usa [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [2.3.1] – 2026-12-15
+
+### Corrigido – lista de Free Packages: conquistas, ordenação, motivo da pausa, nomes, AppID e seleção
+- **Número de conquistas em vez de traços:** números desconhecidos são preenchidos automaticamente em segundo plano – com chave de API pela consulta em lote rápida, sem chave pelo endpoint público da Steam por jogo. Jogos sem resposta são verificados de novo em vez de serem salvos com um `0` falso. `…` = carregando, `—` = realmente sem conquistas.
+- **Ordenação estrita:** as 8 opções ordenam exatamente como escolhido (sem reordenação oculta "abertos primeiro"); nomes ignoram maiúsculas e aspas/símbolos iniciais; números desconhecidos sempre ficam no fim.
+- **Motivo da pausa:** a linha de informação acima da lista explica por que o scan da loja (limite HTTP 429, erro de servidor ou rede) ou o Auto-Claim (limite da Steam de ~50 novas licenças grátis por hora, login expirado) está pausado, com contagem regressiva.
+- **Nomes limpos:** entidades HTML como `&amp;`, `&quot;` e `&#39;` são decodificadas e corrigidas uma vez no `free_cache.json`.
+- **Coluna AppID e seleção:** nova coluna AppID (SubID como dica); um clique destaca a linha na hora, clique duplo abre a página da Steam Store e um clique na barra lateral, barra superior ou configurações remove o destaque.
+- **CI:** os testes Flutter agora também rodam em cada pull request (finais de linha dos fontes Flutter de volta para LF).
+
 ## [2.3.0] – 2026-12-15
 
 ### Adicionado – Estatísticas ao vivo de Free Packages, filtros de varredura acima da lista e 8 ordenações

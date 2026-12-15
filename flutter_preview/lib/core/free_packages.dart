@@ -134,6 +134,70 @@ class FreeScanOptions {
 /// Pure-Dart Free Packages cache loader & Steam Store `AddFreeLicense` client.
 /// 100% compatible with v1.2.1's `free_cache.json` and `claimed_free.json`.
 class FreePackagesService {
+  static final RegExp _htmlTagRe = RegExp(r'<[^>]+>');
+  static final RegExp _numEntityRe = RegExp(r'&#(?:x([0-9a-fA-F]+)|(\d+));');
+  static final RegExp _multiWsRe = RegExp(r'[\s\u00A0]+');
+  static const Map<String, String> _namedEntities = {
+    '&amp;': '&',
+    '&quot;': '"',
+    '&apos;': "'",
+    '&lt;': '<',
+    '&gt;': '>',
+    '&nbsp;': ' ',
+    '&ndash;': '–',
+    '&mdash;': '—',
+    '&trade;': '™',
+    '&reg;': '®',
+    '&copy;': '©',
+    '&hellip;': '…',
+    '&lsquo;': '‘',
+    '&rsquo;': '’',
+    '&ldquo;': '“',
+    '&rdquo;': '”',
+    '&times;': '×',
+    '&middot;': '·',
+    '&bull;': '•',
+  };
+
+  /// Decodes HTML entities (`&amp;`, `&quot;`, `&#39;`, `&#x2019;`, …), strips
+  /// stray tags, and normalizes non-breaking/control whitespace in Steam titles.
+  static String cleanHtmlName(String raw) {
+    var s = raw.replaceAll(_htmlTagRe, '');
+    // Run twice to catch double-encoded entities like `&amp;quot;`
+    for (var pass = 0; pass < 2; pass++) {
+      var changed = false;
+      _namedEntities.forEach((entity, replacement) {
+        if (s.contains(entity)) {
+          s = s.replaceAll(entity, replacement);
+          changed = true;
+        }
+      });
+      final decodedNum = s.replaceAllMapped(_numEntityRe, (m) {
+        final code = m.group(1) != null
+            ? int.tryParse(m.group(1)!, radix: 16)
+            : int.tryParse(m.group(2)!);
+        if (code == null || code <= 0 || code > 0x10FFFF) return m.group(0)!;
+        return String.fromCharCode(code);
+      });
+      if (decodedNum != s) {
+        s = decodedNum;
+        changed = true;
+      }
+      if (!changed) break;
+    }
+    return s.replaceAll(_multiWsRe, ' ').trim();
+  }
+
+  static final RegExp _leadingJunkRe = RegExp(r'^[^\p{L}\p{N}]+', unicode: true);
+
+  /// Sort key for titles: case-insensitive and without leading quotes, symbols
+  /// or emoji, so `"Dota 2"` sorts under D and not before A.
+  static String sortableName(String name) {
+    final lower = name.toLowerCase().trim();
+    final stripped = lower.replaceFirst(_leadingJunkRe, '');
+    return stripped.isEmpty ? lower : stripped;
+  }
+
   /// Filters and sorts a Free Packages catalog by search text, status tab,
   /// scan type/feature toggles, and the chosen sort order.
   static List<PreviewFreePackage> filterAndSort(
@@ -203,47 +267,48 @@ class FreePackagesService {
         };
 
     final sortKey = options.sortBy.trim();
-    filtered.sort((a, b) {
-      // Keep waiting/active items ahead of already claimed/skipped when viewing all,
-      // unless user explicitly sorts purely by Name, AppID, or Random.
-      final prioritizeOpen = statusFilter == 'all' &&
-          (sortKey == 'achievements_desc' ||
-              sortKey == 'achievements_asc' ||
-              sortKey == 'status' ||
-              sortKey.isEmpty ||
-              sortKey == 'Reviews_DESC');
-      if (prioritizeOpen) {
-        final ra = stateRank(a.state) <= 2 ? 0 : 1;
-        final rb = stateRank(b.state) <= 2 ? 0 : 1;
-        if (ra != rb) return ra.compareTo(rb);
-      }
+    // Pre-compute name keys once (sorting 60k+ rows calls compare ~1M times).
+    final nameKeys = <PreviewFreePackage, String>{
+      for (final p in filtered) p: sortableName(p.name),
+    };
+    int byName(PreviewFreePackage a, PreviewFreePackage b) {
+      final c = nameKeys[a]!.compareTo(nameKeys[b]!);
+      return c != 0 ? c : a.appid.compareTo(b.appid);
+    }
 
+    // Unknown achievement counts (-1, still loading) always sort below known ones.
+    int achDesc(PreviewFreePackage a, PreviewFreePackage b) {
+      final c = b.achievements.compareTo(a.achievements);
+      return c != 0 ? c : byName(a, b);
+    }
+
+    filtered.sort((a, b) {
       switch (sortKey) {
         case 'achievements_asc':
+          // Known counts > 0 ascending (1, 2, 3 …), then 0, then still unknown.
+          int bucket(int n) => n > 0 ? 0 : (n == 0 ? 1 : 2);
+          final bc = bucket(a.achievements).compareTo(bucket(b.achievements));
+          if (bc != 0) return bc;
           final c = a.achievements.compareTo(b.achievements);
-          return c != 0 ? c : a.name.toLowerCase().compareTo(b.name.toLowerCase());
+          return c != 0 ? c : byName(a, b);
         case 'name_asc':
-          return a.name.toLowerCase().compareTo(b.name.toLowerCase());
+          return byName(a, b);
         case 'name_desc':
-          return b.name.toLowerCase().compareTo(a.name.toLowerCase());
+          return byName(b, a);
         case 'appid_desc':
         case 'Released_DESC':
-          final c = b.appid.compareTo(a.appid);
-          return c != 0 ? c : a.name.toLowerCase().compareTo(b.name.toLowerCase());
+          return b.appid.compareTo(a.appid);
         case 'appid_asc':
-          final c = a.appid.compareTo(b.appid);
-          return c != 0 ? c : a.name.toLowerCase().compareTo(b.name.toLowerCase());
+          return a.appid.compareTo(b.appid);
         case 'status':
           final sr = stateRank(a.state).compareTo(stateRank(b.state));
-          if (sr != 0) return sr;
-          final ac = b.achievements.compareTo(a.achievements);
-          return ac != 0 ? ac : a.name.toLowerCase().compareTo(b.name.toLowerCase());
+          return sr != 0 ? sr : achDesc(a, b);
         case 'random':
-          return hashId(a.appid != 0 ? a.appid : a.subid)
+          final r = hashId(a.appid != 0 ? a.appid : a.subid)
               .compareTo(hashId(b.appid != 0 ? b.appid : b.subid));
+          return r != 0 ? r : a.subid.compareTo(b.subid);
         default: // 'achievements_desc', '', 'Reviews_DESC'
-          final ac = b.achievements.compareTo(a.achievements);
-          return ac != 0 ? ac : a.name.toLowerCase().compareTo(b.name.toLowerCase());
+          return achDesc(a, b);
       }
     });
 
@@ -296,12 +361,20 @@ class FreePackagesService {
     }
 
     final pkgs = <PreviewFreePackage>[];
+    var repairedCacheNames = false;
     try {
       final raw = jsonDecode(await cacheFile.readAsString());
       final itemsMap = (raw is Map<String, dynamic>) ? raw['items'] : null;
-      final achCounts = (raw is Map<String, dynamic> && raw['achievement_counts'] is Map)
-          ? (raw['achievement_counts'] as Map)
-          : const <String, dynamic>{};
+      // v1.x stores achievement counts under `achievements`; support legacy `achievement_counts` too!
+      final achMap = <String, dynamic>{};
+      if (raw is Map<String, dynamic>) {
+        if (raw['achievement_counts'] is Map) {
+          achMap.addAll(Map<String, dynamic>.from(raw['achievement_counts'] as Map));
+        }
+        if (raw['achievements'] is Map) {
+          achMap.addAll(Map<String, dynamic>.from(raw['achievements'] as Map));
+        }
+      }
 
       if (itemsMap is Map) {
         for (final entry in itemsMap.entries) {
@@ -311,13 +384,27 @@ class FreePackagesService {
           final subid = int.tryParse((v['subid'] ?? '').toString()) ?? 0;
           if (appid <= 0 && subid <= 0) continue;
 
-          final name = (v['name'] ?? 'App $appid').toString();
-          var ach = int.tryParse((v['achievements'] ?? '').toString()) ?? 0;
-          if (ach <= 0 && appid > 0 && achCounts['$appid'] != null) {
-            ach = int.tryParse(achCounts['$appid'].toString()) ?? 0;
+          final rawName = (v['name'] ?? 'App $appid').toString();
+          final name = cleanHtmlName(rawName);
+          if (name.isNotEmpty && name != rawName) {
+            v['name'] = name;
+            repairedCacheNames = true;
+          }
+          final finalName = name.isNotEmpty ? name : 'App $appid';
+
+          // Distinguish known count (>= 0) from unchecked (-1)
+          var ach = -1;
+          final itemAch = v['achievements'];
+          if (itemAch != null) {
+            final parsed = int.tryParse(itemAch.toString());
+            if (parsed != null && parsed >= 0) ach = parsed;
+          }
+          if (ach < 0 && appid > 0 && achMap['$appid'] != null) {
+            final parsed = int.tryParse(achMap['$appid'].toString());
+            if (parsed != null && parsed >= 0) ach = parsed;
           }
           final itemTypeRaw = (v['item_type'] ?? '').toString().toLowerCase().trim();
-          final isDemo = itemTypeRaw == 'demo' || name.toLowerCase().contains(' demo');
+          final isDemo = itemTypeRaw == 'demo' || finalName.toLowerCase().contains(' demo');
           final itemType = itemTypeRaw.isNotEmpty
               ? itemTypeRaw
               : (isDemo ? 'demo' : 'game');
@@ -325,7 +412,9 @@ class FreePackagesService {
 
           final key = appid > 0 ? 'app:$appid' : 'sub:$subid';
           var state = FreePkgState.waiting;
-          var detail = ach > 0 ? '$ach Achievements • Steam Store' : 'Steam Store';
+          var detail = ach > 0
+              ? '$ach Achievements • Steam Store'
+              : (ach == 0 ? 'Ohne Achievements • Steam Store' : 'Steam Store');
 
           if (skippedReasons.containsKey(key)) {
             state = FreePkgState.skipped;
@@ -339,7 +428,7 @@ class FreePackagesService {
           pkgs.add(PreviewFreePackage(
             appid: appid,
             subid: subid,
-            name: name,
+            name: finalName,
             achievements: ach,
             isDemo: isDemo,
             itemType: itemType,
@@ -348,6 +437,12 @@ class FreePackagesService {
             detail: detail,
           ));
         }
+      }
+      // Persist repaired HTML-entity names back to free_cache.json cleanly once
+      if (repairedCacheNames && raw is Map<String, dynamic>) {
+        try {
+          await cacheFile.writeAsString(jsonEncode(raw));
+        } catch (_) {}
       }
     } catch (_) {}
 
@@ -584,82 +679,354 @@ class FreePackagesService {
     return (isRealCooldown: true, autoSkippedOriginal: false);
   }
 
+  /// Fetches exact total achievement counts for free/unowned AppIDs.
+  ///
+  /// - With a 32-char Steam Web API key + SteamID64, queries
+  ///   `IPlayerService/GetTopAchievementsForGames/v1` in batches of 100 (~0.25 s/batch).
+  /// - Without an API key, falls back to the public
+  ///   `ISteamUserStats/GetGlobalAchievementPercentagesForApp/v2` endpoint.
+  static Future<Map<int, int>> fetchAchievementCounts({
+    required List<int> appIds,
+    String apiKey = '',
+    String steamId = '',
+    bool Function()? isCancelled,
+    void Function(Map<int, int> batchCounts)? onBatchCounts,
+  }) async {
+    final unique = <int>[];
+    final seen = <int>{};
+    for (final id in appIds) {
+      if (id > 0 && seen.add(id)) unique.add(id);
+    }
+    if (unique.isEmpty) return {};
+
+    final counts = <int, int>{};
+    final client = HttpClient()..connectionTimeout = const Duration(seconds: 10);
+    final hasKey = apiKey.trim().length == 32 && RegExp(r'^\d{15,20}$').hasMatch(steamId.trim());
+    bool cancelled() => isCancelled != null && isCancelled();
+
+    // AppIDs the fast keyed batch call could not answer (not returned, HTTP error,
+    // network error). They are re-checked one by one via the public keyless
+    // endpoint instead of being stored as a fake "0 achievements".
+    final needKeyless = <int>[];
+
+    try {
+      if (hasKey) {
+        for (var i = 0; i < unique.length; i += 100) {
+          if (cancelled()) break;
+          final slice = unique.sublist(i, math.min(i + 100, unique.length));
+          final params = <String, String>{
+            'key': apiKey.trim(),
+            'steamid': steamId.trim(),
+            'max_achievements': '1',
+          };
+          for (var j = 0; j < slice.length; j++) {
+            params['appids[$j]'] = '${slice[j]}';
+          }
+          final uri = Uri.https(
+            'api.steampowered.com',
+            '/IPlayerService/GetTopAchievementsForGames/v1/',
+            params,
+          );
+          final batchMap = <int, int>{};
+          try {
+            final req = await client.getUrl(uri);
+            req.headers.set(HttpHeaders.userAgentHeader, 'Mozilla/5.0');
+            final resp = await req.close().timeout(const Duration(seconds: 15));
+            if (resp.statusCode == 200) {
+              final body = await resp.transform(const Utf8Decoder(allowMalformed: true)).join();
+              final decoded = jsonDecode(body);
+              final games = (decoded is Map && decoded['response'] is Map)
+                  ? decoded['response']['games']
+                  : null;
+              if (games is List) {
+                for (final entry in games) {
+                  if (entry is! Map) continue;
+                  final aid = int.tryParse((entry['appid'] ?? '').toString());
+                  final total = int.tryParse((entry['total_achievements'] ?? '').toString());
+                  if (aid != null && total != null && total > 0) {
+                    batchMap[aid] = total;
+                  }
+                }
+              }
+            } else {
+              await resp.drain<void>();
+            }
+          } catch (e) {
+            DebugLogger.instance.debug('free', 'GetTopAchievementsForGames failed: $e');
+          }
+          for (final aid in slice) {
+            if (!batchMap.containsKey(aid)) needKeyless.add(aid);
+          }
+          if (batchMap.isNotEmpty) {
+            counts.addAll(batchMap);
+            onBatchCounts?.call(batchMap);
+          }
+          await Future<void>.delayed(const Duration(milliseconds: 120));
+        }
+      } else {
+        needKeyless.addAll(unique);
+      }
+
+      // Keyless public endpoint (concurrency 6). HTTP 403 = the app has no stats,
+      // i.e. really 0 achievements. Network errors / 429 / 5xx stay unknown (-1)
+      // so they are retried later instead of showing a wrong "—".
+      const chunk = 6;
+      for (var i = 0; i < needKeyless.length; i += chunk) {
+        if (cancelled()) break;
+        final slice = needKeyless.sublist(i, math.min(i + chunk, needKeyless.length));
+        final batchMap = <int, int>{};
+        await Future.wait(slice.map((aid) async {
+          final c = await _fetchGlobalAchievementCount(client, aid);
+          if (c != null) batchMap[aid] = c;
+        }));
+        if (batchMap.isNotEmpty) {
+          counts.addAll(batchMap);
+          onBatchCounts?.call(batchMap);
+        }
+      }
+    } finally {
+      client.close(force: true);
+    }
+    return counts;
+  }
+
+  /// Returns the number of achievements of [appid] via the public
+  /// `GetGlobalAchievementPercentagesForApp` endpoint, `0` when Steam reports
+  /// that the app has no stats (HTTP 403/404), or `null` when unknown (error).
+  static Future<int?> _fetchGlobalAchievementCount(HttpClient client, int appid) async {
+    try {
+      final uri = Uri.https(
+        'api.steampowered.com',
+        '/ISteamUserStats/GetGlobalAchievementPercentagesForApp/v2/',
+        {'gameid': '$appid'},
+      );
+      final req = await client.getUrl(uri);
+      req.headers.set(HttpHeaders.userAgentHeader, 'Mozilla/5.0');
+      final resp = await req.close().timeout(const Duration(seconds: 10));
+      if (resp.statusCode == 403 || resp.statusCode == 404) {
+        await resp.drain<void>();
+        return 0;
+      }
+      if (resp.statusCode != 200) {
+        await resp.drain<void>();
+        return null;
+      }
+      final body = await resp.transform(const Utf8Decoder(allowMalformed: true)).join();
+      return parseGlobalAchievementCount(body);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /// Parses a `GetGlobalAchievementPercentagesForApp` JSON body into a count.
+  static int? parseGlobalAchievementCount(String body) {
+    try {
+      final decoded = jsonDecode(body);
+      if (decoded is! Map) return null;
+      final pct = decoded['achievementpercentages'];
+      if (pct is! Map) return 0;
+      final achs = pct['achievements'];
+      return achs is List ? achs.length : 0;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /// Persists fetched achievement counts into `free_cache.json`'s `achievements` map.
+  static Future<void> saveAchievementCountsToCache(
+    String dataDir,
+    Map<int, int> counts,
+  ) async {
+    if (dataDir.isEmpty || counts.isEmpty) return;
+    final file = File('$dataDir${Platform.pathSeparator}free_cache.json');
+    try {
+      final root = <String, dynamic>{'items': <String, dynamic>{}, 'achievements': <String, dynamic>{}};
+      if (await file.exists()) {
+        final decoded = jsonDecode(await file.readAsString());
+        if (decoded is Map<String, dynamic>) root.addAll(decoded);
+      }
+      final achMap = (root['achievements'] is Map)
+          ? Map<String, dynamic>.from(root['achievements'] as Map)
+          : <String, dynamic>{};
+      counts.forEach((aid, cnt) {
+        if (aid > 0 && cnt >= 0) achMap['$aid'] = cnt;
+      });
+      root['achievements'] = achMap;
+      await file.writeAsString(jsonEncode(root));
+    } catch (_) {}
+  }
+
   /// Streams ALL free packages from Steam Store search matching [options] with
-  /// automatic HTTP 429 recovery (never cuts off artificially at 6 pages or 20,000 items)
-  /// and saves incrementally to `free_cache.json`.
+  /// per-row safe HTML parsing, live HTML-entity cleanup, real achievement-count
+  /// enrichment, and transparent HTTP 429 / network pause countdown reporting.
   static Future<int> scanAllStorePackages({
     required String dataDir,
     required Set<int> existingAppIds,
     required void Function(List<PreviewFreePackage> newItems, int scannedTotal) onBatch,
-    void Function(int page, int scannedTotal, int addedTotal)? onProgress,
+    void Function(int page, int scannedTotal, int addedTotal, int storeTotal)? onProgress,
+    void Function(String reason, {bool isPaused, int? retrySeconds, int? storeTotal})? onStatus,
     FreeScanOptions? options,
+    String apiKey = '',
+    String steamId = '',
     bool Function()? isCancelled,
     int maxPages = 0, // 0 = ALL pages until Steam returns empty results!
   }) async {
     final opts = options ?? const FreeScanOptions();
     final client = HttpClient()..connectionTimeout = const Duration(seconds: 10);
     var addedTotal = 0;
+    var storeTotal = 0;
     final pendingSave = <PreviewFreePackage>[];
-    final rowRe = RegExp(
-      r'data-ds-appid="(\d+)"[\s\S]*?<span class="title">([^<]+)</span>',
+    final pendingAchCounts = <int, int>{};
+    // Parse strictly per <a ... class="...search_result_row...">...</a> block so one
+    // row's AppID can NEVER bleed into the next row's title!
+    final anchorRe = RegExp(
+      r'<a\b([^>]*\bclass="[^"]*\bsearch_result_row\b[^"]*"[^>]*)>([\s\S]*?)</a>',
+      caseSensitive: false,
     );
+    final appidAttrRe = RegExp(r'\bdata-ds-appid="([\d,]+)"');
+    final pkgAttrRe = RegExp(r'\bdata-ds-packageid="([\d,]+)"');
+    final titleSpanRe = RegExp(r'<span\s+class="title"[^>]*>([\s\S]*?)</span>', caseSensitive: false);
+
     var start = 0;
     var emptyPages = 0;
     var page = 0;
-    var backoffSec = 2;
+    var backoffSec = 4;
+    var retryAttempt = 0;
+
+    Future<bool> waitWithPauseStatus(String prefix, int seconds) async {
+      for (var rem = seconds; rem > 0; rem--) {
+        if (isCancelled != null && isCancelled()) return false;
+        onStatus?.call(
+          '$prefix – weiter in ${rem}s (Versuch $retryAttempt)…',
+          isPaused: true,
+          retrySeconds: rem,
+          storeTotal: storeTotal,
+        );
+        await Future<void>.delayed(const Duration(seconds: 1));
+      }
+      return isCancelled == null || !isCancelled();
+    }
 
     try {
       while (true) {
-        if (isCancelled != null && isCancelled()) break;
+        if (isCancelled != null && isCancelled()) {
+          onStatus?.call(
+            '⏹ Scan manuell gestoppt (Seite $page, +$addedTotal neu gecacht)',
+            isPaused: true,
+            storeTotal: storeTotal,
+          );
+          break;
+        }
         if (maxPages > 0 && page >= maxPages) break;
+
+        onStatus?.call(
+          storeTotal > 0
+              ? '🔍 Scanne Steam Store: Seite ${page + 1} ($start / $storeTotal Treffer, +$addedTotal neu)…'
+              : '🔍 Scanne Steam Store: Seite ${page + 1} (+$addedTotal neu)…',
+          isPaused: false,
+          storeTotal: storeTotal,
+        );
 
         final uri = Uri.https(
           'store.steampowered.com',
           '/search/results/',
           opts.toStoreQueryParams(start: start, count: 100),
         );
-        final req = await client.getUrl(uri);
-        req.headers.set(HttpHeaders.userAgentHeader, 'Mozilla/5.0');
-        final resp = await req.close().timeout(const Duration(seconds: 15));
+
+        HttpClientResponse resp;
+        try {
+          final req = await client.getUrl(uri);
+          req.headers.set(HttpHeaders.userAgentHeader, 'Mozilla/5.0');
+          resp = await req.close().timeout(const Duration(seconds: 15));
+        } catch (e) {
+          retryAttempt++;
+          DebugLogger.instance.debug('free', 'Store scan network error at page=$page: $e');
+          final cont = await waitWithPauseStatus(
+            '⏸ Scan pausiert: Netzwerkfehler / Timeout',
+            backoffSec,
+          );
+          backoffSec = (backoffSec * 2).clamp(4, 30);
+          if (!cont) break;
+          continue;
+        }
 
         if (resp.statusCode == 429 || resp.statusCode >= 500) {
           await resp.drain<void>();
+          retryAttempt++;
           DebugLogger.instance.debug(
             'free',
             'Store scan HTTP ${resp.statusCode} at page=$page start=$start – backoff ${backoffSec}s',
           );
-          await Future<void>.delayed(Duration(seconds: backoffSec));
-          backoffSec = (backoffSec * 2).clamp(2, 30);
+          final label = resp.statusCode == 429
+              ? '⏸ Scan pausiert: Steam-Rate-Limit (HTTP 429)'
+              : '⏸ Scan pausiert: Steam-Server-Fehler (HTTP ${resp.statusCode})';
+          final cont = await waitWithPauseStatus(label, backoffSec);
+          backoffSec = (backoffSec * 2).clamp(4, 45);
+          if (!cont) break;
           continue;
         }
-        backoffSec = 2;
-        if (resp.statusCode != 200) break;
+        backoffSec = 4;
+        retryAttempt = 0;
+
+        if (resp.statusCode != 200) {
+          await resp.drain<void>();
+          onStatus?.call(
+            '⏸ Scan beendet: Unerwartete Antwort (HTTP ${resp.statusCode})',
+            isPaused: true,
+            storeTotal: storeTotal,
+          );
+          break;
+        }
 
         final body = await resp.transform(const Utf8Decoder(allowMalformed: true)).join();
         final decoded = jsonDecode(body);
+        if (decoded is Map && decoded['total_count'] != null) {
+          final tc = int.tryParse(decoded['total_count'].toString()) ?? 0;
+          if (tc > 0) storeTotal = tc;
+        }
         final html = (decoded is Map && decoded['results_html'] is String)
             ? decoded['results_html'] as String
             : '';
         if (html.trim().isEmpty) {
           emptyPages++;
-          if (emptyPages >= 2) break;
+          if (emptyPages >= 2 || (storeTotal > 0 && start >= storeTotal)) {
+            onStatus?.call(
+              '✔ Scan vollständig abgeschlossen ($storeTotal Store-Treffer geprüft, +$addedTotal neu)',
+              isPaused: false,
+              storeTotal: storeTotal,
+            );
+            break;
+          }
           start += 100;
           continue;
         }
         emptyPages = 0;
 
         final batch = <PreviewFreePackage>[];
-        for (final m in rowRe.allMatches(html)) {
-          final appid = int.tryParse(m.group(1)!) ?? 0;
-          if (appid <= 0 || existingAppIds.contains(appid)) continue;
-          existingAppIds.add(appid);
-          final name = m.group(2)!.trim();
+        for (final m in anchorRe.allMatches(html)) {
+          final attrs = m.group(1) ?? '';
+          final inner = m.group(2) ?? '';
+          final aidMatch = appidAttrRe.firstMatch(attrs);
+          if (aidMatch == null) continue;
+          final rawIds = aidMatch.group(1)!;
+          final firstId = int.tryParse(rawIds.split(',').first.trim()) ?? 0;
+          if (firstId <= 0 || existingAppIds.contains(firstId)) continue;
+          existingAppIds.add(firstId);
+
+          final pkgMatch = pkgAttrRe.firstMatch(attrs);
+          final subid = pkgMatch != null
+              ? (int.tryParse(pkgMatch.group(1)!.split(',').first.trim()) ?? 0)
+              : 0;
+
+          final titleMatch = titleSpanRe.firstMatch(inner);
+          final cleaned = titleMatch != null ? cleanHtmlName(titleMatch.group(1)!) : '';
+          final name = cleaned.isNotEmpty ? cleaned : 'App $firstId';
           final inferredType = opts.inferredScanItemType(name);
           batch.add(PreviewFreePackage(
-            appid: appid,
-            subid: 0,
+            appid: firstId,
+            subid: subid,
             name: name,
-            achievements: opts.onlyAchievements ? 1 : 0,
+            achievements: -1,
             isDemo: inferredType == 'demo',
             itemType: inferredType,
             hasTradingCards: opts.onlyTradingCards,
@@ -667,36 +1034,62 @@ class FreePackagesService {
           ));
         }
         page++;
+
+        // Achievement counts for new rows are filled in by the app's background
+        // enricher (keyed batch + keyless fallback), so the scan itself stays fast.
+
         if (batch.isNotEmpty) {
           addedTotal += batch.length;
           pendingSave.addAll(batch);
           onBatch(batch, existingAppIds.length);
           if (page % 5 == 0) {
-            await _appendToFreeCache(dataDir, pendingSave);
+            await _appendToFreeCache(dataDir, pendingSave, achCounts: pendingAchCounts);
             pendingSave.clear();
+            pendingAchCounts.clear();
           }
         }
-        onProgress?.call(page, existingAppIds.length, addedTotal);
+        onProgress?.call(page, existingAppIds.length, addedTotal, storeTotal);
         start += 100;
+        if (storeTotal > 0 && start >= storeTotal) {
+          onStatus?.call(
+            '✔ Scan vollständig abgeschlossen ($storeTotal Store-Treffer geprüft, +$addedTotal neu)',
+            isPaused: false,
+            storeTotal: storeTotal,
+          );
+          break;
+        }
         await Future<void>.delayed(const Duration(milliseconds: 280));
       }
-      if (pendingSave.isNotEmpty) {
-        await _appendToFreeCache(dataDir, pendingSave);
+      if (pendingSave.isNotEmpty || pendingAchCounts.isNotEmpty) {
+        await _appendToFreeCache(dataDir, pendingSave, achCounts: pendingAchCounts);
         pendingSave.clear();
+        pendingAchCounts.clear();
       }
     } catch (e) {
       DebugLogger.instance.debug('free', 'Store scan interrupted: $e');
+      onStatus?.call(
+        '⏸ Scan unterbrochen: $e',
+        isPaused: true,
+        storeTotal: storeTotal,
+      );
     } finally {
       client.close(force: true);
     }
     return addedTotal;
   }
 
-  static Future<void> _appendToFreeCache(String dataDir, List<PreviewFreePackage> batch) async {
-    if (dataDir.isEmpty || batch.isEmpty) return;
+  static Future<void> _appendToFreeCache(
+    String dataDir,
+    List<PreviewFreePackage> batch, {
+    Map<int, int>? achCounts,
+  }) async {
+    if (dataDir.isEmpty || (batch.isEmpty && (achCounts == null || achCounts.isEmpty))) return;
     final file = File('$dataDir${Platform.pathSeparator}free_cache.json');
     try {
-      final root = <String, dynamic>{'items': <String, dynamic>{}};
+      final root = <String, dynamic>{
+        'items': <String, dynamic>{},
+        'achievements': <String, dynamic>{},
+      };
       if (await file.exists()) {
         final decoded = jsonDecode(await file.readAsString());
         if (decoded is Map<String, dynamic>) root.addAll(decoded);
@@ -704,18 +1097,30 @@ class FreePackagesService {
       final items = (root['items'] is Map)
           ? Map<String, dynamic>.from(root['items'] as Map)
           : <String, dynamic>{};
+      final achMap = (root['achievements'] is Map)
+          ? Map<String, dynamic>.from(root['achievements'] as Map)
+          : <String, dynamic>{};
       for (final p in batch) {
         final k = 'app:${p.appid}';
         items.putIfAbsent(k, () => {
               'appid': p.appid,
               'subid': p.subid > 0 ? p.subid : null,
-              'name': p.name,
-              'achievements': p.achievements > 0 ? p.achievements : null,
+              'name': cleanHtmlName(p.name),
+              'achievements': p.achievements >= 0 ? p.achievements : null,
               'item_type': p.normalizedType,
               'has_trading_cards': p.hasTradingCards,
             });
+        if (p.achievements >= 0) {
+          achMap['${p.appid}'] = p.achievements;
+        }
+      }
+      if (achCounts != null) {
+        achCounts.forEach((aid, cnt) {
+          if (aid > 0 && cnt >= 0) achMap['$aid'] = cnt;
+        });
       }
       root['items'] = items;
+      root['achievements'] = achMap;
       await file.writeAsString(jsonEncode(root));
     } catch (_) {}
   }
