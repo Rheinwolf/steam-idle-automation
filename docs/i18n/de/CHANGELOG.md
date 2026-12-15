@@ -4,6 +4,19 @@
 
 Alle wichtigen Änderungen an diesem Projekt werden in dieser Datei dokumentiert. Das Format folgt [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), und das Projekt verwendet [Semantic Versioning](https://semver.org/lang/de/).
 
+## [2.4.0] – 2026-12-15
+
+### Behoben – Flutter: Einstellungen, die nur gespeichert wurden, wirken jetzt wirklich (Pipeline, Batch, Pausen, Standby, Auto-Refresh, Bereinigung) + Sicherheitsabfragen, „Liste anzeigen“ & „Session prüfen“
+- **Spielzeit-Warteschlange läuft weiter:** Sind Spiele fertig, starten automatisch die nächsten aus der Warteschlange, bis alles erledigt ist (vorher konnte der Lauf nach der ersten Runde stehen bleiben). Spiele, die das Ziel schon erreicht haben, werden als fertig markiert statt endlos zu laufen.
+- **„Standby / Auf neue Spiele warten“** wird jetzt beachtet: an = wartet auf neue Spiele, aus = der Lauf endet, wenn alles fertig ist.
+- **Auto-Refresh (Min.)** lädt während eines Laufs die Steam-Bibliothek im Hintergrund neu; neue Spiele kommen in die Warteschlange, laufende Spiele werden nie unterbrochen (auch nicht beim Speichern der Einstellungen während eines Laufs).
+- **Steam-Reste automatisch bereinigen** läuft jetzt nach dem Ende eines Spielzeit- oder Achievement-Laufs.
+- **Free-Packages-Pipeline:** Claimen → Neu laden → Achievements → Spielzeit → Endlos-Schleife folgt jetzt den 5 Pipeline-Schaltern; **Batch-Größe** (0 = ohne Pause), **Pause zwischen Anfragen** und **Cooldown (Min.)** werden statt fester Werte benutzt; die Infozeile zeigt Grund und Countdown zwischen den Runden.
+- **Sicherheitsabfragen** vor dem Freischalten von Achievements, dem Zurücksetzen des Fortschritts, dem Steam-Neustart und dem Schließen der App, während Spiele laufen.
+- **„Liste anzeigen“** (Reiter Spielzeit und Achievements) zeigt alle offenen Spiele mit Spielzeit/Laufzeit bzw. offenen Achievements und der geschätzten Gesamtdauer.
+- **„Session prüfen“** in den Free-Packages-Einstellungen testet, ob die Steam-Login-Cookies noch gültig sind.
+- **Tests:** 10 neue Tests (`run_control_test.dart`) plus Oberflächen-Prüfungen für Listenfenster und Sicherheitsabfrage.
+
 ## [2.3.1] – 2026-12-15
 
 ### Behoben – Free-Packages-Liste: Achievements, Sortierung, Pausengrund, Namen, AppID & Markierung

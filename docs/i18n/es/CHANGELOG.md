@@ -4,6 +4,19 @@
 
 Todos los cambios relevantes de este proyecto se documentan en este archivo. El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
+## [2.4.0] – 2026-12-15
+
+### Corregido – Flutter: los ajustes que solo se guardaban ahora funcionan de verdad (pipeline, lote, pausas, espera, actualización automática, limpieza) + confirmaciones, «Mostrar lista» y «Probar sesión»
+- **La cola de tiempo de juego continúa:** cuando terminan juegos, los siguientes de la cola arrancan automáticamente hasta vaciarla (antes la ejecución podía detenerse tras la primera ronda). Los juegos que ya alcanzaron el objetivo se marcan como terminados en vez de ejecutarse sin fin.
+- **«Espera / esperar juegos nuevos»** ahora se respeta: activado = espera juegos nuevos, desactivado = la ejecución termina cuando todo está hecho.
+- **Actualización automática (min)** recarga la biblioteca de Steam en segundo plano durante una ejecución; los juegos nuevos entran en la cola y los que están en marcha nunca se interrumpen (tampoco al guardar los ajustes).
+- **Limpiar restos de Steam automáticamente** se ejecuta ahora al terminar una ejecución de tiempo de juego o de logros.
+- **Pipeline de Free Packages:** Reclamar → Recargar → Logros → Tiempo de juego → Bucle sigue ahora los 5 interruptores; **Tamaño de lote** (0 = sin parar), **Pausa entre solicitudes** y **Cooldown (min)** sustituyen a los valores fijos; la línea de información muestra el motivo y la cuenta atrás entre rondas.
+- **Confirmaciones** antes de desbloquear logros, restablecer el progreso, reiniciar Steam y cerrar la app con juegos en marcha.
+- **«Mostrar lista»** (pestañas de tiempo de juego y logros) muestra todos los juegos pendientes con tiempo de juego/duración o logros pendientes y la duración total estimada.
+- **«Probar sesión»** en los ajustes de Free Packages comprueba si las cookies de inicio de sesión de Steam siguen siendo válidas.
+- **Pruebas:** 10 pruebas nuevas (`run_control_test.dart`) y comprobaciones de interfaz para la lista y la confirmación.
+
 ## [2.3.1] – 2026-12-15
 
 ### Corregido – lista de Free Packages: logros, orden, motivo de pausa, nombres, AppID y selección

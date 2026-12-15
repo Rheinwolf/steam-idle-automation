@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 import 'dart:math' as math;
+import 'dart:ui' show AppExitResponse;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -11,6 +12,7 @@ import 'core/cover_cache.dart';
 import 'core/debug_log.dart';
 import 'core/eta.dart';
 import 'core/free_packages.dart';
+import 'core/run_control.dart';
 import 'core/scheduler.dart';
 import 'core/steam_library.dart';
 import 'core/steam_login.dart';
@@ -203,6 +205,10 @@ class _PreviewShellState extends State<PreviewShell>
   AppConfig _userConfig = const AppConfig();
   String? _steamDllPath;
   Timer? _simTimer;
+  bool _playtimePumpBusy = false;
+  bool _sessionChecking = false;
+  bool _liveRefreshBusy = false;
+  DateTime? _lastAutoRefresh;
   int _tickCount = 0;
   int _freeClaimedSession = 0;
   String? _toastText;
@@ -232,6 +238,64 @@ class _PreviewShellState extends State<PreviewShell>
     if (widget.autoLoadRealLibrary) {
       unawaited(_loadRealSteamLibrary(silentIfEmpty: true));
     }
+  }
+
+  /// "Es laufen noch Spiele. Beenden und schließen?" when the window is closed
+  /// during a run (same as the Python app).
+  @override
+  Future<AppExitResponse> didRequestAppExit() async {
+    final busy = _playtimeRunning || _achRunning || _freeRunning || _workerMgr.activeCountForOwner('idle') > 0 ||
+        _workerMgr.activeCountForOwner('achievements') > 0;
+    if (!busy || !mounted) return AppExitResponse.exit;
+    final ok = await _confirm(
+      title: 'Wirklich beenden?',
+      message: 'Es laufen noch Spiele bzw. Durchläufe. Alles stoppen und die App schließen?',
+      okLabel: 'Stoppen & beenden',
+      danger: true,
+    );
+    if (!ok) return AppExitResponse.cancel;
+    await _workerMgr.stopAll();
+    return AppExitResponse.exit;
+  }
+
+  /// Small yes/no safety dialog in the app's style.
+  Future<bool> _confirm({
+    required String title,
+    required String message,
+    String okLabel = 'Fortfahren',
+    bool danger = false,
+  }) async {
+    final p = AppPalette.of(widget.preset);
+    final res = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        backgroundColor: p.surface,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(p.cardRadius),
+          side: BorderSide(color: p.cardBorder),
+        ),
+        title: Text(title, style: TextStyle(color: p.text)),
+        content: SizedBox(
+          width: 460,
+          child: Text(message, style: TextStyle(color: p.muted, fontSize: 13, height: 1.4)),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(false),
+            child: Text('Abbrechen', style: TextStyle(color: p.muted)),
+          ),
+          ElevatedButton(
+            style: ElevatedButton.styleFrom(
+              backgroundColor: danger ? p.danger : p.accent,
+              foregroundColor: p.bg,
+            ),
+            onPressed: () => Navigator.of(ctx).pop(true),
+            child: Text(okLabel, style: const TextStyle(fontWeight: FontWeight.w800)),
+          ),
+        ],
+      ),
+    );
+    return res ?? false;
   }
 
   @override
@@ -386,7 +450,7 @@ class _PreviewShellState extends State<PreviewShell>
         logFilePath:
             '${userState.config.dataDirPath}${Platform.pathSeparator}steam_idle.log',
         level: userState.config.debugLogLevel,
-        appVersion: '2.3.1',
+        appVersion: '2.4.0',
         settingsSummary: userState.config.formatSafeSummary(),
       );
       CoverCache.instance.configure(
@@ -427,7 +491,12 @@ class _PreviewShellState extends State<PreviewShell>
       }
       if (res.games.isNotEmpty) {
         setState(() {
-          _games = res.games;
+          if (_playtimeRunning || _achRunning) {
+            // Never wipe running games (e.g. after "Speichern" during a run).
+            RunControl.mergeLibrary(_games, res.games, doneIds: _doneIds, achDoneIds: _achDoneIds);
+          } else {
+            _games = res.games;
+          }
           if (freeRes.packages.isNotEmpty) {
             _freePackages = freeRes.packages;
           }
@@ -728,15 +797,12 @@ class _PreviewShellState extends State<PreviewShell>
           }
         }
       }
-      if (owner == 'idle' && !_workerMgr.hasRunningForOwner('idle') && _usingRealSteam) {
-        if (_playtimeRunning && _userConfig.watchForNewGames) {
-          _playtimeStandby = true;
-        } else {
-          _playtimeRunning = false;
-          _playtimeStandby = false;
-        }
-      }
     });
+    // A finished/failed worker frees a slot: refill it right away (the
+    // playtime loop also re-checks every few seconds).
+    if (owner == 'idle' && status != 'running' && _playtimeRunning) {
+      unawaited(_pumpPlaytimeSlots());
+    }
     if (status == 'error') {
       _showToast('⚠ Steamworks App $appid ($owner): $detail');
     }
@@ -788,6 +854,7 @@ class _PreviewShellState extends State<PreviewShell>
         }
       });
       _showToast('⏹ Spielzeit gestoppt (Achievements bleiben unberührt).');
+      unawaited(_afterRunCleanup());
       return;
     }
     if (_canRunNativeSteamworks) {
@@ -795,45 +862,144 @@ class _PreviewShellState extends State<PreviewShell>
         _playtimeRunning = true;
         _playtimeStandby = false;
       });
-      unawaited(_pumpPlaytimeSlots());
+      _lastAutoRefresh = DateTime.now();
+      unawaited(_runRealPlaytimeLoop());
       return;
     }
     setState(() => _playtimeRunning = true);
   }
 
+  /// Keeps the playtime slots filled until the queue is empty: starts the
+  /// next queued games whenever a worker finishes, honours "Standby / auf neue
+  /// Spiele warten" and the automatic library refresh.
+  Future<void> _runRealPlaytimeLoop() async {
+    while (_playtimeRunning && !_disposed) {
+      await _pumpPlaytimeSlots();
+      if (!_playtimeRunning) break;
+      await _maybeAutoRefresh();
+      await Future<void>.delayed(const Duration(seconds: 3));
+    }
+  }
+
   Future<void> _pumpPlaytimeSlots() async {
-    if (!_playtimeRunning || !_canRunNativeSteamworks || _disposed) return;
-    final activeIdle = _workerMgr.activeCountForOwner('idle');
-    final room = _playtimeSlots - activeIdle;
-    if (room <= 0) return;
-    final todo = _games
-        .where((g) => g.state == GameRunState.queued && !_slotPool.isRunning(g.appid))
-        .take(room)
-        .toList();
-    if (todo.isEmpty && activeIdle == 0) {
-      if (mounted) {
-        setState(() => _playtimeStandby = true);
-        _showToast('⏸ Spielzeit im Standby – wartet automatisch auf neue Spiele (Stop beendet).');
+    if (!_playtimeRunning || !_canRunNativeSteamworks || _disposed || _playtimePumpBusy) return;
+    _playtimePumpBusy = true;
+    try {
+      final room = _playtimeSlots - _workerMgr.activeCountForOwner('idle');
+      final todo = RunControl.nextPlaytimeGames(_games, room, _slotPool.isRunning);
+      var started = 0;
+      var atTarget = 0;
+      for (final g in todo) {
+        if (!_playtimeRunning || _disposed) break;
+        if (RunControl.alreadyAtTarget(g, _userConfig)) {
+          // Target playtime already reached: never start an accidental endless run.
+          g.state = GameRunState.done;
+          _doneIds.add(g.appid);
+          atTarget++;
+          continue;
+        }
+        final ok = await _workerMgr.startGame(
+          appid: g.appid,
+          dllPath: _steamDllPath!,
+          seconds: EtaEngine.runSecondsForGame(g, _userConfig),
+          owner: 'idle',
+        );
+        if (ok) {
+          g.state = GameRunState.running;
+          started++;
+        }
       }
+      if (atTarget > 0 && _usingRealSteam) {
+        unawaited(ConfigStore.saveIdSet('done.json', _doneIds));
+      }
+      if (!mounted || _disposed || !_playtimeRunning) return;
+      if (started > 0) {
+        _showToast('▶ $started echte Steam-Spiele gestartet (32-Slot-Pool: ${_slotPool.activeCount}/32).');
+      }
+      final decision = RunControl.playtimeIdle(
+        queuedLeft: _games.where((g) => g.state == GameRunState.queued).length,
+        activeWorkers: _workerMgr.activeCountForOwner('idle'),
+        watchForNewGames: _watchForNewGames,
+      );
+      switch (decision) {
+        case PlaytimeIdleDecision.keepRunning:
+          if (_playtimeStandby) setState(() => _playtimeStandby = false);
+        case PlaytimeIdleDecision.standby:
+          if (!_playtimeStandby) {
+            setState(() => _playtimeStandby = true);
+            _showToast('⏸ Spielzeit im Standby – wartet automatisch auf neue Spiele (Stop beendet).');
+          }
+        case PlaytimeIdleDecision.finished:
+          setState(() {
+            _playtimeRunning = false;
+            _playtimeStandby = false;
+          });
+          _showToast('✔ Spielzeit fertig – alle Spiele der Warteschlange abgearbeitet!');
+          unawaited(_afterRunCleanup());
+      }
+    } finally {
+      _playtimePumpBusy = false;
+    }
+  }
+
+  /// Setting "Auto-Refresh (Min.)": reloads the Steam library in the
+  /// background while a run is active, so new games join the queue.
+  Future<void> _maybeAutoRefresh() async {
+    if (!_usingRealSteam || _disposed) return;
+    final minutes = int.tryParse(_autoRefreshCtrl.text.trim()) ?? _userConfig.autoRefreshMinutes;
+    if (minutes <= 0) return;
+    final last = _lastAutoRefresh;
+    final now = DateTime.now();
+    if (last == null) {
+      _lastAutoRefresh = now;
       return;
     }
-    var started = 0;
-    for (final g in todo) {
-      final dur = EtaEngine.runSecondsForGame(g, _userConfig);
-      final ok = await _workerMgr.startGame(
-        appid: g.appid,
-        dllPath: _steamDllPath!,
-        seconds: dur,
-        owner: 'idle',
-      );
-      if (ok) {
-        g.state = GameRunState.running;
-        started++;
-      }
+    if (now.difference(last).inSeconds < minutes * 60) return;
+    _lastAutoRefresh = now;
+    await _refreshLibraryLive(reason: 'Auto-Refresh');
+  }
+
+  /// Reloads the Steam library without disturbing running games: only new
+  /// games are added, playtime/achievement numbers are updated.
+  Future<int> _refreshLibraryLive({required String reason}) async {
+    if (_liveRefreshBusy || !_usingRealSteam) return 0;
+    _liveRefreshBusy = true;
+    try {
+      final userState = await ConfigStore.loadReadOnly();
+      final res = await SteamLibraryService.loadRealLibrary(userState);
+      if (!mounted || res.games.isEmpty) return 0;
+      var added = 0;
+      setState(() {
+        added = RunControl.mergeLibrary(
+          _games,
+          res.games,
+          doneIds: _doneIds,
+          achDoneIds: _achDoneIds,
+        );
+      });
+      _addLog('🔄 $reason: Bibliothek aktualisiert (${res.games.length} Titel, +$added neu).');
+      if (added > 0) _showToast('🔄 $reason: $added neue Spiele gefunden und eingereiht.');
+      return added;
+    } catch (e) {
+      _addLog('⚠ $reason fehlgeschlagen: $e');
+      return 0;
+    } finally {
+      _liveRefreshBusy = false;
     }
-    if (mounted && started > 0) {
-      setState(() => _playtimeStandby = false);
-      _showToast('▶ $started echte Steam-Spiele gestartet (32-Slot-Pool: ${_slotPool.activeCount}/32).');
+  }
+
+  /// Setting "Steam-Reste automatisch bereinigen": once no run is active any
+  /// more, removes leftovers (empty shader folders, orphaned registry keys).
+  Future<void> _afterRunCleanup() async {
+    if (!_cleanupSteamLeftovers || !_usingRealSteam) return;
+    if (_playtimeRunning || _achRunning) return;
+    try {
+      final res = await SteamCleanupService.cleanLeftovers(customSteamPath: _userConfig.steamPath);
+      if (res.total > 0) {
+        _addLog('🧹 Auto-Cleanup: ${res.removedShaderDirs} Shader-Ordner + ${res.removedRegistryKeys} Registry-Reste entfernt.');
+      }
+    } catch (e) {
+      _addLog('⚠ Auto-Cleanup fehlgeschlagen: $e');
     }
   }
 
@@ -880,7 +1046,20 @@ class _PreviewShellState extends State<PreviewShell>
       // Strictly stop ONLY Achievements workers – NEVER disturb running Playtime!
       await _workerMgr.stopOwner('achievements');
       _showToast('⏹ Achievements gestoppt (Spielzeit bleibt unberührt).');
+      unawaited(_afterRunCleanup());
       return;
+    }
+    if (_canRunNativeSteamworks && !_freeRunning) {
+      final maxTxt = _userConfig.achievementsMax > 0 ? 'max. ${_userConfig.achievementsMax} pro Spiel' : 'alle pro Spiel';
+      final ok = await _confirm(
+        title: 'Achievements freischalten?',
+        message: 'Für jedes Spiel mit offenen Achievements werden diese freigeschaltet '
+            '($_achSlots parallel, $maxTxt, ${_userConfig.achievementsDelaySeconds.toStringAsFixed(1)} s Pause).\n\n'
+            'Das sieht man auf deinem Steam-Profil und es ist kaum rückgängig zu machen. Fortfahren?',
+        okLabel: 'Ja, freischalten',
+        danger: true,
+      );
+      if (!ok) return;
     }
     setState(() {
       _achRunning = true;
@@ -891,6 +1070,7 @@ class _PreviewShellState extends State<PreviewShell>
       return;
     }
     _showToast('🏆 Echter Dart-FFI Achievements-Durchlauf gestartet ($_achSlots parallel)!');
+    _lastAutoRefresh ??= DateTime.now();
     unawaited(_runRealAchLoop());
   }
 
@@ -908,7 +1088,7 @@ class _PreviewShellState extends State<PreviewShell>
             .take(room)
             .toList();
         if (candidates.isEmpty && activeAch == 0) {
-          if (_userConfig.watchForNewGames) {
+          if (_watchForNewGames) {
             if (mounted && !_achStandby) {
               setState(() => _achStandby = true);
               _showToast('⏸ Achievements im Standby – wartet automatisch auf neue Spiele.');
@@ -918,6 +1098,7 @@ class _PreviewShellState extends State<PreviewShell>
               setState(() => _achRunning = false);
               _showToast('✔ Alle offenen Achievements abgearbeitet!');
             }
+            unawaited(_afterRunCleanup());
             break;
           }
         } else {
@@ -927,6 +1108,7 @@ class _PreviewShellState extends State<PreviewShell>
           }
         }
       }
+      if (!_playtimeRunning) await _maybeAutoRefresh();
       await Future<void>.delayed(const Duration(milliseconds: 650));
     }
   }
@@ -983,110 +1165,165 @@ class _PreviewShellState extends State<PreviewShell>
     return '$_freeClaimPauseReason – nächster Versuch in $mm:$ss';
   }
 
+  int get _liveFreeBatchSize =>
+      (int.tryParse(_freeBatchCtrl.text.trim()) ?? _userConfig.freeBatchSize).clamp(0, 50);
+  int get _liveFreeCooldownMinutes =>
+      (int.tryParse(_freeCooldownCtrl.text.trim()) ?? _userConfig.freeCooldownMinutes).clamp(1, 1440);
+  double get _liveFreeRequestDelay =>
+      double.tryParse(_freeReqDelayCtrl.text.replaceAll(',', '.').trim()) ?? _userConfig.freeRequestDelay;
+
+  /// Free Packages pipeline (same steps as the Python app):
+  /// 1. Claim (up to "Batch-Größe" per round, 0 = non-stop),
+  /// 2. reload the library, 3. start achievements, 4. start playtime,
+  /// 5. "Endlos-Schleife": wait "Cooldown (Min.)" and start the next round.
   Future<void> _runRealFreeLoop() async {
     final loopStart = DateTime.now();
+    var round = 0;
+    var claimedThisRound = 0;
     while (_freeRunning && !_disposed) {
-      final next = _filteredFreePackages(overrideStatusFilter: 'waiting')
-          .where((x) => x.state == FreePkgState.waiting)
-          .toList();
-      if (next.isEmpty) {
-        if (mounted) {
-          setState(() => _freeRunning = false);
-          _showToast('🎁 Alle verfügbaren Free Packages abgearbeitet!');
+      if (_pipelineClaim) {
+        final next = _filteredFreePackages(overrideStatusFilter: 'waiting')
+            .where((x) => x.state == FreePkgState.waiting)
+            .toList();
+        if (next.isNotEmpty) {
+          final r = await _freeClaimStep(next.first);
+          if (r == 'stop') break;
+          if (r == 'ok') claimedThisRound++;
+          if (!RunControl.batchReached(claimedThisRound, _liveFreeBatchSize)) continue;
         }
-        break;
       }
-      final pkg = next.first;
-      final outcome = await _claimFreePackage(pkg, fromAuto: true);
       if (!_freeRunning || _disposed) break;
-
-      if (outcome == 'auth_error') {
-        final profileDir =
-            '${ConfigStore.defaultDocumentsDir()}${Platform.pathSeparator}steam_login_profile';
-        final renewed = await SteamMiniBrowserLogin.refreshCookiesHeadless(
-          profileDir: profileDir,
-          oldSteamLoginSecure: _userConfig.freeSteamLoginSecure,
-        );
-        if (renewed.ok) {
-          await ConfigStore.savePatch({
-            'free_sessionid': renewed.sessionId,
-            'free_steam_login_secure': renewed.steamLoginSecure,
-          });
-          final fresh = await ConfigStore.loadReadOnly();
-          if (mounted) setState(() => _userConfig = fresh.config);
-          _showToast('🔄 Steam-Session automatisch im Hintergrund erneuert – mache weiter!');
-          pkg.state = FreePkgState.waiting;
-          continue;
-        }
-        if (mounted) {
-          setState(() {
-            _freeRunning = false;
-            _freeClaimPauseReason =
-                '🔑 Auto-Claim gestoppt: Steam-Login abgelaufen – bitte oben auf „Steam-Login“ klicken.';
-            _freeClaimPauseUntil = null;
-          });
-        }
-        _showToast('🔑 Steam-Web-Session abgelaufen – bitte neu einloggen.');
+      // Round finished (batch full, nothing left to claim, or claiming switched off).
+      await _runFreePipelineDownstream(claimed: claimedThisRound, firstRound: round == 0);
+      round++;
+      claimedThisRound = 0;
+      if (!_freeRunning || _disposed) break;
+      if (!_pipelineLoop) {
+        if (mounted) setState(() => _freeRunning = false);
+        _showToast('🎁 Free Packages Pipeline fertig (Runde $round, ohne Endlos-Schleife).');
         break;
       }
-
-      if (outcome == 'rate_limited') {
-        final origKey = pkg.appid > 0 ? 'app:${pkg.appid}' : 'sub:${pkg.subid}';
-        final probeItem = FreePackagesService.pickRandomDeepProbe(
-          _freePackages,
-          excludeKeys: {origKey},
-          failCounts: _freeFailCounts,
-        );
-        ClaimOutcome? probeOutcome;
-        if (probeItem != null) {
-          probeOutcome = await FreePackagesService.claimPackage(probeItem, _userConfig);
-          if (probeOutcome.status == 'ok') {
-            _onRealtimeFreeClaimSuccess(probeItem, probeOutcome.detail);
-          }
-        }
-        final decision = FreePackagesService.resolveRejectionWithProbe(
-          original: pkg,
-          probeItem: probeItem,
-          probeOutcome: probeOutcome,
-          failCounts: _freeFailCounts,
-          maxItemRejections: _maxItemRejections,
-        );
-        if (decision.autoSkippedOriginal) {
-          await FreePackagesService.recordHistory(
-            dataDir: _userConfig.dataDirPath,
-            pkg: pkg,
-            claimed: false,
-            reason: pkg.detail,
-            category: 'rejected',
-          );
-          if (mounted) setState(() {});
-          _showToast('↷ ${pkg.name} nach $_maxItemRejections× Ablehnung automatisch übersprungen.');
-          continue;
-        }
-        if (!decision.isRealCooldown) {
-          if (mounted) setState(() {});
-          continue;
-        }
-        if (mounted) setState(() {});
-        final waitFor = _cooldownProbeEnabled
-            ? Duration(seconds: _cooldownProbeSeconds)
-            : const Duration(minutes: 60);
-        _showToast(_cooldownProbeEnabled
-            ? '⏳ Echter 50/Std.-Cooldown erkannt – prüfe automatisch alle $_cooldownProbeSeconds s …'
-            : '⏳ Echter 50/Std.-Cooldown erkannt – warte 60 Min. …');
-        await _freeClaimPause(
-          '⏳ Auto-Claim pausiert: Steam erlaubt nur ca. 50 neue Gratis-Lizenzen pro Stunde '
-          '(Limit erreicht bei „${pkg.name}“)',
-          waitFor,
-        );
-        pkg.state = FreePkgState.waiting;
-      } else {
-        await Future<void>.delayed(const Duration(milliseconds: 1100));
-      }
+      await _freeClaimPause(
+        '🔁 Pipeline-Runde $round fertig – nächste Runde startet automatisch '
+        '(Einstellung „Cooldown“: $_liveFreeCooldownMinutes Min.)',
+        RunControl.cooldown(_liveFreeCooldownMinutes),
+      );
     }
     final elapsedSec = DateTime.now().difference(loopStart).inSeconds.toDouble();
     _eta.recordFreeProgress(activeSec: elapsedSec);
     unawaited(_eta.save(_userConfig.dataDirPath));
+  }
+
+  /// Pipeline steps 2-4 after a claim round. Skips the follow-up steps when a
+  /// later round claimed nothing new (nothing would change).
+  Future<void> _runFreePipelineDownstream({required int claimed, required bool firstRound}) async {
+    if (_pipelineClaim && claimed == 0 && !firstRound) return;
+    if (_pipelineReload && _usingRealSteam) {
+      if (mounted) {
+        setState(() {
+          _freeClaimPauseReason = '🔄 Pipeline: lade Steam-Bibliothek neu …';
+          _freeClaimPauseUntil = null;
+        });
+      }
+      await _refreshLibraryLive(reason: 'Pipeline');
+      if (mounted) setState(() => _freeClaimPauseReason = '');
+    }
+    if (!_freeRunning || _disposed) return;
+    if (_pipelineAchievements && !_achRunning) await _toggleAchBatch();
+    if (_pipelinePlaytime && !_playtimeRunning) await _togglePlaytimeBatch();
+  }
+
+  /// Claims one package and handles login expiry / Steam's hourly limit.
+  /// Returns 'stop' (end the pipeline), 'next' (try the next package now)
+  /// or the claim outcome ('ok', 'owned', 'skipped', …).
+  Future<String> _freeClaimStep(PreviewFreePackage pkg) async {
+    final outcome = await _claimFreePackage(pkg, fromAuto: true);
+    if (!_freeRunning || _disposed) return 'stop';
+
+    if (outcome == 'auth_error') {
+      final profileDir =
+          '${ConfigStore.defaultDocumentsDir()}${Platform.pathSeparator}steam_login_profile';
+      final renewed = await SteamMiniBrowserLogin.refreshCookiesHeadless(
+        profileDir: profileDir,
+        oldSteamLoginSecure: _userConfig.freeSteamLoginSecure,
+      );
+      if (renewed.ok) {
+        await ConfigStore.savePatch({
+          'free_sessionid': renewed.sessionId,
+          'free_steam_login_secure': renewed.steamLoginSecure,
+        });
+        final fresh = await ConfigStore.loadReadOnly();
+        if (mounted) setState(() => _userConfig = fresh.config);
+        _showToast('🔄 Steam-Session automatisch im Hintergrund erneuert – mache weiter!');
+        pkg.state = FreePkgState.waiting;
+        return 'next';
+      }
+      if (mounted) {
+        setState(() {
+          _freeRunning = false;
+          _freeClaimPauseReason =
+              '🔑 Auto-Claim gestoppt: Steam-Login abgelaufen – bitte oben auf „Steam-Login“ klicken.';
+          _freeClaimPauseUntil = null;
+        });
+      }
+      _showToast('🔑 Steam-Web-Session abgelaufen – bitte neu einloggen.');
+      return 'stop';
+    }
+
+    if (outcome == 'rate_limited') {
+      final origKey = pkg.appid > 0 ? 'app:${pkg.appid}' : 'sub:${pkg.subid}';
+      final probeItem = FreePackagesService.pickRandomDeepProbe(
+        _freePackages,
+        excludeKeys: {origKey},
+        failCounts: _freeFailCounts,
+      );
+      ClaimOutcome? probeOutcome;
+      if (probeItem != null) {
+        probeOutcome = await FreePackagesService.claimPackage(probeItem, _userConfig);
+        if (probeOutcome.status == 'ok') {
+          _onRealtimeFreeClaimSuccess(probeItem, probeOutcome.detail);
+        }
+      }
+      final decision = FreePackagesService.resolveRejectionWithProbe(
+        original: pkg,
+        probeItem: probeItem,
+        probeOutcome: probeOutcome,
+        failCounts: _freeFailCounts,
+        maxItemRejections: _maxItemRejections,
+      );
+      if (decision.autoSkippedOriginal) {
+        await FreePackagesService.recordHistory(
+          dataDir: _userConfig.dataDirPath,
+          pkg: pkg,
+          claimed: false,
+          reason: pkg.detail,
+          category: 'rejected',
+        );
+        if (mounted) setState(() {});
+        _showToast('↷ ${pkg.name} nach $_maxItemRejections× Ablehnung automatisch übersprungen.');
+        return 'next';
+      }
+      if (!decision.isRealCooldown) {
+        if (mounted) setState(() {});
+        return 'next';
+      }
+      if (mounted) setState(() {});
+      final waitFor = _cooldownProbeEnabled
+          ? Duration(seconds: _cooldownProbeSeconds)
+          : RunControl.cooldown(_liveFreeCooldownMinutes);
+      _showToast(_cooldownProbeEnabled
+          ? '⏳ Echter 50/Std.-Cooldown erkannt – prüfe automatisch alle $_cooldownProbeSeconds s …'
+          : '⏳ Echter 50/Std.-Cooldown erkannt – warte $_liveFreeCooldownMinutes Min. …');
+      await _freeClaimPause(
+        '⏳ Auto-Claim pausiert: Steam erlaubt nur ca. 50 neue Gratis-Lizenzen pro Stunde '
+        '(Limit erreicht bei „${pkg.name}“)',
+        waitFor,
+      );
+      pkg.state = FreePkgState.waiting;
+    } else {
+      await Future<void>.delayed(RunControl.requestDelay(_liveFreeRequestDelay));
+    }
+    return outcome;
   }
 
   void _onRealtimeFreeClaimSuccess(PreviewFreePackage pkg, String detail) {
@@ -1118,7 +1355,7 @@ class _PreviewShellState extends State<PreviewShell>
         );
       }
     });
-    if (_playtimeRunning && _playtimeStandby) {
+    if (_playtimeRunning) {
       Timer(const Duration(milliseconds: 2500), () => unawaited(_pumpPlaytimeSlots()));
     }
     _showToast('⚡ Echtzeit-Sync: ${pkg.name} direkt an Spielzeit & Achievements gesendet!');
@@ -1958,6 +2195,15 @@ class _PreviewShellState extends State<PreviewShell>
                     _miniKpi(p, 'Offen', '$open', 'Queue', p.warning),
                     _miniKpi(p, 'ETA', playtimeEta.label, playtimeEta.subLabel, p.accentSecondary),
                     _densitySwitcher(p),
+                    Tooltip(
+                      message: 'Zeigt alle offenen Spiele mit Laufzeit und geschätzter Gesamtdauer',
+                      child: OutlinedButton.icon(
+                        onPressed: () => _openQueueListDialog(p, achievements: false),
+                        style: OutlinedButton.styleFrom(foregroundColor: p.accent, side: BorderSide(color: p.cardBorder)),
+                        icon: const Icon(Icons.list_alt_rounded, size: 15),
+                        label: const Text('Liste anzeigen', style: TextStyle(fontSize: 12)),
+                      ),
+                    ),
                     _actionButton(
                       p: p,
                       label: _playtimeRunning ? 'Stoppen' : 'Starten',
@@ -2441,6 +2687,15 @@ class _PreviewShellState extends State<PreviewShell>
                       icon: Icon(Icons.shuffle_rounded, size: 18, color: p.accent),
                     ),
                   ),
+                Tooltip(
+                  message: 'Zeigt alle Spiele mit offenen Achievements',
+                  child: OutlinedButton.icon(
+                    onPressed: () => _openQueueListDialog(p, achievements: true),
+                    style: OutlinedButton.styleFrom(foregroundColor: p.accent, side: BorderSide(color: p.cardBorder)),
+                    icon: const Icon(Icons.list_alt_rounded, size: 15),
+                    label: const Text('Liste anzeigen', style: TextStyle(fontSize: 12)),
+                  ),
+                ),
                 _actionButton(
                   p: p,
                   label: _achRunning ? 'Stoppen' : 'Starten',
@@ -3434,7 +3689,7 @@ class _PreviewShellState extends State<PreviewShell>
                       await DebugLogger.instance.configure(
                         logFilePath: DebugLogger.instance.file!.path,
                         level: entry.$1,
-                        appVersion: '2.3.1',
+                        appVersion: '2.4.0',
                         settingsSummary: _userConfig.formatSafeSummary(),
                         startSession: false,
                       );
@@ -4042,6 +4297,13 @@ class _PreviewShellState extends State<PreviewShell>
                 ),
                 OutlinedButton.icon(
                   onPressed: () async {
+                    final ok = await _confirm(
+                      title: 'Steam neu starten?',
+                      message: 'Steam jetzt sauber beenden und neu starten, um die Bibliotheksanzeige '
+                          'zurückzusetzen? (Du bleibst eingeloggt.)',
+                      okLabel: 'Neu starten',
+                    );
+                    if (!ok) return;
                     _showToast('🔄 Starte Steam neu …');
                     final res = await SteamCleanupService.restartSteam(customSteamPath: _userConfig.steamPath);
                     _showToast(res.ok ? '✔ ${res.message}' : '⚠ ${res.message}');
@@ -4052,6 +4314,13 @@ class _PreviewShellState extends State<PreviewShell>
                 ),
                 OutlinedButton.icon(
                   onPressed: () async {
+                    final ok = await _confirm(
+                      title: 'Fortschritt zurücksetzen?',
+                      message: 'Vergessen, welche Spiele schon erledigt sind (Spielzeit und Achievements)?',
+                      okLabel: 'Zurücksetzen',
+                      danger: true,
+                    );
+                    if (!ok) return;
                     _doneIds.clear();
                     _achDoneIds.clear();
                     await ConfigStore.saveIdSet('done.json', _doneIds);
@@ -4189,6 +4458,12 @@ class _PreviewShellState extends State<PreviewShell>
                   label: Text(_loginActive ? 'Mini-Browser läuft…' : 'Steam Mini-Browser Login', style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w800)),
                 ),
                 OutlinedButton.icon(
+                  onPressed: _sessionChecking ? null : () => unawaited(_testFreeSession()),
+                  style: OutlinedButton.styleFrom(foregroundColor: p.accent, side: BorderSide(color: p.cardBorder)),
+                  icon: const Icon(Icons.verified_user_rounded, size: 15),
+                  label: Text(_sessionChecking ? 'Prüfe …' : 'Session prüfen', style: const TextStyle(fontSize: 12)),
+                ),
+                OutlinedButton.icon(
                   onPressed: () async {
                     final profileDir = '$dataDir${Platform.pathSeparator}steam_login_profile';
                     await SteamMiniBrowserLogin.clearLoginProfile(profileDir);
@@ -4257,6 +4532,121 @@ class _PreviewShellState extends State<PreviewShell>
               ],
             ),
           ]),
+        ],
+      ),
+    );
+  }
+
+  /// "Session prüfen": are the Steam Store cookies still logged in?
+  Future<void> _testFreeSession() async {
+    setState(() => _sessionChecking = true);
+    final sid = _freeSessionIdCtrl.text.trim().isNotEmpty ? _freeSessionIdCtrl.text.trim() : _userConfig.freeSessionId;
+    final sls = _freeLoginSecureCtrl.text.trim().isNotEmpty
+        ? _freeLoginSecureCtrl.text.trim()
+        : _userConfig.freeSteamLoginSecure;
+    final (ok, info) = await FreePackagesService.verifySession(sessionId: sid, steamLoginSecure: sls);
+    if (!mounted) return;
+    setState(() => _sessionChecking = false);
+    _showToast(ok ? '✔ Session gültig – eingeloggt als $info' : '✖ Session ungültig / abgelaufen: $info');
+    _addLog(ok ? 'Session-Test: OK ($info)' : 'Session-Test fehlgeschlagen: $info', tag: 'login');
+  }
+
+  /// "Liste anzeigen": everything still to do, with per-game run time and
+  /// the estimated total duration for the current parallel slots.
+  void _openQueueListDialog(AppPalette p, {required bool achievements}) {
+    final List<PreviewGame> todo;
+    final String summary;
+    if (achievements) {
+      todo = _sortedAchievementGames()
+          .where((g) => g.hasOpenAchievements && !g.achCheckedProtected && g.state != GameRunState.excluded)
+          .toList();
+      final known = todo.where((g) => g.achTotal > 0).fold<int>(0, (a, g) => a + (g.achTotal - g.achUnlocked));
+      final unknown = todo.where((g) => g.achTotal < 0).length;
+      summary = '${todo.length} Spiele mit offenen Achievements • $known offene Achievements'
+          '${unknown > 0 ? ' (+ $unknown Spiele mit unbekannter Anzahl)' : ''} • $_achSlots parallel';
+    } else {
+      todo = _games.where((g) => g.state == GameRunState.queued || g.state == GameRunState.running).toList();
+      final eta = _eta.estimatePlaytime(_games, _userConfig, _playtimeSlots);
+      final done = _games.where((g) => g.state == GameRunState.done).length;
+      final excluded = _games.where((g) => g.state == GameRunState.excluded).length;
+      summary = '${todo.length} Spiele offen • geschätzte Gesamtdauer: '
+          '${eta.endless ? '∞ (Endlos-Modus)' : RunControl.formatDuration(eta.seconds)} '
+          'bei $_playtimeSlots parallel • $done fertig • $excluded ausgeschlossen';
+    }
+    showDialog<void>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        backgroundColor: p.surface,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(p.cardRadius),
+          side: BorderSide(color: p.cardBorder),
+        ),
+        title: Text(achievements ? 'Achievements – offene Spiele' : 'Spiele zum Abarbeiten',
+            style: TextStyle(color: p.text)),
+        content: SizedBox(
+          width: 640,
+          height: 440,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(summary, style: TextStyle(color: p.muted, fontSize: 12.5, height: 1.4)),
+              const SizedBox(height: 10),
+              Row(
+                children: [
+                  SizedBox(width: 84, child: Text('AppID', style: _thStyle(p))),
+                  Expanded(child: Text('Name', style: _thStyle(p))),
+                  SizedBox(
+                    width: 110,
+                    child: Text(achievements ? 'Achievements' : 'Spielzeit',
+                        textAlign: TextAlign.right, style: _thStyle(p)),
+                  ),
+                  SizedBox(
+                    width: 100,
+                    child: Text(achievements ? 'Offen' : 'Laufzeit', textAlign: TextAlign.right, style: _thStyle(p)),
+                  ),
+                ],
+              ),
+              Divider(color: p.cardBorder, height: 12),
+              Expanded(
+                child: todo.isEmpty
+                    ? Center(child: Text('Nichts mehr zu tun 🎉', style: TextStyle(color: p.muted)))
+                    : ListView.builder(
+                        itemCount: todo.length,
+                        itemBuilder: (_, i) {
+                          final g = todo[i];
+                          final String c3;
+                          final String c4;
+                          if (achievements) {
+                            c3 = g.achTotal > 0 ? '${g.achUnlocked} / ${g.achTotal}' : '?';
+                            c4 = g.achTotal > 0 ? '${g.achTotal - g.achUnlocked}' : '?';
+                          } else {
+                            c3 = '${(g.playtimeMinutes / 60).toStringAsFixed(1)} h';
+                            final secs = EtaEngine.runSecondsForGame(g, _userConfig);
+                            c4 = EtaEngine.isEndlessPlaytime(_userConfig) ? '∞' : RunControl.formatDuration(secs);
+                          }
+                          final st = TextStyle(color: p.text, fontSize: 12.5);
+                          return Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 3),
+                            child: Row(
+                              children: [
+                                SizedBox(width: 84, child: Text('${g.appid}', style: TextStyle(color: p.muted, fontSize: 12))),
+                                Expanded(child: Text(g.name, overflow: TextOverflow.ellipsis, style: st)),
+                                SizedBox(width: 110, child: Text(c3, textAlign: TextAlign.right, style: st)),
+                                SizedBox(width: 100, child: Text(c4, textAlign: TextAlign.right, style: st)),
+                              ],
+                            ),
+                          );
+                        },
+                      ),
+              ),
+            ],
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(),
+            child: Text('Schließen', style: TextStyle(color: p.accent)),
+          ),
         ],
       ),
     );

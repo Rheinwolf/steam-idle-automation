@@ -4,6 +4,19 @@
 
 Bu projedeki tüm önemli değişiklikler bu dosyada belgelenir. Biçim [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) standardını izler ve proje [Anlamsal Sürümleme](https://semver.org/lang/tr/) kullanır.
 
+## [2.4.0] – 2026-12-15
+
+### Düzeltildi – Flutter: yalnızca kaydedilen ayarlar artık gerçekten çalışıyor (pipeline, parti, duraklamalar, bekleme, otomatik yenileme, temizlik) + onaylar, "Listeyi göster" ve "Oturumu test et"
+- **Oyun süresi kuyruğu devam ediyor:** oyunlar bittiğinde kuyruktaki sonraki oyunlar kuyruk boşalana kadar otomatik başlar (önceden çalışma ilk turdan sonra durabiliyordu). Hedefe zaten ulaşmış oyunlar sonsuz çalışmak yerine bitti olarak işaretlenir.
+- **"Bekleme / yeni oyunları bekle"** artık dikkate alınıyor: açık = yeni oyunları bekler, kapalı = her şey bitince çalışma sona erer.
+- **Otomatik yenileme (dk)** çalışma sırasında Steam kütüphanesini arka planda yeniden yükler; yeni oyunlar kuyruğa girer, çalışan oyunlar asla kesilmez (ayarları kaydederken de).
+- **Steam artıklarını otomatik temizle** artık bir oyun süresi veya başarım çalışması bittikten sonra çalışıyor.
+- **Free Packages pipeline:** Al → Yeniden yükle → Başarımlar → Oyun süresi → Sonsuz döngü artık 5 anahtarı izliyor; **Parti boyutu** (0 = durmadan), **İstekler arası duraklama** ve **Cooldown (dk)** sabit değerlerin yerine kullanılıyor; bilgi satırı turlar arasındaki nedeni ve geri sayımı gösterir.
+- **Onaylar:** başarımların açılması, ilerlemenin sıfırlanması, Steam'in yeniden başlatılması ve oyunlar çalışırken uygulamanın kapatılmasından önce.
+- **"Listeyi göster"** (oyun süresi ve başarım sekmeleri) tüm açık oyunları oyun süresi/çalışma süresi veya açık başarımlarla ve tahmini toplam süreyle gösterir.
+- **"Oturumu test et"** Free Packages ayarlarında Steam giriş çerezlerinin hâlâ geçerli olup olmadığını kontrol eder.
+- **Testler:** 10 yeni test (`run_control_test.dart`) ve liste penceresi ile onay için arayüz kontrolleri.
+
 ## [2.3.1] – 2026-12-15
 
 ### Düzeltildi – Free Packages listesi: başarımlar, sıralama, duraklama nedeni, adlar, AppID ve seçim

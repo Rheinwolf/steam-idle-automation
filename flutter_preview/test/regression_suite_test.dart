@@ -653,6 +653,13 @@ void main() {
       expect(find.text('Trophäen-Fortschritt'), findsOneWidget);
       expect(find.text('AppID'), findsAtLeastNWidgets(1));
 
+      // v2.4.0: "Liste anzeigen" opens the queue list with summary
+      await tester.tap(find.text('Liste anzeigen').last);
+      await tester.pump(const Duration(milliseconds: 250));
+      expect(find.text('Achievements – offene Spiele'), findsOneWidget);
+      await tester.tap(find.text('Schließen'));
+      await tester.pump(const Duration(milliseconds: 250));
+
       // Open Free Packages tab, verify overview KPIs, AppID column, scan settings, sort & row selection clear
       await tester.tap(find.text('Free Packages'));
       await tester.pump(const Duration(milliseconds: 300));
@@ -704,6 +711,17 @@ void main() {
       expect(find.text('Komplett für alle (inkl. Free Packages)'), findsOneWidget);
       expect(find.text('Steam neu starten'), findsOneWidget);
       expect(find.text('Erledigt-Listen zurücksetzen'), findsOneWidget);
+      expect(find.text('Session prüfen'), findsOneWidget);
+
+      // v2.4.0: safety question before restarting Steam (cancel = nothing happens)
+      await tester.ensureVisible(find.text('Steam neu starten'));
+      await tester.pump(const Duration(milliseconds: 100));
+      await tester.tap(find.text('Steam neu starten'));
+      await tester.pump(const Duration(milliseconds: 250));
+      expect(find.text('Steam neu starten?'), findsOneWidget);
+      await tester.tap(find.text('Abbrechen'));
+      await tester.pump(const Duration(milliseconds: 250));
+      expect(find.text('Steam neu starten?'), findsNothing);
     });
 
     testWidgets('60,000-row virtualized ListView scrolls smoothly to bottom without crashing', (tester) async {

@@ -4,6 +4,19 @@
 
 Tutte le modifiche rilevanti a questo progetto sono documentate in questo file. Il formato segue [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/) e il progetto usa il [Versionamento Semantico](https://semver.org/lang/it/).
 
+## [2.4.0] – 2026-12-15
+
+### Risolto – Flutter: le impostazioni che venivano solo salvate ora funzionano davvero (pipeline, batch, pause, standby, aggiornamento automatico, pulizia) + conferme, «Mostra elenco» e «Verifica sessione»
+- **La coda del tempo di gioco prosegue:** quando i giochi finiscono, i successivi in coda partono automaticamente finché la coda è vuota (prima l'esecuzione poteva fermarsi dopo il primo giro). I giochi che hanno già raggiunto l'obiettivo vengono segnati come completati invece di girare all'infinito.
+- **«Standby / attendi nuovi giochi»** ora viene rispettato: attivo = attende nuovi giochi, disattivo = l'esecuzione termina quando tutto è fatto.
+- **Aggiornamento automatico (min)** ricarica la libreria Steam in background durante un'esecuzione; i nuovi giochi entrano in coda, quelli in corso non vengono mai interrotti (anche salvando le impostazioni).
+- **Pulizia automatica dei residui di Steam** ora viene eseguita al termine di un'esecuzione di tempo di gioco o di obiettivi.
+- **Pipeline Free Packages:** Riscatta → Ricarica → Obiettivi → Tempo di gioco → Ciclo segue ora i 5 interruttori; **Dimensione batch** (0 = senza sosta), **Pausa tra richieste** e **Cooldown (min)** sostituiscono i valori fissi; la riga informativa mostra motivo e conto alla rovescia tra i giri.
+- **Conferme** prima di sbloccare obiettivi, azzerare i progressi, riavviare Steam e chiudere l'app mentre i giochi sono in esecuzione.
+- **«Mostra elenco»** (schede tempo di gioco e obiettivi) mostra tutti i giochi aperti con tempo di gioco/durata o obiettivi aperti e la durata totale stimata.
+- **«Verifica sessione»** nelle impostazioni Free Packages controlla se i cookie di accesso Steam sono ancora validi.
+- **Test:** 10 nuovi test (`run_control_test.dart`) più controlli dell'interfaccia per elenco e conferma.
+
 ## [2.3.1] – 2026-12-15
 
 ### Risolto – elenco Free Packages: obiettivi, ordinamento, motivo della pausa, nomi, AppID e selezione

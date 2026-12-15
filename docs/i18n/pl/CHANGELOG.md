@@ -4,6 +4,19 @@
 
 Wszystkie istotne zmiany w tym projekcie są dokumentowane w tym pliku. Format jest zgodny z [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), a projekt stosuje [wersjonowanie semantyczne](https://semver.org/lang/pl/).
 
+## [2.4.0] – 2026-12-15
+
+### Poprawiono – Flutter: ustawienia, które były tylko zapisywane, teraz naprawdę działają (pipeline, partia, przerwy, czuwanie, auto-odświeżanie, czyszczenie) + potwierdzenia, „Pokaż listę” i „Sprawdź sesję”
+- **Kolejka czasu gry działa dalej:** gdy gry się kończą, następne z kolejki startują automatycznie aż do opróżnienia kolejki (wcześniej przebieg mógł stanąć po pierwszej rundzie). Gry, które już osiągnęły cel, są oznaczane jako ukończone zamiast działać bez końca.
+- **„Czuwanie / czekaj na nowe gry”** jest teraz respektowane: włączone = czeka na nowe gry, wyłączone = przebieg kończy się, gdy wszystko gotowe.
+- **Auto-odświeżanie (min)** przeładowuje w tle bibliotekę Steam podczas przebiegu; nowe gry trafiają do kolejki, uruchomione gry nigdy nie są przerywane (także przy zapisywaniu ustawień).
+- **Automatyczne czyszczenie resztek Steam** działa teraz po zakończeniu przebiegu czasu gry lub osiągnięć.
+- **Pipeline Free Packages:** Odbierz → Przeładuj → Osiągnięcia → Czas gry → Pętla działa teraz według 5 przełączników; **Rozmiar partii** (0 = bez przerwy), **Przerwa między zapytaniami** i **Cooldown (min)** zastępują stałe wartości; linia informacyjna pokazuje powód i odliczanie między rundami.
+- **Potwierdzenia** przed odblokowaniem osiągnięć, zresetowaniem postępu, restartem Steam i zamknięciem aplikacji, gdy gry działają.
+- **„Pokaż listę”** (karty czasu gry i osiągnięć) pokazuje wszystkie otwarte gry z czasem gry/czasem działania lub otwartymi osiągnięciami oraz szacowany łączny czas.
+- **„Sprawdź sesję”** w ustawieniach Free Packages sprawdza, czy ciasteczka logowania Steam są nadal ważne.
+- **Testy:** 10 nowych testów (`run_control_test.dart`) oraz kontrole interfejsu dla okna listy i potwierdzenia.
+
 ## [2.3.1] – 2026-12-15
 
 ### Poprawiono – lista Free Packages: osiągnięcia, sortowanie, powód pauzy, nazwy, AppID i zaznaczenie

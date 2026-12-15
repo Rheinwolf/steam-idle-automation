@@ -463,6 +463,49 @@ class FreePackagesService {
     );
   }
 
+  /// Parses the licenses page fetched with the session cookies.
+  /// Returns `(ok, accountNameOrReason)` like the Python app's `verify_session`.
+  static (bool, String) parseSessionCheck(String html, {String finalUrl = ''}) {
+    if (finalUrl.toLowerCase().contains('/login')) {
+      return (false, 'zur Login-Seite umgeleitet (Cookies abgelaufen)');
+    }
+    if (!html.contains('account_pulldown')) {
+      return (false, 'nicht eingeloggt (Cookies abgelaufen oder ungültig)');
+    }
+    final m = RegExp(r'id="account_pulldown"[^>]*>([^<]+)<').firstMatch(html);
+    final name = m == null ? 'Steam' : cleanHtmlName(m.group(1)!.trim());
+    return (true, name.isEmpty ? 'Steam' : name);
+  }
+
+  /// "Session prüfen": checks whether the stored `sessionid` +
+  /// `steamLoginSecure` cookies are still logged in at the Steam Store.
+  static Future<(bool, String)> verifySession({
+    required String sessionId,
+    required String steamLoginSecure,
+  }) async {
+    if (sessionId.trim().isEmpty || steamLoginSecure.trim().isEmpty) {
+      return (false, 'sessionid / steamLoginSecure fehlen – bitte Steam-Login nutzen');
+    }
+    final client = HttpClient()..connectionTimeout = const Duration(seconds: 10);
+    try {
+      final req = await client.getUrl(Uri.https('store.steampowered.com', '/account/licenses/'));
+      req.followRedirects = true;
+      req.headers.set(HttpHeaders.cookieHeader,
+          'sessionid=${sessionId.trim()}; steamLoginSecure=${steamLoginSecure.trim()}');
+      req.headers.set(HttpHeaders.userAgentHeader, 'Mozilla/5.0');
+      req.headers.set(HttpHeaders.refererHeader, 'https://store.steampowered.com/');
+      final resp = await req.close().timeout(const Duration(seconds: 20));
+      final html = await resp.transform(utf8.decoder).join();
+      final finalUrl = resp.redirects.isEmpty ? '' : resp.redirects.last.location.toString();
+      if (resp.statusCode >= 400) return (false, 'HTTP ${resp.statusCode}');
+      return parseSessionCheck(html, finalUrl: finalUrl);
+    } catch (e) {
+      return (false, 'Netzwerkfehler: $e');
+    } finally {
+      client.close(force: true);
+    }
+  }
+
   /// Resolves a free SubID from the Steam Store page and sends `AddFreeLicense`.
   static Future<ClaimOutcome> claimPackage(
     PreviewFreePackage pkg,

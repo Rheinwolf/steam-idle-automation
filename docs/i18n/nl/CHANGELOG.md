@@ -4,6 +4,19 @@
 
 Alle noemenswaardige wijzigingen in dit project worden in dit bestand vastgelegd. Het formaat volgt [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/) en het project gebruikt [Semantic Versioning](https://semver.org/lang/nl/).
 
+## [2.4.0] – 2026-12-15
+
+### Opgelost – Flutter: instellingen die alleen werden opgeslagen werken nu echt (pipeline, batch, pauzes, stand-by, auto-vernieuwen, opruimen) + bevestigingen, "Lijst tonen" en "Sessie testen"
+- **Speeltijd-wachtrij loopt door:** als games klaar zijn, starten de volgende uit de wachtrij automatisch tot alles klaar is (eerder kon de run na de eerste ronde stoppen). Games die het doel al haalden worden als klaar gemarkeerd in plaats van eindeloos te draaien.
+- **"Stand-by / wachten op nieuwe games"** wordt nu gerespecteerd: aan = wacht op nieuwe games, uit = de run stopt als alles klaar is.
+- **Auto-vernieuwen (min.)** laadt tijdens een run de Steam-bibliotheek op de achtergrond opnieuw; nieuwe games komen in de wachtrij, lopende games worden nooit onderbroken (ook niet bij het opslaan van instellingen).
+- **Steam-restanten automatisch opruimen** draait nu na het einde van een speeltijd- of prestatierun.
+- **Free Packages-pipeline:** Claimen → Herladen → Prestaties → Speeltijd → Eindeloze lus volgt nu de 5 schakelaars; **Batchgrootte** (0 = non-stop), **Pauze tussen verzoeken** en **Cooldown (min.)** vervangen vaste waarden; de inforegel toont reden en aftelling tussen rondes.
+- **Bevestigingen** vóór het ontgrendelen van prestaties, het resetten van de voortgang, het herstarten van Steam en het sluiten van de app terwijl games draaien.
+- **"Lijst tonen"** (tabbladen speeltijd en prestaties) toont alle open games met speeltijd/looptijd of open prestaties en de geschatte totale duur.
+- **"Sessie testen"** in de Free Packages-instellingen controleert of de Steam-logincookies nog geldig zijn.
+- **Tests:** 10 nieuwe tests (`run_control_test.dart`) plus UI-controles voor het lijstvenster en de bevestiging.
+
 ## [2.3.1] – 2026-12-15
 
 ### Opgelost – Free Packages-lijst: prestaties, sortering, pauzereden, namen, AppID en selectie
