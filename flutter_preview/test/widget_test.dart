@@ -2,8 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:steam_idle_preview/main.dart';
+import 'package:steam_idle_preview/core/l10n.dart';
 
 void main() {
+  // The UI is tested in German (source language); see l10n_test.dart for English.
+  L10n.debugLocaleOverride = 'de_DE';
+  L10n.setLanguage('');
   testWidgets('Dense table renders with 3 live themes and view switching', (WidgetTester tester) async {
     tester.view.physicalSize = const Size(1440, 900);
     tester.view.devicePixelRatio = 1.0;

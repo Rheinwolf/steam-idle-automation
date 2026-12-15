@@ -4,8 +4,12 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:steam_idle_preview/core/config_store.dart';
 import 'package:steam_idle_preview/core/free_packages.dart';
 import 'package:steam_idle_preview/core/run_control.dart';
+import 'package:steam_idle_preview/core/l10n.dart';
 
 void main() {
+  // The UI is tested in German (source language); see l10n_test.dart for English.
+  L10n.debugLocaleOverride = 'de_DE';
+  L10n.setLanguage('');
   group('Skipped dialog categories (v2.5.0)', () {
     test('reason text maps to the Python categories', () {
       expect(FreePackagesService.skipCategory('Manuell übersprungen'), 'manual');

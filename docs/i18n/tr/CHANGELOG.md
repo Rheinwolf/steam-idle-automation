@@ -4,6 +4,14 @@
 
 Bu projedeki tüm önemli değişiklikler bu dosyada belgelenir. Biçim [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) standardını izler ve proje [Anlamsal Sürümleme](https://semver.org/lang/tr/) kullanır.
 
+## [2.6.0] – 2026-12-15
+
+### Eklendi – dil seçimiyle İngilizce ve Almanca Flutter uygulaması
+- **Dil seçimi** Ayarlar › Temalar altında: *Otomatik (sistem)*, *Deutsch* veya *English*. Değişiklik yeniden başlatmadan hemen geçerli olur ve `config.json` içinde `language` olarak kaydedilir (Python uygulamasıyla aynı anahtar).
+- **Otomatik**, Python uygulaması gibi sistem dilini izler: Almanca sistem → Almanca, diğer tüm diller → İngilizce.
+- **Her şey çevrildi:** yaklaşık 430 metin – menüler, düğmeler, tablolar, iletişim kutuları, mesajlar, durum satırları, açıklama metinleri ve artılar/eksiler penceresi. Almanca kaydedilmiş paket durumları ve mağaza taramasının canlı mesajları da seçilen dilde görünür.
+- **Testler:** 6 yeni test (`l10n_test.dart`); tüm sekmelerde taşma olmadan İngilizce uygulamanın tamamı ve ayarlarda Almancaya geri dönüş dahil.
+
 ## [2.5.0] – 2026-12-15
 
 ### Eklendi – Flutter: sağ tık menüleri, tam atlananlar listesi, açıklama metinleri, kendi veri klasörü ve mağaza taraması sırası

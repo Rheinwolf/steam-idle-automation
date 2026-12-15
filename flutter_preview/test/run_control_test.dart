@@ -3,6 +3,7 @@ import 'package:steam_idle_preview/core/config_store.dart';
 import 'package:steam_idle_preview/core/free_packages.dart';
 import 'package:steam_idle_preview/core/run_control.dart';
 import 'package:steam_idle_preview/models.dart';
+import 'package:steam_idle_preview/core/l10n.dart';
 
 PreviewGame _g(int id, {double minutes = 0, GameRunState state = GameRunState.queued, int ach = -1, int unl = 0}) =>
     PreviewGame(
@@ -16,6 +17,9 @@ PreviewGame _g(int id, {double minutes = 0, GameRunState state = GameRunState.qu
     );
 
 void main() {
+  // The UI is tested in German (source language); see l10n_test.dart for English.
+  L10n.debugLocaleOverride = 'de_DE';
+  L10n.setLanguage('');
   group('Playtime queue (v2.4.0)', () {
     test('next games: only queued, not already running, capped at room', () {
       final games = [
