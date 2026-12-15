@@ -4,6 +4,19 @@
 
 Todas as alterações relevantes deste projeto são documentadas neste arquivo. O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o projeto usa [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [2.4.0] – 2026-12-15
+
+### Corrigido – Flutter: configurações que só eram salvas agora funcionam de verdade (pipeline, lote, pausas, espera, atualização automática, limpeza) + confirmações, "Mostrar lista" e "Testar sessão"
+- **A fila de tempo de jogo continua:** quando jogos terminam, os próximos da fila começam automaticamente até a fila esvaziar (antes a execução podia parar após a primeira rodada). Jogos que já atingiram a meta são marcados como concluídos em vez de rodar sem fim.
+- **"Espera / aguardar novos jogos"** agora é respeitado: ligado = aguarda novos jogos, desligado = a execução termina quando tudo estiver pronto.
+- **Atualização automática (min)** recarrega a biblioteca da Steam em segundo plano durante uma execução; jogos novos entram na fila e os que estão rodando nunca são interrompidos (nem ao salvar as configurações).
+- **Limpar restos da Steam automaticamente** agora roda ao fim de uma execução de tempo de jogo ou de conquistas.
+- **Pipeline de Free Packages:** Resgatar → Recarregar → Conquistas → Tempo de jogo → Loop agora segue os 5 interruptores; **Tamanho do lote** (0 = sem parar), **Pausa entre pedidos** e **Cooldown (min)** substituem valores fixos; a linha de informação mostra o motivo e a contagem regressiva entre rodadas.
+- **Confirmações** antes de desbloquear conquistas, redefinir o progresso, reiniciar a Steam e fechar o app com jogos rodando.
+- **"Mostrar lista"** (abas tempo de jogo e conquistas) mostra todos os jogos pendentes com tempo de jogo/duração ou conquistas pendentes e a duração total estimada.
+- **"Testar sessão"** nas configurações de Free Packages verifica se os cookies de login da Steam ainda são válidos.
+- **Testes:** 10 testes novos (`run_control_test.dart`) mais verificações de interface para a lista e a confirmação.
+
 ## [2.3.1] – 2026-12-15
 
 ### Corrigido – lista de Free Packages: conquistas, ordenação, motivo da pausa, nomes, AppID e seleção

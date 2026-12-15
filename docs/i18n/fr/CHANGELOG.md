@@ -4,6 +4,19 @@
 
 Toutes les modifications notables de ce projet sont documentées dans ce fichier. Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le projet utilise le [versionnage sémantique](https://semver.org/lang/fr/).
 
+## [2.4.0] – 2026-12-15
+
+### Corrigé – Flutter : les réglages seulement enregistrés fonctionnent vraiment (pipeline, lot, pauses, veille, actualisation auto, nettoyage) + confirmations, « Afficher la liste » et « Tester la session »
+- **La file de temps de jeu continue :** quand des jeux se terminent, les suivants démarrent automatiquement jusqu'à ce que la file soit vide (avant, l'exécution pouvait s'arrêter après le premier tour). Les jeux ayant déjà atteint l'objectif sont marqués terminés au lieu de tourner sans fin.
+- **« Veille / attendre de nouveaux jeux »** est respecté : activé = attend de nouveaux jeux, désactivé = l'exécution se termine quand tout est fait.
+- **Actualisation auto (min)** recharge la bibliothèque Steam en arrière-plan pendant une exécution ; les nouveaux jeux rejoignent la file, les jeux en cours ne sont jamais interrompus (même en enregistrant les réglages).
+- **Nettoyage automatique des restes Steam** s'exécute désormais à la fin d'une exécution de temps de jeu ou de succès.
+- **Pipeline Free Packages :** Réclamer → Recharger → Succès → Temps de jeu → Boucle suit maintenant les 5 interrupteurs ; **Taille de lot** (0 = sans arrêt), **Pause entre requêtes** et **Cooldown (min)** remplacent les valeurs fixes ; la ligne d'info montre la raison et le compte à rebours entre les tours.
+- **Confirmations** avant de débloquer des succès, de réinitialiser la progression, de redémarrer Steam et de fermer l'application pendant que des jeux tournent.
+- **« Afficher la liste »** (onglets temps de jeu et succès) montre tous les jeux ouverts avec temps de jeu/durée ou succès restants et la durée totale estimée.
+- **« Tester la session »** dans les réglages Free Packages vérifie si les cookies de connexion Steam sont encore valides.
+- **Tests :** 10 nouveaux tests (`run_control_test.dart`) plus des contrôles d'interface pour la liste et la confirmation.
+
 ## [2.3.1] – 2026-12-15
 
 ### Corrections – liste Free Packages : succès, tri, raison de pause, noms, AppID et sélection

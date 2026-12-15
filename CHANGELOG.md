@@ -2,6 +2,19 @@
 
 All notable changes to this project are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [2.4.0] – 2026-12-15
+
+### Fixed – Flutter: settings that were only saved now really work (pipeline, batch, pauses, standby, auto-refresh, cleanup) + safety questions, "Show list" & "Test session"
+- **Playtime queue keeps going:** When games finish, the next queued games start automatically until the queue is empty (before, the run could stop after the first round). Games that already reached the target are marked done instead of starting an endless run.
+- **"Standby / wait for new games"** is now respected: on = wait for new games, off = the run ends when everything is done.
+- **Auto-Refresh (min.)** reloads the Steam library in the background during a run; new games join the queue, running games are never interrupted (also when saving settings during a run).
+- **Clean up Steam leftovers automatically** now runs after a playtime or achievements run ends.
+- **Free Packages pipeline:** Claim → Reload → Achievements → Playtime → Endless loop now follows the 5 pipeline switches; **Batch size** (0 = non-stop), **Pause between requests** and **Cooldown (min.)** are used instead of fixed values; the info line shows the reason and countdown between rounds.
+- **Safety questions** before unlocking achievements, resetting progress, restarting Steam and closing the app while games are running.
+- **"Show list"** (playtime and achievements tab) shows every open game with playtime/run time or open achievements and the estimated total duration.
+- **"Test session"** in the Free Packages settings checks whether the Steam login cookies are still valid.
+- **Tests:** 10 new tests (`run_control_test.dart`) plus UI checks for the list dialog and the safety question.
+
 ## [2.3.1] – 2026-12-15
 
 ### Fixed – Free Packages list: achievement counts, sorting, pause reasons, names, AppID & selection
