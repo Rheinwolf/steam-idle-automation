@@ -16,8 +16,12 @@ import 'package:steam_idle_preview/core/steam_login.dart';
 import 'package:steam_idle_preview/core/vdf_reader.dart';
 import 'package:steam_idle_preview/main.dart';
 import 'package:steam_idle_preview/models.dart';
+import 'package:steam_idle_preview/core/l10n.dart';
 
 void main() {
+  // The UI is tested in German (source language); see l10n_test.dart for English.
+  L10n.debugLocaleOverride = 'de_DE';
+  L10n.setLanguage('');
   group('Historical Bug Regression Tests (Pure Dart Core)', () {
     test('32-slot Steam pool isolates idle & achievements and caps at 32', () {
       final pool = SteamSlotPool(maxSlots: 32);

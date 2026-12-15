@@ -4,6 +4,7 @@ import 'dart:math' as math;
 
 import '../models.dart';
 import 'config_store.dart';
+import 'l10n.dart';
 
 class EtaResult {
   const EtaResult({
@@ -94,10 +95,10 @@ class EtaEngine {
 
   EtaResult estimatePlaytime(List<PreviewGame> games, AppConfig cfg, int parallel) {
     if (isEndlessPlaytime(cfg)) {
-      return const EtaResult(
+      return EtaResult(
         seconds: 0,
-        label: '∞ (Endlos)',
-        subLabel: 'Beide Limits aus',
+        label: tr('∞ (Endlos)'),
+        subLabel: tr('Beide Limits aus'),
         endless: true,
       );
     }
@@ -107,7 +108,7 @@ class EtaEngine {
         .where((s) => s > 0)
         .toList();
     if (todo.isEmpty) {
-      return const EtaResult(seconds: 0, label: 'Fertig', subLabel: '0 offen');
+      return EtaResult(seconds: 0, label: tr('Fertig'), subLabel: tr('0 offen'));
     }
     // Greedy min-heap parallel lane scheduling simulation (exact!)
     final lanes = List<double>.filled(parallel.clamp(1, 32), 0.0);
@@ -122,7 +123,7 @@ class EtaEngine {
     return EtaResult(
       seconds: totalSec,
       label: formatDuration(totalSec),
-      subLabel: 'Exakt (${todo.length} Spiele)',
+      subLabel: tr('Exakt ({0} Spiele)', [todo.length]),
     );
   }
 
@@ -131,7 +132,7 @@ class EtaEngine {
         .where((g) => g.hasOpenAchievements && g.state != GameRunState.excluded && g.state != GameRunState.done)
         .toList();
     if (open.isEmpty) {
-      return const EtaResult(seconds: 0, label: 'Fertig', subLabel: '0 offen');
+      return EtaResult(seconds: 0, label: tr('Fertig'), subLabel: tr('0 offen'));
     }
     var totalWorkSec = 0.0;
     for (final g in open) {
@@ -144,26 +145,26 @@ class EtaEngine {
       }
     }
     final sec = totalWorkSec / parallel.clamp(1, 32);
-    final precision = achGamesSampled >= 5 ? 'Kalibriert' : 'Schätzung';
+    final precision = achGamesSampled >= 5 ? tr('Kalibriert') : tr('Schätzung');
     return EtaResult(
       seconds: sec,
       label: '~${formatDuration(sec)}',
-      subLabel: '$precision (${open.length} Spiele)',
+      subLabel: tr('{0} ({1} Spiele)', [precision, open.length]),
     );
   }
 
   EtaResult estimateFreePackages(int remainingWaiting) {
     if (remainingWaiting <= 0) {
-      return const EtaResult(seconds: 0, label: 'Fertig', subLabel: '0 offen');
+      return EtaResult(seconds: 0, label: tr('Fertig'), subLabel: tr('0 offen'));
     }
     // Steam enforces a hard 50 free licenses / 60 min rolling cap (~45/h effective rhythm).
     // Blend observed rhythm once we have >= 1h of runtime, capped safely at 50/h.
     var perHour = 45.0;
-    var precision = 'Richtwert (~45/h)';
+    var precision = tr('Richtwert (~45/h)');
     if (freeActiveSeconds >= 3600 && freeClaimedTotal >= 15) {
       final observed = (freeClaimedTotal / (freeActiveSeconds / 3600.0)).clamp(5.0, 50.0);
       perHour = observed;
-      precision = 'Gelernt (~${observed.toStringAsFixed(0)}/h)';
+      precision = tr('Gelernt (~{0}/h)', [observed.toStringAsFixed(0)]);
     }
     final sec = (remainingWaiting / perHour) * 3600.0;
     return EtaResult(

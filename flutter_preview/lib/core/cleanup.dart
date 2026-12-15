@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'l10n.dart';
 
 class CleanupResult {
   const CleanupResult({
@@ -113,15 +114,15 @@ class SteamCleanupService {
 
   static Future<({bool ok, String message})> restartSteam({String customSteamPath = ''}) async {
     if (!Platform.isWindows) {
-      return (ok: false, message: 'Steam-Neustart aktuell nur unter Windows unterstützt.');
+      return (ok: false, message: tr('Steam-Neustart aktuell nur unter Windows unterstützt.'));
     }
     final steamDir = await findSteamDir(customSteamPath: customSteamPath);
     if (steamDir == null) {
-      return (ok: false, message: 'Steam-Ordner nicht gefunden.');
+      return (ok: false, message: tr('Steam-Ordner nicht gefunden.'));
     }
     final steamExe = File('${steamDir.path}${Platform.pathSeparator}steam.exe');
     if (!await steamExe.exists()) {
-      return (ok: false, message: 'steam.exe nicht gefunden.');
+      return (ok: false, message: tr('steam.exe nicht gefunden.'));
     }
 
     try {
@@ -135,9 +136,9 @@ class SteamCleanupService {
         }
       }
       await Process.start(steamExe.path, const [], mode: ProcessStartMode.detached);
-      return (ok: true, message: 'Steam wurde sauber neu gestartet.');
+      return (ok: true, message: tr('Steam wurde sauber neu gestartet.'));
     } catch (e) {
-      return (ok: false, message: 'Steam-Neustart fehlgeschlagen: $e');
+      return (ok: false, message: tr('Steam-Neustart fehlgeschlagen: {0}', [e]));
     }
   }
 
