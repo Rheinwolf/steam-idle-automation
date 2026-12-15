@@ -2,6 +2,14 @@
 
 All notable changes to this project are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [2.6.0] – 2026-12-15
+
+### Added – Flutter app in English and German with a language switch
+- **Language switch** in Settings › Themes: *Automatic (system)*, *Deutsch* or *English*. The change applies immediately, no restart needed, and is saved as `language` in `config.json` (same key as the Python app).
+- **Automatic** follows the system language like the Python app: German system → German, any other language → English.
+- **Everything translated:** about 430 texts – menus, buttons, tables, dialogs, messages, status lines, explanation texts and the pros & cons window. Package statuses that were stored in German and live Store scan messages are shown in the chosen language, too.
+- **Tests:** 6 new tests (`l10n_test.dart`), including the whole app in English across all tabs without layout overflows and switching back to German in the settings.
+
 ## [2.5.0] – 2026-12-15
 
 ### Added – Flutter: right-click menus, full skipped list, explanation texts, own data folder & Store scan order

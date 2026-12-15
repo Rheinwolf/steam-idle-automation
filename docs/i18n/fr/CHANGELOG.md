@@ -4,6 +4,14 @@
 
 Toutes les modifications notables de ce projet sont documentées dans ce fichier. Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le projet utilise le [versionnage sémantique](https://semver.org/lang/fr/).
 
+## [2.6.0] – 2026-12-15
+
+### Ajouté – app Flutter en anglais et en allemand avec choix de la langue
+- **Choix de la langue** dans Paramètres › Thèmes : *Automatique (système)*, *Deutsch* ou *English*. Le changement s'applique immédiatement, sans redémarrage, et est enregistré comme `language` dans `config.json` (même clé que l'app Python).
+- **Automatique** suit la langue du système comme l'app Python : système allemand → allemand, toute autre langue → anglais.
+- **Tout est traduit :** environ 430 textes – menus, boutons, tableaux, dialogues, messages, lignes d'état, textes explicatifs et la fenêtre avantages/inconvénients. Les statuts de paquets enregistrés en allemand et les messages du scan du Store s'affichent aussi dans la langue choisie.
+- **Tests :** 6 nouveaux tests (`l10n_test.dart`), dont toute l'app en anglais sur tous les onglets sans débordement et le retour à l'allemand dans les paramètres.
+
 ## [2.5.0] – 2026-12-15
 
 ### Ajouté – Flutter : menus contextuels, liste complète des ignorés, textes explicatifs, dossier de données personnalisé et ordre du scan Store

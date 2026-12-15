@@ -4,6 +4,14 @@
 
 Alle noemenswaardige wijzigingen in dit project worden in dit bestand vastgelegd. Het formaat volgt [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/) en het project gebruikt [Semantic Versioning](https://semver.org/lang/nl/).
 
+## [2.6.0] – 2026-12-15
+
+### Toegevoegd – Flutter-app in het Engels en Duits met taalkeuze
+- **Taalkeuze** onder Instellingen › Thema's: *Automatisch (systeem)*, *Deutsch* of *English*. De wijziging geldt meteen, zonder herstart, en wordt opgeslagen als `language` in `config.json` (zelfde sleutel als de Python-app).
+- **Automatisch** volgt de systeemtaal zoals de Python-app: Duits systeem → Duits, elke andere taal → Engels.
+- **Alles vertaald:** ongeveer 430 teksten – menu's, knoppen, tabellen, dialogen, meldingen, statusregels, uitlegteksten en het venster voor- en nadelen. Ook in het Duits opgeslagen pakketstatussen en de meldingen van de Store-scan verschijnen in de gekozen taal.
+- **Tests:** 6 nieuwe tests (`l10n_test.dart`), waaronder de hele app in het Engels over alle tabbladen zonder overlopen en terugschakelen naar Duits in de instellingen.
+
 ## [2.5.0] – 2026-12-15
 
 ### Toegevoegd – Flutter: rechtsklikmenu's, volledige lijst overgeslagen, uitlegteksten, eigen gegevensmap en volgorde van de Store-scan

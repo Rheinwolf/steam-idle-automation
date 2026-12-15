@@ -12,6 +12,7 @@ import 'core/cover_cache.dart';
 import 'core/debug_log.dart';
 import 'core/eta.dart';
 import 'core/free_packages.dart';
+import 'core/l10n.dart';
 import 'core/run_control.dart';
 import 'core/scheduler.dart';
 import 'core/steam_library.dart';
@@ -50,7 +51,7 @@ class _SteamIdlePreviewAppState extends State<SteamIdlePreviewApp> {
     final palette = AppPalette.of(_preset);
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'Steam Idle Automation v2.3 — Flutter',
+      title: 'Steam Idle Automation',
       theme: palette.toThemeData(),
       home: PreviewShell(
         preset: _preset,
@@ -251,9 +252,9 @@ class _PreviewShellState extends State<PreviewShell>
         _workerMgr.activeCountForOwner('achievements') > 0;
     if (!busy || !mounted) return AppExitResponse.exit;
     final ok = await _confirm(
-      title: 'Wirklich beenden?',
-      message: 'Es laufen noch Spiele bzw. Durchläufe. Alles stoppen und die App schließen?',
-      okLabel: 'Stoppen & beenden',
+      title: tr('Wirklich beenden?'),
+      message: tr('Es laufen noch Spiele bzw. Durchläufe. Alles stoppen und die App schließen?'),
+      okLabel: tr('Stoppen & beenden'),
       danger: true,
     );
     if (!ok) return AppExitResponse.cancel;
@@ -265,7 +266,7 @@ class _PreviewShellState extends State<PreviewShell>
   Future<bool> _confirm({
     required String title,
     required String message,
-    String okLabel = 'Fortfahren',
+    String okLabel = '',
     bool danger = false,
   }) async {
     final p = AppPalette.of(widget.preset);
@@ -285,7 +286,7 @@ class _PreviewShellState extends State<PreviewShell>
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(false),
-            child: Text('Abbrechen', style: TextStyle(color: p.muted)),
+            child: Text(tr('Abbrechen'), style: TextStyle(color: p.muted)),
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(
@@ -293,7 +294,7 @@ class _PreviewShellState extends State<PreviewShell>
               foregroundColor: p.bg,
             ),
             onPressed: () => Navigator.of(ctx).pop(true),
-            child: Text(okLabel, style: const TextStyle(fontWeight: FontWeight.w800)),
+            child: Text(okLabel.isEmpty ? tr('Fortfahren') : okLabel, style: const TextStyle(fontWeight: FontWeight.w800)),
           ),
         ],
       ),
@@ -411,9 +412,50 @@ class _PreviewShellState extends State<PreviewShell>
     await _refreshCoverStats();
     _showToast(
       forceAll
-          ? '🔄 Alle Cover-Bilder im Cache werden frisch neu geladen!'
-          : '🔄 Bilder-Cache erneuert ($retried hängende/fehlgeschlagene Bilder werden neu geladen).',
+          ? tr('🔄 Alle Cover-Bilder im Cache werden frisch neu geladen!')
+          : tr('🔄 Bilder-Cache erneuert ({0} hängende/fehlgeschlagene Bilder werden neu geladen).', [retried]),
     );
+  }
+
+  /// Language row (Settings › Themes card). Switches the UI immediately and
+  /// stores the choice in config.json – same "language" key as the Python app.
+  Widget _languagePicker(AppPalette p) {
+    return Wrap(
+      spacing: 8,
+      runSpacing: 8,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      children: [
+        Text(tr('🌐 Sprache:'), style: TextStyle(color: p.text, fontSize: 12.5, fontWeight: FontWeight.w700)),
+        for (final lg in [
+          ('', tr('Automatisch (System)')),
+          for (final e in L10n.languageNames.entries) (e.key, e.value),
+        ])
+          InkWell(
+            key: ValueKey('lang_${lg.$1.isEmpty ? 'auto' : lg.$1}'),
+            borderRadius: BorderRadius.circular(10),
+            onTap: () => _setLanguage(lg.$1),
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+              decoration: BoxDecoration(
+                color: _language == lg.$1 ? p.accent.withValues(alpha: 0.2) : p.surface,
+                borderRadius: BorderRadius.circular(10),
+                border: Border.all(color: _language == lg.$1 ? p.accent : p.cardBorder),
+              ),
+              child: Text(lg.$2,
+                  style: TextStyle(color: _language == lg.$1 ? p.accent : p.muted, fontSize: 11.5, fontWeight: FontWeight.w600)),
+            ),
+          ),
+      ],
+    );
+  }
+
+  void _setLanguage(String code) {
+    setState(() {
+      _language = code;
+      L10n.setLanguage(code);
+    });
+    unawaited(ConfigStore.savePatch({'language': code}));
+    _showToast(tr('🌐 Sprache umgestellt: {0}', [L10n.languageNames[L10n.language] ?? L10n.language]));
   }
 
   void _showToast(String msg) {
@@ -460,7 +502,7 @@ class _PreviewShellState extends State<PreviewShell>
 
   Future<void> _copyToClipboard(String text, String label) async {
     await Clipboard.setData(ClipboardData(text: text));
-    _showToast('📋 $label kopiert: $text');
+    _showToast(tr('📋 {0} kopiert: {1}', [label, text]));
   }
 
   /// Right-click menu for a game (playtime or achievements table), like the
@@ -469,18 +511,18 @@ class _PreviewShellState extends State<PreviewShell>
     final running = g.state == GameRunState.running;
     final items = <PopupMenuEntry<String>>[
       if (achievements) ...[
-        _ctxItem('ach_now', Icons.emoji_events_rounded, 'Achievements jetzt freischalten',
+        _ctxItem('ach_now', Icons.emoji_events_rounded, tr('Achievements jetzt freischalten'),
             enabled: g.hasOpenAchievements && !_slotPool.isRunning(g.appid)),
-        if (g.achCheckedProtected) _ctxItem('ach_requeue', Icons.replay_rounded, 'Wieder in die Achievement-Liste'),
+        if (g.achCheckedProtected) _ctxItem('ach_requeue', Icons.replay_rounded, tr('Wieder in die Achievement-Liste')),
       ] else ...[
         _ctxItem('idle', running ? Icons.stop_rounded : Icons.play_arrow_rounded,
-            running ? 'Spielzeit für dieses Spiel stoppen' : 'Jetzt idlen (Spielzeit sofort starten)',
+            running ? tr('Spielzeit für dieses Spiel stoppen') : tr('Jetzt idlen (Spielzeit sofort starten)'),
             enabled: g.state != GameRunState.excluded),
-        if (g.state == GameRunState.done) _ctxItem('requeue', Icons.replay_rounded, 'Wieder in die Warteschlange'),
+        if (g.state == GameRunState.done) _ctxItem('requeue', Icons.replay_rounded, tr('Wieder in die Warteschlange')),
       ],
       const PopupMenuDivider(),
-      _ctxItem('store', Icons.public_rounded, 'Steam-Seite öffnen'),
-      _ctxItem('copy', Icons.copy_rounded, 'AppID ${g.appid} kopieren'),
+      _ctxItem('store', Icons.public_rounded, tr('Steam-Seite öffnen')),
+      _ctxItem('copy', Icons.copy_rounded, tr('AppID {0} kopieren', [g.appid])),
     ];
     final choice = await _showCtxMenu(pos, items);
     if (!mounted || choice == null) return;
@@ -493,13 +535,12 @@ class _PreviewShellState extends State<PreviewShell>
           _doneIds.remove(g.appid);
         });
         if (_usingRealSteam) await ConfigStore.saveIdSet('done.json', _doneIds);
-        _showToast('↻ ${g.name} wieder in der Warteschlange.');
+        _showToast(tr('↻ {0} wieder in der Warteschlange.', [g.name]));
       case 'ach_now':
         final ok = await _confirm(
-          title: 'Achievements freischalten?',
-          message: 'Alle offenen Achievements von „${g.name}“ jetzt freischalten? '
-              'Das sieht man auf deinem Steam-Profil und es ist kaum rückgängig zu machen.',
-          okLabel: 'Ja, freischalten',
+          title: tr('Achievements freischalten?'),
+          message: tr('Alle offenen Achievements von „{0}“ jetzt freischalten? Das sieht man auf deinem Steam-Profil und es ist kaum rückgängig zu machen.', [g.name]),
+          okLabel: tr('Ja, freischalten'),
           danger: true,
         );
         if (ok) await _unlockSingleGameAch(g);
@@ -509,7 +550,7 @@ class _PreviewShellState extends State<PreviewShell>
           _achDoneIds.remove(g.appid);
         });
         if (_usingRealSteam) await ConfigStore.saveIdSet('achievements_done.json', _achDoneIds);
-        _showToast('↻ ${g.name} wieder in der Achievement-Liste.');
+        _showToast(tr('↻ {0} wieder in der Achievement-Liste.', [g.name]));
       case 'store':
         _openSteamStore(g.appid);
       case 'copy':
@@ -524,16 +565,16 @@ class _PreviewShellState extends State<PreviewShell>
     final idText = pkg.appid > 0 ? '${pkg.appid}' : '${pkg.subid}';
     final idLabel = pkg.appid > 0 ? 'AppID' : 'SubID';
     final items = <PopupMenuEntry<String>>[
-      _ctxItem('claim', Icons.card_giftcard_rounded, 'Jetzt hinzufügen',
+      _ctxItem('claim', Icons.card_giftcard_rounded, tr('Jetzt hinzufügen'),
           enabled: pkg.state == FreePkgState.waiting || pkg.state == FreePkgState.cooldown),
       const PopupMenuDivider(),
       if (skipped)
-        _ctxItem('unskip', Icons.lock_open_rounded, 'Nicht mehr überspringen')
+        _ctxItem('unskip', Icons.lock_open_rounded, tr('Nicht mehr überspringen'))
       else
-        _ctxItem('skip', Icons.block_rounded, 'Überspringen', enabled: pkg.state != FreePkgState.claimed),
+        _ctxItem('skip', Icons.block_rounded, tr('Überspringen'), enabled: pkg.state != FreePkgState.claimed),
       const PopupMenuDivider(),
-      _ctxItem('store', Icons.public_rounded, 'Steam-Seite öffnen'),
-      _ctxItem('copy', Icons.copy_rounded, '$idLabel $idText kopieren'),
+      _ctxItem('store', Icons.public_rounded, tr('Steam-Seite öffnen')),
+      _ctxItem('copy', Icons.copy_rounded, tr('{0} {1} kopieren', [idLabel, idText])),
     ];
     final choice = await _showCtxMenu(pos, items);
     if (!mounted || choice == null) return;
@@ -562,7 +603,7 @@ class _PreviewShellState extends State<PreviewShell>
       pkg.state = FreePkgState.waiting;
       pkg.detail = 'Entsperrt – bereit';
     });
-    if (!quiet) _showToast('↻ ${pkg.name} wieder freigegeben!');
+    if (!quiet) _showToast(tr('↻ {0} wieder freigegeben!', [pkg.name]));
   }
 
   String get _dataDir =>
@@ -579,7 +620,7 @@ class _PreviewShellState extends State<PreviewShell>
     } else {
       unawaited(Process.run('xdg-open', [url]));
     }
-    _showToast('🌐 Öffne Steam Store …');
+    _showToast(tr('🌐 Öffne Steam Store …'));
   }
 
   Future<void> _loadRealSteamLibrary({bool silentIfEmpty = false}) async {
@@ -596,7 +637,7 @@ class _PreviewShellState extends State<PreviewShell>
         logFilePath:
             '${userState.config.dataDirPath}${Platform.pathSeparator}steam_idle.log',
         level: userState.config.debugLogLevel,
-        appVersion: '2.5.0',
+        appVersion: '2.6.0',
         settingsSummary: userState.config.formatSafeSummary(),
       );
       CoverCache.instance.configure(
@@ -661,6 +702,7 @@ class _PreviewShellState extends State<PreviewShell>
           _storageMode = ptrMode;
           _customDataDirCtrl.text = ptrCustom;
           _language = userState.config.language;
+          L10n.setLanguage(_language);
           _coverStats = covSt;
           _logFileSize = sz;
           _includeGames = userState.config.includeGames;
@@ -717,8 +759,8 @@ class _PreviewShellState extends State<PreviewShell>
         _syncAmbientController();
         _showToast(
           freeRes.packages.isNotEmpty
-              ? '📂 ${res.sourceLabel} + ${freeRes.packages.length} Free Packages geladen!'
-              : '📂 ${res.sourceLabel} geladen!',
+              ? tr('📂 {0} + {1} Free Packages geladen!', [res.sourceLabel, freeRes.packages.length])
+              : tr('📂 {0} geladen!', [res.sourceLabel]),
         );
         // Background-enrich cached Free Packages whose achievement count is still
         // unknown (works with AND without API key – keyless public fallback).
@@ -753,7 +795,7 @@ class _PreviewShellState extends State<PreviewShell>
               ).whenComplete(() {
                 if (mounted) {
                   setState(() => _loadingAchStats = false);
-                  _addLog('🏆 Echte Achievement-Zahlen für $_achLoadedCount Spiele geladen.');
+                  _addLog(tr('🏆 Echte Achievement-Zahlen für {0} Spiele geladen.', [_achLoadedCount]));
                 }
               }),
             );
@@ -762,7 +804,7 @@ class _PreviewShellState extends State<PreviewShell>
       } else {
         setState(() => _loadingSteam = false);
         if (!silentIfEmpty) {
-          _showToast('ℹ️ Keine lokale Steam-Bibliothek gefunden – Demo aktiv.');
+          _showToast(tr('ℹ️ Keine lokale Steam-Bibliothek gefunden – Demo aktiv.'));
         }
       }
     } catch (_) {
@@ -777,7 +819,7 @@ class _PreviewShellState extends State<PreviewShell>
         _librarySourceLabel = 'Demo-Bibliothek';
         _games = buildDemoGames();
       });
-      _showToast('🎮 Zurück zu Demo-Spielen gewechselt.');
+      _showToast(tr('🎮 Zurück zu Demo-Spielen gewechselt.'));
       return;
     }
     await _loadRealSteamLibrary();
@@ -957,7 +999,7 @@ class _PreviewShellState extends State<PreviewShell>
       unawaited(_pumpPlaytimeSlots());
     }
     if (status == 'error') {
-      _showToast('⚠ Steamworks App $appid ($owner): $detail');
+      _showToast(tr('⚠ Steamworks App {0} ({1}): {2}', [appid, owner, detail]));
     }
   }
 
@@ -970,7 +1012,7 @@ class _PreviewShellState extends State<PreviewShell>
       if (isRunning) {
         await _workerMgr.stopGame(g.appid);
         setState(() => g.state = GameRunState.queued);
-        _showToast('⏹ ${g.name} gestoppt.');
+        _showToast(tr('⏹ {0} gestoppt.', [g.name]));
       } else {
         final ok = await _workerMgr.startGame(
           appid: g.appid,
@@ -982,9 +1024,9 @@ class _PreviewShellState extends State<PreviewShell>
             g.state = GameRunState.running;
             _playtimeRunning = true;
           });
-          _showToast('▶ Steamworks live gestartet: ${g.name} (App ${g.appid})');
+          _showToast(tr('▶ Steamworks live gestartet: {0} (App {1})', [g.name, g.appid]));
         } else {
-          _showToast('⚠ Konnte ${g.name} nicht starten (32-Slot-Pool voll?).');
+          _showToast(tr('⚠ Konnte {0} nicht starten (32-Slot-Pool voll?).', [g.name]));
         }
       }
       return;
@@ -1006,7 +1048,7 @@ class _PreviewShellState extends State<PreviewShell>
           if (g.state == GameRunState.running) g.state = GameRunState.queued;
         }
       });
-      _showToast('⏹ Spielzeit gestoppt (Achievements bleiben unberührt).');
+      _showToast(tr('⏹ Spielzeit gestoppt (Achievements bleiben unberührt).'));
       unawaited(_afterRunCleanup());
       return;
     }
@@ -1067,7 +1109,7 @@ class _PreviewShellState extends State<PreviewShell>
       }
       if (!mounted || _disposed || !_playtimeRunning) return;
       if (started > 0) {
-        _showToast('▶ $started echte Steam-Spiele gestartet (32-Slot-Pool: ${_slotPool.activeCount}/32).');
+        _showToast(tr('▶ {0} echte Steam-Spiele gestartet (32-Slot-Pool: {1}/32).', [started, _slotPool.activeCount]));
       }
       final decision = RunControl.playtimeIdle(
         queuedLeft: _games.where((g) => g.state == GameRunState.queued).length,
@@ -1080,14 +1122,14 @@ class _PreviewShellState extends State<PreviewShell>
         case PlaytimeIdleDecision.standby:
           if (!_playtimeStandby) {
             setState(() => _playtimeStandby = true);
-            _showToast('⏸ Spielzeit im Standby – wartet automatisch auf neue Spiele (Stop beendet).');
+            _showToast(tr('⏸ Spielzeit im Standby – wartet automatisch auf neue Spiele (Stop beendet).'));
           }
         case PlaytimeIdleDecision.finished:
           setState(() {
             _playtimeRunning = false;
             _playtimeStandby = false;
           });
-          _showToast('✔ Spielzeit fertig – alle Spiele der Warteschlange abgearbeitet!');
+          _showToast(tr('✔ Spielzeit fertig – alle Spiele der Warteschlange abgearbeitet!'));
           unawaited(_afterRunCleanup());
       }
     } finally {
@@ -1130,11 +1172,11 @@ class _PreviewShellState extends State<PreviewShell>
           achDoneIds: _achDoneIds,
         );
       });
-      _addLog('🔄 $reason: Bibliothek aktualisiert (${res.games.length} Titel, +$added neu).');
-      if (added > 0) _showToast('🔄 $reason: $added neue Spiele gefunden und eingereiht.');
+      _addLog(tr('🔄 {0}: Bibliothek aktualisiert ({1} Titel, +{2} neu).', [reason, res.games.length, added]));
+      if (added > 0) _showToast(tr('🔄 {0}: {1} neue Spiele gefunden und eingereiht.', [reason, added]));
       return added;
     } catch (e) {
-      _addLog('⚠ $reason fehlgeschlagen: $e');
+      _addLog(tr('⚠ {0} fehlgeschlagen: {1}', [reason, e]));
       return 0;
     } finally {
       _liveRefreshBusy = false;
@@ -1149,10 +1191,10 @@ class _PreviewShellState extends State<PreviewShell>
     try {
       final res = await SteamCleanupService.cleanLeftovers(customSteamPath: _userConfig.steamPath);
       if (res.total > 0) {
-        _addLog('🧹 Auto-Cleanup: ${res.removedShaderDirs} Shader-Ordner + ${res.removedRegistryKeys} Registry-Reste entfernt.');
+        _addLog(tr('🧹 Auto-Cleanup: {0} Shader-Ordner + {1} Registry-Reste entfernt.', [res.removedShaderDirs, res.removedRegistryKeys]));
       }
     } catch (e) {
-      _addLog('⚠ Auto-Cleanup fehlgeschlagen: $e');
+      _addLog(tr('⚠ Auto-Cleanup fehlgeschlagen: {0}', [e]));
     }
   }
 
@@ -1161,12 +1203,12 @@ class _PreviewShellState extends State<PreviewShell>
     setState(() => _loginActive = true);
     final profileDir =
         '$_dataDir${Platform.pathSeparator}steam_login_profile';
-    _showToast('🔑 Öffne Steam Mini-Browser – bitte dort einloggen …');
+    _showToast(tr('🔑 Öffne Steam Mini-Browser – bitte dort einloggen …'));
     final res = await SteamMiniBrowserLogin.runLogin(
       profileDir: profileDir,
       oldSteamLoginSecure: _userConfig.freeSteamLoginSecure,
       isCancelled: () => _disposed,
-      onStatus: (m) => _addLog('Login: $m', tag: 'login'),
+      onStatus: (m) => _addLog('Login: ${trDyn(m)}', tag: 'login'),
     );
     if (!mounted) return;
     setState(() => _loginActive = false);
@@ -1184,9 +1226,9 @@ class _PreviewShellState extends State<PreviewShell>
         _userConfig.freeSessionId,
         _userConfig.freeSteamLoginSecure,
       ]);
-      _showToast('✔ Frische Steam-Web-Session gespeichert! Free Packages einsatzbereit.');
+      _showToast(tr('✔ Frische Steam-Web-Session gespeichert! Free Packages einsatzbereit.'));
     } else {
-      _showToast('⚠ ${res.message}');
+      _showToast('⚠ ${trDyn(res.message)}');
     }
   }
 
@@ -1198,18 +1240,16 @@ class _PreviewShellState extends State<PreviewShell>
       });
       // Strictly stop ONLY Achievements workers – NEVER disturb running Playtime!
       await _workerMgr.stopOwner('achievements');
-      _showToast('⏹ Achievements gestoppt (Spielzeit bleibt unberührt).');
+      _showToast(tr('⏹ Achievements gestoppt (Spielzeit bleibt unberührt).'));
       unawaited(_afterRunCleanup());
       return;
     }
     if (_canRunNativeSteamworks && !_freeRunning) {
-      final maxTxt = _userConfig.achievementsMax > 0 ? 'max. ${_userConfig.achievementsMax} pro Spiel' : 'alle pro Spiel';
+      final maxTxt = _userConfig.achievementsMax > 0 ? tr('max. {0} pro Spiel', [_userConfig.achievementsMax]) : tr('alle pro Spiel');
       final ok = await _confirm(
-        title: 'Achievements freischalten?',
-        message: 'Für jedes Spiel mit offenen Achievements werden diese freigeschaltet '
-            '($_achSlots parallel, $maxTxt, ${_userConfig.achievementsDelaySeconds.toStringAsFixed(1)} s Pause).\n\n'
-            'Das sieht man auf deinem Steam-Profil und es ist kaum rückgängig zu machen. Fortfahren?',
-        okLabel: 'Ja, freischalten',
+        title: tr('Achievements freischalten?'),
+        message: tr('Für jedes Spiel mit offenen Achievements werden diese freigeschaltet ({0} parallel, {1}, {2} s Pause).\n\nDas sieht man auf deinem Steam-Profil und es ist kaum rückgängig zu machen. Fortfahren?', [_achSlots, maxTxt, _userConfig.achievementsDelaySeconds.toStringAsFixed(1)]),
+        okLabel: tr('Ja, freischalten'),
         danger: true,
       );
       if (!ok) return;
@@ -1219,10 +1259,10 @@ class _PreviewShellState extends State<PreviewShell>
       _achStandby = false;
     });
     if (!_canRunNativeSteamworks) {
-      _showToast('🏆 Achievements-Demo gestartet.');
+      _showToast(tr('🏆 Achievements-Demo gestartet.'));
       return;
     }
-    _showToast('🏆 Echter Dart-FFI Achievements-Durchlauf gestartet ($_achSlots parallel)!');
+    _showToast(tr('🏆 Echter Dart-FFI Achievements-Durchlauf gestartet ({0} parallel)!', [_achSlots]));
     _lastAutoRefresh ??= DateTime.now();
     unawaited(_runRealAchLoop());
   }
@@ -1244,12 +1284,12 @@ class _PreviewShellState extends State<PreviewShell>
           if (_watchForNewGames) {
             if (mounted && !_achStandby) {
               setState(() => _achStandby = true);
-              _showToast('⏸ Achievements im Standby – wartet automatisch auf neue Spiele.');
+              _showToast(tr('⏸ Achievements im Standby – wartet automatisch auf neue Spiele.'));
             }
           } else {
             if (mounted) {
               setState(() => _achRunning = false);
-              _showToast('✔ Alle offenen Achievements abgearbeitet!');
+              _showToast(tr('✔ Alle offenen Achievements abgearbeitet!'));
             }
             unawaited(_afterRunCleanup());
             break;
@@ -1269,7 +1309,7 @@ class _PreviewShellState extends State<PreviewShell>
   Future<void> _toggleFreeAutoClaim() async {
     if (_freeRunning) {
       setState(() => _freeRunning = false);
-      _showToast('⏹ Free Packages Pipeline gestoppt.');
+      _showToast(tr('⏹ Free Packages Pipeline gestoppt.'));
       return;
     }
     setState(() {
@@ -1278,10 +1318,10 @@ class _PreviewShellState extends State<PreviewShell>
       _freeClaimPauseUntil = null;
     });
     if (!_usingRealSteam || !_userConfig.hasFreeSession) {
-      _showToast('🎁 Free Packages Demo gestartet (für Echtbetrieb bitte Steam-Login nutzen).');
+      _showToast(tr('🎁 Free Packages Demo gestartet (für Echtbetrieb bitte Steam-Login nutzen).'));
       return;
     }
-    _showToast('🚀 Echte Free Packages Auto-Claim-Pipeline gestartet!');
+    _showToast(tr('🚀 Echte Free Packages Auto-Claim-Pipeline gestartet!'));
     unawaited(_runRealFreeLoop());
   }
 
@@ -1315,7 +1355,7 @@ class _PreviewShellState extends State<PreviewShell>
     final secs = left.isNegative ? 0 : left.inSeconds;
     final mm = (secs ~/ 60).toString().padLeft(2, '0');
     final ss = (secs % 60).toString().padLeft(2, '0');
-    return '$_freeClaimPauseReason – nächster Versuch in $mm:$ss';
+    return tr('{0} – nächster Versuch in {1}:{2}', [_freeClaimPauseReason, mm, ss]);
   }
 
   int get _liveFreeBatchSize =>
@@ -1353,12 +1393,11 @@ class _PreviewShellState extends State<PreviewShell>
       if (!_freeRunning || _disposed) break;
       if (!_pipelineLoop) {
         if (mounted) setState(() => _freeRunning = false);
-        _showToast('🎁 Free Packages Pipeline fertig (Runde $round, ohne Endlos-Schleife).');
+        _showToast(tr('🎁 Free Packages Pipeline fertig (Runde {0}, ohne Endlos-Schleife).', [round]));
         break;
       }
       await _freeClaimPause(
-        '🔁 Pipeline-Runde $round fertig – nächste Runde startet automatisch '
-        '(Einstellung „Cooldown“: $_liveFreeCooldownMinutes Min.)',
+        tr('🔁 Pipeline-Runde {0} fertig – nächste Runde startet automatisch (Einstellung „Cooldown“: {1} Min.)', [round, _liveFreeCooldownMinutes]),
         RunControl.cooldown(_liveFreeCooldownMinutes),
       );
     }
@@ -1374,11 +1413,11 @@ class _PreviewShellState extends State<PreviewShell>
     if (_pipelineReload && _usingRealSteam) {
       if (mounted) {
         setState(() {
-          _freeClaimPauseReason = '🔄 Pipeline: lade Steam-Bibliothek neu …';
+          _freeClaimPauseReason = tr('🔄 Pipeline: lade Steam-Bibliothek neu …');
           _freeClaimPauseUntil = null;
         });
       }
-      await _refreshLibraryLive(reason: 'Pipeline');
+      await _refreshLibraryLive(reason: tr('Pipeline'));
       if (mounted) setState(() => _freeClaimPauseReason = '');
     }
     if (!_freeRunning || _disposed) return;
@@ -1407,7 +1446,7 @@ class _PreviewShellState extends State<PreviewShell>
         });
         final fresh = await ConfigStore.loadReadOnly();
         if (mounted) setState(() => _userConfig = fresh.config);
-        _showToast('🔄 Steam-Session automatisch im Hintergrund erneuert – mache weiter!');
+        _showToast(tr('🔄 Steam-Session automatisch im Hintergrund erneuert – mache weiter!'));
         pkg.state = FreePkgState.waiting;
         return 'next';
       }
@@ -1415,11 +1454,11 @@ class _PreviewShellState extends State<PreviewShell>
         setState(() {
           _freeRunning = false;
           _freeClaimPauseReason =
-              '🔑 Auto-Claim gestoppt: Steam-Login abgelaufen – bitte oben auf „Steam-Login“ klicken.';
+              tr('🔑 Auto-Claim gestoppt: Steam-Login abgelaufen – bitte oben auf „Steam-Login“ klicken.');
           _freeClaimPauseUntil = null;
         });
       }
-      _showToast('🔑 Steam-Web-Session abgelaufen – bitte neu einloggen.');
+      _showToast(tr('🔑 Steam-Web-Session abgelaufen – bitte neu einloggen.'));
       return 'stop';
     }
 
@@ -1453,7 +1492,7 @@ class _PreviewShellState extends State<PreviewShell>
           category: 'rejected',
         );
         if (mounted) setState(() {});
-        _showToast('↷ ${pkg.name} nach $_maxItemRejections× Ablehnung automatisch übersprungen.');
+        _showToast(tr('↷ {0} nach {1}× Ablehnung automatisch übersprungen.', [pkg.name, _maxItemRejections]));
         return 'next';
       }
       if (!decision.isRealCooldown) {
@@ -1465,11 +1504,10 @@ class _PreviewShellState extends State<PreviewShell>
           ? Duration(seconds: _cooldownProbeSeconds)
           : RunControl.cooldown(_liveFreeCooldownMinutes);
       _showToast(_cooldownProbeEnabled
-          ? '⏳ Echter 50/Std.-Cooldown erkannt – prüfe automatisch alle $_cooldownProbeSeconds s …'
-          : '⏳ Echter 50/Std.-Cooldown erkannt – warte $_liveFreeCooldownMinutes Min. …');
+          ? tr('⏳ Echter 50/Std.-Cooldown erkannt – prüfe automatisch alle {0} s …', [_cooldownProbeSeconds])
+          : tr('⏳ Echter 50/Std.-Cooldown erkannt – warte {0} Min. …', [_liveFreeCooldownMinutes]));
       await _freeClaimPause(
-        '⏳ Auto-Claim pausiert: Steam erlaubt nur ca. 50 neue Gratis-Lizenzen pro Stunde '
-        '(Limit erreicht bei „${pkg.name}“)',
+        tr('⏳ Auto-Claim pausiert: Steam erlaubt nur ca. 50 neue Gratis-Lizenzen pro Stunde (Limit erreicht bei „{0}“)', [pkg.name]),
         waitFor,
       );
       pkg.state = FreePkgState.waiting;
@@ -1511,7 +1549,7 @@ class _PreviewShellState extends State<PreviewShell>
     if (_playtimeRunning) {
       Timer(const Duration(milliseconds: 2500), () => unawaited(_pumpPlaytimeSlots()));
     }
-    _showToast('⚡ Echtzeit-Sync: ${pkg.name} direkt an Spielzeit & Achievements gesendet!');
+    _showToast(tr('⚡ Echtzeit-Sync: {0} direkt an Spielzeit & Achievements gesendet!', [pkg.name]));
   }
 
   Future<void> _manualSkipFreePackage(PreviewFreePackage pkg) async {
@@ -1528,7 +1566,7 @@ class _PreviewShellState extends State<PreviewShell>
         category: 'manual',
       );
     }
-    _showToast('↷ ${pkg.name} manuell übersprungen.');
+    _showToast(tr('↷ {0} manuell übersprungen.', [pkg.name]));
   }
 
   void _onSimTick() {
@@ -1559,7 +1597,7 @@ class _PreviewShellState extends State<PreviewShell>
           final target = sorted.first;
           target.achUnlocked = math.min(target.achTotal, target.achUnlocked + 1);
           if (_tickCount % 2 == 0) {
-            _showToast('🏆 ${target.name}: ${target.achUnlocked}/${target.achTotal} freigeschaltet!');
+            _showToast(tr('🏆 {0}: {1}/{2} freigeschaltet!', [target.name, target.achUnlocked, target.achTotal]));
           }
         }
       }
@@ -1572,7 +1610,7 @@ class _PreviewShellState extends State<PreviewShell>
           _claimFreePackage(next.first, fromAuto: true);
         } else {
           _freeRunning = false;
-          _showToast('🎁 Alle sichtbaren Free Packages verarbeitet!');
+          _showToast(tr('🎁 Alle sichtbaren Free Packages verarbeitet!'));
         }
       }
     });
@@ -1619,18 +1657,18 @@ class _PreviewShellState extends State<PreviewShell>
               }
             }
           });
-          _showToast('🏆 ${g.name}: +$newly neu ($u/$t)');
+          _showToast(tr('🏆 {0}: +{1} neu ({2}/{3})', [g.name, newly, u, t]));
         },
       );
       if (ok) {
-        _addLog('🏆 Dart-FFI Achievements gestartet für ${g.name} (App ${g.appid})', tag: 'ach');
+        _addLog(tr('🏆 Dart-FFI Achievements gestartet für {0} (App {1})', [g.name, g.appid]), tag: 'ach');
       }
       return;
     }
     setState(() {
       g.achUnlocked = math.min(g.achTotal > 0 ? g.achTotal : 10, g.achUnlocked + 3);
     });
-    _showToast('🏆 ${g.name}: +3 Achievements (Demo)!');
+    _showToast(tr('🏆 {0}: +3 Achievements (Demo)!', [g.name]));
   }
 
   Future<String> _claimFreePackage(PreviewFreePackage pkg, {bool fromAuto = false}) async {
@@ -1804,7 +1842,7 @@ class _PreviewShellState extends State<PreviewShell>
       if (mounted) {
         setState(() => _enrichingFreeAch = false);
         if (enrichedTotal > 0) {
-          _addLog('🏆 Free Packages: Achievement-Zahlen für $enrichedTotal Pakete ergänzt.');
+          _addLog(tr('🏆 Free Packages: Achievement-Zahlen für {0} Pakete ergänzt.', [enrichedTotal]));
         }
       }
     }
@@ -1973,12 +2011,12 @@ class _PreviewShellState extends State<PreviewShell>
             ],
           ),
           const SizedBox(height: 18),
-          _navItem(p, NavTab.playtime, Icons.timer_rounded, 'Spielzeit', _games.length, _playtimeRunning),
+          _navItem(p, NavTab.playtime, Icons.timer_rounded, tr('Spielzeit'), _games.length, _playtimeRunning),
           _navItem(
             p,
             NavTab.achievements,
             Icons.emoji_events_rounded,
-            'Achievements',
+            tr('Achievements'),
             _games.where((g) => g.hasOpenAchievements).length,
             _achRunning,
           ),
@@ -1986,7 +2024,7 @@ class _PreviewShellState extends State<PreviewShell>
             p,
             NavTab.freePackages,
             Icons.card_giftcard_rounded,
-            'Free Packages',
+            tr('Free Packages'),
             _freePackages.where((x) => x.state == FreePkgState.waiting).length,
             _freeRunning,
           ),
@@ -1994,7 +2032,7 @@ class _PreviewShellState extends State<PreviewShell>
           Divider(color: p.cardBorder),
           const SizedBox(height: 6),
           _navItem(p, NavTab.logs, Icons.terminal_rounded, 'Live-Log', _logs.length, false),
-          _navItem(p, NavTab.settings, Icons.palette_rounded, 'Themes & Settings', null, false),
+          _navItem(p, NavTab.settings, Icons.palette_rounded, tr('Themes & Settings'), null, false),
           const Spacer(),
           // Compact 32-Slot Steam Pool
           Container(
@@ -2039,10 +2077,10 @@ class _PreviewShellState extends State<PreviewShell>
                 const SizedBox(height: 5),
                 Text(
                   totalSlots > 32
-                      ? '⛔ Über 32er-Steam-Limit!'
+                      ? tr('⛔ Über 32er-Steam-Limit!')
                       : (totalSlots == 32
-                          ? '⚠ Voll: Echte Spiele ohne Zeit!'
-                          : '$_playtimeSlots Idle + $_achSlots Ach (${32 - totalSlots} frei)'),
+                          ? tr('⚠ Voll: Echte Spiele ohne Zeit!')
+                          : tr('{0} Idle + {1} Ach ({2} frei)', [_playtimeSlots, _achSlots, 32 - totalSlots])),
                   style: TextStyle(
                     color: totalSlots >= 32 ? poolColor : p.muted,
                     fontSize: 10.5,
@@ -2071,8 +2109,8 @@ class _PreviewShellState extends State<PreviewShell>
               ),
               label: Text(
                 _loadingSteam
-                    ? 'Lade Bibliothek…'
-                    : (_usingRealSteam ? 'Demo-Daten' : 'Echte Bibliothek'),
+                    ? tr('Lade Bibliothek…')
+                    : (_usingRealSteam ? tr('Demo-Daten') : tr('Echte Bibliothek')),
                 style: const TextStyle(fontSize: 11.5, fontWeight: FontWeight.w600),
               ),
             ),
@@ -2167,7 +2205,7 @@ class _PreviewShellState extends State<PreviewShell>
               onChanged: (v) => setState(() => _search = v),
               style: TextStyle(color: p.text, fontSize: 12.5),
               decoration: InputDecoration(
-                hintText: 'Suchen (Name oder AppID)…',
+                hintText: tr('Suchen (Name oder AppID)…'),
                 hintStyle: TextStyle(color: p.muted, fontSize: 12.5),
                 prefixIcon: Icon(Icons.search_rounded, size: 16, color: p.muted),
                 contentPadding: const EdgeInsets.symmetric(horizontal: 10),
@@ -2206,7 +2244,7 @@ class _PreviewShellState extends State<PreviewShell>
           ),
           const SizedBox(width: 10),
           Tooltip(
-            message: 'Bilder-Cache erneuern (hängende Cover neu laden)',
+            message: tr('Bilder-Cache erneuern (hängende Cover neu laden)'),
             child: InkWell(
               borderRadius: BorderRadius.circular(10),
               onTap: () => unawaited(_refreshStuckCovers()),
@@ -2223,7 +2261,7 @@ class _PreviewShellState extends State<PreviewShell>
           ),
           const SizedBox(width: 6),
           Tooltip(
-            message: 'MSI Afterburner / OSD-Safe-Zone (schiebt UI unter das Overlay)',
+            message: tr('MSI Afterburner / OSD-Safe-Zone (schiebt UI unter das Overlay)'),
             child: InkWell(
               borderRadius: BorderRadius.circular(10),
               onTap: () => setState(() => _osdSafeMode = !_osdSafeMode),
@@ -2337,29 +2375,29 @@ class _PreviewShellState extends State<PreviewShell>
                   runSpacing: 8,
                   crossAxisAlignment: WrapCrossAlignment.center,
                   children: [
-                    _miniKpi(p, 'Fortschritt', '${(avgProgress * 100).round()} %', '$done/${_games.length}', p.accent),
+                    _miniKpi(p, tr('Fortschritt'), '${(avgProgress * 100).round()} %', '$done/${_games.length}', p.accent),
                     _miniKpi(
                       p,
-                      'Laufend',
+                      tr('Laufend'),
                       '$running',
-                      _playtimeStandby ? '⏸ Standby' : (_playtimeRunning ? 'Live' : 'Bereit'),
+                      _playtimeStandby ? tr('⏸ Standby') : (_playtimeRunning ? tr('Live') : tr('Bereit')),
                       _playtimeStandby ? p.warning : p.success,
                     ),
-                    _miniKpi(p, 'Offen', '$open', 'Queue', p.warning),
+                    _miniKpi(p, tr('Offen'), '$open', tr('Queue'), p.warning),
                     _miniKpi(p, 'ETA', playtimeEta.label, playtimeEta.subLabel, p.accentSecondary),
                     _densitySwitcher(p),
                     Tooltip(
-                      message: 'Zeigt alle offenen Spiele mit Laufzeit und geschätzter Gesamtdauer',
+                      message: tr('Zeigt alle offenen Spiele mit Laufzeit und geschätzter Gesamtdauer'),
                       child: OutlinedButton.icon(
                         onPressed: () => _openQueueListDialog(p, achievements: false),
                         style: OutlinedButton.styleFrom(foregroundColor: p.accent, side: BorderSide(color: p.cardBorder)),
                         icon: const Icon(Icons.list_alt_rounded, size: 15),
-                        label: const Text('Liste anzeigen', style: TextStyle(fontSize: 12)),
+                        label: Text(tr('Liste anzeigen'), style: TextStyle(fontSize: 12)),
                       ),
                     ),
                     _actionButton(
                       p: p,
-                      label: _playtimeRunning ? 'Stoppen' : 'Starten',
+                      label: _playtimeRunning ? tr('Stoppen') : tr('Starten'),
                       icon: _playtimeRunning ? Icons.stop_rounded : Icons.play_arrow_rounded,
                       color: _playtimeRunning ? p.danger : p.accent,
                       onTap: () => unawaited(_togglePlaytimeBatch()),
@@ -2380,7 +2418,7 @@ class _PreviewShellState extends State<PreviewShell>
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(
-                        'Klick = markieren • Doppelklick = Steam Store • ${games.length} angezeigt',
+                        tr('Klick = markieren • Doppelklick = Steam Store • {0} angezeigt', [games.length]),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         textAlign: TextAlign.right,
@@ -2427,12 +2465,12 @@ class _PreviewShellState extends State<PreviewShell>
               children: [
                 SizedBox(width: 34, child: Text('#', style: _thStyle(p))),
                 const SizedBox(width: 62),
-                Expanded(flex: 4, child: Text('Spiel', style: _thStyle(p))),
+                Expanded(flex: 4, child: Text(tr('Spiel'), style: _thStyle(p))),
                 SizedBox(width: 78, child: Text('AppID', style: _thStyle(p))),
-                Expanded(flex: 3, child: Text('Spielzeit / Ziel', style: _thStyle(p))),
-                SizedBox(width: 108, child: Text('Achievements', style: _thStyle(p))),
-                SizedBox(width: 108, child: Text('Status', style: _thStyle(p))),
-                SizedBox(width: 84, child: Align(alignment: Alignment.centerRight, child: Text('Aktion', style: _thStyle(p)))),
+                Expanded(flex: 3, child: Text(tr('Spielzeit / Ziel'), style: _thStyle(p))),
+                SizedBox(width: 108, child: Text(tr('Achievements'), style: _thStyle(p))),
+                SizedBox(width: 108, child: Text(tr('Status'), style: _thStyle(p))),
+                SizedBox(width: 84, child: Align(alignment: Alignment.centerRight, child: Text(tr('Aktion'), style: _thStyle(p)))),
               ],
             ),
           ),
@@ -2458,10 +2496,10 @@ class _PreviewShellState extends State<PreviewShell>
                     GameRunState.queued => p.muted,
                   };
                   final statusText = switch (g.state) {
-                    GameRunState.running => '▶ Läuft',
-                    GameRunState.done => '✔ Fertig',
-                    GameRunState.excluded => '⊘ Ausgeschl.',
-                    GameRunState.queued => '⏳ Wartet',
+                    GameRunState.running => tr('▶ Läuft'),
+                    GameRunState.done => tr('✔ Fertig'),
+                    GameRunState.excluded => tr('⊘ Ausgeschl.'),
+                    GameRunState.queued => tr('⏳ Wartet'),
                   };
 
                   return GestureDetector(
@@ -2515,7 +2553,7 @@ class _PreviewShellState extends State<PreviewShell>
                                 ),
                                 if (g.justAddedRealtime) ...[
                                   const SizedBox(width: 6),
-                                  _tinyTag(p, '⚡ Live', p.accentSecondary),
+                                  _tinyTag(p, tr('⚡ Live'), p.accentSecondary),
                                 ],
                               ],
                             ),
@@ -2587,7 +2625,7 @@ class _PreviewShellState extends State<PreviewShell>
                                           borderRadius: BorderRadius.circular(6),
                                         ),
                                         child: Text(
-                                          isRunning ? 'Pause' : '▶ Idlen',
+                                          isRunning ? tr('Pause') : tr('▶ Idlen'),
                                           style: TextStyle(
                                             color: isRunning ? p.warning : p.accent,
                                             fontSize: 11,
@@ -2681,12 +2719,12 @@ class _PreviewShellState extends State<PreviewShell>
                 const SizedBox(height: 8),
                 Row(
                   children: [
-                    _tinyTag(p, isRunning ? '▶ Läuft' : '⏳ Wartet', isRunning ? p.success : p.muted),
+                    _tinyTag(p, isRunning ? tr('▶ Läuft') : tr('⏳ Wartet'), isRunning ? p.success : p.muted),
                     const Spacer(),
                     InkWell(
                       onTap: () => unawaited(_toggleSingleGameIdle(g)),
                       child: Text(
-                        isRunning ? 'Pause' : '▶ Idlen',
+                        isRunning ? tr('Pause') : tr('▶ Idlen'),
                         style: TextStyle(color: p.accent, fontSize: 11, fontWeight: FontWeight.w700),
                       ),
                     ),
@@ -2820,44 +2858,44 @@ class _PreviewShellState extends State<PreviewShell>
               children: [
                 _miniKpi(
                   p,
-                  'Freigeschaltet',
+                  tr('Freigeschaltet'),
                   '$unlocked / $knownTotal',
-                  _loadingAchStats ? 'Lade $_achLoadedCount/$_achTotalToLoad…' : 'Echte Steam-Daten',
+                  _loadingAchStats ? tr('Lade {0}/{1}…', [_achLoadedCount, _achTotalToLoad]) : tr('Echte Steam-Daten'),
                   p.accentSecondary,
                 ),
                 _miniKpi(
                   p,
-                  p.playfulBadges ? 'Hunter-Level' : 'Offene Spiele',
+                  p.playfulBadges ? 'Hunter-Level' : tr('Offene Spiele'),
                   p.playfulBadges
                       ? 'LVL ${(unlocked ~/ 25) + 1}'
                       : '${_games.where((g) => g.hasOpenAchievements && !g.achCheckedProtected).length}',
                   _achStandby
-                      ? '⏸ Standby'
-                      : (p.playfulBadges ? '${unlocked * 10} XP ✨' : 'Mit Stats'),
+                      ? tr('⏸ Standby')
+                      : (p.playfulBadges ? '${unlocked * 10} XP ✨' : tr('Mit Stats')),
                   p.warning,
                 ),
                 _miniKpi(p, 'ETA', achEta.label, achEta.subLabel, p.accent),
                 _sortDropdown(p),
                 if (_achOrder == 'random')
                   Tooltip(
-                    message: 'Zufällige Reihenfolge neu mischen',
+                    message: tr('Zufällige Reihenfolge neu mischen'),
                     child: IconButton(
                       onPressed: () => setState(() => _achRandomSeed = math.Random().nextInt(1 << 30)),
                       icon: Icon(Icons.shuffle_rounded, size: 18, color: p.accent),
                     ),
                   ),
                 Tooltip(
-                  message: 'Zeigt alle Spiele mit offenen Achievements',
+                  message: tr('Zeigt alle Spiele mit offenen Achievements'),
                   child: OutlinedButton.icon(
                     onPressed: () => _openQueueListDialog(p, achievements: true),
                     style: OutlinedButton.styleFrom(foregroundColor: p.accent, side: BorderSide(color: p.cardBorder)),
                     icon: const Icon(Icons.list_alt_rounded, size: 15),
-                    label: const Text('Liste anzeigen', style: TextStyle(fontSize: 12)),
+                    label: Text(tr('Liste anzeigen'), style: TextStyle(fontSize: 12)),
                   ),
                 ),
                 _actionButton(
                   p: p,
-                  label: _achRunning ? 'Stoppen' : 'Starten',
+                  label: _achRunning ? tr('Stoppen') : tr('Starten'),
                   icon: _achRunning ? Icons.stop_rounded : Icons.emoji_events_rounded,
                   color: _achRunning ? p.danger : p.accentSecondary,
                   onTap: () => unawaited(_toggleAchBatch()),
@@ -2887,11 +2925,11 @@ class _PreviewShellState extends State<PreviewShell>
                       children: [
                         SizedBox(width: 34, child: Text('#', style: _thStyle(p))),
                         const SizedBox(width: 62),
-                        Expanded(flex: 4, child: Text('Spiel', style: _thStyle(p))),
+                        Expanded(flex: 4, child: Text(tr('Spiel'), style: _thStyle(p))),
                         SizedBox(width: 78, child: Text('AppID', style: _thStyle(p))),
-                        Expanded(flex: 3, child: Text('Trophäen-Fortschritt', style: _thStyle(p))),
-                        SizedBox(width: 100, child: Text('Stand', style: _thStyle(p))),
-                        SizedBox(width: 112, child: Align(alignment: Alignment.centerRight, child: Text('Aktion', style: _thStyle(p)))),
+                        Expanded(flex: 3, child: Text(tr('Trophäen-Fortschritt'), style: _thStyle(p))),
+                        SizedBox(width: 100, child: Text(tr('Stand'), style: _thStyle(p))),
+                        SizedBox(width: 112, child: Align(alignment: Alignment.centerRight, child: Text(tr('Aktion'), style: _thStyle(p)))),
                       ],
                     ),
                   ),
@@ -2995,10 +3033,10 @@ class _PreviewShellState extends State<PreviewShell>
                                               ? Row(
                                                   mainAxisSize: MainAxisSize.min,
                                                   children: [
-                                                    _tinyTag(p, '✔ geprüft', p.muted),
+                                                    _tinyTag(p, tr('✔ geprüft'), p.muted),
                                                     const SizedBox(width: 4),
                                                     Tooltip(
-                                                      message: 'Erneut für Achievements prüfen',
+                                                      message: tr('Erneut für Achievements prüfen'),
                                                       child: InkWell(
                                                         onTap: () {
                                                           setState(() {
@@ -3020,7 +3058,7 @@ class _PreviewShellState extends State<PreviewShell>
                                                   onTap: () => unawaited(_unlockSingleGameAch(g)),
                                                   child: _tinyTag(
                                                     p,
-                                                    _canRunNativeSteamworks ? '🏆 Unlock' : '+3 testen',
+                                                    _canRunNativeSteamworks ? tr('🏆 Unlock') : tr('+3 testen'),
                                                     p.accentSecondary,
                                                   ),
                                                 )),
@@ -3062,15 +3100,15 @@ class _PreviewShellState extends State<PreviewShell>
     final isPausedNow = _freeScanPaused || claimPauseLine.isNotEmpty;
     final phaseLabel = _scanningFreeStore
         ? (_freeScanPaused
-            ? '⏸ Scan pausiert'
+            ? tr('⏸ Scan pausiert')
             : (_freeScanStoreTotal > 0
-                ? '🔍 Scan S.$_freeScanPage (~${_freeScanPage * 100}/$_freeScanStoreTotal)'
-                : '🔍 Scannt Seite $_freeScanPage (+$_freeScanAddedSession neu)…'))
+                ? tr('🔍 Scan S.{0} (~{1}/{2})', [_freeScanPage, _freeScanPage * 100, _freeScanStoreTotal])
+                : tr('🔍 Scannt Seite {0} (+{1} neu)…', [_freeScanPage, _freeScanAddedSession])))
         : (_enrichingFreeAch
-            ? '🏆 Lade Trophäen ($_freeAchEnrichedCount/$_freeAchToEnrich)…'
+            ? tr('🏆 Lade Trophäen ({0}/{1})…', [_freeAchEnrichedCount, _freeAchToEnrich])
             : (_freeRunning
-                ? (claimPauseLine.isNotEmpty || totalCooldown > 0 ? '⏳ Auto-Claim pausiert' : '🚀 Auto-Claim aktiv')
-                : (_freeScanPaused && _freeScanStatusReason.isNotEmpty ? '⏸ Scan gestoppt' : '✔ Bereit')));
+                ? (claimPauseLine.isNotEmpty || totalCooldown > 0 ? tr('⏳ Auto-Claim pausiert') : tr('🚀 Auto-Claim aktiv'))
+                : (_freeScanPaused && _freeScanStatusReason.isNotEmpty ? tr('⏸ Scan gestoppt') : tr('✔ Bereit'))));
     final phaseColor = _scanningFreeStore
         ? (_freeScanPaused ? p.warning : p.accent)
         : (_enrichingFreeAch
@@ -3085,24 +3123,24 @@ class _PreviewShellState extends State<PreviewShell>
         : _freeScanStatusReason.isNotEmpty
         ? _freeScanStatusReason
         : (_enrichingFreeAch
-            ? '🏆 Ergänze echte Achievement-Zahlen im Hintergrund ($_freeAchEnrichedCount / $_freeAchToEnrich Pakete)…'
-            : 'ℹ️ Cache: $totalLoaded Pakete ($withAchCount mit Achievements) • Klick = markieren • Doppelklick = Steam Store');
+            ? tr('🏆 Ergänze echte Achievement-Zahlen im Hintergrund ({0} / {1} Pakete)…', [_freeAchEnrichedCount, _freeAchToEnrich])
+            : tr('ℹ️ Cache: {0} Pakete ({1} mit Achievements) • Klick = markieren • Doppelklick = Steam Store', [totalLoaded, withAchCount]));
 
     final activeTypes = <String>[
-      if (_freeIncludeGames) 'Spiele',
-      if (_freeIncludeDemos) 'Demos',
+      if (_freeIncludeGames) tr('Spiele'),
+      if (_freeIncludeDemos) tr('Demos'),
       if (_freeIncludeDlc) 'DLCs',
-      if (_freeIncludeSoftware) 'Software',
-      if (_freeIncludeSoundtracks) 'Soundtracks',
-      if (_freeIncludeMods) 'Mods',
+      if (_freeIncludeSoftware) tr('Software'),
+      if (_freeIncludeSoundtracks) tr('Soundtracks'),
+      if (_freeIncludeMods) tr('Mods'),
     ];
     final filterSummary = [
       activeTypes.length == 6
-          ? 'Alle Typen'
-          : (activeTypes.isEmpty ? 'Alle Typen' : activeTypes.join(', ')),
-      if (_freeOnlyAchievements) 'Nur Achievements',
-      if (_freeOnlyTradingCards) 'Nur Sammelkarten',
-      if (_freeSkipOwned) 'Besessene aus',
+          ? tr('Alle Typen')
+          : (activeTypes.isEmpty ? tr('Alle Typen') : activeTypes.join(', ')),
+      if (_freeOnlyAchievements) tr('Nur Achievements'),
+      if (_freeOnlyTradingCards) tr('Nur Sammelkarten'),
+      if (_freeSkipOwned) tr('Besessene aus'),
     ].join(' • ');
 
     return Padding(
@@ -3127,10 +3165,10 @@ class _PreviewShellState extends State<PreviewShell>
                       onTap: () => setState(() => _freeStatusFilter = 'all'),
                       child: _miniKpi(
                         p,
-                        'Geladen',
+                        tr('Geladen'),
                         '$totalLoaded',
                         _scanningFreeStore
-                            ? 'Scan S.$_freeScanPage (+$_freeScanAddedSession)'
+                            ? tr('Scan S.{0} (+{1})', [_freeScanPage, _freeScanAddedSession])
                             : '${pkgs.length} sichtbar',
                         p.accent,
                       ),
@@ -3140,9 +3178,9 @@ class _PreviewShellState extends State<PreviewShell>
                       onTap: () => setState(() => _freeStatusFilter = 'waiting'),
                       child: _miniKpi(
                         p,
-                        'Offen',
+                        tr('Offen'),
                         '$filteredOpen',
-                        totalOpen == filteredOpen ? 'im Filter' : 'gesamt $totalOpen',
+                        totalOpen == filteredOpen ? tr('im Filter') : tr('gesamt {0}', [totalOpen]),
                         p.accentSecondary,
                       ),
                     ),
@@ -3151,9 +3189,9 @@ class _PreviewShellState extends State<PreviewShell>
                       onTap: () => setState(() => _freeStatusFilter = 'claimed'),
                       child: _miniKpi(
                         p,
-                        'Hinzugefügt',
+                        tr('Hinzugefügt'),
                         '$totalClaimed',
-                        '+$_freeClaimedSession Session ⚡',
+                        tr('+{0} Session ⚡', [_freeClaimedSession]),
                         p.success,
                       ),
                     ),
@@ -3162,7 +3200,7 @@ class _PreviewShellState extends State<PreviewShell>
                       onTap: () => _openSkippedDialog(p),
                       child: _miniKpi(
                         p,
-                        'Übersprungen',
+                        tr('Übersprungen'),
                         '$totalSkipped',
                         'Details →',
                         p.warning,
@@ -3170,9 +3208,9 @@ class _PreviewShellState extends State<PreviewShell>
                     ),
                     _miniKpi(
                       p,
-                      'ETA ($filteredOpen offen)',
+                      tr('ETA ({0} offen)', [filteredOpen]),
                       freeEta.label,
-                      totalCooldown > 0 ? '⏳ Cooldown' : freeEta.subLabel,
+                      totalCooldown > 0 ? tr('⏳ Cooldown') : freeEta.subLabel,
                       p.accent,
                     ),
                   ],
@@ -3198,7 +3236,7 @@ class _PreviewShellState extends State<PreviewShell>
                           const SizedBox(width: 8),
                           Expanded(
                             child: Text(
-                              'Übersicht: $totalLoaded geladen • ${pkgs.length} im Filter • $filteredOpen offen • $totalClaimed hinzugefügt • $totalSkipped übersprungen',
+                              tr('Übersicht: {0} geladen • {1} im Filter • {2} offen • {3} hinzugefügt • {4} übersprungen', [totalLoaded, pkgs.length, filteredOpen, totalClaimed, totalSkipped]),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(color: p.muted, fontSize: 11.5),
@@ -3245,12 +3283,12 @@ class _PreviewShellState extends State<PreviewShell>
                   children: [
                     _freeStatusPill(p, 'all', 'Alle ($totalLoaded)'),
                     _freeStatusPill(p, 'waiting', 'Offen ($totalOpen)'),
-                    _freeStatusPill(p, 'claimed', 'Hinzugefügt ($totalClaimed)'),
-                    _freeStatusPill(p, 'skipped', 'Überspr. ($totalSkipped)'),
+                    _freeStatusPill(p, 'claimed', tr('Hinzugefügt ({0})', [totalClaimed])),
+                    _freeStatusPill(p, 'skipped', tr('Überspr. ({0})', [totalSkipped])),
                     _freeSortDropdown(p),
                     if (_freeSortBy == 'random')
                       Tooltip(
-                        message: 'Zufällige Reihenfolge neu mischen',
+                        message: tr('Zufällige Reihenfolge neu mischen'),
                         child: IconButton(
                           constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
                           padding: EdgeInsets.zero,
@@ -3274,12 +3312,12 @@ class _PreviewShellState extends State<PreviewShell>
                         size: 15,
                       ),
                       label: Text(
-                        _freeScanPanelExpanded ? 'Scan-Filter ▴' : 'Scan-Filter ▾',
+                        _freeScanPanelExpanded ? tr('Scan-Filter ▴') : tr('Scan-Filter ▾'),
                         style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700),
                       ),
                     ),
                     Tooltip(
-                      message: 'SteamDB SubID-Liste importieren',
+                      message: tr('SteamDB SubID-Liste importieren'),
                       child: OutlinedButton.icon(
                         onPressed: () => _openSubIdImportDialog(p),
                         style: OutlinedButton.styleFrom(
@@ -3299,9 +3337,9 @@ class _PreviewShellState extends State<PreviewShell>
                             _scanningFreeStore = false;
                             _freeScanPaused = true;
                             _freeScanStatusReason =
-                                '⏹ Scan manuell gestoppt (Seite $_freeScanPage, +$_freeScanAddedSession neu gecacht)';
+                                tr('⏹ Scan manuell gestoppt (Seite {0}, +{1} neu gecacht)', [_freeScanPage, _freeScanAddedSession]);
                           });
-                          _showToast('⏹ Store-Scan gestoppt.');
+                          _showToast(tr('⏹ Store-Scan gestoppt.'));
                           return;
                         }
                         final scanOpts = _currentFreeScanOptions();
@@ -3311,9 +3349,9 @@ class _PreviewShellState extends State<PreviewShell>
                           _freeScanPage = 0;
                           _freeScanAddedSession = 0;
                           _freeScanStoreTotal = 0;
-                          _freeScanStatusReason = '🔍 Starte Steam-Store-Scan ($filterSummary)…';
+                          _freeScanStatusReason = tr('🔍 Starte Steam-Store-Scan ({0})…', [filterSummary]);
                         });
-                        _showToast('🔍 Steam-Store-Scan mit aktiven Filtern gestartet ($filterSummary) …');
+                        _showToast(tr('🔍 Steam-Store-Scan mit aktiven Filtern gestartet ({0}) …', [filterSummary]));
                         final existing = _freePackages.map((x) => x.appid).toSet();
                         final added = await FreePackagesService.scanAllStorePackages(
                           dataDir: _userConfig.dataDirPath,
@@ -3338,7 +3376,7 @@ class _PreviewShellState extends State<PreviewShell>
                           onStatus: (reason, {isPaused = false, retrySeconds, storeTotal}) {
                             if (!mounted) return;
                             setState(() {
-                              _freeScanStatusReason = reason;
+                              _freeScanStatusReason = trDyn(reason);
                               _freeScanPaused = isPaused;
                               if (storeTotal != null && storeTotal > 0) {
                                 _freeScanStoreTotal = storeTotal;
@@ -3348,7 +3386,7 @@ class _PreviewShellState extends State<PreviewShell>
                         );
                         if (!mounted) return;
                         setState(() => _scanningFreeStore = false);
-                        _showToast('🔍 Store-Scan beendet: $added neue Pakete gecacht!');
+                        _showToast(tr('🔍 Store-Scan beendet: {0} neue Pakete gecacht!', [added]));
                       },
                       style: OutlinedButton.styleFrom(
                         foregroundColor: _scanningFreeStore ? p.danger : p.accent,
@@ -3358,7 +3396,7 @@ class _PreviewShellState extends State<PreviewShell>
                       ),
                       icon: Icon(_scanningFreeStore ? Icons.stop_rounded : Icons.radar_rounded, size: 15),
                       label: Text(
-                        _scanningFreeStore ? 'Stopp' : 'Scan',
+                        _scanningFreeStore ? tr('Stopp') : tr('Scan'),
                         style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700),
                       ),
                     ),
@@ -3380,7 +3418,7 @@ class _PreviewShellState extends State<PreviewShell>
                     ),
                     _actionButton(
                       p: p,
-                      label: _freeRunning ? 'Stoppen' : 'Auto-Claim',
+                      label: _freeRunning ? tr('Stoppen') : 'Auto-Claim',
                       icon: _freeRunning ? Icons.stop_rounded : Icons.rocket_launch_rounded,
                       color: _freeRunning ? p.danger : p.success,
                       onTap: () => unawaited(_toggleFreeAutoClaim()),
@@ -3408,10 +3446,10 @@ class _PreviewShellState extends State<PreviewShell>
                           crossAxisAlignment: WrapCrossAlignment.center,
                           children: [
                             Text('Presets:', style: TextStyle(color: p.muted, fontSize: 11, fontWeight: FontWeight.w700)),
-                            _freePresetButton(p, 'all', 'Alle (ALLE)'),
-                            _freePresetButton(p, 'no_demos', 'Ohne Demos'),
-                            _freePresetButton(p, 'no_demos_ach', 'Ohne Demos + Ach.'),
-                            _freePresetButton(p, 'games_ach', 'Nur Spiele + Ach.'),
+                            _freePresetButton(p, 'all', tr('Alle (ALLE)')),
+                            _freePresetButton(p, 'no_demos', tr('Ohne Demos')),
+                            _freePresetButton(p, 'no_demos_ach', tr('Ohne Demos + Ach.')),
+                            _freePresetButton(p, 'games_ach', tr('Nur Spiele + Ach.')),
                             const SizedBox(width: 6),
                             Text(
                               'Aktiv: $filterSummary',
@@ -3425,12 +3463,12 @@ class _PreviewShellState extends State<PreviewShell>
                           runSpacing: 6,
                           crossAxisAlignment: WrapCrossAlignment.center,
                           children: [
-                            Text('Scan & Filter:', style: TextStyle(color: p.muted, fontSize: 11, fontWeight: FontWeight.w700)),
-                            _tinyScanChip(p, 'Spiele', _freeIncludeGames, (v) {
+                            Text(tr('Scan & Filter:'), style: TextStyle(color: p.muted, fontSize: 11, fontWeight: FontWeight.w700)),
+                            _tinyScanChip(p, tr('Spiele'), _freeIncludeGames, (v) {
                               setState(() => _freeIncludeGames = v);
                               _saveUiPref({'free_include_games': v});
                             }),
-                            _tinyScanChip(p, 'Demos', _freeIncludeDemos, (v) {
+                            _tinyScanChip(p, tr('Demos'), _freeIncludeDemos, (v) {
                               setState(() => _freeIncludeDemos = v);
                               _saveUiPref({'free_include_demos': v});
                             }),
@@ -3438,44 +3476,44 @@ class _PreviewShellState extends State<PreviewShell>
                               setState(() => _freeIncludeDlc = v);
                               _saveUiPref({'free_include_dlc': v});
                             }),
-                            _tinyScanChip(p, 'Software', _freeIncludeSoftware, (v) {
+                            _tinyScanChip(p, tr('Software'), _freeIncludeSoftware, (v) {
                               setState(() => _freeIncludeSoftware = v);
                               _saveUiPref({'free_include_software': v});
                             }),
-                            _tinyScanChip(p, 'Soundtracks', _freeIncludeSoundtracks, (v) {
+                            _tinyScanChip(p, tr('Soundtracks'), _freeIncludeSoundtracks, (v) {
                               setState(() => _freeIncludeSoundtracks = v);
                               _saveUiPref({'free_include_soundtracks': v});
                             }),
-                            _tinyScanChip(p, 'Mods', _freeIncludeMods, (v) {
+                            _tinyScanChip(p, tr('Mods'), _freeIncludeMods, (v) {
                               setState(() => _freeIncludeMods = v);
                               _saveUiPref({'free_include_mods': v});
                             }),
                             Text('•', style: TextStyle(color: p.muted)),
-                            _tinyScanChip(p, '🏆 Nur Achievements', _freeOnlyAchievements, (v) {
+                            _tinyScanChip(p, tr('🏆 Nur Achievements'), _freeOnlyAchievements, (v) {
                               setState(() => _freeOnlyAchievements = v);
                               _saveUiPref({'free_only_achievements': v});
                             }),
-                            _tinyScanChip(p, '🃏 Sammelkarten', _freeOnlyTradingCards, (v) {
+                            _tinyScanChip(p, tr('🃏 Sammelkarten'), _freeOnlyTradingCards, (v) {
                               setState(() => _freeOnlyTradingCards = v);
                               _saveUiPref({'free_only_trading_cards': v});
                             }),
-                            _tinyScanChip(p, 'Besessene ausblenden', _freeSkipOwned, (v) {
+                            _tinyScanChip(p, tr('Besessene ausblenden'), _freeSkipOwned, (v) {
                               setState(() => _freeSkipOwned = v);
                               _saveUiPref({'free_skip_owned': v});
                             }),
                             Text('•', style: TextStyle(color: p.muted)),
                             Tooltip(
-                              message: 'Reihenfolge, in der der Steam Store die Gratis-Titel beim Scan liefert',
+                              message: tr('Reihenfolge, in der der Steam Store die Gratis-Titel beim Scan liefert'),
                               child: DropdownButtonHideUnderline(
                                 child: DropdownButton<String>(
                                   value: _freeStoreSort,
                                   isDense: true,
                                   dropdownColor: p.surface,
                                   style: TextStyle(color: p.text, fontSize: 11),
-                                  items: const [
-                                    DropdownMenuItem(value: '', child: Text('Store: Relevanz')),
-                                    DropdownMenuItem(value: 'Released_DESC', child: Text('Store: Neueste')),
-                                    DropdownMenuItem(value: 'Reviews_DESC', child: Text('Store: Beste Bewertungen')),
+                                  items: [
+                                    DropdownMenuItem(value: '', child: Text(tr('Store: Relevanz'))),
+                                    DropdownMenuItem(value: 'Released_DESC', child: Text(tr('Store: Neueste'))),
+                                    DropdownMenuItem(value: 'Reviews_DESC', child: Text(tr('Store: Beste Bewertungen'))),
                                   ],
                                   onChanged: (v) {
                                     if (v == null) return;
@@ -3491,9 +3529,9 @@ class _PreviewShellState extends State<PreviewShell>
                               child: TextField(
                                 controller: _freeStoreTermCtrl,
                                 style: TextStyle(color: p.text, fontSize: 11.5),
-                                decoration: const InputDecoration(
+                                decoration: InputDecoration(
                                   isDense: true,
-                                  hintText: 'Store-Suchbegriff (optional)',
+                                  hintText: tr('Store-Suchbegriff (optional)'),
                                 ),
                                 onSubmitted: (v) => _saveUiPref({'free_search_term': v.trim()}),
                               ),
@@ -3529,12 +3567,12 @@ class _PreviewShellState extends State<PreviewShell>
                       children: [
                         SizedBox(width: 44, child: Text('#', style: _thStyle(p))),
                         const SizedBox(width: 62),
-                        Expanded(flex: 4, child: Text('Paket / Spiel', style: _thStyle(p))),
+                        Expanded(flex: 4, child: Text(tr('Paket / Spiel'), style: _thStyle(p))),
                         SizedBox(width: 96, child: Text('AppID', style: _thStyle(p))),
-                        SizedBox(width: 86, child: Text('Trophäen', style: _thStyle(p))),
-                        Expanded(flex: 3, child: Text('Detail', style: _thStyle(p))),
-                        SizedBox(width: 100, child: Text('Status', style: _thStyle(p))),
-                        SizedBox(width: 92, child: Align(alignment: Alignment.centerRight, child: Text('Aktion', style: _thStyle(p)))),
+                        SizedBox(width: 86, child: Text(tr('Trophäen'), style: _thStyle(p))),
+                        Expanded(flex: 3, child: Text(tr('Detail'), style: _thStyle(p))),
+                        SizedBox(width: 100, child: Text(tr('Status'), style: _thStyle(p))),
+                        SizedBox(width: 92, child: Align(alignment: Alignment.centerRight, child: Text(tr('Aktion'), style: _thStyle(p)))),
                       ],
                     ),
                   ),
@@ -3550,9 +3588,9 @@ class _PreviewShellState extends State<PreviewShell>
                           final pkg = pkgs[i];
                           final rowKey = pkg.appid > 0 ? 'app:${pkg.appid}' : 'sub:${pkg.subid}';
                           final selected = _selectedFreeKey == rowKey;
-                          final idLabel = pkg.appid > 0 ? '${pkg.appid}' : 'Sub ${pkg.subid}';
+                          final idLabel = pkg.appid > 0 ? '${pkg.appid}' : tr('Sub {0}', [pkg.subid]);
                           final idTooltip = pkg.appid > 0 && pkg.subid > 0
-                              ? 'AppID: ${pkg.appid} • SubID: ${pkg.subid}'
+                              ? tr('AppID: {0} • SubID: {1}', [pkg.appid, pkg.subid])
                               : (pkg.appid > 0 ? 'AppID: ${pkg.appid}' : 'SubID: ${pkg.subid}');
                           final achText = pkg.achievements > 0
                               ? '🏆 ${pkg.achievements}'
@@ -3565,11 +3603,11 @@ class _PreviewShellState extends State<PreviewShell>
                             FreePkgState.waiting => p.accent,
                           };
                           final stText = switch (pkg.state) {
-                            FreePkgState.claimed => '✔ Hinzugefügt',
-                            FreePkgState.skipped => '↷ Überspr.',
-                            FreePkgState.cooldown => '⏳ Cooldown',
-                            FreePkgState.claiming => '▶ Läuft…',
-                            FreePkgState.waiting => 'Bereit',
+                            FreePkgState.claimed => tr('✔ Hinzugefügt'),
+                            FreePkgState.skipped => tr('↷ Überspr.'),
+                            FreePkgState.cooldown => tr('⏳ Cooldown'),
+                            FreePkgState.claiming => tr('▶ Läuft…'),
+                            FreePkgState.waiting => tr('Bereit'),
                           };
                           return GestureDetector(
                             behavior: HitTestBehavior.opaque,
@@ -3647,7 +3685,7 @@ class _PreviewShellState extends State<PreviewShell>
                                   Expanded(
                                     flex: 3,
                                     child: Text(
-                                      pkg.detail,
+                                      trDyn(pkg.detail),
                                       maxLines: 1,
                                       overflow: TextOverflow.ellipsis,
                                       style: TextStyle(color: p.muted, fontSize: 11.5),
@@ -3674,7 +3712,7 @@ class _PreviewShellState extends State<PreviewShell>
                                                 ),
                                                 const SizedBox(width: 5),
                                                 Tooltip(
-                                                  message: 'Manuell überspringen',
+                                                  message: tr('Manuell überspringen'),
                                                   child: InkWell(
                                                     onTap: () => unawaited(_manualSkipFreePackage(pkg)),
                                                     child: _tinyTag(p, '↷', p.warning),
@@ -3786,7 +3824,7 @@ class _PreviewShellState extends State<PreviewShell>
     final oldDir = ConfigStore.activeDataDir();
     final customDir = _customDataDirCtrl.text.trim();
     if (_storageMode == 'custom' && customDir.isEmpty) {
-      _showToast('⚠ Bitte einen Pfad für den eigenen Datenordner eintragen – Speicherort bleibt unverändert.');
+      _showToast(tr('⚠ Bitte einen Pfad für den eigenen Datenordner eintragen – Speicherort bleibt unverändert.'));
     } else {
       final newDir = ConfigStore.resolveDirForMode(_storageMode, customDir: customDir);
       if (newDir != oldDir) {
@@ -3794,10 +3832,10 @@ class _PreviewShellState extends State<PreviewShell>
           final copied = await ConfigStore.migrateDataFiles(newDir, oldDir);
           await ConfigStore.saveStorageChoice(_storageMode, customDir);
           await ConfigStore.savePatch(patch, customDir: newDir);
-          _addLog('📁 Datenordner gewechselt: $oldDir → $newDir (${copied.length} Dateien kopiert).');
-          _showToast('📁 Datenordner gewechselt – ${copied.length} Dateien kopiert, Originale bleiben erhalten.');
+          _addLog(tr('📁 Datenordner gewechselt: {0} → {1} ({2} Dateien kopiert).', [oldDir, newDir, copied.length]));
+          _showToast(tr('📁 Datenordner gewechselt – {0} Dateien kopiert, Originale bleiben erhalten.', [copied.length]));
         } catch (e) {
-          _showToast('⚠ Datenordner konnte nicht gewechselt werden: $e');
+          _showToast(tr('⚠ Datenordner konnte nicht gewechselt werden: {0}', [e]));
         }
       } else {
         await ConfigStore.saveStorageChoice(_storageMode, customDir);
@@ -3809,7 +3847,7 @@ class _PreviewShellState extends State<PreviewShell>
     );
     DebugLogger.instance.setLevel(_debugLevel);
     DebugLogger.instance.showDebugInWindow = _debugShowInWindow;
-    _showToast('💾 Alle Einstellungen in config.json gespeichert – lade Bibliothek neu …');
+    _showToast(tr('💾 Alle Einstellungen in config.json gespeichert – lade Bibliothek neu …'));
     await _loadRealSteamLibrary();
   }
 
@@ -3891,7 +3929,7 @@ class _PreviewShellState extends State<PreviewShell>
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    '🧾 Live- & Debug-Protokoll (${_logs.length} Einträge • Datei: $_logFileSize)',
+                    tr('🧾 Live- & Debug-Protokoll ({0} Einträge • Datei: {1})', [_logs.length, _logFileSize]),
                     style: TextStyle(color: p.text, fontSize: 15, fontWeight: FontWeight.w800),
                   ),
                   Text(
@@ -3900,10 +3938,10 @@ class _PreviewShellState extends State<PreviewShell>
                   ),
                 ],
               ),
-              for (final entry in const [
-                (DebugLogger.levelOff, 'Aus'),
-                (DebugLogger.levelImportant, 'Wichtig'),
-                (DebugLogger.levelAll, 'Alles (Debug)'),
+              for (final entry in [
+                (DebugLogger.levelOff, tr('Aus')),
+                (DebugLogger.levelImportant, tr('Wichtig')),
+                (DebugLogger.levelAll, tr('Alles (Debug)')),
               ])
                 InkWell(
                   borderRadius: BorderRadius.circular(10),
@@ -3914,7 +3952,7 @@ class _PreviewShellState extends State<PreviewShell>
                       await DebugLogger.instance.configure(
                         logFilePath: DebugLogger.instance.file!.path,
                         level: entry.$1,
-                        appVersion: '2.5.0',
+                        appVersion: '2.6.0',
                         settingsSummary: _userConfig.formatSafeSummary(),
                         startSession: false,
                       );
@@ -3943,7 +3981,7 @@ class _PreviewShellState extends State<PreviewShell>
                 ),
               _miniToggleChip(
                 p,
-                'DEBUG im Fenster',
+                tr('DEBUG im Fenster'),
                 _debugShowInWindow,
                 (v) {
                   setState(() {
@@ -3963,19 +4001,19 @@ class _PreviewShellState extends State<PreviewShell>
                   side: BorderSide(color: p.cardBorder),
                 ),
                 icon: const Icon(Icons.folder_open_rounded, size: 15),
-                label: const Text('Ordner', style: TextStyle(fontSize: 11.5)),
+                label: Text(tr('Ordner'), style: TextStyle(fontSize: 11.5)),
               ),
               OutlinedButton.icon(
                 onPressed: () async {
                   await Clipboard.setData(ClipboardData(text: _logs.reversed.join('\n')));
-                  _showToast('📋 Log in die Zwischenablage kopiert!');
+                  _showToast(tr('📋 Log in die Zwischenablage kopiert!'));
                 },
                 style: OutlinedButton.styleFrom(
                   foregroundColor: p.accentSecondary,
                   side: BorderSide(color: p.cardBorder),
                 ),
                 icon: const Icon(Icons.copy_rounded, size: 15),
-                label: const Text('Kopieren', style: TextStyle(fontSize: 11.5)),
+                label: Text(tr('Kopieren'), style: TextStyle(fontSize: 11.5)),
               ),
               OutlinedButton.icon(
                 onPressed: () async {
@@ -3992,7 +4030,7 @@ class _PreviewShellState extends State<PreviewShell>
                   side: BorderSide(color: p.cardBorder),
                 ),
                 icon: const Icon(Icons.delete_outline_rounded, size: 15),
-                label: const Text('Datei leeren', style: TextStyle(fontSize: 11.5)),
+                label: Text(tr('Datei leeren'), style: TextStyle(fontSize: 11.5)),
               ),
             ],
           ),
@@ -4009,7 +4047,7 @@ class _PreviewShellState extends State<PreviewShell>
               child: _logs.isEmpty
                   ? Center(
                       child: Text(
-                        'Noch keine Log-Einträge in dieser Sitzung.',
+                        tr('Noch keine Log-Einträge in dieser Sitzung.'),
                         style: TextStyle(color: p.muted, fontSize: 12.5),
                       ),
                     )
@@ -4055,7 +4093,7 @@ class _PreviewShellState extends State<PreviewShell>
           Row(
             children: [
               Text(
-                '⚙️ Einstellungen, Themes & Cache',
+                tr('⚙️ Einstellungen, Themes & Cache'),
                 style: TextStyle(color: p.text, fontSize: 18, fontWeight: FontWeight.w800),
               ),
               const Spacer(),
@@ -4068,14 +4106,16 @@ class _PreviewShellState extends State<PreviewShell>
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                 ),
                 icon: const Icon(Icons.save_rounded, size: 16),
-                label: const Text('Alle Einstellungen speichern', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 12.5)),
+                label: Text(tr('Alle Einstellungen speichern'), style: TextStyle(fontWeight: FontWeight.w800, fontSize: 12.5)),
               ),
             ],
           ),
           const SizedBox(height: 12),
 
           // Card 1: Themes, OSD-Safe & Ambient
-          _settingsCard(p, '🎨 Themes, OSD-Safe-Zone & Darstellung', [
+          _settingsCard(p, tr('🎨 Themes, OSD-Safe-Zone & Darstellung'), [
+            _languagePicker(p),
+            const SizedBox(height: 14),
             Row(
               children: AppStylePreset.values.map((preset) {
                 final pal = AppPalette.of(preset);
@@ -4107,7 +4147,7 @@ class _PreviewShellState extends State<PreviewShell>
                               children: [
                                 Icon(preset.icon, color: pal.accent, size: 19),
                                 const Spacer(),
-                                if (selected) _tinyTag(pal, '✔ Aktiv', pal.success),
+                                if (selected) _tinyTag(pal, tr('✔ Aktiv'), pal.success),
                               ],
                             ),
                             const SizedBox(height: 6),
@@ -4126,11 +4166,11 @@ class _PreviewShellState extends State<PreviewShell>
               contentPadding: EdgeInsets.zero,
               activeThumbColor: p.warning,
               title: Text(
-                '📊 MSI Afterburner / RTSS OSD-Safe-Zone',
+                tr('📊 MSI Afterburner / RTSS OSD-Safe-Zone'),
                 style: TextStyle(color: p.text, fontSize: 13, fontWeight: FontWeight.w600),
               ),
               subtitle: Text(
-                'Schiebt Sidebar & Hauptbereich unter dein FPS-/Hardware-Overlay.',
+                tr('Schiebt Sidebar & Hauptbereich unter dein FPS-/Hardware-Overlay.'),
                 style: TextStyle(color: p.muted, fontSize: 11.5),
               ),
               value: _osdSafeMode,
@@ -4140,7 +4180,7 @@ class _PreviewShellState extends State<PreviewShell>
               },
             ),
             if (_osdSafeMode) ...[
-              Text('Sidebar-Abstand oben: ${_osdSidebarTopPad.round()} px', style: TextStyle(color: p.muted, fontSize: 11.5)),
+              Text(tr('Sidebar-Abstand oben: {0} px', [_osdSidebarTopPad.round()]), style: TextStyle(color: p.muted, fontSize: 11.5)),
               Slider(
                 value: _osdSidebarTopPad,
                 min: 100,
@@ -4150,7 +4190,7 @@ class _PreviewShellState extends State<PreviewShell>
                 onChanged: (v) => setState(() => _osdSidebarTopPad = v),
                 onChangeEnd: (v) => _saveUiPref({'ui_osd_sidebar_pad': v}),
               ),
-              Text('Hauptbereich-Abstand oben: ${_osdMainTopPad.round()} px', style: TextStyle(color: p.muted, fontSize: 11.5)),
+              Text(tr('Hauptbereich-Abstand oben: {0} px', [_osdMainTopPad.round()]), style: TextStyle(color: p.muted, fontSize: 11.5)),
               Slider(
                 value: _osdMainTopPad,
                 min: 40,
@@ -4165,7 +4205,7 @@ class _PreviewShellState extends State<PreviewShell>
               contentPadding: EdgeInsets.zero,
               activeThumbColor: p.accent,
               title: Text(
-                'Ambient-Animationen (FPS-Counter aktiv halten, 0 % GPU im Hintergrund)',
+                tr('Ambient-Animationen (FPS-Counter aktiv halten, 0 % GPU im Hintergrund)'),
                 style: TextStyle(color: p.text, fontSize: 13, fontWeight: FontWeight.w600),
               ),
               value: _ambientEnabled,
@@ -4178,9 +4218,9 @@ class _PreviewShellState extends State<PreviewShell>
           ]),
 
           // Card 2: Cover Image Cache & Package Cache (in Documents)
-          _settingsCard(p, '🖼️ Bilder-Cache & Paket-Cache (in Dokumente)', [
+          _settingsCard(p, tr('🖼️ Bilder-Cache & Paket-Cache (in Dokumente)'), [
             Text(
-              'Speichert Steam-Cover dauerhaft unter $dataDir\\cover_cache und Pakete in free_cache.json.',
+              tr('Speichert Steam-Cover dauerhaft unter {0}\\cover_cache und Pakete in free_cache.json.', [dataDir]),
               style: TextStyle(color: p.muted, fontSize: 11.5),
             ),
             const SizedBox(height: 10),
@@ -4189,11 +4229,11 @@ class _PreviewShellState extends State<PreviewShell>
               runSpacing: 8,
               crossAxisAlignment: WrapCrossAlignment.center,
               children: [
-                Text('Bilder-Cache-Modus:', style: TextStyle(color: p.text, fontSize: 12.5, fontWeight: FontWeight.w700)),
-                for (final item in const [
-                  (CoverCache.modeOff, 'Aus (nur RAM)'),
-                  (CoverCache.modeOwned, 'Nur eigene Spiele'),
-                  (CoverCache.modeAll, 'Komplett für alle (inkl. Free Packages)'),
+                Text(tr('Bilder-Cache-Modus:'), style: TextStyle(color: p.text, fontSize: 12.5, fontWeight: FontWeight.w700)),
+                for (final item in [
+                  (CoverCache.modeOff, tr('Aus (nur RAM)')),
+                  (CoverCache.modeOwned, tr('Nur eigene Spiele')),
+                  (CoverCache.modeAll, tr('Komplett für alle (inkl. Free Packages)')),
                 ])
                   InkWell(
                     borderRadius: BorderRadius.circular(10),
@@ -4201,7 +4241,7 @@ class _PreviewShellState extends State<PreviewShell>
                       setState(() => _coverCacheMode = item.$1);
                       CoverCache.instance.configure(dataDir: dataDir, mode: item.$1);
                       _saveUiPref({'cover_cache_mode': item.$1});
-                      _showToast('🖼️ Bilder-Cache-Modus: ${item.$2}');
+                      _showToast(tr('🖼️ Bilder-Cache-Modus: {0}', [item.$2]));
                     },
                     child: Container(
                       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
@@ -4226,7 +4266,7 @@ class _PreviewShellState extends State<PreviewShell>
             ),
             const SizedBox(height: 10),
             Text(
-              'Aktuell gecacht: ${_coverStats.fileCount} Cover-Bilder (${_coverStats.sizeLabel}) • ${_coverStats.failedCount} hängend/fehlgeschlagen • ${_freePackages.length} Free Packages',
+              tr('Aktuell gecacht: {0} Cover-Bilder ({1}) • {2} hängend/fehlgeschlagen • {3} Free Packages', [_coverStats.fileCount, _coverStats.sizeLabel, _coverStats.failedCount, _freePackages.length]),
               style: TextStyle(color: p.accentSecondary, fontSize: 12, fontWeight: FontWeight.w600),
             ),
             const SizedBox(height: 10),
@@ -4238,47 +4278,47 @@ class _PreviewShellState extends State<PreviewShell>
                   onPressed: () => unawaited(_refreshStuckCovers(forceAll: false)),
                   style: ElevatedButton.styleFrom(backgroundColor: p.accent, foregroundColor: p.bg),
                   icon: const Icon(Icons.refresh_rounded, size: 15),
-                  label: const Text('Bilder-Cache erneuern (hängende Bilder)', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700)),
+                  label: Text(tr('Bilder-Cache erneuern (hängende Bilder)'), style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700)),
                 ),
                 OutlinedButton.icon(
                   onPressed: () => unawaited(_refreshStuckCovers(forceAll: true)),
                   style: OutlinedButton.styleFrom(foregroundColor: p.accentSecondary, side: BorderSide(color: p.cardBorder)),
                   icon: const Icon(Icons.sync_rounded, size: 15),
-                  label: const Text('Alle Cover neu laden', style: TextStyle(fontSize: 12)),
+                  label: Text(tr('Alle Cover neu laden'), style: TextStyle(fontSize: 12)),
                 ),
                 OutlinedButton.icon(
                   onPressed: () async {
                     final cleared = await CoverCache.instance.clearDiskCache();
                     await _refreshCoverStats();
-                    _showToast('🗑 Bilder-Cache geleert (${cleared.fileCount} Dateien / ${cleared.sizeLabel} freigegeben).');
+                    _showToast(tr('🗑 Bilder-Cache geleert ({0} Dateien / {1} freigegeben).', [cleared.fileCount, cleared.sizeLabel]));
                   },
                   style: OutlinedButton.styleFrom(foregroundColor: p.warning, side: BorderSide(color: p.cardBorder)),
                   icon: const Icon(Icons.delete_sweep_rounded, size: 15),
-                  label: const Text('Bilder-Cache leeren', style: TextStyle(fontSize: 12)),
+                  label: Text(tr('Bilder-Cache leeren'), style: TextStyle(fontSize: 12)),
                 ),
                 OutlinedButton.icon(
                   onPressed: () async {
                     final f = File('$dataDir${Platform.pathSeparator}free_cache.json');
                     if (await f.exists()) await f.delete();
                     setState(() => _freePackages = buildDemoFreePackages());
-                    _showToast('🗑 Paket-Cache (free_cache.json) geleert.');
+                    _showToast(tr('🗑 Paket-Cache (free_cache.json) geleert.'));
                   },
                   style: OutlinedButton.styleFrom(foregroundColor: p.danger, side: BorderSide(color: p.cardBorder)),
                   icon: const Icon(Icons.delete_forever_rounded, size: 15),
-                  label: const Text('Paket-Cache leeren', style: TextStyle(fontSize: 12)),
+                  label: Text(tr('Paket-Cache leeren'), style: TextStyle(fontSize: 12)),
                 ),
                 OutlinedButton.icon(
                   onPressed: () => _openFolder(dataDir),
                   style: OutlinedButton.styleFrom(foregroundColor: p.muted, side: BorderSide(color: p.cardBorder)),
                   icon: const Icon(Icons.folder_open_rounded, size: 15),
-                  label: const Text('Datenordner öffnen', style: TextStyle(fontSize: 12)),
+                  label: Text(tr('Datenordner öffnen'), style: TextStyle(fontSize: 12)),
                 ),
               ],
             ),
           ]),
 
           // Card 3: Steam Account, Storage & Test
-          _settingsCard(p, '🔑 Steam-Konto, Speicherort & Steamworks-Test', [
+          _settingsCard(p, tr('🔑 Steam-Konto, Speicherort & Steamworks-Test'), [
             Row(
               children: [
                 Expanded(
@@ -4287,7 +4327,7 @@ class _PreviewShellState extends State<PreviewShell>
                     onChanged: (_) => setState(() {}),
                     obscureText: true,
                     style: TextStyle(color: p.text, fontSize: 12.5),
-                    decoration: const InputDecoration(labelText: 'Steam Web API Key (optional – lokal geht auch ohne)', isDense: true),
+                    decoration: InputDecoration(labelText: tr('Steam Web API Key (optional – lokal geht auch ohne)'), isDense: true),
                   ),
                 ),
                 const SizedBox(width: 10),
@@ -4295,7 +4335,7 @@ class _PreviewShellState extends State<PreviewShell>
                   child: TextField(
                     controller: _steamIdCtrl,
                     style: TextStyle(color: p.text, fontSize: 12.5),
-                    decoration: const InputDecoration(labelText: 'SteamID64 (leer = Auto aus Steam)', isDense: true),
+                    decoration: InputDecoration(labelText: tr('SteamID64 (leer = Auto aus Steam)'), isDense: true),
                   ),
                 ),
               ],
@@ -4305,14 +4345,14 @@ class _PreviewShellState extends State<PreviewShell>
               children: [
                 Expanded(
                   child: Text(
-                    'Aktiver Modus: ${RunControl.apiModeText(_apiKeyCtrl.text)}',
+                    tr('Aktiver Modus: {0}', [RunControl.apiModeText(_apiKeyCtrl.text)]),
                     style: TextStyle(color: p.muted, fontSize: 12),
                   ),
                 ),
                 TextButton.icon(
                   onPressed: () => _openCompareModesDialog(p),
                   icon: Icon(Icons.info_outline_rounded, size: 15, color: p.accent),
-                  label: Text('Vorteile & Nachteile', style: TextStyle(color: p.accent, fontSize: 12)),
+                  label: Text(tr('Vorteile & Nachteile'), style: TextStyle(color: p.accent, fontSize: 12)),
                 ),
               ],
             ),
@@ -4324,7 +4364,7 @@ class _PreviewShellState extends State<PreviewShell>
                   child: TextField(
                     controller: _steamPathCtrl,
                     style: TextStyle(color: p.text, fontSize: 12.5),
-                    decoration: const InputDecoration(labelText: 'Steam-Ordner (leer = automatisch erkennen)', isDense: true),
+                    decoration: InputDecoration(labelText: tr('Steam-Ordner (leer = automatisch erkennen)'), isDense: true),
                   ),
                 ),
                 const SizedBox(width: 10),
@@ -4340,7 +4380,7 @@ class _PreviewShellState extends State<PreviewShell>
                   onPressed: () async {
                     final tid = int.tryParse(_testAppIdCtrl.text.trim()) ?? 480;
                     if (_steamDllPath == null || NativeWorkerManager.findWorkerExe() == null) {
-                      _showToast('⚠ Steamworks-DLL oder steam_worker.exe nicht gefunden.');
+                      _showToast(tr('⚠ Steamworks-DLL oder steam_worker.exe nicht gefunden.'));
                       return;
                     }
                     final ok = await _workerMgr.startGame(
@@ -4350,12 +4390,12 @@ class _PreviewShellState extends State<PreviewShell>
                       owner: 'test',
                     );
                     _showToast(ok
-                        ? '🧪 10-Sekunden-Steamworks-Test gestartet (App $tid)!'
-                        : '⚠ Test konnte nicht gestartet werden.');
+                        ? tr('🧪 10-Sekunden-Steamworks-Test gestartet (App {0})!', [tid])
+                        : tr('⚠ Test konnte nicht gestartet werden.'));
                   },
                   style: OutlinedButton.styleFrom(foregroundColor: p.accent, side: BorderSide(color: p.cardBorder)),
                   icon: const Icon(Icons.science_rounded, size: 15),
-                  label: const Text('Test starten', style: TextStyle(fontSize: 12)),
+                  label: Text(tr('Test starten'), style: TextStyle(fontSize: 12)),
                 ),
               ],
             ),
@@ -4365,12 +4405,12 @@ class _PreviewShellState extends State<PreviewShell>
               runSpacing: 8,
               crossAxisAlignment: WrapCrossAlignment.center,
               children: [
-                Text('Konfig-Speicherort:', style: TextStyle(color: p.muted, fontSize: 12)),
-                for (final sm in const [
-                  ('documents', 'Dokumente (Standard)'),
+                Text(tr('Konfig-Speicherort:'), style: TextStyle(color: p.muted, fontSize: 12)),
+                for (final sm in [
+                  ('documents', tr('Dokumente (Standard)')),
                   ('appdata', 'AppData'),
-                  ('local', 'Portable (Programmordner)'),
-                  ('custom', 'Eigener Ordner …'),
+                  ('local', tr('Portable (Programmordner)')),
+                  ('custom', tr('Eigener Ordner …')),
                 ])
                   InkWell(
                     borderRadius: BorderRadius.circular(10),
@@ -4392,31 +4432,29 @@ class _PreviewShellState extends State<PreviewShell>
               TextField(
                 controller: _customDataDirCtrl,
                 style: TextStyle(color: p.text, fontSize: 12.5),
-                decoration: const InputDecoration(
-                  labelText: 'Eigener Datenordner (kompletter Pfad, z. B. D:\\Steam Idle Daten)',
+                decoration: InputDecoration(
+                  labelText: tr('Eigener Datenordner (kompletter Pfad, z. B. D:\\Steam Idle Daten)'),
                   isDense: true,
                 ),
               ),
             ],
             const SizedBox(height: 6),
             Text(
-              'Aktueller Datenordner: $dataDir\n'
-              'Beim Speichern mit anderem Speicherort werden config.json, Fortschritt, Free-Packages-Verlauf '
-              'und Cache dorthin kopiert (die Originale bleiben erhalten). Gilt auch für die Python-App.',
+              tr('Aktueller Datenordner: {0}\nBeim Speichern mit anderem Speicherort werden config.json, Fortschritt, Free-Packages-Verlauf und Cache dorthin kopiert (die Originale bleiben erhalten). Gilt auch für die Python-App.', [dataDir]),
               style: TextStyle(color: p.muted, fontSize: 11.5, height: 1.35),
             ),
           ]),
 
           // Card 4: Library & Filters
-          _settingsCard(p, '📚 Bibliothek & Spiel-Filter', [
+          _settingsCard(p, tr('📚 Bibliothek & Spiel-Filter'), [
             Wrap(
               spacing: 8,
               runSpacing: 8,
               children: [
-                _miniToggleChip(p, 'Gekaufte Spiele', _includeGames, (v) => setState(() => _includeGames = v)),
+                _miniToggleChip(p, tr('Gekaufte Spiele'), _includeGames, (v) => setState(() => _includeGames = v)),
                 _miniToggleChip(p, 'Gratis-Lizenzen', _includeFree, (v) => setState(() => _includeFree = v)),
-                _miniToggleChip(p, 'Apps & Tools', _includeApps, (v) => setState(() => _includeApps = v)),
-                _miniToggleChip(p, 'Manuelle AppIDs', _includeExtra, (v) => setState(() => _includeExtra = v)),
+                _miniToggleChip(p, tr('Apps & Tools'), _includeApps, (v) => setState(() => _includeApps = v)),
+                _miniToggleChip(p, tr('Manuelle AppIDs'), _includeExtra, (v) => setState(() => _includeExtra = v)),
               ],
             ),
             const SizedBox(height: 10),
@@ -4426,7 +4464,7 @@ class _PreviewShellState extends State<PreviewShell>
                   child: TextField(
                     controller: _extraAppIdsCtrl,
                     style: TextStyle(color: p.text, fontSize: 12.5),
-                    decoration: const InputDecoration(labelText: 'Zusätzliche manuelle AppIDs (Komma-getrennt)', isDense: true),
+                    decoration: InputDecoration(labelText: tr('Zusätzliche manuelle AppIDs (Komma-getrennt)'), isDense: true),
                   ),
                 ),
                 const SizedBox(width: 10),
@@ -4434,7 +4472,7 @@ class _PreviewShellState extends State<PreviewShell>
                   child: TextField(
                     controller: _nameFilterCtrl,
                     style: TextStyle(color: p.text, fontSize: 12.5),
-                    decoration: const InputDecoration(labelText: 'Dauerhafter Namensfilter (leer = alle)', isDense: true),
+                    decoration: InputDecoration(labelText: tr('Dauerhafter Namensfilter (leer = alle)'), isDense: true),
                   ),
                 ),
               ],
@@ -4443,12 +4481,12 @@ class _PreviewShellState extends State<PreviewShell>
             TextField(
               controller: _excludedCtrl,
               style: TextStyle(color: p.text, fontSize: 12.5),
-              decoration: const InputDecoration(labelText: 'Ausgeschlossene AppIDs (Anti-Cheat / Multiplayer, z. B. 730, 570, 440)', isDense: true),
+              decoration: InputDecoration(labelText: tr('Ausgeschlossene AppIDs (Anti-Cheat / Multiplayer, z. B. 730, 570, 440)'), isDense: true),
             ),
           ]),
 
           // Card 5: Playtime, Achievements, 32-Slot Pool & Cleanup
-          _settingsCard(p, '⏱ Spielzeit, 🏆 Achievements & ⚡ 32-Slot-Pool', [
+          _settingsCard(p, tr('⏱ Spielzeit, 🏆 Achievements & ⚡ 32-Slot-Pool'), [
             Row(
               children: [
                 Icon(Icons.memory_rounded, size: 16, color: poolColor),
@@ -4456,17 +4494,17 @@ class _PreviewShellState extends State<PreviewShell>
                 Expanded(
                   child: Text(
                     totalSlots > 32
-                        ? '⛔ Über Steam-Limit ($totalSlots/32)! Bitte auf max. 32 gesamt aufteilen.'
+                        ? tr('⛔ Über Steam-Limit ({0}/32)! Bitte auf max. 32 gesamt aufteilen.', [totalSlots])
                         : (totalSlots == 32
-                            ? '⚠ Steam-Pool voll (32/32): Weitere echte Spiele speichern keine Spielzeit!'
-                            : '✔ Gemeinsamer Steam-Pool: $_playtimeSlots Spielzeit + $_achSlots Achievements = $totalSlots/32 (${32 - totalSlots} frei)'),
+                            ? tr('⚠ Steam-Pool voll (32/32): Weitere echte Spiele speichern keine Spielzeit!')
+                            : tr('✔ Gemeinsamer Steam-Pool: {0} Spielzeit + {1} Achievements = {2}/32 ({3} frei)', [_playtimeSlots, _achSlots, totalSlots, 32 - totalSlots])),
                     style: TextStyle(color: poolColor, fontSize: 12.5, fontWeight: FontWeight.w700),
                   ),
                 ),
               ],
             ),
             const SizedBox(height: 8),
-            Text('Spielzeit parallel: $_playtimeSlots', style: TextStyle(color: p.muted, fontSize: 12)),
+            Text(tr('Spielzeit parallel: {0}', [_playtimeSlots]), style: TextStyle(color: p.muted, fontSize: 12)),
             Slider(
               value: _playtimeSlots.toDouble(),
               min: 1,
@@ -4476,7 +4514,7 @@ class _PreviewShellState extends State<PreviewShell>
               onChanged: (v) => setState(() => _playtimeSlots = v.round()),
               onChangeEnd: (v) => _saveUiPref({'max_parallel': v.round()}),
             ),
-            Text('Achievements parallel: $_achSlots', style: TextStyle(color: p.muted, fontSize: 12)),
+            Text(tr('Achievements parallel: {0}', [_achSlots]), style: TextStyle(color: p.muted, fontSize: 12)),
             Slider(
               value: _achSlots.toDouble(),
               min: 1,
@@ -4493,7 +4531,7 @@ class _PreviewShellState extends State<PreviewShell>
                     controller: _targetHoursCtrl,
                     onChanged: (_) => setState(() {}),
                     style: TextStyle(color: p.text, fontSize: 12.5),
-                    decoration: const InputDecoration(labelText: 'Ziel-Spielzeit Std. (0 = aus)', isDense: true),
+                    decoration: InputDecoration(labelText: tr('Ziel-Spielzeit Std. (0 = aus)'), isDense: true),
                   ),
                 ),
                 const SizedBox(width: 8),
@@ -4502,7 +4540,7 @@ class _PreviewShellState extends State<PreviewShell>
                     controller: _maxHoursCtrl,
                     onChanged: (_) => setState(() {}),
                     style: TextStyle(color: p.text, fontSize: 12.5),
-                    decoration: const InputDecoration(labelText: 'Max. Std./Durchgang (0 = aus)', isDense: true),
+                    decoration: InputDecoration(labelText: tr('Max. Std./Durchgang (0 = aus)'), isDense: true),
                   ),
                 ),
                 const SizedBox(width: 8),
@@ -4510,7 +4548,7 @@ class _PreviewShellState extends State<PreviewShell>
                   child: TextField(
                     controller: _autoRefreshCtrl,
                     style: TextStyle(color: p.text, fontSize: 12.5),
-                    decoration: const InputDecoration(labelText: 'Auto-Refresh Min. (0 = aus)', isDense: true),
+                    decoration: InputDecoration(labelText: tr('Auto-Refresh Min. (0 = aus)'), isDense: true),
                   ),
                 ),
                 const SizedBox(width: 8),
@@ -4519,7 +4557,7 @@ class _PreviewShellState extends State<PreviewShell>
                     controller: _achMaxCtrl,
                     onChanged: (_) => setState(() {}),
                     style: TextStyle(color: p.text, fontSize: 12.5),
-                    decoration: const InputDecoration(labelText: 'Max. Ach./Spiel (0 = alle)', isDense: true),
+                    decoration: InputDecoration(labelText: tr('Max. Ach./Spiel (0 = alle)'), isDense: true),
                   ),
                 ),
                 const SizedBox(width: 8),
@@ -4528,7 +4566,7 @@ class _PreviewShellState extends State<PreviewShell>
                     controller: _achDelayCtrl,
                     onChanged: (_) => setState(() {}),
                     style: TextStyle(color: p.text, fontSize: 12.5),
-                    decoration: const InputDecoration(labelText: 'Ach.-Verzögerung (Sek.)', isDense: true),
+                    decoration: InputDecoration(labelText: tr('Ach.-Verzögerung (Sek.)'), isDense: true),
                   ),
                 ),
               ],
@@ -4555,8 +4593,8 @@ class _PreviewShellState extends State<PreviewShell>
               spacing: 8,
               runSpacing: 8,
               children: [
-                _miniToggleChip(p, 'Standby / Auf neue Spiele warten', _watchForNewGames, (v) => setState(() => _watchForNewGames = v)),
-                _miniToggleChip(p, 'Steam-Reste automatisch bereinigen', _cleanupSteamLeftovers, (v) => setState(() => _cleanupSteamLeftovers = v)),
+                _miniToggleChip(p, tr('Standby / Auf neue Spiele warten'), _watchForNewGames, (v) => setState(() => _watchForNewGames = v)),
+                _miniToggleChip(p, tr('Steam-Reste automatisch bereinigen'), _cleanupSteamLeftovers, (v) => setState(() => _cleanupSteamLeftovers = v)),
               ],
             ),
             const SizedBox(height: 10),
@@ -4567,35 +4605,34 @@ class _PreviewShellState extends State<PreviewShell>
                 OutlinedButton.icon(
                   onPressed: () async {
                     final res = await SteamCleanupService.cleanLeftovers(customSteamPath: _userConfig.steamPath);
-                    _showToast('🧹 Steam-Cleanup: ${res.removedShaderDirs} Shader-Ordner + ${res.removedRegistryKeys} Registry-Reste entfernt.');
+                    _showToast(tr('🧹 Steam-Cleanup: {0} Shader-Ordner + {1} Registry-Reste entfernt.', [res.removedShaderDirs, res.removedRegistryKeys]));
                   },
                   style: OutlinedButton.styleFrom(foregroundColor: p.accent, side: BorderSide(color: p.cardBorder)),
                   icon: const Icon(Icons.cleaning_services_rounded, size: 15),
-                  label: const Text('Steam-Reste bereinigen', style: TextStyle(fontSize: 12)),
+                  label: Text(tr('Steam-Reste bereinigen'), style: TextStyle(fontSize: 12)),
                 ),
                 OutlinedButton.icon(
                   onPressed: () async {
                     final ok = await _confirm(
-                      title: 'Steam neu starten?',
-                      message: 'Steam jetzt sauber beenden und neu starten, um die Bibliotheksanzeige '
-                          'zurückzusetzen? (Du bleibst eingeloggt.)',
-                      okLabel: 'Neu starten',
+                      title: tr('Steam neu starten?'),
+                      message: tr('Steam jetzt sauber beenden und neu starten, um die Bibliotheksanzeige zurückzusetzen? (Du bleibst eingeloggt.)'),
+                      okLabel: tr('Neu starten'),
                     );
                     if (!ok) return;
-                    _showToast('🔄 Starte Steam neu …');
+                    _showToast(tr('🔄 Starte Steam neu …'));
                     final res = await SteamCleanupService.restartSteam(customSteamPath: _userConfig.steamPath);
                     _showToast(res.ok ? '✔ ${res.message}' : '⚠ ${res.message}');
                   },
                   style: OutlinedButton.styleFrom(foregroundColor: p.warning, side: BorderSide(color: p.cardBorder)),
                   icon: const Icon(Icons.restart_alt_rounded, size: 15),
-                  label: const Text('Steam neu starten', style: TextStyle(fontSize: 12)),
+                  label: Text(tr('Steam neu starten'), style: TextStyle(fontSize: 12)),
                 ),
                 OutlinedButton.icon(
                   onPressed: () async {
                     final ok = await _confirm(
-                      title: 'Fortschritt zurücksetzen?',
-                      message: 'Vergessen, welche Spiele schon erledigt sind (Spielzeit und Achievements)?',
-                      okLabel: 'Zurücksetzen',
+                      title: tr('Fortschritt zurücksetzen?'),
+                      message: tr('Vergessen, welche Spiele schon erledigt sind (Spielzeit und Achievements)?'),
+                      okLabel: tr('Zurücksetzen'),
                       danger: true,
                     );
                     if (!ok) return;
@@ -4609,23 +4646,23 @@ class _PreviewShellState extends State<PreviewShell>
                         if (g.state == GameRunState.done) g.state = GameRunState.queued;
                       }
                     });
-                    _showToast('🗑 Erledigt-Listen (done.json & achievements_done.json) zurückgesetzt.');
+                    _showToast(tr('🗑 Erledigt-Listen (done.json & achievements_done.json) zurückgesetzt.'));
                   },
                   style: OutlinedButton.styleFrom(foregroundColor: p.danger, side: BorderSide(color: p.cardBorder)),
                   icon: const Icon(Icons.restore_rounded, size: 15),
-                  label: const Text('Erledigt-Listen zurücksetzen', style: TextStyle(fontSize: 12)),
+                  label: Text(tr('Erledigt-Listen zurücksetzen'), style: TextStyle(fontSize: 12)),
                 ),
               ],
             ),
           ]),
 
           // Card 6: Free Packages, Session & Auto-Pipeline
-          _settingsCard(p, '🎁 Free Packages, Web-Session & Auto-Pipeline', [
+          _settingsCard(p, tr('🎁 Free Packages, Web-Session & Auto-Pipeline'), [
             Row(
               children: [
                 Expanded(
                   child: Text(
-                    'Die Store-Scan-Filter, Presets und Sortieroptionen findest du jetzt direkt über der Liste im Free-Packages-Tab (inkl. Live-Speicherung).',
+                    tr('Die Store-Scan-Filter, Presets und Sortieroptionen findest du jetzt direkt über der Liste im Free-Packages-Tab (inkl. Live-Speicherung).'),
                     style: TextStyle(color: p.muted, fontSize: 12),
                   ),
                 ),
@@ -4640,7 +4677,7 @@ class _PreviewShellState extends State<PreviewShell>
                     side: BorderSide(color: p.cardBorder),
                   ),
                   icon: const Icon(Icons.tune_rounded, size: 15),
-                  label: const Text('Scan-Filter öffnen', style: TextStyle(fontSize: 12)),
+                  label: Text(tr('Scan-Filter öffnen'), style: TextStyle(fontSize: 12)),
                 ),
               ],
             ),
@@ -4651,7 +4688,7 @@ class _PreviewShellState extends State<PreviewShell>
                   child: TextField(
                     controller: _freeBatchCtrl,
                     style: TextStyle(color: p.text, fontSize: 12.5),
-                    decoration: const InputDecoration(labelText: 'Batch-Größe (0 = endlos)', isDense: true),
+                    decoration: InputDecoration(labelText: tr('Batch-Größe (0 = endlos)'), isDense: true),
                   ),
                 ),
                 const SizedBox(width: 8),
@@ -4659,7 +4696,7 @@ class _PreviewShellState extends State<PreviewShell>
                   child: TextField(
                     controller: _freeCooldownCtrl,
                     style: TextStyle(color: p.text, fontSize: 12.5),
-                    decoration: const InputDecoration(labelText: 'Cooldown (Min.)', isDense: true),
+                    decoration: InputDecoration(labelText: tr('Cooldown (Min.)'), isDense: true),
                   ),
                 ),
                 const SizedBox(width: 8),
@@ -4667,7 +4704,7 @@ class _PreviewShellState extends State<PreviewShell>
                   child: TextField(
                     controller: _freeProbeSecCtrl,
                     style: TextStyle(color: p.text, fontSize: 12.5),
-                    decoration: const InputDecoration(labelText: 'Cooldown-Probe (Sek.)', isDense: true),
+                    decoration: InputDecoration(labelText: tr('Cooldown-Probe (Sek.)'), isDense: true),
                   ),
                 ),
                 const SizedBox(width: 8),
@@ -4675,7 +4712,7 @@ class _PreviewShellState extends State<PreviewShell>
                   child: TextField(
                     controller: _freeMaxRejCtrl,
                     style: TextStyle(color: p.text, fontSize: 12.5),
-                    decoration: const InputDecoration(labelText: 'Auto-Skip nach N× (0=aus)', isDense: true),
+                    decoration: InputDecoration(labelText: tr('Auto-Skip nach N× (0=aus)'), isDense: true),
                   ),
                 ),
                 const SizedBox(width: 8),
@@ -4683,7 +4720,7 @@ class _PreviewShellState extends State<PreviewShell>
                   child: TextField(
                     controller: _freeReqDelayCtrl,
                     style: TextStyle(color: p.text, fontSize: 12.5),
-                    decoration: const InputDecoration(labelText: 'Delay (Sek.)', isDense: true),
+                    decoration: InputDecoration(labelText: tr('Delay (Sek.)'), isDense: true),
                   ),
                 ),
               ],
@@ -4693,13 +4730,13 @@ class _PreviewShellState extends State<PreviewShell>
               spacing: 8,
               runSpacing: 8,
               children: [
-                _miniToggleChip(p, 'Cooldown-Früh-Probe aktiv', _cooldownProbeEnabled, (v) => setState(() => _cooldownProbeEnabled = v)),
-                _miniToggleChip(p, 'Pipeline: Claimen', _pipelineClaim, (v) => setState(() => _pipelineClaim = v)),
-                _miniToggleChip(p, 'Pipeline: Neu laden', _pipelineReload, (v) => setState(() => _pipelineReload = v)),
-                _miniToggleChip(p, 'Pipeline: Achievements', _pipelineAchievements, (v) => setState(() => _pipelineAchievements = v)),
-                _miniToggleChip(p, 'Pipeline: Spielzeit', _pipelinePlaytime, (v) => setState(() => _pipelinePlaytime = v)),
-                _miniToggleChip(p, 'Pipeline: Endlos-Schleife', _pipelineLoop, (v) => setState(() => _pipelineLoop = v)),
-                _miniToggleChip(p, 'Cookies in config.json speichern', _freeSaveCookies, (v) => setState(() => _freeSaveCookies = v)),
+                _miniToggleChip(p, tr('Cooldown-Früh-Probe aktiv'), _cooldownProbeEnabled, (v) => setState(() => _cooldownProbeEnabled = v)),
+                _miniToggleChip(p, tr('Pipeline: Claimen'), _pipelineClaim, (v) => setState(() => _pipelineClaim = v)),
+                _miniToggleChip(p, tr('Pipeline: Neu laden'), _pipelineReload, (v) => setState(() => _pipelineReload = v)),
+                _miniToggleChip(p, tr('Pipeline: Achievements'), _pipelineAchievements, (v) => setState(() => _pipelineAchievements = v)),
+                _miniToggleChip(p, tr('Pipeline: Spielzeit'), _pipelinePlaytime, (v) => setState(() => _pipelinePlaytime = v)),
+                _miniToggleChip(p, tr('Pipeline: Endlos-Schleife'), _pipelineLoop, (v) => setState(() => _pipelineLoop = v)),
+                _miniToggleChip(p, tr('Cookies in config.json speichern'), _freeSaveCookies, (v) => setState(() => _freeSaveCookies = v)),
               ],
             ),
             const SizedBox(height: 10),
@@ -4710,7 +4747,7 @@ class _PreviewShellState extends State<PreviewShell>
                     controller: _freeSessionIdCtrl,
                     obscureText: true,
                     style: TextStyle(color: p.text, fontSize: 12.5),
-                    decoration: const InputDecoration(labelText: 'sessionid Cookie (via Mini-Browser)', isDense: true),
+                    decoration: InputDecoration(labelText: tr('sessionid Cookie (via Mini-Browser)'), isDense: true),
                   ),
                 ),
                 const SizedBox(width: 10),
@@ -4719,7 +4756,7 @@ class _PreviewShellState extends State<PreviewShell>
                     controller: _freeLoginSecureCtrl,
                     obscureText: true,
                     style: TextStyle(color: p.text, fontSize: 12.5),
-                    decoration: const InputDecoration(labelText: 'steamLoginSecure Cookie (via Mini-Browser)', isDense: true),
+                    decoration: InputDecoration(labelText: tr('steamLoginSecure Cookie (via Mini-Browser)'), isDense: true),
                   ),
                 ),
               ],
@@ -4733,13 +4770,13 @@ class _PreviewShellState extends State<PreviewShell>
                   onPressed: _loginActive ? null : () => unawaited(_runSteamMiniBrowserLogin()),
                   style: ElevatedButton.styleFrom(backgroundColor: p.success, foregroundColor: p.bg),
                   icon: const Icon(Icons.vpn_key_rounded, size: 15),
-                  label: Text(_loginActive ? 'Mini-Browser läuft…' : 'Steam Mini-Browser Login', style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w800)),
+                  label: Text(_loginActive ? tr('Mini-Browser läuft…') : tr('Steam Mini-Browser Login'), style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w800)),
                 ),
                 OutlinedButton.icon(
                   onPressed: _sessionChecking ? null : () => unawaited(_testFreeSession()),
                   style: OutlinedButton.styleFrom(foregroundColor: p.accent, side: BorderSide(color: p.cardBorder)),
                   icon: const Icon(Icons.verified_user_rounded, size: 15),
-                  label: Text(_sessionChecking ? 'Prüfe …' : 'Session prüfen', style: const TextStyle(fontSize: 12)),
+                  label: Text(_sessionChecking ? tr('Prüfe …') : tr('Session prüfen'), style: const TextStyle(fontSize: 12)),
                 ),
                 OutlinedButton.icon(
                   onPressed: () async {
@@ -4748,20 +4785,20 @@ class _PreviewShellState extends State<PreviewShell>
                     await ConfigStore.savePatch({'free_sessionid': '', 'free_steam_login_secure': ''});
                     _freeSessionIdCtrl.clear();
                     _freeLoginSecureCtrl.clear();
-                    _showToast('🗑 Mini-Browser Login-Profil & Session-Cookies gelöscht.');
+                    _showToast(tr('🗑 Mini-Browser Login-Profil & Session-Cookies gelöscht.'));
                   },
                   style: OutlinedButton.styleFrom(foregroundColor: p.warning, side: BorderSide(color: p.cardBorder)),
                   icon: const Icon(Icons.no_accounts_rounded, size: 15),
-                  label: const Text('Login-Profil löschen', style: TextStyle(fontSize: 12)),
+                  label: Text(tr('Login-Profil löschen'), style: TextStyle(fontSize: 12)),
                 ),
               ],
             ),
           ]),
 
           // Card 7: Continuous 3-Level Debug Logging
-          _settingsCard(p, '🧾 Debug-Log-Datei (steam_idle.log)', [
+          _settingsCard(p, tr('🧾 Debug-Log-Datei (steam_idle.log)'), [
             Text(
-              'Fortlaufende Log-Datei mit Leerzeilen-Trenner bei jedem Neustart & automatischer Geheimnis-Schwärzung (Größe: $_logFileSize).',
+              tr('Fortlaufende Log-Datei mit Leerzeilen-Trenner bei jedem Neustart & automatischer Geheimnis-Schwärzung (Größe: {0}).', [_logFileSize]),
               style: TextStyle(color: p.muted, fontSize: 11.5),
             ),
             const SizedBox(height: 8),
@@ -4770,10 +4807,10 @@ class _PreviewShellState extends State<PreviewShell>
               runSpacing: 8,
               crossAxisAlignment: WrapCrossAlignment.center,
               children: [
-                for (final entry in const [
-                  (DebugLogger.levelOff, 'Aus'),
-                  (DebugLogger.levelImportant, 'Wichtig (Standard)'),
-                  (DebugLogger.levelAll, 'Alles (Komplett-Debug)'),
+                for (final entry in [
+                  (DebugLogger.levelOff, tr('Aus')),
+                  (DebugLogger.levelImportant, tr('Wichtig (Standard)')),
+                  (DebugLogger.levelAll, tr('Alles (Komplett-Debug)')),
                 ])
                   InkWell(
                     borderRadius: BorderRadius.circular(10),
@@ -4794,7 +4831,7 @@ class _PreviewShellState extends State<PreviewShell>
                   ),
                 _miniToggleChip(
                   p,
-                  'DEBUG live im Log-Tab anzeigen',
+                  tr('DEBUG live im Log-Tab anzeigen'),
                   _debugShowInWindow,
                   (v) {
                     setState(() {
@@ -4825,8 +4862,8 @@ class _PreviewShellState extends State<PreviewShell>
     final (ok, info) = await FreePackagesService.verifySession(sessionId: sid, steamLoginSecure: sls);
     if (!mounted) return;
     setState(() => _sessionChecking = false);
-    _showToast(ok ? '✔ Session gültig – eingeloggt als $info' : '✖ Session ungültig / abgelaufen: $info');
-    _addLog(ok ? 'Session-Test: OK ($info)' : 'Session-Test fehlgeschlagen: $info', tag: 'login');
+    _showToast(ok ? tr('✔ Session gültig – eingeloggt als {0}', [info]) : tr('✖ Session ungültig / abgelaufen: {0}', [trDyn(info)]));
+    _addLog(ok ? tr('Session-Test: OK ({0})', [info]) : tr('Session-Test fehlgeschlagen: {0}', [info]), tag: 'login');
   }
 
   /// "Liste anzeigen": everything still to do, with per-game run time and
@@ -4840,16 +4877,13 @@ class _PreviewShellState extends State<PreviewShell>
           .toList();
       final known = todo.where((g) => g.achTotal > 0).fold<int>(0, (a, g) => a + (g.achTotal - g.achUnlocked));
       final unknown = todo.where((g) => g.achTotal < 0).length;
-      summary = '${todo.length} Spiele mit offenen Achievements • $known offene Achievements'
-          '${unknown > 0 ? ' (+ $unknown Spiele mit unbekannter Anzahl)' : ''} • $_achSlots parallel';
+      summary = tr('{0} Spiele mit offenen Achievements • {1} offene Achievements{2} • {3} parallel', [todo.length, known, unknown > 0 ? tr(' (+ {0} Spiele mit unbekannter Anzahl)', [unknown]) : '', _achSlots]);
     } else {
       todo = _games.where((g) => g.state == GameRunState.queued || g.state == GameRunState.running).toList();
       final eta = _eta.estimatePlaytime(_games, _userConfig, _playtimeSlots);
       final done = _games.where((g) => g.state == GameRunState.done).length;
       final excluded = _games.where((g) => g.state == GameRunState.excluded).length;
-      summary = '${todo.length} Spiele offen • geschätzte Gesamtdauer: '
-          '${eta.endless ? '∞ (Endlos-Modus)' : RunControl.formatDuration(eta.seconds)} '
-          'bei $_playtimeSlots parallel • $done fertig • $excluded ausgeschlossen';
+      summary = tr('{0} Spiele offen • geschätzte Gesamtdauer: {1} bei {2} parallel • {3} fertig • {4} ausgeschlossen', [todo.length, eta.endless ? tr('∞ (Endlos-Modus)') : RunControl.formatDuration(eta.seconds), _playtimeSlots, done, excluded]);
     }
     showDialog<void>(
       context: context,
@@ -4859,7 +4893,7 @@ class _PreviewShellState extends State<PreviewShell>
           borderRadius: BorderRadius.circular(p.cardRadius),
           side: BorderSide(color: p.cardBorder),
         ),
-        title: Text(achievements ? 'Achievements – offene Spiele' : 'Spiele zum Abarbeiten',
+        title: Text(achievements ? tr('Achievements – offene Spiele') : tr('Spiele zum Abarbeiten'),
             style: TextStyle(color: p.text)),
         content: SizedBox(
           width: 640,
@@ -4872,22 +4906,22 @@ class _PreviewShellState extends State<PreviewShell>
               Row(
                 children: [
                   SizedBox(width: 84, child: Text('AppID', style: _thStyle(p))),
-                  Expanded(child: Text('Name', style: _thStyle(p))),
+                  Expanded(child: Text(tr('Name'), style: _thStyle(p))),
                   SizedBox(
                     width: 110,
-                    child: Text(achievements ? 'Achievements' : 'Spielzeit',
+                    child: Text(achievements ? tr('Achievements') : tr('Spielzeit'),
                         textAlign: TextAlign.right, style: _thStyle(p)),
                   ),
                   SizedBox(
                     width: 100,
-                    child: Text(achievements ? 'Offen' : 'Laufzeit', textAlign: TextAlign.right, style: _thStyle(p)),
+                    child: Text(achievements ? tr('Offen') : tr('Laufzeit'), textAlign: TextAlign.right, style: _thStyle(p)),
                   ),
                 ],
               ),
               Divider(color: p.cardBorder, height: 12),
               Expanded(
                 child: todo.isEmpty
-                    ? Center(child: Text('Nichts mehr zu tun 🎉', style: TextStyle(color: p.muted)))
+                    ? Center(child: Text(tr('Nichts mehr zu tun 🎉'), style: TextStyle(color: p.muted)))
                     : ListView.builder(
                         itemCount: todo.length,
                         itemBuilder: (_, i) {
@@ -4923,7 +4957,7 @@ class _PreviewShellState extends State<PreviewShell>
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(),
-            child: Text('Schließen', style: TextStyle(color: p.accent)),
+            child: Text(tr('Schließen'), style: TextStyle(color: p.accent)),
           ),
         ],
       ),
@@ -4939,7 +4973,7 @@ class _PreviewShellState extends State<PreviewShell>
           borderRadius: BorderRadius.circular(p.cardRadius),
           side: BorderSide(color: p.cardBorder),
         ),
-        title: Text('Lokal-Modus (ohne Key) vs. Steam Web API-Key', style: TextStyle(color: p.text)),
+        title: Text(tr('Lokal-Modus (ohne Key) vs. Steam Web API-Key'), style: TextStyle(color: p.text)),
         content: SizedBox(
           width: 620,
           child: SingleChildScrollView(
@@ -4949,7 +4983,7 @@ class _PreviewShellState extends State<PreviewShell>
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(),
-            child: Text('Schließen', style: TextStyle(color: p.accent)),
+            child: Text(tr('Schließen'), style: TextStyle(color: p.accent)),
           ),
         ],
       ),
@@ -4966,22 +5000,22 @@ class _PreviewShellState extends State<PreviewShell>
           borderRadius: BorderRadius.circular(p.cardRadius),
           side: BorderSide(color: p.cardBorder),
         ),
-        title: Text('SteamDB SubIDs importieren', style: TextStyle(color: p.text)),
+        title: Text(tr('SteamDB SubIDs importieren'), style: TextStyle(color: p.text)),
         content: SizedBox(
           width: 480,
           child: TextField(
             controller: ctrl,
             maxLines: 6,
             style: TextStyle(color: p.text, fontSize: 12.5),
-            decoration: const InputDecoration(
-              hintText: 'SteamDB Free-Packages Liste oder SubIDs hier einfügen (z. B. 41201, 34912, …)',
+            decoration: InputDecoration(
+              hintText: tr('SteamDB Free-Packages Liste oder SubIDs hier einfügen (z. B. 41201, 34912, …)'),
             ),
           ),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(),
-            child: Text('Abbrechen', style: TextStyle(color: p.muted)),
+            child: Text(tr('Abbrechen'), style: TextStyle(color: p.muted)),
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(backgroundColor: p.accent, foregroundColor: p.bg),
@@ -5008,9 +5042,9 @@ class _PreviewShellState extends State<PreviewShell>
                 }
               });
               Navigator.of(ctx).pop();
-              _showToast('📋 $added neue SteamDB SubIDs importiert!');
+              _showToast(tr('📋 {0} neue SteamDB SubIDs importiert!', [added]));
             },
-            child: const Text('Importieren', style: TextStyle(fontWeight: FontWeight.w800)),
+            child: Text(tr('Importieren'), style: TextStyle(fontWeight: FontWeight.w800)),
           ),
         ],
       ),
@@ -5063,7 +5097,7 @@ class _PreviewShellState extends State<PreviewShell>
               borderRadius: BorderRadius.circular(p.cardRadius),
               side: BorderSide(color: p.cardBorder),
             ),
-            title: Text('Übersprungene Pakete (${all.length})', style: TextStyle(color: p.text)),
+            title: Text(tr('Übersprungene Pakete ({0})', [all.length]), style: TextStyle(color: p.text)),
             content: SizedBox(
               width: 640,
               height: 460,
@@ -5074,44 +5108,44 @@ class _PreviewShellState extends State<PreviewShell>
                     spacing: 6,
                     runSpacing: 6,
                     children: [
-                      chip('all', 'Alle (${all.length})'),
+                      chip('all', tr('Alle ({0})', [all.length])),
                       for (final e in FreePackagesService.skipCategoryLabels.entries)
-                        if ((counts[e.key] ?? 0) > 0) chip(e.key, '${e.value} (${counts[e.key]})'),
+                        if ((counts[e.key] ?? 0) > 0) chip(e.key, '${tr(e.value)} (${counts[e.key]})'),
                     ],
                   ),
                   const SizedBox(height: 8),
                   TextField(
                     style: TextStyle(color: p.text, fontSize: 12.5),
-                    decoration: const InputDecoration(
+                    decoration: InputDecoration(
                       isDense: true,
                       prefixIcon: Icon(Icons.search_rounded, size: 18),
-                      hintText: 'Suchen (Name, AppID oder SubID) …',
+                      hintText: tr('Suchen (Name, AppID oder SubID) …'),
                     ),
                     onChanged: (v) => setDlgState(() => query = v),
                   ),
                   const SizedBox(height: 8),
                   Expanded(
                     child: shown.isEmpty
-                        ? Center(child: Text('Keine übersprungenen Pakete.', style: TextStyle(color: p.muted)))
+                        ? Center(child: Text(tr('Keine übersprungenen Pakete.'), style: TextStyle(color: p.muted)))
                         : ListView.builder(
                             itemCount: shown.length,
                             itemBuilder: (_, i) {
                               final s = shown[i];
-                              final idTxt = s.appid > 0 ? 'App ${s.appid}' : 'Sub ${s.subid}';
+                              final idTxt = s.appid > 0 ? tr('App {0}', [s.appid]) : tr('Sub {0}', [s.subid]);
                               return ListTile(
                                 dense: true,
                                 leading: Icon(Icons.block_rounded, color: p.warning, size: 18),
                                 title: Text(s.name,
                                     overflow: TextOverflow.ellipsis,
                                     style: TextStyle(color: p.text, fontWeight: FontWeight.w600, fontSize: 13)),
-                                subtitle: Text('$idTxt • ${s.detail}',
+                                subtitle: Text('$idTxt • ${trDyn(s.detail)}',
                                     overflow: TextOverflow.ellipsis,
                                     style: TextStyle(color: p.muted, fontSize: 11.5)),
                                 trailing: Row(
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
                                     IconButton(
-                                      tooltip: 'Steam-Seite öffnen',
+                                      tooltip: tr('Steam-Seite öffnen'),
                                       icon: Icon(Icons.public_rounded, size: 17, color: p.accent),
                                       onPressed: () => s.appid > 0
                                           ? _openSteamStore(s.appid)
@@ -5119,7 +5153,7 @@ class _PreviewShellState extends State<PreviewShell>
                                     ),
                                     TextButton(
                                       onPressed: () => unawaited(unskip(s)),
-                                      child: Text('Entsperren', style: TextStyle(color: p.accent, fontSize: 11.5)),
+                                      child: Text(tr('Entsperren'), style: TextStyle(color: p.accent, fontSize: 11.5)),
                                     ),
                                   ],
                                 ),
@@ -5140,15 +5174,15 @@ class _PreviewShellState extends State<PreviewShell>
                           _freeFailCounts.remove(s.appid > 0 ? 'app:${s.appid}' : 'sub:${s.subid}');
                         }
                         setDlgState(() {});
-                        _showToast('↻ ${rejected.length} abgelehnte Pakete werden erneut versucht.');
+                        _showToast(tr('↻ {0} abgelehnte Pakete werden erneut versucht.', [rejected.length]));
                       },
                 icon: Icon(Icons.replay_rounded, size: 16, color: rejected.isEmpty ? p.muted : p.warning),
-                label: Text('Alle Abgelehnten erneut versuchen (${rejected.length})',
+                label: Text(tr('Alle Abgelehnten erneut versuchen ({0})', [rejected.length]),
                     style: TextStyle(color: rejected.isEmpty ? p.muted : p.warning)),
               ),
               TextButton(
                 onPressed: () => Navigator.of(ctx).pop(),
-                child: Text('Schließen', style: TextStyle(color: p.accent)),
+                child: Text(tr('Schließen'), style: TextStyle(color: p.accent)),
               ),
             ],
           );
@@ -5211,7 +5245,7 @@ class _PreviewShellState extends State<PreviewShell>
         children: [
           _densBtn(p, ViewDensity.compactTable, Icons.table_rows_rounded, 'Kompakt-Tabelle'),
           _densBtn(p, ViewDensity.mediumCards, Icons.view_module_rounded, 'Mittel-Karten'),
-          _densBtn(p, ViewDensity.largeCovers, Icons.grid_view_rounded, 'Große Cover'),
+          _densBtn(p, ViewDensity.largeCovers, Icons.grid_view_rounded, tr('Große Cover')),
         ],
       ),
     );
@@ -5274,14 +5308,14 @@ class _PreviewShellState extends State<PreviewShell>
           value: _achOrder,
           dropdownColor: p.surface,
           style: TextStyle(color: p.text, fontSize: 12),
-          items: const [
-            DropdownMenuItem(value: 'progress', child: Text('Fortschritt (höchster zuerst)')),
-            DropdownMenuItem(value: 'most_achievements', child: Text('Meiste Trophäen zuerst')),
-            DropdownMenuItem(value: 'least_achievements', child: Text('Wenigste Trophäen zuerst')),
-            DropdownMenuItem(value: 'most_open', child: Text('Meiste offene zuerst')),
+          items: [
+            DropdownMenuItem(value: 'progress', child: Text(tr('Fortschritt (höchster zuerst)'))),
+            DropdownMenuItem(value: 'most_achievements', child: Text(tr('Meiste Trophäen zuerst'))),
+            DropdownMenuItem(value: 'least_achievements', child: Text(tr('Wenigste Trophäen zuerst'))),
+            DropdownMenuItem(value: 'most_open', child: Text(tr('Meiste offene zuerst'))),
             DropdownMenuItem(value: 'name_asc', child: Text('Name (A–Z)')),
             DropdownMenuItem(value: 'name_desc', child: Text('Name (Z–A)')),
-            DropdownMenuItem(value: 'random', child: Text('Zufällig')),
+            DropdownMenuItem(value: 'random', child: Text(tr('Zufällig'))),
           ],
           onChanged: (v) {
             if (v != null) {
@@ -5333,15 +5367,15 @@ class _PreviewShellState extends State<PreviewShell>
           value: _freeSortBy,
           dropdownColor: p.surface,
           style: TextStyle(color: p.text, fontSize: 11.5),
-          items: const [
-            DropdownMenuItem(value: 'achievements_desc', child: Text('🏆 Meiste Achievements')),
-            DropdownMenuItem(value: 'achievements_asc', child: Text('🏆 Wenigste Achievements')),
-            DropdownMenuItem(value: 'name_asc', child: Text('🔤 Name (A–Z)')),
-            DropdownMenuItem(value: 'name_desc', child: Text('🔤 Name (Z–A)')),
-            DropdownMenuItem(value: 'appid_desc', child: Text('🆕 Neueste (AppID ↓)')),
-            DropdownMenuItem(value: 'appid_asc', child: Text('🕰 Älteste (AppID ↑)')),
-            DropdownMenuItem(value: 'status', child: Text('⚡ Status (Offen zuerst)')),
-            DropdownMenuItem(value: 'random', child: Text('🎲 Zufällig')),
+          items: [
+            DropdownMenuItem(value: 'achievements_desc', child: Text(tr('🏆 Meiste Achievements'))),
+            DropdownMenuItem(value: 'achievements_asc', child: Text(tr('🏆 Wenigste Achievements'))),
+            DropdownMenuItem(value: 'name_asc', child: Text(tr('🔤 Name (A–Z)'))),
+            DropdownMenuItem(value: 'name_desc', child: Text(tr('🔤 Name (Z–A)'))),
+            DropdownMenuItem(value: 'appid_desc', child: Text(tr('🆕 Neueste (AppID ↓)'))),
+            DropdownMenuItem(value: 'appid_asc', child: Text(tr('🕰 Älteste (AppID ↑)'))),
+            DropdownMenuItem(value: 'status', child: Text(tr('⚡ Status (Offen zuerst)'))),
+            DropdownMenuItem(value: 'random', child: Text(tr('🎲 Zufällig'))),
           ],
           onChanged: (v) {
             if (v != null) {
