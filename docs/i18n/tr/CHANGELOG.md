@@ -4,6 +4,13 @@
 
 Bu projedeki tüm önemli değişiklikler bu dosyada belgelenir. Biçim [Keep a Changelog](https://keepachangelog.com/tr-TR/0.3.9/) standardını izler ve proje [Anlamsal Sürümleme](https://semver.org/lang/tr/) kullanır.
 
+## [0.4.4] – 2026-12-15
+
+### Eklendi – Belgeler'de Kapak Önbelleği, Tam Hata Ayıklama Günlüğü, Tüm Eski Ayarlar ve Flutter Windows Yükleyici
+- **`Documents/Steam Idle Automation/cover_cache/` içinde kalıcı kapak önbelleği:** 3 mod (**Kapalı** · **Yalnızca sahip olunan oyunlar** · **Ücretsiz Paketler dahil tümü**), canlı istatistikler ve takılan görseller için **🔄 Görsel Önbelleğini Yenile** düğmesi.
+- **Tam 3 seviyeli hata ayıklama günlüğü (`debug_log.dart`):** gizli bilgi maskelemeli global çökme yakalama, başlıkta ayar özeti, **Pencerede DEBUG** anahtarı, klasör açma ve kopyalama.
+- **Eski uygulamadaki ayarların %100'ü + GitHub Releases'ta otomatik Flutter Windows yükleyici (`flutter-setup.exe`) ve taşınabilir ZIP.**
+
 ## [0.4.3] – 2026-12-15
 
 ### Flutter + Dart için %100 Özellik Eşitliği ve Tam Regresyon Test Paketi

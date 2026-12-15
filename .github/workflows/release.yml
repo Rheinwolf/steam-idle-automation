@@ -123,6 +123,71 @@ jobs:
             "dist/SteamIdleAutomation-v${{ needs.release.outputs.version }}-setup.exe" \
             --clobber
 
+  build-flutter-windows:
+    needs: release
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Check out (SHA-256 repository)
+        shell: bash
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth 1 origin "$GITHUB_REF"
+          git checkout -q FETCH_HEAD
+
+      - name: Set up Flutter (stable)
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Run Flutter & Dart regression tests
+        shell: pwsh
+        run: |
+          Set-Location flutter_preview
+          flutter test
+
+      - name: Build Flutter Windows x64 Release + native Dart FFI worker
+        shell: pwsh
+        run: |
+          Set-Location flutter_preview
+          flutter build windows --release
+          dart compile exe bin\steam_worker.dart -o build\windows\x64\runner\Release\steam_worker.exe
+
+      - name: Package Portable ZIP and Inno Setup Windows Installer
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path dist | Out-Null
+          $ver = "${{ needs.release.outputs.version }}"
+          Compress-Archive -Path "flutter_preview\build\windows\x64\runner\Release\*" `
+            -DestinationPath "dist\SteamIdleAutomation-v$ver-flutter-win64.zip" -Force
+          $iscc = (Get-Command iscc -ErrorAction SilentlyContinue)?.Source
+          if (-not $iscc) {
+            foreach ($p in @("C:\Program Files (x86)\Inno Setup 6\ISCC.exe", "C:\Program Files\Inno Setup 6\ISCC.exe")) {
+              if (Test-Path $p) { $iscc = $p; break }
+            }
+          }
+          if (-not $iscc) {
+            choco install innosetup -y --no-progress
+            $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
+          }
+          & $iscc "/DAppVersion=$ver" packaging\installer_flutter.iss
+
+      - name: Upload Flutter Windows packages to release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="v${{ needs.release.outputs.version }}"
+          gh release upload "$tag" \
+            "dist/SteamIdleAutomation-v${{ needs.release.outputs.version }}-flutter-win64.zip" \
+            "dist/SteamIdleAutomation-v${{ needs.release.outputs.version }}-flutter-setup.exe" \
+            --clobber
+
   build-macos-arm64:
     needs: release
     runs-on: macos-latest
