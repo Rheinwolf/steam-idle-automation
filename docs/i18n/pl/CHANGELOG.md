@@ -4,6 +4,13 @@
 
 Wszystkie istotne zmiany w tym projekcie są dokumentowane w tym pliku. Format jest zgodny z [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), a projekt stosuje [wersjonowanie semantyczne](https://semver.org/lang/pl/).
 
+## [2.3.0] – 2026-12-15
+
+### Dodano – Statystyki na żywo Free Packages, filtry skanowania nad listą i 8 opcji sortowania
+- **Ustawienia skanowania i presety bezpośrednio nad listą Free Packages (`main.dart`, `free_packages.dart`):** Szybkie presety, 6 filtrów typów i 3 filtry funkcji w zwijanym pasku zapisywanym na żywo i przekazywanym do Steam Store.
+- **Statystyki i podsumowanie na żywo:** Klikalne karty KPI (**Załadowane**, **Otwarte**, **Dodane**, **Pominięte**, **ETA**), pasek postępu (`%` + faza) i zakładki statusu.
+- **8 opcji sortowania + podświetlenie wiersza:** Sortowanie na żywo (Osiągnięcia ↓/↑, Nazwa A–Z/Z–A, AppID ↓/↑, Status, Losowo + tasowanie), zapisane w `free_sort_by`.
+
 ## [2.2.0] – 2026-12-15
 
 ### Dodano – Pamięć podręczna okładek w Dokumentach, pełny dziennik debugowania, wszystkie ustawienia i instalator Windows Flutter

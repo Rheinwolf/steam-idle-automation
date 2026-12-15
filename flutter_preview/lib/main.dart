@@ -48,7 +48,7 @@ class _SteamIdlePreviewAppState extends State<SteamIdlePreviewApp> {
     final palette = AppPalette.of(_preset);
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'Steam Idle Automation v2.0 — Flutter',
+      title: 'Steam Idle Automation v2.3 — Flutter',
       theme: palette.toThemeData(),
       home: PreviewShell(
         preset: _preset,
@@ -171,7 +171,13 @@ class _PreviewShellState extends State<PreviewShell>
 
   String _search = '';
   String _achOrder = 'most_achievements';
-  String _freeFilter = 'no_demos_ach';
+  String _freeStatusFilter = 'all';
+  String _freeSortBy = 'achievements_desc';
+  int _freeRandomSeed = 4242;
+  bool _freeScanPanelExpanded = true;
+  int _freeScanPage = 0;
+  int _freeScanAddedSession = 0;
+  String? _selectedFreeKey;
   String _debugLevel = DebugLogger.levelImportant;
   String _logFileSize = '0 B';
   bool _cooldownProbeEnabled = true;
@@ -368,7 +374,7 @@ class _PreviewShellState extends State<PreviewShell>
         logFilePath:
             '${userState.config.dataDirPath}${Platform.pathSeparator}steam_idle.log',
         level: userState.config.debugLogLevel,
-        appVersion: '2.2.0',
+        appVersion: '2.3.0',
         settingsSummary: userState.config.formatSafeSummary(),
       );
       CoverCache.instance.configure(
@@ -443,6 +449,7 @@ class _PreviewShellState extends State<PreviewShell>
           _freeOnlyAchievements = userState.config.freeOnlyAchievements;
           _freeOnlyTradingCards = userState.config.freeOnlyTradingCards;
           _freeSkipOwned = userState.config.freeSkipOwned;
+          _freeSortBy = _normalizeFreeSort(userState.config.freeSortBy);
           _freeSaveCookies = userState.config.freeSaveCookies;
           _pipelineClaim = userState.config.pipelineClaim;
           _pipelineReload = userState.config.pipelineReload;
@@ -551,6 +558,140 @@ class _PreviewShellState extends State<PreviewShell>
       'random',
     };
     return valid.contains(raw) ? raw : 'most_achievements';
+  }
+
+  static String _normalizeFreeSort(String raw) {
+    final s = raw.trim();
+    if (s == 'Released_DESC') return 'appid_desc';
+    if (s.isEmpty || s == 'Reviews_DESC') return 'achievements_desc';
+    const valid = {
+      'achievements_desc',
+      'achievements_asc',
+      'name_asc',
+      'name_desc',
+      'appid_desc',
+      'appid_asc',
+      'status',
+      'random',
+    };
+    return valid.contains(s) ? s : 'achievements_desc';
+  }
+
+  FreeScanOptions _currentFreeScanOptions() {
+    return FreeScanOptions(
+      includeGames: _freeIncludeGames,
+      includeDemos: _freeIncludeDemos,
+      includeDlc: _freeIncludeDlc,
+      includeSoftware: _freeIncludeSoftware,
+      includeSoundtracks: _freeIncludeSoundtracks,
+      includeMods: _freeIncludeMods,
+      onlyAchievements: _freeOnlyAchievements,
+      onlyTradingCards: _freeOnlyTradingCards,
+      skipOwned: _freeSkipOwned,
+      sortBy: _freeSortBy,
+      searchTerm: _search.trim(),
+    );
+  }
+
+  void _applyFreePreset(String preset) {
+    setState(() {
+      switch (preset) {
+        case 'all':
+          _freeIncludeGames = true;
+          _freeIncludeDemos = true;
+          _freeIncludeDlc = true;
+          _freeIncludeSoftware = true;
+          _freeIncludeSoundtracks = true;
+          _freeIncludeMods = true;
+          _freeOnlyAchievements = false;
+          _freeOnlyTradingCards = false;
+          break;
+        case 'no_demos':
+          _freeIncludeGames = true;
+          _freeIncludeDemos = false;
+          _freeIncludeDlc = true;
+          _freeIncludeSoftware = true;
+          _freeIncludeSoundtracks = true;
+          _freeIncludeMods = true;
+          _freeOnlyAchievements = false;
+          _freeOnlyTradingCards = false;
+          break;
+        case 'games_ach':
+          _freeIncludeGames = true;
+          _freeIncludeDemos = false;
+          _freeIncludeDlc = false;
+          _freeIncludeSoftware = false;
+          _freeIncludeSoundtracks = false;
+          _freeIncludeMods = false;
+          _freeOnlyAchievements = true;
+          _freeOnlyTradingCards = false;
+          break;
+        default: // 'no_demos_ach'
+          _freeIncludeGames = true;
+          _freeIncludeDemos = false;
+          _freeIncludeDlc = true;
+          _freeIncludeSoftware = true;
+          _freeIncludeSoundtracks = false;
+          _freeIncludeMods = false;
+          _freeOnlyAchievements = true;
+          _freeOnlyTradingCards = false;
+          break;
+      }
+    });
+    _saveUiPref({
+      'free_include_games': _freeIncludeGames,
+      'free_include_demos': _freeIncludeDemos,
+      'free_include_dlc': _freeIncludeDlc,
+      'free_include_software': _freeIncludeSoftware,
+      'free_include_soundtracks': _freeIncludeSoundtracks,
+      'free_include_mods': _freeIncludeMods,
+      'free_only_achievements': _freeOnlyAchievements,
+      'free_only_trading_cards': _freeOnlyTradingCards,
+    });
+  }
+
+  String _activeFreePresetId() {
+    if (_freeIncludeGames &&
+        _freeIncludeDemos &&
+        _freeIncludeDlc &&
+        _freeIncludeSoftware &&
+        _freeIncludeSoundtracks &&
+        _freeIncludeMods &&
+        !_freeOnlyAchievements &&
+        !_freeOnlyTradingCards) {
+      return 'all';
+    }
+    if (_freeIncludeGames &&
+        !_freeIncludeDemos &&
+        _freeIncludeDlc &&
+        _freeIncludeSoftware &&
+        _freeIncludeSoundtracks &&
+        _freeIncludeMods &&
+        !_freeOnlyAchievements &&
+        !_freeOnlyTradingCards) {
+      return 'no_demos';
+    }
+    if (_freeIncludeGames &&
+        !_freeIncludeDemos &&
+        _freeIncludeDlc &&
+        _freeIncludeSoftware &&
+        !_freeIncludeSoundtracks &&
+        !_freeIncludeMods &&
+        _freeOnlyAchievements &&
+        !_freeOnlyTradingCards) {
+      return 'no_demos_ach';
+    }
+    if (_freeIncludeGames &&
+        !_freeIncludeDemos &&
+        !_freeIncludeDlc &&
+        !_freeIncludeSoftware &&
+        !_freeIncludeSoundtracks &&
+        !_freeIncludeMods &&
+        _freeOnlyAchievements &&
+        !_freeOnlyTradingCards) {
+      return 'games_ach';
+    }
+    return 'custom';
   }
 
   void _onNativeWorkerStatus(int appid, String owner, String status, String detail) {
@@ -793,7 +934,7 @@ class _PreviewShellState extends State<PreviewShell>
   Future<void> _runRealFreeLoop() async {
     final loopStart = DateTime.now();
     while (_freeRunning && !_disposed) {
-      final next = _filteredFreePackages()
+      final next = _filteredFreePackages(overrideStatusFilter: 'waiting')
           .where((x) => x.state == FreePkgState.waiting)
           .toList();
       if (next.isEmpty) {
@@ -971,7 +1112,9 @@ class _PreviewShellState extends State<PreviewShell>
       }
 
       if (_freeRunning && (!_usingRealSteam || !_userConfig.hasFreeSession) && _tickCount % 2 == 0) {
-        final next = _filteredFreePackages().where((p) => p.state == FreePkgState.waiting).toList();
+        final next = _filteredFreePackages(overrideStatusFilter: 'waiting')
+            .where((p) => p.state == FreePkgState.waiting)
+            .toList();
         if (next.isNotEmpty) {
           _claimFreePackage(next.first, fromAuto: true);
         } else {
@@ -1139,16 +1282,14 @@ class _PreviewShellState extends State<PreviewShell>
     return list;
   }
 
-  List<PreviewFreePackage> _filteredFreePackages() {
-    final q = _search.trim().toLowerCase();
-    return _freePackages.where((p) {
-      if (q.isNotEmpty && !p.name.toLowerCase().contains(q) && !p.appid.toString().contains(q)) {
-        return false;
-      }
-      if (_freeFilter == 'no_demos' && p.isDemo) return false;
-      if (_freeFilter == 'no_demos_ach' && (p.isDemo || p.achievements <= 0)) return false;
-      return true;
-    }).toList();
+  List<PreviewFreePackage> _filteredFreePackages({String? overrideStatusFilter}) {
+    return FreePackagesService.filterAndSort(
+      _freePackages,
+      options: _currentFreeScanOptions(),
+      statusFilter: overrideStatusFilter ?? _freeStatusFilter,
+      searchQuery: _search,
+      randomSeed: _freeRandomSeed,
+    );
   }
 
   @override
@@ -1275,7 +1416,7 @@ class _PreviewShellState extends State<PreviewShell>
                           ),
                         ),
                         Text(
-                          'v2.2 Flutter',
+                          'v2.3 Flutter',
                           style: TextStyle(color: p.accent, fontSize: 11, fontWeight: FontWeight.w600),
                         ),
                       ],
@@ -2268,30 +2409,196 @@ class _PreviewShellState extends State<PreviewShell>
 
   Widget _buildFreePackagesView(AppPalette p) {
     final pkgs = _filteredFreePackages();
-    final skippedCount = _freePackages.where((x) => x.state == FreePkgState.skipped).length;
+    final totalLoaded = _freePackages.length;
+    final totalOpen = _freePackages
+        .where((x) => x.state == FreePkgState.waiting || x.state == FreePkgState.claiming)
+        .length;
+    final totalClaimed = _freePackages.where((x) => x.state == FreePkgState.claimed).length;
+    final totalSkipped = _freePackages.where((x) => x.state == FreePkgState.skipped).length;
+    final totalCooldown = _freePackages.where((x) => x.state == FreePkgState.cooldown).length;
+    final filteredOpen = _filteredFreePackages(overrideStatusFilter: 'waiting').length;
+    final freeEta = _eta.estimateFreePackages(filteredOpen);
+    final handledCount = totalClaimed + totalSkipped;
+    final progressRatio = totalLoaded <= 0 ? 0.0 : (handledCount / totalLoaded).clamp(0.0, 1.0);
+    final progressPct = (progressRatio * 100).round();
 
-    final waitingCount = pkgs.where((x) => x.state == FreePkgState.waiting).length;
-    final freeEta = _eta.estimateFreePackages(waitingCount);
+    final phaseLabel = _scanningFreeStore
+        ? '🔍 Scannt Seite $_freeScanPage (+$_freeScanAddedSession neu)…'
+        : (_freeRunning
+            ? (totalCooldown > 0 ? '⏳ Cooldown aktiv' : '🚀 Auto-Claim aktiv')
+            : '✔ Bereit');
+    final phaseColor = _scanningFreeStore
+        ? p.accent
+        : (_freeRunning ? (totalCooldown > 0 ? p.warning : p.success) : p.muted);
+
+    final activeTypes = <String>[
+      if (_freeIncludeGames) 'Spiele',
+      if (_freeIncludeDemos) 'Demos',
+      if (_freeIncludeDlc) 'DLCs',
+      if (_freeIncludeSoftware) 'Software',
+      if (_freeIncludeSoundtracks) 'Soundtracks',
+      if (_freeIncludeMods) 'Mods',
+    ];
+    final filterSummary = [
+      activeTypes.length == 6
+          ? 'Alle Typen'
+          : (activeTypes.isEmpty ? 'Alle Typen' : activeTypes.join(', ')),
+      if (_freeOnlyAchievements) 'Nur Achievements',
+      if (_freeOnlyTradingCards) 'Nur Sammelkarten',
+      if (_freeSkipOwned) 'Besessene aus',
+    ].join(' • ');
+
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+      padding: const EdgeInsets.fromLTRB(16, 10, 16, 10),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          // Row 1: Compact Statistics & Overview KPI cards
           Wrap(
             spacing: 8,
             runSpacing: 8,
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
-              _miniKpi(p, 'Hinzugefügt', '$_freeClaimedSession', '⚡ Echtzeit', p.success),
+              InkWell(
+                borderRadius: BorderRadius.circular(10),
+                onTap: () => setState(() => _freeStatusFilter = 'all'),
+                child: _miniKpi(
+                  p,
+                  'Geladen',
+                  '$totalLoaded',
+                  _scanningFreeStore
+                      ? 'Scan S.$_freeScanPage (+$_freeScanAddedSession)'
+                      : '${pkgs.length} sichtbar',
+                  p.accent,
+                ),
+              ),
+              InkWell(
+                borderRadius: BorderRadius.circular(10),
+                onTap: () => setState(() => _freeStatusFilter = 'waiting'),
+                child: _miniKpi(
+                  p,
+                  'Offen',
+                  '$filteredOpen',
+                  totalOpen == filteredOpen ? 'im Filter' : 'gesamt $totalOpen',
+                  p.accentSecondary,
+                ),
+              ),
+              InkWell(
+                borderRadius: BorderRadius.circular(10),
+                onTap: () => setState(() => _freeStatusFilter = 'claimed'),
+                child: _miniKpi(
+                  p,
+                  'Hinzugefügt',
+                  '$totalClaimed',
+                  '+$_freeClaimedSession Session ⚡',
+                  p.success,
+                ),
+              ),
               InkWell(
                 borderRadius: BorderRadius.circular(10),
                 onTap: () => _openSkippedDialog(p),
-                child: _miniKpi(p, 'Übersprungen', '$skippedCount', 'Details →', p.warning),
+                child: _miniKpi(
+                  p,
+                  'Übersprungen',
+                  '$totalSkipped',
+                  'Details →',
+                  p.warning,
+                ),
               ),
-              _miniKpi(p, 'ETA ($waitingCount offen)', freeEta.label, freeEta.subLabel, p.accent),
-              _filterChip(p, 'all', 'Alle'),
-              _filterChip(p, 'no_demos', 'Ohne Demos'),
-              _filterChip(p, 'no_demos_ach', '+ Ach.'),
+              _miniKpi(
+                p,
+                'ETA ($filteredOpen offen)',
+                freeEta.label,
+                totalCooldown > 0 ? '⏳ Cooldown' : freeEta.subLabel,
+                p.accent,
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+
+          // Compact Overview Progress Bar + live phase summary
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+            decoration: BoxDecoration(
+              color: p.card,
+              borderRadius: BorderRadius.circular(10),
+              border: Border.all(color: p.cardBorder),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    _tinyTag(p, phaseLabel, phaseColor),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        'Übersicht: $totalLoaded geladen • ${pkgs.length} im Filter • $filteredOpen offen • $totalClaimed hinzugefügt • $totalSkipped übersprungen',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(color: p.muted, fontSize: 11.5),
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Text(
+                      '$progressPct %',
+                      style: TextStyle(color: p.text, fontSize: 11.5, fontWeight: FontWeight.w800),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 5),
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(4),
+                  child: LinearProgressIndicator(
+                    value: progressRatio,
+                    minHeight: 5,
+                    backgroundColor: p.surface,
+                    valueColor: AlwaysStoppedAnimation<Color>(p.success),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 8),
+
+          // Row 2: Status Filter Pills, Sort Dropdown, Scan Panel Toggle & Actions
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              _freeStatusPill(p, 'all', 'Alle ($totalLoaded)'),
+              _freeStatusPill(p, 'waiting', 'Offen ($totalOpen)'),
+              _freeStatusPill(p, 'claimed', 'Hinzugefügt ($totalClaimed)'),
+              _freeStatusPill(p, 'skipped', 'Überspr. ($totalSkipped)'),
+              _freeSortDropdown(p),
+              if (_freeSortBy == 'random')
+                Tooltip(
+                  message: 'Zufällige Reihenfolge neu mischen',
+                  child: IconButton(
+                    constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
+                    padding: EdgeInsets.zero,
+                    onPressed: () => setState(() => _freeRandomSeed = math.Random().nextInt(1 << 30)),
+                    icon: Icon(Icons.shuffle_rounded, size: 17, color: p.accent),
+                  ),
+                ),
+              OutlinedButton.icon(
+                onPressed: () => setState(() => _freeScanPanelExpanded = !_freeScanPanelExpanded),
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: _freeScanPanelExpanded ? p.accent : p.muted,
+                  side: BorderSide(color: _freeScanPanelExpanded ? p.accent : p.cardBorder),
+                  padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 8),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                ),
+                icon: Icon(
+                  _freeScanPanelExpanded ? Icons.tune_rounded : Icons.expand_more_rounded,
+                  size: 15,
+                ),
+                label: Text(
+                  _freeScanPanelExpanded ? 'Scan-Filter ▴' : 'Scan-Filter ▾',
+                  style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700),
+                ),
+              ),
               Tooltip(
                 message: 'SteamDB SubID-Liste importieren',
                 child: OutlinedButton.icon(
@@ -2313,16 +2620,29 @@ class _PreviewShellState extends State<PreviewShell>
                     _showToast('⏹ Store-Scan gestoppt.');
                     return;
                   }
-                  setState(() => _scanningFreeStore = true);
-                  _showToast('🔍 Vollständiger Steam-Store-Scan gestartet (alle Pakete + 429-Schutz) …');
+                  final scanOpts = _currentFreeScanOptions();
+                  setState(() {
+                    _scanningFreeStore = true;
+                    _freeScanPage = 0;
+                    _freeScanAddedSession = 0;
+                  });
+                  _showToast('🔍 Steam-Store-Scan mit aktiven Filtern gestartet ($filterSummary) …');
                   final existing = _freePackages.map((x) => x.appid).toSet();
                   final added = await FreePackagesService.scanAllStorePackages(
                     dataDir: _userConfig.dataDirPath,
                     existingAppIds: existing,
+                    options: scanOpts,
                     isCancelled: () => _disposed || !_scanningFreeStore,
                     onBatch: (batch, total) {
                       if (!mounted) return;
                       setState(() => _freePackages.insertAll(0, batch));
+                    },
+                    onProgress: (page, scannedTotal, addedTotal) {
+                      if (!mounted) return;
+                      setState(() {
+                        _freeScanPage = page;
+                        _freeScanAddedSession = addedTotal;
+                      });
                     },
                   );
                   if (!mounted) return;
@@ -2366,7 +2686,89 @@ class _PreviewShellState extends State<PreviewShell>
               ),
             ],
           ),
-          const SizedBox(height: 10),
+
+          // Row 3: Scan Settings & Presets directly above the list (collapsible)
+          if (_freeScanPanelExpanded) ...[
+            const SizedBox(height: 8),
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+              decoration: BoxDecoration(
+                color: p.card,
+                borderRadius: BorderRadius.circular(10),
+                border: Border.all(color: p.cardBorder),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Wrap(
+                    spacing: 6,
+                    runSpacing: 6,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [
+                      Text('Presets:', style: TextStyle(color: p.muted, fontSize: 11, fontWeight: FontWeight.w700)),
+                      _freePresetButton(p, 'all', 'Alle (ALLE)'),
+                      _freePresetButton(p, 'no_demos', 'Ohne Demos'),
+                      _freePresetButton(p, 'no_demos_ach', 'Ohne Demos + Ach.'),
+                      _freePresetButton(p, 'games_ach', 'Nur Spiele + Ach.'),
+                      const SizedBox(width: 6),
+                      Text(
+                        'Aktiv: $filterSummary',
+                        style: TextStyle(color: p.muted, fontSize: 11),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 6),
+                  Wrap(
+                    spacing: 6,
+                    runSpacing: 6,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [
+                      Text('Scan & Filter:', style: TextStyle(color: p.muted, fontSize: 11, fontWeight: FontWeight.w700)),
+                      _tinyScanChip(p, 'Spiele', _freeIncludeGames, (v) {
+                        setState(() => _freeIncludeGames = v);
+                        _saveUiPref({'free_include_games': v});
+                      }),
+                      _tinyScanChip(p, 'Demos', _freeIncludeDemos, (v) {
+                        setState(() => _freeIncludeDemos = v);
+                        _saveUiPref({'free_include_demos': v});
+                      }),
+                      _tinyScanChip(p, 'DLCs', _freeIncludeDlc, (v) {
+                        setState(() => _freeIncludeDlc = v);
+                        _saveUiPref({'free_include_dlc': v});
+                      }),
+                      _tinyScanChip(p, 'Software', _freeIncludeSoftware, (v) {
+                        setState(() => _freeIncludeSoftware = v);
+                        _saveUiPref({'free_include_software': v});
+                      }),
+                      _tinyScanChip(p, 'Soundtracks', _freeIncludeSoundtracks, (v) {
+                        setState(() => _freeIncludeSoundtracks = v);
+                        _saveUiPref({'free_include_soundtracks': v});
+                      }),
+                      _tinyScanChip(p, 'Mods', _freeIncludeMods, (v) {
+                        setState(() => _freeIncludeMods = v);
+                        _saveUiPref({'free_include_mods': v});
+                      }),
+                      Text('•', style: TextStyle(color: p.muted)),
+                      _tinyScanChip(p, '🏆 Nur Achievements', _freeOnlyAchievements, (v) {
+                        setState(() => _freeOnlyAchievements = v);
+                        _saveUiPref({'free_only_achievements': v});
+                      }),
+                      _tinyScanChip(p, '🃏 Sammelkarten', _freeOnlyTradingCards, (v) {
+                        setState(() => _freeOnlyTradingCards = v);
+                        _saveUiPref({'free_only_trading_cards': v});
+                      }),
+                      _tinyScanChip(p, 'Besessene ausblenden', _freeSkipOwned, (v) {
+                        setState(() => _freeSkipOwned = v);
+                        _saveUiPref({'free_skip_owned': v});
+                      }),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ],
+          const SizedBox(height: 8),
           Expanded(
             child: Container(
               decoration: BoxDecoration(
@@ -2386,7 +2788,7 @@ class _PreviewShellState extends State<PreviewShell>
                     ),
                     child: Row(
                       children: [
-                        SizedBox(width: 34, child: Text('#', style: _thStyle(p))),
+                        SizedBox(width: 42, child: Text('#', style: _thStyle(p))),
                         const SizedBox(width: 62),
                         Expanded(flex: 4, child: Text('Paket / Spiel', style: _thStyle(p))),
                         SizedBox(width: 92, child: Text('Trophäen', style: _thStyle(p))),
@@ -2406,6 +2808,8 @@ class _PreviewShellState extends State<PreviewShell>
                         itemExtent: 38,
                         itemBuilder: (ctx, i) {
                           final pkg = pkgs[i];
+                          final rowKey = pkg.appid > 0 ? 'app:${pkg.appid}' : 'sub:${pkg.subid}';
+                          final selected = _selectedFreeKey == rowKey;
                           final stColor = switch (pkg.state) {
                             FreePkgState.claimed => p.success,
                             FreePkgState.skipped => p.warning,
@@ -2421,13 +2825,16 @@ class _PreviewShellState extends State<PreviewShell>
                             FreePkgState.waiting => 'Bereit',
                           };
                           return GestureDetector(
+                            onTap: () => setState(() => _selectedFreeKey = rowKey),
                             onDoubleTap: () => _openSteamStore(pkg.appid),
                             child: Container(
-                              color: i.isEven ? Colors.transparent : p.bg.withValues(alpha: 0.22),
+                              color: selected
+                                  ? p.accent.withValues(alpha: 0.16)
+                                  : (i.isEven ? Colors.transparent : p.bg.withValues(alpha: 0.22)),
                               padding: const EdgeInsets.symmetric(horizontal: 12),
                               child: Row(
                                 children: [
-                                  SizedBox(width: 34, child: Text('${i + 1}', style: TextStyle(color: p.muted, fontSize: 11.5))),
+                                  SizedBox(width: 42, child: Text('${i + 1}', style: TextStyle(color: p.muted, fontSize: 11.5))),
                                   SteamCoverImage(
                                     appid: pkg.appid,
                                     width: 52,
@@ -2444,7 +2851,11 @@ class _PreviewShellState extends State<PreviewShell>
                                       pkg.name,
                                       maxLines: 1,
                                       overflow: TextOverflow.ellipsis,
-                                      style: TextStyle(color: p.text, fontSize: 12.5, fontWeight: FontWeight.w500),
+                                      style: TextStyle(
+                                        color: p.text,
+                                        fontSize: 12.5,
+                                        fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+                                      ),
                                     ),
                                   ),
                                   SizedBox(
@@ -2564,6 +2975,7 @@ class _PreviewShellState extends State<PreviewShell>
       'free_only_achievements': _freeOnlyAchievements,
       'free_only_trading_cards': _freeOnlyTradingCards,
       'free_skip_owned': _freeSkipOwned,
+      'free_sort_by': _freeSortBy,
       'free_batch_size': freeBatch.clamp(0, 50),
       'free_cooldown_minutes': freeCool.clamp(1, 180),
       'free_cooldown_probe_enabled': _cooldownProbeEnabled,
@@ -2700,7 +3112,7 @@ class _PreviewShellState extends State<PreviewShell>
                       await DebugLogger.instance.configure(
                         logFilePath: DebugLogger.instance.file!.path,
                         level: entry.$1,
-                        appVersion: '2.2.0',
+                        appVersion: '2.3.0',
                         settingsSummary: _userConfig.formatSafeSummary(),
                         startSession: false,
                       );
@@ -3340,21 +3752,27 @@ class _PreviewShellState extends State<PreviewShell>
 
           // Card 6: Free Packages, Session & Auto-Pipeline
           _settingsCard(p, '🎁 Free Packages, Web-Session & Auto-Pipeline', [
-            Text('Store-Filter:', style: TextStyle(color: p.muted, fontSize: 12)),
-            const SizedBox(height: 6),
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
+            Row(
               children: [
-                _miniToggleChip(p, 'Spiele', _freeIncludeGames, (v) => setState(() => _freeIncludeGames = v)),
-                _miniToggleChip(p, 'Demos', _freeIncludeDemos, (v) => setState(() => _freeIncludeDemos = v)),
-                _miniToggleChip(p, 'DLCs', _freeIncludeDlc, (v) => setState(() => _freeIncludeDlc = v)),
-                _miniToggleChip(p, 'Software', _freeIncludeSoftware, (v) => setState(() => _freeIncludeSoftware = v)),
-                _miniToggleChip(p, 'Soundtracks', _freeIncludeSoundtracks, (v) => setState(() => _freeIncludeSoundtracks = v)),
-                _miniToggleChip(p, 'Mods', _freeIncludeMods, (v) => setState(() => _freeIncludeMods = v)),
-                _miniToggleChip(p, 'Nur mit Achievements', _freeOnlyAchievements, (v) => setState(() => _freeOnlyAchievements = v)),
-                _miniToggleChip(p, 'Nur Sammelkarten', _freeOnlyTradingCards, (v) => setState(() => _freeOnlyTradingCards = v)),
-                _miniToggleChip(p, 'Besessene überspringen', _freeSkipOwned, (v) => setState(() => _freeSkipOwned = v)),
+                Expanded(
+                  child: Text(
+                    'Die Store-Scan-Filter, Presets und Sortieroptionen findest du jetzt direkt über der Liste im Free-Packages-Tab (inkl. Live-Speicherung).',
+                    style: TextStyle(color: p.muted, fontSize: 12),
+                  ),
+                ),
+                const SizedBox(width: 10),
+                OutlinedButton.icon(
+                  onPressed: () => setState(() {
+                    _tab = NavTab.freePackages;
+                    _freeScanPanelExpanded = true;
+                  }),
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: p.accent,
+                    side: BorderSide(color: p.cardBorder),
+                  ),
+                  icon: const Icon(Icons.tune_rounded, size: 15),
+                  label: const Text('Scan-Filter öffnen', style: TextStyle(fontSize: 12)),
+                ),
               ],
             ),
             const SizedBox(height: 12),
@@ -3775,11 +4193,11 @@ class _PreviewShellState extends State<PreviewShell>
     );
   }
 
-  Widget _filterChip(AppPalette p, String id, String label) {
-    final active = _freeFilter == id;
+  Widget _freeStatusPill(AppPalette p, String id, String label) {
+    final active = _freeStatusFilter == id;
     return InkWell(
       borderRadius: BorderRadius.circular(14),
-      onTap: () => setState(() => _freeFilter = id),
+      onTap: () => setState(() => _freeStatusFilter = id),
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
         decoration: BoxDecoration(
@@ -3794,6 +4212,99 @@ class _PreviewShellState extends State<PreviewShell>
             fontSize: 11.5,
             fontWeight: active ? FontWeight.w700 : FontWeight.w500,
           ),
+        ),
+      ),
+    );
+  }
+
+  Widget _freeSortDropdown(AppPalette p) {
+    return Container(
+      height: 34,
+      padding: const EdgeInsets.symmetric(horizontal: 10),
+      decoration: BoxDecoration(
+        color: p.card,
+        borderRadius: BorderRadius.circular(9),
+        border: Border.all(color: p.cardBorder),
+      ),
+      child: DropdownButtonHideUnderline(
+        child: DropdownButton<String>(
+          value: _freeSortBy,
+          dropdownColor: p.surface,
+          style: TextStyle(color: p.text, fontSize: 11.5),
+          items: const [
+            DropdownMenuItem(value: 'achievements_desc', child: Text('🏆 Meiste Achievements')),
+            DropdownMenuItem(value: 'achievements_asc', child: Text('🏆 Wenigste Achievements')),
+            DropdownMenuItem(value: 'name_asc', child: Text('🔤 Name (A–Z)')),
+            DropdownMenuItem(value: 'name_desc', child: Text('🔤 Name (Z–A)')),
+            DropdownMenuItem(value: 'appid_desc', child: Text('🆕 Neueste (AppID ↓)')),
+            DropdownMenuItem(value: 'appid_asc', child: Text('🕰 Älteste (AppID ↑)')),
+            DropdownMenuItem(value: 'status', child: Text('⚡ Status (Offen zuerst)')),
+            DropdownMenuItem(value: 'random', child: Text('🎲 Zufällig')),
+          ],
+          onChanged: (v) {
+            if (v != null) {
+              setState(() => _freeSortBy = v);
+              _saveUiPref({'free_sort_by': v});
+            }
+          },
+        ),
+      ),
+    );
+  }
+
+  Widget _freePresetButton(AppPalette p, String presetId, String label) {
+    final active = _activeFreePresetId() == presetId;
+    return InkWell(
+      borderRadius: BorderRadius.circular(8),
+      onTap: () => _applyFreePreset(presetId),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+        decoration: BoxDecoration(
+          color: active ? p.accentSecondary.withValues(alpha: 0.22) : p.surface,
+          borderRadius: BorderRadius.circular(8),
+          border: Border.all(color: active ? p.accentSecondary : p.cardBorder),
+        ),
+        child: Text(
+          label,
+          style: TextStyle(
+            color: active ? p.accentSecondary : p.text,
+            fontSize: 11,
+            fontWeight: active ? FontWeight.w800 : FontWeight.w600,
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _tinyScanChip(AppPalette p, String label, bool value, ValueChanged<bool> onChanged) {
+    return InkWell(
+      borderRadius: BorderRadius.circular(8),
+      onTap: () => onChanged(!value),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3.5),
+        decoration: BoxDecoration(
+          color: value ? p.accent.withValues(alpha: 0.18) : p.surface,
+          borderRadius: BorderRadius.circular(8),
+          border: Border.all(color: value ? p.accent : p.cardBorder),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(
+              value ? Icons.check_box_rounded : Icons.check_box_outline_blank_rounded,
+              size: 13,
+              color: value ? p.accent : p.muted,
+            ),
+            const SizedBox(width: 4),
+            Text(
+              label,
+              style: TextStyle(
+                color: value ? p.text : p.muted,
+                fontSize: 11,
+                fontWeight: value ? FontWeight.w700 : FontWeight.w500,
+              ),
+            ),
+          ],
         ),
       ),
     );

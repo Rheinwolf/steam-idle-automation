@@ -27,9 +27,228 @@ class ClaimOutcome {
   final int? resolvedSubId;
 }
 
+/// Steam Store Free Packages scan, filter & sort options (100% compatible with v1.x).
+class FreeScanOptions {
+  const FreeScanOptions({
+    this.includeGames = true,
+    this.includeDemos = false,
+    this.includeDlc = true,
+    this.includeSoftware = true,
+    this.includeSoundtracks = false,
+    this.includeMods = false,
+    this.onlyAchievements = true,
+    this.onlyTradingCards = false,
+    this.skipOwned = true,
+    this.sortBy = 'achievements_desc',
+    this.searchTerm = '',
+  });
+
+  final bool includeGames;
+  final bool includeDemos;
+  final bool includeDlc;
+  final bool includeSoftware;
+  final bool includeSoundtracks;
+  final bool includeMods;
+  final bool onlyAchievements;
+  final bool onlyTradingCards;
+  final bool skipOwned;
+  final String sortBy;
+  final String searchTerm;
+
+  bool get allTypesSelected =>
+      includeGames &&
+      includeDemos &&
+      includeDlc &&
+      includeSoftware &&
+      includeSoundtracks &&
+      includeMods;
+
+  List<int> selectedCategory1() {
+    final cats = <int>[];
+    if (includeGames) cats.add(998);
+    if (includeDemos) cats.add(10);
+    if (includeDlc) cats.add(21);
+    if (includeSoftware) cats.add(994);
+    if (includeSoundtracks) cats.add(990);
+    if (includeMods) cats.add(997);
+    return cats;
+  }
+
+  List<int> selectedCategory2() {
+    final feats = <int>[];
+    if (onlyAchievements) feats.add(22);
+    if (onlyTradingCards) feats.add(29);
+    return feats;
+  }
+
+  Map<String, String> toStoreQueryParams({int start = 0, int count = 100}) {
+    final params = <String, String>{
+      'query': '',
+      'start': '${start < 0 ? 0 : start}',
+      'count': '${count.clamp(1, 100)}',
+      'maxprice': 'free',
+      'infinite': '1',
+    };
+    if (searchTerm.trim().isNotEmpty) {
+      params['term'] = searchTerm.trim();
+    }
+    final s = sortBy.trim();
+    if (s == 'Released_DESC' || s == 'appid_desc') {
+      params['sort_by'] = 'Released_DESC';
+    } else if (s == 'Reviews_DESC') {
+      params['sort_by'] = 'Reviews_DESC';
+    }
+    if (!allTypesSelected) {
+      final cats = selectedCategory1();
+      if (cats.isNotEmpty) {
+        params['category1'] = cats.join(',');
+      }
+    }
+    final feats = selectedCategory2();
+    if (feats.isNotEmpty) {
+      params['category2'] = feats.join(',');
+    }
+    return params;
+  }
+
+  /// Infers a default `itemType` for items returned by a single-type Store scan.
+  String inferredScanItemType(String name) {
+    final lower = name.toLowerCase();
+    if (lower.contains(' demo')) return 'demo';
+    if (lower.contains(' soundtrack') || lower.contains(' ost')) return 'soundtrack';
+    final cats = selectedCategory1();
+    if (cats.length == 1) {
+      return switch (cats.first) {
+        10 => 'demo',
+        21 => 'dlc',
+        994 => 'software',
+        990 => 'soundtrack',
+        997 => 'mod',
+        _ => 'game',
+      };
+    }
+    return 'game';
+  }
+}
+
 /// Pure-Dart Free Packages cache loader & Steam Store `AddFreeLicense` client.
 /// 100% compatible with v1.2.1's `free_cache.json` and `claimed_free.json`.
 class FreePackagesService {
+  /// Filters and sorts a Free Packages catalog by search text, status tab,
+  /// scan type/feature toggles, and the chosen sort order.
+  static List<PreviewFreePackage> filterAndSort(
+    List<PreviewFreePackage> catalog, {
+    required FreeScanOptions options,
+    String statusFilter = 'all', // 'all' | 'waiting' | 'claimed' | 'skipped' | 'cooldown'
+    String searchQuery = '',
+    int randomSeed = 42,
+  }) {
+    final q = searchQuery.trim().toLowerCase();
+    final anyTypeEnabled = options.includeGames ||
+        options.includeDemos ||
+        options.includeDlc ||
+        options.includeSoftware ||
+        options.includeSoundtracks ||
+        options.includeMods;
+
+    final filtered = <PreviewFreePackage>[];
+    for (final p in catalog) {
+      if (q.isNotEmpty &&
+          !p.name.toLowerCase().contains(q) &&
+          !p.appid.toString().contains(q) &&
+          !p.subid.toString().contains(q)) {
+        continue;
+      }
+
+      // Status tab filter
+      if (statusFilter == 'waiting' && p.state != FreePkgState.waiting && p.state != FreePkgState.claiming) {
+        continue;
+      } else if (statusFilter == 'claimed' && p.state != FreePkgState.claimed) {
+        continue;
+      } else if (statusFilter == 'skipped' && p.state != FreePkgState.skipped) {
+        continue;
+      } else if (statusFilter == 'cooldown' && p.state != FreePkgState.cooldown) {
+        continue;
+      } else if (statusFilter == 'all' && options.skipOwned && p.state == FreePkgState.claimed) {
+        continue;
+      }
+
+      // Type filters (apply when at least one type toggle is active)
+      if (anyTypeEnabled && !options.allTypesSelected) {
+        final t = p.normalizedType;
+        final allowed = switch (t) {
+          'demo' => options.includeDemos,
+          'dlc' => options.includeDlc,
+          'software' => options.includeSoftware,
+          'soundtrack' => options.includeSoundtracks,
+          'mod' => options.includeMods,
+          _ => options.includeGames,
+        };
+        if (!allowed) continue;
+      }
+
+      if (options.onlyAchievements && p.achievements <= 0) continue;
+      if (options.onlyTradingCards && !p.hasTradingCards) continue;
+
+      filtered.add(p);
+    }
+
+    int hashId(int id) => ((id * 2654435761) ^ randomSeed) & 0x7fffffff;
+    int stateRank(FreePkgState s) => switch (s) {
+          FreePkgState.claiming => 0,
+          FreePkgState.waiting => 1,
+          FreePkgState.cooldown => 2,
+          FreePkgState.claimed => 3,
+          FreePkgState.skipped => 4,
+        };
+
+    final sortKey = options.sortBy.trim();
+    filtered.sort((a, b) {
+      // Keep waiting/active items ahead of already claimed/skipped when viewing all,
+      // unless user explicitly sorts purely by Name, AppID, or Random.
+      final prioritizeOpen = statusFilter == 'all' &&
+          (sortKey == 'achievements_desc' ||
+              sortKey == 'achievements_asc' ||
+              sortKey == 'status' ||
+              sortKey.isEmpty ||
+              sortKey == 'Reviews_DESC');
+      if (prioritizeOpen) {
+        final ra = stateRank(a.state) <= 2 ? 0 : 1;
+        final rb = stateRank(b.state) <= 2 ? 0 : 1;
+        if (ra != rb) return ra.compareTo(rb);
+      }
+
+      switch (sortKey) {
+        case 'achievements_asc':
+          final c = a.achievements.compareTo(b.achievements);
+          return c != 0 ? c : a.name.toLowerCase().compareTo(b.name.toLowerCase());
+        case 'name_asc':
+          return a.name.toLowerCase().compareTo(b.name.toLowerCase());
+        case 'name_desc':
+          return b.name.toLowerCase().compareTo(a.name.toLowerCase());
+        case 'appid_desc':
+        case 'Released_DESC':
+          final c = b.appid.compareTo(a.appid);
+          return c != 0 ? c : a.name.toLowerCase().compareTo(b.name.toLowerCase());
+        case 'appid_asc':
+          final c = a.appid.compareTo(b.appid);
+          return c != 0 ? c : a.name.toLowerCase().compareTo(b.name.toLowerCase());
+        case 'status':
+          final sr = stateRank(a.state).compareTo(stateRank(b.state));
+          if (sr != 0) return sr;
+          final ac = b.achievements.compareTo(a.achievements);
+          return ac != 0 ? ac : a.name.toLowerCase().compareTo(b.name.toLowerCase());
+        case 'random':
+          return hashId(a.appid != 0 ? a.appid : a.subid)
+              .compareTo(hashId(b.appid != 0 ? b.appid : b.subid));
+        default: // 'achievements_desc', '', 'Reviews_DESC'
+          final ac = b.achievements.compareTo(a.achievements);
+          return ac != 0 ? ac : a.name.toLowerCase().compareTo(b.name.toLowerCase());
+      }
+    });
+
+    return filtered;
+  }
   static Future<FreeCacheLoadResult> loadCachedPackages(
     String dataDir,
     Set<int> ownedAppIds,
@@ -97,8 +316,12 @@ class FreePackagesService {
           if (ach <= 0 && appid > 0 && achCounts['$appid'] != null) {
             ach = int.tryParse(achCounts['$appid'].toString()) ?? 0;
           }
-          final itemType = (v['item_type'] ?? '').toString().toLowerCase();
-          final isDemo = itemType == 'demo' || name.toLowerCase().contains(' demo');
+          final itemTypeRaw = (v['item_type'] ?? '').toString().toLowerCase().trim();
+          final isDemo = itemTypeRaw == 'demo' || name.toLowerCase().contains(' demo');
+          final itemType = itemTypeRaw.isNotEmpty
+              ? itemTypeRaw
+              : (isDemo ? 'demo' : 'game');
+          final hasCards = v['has_trading_cards'] == true || v['trading_cards'] == true;
 
           final key = appid > 0 ? 'app:$appid' : 'sub:$subid';
           var state = FreePkgState.waiting;
@@ -119,6 +342,8 @@ class FreePackagesService {
             name: name,
             achievements: ach,
             isDemo: isDemo,
+            itemType: itemType,
+            hasTradingCards: hasCards,
             state: state,
             detail: detail,
           ));
@@ -359,17 +584,22 @@ class FreePackagesService {
     return (isRealCooldown: true, autoSkippedOriginal: false);
   }
 
-  /// Streams ALL free packages from Steam Store search with automatic HTTP 429 recovery
-  /// (never cuts off artificially at 6 pages or 20,000 items) and saves incrementally to `free_cache.json`.
+  /// Streams ALL free packages from Steam Store search matching [options] with
+  /// automatic HTTP 429 recovery (never cuts off artificially at 6 pages or 20,000 items)
+  /// and saves incrementally to `free_cache.json`.
   static Future<int> scanAllStorePackages({
     required String dataDir,
     required Set<int> existingAppIds,
     required void Function(List<PreviewFreePackage> newItems, int scannedTotal) onBatch,
+    void Function(int page, int scannedTotal, int addedTotal)? onProgress,
+    FreeScanOptions? options,
     bool Function()? isCancelled,
     int maxPages = 0, // 0 = ALL pages until Steam returns empty results!
   }) async {
+    final opts = options ?? const FreeScanOptions();
     final client = HttpClient()..connectionTimeout = const Duration(seconds: 10);
     var addedTotal = 0;
+    final pendingSave = <PreviewFreePackage>[];
     final rowRe = RegExp(
       r'data-ds-appid="(\d+)"[\s\S]*?<span class="title">([^<]+)</span>',
     );
@@ -383,19 +613,21 @@ class FreePackagesService {
         if (isCancelled != null && isCancelled()) break;
         if (maxPages > 0 && page >= maxPages) break;
 
-        final uri = Uri.https('store.steampowered.com', '/search/results/', {
-          'query': '',
-          'start': '$start',
-          'count': '100',
-          'maxprice': 'free',
-          'infinite': '1',
-        });
+        final uri = Uri.https(
+          'store.steampowered.com',
+          '/search/results/',
+          opts.toStoreQueryParams(start: start, count: 100),
+        );
         final req = await client.getUrl(uri);
         req.headers.set(HttpHeaders.userAgentHeader, 'Mozilla/5.0');
         final resp = await req.close().timeout(const Duration(seconds: 15));
 
         if (resp.statusCode == 429 || resp.statusCode >= 500) {
           await resp.drain<void>();
+          DebugLogger.instance.debug(
+            'free',
+            'Store scan HTTP ${resp.statusCode} at page=$page start=$start – backoff ${backoffSec}s',
+          );
           await Future<void>.delayed(Duration(seconds: backoffSec));
           backoffSec = (backoffSec * 2).clamp(2, 30);
           continue;
@@ -422,27 +654,39 @@ class FreePackagesService {
           if (appid <= 0 || existingAppIds.contains(appid)) continue;
           existingAppIds.add(appid);
           final name = m.group(2)!.trim();
+          final inferredType = opts.inferredScanItemType(name);
           batch.add(PreviewFreePackage(
             appid: appid,
             subid: 0,
             name: name,
-            achievements: 0,
-            isDemo: name.toLowerCase().contains(' demo'),
+            achievements: opts.onlyAchievements ? 1 : 0,
+            isDemo: inferredType == 'demo',
+            itemType: inferredType,
+            hasTradingCards: opts.onlyTradingCards,
             detail: 'Live Steam Store Scan',
           ));
         }
+        page++;
         if (batch.isNotEmpty) {
           addedTotal += batch.length;
+          pendingSave.addAll(batch);
           onBatch(batch, existingAppIds.length);
           if (page % 5 == 0) {
-            await _appendToFreeCache(dataDir, batch);
+            await _appendToFreeCache(dataDir, pendingSave);
+            pendingSave.clear();
           }
         }
-        page++;
+        onProgress?.call(page, existingAppIds.length, addedTotal);
         start += 100;
         await Future<void>.delayed(const Duration(milliseconds: 280));
       }
-    } catch (_) {} finally {
+      if (pendingSave.isNotEmpty) {
+        await _appendToFreeCache(dataDir, pendingSave);
+        pendingSave.clear();
+      }
+    } catch (e) {
+      DebugLogger.instance.debug('free', 'Store scan interrupted: $e');
+    } finally {
       client.close(force: true);
     }
     return addedTotal;
@@ -467,7 +711,8 @@ class FreePackagesService {
               'subid': p.subid > 0 ? p.subid : null,
               'name': p.name,
               'achievements': p.achievements > 0 ? p.achievements : null,
-              'item_type': p.isDemo ? 'demo' : 'game',
+              'item_type': p.normalizedType,
+              'has_trading_cards': p.hasTradingCards,
             });
       }
       root['items'] = items;
