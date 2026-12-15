@@ -59,6 +59,8 @@ class PreviewFreePackage {
     required this.name,
     required this.achievements,
     required this.isDemo,
+    this.itemType = 'game',
+    this.hasTradingCards = false,
     this.state = FreePkgState.waiting,
     this.detail = 'Bereit zum Hinzufügen',
   });
@@ -68,8 +70,26 @@ class PreviewFreePackage {
   final String name;
   final int achievements;
   final bool isDemo;
+  /// 'game' | 'demo' | 'dlc' | 'software' | 'soundtrack' | 'mod' | 'unknown'
+  final String itemType;
+  final bool hasTradingCards;
   FreePkgState state;
   String detail;
+
+  String get normalizedType {
+    final t = itemType.trim().toLowerCase();
+    if (isDemo || t == 'demo') return 'demo';
+    if (t == 'dlc' || t == 'downloadable content') return 'dlc';
+    if (t == 'software' || t == 'application' || t == 'tool') return 'software';
+    if (t == 'soundtrack' || t == 'music') return 'soundtrack';
+    if (t == 'mod') return 'mod';
+    if (t == 'game' || t == 'games') return 'game';
+    final lower = name.toLowerCase();
+    if (lower.contains(' demo')) return 'demo';
+    if (lower.contains(' soundtrack') || lower.contains(' ost')) return 'soundtrack';
+    if (lower.contains(' dlc') || lower.contains(' pack') || lower.contains(' expansion')) return 'dlc';
+    return 'game';
+  }
 
   String get headerUrl =>
       'https://cdn.cloudflare.steamstatic.com/steam/apps/$appid/header.jpg';

@@ -4,6 +4,13 @@
 
 Tutte le modifiche rilevanti a questo progetto sono documentate in questo file. Il formato segue [Keep a Changelog](https://keepachangelog.com/it-IT/0.3.9/) e il progetto usa il [Versionamento Semantico](https://semver.org/lang/it/).
 
+## [0.4.5] – 2026-12-15
+
+### Aggiunto – Statistiche live Free Packages, filtri di scansione sopra la lista e 8 ordinamenti
+- **Impostazioni di scansione e preset direttamente sopra la lista Free Packages (`main.dart`, `free_packages.dart`):** Preset rapidi, 6 filtri di tipo e 3 opzioni (**Solo achievement**, **Solo carte**, **Nascondi già posseduti**) in una barra comprimibile salvata in tempo reale e inviata allo Steam Store.
+- **Panoramica e statistiche live:** Schede KPI cliccabili (**Caricati**, **Aperti**, **Aggiunti**, **Saltati**, **ETA**), barra di avanzamento globale (`%` + fase) e filtri di stato.
+- **8 opzioni di ordinamento + evidenziazione riga:** Ordinamento live (Achievement ↓/↑, Nome A–Z/Z–A, AppID ↓/↑, Stato, Casuale + mescola), salvato in `free_sort_by`.
+
 ## [0.4.4] – 2026-12-15
 
 ### Aggiunto – Cache copertine in Documenti, log di debug completo, tutte le impostazioni e installer Windows Flutter
