@@ -4,6 +4,13 @@
 
 Alle noemenswaardige wijzigingen in dit project worden in dit bestand vastgelegd. Het formaat volgt [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/) en het project gebruikt [Semantic Versioning](https://semver.org/lang/nl/).
 
+## [2.3.0] – 2026-12-15
+
+### Toegevoegd – Free Packages live statistieken, scanfilters boven de lijst en 8 sorteeropties
+- **Scaninstellingen & presets direct boven de Free Packages-lijst (`main.dart`, `free_packages.dart`):** Snelle presets, 6 typefilters en 3 kenmerkfilters in een inklapbare balk met directe opslag en Steam Store-queryparameters.
+- **Live overzicht & statistieken:** Klikbare KPI-kaarten (**Geladen**, **Open**, **Toegevoegd**, **Overgeslagen**, **ETA**), voortgangsbalk (`%` + actieve fase) en statustabs.
+- **8 sorteeropties + rijmarkering:** Live sortering (Prestaties ↓/↑, Naam A–Z/Z–A, AppID ↓/↑, Status, Willekeurig + schudden), opgeslagen in `free_sort_by`.
+
 ## [2.2.0] – 2026-12-15
 
 ### Toegevoegd – Cover-cache in Documenten, volledige debuglog, alle oude instellingen & Flutter Windows-installer

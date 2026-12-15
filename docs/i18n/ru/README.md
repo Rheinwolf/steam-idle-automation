@@ -6,7 +6,7 @@
 
 Небольшая программа для Windows с графическим интерфейсом (Python + Tkinter), которая проходит по **вашей собственной** библиотеке Steam и заставляет Steam засчитывать игровое время для каждой игры — без реального запуска игры.
 
-> ✅ **Стабильный релиз v2.2.0 – Windows x64, macOS Apple Silicon (ARM64), Linux x86_64 и Linux ARM64.** Готовые сборки для всех 4 платформ (Windows `.exe`, macOS ARM64 `.dmg`, Linux `.tar.gz` + `.deb`), локальная/API-библиотека, время игры, достижения (7 порядков), Free Packages с мини-браузером и общая папка `Documents/Steam Idle Automation`.
+> ✅ **Стабильный релиз v2.3.0 – Windows x64, macOS Apple Silicon (ARM64), Linux x86_64 и Linux ARM64.** Готовые сборки для всех 4 платформ (Windows `.exe`, macOS ARM64 `.dmg`, Linux `.tar.gz` + `.deb`), локальная/API-библиотека, время игры, достижения (7 порядков), Free Packages с мини-браузером и общая папка `Documents/Steam Idle Automation`.
 
 ## Что он будет уметь
 

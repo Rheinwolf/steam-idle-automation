@@ -4,6 +4,13 @@
 
 Alle wichtigen Änderungen an diesem Projekt werden in dieser Datei dokumentiert. Das Format folgt [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), und das Projekt verwendet [Semantic Versioning](https://semver.org/lang/de/).
 
+## [2.3.0] – 2026-12-15
+
+### Neu – Free Packages Live-Statistik, Scan-Filter direkt über der Liste & 8 Sortieroptionen
+- **Scan-Einstellungen & Presets direkt über der Free-Packages-Liste (`main.dart`, `free_packages.dart`):** Alle 4 Presets (**Alle (ALLE)**, **Ohne Demos**, **Ohne Demos + Ach.**, **Nur Spiele + Ach.**), alle 6 Typ-Filter (**Spiele**, **Demos**, **DLCs**, **Software**, **Soundtracks**, **Mods**) und die 3 Feature-Filter (**Nur Achievements**, **Nur Sammelkarten**, **Besessene ausblenden**) sitzen jetzt einklappbar direkt über der Liste, werden live gespeichert und direkt als Steam-Store-Scan-Parameter (`category1`/`category2`/`sort_by`/`term`) genutzt.
+- **Live-Statistik & Gesamtübersicht:** Klickbare KPI-Karten für **Geladen** (inkl. sichtbar & Live-Scan-Seite), **Offen**, **Hinzugefügt** (Gesamt + Session ⚡), **Übersprungen** (öffnet Details + Unskip) und adaptive **ETA** – ergänzt durch einen kompakten Übersichts-Fortschrittsbalken (`%` + aktive Phase) sowie Status-Filter-Tabs (`Alle`, `Offen`, `Hinzugefügt`, `Überspr.`).
+- **8 Sortieroptionen & Zeilenmarkierung:** Live-Sortierung direkt über der Liste (**Meiste Achievements**, **Wenigste Achievements**, **Name A–Z**, **Name Z–A**, **Neueste AppID ↓**, **Älteste AppID ↑**, **Status (Offen zuerst)**, **Zufällig** + 🔀 Shuffle), gespeichert in `free_sort_by` und live auf Tabelle & Auto-Claim angewendet.
+
 ## [2.2.0] – 2026-12-15
 
 ### Neu – Bilder-Cache in Dokumente, kompletter Debug-Log, ALLE Einstellungen & Flutter-Windows-Installer

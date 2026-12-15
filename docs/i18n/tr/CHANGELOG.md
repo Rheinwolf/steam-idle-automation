@@ -4,6 +4,13 @@
 
 Bu projedeki tüm önemli değişiklikler bu dosyada belgelenir. Biçim [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) standardını izler ve proje [Anlamsal Sürümleme](https://semver.org/lang/tr/) kullanır.
 
+## [2.3.0] – 2026-12-15
+
+### Eklendi – Free Packages canlı istatistik özeti, liste üstü tarama ayarları ve 8 sıralama seçeneği
+- **Doğrudan Free Packages listesinin üzerinde tarama ayarları ve ön ayarlar (`main.dart`, `free_packages.dart`):** Hızlı ön ayarlar, 6 içerik türü ve 3 özellik filtresi katlanabilir çubukta anlık kaydedilir ve Steam Store aramasına doğrudan uygulanır.
+- **Canlı istatistik ve özet:** Tıklanabilir KPI kartları (**Yüklenen**, **Açık**, **Eklenen**, **Atlanan**, **ETA**), genel ilerleme çubuğu (`%` + aktif aşama) ve durum sekmeleri.
+- **8 sıralama seçeneği + satır vurgulama:** Canlı sıralama (Başarım ↓/↑, Ad A–Z/Z–A, AppID ↓/↑, Durum, Rastgele + karıştır), `free_sort_by` içine kaydedilir.
+
 ## [2.2.0] – 2026-12-15
 
 ### Eklendi – Belgeler'de Kapak Önbelleği, Tam Hata Ayıklama Günlüğü, Tüm Eski Ayarlar ve Flutter Windows Yükleyici

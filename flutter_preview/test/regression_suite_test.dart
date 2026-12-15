@@ -351,6 +351,121 @@ void main() {
         await tmp.delete(recursive: true);
       }
     });
+
+    test('FreeScanOptions builds exact Steam Store query params and filterAndSort handles all types & sorts', () {
+      const allOpts = FreeScanOptions(
+        includeGames: true,
+        includeDemos: true,
+        includeDlc: true,
+        includeSoftware: true,
+        includeSoundtracks: true,
+        includeMods: true,
+        onlyAchievements: false,
+        onlyTradingCards: false,
+        skipOwned: false,
+        sortBy: 'appid_desc',
+      );
+      final qAll = allOpts.toStoreQueryParams(start: 200, count: 100);
+      expect(qAll.containsKey('category1'), isFalse);
+      expect(qAll.containsKey('category2'), isFalse);
+      expect(qAll['sort_by'], 'Released_DESC');
+      expect(qAll['start'], '200');
+
+      const filteredOpts = FreeScanOptions(
+        includeGames: true,
+        includeDemos: false,
+        includeDlc: true,
+        includeSoftware: false,
+        includeSoundtracks: false,
+        includeMods: false,
+        onlyAchievements: true,
+        onlyTradingCards: true,
+        skipOwned: true,
+        sortBy: 'achievements_desc',
+        searchTerm: 'quest',
+      );
+      final qFlt = filteredOpts.toStoreQueryParams();
+      expect(qFlt['category1'], '998,21');
+      expect(qFlt['category2'], '22,29');
+      expect(qFlt['term'], 'quest');
+
+      final catalog = [
+        PreviewFreePackage(appid: 10, subid: 1, name: 'Zeta Game', achievements: 50, isDemo: false, itemType: 'game'),
+        PreviewFreePackage(appid: 20, subid: 2, name: 'Alpha Demo', achievements: 80, isDemo: true, itemType: 'demo'),
+        PreviewFreePackage(appid: 30, subid: 3, name: 'Beta DLC', achievements: 120, isDemo: false, itemType: 'dlc', hasTradingCards: true),
+        PreviewFreePackage(appid: 40, subid: 4, name: 'Owned Hit', achievements: 200, isDemo: false, itemType: 'game', state: FreePkgState.claimed),
+        PreviewFreePackage(appid: 50, subid: 5, name: 'No Ach OST', achievements: 0, isDemo: false, itemType: 'soundtrack'),
+      ];
+
+      // Default no_demos + achievements + skipOwned -> Beta DLC (120) then Zeta Game (50)
+      final defaultRes = FreePackagesService.filterAndSort(
+        catalog,
+        options: const FreeScanOptions(
+          includeGames: true,
+          includeDemos: false,
+          includeDlc: true,
+          includeSoftware: true,
+          includeSoundtracks: false,
+          includeMods: false,
+          onlyAchievements: true,
+          skipOwned: true,
+          sortBy: 'achievements_desc',
+        ),
+      );
+      expect(defaultRes.map((e) => e.appid).toList(), [30, 10]);
+
+      // Status tab 'claimed' MUST show owned items even when skipOwned is true
+      final claimedRes = FreePackagesService.filterAndSort(
+        catalog,
+        options: const FreeScanOptions(
+          includeGames: true,
+          includeDemos: true,
+          includeDlc: true,
+          includeSoftware: true,
+          includeSoundtracks: true,
+          includeMods: true,
+          onlyAchievements: false,
+          skipOwned: true,
+        ),
+        statusFilter: 'claimed',
+      );
+      expect(claimedRes.map((e) => e.appid).toList(), [40]);
+
+      // Name A-Z sort across all items
+      final nameAsc = FreePackagesService.filterAndSort(
+        catalog,
+        options: const FreeScanOptions(
+          includeGames: true,
+          includeDemos: true,
+          includeDlc: true,
+          includeSoftware: true,
+          includeSoundtracks: true,
+          includeMods: true,
+          onlyAchievements: false,
+          skipOwned: false,
+          sortBy: 'name_asc',
+        ),
+      );
+      expect(nameAsc.first.name, 'Alpha Demo');
+      expect(nameAsc.last.name, 'Zeta Game');
+
+      // Trading cards filter
+      final cardsOnly = FreePackagesService.filterAndSort(
+        catalog,
+        options: const FreeScanOptions(
+          includeGames: true,
+          includeDemos: true,
+          includeDlc: true,
+          includeSoftware: true,
+          includeSoundtracks: true,
+          includeMods: true,
+          onlyAchievements: false,
+          onlyTradingCards: true,
+          skipOwned: false,
+        ),
+      );
+      expect(cardsOnly.map((e) => e.appid).toList(), [30]);
+    });
   });
 
   group('Flutter UI Regression Tests (Themes, OSD-Safe, All 5 Tabs, 7 Ach Orders, Dialogs)', () {
@@ -380,10 +495,26 @@ void main() {
       await tester.pump(const Duration(milliseconds: 200));
       expect(find.text('Trophäen-Fortschritt'), findsOneWidget);
 
-      // Open Free Packages tab, Skipped Details dialog & SubID Import dialog
+      // Open Free Packages tab, verify overview KPIs, scan settings above list, sort & dialogs
       await tester.tap(find.text('Free Packages'));
       await tester.pump(const Duration(milliseconds: 200));
       expect(find.text('Paket / Spiel'), findsOneWidget);
+      expect(find.text('Geladen'), findsOneWidget);
+      expect(find.text('Offen'), findsOneWidget);
+      expect(find.text('Hinzugefügt'), findsOneWidget);
+      expect(find.text('Übersprungen'), findsOneWidget);
+      expect(find.text('Alle (ALLE)'), findsOneWidget);
+      expect(find.text('Ohne Demos + Ach.'), findsOneWidget);
+      expect(find.text('🏆 Meiste Achievements'), findsOneWidget);
+
+      // Toggle a preset directly above the list & collapse/re-expand Scan-Filter panel
+      await tester.tap(find.text('Alle (ALLE)'));
+      await tester.pump(const Duration(milliseconds: 120));
+      await tester.tap(find.text('Scan-Filter ▴'));
+      await tester.pump(const Duration(milliseconds: 120));
+      expect(find.text('Scan-Filter ▾'), findsOneWidget);
+      await tester.tap(find.text('Scan-Filter ▾'));
+      await tester.pump(const Duration(milliseconds: 120));
 
       await tester.tap(find.text('SubIDs'));
       await tester.pump(const Duration(milliseconds: 200));

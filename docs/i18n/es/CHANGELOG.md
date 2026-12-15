@@ -4,6 +4,13 @@
 
 Todos los cambios relevantes de este proyecto se documentan en este archivo. El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
+## [2.3.0] – 2026-12-15
+
+### Añadido – Resumen estadístico de Free Packages, filtros de escaneo sobre la lista y 8 opciones de orden
+- **Ajustes de escaneo y preajustes directamente sobre la lista de Free Packages (`main.dart`, `free_packages.dart`):** Preajustes (**Todos**, **Sin demos**, **Sin demos + Logros**, **Solo juegos + Logros**), 6 tipos y 3 filtros de características en una barra plegable con guardado en vivo y parámetros reales para Steam Store.
+- **Estadísticas y resumen en vivo:** Tarjetas KPI clicables (**Cargados**, **Pendientes**, **Añadidos**, **Omitidos**, **ETA**), barra de progreso global (`%` + fase) y pestañas de estado.
+- **8 opciones de ordenación + resaltado de fila:** Orden en vivo (Logros ↓/↑, Nombre A–Z/Z–A, AppID ↓/↑, Estado, Aleatorio + mezclar), guardado en `free_sort_by` para la lista y Auto-Claim.
+
 ## [2.2.0] – 2026-12-15
 
 ### Añadido – Caché de portadas en Documentos, registro de depuración completo, todos los ajustes e instalador Windows Flutter

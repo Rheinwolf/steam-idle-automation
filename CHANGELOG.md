@@ -2,6 +2,16 @@
 
 All notable changes to this project are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [2.3.0] – 2026-12-15
+
+### Added – Free Packages Live Statistics Overview, Inline Scan Settings & 8 Sort Options
+- **Inline Free Packages Scan & Filter Bar (`flutter_preview/lib/main.dart`, `flutter_preview/lib/core/free_packages.dart`):**
+  - Moved all Store scan presets (**Alle (ALLE)**, **Ohne Demos**, **Ohne Demos + Ach.**, **Nur Spiele + Ach.**), content type toggles (**Spiele**, **Demos**, **DLCs**, **Software**, **Soundtracks**, **Mods**), and feature toggles (**Nur Achievements**, **Nur Sammelkarten**, **Besessene ausblenden**) directly above the Free Packages list in a collapsible live bar (auto-saved to `config.json` and sent directly as `category1`/`category2`/`sort_by`/`term` Store scan parameters).
+- **Live Overview & Statistics Header (`flutter_preview/lib/main.dart`):**
+  - Added clickable KPI cards for **Geladen** (total cached/scanned + visible count & live scan page counter), **Offen** (open in filter + overall open), **Hinzugefügt** (total claimed + live session count), **Übersprungen** (opens Skipped Details dialog with Unskip), and adaptive **ETA**, plus a compact overall progress bar (`%` processed + live phase badge) and status tabs (`Alle`, `Offen`, `Hinzugefügt`, `Übersprungen`).
+- **8 Free Packages Sort Options + Row Selection Highlight (`free_packages.dart`, `models.dart`, `main.dart`):**
+  - Added live sort dropdown directly above the list (**Meiste Achievements**, **Wenigste Achievements**, **Name A–Z**, **Name Z–A**, **Neueste AppID ↓**, **Älteste AppID ↑**, **Status (Offen zuerst)**, and **Zufällig** with **🔀 Shuffle** button), persisted in `free_sort_by`, applied live to both the table and the Auto-Claim queue, plus single-click row selection highlighting.
+
 ## [2.2.0] – 2026-12-15
 
 ### Added – Complete Legacy Settings Parity, Documents Cover Cache, Full Debug Log & Automated Flutter Installer
