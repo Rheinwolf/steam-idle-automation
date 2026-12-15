@@ -3,6 +3,7 @@ import 'dart:io';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import 'core/cleanup.dart';
 import 'core/config_store.dart';
@@ -19,6 +20,7 @@ import 'theme.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
+  DebugLogger.instance.installGlobalErrorHooks();
   // Keep decoded image memory bounded when rapidly scrolling 500+ games / 60,000+ Free Packages
   PaintingBinding.instance.imageCache.maximumSize = 250;
   PaintingBinding.instance.imageCache.maximumSizeBytes = 64 << 20;
@@ -106,6 +108,50 @@ class _PreviewShellState extends State<PreviewShell>
   final TextEditingController _achMaxCtrl = TextEditingController(text: '0');
   final TextEditingController _achDelayCtrl = TextEditingController(text: '1.0');
   final TextEditingController _excludedCtrl = TextEditingController();
+  final TextEditingController _steamPathCtrl = TextEditingController();
+  final TextEditingController _testAppIdCtrl = TextEditingController(text: '480');
+  final TextEditingController _extraAppIdsCtrl = TextEditingController();
+  final TextEditingController _nameFilterCtrl = TextEditingController();
+  final TextEditingController _autoRefreshCtrl = TextEditingController(text: '3');
+  final TextEditingController _freeBatchCtrl = TextEditingController(text: '0');
+  final TextEditingController _freeCooldownCtrl = TextEditingController(text: '61');
+  final TextEditingController _freeProbeSecCtrl = TextEditingController(text: '60');
+  final TextEditingController _freeMaxRejCtrl = TextEditingController(text: '3');
+  final TextEditingController _freeReqDelayCtrl = TextEditingController(text: '1.5');
+  final TextEditingController _freeSessionIdCtrl = TextEditingController();
+  final TextEditingController _freeLoginSecureCtrl = TextEditingController();
+
+  bool _includeGames = true;
+  bool _includeFree = true;
+  bool _includeApps = true;
+  bool _includeExtra = true;
+  bool _watchForNewGames = true;
+  bool _cleanupSteamLeftovers = true;
+  bool _freeIncludeGames = true;
+  bool _freeIncludeDemos = false;
+  bool _freeIncludeDlc = true;
+  bool _freeIncludeSoftware = true;
+  bool _freeIncludeSoundtracks = false;
+  bool _freeIncludeMods = false;
+  bool _freeOnlyAchievements = true;
+  bool _freeOnlyTradingCards = false;
+  bool _freeSkipOwned = true;
+  bool _freeSaveCookies = false;
+  bool _pipelineClaim = true;
+  bool _pipelineReload = true;
+  bool _pipelineAchievements = true;
+  bool _pipelinePlaytime = true;
+  bool _pipelineLoop = true;
+  bool _debugShowInWindow = false;
+  String _coverCacheMode = CoverCache.modeOwned;
+  String _storageMode = 'documents';
+  String _language = '';
+  CoverCacheStats _coverStats = const CoverCacheStats(
+    fileCount: 0,
+    totalBytes: 0,
+    failedCount: 0,
+    dirPath: '',
+  );
 
   bool _playtimeRunning = false;
   bool _playtimeStandby = false;
@@ -209,6 +255,19 @@ class _PreviewShellState extends State<PreviewShell>
     _achMaxCtrl.dispose();
     _achDelayCtrl.dispose();
     _excludedCtrl.dispose();
+    _steamPathCtrl.dispose();
+    _testAppIdCtrl.dispose();
+    _extraAppIdsCtrl.dispose();
+    _nameFilterCtrl.dispose();
+    _autoRefreshCtrl.dispose();
+    _freeBatchCtrl.dispose();
+    _freeCooldownCtrl.dispose();
+    _freeProbeSecCtrl.dispose();
+    _freeMaxRejCtrl.dispose();
+    _freeReqDelayCtrl.dispose();
+    _freeSessionIdCtrl.dispose();
+    _freeLoginSecureCtrl.dispose();
+    DebugLogger.instance.endSession('clean shutdown');
     _simTimer?.cancel();
     _toastTimer?.cancel();
     super.dispose();
@@ -232,7 +291,44 @@ class _PreviewShellState extends State<PreviewShell>
     }
     _logs
       ..clear()
-      ..addAll(DebugLogger.instance.recentLines);
+      ..addAll(DebugLogger.instance.visibleLines);
+  }
+
+  void _openFolder(String dirPath) {
+    if (dirPath.isEmpty) return;
+    final dir = Directory(dirPath);
+    if (!dir.existsSync()) {
+      try {
+        dir.createSync(recursive: true);
+      } catch (_) {}
+    }
+    if (Platform.isWindows) {
+      unawaited(Process.run('explorer', [dirPath]));
+    } else if (Platform.isMacOS) {
+      unawaited(Process.run('open', [dirPath]));
+    } else {
+      unawaited(Process.run('xdg-open', [dirPath]));
+    }
+  }
+
+  Future<void> _refreshCoverStats() async {
+    final st = await CoverCache.instance.stats();
+    final logSz = await DebugLogger.instance.fileSizeLabel();
+    if (!mounted) return;
+    setState(() {
+      _coverStats = st;
+      _logFileSize = logSz;
+    });
+  }
+
+  Future<void> _refreshStuckCovers({bool forceAll = false}) async {
+    final retried = await CoverCache.instance.refreshStuckImages(forceAllVisible: forceAll);
+    await _refreshCoverStats();
+    _showToast(
+      forceAll
+          ? '🔄 Alle Cover-Bilder im Cache werden frisch neu geladen!'
+          : '🔄 Bilder-Cache erneuert ($retried hängende/fehlgeschlagene Bilder werden neu geladen).',
+    );
   }
 
   void _showToast(String msg) {
@@ -262,6 +358,7 @@ class _PreviewShellState extends State<PreviewShell>
     setState(() => _loadingSteam = true);
     try {
       final userState = await ConfigStore.loadReadOnly();
+      DebugLogger.instance.showDebugInWindow = userState.config.debugShowInWindow;
       DebugLogger.instance.setSecrets([
         userState.config.apiKey,
         userState.config.freeSessionId,
@@ -271,10 +368,16 @@ class _PreviewShellState extends State<PreviewShell>
         logFilePath:
             '${userState.config.dataDirPath}${Platform.pathSeparator}steam_idle.log',
         level: userState.config.debugLogLevel,
-        appVersion: '2.1.0',
+        appVersion: '2.2.0',
+        settingsSummary: userState.config.formatSafeSummary(),
+      );
+      CoverCache.instance.configure(
+        dataDir: userState.config.dataDirPath,
+        mode: userState.config.coverCacheMode,
       );
       _eta = await EtaEngine.load(userState.config.dataDirPath);
       final sz = await DebugLogger.instance.fileSizeLabel();
+      final covSt = await CoverCache.instance.stats();
       final res = await SteamLibraryService.loadRealLibrary(userState);
       final dll = await SteamworksFinder.findDll(customSteamPath: userState.config.steamPath);
       final ownedIds = res.games.map((g) => g.appid).toSet();
@@ -319,18 +422,56 @@ class _PreviewShellState extends State<PreviewShell>
           _osdMainTopPad = userState.config.uiOsdMainPad;
           _ambientEnabled = userState.config.uiAmbientEnabled;
           _debugLevel = DebugLogger.normalizeLevel(userState.config.debugLogLevel);
+          _debugShowInWindow = userState.config.debugShowInWindow;
+          _coverCacheMode = userState.config.coverCacheMode;
+          _storageMode = userState.config.storageMode;
+          _language = userState.config.language;
+          _coverStats = covSt;
           _logFileSize = sz;
+          _includeGames = userState.config.includeGames;
+          _includeFree = userState.config.includeFree;
+          _includeApps = userState.config.includeApps;
+          _includeExtra = userState.config.includeExtra;
+          _watchForNewGames = userState.config.watchForNewGames;
+          _cleanupSteamLeftovers = userState.config.cleanupSteamLeftovers;
+          _freeIncludeGames = userState.config.freeIncludeGames;
+          _freeIncludeDemos = userState.config.freeIncludeDemos;
+          _freeIncludeDlc = userState.config.freeIncludeDlc;
+          _freeIncludeSoftware = userState.config.freeIncludeSoftware;
+          _freeIncludeSoundtracks = userState.config.freeIncludeSoundtracks;
+          _freeIncludeMods = userState.config.freeIncludeMods;
+          _freeOnlyAchievements = userState.config.freeOnlyAchievements;
+          _freeOnlyTradingCards = userState.config.freeOnlyTradingCards;
+          _freeSkipOwned = userState.config.freeSkipOwned;
+          _freeSaveCookies = userState.config.freeSaveCookies;
+          _pipelineClaim = userState.config.pipelineClaim;
+          _pipelineReload = userState.config.pipelineReload;
+          _pipelineAchievements = userState.config.pipelineAchievements;
+          _pipelinePlaytime = userState.config.pipelinePlaytime;
+          _pipelineLoop = userState.config.pipelineLoop;
           _cooldownProbeEnabled = userState.config.freeCooldownProbeEnabled;
           _cooldownProbeSeconds = userState.config.freeCooldownProbeSeconds;
           _maxItemRejections = userState.config.freeMaxItemRejections;
           _achOrder = _normalizeAchOrder(userState.config.achievementsOrder);
           _apiKeyCtrl.text = userState.config.apiKey;
           _steamIdCtrl.text = userState.config.steamId;
+          _steamPathCtrl.text = userState.config.steamPath;
+          _testAppIdCtrl.text = '${userState.config.testAppId}';
+          _extraAppIdsCtrl.text = userState.config.extraAppIds.join(', ');
+          _nameFilterCtrl.text = userState.config.nameFilter;
+          _autoRefreshCtrl.text = '${userState.config.autoRefreshMinutes}';
           _targetHoursCtrl.text = userState.config.skipAboveHours.toStringAsFixed(1);
           _maxHoursCtrl.text = userState.config.hoursPerGame.toStringAsFixed(1);
           _achMaxCtrl.text = '${userState.config.achievementsMax}';
           _achDelayCtrl.text = userState.config.achievementsDelaySeconds.toStringAsFixed(1);
           _excludedCtrl.text = (userState.config.excluded.toList()..sort()).join(', ');
+          _freeBatchCtrl.text = '${userState.config.freeBatchSize}';
+          _freeCooldownCtrl.text = '${userState.config.freeCooldownMinutes}';
+          _freeProbeSecCtrl.text = '${userState.config.freeCooldownProbeSeconds}';
+          _freeMaxRejCtrl.text = '${userState.config.freeMaxItemRejections}';
+          _freeReqDelayCtrl.text = userState.config.freeRequestDelay.toStringAsFixed(1);
+          _freeSessionIdCtrl.text = userState.config.freeSessionId;
+          _freeLoginSecureCtrl.text = userState.config.freeSteamLoginSecure;
           _loadingSteam = false;
         });
         _syncAmbientController();
@@ -1134,7 +1275,7 @@ class _PreviewShellState extends State<PreviewShell>
                           ),
                         ),
                         Text(
-                          'v2.1 Flutter',
+                          'v2.2 Flutter',
                           style: TextStyle(color: p.accent, fontSize: 11, fontWeight: FontWeight.w600),
                         ),
                       ],
@@ -1377,6 +1518,23 @@ class _PreviewShellState extends State<PreviewShell>
             ),
           ),
           const SizedBox(width: 10),
+          Tooltip(
+            message: 'Bilder-Cache erneuern (hängende Cover neu laden)',
+            child: InkWell(
+              borderRadius: BorderRadius.circular(10),
+              onTap: () => unawaited(_refreshStuckCovers()),
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+                decoration: BoxDecoration(
+                  color: p.card,
+                  borderRadius: BorderRadius.circular(10),
+                  border: Border.all(color: p.cardBorder),
+                ),
+                child: Icon(Icons.refresh_rounded, size: 15, color: p.accent),
+              ),
+            ),
+          ),
+          const SizedBox(width: 6),
           Tooltip(
             message: 'MSI Afterburner / OSD-Safe-Zone (schiebt UI unter das Overlay)',
             child: InkWell(
@@ -2274,6 +2432,7 @@ class _PreviewShellState extends State<PreviewShell>
                                     appid: pkg.appid,
                                     width: 52,
                                     height: 24,
+                                    isOwned: false,
                                     placeholderColor: p.surface,
                                     iconColor: p.accent,
                                     icon: Icons.card_giftcard_rounded,
@@ -2353,33 +2512,204 @@ class _PreviewShellState extends State<PreviewShell>
     );
   }
 
+  Future<void> _saveAllSettings() async {
+    final targetH = double.tryParse(_targetHoursCtrl.text.replaceAll(',', '.')) ?? 100.0;
+    final maxH = double.tryParse(_maxHoursCtrl.text.replaceAll(',', '.')) ?? 12.0;
+    final achMax = int.tryParse(_achMaxCtrl.text.trim()) ?? 0;
+    final achDelay = double.tryParse(_achDelayCtrl.text.replaceAll(',', '.')) ?? 1.0;
+    final testId = int.tryParse(_testAppIdCtrl.text.trim()) ?? 480;
+    final autoRef = int.tryParse(_autoRefreshCtrl.text.trim()) ?? 3;
+    final freeBatch = int.tryParse(_freeBatchCtrl.text.trim()) ?? 0;
+    final freeCool = int.tryParse(_freeCooldownCtrl.text.trim()) ?? 61;
+    final freeProbeSec = int.tryParse(_freeProbeSecCtrl.text.trim()) ?? 60;
+    final freeMaxRej = int.tryParse(_freeMaxRejCtrl.text.trim()) ?? 3;
+    final freeDelay = double.tryParse(_freeReqDelayCtrl.text.replaceAll(',', '.')) ?? 1.5;
+
+    final excl = ConfigStore.parseIdListText(_excludedCtrl.text);
+    final extra = ConfigStore.parseIdListText(_extraAppIdsCtrl.text);
+
+    _cooldownProbeSeconds = freeProbeSec.clamp(15, 600);
+    _maxItemRejections = freeMaxRej.clamp(0, 20);
+
+    final patch = <String, dynamic>{
+      'api_key': _apiKeyCtrl.text.trim(),
+      'steam_id': _steamIdCtrl.text.trim(),
+      'steam_path': _steamPathCtrl.text.trim(),
+      'test_appid': testId.clamp(1, 99999999),
+      'language': _language,
+      'storage_mode': _storageMode,
+      'include_games': _includeGames,
+      'include_free': _includeFree,
+      'include_apps': _includeApps,
+      'include_extra': _includeExtra,
+      'extra_appids': extra,
+      'name_filter': _nameFilterCtrl.text,
+      'excluded': excl,
+      'skip_above_hours': targetH < 0 ? 0.0 : targetH,
+      'hours_per_game': maxH < 0 ? 0.0 : maxH,
+      'max_parallel': _playtimeSlots,
+      'watch_for_new_games': _watchForNewGames,
+      'auto_refresh_minutes': autoRef.clamp(0, 1440),
+      'cleanup_steam_leftovers': _cleanupSteamLeftovers,
+      'achievements_max_parallel': _achSlots,
+      'achievements_max': achMax < 0 ? 0 : achMax,
+      'achievements_delay_seconds': achDelay < 0 ? 0.0 : achDelay,
+      'achievements_order': _achOrder,
+      'free_include_games': _freeIncludeGames,
+      'free_include_demos': _freeIncludeDemos,
+      'free_include_dlc': _freeIncludeDlc,
+      'free_include_software': _freeIncludeSoftware,
+      'free_include_soundtracks': _freeIncludeSoundtracks,
+      'free_include_mods': _freeIncludeMods,
+      'free_only_achievements': _freeOnlyAchievements,
+      'free_only_trading_cards': _freeOnlyTradingCards,
+      'free_skip_owned': _freeSkipOwned,
+      'free_batch_size': freeBatch.clamp(0, 50),
+      'free_cooldown_minutes': freeCool.clamp(1, 180),
+      'free_cooldown_probe_enabled': _cooldownProbeEnabled,
+      'free_cooldown_probe_seconds': _cooldownProbeSeconds,
+      'free_max_item_rejections': _maxItemRejections,
+      'free_request_delay': freeDelay.clamp(0.2, 30.0),
+      'free_save_cookies': _freeSaveCookies,
+      'free_sessionid': _freeSaveCookies ? _freeSessionIdCtrl.text.trim() : '',
+      'free_steam_login_secure': _freeSaveCookies ? _freeLoginSecureCtrl.text.trim() : '',
+      'pipeline_claim': _pipelineClaim,
+      'pipeline_reload': _pipelineReload,
+      'pipeline_achievements': _pipelineAchievements,
+      'pipeline_playtime': _pipelinePlaytime,
+      'pipeline_loop': _pipelineLoop,
+      'cover_cache_mode': _coverCacheMode,
+      'debug_log_level': _debugLevel,
+      'debug_show_in_window': _debugShowInWindow,
+      'ui_theme': widget.preset.name,
+      'ui_osd_safe': _osdSafeMode,
+      'ui_osd_sidebar_pad': _osdSidebarTopPad,
+      'ui_osd_main_pad': _osdMainTopPad,
+      'ui_ambient_enabled': _ambientEnabled,
+    };
+
+    await ConfigStore.savePatch(patch);
+    CoverCache.instance.configure(
+      dataDir: _userConfig.dataDirPath,
+      mode: _coverCacheMode,
+    );
+    DebugLogger.instance.setLevel(_debugLevel);
+    DebugLogger.instance.showDebugInWindow = _debugShowInWindow;
+    _showToast('💾 Alle Einstellungen in config.json gespeichert – lade Bibliothek neu …');
+    await _loadRealSteamLibrary();
+  }
+
+  Widget _settingsCard(AppPalette p, String title, List<Widget> children) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 14),
+      child: Material(
+        color: p.card,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(p.cardRadius),
+          side: BorderSide(color: p.cardBorder),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                title,
+                style: TextStyle(color: p.text, fontSize: 14.5, fontWeight: FontWeight.w800),
+              ),
+              const SizedBox(height: 10),
+              ...children,
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _miniToggleChip(AppPalette p, String label, bool value, ValueChanged<bool> onChanged) {
+    return InkWell(
+      borderRadius: BorderRadius.circular(12),
+      onTap: () => onChanged(!value),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+        decoration: BoxDecoration(
+          color: value ? p.accent.withValues(alpha: 0.2) : p.surface,
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: value ? p.accent : p.cardBorder),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(
+              value ? Icons.check_box_rounded : Icons.check_box_outline_blank_rounded,
+              size: 15,
+              color: value ? p.accent : p.muted,
+            ),
+            const SizedBox(width: 6),
+            Text(
+              label,
+              style: TextStyle(
+                color: value ? p.text : p.muted,
+                fontSize: 12,
+                fontWeight: value ? FontWeight.w700 : FontWeight.w500,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
   Widget _buildLogView(AppPalette p) {
+    final logPath = DebugLogger.instance.file?.path ??
+        '${ConfigStore.defaultDocumentsDir()}${Platform.pathSeparator}steam_idle.log';
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            crossAxisAlignment: WrapCrossAlignment.center,
             children: [
-              Text(
-                '🧾 Live-Protokoll (${_logs.length} Einträge • Datei: $_logFileSize)',
-                style: TextStyle(color: p.text, fontSize: 15.5, fontWeight: FontWeight.w800),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    '🧾 Live- & Debug-Protokoll (${_logs.length} Einträge • Datei: $_logFileSize)',
+                    style: TextStyle(color: p.text, fontSize: 15, fontWeight: FontWeight.w800),
+                  ),
+                  Text(
+                    logPath,
+                    style: TextStyle(color: p.muted, fontSize: 11),
+                  ),
+                ],
               ),
-              const Spacer(),
               for (final entry in const [
                 (DebugLogger.levelOff, 'Aus'),
                 (DebugLogger.levelImportant, 'Wichtig'),
-                (DebugLogger.levelAll, 'Alles'),
-              ]) ...[
+                (DebugLogger.levelAll, 'Alles (Debug)'),
+              ])
                 InkWell(
                   borderRadius: BorderRadius.circular(10),
-                  onTap: () {
+                  onTap: () async {
                     setState(() => _debugLevel = entry.$1);
                     DebugLogger.instance.setLevel(entry.$1);
+                    if (entry.$1 != DebugLogger.levelOff && DebugLogger.instance.file != null) {
+                      await DebugLogger.instance.configure(
+                        logFilePath: DebugLogger.instance.file!.path,
+                        level: entry.$1,
+                        appVersion: '2.2.0',
+                        settingsSummary: _userConfig.formatSafeSummary(),
+                        startSession: false,
+                      );
+                    }
                     _saveUiPref({'debug_log_level': entry.$1});
+                    await _refreshCoverStats();
                   },
                   child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                     decoration: BoxDecoration(
                       color: _debugLevel == entry.$1 ? p.accent.withValues(alpha: 0.2) : p.card,
                       borderRadius: BorderRadius.circular(10),
@@ -2397,8 +2727,44 @@ class _PreviewShellState extends State<PreviewShell>
                     ),
                   ),
                 ),
-                const SizedBox(width: 6),
-              ],
+              _miniToggleChip(
+                p,
+                'DEBUG im Fenster',
+                _debugShowInWindow,
+                (v) {
+                  setState(() {
+                    _debugShowInWindow = v;
+                    DebugLogger.instance.showDebugInWindow = v;
+                    _logs
+                      ..clear()
+                      ..addAll(DebugLogger.instance.visibleLines);
+                  });
+                  _saveUiPref({'debug_show_in_window': v});
+                },
+              ),
+              OutlinedButton.icon(
+                onPressed: () => _openFolder(_userConfig.dataDirPath.isNotEmpty
+                    ? _userConfig.dataDirPath
+                    : ConfigStore.defaultDocumentsDir()),
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: p.accent,
+                  side: BorderSide(color: p.cardBorder),
+                ),
+                icon: const Icon(Icons.folder_open_rounded, size: 15),
+                label: const Text('Ordner', style: TextStyle(fontSize: 11.5)),
+              ),
+              OutlinedButton.icon(
+                onPressed: () async {
+                  await Clipboard.setData(ClipboardData(text: _logs.reversed.join('\n')));
+                  _showToast('📋 Log in die Zwischenablage kopiert!');
+                },
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: p.accentSecondary,
+                  side: BorderSide(color: p.cardBorder),
+                ),
+                icon: const Icon(Icons.copy_rounded, size: 15),
+                label: const Text('Kopieren', style: TextStyle(fontSize: 11.5)),
+              ),
               OutlinedButton.icon(
                 onPressed: () async {
                   await DebugLogger.instance.clearFile();
@@ -2414,7 +2780,7 @@ class _PreviewShellState extends State<PreviewShell>
                   side: BorderSide(color: p.cardBorder),
                 ),
                 icon: const Icon(Icons.delete_outline_rounded, size: 15),
-                label: const Text('Datei leeren', style: TextStyle(fontSize: 12)),
+                label: const Text('Datei leeren', style: TextStyle(fontSize: 11.5)),
               ),
             ],
           ),
@@ -2437,15 +2803,23 @@ class _PreviewShellState extends State<PreviewShell>
                     )
                   : ListView.builder(
                       itemCount: _logs.length,
-                      itemExtent: 24,
-                      itemBuilder: (_, i) => SelectableText(
-                        _logs[i],
-                        style: TextStyle(
-                          color: p.text,
-                          fontFamily: 'Consolas',
-                          fontSize: 12,
-                        ),
-                      ),
+                      itemExtent: 23,
+                      itemBuilder: (_, i) {
+                        final line = _logs[i];
+                        final color = line.contains('[ERROR/')
+                            ? p.danger
+                            : (line.contains('[WARN/')
+                                ? p.warning
+                                : (line.contains('[DEBUG/') ? p.muted : p.text));
+                        return SelectableText(
+                          line,
+                          style: TextStyle(
+                            color: color,
+                            fontFamily: 'Consolas',
+                            fontSize: 11.5,
+                          ),
+                        );
+                      },
                     ),
             ),
           ),
@@ -2455,387 +2829,694 @@ class _PreviewShellState extends State<PreviewShell>
   }
 
   Widget _buildSettingsView(AppPalette p) {
+    final totalSlots = _playtimeSlots + _achSlots;
+    final poolColor = totalSlots > 32
+        ? p.danger
+        : (totalSlots == 32 ? p.warning : p.success);
+    final dataDir = _userConfig.dataDirPath.isNotEmpty
+        ? _userConfig.dataDirPath
+        : ConfigStore.defaultDocumentsDir();
+
     return SingleChildScrollView(
-      padding: const EdgeInsets.all(20),
+      padding: const EdgeInsets.all(18),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            '🎨 Themes & Darstellung',
-            style: TextStyle(color: p.text, fontSize: 18, fontWeight: FontWeight.w800),
+          Row(
+            children: [
+              Text(
+                '⚙️ Einstellungen, Themes & Cache',
+                style: TextStyle(color: p.text, fontSize: 18, fontWeight: FontWeight.w800),
+              ),
+              const Spacer(),
+              ElevatedButton.icon(
+                onPressed: () => unawaited(_saveAllSettings()),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: p.accent,
+                  foregroundColor: p.bg,
+                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 11),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                ),
+                icon: const Icon(Icons.save_rounded, size: 16),
+                label: const Text('Alle Einstellungen speichern', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 12.5)),
+              ),
+            ],
           ),
           const SizedBox(height: 12),
-          Row(
-            children: AppStylePreset.values.map((preset) {
-              final pal = AppPalette.of(preset);
-              final selected = preset == widget.preset;
-              return Expanded(
-                child: Padding(
-                  padding: const EdgeInsets.only(right: 12),
-                  child: InkWell(
-                    borderRadius: BorderRadius.circular(pal.cardRadius),
-                    onTap: () {
-                      widget.onPresetChanged(preset);
-                      _saveUiPref({'ui_theme': preset.name});
-                    },
-                    child: AnimatedContainer(
-                      duration: const Duration(milliseconds: 220),
-                      padding: const EdgeInsets.all(14),
-                      decoration: BoxDecoration(
-                        gradient: LinearGradient(colors: [pal.bg, pal.bgGradientEnd]),
-                        borderRadius: BorderRadius.circular(pal.cardRadius),
-                        border: Border.all(
-                          color: selected ? pal.accent : pal.cardBorder,
-                          width: selected ? 2 : 1,
+
+          // Card 1: Themes, OSD-Safe & Ambient
+          _settingsCard(p, '🎨 Themes, OSD-Safe-Zone & Darstellung', [
+            Row(
+              children: AppStylePreset.values.map((preset) {
+                final pal = AppPalette.of(preset);
+                final selected = preset == widget.preset;
+                return Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.only(right: 10),
+                    child: InkWell(
+                      borderRadius: BorderRadius.circular(pal.cardRadius),
+                      onTap: () {
+                        widget.onPresetChanged(preset);
+                        _saveUiPref({'ui_theme': preset.name});
+                      },
+                      child: AnimatedContainer(
+                        duration: const Duration(milliseconds: 220),
+                        padding: const EdgeInsets.all(12),
+                        decoration: BoxDecoration(
+                          gradient: LinearGradient(colors: [pal.bg, pal.bgGradientEnd]),
+                          borderRadius: BorderRadius.circular(pal.cardRadius),
+                          border: Border.all(
+                            color: selected ? pal.accent : pal.cardBorder,
+                            width: selected ? 2 : 1,
+                          ),
                         ),
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Row(
-                            children: [
-                              Icon(preset.icon, color: pal.accent, size: 20),
-                              const Spacer(),
-                              if (selected) _tinyTag(pal, '✔ Aktiv', pal.success),
-                            ],
-                          ),
-                          const SizedBox(height: 8),
-                          Text(
-                            preset.label,
-                            style: TextStyle(color: pal.text, fontSize: 15, fontWeight: FontWeight.w800),
-                          ),
-                          Text(preset.subtitle, style: TextStyle(color: pal.muted, fontSize: 11.5)),
-                        ],
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
+                              children: [
+                                Icon(preset.icon, color: pal.accent, size: 19),
+                                const Spacer(),
+                                if (selected) _tinyTag(pal, '✔ Aktiv', pal.success),
+                              ],
+                            ),
+                            const SizedBox(height: 6),
+                            Text(preset.label, style: TextStyle(color: pal.text, fontSize: 14, fontWeight: FontWeight.w800)),
+                            Text(preset.subtitle, style: TextStyle(color: pal.muted, fontSize: 11)),
+                          ],
+                        ),
                       ),
                     ),
                   ),
-                ),
-              );
-            }).toList(),
-          ),
-          const SizedBox(height: 16),
-          Material(
-            color: p.card,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(p.cardRadius),
-              side: BorderSide(color: p.cardBorder),
+                );
+              }).toList(),
             ),
-            child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  SwitchListTile(
-                  contentPadding: EdgeInsets.zero,
-                  activeThumbColor: p.warning,
-                  title: Text(
-                    '📊 MSI Afterburner / RTSS OSD-Safe-Zone',
-                    style: TextStyle(color: p.text, fontSize: 13.5, fontWeight: FontWeight.w600),
-                  ),
-                  subtitle: Text(
-                    'Lässt oben links Platz für FPS-/Hardware-Overlays, damit keine Buttons oder Texte verdeckt werden.',
-                    style: TextStyle(color: p.muted, fontSize: 11.5),
-                  ),
-                  value: _osdSafeMode,
-                  onChanged: (v) {
-                    setState(() => _osdSafeMode = v);
-                    _saveUiPref({'ui_osd_safe': v});
-                  },
-                ),
-                if (_osdSafeMode) ...[
-                  Text(
-                    'Sidebar-Abstand oben: ${_osdSidebarTopPad.round()} px',
-                    style: TextStyle(color: p.muted, fontSize: 12),
-                  ),
-                  Slider(
-                    value: _osdSidebarTopPad,
-                    min: 100,
-                    max: 380,
-                    divisions: 28,
-                    activeColor: p.warning,
-                    onChanged: (v) => setState(() => _osdSidebarTopPad = v),
-                    onChangeEnd: (v) => _saveUiPref({'ui_osd_sidebar_pad': v}),
-                  ),
-                  Text(
-                    'Hauptbereich-Abstand oben: ${_osdMainTopPad.round()} px',
-                    style: TextStyle(color: p.muted, fontSize: 12),
-                  ),
-                  Slider(
-                    value: _osdMainTopPad,
-                    min: 40,
-                    max: 280,
-                    divisions: 24,
-                    activeColor: p.warning,
-                    onChanged: (v) => setState(() => _osdMainTopPad = v),
-                    onChangeEnd: (v) => _saveUiPref({'ui_osd_main_pad': v}),
-                  ),
-                ],
-                Divider(color: p.cardBorder),
-                SwitchListTile(
-                  contentPadding: EdgeInsets.zero,
-                  activeThumbColor: p.accent,
-                  title: Text(
-                    'Ambient-Animationen (hält FPS-Counter aktiv, pausiert im Hintergrund)',
-                    style: TextStyle(color: p.text, fontSize: 13.5, fontWeight: FontWeight.w600),
-                  ),
-                  subtitle: Text(
-                    'Subtiles Pulsieren im Vordergrund; bei minimiertem Fenster automatisch 0 % GPU-Last.',
-                    style: TextStyle(color: p.muted, fontSize: 11.5),
-                  ),
-                  value: _ambientEnabled,
-                  onChanged: (v) {
-                    setState(() => _ambientEnabled = v);
-                    _syncAmbientController();
-                    _saveUiPref({'ui_ambient_enabled': v});
-                  },
-                ),
-                Divider(color: p.cardBorder),
-                const SizedBox(height: 8),
-                Row(
-                  children: [
-                    Icon(
-                      _canRunNativeSteamworks ? Icons.verified_rounded : Icons.info_outline_rounded,
-                      size: 16,
-                      color: _canRunNativeSteamworks ? p.success : p.muted,
-                    ),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: Text(
-                        _canRunNativeSteamworks
-                            ? 'Native Dart-FFI Engine bereit (steam_worker.exe + steam_api64.dll)'
-                            : 'Steamworks-DLL: ${_steamDllPath != null ? "gefunden" : "Demo-Modus"}',
-                        style: TextStyle(
-                          color: _canRunNativeSteamworks ? p.success : p.muted,
-                          fontSize: 12,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ),
-                    OutlinedButton.icon(
-                      onPressed: () async {
-                        final res = await SteamCleanupService.cleanLeftovers(
-                          customSteamPath: _userConfig.steamPath,
-                        );
-                        _showToast(
-                          '🧹 Steam-Cleanup: ${res.removedShaderDirs} Shader-Ordner + ${res.removedRegistryKeys} Registry-Reste entfernt.',
-                        );
-                      },
-                      style: OutlinedButton.styleFrom(
-                        foregroundColor: p.accent,
-                        side: BorderSide(color: p.cardBorder),
-                      ),
-                      icon: const Icon(Icons.cleaning_services_rounded, size: 15),
-                      label: const Text('Steam-Reste bereinigen', style: TextStyle(fontSize: 12)),
-                    ),
-                    const SizedBox(width: 8),
-                    OutlinedButton.icon(
-                      onPressed: () async {
-                        _showToast('🔄 Starte Steam neu …');
-                        final res = await SteamCleanupService.restartSteam(
-                          customSteamPath: _userConfig.steamPath,
-                        );
-                        _showToast(res.ok ? '✔ ${res.message}' : '⚠ ${res.message}');
-                      },
-                      style: OutlinedButton.styleFrom(
-                        foregroundColor: p.warning,
-                        side: BorderSide(color: p.cardBorder),
-                      ),
-                      icon: const Icon(Icons.restart_alt_rounded, size: 15),
-                      label: const Text('Steam neu starten', style: TextStyle(fontSize: 12)),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 8),
-                Text('Spielzeit parallel: $_playtimeSlots', style: TextStyle(color: p.muted, fontSize: 12.5)),
-                Slider(
-                  value: _playtimeSlots.toDouble(),
-                  min: 1,
-                  max: 32,
-                  divisions: 31,
-                  activeColor: p.accent,
-                  onChanged: (v) => setState(() => _playtimeSlots = v.round()),
-                  onChangeEnd: (v) => _saveUiPref({'max_parallel': v.round()}),
-                ),
-                Text('Achievements parallel: $_achSlots', style: TextStyle(color: p.muted, fontSize: 12.5)),
-                Slider(
-                  value: _achSlots.toDouble(),
-                  min: 1,
-                  max: 10,
-                  divisions: 9,
-                  activeColor: p.accentSecondary,
-                  onChanged: (v) => setState(() => _achSlots = v.round()),
-                  onChangeEnd: (v) =>
-                      _saveUiPref({'achievements_max_parallel': v.round()}),
-                ),
-                Divider(color: p.cardBorder),
-                const SizedBox(height: 8),
-                Text(
-                  '🔑 Steam-Konto & Spielzeit-Ziele (Documents/Steam Idle Automation/config.json)',
-                  style: TextStyle(color: p.text, fontSize: 13.5, fontWeight: FontWeight.w700),
-                ),
-                const SizedBox(height: 10),
-                Row(
-                  children: [
-                    Expanded(
-                      child: TextField(
-                        controller: _apiKeyCtrl,
-                        obscureText: true,
-                        style: TextStyle(color: p.text, fontSize: 12.5),
-                        decoration: const InputDecoration(
-                          labelText: 'Steam Web API Key (optional)',
-                          isDense: true,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: TextField(
-                        controller: _steamIdCtrl,
-                        style: TextStyle(color: p.text, fontSize: 12.5),
-                        decoration: const InputDecoration(
-                          labelText: 'SteamID64',
-                          isDense: true,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 10),
-                Row(
-                  children: [
-                    Expanded(
-                      child: TextField(
-                        controller: _targetHoursCtrl,
-                        style: TextStyle(color: p.text, fontSize: 12.5),
-                        decoration: const InputDecoration(
-                          labelText: 'Ziel-Spielzeit in Std. (0 = aus)',
-                          isDense: true,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: TextField(
-                        controller: _maxHoursCtrl,
-                        style: TextStyle(color: p.text, fontSize: 12.5),
-                        decoration: const InputDecoration(
-                          labelText: 'Max. Std. pro Durchgang (0 = aus)',
-                          isDense: true,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: TextField(
-                        controller: _achMaxCtrl,
-                        style: TextStyle(color: p.text, fontSize: 12.5),
-                        decoration: const InputDecoration(
-                          labelText: 'Max. Achievements (0 = alle)',
-                          isDense: true,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: TextField(
-                        controller: _achDelayCtrl,
-                        style: TextStyle(color: p.text, fontSize: 12.5),
-                        decoration: const InputDecoration(
-                          labelText: 'Ach.-Verzögerung (Sek.)',
-                          isDense: true,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 10),
-                Row(
-                  children: [
-                    Expanded(
-                      child: TextField(
-                        controller: _excludedCtrl,
-                        style: TextStyle(color: p.text, fontSize: 12.5),
-                        decoration: const InputDecoration(
-                          labelText: 'Ausgeschlossene AppIDs (Komma-getrennt, z. B. CS2, Dota 2)',
-                          isDense: true,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: 10),
-                    ElevatedButton.icon(
-                      onPressed: () async {
-                        final targetH = double.tryParse(_targetHoursCtrl.text.replaceAll(',', '.')) ?? 0.0;
-                        final maxH = double.tryParse(_maxHoursCtrl.text.replaceAll(',', '.')) ?? 12.0;
-                        final achMax = int.tryParse(_achMaxCtrl.text.trim()) ?? 0;
-                        final achDelay = double.tryParse(_achDelayCtrl.text.replaceAll(',', '.')) ?? 1.0;
-                        final excl = _excludedCtrl.text
-                            .split(RegExp(r'[\s,;]+'))
-                            .map((e) => int.tryParse(e.trim()))
-                            .whereType<int>()
-                            .toList();
-                        await ConfigStore.savePatch({
-                          'api_key': _apiKeyCtrl.text.trim(),
-                          'steam_id': _steamIdCtrl.text.trim(),
-                          'skip_above_hours': targetH < 0 ? 0.0 : targetH,
-                          'hours_per_game': maxH < 0 ? 0.0 : maxH,
-                          'achievements_max': achMax < 0 ? 0 : achMax,
-                          'achievements_delay_seconds': achDelay < 0 ? 0.0 : achDelay,
-                          'excluded': excl,
-                        });
-                        _showToast('💾 Einstellungen in config.json gespeichert – lade Bibliothek neu …');
-                        await _loadRealSteamLibrary();
-                      },
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: p.accent,
-                        foregroundColor: p.bg,
-                        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-                      ),
-                      icon: const Icon(Icons.save_rounded, size: 16),
-                      label: const Text('Speichern', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 12.5)),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 10),
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: [
-                    OutlinedButton.icon(
-                      onPressed: () async {
-                        final profileDir =
-                            '${ConfigStore.defaultDocumentsDir()}${Platform.pathSeparator}steam_login_profile';
-                        await SteamMiniBrowserLogin.clearLoginProfile(profileDir);
-                        await ConfigStore.savePatch({'free_sessionid': '', 'free_steam_login_secure': ''});
-                        _showToast('🗑 Mini-Browser Login-Profil & Session-Cookies gelöscht.');
-                      },
-                      style: OutlinedButton.styleFrom(foregroundColor: p.warning, side: BorderSide(color: p.cardBorder)),
-                      icon: const Icon(Icons.no_accounts_rounded, size: 15),
-                      label: const Text('Login-Profil löschen', style: TextStyle(fontSize: 12)),
-                    ),
-                    OutlinedButton.icon(
-                      onPressed: () async {
-                        _doneIds.clear();
-                        _achDoneIds.clear();
-                        await ConfigStore.saveIdSet('done.json', _doneIds);
-                        await ConfigStore.saveIdSet('achievements_done.json', _achDoneIds);
-                        setState(() {
-                          for (final g in _games) {
-                            g.achCheckedProtected = false;
-                            if (g.state == GameRunState.done) g.state = GameRunState.queued;
-                          }
-                        });
-                        _showToast('🗑 Erledigt-Listen (done.json & achievements_done.json) zurückgesetzt.');
-                      },
-                      style: OutlinedButton.styleFrom(foregroundColor: p.danger, side: BorderSide(color: p.cardBorder)),
-                      icon: const Icon(Icons.restore_rounded, size: 15),
-                      label: const Text('Erledigt-Listen zurücksetzen', style: TextStyle(fontSize: 12)),
-                    ),
-                  ],
-                ),
-                ],
+            const SizedBox(height: 8),
+            SwitchListTile(
+              contentPadding: EdgeInsets.zero,
+              activeThumbColor: p.warning,
+              title: Text(
+                '📊 MSI Afterburner / RTSS OSD-Safe-Zone',
+                style: TextStyle(color: p.text, fontSize: 13, fontWeight: FontWeight.w600),
               ),
+              subtitle: Text(
+                'Schiebt Sidebar & Hauptbereich unter dein FPS-/Hardware-Overlay.',
+                style: TextStyle(color: p.muted, fontSize: 11.5),
+              ),
+              value: _osdSafeMode,
+              onChanged: (v) {
+                setState(() => _osdSafeMode = v);
+                _saveUiPref({'ui_osd_safe': v});
+              },
             ),
-          ),
+            if (_osdSafeMode) ...[
+              Text('Sidebar-Abstand oben: ${_osdSidebarTopPad.round()} px', style: TextStyle(color: p.muted, fontSize: 11.5)),
+              Slider(
+                value: _osdSidebarTopPad,
+                min: 100,
+                max: 380,
+                divisions: 28,
+                activeColor: p.warning,
+                onChanged: (v) => setState(() => _osdSidebarTopPad = v),
+                onChangeEnd: (v) => _saveUiPref({'ui_osd_sidebar_pad': v}),
+              ),
+              Text('Hauptbereich-Abstand oben: ${_osdMainTopPad.round()} px', style: TextStyle(color: p.muted, fontSize: 11.5)),
+              Slider(
+                value: _osdMainTopPad,
+                min: 40,
+                max: 280,
+                divisions: 24,
+                activeColor: p.warning,
+                onChanged: (v) => setState(() => _osdMainTopPad = v),
+                onChangeEnd: (v) => _saveUiPref({'ui_osd_main_pad': v}),
+              ),
+            ],
+            SwitchListTile(
+              contentPadding: EdgeInsets.zero,
+              activeThumbColor: p.accent,
+              title: Text(
+                'Ambient-Animationen (FPS-Counter aktiv halten, 0 % GPU im Hintergrund)',
+                style: TextStyle(color: p.text, fontSize: 13, fontWeight: FontWeight.w600),
+              ),
+              value: _ambientEnabled,
+              onChanged: (v) {
+                setState(() => _ambientEnabled = v);
+                _syncAmbientController();
+                _saveUiPref({'ui_ambient_enabled': v});
+              },
+            ),
+          ]),
+
+          // Card 2: Cover Image Cache & Package Cache (in Documents)
+          _settingsCard(p, '🖼️ Bilder-Cache & Paket-Cache (in Dokumente)', [
+            Text(
+              'Speichert Steam-Cover dauerhaft unter $dataDir\\cover_cache und Pakete in free_cache.json.',
+              style: TextStyle(color: p.muted, fontSize: 11.5),
+            ),
+            const SizedBox(height: 10),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                Text('Bilder-Cache-Modus:', style: TextStyle(color: p.text, fontSize: 12.5, fontWeight: FontWeight.w700)),
+                for (final item in const [
+                  (CoverCache.modeOff, 'Aus (nur RAM)'),
+                  (CoverCache.modeOwned, 'Nur eigene Spiele'),
+                  (CoverCache.modeAll, 'Komplett für alle (inkl. Free Packages)'),
+                ])
+                  InkWell(
+                    borderRadius: BorderRadius.circular(10),
+                    onTap: () {
+                      setState(() => _coverCacheMode = item.$1);
+                      CoverCache.instance.configure(dataDir: dataDir, mode: item.$1);
+                      _saveUiPref({'cover_cache_mode': item.$1});
+                      _showToast('🖼️ Bilder-Cache-Modus: ${item.$2}');
+                    },
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                      decoration: BoxDecoration(
+                        color: _coverCacheMode == item.$1 ? p.accent.withValues(alpha: 0.2) : p.surface,
+                        borderRadius: BorderRadius.circular(10),
+                        border: Border.all(
+                          color: _coverCacheMode == item.$1 ? p.accent : p.cardBorder,
+                        ),
+                      ),
+                      child: Text(
+                        item.$2,
+                        style: TextStyle(
+                          color: _coverCacheMode == item.$1 ? p.accent : p.muted,
+                          fontSize: 11.5,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+            const SizedBox(height: 10),
+            Text(
+              'Aktuell gecacht: ${_coverStats.fileCount} Cover-Bilder (${_coverStats.sizeLabel}) • ${_coverStats.failedCount} hängend/fehlgeschlagen • ${_freePackages.length} Free Packages',
+              style: TextStyle(color: p.accentSecondary, fontSize: 12, fontWeight: FontWeight.w600),
+            ),
+            const SizedBox(height: 10),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                ElevatedButton.icon(
+                  onPressed: () => unawaited(_refreshStuckCovers(forceAll: false)),
+                  style: ElevatedButton.styleFrom(backgroundColor: p.accent, foregroundColor: p.bg),
+                  icon: const Icon(Icons.refresh_rounded, size: 15),
+                  label: const Text('Bilder-Cache erneuern (hängende Bilder)', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700)),
+                ),
+                OutlinedButton.icon(
+                  onPressed: () => unawaited(_refreshStuckCovers(forceAll: true)),
+                  style: OutlinedButton.styleFrom(foregroundColor: p.accentSecondary, side: BorderSide(color: p.cardBorder)),
+                  icon: const Icon(Icons.sync_rounded, size: 15),
+                  label: const Text('Alle Cover neu laden', style: TextStyle(fontSize: 12)),
+                ),
+                OutlinedButton.icon(
+                  onPressed: () async {
+                    final cleared = await CoverCache.instance.clearDiskCache();
+                    await _refreshCoverStats();
+                    _showToast('🗑 Bilder-Cache geleert (${cleared.fileCount} Dateien / ${cleared.sizeLabel} freigegeben).');
+                  },
+                  style: OutlinedButton.styleFrom(foregroundColor: p.warning, side: BorderSide(color: p.cardBorder)),
+                  icon: const Icon(Icons.delete_sweep_rounded, size: 15),
+                  label: const Text('Bilder-Cache leeren', style: TextStyle(fontSize: 12)),
+                ),
+                OutlinedButton.icon(
+                  onPressed: () async {
+                    final f = File('$dataDir${Platform.pathSeparator}free_cache.json');
+                    if (await f.exists()) await f.delete();
+                    setState(() => _freePackages = buildDemoFreePackages());
+                    _showToast('🗑 Paket-Cache (free_cache.json) geleert.');
+                  },
+                  style: OutlinedButton.styleFrom(foregroundColor: p.danger, side: BorderSide(color: p.cardBorder)),
+                  icon: const Icon(Icons.delete_forever_rounded, size: 15),
+                  label: const Text('Paket-Cache leeren', style: TextStyle(fontSize: 12)),
+                ),
+                OutlinedButton.icon(
+                  onPressed: () => _openFolder(dataDir),
+                  style: OutlinedButton.styleFrom(foregroundColor: p.muted, side: BorderSide(color: p.cardBorder)),
+                  icon: const Icon(Icons.folder_open_rounded, size: 15),
+                  label: const Text('Datenordner öffnen', style: TextStyle(fontSize: 12)),
+                ),
+              ],
+            ),
+          ]),
+
+          // Card 3: Steam Account, Storage & Test
+          _settingsCard(p, '🔑 Steam-Konto, Speicherort & Steamworks-Test', [
+            Row(
+              children: [
+                Expanded(
+                  child: TextField(
+                    controller: _apiKeyCtrl,
+                    obscureText: true,
+                    style: TextStyle(color: p.text, fontSize: 12.5),
+                    decoration: const InputDecoration(labelText: 'Steam Web API Key (optional – lokal geht auch ohne)', isDense: true),
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: TextField(
+                    controller: _steamIdCtrl,
+                    style: TextStyle(color: p.text, fontSize: 12.5),
+                    decoration: const InputDecoration(labelText: 'SteamID64 (leer = Auto aus Steam)', isDense: true),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 10),
+            Row(
+              children: [
+                Expanded(
+                  flex: 3,
+                  child: TextField(
+                    controller: _steamPathCtrl,
+                    style: TextStyle(color: p.text, fontSize: 12.5),
+                    decoration: const InputDecoration(labelText: 'Steam-Ordner (leer = automatisch erkennen)', isDense: true),
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: TextField(
+                    controller: _testAppIdCtrl,
+                    style: TextStyle(color: p.text, fontSize: 12.5),
+                    decoration: const InputDecoration(labelText: 'Test-AppID', isDense: true),
+                  ),
+                ),
+                const SizedBox(width: 10),
+                OutlinedButton.icon(
+                  onPressed: () async {
+                    final tid = int.tryParse(_testAppIdCtrl.text.trim()) ?? 480;
+                    if (_steamDllPath == null || NativeWorkerManager.findWorkerExe() == null) {
+                      _showToast('⚠ Steamworks-DLL oder steam_worker.exe nicht gefunden.');
+                      return;
+                    }
+                    final ok = await _workerMgr.startGame(
+                      appid: tid,
+                      dllPath: _steamDllPath!,
+                      seconds: 10,
+                      owner: 'test',
+                    );
+                    _showToast(ok
+                        ? '🧪 10-Sekunden-Steamworks-Test gestartet (App $tid)!'
+                        : '⚠ Test konnte nicht gestartet werden.');
+                  },
+                  style: OutlinedButton.styleFrom(foregroundColor: p.accent, side: BorderSide(color: p.cardBorder)),
+                  icon: const Icon(Icons.science_rounded, size: 15),
+                  label: const Text('Test starten', style: TextStyle(fontSize: 12)),
+                ),
+              ],
+            ),
+            const SizedBox(height: 10),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                Text('Konfig-Speicherort:', style: TextStyle(color: p.muted, fontSize: 12)),
+                for (final sm in const [
+                  ('documents', 'Dokumente (Standard)'),
+                  ('appdata', 'AppData'),
+                  ('local', 'Portable (Programmordner)'),
+                ])
+                  InkWell(
+                    borderRadius: BorderRadius.circular(10),
+                    onTap: () => setState(() => _storageMode = sm.$1),
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                      decoration: BoxDecoration(
+                        color: _storageMode == sm.$1 ? p.accent.withValues(alpha: 0.2) : p.surface,
+                        borderRadius: BorderRadius.circular(10),
+                        border: Border.all(color: _storageMode == sm.$1 ? p.accent : p.cardBorder),
+                      ),
+                      child: Text(sm.$2, style: TextStyle(color: _storageMode == sm.$1 ? p.accent : p.muted, fontSize: 11.5, fontWeight: FontWeight.w600)),
+                    ),
+                  ),
+              ],
+            ),
+          ]),
+
+          // Card 4: Library & Filters
+          _settingsCard(p, '📚 Bibliothek & Spiel-Filter', [
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                _miniToggleChip(p, 'Gekaufte Spiele', _includeGames, (v) => setState(() => _includeGames = v)),
+                _miniToggleChip(p, 'Gratis-Lizenzen', _includeFree, (v) => setState(() => _includeFree = v)),
+                _miniToggleChip(p, 'Apps & Tools', _includeApps, (v) => setState(() => _includeApps = v)),
+                _miniToggleChip(p, 'Manuelle AppIDs', _includeExtra, (v) => setState(() => _includeExtra = v)),
+              ],
+            ),
+            const SizedBox(height: 10),
+            Row(
+              children: [
+                Expanded(
+                  child: TextField(
+                    controller: _extraAppIdsCtrl,
+                    style: TextStyle(color: p.text, fontSize: 12.5),
+                    decoration: const InputDecoration(labelText: 'Zusätzliche manuelle AppIDs (Komma-getrennt)', isDense: true),
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: TextField(
+                    controller: _nameFilterCtrl,
+                    style: TextStyle(color: p.text, fontSize: 12.5),
+                    decoration: const InputDecoration(labelText: 'Dauerhafter Namensfilter (leer = alle)', isDense: true),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 10),
+            TextField(
+              controller: _excludedCtrl,
+              style: TextStyle(color: p.text, fontSize: 12.5),
+              decoration: const InputDecoration(labelText: 'Ausgeschlossene AppIDs (Anti-Cheat / Multiplayer, z. B. 730, 570, 440)', isDense: true),
+            ),
+          ]),
+
+          // Card 5: Playtime, Achievements, 32-Slot Pool & Cleanup
+          _settingsCard(p, '⏱ Spielzeit, 🏆 Achievements & ⚡ 32-Slot-Pool', [
+            Row(
+              children: [
+                Icon(Icons.memory_rounded, size: 16, color: poolColor),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    totalSlots > 32
+                        ? '⛔ Über Steam-Limit ($totalSlots/32)! Bitte auf max. 32 gesamt aufteilen.'
+                        : (totalSlots == 32
+                            ? '⚠ Steam-Pool voll (32/32): Weitere echte Spiele speichern keine Spielzeit!'
+                            : '✔ Gemeinsamer Steam-Pool: $_playtimeSlots Spielzeit + $_achSlots Achievements = $totalSlots/32 (${32 - totalSlots} frei)'),
+                    style: TextStyle(color: poolColor, fontSize: 12.5, fontWeight: FontWeight.w700),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 8),
+            Text('Spielzeit parallel: $_playtimeSlots', style: TextStyle(color: p.muted, fontSize: 12)),
+            Slider(
+              value: _playtimeSlots.toDouble(),
+              min: 1,
+              max: 32,
+              divisions: 31,
+              activeColor: p.accent,
+              onChanged: (v) => setState(() => _playtimeSlots = v.round()),
+              onChangeEnd: (v) => _saveUiPref({'max_parallel': v.round()}),
+            ),
+            Text('Achievements parallel: $_achSlots', style: TextStyle(color: p.muted, fontSize: 12)),
+            Slider(
+              value: _achSlots.toDouble(),
+              min: 1,
+              max: 32,
+              divisions: 31,
+              activeColor: p.accentSecondary,
+              onChanged: (v) => setState(() => _achSlots = v.round()),
+              onChangeEnd: (v) => _saveUiPref({'achievements_max_parallel': v.round()}),
+            ),
+            Row(
+              children: [
+                Expanded(
+                  child: TextField(
+                    controller: _targetHoursCtrl,
+                    style: TextStyle(color: p.text, fontSize: 12.5),
+                    decoration: const InputDecoration(labelText: 'Ziel-Spielzeit Std. (0 = aus)', isDense: true),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: TextField(
+                    controller: _maxHoursCtrl,
+                    style: TextStyle(color: p.text, fontSize: 12.5),
+                    decoration: const InputDecoration(labelText: 'Max. Std./Durchgang (0 = aus)', isDense: true),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: TextField(
+                    controller: _autoRefreshCtrl,
+                    style: TextStyle(color: p.text, fontSize: 12.5),
+                    decoration: const InputDecoration(labelText: 'Auto-Refresh Min. (0 = aus)', isDense: true),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: TextField(
+                    controller: _achMaxCtrl,
+                    style: TextStyle(color: p.text, fontSize: 12.5),
+                    decoration: const InputDecoration(labelText: 'Max. Ach./Spiel (0 = alle)', isDense: true),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: TextField(
+                    controller: _achDelayCtrl,
+                    style: TextStyle(color: p.text, fontSize: 12.5),
+                    decoration: const InputDecoration(labelText: 'Ach.-Verzögerung (Sek.)', isDense: true),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 10),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                _miniToggleChip(p, 'Standby / Auf neue Spiele warten', _watchForNewGames, (v) => setState(() => _watchForNewGames = v)),
+                _miniToggleChip(p, 'Steam-Reste automatisch bereinigen', _cleanupSteamLeftovers, (v) => setState(() => _cleanupSteamLeftovers = v)),
+              ],
+            ),
+            const SizedBox(height: 10),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                OutlinedButton.icon(
+                  onPressed: () async {
+                    final res = await SteamCleanupService.cleanLeftovers(customSteamPath: _userConfig.steamPath);
+                    _showToast('🧹 Steam-Cleanup: ${res.removedShaderDirs} Shader-Ordner + ${res.removedRegistryKeys} Registry-Reste entfernt.');
+                  },
+                  style: OutlinedButton.styleFrom(foregroundColor: p.accent, side: BorderSide(color: p.cardBorder)),
+                  icon: const Icon(Icons.cleaning_services_rounded, size: 15),
+                  label: const Text('Steam-Reste bereinigen', style: TextStyle(fontSize: 12)),
+                ),
+                OutlinedButton.icon(
+                  onPressed: () async {
+                    _showToast('🔄 Starte Steam neu …');
+                    final res = await SteamCleanupService.restartSteam(customSteamPath: _userConfig.steamPath);
+                    _showToast(res.ok ? '✔ ${res.message}' : '⚠ ${res.message}');
+                  },
+                  style: OutlinedButton.styleFrom(foregroundColor: p.warning, side: BorderSide(color: p.cardBorder)),
+                  icon: const Icon(Icons.restart_alt_rounded, size: 15),
+                  label: const Text('Steam neu starten', style: TextStyle(fontSize: 12)),
+                ),
+                OutlinedButton.icon(
+                  onPressed: () async {
+                    _doneIds.clear();
+                    _achDoneIds.clear();
+                    await ConfigStore.saveIdSet('done.json', _doneIds);
+                    await ConfigStore.saveIdSet('achievements_done.json', _achDoneIds);
+                    setState(() {
+                      for (final g in _games) {
+                        g.achCheckedProtected = false;
+                        if (g.state == GameRunState.done) g.state = GameRunState.queued;
+                      }
+                    });
+                    _showToast('🗑 Erledigt-Listen (done.json & achievements_done.json) zurückgesetzt.');
+                  },
+                  style: OutlinedButton.styleFrom(foregroundColor: p.danger, side: BorderSide(color: p.cardBorder)),
+                  icon: const Icon(Icons.restore_rounded, size: 15),
+                  label: const Text('Erledigt-Listen zurücksetzen', style: TextStyle(fontSize: 12)),
+                ),
+              ],
+            ),
+          ]),
+
+          // Card 6: Free Packages, Session & Auto-Pipeline
+          _settingsCard(p, '🎁 Free Packages, Web-Session & Auto-Pipeline', [
+            Text('Store-Filter:', style: TextStyle(color: p.muted, fontSize: 12)),
+            const SizedBox(height: 6),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                _miniToggleChip(p, 'Spiele', _freeIncludeGames, (v) => setState(() => _freeIncludeGames = v)),
+                _miniToggleChip(p, 'Demos', _freeIncludeDemos, (v) => setState(() => _freeIncludeDemos = v)),
+                _miniToggleChip(p, 'DLCs', _freeIncludeDlc, (v) => setState(() => _freeIncludeDlc = v)),
+                _miniToggleChip(p, 'Software', _freeIncludeSoftware, (v) => setState(() => _freeIncludeSoftware = v)),
+                _miniToggleChip(p, 'Soundtracks', _freeIncludeSoundtracks, (v) => setState(() => _freeIncludeSoundtracks = v)),
+                _miniToggleChip(p, 'Mods', _freeIncludeMods, (v) => setState(() => _freeIncludeMods = v)),
+                _miniToggleChip(p, 'Nur mit Achievements', _freeOnlyAchievements, (v) => setState(() => _freeOnlyAchievements = v)),
+                _miniToggleChip(p, 'Nur Sammelkarten', _freeOnlyTradingCards, (v) => setState(() => _freeOnlyTradingCards = v)),
+                _miniToggleChip(p, 'Besessene überspringen', _freeSkipOwned, (v) => setState(() => _freeSkipOwned = v)),
+              ],
+            ),
+            const SizedBox(height: 12),
+            Row(
+              children: [
+                Expanded(
+                  child: TextField(
+                    controller: _freeBatchCtrl,
+                    style: TextStyle(color: p.text, fontSize: 12.5),
+                    decoration: const InputDecoration(labelText: 'Batch-Größe (0 = endlos)', isDense: true),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: TextField(
+                    controller: _freeCooldownCtrl,
+                    style: TextStyle(color: p.text, fontSize: 12.5),
+                    decoration: const InputDecoration(labelText: 'Cooldown (Min.)', isDense: true),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: TextField(
+                    controller: _freeProbeSecCtrl,
+                    style: TextStyle(color: p.text, fontSize: 12.5),
+                    decoration: const InputDecoration(labelText: 'Cooldown-Probe (Sek.)', isDense: true),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: TextField(
+                    controller: _freeMaxRejCtrl,
+                    style: TextStyle(color: p.text, fontSize: 12.5),
+                    decoration: const InputDecoration(labelText: 'Auto-Skip nach N× (0=aus)', isDense: true),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: TextField(
+                    controller: _freeReqDelayCtrl,
+                    style: TextStyle(color: p.text, fontSize: 12.5),
+                    decoration: const InputDecoration(labelText: 'Delay (Sek.)', isDense: true),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 10),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                _miniToggleChip(p, 'Cooldown-Früh-Probe aktiv', _cooldownProbeEnabled, (v) => setState(() => _cooldownProbeEnabled = v)),
+                _miniToggleChip(p, 'Pipeline: Claimen', _pipelineClaim, (v) => setState(() => _pipelineClaim = v)),
+                _miniToggleChip(p, 'Pipeline: Neu laden', _pipelineReload, (v) => setState(() => _pipelineReload = v)),
+                _miniToggleChip(p, 'Pipeline: Achievements', _pipelineAchievements, (v) => setState(() => _pipelineAchievements = v)),
+                _miniToggleChip(p, 'Pipeline: Spielzeit', _pipelinePlaytime, (v) => setState(() => _pipelinePlaytime = v)),
+                _miniToggleChip(p, 'Pipeline: Endlos-Schleife', _pipelineLoop, (v) => setState(() => _pipelineLoop = v)),
+                _miniToggleChip(p, 'Cookies in config.json speichern', _freeSaveCookies, (v) => setState(() => _freeSaveCookies = v)),
+              ],
+            ),
+            const SizedBox(height: 10),
+            Row(
+              children: [
+                Expanded(
+                  child: TextField(
+                    controller: _freeSessionIdCtrl,
+                    obscureText: true,
+                    style: TextStyle(color: p.text, fontSize: 12.5),
+                    decoration: const InputDecoration(labelText: 'sessionid Cookie (via Mini-Browser)', isDense: true),
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: TextField(
+                    controller: _freeLoginSecureCtrl,
+                    obscureText: true,
+                    style: TextStyle(color: p.text, fontSize: 12.5),
+                    decoration: const InputDecoration(labelText: 'steamLoginSecure Cookie (via Mini-Browser)', isDense: true),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 10),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                ElevatedButton.icon(
+                  onPressed: _loginActive ? null : () => unawaited(_runSteamMiniBrowserLogin()),
+                  style: ElevatedButton.styleFrom(backgroundColor: p.success, foregroundColor: p.bg),
+                  icon: const Icon(Icons.vpn_key_rounded, size: 15),
+                  label: Text(_loginActive ? 'Mini-Browser läuft…' : 'Steam Mini-Browser Login', style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w800)),
+                ),
+                OutlinedButton.icon(
+                  onPressed: () async {
+                    final profileDir = '$dataDir${Platform.pathSeparator}steam_login_profile';
+                    await SteamMiniBrowserLogin.clearLoginProfile(profileDir);
+                    await ConfigStore.savePatch({'free_sessionid': '', 'free_steam_login_secure': ''});
+                    _freeSessionIdCtrl.clear();
+                    _freeLoginSecureCtrl.clear();
+                    _showToast('🗑 Mini-Browser Login-Profil & Session-Cookies gelöscht.');
+                  },
+                  style: OutlinedButton.styleFrom(foregroundColor: p.warning, side: BorderSide(color: p.cardBorder)),
+                  icon: const Icon(Icons.no_accounts_rounded, size: 15),
+                  label: const Text('Login-Profil löschen', style: TextStyle(fontSize: 12)),
+                ),
+              ],
+            ),
+          ]),
+
+          // Card 7: Continuous 3-Level Debug Logging
+          _settingsCard(p, '🧾 Debug-Log-Datei (steam_idle.log)', [
+            Text(
+              'Fortlaufende Log-Datei mit Leerzeilen-Trenner bei jedem Neustart & automatischer Geheimnis-Schwärzung (Größe: $_logFileSize).',
+              style: TextStyle(color: p.muted, fontSize: 11.5),
+            ),
+            const SizedBox(height: 8),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                for (final entry in const [
+                  (DebugLogger.levelOff, 'Aus'),
+                  (DebugLogger.levelImportant, 'Wichtig (Standard)'),
+                  (DebugLogger.levelAll, 'Alles (Komplett-Debug)'),
+                ])
+                  InkWell(
+                    borderRadius: BorderRadius.circular(10),
+                    onTap: () {
+                      setState(() => _debugLevel = entry.$1);
+                      DebugLogger.instance.setLevel(entry.$1);
+                      _saveUiPref({'debug_log_level': entry.$1});
+                    },
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                      decoration: BoxDecoration(
+                        color: _debugLevel == entry.$1 ? p.accent.withValues(alpha: 0.2) : p.surface,
+                        borderRadius: BorderRadius.circular(10),
+                        border: Border.all(color: _debugLevel == entry.$1 ? p.accent : p.cardBorder),
+                      ),
+                      child: Text(entry.$2, style: TextStyle(color: _debugLevel == entry.$1 ? p.accent : p.muted, fontSize: 11.5, fontWeight: FontWeight.w700)),
+                    ),
+                  ),
+                _miniToggleChip(
+                  p,
+                  'DEBUG live im Log-Tab anzeigen',
+                  _debugShowInWindow,
+                  (v) {
+                    setState(() {
+                      _debugShowInWindow = v;
+                      DebugLogger.instance.showDebugInWindow = v;
+                      _logs
+                        ..clear()
+                        ..addAll(DebugLogger.instance.visibleLines);
+                    });
+                    _saveUiPref({'debug_show_in_window': v});
+                  },
+                ),
+              ],
+            ),
+          ]),
         ],
       ),
     );

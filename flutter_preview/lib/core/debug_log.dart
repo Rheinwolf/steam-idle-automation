@@ -1,12 +1,18 @@
 import 'dart:io';
+import 'dart:ui';
 
-/// 3-level continuous debug logger matching v1.2.1's `debug_log.py`:
-/// - `off`: writes nothing to disk
+import 'package:flutter/foundation.dart';
+
+/// Complete 3-level continuous debug logger matching v1.x's `debug_log.py`:
+/// - `off`: creates no log file and writes nothing to disk
 /// - `important`: writes INFO / WARN / ERROR continuously to `steam_idle.log`
-/// - `all`: writes EVERYTHING incl. DEBUG traces continuously to `steam_idle.log`
+/// - `all`: writes EVERYTHING (incl. DEBUG traces + safe settings summary header) continuously
 ///
-/// Appends blank-line session dividers on every restart and automatically redacts
-/// registered secrets (API keys, `sessionid`, `steamLoginSecure`).
+/// Features:
+/// - Appends blank-line session dividers (`\n\n\n`) on every restart
+/// - Automatically redacts secrets (API keys, `sessionid`, `steamLoginSecure`, Bearer/query keys)
+/// - Captures unhandled Flutter & Dart platform exceptions with redacted stack traces
+/// - Optional live `[DEBUG]` display toggle for the in-app Log tab
 class DebugLogger {
   DebugLogger._();
 
@@ -17,14 +23,22 @@ class DebugLogger {
   static const String levelAll = 'all';
 
   String _level = levelImportant;
+  bool showDebugInWindow = false;
   File? _file;
   final Set<String> _secrets = {};
-  final List<String> _recentLines = [];
+  final List<({bool isDebug, String line})> _entries = [];
   void Function(String line)? onLine;
+  bool _hooksInstalled = false;
 
   String get level => _level;
   File? get file => _file;
-  List<String> get recentLines => List.unmodifiable(_recentLines);
+
+  List<String> get recentLines => _entries.map((e) => e.line).toList(growable: false);
+
+  List<String> get visibleLines => _entries
+      .where((e) => showDebugInWindow || !e.isDebug)
+      .map((e) => e.line)
+      .toList(growable: false);
 
   static String normalizeLevel(String? raw) {
     final s = (raw ?? '').trim().toLowerCase();
@@ -45,17 +59,41 @@ class DebugLogger {
     for (final s in _secrets) {
       out = out.replaceAll(s, '[REDACTED]');
     }
-    // Pattern-based safeguard for Steam Web API keys & cookie tokens
-    out = out.replaceAll(RegExp(r'steamLoginSecure=[^;\s]+', caseSensitive: false), 'steamLoginSecure=[REDACTED]');
-    out = out.replaceAll(RegExp(r'sessionid=[^;\s]+', caseSensitive: false), 'sessionid=[REDACTED]');
+    out = out.replaceAll(
+      RegExp(r'steamLoginSecure=[^;\s]+', caseSensitive: false),
+      'steamLoginSecure=[REDACTED]',
+    );
+    out = out.replaceAll(
+      RegExp(r'sessionid=[^;\s]+', caseSensitive: false),
+      'sessionid=[REDACTED]',
+    );
     out = out.replaceAll(RegExp(r'([?&]key=)[0-9A-Fa-f]{16,}'), r'$1[REDACTED]');
     return out;
+  }
+
+  /// Installs global Flutter + Dart unhandled exception hooks so crashes are logged with stack traces.
+  void installGlobalErrorHooks() {
+    if (_hooksInstalled) return;
+    _hooksInstalled = true;
+    final prevFlutter = FlutterError.onError;
+    FlutterError.onError = (FlutterErrorDetails details) {
+      error(
+        'crash',
+        'FlutterError: ${details.exceptionAsString()}\n${details.stack ?? ""}',
+      );
+      prevFlutter?.call(details);
+    };
+    PlatformDispatcher.instance.onError = (Object err, StackTrace stack) {
+      error('crash', 'Unhandled Dart error: $err\n$stack');
+      return false;
+    };
   }
 
   Future<void> configure({
     required String logFilePath,
     required String level,
     required String appVersion,
+    String settingsSummary = '',
     bool startSession = true,
   }) async {
     _level = normalizeLevel(level);
@@ -70,37 +108,61 @@ class DebugLogger {
       final exists = await _file!.exists();
       final prefix = exists ? '\n\n\n' : '';
       final ts = DateTime.now().toIso8601String();
-      final header =
-          '$prefix================ Steam Idle Automation v$appVersion ($ts) | level=$_level ================\n';
-      await _file!.writeAsString(header, mode: FileMode.append, flush: true);
+      final buf = StringBuffer()
+        ..write(prefix)
+        ..writeln(
+          '================ Steam Idle Automation v$appVersion ($ts) | level=$_level | os=${Platform.operatingSystem} ================',
+        );
+      if (_level == levelAll && settingsSummary.isNotEmpty) {
+        buf.writeln('Settings: ${redact(settingsSummary)}');
+      }
+      await _file!.writeAsString(buf.toString(), mode: FileMode.append, flush: true);
     } catch (_) {}
   }
 
   void setLevel(String newLevel) {
+    final prev = _level;
     _level = normalizeLevel(newLevel);
-  }
-
-  void info(String tag, String message) => _write('INFO', tag, message);
-  void warn(String tag, String message) => _write('WARN', tag, message);
-  void error(String tag, String message) => _write('ERROR', tag, message);
-  void debug(String tag, String message) {
-    if (_level == levelAll) {
-      _write('DEBUG', tag, message);
+    if (prev != _level && _level != levelOff) {
+      info('log', 'Debug log level changed: $prev -> $_level');
     }
   }
 
-  void _write(String severity, String tag, String message) {
+  void endSession(String reason) {
+    if (_level == levelOff || _file == null) return;
+    try {
+      final ts = DateTime.now().toIso8601String();
+      _file!.writeAsStringSync(
+        '[$ts] [INFO/app] Session ended ($reason)\n',
+        mode: FileMode.append,
+        flush: true,
+      );
+    } catch (_) {}
+  }
+
+  void info(String tag, String message) => _write('INFO', tag, message, isDebug: false);
+  void warn(String tag, String message) => _write('WARN', tag, message, isDebug: false);
+  void error(String tag, String message) => _write('ERROR', tag, message, isDebug: false);
+  void debug(String tag, String message) {
+    if (_level == levelAll) {
+      _write('DEBUG', tag, message, isDebug: true);
+    }
+  }
+
+  void _write(String severity, String tag, String message, {required bool isDebug}) {
     final now = DateTime.now();
     final ts =
         '${now.hour.toString().padLeft(2, '0')}:${now.minute.toString().padLeft(2, '0')}:${now.second.toString().padLeft(2, '0')}';
     final clean = redact(message);
     final line = '[$ts] [$severity/$tag] $clean';
 
-    _recentLines.insert(0, line);
-    if (_recentLines.length > 600) {
-      _recentLines.removeLast();
+    _entries.insert(0, (isDebug: isDebug, line: line));
+    if (_entries.length > 800) {
+      _entries.removeLast();
     }
-    onLine?.call(line);
+    if (!isDebug || showDebugInWindow) {
+      onLine?.call(line);
+    }
 
     if (_level == levelOff || _file == null) return;
     try {
@@ -109,7 +171,7 @@ class DebugLogger {
   }
 
   Future<void> clearFile() async {
-    _recentLines.clear();
+    _entries.clear();
     if (_file != null && await _file!.exists()) {
       try {
         await _file!.writeAsString('');

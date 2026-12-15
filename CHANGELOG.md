@@ -2,6 +2,19 @@
 
 All notable changes to this project are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [2.2.0] – 2026-12-15
+
+### Added – Complete Legacy Settings Parity, Documents Cover Cache, Full Debug Log & Automated Flutter Installer
+- **Documents Cover Image Cache (`flutter_preview/lib/core/cover_cache.dart`):**
+  - Stores Steam cover images persistently in `Documents/Steam Idle Automation/cover_cache/` with 3 selectable modes: **`Aus (nur RAM)`**, **`Nur eigene Spiele`** *(default — caches only your owned Playtime/Achievements library)*, and **`Komplett für alle (inkl. Free Packages)`**.
+  - Live cache statistics (file count, disk size in MB, failed count), **🔄 Bilder-Cache erneuern** button (in both Settings and the top bar) to immediately retry stuck/failed cover banners, **Alle Cover neu laden**, **🗑 Bilder-Cache leeren**, and **🗑 Paket-Cache (`free_cache.json`) leeren**.
+- **Complete 3-Level Continuous Debug Log (`flutter_preview/lib/core/debug_log.dart`):**
+  - Global unhandled Flutter & Dart crash hooks (`FlutterError.onError`, `PlatformDispatcher.instance.onError`) with automatic secret redaction (`api_key`, `sessionid`, `steamLoginSecure`), full non-secret Settings summary header when set to **`Alles (Debug)`**, live **`DEBUG im Fenster`** toggle in the Log tab, **📂 Ordner öffnen**, **📋 Kopieren**, and **🗑 Datei leeren**, plus debug traces across library, VDF, worker, cover cache, and Free Packages modules.
+- **100 % Legacy Settings Parity (`flutter_preview/lib/core/config_store.dart`, `flutter_preview/lib/main.dart`):**
+  - Every single setting from the classic Tkinter app is now editable and merge-safe persisted in `config.json`: Steam path, `test_appid` + **🧪 Test starten**, storage mode (`Documents` / `AppData` / `Portable`), library type filters (`include_games`, `include_free`, `include_apps`, `include_extra`), `extra_appids`, `name_filter`, `excluded`, `auto_refresh_minutes`, `watch_for_new_games`, `cleanup_steam_leftovers`, all 9 Free Packages discovery filters, `free_batch_size`, `free_cooldown_minutes`, `free_cooldown_probe_enabled`/`seconds`, `free_max_item_rejections`, `free_request_delay`, `free_save_cookies`, manual cookie fields, and all 5 Auto-Pipeline stage toggles.
+- **Automated Flutter Windows Installer & Release Pipeline (`packaging/installer_flutter.iss`, `.github/workflows/release.yml`):**
+  - Added official Steam Idle Automation app icon to the Flutter Windows runner, guaranteed clean process exit (`ExitProcess`), Inno Setup Windows x64 installer (`SteamIdleAutomation-v2.2.0-flutter-setup.exe`), Portable ZIP (`SteamIdleAutomation-v2.2.0-flutter-win64.zip`), and automated `build-flutter-windows` CI release job.
+
 ## [2.1.0] – 2026-12-15
 
 ### Added & Fixed – 100 % Feature Parity & Full Historical Regression Suite for Flutter + Dart

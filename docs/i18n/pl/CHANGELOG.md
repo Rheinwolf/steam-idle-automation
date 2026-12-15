@@ -4,6 +4,13 @@
 
 Wszystkie istotne zmiany w tym projekcie są dokumentowane w tym pliku. Format jest zgodny z [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), a projekt stosuje [wersjonowanie semantyczne](https://semver.org/lang/pl/).
 
+## [2.2.0] – 2026-12-15
+
+### Dodano – Pamięć podręczna okładek w Dokumentach, pełny dziennik debugowania, wszystkie ustawienia i instalator Windows Flutter
+- **Trwała pamięć podręczna okładek w `Documents/Steam Idle Automation/cover_cache/`:** 3 tryby (**Wyłączony** · **Tylko posiadane gry** · **Wszystkie z Darmowymi pakietami**), statystyki na żywo i przycisk **🔄 Odśwież zacięte obrazy**.
+- **Pełny 3-poziomowy dziennik debugowania (`debug_log.dart`):** globalne przechwytywanie awarii z maskowaniem sekretów, podsumowanie ustawień w nagłówku, przełącznik **DEBUG w oknie**, otwieranie folderu i kopiowanie.
+- **100 % ustawień ze starej aplikacji + automatyczny instalator Windows (`flutter-setup.exe`) i przenośny ZIP w GitHub Releases.**
+
 ## [2.1.0] – 2026-12-15
 
 ### 100 % parytetu funkcji i pełny zestaw testów regresyjnych dla Flutter + Dart

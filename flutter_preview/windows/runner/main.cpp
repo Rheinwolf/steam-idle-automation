@@ -27,7 +27,7 @@ int APIENTRY wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE prev,
   FlutterWindow window(project);
   Win32Window::Point origin(40, 40);
   Win32Window::Size size(1360, 840);
-  if (!window.Create(L"Steam Idle Automation - v2.1 Flutter", origin, size)) {
+  if (!window.Create(L"Steam Idle Automation - v2.2 Flutter", origin, size)) {
     return EXIT_FAILURE;
   }
   window.SetQuitOnClose(true);
@@ -39,5 +39,6 @@ int APIENTRY wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE prev,
   }
 
   ::CoUninitialize();
+  ::ExitProcess(EXIT_SUCCESS);
   return EXIT_SUCCESS;
 }

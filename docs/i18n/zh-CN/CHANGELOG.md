@@ -4,6 +4,13 @@
 
 本项目的所有重要变更都记录在此文件中。格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，项目采用[语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [2.2.0] – 2026-12-15
+
+### 新增 – 文档目录封面缓存、完整调试日志、100% 旧版设置迁移与 Flutter Windows 安装包
+- **`Documents/Steam Idle Automation/cover_cache/` 持久化封面缓存：** 3 种模式（**关闭** · **仅已拥有游戏** · **全部含免费礼包**）、实时统计，以及一键 **🔄 刷新卡住的封面图片** 和清空缓存按钮。
+- **完整 3 级持续调试日志（`debug_log.dart`）：** 全局未捕获异常自动记录与敏感信息脱敏、会话头安全配置摘要、**窗口内显示 DEBUG** 开关、打开目录与一键复制。
+- **100% 保留旧版全部设置项 + 官方应用图标，并在 GitHub Releases 中自动构建 Flutter Windows 安装程序（`flutter-setup.exe`）与便携 ZIP。**
+
 ## [2.1.0] – 2026-12-15
 
 ### Flutter + Dart 版 100% 功能对等与全量历史回归测试套件

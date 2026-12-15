@@ -4,6 +4,13 @@
 
 Todos los cambios relevantes de este proyecto se documentan en este archivo. El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
+## [2.2.0] – 2026-12-15
+
+### Añadido – Caché de portadas en Documentos, registro de depuración completo, todos los ajustes e instalador Windows Flutter
+- **Caché persistente de portadas en `Documents/Steam Idle Automation/cover_cache/`:** 3 modos (**Desactivado** · **Solo juegos propios** · **Todos incl. Paquetes Gratis**), estadísticas en vivo y botón **🔄 Renovar caché de imágenes** para portadas atascadas.
+- **Registro de depuración completo de 3 niveles (`debug_log.dart`):** captura global de fallos con ocultación de secretos, resumen de ajustes en cabecera, interruptor **DEBUG en ventana**, abrir carpeta y copiar.
+- **Paridad 100 % con todos los ajustes clásicos + instalador Windows (`flutter-setup.exe`) y ZIP portátil en GitHub Releases.**
+
 ## [2.1.0] – 2026-12-15
 
 ### Paridad completa de funciones y suite de pruebas de regresión para Flutter + Dart
