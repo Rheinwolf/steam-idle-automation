@@ -637,7 +637,7 @@ class _PreviewShellState extends State<PreviewShell>
         logFilePath:
             '${userState.config.dataDirPath}${Platform.pathSeparator}steam_idle.log',
         level: userState.config.debugLogLevel,
-        appVersion: '2.6.0',
+        appVersion: '2.7.0',
         settingsSummary: userState.config.formatSafeSummary(),
       );
       CoverCache.instance.configure(
@@ -3952,7 +3952,7 @@ class _PreviewShellState extends State<PreviewShell>
                       await DebugLogger.instance.configure(
                         logFilePath: DebugLogger.instance.file!.path,
                         level: entry.$1,
-                        appVersion: '2.6.0',
+                        appVersion: '2.7.0',
                         settingsSummary: _userConfig.formatSafeSummary(),
                         startSession: false,
                       );

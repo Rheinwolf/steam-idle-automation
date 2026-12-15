@@ -4,6 +4,16 @@
 
 Wszystkie istotne zmiany w tym projekcie są dokumentowane w tym pliku. Format jest zgodny z [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), a projekt stosuje [wersjonowanie semantyczne](https://semver.org/lang/pl/).
 
+## [2.7.0] – 2026-12-15
+
+### Dodano – Aplikacja Python: kolejność listy, karty statusu i klikalne kafelki w Free Packages
+- **Kolejność listy** z tymi samymi 8 opcjami co w aplikacji Flutter: osiągnięcia (najwięcej/najmniej najpierw), nazwa A–Z / Z–A, AppID (najnowsze/najstarsze najpierw), status i losowo. Sortuje tylko to, co już wczytano – bez nowego skanu sklepu.
+- **Karty statusu** nad tabelą Free Packages: *Wszystkie*, *Otwarte*, *Dodane* i *Pominięte*, każda z liczbą.
+- **Klikalne kafelki:** *Trafienia* pokazuje wszystko, *Dodane* przechodzi do dodanych, *Pozostały czas* do otwartych.
+- **Osobna kolejność skanu sklepu** (trafność, najnowsze, najlepsze recenzje), zapisywana jako `free_store_sort_by`. Stare ustawienia przenoszą się automatycznie, więc obie aplikacje rozumieją `free_sort_by` tak samo (kolejność listy).
+- **Zapis zachowuje ustawienia drugiej aplikacji:** aplikacja Python nie usuwa już przy zapisie `config.json` kluczy znanych tylko aplikacji Flutter.
+- **Testy:** 8 nowych testów (`test_free_view.py`), łącznie 154 testy Python.
+
 ## [2.6.0] – 2026-12-15
 
 ### Dodano – aplikacja Flutter po angielsku i niemiecku z wyborem języka

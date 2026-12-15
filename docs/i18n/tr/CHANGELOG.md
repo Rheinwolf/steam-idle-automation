@@ -4,6 +4,16 @@
 
 Bu projedeki tüm önemli değişiklikler bu dosyada belgelenir. Biçim [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) standardını izler ve proje [Anlamsal Sürümleme](https://semver.org/lang/tr/) kullanır.
 
+## [2.7.0] – 2026-12-15
+
+### Eklendi – Python uygulaması: Free Packages için liste sırası, durum sekmeleri ve tıklanabilir kutucuklar
+- **Liste sırası**, Flutter uygulamasıyla aynı 8 seçenekle: başarımlar (en çok/en az önce), ad A–Z / Z–A, AppID (en yeni/en eski önce), durum ve rastgele. Yalnızca zaten yüklenmiş olanı yeniden sıralar – yeni mağaza taraması yok.
+- **Durum sekmeleri** Free Packages tablosunun üstünde: *Tümü*, *Açık*, *Eklendi* ve *Atlandı*, her biri sayısıyla.
+- **Tıklanabilir kutucuklar:** *Eşleşmeler* hepsini gösterir, *Eklendi* eklenenlere, *Kalan süre* açık olanlara geçer.
+- **Ayrı mağaza tarama sırası** (alaka, en yeni, en iyi incelemeler), `free_store_sort_by` olarak kaydedilir. Eski ayarlar otomatik taşınır; böylece iki uygulama da `free_sort_by`'ı aynı şekilde anlar (liste sırası).
+- **Kaydetme diğer uygulamanın ayarlarını korur:** Python uygulaması `config.json`'u kaydederken artık yalnızca Flutter uygulamasının bildiği anahtarları silmiyor.
+- **Testler:** 8 yeni test (`test_free_view.py`), toplam 154 Python testi.
+
 ## [2.6.0] – 2026-12-15
 
 ### Eklendi – dil seçimiyle İngilizce ve Almanca Flutter uygulaması

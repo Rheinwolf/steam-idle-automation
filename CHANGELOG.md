@@ -2,6 +2,16 @@
 
 All notable changes to this project are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [2.7.0] – 2026-12-15
+
+### Added – Python app: list order, status tabs and clickable tiles for Free Packages
+- **List order** with the same 8 choices as the Flutter app: achievements (most/fewest first), name A–Z / Z–A, AppID (newest/oldest first), status and random. It only re-sorts what is already loaded – no new Store scan.
+- **Status tabs** above the Free Packages table: *All*, *Open*, *Added* and *Skipped*, each with its count.
+- **Clickable tiles:** *Matches* shows all, *Added* jumps to the added ones, *Time left* to the open ones.
+- **Separate Store scan order** (relevance, newest, best reviews) saved as `free_store_sort_by`. Old settings move over automatically, so both apps now read `free_sort_by` the same way (list order).
+- **Saving keeps settings of the other app:** the Python app no longer drops keys that only the Flutter app knows when it saves `config.json`.
+- **Tests:** 8 new tests (`test_free_view.py`), 154 Python tests in total.
+
 ## [2.6.0] – 2026-12-15
 
 ### Added – Flutter app in English and German with a language switch
