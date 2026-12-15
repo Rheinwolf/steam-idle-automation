@@ -104,4 +104,61 @@ class RunControl {
     if (h > 0) return '$h Std. $m Min.';
     return '$m Min.';
   }
+
+  /// Live explanation under "Ziel-Spielzeit" / "Max. Std./Durchgang"
+  /// (same four cases as the Python app).
+  static String playtimeModeText(double targetHours, double maxHours) {
+    String h(double v) => v == v.roundToDouble() ? v.toInt().toString() : v.toStringAsFixed(1);
+    if (targetHours > 0 && maxHours > 0) {
+      return 'Läuft bis ${h(targetHours)} Std. (+6 Min.), max. ${h(maxHours)} Std. pro Durchgang.';
+    }
+    if (targetHours > 0) {
+      return '✔ Nur Ziel-Spielzeit aktiv: jedes Spiel läuft am Stück bis ${h(targetHours)} Std. (+6 Min.).';
+    }
+    if (maxHours > 0) {
+      return 'Jedes Spiel läuft ${h(maxHours)} Std. und wechselt dann zum nächsten.';
+    }
+    return '⚠ Beides auf 0 (aus): Endlos-Modus – laufende Spiele laufen unendlich bis Stop und wechseln nicht automatisch!';
+  }
+
+  /// Live pacing preview for the achievement settings.
+  static String pacingPreview(int parallel, int maxPerGame, double delaySeconds) {
+    String sec(double v) => v == v.roundToDouble() ? v.toInt().toString() : v.toStringAsFixed(1);
+    final instant = delaySeconds <= 0;
+    if (maxPerGame <= 0) {
+      return instant
+          ? 'Vorschau: $parallel gleichzeitig · alle offenen Erfolge pro Spiel sofort.'
+          : 'Vorschau: $parallel gleichzeitig · alle offenen Erfolge pro Spiel · 1 alle ${sec(delaySeconds)} Sek.';
+    }
+    return instant
+        ? 'Vorschau: $parallel gleichzeitig · stoppt nach $maxPerGame pro Spiel sofort.'
+        : 'Vorschau: $parallel gleichzeitig · stoppt nach $maxPerGame pro Spiel · 1 alle ${sec(delaySeconds)} Sek.';
+  }
+
+  /// Which library mode is active for the entered API key.
+  static String apiModeText(String apiKey) {
+    final k = apiKey.trim();
+    if (k.isEmpty) return '⚡ Nur lokaler Steam-Client (kein API-Key nötig)';
+    if (k.length == 32) return '✔ Steam Web API + lokaler Cache (am genauesten – empfohlen)';
+    return '⚠ API-Key muss 32 Zeichen haben (oder leer lassen für Lokal-Modus)';
+  }
+
+  static const String compareModesText =
+      '1. Mit Steam Web API-Key + lokalem Cache (empfohlen, wenn vorhanden)\n'
+      '  + Höchste Genauigkeit: echte Cloud-Spielzeiten über alle PCs / Steam Deck direkt von Valve.\n'
+      '  + Vollständiger Achievement-Stand (freigeschaltet / gesamt) für ALLE Spiele vorab in ~3 Sek.\n'
+      '  + Bereits zu 100 % fertige Spiele werden automatisch übersprungen.\n'
+      '  + Wird zusätzlich mit dem lokalen Steam-Cache kombiniert – kein Titel geht verloren.\n'
+      '  − Kostenloser API-Key unter steamcommunity.com/dev/apikey nötig (kein eingeschränktes Konto).\n'
+      '  − Steam-Datenschutz „Spieldetails“ muss auf Öffentlich stehen.\n\n'
+      '2. Ohne API-Key – nur lokaler Steam-Client\n'
+      '  + Keine Einrichtung: startet sofort ohne API-Key und ohne SteamID64.\n'
+      '  + Funktioniert auch bei privatem Steam-Profil.\n'
+      '  + Liest Account, Bibliothek, lokale Spielzeiten und gecachte Erfolge direkt aus dem Steam-Ordner.\n'
+      '  + Spielzeit-Idlen und Achievements-Freischalten funktionieren identisch.\n'
+      '  − Spielzeiten zeigen nur den Stand, den Steam auf diesem PC kennt.\n'
+      '  − Achievement-Zahlen vorab nur für Spiele, die Steam schon zwischengespeichert hat; andere zeigen „?“.\n\n'
+      'Wichtig für BEIDE Modi:\n'
+      '  • Der Steam-Client muss laufen und angemeldet sein.\n'
+      '  • Dein Steam-Passwort oder Steam-Guard-Code wird NIEMALS benötigt.';
 }
