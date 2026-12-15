@@ -68,7 +68,7 @@ class PreviewFreePackage {
   final int appid;
   final int subid;
   final String name;
-  final int achievements;
+  int achievements;
   final bool isDemo;
   /// 'game' | 'demo' | 'dlc' | 'software' | 'soundtrack' | 'mod' | 'unknown'
   final String itemType;

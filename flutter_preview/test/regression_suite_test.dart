@@ -465,6 +465,163 @@ void main() {
         ),
       );
       expect(cardsOnly.map((e) => e.appid).toList(), [30]);
+
+      // achievements_asc puts positive achievement counts ascending BEFORE 0-achievement items
+      final achAsc = FreePackagesService.filterAndSort(
+        catalog,
+        options: const FreeScanOptions(
+          includeGames: true,
+          includeDemos: true,
+          includeDlc: true,
+          includeSoftware: true,
+          includeSoundtracks: true,
+          includeMods: true,
+          onlyAchievements: false,
+          skipOwned: false,
+          sortBy: 'achievements_asc',
+        ),
+      );
+      // Strict sort (v2.3.1): known counts ascending, then 0 – no hidden status reordering
+      expect(achAsc.map((e) => e.appid).toList(), [10, 20, 30, 40, 50]);
+
+      // achievements_desc is strict too: owned 200 stays on top, unknown (-1) goes last
+      final withUnknown = [
+        ...catalog,
+        PreviewFreePackage(appid: 60, subid: 6, name: 'Loading', achievements: -1, isDemo: false),
+      ];
+      final achDescAll = FreePackagesService.filterAndSort(
+        withUnknown,
+        options: const FreeScanOptions(
+          includeGames: true,
+          includeDemos: true,
+          includeDlc: true,
+          includeSoftware: true,
+          includeSoundtracks: true,
+          includeMods: true,
+          onlyAchievements: false,
+          skipOwned: false,
+          sortBy: 'achievements_desc',
+        ),
+      );
+      expect(achDescAll.map((e) => e.appid).toList(), [40, 30, 20, 10, 50, 60]);
+      final achAscAll = FreePackagesService.filterAndSort(
+        withUnknown,
+        options: const FreeScanOptions(
+          includeGames: true,
+          includeDemos: true,
+          includeDlc: true,
+          includeSoftware: true,
+          includeSoundtracks: true,
+          includeMods: true,
+          onlyAchievements: false,
+          skipOwned: false,
+          sortBy: 'achievements_asc',
+        ),
+      );
+      expect(achAscAll.last.appid, 60);
+
+      // AppID sorts
+      final appDesc = FreePackagesService.filterAndSort(
+        catalog,
+        options: const FreeScanOptions(
+          includeGames: true,
+          includeDemos: true,
+          includeDlc: true,
+          includeSoftware: true,
+          includeSoundtracks: true,
+          includeMods: true,
+          onlyAchievements: false,
+          skipOwned: false,
+          sortBy: 'appid_desc',
+        ),
+      );
+      expect(appDesc.map((e) => e.appid).toList(), [50, 40, 30, 20, 10]);
+    });
+
+    test('Name sort ignores case and leading quotes/symbols', () {
+      expect(FreePackagesService.sortableName('"Dota 2"'), 'dota 2"');
+      expect(FreePackagesService.sortableName('★ Star'), 'star');
+      expect(FreePackagesService.sortableName('!!!'), '!!!');
+      final list = [
+        PreviewFreePackage(appid: 1, subid: 0, name: '"Dota 2"', achievements: 0, isDemo: false),
+        PreviewFreePackage(appid: 2, subid: 0, name: 'apex', achievements: 0, isDemo: false),
+        PreviewFreePackage(appid: 3, subid: 0, name: 'Bravo', achievements: 0, isDemo: false),
+      ];
+      final res = FreePackagesService.filterAndSort(
+        list,
+        options: const FreeScanOptions(
+          includeGames: true,
+          includeDemos: true,
+          includeDlc: true,
+          includeSoftware: true,
+          includeSoundtracks: true,
+          includeMods: true,
+          onlyAchievements: false,
+          skipOwned: false,
+          sortBy: 'name_asc',
+        ),
+      );
+      expect(res.map((e) => e.appid).toList(), [2, 3, 1]);
+    });
+
+    test('Keyless achievement count parser', () {
+      expect(
+        FreePackagesService.parseGlobalAchievementCount(
+          '{"achievementpercentages":{"achievements":[{"name":"A","percent":"1"},{"name":"B","percent":"2"}]}}',
+        ),
+        2,
+      );
+      expect(FreePackagesService.parseGlobalAchievementCount('{"achievementpercentages":{}}'), 0);
+      expect(FreePackagesService.parseGlobalAchievementCount('{}'), 0);
+      expect(FreePackagesService.parseGlobalAchievementCount('not json'), isNull);
+    });
+
+    test('cleanHtmlName decodes HTML entities and loadCachedPackages reads v1.x achievements map', () async {
+      expect(
+        FreePackagesService.cleanHtmlName('Our Life: Beginnings &amp; Always'),
+        'Our Life: Beginnings & Always',
+      );
+      expect(
+        FreePackagesService.cleanHtmlName('&quot;NOBUNAGA&#39;S&quot; &amp;amp; Co&#x2019;s\u00A0Game'),
+        '"NOBUNAGA\'S" & Co’s Game',
+      );
+      expect(
+        FreePackagesService.cleanHtmlName('<b>Rideshare &quot;Stimulator&quot;</b> &gt; Demo'),
+        'Rideshare "Stimulator" > Demo',
+      );
+
+      final tmp = await Directory.systemTemp.createTemp('steam_idle_freecache_test_');
+      try {
+        final cacheFile = File('${tmp.path}${Platform.pathSeparator}free_cache.json');
+        await cacheFile.writeAsString('''
+{
+  "version": 1,
+  "items": {
+    "app:230410": {"appid": 230410, "subid": null, "name": "Warframe &amp; Friends", "achievements": null, "item_type": "game"},
+    "app:570": {"appid": 570, "subid": null, "name": "&quot;Dota 2&quot;", "achievements": null, "item_type": "game"},
+    "app:999999": {"appid": 999999, "subid": null, "name": "Unchecked Freebie", "achievements": null, "item_type": "game"}
+  },
+  "achievements": {
+    "230410": 193,
+    "570": 0
+  }
+}
+''');
+        final res = await FreePackagesService.loadCachedPackages(tmp.path, <int>{});
+        final byId = {for (final p in res.packages) p.appid: p};
+        expect(byId[230410]?.achievements, 193);
+        expect(byId[230410]?.name, 'Warframe & Friends');
+        expect(byId[570]?.achievements, 0);
+        expect(byId[570]?.name, '"Dota 2"');
+        expect(byId[999999]?.achievements, -1); // unchecked, ready for background enrichment
+
+        // Repaired HTML names were written back cleanly to free_cache.json
+        final updatedTxt = await cacheFile.readAsString();
+        expect(updatedTxt, isNot(contains('&amp;')));
+        expect(updatedTxt, isNot(contains('&quot;')));
+      } finally {
+        await tmp.delete(recursive: true);
+      }
     });
   });
 
@@ -490,15 +647,19 @@ void main() {
         await tester.pump(const Duration(milliseconds: 120));
       }
 
-      // Open Achievements tab & verify sort dropdown
+      // Open Achievements tab & verify AppID column + sort dropdown
       await tester.tap(find.text('Achievements').first);
-      await tester.pump(const Duration(milliseconds: 200));
+      await tester.pump(const Duration(milliseconds: 300));
       expect(find.text('Trophäen-Fortschritt'), findsOneWidget);
+      expect(find.text('AppID'), findsAtLeastNWidgets(1));
 
-      // Open Free Packages tab, verify overview KPIs, scan settings above list, sort & dialogs
+      // Open Free Packages tab, verify overview KPIs, AppID column, scan settings, sort & row selection clear
       await tester.tap(find.text('Free Packages'));
-      await tester.pump(const Duration(milliseconds: 200));
+      await tester.pump(const Duration(milliseconds: 300));
       expect(find.text('Paket / Spiel'), findsOneWidget);
+      expect(find.text('AppID'), findsAtLeastNWidgets(1));
+      expect(find.text('230410'), findsOneWidget);
+      expect(find.text('🏆 193'), findsOneWidget);
       expect(find.text('Geladen'), findsOneWidget);
       expect(find.text('Offen'), findsOneWidget);
       expect(find.text('Hinzugefügt'), findsOneWidget);
@@ -506,6 +667,14 @@ void main() {
       expect(find.text('Alle (ALLE)'), findsOneWidget);
       expect(find.text('Ohne Demos + Ach.'), findsOneWidget);
       expect(find.text('🏆 Meiste Achievements'), findsOneWidget);
+
+      // Tap a row to select it, then tap top bar to verify deselection works without error
+      await tester.tap(find.text('Warframe'));
+      await tester.pump(const Duration(milliseconds: 350));
+      await tester.tap(find.text('OSD-Safe'));
+      await tester.pump(const Duration(milliseconds: 120));
+      await tester.tap(find.text('OSD-Safe'));
+      await tester.pump(const Duration(milliseconds: 120));
 
       // Toggle a preset directly above the list & collapse/re-expand Scan-Filter panel
       await tester.tap(find.text('Alle (ALLE)'));

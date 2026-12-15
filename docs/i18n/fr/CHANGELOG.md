@@ -4,6 +4,16 @@
 
 Toutes les modifications notables de ce projet sont documentées dans ce fichier. Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le projet utilise le [versionnage sémantique](https://semver.org/lang/fr/).
 
+## [2.3.1] – 2026-12-15
+
+### Corrections – liste Free Packages : succès, tri, raison de pause, noms, AppID et sélection
+- **Nombre de succès au lieu de tirets :** les nombres inconnus sont complétés automatiquement en arrière-plan – avec une clé API via l'appel groupé rapide, sans clé via le point d'accès public de Steam par jeu. Les jeux sans réponse sont revérifiés au lieu d'être enregistrés avec un faux `0`. `…` = en cours, `—` = vraiment aucun succès.
+- **Tri strict :** les 8 options de tri trient exactement comme choisi (plus de réordonnancement caché « ouverts d'abord ») ; les noms sont triés sans casse et sans guillemets/symboles initiaux ; les nombres inconnus vont toujours à la fin.
+- **Raison de pause :** la ligne d'info au-dessus de la liste explique pourquoi le scan du Store (limite HTTP 429, erreur serveur ou réseau) ou l'Auto-Claim (limite Steam d'environ 50 nouvelles licences gratuites par heure, connexion expirée) est en pause, avec compte à rebours.
+- **Noms propres :** les entités HTML comme `&amp;`, `&quot;` et `&#39;` sont décodées et réparées une fois dans `free_cache.json`.
+- **Colonne AppID et sélection :** nouvelle colonne AppID (SubID en info-bulle) ; un clic surligne une ligne immédiatement, un double-clic ouvre la page du Steam Store, un clic sur la barre latérale, la barre du haut ou les paramètres retire la sélection.
+- **CI :** les tests Flutter s'exécutent désormais aussi à chaque pull request (fins de ligne des sources Flutter remises en LF).
+
 ## [2.3.0] – 2026-12-15
 
 ### Ajouté – Vue d'ensemble Free Packages, filtres de scan au-dessus de la liste et 8 tris

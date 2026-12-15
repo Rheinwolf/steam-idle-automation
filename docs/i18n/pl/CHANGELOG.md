@@ -4,6 +4,16 @@
 
 Wszystkie istotne zmiany w tym projekcie są dokumentowane w tym pliku. Format jest zgodny z [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), a projekt stosuje [wersjonowanie semantyczne](https://semver.org/lang/pl/).
 
+## [2.3.1] – 2026-12-15
+
+### Poprawiono – lista Free Packages: osiągnięcia, sortowanie, powód pauzy, nazwy, AppID i zaznaczenie
+- **Liczba osiągnięć zamiast kresek:** nieznane liczby są automatycznie uzupełniane w tle – z kluczem API przez szybkie zapytanie zbiorcze, bez klucza przez publiczny endpoint Steam dla każdej gry. Gry bez odpowiedzi są sprawdzane ponownie zamiast zapisywać fałszywe `0`. `…` = wczytywanie, `—` = naprawdę brak osiągnięć.
+- **Ścisłe sortowanie:** wszystkie 8 opcji sortuje dokładnie tak, jak wybrano (bez ukrytego „otwarte najpierw”); nazwy bez rozróżniania wielkości liter i bez początkowych cudzysłowów/symboli; nieznane liczby zawsze na końcu.
+- **Powód pauzy:** linia informacyjna nad listą wyjaśnia, dlaczego skan sklepu (limit HTTP 429, błąd serwera lub sieci) albo Auto-Claim (limit Steam ok. 50 nowych darmowych licencji na godzinę, wygasłe logowanie) jest wstrzymany – z odliczaniem.
+- **Czyste nazwy:** encje HTML takie jak `&amp;`, `&quot;` i `&#39;` są dekodowane i jednorazowo naprawiane w `free_cache.json`.
+- **Kolumna AppID i zaznaczenie:** nowa kolumna AppID (SubID w podpowiedzi); kliknięcie od razu zaznacza wiersz, dwuklik otwiera stronę w Steam Store, kliknięcie paska bocznego, górnego paska lub ustawień usuwa zaznaczenie.
+- **CI:** testy Flutter działają teraz także przy każdym pull requeście (końce linii źródeł Flutter z powrotem na LF).
+
 ## [2.3.0] – 2026-12-15
 
 ### Dodano – Statystyki na żywo Free Packages, filtry skanowania nad listą i 8 opcji sortowania

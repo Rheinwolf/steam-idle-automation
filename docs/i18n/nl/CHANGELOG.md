@@ -4,6 +4,16 @@
 
 Alle noemenswaardige wijzigingen in dit project worden in dit bestand vastgelegd. Het formaat volgt [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/) en het project gebruikt [Semantic Versioning](https://semver.org/lang/nl/).
 
+## [2.3.1] – 2026-12-15
+
+### Opgelost – Free Packages-lijst: prestaties, sortering, pauzereden, namen, AppID en selectie
+- **Aantal prestaties in plaats van streepjes:** onbekende aantallen worden automatisch op de achtergrond aangevuld – met API-sleutel via de snelle batchaanvraag, zonder sleutel via het openbare Steam-endpoint per game. Games zonder antwoord worden opnieuw gecontroleerd in plaats van als valse `0` opgeslagen. `…` = laadt nog, `—` = echt geen prestaties.
+- **Strikte sortering:** alle 8 sorteeropties sorteren precies zoals gekozen (geen verborgen "open eerst"); namen hoofdletterongevoelig en zonder voorafgaande aanhalingstekens/symbolen; onbekende aantallen altijd onderaan.
+- **Pauzereden:** de inforegel boven de lijst legt uit waarom de Store-scan (limiet HTTP 429, server- of netwerkfout) of Auto-Claim (Steam-limiet van ~50 nieuwe gratis licenties per uur, verlopen login) gepauzeerd is, met live aftelling.
+- **Schone namen:** HTML-entiteiten zoals `&amp;`, `&quot;` en `&#39;` worden gedecodeerd en eenmalig in `free_cache.json` hersteld.
+- **AppID-kolom en selectie:** nieuwe AppID-kolom (SubID als tooltip); een klik markeert een rij direct, dubbelklik opent de Steam Store-pagina, klikken op zijbalk, bovenbalk of instellingen heft de markering op.
+- **CI:** Flutter-tests draaien nu ook bij elke pull request (regeleinden van de Flutter-bronnen terug naar LF).
+
 ## [2.3.0] – 2026-12-15
 
 ### Toegevoegd – Free Packages live statistieken, scanfilters boven de lijst en 8 sorteeropties

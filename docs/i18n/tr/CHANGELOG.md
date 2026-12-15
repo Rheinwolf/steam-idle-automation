@@ -4,6 +4,16 @@
 
 Bu projedeki tüm önemli değişiklikler bu dosyada belgelenir. Biçim [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) standardını izler ve proje [Anlamsal Sürümleme](https://semver.org/lang/tr/) kullanır.
 
+## [2.3.1] – 2026-12-15
+
+### Düzeltildi – Free Packages listesi: başarımlar, sıralama, duraklama nedeni, adlar, AppID ve seçim
+- **Çizgiler yerine başarım sayıları:** Bilinmeyen sayılar arka planda otomatik tamamlanır – API anahtarıyla hızlı toplu sorgu, anahtarsız Steam'in oyun başına herkese açık uç noktası ile. Yanıt alınamayan oyunlar sahte bir `0` olarak kaydedilmek yerine yeniden denetlenir. `…` = yükleniyor, `—` = gerçekten başarım yok.
+- **Katı sıralama:** 8 sıralama seçeneğinin tümü tam seçildiği gibi sıralar (gizli "önce açık olanlar" yok); adlar büyük/küçük harf duyarsız ve baştaki tırnak/simgeler yok sayılarak sıralanır; bilinmeyen sayılar hep en sonda.
+- **Duraklama nedeni:** Listenin üstündeki bilgi satırı, mağaza taramasının (HTTP 429 sınırı, sunucu veya ağ hatası) ya da Auto-Claim'in (Steam'in saatte ~50 yeni ücretsiz lisans sınırı, süresi dolmuş oturum) neden duraklatıldığını geri sayımla açıklar.
+- **Temiz adlar:** `&amp;`, `&quot;` ve `&#39;` gibi HTML varlıkları çözülür ve `free_cache.json` içinde bir kez onarılır.
+- **AppID sütunu ve seçim:** Yeni AppID sütunu (SubID ipucu olarak); tek tık satırı anında vurgular, çift tık Steam Store sayfasını açar, kenar çubuğuna, üst çubuğa veya ayarlara tıklamak vurguyu kaldırır.
+- **CI:** Flutter testleri artık her pull request'te de çalışır (Flutter kaynaklarının satır sonları yeniden LF).
+
 ## [2.3.0] – 2026-12-15
 
 ### Eklendi – Free Packages canlı istatistik özeti, liste üstü tarama ayarları ve 8 sıralama seçeneği

@@ -2,6 +2,16 @@
 
 All notable changes to this project are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [2.3.1] – 2026-12-15
+
+### Fixed – Free Packages list: achievement counts, sorting, pause reasons, names, AppID & selection
+- **Achievement counts instead of dashes (`free_packages.dart`, `main.dart`):** Unknown counts are filled in automatically in the background – with an API key via the fast batch call, without one via Steam's public per-game endpoint. Games Steam did not answer are re-checked instead of being stored as a fake `0`. `…` = still loading, `—` = really no achievements.
+- **Sorting works strictly:** All 8 sort options now sort exactly as chosen (no hidden "open first" reordering); names sort case-insensitively and ignore leading quotes/symbols; unknown counts always go last.
+- **Pause reasons:** The info line above the list now explains why the Store scan (rate limit HTTP 429, server or network error) or Auto-Claim (Steam's limit of ~50 new free licenses per hour, expired login) is paused, with a live countdown.
+- **Clean game names:** HTML entities such as `&amp;`, `&quot;` and `&#39;` are decoded and repaired once in `free_cache.json`.
+- **AppID column & row selection:** New AppID column (SubID as tooltip); a click highlights a row instantly, a double-click opens the Steam Store page, and clicking the sidebar, top bar or settings removes the highlight.
+- **CI:** Flutter tests now also run on every pull request (Line endings of the Flutter sources normalized back to LF).
+
 ## [2.3.0] – 2026-12-15
 
 ### Added – Free Packages Live Statistics Overview, Inline Scan Settings & 8 Sort Options
