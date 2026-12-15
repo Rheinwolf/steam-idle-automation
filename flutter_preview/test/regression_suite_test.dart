@@ -2,6 +2,7 @@ import 'dart:io';
 import 'dart:math' as math;
 import 'dart:typed_data';
 
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:steam_idle_preview/core/cleanup.dart';
@@ -692,6 +693,22 @@ void main() {
       await tester.tap(find.text('Scan-Filter ▾'));
       await tester.pump(const Duration(milliseconds: 120));
 
+      // v2.5.0: right-click menu on a Free Packages row
+      await tester.tapAt(tester.getCenter(find.text('Warframe')), buttons: kSecondaryMouseButton);
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(find.text('Jetzt hinzufügen'), findsOneWidget);
+      expect(find.text('Steam-Seite öffnen'), findsOneWidget);
+      await tester.tapAt(const Offset(5, 5));
+      await tester.pump(const Duration(milliseconds: 300));
+
+      // v2.5.0: full skipped dialog with categories + search
+      await tester.tap(find.text('Übersprungen'));
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(find.textContaining('Übersprungene Pakete'), findsOneWidget);
+      expect(find.textContaining('Alle Abgelehnten erneut versuchen'), findsOneWidget);
+      await tester.tap(find.text('Schließen'));
+      await tester.pump(const Duration(milliseconds: 300));
+
       await tester.tap(find.text('SubIDs'));
       await tester.pump(const Duration(milliseconds: 200));
       expect(find.text('SteamDB SubIDs importieren'), findsOneWidget);
@@ -712,6 +729,14 @@ void main() {
       expect(find.text('Steam neu starten'), findsOneWidget);
       expect(find.text('Erledigt-Listen zurücksetzen'), findsOneWidget);
       expect(find.text('Session prüfen'), findsOneWidget);
+      expect(find.textContaining('Aktiver Modus:'), findsOneWidget);
+      expect(find.textContaining('Aktueller Datenordner:'), findsOneWidget);
+      await tester.ensureVisible(find.text('Vorteile & Nachteile'));
+      await tester.tap(find.text('Vorteile & Nachteile'));
+      await tester.pump(const Duration(milliseconds: 250));
+      expect(find.text('Lokal-Modus (ohne Key) vs. Steam Web API-Key'), findsOneWidget);
+      await tester.tap(find.text('Schließen'));
+      await tester.pump(const Duration(milliseconds: 250));
 
       // v2.4.0: safety question before restarting Steam (cancel = nothing happens)
       await tester.ensureVisible(find.text('Steam neu starten'));

@@ -4,6 +4,16 @@
 
 Todas as alterações relevantes deste projeto são documentadas neste arquivo. O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o projeto usa [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [2.5.0] – 2026-12-15
+
+### Adicionado – Flutter: menus de clique direito, lista completa de ignorados, textos explicativos, pasta de dados própria e ordem do scan da loja
+- **Menus de clique direito** nas tabelas de tempo de jogo, conquistas e Free Packages: idlear agora / parar, desbloquear conquistas agora (com confirmação), voltar para a fila, resgatar agora, ignorar / deixar de ignorar, abrir página da Steam, copiar AppID/SubID.
+- **Lista de ignorados como no app Python:** categorias (manual, recusado, jogo base ausente, sem SubID grátis, já possui), busca por nome/AppID/SubID, abrir página da Steam, desbloquear e **Tentar de novo todos os recusados**.
+- **Textos explicativos:** modo de biblioteca ativo (chave de API ou local), janela de **Prós e contras** dos dois modos, texto ao vivo do modo de tempo de jogo (meta / por rodada / sem fim) e prévia do ritmo das conquistas.
+- **Pasta de dados própria:** a escolha do local (Documentos, AppData, Portátil, **pasta própria**) agora vale de verdade e é compartilhada com o app Python (`location.json`). Ao trocar, configuração, progresso, histórico de Free Packages e cache são copiados; os originais ficam.
+- **Scan da loja:** ordem separada (relevância, mais novos, mais bem avaliados) e termo de busca opcional (`free_search_term`, mesma chave do app Python).
+- **Testes:** 8 testes novos (`stage2_test.dart`) mais verificações de interface para o menu de clique direito, a lista de ignorados e a janela de prós e contras.
+
 ## [2.4.0] – 2026-12-15
 
 ### Corrigido – Flutter: configurações que só eram salvas agora funcionam de verdade (pipeline, lote, pausas, espera, atualização automática, limpeza) + confirmações, "Mostrar lista" e "Testar sessão"

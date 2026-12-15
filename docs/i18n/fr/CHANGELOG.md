@@ -4,6 +4,16 @@
 
 Toutes les modifications notables de ce projet sont documentées dans ce fichier. Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le projet utilise le [versionnage sémantique](https://semver.org/lang/fr/).
 
+## [2.5.0] – 2026-12-15
+
+### Ajouté – Flutter : menus contextuels, liste complète des ignorés, textes explicatifs, dossier de données personnalisé et ordre du scan Store
+- **Menus clic droit** dans les tableaux temps de jeu, succès et Free Packages : lancer / arrêter maintenant, débloquer les succès maintenant (avec confirmation), remettre en file, réclamer maintenant, ignorer / ne plus ignorer, ouvrir la page Steam, copier AppID/SubID.
+- **Liste des ignorés comme dans l'app Python :** catégories (manuel, refusé, jeu de base manquant, pas de SubID gratuit, déjà possédé), recherche par nom/AppID/SubID, ouvrir la page Steam, débloquer et **Réessayer tous les refusés**.
+- **Textes explicatifs :** mode de bibliothèque actif (clé API ou local), fenêtre **Avantages et inconvénients** des deux modes, texte en direct pour le mode de temps de jeu (objectif / par passage / sans fin) et aperçu du rythme des succès.
+- **Dossier de données personnalisé :** le choix d'emplacement (Documents, AppData, Portable, **dossier personnalisé**) s'applique vraiment et est partagé avec l'app Python (`location.json`). Lors du changement, configuration, progression, historique Free Packages et cache sont copiés ; les originaux restent.
+- **Scan du Store :** ordre séparé (pertinence, plus récents, mieux notés) et terme de recherche Store facultatif (`free_search_term`, même clé que l'app Python).
+- **Tests :** 8 nouveaux tests (`stage2_test.dart`) et contrôles d'interface pour le menu contextuel, la liste des ignorés et la fenêtre avantages/inconvénients.
+
 ## [2.4.0] – 2026-12-15
 
 ### Corrigé – Flutter : les réglages seulement enregistrés fonctionnent vraiment (pipeline, lot, pauses, veille, actualisation auto, nettoyage) + confirmations, « Afficher la liste » et « Tester la session »

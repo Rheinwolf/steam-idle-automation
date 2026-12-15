@@ -4,6 +4,16 @@
 
 Alle wichtigen Änderungen an diesem Projekt werden in dieser Datei dokumentiert. Das Format folgt [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), und das Projekt verwendet [Semantic Versioning](https://semver.org/lang/de/).
 
+## [2.5.0] – 2026-12-15
+
+### Neu – Flutter: Rechtsklick-Menüs, vollständige Übersprungen-Liste, Erklärtexte, eigener Datenordner & Store-Reihenfolge
+- **Rechtsklick-Menüs** in den Tabellen Spielzeit, Achievements und Free Packages: jetzt idlen / stoppen, Achievements jetzt freischalten (mit Sicherheitsabfrage), wieder einreihen, jetzt hinzufügen, überspringen / nicht mehr überspringen, Steam-Seite öffnen, AppID/SubID kopieren.
+- **Übersprungen-Liste wie in der Python-App:** Kategorien (manuell, abgelehnt, Basisspiel fehlt, keine freie SubID, bereits vorhanden), Suche nach Name/AppID/SubID, Steam-Seite öffnen, entsperren und **Alle Abgelehnten erneut versuchen**.
+- **Erklärtexte:** aktiver Bibliotheks-Modus (API-Key oder lokal), Fenster **Vorteile & Nachteile** beider Modi, Live-Text zum Spielzeit-Modus (Ziel / pro Durchgang / endlos) und Tempo-Vorschau für Achievements.
+- **Eigener Datenordner:** die Wahl des Speicherorts (Dokumente, AppData, Portable, **eigener Ordner**) wirkt jetzt wirklich und wird mit der Python-App geteilt (`location.json`). Beim Wechsel werden Konfiguration, Fortschritt, Free-Packages-Verlauf und Cache in den neuen Ordner kopiert; die Originale bleiben.
+- **Store-Scan:** eigene Reihenfolge (Relevanz, Neueste, Beste Bewertungen) und optionaler Store-Suchbegriff (`free_search_term`, gleicher Schlüssel wie in der Python-App).
+- **Tests:** 8 neue Tests (`stage2_test.dart`) plus Oberflächen-Prüfungen für Rechtsklick-Menü, Übersprungen-Liste und Vorteile-&-Nachteile-Fenster.
+
 ## [2.4.0] – 2026-12-15
 
 ### Behoben – Flutter: Einstellungen, die nur gespeichert wurden, wirken jetzt wirklich (Pipeline, Batch, Pausen, Standby, Auto-Refresh, Bereinigung) + Sicherheitsabfragen, „Liste anzeigen“ & „Session prüfen“

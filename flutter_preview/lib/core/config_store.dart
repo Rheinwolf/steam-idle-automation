@@ -42,6 +42,8 @@ class AppConfig {
     this.freeOnlyTradingCards = false,
     this.freeSkipOwned = true,
     this.freeSortBy = 'achievements_desc',
+    this.freeSearchTerm = '',
+    this.freeStoreSortBy = '',
     this.freeBatchSize = 0,
     this.freeCooldownMinutes = 61,
     this.freeCooldownProbeEnabled = true,
@@ -107,6 +109,10 @@ class AppConfig {
   final bool freeOnlyTradingCards;
   final bool freeSkipOwned;
   final String freeSortBy;
+  /// Store search term sent as `term` (same key as the Python app).
+  final String freeSearchTerm;
+  /// Store scan order: '' (relevance), 'Released_DESC' or 'Reviews_DESC'.
+  final String freeStoreSortBy;
   final int freeBatchSize;
   final int freeCooldownMinutes;
   final bool freeCooldownProbeEnabled;
@@ -204,10 +210,100 @@ class ConfigStore {
     }
   }
 
+  /// Files that belong to the data folder and move with it.
+  static const List<String> dataFiles = [
+    'config.json',
+    'done.json',
+    'achievements_done.json',
+    'claimed_free.json',
+    'free_cache.json',
+    'eta_stats.json',
+  ];
+
+  /// Test hook: pretend the pointer file lives here.
+  static String? pointerFileOverride;
+
+  /// Same per-user pointer file as the Python app (`location.json`), so both
+  /// apps agree on where the data folder is.
+  static String locationPointerFile() {
+    if (pointerFileOverride != null) return pointerFileOverride!;
+    final sep = Platform.pathSeparator;
+    final env = Platform.environment;
+    final home = env['USERPROFILE'] ?? env['HOME'] ?? '';
+    if (Platform.isWindows) {
+      final base = env['LOCALAPPDATA'] ?? env['APPDATA'] ?? '$home${sep}AppData${sep}Local';
+      return '$base${sep}Steam Idle Automation${sep}location.json';
+    }
+    if (Platform.isMacOS) {
+      return '$home/Library/Application Support/Steam Idle Automation/location.json';
+    }
+    final xdg = (env['XDG_CONFIG_HOME'] ?? '').trim();
+    final base = xdg.isNotEmpty ? xdg : '$home/.config';
+    return '$base/steam-idle-automation/location.json';
+  }
+
+  /// Returns `(mode, customDir)`; default `documents`.
+  static (String, String) loadStorageChoice() {
+    try {
+      final f = File(locationPointerFile());
+      if (f.existsSync()) {
+        final raw = jsonDecode(f.readAsStringSync());
+        if (raw is Map) {
+          final mode = (raw['mode'] ?? 'documents').toString();
+          final custom = (raw['custom_dir'] ?? '').toString().trim();
+          if (const ['documents', 'appdata', 'local', 'custom'].contains(mode)) return (mode, custom);
+        }
+      }
+    } catch (_) {}
+    return ('documents', '');
+  }
+
+  static Future<void> saveStorageChoice(String mode, String customDir) async {
+    final f = File(locationPointerFile());
+    await f.parent.create(recursive: true);
+    await f.writeAsString(
+      '${const JsonEncoder.withIndent('  ').convert({'mode': mode, 'custom_dir': customDir.trim()})}\n',
+    );
+  }
+
+  /// The data folder the user chose (pointer file), Documents by default.
+  static String activeDataDir() {
+    final (mode, custom) = loadStorageChoice();
+    return resolveDirForMode(mode, customDir: custom);
+  }
+
+  /// Copies the data files into [targetDir] without deleting the originals.
+  /// Existing files in the target are kept unless [overwrite] is true.
+  static Future<List<String>> migrateDataFiles(
+    String targetDir,
+    String sourceDir, {
+    bool overwrite = false,
+  }) async {
+    final copied = <String>[];
+    if (targetDir.trim().isEmpty || sourceDir.trim().isEmpty) return copied;
+    final sep = Platform.pathSeparator;
+    final target = Directory(targetDir);
+    final source = Directory(sourceDir);
+    if (!await source.exists()) return copied;
+    if (target.absolute.path == source.absolute.path) return copied;
+    await target.create(recursive: true);
+    for (final name in dataFiles) {
+      final src = File('$sourceDir$sep$name');
+      final dst = File('$targetDir$sep$name');
+      if (!await src.exists()) continue;
+      if (!overwrite && await dst.exists()) continue;
+      try {
+        await src.copy(dst.path);
+        copied.add(name);
+      } catch (_) {}
+    }
+    return copied;
+  }
+
   static Future<LoadedUserState> loadReadOnly({String? overrideDir}) async {
     final dirPath = (overrideDir != null && overrideDir.isNotEmpty)
         ? overrideDir
-        : defaultDocumentsDir();
+        : activeDataDir();
     final cfgFile = File('$dirPath${Platform.pathSeparator}config.json');
     final doneFile = File('$dirPath${Platform.pathSeparator}done.json');
     final achDoneFile = File('$dirPath${Platform.pathSeparator}achievements_done.json');
@@ -254,6 +350,8 @@ class ConfigStore {
             freeOnlyTradingCards: raw['free_only_trading_cards'] == true,
             freeSkipOwned: raw['free_skip_owned'] != false,
             freeSortBy: (raw['free_sort_by'] ?? 'achievements_desc').toString(),
+            freeSearchTerm: (raw['free_search_term'] ?? '').toString(),
+            freeStoreSortBy: (raw['free_store_sort_by'] ?? '').toString(),
             freeBatchSize: _toInt(raw['free_batch_size'], 0).clamp(0, 50),
             freeCooldownMinutes: _toInt(raw['free_cooldown_minutes'], 61).clamp(1, 180),
             freeCooldownProbeEnabled: raw['free_cooldown_probe_enabled'] != false,
@@ -302,7 +400,7 @@ class ConfigStore {
   static Future<bool> savePatch(Map<String, dynamic> patch, {String? customDir}) async {
     final dirPath = (customDir != null && customDir.isNotEmpty)
         ? customDir
-        : defaultDocumentsDir();
+        : activeDataDir();
     if (dirPath.isEmpty) return false;
     try {
       final dir = Directory(dirPath);
@@ -328,7 +426,7 @@ class ConfigStore {
 
   static Future<void> saveIdSet(String filename, Set<int> ids, {String? customDir}) async {
     final dirPath =
-        (customDir != null && customDir.isNotEmpty) ? customDir : defaultDocumentsDir();
+        (customDir != null && customDir.isNotEmpty) ? customDir : activeDataDir();
     if (dirPath.isEmpty) return;
     try {
       final dir = Directory(dirPath);
