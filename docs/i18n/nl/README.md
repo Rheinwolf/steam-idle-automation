@@ -6,7 +6,7 @@
 
 Een kleine Windows-tool met grafische interface (Python + Tkinter) die **je eigen** Steam-bibliotheek afwerkt en Steam voor elk spel speeltijd laat tellen – zonder dat het spel echt start.
 
-> ✅ **Stabiele release v2.4.0 – Windows x64, macOS Apple Silicon (ARM64), Linux x86_64 & Linux ARM64.** Kant-en-klare pakketten voor alle 4 platformen (Windows `.exe`, macOS ARM64 `.dmg`, Linux `.tar.gz` + `.deb`), lokale/API-bibliotheek, speeltijd, achievements (7 volgordes), Free Packages met mini-browser en gedeelde map `Documents/Steam Idle Automation`.
+> ✅ **Stabiele release v2.5.0 – Windows x64, macOS Apple Silicon (ARM64), Linux x86_64 & Linux ARM64.** Kant-en-klare pakketten voor alle 4 platformen (Windows `.exe`, macOS ARM64 `.dmg`, Linux `.tar.gz` + `.deb`), lokale/API-bibliotheek, speeltijd, achievements (7 volgordes), Free Packages met mini-browser en gedeelde map `Documents/Steam Idle Automation`.
 
 ## Wat het gaat doen
 

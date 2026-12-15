@@ -147,6 +147,7 @@ class _PreviewShellState extends State<PreviewShell>
   bool _debugShowInWindow = false;
   String _coverCacheMode = CoverCache.modeOwned;
   String _storageMode = 'documents';
+  final TextEditingController _customDataDirCtrl = TextEditingController();
   String _language = '';
   CoverCacheStats _coverStats = const CoverCacheStats(
     fileCount: 0,
@@ -176,6 +177,8 @@ class _PreviewShellState extends State<PreviewShell>
   String _achOrder = 'most_achievements';
   String _freeStatusFilter = 'all';
   String _freeSortBy = 'achievements_desc';
+  String _freeStoreSort = '';
+  final TextEditingController _freeStoreTermCtrl = TextEditingController();
   int _freeRandomSeed = 4242;
   bool _freeScanPanelExpanded = true;
   int _freeScanPage = 0;
@@ -340,6 +343,8 @@ class _PreviewShellState extends State<PreviewShell>
     _extraAppIdsCtrl.dispose();
     _nameFilterCtrl.dispose();
     _autoRefreshCtrl.dispose();
+    _customDataDirCtrl.dispose();
+    _freeStoreTermCtrl.dispose();
     _freeBatchCtrl.dispose();
     _freeCooldownCtrl.dispose();
     _freeProbeSecCtrl.dispose();
@@ -422,6 +427,147 @@ class _PreviewShellState extends State<PreviewShell>
     });
   }
 
+  PopupMenuItem<String> _ctxItem(String value, IconData icon, String label, {bool enabled = true}) {
+    final p = AppPalette.of(widget.preset);
+    return PopupMenuItem<String>(
+      value: value,
+      enabled: enabled,
+      height: 34,
+      child: Row(
+        children: [
+          Icon(icon, size: 16, color: enabled ? p.accent : p.muted),
+          const SizedBox(width: 10),
+          Text(label, style: TextStyle(color: enabled ? p.text : p.muted, fontSize: 13)),
+        ],
+      ),
+    );
+  }
+
+  Future<String?> _showCtxMenu(Offset pos, List<PopupMenuEntry<String>> items) {
+    final p = AppPalette.of(widget.preset);
+    final overlay = Overlay.of(context).context.findRenderObject() as RenderBox;
+    return showMenu<String>(
+      context: context,
+      color: p.surface,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(10),
+        side: BorderSide(color: p.cardBorder),
+      ),
+      position: RelativeRect.fromRect(pos & const Size(1, 1), Offset.zero & overlay.size),
+      items: items,
+    );
+  }
+
+  Future<void> _copyToClipboard(String text, String label) async {
+    await Clipboard.setData(ClipboardData(text: text));
+    _showToast('📋 $label kopiert: $text');
+  }
+
+  /// Right-click menu for a game (playtime or achievements table), like the
+  /// Python app: start now, open store page, copy AppID (+ re-queue).
+  Future<void> _showGameContextMenu(Offset pos, PreviewGame g, {required bool achievements}) async {
+    final running = g.state == GameRunState.running;
+    final items = <PopupMenuEntry<String>>[
+      if (achievements) ...[
+        _ctxItem('ach_now', Icons.emoji_events_rounded, 'Achievements jetzt freischalten',
+            enabled: g.hasOpenAchievements && !_slotPool.isRunning(g.appid)),
+        if (g.achCheckedProtected) _ctxItem('ach_requeue', Icons.replay_rounded, 'Wieder in die Achievement-Liste'),
+      ] else ...[
+        _ctxItem('idle', running ? Icons.stop_rounded : Icons.play_arrow_rounded,
+            running ? 'Spielzeit für dieses Spiel stoppen' : 'Jetzt idlen (Spielzeit sofort starten)',
+            enabled: g.state != GameRunState.excluded),
+        if (g.state == GameRunState.done) _ctxItem('requeue', Icons.replay_rounded, 'Wieder in die Warteschlange'),
+      ],
+      const PopupMenuDivider(),
+      _ctxItem('store', Icons.public_rounded, 'Steam-Seite öffnen'),
+      _ctxItem('copy', Icons.copy_rounded, 'AppID ${g.appid} kopieren'),
+    ];
+    final choice = await _showCtxMenu(pos, items);
+    if (!mounted || choice == null) return;
+    switch (choice) {
+      case 'idle':
+        await _toggleSingleGameIdle(g);
+      case 'requeue':
+        setState(() {
+          g.state = GameRunState.queued;
+          _doneIds.remove(g.appid);
+        });
+        if (_usingRealSteam) await ConfigStore.saveIdSet('done.json', _doneIds);
+        _showToast('↻ ${g.name} wieder in der Warteschlange.');
+      case 'ach_now':
+        final ok = await _confirm(
+          title: 'Achievements freischalten?',
+          message: 'Alle offenen Achievements von „${g.name}“ jetzt freischalten? '
+              'Das sieht man auf deinem Steam-Profil und es ist kaum rückgängig zu machen.',
+          okLabel: 'Ja, freischalten',
+          danger: true,
+        );
+        if (ok) await _unlockSingleGameAch(g);
+      case 'ach_requeue':
+        setState(() {
+          g.achCheckedProtected = false;
+          _achDoneIds.remove(g.appid);
+        });
+        if (_usingRealSteam) await ConfigStore.saveIdSet('achievements_done.json', _achDoneIds);
+        _showToast('↻ ${g.name} wieder in der Achievement-Liste.');
+      case 'store':
+        _openSteamStore(g.appid);
+      case 'copy':
+        await _copyToClipboard('${g.appid}', 'AppID');
+    }
+  }
+
+  /// Right-click menu for a Free Package row: claim now, skip/unskip,
+  /// open store page, copy AppID/SubID.
+  Future<void> _showFreeContextMenu(Offset pos, PreviewFreePackage pkg) async {
+    final skipped = pkg.state == FreePkgState.skipped;
+    final idText = pkg.appid > 0 ? '${pkg.appid}' : '${pkg.subid}';
+    final idLabel = pkg.appid > 0 ? 'AppID' : 'SubID';
+    final items = <PopupMenuEntry<String>>[
+      _ctxItem('claim', Icons.card_giftcard_rounded, 'Jetzt hinzufügen',
+          enabled: pkg.state == FreePkgState.waiting || pkg.state == FreePkgState.cooldown),
+      const PopupMenuDivider(),
+      if (skipped)
+        _ctxItem('unskip', Icons.lock_open_rounded, 'Nicht mehr überspringen')
+      else
+        _ctxItem('skip', Icons.block_rounded, 'Überspringen', enabled: pkg.state != FreePkgState.claimed),
+      const PopupMenuDivider(),
+      _ctxItem('store', Icons.public_rounded, 'Steam-Seite öffnen'),
+      _ctxItem('copy', Icons.copy_rounded, '$idLabel $idText kopieren'),
+    ];
+    final choice = await _showCtxMenu(pos, items);
+    if (!mounted || choice == null) return;
+    switch (choice) {
+      case 'claim':
+        await _claimFreePackage(pkg);
+      case 'skip':
+        await _manualSkipFreePackage(pkg);
+      case 'unskip':
+        await _unskipFreePackage(pkg);
+      case 'store':
+        pkg.appid > 0
+            ? _openSteamStore(pkg.appid)
+            : _openSteamUrl('https://store.steampowered.com/sub/${pkg.subid}/');
+      case 'copy':
+        await _copyToClipboard(idText, idLabel);
+    }
+  }
+
+  Future<void> _unskipFreePackage(PreviewFreePackage pkg, {bool quiet = false}) async {
+    if (_usingRealSteam) {
+      await FreePackagesService.unskipPackage(_userConfig.dataDirPath, pkg);
+    }
+    if (!mounted) return;
+    setState(() {
+      pkg.state = FreePkgState.waiting;
+      pkg.detail = 'Entsperrt – bereit';
+    });
+    if (!quiet) _showToast('↻ ${pkg.name} wieder freigegeben!');
+  }
+
+  String get _dataDir =>
+      _userConfig.dataDirPath.isNotEmpty ? _userConfig.dataDirPath : ConfigStore.activeDataDir();
+
   void _openSteamStore(int appid) =>
       _openSteamUrl('https://store.steampowered.com/app/$appid/');
 
@@ -450,7 +596,7 @@ class _PreviewShellState extends State<PreviewShell>
         logFilePath:
             '${userState.config.dataDirPath}${Platform.pathSeparator}steam_idle.log',
         level: userState.config.debugLogLevel,
-        appVersion: '2.4.0',
+        appVersion: '2.5.0',
         settingsSummary: userState.config.formatSafeSummary(),
       );
       CoverCache.instance.configure(
@@ -511,7 +657,9 @@ class _PreviewShellState extends State<PreviewShell>
           _debugLevel = DebugLogger.normalizeLevel(userState.config.debugLogLevel);
           _debugShowInWindow = userState.config.debugShowInWindow;
           _coverCacheMode = userState.config.coverCacheMode;
-          _storageMode = userState.config.storageMode;
+          final (ptrMode, ptrCustom) = ConfigStore.loadStorageChoice();
+          _storageMode = ptrMode;
+          _customDataDirCtrl.text = ptrCustom;
           _language = userState.config.language;
           _coverStats = covSt;
           _logFileSize = sz;
@@ -531,6 +679,10 @@ class _PreviewShellState extends State<PreviewShell>
           _freeOnlyTradingCards = userState.config.freeOnlyTradingCards;
           _freeSkipOwned = userState.config.freeSkipOwned;
           _freeSortBy = _normalizeFreeSort(userState.config.freeSortBy);
+          _freeStoreSort = const ['', 'Released_DESC', 'Reviews_DESC'].contains(userState.config.freeStoreSortBy)
+              ? userState.config.freeStoreSortBy
+              : '';
+          _freeStoreTermCtrl.text = userState.config.freeSearchTerm;
           _freeSaveCookies = userState.config.freeSaveCookies;
           _pipelineClaim = userState.config.pipelineClaim;
           _pipelineReload = userState.config.pipelineReload;
@@ -673,7 +825,8 @@ class _PreviewShellState extends State<PreviewShell>
       onlyTradingCards: _freeOnlyTradingCards,
       skipOwned: _freeSkipOwned,
       sortBy: _freeSortBy,
-      searchTerm: _search.trim(),
+      storeSortBy: _freeStoreSort,
+      searchTerm: _freeStoreTermCtrl.text.trim().isNotEmpty ? _freeStoreTermCtrl.text.trim() : _search.trim(),
     );
   }
 
@@ -1007,7 +1160,7 @@ class _PreviewShellState extends State<PreviewShell>
     if (_loginActive) return;
     setState(() => _loginActive = true);
     final profileDir =
-        '${ConfigStore.defaultDocumentsDir()}${Platform.pathSeparator}steam_login_profile';
+        '$_dataDir${Platform.pathSeparator}steam_login_profile';
     _showToast('🔑 Öffne Steam Mini-Browser – bitte dort einloggen …');
     final res = await SteamMiniBrowserLogin.runLogin(
       profileDir: profileDir,
@@ -1242,7 +1395,7 @@ class _PreviewShellState extends State<PreviewShell>
 
     if (outcome == 'auth_error') {
       final profileDir =
-          '${ConfigStore.defaultDocumentsDir()}${Platform.pathSeparator}steam_login_profile';
+          '$_dataDir${Platform.pathSeparator}steam_login_profile';
       final renewed = await SteamMiniBrowserLogin.refreshCookiesHeadless(
         profileDir: profileDir,
         oldSteamLoginSecure: _userConfig.freeSteamLoginSecure,
@@ -2315,6 +2468,10 @@ class _PreviewShellState extends State<PreviewShell>
                     behavior: HitTestBehavior.opaque,
                     onTapDown: (_) => setState(() => _selectedAppId = g.appid),
                     onDoubleTap: () => _openSteamStore(g.appid),
+                    onSecondaryTapDown: (d) {
+                      setState(() => _selectedAppId = g.appid);
+                      unawaited(_showGameContextMenu(d.globalPosition, g, achievements: false));
+                    },
                     child: Container(
                       decoration: BoxDecoration(
                         color: rowBg,
@@ -2468,6 +2625,7 @@ class _PreviewShellState extends State<PreviewShell>
         final isRunning = g.state == GameRunState.running;
         return GestureDetector(
           onDoubleTap: () => _openSteamStore(g.appid),
+          onSecondaryTapDown: (d) => unawaited(_showGameContextMenu(d.globalPosition, g, achievements: false)),
           child: Container(
             padding: const EdgeInsets.all(10),
             decoration: BoxDecoration(
@@ -2556,6 +2714,7 @@ class _PreviewShellState extends State<PreviewShell>
         final isRunning = g.state == GameRunState.running;
         return GestureDetector(
           onDoubleTap: () => _openSteamStore(g.appid),
+          onSecondaryTapDown: (d) => unawaited(_showGameContextMenu(d.globalPosition, g, achievements: false)),
           child: Container(
             decoration: BoxDecoration(
               color: p.card,
@@ -2752,6 +2911,10 @@ class _PreviewShellState extends State<PreviewShell>
                             behavior: HitTestBehavior.opaque,
                             onTapDown: (_) => setState(() => _selectedAchAppId = g.appid),
                             onDoubleTap: () => _openSteamStore(g.appid),
+                            onSecondaryTapDown: (d) {
+                              setState(() => _selectedAchAppId = g.appid);
+                              unawaited(_showGameContextMenu(d.globalPosition, g, achievements: true));
+                            },
                             child: Container(
                               decoration: BoxDecoration(
                                 color: selected
@@ -3300,6 +3463,41 @@ class _PreviewShellState extends State<PreviewShell>
                               setState(() => _freeSkipOwned = v);
                               _saveUiPref({'free_skip_owned': v});
                             }),
+                            Text('•', style: TextStyle(color: p.muted)),
+                            Tooltip(
+                              message: 'Reihenfolge, in der der Steam Store die Gratis-Titel beim Scan liefert',
+                              child: DropdownButtonHideUnderline(
+                                child: DropdownButton<String>(
+                                  value: _freeStoreSort,
+                                  isDense: true,
+                                  dropdownColor: p.surface,
+                                  style: TextStyle(color: p.text, fontSize: 11),
+                                  items: const [
+                                    DropdownMenuItem(value: '', child: Text('Store: Relevanz')),
+                                    DropdownMenuItem(value: 'Released_DESC', child: Text('Store: Neueste')),
+                                    DropdownMenuItem(value: 'Reviews_DESC', child: Text('Store: Beste Bewertungen')),
+                                  ],
+                                  onChanged: (v) {
+                                    if (v == null) return;
+                                    setState(() => _freeStoreSort = v);
+                                    _saveUiPref({'free_store_sort_by': v});
+                                  },
+                                ),
+                              ),
+                            ),
+                            SizedBox(
+                              width: 170,
+                              height: 30,
+                              child: TextField(
+                                controller: _freeStoreTermCtrl,
+                                style: TextStyle(color: p.text, fontSize: 11.5),
+                                decoration: const InputDecoration(
+                                  isDense: true,
+                                  hintText: 'Store-Suchbegriff (optional)',
+                                ),
+                                onSubmitted: (v) => _saveUiPref({'free_search_term': v.trim()}),
+                              ),
+                            ),
                           ],
                         ),
                       ],
@@ -3376,6 +3574,10 @@ class _PreviewShellState extends State<PreviewShell>
                           return GestureDetector(
                             behavior: HitTestBehavior.opaque,
                             onTapDown: (_) => setState(() => _selectedFreeKey = rowKey),
+                            onSecondaryTapDown: (d) {
+                              setState(() => _selectedFreeKey = rowKey);
+                              unawaited(_showFreeContextMenu(d.globalPosition, pkg));
+                            },
                             onDoubleTap: () => pkg.appid > 0
                                 ? _openSteamStore(pkg.appid)
                                 : _openSteamUrl('https://store.steampowered.com/sub/${pkg.subid}/'),
@@ -3553,6 +3755,8 @@ class _PreviewShellState extends State<PreviewShell>
       'free_only_trading_cards': _freeOnlyTradingCards,
       'free_skip_owned': _freeSkipOwned,
       'free_sort_by': _freeSortBy,
+      'free_store_sort_by': _freeStoreSort,
+      'free_search_term': _freeStoreTermCtrl.text.trim(),
       'free_batch_size': freeBatch.clamp(0, 50),
       'free_cooldown_minutes': freeCool.clamp(1, 180),
       'free_cooldown_probe_enabled': _cooldownProbeEnabled,
@@ -3578,6 +3782,27 @@ class _PreviewShellState extends State<PreviewShell>
     };
 
     await ConfigStore.savePatch(patch);
+    // Data folder switch (pointer file shared with the Python app).
+    final oldDir = ConfigStore.activeDataDir();
+    final customDir = _customDataDirCtrl.text.trim();
+    if (_storageMode == 'custom' && customDir.isEmpty) {
+      _showToast('⚠ Bitte einen Pfad für den eigenen Datenordner eintragen – Speicherort bleibt unverändert.');
+    } else {
+      final newDir = ConfigStore.resolveDirForMode(_storageMode, customDir: customDir);
+      if (newDir != oldDir) {
+        try {
+          final copied = await ConfigStore.migrateDataFiles(newDir, oldDir);
+          await ConfigStore.saveStorageChoice(_storageMode, customDir);
+          await ConfigStore.savePatch(patch, customDir: newDir);
+          _addLog('📁 Datenordner gewechselt: $oldDir → $newDir (${copied.length} Dateien kopiert).');
+          _showToast('📁 Datenordner gewechselt – ${copied.length} Dateien kopiert, Originale bleiben erhalten.');
+        } catch (e) {
+          _showToast('⚠ Datenordner konnte nicht gewechselt werden: $e');
+        }
+      } else {
+        await ConfigStore.saveStorageChoice(_storageMode, customDir);
+      }
+    }
     CoverCache.instance.configure(
       dataDir: _userConfig.dataDirPath,
       mode: _coverCacheMode,
@@ -3651,7 +3876,7 @@ class _PreviewShellState extends State<PreviewShell>
 
   Widget _buildLogView(AppPalette p) {
     final logPath = DebugLogger.instance.file?.path ??
-        '${ConfigStore.defaultDocumentsDir()}${Platform.pathSeparator}steam_idle.log';
+        '$_dataDir${Platform.pathSeparator}steam_idle.log';
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
       child: Column(
@@ -3689,7 +3914,7 @@ class _PreviewShellState extends State<PreviewShell>
                       await DebugLogger.instance.configure(
                         logFilePath: DebugLogger.instance.file!.path,
                         level: entry.$1,
-                        appVersion: '2.4.0',
+                        appVersion: '2.5.0',
                         settingsSummary: _userConfig.formatSafeSummary(),
                         startSession: false,
                       );
@@ -3732,9 +3957,7 @@ class _PreviewShellState extends State<PreviewShell>
                 },
               ),
               OutlinedButton.icon(
-                onPressed: () => _openFolder(_userConfig.dataDirPath.isNotEmpty
-                    ? _userConfig.dataDirPath
-                    : ConfigStore.defaultDocumentsDir()),
+                onPressed: () => _openFolder(_dataDir),
                 style: OutlinedButton.styleFrom(
                   foregroundColor: p.accent,
                   side: BorderSide(color: p.cardBorder),
@@ -3822,9 +4045,7 @@ class _PreviewShellState extends State<PreviewShell>
     final poolColor = totalSlots > 32
         ? p.danger
         : (totalSlots == 32 ? p.warning : p.success);
-    final dataDir = _userConfig.dataDirPath.isNotEmpty
-        ? _userConfig.dataDirPath
-        : ConfigStore.defaultDocumentsDir();
+    final dataDir = _dataDir;
 
     return SingleChildScrollView(
       padding: const EdgeInsets.all(18),
@@ -4063,6 +4284,7 @@ class _PreviewShellState extends State<PreviewShell>
                 Expanded(
                   child: TextField(
                     controller: _apiKeyCtrl,
+                    onChanged: (_) => setState(() {}),
                     obscureText: true,
                     style: TextStyle(color: p.text, fontSize: 12.5),
                     decoration: const InputDecoration(labelText: 'Steam Web API Key (optional – lokal geht auch ohne)', isDense: true),
@@ -4075,6 +4297,22 @@ class _PreviewShellState extends State<PreviewShell>
                     style: TextStyle(color: p.text, fontSize: 12.5),
                     decoration: const InputDecoration(labelText: 'SteamID64 (leer = Auto aus Steam)', isDense: true),
                   ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 6),
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    'Aktiver Modus: ${RunControl.apiModeText(_apiKeyCtrl.text)}',
+                    style: TextStyle(color: p.muted, fontSize: 12),
+                  ),
+                ),
+                TextButton.icon(
+                  onPressed: () => _openCompareModesDialog(p),
+                  icon: Icon(Icons.info_outline_rounded, size: 15, color: p.accent),
+                  label: Text('Vorteile & Nachteile', style: TextStyle(color: p.accent, fontSize: 12)),
                 ),
               ],
             ),
@@ -4132,6 +4370,7 @@ class _PreviewShellState extends State<PreviewShell>
                   ('documents', 'Dokumente (Standard)'),
                   ('appdata', 'AppData'),
                   ('local', 'Portable (Programmordner)'),
+                  ('custom', 'Eigener Ordner …'),
                 ])
                   InkWell(
                     borderRadius: BorderRadius.circular(10),
@@ -4147,6 +4386,24 @@ class _PreviewShellState extends State<PreviewShell>
                     ),
                   ),
               ],
+            ),
+            if (_storageMode == 'custom') ...[
+              const SizedBox(height: 8),
+              TextField(
+                controller: _customDataDirCtrl,
+                style: TextStyle(color: p.text, fontSize: 12.5),
+                decoration: const InputDecoration(
+                  labelText: 'Eigener Datenordner (kompletter Pfad, z. B. D:\\Steam Idle Daten)',
+                  isDense: true,
+                ),
+              ),
+            ],
+            const SizedBox(height: 6),
+            Text(
+              'Aktueller Datenordner: $dataDir\n'
+              'Beim Speichern mit anderem Speicherort werden config.json, Fortschritt, Free-Packages-Verlauf '
+              'und Cache dorthin kopiert (die Originale bleiben erhalten). Gilt auch für die Python-App.',
+              style: TextStyle(color: p.muted, fontSize: 11.5, height: 1.35),
             ),
           ]),
 
@@ -4234,6 +4491,7 @@ class _PreviewShellState extends State<PreviewShell>
                 Expanded(
                   child: TextField(
                     controller: _targetHoursCtrl,
+                    onChanged: (_) => setState(() {}),
                     style: TextStyle(color: p.text, fontSize: 12.5),
                     decoration: const InputDecoration(labelText: 'Ziel-Spielzeit Std. (0 = aus)', isDense: true),
                   ),
@@ -4242,6 +4500,7 @@ class _PreviewShellState extends State<PreviewShell>
                 Expanded(
                   child: TextField(
                     controller: _maxHoursCtrl,
+                    onChanged: (_) => setState(() {}),
                     style: TextStyle(color: p.text, fontSize: 12.5),
                     decoration: const InputDecoration(labelText: 'Max. Std./Durchgang (0 = aus)', isDense: true),
                   ),
@@ -4258,6 +4517,7 @@ class _PreviewShellState extends State<PreviewShell>
                 Expanded(
                   child: TextField(
                     controller: _achMaxCtrl,
+                    onChanged: (_) => setState(() {}),
                     style: TextStyle(color: p.text, fontSize: 12.5),
                     decoration: const InputDecoration(labelText: 'Max. Ach./Spiel (0 = alle)', isDense: true),
                   ),
@@ -4266,11 +4526,29 @@ class _PreviewShellState extends State<PreviewShell>
                 Expanded(
                   child: TextField(
                     controller: _achDelayCtrl,
+                    onChanged: (_) => setState(() {}),
                     style: TextStyle(color: p.text, fontSize: 12.5),
                     decoration: const InputDecoration(labelText: 'Ach.-Verzögerung (Sek.)', isDense: true),
                   ),
                 ),
               ],
+            ),
+            const SizedBox(height: 8),
+            Text(
+              RunControl.playtimeModeText(
+                double.tryParse(_targetHoursCtrl.text.replaceAll(',', '.')) ?? 0,
+                double.tryParse(_maxHoursCtrl.text.replaceAll(',', '.')) ?? 0,
+              ),
+              style: TextStyle(color: p.muted, fontSize: 12),
+            ),
+            const SizedBox(height: 2),
+            Text(
+              RunControl.pacingPreview(
+                _achSlots,
+                int.tryParse(_achMaxCtrl.text.trim()) ?? 0,
+                double.tryParse(_achDelayCtrl.text.replaceAll(',', '.')) ?? 0,
+              ),
+              style: TextStyle(color: p.muted, fontSize: 12),
             ),
             const SizedBox(height: 10),
             Wrap(
@@ -4652,6 +4930,32 @@ class _PreviewShellState extends State<PreviewShell>
     );
   }
 
+  void _openCompareModesDialog(AppPalette p) {
+    showDialog<void>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        backgroundColor: p.surface,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(p.cardRadius),
+          side: BorderSide(color: p.cardBorder),
+        ),
+        title: Text('Lokal-Modus (ohne Key) vs. Steam Web API-Key', style: TextStyle(color: p.text)),
+        content: SizedBox(
+          width: 620,
+          child: SingleChildScrollView(
+            child: Text(RunControl.compareModesText, style: TextStyle(color: p.text, fontSize: 12.5, height: 1.45)),
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(),
+            child: Text('Schließen', style: TextStyle(color: p.accent)),
+          ),
+        ],
+      ),
+    );
+  }
+
   void _openSubIdImportDialog(AppPalette p) {
     final ctrl = TextEditingController();
     showDialog<void>(
@@ -4713,57 +5017,142 @@ class _PreviewShellState extends State<PreviewShell>
     );
   }
 
+  /// Full "Übersprungen" dialog like the Python app: category filter,
+  /// search, unskip, open store page and "retry all rejected".
   void _openSkippedDialog(AppPalette p) {
-    final skipped = _freePackages.where((x) => x.state == FreePkgState.skipped).toList();
+    var category = 'all';
+    var query = '';
     showDialog<void>(
       context: context,
       builder: (ctx) => StatefulBuilder(
-        builder: (ctx, setDlgState) => AlertDialog(
-          backgroundColor: p.surface,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(p.cardRadius),
-            side: BorderSide(color: p.cardBorder),
-          ),
-          title: Text('Übersprungene Pakete (${skipped.length})', style: TextStyle(color: p.text)),
-          content: SizedBox(
-            width: 520,
-            height: 360,
-            child: skipped.isEmpty
-                ? Center(child: Text('Keine übersprungenen Pakete.', style: TextStyle(color: p.muted)))
-                : ListView.builder(
-                    itemCount: skipped.length,
-                    itemBuilder: (_, i) {
-                      final s = skipped[i];
-                      return ListTile(
-                        dense: true,
-                        leading: Icon(Icons.block_rounded, color: p.warning, size: 18),
-                        title: Text(s.name, style: TextStyle(color: p.text, fontWeight: FontWeight.w600, fontSize: 13)),
-                        subtitle: Text(s.detail, style: TextStyle(color: p.muted, fontSize: 11.5)),
-                        trailing: TextButton(
-                          onPressed: () async {
-                            if (_usingRealSteam) {
-                              await FreePackagesService.unskipPackage(_userConfig.dataDirPath, s);
-                            }
-                            setState(() {
-                              s.state = FreePkgState.waiting;
-                              s.detail = 'Entsperrt – bereit';
-                            });
-                            setDlgState(() => skipped.removeAt(i));
-                            _showToast('↻ ${s.name} wieder freigegeben!');
-                          },
-                          child: Text('Entsperren', style: TextStyle(color: p.accent, fontSize: 11.5)),
-                        ),
-                      );
-                    },
-                  ),
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.of(ctx).pop(),
-              child: Text('Schließen', style: TextStyle(color: p.accent)),
+        builder: (ctx, setDlgState) {
+          final all = _freePackages.where((x) => x.state == FreePkgState.skipped).toList();
+          final counts = <String, int>{};
+          for (final x in all) {
+            final c = FreePackagesService.skipCategory(x.detail);
+            counts[c] = (counts[c] ?? 0) + 1;
+          }
+          final q = query.trim().toLowerCase();
+          final shown = all.where((x) {
+            if (category != 'all' && FreePackagesService.skipCategory(x.detail) != category) return false;
+            if (q.isEmpty) return true;
+            return x.name.toLowerCase().contains(q) || '${x.appid}'.contains(q) || '${x.subid}'.contains(q);
+          }).toList();
+          final rejected = all.where((x) => FreePackagesService.skipCategory(x.detail) == 'rejected').toList();
+
+          Widget chip(String key, String label) {
+            final sel = category == key;
+            return ChoiceChip(
+              label: Text(label, style: TextStyle(fontSize: 11.5, color: sel ? p.bg : p.text)),
+              selected: sel,
+              selectedColor: p.accent,
+              backgroundColor: p.card,
+              side: BorderSide(color: p.cardBorder),
+              onSelected: (_) => setDlgState(() => category = key),
+            );
+          }
+
+          Future<void> unskip(PreviewFreePackage s) async {
+            await _unskipFreePackage(s);
+            setDlgState(() {});
+          }
+
+          return AlertDialog(
+            backgroundColor: p.surface,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(p.cardRadius),
+              side: BorderSide(color: p.cardBorder),
             ),
-          ],
-        ),
+            title: Text('Übersprungene Pakete (${all.length})', style: TextStyle(color: p.text)),
+            content: SizedBox(
+              width: 640,
+              height: 460,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Wrap(
+                    spacing: 6,
+                    runSpacing: 6,
+                    children: [
+                      chip('all', 'Alle (${all.length})'),
+                      for (final e in FreePackagesService.skipCategoryLabels.entries)
+                        if ((counts[e.key] ?? 0) > 0) chip(e.key, '${e.value} (${counts[e.key]})'),
+                    ],
+                  ),
+                  const SizedBox(height: 8),
+                  TextField(
+                    style: TextStyle(color: p.text, fontSize: 12.5),
+                    decoration: const InputDecoration(
+                      isDense: true,
+                      prefixIcon: Icon(Icons.search_rounded, size: 18),
+                      hintText: 'Suchen (Name, AppID oder SubID) …',
+                    ),
+                    onChanged: (v) => setDlgState(() => query = v),
+                  ),
+                  const SizedBox(height: 8),
+                  Expanded(
+                    child: shown.isEmpty
+                        ? Center(child: Text('Keine übersprungenen Pakete.', style: TextStyle(color: p.muted)))
+                        : ListView.builder(
+                            itemCount: shown.length,
+                            itemBuilder: (_, i) {
+                              final s = shown[i];
+                              final idTxt = s.appid > 0 ? 'App ${s.appid}' : 'Sub ${s.subid}';
+                              return ListTile(
+                                dense: true,
+                                leading: Icon(Icons.block_rounded, color: p.warning, size: 18),
+                                title: Text(s.name,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: TextStyle(color: p.text, fontWeight: FontWeight.w600, fontSize: 13)),
+                                subtitle: Text('$idTxt • ${s.detail}',
+                                    overflow: TextOverflow.ellipsis,
+                                    style: TextStyle(color: p.muted, fontSize: 11.5)),
+                                trailing: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    IconButton(
+                                      tooltip: 'Steam-Seite öffnen',
+                                      icon: Icon(Icons.public_rounded, size: 17, color: p.accent),
+                                      onPressed: () => s.appid > 0
+                                          ? _openSteamStore(s.appid)
+                                          : _openSteamUrl('https://store.steampowered.com/sub/${s.subid}/'),
+                                    ),
+                                    TextButton(
+                                      onPressed: () => unawaited(unskip(s)),
+                                      child: Text('Entsperren', style: TextStyle(color: p.accent, fontSize: 11.5)),
+                                    ),
+                                  ],
+                                ),
+                              );
+                            },
+                          ),
+                  ),
+                ],
+              ),
+            ),
+            actions: [
+              TextButton.icon(
+                onPressed: rejected.isEmpty
+                    ? null
+                    : () async {
+                        for (final s in rejected) {
+                          await _unskipFreePackage(s, quiet: true);
+                          _freeFailCounts.remove(s.appid > 0 ? 'app:${s.appid}' : 'sub:${s.subid}');
+                        }
+                        setDlgState(() {});
+                        _showToast('↻ ${rejected.length} abgelehnte Pakete werden erneut versucht.');
+                      },
+                icon: Icon(Icons.replay_rounded, size: 16, color: rejected.isEmpty ? p.muted : p.warning),
+                label: Text('Alle Abgelehnten erneut versuchen (${rejected.length})',
+                    style: TextStyle(color: rejected.isEmpty ? p.muted : p.warning)),
+              ),
+              TextButton(
+                onPressed: () => Navigator.of(ctx).pop(),
+                child: Text('Schließen', style: TextStyle(color: p.accent)),
+              ),
+            ],
+          );
+        },
       ),
     );
   }

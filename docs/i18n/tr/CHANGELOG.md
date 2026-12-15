@@ -4,6 +4,16 @@
 
 Bu projedeki tüm önemli değişiklikler bu dosyada belgelenir. Biçim [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) standardını izler ve proje [Anlamsal Sürümleme](https://semver.org/lang/tr/) kullanır.
 
+## [2.5.0] – 2026-12-15
+
+### Eklendi – Flutter: sağ tık menüleri, tam atlananlar listesi, açıklama metinleri, kendi veri klasörü ve mağaza taraması sırası
+- **Sağ tık menüleri** oyun süresi, başarımlar ve Free Packages tablolarında: şimdi idle et / durdur, başarımları şimdi aç (onaylı), kuyruğa geri al, şimdi al, atla / atlamayı kaldır, Steam sayfasını aç, AppID/SubID kopyala.
+- **Python uygulamasındaki gibi atlananlar listesi:** kategoriler (elle, reddedildi, ana oyun eksik, ücretsiz SubID yok, zaten sahip), ada/AppID/SubID'ye göre arama, Steam sayfasını aç, kilidi kaldır ve **Reddedilenlerin hepsini yeniden dene**.
+- **Açıklama metinleri:** etkin kütüphane modu (API anahtarı veya yerel), iki modun **Artıları ve eksileri** penceresi, oyun süresi modu için canlı metin (hedef / tur başına / sonsuz) ve başarım hızı önizlemesi.
+- **Kendi veri klasörü:** depolama yeri seçimi (Belgeler, AppData, Taşınabilir, **kendi klasörü**) artık gerçekten uygulanıyor ve Python uygulamasıyla paylaşılıyor (`location.json`). Değiştirirken ayarlar, ilerleme, Free Packages geçmişi ve önbellek kopyalanır; orijinaller kalır.
+- **Mağaza taraması:** ayrı sıralama (alaka, en yeni, en iyi değerlendirilen) ve isteğe bağlı mağaza arama terimi (`free_search_term`, Python uygulamasıyla aynı anahtar).
+- **Testler:** 8 yeni test (`stage2_test.dart`) ve sağ tık menüsü, atlananlar listesi ile artı/eksi penceresi için arayüz kontrolleri.
+
 ## [2.4.0] – 2026-12-15
 
 ### Düzeltildi – Flutter: yalnızca kaydedilen ayarlar artık gerçekten çalışıyor (pipeline, parti, duraklamalar, bekleme, otomatik yenileme, temizlik) + onaylar, "Listeyi göster" ve "Oturumu test et"

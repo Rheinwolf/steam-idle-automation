@@ -4,6 +4,16 @@
 
 Alle noemenswaardige wijzigingen in dit project worden in dit bestand vastgelegd. Het formaat volgt [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/) en het project gebruikt [Semantic Versioning](https://semver.org/lang/nl/).
 
+## [2.5.0] – 2026-12-15
+
+### Toegevoegd – Flutter: rechtsklikmenu's, volledige lijst overgeslagen, uitlegteksten, eigen gegevensmap en volgorde van de Store-scan
+- **Rechtsklikmenu's** in de tabellen speeltijd, prestaties en Free Packages: nu idlen / stoppen, prestaties nu ontgrendelen (met bevestiging), terug in de wachtrij, nu claimen, overslaan / niet meer overslaan, Steam-pagina openen, AppID/SubID kopiëren.
+- **Lijst overgeslagen zoals in de Python-app:** categorieën (handmatig, geweigerd, basisgame ontbreekt, geen gratis SubID, al in bezit), zoeken op naam/AppID/SubID, Steam-pagina openen, vrijgeven en **Alle geweigerde opnieuw proberen**.
+- **Uitlegteksten:** actieve bibliotheekmodus (API-sleutel of lokaal), venster **Voor- en nadelen** van beide modi, live tekst voor de speeltijdmodus (doel / per ronde / eindeloos) en tempovoorbeeld voor prestaties.
+- **Eigen gegevensmap:** de keuze van de opslaglocatie (Documenten, AppData, Portable, **eigen map**) werkt nu echt en wordt gedeeld met de Python-app (`location.json`). Bij wisselen worden configuratie, voortgang, Free Packages-geschiedenis en cache gekopieerd; de originelen blijven.
+- **Store-scan:** eigen volgorde (relevantie, nieuwste, best beoordeeld) en optionele Store-zoekterm (`free_search_term`, zelfde sleutel als de Python-app).
+- **Tests:** 8 nieuwe tests (`stage2_test.dart`) plus UI-controles voor rechtsklikmenu, lijst overgeslagen en voor-/nadelenvenster.
+
 ## [2.4.0] – 2026-12-15
 
 ### Opgelost – Flutter: instellingen die alleen werden opgeslagen werken nu echt (pipeline, batch, pauzes, stand-by, auto-vernieuwen, opruimen) + bevestigingen, "Lijst tonen" en "Sessie testen"

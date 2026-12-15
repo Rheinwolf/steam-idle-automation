@@ -2,6 +2,16 @@
 
 All notable changes to this project are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [2.5.0] – 2026-12-15
+
+### Added – Flutter: right-click menus, full skipped list, explanation texts, own data folder & Store scan order
+- **Right-click menus** in the playtime, achievements and Free Packages tables: idle now / stop, unlock achievements now (with safety question), put back in the queue, claim now, skip / unskip, open Steam page, copy AppID/SubID.
+- **Skipped list like in the Python app:** category filter (manual, rejected, base game missing, no free SubID, already owned), search by name/AppID/SubID, open Steam page, unskip, and **Retry all rejected**.
+- **Explanation texts:** active library mode (API key or local), **Pros & Cons** dialog of both modes, live text for the playtime mode (target / per pass / endless) and a pacing preview for achievements.
+- **Own data folder:** the storage choice (Documents, AppData, Portable, **own folder**) now really applies and is shared with the Python app (`location.json`). When switching, config, progress, Free Packages history and cache are copied to the new folder; the originals stay.
+- **Store scan:** separate order (relevance, newest, best rated) and an optional Store search term (`free_search_term`, same key as the Python app).
+- **Tests:** 8 new tests (`stage2_test.dart`) plus UI checks for the right-click menu, the skipped list and the pros & cons dialog.
+
 ## [2.4.0] – 2026-12-15
 
 ### Fixed – Flutter: settings that were only saved now really work (pipeline, batch, pauses, standby, auto-refresh, cleanup) + safety questions, "Show list" & "Test session"

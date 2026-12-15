@@ -41,6 +41,7 @@ class FreeScanOptions {
     this.skipOwned = true,
     this.sortBy = 'achievements_desc',
     this.searchTerm = '',
+    this.storeSortBy = '',
   });
 
   final bool includeGames;
@@ -54,6 +55,8 @@ class FreeScanOptions {
   final bool skipOwned;
   final String sortBy;
   final String searchTerm;
+  /// Explicit Store order ('' = derive from the list sort / relevance).
+  final String storeSortBy;
 
   bool get allTypesSelected =>
       includeGames &&
@@ -92,7 +95,7 @@ class FreeScanOptions {
     if (searchTerm.trim().isNotEmpty) {
       params['term'] = searchTerm.trim();
     }
-    final s = sortBy.trim();
+    final s = storeSortBy.trim().isNotEmpty ? storeSortBy.trim() : sortBy.trim();
     if (s == 'Released_DESC' || s == 'appid_desc') {
       params['sort_by'] = 'Released_DESC';
     } else if (s == 'Reviews_DESC') {
@@ -643,6 +646,27 @@ class FreePackagesService {
       }
     } catch (_) {}
   }
+
+  /// Skipped-dialog category from the stored reason text, matching the
+  /// Python app's groups: manual, rejected, base_game, no_free_sub, owned, skipped.
+  static String skipCategory(String detail) {
+    final d = detail.toLowerCase();
+    if (d.contains('manuell') || d.contains('manual')) return 'manual';
+    if (d.contains('abgelehnt') || d.contains('rejected') || d.contains('auto-skip')) return 'rejected';
+    if (d.contains('basisspiel') || d.contains('base game')) return 'base_game';
+    if (d.contains('subid')) return 'no_free_sub';
+    if (d.contains('bibliothek') || d.contains('owned') || d.contains('vorhanden')) return 'owned';
+    return 'skipped';
+  }
+
+  static const Map<String, String> skipCategoryLabels = {
+    'manual': '👤 Manuell übersprungen',
+    'rejected': '✖ Abgelehnt (3×)',
+    'base_game': '🔒 Basisspiel fehlt',
+    'no_free_sub': '– Keine freie SubID',
+    'owned': '● Bereits vorhanden',
+    'skipped': '– Übersprungen',
+  };
 
   /// Parses SubIDs pasted from SteamDB's Free Packages script or plain comma/line lists.
   static List<int> parseSubIdImport(String rawText) {

@@ -4,6 +4,16 @@
 
 Tutte le modifiche rilevanti a questo progetto sono documentate in questo file. Il formato segue [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/) e il progetto usa il [Versionamento Semantico](https://semver.org/lang/it/).
 
+## [2.5.0] – 2026-12-15
+
+### Aggiunto – Flutter: menu contestuali, elenco completo degli ignorati, testi esplicativi, cartella dati propria e ordine della scansione dello Store
+- **Menu tasto destro** nelle tabelle tempo di gioco, obiettivi e Free Packages: avvia / ferma ora, sblocca obiettivi ora (con conferma), rimetti in coda, riscatta ora, ignora / non ignorare più, apri pagina Steam, copia AppID/SubID.
+- **Elenco ignorati come nell'app Python:** categorie (manuale, rifiutato, gioco base mancante, nessun SubID gratuito, già posseduto), ricerca per nome/AppID/SubID, apri pagina Steam, sblocca e **Riprova tutti i rifiutati**.
+- **Testi esplicativi:** modalità libreria attiva (chiave API o locale), finestra **Pro e contro** delle due modalità, testo live per la modalità tempo di gioco (obiettivo / per passaggio / infinito) e anteprima del ritmo degli obiettivi.
+- **Cartella dati propria:** la scelta della posizione (Documenti, AppData, Portable, **cartella propria**) ora funziona davvero ed è condivisa con l'app Python (`location.json`). Al cambio vengono copiati configurazione, progressi, cronologia Free Packages e cache; gli originali restano.
+- **Scansione dello Store:** ordine separato (rilevanza, più recenti, più votati) e termine di ricerca facoltativo (`free_search_term`, stessa chiave dell'app Python).
+- **Test:** 8 nuovi test (`stage2_test.dart`) più controlli dell'interfaccia per menu contestuale, elenco ignorati e finestra pro/contro.
+
 ## [2.4.0] – 2026-12-15
 
 ### Risolto – Flutter: le impostazioni che venivano solo salvate ora funzionano davvero (pipeline, batch, pause, standby, aggiornamento automatico, pulizia) + conferme, «Mostra elenco» e «Verifica sessione»

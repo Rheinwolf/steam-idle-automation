@@ -4,6 +4,16 @@
 
 Wszystkie istotne zmiany w tym projekcie są dokumentowane w tym pliku. Format jest zgodny z [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), a projekt stosuje [wersjonowanie semantyczne](https://semver.org/lang/pl/).
 
+## [2.5.0] – 2026-12-15
+
+### Dodano – Flutter: menu prawego przycisku, pełna lista pominiętych, teksty objaśniające, własny folder danych i kolejność skanu sklepu
+- **Menu prawego przycisku** w tabelach czasu gry, osiągnięć i Free Packages: idluj teraz / zatrzymaj, odblokuj osiągnięcia teraz (z potwierdzeniem), wróć do kolejki, odbierz teraz, pomiń / przestań pomijać, otwórz stronę Steam, kopiuj AppID/SubID.
+- **Lista pominiętych jak w aplikacji Python:** kategorie (ręcznie, odrzucone, brak gry podstawowej, brak darmowego SubID, już posiadane), wyszukiwanie po nazwie/AppID/SubID, otwórz stronę Steam, odblokuj i **Ponów wszystkie odrzucone**.
+- **Teksty objaśniające:** aktywny tryb biblioteki (klucz API lub lokalny), okno **Zalety i wady** obu trybów, tekst na żywo dla trybu czasu gry (cel / na przebieg / bez końca) i podgląd tempa osiągnięć.
+- **Własny folder danych:** wybór lokalizacji (Dokumenty, AppData, Portable, **własny folder**) teraz naprawdę działa i jest wspólny z aplikacją Python (`location.json`). Przy zmianie kopiowane są konfiguracja, postęp, historia Free Packages i pamięć podręczna; oryginały zostają.
+- **Skan sklepu:** osobna kolejność (trafność, najnowsze, najlepiej oceniane) i opcjonalne hasło wyszukiwania (`free_search_term`, ten sam klucz co w aplikacji Python).
+- **Testy:** 8 nowych testów (`stage2_test.dart`) oraz kontrole interfejsu dla menu kontekstowego, listy pominiętych i okna zalet/wad.
+
 ## [2.4.0] – 2026-12-15
 
 ### Poprawiono – Flutter: ustawienia, które były tylko zapisywane, teraz naprawdę działają (pipeline, partia, przerwy, czuwanie, auto-odświeżanie, czyszczenie) + potwierdzenia, „Pokaż listę” i „Sprawdź sesję”
