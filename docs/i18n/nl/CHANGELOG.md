@@ -4,6 +4,13 @@
 
 Alle noemenswaardige wijzigingen in dit project worden in dit bestand vastgelegd. Het formaat volgt [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/) en het project gebruikt [Semantic Versioning](https://semver.org/lang/nl/).
 
+## [2.1.0] – 2026-12-15
+
+### 100 % functiepariteit & volledige regressietestsuite voor Flutter + Dart
+- **Onafhankelijk stoppen + ⏸ Standby + 32-slot-waarschuwing:** `stopOwner()` houdt Speeltijd en Prestaties strikt gescheiden met automatisch ontwaken na 2,5 s.
+- **Volledige lokale VDF-ondersteuning zonder API-key (`appinfo.vdf`, `loginusers.vdf`, `localconfig.vdf`):** echte gamenamen en lokale speeltijden.
+- **Alle 7 Prestaties-sorteringen + complete Free Packages-engine + adaptieve ETA's + 3-niveaus debuglog + Steam-opschoning/herstart + altijd donkere Win11-titelbalk:** willekeurige diepe probe + 3× auto-skip, SteamDB SubID-import, unskip, 24u headless sessievernieuwing, geheimredactie en 12 geautomatiseerde regressietests.
+
 ## [2.0.0] – 2026-12-15
 
 ### Toegevoegd – 100 % Flutter + Dart Native Desktop Edition (`flutter_preview/`)

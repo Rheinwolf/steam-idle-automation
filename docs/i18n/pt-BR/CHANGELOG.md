@@ -4,6 +4,13 @@
 
 Todas as alterações relevantes deste projeto são documentadas neste arquivo. O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o projeto usa [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [2.1.0] – 2026-12-15
+
+### 100 % de paridade de recursos e suíte completa de testes de regressão para Flutter + Dart
+- **Parada independente + ⏸ Standby + aviso de pool 32/32:** `stopOwner()` isola Tempo de jogo e Conquistas, acordando automaticamente após 2,5 s.
+- **Suporte VDF local completo sem chave de API (`appinfo.vdf`, `loginusers.vdf`, `localconfig.vdf`):** nomes reais e tempos locais.
+- **Todas as 7 ordenações de Conquistas + motor completo de Pacotes Grátis + ETA adaptativo + Log de 3 níveis + Limpeza/Reinício do Steam + Barra de título sempre escura no Win11:** sonda aleatória profunda + auto-skip 3×, importação de SubIDs do SteamDB, desbloqueio de pulados, renovação headless 24h, ocultação de segredos e 12 testes de regressão automatizados.
+
 ## [2.0.0] – 2026-12-15
 
 ### Adicionado – Edição Desktop nativa 100 % Flutter + Dart (`flutter_preview/`)

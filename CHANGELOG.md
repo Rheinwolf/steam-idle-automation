@@ -2,6 +2,21 @@
 
 All notable changes to this project are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [2.1.0] – 2026-12-15
+
+### Added & Fixed – 100 % Feature Parity & Full Historical Regression Suite for Flutter + Dart
+- **Independent Playtime & Achievements Stop + ⏸ Standby Mode + 32-Slot Pool Warnings (`scheduler.dart`, `main.dart`):**
+  - Fixed a regression where stopping Achievements could also stop Playtime workers: `NativeWorkerManager.stopOwner('idle' | 'achievements')` strictly isolates both modes while sharing the 32-slot Steam pool, with live 32/32 warnings when no slots remain for real games.
+  - Added automatic **⏸ Standby** mode for both Playtime & Achievements (waking automatically after a 2.5 s license-settle delay when Free Packages pushes a newly claimed game in real time).
+- **Full Local Steam VDF Support Without API Key (`vdf_reader.dart`, `steam_library.dart`):**
+  - Added binary `appinfo.vdf` (v27/v28/v29 with string table) real-name & playable-type parser, `loginusers.vdf` auto-SteamID64 detection, and `localconfig.vdf` local playtime parser (eliminating placeholder `Steam App <id>` entries and bringing full local-mode parity).
+- **All 7 Achievements Orders + `✔ geprüft` + Pacing & Persistence (`main.dart`, `config_store.dart`):**
+  - Added all 7 unlock/display orders (`progress`, `most_achievements`, `least_achievements`, `most_open`, `name_asc`, `name_desc`, `random` + **🔀 Neu mischen**), true `_achSlots`-parallel queue, server-protected `✔ geprüft` rows with 1-click **↻** re-queue, editable `achievements_max`, `achievements_delay_seconds`, `excluded` list, and live `done.json` / `achievements_done.json` persistence + reset button.
+- **Complete Free Packages Engine (`free_packages.dart`, `steam_login.dart`):**
+  - Full paginated `scanAllStorePackages()` with HTTP 429 exponential backoff & `free_cache.json` disk saves, **SteamDB SubID paste import dialog**, **random full-catalog deep sanity probe** (auto-skips clusters of 3× broken/geo-locked packages like *Easy Quiz* without deadlocking cooldown, and resets failed random probes immediately back to `waiting` at their original rank), **Unskip** button inside the Skipped Details modal, and silent **24h headless Mini-Browser cookie auto-renewal** + stale-cookie guard + **Delete Login Profile**.
+- **Adaptive Learning ETAs (`eta.dart`), 3-Level Continuous Debug Log (`debug_log.dart`), Full Steam Cleanup & Restart (`cleanup.dart`), and Win11 Always-Dark Titlebar (`win32_window.cpp`):**
+  - Real adaptive ETAs across all 3 modes (`eta_stats.json`, incl. `∞ (Endlos)` when both limits are `0`), 3-level continuous `steam_idle.log` with blank-line restart dividers & automatic secret redaction, HKCU Steam registry leftover cleanup + **🔄 Restart Steam**, always-dark Windows 11 `DWMWA_CAPTION_COLOR` even when unfocused + 50 ms deferred `WM_CLOSE`, and 12 automated Dart/Flutter regression tests covering every historical bug.
+
 ## [2.0.0] – 2026-12-15
 
 ### Added – Full Flutter + Dart Native Desktop Edition (`flutter_preview/`)

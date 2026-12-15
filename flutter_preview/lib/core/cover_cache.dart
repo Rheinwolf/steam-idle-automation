@@ -35,6 +35,11 @@ class CoverCache {
 
   File? getCachedSync(int appid) => _memoryResolved[appid];
 
+  void close() {
+    _queue.clear();
+    _client.close(force: true);
+  }
+
   Future<File?> fetch(int appid) async {
     if (appid <= 0 || _failed.contains(appid)) return null;
     if (_memoryResolved.containsKey(appid)) return _memoryResolved[appid];

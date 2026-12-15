@@ -4,6 +4,13 @@
 
 本專案的所有重要變更都記錄在此檔案中。格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/)，專案採用[語意化版本](https://semver.org/lang/zh-TW/)。
 
+## [2.1.0] – 2026-12-15
+
+### Flutter + Dart 版 100% 功能對等與完整歷史回歸測試套件
+- **獨立啟停 + ⏸ Standby 待命 + 32 槽位警告：** `stopOwner()` 嚴格隔離時數與成就模式，收到新遊戲後 2.5 秒自動喚醒待命。
+- **免 API Key 完整本機 VDF 支援（`appinfo.vdf`、`loginusers.vdf`、`localconfig.vdf`）：** 讀取真實遊戲名稱與本機遊戲時數。
+- **全部 7 種成就排序 + 完整免費禮包引擎 + 自適應 ETA + 3 級除錯日誌 + Steam 清理/重啟 + Win11 失焦保持深色標題列：** 全目錄隨機深度探測 + 3 次自動跳過、SteamDB SubID 匯入、取消跳過、24 小時無頭自動續簽 Cookie、敏感資訊自動遮罩以及 12 項自動化回歸測試。
+
 ## [2.0.0] – 2026-12-15
 
 ### 新增 – 100% Flutter + Dart 原生桌面版 (`flutter_preview/`)

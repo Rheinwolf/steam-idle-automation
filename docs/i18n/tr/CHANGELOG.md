@@ -4,6 +4,13 @@
 
 Bu projedeki tüm önemli değişiklikler bu dosyada belgelenir. Biçim [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) standardını izler ve proje [Anlamsal Sürümleme](https://semver.org/lang/tr/) kullanır.
 
+## [2.1.0] – 2026-12-15
+
+### Flutter + Dart için %100 Özellik Eşitliği ve Tam Regresyon Test Paketi
+- **Bağımsız Başlat/Durdur + ⏸ Standby + 32/32 Havuz Uyarısı:** `stopOwner()` Oynama Süresi ve Başarımları ayırır, yeni oyun geldiğinde 2,5 sn sonra otomatik uyanır.
+- **API Anahtarı Olmadan Tam Yerel VDF Desteği (`appinfo.vdf`, `loginusers.vdf`, `localconfig.vdf`):** gerçek oyun adları ve yerel süreler.
+- **Tüm 7 Başarım Sıralaması + Tam Ücretsiz Paket Motoru + Uyarlanabilir ETA + 3 Seviyeli Hata Ayıklama Günlüğü + Steam Temizleme/Yeniden Başlatma + Win11 Her Zaman Koyu Başlık Çubuğu:** rastgele derin yoklama + 3× otomatik atlama, SteamDB SubID içe aktarma, atlama kaldırma, 24 saat arka plan oturum yenileme, gizli bilgi maskeleme ve 12 otomatik regresyon testi.
+
 ## [2.0.0] – 2026-12-15
 
 ### Eklendi – %100 Flutter + Dart Yerel Masaüstü Sürümü (`flutter_preview/`)

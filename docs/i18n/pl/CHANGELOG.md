@@ -4,6 +4,13 @@
 
 Wszystkie istotne zmiany w tym projekcie są dokumentowane w tym pliku. Format jest zgodny z [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), a projekt stosuje [wersjonowanie semantyczne](https://semver.org/lang/pl/).
 
+## [2.1.0] – 2026-12-15
+
+### 100 % parytetu funkcji i pełny zestaw testów regresyjnych dla Flutter + Dart
+- **Niezależne zatrzymywanie + ⏸ Standby + ostrzeżenie puli 32/32:** `stopOwner()` oddziela Czas gry od Osiągnięć, z automatycznym wybudzaniem po 2,5 s.
+- **Pełna obsługa lokalnych plików VDF bez klucza API (`appinfo.vdf`, `loginusers.vdf`, `localconfig.vdf`):** prawdziwe nazwy gier i lokalny czas gry.
+- **Wszystkie 7 sortowań Osiągnięć + kompletny silnik Darmowych pakietów + adaptacyjne ETA + 3-poziomowy dziennik debugowania + czyszczenie/restart Steam + zawsze ciemny pasek tytułu Win11:** losowa głęboka sonda + 3× auto-skip, import SubID ze SteamDB, odblokowywanie pominiętych, odświeżanie sesji 24h, maskowanie sekretów i 12 automatycznych testów regresyjnych.
+
 ## [2.0.0] – 2026-12-15
 
 ### Dodano – Natywna edycja desktopowa 100 % Flutter + Dart (`flutter_preview/`)

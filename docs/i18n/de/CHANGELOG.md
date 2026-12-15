@@ -4,6 +4,14 @@
 
 Alle wichtigen Änderungen an diesem Projekt werden in dieser Datei dokumentiert. Das Format folgt [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), und das Projekt verwendet [Semantic Versioning](https://semver.org/lang/de/).
 
+## [2.1.0] – 2026-12-15
+
+### 100 % Feature-Parität & vollständige Regression-Testsuite für Flutter + Dart
+- **Unabhängiges Start/Stop + ⏸ Standby + 32-Slot-Pool-Warnung (`scheduler.dart`, `main.dart`):** Behoben, dass Stoppen von Achievements laufende Spielzeit-Worker beenden konnte (`stopOwner('idle' | 'achievements')`), inkl. automatischem **⏸ Standby** mit 2,5-s-Lizenz-Aufwachen bei Echtzeit-Übergabe und 32/32-Pool-Warnung.
+- **Voller lokaler Steam-VDF-Support ohne API-Key (`vdf_reader.dart`):** Binärer `appinfo.vdf`-Parser (v27/v28/v29 inkl. String-Table) für echte Spielnamen & Typfilter, `loginusers.vdf` Auto-SteamID64 und `localconfig.vdf` lokale Spielzeiten.
+- **Alle 7 Achievement-Sortierungen + `✔ geprüft` + Pacing & Persistenz:** Inkl. **🔀 Neu mischen**, echtem `_achSlots`-Parallelbetrieb, **↻ Erneut prüfen**, einstellbarem `achievements_max`, `achievements_delay_seconds`, `excluded`-Liste sowie `done.json`/`achievements_done.json`-Speicherung + Reset.
+- **Komplette Free-Packages-Engine + ETAs + 3-Stufen-Debug-Log + Steam-Cleanup/Neustart + Immer-dunkle Win11-Titelleiste:** Vollständiger Store-Scan mit 429-Backoff, **SteamDB SubID-Import**, zufälliger Deep-Sanity-Probe (3× Auto-Skip ohne Cooldown-Deadlock + sofortiger Reset fehlgeschlagener Random-Probes), **Entsperren** im Übersprungen-Dialog, automatische 24h-Headless-Session-Erneuerung, adaptive ETAs (`eta.dart`, inkl. `∞ (Endlos)`), 3-Stufen-Dauerlog mit Geheimnis-Schwärzung (`debug_log.dart`), HKCU-Registry-Cleanup + **🔄 Steam neu starten**, immer-dunkle Windows-11-Titelleiste (`DWMWA_CAPTION_COLOR`) + 50 ms verzögertes `WM_CLOSE` und 12 automatisierte Dart/Flutter-Regressionstests.
+
 ## [2.0.0] – 2026-12-15
 
 ### Neu – 100 % Flutter + Dart Native Desktop Edition (`flutter_preview/`)
