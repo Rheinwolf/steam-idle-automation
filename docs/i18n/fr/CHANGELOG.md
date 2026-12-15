@@ -4,6 +4,13 @@
 
 Toutes les modifications notables de ce projet sont documentées dans ce fichier. Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le projet utilise le [versionnage sémantique](https://semver.org/lang/fr/).
 
+## [2.1.0] – 2026-12-15
+
+### Parité fonctionnelle 100 % et suite complète de tests de régression pour Flutter + Dart
+- **Arrêt indépendant Playtime/Achievements + ⏸ Standby + alerte pool 32/32 :** `stopOwner()` isole strictement les deux modes avec réveil automatique après 2,5 s.
+- **Support VDF local complet sans clé API (`appinfo.vdf`, `loginusers.vdf`, `localconfig.vdf`) :** vrais noms de jeux et temps locaux.
+- **Les 7 tris des Succès + moteur Free Packages complet + ETA adaptatifs + Journal 3 niveaux + Nettoyage/Redémarrage Steam + Barre de titre Win11 toujours sombre :** sonde aléatoire anti-blocage, auto-skip 3×, import SubID SteamDB, réactivation des ignorés, renouvellement headless 24h, masquage des secrets et 12 tests de régression automatisés.
+
 ## [2.0.0] – 2026-12-15
 
 ### Ajouté – Édition Desktop native 100 % Flutter + Dart (`flutter_preview/`)

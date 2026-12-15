@@ -16,6 +16,7 @@ class PreviewGame {
     this.state = GameRunState.queued,
     this.isFree = false,
     this.justAddedRealtime = false,
+    this.achCheckedProtected = false,
   });
 
   final int appid;
@@ -27,6 +28,7 @@ class PreviewGame {
   GameRunState state;
   final bool isFree;
   bool justAddedRealtime;
+  bool achCheckedProtected;
 
   String get headerUrl =>
       'https://cdn.cloudflare.steamstatic.com/steam/apps/$appid/header.jpg';

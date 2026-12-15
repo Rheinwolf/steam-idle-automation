@@ -54,24 +54,53 @@ class SteamLibraryService {
       byId.putIfAbsent(g.appid, () => g);
     }
 
-    // 3. Local Steam packageinfo.vdf (adds any extra owned/free licenses cached locally)
+    // 3. Local Steam packageinfo.vdf + appinfo.vdf + localconfig.vdf (real names & playtimes!)
     final steamDir = await _findSteamDir(cfg.steamPath);
     if (steamDir != null) {
+      final sid = cfg.steamId.isNotEmpty
+          ? cfg.steamId
+          : (await SteamVdfReader.detectSteamId64(steamDir) ?? '');
+      final localPlaytimes =
+          sid.isNotEmpty ? await SteamVdfReader.readLocalPlaytimes(steamDir, sid) : <int, double>{};
+
+      // Update any existing games with higher local playtime if Web API wasn't used
+      if (!usedWebApi && localPlaytimes.isNotEmpty) {
+        for (final g in byId.values) {
+          final lp = localPlaytimes[g.appid];
+          if (lp != null && lp > g.playtimeMinutes) {
+            g.playtimeMinutes = lp;
+          }
+        }
+      }
+
       final pkg = await SteamVdfReader.readPackageInfo(steamDir);
-      for (final aid in pkg.appIds) {
-        if (_systemAppIds.contains(aid) || byId.containsKey(aid)) continue;
-        byId[aid] = PreviewGame(
-          appid: aid,
-          name: 'Steam App $aid',
-          playtimeMinutes: 0,
-          targetMinutes: cfg.targetMinutes,
-          achUnlocked: 0,
-          achTotal: -1,
-          isFree: true,
-          state: cfg.excluded.contains(aid)
-              ? GameRunState.excluded
-              : (userState.doneAppIds.contains(aid) ? GameRunState.done : GameRunState.queued),
-        );
+      final missingIds = pkg.appIds
+          .where((aid) => !_systemAppIds.contains(aid) && !byId.containsKey(aid))
+          .toSet();
+      if (missingIds.isNotEmpty) {
+        final metas = await SteamVdfReader.readAppInfo(steamDir, onlyAppIds: missingIds);
+        for (final aid in missingIds) {
+          final meta = metas[aid];
+          // Skip non-playable DLC/music/video entries when appinfo knows the type
+          if (meta == null || !SteamVdfReader.playableTypes.contains(meta.type)) continue;
+          if (_systemNameRe.hasMatch(meta.name)) continue;
+          final pt = localPlaytimes[aid] ?? 0.0;
+          final isExcluded = cfg.excluded.contains(aid);
+          final isDone = userState.doneAppIds.contains(aid) ||
+              (cfg.skipAboveHours > 0 && pt >= cfg.skipAboveHours * 60.0);
+          byId[aid] = PreviewGame(
+            appid: aid,
+            name: meta.name,
+            playtimeMinutes: pt,
+            targetMinutes: cfg.targetMinutes,
+            achUnlocked: 0,
+            achTotal: -1,
+            isFree: true,
+            state: isExcluded
+                ? GameRunState.excluded
+                : (isDone ? GameRunState.done : GameRunState.queued),
+          );
+        }
       }
     }
 

@@ -2,7 +2,8 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
-/// Shared 32-slot Steam process pool (matches Steam's 32 concurrent-app limit).
+/// Shared 32-slot Steam process pool enforcing Steam's 32 concurrent-app limit
+/// across independent Playtime (`idle`) and Achievements (`achievements`) runners.
 class SteamSlotPool {
   SteamSlotPool({this.maxSlots = 32});
 
@@ -12,6 +13,9 @@ class SteamSlotPool {
   int get activeCount => _active.length;
   int get freeSlots => (maxSlots - _active.length).clamp(0, maxSlots);
   bool isRunning(int appid) => _active.containsKey(appid);
+  String? ownerOf(int appid) => _active[appid];
+
+  int activeForOwner(String owner) => _active.values.where((v) => v == owner).length;
 
   bool tryAcquire(int appid, String owner) {
     if (_active.containsKey(appid) || _active.length >= maxSlots) return false;
@@ -27,16 +31,21 @@ class SteamSlotPool {
 class ActiveWorkerJob {
   ActiveWorkerJob({
     required this.appid,
+    required this.owner,
     required this.process,
     required this.stopFile,
+    required this.startedAt,
   });
 
   final int appid;
+  final String owner; // 'idle' | 'achievements'
   final Process process;
   final File stopFile;
+  final DateTime startedAt;
 }
 
 /// Manages real native `steam_worker.exe` OS processes (1 process per Steam AppID).
+/// Strictly isolates `idle` and `achievements` so stopping one NEVER stops the other.
 class NativeWorkerManager {
   NativeWorkerManager({
     required this.pool,
@@ -44,12 +53,15 @@ class NativeWorkerManager {
   });
 
   final SteamSlotPool pool;
-  final void Function(int appid, String status, String detail) onStatus;
+  final void Function(int appid, String owner, String status, String detail) onStatus;
   final Map<int, ActiveWorkerJob> _jobs = {};
   Directory? _stopDir;
 
   bool get hasRunning => _jobs.isNotEmpty;
-  Set<int> get runningAppIds => _jobs.keys.toSet();
+  bool hasRunningForOwner(String owner) => _jobs.values.any((j) => j.owner == owner);
+  int activeCountForOwner(String owner) => _jobs.values.where((j) => j.owner == owner).length;
+  Set<int> runningAppIdsForOwner(String owner) =>
+      _jobs.values.where((j) => j.owner == owner).map((j) => j.appid).toSet();
 
   static String? findWorkerExe() {
     final dir = File(Platform.resolvedExecutable).parent.path;
@@ -66,6 +78,7 @@ class NativeWorkerManager {
     int achievementsMax = 0,
     double achievementsDelay = 1.0,
     void Function(int appid, int unlocked, int total)? onAchProgress,
+    void Function(int appid, int newlyUnlocked, int unlocked, int total, double elapsedSec)? onAchDone,
   }) async {
     final workerExe = findWorkerExe();
     if (workerExe == null) return false;
@@ -103,28 +116,47 @@ class NativeWorkerManager {
         runInShell: false,
       );
 
-      final job = ActiveWorkerJob(appid: appid, process: proc, stopFile: stopFile);
+      final job = ActiveWorkerJob(
+        appid: appid,
+        owner: owner,
+        process: proc,
+        stopFile: stopFile,
+        startedAt: DateTime.now(),
+      );
       _jobs[appid] = job;
 
-      proc.stdout.transform(utf8.decoder).transform(const LineSplitter()).listen((line) {
+      // Use allowMalformed UTF-8 decoding so non-ASCII/Japanese/emoji game output never crashes!
+      proc.stdout
+          .transform(const Utf8Decoder(allowMalformed: true))
+          .transform(const LineSplitter())
+          .listen((line) {
         if (line.startsWith('STATUS running')) {
-          onStatus(appid, 'running', achievementsOnly ? 'Achievements aktiv' : 'Steamworks aktiv');
-        } else if (line.startsWith('ACH_PROGRESS ') || line.startsWith('ACH_DONE ')) {
+          onStatus(appid, owner, 'running', achievementsOnly ? 'Achievements aktiv' : 'Steamworks aktiv');
+        } else if (line.startsWith('ACH_PROGRESS ')) {
           final parts = line.split(' ');
           if (parts.length >= 2) {
             final nums = parts[1].split('/');
             if (nums.length == 2) {
-              final u = int.tryParse(nums[0]) ?? 0;
-              final t = int.tryParse(nums[1]) ?? 0;
-              onAchProgress?.call(appid, u, t);
-            } else if (nums.length == 3) {
-              final u = int.tryParse(nums[1]) ?? 0;
-              final t = int.tryParse(nums[2]) ?? 0;
-              onAchProgress?.call(appid, u, t);
+              onAchProgress?.call(appid, int.tryParse(nums[0]) ?? 0, int.tryParse(nums[1]) ?? 0);
+            }
+          }
+        } else if (line.startsWith('ACH_DONE ')) {
+          final parts = line.split(' ');
+          if (parts.length >= 2) {
+            final nums = parts[1].split('/');
+            if (nums.length == 3) {
+              final elapsed = DateTime.now().difference(job.startedAt).inMilliseconds / 1000.0;
+              onAchDone?.call(
+                appid,
+                int.tryParse(nums[0]) ?? 0,
+                int.tryParse(nums[1]) ?? 0,
+                int.tryParse(nums[2]) ?? 0,
+                elapsed,
+              );
             }
           }
         } else if (line.startsWith('ERROR ')) {
-          onStatus(appid, 'error', line.substring(6));
+          onStatus(appid, owner, 'error', line.substring(6));
         }
       });
 
@@ -134,13 +166,13 @@ class NativeWorkerManager {
         try {
           if (stopFile.existsSync()) stopFile.deleteSync();
         } catch (_) {}
-        onStatus(appid, code == 0 ? 'finished' : 'error', 'exit=$code');
+        onStatus(appid, owner, code == 0 ? 'finished' : 'error', 'exit=$code');
       }));
 
       return true;
     } catch (e) {
       pool.release(appid);
-      onStatus(appid, 'error', '$e');
+      onStatus(appid, owner, 'error', '$e');
       return false;
     }
   }
@@ -156,6 +188,15 @@ class NativeWorkerManager {
         job.process.kill();
       }
     });
+  }
+
+  /// Stops ONLY workers belonging to [owner] (`'idle'` or `'achievements'`),
+  /// leaving the other mode running untouched!
+  Future<void> stopOwner(String owner) async {
+    final ids = _jobs.values.where((j) => j.owner == owner).map((j) => j.appid).toList();
+    for (final id in ids) {
+      await stopGame(id);
+    }
   }
 
   Future<void> stopAll() async {
