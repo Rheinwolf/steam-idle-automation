@@ -4,6 +4,13 @@
 
 Alle noemenswaardige wijzigingen in dit project worden in dit bestand vastgelegd. Het formaat volgt [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/) en het project gebruikt [Semantic Versioning](https://semver.org/lang/nl/).
 
+## [2.2.0] – 2026-12-15
+
+### Toegevoegd – Cover-cache in Documenten, volledige debuglog, alle oude instellingen & Flutter Windows-installer
+- **Persistente Steam-covercache in `Documents/Steam Idle Automation/cover_cache/`:** 3 modi (**Uit** · **Alleen eigen spellen** · **Alles incl. Gratis pakketten**), live statistieken en knop **🔄 Vastgelopen afbeeldingen vernieuwen**.
+- **Volledige 3-niveaus debuglog (`debug_log.dart`):** globale crash-hooks met geheimredactie, instellingensamenvatting in header, **DEBUG in venster**-schakelaar, map openen & kopiëren.
+- **100 % pariteit met alle oude instellingen + geautomatiseerde Flutter Windows-installer (`flutter-setup.exe`) & Portable ZIP in GitHub Releases.**
+
 ## [2.1.0] – 2026-12-15
 
 ### 100 % functiepariteit & volledige regressietestsuite voor Flutter + Dart

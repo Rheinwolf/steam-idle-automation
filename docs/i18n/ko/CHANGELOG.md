@@ -4,6 +4,13 @@
 
 이 프로젝트의 주요 변경 사항은 모두 이 파일에 기록됩니다. 형식은 [Keep a Changelog](https://keepachangelog.com/ko/1.1.0/)를 따르며, 프로젝트는 [유의적 버전](https://semver.org/lang/ko/)을 사용합니다.
 
+## [2.2.0] – 2026-12-15
+
+### 추가 – 문서 폴더 커버 캐시, 완전한 디버그 로그, 모든 기존 설정 및 Flutter Windows 설치 관리자
+- **`Documents/Steam Idle Automation/cover_cache/` 영구 커버 캐시:** 3가지 모드(**끄기** · **보유 게임만** · **무료 패키지 포함 전체**), 실시간 통계, 멈춘 이미지를 다시 불러오는 **🔄 이미지 캐시 새로고침** 버튼 제공.
+- **완전한 3단계 디버그 로그 (`debug_log.dart`):** 비밀 마스킹이 적용된 전역 크래시 훅, 설정 요약 헤더, **창에 DEBUG 표시** 토글, 폴더 열기 및 복사 기능.
+- **기존 앱의 모든 설정 100% 이전 + 공식 앱 아이콘 및 GitHub Releases 자동 Flutter Windows 설치 관리자(`flutter-setup.exe`)·포터블 ZIP.**
+
 ## [2.1.0] – 2026-12-15
 
 ### Flutter + Dart 에디션 100% 기능 동등성 및 전체 회귀 테스트

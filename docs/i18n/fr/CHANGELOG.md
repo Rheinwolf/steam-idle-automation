@@ -4,6 +4,13 @@
 
 Toutes les modifications notables de ce projet sont documentées dans ce fichier. Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le projet utilise le [versionnage sémantique](https://semver.org/lang/fr/).
 
+## [2.2.0] – 2026-12-15
+
+### Ajouté – Cache d'images dans Documents, journal de débogage complet, tous les paramètres et installeur Windows Flutter
+- **Cache persistant des jaquettes dans `Documents/Steam Idle Automation/cover_cache/` :** 3 modes (**Désactivé** · **Jeux possédés uniquement** · **Tous incl. Paquets gratuits**), statistiques en direct et bouton **🔄 Actualiser les images bloquées**.
+- **Journal de débogage complet à 3 niveaux (`debug_log.dart`) :** hooks globaux de crash avec masquage des secrets, résumé des paramètres en en-tête, bascule **DEBUG dans la fenêtre**, ouverture du dossier et copie.
+- **Parité 100 % avec tous les réglages classiques + installeur Windows (`flutter-setup.exe`) et ZIP portable automatisés dans GitHub Releases.**
+
 ## [2.1.0] – 2026-12-15
 
 ### Parité fonctionnelle 100 % et suite complète de tests de régression pour Flutter + Dart

@@ -1,62 +1,141 @@
 import 'dart:convert';
 import 'dart:io';
 
-/// Shared settings & progress reader compatible with v1.2.1's
-/// `Documents/Steam Idle Automation` folder (never overwrites user config in preview).
+/// Shared settings & progress store 100 % compatible with v1.x's
+/// `Documents/Steam Idle Automation/config.json` (+ all new Flutter/Dart v2.2 settings).
 class AppConfig {
   const AppConfig({
+    // Steam & Account
     this.apiKey = '',
     this.steamId = '',
     this.steamPath = '',
+    this.testAppId = 480,
+    this.language = '',
+    // Library & Filters
+    this.includeGames = true,
+    this.includeFree = true,
+    this.includeApps = true,
+    this.includeExtra = true,
+    this.extraAppIds = const [],
+    this.nameFilter = '',
+    this.excluded = const {},
+    // Playtime
     this.hoursPerGame = 12.0,
-    this.skipAboveHours = 0.0,
+    this.skipAboveHours = 100.0,
     this.maxParallel = 30,
+    this.watchForNewGames = true,
+    this.autoRefreshMinutes = 3,
+    this.cleanupSteamLeftovers = true,
+    // Achievements
     this.achievementsMaxParallel = 1,
     this.achievementsMax = 0,
     this.achievementsDelaySeconds = 1.0,
     this.achievementsOrder = 'progress',
-    this.freeSessionId = '',
-    this.freeSteamLoginSecure = '',
+    // Free Packages Discovery & Pipeline
+    this.freeIncludeGames = true,
+    this.freeIncludeDemos = false,
+    this.freeIncludeDlc = true,
+    this.freeIncludeSoftware = true,
+    this.freeIncludeSoundtracks = false,
+    this.freeIncludeMods = false,
+    this.freeOnlyAchievements = true,
+    this.freeOnlyTradingCards = false,
+    this.freeSkipOwned = true,
+    this.freeSortBy = 'achievements_desc',
+    this.freeBatchSize = 0,
+    this.freeCooldownMinutes = 61,
     this.freeCooldownProbeEnabled = true,
     this.freeCooldownProbeSeconds = 60,
     this.freeMaxItemRejections = 3,
+    this.freeRequestDelay = 1.5,
+    this.freeSaveCookies = false,
+    this.freeSessionId = '',
+    this.freeSteamLoginSecure = '',
+    this.pipelineClaim = true,
+    this.pipelineReload = true,
+    this.pipelineAchievements = true,
+    this.pipelinePlaytime = true,
+    this.pipelineLoop = true,
+    // Cover Cache & Debug Log
+    this.coverCacheMode = 'owned', // 'off' | 'owned' | 'all'
+    this.debugLogLevel = 'important', // 'off' | 'important' | 'all'
+    this.debugShowInWindow = false,
+    // Flutter UI & Gaming Extras
     this.uiTheme = 'steamNeon',
     this.uiOsdSafe = false,
     this.uiOsdSidebarPad = 240.0,
     this.uiOsdMainPad = 140.0,
     this.uiAmbientEnabled = true,
-    this.debugLogLevel = 'important',
-    this.watchForNewGames = true,
-    this.excluded = const {},
+    // Storage
+    this.storageMode = 'documents', // 'documents' | 'appdata' | 'local' | 'custom'
     this.dataDirPath = '',
   });
 
   final String apiKey;
   final String steamId;
   final String steamPath;
+  final int testAppId;
+  final String language;
+
+  final bool includeGames;
+  final bool includeFree;
+  final bool includeApps;
+  final bool includeExtra;
+  final List<int> extraAppIds;
+  final String nameFilter;
+  final Set<int> excluded;
+
   final double hoursPerGame;
   final double skipAboveHours;
   final int maxParallel;
+  final bool watchForNewGames;
+  final int autoRefreshMinutes;
+  final bool cleanupSteamLeftovers;
+
   final int achievementsMaxParallel;
   final int achievementsMax;
   final double achievementsDelaySeconds;
   final String achievementsOrder;
-  final String freeSessionId;
-  final String freeSteamLoginSecure;
+
+  final bool freeIncludeGames;
+  final bool freeIncludeDemos;
+  final bool freeIncludeDlc;
+  final bool freeIncludeSoftware;
+  final bool freeIncludeSoundtracks;
+  final bool freeIncludeMods;
+  final bool freeOnlyAchievements;
+  final bool freeOnlyTradingCards;
+  final bool freeSkipOwned;
+  final String freeSortBy;
+  final int freeBatchSize;
+  final int freeCooldownMinutes;
   final bool freeCooldownProbeEnabled;
   final int freeCooldownProbeSeconds;
   final int freeMaxItemRejections;
+  final double freeRequestDelay;
+  final bool freeSaveCookies;
+  final String freeSessionId;
+  final String freeSteamLoginSecure;
+  final bool pipelineClaim;
+  final bool pipelineReload;
+  final bool pipelineAchievements;
+  final bool pipelinePlaytime;
+  final bool pipelineLoop;
+
+  final String coverCacheMode;
+  final String debugLogLevel;
+  final bool debugShowInWindow;
+
   final String uiTheme;
   final bool uiOsdSafe;
   final double uiOsdSidebarPad;
   final double uiOsdMainPad;
   final bool uiAmbientEnabled;
-  final String debugLogLevel;
-  final bool watchForNewGames;
-  final Set<int> excluded;
+
+  final String storageMode;
   final String dataDirPath;
 
-  bool get hasWebApi => apiKey.trim().isNotEmpty && steamId.trim().isNotEmpty;
+  bool get hasWebApi => apiKey.trim().length == 32 && steamId.trim().isNotEmpty;
   bool get hasFreeSession =>
       freeSessionId.trim().isNotEmpty && freeSteamLoginSecure.trim().isNotEmpty;
 
@@ -65,6 +144,18 @@ class AppConfig {
     if (hoursPerGame > 0) return hoursPerGame * 60.0;
     return 720.0;
   }
+
+  /// Safe non-secret summary string for the continuous debug log session header.
+  String formatSafeSummary() =>
+      'api_key=${apiKey.isNotEmpty ? "set(len=${apiKey.length})" : "none"} '
+      'steam_id=${steamId.isNotEmpty ? steamId : "auto"} '
+      'pool=${maxParallel}idle+${achievementsMaxParallel}ach '
+      'hours_per_game=$hoursPerGame skip_above=$skipAboveHours '
+      'ach_max=$achievementsMax ach_delay=${achievementsDelaySeconds}s ach_order=$achievementsOrder '
+      'standby=$watchForNewGames auto_refresh=${autoRefreshMinutes}m cleanup=$cleanupSteamLeftovers '
+      'cover_cache=$coverCacheMode free_session=${hasFreeSession ? "set" : "none"} '
+      'probe=$freeCooldownProbeEnabled/${freeCooldownProbeSeconds}s max_rej=$freeMaxItemRejections '
+      'theme=$uiTheme osd_safe=$uiOsdSafe';
 }
 
 class LoadedUserState {
@@ -86,8 +177,37 @@ class ConfigStore {
     return '$home${Platform.pathSeparator}Documents${Platform.pathSeparator}Steam Idle Automation';
   }
 
-  static Future<LoadedUserState> loadReadOnly() async {
-    final dirPath = defaultDocumentsDir();
+  static String appDataDir() {
+    final appData = Platform.environment['APPDATA'] ?? '';
+    if (appData.isNotEmpty) {
+      return '$appData${Platform.pathSeparator}Steam Idle Automation';
+    }
+    return defaultDocumentsDir();
+  }
+
+  static String portableDir() {
+    final exeDir = File(Platform.resolvedExecutable).parent.path;
+    return '$exeDir${Platform.pathSeparator}data_config';
+  }
+
+  static String resolveDirForMode(String mode, {String customDir = ''}) {
+    switch (mode) {
+      case 'appdata':
+        return appDataDir();
+      case 'local':
+        return portableDir();
+      case 'custom':
+        if (customDir.trim().isNotEmpty) return customDir.trim();
+        return defaultDocumentsDir();
+      default:
+        return defaultDocumentsDir();
+    }
+  }
+
+  static Future<LoadedUserState> loadReadOnly({String? overrideDir}) async {
+    final dirPath = (overrideDir != null && overrideDir.isNotEmpty)
+        ? overrideDir
+        : defaultDocumentsDir();
     final cfgFile = File('$dirPath${Platform.pathSeparator}config.json');
     final doneFile = File('$dirPath${Platform.pathSeparator}done.json');
     final achDoneFile = File('$dirPath${Platform.pathSeparator}achievements_done.json');
@@ -97,44 +217,70 @@ class ConfigStore {
       try {
         final raw = jsonDecode(await cfgFile.readAsString());
         if (raw is Map<String, dynamic>) {
-          final excl = <int>{};
-          final rawExcl = raw['excluded'];
-          if (rawExcl is List) {
-            for (final v in rawExcl) {
-              final id = int.tryParse(v.toString());
-              if (id != null) excl.add(id);
-            }
-          }
+          final excl = _parseIntList(raw['excluded']).toSet();
+          final extra = _parseIntList(raw['extra_appids']);
+          final ccMode = _normalizeCoverCacheMode(raw['cover_cache_mode']);
           config = AppConfig(
             apiKey: (raw['api_key'] ?? '').toString().trim(),
             steamId: (raw['steam_id'] ?? '').toString().trim(),
             steamPath: (raw['steam_path'] ?? '').toString().trim(),
-            hoursPerGame: _toDouble(raw['hours_per_game'], 12.0),
-            skipAboveHours: _toDouble(raw['skip_above_hours'], 0.0),
+            testAppId: _toInt(raw['test_appid'], 480).clamp(1, 99999999),
+            language: (raw['language'] ?? '').toString().trim(),
+            includeGames: raw['include_games'] != false,
+            includeFree: raw['include_free'] != false,
+            includeApps: raw['include_apps'] != false,
+            includeExtra: raw['include_extra'] != false,
+            extraAppIds: extra,
+            nameFilter: (raw['name_filter'] ?? '').toString(),
+            excluded: excl,
+            hoursPerGame: _toDouble(raw['hours_per_game'], 12.0).clamp(0.0, 10000.0),
+            skipAboveHours: _toDouble(raw['skip_above_hours'], 100.0).clamp(0.0, 100000.0),
             maxParallel: _toInt(raw['max_parallel'], 30).clamp(1, 32),
+            watchForNewGames: raw['watch_for_new_games'] != false,
+            autoRefreshMinutes: _toInt(raw['auto_refresh_minutes'], 3).clamp(0, 1440),
+            cleanupSteamLeftovers: raw['cleanup_steam_leftovers'] != false,
             achievementsMaxParallel: _toInt(raw['achievements_max_parallel'], 1).clamp(1, 32),
             achievementsMax: _toInt(raw['achievements_max'], 0).clamp(0, 10000),
-            achievementsDelaySeconds: _toDouble(raw['achievements_delay_seconds'], 1.0).clamp(0.0, 600.0),
+            achievementsDelaySeconds:
+                _toDouble(raw['achievements_delay_seconds'], 1.0).clamp(0.0, 600.0),
             achievementsOrder: (raw['achievements_order'] ?? 'progress').toString(),
-            freeSessionId: (raw['free_sessionid'] ?? '').toString().trim(),
-            freeSteamLoginSecure: (raw['free_steam_login_secure'] ?? '').toString().trim(),
+            freeIncludeGames: raw['free_include_games'] != false,
+            freeIncludeDemos: raw['free_include_demos'] == true,
+            freeIncludeDlc: raw['free_include_dlc'] != false,
+            freeIncludeSoftware: raw['free_include_software'] != false,
+            freeIncludeSoundtracks: raw['free_include_soundtracks'] == true,
+            freeIncludeMods: raw['free_include_mods'] == true,
+            freeOnlyAchievements: raw['free_only_achievements'] != false,
+            freeOnlyTradingCards: raw['free_only_trading_cards'] == true,
+            freeSkipOwned: raw['free_skip_owned'] != false,
+            freeSortBy: (raw['free_sort_by'] ?? 'achievements_desc').toString(),
+            freeBatchSize: _toInt(raw['free_batch_size'], 0).clamp(0, 50),
+            freeCooldownMinutes: _toInt(raw['free_cooldown_minutes'], 61).clamp(1, 180),
             freeCooldownProbeEnabled: raw['free_cooldown_probe_enabled'] != false,
             freeCooldownProbeSeconds: _toInt(raw['free_cooldown_probe_seconds'], 60).clamp(15, 600),
-            freeMaxItemRejections: _toInt(raw['free_max_item_rejections'], 3).clamp(1, 10),
+            freeMaxItemRejections: _toInt(raw['free_max_item_rejections'], 3).clamp(0, 20),
+            freeRequestDelay: _toDouble(raw['free_request_delay'], 1.5).clamp(0.2, 30.0),
+            freeSaveCookies: raw['free_save_cookies'] == true,
+            freeSessionId: (raw['free_sessionid'] ?? '').toString().trim(),
+            freeSteamLoginSecure: (raw['free_steam_login_secure'] ?? '').toString().trim(),
+            pipelineClaim: raw['pipeline_claim'] != false,
+            pipelineReload: raw['pipeline_reload'] != false,
+            pipelineAchievements: raw['pipeline_achievements'] != false,
+            pipelinePlaytime: raw['pipeline_playtime'] != false,
+            pipelineLoop: raw['pipeline_loop'] != false,
+            coverCacheMode: ccMode,
+            debugLogLevel: (raw['debug_log_level'] ?? 'important').toString(),
+            debugShowInWindow: raw['debug_show_in_window'] == true,
             uiTheme: (raw['ui_theme'] ?? 'steamNeon').toString(),
             uiOsdSafe: raw['ui_osd_safe'] == true,
             uiOsdSidebarPad: _toDouble(raw['ui_osd_sidebar_pad'], 240.0).clamp(100.0, 380.0),
             uiOsdMainPad: _toDouble(raw['ui_osd_main_pad'], 140.0).clamp(40.0, 280.0),
             uiAmbientEnabled: raw['ui_ambient_enabled'] != false,
-            debugLogLevel: (raw['debug_log_level'] ?? 'important').toString(),
-            watchForNewGames: raw['watch_for_new_games'] != false,
-            excluded: excl,
+            storageMode: (raw['storage_mode'] ?? 'documents').toString(),
             dataDirPath: dirPath,
           );
         }
-      } catch (_) {
-        // Fall back to defaults safely
-      }
+      } catch (_) {}
     }
 
     final doneIds = await _readIdSet(doneFile);
@@ -146,10 +292,17 @@ class ConfigStore {
     );
   }
 
-  /// Merge-safe update of `Documents/Steam Idle Automation/config.json`.
-  /// Preserves every existing v1.2.1 key and writes cleanly.
-  static Future<bool> savePatch(Map<String, dynamic> patch) async {
-    final dirPath = defaultDocumentsDir();
+  static String _normalizeCoverCacheMode(dynamic raw) {
+    final s = (raw ?? 'owned').toString().trim().toLowerCase();
+    if (s == 'off' || s == 'owned' || s == 'all') return s;
+    return 'owned';
+  }
+
+  /// Merge-safe update of `config.json`. Preserves every existing v1.x key.
+  static Future<bool> savePatch(Map<String, dynamic> patch, {String? customDir}) async {
+    final dirPath = (customDir != null && customDir.isNotEmpty)
+        ? customDir
+        : defaultDocumentsDir();
     if (dirPath.isEmpty) return false;
     try {
       final dir = Directory(dirPath);
@@ -174,7 +327,8 @@ class ConfigStore {
   }
 
   static Future<void> saveIdSet(String filename, Set<int> ids, {String? customDir}) async {
-    final dirPath = (customDir != null && customDir.isNotEmpty) ? customDir : defaultDocumentsDir();
+    final dirPath =
+        (customDir != null && customDir.isNotEmpty) ? customDir : defaultDocumentsDir();
     if (dirPath.isEmpty) return;
     try {
       final dir = Directory(dirPath);
@@ -183,6 +337,27 @@ class ConfigStore {
       final sorted = ids.toList()..sort();
       await file.writeAsString('${const JsonEncoder.withIndent('  ').convert(sorted)}\n');
     } catch (_) {}
+  }
+
+  static List<int> parseIdListText(String raw) {
+    final out = <int>[];
+    final seen = <int>{};
+    for (final tok in raw.split(RegExp(r'[\s,;]+'))) {
+      final id = int.tryParse(tok.trim());
+      if (id != null && id > 0 && seen.add(id)) out.add(id);
+    }
+    return out;
+  }
+
+  static List<int> _parseIntList(dynamic raw) {
+    final out = <int>[];
+    if (raw is List) {
+      for (final v in raw) {
+        final id = int.tryParse(v.toString());
+        if (id != null && id > 0 && !out.contains(id)) out.add(id);
+      }
+    }
+    return out;
   }
 
   static Future<Set<int>> _readIdSet(File file) async {

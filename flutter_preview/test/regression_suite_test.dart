@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:steam_idle_preview/core/cleanup.dart';
 import 'package:steam_idle_preview/core/config_store.dart';
+import 'package:steam_idle_preview/core/cover_cache.dart';
 import 'package:steam_idle_preview/core/debug_log.dart';
 import 'package:steam_idle_preview/core/eta.dart';
 import 'package:steam_idle_preview/core/free_packages.dart';
@@ -284,6 +285,72 @@ void main() {
         await tmp.delete(recursive: true);
       }
     });
+
+    test('CoverCache supports off/owned/all modes, refreshStuckImages generation bump & clearDiskCache', () async {
+      final tmp = await Directory.systemTemp.createTemp('steam_idle_covercache_test_');
+      try {
+        final cc = CoverCache.instance;
+        cc.configure(dataDir: tmp.path, mode: CoverCache.modeOwned);
+        expect(cc.mode, CoverCache.modeOwned);
+
+        // Seed a fake cached cover file on disk and verify stats & clearDiskCache
+        final cacheDir = await Directory('${tmp.path}${Platform.pathSeparator}cover_cache').create(recursive: true);
+        final f1 = File('${cacheDir.path}${Platform.pathSeparator}620.jpg');
+        await f1.writeAsBytes(List<int>.filled(1024, 42));
+
+        final st1 = await cc.stats();
+        expect(st1.fileCount, 1);
+        expect(st1.totalBytes, 1024);
+
+        final genBefore = cc.generation.value;
+        await cc.refreshStuckImages();
+        expect(cc.generation.value, genBefore + 1);
+
+        final cleared = await cc.clearDiskCache();
+        expect(cleared.fileCount, 1);
+        final st2 = await cc.stats();
+        expect(st2.fileCount, 0);
+
+        cc.configure(dataDir: tmp.path, mode: CoverCache.modeAll);
+        expect(cc.mode, CoverCache.modeAll);
+        cc.configure(dataDir: tmp.path, mode: CoverCache.modeOff);
+        expect(cc.mode, CoverCache.modeOff);
+      } finally {
+        await tmp.delete(recursive: true);
+      }
+    });
+
+    test('DebugLogger showDebugInWindow filter & safe Settings summary header work cleanly', () async {
+      final tmp = await Directory.systemTemp.createTemp('steam_idle_dlog_ui_test_');
+      try {
+        final logPath = '${tmp.path}${Platform.pathSeparator}steam_idle.log';
+        final logger = DebugLogger.instance;
+        await logger.clearFile();
+        logger.showDebugInWindow = false;
+        const cfg = AppConfig(apiKey: 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA', steamId: '76561198000000123');
+        logger.setSecrets([cfg.apiKey]);
+        await logger.configure(
+          logFilePath: logPath,
+          level: DebugLogger.levelAll,
+          appVersion: '2.2.0',
+          settingsSummary: cfg.formatSafeSummary(),
+        );
+        logger.info('app', 'normal info');
+        logger.debug('app', 'verbose debug');
+
+        // Hidden from window when showDebugInWindow == false, visible when true
+        expect(logger.visibleLines.any((l) => l.contains('verbose debug')), isFalse);
+        logger.showDebugInWindow = true;
+        expect(logger.visibleLines.any((l) => l.contains('verbose debug')), isTrue);
+
+        // File contains settings summary header and never raw API key
+        final txt = await File(logPath).readAsString();
+        expect(txt, contains('Settings:'));
+        expect(txt, isNot(contains('AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA')));
+      } finally {
+        await tmp.delete(recursive: true);
+      }
+    });
   });
 
   group('Flutter UI Regression Tests (Themes, OSD-Safe, All 5 Tabs, 7 Ach Orders, Dialogs)', () {
@@ -331,6 +398,10 @@ void main() {
 
       await tester.tap(find.text('Themes & Settings'));
       await tester.pump(const Duration(milliseconds: 200));
+      expect(find.text('Alle Einstellungen speichern'), findsOneWidget);
+      expect(find.text('Bilder-Cache erneuern (hängende Bilder)'), findsOneWidget);
+      expect(find.text('Nur eigene Spiele'), findsOneWidget);
+      expect(find.text('Komplett für alle (inkl. Free Packages)'), findsOneWidget);
       expect(find.text('Steam neu starten'), findsOneWidget);
       expect(find.text('Erledigt-Listen zurücksetzen'), findsOneWidget);
     });

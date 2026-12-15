@@ -4,6 +4,13 @@
 
 Tutte le modifiche rilevanti a questo progetto sono documentate in questo file. Il formato segue [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/) e il progetto usa il [Versionamento Semantico](https://semver.org/lang/it/).
 
+## [2.2.0] – 2026-12-15
+
+### Aggiunto – Cache copertine in Documenti, log di debug completo, tutte le impostazioni e installer Windows Flutter
+- **Cache copertine persistente in `Documents/Steam Idle Automation/cover_cache/`:** 3 modalità (**Off** · **Solo giochi posseduti** · **Tutti incl. Pacchetti gratuiti**), statistiche live e pulsante **🔄 Aggiorna immagini bloccate**.
+- **Log di debug completo a 3 livelli (`debug_log.dart`):** hook globali per crash con oscuramento segreti, riepilogo impostazioni nell'intestazione, opzione **DEBUG nella finestra**, apri cartella e copia.
+- **Parità 100 % con tutte le impostazioni classiche + installer Windows (`flutter-setup.exe`) e ZIP portatile automatici su GitHub Releases.**
+
 ## [2.1.0] – 2026-12-15
 
 ### Parità completa di funzionalità e suite di test di regressione per Flutter + Dart

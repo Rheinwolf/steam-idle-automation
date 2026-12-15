@@ -3,6 +3,7 @@ import 'dart:io';
 
 import '../models.dart';
 import 'config_store.dart';
+import 'debug_log.dart';
 import 'vdf_reader.dart';
 
 class LibraryLoadResult {
@@ -104,8 +105,38 @@ class SteamLibraryService {
       }
     }
 
-    final list = byId.values.toList()
+    // 4. Extra manual AppIDs from settings (`extra_appids`)
+    if (cfg.includeExtra && cfg.extraAppIds.isNotEmpty) {
+      for (final aid in cfg.extraAppIds) {
+        if (aid <= 0 || byId.containsKey(aid)) continue;
+        byId[aid] = PreviewGame(
+          appid: aid,
+          name: 'Extra App $aid',
+          playtimeMinutes: 0,
+          targetMinutes: cfg.targetMinutes,
+          achUnlocked: 0,
+          achTotal: -1,
+          state: cfg.excluded.contains(aid)
+              ? GameRunState.excluded
+              : (userState.doneAppIds.contains(aid) ? GameRunState.done : GameRunState.queued),
+        );
+      }
+    }
+
+    // Apply library type filters & persistent name filter from Settings
+    final needle = cfg.nameFilter.trim().toLowerCase();
+    final list = byId.values.where((g) {
+      if (g.isFree && !cfg.includeFree) return false;
+      if (!g.isFree && !cfg.includeGames) return false;
+      if (needle.isNotEmpty && !g.name.toLowerCase().contains(needle)) return false;
+      return true;
+    }).toList()
       ..sort((a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()));
+
+    DebugLogger.instance.debug(
+      'lib',
+      'loadRealLibrary total=${list.length} usedWebApi=$usedWebApi filterGames=${cfg.includeGames} filterFree=${cfg.includeFree}',
+    );
 
     final src = usedWebApi
         ? 'Steam Web API + Lokal (${list.length} Spiele)'

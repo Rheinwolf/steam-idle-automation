@@ -4,6 +4,13 @@
 
 Todas as alterações relevantes deste projeto são documentadas neste arquivo. O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o projeto usa [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [2.2.0] – 2026-12-15
+
+### Adicionado – Cache de capas em Documentos, log de depuração completo, todas as configurações e instalador Windows Flutter
+- **Cache persistente de capas em `Documents/Steam Idle Automation/cover_cache/`:** 3 modos (**Desativado** · **Apenas jogos próprios** · **Todos incl. Pacotes Grátis**), estatísticas ao vivo e botão **🔄 Atualizar imagens travadas**.
+- **Log de depuração completo de 3 níveis (`debug_log.dart`):** captura global de falhas com ocultação de segredos, resumo das configurações no cabeçalho, opção **DEBUG na janela**, abrir pasta e copiar.
+- **100 % das configurações clássicas + instalador Windows (`flutter-setup.exe`) e ZIP portátil automatizados no GitHub Releases.**
+
 ## [2.1.0] – 2026-12-15
 
 ### 100 % de paridade de recursos e suíte completa de testes de regressão para Flutter + Dart

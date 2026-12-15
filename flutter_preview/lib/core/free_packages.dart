@@ -4,6 +4,7 @@ import 'dart:math' as math;
 
 import '../models.dart';
 import 'config_store.dart';
+import 'debug_log.dart';
 
 class FreeCacheLoadResult {
   const FreeCacheLoadResult({
@@ -190,6 +191,10 @@ class FreePackagesService {
 
       final resp = await req.close().timeout(const Duration(seconds: 12));
       final body = await resp.transform(utf8.decoder).join();
+      DebugLogger.instance.debug(
+        'free',
+        'AddFreeLicense subid=$subid appid=${pkg.appid} http=${resp.statusCode} bodyLen=${body.length}',
+      );
 
       if (resp.statusCode == 401 || resp.statusCode == 403 || body.contains('/login/')) {
         return const ClaimOutcome('auth_error', 'Steam-Web-Session abgelaufen');

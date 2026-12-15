@@ -2,6 +2,8 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'debug_log.dart';
+
 /// Shared 32-slot Steam process pool enforcing Steam's 32 concurrent-app limit
 /// across independent Playtime (`idle`) and Achievements (`achievements`) runners.
 class SteamSlotPool {
@@ -115,6 +117,10 @@ class NativeWorkerManager {
         environment: env,
         runInShell: false,
       );
+      DebugLogger.instance.debug(
+        'worker',
+        'spawned pid=${proc.pid} appid=$appid owner=$owner achOnly=$achievementsOnly seconds=${seconds.toStringAsFixed(0)}',
+      );
 
       final job = ActiveWorkerJob(
         appid: appid,
@@ -161,6 +167,7 @@ class NativeWorkerManager {
       });
 
       unawaited(proc.exitCode.then((code) {
+        DebugLogger.instance.debug('worker', 'exited appid=$appid owner=$owner code=$code');
         _jobs.remove(appid);
         pool.release(appid);
         try {

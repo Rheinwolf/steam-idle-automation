@@ -4,6 +4,13 @@
 
 Alle wichtigen Änderungen an diesem Projekt werden in dieser Datei dokumentiert. Das Format folgt [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), und das Projekt verwendet [Semantic Versioning](https://semver.org/lang/de/).
 
+## [2.2.0] – 2026-12-15
+
+### Neu – Bilder-Cache in Dokumente, kompletter Debug-Log, ALLE Einstellungen & Flutter-Windows-Installer
+- **Dauerhafter Bilder-Cache in `Documents/Steam Idle Automation/cover_cache/` (`cover_cache.dart`):** 3 wählbare Modi (**Aus (nur RAM)** · **Nur eigene Spiele** · **Komplett für alle inkl. Free Packages**), Live-Statistik (Dateien & MB), **🔄 Bilder-Cache erneuern** (lädt hängende/fehlgeschlagene Cover sofort neu), **Bilder-Cache leeren** & **Paket-Cache leeren**.
+- **Kompletter 3-Stufen-Debug-Log (`debug_log.dart`):** Globale Flutter/Dart-Crash-Hooks mit automatischer Geheimnis-Schwärzung, sichere Settings-Zusammenfassung im Session-Header bei **Alles (Debug)**, Live-Checkbox **DEBUG im Fenster**, **📂 Ordner öffnen**, **📋 Kopieren** & durchgängige Debug-Traces in allen Modulen.
+- **100 % aller Einstellungen der alten App übernommen:** Steam-Pfad, Test-AppID + **🧪 Test starten**, Speicherort, Bibliotheks-Typfilter, Extra-AppIDs, Namensfilter, Excluded, Auto-Refresh, alle 9 Free-Packages-Filter, Batch/Cooldown/Probe/Delay/Auto-Skip, Cookies & alle 5 Pipeline-Stufen – plus offizielles App-Icon, **Flutter Windows-Installer (`flutter-setup.exe`)** & automatischer CI-Release-Build.
+
 ## [2.1.0] – 2026-12-15
 
 ### 100 % Feature-Parität & vollständige Regression-Testsuite für Flutter + Dart
