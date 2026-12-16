@@ -488,6 +488,117 @@ def sort_free_items(items: list[FreeItem], sort_by: str) -> list[FreeItem]:
     return list(items)
 
 
+# -- list view: display order & status tabs (same choices as the Flutter app) --
+
+# Display order of the Free Packages list. Stored as ``free_sort_by`` – the same
+# key and values the Flutter app uses. Only the shown order changes; the Store
+# scan order lives in ``free_store_sort_by``.
+VIEW_SORT_ACH_DESC = "achievements_desc"
+VIEW_SORT_ACH_ASC = "achievements_asc"
+VIEW_SORT_NAME_ASC = "name_asc"
+VIEW_SORT_NAME_DESC = "name_desc"
+VIEW_SORT_APPID_DESC = "appid_desc"
+VIEW_SORT_APPID_ASC = "appid_asc"
+VIEW_SORT_STATUS = "status"
+VIEW_SORT_RANDOM = "random"
+VIEW_SORTS = (
+    VIEW_SORT_ACH_DESC, VIEW_SORT_ACH_ASC, VIEW_SORT_NAME_ASC, VIEW_SORT_NAME_DESC,
+    VIEW_SORT_APPID_DESC, VIEW_SORT_APPID_ASC, VIEW_SORT_STATUS, VIEW_SORT_RANDOM,
+)
+# Store scan order (``free_store_sort_by``): "" = relevance, newest, best reviews.
+STORE_SORTS = ("", "Released_DESC", "Reviews_DESC")
+
+# Status tabs above the list (Flutter: all / waiting / claimed / skipped).
+STATUS_TAB_ALL = "all"
+STATUS_TAB_OPEN = "waiting"
+STATUS_TAB_CLAIMED = "claimed"
+STATUS_TAB_SKIPPED = "skipped"
+STATUS_TABS = (STATUS_TAB_ALL, STATUS_TAB_OPEN, STATUS_TAB_CLAIMED, STATUS_TAB_SKIPPED)
+
+
+def normalize_view_sort(value: str) -> str:
+    return value if value in VIEW_SORTS else VIEW_SORT_ACH_DESC
+
+
+def normalize_store_sort(value: str) -> str:
+    return value if value in STORE_SORTS else ""
+
+
+def scan_sort_for(view_sort: str, store_sort: str) -> str:
+    """Internal ``FreeSearchFilter.sort_by`` for a list order + Store scan order.
+
+    Newest / best reviews ask Steam for that order. Otherwise the Store's relevance
+    order is used, and when the list is sorted by achievements the counts are fetched
+    and the catalog is sorted by them (the app's long-standing default behaviour).
+    """
+    store = normalize_store_sort(store_sort)
+    if store:
+        return store
+    if normalize_view_sort(view_sort) in (VIEW_SORT_ACH_DESC, VIEW_SORT_ACH_ASC):
+        return SORT_MOST_ACHIEVEMENTS
+    return ""
+
+
+def status_tab_of(status_code: str) -> str:
+    """Which status tab a row belongs to (claimed also covers 'already owned')."""
+    if status_code in (CLAIM_OK, CLAIM_OWNED):
+        return STATUS_TAB_CLAIMED
+    if status_code == CLAIM_SKIPPED:
+        return STATUS_TAB_SKIPPED
+    return STATUS_TAB_OPEN
+
+
+def count_status_tabs(entries: Iterable[tuple]) -> dict[str, int]:
+    counts = {tab: 0 for tab in STATUS_TABS}
+    for entry in entries:
+        counts[STATUS_TAB_ALL] += 1
+        counts[status_tab_of(entry[1])] += 1
+    return counts
+
+
+def filter_status_tab(entries: list[tuple], tab: str) -> list[tuple]:
+    """Keep the rows of one status tab; entries are ``(FreeItem, status_code, detail)``."""
+    if tab not in STATUS_TABS or tab == STATUS_TAB_ALL:
+        return list(entries)
+    return [e for e in entries if status_tab_of(e[1]) == tab]
+
+
+def sort_view_entries(entries: list[tuple], view_sort: str, seed: int = 0) -> list[tuple]:
+    """Order list rows for display. ``status`` keeps the given (status-grouped) order."""
+    mode = normalize_view_sort(view_sort)
+    rows = list(entries)
+    if mode == VIEW_SORT_STATUS:
+        return rows
+    if mode == VIEW_SORT_RANDOM:
+        import random
+        random.Random(seed).shuffle(rows)
+        return rows
+
+    def name(e: tuple) -> str:
+        return e[0].display_name.lower()
+
+    def ach(e: tuple) -> int:
+        a = e[0].achievements
+        return -1 if a is None else int(a)
+
+    def appid(e: tuple) -> int:
+        return int(e[0].appid or 0)
+
+    if mode == VIEW_SORT_ACH_DESC:
+        rows.sort(key=lambda e: (ach(e) < 0, -ach(e), name(e)))
+    elif mode == VIEW_SORT_ACH_ASC:
+        rows.sort(key=lambda e: (ach(e) < 0, ach(e), name(e)))
+    elif mode == VIEW_SORT_NAME_ASC:
+        rows.sort(key=name)
+    elif mode == VIEW_SORT_NAME_DESC:
+        rows.sort(key=name, reverse=True)
+    elif mode == VIEW_SORT_APPID_DESC:
+        rows.sort(key=lambda e: (appid(e) == 0, -appid(e)))
+    elif mode == VIEW_SORT_APPID_ASC:
+        rows.sort(key=lambda e: (appid(e) == 0, appid(e)))
+    return rows
+
+
 def stream_all_store_packages(
     flt: FreeSearchFilter,
     cache: FreePackageCache,

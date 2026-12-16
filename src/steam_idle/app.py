@@ -38,6 +38,9 @@ from .freepackages import (CLAIM_AUTH_ERROR, CLAIM_CHECKING, CLAIM_CLAIMING, CLA
                            DEFAULT_COOLDOWN_MINUTES, DEFAULT_COOLDOWN_PROBE_SECONDS, DEFAULT_MAX_ITEM_REJECTIONS,
                            DEFAULT_REQUEST_DELAY, SKIP_CAT_BASE_GAME, SKIP_CAT_MANUAL, SKIP_CAT_NO_FREE_SUB,
                            SKIP_CAT_OTHER, SKIP_CAT_OWNED, SKIP_CAT_REJECTED, SORT_MOST_ACHIEVEMENTS,
+                           STATUS_TAB_ALL, STATUS_TAB_CLAIMED, STATUS_TAB_OPEN,
+                           STATUS_TABS, VIEW_SORTS, count_status_tabs, filter_status_tab,
+                           normalize_store_sort, normalize_view_sort, scan_sort_for, sort_view_entries,
                            STEAM_FREE_HOURLY_LIMIT, BatchClaimStats, ClaimedHistory, FreeItem, FreePackageCache,
                            FreePackagesError, FreeSearchFilter, SkippedEntry, SteamWebSession,
                            apply_cached_achievements, claim_free_batch, claim_free_license,
@@ -619,8 +622,10 @@ class App:
     def _build_free_packages(self, panel: ttk.Frame) -> None:
         t, s = self.t, self.settings
         panel.columnconfigure(0, weight=1)
-        panel.rowconfigure(4, weight=1)
+        panel.rowconfigure(5, weight=1)
         self._free_inner = panel
+        self._free_status_tab = STATUS_TAB_ALL
+        self._free_random_seed = int(time.time())
 
         # Compact 4 KPI cards with live sublines (Matches | Added/Skipped | Phase | Adaptive ETA)
         cards = ttk.Frame(panel)
@@ -636,9 +641,18 @@ class App:
             cards.columnconfigure(i, weight=1, uniform="freecard")
             card = ttk.Frame(cards, style="Card.TFrame", padding=(10, 5))
             card.grid(row=0, column=i, sticky="nsew", padx=(0 if i == 0 else 6, 0))
-            ttk.Label(card, text=t(key).upper(), style="MiniCardTitle.TLabel").pack(anchor="w")
+            title_lbl = ttk.Label(card, text=t(key).upper(), style="MiniCardTitle.TLabel")
+            title_lbl.pack(anchor="w")
             self.free_card_vars[key] = tk.StringVar(value=default)
-            ttk.Label(card, textvariable=self.free_card_vars[key], style="MiniCardValue.TLabel").pack(anchor="w")
+            value_lbl = ttk.Label(card, textvariable=self.free_card_vars[key], style="MiniCardValue.TLabel")
+            value_lbl.pack(anchor="w")
+            # Clickable numbers (like the Flutter app): Loaded → all, Added → added, ETA → open.
+            tab_for_card = {"free_card_matches": STATUS_TAB_ALL, "free_card_claimed": STATUS_TAB_CLAIMED,
+                            "free_card_eta": STATUS_TAB_OPEN}.get(key)
+            if tab_for_card is not None:
+                for w in (card, title_lbl, value_lbl):
+                    w.configure(cursor="hand2")
+                    w.bind("<Button-1>", lambda _e, tab=tab_for_card: self._set_free_status_tab(tab))
             self.free_card_subs[key] = tk.StringVar(value="")
             if key == "free_card_claimed":
                 lbl_sub = ttk.Label(card, textvariable=self.free_card_subs[key],
@@ -735,18 +749,17 @@ class App:
         ttk.Label(flt_grp, text=t("free_search_term")).grid(row=3, column=0, sticky="w", padx=(0, 8), pady=1)
         self.vars["free_search_term"] = tk.StringVar(value=s.free_search_term)
         ttk.Entry(search_row, textvariable=self.vars["free_search_term"], width=20).pack(side="left", padx=(0, 10))
-        ttk.Label(search_row, text=t("free_sort_by")).pack(side="left", padx=(0, 5))
-        self._free_sort_map = {
-            SORT_MOST_ACHIEVEMENTS: t("free_sort_achievements"),
+        ttk.Label(search_row, text=t("free_store_sort_by")).pack(side="left", padx=(0, 5))
+        self._free_store_sort_map = {
             "": t("free_sort_relevance"),
             "Released_DESC": t("free_sort_newest"),
             "Reviews_DESC": t("free_sort_reviews"),
         }
-        self.vars["free_sort_by"] = tk.StringVar(
-            value=self._free_sort_map.get(s.free_sort_by, t("free_sort_achievements"))
+        self.vars["free_store_sort_by"] = tk.StringVar(
+            value=self._free_store_sort_map.get(normalize_store_sort(s.free_store_sort_by), t("free_sort_relevance"))
         )
-        sort_combo = ttk.Combobox(search_row, textvariable=self.vars["free_sort_by"],
-                                  values=list(self._free_sort_map.values()), width=25, state="readonly")
+        sort_combo = ttk.Combobox(search_row, textvariable=self.vars["free_store_sort_by"],
+                                  values=list(self._free_store_sort_map.values()), width=20, state="readonly")
         sort_combo.pack(side="left")
         sort_combo.bind("<<ComboboxSelected>>", lambda *_: self._invalidate_free_queue())
         search_row.grid(row=3, column=1, sticky="w", pady=1)
@@ -755,6 +768,26 @@ class App:
         ttk.Label(flt_grp, textvariable=self.vars["free_filter_summary"], style="Muted.TLabel",
                   wraplength=880, justify="left").grid(row=4, column=0, columnspan=2, sticky="w", pady=(1, 0))
         self._update_free_filter_summary()
+
+        # Status tabs (All / Open / Added / Skipped) + list order – same choices as the Flutter app
+        view_row = ttk.Frame(panel)
+        view_row.grid(row=4, column=0, sticky="we", pady=(0, 4))
+        self._free_tab_buttons: dict[str, ttk.Button] = {}
+        for tab in STATUS_TABS:
+            btn = ttk.Button(view_row, text=t(f"free_tab_{tab}", n="0"), style="Compact.TButton",
+                             command=lambda tb=tab: self._set_free_status_tab(tb))
+            btn.pack(side="left", padx=(0, 5))
+            self._free_tab_buttons[tab] = btn
+        self._free_view_sort_map = {key: t(f"free_view_sort_{key}") for key in VIEW_SORTS}
+        self.vars["free_sort_by"] = tk.StringVar(
+            value=self._free_view_sort_map[normalize_view_sort(s.free_sort_by)]
+        )
+        view_combo = ttk.Combobox(view_row, textvariable=self.vars["free_sort_by"],
+                                  values=list(self._free_view_sort_map.values()), width=26, state="readonly")
+        view_combo.pack(side="right")
+        view_combo.bind("<<ComboboxSelected>>", lambda *_: self._on_free_view_sort_changed())
+        ttk.Label(view_row, text=t("free_view_sort_label")).pack(side="right", padx=(0, 5))
+        self._update_free_tab_buttons({tab: 0 for tab in STATUS_TABS})
 
         # Detailed 7-column virtualized live overview table (renders ALL loaded packages at 60 FPS)
         self.free_vtable: VirtualTable = VirtualTable(
@@ -779,7 +812,7 @@ class App:
         self.free_vtable.tag_configure("done", foreground=GREEN)
         self.free_vtable.tag_configure("warn", foreground=RED)
         self.free_vtable.tag_configure("muted", foreground=MUTED)
-        self.free_vtable.frame.grid(row=4, column=0, sticky="nsew")
+        self.free_vtable.frame.grid(row=5, column=0, sticky="nsew")
         self.free_table = self.free_vtable.tree
 
     def _build_settings(self, tab: ttk.Frame) -> None:
@@ -2943,9 +2976,13 @@ class App:
                 setattr(s, attr, bool(self.vars[attr].get()))
         if "free_search_term" in self.vars:
             s.free_search_term = self.vars["free_search_term"].get().strip()
+        if "free_store_sort_by" in self.vars:
+            chosen = self.vars["free_store_sort_by"].get()
+            s.free_store_sort_by = next((k for k, v in self._free_store_sort_map.items() if v == chosen), "")
         if "free_sort_by" in self.vars:
             chosen = self.vars["free_sort_by"].get()
-            s.free_sort_by = next((k for k, v in self._free_sort_map.items() if v == chosen), "")
+            s.free_sort_by = next((k for k, v in self._free_view_sort_map.items() if v == chosen),
+                                  normalize_view_sort(s.free_sort_by))
         if "free_sessionid" in self.vars:
             s.free_sessionid = self.vars["free_sessionid"].get().strip()
         if "free_steam_login_secure" in self.vars:
@@ -2988,7 +3025,7 @@ class App:
             only_achievements=s.free_only_achievements,
             only_trading_cards=s.free_only_trading_cards,
             term=s.free_search_term,
-            sort_by=s.free_sort_by,
+            sort_by=scan_sort_for(s.free_sort_by, s.free_store_sort_by),
             skip_owned=s.free_skip_owned,
         )
 
@@ -3020,7 +3057,10 @@ class App:
         self.vars["free_include_mods"].set(flt.include_mods)
         self.vars["free_only_achievements"].set(flt.only_achievements)
         self.vars["free_only_trading_cards"].set(flt.only_trading_cards)
-        self.vars["free_sort_by"].set(self._free_sort_map.get(flt.sort_by, self.t("free_sort_relevance")))
+        # Presets scan in the Store's relevance order; achievement presets list the most achievements first.
+        self.vars["free_store_sort_by"].set(self._free_store_sort_map[""])
+        view = "achievements_desc" if flt.sort_by == SORT_MOST_ACHIEVEMENTS else "status"
+        self.vars["free_sort_by"].set(self._free_view_sort_map[view])
         self._update_free_filter_summary()
 
     def _update_free_filter_summary(self) -> None:
@@ -3242,6 +3282,33 @@ class App:
 
         threading.Thread(target=work, daemon=True).start()
 
+    def _set_free_status_tab(self, tab: str) -> None:
+        """Status tab / clickable KPI: show only All, Open, Added or Skipped packages."""
+        self._free_status_tab = tab if tab in STATUS_TABS else STATUS_TAB_ALL
+        self._render_free_table(force=True, reset_scroll=True)
+
+    def _update_free_tab_buttons(self, counts: dict[str, int]) -> None:
+        buttons = getattr(self, "_free_tab_buttons", None)
+        if not buttons:
+            return
+        for tab, btn in buttons.items():
+            label = self.t(f"free_tab_{tab}", n=f"{counts.get(tab, 0):,}")
+            if tab == self._free_status_tab:
+                label = f"● {label}"
+            btn.configure(text=label, style="CompactAccent.TButton" if tab == self._free_status_tab
+                          else "Compact.TButton")
+
+    def _on_free_view_sort_changed(self) -> None:
+        s = self.settings
+        scan_before = scan_sort_for(s.free_sort_by, s.free_store_sort_by)
+        self._sync_free_vars_to_settings()
+        if s.free_sort_by == "random":
+            self._free_random_seed = int(time.time() * 1000) & 0x7FFFFFFF  # new shuffle every time
+        if scan_sort_for(s.free_sort_by, s.free_store_sort_by) != scan_before:
+            self._invalidate_free_queue()  # achievement order needs the counts → reload that catalog
+        else:
+            self._render_free_table(force=True, reset_scroll=True)  # pure display order: no rescan
+
     def _free_row_style(self, status_code: str) -> tuple[str, tuple[str, ...]]:
         t = self.t
         mapping = {
@@ -3441,8 +3508,11 @@ class App:
         # Put EVERY SINGLE package into the virtualized scrollable list:
         # Active -> ALL Open/Waiting -> ALL Claimed/Skipped -> ALL Already Owned
         all_entries = active_entries + pending_entries + done_entries + owned_entries
+        self._update_free_tab_buttons(count_status_tabs(all_entries))
+        shown = filter_status_tab(all_entries, self._free_status_tab)
+        shown = sort_view_entries(shown, self.settings.free_sort_by, self._free_random_seed)
         self.free_vtable.set_data(
-            all_entries,
+            shown,
             self._format_free_entry,
             key_fn=lambda e: e[0].key,
             reset_scroll=reset_scroll,
