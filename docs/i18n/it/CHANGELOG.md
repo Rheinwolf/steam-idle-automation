@@ -4,6 +4,16 @@
 
 Tutte le modifiche rilevanti a questo progetto sono documentate in questo file. Il formato segue [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/) e il progetto usa il [Versionamento Semantico](https://semver.org/lang/it/).
 
+## [2.7.0] – 2026-12-15
+
+### Aggiunto – App Python: ordine dell'elenco, schede di stato e riquadri cliccabili per i Free Packages
+- **Ordine dell'elenco** con le stesse 8 scelte dell'app Flutter: obiettivi (più/meno prima), nome A–Z / Z–A, AppID (più recente/più vecchio prima), stato e casuale. Riordina solo ciò che è già caricato – nessuna nuova scansione dello Store.
+- **Schede di stato** sopra la tabella Free Packages: *Tutti*, *Aperti*, *Aggiunti* e *Saltati*, ognuna con il proprio numero.
+- **Riquadri cliccabili:** *Risultati* mostra tutto, *Aggiunti* passa agli aggiunti, *Tempo residuo* agli aperti.
+- **Ordine di scansione dello Store separato** (rilevanza, più recenti, migliori recensioni), salvato come `free_store_sort_by`. Le vecchie impostazioni vengono trasferite automaticamente, così entrambe le app leggono `free_sort_by` allo stesso modo (ordine dell'elenco).
+- **Il salvataggio mantiene le impostazioni dell'altra app:** l'app Python non elimina più le chiavi note solo all'app Flutter quando salva `config.json`.
+- **Test:** 8 nuovi test (`test_free_view.py`), 154 test Python in totale.
+
 ## [2.6.0] – 2026-12-15
 
 ### Aggiunto – app Flutter in inglese e tedesco con scelta della lingua

@@ -299,7 +299,8 @@ class Settings:
     free_only_achievements: bool = True
     free_only_trading_cards: bool = False
     free_search_term: str = ""
-    free_sort_by: str = "achievements_desc"
+    free_sort_by: str = "achievements_desc"   # list order, same values as the Flutter app
+    free_store_sort_by: str = ""              # Store scan order: "" | "Released_DESC" | "Reviews_DESC"
     free_skip_owned: bool = True
     free_batch_size: int = 0        # 0 = run continuously until Steam 50/h cooldown; 1–50 = pause/pipeline checkpoint
     free_cooldown_minutes: int = 61
@@ -382,6 +383,7 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     for key, value in data.items():
         if hasattr(settings, key):
             setattr(settings, key, value)
+    _migrate_free_sort(settings, data)
     settings.hours_per_game = max(0.0, float(settings.hours_per_game))
     settings.max_parallel = max(1, min(int(settings.max_parallel), STEAM_PARALLEL_LIMIT))
     settings.achievements_max_parallel = max(1, min(int(settings.achievements_max_parallel), STEAM_PARALLEL_LIMIT))
@@ -402,13 +404,38 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     return settings
 
 
+_VIEW_SORTS = ("achievements_desc", "achievements_asc", "name_asc", "name_desc",
+               "appid_desc", "appid_asc", "status", "random")
+_STORE_SORTS = ("", "Released_DESC", "Reviews_DESC")
+
+
+def _migrate_free_sort(settings: Settings, data: dict) -> None:
+    """Before v2.7.0 ``free_sort_by`` held the Store scan order. It is now the list
+    order (shared with the Flutter app); the scan order moved to ``free_store_sort_by``."""
+    old = str(settings.free_sort_by or "")
+    if "free_store_sort_by" not in data and old in ("", "Released_DESC", "Reviews_DESC"):
+        settings.free_store_sort_by = old
+        settings.free_sort_by = "status"
+    if settings.free_sort_by not in _VIEW_SORTS:
+        settings.free_sort_by = "achievements_desc"
+    if settings.free_store_sort_by not in _STORE_SORTS:
+        settings.free_store_sort_by = ""
+
+
 def save_settings(settings: Settings, path: Optional[Path] = None) -> None:
-    data = asdict(settings)
+    target = CONFIG_FILE if path is None else Path(path)
+    # Keep keys this app does not know (e.g. written by the Flutter app) instead of dropping them.
+    try:
+        existing = json.loads(target.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        existing = {}
+    data = dict(existing) if isinstance(existing, dict) else {}
+    data.update(asdict(settings))
     if not settings.free_save_cookies:
         # Keep Steam web cookies strictly in RAM unless the user explicitly opted into disk storage.
         data["free_sessionid"] = ""
         data["free_steam_login_secure"] = ""
-    _write_json(CONFIG_FILE if path is None else Path(path), data)
+    _write_json(target, data)
 
 
 def load_done(path: Optional[Path] = None) -> set[int]:

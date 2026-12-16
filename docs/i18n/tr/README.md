@@ -6,7 +6,7 @@
 
 **Kendi** Steam kütüphanenizi tek tek işleyen ve oyunu gerçekten başlatmadan Steam'in her oyun için oynama süresi saymasını sağlayan, grafik arayüzlü (Python + Tkinter) küçük bir Windows aracı.
 
-> ✅ **Kararlı Sürüm v2.6.0 – Windows x64, macOS Apple Silicon (ARM64), Linux x86_64 & Linux ARM64.** 4 platform için hazır paketler (Windows `.exe`, macOS ARM64 `.dmg`, Linux `.tar.gz` + `.deb`), yerel/API kütüphane, oynama süresi, başarımlar (7 sıralama), mini tarayıcılı Free Packages ve ortak `Documents/Steam Idle Automation` klasörü.
+> ✅ **Kararlı Sürüm v2.7.0 – Windows x64, macOS Apple Silicon (ARM64), Linux x86_64 & Linux ARM64.** 4 platform için hazır paketler (Windows `.exe`, macOS ARM64 `.dmg`, Linux `.tar.gz` + `.deb`), yerel/API kütüphane, oynama süresi, başarımlar (7 sıralama), mini tarayıcılı Free Packages ve ortak `Documents/Steam Idle Automation` klasörü.
 
 ## Neler yapacak
 

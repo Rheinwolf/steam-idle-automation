@@ -4,6 +4,16 @@
 
 Alle wichtigen Änderungen an diesem Projekt werden in dieser Datei dokumentiert. Das Format folgt [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), und das Projekt verwendet [Semantic Versioning](https://semver.org/lang/de/).
 
+## [2.7.0] – 2026-12-15
+
+### Neu – Python-App: Listen-Sortierung, Status-Reiter und klickbare Kacheln bei Free Packages
+- **Listen-Sortierung** mit denselben 8 Möglichkeiten wie in der Flutter-App: Achievements (meiste/wenigste zuerst), Name A–Z / Z–A, AppID (neueste/älteste zuerst), Status und Zufall. Sie sortiert nur das schon Geladene um – kein neuer Store-Scan.
+- **Status-Reiter** über der Free-Packages-Tabelle: *Alle*, *Offen*, *Hinzugefügt* und *Übersprungen*, jeweils mit Anzahl.
+- **Klickbare Kacheln:** *Treffer* zeigt alle, *Hinzugefügt* springt zu den hinzugefügten, *Restzeit* zu den offenen.
+- **Eigene Store-Scan-Reihenfolge** (Relevanz, Neueste, Beste Bewertungen), gespeichert als `free_store_sort_by`. Alte Einstellungen werden automatisch übernommen, damit beide Apps `free_sort_by` gleich verstehen (Listen-Sortierung).
+- **Speichern behält Einstellungen der anderen App:** Die Python-App wirft beim Speichern der `config.json` keine Schlüssel mehr weg, die nur die Flutter-App kennt.
+- **Tests:** 8 neue Tests (`test_free_view.py`), insgesamt 154 Python-Tests.
+
 ## [2.6.0] – 2026-12-15
 
 ### Neu – Flutter-App auf Englisch und Deutsch mit Sprachwahl

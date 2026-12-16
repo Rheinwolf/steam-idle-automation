@@ -4,6 +4,16 @@
 
 Alle noemenswaardige wijzigingen in dit project worden in dit bestand vastgelegd. Het formaat volgt [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/) en het project gebruikt [Semantic Versioning](https://semver.org/lang/nl/).
 
+## [2.7.0] – 2026-12-15
+
+### Toegevoegd – Python-app: lijstvolgorde, statustabbladen en klikbare tegels bij Free Packages
+- **Lijstvolgorde** met dezelfde 8 keuzes als de Flutter-app: prestaties (meeste/minste eerst), naam A–Z / Z–A, AppID (nieuwste/oudste eerst), status en willekeurig. Sorteert alleen wat al geladen is – geen nieuwe Store-scan.
+- **Statustabbladen** boven de Free Packages-tabel: *Alle*, *Open*, *Toegevoegd* en *Overgeslagen*, elk met aantal.
+- **Klikbare tegels:** *Treffers* toont alles, *Toegevoegd* springt naar de toegevoegde, *Resterende tijd* naar de open pakketten.
+- **Aparte Store-scanvolgorde** (relevantie, nieuwste, beste beoordelingen), opgeslagen als `free_store_sort_by`. Oude instellingen worden automatisch overgezet, zodat beide apps `free_sort_by` hetzelfde lezen (lijstvolgorde).
+- **Opslaan behoudt instellingen van de andere app:** de Python-app gooit bij het opslaan van `config.json` geen sleutels meer weg die alleen de Flutter-app kent.
+- **Tests:** 8 nieuwe tests (`test_free_view.py`), in totaal 154 Python-tests.
+
 ## [2.6.0] – 2026-12-15
 
 ### Toegevoegd – Flutter-app in het Engels en Duits met taalkeuze
