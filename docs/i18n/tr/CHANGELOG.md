@@ -4,6 +4,15 @@
 
 Bu projedeki tüm önemli değişiklikler bu dosyada belgelenir. Biçim [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) standardını izler ve proje [Anlamsal Sürümleme](https://semver.org/lang/tr/) kullanır.
 
+## [2.7.2] – 2026-12-16
+
+### Düzeltildi – temiz Windows paketleri, gerçek başarım sayıları ve doğru sürüm numarası
+- **Python ve Flutter artık birbirinin üzerine yazmıyor:** iki Windows yükleyicisi de aynı AppId'yi, klasörü ve kısayol adını kullanıyordu; birini kurmak diğerinin yerini alıyor ve kısayol yanlış uygulamayı açabiliyordu. Python sürümünün artık kendi AppId'si, klasörü ve *Steam Idle Automation (Python)* kısayolu var; Flutter sürümü *Steam Idle Automation (Flutter)* olarak kurulur ve klasöründeki eski Python kalıntılarını siler.
+- **Açık dosya adları:** `…-Flutter-Setup.exe`, `…-Flutter-Portable.zip`, `…-Python-Setup.exe` ve `…-Python-Portable.exe`.
+- **Başarım sayıları tüm kütüphane için yüklenir:** Flutter uygulaması Steam'e her oyunu ayrı soruyordu (aynı anda yaklaşık 1.800 istek); Steam çoğunu sınırladı ve bu oyunlar *açık (?)* kaldı. Artık Python uygulaması gibi istek başına 100 oyun soruyor, sınırlanan istekleri bekleyerek tekrarlıyor ve başarımı olmayan oyunları (özel sunucular, araçlar) tanıyor.
+- **Her yerde doğru sürüm:** pencere başlığı ve kenar çubuğu sabit *v2.2* / *v2.3* gösteriyordu; sürüm artık tek bir sabitten geliyor.
+- **Testler:** 2 yeni Flutter testi (`ach_counts_test.dart`), toplam 43.
+
 ## [2.7.1] – 2026-12-16
 
 ### Düzeltildi – başarım çalıştırması Steam'in reddettiği bir oyunda takılıyordu

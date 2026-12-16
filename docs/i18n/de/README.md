@@ -6,7 +6,7 @@
 
 Ein kleines Windows-Tool mit grafischer Oberfläche (Python + Tkinter), das **deine eigene** Steam-Bibliothek abarbeitet und Steam für jedes Spiel Spielzeit zählen lässt – ohne dass das Spiel wirklich startet.
 
-> ✅ **Stabiles Release v2.7.1 – Windows x64, macOS Apple Silicon (ARM64), Linux x86_64 & Linux ARM64.** Fertige Pakete für alle 4 Plattformen (Windows `.exe` Installer & Portable, macOS ARM64 `.dmg`, Linux `.tar.gz` + `.deb`), vollständiger lokaler & Web-API-Scan, Spielzeit-, Achievements- (7 Reihenfolgen + Live-Umsortierung) & Free-Packages-Automatik mit Mini-Browser-Login und gemeinsamem Datenordner `Dokumente/Steam Idle Automation`.
+> ✅ **Stabiles Release v2.7.2 – Windows x64, macOS Apple Silicon (ARM64), Linux x86_64 & Linux ARM64.** Fertige Pakete für alle 4 Plattformen (Windows `.exe` Installer & Portable, macOS ARM64 `.dmg`, Linux `.tar.gz` + `.deb`), vollständiger lokaler & Web-API-Scan, Spielzeit-, Achievements- (7 Reihenfolgen + Live-Umsortierung) & Free-Packages-Automatik mit Mini-Browser-Login und gemeinsamem Datenordner `Dokumente/Steam Idle Automation`.
 
 ## Was es können wird
 
@@ -42,8 +42,8 @@ Ein kleines Windows-Tool mit grafischer Oberfläche (Python + Tkinter), das **de
 ## Installation (Schritt für Schritt)
 
 1. **Herunterladen:** Öffne [Releases](https://github.com/Rheinwolf/steam-idle-automation/releases) und wähle eine der drei Varianten:
-   - **Installer (`SteamIdleAutomation-v…-setup.exe`)** – klassische Windows-Installation mit Startmenü-Eintrag und Deinstaller, oder
-   - **Portable (`SteamIdleAutomation-v…-portable.exe`)** – einzelne `.exe` ohne Installation, oder
+   - **Flutter-App (empfohlen):** `SteamIdleAutomation-v…-Flutter-Setup.exe` (Installer) oder `…-Flutter-Portable.zip` (entpacken, dann `steam_idle_preview.exe` starten), oder
+   - **Klassische Python-App:** `SteamIdleAutomation-v…-Python-Setup.exe` (Installer) oder `…-Python-Portable.exe` (einzelne Datei) – beide Apps lassen sich nebeneinander installieren, oder
    - **Quellcode-ZIP** – entpacken und `start.bat` mit Python starten.
    *(Standardmäßig teilen sich alle Varianten `Dokumente\Steam Idle Automation` für Einstellungen und Fortschritt – unter **Einstellungen** kannst du jederzeit auf Programmordner/Portable, `AppData` oder einen eigenen Ordner wechseln.)*
 2. **Sofort starten (ohne API-Key):** Achte darauf, dass Steam läuft und angemeldet ist, und starte **Steam Idle Automation** – deine lokale Steam-Bibliothek lädt sofort automatisch.

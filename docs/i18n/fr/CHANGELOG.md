@@ -4,6 +4,15 @@
 
 Toutes les modifications notables de ce projet sont documentées dans ce fichier. Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le projet utilise le [versionnage sémantique](https://semver.org/lang/fr/).
 
+## [2.7.2] – 2026-12-16
+
+### Corrigé – paquets Windows propres, vrais nombres de succès et bon numéro de version
+- **Python et Flutter ne s'écrasent plus :** les deux installeurs Windows utilisaient le même AppId, le même dossier et le même nom de raccourci ; installer l'un remplaçait l'autre et le raccourci pouvait lancer la mauvaise app. L'édition Python a désormais son propre AppId, dossier et raccourci *Steam Idle Automation (Python)* ; l'édition Flutter s'installe en *Steam Idle Automation (Flutter)* et supprime les restes Python de son dossier.
+- **Noms de fichiers clairs :** `…-Flutter-Setup.exe`, `…-Flutter-Portable.zip`, `…-Python-Setup.exe` et `…-Python-Portable.exe`.
+- **Les nombres de succès se chargent pour toute la bibliothèque :** l'app Flutter interrogeait Steam jeu par jeu (environ 1 800 requêtes à la fois) ; Steam en limitait la plupart et ces jeux restaient *ouvert (?)*. Elle demande maintenant 100 jeux par requête comme l'app Python, réessaie les requêtes limitées avec pause, et reconnaît les jeux sans succès (serveurs dédiés, outils).
+- **Bonne version partout :** le titre de la fenêtre et la barre latérale affichaient *v2.2* / *v2.3* en dur ; la version vient désormais d'une seule constante.
+- **Tests :** 2 nouveaux tests Flutter (`ach_counts_test.dart`), 43 au total.
+
 ## [2.7.1] – 2026-12-16
 
 ### Corrigé – le passage des succès restait bloqué sur un jeu refusé par Steam

@@ -4,6 +4,15 @@
 
 Alle wichtigen Änderungen an diesem Projekt werden in dieser Datei dokumentiert. Das Format folgt [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), und das Projekt verwendet [Semantic Versioning](https://semver.org/lang/de/).
 
+## [2.7.2] – 2026-12-16
+
+### Behoben – saubere Windows-Pakete, echte Trophäen-Zahlen und die richtige Versionsnummer
+- **Python und Flutter überschreiben sich nicht mehr:** Beide Windows-Installer nutzten dieselbe AppId, denselben Ordner und denselben Verknüpfungsnamen. Wer den einen installierte, ersetzte den anderen, und die Verknüpfung konnte die falsche App starten. Die Python-Ausgabe hat jetzt eine eigene AppId, einen eigenen Ordner und die Verknüpfung *Steam Idle Automation (Python)*; die Flutter-Ausgabe installiert sich als *Steam Idle Automation (Flutter)* und räumt alte Python-Reste aus ihrem Ordner.
+- **Klare Dateinamen:** `…-Flutter-Setup.exe`, `…-Flutter-Portable.zip`, `…-Python-Setup.exe` und `…-Python-Portable.exe`.
+- **Trophäen-Zahlen laden für die ganze Bibliothek:** Die Flutter-App fragte Steam für jedes Spiel einzeln (rund 1.800 Anfragen gleichzeitig); Steam bremste die meisten aus, und diese Spiele blieben auf *offen (?)*. Jetzt fragt sie wie die Python-App 100 Spiele pro Anfrage ab, wiederholt gebremste Anfragen mit Pause, und Spiele ohne Achievements (Dedicated Server, Tools) werden als solche erkannt.
+- **Richtige Version überall:** Fenstertitel und Seitenleiste zeigten fest *v2.2* / *v2.3*; die Version kommt jetzt aus einer einzigen Stelle.
+- **Tests:** 2 neue Flutter-Tests (`ach_counts_test.dart`), insgesamt 43.
+
 ## [2.7.1] – 2026-12-16
 
 ### Behoben – Achievements-Durchlauf blieb an einem Spiel hängen, das Steam ablehnt

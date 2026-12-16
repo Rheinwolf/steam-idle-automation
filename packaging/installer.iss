@@ -1,17 +1,19 @@
-; Inno Setup script for Steam Idle Automation (Windows Installer)
+; Inno Setup script for Steam Idle Automation – classic Python/Tkinter edition (Windows Installer)
 ; Compile with: iscc /DAppVersion=0.8.0 packaging\installer.iss
 
 #ifndef AppVersion
   #define AppVersion "0.8.0"
 #endif
 
-#define AppName "Steam Idle Automation"
+#define AppName "Steam Idle Automation (Python)"
 #define AppExeName "SteamIdleAutomation.exe"
 #define AppPublisher "Rheinwolf"
 #define AppURL "https://github.com/Rheinwolf/steam-idle-automation"
 
 [Setup]
-AppId={{7E84A2F3-4C19-4C87-A923-9E2E5F3D7A01}
+; Own AppId since v2.7.2 so the Python and the Flutter edition no longer
+; overwrite each other (same folder, same shortcut) when both are installed.
+AppId={{3B6F0C52-9D7E-4A61-B8F4-5C2E7A9D1E42}
 AppName={#AppName}
 AppVersion={#AppVersion}
 AppVerName={#AppName} {#AppVersion}
@@ -24,7 +26,7 @@ DefaultGroupName={#AppName}
 AllowNoIcons=yes
 LicenseFile=..\LICENSE
 OutputDir=..\dist
-OutputBaseFilename=SteamIdleAutomation-v{#AppVersion}-setup
+OutputBaseFilename=SteamIdleAutomation-v{#AppVersion}-Python-Setup
 SetupIconFile=..\assets\icon.ico
 UninstallDisplayIcon={app}\{#AppExeName}
 Compression=lzma2/ultra64

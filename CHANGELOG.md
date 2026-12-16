@@ -2,6 +2,15 @@
 
 All notable changes to this project are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [2.7.2] – 2026-12-16
+
+### Fixed – clean Windows packages, real achievement counts and the right version number
+- **Python and Flutter no longer overwrite each other:** both Windows installers used the same AppId, folder and shortcut name, so installing one replaced the other and the shortcut could start the wrong app. The Python edition now has its own AppId, folder and shortcut *Steam Idle Automation (Python)*; the Flutter edition installs as *Steam Idle Automation (Flutter)* and removes old Python leftovers from its folder.
+- **Clear file names:** `…-Flutter-Setup.exe`, `…-Flutter-Portable.zip`, `…-Python-Setup.exe` and `…-Python-Portable.exe`.
+- **Achievement counts load for the whole library:** the Flutter app asked Steam once per game (about 1,800 requests at once); Steam throttled most of them, and those games stayed *open (?)*. It now asks for 100 games per request like the Python app, retries throttled requests with back-off, and games without achievements (dedicated servers, tools) are recognised as such.
+- **Correct version everywhere:** window title and sidebar showed a fixed *v2.2* / *v2.3*; the version now comes from one constant.
+- **Tests:** 2 new Flutter tests (`ach_counts_test.dart`), 43 in total.
+
 ## [2.7.1] – 2026-12-16
 
 ### Fixed – Achievements run got stuck on a game Steam refuses

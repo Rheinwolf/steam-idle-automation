@@ -4,7 +4,7 @@
 
 A lightweight cross-platform desktop tool (Windows, macOS Apple Silicon & Linux — Python + Tkinter) that works through **your own** Steam library, accumulates playtime, unlocks achievements at your chosen pace and order, and claims free Steam packages in the background – without actually launching any game.
 
-> ✅ **Release v2.7.1 — 100 % Feature-Parity Flutter + Dart Native Desktop Edition (with Inline Free Packages Scan Settings, Live Overview Statistics & 8 Sort Options, Documents Cover Cache, Complete 3-Level Debug Log & Windows Installer) + Classic Python/Tkinter Edition (Windows x64, macOS ARM64, Linux x86_64 & ARM64).** Features 3 live-switchable themes (**Steam Neon**, **Arcade Trophy**, **Minimal Studio**), high-density 38 px tables with cached Steam game banners, **MSI Afterburner / RTSS OSD-Safe-Zone**, subtle **Ambient Animations**, a compiled pure-Dart FFI Steamworks worker (`steam_worker.exe`) sharing a 32-slot Steam pool, real Steam Web API + local `packageinfo.vdf` library & achievement progress, **real-time Free Packages → Playtime & Achievements live push**, built-in **Steam Mini-Browser login**, **cooldown-safe 3× auto-skip + manual skip**, Steam leftover cleanup, and shared `Documents/Steam Idle Automation` settings.
+> ✅ **Release v2.7.2 — 100 % Feature-Parity Flutter + Dart Native Desktop Edition (with Inline Free Packages Scan Settings, Live Overview Statistics & 8 Sort Options, Documents Cover Cache, Complete 3-Level Debug Log & Windows Installer) + Classic Python/Tkinter Edition (Windows x64, macOS ARM64, Linux x86_64 & ARM64).** Features 3 live-switchable themes (**Steam Neon**, **Arcade Trophy**, **Minimal Studio**), high-density 38 px tables with cached Steam game banners, **MSI Afterburner / RTSS OSD-Safe-Zone**, subtle **Ambient Animations**, a compiled pure-Dart FFI Steamworks worker (`steam_worker.exe`) sharing a 32-slot Steam pool, real Steam Web API + local `packageinfo.vdf` library & achievement progress, **real-time Free Packages → Playtime & Achievements live push**, built-in **Steam Mini-Browser login**, **cooldown-safe 3× auto-skip + manual skip**, Steam leftover cleanup, and shared `Documents/Steam Idle Automation` settings.
 
 ## What it will do
 
@@ -43,7 +43,8 @@ A lightweight cross-platform desktop tool (Windows, macOS Apple Silicon & Linux 
 
 | Platform | Ready-to-use Downloads | Notes |
 |---|---|---|
-| **Windows (x64)** | `SteamIdleAutomation-v…-setup.exe` *(Installer)* or `…-portable.exe` *(Portable)* | Zero Python needed |
+| **Windows (x64) – Flutter app (recommended)** | `SteamIdleAutomation-v…-Flutter-Setup.exe` *(Installer)* or `…-Flutter-Portable.zip` *(extract, then start `steam_idle_preview.exe`)* | The modern app |
+| **Windows (x64) – classic Python app** | `SteamIdleAutomation-v…-Python-Setup.exe` *(Installer)* or `…-Python-Portable.exe` *(single file)* | Both apps can be installed side by side |
 | **macOS Apple Silicon (ARM64)** | `SteamIdleAutomation-v…-macos-arm64.dmg` | Drag `.app` to *Applications*. First launch (ad-hoc signed): right-click → **Open** or run `xattr -cr /Applications/SteamIdleAutomation.app`. Local idling needs a Universal2/ARM64 `libsteam_api.dylib` (Steamworks SDK 1.52+). |
 | **Linux (`x86_64` / Steam Deck)** | `SteamIdleAutomation-v…-linux-amd64.deb` or `…-linux-x86_64.tar.gz` *(incl. `install.sh`)* | Install `.deb` via `sudo apt install ./SteamIdleAutomation-…deb`, or extract `.tar.gz` and run `./install.sh` (no `sudo` needed). Supports native, Flatpak & Snap Steam. |
 | **Linux (`arm64`)** | `SteamIdleAutomation-v…-linux-arm64.deb` or `…-linux-arm64.tar.gz` *(incl. `install.sh`)* | Full GUI, Free Packages & Web API natively on ARM64 Linux |
