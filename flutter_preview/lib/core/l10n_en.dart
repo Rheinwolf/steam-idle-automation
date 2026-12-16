@@ -407,4 +407,6 @@ const Map<String, String> enTexts = {
   'Bereit zum Hinzufügen': 'Ready to add',
   'Hohe Priorität': 'High priority',
   '{0} Achievements': '{0} achievements',
+  '⚠ Steam hat die Achievements für „{0}“ abgelehnt und das Spiel wird in diesem Durchlauf übersprungen. Häufige Gründe: Das Spiel ist gerade geöffnet, es ist nur über Family Sharing / geliehen, oder dein Konto besitzt die Lizenz nicht (mehr).': '⚠ Steam refused the achievements for "{0}", so the game is skipped in this run. Common reasons: the game is open right now, it is only borrowed via Family Sharing, or your account does not own the license (anymore).',
+  '⚠ Achievements für „{0}“ fehlgeschlagen ({1}) – wird in diesem Durchlauf übersprungen.': '⚠ Achievements for "{0}" failed ({1}) – skipped in this run.',
 };
