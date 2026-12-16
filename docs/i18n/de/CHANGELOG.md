@@ -4,6 +4,11 @@
 
 Alle wichtigen Änderungen an diesem Projekt werden in dieser Datei dokumentiert. Das Format folgt [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), und das Projekt verwendet [Semantic Versioning](https://semver.org/lang/de/).
 
+## [2.7.1] – 2026-12-16
+
+### Behoben – Achievements-Durchlauf blieb an einem Spiel hängen, das Steam ablehnt
+- Lehnt Steam den Start eines Spiels für Achievements ab (z. B. *SteamAPI_InitFlat failed (code=1)*), versucht die Flutter-App dieses Spiel nicht mehr endlos erneut. Es wird für den Rest des Durchlaufs übersprungen, die Warteschlange geht zum nächsten Spiel weiter, und eine verständliche Meldung nennt die üblichen Gründe (Spiel gerade geöffnet, nur über Family Sharing geliehen oder Lizenz nicht vorhanden).
+
 ## [2.7.0] – 2026-12-15
 
 ### Neu – Python-App: Listen-Sortierung, Status-Reiter und klickbare Kacheln bei Free Packages

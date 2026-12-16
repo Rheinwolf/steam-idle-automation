@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [2.7.1] – 2026-12-16
+
+### Fixed – Achievements run got stuck on a game Steam refuses
+- If Steam refuses to start a game for achievements (for example *SteamAPI_InitFlat failed (code=1)*), the Flutter app no longer retries that game endlessly. It is skipped for the rest of the run, the queue moves on to the next game, and one clear message explains the usual reasons (game open right now, borrowed via Family Sharing, or license not owned).
+
 ## [2.7.0] – 2026-12-15
 
 ### Added – Python app: list order, status tabs and clickable tiles for Free Packages

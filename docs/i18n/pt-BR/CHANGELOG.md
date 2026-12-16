@@ -4,6 +4,11 @@
 
 Todas as alterações relevantes deste projeto são documentadas neste arquivo. O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o projeto usa [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [2.7.1] – 2026-12-16
+
+### Corrigido – a execução de conquistas travava em um jogo recusado pela Steam
+- Se a Steam recusar iniciar um jogo para conquistas (ex.: *SteamAPI_InitFlat failed (code=1)*), o app Flutter não tenta mais esse jogo sem parar. Ele é ignorado no resto da execução, a fila segue para o próximo jogo e uma mensagem clara explica os motivos comuns (jogo aberto, emprestado pelo Compartilhamento Familiar ou licença não possuída).
+
 ## [2.7.0] – 2026-12-15
 
 ### Adicionado – App Python: ordem da lista, abas de status e blocos clicáveis nos Free Packages

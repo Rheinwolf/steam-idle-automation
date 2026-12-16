@@ -4,6 +4,11 @@
 
 Todos los cambios relevantes de este proyecto se documentan en este archivo. El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
+## [2.7.1] – 2026-12-16
+
+### Corregido – la pasada de logros se atascaba en un juego que Steam rechaza
+- Si Steam rechaza iniciar un juego para logros (p. ej. *SteamAPI_InitFlat failed (code=1)*), la app Flutter ya no lo reintenta sin fin. Se omite durante el resto de la pasada, la cola sigue con el siguiente juego y un mensaje claro explica los motivos habituales (juego abierto, prestado por Préstamo familiar o licencia no adquirida).
+
 ## [2.7.0] – 2026-12-15
 
 ### Añadido – App de Python: orden de la lista, pestañas de estado y mosaicos clicables en Free Packages

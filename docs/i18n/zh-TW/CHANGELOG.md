@@ -4,6 +4,11 @@
 
 本專案的所有重要變更都記錄在此檔案中。格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/)，專案採用[語意化版本](https://semver.org/lang/zh-TW/)。
 
+## [2.7.1] – 2026-12-16
+
+### 修正 – 成就執行卡在被 Steam 拒絕的遊戲上
+- 若 Steam 拒絕為成就啟動某款遊戲（例如 *SteamAPI_InitFlat failed (code=1)*），Flutter 應用程式不再無限重試該遊戲。本次執行的其餘部分會略過它，佇列繼續下一款遊戲，並以清楚的訊息說明常見原因（遊戲正在執行、透過家庭共享借用或沒有授權）。
+
 ## [2.7.0] – 2026-12-15
 
 ### 新增 – Python 應用程式：Free Packages 的清單排序、狀態分頁與可點擊卡片

@@ -4,6 +4,11 @@
 
 Toutes les modifications notables de ce projet sont documentées dans ce fichier. Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le projet utilise le [versionnage sémantique](https://semver.org/lang/fr/).
 
+## [2.7.1] – 2026-12-16
+
+### Corrigé – le passage des succès restait bloqué sur un jeu refusé par Steam
+- Si Steam refuse de lancer un jeu pour les succès (par ex. *SteamAPI_InitFlat failed (code=1)*), l'app Flutter ne réessaie plus ce jeu à l'infini. Il est ignoré pour le reste du passage, la file passe au jeu suivant et un message clair explique les raisons habituelles (jeu ouvert, prêté via le Partage familial ou licence non possédée).
+
 ## [2.7.0] – 2026-12-15
 
 ### Ajouté – App Python : ordre de la liste, onglets d'état et tuiles cliquables pour les Free Packages

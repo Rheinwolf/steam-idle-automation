@@ -4,6 +4,11 @@
 
 Wszystkie istotne zmiany w tym projekcie są dokumentowane w tym pliku. Format jest zgodny z [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), a projekt stosuje [wersjonowanie semantyczne](https://semver.org/lang/pl/).
 
+## [2.7.1] – 2026-12-16
+
+### Naprawiono – przebieg osiągnięć zawieszał się na grze odrzucanej przez Steam
+- Jeśli Steam odmówi uruchomienia gry dla osiągnięć (np. *SteamAPI_InitFlat failed (code=1)*), aplikacja Flutter nie ponawia już tej gry w nieskończoność. Jest pomijana do końca przebiegu, kolejka przechodzi do następnej gry, a czytelny komunikat podaje typowe przyczyny (gra jest otwarta, wypożyczona przez Family Sharing lub brak licencji).
+
 ## [2.7.0] – 2026-12-15
 
 ### Dodano – Aplikacja Python: kolejność listy, karty statusu i klikalne kafelki w Free Packages
