@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math' as math;
 
 import '../models.dart';
 import 'config_store.dart';
@@ -289,80 +290,113 @@ class SteamLibraryService {
   /// Fetches real per-game `unlocked / total` achievement counts from Steam Web API
   /// (`ISteamUserStats/GetPlayerAchievements/v1`) in parallel batches, streaming updates
   /// back to the UI via [onBatch] so 500+ games populate smoothly in seconds.
+  /// Parses `IPlayerService/GetTopAchievementsForGames` into
+  /// `{appid: (unlocked, total)}` (same as the Python app's parser).
+  static Map<int, (int, int)> parseTopAchievements(Object? decoded) {
+    final out = <int, (int, int)>{};
+    final resp = decoded is Map ? decoded['response'] : null;
+    final games = resp is Map ? resp['games'] : null;
+    if (games is! List) return out;
+    for (final e in games) {
+      if (e is! Map) continue;
+      final appid = int.tryParse('${e['appid']}');
+      if (appid == null) continue;
+      final total = math.max(0, int.tryParse('${e['total_achievements'] ?? 0}') ?? 0);
+      final list = e['achievements'];
+      final unl = list is List ? list.length : 0;
+      out[appid] = (total > 0 ? math.min(unl, total) : 0, total);
+    }
+    return out;
+  }
+
+  /// Loads real achievement counts for many games at once.
+  ///
+  /// v2.7.2: uses the batch endpoint `GetTopAchievementsForGames` (100 games
+  /// per request, like the Python app) instead of one `GetPlayerAchievements`
+  /// call per game. The old way fired ~1800 requests in parallel, Steam
+  /// answered most with HTTP 429 (rate limit) and those games stayed
+  /// "open (?)" forever. Rate limits and network errors are now retried with
+  /// back-off, and the outcome is written to the debug log.
   static Future<void> fetchAchievementProgress({
     required AppConfig cfg,
     required List<int> appIds,
     required void Function(Map<int, (int unlocked, int total)> batch) onBatch,
     bool Function()? isCancelled,
+    Future<String?> Function(Uri uri)? fetch,
+    Duration retryBase = const Duration(seconds: 2),
   }) async {
     if (!cfg.hasWebApi || appIds.isEmpty) return;
+    final unique = appIds.toSet().where((a) => a > 0).toList();
+    const batchSize = 100;
+    final batches = <List<int>>[
+      for (var i = 0; i < unique.length; i += batchSize)
+        unique.sublist(i, math.min(i + batchSize, unique.length)),
+    ];
+    final log = DebugLogger.instance;
+    log.debug('lib', 'Achievement counts: ${unique.length} games in ${batches.length} batches');
 
-    final client = HttpClient()
-      ..connectionTimeout = const Duration(seconds: 8)
-      ..maxConnectionsPerHost = 8;
+    final client = HttpClient()..connectionTimeout = const Duration(seconds: 10);
+    var resolved = 0;
+    var failedBatches = 0;
 
-    var cursor = 0;
-    final pending = <int, (int, int)>{};
-
-    Future<void> worker() async {
-      while (true) {
-        if (isCancelled != null && isCancelled()) return;
-        if (cursor >= appIds.length) return;
-        final appid = appIds[cursor++];
+    Future<String?> defaultFetch(Uri uri) async {
+      for (var attempt = 0; attempt < 5; attempt++) {
+        if (isCancelled != null && isCancelled()) return null;
         try {
-          final uri = Uri.https(
-            'api.steampowered.com',
-            '/ISteamUserStats/GetPlayerAchievements/v1/',
-            {
-              'key': cfg.apiKey,
-              'steamid': cfg.steamId,
-              'appid': '$appid',
-            },
-          );
           final req = await client.getUrl(uri);
-          final resp = await req.close().timeout(const Duration(seconds: 10));
+          final resp = await req.close().timeout(const Duration(seconds: 30));
           final body = await resp.transform(utf8.decoder).join();
-          if (resp.statusCode == 200) {
-            final decoded = jsonDecode(body);
-            final stats = (decoded is Map) ? decoded['playerstats'] : null;
-            if (stats is Map && stats['success'] == true) {
-              final list = stats['achievements'];
-              if (list is List) {
-                var unl = 0;
-                for (final a in list) {
-                  if (a is Map && (a['achieved'] == 1 || a['achieved'] == true)) {
-                    unl++;
-                  }
-                }
-                pending[appid] = (unl, list.length);
-              } else {
-                pending[appid] = (0, 0);
-              }
-            } else {
-              pending[appid] = (0, 0);
-            }
-          } else if (resp.statusCode == 400) {
-            // Game has no achievements / stats
-            pending[appid] = (0, 0);
-          }
-        } catch (_) {}
-
-        if (pending.length >= 12) {
-          final flush = Map<int, (int, int)>.from(pending);
-          pending.clear();
-          onBatch(flush);
+          if (resp.statusCode == 200) return body;
+          log.debug('lib', 'Achievement batch HTTP ${resp.statusCode} (attempt ${attempt + 1})');
+          if (resp.statusCode != 429 && resp.statusCode < 500) return null;
+        } catch (e) {
+          log.debug('lib', 'Achievement batch network error (attempt ${attempt + 1}): $e');
         }
+        await Future<void>.delayed(retryBase * (1 << attempt));
+      }
+      return null;
+    }
+
+    final get = fetch ?? defaultFetch;
+    var cursor = 0;
+    Future<void> worker() async {
+      while (cursor < batches.length) {
+        if (isCancelled != null && isCancelled()) return;
+        final batch = batches[cursor++];
+        final params = <String, String>{
+          'key': cfg.apiKey,
+          'steamid': cfg.steamId,
+          'max_achievements': '10000',
+          for (var i = 0; i < batch.length; i++) 'appids[$i]': '${batch[i]}',
+        };
+        final uri = Uri.https('api.steampowered.com', '/IPlayerService/GetTopAchievementsForGames/v1/', params);
+        final body = await get(uri);
+        if (body == null) {
+          failedBatches++;
+          continue;
+        }
+        Map<int, (int, int)> parsed;
+        try {
+          parsed = parseTopAchievements(jsonDecode(body));
+        } catch (_) {
+          failedBatches++;
+          continue;
+        }
+        // A successful answer covers the whole batch: a game Steam leaves out
+        // has no achievements (dedicated servers, tools, demos …).
+        for (final id in batch) {
+          parsed.putIfAbsent(id, () => (0, 0));
+        }
+        resolved += parsed.length;
+        onBatch(parsed);
       }
     }
 
     try {
-      await Future.wait(List.generate(8, (_) => worker()));
-      if (pending.isNotEmpty) {
-        onBatch(Map<int, (int, int)>.from(pending));
-        pending.clear();
-      }
+      await Future.wait(List.generate(math.min(3, batches.length), (_) => worker()));
     } finally {
       client.close(force: true);
+      log.debug('lib', 'Achievement counts done: $resolved/${unique.length} resolved, $failedBatches failed batches');
     }
   }
 }

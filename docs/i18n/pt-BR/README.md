@@ -6,7 +6,7 @@
 
 Uma pequena ferramenta para Windows com interface gráfica (Python + Tkinter) que percorre a **sua própria** biblioteca Steam e faz o Steam contar tempo de jogo para cada jogo – sem realmente iniciar o jogo.
 
-> ✅ **Versão estável v2.7.1 – Windows x64, macOS Apple Silicon (ARM64), Linux x86_64 e Linux ARM64.** Pacotes prontos para as 4 plataformas (Windows `.exe`, macOS ARM64 `.dmg`, Linux `.tar.gz` + `.deb`), biblioteca local/API, tempo de jogo, conquistas (7 ordens), Free Packages com mini-navegador e pasta compartilhada `Documents/Steam Idle Automation`.
+> ✅ **Versão estável v2.7.2 – Windows x64, macOS Apple Silicon (ARM64), Linux x86_64 e Linux ARM64.** Pacotes prontos para as 4 plataformas (Windows `.exe`, macOS ARM64 `.dmg`, Linux `.tar.gz` + `.deb`), biblioteca local/API, tempo de jogo, conquistas (7 ordens), Free Packages com mini-navegador e pasta compartilhada `Documents/Steam Idle Automation`.
 
 ## O que ela fará
 

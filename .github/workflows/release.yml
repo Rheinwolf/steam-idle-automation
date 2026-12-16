@@ -119,8 +119,8 @@ jobs:
         run: |
           tag="v${{ needs.release.outputs.version }}"
           gh release upload "$tag" \
-            "dist/SteamIdleAutomation-v${{ needs.release.outputs.version }}-portable.exe" \
-            "dist/SteamIdleAutomation-v${{ needs.release.outputs.version }}-setup.exe" \
+            "dist/SteamIdleAutomation-v${{ needs.release.outputs.version }}-Python-Portable.exe" \
+            "dist/SteamIdleAutomation-v${{ needs.release.outputs.version }}-Python-Setup.exe" \
             --clobber
 
   build-flutter-windows:
@@ -164,7 +164,7 @@ jobs:
           New-Item -ItemType Directory -Force -Path dist | Out-Null
           $ver = "${{ needs.release.outputs.version }}"
           Compress-Archive -Path "flutter_preview\build\windows\x64\runner\Release\*" `
-            -DestinationPath "dist\SteamIdleAutomation-v$ver-flutter-win64.zip" -Force
+            -DestinationPath "dist\SteamIdleAutomation-v$ver-Flutter-Portable.zip" -Force
           $iscc = (Get-Command iscc -ErrorAction SilentlyContinue)?.Source
           if (-not $iscc) {
             foreach ($p in @("C:\Program Files (x86)\Inno Setup 6\ISCC.exe", "C:\Program Files\Inno Setup 6\ISCC.exe")) {
@@ -184,8 +184,8 @@ jobs:
         run: |
           tag="v${{ needs.release.outputs.version }}"
           gh release upload "$tag" \
-            "dist/SteamIdleAutomation-v${{ needs.release.outputs.version }}-flutter-win64.zip" \
-            "dist/SteamIdleAutomation-v${{ needs.release.outputs.version }}-flutter-setup.exe" \
+            "dist/SteamIdleAutomation-v${{ needs.release.outputs.version }}-Flutter-Portable.zip" \
+            "dist/SteamIdleAutomation-v${{ needs.release.outputs.version }}-Flutter-Setup.exe" \
             --clobber
 
   build-macos-arm64:

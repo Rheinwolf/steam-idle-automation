@@ -4,6 +4,15 @@
 
 本项目的所有重要变更都记录在此文件中。格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，项目采用[语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [2.7.2] – 2026-12-16
+
+### 修复 – 干净的 Windows 安装包、真实的成就数量和正确的版本号
+- **Python 版和 Flutter 版不再互相覆盖：** 两个 Windows 安装程序使用相同的 AppId、文件夹和快捷方式名称，安装一个会替换另一个，快捷方式可能打开错误的应用。Python 版现在有自己的 AppId、文件夹和快捷方式 *Steam Idle Automation (Python)*；Flutter 版安装为 *Steam Idle Automation (Flutter)*，并清除其文件夹中旧的 Python 残留。
+- **清晰的文件名：** `…-Flutter-Setup.exe`、`…-Flutter-Portable.zip`、`…-Python-Setup.exe` 和 `…-Python-Portable.exe`。
+- **为整个游戏库加载成就数量：** Flutter 应用过去逐个游戏向 Steam 查询（约 1,800 个请求同时发出），Steam 限制了大部分请求，这些游戏一直显示 *待处理 (?)*。现在像 Python 应用一样每次请求 100 个游戏，被限流的请求会间隔重试，没有成就的游戏（专用服务器、工具）也能正确识别。
+- **到处都是正确的版本：** 窗口标题和侧边栏曾固定显示 *v2.2* / *v2.3*，现在版本只来自一个常量。
+- **测试：** 2 个新的 Flutter 测试（`ach_counts_test.dart`），共 43 个。
+
 ## [2.7.1] – 2026-12-16
 
 ### 修复 – 成就运行卡在被 Steam 拒绝的游戏上

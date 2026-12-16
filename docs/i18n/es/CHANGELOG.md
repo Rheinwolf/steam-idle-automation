@@ -4,6 +4,15 @@
 
 Todos los cambios relevantes de este proyecto se documentan en este archivo. El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
+## [2.7.2] – 2026-12-16
+
+### Corregido – paquetes de Windows limpios, recuentos reales de logros y número de versión correcto
+- **Python y Flutter ya no se sobrescriben:** ambos instaladores usaban el mismo AppId, carpeta y nombre de acceso directo; instalar uno reemplazaba al otro y el acceso directo podía abrir la app equivocada. La edición Python tiene ahora su propio AppId, carpeta y acceso directo *Steam Idle Automation (Python)*; la edición Flutter se instala como *Steam Idle Automation (Flutter)* y elimina restos de Python de su carpeta.
+- **Nombres de archivo claros:** `…-Flutter-Setup.exe`, `…-Flutter-Portable.zip`, `…-Python-Setup.exe` y `…-Python-Portable.exe`.
+- **Los recuentos de logros se cargan para toda la biblioteca:** la app Flutter consultaba a Steam juego por juego (unas 1.800 peticiones a la vez); Steam limitaba la mayoría y esos juegos quedaban en *abierto (?)*. Ahora pide 100 juegos por petición como la app Python, reintenta las peticiones limitadas con pausa y reconoce los juegos sin logros (servidores dedicados, herramientas).
+- **Versión correcta en todas partes:** el título de la ventana y la barra lateral mostraban *v2.2* / *v2.3* fijos; ahora la versión sale de una sola constante.
+- **Pruebas:** 2 pruebas Flutter nuevas (`ach_counts_test.dart`), 43 en total.
+
 ## [2.7.1] – 2026-12-16
 
 ### Corregido – la pasada de logros se atascaba en un juego que Steam rechaza

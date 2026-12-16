@@ -4,6 +4,15 @@
 
 이 프로젝트의 주요 변경 사항은 모두 이 파일에 기록됩니다. 형식은 [Keep a Changelog](https://keepachangelog.com/ko/1.1.0/)를 따르며, 프로젝트는 [유의적 버전](https://semver.org/lang/ko/)을 사용합니다.
 
+## [2.7.2] – 2026-12-16
+
+### 수정 – 깔끔한 Windows 패키지, 실제 도전 과제 수, 올바른 버전 번호
+- **Python 판과 Flutter 판이 서로 덮어쓰지 않음:** 두 Windows 설치 프로그램이 같은 AppId, 폴더, 바로 가기 이름을 써서 하나를 설치하면 다른 하나가 대체되고 바로 가기가 엉뚱한 앱을 열 수 있었습니다. Python 판은 이제 고유한 AppId, 폴더, 바로 가기 *Steam Idle Automation (Python)*을 쓰고, Flutter 판은 *Steam Idle Automation (Flutter)*로 설치되며 폴더의 오래된 Python 잔여물을 지웁니다.
+- **명확한 파일 이름:** `…-Flutter-Setup.exe`, `…-Flutter-Portable.zip`, `…-Python-Setup.exe`, `…-Python-Portable.exe`.
+- **전체 라이브러리의 도전 과제 수 로드:** Flutter 앱은 게임마다 Steam에 따로 물었습니다(동시에 약 1,800건). Steam이 대부분을 제한해 그 게임들은 *대기 (?)*로 남았습니다. 이제 Python 앱처럼 요청당 100개 게임을 묻고, 제한된 요청은 간격을 두고 재시도하며, 도전 과제가 없는 게임(전용 서버, 도구)도 제대로 인식합니다.
+- **어디서나 올바른 버전:** 창 제목과 사이드바가 고정된 *v2.2* / *v2.3*를 보여 줬지만, 이제 버전은 하나의 상수에서 옵니다.
+- **테스트:** 새 Flutter 테스트 2개(`ach_counts_test.dart`), 총 43개.
+
 ## [2.7.1] – 2026-12-16
 
 ### 수정 – Steam이 거부하는 게임에서 도전 과제 실행이 멈추던 문제

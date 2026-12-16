@@ -4,6 +4,15 @@
 
 Tutte le modifiche rilevanti a questo progetto sono documentate in questo file. Il formato segue [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/) e il progetto usa il [Versionamento Semantico](https://semver.org/lang/it/).
 
+## [2.7.2] – 2026-12-16
+
+### Corretto – pacchetti Windows puliti, conteggi reali degli obiettivi e numero di versione corretto
+- **Python e Flutter non si sovrascrivono più:** entrambi gli installer usavano lo stesso AppId, cartella e nome del collegamento; installarne uno sostituiva l'altro e il collegamento poteva avviare l'app sbagliata. L'edizione Python ha ora un proprio AppId, cartella e collegamento *Steam Idle Automation (Python)*; l'edizione Flutter si installa come *Steam Idle Automation (Flutter)* e rimuove i resti Python dalla sua cartella.
+- **Nomi dei file chiari:** `…-Flutter-Setup.exe`, `…-Flutter-Portable.zip`, `…-Python-Setup.exe` e `…-Python-Portable.exe`.
+- **I conteggi degli obiettivi si caricano per tutta la libreria:** l'app Flutter interrogava Steam gioco per gioco (circa 1.800 richieste insieme); Steam ne limitava la maggior parte e quei giochi restavano *aperto (?)*. Ora chiede 100 giochi per richiesta come l'app Python, ritenta le richieste limitate con pausa e riconosce i giochi senza obiettivi (server dedicati, strumenti).
+- **Versione corretta ovunque:** titolo della finestra e barra laterale mostravano *v2.2* / *v2.3* fissi; ora la versione viene da un'unica costante.
+- **Test:** 2 nuovi test Flutter (`ach_counts_test.dart`), 43 in totale.
+
 ## [2.7.1] – 2026-12-16
 
 ### Corretto – il passaggio degli obiettivi si bloccava su un gioco rifiutato da Steam

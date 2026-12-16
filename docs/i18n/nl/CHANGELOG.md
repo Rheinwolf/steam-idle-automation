@@ -4,6 +4,15 @@
 
 Alle noemenswaardige wijzigingen in dit project worden in dit bestand vastgelegd. Het formaat volgt [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/) en het project gebruikt [Semantic Versioning](https://semver.org/lang/nl/).
 
+## [2.7.2] – 2026-12-16
+
+### Opgelost – schone Windows-pakketten, echte prestatieaantallen en het juiste versienummer
+- **Python en Flutter overschrijven elkaar niet meer:** beide installers gebruikten dezelfde AppId, map en snelkoppelingsnaam; de ene installeren verving de andere en de snelkoppeling kon de verkeerde app starten. De Python-editie heeft nu een eigen AppId, map en snelkoppeling *Steam Idle Automation (Python)*; de Flutter-editie installeert als *Steam Idle Automation (Flutter)* en ruimt oude Python-resten in haar map op.
+- **Duidelijke bestandsnamen:** `…-Flutter-Setup.exe`, `…-Flutter-Portable.zip`, `…-Python-Setup.exe` en `…-Python-Portable.exe`.
+- **Prestatieaantallen laden voor de hele bibliotheek:** de Flutter-app vroeg Steam per spel (ongeveer 1.800 verzoeken tegelijk); Steam remde de meeste af en die spellen bleven *open (?)*. Nu vraagt ze 100 spellen per verzoek zoals de Python-app, herhaalt afgeremde verzoeken met pauze en herkent spellen zonder prestaties (dedicated servers, tools).
+- **Overal de juiste versie:** venstertitel en zijbalk toonden vast *v2.2* / *v2.3*; de versie komt nu uit één constante.
+- **Tests:** 2 nieuwe Flutter-tests (`ach_counts_test.dart`), 43 in totaal.
+
 ## [2.7.1] – 2026-12-16
 
 ### Opgelost – prestatieronde bleef hangen op een spel dat Steam weigert

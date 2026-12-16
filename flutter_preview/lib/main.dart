@@ -13,6 +13,7 @@ import 'core/debug_log.dart';
 import 'core/eta.dart';
 import 'core/free_packages.dart';
 import 'core/l10n.dart';
+
 import 'core/run_control.dart';
 import 'core/scheduler.dart';
 import 'core/steam_library.dart';
@@ -20,6 +21,9 @@ import 'core/steam_login.dart';
 import 'core/steamworks_finder.dart';
 import 'models.dart';
 import 'theme.dart';
+
+/// The one place for the app version (window, sidebar, debug log).
+const String kAppVersion = '2.7.2';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -642,7 +646,7 @@ class _PreviewShellState extends State<PreviewShell>
         logFilePath:
             '${userState.config.dataDirPath}${Platform.pathSeparator}steam_idle.log',
         level: userState.config.debugLogLevel,
-        appVersion: '2.7.1',
+        appVersion: kAppVersion,
         settingsSummary: userState.config.formatSafeSummary(),
       );
       CoverCache.instance.configure(
@@ -2032,9 +2036,12 @@ class _PreviewShellState extends State<PreviewShell>
                             ),
                           ),
                         ),
-                        Text(
-                          'v2.3 Flutter',
-                          style: TextStyle(color: p.accent, fontSize: 11, fontWeight: FontWeight.w600),
+                        Flexible(
+                          child: Text(
+                            'v$kAppVersion',
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(color: p.accent, fontSize: 11, fontWeight: FontWeight.w600),
+                          ),
                         ),
                       ],
                     ),
@@ -3985,7 +3992,7 @@ class _PreviewShellState extends State<PreviewShell>
                       await DebugLogger.instance.configure(
                         logFilePath: DebugLogger.instance.file!.path,
                         level: entry.$1,
-                        appVersion: '2.7.1',
+                        appVersion: kAppVersion,
                         settingsSummary: _userConfig.formatSafeSummary(),
                         startSession: false,
                       );

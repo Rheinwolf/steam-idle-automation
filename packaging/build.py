@@ -107,7 +107,7 @@ def _pyinstaller_common(version: str, *, windowed: bool = True) -> list[str]:
 # -- Windows -----------------------------------------------------------------
 
 def build_portable(version: str) -> Path:
-    name = f"SteamIdleAutomation-v{version}-portable"
+    name = f"SteamIdleAutomation-v{version}-Python-Portable"
     cmd = [
         *_pyinstaller_common(version, windowed=True),
         "--onefile",
@@ -148,7 +148,7 @@ def build_installer(version: str, require_iscc: bool = True) -> Path | None:
         subprocess.run([str(iscc), f"/DAppVersion={version}", str(ISS)], cwd=ROOT, check=True)
     finally:
         flag.unlink(missing_ok=True)
-    return DIST / f"SteamIdleAutomation-v{version}-setup.exe"
+    return DIST / f"SteamIdleAutomation-v{version}-Python-Setup.exe"
 
 
 # -- macOS (Apple Silicon ARM64 / Intel) -------------------------------------
@@ -404,7 +404,7 @@ def smoke_test(version: str, portable: bool = True, installer: bool = True) -> N
     """Verify packaged executables dispatch ``--worker`` and stream STATUS lines cleanly."""
     if sys.platform == "win32":
         if portable:
-            _smoke_worker_binary("portable", DIST / f"SteamIdleAutomation-v{version}-portable.exe")
+            _smoke_worker_binary("portable", DIST / f"SteamIdleAutomation-v{version}-Python-Portable.exe")
         if installer:
             _smoke_worker_binary("onedir", DIST / "SteamIdleAutomation" / "SteamIdleAutomation.exe")
     elif sys.platform == "darwin":
