@@ -100,6 +100,11 @@ class _PreviewShellState extends State<PreviewShell>
   bool _disposed = false;
   final Set<int> _doneIds = {};
   final Set<int> _achDoneIds = {};
+  /// Games whose Achievements worker could not start in this run (e.g. Steam
+  /// refused SteamAPI_Init). Skipped until the next run so one broken game
+  /// can never block the whole queue in an endless retry loop.
+  final Set<int> _achFailedIds = {};
+  final Map<int, String> _achLastError = {};
   final Map<String, int> _freeFailCounts = {};
   EtaEngine _eta = EtaEngine();
   String _librarySourceLabel = 'Demo-Bibliothek';
@@ -637,7 +642,7 @@ class _PreviewShellState extends State<PreviewShell>
         logFilePath:
             '${userState.config.dataDirPath}${Platform.pathSeparator}steam_idle.log',
         level: userState.config.debugLogLevel,
-        appVersion: '2.7.0',
+        appVersion: '2.7.1',
         settingsSummary: userState.config.formatSafeSummary(),
       );
       CoverCache.instance.configure(
@@ -998,9 +1003,32 @@ class _PreviewShellState extends State<PreviewShell>
     if (owner == 'idle' && status != 'running' && _playtimeRunning) {
       unawaited(_pumpPlaytimeSlots());
     }
+    if (status == 'error' && owner == 'achievements') {
+      _onAchWorkerError(appid, detail);
+      return;
+    }
     if (status == 'error') {
       _showToast(tr('⚠ Steamworks App {0} ({1}): {2}', [appid, owner, detail]));
     }
+  }
+
+  /// One clear message per failed game instead of a toast storm, and the game
+  /// is parked for this run so the loop moves on to the next one.
+  void _onAchWorkerError(int appid, String detail) {
+    if (!detail.startsWith('exit=')) {
+      _achLastError[appid] = detail;
+      return; // the exit event follows right after and reports once
+    }
+    final reason = _achLastError.remove(appid) ?? detail;
+    final firstTime = _achFailedIds.add(appid);
+    if (!firstTime) return;
+    final name = _games.where((g) => g.appid == appid).map((g) => g.name).firstOrNull ?? 'App $appid';
+    final initFailed = reason.contains('SteamAPI_Init');
+    final msg = initFailed
+        ? tr('⚠ Steam hat die Achievements für „{0}“ abgelehnt und das Spiel wird in diesem Durchlauf übersprungen. Häufige Gründe: Das Spiel ist gerade geöffnet, es ist nur über Family Sharing / geliehen, oder dein Konto besitzt die Lizenz nicht (mehr).', [name])
+        : tr('⚠ Achievements für „{0}“ fehlgeschlagen ({1}) – wird in diesem Durchlauf übersprungen.', [name, reason]);
+    _addLog(msg, tag: 'ach');
+    _showToast(msg);
   }
 
   bool get _canRunNativeSteamworks =>
@@ -1257,6 +1285,8 @@ class _PreviewShellState extends State<PreviewShell>
     setState(() {
       _achRunning = true;
       _achStandby = false;
+      _achFailedIds.clear();
+      _achLastError.clear();
     });
     if (!_canRunNativeSteamworks) {
       _showToast(tr('🏆 Achievements-Demo gestartet.'));
@@ -1276,6 +1306,7 @@ class _PreviewShellState extends State<PreviewShell>
             .where((g) =>
                 g.hasOpenAchievements &&
                 !g.achCheckedProtected &&
+                !_achFailedIds.contains(g.appid) &&
                 g.state != GameRunState.excluded &&
                 !_slotPool.isRunning(g.appid))
             .take(room)
@@ -1617,6 +1648,8 @@ class _PreviewShellState extends State<PreviewShell>
   }
 
   Future<void> _unlockSingleGameAch(PreviewGame g) async {
+    // A manual retry outside a run gets a fresh chance (and a fresh message).
+    if (!_achRunning) _achFailedIds.remove(g.appid);
     if (_canRunNativeSteamworks) {
       final ok = await _workerMgr.startGame(
         appid: g.appid,
@@ -3952,7 +3985,7 @@ class _PreviewShellState extends State<PreviewShell>
                       await DebugLogger.instance.configure(
                         logFilePath: DebugLogger.instance.file!.path,
                         level: entry.$1,
-                        appVersion: '2.7.0',
+                        appVersion: '2.7.1',
                         settingsSummary: _userConfig.formatSafeSummary(),
                         startSession: false,
                       );

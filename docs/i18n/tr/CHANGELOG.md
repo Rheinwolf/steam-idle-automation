@@ -4,6 +4,11 @@
 
 Bu projedeki tüm önemli değişiklikler bu dosyada belgelenir. Biçim [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) standardını izler ve proje [Anlamsal Sürümleme](https://semver.org/lang/tr/) kullanır.
 
+## [2.7.1] – 2026-12-16
+
+### Düzeltildi – başarım çalıştırması Steam'in reddettiği bir oyunda takılıyordu
+- Steam bir oyunu başarımlar için başlatmayı reddederse (ör. *SteamAPI_InitFlat failed (code=1)*), Flutter uygulaması o oyunu artık sonsuza kadar yeniden denemiyor. Oyun çalıştırmanın geri kalanında atlanır, kuyruk sonraki oyuna geçer ve anlaşılır bir mesaj olağan nedenleri açıklar (oyun şu an açık, Aile Paylaşımı ile ödünç alınmış veya lisans yok).
+
 ## [2.7.0] – 2026-12-15
 
 ### Eklendi – Python uygulaması: Free Packages için liste sırası, durum sekmeleri ve tıklanabilir kutucuklar

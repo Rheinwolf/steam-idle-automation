@@ -4,6 +4,11 @@
 
 Alle noemenswaardige wijzigingen in dit project worden in dit bestand vastgelegd. Het formaat volgt [Keep a Changelog](https://keepachangelog.com/nl/1.1.0/) en het project gebruikt [Semantic Versioning](https://semver.org/lang/nl/).
 
+## [2.7.1] – 2026-12-16
+
+### Opgelost – prestatieronde bleef hangen op een spel dat Steam weigert
+- Als Steam weigert een spel voor prestaties te starten (bijv. *SteamAPI_InitFlat failed (code=1)*), probeert de Flutter-app dat spel niet meer eindeloos opnieuw. Het wordt de rest van de ronde overgeslagen, de wachtrij gaat door naar het volgende spel en een duidelijke melding noemt de gebruikelijke oorzaken (spel staat open, geleend via Family Sharing of licentie niet in bezit).
+
 ## [2.7.0] – 2026-12-15
 
 ### Toegevoegd – Python-app: lijstvolgorde, statustabbladen en klikbare tegels bij Free Packages

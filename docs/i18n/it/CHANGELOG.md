@@ -4,6 +4,11 @@
 
 Tutte le modifiche rilevanti a questo progetto sono documentate in questo file. Il formato segue [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/) e il progetto usa il [Versionamento Semantico](https://semver.org/lang/it/).
 
+## [2.7.1] – 2026-12-16
+
+### Corretto – il passaggio degli obiettivi si bloccava su un gioco rifiutato da Steam
+- Se Steam rifiuta di avviare un gioco per gli obiettivi (es. *SteamAPI_InitFlat failed (code=1)*), l'app Flutter non lo riprova più all'infinito. Viene saltato per il resto del passaggio, la coda passa al gioco successivo e un messaggio chiaro spiega i motivi tipici (gioco aperto, prestato tramite Condivisione familiare o licenza non posseduta).
+
 ## [2.7.0] – 2026-12-15
 
 ### Aggiunto – App Python: ordine dell'elenco, schede di stato e riquadri cliccabili per i Free Packages
