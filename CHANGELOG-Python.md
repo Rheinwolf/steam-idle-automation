@@ -4,6 +4,14 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [3.0.2] – 2026-12-18
+
+### Added – a search box in every column
+- **Search per column:** every table now has a row of search boxes right at the column headings – type in *Name*, *AppID*, *Playtime*, *Status* … and only matching rows stay. Several boxes work together.
+- **Small search language:** plain text (case and word order don't matter), `!demo` hides matches, `>20`, `<5`, `>=`, `<=`, `=` and `5..10` compare the first number in the cell (hours, %, achievements), `a | b` finds either. *Esc* empties a box; active boxes are highlighted.
+- **Where:** the library table (⏱ Playtime / 🏆 Achievements) and the 🎁 Free Packages table. Running games keep updating while a filter is set; the *#* column keeps the full-list position.
+- **Tests:** 10 new tests (`test_column_filter.py`), 209 in total.
+
 ## [3.0.1] – 2026-12-18
 
 ### Added – Combo Setup for Windows

@@ -4,6 +4,14 @@
 
 Beide programma's delen één versienummer en verschijnen in dezelfde release. Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [3.0.2] – 2026-12-18
+
+### Toegevoegd – een zoekvak in elke kolom
+- **Zoeken per kolom:** elke tabel heeft nu een rij zoekvakken direct bij de kolomkoppen – typ in *Naam*, *AppID*, *Speeltijd*, *Status* … en alleen passende rijen blijven over. Meerdere vakken werken samen.
+- **Kleine zoektaal:** gewone tekst (hoofdletters en woordvolgorde maken niet uit), `!demo` verbergt treffers, `>20`, `<5`, `>=`, `<=`, `=` en `5..10` vergelijken het eerste getal in de cel (uren, %, achievements), `a | b` vindt allebei. *Esc* maakt een vak leeg; actieve vakken zijn gemarkeerd.
+- **Waar:** de tabellen ⏱ Speeltijd, 🏆 Achievements en 🎁 Free Packages; *✕ Filter* maakt alle vakken van een tabel in één keer leeg.
+- **Tests:** 3 nieuwe tests (`column_filter_test.dart`), 67 in totaal.
+
 ## [3.0.1] – 2026-12-18
 
 ### Toegevoegd – Combi-Setup voor Windows

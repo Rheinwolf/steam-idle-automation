@@ -4,6 +4,14 @@
 
 Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Release. Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [3.0.2] – 2026-12-18
+
+### Neu – ein Suchfeld in jeder Spalte
+- **Suche pro Spalte:** jede Tabelle hat jetzt eine Reihe Suchfelder direkt bei den Spaltenköpfen – in *Name*, *AppID*, *Spielzeit*, *Status* … tippen, und nur passende Zeilen bleiben. Mehrere Felder wirken zusammen.
+- **Kleine Suchsprache:** normaler Text (Groß-/Kleinschreibung und Wortreihenfolge egal), `!demo` blendet Treffer aus, `>20`, `<5`, `>=`, `<=`, `=` und `5..10` vergleichen die erste Zahl der Zelle (Stunden, %, Achievements), `a | b` findet beides. *Esc* leert ein Feld; aktive Felder sind hervorgehoben.
+- **Wo:** die Bibliotheks-Tabelle (⏱ Spielzeit / 🏆 Achievements) und die 🎁-Free-Packages-Tabelle. Laufende Spiele aktualisieren sich weiter, während ein Filter gesetzt ist; die Spalte *#* behält die Position in der ganzen Liste.
+- **Tests:** 10 neue Tests (`test_column_filter.py`), insgesamt 209.
+
 ## [3.0.1] – 2026-12-18
 
 ### Neu – Kombi-Setup für Windows

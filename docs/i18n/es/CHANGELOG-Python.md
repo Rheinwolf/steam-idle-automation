@@ -4,6 +4,14 @@
 
 Ambos programas comparten un mismo número de versión y se publican juntos. Una versión que falta aquí no contiene cambios en este programa.
 
+## [3.0.2] – 2026-12-18
+
+### Añadido – un cuadro de búsqueda en cada columna
+- **Búsqueda por columna:** cada tabla tiene ahora una fila de cuadros de búsqueda junto a los encabezados: escribe en *Nombre*, *AppID*, *Tiempo de juego*, *Estado* … y solo quedan las filas que coinciden. Varios cuadros se combinan.
+- **Pequeño lenguaje de búsqueda:** texto normal (mayúsculas y orden de palabras dan igual), `!demo` oculta coincidencias, `>20`, `<5`, `>=`, `<=`, `=` y `5..10` comparan el primer número de la celda (horas, %, logros), `a | b` encuentra cualquiera. *Esc* vacía un cuadro; los cuadros activos se resaltan.
+- **Dónde:** la tabla de la biblioteca (⏱ Tiempo de juego / 🏆 Logros) y la tabla 🎁 Free Packages. Los juegos en marcha siguen actualizándose con un filtro activo; la columna *#* conserva la posición en la lista completa.
+- **Pruebas:** 10 pruebas nuevas (`test_column_filter.py`), 209 en total.
+
 ## [3.0.1] – 2026-12-18
 
 ### Añadido – Setup combinado para Windows

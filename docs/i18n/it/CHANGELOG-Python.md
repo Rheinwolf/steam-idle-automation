@@ -4,6 +4,14 @@
 
 Entrambi i programmi condividono lo stesso numero di versione e vengono pubblicati insieme. Una versione assente qui non contiene modifiche a questo programma.
 
+## [3.0.2] – 2026-12-18
+
+### Aggiunto – una casella di ricerca in ogni colonna
+- **Ricerca per colonna:** ogni tabella ha ora una riga di caselle di ricerca accanto alle intestazioni: scrivi in *Nome*, *AppID*, *Tempo di gioco*, *Stato* … e restano solo le righe corrispondenti. Più caselle si combinano.
+- **Piccolo linguaggio di ricerca:** testo normale (maiuscole e ordine delle parole non contano), `!demo` nasconde i risultati, `>20`, `<5`, `>=`, `<=`, `=` e `5..10` confrontano il primo numero della cella (ore, %, obiettivi), `a | b` trova l'uno o l'altro. *Esc* svuota una casella; le caselle attive sono evidenziate.
+- **Dove:** la tabella della libreria (⏱ Tempo di gioco / 🏆 Obiettivi) e la tabella 🎁 Free Packages. I giochi in corso continuano ad aggiornarsi con un filtro attivo; la colonna *#* mantiene la posizione nell'elenco completo.
+- **Test:** 10 nuovi test (`test_column_filter.py`), 209 in totale.
+
 ## [3.0.1] – 2026-12-18
 
 ### Aggiunto – Setup combinato per Windows

@@ -4,6 +4,14 @@
 
 Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [3.0.2] – 2026-12-18
+
+### Dodano – pole wyszukiwania w każdej kolumnie
+- **Szukanie w kolumnie:** każda tabela ma teraz rząd pól wyszukiwania tuż przy nagłówkach – wpisz w *Nazwa*, *AppID*, *Czas gry*, *Status* … i zostają tylko pasujące wiersze. Kilka pól działa razem.
+- **Mały język wyszukiwania:** zwykły tekst (wielkość liter i kolejność słów bez znaczenia), `!demo` ukrywa trafienia, `>20`, `<5`, `>=`, `<=`, `=` i `5..10` porównują pierwszą liczbę w komórce (godziny, %, osiągnięcia), `a | b` znajduje jedno z dwóch. *Esc* czyści pole; aktywne pola są wyróżnione.
+- **Gdzie:** tabela biblioteki (⏱ Czas gry / 🏆 Osiągnięcia) i tabela 🎁 Free Packages. Uruchomione gry dalej się aktualizują przy aktywnym filtrze; kolumna *#* zachowuje pozycję na pełnej liście.
+- **Testy:** 10 nowych testów (`test_column_filter.py`), łącznie 209.
+
 ## [3.0.1] – 2026-12-18
 
 ### Dodano – Setup łączony dla Windows

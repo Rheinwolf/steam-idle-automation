@@ -14,6 +14,8 @@ import tkinter as tk
 from tkinter import ttk
 from typing import Any, Callable, Generic, Optional, Sequence, TypeVar
 
+from .column_filter import active as filters_active, row_matches
+
 T = TypeVar("T")
 RowFormatter = Callable[[int, T], tuple[tuple[Any, ...], tuple[str, ...]]]
 ViewportCallback = Callable[[int, int, int], None]
@@ -98,6 +100,9 @@ class VirtualTable(Generic[T]):
         on_viewport_change: Optional[ViewportCallback] = None,
         on_activate: Optional[ActivateCallback[T]] = None,
         on_context_menu: Optional[ContextMenuCallback[T]] = None,
+        column_filters: bool = False,
+        filter_placeholder: str = "🔍",
+        on_filter_change: Optional[Callable[[], None]] = None,
     ) -> None:
         self.frame = ttk.Frame(parent)
         self._row_height = max(12, int(row_height))
@@ -116,8 +121,21 @@ class VirtualTable(Generic[T]):
         self._selected_key: Optional[str] = None
         self._selected_index: Optional[int] = None
         self._measured_bbox = False
+        # Column search boxes: the full list stays in _all_items, _items holds
+        # the rows that match; _orig maps a shown row to its index in the full
+        # list (None = no filter, both lists are the same object).
+        self._all_items: list[T] = self._items
+        self._orig: Optional[list[int]] = None
+        self._filters: dict[str, str] = {}
+        self._filter_vars: dict[str, tk.StringVar] = {}
+        self._filter_entries: dict[str, ttk.Entry] = {}
+        self._filter_job: Optional[str] = None
+        self._filter_placeholder = filter_placeholder
+        self._on_filter_change = on_filter_change
+        self.filter_bar: Optional[ttk.Frame] = None
 
         col_ids = tuple(c[0] for c in columns)
+        self._col_ids = col_ids
         self.tree = ttk.Treeview(
             self.frame,
             columns=col_ids,
@@ -128,6 +146,9 @@ class VirtualTable(Generic[T]):
         for col_id, heading, width, anchor, stretch in columns:
             self.tree.heading(col_id, text=heading, anchor=anchor)
             self.tree.column(col_id, width=width, anchor=anchor, stretch=stretch)
+
+        if column_filters:
+            self._build_filter_bar(col_ids)
 
         # Pack the vertical scrollbar FIRST so wide columns or small window sizes
         # can NEVER push or clip the scrollbar off the right edge!
@@ -198,10 +219,10 @@ class VirtualTable(Generic[T]):
         reset_scroll: bool = False,
     ) -> None:
         """Replace the full backing list in O(1) and repaint only visible rows."""
-        self._items = items
+        self._all_items = items
         self._formatter = formatter
         self._key_fn = key_fn
-        self._key_index = None
+        self._apply_filters()
         if reset_scroll:
             self._offset = 0
         else:
@@ -210,6 +231,8 @@ class VirtualTable(Generic[T]):
 
     def clear(self) -> None:
         self._items = []
+        self._all_items = self._items
+        self._orig = None
         self._key_index = None
         self._selected_key = None
         self._selected_index = None
@@ -265,6 +288,24 @@ class VirtualTable(Generic[T]):
         """Update or insert one row by key without rebuilding the full backing list."""
         if self._key_fn is None:
             return
+        if self._orig is not None:
+            # A column filter is active: change the full list, then filter again.
+            full = self._all_items
+            idx = next((i for i, it in enumerate(full) if self._key_fn(it) == key), None)
+            if idx is not None and move_to_top and idx != 0:
+                full.pop(idx)
+                full.insert(0, item)
+            elif idx is not None:
+                full[idx] = item
+            elif move_to_top:
+                full.insert(0, item)
+            else:
+                full.append(item)
+            self._apply_filters()
+            if scroll_if_at_top and self._offset <= 1:
+                self._offset = 0
+            self._refresh()
+            return
         if self._key_index is None:
             self._key_index = {self._key_fn(it): idx for idx, it in enumerate(self._items)}
         idx = self._key_index.get(key)
@@ -297,6 +338,154 @@ class VirtualTable(Generic[T]):
             self._refresh()
         else:
             self._sync_scrollbar()
+
+    # -- column search boxes -------------------------------------------------
+
+    @property
+    def filtered(self) -> bool:
+        return self._orig is not None
+
+    @property
+    def unfiltered_rows(self) -> int:
+        return len(self._all_items)
+
+    def set_filter(self, column: str, query: str) -> None:
+        """Set one column's search text (also used by tests) and filter now."""
+        entry = self._filter_entries.get(column)
+        var = self._filter_vars.get(column)
+        if entry is not None and var is not None:
+            entry._ph = False  # type: ignore[attr-defined]
+            if var.get() != query:
+                var.set(query)
+            if not query:
+                self._placeholder(column, focus=False)
+        self._filters[column] = query
+        if self._filter_job is not None:
+            try:
+                self.frame.after_cancel(self._filter_job)
+            except tk.TclError:
+                pass
+        self._run_filter()
+
+    def clear_filters(self) -> None:
+        for col in list(self._filters):
+            self._filters[col] = ""
+            entry = self._filter_entries.get(col)
+            if entry is not None and not getattr(entry, "_ph", False):
+                self._filter_vars[col].set("")
+                self._placeholder(col, focus=False)
+        self._run_filter()
+
+    def _apply_filters(self) -> None:
+        self._key_index = None
+        fmt = self._formatter
+        if fmt is None or not filters_active(self._filters):
+            self._items = self._all_items
+            self._orig = None
+            self._offset = clamp_offset(self._offset, len(self._items), self._visible_rows)
+            return
+        items: list[T] = []
+        orig: list[int] = []
+        cols = self._col_ids
+        for idx, item in enumerate(self._all_items):
+            vals = fmt(idx, item)[0]
+            values = {cols[c]: vals[c] for c in range(min(len(cols), len(vals)))}
+            if row_matches(self._filters, values):
+                items.append(item)
+                orig.append(idx)
+        self._items = items
+        self._orig = orig
+        self._offset = clamp_offset(self._offset, len(items), self._visible_rows)
+
+    def _build_filter_bar(self, col_ids: Sequence[str]) -> None:
+        bar = ttk.Frame(self.frame, height=28)
+        bar.pack(side="top", fill="x")
+        bar.pack_propagate(False)
+        self.filter_bar = bar
+        for col in col_ids:
+            var = tk.StringVar(master=bar, value="")
+            entry = ttk.Entry(bar, textvariable=var, style="ColumnFilter.TEntry")
+            entry.bind("<Escape>", lambda _e, v=var: (v.set(""), "break")[1])
+            entry.bind("<FocusIn>", lambda _e, c=col: self._placeholder(c, focus=True))
+            entry.bind("<FocusOut>", lambda _e, c=col: self._placeholder(c, focus=False))
+            var.trace_add("write", lambda *_a, c=col: self._on_filter_typed(c))
+            self._filter_vars[col] = var
+            self._filter_entries[col] = entry
+            self._filters[col] = ""
+            self._placeholder(col, focus=False)
+        self.tree.bind("<Configure>", self._layout_filter_bar, add="+")
+        self.tree.bind("<ButtonRelease-1>", self._layout_filter_bar, add="+")
+        self.tree.bind("<B1-Motion>", self._layout_filter_bar, add="+")
+        bar.bind("<Configure>", self._layout_filter_bar)
+
+    def _placeholder(self, col: str, *, focus: bool) -> None:
+        """Grey "🔍" in an empty, unfocused box; removed while typing."""
+        entry = self._filter_entries.get(col)
+        var = self._filter_vars.get(col)
+        if entry is None or var is None:
+            return
+        showing = bool(getattr(entry, "_ph", False))
+        if focus and showing:
+            entry._ph = False  # type: ignore[attr-defined]
+            var.set("")
+        elif not focus and not var.get() and self._filter_placeholder:
+            entry._ph = True  # type: ignore[attr-defined]
+            var.set(self._filter_placeholder)
+        self._update_filter_styles()
+
+    def _on_filter_typed(self, col: str) -> None:
+        entry = self._filter_entries.get(col)
+        var = self._filter_vars.get(col)
+        if entry is None or var is None:
+            return
+        text = "" if getattr(entry, "_ph", False) else var.get()
+        if self._filters.get(col, "") == text:
+            return
+        self._filters[col] = text
+        if self._filter_job is not None:
+            try:
+                self.frame.after_cancel(self._filter_job)
+            except tk.TclError:
+                pass
+        try:
+            self._filter_job = self.frame.after(160, self._run_filter)
+        except tk.TclError:
+            self._run_filter()
+
+    def _run_filter(self) -> None:
+        self._filter_job = None
+        self._apply_filters()
+        self._offset = 0
+        self._refresh()
+        self._update_filter_styles()
+        if self._on_filter_change is not None:
+            self._on_filter_change()
+
+    def _update_filter_styles(self) -> None:
+        for col, entry in self._filter_entries.items():
+            if getattr(entry, "_ph", False):
+                style = "ColumnFilterHint.TEntry"
+            elif self._filters.get(col):
+                style = "ColumnFilterActive.TEntry"
+            else:
+                style = "ColumnFilter.TEntry"
+            try:
+                entry.configure(style=style)
+            except tk.TclError:
+                pass
+
+    def _layout_filter_bar(self, _event: Optional[tk.Event] = None) -> None:
+        """Line the search boxes up under their column headings."""
+        if self.filter_bar is None:
+            return
+        x = 0
+        try:
+            for col in self._col_ids:
+                width = int(self.tree.column(col, "width"))
+                self._filter_entries[col].place(x=x + 1, y=2, width=max(10, width - 2), height=24)
+                x += width
+        except tk.TclError:
+            pass
 
     # -- internal rendering & scrolling --------------------------------------
 
@@ -489,7 +678,8 @@ class VirtualTable(Generic[T]):
             for slot_idx in range(needed):
                 data_idx = self._offset + slot_idx
                 iid = self._slot_iids[slot_idx]
-                vals, tags = fmt(data_idx, self._items[data_idx])
+                orig_idx = self._orig[data_idx] if self._orig is not None else data_idx
+                vals, tags = fmt(orig_idx, self._items[data_idx])
                 cached = self._slot_cache.get(iid)
                 if cached != (vals, tags):
                     self.tree.item(iid, values=vals, tags=tags)

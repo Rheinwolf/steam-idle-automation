@@ -4,6 +4,14 @@
 
 Les deux programmes partagent un même numéro de version et sont publiés ensemble. Une version absente ici ne contient aucune modification de ce programme.
 
+## [3.0.2] – 2026-12-18
+
+### Ajouté – un champ de recherche dans chaque colonne
+- **Recherche par colonne :** chaque tableau a maintenant une rangée de champs de recherche juste aux en-têtes de colonne – tapez dans *Nom*, *AppID*, *Temps de jeu*, *Statut* … et seules les lignes correspondantes restent. Plusieurs champs se combinent.
+- **Petit langage de recherche :** texte simple (casse et ordre des mots sans importance), `!demo` masque les correspondances, `>20`, `<5`, `>=`, `<=`, `=` et `5..10` comparent le premier nombre de la cellule (heures, %, succès), `a | b` trouve l'un ou l'autre. *Échap* vide un champ ; les champs actifs sont mis en évidence.
+- **Où :** le tableau de la bibliothèque (⏱ Temps de jeu / 🏆 Succès) et le tableau 🎁 Free Packages. Les jeux en cours continuent de se mettre à jour avec un filtre actif ; la colonne *#* garde la position dans la liste complète.
+- **Tests :** 10 nouveaux tests (`test_column_filter.py`), 209 au total.
+
 ## [3.0.1] – 2026-12-18
 
 ### Ajouté – Setup combiné pour Windows

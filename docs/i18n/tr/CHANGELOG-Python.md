@@ -4,6 +4,14 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [3.0.2] – 2026-12-18
+
+### Eklendi – her sütunda bir arama kutusu
+- **Sütuna göre arama:** her tabloda artık sütun başlıklarının hemen yanında bir sıra arama kutusu var – *Ad*, *AppID*, *Oynama süresi*, *Durum* … içine yazın, yalnızca eşleşen satırlar kalır. Birden çok kutu birlikte çalışır.
+- **Küçük arama dili:** düz metin (büyük/küçük harf ve kelime sırası önemsiz), `!demo` eşleşmeleri gizler, `>20`, `<5`, `>=`, `<=`, `=` ve `5..10` hücredeki ilk sayıyı karşılaştırır (saat, %, başarımlar), `a | b` ikisinden birini bulur. *Esc* kutuyu boşaltır; etkin kutular vurgulanır.
+- **Nerede:** kütüphane tablosu (⏱ Oynama süresi / 🏆 Başarımlar) ve 🎁 Free Packages tablosu. Filtre etkinken çalışan oyunlar güncellenmeye devam eder; *#* sütunu tam listedeki sırayı korur.
+- **Testler:** 10 yeni test (`test_column_filter.py`), toplam 209.
+
 ## [3.0.1] – 2026-12-18
 
 ### Eklendi – Windows için birleşik Setup

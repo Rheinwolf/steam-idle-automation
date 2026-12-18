@@ -4,6 +4,14 @@
 
 Os dois programas compartilham um mesmo número de versão e saem no mesmo release. Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [3.0.2] – 2026-12-18
+
+### Adicionado – uma caixa de busca em cada coluna
+- **Busca por coluna:** cada tabela agora tem uma fileira de caixas de busca junto aos cabeçalhos – digite em *Nome*, *AppID*, *Tempo de jogo*, *Status* … e só ficam as linhas que combinam. Várias caixas funcionam juntas.
+- **Pequena linguagem de busca:** texto normal (maiúsculas e ordem das palavras tanto faz), `!demo` esconde resultados, `>20`, `<5`, `>=`, `<=`, `=` e `5..10` comparam o primeiro número da célula (horas, %, conquistas), `a | b` encontra qualquer um. *Esc* limpa uma caixa; caixas ativas ficam destacadas.
+- **Onde:** as tabelas ⏱ Tempo de jogo, 🏆 Conquistas e 🎁 Free Packages; *✕ Filtro* limpa todas as caixas de uma tabela de uma vez.
+- **Testes:** 3 testes novos (`column_filter_test.dart`), 67 no total.
+
 ## [3.0.1] – 2026-12-18
 
 ### Adicionado – Setup combinado para Windows
