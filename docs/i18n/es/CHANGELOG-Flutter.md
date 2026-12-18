@@ -4,6 +4,18 @@
 
 Ambos programas comparten un mismo número de versión y se publican juntos. Una versión que falta aquí no contiene cambios en este programa.
 
+## [3.0.0] – 2026-12-18
+
+### Añadido – Control remoto desde el móvil
+- **Control desde el móvil:** *Ajustes → Control remoto móvil*. Actívalo, escanea el código QR y el navegador del móvil muestra el resumen: progreso, tiempo restante, juegos en marcha e iniciar/detener para ⏱ Tiempo de juego, 🏆 Logros y 🎁 Free Packages.
+- **Como una app en la pantalla de inicio:** iPhone *Compartir → Añadir a pantalla de inicio*, Android *Instalar aplicación*. Aspecto oscuro de Steam, inglés y alemán.
+- **Listas y juegos sueltos:** Tiempo de juego, Logros y Free Packages con búsqueda y filtros; iniciar o detener un juego con un toque; cambiar el número de juegos en paralelo; leer el registro.
+- **Avisos:** ejecución iniciada, terminada o detenida, juego alcanzó su objetivo, paquetes añadidos.
+- **Seguro:** desactivado por defecto. Cada petición necesita el código de 8 caracteres; 10 códigos erróneos bloquean la dirección un minuto; *Nuevo código* desconecta todos los móviles. Los logros solo empiezan tras confirmar en el móvil. Fuera de casa: Tailscale.
+- **Un control remoto para ambos programas:** Python/Tkinter y Flutter/Dart sirven la misma página y la misma API.
+- **Preparado para una app nativa:** API documentada y versionada (`docs/REMOTE_API.md`) con lista de capacidades, flujo de eventos para notificaciones push y un formato QR que una app puede leer.
+- **Pruebas:** 7 pruebas nuevas (`remote_server_test.dart`), 64 en total.
+
 ## [2.9.1] – 2026-12-18
 
 ### Corregido – Una sola lista en orden de inicio, pestañas de logros y Portable en un solo exe

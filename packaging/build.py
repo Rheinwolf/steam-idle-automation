@@ -33,6 +33,7 @@ BUILD = ROOT / "build"
 ENTRY = ROOT / "src" / "steam_idle" / "entry.py"
 ICON_ICO = ROOT / "assets" / "icon.ico"
 ICON_PNG = ROOT / "assets" / "icon.png"
+REMOTE_WEB = ROOT / "src" / "steam_idle" / "remote_web" / "index.html"
 ICON_ICNS = ROOT / "assets" / "icon.icns"
 ISS = ROOT / "packaging" / "installer.iss"
 MACOS_BUNDLE_ID = "io.github.rheinwolf.steam-idle-automation"
@@ -99,6 +100,8 @@ def _pyinstaller_common(version: str, *, windowed: bool = True) -> list[str]:
         cmd += ["--osx-bundle-identifier", MACOS_BUNDLE_ID]
     else:
         cmd += ["--add-data", f"{ICON_PNG}{os.pathsep}assets"]
+    # Phone remote control page (served by steam_idle.remote_server)
+    cmd += ["--add-data", f"{REMOTE_WEB}{os.pathsep}steam_idle/remote_web"]
     for mod in EXCLUDES:
         cmd += ["--exclude-module", mod]
     return cmd

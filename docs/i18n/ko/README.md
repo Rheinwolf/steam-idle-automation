@@ -6,7 +6,7 @@
 
 **본인의** Steam 라이브러리를 차례로 처리하며, 실제로 게임을 실행하지 않고도 Steam이 각 게임의 플레이 시간을 집계하게 하는 GUI 기반의 작은 Windows 도구(Python + Tkinter)입니다.
 
-> ✅ **정식 안정판 v2.9.1 – Windows x64, macOS Apple Silicon (ARM64), Linux x86_64 및 Linux ARM64.** 4개 플랫폼용 네이티브 패키지(Windows `.exe`, macOS ARM64 `.dmg`, Linux `.tar.gz` + `.deb`), 로컬/Web API 라이브러리, 플레이 시간·도전 과제(7가지 정렬)·미니 브라우저 Free Packages 및 공유 폴더 `Documents/Steam Idle Automation`을 지원합니다.
+> ✅ **정식 안정판 v3.0.0 – Windows x64, macOS Apple Silicon (ARM64), Linux x86_64 및 Linux ARM64.** 4개 플랫폼용 네이티브 패키지(Windows `.exe`, macOS ARM64 `.dmg`, Linux `.tar.gz` + `.deb`), 로컬/Web API 라이브러리, 플레이 시간·도전 과제(7가지 정렬)·미니 브라우저 Free Packages 및 공유 폴더 `Documents/Steam Idle Automation`을 지원합니다.
 
 ## 두 개의 독립 프로그램
 
@@ -57,6 +57,20 @@ Steam Idle Automation은 따로 또는 나란히 설치·사용·업데이트할
 3. **API 키 발급:** <https://steamcommunity.com/dev/apikey>를 열고 로그인한 뒤, 도메인 이름에 `localhost`를 입력하고 약관에 동의한 후 **등록**을 클릭합니다. 키는 비밀로 유지하세요.
 4. **SteamID64 확인:** Steam 클라이언트 오른쪽 위의 이름 → **계정 세부 정보**를 클릭합니다. `7656119…`로 시작하는 17자리 숫자가 SteamID64입니다.
 5. **실행:** `start.bat`을 더블 클릭합니다. API 키와 SteamID64를 입력하고 **Test (2 min)**를 클릭해 Steam이 게임을 실행 중으로 표시하는지 확인한 다음, **Show list**로 처리할 게임과 소요 시간을 확인하고, 마지막으로 **Start**를 클릭합니다. 창은 언제든 닫을 수 있으며, 실행 중인 게임은 정상적으로 종료되고 다음 실행 시 중단한 곳부터 이어서 진행합니다. 인터페이스 없이 빠르게 테스트하려면 계속 `test_worker.bat`을 사용할 수 있습니다.
+
+## 📱 휴대폰 리모컨 (3.0.0 신규)
+
+휴대폰 브라우저에서 두 프로그램을 모두 제어하세요 – 앱 스토어도, 계정도, 클라우드도 필요 없습니다.
+
+1. **PC에서:** *설정 → 휴대폰 리모컨 → 켜기*. QR 코드와 8자리 페어링 코드가 나타납니다.
+2. **휴대폰에서 (같은 Wi-Fi):** 카메라로 QR 코드를 스캔합니다. 처음 실행할 때 Windows가 방화벽을 물으면 *액세스 허용*을 클릭하세요.
+3. **앱처럼:** iPhone: *공유 → 홈 화면에 추가*; Android: *앱 설치*.
+
+진행률과 남은 시간이 담긴 개요, ⏱ 플레이 시간·🏆 도전 과제·🎁 Free Packages 시작/정지, 검색이 되는 목록, 한 번의 탭으로 개별 게임 제어, 동시 실행 게임 수, 로그와 알림(게임이 목표 도달, 패키지 추가, 실행 완료)을 사용할 수 있습니다.
+
+- **외출 중:** PC와 휴대폰에 [Tailscale](https://tailscale.com/)을 설치하고 *Tailscale*로 표시된 주소(100.x.x.x)를 사용하세요.
+- **보안:** 기본값은 꺼짐. 모든 요청에 페어링 코드가 필요하고, 10번 틀리면 해당 주소가 1분간 잠기며, *새 코드*는 모든 휴대폰의 연결을 끊습니다. 도전 과제는 휴대폰에서 확인한 뒤에만 시작됩니다.
+- **개발자:** 향후 네이티브 앱용 API는 [docs/REMOTE_API.md](../../REMOTE_API.md)에 설명되어 있습니다.
 
 ## 로드맵
 

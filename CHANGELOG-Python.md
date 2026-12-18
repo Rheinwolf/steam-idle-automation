@@ -4,6 +4,18 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [3.0.0] – 2026-12-18
+
+### Added – Phone remote
+- **Control from the phone:** *Settings → Phone remote*. Turn it on, scan the QR code and the phone's browser shows the overview: progress, time left, running games and start/stop for ⏱ Playtime, 🏆 Achievements and 🎁 Free Packages.
+- **Like an app on the home screen:** iPhone *Share → Add to Home Screen*, Android *Install app*. Dark Steam look, English and German.
+- **Lists and single games:** Playtime, Achievements and Free Packages with search and filters; start or stop one game with a tap; change the number of parallel games; read the log.
+- **Notifications:** run started, finished or stopped, game reached its target, packages added.
+- **Safe:** off by default. Every request needs the 8-character pairing code; 10 wrong codes lock that address for a minute; *New code* disconnects every phone. Achievements only start after a confirmation on the phone. On the road: Tailscale.
+- **One remote for both programs:** Python/Tkinter and Flutter/Dart serve the same page and the same API.
+- **Ready for a native app:** a documented, versioned API (`docs/REMOTE_API.md`) with a capabilities list, an event feed for push notifications and a QR format an app can read.
+- **Tests:** 13 new tests (`test_remote_server.py`), 191 in total.
+
 ## [2.9.1] – 2026-12-18
 
 ### Fixed – One list in start order, and status tabs for Achievements

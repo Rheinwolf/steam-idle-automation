@@ -6,7 +6,7 @@
 
 一個具有圖形介面的小型 Windows 工具（Python + Tkinter），它會逐一處理**你自己的** Steam 遊戲庫，讓 Steam 為每款遊戲累計遊戲時數——而無需真正啟動遊戲。
 
-> ✅ **穩定正式版 v2.9.1 – Windows x64、macOS Apple Silicon (ARM64)、Linux x86_64 與 Linux ARM64。** 提供全 4 平台開箱即用安裝包（Windows `.exe`、macOS ARM64 `.dmg`、Linux `.tar.gz` + `.deb`），支援本機/API 收藏庫、遊戲時數、成就（7 種排序）、內建登入的 Free Packages 以及共用資料夾 `Documents/Steam Idle Automation`。
+> ✅ **穩定正式版 v3.0.0 – Windows x64、macOS Apple Silicon (ARM64)、Linux x86_64 與 Linux ARM64。** 提供全 4 平台開箱即用安裝包（Windows `.exe`、macOS ARM64 `.dmg`、Linux `.tar.gz` + `.deb`），支援本機/API 收藏庫、遊戲時數、成就（7 種排序）、內建登入的 Free Packages 以及共用資料夾 `Documents/Steam Idle Automation`。
 
 ## 兩個獨立程式
 
@@ -57,6 +57,20 @@ Steam Idle Automation 以 **兩個獨立程式** 提供，你可以分別安裝�
 3. **取得 API 金鑰：**開啟 <https://steamcommunity.com/dev/apikey>，登入後在網域名稱欄位填入 `localhost`，接受條款並點選**註冊**。請妥善保管金鑰。
 4. **查詢你的 SteamID64：**在 Steam 用戶端點選右上角的使用者名稱 → **帳戶明細**。以 `7656119…` 開頭的 17 位數字就是你的 SteamID64。
 5. **啟動：**按兩下 `start.bat`。輸入 API 金鑰和 SteamID64，點選 **Test (2 min)** 檢查 Steam 是否顯示遊戲正在執行，接著點選 **Show list** 查看將處理哪些遊戲以及需要多久，最後點選 **Start**。你可以隨時關閉視窗——執行中的遊戲會正常停止，下次啟動時會從上次中斷處繼續。`test_worker.bat` 仍可用於無介面的快速測試。
+
+## 📱 手機遙控（3.0.0 新增）
+
+用手機瀏覽器控制兩個程式——不需要應用程式商店、不需要帳號、不經過雲端。
+
+1. **在電腦上：** *設定 → 手機遙控 → 開啟*。會顯示一個 QR 碼和 8 位配對碼。
+2. **在手機上（同一個 Wi-Fi）：** 用相機掃描 QR 碼。第一次啟動時 Windows 會詢問防火牆——點選 *允許存取*。
+3. **像 App 一樣：** iPhone：*分享 → 加入主畫面*；Android：*安裝應用程式*。
+
+你可以看到含進度與剩餘時間的總覽，啟動/停止 ⏱ 遊戲時數、🏆 成就和 🎁 Free Packages，含搜尋的清單，一鍵操作單一遊戲，並行遊戲數量，記錄以及通知（遊戲達到目標、已加入套件、執行完成）。
+
+- **在外面：** 在電腦和手機上安裝 [Tailscale](https://tailscale.com/)，使用標示為 *Tailscale* 的位址（100.x.x.x）。
+- **安全：** 預設關閉。每個請求都需要配對碼，輸錯 10 次會將該位址鎖定一分鐘，*新配對碼* 會中斷所有手機。成就只有在手機上確認後才會開始。
+- **開發者：** 未來原生 App 使用的 API 請見 [docs/REMOTE_API.md](../../REMOTE_API.md)。
 
 ## 路線圖
 

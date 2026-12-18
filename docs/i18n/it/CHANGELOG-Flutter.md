@@ -4,6 +4,18 @@
 
 Entrambi i programmi condividono lo stesso numero di versione e vengono pubblicati insieme. Una versione assente qui non contiene modifiche a questo programma.
 
+## [3.0.0] – 2026-12-18
+
+### Aggiunto – Telecomando dal telefono
+- **Controllo dal telefono:** *Impostazioni → Telecomando dal telefono*. Attivalo, inquadra il codice QR e il browser del telefono mostra la panoramica: avanzamento, tempo rimanente, giochi in corso e avvio/arresto per ⏱ Tempo di gioco, 🏆 Obiettivi e 🎁 Free Packages.
+- **Come un'app nella schermata Home:** iPhone *Condividi → Aggiungi alla schermata Home*, Android *Installa app*. Look Steam scuro, inglese e tedesco.
+- **Liste e singoli giochi:** Tempo di gioco, Obiettivi e Free Packages con ricerca e filtri; avvia o ferma un gioco con un tocco; cambia il numero di giochi in parallelo; leggi il registro.
+- **Notifiche:** esecuzione avviata, finita o fermata, gioco ha raggiunto l'obiettivo, pacchetti aggiunti.
+- **Sicuro:** disattivato per impostazione predefinita. Ogni richiesta richiede il codice di 8 caratteri; 10 codici errati bloccano l'indirizzo per un minuto; *Nuovo codice* scollega tutti i telefoni. Gli obiettivi partono solo dopo conferma sul telefono. Fuori casa: Tailscale.
+- **Un telecomando per entrambi i programmi:** Python/Tkinter e Flutter/Dart offrono la stessa pagina e la stessa API.
+- **Pronto per un'app nativa:** API documentata e versionata (`docs/REMOTE_API.md`) con elenco delle funzionalità, flusso di eventi per le notifiche push e un formato QR leggibile da un'app.
+- **Test:** 7 nuovi test (`remote_server_test.dart`), 64 in totale.
+
 ## [2.9.1] – 2026-12-18
 
 ### Corretto – Un solo elenco nell'ordine di avvio, schede obiettivi e Portable in un solo exe

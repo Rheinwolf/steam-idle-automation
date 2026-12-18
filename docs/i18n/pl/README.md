@@ -6,7 +6,7 @@
 
 Małe narzędzie dla Windows z interfejsem graficznym (Python + Tkinter), które przechodzi przez **Twoją własną** bibliotekę Steam i sprawia, że Steam nalicza czas gry dla każdej gry – bez faktycznego uruchamiania gry.
 
-> ✅ **Stabilne wydanie v2.9.1 – Windows x64, macOS Apple Silicon (ARM64), Linux x86_64 i Linux ARM64.** Gotowe pakiety na wszystkie 4 platformy (Windows `.exe`, macOS ARM64 `.dmg`, Linux `.tar.gz` + `.deb`), biblioteka lokalna/API, czas gry, osiągnięcia (7 trybów kolejności), Free Packages z mini-przeglądarką i wspólny folder `Documents/Steam Idle Automation`.
+> ✅ **Stabilne wydanie v3.0.0 – Windows x64, macOS Apple Silicon (ARM64), Linux x86_64 i Linux ARM64.** Gotowe pakiety na wszystkie 4 platformy (Windows `.exe`, macOS ARM64 `.dmg`, Linux `.tar.gz` + `.deb`), biblioteka lokalna/API, czas gry, osiągnięcia (7 trybów kolejności), Free Packages z mini-przeglądarką i wspólny folder `Documents/Steam Idle Automation`.
 
 ## Dwa niezależne programy
 
@@ -57,6 +57,20 @@ Każde wydanie zawiera oba programy ze wspólnym numerem wersji. Każdy program 
 3. **Uzyskaj klucz API:** otwórz <https://steamcommunity.com/dev/apikey>, zaloguj się, wpisz `localhost` jako nazwę domeny, zaakceptuj warunki i kliknij **Zarejestruj**. Zachowaj klucz w tajemnicy.
 4. **Znajdź swój SteamID64:** w kliencie Steam kliknij swoją nazwę (prawy górny róg) → **Szczegóły konta**. 17-cyfrowa liczba zaczynająca się od `7656119…` to Twój SteamID64.
 5. **Uruchom:** kliknij dwukrotnie `start.bat`. Wpisz klucz API i SteamID64, kliknij **Test (2 min)**, aby sprawdzić, czy Steam pokazuje grę jako uruchomioną, potem **Show list**, aby zobaczyć, które gry zostaną przetworzone i ile to potrwa, a na koniec **Start**. Okno możesz zamknąć w każdej chwili – uruchomione gry zostaną poprawnie zamknięte, a przy następnym uruchomieniu praca będzie kontynuowana od miejsca, w którym skończyłeś. `test_worker.bat` pozostaje dostępny do szybkiego testu bez interfejsu.
+
+## 📱 Pilot w telefonie (nowość w 3.0.0)
+
+Steruj oboma programami z przeglądarki telefonu – bez sklepu z aplikacjami, bez konta, bez chmury.
+
+1. **Na PC:** *Ustawienia → Pilot w telefonie → Włącz*. Pojawi się kod QR i 8-znakowy kod parowania.
+2. **Na telefonie (ta sama sieć Wi-Fi):** zeskanuj kod QR aparatem. Przy pierwszym uruchomieniu Windows zapyta o zaporę – kliknij *Zezwól na dostęp*.
+3. **Jak aplikacja:** iPhone: *Udostępnij → Do ekranu początkowego*; Android: *Zainstaluj aplikację*.
+
+Dostajesz przegląd z postępem i pozostałym czasem, start/stop dla ⏱ Czasu gry, 🏆 Osiągnięć i 🎁 Free Packages, listy z wyszukiwaniem, pojedyncze gry jednym dotknięciem, liczbę gier równolegle, dziennik i powiadomienia (gra osiągnęła cel, dodano pakiety, przebieg zakończony).
+
+- **Poza domem:** zainstaluj [Tailscale](https://tailscale.com/) na PC i telefonie i użyj adresu oznaczonego *Tailscale* (100.x.x.x).
+- **Bezpieczeństwo:** domyślnie wyłączony. Każde żądanie wymaga kodu parowania, 10 błędnych kodów blokuje adres na minutę, *Nowy kod* rozłącza wszystkie telefony. Osiągnięcia startują dopiero po potwierdzeniu na telefonie.
+- **Programiści:** API dla przyszłej natywnej aplikacji opisano w [docs/REMOTE_API.md](../../REMOTE_API.md).
 
 ## Plan rozwoju
 

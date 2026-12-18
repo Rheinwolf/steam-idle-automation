@@ -4,6 +4,18 @@
 
 Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Release. Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [3.0.0] – 2026-12-18
+
+### Neu – Handy-Fernbedienung
+- **Steuern vom Handy:** *Einstellungen → Handy-Fernbedienung*. Einschalten, QR-Code scannen, und der Browser des Handys zeigt die Übersicht: Fortschritt, Restzeit, laufende Spiele und Start/Stopp für ⏱ Spielzeit, 🏆 Achievements und 🎁 Free Packages.
+- **Wie eine App auf dem Home-Bildschirm:** iPhone *Teilen → Zum Home-Bildschirm*, Android *App installieren*. Dunkler Steam-Look, Englisch und Deutsch.
+- **Listen und einzelne Spiele:** Spielzeit, Achievements und Free Packages mit Suche und Filtern; ein Spiel per Tipp starten oder stoppen; Zahl paralleler Spiele ändern; Protokoll lesen.
+- **Meldungen:** Lauf gestartet, fertig oder gestoppt, Spiel hat sein Ziel erreicht, Pakete hinzugefügt.
+- **Sicher:** standardmäßig aus. Jede Anfrage braucht den 8-stelligen Kopplungscode; 10 falsche Codes sperren die Adresse für eine Minute; *Neuer Code* trennt alle Handys. Achievements starten erst nach einer Bestätigung am Handy. Unterwegs: Tailscale.
+- **Eine Fernsteuerung für beide Programme:** Python/Tkinter und Flutter/Dart liefern dieselbe Seite und dieselbe API.
+- **Vorbereitet für eine native App:** dokumentierte, versionierte API (`docs/REMOTE_API.md`) mit Fähigkeiten-Liste, Ereignis-Feed für Push-Meldungen und einem QR-Format, das eine App lesen kann.
+- **Tests:** 7 neue Tests (`remote_server_test.dart`), insgesamt 64.
+
 ## [2.9.1] – 2026-12-18
 
 ### Behoben – Eine Liste in Start-Reihenfolge, Achievements-Reiter und Portable als eine EXE

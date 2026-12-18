@@ -6,7 +6,7 @@
 
 **Kendi** Steam kütüphanenizi tek tek işleyen ve oyunu gerçekten başlatmadan Steam'in her oyun için oynama süresi saymasını sağlayan, grafik arayüzlü (Python + Tkinter) küçük bir Windows aracı.
 
-> ✅ **Kararlı Sürüm v2.9.1 – Windows x64, macOS Apple Silicon (ARM64), Linux x86_64 & Linux ARM64.** 4 platform için hazır paketler (Windows `.exe`, macOS ARM64 `.dmg`, Linux `.tar.gz` + `.deb`), yerel/API kütüphane, oynama süresi, başarımlar (7 sıralama), mini tarayıcılı Free Packages ve ortak `Documents/Steam Idle Automation` klasörü.
+> ✅ **Kararlı Sürüm v3.0.0 – Windows x64, macOS Apple Silicon (ARM64), Linux x86_64 & Linux ARM64.** 4 platform için hazır paketler (Windows `.exe`, macOS ARM64 `.dmg`, Linux `.tar.gz` + `.deb`), yerel/API kütüphane, oynama süresi, başarımlar (7 sıralama), mini tarayıcılı Free Packages ve ortak `Documents/Steam Idle Automation` klasörü.
 
 ## İki bağımsız program
 
@@ -57,6 +57,20 @@ Her sürüm iki programı ortak bir sürüm numarasıyla içerir. Her program g�
 3. **API anahtarınızı alın:** <https://steamcommunity.com/dev/apikey> adresini açın, giriş yapın, alan adı olarak `localhost` yazın, şartları kabul edin ve **Kaydol** düğmesine tıklayın. Anahtarı gizli tutun.
 4. **SteamID64 numaranızı bulun:** Steam istemcisinde sağ üstteki adınıza tıklayın → **Hesap ayrıntıları**. `7656119…` ile başlayan 17 haneli sayı sizin SteamID64 numaranızdır.
 5. **Başlatın:** `start.bat` dosyasına çift tıklayın. API anahtarınızı ve SteamID64'ünüzü girin, Steam'in oyunu çalışıyor olarak gösterip göstermediğini kontrol etmek için **Test (2 min)** düğmesine, hangi oyunların işleneceğini ve ne kadar süreceğini görmek için **Show list** düğmesine, son olarak da **Start** düğmesine tıklayın. Pencereyi istediğiniz zaman kapatabilirsiniz – çalışan oyunlar düzgünce durdurulur ve bir sonraki başlatmada kaldığınız yerden devam edilir. `test_worker.bat`, arayüz olmadan hızlı test için kullanılmaya devam eder.
+
+## 📱 Telefondan uzaktan kumanda (3.0.0'da yeni)
+
+Her iki programı telefonunun tarayıcısından yönet – uygulama mağazası, hesap ve bulut yok.
+
+1. **PC'de:** *Ayarlar → Telefondan uzaktan kumanda → Aç*. Bir QR kodu ve 8 karakterli eşleştirme kodu görünür.
+2. **Telefonda (aynı Wi-Fi):** QR kodunu kamerayla tara. İlk başlatmada Windows güvenlik duvarını sorar – *Erişime izin ver*'e tıkla.
+3. **Uygulama gibi:** iPhone: *Paylaş → Ana Ekrana Ekle*; Android: *Uygulamayı yükle*.
+
+İlerleme ve kalan süreyle genel bakış, ⏱ Oyun süresi, 🏆 Başarımlar ve 🎁 Free Packages için başlat/durdur, aramalı listeler, tek dokunuşla tek oyunlar, paralel oyun sayısı, günlük ve bildirimler (oyun hedefe ulaştı, paketler eklendi, çalışma bitti) elinde.
+
+- **Dışarıdayken:** PC'ye ve telefona [Tailscale](https://tailscale.com/) kur ve *Tailscale* olarak işaretli adresi (100.x.x.x) kullan.
+- **Güvenlik:** varsayılan olarak kapalı. Her istek eşleştirme kodunu ister, 10 yanlış kod o adresi bir dakika kilitler, *Yeni kod* tüm telefonların bağlantısını keser. Başarımlar yalnızca telefonda onaydan sonra başlar.
+- **Geliştiriciler:** gelecekteki yerel uygulama için API [docs/REMOTE_API.md](../../REMOTE_API.md) dosyasında anlatılıyor.
 
 ## Yol Haritası
 

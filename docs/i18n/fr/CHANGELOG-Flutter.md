@@ -4,6 +4,18 @@
 
 Les deux programmes partagent un même numéro de version et sont publiés ensemble. Une version absente ici ne contient aucune modification de ce programme.
 
+## [3.0.0] – 2026-12-18
+
+### Ajouté – Télécommande mobile
+- **Pilotage depuis le téléphone :** *Paramètres → Télécommande mobile*. Activez-la, scannez le QR code et le navigateur du téléphone affiche la vue d'ensemble : progression, temps restant, jeux en cours et démarrer/arrêter pour ⏱ Temps de jeu, 🏆 Succès et 🎁 Free Packages.
+- **Comme une app sur l'écran d'accueil :** iPhone *Partager → Sur l'écran d'accueil*, Android *Installer l'application*. Look Steam sombre, anglais et allemand.
+- **Listes et jeux individuels :** Temps de jeu, Succès et Free Packages avec recherche et filtres ; démarrer ou arrêter un jeu d'un tap ; changer le nombre de jeux en parallèle ; lire le journal.
+- **Notifications :** exécution démarrée, terminée ou arrêtée, jeu à l'objectif, paquets ajoutés.
+- **Sûr :** désactivé par défaut. Chaque requête exige le code d'appairage de 8 caractères ; 10 codes faux bloquent l'adresse une minute ; *Nouveau code* déconnecte tous les téléphones. Les succès ne démarrent qu'après confirmation sur le téléphone. En déplacement : Tailscale.
+- **Une télécommande pour les deux programmes :** Python/Tkinter et Flutter/Dart servent la même page et la même API.
+- **Prêt pour une app native :** API documentée et versionnée (`docs/REMOTE_API.md`) avec liste des capacités, flux d'événements pour les notifications push et un format de QR lisible par une app.
+- **Tests :** 7 nouveaux tests (`remote_server_test.dart`), 64 au total.
+
 ## [2.9.1] – 2026-12-18
 
 ### Corrigé – Une seule liste dans l'ordre de démarrage, onglets Succès et Portable en un seul exe

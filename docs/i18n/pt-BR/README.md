@@ -6,7 +6,7 @@
 
 Uma pequena ferramenta para Windows com interface gráfica (Python + Tkinter) que percorre a **sua própria** biblioteca Steam e faz o Steam contar tempo de jogo para cada jogo – sem realmente iniciar o jogo.
 
-> ✅ **Versão estável v2.9.1 – Windows x64, macOS Apple Silicon (ARM64), Linux x86_64 e Linux ARM64.** Pacotes prontos para as 4 plataformas (Windows `.exe`, macOS ARM64 `.dmg`, Linux `.tar.gz` + `.deb`), biblioteca local/API, tempo de jogo, conquistas (7 ordens), Free Packages com mini-navegador e pasta compartilhada `Documents/Steam Idle Automation`.
+> ✅ **Versão estável v3.0.0 – Windows x64, macOS Apple Silicon (ARM64), Linux x86_64 e Linux ARM64.** Pacotes prontos para as 4 plataformas (Windows `.exe`, macOS ARM64 `.dmg`, Linux `.tar.gz` + `.deb`), biblioteca local/API, tempo de jogo, conquistas (7 ordens), Free Packages com mini-navegador e pasta compartilhada `Documents/Steam Idle Automation`.
 
 ## Dois programas independentes
 
@@ -57,6 +57,20 @@ Cada release traz os dois programas com um número de versão em comum. Cada pro
 3. **Obter sua chave de API:** abra <https://steamcommunity.com/dev/apikey>, faça login, digite `localhost` como nome de domínio, aceite os termos e clique em **Registrar**. Mantenha a chave em segredo.
 4. **Encontrar seu SteamID64:** no cliente Steam, clique no seu nome (canto superior direito) → **Detalhes da conta**. O número de 17 dígitos que começa com `7656119…` é o seu SteamID64.
 5. **Iniciar:** clique duas vezes em `start.bat`. Digite sua chave de API e seu SteamID64, clique em **Test (2 min)** para verificar se o Steam mostra o jogo em execução, depois em **Show list** para ver quais jogos serão processados e quanto tempo levará, e por fim em **Start**. Você pode fechar a janela a qualquer momento – os jogos em execução são encerrados corretamente e o próximo início continua de onde parou. `test_worker.bat` continua disponível para um teste rápido sem interface.
+
+## 📱 Controle remoto pelo celular (novo na 3.0.0)
+
+Controle os dois programas pelo navegador do celular – sem loja de apps, sem conta, sem nuvem.
+
+1. **No PC:** *Configurações → Controle remoto pelo celular → Ativar*. Aparecem um QR code e um código de pareamento de 8 caracteres.
+2. **No celular (mesmo Wi-Fi):** escaneie o QR code com a câmera. Na primeira vez o Windows pergunta sobre o firewall – clique em *Permitir acesso*.
+3. **Como um app:** iPhone: *Compartilhar → Adicionar à Tela de Início*; Android: *Instalar app*.
+
+Você tem a visão geral com progresso e tempo restante, iniciar/parar ⏱ Tempo de jogo, 🏆 Conquistas e 🎁 Free Packages, as listas com busca, jogos avulsos com um toque, o número de jogos em paralelo, o log e avisos (jogo atingiu a meta, pacotes adicionados, execução concluída).
+
+- **Fora de casa:** instale o [Tailscale](https://tailscale.com/) no PC e no celular e use o endereço marcado *Tailscale* (100.x.x.x).
+- **Segurança:** desligado por padrão. Toda requisição exige o código de pareamento, 10 códigos errados bloqueiam o endereço por um minuto, *Novo código* desconecta todos os celulares. As conquistas só começam após confirmação no celular.
+- **Desenvolvedores:** a API para um futuro app nativo está em [docs/REMOTE_API.md](../../REMOTE_API.md).
 
 ## Roteiro
 

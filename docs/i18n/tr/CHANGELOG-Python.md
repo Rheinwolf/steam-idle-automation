@@ -4,6 +4,18 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [3.0.0] – 2026-12-18
+
+### Eklendi – Telefondan uzaktan kumanda
+- **Telefondan kontrol:** *Ayarlar → Telefondan uzaktan kumanda*. Aç, QR kodunu tara; telefonun tarayıcısı genel bakışı gösterir: ilerleme, kalan süre, çalışan oyunlar ve ⏱ Oyun süresi, 🏆 Başarımlar ve 🎁 Free Packages için başlat/durdur.
+- **Ana ekranda uygulama gibi:** iPhone *Paylaş → Ana Ekrana Ekle*, Android *Uygulamayı yükle*. Koyu Steam görünümü, İngilizce ve Almanca.
+- **Listeler ve tek oyunlar:** arama ve filtrelerle Oyun süresi, Başarımlar ve Free Packages; tek dokunuşla bir oyunu başlat veya durdur; paralel oyun sayısını değiştir; günlüğü oku.
+- **Bildirimler:** çalışma başladı, bitti veya durdu, oyun hedefe ulaştı, paketler eklendi.
+- **Güvenli:** varsayılan olarak kapalı. Her istek 8 karakterli kodu ister; 10 yanlış kod adresi bir dakika kilitler; *Yeni kod* tüm telefonların bağlantısını keser. Başarımlar yalnızca telefonda onaydan sonra başlar. Dışarıda: Tailscale.
+- **İki program için tek kumanda:** Python/Tkinter ve Flutter/Dart aynı sayfayı ve aynı API'yi sunar.
+- **Yerel uygulamaya hazır:** yetenek listesi, anlık bildirimler için olay akışı ve bir uygulamanın okuyabileceği QR biçimiyle belgelenmiş, sürümlü API (`docs/REMOTE_API.md`).
+- **Testler:** 13 yeni test (`test_remote_server.py`), toplam 191.
+
 ## [2.9.1] – 2026-12-18
 
 ### Düzeltildi – Başlatma sırasında tek liste ve başarımlar için sekmeler
