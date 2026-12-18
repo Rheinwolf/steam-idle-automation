@@ -24,7 +24,7 @@ import 'models.dart';
 import 'theme.dart';
 
 /// The one place for the app version (window, sidebar, debug log).
-const String kAppVersion = '0.5.3';
+const String kAppVersion = '0.5.4';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();

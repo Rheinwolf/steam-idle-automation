@@ -70,6 +70,25 @@ def _write_appinfo_v29(steam: Path, entries: dict[int, dict]) -> None:
     (appcache / "appinfo.vdf").write_bytes(header + body + table)
 
 
+def _write_appinfo_shards(steam: Path, shards: list[dict[int, dict]]) -> None:
+    """Write Steam's newer sharded appcache/appinfo/appinfo_XX.vdf files (format 0x0756442A)."""
+    folder = steam / "appcache" / "appinfo"
+    folder.mkdir(parents=True, exist_ok=True)
+    for shard_no, entries in enumerate(shards):
+        strtab: list[str] = []
+        index = bytearray()
+        data = bytearray()
+        for appid, common in entries.items():
+            blob = b"\x11" * 20 + _bvdf({"appinfo": {"common": common}}, strtab)
+            entry = struct.pack("<4I", appid, len(data), len(blob), 64) + b"\x00" * 64
+            index += entry
+            data += blob
+        table = b"".join(s.encode("utf-8") + b"\x00" for s in strtab)
+        header = struct.pack("<9I", 0x0756442A, 1, shard_no, 256, len(entries), len(index),
+                             len(strtab), len(table), len(data)) + b"\x00" * 8
+        (folder / f"appinfo_{shard_no:02x}.vdf").write_bytes(header + bytes(index) + table + bytes(data))
+
+
 def _write_appinfo_v28(steam: Path, entries: dict[int, dict]) -> None:
     appcache = steam / "appcache"
     appcache.mkdir(parents=True, exist_ok=True)
@@ -176,6 +195,35 @@ class LocalSteamCacheTests(unittest.TestCase):
             )}
             self.assertEqual(merged[100].playtime_minutes, 45)
             self.assertEqual((merged[480].kind, merged[480].name, merged[480].playtime_minutes), (KIND_EXTRA, "Spacewar", 2))
+
+    def test_sharded_appinfo_of_newer_steam_clients(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            steam = Path(tmp) / "Steam"
+            _write_appinfo_shards(steam, [
+                {100: {"name": "Shard Game", "type": "Game", "community_visible_stats": 1},
+                 101: {"name": "Shard DLC", "type": "DLC"}},
+                {200: {"name": "Free Shard Game", "type": "game", "isfreeapp": 1},
+                 300: {"name": "Shard Tool", "type": "Tool"}},
+            ])
+            # an old single appinfo.vdf may still lie around: the shards win, extra titles are kept
+            _write_appinfo_v28(steam, {100: {"name": "Stale Name", "type": "Game"},
+                                       77: {"name": "Legacy Only", "type": "Game"}})
+            _write_packageinfo_v28(steam, [(5, 1, [100, 101, 300]), (6, 12, [200])])
+            info = read_appinfo(steam)
+            self.assertEqual(info[100], {"name": "Shard Game", "type": "game", "free": False, "has_stats": True})
+            self.assertEqual(info[200]["free"], True)
+            self.assertEqual(info[77]["name"], "Legacy Only")
+            self.assertEqual(set(info), {77, 100, 101, 200, 300})
+            games, _playtimes, _names = local_steam_library(steam)
+            kinds = {g.appid: g.kind for g in games}
+            self.assertEqual(kinds, {100: KIND_GAME, 200: KIND_FREE, 300: KIND_APP})
+
+    def test_broken_appinfo_shard_is_skipped(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            steam = Path(tmp) / "Steam"
+            _write_appinfo_shards(steam, [{100: {"name": "Fine", "type": "Game"}}])
+            (steam / "appcache" / "appinfo" / "appinfo_01.vdf").write_bytes(b"*DV\x07garbage")
+            self.assertEqual(set(read_appinfo(steam)), {100})
 
     def test_appinfo_v28_without_string_table(self):
         with tempfile.TemporaryDirectory() as tmp:
