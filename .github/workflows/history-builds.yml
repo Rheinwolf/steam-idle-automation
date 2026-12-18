@@ -1,0 +1,189 @@
+name: History builds (temporary, old versions as portable EXE)
+
+# Temporary helper branch only: builds portable Windows EXEs for old tags that
+# never got one. Nothing is released; results are workflow artifacts.
+on:
+  push:
+    branches: [claude/project-thread-uapm0x]
+
+permissions:
+  contents: read
+
+jobs:
+  python-old:
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        tag: [v0.2.0, v0.3.0, v0.4.0, v0.5.0, v0.6.0, v0.7.0, v0.8.0]
+    steps:
+      - name: Check out tag (SHA-256 repository)
+        shell: bash
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          mkdir src_tag && cd src_tag
+          git init -q --object-format=sha256 .
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth 1 origin "refs/tags/${{ matrix.tag }}"
+          git checkout -q FETCH_HEAD
+          ls
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --upgrade pip pyinstaller
+      - name: Build portable EXE
+        shell: bash
+        run: |
+          tag="${{ matrix.tag }}"; ver="${tag#v}"
+          mkdir -p out
+          if [ -f src_tag/packaging/build.py ]; then
+            cd src_tag && python packaging/build.py --portable && cd ..
+            cp src_tag/dist/*portable*.exe out/
+          else
+            if [ -f src_tag/src/steam_idle/app.py ]; then default=steam_idle.app; mode=--windowed; else default=steam_idle.worker; mode=--console; fi
+            mkdir -p launcher
+            printf '%s\n' \
+              '"""Build-time launcher: behaves like python -m <module> inside the frozen exe."""' \
+              'import runpy, sys' \
+              'if len(sys.argv) >= 3 and sys.argv[1] == "-m":' \
+              '    mod = sys.argv[2]' \
+              '    sys.argv = [mod, *sys.argv[3:]]' \
+              'else:' \
+              "    mod = \"$default\"" \
+              'runpy.run_module(mod, run_name="__main__", alter_sys=True)' > launcher/history_launcher.py
+            cat launcher/history_launcher.py
+            python -m PyInstaller --noconfirm --clean --onefile $mode \
+              --paths src_tag/src --collect-submodules steam_idle \
+              --hidden-import steam_idle.worker --hidden-import steam_idle.app \
+              --name "SteamIdleAutomation-v${ver}-portable" \
+              --distpath out --workpath build_w --specpath build_s \
+              launcher/history_launcher.py
+          fi
+          ls -la out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: python-${{ matrix.tag }}
+          path: out/*.exe
+
+  flutter-build-old:
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        tag: [v2.0.0, v2.1.0]
+    steps:
+      - name: Check out tag (SHA-256 repository)
+        shell: bash
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          mkdir src_tag && cd src_tag
+          git init -q --object-format=sha256 .
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth 1 origin "refs/tags/${{ matrix.tag }}"
+          git checkout -q FETCH_HEAD
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - name: Build Flutter Windows release (as the tag's workflow does)
+        shell: pwsh
+        run: |
+          Set-Location src_tag\flutter_preview
+          flutter build windows --release
+          dart compile exe bin\steam_worker.dart -o build\windows\x64\runner\Release\steam_worker.exe
+          New-Item -ItemType Directory -Force -Path ..\..\appdir | Out-Null
+          Copy-Item -Recurse build\windows\x64\runner\Release\* ..\..\appdir\
+          Copy-Item windows\runner\resources\app_icon.ico ..\..\app_icon.ico
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Pack as ONE exe
+        shell: pwsh
+        run: |
+          $ver = "${{ matrix.tag }}".Substring(1)
+          python -m pip install --upgrade pip pyinstaller
+          @'
+          import os, subprocess, sys
+          def main():
+              base = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
+              appdir = os.path.join(base, "app")
+              exe = os.path.join(appdir, "steam_idle_preview.exe")
+              if not os.path.exists(exe):
+                  exe = next(os.path.join(appdir, f) for f in os.listdir(appdir) if f.lower().endswith(".exe") and f.lower() != "steam_worker.exe")
+              real_dir = os.path.dirname(os.path.abspath(sys.executable))
+              env = dict(os.environ, SIA_PORTABLE_DIR=real_dir, SIA_PORTABLE_EXE=os.path.abspath(sys.executable))
+              return subprocess.call([exe, *sys.argv[1:]], cwd=real_dir, env=env)
+          if __name__ == "__main__":
+              sys.exit(main())
+          '@ | Set-Content -Encoding utf8 launcher.py
+          python -m PyInstaller --noconfirm --onefile --windowed `
+            --name "SteamIdleAutomation-v$ver-Flutter-Dart-Portable" `
+            --icon "$PWD\app_icon.ico" --add-data "$PWD\appdir;app" `
+            --distpath out --workpath build_w --specpath build_s launcher.py
+          Get-ChildItem out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: flutter-${{ matrix.tag }}
+          path: out/*.exe
+
+  flutter-wrap-zip:
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        tag: [v2.2.0, v2.3.0, v2.3.1, v2.4.0, v2.5.0, v2.6.0, v2.7.0, v2.7.1, v2.7.2, v2.8.0, v2.8.1, v2.9.0]
+    steps:
+      - name: Get the released Portable ZIP and the app icon of this tag
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TOKEN: ${{ github.token }}
+        run: |
+          tag="${{ matrix.tag }}"
+          asset=$(gh api "repos/${GITHUB_REPOSITORY}/releases/tags/$tag" --jq '.assets[] | select(.name | test("(?i)flutter.*(win64|portable)\\.zip$")) | .id')
+          echo "asset=$asset"
+          curl -sSfL -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/octet-stream" \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}/releases/assets/$asset" -o app.zip
+          mkdir src_tag && cd src_tag
+          git init -q --object-format=sha256 .
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth 1 origin "refs/tags/$tag"
+          git checkout -q FETCH_HEAD -- flutter_preview/windows/runner/resources/app_icon.ico
+          cp flutter_preview/windows/runner/resources/app_icon.ico ../app_icon.ico
+      - name: Unpack
+        shell: pwsh
+        run: |
+          Expand-Archive app.zip -DestinationPath appdir
+          Get-ChildItem appdir
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Pack as ONE exe
+        shell: pwsh
+        run: |
+          $ver = "${{ matrix.tag }}".Substring(1)
+          python -m pip install --upgrade pip pyinstaller
+          @'
+          import os, subprocess, sys
+          def main():
+              base = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
+              appdir = os.path.join(base, "app")
+              exe = os.path.join(appdir, "steam_idle_preview.exe")
+              if not os.path.exists(exe):
+                  exe = next(os.path.join(appdir, f) for f in os.listdir(appdir) if f.lower().endswith(".exe") and f.lower() != "steam_worker.exe")
+              real_dir = os.path.dirname(os.path.abspath(sys.executable))
+              env = dict(os.environ, SIA_PORTABLE_DIR=real_dir, SIA_PORTABLE_EXE=os.path.abspath(sys.executable))
+              return subprocess.call([exe, *sys.argv[1:]], cwd=real_dir, env=env)
+          if __name__ == "__main__":
+              sys.exit(main())
+          '@ | Set-Content -Encoding utf8 launcher.py
+          python -m PyInstaller --noconfirm --onefile --windowed `
+            --name "SteamIdleAutomation-v$ver-Flutter-Dart-Portable" `
+            --icon "$PWD\app_icon.ico" --add-data "$PWD\appdir;app" `
+            --distpath out --workpath build_w --specpath build_s launcher.py
+          Get-ChildItem out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: flutter-${{ matrix.tag }}
+          path: out/*.exe
