@@ -4,6 +4,14 @@
 
 两个程序共用一个版本号，并在同一个发布中提供。此处缺少的版本表示该程序在该版本中没有变化。
 
+## [3.0.4] – 2026-12-19
+
+### 新增 – Linux 和 macOS 便携版
+- **Linux AppImage:** 每个版本现在都包含 `SteamIdleAutomation-v…-Python-Tkinter-linux-x86_64-Portable.AppImage` 和 `…-linux-arm64-Portable.AppImage`——一个文件,`chmod +x`,双击。不安装任何东西;`.tar.gz` 和 `.deb` 保持不变。
+- **macOS 便携 ZIP:** `…-Python-Tkinter-macos-arm64-Portable.zip` 包含与 `.dmg` 相同的临时签名 `SteamIdleAutomation.app`,外加一份简短的 *First Launch* 说明。解压后放在任意位置并启动(首次:右键 → *打开*)。
+- **数据文件夹位于 AppImage 旁边:** AppImage 从每次启动都会变化的临时文件夹运行。程序现在把 `.AppImage` 文件所在的文件夹当作自己的文件夹,因此 *数据文件夹 → 程序旁边* 以及放在旁边的 `libsteam_api.so` 都能正常工作。
+- **每个拉取请求都会检查:** 新的检查会构建并测试 AppImage(x86_64 + ARM64)和 macOS ZIP。新增 4 个测试(`test_portable_builds.py`)。
+
 ## [3.0.2] – 2026-12-18
 
 ### 新增 – 每一列都有搜索框
