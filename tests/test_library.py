@@ -309,7 +309,8 @@ class ViewTests(unittest.TestCase):
         played = {r.appid: round(r.played_hours, 2) for r in view.rows}
         self.assertEqual(played[1], 5.0)  # 4 h from Steam + 1 h idled now
         self.assertEqual(played[4], 7.0)  # 6 h + 2 × 30 min from earlier runs
-        self.assertEqual([r.appid for r in view.rows][:2], [1, 2])  # running first, then waiting
+        # one list by hours (least time left first): open 7 h, running 5 h, waiting 0 h
+        self.assertEqual([r.appid for r in view.rows][:3], [4, 1, 2])
         # counted: 1 (0.5), 2 (0), 3 (1), 4 (0.7) -> 2.2 / 4
         self.assertEqual(view.counted, 4)
         self.assertEqual(view.done, 1)

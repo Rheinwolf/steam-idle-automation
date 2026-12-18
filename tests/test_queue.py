@@ -171,12 +171,13 @@ class SelectionTests(unittest.TestCase):
         games = [Game(1, "a"), Game(2, "b", 600 * 60), Game(730, "cs"), Game(4, "d"), Game(5, "e")]
         s = Settings(max_parallel=2, hours_per_game=12, skip_above_hours=100)
         sel = select_games(games, {4}, s)
-        self.assertEqual([g.appid for g in sel.todo], [1, 5])
-        self.assertEqual([g.appid for g in sel.skipped[SKIP_DONE]], [4])
+        # with a target, Steam's hours decide: 4 is in done.json but has 0 h, so it still runs
+        self.assertEqual([g.appid for g in sel.todo], [1, 4, 5])
+        self.assertEqual([g.appid for g in sel.skipped[SKIP_DONE]], [])
         self.assertEqual([g.appid for g in sel.skipped[SKIP_EXCLUDED]], [730])
         self.assertEqual([g.appid for g in sel.skipped[SKIP_PLAYTIME]], [2])
-        # target 100 h: both games need 100.1 h, capped at 12 h per run
-        self.assertEqual(sel.estimated_hours(s), 12)
+        # target 100 h: all three need 100.1 h, capped at 12 h per run, 2 at a time
+        self.assertEqual(sel.estimated_hours(s), 24)
 
     def test_playtime_limit_off(self):
         sel = select_games([Game(2, "b", 10**6)], set(), Settings(skip_above_hours=0))
@@ -439,7 +440,7 @@ class TargetTests(unittest.TestCase):
         self.assertFalse(s_off.is_alive())
 
         # watch_mode=True enters Standby and waits until stop() is called
-        s_on = Scheduler([], Settings(), {50}, log=lambda m: None, on_change=lambda *a: None, watch_mode=True)
+        s_on = Scheduler([], Settings(skip_above_hours=0, hours_per_game=1), {50}, log=lambda m: None, on_change=lambda *a: None, watch_mode=True)
         s_on.completed[7] = 120.0
         s_on.completed_unlocked[7] = 3
         comp_s, comp_u = s_on.flush_completed_deltas()

@@ -1,6 +1,8 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'config_store.dart';
+
 /// Update check for the Flutter/Dart edition.
 ///
 /// Both editions (Python/Tkinter and Flutter/Dart) ship in the same GitHub
@@ -112,7 +114,7 @@ class AppUpdater {
   /// True when this copy was installed with the Setup (the Inno uninstaller
   /// sits next to the exe); false for the Portable ZIP or a debug run.
   static bool isInstalledCopy([String? exeDir]) {
-    final dir = exeDir ?? File(Platform.resolvedExecutable).parent.path;
+    final dir = exeDir ?? ConfigStore.programDir();
     return File('$dir${Platform.pathSeparator}unins000.exe').existsSync();
   }
 

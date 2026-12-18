@@ -854,7 +854,7 @@ class FreePackagesTests(unittest.TestCase):
             save_settings(Settings(free_max_item_rejections=0), cfg_path)
             self.assertEqual(load_settings(cfg_path).free_max_item_rejections, 0)
 
-    def test_gui_clickable_skipped_dialog_isolated(self) -> None:
+    def test_gui_skipped_tab_and_retry_rejected_isolated(self) -> None:
         import os
         if sys.platform != "win32" and not os.environ.get("DISPLAY"):
             self.skipTest("No display available for Tk smoke test")
@@ -888,16 +888,16 @@ class FreePackagesTests(unittest.TestCase):
                 app = App(root)
                 try:
                     self.assertIn("2", app.free_card_vars["free_card_skipped"].get())
-                    win = app.on_show_skipped_free_dialog()
-                    tree = win._skipped_tree
-                    self.assertEqual(len(tree.get_children()), 2)
+                    # The skipped link opens the "Skipped" tab of the table (no extra window any more)
+                    from steam_idle.freepackages import STATUS_TAB_SKIPPED
+                    app._set_free_status_tab(STATUS_TAB_SKIPPED)
+                    self.assertEqual(app._free_status_tab, STATUS_TAB_SKIPPED)
+                    self.assertFalse(hasattr(app, "on_show_skipped_free_dialog"))
                     # Re-enable all rejected items -> Easy Quiz removed, DLC stays!
-                    win._retry_all_rejected()
-                    self.assertEqual(len(tree.get_children()), 1)
+                    self.assertEqual(app.on_free_retry_rejected(), 1)
                     self.assertIn("1", app.free_card_vars["free_card_skipped"].get())
                     self.assertNotIn("app:501", load_claimed(cfg.CLAIMED_FREE_FILE).skipped)
                     self.assertIn("app:502", load_claimed(cfg.CLAIMED_FREE_FILE).skipped)
-                    win.destroy()
                 finally:
                     app._dlog.remove_listener(app._on_dlog_entry)
                     root.destroy()
@@ -945,21 +945,13 @@ class FreePackagesTests(unittest.TestCase):
                     self.assertIn("app:777", live_hist.skipped)
                     self.assertIn(650847, live_hist.subids)
 
-                    win = app.on_show_skipped_free_dialog()
-                    self.assertEqual(len(win._skipped_tree.get_children()), 1)
-                    first_iid = win._skipped_tree.get_children()[0]
-                    vals = win._skipped_tree.item(first_iid, "values")
-                    self.assertEqual(vals[1], "Easy Quiz - This One Is Free")
-
-                    # Undo manual skip -> removed from disk, live overlay, and open dialog!
+                    # Undo manual skip -> removed from disk and live overlay
                     removed = app._unskip_free_item("app:777")
                     self.assertIsNotNone(removed)
-                    self.assertEqual(len(win._skipped_tree.get_children()), 0)
                     self.assertNotIn("app:777", load_claimed(cfg.CLAIMED_FREE_FILE).skipped)
                     app._apply_manual_skip_overlay(live_hist)
                     self.assertNotIn("app:777", live_hist.skipped)
                     self.assertNotIn(650847, live_hist.subids)
-                    win.destroy()
                 finally:
                     app._dlog.remove_listener(app._on_dlog_entry)
                     root.destroy()

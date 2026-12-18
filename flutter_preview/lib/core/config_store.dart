@@ -199,8 +199,17 @@ class ConfigStore {
     return defaultDocumentsDir();
   }
 
+  /// The folder the program really lives in. The one-file Portable exe unpacks
+  /// the app to a temporary folder and passes its own folder in
+  /// SIA_PORTABLE_DIR, so data "next to the program" is not lost on exit.
+  static String programDir() {
+    final fromLauncher = (Platform.environment['SIA_PORTABLE_DIR'] ?? '').trim();
+    if (fromLauncher.isNotEmpty) return fromLauncher;
+    return File(Platform.resolvedExecutable).parent.path;
+  }
+
   static String portableDir() {
-    final exeDir = File(Platform.resolvedExecutable).parent.path;
+    final exeDir = programDir();
     return '$exeDir${Platform.pathSeparator}data_config';
   }
 

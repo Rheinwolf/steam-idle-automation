@@ -20,14 +20,62 @@ ROW_EXCLUDED = "excluded"
 ROW_FILTERED = "filtered"
 ORDER = {
     ROW_RUNNING: 0,
-    ROW_WAITING: 1,
-    ROW_OPEN: 2,
+    ROW_WAITING: 0,
+    ROW_OPEN: 0,
     ROW_CHECKED: 3,
     ROW_DONE: 4,
     ROW_NO_ACHIEVEMENTS: 5,
     ROW_EXCLUDED: 6,
     ROW_FILTERED: 7,
 }
+
+
+# The Achievements table keeps running / waiting / open as separate blocks.
+ACH_ORDER = dict(ORDER, **{ROW_RUNNING: 0, ROW_WAITING: 1, ROW_OPEN: 2})
+
+# Running, waiting and open titles share one list in the chosen order, so the table
+# reads top to bottom exactly in the order the games are worked through. A running
+# game climbs live as it gains time; it does not jump to a separate block on top.
+ACTIVE_STATES = (ROW_RUNNING, ROW_WAITING, ROW_OPEN)
+
+# Status tabs above the Achievements table (like the Free Packages tabs)
+ACH_TAB_ALL = "all"
+ACH_TAB_OPEN = "open"
+ACH_TAB_DONE = "done"
+ACH_TAB_CHECKED = "checked"
+ACH_TAB_SKIPPED = "skipped"
+ACH_TABS = (ACH_TAB_ALL, ACH_TAB_OPEN, ACH_TAB_DONE, ACH_TAB_CHECKED, ACH_TAB_SKIPPED)
+_ACH_TAB_OF_STATE = {
+    ROW_RUNNING: ACH_TAB_OPEN,
+    ROW_WAITING: ACH_TAB_OPEN,
+    ROW_OPEN: ACH_TAB_OPEN,
+    ROW_DONE: ACH_TAB_DONE,
+    ROW_CHECKED: ACH_TAB_CHECKED,
+    ROW_NO_ACHIEVEMENTS: ACH_TAB_SKIPPED,
+    ROW_EXCLUDED: ACH_TAB_SKIPPED,
+    ROW_FILTERED: ACH_TAB_SKIPPED,
+}
+
+
+def achievement_tab_of(state: str) -> str:
+    """The status tab a row of the Achievements table belongs to."""
+    return _ACH_TAB_OF_STATE.get(state, ACH_TAB_OPEN)
+
+
+def count_achievement_tabs(rows: Iterable["Row"]) -> dict[str, int]:
+    """Number of rows per Achievements status tab (``all`` counts every row)."""
+    counts = {tab: 0 for tab in ACH_TABS}
+    for row in rows:
+        counts[ACH_TAB_ALL] += 1
+        counts[achievement_tab_of(row.state)] += 1
+    return counts
+
+
+def filter_achievement_tab(rows: list["Row"], tab: str) -> list["Row"]:
+    """Only the rows of one Achievements status tab, in their current order."""
+    if tab not in ACH_TABS or tab == ACH_TAB_ALL:
+        return list(rows)
+    return [r for r in rows if achievement_tab_of(r.state) == tab]
 
 
 @dataclass
@@ -103,10 +151,10 @@ def build_view(games: Iterable[Game], settings: Settings, done: set[int], snapsh
             state = ROW_OPEN
         rows.append(Row(game.appid, game.name, game.kind, state, played, fraction, job.state if job else ""))
     def order_key(r: Row) -> tuple:
-        # Waiting games show in real queue order: the next game to start is on top.
-        if r.state == ROW_WAITING:
-            return (ORDER[r.state], pending.get(r.appid, 0))
-        if r.state in (ROW_RUNNING, ROW_OPEN):
+        # One list for running, waiting and open games, sorted live by the chosen order
+        # (default: least time left first). The queue uses the same order, so the games
+        # are started top to bottom, and a running game climbs as its hours grow.
+        if r.state in ACTIVE_STATES:
             return (ORDER[r.state], playtime_sort_key(r.appid, r.name, r.played_hours, settings,
                                                       random_seed=random_seed))
         return (ORDER[r.state], r.name.lower(), r.appid)
@@ -193,16 +241,16 @@ def build_achievement_view(games: Iterable[Game], settings: Settings, ach_done: 
 
     def _row_sort_key(r: Row) -> tuple:
         if r.state == ROW_WAITING:
-            return (ORDER[r.state], pending_pos.get(r.appid, 0))
+            return (ACH_ORDER[r.state], pending_pos.get(r.appid, 0))
         if r.state == ROW_OPEN:
             return (
-                ORDER[r.state],
+                ACH_ORDER[r.state],
                 achievement_sort_key(
                     r.appid, r.name, r.unlocked, r.total_achievements,
                     settings.achievements_order, random_seed=random_seed,
                 ),
             )
-        return (ORDER[r.state], r.name.lower(), r.appid)
+        return (ACH_ORDER[r.state], r.name.lower(), r.appid)
 
     rows.sort(key=_row_sort_key)
     counted = [r for r in rows if r.counts]

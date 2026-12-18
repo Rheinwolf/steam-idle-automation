@@ -58,10 +58,14 @@ class RunControl {
 
   /// Table order for the Playtime view: running games first, then the waiting
   /// queue in start order, then everything else – each group in the chosen order.
+  ///
+  /// Running and queued games share ONE list in the chosen order, so the table
+  /// reads top to bottom exactly in the order the games are started, and a
+  /// running game climbs live as its hours grow (no separate block on top).
   static List<PreviewGame> sortPlaytimeView(List<PreviewGame> games, AppConfig cfg, String order, {int seed = 0}) {
     int bucket(PreviewGame g) => switch (g.state) {
-          GameRunState.running => 0,
-          GameRunState.queued => 1,
+          GameRunState.running || GameRunState.queued => 0,
+          GameRunState.done => 1,
           _ => 2,
         };
     final list = List<PreviewGame>.from(games);
@@ -91,6 +95,38 @@ class RunControl {
       queued.sort((a, b) => comparePlaytime(a, b, cfg, order, seed: seed));
     }
     return queued.take(room).toList();
+  }
+
+  /// Status tabs above the Achievements table (like the Free Packages tabs).
+  static const achievementTabs = ['all', 'open', 'done', 'checked', 'skipped'];
+
+  /// The Achievements tab a game belongs to: skipped (no achievements or
+  /// excluded), done (100 %), checked (protected) or open.
+  static String achievementTabOf(PreviewGame g) {
+    if (g.state == GameRunState.excluded || g.achTotal == 0) return 'skipped';
+    if (g.achTotal > 0 && g.achUnlocked >= g.achTotal) return 'done';
+    if (g.achCheckedProtected) return 'checked';
+    return 'open';
+  }
+
+  /// Number of games per Achievements tab ('all' counts every game).
+  static Map<String, int> countAchievementTabs(Iterable<PreviewGame> games) {
+    final counts = {for (final t in achievementTabs) t: 0};
+    for (final g in games) {
+      counts['all'] = counts['all']! + 1;
+      final t = achievementTabOf(g);
+      counts[t] = counts[t]! + 1;
+    }
+    return counts;
+  }
+
+  /// Whether a title counts as finished in Playtime mode. With a target playtime
+  /// Steam's real hours decide (an old entry in done.json, e.g. from an earlier
+  /// run or the other app, must not hide a game that is still below the
+  /// target). Without a target the saved done list is used.
+  static bool isPlaytimeDone(Set<int> doneIds, int appid, double playtimeMinutes, AppConfig cfg) {
+    if (cfg.skipAboveHours > 0) return playtimeMinutes >= cfg.skipAboveHours * 60.0;
+    return doneIds.contains(appid);
   }
 
   /// Playtime a run has really added: the run started at [startMinutes] and
@@ -146,13 +182,17 @@ class RunControl {
     List<PreviewGame> fresh, {
     Set<int> doneIds = const {},
     Set<int> achDoneIds = const {},
+    AppConfig? cfg,
   }) {
     final byId = {for (final g in current) g.appid: g};
     var added = 0;
     for (final f in fresh) {
       final old = byId[f.appid];
       if (old == null) {
-        if (doneIds.contains(f.appid)) f.state = GameRunState.done;
+        final done = cfg != null
+            ? isPlaytimeDone(doneIds, f.appid, f.playtimeMinutes.toDouble(), cfg)
+            : doneIds.contains(f.appid);
+        if (done && f.state != GameRunState.excluded) f.state = GameRunState.done;
         if (achDoneIds.contains(f.appid)) f.achCheckedProtected = true;
         current.add(f);
         byId[f.appid] = f;

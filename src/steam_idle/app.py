@@ -39,7 +39,7 @@ from .freepackages import (CLAIM_AUTH_ERROR, CLAIM_CHECKING, CLAIM_CLAIMING, CLA
                            DEFAULT_COOLDOWN_MINUTES, DEFAULT_COOLDOWN_PROBE_SECONDS, DEFAULT_MAX_ITEM_REJECTIONS,
                            DEFAULT_REQUEST_DELAY, SKIP_CAT_BASE_GAME, SKIP_CAT_MANUAL, SKIP_CAT_NO_FREE_SUB,
                            SKIP_CAT_OTHER, SKIP_CAT_OWNED, SKIP_CAT_REJECTED, SORT_MOST_ACHIEVEMENTS,
-                           STATUS_TAB_ALL, STATUS_TAB_CLAIMED, STATUS_TAB_OPEN,
+                           STATUS_TAB_ALL, STATUS_TAB_CLAIMED, STATUS_TAB_OPEN, STATUS_TAB_SKIPPED,
                            STATUS_TABS, VIEW_SORTS, count_status_tabs, filter_status_tab,
                            normalize_store_sort, normalize_view_sort, scan_sort_for, sort_view_entries,
                            STEAM_FREE_HOURLY_LIMIT, BatchClaimStats, ClaimedHistory, FreeItem, FreePackageCache,
@@ -52,7 +52,8 @@ from .freepackages import (CLAIM_AUTH_ERROR, CLAIM_CHECKING, CLAIM_CLAIMING, CLA
 from .i18n import LANGUAGE_NAMES, Translator
 from .library import (KIND_FREE, Game, LibraryError, apply_achievement_progress, fetch_achievement_progress,
                       fetch_library, find_steam_folder, read_owned_package_ids, read_packageinfo)
-from .progress import (ROW_CHECKED, ROW_DONE, ROW_EXCLUDED, ROW_FILTERED, ROW_NO_ACHIEVEMENTS, ROW_OPEN,
+from .progress import (ACH_TAB_ALL, ACH_TAB_OPEN, ACH_TABS, count_achievement_tabs, filter_achievement_tab,
+                       ROW_CHECKED, ROW_DONE, ROW_EXCLUDED, ROW_FILTERED, ROW_NO_ACHIEVEMENTS, ROW_OPEN,
                        ROW_RUNNING, ROW_WAITING, build_achievement_view, build_view)
 from .scheduler import (MODE_ACHIEVEMENTS, MODE_IDLE, SKIP_DONE, SKIP_EXCLUDED, SKIP_NO_STATS, SKIP_PLAYTIME,
                         Scheduler, Snapshot, SteamSlotPool, is_endless_mode, run_seconds,
@@ -336,7 +337,8 @@ def apply_theme(root: tk.Tk) -> ttk.Style:
 
 
 class App:
-    _pt_random_seed: Optional[int] = None  # set in __init__; class default keeps light-weight test doubles working
+    _pt_random_seed: Optional[int] = None
+    _ach_status_tab: str = ACH_TAB_ALL  # set in __init__; class default keeps light-weight test doubles working
 
     def __init__(self, root: tk.Tk) -> None:
         self.root = root
@@ -578,7 +580,16 @@ class App:
             value=self._ach_order_labels.get(cur_order, self._ach_order_labels[ACH_ORDER_PROGRESS])
         )
         self.ach_order_bar = ttk.Frame(lib)
-        ttk.Label(self.ach_order_bar, text=t("achievements_order") + ":", style="Muted.TLabel").pack(side="left")
+        # Status tabs (All / Open / Done / Checked (protected) / Skipped) like the Free Packages tabs.
+        # They replace the separate "Show list" window of the Achievements mode.
+        self._ach_tab_buttons: dict[str, ttk.Button] = {}
+        for ach_tab in ACH_TABS:
+            btn = ttk.Button(self.ach_order_bar, text=t(f"ach_tab_{ach_tab}", n="0"), style="Compact.TButton",
+                             command=lambda tb=ach_tab: self._set_ach_status_tab(tb))
+            btn.pack(side="left", padx=(0, 5))
+            self._ach_tab_buttons[ach_tab] = btn
+        ttk.Label(self.ach_order_bar, text=t("achievements_order") + ":", style="Muted.TLabel").pack(
+            side="left", padx=(10, 0))
         self.ach_order_combo = ttk.Combobox(
             self.ach_order_bar,
             values=list(self._ach_order_labels.values()),
@@ -693,7 +704,7 @@ class App:
                 lbl_sub = ttk.Label(card, textvariable=self.free_card_subs[key],
                                     style="MiniCardLink.TLabel", cursor="hand2")
                 lbl_sub.pack(anchor="w")
-                lbl_sub.bind("<Button-1>", lambda _e: self.on_show_skipped_free_dialog())
+                lbl_sub.bind("<Button-1>", lambda _e: self._set_free_status_tab(STATUS_TAB_SKIPPED))
                 lbl_sub.bind("<Enter>", lambda _e, w=lbl_sub: w.configure(style="MiniCardLinkHover.TLabel"))
                 lbl_sub.bind("<Leave>", lambda _e, w=lbl_sub: w.configure(style="MiniCardLink.TLabel"))
                 self.free_skipped_link_lbl = lbl_sub
@@ -813,6 +824,8 @@ class App:
                              command=lambda tb=tab: self._set_free_status_tab(tb))
             btn.pack(side="left", padx=(0, 5))
             self._free_tab_buttons[tab] = btn
+        ttk.Button(view_row, text=t("free_skipped_retry_rejected"), style="Compact.TButton",
+                   command=self.on_free_retry_rejected).pack(side="left", padx=(10, 0))
         self._free_view_sort_map = {key: t(f"free_view_sort_{key}") for key in VIEW_SORTS}
         self.vars["free_sort_by"] = tk.StringVar(
             value=self._free_view_sort_map[normalize_view_sort(s.free_sort_by)]
@@ -1482,8 +1495,9 @@ class App:
             if self.ach_loading:
                 summary += "  ·  " + t("ach_progress_loading")
             self.overall_text.set(summary)
+            self._update_ach_tab_buttons(count_achievement_tabs(view.rows))
             rows = []
-            for row in view.rows:
+            for row in filter_achievement_tab(view.rows, self._ach_status_tab):
                 state = t(self.ROW_KEYS[row.state])
                 if row.state == ROW_RUNNING and row.detail:
                     state = t(self.STATE_KEYS.get(row.detail, "state_achievements"))
@@ -1713,7 +1727,6 @@ class App:
                         self._upsert_free_row(it, CLAIM_OK, f"SubID {s_id} added"),
                         self._invalidate_owned_cache(include_steam=False),
                         self._render_free_table(force=True),
-                        self._refresh_open_skipped_dialog(),
                         self._append(m),
                         self.status.set(m),
                         self._on_free_item_claimed_realtime(it),
@@ -1847,17 +1860,6 @@ class App:
                     hist.skipped[key] = entry
             save_claimed(hist, cfg.CLAIMED_FREE_FILE)
 
-    def _refresh_open_skipped_dialog(self) -> None:
-        dlg = getattr(self, "_skipped_dialog", None)
-        if dlg is not None:
-            try:
-                if dlg.winfo_exists():
-                    fn = getattr(dlg, "_refresh_skipped", None)
-                    if callable(fn):
-                        fn()
-            except tk.TclError:
-                pass
-
     def _manual_skip_free_item(self, item: FreeItem) -> SkippedEntry:
         """Manually skip a Free Package right away (even while pipeline/cooldown is running)."""
         reason = self.t("free_manual_skip_reason")
@@ -1871,7 +1873,6 @@ class App:
         self._invalidate_owned_cache()
         self._refresh_skipped_card_count()
         self._render_free_table(force=True)
-        self._refresh_open_skipped_dialog()
         id_parts = []
         if item.appid is not None:
             id_parts.append(f"App {item.appid}")
@@ -1899,7 +1900,6 @@ class App:
         self._free_session_skipped = max(0, self._free_session_skipped - 1)
         self._refresh_skipped_card_count()
         self._render_free_table(force=True)
-        self._refresh_open_skipped_dialog()
         msg = self.t("free_skipped_retried_one", name=removed.display_name)
         self.status.set(msg)
         self._append(msg)
@@ -2828,36 +2828,31 @@ class App:
         if self._read_form() is None:
             return
         if self.view_mode == "achievements":
-            self._load_library(self._show_achievement_list)
+            # No extra window any more: the "Open" tab of the table is the list.
+            self._load_library(lambda _games: self._set_ach_status_tab(ACH_TAB_OPEN))
         else:
             self._load_library(self._show_list)
 
-    def _show_achievement_list(self, games: list[Game]) -> None:
-        sel = select_achievement_games(games, self.ach_done, self.settings, random_seed=self._ach_random_seed)
-        win = tk.Toplevel(self.root)
-        win.title(self.t("ach_list_title"))
-        win.geometry("700x520")
-        win.configure(bg=PANEL)
-        summary = self.t("ach_list_summary", todo=len(sel.todo), done=len(sel.skipped[SKIP_DONE]),
-                         excluded=len(sel.skipped[SKIP_EXCLUDED]), no_stats=len(sel.skipped[SKIP_NO_STATS]))
-        ttk.Label(win, text=summary, padding=12, justify="left").pack(fill="x")
-        frame = ttk.Frame(win)
-        frame.pack(fill="both", expand=True, padx=12, pady=(0, 12))
-        tree = ttk.Treeview(frame, columns=("appid", "name", "achievements", "open"), show="headings")
-        for col, width, anchor in (("appid", 80, "w"), ("name", 360, "w"), ("achievements", 120, "e"), ("open", 90, "e")):
-            tree.heading(col, text=self.t("col_" + col), anchor=anchor)
-            tree.column(col, width=width, anchor=anchor)
-        for game in sel.todo:
-            if game.achievements_total is not None and game.achievements_total > 0:
-                ach_col = f"{game.achievements_unlocked} / {game.achievements_total}"
-                open_col = str(max(0, game.achievements_total - game.achievements_unlocked))
-            else:
-                ach_col, open_col = "?", "?"
-            tree.insert("", "end", values=(game.appid, game.name, ach_col, open_col))
-        scroll = ttk.Scrollbar(frame, orient="vertical", command=tree.yview)
-        tree.configure(yscrollcommand=scroll.set)
-        scroll.pack(side="right", fill="y")
-        tree.pack(side="left", fill="both", expand=True)
+    def _set_ach_status_tab(self, tab: str) -> None:
+        """Achievements status tab: show All, Open, Done, Checked (protected) or Skipped titles."""
+        self._ach_status_tab = tab if tab in ACH_TABS else ACH_TAB_ALL
+        dlog_debug("ui", f"Achievements tab -> {self._ach_status_tab}")
+        self._render()
+        try:
+            self.lib_vtable.scroll_to(0)
+        except Exception:
+            pass
+
+    def _update_ach_tab_buttons(self, counts: dict[str, int]) -> None:
+        buttons = getattr(self, "_ach_tab_buttons", None)
+        if not buttons:
+            return
+        for tab, btn in buttons.items():
+            label = self.t(f"ach_tab_{tab}", n=f"{counts.get(tab, 0):,}")
+            if tab == self._ach_status_tab:
+                label = f"● {label}"
+            btn.configure(text=label, style="CompactAccent.TButton" if tab == self._ach_status_tab
+                          else "Compact.TButton")
 
     def _show_list(self, games: list[Game]) -> None:
         sel = select_games(games, self.done, self.settings, random_seed=self._pt_random_seed)
@@ -3819,236 +3814,33 @@ class App:
             self.free_card_vars["free_card_skipped"].set(self.t("free_sub_skipped", skipped=f"{count:,}"))
         return count
 
-    def on_show_skipped_free_dialog(self, _event=None) -> tk.Toplevel:
-        """Open a searchable, filterable dialog listing every skipped Free Package and why."""
-        t = self.t
-        existing = getattr(self, "_skipped_dialog", None)
-        if existing is not None:
-            try:
-                if existing.winfo_exists():
-                    existing.deiconify()
-                    existing.lift()
-                    existing.focus_force()
-                    refresh_fn = getattr(existing, "_refresh_skipped", None)
-                    if callable(refresh_fn):
-                        refresh_fn()
-                    return existing
-            except tk.TclError:
-                pass
+    def on_free_retry_rejected(self) -> int:
+        """Re-enable every package Steam rejected, so the next run tries them again.
 
-        dlog_debug("ui", "Opening Skipped Free Packages dialog")
-        win = tk.Toplevel(self.root)
-        self._skipped_dialog = win
-        win.title(t("free_skipped_title"))
-        win.geometry("920x560")
-        win.minsize(720, 400)
-        win.configure(bg=PANEL)
-
-        cat_keys = (
-            SKIP_CAT_MANUAL,
-            SKIP_CAT_REJECTED,
-            SKIP_CAT_BASE_GAME,
-            SKIP_CAT_NO_FREE_SUB,
-            SKIP_CAT_OWNED,
-            SKIP_CAT_OTHER,
-        )
-        cat_labels = {c: t("free_skipped_cat_" + c) for c in cat_keys}
-
-        summary_var = tk.StringVar(value="")
-        ttk.Label(win, textvariable=summary_var, style="Section.TLabel", padding=(12, 10, 12, 2)).pack(fill="x")
-        ttk.Label(win, text=t("free_skipped_hint"), style="Muted.TLabel", wraplength=880,
-                  justify="left", padding=(12, 0, 12, 6)).pack(fill="x")
-
-        ctrl = ttk.Frame(win, padding=(12, 0, 12, 6))
-        ctrl.pack(fill="x")
-        filter_var = tk.StringVar(value="")
-        filter_combo = ttk.Combobox(ctrl, textvariable=filter_var, width=26, state="readonly")
-        filter_combo.pack(side="left")
-        ttk.Label(ctrl, text=t("free_skipped_search")).pack(side="left", padx=(14, 6))
-        search_var = tk.StringVar(value="")
-        search_entry = ttk.Entry(ctrl, textvariable=search_var, width=28)
-        search_entry.pack(side="left", fill="x", expand=True)
-
-        body = ttk.Frame(win, padding=(12, 0, 12, 8))
-        body.pack(fill="both", expand=True)
-        cols = ("rank", "name", "id", "category", "reason", "when")
-        tree = ttk.Treeview(body, columns=cols, show="headings", selectmode="browse")
-        col_specs = (
-            ("rank", "#", 44, "e", False),
-            ("name", t("col_name"), 230, "w", True),
-            ("id", "App / SubID", 115, "w", False),
-            ("category", t("free_skipped_col_category"), 145, "w", False),
-            ("reason", t("free_skipped_col_reason"), 260, "w", True),
-            ("when", t("free_skipped_col_time"), 96, "e", False),
-        )
-        for cid, heading, width, anchor, stretch in col_specs:
-            tree.heading(cid, text=heading, anchor=anchor)
-            tree.column(cid, width=width, minwidth=40, anchor=anchor, stretch=stretch)
-        tree.tag_configure("manual", foreground="#c59bff")
-        tree.tag_configure("rejected", foreground="#ff7a76")
-        tree.tag_configure("base_game", foreground="#ffb84d")
-        tree.tag_configure("owned", foreground=ACCENT)
-        tree.tag_configure("muted", foreground=MUTED)
-        scroll = ttk.Scrollbar(body, orient="vertical", command=tree.yview)
-        tree.configure(yscrollcommand=scroll.set)
-        scroll.pack(side="right", fill="y")
-        tree.pack(side="left", fill="both", expand=True)
-
-        entries_by_iid: dict[str, SkippedEntry] = {}
-        filter_label_to_cat: dict[str, Optional[str]] = {}
-        active_cat: list[Optional[str]] = [None]
-
-        def fmt_time(ts: float) -> str:
-            if not ts or ts <= 0:
-                return "–"
-            fmt = "%d.%m. %H:%M" if self.t.language == "de" else "%b %d %H:%M"
-            try:
-                return time.strftime(fmt, time.localtime(ts))
-            except (OSError, ValueError):
-                return "–"
-
-        def fmt_id(e: SkippedEntry) -> str:
-            if e.appid is not None and e.subid is not None:
-                return f"App {e.appid} / Sub {e.subid}"
-            if e.appid is not None:
-                return f"App {e.appid}"
-            if e.subid is not None:
-                return f"Sub {e.subid}"
-            return e.key
-
-        def render_rows(*_args) -> None:
+        Used by the button next to the status tabs (the Skipped tab replaced the old
+        separate "Skipped packages" window).
+        """
+        with self._claimed_lock:
             hist = load_claimed(cfg.CLAIMED_FREE_FILE)
-            all_entries = sorted(
-                hist.skipped.values(),
-                key=lambda e: (-float(e.timestamp or 0.0), e.display_name.lower()),
-            )
-            counts = {c: 0 for c in cat_keys}
-            for e in all_entries:
-                counts[e.category if e.category in counts else SKIP_CAT_OTHER] += 1
-
-            # Rebuild filter dropdown options while preserving current category selection
-            filter_label_to_cat.clear()
-            all_lbl = t("free_skipped_filter_all", n=len(all_entries))
-            filter_label_to_cat[all_lbl] = None
-            opts = [all_lbl]
-            for c in cat_keys:
-                lbl = f"{cat_labels[c]} ({counts[c]})"
-                filter_label_to_cat[lbl] = c
-                opts.append(lbl)
-            filter_combo.configure(values=opts)
-            selected_lbl = next((lbl for lbl, c in filter_label_to_cat.items() if c == active_cat[0]), all_lbl)
-            if filter_var.get() != selected_lbl:
-                filter_var.set(selected_lbl)
-
-            needle = search_var.get().strip().lower()
-            filtered: list[SkippedEntry] = []
-            for e in all_entries:
-                ecat = e.category if e.category in counts else SKIP_CAT_OTHER
-                if active_cat[0] is not None and ecat != active_cat[0]:
-                    continue
-                if needle:
-                    hay = f"{e.display_name} {e.appid or ''} {e.subid or ''} {e.reason} {cat_labels.get(ecat, '')}".lower()
-                    if needle not in hay:
-                        continue
-                filtered.append(e)
-
-            tree.delete(*tree.get_children())
-            entries_by_iid.clear()
-            if not all_entries:
-                summary_var.set(t("free_skipped_empty"))
-            else:
-                summary_var.set(t(
-                    "free_skipped_summary",
-                    shown=len(filtered),
-                    total=len(all_entries),
-                    manual=counts[SKIP_CAT_MANUAL],
-                    rejected=counts[SKIP_CAT_REJECTED],
-                    base_game=counts[SKIP_CAT_BASE_GAME],
-                    no_sub=counts[SKIP_CAT_NO_FREE_SUB],
-                    owned=counts[SKIP_CAT_OWNED],
-                ))
-
-            for idx, e in enumerate(filtered, start=1):
-                ecat = e.category if e.category in cat_labels else SKIP_CAT_OTHER
-                tag = ecat if ecat in ("manual", "rejected", "base_game", "owned") else "muted"
-                iid = tree.insert(
-                    "", "end",
-                    values=(idx, e.display_name, fmt_id(e), cat_labels[ecat], e.reason, fmt_time(e.timestamp)),
-                    tags=(tag,),
-                )
-                entries_by_iid[iid] = e
-
-        def on_filter_selected(_e=None) -> None:
-            active_cat[0] = filter_label_to_cat.get(filter_var.get(), None)
-            render_rows()
-
-        def open_selected_steam(_e=None) -> None:
-            sel = tree.selection()
-            if not sel:
-                return
-            entry = entries_by_iid.get(sel[0])
-            if entry is None:
-                return
-            if entry.appid is not None:
-                url = f"https://store.steampowered.com/app/{entry.appid}/"
-            elif entry.subid is not None:
-                url = f"https://store.steampowered.com/sub/{entry.subid}/"
-            else:
-                return
-            dlog_debug("ui", f"Opening skipped item Steam URL: {url}")
-            webbrowser.open(url)
-
-        def retry_selected() -> None:
-            sel = tree.selection()
-            if not sel:
-                return
-            entry = entries_by_iid.get(sel[0])
-            if entry is None:
-                return
-            if self._unskip_free_item(entry.key) is not None:
-                render_rows()
-
-        def retry_all_rejected() -> None:
-            with self._claimed_lock:
-                hist = load_claimed(cfg.CLAIMED_FREE_FILE)
-                rejected_keys = [k for k, e in hist.skipped.items() if e.category == SKIP_CAT_REJECTED]
-                n = hist.unskip_category(SKIP_CAT_REJECTED)
-                if n <= 0:
-                    return
-                for k in rejected_keys:
-                    self._manual_skip_overlay[k] = None
-                save_claimed(hist, cfg.CLAIMED_FREE_FILE)
-            with self._free_lock:
-                for k in rejected_keys:
-                    self._free_item_states.pop(k, None)
-            self._invalidate_owned_cache()
-            self._free_session_skipped = max(0, self._free_session_skipped - n)
-            self._refresh_skipped_card_count()
-            self._render_free_table(force=True)
-            self._append(t("free_skipped_retried_many", count=n))
-            render_rows()
-
-        filter_combo.bind("<<ComboboxSelected>>", on_filter_selected)
-        search_var.trace_add("write", render_rows)
-        tree.bind("<Double-1>", open_selected_steam)
-        tree.bind("<Return>", open_selected_steam)
-
-        footer = ttk.Frame(win, padding=(12, 0, 12, 10))
-        footer.pack(fill="x")
-        ttk.Button(footer, text=t("free_skipped_open_steam"), style="CompactAccent.TButton",
-                   command=open_selected_steam).pack(side="left")
-        ttk.Button(footer, text=t("free_skipped_retry_one"), style="Compact.TButton",
-                   command=retry_selected).pack(side="left", padx=(6, 0))
-        ttk.Button(footer, text=t("free_skipped_retry_rejected"), style="Compact.TButton",
-                   command=retry_all_rejected).pack(side="left", padx=(6, 0))
-        ttk.Button(footer, text=t("free_skipped_close"), style="Compact.TButton",
-                   command=win.destroy).pack(side="right")
-
-        win._refresh_skipped = render_rows  # type: ignore[attr-defined]
-        win._skipped_tree = tree  # type: ignore[attr-defined]
-        win._retry_all_rejected = retry_all_rejected  # type: ignore[attr-defined]
-        render_rows()
-        return win
+            rejected_keys = [k for k, e in hist.skipped.items() if e.category == SKIP_CAT_REJECTED]
+            n = hist.unskip_category(SKIP_CAT_REJECTED)
+            if n <= 0:
+                self.status.set(self.t("free_skipped_retried_many", count=0))
+                return 0
+            for k in rejected_keys:
+                self._manual_skip_overlay[k] = None
+            save_claimed(hist, cfg.CLAIMED_FREE_FILE)
+        with self._free_lock:
+            for k in rejected_keys:
+                self._free_item_states.pop(k, None)
+        self._invalidate_owned_cache()
+        self._free_session_skipped = max(0, self._free_session_skipped - n)
+        self._refresh_skipped_card_count()
+        self._render_free_table(force=True)
+        msg = self.t("free_skipped_retried_many", count=n)
+        self.status.set(msg)
+        self._append(msg)
+        return n
 
     def on_start_pipeline(self) -> None:
         if self.pipeline_active:

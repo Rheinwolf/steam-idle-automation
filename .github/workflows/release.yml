@@ -69,7 +69,7 @@ jobs:
             echo
             echo "## 🎯 Flutter/Dart"
             echo
-            echo "**Downloads:** [Windows Setup](${dl}-Flutter-Dart-Setup.exe) · [Windows Portable](${dl}-Flutter-Dart-Portable.zip)"
+            echo "**Downloads:** [Windows Setup](${dl}-Flutter-Dart-Setup.exe) · [Windows Portable (single EXE)](${dl}-Flutter-Dart-Portable.exe) · [Portable ZIP](${dl}-Flutter-Dart-Portable.zip)"
             echo
             if [ -n "$(echo "$fl" | tr -d '[:space:]')" ]; then echo "$fl"; else echo "No changes in this edition – rebuilt with the shared version number."; fi
           } > notes.md
@@ -202,6 +202,19 @@ jobs:
           }
           & $iscc "/DAppVersion=$ver" packaging\installer_flutter.iss
 
+      - name: Package Portable as ONE exe (PyInstaller one-file launcher)
+        shell: pwsh
+        run: |
+          $ver = "${{ needs.release.outputs.version }}"
+          python -m pip install --upgrade pip pyinstaller
+          python -m PyInstaller --noconfirm --onefile --windowed `
+            --name "SteamIdleAutomation-v$ver-Flutter-Dart-Portable" `
+            --icon "$PWD\flutter_preview\windows\runner\resources\app_icon.ico" `
+            --add-data "$PWD\flutter_preview\build\windows\x64\runner\Release;app" `
+            --distpath dist --workpath build\flutter_onefile --specpath build\flutter_onefile `
+            "$PWD\packaging\flutter_portable_launcher.py"
+          if (-not (Test-Path "dist\SteamIdleAutomation-v$ver-Flutter-Dart-Portable.exe")) { throw "one-file exe missing" }
+
       - name: Upload Flutter Windows packages to release
         shell: bash
         env:
@@ -210,6 +223,7 @@ jobs:
           tag="v${{ needs.release.outputs.version }}"
           gh release upload "$tag" \
             "dist/SteamIdleAutomation-v${{ needs.release.outputs.version }}-Flutter-Dart-Portable.zip" \
+            "dist/SteamIdleAutomation-v${{ needs.release.outputs.version }}-Flutter-Dart-Portable.exe" \
             "dist/SteamIdleAutomation-v${{ needs.release.outputs.version }}-Flutter-Dart-Setup.exe" \
             --clobber
 
