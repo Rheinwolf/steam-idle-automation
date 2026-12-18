@@ -59,6 +59,7 @@ from .scheduler import (MODE_ACHIEVEMENTS, MODE_IDLE, SKIP_DONE, SKIP_EXCLUDED, 
 from .steam_login import capture_steam_login, clear_login_profile, refresh_steam_cookies_headless
 from .steamworks import SteamworksError, find_dll
 from .virtual_table import VirtualTable
+from . import updater
 
 # Colours inspired by the Steam client
 BG = "#171a21"
@@ -428,13 +429,15 @@ class App:
             self.tabs.select(self.settings_tab)
         self.root.after(200, self._poll)
         self.root.after(REFRESH_MS, self._tick)
+        if self.settings.check_updates:
+            self.root.after(4000, lambda: self.on_check_updates(manual=False))
 
     # -- layout --------------------------------------------------------------
     def _build(self) -> None:
         t = self.t
         self._ui_scale = get_ui_scale(self.root)
         px = lambda n: max(1, int(round(n * self._ui_scale)))
-        self.root.title(f"{t('title')} v{__version__}")
+        self.root.title(f"{t('title')} v{__version__} ({updater.EDITION})")
         sw = self.root.winfo_screenwidth()
         sh = self.root.winfo_screenheight()
         w = min(px(1040), max(960, sw - 80))
@@ -445,7 +448,7 @@ class App:
         header = ttk.Frame(self.root, style="Root.TFrame", padding=(16, 12, 16, 4))
         header.pack(fill="x")
         ttk.Label(header, text="🎮  " + t("title"), style="Header.TLabel").pack(side="left")
-        ttk.Label(header, text=f"  v{__version__}", style="HeaderMuted.TLabel").pack(side="left", pady=(6, 0))
+        ttk.Label(header, text=f"  v{__version__} ({updater.EDITION})", style="HeaderMuted.TLabel").pack(side="left", pady=(6, 0))
         self.pill = ttk.Label(header, text=t("pill_idle"), style="Pill.TLabel")
         self.pill.pack(side="right")
 
@@ -1002,6 +1005,16 @@ class App:
         cleanup_row.grid(row=7, column=0, columnspan=3, sticky="w", pady=(2, 4))
         ttk.Label(extras, text=t("steam_installed_hint"), style="Muted.TLabel",
                   wraplength=820, justify="left").grid(row=8, column=0, columnspan=3, sticky="w", pady=(0, 2))
+        self.vars["check_updates"] = tk.BooleanVar(value=s.check_updates)
+        ttk.Checkbutton(extras, text=t("check_updates"), variable=self.vars["check_updates"]
+                        ).grid(row=9, column=0, columnspan=3, sticky="w", pady=(6, 2))
+        update_row = ttk.Frame(extras)
+        self.btn_check_updates = ttk.Button(update_row, text=t("check_updates_now_btn"),
+                                            command=lambda: self.on_check_updates(manual=True))
+        self.btn_check_updates.pack(side="left")
+        ttk.Label(update_row, text=t("update_current", version=__version__, edition=updater.EDITION),
+                  style="Muted.TLabel").pack(side="left", padx=(10, 0))
+        update_row.grid(row=10, column=0, columnspan=3, sticky="w", pady=(2, 4))
 
         # Group 4: Free Packages – Steam web session (Mini-Browser one-click login + optional manual fields)
         sess_grp = group(4, "free_group_session")
@@ -2281,6 +2294,7 @@ class App:
         s.steam_path = self.vars["steam_path"].get().strip()
         s.unlock_achievements = False
         s.cleanup_steam_leftovers = bool(self.vars["cleanup_steam_leftovers"].get())
+        s.check_updates = bool(self.vars["check_updates"].get())
         s.debug_log_level = normalize_log_level(self._selected_debug_level())
         self._sync_free_vars_to_settings()
         self._sync_log_secrets()
@@ -4663,6 +4677,103 @@ class App:
         except tk.TclError:
             pass
 
+    # -- updates ---------------------------------------------------------------
+    def on_check_updates(self, manual: bool = False) -> None:
+        """Asks GitHub for a newer release of the Python/Tkinter edition (in the background)."""
+        if getattr(self, "_update_checking", False):
+            return
+        self._update_checking = True
+
+        def work() -> None:
+            try:
+                info = updater.check_for_update()
+                error = ""
+            except Exception as exc:  # network, GitHub limit, …
+                info, error = None, str(exc)
+            self.events.put(("call", lambda: self._on_update_result(info, error, manual)))
+
+        threading.Thread(target=work, name="update-check", daemon=True).start()
+
+    def _on_update_result(self, info: Optional["updater.ReleaseInfo"], error: str, manual: bool) -> None:
+        self._update_checking = False
+        if error:
+            dlog_info("update", f"update check failed: {error}")
+            if manual:
+                messagebox.showwarning(self.t("update_title"), self.t("update_failed", error=error))
+            return
+        if info is None:
+            dlog_info("update", f"up to date (v{__version__})")
+            if manual:
+                messagebox.showinfo(self.t("update_title"),
+                                    self.t("update_none", version=__version__, edition=updater.EDITION))
+            return
+        self._append(self.t("update_available_log", version=info.version, edition=updater.EDITION))
+        self._show_update_dialog(info)
+
+    def _show_update_dialog(self, info: "updater.ReleaseInfo") -> None:
+        t = self.t
+        win = tk.Toplevel(self.root)
+        win.title(t("update_title"))
+        win.geometry("640x460")
+        win.configure(bg=PANEL)
+        win.transient(self.root)
+        ttk.Label(win, text=t("update_available", version=info.version, current=__version__,
+                              edition=updater.EDITION),
+                  padding=(14, 12, 14, 6), wraplength=600, justify="left").pack(fill="x")
+        notes = scrolledtext.ScrolledText(win, height=12, wrap="word", bg=FIELD, fg=TEXT,
+                                          insertbackground=TEXT, relief="flat", font=("Segoe UI", 10))
+        notes.insert("1.0", updater.plain_text(info.notes) or t("update_no_notes"))
+        notes.configure(state="disabled")
+        notes.pack(fill="both", expand=True, padx=14)
+        status = tk.StringVar(value="")
+        ttk.Label(win, textvariable=status, style="Muted.TLabel", padding=(14, 6, 14, 0)).pack(fill="x")
+        bar = ttk.Frame(win, padding=(14, 8, 14, 14))
+        bar.pack(fill="x")
+        setup = info.asset_for("Setup") if sys.platform == "win32" else None
+        installed = updater.is_installed_copy()
+        if setup is not None and installed:
+            btn_install = ttk.Button(bar, text=t("update_install_btn"), style="Accent.TButton")
+
+            def install() -> None:
+                btn_install.state(["disabled"])
+                name, url = setup
+
+                def progress(done: int, total: int) -> None:
+                    pct = f" {done * 100 // total} %" if total else ""
+                    self.events.put(("call", lambda: status.set(t("update_downloading") + pct)))
+
+                def work() -> None:
+                    try:
+                        path = updater.download(url, name, progress)
+                    except Exception as exc:
+                        self.events.put(("call", lambda: (status.set(t("update_failed", error=str(exc))),
+                                                          btn_install.state(["!disabled"]))))
+                        return
+                    self.events.put(("call", lambda: self._run_installer(path)))
+
+                threading.Thread(target=work, name="update-download", daemon=True).start()
+
+            btn_install.configure(command=install)
+            btn_install.pack(side="left")
+        ttk.Button(bar, text=t("update_open_page_btn"),
+                   command=lambda: webbrowser.open(info.page_url)).pack(side="left", padx=(8, 0))
+        ttk.Button(bar, text=t("update_later_btn"), command=win.destroy).pack(side="right")
+        if not installed:
+            ttk.Label(win, text=t("update_portable_hint"), style="Muted.TLabel", wraplength=600,
+                      padding=(14, 0, 14, 10)).pack(fill="x")
+
+    def _run_installer(self, path: Path) -> None:
+        dlog_info("update", f"starting installer {path}")
+        try:
+            if sys.platform == "win32":
+                os.startfile(str(path))  # type: ignore[attr-defined]  # Windows shows the UAC prompt
+            else:
+                subprocess.Popen([str(path)])
+        except OSError as exc:
+            messagebox.showerror(self.t("update_title"), self.t("update_failed", error=str(exc)))
+            return
+        self.on_close()
+
     def on_close(self, *, defer_destroy_ms: int = 50) -> None:
         if getattr(self, "_closing", False):
             return
@@ -4724,6 +4835,7 @@ class App:
             pass
         s.unlock_achievements = False
         s.cleanup_steam_leftovers = bool(self.vars["cleanup_steam_leftovers"].get())
+        s.check_updates = bool(self.vars["check_updates"].get())
         s.debug_log_level = normalize_log_level(self._selected_debug_level())
         self._sync_free_vars_to_settings()
         self._sync_log_secrets()

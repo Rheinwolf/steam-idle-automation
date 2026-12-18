@@ -111,7 +111,7 @@ class DebugLogger {
       final buf = StringBuffer()
         ..write(prefix)
         ..writeln(
-          '================ Steam Idle Automation v$appVersion ($ts) | level=$_level | os=${Platform.operatingSystem} ================',
+          '================ Steam Idle Automation v$appVersion (Flutter/Dart) ($ts) | level=$_level | os=${Platform.operatingSystem} ================',
         );
       if (_level == levelAll && settingsSummary.isNotEmpty) {
         buf.writeln('Settings: ${redact(settingsSummary)}');
