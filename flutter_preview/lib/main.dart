@@ -6,6 +6,7 @@ import 'dart:ui' show AppExitResponse;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import 'core/claim_window.dart';
 import 'core/cleanup.dart';
 import 'core/column_filter.dart';
 import 'core/config_store.dart';
@@ -27,7 +28,7 @@ import 'remote_qr.dart';
 import 'theme.dart';
 
 /// The one place for the app version (window, sidebar, debug log).
-const String kAppVersion = '3.0.2';
+const String kAppVersion = '3.0.3';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -131,7 +132,13 @@ class _PreviewShellState extends State<PreviewShell>
   final TextEditingController _nameFilterCtrl = TextEditingController();
   final TextEditingController _autoRefreshCtrl = TextEditingController(text: '3');
   final TextEditingController _freeBatchCtrl = TextEditingController(text: '0');
-  final TextEditingController _freeCooldownCtrl = TextEditingController(text: '61');
+  final TextEditingController _freeCooldownCtrl = TextEditingController(text: '91');
+  final TextEditingController _freeWindowLimitCtrl = TextEditingController(text: '30');
+  final TextEditingController _freeWindowMinCtrl = TextEditingController(text: '90');
+  /// Own activation counter (Unix seconds, shared with the Python app via claimed_free.json).
+  List<double> _freeActivations = <double>[];
+  /// Emergency brake: times of silent session renewals during the pipeline.
+  final List<DateTime> _freeRenewTimes = <DateTime>[];
   final TextEditingController _freeProbeSecCtrl = TextEditingController(text: '60');
   final TextEditingController _freeMaxRejCtrl = TextEditingController(text: '3');
   final TextEditingController _freeReqDelayCtrl = TextEditingController(text: '1.5');
@@ -913,6 +920,8 @@ class _PreviewShellState extends State<PreviewShell>
     _freeStoreTermCtrl.dispose();
     _freeBatchCtrl.dispose();
     _freeCooldownCtrl.dispose();
+    _freeWindowLimitCtrl.dispose();
+    _freeWindowMinCtrl.dispose();
     _freeProbeSecCtrl.dispose();
     _freeMaxRejCtrl.dispose();
     _freeReqDelayCtrl.dispose();
@@ -1320,6 +1329,8 @@ class _PreviewShellState extends State<PreviewShell>
           _excludedCtrl.text = (userState.config.excluded.toList()..sort()).join(', ');
           _freeBatchCtrl.text = '${userState.config.freeBatchSize}';
           _freeCooldownCtrl.text = '${userState.config.freeCooldownMinutes}';
+          _freeWindowLimitCtrl.text = '${userState.config.freeWindowLimit}';
+          _freeWindowMinCtrl.text = '${userState.config.freeWindowMinutes}';
           _freeProbeSecCtrl.text = '${userState.config.freeCooldownProbeSeconds}';
           _freeMaxRejCtrl.text = '${userState.config.freeMaxItemRejections}';
           _freeReqDelayCtrl.text = userState.config.freeRequestDelay.toStringAsFixed(1);
@@ -1995,6 +2006,10 @@ class _PreviewShellState extends State<PreviewShell>
       (int.tryParse(_freeBatchCtrl.text.trim()) ?? _userConfig.freeBatchSize).clamp(0, 50);
   int get _liveFreeCooldownMinutes =>
       (int.tryParse(_freeCooldownCtrl.text.trim()) ?? _userConfig.freeCooldownMinutes).clamp(1, 1440);
+  int get _liveFreeWindowLimit =>
+      (int.tryParse(_freeWindowLimitCtrl.text.trim()) ?? _userConfig.freeWindowLimit).clamp(0, 200);
+  int get _liveFreeWindowMinutes =>
+      (int.tryParse(_freeWindowMinCtrl.text.trim()) ?? _userConfig.freeWindowMinutes).clamp(1, 1440);
   double get _liveFreeRequestDelay =>
       double.tryParse(_freeReqDelayCtrl.text.replaceAll(',', '.').trim()) ?? _userConfig.freeRequestDelay;
 
@@ -2006,12 +2021,26 @@ class _PreviewShellState extends State<PreviewShell>
     final loopStart = DateTime.now();
     var round = 0;
     var claimedThisRound = 0;
+    _freeActivations = await FreePackagesService.loadActivations(_userConfig.dataDirPath);
     while (_freeRunning && !_disposed) {
       if (_pipelineClaim) {
         final next = _filteredFreePackages(overrideStatusFilter: 'waiting')
             .where((x) => x.state == FreePkgState.waiting)
             .toList();
         if (next.isNotEmpty) {
+          // Own limit counter: pause before Steam starts refusing.
+          final limit = _liveFreeWindowLimit;
+          final winMin = _liveFreeWindowMinutes.toDouble();
+          if (limit > 0 && ClaimWindow.count(_freeActivations, winMin) >= limit) {
+            final now = ClaimWindow.nowSeconds();
+            final waitSec = (ClaimWindow.resumeAt(_freeActivations, limit, winMin, now: now) - now + 15).ceil();
+            await _freeClaimPause(
+              tr('⏳ Eigenes Limit erreicht: {0} Aktivierungen in {1} Min. – warte, bis Steam wieder Platz hat', [limit, _liveFreeWindowMinutes]),
+              Duration(seconds: waitSec < 15 ? 15 : waitSec),
+            );
+            _freeActivations = await FreePackagesService.loadActivations(_userConfig.dataDirPath);
+            continue;
+          }
           final r = await _freeClaimStep(next.first);
           if (r == 'stop') break;
           if (r == 'ok') claimedThisRound++;
@@ -2066,6 +2095,22 @@ class _PreviewShellState extends State<PreviewShell>
     if (!_freeRunning || _disposed) return 'stop';
 
     if (outcome == 'auth_error') {
+      final nowDt = DateTime.now();
+      _freeRenewTimes.removeWhere((t) => nowDt.difference(t) > const Duration(minutes: 10));
+      if (_freeRenewTimes.length >= 3) {
+        if (mounted) {
+          setState(() {
+            _freeRunning = false;
+            _freeClaimPauseReason = tr(
+                '⛔ Notbremse: schon {0} Session-Erneuerungen in 10 Min. – Steam lehnt etwas anderes ab als den Login. Pipeline gestoppt.',
+                [_freeRenewTimes.length]);
+            _freeClaimPauseUntil = null;
+          });
+        }
+        _showToast(tr('⛔ Notbremse gezogen – Free-Packages-Pipeline gestoppt, damit Steam nicht überrannt wird.'));
+        return 'stop';
+      }
+      _freeRenewTimes.add(nowDt);
       final profileDir =
           '$_dataDir${Platform.pathSeparator}steam_login_profile';
       final renewed = await SteamMiniBrowserLogin.refreshCookiesHeadless(
@@ -2133,14 +2178,19 @@ class _PreviewShellState extends State<PreviewShell>
         return 'next';
       }
       if (mounted) setState(() {});
+      if (_liveFreeWindowLimit > 0) {
+        _freeActivations = ClaimWindow.fill(
+            _freeActivations, _liveFreeWindowLimit, _liveFreeWindowMinutes.toDouble());
+        unawaited(FreePackagesService.saveActivations(_userConfig.dataDirPath, _freeActivations));
+      }
       final waitFor = _cooldownProbeEnabled
           ? Duration(seconds: _cooldownProbeSeconds)
           : RunControl.cooldown(_liveFreeCooldownMinutes);
       _showToast(_cooldownProbeEnabled
-          ? tr('⏳ Echter 50/Std.-Cooldown erkannt – prüfe automatisch alle {0} s …', [_cooldownProbeSeconds])
-          : tr('⏳ Echter 50/Std.-Cooldown erkannt – warte {0} Min. …', [_liveFreeCooldownMinutes]));
+          ? tr('⏳ Steam-Limit erkannt – prüfe automatisch alle {0} s …', [_cooldownProbeSeconds])
+          : tr('⏳ Steam-Limit erkannt – warte {0} Min. …', [_liveFreeCooldownMinutes]));
       await _freeClaimPause(
-        tr('⏳ Auto-Claim pausiert: Steam erlaubt nur ca. 50 neue Gratis-Lizenzen pro Stunde (Limit erreicht bei „{0}“)', [pkg.name]),
+        tr('⏳ Auto-Claim pausiert: Steam-Limit für neue Gratis-Lizenzen erreicht (etwa 30 pro 90 Min., bei „{0}“)', [pkg.name]),
         waitFor,
       );
       pkg.state = FreePkgState.waiting;
@@ -2151,10 +2201,12 @@ class _PreviewShellState extends State<PreviewShell>
   }
 
   void _onRealtimeFreeClaimSuccess(PreviewFreePackage pkg, String detail) {
+    _freeActivations = ClaimWindow.prune([..._freeActivations, ClaimWindow.nowSeconds()]);
     unawaited(FreePackagesService.recordHistory(
       dataDir: _userConfig.dataDirPath,
       pkg: pkg,
       claimed: true,
+      countActivation: true,
     ));
     _eta.recordFreeProgress(claimed: 1);
     if (!mounted) return;
@@ -2350,6 +2402,16 @@ class _PreviewShellState extends State<PreviewShell>
           pkg.detail = outcome.detail;
         });
       } else {
+        if (outcome.status == 'skipped') {
+          // Persist with Steam's reason so the package is not retried every run.
+          unawaited(FreePackagesService.recordHistory(
+            dataDir: _userConfig.dataDirPath,
+            pkg: pkg,
+            claimed: false,
+            reason: outcome.detail,
+            category: FreePackagesService.skipCategory(outcome.detail),
+          ));
+        }
         setState(() {
           pkg.state = FreePkgState.skipped;
           pkg.detail = outcome.detail;
@@ -4491,7 +4553,9 @@ class _PreviewShellState extends State<PreviewShell>
     final testId = int.tryParse(_testAppIdCtrl.text.trim()) ?? 480;
     final autoRef = int.tryParse(_autoRefreshCtrl.text.trim()) ?? 3;
     final freeBatch = int.tryParse(_freeBatchCtrl.text.trim()) ?? 0;
-    final freeCool = int.tryParse(_freeCooldownCtrl.text.trim()) ?? 61;
+    final freeCool = int.tryParse(_freeCooldownCtrl.text.trim()) ?? 91;
+    final freeWinLimit = int.tryParse(_freeWindowLimitCtrl.text.trim()) ?? 30;
+    final freeWinMin = int.tryParse(_freeWindowMinCtrl.text.trim()) ?? 90;
     final freeProbeSec = int.tryParse(_freeProbeSecCtrl.text.trim()) ?? 60;
     final freeMaxRej = int.tryParse(_freeMaxRejCtrl.text.trim()) ?? 3;
     final freeDelay = double.tryParse(_freeReqDelayCtrl.text.replaceAll(',', '.')) ?? 1.5;
@@ -4541,6 +4605,8 @@ class _PreviewShellState extends State<PreviewShell>
       'free_search_term': _freeStoreTermCtrl.text.trim(),
       'free_batch_size': freeBatch.clamp(0, 50),
       'free_cooldown_minutes': freeCool.clamp(1, 180),
+      'free_window_limit': freeWinLimit.clamp(0, 200),
+      'free_window_minutes': freeWinMin.clamp(1, 1440),
       'free_cooldown_probe_enabled': _cooldownProbeEnabled,
       'free_cooldown_probe_seconds': _cooldownProbeSeconds,
       'free_max_item_rejections': _maxItemRejections,
@@ -5470,6 +5536,34 @@ class _PreviewShellState extends State<PreviewShell>
                     controller: _freeReqDelayCtrl,
                     style: TextStyle(color: p.text, fontSize: 12.5),
                     decoration: InputDecoration(labelText: tr('Delay (Sek.)'), isDense: true),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 10),
+            Row(
+              children: [
+                Expanded(
+                  child: TextField(
+                    controller: _freeWindowLimitCtrl,
+                    style: TextStyle(color: p.text, fontSize: 12.5),
+                    decoration: InputDecoration(labelText: tr('Steam-Limit: max. Aktivierungen (0 = aus)'), isDense: true),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: TextField(
+                    controller: _freeWindowMinCtrl,
+                    style: TextStyle(color: p.text, fontSize: 12.5),
+                    decoration: InputDecoration(labelText: tr('… pro (Min.)'), isDense: true),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  flex: 3,
+                  child: Text(
+                    tr('Die App zählt ihre Aktivierungen selbst mit und pausiert, bevor Steam sperrt (Steams echtes Limit: etwa 30 pro 90 Min.).'),
+                    style: TextStyle(color: p.muted, fontSize: 11.5),
                   ),
                 ),
               ],

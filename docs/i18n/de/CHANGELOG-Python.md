@@ -4,6 +4,15 @@
 
 Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Release. Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [3.0.3] – 2026-12-19
+
+### Behoben – Free Packages: Steams echtes Limit und klare Fehlermeldungen
+- **Keine Login-Schleife mehr:** HTTP 403 von Steam heißt jetzt *dieses Paket ist für deinen Account gesperrt* (Regionssperre oder eingestellt), nicht *abgemeldet*. Vorher ließ ein einziges solches Paket (z. B. SubID 105502) die App den Login tausendfach erneuern. Zusätzlich stoppt eine Notbremse die Pipeline nach 3 Session-Erneuerungen innerhalb von 10 Minuten.
+- **Steams echtes Limit:** etwa 30 Gratis-Lizenzen pro 90 Minuten, nicht 50 pro Stunde. Die App zählt ihre Aktivierungen selbst mit (gemeinsam für beide Programme) und pausiert von sich aus, bevor Steam ablehnt. Einstellungen: *Steam-Limit: max. Aktivierungen* und *pro (Min.)*, 0 = aus, frei einstellbar. Neuinstallationen starten mit 30 / 90; bestehende Installationen behalten 50 / 60, bis du es änderst.
+- **Alle 84 Steam-Ergebniscodes:** jede Antwort wird zuerst nach ihrer Nummer einsortiert (im Besitz, Limit, Basisspiel fehlt, nicht erhältlich, vorübergehend, Account), und die Hinweis-Spalte zeigt Steams Meldung in der App-Sprache – wortwörtlich, wenn Steam eine Fehlerseite schickt. Pakete, die ein Basisspiel brauchen oder regionsgesperrt sind, werden sofort übersprungen statt wiederholt.
+- **Kleineres Protokoll:** ab 10 MB wird die Logdatei in `.1` umbenannt (höchstens 3 alte Dateien bleiben).
+- **Tests:** 16 neue Tests (`test_claim_limits.py`), insgesamt 226.
+
 ## [3.0.2] – 2026-12-18
 
 ### Neu – ein Suchfeld in jeder Spalte

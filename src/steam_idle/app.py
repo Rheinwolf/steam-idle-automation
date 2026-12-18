@@ -24,7 +24,8 @@ if __package__ in (None, ""):
 
 from . import __version__, config as cfg
 from .cleanup import cleanup_steam_leftovers, restart_steam
-from .config import (ACH_ORDER_MODES, ACH_ORDER_PROGRESS, ACH_ORDER_RANDOM, PT_ORDER_LEAST_LEFT, PT_ORDER_MODES,
+from .config import (ACH_ORDER_MODES, ACH_ORDER_PROGRESS, ACH_ORDER_RANDOM, FREE_WINDOW_LIMIT_MAX, PT_ORDER_LEAST_LEFT,
+                     PT_ORDER_MODES,
                      PT_ORDER_RANDOM, ROOT, STEAM_PARALLEL_LIMIT, normalize_playtime_order,
                      STORAGE_APPDATA, STORAGE_CUSTOM, STORAGE_DOCUMENTS, STORAGE_LOCAL, STORAGE_MODES,
                      Settings, load_done, load_settings, normalize_achievements_order, parse_excluded,
@@ -63,7 +64,11 @@ from .scheduler import (MODE_ACHIEVEMENTS, MODE_IDLE, SKIP_DONE, SKIP_EXCLUDED, 
 from .steam_login import capture_steam_login, clear_login_profile, refresh_steam_cookies_headless
 from .steamworks import SteamworksError, find_dll
 from .virtual_table import VirtualTable
-from . import qrcodegen, remote_server, updater
+from . import purchase_result, qrcodegen, remote_server, updater
+
+# Emergency brake for silent session renewals inside the Free Packages pipeline
+RENEW_BRAKE_MAX = 3
+RENEW_BRAKE_WINDOW = 600.0  # seconds
 
 # Colours inspired by the Steam client
 BG = "#171a21"
@@ -397,6 +402,7 @@ class App:
             storage_mode=self.storage_mode,
         )
         self.t = Translator(self.settings.language)
+        purchase_result.set_message_language(self.t.language)
         self.done = load_done()
         self.ach_done = load_done(cfg.ACHIEVEMENTS_DONE_FILE)
         self.games: Optional[list[Game]] = None
@@ -1203,6 +1209,19 @@ class App:
         self.vars["pipeline_loop"] = tk.BooleanVar(value=s.pipeline_loop)
         ttk.Checkbutton(pipe_grp, text=t("free_step_loop"), variable=self.vars["pipeline_loop"]
                         ).grid(row=4, column=0, columnspan=3, sticky="w", pady=(1, 2))
+
+        win_row = ttk.Frame(pipe_grp)
+        ttk.Label(win_row, text=t("free_window_limit")).pack(side="left")
+        self.vars["free_window_limit"] = tk.StringVar(value=str(s.free_window_limit))
+        ttk.Spinbox(win_row, from_=0, to=FREE_WINDOW_LIMIT_MAX, increment=1, width=4,
+                    textvariable=self.vars["free_window_limit"]).pack(side="left", padx=(4, 6))
+        ttk.Label(win_row, text=t("free_window_minutes")).pack(side="left")
+        self.vars["free_window_minutes"] = tk.StringVar(value=str(s.free_window_minutes))
+        ttk.Spinbox(win_row, from_=1, to=1440, increment=5, width=5,
+                    textvariable=self.vars["free_window_minutes"]).pack(side="left", padx=(4, 0))
+        win_row.grid(row=5, column=0, columnspan=3, sticky="w", pady=(4, 0))
+        ttk.Label(pipe_grp, text=t("free_window_hint"), style="Muted.TLabel",
+                  wraplength=820, justify="left").grid(row=6, column=0, columnspan=3, sticky="w", pady=(0, 3))
 
         self._build_remote_group(inner, 6)
 
@@ -3535,6 +3554,15 @@ class App:
         except (KeyError, ValueError):
             pass
         try:
+            s.free_window_limit = max(0, min(int(str(self.vars["free_window_limit"].get()).strip()),
+                                             FREE_WINDOW_LIMIT_MAX))
+        except (KeyError, ValueError):
+            pass
+        try:
+            s.free_window_minutes = max(1, min(int(str(self.vars["free_window_minutes"].get()).strip()), 1440))
+        except (KeyError, ValueError):
+            pass
+        try:
             s.free_cooldown_probe_seconds = max(
                 15, min(int(str(self.vars["free_cooldown_probe_seconds"].get()).strip()), 3600)
             )
@@ -4455,10 +4483,24 @@ class App:
                 pending.append(it)
             return pending
 
+        renew_times: list[float] = []
+
         def try_auto_renew_session() -> bool:
-            """Silently renew expired 24h cookies via the saved Mini-Browser profile (if present)."""
+            """Silently renew expired 24h cookies via the saved Mini-Browser profile (if present).
+
+            Emergency brake: at most RENEW_BRAKE_MAX renewals per RENEW_BRAKE_WINDOW seconds. A real
+            expired session needs one renewal; dozens in a row mean Steam refuses something else
+            (e.g. a blocked package answering HTTP 403), and looping would only hammer Steam.
+            """
             if not cfg.LOGIN_PROFILE_DIR.is_dir() or stop.is_set():
                 return False
+            now_m = time.monotonic()
+            renew_times[:] = [ts for ts in renew_times if now_m - ts < RENEW_BRAKE_WINDOW]
+            if len(renew_times) >= RENEW_BRAKE_MAX:
+                self.log(t("free_renew_brake", count=len(renew_times),
+                           minutes=int(RENEW_BRAKE_WINDOW // 60)))
+                return False
+            renew_times.append(now_m)
             self.log(t("free_auto_renew_trying"))
             set_phase(t("free_verify_checking"), t("free_auto_renew_trying"))
             res = refresh_steam_cookies_headless(
@@ -4523,6 +4565,7 @@ class App:
             while not stop.is_set():
                 next_claim_at = 0.0
                 cooldown_reason = ""
+                window_wait = False
                 exhausted = False
                 batch_claimed = probe_pre_claimed
                 hit_rate_limit = False
@@ -4581,7 +4624,7 @@ class App:
 
                     base_claimed = probe_pre_claimed
                     probe_pre_claimed = 0
-                    # batch_size == 0 -> nonstop until Steam 50/h cooldown or catalog exhausted!
+                    # batch_size == 0 -> nonstop until Steam's activation limit or catalog exhausted!
                     if s.free_batch_size > 0:
                         effective_limit = max(0, s.free_batch_size - base_claimed)
                         run_claim = effective_limit > 0
@@ -4653,6 +4696,8 @@ class App:
                             on_progress=on_prog,
                             on_item_event=on_item,
                             save_history=self._save_claimed_safe,
+                            window_limit=s.free_window_limit,
+                            window_minutes=s.free_window_minutes,
                         )
                     else:
                         stats = BatchClaimStats()
@@ -4670,7 +4715,13 @@ class App:
                     else:
                         exhausted = (not self._free_scan_active and self._free_scan_complete
                                      and not remaining_now and not last_rejected)
-                    next_claim_at = time.monotonic() + s.free_cooldown_minutes * 60.0
+                    window_wait = bool(stats.window_full and stats.resume_at > 0)
+                    if window_wait:
+                        # Our own limit counter says the window is full: wait exactly until the
+                        # oldest activation leaves it (plus a small safety margin), no probing.
+                        next_claim_at = time.monotonic() + max(0.0, stats.resume_at - time.time()) + 15.0
+                    else:
+                        next_claim_at = time.monotonic() + s.free_cooldown_minutes * 60.0
                     if stats.claimed > 0 and (self.playtime_scheduler is not None or self.ach_scheduler is not None):
                         self._free_claim_refresh_at = time.monotonic() + 5.0
                     sk_disp = max(len(history.skipped), self._free_session_skipped)
@@ -4811,7 +4862,7 @@ class App:
                     left = next_claim_at - now
                     if left <= 0:
                         break
-                    probe_enabled = bool(s.free_cooldown_probe_enabled)
+                    probe_enabled = bool(s.free_cooldown_probe_enabled) and not window_wait
                     probe_interval = max(15, int(s.free_cooldown_probe_seconds))
 
                     if probe_enabled and probe_candidates and now >= next_probe_at:
@@ -4881,7 +4932,7 @@ class App:
                     if probe_enabled and probe_candidates:
                         p_clock = format_clock(max(0.0, next_probe_at - now))
                         banner = t("free_cooldown_probe_banner",
-                                   reason=cooldown_reason or "50/h",
+                                   reason=cooldown_reason or t("free_limit_short"),
                                    probe_clock=p_clock, attempt=probe_attempt + 1, clock=clock)
                     else:
                         banner = (t("free_cooldown_banner", reason=cooldown_reason, clock=clock)

@@ -40,6 +40,8 @@ LVL_ERROR = "ERROR"
 
 RESTART_BLANK_LINES = 3
 BANNER_LINE = "=" * 80
+LOG_ROTATE_BYTES = 10 * 1024 * 1024  # 10 MB per file
+LOG_ROTATE_KEEP = 3                  # steam_idle.log.1 … .3 (max ~40 MB in total)
 
 _SECRET_PATTERNS: tuple[tuple[re.Pattern[str], str], ...] = (
     (re.compile(r"(?i)([?&;]key=)([0-9a-f]{16,64})"), r"\1<REDACTED>"),
@@ -121,6 +123,8 @@ class DebugLogger:
         self._hooks_installed: bool = False
         self._orig_sys_excepthook: Any = None
         self._orig_thread_excepthook: Any = None
+        self._writes_since_check: int = 0
+        self._rotate_checked: bool = False
 
     # -- properties & state --------------------------------------------------
     @property
@@ -305,9 +309,37 @@ class DebugLogger:
         self._append_raw(payload)
         self._session_started = True
 
+    def _rotate_if_needed(self) -> None:
+        """Keep the log small: past LOG_ROTATE_BYTES it becomes ``.1`` (older ones ``.2``, ``.3``)."""
+        if self._path is None:
+            return
+        self._writes_since_check += 1
+        if self._writes_since_check < 200 and self._rotate_checked:
+            return
+        self._writes_since_check = 0
+        self._rotate_checked = True
+        try:
+            if self._path.stat().st_size < LOG_ROTATE_BYTES:
+                return
+        except OSError:
+            return
+        try:
+            for idx in range(LOG_ROTATE_KEEP, 0, -1):
+                older = self._path.with_name(f"{self._path.name}.{idx}")
+                if idx == LOG_ROTATE_KEEP:
+                    older.unlink(missing_ok=True)
+                else:
+                    newer = self._path.with_name(f"{self._path.name}.{idx + 1}")
+                    if older.exists():
+                        os.replace(older, newer)
+            os.replace(self._path, self._path.with_name(f"{self._path.name}.1"))
+        except OSError:
+            pass
+
     def _append_raw(self, payload: str) -> None:
         if self._path is None:
             return
+        self._rotate_if_needed()
         try:
             self._path.parent.mkdir(parents=True, exist_ok=True)
             with open(self._path, "a", encoding="utf-8", errors="replace") as fh:

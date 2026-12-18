@@ -4,6 +4,15 @@
 
 Entrambi i programmi condividono lo stesso numero di versione e vengono pubblicati insieme. Una versione assente qui non contiene modifiche a questo programma.
 
+## [3.0.3] – 2026-12-19
+
+### Corretto – Free Packages: il vero limite di Steam e messaggi di errore chiari
+- **Niente più ciclo di riaccesso:** un HTTP 403 di Steam ora significa *questo pacchetto è bloccato per il tuo account* (blocco regionale o ritirato), non *disconnesso*. Prima un solo pacchetto del genere (ad es. SubID 105502) faceva rinnovare l'accesso migliaia di volte. Inoltre un freno d'emergenza ferma la pipeline dopo 3 rinnovi di sessione in 10 minuti.
+- **Il vero limite di Steam:** circa 30 licenze gratuite ogni 90 minuti, non 50 all'ora. L'app conta le proprie attivazioni (condivise dai due programmi) e si mette in pausa da sola prima che Steam rifiuti. Impostazioni: *Limite Steam: attivazioni max.* e *ogni (min)*, 0 = disattivato, liberamente regolabile. Le nuove installazioni partono con 30 / 90; quelle esistenti mantengono 50 / 60 finché non lo cambi.
+- **Tutti gli 84 codici di risultato di Steam:** ogni risposta viene prima classificata in base al numero (posseduto, limite, gioco base mancante, non disponibile, temporaneo, account) e la colonna Nota mostra il messaggio di Steam nella lingua dell'app, parola per parola quando Steam invia una pagina di errore. I pacchetti che richiedono un gioco base o sono bloccati per regione vengono saltati subito invece di essere ritentati.
+- **Registro più piccolo:** oltre 10 MB il file di registro viene rinominato in `.1` (si conservano al massimo 3 file vecchi).
+- **Test:** 16 nuovi test (`test_claim_limits.py`), 226 in totale.
+
 ## [3.0.2] – 2026-12-18
 
 ### Aggiunto – una casella di ricerca in ogni colonna

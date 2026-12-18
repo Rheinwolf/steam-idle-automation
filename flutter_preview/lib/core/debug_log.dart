@@ -98,6 +98,7 @@ class DebugLogger {
   }) async {
     _level = normalizeLevel(level);
     _file = logFilePath.isNotEmpty ? File(logFilePath) : null;
+    _rotateChecked = false;
     if (_level == levelOff || _file == null || !startSession) return;
 
     try {
@@ -105,6 +106,7 @@ class DebugLogger {
       if (!await dir.exists()) {
         await dir.create(recursive: true);
       }
+      rotateIfNeeded();
       final exists = await _file!.exists();
       final prefix = exists ? '\n\n\n' : '';
       final ts = DateTime.now().toIso8601String();
@@ -165,8 +167,35 @@ class DebugLogger {
     }
 
     if (_level == levelOff || _file == null) return;
+    rotateIfNeeded();
     try {
       _file!.writeAsStringSync('$line\n', mode: FileMode.append, flush: false);
+    } catch (_) {}
+  }
+
+  /// Max size of one log file before it becomes `.1` (older ones `.2`, `.3`), same as Python.
+  static int rotateBytes = 10 * 1024 * 1024;
+  static const int rotateKeep = 3;
+  int _writesSinceCheck = 0;
+  bool _rotateChecked = false;
+
+  /// Keeps the log small: past [rotateBytes] the file is renamed to `.1` and a new one starts.
+  void rotateIfNeeded() {
+    final f = _file;
+    if (f == null) return;
+    _writesSinceCheck++;
+    if (_rotateChecked && _writesSinceCheck < 200) return;
+    _writesSinceCheck = 0;
+    _rotateChecked = true;
+    try {
+      if (!f.existsSync() || f.lengthSync() < rotateBytes) return;
+      final oldest = File('${f.path}.$rotateKeep');
+      if (oldest.existsSync()) oldest.deleteSync();
+      for (var i = rotateKeep - 1; i >= 1; i--) {
+        final older = File('${f.path}.$i');
+        if (older.existsSync()) older.renameSync('${f.path}.${i + 1}');
+      }
+      f.renameSync('${f.path}.1');
     } catch (_) {}
   }
 

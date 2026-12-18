@@ -4,6 +4,15 @@
 
 Beide programma's delen één versienummer en verschijnen in dezelfde release. Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [3.0.3] – 2026-12-19
+
+### Opgelost – Free Packages: de echte limiet van Steam en duidelijke foutmeldingen
+- **Geen inloglus meer:** HTTP 403 van Steam betekent nu *dit pakket is geblokkeerd voor je account* (regioslot of stopgezet), niet *uitgelogd*. Eerder liet één zo'n pakket (bijv. SubID 105502) de app de login duizenden keren vernieuwen. Daarnaast stopt een noodrem de pijplijn na 3 sessievernieuwingen binnen 10 minuten.
+- **De echte limiet van Steam:** ongeveer 30 gratis licenties per 90 minuten, niet 50 per uur. De app telt zijn eigen activaties (gedeeld door beide programma's) en pauzeert zelf voordat Steam weigert. Instellingen: *Steam-limiet: max. activaties* en *per (min)*, 0 = uit, vrij instelbaar. Nieuwe installaties beginnen met 30 / 90; bestaande installaties houden 50 / 60 tot je het wijzigt.
+- **Alle 84 resultaatcodes van Steam:** elk antwoord wordt eerst op nummer ingedeeld (in bezit, limiet, basisspel ontbreekt, niet beschikbaar, tijdelijk, account), en de kolom Opmerking toont het bericht van Steam in de taal van de app – woord voor woord als Steam een foutpagina stuurt. Pakketten die een basisspel nodig hebben of een regioslot hebben, worden meteen overgeslagen in plaats van opnieuw geprobeerd.
+- **Kleiner logboek:** boven 10 MB wordt het logbestand hernoemd naar `.1` (hooguit 3 oude bestanden blijven bewaard).
+- **Tests:** 8 nieuwe tests (`claim_limits_test.dart`), 75 in totaal.
+
 ## [3.0.2] – 2026-12-18
 
 ### Toegevoegd – een zoekvak in elke kolom

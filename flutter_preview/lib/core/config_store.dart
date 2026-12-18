@@ -51,7 +51,9 @@ class AppConfig {
     this.freeSearchTerm = '',
     this.freeStoreSortBy = '',
     this.freeBatchSize = 0,
-    this.freeCooldownMinutes = 61,
+    this.freeCooldownMinutes = 91,
+    this.freeWindowLimit = 30,
+    this.freeWindowMinutes = 90,
     this.freeCooldownProbeEnabled = true,
     this.freeCooldownProbeSeconds = 60,
     this.freeMaxItemRejections = 3,
@@ -132,6 +134,11 @@ class AppConfig {
   final String freeStoreSortBy;
   final int freeBatchSize;
   final int freeCooldownMinutes;
+  /// Own activation counter: at most [freeWindowLimit] claims per [freeWindowMinutes]
+  /// (0 = off). New installs: 30 / 90 (Steam's real limit); an existing config.json
+  /// without these keys keeps the old 50 / 60 – same rule as the Python app.
+  final int freeWindowLimit;
+  final int freeWindowMinutes;
   final bool freeCooldownProbeEnabled;
   final int freeCooldownProbeSeconds;
   final int freeMaxItemRejections;
@@ -385,6 +392,8 @@ class ConfigStore {
             freeStoreSortBy: (raw['free_store_sort_by'] ?? '').toString(),
             freeBatchSize: _toInt(raw['free_batch_size'], 0).clamp(0, 50),
             freeCooldownMinutes: _toInt(raw['free_cooldown_minutes'], 61).clamp(1, 180),
+            freeWindowLimit: _toInt(raw['free_window_limit'], 50).clamp(0, 200),
+            freeWindowMinutes: _toInt(raw['free_window_minutes'], 60).clamp(1, 1440),
             freeCooldownProbeEnabled: raw['free_cooldown_probe_enabled'] != false,
             freeCooldownProbeSeconds: _toInt(raw['free_cooldown_probe_seconds'], 60).clamp(15, 600),
             freeMaxItemRejections: _toInt(raw['free_max_item_rejections'], 3).clamp(0, 20),

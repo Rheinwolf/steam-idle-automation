@@ -4,6 +4,15 @@
 
 Les deux programmes partagent un même numéro de version et sont publiés ensemble. Une version absente ici ne contient aucune modification de ce programme.
 
+## [3.0.3] – 2026-12-19
+
+### Corrigé – Free Packages : la vraie limite de Steam et des messages d'erreur clairs
+- **Fin de la boucle de reconnexion :** un HTTP 403 de Steam signifie désormais *ce paquet est bloqué pour votre compte* (blocage régional ou retiré), et non *déconnecté*. Avant, un seul paquet de ce type (p. ex. SubID 105502) faisait renouveler la connexion des milliers de fois. Un frein d'urgence arrête aussi le pipeline après 3 renouvellements de session en 10 minutes.
+- **La vraie limite de Steam :** environ 30 licences gratuites par 90 minutes, et non 50 par heure. L'application compte ses propres activations (partagées par les deux programmes) et se met en pause d'elle-même avant que Steam ne refuse. Réglages : *Limite Steam : activations max.* et *par (min)*, 0 = désactivé, librement réglable. Les nouvelles installations démarrent avec 30 / 90 ; les installations existantes gardent 50 / 60 jusqu'à ce que vous le changiez.
+- **Les 84 codes de résultat de Steam :** chaque réponse est d'abord classée selon son numéro (possédé, limite, jeu de base manquant, indisponible, temporaire, compte), et la colonne Remarque affiche le message de Steam dans la langue de l'application – mot pour mot quand Steam envoie une page d'erreur. Les paquets qui exigent un jeu de base ou sont bloqués par région sont ignorés aussitôt au lieu d'être retentés.
+- **Journal plus petit :** au-delà de 10 Mo, le fichier journal est renommé en `.1` (3 anciens fichiers au plus sont conservés).
+- **Tests :** 8 nouveaux tests (`claim_limits_test.dart`), 75 au total.
+
 ## [3.0.2] – 2026-12-18
 
 ### Ajouté – un champ de recherche dans chaque colonne
