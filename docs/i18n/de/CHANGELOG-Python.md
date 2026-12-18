@@ -4,6 +4,15 @@
 
 Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Release. Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [2.9.0] – 2026-12-18
+
+### Neu & behoben – Spielzeit-Reihenfolge und zuverlässiger Stopp am Ziel
+- **Reihenfolge für ⏱ Spielzeit:** neues Feld *Reihenfolge* über der Tabelle: *wenigste Restzeit zuerst* (Standard – die Spiele, die dem Ziel am nächsten sind, starten zuerst), *meiste Restzeit zuerst*, *Name A → Z / Z → A* und *zufällig* (mit *Neu mischen*). Es sortiert Tabelle und Start-Warteschlange gleich und wird als `playtime_order` gespeichert.
+- **Wartende Spiele in echter Start-Reihenfolge:** Die Tabelle zeigte sie nach Name sortiert, dadurch wirkten die nächsten Spiele zufällig. Das nächste Spiel steht jetzt immer oben.
+- **Neue Spiele halten die Reihenfolge:** Spiele, die die automatische Aktualisierung findet, reihen sich in die gewählte Reihenfolge ein, statt hinten angehängt zu werden.
+- **Nie über das Ziel hinaus:** Wartende Spiele bekommen bei jeder Aktualisierung ihre frische Spielzeit. Ein Spiel, das anderswo Spielzeit bekommen hat, startet nicht mehr mit seiner alten, zu langen Restzeit. Spiele, die das Ziel schon erreicht haben, fliegen raus und werden nie gestartet.
+- **Tests:** 12 neue Tests (`test_playtime_order.py`), insgesamt 175.
+
 ## [2.8.1] – 2026-12-18
 
 ### Behoben – die ganze Bibliothek wird wieder gefunden (1.500+ Titel statt ~600)

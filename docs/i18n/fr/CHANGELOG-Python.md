@@ -4,6 +4,15 @@
 
 Les deux programmes partagent un même numéro de version et sont publiés ensemble. Une version absente ici ne contient aucune modification de ce programme.
 
+## [2.9.0] – 2026-12-18
+
+### Ajouté & corrigé – Ordre du temps de jeu et arrêt fiable à l'objectif
+- **Ordre pour ⏱ Temps de jeu :** nouveau champ *Ordre* au-dessus du tableau : *moins de temps restant d'abord* (par défaut – les jeux les plus proches de l'objectif démarrent en premier), *plus de temps restant d'abord*, *nom A → Z / Z → A* et *aléatoire* (avec *Remélanger*). Il trie le tableau et la file de démarrage de la même façon et est enregistré sous `playtime_order`.
+- **Jeux en attente dans le vrai ordre de démarrage :** le tableau les classait par nom, les jeux suivants semblaient donc aléatoires. Le prochain jeu à démarrer est maintenant toujours en haut.
+- **Les nouveaux jeux gardent l'ordre :** les jeux trouvés par l'actualisation automatique s'insèrent dans l'ordre choisi au lieu d'être ajoutés à la fin.
+- **Jamais au-delà de l'objectif :** les jeux en attente reçoivent leur temps de jeu à jour à chaque actualisation ; un jeu qui a gagné du temps ailleurs ne redémarre plus avec son ancien temps restant, trop long. Les jeux ayant déjà atteint l'objectif sont retirés et jamais démarrés.
+- **Tests :** 12 nouveaux tests (`test_playtime_order.py`), 175 au total.
+
 ## [2.8.1] – 2026-12-18
 
 ### Corrigé – toute la bibliothèque est de nouveau trouvée (plus de 1 500 titres au lieu d'environ 600)

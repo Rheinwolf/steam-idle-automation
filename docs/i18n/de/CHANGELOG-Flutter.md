@@ -4,6 +4,15 @@
 
 Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Release. Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [2.9.0] – 2026-12-18
+
+### Behoben – Spielzeit startet mit den Spielen am nächsten am Ziel und stoppt am Ziel
+- **Start-Reihenfolge:** Die Spielzeit startete die Spiele in Bibliotheks-Reihenfolge, das wirkte zufällig. Jetzt starten zuerst die Spiele mit der **wenigsten Restzeit bis zum Ziel**, damit die ersten Plätze am schnellsten fertig werden.
+- **Reihenfolge für ⏱ Spielzeit:** neues Auswahlfeld neben den Kacheln: *wenigste Restzeit zuerst* (Standard), *meiste Restzeit zuerst*, *Name A–Z / Z–A* und *zufällig* (mit Neu mischen). Es sortiert Tabelle, Start-Warteschlange und *Liste anzeigen* gleich und wird als `playtime_order` gespeichert (gleicher Schlüssel wie in der Python-App).
+- **Spiele laufen nicht mehr weit über das Ziel:** Wenn ein Worker abbrach oder früh gestoppt wurde, startete das Spiel erneut mit der alten Spielzeit und wieder der vollen Zeit – bei 26 Std. Ziel kamen manche Spiele auf über 30 Std. Jetzt wird die tatsächlich gelaufene Zeit zuerst angerechnet; der nächste Start läuft nur noch, was wirklich fehlt.
+- **Gestoppt ist nicht fertig:** Ein mit *Stoppen* beendetes Spiel wurde als fertig markiert und nie zu Ende gebracht. Es bleibt jetzt offen.
+- **Tests:** 6 neue Tests (`playtime_order_test.dart`), insgesamt 55.
+
 ## [2.8.1] – 2026-12-18
 
 ### Behoben – die ganze Bibliothek wird wieder gefunden (1.500+ Titel statt ~600)

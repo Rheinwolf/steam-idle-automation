@@ -4,6 +4,15 @@
 
 Beide programma's delen één versienummer en verschijnen in dezelfde release. Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [2.9.0] – 2026-12-18
+
+### Toegevoegd & opgelost – Speeltijdvolgorde en betrouwbare stop bij het doel
+- **Volgorde voor ⏱ Speeltijd:** nieuw veld *Volgorde* boven de tabel: *minste resterende tijd eerst* (standaard – de games die het dichtst bij het doel zitten starten eerst), *meeste resterende tijd eerst*, *naam A → Z / Z → A* en *willekeurig* (met *Opnieuw schudden*). Het sorteert tabel en startwachtrij op dezelfde manier en wordt opgeslagen als `playtime_order`.
+- **Wachtende games in echte startvolgorde:** de tabel toonde ze op naam, waardoor de volgende games willekeurig leken. De volgende game die start staat nu altijd bovenaan.
+- **Nieuwe games houden de volgorde:** games die de automatische verversing vindt, voegen zich in de gekozen volgorde in in plaats van achteraan te komen.
+- **Nooit voorbij het doel:** wachtende games krijgen bij elke verversing hun actuele speeltijd, dus een game die elders speeltijd kreeg start niet meer met zijn oude, te lange resterende tijd. Games die het doel al bereikten worden verwijderd en nooit gestart.
+- **Tests:** 12 nieuwe tests (`test_playtime_order.py`), 175 in totaal.
+
 ## [2.8.1] – 2026-12-18
 
 ### Opgelost – de hele bibliotheek wordt weer gevonden (1.500+ titels in plaats van ~600)

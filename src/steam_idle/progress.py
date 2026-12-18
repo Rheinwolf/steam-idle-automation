@@ -7,7 +7,7 @@ from typing import Iterable, Mapping, Optional
 
 from .config import Settings
 from .library import Game
-from .scheduler import Snapshot, achievement_sort_key, passes_filter
+from .scheduler import Snapshot, achievement_sort_key, passes_filter, playtime_sort_key
 
 # Row states, in the order they are sorted in the table
 ROW_RUNNING = "running"
@@ -59,7 +59,8 @@ class LibraryView:
 
 
 def build_view(games: Iterable[Game], settings: Settings, done: set[int], snapshot: Optional[Snapshot],
-               session_seconds: Optional[dict[int, float]] = None, active: bool = False) -> LibraryView:
+               session_seconds: Optional[dict[int, float]] = None, active: bool = False,
+               *, random_seed: Optional[int] = None) -> LibraryView:
     """Playtime overview of the whole library.
 
     ``session_seconds``: time already idled in this session for titles whose run has ended.
@@ -68,13 +69,13 @@ def build_view(games: Iterable[Game], settings: Settings, done: set[int], snapsh
     """
     session = dict(session_seconds or {})
     running = {}
-    pending = set()
+    pending: dict[int, int] = {}  # appid -> position in the live queue
     if snapshot is not None:
         for appid, seconds in snapshot.completed.items():
             session[appid] = session.get(appid, 0.0) + seconds
         if active:
             running = {job.appid: job for job in snapshot.running}
-            pending = {g.appid for g in snapshot.pending}
+            pending = {g.appid: i for i, g in enumerate(snapshot.pending)}
     excluded = set(settings.excluded)
     target = settings.skip_above_hours
     rows = []
@@ -101,7 +102,16 @@ def build_view(games: Iterable[Game], settings: Settings, done: set[int], snapsh
         else:
             state = ROW_OPEN
         rows.append(Row(game.appid, game.name, game.kind, state, played, fraction, job.state if job else ""))
-    rows.sort(key=lambda r: (ORDER[r.state], -r.fraction if r.state == ROW_OPEN else 0, r.name.lower()))
+    def order_key(r: Row) -> tuple:
+        # Waiting games show in real queue order: the next game to start is on top.
+        if r.state == ROW_WAITING:
+            return (ORDER[r.state], pending.get(r.appid, 0))
+        if r.state in (ROW_RUNNING, ROW_OPEN):
+            return (ORDER[r.state], playtime_sort_key(r.appid, r.name, r.played_hours, settings,
+                                                      random_seed=random_seed))
+        return (ORDER[r.state], r.name.lower(), r.appid)
+
+    rows.sort(key=order_key)
     counted = [r for r in rows if r.counts]
     overall = sum(r.fraction for r in counted) / len(counted) if counted else 0.0
     return LibraryView(rows, overall, len(counted), sum(1 for r in counted if r.state == ROW_DONE))

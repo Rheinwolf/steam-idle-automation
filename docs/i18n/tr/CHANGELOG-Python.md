@@ -4,6 +4,15 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [2.9.0] – 2026-12-18
+
+### Eklendi ve düzeltildi – Oyun süresi sırası ve hedefte güvenilir duruş
+- **⏱ Oyun süresi için sıra:** tablonun üstünde yeni *Sıra* alanı: *en az kalan süre önce* (varsayılan – hedefe en yakın oyunlar önce başlar), *en çok kalan süre önce*, *ad A → Z / Z → A* ve *rastgele* (*Yeniden karıştır* ile). Tabloyu ve başlatma kuyruğunu aynı şekilde sıralar ve `playtime_order` olarak kaydedilir.
+- **Bekleyen oyunlar gerçek başlatma sırasında:** tablo onları ada göre listeliyordu, bu yüzden sıradaki oyunlar rastgele görünüyordu. Başlayacak bir sonraki oyun artık hep en üstte.
+- **Yeni oyunlar sırayı korur:** otomatik yenilemenin bulduğu oyunlar sona eklenmek yerine seçilen sıraya yerleşir.
+- **Asla hedefin ötesine geçmez:** bekleyen oyunlar her yenilemede güncel oyun süresini alır; başka yerde süre kazanan bir oyun artık eski, fazla uzun kalan süresiyle yeniden başlamaz. Hedefe zaten ulaşmış oyunlar çıkarılır ve hiç başlatılmaz.
+- **Testler:** 12 yeni test (`test_playtime_order.py`), toplam 175.
+
 ## [2.8.1] – 2026-12-18
 
 ### Düzeltildi – tüm kütüphane yeniden bulunuyor (~600 yerine 1.500+ oyun)

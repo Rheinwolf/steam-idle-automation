@@ -4,6 +4,15 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [2.9.0] – 2026-12-18
+
+### Fixed – Playtime starts with the games closest to the target and stops at the target
+- **Start order:** Playtime started the games in library order, which looked random. It now starts the games with the **least time left to the target** first, so the first slots finish soonest.
+- **Order for ⏱ Playtime:** a new order box next to the tiles: *least time left first* (default), *most time left first*, *name A–Z / Z–A* and *random* (with reshuffle). It sorts the table, the start queue and *Show list* the same way and is saved as `playtime_order` (same key as the Python app).
+- **Games no longer run far past the target:** when a worker failed or was stopped early, the game was started again with its old playtime and the full time again – with a 26 h target some games reached 30+ h. The time a run really lasted is now counted first, so the next start only idles what is still missing.
+- **Stopped is not done:** a game stopped with *Stop* was marked as done and never finished. It now stays open.
+- **Tests:** 6 new tests (`playtime_order_test.dart`), 55 in total.
+
 ## [2.8.1] – 2026-12-18
 
 ### Fixed – the whole library is found again (1,500+ titles instead of ~600)

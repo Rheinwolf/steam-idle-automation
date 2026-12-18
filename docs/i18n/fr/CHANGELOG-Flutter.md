@@ -4,6 +4,15 @@
 
 Les deux programmes partagent un même numéro de version et sont publiés ensemble. Une version absente ici ne contient aucune modification de ce programme.
 
+## [2.9.0] – 2026-12-18
+
+### Corrigé – Le temps de jeu commence par les jeux les plus proches de l'objectif et s'arrête à l'objectif
+- **Ordre de démarrage :** le temps de jeu démarrait les jeux dans l'ordre de la bibliothèque, ce qui semblait aléatoire. Il démarre maintenant d'abord les jeux avec **le moins de temps restant jusqu'à l'objectif**, pour que les premières places se terminent au plus vite.
+- **Ordre pour ⏱ Temps de jeu :** nouveau menu à côté des tuiles : *moins de temps restant d'abord* (par défaut), *plus de temps restant d'abord*, *nom A–Z / Z–A* et *aléatoire* (avec remélange). Il trie le tableau, la file de démarrage et *Afficher la liste* de la même façon et est enregistré sous `playtime_order` (même clé que l'app Python).
+- **Les jeux ne dépassent plus largement l'objectif :** quand un worker échouait ou était arrêté tôt, le jeu redémarrait avec son ancien temps de jeu et de nouveau la durée complète – avec un objectif de 26 h, certains jeux dépassaient 30 h. La durée réellement écoulée est désormais comptée d'abord ; le démarrage suivant ne fait tourner que ce qui manque vraiment.
+- **Arrêté n'est pas terminé :** un jeu arrêté avec *Arrêter* était marqué comme terminé et jamais achevé. Il reste maintenant ouvert.
+- **Tests :** 6 nouveaux tests (`playtime_order_test.dart`), 55 au total.
+
 ## [2.8.1] – 2026-12-18
 
 ### Corrigé – toute la bibliothèque est de nouveau trouvée (plus de 1 500 titres au lieu d'environ 600)

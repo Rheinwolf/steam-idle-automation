@@ -4,6 +4,15 @@
 
 Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [2.9.0] – 2026-12-18
+
+### Naprawiono – Czas gry zaczyna od gier najbliżej celu i zatrzymuje się na celu
+- **Kolejność startu:** czas gry uruchamiał gry w kolejności biblioteki, co wyglądało losowo. Teraz najpierw startują gry z **najmniejszym pozostałym czasem do celu**, aby pierwsze miejsca kończyły się najszybciej.
+- **Kolejność dla ⏱ Czasu gry:** nowa lista obok kafelków: *najmniej pozostałego czasu najpierw* (domyślnie), *najwięcej pozostałego czasu najpierw*, *nazwa A–Z / Z–A* i *losowo* (z przetasowaniem). Sortuje tak samo tabelę, kolejkę startu i *Pokaż listę* i zapisuje się jako `playtime_order` (ten sam klucz co w aplikacji Python).
+- **Gry nie przekraczają już mocno celu:** gdy worker zawiódł lub został zatrzymany wcześniej, gra startowała ponownie ze starym czasem gry i znów z pełnym czasem – przy celu 26 h niektóre gry przekraczały 30 h. Teraz najpierw liczony jest czas, który bieg naprawdę trwał; kolejny start uruchamia tylko to, czego naprawdę brakuje.
+- **Zatrzymane to nie ukończone:** gra zatrzymana przyciskiem *Zatrzymaj* była oznaczana jako ukończona i nigdy nie kończona. Teraz pozostaje otwarta.
+- **Testy:** 6 nowych testów (`playtime_order_test.dart`), łącznie 55.
+
 ## [2.8.1] – 2026-12-18
 
 ### Naprawiono – cała biblioteka znów jest wykrywana (ponad 1500 tytułów zamiast ~600)
