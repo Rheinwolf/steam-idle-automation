@@ -16,6 +16,7 @@ import json
 import re
 import secrets
 import socket
+import sys
 import threading
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -245,7 +246,7 @@ class RemoteServer:
         self._failures.clear()
         self._locked_until.clear()
         handler = _make_handler(self)
-        httpd = ThreadingHTTPServer((host, port), handler)
+        httpd = _RemoteHTTPServer((host, port), handler)
         httpd.daemon_threads = True
         self._httpd = httpd
         self._thread = threading.Thread(target=httpd.serve_forever, name="remote-server", daemon=True)
@@ -291,6 +292,18 @@ class RemoteServer:
             if n >= self.max_failures:
                 self._locked_until[ip] = now + self.lockout_seconds
             return 401
+
+
+class _RemoteHTTPServer(ThreadingHTTPServer):
+    """On Windows SO_REUSEADDR lets a second program bind the same port and steal
+    requests, so a taken port must fail there: exclusive use instead."""
+
+    allow_reuse_address = sys.platform != "win32"
+
+    def server_bind(self) -> None:
+        if sys.platform == "win32" and hasattr(socket, "SO_EXCLUSIVEADDRUSE"):
+            self.socket.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
+        super().server_bind()
 
 
 def _make_handler(server: RemoteServer) -> type[BaseHTTPRequestHandler]:
