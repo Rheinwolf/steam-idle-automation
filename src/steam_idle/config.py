@@ -35,8 +35,15 @@ def app_dir() -> Path:
     Inside a macOS ``.app`` bundle (``Foo.app/Contents/MacOS/Foo``), returns the
     parent folder containing ``Foo.app`` so ``portable.flag`` and user-supplied
     ``libsteam_api.dylib`` placed next to the app bundle are picked up cleanly.
+
+    Inside a Linux AppImage the program runs from a temporary read-only mount
+    that changes on every start; the folder holding the ``.AppImage`` file
+    (``$APPIMAGE``) is returned instead.
     """
     if is_frozen():
+        appimage = os.environ.get("APPIMAGE", "").strip()
+        if sys.platform.startswith("linux") and appimage and Path(appimage).is_file():
+            return Path(appimage).resolve().parent
         exe_dir = Path(sys.executable).resolve().parent
         if (
             sys.platform == "darwin"

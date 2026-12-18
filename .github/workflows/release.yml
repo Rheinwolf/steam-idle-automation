@@ -6,9 +6,9 @@ name: Release and package
 # - Source ZIP + GHCR Docker package
 # - Windows x64: Portable .exe & Setup.exe per program, plus ONE combo
 #   Setup that installs/updates both programs (each in its own folder)
-# - macOS Apple Silicon (ARM64): .dmg (.app bundle)
-# - Linux x86_64: Portable .tar.gz (+ install.sh) & amd64 .deb
-# - Linux ARM64:  Portable .tar.gz (+ install.sh) & arm64 .deb
+# - macOS Apple Silicon (ARM64): .dmg (.app bundle) & Portable .zip (same .app)
+# - Linux x86_64: Portable .AppImage, .tar.gz (+ install.sh) & amd64 .deb
+# - Linux ARM64:  Portable .AppImage, .tar.gz (+ install.sh) & arm64 .deb
 on:
   push:
     branches: [main]
@@ -66,7 +66,7 @@ jobs:
             echo
             echo "## 🐍 Python/Tkinter"
             echo
-            echo "**Downloads:** [Windows Setup](${dl}-Python-Tkinter-Setup.exe) · [Windows Portable](${dl}-Python-Tkinter-Portable.exe) · [macOS (Apple Silicon)](${dl}-Python-Tkinter-macos-arm64.dmg) · [Linux x86_64](${dl}-Python-Tkinter-linux-x86_64.tar.gz) · [Linux ARM64](${dl}-Python-Tkinter-linux-arm64.tar.gz)"
+            echo "**Downloads:** [Windows Setup](${dl}-Python-Tkinter-Setup.exe) · [Windows Portable](${dl}-Python-Tkinter-Portable.exe) · [macOS (Apple Silicon)](${dl}-Python-Tkinter-macos-arm64.dmg) · [macOS Portable](${dl}-Python-Tkinter-macos-arm64-Portable.zip) · [Linux x86_64](${dl}-Python-Tkinter-linux-x86_64.tar.gz) · [Linux x86_64 Portable](${dl}-Python-Tkinter-linux-x86_64-Portable.AppImage) · [Linux ARM64](${dl}-Python-Tkinter-linux-arm64.tar.gz) · [Linux ARM64 Portable](${dl}-Python-Tkinter-linux-arm64-Portable.AppImage)"
             echo
             if [ -n "$(echo "$py" | tr -d '[:space:]')" ]; then echo "$py"; else echo "No changes in this edition – rebuilt with the shared version number."; fi
             echo
@@ -306,16 +306,17 @@ jobs:
           .venv/bin/python -c "import platform, tkinter; print(platform.machine(), 'Tk', tkinter.TkVersion)"
           .venv/bin/python -m pip install --upgrade pip pyinstaller
 
-      - name: Build and smoke-test macOS ARM64 .app and .dmg
+      - name: Build and smoke-test macOS ARM64 .app, .dmg and Portable .zip
         run: .venv/bin/python packaging/build.py --smoke-test
 
-      - name: Upload macOS ARM64 DMG to release
+      - name: Upload macOS ARM64 DMG + Portable ZIP to release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           tag="v${{ needs.release.outputs.version }}"
           gh release upload "$tag" \
             "dist/SteamIdleAutomation-v${{ needs.release.outputs.version }}-Python-Tkinter-macos-arm64.dmg" \
+            "dist/SteamIdleAutomation-v${{ needs.release.outputs.version }}-Python-Tkinter-macos-arm64-Portable.zip" \
             --clobber
 
   build-linux:
@@ -353,7 +354,15 @@ jobs:
           .venv/bin/python -c "import platform, tkinter; print(platform.machine(), 'Tk', tkinter.TkVersion)"
           .venv/bin/python -m pip install --upgrade pip pyinstaller
 
-      - name: Build and smoke-test Linux tarball and .deb package
+      - name: Get appimagetool
+        run: |
+          arch="$(uname -m)"
+          curl -fsSL --retry 4 -o "$RUNNER_TEMP/appimagetool" \
+            "https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-${arch}.AppImage"
+          chmod +x "$RUNNER_TEMP/appimagetool"
+          echo "APPIMAGETOOL=$RUNNER_TEMP/appimagetool" >> "$GITHUB_ENV"
+
+      - name: Build and smoke-test Linux AppImage, tarball and .deb package
         run: .venv/bin/python packaging/build.py --smoke-test
 
       - name: Upload Linux packages to release
@@ -363,5 +372,6 @@ jobs:
           tag="v${{ needs.release.outputs.version }}"
           gh release upload "$tag" \
             "dist/SteamIdleAutomation-v${{ needs.release.outputs.version }}-Python-Tkinter-linux-${{ matrix.tar_arch }}.tar.gz" \
+            "dist/SteamIdleAutomation-v${{ needs.release.outputs.version }}-Python-Tkinter-linux-${{ matrix.tar_arch }}-Portable.AppImage" \
             "dist/SteamIdleAutomation-v${{ needs.release.outputs.version }}-Python-Tkinter-linux-${{ matrix.deb_arch }}.deb" \
             --clobber

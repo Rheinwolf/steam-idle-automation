@@ -168,3 +168,53 @@ jobs:
             if (-not (Test-Path (Join-Path $loc $c.Exe))) { throw "$($c.Exe) missing after update" }
           }
           Write-Host "OK: single Setups update in place."
+
+  portable-builds:
+    name: Portable build (${{ matrix.label }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: linux-x86_64 AppImage
+            os: ubuntu-latest
+          - label: linux-arm64 AppImage
+            os: ubuntu-24.04-arm
+          - label: macos-arm64 ZIP (macos-latest)
+            os: macos-latest
+          - label: macos-arm64 ZIP (macos-14)
+            os: macos-14
+          - label: macos-arm64 ZIP (macos-15)
+            os: macos-15
+    steps:
+      - name: Check out (SHA-256 repository)
+        shell: bash
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth 1 origin "$GITHUB_REF"
+          git checkout -q FETCH_HEAD
+
+      - name: Python + Tkinter + PyInstaller + appimagetool (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y python3 python3-tk python3-venv python3-pip binutils
+          python3 -m venv .venv
+          .venv/bin/python -m pip install --upgrade pip pyinstaller
+          curl -fsSL --retry 4 -o "$RUNNER_TEMP/appimagetool" \
+            "https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-$(uname -m).AppImage"
+          chmod +x "$RUNNER_TEMP/appimagetool"
+          echo "APPIMAGETOOL=$RUNNER_TEMP/appimagetool" >> "$GITHUB_ENV"
+
+      - name: Python + Tkinter + PyInstaller (macOS)
+        if: runner.os == 'macOS'
+        run: |
+          brew install python@3.12 python-tk@3.12
+          "$(brew --prefix python@3.12)/libexec/bin/python3" -m venv .venv
+          .venv/bin/python -m pip install --upgrade pip pyinstaller
+
+      - name: Build + smoke-test the portable files
+        run: .venv/bin/python packaging/build.py --portable --smoke-test
