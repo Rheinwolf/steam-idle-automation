@@ -11,6 +11,7 @@
 #define ShortName "Steam Idle Automation (Python-Tkinter)"
 #define AppExeName "SteamIdleAutomation.exe"
 #define AppPublisher "Rheinwolf"
+#define UninstallKey "{3B6F0C52-9D7E-4A61-B8F4-5C2E7A9D1E42}_is1"
 #define AppURL "https://github.com/Rheinwolf/steam-idle-automation"
 
 [Setup]
@@ -40,8 +41,13 @@ WizardStyle=modern
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 PrivilegesRequired=lowest
-PrivilegesRequiredOverridesAllowed=dialog
+PrivilegesRequiredOverridesAllowed=dialog commandline
 CloseApplications=yes
+; Also the updater: an existing installation is found and updated in place
+; (same folder, same install mode); see update_mode.isi.
+UsePreviousAppDir=yes
+UsePreviousTasks=yes
+UsePreviousPrivileges=yes
 RestartApplications=no
 
 [Languages]
@@ -70,3 +76,5 @@ Filename: "{app}\{#AppExeName}"; Description: "{cm:LaunchProgram,{#StringChange(
 
 [UninstallDelete]
 Type: files; Name: "{app}\installed.flag"
+
+#include "update_mode.isi"

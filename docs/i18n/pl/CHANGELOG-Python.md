@@ -4,6 +4,15 @@
 
 Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [3.0.1] – 2026-12-18
+
+### Dodano – Setup łączony dla Windows
+- **Jeden Setup dla obu programów:** nowy `SteamIdleAutomation-v…-Combo-Setup.exe` instaluje Python/Tkinter i Flutter/Dart za jednym razem. Każdy program zachowuje własną nazwę, folder, wpis w menu Start, deinstalator i sprawdzanie aktualizacji – Setup łączony tylko uruchamia po cichu dwa zwykłe Setupy jeden po drugim.
+- **Również aktualizator:** uruchomiony ponownie aktualizuje już zainstalowane programy w ich obecnym folderze i dla tych samych użytkowników. Strona *Gotowe* pokazuje, co się stanie, np. *aktualizacja 3.0.0 → 3.0.1* lub *nowa instalacja*.
+- **Wybór:** oba są zaznaczone; odznacz ten, którego nie chcesz. Ikony na pulpicie i *Uruchom po instalacji* są opcjonalne.
+- **Każdy Setup jest też aktualizatorem:** Setupy Python/Tkinter i Flutter/Dart rozpoznają teraz istniejącą instalację i pytają tylko o to, co potrzebne – bez stron licencji, folderu, menu Start czy zadań. Zachowują folder, skróty i tryb instalacji, zamykają działający program i pokazują *Aktualizacja 3.0.0 → 3.0.1* przed aktualizacją na miejscu. Ustawienia i postęp zostają.
+- **Sprawdzane w każdym pull requeście:** test na Windows buduje Setup łączony z zastępczymi Setupami, uruchamia go dwa razy (instalacja, aktualizacja) i sprawdza dwa osobne programy w dwóch folderach.
+
 ## [3.0.0] – 2026-12-18
 
 ### Dodano – Pilot w telefonie

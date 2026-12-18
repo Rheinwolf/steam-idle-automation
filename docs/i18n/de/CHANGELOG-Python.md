@@ -4,6 +4,15 @@
 
 Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Release. Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [3.0.1] – 2026-12-18
+
+### Neu – Kombi-Setup für Windows
+- **Ein Setup für beide Programme:** das neue `SteamIdleAutomation-v…-Combo-Setup.exe` installiert Python/Tkinter und Flutter/Dart in einem Rutsch. Jedes Programm behält eigenen Namen, Ordner, Startmenü-Eintrag, Deinstaller und Update-Prüfung – das Kombi-Setup startet nur die zwei normalen Setups still nacheinander.
+- **Auch der Updater:** erneut gestartet aktualisiert es die schon installierten Programme im bisherigen Ordner und für dieselben Benutzer. Die Seite *Bereit* zeigt, was passiert, z. B. *Update 3.0.0 → 3.0.1* oder *neu installieren*.
+- **Auswahl:** beide sind angehakt; Haken weg beim Programm, das du nicht willst. Desktop-Symbole und *Nach der Installation starten* sind optional.
+- **Jedes Setup ist auch der Updater:** das Python/Tkinter- und das Flutter/Dart-Setup erkennen jetzt eine vorhandene Installation und fragen nur noch das Nötige – keine Lizenz-, Ordner-, Startmenü- oder Aufgaben-Seiten mehr. Sie behalten Ordner, Verknüpfungen und Installationsart, schließen das laufende Programm und zeigen *Update 3.0.0 → 3.0.1*, bevor sie an Ort und Stelle aktualisieren. Einstellungen und Fortschritt bleiben.
+- **In jedem Pull Request geprüft:** ein Windows-Test baut das Kombi-Setup mit Platzhalter-Setups, führt es zweimal aus (Installation, Update) und prüft auf zwei getrennte Programme in zwei Ordnern.
+
 ## [3.0.0] – 2026-12-18
 
 ### Neu – Handy-Fernbedienung

@@ -19,6 +19,8 @@ Steam Idle Automation, ayrı ayrı ya da yan yana kurup kullanabileceğin ve gü
 | macOS / Linux | `…-Python-Tkinter-macos-arm64.dmg`, `…-Python-Tkinter-linux-….tar.gz/.deb` | – |
 | Değişiklik günlüğü | [CHANGELOG-Python.md](CHANGELOG-Python.md) | [CHANGELOG-Flutter.md](CHANGELOG-Flutter.md) |
 
+**🧩 İkisi birden (Windows):** `…-Combo-Setup.exe` iki program için TEK bir Setup'tır. Her birini tam olarak kendi Setup'ı gibi kurar veya günceller – kendi adı, klasörü, kısayolu, kaldırıcısı ve güncelleme denetimi. İstemediğinin işaretini kaldır. Daha sonra yeniden çalıştırarak ikisini birden güncelle.
+
 Her sürüm iki programı ortak bir sürüm numarasıyla içerir. Her program güncellemeleri kendisi denetler, yalnızca kendi değişikliklerini gösterir ve yalnızca kendi Setup dosyasını indirir. Ayarlar ve ilerleme (`Belgeler/Steam Idle Automation`) ortaktır.
 
 ## Neler yapacak

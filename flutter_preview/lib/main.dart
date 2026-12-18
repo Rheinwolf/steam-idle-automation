@@ -26,7 +26,7 @@ import 'remote_qr.dart';
 import 'theme.dart';
 
 /// The one place for the app version (window, sidebar, debug log).
-const String kAppVersion = '3.0.0';
+const String kAppVersion = '3.0.1';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();

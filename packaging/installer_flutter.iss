@@ -12,6 +12,7 @@
 #define DirName "Steam Idle Automation"
 #define AppExeName "steam_idle_preview.exe"
 #define AppPublisher "Rheinwolf"
+#define UninstallKey "{7E84A2F3-4C19-4C87-A923-9E2E5F3D7A01}_is1"
 #define AppURL "https://github.com/Rheinwolf/steam-idle-automation"
 
 [Setup]
@@ -41,8 +42,13 @@ WizardStyle=modern
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 PrivilegesRequired=lowest
-PrivilegesRequiredOverridesAllowed=dialog
+PrivilegesRequiredOverridesAllowed=dialog commandline
 CloseApplications=yes
+; Also the updater: an existing installation is found and updated in place
+; (same folder, same install mode); see update_mode.isi.
+UsePreviousAppDir=yes
+UsePreviousTasks=yes
+UsePreviousPrivileges=yes
 RestartApplications=no
 
 [Languages]
@@ -74,3 +80,5 @@ Name: "{autodesktop}\{#ShortName}"; Filename: "{app}\{#AppExeName}"; Tasks: desk
 
 [Run]
 Filename: "{app}\{#AppExeName}"; Description: "{cm:LaunchProgram,{#StringChange(AppName, '&', '&&')}}"; Flags: nowait postinstall skipifsilent
+
+#include "update_mode.isi"

@@ -19,6 +19,8 @@ Steam Idle Automation 以 **兩個獨立程式** 提供，你可以分別安裝�
 | macOS / Linux | `…-Python-Tkinter-macos-arm64.dmg`、`…-Python-Tkinter-linux-….tar.gz/.deb` | – |
 | 更新日誌 | [CHANGELOG-Python.md](CHANGELOG-Python.md) | [CHANGELOG-Flutter.md](CHANGELOG-Flutter.md) |
 
+**🧩 兩個一起裝 (Windows)：** `…-Combo-Setup.exe` 是適用於兩個程式的一個安裝程式。它對每個程式的安裝或更新與其單獨的安裝程式完全相同——各自的名稱、資料夾、捷徑、解除安裝程式和更新檢查。取消勾選不需要的那個。之後再次執行即可同時更新兩者。
+
 每個發佈都以共同的版本號包含兩個程式。每個程式自行檢查更新，只顯示自己的變更，只下載自己的 Setup。設定與進度（`文件/Steam Idle Automation`）是共用的。
 
 ## 它將具備的功能

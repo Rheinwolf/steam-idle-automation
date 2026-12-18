@@ -4,6 +4,15 @@
 
 Beide programma's delen één versienummer en verschijnen in dezelfde release. Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [3.0.1] – 2026-12-18
+
+### Toegevoegd – Combi-Setup voor Windows
+- **Eén Setup voor beide programma's:** de nieuwe `SteamIdleAutomation-v…-Combo-Setup.exe` installeert Python/Tkinter en Flutter/Dart in één keer. Elk programma houdt eigen naam, map, Startmenu-item, verwijderprogramma en updatecontrole – de combi-Setup start alleen de twee normale Setups stil na elkaar.
+- **Ook de updater:** opnieuw gestart werkt hij de al geïnstalleerde programma's bij in hun huidige map en voor dezelfde gebruiker(s). De pagina *Gereed* toont wat er gebeurt, bijv. *update 3.0.0 → 3.0.1* of *nieuwe installatie*.
+- **Kiezen:** beide zijn aangevinkt; vink uit wat je niet wilt. Bureaubladpictogrammen en *Starten na installatie* zijn optioneel.
+- **Elke Setup is ook de updater:** de Python/Tkinter- en de Flutter/Dart-Setup herkennen nu een bestaande installatie en vragen alleen het nodige – geen licentie-, map-, Startmenu- of takenpagina's meer. Ze behouden map, snelkoppelingen en installatiemodus, sluiten het draaiende programma en tonen *Update 3.0.0 → 3.0.1* voordat ze ter plekke bijwerken. Instellingen en voortgang blijven.
+- **Gecontroleerd in elke pull request:** een Windows-test bouwt de combi-Setup met vervangende Setups, voert hem twee keer uit (installatie, update) en controleert op twee aparte programma's in twee mappen.
+
 ## [3.0.0] – 2026-12-18
 
 ### Toegevoegd – Afstandsbediening via telefoon
