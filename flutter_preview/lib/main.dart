@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import 'core/cleanup.dart';
+import 'core/column_filter.dart';
 import 'core/config_store.dart';
 import 'core/cover_cache.dart';
 import 'core/debug_log.dart';
@@ -26,7 +27,7 @@ import 'remote_qr.dart';
 import 'theme.dart';
 
 /// The one place for the app version (window, sidebar, debug log).
-const String kAppVersion = '3.0.1';
+const String kAppVersion = '3.0.2';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -893,6 +894,9 @@ class _PreviewShellState extends State<PreviewShell>
     _playtimeScrollCtrl.dispose();
     _achScrollCtrl.dispose();
     _freeScrollCtrl.dispose();
+    for (final c in _colFilterCtrls.values) {
+      c.dispose();
+    }
     _apiKeyCtrl.dispose();
     _steamIdCtrl.dispose();
     _targetHoursCtrl.dispose();
@@ -3100,6 +3104,18 @@ class _PreviewShellState extends State<PreviewShell>
   }
 
   Widget _buildCompactGameTable(AppPalette p, List<PreviewGame> games) {
+    final cf = _cfQueries('pt');
+    if (filtersActive(cf)) {
+      games = games
+          .where((g) => rowMatches(cf, {
+                'name': g.name,
+                'appid': '${g.appid}',
+                'time': _ptTimeText(g),
+                'ach': g.achLabel,
+                'status': _ptStatusText(g),
+              }))
+          .toList();
+    }
     return Container(
       decoration: BoxDecoration(
         color: p.card,
@@ -3130,6 +3146,16 @@ class _PreviewShellState extends State<PreviewShell>
               ],
             ),
           ),
+          _cfBar(p, 'pt', [
+            const SizedBox(width: 34),
+            const SizedBox(width: 62),
+            Expanded(flex: 4, child: _cfField(p, 'pt', 'name')),
+            SizedBox(width: 78, child: _cfField(p, 'pt', 'appid')),
+            Expanded(flex: 3, child: _cfField(p, 'pt', 'time')),
+            SizedBox(width: 108, child: _cfField(p, 'pt', 'ach')),
+            SizedBox(width: 108, child: _cfField(p, 'pt', 'status')),
+            _cfClearButton(p, 'pt', 84),
+          ]),
           Expanded(
             child: Scrollbar(
               controller: _playtimeScrollCtrl,
@@ -3496,9 +3522,20 @@ class _PreviewShellState extends State<PreviewShell>
   Widget _buildAchievementsView(AppPalette p) {
     final allSorted = _sortedAchievementGames();
     final tabCounts = RunControl.countAchievementTabs(allSorted);
-    final games = _achTab == 'all'
+    var games = _achTab == 'all'
         ? allSorted
         : allSorted.where((g) => RunControl.achievementTabOf(g) == _achTab).toList();
+    final cf = _cfQueries('ach');
+    if (filtersActive(cf)) {
+      games = games
+          .where((g) => rowMatches(cf, {
+                'name': g.name,
+                'appid': '${g.appid}',
+                'progress': '${(g.achProgress * 100).round()} %',
+                'stand': '${g.achLabel} ${g.achCheckedProtected ? tr('✔ geprüft') : ''}',
+              }))
+          .toList();
+    }
     final knownTotal = _games.where((g) => g.achTotal > 0).fold<int>(0, (s, g) => s + g.achTotal);
     final unlocked = _games.where((g) => g.achTotal > 0).fold<int>(0, (s, g) => s + g.achUnlocked);
 
@@ -3598,6 +3635,15 @@ class _PreviewShellState extends State<PreviewShell>
                       ],
                     ),
                   ),
+                  _cfBar(p, 'ach', [
+                    const SizedBox(width: 34),
+                    const SizedBox(width: 62),
+                    Expanded(flex: 4, child: _cfField(p, 'ach', 'name')),
+                    SizedBox(width: 78, child: _cfField(p, 'ach', 'appid')),
+                    Expanded(flex: 3, child: _cfField(p, 'ach', 'progress')),
+                    SizedBox(width: 100, child: _cfField(p, 'ach', 'stand')),
+                    _cfClearButton(p, 'ach', 112),
+                  ]),
                   Expanded(
                     child: Scrollbar(
                       controller: _achScrollCtrl,
@@ -3747,7 +3793,19 @@ class _PreviewShellState extends State<PreviewShell>
   }
 
   Widget _buildFreePackagesView(AppPalette p) {
-    final pkgs = _filteredFreePackages();
+    var pkgs = _filteredFreePackages();
+    final cfFree = _cfQueries('free');
+    if (filtersActive(cfFree)) {
+      pkgs = pkgs
+          .where((pkg) => rowMatches(cfFree, {
+                'name': pkg.name,
+                'id': '${pkg.appid} ${pkg.subid}',
+                'ach': pkg.achievements > 0 ? '${pkg.achievements}' : '—',
+                'detail': trDyn(pkg.detail),
+                'status': _freeStatusText(pkg),
+              }))
+          .toList();
+    }
     final totalLoaded = _freePackages.length;
     final totalOpen = _freePackages
         .where((x) => x.state == FreePkgState.waiting || x.state == FreePkgState.claiming)
@@ -4251,6 +4309,16 @@ class _PreviewShellState extends State<PreviewShell>
                       ],
                     ),
                   ),
+                  _cfBar(p, 'free', [
+                    const SizedBox(width: 44),
+                    const SizedBox(width: 62),
+                    Expanded(flex: 4, child: _cfField(p, 'free', 'name')),
+                    SizedBox(width: 96, child: _cfField(p, 'free', 'id')),
+                    SizedBox(width: 86, child: _cfField(p, 'free', 'ach')),
+                    Expanded(flex: 3, child: _cfField(p, 'free', 'detail')),
+                    SizedBox(width: 100, child: _cfField(p, 'free', 'status')),
+                    _cfClearButton(p, 'free', 92),
+                  ]),
                   Expanded(
                     child: Scrollbar(
                       controller: _freeScrollCtrl,
@@ -5754,6 +5822,130 @@ class _PreviewShellState extends State<PreviewShell>
     if (mounted) setState(() {});
     _showToast(tr('↻ {0} abgelehnte Pakete werden erneut versucht.', [rejected.length]));
   }
+
+  // ---- Column search boxes: one search field under every table heading ----
+  // Rules (same as the Python program): text, `!word` hides, `>20` `<5`
+  // `5..10` compare the first number, `a | b` = either. See core/column_filter.dart.
+  final Map<String, TextEditingController> _colFilterCtrls = {};
+
+  TextEditingController _cfCtrl(String table, String col) =>
+      _colFilterCtrls.putIfAbsent('$table.$col', () {
+        final c = TextEditingController();
+        c.addListener(() {
+          if (mounted) setState(() {});
+        });
+        return c;
+      });
+
+  Map<String, String> _cfQueries(String table) => {
+        for (final e in _colFilterCtrls.entries)
+          if (e.key.startsWith('$table.')) e.key.substring(table.length + 1): e.value.text,
+      };
+
+  void _cfClear(String table) {
+    for (final e in _colFilterCtrls.entries) {
+      if (e.key.startsWith('$table.')) e.value.clear();
+    }
+  }
+
+  String get _cfHelp => tr('Suche in dieser Spalte: Text • !wort blendet aus • >20, <5, 5..10 vergleicht Zahlen • a | b = eins von beiden • Esc leert');
+
+  Widget _cfField(AppPalette p, String table, String col) {
+    final ctrl = _cfCtrl(table, col);
+    final active = ctrl.text.trim().isNotEmpty;
+    return Padding(
+      padding: const EdgeInsets.only(right: 6),
+      child: Tooltip(
+        message: _cfHelp,
+        waitDuration: const Duration(milliseconds: 700),
+        child: SizedBox(
+          height: 24,
+          child: CallbackShortcuts(
+            bindings: {const SingleActivator(LogicalKeyboardKey.escape): ctrl.clear},
+            child: TextField(
+              controller: ctrl,
+              style: TextStyle(color: p.text, fontSize: 11.5),
+              cursorHeight: 13,
+              decoration: InputDecoration(
+                isDense: true,
+                hintText: tr('🔍 suchen'),
+                hintStyle: TextStyle(color: p.muted.withValues(alpha: 0.7), fontSize: 11),
+                contentPadding: const EdgeInsets.symmetric(horizontal: 7, vertical: 6),
+                filled: true,
+                fillColor: active ? p.accent.withValues(alpha: 0.18) : p.bg.withValues(alpha: 0.55),
+                enabledBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(5),
+                  borderSide: BorderSide(color: active ? p.accent : p.cardBorder),
+                ),
+                focusedBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(5),
+                  borderSide: BorderSide(color: p.accent, width: 1.4),
+                ),
+                suffixIconConstraints: const BoxConstraints(minWidth: 20, maxHeight: 22),
+                suffixIcon: active
+                    ? InkWell(
+                        onTap: ctrl.clear,
+                        child: Icon(Icons.close_rounded, size: 13, color: p.muted),
+                      )
+                    : null,
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  /// The row of search fields under a table heading; [cells] mirror the
+  /// heading's SizedBox/Expanded layout so each field sits under its column.
+  Widget _cfBar(AppPalette p, String table, List<Widget> cells) {
+    return Container(
+      height: 32,
+      padding: const EdgeInsets.symmetric(horizontal: 12),
+      decoration: BoxDecoration(
+        color: p.surface.withValues(alpha: 0.65),
+        border: Border(bottom: BorderSide(color: p.cardBorder)),
+      ),
+      child: Row(children: cells),
+    );
+  }
+
+  Widget _cfClearButton(AppPalette p, String table, double width) {
+    final any = filtersActive(_cfQueries(table));
+    return SizedBox(
+      width: width,
+      child: Align(
+        alignment: Alignment.centerRight,
+        child: any
+            ? Tooltip(
+                message: tr('Alle Spalten-Suchen leeren'),
+                child: InkWell(
+                  onTap: () => _cfClear(table),
+                  child: _tinyTag(p, tr('✕ Filter'), p.accent),
+                ),
+              )
+            : const SizedBox.shrink(),
+      ),
+    );
+  }
+
+  String _ptStatusText(PreviewGame g) => switch (g.state) {
+        GameRunState.running => tr('▶ Läuft'),
+        GameRunState.done => tr('✔ Fertig'),
+        GameRunState.excluded => tr('⊘ Ausgeschl.'),
+        GameRunState.queued => tr('⏳ Wartet'),
+      };
+
+  String _ptTimeText(PreviewGame g) =>
+      '${(g.playtimeMinutes / 60).toStringAsFixed(1)}h / ${(g.targetMinutes / 60).toStringAsFixed(0)}h';
+
+  String _freeStatusText(PreviewFreePackage pkg) => switch (pkg.state) {
+        FreePkgState.claimed => tr('✔ Hinzugefügt'),
+        FreePkgState.skipped => tr('↷ Überspr.'),
+        FreePkgState.cooldown => tr('⏳ Cooldown'),
+        FreePkgState.claiming => tr('▶ Läuft…'),
+        FreePkgState.waiting => tr('Bereit'),
+      };
 
   TextStyle _thStyle(AppPalette p) => TextStyle(
         color: p.muted,
