@@ -6,7 +6,20 @@
 
 **본인의** Steam 라이브러리를 차례로 처리하며, 실제로 게임을 실행하지 않고도 Steam이 각 게임의 플레이 시간을 집계하게 하는 GUI 기반의 작은 Windows 도구(Python + Tkinter)입니다.
 
-> ✅ **정식 안정판 v2.7.2 – Windows x64, macOS Apple Silicon (ARM64), Linux x86_64 및 Linux ARM64.** 4개 플랫폼용 네이티브 패키지(Windows `.exe`, macOS ARM64 `.dmg`, Linux `.tar.gz` + `.deb`), 로컬/Web API 라이브러리, 플레이 시간·도전 과제(7가지 정렬)·미니 브라우저 Free Packages 및 공유 폴더 `Documents/Steam Idle Automation`을 지원합니다.
+> ✅ **정식 안정판 v2.8.0 – Windows x64, macOS Apple Silicon (ARM64), Linux x86_64 및 Linux ARM64.** 4개 플랫폼용 네이티브 패키지(Windows `.exe`, macOS ARM64 `.dmg`, Linux `.tar.gz` + `.deb`), 로컬/Web API 라이브러리, 플레이 시간·도전 과제(7가지 정렬)·미니 브라우저 Free Packages 및 공유 폴더 `Documents/Steam Idle Automation`을 지원합니다.
+
+## 두 개의 독립 프로그램
+
+Steam Idle Automation은 따로 또는 나란히 설치·사용·업데이트할 수 있는 **두 개의 독립 프로그램**으로 제공됩니다:
+
+| | 🐍 **Python/Tkinter** | 🎯 **Flutter/Dart** |
+|---|---|---|
+| 이름 | Steam Idle Automation vX.X (Python/Tkinter) | Steam Idle Automation vX.X (Flutter/Dart) |
+| Windows | `…-Python-Tkinter-Setup.exe` / `…-Python-Tkinter-Portable.exe` | `…-Flutter-Dart-Setup.exe` / `…-Flutter-Dart-Portable.zip` |
+| macOS / Linux | `…-Python-Tkinter-macos-arm64.dmg`, `…-Python-Tkinter-linux-….tar.gz/.deb` | – |
+| 변경 내역 | [CHANGELOG-Python.md](CHANGELOG-Python.md) | [CHANGELOG-Flutter.md](CHANGELOG-Flutter.md) |
+
+모든 릴리스에는 공통 버전 번호로 두 프로그램이 함께 들어 있습니다. 각 프로그램은 스스로 업데이트를 확인하고, 자신의 변경 사항만 보여 주며, 자신의 Setup만 내려받습니다. 설정과 진행 상황(`문서/Steam Idle Automation`)은 공유됩니다.
 
 ## 제공할 기능
 

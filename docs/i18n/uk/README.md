@@ -6,7 +6,20 @@
 
 Невелика програма для Windows із графічним інтерфейсом (Python + Tkinter), яка проходить вашою **власною** бібліотекою Steam і змушує Steam зараховувати ігровий час для кожної гри — без справжнього запуску гри.
 
-> ✅ **Стабільний реліз v2.7.2 – Windows x64, macOS Apple Silicon (ARM64), Linux x86_64 та Linux ARM64.** Готові пакунки для всіх 4 платформ (Windows `.exe`, macOS ARM64 `.dmg`, Linux `.tar.gz` + `.deb`), локальна/API-бібліотека, час гри, досягнення (7 порядків), Free Packages із мінібраузером і спільна тека `Documents/Steam Idle Automation`.
+> ✅ **Стабільний реліз v2.8.0 – Windows x64, macOS Apple Silicon (ARM64), Linux x86_64 та Linux ARM64.** Готові пакунки для всіх 4 платформ (Windows `.exe`, macOS ARM64 `.dmg`, Linux `.tar.gz` + `.deb`), локальна/API-бібліотека, час гри, досягнення (7 порядків), Free Packages із мінібраузером і спільна тека `Documents/Steam Idle Automation`.
+
+## Дві самостійні програми
+
+Steam Idle Automation випускається як **дві незалежні програми**, які можна встановлювати, використовувати й оновлювати окремо або поруч:
+
+| | 🐍 **Python/Tkinter** | 🎯 **Flutter/Dart** |
+|---|---|---|
+| Назва | Steam Idle Automation vX.X (Python/Tkinter) | Steam Idle Automation vX.X (Flutter/Dart) |
+| Windows | `…-Python-Tkinter-Setup.exe` / `…-Python-Tkinter-Portable.exe` | `…-Flutter-Dart-Setup.exe` / `…-Flutter-Dart-Portable.zip` |
+| macOS / Linux | `…-Python-Tkinter-macos-arm64.dmg`, `…-Python-Tkinter-linux-….tar.gz/.deb` | – |
+| Журнал змін | [CHANGELOG-Python.md](CHANGELOG-Python.md) | [CHANGELOG-Flutter.md](CHANGELOG-Flutter.md) |
+
+Кожен реліз містить обидві програми зі спільним номером версії. Кожна програма сама перевіряє оновлення, показує лише свої зміни та завантажує лише свій Setup. Налаштування й прогрес (`Документи/Steam Idle Automation`) спільні.
 
 ## Що він робитиме
 

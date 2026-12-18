@@ -1,0 +1,96 @@
+# Dziennik zmian – Steam Idle Automation (Flutter/Dart)
+
+> 🌍 [English](../../../CHANGELOG-Flutter.md) · Polski
+
+Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. Wersja, której tu brakuje, nie zawiera zmian w tym programie.
+
+## [2.8.0] – 2026-12-18
+
+### Dodano – osobny program z własną nazwą, dziennikiem zmian i sprawdzaniem aktualizacji
+- **Jasna nazwa wszędzie:** tytuł okna, pasek boczny, *Aplikacje i funkcje* w Windows, menu Start i skrót na pulpicie pokazują *Steam Idle Automation v2.8.0 (Flutter/Dart)*. Stare skróty „(Flutter)” są zastępowane podczas aktualizacji.
+- **Własny dziennik zmian:** ten plik. Program Python/Tkinter ma własny (`CHANGELOG-Python.md`).
+- **Sprawdzanie aktualizacji:** przy starcie aplikacja szuka nowszego wydania i pokazuje tylko zmiany tego programu. *Aktualizuj teraz* pobiera i uruchamia własny Setup; przenośny ZIP otwiera stronę pobierania. Ustawienia › Motywy: przełącznik i przycisk *Szukaj aktualizacji teraz*.
+- **Nowe nazwy plików:** `…-Flutter-Dart-Setup.exe`, `…-Flutter-Dart-Portable.zip`.
+- **Testy:** 5 nowych testów (`updater_test.dart`), łącznie 48.
+
+## [2.7.2] – 2026-12-16
+
+### Naprawiono – czyste pakiety Windows, prawdziwe liczby osiągnięć i poprawny numer wersji
+- **Python i Flutter już się nie nadpisują:** oba instalatory używały tego samego AppId, folderu i nazwy skrótu; instalacja jednego zastępowała drugi, a skrót mógł uruchomić złą aplikację. Edycja Python ma teraz własny AppId, folder i skrót *Steam Idle Automation (Python)*; edycja Flutter instaluje się jako *Steam Idle Automation (Flutter)* i usuwa pozostałości Pythona ze swojego folderu.
+- **Jasne nazwy plików:** `…-Flutter-Setup.exe`, `…-Flutter-Portable.zip`, `…-Python-Setup.exe` i `…-Python-Portable.exe`.
+- **Liczby osiągnięć ładują się dla całej biblioteki:** aplikacja Flutter pytała Steam o każdą grę osobno (ok. 1800 zapytań naraz); Steam ograniczał większość i te gry zostawały *otwarte (?)*. Teraz pyta o 100 gier na zapytanie jak aplikacja Python, ponawia ograniczone zapytania z przerwą i rozpoznaje gry bez osiągnięć (serwery dedykowane, narzędzia).
+- **Poprawna wersja wszędzie:** tytuł okna i pasek boczny pokazywały na sztywno *v2.2* / *v2.3*; wersja pochodzi teraz z jednej stałej.
+- **Testy:** 2 nowe testy Flutter (`ach_counts_test.dart`), łącznie 43.
+
+## [2.7.1] – 2026-12-16
+
+### Naprawiono – przebieg osiągnięć zawieszał się na grze odrzucanej przez Steam
+- Jeśli Steam odmówi uruchomienia gry dla osiągnięć (np. *SteamAPI_InitFlat failed (code=1)*), aplikacja Flutter nie ponawia już tej gry w nieskończoność. Jest pomijana do końca przebiegu, kolejka przechodzi do następnej gry, a czytelny komunikat podaje typowe przyczyny (gra jest otwarta, wypożyczona przez Family Sharing lub brak licencji).
+
+## [2.6.0] – 2026-12-15
+
+### Dodano – aplikacja Flutter po angielsku i niemiecku z wyborem języka
+- **Wybór języka** w Ustawienia › Motywy: *Automatycznie (system)*, *Deutsch* lub *English*. Zmiana działa od razu, bez restartu, i jest zapisywana jako `language` w `config.json` (ten sam klucz co w aplikacji Python).
+- **Automatycznie** dopasowuje się do języka systemu jak aplikacja Python: system niemiecki → niemiecki, każdy inny język → angielski.
+- **Wszystko przetłumaczone:** około 430 tekstów – menu, przyciski, tabele, okna dialogowe, komunikaty, wiersze stanu, teksty objaśniające i okno zalet i wad. Statusy pakietów zapisane po niemiecku oraz komunikaty skanu sklepu też pokazują się w wybranym języku.
+- **Testy:** 6 nowych testów (`l10n_test.dart`), w tym cała aplikacja po angielsku na wszystkich kartach bez przepełnień i powrót do niemieckiego w ustawieniach.
+
+## [2.5.0] – 2026-12-15
+
+### Dodano – Flutter: menu prawego przycisku, pełna lista pominiętych, teksty objaśniające, własny folder danych i kolejność skanu sklepu
+- **Menu prawego przycisku** w tabelach czasu gry, osiągnięć i Free Packages: idluj teraz / zatrzymaj, odblokuj osiągnięcia teraz (z potwierdzeniem), wróć do kolejki, odbierz teraz, pomiń / przestań pomijać, otwórz stronę Steam, kopiuj AppID/SubID.
+- **Lista pominiętych jak w aplikacji Python:** kategorie (ręcznie, odrzucone, brak gry podstawowej, brak darmowego SubID, już posiadane), wyszukiwanie po nazwie/AppID/SubID, otwórz stronę Steam, odblokuj i **Ponów wszystkie odrzucone**.
+- **Teksty objaśniające:** aktywny tryb biblioteki (klucz API lub lokalny), okno **Zalety i wady** obu trybów, tekst na żywo dla trybu czasu gry (cel / na przebieg / bez końca) i podgląd tempa osiągnięć.
+- **Własny folder danych:** wybór lokalizacji (Dokumenty, AppData, Portable, **własny folder**) teraz naprawdę działa i jest wspólny z aplikacją Python (`location.json`). Przy zmianie kopiowane są konfiguracja, postęp, historia Free Packages i pamięć podręczna; oryginały zostają.
+- **Skan sklepu:** osobna kolejność (trafność, najnowsze, najlepiej oceniane) i opcjonalne hasło wyszukiwania (`free_search_term`, ten sam klucz co w aplikacji Python).
+- **Testy:** 8 nowych testów (`stage2_test.dart`) oraz kontrole interfejsu dla menu kontekstowego, listy pominiętych i okna zalet/wad.
+
+## [2.4.0] – 2026-12-15
+
+### Poprawiono – Flutter: ustawienia, które były tylko zapisywane, teraz naprawdę działają (pipeline, partia, przerwy, czuwanie, auto-odświeżanie, czyszczenie) + potwierdzenia, „Pokaż listę” i „Sprawdź sesję”
+- **Kolejka czasu gry działa dalej:** gdy gry się kończą, następne z kolejki startują automatycznie aż do opróżnienia kolejki (wcześniej przebieg mógł stanąć po pierwszej rundzie). Gry, które już osiągnęły cel, są oznaczane jako ukończone zamiast działać bez końca.
+- **„Czuwanie / czekaj na nowe gry”** jest teraz respektowane: włączone = czeka na nowe gry, wyłączone = przebieg kończy się, gdy wszystko gotowe.
+- **Auto-odświeżanie (min)** przeładowuje w tle bibliotekę Steam podczas przebiegu; nowe gry trafiają do kolejki, uruchomione gry nigdy nie są przerywane (także przy zapisywaniu ustawień).
+- **Automatyczne czyszczenie resztek Steam** działa teraz po zakończeniu przebiegu czasu gry lub osiągnięć.
+- **Pipeline Free Packages:** Odbierz → Przeładuj → Osiągnięcia → Czas gry → Pętla działa teraz według 5 przełączników; **Rozmiar partii** (0 = bez przerwy), **Przerwa między zapytaniami** i **Cooldown (min)** zastępują stałe wartości; linia informacyjna pokazuje powód i odliczanie między rundami.
+- **Potwierdzenia** przed odblokowaniem osiągnięć, zresetowaniem postępu, restartem Steam i zamknięciem aplikacji, gdy gry działają.
+- **„Pokaż listę”** (karty czasu gry i osiągnięć) pokazuje wszystkie otwarte gry z czasem gry/czasem działania lub otwartymi osiągnięciami oraz szacowany łączny czas.
+- **„Sprawdź sesję”** w ustawieniach Free Packages sprawdza, czy ciasteczka logowania Steam są nadal ważne.
+- **Testy:** 10 nowych testów (`run_control_test.dart`) oraz kontrole interfejsu dla okna listy i potwierdzenia.
+
+## [2.3.1] – 2026-12-15
+
+### Poprawiono – lista Free Packages: osiągnięcia, sortowanie, powód pauzy, nazwy, AppID i zaznaczenie
+- **Liczba osiągnięć zamiast kresek:** nieznane liczby są automatycznie uzupełniane w tle – z kluczem API przez szybkie zapytanie zbiorcze, bez klucza przez publiczny endpoint Steam dla każdej gry. Gry bez odpowiedzi są sprawdzane ponownie zamiast zapisywać fałszywe `0`. `…` = wczytywanie, `—` = naprawdę brak osiągnięć.
+- **Ścisłe sortowanie:** wszystkie 8 opcji sortuje dokładnie tak, jak wybrano (bez ukrytego „otwarte najpierw”); nazwy bez rozróżniania wielkości liter i bez początkowych cudzysłowów/symboli; nieznane liczby zawsze na końcu.
+- **Powód pauzy:** linia informacyjna nad listą wyjaśnia, dlaczego skan sklepu (limit HTTP 429, błąd serwera lub sieci) albo Auto-Claim (limit Steam ok. 50 nowych darmowych licencji na godzinę, wygasłe logowanie) jest wstrzymany – z odliczaniem.
+- **Czyste nazwy:** encje HTML takie jak `&amp;`, `&quot;` i `&#39;` są dekodowane i jednorazowo naprawiane w `free_cache.json`.
+- **Kolumna AppID i zaznaczenie:** nowa kolumna AppID (SubID w podpowiedzi); kliknięcie od razu zaznacza wiersz, dwuklik otwiera stronę w Steam Store, kliknięcie paska bocznego, górnego paska lub ustawień usuwa zaznaczenie.
+- **CI:** testy Flutter działają teraz także przy każdym pull requeście (końce linii źródeł Flutter z powrotem na LF).
+
+## [2.3.0] – 2026-12-15
+
+### Dodano – Statystyki na żywo Free Packages, filtry skanowania nad listą i 8 opcji sortowania
+- **Ustawienia skanowania i presety bezpośrednio nad listą Free Packages (`main.dart`, `free_packages.dart`):** Szybkie presety, 6 filtrów typów i 3 filtry funkcji w zwijanym pasku zapisywanym na żywo i przekazywanym do Steam Store.
+- **Statystyki i podsumowanie na żywo:** Klikalne karty KPI (**Załadowane**, **Otwarte**, **Dodane**, **Pominięte**, **ETA**), pasek postępu (`%` + faza) i zakładki statusu.
+- **8 opcji sortowania + podświetlenie wiersza:** Sortowanie na żywo (Osiągnięcia ↓/↑, Nazwa A–Z/Z–A, AppID ↓/↑, Status, Losowo + tasowanie), zapisane w `free_sort_by`.
+
+## [2.2.0] – 2026-12-15
+
+### Dodano – Pamięć podręczna okładek w Dokumentach, pełny dziennik debugowania, wszystkie ustawienia i instalator Windows Flutter
+- **Trwała pamięć podręczna okładek w `Documents/Steam Idle Automation/cover_cache/`:** 3 tryby (**Wyłączony** · **Tylko posiadane gry** · **Wszystkie z Darmowymi pakietami**), statystyki na żywo i przycisk **🔄 Odśwież zacięte obrazy**.
+- **Pełny 3-poziomowy dziennik debugowania (`debug_log.dart`):** globalne przechwytywanie awarii z maskowaniem sekretów, podsumowanie ustawień w nagłówku, przełącznik **DEBUG w oknie**, otwieranie folderu i kopiowanie.
+- **100 % ustawień ze starej aplikacji + automatyczny instalator Windows (`flutter-setup.exe`) i przenośny ZIP w GitHub Releases.**
+
+## [2.1.0] – 2026-12-15
+
+### 100 % parytetu funkcji i pełny zestaw testów regresyjnych dla Flutter + Dart
+- **Niezależne zatrzymywanie + ⏸ Standby + ostrzeżenie puli 32/32:** `stopOwner()` oddziela Czas gry od Osiągnięć, z automatycznym wybudzaniem po 2,5 s.
+- **Pełna obsługa lokalnych plików VDF bez klucza API (`appinfo.vdf`, `loginusers.vdf`, `localconfig.vdf`):** prawdziwe nazwy gier i lokalny czas gry.
+- **Wszystkie 7 sortowań Osiągnięć + kompletny silnik Darmowych pakietów + adaptacyjne ETA + 3-poziomowy dziennik debugowania + czyszczenie/restart Steam + zawsze ciemny pasek tytułu Win11:** losowa głęboka sonda + 3× auto-skip, import SubID ze SteamDB, odblokowywanie pominiętych, odświeżanie sesji 24h, maskowanie sekretów i 12 automatycznych testów regresyjnych.
+
+## [2.0.0] – 2026-12-15
+
+### Dodano – Natywna edycja desktopowa 100 % Flutter + Dart (`flutter_preview/`)
+- **Nowoczesny interfejs Flutter z 3 motywami przełączanymi na żywo:** **Steam Neon**, **Arcade Trophy** i **Minimal Studio**, kompaktowe tabele 38 px z dyskową pamięcią podręczną okładek Steam (`cover_cache.dart`), **MSI Afterburner OSD-Safe-Zone** oraz animacje tła wstrzymywane po zminimalizowaniu.
+- **Silnik Steam w 100 % w Dart (`steam_worker.exe`):** Natywny worker `dart:ffi` dla czasu gry i osiągnięć (`ISteamUserStats`) ze wspólną pulą 32 slotów, pełna biblioteka Steam Web API + `packageinfo.vdf` z rzeczywistymi statystykami osiągnięć, Darmowe pakiety ze skanowaniem na żywo, przesyłaniem w czasie rzeczywistym, logowaniem Mini-Browser CDP i czyszczeniem Steam.

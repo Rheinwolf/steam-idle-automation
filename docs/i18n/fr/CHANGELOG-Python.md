@@ -1,0 +1,378 @@
+# Journal des modifications – Steam Idle Automation (Python/Tkinter)
+
+> 🌍 [English](../../../CHANGELOG-Python.md) · Français
+
+Les deux programmes partagent un même numéro de version et sont publiés ensemble. Une version absente ici ne contient aucune modification de ce programme.
+
+## [2.8.0] – 2026-12-18
+
+### Ajouté – programme autonome avec son propre nom, son journal et sa vérification des mises à jour
+- **Nom clair partout :** titre de la fenêtre, *Applications et fonctionnalités* de Windows, menu Démarrer et raccourci du bureau affichent *Steam Idle Automation v2.8.0 (Python/Tkinter)*. Les anciens raccourcis « (Python) » sont remplacés lors de la mise à jour.
+- **Journal propre :** ce fichier. Le programme Flutter/Dart a le sien (`CHANGELOG-Flutter.md`).
+- **Vérification des mises à jour :** au démarrage, l'application cherche une version plus récente et n'affiche que les changements de ce programme. *Mettre à jour* télécharge et lance son propre Setup ; les copies portables ouvrent la page de téléchargement. Paramètres : *Rechercher une nouvelle version au démarrage* et *Rechercher les mises à jour*.
+- **Nouveaux noms de fichiers :** `…-Python-Tkinter-Setup.exe`, `…-Python-Tkinter-Portable.exe`, `…-Python-Tkinter-macos-arm64.dmg`, `…-Python-Tkinter-linux-….tar.gz/.deb`.
+- **Tests :** 7 nouveaux tests (`test_updater.py`), 161 au total.
+
+## [2.7.2] – 2026-12-16
+
+### Corrigé – paquets Windows propres, vrais nombres de succès et bon numéro de version
+- **Python et Flutter ne s'écrasent plus :** les deux installeurs Windows utilisaient le même AppId, le même dossier et le même nom de raccourci ; installer l'un remplaçait l'autre et le raccourci pouvait lancer la mauvaise app. L'édition Python a désormais son propre AppId, dossier et raccourci *Steam Idle Automation (Python)* ; l'édition Flutter s'installe en *Steam Idle Automation (Flutter)* et supprime les restes Python de son dossier.
+- **Noms de fichiers clairs :** `…-Flutter-Setup.exe`, `…-Flutter-Portable.zip`, `…-Python-Setup.exe` et `…-Python-Portable.exe`.
+- **Les nombres de succès se chargent pour toute la bibliothèque :** l'app Flutter interrogeait Steam jeu par jeu (environ 1 800 requêtes à la fois) ; Steam en limitait la plupart et ces jeux restaient *ouvert (?)*. Elle demande maintenant 100 jeux par requête comme l'app Python, réessaie les requêtes limitées avec pause, et reconnaît les jeux sans succès (serveurs dédiés, outils).
+- **Bonne version partout :** le titre de la fenêtre et la barre latérale affichaient *v2.2* / *v2.3* en dur ; la version vient désormais d'une seule constante.
+- **Tests :** 2 nouveaux tests Flutter (`ach_counts_test.dart`), 43 au total.
+
+## [2.7.0] – 2026-12-15
+
+### Ajouté – App Python : ordre de la liste, onglets d'état et tuiles cliquables pour les Free Packages
+- **Ordre de la liste** avec les mêmes 8 choix que l'app Flutter : succès (le plus/le moins d'abord), nom A–Z / Z–A, AppID (plus récent/plus ancien d'abord), état et aléatoire. Il ne trie que ce qui est déjà chargé – aucun nouveau scan du Store.
+- **Onglets d'état** au-dessus du tableau Free Packages : *Tous*, *Ouverts*, *Ajoutés* et *Ignorés*, chacun avec son nombre.
+- **Tuiles cliquables :** *Résultats* affiche tout, *Ajoutés* va aux paquets ajoutés, *Temps restant* aux paquets ouverts.
+- **Ordre de scan du Store séparé** (pertinence, plus récents, meilleures évaluations), enregistré sous `free_store_sort_by`. Les anciens réglages sont repris automatiquement, les deux apps lisent donc `free_sort_by` de la même façon (ordre de la liste).
+- **L'enregistrement conserve les réglages de l'autre app :** l'app Python ne supprime plus les clés que seule l'app Flutter connaît en enregistrant `config.json`.
+- **Tests :** 8 nouveaux tests (`test_free_view.py`), 154 tests Python au total.
+
+## [1.2.1] – 2026-12-14
+
+### Corrections
+- **Clic traversant sur la fenêtre maximisée derrière lors de la fermeture (X) sous Windows 10/11 HiDPI et multi-écrans (`src/steam_idle/app.py`) :**
+  - Activation de **Per-Monitor V2 DPI Awareness** natif de Windows avant `tk.Tk()` et mise à l'échelle de la géométrie et des hauteurs de lignes (`get_ui_scale()`), corrigeant le bug de hit-test Windows 10/11 en coin supérieur droit où le clic sur **X** pouvait fermer la fenêtre maximisée derrière (ex. le navigateur), tout en rendant l'interface nette en 4K.
+  - Garde de réentrance (`_closing`) et `root.destroy()` différé de 50 ms dans `on_close()` afin que Windows termine proprement `WM_NCLBUTTONUP` avant de fermer la fenêtre.
+
+## [1.2.0] – 2026-12-14
+
+### Ajouts et améliorations
+- **Transmission en temps réel des Paquets gratuits vers Temps de jeu et Succès (`src/steam_idle/app.py`, `src/steam_idle/i18n.py`) :**
+  - Chaque paquet réclamé avec succès par le thread **🎁 Free Packages** (pipeline continu, sonde de fin de cooldown anticipée ou ajout individuel par clic droit) est poussé **immédiatement en temps réel (0 ms)** dans les listes, compteurs et ETA de **⏱ Playtime** et **🏆 Achievements**, même à l'arrêt et sans attendre le cache de l'API Web Steam.
+  - Les planificateurs actifs reçoivent le jeu directement dans leurs files en direct (en respectant l'ordre actif des Succès), tandis que les planificateurs en **⏸ Standby** se réveillent automatiquement après un court délai de 2,5 s pour laisser le client Steam local enregistrer la licence.
+  - `_merge_live_library()` préserve les jeux ajoutés en temps réel face aux retards de l'API Web Steam, et les imports par SubID uniquement planifient une synchronisation en arrière-plan.
+
+## [1.1.0] – 2026-12-14
+
+### Ajouté & Amélioré
+- **Barre de titre Windows 10/11 sombre même sans focus (`src/steam_idle/app.py`) :** Attributs DWM natifs (`DWMWA_USE_IMMERSIVE_DARK_MODE`, `DWMWA_CAPTION_COLOR = #171a21`) sur la fenêtre principale et tous les dialogues.
+- **Menus déroulants propres sans surlignage bleu persistant (`src/steam_idle/app.py`) :** Couleurs de sélection `TCombobox` harmonisées et désélection automatique après choix.
+- **Démarrage / ajout individuel par clic droit dans les 3 modes (`app.py`, `scheduler.py`) :** **⏱ Temps de jeu** (*Lancer ce jeu maintenant*), **🏆 Succès** (*Débloquer les succès de ce jeu maintenant*) et **🎁 Free Packages** (*Ajouter ce paquet maintenant*).
+
+## [1.0.0] – 2026-12-14
+
+### Ajouté – Première version stable multiplateforme (Windows x64, macOS Apple Silicon ARM64, Linux x86_64 & ARM64)
+- **Prise en charge complète de macOS Apple Silicon (ARM64) et Linux (x86_64 + ARM64) :**
+  - **Détection Steamworks multiplateforme (`steamworks.py`) :** détecte et valide automatiquement `steam_api64.dll` (Windows PE64), `libsteam_api.dylib` (macOS Mach-O `arm64` / Universal2, y compris dans les bundles `.app`/`.bundle`) et `libsteam_api.so` (Linux ELF64 `x86_64` & `aarch64`).
+  - **Dossiers Steam, configuration, nettoyage et connexion (`library.py`, `config.py`, `cleanup.py`, `steam_login.py`) :** détection automatique de Steam sur macOS (`~/Library/Application Support/Steam`) et Linux (natif, Flatpak et Snap), redémarrage de Steam sur macOS/Linux et nettoyage POSIX du mini-navigateur.
+  - **Finition UI macOS & Linux (`virtual_table.py`, `app.py`, `start.sh`) :** clic droit macOS (`<Button-2>` / `Ctrl+Clic`), défilement trackpad macOS & X11 Linux, icône PNG et lanceur `start.sh`.
+- **Empaquetage multiplateforme & CI 4 OS :** génération d'icônes `.ico`/`.png`/`.icns` et publication automatique de **8 fichiers** : Windows (`.exe` portable & installateur), macOS ARM64 (`.dmg`), Linux x86_64 & ARM64 (`.tar.gz` + `install.sh` et `.deb`), archive source et paquet GHCR.
+
+## [0.27.1] – 2026-12-14
+
+### Corrigé
+- **Synchronisation exacte 1:1 entre le tableau Succès et la file de démarrage (plus de saut au lancement) (`src/steam_idle/progress.py`, `src/steam_idle/app.py`) :**
+  - Auparavant, les jeux déjà présents dans `achievements_done.json` mais ayant encore des succès protégés/DLC apparaissaient en haut comme **`○ ouvert`** avant le démarrage, puis étaient ignorés au lancement, faisant brusquement basculer la liste.
+  - Ces titres disposent désormais de leur propre statut **`✔ vérifié (protégé)`** (`ROW_CHECKED`) sous les vrais jeux ouverts, afin que l'ordre affiché corresponde exactement à la file de démarrage.
+- **Menu contextuel clic droit dans le tableau (`src/steam_idle/app.py`, `src/steam_idle/scheduler.py`) :**
+  - Un clic droit sur un jeu vérifié/terminé dans **🏆 Succès** propose **↻ Revérifier les succès** (avec remise en file en direct), en plus d'ouvrir la page Steam et de copier l'AppID.
+
+## [0.27.0] – 2026-12-14
+
+### Ajouté
+- **Ordre configurable pour l'aperçu et le déblocage des succès (`src/steam_idle/config.py`, `src/steam_idle/scheduler.py`, `src/steam_idle/progress.py`, `src/steam_idle/app.py`) :**
+  - Nouveau menu déroulant **Ordre** juste au-dessus du tableau **🏆 Succès** (synchronisé dans **Paramètres → Extras**), enregistré sous `achievements_order` dans `config.json`, avec **7 modes de tri** :
+    - **📈 Progression (les plus proches de 100 %)** *(par défaut)*
+    - **🏆 Plus grand nombre de succès d'abord (du plus grand au plus petit)**
+    - **🏆 Plus petit nombre de succès d'abord (du plus petit au plus grand)**
+    - **🎯 Plus grand nombre de succès restants d'abord**
+    - **🔤 Nom (A → Z)** et **🔤 Nom (Z → A)**
+    - **🎲 Aléatoire** – ordre stable lors des rafraîchissements avec bouton **🔀 Remélanger**
+  - **Réorganisation en direct et synchronisation exacte :** Changer l'ordre met immédiatement à jour le tableau, l'aperçu et toute file de succès **en cours d'exécution** (`Scheduler.reorder_pending`) sans interrompre les jeux actifs.
+
+## [0.26.2] – 2026-12-14
+
+### Corrigé
+- **Les sondes aléatoires et de cooldown échouées retournent immédiatement à leur position d'origine (plus de lignes vertes bloquées) (`src/steam_idle/freepackages.py`, `src/steam_idle/app.py`) :**
+  - Auparavant, les sondes aléatoires de `run_deep_sanity_probe()` passaient en `CLAIM_CLAIMING` (épinglées en haut en vert) sans réinitialiser leur état en cas d'échec, accumulant des lignes bloquées en haut de la liste.
+  - Les sondes aléatoires échouées (`CLAIM_ERROR` / `CLAIM_RATE_LIMITED`) et les sondes de cooldown en arrière-plan réémettent désormais immédiatement `waiting`, renvoyant chaque paquet à son rang trié d'origine (`○ En attente`).
+  - Suppression d'une condition de concurrence entre le thread worker et l'interface dans `_upsert_free_row(..., update_state=False)`, et nettoyage automatique des états `CLAIM_CHECKING` / `CLAIM_CLAIMING` restants au redémarrage après cooldown ou à l'arrêt.
+- **Couleurs d'état plus claires dans le tableau Free Packages (`src/steam_idle/app.py`) :**
+  - **Ambre (`#f0b429`)** indique désormais les requêtes en cours (`⏳ Vérification…` / `▶ Ajout…`), tandis que le **Vert (`#a4d007`)** est réservé exclusivement aux paquets **réellement ajoutés** (`✔ Ajouté`).
+
+## [0.26.1] – 2026-12-14
+
+### Amélioré
+- **Test aléatoire sur tout le catalogue contre les blocs de 3+ paquets bloqués (`src/steam_idle/freepackages.py`, `src/steam_idle/app.py`) :**
+  - Avant de déclarer un cooldown après 3 rejets `HTTP 500` consécutifs, teste jusqu’à **2 nouveaux paquets tirés au hasard dans tout le catalogue** (si l’un réussit, aucun cooldown n’est actif et les 3 paquets bloqués avancent vers leur exclusion auto 3×) ; les sondes de cooldown piochent aussi au hasard.
+
+## [0.26.0] – 2026-12-14
+
+### Ajouté
+- **Menu contextuel clic droit pour ignorer manuellement un paquet (`src/steam_idle/app.py`, `src/steam_idle/virtual_table.py`) :**
+  - Clic droit sur n’importe quelle ligne de **🎁 Free Packages** pour **⏭ Ignorer le paquet** (ou annuler), ouvrir la page Steam ou copier AppID/SubID ; prend effet en direct même pendant un cooldown et s’affiche sous **👤 Ignoré manuellement** dans **`X ignorés ↗`**.
+
+## [0.25.1] – 2026-12-14
+
+### Amélioré
+- **Barres de défilement toujours visibles, plus grandes et très contrastées (`src/steam_idle/virtual_table.py`, `src/steam_idle/app.py`) :**
+  - Hauteur minimale de 10 % pour le curseur même sur 25 000–100 000+ lignes, largeur permanente d’environ 19 px bleu acier avec stries de préhension, ancrage prioritaire à droite sans rognage et remplacement de la barre masquable de l’onglet **📜 Journal**.
+
+## [0.25.0] – 2026-12-14
+
+### Ajouté
+- **Ignorer automatiquement les paquets gratuits bloqués après 3 rejets confirmés (`src/steam_idle/freepackages.py`) :**
+  - Si un paquet individuel échoue 3 fois hors cooldown réel (confirmé par un autre ajout réussi, ex. restriction régionale `HTTP 500`, réglable dans **Paramètres → Free Packages**), il est automatiquement ignoré et les sondes de cooldown tournent pour éviter tout blocage.
+- **Lien cliquable « X ignorés ↗ » sous « Ajoutés » (`src/steam_idle/app.py`) :**
+  - Ouvre la liste détaillée de tous les paquets ignorés avec raison, catégorie, recherche, double-clic vers Steam et boutons **↻ Réessayer**.
+
+## [0.24.0] – 2026-12-14
+
+### Ajouté
+- **Journal de débogage continu configurable (`src/steam_idle/debug_log.py`) :**
+  - **Trois niveaux de journalisation** réglables dans **Paramètres → Extras** et directement dans l’onglet **📜 Journal** (`off` aucun fichier, `important` par défaut pour les événements importants/erreurs, et `all` pour une trace complète de tous les sous-systèmes incluant `worker --debug`, HTTP, CDP, pool 32 emplacements et exceptions non capturées).
+  - **Fichier unique continu avec lignes vides à chaque redémarrage :** Chaque lancement ajoute **3 lignes vides** suivies d’une bannière de session dans `steam_idle.log` sans jamais écraser l’historique.
+  - **Masquage automatique des secrets** (clé API, `sessionid`, `steamLoginSecure`) et barre d’outils enrichie dans **📜 Journal** (ouvrir le fichier/dossier, afficher les détails debug en direct, taille du fichier, effacer).
+
+## [0.23.1] – 2026-12-14
+
+### Corrigé
+- **Capture des cookies du Mini-Navigateur avec Microsoft Edge sous Windows 11 (`src/steam_idle/steam_login.py`) :**
+  - Corrige l’annulation prématurée causée par le relanceur compat-layer d’Edge (`--edge-skip-compat-layer-relaunch`), suit l’état via CDP, ferme proprement avec `Browser.close` (zéro processus orphelin) et redirige vers l’accueil Steam Store plutôt que `/account/licenses/`.
+
+## [0.23.0] – 2026-12-14
+
+### Ajouté
+- **Mini-navigateur de connexion Steam intégré & renouvellement auto 24 h (`src/steam_idle/steam_login.py`) :**
+  - **Bouton en un clic `🌐 Steam Login`** dans **🎁 Free Packages** et **Paramètres** – plus besoin de copier `sessionid` et `steamLoginSecure` manuellement via F12 !
+  - Ouvre une fenêtre mini-navigateur sans barre d’outils (Edge/Chrome/Brave) sur `store.steampowered.com/login/` avec profil isolé (`steam_login_profile`), récupère et vérifie automatiquement les deux cookies puis ferme la fenêtre.
+  - **Renouvellement automatique nocturne 24 h :** Avec « Se souvenir de moi » coché, la pipeline renouvelle silencieusement les cookies expirés en arrière-plan (`--headless=new`). Bouton **✖ Supprimer le profil de connexion** inclus.
+
+## [0.22.0] – 2026-12-14
+
+### Ajouté
+- **Surlignage de ligne au clic et double-clic vers la page Steam (`VirtualTable`) :**
+  - Cliquer sur une ligne dans **🎁 Free Packages**, **⏱ Temps de jeu** ou **🏆 Succès** la surligne de gauche à droite (`#2e5c8a`) tout en suivant l’élément lors du défilement ou du tri en direct.
+  - Double-cliquer (ou `Entrée`) ouvre directement la page Steam Store correspondante (`/app/<appid>/` ou `/sub/<subid>/`).
+
+### Corrigé
+- **Crash `UnicodeEncodeError: 'charmap'` du worker dans l’`.exe` (`entry.py` & `worker.py`) :** Force UTF-8 (`errors="replace"`) sur `stdout`/`stderr` pour que les succès avec caractères Unicode/émojis ne fassent plus planter le worker.
+- **Couverture complète à 100 % du scan Free Packages :** Utilise le tri déterministe `Released_DESC` pour éviter les 15–35 % de doublons de pagination du tri Pertinence et met à niveau les anciens caches incomplets automatiquement.
+- **Expiration de session non bloquante la nuit & renouvellement auto de `sessionid` :** Re-vérifie `verify_session()` avant d’abandonner et affiche un avertissement intégré sans figer l’interface.
+
+## [0.21.0] – 2026-12-14
+
+### Corrigé
+- **Le scan Free Packages ne s’arrête plus après quelques milliers d’éléments (`src/steam_idle/freepackages.py`) :**
+  - **Reprise automatique après `HTTP 429` avec compte à rebours :** Sauvegarde immédiate du cache, cadence adaptative (`0,4 s` de base), attente patiente de la limite Steam (`15 s → 30 s → 60 s …`) avec compte à rebours en direct et reprise automatique jusqu’à 100 %.
+  - **Récupération des erreurs `5xx`, `IncompleteRead` et pages vides :** Capture `http.client.HTTPException`, réessaie automatiquement les erreurs réseau/JSON transitoires ainsi que les pages vides en milieu de catalogue, sans jamais couper le scan silencieusement.
+
+## [0.20.0] – 2026-12-14
+
+### Ajouté
+- **Actualisation automatique (au démarrage et en cours) + Mode Veille / Pause pour nouveaux jeux :**
+  - **Bibliothèque fraîche au démarrage :** Cliquer sur **▶ Démarrer** dans **⏱ Temps de jeu** ou **🏆 Succès** recharge toujours votre bibliothèque Steam (y compris l’avancement exact des succès).
+  - **Actualisation périodique en direct (`auto_refresh_minutes`, défaut `3 min`, `0 = désactivé`) :** Pendant l’exécution ou en veille, la bibliothèque s’actualise en arrière-plan et ajoute immédiatement les nouveaux jeux aux files actives.
+  - **Réveil instantané via Free Packages :** Lorsque **🎁 Free Packages** réclame de nouveaux jeux, une actualisation automatique réveille aussitôt **🏆 Succès** et **⏱ Temps de jeu**.
+  - **Mode Veille / Pause (`watch_for_new_games`, activé par défaut) :** Une fois les jeux ouverts terminés, le mode passe en **⏸ Veille** (badge ambre + compte à rebours) en attendant de nouveaux jeux jusqu’à un **■ Stop** manuel. **Recharger** fonctionne aussi en direct.
+
+## [0.19.0] – 2026-12-14
+
+### Ajouté
+- **Tableaux virtualisés complets (`src/steam_idle/virtual_table.py`) – TOUS les paquets défilables à 60 FPS :**
+  - **🎁 Free Packages :** Suppression totale de l’ancienne limite d’affichage de 450 lignes. Chaque paquet chargé et importé (10 000–66 000+ entrées) figure désormais dans la liste défilable – Actifs → tous En attente → tous Ajoutés/Ignorés → tous Déjà possédés – avec une nouvelle colonne de rang **`#`** et un indicateur de plage visible en direct.
+  - **⏱ Temps de jeu & 🏆 Succès :** Le tableau principal de la bibliothèque utilise également `VirtualTable` pour rester fluide même au-delà de 10 000 titres.
+  - **Mise en cache de la propriété locale :** La lecture de `packageinfo.vdf` est mise en cache 30 s afin que le streaming en direct de 66 000+ paquets ne bloque jamais l’interface.
+
+## [0.18.0] – 2026-12-14
+
+### Ajouté
+- **ETA adaptative dans les 3 modes (`eta.py` + `eta_stats.json`) :**
+  - **⏱ Temps de jeu :** Durée restante et date/heure de fin estimée avant et pendant l'exécution, en tenant compte du pool de 32 emplacements (ou `∞` en mode infini).
+  - **🏆 Succès :** Calcule l'ETA à partir des succès restants, du délai configuré et du temps réel appris par jeu (`approx.` → `apprentissage` → `précis`).
+  - **🎁 Free Packages :** Carte **ETA** dédiée avec estimation initiale, protection contre le pic des 90 premières secondes et apprentissage du rythme sur plusieurs jours enregistré dans `eta_stats.json` + ETA de scan en direct.
+
+## [0.17.0] – 2026-12-13
+
+### Ajouté
+- **Pool partagé de 32 emplacements (`SteamSlotPool`) et démarrage/arrêt indépendants :** **⏱ Temps de jeu**, **🏆 Succès** et **🎁 Free Packages** se pilotent séparément, avec avertissement en direct à `32 / 32` indiquant que les jeux réels supplémentaires n'enregistreront plus de temps de jeu.
+- **Heures max par session `0 = désactivé` et mode infini (`∞`) :** À `0`, seul l'objectif d'heures s'applique ; avec les deux à `0`, l'exécution continue indéfiniment jusqu'à l'arrêt manuel (avec avertissement clair).
+- **Flux en direct de TOUS les Free Packages + cache disque (`free_cache.json`) :** Plus de limite à 250 ni de `x/50` : charge et trie en temps réel tous les paquets dans le tableau tout en les mettant en cache dans Documents.
+
+### Modifié
+- **Suppression de l'ancienne case « Débloquer les succès » dans Extras :** Temps de jeu et Succès sont désormais totalement indépendants.
+
+## [0.16.0] – 2026-12-13
+
+### Ajouté
+- **Test automatique de fin de cooldown (`free_cooldown_probe_enabled`, toutes les 60 s par défaut) :**
+  - Teste régulièrement le premier paquet refusé pendant la fenêtre glissante de 50/heure de Steam afin de reprendre dès qu'un créneau se libère, sans attendre inutilement 61 minutes.
+- **Reprise depuis le début sans perte après cooldown :** Tous les jeux refusés à cause du cooldown sont conservés et relancés depuis le haut de la liste par ordre décroissant de succès.
+
+### Modifié
+- **🎁 Free Packages intégré dans Vue d'ensemble (`⏱` / `🏆` / `🎁`) :** Vue globale et filtres plus compacts ; la session web et les réglages du pipeline sont déplacés dans **Paramètres** (avec raccourci **⚙ Session & Pipeline**).
+
+## [0.15.0] – 2026-12-13
+
+### Ajouté
+- **Vue en direct détaillée dans 🎁 Free Packages :** tableau coloré de 6 colonnes avec raison/détail par jeu, barre de progression et bandeau de cooldown.
+- **Tri `🏆 Plus de succès d'abord` :** récupère le nombre exact de succès des jeux gratuits et les classe par ordre décroissant.
+- **Bouton ✔ Tester la session :** vérifie `sessionid` et `steamLoginSecure` sur `store.steampowered.com/account/licenses/`.
+
+### Corrigé
+- **Session réelle avec `CookieJar` :** corrige la boucle de redirection 302 empêchant de résoudre `AddFreeLicense(subid)`.
+- **Détection fiable du cooldown (50/h) :** reconnaît HTTP 429, codes 53/84, messages de limite et 3 refus consécutifs sans bloquer les jeux dans `claimed_free.json`.
+
+## [0.14.0] – 2026-12-13
+
+### Ajouté
+- **Onglet 🎁 Free Packages & Pipeline auto (tourne en arrière-plan sans jamais se mettre en pause comme un onglet navigateur) :**
+  - Recherche détaillée sur le magasin Steam avec préréglages (**TOUS**, **Tous sans démos**, **Sans démos + succès**, **Jeux + succès**), filtres par type, succès/cartes, mot-clé et aperçu en direct.
+  - Import de listes/scripts **SteamDB** (`steamdb.info/freepackages/`) en ignorant instantanément les paquets déjà possédés via `packageinfo.vdf`.
+  - Enchaîne **1. Ajout des Free Packages (limite 50/h + cooldown auto) → 2. Rechargement de la bibliothèque → 3. Succès → 4. Temps de jeu** avec boucle continue optionnelle ; cookies conservés uniquement en RAM par défaut.
+
+## [0.13.0] – 2026-12-13
+
+### Ajouté
+- **Nettoyage automatique des résidus Steam (`cleanup_steam_leftovers`, activé par défaut) :** supprime après chaque jeu non installé le dossier vide `steamapps/shadercache/<appid>` (0 fichier) et la clé de registre orpheline `HKCU\Software\Valve\Steam\Apps\<appid>`, sans jamais toucher aux jeux réellement installés.
+- **Boutons de maintenance dans les Paramètres :** **🧹 Nettoyer les résidus Steam maintenant** et **🔄 Redémarrer Steam** (redémarrage propre sans déconnexion pour réinitialiser l'affichage temporaire « installé »).
+- Info-bulle claire dans l'interface et le journal expliquant que ces jeux occupent 0 octet et redeviennent « non installés » dès le redémarrage de Steam.
+
+### Modifié
+- Les workers ne définissent plus `SteamOverlayGameId` afin d'éviter le déclenchement inutile de l'overlay Steam.
+
+## [0.12.0] – 2026-12-13
+
+### Ajouté
+- **Clé API et SteamID64 optionnels (prêt à l'emploi sans configuration) :**
+  - Sans clé Steam Web API, l'application détecte automatiquement le compte actif dans `config/loginusers.vdf` (ou `userdata/`), charge la bibliothèque depuis le client Steam local et lit les succès en cache dans `appcache/stats/*.bin` en moins d'une seconde.
+  - Avec une clé API, le **mode hybride** (Web API + cache local) reste actif pour les temps de jeu cloud multi-appareils et le décompte complet des succès.
+- Indicateur de **Mode actif**, fenêtre **ℹ️ Avantages et inconvénients** dans les Paramètres et tableau comparatif dans `README.md`.
+
+### Modifié
+- Le premier lancement ne force plus l'onglet Paramètres en l'absence de clé API : la bibliothèque locale se charge immédiatement.
+
+## [0.11.0] – 2026-12-13
+
+### Ajouté
+- Réglage distinct **Jeux simultanés (1–32)** pour le mode succès (`achievements_max_parallel`, par défaut : **1**), totalement indépendant de la limite du mode temps de jeu.
+- L'aperçu en direct, la boîte de confirmation et la carte **En cours** reflètent désormais cette limite dédiée aux succès.
+
+## [0.10.1] – 2026-12-13
+
+### Corrigé
+- Cliquer sur **Démarrer (Start)** dans la vue **🏆 Succès** lance désormais directement le mode succès (au lieu de revenir au temps de jeu) et le libellé du bouton s'adapte automatiquement.
+- Ajout d'un aperçu en direct sous **Paramètres → Cadence des succès** pour distinguer clairement `Max. par jeu (0 = tous)` et `Délai (sec.)`.
+- Le mode temps de jeu avec succès activés ignore désormais les jeux sans succès restants et les succès protégés côté serveur ne bloquent plus indéfiniment la complétion.
+
+## [0.10.0] – 2026-12-13
+
+### Ajouté
+- **Vue d'ensemble complète des succès** aux côtés du temps de jeu, avec bascule directe (**⏱ Temps de jeu** | **🏆 Succès**) :
+  - Affiche toute votre bibliothèque (en cours, succès restants, terminés à 100 %, sans succès, exclus et filtrés) avec `débloqués / total`, barre de progression par jeu et statut.
+  - Barre de progression globale des succès chargée en arrière-plan via l'API par lots de Steam (`GetTopAchievementsForGames`), avec mise à jour en direct à chaque déblocage.
+- **Afficher la liste** s'adapte désormais au mode actif (file d'attente de temps de jeu ou jeux avec succès restants).
+
+### Modifié
+- **🏆 Succès uniquement** ignore automatiquement les jeux déjà à 100 % (et ceux avec 0 succès) sans lancer de processus inutiles et bascule la vue sur **🏆 Succès**.
+
+## [0.9.0] – 2026-12-13
+
+### Ajouté
+- Cadence réglable des succès (en mode **Succès uniquement** comme en mode temps de jeu) :
+  - **Max. par jeu** (`--achievements-max`, `0 = tous`) : limite le nombre de succès débloqués par jeu lors d'une session ; un jeu avec des succès restants n'est pas marqué terminé dans `achievements_done.json`.
+  - **Délai (sec.)** (`--achievements-delay`, `0 = immédiat`) : attend le nombre de secondes choisi entre chaque succès et appelle `StoreStats()` après chaque déblocage pour des horodatages distincts, tout en réagissant immédiatement à l'arrêt.
+- **Dossier de données** partagé et sélectionnable dans les Paramètres (par défaut : `Documents\Steam Idle Automation`, commun à l'installateur, au `.exe` portable et aux sources), avec les options **Documents (partagé)**, **À côté du programme (portable)**, **AppData** et **Dossier personnalisé…** (boutons **Parcourir** et **Ouvrir**) ainsi que l'importation automatique au premier lancement.
+
+### Modifié
+- L'onglet Paramètres est désormais défilable afin que les boutons Enregistrer et Réinitialiser restent accessibles sur petit écran ou fort DPI.
+
+## [0.8.2] – 2026-12-13
+
+### Corrigé
+- Les succès fonctionnent désormais aussi avec les `steam_api64.dll` du SDK 1.35–1.49 qui n'exportent ni `SteamAPI_SteamUserStats_v011` ni `SteamUserStats()` : le wrapper récupère `ISteamUserStats` via `SteamClient()` → `SteamAPI_ISteamClient_GetISteamUserStats` avec la version d'ABI exacte déduite des exports de la DLL.
+- `load_stats()` attend désormais que l'état réel des succès de l'utilisateur soit reçu de Steam (et pas seulement le nombre), réessaie `StoreStats()` une fois si nécessaire et ignore les très anciennes DLL sans API plate lors de la détection automatique.
+
+## [0.8.1] – 2026-12-13
+
+### Corrigé
+- Le workflow de publication Windows exécute désormais le test rapide des exécutables via `python packaging/build.py --smoke-test` (`subprocess.run`) au lieu de PowerShell, garantissant le téléversement fiable du `.exe` portable et de l'installateur `Setup.exe` dans les releases GitHub.
+
+## [0.8.0] – 2026-12-13
+
+### Ajouté
+- Lecteur local du cache du client Steam (`appcache/appinfo.vdf`, `appcache/packageinfo.vdf` et `userdata/<id>/config/localconfig.vdf`) : détecte les licences gratuites, les jeux jamais lancés ou peu joués et les applications/outils possédés que l'API Web Steam omet, avec leur vrai temps de jeu local et leurs infos de succès.
+- Exécutables Windows prêts à l'emploi – plus besoin d'installer Python :
+  - **Portable** (`SteamIdleAutomation-v0.8.0-portable.exe`) : un seul `.exe` autonome qui enregistre réglages, progression et journal juste à côté de lui.
+  - **Installateur** (`SteamIdleAutomation-v0.8.0-setup.exe`) : installateur Inno Setup avec raccourci dans le menu Démarrer, icône Bureau optionnelle, désinstallateur et données utilisateur stockées dans `%APPDATA%\Steam Idle Automation`.
+- Détection automatique de `steam_api64.dll` dans vos jeux Steam installés (en privilégiant une DLL 64 bits moderne avec prise en charge des succès ; une DLL placée manuellement à côté du programme reste prioritaire).
+- Icône d'application (`assets/icon.ico`), script de compilation local (`packaging/build.py`) et builds Windows automatiques dans GitHub Actions.
+
+### Modifié
+- Les exécutables empaquetés lancent les processus d'arrière-plan via `--worker` au lieu de `python -m steam_idle.worker`.
+- Le résumé de la bibliothèque dans le journal compte désormais toutes les applications et outils détectés localement, pas uniquement ceux installés.
+
+## [0.7.0] – 2026-12-13
+
+### Ajouté
+- Plus de sources : licences gratuites (`include_free_sub`), titres non encore vérifiés par Valve, toutes les applis/outils/logiciels installés dans un dossier de bibliothèque Steam et vos propres AppID.
+- Filtres dans la vue d'ensemble : Jeux, Gratuit, Applis & outils, AppID perso, plus une recherche par nom. Seuls les titres qui passent les filtres sont lancés.
+- Bouton 🔄 Recharger ; la bibliothèque se charge automatiquement à l'ouverture de la fenêtre.
+
+### Modifié
+- La vue d'ensemble affiche toujours toute la bibliothèque : type, heures (jouées / cible), progression en pourcentage et statut (en cours, en attente, ouvert, terminé, exclu, filtré) pour chaque titre. Les titres en cours sont en tête.
+- La barre de progression globale couvre désormais toute la bibliothèque (les titres exclus et filtrés ne comptent pas).
+
+### Corrigé
+- Un message d'erreur lors du chargement de la bibliothèque pouvait faire planter la fenêtre au lieu de s'afficher.
+
+## [0.6.0] – 2026-12-13
+
+### Ajouté
+- Bouton « 🏆 Succès uniquement » : débloque tous les succès de chaque jeu qui en possède, sans accumuler de temps de jeu. Chaque jeu n'est ouvert que quelques secondes, jusqu'au nombre choisi en parallèle. La liste d'exclusion reste active ; les jeux sans succès sont ignorés.
+- Fichier de progression séparé `achievements_done.json` ; la liste des jeux terminés affiche les succès débloqués par jeu et le journal le total de la session.
+- Option du worker `--achievements-only`.
+
+## [0.5.0] – 2026-12-13
+
+### Modifié
+- « Ignorer au-delà de » devient le **temps de jeu cible** : chaque jeu ne tourne que jusqu'à dépasser légèrement la cible (+6 minutes de marge), p. ex. 12,5 h jouées et cible 13 h → 0,6 h. « Heures par jeu » est désormais la limite pour une session.
+- La file commence par les jeux les plus proches de la cible. La liste affiche la durée de chaque jeu, et l'estimation du temps restant utilise la durée propre à chaque jeu.
+- Un jeu interrompu par la limite n'est pas marqué comme terminé et reprend à la session suivante.
+
+## [0.4.0] – 2026-12-13
+
+### Ajouté
+- Vue d'ensemble en direct : tableau des jeux en cours avec statut, durée écoulée, temps restant et barre de progression ; cartes pour en cours, en attente, terminés et temps restant total ; barre de progression globale ; listes « À suivre » et « Terminés pendant cette session ».
+- Design sombre moderne avec onglets (Vue d'ensemble, Paramètres, Journal).
+
+### Modifié
+- Les paramètres sont regroupés et expliqués ; le champ AppID de test est clairement réservé au bouton Test, et la vue d'ensemble indique que Démarrer charge automatiquement toute la bibliothèque.
+
+## [0.3.0] – 2026-12-13
+
+### Ajouté
+- Interface graphique (`start.bat`) : champs pour la clé API (masquée), le SteamID64, les heures par jeu, les jeux simultanés, la limite de temps de jeu, la liste d'exclusion, les succès et la langue ; boutons Test, Afficher la liste, Démarrer, Arrêter et Réinitialiser la liste des jeux terminés ; journal en direct et ligne d'état.
+- Chargement de la bibliothèque via `IPlayerService/GetOwnedGames`, y compris les jeux free-to-play lancés, avec des messages clairs en cas de clé erronée ou de profil privé.
+- File d'attente jusqu'à 32 jeux simultanés, qui ignore les jeux terminés, exclus et très joués ; progression enregistrée dans `done.json`, paramètres dans `config.json`.
+- Durée totale estimée dans la vue en liste.
+- Arrêt propre de tous les jeux lors de l'arrêt et de la fermeture de la fenêtre.
+- Fichiers journaux `steam_idle.log` (interface) et `test_worker.log` (script de test).
+
+## [0.2.0] – 2026-12-13
+
+### Ajouté
+- Processus d'arrière-plan `steam_idle.worker` : s'enregistre auprès de Steam avec l'AppID d'un jeu via `steam_api64.dll` (ctypes), tourne pendant une durée définie et s'arrête proprement.
+- Prise en charge de plusieurs versions du SDK (`SteamAPI_InitFlat`, `SteamAPI_Init`, `SteamInternal_SteamAPI_Init` ; ISteamUserStats v010–v013 et l'ancien accesseur ; `RequestCurrentStats` optionnel).
+- Déblocage optionnel de tous les succès (`--achievements`, désactivé par défaut).
+- Arrêt via un fichier d'arrêt, la surveillance du processus parent ou Ctrl+C.
+- `test_worker.bat` : test par double-clic avec l'AppID 480 (Spacewar) pendant 2 minutes.
+- Tests automatisés avec de fausses bibliothèques Steam et un workflow de tests.
+
+## [0.1.1] – 2026-12-13
+
+### Corrigé
+- Le workflow de publication récupère désormais le code avec git directement, car `actions/checkout` ne prend pas en charge les dépôts SHA-256.
+
+## [0.1.0] – 2026-12-13
+
+### Ajouté
+- Structure du projet : README, licence MIT, `.gitignore`, journal des modifications.
+- Workflow automatique de publication et de paquet (GitHub Actions).
+- Guide d'installation et feuille de route.
+- Traductions du README et du journal des modifications en 16 langues (`docs/i18n/`).

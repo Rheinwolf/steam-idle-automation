@@ -288,6 +288,7 @@ class Settings:
     cleanup_steam_leftovers: bool = True  # remove empty shadercache dirs & orphaned registry keys for uninstalled games
     auto_refresh_minutes: int = 3         # 0 = off; periodically refresh library while Playtime/Achievements is active
     watch_for_new_games: bool = True      # when finished, stay in Standby/Pause waiting for new games until Stop
+    check_updates: bool = True            # look for a newer release of this edition on start
     debug_log_level: str = LOG_IMPORTANT  # "off" | "important" | "all" – continuous file logging level
     # Free Packages discovery & Auto-Pipeline settings
     free_include_games: bool = True

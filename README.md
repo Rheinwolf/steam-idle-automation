@@ -4,7 +4,20 @@
 
 A lightweight cross-platform desktop tool (Windows, macOS Apple Silicon & Linux — Python + Tkinter) that works through **your own** Steam library, accumulates playtime, unlocks achievements at your chosen pace and order, and claims free Steam packages in the background – without actually launching any game.
 
-> ✅ **Release v2.7.2 — 100 % Feature-Parity Flutter + Dart Native Desktop Edition (with Inline Free Packages Scan Settings, Live Overview Statistics & 8 Sort Options, Documents Cover Cache, Complete 3-Level Debug Log & Windows Installer) + Classic Python/Tkinter Edition (Windows x64, macOS ARM64, Linux x86_64 & ARM64).** Features 3 live-switchable themes (**Steam Neon**, **Arcade Trophy**, **Minimal Studio**), high-density 38 px tables with cached Steam game banners, **MSI Afterburner / RTSS OSD-Safe-Zone**, subtle **Ambient Animations**, a compiled pure-Dart FFI Steamworks worker (`steam_worker.exe`) sharing a 32-slot Steam pool, real Steam Web API + local `packageinfo.vdf` library & achievement progress, **real-time Free Packages → Playtime & Achievements live push**, built-in **Steam Mini-Browser login**, **cooldown-safe 3× auto-skip + manual skip**, Steam leftover cleanup, and shared `Documents/Steam Idle Automation` settings.
+> ✅ **Release v2.8.0 — 100 % Feature-Parity Flutter + Dart Native Desktop Edition (with Inline Free Packages Scan Settings, Live Overview Statistics & 8 Sort Options, Documents Cover Cache, Complete 3-Level Debug Log & Windows Installer) + Classic Python/Tkinter Edition (Windows x64, macOS ARM64, Linux x86_64 & ARM64).** Features 3 live-switchable themes (**Steam Neon**, **Arcade Trophy**, **Minimal Studio**), high-density 38 px tables with cached Steam game banners, **MSI Afterburner / RTSS OSD-Safe-Zone**, subtle **Ambient Animations**, a compiled pure-Dart FFI Steamworks worker (`steam_worker.exe`) sharing a 32-slot Steam pool, real Steam Web API + local `packageinfo.vdf` library & achievement progress, **real-time Free Packages → Playtime & Achievements live push**, built-in **Steam Mini-Browser login**, **cooldown-safe 3× auto-skip + manual skip**, Steam leftover cleanup, and shared `Documents/Steam Idle Automation` settings.
+
+## Two separate programs
+
+Steam Idle Automation comes as **two independent programs** that you can install, use and update separately – or side by side:
+
+| | 🐍 **Python/Tkinter** | 🎯 **Flutter/Dart** |
+|---|---|---|
+| Name | Steam Idle Automation vX.X (Python/Tkinter) | Steam Idle Automation vX.X (Flutter/Dart) |
+| Windows | `…-Python-Tkinter-Setup.exe` / `…-Python-Tkinter-Portable.exe` | `…-Flutter-Dart-Setup.exe` / `…-Flutter-Dart-Portable.zip` |
+| macOS / Linux | `…-Python-Tkinter-macos-arm64.dmg`, `…-Python-Tkinter-linux-….tar.gz/.deb` | – |
+| Change log | [CHANGELOG-Python.md](CHANGELOG-Python.md) | [CHANGELOG-Flutter.md](CHANGELOG-Flutter.md) |
+
+Every release contains both programs and uses one shared version number. Each program checks for updates on its own, shows only its own changes and downloads only its own Setup. Settings and progress (`Documents/Steam Idle Automation`) are shared.
 
 ## What it will do
 
@@ -43,11 +56,11 @@ A lightweight cross-platform desktop tool (Windows, macOS Apple Silicon & Linux 
 
 | Platform | Ready-to-use Downloads | Notes |
 |---|---|---|
-| **Windows (x64) – Flutter app (recommended)** | `SteamIdleAutomation-v…-Flutter-Setup.exe` *(Installer)* or `…-Flutter-Portable.zip` *(extract, then start `steam_idle_preview.exe`)* | The modern app |
-| **Windows (x64) – classic Python app** | `SteamIdleAutomation-v…-Python-Setup.exe` *(Installer)* or `…-Python-Portable.exe` *(single file)* | Both apps can be installed side by side |
-| **macOS Apple Silicon (ARM64)** | `SteamIdleAutomation-v…-macos-arm64.dmg` | Drag `.app` to *Applications*. First launch (ad-hoc signed): right-click → **Open** or run `xattr -cr /Applications/SteamIdleAutomation.app`. Local idling needs a Universal2/ARM64 `libsteam_api.dylib` (Steamworks SDK 1.52+). |
-| **Linux (`x86_64` / Steam Deck)** | `SteamIdleAutomation-v…-linux-amd64.deb` or `…-linux-x86_64.tar.gz` *(incl. `install.sh`)* | Install `.deb` via `sudo apt install ./SteamIdleAutomation-…deb`, or extract `.tar.gz` and run `./install.sh` (no `sudo` needed). Supports native, Flatpak & Snap Steam. |
-| **Linux (`arm64`)** | `SteamIdleAutomation-v…-linux-arm64.deb` or `…-linux-arm64.tar.gz` *(incl. `install.sh`)* | Full GUI, Free Packages & Web API natively on ARM64 Linux |
+| **Windows (x64) – Flutter app (recommended)** | `SteamIdleAutomation-v…-Flutter-Dart-Setup.exe` *(Installer)* or `…-Flutter-Dart-Portable.zip` *(extract, then start `steam_idle_preview.exe`)* | The modern app |
+| **Windows (x64) – classic Python app** | `SteamIdleAutomation-v…-Python-Tkinter-Setup.exe` *(Installer)* or `…-Python-Tkinter-Portable.exe` *(single file)* | Both apps can be installed side by side |
+| **macOS Apple Silicon (ARM64)** | `SteamIdleAutomation-v…-Python-Tkinter-macos-arm64.dmg` | Drag `.app` to *Applications*. First launch (ad-hoc signed): right-click → **Open** or run `xattr -cr /Applications/SteamIdleAutomation.app`. Local idling needs a Universal2/ARM64 `libsteam_api.dylib` (Steamworks SDK 1.52+). |
+| **Linux (`x86_64` / Steam Deck)** | `SteamIdleAutomation-v…-Python-Tkinter-linux-amd64.deb` or `…-Python-Tkinter-linux-x86_64.tar.gz` *(incl. `install.sh`)* | Install `.deb` via `sudo apt install ./SteamIdleAutomation-…deb`, or extract `.tar.gz` and run `./install.sh` (no `sudo` needed). Supports native, Flatpak & Snap Steam. |
+| **Linux (`arm64`)** | `SteamIdleAutomation-v…-Python-Tkinter-linux-arm64.deb` or `…-Python-Tkinter-linux-arm64.tar.gz` *(incl. `install.sh`)* | Full GUI, Free Packages & Web API natively on ARM64 Linux |
 | **Source (all OS)** | `steam-idle-automation-….zip` | Extract and run `start.bat` (Windows) or `./start.sh` (macOS / Linux) |
 
    *(By default all variants share `Documents/Steam Idle Automation` for settings and progress – you can switch to a local portable folder, OS AppData/Application Support/`~/.config`, or a custom folder under **Settings**.)*

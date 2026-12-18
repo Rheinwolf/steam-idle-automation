@@ -1,6 +1,8 @@
 name: Release and package
 
-# Every push to main becomes a GitHub release (tag v<VERSION>) with:
+# Every push to main becomes ONE GitHub release (tag v<VERSION>) that contains
+# both programs – Python/Tkinter and Flutter/Dart – with one notes section each
+# (from CHANGELOG-Python.md and CHANGELOG-Flutter.md):
 # - Source ZIP + GHCR Docker package
 # - Windows x64: Portable .exe & Setup.exe
 # - macOS Apple Silicon (ARM64): .dmg (.app bundle)
@@ -41,14 +43,37 @@ jobs:
           git archive --format=zip --prefix="steam-idle-automation-${{ steps.v.outputs.version }}/" \
             -o "steam-idle-automation-${{ steps.v.outputs.version }}.zip" HEAD
 
-      - name: Extract release notes from CHANGELOG.md
+      - name: Build release notes (one section per edition)
+        env:
+          V: ${{ steps.v.outputs.version }}
+          REPO: ${{ github.repository }}
         run: |
-          awk -v v="${{ steps.v.outputs.version }}" '
-            $0 ~ "^## \\[" v "\\]" {on=1; next}
-            on && /^## \[/ {exit}
-            on {print}
-          ' CHANGELOG.md > notes.md
-          [ -s notes.md ] || echo "Release ${{ steps.v.outputs.version }}" > notes.md
+          section() {
+            awk -v v="$V" '
+              $0 ~ "^## \\[" v "\\]" {on=1; next}
+              on && /^## \[/ {exit}
+              on {print}
+            ' "$1" | sed 's/^### /#### /'
+          }
+          dl="https://github.com/${REPO}/releases/download/v${V}/SteamIdleAutomation-v${V}"
+          py="$(section CHANGELOG-Python.md)"
+          fl="$(section CHANGELOG-Flutter.md)"
+          {
+            echo "Two separate programs in one release. Install the one you use, or both side by side: they have their own installer, their own shortcut and their own update check."
+            echo
+            echo "## 🐍 Python/Tkinter"
+            echo
+            echo "**Downloads:** [Windows Setup](${dl}-Python-Tkinter-Setup.exe) · [Windows Portable](${dl}-Python-Tkinter-Portable.exe) · [macOS (Apple Silicon)](${dl}-Python-Tkinter-macos-arm64.dmg) · [Linux x86_64](${dl}-Python-Tkinter-linux-x86_64.tar.gz) · [Linux ARM64](${dl}-Python-Tkinter-linux-arm64.tar.gz)"
+            echo
+            if [ -n "$(echo "$py" | tr -d '[:space:]')" ]; then echo "$py"; else echo "No changes in this edition – rebuilt with the shared version number."; fi
+            echo
+            echo "## 🎯 Flutter/Dart"
+            echo
+            echo "**Downloads:** [Windows Setup](${dl}-Flutter-Dart-Setup.exe) · [Windows Portable](${dl}-Flutter-Dart-Portable.zip)"
+            echo
+            if [ -n "$(echo "$fl" | tr -d '[:space:]')" ]; then echo "$fl"; else echo "No changes in this edition – rebuilt with the shared version number."; fi
+          } > notes.md
+          cat notes.md
 
       - name: Create GitHub release
         env:
@@ -60,7 +85,7 @@ jobs:
             gh release upload "$tag" steam-idle-automation-*.zip --clobber
           else
             gh release create "$tag" steam-idle-automation-*.zip \
-              --title "Steam Idle Automation $tag" --notes-file notes.md --target "$GITHUB_SHA"
+              --title "Steam Idle Automation $tag (Python/Tkinter + Flutter/Dart)" --notes-file notes.md --target "$GITHUB_SHA"
           fi
 
       - name: Log in to GitHub Container Registry
@@ -119,8 +144,8 @@ jobs:
         run: |
           tag="v${{ needs.release.outputs.version }}"
           gh release upload "$tag" \
-            "dist/SteamIdleAutomation-v${{ needs.release.outputs.version }}-Python-Portable.exe" \
-            "dist/SteamIdleAutomation-v${{ needs.release.outputs.version }}-Python-Setup.exe" \
+            "dist/SteamIdleAutomation-v${{ needs.release.outputs.version }}-Python-Tkinter-Portable.exe" \
+            "dist/SteamIdleAutomation-v${{ needs.release.outputs.version }}-Python-Tkinter-Setup.exe" \
             --clobber
 
   build-flutter-windows:
@@ -155,7 +180,7 @@ jobs:
         shell: pwsh
         run: |
           Set-Location flutter_preview
-          flutter build windows --release
+          flutter build windows --release --build-name ${{ needs.release.outputs.version }}
           dart compile exe bin\steam_worker.dart -o build\windows\x64\runner\Release\steam_worker.exe
 
       - name: Package Portable ZIP and Inno Setup Windows Installer
@@ -164,7 +189,7 @@ jobs:
           New-Item -ItemType Directory -Force -Path dist | Out-Null
           $ver = "${{ needs.release.outputs.version }}"
           Compress-Archive -Path "flutter_preview\build\windows\x64\runner\Release\*" `
-            -DestinationPath "dist\SteamIdleAutomation-v$ver-Flutter-Portable.zip" -Force
+            -DestinationPath "dist\SteamIdleAutomation-v$ver-Flutter-Dart-Portable.zip" -Force
           $iscc = (Get-Command iscc -ErrorAction SilentlyContinue)?.Source
           if (-not $iscc) {
             foreach ($p in @("C:\Program Files (x86)\Inno Setup 6\ISCC.exe", "C:\Program Files\Inno Setup 6\ISCC.exe")) {
@@ -184,8 +209,8 @@ jobs:
         run: |
           tag="v${{ needs.release.outputs.version }}"
           gh release upload "$tag" \
-            "dist/SteamIdleAutomation-v${{ needs.release.outputs.version }}-Flutter-Portable.zip" \
-            "dist/SteamIdleAutomation-v${{ needs.release.outputs.version }}-Flutter-Setup.exe" \
+            "dist/SteamIdleAutomation-v${{ needs.release.outputs.version }}-Flutter-Dart-Portable.zip" \
+            "dist/SteamIdleAutomation-v${{ needs.release.outputs.version }}-Flutter-Dart-Setup.exe" \
             --clobber
 
   build-macos-arm64:
@@ -221,7 +246,7 @@ jobs:
         run: |
           tag="v${{ needs.release.outputs.version }}"
           gh release upload "$tag" \
-            "dist/SteamIdleAutomation-v${{ needs.release.outputs.version }}-macos-arm64.dmg" \
+            "dist/SteamIdleAutomation-v${{ needs.release.outputs.version }}-Python-Tkinter-macos-arm64.dmg" \
             --clobber
 
   build-linux:
@@ -268,6 +293,6 @@ jobs:
         run: |
           tag="v${{ needs.release.outputs.version }}"
           gh release upload "$tag" \
-            "dist/SteamIdleAutomation-v${{ needs.release.outputs.version }}-linux-${{ matrix.tar_arch }}.tar.gz" \
-            "dist/SteamIdleAutomation-v${{ needs.release.outputs.version }}-linux-${{ matrix.deb_arch }}.deb" \
+            "dist/SteamIdleAutomation-v${{ needs.release.outputs.version }}-Python-Tkinter-linux-${{ matrix.tar_arch }}.tar.gz" \
+            "dist/SteamIdleAutomation-v${{ needs.release.outputs.version }}-Python-Tkinter-linux-${{ matrix.deb_arch }}.deb" \
             --clobber

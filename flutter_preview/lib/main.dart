@@ -19,11 +19,12 @@ import 'core/scheduler.dart';
 import 'core/steam_library.dart';
 import 'core/steam_login.dart';
 import 'core/steamworks_finder.dart';
+import 'core/updater.dart';
 import 'models.dart';
 import 'theme.dart';
 
 /// The one place for the app version (window, sidebar, debug log).
-const String kAppVersion = '2.7.2';
+const String kAppVersion = '2.8.0';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -55,7 +56,7 @@ class _SteamIdlePreviewAppState extends State<SteamIdlePreviewApp> {
     final palette = AppPalette.of(_preset);
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'Steam Idle Automation',
+      title: 'Steam Idle Automation v$kAppVersion (${AppUpdater.edition})',
       theme: palette.toThemeData(),
       home: PreviewShell(
         preset: _preset,
@@ -159,6 +160,8 @@ class _PreviewShellState extends State<PreviewShell>
   String _storageMode = 'documents';
   final TextEditingController _customDataDirCtrl = TextEditingController();
   String _language = '';
+  bool _checkUpdates = true;
+  bool _updateChecking = false;
   CoverCacheStats _coverStats = const CoverCacheStats(
     fileCount: 0,
     totalBytes: 0,
@@ -250,7 +253,176 @@ class _PreviewShellState extends State<PreviewShell>
 
     if (widget.autoLoadRealLibrary) {
       unawaited(_loadRealSteamLibrary(silentIfEmpty: true));
+      // Own update check of the Flutter/Dart edition (can be turned off in Settings).
+      Future.delayed(const Duration(seconds: 5), () async {
+        if (!mounted) return;
+        try {
+          final st = await ConfigStore.loadReadOnly();
+          if (st.config.checkUpdates && mounted) await _checkForUpdates(manual: false);
+        } catch (_) {}
+      });
     }
+  }
+
+  // -- Updates ---------------------------------------------------------------
+
+  /// Asks GitHub for a newer release of this edition and shows the update dialog.
+  Future<void> _checkForUpdates({required bool manual}) async {
+    if (_updateChecking) return;
+    setState(() => _updateChecking = true);
+    UpdateInfo? info;
+    String error = '';
+    try {
+      info = await AppUpdater.checkForUpdate(kAppVersion);
+    } catch (e) {
+      error = e.toString();
+    }
+    if (!mounted) return;
+    setState(() => _updateChecking = false);
+    if (error.isNotEmpty) {
+      DebugLogger.instance.info('update', 'update check failed: $error');
+      if (manual) _showToast(tr('⚠ Update-Prüfung fehlgeschlagen: {0}', [error]));
+      return;
+    }
+    if (info == null) {
+      DebugLogger.instance.info('update', 'up to date (v$kAppVersion)');
+      if (manual) _showToast(tr('✅ Du hast die neueste Version: v{0} ({1}).', [kAppVersion, AppUpdater.edition]));
+      return;
+    }
+    _addLog(tr('⬆ Update verfügbar: Steam Idle Automation v{0} ({1}).', [info.version, AppUpdater.edition]));
+    await _showUpdateDialog(info);
+  }
+
+  Future<void> _showUpdateDialog(UpdateInfo info) async {
+    final p = AppPalette.of(widget.preset);
+    final setup = Platform.isWindows ? info.assetFor('Setup') : null;
+    final installed = AppUpdater.isInstalledCopy();
+    final notes = AppUpdater.plainText(info.notes);
+    final status = ValueNotifier<String>('');
+    final busy = ValueNotifier<bool>(false);
+    await showDialog<void>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        key: const ValueKey('update_dialog'),
+        backgroundColor: p.surface,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(p.cardRadius),
+          side: BorderSide(color: p.cardBorder),
+        ),
+        title: Text(
+          tr('⬆ Steam Idle Automation v{0} ({1}) ist da – du hast v{2}.', [info.version, AppUpdater.edition, kAppVersion]),
+          style: TextStyle(color: p.text, fontSize: 16),
+        ),
+        content: SizedBox(
+          width: 560,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(tr('Neu in dieser Version:'), style: TextStyle(color: p.muted, fontSize: 12, fontWeight: FontWeight.w700)),
+              const SizedBox(height: 6),
+              ConstrainedBox(
+                constraints: const BoxConstraints(maxHeight: 300),
+                child: SingleChildScrollView(
+                  child: SelectableText(
+                    notes.isEmpty ? tr('Keine Änderungen für diese Version angegeben.') : notes,
+                    style: TextStyle(color: p.text, fontSize: 12.5, height: 1.45),
+                  ),
+                ),
+              ),
+              if (!installed) ...[
+                const SizedBox(height: 10),
+                Text(
+                  tr('Diese Kopie wurde nicht mit dem Setup installiert (Portable). Lade die neue Version auf der Download-Seite herunter.'),
+                  style: TextStyle(color: p.muted, fontSize: 11.5),
+                ),
+              ],
+              ValueListenableBuilder<String>(
+                valueListenable: status,
+                builder: (_, s, _) => s.isEmpty
+                    ? const SizedBox.shrink()
+                    : Padding(
+                        padding: const EdgeInsets.only(top: 10),
+                        child: Text(s, style: TextStyle(color: p.accent, fontSize: 12)),
+                      ),
+              ),
+            ],
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(),
+            child: Text(tr('Später'), style: TextStyle(color: p.muted)),
+          ),
+          TextButton(
+            onPressed: () => _openSteamUrl(info.pageUrl),
+            child: Text(tr('Download-Seite öffnen'), style: TextStyle(color: p.accent)),
+          ),
+          if (setup != null && installed)
+            ValueListenableBuilder<bool>(
+              valueListenable: busy,
+              builder: (_, isBusy, _) => ElevatedButton(
+                key: const ValueKey('update_install'),
+                style: ElevatedButton.styleFrom(backgroundColor: p.accent, foregroundColor: p.bg),
+                onPressed: isBusy
+                    ? null
+                    : () async {
+                        busy.value = true;
+                        try {
+                          final path = await AppUpdater.download(setup.$2, setup.$1, onProgress: (done, total) {
+                            status.value = total > 0
+                                ? tr('Setup wird geladen… {0} %', [done * 100 ~/ total])
+                                : tr('Setup wird geladen…');
+                          });
+                          DebugLogger.instance.info('update', 'starting installer $path');
+                          await Process.start(path, const [], mode: ProcessStartMode.detached);
+                          await _workerMgr.stopAll();
+                          exit(0);
+                        } catch (e) {
+                          status.value = tr('⚠ Update-Prüfung fehlgeschlagen: {0}', [e.toString()]);
+                          busy.value = false;
+                        }
+                      },
+                child: Text(tr('⬇ Jetzt aktualisieren'), style: const TextStyle(fontWeight: FontWeight.w800)),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
+  /// Settings row: on/off switch for the start-up check + "check now" button.
+  Widget _updateRow(AppPalette p) {
+    return Wrap(
+      spacing: 10,
+      runSpacing: 8,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      children: [
+        Text(tr('⬆ Updates:'), style: TextStyle(color: p.text, fontSize: 12.5, fontWeight: FontWeight.w700)),
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Switch(
+              key: const ValueKey('check_updates_switch'),
+              value: _checkUpdates,
+              onChanged: (v) {
+                setState(() => _checkUpdates = v);
+                unawaited(ConfigStore.savePatch({'check_updates': v}));
+              },
+            ),
+            Text(tr('Beim Start nach Updates suchen'), style: TextStyle(color: p.muted, fontSize: 12)),
+          ],
+        ),
+        OutlinedButton.icon(
+          key: const ValueKey('check_updates_now'),
+          onPressed: _updateChecking ? null : () => _checkForUpdates(manual: true),
+          icon: const Icon(Icons.system_update_alt_rounded, size: 16),
+          label: Text(tr('Jetzt nach Updates suchen')),
+        ),
+        Text(tr('Installiert: v{0} ({1})', [kAppVersion, AppUpdater.edition]),
+            style: TextStyle(color: p.muted, fontSize: 11.5)),
+      ],
+    );
   }
 
   /// "Es laufen noch Spiele. Beenden und schließen?" when the window is closed
@@ -712,6 +884,7 @@ class _PreviewShellState extends State<PreviewShell>
           _customDataDirCtrl.text = ptrCustom;
           _language = userState.config.language;
           L10n.setLanguage(_language);
+          _checkUpdates = userState.config.checkUpdates;
           _coverStats = covSt;
           _logFileSize = sz;
           _includeGames = userState.config.includeGames;
@@ -2038,7 +2211,7 @@ class _PreviewShellState extends State<PreviewShell>
                         ),
                         Flexible(
                           child: Text(
-                            'v$kAppVersion',
+                            'v$kAppVersion · ${AppUpdater.edition}',
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(color: p.accent, fontSize: 11, fontWeight: FontWeight.w600),
                           ),
@@ -4155,6 +4328,8 @@ class _PreviewShellState extends State<PreviewShell>
           // Card 1: Themes, OSD-Safe & Ambient
           _settingsCard(p, tr('🎨 Themes, OSD-Safe-Zone & Darstellung'), [
             _languagePicker(p),
+            const SizedBox(height: 10),
+            _updateRow(p),
             const SizedBox(height: 14),
             Row(
               children: AppStylePreset.values.map((preset) {
