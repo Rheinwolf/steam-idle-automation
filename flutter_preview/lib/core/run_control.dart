@@ -14,17 +14,92 @@ enum PlaytimeIdleDecision { keepRunning, standby, finished }
 class RunControl {
   RunControl._();
 
-  /// Queued games that may start right now, in queue order, at most [room].
+  /// Playtime orders, same codes as the Python app (`playtime_order`).
+  static const playtimeOrders = ['least_left', 'most_left', 'name_asc', 'name_desc', 'random'];
+
+  static String normalizePlaytimeOrder(String? raw) {
+    final v = (raw ?? '').trim().toLowerCase();
+    return playtimeOrders.contains(v) ? v : 'least_left';
+  }
+
+  /// Hours still missing to the target (`Ziel-Spielzeit`). Without a target
+  /// (endless mode / only "max. per pass") this is the playtime itself, so
+  /// "least left first" means "least played first" like in the Python app.
+  static double playtimeLeftHours(PreviewGame g, AppConfig cfg) {
+    final played = g.playtimeMinutes / 60.0;
+    if (cfg.skipAboveHours > 0) return math.max(0.0, cfg.skipAboveHours - played);
+    return played;
+  }
+
+  /// Compares two games by the chosen playtime order.
+  static int comparePlaytime(PreviewGame a, PreviewGame b, AppConfig cfg, String order, {int seed = 0}) {
+    int byName() {
+      final c = a.name.toLowerCase().compareTo(b.name.toLowerCase());
+      return c != 0 ? c : a.appid.compareTo(b.appid);
+    }
+
+    switch (normalizePlaytimeOrder(order)) {
+      case 'name_asc':
+        return byName();
+      case 'name_desc':
+        return -byName();
+      case 'random':
+        int h(int id) => ((id * 2654435761) ^ seed) & 0x7FFFFFFF;
+        final c = h(a.appid).compareTo(h(b.appid));
+        return c != 0 ? c : a.appid.compareTo(b.appid);
+      case 'most_left':
+        final c = playtimeLeftHours(b, cfg).compareTo(playtimeLeftHours(a, cfg));
+        return c != 0 ? c : byName();
+      default: // least_left
+        final c = playtimeLeftHours(a, cfg).compareTo(playtimeLeftHours(b, cfg));
+        return c != 0 ? c : byName();
+    }
+  }
+
+  /// Table order for the Playtime view: running games first, then the waiting
+  /// queue in start order, then everything else – each group in the chosen order.
+  static List<PreviewGame> sortPlaytimeView(List<PreviewGame> games, AppConfig cfg, String order, {int seed = 0}) {
+    int bucket(PreviewGame g) => switch (g.state) {
+          GameRunState.running => 0,
+          GameRunState.queued => 1,
+          _ => 2,
+        };
+    final list = List<PreviewGame>.from(games);
+    list.sort((a, b) {
+      final ba = bucket(a);
+      final bb = bucket(b);
+      if (ba != bb) return ba.compareTo(bb);
+      return comparePlaytime(a, b, cfg, order, seed: seed);
+    });
+    return list;
+  }
+
+  /// Queued games that may start right now, at most [room]. With [cfg] the
+  /// queue follows the chosen order (default: least time left to the target
+  /// first); without it the list order is kept.
   static List<PreviewGame> nextPlaytimeGames(
     List<PreviewGame> games,
     int room,
-    bool Function(int appid) isRunning,
-  ) {
+    bool Function(int appid) isRunning, {
+    AppConfig? cfg,
+    String order = 'least_left',
+    int seed = 0,
+  }) {
     if (room <= 0) return const [];
-    return games
-        .where((g) => g.state == GameRunState.queued && !isRunning(g.appid))
-        .take(room)
-        .toList();
+    final queued = games.where((g) => g.state == GameRunState.queued && !isRunning(g.appid)).toList();
+    if (cfg != null) {
+      queued.sort((a, b) => comparePlaytime(a, b, cfg, order, seed: seed));
+    }
+    return queued.take(room).toList();
+  }
+
+  /// Playtime a run has really added: the run started at [startMinutes] and
+  /// lasted [elapsedSeconds]. Steam's own (possibly newer) number wins when it
+  /// is higher, so nothing is counted twice. Used when a worker stops or fails
+  /// early, so the next start only idles what is really still missing.
+  static double creditedPlaytimeMinutes(double currentMinutes, double startMinutes, double elapsedSeconds) {
+    final run = startMinutes + math.max(0.0, elapsedSeconds) / 60.0;
+    return math.max(currentMinutes, run);
   }
 
   /// Decides what happens when the playtime queue is empty.

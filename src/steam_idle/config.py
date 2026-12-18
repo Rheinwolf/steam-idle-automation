@@ -243,6 +243,27 @@ ACH_ORDER_MODES = (
 )
 
 
+# Playtime queue & overview sort orders
+PT_ORDER_LEAST_LEFT = "least_left"   # closest to the target first (default)
+PT_ORDER_MOST_LEFT = "most_left"
+PT_ORDER_NAME_ASC = "name_asc"
+PT_ORDER_NAME_DESC = "name_desc"
+PT_ORDER_RANDOM = "random"
+PT_ORDER_MODES = (
+    PT_ORDER_LEAST_LEFT,
+    PT_ORDER_MOST_LEFT,
+    PT_ORDER_NAME_ASC,
+    PT_ORDER_NAME_DESC,
+    PT_ORDER_RANDOM,
+)
+
+
+def normalize_playtime_order(value: object) -> str:
+    """Return a valid playtime sort order code, falling back to ``least_left``."""
+    raw = str(value or "").strip().lower()
+    return raw if raw in PT_ORDER_MODES else PT_ORDER_LEAST_LEFT
+
+
 def normalize_achievements_order(value: object) -> str:
     """Return a valid achievements sort order code, falling back to ``progress``."""
     raw = str(value or "").strip().lower()
@@ -275,6 +296,7 @@ class Settings:
     achievements_max: int = 0                # 0 = unlock all achievements per game
     achievements_delay_seconds: float = 0.0  # 0 = instant; >0 = wait N seconds between achievements
     achievements_order: str = ACH_ORDER_PROGRESS  # queue & overview ordering for Achievements mode
+    playtime_order: str = PT_ORDER_LEAST_LEFT     # queue & overview ordering for Playtime mode
     language: str = ""  # "" = automatic
     test_appid: int = 480
     # What counts as "library" (all on by default = really everything)
@@ -350,6 +372,8 @@ class Settings:
             problems.append("achievements_delay_seconds")
         if self.achievements_order not in ACH_ORDER_MODES:
             problems.append("achievements_order")
+        if self.playtime_order not in PT_ORDER_MODES:
+            problems.append("playtime_order")
         if not 0 <= self.auto_refresh_minutes <= 1440:
             problems.append("auto_refresh_minutes")
         if self.debug_log_level not in LOG_LEVELS:
@@ -391,6 +415,7 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     settings.achievements_max = max(0, int(settings.achievements_max))
     settings.achievements_delay_seconds = max(0.0, float(settings.achievements_delay_seconds))
     settings.achievements_order = normalize_achievements_order(settings.achievements_order)
+    settings.playtime_order = normalize_playtime_order(settings.playtime_order)
     settings.free_batch_size = max(0, min(int(settings.free_batch_size), 50))
     settings.free_cooldown_minutes = max(1, min(int(settings.free_cooldown_minutes), 1440))
     settings.free_cooldown_probe_enabled = bool(settings.free_cooldown_probe_enabled)

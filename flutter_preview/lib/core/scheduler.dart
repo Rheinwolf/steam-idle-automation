@@ -52,10 +52,18 @@ class NativeWorkerManager {
   NativeWorkerManager({
     required this.pool,
     required this.onStatus,
+    this.onRunEnded,
   });
 
   final SteamSlotPool pool;
+
+  /// `status` is `running`, `finished` (ran its full time), `stopped` (stop
+  /// file / Stop button, exit 0) or `error` (any other exit).
   final void Function(int appid, String owner, String status, String detail) onStatus;
+
+  /// Called once per ended worker, before [onStatus], with how long it really
+  /// ran – so the app can count that time even when the run ended early.
+  final void Function(int appid, String owner, double elapsedSeconds)? onRunEnded;
   final Map<int, ActiveWorkerJob> _jobs = {};
   Directory? _stopDir;
 
@@ -130,13 +138,16 @@ class NativeWorkerManager {
         startedAt: DateTime.now(),
       );
       _jobs[appid] = job;
+      var sawStopped = false;
 
       // Use allowMalformed UTF-8 decoding so non-ASCII/Japanese/emoji game output never crashes!
       proc.stdout
           .transform(const Utf8Decoder(allowMalformed: true))
           .transform(const LineSplitter())
           .listen((line) {
-        if (line.startsWith('STATUS running')) {
+        if (line.startsWith('STATUS stopped')) {
+          sawStopped = true;
+        } else if (line.startsWith('STATUS running')) {
           onStatus(appid, owner, 'running', achievementsOnly ? 'Achievements aktiv' : 'Steamworks aktiv');
         } else if (line.startsWith('ACH_PROGRESS ')) {
           final parts = line.split(' ');
@@ -166,14 +177,25 @@ class NativeWorkerManager {
         }
       });
 
-      unawaited(proc.exitCode.then((code) {
-        DebugLogger.instance.debug('worker', 'exited appid=$appid owner=$owner code=$code');
+      unawaited(proc.exitCode.then((code) async {
+        // Let the stdout listener see the last lines (STATUS stopped/done) first.
+        await Future<void>.delayed(const Duration(milliseconds: 50));
+        final elapsed = DateTime.now().difference(job.startedAt).inMilliseconds / 1000.0;
+        final stopped = sawStopped || stopFile.existsSync();
+        DebugLogger.instance.debug(
+          'worker',
+          'exited appid=$appid owner=$owner code=$code stopped=$stopped elapsed=${elapsed.toStringAsFixed(0)}s',
+        );
         _jobs.remove(appid);
         pool.release(appid);
         try {
           if (stopFile.existsSync()) stopFile.deleteSync();
         } catch (_) {}
-        onStatus(appid, owner, code == 0 ? 'finished' : 'error', 'exit=$code');
+        try {
+          onRunEnded?.call(appid, owner, elapsed);
+        } catch (_) {}
+        final status = code != 0 ? 'error' : (stopped ? 'stopped' : 'finished');
+        onStatus(appid, owner, status, 'exit=$code');
       }));
 
       return true;

@@ -24,9 +24,15 @@ from .config import (
     ACH_ORDER_NAME_DESC,
     ACH_ORDER_PROGRESS,
     ACH_ORDER_RANDOM,
+    PT_ORDER_LEAST_LEFT,
+    PT_ORDER_MOST_LEFT,
+    PT_ORDER_NAME_ASC,
+    PT_ORDER_NAME_DESC,
+    PT_ORDER_RANDOM,
     STEAM_PARALLEL_LIMIT,
     Settings,
     normalize_achievements_order,
+    normalize_playtime_order,
     save_done,
 )
 from .debug_log import LVL_DEBUG, LVL_INFO, LVL_WARN, dlog_debug, dlog_error, dlog_info, dlog_warn, get_logger, is_debug_all
@@ -143,7 +149,8 @@ class SteamSlotPool:
             return set(self._active)
 
 
-def select_games(games: Iterable[Game], done: set[int], settings: Settings) -> Selection:
+def select_games(games: Iterable[Game], done: set[int], settings: Settings,
+                 *, random_seed: Optional[int] = None) -> Selection:
     selection = Selection()
     excluded = set(settings.excluded)
     for game in games:
@@ -153,16 +160,45 @@ def select_games(games: Iterable[Game], done: set[int], settings: Settings) -> S
             selection.skipped[SKIP_DONE].append(game)
         elif game.appid in excluded:
             selection.skipped[SKIP_EXCLUDED].append(game)
-        elif settings.skip_above_hours > 0 and game.playtime_hours >= settings.skip_above_hours:
+        elif at_target(game, settings):
             selection.skipped[SKIP_PLAYTIME].append(game)
         else:
             selection.todo.append(game)
-    # games closest to the target first, so they are finished soonest (or least played in endless mode)
-    if is_endless_mode(settings):
-        selection.todo.sort(key=lambda g: (g.playtime_hours, g.name.lower()))
-    else:
-        selection.todo.sort(key=lambda g: (run_seconds(g, settings), g.name.lower()))
+    # Default: games closest to the target first, so they are finished soonest
+    # (least played first in endless mode). The user can pick another order.
+    selection.todo.sort(key=lambda g: playtime_sort_key(g.appid, g.name, g.playtime_hours, settings,
+                                                        random_seed=random_seed))
     return selection
+
+
+def at_target(game: Game, settings: Settings) -> bool:
+    """True when the game already has the target playtime (nothing left to idle)."""
+    return settings.skip_above_hours > 0 and game.playtime_hours >= settings.skip_above_hours
+
+
+def playtime_sort_key(appid: int, name: str, played_hours: float, settings: Settings,
+                      order: Optional[str] = None, *, random_seed: Optional[int] = None) -> tuple:
+    """Return one sort key for both the Playtime queue and the overview table.
+
+    ``least_left`` (default) puts the games with the least time left to the target
+    first, ``most_left`` the opposite. Without a target (endless mode or only
+    ``hours_per_game``) "time left" means "least played first".
+    """
+    mode = normalize_playtime_order(settings.playtime_order if order is None else order)
+    low = name.lower()
+    if mode == PT_ORDER_NAME_ASC:
+        return (low, appid)
+    if mode == PT_ORDER_NAME_DESC:
+        return (_ReverseText(low), appid)
+    if mode == PT_ORDER_RANDOM:
+        seed = 0 if random_seed is None else int(random_seed)
+        digest = hashlib.blake2b(f"pt:{seed}:{appid}".encode("ascii"), digest_size=8).digest()
+        return (digest, appid)
+    target = settings.skip_above_hours
+    left = max(0.0, target - played_hours) if target > 0 else played_hours
+    if mode == PT_ORDER_MOST_LEFT:
+        return (-left, low, appid)
+    return (left, low, appid)
 
 
 class _ReverseText:
@@ -472,6 +508,7 @@ class Scheduler:
         self.allow_achievements = allow_achievements
         self.on_job_done = on_job_done
         self.watch_mode = bool(watch_mode)
+        self.playtime_seed: Optional[int] = None  # random order seed for the Playtime queue
         self._seen_appids: set[int] = {g.appid for g in games}
         self._cleanup_queue: dict[int, float] = {}  # appid -> earliest monotonic time to clean
         self._standby_cleanup_flushed = False
@@ -582,7 +619,10 @@ class Scheduler:
             if to_prepend:
                 self.pending = to_prepend + self.pending
             if added:
-                if sort_order is not None and not front:
+                if self.mode == MODE_IDLE and not front:
+                    # New games slot into the chosen Playtime order instead of piling up at the end.
+                    self._sort_playtime_pending()
+                elif sort_order is not None and not front:
                     order = normalize_achievements_order(sort_order)
                     seed = random.randrange(1, 2**31) if (order == ACH_ORDER_RANDOM and random_seed is None) else random_seed
                     self.pending.sort(
@@ -599,6 +639,55 @@ class Scheduler:
             self._wake.set()
             self._notify()
         return added or (to_prepend if promoted else [])
+
+    def _sort_playtime_pending(self) -> None:
+        """Sort waiting Playtime games by the chosen order (caller holds the lock)."""
+        if self.fixed_seconds is not None:
+            return
+        self.pending.sort(key=lambda g: playtime_sort_key(g.appid, g.name, g.playtime_hours, self.settings,
+                                                          random_seed=self.playtime_seed))
+
+    def refresh_playtime_queue(
+        self,
+        games_by_id: Optional[Mapping[int, Game]] = None,
+        *,
+        order: Optional[str] = None,
+        random_seed: Optional[int] = None,
+    ) -> int:
+        """Bring waiting Playtime games up to date and re-sort them.
+
+        * Replaces each waiting game with its fresh library entry, so a game that got
+          playtime elsewhere (another run, the other app, Steam itself) is not started
+          again with its old, too long time left.
+        * Drops waiting games that have already reached the target.
+        * Sorts the rest by ``order`` (default: the setting ``playtime_order``).
+
+        Returns how many waiting games were dropped because they reached the target.
+        """
+        if self.mode != MODE_IDLE or self.fixed_seconds is not None:
+            return 0
+        if order is not None:
+            self.settings.playtime_order = normalize_playtime_order(order)
+        if random_seed is not None:
+            self.playtime_seed = random_seed
+        dropped: list[Game] = []
+        with self._lock:
+            if games_by_id:
+                self.pending = [games_by_id.get(g.appid, g) for g in self.pending]
+            keep = []
+            for g in self.pending:
+                (dropped if at_target(g, self.settings) else keep).append(g)
+            self.pending = keep
+            self._sort_playtime_pending()
+            if dropped:
+                self.finished += len(dropped)
+                for g in dropped:
+                    self.history.append((g.name, "finished", "target"))
+        if dropped:
+            dlog_info("sched", f"Dropped {len(dropped)} waiting game(s) that already reached the target: "
+                               f"{[(g.appid, g.name) for g in dropped[:20]]}")
+        self._notify()
+        return len(dropped)
 
     def reorder_pending(
         self,
@@ -770,6 +859,15 @@ class Scheduler:
                     idx += 1
                     continue
                 self.pending.pop(idx)
+                if (self.mode == MODE_IDLE and self.fixed_seconds is None
+                        and at_target(game, self.settings)):
+                    # Never start a game that already has the target playtime.
+                    if self.slot_pool is not None:
+                        self.slot_pool.release(game.appid)
+                    dlog_info("sched", f"[{game.appid}] {game.name}: already at target "
+                                       f"({game.playtime_hours:.1f} h) – not started")
+                    self.finished += 1
+                    continue
                 try:
                     ach_only = self.mode == MODE_ACHIEVEMENTS
                     already_100 = (game.achievements_total is not None and game.achievements_total > 0
