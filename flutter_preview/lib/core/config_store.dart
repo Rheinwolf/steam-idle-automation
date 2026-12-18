@@ -12,6 +12,10 @@ class AppConfig {
     this.testAppId = 480,
     this.language = '',
     this.checkUpdates = true,
+    // Phone remote
+    this.remoteEnabled = false,
+    this.remotePort = 8765,
+    this.remoteToken = '',
     // Library & Filters
     this.includeGames = true,
     this.includeFree = true,
@@ -83,6 +87,11 @@ class AppConfig {
 
   /// Look for a newer release of this edition on start (`check_updates`, shared with the Python app).
   final bool checkUpdates;
+
+  /// Phone remote (`remote_enabled`, `remote_port`, `remote_token`, shared with the Python app).
+  final bool remoteEnabled;
+  final int remotePort;
+  final String remoteToken;
 
   final bool includeGames;
   final bool includeFree;
@@ -340,6 +349,9 @@ class ConfigStore {
             testAppId: _toInt(raw['test_appid'], 480).clamp(1, 99999999),
             language: (raw['language'] ?? '').toString().trim(),
             checkUpdates: raw['check_updates'] != false,
+            remoteEnabled: raw['remote_enabled'] == true,
+            remotePort: _toInt(raw['remote_port'], 8765).clamp(1024, 65535),
+            remoteToken: (raw['remote_token'] ?? '').toString().trim(),
             includeGames: raw['include_games'] != false,
             includeFree: raw['include_free'] != false,
             includeApps: raw['include_apps'] != false,

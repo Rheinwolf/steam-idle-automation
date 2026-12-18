@@ -311,6 +311,9 @@ class Settings:
     auto_refresh_minutes: int = 3         # 0 = off; periodically refresh library while Playtime/Achievements is active
     watch_for_new_games: bool = True      # when finished, stay in Standby/Pause waiting for new games until Stop
     check_updates: bool = True            # look for a newer release of this edition on start
+    remote_enabled: bool = False          # phone remote: serve the remote page + API on remote_port
+    remote_port: int = 8765
+    remote_token: str = ""                # pairing code, generated when the remote is first turned on
     debug_log_level: str = LOG_IMPORTANT  # "off" | "important" | "all" – continuous file logging level
     # Free Packages discovery & Auto-Pipeline settings
     free_include_games: bool = True
@@ -423,6 +426,12 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     settings.free_max_item_rejections = max(0, min(int(settings.free_max_item_rejections), 20))
     settings.free_request_delay = max(0.5, float(settings.free_request_delay))
     settings.auto_refresh_minutes = max(0, min(int(settings.auto_refresh_minutes), 1440))
+    settings.remote_enabled = settings.remote_enabled is True
+    try:
+        settings.remote_port = max(1024, min(int(settings.remote_port), 65535))
+    except (TypeError, ValueError):
+        settings.remote_port = 8765
+    settings.remote_token = str(settings.remote_token or "").strip()
     settings.watch_for_new_games = bool(settings.watch_for_new_games)
     settings.debug_log_level = normalize_log_level(settings.debug_log_level)
     settings.excluded = [int(x) for x in settings.excluded]
