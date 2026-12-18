@@ -19,6 +19,8 @@ Steam Idle Automation **दो स्वतंत्र प्रोग्रा
 | macOS / Linux | `…-Python-Tkinter-macos-arm64.dmg`, `…-Python-Tkinter-linux-….tar.gz/.deb` | – |
 | बदलाव सूची | [CHANGELOG-Python.md](CHANGELOG-Python.md) | [CHANGELOG-Flutter.md](CHANGELOG-Flutter.md) |
 
+**🧩 दोनों एक साथ (Windows):** `…-Combo-Setup.exe` दोनों प्रोग्रामों के लिए एक ही Setup है। यह हर प्रोग्राम को ठीक उसके अपने Setup की तरह इंस्टॉल या अपडेट करता है – अलग नाम, फ़ोल्डर, शॉर्टकट, अनइंस्टॉलर और अपडेट जाँच। जो नहीं चाहिए उसका निशान हटा दें। बाद में फिर चलाएँ तो दोनों अपडेट हो जाते हैं।
+
 हर रिलीज़ में दोनों प्रोग्राम एक साझा संस्करण संख्या के साथ होते हैं। हर प्रोग्राम खुद अपडेट खोजता है, केवल अपने बदलाव दिखाता है और केवल अपना Setup डाउनलोड करता है। सेटिंग्स और प्रगति (`Documents/Steam Idle Automation`) साझा हैं।
 
 ## यह क्या करेगा

@@ -4,7 +4,8 @@ name: Release and package
 # both programs – Python/Tkinter and Flutter/Dart – with one notes section each
 # (from CHANGELOG-Python.md and CHANGELOG-Flutter.md):
 # - Source ZIP + GHCR Docker package
-# - Windows x64: Portable .exe & Setup.exe
+# - Windows x64: Portable .exe & Setup.exe per program, plus ONE combo
+#   Setup that installs/updates both programs (each in its own folder)
 # - macOS Apple Silicon (ARM64): .dmg (.app bundle)
 # - Linux x86_64: Portable .tar.gz (+ install.sh) & amd64 .deb
 # - Linux ARM64:  Portable .tar.gz (+ install.sh) & arm64 .deb
@@ -60,6 +61,8 @@ jobs:
           fl="$(section CHANGELOG-Flutter.md)"
           {
             echo "Two separate programs in one release. Install the one you use, or both side by side: they have their own installer, their own shortcut and their own update check."
+            echo
+            echo "**🧩 Both at once (Windows):** [Combo Setup](${dl}-Combo-Setup.exe) – one Setup that installs or updates both programs, each with its own name, folder, shortcut and uninstaller. Untick the one you don't want."
             echo
             echo "## 🐍 Python/Tkinter"
             echo
@@ -226,6 +229,58 @@ jobs:
             "dist/SteamIdleAutomation-v${{ needs.release.outputs.version }}-Flutter-Dart-Portable.exe" \
             "dist/SteamIdleAutomation-v${{ needs.release.outputs.version }}-Flutter-Dart-Setup.exe" \
             --clobber
+
+  build-combo-windows:
+    # ONE Setup for both programs: carries the two Windows Setups built above
+    # and installs/updates the ones the user ticks, each in its own folder.
+    needs: [release, build-windows, build-flutter-windows]
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Check out (SHA-256 repository)
+        shell: bash
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth 1 origin "$GITHUB_REF"
+          git checkout -q FETCH_HEAD
+
+      - name: Download both Windows Setups from the release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          v="${{ needs.release.outputs.version }}"
+          mkdir -p dist
+          gh release download "v$v" --repo "$GITHUB_REPOSITORY" --dir dist \
+            --pattern "SteamIdleAutomation-v$v-Python-Tkinter-Setup.exe" \
+            --pattern "SteamIdleAutomation-v$v-Flutter-Dart-Setup.exe"
+          ls -l dist
+
+      - name: Build the combo Setup
+        shell: pwsh
+        run: |
+          $ver = "${{ needs.release.outputs.version }}"
+          $iscc = (Get-Command iscc -ErrorAction SilentlyContinue)?.Source
+          if (-not $iscc) {
+            foreach ($p in @("C:\Program Files (x86)\Inno Setup 6\ISCC.exe", "C:\Program Files\Inno Setup 6\ISCC.exe")) {
+              if (Test-Path $p) { $iscc = $p; break }
+            }
+          }
+          if (-not $iscc) { choco install innosetup -y --no-progress; $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" }
+          & $iscc "/DAppVersion=$ver" packaging\installer_combo.iss
+          if ($LASTEXITCODE) { throw "combo Setup failed" }
+
+      - name: Upload combo Setup to release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="v${{ needs.release.outputs.version }}"
+          gh release upload "$tag" "dist/SteamIdleAutomation-v${{ needs.release.outputs.version }}-Combo-Setup.exe" --clobber
 
   build-macos-arm64:
     needs: release

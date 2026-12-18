@@ -19,6 +19,8 @@ Steam Idle Automation gibt es als **zwei unabhängige Programme**, die du getren
 | macOS / Linux | `…-Python-Tkinter-macos-arm64.dmg`, `…-Python-Tkinter-linux-….tar.gz/.deb` | – |
 | Änderungsprotokoll | [CHANGELOG-Python.md](CHANGELOG-Python.md) | [CHANGELOG-Flutter.md](CHANGELOG-Flutter.md) |
 
+**🧩 Beide auf einmal (Windows):** `…-Combo-Setup.exe` ist EIN Setup für beide Programme. Es installiert oder aktualisiert jedes genau wie sein eigenes Setup – eigener Name, eigener Ordner, eigene Verknüpfung, eigener Deinstaller, eigene Update-Prüfung. Haken weg beim Programm, das du nicht willst. Später nochmal starten = beide aktualisieren.
+
 Jedes Release enthält beide Programme mit einer gemeinsamen Versionsnummer. Jedes Programm sucht selbst nach Updates, zeigt nur seine eigenen Änderungen und lädt nur sein eigenes Setup. Einstellungen und Fortschritt (`Dokumente/Steam Idle Automation`) teilen sich beide.
 
 ## Was es können wird

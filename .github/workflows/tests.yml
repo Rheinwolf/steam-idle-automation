@@ -96,3 +96,75 @@ jobs:
           flutter pub get
           flutter analyze --no-fatal-infos
           flutter test
+
+  combo-setup:
+    name: Setups dry run – single + combo, install + update (windows-x64)
+    runs-on: windows-latest
+    steps:
+      # SHA-256 repository: actions/checkout is not supported, use plain git.
+      - name: Check out (SHA-256 repository)
+        shell: bash
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth 1 origin "$GITHUB_REF"
+          git checkout -q FETCH_HEAD
+
+      - name: Build both Setups (dummy program files) and the combo Setup
+        shell: pwsh
+        run: |
+          $iscc = (Get-Command iscc -ErrorAction SilentlyContinue)?.Source
+          if (-not $iscc) {
+            foreach ($p in @("C:\Program Files (x86)\Inno Setup 6\ISCC.exe", "C:\Program Files\Inno Setup 6\ISCC.exe")) {
+              if (Test-Path $p) { $iscc = $p; break }
+            }
+          }
+          if (-not $iscc) { choco install innosetup -y --no-progress; $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" }
+          # Stand-ins for the built programs: the real Setup scripts are compiled
+          # and run, only the program files inside are dummies.
+          New-Item -ItemType Directory -Force dist\SteamIdleAutomation, flutter_preview\build\windows\x64\runner\Release | Out-Null
+          Set-Content dist\SteamIdleAutomation\SteamIdleAutomation.exe "dummy"
+          Set-Content dist\installed.flag "1"
+          Set-Content flutter_preview\build\windows\x64\runner\Release\steam_idle_preview.exe "dummy"
+          foreach ($iss in "installer.iss", "installer_flutter.iss", "installer_combo.iss") {
+            & $iscc /Q "/DAppVersion=0.0.1" "packaging\$iss"
+            if ($LASTEXITCODE) { throw "$iss failed to compile" }
+          }
+          Get-ChildItem dist\*.exe | Format-Table Name, Length
+
+      - name: Run the combo Setup silently (install, then update)
+        shell: pwsh
+        run: |
+          foreach ($round in 1..2) {
+            $p = Start-Process "dist\SteamIdleAutomation-v0.0.1-Combo-Setup.exe" -Wait -PassThru `
+              -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/CURRENTUSER','/TYPE=both','/MERGETASKS=desktopicon',"/LOG=$env:RUNNER_TEMP\combo-$round.log"
+            Get-Content "$env:RUNNER_TEMP\combo-$round.log" -Tail 25
+            if ($p.ExitCode) { throw "combo Setup exit code $($p.ExitCode)" }
+          }
+          $root = "HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall"
+          $checks = @(
+            @{ Id = "{3B6F0C52-9D7E-4A61-B8F4-5C2E7A9D1E42}_is1"; Exe = "SteamIdleAutomation.exe" },
+            @{ Id = "{7E84A2F3-4C19-4C87-A923-9E2E5F3D7A01}_is1"; Exe = "steam_idle_preview.exe" }
+          )
+          $dirs = @()
+          foreach ($c in $checks) {
+            $loc = (Get-ItemProperty "$root\$($c.Id)").InstallLocation
+            Write-Host "$($c.Id) -> $loc"
+            if (-not (Test-Path (Join-Path $loc $c.Exe))) { throw "$($c.Exe) not installed" }
+            $dirs += $loc
+          }
+          if ($dirs[0] -eq $dirs[1]) { throw "both programs ended up in the same folder" }
+          if (Test-Path "$root\{5C1A9E3D-2B47-4F80-9D6A-8E4B3C7F1A25}_is1") { throw "combo Setup registered an uninstaller" }
+          Write-Host "OK: two separate programs, two folders, two uninstall entries."
+          # Each single Setup is the updater too: run over the existing install.
+          foreach ($exe in "Python-Tkinter", "Flutter-Dart") {
+            $p = Start-Process "dist\SteamIdleAutomation-v0.0.1-$exe-Setup.exe" -Wait -PassThru -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES'
+            if ($p.ExitCode) { throw "$exe Setup (update) exit code $($p.ExitCode)" }
+          }
+          foreach ($c in $checks) {
+            $loc = (Get-ItemProperty "$root\$($c.Id)").InstallLocation
+            if (-not (Test-Path (Join-Path $loc $c.Exe))) { throw "$($c.Exe) missing after update" }
+          }
+          Write-Host "OK: single Setups update in place."
