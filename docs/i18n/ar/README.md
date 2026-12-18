@@ -8,7 +8,7 @@
 
 أداة صغيرة لنظام Windows بواجهة رسومية (Python + Tkinter) تمر على مكتبة Steam **الخاصة بك** وتجعل Steam يحتسب وقت اللعب لكل لعبة – دون تشغيل اللعبة فعليًا.
 
-> ✅ **إصدار مستقر v2.8.0 – Windows x64 و macOS Apple Silicon (ARM64) و Linux x86_64 و Linux ARM64.** حزم جاهزة للمنصات الأربع (Windows `.exe` و macOS ARM64 `.dmg` و Linux `.tar.gz` + `.deb`) مع مكتبة محلية/API ووقت اللعب والإنجازات (7 أوضاع ترتيب) و Free Packages بالمتصفح المصغّر ومجلد البيانات المشترك `Documents/Steam Idle Automation`.
+> ✅ **إصدار مستقر v2.8.1 – Windows x64 و macOS Apple Silicon (ARM64) و Linux x86_64 و Linux ARM64.** حزم جاهزة للمنصات الأربع (Windows `.exe` و macOS ARM64 `.dmg` و Linux `.tar.gz` + `.deb`) مع مكتبة محلية/API ووقت اللعب والإنجازات (7 أوضاع ترتيب) و Free Packages بالمتصفح المصغّر ومجلد البيانات المشترك `Documents/Steam Idle Automation`.
 
 ## برنامجان مستقلان
 

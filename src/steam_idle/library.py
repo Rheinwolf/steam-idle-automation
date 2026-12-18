@@ -40,6 +40,9 @@ STEAMID64_BASE = 76561197960265728
 _APPINFO_V27 = 0x07564427
 _APPINFO_V28 = 0x07564428
 _APPINFO_V29 = 0x07564429
+_APPINFO_SHARD = 0x0756442A  # Steam client 12/2026+: appcache/appinfo/appinfo_00.vdf … appinfo_ff.vdf
+_SHARD_HEADER = 44           # magic, universe, shard, shard_count, entries, index_size, strings, strtab_size, data_size, 8 bytes
+_SHARD_BLOB_SKIP = 20        # every app blob starts with a 20-byte SHA-1, then binary VDF
 _PKGINFO_V27 = 0x06565527
 _PKGINFO_V28 = 0x06565528
 _BILLING_FREE_ON_DEMAND = 12
@@ -353,11 +356,76 @@ def _read_bvdf(buf: bytes, pos: int, string_table: Optional[list[str]] = None) -
     return out, pos
 
 
+def _appinfo_entry(appid: int, kv: dict, apps: dict[int, dict]) -> None:
+    common = kv.get("appinfo", {}).get("common", {})
+    if isinstance(common, dict):
+        name = str(common.get("name") or f"App {appid}")
+        app_type = str(common.get("type") or "").lower()
+        is_free = bool(common.get("isfreeapp") or common.get("freetodownload")
+                       or common.get("freedownload") or common.get("freeondemand"))
+        has_stats = bool(common.get("community_visible_stats"))
+        apps[appid] = {"name": name, "type": app_type, "free": is_free, "has_stats": has_stats}
+
+
+def _read_appinfo_shard(buf: bytes, apps: dict[int, dict]) -> None:
+    """Parse one ``appcache/appinfo/appinfo_XX.vdf`` shard (format 0x0756442A).
+
+    Layout: 44-byte header, an index of fixed-size entries (appid, data offset, size, …),
+    a string table and a data area. Each app blob is a SHA-1 followed by binary VDF
+    whose keys are indices into the shard's string table.
+    """
+    if len(buf) < _SHARD_HEADER:
+        return
+    (magic, _universe, _shard, _shards, count, index_size,
+     str_count, strtab_size, data_size) = struct.unpack_from("<9I", buf, 0)
+    if magic != _APPINFO_SHARD or count == 0 or index_size % count:
+        return
+    stride = index_size // count
+    strtab_off = _SHARD_HEADER + index_size
+    data_off = strtab_off + strtab_size
+    if stride < 12 or data_off > len(buf):
+        return
+    raw = buf[strtab_off:data_off].split(b"\x00")
+    strtab = [s.decode("utf-8", "replace") for s in raw[:str_count]]
+    data_end = min(len(buf), data_off + data_size)
+    for i in range(count):
+        appid, off, size = struct.unpack_from("<3I", buf, _SHARD_HEADER + i * stride)
+        start = data_off + off
+        if appid == 0 or size <= _SHARD_BLOB_SKIP or start + size > data_end:
+            continue
+        try:
+            kv, _ = _read_bvdf(buf[start:start + size], _SHARD_BLOB_SKIP, strtab)
+        except (ValueError, struct.error, IndexError):
+            continue
+        _appinfo_entry(appid, kv, apps)
+
+
 def read_appinfo(steam: Optional[Path]) -> dict[int, dict]:
-    """Read app names, types and flags from ``appcache/appinfo.vdf`` (v27–v29)."""
+    """Read app names, types and flags from Steam's local app cache.
+
+    Supports the single file ``appcache/appinfo.vdf`` (v27–v29) and the sharded
+    ``appcache/appinfo/appinfo_*.vdf`` files newer Steam clients write instead.
+    """
     if steam is None:
         return {}
-    path = steam / "appcache" / "appinfo.vdf"
+    apps: dict[int, dict] = {}
+    shard_dir = steam / "appcache" / "appinfo"
+    if shard_dir.is_dir():
+        for shard in sorted(shard_dir.glob("appinfo_*.vdf")):
+            try:
+                _read_appinfo_shard(shard.read_bytes(), apps)
+            except OSError:
+                continue
+    from_shards = len(apps)
+    legacy = _read_appinfo_file(steam / "appcache" / "appinfo.vdf")
+    for appid, info in legacy.items():
+        apps.setdefault(appid, info)
+    dlog_debug("lib", f"read_appinfo: sharded={from_shards} single_file={len(legacy)} total={len(apps)}")
+    return apps
+
+
+def _read_appinfo_file(path: Path) -> dict[int, dict]:
+    """Read the classic single-file ``appinfo.vdf`` (v27–v29)."""
     try:
         buf = path.read_bytes()
     except OSError:
@@ -403,14 +471,7 @@ def read_appinfo(steam: Optional[Path]) -> dict[int, dict]:
         except (ValueError, struct.error, IndexError):
             pos = entry_end
             continue
-        common = kv.get("appinfo", {}).get("common", {})
-        if isinstance(common, dict):
-            name = str(common.get("name") or f"App {appid}")
-            app_type = str(common.get("type") or "").lower()
-            is_free = bool(common.get("isfreeapp") or common.get("freetodownload")
-                           or common.get("freedownload") or common.get("freeondemand"))
-            has_stats = bool(common.get("community_visible_stats"))
-            apps[appid] = {"name": name, "type": app_type, "free": is_free, "has_stats": has_stats}
+        _appinfo_entry(appid, kv, apps)
         pos = entry_end
     return apps
 

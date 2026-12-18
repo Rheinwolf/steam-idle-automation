@@ -4,6 +4,13 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [2.8.1] – 2026-12-18
+
+### Düzeltildi – tüm kütüphane yeniden bulunuyor (~600 yerine 1.500+ oyun)
+- **Yeni Steam önbellek biçimi:** güncel Steam istemcileri yerel uygulama listesini artık tek bir dosyada (`appcache/appinfo.vdf`) değil, 256 küçük dosyada (`appcache/appinfo/appinfo_00.vdf` … `appinfo_ff.vdf`) tutuyor. Uygulama bu biçimi tanımıyordu, hiç yerel oyun bulamıyor ve yalnızca Steam Web API'nin döndürdüklerini (yaklaşık 600 satın alınmış ve oynanmış oyun) gösteriyordu. Ücretsiz lisanslar, hiç oynanmamış free-to-play oyunlar, araçlar ve yerel Steam istemcisindeki yazılımlar geri geldi.
+- Tek dosyalı eski Steam istemcileri çalışmaya devam ediyor.
+- **Testler:** 2 yeni test, toplam 163.
+
 ## [2.8.0] – 2026-12-18
 
 ### Eklendi – kendi adı, değişiklik günlüğü ve güncelleme denetimi olan bağımsız program
