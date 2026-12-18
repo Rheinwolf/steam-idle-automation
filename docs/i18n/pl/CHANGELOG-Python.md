@@ -4,6 +4,18 @@
 
 Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [3.0.0] – 2026-12-18
+
+### Dodano – Pilot w telefonie
+- **Sterowanie z telefonu:** *Ustawienia → Pilot w telefonie*. Włącz, zeskanuj kod QR, a przeglądarka telefonu pokaże przegląd: postęp, pozostały czas, uruchomione gry i start/stop dla ⏱ Czasu gry, 🏆 Osiągnięć i 🎁 Free Packages.
+- **Jak aplikacja na ekranie początkowym:** iPhone *Udostępnij → Do ekranu początkowego*, Android *Zainstaluj aplikację*. Ciemny wygląd Steam, angielski i niemiecki.
+- **Listy i pojedyncze gry:** Czas gry, Osiągnięcia i Free Packages z wyszukiwaniem i filtrami; uruchom lub zatrzymaj grę jednym dotknięciem; zmień liczbę gier równolegle; czytaj dziennik.
+- **Powiadomienia:** przebieg uruchomiony, zakończony lub zatrzymany, gra osiągnęła cel, dodano pakiety.
+- **Bezpiecznie:** domyślnie wyłączony. Każde żądanie wymaga 8-znakowego kodu; 10 błędnych kodów blokuje adres na minutę; *Nowy kod* rozłącza wszystkie telefony. Osiągnięcia startują dopiero po potwierdzeniu na telefonie. Poza domem: Tailscale.
+- **Jeden pilot dla obu programów:** Python/Tkinter i Flutter/Dart udostępniają tę samą stronę i to samo API.
+- **Gotowe na natywną aplikację:** udokumentowane, wersjonowane API (`docs/REMOTE_API.md`) z listą możliwości, strumieniem zdarzeń do powiadomień push i formatem QR czytelnym dla aplikacji.
+- **Testy:** 13 nowych testów (`test_remote_server.py`), łącznie 191.
+
 ## [2.9.1] – 2026-12-18
 
 ### Naprawiono – Jedna lista w kolejności startu i karty dla osiągnięć

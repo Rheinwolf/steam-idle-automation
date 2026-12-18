@@ -6,7 +6,7 @@
 
 Ein kleines Windows-Tool mit grafischer Oberfläche (Python + Tkinter), das **deine eigene** Steam-Bibliothek abarbeitet und Steam für jedes Spiel Spielzeit zählen lässt – ohne dass das Spiel wirklich startet.
 
-> ✅ **Stabiles Release v2.9.1 – Windows x64, macOS Apple Silicon (ARM64), Linux x86_64 & Linux ARM64.** Fertige Pakete für alle 4 Plattformen (Windows `.exe` Installer & Portable, macOS ARM64 `.dmg`, Linux `.tar.gz` + `.deb`), vollständiger lokaler & Web-API-Scan, Spielzeit-, Achievements- (7 Reihenfolgen + Live-Umsortierung) & Free-Packages-Automatik mit Mini-Browser-Login und gemeinsamem Datenordner `Dokumente/Steam Idle Automation`.
+> ✅ **Stabiles Release v3.0.0 – Windows x64, macOS Apple Silicon (ARM64), Linux x86_64 & Linux ARM64.** Fertige Pakete für alle 4 Plattformen (Windows `.exe` Installer & Portable, macOS ARM64 `.dmg`, Linux `.tar.gz` + `.deb`), vollständiger lokaler & Web-API-Scan, Spielzeit-, Achievements- (7 Reihenfolgen + Live-Umsortierung) & Free-Packages-Automatik mit Mini-Browser-Login und gemeinsamem Datenordner `Dokumente/Steam Idle Automation`.
 
 ## Zwei eigenständige Programme
 
@@ -62,6 +62,20 @@ Jedes Release enthält beide Programme mit einer gemeinsamen Versionsnummer. Jed
 2. **Sofort starten (ohne API-Key):** Achte darauf, dass Steam läuft und angemeldet ist, und starte **Steam Idle Automation** – deine lokale Steam-Bibliothek lädt sofort automatisch.
 3. *(Optional, für höchste Cloud-Genauigkeit)* **API-Key eintragen:** Öffne <https://steamcommunity.com/dev/apikey>, melde dich an, trage `localhost` als Domänenname ein und klicke auf **Registrieren**. Trag den Key unter **Einstellungen** ein (die 17-stellige SteamID64 wird automatisch erkannt oder steht bei Steam unter **Kontodetails**) und klicke auf **Speichern**.
 4. **Loslegen:** Prüfe mit **Test (2 Min.)**, ob Steam das Spiel als laufend anzeigt, schalte oben zwischen **⏱ Spielzeit** und **🏆 Achievements** um und klicke auf **▶ Start**. Du kannst das Fenster jederzeit schließen – laufende Spiele werden sauber beendet, und beim nächsten Start geht es dort weiter, wo du aufgehört hast.
+
+## 📱 Handy-Fernbedienung (neu in 3.0.0)
+
+Steuere beide Programme aus dem Browser deines Handys – ohne App Store, ohne Konto, ohne Cloud.
+
+1. **Am PC:** *Einstellungen → Handy-Fernbedienung* → einschalten. Ein QR-Code und ein 8-stelliger Kopplungscode erscheinen.
+2. **Am Handy (gleiches WLAN):** QR-Code mit der Kamera scannen. Beim ersten Start fragt Windows nach der Firewall – *Zugriff zulassen* klicken.
+3. **Wie eine App:** iPhone: *Teilen → Zum Home-Bildschirm*; Android: *App installieren*.
+
+Du bekommst die Übersicht mit Fortschritt und Restzeit, Start/Stopp für ⏱ Spielzeit, 🏆 Achievements und 🎁 Free Packages, die Listen mit Suche, einzelne Spiele per Tipp, die Zahl paralleler Spiele, das Protokoll und Meldungen (Spiel hat sein Ziel erreicht, Pakete hinzugefügt, Lauf fertig).
+
+- **Unterwegs:** [Tailscale](https://tailscale.com/) auf PC und Handy installieren und die mit *Tailscale* markierte Adresse (100.x.x.x) nehmen.
+- **Sicherheit:** standardmäßig aus. Jede Anfrage braucht den Kopplungscode, 10 falsche Codes sperren die Adresse für eine Minute, *Neuer Code* trennt alle Handys. Achievements starten erst nach einer Bestätigung am Handy.
+- **Entwickler:** Die API für eine spätere native App steht in [docs/REMOTE_API.md](../../REMOTE_API.md).
 
 ## Fahrplan
 

@@ -4,6 +4,18 @@
 
 Beide programma's delen één versienummer en verschijnen in dezelfde release. Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [3.0.0] – 2026-12-18
+
+### Toegevoegd – Afstandsbediening via telefoon
+- **Bediening vanaf de telefoon:** *Instellingen → Afstandsbediening via telefoon*. Inschakelen, QR-code scannen en de browser van de telefoon toont het overzicht: voortgang, resterende tijd, lopende games en starten/stoppen voor ⏱ Speeltijd, 🏆 Prestaties en 🎁 Free Packages.
+- **Als een app op het beginscherm:** iPhone *Deel → Zet op beginscherm*, Android *App installeren*. Donkere Steam-look, Engels en Duits.
+- **Lijsten en losse games:** Speeltijd, Prestaties en Free Packages met zoeken en filters; één game starten of stoppen met een tik; aantal parallelle games wijzigen; logboek lezen.
+- **Meldingen:** run gestart, klaar of gestopt, game heeft doel bereikt, pakketten toegevoegd.
+- **Veilig:** standaard uit. Elk verzoek vraagt de koppelcode van 8 tekens; 10 foute codes blokkeren het adres een minuut; *Nieuwe code* koppelt alle telefoons los. Prestaties starten pas na bevestiging op de telefoon. Onderweg: Tailscale.
+- **Eén afstandsbediening voor beide programma's:** Python/Tkinter en Flutter/Dart leveren dezelfde pagina en dezelfde API.
+- **Klaar voor een native app:** gedocumenteerde, geversioneerde API (`docs/REMOTE_API.md`) met mogelijkhedenlijst, gebeurtenisfeed voor pushmeldingen en een QR-formaat dat een app kan lezen.
+- **Tests:** 13 nieuwe tests (`test_remote_server.py`), 191 in totaal.
+
 ## [2.9.1] – 2026-12-18
 
 ### Opgelost – Eén lijst in startvolgorde en tabbladen voor prestaties

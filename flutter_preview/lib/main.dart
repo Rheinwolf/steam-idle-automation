@@ -14,6 +14,7 @@ import 'core/eta.dart';
 import 'core/free_packages.dart';
 import 'core/l10n.dart';
 
+import 'core/remote_server.dart';
 import 'core/run_control.dart';
 import 'core/scheduler.dart';
 import 'core/steam_library.dart';
@@ -21,10 +22,11 @@ import 'core/steam_login.dart';
 import 'core/steamworks_finder.dart';
 import 'core/updater.dart';
 import 'models.dart';
+import 'remote_qr.dart';
 import 'theme.dart';
 
 /// The one place for the app version (window, sidebar, debug log).
-const String kAppVersion = '2.9.1';
+const String kAppVersion = '3.0.0';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -87,7 +89,8 @@ class PreviewShell extends StatefulWidget {
 }
 
 class _PreviewShellState extends State<PreviewShell>
-    with SingleTickerProviderStateMixin, WidgetsBindingObserver {
+    with SingleTickerProviderStateMixin, WidgetsBindingObserver
+    implements RemoteBridge {
   NavTab _tab = NavTab.playtime;
   ViewDensity _density = ViewDensity.compactTable;
   StatusFilter _statusFilter = StatusFilter.all;
@@ -162,6 +165,14 @@ class _PreviewShellState extends State<PreviewShell>
   String _language = '';
   bool _checkUpdates = true;
   bool _updateChecking = false;
+  // Phone remote (web page served to the iPhone).
+  RemoteServer? _remote;
+  bool _remoteEnabled = false;
+  int _remotePort = 8765;
+  String _remoteToken = '';
+  String _remoteError = '';
+  List<RemoteAddress> _remoteAddrs = const [];
+  int _remoteQrIndex = 0;
   CoverCacheStats _coverStats = const CoverCacheStats(
     fileCount: 0,
     totalBytes: 0,
@@ -263,6 +274,7 @@ class _PreviewShellState extends State<PreviewShell>
 
     if (widget.autoLoadRealLibrary) {
       unawaited(_loadRealSteamLibrary(silentIfEmpty: true));
+      unawaited(_initRemoteFromConfig());
       // Own update check of the Flutter/Dart edition (can be turned off in Settings).
       Future.delayed(const Duration(seconds: 5), () async {
         if (!mounted) return;
@@ -272,6 +284,363 @@ class _PreviewShellState extends State<PreviewShell>
         } catch (_) {}
       });
     }
+  }
+
+  // -- Phone remote ----------------------------------------------------------
+
+  Future<void> _initRemoteFromConfig() async {
+    try {
+      final st = await ConfigStore.loadReadOnly();
+      if (!mounted) return;
+      setState(() {
+        _remoteEnabled = st.config.remoteEnabled;
+        _remotePort = st.config.remotePort;
+        _remoteToken = st.config.remoteToken;
+      });
+      if (_remoteEnabled) await _startRemote();
+    } catch (_) {}
+  }
+
+  /// Starts (or restarts) the remote server with the saved port and code.
+  Future<void> _startRemote() async {
+    if (_remoteToken.isEmpty) {
+      _remoteToken = RemoteToken.generate();
+      await ConfigStore.savePatch({'remote_token': _remoteToken});
+    }
+    final server = _remote ??= RemoteServer(bridge: this, appKind: 'flutter', version: kAppVersion);
+    try {
+      await server.start(port: _remotePort, token: _remoteToken);
+      final addrs = await RemoteServer.localAddresses();
+      if (!mounted) return;
+      setState(() {
+        _remoteError = '';
+        _remoteAddrs = addrs;
+        if (_remoteQrIndex >= addrs.length) _remoteQrIndex = 0;
+      });
+      _addLog('Fernbedienung aktiv auf Port $_remotePort (${addrs.map((a) => a.ip).join(', ')})', tag: 'remote');
+    } catch (e) {
+      if (!mounted) return;
+      setState(() => _remoteError = tr('Port {0} ist belegt (läuft die andere Steam-Idle-App mit Fernbedienung?).', [_remotePort]));
+      _addLog('Fernbedienung konnte nicht starten: $e', tag: 'remote', severity: 'warn');
+    }
+  }
+
+  Future<void> _setRemoteEnabled(bool on) async {
+    setState(() => _remoteEnabled = on);
+    await ConfigStore.savePatch({'remote_enabled': on, 'remote_port': _remotePort});
+    if (on) {
+      await _startRemote();
+    } else {
+      await _remote?.stop();
+      if (mounted) setState(() => _remoteError = '');
+      _addLog('Fernbedienung ausgeschaltet', tag: 'remote');
+    }
+  }
+
+  /// New pairing code: every phone has to connect again.
+  Future<void> _newRemoteToken() async {
+    final ok = await _confirm(
+      title: tr('Neuen Code erzeugen?'),
+      message: tr('Alle verbundenen Handys werden getrennt und müssen den neuen Code eingeben oder den QR-Code neu scannen.'),
+      okLabel: tr('Neuer Code'),
+    );
+    if (!ok) return;
+    setState(() => _remoteToken = RemoteToken.generate());
+    await ConfigStore.savePatch({'remote_token': _remoteToken});
+    if (_remoteEnabled) await _startRemote();
+  }
+
+  Future<void> _setRemotePort(int port) async {
+    if (port < 1024 || port > 65535 || port == _remotePort) return;
+    setState(() => _remotePort = port);
+    await ConfigStore.savePatch({'remote_port': port});
+    if (_remoteEnabled) await _startRemote();
+  }
+
+  Map<String, dynamic> _remoteGame(PreviewGame g) => {
+        'appid': g.appid,
+        'name': g.name,
+        'state': g.state.name,
+        'hours': g.playtimeMinutes / 60.0,
+        'target_hours': g.targetMinutes / 60.0,
+        'progress': g.playtimeProgress,
+        'ach_unlocked': g.achUnlocked,
+        'ach_total': g.achTotal,
+        'ach_tab': RunControl.achievementTabOf(g),
+      };
+
+  @override
+  Map<String, dynamic> remoteStatus() {
+    final running = _games.where((g) => g.state == GameRunState.running).length;
+    final open = _games.where((g) => g.state == GameRunState.queued || g.state == GameRunState.running).length;
+    final done = _games.where((g) => g.state == GameRunState.done).length;
+    final avg = _games.isEmpty ? 0.0 : _games.map((g) => g.playtimeProgress).reduce((a, b) => a + b) / _games.length;
+    final ptEta = _eta.estimatePlaytime(_games, _userConfig, _playtimeSlots);
+    final achEta = _eta.estimateAchievements(_games, _userConfig, _achSlots);
+    final achGames = _games.where((g) => g.achTotal > 0);
+    final achIds = _workerMgr.runningAppIdsForOwner('achievements');
+    final ptIds = _workerMgr.runningAppIdsForOwner('idle');
+    final active = <Map<String, dynamic>>[];
+    for (final g in _games) {
+      final isAch = achIds.contains(g.appid);
+      if (g.state == GameRunState.running || ptIds.contains(g.appid) || isAch) {
+        active.add({..._remoteGame(g), 'state': 'running', 'mode': isAch ? 'achievements' : 'playtime'});
+      }
+    }
+    active.sort((a, b) => (b['progress'] as double).compareTo(a['progress'] as double));
+    int freeCount(FreePkgState st) => _freePackages.where((p) => p.state == st).length;
+    return {
+      'library': {'total': _games.length, 'source': _librarySourceLabel, 'loading': _loadingSteam},
+      'playtime': {
+        'running': _playtimeRunning,
+        'standby': _playtimeStandby,
+        'slots': _playtimeSlots,
+        'active': running,
+        'open': open,
+        'done': done,
+        'total': _games.length,
+        'progress': avg,
+        'eta': ptEta.label,
+        'eta_sub': ptEta.subLabel,
+      },
+      'achievements': {
+        'running': _achRunning,
+        'standby': _achStandby,
+        'slots': _achSlots,
+        'active': achIds.length,
+        'open_games': _games.where((g) => RunControl.achievementTabOf(g) == 'open').length,
+        'unlocked': achGames.fold<int>(0, (s, g) => s + g.achUnlocked),
+        'total': achGames.fold<int>(0, (s, g) => s + g.achTotal),
+        'eta': achEta.label,
+        'eta_sub': achEta.subLabel,
+      },
+      'free': {
+        'running': _freeRunning,
+        'available': _usingRealSteam && _userConfig.hasFreeSession,
+        'waiting': freeCount(FreePkgState.waiting) + freeCount(FreePkgState.claiming),
+        'claimed': freeCount(FreePkgState.claimed),
+        'skipped': freeCount(FreePkgState.skipped),
+        'total': _freePackages.length,
+        'claimed_session': _freeClaimedSession,
+        'pause_reason': _freeClaimPauseReason,
+        'pause_until': _freeClaimPauseUntil == null ? null : _freeClaimPauseUntil!.millisecondsSinceEpoch ~/ 1000,
+      },
+      'active': active,
+    };
+  }
+
+  @override
+  Map<String, dynamic> remoteList(String list, String filter, String query, int offset, int limit) {
+    final q = query.trim().toLowerCase();
+    bool hit(String name, int appid) => q.isEmpty || name.toLowerCase().contains(q) || appid.toString().contains(q);
+    if (list == 'free') {
+      final pkgs = FreePackagesService.filterAndSort(
+        _freePackages,
+        options: _currentFreeScanOptions(),
+        statusFilter: filter,
+        searchQuery: query,
+        randomSeed: _freeRandomSeed,
+      );
+      return remotePage([
+        for (final p in pkgs)
+          {
+            'appid': p.appid,
+            'subid': p.subid,
+            'name': p.name,
+            'state': p.state.name,
+            'detail': trDyn(p.detail),
+            'achievements': p.achievements,
+            'type': p.normalizedType,
+          }
+      ], offset, limit);
+    }
+    if (list == 'achievements') {
+      final all = List<PreviewGame>.from(_games);
+      final saveSearch = _search;
+      final saveFilter = _statusFilter;
+      _search = '';
+      _statusFilter = StatusFilter.all;
+      final sorted = _sortedAchievementGames();
+      _search = saveSearch;
+      _statusFilter = saveFilter;
+      final rows = sorted.isEmpty ? all : sorted;
+      return remotePage([
+        for (final g in rows)
+          if (hit(g.name, g.appid) && (filter == 'all' || RunControl.achievementTabOf(g) == filter)) _remoteGame(g)
+      ], offset, limit);
+    }
+    final sorted = RunControl.sortPlaytimeView(List<PreviewGame>.from(_games), _userConfig, _ptOrder, seed: _ptRandomSeed);
+    bool keep(PreviewGame g) => switch (filter) {
+          'running' => g.state == GameRunState.running,
+          'open' => g.state == GameRunState.queued || g.state == GameRunState.running,
+          'done' => g.state == GameRunState.done,
+          _ => true,
+        };
+    return remotePage([
+      for (final g in sorted)
+        if (hit(g.name, g.appid) && keep(g)) _remoteGame(g)
+    ], offset, limit);
+  }
+
+  @override
+  List<String> remoteLog(int n) {
+    final lines = DebugLogger.instance.visibleLines;
+    final start = math.max(0, lines.length - n);
+    return lines.sublist(start).reversed.toList();
+  }
+
+  @override
+  Future<Map<String, dynamic>> remoteAction(String action, Map<String, dynamic> body) async {
+    if (_disposed) return {'ok': false, 'error': 'closing'};
+    _addLog('Fernbedienung: $action', tag: 'remote');
+    switch (action) {
+      case 'playtime_start':
+        if (!_playtimeRunning) await _togglePlaytimeBatch();
+        return {'ok': true, 'message': tr('⏱ Spielzeit gestartet.')};
+      case 'playtime_stop':
+        if (_playtimeRunning) await _togglePlaytimeBatch();
+        return {'ok': true, 'message': tr('⏹ Spielzeit gestoppt.')};
+      case 'achievements_start':
+        if (body['confirm'] != true) return {'ok': false, 'error': 'confirm required'};
+        if (!_achRunning) await _toggleAchBatch(confirmed: true);
+        return {'ok': true, 'message': tr('🏆 Achievements gestartet.')};
+      case 'achievements_stop':
+        if (_achRunning) await _toggleAchBatch();
+        return {'ok': true, 'message': tr('⏹ Achievements gestoppt.')};
+      case 'free_start':
+        if (!_freeRunning) await _toggleFreeAutoClaim();
+        return {'ok': true, 'message': tr('🎁 Free Packages gestartet.')};
+      case 'free_stop':
+        if (_freeRunning) await _toggleFreeAutoClaim();
+        return {'ok': true, 'message': tr('⏹ Free Packages gestoppt.')};
+      case 'library_reload':
+        if (_loadingSteam) return {'ok': true, 'message': tr('Bibliothek wird schon geladen…')};
+        if (_playtimeRunning || _achRunning) {
+          unawaited(_refreshLibraryLive(reason: 'Fernbedienung'));
+        } else {
+          unawaited(_loadRealSteamLibrary());
+        }
+        return {'ok': true, 'message': tr('↻ Bibliothek wird neu geladen…')};
+      case 'set_playtime_slots':
+        final v = int.tryParse('${body['value']}');
+        if (v == null) return {'ok': false, 'error': 'value'};
+        setState(() => _playtimeSlots = v.clamp(1, 32));
+        _saveUiPref({'max_parallel': _playtimeSlots});
+        return {'ok': true, 'message': tr('Spielzeit parallel: {0}', [_playtimeSlots])};
+      case 'game_toggle':
+        final id = int.tryParse('${body['appid']}');
+        final matches = _games.where((g) => g.appid == id).toList();
+        if (matches.isEmpty) return {'ok': false, 'error': 'unknown game'};
+        final g = matches.first;
+        final wasRunning = g.state == GameRunState.running;
+        await _toggleSingleGameIdle(g);
+        return {'ok': true, 'message': wasRunning ? tr('⏹ {0} gestoppt.', [g.name]) : tr('▶ {0} gestartet.', [g.name])};
+    }
+    return {'ok': false, 'error': 'unknown action'};
+  }
+
+  Widget _remoteSettingsCard(AppPalette p) {
+    final running = _remote?.running == true;
+    final addrs = _remoteAddrs;
+    final qrAddr = addrs.isEmpty ? null : addrs[_remoteQrIndex.clamp(0, addrs.length - 1)];
+    String kindLabel(RemoteAddressKind k) => switch (k) {
+          RemoteAddressKind.home => tr('Heimnetz (WLAN)'),
+          RemoteAddressKind.tailscale => tr('Tailscale (unterwegs)'),
+          RemoteAddressKind.other => tr('Sonstiges Netz'),
+        };
+    return _settingsCard(p, tr('📱 Handy-Fernbedienung (iPhone & Android)'), [
+      Text(
+        tr('Steuere Spielzeit, Achievements und Free Packages vom Handy aus. Die Seite wird von diesem PC geliefert: auf dem iPhone in Safari öffnen und „Zum Home-Bildschirm“ wählen. Unterwegs klappt es mit der kostenlosen App Tailscale auf PC und Handy.'),
+        style: TextStyle(color: p.muted, fontSize: 12),
+      ),
+      const SizedBox(height: 8),
+      Wrap(
+        spacing: 12,
+        runSpacing: 8,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        children: [
+          Row(mainAxisSize: MainAxisSize.min, children: [
+            Switch(
+              key: const ValueKey('remote_enabled_switch'),
+              value: _remoteEnabled,
+              onChanged: (v) => unawaited(_setRemoteEnabled(v)),
+            ),
+            Text(tr('Fernbedienung einschalten'), style: TextStyle(color: p.text, fontSize: 12.5, fontWeight: FontWeight.w700)),
+          ]),
+          SizedBox(
+            width: 120,
+            child: TextFormField(
+              key: ValueKey('remote_port_$_remotePort'),
+              initialValue: '$_remotePort',
+              keyboardType: TextInputType.number,
+              style: TextStyle(color: p.text, fontSize: 12.5),
+              decoration: InputDecoration(labelText: tr('Port'), isDense: true),
+              onFieldSubmitted: (v) => unawaited(_setRemotePort(int.tryParse(v.trim()) ?? _remotePort)),
+            ),
+          ),
+          if (_remoteEnabled)
+            _tinyTag(p, running ? tr('● Aktiv') : tr('● Aus'), running ? p.success : p.danger),
+        ],
+      ),
+      if (_remoteError.isNotEmpty) ...[
+        const SizedBox(height: 6),
+        Text(_remoteError, style: TextStyle(color: p.danger, fontSize: 12)),
+      ],
+      if (_remoteEnabled && running) ...[
+        const SizedBox(height: 12),
+        Wrap(
+          spacing: 18,
+          runSpacing: 12,
+          children: [
+            if (qrAddr != null) RemoteQrCode(data: qrAddr.url(_remotePort, token: _remoteToken)),
+            ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 460),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(tr('1. iPhone-Kamera auf den QR-Code richten und den Link antippen.'), style: TextStyle(color: p.text, fontSize: 12.5)),
+                  Text(tr('2. In Safari: Teilen › „Zum Home-Bildschirm“.'), style: TextStyle(color: p.text, fontSize: 12.5)),
+                  Text(tr('3. Beim ersten Mal fragt Windows nach der Firewall: „Zugriff zulassen“ (private Netzwerke).'), style: TextStyle(color: p.text, fontSize: 12.5)),
+                  const SizedBox(height: 10),
+                  Row(children: [
+                    Text(tr('Code: '), style: TextStyle(color: p.muted, fontSize: 12.5)),
+                    SelectableText(RemoteToken.pretty(_remoteToken),
+                        style: TextStyle(color: p.accent, fontSize: 20, fontWeight: FontWeight.w900, letterSpacing: 2)),
+                    const SizedBox(width: 10),
+                    OutlinedButton.icon(
+                      onPressed: () => unawaited(_newRemoteToken()),
+                      icon: const Icon(Icons.refresh_rounded, size: 15),
+                      label: Text(tr('Neuer Code'), style: const TextStyle(fontSize: 12)),
+                    ),
+                  ]),
+                  const SizedBox(height: 8),
+                  Text(tr('Adressen (für den QR-Code antippen):'), style: TextStyle(color: p.muted, fontSize: 12)),
+                  for (var i = 0; i < addrs.length; i++)
+                    InkWell(
+                      onTap: () => setState(() => _remoteQrIndex = i),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 3),
+                        child: Row(mainAxisSize: MainAxisSize.min, children: [
+                          Icon(i == _remoteQrIndex ? Icons.qr_code_2_rounded : Icons.circle_outlined,
+                              size: 15, color: i == _remoteQrIndex ? p.accent : p.muted),
+                          const SizedBox(width: 6),
+                          SelectableText('http://${addrs[i].ip}:$_remotePort',
+                              style: TextStyle(color: p.text, fontSize: 12.5, fontWeight: FontWeight.w700)),
+                          const SizedBox(width: 8),
+                          Text(kindLabel(addrs[i].kind), style: TextStyle(color: p.muted, fontSize: 11.5)),
+                        ]),
+                      ),
+                    ),
+                  if (addrs.isEmpty)
+                    Text(tr('Keine Netzwerkadresse gefunden – ist der PC mit dem WLAN/LAN verbunden?'),
+                        style: TextStyle(color: p.warning, fontSize: 12)),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ],
+    ]);
   }
 
   // -- Updates ---------------------------------------------------------------
@@ -517,6 +886,7 @@ class _PreviewShellState extends State<PreviewShell>
   void dispose() {
     _disposed = true;
     WidgetsBinding.instance.removeObserver(this);
+    unawaited(_remote?.stop());
     CoverCache.instance.close();
     unawaited(_workerMgr.stopAll());
     _ambientCtrl.dispose();
@@ -896,6 +1266,9 @@ class _PreviewShellState extends State<PreviewShell>
           _language = userState.config.language;
           L10n.setLanguage(_language);
           _checkUpdates = userState.config.checkUpdates;
+          _remoteEnabled = userState.config.remoteEnabled;
+          _remotePort = userState.config.remotePort;
+          _remoteToken = userState.config.remoteToken;
           _coverStats = covSt;
           _logFileSize = sz;
           _includeGames = userState.config.includeGames;
@@ -1485,7 +1858,7 @@ class _PreviewShellState extends State<PreviewShell>
     }
   }
 
-  Future<void> _toggleAchBatch() async {
+  Future<void> _toggleAchBatch({bool confirmed = false}) async {
     if (_achRunning) {
       setState(() {
         _achRunning = false;
@@ -1497,7 +1870,7 @@ class _PreviewShellState extends State<PreviewShell>
       unawaited(_afterRunCleanup());
       return;
     }
-    if (_canRunNativeSteamworks && !_freeRunning) {
+    if (_canRunNativeSteamworks && !_freeRunning && !confirmed) {
       final maxTxt = _userConfig.achievementsMax > 0 ? tr('max. {0} pro Spiel', [_userConfig.achievementsMax]) : tr('alle pro Spiel');
       final ok = await _confirm(
         title: tr('Achievements freischalten?'),
@@ -4414,6 +4787,9 @@ class _PreviewShellState extends State<PreviewShell>
             ],
           ),
           const SizedBox(height: 12),
+
+          // Phone remote first: it is what people look for when they come here for it.
+          _remoteSettingsCard(p),
 
           // Card 1: Themes, OSD-Safe & Ambient
           _settingsCard(p, tr('🎨 Themes, OSD-Safe-Zone & Darstellung'), [

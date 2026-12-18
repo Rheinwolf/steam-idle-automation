@@ -6,7 +6,7 @@
 
 Een kleine Windows-tool met grafische interface (Python + Tkinter) die **je eigen** Steam-bibliotheek afwerkt en Steam voor elk spel speeltijd laat tellen – zonder dat het spel echt start.
 
-> ✅ **Stabiele release v2.9.1 – Windows x64, macOS Apple Silicon (ARM64), Linux x86_64 & Linux ARM64.** Kant-en-klare pakketten voor alle 4 platformen (Windows `.exe`, macOS ARM64 `.dmg`, Linux `.tar.gz` + `.deb`), lokale/API-bibliotheek, speeltijd, achievements (7 volgordes), Free Packages met mini-browser en gedeelde map `Documents/Steam Idle Automation`.
+> ✅ **Stabiele release v3.0.0 – Windows x64, macOS Apple Silicon (ARM64), Linux x86_64 & Linux ARM64.** Kant-en-klare pakketten voor alle 4 platformen (Windows `.exe`, macOS ARM64 `.dmg`, Linux `.tar.gz` + `.deb`), lokale/API-bibliotheek, speeltijd, achievements (7 volgordes), Free Packages met mini-browser en gedeelde map `Documents/Steam Idle Automation`.
 
 ## Twee zelfstandige programma's
 
@@ -57,6 +57,20 @@ Elke release bevat beide programma's met één gedeeld versienummer. Elk program
 3. **API-sleutel ophalen:** open <https://steamcommunity.com/dev/apikey>, log in, vul `localhost` in als domeinnaam, accepteer de voorwaarden en klik op **Registreren**. Houd de sleutel geheim.
 4. **SteamID64 vinden:** klik in de Steam-client rechtsboven op je naam → **Accountgegevens**. Het getal van 17 cijfers dat begint met `7656119…` is je SteamID64.
 5. **Starten:** dubbelklik op `start.bat`. Vul je API-sleutel en SteamID64 in, klik op **Test (2 min)** om te controleren of Steam het spel als actief toont, daarna op **Show list** om te zien welke spellen worden afgewerkt en hoe lang dat duurt, en tot slot op **Start**. Je kunt het venster altijd sluiten – lopende spellen worden netjes gestopt en bij de volgende start ga je verder waar je was gebleven. `test_worker.bat` blijft beschikbaar voor een snelle test zonder interface.
+
+## 📱 Afstandsbediening via telefoon (nieuw in 3.0.0)
+
+Bedien beide programma's vanuit de browser van je telefoon – zonder app store, zonder account, zonder cloud.
+
+1. **Op de pc:** *Instellingen → Afstandsbediening via telefoon → Inschakelen*. Er verschijnen een QR-code en een koppelcode van 8 tekens.
+2. **Op de telefoon (zelfde wifi):** scan de QR-code met de camera. Bij de eerste start vraagt Windows naar de firewall – klik op *Toegang toestaan*.
+3. **Als een app:** iPhone: *Deel → Zet op beginscherm*; Android: *App installeren*.
+
+Je krijgt het overzicht met voortgang en resterende tijd, starten/stoppen voor ⏱ Speeltijd, 🏆 Prestaties en 🎁 Free Packages, de lijsten met zoeken, losse games met één tik, het aantal parallelle games, het logboek en meldingen (game heeft doel bereikt, pakketten toegevoegd, run klaar).
+
+- **Onderweg:** installeer [Tailscale](https://tailscale.com/) op pc en telefoon en gebruik het adres gemarkeerd met *Tailscale* (100.x.x.x).
+- **Veiligheid:** standaard uit. Elk verzoek vraagt de koppelcode, 10 foute codes blokkeren dat adres een minuut, *Nieuwe code* koppelt alle telefoons los. Prestaties starten pas na een bevestiging op de telefoon.
+- **Ontwikkelaars:** de API voor een toekomstige native app staat in [docs/REMOTE_API.md](../../REMOTE_API.md).
 
 ## Roadmap
 

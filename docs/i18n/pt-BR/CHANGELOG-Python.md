@@ -4,6 +4,18 @@
 
 Os dois programas compartilham um mesmo número de versão e saem no mesmo release. Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [3.0.0] – 2026-12-18
+
+### Adicionado – Controle remoto pelo celular
+- **Controle pelo celular:** *Configurações → Controle remoto pelo celular*. Ative, escaneie o QR code e o navegador do celular mostra a visão geral: progresso, tempo restante, jogos em execução e iniciar/parar para ⏱ Tempo de jogo, 🏆 Conquistas e 🎁 Free Packages.
+- **Como um app na tela de início:** iPhone *Compartilhar → Adicionar à Tela de Início*, Android *Instalar app*. Visual escuro da Steam, inglês e alemão.
+- **Listas e jogos avulsos:** Tempo de jogo, Conquistas e Free Packages com busca e filtros; iniciar ou parar um jogo com um toque; mudar o número de jogos em paralelo; ler o log.
+- **Avisos:** execução iniciada, concluída ou parada, jogo atingiu a meta, pacotes adicionados.
+- **Seguro:** desligado por padrão. Toda requisição exige o código de 8 caracteres; 10 códigos errados bloqueiam o endereço por um minuto; *Novo código* desconecta todos os celulares. As conquistas só começam após confirmação no celular. Fora de casa: Tailscale.
+- **Um controle para os dois programas:** Python/Tkinter e Flutter/Dart servem a mesma página e a mesma API.
+- **Pronto para um app nativo:** API documentada e versionada (`docs/REMOTE_API.md`) com lista de recursos, feed de eventos para notificações push e um formato de QR que um app pode ler.
+- **Testes:** 13 testes novos (`test_remote_server.py`), 191 no total.
+
 ## [2.9.1] – 2026-12-18
 
 ### Corrigido – Uma lista na ordem de início e abas para conquistas

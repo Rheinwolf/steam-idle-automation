@@ -6,7 +6,7 @@
 
 Un piccolo strumento per Windows con interfaccia grafica (Python + Tkinter) che scorre la **tua** libreria Steam e fa conteggiare a Steam il tempo di gioco per ogni titolo, senza avviare davvero il gioco.
 
-> ✅ **Release stabile v2.9.1 – Windows x64, macOS Apple Silicon (ARM64), Linux x86_64 e Linux ARM64.** Pacchetti pronti per tutte e 4 le piattaforme (Windows `.exe`, macOS ARM64 `.dmg`, Linux `.tar.gz` + `.deb`), libreria locale/API, ore di gioco, achievement (7 ordini), Free Packages con mini-browser e cartella condivisa `Documents/Steam Idle Automation`.
+> ✅ **Release stabile v3.0.0 – Windows x64, macOS Apple Silicon (ARM64), Linux x86_64 e Linux ARM64.** Pacchetti pronti per tutte e 4 le piattaforme (Windows `.exe`, macOS ARM64 `.dmg`, Linux `.tar.gz` + `.deb`), libreria locale/API, ore di gioco, achievement (7 ordini), Free Packages con mini-browser e cartella condivisa `Documents/Steam Idle Automation`.
 
 ## Due programmi indipendenti
 
@@ -57,6 +57,20 @@ Ogni release contiene entrambi i programmi con un numero di versione comune. Ogn
 3. **Ottenere la chiave API:** apri <https://steamcommunity.com/dev/apikey>, accedi, inserisci `localhost` come nome di dominio, accetta i termini e fai clic su **Registra**. Tieni segreta la chiave.
 4. **Trovare il tuo SteamID64:** nel client Steam fai clic sul tuo nome (in alto a destra) → **Dettagli account**. Il numero di 17 cifre che inizia con `7656119…` è il tuo SteamID64.
 5. **Avviare:** fai doppio clic su `start.bat`. Inserisci chiave API e SteamID64, fai clic su **Test (2 min)** per verificare che Steam mostri il gioco in esecuzione, poi su **Show list** per vedere quali giochi verranno elaborati e quanto tempo servirà, e infine su **Start**. Puoi chiudere la finestra in qualsiasi momento: i giochi in corso vengono chiusi in modo pulito e al prossimo avvio si riprende da dove eri rimasto. `test_worker.bat` resta disponibile per un test rapido senza interfaccia.
+
+## 📱 Telecomando dal telefono (novità in 3.0.0)
+
+Controlla entrambi i programmi dal browser del telefono – senza app store, senza account, senza cloud.
+
+1. **Sul PC:** *Impostazioni → Telecomando dal telefono → Attiva*. Compaiono un codice QR e un codice di abbinamento di 8 caratteri.
+2. **Sul telefono (stessa Wi-Fi):** inquadra il codice QR con la fotocamera. Al primo avvio Windows chiede del firewall – fai clic su *Consenti accesso*.
+3. **Come un'app:** iPhone: *Condividi → Aggiungi alla schermata Home*; Android: *Installa app*.
+
+Ottieni la panoramica con avanzamento e tempo rimanente, avvio/arresto di ⏱ Tempo di gioco, 🏆 Obiettivi e 🎁 Free Packages, le liste con ricerca, i singoli giochi con un tocco, il numero di giochi in parallelo, il registro e le notifiche (gioco ha raggiunto l'obiettivo, pacchetti aggiunti, esecuzione finita).
+
+- **Fuori casa:** installa [Tailscale](https://tailscale.com/) su PC e telefono e usa l'indirizzo segnato *Tailscale* (100.x.x.x).
+- **Sicurezza:** disattivato per impostazione predefinita. Ogni richiesta richiede il codice di abbinamento, 10 codici errati bloccano l'indirizzo per un minuto, *Nuovo codice* scollega tutti i telefoni. Gli obiettivi partono solo dopo una conferma sul telefono.
+- **Sviluppatori:** l'API per una futura app nativa è descritta in [docs/REMOTE_API.md](../../REMOTE_API.md).
 
 ## Tabella di marcia
 

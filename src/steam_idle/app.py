@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import collections
 import ctypes
 import os
 import queue
@@ -28,7 +29,7 @@ from .config import (ACH_ORDER_MODES, ACH_ORDER_PROGRESS, ACH_ORDER_RANDOM, PT_O
                      STORAGE_APPDATA, STORAGE_CUSTOM, STORAGE_DOCUMENTS, STORAGE_LOCAL, STORAGE_MODES,
                      Settings, load_done, load_settings, normalize_achievements_order, parse_excluded,
                      save_done, save_settings)
-from .debug_log import (LOG_ALL, LOG_IMPORTANT, LOG_LEVELS, LOG_OFF, LVL_DEBUG, LVL_INFO,
+from .debug_log import (LOG_ALL, LOG_IMPORTANT, LOG_LEVELS, LOG_OFF, LVL_DEBUG, LVL_INFO, LVL_WARN,
                         dlog_debug, dlog_info, format_file_size, format_settings_summary,
                         get_logger, normalize_log_level)
 from .eta import (CONF_EXACT, EtaEstimate, EtaStats, estimate_achievements_eta, estimate_free_eta,
@@ -52,7 +53,8 @@ from .freepackages import (CLAIM_AUTH_ERROR, CLAIM_CHECKING, CLAIM_CLAIMING, CLA
 from .i18n import LANGUAGE_NAMES, Translator
 from .library import (KIND_FREE, Game, LibraryError, apply_achievement_progress, fetch_achievement_progress,
                       fetch_library, find_steam_folder, read_owned_package_ids, read_packageinfo)
-from .progress import (ACH_TAB_ALL, ACH_TAB_OPEN, ACH_TABS, count_achievement_tabs, filter_achievement_tab,
+from .progress import (ACH_TAB_ALL, ACH_TAB_OPEN, ACH_TABS, achievement_tab_of, count_achievement_tabs,
+                       filter_achievement_tab,
                        ROW_CHECKED, ROW_DONE, ROW_EXCLUDED, ROW_FILTERED, ROW_NO_ACHIEVEMENTS, ROW_OPEN,
                        ROW_RUNNING, ROW_WAITING, build_achievement_view, build_view)
 from .scheduler import (MODE_ACHIEVEMENTS, MODE_IDLE, SKIP_DONE, SKIP_EXCLUDED, SKIP_NO_STATS, SKIP_PLAYTIME,
@@ -61,7 +63,7 @@ from .scheduler import (MODE_ACHIEVEMENTS, MODE_IDLE, SKIP_DONE, SKIP_EXCLUDED, 
 from .steam_login import capture_steam_login, clear_login_profile, refresh_steam_cookies_headless
 from .steamworks import SteamworksError, find_dll
 from .virtual_table import VirtualTable
-from . import updater
+from . import qrcodegen, remote_server, updater
 
 # Colours inspired by the Steam client
 BG = "#171a21"
@@ -336,6 +338,32 @@ def apply_theme(root: tk.Tk) -> ttk.Style:
     return style
 
 
+class _QuietMessages:
+    """Stands in for ``tkinter.messagebox`` while a phone command runs: nothing
+    waits for a click on the PC, questions are answered "no" and the texts go
+    back to the phone."""
+
+    def __init__(self) -> None:
+        self.messages: list[str] = []
+
+    def _note(self, _title=None, message=None, **_kw) -> str:
+        if message:
+            self.messages.append(str(message).split("\n\n")[0].strip())
+        return "ok"
+
+    showinfo = showwarning = showerror = _note
+
+    def _no(self, _title=None, message=None, **_kw) -> bool:
+        self._note(_title, message)
+        return False
+
+    askyesno = askokcancel = askquestion = askretrycancel = _no
+
+    def askyesnocancel(self, _title=None, message=None, **_kw):
+        self._note(_title, message)
+        return None
+
+
 class App:
     _pt_random_seed: Optional[int] = None
     _ach_status_tab: str = ACH_TAB_ALL  # set in __init__; class default keeps light-weight test doubles working
@@ -423,6 +451,10 @@ class App:
         self._free_session_skipped = 0
         self._free_session_errors = 0
         self.events: "queue.Queue[tuple]" = queue.Queue()
+        self._remote_log_lines: "collections.deque[str]" = collections.deque(maxlen=1000)
+        self._remote_server: Optional[remote_server.RemoteServer] = None
+        self._remote_error = ""
+        self._free_all_entries: list[tuple] = []
         self.vars: dict[str, tk.Variable] = {}
         self._build()
         self._dlog.add_listener(self._on_dlog_entry)
@@ -437,6 +469,8 @@ class App:
         self.root.after(REFRESH_MS, self._tick)
         if self.settings.check_updates:
             self.root.after(4000, lambda: self.on_check_updates(manual=False))
+        if self.settings.remote_enabled:
+            self.root.after(300, self._remote_start)
 
     # -- layout --------------------------------------------------------------
     def _build(self) -> None:
@@ -1157,8 +1191,10 @@ class App:
         ttk.Checkbutton(pipe_grp, text=t("free_step_loop"), variable=self.vars["pipeline_loop"]
                         ).grid(row=4, column=0, columnspan=3, sticky="w", pady=(1, 2))
 
+        self._build_remote_group(inner, 6)
+
         actions = ttk.Frame(inner)
-        actions.grid(row=6, column=0, sticky="w", pady=(2, 6))
+        actions.grid(row=7, column=0, sticky="w", pady=(2, 6))
         ttk.Button(actions, text=t("save_button"), style="Accent.TButton", command=self.on_save).pack(side="left")
         self.btn_reset = ttk.Button(actions, text=t("reset"), command=self.on_reset)
         self.btn_reset.pack(side="left", padx=(8, 0))
@@ -2036,6 +2072,396 @@ class App:
             self._update_log_file_info()
         self.root.after(REFRESH_MS, self._tick)
 
+    # -- phone remote --------------------------------------------------------
+    def _build_remote_group(self, inner: ttk.Frame, row: int) -> None:
+        t, s = self.t, self.settings
+        grp = ttk.Labelframe(inner, text=t("remote_group"), padding=(10, 6))
+        grp.grid(row=row, column=0, sticky="we", pady=(0, 7))
+        grp.columnconfigure(1, weight=1)
+        ttk.Label(grp, text=t("remote_intro"), style="Muted.TLabel", wraplength=820, justify="left"
+                  ).grid(row=0, column=0, columnspan=3, sticky="w", pady=(0, 4))
+        top = ttk.Frame(grp)
+        top.grid(row=1, column=0, columnspan=3, sticky="w")
+        self.vars["remote_enabled"] = tk.BooleanVar(value=bool(s.remote_enabled))
+        ttk.Checkbutton(top, text=t("remote_enable"), variable=self.vars["remote_enabled"],
+                        command=self._remote_toggle).pack(side="left")
+        ttk.Label(top, text=t("remote_port") + ":").pack(side="left", padx=(16, 4))
+        self.vars["remote_port"] = tk.StringVar(value=str(s.remote_port))
+        port_box = ttk.Spinbox(top, from_=1024, to=65535, increment=1, width=7, textvariable=self.vars["remote_port"])
+        port_box.pack(side="left")
+        port_box.bind("<FocusOut>", lambda _e: self._remote_apply_port())
+        port_box.bind("<Return>", lambda _e: self._remote_apply_port())
+        self.remote_state_var = tk.StringVar(value="")
+        ttk.Label(top, textvariable=self.remote_state_var, style="Hint.TLabel").pack(side="left", padx=(14, 0))
+
+        body = ttk.Frame(grp)
+        body.grid(row=2, column=0, columnspan=3, sticky="w", pady=(6, 2))
+        self.remote_body = body
+        self.remote_qr = tk.Canvas(body, width=184, height=184, bg="white", highlightthickness=0, bd=0)
+        self.remote_qr.grid(row=0, column=0, rowspan=8, sticky="nw", padx=(0, 16))
+        for i, key in enumerate(("remote_step1", "remote_step2", "remote_step3")):
+            ttk.Label(body, text=t(key), wraplength=560, justify="left").grid(row=i, column=1, sticky="w")
+        code_row = ttk.Frame(body)
+        code_row.grid(row=3, column=1, sticky="w", pady=(8, 4))
+        ttk.Label(code_row, text=t("remote_code") + ":").pack(side="left")
+        self.remote_code_var = tk.StringVar(value="")
+        ttk.Label(code_row, textvariable=self.remote_code_var, font=("Segoe UI", 16, "bold"),
+                  foreground=ACCENT).pack(side="left", padx=(6, 12))
+        ttk.Button(code_row, text=t("remote_new_code"), command=self._remote_new_token).pack(side="left")
+        ttk.Label(body, text=t("remote_addresses"), style="Muted.TLabel").grid(row=4, column=1, sticky="w")
+        self.remote_addr_frame = ttk.Frame(body)
+        self.remote_addr_frame.grid(row=5, column=1, sticky="w")
+        self._remote_addrs: list[tuple[str, str]] = []
+        self._remote_qr_index = 0
+        self.vars["remote_qr_index"] = tk.IntVar(value=0)
+        self._remote_refresh_ui()
+
+    def _remote_refresh_ui(self) -> None:
+        if not hasattr(self, "remote_state_var"):
+            return
+        t, s = self.t, self.settings
+        server = getattr(self, "_remote_server", None)
+        running = bool(server and server.running)
+        err = getattr(self, "_remote_error", "")
+        if err:
+            self.remote_state_var.set(err)
+        elif s.remote_enabled:
+            self.remote_state_var.set(t("remote_active") if running else t("remote_off"))
+        else:
+            self.remote_state_var.set("")
+        if not (s.remote_enabled and running):
+            self.remote_body.grid_remove()
+            return
+        self.remote_body.grid()
+        self.remote_code_var.set(remote_server.pretty_token(s.remote_token))
+        for w in self.remote_addr_frame.winfo_children():
+            w.destroy()
+        kinds = {"home": t("remote_kind_home"), "tailscale": t("remote_kind_tailscale"), "other": t("remote_kind_other")}
+        if not self._remote_addrs:
+            ttk.Label(self.remote_addr_frame, text=t("remote_no_address"), style="Hint.TLabel").pack(anchor="w")
+        for i, (ip, kind) in enumerate(self._remote_addrs):
+            ttk.Radiobutton(self.remote_addr_frame, text=f"http://{ip}:{s.remote_port}   ({kinds[kind]})",
+                            value=i, variable=self.vars["remote_qr_index"],
+                            command=self._remote_draw_qr).pack(anchor="w")
+        self._remote_draw_qr()
+
+    def _remote_draw_qr(self) -> None:
+        canvas = self.remote_qr
+        canvas.delete("all")
+        if not self._remote_addrs:
+            return
+        idx = min(max(0, int(self.vars["remote_qr_index"].get())), len(self._remote_addrs) - 1)
+        ip = self._remote_addrs[idx][0]
+        url = remote_server.remote_url(ip, self.settings.remote_port, self.settings.remote_token)
+        qr = qrcodegen.QrCode.encode_text(url, qrcodegen.QrCode.Ecc.MEDIUM)
+        n = qr.get_size()
+        size = int(canvas.cget("width"))
+        border = 10
+        cell = (size - 2 * border) / n
+        for y in range(n):
+            for x in range(n):
+                if qr.get_module(x, y):
+                    x0, y0 = border + x * cell, border + y * cell
+                    canvas.create_rectangle(x0, y0, x0 + cell + 0.5, y0 + cell + 0.5, fill="black", width=0)
+
+    def _remote_start(self) -> None:
+        s = self.settings
+        if not s.remote_token:
+            s.remote_token = remote_server.generate_token()
+            save_settings(s)
+        if getattr(self, "_remote_server", None) is None:
+            bridge = remote_server.UiThreadBridge(self, lambda fn: self.events.put(("call", fn)))
+            self._remote_server = remote_server.RemoteServer(bridge, version=__version__, app_kind="python")
+        try:
+            self._remote_server.start(int(s.remote_port), s.remote_token)
+            self._remote_error = ""
+            self._remote_addrs = remote_server.local_addresses()
+            self._append(self.t("remote_log_started", port=s.remote_port,
+                                ips=", ".join(ip for ip, _ in self._remote_addrs) or "–"))
+        except OSError as exc:
+            self._remote_error = self.t("remote_port_busy", port=s.remote_port)
+            self._append(f"{self._remote_error} ({exc})", level=LVL_WARN, component="remote")
+        self._remote_refresh_ui()
+
+    def _remote_stop(self) -> None:
+        server = getattr(self, "_remote_server", None)
+        if server is not None:
+            server.stop()
+
+    def _remote_toggle(self) -> None:
+        s = self.settings
+        s.remote_enabled = bool(self.vars["remote_enabled"].get())
+        save_settings(s)
+        if s.remote_enabled:
+            self._remote_start()
+        else:
+            self._remote_stop()
+            self._remote_error = ""
+            self._append(self.t("remote_log_stopped"))
+            self._remote_refresh_ui()
+
+    def _remote_apply_port(self) -> None:
+        try:
+            port = int(str(self.vars["remote_port"].get()).strip())
+        except ValueError:
+            port = self.settings.remote_port
+        port = max(1024, min(port, 65535))
+        self.vars["remote_port"].set(str(port))
+        if port == self.settings.remote_port:
+            return
+        self.settings.remote_port = port
+        save_settings(self.settings)
+        if self.settings.remote_enabled:
+            self._remote_start()
+
+    def _remote_new_token(self) -> None:
+        if not messagebox.askyesno(self.t("title"), self.t("remote_new_code_confirm")):
+            return
+        self.settings.remote_token = remote_server.generate_token()
+        save_settings(self.settings)
+        if self.settings.remote_enabled:
+            self._remote_start()
+
+    # The bridge methods below run on the Tk thread (UiThreadBridge).
+    @staticmethod
+    def _remote_row_state(state: str) -> str:
+        return {ROW_RUNNING: "running", ROW_WAITING: "queued", ROW_OPEN: "queued", ROW_DONE: "done",
+                ROW_CHECKED: "done"}.get(state, "excluded")
+
+    def _remote_views(self):
+        """Current Playtime and Achievements views (like the tables, independent of the open sub-view)."""
+        pt_active = self.playtime_scheduler is not None
+        ach_active = self.ach_scheduler is not None
+        pt_view = build_view(self.games or [], self.settings, self.done,
+                             self.playtime_snapshot if pt_active else None, self.session_seconds, pt_active,
+                             random_seed=self._pt_random_seed)
+        ach_view = build_achievement_view(self.games or [], self.settings, self.ach_done,
+                                          self.ach_snapshot if ach_active else None, self.session_unlocked,
+                                          ach_active, self.session_ach_totals, random_seed=self._ach_random_seed)
+        return pt_view, ach_view
+
+    def _remote_game(self, row, target: float) -> dict:
+        total = row.total_achievements
+        return {
+            "appid": row.appid, "name": row.name, "state": self._remote_row_state(row.state),
+            "hours": row.played_hours, "target_hours": target, "progress": row.fraction,
+            "ach_unlocked": row.unlocked, "ach_total": -1 if total is None else total,
+            "ach_tab": achievement_tab_of(row.state),
+        }
+
+    def _remote_eta(self, ach: bool, snap, active: bool) -> tuple[str, str]:
+        with self._eta_lock:
+            if ach:
+                est = estimate_achievements_eta(self.games, self.ach_done, self.settings, snap if active else None,
+                                                active, self.eta_stats)
+            else:
+                est = estimate_playtime_eta(self.games, self.done, self.settings, snap if active else None,
+                                            active, self.eta_stats)
+        return self._format_eta_card(est)
+
+    def remote_status(self) -> dict:
+        s = self.settings
+        pt_active = self.playtime_scheduler is not None
+        ach_active = self.ach_scheduler is not None
+        target = float(s.skip_above_hours or 0)
+        active: list[dict] = []
+        if self.games is not None:
+            pt_view, ach_view = self._remote_views()
+            pt_rows = [r for r in pt_view.rows if r.counts]
+            ach_rows = [r for r in ach_view.rows if r.counts]
+            pt_running = {j.appid for j in (self.playtime_snapshot.running if pt_active and self.playtime_snapshot else [])}
+            ach_running = {j.appid for j in (self.ach_snapshot.running if ach_active and self.ach_snapshot else [])}
+            for r in pt_view.rows:
+                if r.appid in pt_running:
+                    active.append({**self._remote_game(r, target), "state": "running", "mode": "playtime"})
+            for r in ach_view.rows:
+                if r.appid in ach_running:
+                    active.append({**self._remote_game(r, target), "state": "running", "mode": "achievements"})
+            pt_eta = self._remote_eta(False, self.playtime_snapshot, pt_active)
+            ach_eta = self._remote_eta(True, self.ach_snapshot, ach_active)
+            playtime = {
+                "active": len(pt_running), "open": sum(1 for r in pt_rows if r.state in (ROW_RUNNING, ROW_WAITING, ROW_OPEN)),
+                "done": pt_view.done, "total": pt_view.counted, "progress": pt_view.fraction,
+                "eta": pt_eta[0], "eta_sub": pt_eta[1],
+            }
+            achievements = {
+                "active": len(ach_running),
+                "open_games": sum(1 for r in ach_rows if achievement_tab_of(r.state) == ACH_TAB_OPEN),
+                "unlocked": ach_view.unlocked_total, "total": ach_view.achievements_total,
+                "eta": ach_eta[0], "eta_sub": ach_eta[1],
+            }
+        else:
+            playtime = {"active": 0, "open": 0, "done": 0, "total": 0, "progress": 0.0, "eta": "–", "eta_sub": ""}
+            achievements = {"active": 0, "open_games": 0, "unlocked": 0, "total": 0, "eta": "–", "eta_sub": ""}
+        playtime.update({"running": pt_active, "slots": s.max_parallel,
+                         "standby": bool(pt_active and self.playtime_snapshot and self.playtime_snapshot.waiting_for_games)})
+        achievements.update({"running": ach_active, "slots": s.achievements_max_parallel,
+                             "standby": bool(ach_active and self.ach_snapshot and self.ach_snapshot.waiting_for_games)})
+        entries = getattr(self, "_free_all_entries", [])
+        counts = {"waiting": 0, "claimed": 0, "skipped": 0}
+        for _item, code, _detail in entries:
+            st = self._remote_free_state(code)
+            if st in ("waiting", "claiming", "cooldown"):
+                counts["waiting"] += 1
+            elif st == "claimed":
+                counts["claimed"] += 1
+            else:
+                counts["skipped"] += 1
+        session = SteamWebSession(s.free_sessionid, s.free_steam_login_secure)
+        active.sort(key=lambda g: -g["progress"])
+        return {
+            "library": {"total": len(self.games or []), "loading": bool(self.loading),
+                        "source": self.t("remote_source_api") if s.api_key else self.t("remote_source_local")},
+            "playtime": playtime,
+            "achievements": achievements,
+            "free": {"running": bool(self.pipeline_active),
+                     "available": bool(session.is_configured or cfg.LOGIN_PROFILE_DIR.is_dir()),
+                     "waiting": counts["waiting"], "claimed": counts["claimed"], "skipped": counts["skipped"],
+                     "total": len(entries), "claimed_session": self._free_session_claimed,
+                     "pause_reason": "", "pause_until": None},
+            "active": active,
+        }
+
+    @staticmethod
+    def _remote_free_state(code: str) -> str:
+        return {"waiting": "waiting", CLAIM_CHECKING: "claiming", CLAIM_CLAIMING: "claiming", CLAIM_OK: "claimed",
+                CLAIM_OWNED: "claimed", CLAIM_RATE_LIMITED: "cooldown"}.get(code, "skipped")
+
+    def remote_list(self, list_name: str, flt: str, query: str, offset: int, limit: int) -> dict:
+        q = (query or "").strip().lower()
+
+        def hit(name: str, appid) -> bool:
+            return not q or q in (name or "").lower() or q in str(appid or "")
+
+        if list_name == "free":
+            entries = sort_view_entries(list(getattr(self, "_free_all_entries", [])), self.settings.free_sort_by,
+                                        self._free_random_seed)
+            rows = []
+            for item, code, detail in entries:
+                st = self._remote_free_state(code)
+                if flt == "waiting" and st not in ("waiting", "claiming"):
+                    continue
+                if flt in ("claimed", "cooldown", "skipped") and st != flt:
+                    continue
+                if not hit(item.display_name, item.appid if item.appid else item.subid):
+                    continue
+                rows.append({"appid": item.appid or 0, "subid": item.subid or 0, "name": item.display_name,
+                             "state": st, "detail": detail, "achievements": item.achievements or 0})
+            return remote_server.page(rows, offset, limit)
+        if self.games is None:
+            return remote_server.page([], offset, limit)
+        pt_view, ach_view = self._remote_views()
+        target = float(self.settings.skip_above_hours or 0)
+        if list_name == "achievements":
+            rows = [self._remote_game(r, target) for r in ach_view.rows
+                    if hit(r.name, r.appid) and (flt == "all" or achievement_tab_of(r.state) == flt)]
+            return remote_server.page(rows, offset, limit)
+        rows = []
+        for r in pt_view.rows:
+            st = self._remote_row_state(r.state)
+            if flt == "running" and st != "running":
+                continue
+            if flt == "open" and st not in ("running", "queued"):
+                continue
+            if flt == "done" and st != "done":
+                continue
+            if hit(r.name, r.appid):
+                rows.append(self._remote_game(r, target))
+        return remote_server.page(rows, offset, limit)
+
+    def remote_log(self, n: int) -> list[str]:
+        lines = list(getattr(self, "_remote_log_lines", []))
+        return list(reversed(lines[-n:]))
+
+    def remote_action(self, action: str, body: dict) -> dict:
+        """Runs a phone command. Dialogs that would wait for a click on the PC are
+        answered "no" and their text is sent back to the phone instead."""
+        if self._closing:
+            return {"ok": False, "error": "closing"}
+        self._dlog.log(LVL_INFO, "remote", f"Remote action: {action}")
+        quiet = _QuietMessages()
+        global messagebox
+        real_box, messagebox = messagebox, quiet
+        try:
+            result = self._remote_do(action, body)
+        finally:
+            messagebox = real_box
+        if quiet.messages and result.get("ok", True):
+            return {"ok": False, "error": " · ".join(quiet.messages)}
+        return result
+
+    def _remote_do(self, action: str, body: dict) -> dict:
+        t, s = self.t, self.settings
+        if action == "playtime_start":
+            if self.playtime_scheduler is None:
+                dll = self._dll()
+                if dll is None:
+                    return {"ok": True}
+                self._load_library(lambda games: self._start_run(games, dll), force=True)
+            return {"ok": True, "message": t("remote_msg_pt_started")}
+        if action == "playtime_stop":
+            sched = self.playtime_scheduler
+            if sched is not None:
+                self._append(t("stopping_playtime"))
+                threading.Thread(target=sched.stop, daemon=True).start()
+            return {"ok": True, "message": t("remote_msg_pt_stopped")}
+        if action == "achievements_start":
+            if body.get("confirm") is not True:
+                return {"ok": False, "error": "confirm required"}
+            if self.ach_scheduler is None:
+                dll = self._dll()
+                if dll is None:
+                    return {"ok": True}
+                self._load_library(lambda games: self._start_achievements(games, dll), force=True,
+                                   include_achievements=True)
+            return {"ok": True, "message": t("remote_msg_ach_started")}
+        if action == "achievements_stop":
+            sched = self.ach_scheduler
+            if sched is not None:
+                self._append(t("stopping_ach"))
+                threading.Thread(target=sched.stop, daemon=True).start()
+            return {"ok": True, "message": t("remote_msg_ach_stopped")}
+        if action == "free_start":
+            if not self.pipeline_active:
+                self.on_start_pipeline()
+            return {"ok": True, "message": t("remote_msg_free_started")}
+        if action == "free_stop":
+            self.on_stop_free()
+            return {"ok": True, "message": t("remote_msg_free_stopped")}
+        if action == "library_reload":
+            if self.loading:
+                return {"ok": True, "message": t("remote_msg_loading")}
+            self._load_library(lambda _games: None, force=True,
+                               include_achievements=(self.view_mode == "achievements" or self.ach_scheduler is not None))
+            return {"ok": True, "message": t("remote_msg_reload")}
+        if action == "set_playtime_slots":
+            try:
+                value = max(1, min(int(body.get("value")), STEAM_PARALLEL_LIMIT))
+            except (TypeError, ValueError):
+                return {"ok": False, "error": "value"}
+            s.max_parallel = value
+            if "max_parallel" in self.vars:
+                self.vars["max_parallel"].set(str(value))
+            save_settings(s)
+            return {"ok": True, "message": t("remote_msg_slots", n=value)}
+        if action == "game_toggle":
+            try:
+                appid = int(body.get("appid"))
+            except (TypeError, ValueError):
+                return {"ok": False, "error": "appid"}
+            game = next((g for g in (self.games or []) if g.appid == appid), None)
+            if game is None:
+                return {"ok": False, "error": "unknown game"}
+            sched = self.playtime_scheduler
+            if sched is not None:
+                job = next((j for j in list(sched.jobs) if j.game.appid == appid), None)
+                if job is not None:
+                    job.request_stop()
+                    return {"ok": True, "message": t("remote_msg_game_stopped", name=game.name)}
+            self._start_single_playtime(appid, game.name)
+            return {"ok": True, "message": t("remote_msg_game_started", name=game.name)}
+        return {"ok": False, "error": "unknown action"}
+
     # -- helpers -------------------------------------------------------------
     def _sync_log_secrets(self) -> None:
         s = self.settings
@@ -2120,6 +2546,9 @@ class App:
 
     def _append_box_line(self, stamp: str, message: str, *, tag: str = "") -> None:
         clean = self._dlog.redact(message)
+        lines = getattr(self, "_remote_log_lines", None)
+        if lines is not None:
+            lines.append(f"{stamp}  {clean}")
         self.log_box.config(state="normal")
         if tag:
             self.log_box.insert("end", f"{stamp}  {clean}\n", (tag,))
@@ -3605,6 +4034,7 @@ class App:
         # Put EVERY SINGLE package into the virtualized scrollable list:
         # Active -> ALL Open/Waiting -> ALL Claimed/Skipped -> ALL Already Owned
         all_entries = active_entries + pending_entries + done_entries + owned_entries
+        self._free_all_entries = all_entries
         self._update_free_tab_buttons(count_status_tabs(all_entries))
         shown = filter_status_tab(all_entries, self._free_status_tab)
         shown = sort_view_entries(shown, self.settings.free_sort_by, self._free_random_seed)
@@ -4691,6 +5121,7 @@ class App:
                 except OSError:
                     pass
             self._read_form_silently()
+            self._remote_stop()
             self._dlog.remove_listener(self._on_dlog_entry)
             self._dlog.end_session("clean shutdown")
         finally:

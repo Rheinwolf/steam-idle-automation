@@ -6,7 +6,7 @@
 
 Un petit outil Windows avec interface graphique (Python + Tkinter) qui parcourt **votre propre** bibliothèque Steam et laisse Steam comptabiliser du temps de jeu pour chaque jeu – sans réellement lancer le jeu.
 
-> ✅ **Version stable v2.9.1 – Windows x64, macOS Apple Silicon (ARM64), Linux x86_64 & Linux ARM64.** Paquets prêts à l'emploi pour les 4 plateformes (Windows `.exe`, macOS ARM64 `.dmg`, Linux `.tar.gz` + `.deb`), analyse locale/API, temps de jeu, succès (7 ordres), Free Packages avec mini-navigateur et dossier partagé `Documents/Steam Idle Automation`.
+> ✅ **Version stable v3.0.0 – Windows x64, macOS Apple Silicon (ARM64), Linux x86_64 & Linux ARM64.** Paquets prêts à l'emploi pour les 4 plateformes (Windows `.exe`, macOS ARM64 `.dmg`, Linux `.tar.gz` + `.deb`), analyse locale/API, temps de jeu, succès (7 ordres), Free Packages avec mini-navigateur et dossier partagé `Documents/Steam Idle Automation`.
 
 ## Deux programmes indépendants
 
@@ -57,6 +57,20 @@ Chaque version contient les deux programmes avec un numéro de version commun. C
 3. **Obtenir votre clé API :** ouvrez <https://steamcommunity.com/dev/apikey>, connectez-vous, saisissez `localhost` comme nom de domaine, acceptez les conditions et cliquez sur **Enregistrer**. Gardez la clé secrète.
 4. **Trouver votre SteamID64 :** dans le client Steam, cliquez sur votre nom (en haut à droite) → **Détails du compte**. Le nombre à 17 chiffres commençant par `7656119…` est votre SteamID64.
 5. **Démarrer :** double-cliquez sur `start.bat`. Saisissez votre clé API et votre SteamID64, cliquez sur **Test (2 min)** pour vérifier que Steam affiche le jeu comme en cours, puis sur **Show list** pour voir quels jeux seront traités et combien de temps cela prendra, et enfin sur **Start**. Vous pouvez fermer la fenêtre à tout moment : les jeux en cours sont arrêtés proprement et le prochain démarrage reprend là où vous vous êtes arrêté. `test_worker.bat` reste disponible pour un test rapide sans interface.
+
+## 📱 Télécommande mobile (nouveau dans 3.0.0)
+
+Pilotez les deux programmes depuis le navigateur de votre téléphone – sans App Store, sans compte, sans cloud.
+
+1. **Sur le PC :** *Paramètres → Télécommande mobile → Activer*. Un QR code et un code d'appairage de 8 caractères s'affichent.
+2. **Sur le téléphone (même Wi-Fi) :** scannez le QR code avec l'appareil photo. Au premier lancement, Windows pose une question sur le pare-feu – cliquez sur *Autoriser l'accès*.
+3. **Comme une app :** iPhone : *Partager → Sur l'écran d'accueil* ; Android : *Installer l'application*.
+
+Vous obtenez la vue d'ensemble avec progression et temps restant, démarrer/arrêter ⏱ Temps de jeu, 🏆 Succès et 🎁 Free Packages, les listes avec recherche, les jeux individuels d'un tap, le nombre de jeux en parallèle, le journal et des notifications (jeu à l'objectif, paquets ajoutés, exécution terminée).
+
+- **En déplacement :** installez [Tailscale](https://tailscale.com/) sur le PC et le téléphone et utilisez l'adresse marquée *Tailscale* (100.x.x.x).
+- **Sécurité :** désactivé par défaut. Chaque requête exige le code d'appairage, 10 codes faux bloquent l'adresse pendant une minute, *Nouveau code* déconnecte tous les téléphones. Les succès ne démarrent qu'après confirmation sur le téléphone.
+- **Développeurs :** l'API pour une future app native est décrite dans [docs/REMOTE_API.md](../../REMOTE_API.md).
 
 ## Feuille de route
 

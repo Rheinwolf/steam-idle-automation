@@ -4,7 +4,7 @@
 
 A lightweight cross-platform desktop tool (Windows, macOS Apple Silicon & Linux — Python + Tkinter) that works through **your own** Steam library, accumulates playtime, unlocks achievements at your chosen pace and order, and claims free Steam packages in the background – without actually launching any game.
 
-> ✅ **Release v2.9.1 — 100 % Feature-Parity Flutter + Dart Native Desktop Edition (with Inline Free Packages Scan Settings, Live Overview Statistics & 8 Sort Options, Documents Cover Cache, Complete 3-Level Debug Log & Windows Installer) + Classic Python/Tkinter Edition (Windows x64, macOS ARM64, Linux x86_64 & ARM64).** Features 3 live-switchable themes (**Steam Neon**, **Arcade Trophy**, **Minimal Studio**), high-density 38 px tables with cached Steam game banners, **MSI Afterburner / RTSS OSD-Safe-Zone**, subtle **Ambient Animations**, a compiled pure-Dart FFI Steamworks worker (`steam_worker.exe`) sharing a 32-slot Steam pool, real Steam Web API + local `packageinfo.vdf` library & achievement progress, **real-time Free Packages → Playtime & Achievements live push**, built-in **Steam Mini-Browser login**, **cooldown-safe 3× auto-skip + manual skip**, Steam leftover cleanup, and shared `Documents/Steam Idle Automation` settings.
+> ✅ **Release v3.0.0 — 100 % Feature-Parity Flutter + Dart Native Desktop Edition (with Inline Free Packages Scan Settings, Live Overview Statistics & 8 Sort Options, Documents Cover Cache, Complete 3-Level Debug Log & Windows Installer) + Classic Python/Tkinter Edition (Windows x64, macOS ARM64, Linux x86_64 & ARM64).** Features 3 live-switchable themes (**Steam Neon**, **Arcade Trophy**, **Minimal Studio**), high-density 38 px tables with cached Steam game banners, **MSI Afterburner / RTSS OSD-Safe-Zone**, subtle **Ambient Animations**, a compiled pure-Dart FFI Steamworks worker (`steam_worker.exe`) sharing a 32-slot Steam pool, real Steam Web API + local `packageinfo.vdf` library & achievement progress, **real-time Free Packages → Playtime & Achievements live push**, built-in **Steam Mini-Browser login**, **cooldown-safe 3× auto-skip + manual skip**, Steam leftover cleanup, and shared `Documents/Steam Idle Automation` settings.
 
 ## Two separate programs
 
@@ -67,6 +67,20 @@ Every release contains both programs and uses one shared version number. Each pr
 2. **Start right away (no API key needed):** Make sure Steam is running and logged in, then launch **Steam Idle Automation** – your local Steam library loads automatically.
 3. *(Optional, for full cloud accuracy)* **Add API key & SteamID64:** Open <https://steamcommunity.com/dev/apikey>, log in, enter `localhost` as domain name and click **Register**. Enter the key under **Settings** (your 17-digit SteamID64 is auto-detected from Steam, or found under Steam → **Account details**) and click **Save**.
 4. **Run:** Use **Test (2 min)** to verify Steam shows the test game as running, switch between **⏱ Playtime** and **🏆 Achievements** as desired, and click **▶ Start**. You can close the window at any time – running games stop cleanly and the next start continues where you left off.
+
+## 📱 Phone remote (new in 3.0.0)
+
+Control both programs from your phone's browser – no app store, no account, nothing in the cloud.
+
+1. **On the PC:** *Settings → Phone remote* → turn it on. A QR code and an 8-character pairing code appear.
+2. **On the phone (same Wi-Fi):** scan the QR code with the camera. On the first start Windows asks about the firewall – click *Allow access*.
+3. **Like an app:** iPhone: *Share → Add to Home Screen*; Android: *Install app*.
+
+You get the overview with progress and time left, start/stop for ⏱ Playtime, 🏆 Achievements and 🎁 Free Packages, the lists with search, single games with one tap, the number of parallel games, the log and notifications (game reached its target, packages added, run finished).
+
+- **On the road:** install [Tailscale](https://tailscale.com/) on the PC and the phone and use the address marked *Tailscale* (100.x.x.x).
+- **Security:** off by default. Every request needs the pairing code, 10 wrong codes lock that address for a minute, *New code* disconnects every phone. Achievements only start after a confirmation on the phone.
+- **Developers:** the API for a future native app is described in [docs/REMOTE_API.md](docs/REMOTE_API.md).
 
 ## Roadmap
 
