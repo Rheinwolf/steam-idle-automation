@@ -22,6 +22,10 @@ class SteamVdfReader {
   static const int _appV27 = 0x07564427;
   static const int _appV28 = 0x07564428;
   static const int _appV29 = 0x07564429;
+  // Steam client 12/2026+: appcache/appinfo/appinfo_00.vdf … appinfo_ff.vdf
+  static const int _appShard = 0x0756442A;
+  static const int _shardHeader = 44; // magic, universe, shard, shardCount, entries, indexSize, strings, strtabSize, dataSize, 8 bytes
+  static const int _shardBlobSkip = 20; // each app blob starts with a 20-byte SHA-1
   static const int _steamId64Base = 76561197960265728;
 
   static const Set<String> playableTypes = {'game', 'application', 'tool'};
@@ -69,13 +73,105 @@ class SteamVdfReader {
     return (appIds: appIds, subIds: subIds);
   }
 
-  /// Reads real app names & types from `<steam>/appcache/appinfo.vdf` (supports v27, v28, v29).
+  /// Reads real app names & types from Steam's local app cache: the sharded
+  /// `<steam>/appcache/appinfo/appinfo_*.vdf` files of newer Steam clients and the
+  /// classic single `<steam>/appcache/appinfo.vdf` (v27, v28, v29).
   static Future<Map<int, LocalAppMeta>> readAppInfo(
     Directory steamDir, {
     Set<int>? onlyAppIds,
   }) async {
+    final sep = Platform.pathSeparator;
     final out = <int, LocalAppMeta>{};
-    final file = File('${steamDir.path}${Platform.pathSeparator}appcache${Platform.pathSeparator}appinfo.vdf');
+    final shardDir = Directory('${steamDir.path}${sep}appcache${sep}appinfo');
+    if (await shardDir.exists()) {
+      try {
+        final shards = await shardDir
+            .list()
+            .where((e) => e is File && RegExp(r'appinfo_[0-9a-fA-F]+\.vdf$').hasMatch(e.path))
+            .cast<File>()
+            .toList();
+        shards.sort((a, b) => a.path.compareTo(b.path));
+        for (final f in shards) {
+          try {
+            readAppInfoShard(await f.readAsBytes(), out, onlyAppIds: onlyAppIds);
+          } catch (_) {}
+        }
+      } catch (_) {}
+    }
+    final legacy = await _readAppInfoFile(
+      File('${steamDir.path}${sep}appcache${sep}appinfo.vdf'),
+      onlyAppIds: onlyAppIds,
+    );
+    legacy.forEach((k, v) => out.putIfAbsent(k, () => v));
+    return out;
+  }
+
+  /// Parses one `appinfo_XX.vdf` shard (format 0x0756442A): 44-byte header, a
+  /// fixed-size index (appid, data offset, size, ...), a string table and a data
+  /// area whose blobs are a SHA-1 followed by binary VDF keyed by the string table.
+  static void readAppInfoShard(
+    Uint8List bytes,
+    Map<int, LocalAppMeta> out, {
+    Set<int>? onlyAppIds,
+  }) {
+    if (bytes.length < _shardHeader) return;
+    final bd = ByteData.sublistView(bytes);
+    int u32(int o) => bd.getUint32(o, Endian.little);
+    if (u32(0) != _appShard) return;
+    final count = u32(16);
+    final indexSize = u32(20);
+    final strCount = u32(24);
+    final strtabSize = u32(28);
+    final dataSize = u32(32);
+    if (count == 0 || indexSize % count != 0) return;
+    final stride = indexSize ~/ count;
+    final strtabOff = _shardHeader + indexSize;
+    final dataOff = strtabOff + strtabSize;
+    if (stride < 12 || dataOff > bytes.length) return;
+    final strings = <String>[];
+    var p = strtabOff;
+    while (strings.length < strCount && p < dataOff) {
+      final r = _readCString(bytes, p);
+      strings.add(r.$1);
+      p = r.$2;
+    }
+    final dataEnd = (dataOff + dataSize) < bytes.length ? dataOff + dataSize : bytes.length;
+    for (var i = 0; i < count; i++) {
+      final e = _shardHeader + i * stride;
+      final appid = u32(e);
+      final off = u32(e + 4);
+      final size = u32(e + 8);
+      final start = dataOff + off;
+      if (appid == 0 || size <= _shardBlobSkip || start + size > dataEnd) continue;
+      if (onlyAppIds != null && !onlyAppIds.contains(appid)) continue;
+      try {
+        final res = _parseBinaryKv(bytes, bd, start + _shardBlobSkip, strings, limit: start + size);
+        _addMeta(appid, res.$1, out);
+      } catch (_) {}
+    }
+  }
+
+  static void _addMeta(int appid, Map<String, dynamic> root, Map<int, LocalAppMeta> out) {
+    final appinfo = root['appinfo'] is Map ? root['appinfo'] as Map : root;
+    final common = appinfo['common'];
+    if (common is Map) {
+      final rawName = (common['name'] ?? '').toString().trim();
+      final rawType = (common['type'] ?? '').toString().trim().toLowerCase();
+      if (rawName.isNotEmpty) {
+        out[appid] = LocalAppMeta(
+          appid: appid,
+          name: rawName,
+          type: rawType.isEmpty ? 'game' : rawType,
+        );
+      }
+    }
+  }
+
+  static Future<Map<int, LocalAppMeta>> _readAppInfoFile(
+    File file, {
+    Set<int>? onlyAppIds,
+  }) async {
+    final out = <int, LocalAppMeta>{};
     if (!await file.exists()) return out;
 
     try {
@@ -113,20 +209,7 @@ class SteamVdfReader {
           final kvStart = pos + entryMetaLen;
           if (kvStart < nextEntry) {
             final res = _parseBinaryKv(bytes, bd, kvStart, stringTable, limit: nextEntry);
-            final root = res.$1;
-            final appinfo = root['appinfo'] is Map ? root['appinfo'] as Map : root;
-            final common = appinfo['common'];
-            if (common is Map) {
-              final rawName = (common['name'] ?? '').toString().trim();
-              final rawType = (common['type'] ?? '').toString().trim().toLowerCase();
-              if (rawName.isNotEmpty) {
-                out[appid] = LocalAppMeta(
-                  appid: appid,
-                  name: rawName,
-                  type: rawType.isEmpty ? 'game' : rawType,
-                );
-              }
-            }
+            _addMeta(appid, res.$1, out);
           }
         }
         pos = nextEntry;
@@ -213,7 +296,7 @@ class SteamVdfReader {
     var pos = offset;
     while (pos < end) {
       final type = bytes[pos++];
-      if (type == 0x08) {
+      if (type == 0x08 || type == 0x0B) {
         return (out, pos);
       }
       String key;
@@ -253,6 +336,7 @@ class SteamVdfReader {
         case 0x06:
           pos += 4;
         case 0x07:
+        case 0x0A:
           pos += 8;
         default:
           return (out, end);

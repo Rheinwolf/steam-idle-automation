@@ -4,6 +4,13 @@
 
 Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [2.8.1] – 2026-12-18
+
+### Naprawiono – cała biblioteka znów jest wykrywana (ponad 1500 tytułów zamiast ~600)
+- **Nowy format pamięci podręcznej Steam:** nowsze klienty Steam nie trzymają już lokalnej listy aplikacji w jednym pliku (`appcache/appinfo.vdf`), lecz w 256 małych plikach (`appcache/appinfo/appinfo_00.vdf` … `appinfo_ff.vdf`). Aplikacja nie znała tego formatu, nie znajdowała lokalnych tytułów i pokazywała tylko to, co zwraca Steam Web API (około 600 kupionych i uruchomionych gier). Darmowe licencje, nieuruchomione gry free-to-play, narzędzia i oprogramowanie z lokalnego klienta Steam znów są widoczne.
+- Starsze klienty Steam z jednym plikiem nadal działają.
+- **Testy:** 2 nowe testy, łącznie 163.
+
 ## [2.8.0] – 2026-12-18
 
 ### Dodano – osobny program z własną nazwą, dziennikiem zmian i sprawdzaniem aktualizacji

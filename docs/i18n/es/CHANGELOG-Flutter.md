@@ -4,6 +4,13 @@
 
 Ambos programas comparten un mismo número de versión y se publican juntos. Una versión que falta aquí no contiene cambios en este programa.
 
+## [2.8.1] – 2026-12-18
+
+### Corregido – se vuelve a encontrar toda la biblioteca (más de 1.500 títulos en lugar de ~600)
+- **Nuevo formato de caché de Steam:** los clientes de Steam recientes ya no guardan la lista local de aplicaciones en un solo archivo (`appcache/appinfo.vdf`), sino en 256 archivos pequeños (`appcache/appinfo/appinfo_00.vdf` … `appinfo_ff.vdf`). La aplicación no conocía este formato, no encontraba títulos locales y solo mostraba lo que devuelve la Steam Web API (unos 600 juegos comprados y jugados). Vuelven las licencias gratuitas, los free-to-play sin jugar, las herramientas y el software del cliente local de Steam.
+- Los clientes de Steam antiguos con el archivo único siguen funcionando.
+- **Pruebas:** 1 prueba nueva (`appinfo_shards_test.dart`), 49 en total.
+
 ## [2.8.0] – 2026-12-18
 
 ### Añadido – programa propio con nombre, registro de cambios y comprobación de actualizaciones

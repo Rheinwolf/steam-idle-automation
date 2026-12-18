@@ -4,6 +4,13 @@
 
 Os dois programas compartilham um mesmo número de versão e saem no mesmo release. Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [2.8.1] – 2026-12-18
+
+### Corrigido – toda a biblioteca volta a ser encontrada (mais de 1.500 títulos em vez de ~600)
+- **Novo formato do cache da Steam:** clientes recentes da Steam não guardam mais a lista local de apps em um único arquivo (`appcache/appinfo.vdf`), mas em 256 arquivos pequenos (`appcache/appinfo/appinfo_00.vdf` … `appinfo_ff.vdf`). O app não conhecia esse formato, não encontrava títulos locais e mostrava apenas o que a Steam Web API retorna (cerca de 600 jogos comprados e jogados). Licenças gratuitas, free-to-play nunca jogados, ferramentas e softwares do cliente Steam local estão de volta.
+- Clientes Steam antigos com o arquivo único continuam funcionando.
+- **Testes:** 2 testes novos, 163 no total.
+
 ## [2.8.0] – 2026-12-18
 
 ### Adicionado – programa próprio com nome, registro e verificação de atualizações
