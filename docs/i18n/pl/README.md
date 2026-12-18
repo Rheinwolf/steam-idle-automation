@@ -6,7 +6,7 @@
 
 Małe narzędzie dla Windows z interfejsem graficznym (Python + Tkinter), które przechodzi przez **Twoją własną** bibliotekę Steam i sprawia, że Steam nalicza czas gry dla każdej gry – bez faktycznego uruchamiania gry.
 
-> ✅ **Stabilne wydanie v2.9.0 – Windows x64, macOS Apple Silicon (ARM64), Linux x86_64 i Linux ARM64.** Gotowe pakiety na wszystkie 4 platformy (Windows `.exe`, macOS ARM64 `.dmg`, Linux `.tar.gz` + `.deb`), biblioteka lokalna/API, czas gry, osiągnięcia (7 trybów kolejności), Free Packages z mini-przeglądarką i wspólny folder `Documents/Steam Idle Automation`.
+> ✅ **Stabilne wydanie v2.9.1 – Windows x64, macOS Apple Silicon (ARM64), Linux x86_64 i Linux ARM64.** Gotowe pakiety na wszystkie 4 platformy (Windows `.exe`, macOS ARM64 `.dmg`, Linux `.tar.gz` + `.deb`), biblioteka lokalna/API, czas gry, osiągnięcia (7 trybów kolejności), Free Packages z mini-przeglądarką i wspólny folder `Documents/Steam Idle Automation`.
 
 ## Dwa niezależne programy
 
@@ -15,7 +15,7 @@ Steam Idle Automation to **dwa niezależne programy**, które możesz instalowa�
 | | 🐍 **Python/Tkinter** | 🎯 **Flutter/Dart** |
 |---|---|---|
 | Nazwa | Steam Idle Automation vX.X (Python/Tkinter) | Steam Idle Automation vX.X (Flutter/Dart) |
-| Windows | `…-Python-Tkinter-Setup.exe` / `…-Python-Tkinter-Portable.exe` | `…-Flutter-Dart-Setup.exe` / `…-Flutter-Dart-Portable.zip` |
+| Windows | `…-Python-Tkinter-Setup.exe` / `…-Python-Tkinter-Portable.exe` | `…-Flutter-Dart-Setup.exe` / `…-Flutter-Dart-Portable.exe` / `…-Flutter-Dart-Portable.zip` |
 | macOS / Linux | `…-Python-Tkinter-macos-arm64.dmg`, `…-Python-Tkinter-linux-….tar.gz/.deb` | – |
 | Dziennik zmian | [CHANGELOG-Python.md](CHANGELOG-Python.md) | [CHANGELOG-Flutter.md](CHANGELOG-Flutter.md) |
 

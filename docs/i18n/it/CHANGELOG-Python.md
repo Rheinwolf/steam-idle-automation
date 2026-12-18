@@ -4,6 +4,15 @@
 
 Entrambi i programmi condividono lo stesso numero di versione e vengono pubblicati insieme. Una versione assente qui non contiene modifiche a questo programma.
 
+## [2.9.1] – 2026-12-18
+
+### Corretto – Un solo elenco nell'ordine di avvio e schede per gli obiettivi
+- **Nessun gioco nascosto all'avvio:** con un obiettivo di tempo di gioco decidono solo le ore reali di Steam cosa è finito. I giochi in `done.json` di un'esecuzione precedente apparivano aperti ma venivano saltati in silenzio all'avvio (ad es. 30 giochi a 25,x su 26 h).
+- **Un elenco, dall'alto in basso:** in ⏱ Tempo di gioco, i giochi in corso, in attesa e aperti condividono un elenco nell'ordine scelto. Un gioco in corso non salta più in un blocco in cima; sta dove lo mettono le sue ore e sale in diretta.
+- **Schede obiettivi:** *Tutti / Aperti / Finiti / Verificati – protetti / Saltati* sopra la tabella, come per i Free Packages. Sostituiscono la finestra separata *Mostra elenco*.
+- **Free Packages:** il link *Saltati* apre la scheda *Saltati* invece di una finestra separata; *Riprova rifiutati* è accanto alle schede.
+- **Test:** 178 in totale.
+
 ## [2.9.0] – 2026-12-18
 
 ### Aggiunto e corretto – Ordine del tempo di gioco e arresto affidabile all'obiettivo

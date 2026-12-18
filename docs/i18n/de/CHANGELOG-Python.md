@@ -4,6 +4,15 @@
 
 Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Release. Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [2.9.1] – 2026-12-18
+
+### Behoben – Eine Liste in Start-Reihenfolge und Reiter für Achievements
+- **Keine versteckten Spiele beim Start:** Mit Ziel-Spielzeit entscheiden nur Steams echte Stunden, was fertig ist. Spiele aus `done.json` eines früheren Laufs wurden als offen angezeigt, beim Start aber still übersprungen (z. B. 30 Spiele mit 25,x von 26 Std.).
+- **Eine Liste, von oben nach unten:** In ⏱ Spielzeit teilen sich laufende, wartende und offene Spiele eine Liste in der gewählten Reihenfolge. Ein laufendes Spiel springt nicht mehr in einen Block oben, es steht dort, wo seine Stunden es hinstellen, und wandert live nach oben.
+- **Achievements-Reiter:** *Alle / Offen / Fertig / Geprüft – geschützt / Übersprungen* über der Tabelle, wie bei Free Packages. Sie ersetzen das Extra-Fenster *Liste anzeigen*.
+- **Free Packages:** Der Link *Übersprungen* öffnet den Reiter *Übersprungen* statt eines Extra-Fensters; *Abgelehnte erneut versuchen* sitzt neben den Reitern.
+- **Tests:** insgesamt 178.
+
 ## [2.9.0] – 2026-12-18
 
 ### Neu & behoben – Spielzeit-Reihenfolge und zuverlässiger Stopp am Ziel

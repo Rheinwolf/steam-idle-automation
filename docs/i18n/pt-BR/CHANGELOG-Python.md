@@ -4,6 +4,15 @@
 
 Os dois programas compartilham um mesmo número de versão e saem no mesmo release. Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [2.9.1] – 2026-12-18
+
+### Corrigido – Uma lista na ordem de início e abas para conquistas
+- **Nenhum jogo escondido no início:** com uma meta de tempo de jogo, só as horas reais da Steam decidem o que está concluído. Jogos em `done.json` de uma execução anterior apareciam abertos, mas eram pulados em silêncio no início (ex.: 30 jogos com 25,x de 26 h).
+- **Uma lista, de cima para baixo:** em ⏱ Tempo de jogo, jogos em execução, na fila e abertos dividem uma lista na ordem escolhida. Um jogo em execução não pula mais para um bloco no topo; fica onde suas horas o colocam e sobe ao vivo.
+- **Abas de conquistas:** *Todos / Abertos / Concluídos / Verificados – protegidos / Pulados* acima da tabela, como nos Free Packages. Substituem a janela separada *Mostrar lista*.
+- **Free Packages:** o link *Pulados* abre a aba *Pulados* em vez de uma janela separada; *Tentar recusados de novo* fica ao lado das abas.
+- **Testes:** 178 no total.
+
 ## [2.9.0] – 2026-12-18
 
 ### Adicionado e corrigido – Ordem do tempo de jogo e parada confiável na meta

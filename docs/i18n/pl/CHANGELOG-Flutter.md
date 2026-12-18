@@ -4,6 +4,16 @@
 
 Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [2.9.1] – 2026-12-18
+
+### Naprawiono – Jedna lista w kolejności startu, karty osiągnięć i Portable jako jeden exe
+- **Liczą się tylko prawdziwe godziny:** przy celu stary wpis w `done.json` nie oznacza już jako gotowej gry poniżej celu.
+- **Jedna lista, od góry do dołu:** uruchomione i oczekujące gry dzielą jedną listę w wybranej kolejności. Godziny uruchomionych gier aktualizują się na żywo, więc przesuwają się w górę zamiast skakać do bloku na górze.
+- **Karty osiągnięć:** *Wszystkie / Otwarte / Gotowe / Sprawdzone – chronione / Pominięte*. Zastępują okno *Pokaż listę*.
+- **Free Packages:** kafelek *Pominięte* otwiera kartę *Pominięte*; *Ponów odrzucone* jest obok kart; osobne okno zniknęło.
+- **Portable jako jeden exe:** nowy `…-Flutter-Dart-Portable.exe` zawiera całą aplikację w jednym pliku i rozpakowuje się przy starcie. Dane „obok programu" zostają obok exe. ZIP nadal jest dostępny.
+- **Testy:** łącznie 57.
+
 ## [2.9.0] – 2026-12-18
 
 ### Naprawiono – Czas gry zaczyna od gier najbliżej celu i zatrzymuje się na celu

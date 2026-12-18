@@ -4,6 +4,16 @@
 
 Entrambi i programmi condividono lo stesso numero di versione e vengono pubblicati insieme. Una versione assente qui non contiene modifiche a questo programma.
 
+## [2.9.1] – 2026-12-18
+
+### Corretto – Un solo elenco nell'ordine di avvio, schede obiettivi e Portable in un solo exe
+- **Contano solo le ore reali:** con un obiettivo, una vecchia voce in `done.json` non segna più come finito un gioco sotto l'obiettivo.
+- **Un elenco, dall'alto in basso:** i giochi in corso e in attesa condividono un elenco nell'ordine scelto. Le ore dei giochi in corso si aggiornano in diretta, quindi salgono invece di saltare in un blocco in cima.
+- **Schede obiettivi:** *Tutti / Aperti / Finiti / Verificati – protetti / Saltati*. Sostituiscono la finestra *Mostra elenco*.
+- **Free Packages:** il riquadro *Saltati* apre la scheda *Saltati*; *Riprova rifiutati* è accanto alle schede; la finestra separata non c'è più.
+- **Portable in un solo exe:** il nuovo `…-Flutter-Dart-Portable.exe` contiene tutta l'app in un file e si estrae da solo all'avvio. I dati «accanto al programma» restano accanto all'exe. Lo ZIP resta disponibile.
+- **Test:** 57 in totale.
+
 ## [2.9.0] – 2026-12-18
 
 ### Corretto – Il tempo di gioco parte dai giochi più vicini all'obiettivo e si ferma all'obiettivo

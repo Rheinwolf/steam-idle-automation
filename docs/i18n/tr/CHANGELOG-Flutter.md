@@ -4,6 +4,16 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [2.9.1] – 2026-12-18
+
+### Düzeltildi – Başlatma sırasında tek liste, başarım sekmeleri ve tek exe Portable
+- **Yalnızca gerçek saatler sayılır:** hedef varken `done.json` içindeki eski bir kayıt, hedefin altındaki bir oyunu artık bitti olarak işaretlemez.
+- **Tek liste, yukarıdan aşağıya:** çalışan ve bekleyen oyunlar seçilen sırada tek listeyi paylaşır. Çalışan oyunların saatleri canlı güncellenir; üstteki bir bloğa atlamak yerine yükselirler.
+- **Başarım sekmeleri:** *Tümü / Açık / Bitti / Kontrol edildi – korumalı / Atlandı*. *Listeyi göster* penceresinin yerini alır.
+- **Free Packages:** *Atlandı* kutusu *Atlandı* sekmesini açar; *Reddedilenleri yeniden dene* sekmelerin yanındadır; ayrı pencere kaldırıldı.
+- **Tek exe Portable:** yeni `…-Flutter-Dart-Portable.exe` tüm uygulamayı tek dosyada tutar ve başlarken kendini açar. "Programın yanındaki" veriler exe'nin yanında kalır. ZIP hâlâ mevcut.
+- **Testler:** toplam 57.
+
 ## [2.9.0] – 2026-12-18
 
 ### Düzeltildi – Oyun süresi hedefe en yakın oyunlarla başlar ve hedefte durur

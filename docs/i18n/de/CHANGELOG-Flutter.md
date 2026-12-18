@@ -4,6 +4,16 @@
 
 Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Release. Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [2.9.1] – 2026-12-18
+
+### Behoben – Eine Liste in Start-Reihenfolge, Achievements-Reiter und Portable als eine EXE
+- **Nur echte Stunden zählen:** Mit Ziel-Spielzeit markiert ein alter Eintrag in `done.json` kein Spiel unter dem Ziel mehr als fertig.
+- **Eine Liste, von oben nach unten:** Laufende und wartende Spiele teilen sich eine Liste in der gewählten Reihenfolge. Die Stunden laufender Spiele zählen live mit, sie wandern also nach oben, statt in einen Block oben zu springen.
+- **Achievements-Reiter:** *Alle / Offen / Fertig / Geprüft – geschützt / Übersprungen*. Sie ersetzen das Fenster *Liste anzeigen*.
+- **Free Packages:** Die Kachel *Übersprungen* öffnet den Reiter *Übersprungen*; *Abgelehnte erneut versuchen* sitzt neben den Reitern; das Extra-Fenster ist weg.
+- **Portable als eine EXE:** Die neue `…-Flutter-Dart-Portable.exe` enthält die ganze App in einer Datei und packt sich beim Start selbst aus. Daten „neben dem Programm" bleiben neben der EXE. Das ZIP gibt es weiterhin.
+- **Tests:** insgesamt 57.
+
 ## [2.9.0] – 2026-12-18
 
 ### Behoben – Spielzeit startet mit den Spielen am nächsten am Ziel und stoppt am Ziel

@@ -4,6 +4,16 @@
 
 Beide programma's delen één versienummer en verschijnen in dezelfde release. Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [2.9.1] – 2026-12-18
+
+### Opgelost – Eén lijst in startvolgorde, prestatie-tabbladen en Portable als één exe
+- **Alleen echte uren tellen:** met een doel markeert een oude vermelding in `done.json` een game onder het doel niet meer als klaar.
+- **Eén lijst, van boven naar beneden:** lopende en wachtende games delen één lijst in de gekozen volgorde. De uren van lopende games lopen live mee, dus ze stijgen in plaats van naar een blok bovenaan te springen.
+- **Prestatie-tabbladen:** *Alle / Open / Klaar / Gecontroleerd – beschermd / Overgeslagen*. Ze vervangen het venster *Lijst tonen*.
+- **Free Packages:** de tegel *Overgeslagen* opent het tabblad *Overgeslagen*; *Afgewezen opnieuw proberen* staat naast de tabbladen; het aparte venster is weg.
+- **Portable als één exe:** de nieuwe `…-Flutter-Dart-Portable.exe` bevat de hele app in één bestand en pakt zichzelf uit bij de start. Gegevens "naast het programma" blijven naast de exe. De ZIP blijft beschikbaar.
+- **Tests:** 57 in totaal.
+
 ## [2.9.0] – 2026-12-18
 
 ### Opgelost – Speeltijd begint met de games het dichtst bij het doel en stopt bij het doel

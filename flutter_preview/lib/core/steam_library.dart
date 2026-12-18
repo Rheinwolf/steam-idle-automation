@@ -5,6 +5,7 @@ import 'dart:math' as math;
 import '../models.dart';
 import 'config_store.dart';
 import 'debug_log.dart';
+import 'run_control.dart';
 import 'vdf_reader.dart';
 
 class LibraryLoadResult {
@@ -88,8 +89,7 @@ class SteamLibraryService {
           if (_systemNameRe.hasMatch(meta.name)) continue;
           final pt = localPlaytimes[aid] ?? 0.0;
           final isExcluded = cfg.excluded.contains(aid);
-          final isDone = userState.doneAppIds.contains(aid) ||
-              (cfg.skipAboveHours > 0 && pt >= cfg.skipAboveHours * 60.0);
+          final isDone = RunControl.isPlaytimeDone(userState.doneAppIds, aid, pt.toDouble(), cfg);
           byId[aid] = PreviewGame(
             appid: aid,
             name: meta.name,
@@ -119,7 +119,9 @@ class SteamLibraryService {
           achTotal: -1,
           state: cfg.excluded.contains(aid)
               ? GameRunState.excluded
-              : (userState.doneAppIds.contains(aid) ? GameRunState.done : GameRunState.queued),
+              : (RunControl.isPlaytimeDone(userState.doneAppIds, aid, 0, cfg)
+                  ? GameRunState.done
+                  : GameRunState.queued),
         );
       }
     }
@@ -190,8 +192,7 @@ class SteamLibraryService {
         final hasStats = item['has_community_visible_stats'] == true;
 
         final isExcluded = cfg.excluded.contains(appid);
-        final isDone = userState.doneAppIds.contains(appid) ||
-            (cfg.skipAboveHours > 0 && playtime >= cfg.skipAboveHours * 60.0);
+        final isDone = RunControl.isPlaytimeDone(userState.doneAppIds, appid, playtime.toDouble(), cfg);
 
         out.add(PreviewGame(
           appid: appid,
@@ -269,7 +270,7 @@ class SteamLibraryService {
           if (_systemNameRe.hasMatch(name)) continue;
           seen.add(appid);
           final isExcluded = cfg.excluded.contains(appid);
-          final isDone = userState.doneAppIds.contains(appid);
+          final isDone = RunControl.isPlaytimeDone(userState.doneAppIds, appid, 0, cfg);
           out.add(PreviewGame(
             appid: appid,
             name: name,

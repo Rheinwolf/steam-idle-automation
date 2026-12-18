@@ -4,6 +4,15 @@
 
 Beide programma's delen één versienummer en verschijnen in dezelfde release. Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [2.9.1] – 2026-12-18
+
+### Opgelost – Eén lijst in startvolgorde en tabbladen voor prestaties
+- **Geen verborgen games bij de start:** met een doel-speeltijd bepalen alleen de echte uren van Steam wat klaar is. Games uit `done.json` van een eerdere run stonden als open, maar werden bij de start stil overgeslagen (bijv. 30 games met 25,x van 26 u).
+- **Eén lijst, van boven naar beneden:** in ⏱ Speeltijd delen lopende, wachtende en open games één lijst in de gekozen volgorde. Een lopende game springt niet meer naar een blok bovenaan; hij staat waar zijn uren hem zetten en stijgt live.
+- **Prestatie-tabbladen:** *Alle / Open / Klaar / Gecontroleerd – beschermd / Overgeslagen* boven de tabel, zoals bij Free Packages. Ze vervangen het aparte venster *Lijst tonen*.
+- **Free Packages:** de link *Overgeslagen* opent het tabblad *Overgeslagen* in plaats van een apart venster; *Afgewezen opnieuw proberen* staat naast de tabbladen.
+- **Tests:** 178 in totaal.
+
 ## [2.9.0] – 2026-12-18
 
 ### Toegevoegd & opgelost – Speeltijdvolgorde en betrouwbare stop bij het doel

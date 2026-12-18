@@ -4,6 +4,16 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [2.9.1] – 2026-12-18
+
+### Fixed – One list in start order, Achievements tabs and a one-file Portable
+- **Only real hours decide:** with a target playtime an old `done.json` entry no longer marks a game below the target as done.
+- **One list, worked top to bottom:** running and waiting games share one list in the chosen order. The hours of running games update live, so they climb instead of jumping into a block on top.
+- **Achievements tabs:** *All / Open / Done / Checked – protected / Skipped*. They replace the *Show list* window.
+- **Free Packages:** the *Skipped* card opens the *Skipped* tab; *Retry rejected* sits next to the tabs; the separate window is gone.
+- **Portable as one exe:** the new `…-Flutter-Dart-Portable.exe` holds the whole app in one file and unpacks itself on start. Data "next to the program" stays next to the exe. The ZIP is still available.
+- **Tests:** 57 in total.
+
 ## [2.9.0] – 2026-12-18
 
 ### Fixed – Playtime starts with the games closest to the target and stops at the target

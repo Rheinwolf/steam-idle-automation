@@ -658,12 +658,12 @@ void main() {
       expect(find.text('Trophäen-Fortschritt'), findsOneWidget);
       expect(find.text('AppID'), findsAtLeastNWidgets(1));
 
-      // v2.4.0: "Liste anzeigen" opens the queue list with summary
-      await tester.tap(find.text('Liste anzeigen').last);
-      await tester.pump(const Duration(milliseconds: 250));
-      expect(find.text('Achievements – offene Spiele'), findsOneWidget);
-      await tester.tap(find.text('Schließen'));
-      await tester.pump(const Duration(milliseconds: 250));
+      // v2.9.1: status tabs instead of the extra "Liste anzeigen" window
+      expect(find.textContaining('Geprüft – geschützt ('), findsOneWidget);
+      await tester.tap(find.textContaining('Übersprungen (').first);
+      await tester.pump(const Duration(milliseconds: 200));
+      await tester.tap(find.textContaining('Alle (').first);
+      await tester.pump(const Duration(milliseconds: 200));
 
       // Open Free Packages tab, verify overview KPIs, AppID column, scan settings, sort & row selection clear
       await tester.tap(find.text('Free Packages'));
@@ -705,12 +705,12 @@ void main() {
       await tester.tapAt(const Offset(5, 5));
       await tester.pump(const Duration(milliseconds: 300));
 
-      // v2.5.0: full skipped dialog with categories + search
+      // v2.9.1: the "Übersprungen" card opens the Skipped tab (no extra window)
       await tester.tap(find.text('Übersprungen'));
       await tester.pump(const Duration(milliseconds: 300));
-      expect(find.textContaining('Übersprungene Pakete'), findsOneWidget);
-      expect(find.textContaining('Alle Abgelehnten erneut versuchen'), findsOneWidget);
-      await tester.tap(find.text('Schließen'));
+      expect(find.textContaining('Übersprungene Pakete'), findsNothing);
+      expect(find.text('Abgelehnte erneut versuchen'), findsOneWidget);
+      await tester.tap(find.textContaining('Alle (').first);
       await tester.pump(const Duration(milliseconds: 300));
 
       await tester.tap(find.text('SubIDs'));
