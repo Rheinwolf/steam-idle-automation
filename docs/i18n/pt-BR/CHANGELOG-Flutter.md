@@ -4,6 +4,16 @@
 
 Os dois programas compartilham um mesmo número de versão e saem no mesmo release. Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [2.9.1] – 2026-12-18
+
+### Corrigido – Uma lista na ordem de início, abas de conquistas e Portable em um só exe
+- **Só as horas reais contam:** com uma meta, uma entrada antiga em `done.json` não marca mais como concluído um jogo abaixo da meta.
+- **Uma lista, de cima para baixo:** jogos em execução e na fila dividem uma lista na ordem escolhida. As horas dos jogos em execução são atualizadas ao vivo, então eles sobem em vez de pular para um bloco no topo.
+- **Abas de conquistas:** *Todos / Abertos / Concluídos / Verificados – protegidos / Pulados*. Substituem a janela *Mostrar lista*.
+- **Free Packages:** o cartão *Pulados* abre a aba *Pulados*; *Tentar recusados de novo* fica ao lado das abas; a janela separada sumiu.
+- **Portable em um só exe:** o novo `…-Flutter-Dart-Portable.exe` contém o app inteiro em um arquivo e se descompacta ao iniciar. Dados "ao lado do programa" ficam ao lado do exe. O ZIP continua disponível.
+- **Testes:** 57 no total.
+
 ## [2.9.0] – 2026-12-18
 
 ### Corrigido – O tempo de jogo começa pelos jogos mais perto da meta e para na meta

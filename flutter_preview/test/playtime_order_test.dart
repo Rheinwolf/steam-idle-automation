@@ -46,13 +46,34 @@ void main() {
     expect(ids(RunControl.nextPlaytimeGames(games(), 30, (_) => false, cfg: endless)), [2, 4, 3, 1]);
   });
 
-  test('table: running, then queue in start order, then the rest', () {
-    final list = [
-      g(10, 'done', 30, state: GameRunState.done),
-      ...games(),
-      g(11, 'zz running', 5, state: GameRunState.running),
-    ];
-    expect(ids(RunControl.sortPlaytimeView(list, cfg, 'least_left')), [11, 1, 3, 4, 2, 10]);
+  test('table: one list by hours – a running game sits where its hours put it and climbs', () {
+    final running = g(11, 'zz running', 15, state: GameRunState.running);
+    final list = [g(10, 'done', 30, state: GameRunState.done), ...games(), running];
+    // left: Bravo 1, Delta 6, charlie 16, running 11 -> between Delta and charlie
+    expect(ids(RunControl.sortPlaytimeView(list, cfg, 'least_left')), [1, 3, 11, 4, 2, 10]);
+    running.playtimeMinutes = 22 * 60; // gained hours live -> moves above Delta
+    expect(ids(RunControl.sortPlaytimeView(list, cfg, 'least_left')), [1, 11, 3, 4, 2, 10]);
+  });
+
+  test('with a target only Steam hours decide, an old done.json entry does not', () {
+    expect(RunControl.isPlaytimeDone({7}, 7, 25.8 * 60, cfg), isFalse);
+    expect(RunControl.isPlaytimeDone({}, 7, 26 * 60, cfg), isTrue);
+    const endless = AppConfig(skipAboveHours: 0, hoursPerGame: 0);
+    expect(RunControl.isPlaytimeDone({7}, 7, 0, endless), isTrue);
+    expect(RunControl.isPlaytimeDone({}, 7, 0, endless), isFalse);
+    // merging a fresh library: a game in done.json below the target stays queued
+    final current = <PreviewGame>[];
+    RunControl.mergeLibrary(current, [g(7, 'x', 25.8)], doneIds: {7}, cfg: cfg);
+    expect(current.single.state, GameRunState.queued);
+  });
+
+  test('achievement tabs', () {
+    PreviewGame a(int id, int un, int tot, {bool prot = false, GameRunState st = GameRunState.queued}) =>
+        PreviewGame(appid: id, name: 'g$id', playtimeMinutes: 0, targetMinutes: 0, achUnlocked: un, achTotal: tot, state: st)
+          ..achCheckedProtected = prot;
+    final list = [a(1, 2, 10), a(2, 10, 10), a(3, 3, 10, prot: true), a(4, 0, 0), a(5, 0, 5, st: GameRunState.excluded)];
+    expect(list.map(RunControl.achievementTabOf).toList(), ['open', 'done', 'checked', 'skipped', 'skipped']);
+    expect(RunControl.countAchievementTabs(list), {'all': 5, 'open': 1, 'done': 1, 'checked': 1, 'skipped': 2});
   });
 
   test('a run that ended early is counted, Steam’s higher number wins', () {

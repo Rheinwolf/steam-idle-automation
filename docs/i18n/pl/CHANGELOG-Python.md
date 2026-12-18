@@ -4,6 +4,15 @@
 
 Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [2.9.1] – 2026-12-18
+
+### Naprawiono – Jedna lista w kolejności startu i karty dla osiągnięć
+- **Brak ukrytych gier przy starcie:** przy docelowym czasie gry o ukończeniu decydują tylko prawdziwe godziny Steam. Gry z `done.json` z wcześniejszego uruchomienia były pokazywane jako otwarte, ale przy starcie po cichu pomijane (np. 30 gier z 25,x z 26 h).
+- **Jedna lista, od góry do dołu:** w ⏱ Czas gry uruchomione, oczekujące i otwarte gry dzielą jedną listę w wybranej kolejności. Uruchomiona gra nie skacze już do bloku na górze; stoi tam, gdzie stawiają ją jej godziny, i rośnie na żywo.
+- **Karty osiągnięć:** *Wszystkie / Otwarte / Gotowe / Sprawdzone – chronione / Pominięte* nad tabelą, jak w Free Packages. Zastępują osobne okno *Pokaż listę*.
+- **Free Packages:** link *Pominięte* otwiera kartę *Pominięte* zamiast osobnego okna; *Ponów odrzucone* jest obok kart.
+- **Testy:** łącznie 178.
+
 ## [2.9.0] – 2026-12-18
 
 ### Dodano i naprawiono – Kolejność czasu gry i niezawodne zatrzymanie na celu

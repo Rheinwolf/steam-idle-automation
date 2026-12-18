@@ -24,7 +24,7 @@ import 'models.dart';
 import 'theme.dart';
 
 /// The one place for the app version (window, sidebar, debug log).
-const String kAppVersion = '2.9.0';
+const String kAppVersion = '2.9.1';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -193,7 +193,11 @@ class _PreviewShellState extends State<PreviewShell>
 
   /// Playtime (minutes) each running game had when its worker started.
   final Map<int, double> _ptStartMinutes = {};
+  /// When each running Playtime worker started: the table adds the time it has
+  /// run so far, so a running game climbs live in the sorted list.
+  final Map<int, DateTime> _ptStartedAt = {};
   String _freeStatusFilter = 'all';
+  String _achTab = 'all';
   String _freeSortBy = 'achievements_desc';
   String _freeStoreSort = '';
   final TextEditingController _freeStoreTermCtrl = TextEditingController();
@@ -867,7 +871,8 @@ class _PreviewShellState extends State<PreviewShell>
         setState(() {
           if (_playtimeRunning || _achRunning) {
             // Never wipe running games (e.g. after "Speichern" during a run).
-            RunControl.mergeLibrary(_games, res.games, doneIds: _doneIds, achDoneIds: _achDoneIds);
+            RunControl.mergeLibrary(_games, res.games,
+                doneIds: _doneIds, achDoneIds: _achDoneIds, cfg: userState.config);
           } else {
             _games = res.games;
           }
@@ -1207,6 +1212,7 @@ class _PreviewShellState extends State<PreviewShell>
   void _onNativeRunEnded(int appid, String owner, double elapsedSeconds) {
     if (owner != 'idle') return;
     final start = _ptStartMinutes.remove(appid);
+    _ptStartedAt.remove(appid);
     if (start == null) return;
     for (final g in _games) {
       if (g.appid != appid) continue;
@@ -1257,6 +1263,7 @@ class _PreviewShellState extends State<PreviewShell>
         );
         if (ok) {
           _ptStartMinutes[g.appid] = g.playtimeMinutes;
+          _ptStartedAt[g.appid] = DateTime.now();
           setState(() {
             g.state = GameRunState.running;
             _playtimeRunning = true;
@@ -1345,6 +1352,7 @@ class _PreviewShellState extends State<PreviewShell>
         );
         if (ok) {
           _ptStartMinutes[g.appid] = g.playtimeMinutes;
+          _ptStartedAt[g.appid] = DateTime.now();
           g.state = GameRunState.running;
           started++;
         }
@@ -1821,6 +1829,19 @@ class _PreviewShellState extends State<PreviewShell>
     if (!_playtimeRunning && !_achRunning && !_freeRunning) return;
     _tickCount++;
     setState(() {
+      if (_playtimeRunning && _canRunNativeSteamworks && _ptStartedAt.isNotEmpty) {
+        // Real workers: show the hours of running games live (start + time run),
+        // so the sorted list moves them up as they gain time.
+        final now = DateTime.now();
+        for (final g in _games) {
+          if (g.state != GameRunState.running) continue;
+          final start = _ptStartMinutes[g.appid];
+          final at = _ptStartedAt[g.appid];
+          if (start == null || at == null) continue;
+          g.playtimeMinutes = RunControl.creditedPlaytimeMinutes(
+              g.playtimeMinutes, start, now.difference(at).inMilliseconds / 1000.0);
+        }
+      }
       if (_playtimeRunning && !_canRunNativeSteamworks) {
         final running = _games.where((g) => g.state == GameRunState.running).toList();
         if (running.isEmpty) {
@@ -3100,7 +3121,11 @@ class _PreviewShellState extends State<PreviewShell>
   }
 
   Widget _buildAchievementsView(AppPalette p) {
-    final games = _sortedAchievementGames();
+    final allSorted = _sortedAchievementGames();
+    final tabCounts = RunControl.countAchievementTabs(allSorted);
+    final games = _achTab == 'all'
+        ? allSorted
+        : allSorted.where((g) => RunControl.achievementTabOf(g) == _achTab).toList();
     final knownTotal = _games.where((g) => g.achTotal > 0).fold<int>(0, (s, g) => s + g.achTotal);
     final unlocked = _games.where((g) => g.achTotal > 0).fold<int>(0, (s, g) => s + g.achUnlocked);
 
@@ -3146,15 +3171,6 @@ class _PreviewShellState extends State<PreviewShell>
                       icon: Icon(Icons.shuffle_rounded, size: 18, color: p.accent),
                     ),
                   ),
-                Tooltip(
-                  message: tr('Zeigt alle Spiele mit offenen Achievements'),
-                  child: OutlinedButton.icon(
-                    onPressed: () => _openQueueListDialog(p, achievements: true),
-                    style: OutlinedButton.styleFrom(foregroundColor: p.accent, side: BorderSide(color: p.cardBorder)),
-                    icon: const Icon(Icons.list_alt_rounded, size: 15),
-                    label: Text(tr('Liste anzeigen'), style: TextStyle(fontSize: 12)),
-                  ),
-                ),
                 _actionButton(
                   p: p,
                   label: _achRunning ? tr('Stoppen') : tr('Starten'),
@@ -3164,6 +3180,20 @@ class _PreviewShellState extends State<PreviewShell>
                 ),
               ],
             ),
+          ),
+          const SizedBox(height: 10),
+          // Status tabs (All / Open / Done / Checked – protected / Skipped) like
+          // the Free Packages tabs; they replace the old "Liste anzeigen" window.
+          Wrap(
+            spacing: 6,
+            runSpacing: 6,
+            children: [
+              _achTabPill(p, 'all', tr('Alle ({0})', [tabCounts['all']])),
+              _achTabPill(p, 'open', tr('Offen ({0})', [tabCounts['open']])),
+              _achTabPill(p, 'done', tr('Fertig ({0})', [tabCounts['done']])),
+              _achTabPill(p, 'checked', tr('Geprüft – geschützt ({0})', [tabCounts['checked']])),
+              _achTabPill(p, 'skipped', tr('Übersprungen ({0})', [tabCounts['skipped']])),
+            ],
           ),
           const SizedBox(height: 10),
           Expanded(
@@ -3459,7 +3489,7 @@ class _PreviewShellState extends State<PreviewShell>
                     ),
                     InkWell(
                       borderRadius: BorderRadius.circular(10),
-                      onTap: () => _openSkippedDialog(p),
+                      onTap: () => setState(() => _freeStatusFilter = 'skipped'),
                       child: _miniKpi(
                         p,
                         tr('Übersprungen'),
@@ -3547,6 +3577,16 @@ class _PreviewShellState extends State<PreviewShell>
                     _freeStatusPill(p, 'waiting', 'Offen ($totalOpen)'),
                     _freeStatusPill(p, 'claimed', tr('Hinzugefügt ({0})', [totalClaimed])),
                     _freeStatusPill(p, 'skipped', tr('Überspr. ({0})', [totalSkipped])),
+                    if (_freeStatusFilter == 'skipped')
+                      Tooltip(
+                        message: tr('Alle Abgelehnten erneut versuchen'),
+                        child: TextButton.icon(
+                          onPressed: () => unawaited(_retryRejectedFreePackages()),
+                          icon: Icon(Icons.replay_rounded, size: 16, color: p.warning),
+                          label: Text(tr('Abgelehnte erneut versuchen'),
+                              style: TextStyle(color: p.warning, fontSize: 12)),
+                        ),
+                      ),
                     _freeSortDropdown(p),
                     if (_freeSortBy == 'random')
                       Tooltip(
@@ -5321,144 +5361,22 @@ class _PreviewShellState extends State<PreviewShell>
     );
   }
 
-  /// Full "Übersprungen" dialog like the Python app: category filter,
-  /// search, unskip, open store page and "retry all rejected".
-  void _openSkippedDialog(AppPalette p) {
-    var category = 'all';
-    var query = '';
-    showDialog<void>(
-      context: context,
-      builder: (ctx) => StatefulBuilder(
-        builder: (ctx, setDlgState) {
-          final all = _freePackages.where((x) => x.state == FreePkgState.skipped).toList();
-          final counts = <String, int>{};
-          for (final x in all) {
-            final c = FreePackagesService.skipCategory(x.detail);
-            counts[c] = (counts[c] ?? 0) + 1;
-          }
-          final q = query.trim().toLowerCase();
-          final shown = all.where((x) {
-            if (category != 'all' && FreePackagesService.skipCategory(x.detail) != category) return false;
-            if (q.isEmpty) return true;
-            return x.name.toLowerCase().contains(q) || '${x.appid}'.contains(q) || '${x.subid}'.contains(q);
-          }).toList();
-          final rejected = all.where((x) => FreePackagesService.skipCategory(x.detail) == 'rejected').toList();
-
-          Widget chip(String key, String label) {
-            final sel = category == key;
-            return ChoiceChip(
-              label: Text(label, style: TextStyle(fontSize: 11.5, color: sel ? p.bg : p.text)),
-              selected: sel,
-              selectedColor: p.accent,
-              backgroundColor: p.card,
-              side: BorderSide(color: p.cardBorder),
-              onSelected: (_) => setDlgState(() => category = key),
-            );
-          }
-
-          Future<void> unskip(PreviewFreePackage s) async {
-            await _unskipFreePackage(s);
-            setDlgState(() {});
-          }
-
-          return AlertDialog(
-            backgroundColor: p.surface,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(p.cardRadius),
-              side: BorderSide(color: p.cardBorder),
-            ),
-            title: Text(tr('Übersprungene Pakete ({0})', [all.length]), style: TextStyle(color: p.text)),
-            content: SizedBox(
-              width: 640,
-              height: 460,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Wrap(
-                    spacing: 6,
-                    runSpacing: 6,
-                    children: [
-                      chip('all', tr('Alle ({0})', [all.length])),
-                      for (final e in FreePackagesService.skipCategoryLabels.entries)
-                        if ((counts[e.key] ?? 0) > 0) chip(e.key, '${tr(e.value)} (${counts[e.key]})'),
-                    ],
-                  ),
-                  const SizedBox(height: 8),
-                  TextField(
-                    style: TextStyle(color: p.text, fontSize: 12.5),
-                    decoration: InputDecoration(
-                      isDense: true,
-                      prefixIcon: Icon(Icons.search_rounded, size: 18),
-                      hintText: tr('Suchen (Name, AppID oder SubID) …'),
-                    ),
-                    onChanged: (v) => setDlgState(() => query = v),
-                  ),
-                  const SizedBox(height: 8),
-                  Expanded(
-                    child: shown.isEmpty
-                        ? Center(child: Text(tr('Keine übersprungenen Pakete.'), style: TextStyle(color: p.muted)))
-                        : ListView.builder(
-                            itemCount: shown.length,
-                            itemBuilder: (_, i) {
-                              final s = shown[i];
-                              final idTxt = s.appid > 0 ? tr('App {0}', [s.appid]) : tr('Sub {0}', [s.subid]);
-                              return ListTile(
-                                dense: true,
-                                leading: Icon(Icons.block_rounded, color: p.warning, size: 18),
-                                title: Text(s.name,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: TextStyle(color: p.text, fontWeight: FontWeight.w600, fontSize: 13)),
-                                subtitle: Text('$idTxt • ${trDyn(s.detail)}',
-                                    overflow: TextOverflow.ellipsis,
-                                    style: TextStyle(color: p.muted, fontSize: 11.5)),
-                                trailing: Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    IconButton(
-                                      tooltip: tr('Steam-Seite öffnen'),
-                                      icon: Icon(Icons.public_rounded, size: 17, color: p.accent),
-                                      onPressed: () => s.appid > 0
-                                          ? _openSteamStore(s.appid)
-                                          : _openSteamUrl('https://store.steampowered.com/sub/${s.subid}/'),
-                                    ),
-                                    TextButton(
-                                      onPressed: () => unawaited(unskip(s)),
-                                      child: Text(tr('Entsperren'), style: TextStyle(color: p.accent, fontSize: 11.5)),
-                                    ),
-                                  ],
-                                ),
-                              );
-                            },
-                          ),
-                  ),
-                ],
-              ),
-            ),
-            actions: [
-              TextButton.icon(
-                onPressed: rejected.isEmpty
-                    ? null
-                    : () async {
-                        for (final s in rejected) {
-                          await _unskipFreePackage(s, quiet: true);
-                          _freeFailCounts.remove(s.appid > 0 ? 'app:${s.appid}' : 'sub:${s.subid}');
-                        }
-                        setDlgState(() {});
-                        _showToast(tr('↻ {0} abgelehnte Pakete werden erneut versucht.', [rejected.length]));
-                      },
-                icon: Icon(Icons.replay_rounded, size: 16, color: rejected.isEmpty ? p.muted : p.warning),
-                label: Text(tr('Alle Abgelehnten erneut versuchen ({0})', [rejected.length]),
-                    style: TextStyle(color: rejected.isEmpty ? p.muted : p.warning)),
-              ),
-              TextButton(
-                onPressed: () => Navigator.of(ctx).pop(),
-                child: Text(tr('Schließen'), style: TextStyle(color: p.accent)),
-              ),
-            ],
-          );
-        },
-      ),
-    );
+  /// Re-enables every package Steam rejected (the "Skipped" tab replaced the
+  /// old separate "Skipped packages" window).
+  Future<void> _retryRejectedFreePackages() async {
+    final rejected = _freePackages
+        .where((x) => x.state == FreePkgState.skipped && FreePackagesService.skipCategory(x.detail) == 'rejected')
+        .toList();
+    if (rejected.isEmpty) {
+      _showToast(tr('Keine abgelehnten Pakete.'));
+      return;
+    }
+    for (final x in rejected) {
+      await _unskipFreePackage(x, quiet: true);
+      _freeFailCounts.remove(x.appid > 0 ? 'app:${x.appid}' : 'sub:${x.subid}');
+    }
+    if (mounted) setState(() {});
+    _showToast(tr('↻ {0} abgelehnte Pakete werden erneut versucht.', [rejected.length]));
   }
 
   TextStyle _thStyle(AppPalette p) => TextStyle(
@@ -5631,6 +5549,33 @@ class _PreviewShellState extends State<PreviewShell>
               if (_achScrollCtrl.hasClients) _achScrollCtrl.jumpTo(0);
             }
           },
+        ),
+      ),
+    );
+  }
+
+  Widget _achTabPill(AppPalette p, String id, String label) {
+    final active = _achTab == id;
+    return InkWell(
+      borderRadius: BorderRadius.circular(14),
+      onTap: () {
+        setState(() => _achTab = id);
+        if (_achScrollCtrl.hasClients) _achScrollCtrl.jumpTo(0);
+      },
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+        decoration: BoxDecoration(
+          color: active ? p.accentSecondary.withValues(alpha: 0.2) : p.card,
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(color: active ? p.accentSecondary : p.cardBorder),
+        ),
+        child: Text(
+          label,
+          style: TextStyle(
+            color: active ? p.accentSecondary : p.muted,
+            fontSize: 11.5,
+            fontWeight: active ? FontWeight.w700 : FontWeight.w500,
+          ),
         ),
       ),
     );

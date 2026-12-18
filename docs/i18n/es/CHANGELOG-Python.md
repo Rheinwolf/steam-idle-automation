@@ -4,6 +4,15 @@
 
 Ambos programas comparten un mismo número de versión y se publican juntos. Una versión que falta aquí no contiene cambios en este programa.
 
+## [2.9.1] – 2026-12-18
+
+### Corregido – Una sola lista en orden de inicio y pestañas para logros
+- **Sin juegos ocultos al iniciar:** con un objetivo de tiempo de juego solo deciden las horas reales de Steam qué está terminado. Los juegos de `done.json` de una ejecución anterior aparecían abiertos pero se saltaban en silencio al iniciar (p. ej. 30 juegos con 25,x de 26 h).
+- **Una lista, de arriba abajo:** en ⏱ Tiempo de juego, los juegos en curso, en espera y abiertos comparten una lista en el orden elegido. Un juego en curso ya no salta a un bloque arriba; está donde lo ponen sus horas y sube en directo.
+- **Pestañas de logros:** *Todos / Abiertos / Terminados / Comprobados – protegidos / Omitidos* sobre la tabla, como en Free Packages. Sustituyen la ventana aparte *Mostrar lista*.
+- **Free Packages:** el enlace *Omitidos* abre la pestaña *Omitidos* en lugar de una ventana aparte; *Reintentar rechazados* está junto a las pestañas.
+- **Pruebas:** 178 en total.
+
 ## [2.9.0] – 2026-12-18
 
 ### Añadido y corregido – Orden del tiempo de juego y parada fiable en el objetivo

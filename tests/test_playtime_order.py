@@ -107,17 +107,34 @@ class PlaytimeQueueTests(unittest.TestCase):
 
 
 class PlaytimeViewOrderTests(unittest.TestCase):
-    def test_waiting_rows_follow_queue_and_open_rows_follow_order(self):
+    def test_one_list_running_waiting_open_by_hours(self):
+        # Tobias (v2.9.1): one list, worked top to bottom; a running game does not jump
+        # into a block on top but sits where its hours put it and climbs live.
         s = settings()
-        g = games() + [Game(7, "running", 0)]
-        snap = Snapshot([JobView(7, "running", "running", 60, 3600, 3660)],
+        g = games() + [Game(7, "running", 18 * 60)]       # 18 h played + 1 h idled = 19 h
+        snap = Snapshot([JobView(7, "running", "running", 3600, 3600, 7200)],
                         [Game(4, "charlie", 600), Game(2, "alpha", 60)], [], 0, 3, 0)
         view = build_view(g, s, set(), snap, active=True)
-        ids = [r.appid for r in view.rows]
-        self.assertEqual(ids[0], 7)                      # running first
-        self.assertEqual(ids[1:3], [4, 2])               # waiting in real queue order (not by name)
-        self.assertEqual([r.state for r in view.rows[1:3]], [ROW_WAITING, ROW_WAITING])
-        self.assertEqual(ids[3:], [1, 3])                # open: least time left first
+        # hours: Bravo 25 (open), Delta 20 (open), running 19, charlie 10 (waiting), alpha 1 (waiting)
+        self.assertEqual([r.appid for r in view.rows], [1, 3, 7, 4, 2])
+        self.assertEqual([r.state for r in view.rows][3:], [ROW_WAITING, ROW_WAITING])
+        # more idled time -> the running game moves up past Delta
+        snap2 = Snapshot([JobView(7, "running", "running", 3 * 3600, 3600, 7200)],
+                         [Game(4, "charlie", 600), Game(2, "alpha", 60)], [], 0, 3, 0)
+        view2 = build_view(g, s, set(), snap2, active=True)
+        self.assertEqual([r.appid for r in view2.rows][:3], [1, 7, 3])
+
+    def test_old_done_list_does_not_hide_games_below_target(self):
+        # A game in done.json (earlier run / other app) with Steam hours below the target
+        # must still be started; with a target, only the real hours decide.
+        s = settings()
+        sel = select_games(games(), {1, 2}, s)
+        self.assertEqual([g.appid for g in sel.todo], [1, 3, 4, 2])
+        sched = Scheduler([], s, {1}, log=lambda _m: None, on_change=lambda *_: None)
+        self.assertEqual([g.appid for g in sched.enqueue_games([Game(1, "Bravo", 25 * 60)])], [1])
+        # without a target the done list still counts
+        endless = settings(skip_above_hours=0, hours_per_game=1)
+        self.assertNotIn(1, [g.appid for g in select_games(games(), {1}, endless).todo])
 
     def test_sort_key_name_desc(self):
         s = settings(PT_ORDER_NAME_DESC)

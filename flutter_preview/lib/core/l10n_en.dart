@@ -428,4 +428,11 @@ const Map<String, String> enTexts = {
   'Beim Start nach Updates suchen': 'Check for updates on start',
   'Jetzt nach Updates suchen': 'Check for updates now',
   'Installiert: v{0} ({1})': 'Installed: v{0} ({1})',
+  'Abgelehnte erneut versuchen': 'Retry rejected',
+  'Alle Abgelehnten erneut versuchen': 'Retry all rejected packages',
+  'Keine abgelehnten Pakete.': 'No rejected packages.',
+  'Offen ({0})': 'Open ({0})',
+  'Fertig ({0})': 'Done ({0})',
+  'Geprüft – geschützt ({0})': 'Checked – protected ({0})',
+  'Übersprungen ({0})': 'Skipped ({0})',
 };

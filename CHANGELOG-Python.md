@@ -4,6 +4,15 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [2.9.1] – 2026-12-18
+
+### Fixed – One list in start order, and status tabs for Achievements
+- **No hidden games at the start:** with a target playtime only Steam's real hours decide what is finished. Games listed in `done.json` from an earlier run showed as open but were skipped silently at the start (for example 30 games at 25.x of 26 h).
+- **One list, worked top to bottom:** in ⏱ Playtime, running, waiting and open games share one list in the chosen order. A running game no longer jumps into a block on top; it sits where its hours put it and climbs live.
+- **Achievements tabs:** *All / Open / Done / Checked – protected / Skipped* above the table, like the Free Packages tabs. They replace the separate *Show list* window.
+- **Free Packages:** the *Skipped* link opens the *Skipped* tab instead of a separate window; *Retry rejected* sits next to the tabs.
+- **Tests:** 178 in total.
+
 ## [2.9.0] – 2026-12-18
 
 ### Added & fixed – Playtime order and a reliable stop at the target

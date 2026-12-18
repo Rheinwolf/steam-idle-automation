@@ -156,7 +156,7 @@ def select_games(games: Iterable[Game], done: set[int], settings: Settings,
     for game in games:
         if not passes_filter(game, settings):
             selection.skipped[SKIP_FILTERED].append(game)
-        elif game.appid in done:
+        elif game.appid in done and not playtime_decides(settings):
             selection.skipped[SKIP_DONE].append(game)
         elif game.appid in excluded:
             selection.skipped[SKIP_EXCLUDED].append(game)
@@ -169,6 +169,16 @@ def select_games(games: Iterable[Game], done: set[int], settings: Settings,
     selection.todo.sort(key=lambda g: playtime_sort_key(g.appid, g.name, g.playtime_hours, settings,
                                                         random_seed=random_seed))
     return selection
+
+
+def playtime_decides(settings: Settings) -> bool:
+    """With a target playtime, Steam's real hours decide what is finished, not done.json.
+
+    A title can be in the "done" list from an earlier run (or from the other app) while
+    Steam still reports less than the target. It would show as "open" in the table but
+    be skipped silently at the start. With a target, only ``at_target`` counts.
+    """
+    return settings.skip_above_hours > 0
 
 
 def at_target(game: Game, settings: Settings) -> bool:
@@ -599,7 +609,9 @@ class Scheduler:
             pending_ids = {g.appid for g in self.pending}
             to_prepend: list[Game] = []
             for game in games:
-                if game.appid in running_ids or game.appid in self.done:
+                if game.appid in running_ids:
+                    continue
+                if game.appid in self.done and not (self.mode == MODE_IDLE and playtime_decides(self.settings)):
                     continue
                 if game.appid in pending_ids:
                     if front:

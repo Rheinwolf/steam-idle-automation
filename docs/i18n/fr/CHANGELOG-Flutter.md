@@ -4,6 +4,16 @@
 
 Les deux programmes partagent un même numéro de version et sont publiés ensemble. Une version absente ici ne contient aucune modification de ce programme.
 
+## [2.9.1] – 2026-12-18
+
+### Corrigé – Une seule liste dans l'ordre de démarrage, onglets Succès et Portable en un seul exe
+- **Seules les vraies heures comptent :** avec un objectif, une ancienne entrée de `done.json` ne marque plus comme terminé un jeu sous l'objectif.
+- **Une seule liste, de haut en bas :** les jeux en cours et en attente partagent une liste dans l'ordre choisi. Les heures des jeux en cours se mettent à jour en direct ; ils montent au lieu de sauter dans un bloc en haut.
+- **Onglets Succès :** *Tous / Ouverts / Terminés / Vérifiés – protégés / Ignorés*. Ils remplacent la fenêtre *Afficher la liste*.
+- **Free Packages :** la tuile *Ignorés* ouvre l'onglet *Ignorés* ; *Réessayer les refusés* est à côté des onglets ; la fenêtre séparée a disparu.
+- **Portable en un seul exe :** le nouveau `…-Flutter-Dart-Portable.exe` contient toute l'app dans un fichier et se décompresse au démarrage. Les données « à côté du programme » restent à côté de l'exe. Le ZIP reste disponible.
+- **Tests :** 57 au total.
+
 ## [2.9.0] – 2026-12-18
 
 ### Corrigé – Le temps de jeu commence par les jeux les plus proches de l'objectif et s'arrête à l'objectif

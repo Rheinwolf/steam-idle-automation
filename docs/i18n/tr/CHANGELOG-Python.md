@@ -4,6 +4,15 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [2.9.1] – 2026-12-18
+
+### Düzeltildi – Başlatma sırasında tek liste ve başarımlar için sekmeler
+- **Başlangıçta gizli oyun yok:** hedef oynama süresiyle neyin bittiğine yalnızca Steam'in gerçek saatleri karar verir. Önceki bir çalıştırmadan `done.json` içindeki oyunlar açık görünüyor ama başlangıçta sessizce atlanıyordu (ör. 26 saatin 25,x saatinde 30 oyun).
+- **Tek liste, yukarıdan aşağıya:** ⏱ Oynama süresinde çalışan, bekleyen ve açık oyunlar seçilen sırada tek bir listeyi paylaşır. Çalışan oyun artık üstteki bir bloğa atlamaz; saatlerinin koyduğu yerde durur ve canlı olarak yükselir.
+- **Başarım sekmeleri:** tablonun üstünde *Tümü / Açık / Bitti / Kontrol edildi – korumalı / Atlandı*, Free Packages'taki gibi. Ayrı *Listeyi göster* penceresinin yerini alır.
+- **Free Packages:** *Atlandı* bağlantısı ayrı bir pencere yerine *Atlandı* sekmesini açar; *Reddedilenleri yeniden dene* sekmelerin yanındadır.
+- **Testler:** toplam 178.
+
 ## [2.9.0] – 2026-12-18
 
 ### Eklendi ve düzeltildi – Oyun süresi sırası ve hedefte güvenilir duruş

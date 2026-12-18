@@ -4,6 +4,15 @@
 
 Les deux programmes partagent un même numéro de version et sont publiés ensemble. Une version absente ici ne contient aucune modification de ce programme.
 
+## [2.9.1] – 2026-12-18
+
+### Corrigé – Une seule liste dans l'ordre de démarrage, et onglets pour les succès
+- **Plus de jeux cachés au démarrage :** avec un objectif de temps de jeu, seules les vraies heures de Steam décident de ce qui est terminé. Les jeux listés dans `done.json` d'une exécution précédente apparaissaient ouverts mais étaient ignorés en silence au démarrage (par ex. 30 jeux à 25,x h sur 26 h).
+- **Une seule liste, traitée de haut en bas :** dans ⏱ Temps de jeu, les jeux en cours, en attente et ouverts partagent une liste dans l'ordre choisi. Un jeu en cours ne saute plus dans un bloc en haut ; il se place selon ses heures et monte en direct.
+- **Onglets Succès :** *Tous / Ouverts / Terminés / Vérifiés – protégés / Ignorés* au-dessus du tableau, comme pour les Free Packages. Ils remplacent la fenêtre séparée *Afficher la liste*.
+- **Free Packages :** le lien *Ignorés* ouvre l'onglet *Ignorés* au lieu d'une fenêtre séparée ; *Réessayer les refusés* est à côté des onglets.
+- **Tests :** 178 au total.
+
 ## [2.9.0] – 2026-12-18
 
 ### Ajouté & corrigé – Ordre du temps de jeu et arrêt fiable à l'objectif
