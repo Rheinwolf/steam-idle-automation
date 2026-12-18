@@ -4,6 +4,15 @@
 
 Ambos programas comparten un mismo número de versión y se publican juntos. Una versión que falta aquí no contiene cambios en este programa.
 
+## [2.9.0] – 2026-12-18
+
+### Añadido y corregido – Orden del tiempo de juego y parada fiable en el objetivo
+- **Orden para ⏱ Tiempo de juego:** nuevo campo *Orden* encima de la tabla: *menos tiempo restante primero* (por defecto – los juegos más cercanos al objetivo empiezan primero), *más tiempo restante primero*, *nombre A → Z / Z → A* y *aleatorio* (con *Volver a mezclar*). Ordena la tabla y la cola de inicio igual y se guarda como `playtime_order`.
+- **Juegos en espera en el orden real de inicio:** la tabla los ordenaba por nombre, así que los siguientes juegos parecían aleatorios. Ahora el próximo juego en iniciarse siempre está arriba.
+- **Los juegos nuevos mantienen el orden:** los juegos que encuentra la actualización automática se colocan en el orden elegido en vez de añadirse al final.
+- **Nunca más allá del objetivo:** los juegos en espera reciben su tiempo de juego actualizado en cada actualización, así que un juego que sumó tiempo en otro lugar ya no vuelve a empezar con su tiempo restante antiguo y demasiado largo. Los juegos que ya alcanzaron el objetivo se descartan y nunca se inician.
+- **Pruebas:** 12 pruebas nuevas (`test_playtime_order.py`), 175 en total.
+
 ## [2.8.1] – 2026-12-18
 
 ### Corregido – se vuelve a encontrar toda la biblioteca (más de 1.500 títulos en lugar de ~600)

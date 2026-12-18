@@ -4,6 +4,15 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [2.9.0] – 2026-12-18
+
+### Düzeltildi – Oyun süresi hedefe en yakın oyunlarla başlar ve hedefte durur
+- **Başlatma sırası:** oyun süresi oyunları kütüphane sırasıyla başlatıyordu, bu da rastgele görünüyordu. Artık önce **hedefe en az süresi kalan** oyunlar başlar, böylece ilk yuvalar en kısa sürede biter.
+- **⏱ Oyun süresi için sıra:** kutucukların yanında yeni seçim kutusu: *en az kalan süre önce* (varsayılan), *en çok kalan süre önce*, *ad A–Z / Z–A* ve *rastgele* (yeniden karıştırma ile). Tabloyu, başlatma kuyruğunu ve *Listeyi göster*'i aynı şekilde sıralar ve `playtime_order` olarak kaydedilir (Python uygulamasıyla aynı anahtar).
+- **Oyunlar artık hedefi fazla aşmıyor:** bir worker çöktüğünde veya erken durdurulduğunda oyun eski oyun süresiyle ve yine tam süreyle yeniden başlıyordu – 26 saatlik hedefte bazı oyunlar 30 saati aştı. Artık önce çalışmanın gerçekten sürdüğü zaman sayılır; sonraki başlatma yalnızca gerçekten eksik olanı çalıştırır.
+- **Durdurulan bitmiş değildir:** *Durdur* ile kapatılan bir oyun bitmiş olarak işaretleniyor ve hiç tamamlanmıyordu. Artık açık kalıyor.
+- **Testler:** 6 yeni test (`playtime_order_test.dart`), toplam 55.
+
 ## [2.8.1] – 2026-12-18
 
 ### Düzeltildi – tüm kütüphane yeniden bulunuyor (~600 yerine 1.500+ oyun)

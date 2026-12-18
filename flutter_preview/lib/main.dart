@@ -24,7 +24,7 @@ import 'models.dart';
 import 'theme.dart';
 
 /// The one place for the app version (window, sidebar, debug log).
-const String kAppVersion = '2.8.1';
+const String kAppVersion = '2.9.0';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -188,6 +188,11 @@ class _PreviewShellState extends State<PreviewShell>
 
   String _search = '';
   String _achOrder = 'most_achievements';
+  String _ptOrder = 'least_left';
+  int _ptRandomSeed = math.Random().nextInt(1 << 30);
+
+  /// Playtime (minutes) each running game had when its worker started.
+  final Map<int, double> _ptStartMinutes = {};
   String _freeStatusFilter = 'all';
   String _freeSortBy = 'achievements_desc';
   String _freeStoreSort = '';
@@ -239,6 +244,7 @@ class _PreviewShellState extends State<PreviewShell>
     _workerMgr = NativeWorkerManager(
       pool: _slotPool,
       onStatus: _onNativeWorkerStatus,
+      onRunEnded: _onNativeRunEnded,
     );
 
     // Subtle continuous ambient pulse so the dashboard feels alive and
@@ -917,6 +923,7 @@ class _PreviewShellState extends State<PreviewShell>
           _cooldownProbeSeconds = userState.config.freeCooldownProbeSeconds;
           _maxItemRejections = userState.config.freeMaxItemRejections;
           _achOrder = _normalizeAchOrder(userState.config.achievementsOrder);
+          _ptOrder = RunControl.normalizePlaytimeOrder(userState.config.playtimeOrder);
           _apiKeyCtrl.text = userState.config.apiKey;
           _steamIdCtrl.text = userState.config.steamId;
           _steamPathCtrl.text = userState.config.steamPath;
@@ -1169,6 +1176,10 @@ class _PreviewShellState extends State<PreviewShell>
             if (_usingRealSteam) {
               unawaited(ConfigStore.saveIdSet('done.json', _doneIds));
             }
+          } else if (status == 'stopped') {
+            // Stopped early (Stop button / app closing): NOT done – the time it
+            // ran is already counted, the rest follows on the next start.
+            if (g.state == GameRunState.running) g.state = GameRunState.queued;
           } else if (status == 'error' && g.state == GameRunState.running) {
             g.state = GameRunState.queued;
           }
@@ -1186,6 +1197,26 @@ class _PreviewShellState extends State<PreviewShell>
     }
     if (status == 'error') {
       _showToast(tr('⚠ Steamworks App {0} ({1}): {2}', [appid, owner, detail]));
+    }
+  }
+
+  /// Counts the time a Playtime worker really ran, so a game that stops or
+  /// fails early is restarted only for what is still missing – never again
+  /// for the full time from the old playtime (that made games run far past
+  /// the target, e.g. 34 h with a 26 h target).
+  void _onNativeRunEnded(int appid, String owner, double elapsedSeconds) {
+    if (owner != 'idle') return;
+    final start = _ptStartMinutes.remove(appid);
+    if (start == null) return;
+    for (final g in _games) {
+      if (g.appid != appid) continue;
+      final before = g.playtimeMinutes;
+      g.playtimeMinutes = RunControl.creditedPlaytimeMinutes(g.playtimeMinutes, start, elapsedSeconds);
+      DebugLogger.instance.debug(
+        'sched',
+        'credited appid=$appid ran=${(elapsedSeconds / 60).toStringAsFixed(1)}min '
+            'playtime ${before.toStringAsFixed(0)} -> ${g.playtimeMinutes.toStringAsFixed(0)} min',
+      );
     }
   }
 
@@ -1225,6 +1256,7 @@ class _PreviewShellState extends State<PreviewShell>
           seconds: math.max(60, (g.targetMinutes - g.playtimeMinutes) * 60),
         );
         if (ok) {
+          _ptStartMinutes[g.appid] = g.playtimeMinutes;
           setState(() {
             g.state = GameRunState.running;
             _playtimeRunning = true;
@@ -1286,7 +1318,14 @@ class _PreviewShellState extends State<PreviewShell>
     _playtimePumpBusy = true;
     try {
       final room = _playtimeSlots - _workerMgr.activeCountForOwner('idle');
-      final todo = RunControl.nextPlaytimeGames(_games, room, _slotPool.isRunning);
+      final todo = RunControl.nextPlaytimeGames(
+        _games,
+        room,
+        _slotPool.isRunning,
+        cfg: _userConfig,
+        order: _ptOrder,
+        seed: _ptRandomSeed,
+      );
       var started = 0;
       var atTarget = 0;
       for (final g in todo) {
@@ -1305,6 +1344,7 @@ class _PreviewShellState extends State<PreviewShell>
           owner: 'idle',
         );
         if (ok) {
+          _ptStartMinutes[g.appid] = g.playtimeMinutes;
           g.state = GameRunState.running;
           started++;
         }
@@ -2562,7 +2602,7 @@ class _PreviewShellState extends State<PreviewShell>
   }
 
   Widget _buildPlaytimeView(AppPalette p) {
-    final games = _filteredGames();
+    final games = RunControl.sortPlaytimeView(_filteredGames(), _userConfig, _ptOrder, seed: _ptRandomSeed);
     final running = _games.where((g) => g.state == GameRunState.running).length;
     final open = _games.where((g) => g.state == GameRunState.queued || g.state == GameRunState.running).length;
     final done = _games.where((g) => g.state == GameRunState.done).length;
@@ -2598,6 +2638,15 @@ class _PreviewShellState extends State<PreviewShell>
                     ),
                     _miniKpi(p, tr('Offen'), '$open', tr('Queue'), p.warning),
                     _miniKpi(p, 'ETA', playtimeEta.label, playtimeEta.subLabel, p.accentSecondary),
+                    _ptSortDropdown(p),
+                    if (_ptOrder == 'random')
+                      Tooltip(
+                        message: tr('Zufällige Reihenfolge neu mischen'),
+                        child: IconButton(
+                          onPressed: () => setState(() => _ptRandomSeed = math.Random().nextInt(1 << 30)),
+                          icon: Icon(Icons.shuffle_rounded, size: 18, color: p.accent),
+                        ),
+                      ),
                     _densitySwitcher(p),
                     Tooltip(
                       message: tr('Zeigt alle offenen Spiele mit Laufzeit und geschätzter Gesamtdauer'),
@@ -3996,6 +4045,7 @@ class _PreviewShellState extends State<PreviewShell>
       'achievements_max': achMax < 0 ? 0 : achMax,
       'achievements_delay_seconds': achDelay < 0 ? 0.0 : achDelay,
       'achievements_order': _achOrder,
+      'playtime_order': _ptOrder,
       'free_include_games': _freeIncludeGames,
       'free_include_demos': _freeIncludeDemos,
       'free_include_dlc': _freeIncludeDlc,
@@ -5094,7 +5144,12 @@ class _PreviewShellState extends State<PreviewShell>
       final unknown = todo.where((g) => g.achTotal < 0).length;
       summary = tr('{0} Spiele mit offenen Achievements • {1} offene Achievements{2} • {3} parallel', [todo.length, known, unknown > 0 ? tr(' (+ {0} Spiele mit unbekannter Anzahl)', [unknown]) : '', _achSlots]);
     } else {
-      todo = _games.where((g) => g.state == GameRunState.queued || g.state == GameRunState.running).toList();
+      todo = RunControl.sortPlaytimeView(
+        _games.where((g) => g.state == GameRunState.queued || g.state == GameRunState.running).toList(),
+        _userConfig,
+        _ptOrder,
+        seed: _ptRandomSeed,
+      );
       final eta = _eta.estimatePlaytime(_games, _userConfig, _playtimeSlots);
       final done = _games.where((g) => g.state == GameRunState.done).length;
       final excluded = _games.where((g) => g.state == GameRunState.excluded).length;
@@ -5503,6 +5558,43 @@ class _PreviewShellState extends State<PreviewShell>
             color: active ? p.accent : p.muted,
             fontSize: 11.5,
             fontWeight: active ? FontWeight.w700 : FontWeight.w500,
+          ),
+        ),
+      ),
+    );
+  }
+
+  /// Order of the Playtime table AND of the start queue (default: least time
+  /// left to the target first, so the first slots go to the games that finish soonest).
+  Widget _ptSortDropdown(AppPalette p) {
+    return Tooltip(
+      message: tr('Gilt für die Tabelle und die Start-Reihenfolge'),
+      child: Container(
+        height: 36,
+        padding: const EdgeInsets.symmetric(horizontal: 10),
+        decoration: BoxDecoration(
+          color: p.card,
+          borderRadius: BorderRadius.circular(9),
+          border: Border.all(color: p.cardBorder),
+        ),
+        child: DropdownButtonHideUnderline(
+          child: DropdownButton<String>(
+            value: _ptOrder,
+            dropdownColor: p.surface,
+            style: TextStyle(color: p.text, fontSize: 12),
+            items: [
+              DropdownMenuItem(value: 'least_left', child: Text(tr('Wenigste Restzeit zuerst'))),
+              DropdownMenuItem(value: 'most_left', child: Text(tr('Meiste Restzeit zuerst'))),
+              DropdownMenuItem(value: 'name_asc', child: Text('Name (A–Z)')),
+              DropdownMenuItem(value: 'name_desc', child: Text('Name (Z–A)')),
+              DropdownMenuItem(value: 'random', child: Text(tr('Zufällig'))),
+            ],
+            onChanged: (v) {
+              if (v != null) {
+                setState(() => _ptOrder = v);
+                _saveUiPref({'playtime_order': v});
+              }
+            },
           ),
         ),
       ),

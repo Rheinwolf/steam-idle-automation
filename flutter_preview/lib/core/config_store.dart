@@ -32,6 +32,7 @@ class AppConfig {
     this.achievementsMax = 0,
     this.achievementsDelaySeconds = 1.0,
     this.achievementsOrder = 'progress',
+    this.playtimeOrder = 'least_left',
     // Free Packages Discovery & Pipeline
     this.freeIncludeGames = true,
     this.freeIncludeDemos = false,
@@ -102,6 +103,9 @@ class AppConfig {
   final int achievementsMax;
   final double achievementsDelaySeconds;
   final String achievementsOrder;
+
+  /// Playtime queue + table order: least_left | most_left | name_asc | name_desc | random.
+  final String playtimeOrder;
 
   final bool freeIncludeGames;
   final bool freeIncludeDemos;
@@ -345,6 +349,7 @@ class ConfigStore {
             achievementsDelaySeconds:
                 _toDouble(raw['achievements_delay_seconds'], 1.0).clamp(0.0, 600.0),
             achievementsOrder: (raw['achievements_order'] ?? 'progress').toString(),
+            playtimeOrder: (raw['playtime_order'] ?? 'least_left').toString(),
             freeIncludeGames: raw['free_include_games'] != false,
             freeIncludeDemos: raw['free_include_demos'] == true,
             freeIncludeDlc: raw['free_include_dlc'] != false,

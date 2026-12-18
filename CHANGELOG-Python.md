@@ -4,6 +4,15 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [2.9.0] – 2026-12-18
+
+### Added & fixed – Playtime order and a reliable stop at the target
+- **Order for ⏱ Playtime:** a new *Order* box above the table: *least time left first* (default – the games closest to the target start first), *most time left first*, *name A → Z / Z → A* and *random* (with *Reshuffle*). It sorts the table and the start queue the same way and is saved as `playtime_order`.
+- **Waiting games show in real start order:** the table listed them by name, so the next games looked random. The next game to start is now always on top.
+- **New games keep the order:** games found by the automatic refresh slot into the chosen order instead of being added at the end.
+- **Never past the target:** waiting games get their fresh playtime on every refresh, so a game that got playtime elsewhere is not started again with its old, too long time left. Games that already reached the target are dropped and never started.
+- **Tests:** 12 new tests (`test_playtime_order.py`), 175 in total.
+
 ## [2.8.1] – 2026-12-18
 
 ### Fixed – the whole library is found again (1,500+ titles instead of ~600)

@@ -23,7 +23,8 @@ if __package__ in (None, ""):
 
 from . import __version__, config as cfg
 from .cleanup import cleanup_steam_leftovers, restart_steam
-from .config import (ACH_ORDER_MODES, ACH_ORDER_PROGRESS, ACH_ORDER_RANDOM, ROOT, STEAM_PARALLEL_LIMIT,
+from .config import (ACH_ORDER_MODES, ACH_ORDER_PROGRESS, ACH_ORDER_RANDOM, PT_ORDER_LEAST_LEFT, PT_ORDER_MODES,
+                     PT_ORDER_RANDOM, ROOT, STEAM_PARALLEL_LIMIT, normalize_playtime_order,
                      STORAGE_APPDATA, STORAGE_CUSTOM, STORAGE_DOCUMENTS, STORAGE_LOCAL, STORAGE_MODES,
                      Settings, load_done, load_settings, normalize_achievements_order, parse_excluded,
                      save_done, save_settings)
@@ -335,6 +336,8 @@ def apply_theme(root: tk.Tk) -> ttk.Style:
 
 
 class App:
+    _pt_random_seed: Optional[int] = None  # set in __init__; class default keeps light-weight test doubles working
+
     def __init__(self, root: tk.Tk) -> None:
         self.root = root
         migrated = cfg.ensure_data_dir()
@@ -373,6 +376,7 @@ class App:
         self.session_ach_totals: dict[int, int] = {}
         self.view_mode = "playtime"  # "playtime" | "achievements" | "free"
         self._ach_random_seed = random.randrange(1, 2**31)
+        self._pt_random_seed = random.randrange(1, 2**31)
         self.loading = False
         self.ach_loading = False
         self._library_gen = 0
@@ -593,6 +597,32 @@ class App:
         self.ach_order_hint_lbl = ttk.Label(self.ach_order_bar, text=t("hint_ach_order"), style="Muted.TLabel")
         self._update_ach_order_controls()
 
+        # Playtime ordering bar (shown directly above the table in ⏱ Playtime view)
+        self._pt_order_labels = {code: t("pt_order_" + code) for code in PT_ORDER_MODES}
+        cur_pt_order = normalize_playtime_order(self.settings.playtime_order)
+        self.vars["playtime_order"] = tk.StringVar(
+            value=self._pt_order_labels.get(cur_pt_order, self._pt_order_labels[PT_ORDER_LEAST_LEFT])
+        )
+        self.pt_order_bar = ttk.Frame(lib)
+        ttk.Label(self.pt_order_bar, text=t("playtime_order") + ":", style="Muted.TLabel").pack(side="left")
+        self.pt_order_combo = ttk.Combobox(
+            self.pt_order_bar,
+            values=list(self._pt_order_labels.values()),
+            width=40,
+            textvariable=self.vars["playtime_order"],
+            state="readonly",
+        )
+        self.pt_order_combo.pack(side="left", padx=(6, 8))
+        self.pt_order_combo.bind("<<ComboboxSelected>>", lambda *_: self._on_pt_order_changed())
+        self.btn_pt_reshuffle = ttk.Button(
+            self.pt_order_bar,
+            text=t("ach_order_reshuffle"),
+            style="Compact.TButton",
+            command=self.on_reshuffle_playtime,
+        )
+        self.pt_order_hint_lbl = ttk.Label(self.pt_order_bar, text=t("hint_pt_order"), style="Muted.TLabel")
+        self._update_pt_order_controls()
+
         self.lib_vtable: VirtualTable = VirtualTable(
             lib,
             columns=(
@@ -614,6 +644,8 @@ class App:
         self.lib_vtable.tag_configure("done", foreground=ACCENT)
         self.lib_vtable.frame.pack(fill="both", expand=True)
         self.table = self.lib_vtable.tree
+        if self.view_mode == "playtime":
+            self.pt_order_bar.pack(fill="x", pady=(0, 6), before=self.lib_vtable.frame)
         ttk.Label(lib, text=t("steam_installed_hint"), style="Muted.TLabel",
                   wraplength=960, justify="left").pack(fill="x", pady=(8, 0))
 
@@ -1202,6 +1234,8 @@ class App:
             self.card_done_title.set(t("card_done_ach").upper())
             self.overall_title.set(t("overall_ach"))
             self.table.heading("played", text=t("col_achievements"), anchor="e")
+            if self.pt_order_bar.winfo_manager():
+                self.pt_order_bar.pack_forget()
             if not self.ach_order_bar.winfo_manager():
                 self.ach_order_bar.pack(fill="x", pady=(0, 6), before=self.lib_vtable.frame)
             self._update_ach_order_controls()
@@ -1213,6 +1247,9 @@ class App:
             self.table.heading("played", text=t("col_played"), anchor="e")
             if self.ach_order_bar.winfo_manager():
                 self.ach_order_bar.pack_forget()
+            if not self.pt_order_bar.winfo_manager():
+                self.pt_order_bar.pack(fill="x", pady=(0, 6), before=self.lib_vtable.frame)
+            self._update_pt_order_controls()
         self._update_controls()
         self.lib_vtable.scroll_to(0)
         self._render()
@@ -1257,6 +1294,51 @@ class App:
         dlog_info("ui", f"Achievements order changed -> {order}")
         self._apply_live_ach_order()
         self.status.set(self.t("ach_order_changed", order=self._ach_order_labels.get(order, order)))
+
+    def _selected_pt_order(self) -> str:
+        chosen = self.vars["playtime_order"].get() if "playtime_order" in self.vars else ""
+        for code, label in getattr(self, "_pt_order_labels", {}).items():
+            if label == chosen:
+                return code
+        return normalize_playtime_order(self.settings.playtime_order)
+
+    def _update_pt_order_controls(self) -> None:
+        if not hasattr(self, "btn_pt_reshuffle"):
+            return
+        self.btn_pt_reshuffle.pack_forget()
+        self.pt_order_hint_lbl.pack_forget()
+        if self._selected_pt_order() == PT_ORDER_RANDOM:
+            self.btn_pt_reshuffle.pack(side="left", padx=(0, 8))
+        self.pt_order_hint_lbl.pack(side="left", padx=(4, 0))
+
+    def _apply_live_pt_order(self) -> None:
+        if self.playtime_scheduler is not None:
+            self.playtime_scheduler.refresh_playtime_queue(
+                {g.appid: g for g in (self.games or [])},
+                order=self.settings.playtime_order,
+                random_seed=self._pt_random_seed,
+            )
+            self.playtime_snapshot = self.playtime_scheduler.snapshot()
+        if self.view_mode == "playtime":
+            self.lib_vtable.scroll_to(0)
+        self._render()
+
+    def _on_pt_order_changed(self) -> None:
+        order = self._selected_pt_order()
+        self.settings.playtime_order = order
+        if order == PT_ORDER_RANDOM:
+            self._pt_random_seed = random.randrange(1, 2**31)
+        save_settings(self.settings)
+        self._update_pt_order_controls()
+        dlog_info("ui", f"Playtime order changed -> {order}")
+        self._apply_live_pt_order()
+        self.status.set(self.t("pt_order_changed", order=self._pt_order_labels.get(order, order)))
+
+    def on_reshuffle_playtime(self) -> None:
+        self._pt_random_seed = random.randrange(1, 2**31)
+        dlog_info("ui", f"Playtime random order reshuffled (seed={self._pt_random_seed})")
+        self._apply_live_pt_order()
+        self.status.set(self.t("pt_order_reshuffled"))
 
     def on_reshuffle_achievements(self) -> None:
         self._ach_random_seed = random.randrange(1, 2**31)
@@ -1421,7 +1503,7 @@ class App:
             return
 
         view = build_view(self.games, self.settings, self.done, snap if active else None,
-                          self.session_seconds, active)
+                          self.session_seconds, active, random_seed=self._pt_random_seed)
         self.card_vars["card_done"].set(f"{view.done} / {view.counted}")
         self.overall_bar["value"] = int(view.fraction * 1000)
         self.overall_text.set(t("overall_text", percent=f"{view.fraction * 100:.1f}", done=view.done,
@@ -2571,9 +2653,13 @@ class App:
         added_ach = 0
         if (self.playtime_scheduler is not None and not self._pipeline_owns_playtime
                 and self.playtime_scheduler.fixed_seconds is None):
-            sel_p = select_games(games, self.done, self.settings)
+            sel_p = select_games(games, self.done, self.settings, random_seed=self._pt_random_seed)
             new_p = self.playtime_scheduler.enqueue_games(sel_p.todo)
             added_pt = len(new_p)
+            # Waiting games get their fresh playtime (so nothing runs past the target)
+            # and stay in the chosen order.
+            self.playtime_scheduler.refresh_playtime_queue({g.appid: g for g in games})
+            self.playtime_snapshot = self.playtime_scheduler.snapshot()
             if added_pt:
                 self._playtime_was_standby = False
                 self._append(self.t("auto_refresh_enqueued_playtime", count=added_pt))
@@ -2774,7 +2860,7 @@ class App:
         tree.pack(side="left", fill="both", expand=True)
 
     def _show_list(self, games: list[Game]) -> None:
-        sel = select_games(games, self.done, self.settings)
+        sel = select_games(games, self.done, self.settings, random_seed=self._pt_random_seed)
         win = tk.Toplevel(self.root)
         win.title(self.t("list_title"))
         win.geometry("700x520")
@@ -2834,8 +2920,10 @@ class App:
         extra.setdefault("slot_pool", self.slot_pool)
         extra.setdefault("allow_achievements", False)
         extra.setdefault("on_job_done", self._on_job_done)
-        return Scheduler(games, self.settings, self.done, log=self._log_ui_only,
-                         on_change=lambda r, d, n: self.events.put(("status", r, d, n)), dll=dll, **extra)
+        sched = Scheduler(games, self.settings, self.done, log=self._log_ui_only,
+                          on_change=lambda r, d, n: self.events.put(("status", r, d, n)), dll=dll, **extra)
+        sched.playtime_seed = self._pt_random_seed
+        return sched
 
     def _pacing_summary(self) -> str:
         s = self.settings
@@ -2882,7 +2970,7 @@ class App:
                                 on_job_done=self._on_job_done, watch_mode=watch))
 
     def _start_run(self, games: list[Game], dll: str) -> None:
-        sel = select_games(games, self.done, self.settings)
+        sel = select_games(games, self.done, self.settings, random_seed=self._pt_random_seed)
         watch = bool(self.settings.watch_for_new_games)
         if not sel.todo and not watch:
             self._append(self.t("nothing"))
@@ -4419,7 +4507,7 @@ class App:
                         break
 
                 if run_downstream and s.pipeline_playtime and games and dll and not stop.is_set():
-                    sel = select_games(games, self.done, s)
+                    sel = select_games(games, self.done, s, random_seed=self._pt_random_seed)
                     if sel.todo:
                         set_phase(t("free_phase_playtime"))
                         if is_endless_mode(s):

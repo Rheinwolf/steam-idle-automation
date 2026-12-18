@@ -4,6 +4,15 @@
 
 Ambos programas comparten un mismo número de versión y se publican juntos. Una versión que falta aquí no contiene cambios en este programa.
 
+## [2.9.0] – 2026-12-18
+
+### Corregido – El tiempo de juego empieza por los juegos más cercanos al objetivo y se detiene en el objetivo
+- **Orden de inicio:** el tiempo de juego iniciaba los juegos en el orden de la biblioteca, lo que parecía aleatorio. Ahora inicia primero los juegos con **menos tiempo restante hasta el objetivo**, para que los primeros puestos terminen antes.
+- **Orden para ⏱ Tiempo de juego:** nuevo selector junto a las tarjetas: *menos tiempo restante primero* (por defecto), *más tiempo restante primero*, *nombre A–Z / Z–A* y *aleatorio* (con volver a mezclar). Ordena igual la tabla, la cola de inicio y *Mostrar lista*, y se guarda como `playtime_order` (misma clave que la app de Python).
+- **Los juegos ya no se pasan mucho del objetivo:** cuando un worker fallaba o se detenía antes, el juego volvía a empezar con su tiempo de juego antiguo y otra vez el tiempo completo; con un objetivo de 26 h algunos juegos llegaban a más de 30 h. Ahora primero se cuenta el tiempo que realmente duró la ejecución; el siguiente inicio solo cubre lo que de verdad falta.
+- **Detenido no es terminado:** un juego detenido con *Detener* se marcaba como terminado y nunca se completaba. Ahora sigue abierto.
+- **Pruebas:** 6 pruebas nuevas (`playtime_order_test.dart`), 55 en total.
+
 ## [2.8.1] – 2026-12-18
 
 ### Corregido – se vuelve a encontrar toda la biblioteca (más de 1.500 títulos en lugar de ~600)

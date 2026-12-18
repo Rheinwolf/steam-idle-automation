@@ -4,6 +4,15 @@
 
 Beide programma's delen één versienummer en verschijnen in dezelfde release. Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [2.9.0] – 2026-12-18
+
+### Opgelost – Speeltijd begint met de games het dichtst bij het doel en stopt bij het doel
+- **Startvolgorde:** speeltijd startte de games in bibliotheekvolgorde, wat willekeurig leek. Nu starten eerst de games met **de minste resterende tijd tot het doel**, zodat de eerste plekken het snelst klaar zijn.
+- **Volgorde voor ⏱ Speeltijd:** nieuwe keuzelijst naast de tegels: *minste resterende tijd eerst* (standaard), *meeste resterende tijd eerst*, *naam A–Z / Z–A* en *willekeurig* (met opnieuw schudden). Het sorteert tabel, startwachtrij en *Lijst tonen* op dezelfde manier en wordt opgeslagen als `playtime_order` (dezelfde sleutel als de Python-app).
+- **Games lopen niet meer ver voorbij het doel:** als een worker faalde of vroeg werd gestopt, startte de game opnieuw met de oude speeltijd en weer de volledige tijd – bij een doel van 26 u kwamen sommige games boven 30 u. Nu wordt eerst de werkelijk gelopen tijd meegeteld; de volgende start loopt alleen nog wat echt ontbreekt.
+- **Gestopt is niet klaar:** een game die met *Stoppen* werd beëindigd, werd als klaar gemarkeerd en nooit afgemaakt. Hij blijft nu open.
+- **Tests:** 6 nieuwe tests (`playtime_order_test.dart`), 55 in totaal.
+
 ## [2.8.1] – 2026-12-18
 
 ### Opgelost – de hele bibliotheek wordt weer gevonden (1.500+ titels in plaats van ~600)

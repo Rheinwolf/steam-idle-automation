@@ -4,6 +4,15 @@
 
 Os dois programas compartilham um mesmo número de versão e saem no mesmo release. Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [2.9.0] – 2026-12-18
+
+### Corrigido – O tempo de jogo começa pelos jogos mais perto da meta e para na meta
+- **Ordem de início:** o tempo de jogo iniciava os jogos na ordem da biblioteca, o que parecia aleatório. Agora inicia primeiro os jogos com **menos tempo restante até a meta**, para que as primeiras vagas terminem mais rápido.
+- **Ordem para ⏱ Tempo de jogo:** novo seletor ao lado dos blocos: *menos tempo restante primeiro* (padrão), *mais tempo restante primeiro*, *nome A–Z / Z–A* e *aleatório* (com embaralhar). Ordena do mesmo jeito a tabela, a fila de início e *Mostrar lista*, e é salvo como `playtime_order` (mesma chave do app Python).
+- **Jogos não passam mais muito da meta:** quando um worker falhava ou era parado antes, o jogo iniciava de novo com o tempo de jogo antigo e outra vez o tempo completo; com meta de 26 h alguns jogos passavam de 30 h. Agora o tempo que a execução realmente durou é contado primeiro; o próximo início só roda o que de fato falta.
+- **Parado não é concluído:** um jogo parado com *Parar* era marcado como concluído e nunca terminava. Agora continua em aberto.
+- **Testes:** 6 testes novos (`playtime_order_test.dart`), 55 no total.
+
 ## [2.8.1] – 2026-12-18
 
 ### Corrigido – toda a biblioteca volta a ser encontrada (mais de 1.500 títulos em vez de ~600)

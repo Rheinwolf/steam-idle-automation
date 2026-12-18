@@ -4,6 +4,15 @@
 
 Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [2.9.0] – 2026-12-18
+
+### Dodano i naprawiono – Kolejność czasu gry i niezawodne zatrzymanie na celu
+- **Kolejność dla ⏱ Czasu gry:** nowe pole *Kolejność* nad tabelą: *najmniej pozostałego czasu najpierw* (domyślnie – najpierw startują gry najbliżej celu), *najwięcej pozostałego czasu najpierw*, *nazwa A → Z / Z → A* i *losowo* (z *Przetasuj*). Sortuje tak samo tabelę i kolejkę startu i zapisuje się jako `playtime_order`.
+- **Oczekujące gry w prawdziwej kolejności startu:** tabela pokazywała je według nazwy, więc kolejne gry wyglądały na losowe. Teraz następna gra do startu jest zawsze na górze.
+- **Nowe gry zachowują kolejność:** gry znalezione przez automatyczne odświeżanie trafiają w wybraną kolejność zamiast na koniec.
+- **Nigdy ponad cel:** oczekujące gry dostają aktualny czas gry przy każdym odświeżeniu, więc gra, która zyskała czas gdzie indziej, nie startuje już ze starym, zbyt długim pozostałym czasem. Gry, które już osiągnęły cel, są usuwane i nigdy nie startują.
+- **Testy:** 12 nowych testów (`test_playtime_order.py`), łącznie 175.
+
 ## [2.8.1] – 2026-12-18
 
 ### Naprawiono – cała biblioteka znów jest wykrywana (ponad 1500 tytułów zamiast ~600)
