@@ -98,6 +98,11 @@ const Map<String, String> enTexts = {
   'Fortschritt': 'Progress',
   'Laufend': 'Running',
   'Bereit': 'Ready',
+  'Suche in dieser Spalte: Text • !wort blendet aus • >20, <5, 5..10 vergleicht Zahlen • a | b = eins von beiden • Esc leert':
+      'Search this column: text • !word hides • >20, <5, 5..10 compare numbers • a | b = either • Esc clears',
+  '🔍 suchen': '🔍 search',
+  'Alle Spalten-Suchen leeren': 'Clear all column searches',
+  '✕ Filter': '✕ Filter',
   'Offen': 'Open',
   'Zeigt alle offenen Spiele mit Laufzeit und geschätzter Gesamtdauer': 'Shows all open games with runtime and estimated total duration',
   'Liste anzeigen': 'Show list',

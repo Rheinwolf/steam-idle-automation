@@ -242,6 +242,13 @@ def apply_theme(root: tk.Tk) -> ttk.Style:
     style.configure("TCheckbutton", background=PANEL, foreground=TEXT)
     style.map("TCheckbutton", background=[("active", PANEL)], indicatorcolor=[("selected", ACCENT), ("!selected", FIELD)])
     style.configure("TEntry", fieldbackground=FIELD, foreground=TEXT, insertcolor=TEXT, bordercolor=CARD)
+    # Search box above each table column (VirtualTable column filters)
+    style.configure("ColumnFilter.TEntry", fieldbackground=CARD, foreground=TEXT, insertcolor=TEXT,
+                    bordercolor=PANEL, padding=(4, 1))
+    style.configure("ColumnFilterHint.TEntry", fieldbackground=CARD, foreground=MUTED, insertcolor=TEXT,
+                    bordercolor=PANEL, padding=(4, 1))
+    style.configure("ColumnFilterActive.TEntry", fieldbackground="#1f3a55", foreground="#ffffff",
+                    insertcolor=TEXT, bordercolor=ACCENT, padding=(4, 1))
     style.configure("TSpinbox", fieldbackground=FIELD, foreground=TEXT, insertcolor=TEXT, arrowcolor=TEXT,
                     background=CARD, bordercolor=CARD)
     style.configure("TCombobox", fieldbackground=FIELD, foreground=TEXT, arrowcolor=TEXT,
@@ -682,6 +689,8 @@ class App:
             selectmode="browse",
             on_activate=self._on_lib_row_activate,
             on_context_menu=self._on_lib_row_context_menu,
+            column_filters=True,
+            filter_placeholder=self.t("col_filter_placeholder"),
         )
         self.lib_vtable.tag_configure("muted", foreground=MUTED)
         self.lib_vtable.tag_configure("running", foreground=GREEN)
@@ -691,6 +700,8 @@ class App:
         self.table = self.lib_vtable.tree
         if self.view_mode == "playtime":
             self.pt_order_bar.pack(fill="x", pady=(0, 6), before=self.lib_vtable.frame)
+        ttk.Label(lib, text=t("col_filter_hint"), style="Muted.TLabel",
+                  wraplength=960, justify="left").pack(fill="x", pady=(6, 0))
         ttk.Label(lib, text=t("steam_installed_hint"), style="Muted.TLabel",
                   wraplength=960, justify="left").pack(fill="x", pady=(8, 0))
 
@@ -889,6 +900,8 @@ class App:
             on_viewport_change=self._on_free_viewport_change,
             on_activate=self._on_free_row_activate,
             on_context_menu=self._on_free_row_context_menu,
+            column_filters=True,
+            filter_placeholder=self.t("col_filter_placeholder"),
         )
         self.free_vtable.tag_configure("running", foreground=AMBER)
         self.free_vtable.tag_configure("done", foreground=GREEN)
