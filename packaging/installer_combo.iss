@@ -216,8 +216,7 @@ begin
     Result := (ResultCode = 0);
   if not Result then begin
     LogFile := ExpandConstant('{%TEMP}') + '\SteamIdleAutomation-Combo-' + App + '.log';
-    InstallError := InstallError + FmtMessage(CustomMessage('Failed'),
-      [DisplayNameOf(App), IntToStr(ResultCode), LogFile]) + #13#10#13#10;
+    InstallError := InstallError + FmtMessage(CustomMessage('Failed'), [DisplayNameOf(App), IntToStr(ResultCode), LogFile]) + #13#10#13#10;
   end;
 end;
 
