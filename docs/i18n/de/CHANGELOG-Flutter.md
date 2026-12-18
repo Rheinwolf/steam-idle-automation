@@ -1,0 +1,98 @@
+# Änderungsprotokoll – Steam Idle Automation (Flutter/Dart)
+
+> 🌍 [English](../../../CHANGELOG-Flutter.md) · Deutsch
+
+Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Release. Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
+
+## [2.8.0] – 2026-12-18
+
+### Neu – eigenes Programm mit eigenem Namen, eigenem Änderungsprotokoll und Update-Prüfung
+- **Klarer Name überall:** Fenstertitel, Seitenleiste, Windows *Apps & Features*, Startmenü und Desktop-Verknüpfung heißen jetzt *Steam Idle Automation v2.8.0 (Flutter/Dart)*. Alte Verknüpfungen „(Flutter)“ werden beim Update ersetzt.
+- **Eigenes Änderungsprotokoll:** diese Datei. Das Python/Tkinter-Programm hat ein eigenes (`CHANGELOG-Python.md`).
+- **Update-Prüfung:** Beim Start sucht die App nach einem neueren Release und zeigt nur die Änderungen dieses Programms. *Jetzt aktualisieren* lädt das eigene Setup und startet es; das Portable-ZIP öffnet die Download-Seite. Einstellungen › Themes: *Beim Start nach Updates suchen* und *Jetzt nach Updates suchen*.
+- **Neue Dateinamen:** `…-Flutter-Dart-Setup.exe`, `…-Flutter-Dart-Portable.zip`.
+- **Tests:** 5 neue Tests (`updater_test.dart`), 48 insgesamt.
+
+## [2.7.2] – 2026-12-16
+
+### Behoben – saubere Windows-Pakete, echte Trophäen-Zahlen und die richtige Versionsnummer
+- **Python und Flutter überschreiben sich nicht mehr:** Beide Windows-Installer nutzten dieselbe AppId, denselben Ordner und denselben Verknüpfungsnamen. Wer den einen installierte, ersetzte den anderen, und die Verknüpfung konnte die falsche App starten. Die Python-Ausgabe hat jetzt eine eigene AppId, einen eigenen Ordner und die Verknüpfung *Steam Idle Automation (Python)*; die Flutter-Ausgabe installiert sich als *Steam Idle Automation (Flutter)* und räumt alte Python-Reste aus ihrem Ordner.
+- **Klare Dateinamen:** `…-Flutter-Setup.exe`, `…-Flutter-Portable.zip`, `…-Python-Setup.exe` und `…-Python-Portable.exe`.
+- **Trophäen-Zahlen laden für die ganze Bibliothek:** Die Flutter-App fragte Steam für jedes Spiel einzeln (rund 1.800 Anfragen gleichzeitig); Steam bremste die meisten aus, und diese Spiele blieben auf *offen (?)*. Jetzt fragt sie wie die Python-App 100 Spiele pro Anfrage ab, wiederholt gebremste Anfragen mit Pause, und Spiele ohne Achievements (Dedicated Server, Tools) werden als solche erkannt.
+- **Richtige Version überall:** Fenstertitel und Seitenleiste zeigten fest *v2.2* / *v2.3*; die Version kommt jetzt aus einer einzigen Stelle.
+- **Tests:** 2 neue Flutter-Tests (`ach_counts_test.dart`), insgesamt 43.
+
+## [2.7.1] – 2026-12-16
+
+### Behoben – Achievements-Durchlauf blieb an einem Spiel hängen, das Steam ablehnt
+- Lehnt Steam den Start eines Spiels für Achievements ab (z. B. *SteamAPI_InitFlat failed (code=1)*), versucht die Flutter-App dieses Spiel nicht mehr endlos erneut. Es wird für den Rest des Durchlaufs übersprungen, die Warteschlange geht zum nächsten Spiel weiter, und eine verständliche Meldung nennt die üblichen Gründe (Spiel gerade geöffnet, nur über Family Sharing geliehen oder Lizenz nicht vorhanden).
+
+## [2.6.0] – 2026-12-15
+
+### Neu – Flutter-App auf Englisch und Deutsch mit Sprachwahl
+- **Sprachwahl** unter Einstellungen › Themes: *Automatisch (System)*, *Deutsch* oder *English*. Die Umstellung wirkt sofort ohne Neustart und wird als `language` in der `config.json` gespeichert (gleicher Schlüssel wie in der Python-App).
+- **Automatisch** richtet sich wie in der Python-App nach der Systemsprache: deutsches System → Deutsch, jede andere Sprache → Englisch.
+- **Alles übersetzt:** rund 430 Texte – Menüs, Knöpfe, Tabellen, Dialoge, Meldungen, Statuszeilen, Erklärtexte und das Fenster Vorteile & Nachteile. Auch auf Deutsch gespeicherte Paket-Status und die Live-Meldungen des Store-Scans erscheinen in der gewählten Sprache.
+- **Tests:** 6 neue Tests (`l10n_test.dart`), darunter die ganze App auf Englisch über alle Tabs ohne Layout-Überläufe und das Zurückschalten auf Deutsch in den Einstellungen.
+
+## [2.5.0] – 2026-12-15
+
+### Neu – Flutter: Rechtsklick-Menüs, vollständige Übersprungen-Liste, Erklärtexte, eigener Datenordner & Store-Reihenfolge
+- **Rechtsklick-Menüs** in den Tabellen Spielzeit, Achievements und Free Packages: jetzt idlen / stoppen, Achievements jetzt freischalten (mit Sicherheitsabfrage), wieder einreihen, jetzt hinzufügen, überspringen / nicht mehr überspringen, Steam-Seite öffnen, AppID/SubID kopieren.
+- **Übersprungen-Liste wie in der Python-App:** Kategorien (manuell, abgelehnt, Basisspiel fehlt, keine freie SubID, bereits vorhanden), Suche nach Name/AppID/SubID, Steam-Seite öffnen, entsperren und **Alle Abgelehnten erneut versuchen**.
+- **Erklärtexte:** aktiver Bibliotheks-Modus (API-Key oder lokal), Fenster **Vorteile & Nachteile** beider Modi, Live-Text zum Spielzeit-Modus (Ziel / pro Durchgang / endlos) und Tempo-Vorschau für Achievements.
+- **Eigener Datenordner:** die Wahl des Speicherorts (Dokumente, AppData, Portable, **eigener Ordner**) wirkt jetzt wirklich und wird mit der Python-App geteilt (`location.json`). Beim Wechsel werden Konfiguration, Fortschritt, Free-Packages-Verlauf und Cache in den neuen Ordner kopiert; die Originale bleiben.
+- **Store-Scan:** eigene Reihenfolge (Relevanz, Neueste, Beste Bewertungen) und optionaler Store-Suchbegriff (`free_search_term`, gleicher Schlüssel wie in der Python-App).
+- **Tests:** 8 neue Tests (`stage2_test.dart`) plus Oberflächen-Prüfungen für Rechtsklick-Menü, Übersprungen-Liste und Vorteile-&-Nachteile-Fenster.
+
+## [2.4.0] – 2026-12-15
+
+### Behoben – Flutter: Einstellungen, die nur gespeichert wurden, wirken jetzt wirklich (Pipeline, Batch, Pausen, Standby, Auto-Refresh, Bereinigung) + Sicherheitsabfragen, „Liste anzeigen“ & „Session prüfen“
+- **Spielzeit-Warteschlange läuft weiter:** Sind Spiele fertig, starten automatisch die nächsten aus der Warteschlange, bis alles erledigt ist (vorher konnte der Lauf nach der ersten Runde stehen bleiben). Spiele, die das Ziel schon erreicht haben, werden als fertig markiert statt endlos zu laufen.
+- **„Standby / Auf neue Spiele warten“** wird jetzt beachtet: an = wartet auf neue Spiele, aus = der Lauf endet, wenn alles fertig ist.
+- **Auto-Refresh (Min.)** lädt während eines Laufs die Steam-Bibliothek im Hintergrund neu; neue Spiele kommen in die Warteschlange, laufende Spiele werden nie unterbrochen (auch nicht beim Speichern der Einstellungen während eines Laufs).
+- **Steam-Reste automatisch bereinigen** läuft jetzt nach dem Ende eines Spielzeit- oder Achievement-Laufs.
+- **Free-Packages-Pipeline:** Claimen → Neu laden → Achievements → Spielzeit → Endlos-Schleife folgt jetzt den 5 Pipeline-Schaltern; **Batch-Größe** (0 = ohne Pause), **Pause zwischen Anfragen** und **Cooldown (Min.)** werden statt fester Werte benutzt; die Infozeile zeigt Grund und Countdown zwischen den Runden.
+- **Sicherheitsabfragen** vor dem Freischalten von Achievements, dem Zurücksetzen des Fortschritts, dem Steam-Neustart und dem Schließen der App, während Spiele laufen.
+- **„Liste anzeigen“** (Reiter Spielzeit und Achievements) zeigt alle offenen Spiele mit Spielzeit/Laufzeit bzw. offenen Achievements und der geschätzten Gesamtdauer.
+- **„Session prüfen“** in den Free-Packages-Einstellungen testet, ob die Steam-Login-Cookies noch gültig sind.
+- **Tests:** 10 neue Tests (`run_control_test.dart`) plus Oberflächen-Prüfungen für Listenfenster und Sicherheitsabfrage.
+
+## [2.3.1] – 2026-12-15
+
+### Behoben – Free-Packages-Liste: Achievements, Sortierung, Pausengrund, Namen, AppID & Markierung
+- **Achievement-Zahlen statt Striche (`free_packages.dart`, `main.dart`):** Unbekannte Zahlen werden automatisch im Hintergrund nachgeladen – mit API-Key über die schnelle Sammelabfrage, ohne Key über Steams öffentliche Einzelabfrage. Spiele, zu denen Steam nicht antwortet, werden erneut geprüft statt als falsche `0` gespeichert. `…` = lädt noch, `—` = wirklich keine Achievements.
+- **Sortierung funktioniert strikt:** Alle 8 Sortierungen sortieren jetzt genau wie gewählt (kein verstecktes „Offene zuerst“); Namen ohne Groß-/Kleinschreibung und ohne führende Anführungszeichen/Symbole; unbekannte Zahlen immer ans Ende.
+- **Pausengrund:** Die Infozeile über der Liste erklärt jetzt, warum der Store-Scan (Rate-Limit HTTP 429, Server- oder Netzwerkfehler) oder Auto-Claim (Steams Limit von ca. 50 neuen Gratis-Lizenzen pro Stunde, abgelaufener Login) pausiert – mit Live-Countdown.
+- **Saubere Spielnamen:** HTML-Kürzel wie `&amp;`, `&quot;` und `&#39;` werden umgewandelt und einmalig in `free_cache.json` repariert.
+- **AppID-Spalte & Markierung:** Neue Spalte AppID (SubID als Tooltip); ein Klick markiert eine Zeile sofort, Doppelklick öffnet die Steam-Store-Seite, ein Klick auf Seitenleiste, obere Leiste oder Einstellungen hebt die Markierung auf.
+- **CI:** Flutter-Tests laufen jetzt auch bei jedem Pull Request (Zeilenenden der Flutter-Quellen wieder auf LF).
+
+## [2.3.0] – 2026-12-15
+
+### Neu – Free Packages Live-Statistik, Scan-Filter direkt über der Liste & 8 Sortieroptionen
+- **Scan-Einstellungen & Presets direkt über der Free-Packages-Liste (`main.dart`, `free_packages.dart`):** Alle 4 Presets (**Alle (ALLE)**, **Ohne Demos**, **Ohne Demos + Ach.**, **Nur Spiele + Ach.**), alle 6 Typ-Filter (**Spiele**, **Demos**, **DLCs**, **Software**, **Soundtracks**, **Mods**) und die 3 Feature-Filter (**Nur Achievements**, **Nur Sammelkarten**, **Besessene ausblenden**) sitzen jetzt einklappbar direkt über der Liste, werden live gespeichert und direkt als Steam-Store-Scan-Parameter (`category1`/`category2`/`sort_by`/`term`) genutzt.
+- **Live-Statistik & Gesamtübersicht:** Klickbare KPI-Karten für **Geladen** (inkl. sichtbar & Live-Scan-Seite), **Offen**, **Hinzugefügt** (Gesamt + Session ⚡), **Übersprungen** (öffnet Details + Unskip) und adaptive **ETA** – ergänzt durch einen kompakten Übersichts-Fortschrittsbalken (`%` + aktive Phase) sowie Status-Filter-Tabs (`Alle`, `Offen`, `Hinzugefügt`, `Überspr.`).
+- **8 Sortieroptionen & Zeilenmarkierung:** Live-Sortierung direkt über der Liste (**Meiste Achievements**, **Wenigste Achievements**, **Name A–Z**, **Name Z–A**, **Neueste AppID ↓**, **Älteste AppID ↑**, **Status (Offen zuerst)**, **Zufällig** + 🔀 Shuffle), gespeichert in `free_sort_by` und live auf Tabelle & Auto-Claim angewendet.
+
+## [2.2.0] – 2026-12-15
+
+### Neu – Bilder-Cache in Dokumente, kompletter Debug-Log, ALLE Einstellungen & Flutter-Windows-Installer
+- **Dauerhafter Bilder-Cache in `Documents/Steam Idle Automation/cover_cache/` (`cover_cache.dart`):** 3 wählbare Modi (**Aus (nur RAM)** · **Nur eigene Spiele** · **Komplett für alle inkl. Free Packages**), Live-Statistik (Dateien & MB), **🔄 Bilder-Cache erneuern** (lädt hängende/fehlgeschlagene Cover sofort neu), **Bilder-Cache leeren** & **Paket-Cache leeren**.
+- **Kompletter 3-Stufen-Debug-Log (`debug_log.dart`):** Globale Flutter/Dart-Crash-Hooks mit automatischer Geheimnis-Schwärzung, sichere Settings-Zusammenfassung im Session-Header bei **Alles (Debug)**, Live-Checkbox **DEBUG im Fenster**, **📂 Ordner öffnen**, **📋 Kopieren** & durchgängige Debug-Traces in allen Modulen.
+- **100 % aller Einstellungen der alten App übernommen:** Steam-Pfad, Test-AppID + **🧪 Test starten**, Speicherort, Bibliotheks-Typfilter, Extra-AppIDs, Namensfilter, Excluded, Auto-Refresh, alle 9 Free-Packages-Filter, Batch/Cooldown/Probe/Delay/Auto-Skip, Cookies & alle 5 Pipeline-Stufen – plus offizielles App-Icon, **Flutter Windows-Installer (`flutter-setup.exe`)** & automatischer CI-Release-Build.
+
+## [2.1.0] – 2026-12-15
+
+### 100 % Feature-Parität & vollständige Regression-Testsuite für Flutter + Dart
+- **Unabhängiges Start/Stop + ⏸ Standby + 32-Slot-Pool-Warnung (`scheduler.dart`, `main.dart`):** Behoben, dass Stoppen von Achievements laufende Spielzeit-Worker beenden konnte (`stopOwner('idle' | 'achievements')`), inkl. automatischem **⏸ Standby** mit 2,5-s-Lizenz-Aufwachen bei Echtzeit-Übergabe und 32/32-Pool-Warnung.
+- **Voller lokaler Steam-VDF-Support ohne API-Key (`vdf_reader.dart`):** Binärer `appinfo.vdf`-Parser (v27/v28/v29 inkl. String-Table) für echte Spielnamen & Typfilter, `loginusers.vdf` Auto-SteamID64 und `localconfig.vdf` lokale Spielzeiten.
+- **Alle 7 Achievement-Sortierungen + `✔ geprüft` + Pacing & Persistenz:** Inkl. **🔀 Neu mischen**, echtem `_achSlots`-Parallelbetrieb, **↻ Erneut prüfen**, einstellbarem `achievements_max`, `achievements_delay_seconds`, `excluded`-Liste sowie `done.json`/`achievements_done.json`-Speicherung + Reset.
+- **Komplette Free-Packages-Engine + ETAs + 3-Stufen-Debug-Log + Steam-Cleanup/Neustart + Immer-dunkle Win11-Titelleiste:** Vollständiger Store-Scan mit 429-Backoff, **SteamDB SubID-Import**, zufälliger Deep-Sanity-Probe (3× Auto-Skip ohne Cooldown-Deadlock + sofortiger Reset fehlgeschlagener Random-Probes), **Entsperren** im Übersprungen-Dialog, automatische 24h-Headless-Session-Erneuerung, adaptive ETAs (`eta.dart`, inkl. `∞ (Endlos)`), 3-Stufen-Dauerlog mit Geheimnis-Schwärzung (`debug_log.dart`), HKCU-Registry-Cleanup + **🔄 Steam neu starten**, immer-dunkle Windows-11-Titelleiste (`DWMWA_CAPTION_COLOR`) + 50 ms verzögertes `WM_CLOSE` und 12 automatisierte Dart/Flutter-Regressionstests.
+
+## [2.0.0] – 2026-12-15
+
+### Neu – 100 % Flutter + Dart Native Desktop Edition (`flutter_preview/`)
+- **Moderne GPU-beschleunigte Flutter-Oberfläche mit 3 live umschaltbaren Themes:** **🎮 Steam Neon** (Steam-Blau + Neon-Glow), **🕹️ Arcade Trophy** (verspielt mit Lila/Gold & XP-/Level-Badges) und **✨ Minimal Studio** (ruhiges Graphit) – nahtlos umschaltbar ohne Scroll-Verlust.
+- **Kompakte 38-px-Überblickstabellen als Standard** in allen 3 Modi (20–30+ Spiele gleichzeitig auf 4K) mit Umschalter (*Kompakt-Tabelle* · *Mittel-Karten* · *Große Cover*), lokalem gedrosseltem **Disk-Cover-Cache** (`cover_cache.dart`), **📊 MSI Afterburner / RTSS OSD-Safe-Zone** (1-Klick-Button + Abstands-Slider) und **Ambient-Animationen** (pausieren automatisch auf 0 % GPU im Hintergrund).
+- **100 % reine Dart-Steam-Engine (`steam_worker.exe` + `lib/core/`):** Kompilierter `dart:ffi`-Steamworks-Worker für Spielzeit & `ISteamUserStats`-Achievements im gemeinsamen 32-Slot-Pool, echte Steam-Web-API- + `packageinfo.vdf`-Bibliothek & echte Achievement-Zahlen, Free Packages mit Live-Store-Scan, 3× Auto-Skip, manuellem Skip, 1-Min-Cooldown-Probe, 0-ms-Echtzeit-Übergabe, integriertem CDP-Mini-Browser-Login, Steam-Cleanup, Live-Log-Tab und voller Kompatibilität zu `Documents/Steam Idle Automation`.

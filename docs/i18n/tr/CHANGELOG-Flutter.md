@@ -1,0 +1,96 @@
+# Değişiklik günlüğü – Steam Idle Automation (Flutter/Dart)
+
+> 🌍 [English](../../../CHANGELOG-Flutter.md) · Türkçe
+
+İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
+
+## [2.8.0] – 2026-12-18
+
+### Eklendi – kendi adı, değişiklik günlüğü ve güncelleme denetimi olan bağımsız program
+- **Her yerde net ad:** pencere başlığı, kenar çubuğu, Windows *Uygulamalar ve özellikler*, Başlat menüsü ve masaüstü kısayolu artık *Steam Idle Automation v2.8.0 (Flutter/Dart)* gösterir. Eski "(Flutter)" kısayolları güncellemede değiştirilir.
+- **Kendi günlüğü:** bu dosya. Python/Tkinter programının kendi günlüğü var (`CHANGELOG-Python.md`).
+- **Güncelleme denetimi:** uygulama açılışta daha yeni bir sürüm arar ve yalnızca bu programın değişikliklerini gösterir. *Şimdi güncelle* kendi Setup dosyasını indirip başlatır; taşınabilir ZIP indirme sayfasını açar. Ayarlar › Temalar: anahtar ve *Güncellemeleri şimdi denetle* düğmesi.
+- **Yeni dosya adları:** `…-Flutter-Dart-Setup.exe`, `…-Flutter-Dart-Portable.zip`.
+- **Testler:** 5 yeni test (`updater_test.dart`), toplam 48.
+
+## [2.7.2] – 2026-12-16
+
+### Düzeltildi – temiz Windows paketleri, gerçek başarım sayıları ve doğru sürüm numarası
+- **Python ve Flutter artık birbirinin üzerine yazmıyor:** iki Windows yükleyicisi de aynı AppId'yi, klasörü ve kısayol adını kullanıyordu; birini kurmak diğerinin yerini alıyor ve kısayol yanlış uygulamayı açabiliyordu. Python sürümünün artık kendi AppId'si, klasörü ve *Steam Idle Automation (Python)* kısayolu var; Flutter sürümü *Steam Idle Automation (Flutter)* olarak kurulur ve klasöründeki eski Python kalıntılarını siler.
+- **Açık dosya adları:** `…-Flutter-Setup.exe`, `…-Flutter-Portable.zip`, `…-Python-Setup.exe` ve `…-Python-Portable.exe`.
+- **Başarım sayıları tüm kütüphane için yüklenir:** Flutter uygulaması Steam'e her oyunu ayrı soruyordu (aynı anda yaklaşık 1.800 istek); Steam çoğunu sınırladı ve bu oyunlar *açık (?)* kaldı. Artık Python uygulaması gibi istek başına 100 oyun soruyor, sınırlanan istekleri bekleyerek tekrarlıyor ve başarımı olmayan oyunları (özel sunucular, araçlar) tanıyor.
+- **Her yerde doğru sürüm:** pencere başlığı ve kenar çubuğu sabit *v2.2* / *v2.3* gösteriyordu; sürüm artık tek bir sabitten geliyor.
+- **Testler:** 2 yeni Flutter testi (`ach_counts_test.dart`), toplam 43.
+
+## [2.7.1] – 2026-12-16
+
+### Düzeltildi – başarım çalıştırması Steam'in reddettiği bir oyunda takılıyordu
+- Steam bir oyunu başarımlar için başlatmayı reddederse (ör. *SteamAPI_InitFlat failed (code=1)*), Flutter uygulaması o oyunu artık sonsuza kadar yeniden denemiyor. Oyun çalıştırmanın geri kalanında atlanır, kuyruk sonraki oyuna geçer ve anlaşılır bir mesaj olağan nedenleri açıklar (oyun şu an açık, Aile Paylaşımı ile ödünç alınmış veya lisans yok).
+
+## [2.6.0] – 2026-12-15
+
+### Eklendi – dil seçimiyle İngilizce ve Almanca Flutter uygulaması
+- **Dil seçimi** Ayarlar › Temalar altında: *Otomatik (sistem)*, *Deutsch* veya *English*. Değişiklik yeniden başlatmadan hemen geçerli olur ve `config.json` içinde `language` olarak kaydedilir (Python uygulamasıyla aynı anahtar).
+- **Otomatik**, Python uygulaması gibi sistem dilini izler: Almanca sistem → Almanca, diğer tüm diller → İngilizce.
+- **Her şey çevrildi:** yaklaşık 430 metin – menüler, düğmeler, tablolar, iletişim kutuları, mesajlar, durum satırları, açıklama metinleri ve artılar/eksiler penceresi. Almanca kaydedilmiş paket durumları ve mağaza taramasının canlı mesajları da seçilen dilde görünür.
+- **Testler:** 6 yeni test (`l10n_test.dart`); tüm sekmelerde taşma olmadan İngilizce uygulamanın tamamı ve ayarlarda Almancaya geri dönüş dahil.
+
+## [2.5.0] – 2026-12-15
+
+### Eklendi – Flutter: sağ tık menüleri, tam atlananlar listesi, açıklama metinleri, kendi veri klasörü ve mağaza taraması sırası
+- **Sağ tık menüleri** oyun süresi, başarımlar ve Free Packages tablolarında: şimdi idle et / durdur, başarımları şimdi aç (onaylı), kuyruğa geri al, şimdi al, atla / atlamayı kaldır, Steam sayfasını aç, AppID/SubID kopyala.
+- **Python uygulamasındaki gibi atlananlar listesi:** kategoriler (elle, reddedildi, ana oyun eksik, ücretsiz SubID yok, zaten sahip), ada/AppID/SubID'ye göre arama, Steam sayfasını aç, kilidi kaldır ve **Reddedilenlerin hepsini yeniden dene**.
+- **Açıklama metinleri:** etkin kütüphane modu (API anahtarı veya yerel), iki modun **Artıları ve eksileri** penceresi, oyun süresi modu için canlı metin (hedef / tur başına / sonsuz) ve başarım hızı önizlemesi.
+- **Kendi veri klasörü:** depolama yeri seçimi (Belgeler, AppData, Taşınabilir, **kendi klasörü**) artık gerçekten uygulanıyor ve Python uygulamasıyla paylaşılıyor (`location.json`). Değiştirirken ayarlar, ilerleme, Free Packages geçmişi ve önbellek kopyalanır; orijinaller kalır.
+- **Mağaza taraması:** ayrı sıralama (alaka, en yeni, en iyi değerlendirilen) ve isteğe bağlı mağaza arama terimi (`free_search_term`, Python uygulamasıyla aynı anahtar).
+- **Testler:** 8 yeni test (`stage2_test.dart`) ve sağ tık menüsü, atlananlar listesi ile artı/eksi penceresi için arayüz kontrolleri.
+
+## [2.4.0] – 2026-12-15
+
+### Düzeltildi – Flutter: yalnızca kaydedilen ayarlar artık gerçekten çalışıyor (pipeline, parti, duraklamalar, bekleme, otomatik yenileme, temizlik) + onaylar, "Listeyi göster" ve "Oturumu test et"
+- **Oyun süresi kuyruğu devam ediyor:** oyunlar bittiğinde kuyruktaki sonraki oyunlar kuyruk boşalana kadar otomatik başlar (önceden çalışma ilk turdan sonra durabiliyordu). Hedefe zaten ulaşmış oyunlar sonsuz çalışmak yerine bitti olarak işaretlenir.
+- **"Bekleme / yeni oyunları bekle"** artık dikkate alınıyor: açık = yeni oyunları bekler, kapalı = her şey bitince çalışma sona erer.
+- **Otomatik yenileme (dk)** çalışma sırasında Steam kütüphanesini arka planda yeniden yükler; yeni oyunlar kuyruğa girer, çalışan oyunlar asla kesilmez (ayarları kaydederken de).
+- **Steam artıklarını otomatik temizle** artık bir oyun süresi veya başarım çalışması bittikten sonra çalışıyor.
+- **Free Packages pipeline:** Al → Yeniden yükle → Başarımlar → Oyun süresi → Sonsuz döngü artık 5 anahtarı izliyor; **Parti boyutu** (0 = durmadan), **İstekler arası duraklama** ve **Cooldown (dk)** sabit değerlerin yerine kullanılıyor; bilgi satırı turlar arasındaki nedeni ve geri sayımı gösterir.
+- **Onaylar:** başarımların açılması, ilerlemenin sıfırlanması, Steam'in yeniden başlatılması ve oyunlar çalışırken uygulamanın kapatılmasından önce.
+- **"Listeyi göster"** (oyun süresi ve başarım sekmeleri) tüm açık oyunları oyun süresi/çalışma süresi veya açık başarımlarla ve tahmini toplam süreyle gösterir.
+- **"Oturumu test et"** Free Packages ayarlarında Steam giriş çerezlerinin hâlâ geçerli olup olmadığını kontrol eder.
+- **Testler:** 10 yeni test (`run_control_test.dart`) ve liste penceresi ile onay için arayüz kontrolleri.
+
+## [2.3.1] – 2026-12-15
+
+### Düzeltildi – Free Packages listesi: başarımlar, sıralama, duraklama nedeni, adlar, AppID ve seçim
+- **Çizgiler yerine başarım sayıları:** Bilinmeyen sayılar arka planda otomatik tamamlanır – API anahtarıyla hızlı toplu sorgu, anahtarsız Steam'in oyun başına herkese açık uç noktası ile. Yanıt alınamayan oyunlar sahte bir `0` olarak kaydedilmek yerine yeniden denetlenir. `…` = yükleniyor, `—` = gerçekten başarım yok.
+- **Katı sıralama:** 8 sıralama seçeneğinin tümü tam seçildiği gibi sıralar (gizli "önce açık olanlar" yok); adlar büyük/küçük harf duyarsız ve baştaki tırnak/simgeler yok sayılarak sıralanır; bilinmeyen sayılar hep en sonda.
+- **Duraklama nedeni:** Listenin üstündeki bilgi satırı, mağaza taramasının (HTTP 429 sınırı, sunucu veya ağ hatası) ya da Auto-Claim'in (Steam'in saatte ~50 yeni ücretsiz lisans sınırı, süresi dolmuş oturum) neden duraklatıldığını geri sayımla açıklar.
+- **Temiz adlar:** `&amp;`, `&quot;` ve `&#39;` gibi HTML varlıkları çözülür ve `free_cache.json` içinde bir kez onarılır.
+- **AppID sütunu ve seçim:** Yeni AppID sütunu (SubID ipucu olarak); tek tık satırı anında vurgular, çift tık Steam Store sayfasını açar, kenar çubuğuna, üst çubuğa veya ayarlara tıklamak vurguyu kaldırır.
+- **CI:** Flutter testleri artık her pull request'te de çalışır (Flutter kaynaklarının satır sonları yeniden LF).
+
+## [2.3.0] – 2026-12-15
+
+### Eklendi – Free Packages canlı istatistik özeti, liste üstü tarama ayarları ve 8 sıralama seçeneği
+- **Doğrudan Free Packages listesinin üzerinde tarama ayarları ve ön ayarlar (`main.dart`, `free_packages.dart`):** Hızlı ön ayarlar, 6 içerik türü ve 3 özellik filtresi katlanabilir çubukta anlık kaydedilir ve Steam Store aramasına doğrudan uygulanır.
+- **Canlı istatistik ve özet:** Tıklanabilir KPI kartları (**Yüklenen**, **Açık**, **Eklenen**, **Atlanan**, **ETA**), genel ilerleme çubuğu (`%` + aktif aşama) ve durum sekmeleri.
+- **8 sıralama seçeneği + satır vurgulama:** Canlı sıralama (Başarım ↓/↑, Ad A–Z/Z–A, AppID ↓/↑, Durum, Rastgele + karıştır), `free_sort_by` içine kaydedilir.
+
+## [2.2.0] – 2026-12-15
+
+### Eklendi – Belgeler'de Kapak Önbelleği, Tam Hata Ayıklama Günlüğü, Tüm Eski Ayarlar ve Flutter Windows Yükleyici
+- **`Documents/Steam Idle Automation/cover_cache/` içinde kalıcı kapak önbelleği:** 3 mod (**Kapalı** · **Yalnızca sahip olunan oyunlar** · **Ücretsiz Paketler dahil tümü**), canlı istatistikler ve takılan görseller için **🔄 Görsel Önbelleğini Yenile** düğmesi.
+- **Tam 3 seviyeli hata ayıklama günlüğü (`debug_log.dart`):** gizli bilgi maskelemeli global çökme yakalama, başlıkta ayar özeti, **Pencerede DEBUG** anahtarı, klasör açma ve kopyalama.
+- **Eski uygulamadaki ayarların %100'ü + GitHub Releases'ta otomatik Flutter Windows yükleyici (`flutter-setup.exe`) ve taşınabilir ZIP.**
+
+## [2.1.0] – 2026-12-15
+
+### Flutter + Dart için %100 Özellik Eşitliği ve Tam Regresyon Test Paketi
+- **Bağımsız Başlat/Durdur + ⏸ Standby + 32/32 Havuz Uyarısı:** `stopOwner()` Oynama Süresi ve Başarımları ayırır, yeni oyun geldiğinde 2,5 sn sonra otomatik uyanır.
+- **API Anahtarı Olmadan Tam Yerel VDF Desteği (`appinfo.vdf`, `loginusers.vdf`, `localconfig.vdf`):** gerçek oyun adları ve yerel süreler.
+- **Tüm 7 Başarım Sıralaması + Tam Ücretsiz Paket Motoru + Uyarlanabilir ETA + 3 Seviyeli Hata Ayıklama Günlüğü + Steam Temizleme/Yeniden Başlatma + Win11 Her Zaman Koyu Başlık Çubuğu:** rastgele derin yoklama + 3× otomatik atlama, SteamDB SubID içe aktarma, atlama kaldırma, 24 saat arka plan oturum yenileme, gizli bilgi maskeleme ve 12 otomatik regresyon testi.
+
+## [2.0.0] – 2026-12-15
+
+### Eklendi – %100 Flutter + Dart Yerel Masaüstü Sürümü (`flutter_preview/`)
+- **3 Canlı Değiştirilebilir Temalı Modern Flutter Arayüzü:** **Steam Neon**, **Arcade Trophy** ve **Minimal Studio**, disk önbellekli Steam kapaklı 38 px yoğun tablolar (`cover_cache.dart`), **MSI Afterburner OSD-Safe-Zone** ve arka planda otomatik duran ortam animasyonları.
+- **%100 Saf Dart Steam Motoru (`steam_worker.exe`):** 32 yuvalı ortak havuzlu `dart:ffi` oynama süresi ve başarım (`ISteamUserStats`) çalışanı, gerçek Steam Web API + `packageinfo.vdf` kütüphane ve başarım sayıları, canlı mağaza taramalı ve gerçek zamanlı aktarımlı Ücretsiz Paketler, dahili CDP Mini-Tarayıcı girişi ve Steam temizliği.

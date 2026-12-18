@@ -11,6 +11,7 @@ class AppConfig {
     this.steamPath = '',
     this.testAppId = 480,
     this.language = '',
+    this.checkUpdates = true,
     // Library & Filters
     this.includeGames = true,
     this.includeFree = true,
@@ -78,6 +79,9 @@ class AppConfig {
   final String steamPath;
   final int testAppId;
   final String language;
+
+  /// Look for a newer release of this edition on start (`check_updates`, shared with the Python app).
+  final bool checkUpdates;
 
   final bool includeGames;
   final bool includeFree;
@@ -322,6 +326,7 @@ class ConfigStore {
             steamPath: (raw['steam_path'] ?? '').toString().trim(),
             testAppId: _toInt(raw['test_appid'], 480).clamp(1, 99999999),
             language: (raw['language'] ?? '').toString().trim(),
+            checkUpdates: raw['check_updates'] != false,
             includeGames: raw['include_games'] != false,
             includeFree: raw['include_free'] != false,
             includeApps: raw['include_apps'] != false,

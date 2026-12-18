@@ -6,7 +6,20 @@
 
 Ein kleines Windows-Tool mit grafischer Oberfläche (Python + Tkinter), das **deine eigene** Steam-Bibliothek abarbeitet und Steam für jedes Spiel Spielzeit zählen lässt – ohne dass das Spiel wirklich startet.
 
-> ✅ **Stabiles Release v2.7.2 – Windows x64, macOS Apple Silicon (ARM64), Linux x86_64 & Linux ARM64.** Fertige Pakete für alle 4 Plattformen (Windows `.exe` Installer & Portable, macOS ARM64 `.dmg`, Linux `.tar.gz` + `.deb`), vollständiger lokaler & Web-API-Scan, Spielzeit-, Achievements- (7 Reihenfolgen + Live-Umsortierung) & Free-Packages-Automatik mit Mini-Browser-Login und gemeinsamem Datenordner `Dokumente/Steam Idle Automation`.
+> ✅ **Stabiles Release v2.8.0 – Windows x64, macOS Apple Silicon (ARM64), Linux x86_64 & Linux ARM64.** Fertige Pakete für alle 4 Plattformen (Windows `.exe` Installer & Portable, macOS ARM64 `.dmg`, Linux `.tar.gz` + `.deb`), vollständiger lokaler & Web-API-Scan, Spielzeit-, Achievements- (7 Reihenfolgen + Live-Umsortierung) & Free-Packages-Automatik mit Mini-Browser-Login und gemeinsamem Datenordner `Dokumente/Steam Idle Automation`.
+
+## Zwei eigenständige Programme
+
+Steam Idle Automation gibt es als **zwei unabhängige Programme**, die du getrennt installieren, nutzen und aktualisieren kannst – oder beide nebeneinander:
+
+| | 🐍 **Python/Tkinter** | 🎯 **Flutter/Dart** |
+|---|---|---|
+| Name | Steam Idle Automation vX.X (Python/Tkinter) | Steam Idle Automation vX.X (Flutter/Dart) |
+| Windows | `…-Python-Tkinter-Setup.exe` / `…-Python-Tkinter-Portable.exe` | `…-Flutter-Dart-Setup.exe` / `…-Flutter-Dart-Portable.zip` |
+| macOS / Linux | `…-Python-Tkinter-macos-arm64.dmg`, `…-Python-Tkinter-linux-….tar.gz/.deb` | – |
+| Änderungsprotokoll | [CHANGELOG-Python.md](CHANGELOG-Python.md) | [CHANGELOG-Flutter.md](CHANGELOG-Flutter.md) |
+
+Jedes Release enthält beide Programme mit einer gemeinsamen Versionsnummer. Jedes Programm sucht selbst nach Updates, zeigt nur seine eigenen Änderungen und lädt nur sein eigenes Setup. Einstellungen und Fortschritt (`Dokumente/Steam Idle Automation`) teilen sich beide.
 
 ## Was es können wird
 
@@ -42,8 +55,8 @@ Ein kleines Windows-Tool mit grafischer Oberfläche (Python + Tkinter), das **de
 ## Installation (Schritt für Schritt)
 
 1. **Herunterladen:** Öffne [Releases](https://github.com/Rheinwolf/steam-idle-automation/releases) und wähle eine der drei Varianten:
-   - **Flutter-App (empfohlen):** `SteamIdleAutomation-v…-Flutter-Setup.exe` (Installer) oder `…-Flutter-Portable.zip` (entpacken, dann `steam_idle_preview.exe` starten), oder
-   - **Klassische Python-App:** `SteamIdleAutomation-v…-Python-Setup.exe` (Installer) oder `…-Python-Portable.exe` (einzelne Datei) – beide Apps lassen sich nebeneinander installieren, oder
+   - **Flutter-App (empfohlen):** `SteamIdleAutomation-v…-Flutter-Dart-Setup.exe` (Installer) oder `…-Flutter-Dart-Portable.zip` (entpacken, dann `steam_idle_preview.exe` starten), oder
+   - **Klassische Python-App:** `SteamIdleAutomation-v…-Python-Tkinter-Setup.exe` (Installer) oder `…-Python-Tkinter-Portable.exe` (einzelne Datei) – beide Apps lassen sich nebeneinander installieren, oder
    - **Quellcode-ZIP** – entpacken und `start.bat` mit Python starten.
    *(Standardmäßig teilen sich alle Varianten `Dokumente\Steam Idle Automation` für Einstellungen und Fortschritt – unter **Einstellungen** kannst du jederzeit auf Programmordner/Portable, `AppData` oder einen eigenen Ordner wechseln.)*
 2. **Sofort starten (ohne API-Key):** Achte darauf, dass Steam läuft und angemeldet ist, und starte **Steam Idle Automation** – deine lokale Steam-Bibliothek lädt sofort automatisch.

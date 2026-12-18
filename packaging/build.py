@@ -3,7 +3,7 @@
 Builds native standalone packages for whichever OS it runs on:
   * **Windows:** Portable ``.exe`` + Inno Setup ``-setup.exe``
   * **macOS (Apple Silicon ARM64 / Intel):** ``SteamIdleAutomation.app`` bundle
-    (ad-hoc signed) packaged inside ``SteamIdleAutomation-v<V>-macos-<arch>.dmg``
+    (ad-hoc signed) packaged inside ``SteamIdleAutomation-v<V>-Python-Tkinter-macos-<arch>.dmg``
   * **Linux (x86_64 / ARM64):** Portable ``.tar.gz`` (with ``install.sh``,
     ``uninstall.sh`` and ``.desktop`` entry) + Debian/Ubuntu ``.deb`` package
 
@@ -107,7 +107,7 @@ def _pyinstaller_common(version: str, *, windowed: bool = True) -> list[str]:
 # -- Windows -----------------------------------------------------------------
 
 def build_portable(version: str) -> Path:
-    name = f"SteamIdleAutomation-v{version}-Python-Portable"
+    name = f"SteamIdleAutomation-v{version}-Python-Tkinter-Portable"
     cmd = [
         *_pyinstaller_common(version, windowed=True),
         "--onefile",
@@ -148,7 +148,7 @@ def build_installer(version: str, require_iscc: bool = True) -> Path | None:
         subprocess.run([str(iscc), f"/DAppVersion={version}", str(ISS)], cwd=ROOT, check=True)
     finally:
         flag.unlink(missing_ok=True)
-    return DIST / f"SteamIdleAutomation-v{version}-Python-Setup.exe"
+    return DIST / f"SteamIdleAutomation-v{version}-Python-Tkinter-Setup.exe"
 
 
 # -- macOS (Apple Silicon ARM64 / Intel) -------------------------------------
@@ -165,7 +165,7 @@ def build_macos_app(version: str) -> Path:
     if plist_path.is_file():
         with plist_path.open("rb") as fh:
             info = plistlib.load(fh)
-        info["CFBundleDisplayName"] = "Steam Idle Automation"
+        info["CFBundleDisplayName"] = "Steam Idle Automation (Python-Tkinter)"
         info["CFBundleName"] = "Steam Idle Automation"
         info["CFBundleIdentifier"] = MACOS_BUNDLE_ID
         info["CFBundleShortVersionString"] = version
@@ -187,7 +187,7 @@ def build_macos_app(version: str) -> Path:
 
 def build_macos_dmg(version: str, app_bundle: Path) -> Path:
     arch, _ = host_arch()
-    dmg_path = DIST / f"SteamIdleAutomation-v{version}-macos-{arch}.dmg"
+    dmg_path = DIST / f"SteamIdleAutomation-v{version}-Python-Tkinter-macos-{arch}.dmg"
     staging = BUILD / "dmg_staging"
     if staging.exists():
         shutil.rmtree(staging)
@@ -233,7 +233,7 @@ def _linux_desktop_entry(exec_path: str, icon_name: str) -> str:
     return (
         "[Desktop Entry]\n"
         "Type=Application\n"
-        "Name=Steam Idle Automation\n"
+        "Name=Steam Idle Automation (Python/Tkinter)\n"
         "Comment=Idle your own Steam library, unlock achievements and claim free packages\n"
         f"Exec={exec_path}\n"
         f"Icon={icon_name}\n"
@@ -245,7 +245,7 @@ def _linux_desktop_entry(exec_path: str, icon_name: str) -> str:
 
 def build_linux_tarball(version: str, onedir: Path) -> Path:
     arch, _ = host_arch()
-    pkg_name = f"SteamIdleAutomation-v{version}-linux-{arch}"
+    pkg_name = f"SteamIdleAutomation-v{version}-Python-Tkinter-linux-{arch}"
     tar_path = DIST / f"{pkg_name}.tar.gz"
     staging_root = BUILD / "linux_tar_staging"
     pkg_dir = staging_root / pkg_name
@@ -305,7 +305,7 @@ def build_linux_deb(version: str, onedir: Path) -> Path | None:
         print("dpkg-deb not found – skipping .deb build.")
         return None
     _, deb_arch = host_arch()
-    deb_path = DIST / f"SteamIdleAutomation-v{version}-linux-{deb_arch}.deb"
+    deb_path = DIST / f"SteamIdleAutomation-v{version}-Python-Tkinter-linux-{deb_arch}.deb"
     staging = BUILD / "linux_deb_staging"
     if staging.exists():
         shutil.rmtree(staging)
@@ -404,13 +404,13 @@ def smoke_test(version: str, portable: bool = True, installer: bool = True) -> N
     """Verify packaged executables dispatch ``--worker`` and stream STATUS lines cleanly."""
     if sys.platform == "win32":
         if portable:
-            _smoke_worker_binary("portable", DIST / f"SteamIdleAutomation-v{version}-Python-Portable.exe")
+            _smoke_worker_binary("portable", DIST / f"SteamIdleAutomation-v{version}-Python-Tkinter-Portable.exe")
         if installer:
             _smoke_worker_binary("onedir", DIST / "SteamIdleAutomation" / "SteamIdleAutomation.exe")
     elif sys.platform == "darwin":
         _smoke_worker_binary("macos-app", DIST / "SteamIdleAutomation.app" / "Contents" / "MacOS" / "SteamIdleAutomation")
         arch, _ = host_arch()
-        dmg = DIST / f"SteamIdleAutomation-v{version}-macos-{arch}.dmg"
+        dmg = DIST / f"SteamIdleAutomation-v{version}-Python-Tkinter-macos-{arch}.dmg"
         if installer and (not dmg.is_file() or dmg.stat().st_size < 100_000):
             raise RuntimeError(f"macOS DMG missing or too small: {dmg}")
         print(f"Smoke test OK: macos-dmg ({dmg.name})")
@@ -418,14 +418,14 @@ def smoke_test(version: str, portable: bool = True, installer: bool = True) -> N
         _smoke_worker_binary("linux-onedir", DIST / "SteamIdleAutomation" / "SteamIdleAutomation")
         arch, deb_arch = host_arch()
         if portable:
-            tar_path = DIST / f"SteamIdleAutomation-v{version}-linux-{arch}.tar.gz"
+            tar_path = DIST / f"SteamIdleAutomation-v{version}-Python-Tkinter-linux-{arch}.tar.gz"
             with tarfile.open(tar_path, "r:gz") as tf:
                 names = tf.getnames()
             if not any(n.endswith("/install.sh") for n in names) or not any(n.endswith("/SteamIdleAutomation") for n in names):
                 raise RuntimeError(f"Linux tarball missing expected files: {tar_path}")
             print(f"Smoke test OK: linux-tarball ({tar_path.name})")
         if installer:
-            deb_path = DIST / f"SteamIdleAutomation-v{version}-linux-{deb_arch}.deb"
+            deb_path = DIST / f"SteamIdleAutomation-v{version}-Python-Tkinter-linux-{deb_arch}.deb"
             if deb_path.is_file() and shutil.which("dpkg-deb"):
                 subprocess.run(["dpkg-deb", "--info", str(deb_path)], check=True, stdout=subprocess.DEVNULL)
                 print(f"Smoke test OK: linux-deb ({deb_path.name})")

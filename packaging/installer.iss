@@ -5,7 +5,10 @@
   #define AppVersion "0.8.0"
 #endif
 
-#define AppName "Steam Idle Automation (Python)"
+; Shown in "Apps & Features" and in the setup wizard.
+#define AppName "Steam Idle Automation (Python/Tkinter)"
+; Windows does not allow "/" in file names: shortcuts and the Start menu folder use "-".
+#define ShortName "Steam Idle Automation (Python-Tkinter)"
 #define AppExeName "SteamIdleAutomation.exe"
 #define AppPublisher "Rheinwolf"
 #define AppURL "https://github.com/Rheinwolf/steam-idle-automation"
@@ -21,12 +24,14 @@ AppPublisher={#AppPublisher}
 AppPublisherURL={#AppURL}
 AppSupportURL={#AppURL}/issues
 AppUpdatesURL={#AppURL}/releases
-DefaultDirName={autopf}\{#AppName}
-DefaultGroupName={#AppName}
+DefaultDirName={autopf}\{#ShortName}
+DefaultGroupName={#ShortName}
+; Put the shortcuts under the new name even when updating an older installation.
+UsePreviousGroup=no
 AllowNoIcons=yes
 LicenseFile=..\LICENSE
 OutputDir=..\dist
-OutputBaseFilename=SteamIdleAutomation-v{#AppVersion}-Python-Setup
+OutputBaseFilename=SteamIdleAutomation-v{#AppVersion}-Python-Tkinter-Setup
 SetupIconFile=..\assets\icon.ico
 UninstallDisplayIcon={app}\{#AppExeName}
 Compression=lzma2/ultra64
@@ -50,10 +55,15 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{
 Source: "..\dist\SteamIdleAutomation\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 Source: "..\dist\installed.flag"; DestDir: "{app}"; Flags: ignoreversion
 
+[InstallDelete]
+; Shortcuts of v2.7.2 and older used the name "Steam Idle Automation (Python)".
+Type: filesandordirs; Name: "{autoprograms}\Steam Idle Automation (Python)"
+Type: files; Name: "{autodesktop}\Steam Idle Automation (Python).lnk"
+
 [Icons]
-Name: "{group}\{#AppName}"; Filename: "{app}\{#AppExeName}"
-Name: "{group}\{cm:UninstallProgram,{#AppName}}"; Filename: "{uninstallexe}"
-Name: "{autodesktop}\{#AppName}"; Filename: "{app}\{#AppExeName}"; Tasks: desktopicon
+Name: "{group}\{#ShortName}"; Filename: "{app}\{#AppExeName}"
+Name: "{group}\{cm:UninstallProgram,{#ShortName}}"; Filename: "{uninstallexe}"
+Name: "{autodesktop}\{#ShortName}"; Filename: "{app}\{#AppExeName}"; Tasks: desktopicon
 
 [Run]
 Filename: "{app}\{#AppExeName}"; Description: "{cm:LaunchProgram,{#StringChange(AppName, '&', '&&')}}"; Flags: nowait postinstall skipifsilent

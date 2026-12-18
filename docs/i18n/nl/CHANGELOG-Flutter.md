@@ -1,0 +1,96 @@
+# Wijzigingslog – Steam Idle Automation (Flutter/Dart)
+
+> 🌍 [English](../../../CHANGELOG-Flutter.md) · Nederlands
+
+Beide programma's delen één versienummer en verschijnen in dezelfde release. Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
+
+## [2.8.0] – 2026-12-18
+
+### Toegevoegd – eigen programma met eigen naam, wijzigingslog en updatecontrole
+- **Duidelijke naam overal:** venstertitel, zijbalk, Windows *Apps en onderdelen*, Startmenu en bureaubladsnelkoppeling tonen nu *Steam Idle Automation v2.8.0 (Flutter/Dart)*. Oude snelkoppelingen "(Flutter)" worden bij de update vervangen.
+- **Eigen wijzigingslog:** dit bestand. Het Python/Tkinter-programma heeft een eigen log (`CHANGELOG-Python.md`).
+- **Updatecontrole:** bij het starten zoekt de app naar een nieuwere release en toont alleen de wijzigingen van dit programma. *Nu bijwerken* downloadt en start de eigen Setup; de portable ZIP opent de downloadpagina. Instellingen › Thema's: schakelaar en knop *Nu naar updates zoeken*.
+- **Nieuwe bestandsnamen:** `…-Flutter-Dart-Setup.exe`, `…-Flutter-Dart-Portable.zip`.
+- **Tests:** 5 nieuwe tests (`updater_test.dart`), 48 in totaal.
+
+## [2.7.2] – 2026-12-16
+
+### Opgelost – schone Windows-pakketten, echte prestatieaantallen en het juiste versienummer
+- **Python en Flutter overschrijven elkaar niet meer:** beide installers gebruikten dezelfde AppId, map en snelkoppelingsnaam; de ene installeren verving de andere en de snelkoppeling kon de verkeerde app starten. De Python-editie heeft nu een eigen AppId, map en snelkoppeling *Steam Idle Automation (Python)*; de Flutter-editie installeert als *Steam Idle Automation (Flutter)* en ruimt oude Python-resten in haar map op.
+- **Duidelijke bestandsnamen:** `…-Flutter-Setup.exe`, `…-Flutter-Portable.zip`, `…-Python-Setup.exe` en `…-Python-Portable.exe`.
+- **Prestatieaantallen laden voor de hele bibliotheek:** de Flutter-app vroeg Steam per spel (ongeveer 1.800 verzoeken tegelijk); Steam remde de meeste af en die spellen bleven *open (?)*. Nu vraagt ze 100 spellen per verzoek zoals de Python-app, herhaalt afgeremde verzoeken met pauze en herkent spellen zonder prestaties (dedicated servers, tools).
+- **Overal de juiste versie:** venstertitel en zijbalk toonden vast *v2.2* / *v2.3*; de versie komt nu uit één constante.
+- **Tests:** 2 nieuwe Flutter-tests (`ach_counts_test.dart`), 43 in totaal.
+
+## [2.7.1] – 2026-12-16
+
+### Opgelost – prestatieronde bleef hangen op een spel dat Steam weigert
+- Als Steam weigert een spel voor prestaties te starten (bijv. *SteamAPI_InitFlat failed (code=1)*), probeert de Flutter-app dat spel niet meer eindeloos opnieuw. Het wordt de rest van de ronde overgeslagen, de wachtrij gaat door naar het volgende spel en een duidelijke melding noemt de gebruikelijke oorzaken (spel staat open, geleend via Family Sharing of licentie niet in bezit).
+
+## [2.6.0] – 2026-12-15
+
+### Toegevoegd – Flutter-app in het Engels en Duits met taalkeuze
+- **Taalkeuze** onder Instellingen › Thema's: *Automatisch (systeem)*, *Deutsch* of *English*. De wijziging geldt meteen, zonder herstart, en wordt opgeslagen als `language` in `config.json` (zelfde sleutel als de Python-app).
+- **Automatisch** volgt de systeemtaal zoals de Python-app: Duits systeem → Duits, elke andere taal → Engels.
+- **Alles vertaald:** ongeveer 430 teksten – menu's, knoppen, tabellen, dialogen, meldingen, statusregels, uitlegteksten en het venster voor- en nadelen. Ook in het Duits opgeslagen pakketstatussen en de meldingen van de Store-scan verschijnen in de gekozen taal.
+- **Tests:** 6 nieuwe tests (`l10n_test.dart`), waaronder de hele app in het Engels over alle tabbladen zonder overlopen en terugschakelen naar Duits in de instellingen.
+
+## [2.5.0] – 2026-12-15
+
+### Toegevoegd – Flutter: rechtsklikmenu's, volledige lijst overgeslagen, uitlegteksten, eigen gegevensmap en volgorde van de Store-scan
+- **Rechtsklikmenu's** in de tabellen speeltijd, prestaties en Free Packages: nu idlen / stoppen, prestaties nu ontgrendelen (met bevestiging), terug in de wachtrij, nu claimen, overslaan / niet meer overslaan, Steam-pagina openen, AppID/SubID kopiëren.
+- **Lijst overgeslagen zoals in de Python-app:** categorieën (handmatig, geweigerd, basisgame ontbreekt, geen gratis SubID, al in bezit), zoeken op naam/AppID/SubID, Steam-pagina openen, vrijgeven en **Alle geweigerde opnieuw proberen**.
+- **Uitlegteksten:** actieve bibliotheekmodus (API-sleutel of lokaal), venster **Voor- en nadelen** van beide modi, live tekst voor de speeltijdmodus (doel / per ronde / eindeloos) en tempovoorbeeld voor prestaties.
+- **Eigen gegevensmap:** de keuze van de opslaglocatie (Documenten, AppData, Portable, **eigen map**) werkt nu echt en wordt gedeeld met de Python-app (`location.json`). Bij wisselen worden configuratie, voortgang, Free Packages-geschiedenis en cache gekopieerd; de originelen blijven.
+- **Store-scan:** eigen volgorde (relevantie, nieuwste, best beoordeeld) en optionele Store-zoekterm (`free_search_term`, zelfde sleutel als de Python-app).
+- **Tests:** 8 nieuwe tests (`stage2_test.dart`) plus UI-controles voor rechtsklikmenu, lijst overgeslagen en voor-/nadelenvenster.
+
+## [2.4.0] – 2026-12-15
+
+### Opgelost – Flutter: instellingen die alleen werden opgeslagen werken nu echt (pipeline, batch, pauzes, stand-by, auto-vernieuwen, opruimen) + bevestigingen, "Lijst tonen" en "Sessie testen"
+- **Speeltijd-wachtrij loopt door:** als games klaar zijn, starten de volgende uit de wachtrij automatisch tot alles klaar is (eerder kon de run na de eerste ronde stoppen). Games die het doel al haalden worden als klaar gemarkeerd in plaats van eindeloos te draaien.
+- **"Stand-by / wachten op nieuwe games"** wordt nu gerespecteerd: aan = wacht op nieuwe games, uit = de run stopt als alles klaar is.
+- **Auto-vernieuwen (min.)** laadt tijdens een run de Steam-bibliotheek op de achtergrond opnieuw; nieuwe games komen in de wachtrij, lopende games worden nooit onderbroken (ook niet bij het opslaan van instellingen).
+- **Steam-restanten automatisch opruimen** draait nu na het einde van een speeltijd- of prestatierun.
+- **Free Packages-pipeline:** Claimen → Herladen → Prestaties → Speeltijd → Eindeloze lus volgt nu de 5 schakelaars; **Batchgrootte** (0 = non-stop), **Pauze tussen verzoeken** en **Cooldown (min.)** vervangen vaste waarden; de inforegel toont reden en aftelling tussen rondes.
+- **Bevestigingen** vóór het ontgrendelen van prestaties, het resetten van de voortgang, het herstarten van Steam en het sluiten van de app terwijl games draaien.
+- **"Lijst tonen"** (tabbladen speeltijd en prestaties) toont alle open games met speeltijd/looptijd of open prestaties en de geschatte totale duur.
+- **"Sessie testen"** in de Free Packages-instellingen controleert of de Steam-logincookies nog geldig zijn.
+- **Tests:** 10 nieuwe tests (`run_control_test.dart`) plus UI-controles voor het lijstvenster en de bevestiging.
+
+## [2.3.1] – 2026-12-15
+
+### Opgelost – Free Packages-lijst: prestaties, sortering, pauzereden, namen, AppID en selectie
+- **Aantal prestaties in plaats van streepjes:** onbekende aantallen worden automatisch op de achtergrond aangevuld – met API-sleutel via de snelle batchaanvraag, zonder sleutel via het openbare Steam-endpoint per game. Games zonder antwoord worden opnieuw gecontroleerd in plaats van als valse `0` opgeslagen. `…` = laadt nog, `—` = echt geen prestaties.
+- **Strikte sortering:** alle 8 sorteeropties sorteren precies zoals gekozen (geen verborgen "open eerst"); namen hoofdletterongevoelig en zonder voorafgaande aanhalingstekens/symbolen; onbekende aantallen altijd onderaan.
+- **Pauzereden:** de inforegel boven de lijst legt uit waarom de Store-scan (limiet HTTP 429, server- of netwerkfout) of Auto-Claim (Steam-limiet van ~50 nieuwe gratis licenties per uur, verlopen login) gepauzeerd is, met live aftelling.
+- **Schone namen:** HTML-entiteiten zoals `&amp;`, `&quot;` en `&#39;` worden gedecodeerd en eenmalig in `free_cache.json` hersteld.
+- **AppID-kolom en selectie:** nieuwe AppID-kolom (SubID als tooltip); een klik markeert een rij direct, dubbelklik opent de Steam Store-pagina, klikken op zijbalk, bovenbalk of instellingen heft de markering op.
+- **CI:** Flutter-tests draaien nu ook bij elke pull request (regeleinden van de Flutter-bronnen terug naar LF).
+
+## [2.3.0] – 2026-12-15
+
+### Toegevoegd – Free Packages live statistieken, scanfilters boven de lijst en 8 sorteeropties
+- **Scaninstellingen & presets direct boven de Free Packages-lijst (`main.dart`, `free_packages.dart`):** Snelle presets, 6 typefilters en 3 kenmerkfilters in een inklapbare balk met directe opslag en Steam Store-queryparameters.
+- **Live overzicht & statistieken:** Klikbare KPI-kaarten (**Geladen**, **Open**, **Toegevoegd**, **Overgeslagen**, **ETA**), voortgangsbalk (`%` + actieve fase) en statustabs.
+- **8 sorteeropties + rijmarkering:** Live sortering (Prestaties ↓/↑, Naam A–Z/Z–A, AppID ↓/↑, Status, Willekeurig + schudden), opgeslagen in `free_sort_by`.
+
+## [2.2.0] – 2026-12-15
+
+### Toegevoegd – Cover-cache in Documenten, volledige debuglog, alle oude instellingen & Flutter Windows-installer
+- **Persistente Steam-covercache in `Documents/Steam Idle Automation/cover_cache/`:** 3 modi (**Uit** · **Alleen eigen spellen** · **Alles incl. Gratis pakketten**), live statistieken en knop **🔄 Vastgelopen afbeeldingen vernieuwen**.
+- **Volledige 3-niveaus debuglog (`debug_log.dart`):** globale crash-hooks met geheimredactie, instellingensamenvatting in header, **DEBUG in venster**-schakelaar, map openen & kopiëren.
+- **100 % pariteit met alle oude instellingen + geautomatiseerde Flutter Windows-installer (`flutter-setup.exe`) & Portable ZIP in GitHub Releases.**
+
+## [2.1.0] – 2026-12-15
+
+### 100 % functiepariteit & volledige regressietestsuite voor Flutter + Dart
+- **Onafhankelijk stoppen + ⏸ Standby + 32-slot-waarschuwing:** `stopOwner()` houdt Speeltijd en Prestaties strikt gescheiden met automatisch ontwaken na 2,5 s.
+- **Volledige lokale VDF-ondersteuning zonder API-key (`appinfo.vdf`, `loginusers.vdf`, `localconfig.vdf`):** echte gamenamen en lokale speeltijden.
+- **Alle 7 Prestaties-sorteringen + complete Free Packages-engine + adaptieve ETA's + 3-niveaus debuglog + Steam-opschoning/herstart + altijd donkere Win11-titelbalk:** willekeurige diepe probe + 3× auto-skip, SteamDB SubID-import, unskip, 24u headless sessievernieuwing, geheimredactie en 12 geautomatiseerde regressietests.
+
+## [2.0.0] – 2026-12-15
+
+### Toegevoegd – 100 % Flutter + Dart Native Desktop Edition (`flutter_preview/`)
+- **Moderne Flutter-interface met 3 live-schakelbare thema's:** **Steam Neon**, **Arcade Trophy** en **Minimal Studio**, compacte 38 px-tabellen met lokale Steam-covercache (`cover_cache.dart`), **MSI Afterburner OSD-Safe-Zone** en subtiele ambient-animaties die op de achtergrond pauzeren.
+- **100 % pure Dart Steam-engine (`steam_worker.exe`):** Native `dart:ffi`-worker voor speeltijd & prestaties (`ISteamUserStats`) met gedeelde 32-slotpool, echte Steam Web API + `packageinfo.vdf`-bibliotheek & prestatietellers, Gratis pakketten met live store-scan, realtime push, ingebouwde CDP Mini-Browser-login en Steam-opschoning.

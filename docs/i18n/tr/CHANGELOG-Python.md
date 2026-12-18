@@ -1,0 +1,378 @@
+# Değişiklik günlüğü – Steam Idle Automation (Python/Tkinter)
+
+> 🌍 [English](../../../CHANGELOG-Python.md) · Türkçe
+
+İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
+
+## [2.8.0] – 2026-12-18
+
+### Eklendi – kendi adı, değişiklik günlüğü ve güncelleme denetimi olan bağımsız program
+- **Her yerde net ad:** pencere başlığı, Windows *Uygulamalar ve özellikler*, Başlat menüsü ve masaüstü kısayolu artık *Steam Idle Automation v2.8.0 (Python/Tkinter)* gösterir. Eski "(Python)" kısayolları güncellemede değiştirilir.
+- **Kendi günlüğü:** bu dosya. Flutter/Dart programının kendi günlüğü var (`CHANGELOG-Flutter.md`).
+- **Güncelleme denetimi:** uygulama açılışta daha yeni bir sürüm arar ve yalnızca bu programın değişikliklerini gösterir. *Şimdi güncelle* kendi Setup dosyasını indirip başlatır; taşınabilir kopyalar indirme sayfasını açar. Ayarlar: *Açılışta yeni sürüm ara* ve *Güncellemeleri şimdi denetle*.
+- **Yeni dosya adları:** `…-Python-Tkinter-Setup.exe`, `…-Python-Tkinter-Portable.exe`, `…-Python-Tkinter-macos-arm64.dmg`, `…-Python-Tkinter-linux-….tar.gz/.deb`.
+- **Testler:** 7 yeni test (`test_updater.py`), toplam 161.
+
+## [2.7.2] – 2026-12-16
+
+### Düzeltildi – temiz Windows paketleri, gerçek başarım sayıları ve doğru sürüm numarası
+- **Python ve Flutter artık birbirinin üzerine yazmıyor:** iki Windows yükleyicisi de aynı AppId'yi, klasörü ve kısayol adını kullanıyordu; birini kurmak diğerinin yerini alıyor ve kısayol yanlış uygulamayı açabiliyordu. Python sürümünün artık kendi AppId'si, klasörü ve *Steam Idle Automation (Python)* kısayolu var; Flutter sürümü *Steam Idle Automation (Flutter)* olarak kurulur ve klasöründeki eski Python kalıntılarını siler.
+- **Açık dosya adları:** `…-Flutter-Setup.exe`, `…-Flutter-Portable.zip`, `…-Python-Setup.exe` ve `…-Python-Portable.exe`.
+- **Başarım sayıları tüm kütüphane için yüklenir:** Flutter uygulaması Steam'e her oyunu ayrı soruyordu (aynı anda yaklaşık 1.800 istek); Steam çoğunu sınırladı ve bu oyunlar *açık (?)* kaldı. Artık Python uygulaması gibi istek başına 100 oyun soruyor, sınırlanan istekleri bekleyerek tekrarlıyor ve başarımı olmayan oyunları (özel sunucular, araçlar) tanıyor.
+- **Her yerde doğru sürüm:** pencere başlığı ve kenar çubuğu sabit *v2.2* / *v2.3* gösteriyordu; sürüm artık tek bir sabitten geliyor.
+- **Testler:** 2 yeni Flutter testi (`ach_counts_test.dart`), toplam 43.
+
+## [2.7.0] – 2026-12-15
+
+### Eklendi – Python uygulaması: Free Packages için liste sırası, durum sekmeleri ve tıklanabilir kutucuklar
+- **Liste sırası**, Flutter uygulamasıyla aynı 8 seçenekle: başarımlar (en çok/en az önce), ad A–Z / Z–A, AppID (en yeni/en eski önce), durum ve rastgele. Yalnızca zaten yüklenmiş olanı yeniden sıralar – yeni mağaza taraması yok.
+- **Durum sekmeleri** Free Packages tablosunun üstünde: *Tümü*, *Açık*, *Eklendi* ve *Atlandı*, her biri sayısıyla.
+- **Tıklanabilir kutucuklar:** *Eşleşmeler* hepsini gösterir, *Eklendi* eklenenlere, *Kalan süre* açık olanlara geçer.
+- **Ayrı mağaza tarama sırası** (alaka, en yeni, en iyi incelemeler), `free_store_sort_by` olarak kaydedilir. Eski ayarlar otomatik taşınır; böylece iki uygulama da `free_sort_by`'ı aynı şekilde anlar (liste sırası).
+- **Kaydetme diğer uygulamanın ayarlarını korur:** Python uygulaması `config.json`'u kaydederken artık yalnızca Flutter uygulamasının bildiği anahtarları silmiyor.
+- **Testler:** 8 yeni test (`test_free_view.py`), toplam 154 Python testi.
+
+## [1.2.1] – 2026-12-14
+
+### Düzeltildi
+- **Windows 10/11 HiDPI ve Çoklu Monitörde Tam Ekran Kapatma (X) Tıklamasının Arkadaki Pencereyi Kapatması (`src/steam_idle/app.py`):**
+  - `tk.Tk()` öncesinde yerel Windows **Per-Monitor V2 DPI Awareness** etkinleştirildi ve pencere/satır yükseklikleri `get_ui_scale()` ile ölçeklendi; böylece sağ üst **X** tıklamasının arkadaki tam ekran pencereyi (örn. tarayıcı) kapatması sorunu giderildi ve 4K ekranlarda keskin görünüm sağlandı.
+  - `on_close()` içine yeniden giriş koruması (`_closing`) ve 50 ms gecikmeli `root.destroy()` eklendi.
+
+## [1.2.0] – 2026-12-14
+
+### Eklendi ve İyileştirildi
+- **Ücretsiz Paketlerden Oynama Süresi ve Başarımlara Gerçek Zamanlı Aktarım (`src/steam_idle/app.py`, `src/steam_idle/i18n.py`):**
+  - **🎁 Free Packages** iş parçacığı tarafından başarıyla eklenen her paket (sürekli işlem hattı, erken bekleme süresi yoklaması veya sağ tıkla tekli ekleme) **anında gerçek zamanlı (0 ms)** olarak **⏱ Playtime** ve **🏆 Achievements** listelerine, sayaçlarına ve tahmini sürelere (ETA) aktarılır — boşta olsalar bile Steam Web API önbelleğini beklemeden.
+  - Çalışan zamanlayıcılar yeni oyunu doğrudan canlı kuyruklara ekler (aktif Başarım sıralamasını koruyarak); **⏸ Standby** modundaki zamanlayıcılar ise yerel Steam istemcisinin lisansı alması için kısa bir 2,5 sn gecikmeden sonra otomatik uyanır.
+  - `_merge_live_library()` geciken Steam Web API yanıtlarında yeni eklenen oyunları korur; yalnızca SubID içe aktarmaları arka planda otomatik eşitleme planlar.
+
+## [1.1.0] – 2026-12-14
+
+### Eklendi ve İyileştirildi
+- **Odak dışındayken bile koyu kalan Windows 10/11 başlık çubuğu (`src/steam_idle/app.py`):** Ana pencere ve tüm iletişim kutuları için yerel DWM öznitelikleri (`DWMWA_USE_IMMERSIVE_DARK_MODE`, `DWMWA_CAPTION_COLOR = #171a21`).
+- **Mavi metin vurgusu bırakmayan temiz açılır listeler (`src/steam_idle/app.py`):** `TCombobox` seçim renkleri koyu temaya uyarlandı ve seçim sonrası otomatik temizleme eklendi.
+- **Tüm 3 modda sağ tıkla tekil başlatma / ekleme (`app.py`, `scheduler.py`):** **⏱ Oynama süresi**, **🏆 Başarımlar** ve **🎁 Free Packages**.
+
+## [1.0.0] – 2026-12-14
+
+### Eklendi – İlk Kararlı Çapraz Platform Sürümü (Windows x64, macOS Apple Silicon ARM64, Linux x86_64 & ARM64)
+- **Tam macOS Apple Silicon (ARM64) ve Linux (x86_64 + ARM64) Desteği:**
+  - **Çapraz Platform Steamworks Algılama (`steamworks.py`):** `steam_api64.dll` (Windows PE64), `libsteam_api.dylib` (macOS Mach-O `arm64` / Universal2, `.app`/`.bundle` içi dahil) ve `libsteam_api.so` (Linux ELF64 `x86_64` & `aarch64`) dosyalarını otomatik bulup doğrular.
+  - **Steam Klasörleri, Yapılandırma, Temizlik ve Giriş (`library.py`, `config.py`, `cleanup.py`, `steam_login.py`):** macOS (`~/Library/Application Support/Steam`) ve Linux (yerel, Flatpak ve Snap) Steam algılama, macOS/Linux Steam yeniden başlatma ve POSIX mini tarayıcı temizliği.
+  - **macOS & Linux Arayüz İyileştirmeleri (`virtual_table.py`, `app.py`, `start.sh`):** macOS sağ tık (`<Button-2>` / `Ctrl+Tık`), akıcı trackpad ve X11 kaydırma, PNG pencere simgesi ve `start.sh`.
+- **Çoklu Platform Paketleme ve 4 İşletim Sistemli CI:** `.ico`/`.png`/`.icns` üretir ve her sürümde **8 dosya** yayınlar: Windows (`.exe` taşınabilir & kurulum), macOS ARM64 (`.dmg`), Linux x86_64 & ARM64 (`.tar.gz` + `install.sh` ve `.deb`), kaynak ZIP ve GHCR paketi.
+
+## [0.27.1] – 2026-12-14
+
+### Düzeltildi
+- **Başarımlar tablosu ve başlangıç kuyruğu artık 1:1 eşleşiyor (Başlat'a basınca liste atlamıyor) (`src/steam_idle/progress.py`, `src/steam_idle/app.py`):**
+  - Önceden `achievements_done.json` içinde yer alıp sunucu korumalı/DLC başarımları kalan oyunlar Başlat öncesinde üstte **`○ açık`** görünüyordu ve başlayınca atlandıkları için liste aniden değişiyordu.
+  - Bu oyunlar artık gerçek açık oyunların altında kendi **`✔ kontrol edildi (korumalı)`** (`ROW_CHECKED`) durumunu alıyor; tablo ve başlangıç sırası birebir aynı kalıyor.
+- **Genel bakış tablosunda sağ tık menüsü (`src/steam_idle/app.py`, `src/steam_idle/scheduler.py`):**
+  - **🏆 Başarımlar** sekmesinde kontrol edilmiş/tamamlanmış bir oyuna sağ tıklayarak **↻ Başarımları yeniden kontrol et** seçeneğiyle oyunu canlı kuyruğa geri alabilir, Steam sayfasını açabilir veya AppID kopyalayabilirsiniz.
+
+## [0.27.0] – 2026-12-14
+
+### Eklendi
+- **Başarımlar genel bakışı ve açma sırası için yapılandırılabilir sıralama (`src/steam_idle/config.py`, `src/steam_idle/scheduler.py`, `src/steam_idle/progress.py`, `src/steam_idle/app.py`):**
+  - **🏆 Başarımlar** tablosunun hemen üstünde (ve **Ayarlar → Ekstralar** ile senkronize) `config.json` içinde `achievements_order` olarak saklanan **7 sıralama modu**:
+    - **📈 İlerleme (%100'e en yakın)** *(varsayılan)*
+    - **🏆 En çok başarım önce (yüksek → düşük)**
+    - **🏆 En az başarım önce (düşük → yüksek)**
+    - **🎯 En çok açık başarım önce**
+    - **🔤 Ad (A → Z)** ve **🔤 Ad (Z → A)**
+    - **🎲 Rastgele** – yenilemelerde sabit kalır ve özel **🔀 Yeniden karıştır** düğmesi sunar
+  - **Canlı kuyruk yeniden sıralama ve tam senkronizasyon:** Sıralamayı değiştirmek tabloyu, kuyruk önizlemesini ve **halihazırda çalışan** başarım kuyruğunu (`Scheduler.reorder_pending`) aktif oyunları kesmeden anında günceller.
+
+## [0.26.2] – 2026-12-14
+
+### Düzeltildi
+- **Başarısız rastgele ve bekleme süresi (cooldown) yoklamaları anında orijinal sırasına döner (takılı kalan yeşil satırlar giderildi) (`src/steam_idle/freepackages.py`, `src/steam_idle/app.py`):**
+  - Daha önce `run_deep_sanity_probe()` içindeki rastgele yoklamalar başarısız olduğunda `CLAIM_CLAIMING` durumunda (üstte yeşil olarak sabitlenmiş) kalıyor ve listenin en üstünde birikiyordu.
+  - Artık başarısız rastgele yoklamalar (`CLAIM_ERROR` / `CLAIM_RATE_LIMITED`) ve arka plan cooldown yoklamaları anında `waiting` yayarak her paketi tam olarak orijinal sıralı konumuna (`○ Bekliyor`) geri döndürür.
+  - `_upsert_free_row(..., update_state=False)` içindeki iş parçacığı-arayüz yarış durumu giderildi; cooldown sonrası yeniden başlatmada veya durdurmada kalan `CLAIM_CHECKING` / `CLAIM_CLAIMING` durumları otomatik temizlenir.
+- **Free Packages tablosunda daha net durum renkleri (`src/steam_idle/app.py`):**
+  - **Kehribar (`#f0b429`)** artık devam eden istekleri (`⏳ Kontrol…` / `▶ Ekleniyor…`) gösterirken, **Yeşil (`#a4d007`)** yalnızca **gerçekten eklenen** paketler (`✔ Eklendi`) için kullanılır.
+
+## [0.26.1] – 2026-12-14
+
+### İyileştirildi
+- **3+ engelli paket kümelerine karşı tüm katalogdan rastgele doğrulama testi (`src/steam_idle/freepackages.py`, `src/steam_idle/app.py`):**
+  - Üst üste 3 `HTTP 500` reddinden sonra bekleme süresi başlatmadan önce **tüm listeden en fazla 2 yeni rastgele paket** dener (biri başarılı olursa bekleme olmadığını kanıtlar ve 3× otomatik atlamayı ilerletir); bekleme testleri de rastgele seçilir.
+
+## [0.26.0] – 2026-12-14
+
+### Eklendi
+- **Ücretsiz paketleri elle atlamak için sağ tık bağlam menüsü (`src/steam_idle/app.py`, `src/steam_idle/virtual_table.py`):**
+  - **🎁 Free Packages** listesinde herhangi bir satıra sağ tıklayarak **⏭ Paketi atla** (veya geri al), Steam sayfasını aç veya AppID/SubID kopyala; aktif bekleme sırasında bile anında etki eder ve **`X atlandı ↗`** penceresinde **👤 Elle atlandı** olarak görünür.
+
+## [0.25.1] – 2026-12-14
+
+### İyileştirildi
+- **Dev listeler için her zaman görünür, daha büyük ve yüksek kontrastlı kaydırma çubukları (`src/steam_idle/virtual_table.py`, `src/steam_idle/app.py`):**
+  - 25.000–100.000+ satırda bile en az %10 tutamak yüksekliği, ~19 px kalıcı çelik mavisi tasarım, sağ kenardan kırpılmaya karşı koruma ve **📜 Günlük** sekmesinde otomatik gizlenmeyen kalıcı çubuk.
+
+## [0.25.0] – 2026-12-14
+
+### Eklendi
+- **3 doğrulanmış reddedilmeden sonra alınamayan ücretsiz paketleri otomatik atlama (`src/steam_idle/freepackages.py`):**
+  - Tek bir paket gerçek bekleme süresi dışında 3 kez reddedilirse (sonraki paketin eklenmesiyle doğrulanır, örn. bölge kısıtlaması `HTTP 500`, **Ayarlar → Free Packages** altında ayarlanabilir), otomatik atlanır ve bekleme testleri dönerek takılmayı önler.
+- **«Eklendi» altında tıklanabilir «X atlandı ↗» bağlantısı (`src/steam_idle/app.py`):**
+  - Atlanan tüm paketleri neden, kategori, arama, çift tıklamayla Steam sayfası ve **↻ Yeniden dene** düğmeleriyle gösterir.
+
+## [0.24.0] – 2026-12-14
+
+### Eklendi
+- **Ayarlanabilir sürekli hata ayıklama günlüğü (`src/steam_idle/debug_log.py`):**
+  - **Üç günlük seviyesi** (**Ayarlar → Ekstralar** ve doğrudan **📜 Günlük** sekmesi araç çubuğundan seçilebilir): `off` (dosya yok), `important` (varsayılan — önemli olaylar/hatalar) ve `all` (`worker --debug`, HTTP, CDP, 32 slot havuzu ve çökme kancaları dahil tam izleme).
+  - **Her yeniden başlatmada boş satırlarla devam eden tek dosya:** Tüm kayıtlar `steam_idle.log` dosyasına üzerine yazmadan sürekli eklenir; her açılışta **3 boş satır** ve oturum başlığı eklenir.
+  - **Otomatik gizli bilgi sansürleme** (API anahtarı, `sessionid`, `steamLoginSecure`) ve gelişmiş **📜 Günlük** araç çubuğu (dosyayı/klasörü aç, canlı debug satırlarını göster, boyut bilgisi, temizle).
+
+## [0.23.1] – 2026-12-14
+
+### Düzeltildi
+- **Windows 11 Microsoft Edge ile Mini-Tarayıcı çerez yakalama (`src/steam_idle/steam_login.py`):**
+  - Edge uyumluluk yeniden başlatıcısının neden olduğu erken iptali (`--edge-skip-compat-layer-relaunch`) düzeltir, pencere durumunu CDP üzerinden izler, `Browser.close` ile temizce kapatır ve `/account/licenses/` yerine Steam ana sayfasına yönlendirir.
+
+## [0.23.0] – 2026-12-14
+
+### Eklendi
+- **Yerleşik Steam Mini-Tarayıcı Girişi ve Otomatik 24 Saatlik Oturum Yenileme (`src/steam_idle/steam_login.py`):**
+  - **Tek tıkla `🌐 Steam Login` düğmesi** (**🎁 Free Packages** ve **Ayarlar** altında) – artık F12 Geliştirici Araçlarından `sessionid` ve `steamLoginSecure` kopyalamaya gerek yok!
+  - İzole profille (`steam_login_profile`) doğrudan `store.steampowered.com/login/` üzerinde sade bir mini tarayıcı (Edge/Chrome/Brave) açar, iki çerezi otomatik yakalayıp doğrular ve pencereyi kapatır.
+  - **Otomatik 24 saatlik arka plan yenileme:** “Beni hatırla” işaretliyse süresi dolan çerezler arka planda (`--headless=new`) sessizce yenilenir. Giriş profilini silme düğmesi de eklendi.
+
+## [0.22.0] – 2026-12-14
+
+### Eklendi
+- **Tıklamayla satır vurgulama ve çift tıklamayla Steam sayfasını açma (`VirtualTable`):**
+  - **🎁 Free Packages**, **⏱ Oynama Süresi** veya **🏆 Başarımlar** listesinde herhangi bir satıra tıklamak tüm satırı (`#2e5c8a`) vurgular ve kaydırma/sıralama sırasında o oyunu takip eder.
+  - Çift tıklama (veya `Enter`) ilgili Steam Mağaza sayfasını doğrudan tarayıcıda açar (`/app/<appid>/` veya `/sub/<subid>/`).
+
+### Düzeltildi
+- **`.exe` içinde `UnicodeEncodeError: 'charmap'` worker çökmesi (`entry.py` & `worker.py`):** `stdout`/`stderr` için UTF-8 (`errors="replace"`) zorunlu kılındı; Unicode/emoji başarım adları artık hata penceresi açmıyor.
+- **Free Packages taramasında %100 katalog kapsamı:** Alaka sıralamasındaki %15–35 sayfa tekrarlarını önlemek için deterministik `Released_DESC` kullanılır ve eski eksik önbellekler otomatik tamamlanır.
+- **Gece oturum süresi dolduğunda engellemeyen uyarı ve otomatik `sessionid` yenileme:** Durmadan önce `verify_session()` kontrol edilir ve pencereyi kilitlemeyen satır içi uyarı gösterilir.
+
+## [0.21.0] – 2026-12-14
+
+### Düzeltildi
+- **Free Packages taraması artık birkaç bin öğeden sonra durmuyor (`src/steam_idle/freepackages.py`):**
+  - **Canlı geri sayımlı `HTTP 429` otomatik devamı:** Önbelleği hemen kaydeder, sayfa hızını uyarlar (`0,4 sn` taban), Steam hız sınırını canlı geri sayımla (`15 sn → 30 sn → 60 sn …`) bekler ve %100’e kadar otomatik devam eder.
+  - **`5xx`, `IncompleteRead` ve boş ara sayfa kurtarması:** `http.client.HTTPException` hatalarını yakalar, geçici ağ/JSON hatalarını ve katalog ortasındaki boş sayfaları otomatik yeniden dener.
+
+## [0.20.0] – 2026-12-14
+
+### Eklendi
+- **Otomatik Yenileme (Başlangıçta & Çalışırken) + Yeni Oyunlar İçin Bekleme (Standby) Modu:**
+  - **Başlangıçta güncel kütüphane:** **⏱ Oynama Süresi** veya **🏆 Başarımlar** altında **▶ Başlat** tıklandığında Steam kütüphanesi (başarım ilerlemesiyle birlikte) her zaman taze olarak yenilenir.
+  - **Canlı periyodik yenileme (`auto_refresh_minutes`, varsayılan `3 dk`, `0 = kapalı`):** Çalışırken veya beklemedeyken kütüphane arka planda yenilenir ve yeni eklenen oyunlar anında kuyruğa alınır.
+  - **Free Packages anlık uyandırma:** **🎁 Free Packages** yeni oyun eklediğinde otomatik yenileme **🏆 Başarımlar** ve **⏱ Oynama Süresi** modlarını hemen uyandırır.
+  - **Bekleme / Duraklatma Modu (`watch_for_new_games`, varsayılan açık):** Açık oyunlar bittiğinde mod **⏸ Standby** durumuna geçer (kehribar rozet + geri sayım) ve manuel **■ Durdur** basılana kadar yeni oyunları bekler. **Yenile** artık çalışma sırasında da kullanılır.
+
+## [0.19.0] – 2026-12-14
+
+### Eklendi
+- **Sanallaştırılmış tam katalog tabloları (`src/steam_idle/virtual_table.py`) – TÜM paketler 60 FPS kaydırılabilir:**
+  - **🎁 Free Packages:** Eski 450 satırlık görüntüleme sınırı tamamen kaldırıldı. Yüklenen ve içe aktarılan her paket (10.000–66.000+ öğe) artık kaydırılabilir listede – Aktif → tüm Bekleyenler → tüm Eklenen/Atlananlar → tüm Sahip Olunanlar – yeni **`#`** sıra sütunu ve canlı satır aralığı göstergesiyle yer alıyor.
+  - **⏱ Oynama Süresi & 🏆 Başarımlar:** Kütüphane genel bakış tablosu da `VirtualTable` ile 10.000+ oyunda dahi akıcı çalışır.
+  - **Önbellekli sahiplik kontrolü:** Yerel `packageinfo.vdf` okumaları 30 sn önbelleğe alınarak 66.000+ paketin canlı akışında arayüz donmaları önlenir.
+
+## [0.18.0] – 2026-12-14
+
+### Eklendi
+- **3 modun tamamında öğrenen ETA (`eta.py` + `eta_stats.json`):**
+  - **⏱ Oyun Süresi:** Başlamadan önce ve canlı çalışırken kalan süre ve bitiş tarih/saati (32 slot havuzu dahil, sonsuz modda `∞`).
+  - **🏆 Başarımlar:** Açık başarım sayısı, ayarlanan gecikme ve öğrenilen oyun başına süreyle hesaplanır (`kabaca` → `öğreniyor` → `kesin`).
+  - **🎁 Free Packages:** Başlangıçta kaba tahmin, ilk 90 saniye sıçrama koruması ve günler boyunca `eta_stats.json` içine kaydedilen gerçek ritim öğrenmesi + canlı tarama ETA.
+
+## [0.17.0] – 2026-12-13
+
+### Eklendi
+- **Ortak 32 slot havuzu (`SteamSlotPool`) ve bağımsız başlat/durdur:** **⏱ Oyun Süresi**, **🏆 Başarımlar** ve **🎁 Free Packages** artık birbirinden tamamen bağımsız başlatılıp durdurulabilir; `32 / 32` dolduğunda gerçek oyunların süre kaydetmeyeceği canlı olarak uyarılır.
+- **Tur başına maks. saat `0 = kapalı` ve sonsuz mod (`∞`):** `0` yapıldığında yalnızca hedef süre geçerli olur; ikisi de `0` olursa Durdur'a kadar sonsuz çalışır (uyarı ile).
+- **TÜM Free Packages canlı akışı + yerel önbellek (`free_cache.json`):** 250 ve `x/50` sınırı kaldırıldı; tüm paketler canlı sıralanıp Belgeler klasörüne önbelleklenir.
+
+### Değiştirildi
+- **Ayarlar → Ekstralar altındaki eski «Başarımları aç» kutucuğu kaldırıldı.**
+
+## [0.16.0] – 2026-12-13
+
+### Eklendi
+- **Otomatik Cooldown testi (`free_cooldown_probe_enabled`, varsayılan 60 sn'de bir):**
+  - Steam'in kayan 50/saat limiti sırasında reddedilen ilk paketi düzenli olarak test eder; limit erken açılırsa 61 dakika beklemeden hemen devam eder.
+- **Cooldown sonrası kayıpsız baştan başlatma:** Cooldown veya ardışık HTTP 500 nedeniyle reddedilen tüm oyunlar korunur ve başarım sayısına göre azalan sırada listenin en başından tekrar denenir.
+
+### Değiştirildi
+- **🎁 Free Packages Genel Bakış içine taşındı (`⏱` / `🏆` / `🎁`):** Daha kompakt genel bakış ve arama filtreleri; web oturumu ve işlem hattı ayarları **Ayarlar** sekmesine taşındı.
+
+## [0.15.0] – 2026-12-13
+
+### Eklendi
+- **🎁 Ücretsiz Paketler sekmesinde ayrıntılı canlı genel bakış:** neden/ayrıntı gösteren 6 sütunlu renkli canlı tablo, ilerleme çubuğu ve bekleme bandı.
+- **`🏆 Önce en çok başarım` sıralaması:** ücretsiz oyunların kesin başarım sayısını alıp azalan sırada ekler.
+- **✔ Oturumu test et düğmesi:** `store.steampowered.com/account/licenses/` üzerinden çerezleri doğrular.
+
+### Düzeltildi
+- **Gerçek `CookieJar` oturumu:** mağaza sayfalarının atlanmasına yol açan 302 yönlendirme döngüsü düzeltildi.
+- **Güvenilir 50/saat bekleme algılama:** HTTP 429, 53/84 kodları ve art arda 3 reddi bekleme olarak algılar ve `claimed_free.json` içine kalıcı olarak gömmez.
+
+## [0.14.0] – 2026-12-13
+
+### Eklendi
+- **🎁 Ücretsiz Paketler ve Oto-Boru Hattı sekmesi (tarayıcı sekmesi gibi arka planda duraklamaz):**
+  - Hazır ayarlarla ayrıntılı Steam Mağaza araması (**TÜM paketler**, **Demosuz tümü**, **Demosuz + başarımlar**, **Oyunlar + başarımlar**), tür/özellik filtreleri, anahtar kelime ve canlı önizleme.
+  - `packageinfo.vdf` üzerinden zaten sahip olunan paketleri otomatik atlayan **SteamDB** (`steamdb.info/freepackages/`) liste/betik içe aktarma.
+  - Saatlik **50 paket** sınırına ve otomatik bekleme süresine uyan **1. Ücretsiz paket ekle → 2. Kütüphaneyi yenile → 3. Başarımları aç → 4. Oynama süresi kas** zinciri (çerezler varsayılan olarak yalnızca RAM'de tutulur).
+
+## [0.13.0] – 2026-12-13
+
+### Eklendi
+- **Otomatik Steam kalıntı temizliği (`cleanup_steam_leftovers`, varsayılan olarak açık):** yüklü olmayan bir oyun tamamlandıktan sonra boş `steamapps/shadercache/<appid>` klasörünü (0 dosya) ve sahipsiz `HKCU\Software\Valve\Steam\Apps\<appid>` kayıt defteri anahtarını otomatik temizler; kurulu oyunlara asla dokunmaz.
+- **Ayarlar altında tek tık bakım düğmeleri:** **🧹 Steam kalıntılarını şimdi temizle** ve **🔄 Steam'i yeniden başlat** (oturumdan çıkmadan temiz yeniden başlatma ile geçici «yüklü» görüntüsünü anında sıfırlar).
+- Pano, Ayarlar ve günlükte yüklü olmayan oyunların 0 bayt yer kapladığını ve Steam yeniden başlatıldığında normale döndüğünü açıklayan ipucu.
+
+### Değiştirildi
+- Arka plan worker'ları artık `SteamOverlayGameId` ayarlamıyor; böylece Steam Arayüzü gereksiz yere bağlanmıyor.
+
+## [0.12.0] – 2026-12-13
+
+### Eklendi
+- **İsteğe bağlı API anahtarı ve SteamID64 (kurulumsuz anında çalışır):**
+  - Steam Web API anahtarı girilmediğinde uygulama etkin hesabı `config/loginusers.vdf` (veya `userdata/`) üzerinden otomatik algılar, kütüphaneyi yerel Steam istemcisinden yükler ve `appcache/stats/*.bin` önbelleğindeki başarımları 1 saniyeden kısa sürede okur.
+  - API anahtarı girildiğinde tüm cihazlardaki bulut oynama süreleri ve eksiksiz başarım sayıları için **hibrit mod** (Web API + yerel önbellek) etkin kalır.
+- Ayarlar'da canlı **Etkin mod** göstergesi, **ℹ️ Artılar ve Eksiler** karşılaştırma penceresi ve `README.md` içinde karşılaştırma tablosu eklendi.
+
+### Değiştirildi
+- API anahtarı olmadan ilk açılışta artık zorla Ayarlar sekmesine geçilmiyor – yerel kütüphane hemen yükleniyor.
+
+## [0.11.0] – 2026-12-13
+
+### Eklendi
+- Başarımlar modu için oynama süresi sınırından tamamen bağımsız **Aynı anda oyun (1–32)** ayarı (`achievements_max_parallel`, varsayılan: **1**) eklendi.
+- Canlı önizleme, onay penceresi ve **Şu an çalışan** kartı artık başarımlar modunun kendi eşzamanlılık sınırını gösteriyor.
+
+## [0.10.1] – 2026-12-13
+
+### Düzeltildi
+- **🏆 Başarımlar** görünümündeyken **Başlat (Start)** düğmesine basmak artık oynama süresine dönmek yerine doğrudan başarım modunu başlatır ve düğme etiketi otomatik uyarlanır.
+- **Ayarlar → Başarım hızı** altına canlı önizleme eklendi; böylece `Oyun başına en fazla (0 = hepsi)` ve `Bekleme (sn.)` ayarları anında anlaşılır.
+- Başarımlar açıkken oynama süresi modu açık başarımı olmayan oyunları atlar ve sunucu korumalı başarımlar tamamlanmayı artık sonsuza dek engellemez.
+
+## [0.10.0] – 2026-12-13
+
+### Eklendi
+- Oynama süresi görünümünün yanında tam **Başarımlar genel bakışı** (**⏱ Oynama süresi** | **🏆 Başarımlar** geçişiyle):
+  - Kütüphanenizdeki tüm oyunları (çalışanlar, açık başarımı olanlar, %100 tamamlananlar, başarımı olmayanlar, hariç tutulanlar ve filtrelenenler) `açılan / toplam`, ilerleme çubuğu ve durumla listeler.
+  - Steam toplu API (`GetTopAchievementsForGames`) ile arka planda yüklenen genel başarım ilerleme çubuğu ve her açılışta canlı güncelleme.
+- **Listeyi göster** artık etkin görünüme göre (oynama süresi kuyruğu veya açık başarımı olan oyunlar) uyum sağlar.
+
+### Değiştirildi
+- **🏆 Yalnızca başarımlar** modu, halihazırda %100 tamamlanmış (ve 0 başarımlı) oyunları gereksiz işçi başlatmadan otomatik atlar ve görünümü **🏆 Başarımlar** sekmesine geçirir.
+
+## [0.9.0] – 2026-12-13
+
+### Eklendi
+- Ayarlanabilir başarım hızı (hem **Yalnızca başarımlar** hem de oynama süresi modu için):
+  - **Oyun başına en fazla** (`--achievements-max`, `0 = hepsi`): tek seferde oyun başına kaç başarım açılacağını sınırlar; kilitli başarımı kalan oyunlar `achievements_done.json` içine tamamlandı olarak eklenmez.
+  - **Bekleme (sn.)** (`--achievements-delay`, `0 = anında`): her başarım arasında ayarlanan saniye kadar bekler ve ayrı zaman damgaları için her açılışta `StoreStats()` çağırır; Durdur düğmesine anında yanıt verir.
+- Ayarlar'da seçilebilir ortak **Veri klasörü** (varsayılan: `Documents\Steam Idle Automation` – Kurulum, Taşınabilir `.exe` ve kaynak kod sürümleri arasında ortak): **Belgeler (ortak)**, **Programın yanında (taşınabilir)**, **AppData** veya **Özel klasör…**, **Gözat** ve **Aç** düğmeleri ile ilk çalıştırmada otomatik veri aktarımı.
+
+### Değiştirildi
+- Küçük ekranlarda veya yüksek Windows DPI ölçeklemesinde Kaydet ve Sıfırla düğmelerine her zaman erişilebilmesi için Ayarlar sekmesi artık kaydırılabilir.
+
+## [0.8.2] – 2026-12-13
+
+### Düzeltildi
+- Başarımlar artık `SteamAPI_SteamUserStats_v011` veya `SteamUserStats()` dışa aktarmayan SDK 1.35–1.49 `steam_api64.dll` kopyalarıyla da çalışıyor: sarmalayıcı artık DLL dışa aktarımlarından tam ABI sürümünü algılayarak `SteamClient()` → `SteamAPI_ISteamClient_GetISteamUserStats` üzerinden `ISteamUserStats` arayüzünü alıyor.
+- `load_stats()` artık yalnızca sayıyı değil, kullanıcının gerçek başarım durumunun Steam'den gelmesini bekliyor; gerekirse `StoreStats()` çağrısını bir kez yeniden deniyor ve otomatik DLL aramasında düz API içermeyen çok eski DLL'leri atlıyor.
+
+## [0.8.1] – 2026-12-13
+
+### Düzeltildi
+- Windows sürüm iş akışı artık çalıştırılabilir dosya testlerini PowerShell yerine `python packaging/build.py --smoke-test` (`subprocess.run`) ile çalıştırıyor; böylece taşınabilir `.exe` ve `Setup.exe` dosyaları GitHub Releases'a güvenilir biçimde yükleniyor.
+
+## [0.8.0] – 2026-12-13
+
+### Eklendi
+- Yerel Steam istemci önbellek okuyucusu (`appcache/appinfo.vdf`, `appcache/packageinfo.vdf` ve `userdata/<id>/config/localconfig.vdf`): Steam Web API'nin atladığı ücretsiz lisansları, hiç oynanmamış veya az oynanmış oyunları ve sahip olunan uygulama/araçları gerçek yerel oynama süreleri ve başarım bilgileriyle birlikte bulur.
+- Kullanıma hazır Windows çalıştırılabilir dosyaları – Python kurulumu gerektirmez:
+  - **Taşınabilir (Portable)** (`SteamIdleAutomation-v0.8.0-portable.exe`): ayarları, ilerlemeyi ve günlüğü hemen yanına kaydeden tek bağımsız `.exe`.
+  - **Kurulum (Installer)** (`SteamIdleAutomation-v0.8.0-setup.exe`): Başlat Menüsü kısayolu, isteğe bağlı masaüstü kısayolu, kaldırıcı ve `%APPDATA%\Steam Idle Automation` içinde düzenli veri saklama sunan Inno Setup kurulumu.
+- Kurulu Steam oyunlarınızdan otomatik `steam_api64.dll` bulma (başarım destekli modern 64-bit DLL tercih edilir; programın yanına elle koyulan DLL hâlâ önceliklidir).
+- Uygulama simgesi (`assets/icon.ico`), yerel derleme betiği (`packaging/build.py`) ve GitHub Actions üzerinde otomatik Windows sürüm derlemeleri.
+
+### Değiştirildi
+- Paketlenmiş `.exe` dosyaları arka plan işçilerini `python -m steam_idle.worker` yerine `--worker` ile başlatır.
+- Günlükteki kütüphane özeti artık yalnızca kurulu olanları değil, yerel olarak bulunan tüm uygulama ve araçları sayar.
+
+## [0.7.0] – 2026-12-13
+
+### Eklendi
+- Daha fazla kaynak: ücretsiz lisanslar (`include_free_sub`), Valve'ın henüz incelemediği oyunlar, herhangi bir Steam kütüphane klasörüne kurulu tüm uygulamalar/araçlar/yazılımlar ve kendi AppID'lerin.
+- Genel bakışta filtreler: Oyunlar, Ücretsiz, Uygulamalar ve araçlar, Kendi AppID'ler ve ada göre arama. Yalnızca filtreden geçenler çalıştırılır.
+- 🔄 Yeniden yükle düğmesi; kütüphane pencere açılınca otomatik yüklenir.
+
+### Değiştirildi
+- Genel bakış her zaman tüm kütüphaneyi gösterir: tür, saat (oynanan / hedef), yüzde olarak ilerleme ve durum (çalışıyor, bekliyor, açık, bitti, hariç, filtrelendi). Çalışanlar en üstte.
+- Genel ilerleme çubuğu artık tüm kütüphaneyi kapsar (hariç tutulan ve filtrelenenler sayılmaz).
+
+### Düzeltildi
+- Kütüphane yüklenirken çıkan bir hata mesajı gösterilmek yerine pencereyi çökertebiliyordu.
+
+## [0.6.0] – 2026-12-13
+
+### Eklendi
+- “🏆 Yalnızca başarımlar” düğmesi: başarımı olan her oyunun tüm başarımlarını oyun süresi biriktirmeden açar. Her oyun yalnızca birkaç saniye açık kalır, aynı anda en fazla ayarlanan sayı kadar. Hariç tutma listesi geçerli kalır; başarımı olmayan oyunlar atlanır.
+- Ayrı ilerleme dosyası `achievements_done.json`; bitenler listesi oyun başına açılan başarımları, günlük ise turun toplamını gösterir.
+- Worker seçeneği `--achievements-only`.
+
+## [0.5.0] – 2026-12-13
+
+### Değiştirildi
+- “Şunun üzerindekileri atla” artık **hedef oyun süresi**: her oyun hedefi biraz geçene kadar çalışır (+6 dakika pay), ör. 12,5 saat oynanmış ve hedef 13 saat → 0,6 saat çalışır. “Oyun başına saat” artık bir tur için üst sınır.
+- Kuyruk hedefe en yakın oyunlarla başlar. Liste her oyunun ne kadar çalışacağını gösterir ve kalan süre tahmini her oyunun kendi süresini kullanır.
+- Üst sınır nedeniyle yarıda kalan oyun bitti sayılmaz ve sonraki turda devam eder.
+
+## [0.4.0] – 2026-12-13
+
+### Eklendi
+- Canlı genel bakış: durum, geçen süre, kalan süre ve ilerleme çubuğuyla çalışan oyunlar tablosu; çalışan, bekleyen, biten ve toplam kalan süre kartları; genel ilerleme çubuğu; “Sıradakiler” ve “Bu turda bitenler” listeleri.
+- Sekmeli modern koyu tasarım (Genel bakış, Ayarlar, Günlük).
+
+### Değiştirildi
+- Ayarlar gruplandı ve açıklandı; test AppID alanı açıkça yalnızca Test düğmesi için işaretlendi ve genel bakış, Başlat'ın tüm kütüphaneyi otomatik yüklediğini belirtiyor.
+
+## [0.3.0] – 2026-12-13
+
+### Eklendi
+- Grafik arayüz (`start.bat`): API anahtarı (gizli), SteamID64, oyun başına saat, aynı anda oyun sayısı, oynama süresi sınırı, hariç tutma listesi, başarımlar ve dil alanları; Test, Listeyi göster, Başlat, Durdur ve Tamamlananları sıfırla düğmeleri; canlı günlük ve durum satırı.
+- Oynanmış ücretsiz oyunlar dahil `IPlayerService/GetOwnedGames` ile kütüphane yükleme; yanlış anahtar veya gizli profil için anlaşılır mesajlar.
+- Tamamlanan, hariç tutulan ve uzun süre oynanan oyunları atlayan, aynı anda en fazla 32 oyunluk kuyruk; ilerleme `done.json`, ayarlar `config.json` içinde.
+- Liste görünümünde tahmini toplam süre.
+- Durdur'a basıldığında ve pencere kapatıldığında tüm oyunların düzgünce kapatılması.
+- Günlük dosyaları `steam_idle.log` (arayüz) ve `test_worker.log` (test betiği).
+
+## [0.2.0] – 2026-12-13
+
+### Eklendi
+- Arka plan işlemi `steam_idle.worker`: `steam_api64.dll` (ctypes) aracılığıyla bir oyunun AppID'si ile Steam'e kaydolur, belirlenen süre çalışır ve düzgünce kapanır.
+- Farklı SDK sürümleri için destek (`SteamAPI_InitFlat`, `SteamAPI_Init`, `SteamInternal_SteamAPI_Init`; ISteamUserStats v010–v013 ve eski erişim yolu; isteğe bağlı `RequestCurrentStats`).
+- Tüm başarımların isteğe bağlı olarak açılması (`--achievements`, varsayılan olarak kapalı).
+- Durdurma dosyası, üst işlem izleme veya Ctrl+C ile durdurma.
+- `test_worker.bat`: AppID 480 (Spacewar) ile 2 dakikalık çift tıklama testi.
+- Taklit Steam kütüphaneleriyle otomatik testler ve bir test iş akışı.
+
+## [0.1.1] – 2026-12-13
+
+### Düzeltildi
+- Sürüm iş akışı artık kodu doğrudan git ile alıyor, çünkü `actions/checkout` SHA-256 depolarını desteklemiyor.
+
+## [0.1.0] – 2026-12-13
+
+### Eklendi
+- Proje iskeleti: README, MIT lisansı, `.gitignore`, değişiklik günlüğü.
+- Otomatik sürüm ve paket iş akışı (GitHub Actions).
+- Kurulum kılavuzu ve yol haritası.
+- README ve değişiklik günlüğünün 16 dile çevirileri (`docs/i18n/`).

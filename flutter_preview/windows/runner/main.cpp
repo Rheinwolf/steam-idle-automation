@@ -2,6 +2,8 @@
 #include <flutter/flutter_view_controller.h>
 #include <windows.h>
 
+#include <string>
+
 #include "flutter_window.h"
 #include "utils.h"
 
@@ -27,7 +29,17 @@ int APIENTRY wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE prev,
   FlutterWindow window(project);
   Win32Window::Point origin(40, 40);
   Win32Window::Size size(1360, 840);
-  if (!window.Create(L"Steam Idle Automation", origin, size)) {
+  // Window title: "Steam Idle Automation v2.8.0 (Flutter/Dart)". The version
+  // comes from pubspec.yaml / --build-name (kept equal to kAppVersion).
+#if defined(FLUTTER_VERSION_MAJOR) && defined(FLUTTER_VERSION_MINOR) && defined(FLUTTER_VERSION_PATCH)
+  const std::wstring title = L"Steam Idle Automation v" +
+                             std::to_wstring(FLUTTER_VERSION_MAJOR) + L"." +
+                             std::to_wstring(FLUTTER_VERSION_MINOR) + L"." +
+                             std::to_wstring(FLUTTER_VERSION_PATCH) + L" (Flutter/Dart)";
+#else
+  const std::wstring title = L"Steam Idle Automation (Flutter/Dart)";
+#endif
+  if (!window.Create(title, origin, size)) {
     return EXIT_FAILURE;
   }
   window.SetQuitOnClose(true);

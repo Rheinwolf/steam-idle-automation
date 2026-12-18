@@ -6,7 +6,20 @@
 
 一个带图形界面的小型 Windows 工具（Python + Tkinter），它会逐个处理**你自己的** Steam 游戏库，让 Steam 为每款游戏累计游戏时长——而无需真正启动游戏。
 
-> ✅ **稳定正式版 v2.7.2 – Windows x64、macOS Apple Silicon (ARM64)、Linux x86_64 与 Linux ARM64。** 提供全 4 平台开箱即用安装包（Windows `.exe`、macOS ARM64 `.dmg`、Linux `.tar.gz` + `.deb`），支持本地/API 游戏库、游戏时长、成就（7 种排序）、带内置登录的 Free Packages 以及共享数据目录 `Documents/Steam Idle Automation`。
+> ✅ **稳定正式版 v2.8.0 – Windows x64、macOS Apple Silicon (ARM64)、Linux x86_64 与 Linux ARM64。** 提供全 4 平台开箱即用安装包（Windows `.exe`、macOS ARM64 `.dmg`、Linux `.tar.gz` + `.deb`），支持本地/API 游戏库、游戏时长、成就（7 种排序）、带内置登录的 Free Packages 以及共享数据目录 `Documents/Steam Idle Automation`。
+
+## 两个独立程序
+
+Steam Idle Automation 以 **两个独立程序** 提供，你可以分别安装、使用和更新，也可以并排安装：
+
+| | 🐍 **Python/Tkinter** | 🎯 **Flutter/Dart** |
+|---|---|---|
+| 名称 | Steam Idle Automation vX.X (Python/Tkinter) | Steam Idle Automation vX.X (Flutter/Dart) |
+| Windows | `…-Python-Tkinter-Setup.exe` / `…-Python-Tkinter-Portable.exe` | `…-Flutter-Dart-Setup.exe` / `…-Flutter-Dart-Portable.zip` |
+| macOS / Linux | `…-Python-Tkinter-macos-arm64.dmg`、`…-Python-Tkinter-linux-….tar.gz/.deb` | – |
+| 更新日志 | [CHANGELOG-Python.md](CHANGELOG-Python.md) | [CHANGELOG-Flutter.md](CHANGELOG-Flutter.md) |
+
+每个发布都以共同的版本号包含两个程序。每个程序自行检查更新，只显示自己的变化，只下载自己的 Setup。设置和进度（`文档/Steam Idle Automation`）是共享的。
 
 ## 它将具备的功能
 
