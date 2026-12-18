@@ -4,6 +4,15 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [3.0.1] – 2026-12-18
+
+### Added – Combo Setup for Windows
+- **One Setup for both programs:** the new `SteamIdleAutomation-v…-Combo-Setup.exe` installs Python/Tkinter and Flutter/Dart in one go. Each program still gets its own name, folder, Start menu entry, uninstaller and update check – the combo Setup only runs the two normal Setups one after the other, silently.
+- **Also the updater:** started again, it updates the programs that are already installed, in their existing folder and for the same user(s). The *Ready* page shows what happens, e.g. *update 3.0.0 → 3.0.1* or *new installation*.
+- **Choose:** both are ticked; untick the one you don't want. Desktop icons and *Start after installing* are optional.
+- **Every Setup is also the updater:** the Python/Tkinter and the Flutter/Dart Setup now notice an existing installation and only ask what's needed – no license, folder, Start menu or task pages again. They keep the folder, shortcuts and install mode, close the running program and show *Update 3.0.0 → 3.0.1* before updating in place. Settings and progress stay.
+- **Checked in every pull request:** a Windows test builds the combo Setup with stand-in Setups, runs it twice (install, update) and checks for two separate programs in two folders.
+
 ## [3.0.0] – 2026-12-18
 
 ### Added – Phone remote

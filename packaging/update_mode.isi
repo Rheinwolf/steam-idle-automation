@@ -1,0 +1,70 @@
+; Shared by installer.iss and installer_flutter.iss (#include).
+; Every Setup is also the updater: when the program is already installed, the
+; Setup only asks what is new (no license, folder, Start menu or task pages
+; again), keeps the folder, shortcuts and install mode (all users / current
+; user) of the existing installation, closes the running program and updates
+; it in place. The Ready page says "Update 3.0.0 → 3.0.1".
+;
+; Needs: #define UninstallKey "{xxxxxxxx-...}_is1" (the AppId with one brace).
+
+[CustomMessages]
+english.UpdateCaption=Update
+german.UpdateCaption=Update
+english.UpdateReady=The installed program will be updated in its current folder. Your settings and progress stay as they are.
+german.UpdateReady=Das installierte Programm wird in seinem bisherigen Ordner aktualisiert. Einstellungen und Fortschritt bleiben erhalten.
+english.UpdateLine=Update %1 → %2
+german.UpdateLine=Update %1 → %2
+english.UpdateSame=Reinstall %1
+german.UpdateSame=%1 neu installieren
+english.UpdateFolder=Folder:
+german.UpdateFolder=Ordner:
+
+[Code]
+var
+  InstalledVersion: String;
+  IsUpdate: Boolean;
+
+function ReadInstalledVersion(): Boolean;
+var
+  Key: String;
+begin
+  Key := 'Software\Microsoft\Windows\CurrentVersion\Uninstall\{#UninstallKey}';
+  InstalledVersion := '';
+  Result := RegQueryStringValue(HKLM64, Key, 'DisplayVersion', InstalledVersion)
+         or RegQueryStringValue(HKLM32, Key, 'DisplayVersion', InstalledVersion)
+         or RegQueryStringValue(HKCU, Key, 'DisplayVersion', InstalledVersion);
+end;
+
+procedure InitializeWizard();
+begin
+  IsUpdate := WizardForm.PrevAppDir <> '';
+  if IsUpdate then begin
+    ReadInstalledVersion();
+    WizardForm.Caption := WizardForm.Caption + ' – ' + CustomMessage('UpdateCaption');
+  end;
+end;
+
+function ShouldSkipPage(PageID: Integer): Boolean;
+begin
+  Result := IsUpdate and ((PageID = wpLicense) or (PageID = wpSelectDir) or
+            (PageID = wpSelectProgramGroup) or (PageID = wpSelectTasks));
+end;
+
+function UpdateReadyMemo(Space, NewLine, MemoUserInfoInfo, MemoDirInfo, MemoTypeInfo,
+  MemoComponentsInfo, MemoGroupInfo, MemoTasksInfo: String): String;
+begin
+  if not IsUpdate then begin
+    Result := MemoDirInfo;
+    if MemoGroupInfo <> '' then Result := Result + NewLine + NewLine + MemoGroupInfo;
+    if MemoTasksInfo <> '' then Result := Result + NewLine + NewLine + MemoTasksInfo;
+    exit;
+  end;
+  if InstalledVersion = '{#AppVersion}' then
+    Result := FmtMessage(CustomMessage('UpdateSame'), [InstalledVersion])
+  else if InstalledVersion = '' then
+    Result := FmtMessage(CustomMessage('UpdateLine'), ['?', '{#AppVersion}'])
+  else
+    Result := FmtMessage(CustomMessage('UpdateLine'), [InstalledVersion, '{#AppVersion}']);
+  Result := Result + NewLine + CustomMessage('UpdateFolder') + ' ' + WizardForm.PrevAppDir
+          + NewLine + NewLine + CustomMessage('UpdateReady');
+end;

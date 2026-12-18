@@ -4,6 +4,15 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [3.0.1] – 2026-12-18
+
+### Eklendi – Windows için birleşik Setup
+- **İki program için tek Setup:** yeni `SteamIdleAutomation-v…-Combo-Setup.exe`, Python/Tkinter ve Flutter/Dart'ı tek seferde kurar. Her program kendi adını, klasörünü, Başlat menüsü girdisini, kaldırıcısını ve güncelleme denetimini korur – birleşik Setup yalnızca iki normal Setup'ı sessizce art arda çalıştırır.
+- **Aynı zamanda güncelleyici:** yeniden çalıştırıldığında kurulu programları mevcut klasörlerinde ve aynı kullanıcı(lar) için günceller. *Hazır* sayfası ne olacağını gösterir, örn. *güncelleme 3.0.0 → 3.0.1* veya *yeni kurulum*.
+- **Seçim:** ikisi de işaretli; istemediğinin işaretini kaldır. Masaüstü simgeleri ve *Kurulumdan sonra başlat* isteğe bağlıdır.
+- **Her Setup aynı zamanda güncelleyicidir:** Python/Tkinter ve Flutter/Dart Setup'ları artık mevcut bir kurulumu tanır ve yalnızca gerekeni sorar – lisans, klasör, Başlat menüsü veya görev sayfaları yok. Klasörü, kısayolları ve kurulum kipini korur, çalışan programı kapatır ve yerinde güncellemeden önce *Güncelleme 3.0.0 → 3.0.1* gösterir. Ayarlar ve ilerleme kalır.
+- **Her pull request'te denetlenir:** bir Windows testi birleşik Setup'ı yer tutucu Setup'larla derler, iki kez çalıştırır (kurulum, güncelleme) ve iki klasörde iki ayrı programı denetler.
+
 ## [3.0.0] – 2026-12-18
 
 ### Eklendi – Telefondan uzaktan kumanda
