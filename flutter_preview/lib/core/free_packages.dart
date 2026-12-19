@@ -812,6 +812,7 @@ class FreePackagesService {
     if (d.contains('http 403')) return 'rejected';
     if (d.contains('manuell') || d.contains('manual')) return 'manual';
     if (d.contains('abgelehnt') || d.contains('rejected') || d.contains('auto-skip')) return 'rejected';
+    if (d.contains('regionssperre') || d.contains('region lock')) return 'rejected';
     if (d.contains('basisspiel') || d.contains('base game')) return 'base_game';
     if (d.contains('subid')) return 'no_free_sub';
     if (d.contains('bibliothek') || d.contains('owned') || d.contains('vorhanden')) return 'owned';

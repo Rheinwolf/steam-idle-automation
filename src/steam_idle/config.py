@@ -338,6 +338,10 @@ class Settings:
     free_sort_by: str = "achievements_desc"   # list order, same values as the Flutter app
     free_store_sort_by: str = ""              # Store scan order: "" | "Released_DESC" | "Reviews_DESC"
     free_skip_owned: bool = True
+    free_owned_from_steam: bool = True     # ask Steam (/dynamicstore/userdata) what the account owns
+    free_precheck: bool = True             # skip packages Steam would refuse (base game missing, no store page)
+    free_skip_ignored: bool = True         # leave out apps on the Steam ignore list
+    free_only_wishlist: bool = False       # only claim apps on the Steam wishlist
     free_batch_size: int = 0        # 0 = run continuously until Steam's activation limit; 1–50 = pause/pipeline checkpoint
     free_cooldown_minutes: int = 91
     # Own activation counter (rolling window). New installs: 30 per 90 minutes (Steam's real limit).
