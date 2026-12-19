@@ -1,0 +1,244 @@
+; Shared by installer.iss, installer_flutter.iss and installer_combo.iss (#include).
+;
+; "Is the program running right now?" Before anything is installed, Setup
+; looks for running copies of the program that live in the installation
+; folder (the GUI and its background workers). If it finds one, it says so
+; and offers to close it: first politely (like clicking the window's X, so
+; the program can stop its workers and save its state), and if that has not
+; worked after a few seconds, firmly (the whole process tree).
+;
+; Only copies from the installed folder count, so a Portable copy somewhere
+; else keeps running. In a silent Setup (the combo Setup runs the two normal
+; Setups silently) there is nobody to ask: the program is closed directly.
+;
+; Provides (no event functions of its own):
+;   SiaInstallDir(UninstallKey)          folder of an existing installation or ''
+;   SiaAskAndClose(Name, Dirs, Exes, Ask) True when nothing is running (any more)
+
+[CustomMessages]
+english.SiaRunningAsk=%1 is running right now.%n%nTo update it, Setup has to close it first. Games that are idling right now are stopped; your settings and progress stay saved.%n%nClose it now and continue?
+german.SiaRunningAsk=%1 läuft gerade.%n%nFür das Update muss Setup das Programm zuerst beenden. Spiele, die gerade idlen, werden dabei gestoppt; Einstellungen und Fortschritt bleiben gespeichert.%n%nJetzt beenden und weitermachen?
+english.SiaRunningFailed=%1 could not be closed.%n%nPlease close it yourself and start Setup again.
+german.SiaRunningFailed=%1 konnte nicht beendet werden.%n%nBitte schließe es selbst und starte Setup danach noch einmal.
+english.SiaRunningCancelled=Setup was cancelled. Nothing was changed.
+german.SiaRunningCancelled=Setup wurde abgebrochen. Es wurde nichts verändert.
+
+[Code]
+const
+  SiaUninstallRoot = 'Software\Microsoft\Windows\CurrentVersion\Uninstall\';
+  SiaPoliteWaitMs = 6000;
+  SiaFirmWaitMs = 5000;
+
+{ Folder of an existing installation (all users or current user), '' if none. }
+function SiaInstallDir(const UninstallKey: String): String;
+var
+  Key: String;
+begin
+  Result := '';
+  Key := SiaUninstallRoot + UninstallKey;
+  if not RegQueryStringValue(HKLM64, Key, 'InstallLocation', Result) then
+    if not RegQueryStringValue(HKLM32, Key, 'InstallLocation', Result) then
+      if not RegQueryStringValue(HKCU, Key, 'InstallLocation', Result) then
+        Result := '';
+  if Result <> '' then
+    Result := AddBackslash(Result);
+end;
+
+{ 'a,b,c' -> ['a','b','c'] (empty parts are dropped). }
+function SiaSplit(const Text: String): TArrayOfString;
+var
+  Rest, Part: String;
+  P: Integer;
+begin
+  SetArrayLength(Result, 0);
+  Rest := Text;
+  while Rest <> '' do begin
+    P := Pos(',', Rest);
+    if P = 0 then begin
+      Part := Rest;
+      Rest := '';
+    end else begin
+      Part := Copy(Rest, 1, P - 1);
+      Rest := Copy(Rest, P + 1, Length(Rest));
+    end;
+    Part := Trim(Part);
+    if Part <> '' then begin
+      SetArrayLength(Result, GetArrayLength(Result) + 1);
+      Result[GetArrayLength(Result) - 1] := Part;
+    end;
+  end;
+end;
+
+function SiaInDirs(const Path: String; const Dirs: TArrayOfString): Boolean;
+var
+  I: Integer;
+begin
+  { A path Windows does not tell us (another user's or an elevated process)
+    is treated as ours: better ask once too often than fail the update. }
+  Result := (Path = '');
+  for I := 0 to GetArrayLength(Dirs) - 1 do
+    if (Dirs[I] <> '') and (Pos(Lowercase(Dirs[I]), Lowercase(Path)) = 1) then
+      Result := True;
+end;
+
+{ Process ids (as ' 12 34 ') of running Exes that live in one of Dirs.
+  Uses WMI; Ok is False when WMI is not available. }
+function SiaFindPids(const Dirs, Exes: TArrayOfString; var Ok: Boolean): String;
+var
+  Locator, Service, Items, Item: Variant;
+  I, J: Integer;
+  Path: String;
+begin
+  Result := ' ';
+  Ok := False;
+  try
+    Locator := CreateOleObject('WbemScripting.SWbemLocator');
+    Service := Locator.ConnectServer('.', 'root\CIMV2');
+    for I := 0 to GetArrayLength(Exes) - 1 do begin
+      Items := Service.ExecQuery('SELECT ProcessId, ExecutablePath FROM Win32_Process WHERE Name = ''' + Exes[I] + '''');
+      for J := 0 to Items.Count - 1 do begin
+        Item := Items.ItemIndex(J);
+        if VarIsNull(Item.ExecutablePath) then Path := '' else Path := Item.ExecutablePath;
+        if SiaInDirs(Path, Dirs) then
+          Result := Result + IntToStr(Item.ProcessId) + ' ';
+      end;
+    end;
+    Ok := True;
+  except
+    Log('Running-program check: WMI not available: ' + GetExceptionMessage);
+  end;
+end;
+
+{ Fallback without WMI: is any of Exes running at all (any folder)? }
+function SiaTasklistFinds(const Exes: TArrayOfString): Boolean;
+var
+  I, Code: Integer;
+  OutFile: String;
+  Lines: TArrayOfString;
+  K: Integer;
+begin
+  Result := False;
+  OutFile := ExpandConstant('{tmp}\sia-tasklist.txt');
+  for I := 0 to GetArrayLength(Exes) - 1 do begin
+    DeleteFile(OutFile);
+    if Exec(ExpandConstant('{cmd}'), '/C tasklist /NH /FI "IMAGENAME eq ' + Exes[I] + '" > "' + OutFile + '"',
+            '', SW_HIDE, ewWaitUntilTerminated, Code) and LoadStringsFromFile(OutFile, Lines) then
+      for K := 0 to GetArrayLength(Lines) - 1 do
+        if Pos(Lowercase(Exes[I]), Lowercase(Lines[K])) > 0 then
+          Result := True;
+  end;
+end;
+
+{ Running copies left? Pids receives their ids (WMI) or stays ' ' (fallback). }
+function SiaRunning(const Dirs, Exes: TArrayOfString; var Pids: String; var ByName: Boolean): Boolean;
+var
+  Ok: Boolean;
+begin
+  Pids := SiaFindPids(Dirs, Exes, Ok);
+  ByName := not Ok;
+  if Ok then
+    Result := Trim(Pids) <> ''
+  else
+    Result := SiaTasklistFinds(Exes);
+end;
+
+procedure SiaTaskkill(const Args: String);
+var
+  Code: Integer;
+begin
+  Log('taskkill ' + Args);
+  Exec(ExpandConstant('{sys}\taskkill.exe'), Args, '', SW_HIDE, ewWaitUntilTerminated, Code);
+end;
+
+{ ' 12 34 ' -> '/PID 12 /PID 34' }
+function SiaPidArgs(const Pids: String): String;
+var
+  Rest, Part: String;
+  P: Integer;
+begin
+  Result := '';
+  Rest := Trim(Pids);
+  while Rest <> '' do begin
+    P := Pos(' ', Rest);
+    if P = 0 then begin
+      Part := Rest;
+      Rest := '';
+    end else begin
+      Part := Copy(Rest, 1, P - 1);
+      Rest := Trim(Copy(Rest, P + 1, Length(Rest)));
+    end;
+    if Part <> '' then Result := Result + ' /PID ' + Part;
+  end;
+end;
+
+procedure SiaKill(const Dirs, Exes: TArrayOfString; const Pids: String; ByName, Firm: Boolean);
+var
+  I: Integer;
+  Force: String;
+begin
+  if Firm then Force := '/F ' else Force := '';
+  if ByName then begin
+    for I := 0 to GetArrayLength(Exes) - 1 do
+      SiaTaskkill(Force + '/T /IM "' + Exes[I] + '"');
+  end else if Trim(Pids) <> '' then
+    SiaTaskkill(Force + '/T' + SiaPidArgs(Pids));
+end;
+
+function SiaWaitGone(const Dirs, Exes: TArrayOfString; Ms: Integer): Boolean;
+var
+  Waited: Integer;
+  Pids: String;
+  ByName: Boolean;
+begin
+  Waited := 0;
+  Result := not SiaRunning(Dirs, Exes, Pids, ByName);
+  while (not Result) and (Waited < Ms) do begin
+    Sleep(250);
+    Waited := Waited + 250;
+    Result := not SiaRunning(Dirs, Exes, Pids, ByName);
+  end;
+end;
+
+{ Polite first (WM_CLOSE: the program stops its workers and saves), firm
+  after SiaPoliteWaitMs (whole process tree). True when nothing is left. }
+function SiaCloseNow(const Dirs, Exes: TArrayOfString): Boolean;
+var
+  Pids: String;
+  ByName: Boolean;
+begin
+  Result := True;
+  if not SiaRunning(Dirs, Exes, Pids, ByName) then exit;
+  SiaKill(Dirs, Exes, Pids, ByName, False);
+  if SiaWaitGone(Dirs, Exes, SiaPoliteWaitMs) then exit;
+  if SiaRunning(Dirs, Exes, Pids, ByName) then
+    SiaKill(Dirs, Exes, Pids, ByName, True);
+  Result := SiaWaitGone(Dirs, Exes, SiaFirmWaitMs);
+end;
+
+{ The whole check: nothing running -> True. Running -> ask (if Ask), close,
+  True when it worked. False means: do not install. }
+function SiaAskAndClose(const Name: String; const Dirs, Exes: TArrayOfString; Ask: Boolean): Boolean;
+var
+  Pids: String;
+  ByName, AnyDir: Boolean;
+  I: Integer;
+begin
+  Result := True;
+  AnyDir := False;
+  for I := 0 to GetArrayLength(Dirs) - 1 do
+    if Dirs[I] <> '' then AnyDir := True;
+  { Not installed yet: nothing of ours can be running from that folder. }
+  if not AnyDir then exit;
+  if not SiaRunning(Dirs, Exes, Pids, ByName) then exit;
+  Log('Running-program check: ' + Name + ' is running (' + Trim(Pids) + ')');
+  if Ask then
+    if SuppressibleMsgBox(FmtMessage(CustomMessage('SiaRunningAsk'), [Name]),
+                          mbConfirmation, MB_YESNO, IDYES) <> IDYES then begin
+      SuppressibleMsgBox(CustomMessage('SiaRunningCancelled'), mbInformation, MB_OK, IDOK);
+      Result := False;
+      exit;
+    end;
+  Result := SiaCloseNow(Dirs, Exes);
+  if not Result then
+    SuppressibleMsgBox(FmtMessage(CustomMessage('SiaRunningFailed'), [Name]), mbError, MB_OK, IDOK);
+end;

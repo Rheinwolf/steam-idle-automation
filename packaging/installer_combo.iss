@@ -113,6 +113,8 @@ Source: "..\dist\{#PySetup}"; DestDir: "{tmp}"; DestName: "python-setup.exe"; Co
 Filename: "{code:InstalledExe|flutter}"; Description: "{cm:LaunchFlutter}"; Components: flutter; Check: ExeExists('flutter'); Flags: nowait postinstall skipifsilent
 Filename: "{code:InstalledExe|python}"; Description: "{cm:LaunchPython}"; Components: python; Check: ExeExists('python'); Flags: nowait postinstall skipifsilent unchecked
 
+#include "close_running.isi"
+
 [Code]
 const
   UninstallRoot = 'Software\Microsoft\Windows\CurrentVersion\Uninstall\';
@@ -194,8 +196,11 @@ begin
     Result := Result + ' /ALLUSERS'
   else
     Result := Result + ' /CURRENTUSER';
+  { Ticked: create/keep the shortcut. Unticked: remove it on an update. }
   if WizardIsTaskSelected('desktopicon') then
-    Result := Result + ' /MERGETASKS="desktopicon"';
+    Result := Result + ' /MERGETASKS="desktopicon"'
+  else
+    Result := Result + ' /MERGETASKS="!desktopicon"';
   Result := Result + ' /LOG="' + ExpandConstant('{%TEMP}') + '\SteamIdleAutomation-Combo-' + App + '.log"';
 end;
 
@@ -258,4 +263,39 @@ begin
   Result := Result + NewLine + CustomMessage('MemoSeparate');
   if MemoTasksInfo <> '' then
     Result := Result + NewLine + NewLine + MemoTasksInfo;
+end;
+
+{ Before the wizard: is one of the installed programs running? Offer to
+  close it (the sub-Setups would otherwise have to do it without asking). }
+<event('InitializeSetup')>
+function ComboInitializeSetup: Boolean;
+var
+  Dirs: TArrayOfString;
+begin
+  SetArrayLength(Dirs, 2);
+  Dirs[0] := SiaInstallDir('{#PyAppId}_is1');
+  Dirs[1] := SiaInstallDir('{#FlutterAppId}_is1');
+  Result := SiaAskAndClose('Steam Idle Automation', Dirs,
+                           SiaSplit('{#PyExe},{#FlutterExe},steam_worker.exe'), not WizardSilent);
+end;
+
+function ShortcutOnDesktop(const Name: String): Boolean;
+begin
+  Result := FileExists(ExpandConstant('{userdesktop}\') + Name + '.lnk') or
+            FileExists(ExpandConstant('{commondesktop}\') + Name + '.lnk');
+end;
+
+var
+  ComboTasksPrepared: Boolean;
+
+{ The desktop checkbox starts ticked when a program's shortcut is on the
+  desktop right now, so an update keeps it unless the user unticks it. }
+<event('CurPageChanged')>
+procedure ComboCurPageChanged(CurPageID: Integer);
+begin
+  if (CurPageID <> wpSelectTasks) or ComboTasksPrepared or WizardSilent then exit;
+  ComboTasksPrepared := True;
+  if ShortcutOnDesktop('Steam Idle Automation (Python-Tkinter)') or
+     ShortcutOnDesktop('Steam Idle Automation (Flutter-Dart)') then
+    WizardSelectTasks('desktopicon');
 end;

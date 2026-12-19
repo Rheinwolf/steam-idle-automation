@@ -4,6 +4,14 @@
 
 Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [3.4.2] – 2026-12-19
+
+### Zmieniono – Sprytniejszy Setup, opcjonalnie nowy wygląd
+- **Uruchomiony program jest najpierw zamykany:** przed instalacją Setup Windows sprawdza, czy program działa z folderu instalacji, i pyta, czy go zamknąć. Najpierw zamyka go łagodnie (jak kliknięcie X, by idlowanie zatrzymało się czysto), a siłą, jeśli po 6 sekundach nadal działa. Kopie Portable w innych miejscach działają dalej.
+- **Skrót na pulpicie przy aktualizacji:** aktualizacja pokazuje teraz pole *Zachowaj skrót na pulpicie*, zaznaczone, gdy skrót jest na pulpicie. Odznacz je, a skrót zostanie usunięty. Setup combo robi to samo dla obu programów.
+- **Design Alpha:** dodatkowy Setup `…-Setup-Design-Alpha.exe` w nowym ciemnym wyglądzie (obraz tła, strona powitalna, płynne pojawianie się, animacja podczas instalacji). Instaluje dokładnie ten sam program.
+- **Testy:** 5 nowych testów Setupu (`test_combo_installer.py`), łącznie 492; próbne uruchomienie na Windows sprawdza teraz też zamykanie i skrót.
+
 ## [3.4.1] – 2026-12-19
 
 ### Zmieniono – Jasny powód dla każdego tytułu bez darmowej licencji

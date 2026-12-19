@@ -4,6 +4,14 @@
 
 Entrambi i programmi condividono lo stesso numero di versione e vengono pubblicati insieme. Una versione assente qui non contiene modifiche a questo programma.
 
+## [3.4.2] – 2026-12-19
+
+### Modificato – Setup più furbo, nuovo look opzionale
+- **Il programma in esecuzione viene chiuso prima:** prima di installare, il Setup di Windows controlla se il programma è in esecuzione dalla sua cartella di installazione e chiede se chiuderlo. Prima lo chiude con delicatezza (come cliccando sulla X, così l'idle si ferma in modo pulito), poi con la forza se dopo 6 secondi è ancora aperto. Le copie Portable altrove continuano a funzionare.
+- **Collegamento sul desktop durante l'aggiornamento:** un aggiornamento mostra ora la casella *Mantieni il collegamento sul desktop*, spuntata se il collegamento è sul tuo desktop. Togli la spunta e il collegamento viene eliminato. Il Setup combinato fa lo stesso per entrambi i programmi.
+- **Design Alpha:** un Setup aggiuntivo `…-Setup-Design-Alpha.exe` con un nuovo look scuro (immagine di sfondo, pagina di benvenuto, dissolvenza, animazione durante l'installazione). Installa esattamente lo stesso programma.
+- **Test:** 5 nuovi test del Setup (`test_combo_installer.py`), 492 in totale; la prova a secco su Windows controlla anche la chiusura e il collegamento.
+
 ## [3.4.1] – 2026-12-19
 
 ### Modificato – Un motivo chiaro per ogni titolo senza licenza gratuita

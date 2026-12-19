@@ -4,6 +4,14 @@
 
 Beide programma's delen één versienummer en verschijnen in dezelfde release. Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [3.4.2] – 2026-12-19
+
+### Gewijzigd – Slimmere Setup, optioneel nieuwe look
+- **Draaiend programma wordt eerst gesloten:** vóór de installatie controleert de Windows-Setup of het programma vanuit zijn installatiemap draait en vraagt of het gesloten moet worden. Eerst netjes (zoals met het kruisje, zodat het idlen schoon stopt), en geforceerd als het na 6 seconden nog draait. Portable-kopieën elders blijven draaien.
+- **Bureaubladsnelkoppeling bij een update:** een update toont nu het vakje *Bureaubladsnelkoppeling behouden*, aangevinkt als de snelkoppeling op je bureaublad staat. Vink het uit en de snelkoppeling wordt verwijderd. De combo-Setup doet hetzelfde voor beide programma's.
+- **Design Alpha:** een extra Setup `…-Setup-Design-Alpha.exe` in een nieuwe donkere look (achtergrondafbeelding, welkomstpagina, invloeien, animatie tijdens het installeren). Hij installeert precies hetzelfde programma.
+- **Tests:** de Windows-proefrun controleert nu ook het sluiten en de snelkoppeling; 181 Flutter-tests.
+
 ## [3.4.1] – 2026-12-19
 
 ### Gewijzigd – Een duidelijke reden voor elke titel zonder gratis licentie

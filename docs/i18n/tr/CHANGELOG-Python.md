@@ -4,6 +4,14 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [3.4.2] – 2026-12-19
+
+### Değiştirildi – Daha akıllı Setup, isteğe bağlı yeni görünüm
+- **Çalışan program önce kapatılır:** Windows Setup kurulumdan önce programın kurulum klasöründen çalışıp çalışmadığını kontrol eder ve kapatılıp kapatılmayacağını sorar. Önce nazikçe kapatır (X'e tıklamak gibi, böylece idle temiz şekilde durur), 6 saniye sonra hâlâ çalışıyorsa zorla kapatır. Başka yerlerdeki Portable kopyalar çalışmaya devam eder.
+- **Güncellemede masaüstü kısayolu:** güncelleme artık *Masaüstü kısayolunu koru* kutusunu gösterir; kısayol masaüstündeyse işaretlidir. İşareti kaldırırsanız kısayol silinir. Combo Setup aynısını iki program için yapar.
+- **Design Alpha:** yeni koyu görünümlü ek bir Setup `…-Setup-Design-Alpha.exe` (arka plan resmi, karşılama sayfası, yumuşak açılış, kurulum sırasında animasyon). Tamamen aynı programı kurar.
+- **Testler:** 5 yeni Setup testi (`test_combo_installer.py`), toplam 492; Windows deneme çalıştırması artık kapatmayı ve kısayolu da kontrol ediyor.
+
 ## [3.4.1] – 2026-12-19
 
 ### Değiştirildi – Ücretsiz lisansı olmayan her oyun için açık bir neden
