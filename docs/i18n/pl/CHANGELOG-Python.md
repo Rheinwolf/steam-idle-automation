@@ -4,6 +4,13 @@
 
 Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [3.1.9] – 2026-12-19
+
+### Dodano – Lista życzeń i alarm promocji
+- **Lista życzeń:** nowy przycisk *Lista życzeń …* na karcie Free Packages pokazuje twoją listę życzeń Steam z dzisiejszymi cenami, rabatami i końcem każdej promocji – największy rabat na górze. Dwuklik otwiera stronę sklepu.
+- **Alarm promocji:** ustaw minimalny rabat (domyślnie 50 %) i/lub limit ceny oraz co ile sprawdzać (godziny, 0 = wyłączone). Nowe promocje trafiają do dziennika raz na cenę; gdy promocja się kończy, gra jest zapominana, więc następna zostanie znów zgłoszona (`wishlist_alerts.json`). Działa bez logowania Free Packages – lista musi być publiczna albo trzeba wpisać klucz Web API.
+- **Testy:** 8 nowych testów (`test_wishlist.py`), łącznie 326.
+
 ## [3.1.8] – 2026-12-19
 
 ### Dodano – Aktywacja wielu kluczy Steam naraz

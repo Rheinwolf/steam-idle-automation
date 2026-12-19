@@ -4,6 +4,13 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [3.1.9] – 2026-12-19
+
+### Eklendi – İstek listesi ve indirim alarmı
+- **İstek listesi:** Free Packages sekmesindeki yeni *İstek listesi …* düğmesi Steam istek listenizi bugünkü fiyatlar, indirimler ve her indirimin bitiş zamanıyla gösterir – en büyük indirim önce. Çift tıklama mağaza sayfasını açar.
+- **İndirim alarmı:** en düşük indirimi (varsayılan %50) ve/veya bir fiyat sınırını ve kontrol sıklığını (saat, 0 = kapalı) ayarlayın. Yeni indirimler her fiyat için bir kez günlüğe yazılır; indirim bitince oyun unutulur, böylece bir sonraki yeniden bildirilir (`wishlist_alerts.json`). Free Packages girişi olmadan çalışır – liste herkese açık olmalı ya da bir Web API anahtarı girilmeli.
+- **Testler:** 5 yeni test (`wishlist_test.dart`), toplam 124.
+
 ## [3.1.8] – 2026-12-19
 
 ### Eklendi – Çok sayıda Steam anahtarını tek seferde etkinleştirme

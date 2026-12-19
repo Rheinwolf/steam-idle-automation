@@ -4,6 +4,13 @@
 
 Les deux programmes partagent un même numéro de version et sont publiés ensemble. Une version absente ici ne contient aucune modification de ce programme.
 
+## [3.1.9] – 2026-12-19
+
+### Ajouté – Liste de souhaits et alerte promo
+- **Liste de souhaits :** un nouveau bouton *Liste de souhaits …* dans l'onglet Free Packages affiche votre liste de souhaits Steam avec les prix du jour, les réductions et la fin de chaque promo – la plus forte réduction en premier. Un double-clic ouvre la page du magasin.
+- **Alerte promo :** réglez une réduction minimale (50 % par défaut) et/ou un prix limite, et la fréquence de vérification (heures, 0 = désactivé). Les nouvelles promos sont écrites une fois par prix dans le journal ; quand une promo se termine, le jeu est oublié pour que la suivante soit signalée (`wishlist_alerts.json`). Fonctionne sans la connexion Free Packages – la liste doit être publique, ou une clé Web API saisie.
+- **Tests :** 8 nouveaux tests (`test_wishlist.py`), 326 au total.
+
 ## [3.1.8] – 2026-12-19
 
 ### Ajouté – Activer plusieurs clés Steam d'un coup

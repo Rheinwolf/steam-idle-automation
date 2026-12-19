@@ -63,6 +63,10 @@ class AppConfig {
     this.pauseWhenPlaying = true,
     this.pauseIgnore = const {},
     this.steamLibrary = 'auto',
+    this.wishlistCheckHours = 0,
+    this.wishlistMinDiscount = 50,
+    this.wishlistMaxPrice = 0.0,
+    this.wishlistCountry = '',
     this.refundGuard = true,
     this.refundGuardDays = 14,
     this.refundGuardHours = 2.0,
@@ -184,6 +188,12 @@ class AppConfig {
 
   /// #17: `auto` = a game's steam_api64.dll, else Steam's own steamclient64.dll; `steamclient` = always Steam's own.
   final String steamLibrary;
+
+  /// E: wishlist deal alarm – check every N hours (0 = off), report from this discount (%) or price.
+  final int wishlistCheckHours;
+  final int wishlistMinDiscount;
+  final double wishlistMaxPrice;
+  final String wishlistCountry;
   final bool refundGuard;
   final int refundGuardDays;
   final double refundGuardHours;
@@ -478,6 +488,12 @@ class ConfigStore {
             pauseWhenPlaying: raw['pause_when_playing'] != false,
             pauseIgnore: _parseIntList(raw['pause_ignore']).toSet(),
             steamLibrary: raw['steam_library'] == 'steamclient' ? 'steamclient' : 'auto',
+            wishlistCheckHours: _toInt(raw['wishlist_check_hours'], 0).clamp(0, 168),
+            wishlistMinDiscount: _toInt(raw['wishlist_min_discount'], 50).clamp(0, 100),
+            wishlistMaxPrice: _toDouble(raw['wishlist_max_price'], 0.0).clamp(0.0, 100000.0),
+            wishlistCountry: RegExp(r'^[A-Z]{2}$').hasMatch('${raw['wishlist_country'] ?? ''}'.trim().toUpperCase())
+                ? '${raw['wishlist_country']}'.trim().toUpperCase()
+                : '',
             refundGuard: raw['refund_guard'] != false,
             refundGuardDays: _toInt(raw['refund_guard_days'], 14).clamp(1, 60),
             refundGuardHours: _toDouble(raw['refund_guard_hours'], 2.0).clamp(0.5, 24.0),
