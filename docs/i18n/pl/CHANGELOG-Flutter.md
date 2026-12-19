@@ -4,7 +4,7 @@
 
 Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
-## [3.1.4] – 2026-12-19
+## [3.1.5] – 2026-12-19
 
 ### Dodano – Farmienie kart kolekcjonerskich
 - **Farmienie kart kolekcjonerskich:** nowy przycisk *Karty kolekcjonerskie* w widoku Czas gry czyta twoją stronę odznak na steamcommunity.com (z logowaniem z zakładki Free Packages) i pokazuje każdą grę, która ma jeszcze karty do zdobycia – najpierw te z najmniejszą liczbą.

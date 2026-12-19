@@ -4,7 +4,7 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
-## [3.1.4] – 2026-12-19
+## [3.1.5] – 2026-12-19
 
 ### Added – Farm trading cards
 - **Farm trading cards:** a new button *Trading cards* in the Playtime view reads your badges page on steamcommunity.com (with the login from the Free Packages tab) and lists every game that still has card drops left, fewest drops first.

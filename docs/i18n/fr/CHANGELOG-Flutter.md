@@ -4,7 +4,7 @@
 
 Les deux programmes partagent un même numéro de version et sont publiés ensemble. Une version absente ici ne contient aucune modification de ce programme.
 
-## [3.1.4] – 2026-12-19
+## [3.1.5] – 2026-12-19
 
 ### Ajouté – Farmer les cartes à collectionner
 - **Farmer les cartes à collectionner :** un nouveau bouton *Cartes à collectionner* dans la vue Temps de jeu lit ta page de badges sur steamcommunity.com (avec la connexion de l'onglet Free Packages) et liste chaque jeu qui a encore des cartes à obtenir, ceux qui en ont le moins en premier.

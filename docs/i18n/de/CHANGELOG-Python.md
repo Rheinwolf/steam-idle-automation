@@ -4,7 +4,7 @@
 
 Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Release. Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
-## [3.1.4] – 2026-12-19
+## [3.1.5] – 2026-12-19
 
 ### Neu – Sammelkarten farmen
 - **Sammelkarten farmen:** Ein neuer Knopf *Sammelkarten* in der Spielzeit-Ansicht liest deine Abzeichen-Seite auf steamcommunity.com (mit dem Login aus dem Reiter Free Packages) und listet jedes Spiel, das noch Karten-Drops übrig hat – die mit den wenigsten zuerst.

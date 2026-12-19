@@ -4,7 +4,7 @@
 
 Entrambi i programmi condividono lo stesso numero di versione e vengono pubblicati insieme. Una versione assente qui non contiene modifiche a questo programma.
 
-## [3.1.4] – 2026-12-19
+## [3.1.5] – 2026-12-19
 
 ### Aggiunto – Farmare le carte collezionabili
 - **Farmare le carte collezionabili:** un nuovo pulsante *Carte collezionabili* nella vista Tempo di gioco legge la tua pagina delle medaglie su steamcommunity.com (con l'accesso della scheda Free Packages) ed elenca ogni gioco che ha ancora carte da ottenere, prima quelli con meno carte.

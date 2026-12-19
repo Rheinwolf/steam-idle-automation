@@ -4,7 +4,7 @@
 
 Ambos programas comparten un mismo número de versión y se publican juntos. Una versión que falta aquí no contiene cambios en este programa.
 
-## [3.1.4] – 2026-12-19
+## [3.1.5] – 2026-12-19
 
 ### Añadido – Farmear cromos
 - **Farmear cromos:** un nuevo botón *Cromos* en la vista Tiempo de juego lee tu página de insignias en steamcommunity.com (con el inicio de sesión de la pestaña Free Packages) y muestra cada juego que aún tiene cromos por obtener, primero los que tienen menos.

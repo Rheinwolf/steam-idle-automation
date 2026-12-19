@@ -4,7 +4,7 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
-## [3.1.4] – 2026-12-19
+## [3.1.5] – 2026-12-19
 
 ### Eklendi – Koleksiyon kartı kasma
 - **Koleksiyon kartı kasma:** Oynama süresi görünümündeki yeni *Koleksiyon kartları* düğmesi steamcommunity.com'daki rozet sayfanı (Free Packages sekmesindeki girişle) okur ve hâlâ kart düşecek her oyunu listeler; en az kartı kalanlar önce.
