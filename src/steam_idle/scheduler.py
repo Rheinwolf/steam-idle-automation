@@ -36,7 +36,7 @@ from .config import (
     save_done,
 )
 from .debug_log import LVL_DEBUG, LVL_INFO, LVL_WARN, dlog_debug, dlog_error, dlog_info, dlog_warn, get_logger, is_debug_all
-from . import refund_guard
+from . import price_target, refund_guard
 from .library import Game
 from .steamworks import environment_for
 
@@ -58,6 +58,27 @@ SKIP_PLAYTIME = "playtime"
 SKIP_NO_STATS = "no_stats"
 SKIP_FILTERED = "filtered"
 SKIP_REFUND = "refund"
+SKIP_NO_PRICE = "no_price"
+
+
+def price_mode(settings: Settings) -> bool:
+    """True when each game's target comes from its price ("price per hour" goal)."""
+    return price_target.normalize_mode(getattr(settings, "target_mode", "hours")) == price_target.TARGET_PRICE
+
+
+def game_target(appid: int, settings: Settings) -> float:
+    """Target playtime of one game in hours; ``0`` = no target.
+
+    In price mode the target is computed per game from its price; a game without
+    a price (free, not sold, not loaded yet) has no target there and is not idled.
+    """
+    if price_mode(settings):
+        return price_target.target_for(appid) or 0.0
+    return max(0.0, float(settings.skip_above_hours or 0.0))
+
+
+def lacks_price(game: Game, settings: Settings) -> bool:
+    return price_mode(settings) and not price_target.target_for(game.appid)
 
 
 def passes_filter(game: Game, settings: Settings) -> bool:
@@ -75,7 +96,7 @@ class Selection:
     todo: list[Game] = field(default_factory=list)
     skipped: dict[str, list[Game]] = field(default_factory=lambda: {
         SKIP_DONE: [], SKIP_EXCLUDED: [], SKIP_PLAYTIME: [], SKIP_FILTERED: [], SKIP_NO_STATS: [],
-        SKIP_REFUND: []})
+        SKIP_REFUND: [], SKIP_NO_PRICE: []})
 
     def estimated_hours(self, settings: Settings) -> float:
         """How long the whole queue takes when every free slot takes the next game."""
@@ -94,8 +115,9 @@ def run_seconds(game: Game, settings: Settings) -> float:
     * Both ``0``: endless mode (``0.0`` seconds sentinel) until stopped manually.
     """
     limit = settings.hours_per_game
-    if settings.skip_above_hours > 0:
-        needed = settings.skip_above_hours - game.playtime_hours + TARGET_BUFFER_HOURS
+    target = game_target(game.appid, settings)
+    if target > 0:
+        needed = target - game.playtime_hours + TARGET_BUFFER_HOURS
         hours = min(limit, needed) if limit > 0 else needed
         return max(60.0, hours * 3600)
     if limit > 0:
@@ -105,15 +127,16 @@ def run_seconds(game: Game, settings: Settings) -> float:
 
 def reaches_target(game: Game, settings: Settings) -> bool:
     """False when ``hours_per_game`` cuts the run short or both limits are off (endless)."""
-    if settings.skip_above_hours <= 0:
+    target = game_target(game.appid, settings)
+    if target <= 0:
         return settings.hours_per_game > 0
     if settings.hours_per_game <= 0:
         return True
-    return settings.skip_above_hours - game.playtime_hours + TARGET_BUFFER_HOURS <= settings.hours_per_game
+    return target - game.playtime_hours + TARGET_BUFFER_HOURS <= settings.hours_per_game
 
 
 def is_endless_mode(settings: Settings) -> bool:
-    return settings.hours_per_game <= 0 and settings.skip_above_hours <= 0
+    return settings.hours_per_game <= 0 and settings.skip_above_hours <= 0 and not price_mode(settings)
 
 
 class SteamSlotPool:
@@ -163,6 +186,8 @@ def select_games(games: Iterable[Game], done: set[int], settings: Settings,
             selection.skipped[SKIP_DONE].append(game)
         elif game.appid in excluded:
             selection.skipped[SKIP_EXCLUDED].append(game)
+        elif lacks_price(game, settings):
+            selection.skipped[SKIP_NO_PRICE].append(game)
         elif at_target(game, settings):
             selection.skipped[SKIP_PLAYTIME].append(game)
         elif refund_guard.is_held(game.appid):
@@ -183,12 +208,13 @@ def playtime_decides(settings: Settings) -> bool:
     Steam still reports less than the target. It would show as "open" in the table but
     be skipped silently at the start. With a target, only ``at_target`` counts.
     """
-    return settings.skip_above_hours > 0
+    return settings.skip_above_hours > 0 or price_mode(settings)
 
 
 def at_target(game: Game, settings: Settings) -> bool:
     """True when the game already has the target playtime (nothing left to idle)."""
-    return settings.skip_above_hours > 0 and game.playtime_hours >= settings.skip_above_hours
+    target = game_target(game.appid, settings)
+    return target > 0 and game.playtime_hours >= target
 
 
 def playtime_sort_key(appid: int, name: str, played_hours: float, settings: Settings,
@@ -209,7 +235,7 @@ def playtime_sort_key(appid: int, name: str, played_hours: float, settings: Sett
         seed = 0 if random_seed is None else int(random_seed)
         digest = hashlib.blake2b(f"pt:{seed}:{appid}".encode("ascii"), digest_size=8).digest()
         return (digest, appid)
-    target = settings.skip_above_hours
+    target = game_target(appid, settings)
     left = max(0.0, target - played_hours) if target > 0 else played_hours
     if mode == PT_ORDER_MOST_LEFT:
         return (-left, low, appid)
@@ -747,7 +773,7 @@ class Scheduler:
                 self.pending = [games_by_id.get(g.appid, g) for g in self.pending]
             keep = []
             for g in self.pending:
-                (dropped if at_target(g, self.settings) else keep).append(g)
+                (dropped if (at_target(g, self.settings) or lacks_price(g, self.settings)) else keep).append(g)
             self.pending = keep
             self._sort_playtime_pending()
             if dropped:
@@ -947,7 +973,7 @@ class Scheduler:
                     continue
                 self.pending.pop(idx)
                 if (self.mode == MODE_IDLE and self.fixed_seconds is None
-                        and at_target(game, self.settings)):
+                        and (at_target(game, self.settings) or lacks_price(game, self.settings))):
                     # Never start a game that already has the target playtime.
                     if self.slot_pool is not None:
                         self.slot_pool.release(game.appid)

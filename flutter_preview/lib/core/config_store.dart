@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'collections_tidy.dart';
 import 'credential_store.dart';
+import 'price_target.dart';
 
 /// Shared settings & progress store 100 % compatible with v1.x's
 /// `Documents/Steam Idle Automation/config.json` (+ all new Flutter/Dart v2.2 settings).
@@ -78,6 +79,12 @@ class AppConfig {
     this.wishlistMaxPrice = 0.0,
     this.wishlistCountry = '',
     this.refundGuard = true,
+    this.targetMode = 'hours',
+    this.priceSource = 'regular',
+    this.priceGoal = 0.0,
+    this.priceMaxHours = 0.0,
+    this.priceCountry = 'DE',
+    this.itadKey = '',
     this.refundGuardDays = 14,
     this.refundGuardHours = 2.0,
     this.freeSortBy = 'achievements_desc',
@@ -220,6 +227,15 @@ class AppConfig {
   final double wishlistMaxPrice;
   final String wishlistCountry;
   final bool refundGuard;
+
+  /// Price-per-hour target (`price_target.py`): mode hours|price, price source,
+  /// goal per hour, upper limit in hours (0 = none), store country, own ITAD key.
+  final String targetMode;
+  final String priceSource;
+  final double priceGoal;
+  final double priceMaxHours;
+  final String priceCountry;
+  final String itadKey;
   final int refundGuardDays;
   final double refundGuardHours;
   final String freeSortBy;
@@ -533,6 +549,14 @@ class ConfigStore {
                 ? '${raw['wishlist_country']}'.trim().toUpperCase()
                 : '',
             refundGuard: raw['refund_guard'] != false,
+            targetMode: PriceTarget.normalizeMode(raw['target_mode']),
+            priceSource: PriceTarget.normalizeSource(raw['price_source']),
+            priceGoal: _toDouble(raw['price_goal'], 0.0).clamp(0.0, 100.0),
+            priceMaxHours: _toDouble(raw['price_max_hours'], 0.0).clamp(0.0, 1000000.0),
+            priceCountry: RegExp(r'^[A-Z]{2}$').hasMatch('${raw['price_country'] ?? ''}'.trim().toUpperCase())
+                ? '${raw['price_country']}'.trim().toUpperCase()
+                : 'DE',
+            itadKey: '${raw['itad_key'] ?? ''}'.trim(),
             refundGuardDays: _toInt(raw['refund_guard_days'], 14).clamp(1, 60),
             refundGuardHours: _toDouble(raw['refund_guard_hours'], 2.0).clamp(0.5, 24.0),
             freeSortBy: (raw['free_sort_by'] ?? 'achievements_desc').toString(),

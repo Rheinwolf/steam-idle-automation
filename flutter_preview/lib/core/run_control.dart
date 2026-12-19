@@ -4,6 +4,7 @@ import '../models.dart';
 import 'config_store.dart';
 import 'eta.dart';
 import 'l10n.dart';
+import 'price_target.dart';
 import 'refund_guard.dart';
 
 /// What the playtime queue should do once it finds no more free work.
@@ -28,7 +29,8 @@ class RunControl {
   /// "least left first" means "least played first" like in the Python app.
   static double playtimeLeftHours(PreviewGame g, AppConfig cfg) {
     final played = g.playtimeMinutes / 60.0;
-    if (cfg.skipAboveHours > 0) return math.max(0.0, cfg.skipAboveHours - played);
+    final target = PriceTarget.targetHoursFor(g.appid, cfg);
+    if (target > 0) return math.max(0.0, target - played);
     return played;
   }
 
@@ -92,7 +94,11 @@ class RunControl {
   }) {
     if (room <= 0) return const [];
     final queued = games
-        .where((g) => g.state == GameRunState.queued && !isRunning(g.appid) && !RefundGuard.isHeld(g.appid))
+        .where((g) =>
+            g.state == GameRunState.queued &&
+            !isRunning(g.appid) &&
+            !RefundGuard.isHeld(g.appid) &&
+            (cfg == null || !PriceTarget.lacksPrice(g.appid, cfg)))
         .toList();
     if (cfg != null) {
       queued.sort((a, b) => comparePlaytime(a, b, cfg, order, seed: seed));
@@ -128,6 +134,10 @@ class RunControl {
   /// run or the other app, must not hide a game that is still below the
   /// target). Without a target the saved done list is used.
   static bool isPlaytimeDone(Set<int> doneIds, int appid, double playtimeMinutes, AppConfig cfg) {
+    if (PriceTarget.isPriceMode(cfg)) {
+      final target = PriceTarget.targetHoursFor(appid, cfg);
+      return target > 0 && playtimeMinutes >= target * 60.0;
+    }
     if (cfg.skipAboveHours > 0) return playtimeMinutes >= cfg.skipAboveHours * 60.0;
     return doneIds.contains(appid);
   }

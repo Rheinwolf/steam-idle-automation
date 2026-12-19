@@ -5,6 +5,7 @@ import 'dart:math' as math;
 import '../models.dart';
 import 'config_store.dart';
 import 'debug_log.dart';
+import 'price_target.dart';
 import 'run_control.dart';
 import 'vdf_reader.dart';
 import 'ach_schema.dart';
@@ -95,7 +96,7 @@ class SteamLibraryService {
             appid: aid,
             name: meta.name,
             playtimeMinutes: pt,
-            targetMinutes: cfg.targetMinutes,
+            targetMinutes: PriceTarget.targetMinutesFor(aid, cfg),
             achUnlocked: 0,
             achTotal: -1,
             isFree: true,
@@ -123,7 +124,7 @@ class SteamLibraryService {
           appid: aid,
           name: 'Extra App $aid',
           playtimeMinutes: 0,
-          targetMinutes: cfg.targetMinutes,
+          targetMinutes: PriceTarget.targetMinutesFor(aid, cfg),
           achUnlocked: 0,
           achTotal: -1,
           state: cfg.excluded.contains(aid)
@@ -187,7 +188,6 @@ class SteamLibraryService {
       final rawGames = response['games'];
       if (rawGames is! List) return [];
 
-      final targetMin = cfg.targetMinutes;
       final out = <PreviewGame>[];
       for (final item in rawGames) {
         if (item is! Map) continue;
@@ -207,7 +207,7 @@ class SteamLibraryService {
           appid: appid,
           name: name.isEmpty ? 'App $appid' : name,
           playtimeMinutes: playtime,
-          targetMinutes: targetMin,
+          targetMinutes: PriceTarget.targetMinutesFor(appid, cfg),
           achUnlocked: 0,
           achTotal: hasStats ? -1 : 0,
           state: isExcluded
@@ -287,7 +287,7 @@ class SteamLibraryService {
             appid: appid,
             name: name,
             playtimeMinutes: 0,
-            targetMinutes: cfg.targetMinutes,
+            targetMinutes: PriceTarget.targetMinutesFor(appid, cfg),
             achUnlocked: 0,
             achTotal: -1,
             state: isExcluded
