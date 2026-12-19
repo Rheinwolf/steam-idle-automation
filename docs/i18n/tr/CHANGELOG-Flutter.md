@@ -4,6 +4,13 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [3.3.2] – 2026-12-19
+
+### Belgeler – Eksiksiz wiki
+- **17 dilde 12 wiki sayfası:** kurulum, başlarken, oyun süresi, başarımlar, Free Packages, ek araçlar, telefon kumandası, ayarlar başvurusu (her ayar varsayılan değeriyle), veri ve gizlilik, SSS ve sorun giderme, geliştirici kılavuzu.
+- **Her zaman güncel:** bir özellik veya ayardaki her değişiklik wiki'yi aynı pull request'te günceller; yeni bir test (`tests/test_wiki.py`) her sayfanın tüm dillerde var olduğunu ve wiki bağlantılarının çalıştığını kontrol eder.
+- **Programın kendisinde hiçbir şey değişmez.**
+
 ## [3.3.0] – 2026-12-19
 
 ### Belgeler – Topluluk standartları ve wiki
