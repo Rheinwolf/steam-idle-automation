@@ -134,7 +134,8 @@ begin
     Name := Copy(Name, Length(App) + 1, Length(Name));
   DesignCopied := DesignCopied + 1;
   DesignLog.Items.Add(Name);
-  DesignLog.TopIndex := DesignLog.Items.Count - 1;
+  { LB_SETTOPINDEX: keep the newest file in view }
+  SendMessage(DesignLog.Handle, $0197, DesignLog.Items.Count - 1, 0);
   if DesignCopied = 1 then
     DesignLogCount.Caption := CustomMessage('DesignCopiedOne')
   else
