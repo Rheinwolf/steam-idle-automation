@@ -1,12 +1,47 @@
-# Steam Idle Automation – विकि
+# Steam Idle Automation – विकी
 
-Steam Idle Automation आपकी **अपनी** Steam लाइब्रेरी के लिए खेल का समय जोड़ता है, उपलब्धियाँ अनलॉक करता है (वैकल्पिक, डिफ़ॉल्ट रूप से बंद) और मुफ़्त पैकेज लेता है – असली गेम शुरू किए बिना। इसमें दो डेस्कटॉप प्रोग्राम (Python/Tkinter और Flutter/Dart) और एक फ़ोन ऐप है।
+> 🌍 **भाषाएँ:** [English](Home) · [Deutsch](de-Home) · [Français](fr-Home) · [Español](es-Home) · [Italiano](it-Home) · [Português (BR)](pt-BR-Home) · [Nederlands](nl-Home) · [Polski](pl-Home) · [Русский](ru-Home) · [Українська](uk-Home) · [Türkçe](tr-Home) · [日本語](ja-Home) · [简体中文](zh-CN-Home) · [繁體中文](zh-TW-Home) · [한국어](ko-Home) · [العربية](ar-Home) · **हिन्दी**
 
-## पेज
-- [इंस्टॉलेशन और पहली शुरुआत](hi-Installation)
-- [अक्सर पूछे जाने वाले सवाल](hi-FAQ)
+Steam Idle Automation **आपकी अपनी** Steam लाइब्रेरी में घूमता है: खेलने का समय जमा करता है, चाहें तो उपलब्धियाँ अनलॉक करता है, मुफ़्त Steam पैकेज लेता है और ट्रेडिंग कार्ड इकट्ठा करता है – असली गेम चलाए बिना। Steam को बस एक छोटी, अदृश्य सहायक प्रक्रिया दिखती है जो गेम "बनी" रहती है।
+
+एक शिष्ट बॉडी-डबल की कल्पना कीजिए: वह गेम की कुर्सी पर बैठता है ताकि घड़ी चलती रहे, पर गेम को कभी छूता नहीं।
+
+## मुझे कौन-सा पेज चाहिए?
+
+| मैं चाहता/चाहती हूँ … | पेज |
+|---|---|
+| प्रोग्राम डाउनलोड और इंस्टॉल करना | [इंस्टॉलेशन](hi-Installation) |
+| पहली बार शुरू करना | [शुरुआत](hi-Getting-Started) |
+| खेलने का समय जमा करना | [खेलने का समय](hi-Playtime) |
+| उपलब्धियाँ अनलॉक करना | [उपलब्धियाँ](hi-Achievements) |
+| मुफ़्त गेम और लाइसेंस लेना | [Free Packages](hi-Free-Packages) |
+| कार्ड, विशलिस्ट, कुंजियाँ, सेवगेम, डिस्क स्पेस … इस्तेमाल करना | [अतिरिक्त टूल](hi-Extra-Tools) |
+| फ़ोन से PC चलाना | [फ़ोन रिमोट](hi-Phone-Remote) |
+| कोई एक सेटिंग देखना | [सेटिंग्स संदर्भ](hi-Settings-Reference) |
+| जानना कि प्रोग्राम कौन-सी फ़ाइलें लिखता है | [डेटा और गोपनीयता](hi-Data-and-Privacy) |
+| कोई समस्या हल करना | [FAQ और समस्या निवारण](hi-FAQ) |
+| कोड बनाना या बदलना | [डेवलपर गाइड](hi-Developer-Guide) |
+
+## दो प्रोग्राम, एक संस्करण
+
+| | 🐍 Python/Tkinter | 🎯 Flutter/Dart |
+|---|---|---|
+| सिस्टम | Windows, macOS (Apple Silicon), Linux (x86_64, arm64) | Windows |
+| रूप | क्लासिक, हल्का | आधुनिक, 3 थीम |
+| सुविधाएँ | एक जैसी – दोनों प्रोग्राम एक ही स्तर पर रखे जाते हैं | एक जैसी |
+
+हर रिलीज़ में दोनों प्रोग्राम साझा संस्करण संख्या के साथ होते हैं, और वे सेटिंग्स व प्रगति साझा करते हैं (`Documents/Steam Idle Automation`)। हर रिलीज़ में Android और iPhone ऐप भी होता है।
+
+## ज़रूरी
+
+- सिर्फ़ **अपने** Steam खाते के लिए।
+- एंटी-चीट वाले गेम (CS2, Dota 2, PUBG, Rust …) कभी आइडल न करें। वे डिफ़ॉल्ट रूप से बहिष्कार सूची में हैं।
+- उपलब्धियाँ डिफ़ॉल्ट रूप से **बंद** हैं।
+- प्रोग्राम को आपके Steam पासवर्ड की कभी ज़रूरत नहीं होती।
 
 ## और
 - [README](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/i18n/hi/README.md) – सभी फ़ीचर विस्तार से
 - [डाउनलोड (नवीनतम रिलीज़)](https://github.com/Rheinwolf/steam-idle-automation/releases/latest)
 - [आचार संहिता](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/i18n/hi/CODE_OF_CONDUCT.md) · [योगदान](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/i18n/hi/CONTRIBUTING.md) · [सुरक्षा नीति](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/i18n/hi/SECURITY.md) · [सुगम्यता](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/i18n/hi/ACCESSIBILITY.md) · [सहायता](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/i18n/hi/SUPPORT.md)
+
+*यह विकी रिपॉज़िटरी में `docs/wiki/` में रखी जाती है और हर बदलाव पर अपने-आप प्रकाशित होती है। मौजूदा संस्करण: [Releases](https://github.com/Rheinwolf/steam-idle-automation/releases) देखें।*

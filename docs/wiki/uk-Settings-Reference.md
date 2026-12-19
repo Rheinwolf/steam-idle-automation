@@ -1,0 +1,81 @@
+# Довідник налаштувань
+
+Усі налаштування зберігаються в `config.json` у папці даних і спільні для обох програм. Назва в `code` – це ключ у файлі.
+
+## Загальне
+| Ключ | Типово | Значення |
+|---|---|---|
+| `api_key` | порожньо | ключ Steam Web API (необов'язково, 32 символи) |
+| `steam_id` | авто | ваш 17-значний SteamID64 |
+| `language` | авто | мова програми |
+| `steam_path` | авто | папка Steam |
+| `steam_library` | `auto` | `auto` = `steam_api64.dll` якоїсь гри, інакше `steamclient64.dll` від Steam; `steamclient` = завжди власна бібліотека Steam |
+| `check_updates` | увімк. | шукати новий реліз під час запуску |
+| `test_appid` | 480 | гра для кнопки тесту |
+
+## Бібліотека
+| Ключ | Типово | Значення |
+|---|---|---|
+| `include_games` / `include_free` / `include_apps` / `include_extra` | увімк. | що вважається бібліотекою |
+| `extra_appids` | порожньо | AppID, додані вручну |
+| `excluded` | ігри з античитом | ніколи не запускаються |
+| `auto_refresh_minutes` | 3 | перезавантажувати бібліотеку під час роботи, 0 = вимк. |
+| `watch_for_new_games` | увімк. | режим очікування замість завершення |
+
+## Ігровий час
+| Ключ | Типово | Значення |
+|---|---|---|
+| `skip_above_hours` | 100 | цільовий час, 0 = без цілі |
+| `hours_per_game` | 12 | верхня межа за прохід, 0 = немає |
+| `max_parallel` | 30 | ігор одночасно (1–32) |
+| `playtime_order` | `least_left` | порядок |
+| `target_mode` | `hours` | `hours` або `price` |
+| `price_source` / `price_goal` / `price_max_hours` / `price_country` / `itad_key` | `regular` / 0.00 / 0 / `DE` / порожньо | ціль «ціна за годину» |
+| `refund_guard` / `refund_guard_days` / `refund_guard_hours` | увімк. / 14 / 2.0 | захист повернення |
+| `pause_when_playing` / `pause_ignore` | увімк. / порожньо | пауза, поки ви граєте |
+
+## Досягнення
+| Ключ | Типово | Значення |
+|---|---|---|
+| `achievements_max_parallel` | 1 | ігор одночасно |
+| `achievements_max` | 0 | максимум на гру, 0 = усі |
+| `achievements_delay_seconds` / `achievements_delay_max_seconds` | 0 / 0 | пауза між досягненнями |
+| `achievements_natural` | вимк. | спершу поширені |
+| `achievements_order` | `progress` | порядок |
+
+## Free Packages
+| Ключ | Типово | Значення |
+|---|---|---|
+| `free_include_games` / `_demos` / `_dlc` / `_software` / `_soundtracks` / `_mods` | увімк./вимк./увімк./увімк./вимк./вимк. | типи |
+| `free_only_achievements` / `free_only_trading_cards` | увімк. / вимк. | можливості |
+| `free_skip_owned` / `free_owned_from_steam` / `free_precheck` / `free_skip_ignored` | увімк. | перевірки перед отриманням |
+| `free_only_wishlist` / `free_only_promos` | вимк. | звузити вибір |
+| `free_window_limit` / `free_window_minutes` / `free_cooldown_minutes` | 30 / 90 / 91 | ліміт активацій Steam |
+| `free_max_item_rejections` | 3 | автопропуск після N відмов, 0 = ніколи |
+| `free_request_delay` | 1.5 | секунд між запитами |
+| `free_watch_hours` / `free_watch_claim` | 0 / увімк. | спостерігач |
+| `pipeline_claim` / `_reload` / `_achievements` / `_playtime` / `_loop` | увімк. | автоконвеєр |
+
+## Інструменти
+| Ключ | Типово | Значення |
+|---|---|---|
+| `cards_parallel` / `cards_check_minutes` | 4 / 20 | колекційні картки |
+| `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / авто | сигнал знижки |
+| `savegame_dir` / `savegame_keep` | папка даних / 10 | збереження |
+| `collections_rules` / `collections_prefix` | `tag`, `playtime` / `SIA · ` | порядок у колекціях |
+| `cleanup_steam_leftovers` | увімк. | залишки Steam |
+
+## Пульт з телефона
+| Ключ | Типово | Значення |
+|---|---|---|
+| `remote_enabled` | вимк. | увімк./вимк. |
+| `remote_port` | 8765 | порт |
+| `remote_tls` | увімк. | шифрування |
+| `remote_cert_renew` / `remote_cert_every` / `remote_cert_unit` | `start` / 30 / `days` | оновлення сертифіката |
+
+## Журнал
+| Ключ | Типово | Значення |
+|---|---|---|
+| `debug_log_level` | `important` | `off` / `important` / `all` |
+| `log_rotate_mb` | 10 | ділити журнал при цьому розмірі, 0 = ніколи |
+| `log_keep_files` | 3 | зберігати старих частин, 0 = усі |

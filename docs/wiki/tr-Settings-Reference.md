@@ -1,0 +1,81 @@
+# Ayarlar başvurusu
+
+Tüm ayarlar veri klasöründeki `config.json` içinde saklanır ve iki program tarafından paylaşılır. `code` içindeki ad dosyadaki anahtardır.
+
+## Genel
+| Anahtar | Varsayılan | Anlamı |
+|---|---|---|
+| `api_key` | boş | Steam Web API anahtarı (isteğe bağlı, 32 karakter) |
+| `steam_id` | otomatik | 17 haneli SteamID64'ünüz |
+| `language` | otomatik | program dili |
+| `steam_path` | otomatik | Steam klasörü |
+| `steam_library` | `auto` | `auto` = bir oyunun `steam_api64.dll` dosyası, yoksa Steam'in `steamclient64.dll` dosyası; `steamclient` = her zaman Steam'in kendisi |
+| `check_updates` | açık | başlarken yeni sürüm ara |
+| `test_appid` | 480 | test düğmesi için oyun |
+
+## Kütüphane
+| Anahtar | Varsayılan | Anlamı |
+|---|---|---|
+| `include_games` / `include_free` / `include_apps` / `include_extra` | açık | kütüphane sayılanlar |
+| `extra_appids` | boş | elle eklenen AppID'ler |
+| `excluded` | hile korumalı oyunlar | asla başlatılmaz |
+| `auto_refresh_minutes` | 3 | çalışırken kütüphaneyi yeniden yükle, 0 = kapalı |
+| `watch_for_new_games` | açık | bitirmek yerine bekleme modu |
+
+## Oyun süresi
+| Anahtar | Varsayılan | Anlamı |
+|---|---|---|
+| `skip_above_hours` | 100 | hedef oyun süresi, 0 = hedef yok |
+| `hours_per_game` | 12 | çalışma başına üst sınır, 0 = yok |
+| `max_parallel` | 30 | aynı anda oyun (1–32) |
+| `playtime_order` | `least_left` | sıra |
+| `target_mode` | `hours` | `hours` veya `price` |
+| `price_source` / `price_goal` / `price_max_hours` / `price_country` / `itad_key` | `regular` / 0.00 / 0 / `DE` / boş | saat başına fiyat hedefi |
+| `refund_guard` / `refund_guard_days` / `refund_guard_hours` | açık / 14 / 2.0 | iade koruması |
+| `pause_when_playing` / `pause_ignore` | açık / boş | siz oynarken duraklat |
+
+## Başarımlar
+| Anahtar | Varsayılan | Anlamı |
+|---|---|---|
+| `achievements_max_parallel` | 1 | aynı anda oyun |
+| `achievements_max` | 0 | oyun başına en fazla, 0 = hepsi |
+| `achievements_delay_seconds` / `achievements_delay_max_seconds` | 0 / 0 | başarımlar arası duraklama |
+| `achievements_natural` | kapalı | önce yaygın olanlar |
+| `achievements_order` | `progress` | sıra |
+
+## Free Packages
+| Anahtar | Varsayılan | Anlamı |
+|---|---|---|
+| `free_include_games` / `_demos` / `_dlc` / `_software` / `_soundtracks` / `_mods` | açık/kapalı/açık/açık/kapalı/kapalı | türler |
+| `free_only_achievements` / `free_only_trading_cards` | açık / kapalı | özellikler |
+| `free_skip_owned` / `free_owned_from_steam` / `free_precheck` / `free_skip_ignored` | açık | almadan önce kontroller |
+| `free_only_wishlist` / `free_only_promos` | kapalı | daraltma |
+| `free_window_limit` / `free_window_minutes` / `free_cooldown_minutes` | 30 / 90 / 91 | Steam'in aktivasyon sınırı |
+| `free_max_item_rejections` | 3 | N retten sonra otomatik atla, 0 = asla |
+| `free_request_delay` | 1.5 | istekler arası saniye |
+| `free_watch_hours` / `free_watch_claim` | 0 / açık | gözcü |
+| `pipeline_claim` / `_reload` / `_achievements` / `_playtime` / `_loop` | açık | otomatik işlem hattı |
+
+## Araçlar
+| Anahtar | Varsayılan | Anlamı |
+|---|---|---|
+| `cards_parallel` / `cards_check_minutes` | 4 / 20 | koleksiyon kartları |
+| `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / otomatik | indirim alarmı |
+| `savegame_dir` / `savegame_keep` | veri klasörü / 10 | oyun kayıtları |
+| `collections_rules` / `collections_prefix` | `tag`, `playtime` / `SIA · ` | koleksiyonları düzenleme |
+| `cleanup_steam_leftovers` | açık | Steam artıkları |
+
+## Telefon kumandası
+| Anahtar | Varsayılan | Anlamı |
+|---|---|---|
+| `remote_enabled` | kapalı | aç/kapat |
+| `remote_port` | 8765 | port |
+| `remote_tls` | açık | şifreleme |
+| `remote_cert_renew` / `remote_cert_every` / `remote_cert_unit` | `start` / 30 / `days` | sertifika yenileme |
+
+## Günlük
+| Anahtar | Varsayılan | Anlamı |
+|---|---|---|
+| `debug_log_level` | `important` | `off` / `important` / `all` |
+| `log_rotate_mb` | 10 | günlüğü bu boyutta böl, 0 = asla |
+| `log_keep_files` | 3 | saklanan eski parça sayısı, 0 = hepsi |

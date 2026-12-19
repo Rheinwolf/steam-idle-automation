@@ -1,23 +1,42 @@
-# Installazione e primo avvio
+# Installazione
 
-## 1. Scaricare
-Apri l'[ultima release](https://github.com/Rheinwolf/steam-idle-automation/releases/latest) e scegli un file:
-- **Windows:** `…-Flutter-Dart-Setup.exe` (consigliato), `…-Python-Tkinter-Setup.exe` oppure `…-Combo-Setup.exe` per entrambi. Le versioni portable (`…-Portable.exe`) non richiedono installazione.
-- **macOS (Apple Silicon):** `…-macos-arm64.dmg` – primo avvio: clic destro → **Apri**.
-- **Linux / Steam Deck:** `.deb`, `.tar.gz` o `-Portable.AppImage` (rendilo eseguibile, poi doppio clic).
-- **Telefono:** `…-Android.apk` o `…-iOS-unsigned.ipa` (installalo con Sideloadly).
+## 1. Scegliere il file giusto
 
-## 2. Avviare
-1. Avvia Steam ed effettua l'accesso.
-2. Avvia Steam Idle Automation. La libreria si carica da sola – nessuna chiave API necessaria.
-3. *Opzionale:* inserisci in **Impostazioni** una chiave Steam Web API gratuita e il tuo SteamID64 per ore di gioco cloud esatte. Non condividere mai la chiave.
+Apri [Releases](https://github.com/Rheinwolf/steam-idle-automation/releases) e scarica il file per il tuo sistema (`X.Y.Z` è la versione):
 
-## 3. Prima prova
-1. Clicca **Test (2 min)**: Steam dovrebbe mostrare il gioco di prova come in esecuzione.
-2. Scegli **Ore di gioco** o **Obiettivi** e clicca **Avvia**.
-3. Puoi chiudere il programma quando vuoi; al prossimo avvio riprende da dove si era fermato.
+| Sistema | File | Cos'è |
+|---|---|---|
+| Windows – entrambi | `SteamIdleAutomation-vX.Y.Z-Combo-Setup.exe` | un installer per tutti e due, togli la spunta a quello che non vuoi |
+| Windows – Flutter | `…-Flutter-Dart-Setup.exe` / `…-Flutter-Dart-Portable.exe` | installer / un file, senza installazione |
+| Windows – Python | `…-Python-Tkinter-Setup.exe` / `…-Python-Tkinter-Portable.exe` | installer / un file, senza installazione |
+| macOS (Apple Silicon) | `…-Python-Tkinter-macos-arm64.dmg` / `…-macos-arm64-Portable.zip` | trascina in *Applicazioni* / decomprimi e avvia |
+| Linux x86_64 / Steam Deck | `…-linux-amd64.deb`, `…-linux-x86_64.tar.gz`, `…-linux-x86_64-Portable.AppImage` | pacchetto / archivio con `install.sh` / un file |
+| Linux arm64 | lo stesso con `arm64` | |
+| Android | `…-Android.apk` | app per telefono, vedi [Telecomando dal telefono](it-Phone-Remote) |
+| iPhone | `…-iOS-unsigned.ipa` | installa con Sideloadly |
+| Codice sorgente | `steam-idle-automation-….zip` | avvia con `start.bat` / `./start.sh` |
 
-## Telecomando dal telefono
-Attiva **Impostazioni → Telecomando dal telefono** sul PC e scansiona il codice QR con l'app o la fotocamera (stessa Wi-Fi). Fuori casa usa Tailscale.
+**Setup o Portable?** Setup = installato come ogni programma, con voce nel menu Start e disinstallazione. Portable = un file da mettere ovunque (anche su chiavetta USB); lo cancelli ed è sparito.
 
-Impostazioni e progressi sono in `Documenti/Steam Idle Automation`.
+## 2. Installare
+
+- **Setup Windows:** doppio clic, conferma la domanda di Windows (UAC), *Avanti* fino a *Fine*. Un Setup più recente aggiorna semplicemente – salta le pagine di licenza, cartella e collegamenti.
+- **Portable Windows:** doppio clic sul `.exe`. SmartScreen può avvisare («autore sconosciuto») – *Ulteriori informazioni → Esegui comunque*.
+- **macOS:** apri il `.dmg`, trascina l'app in *Applicazioni*. Primo avvio: clic destro → **Apri** (l'app non è firmata da Apple). Oppure nel Terminale: `xattr -cr /Applications/SteamIdleAutomation.app`.
+- **Linux .deb:** `sudo apt install ./SteamIdleAutomation-….deb`
+- **Linux .tar.gz:** decomprimi, poi `./install.sh` (senza `sudo`).
+- **Linux AppImage:** rendi eseguibile con `chmod +x` (o *Proprietà → Consenti esecuzione*), poi doppio clic.
+
+## 3. Cos'altro serve
+
+- Il **client Steam**, avviato e con accesso effettuato (per ore di gioco e obiettivi).
+- Facoltativo: una **chiave Steam Web API** per ore cloud esatte – vedi [Primi passi](it-Getting-Started).
+- La libreria di Steam (`steam_api64.dll` / `libsteam_api.dylib` / `libsteam_api.so`) viene trovata **automaticamente** nei tuoi giochi installati. In mancanza, il programma usa `steamclient64.dll` di Steam.
+
+## Aggiornamenti
+
+Ogni programma cerca una nuova release all'avvio (disattivabile: `check_updates`). Mostra solo le proprie novità e scarica solo il proprio Setup.
+
+## Disinstallare
+
+Windows: *Impostazioni → App → Steam Idle Automation (…) → Disinstalla*. Impostazioni e progressi in `Documenti/Steam Idle Automation` restano; cancella la cartella a mano se vuoi eliminare tutto.

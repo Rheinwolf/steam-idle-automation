@@ -1,0 +1,46 @@
+# 開發者指南
+
+## 倉庫結構
+
+| 路徑 | 內容 |
+|---|---|
+| `src/steam_idle/` | Python/Tkinter 程式（`app.py` 圖形介面、`scheduler.py`、`worker.py` + `steamworks.py` / `steamclient.py` = 一款遊戲、`library.py`、`freepackages.py`、工具 …） |
+| `flutter_preview/` | Flutter/Dart 程式（`lib/main.dart`、`lib/core/*`、Dart worker `bin/steam_worker.dart`） |
+| `mobile/` | 手機應用（Flutter，Android + iOS） |
+| `tests/` | Python 測試（`unittest`），用 C 寫的假 Steam 函式庫 |
+| `packaging/` | PyInstaller/Inno Setup 指令碼、構建輔助工具 |
+| `docs/` | `REMOTE_API.md`、`docs/i18n/<lang>/` 中的翻譯、**本 Wiki 位於 `docs/wiki/`** |
+| `.github/workflows/` | `tests.yml`、`release.yml`、`wiki.yml` |
+
+## 執行與測試
+
+```bat
+set PYTHONPATH=src
+python -m steam_idle.app                 :: 图形界面
+python -m steam_idle.worker --appid 480 --minutes 2
+python -m unittest discover -s tests     :: CI 使用 unittest – 测试请写成 unittest.TestCase
+cd flutter_preview && flutter test
+```
+
+worker 會輸出 `STATUS starting|achievements|running|finished|stopped|error`；退出程式碼 `0` 完成/已停止，`2` 函式庫問題，`3` Steam init failed。
+
+## 專案規則
+
+- 一切用**英語**，外加 16 種翻譯：`de fr es it pt-BR nl pl ru uk tr ja zh-CN zh-TW ko ar hi`。
+- **兩個程式**都要獲得每項功能（功能對等）。
+- 一個共同的版本號，位於 `VERSION`、`src/steam_idle/__init__.py`、`flutter_preview/pubspec.yaml`、`mobile/pubspec.yaml`、`flutter_preview/lib/main.dart` 中的 `kAppVersion` 和 `mobile/lib/version.dart`。絕不使用兩位數部分（不要 2.10.0）；小改動 = 補丁號。
+- 每個版本：在 `CHANGELOG-Python.md`、`CHANGELOG-Flutter.md`（手機應用有變化時還有 `CHANGELOG-Mobile.md`）中新增條目，外加它們的 16 種翻譯。
+- 倉庫使用 **SHA-256 物件 ID**：`actions/checkout` 不可用，工作流使用 `git init --object-format=sha256`。
+
+## 釋出
+
+每次推送到 `main` 都會構建一個版本 `v<VERSION>`：兩個程式的 Windows Setup/Portable + Combo Setup、macOS `.dmg`/Portable、Linux `.AppImage`/`.tar.gz`/`.deb`（x86_64 + arm64）、Android `.apk`、未簽名的 iOS `.ipa`、原始碼 ZIP 和一個 GHCR Docker 包。
+
+## 保持本 Wiki 最新
+
+Wiki 位於倉庫的 **`docs/wiki/`** 中。每次推送到 `main` 且涉及 `docs/wiki/` 時，工作流 `wiki.yml` 會把它複製到 GitHub Wiki。**不要在 Wiki 網站上編輯頁面**——它們會被覆蓋。
+
+- 英文頁面：`docs/wiki/<Page>.md`
+- 翻譯：`docs/wiki/<lang>-<Page>.md`（Wiki 頁面名稱必須唯一）
+- 每次修改功能或設定 → 在同一個 pull request 中更新英文頁面**和** 16 種翻譯。
+- `tests/test_wiki.py` 檢查每個頁面都存在於全部 17 種語言中，並且 Wiki 連結指向已存在的頁面。
