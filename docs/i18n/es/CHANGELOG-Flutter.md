@@ -4,6 +4,14 @@
 
 Ambos programas comparten un mismo número de versión y se publican juntos. Una versión que falta aquí no contiene cambios en este programa.
 
+## [3.4.2] – 2026-12-19
+
+### Cambiado – Setup más listo, nuevo aspecto opcional
+- **Primero se cierra el programa en marcha:** antes de instalar, el Setup de Windows comprueba si el programa se está ejecutando desde su carpeta de instalación y pregunta si debe cerrarlo. Primero lo cierra con suavidad (como al pulsar la X, para que el idle se detenga limpiamente) y a la fuerza si sigue abierto tras 6 segundos. Las copias Portable en otros lugares siguen funcionando.
+- **Acceso directo del escritorio al actualizar:** una actualización muestra ahora la casilla *Conservar el acceso directo del escritorio*, marcada si el acceso directo está en tu escritorio. Desmárcala y se elimina. El Setup combinado hace lo mismo para ambos programas.
+- **Design Alpha:** un Setup adicional `…-Setup-Design-Alpha.exe` con un nuevo aspecto oscuro (imagen de fondo, página de bienvenida, fundido, animación durante la instalación). Instala exactamente el mismo programa.
+- **Tests:** la prueba en seco de Windows también comprueba el cierre y el acceso directo; 181 tests de Flutter.
+
 ## [3.4.1] – 2026-12-19
 
 ### Cambiado – Un motivo claro para cada título sin licencia gratuita

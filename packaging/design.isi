@@ -77,7 +77,7 @@ begin
     DesignSetLayeredWindowAttributes(WizardForm.Handle, 0, DesignFadeAlpha, DesignLwaAlpha);
 end;
 
-procedure DesignInitializeWizard(); <event('InitializeWizard')>;
+procedure DesignInitializeWizard; <event('InitializeWizard')>;
 begin
   if WizardSilent then exit;
   try
@@ -152,7 +152,7 @@ begin
     DesignStopSpinner();
 end;
 
-procedure DesignDeinitializeSetup(); <event('DeinitializeSetup')>;
+procedure DesignDeinitializeSetup; <event('DeinitializeSetup')>;
 begin
   if DesignSpinTimer <> 0 then DesignKillTimer(0, DesignSpinTimer);
   if DesignFadeTimer <> 0 then DesignKillTimer(0, DesignFadeTimer);

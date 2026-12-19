@@ -85,7 +85,7 @@ begin
 end;
 
 { 1) Before the wizard: is the program running? Offer to close it. }
-function UpdateInitializeSetup(): Boolean; <event('InitializeSetup')>;
+function UpdateInitializeSetup: Boolean; <event('InitializeSetup')>;
 begin
   Result := SiaAskAndClose('{#AppName}', SiaCloseDirs(), SiaSplit('{#CloseExes}'), not WizardSilent);
 end;

@@ -267,7 +267,7 @@ end;
 
 { Before the wizard: is one of the installed programs running? Offer to
   close it (the sub-Setups would otherwise have to do it without asking). }
-function ComboInitializeSetup(): Boolean; <event('InitializeSetup')>;
+function ComboInitializeSetup: Boolean; <event('InitializeSetup')>;
 var
   Dirs: TArrayOfString;
 begin
