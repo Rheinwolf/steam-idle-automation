@@ -50,6 +50,9 @@ def command(frozen: Optional[bool] = None, executable: Optional[str] = None,
     frozen = cfg.is_frozen() if frozen is None else frozen
     appimage = os.environ.get("APPIMAGE", "") if appimage is None else appimage
     exe = executable or sys.executable
+    # Only a real absolute .AppImage path counts (same rule as config.app_dir).
+    if appimage and not (os.path.isabs(appimage) and appimage.endswith(".AppImage")):
+        appimage = ""
     if appimage:
         return [appimage, FLAG]
     if frozen:
@@ -103,8 +106,10 @@ def launch_agent(args: list[str], label: str = PLIST_LABEL) -> str:
 
 
 def _desktop_path() -> Path:
-    base = os.environ.get("XDG_CONFIG_HOME") or str(Path.home() / ".config")
-    return Path(base) / "autostart" / DESKTOP_FILE
+    # XDG says: ignore a relative XDG_CONFIG_HOME. The file name itself is fixed.
+    base = os.environ.get("XDG_CONFIG_HOME", "")
+    root = Path(base) if base and os.path.isabs(base) else Path.home() / ".config"
+    return root.resolve() / "autostart" / DESKTOP_FILE
 
 
 def _plist_path() -> Path:

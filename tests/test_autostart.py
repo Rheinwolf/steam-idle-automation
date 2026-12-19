@@ -15,14 +15,19 @@ class CommandTests(unittest.TestCase):
                          [r"C:\SIA\app.exe", "--autostart"])
 
     def test_appimage_wins(self):
-        self.assertEqual(autostart.command(frozen=True, executable="/tmp/.mount/x", appimage="/home/t/SIA.AppImage"),
-                         ["/home/t/SIA.AppImage", "--autostart"])
+        self.assertEqual(autostart.command(frozen=True, executable="/tmp/.mount/x", appimage="/home/t/SIA.AppImage")[1:],
+                         ["--autostart"])
+        if sys.platform != "win32":
+            self.assertEqual(autostart.command(frozen=True, executable="/x", appimage="/home/t/SIA.AppImage")[0],
+                             "/home/t/SIA.AppImage")
+        # a relative or foreign value is ignored
+        self.assertEqual(autostart.command(frozen=True, executable="/x", appimage="evil.sh"), ["/x", "--autostart"])
 
     def test_source_puts_src_on_path(self):
         args = autostart.command(frozen=False, executable="/usr/bin/python3", appimage="", src_dir=Path("/repo/src"))
         self.assertEqual(args[0], "/usr/bin/python3")
         self.assertEqual(args[1], "-c")
-        self.assertIn("'/repo/src'", args[2])
+        self.assertIn(repr(str(Path("/repo/src"))), args[2])
         self.assertIn("steam_idle.app import main", args[2])
         self.assertEqual(args[-1], "--autostart")
 
