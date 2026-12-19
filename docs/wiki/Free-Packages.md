@@ -36,6 +36,11 @@ The program asks Steam what you already own, what's on your wishlist and ignore 
 - **🔄 Reload really starts from zero:** a short dialog asks what to wipe: the search cache (list, total, achievement counts), the App-details cache (prices, base games), automatic skips (costs money, base game missing, no free package …) and, if you want, your own manual skips. The choice is remembered. Titles already added always stay. The counters start at 0 and grow again while the whole Store is searched. *⚡ Load ALL* in contrast keeps everything and only continues where the last search stopped.
 - **Row highlight goes away:** clicking anywhere outside a list (above it, on a button, in another list) or on an empty part of the list now removes the highlighted row. Picking an entry from a right-click menu keeps it.
 
+**Counters while searching, windows on the right monitor (3.4.0):**
+
+- **Counters while the search runs:** *Loaded / Total* shows Steam's total with a *~* until every page is loaded (Steam only estimates it), and *open* counts only titles that are already loaded – the same number as the *Open* tab, e.g. *10,530 open · ~13,104 not loaded yet*. Before, titles not loaded yet counted as open (23,634 instead of 10,530). The progress line reads *Loaded: 11,600 / ~24,704*.
+- **Windows open on the right monitor:** extra windows (Reload dialog, history, licence clean-up …) and message boxes open centred over the program window, on the same monitor. Before, Windows put them top left on the main monitor – with the program full screen on a second monitor that looked like a crash.
+
 ## Steam's limit
 
 Steam allows about **30 activations per 90 minutes** (rolling window). The program counts them itself (`free_window_limit` / `free_window_minutes`, adjustable) and waits during the cooldown (default 91 minutes) instead of hammering Steam.

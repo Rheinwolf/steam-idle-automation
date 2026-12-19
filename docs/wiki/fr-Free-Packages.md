@@ -36,6 +36,11 @@ Le programme demande à Steam ce que vous possédez déjà, ce qui est dans votr
 - **🔄 Recharger repart vraiment de zéro :** une petite fenêtre demande quoi effacer : cache de recherche (liste, total, nombre de succès), cache des détails d'app (prix, jeux de base), ignorés automatiques (payant, jeu de base manquant, pas de paquet gratuit …) et, si vous voulez, vos propres ignorés. Le choix est mémorisé. Les titres déjà ajoutés restent toujours. Les compteurs repartent de 0 pendant que tout le Store est parcouru. *⚡ Tout charger* garde tout et reprend seulement là où la dernière recherche s'est arrêtée.
 - **Le surlignage disparaît :** un clic en dehors d'une liste (au-dessus, sur un bouton, dans une autre liste) ou sur une zone vide de la liste retire maintenant la ligne surlignée. Choisir une entrée du menu clic droit la garde.
 
+**Compteurs pendant la recherche, fenêtres sur le bon écran (3.4.0) :**
+
+- **Compteurs pendant la recherche :** *Chargés / Total* affiche le total de Steam avec un *~* tant que toutes les pages ne sont pas chargées (Steam ne fait que l'estimer), et *ouverts* ne compte que les titres déjà chargés – le même nombre que l'onglet *Ouverts*, p. ex. *10 530 ouverts · ~13 104 pas encore chargés*. Avant, les titres pas encore chargés comptaient comme ouverts (23 634 au lieu de 10 530). La ligne de progression indique *Chargés : 11 600 / ~24 704*.
+- **Les fenêtres s'ouvrent sur le bon écran :** les fenêtres supplémentaires (fenêtre Recharger, historique, nettoyage des licences …) et les messages s'ouvrent centrés sur la fenêtre du programme, sur le même écran. Avant, Windows les plaçait en haut à gauche de l'écran principal – avec le programme en plein écran sur un second écran, on aurait dit un plantage.
+
 ## La limite de Steam
 
 Steam autorise environ **30 activations par 90 minutes** (fenêtre glissante). Le programme les compte lui-même (`free_window_limit` / `free_window_minutes`, réglables) et attend pendant la pause (91 minutes par défaut) au lieu de bombarder Steam.

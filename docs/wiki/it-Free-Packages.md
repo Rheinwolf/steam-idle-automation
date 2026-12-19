@@ -36,6 +36,11 @@ Il programma chiede a Steam cosa possiedi già, cosa c'è in lista desideri e ig
 - **🔄 Ricarica riparte davvero da zero:** una piccola finestra chiede cosa cancellare: cache di ricerca (elenco, totale, numero di obiettivi), cache dei dettagli app (prezzi, giochi base), saltati automatici (a pagamento, gioco base mancante, nessun pacchetto gratis …) e, se vuoi, i tuoi saltati manuali. La scelta viene ricordata. I titoli già aggiunti restano sempre. I contatori ripartono da 0 e crescono di nuovo mentre si scorre tutto lo Store. *⚡ Carica TUTTO* invece tiene tutto e continua solo da dove si era fermata l'ultima ricerca.
 - **L'evidenziazione sparisce:** un clic fuori da un elenco (sopra, su un pulsante, in un altro elenco) o su una parte vuota dell'elenco ora toglie la riga evidenziata. Scegliere una voce dal menu del tasto destro la mantiene.
 
+**Contatori durante la ricerca, finestre sul monitor giusto (3.4.0):**
+
+- **Contatori durante la ricerca:** *Caricati / Totale* mostra il totale di Steam con una *~* finché non sono caricate tutte le pagine (Steam lo stima soltanto), e *aperti* conta solo i titoli già caricati – lo stesso numero della scheda *Aperti*, ad es. *10.530 aperti · ~13.104 non ancora caricati*. Prima i titoli non ancora caricati contavano come aperti (23.634 invece di 10.530). La riga di avanzamento dice *Caricati: 11.600 / ~24.704*.
+- **Le finestre si aprono sul monitor giusto:** le finestre aggiuntive (finestra Ricarica, cronologia, pulizia licenze …) e i messaggi si aprono centrati sopra la finestra del programma, sullo stesso monitor. Prima Windows li metteva in alto a sinistra sul monitor principale – con il programma a schermo intero su un secondo monitor sembrava un crash.
+
 ## Il limite di Steam
 
 Steam consente circa **30 attivazioni ogni 90 minuti** (finestra mobile). Il programma le conta da sé (`free_window_limit` / `free_window_minutes`, regolabili) e attende durante la pausa (91 minuti predefiniti) invece di bombardare Steam.

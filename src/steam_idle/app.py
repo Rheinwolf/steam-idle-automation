@@ -76,7 +76,7 @@ from .scheduler import (MODE_ACHIEVEMENTS, MODE_IDLE, SKIP_DONE, SKIP_EXCLUDED, 
 from .steam_login import capture_steam_login, clear_login_profile, refresh_steam_cookies_headless
 from .steamworks import SteamworksError, find_dll
 from .virtual_table import VirtualTable
-from . import autostart, card_farming, collections_tidy, free_watch, play_detect, key_redeem, license_cleanup, price_target, purchase_result, qrcodegen, refund_guard, remote_server, remote_tls, savegames, stats_dashboard, storage, updater, wishlist
+from . import autostart, card_farming, collections_tidy, dialog_place, free_watch, play_detect, key_redeem, license_cleanup, price_target, purchase_result, qrcodegen, refund_guard, remote_server, remote_tls, savegames, stats_dashboard, storage, updater, wishlist
 
 # Emergency brake for silent session renewals inside the Free Packages pipeline
 RENEW_BRAKE_MAX = 3
@@ -404,6 +404,8 @@ class App:
 
     def __init__(self, root: tk.Tk) -> None:
         self.root = root
+        # Extra windows and message boxes open over the main window, on its monitor.
+        dialog_place.install(root)
         migrated = cfg.ensure_data_dir()
         self.storage_mode, self.custom_data_dir = cfg.load_storage_choice()
         self.settings = load_settings()
@@ -4843,10 +4845,13 @@ class App:
         with self._free_lock:
             loaded = len(self._free_catalog_items)
             tot = max(self._free_total_matches, loaded)
+        # While the search still runs, Steam's total is only its own estimate ("~"); it is
+        # final once every page is loaded.
+        approx = "~" if loaded < tot else ""
         if tot and imp:
-            self.free_card_vars["free_card_matches"].set(f"{loaded:,}/{tot:,} +{imp}")
+            self.free_card_vars["free_card_matches"].set(f"{loaded:,}/{approx}{tot:,} +{imp}")
         elif tot:
-            self.free_card_vars["free_card_matches"].set(f"{loaded:,} / {tot:,}")
+            self.free_card_vars["free_card_matches"].set(f"{loaded:,} / {approx}{tot:,}")
         elif imp:
             self.free_card_vars["free_card_matches"].set(f"{imp} Import")
         else:
@@ -6926,23 +6931,29 @@ class App:
         # Overall progress across ALL packages (no artificial X / 50 batch cap!)
         grand_total = max(total_matches + len(imported), total_done + total_open)
         open_remaining = max(0, grand_total - total_done)
+        # The ETA still estimates everything Steam has (incl. pages not loaded yet) ...
         self._free_last_open_count = open_remaining
         self._update_free_matches_card()
-        if grand_total > 0:
-            self.free_card_subs["free_card_matches"].set(self.t("free_sub_open", open=f"{open_remaining:,}"))
+        # ... but "open" on screen counts only loaded titles, the same number as the Open tab.
+        loaded = len(catalog) + len(imported)
+        not_loaded = max(0, grand_total - loaded)
+        if grand_total > 0 and not_loaded:
+            self.free_card_subs["free_card_matches"].set(self.t(
+                "free_sub_open_unloaded", open=f"{total_open:,}", unloaded=f"{not_loaded:,}"))
+        elif grand_total > 0:
+            self.free_card_subs["free_card_matches"].set(self.t("free_sub_open", open=f"{total_open:,}"))
         else:
             self.free_card_subs["free_card_matches"].set("")
         self._update_free_eta_card()
         if self._free_scan_active and not self.pipeline_active and grand_total > 0:
-            loaded = len(catalog) + len(imported)
             frac = min(1.0, loaded / grand_total)
             self.free_bar["value"] = int(round(frac * 1000))
             self.free_progress_var.set(self.t(
-                "free_progress_text",
-                done=f"{total_done:,}", total=f"{grand_total:,}",
+                "free_progress_scan",
+                loaded=f"{loaded:,}", total=f"{grand_total:,}",
                 percent=int(round(frac * 100)),
                 claimed=f"{self._free_session_claimed:,}",
-                open=f"{open_remaining:,}",
+                open=f"{total_open:,}",
                 skipped=f"{self._free_session_skipped:,}",
             ))
         elif grand_total > 0:
@@ -6953,7 +6964,7 @@ class App:
                 done=f"{total_done:,}", total=f"{grand_total:,}",
                 percent=int(round(frac * 100)),
                 claimed=f"{self._free_session_claimed:,}",
-                open=f"{open_remaining:,}",
+                open=f"{total_open:,}",
                 skipped=f"{self._free_session_skipped:,}",
             ))
         else:

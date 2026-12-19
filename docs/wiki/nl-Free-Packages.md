@@ -36,6 +36,11 @@ Het programma vraagt Steam wat je al bezit, wat op je verlang- en negeerlijst st
 - **🔄 Herladen begint echt bij nul:** een kort venster vraagt wat gewist moet worden: zoekcache (lijst, totaal, aantal prestaties), app-detailscache (prijzen, basisspellen), automatisch overgeslagen (kost geld, basisspel ontbreekt, geen gratis pakket …) en desgewenst je eigen overgeslagen titels. De keuze wordt onthouden. Al toegevoegde titels blijven altijd staan. De tellers beginnen bij 0 en groeien weer terwijl de hele Store wordt doorzocht. *⚡ ALLES laden* houdt daarentegen alles en gaat alleen verder waar de laatste zoektocht stopte.
 - **Markering verdwijnt:** een klik ergens buiten een lijst (erboven, op een knop, in een andere lijst) of op een lege plek in de lijst haalt de gemarkeerde rij nu weg. Een item uit het rechtsklikmenu kiezen houdt hem.
 
+**Tellers tijdens het zoeken, vensters op de juiste monitor (3.4.0):**
+
+- **Tellers tijdens het zoeken:** *Geladen / Totaal* toont het totaal van Steam met een *~* tot alle pagina's geladen zijn (Steam schat het alleen), en *open* telt alleen titels die al geladen zijn – hetzelfde getal als het tabblad *Open*, bv. *10.530 open · ~13.104 nog niet geladen*. Eerder telden nog niet geladen titels als open (23.634 in plaats van 10.530). De voortgangsregel luidt *Geladen: 11.600 / ~24.704*.
+- **Vensters openen op de juiste monitor:** extra vensters (Herladen-venster, geschiedenis, licenties opruimen …) en meldingen openen gecentreerd boven het programmavenster, op dezelfde monitor. Eerder zette Windows ze linksboven op de hoofdmonitor – met het programma schermvullend op een tweede monitor leek dat op een crash.
+
 ## Steams limiet
 
 Steam staat ongeveer **30 activaties per 90 minuten** toe (glijdend venster). Het programma telt zelf mee (`free_window_limit` / `free_window_minutes`, instelbaar) en wacht tijdens de pauze (standaard 91 minuten) in plaats van Steam te bestoken.
