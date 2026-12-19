@@ -1,0 +1,11 @@
+{
+  "api_key": "FAKE0000000000000000000000000000",
+  "steam_id": "76561190000000001",
+  "hours_per_game": 12,
+  "max_parallel": 30,
+  "skip_above_hours": 100,
+  "excluded": ["730", 570, 440],
+  "unlock_achievements": true,
+  "free_sort_by": "Released_DESC",
+  "language": "de"
+}

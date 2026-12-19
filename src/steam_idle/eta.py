@@ -20,6 +20,7 @@ from .config import Settings
 from .library import Game
 from .scheduler import (Snapshot, estimate_remaining, is_endless_mode, run_seconds,
                         select_achievement_games, select_games)
+from . import safe_store
 
 # Keep hourly buckets for three weeks: enough to learn the daily rhythm, short
 # enough that old habits fade out.
@@ -276,7 +277,6 @@ def load_eta_stats(path: Path) -> EtaStats:
 def save_eta_stats(stats: EtaStats, path: Path) -> None:
     stats.prune_free_buckets()
     path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_suffix(path.suffix + ".tmp")
     payload = dict(stats.extra)
     payload.update({
         "version": 2,
@@ -298,8 +298,7 @@ def save_eta_stats(stats: EtaStats, path: Path) -> None:
         ],
         "activity": {str(h): round(v, 1) for h, v in sorted(stats.activity.items())},
     })
-    tmp.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
-    os.replace(tmp, path)
+    safe_store.atomic_write_json(path, payload, text=json.dumps(payload, indent=2) + "\n")
 
 
 # -- daily rhythm & calendar --------------------------------------------------

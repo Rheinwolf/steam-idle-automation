@@ -10,6 +10,7 @@ import 'debug_log.dart';
 import 'l10n.dart';
 import 'purchase_result.dart';
 import 'readable_json.dart';
+import 'safe_store.dart';
 
 class FreeCacheLoadResult {
   const FreeCacheLoadResult({
@@ -450,8 +451,10 @@ class FreePackagesService {
       // Persist repaired HTML-entity names back to free_cache.json cleanly once
       if (repairedCacheNames && raw is Map<String, dynamic>) {
         try {
-          await cacheFile.writeAsString(readableJson(raw));
-        } catch (_) {}
+          await SafeStore.atomicWriteJson(cacheFile.path, raw, text: readableJson(raw), keepBackup: false);
+        } catch (_) {
+          // Cache only: the repaired names are simply repaired again on the next load (logged by SafeStore).
+        }
       }
     } catch (_) {}
 
@@ -767,8 +770,10 @@ class FreePackagesService {
         if (raw is Map<String, dynamic>) map.addAll(raw);
       }
       map['activations'] = ClaimWindow.prune(activations).map((t) => (t * 1000).round() / 1000).toList();
-      await file.writeAsString('${const JsonEncoder.withIndent('  ').convert(map)}\n');
-    } catch (_) {}
+      await SafeStore.atomicWriteJson(file.path, map);
+    } catch (e) {
+      DebugLogger.instance.warn('free', 'claimed_free.json (activations) not saved: ${e.runtimeType}');
+    }
   }
 
   /// Persists a claimed or skipped package into `claimed_free.json` (compatible with v1.2.1).
@@ -819,9 +824,10 @@ class FreePackagesService {
         };
         map['skipped'] = skipped;
       }
-      const encoder = JsonEncoder.withIndent('  ');
-      await file.writeAsString('${encoder.convert(map)}\n');
-    } catch (_) {}
+      await SafeStore.atomicWriteJson(file.path, map);
+    } catch (e) {
+      DebugLogger.instance.warn('free', 'claimed_free.json not saved: ${e.runtimeType}');
+    }
   }
 
   /// Removes a package from the persisted `skipped` list in `claimed_free.json` (Unskip).
@@ -835,9 +841,11 @@ class FreePackagesService {
       final key = pkg.appid > 0 ? 'app:${pkg.appid}' : 'sub:${pkg.subid}';
       if (raw['skipped'] is Map) {
         (raw['skipped'] as Map).remove(key);
-        await file.writeAsString('${const JsonEncoder.withIndent('  ').convert(raw)}\n');
+        await SafeStore.atomicWriteJson(file.path, raw);
       }
-    } catch (_) {}
+    } catch (e) {
+      DebugLogger.instance.warn('free', 'claimed_free.json (unskip) not saved: ${e.runtimeType}');
+    }
   }
 
   static const String noFreeSubText = 'Kein kostenloser SubID auf Store-Seite';
@@ -1177,8 +1185,10 @@ class FreePackagesService {
         if (aid > 0 && cnt >= 0) achMap['$aid'] = cnt;
       });
       root['achievements'] = achMap;
-      await file.writeAsString(readableJson(root));
-    } catch (_) {}
+      await SafeStore.atomicWriteJson(file.path, root, text: readableJson(root), keepBackup: false);
+    } catch (_) {
+      // Cache only (rebuilt from Steam); the failure is logged by SafeStore.
+    }
   }
 
   /// Streams ALL free packages from Steam Store search matching [options] with
@@ -1446,7 +1456,9 @@ class FreePackagesService {
       }
       root['items'] = items;
       root['achievements'] = achMap;
-      await file.writeAsString(readableJson(root));
-    } catch (_) {}
+      await SafeStore.atomicWriteJson(file.path, root, text: readableJson(root), keepBackup: false);
+    } catch (_) {
+      // Cache only (rebuilt from Steam); the failure is logged by SafeStore.
+    }
   }
 }

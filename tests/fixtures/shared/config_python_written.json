@@ -1,0 +1,11 @@
+{
+  "api_key": "FAKE0000000000000000000000000000",
+  "steam_id": "76561190000000001",
+  "max_parallel": 29,
+  "skip_above_hours": 26,
+  "hours_per_game": 0.0,
+  "debug_log_level": "all",
+  "free_window_limit": 30,
+  "free_window_minutes": 90,
+  "python_only_future_key": {"kept": [1, 2, 3]}
+}

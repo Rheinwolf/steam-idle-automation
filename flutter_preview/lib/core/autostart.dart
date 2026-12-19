@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:ffi';
 import 'dart:io';
+import 'safe_store.dart';
 
 /// Start with the PC and carry on idling after a restart (checklist L).
 ///
@@ -117,9 +118,11 @@ class Autostart {
   static Future<void> _write(String dataDir, List<String> list) async {
     try {
       final f = _resumeFile(dataDir);
-      await f.parent.create(recursive: true);
-      await f.writeAsString(jsonEncode({'modes': [for (final m in modes) if (list.contains(m)) m]}));
-    } catch (_) {}
+      await SafeStore.atomicWriteJson(f.path, {'modes': [for (final m in modes) if (list.contains(m)) m]},
+          indent: null, keepBackup: false);
+    } catch (_) {
+      // Resume after restart just does not happen; logged by SafeStore.
+    }
   }
 
   static Future<void> markRunning(String dataDir, String mode) async {

@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import 'core/achievement_view.dart';
+import 'core/safe_store.dart';
 import 'core/claim_window.dart';
 import 'core/cleanup.dart';
 import 'core/column_filter.dart';
@@ -395,6 +396,17 @@ class _PreviewShellState extends State<PreviewShell>
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    // A failed save is never silent: toast + log (at most one toast per minute).
+    ConfigStore.onSaveError = (file, error) {
+      if (!mounted) return;
+      final now = DateTime.now();
+      if (_lastSaveErrorToast != null && now.difference(_lastSaveErrorToast!) < const Duration(minutes: 1)) return;
+      _lastSaveErrorToast = now;
+      _showToast(tr('⚠ {file} konnte nicht gespeichert werden ({error}). Deine bisherigen Daten sind unverändert – bitte Speicherplatz und Schreibrechte im Datenordner prüfen.')
+          .replaceAll('{file}', file)
+          .replaceAll('{error}', error.runtimeType.toString()));
+    };
+    unawaited(_reportStorageRecovery());
     _games = buildDemoGames();
     _freePackages = buildDemoFreePackages();
     _workerMgr = NativeWorkerManager(
@@ -1770,6 +1782,26 @@ class _PreviewShellState extends State<PreviewShell>
     });
     unawaited(ConfigStore.savePatch({'language': code}));
     _showToast(tr('🌐 Sprache umgestellt: {0}', [L10n.languageNames[L10n.language] ?? L10n.language]));
+  }
+
+  DateTime? _lastSaveErrorToast;
+
+  /// After start: tell the user when a damaged data file was replaced by its backup.
+  Future<void> _reportStorageRecovery() async {
+    await Future<void>.delayed(const Duration(seconds: 3));
+    if (!mounted) return;
+    final dir = ConfigStore.activeDataDir();
+    if (dir.isEmpty) return;
+    final sep = Platform.pathSeparator;
+    for (final name in const ['config.json', 'done.json', 'achievements_done.json']) {
+      final st = SafeStore.lastStatus('$dir$sep$name');
+      if (st == SafeStore.statusRecovered) {
+        _showToast(tr('{file} war beschädigt und wurde aus der letzten funktionierenden Sicherung ({file}.bak) wiederhergestellt. Die beschädigte Datei liegt als {file}.corrupt daneben.').replaceAll('{file}', name));
+      } else if (st == SafeStore.statusCorrupt) {
+        _showToast(tr('{file} ist beschädigt und es gibt keine brauchbare Sicherung. Es gelten die Standardwerte; die beschädigte Datei liegt als {file}.corrupt daneben.').replaceAll('{file}', name));
+      }
+    }
+    unawaited(SafeStore.cleanupStrayTempFiles(dir));
   }
 
   void _showToast(String msg) {
@@ -3803,7 +3835,7 @@ class _PreviewShellState extends State<PreviewShell>
   Future<void> _loadRealSteamLibrary({bool silentIfEmpty = false}) async {
     setState(() => _loadingSteam = true);
     try {
-      final userState = await ConfigStore.loadReadOnly();
+      final userState = await ConfigStore.loadReadOnly(asBaseline: true);
       DebugLogger.instance.showDebugInWindow = userState.config.debugShowInWindow;
       DebugLogger.instance.setSecrets([
         userState.config.apiKey,

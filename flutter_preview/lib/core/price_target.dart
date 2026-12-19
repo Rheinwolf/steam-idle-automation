@@ -3,6 +3,7 @@ import 'dart:io';
 import 'dart:math' as math;
 
 import 'config_store.dart';
+import 'safe_store.dart';
 
 /// Fetches JSON: GET when [body] is null, otherwise POST with a JSON body.
 typedef PriceJsonFetch = Future<Object?> Function(Uri url, {String? body});
@@ -247,8 +248,7 @@ class PriceTarget {
 
   static Future<void> saveOwn(String dataDir, Map<int, double> own) async {
     final f = _file(dataDir, ownFile);
-    await f.parent.create(recursive: true);
-    await f.writeAsString(encodeOwn(own));
+    await SafeStore.atomicWriteJson(f.path, null, text: encodeOwn(own));
   }
 
   // -- network ----------------------------------------------------------------
@@ -403,8 +403,7 @@ class PriceTarget {
     }
     if (changed) {
       try {
-        await file.parent.create(recursive: true);
-        await file.writeAsString(encodeCache(cache));
+        await SafeStore.atomicWriteJson(file.path, null, text: encodeCache(cache), keepBackup: false);
       } catch (e) {
         log?.call('[price] cache not saved: $e');
       }

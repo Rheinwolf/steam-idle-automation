@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 import 'readable_json.dart';
+import 'safe_store.dart';
 
 /// What the logged-in Steam account owns, wishes for and ignores, plus a cheap
 /// pre-check per package. Same logic as `store_userdata.py` in the Python app.
@@ -230,13 +231,13 @@ class AppDetailsCache {
     final p = path;
     if (!_dirty || p == null) return;
     try {
-      final f = File(p);
-      f.parent.createSync(recursive: true);
-      f.writeAsStringSync(readableJson({
+      SafeStore.atomicWriteTextSync(p, readableJson({
         'apps': {for (final e in _items.entries) '${e.key}': e.value.toJson()}
       }));
       _dirty = false;
-    } catch (_) {}
+    } catch (_) {
+      // Cache only: stays dirty and is written again next time (logged by SafeStore).
+    }
   }
 }
 

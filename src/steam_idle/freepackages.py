@@ -32,6 +32,7 @@ from typing import Callable, Iterable, Optional
 from .readable_json import dumps_readable
 from . import purchase_result
 from .debug_log import dlog_debug, dlog_info, dlog_warn
+from . import safe_store
 
 STORE_SEARCH_URL = "https://store.steampowered.com/search/results/"
 STORE_APP_URL = "https://store.steampowered.com/app/{appid}/"
@@ -534,7 +535,6 @@ def load_free_cache(path: Path) -> FreePackageCache:
 
 def save_free_cache(cache: FreePackageCache, path: Path) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_suffix(path.suffix + ".tmp")
     searches_payload = {}
     for key, cs in cache.searches.items():
         searches_payload[key] = {
@@ -551,8 +551,8 @@ def save_free_cache(cache: FreePackageCache, path: Path) -> None:
         "searches": searches_payload,
     }
     # One item per line (readable in any text editor) – still fast for 66,000 items.
-    tmp.write_text(dumps_readable(payload), encoding="utf-8")
-    tmp.replace(path)
+    # Large cache: no .bak copy (it is rebuilt from Steam if lost).
+    safe_store.atomic_write_json(path, payload, text=dumps_readable(payload), keep_backup=False)
 
 
 def apply_cached_achievements(items: Iterable[FreeItem], cache: FreePackageCache) -> None:
@@ -1809,7 +1809,6 @@ def load_claimed(path: Path) -> ClaimedHistory:
 
 def save_claimed(history: ClaimedHistory, path: Path) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_suffix(path.suffix + ".tmp")
     skipped_out = {
         k: {
             "name": e.name,
@@ -1830,8 +1829,7 @@ def save_claimed(history: ClaimedHistory, path: Path) -> None:
         "fail_counts": fails_out,
         "activations": [round(t, 3) for t in sorted(history.activations)],
     }
-    tmp.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    tmp.replace(path)
+    safe_store.atomic_write_json(path, payload)
 
 
 # -- batch claim engine (rate-limit aware, transparent per-item status) ------

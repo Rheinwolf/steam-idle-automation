@@ -25,7 +25,7 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
     __package__ = "steam_idle"  # noqa: A001
 
-from . import __version__, config as cfg
+from . import __version__, config as cfg, safe_store
 from .achievement_view import (RESULTS_OK, apply_percentages, fetch_global_percentages, format_unlock_time,
                                plan_changes, run_worker, summary)
 from .cleanup import cleanup_steam_leftovers, restart_steam, steam_is_running
@@ -35,9 +35,9 @@ from .config import (ACH_ORDER_MODES, ACH_ORDER_PROGRESS, ACH_ORDER_RANDOM, FREE
                      STORAGE_APPDATA, STORAGE_CUSTOM, STORAGE_DOCUMENTS, STORAGE_LOCAL, STORAGE_MODES,
                      Settings, load_done, load_settings, normalize_achievements_order, parse_excluded,
                      save_done, save_settings)
-from .debug_log import (LOG_ALL, LOG_IMPORTANT, LOG_LEVELS, LOG_OFF, LVL_DEBUG, LVL_INFO, LVL_WARN,
+from .debug_log import (LOG_ALL, LOG_IMPORTANT, LOG_LEVELS, LOG_OFF, LVL_DEBUG, LVL_ERROR, LVL_INFO, LVL_WARN,
                         LOG_ROTATE_KEEP_MAX, LOG_ROTATE_MB_MAX, clamp_rotate_keep, clamp_rotate_mb,
-                        dlog_debug, dlog_info, dlog_warn, format_file_size, format_settings_summary,
+                        dlog_debug, dlog_error, dlog_info, dlog_warn, format_file_size, format_settings_summary,
                         get_logger, normalize_log_level)
 from .store_userdata import (PRE_BASE_GAME, PRE_UNAVAILABLE, AppDetailsCache, UserData,
                              USERDATA_TTL_SECONDS, base_appid_from_reason, base_game_is_free,
@@ -519,6 +519,7 @@ class App:
             self.tabs.select(self.settings_tab)
         self.root.after(200, self._poll)
         self.root.after(REFRESH_MS, self._tick)
+        self.root.after(800, self._report_storage_recovery)
         if self.settings.check_updates:
             self.root.after(4000, lambda: self.on_check_updates(manual=False))
         if self.settings.remote_enabled:
@@ -1545,7 +1546,7 @@ class App:
         self.settings.achievements_order = order
         if order == ACH_ORDER_RANDOM:
             self._ach_random_seed = random.randrange(1, 2**31)
-        save_settings(self.settings)
+        self._save_settings(self.settings)
         self._update_ach_order_controls()
         dlog_info("ui", f"Achievements order changed -> {order}")
         self._apply_live_ach_order()
@@ -1584,7 +1585,7 @@ class App:
         self.settings.playtime_order = order
         if order == PT_ORDER_RANDOM:
             self._pt_random_seed = random.randrange(1, 2**31)
-        save_settings(self.settings)
+        self._save_settings(self.settings)
         self._update_pt_order_controls()
         dlog_info("ui", f"Playtime order changed -> {order}")
         self._apply_live_pt_order()
@@ -1878,7 +1879,7 @@ class App:
 
     def _requeue_achievement_game(self, appid: int, name: str) -> None:
         self.ach_done.discard(appid)
-        save_done(self.ach_done, cfg.ACHIEVEMENTS_DONE_FILE)
+        self._save_done(self.ach_done, cfg.ACHIEVEMENTS_DONE_FILE)
         dlog_info("ui", f"Re-queued achievement game appid={appid} ({name})")
         if self.ach_scheduler is not None and not self._pipeline_owns_ach and self.games is not None:
             game = next((g for g in self.games if g.appid == appid), None)
@@ -1907,7 +1908,7 @@ class App:
                 return
             if appid in self.done:
                 self.done.discard(appid)
-                save_done(self.done)
+                self._save_done(self.done)
             self.playtime_scheduler.enqueue_games([game], force_requeue=True, front=True)
             self._playtime_was_standby = False
             self.playtime_snapshot = self.playtime_scheduler.snapshot()
@@ -1924,7 +1925,7 @@ class App:
             return
         if appid in self.done:
             self.done.discard(appid)
-            save_done(self.done)
+            self._save_done(self.done)
         self._set_view_mode("playtime")
         self._playtime_was_standby = False
         msg = self.t("single_playtime_started", name=game.name)
@@ -1942,7 +1943,7 @@ class App:
                 return
             if appid in self.ach_done:
                 self.ach_done.discard(appid)
-                save_done(self.ach_done, cfg.ACHIEVEMENTS_DONE_FILE)
+                self._save_done(self.ach_done, cfg.ACHIEVEMENTS_DONE_FILE)
             self.ach_scheduler.enqueue_games([game], force_requeue=True, front=True)
             self._ach_was_standby = False
             self.ach_snapshot = self.ach_scheduler.snapshot()
@@ -1959,7 +1960,7 @@ class App:
             return
         if appid in self.ach_done:
             self.ach_done.discard(appid)
-            save_done(self.ach_done, cfg.ACHIEVEMENTS_DONE_FILE)
+            self._save_done(self.ach_done, cfg.ACHIEVEMENTS_DONE_FILE)
         self._set_view_mode("achievements")
         self._ach_was_standby = False
         msg = self.t("single_ach_started", name=game.name)
@@ -2375,7 +2376,7 @@ class App:
         for key in ("include_games", "include_free", "include_apps", "include_extra"):
             setattr(s, key, bool(self.vars[key].get()))
         s.name_filter = self.vars["name_filter"].get()
-        save_settings(s)
+        self._save_settings(s)
         self.lib_vtable.scroll_to(0)
         self._render()
 
@@ -2619,7 +2620,7 @@ class App:
         s = self.settings
         if not s.remote_token:
             s.remote_token = remote_server.generate_token()
-            save_settings(s)
+            self._save_settings(s)
         if getattr(self, "_remote_server", None) is None:
             bridge = remote_server.UiThreadBridge(self, lambda fn: self.events.put(("call", fn)))
             self._remote_server = remote_server.RemoteServer(bridge, version=__version__, app_kind="python")
@@ -2649,7 +2650,7 @@ class App:
             return None
         if not s.remote_pair_secret:
             s.remote_pair_secret = remote_tls.new_pair_secret()
-            save_settings(s)
+            self._save_settings(s)
         if starting is None:
             starting = not getattr(self, "_remote_cert_checked", False)
         self._remote_cert_checked = True
@@ -2700,7 +2701,7 @@ class App:
                                             s.remote_cert_unit):
             return
         s.remote_tls, s.remote_cert_renew, s.remote_cert_every, s.remote_cert_unit = tls_on, renew, every, unit
-        save_settings(s)
+        self._save_settings(s)
         if restart and s.remote_enabled:
             self._remote_start()
         else:
@@ -2714,7 +2715,7 @@ class App:
     def _remote_toggle(self) -> None:
         s = self.settings
         s.remote_enabled = bool(self.vars["remote_enabled"].get())
-        save_settings(s)
+        self._save_settings(s)
         if s.remote_enabled:
             self._remote_start()
         else:
@@ -2733,7 +2734,7 @@ class App:
         if port == self.settings.remote_port:
             return
         self.settings.remote_port = port
-        save_settings(self.settings)
+        self._save_settings(self.settings)
         if self.settings.remote_enabled:
             self._remote_start()
 
@@ -2743,7 +2744,7 @@ class App:
         self.settings.remote_token = remote_server.generate_token()
         # A new secret too: phones paired before cannot take over later certificates any more.
         self.settings.remote_pair_secret = remote_tls.new_pair_secret()
-        save_settings(self.settings)
+        self._save_settings(self.settings)
         if self.settings.remote_enabled:
             self._remote_start()
 
@@ -2969,7 +2970,7 @@ class App:
             s.max_parallel = value
             if "max_parallel" in self.vars:
                 self.vars["max_parallel"].set(str(value))
-            save_settings(s)
+            self._save_settings(s)
             return {"ok": True, "message": t("remote_msg_slots", n=value)}
         if action == "game_toggle":
             try:
@@ -3008,7 +3009,7 @@ class App:
         header_extra = [f"Settings: {format_settings_summary(self.settings)}"] if new_level == LOG_ALL else []
         changed = self._dlog.set_level(new_level, header_lines=header_extra)
         try:
-            save_settings(self.settings)
+            self._save_settings(self.settings)
         except OSError:
             pass
         self._update_log_file_info()
@@ -3054,7 +3055,7 @@ class App:
             self._dlog.set_rotation(mb, keep)
             dlog_info("log", f"Log limits changed: split at {mb} MB (0 = never), keep {keep} old parts (0 = all)")
             try:
-                save_settings(s)
+                self._save_settings(s)
             except OSError:
                 pass
         self._refresh_log_limits_ui()
@@ -3135,6 +3136,57 @@ class App:
             pass
         self.log_box.see("end")
         self.log_box.config(state="disabled")
+
+    def _report_save_error(self, filename: str, exc: Exception) -> None:
+        """A failed save is never shown as success: log it, show it in the status bar and once in a dialog."""
+        msg = self.t("save_failed", file=filename, error=exc.__class__.__name__)
+        dlog_error("store", f"{filename}: {exc}")
+
+        def show() -> None:
+            self._append(msg, level=LVL_ERROR, component="store")
+            self.status.set(msg)
+            now = time.monotonic()
+            if now - getattr(self, "_save_error_shown", -1e9) > 60:  # no dialog storm while e.g. disk is full
+                self._save_error_shown = now
+                messagebox.showerror(self.t("title"), msg, parent=self.root)
+
+        if threading.current_thread() is threading.main_thread():
+            show()
+        else:
+            self.events.put(("call", show))
+
+    def _report_storage_recovery(self) -> None:
+        """Tell the user when a damaged data file was replaced by its last good backup on start."""
+        for path in (cfg.CONFIG_FILE, cfg.DONE_FILE, cfg.ACHIEVEMENTS_DONE_FILE):
+            status = safe_store.last_status(path)
+            if status == safe_store.STATUS_RECOVERED:
+                msg = self.t("store_recovered", file=path.name)
+            elif status == safe_store.STATUS_CORRUPT:
+                msg = self.t("store_corrupt", file=path.name)
+            else:
+                continue
+            self._append(msg, level=LVL_WARN, component="store")
+            self.status.set(msg)
+        try:
+            safe_store.cleanup_stray_temp_files(cfg.DATA_DIR)
+        except OSError:
+            pass  # leftovers of crashed saves are harmless; next start tries again
+
+    def _save_settings(self, settings: Optional[Settings] = None) -> bool:
+        try:
+            save_settings(self.settings if settings is None else settings)
+            return True
+        except OSError as exc:
+            self._report_save_error("config.json", exc)
+            return False
+
+    def _save_done(self, done: set[int], path: Optional[Path] = None) -> bool:
+        try:
+            save_done(done, path)
+            return True
+        except OSError as exc:
+            self._report_save_error((path or cfg.DONE_FILE).name, exc)
+            return False
 
     def _append(self, message: str, *, level: str = LVL_INFO, component: str = "app") -> None:
         stamp = time.strftime("%H:%M:%S")
@@ -3413,7 +3465,7 @@ class App:
         chosen = self.vars["language"].get()
         s.language = next((code for code, name in LANGUAGE_NAMES.items() if name == chosen), "")
         problems += s.validate()
-        save_settings(s)
+        self._save_settings(s)
         header_extra = [f"Settings: {format_settings_summary(s)}"] if s.debug_log_level == LOG_ALL else []
         self._dlog.set_level(s.debug_log_level, header_lines=header_extra)
         self._update_log_file_info()
@@ -4336,7 +4388,7 @@ class App:
         self._ach_protected_retry = frozenset(self._ach_protected_retry | set(appids))
         for aid in appids:
             self.ach_done.discard(aid)
-        save_done(self.ach_done, cfg.ACHIEVEMENTS_DONE_FILE)
+        self._save_done(self.ach_done, cfg.ACHIEVEMENTS_DONE_FILE)
         self.games = self.games  # re-apply: these titles count no protected achievements any more
         dlog_info("ui", f"Retry protected achievements: {len(appids)} titles back to Open")
         if self.ach_scheduler is not None and not self._pipeline_owns_ach:
@@ -4962,7 +5014,7 @@ class App:
                     self._sync_log_secrets()
                     self.vars["free_sessionid"].set(res.sessionid)
                     self.vars["free_steam_login_secure"].set(res.steam_login_secure)
-                    save_settings(self.settings)
+                    self._save_settings(self.settings)
                     badge = self.t("free_verify_ok", user=res.account_name)
                     msg = self.t("free_mini_login_ok", user=res.account_name)
                     self.free_session_status.set(badge)
@@ -5150,7 +5202,7 @@ class App:
         self._sync_free_vars_to_settings()
         self._invalidate_owned_cache()
         try:
-            save_settings(self.settings)
+            self._save_settings(self.settings)
         except OSError:
             pass
         self._update_free_filter_summary()
@@ -5453,7 +5505,7 @@ class App:
             s.cards_check_minutes = card_farming.normalize_check_minutes(mins.get())
             mins.set(str(s.cards_check_minutes))
             try:
-                save_settings(s)
+                self._save_settings(s)
             except OSError:
                 pass
             if self._start_card_farming():
@@ -5688,7 +5740,7 @@ class App:
             self.settings.savegame_dir = "" if not text or Path(text).expanduser() == default else text
             self.settings.savegame_keep = savegames.normalize_keep(v_keep.get())
             try:
-                save_settings(self.settings)
+                self._save_settings(self.settings)
             except OSError:
                 pass
             return self._savegame_dir()
@@ -5903,7 +5955,7 @@ class App:
         def save_choice() -> None:
             self.settings.collections_rules = rules_now()
             self.settings.collections_prefix = collections_tidy.normalize_prefix(v_prefix.get())
-            save_settings(self.settings)
+            self._save_settings(self.settings)
 
         def show() -> None:
             if not win.winfo_exists():
@@ -6154,7 +6206,7 @@ class App:
             s.wishlist_country = wishlist.normalize_country(v_cc.get())
             v_cc.set(s.wishlist_country)
             try:
-                save_settings(s)
+                self._save_settings(s)
             except OSError:
                 pass
 
@@ -6477,7 +6529,7 @@ class App:
         before = self.settings.free_watch_hours
         self._sync_free_vars_to_settings()
         try:
-            save_settings(self.settings)
+            self._save_settings(self.settings)
         except OSError:
             pass
         if self.settings.free_watch_hours != before:
@@ -7139,7 +7191,7 @@ class App:
             choice = {name: bool(var.get()) for name, var in vars_.items()}
             for name, key in opts:
                 setattr(s, key, choice[name])
-            save_settings(s)
+            self._save_settings(s)
             result["choice"] = choice
             win.destroy()
 
@@ -7553,7 +7605,7 @@ class App:
                 self._sync_log_secrets()
                 self.vars["free_sessionid"].set(res.sessionid)
                 self.vars["free_steam_login_secure"].set(res.steam_login_secure)
-                save_settings(self.settings)
+                self._save_settings(self.settings)
                 self.free_session_status.set(ok_badge)
                 self._refresh_free_session_badge(ok_badge)
                 self.free_status_var.set(renew_msg)
@@ -8109,9 +8161,9 @@ class App:
     def on_reset(self) -> None:
         if messagebox.askyesno(self.t("title"), self.t("confirm_reset")):
             self.done.clear()
-            save_done(self.done)
+            self._save_done(self.done)
             self.ach_done.clear()
-            save_done(self.ach_done, cfg.ACHIEVEMENTS_DONE_FILE)
+            self._save_done(self.ach_done, cfg.ACHIEVEMENTS_DONE_FILE)
             self._append(self.t("reset_done"))
             self.status.set(self.t("reset_done"))
 
@@ -8314,7 +8366,7 @@ class App:
             pass
         s.achievements_natural = bool(self.vars["achievements_natural"].get())
         s.achievements_order = normalize_achievements_order(self._selected_ach_order())
-        save_settings(s)
+        self._save_settings(s)
 
 
 def _find_icon(filename: str = "icon.ico") -> Optional[Path]:
