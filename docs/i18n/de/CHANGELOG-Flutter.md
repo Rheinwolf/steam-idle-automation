@@ -4,6 +4,13 @@
 
 Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Release. Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [3.1.9] – 2026-12-19
+
+### Neu – Wunschliste und Angebots-Alarm
+- **Wunschliste:** Ein neuer Knopf *Wunschliste …* im Reiter Free Packages zeigt deine Steam-Wunschliste mit heutigen Preisen, Rabatten und dem Ende jedes Angebots – größter Rabatt zuerst. Doppelklick öffnet die Store-Seite.
+- **Angebots-Alarm:** Mindest-Rabatt (Standard 50 %) und/oder Preisgrenze sowie den Prüf-Abstand (Stunden, 0 = aus) einstellen. Neue Angebote landen einmal pro Preis im Protokoll; endet ein Angebot, wird das Spiel vergessen, damit das nächste wieder gemeldet wird (`wishlist_alerts.json`). Klappt ohne Free-Packages-Login – die Wunschliste muss öffentlich sein oder ein Web-API-Key eingetragen.
+- **Tests:** 5 neue Tests (`wishlist_test.dart`), insgesamt 124.
+
 ## [3.1.8] – 2026-12-19
 
 ### Neu – Viele Steam-Keys auf einmal einlösen

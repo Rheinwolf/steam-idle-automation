@@ -4,6 +4,13 @@
 
 Beide programma's delen één versienummer en verschijnen in dezelfde release. Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [3.1.9] – 2026-12-19
+
+### Toegevoegd – Verlanglijst en aanbiedingsalarm
+- **Verlanglijst:** een nieuwe knop *Verlanglijst …* op het tabblad Free Packages toont je Steam-verlanglijst met de prijzen van vandaag, kortingen en wanneer elke aanbieding eindigt – grootste korting eerst. Dubbelklikken opent de winkelpagina.
+- **Aanbiedingsalarm:** stel een minimale korting (standaard 50 %) en/of een prijsgrens in en hoe vaak gecontroleerd wordt (uren, 0 = uit). Nieuwe aanbiedingen komen één keer per prijs in het logboek; eindigt een aanbieding, dan wordt het spel vergeten zodat de volgende weer gemeld wordt (`wishlist_alerts.json`). Werkt zonder Free Packages-login – de verlanglijst moet openbaar zijn of er moet een Web API-sleutel ingevuld zijn.
+- **Tests:** 5 nieuwe tests (`wishlist_test.dart`), in totaal 124.
+
 ## [3.1.8] – 2026-12-19
 
 ### Toegevoegd – Veel Steam-keys tegelijk inwisselen

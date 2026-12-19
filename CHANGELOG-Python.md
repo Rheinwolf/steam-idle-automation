@@ -4,6 +4,13 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [3.1.9] – 2026-12-19
+
+### Added – Wishlist and deal alarm
+- **Wishlist:** a new *Wishlist …* button on the Free Packages tab shows your Steam wishlist with today's prices, discounts and when each sale ends – biggest discount first. Double-click opens the store page.
+- **Deal alarm:** set a minimum discount (default 50 %) and/or a price limit and how often to check (hours, 0 = off). New deals are written to the log once per price; when a sale ends the game is forgotten, so the next sale is reported again (`wishlist_alerts.json`). Works without the Free Packages login – the wishlist must be public, or a Web API key entered.
+- **Tests:** 8 new tests (`test_wishlist.py`), 326 in total.
+
 ## [3.1.8] – 2026-12-19
 
 ### Added – Redeem many Steam keys at once

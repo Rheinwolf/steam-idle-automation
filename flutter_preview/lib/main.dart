@@ -32,12 +32,14 @@ import 'core/steam_library.dart';
 import 'core/steam_login.dart';
 import 'core/steamworks_finder.dart';
 import 'core/updater.dart';
+import 'core/vdf_reader.dart';
+import 'core/wishlist.dart';
 import 'models.dart';
 import 'remote_qr.dart';
 import 'theme.dart';
 
 /// The one place for the app version (window, sidebar, debug log).
-const String kAppVersion = '3.1.8';
+const String kAppVersion = '3.1.9';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -182,6 +184,12 @@ class _PreviewShellState extends State<PreviewShell>
   bool _freeWatchBusy = false;
   FreeWatchState _freeWatchState = FreeWatchState();
   Timer? _freeWatchTimer;
+  int _wishHours = 0;
+  int _wishMinDiscount = 50;
+  double _wishMaxPrice = 0;
+  String _wishCountry = '';
+  bool _wishBusy = false;
+  double? _wishLastCheck;
   CardFarmer? _cardFarmer;
   int _cardsParallel = 4;
   int _cardsCheckMinutes = 20;
@@ -324,7 +332,10 @@ class _PreviewShellState extends State<PreviewShell>
     )..repeat(reverse: true);
 
     _simTimer = Timer.periodic(const Duration(milliseconds: 1200), (_) => _onSimTick());
-    _freeWatchTimer = Timer.periodic(const Duration(seconds: 30), (_) => _maybeRunFreeWatch());
+    _freeWatchTimer = Timer.periodic(const Duration(seconds: 30), (_) {
+      _maybeRunFreeWatch();
+      _maybeRunWishlistCheck();
+    });
     _playTimer = Timer.periodic(PlayDetect.checkEvery, (_) => unawaited(_checkOwnPlay()));
 
     if (widget.autoLoadRealLibrary) {
@@ -1752,6 +1763,218 @@ class _PreviewShellState extends State<PreviewShell>
     );
   }
 
+  // -- Wishlist and deal alarm (E) --------------------------------------------
+
+  Future<String> _wishSteamId() async {
+    final sid = _userConfig.steamId.trim();
+    if (RegExp(r'^\d{17}$').hasMatch(sid)) return sid;
+    try {
+      final dir = await SteamLibraryService.findSteamDir(_userConfig.steamPath);
+      if (dir != null) {
+        final local = await SteamVdfReader.detectSteamId64(dir);
+        if (local != null && local.isNotEmpty) return local;
+      }
+    } catch (_) {}
+    final fromLogin = _cardSteamId;
+    return fromLogin == null ? '' : '$fromLogin';
+  }
+
+  void _maybeRunWishlistCheck() {
+    if (!_usingRealSteam || _wishHours <= 0 || _wishBusy) return;
+    final last = _wishLastCheck;
+    if (last == null) {
+      _wishBusy = true;
+      unawaited(Wishlist.loadAlerts(_userConfig.dataDirPath).then((v) {
+        _wishLastCheck = v.$2;
+        _wishBusy = false;
+      }));
+      return;
+    }
+    if (Wishlist.isDue(last, _wishHours)) unawaited(_runWishlistCheck());
+  }
+
+  /// Loads wishlist + prices, logs new deals. Returns (all items sorted, new deals, error text).
+  Future<(List<WishItem>, List<WishItem>, String)> _runWishlistCheck({bool manual = false}) async {
+    if (_wishBusy) return (<WishItem>[], <WishItem>[], tr('läuft schon …'));
+    _wishBusy = true;
+    try {
+      final sid = await _wishSteamId();
+      if (sid.isEmpty) return (<WishItem>[], <WishItem>[], tr('Keine SteamID64 gefunden – bitte in den Einstellungen eintragen.'));
+      final now = DateTime.now().millisecondsSinceEpoch / 1000;
+      _wishLastCheck = now;
+      final wish = await Wishlist.fetchWishlist(sid, _userConfig.apiKey);
+      if (wish == null) return (<WishItem>[], <WishItem>[], tr('Wunschliste konnte nicht geladen werden (Netzwerk?).'));
+      if (wish.isEmpty) {
+        return (
+          <WishItem>[],
+          <WishItem>[],
+          tr('Wunschliste ist leer oder privat – in Steam › Profil › Privatsphäre öffentlich stellen oder einen Web-API-Key eintragen.')
+        );
+      }
+      final country = _wishCountry.isNotEmpty ? _wishCountry : Wishlist.defaultCountry();
+      final prices = await Wishlist.fetchPrices([for (final w in wish) w.appid], country,
+          language: L10n.language == 'de' ? 'german' : 'english');
+      final items = Wishlist.sortItems(Wishlist.merge(wish, prices));
+      final (reported, _) = await Wishlist.loadAlerts(_userConfig.dataDirPath);
+      final (deals, updated) = Wishlist.newDeals(items, reported, _wishMinDiscount, _wishMaxPrice);
+      await Wishlist.saveAlerts(_userConfig.dataDirPath, updated, now);
+      _addLog(tr('Wunschliste: {0} Spiele, {1} im Angebot, {2} neue(s) Angebot(e).',
+          ['${items.length}', '${items.where((i) => i.onSale).length}', '${deals.length}']), tag: 'wishlist');
+      for (final d in deals.take(25)) {
+        _addLog(tr('Angebot auf deiner Wunschliste: {0} −{1} % für {2} (sonst {3}).',
+            [d.displayName, '${d.discountPct}', d.priceText, d.originalText.isEmpty ? '–' : d.originalText]),
+            tag: 'wishlist', severity: 'warn');
+      }
+      if (deals.isNotEmpty && !manual && mounted) {
+        _showToast(tr('🏷 {0} neue(s) Angebot(e) auf deiner Wunschliste', ['${deals.length}']));
+      }
+      return (items, deals, '');
+    } finally {
+      _wishBusy = false;
+    }
+  }
+
+  Future<void> _openWishlist() async {
+    final p = AppPalette.of(widget.preset);
+    final hoursCtrl = TextEditingController(text: '$_wishHours');
+    final discCtrl = TextEditingController(text: '$_wishMinDiscount');
+    final priceCtrl = TextEditingController(text: _wishMaxPrice == 0 ? '0' : '$_wishMaxPrice');
+    final ccCtrl = TextEditingController(text: _wishCountry);
+    var items = <WishItem>[];
+    var busy = false;
+    var status = tr('„Jetzt prüfen“ drücken, um die Wunschliste zu laden.');
+
+    void saveOpts() {
+      _wishHours = Wishlist.normalizeHours(hoursCtrl.text);
+      _wishMinDiscount = Wishlist.normalizeDiscount(discCtrl.text);
+      _wishMaxPrice = Wishlist.normalizePrice(priceCtrl.text);
+      _wishCountry = Wishlist.normalizeCountry(ccCtrl.text);
+      _saveUiPref({
+        'wishlist_check_hours': _wishHours,
+        'wishlist_min_discount': _wishMinDiscount,
+        'wishlist_max_price': _wishMaxPrice,
+        'wishlist_country': _wishCountry,
+      });
+    }
+
+    Widget field(String label, TextEditingController c, double w, String key) => Row(mainAxisSize: MainAxisSize.min, children: [
+          Text(label, style: TextStyle(color: p.text, fontSize: 12)),
+          const SizedBox(width: 4),
+          SizedBox(
+            width: w,
+            child: TextField(
+              key: ValueKey(key),
+              controller: c,
+              style: TextStyle(color: p.text, fontSize: 12),
+              decoration: const InputDecoration(isDense: true),
+            ),
+          ),
+        ]);
+
+    await showDialog<void>(
+      context: context,
+      builder: (ctx) => StatefulBuilder(builder: (ctx, setD) {
+        Future<void> check() async {
+          saveOpts();
+          setD(() {
+            busy = true;
+            status = tr('lade Wunschliste und Preise …');
+          });
+          final (got, deals, err) = await _runWishlistCheck(manual: true);
+          if (!ctx.mounted) return;
+          setD(() {
+            busy = false;
+            if (got.isNotEmpty) items = got;
+            status = err.isNotEmpty
+                ? err
+                : tr('Wunschliste: {0} Spiele, {1} im Angebot, {2} neue(s) Angebot(e).',
+                    ['${got.length}', '${got.where((i) => i.onSale).length}', '${deals.length}']);
+          });
+        }
+
+        String ends(WishItem i) {
+          if (i.discountEnd <= 0) return '';
+          final d = DateTime.fromMillisecondsSinceEpoch(i.discountEnd * 1000);
+          String two(int v) => v.toString().padLeft(2, '0');
+          return '${two(d.day)}.${two(d.month)}. ${two(d.hour)}:${two(d.minute)}';
+        }
+
+        return AlertDialog(
+          backgroundColor: p.surface,
+          title: Text(tr('Wunschliste und Angebots-Alarm'), style: TextStyle(color: p.text)),
+          content: SizedBox(
+            width: 820,
+            height: 520,
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(
+                  tr('Deine Steam-Wunschliste mit den heutigen Preisen. Die App meldet ein Spiel einmal, wenn sein Rabatt deinen Prozentwert erreicht oder der Angebotspreis auf deine Grenze fällt (0 = diese Regel ignorieren). Mit einem Prüf-Abstand schaut die App selbst nach und schreibt neue Angebote ins Protokoll. Die Wunschliste muss öffentlich sein oder ein Web-API-Key eingetragen. Doppelklick öffnet die Store-Seite.'),
+                  style: TextStyle(color: p.muted, fontSize: 12, height: 1.35)),
+              const SizedBox(height: 8),
+              Wrap(spacing: 14, runSpacing: 6, crossAxisAlignment: WrapCrossAlignment.center, children: [
+                field(tr('Prüfen alle (Std., 0 = aus)'), hoursCtrl, 44, 'wish_hours'),
+                field(tr('ab Rabatt %'), discCtrl, 44, 'wish_discount'),
+                field(tr('oder Preis ≤'), priceCtrl, 60, 'wish_price'),
+                field('${tr('Land')} (${Wishlist.defaultCountry()})', ccCtrl, 36, 'wish_country'),
+              ]),
+              const SizedBox(height: 8),
+              Expanded(
+                child: ListView.builder(
+                  itemCount: items.length,
+                  itemBuilder: (_, i) {
+                    final it = items[i];
+                    final deal = Wishlist.isDeal(it, _wishMinDiscount, _wishMaxPrice);
+                    return InkWell(
+                      key: ValueKey('wish_${it.appid}'),
+                      onDoubleTap: () => _openSteamUrl(it.url),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 4),
+                        child: Row(children: [
+                          Expanded(
+                              child: Text(it.displayName,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: TextStyle(color: deal ? p.success : p.text, fontSize: 12.5))),
+                          SizedBox(
+                              width: 70,
+                              child: Text(it.onSale ? '-${it.discountPct} %' : '',
+                                  style: TextStyle(color: deal ? p.success : p.muted, fontSize: 12))),
+                          SizedBox(width: 90, child: Text(it.priceText, style: TextStyle(color: p.text, fontSize: 12))),
+                          SizedBox(
+                              width: 90,
+                              child: Text(it.onSale ? it.originalText : '',
+                                  style: TextStyle(color: p.muted, fontSize: 11.5, decoration: TextDecoration.lineThrough))),
+                          SizedBox(width: 110, child: Text(ends(it), style: TextStyle(color: p.muted, fontSize: 11.5))),
+                        ]),
+                      ),
+                    );
+                  },
+                ),
+              ),
+              const SizedBox(height: 6),
+              Text(status, key: const ValueKey('wish_status'), style: TextStyle(color: p.muted, fontSize: 11.5)),
+            ]),
+          ),
+          actions: [
+            TextButton(
+              key: const ValueKey('wish_check'),
+              onPressed: busy ? null : () => unawaited(check()),
+              child: Text(tr('Jetzt prüfen')),
+            ),
+            TextButton(
+                onPressed: () {
+                  saveOpts();
+                  Navigator.of(ctx).pop();
+                },
+                child: Text(tr('Schließen'))),
+          ],
+        );
+      }),
+    );
+    hoursCtrl.dispose();
+    discCtrl.dispose();
+    priceCtrl.dispose();
+    ccCtrl.dispose();
+  }
+
   String _keyStateLabel(KeyState s) => switch (s) {
         KeyState.redeemed => tr('✔ eingelöst'),
         KeyState.owned => tr('schon im Besitz'),
@@ -2261,6 +2484,10 @@ class _PreviewShellState extends State<PreviewShell>
           _freeOnlyPromos = userState.config.freeOnlyPromos;
           _freeWatchHours = userState.config.freeWatchHours;
           _freeWatchClaim = userState.config.freeWatchClaim;
+          _wishHours = userState.config.wishlistCheckHours;
+          _wishMinDiscount = userState.config.wishlistMinDiscount;
+          _wishMaxPrice = userState.config.wishlistMaxPrice;
+          _wishCountry = userState.config.wishlistCountry;
           _cardsParallel = userState.config.cardsParallel;
           _cardsCheckMinutes = userState.config.cardsCheckMinutes;
           _pauseWhenPlaying = userState.config.pauseWhenPlaying;
@@ -5211,6 +5438,15 @@ class _PreviewShellState extends State<PreviewShell>
                         label: Text(tr('Keys einlösen …'), style: TextStyle(color: p.muted, fontSize: 12)),
                       ),
                     ),
+                    Tooltip(
+                      message: tr('Wunschliste mit heutigen Preisen und Angebots-Alarm'),
+                      child: TextButton.icon(
+                        key: const ValueKey('wish_open'),
+                        onPressed: () => unawaited(_openWishlist()),
+                        icon: Icon(Icons.local_offer_outlined, size: 16, color: p.muted),
+                        label: Text(tr('Wunschliste …'), style: TextStyle(color: p.muted, fontSize: 12)),
+                      ),
+                    ),
                     _freeSortDropdown(p),
                     if (_freeSortBy == 'random')
                       Tooltip(
@@ -5780,6 +6016,10 @@ class _PreviewShellState extends State<PreviewShell>
       'free_only_promos': _freeOnlyPromos,
       'free_watch_hours': _freeWatchHours,
       'free_watch_claim': _freeWatchClaim,
+      'wishlist_check_hours': _wishHours,
+      'wishlist_min_discount': _wishMinDiscount,
+      'wishlist_max_price': _wishMaxPrice,
+      'wishlist_country': _wishCountry,
       'cards_parallel': _cardsParallel,
       'cards_check_minutes': _cardsCheckMinutes,
       'refund_guard': _refundGuard,

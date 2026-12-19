@@ -4,6 +4,13 @@
 
 Os dois programas compartilham um mesmo número de versão e saem no mesmo release. Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [3.1.9] – 2026-12-19
+
+### Adicionado – Lista de desejos e alarme de ofertas
+- **Lista de desejos:** um novo botão *Lista de desejos …* na aba Free Packages mostra sua lista de desejos da Steam com os preços de hoje, os descontos e quando cada oferta termina – maior desconto primeiro. Clique duplo abre a página da loja.
+- **Alarme de ofertas:** defina um desconto mínimo (padrão 50 %) e/ou um preço limite e de quanto em quanto tempo verificar (horas, 0 = desligado). Novas ofertas vão para o log uma vez por preço; quando uma oferta acaba o jogo é esquecido, para a próxima ser avisada de novo (`wishlist_alerts.json`). Funciona sem o login do Free Packages – a lista precisa ser pública ou uma chave Web API informada.
+- **Testes:** 5 testes novos (`wishlist_test.dart`), 124 no total.
+
 ## [3.1.8] – 2026-12-19
 
 ### Adicionado – Resgatar muitas chaves Steam de uma vez

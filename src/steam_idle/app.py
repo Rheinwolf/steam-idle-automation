@@ -71,7 +71,7 @@ from .scheduler import (MODE_ACHIEVEMENTS, MODE_IDLE, SKIP_DONE, SKIP_EXCLUDED, 
 from .steam_login import capture_steam_login, clear_login_profile, refresh_steam_cookies_headless
 from .steamworks import SteamworksError, find_dll
 from .virtual_table import VirtualTable
-from . import card_farming, free_watch, play_detect, key_redeem, license_cleanup, purchase_result, qrcodegen, refund_guard, remote_server, updater
+from . import card_farming, free_watch, play_detect, key_redeem, license_cleanup, purchase_result, qrcodegen, refund_guard, remote_server, updater, wishlist
 
 # Emergency brake for silent session renewals inside the Free Packages pipeline
 RENEW_BRAKE_MAX = 3
@@ -933,6 +933,8 @@ class App:
                    command=self._open_license_cleanup).pack(side="left", padx=(6, 0))
         ttk.Button(view_row, text=t("keys_open"), style="Compact.TButton",
                    command=self._open_key_redeem).pack(side="left", padx=(6, 0))
+        ttk.Button(view_row, text=t("wish_open"), style="Compact.TButton",
+                   command=self._open_wishlist).pack(side="left", padx=(6, 0))
         self._free_view_sort_map = {key: t(f"free_view_sort_{key}") for key in VIEW_SORTS}
         self.vars["free_sort_by"] = tk.StringVar(
             value=self._free_view_sort_map[normalize_view_sort(s.free_sort_by)]
@@ -2202,6 +2204,7 @@ class App:
             )
 
         self._maybe_run_free_watch()
+        self._maybe_run_wishlist_check()
 
         # Accumulate real wall-clock Free Packages runtime (including cooldown & pipeline) for rhythm ETA
         if self.pipeline_active:
@@ -4599,6 +4602,185 @@ class App:
         load()
 
     # -- Redeem many keys (G) -------------------------------------------------
+    # -- Wishlist and deal alarm (E) -------------------------------------------
+    def _wishlist_steam_id(self) -> str:
+        from .library import detect_local_steam_id, find_steam_folder
+        sid = self.settings.steam_id.strip()
+        if sid.isdigit():
+            return sid
+        try:
+            return detect_local_steam_id(find_steam_folder(self.settings.steam_path))
+        except Exception:  # noqa: BLE001
+            return ""
+
+    def _maybe_run_wishlist_check(self) -> None:
+        s = self.settings
+        if s.wishlist_check_hours <= 0 or getattr(self, "_wishlist_busy", False):
+            return
+        last = getattr(self, "_wishlist_last_check", None)
+        if last is None:
+            last = self._wishlist_last_check = wishlist.load_last_check(cfg.DATA_DIR / wishlist.ALERTS_FILE)
+        if wishlist.is_due(last, s.wishlist_check_hours):
+            self._run_wishlist_check(manual=False)
+
+    def _run_wishlist_check(self, manual: bool = False, on_done=None) -> None:
+        """Reads wishlist + prices in the background, logs new deals; ``on_done(items, deals, error)`` in the UI."""
+        if getattr(self, "_wishlist_busy", False):
+            return
+        s = self.settings
+        sid = self._wishlist_steam_id()
+        t = self.t
+        if not sid:
+            if on_done:
+                on_done([], [], t("wish_no_steamid"))
+            return
+        self._wishlist_busy = True
+        country = s.wishlist_country or wishlist.default_country()
+        language = "german" if self.t.language == "de" else "english"
+        min_discount, max_price = s.wishlist_min_discount, s.wishlist_max_price
+        alerts_path = cfg.DATA_DIR / wishlist.ALERTS_FILE
+
+        def work() -> None:
+            items: list = []
+            deals: list = []
+            error = ""
+            now = time.time()
+            wish = wishlist.fetch_wishlist(sid, s.api_key)
+            if wish is None:
+                error = t("wish_error")
+            elif not wish:
+                error = t("wish_empty")
+            else:
+                prices = wishlist.fetch_prices([w.appid for w in wish], country, language)
+                items = wishlist.sort_items(wishlist.merge(wish, prices))
+                reported = wishlist.load_alerts(alerts_path)
+                deals, updated = wishlist.new_deals(items, reported, min_discount, max_price)
+                try:
+                    wishlist.save_alerts(alerts_path, updated, now)
+                except OSError:
+                    pass
+            self._wishlist_last_check = now
+
+            def done() -> None:
+                self._wishlist_busy = False
+                if items:
+                    on_sale = sum(1 for i in items if i.on_sale)
+                    self._append(t("wish_checked", total=len(items), sale=on_sale, new=len(deals)), component="wishlist")
+                for d in deals[:25]:
+                    self._append(t("wish_deal", name=d.display_name, pct=d.discount_pct, price=d.price_text,
+                                   was=d.original_text or "–"), level=LVL_WARN, component="wishlist")
+                if error and manual:
+                    self._append(error, component="wishlist")
+                if on_done:
+                    on_done(items, deals, error)
+            self.events.put(("call", done))
+
+        threading.Thread(target=work, daemon=True).start()
+
+    def _open_wishlist(self) -> None:
+        """Window: wishlist with current prices, deal alarm settings and a check button."""
+        t = self.t
+        old = getattr(self, "_wish_win", None)
+        if old is not None:
+            try:
+                old.lift()
+                return
+            except tk.TclError:
+                pass
+        s = self.settings
+        win = tk.Toplevel(self.root)
+        self._wish_win = win
+        win.title(t("wish_title"))
+        win.geometry("900x620")
+        win.transient(self.root)
+        frame = ttk.Frame(win, padding=10)
+        frame.pack(fill="both", expand=True)
+        ttk.Label(frame, text=t("wish_hint"), style="Muted.TLabel", wraplength=860,
+                  justify="left").pack(anchor="w", pady=(0, 6))
+        opts = ttk.Frame(frame)
+        opts.pack(fill="x", pady=(0, 6))
+        v_hours = tk.StringVar(value=str(s.wishlist_check_hours))
+        v_disc = tk.StringVar(value=str(s.wishlist_min_discount))
+        v_price = tk.StringVar(value=(f"{s.wishlist_max_price:g}" if s.wishlist_max_price else "0"))
+        v_cc = tk.StringVar(value=s.wishlist_country)
+        ttk.Label(opts, text=t("wish_every")).pack(side="left")
+        ttk.Spinbox(opts, from_=0, to=wishlist.HOURS_MAX, width=5, textvariable=v_hours).pack(side="left", padx=(4, 2))
+        ttk.Label(opts, text=t("wish_hours_off")).pack(side="left", padx=(0, 12))
+        ttk.Label(opts, text=t("wish_min_discount")).pack(side="left")
+        ttk.Spinbox(opts, from_=0, to=100, increment=5, width=5, textvariable=v_disc).pack(side="left", padx=(4, 12))
+        ttk.Label(opts, text=t("wish_max_price")).pack(side="left")
+        ttk.Entry(opts, textvariable=v_price, width=7).pack(side="left", padx=(4, 12))
+        ttk.Label(opts, text=t("wish_country")).pack(side="left")
+        ttk.Entry(opts, textvariable=v_cc, width=4).pack(side="left", padx=(4, 0))
+        ttk.Label(opts, text=f"({wishlist.default_country()})", style="Muted.TLabel").pack(side="left", padx=(4, 0))
+        cols = ("name", "price", "was", "discount", "ends")
+        tree = ttk.Treeview(frame, columns=cols, show="headings", selectmode="browse")
+        for col, width in zip(cols, (420, 100, 100, 80, 150)):
+            tree.heading(col, text=t(f"wish_col_{col}"))
+            tree.column(col, width=width, anchor="w" if col == "name" else "center")
+        tree.tag_configure("deal", foreground=GREEN)
+        tree.pack(fill="both", expand=True)
+        status = tk.StringVar(value=t("wish_press_check"))
+        ttk.Label(frame, textvariable=status, style="Muted.TLabel", wraplength=860,
+                  justify="left").pack(anchor="w", pady=(6, 0))
+        buttons = ttk.Frame(frame)
+        buttons.pack(fill="x", pady=(6, 0))
+        urls: dict[str, str] = {}
+
+        def save_opts() -> None:
+            s.wishlist_check_hours = wishlist.normalize_hours(v_hours.get())
+            s.wishlist_min_discount = wishlist.normalize_discount(v_disc.get())
+            s.wishlist_max_price = wishlist.normalize_price(v_price.get())
+            s.wishlist_country = wishlist.normalize_country(v_cc.get())
+            v_cc.set(s.wishlist_country)
+            try:
+                save_settings(s)
+            except OSError:
+                pass
+
+        def fill(items, deals, error) -> None:
+            if not win.winfo_exists():
+                return
+            btn_check.state(["!disabled"])
+            tree.delete(*tree.get_children())
+            urls.clear()
+            for item in items:
+                iid = str(item.appid)
+                urls[iid] = item.url
+                ends = time.strftime("%d.%m. %H:%M", time.localtime(item.discount_end)) if item.discount_end else ""
+                deal = wishlist.is_deal(item, s.wishlist_min_discount, s.wishlist_max_price)
+                tree.insert("", "end", iid=iid, tags=("deal",) if deal else (),
+                            values=(item.display_name, item.price_text,
+                                    item.original_text if item.on_sale else "",
+                                    f"-{item.discount_pct} %" if item.on_sale else "", ends))
+            if error:
+                status.set(error)
+            else:
+                status.set(t("wish_checked", total=len(items), sale=sum(1 for i in items if i.on_sale), new=len(deals)))
+
+        def check() -> None:
+            save_opts()
+            btn_check.state(["disabled"])
+            status.set(t("wish_loading"))
+            self._run_wishlist_check(manual=True, on_done=fill)
+
+        def open_store(_event=None) -> None:
+            sel = tree.selection()
+            if sel and sel[0] in urls:
+                webbrowser.open(urls[sel[0]])
+
+        def close() -> None:
+            save_opts()
+            self._wish_win = None
+            win.destroy()
+
+        btn_check = ttk.Button(buttons, text=t("wish_check_now"), style="Accent.TButton", command=check)
+        btn_check.pack(side="left")
+        ttk.Button(buttons, text=t("wish_open_store"), command=open_store).pack(side="left", padx=(6, 0))
+        ttk.Button(buttons, text=t("free_skipped_close"), command=close).pack(side="right")
+        tree.bind("<Double-1>", open_store)
+        win.protocol("WM_DELETE_WINDOW", close)
+
     def _open_key_redeem(self) -> None:
         """Window: paste text, every Steam key in it is redeemed one after another."""
         t = self.t
