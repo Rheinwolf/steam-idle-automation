@@ -120,6 +120,10 @@ Prawdziwa aplikacja zamiast strony w przeglądarce – te same funkcje, do tego 
 | 0.26.1 | **Losowy test w całym katalogu przeciwko 3+ zablokowanym pakietom pod rząd:** Przed cooldownem po 3× `HTTP 500` sprawdza do 2 nowych losowych pakietów z całej listy (brak blokady nawet przy 10+ zablokowanych grach; losowe sondy) | ✅ |
 | 1.0.0 | Dopracowanie i pełna instrukcja | ✅ |
 
+## Społeczność
+
+[Kodeks postępowania](CODE_OF_CONDUCT.md) · [Jak pomóc](CONTRIBUTING.md) · [Polityka bezpieczeństwa](SECURITY.md) · [Dostępność](ACCESSIBILITY.md) · [Pomoc](SUPPORT.md) · [Wiki](https://github.com/Rheinwolf/steam-idle-automation/wiki/pl-Home)
+
 ## Zastrzeżenie
 
 Ten projekt jest przeznaczony wyłącznie do użytku z **Twoim własnym** kontem Steam. Nabijanie czasu gry i odblokowywanie osiągnięć może być sprzeczne z duchem Umowy Subskrybenta Steam i zasadami poszczególnych gier. Nigdy nie używaj go z grami chronionymi przez anti-cheat. Używasz na własne ryzyko. Ten projekt nie jest powiązany z Valve Corporation. Steam i logo Steam są znakami towarowymi Valve Corporation.

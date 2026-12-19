@@ -4,6 +4,14 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [3.3.0] – 2026-12-19
+
+### Belgeler – Topluluk standartları ve wiki
+- **Topluluk dosyaları:** yeni davranış kuralları, katkı rehberi, güvenlik politikası (bir açığın gizlice nasıl bildirileceği), erişilebilirlik beyanı ve destek sayfası – hepsi 17 dilde.
+- **GitHub şablonları:** hata bildirimi ve özellik isteği formları, özel güvenlik bildirimleri için bir bağlantı ve pull request kontrol listesi.
+- **Wiki:** ana sayfa, kurulum ve SSS 17 dilde; sayfalar `docs/wiki/` içinde durur ve her push'ta otomatik olarak GitHub wiki'sine kopyalanır.
+- **Programın kendisinde hiçbir şey değişmez.**
+
 ## [3.2.7] – 2026-12-19
 
 ### Eklendi – "Saat başına fiyat" idle hedefi

@@ -4,6 +4,14 @@
 
 Les deux programmes partagent un même numéro de version et sont publiés ensemble. Une version absente ici ne contient aucune modification de ce programme.
 
+## [3.3.0] – 2026-12-19
+
+### Docs – Standards communautaires et wiki
+- **Fichiers communautaires :** nouveau code de conduite, guide de contribution, politique de sécurité (comment signaler une faille en privé), déclaration d'accessibilité et page d'assistance – tous en 17 langues.
+- **Modèles GitHub :** formulaires pour les bugs et les demandes de fonctions, un lien pour les signalements de sécurité privés et une checklist de pull request.
+- **Wiki :** accueil, installation et FAQ en 17 langues ; les pages sont dans `docs/wiki/` et sont copiées automatiquement dans le wiki GitHub à chaque push.
+- **Rien ne change dans le programme lui-même.**
+
 ## [3.2.7] – 2026-12-19
 
 ### Ajouté – Objectif d'idle « prix par heure »

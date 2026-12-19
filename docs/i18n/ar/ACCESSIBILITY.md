@@ -1,0 +1,27 @@
+# إمكانية الوصول
+
+> 🌍 [English](../../../ACCESSIBILITY.md) · [Deutsch](../de/ACCESSIBILITY.md) · [Français](../fr/ACCESSIBILITY.md) · [Español](../es/ACCESSIBILITY.md) · [Italiano](../it/ACCESSIBILITY.md) · [Português (BR)](../pt-BR/ACCESSIBILITY.md) · [Nederlands](../nl/ACCESSIBILITY.md) · [Polski](../pl/ACCESSIBILITY.md) · [Русский](../ru/ACCESSIBILITY.md) · [Українська](../uk/ACCESSIBILITY.md) · [Türkçe](../tr/ACCESSIBILITY.md) · [日本語](../ja/ACCESSIBILITY.md) · [简体中文](../zh-CN/ACCESSIBILITY.md) · [繁體中文](../zh-TW/ACCESSIBILITY.md) · [한국어](../ko/ACCESSIBILITY.md) · **العربية** · [हिन्दी](../hi/ACCESSIBILITY.md)
+
+> ℹ️ هذه ترجمة. النسخة الإنجليزية هي المعتمدة.
+
+نريد أن يتمكن الجميع من استخدام Steam Idle Automation.
+
+## ما نقوم به
+- **الألوان:** تصاميم داكنة بتباين نص قوي؛ يوفّر برنامج Flutter ثلاثة مظاهر (Steam Neon وArcade Trophy وMinimal Studio).
+- **لوحة المفاتيح:** يمكن الوصول إلى الوظائف الرئيسية بلوحة المفاتيح (Tab وEnter والمسافة والأسهم في الجداول).
+- **نصوص واضحة:** لغة قصيرة وبسيطة وشروحات عند تمرير الفأرة.
+- **اللغات:** الإنجليزية والألمانية في البرامج؛ الوثائق بـ 17 لغة.
+- **التحجيم:** تتبع البرامج تحجيم الشاشة في Windows وmacOS وLinux.
+- **تطبيق الهاتف:** يتبع حجم خط النظام في Android وiPhone.
+
+## البيئات المدعومة
+- Windows 10/11، macOS 12+ (Apple Silicon)، Linux (x86_64، arm64).
+- Android 7+ وiPhone (iOS 15+) لتطبيق الهاتف.
+
+## قيود معروفة
+- برنامج Python/Tkinter له تصميم داكن واحد فقط ودعم أساسي فقط لقارئات الشاشة (NVDA وJAWS والراوي وVoiceOver)، لأن Tkinter يوفّر معلومات قليلة لإمكانية الوصول.
+- الجداول الكبيرة صعبة مع قارئ الشاشة؛ برنامج Flutter أفضل هنا.
+- بعض ألوان الحالة (أخضر/أحمر) تحتاج إلى النص المجاور لتكون واضحة للمصابين بعمى الألوان.
+
+## الإبلاغ عن عائق
+افتح بلاغًا بنموذج **Bug report** وأضف كلمة `accessibility`. اذكر البرنامج والتقنية المساعدة وما الذي حدث خطأ. نعامل العوائق كأخطاء.

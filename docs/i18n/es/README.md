@@ -120,6 +120,10 @@ Una app de verdad en lugar de la página web – las mismas funciones, más esc�
 | 0.26.1 | **Prueba aleatoria en todo el catálogo contra bloques de 3+ paquetes bloqueados:** Antes de declarar cooldown tras 3 `HTTP 500`, prueba hasta 2 paquetes aleatorios nuevos de toda la lista (sin bloqueos ni con 10+ juegos restringidos seguidos; sondas aleatorias) | ✅ |
 | 1.0.0 | Pulido final y manual completo | ✅ |
 
+## Comunidad
+
+[Código de conducta](CODE_OF_CONDUCT.md) · [Cómo contribuir](CONTRIBUTING.md) · [Política de seguridad](SECURITY.md) · [Accesibilidad](ACCESSIBILITY.md) · [Soporte](SUPPORT.md) · [Wiki](https://github.com/Rheinwolf/steam-idle-automation/wiki/es-Home)
+
 ## Aviso legal
 
 Este proyecto está pensado únicamente para **tu propia** cuenta de Steam. Acumular tiempo de juego en segundo plano y desbloquear logros puede ir en contra del espíritu del Acuerdo de Suscriptor de Steam y de las normas de algunos juegos. No lo uses nunca con juegos que tengan protección antitrampas. Úsalo bajo tu propia responsabilidad. Este proyecto no está afiliado a Valve Corporation. Steam y el logotipo de Steam son marcas comerciales de Valve Corporation.
