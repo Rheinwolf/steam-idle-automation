@@ -173,7 +173,7 @@ def _write_modes(modes: list[str]) -> None:
     path = _resume_file()
     try:
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps({"modes": [m for m in MODES if m in modes]}), encoding="utf-8")
+        path.write_text(json.dumps({"modes": [m for m in MODES if m in modes]}, separators=(",", ":")), encoding="utf-8")
     except OSError:
         pass
 
