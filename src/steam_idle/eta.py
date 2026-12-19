@@ -2,7 +2,7 @@
 
 Provides immediate rough estimates before or right at the start of a run, then
 smoothly refines accuracy via Empirical-Bayes blending as real runtime data is
-observed (including Valve's rolling 50/hour Free Packages cooldown rhythm across
+observed (including Steam's rolling Free Packages activation limit and cooldown rhythm across
 hours and days, persisted to ``eta_stats.json`` in the shared data folder).
 """
 
@@ -336,7 +336,7 @@ def estimate_free_eta(
 ) -> EtaEstimate:
     """Rhythm-aware Bayesian ETA for Free Packages (adapts across hours & days!).
 
-    * At t=0: gives a realistic rough estimate based on Valve's 50/hour cooldown
+    * At t=0: gives a realistic rough estimate based on Steam's activation limit
       and enabled pipeline stages.
     * During the first 90-second burst before hitting cooldown: enforces Valve's
       physical 50 claims/hour ceiling so the ETA never wildly underestimates.
@@ -349,7 +349,15 @@ def estimate_free_eta(
 
     # Prior rate in open-items/hour respecting configured cooldown & pipeline stages
     cooldown_h = max(0.25, settings.free_cooldown_minutes / 60.0)
-    base_prior = min(FREE_STEAM_HOURLY_CAP, 50.0 / max(1.0, cooldown_h)) * 0.92
+    window_limit = int(getattr(settings, "free_window_limit", 0) or 0)
+    window_minutes = max(1, int(getattr(settings, "free_window_minutes", 60) or 60))
+    if window_limit > 0:
+        # The app's own activation counter decides the pace (e.g. 30 per 90 min = 20/h).
+        hourly_cap = min(FREE_STEAM_HOURLY_CAP, window_limit * 60.0 / window_minutes)
+        base_prior = hourly_cap * 0.92
+    else:
+        hourly_cap = FREE_STEAM_HOURLY_CAP
+        base_prior = min(FREE_STEAM_HOURLY_CAP, 50.0 / max(1.0, cooldown_h)) * 0.92
     if settings.pipeline_playtime:
         prior_rate = max(8.0, base_prior * 0.55)
     elif settings.pipeline_achievements:
@@ -363,8 +371,8 @@ def estimate_free_eta(
     obs_proc = hist_proc + max(0, session_processed)
     obs_hours = obs_sec / 3600.0
 
-    # Burst guard: claiming 45 items in 90 s still uses ~0.90 h of Valve's 50/h window!
-    min_hours_for_claims = obs_claimed / FREE_STEAM_HOURLY_CAP if obs_claimed > 0 else 0.0
+    # Burst guard: claiming 45 items in 90 s still uses ~0.90 h of Steam's activation window!
+    min_hours_for_claims = obs_claimed / max(1.0, hourly_cap) if obs_claimed > 0 else 0.0
     effective_obs_hours = max(obs_hours, min_hours_for_claims)
 
     # Empirical-Bayes blend: virtual prior weight = 1.5 hours

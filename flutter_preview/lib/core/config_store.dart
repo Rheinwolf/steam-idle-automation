@@ -51,7 +51,9 @@ class AppConfig {
     this.freeSearchTerm = '',
     this.freeStoreSortBy = '',
     this.freeBatchSize = 0,
-    this.freeCooldownMinutes = 61,
+    this.freeCooldownMinutes = 91,
+    this.freeWindowLimit = 30,
+    this.freeWindowMinutes = 90,
     this.freeCooldownProbeEnabled = true,
     this.freeCooldownProbeSeconds = 60,
     this.freeMaxItemRejections = 3,
@@ -68,6 +70,8 @@ class AppConfig {
     this.coverCacheMode = 'owned', // 'off' | 'owned' | 'all'
     this.debugLogLevel = 'important', // 'off' | 'important' | 'all'
     this.debugShowInWindow = false,
+    this.logRotateMb = 10,
+    this.logKeepFiles = 3,
     // Flutter UI & Gaming Extras
     this.uiTheme = 'steamNeon',
     this.uiOsdSafe = false,
@@ -132,6 +136,11 @@ class AppConfig {
   final String freeStoreSortBy;
   final int freeBatchSize;
   final int freeCooldownMinutes;
+  /// Own activation counter: at most [freeWindowLimit] claims per [freeWindowMinutes]
+  /// (0 = off). New installs: 30 / 90 (Steam's real limit); an existing config.json
+  /// without these keys keeps the old 50 / 60 – same rule as the Python app.
+  final int freeWindowLimit;
+  final int freeWindowMinutes;
   final bool freeCooldownProbeEnabled;
   final int freeCooldownProbeSeconds;
   final int freeMaxItemRejections;
@@ -148,6 +157,12 @@ class AppConfig {
   final String coverCacheMode;
   final String debugLogLevel;
   final bool debugShowInWindow;
+
+  /// Split the log file at this size in MB (0 = never split).
+  final int logRotateMb;
+
+  /// Old log parts kept after a split (0 = keep all of them).
+  final int logKeepFiles;
 
   final String uiTheme;
   final bool uiOsdSafe;
@@ -385,6 +400,8 @@ class ConfigStore {
             freeStoreSortBy: (raw['free_store_sort_by'] ?? '').toString(),
             freeBatchSize: _toInt(raw['free_batch_size'], 0).clamp(0, 50),
             freeCooldownMinutes: _toInt(raw['free_cooldown_minutes'], 61).clamp(1, 180),
+            freeWindowLimit: _toInt(raw['free_window_limit'], 50).clamp(0, 200),
+            freeWindowMinutes: _toInt(raw['free_window_minutes'], 60).clamp(1, 1440),
             freeCooldownProbeEnabled: raw['free_cooldown_probe_enabled'] != false,
             freeCooldownProbeSeconds: _toInt(raw['free_cooldown_probe_seconds'], 60).clamp(15, 600),
             freeMaxItemRejections: _toInt(raw['free_max_item_rejections'], 3).clamp(0, 20),
@@ -400,6 +417,8 @@ class ConfigStore {
             coverCacheMode: ccMode,
             debugLogLevel: (raw['debug_log_level'] ?? 'important').toString(),
             debugShowInWindow: raw['debug_show_in_window'] == true,
+            logRotateMb: _toInt(raw['log_rotate_mb'], 10).clamp(0, 10000),
+            logKeepFiles: _toInt(raw['log_keep_files'], 3).clamp(0, 999),
             uiTheme: (raw['ui_theme'] ?? 'steamNeon').toString(),
             uiOsdSafe: raw['ui_osd_safe'] == true,
             uiOsdSidebarPad: _toDouble(raw['ui_osd_sidebar_pad'], 240.0).clamp(100.0, 380.0),
