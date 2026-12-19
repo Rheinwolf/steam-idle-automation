@@ -4,6 +4,12 @@
 
 Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [3.4.1] – 2026-12-19
+
+### Zmieniono – Jasny powód dla każdego tytułu bez darmowej licencji
+- **Jasne powody zamiast „brak darmowego SubID”:** gdy strona sklepu nie oferuje niczego do dodania, lista mówi teraz dlaczego: *kosztuje (17,49€, -75%)* dla gier tylko przecenionych lub z darmowym weekendem, *Wczesny dostęp bez opcji zakupu – nie jest już sprzedawany nowym graczom*, *wycofany ze sprzedaży*, *jeszcze nie wydany (wkrótce)*, *free-to-play tylko przez klienta Steam* albo *brak opcji zakupu na stronie – usunięty lub niesprzedawany w twoim regionie*. Płatne tytuły trafiają do grupy *kosztuje* i są sprawdzane ponownie po tygodniu. Wcześniej pominięte wpisy zachowują stary tekst, dopóki nie użyjesz *Ponów pominięte*.
+- **Testy:** 10 nowych testów (`test_no_free_sub_reason.py`), łącznie 487.
+
 ## [3.4.0] – 2026-12-19
 
 ### Naprawiono – Liczniki podczas wyszukiwania, okna na właściwym monitorze

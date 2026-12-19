@@ -4,6 +4,12 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [3.4.1] – 2026-12-19
+
+### Changed – A clear reason for every title without a free licence
+- **Clear reasons instead of "no free SubID":** when a store page offers nothing to add, the list now says why: *costs money (17,49€, -75%)* for games that are only discounted or in a free weekend, *Early Access without a buy option – no longer sold to new players*, *removed from sale*, *not released yet (coming soon)*, *free to play only through the Steam client* or *no buy option on the store page – delisted or not sold in your region*. Paid titles land in the *costs money* group and are checked again after a week. Entries skipped before keep their old text until you use *Retry skipped*.
+- **Tests:** 10 new tests (`test_no_free_sub_reason.py`), 487 in total.
+
 ## [3.4.0] – 2026-12-19
 
 ### Fixed – Counters while searching, windows on the right monitor

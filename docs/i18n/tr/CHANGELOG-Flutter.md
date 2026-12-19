@@ -4,6 +4,12 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [3.4.1] – 2026-12-19
+
+### Değiştirildi – Ücretsiz lisansı olmayan her oyun için açık bir neden
+- **"Ücretsiz SubID yok" yerine açık nedenler:** bir mağaza sayfasında eklenecek bir şey yoksa liste artık nedenini söyler: yalnızca indirimde olan veya ücretsiz hafta sonu sunan oyunlar için *ücretli (17,49€, -75%)*, *satın alma seçeneği olmayan Erken Erişim – artık yeni oyunculara satılmıyor*, *satıştan kaldırıldı*, *henüz çıkmadı (yakında)*, *yalnızca Steam istemcisiyle ücretsiz oynanır* ya da *sayfada satın alma seçeneği yok – kaldırılmış veya bölgende satılmıyor*. Ücretli oyunlar *ücretli* grubuna girer ve bir hafta sonra yeniden kontrol edilir. Daha önce atlanan girişler, *Atlananları yeniden dene* kullanılana kadar eski metinlerini korur.
+- **Testler:** toplam 181.
+
 ## [3.3.9] – 2026-12-19
 
 ### Değişti – Korumalı başarımları yeniden dene

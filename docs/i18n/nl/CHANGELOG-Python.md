@@ -4,6 +4,12 @@
 
 Beide programma's delen één versienummer en verschijnen in dezelfde release. Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [3.4.1] – 2026-12-19
+
+### Gewijzigd – Een duidelijke reden voor elke titel zonder gratis licentie
+- **Duidelijke redenen in plaats van "geen gratis SubID":** als een winkelpagina niets aanbiedt om toe te voegen, zegt de lijst nu waarom: *kost geld (17,49€, -75%)* voor games die alleen in de aanbieding zijn of een gratis weekend hebben, *Early Access zonder koopoptie – wordt niet meer aan nieuwe spelers verkocht*, *uit de verkoop gehaald*, *nog niet verschenen (binnenkort)*, *free-to-play alleen via de Steam-client* of *geen koopoptie op de winkelpagina – verwijderd of niet verkocht in jouw regio*. Betaalde titels komen in de groep *kost geld* en worden na een week opnieuw gecontroleerd. Eerder overgeslagen items houden hun oude tekst tot je *Overgeslagen opnieuw proberen* gebruikt.
+- **Tests:** 10 nieuwe tests (`test_no_free_sub_reason.py`), 487 in totaal.
+
 ## [3.4.0] – 2026-12-19
 
 ### Opgelost – Tellers tijdens het zoeken, vensters op de juiste monitor

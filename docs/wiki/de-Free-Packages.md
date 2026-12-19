@@ -41,6 +41,11 @@ Das Programm fragt Steam, was du schon besitzt, was auf Wunsch- und Ignorierlist
 - **Zähler während der Suche:** *Geladen / Gesamt* zeigt Steams Gesamtzahl mit einem *~*, bis alle Seiten geladen sind (Steam schätzt sie nur), und *offen* zählt nur schon geladene Titel – dieselbe Zahl wie im Reiter *Offen*, z. B. *10.530 offen · ~13.104 noch nicht geladen*. Vorher zählten noch nicht geladene Titel als offen (23.634 statt 10.530). Die Fortschrittszeile lautet *Geladen: 11.600 / ~24.704*.
 - **Fenster öffnen auf dem richtigen Monitor:** Zusatzfenster (Neu-laden-Abfrage, Verlauf, Lizenzen aufräumen …) und Meldungen öffnen mittig über dem Programmfenster, auf demselben Monitor. Vorher setzte Windows sie oben links auf den Hauptmonitor – lief das Programm im Vollbild auf einem zweiten Monitor, sah das wie ein Absturz aus.
 
+**Ein klarer Grund statt „keine freie SubID“ (3.4.1):**
+
+- **Klare Gründe statt „keine freie SubID“:** Bietet eine Store-Seite nichts zum Hinzufügen, sagt die Liste jetzt warum: *kostet Geld (17,49€, -75%)* bei Spielen, die nur reduziert sind oder ein Gratis-Wochenende haben, *Early Access ohne Kaufoption – wird nicht mehr an neue Spieler verkauft*, *aus dem Verkauf genommen*, *noch nicht erschienen (demnächst)*, *nur über den Steam-Client spielbar* oder *keine Kaufoption auf der Store-Seite – entfernt oder in deiner Region nicht verkauft*. Bezahltitel landen in der Gruppe *kostet Geld* und werden nach einer Woche neu geprüft.
+- Schon früher übersprungene Einträge behalten ihren alten Text, bis du *Übersprungene erneut versuchen* nutzt.
+
 ## Steams Grenze
 
 Steam erlaubt etwa **30 Aktivierungen pro 90 Minuten** (gleitendes Fenster). Das Programm zählt selbst mit (`free_window_limit` / `free_window_minutes`, einstellbar) und wartet in der Pause (Standard 91 Minuten), statt Steam zu bombardieren.

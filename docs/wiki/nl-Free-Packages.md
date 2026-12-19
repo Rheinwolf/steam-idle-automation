@@ -41,6 +41,11 @@ Het programma vraagt Steam wat je al bezit, wat op je verlang- en negeerlijst st
 - **Tellers tijdens het zoeken:** *Geladen / Totaal* toont het totaal van Steam met een *~* tot alle pagina's geladen zijn (Steam schat het alleen), en *open* telt alleen titels die al geladen zijn – hetzelfde getal als het tabblad *Open*, bv. *10.530 open · ~13.104 nog niet geladen*. Eerder telden nog niet geladen titels als open (23.634 in plaats van 10.530). De voortgangsregel luidt *Geladen: 11.600 / ~24.704*.
 - **Vensters openen op de juiste monitor:** extra vensters (Herladen-venster, geschiedenis, licenties opruimen …) en meldingen openen gecentreerd boven het programmavenster, op dezelfde monitor. Eerder zette Windows ze linksboven op de hoofdmonitor – met het programma schermvullend op een tweede monitor leek dat op een crash.
 
+**Een duidelijke reden in plaats van "geen gratis SubID" (3.4.1):**
+
+- **Duidelijke redenen in plaats van "geen gratis SubID":** als een winkelpagina niets aanbiedt om toe te voegen, zegt de lijst nu waarom: *kost geld (17,49€, -75%)* voor games die alleen in de aanbieding zijn of een gratis weekend hebben, *Early Access zonder koopoptie – wordt niet meer aan nieuwe spelers verkocht*, *uit de verkoop gehaald*, *nog niet verschenen (binnenkort)*, *free-to-play alleen via de Steam-client* of *geen koopoptie op de winkelpagina – verwijderd of niet verkocht in jouw regio*. Betaalde titels komen in de groep *kost geld* en worden na een week opnieuw gecontroleerd.
+- Eerder overgeslagen items houden hun oude tekst tot je *Overgeslagen opnieuw proberen* gebruikt.
+
 ## Steams limiet
 
 Steam staat ongeveer **30 activaties per 90 minuten** toe (glijdend venster). Het programma telt zelf mee (`free_window_limit` / `free_window_minutes`, instelbaar) en wacht tijdens de pauze (standaard 91 minuten) in plaats van Steam te bestoken.
