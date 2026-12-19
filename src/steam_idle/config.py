@@ -44,7 +44,10 @@ def app_dir() -> Path:
     """
     if is_frozen():
         appimage = os.environ.get("APPIMAGE", "").strip()
-        if sys.platform.startswith("linux") and appimage and Path(appimage).is_file():
+        # Only a real, absolute path to an ``.AppImage`` file counts: a stray or
+        # crafted variable must not move the data folder somewhere else.
+        if (sys.platform.startswith("linux") and appimage and os.path.isabs(appimage)
+                and appimage.lower().endswith(".appimage") and Path(appimage).is_file()):
             return Path(appimage).resolve().parent
         exe_dir = Path(sys.executable).resolve().parent
         if (

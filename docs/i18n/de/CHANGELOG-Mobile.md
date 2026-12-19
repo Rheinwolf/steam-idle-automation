@@ -4,6 +4,11 @@
 
 Die Handy-App hat dieselbe Versionsnummer wie die PC-Programme und wird für jedes Release neu gebaut. Fehlt hier eine Version, hat sich an der App darin nichts geändert.
 
+## [0.8.4] – 2026-12-19
+
+### Sicherheit – iPhone-Netzwerkschutz
+- **iPhone:** Die App schaltet Apples Netzwerkschutz (App Transport Security) nicht mehr für alle Adressen ab. Erlaubt bleibt nur das Heimnetz, mehr braucht die App nicht; die Verbindung zum PC wird weiterhin über seinen Fingerabdruck geprüft.
+
 ## [0.7.7] – 2026-12-19
 
 ### Sicherheit – Verschlüsselte Verbindung

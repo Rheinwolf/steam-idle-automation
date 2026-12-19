@@ -59,6 +59,32 @@ void main() {
     dir.deleteSync(recursive: true);
   });
 
+
+  test('only GitHub HTTPS downloads with safe names are allowed', () async {
+    expect(AppUpdater.isTrustedUrl('https://github.com/Rheinwolf/x/releases/download/v1/a.exe'), isTrue);
+    expect(AppUpdater.isTrustedUrl('https://objects.githubusercontent.com/a'), isTrue);
+    for (final u in ['http://github.com/a.exe', 'https://evil.example/a.exe', 'https://github.com.evil.example/a', 'file:///C:/a.exe']) {
+      expect(AppUpdater.isTrustedUrl(u), isFalse, reason: u);
+      await expectLater(AppUpdater.download(u, 'a.exe'), throwsA(isA<UpdateVerifyError>()), reason: u);
+    }
+    expect(AppUpdater.safeFileName('dir/SIA-v1.2.3-Setup.exe'), 'SIA-v1.2.3-Setup.exe');
+    expect(AppUpdater.safeFileName(r'..\..\Startup\x.exe'), 'x.exe');
+    for (final n in ['..', 'dir/..', '', '.hidden', 'a..exe', 'x y.exe']) {
+      expect(() => AppUpdater.safeFileName(n), throwsA(isA<UpdateVerifyError>()), reason: n);
+    }
+  });
+
+  test('SHA-256 checksums from GitHub are read per file', () {
+    final h = 'ab' * 32;
+    final data = Map<String, dynamic>.from(_release);
+    data['assets'] = [
+      {'name': 'SIA-Flutter-Dart-Setup.exe', 'browser_download_url': 'https://x/a', 'digest': 'sha256:$h'},
+      {'name': 'SIA-Flutter-Dart-Portable.zip', 'browser_download_url': 'https://x/b', 'digest': 'md5:abc'},
+    ];
+    final info = AppUpdater.parseRelease(data);
+    expect(info.digests, {'SIA-Flutter-Dart-Setup.exe': h});
+  });
+
   test('pubspec version matches kAppVersion (window title on Windows)', () {
     final pubspec = File('pubspec.yaml').readAsStringSync();
     final m = RegExp(r'^version:\s*([0-9.]+)', multiLine: true).firstMatch(pubspec);

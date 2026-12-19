@@ -4,6 +4,11 @@
 
 L'app mobile partage le numéro de version des programmes PC et est reconstruite à chaque version. Une version absente ici ne contient aucun changement de l'app.
 
+## [0.8.4] – 2026-12-19
+
+### Sécurité – Protection réseau de l'iPhone
+- **iPhone :** l'app ne désactive plus la protection réseau d'Apple (App Transport Security) pour toutes les adresses. Seul le réseau domestique reste autorisé, c'est tout ce dont l'app a besoin ; la connexion au PC reste vérifiée par son empreinte.
+
 ## [0.7.7] – 2026-12-19
 
 ### Sécurité – Connexion chiffrée

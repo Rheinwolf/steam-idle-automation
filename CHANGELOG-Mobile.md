@@ -4,6 +4,11 @@
 
 The phone app shares the version number of the PC programs and is rebuilt for every release. A version that is missing here contains no changes to the app.
 
+## [0.8.4] – 2026-12-19
+
+### Security – iPhone network protection
+- **iPhone:** the app no longer switches off Apple's network protection (App Transport Security) for every address. Only the home network stays allowed, which is all the app needs; the PC connection itself is still checked by its fingerprint.
+
 ## [0.7.7] – 2026-12-19
 
 ### Security – Encrypted connection

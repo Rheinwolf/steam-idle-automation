@@ -7387,7 +7387,7 @@ class App:
 
                 def work() -> None:
                     try:
-                        path = updater.download(url, name, progress)
+                        path = updater.download(url, name, progress, sha256=info.digests.get(name, ""))
                     except Exception as exc:
                         self.events.put(("call", lambda: (status.set(t("update_failed", error=str(exc))),
                                                           btn_install.state(["!disabled"]))))

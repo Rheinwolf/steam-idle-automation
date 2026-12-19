@@ -4,6 +4,11 @@
 
 Aplikacja na telefon ma ten sam numer wersji co programy na PC i jest budowana od nowa przy każdym wydaniu. Jeśli jakiejś wersji tu brakuje, aplikacja się w niej nie zmieniła.
 
+## [0.8.4] – 2026-12-19
+
+### Bezpieczeństwo – Ochrona sieci na iPhonie
+- **iPhone:** aplikacja nie wyłącza już ochrony sieci Apple (App Transport Security) dla wszystkich adresów. Dozwolona pozostaje tylko sieć domowa – tyle wystarczy; połączenie z PC nadal jest sprawdzane po odcisku.
+
 ## [0.7.7] – 2026-12-19
 
 ### Bezpieczeństwo – Szyfrowane połączenie
