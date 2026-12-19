@@ -52,6 +52,10 @@ Le programme demande à Steam ce que vous possédez déjà, ce qui est dans votr
 - **Playtests fermés :** Gridiron, NightSpawn et pages similaires ne proposent que *Demander l'accès* – la liste affiche maintenant *playtest fermé – uniquement via « Demander l'accès » sur la page du magasin*.
 - **Steam décide de la limite, pas notre compteur :** notre compteur (environ 30 par 90 minutes) ne fait qu'estimer la limite de Steam ; les ajouts manuels et l'autre app peuvent le faire avancer trop vite (il affichait 32/30 alors que l'ajout manuel marchait encore). Quand il dit « plein », le paquet suivant est quand même essayé : si Steam l'accepte, c'est Steam qui décide ensuite jusqu'à ce qu'il signale lui-même la limite – seulement alors le cooldown commence.
 
+**Ordre d’ajout = ordre de la liste (3.4.6) :**
+
+- **Le haut visible passe en premier :** avec *recherche Store : les plus récents* et la liste triée par succès, l’app prenait les titres les plus récents (souvent sans nombre de succès connu, donc loin en bas) pendant que le haut de la liste ne bougeait pas. Elle prend maintenant les paquets exactement dans l’ordre affiché : le premier titre est vérifié, ajouté et quitte *En attente*, puis le suivant remonte.
+
 ## La limite de Steam
 
 Steam autorise environ **30 activations par 90 minutes** (fenêtre glissante). Le programme les compte lui-même (`free_window_limit` / `free_window_minutes`, réglables) et attend pendant la pause (91 minutes par défaut) au lieu de bombarder Steam.

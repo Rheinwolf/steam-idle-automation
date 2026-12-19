@@ -4,6 +4,12 @@
 
 Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [3.4.6] – 2026-12-19
+
+### Naprawiono – pakiety są dodawane w kolejności widocznej na liście
+- **Najpierw to, co widać na górze:** przy *wyszukiwaniu w sklepie: najnowsze* i liście posortowanej według osiągnięć aplikacja brała najnowsze tytuły (często bez znanej liczby osiągnięć, czyli daleko w dole), a góra listy stała w miejscu. Teraz bierze pakiety dokładnie w kolejności listy: pierwszy tytuł jest sprawdzany, dodawany i znika z *Otwarte*, a następny przesuwa się w górę.
+- **Testy:** 3 nowe testy (`test_claim_follows_view.py`), łącznie 503.
+
 ## [3.4.4] – 2026-12-19
 
 ### Zmieniono – Design Alpha: lista skopiowanych plików zamiast animacji

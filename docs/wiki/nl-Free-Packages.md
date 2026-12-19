@@ -52,6 +52,10 @@ Het programma vraagt Steam wat je al bezit, wat op je verlang- en negeerlijst st
 - **Gesloten playtests:** Gridiron, NightSpawn en soortgelijke pagina's bieden alleen *Toegang aanvragen* – de lijst zegt nu *gesloten playtest – alleen via "Toegang aanvragen" op de winkelpagina*.
 - **Steam beslist over de limiet, niet onze teller:** de eigen teller (ongeveer 30 per 90 minuten) schat Steams limiet alleen; handmatig toevoegen en de andere app kunnen hem laten voorlopen (hij toonde 32/30 terwijl handmatig toevoegen nog werkte). Zegt hij "vol", dan wordt het volgende pakket toch geprobeerd: accepteert Steam het, dan beslist Steam vanaf dan tot het zelf de limiet meldt – pas dan begint de cooldown.
 
+**Ophaalvolgorde = lijstvolgorde (3.4.6):**
+
+- **De zichtbare top eerst:** met *Store-zoektocht: nieuwste* en de lijst gesorteerd op prestaties pakte de app de nieuwste titels (vaak zonder bekend aantal prestaties, dus ver onderaan) terwijl de top van de lijst niet bewoog. Nu pakt hij pakketten precies in de volgorde van de lijst: de bovenste titel wordt gecontroleerd, toegevoegd en verdwijnt uit *Open*, daarna schuift de volgende op.
+
 ## Steams limiet
 
 Steam staat ongeveer **30 activaties per 90 minuten** toe (glijdend venster). Het programma telt zelf mee (`free_window_limit` / `free_window_minutes`, instelbaar) en wacht tijdens de pauze (standaard 91 minuten) in plaats van Steam te bestoken.

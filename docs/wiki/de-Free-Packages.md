@@ -52,6 +52,10 @@ Das Programm fragt Steam, was du schon besitzt, was auf Wunsch- und Ignorierlist
 - **Geschlossene Playtests:** Gridiron, NightSpawn und ähnliche Seiten bieten nur *Zugang anfordern* – die Liste sagt jetzt *geschlossener Playtest – nur über „Zugang anfordern“ auf der Store-Seite*.
 - **Steam entscheidet über das Limit, nicht unser Zähler:** Der eigene Zähler (etwa 30 pro 90 Minuten) schätzt Steams Limit nur; manuelles Hinzufügen und die andere App können ihn vorauslaufen lassen (er zeigte 32/30, während Hinzufügen von Hand noch klappte). Sagt er „voll“, wird das nächste Paket trotzdem versucht: Nimmt Steam es an, entscheidet ab dann Steam, bis es selbst das Limit meldet – erst dann beginnt der Cooldown.
 
+**Hol-Reihenfolge = Listen-Reihenfolge (3.4.6):**
+
+- **Die sichtbare Spitze kommt zuerst dran:** Mit *Store-Suche: neueste* und der Liste nach Achievements sortiert holte die App die neuesten Titel (oft ohne bekannte Achievement-Zahl, also weit unten in der Liste), während sich oben in der Liste nichts bewegte. Jetzt holt sie Pakete genau in der Reihenfolge, die die Liste zeigt: Der oberste Titel wird geprüft, hinzugefügt und verschwindet aus *Offen*, dann rückt der nächste nach.
+
 ## Steams Grenze
 
 Steam erlaubt etwa **30 Aktivierungen pro 90 Minuten** (gleitendes Fenster). Das Programm zählt selbst mit (`free_window_limit` / `free_window_minutes`, einstellbar) und wartet in der Pause (Standard 91 Minuten), statt Steam zu bombardieren.

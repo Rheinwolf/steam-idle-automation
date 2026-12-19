@@ -54,7 +54,7 @@ from .freepackages import (CLAIM_AUTH_ERROR, CLAIM_CHECKING, CLAIM_CLAIMING, CLA
                            RETRY_ALL_CATEGORIES,
                            STATUS_TAB_ALL, STATUS_TAB_CLAIMED, STATUS_TAB_OPEN, STATUS_TAB_SKIPPED,
                            STATUS_TABS, VIEW_SORTS, count_status_tabs, filter_status_tab,
-                           normalize_store_sort, normalize_view_sort, scan_sort_for, sort_view_entries,
+                           normalize_store_sort, normalize_view_sort, scan_sort_for, sort_view_entries, sort_view_items,
                            STEAM_FREE_HOURLY_LIMIT, BatchClaimStats, ClaimedHistory, FreeItem, FreePackageCache,
                            FreePackagesError, FreeSearchFilter, SkippedEntry, SteamWebSession,
                            apply_cached_achievements, base_not_added_reason, claim_free_batch, claim_free_license,
@@ -7499,7 +7499,8 @@ class App:
             with self._free_lock:
                 catalog = list(self._free_catalog_items)
             if not flt.skip_owned:
-                return [it for it in catalog if it.key not in history.skipped]
+                return sort_view_items([it for it in catalog if it.key not in history.skipped],
+                                       self.settings.free_sort_by, self._free_random_seed)
             pending: list[FreeItem] = []
             for it in catalog:
                 if it.key in history.skipped:
@@ -7511,7 +7512,8 @@ class App:
                 if it.subid is not None and (it.subid in owned_subs or it.subid in history.subids):
                     continue
                 pending.append(it)
-            return pending
+            # Claim in the order the list shows, so the visible top is taken first and moves.
+            return sort_view_items(pending, self.settings.free_sort_by, self._free_random_seed)
 
         renew_times: list[float] = []
 

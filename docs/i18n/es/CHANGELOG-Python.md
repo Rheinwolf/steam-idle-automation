@@ -4,6 +4,12 @@
 
 Ambos programas comparten un mismo número de versión y se publican juntos. Una versión que falta aquí no contiene cambios en este programa.
 
+## [3.4.6] – 2026-12-19
+
+### Corregido – los paquetes se añaden en el orden que muestra la lista
+- **Primero lo que se ve arriba:** con *búsqueda en la tienda: más recientes* y la lista ordenada por logros, la app tomaba los títulos más nuevos (a menudo sin número de logros conocido, es decir, muy abajo en la lista) mientras la parte superior no se movía. Ahora toma los paquetes exactamente en el orden de la lista: el primer título se comprueba, se añade y sale de *Pendientes*, y el siguiente sube.
+- **Pruebas:** 3 pruebas nuevas (`test_claim_follows_view.py`), 503 en total.
+
 ## [3.4.4] – 2026-12-19
 
 ### Cambiado – Design Alpha: lista de archivos copiados en lugar de la animación

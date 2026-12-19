@@ -4,6 +4,12 @@
 
 Les deux programmes partagent un même numéro de version et sont publiés ensemble. Une version absente ici ne contient aucune modification de ce programme.
 
+## [3.4.6] – 2026-12-19
+
+### Corrigé – les paquets sont ajoutés dans l’ordre affiché par la liste
+- **Le haut visible passe en premier :** avec *recherche Store : les plus récents* et la liste triée par succès, l’app prenait les titres les plus récents (souvent sans nombre de succès connu, donc loin en bas) pendant que le haut de la liste ne bougeait pas. Elle prend maintenant les paquets exactement dans l’ordre affiché : le premier titre est vérifié, ajouté et quitte *En attente*, puis le suivant remonte.
+- **Tests :** 3 nouveaux tests (`test_claim_follows_view.py`), 503 au total.
+
 ## [3.4.4] – 2026-12-19
 
 ### Modifié – Design Alpha : liste des fichiers copiés au lieu de l'animation
