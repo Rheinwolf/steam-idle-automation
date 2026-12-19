@@ -1,0 +1,98 @@
+app_name	Steam Idle Remote
+pcs_title	你的電腦
+pcs_empty	還沒有配對的電腦。在電腦上開啟「設定 → 手機遙控」,啟用後掃描 QR 碼。
+add_pc	新增電腦
+pair_title	配對電腦
+pair_scan	掃描 QR 碼
+pair_or_manual	…或手動輸入
+pair_link	電腦上的連結 (http://…/?t=…)
+pair_host	位址(IP 或名稱)
+pair_port	連接埠
+pair_code	配對碼
+pair_connect	連線
+pair_checking	檢查中…
+pair_tailscale	在外面?在電腦和手機上安裝 Tailscale,並使用電腦的 100.x 位址。
+err_offline	無法連線到電腦。它是否已開機並在同一網路(或 Tailscale)中?
+err_auth	配對碼錯誤。請重新配對電腦。
+err_locked	錯誤的配對碼太多。請等一分鐘再試。
+err_api	這台電腦使用較新版本的遙控。請更新此 App。
+err_server	電腦回覆:%1$s
+err_link	這看起來不像配對連結或位址。
+err_scan	掃描器無法使用。請手動輸入連結或配對碼。
+tab_home	總覽
+tab_lists	清單
+tab_log	記錄
+tab_settings	設定
+sec_playtime	遊戲時數
+sec_achievements	成就
+sec_free	免費套件
+sec_library	遊戲庫
+state_live	執行中
+state_standby	待命
+state_idle	已停止
+k_active	執行中
+k_open	剩餘
+k_eta	剩餘時間
+k_waiting	等待中
+k_claimed	已領取
+k_session	本次執行
+progress_done	%1$d %% · 已完成 %2$d / %3$d
+ach_progress	已解鎖 %1$d / %2$d
+start	開始
+stop	停止
+reload_library	重新載入遊戲庫
+lib_titles	%1$d 款遊戲
+lib_loading	載入中…
+lib_source	來源:%1$s
+free_no_session	電腦上尚未設定 Steam 登入。
+free_pause_until	直到 %1$s
+active_title	正在執行
+nothing_running	目前沒有執行任何項目。
+ach_confirm_title	解鎖成就?
+ach_confirm_text	這會在你的 Steam 帳號中解鎖真正的成就,無法復原。
+ach_confirm_ok	解鎖
+cancel	取消
+f_all	全部
+f_running	執行中
+f_open	未完成
+f_done	已完成
+f_checked	已檢查
+f_skipped	已略過
+f_waiting	等待中
+f_claimed	已領取
+f_cooldown	冷卻中
+search_hint	名稱或 App ID
+load_more	載入更多
+list_count	%1$d 筆
+st_running	執行中
+st_queued	排隊中
+st_done	已完成
+st_excluded	已排除
+st_waiting	等待中
+st_claiming	領取中
+st_cooldown	冷卻中
+st_claimed	已領取
+st_skipped	已略過
+hours_of	%1$s / %2$s 小時
+hours	%1$s 小時
+ach_of	成就 %1$d / %2$d
+log_empty	記錄是空的。
+slots	同時執行的遊戲數
+notifications	通知
+notifications_text	大約每 15 分鐘檢查一次這台電腦,在工作完成或停止時通知你。
+forget_pc	移除這台電腦
+forget_confirm	要從這支手機移除 %1$s 嗎?隨時可以重新配對。
+remove	移除
+offline_banner	連線中斷 – 重試中…
+sent	已送出
+game_toggle	開始或停止這款遊戲
+about	關於
+app_version	App 版本 %1$s · 遙控 API v1
+pc_program	電腦程式
+n_channel	電腦動態
+n_started	%1$s 已開始
+n_finished	%1$s 已完成 – 沒有剩餘工作
+n_stopped	%1$s 已停止,仍有工作未完成
+n_standby	%1$s 正在等待新遊戲
+n_game_finished	%1$s 已達成目標
+n_free_claimed	新增 %1$d 個免費套件

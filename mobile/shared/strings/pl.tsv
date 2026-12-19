@@ -1,0 +1,98 @@
+app_name	Steam Idle Remote
+pcs_title	Twoje komputery
+pcs_empty	Nie sparowano jeszcze żadnego komputera. Na komputerze otwórz Ustawienia → Pilot w telefonie, włącz go i zeskanuj kod QR.
+add_pc	Dodaj komputer
+pair_title	Sparuj komputer
+pair_scan	Skanuj kod QR
+pair_or_manual	…lub wpisz ręcznie
+pair_link	Link z komputera (http://…/?t=…)
+pair_host	Adres (IP lub nazwa)
+pair_port	Port
+pair_code	Kod parowania
+pair_connect	Połącz
+pair_checking	Sprawdzanie…
+pair_tailscale	Poza domem? Zainstaluj Tailscale na komputerze i telefonie i użyj adresu 100.x komputera.
+err_offline	Komputer nieosiągalny. Czy jest włączony i w tej samej sieci (lub w Tailscale)?
+err_auth	Zły kod parowania. Sparuj komputer ponownie.
+err_locked	Za dużo błędnych kodów. Poczekaj minutę i spróbuj ponownie.
+err_api	Ten komputer używa nowszej wersji pilota. Zaktualizuj tę aplikację.
+err_server	Komputer odpowiada: %1$s
+err_link	To nie wygląda na link parowania ani adres.
+err_scan	Skaner jest niedostępny. Wpisz link lub kod ręcznie.
+tab_home	Przegląd
+tab_lists	Listy
+tab_log	Dziennik
+tab_settings	Ustawienia
+sec_playtime	Czas gry
+sec_achievements	Osiągnięcia
+sec_free	Darmowe pakiety
+sec_library	Biblioteka
+state_live	działa
+state_standby	czuwanie
+state_idle	zatrzymane
+k_active	Aktywne
+k_open	Otwarte
+k_eta	Pozostało
+k_waiting	Oczekujące
+k_claimed	Odebrane
+k_session	Ta sesja
+progress_done	%1$d %% · %2$d z %3$d gotowe
+ach_progress	%1$d / %2$d odblokowane
+start	Start
+stop	Stop
+reload_library	Odśwież bibliotekę
+lib_titles	%1$d tytułów
+lib_loading	ładowanie…
+lib_source	Źródło: %1$s
+free_no_session	Logowanie do Steam nie jest jeszcze skonfigurowane na komputerze.
+free_pause_until	do %1$s
+active_title	Teraz działa
+nothing_running	Teraz nic nie działa.
+ach_confirm_title	Odblokować osiągnięcia?
+ach_confirm_text	To odblokuje prawdziwe osiągnięcia na twoim koncie Steam. Nie da się tego cofnąć.
+ach_confirm_ok	Odblokuj
+cancel	Anuluj
+f_all	Wszystkie
+f_running	Działające
+f_open	Otwarte
+f_done	Gotowe
+f_checked	Sprawdzone
+f_skipped	Pominięte
+f_waiting	Oczekujące
+f_claimed	Odebrane
+f_cooldown	Przerwa
+search_hint	Nazwa lub ID aplikacji
+load_more	Wczytaj więcej
+list_count	%1$d pozycji
+st_running	działa
+st_queued	w kolejce
+st_done	gotowe
+st_excluded	wykluczone
+st_waiting	oczekuje
+st_claiming	odbieranie
+st_cooldown	przerwa
+st_claimed	odebrane
+st_skipped	pominięte
+hours_of	%1$s / %2$s godz.
+hours	%1$s godz.
+ach_of	%1$d / %2$d osiągnięć
+log_empty	Dziennik jest pusty.
+slots	Gier jednocześnie
+notifications	Powiadomienia
+notifications_text	Sprawdza ten komputer mniej więcej co 15 minut i daje znać, gdy coś się skończy lub zatrzyma.
+forget_pc	Usuń ten komputer
+forget_confirm	Usunąć %1$s z tego telefonu? Możesz go w każdej chwili sparować ponownie.
+remove	Usuń
+offline_banner	Utracono połączenie – ponawianie…
+sent	Wysłano
+game_toggle	Uruchom lub zatrzymaj tę grę
+about	Informacje
+app_version	Wersja aplikacji %1$s · API pilota v1
+pc_program	Program na komputerze
+n_channel	Aktywność komputera
+n_started	%1$s uruchomiono
+n_finished	%1$s zakończono – nic więcej do zrobienia
+n_stopped	%1$s zatrzymano, zostało jeszcze coś do zrobienia
+n_standby	%1$s czeka na nowe gry
+n_game_finished	%1$s osiągnął cel
+n_free_claimed	Dodano %1$d nowych darmowych pakietów

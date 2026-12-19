@@ -1,0 +1,98 @@
+app_name	Steam Idle Remote
+pcs_title	I tuoi PC
+pcs_empty	Nessun PC associato. Sul PC apri Impostazioni → Telecomando del telefono, attivalo e scansiona il codice QR.
+add_pc	Aggiungi PC
+pair_title	Associa un PC
+pair_scan	Scansiona codice QR
+pair_or_manual	…o inseriscilo a mano
+pair_link	Link dal PC (http://…/?t=…)
+pair_host	Indirizzo (IP o nome)
+pair_port	Porta
+pair_code	Codice di associazione
+pair_connect	Connetti
+pair_checking	Verifica…
+pair_tailscale	Fuori casa? Installa Tailscale su PC e telefono e usa l'indirizzo 100.x del PC.
+err_offline	PC non raggiungibile. È acceso e nella stessa rete (o in Tailscale)?
+err_auth	Codice di associazione errato. Associa di nuovo il PC.
+err_locked	Troppi codici errati. Aspetta un minuto e riprova.
+err_api	Questo PC usa una versione più recente del telecomando. Aggiorna questa app.
+err_server	Il PC risponde: %1$s
+err_link	Non sembra un link di associazione né un indirizzo.
+err_scan	Lo scanner non è disponibile. Inserisci il link o il codice a mano.
+tab_home	Panoramica
+tab_lists	Elenchi
+tab_log	Registro
+tab_settings	Impostazioni
+sec_playtime	Tempo di gioco
+sec_achievements	Obiettivi
+sec_free	Pacchetti gratuiti
+sec_library	Libreria
+state_live	attivo
+state_standby	in attesa
+state_idle	fermo
+k_active	Attivi
+k_open	Aperti
+k_eta	Tempo restante
+k_waiting	In attesa
+k_claimed	Ottenuti
+k_session	Questa sessione
+progress_done	%1$d %% · %2$d di %3$d completati
+ach_progress	%1$d / %2$d sbloccati
+start	Avvia
+stop	Ferma
+reload_library	Ricarica libreria
+lib_titles	%1$d titoli
+lib_loading	caricamento…
+lib_source	Fonte: %1$s
+free_no_session	L'accesso a Steam non è ancora configurato sul PC.
+free_pause_until	fino alle %1$s
+active_title	In esecuzione
+nothing_running	Al momento non è in esecuzione nulla.
+ach_confirm_title	Sbloccare gli obiettivi?
+ach_confirm_text	Questo sblocca obiettivi reali sul tuo account Steam. Non si può annullare.
+ach_confirm_ok	Sblocca
+cancel	Annulla
+f_all	Tutti
+f_running	In esecuzione
+f_open	Aperti
+f_done	Completati
+f_checked	Controllati
+f_skipped	Saltati
+f_waiting	In attesa
+f_claimed	Ottenuti
+f_cooldown	Pausa
+search_hint	Nome o ID app
+load_more	Carica altri
+list_count	%1$d voci
+st_running	in esecuzione
+st_queued	in coda
+st_done	completato
+st_excluded	escluso
+st_waiting	in attesa
+st_claiming	in acquisizione
+st_cooldown	pausa
+st_claimed	ottenuto
+st_skipped	saltato
+hours_of	%1$s / %2$s h
+hours	%1$s h
+ach_of	%1$d / %2$d obiettivi
+log_empty	Il registro è vuoto.
+slots	Giochi contemporanei
+notifications	Notifiche
+notifications_text	Controlla questo PC circa ogni 15 minuti e ti avvisa quando qualcosa finisce o si ferma.
+forget_pc	Rimuovi questo PC
+forget_confirm	Rimuovere %1$s da questo telefono? Puoi associarlo di nuovo in qualsiasi momento.
+remove	Rimuovi
+offline_banner	Connessione persa – nuovo tentativo…
+sent	Inviato
+game_toggle	Avvia o ferma questo gioco
+about	Info
+app_version	Versione app %1$s · API telecomando v1
+pc_program	Programma PC
+n_channel	Attività del PC
+n_started	%1$s avviato
+n_finished	%1$s finito – non resta nulla da fare
+n_stopped	%1$s fermato con lavoro rimasto
+n_standby	%1$s attende nuovi giochi
+n_game_finished	%1$s ha raggiunto l'obiettivo
+n_free_claimed	%1$d nuovi pacchetti gratuiti aggiunti

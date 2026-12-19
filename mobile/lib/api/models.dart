@@ -1,0 +1,213 @@
+/// Data of the phone remote API v1 (docs/REMOTE_API.md).
+///
+/// Every field has a default and unknown fields are ignored, because the PC
+/// may add fields at any time inside API version 1.
+library;
+
+int _i(Object? v, [int d = 0]) => v is num ? v.toInt() : (v is String ? int.tryParse(v) ?? d : d);
+double _d(Object? v, [double d = 0]) => v is num ? v.toDouble() : (v is String ? double.tryParse(v) ?? d : d);
+double? _dn(Object? v) => v is num ? v.toDouble() : null;
+String _s(Object? v, [String d = '']) => v == null ? d : v.toString();
+bool _b(Object? v, [bool d = false]) => v is bool ? v : d;
+Map<String, dynamic> _m(Object? v) => v is Map ? v.cast<String, dynamic>() : const {};
+List<Map<String, dynamic>> _ml(Object? v) =>
+    v is List ? v.whereType<Map>().map((e) => e.cast<String, dynamic>()).toList() : const [];
+
+/// One paired PC, as stored on the phone.
+class Pc {
+  const Pc({
+    required this.id,
+    required this.host,
+    required this.port,
+    required this.token,
+    String? name,
+    this.app = '',
+    this.version = '',
+    this.notify = true,
+    this.lastSeq = -1,
+  }) : name = name ?? host;
+
+  final String id, host, token, name, app, version;
+  final int port;
+  final bool notify;
+  final int lastSeq;
+
+  String get baseUrl => 'http://${host.contains(':') ? '[$host]' : host}:$port';
+  String get programLabel => switch (app) { 'python' => 'Python/Tkinter', 'flutter' => 'Flutter/Dart', _ => app };
+
+  Pc copyWith({String? token, String? name, String? app, String? version, bool? notify, int? lastSeq}) => Pc(
+        id: id, host: host, port: port, token: token ?? this.token, name: name ?? this.name,
+        app: app ?? this.app, version: version ?? this.version, notify: notify ?? this.notify,
+        lastSeq: lastSeq ?? this.lastSeq,
+      );
+
+  Map<String, dynamic> toJson() => {
+        'id': id, 'host': host, 'port': port, 'token': token, 'name': name, 'app': app,
+        'version': version, 'notify': notify, 'lastSeq': lastSeq,
+      };
+
+  factory Pc.fromJson(Map<String, dynamic> j) => Pc(
+        id: _s(j['id']), host: _s(j['host']), port: _i(j['port'], 8765), token: _s(j['token']),
+        name: _s(j['name'], _s(j['host'])), app: _s(j['app']), version: _s(j['version']),
+        notify: _b(j['notify'], true), lastSeq: _i(j['lastSeq'], -1),
+      );
+
+  @override
+  bool operator ==(Object other) => other is Pc && other.toJson().toString() == toJson().toString();
+  @override
+  int get hashCode => toJson().toString().hashCode;
+}
+
+class Ping {
+  const Ping({this.app = '', this.version = '', this.api = 1, this.name = '', this.capabilities = const {}});
+  final String app, version, name;
+  final int api;
+  final Set<String> capabilities;
+
+  /// Buttons are shown only for actions the PC announces (empty list = old PC, show all).
+  bool can(String action) => capabilities.isEmpty || capabilities.contains('action:$action');
+
+  factory Ping.fromJson(Map<String, dynamic> j) => Ping(
+        app: _s(j['app']), version: _s(j['version']), api: _i(j['api'], 1), name: _s(j['name']),
+        capabilities: (j['capabilities'] is List ? (j['capabilities'] as List) : const []).map((e) => '$e').toSet(),
+      );
+}
+
+class Library {
+  const Library({this.total = 0, this.loading = false, this.source = ''});
+  final int total;
+  final bool loading;
+  final String source;
+}
+
+class Playtime {
+  const Playtime({
+    this.running = false, this.standby = false, this.slots = 0, this.active = 0, this.open = 0,
+    this.done = 0, this.total = 0, this.progress = 0, this.eta = '', this.etaSub = '',
+  });
+  final bool running, standby;
+  final int slots, active, open, done, total;
+  final double progress;
+  final String eta, etaSub;
+}
+
+class Achievements {
+  const Achievements({
+    this.running = false, this.standby = false, this.slots = 0, this.active = 0, this.openGames = 0,
+    this.unlocked = 0, this.total = 0, this.eta = '', this.etaSub = '',
+  });
+  final bool running, standby;
+  final int slots, active, openGames, unlocked, total;
+  final String eta, etaSub;
+  double get progress => total > 0 ? unlocked / total : 0;
+}
+
+class Free {
+  const Free({
+    this.running = false, this.available = true, this.waiting = 0, this.claimed = 0, this.skipped = 0,
+    this.total = 0, this.claimedSession = 0, this.pauseReason = '', this.pauseUntil,
+  });
+  final bool running, available;
+  final int waiting, claimed, skipped, total, claimedSession;
+  final String pauseReason;
+  final int? pauseUntil;
+}
+
+/// One row of a list: a playtime/achievements game or a free package.
+class Game {
+  const Game({
+    required this.appid, required this.name, this.mode = '', this.state = '', this.hours,
+    this.targetHours, this.progress = 0, this.achUnlocked = 0, this.achTotal = -1, this.subid = 0, this.detail = '',
+  });
+  final int appid, achUnlocked, achTotal, subid;
+  final String name, mode, state, detail;
+  final double? hours, targetHours;
+  final double progress;
+
+  String get capsuleUrl => 'https://cdn.cloudflare.steamstatic.com/steam/apps/$appid/capsule_184x69.jpg';
+  String get headerUrl => 'https://cdn.cloudflare.steamstatic.com/steam/apps/$appid/header.jpg';
+
+  factory Game.fromJson(Map<String, dynamic> j) => Game(
+        appid: _i(j['appid']), name: _s(j['name'], '${_i(j['appid'])}'), mode: _s(j['mode']),
+        state: _s(j['state']), hours: _dn(j['hours']), targetHours: _dn(j['target_hours']),
+        progress: _d(j['progress']), achUnlocked: _i(j['ach_unlocked']), achTotal: _i(j['ach_total'], -1),
+        subid: _i(j['subid']), detail: _s(j['detail']),
+      );
+}
+
+class Status {
+  const Status({
+    this.app = '', this.version = '', this.host = '', this.time = 0, this.library = const Library(),
+    this.playtime = const Playtime(), this.achievements = const Achievements(), this.free = const Free(),
+    this.active = const [],
+  });
+  final String app, version, host;
+  final int time;
+  final Library library;
+  final Playtime playtime;
+  final Achievements achievements;
+  final Free free;
+  final List<Game> active;
+
+  factory Status.fromJson(Map<String, dynamic> j) {
+    final lib = _m(j['library']), pt = _m(j['playtime']), ach = _m(j['achievements']), fr = _m(j['free']);
+    return Status(
+      app: _s(j['app']), version: _s(j['version']), host: _s(j['host']), time: _i(j['time']),
+      library: Library(total: _i(lib['total']), loading: _b(lib['loading']), source: _s(lib['source'])),
+      playtime: Playtime(
+        running: _b(pt['running']), standby: _b(pt['standby']), slots: _i(pt['slots']), active: _i(pt['active']),
+        open: _i(pt['open']), done: _i(pt['done']), total: _i(pt['total']), progress: _d(pt['progress']),
+        eta: _s(pt['eta']), etaSub: _s(pt['eta_sub']),
+      ),
+      achievements: Achievements(
+        running: _b(ach['running']), standby: _b(ach['standby']), slots: _i(ach['slots']), active: _i(ach['active']),
+        openGames: _i(ach['open_games']), unlocked: _i(ach['unlocked']), total: _i(ach['total']),
+        eta: _s(ach['eta']), etaSub: _s(ach['eta_sub']),
+      ),
+      free: Free(
+        running: _b(fr['running']), available: _b(fr['available'], true), waiting: _i(fr['waiting']),
+        claimed: _i(fr['claimed']), skipped: _i(fr['skipped']), total: _i(fr['total']),
+        claimedSession: _i(fr['claimed_session']), pauseReason: _s(fr['pause_reason']),
+        pauseUntil: fr['pause_until'] is num ? (fr['pause_until'] as num).toInt() : null,
+      ),
+      active: _ml(j['active']).map(Game.fromJson).toList(),
+    );
+  }
+}
+
+class GamePage {
+  const GamePage(this.total, this.offset, this.items);
+  final int total, offset;
+  final List<Game> items;
+  factory GamePage.fromJson(Map<String, dynamic> j) =>
+      GamePage(_i(j['total']), _i(j['offset']), _ml(j['items']).map(Game.fromJson).toList());
+}
+
+class RemoteEvent {
+  const RemoteEvent({required this.seq, this.time = 0, this.kind = '', this.appid = 0, this.name = '', this.mode = '', this.count = 0});
+  final int seq, time, appid, count;
+  final String kind, name, mode;
+  factory RemoteEvent.fromJson(Map<String, dynamic> j) => RemoteEvent(
+        seq: _i(j['seq']), time: _i(j['time']), kind: _s(j['kind']), appid: _i(j['appid']),
+        name: _s(j['name']), mode: _s(j['mode']), count: _i(j['count']),
+      );
+}
+
+class EventPage {
+  const EventPage(this.seq, this.events);
+  final int seq;
+  final List<RemoteEvent> events;
+  factory EventPage.fromJson(Map<String, dynamic> j) =>
+      EventPage(_i(j['seq']), _ml(j['events']).map(RemoteEvent.fromJson).toList());
+}
+
+/// The lists of `GET /api/v1/games` and their filter values.
+enum GameList {
+  playtime('playtime', ['all', 'running', 'open', 'done']),
+  achievements('achievements', ['all', 'open', 'done', 'checked', 'skipped']),
+  free('free', ['all', 'waiting', 'claimed', 'cooldown', 'skipped']);
+
+  const GameList(this.api, this.filters);
+  final String api;
+  final List<String> filters;
+}

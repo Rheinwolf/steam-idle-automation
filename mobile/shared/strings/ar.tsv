@@ -1,0 +1,98 @@
+app_name	Steam Idle Remote
+pcs_title	أجهزتك
+pcs_empty	لا يوجد جهاز مقترن بعد. على الكمبيوتر افتح الإعدادات ← التحكم من الهاتف، فعّله وامسح رمز QR.
+add_pc	إضافة كمبيوتر
+pair_title	إقران كمبيوتر
+pair_scan	مسح رمز QR
+pair_or_manual	…أو أدخله يدويًا
+pair_link	الرابط من الكمبيوتر (http://…/?t=…)
+pair_host	العنوان (IP أو الاسم)
+pair_port	المنفذ
+pair_code	رمز الإقران
+pair_connect	اتصال
+pair_checking	جارٍ التحقق…
+pair_tailscale	خارج المنزل؟ ثبّت Tailscale على الكمبيوتر والهاتف واستخدم عنوان 100.x الخاص بالكمبيوتر.
+err_offline	تعذّر الوصول إلى الكمبيوتر. هل هو قيد التشغيل وفي الشبكة نفسها (أو في Tailscale)؟
+err_auth	رمز الإقران خاطئ. أقرن الكمبيوتر من جديد.
+err_locked	رموز خاطئة كثيرة جدًا. انتظر دقيقة ثم حاول مجددًا.
+err_api	يستخدم هذا الكمبيوتر إصدارًا أحدث من التحكم عن بُعد. حدّث هذا التطبيق.
+err_server	ردّ الكمبيوتر: %1$s
+err_link	لا يبدو هذا رابط إقران أو عنوانًا.
+err_scan	الماسح غير متاح. أدخل الرابط أو الرمز يدويًا.
+tab_home	نظرة عامة
+tab_lists	القوائم
+tab_log	السجل
+tab_settings	الإعدادات
+sec_playtime	وقت اللعب
+sec_achievements	الإنجازات
+sec_free	الحزم المجانية
+sec_library	المكتبة
+state_live	يعمل
+state_standby	انتظار
+state_idle	متوقف
+k_active	نشطة
+k_open	متبقية
+k_eta	الوقت المتبقي
+k_waiting	بالانتظار
+k_claimed	تم الحصول عليها
+k_session	هذه الجولة
+progress_done	%1$d %% · اكتمل %2$d من %3$d
+ach_progress	%1$d / %2$d مفتوحة
+start	تشغيل
+stop	إيقاف
+reload_library	إعادة تحميل المكتبة
+lib_titles	%1$d عنوانًا
+lib_loading	جارٍ التحميل…
+lib_source	المصدر: %1$s
+free_no_session	لم يتم إعداد تسجيل الدخول إلى Steam على الكمبيوتر بعد.
+free_pause_until	حتى %1$s
+active_title	يعمل الآن
+nothing_running	لا شيء يعمل الآن.
+ach_confirm_title	فتح الإنجازات؟
+ach_confirm_text	سيؤدي هذا إلى فتح إنجازات حقيقية في حساب Steam الخاص بك. لا يمكن التراجع عن ذلك.
+ach_confirm_ok	فتح
+cancel	إلغاء
+f_all	الكل
+f_running	تعمل
+f_open	مفتوحة
+f_done	مكتملة
+f_checked	تم فحصها
+f_skipped	تم تخطيها
+f_waiting	بالانتظار
+f_claimed	تم الحصول عليها
+f_cooldown	تهدئة
+search_hint	الاسم أو معرّف التطبيق
+load_more	تحميل المزيد
+list_count	%1$d عنصرًا
+st_running	يعمل
+st_queued	في الطابور
+st_done	مكتمل
+st_excluded	مستبعد
+st_waiting	بالانتظار
+st_claiming	جارٍ الحصول
+st_cooldown	تهدئة
+st_claimed	تم الحصول
+st_skipped	تم التخطي
+hours_of	%1$s / %2$s ساعة
+hours	%1$s ساعة
+ach_of	%1$d / %2$d إنجازًا
+log_empty	السجل فارغ.
+slots	الألعاب في الوقت نفسه
+notifications	الإشعارات
+notifications_text	يتحقق من هذا الكمبيوتر كل 15 دقيقة تقريبًا ويخبرك عندما ينتهي شيء أو يتوقف.
+forget_pc	إزالة هذا الكمبيوتر
+forget_confirm	إزالة %1$s من هذا الهاتف؟ يمكنك إقرانه مجددًا في أي وقت.
+remove	إزالة
+offline_banner	انقطع الاتصال – جارٍ إعادة المحاولة…
+sent	تم الإرسال
+game_toggle	تشغيل هذه اللعبة أو إيقافها
+about	حول
+app_version	إصدار التطبيق %1$s · واجهة التحكم v1
+pc_program	برنامج الكمبيوتر
+n_channel	نشاط الكمبيوتر
+n_started	بدأ %1$s
+n_finished	انتهى %1$s – لم يتبقَّ شيء
+n_stopped	توقف %1$s وما زال هناك عمل
+n_standby	%1$s ينتظر ألعابًا جديدة
+n_game_finished	وصلت %1$s إلى هدفها
+n_free_claimed	أُضيفت %1$d حزم مجانية جديدة

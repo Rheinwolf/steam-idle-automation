@@ -1,0 +1,98 @@
+app_name	Steam Idle Remote
+pcs_title	あなたのPC
+pcs_empty	まだPCがペアリングされていません。PCで「設定 → スマホリモコン」を開いてオンにし、QRコードをスキャンしてください。
+add_pc	PCを追加
+pair_title	PCをペアリング
+pair_scan	QRコードをスキャン
+pair_or_manual	…または手動で入力
+pair_link	PCのリンク (http://…/?t=…)
+pair_host	アドレス(IPまたは名前)
+pair_port	ポート
+pair_code	ペアリングコード
+pair_connect	接続
+pair_checking	確認中…
+pair_tailscale	外出先では? PCとスマホにTailscaleを入れて、PCの100.xアドレスを使ってください。
+err_offline	PCに接続できません。電源が入っていて同じネットワーク(またはTailscale)にありますか?
+err_auth	ペアリングコードが違います。PCをもう一度ペアリングしてください。
+err_locked	間違ったコードが多すぎます。1分待ってからもう一度試してください。
+err_api	このPCは新しいバージョンのリモコンを使っています。アプリを更新してください。
+err_server	PCの応答: %1$s
+err_link	ペアリングリンクやアドレスではないようです。
+err_scan	スキャナーを使えません。リンクかコードを手動で入力してください。
+tab_home	概要
+tab_lists	リスト
+tab_log	ログ
+tab_settings	設定
+sec_playtime	プレイ時間
+sec_achievements	実績
+sec_free	無料パッケージ
+sec_library	ライブラリ
+state_live	実行中
+state_standby	待機
+state_idle	停止中
+k_active	実行中
+k_open	残り
+k_eta	残り時間
+k_waiting	待機中
+k_claimed	取得済み
+k_session	今回
+progress_done	%1$d %% · %3$d 件中 %2$d 件完了
+ach_progress	%1$d / %2$d 解除済み
+start	開始
+stop	停止
+reload_library	ライブラリを再読み込み
+lib_titles	%1$d タイトル
+lib_loading	読み込み中…
+lib_source	取得元: %1$s
+free_no_session	PCでSteamのログインがまだ設定されていません。
+free_pause_until	%1$s まで
+active_title	実行中のもの
+nothing_running	今は何も実行されていません。
+ach_confirm_title	実績を解除しますか?
+ach_confirm_text	Steamアカウントで本物の実績が解除されます。元に戻せません。
+ach_confirm_ok	解除する
+cancel	キャンセル
+f_all	すべて
+f_running	実行中
+f_open	未完了
+f_done	完了
+f_checked	確認済み
+f_skipped	スキップ
+f_waiting	待機中
+f_claimed	取得済み
+f_cooldown	クールダウン
+search_hint	名前またはアプリID
+load_more	さらに読み込む
+list_count	%1$d 件
+st_running	実行中
+st_queued	待機列
+st_done	完了
+st_excluded	除外
+st_waiting	待機中
+st_claiming	取得中
+st_cooldown	クールダウン
+st_claimed	取得済み
+st_skipped	スキップ
+hours_of	%1$s / %2$s 時間
+hours	%1$s 時間
+ach_of	実績 %1$d / %2$d
+log_empty	ログは空です。
+slots	同時に動かすゲーム数
+notifications	通知
+notifications_text	約15分ごとにこのPCを確認し、何かが終わったり止まったりしたら知らせます。
+forget_pc	このPCを削除
+forget_confirm	%1$s をこのスマホから削除しますか? いつでも再ペアリングできます。
+remove	削除
+offline_banner	接続が切れました – 再試行中…
+sent	送信しました
+game_toggle	このゲームを開始/停止
+about	情報
+app_version	アプリのバージョン %1$s · リモコンAPI v1
+pc_program	PCのプログラム
+n_channel	PCのアクティビティ
+n_started	%1$s を開始しました
+n_finished	%1$s が完了しました – もうやることはありません
+n_stopped	%1$s が停止しました(作業が残っています)
+n_standby	%1$s は新しいゲームを待っています
+n_game_finished	%1$s が目標に到達しました
+n_free_claimed	新しい無料パッケージを %1$d 件追加しました

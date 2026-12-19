@@ -1,0 +1,98 @@
+app_name	Steam Idle Remote
+pcs_title	Seus PCs
+pcs_empty	Nenhum PC pareado ainda. No PC, abra Configurações → Controle pelo celular, ative e escaneie o código QR.
+add_pc	Adicionar PC
+pair_title	Parear um PC
+pair_scan	Escanear código QR
+pair_or_manual	…ou digite à mão
+pair_link	Link do PC (http://…/?t=…)
+pair_host	Endereço (IP ou nome)
+pair_port	Porta
+pair_code	Código de pareamento
+pair_connect	Conectar
+pair_checking	Verificando…
+pair_tailscale	Fora de casa? Instale o Tailscale no PC e no celular e use o endereço 100.x do PC.
+err_offline	PC inacessível. Ele está ligado e na mesma rede (ou no Tailscale)?
+err_auth	Código de pareamento errado. Pareie o PC de novo.
+err_locked	Códigos errados demais. Espere um minuto e tente de novo.
+err_api	Este PC usa uma versão mais nova do controle remoto. Atualize este app.
+err_server	O PC respondeu: %1$s
+err_link	Isso não parece um link de pareamento nem um endereço.
+err_scan	O leitor não está disponível. Digite o link ou o código à mão.
+tab_home	Visão geral
+tab_lists	Listas
+tab_log	Registro
+tab_settings	Configurações
+sec_playtime	Tempo de jogo
+sec_achievements	Conquistas
+sec_free	Pacotes grátis
+sec_library	Biblioteca
+state_live	rodando
+state_standby	em espera
+state_idle	parado
+k_active	Ativos
+k_open	Abertos
+k_eta	Restante
+k_waiting	Aguardando
+k_claimed	Resgatados
+k_session	Esta sessão
+progress_done	%1$d %% · %2$d de %3$d concluídos
+ach_progress	%1$d / %2$d desbloqueadas
+start	Iniciar
+stop	Parar
+reload_library	Recarregar biblioteca
+lib_titles	%1$d títulos
+lib_loading	carregando…
+lib_source	Fonte: %1$s
+free_no_session	O login da Steam ainda não foi configurado no PC.
+free_pause_until	até %1$s
+active_title	Rodando agora
+nothing_running	Nada está rodando no momento.
+ach_confirm_title	Desbloquear conquistas?
+ach_confirm_text	Isso desbloqueia conquistas reais na sua conta Steam. Não dá para desfazer.
+ach_confirm_ok	Desbloquear
+cancel	Cancelar
+f_all	Todos
+f_running	Rodando
+f_open	Abertos
+f_done	Concluídos
+f_checked	Verificados
+f_skipped	Pulados
+f_waiting	Aguardando
+f_claimed	Resgatados
+f_cooldown	Pausa
+search_hint	Nome ou ID do app
+load_more	Carregar mais
+list_count	%1$d itens
+st_running	rodando
+st_queued	na fila
+st_done	concluído
+st_excluded	excluído
+st_waiting	aguardando
+st_claiming	resgatando
+st_cooldown	pausa
+st_claimed	resgatado
+st_skipped	pulado
+hours_of	%1$s / %2$s h
+hours	%1$s h
+ach_of	%1$d / %2$d conquistas
+log_empty	O registro está vazio.
+slots	Jogos ao mesmo tempo
+notifications	Notificações
+notifications_text	Consulta este PC a cada 15 minutos aprox. e avisa quando algo termina ou para.
+forget_pc	Remover este PC
+forget_confirm	Remover %1$s deste celular? Você pode pareá-lo de novo a qualquer momento.
+remove	Remover
+offline_banner	Conexão perdida – tentando de novo…
+sent	Enviado
+game_toggle	Iniciar ou parar este jogo
+about	Sobre
+app_version	Versão do app %1$s · API remota v1
+pc_program	Programa do PC
+n_channel	Atividade do PC
+n_started	%1$s iniciado
+n_finished	%1$s concluído – nada mais a fazer
+n_stopped	%1$s parado com tarefas pendentes
+n_standby	%1$s aguardando novos jogos
+n_game_finished	%1$s atingiu a meta
+n_free_claimed	%1$d novos pacotes grátis adicionados

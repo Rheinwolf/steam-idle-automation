@@ -1,0 +1,98 @@
+app_name	Steam Idle Remote
+pcs_title	내 PC
+pcs_empty	아직 페어링된 PC가 없습니다. PC에서 설정 → 휴대폰 리모컨을 열어 켜고 QR 코드를 스캔하세요.
+add_pc	PC 추가
+pair_title	PC 페어링
+pair_scan	QR 코드 스캔
+pair_or_manual	…또는 직접 입력
+pair_link	PC의 링크 (http://…/?t=…)
+pair_host	주소(IP 또는 이름)
+pair_port	포트
+pair_code	페어링 코드
+pair_connect	연결
+pair_checking	확인 중…
+pair_tailscale	외출 중인가요? PC와 휴대폰에 Tailscale을 설치하고 PC의 100.x 주소를 사용하세요.
+err_offline	PC에 연결할 수 없습니다. 켜져 있고 같은 네트워크(또는 Tailscale)에 있나요?
+err_auth	페어링 코드가 틀렸습니다. PC를 다시 페어링하세요.
+err_locked	틀린 코드가 너무 많습니다. 1분 후 다시 시도하세요.
+err_api	이 PC는 더 새로운 리모컨 버전을 사용합니다. 앱을 업데이트하세요.
+err_server	PC 응답: %1$s
+err_link	페어링 링크나 주소가 아닌 것 같습니다.
+err_scan	스캐너를 사용할 수 없습니다. 링크나 코드를 직접 입력하세요.
+tab_home	개요
+tab_lists	목록
+tab_log	로그
+tab_settings	설정
+sec_playtime	플레이 시간
+sec_achievements	도전 과제
+sec_free	무료 패키지
+sec_library	라이브러리
+state_live	실행 중
+state_standby	대기
+state_idle	중지됨
+k_active	실행 중
+k_open	남음
+k_eta	남은 시간
+k_waiting	대기 중
+k_claimed	받음
+k_session	이번 실행
+progress_done	%1$d %% · %3$d개 중 %2$d개 완료
+ach_progress	%1$d / %2$d 달성
+start	시작
+stop	중지
+reload_library	라이브러리 새로 고침
+lib_titles	게임 %1$d개
+lib_loading	불러오는 중…
+lib_source	출처: %1$s
+free_no_session	PC에 Steam 로그인이 아직 설정되지 않았습니다.
+free_pause_until	%1$s까지
+active_title	지금 실행 중
+nothing_running	지금은 실행 중인 것이 없습니다.
+ach_confirm_title	도전 과제를 달성할까요?
+ach_confirm_text	Steam 계정에서 실제 도전 과제가 달성됩니다. 되돌릴 수 없습니다.
+ach_confirm_ok	달성
+cancel	취소
+f_all	전체
+f_running	실행 중
+f_open	남음
+f_done	완료
+f_checked	확인됨
+f_skipped	건너뜀
+f_waiting	대기 중
+f_claimed	받음
+f_cooldown	대기 시간
+search_hint	이름 또는 앱 ID
+load_more	더 불러오기
+list_count	%1$d개 항목
+st_running	실행 중
+st_queued	대기열
+st_done	완료
+st_excluded	제외됨
+st_waiting	대기 중
+st_claiming	받는 중
+st_cooldown	대기 시간
+st_claimed	받음
+st_skipped	건너뜀
+hours_of	%1$s / %2$s시간
+hours	%1$s시간
+ach_of	도전 과제 %1$d / %2$d
+log_empty	로그가 비어 있습니다.
+slots	동시에 실행할 게임 수
+notifications	알림
+notifications_text	약 15분마다 이 PC를 확인하고 작업이 끝나거나 멈추면 알려 줍니다.
+forget_pc	이 PC 제거
+forget_confirm	이 휴대폰에서 %1$s을(를) 제거할까요? 언제든 다시 페어링할 수 있습니다.
+remove	제거
+offline_banner	연결 끊김 – 다시 시도 중…
+sent	보냄
+game_toggle	이 게임 시작 또는 중지
+about	정보
+app_version	앱 버전 %1$s · 리모컨 API v1
+pc_program	PC 프로그램
+n_channel	PC 활동
+n_started	%1$s 시작됨
+n_finished	%1$s 완료 – 더 할 일이 없습니다
+n_stopped	%1$s 중지됨, 남은 작업이 있습니다
+n_standby	%1$s이(가) 새 게임을 기다리는 중
+n_game_finished	%1$s이(가) 목표에 도달했습니다
+n_free_claimed	새 무료 패키지 %1$d개 추가됨

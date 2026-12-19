@@ -1,0 +1,98 @@
+app_name	Steam Idle Remote
+pcs_title	आपके पीसी
+pcs_empty	अभी कोई पीसी जुड़ा नहीं है। पीसी पर सेटिंग्स → फ़ोन रिमोट खोलें, उसे चालू करें और QR कोड स्कैन करें।
+add_pc	पीसी जोड़ें
+pair_title	पीसी जोड़ें (पेयर करें)
+pair_scan	QR कोड स्कैन करें
+pair_or_manual	…या हाथ से डालें
+pair_link	पीसी का लिंक (http://…/?t=…)
+pair_host	पता (IP या नाम)
+pair_port	पोर्ट
+pair_code	पेयरिंग कोड
+pair_connect	कनेक्ट करें
+pair_checking	जाँच हो रही है…
+pair_tailscale	बाहर हैं? पीसी और फ़ोन पर Tailscale इंस्टॉल करें और पीसी का 100.x पता इस्तेमाल करें।
+err_offline	पीसी तक नहीं पहुँच पा रहे। क्या वह चालू है और उसी नेटवर्क (या Tailscale) में है?
+err_auth	गलत पेयरिंग कोड। पीसी को फिर से जोड़ें।
+err_locked	बहुत ज़्यादा गलत कोड। एक मिनट रुकें और फिर कोशिश करें।
+err_api	यह पीसी रिमोट का नया वर्शन इस्तेमाल करता है। कृपया यह ऐप अपडेट करें।
+err_server	पीसी का जवाब: %1$s
+err_link	यह पेयरिंग लिंक या पता नहीं लगता।
+err_scan	स्कैनर उपलब्ध नहीं है। लिंक या कोड हाथ से डालें।
+tab_home	सारांश
+tab_lists	सूचियाँ
+tab_log	लॉग
+tab_settings	सेटिंग्स
+sec_playtime	खेलने का समय
+sec_achievements	उपलब्धियाँ
+sec_free	मुफ़्त पैकेज
+sec_library	लाइब्रेरी
+state_live	चल रहा है
+state_standby	स्टैंडबाय
+state_idle	रुका हुआ
+k_active	सक्रिय
+k_open	बाकी
+k_eta	बचा समय
+k_waiting	प्रतीक्षा में
+k_claimed	प्राप्त
+k_session	यह रन
+progress_done	%1$d %% · %3$d में से %2$d पूरे
+ach_progress	%1$d / %2$d अनलॉक
+start	शुरू करें
+stop	रोकें
+reload_library	लाइब्रेरी फिर से लोड करें
+lib_titles	%1$d शीर्षक
+lib_loading	लोड हो रहा है…
+lib_source	स्रोत: %1$s
+free_no_session	पीसी पर Steam लॉगिन अभी सेट नहीं है।
+free_pause_until	%1$s तक
+active_title	अभी चल रहे
+nothing_running	अभी कुछ नहीं चल रहा।
+ach_confirm_title	उपलब्धियाँ अनलॉक करें?
+ach_confirm_text	इससे आपके Steam खाते में असली उपलब्धियाँ अनलॉक होंगी। इसे वापस नहीं किया जा सकता।
+ach_confirm_ok	अनलॉक करें
+cancel	रद्द करें
+f_all	सभी
+f_running	चल रहे
+f_open	बाकी
+f_done	पूरे
+f_checked	जाँचे गए
+f_skipped	छोड़े गए
+f_waiting	प्रतीक्षा में
+f_claimed	प्राप्त
+f_cooldown	कूलडाउन
+search_hint	नाम या ऐप ID
+load_more	और लोड करें
+list_count	%1$d प्रविष्टियाँ
+st_running	चल रहा है
+st_queued	कतार में
+st_done	पूरा
+st_excluded	बाहर रखा
+st_waiting	प्रतीक्षा में
+st_claiming	प्राप्त हो रहा है
+st_cooldown	कूलडाउन
+st_claimed	प्राप्त
+st_skipped	छोड़ा गया
+hours_of	%1$s / %2$s घं.
+hours	%1$s घं.
+ach_of	%1$d / %2$d उपलब्धियाँ
+log_empty	लॉग खाली है।
+slots	एक साथ गेम
+notifications	सूचनाएँ
+notifications_text	लगभग हर 15 मिनट में इस पीसी को जाँचता है और कुछ पूरा होने या रुकने पर बताता है।
+forget_pc	यह पीसी हटाएँ
+forget_confirm	%1$s को इस फ़ोन से हटाएँ? आप इसे कभी भी फिर से जोड़ सकते हैं।
+remove	हटाएँ
+offline_banner	कनेक्शन टूट गया – फिर कोशिश हो रही है…
+sent	भेज दिया
+game_toggle	यह गेम शुरू या बंद करें
+about	जानकारी
+app_version	ऐप वर्शन %1$s · रिमोट API v1
+pc_program	पीसी प्रोग्राम
+n_channel	पीसी गतिविधि
+n_started	%1$s शुरू हुआ
+n_finished	%1$s पूरा हुआ – अब कुछ बाकी नहीं
+n_stopped	%1$s रुका, काम बाकी है
+n_standby	%1$s नए गेम का इंतज़ार कर रहा है
+n_game_finished	%1$s ने अपना लक्ष्य पूरा किया
+n_free_claimed	%1$d नए मुफ़्त पैकेज जोड़े गए

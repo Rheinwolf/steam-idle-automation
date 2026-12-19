@@ -1,0 +1,98 @@
+app_name	Steam Idle Remote
+pcs_title	Tes PC
+pcs_empty	Aucun PC appairé. Sur ton PC, ouvre Paramètres → Télécommande mobile, active-la et scanne le code QR.
+add_pc	Ajouter un PC
+pair_title	Appairer un PC
+pair_scan	Scanner le code QR
+pair_or_manual	…ou le saisir à la main
+pair_link	Lien du PC (http://…/?t=…)
+pair_host	Adresse (IP ou nom)
+pair_port	Port
+pair_code	Code d'appairage
+pair_connect	Connecter
+pair_checking	Vérification…
+pair_tailscale	En déplacement ? Installe Tailscale sur le PC et le téléphone et utilise l'adresse 100.x du PC.
+err_offline	PC injoignable. Est-il allumé et dans le même réseau (ou dans Tailscale) ?
+err_auth	Code d'appairage incorrect. Appaire le PC à nouveau.
+err_locked	Trop de codes erronés. Attends une minute et réessaie.
+err_api	Ce PC utilise une version plus récente de la télécommande. Mets cette app à jour.
+err_server	Le PC répond : %1$s
+err_link	Cela ne ressemble pas à un lien d'appairage ni à une adresse.
+err_scan	Le scanner n'est pas disponible. Saisis le lien ou le code à la main.
+tab_home	Aperçu
+tab_lists	Listes
+tab_log	Journal
+tab_settings	Paramètres
+sec_playtime	Temps de jeu
+sec_achievements	Succès
+sec_free	Paquets gratuits
+sec_library	Bibliothèque
+state_live	en cours
+state_standby	en attente
+state_idle	arrêté
+k_active	Actifs
+k_open	Restants
+k_eta	Temps restant
+k_waiting	En attente
+k_claimed	Obtenus
+k_session	Cette session
+progress_done	%1$d %% · %2$d sur %3$d terminés
+ach_progress	%1$d / %2$d débloqués
+start	Démarrer
+stop	Arrêter
+reload_library	Recharger la bibliothèque
+lib_titles	%1$d titres
+lib_loading	chargement…
+lib_source	Source : %1$s
+free_no_session	La connexion Steam n'est pas encore configurée sur le PC.
+free_pause_until	jusqu'à %1$s
+active_title	En cours
+nothing_running	Rien ne tourne en ce moment.
+ach_confirm_title	Débloquer les succès ?
+ach_confirm_text	Cela débloque de vrais succès sur ton compte Steam. C'est irréversible.
+ach_confirm_ok	Débloquer
+cancel	Annuler
+f_all	Tous
+f_running	En cours
+f_open	Ouverts
+f_done	Terminés
+f_checked	Vérifiés
+f_skipped	Ignorés
+f_waiting	En attente
+f_claimed	Obtenus
+f_cooldown	Pause
+search_hint	Nom ou ID d'app
+load_more	Charger plus
+list_count	%1$d entrées
+st_running	en cours
+st_queued	en file
+st_done	terminé
+st_excluded	exclu
+st_waiting	en attente
+st_claiming	en cours d'obtention
+st_cooldown	pause
+st_claimed	obtenu
+st_skipped	ignoré
+hours_of	%1$s / %2$s h
+hours	%1$s h
+ach_of	%1$d / %2$d succès
+log_empty	Le journal est vide.
+slots	Jeux en même temps
+notifications	Notifications
+notifications_text	Interroge ce PC environ toutes les 15 minutes et te prévient quand quelque chose se termine ou s'arrête.
+forget_pc	Retirer ce PC
+forget_confirm	Retirer %1$s de ce téléphone ? Tu peux le réappairer à tout moment.
+remove	Retirer
+offline_banner	Connexion perdue – nouvelle tentative…
+sent	Envoyé
+game_toggle	Démarrer ou arrêter ce jeu
+about	Infos
+app_version	Version de l'app %1$s · API de télécommande v1
+pc_program	Programme PC
+n_channel	Activité du PC
+n_started	%1$s démarré
+n_finished	%1$s terminé – plus rien à faire
+n_stopped	%1$s arrêté, il reste du travail
+n_standby	%1$s attend de nouveaux jeux
+n_game_finished	%1$s a atteint son objectif
+n_free_claimed	%1$d nouveaux paquets gratuits ajoutés
