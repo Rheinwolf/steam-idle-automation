@@ -4,6 +4,15 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [3.3.6] – 2026-12-19
+
+### Düzeltildi – Free Packages: ücretsiz ana oyunlar, ücretli oyunlar, Yeniden dene düğmesi
+- **Önce ücretsiz ana oyun:** Bir DLC kendisi ücretsiz olan bir ana oyun gerektiriyorsa (free-to-play ya da %100 indirimli hediye), program DLC'yi kalıcı olarak atlamak yerine önce ana oyunu, sonra DLC'yi ekler. Bazı free-to-play oyunlar (ör. *Simutrans*) yalnızca Steam istemcisinde eklenebilir – o zaman DLC bunu belirtir ve sağ tık › *Ana oyunu Steam'de ekle (istemci)* Steam'in kurulum penceresini açar (kapatmanız yeterli, oyun kütüphanede kalır).
+- **Atlananlar kendiliğinden geri gelir:** Ana oyun bekleyen DLC'ler, ana oyuna sahip olur olmaz yeniden *Açık* listesine döner.
+- **Ücretli oyunlar artık denenmiyor:** Steam'in "ücretsiz" araması ücretsiz hafta sonu ya da deneme sürümündeki oyunları da listeler (ör. 17,49 € fiyatlı *Battlefield 6*). Bunlar artık lisans aranmadan önce *Ücretli* olarak atlanır.
+- **Yeniden dene düğmesi onarıldı:** *Atlananları yeniden dene* artık zaten sahip olunanlar ve elle atlananlar dışındaki her atlanan paketi geri alır. Önceden yalnızca "reddedilenler" – hiçbir şey yapmıyor gibiydi.
+- **Testler:** 1 yeni test (`store_userdata_test.dart`), toplam 177.
+
 ## [3.3.5] – 2026-12-19
 
 ### Düzeltildi – Ana oyunu olmayan DLC ve modlar

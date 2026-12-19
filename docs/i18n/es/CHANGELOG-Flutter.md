@@ -4,6 +4,15 @@
 
 Ambos programas comparten un mismo número de versión y se publican juntos. Una versión que falta aquí no contiene cambios en este programa.
 
+## [3.3.6] – 2026-12-19
+
+### Corregido – Free Packages: juegos base gratuitos, juegos de pago, botón Reintentar
+- **Primero el juego base gratuito:** cuando un DLC necesita un juego base que es gratuito (free-to-play o regalo al -100 %), el programa añade primero el juego base y luego el DLC, en vez de omitir el DLC para siempre. Algunos free-to-play (p. ej. *Simutrans*) solo se añaden desde el cliente de Steam – entonces el DLC lo indica, y clic derecho › *Añadir juego base en Steam (cliente)* abre la ventana de instalación de Steam (ciérrala, el juego queda en la biblioteca).
+- **Lo omitido vuelve solo:** los DLC que esperan un juego base vuelven a *Abiertos* en cuanto tienes el juego base.
+- **Ya no se intentan juegos de pago:** la búsqueda «gratis» de Steam también muestra juegos en fin de semana gratuito o prueba (p. ej. *Battlefield 6* por 17,49 €). Ahora se omiten como *Cuesta dinero* antes de buscar siquiera una licencia.
+- **Botón Reintentar arreglado:** *Reintentar omitidos* ahora recupera todo paquete omitido salvo los ya tuyos y los omitidos a mano. Antes solo los «rechazados» – parecía no hacer nada.
+- **Pruebas:** 1 prueba nueva (`store_userdata_test.dart`), 177 en total.
+
 ## [3.3.5] – 2026-12-19
 
 ### Corregido – DLC y mods sin su juego base

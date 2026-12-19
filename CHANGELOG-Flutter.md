@@ -4,6 +4,15 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [3.3.6] – 2026-12-19
+
+### Fixed – Free Packages: free base games, paid games, retry button
+- **Free base game first:** when a DLC needs a base game that is free itself (free to play or a -100 % giveaway), the program adds the base game first and then the DLC, instead of skipping the DLC for good. Some free-to-play games (e.g. *Simutrans*) can only be added in the Steam client – then the DLC says so, and right-click › *Add base game in Steam (client)* opens Steam's install window (just close it, the game stays in your library).
+- **Skips come back by themselves:** DLCs waiting for a base game return to *Open* as soon as you own the base game.
+- **Paid games are no longer tried:** Steam's "free" search also lists games in a free weekend or trial (e.g. *Battlefield 6* for 17,49 €). They are now skipped as *Costs money* before the program even looks for a licence.
+- **Retry button fixed:** *Retry skipped* now takes back every skipped package except already owned and manually skipped ones. Before, it only took back "rejected" packages, so it seemed to do nothing.
+- **Tests:** 1 new test (`store_userdata_test.dart`), 177 in total.
+
 ## [3.3.5] – 2026-12-19
 
 ### Fixed – DLC and mods without their base game

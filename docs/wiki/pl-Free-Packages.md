@@ -24,6 +24,13 @@ Program pyta Steam, co już posiadasz, co jest na liście życzeń i ignorowanyc
 
 **DLC, ścieżki dźwiękowe i mody (3.3.5):** gra podstawowa pochodzi z danych sklepu Steam lub, dla modów społeczności, ze strony sklepu. Steam odrzuca taki pakiet bez gry podstawowej pustym HTTP 500; program sprawdza wtedy sklep, trwale pomija pakiet (*needs the base game …*) i nie traktuje tego jako oznaki cooldownu.
 
+**Free Packages: darmowe gry podstawowe, płatne gry, przycisk Ponów (3.3.6):**
+
+- **Najpierw darmowa gra podstawowa:** gdy DLC wymaga gry podstawowej, która sama jest darmowa (free-to-play lub rozdawana za -100 %), program najpierw dodaje grę podstawową, a potem DLC, zamiast pomijać DLC na zawsze. Niektóre gry free-to-play (np. *Simutrans*) da się dodać tylko w kliencie Steam – wtedy DLC to pokazuje, a prawy klik › *Dodaj grę podstawową w Steam (klient)* otwiera okno instalacji Steam (wystarczy je zamknąć, gra zostaje w bibliotece).
+- **Pominięte wracają same:** DLC czekające na grę podstawową wracają do *Otwartych*, gdy tylko masz grę podstawową.
+- **Płatne gry nie są już próbowane:** wyszukiwanie „darmowe” w Steam pokazuje też gry w darmowy weekend lub wersji próbnej (np. *Battlefield 6* za 17,49 €). Teraz są pomijane jako *Kosztuje* zanim program w ogóle szuka licencji.
+- **Naprawiony przycisk Ponów:** *Ponów pominięte ▾* otwiera menu: wszystkie pominięte pakiety (oprócz już posiadanych i pominiętych ręcznie) albo jeden rodzaj, każdy z liczbą. Wcześniej przywracał tylko „odrzucone”, więc wyglądało, że nic nie robi. „Kosztuje” jest sprawdzane ponownie po tygodniu.
+
 ## Limit Steam
 
 Steam pozwala na około **30 aktywacji na 90 minut** (okno przesuwne). Program sam je liczy (`free_window_limit` / `free_window_minutes`, do ustawienia) i czeka w przerwie (domyślnie 91 minut), zamiast zasypywać Steam.

@@ -4,6 +4,15 @@
 
 Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [3.3.6] – 2026-12-19
+
+### Naprawiono – Free Packages: darmowe gry podstawowe, płatne gry, przycisk Ponów
+- **Najpierw darmowa gra podstawowa:** gdy DLC wymaga gry podstawowej, która sama jest darmowa (free-to-play lub rozdawana za -100 %), program najpierw dodaje grę podstawową, a potem DLC, zamiast pomijać DLC na zawsze. Niektóre gry free-to-play (np. *Simutrans*) da się dodać tylko w kliencie Steam – wtedy DLC to pokazuje, a prawy klik › *Dodaj grę podstawową w Steam (klient)* otwiera okno instalacji Steam (wystarczy je zamknąć, gra zostaje w bibliotece).
+- **Pominięte wracają same:** DLC czekające na grę podstawową wracają do *Otwartych*, gdy tylko masz grę podstawową.
+- **Płatne gry nie są już próbowane:** wyszukiwanie „darmowe” w Steam pokazuje też gry w darmowy weekend lub wersji próbnej (np. *Battlefield 6* za 17,49 €). Teraz są pomijane jako *Kosztuje* zanim program w ogóle szuka licencji.
+- **Naprawiony przycisk Ponów:** *Ponów pominięte ▾* otwiera menu: wszystkie pominięte pakiety (oprócz już posiadanych i pominiętych ręcznie) albo jeden rodzaj, każdy z liczbą. Wcześniej przywracał tylko „odrzucone”, więc wyglądało, że nic nie robi. „Kosztuje” jest sprawdzane ponownie po tygodniu.
+- **Testy:** 13 nowych testów (`test_free_base_and_paid.py`).
+
 ## [3.3.5] – 2026-12-19
 
 ### Naprawiono – DLC i mody bez gry podstawowej

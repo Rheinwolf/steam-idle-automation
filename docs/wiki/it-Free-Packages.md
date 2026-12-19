@@ -24,6 +24,13 @@ Il programma chiede a Steam cosa possiedi già, cosa c'è in lista desideri e ig
 
 **DLC, colonne sonore e mod (3.3.5):** il gioco base arriva dai dati dello store di Steam o, per le mod della community, dalla pagina dello store. Steam rifiuta un pacchetto del genere senza il gioco base con un HTTP 500 vuoto; il programma controlla allora lo store, salta il pacchetto definitivamente (*needs the base game …*) e non lo considera un segnale di cooldown.
 
+**Free Packages: giochi base gratuiti, giochi a pagamento, pulsante Riprova (3.3.6):**
+
+- **Prima il gioco base gratuito:** se un DLC richiede un gioco base a sua volta gratuito (free-to-play o regalo al -100 %), il programma aggiunge prima il gioco base e poi il DLC, invece di saltare il DLC per sempre. Alcuni free-to-play (es. *Simutrans*) si aggiungono solo dal client Steam – il DLC lo segnala e clic destro › *Aggiungi gioco base in Steam (client)* apre la finestra di installazione di Steam (chiudila, il gioco resta in libreria).
+- **Gli elementi saltati tornano da soli:** i DLC in attesa di un gioco base tornano in *Aperti* appena possiedi il gioco base.
+- **Niente più tentativi su giochi a pagamento:** la ricerca «gratis» di Steam elenca anche giochi in weekend gratuito o prova (es. *Battlefield 6* a 17,49 €). Ora vengono saltati come *A pagamento* prima ancora di cercare una licenza.
+- **Pulsante Riprova sistemato:** *Riprova saltati ▾* apre un menu: tutti i pacchetti saltati (tranne quelli già posseduti e saltati a mano) o un tipo di motivo, ciascuno con il numero. Prima riprendeva solo i «rifiutati» e sembrava non fare nulla. Gli «a pagamento» vengono ricontrollati dopo una settimana.
+
 ## Il limite di Steam
 
 Steam consente circa **30 attivazioni ogni 90 minuti** (finestra mobile). Il programma le conta da sé (`free_window_limit` / `free_window_minutes`, regolabili) e attende durante la pausa (91 minuti predefiniti) invece di bombardare Steam.

@@ -24,6 +24,13 @@ Het programma vraagt Steam wat je al bezit, wat op je verlang- en negeerlijst st
 
 **DLC, soundtracks en mods (3.3.5):** het basisspel komt uit Steams storegegevens of, bij communitymods, van de storepagina. Steam weigert zo'n pakket zonder basisspel met een lege HTTP 500; het programma controleert dan de store, slaat het pakket definitief over (*needs the base game …*) en telt het niet als cooldown-teken.
 
+**Free Packages: gratis basisspellen, betaalde spellen, knop Opnieuw proberen (3.3.6):**
+
+- **Eerst het gratis basisspel:** als een DLC een basisspel nodig heeft dat zelf gratis is (free-to-play of een -100 %-actie), voegt het programma eerst het basisspel en dan de DLC toe, in plaats van de DLC voorgoed over te slaan. Sommige free-to-play-spellen (bijv. *Simutrans*) kun je alleen in de Steam-client toevoegen – dan meldt de DLC dat, en rechtsklik › *Basisspel in Steam toevoegen (client)* opent het installatievenster van Steam (gewoon sluiten, het spel blijft in je bibliotheek).
+- **Overgeslagen komt vanzelf terug:** DLC's die op een basisspel wachten, staan weer onder *Open* zodra je het basisspel hebt.
+- **Betaalde spellen worden niet meer geprobeerd:** Steams "gratis"-zoekopdracht toont ook spellen in een gratis weekend of proefversie (bijv. *Battlefield 6* voor 17,49 €). Die worden nu als *Kost geld* overgeslagen voordat het programma zelfs maar naar een licentie zoekt.
+- **Knop Opnieuw proberen gerepareerd:** *Overgeslagen opnieuw proberen ▾* opent een menu: alle overgeslagen pakketten (behalve al bezeten en handmatig overgeslagen) of één soort, elk met aantal. Eerder haalde hij alleen "geweigerde" terug en leek hij niets te doen. "Kost geld" wordt na een week opnieuw gecontroleerd.
+
 ## Steams limiet
 
 Steam staat ongeveer **30 activaties per 90 minuten** toe (glijdend venster). Het programma telt zelf mee (`free_window_limit` / `free_window_minutes`, instelbaar) en wacht tijdens de pauze (standaard 91 minuten) in plaats van Steam te bestoken.
