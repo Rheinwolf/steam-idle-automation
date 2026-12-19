@@ -54,6 +54,7 @@ Tous les réglages sont stockés dans `config.json` dans le dossier de données 
 | `free_only_achievements` / `free_only_trading_cards` | activé / désactivé | caractéristiques |
 | `free_skip_owned` / `free_owned_from_steam` / `free_precheck` / `free_skip_ignored` | activé | vérifications avant récupération |
 | `free_only_wishlist` / `free_only_promos` | désactivé | restreindre |
+| `free_reload_search` / `free_reload_details` / `free_reload_auto_skips` / `free_reload_manual_skips` | activé / activé / activé / désactivé | Fenêtre 🔄 Recharger : ce qui est effacé (dernier choix mémorisé) |
 | `free_window_limit` / `free_window_minutes` / `free_cooldown_minutes` | 30 / 90 / 91 | limite d'activations de Steam |
 | `free_max_item_rejections` | 3 | ignorer après N refus, 0 = jamais |
 | `free_request_delay` | 1,5 | secondes entre requêtes |

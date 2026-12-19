@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import sys
 import tkinter as tk
+import weakref
 from tkinter import ttk
 from typing import Any, Callable, Generic, Optional, Sequence, TypeVar
 
@@ -25,6 +26,39 @@ ContextMenuCallback = Callable[[int, T, tk.Event], None]
 # Guarantee the draggable scrollbar thumb stays at least 10 % of track height (~35–45 px)
 # even when browsing 25,000–100,000+ rows so it never shrinks to an invisible sliver.
 MIN_THUMB_FRACTION = 0.10
+
+# Every live table, so one app-wide click handler can drop a row highlight when the
+# user clicks anywhere outside that table (Tobias: a lingering highlight is irritating).
+_LIVE_TABLES: "weakref.WeakSet[VirtualTable[Any]]" = weakref.WeakSet()
+_GLOBAL_CLICK_BOUND: set[str] = set()
+
+
+def widget_inside(widget: Any, container: Any) -> bool:
+    """True when ``widget`` is ``container`` or sits somewhere below it in the widget tree."""
+    current = widget
+    while current is not None:
+        if current is container:
+            return True
+        current = getattr(current, "master", None)
+    return False
+
+
+def _on_global_click(event: tk.Event) -> None:
+    """Clear the highlight of every table the click did not land in.
+
+    Menus are ignored: picking a context-menu entry must still see the row it was opened on.
+    """
+    widget = getattr(event, "widget", None)
+    if widget is None or isinstance(widget, str):
+        return
+    try:
+        if widget.winfo_class() == "Menu":
+            return
+    except tk.TclError:
+        return
+    for table in list(_LIVE_TABLES):
+        if not widget_inside(widget, table.frame):
+            table.clear_selection()
 
 
 def clamp_offset(offset: int, total: int, visible: int) -> int:
@@ -180,6 +214,15 @@ class VirtualTable(Generic[T]):
         self.tree.bind("<Home>", lambda _e: self._key_jump(0))
         self.tree.bind("<End>", lambda _e: self._key_jump(self.max_offset))
 
+        _LIVE_TABLES.add(self)
+        try:
+            interp = str(self.frame.tk.interpaddr())
+        except (AttributeError, tk.TclError):
+            interp = str(id(self.frame.tk))
+        if interp not in _GLOBAL_CLICK_BOUND:
+            _GLOBAL_CLICK_BOUND.add(interp)
+            self.frame.bind_all("<Button-1>", _on_global_click, add="+")
+
     # -- public API ----------------------------------------------------------
 
     @property
@@ -238,6 +281,20 @@ class VirtualTable(Generic[T]):
         self._selected_index = None
         self._offset = 0
         self._refresh()
+
+    def clear_selection(self) -> None:
+        """Drop the row highlight (no row selected)."""
+        if self._selected_key is None and self._selected_index is None and not self._tree_has_selection():
+            return
+        self._selected_key = None
+        self._selected_index = None
+        self._sync_selection()
+
+    def _tree_has_selection(self) -> bool:
+        try:
+            return bool(self.tree.selection())
+        except tk.TclError:
+            return False
 
     def select_index(self, index: int) -> None:
         """Highlight a specific 0-based data row (tracks by key across scrolls & re-sorts)."""
@@ -587,6 +644,13 @@ class VirtualTable(Generic[T]):
         data_idx = self._data_index_for_event(event)
         if data_idx is not None:
             self.select_index(data_idx)
+            return
+        try:
+            region = self.tree.identify_region(event.x, event.y)
+        except tk.TclError:
+            region = ""
+        if region != "separator":  # dragging a column border keeps the highlight
+            self.clear_selection()
 
     def _on_right_click(self, event: tk.Event) -> Optional[str]:
         try:

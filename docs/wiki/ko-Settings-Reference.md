@@ -54,6 +54,7 @@
 | `free_only_achievements` / `free_only_trading_cards` | 켜짐 / 꺼짐 | 기능 |
 | `free_skip_owned` / `free_owned_from_steam` / `free_precheck` / `free_skip_ignored` | 켜짐 | 받기 전 확인 |
 | `free_only_wishlist` / `free_only_promos` | 꺼짐 | 범위 좁히기 |
+| `free_reload_search` / `free_reload_details` / `free_reload_auto_skips` / `free_reload_manual_skips` | 켜짐 / 켜짐 / 켜짐 / 꺼짐 | 🔄 다시 불러오기 창: 지울 항목(마지막 선택 기억) |
 | `free_window_limit` / `free_window_minutes` / `free_cooldown_minutes` | 30 / 90 / 91 | Steam 활성화 한도 |
 | `free_max_item_rejections` | 3 | N번 거부되면 자동 건너뛰기, 0 = 안 함 |
 | `free_request_delay` | 1.5 | 요청 사이 초 |

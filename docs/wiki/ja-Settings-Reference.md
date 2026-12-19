@@ -54,6 +54,7 @@
 | `free_only_achievements` / `free_only_trading_cards` | オン / オフ | 機能 |
 | `free_skip_owned` / `free_owned_from_steam` / `free_precheck` / `free_skip_ignored` | オン | 受け取り前のチェック |
 | `free_only_wishlist` / `free_only_promos` | オフ | 絞り込み |
+| `free_reload_search` / `free_reload_details` / `free_reload_auto_skips` / `free_reload_manual_skips` | オン / オン / オン / オフ | 🔄 再読み込みダイアログ：削除する内容（前回の選択を記憶） |
 | `free_window_limit` / `free_window_minutes` / `free_cooldown_minutes` | 30 / 90 / 91 | Steam のアクティベーション上限 |
 | `free_max_item_rejections` | 3 | N 回拒否で自動スキップ、0 = しない |
 | `free_request_delay` | 1.5 | リクエスト間の秒数 |

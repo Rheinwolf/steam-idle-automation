@@ -54,6 +54,7 @@ Wszystkie ustawienia są zapisane w `config.json` w folderze danych i wspólne d
 | `free_only_achievements` / `free_only_trading_cards` | wł. / wył. | cechy |
 | `free_skip_owned` / `free_owned_from_steam` / `free_precheck` / `free_skip_ignored` | wł. | sprawdzenia przed odebraniem |
 | `free_only_wishlist` / `free_only_promos` | wył. | zawężenie |
+| `free_reload_search` / `free_reload_details` / `free_reload_auto_skips` / `free_reload_manual_skips` | wł. / wł. / wł. / wył. | Okno 🔄 Przeładuj: co zostaje usunięte (ostatni wybór jest zapamiętywany) |
 | `free_window_limit` / `free_window_minutes` / `free_cooldown_minutes` | 30 / 90 / 91 | limit aktywacji Steam |
 | `free_max_item_rejections` | 3 | pomiń po N odmowach, 0 = nigdy |
 | `free_request_delay` | 1,5 | sekundy między żądaniami |

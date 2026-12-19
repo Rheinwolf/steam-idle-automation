@@ -54,6 +54,7 @@
 | `free_only_achievements` / `free_only_trading_cards` | вкл / выкл | возможности |
 | `free_skip_owned` / `free_owned_from_steam` / `free_precheck` / `free_skip_ignored` | вкл | проверки перед получением |
 | `free_only_wishlist` / `free_only_promos` | выкл | сузить выбор |
+| `free_reload_search` / `free_reload_details` / `free_reload_auto_skips` / `free_reload_manual_skips` | вкл / вкл / вкл / выкл | Окно 🔄 Перезагрузка: что удаляется (последний выбор запоминается) |
 | `free_window_limit` / `free_window_minutes` / `free_cooldown_minutes` | 30 / 90 / 91 | лимит активаций Steam |
 | `free_max_item_rejections` | 3 | автопропуск после N отказов, 0 = никогда |
 | `free_request_delay` | 1.5 | секунд между запросами |

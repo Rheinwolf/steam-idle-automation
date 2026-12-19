@@ -54,6 +54,7 @@ Alle instellingen staan in `config.json` in de gegevensmap en gelden voor beide 
 | `free_only_achievements` / `free_only_trading_cards` | aan / uit | kenmerken |
 | `free_skip_owned` / `free_owned_from_steam` / `free_precheck` / `free_skip_ignored` | aan | controles vóór het claimen |
 | `free_only_wishlist` / `free_only_promos` | uit | beperken |
+| `free_reload_search` / `free_reload_details` / `free_reload_auto_skips` / `free_reload_manual_skips` | aan / aan / aan / uit | Venster 🔄 Herladen: wat gewist wordt (laatste keuze wordt onthouden) |
 | `free_window_limit` / `free_window_minutes` / `free_cooldown_minutes` | 30 / 90 / 91 | Steams activatielimiet |
 | `free_max_item_rejections` | 3 | overslaan na N weigeringen, 0 = nooit |
 | `free_request_delay` | 1,5 | seconden tussen verzoeken |

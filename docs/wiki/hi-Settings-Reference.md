@@ -54,6 +54,7 @@
 | `free_only_achievements` / `free_only_trading_cards` | चालू / बंद | विशेषताएँ |
 | `free_skip_owned` / `free_owned_from_steam` / `free_precheck` / `free_skip_ignored` | चालू | लेने से पहले जाँच |
 | `free_only_wishlist` / `free_only_promos` | बंद | दायरा सीमित करें |
+| `free_reload_search` / `free_reload_details` / `free_reload_auto_skips` / `free_reload_manual_skips` | चालू / चालू / चालू / बंद | 🔄 रीलोड डायलॉग: क्या मिटता है (पिछला चुनाव याद रहता है) |
 | `free_window_limit` / `free_window_minutes` / `free_cooldown_minutes` | 30 / 90 / 91 | Steam की एक्टिवेशन सीमा |
 | `free_max_item_rejections` | 3 | N इनकार के बाद अपने-आप छोड़ें, 0 = कभी नहीं |
 | `free_request_delay` | 1.5 | अनुरोधों के बीच सेकंड |
