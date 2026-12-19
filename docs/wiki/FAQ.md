@@ -1,45 +1,22 @@
-# FAQ and troubleshooting
+# FAQ – frequent questions
 
-## Questions
+**Is this allowed?**
+Use it only with your own account. Idling may go against the spirit of Steam's rules. Never use it with multiplayer or anti-cheat games – they are excluded by default.
 
-**Can I get banned?**
-Idling itself is the same thing Steam sees when a game runs in the background. Valve's VAC is for cheating in multiplayer games – that's why anti-cheat games are excluded by default. Unlocking achievements may break the rules of single games. Use it only with your own account, at your own risk.
+**Do I need my Steam password?**
+No. The program uses the Steam client that is already running. Free Packages use your browser login cookies, stored in the Windows Credential Manager.
 
-**Does the game have to be installed?**
-No. Only *one* installed game is useful, because its `steam_api64.dll` is borrowed – and even that isn't needed any more since 3.1.7 (Steam's own `steamclient64.dll`).
+**Why does Steam stop accepting free packages?**
+Steam allows about 30 free licenses per 90 minutes. The program waits by itself and continues.
 
-**Can I play normally in the meantime?**
-Yes. Since 3.1.6 idling pauses while you play yourself. Steam may show the idled game as "playing" for friends.
+**The game shows more hours than my target.**
+Steam updates its number with a delay. The program stops each game right after the target.
 
-**Why 30 games and not more?**
-Steam allows 32 at once per account. 30 leaves room for you.
+**How many games at the same time?**
+Up to 30 (Steam's limit is 32), adjustable in Settings.
 
-**Does the PC have to stay on?**
-Yes, playtime only counts while the program runs. Stop and continue any time – progress is saved.
-
-**Python or Flutter?**
-Same features. Flutter looks more modern (Windows only); Python also runs on macOS and Linux. Settings are shared, so you can switch.
+**Where are my settings and logs?**
+In `Documents/Steam Idle Automation` (`config.json`, `steam_idle.log`).
 
 **I found a bug / a security problem.**
 Bugs: open an [issue](https://github.com/Rheinwolf/steam-idle-automation/issues/new/choose). Security problems: report them privately, see the [security policy](https://github.com/Rheinwolf/steam-idle-automation/blob/main/SECURITY.md).
-
-## Problems
-
-| Problem | Solution |
-|---|---|
-| Test shows nothing in Steam | Is Steam running and logged in? Same Windows user? Look in the 📜 Log tab. |
-| "Steam init failed" (exit code 3) | Steam not running, or this game refuses it (some games). It is skipped. |
-| "DLL problem" (exit code 2) | No `steam_api64.dll` found → set `steam_library` to `steamclient` or install any small Steam game. |
-| Only ~600 games instead of all | Update to 2.8.1+ (Steam's new appinfo shards). Add an API key for full accuracy. |
-| Playtimes look too high | Display only – fixed in 3.2.3. Steam's own number is right. |
-| Free Packages: "rate limited" | Steam's limit (≈30 per 90 min). The program waits by itself. |
-| Free Packages: HTTP 403 | Package blocked for your account/region; it is skipped. If *all* fail: log in again. |
-| Login window closes at once | Edge/Chrome update; try again, or another browser. |
-| Phone can't connect | Same Wi-Fi? Firewall allowed? Remote turned on? Right address (not 127.0.0.1)? On the road: Tailscale. |
-| Browser warns about certificate | Expected (self-made certificate). Continue once. |
-| SmartScreen / antivirus warns | The program is not code-signed. Download only from the official Releases page. |
-| macOS: "app is damaged" | `xattr -cr /Applications/SteamIdleAutomation.app` |
-
-## Logs
-
-📜 Log tab → *Open log file*. Set the level to *Everything* (`debug_log_level: all`) to see every step. Secrets are hidden automatically, so you can share log excerpts in an [issue](https://github.com/Rheinwolf/steam-idle-automation/issues).

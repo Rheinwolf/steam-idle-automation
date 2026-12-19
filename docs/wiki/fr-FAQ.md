@@ -1,45 +1,22 @@
-# FAQ et dépannage
+# FAQ – questions fréquentes
 
-## Questions
+**Est-ce autorisé ?**
+Utilise-le seulement avec ton propre compte. L'idle peut aller contre l'esprit des règles de Steam. Jamais avec des jeux multijoueur ou anti-triche – ils sont exclus par défaut.
 
-**Puis-je être banni ?**
-L'idle, pour Steam, est la même chose qu'un jeu tournant en arrière-plan. Le VAC de Valve vise la triche en multijoueur – c'est pourquoi les jeux anti-triche sont exclus par défaut. Débloquer des succès peut enfreindre les règles de certains jeux. Uniquement avec votre propre compte, à vos risques.
+**Ai-je besoin de mon mot de passe Steam ?**
+Non. Le programme utilise le client Steam déjà lancé. Les Free Packages utilisent les cookies de connexion de ton navigateur, stockés sous Windows dans le Gestionnaire d'identification.
 
-**Le jeu doit-il être installé ?**
-Non. Un *seul* jeu installé est utile, car son `steam_api64.dll` est emprunté – et même cela n'est plus nécessaire depuis 3.1.7 (le `steamclient64.dll` de Steam).
+**Pourquoi Steam n'accepte plus de paquets gratuits ?**
+Steam autorise environ 30 licences gratuites par 90 minutes. Le programme attend tout seul puis continue.
 
-**Puis-je jouer normalement en même temps ?**
-Oui. Depuis 3.1.6, l'idle se met en pause pendant que vous jouez. Vos amis peuvent voir le jeu idlé comme « en jeu ».
+**Le jeu affiche plus d'heures que mon objectif.**
+Steam met son chiffre à jour avec du retard. Le programme arrête chaque jeu juste après l'objectif.
 
-**Pourquoi 30 jeux et pas plus ?**
-Steam en autorise 32 simultanés par compte. 30 vous laisse de la marge.
+**Combien de jeux en même temps ?**
+Jusqu'à 30 (la limite de Steam est 32), réglable dans les paramètres.
 
-**Le PC doit-il rester allumé ?**
-Oui, le temps ne compte que pendant que le programme tourne. Arrêtez et reprenez quand vous voulez – la progression est sauvegardée.
-
-**Python ou Flutter ?**
-Mêmes fonctions. Flutter est plus moderne (Windows seulement) ; Python tourne aussi sur macOS et Linux. Les réglages sont partagés, vous pouvez changer.
+**Où sont mes paramètres et journaux ?**
+Dans `Documents/Steam Idle Automation` (`config.json`, `steam_idle.log`).
 
 **J'ai trouvé un bug / un problème de sécurité.**
 Bugs : ouvre une [issue](https://github.com/Rheinwolf/steam-idle-automation/issues/new/choose). Problèmes de sécurité : signale-les en privé, voir la [politique de sécurité](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/i18n/fr/SECURITY.md).
-
-## Problèmes
-
-| Problème | Solution |
-|---|---|
-| Le test n'affiche rien dans Steam | Steam est-il lancé et connecté ? Même utilisateur Windows ? Regardez l'onglet 📜 Journal. |
-| « Steam init failed » (code 3) | Steam ne tourne pas, ou ce jeu refuse (certains jeux). Il est ignoré. |
-| « Problème de DLL » (code 2) | Aucun `steam_api64.dll` trouvé → mettez `steam_library` sur `steamclient` ou installez un petit jeu Steam. |
-| Seulement ~600 jeux au lieu de tous | Mettez à jour en 2.8.1+ (nouveaux fragments appinfo de Steam). Ajoutez une clé API pour une précision totale. |
-| Temps de jeu affichés trop élevés | Affichage seulement – corrigé en 3.2.3. Le nombre de Steam est juste. |
-| Free Packages : « rate limited » | Limite de Steam (≈30 par 90 min). Le programme attend tout seul. |
-| Free Packages : HTTP 403 | Paquet bloqué pour votre compte/région ; il est ignoré. Si *tous* échouent : reconnectez-vous. |
-| La fenêtre de connexion se ferme aussitôt | Mise à jour d'Edge/Chrome ; réessayez ou changez de navigateur. |
-| Le téléphone ne se connecte pas | Même Wi-Fi ? Pare-feu autorisé ? Télécommande activée ? Bonne adresse (pas 127.0.0.1) ? En déplacement : Tailscale. |
-| Le navigateur avertit du certificat | Normal (certificat auto-signé). Continuez une fois. |
-| SmartScreen / antivirus avertit | Le programme n'est pas signé. Téléchargez uniquement depuis la page Releases officielle. |
-| macOS : « l'app est endommagée » | `xattr -cr /Applications/SteamIdleAutomation.app` |
-
-## Journaux
-
-Onglet 📜 Journal → *Ouvrir le fichier journal*. Réglez le niveau sur *Tout* (`debug_log_level: all`) pour voir chaque étape. Les secrets sont masqués automatiquement, vous pouvez donc partager des extraits dans un [ticket](https://github.com/Rheinwolf/steam-idle-automation/issues).

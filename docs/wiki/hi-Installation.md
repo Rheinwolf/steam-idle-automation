@@ -1,42 +1,23 @@
-# इंस्टॉलेशन
+# इंस्टॉलेशन और पहली शुरुआत
 
-## 1. सही फ़ाइल चुनें
+## 1. डाउनलोड
+[नवीनतम रिलीज़](https://github.com/Rheinwolf/steam-idle-automation/releases/latest) खोलें और एक फ़ाइल चुनें:
+- **Windows:** `…-Flutter-Dart-Setup.exe` (अनुशंसित), `…-Python-Tkinter-Setup.exe` या दोनों के लिए `…-Combo-Setup.exe`। पोर्टेबल संस्करण (`…-Portable.exe`) को इंस्टॉल करने की ज़रूरत नहीं।
+- **macOS (Apple Silicon):** `…-macos-arm64.dmg` – पहली बार: राइट-क्लिक → **Open**।
+- **Linux / Steam Deck:** `.deb`, `.tar.gz` या `-Portable.AppImage` (executable बनाएँ, फिर डबल-क्लिक करें)।
+- **फ़ोन:** `…-Android.apk` या `…-iOS-unsigned.ipa` (Sideloadly से इंस्टॉल करें)।
 
-[Releases](https://github.com/Rheinwolf/steam-idle-automation/releases) खोलें और अपने सिस्टम की फ़ाइल डाउनलोड करें (`X.Y.Z` संस्करण है):
+## 2. शुरू करें
+1. Steam शुरू करें और लॉग इन करें।
+2. Steam Idle Automation शुरू करें। आपकी लाइब्रेरी अपने आप लोड होती है – API कुंजी की ज़रूरत नहीं।
+3. *वैकल्पिक:* सटीक क्लाउड खेल समय के लिए **सेटिंग्स** में मुफ़्त Steam Web API कुंजी और अपना SteamID64 डालें। कुंजी कभी साझा न करें।
 
-| सिस्टम | फ़ाइल | यह क्या है |
-|---|---|---|
-| Windows – दोनों प्रोग्राम | `SteamIdleAutomation-vX.Y.Z-Combo-Setup.exe` | दोनों के लिए एक इंस्टॉलर, जो नहीं चाहिए उसका टिक हटाएँ |
-| Windows – Flutter | `…-Flutter-Dart-Setup.exe` / `…-Flutter-Dart-Portable.exe` | इंस्टॉलर / एक फ़ाइल, इंस्टॉल की ज़रूरत नहीं |
-| Windows – Python | `…-Python-Tkinter-Setup.exe` / `…-Python-Tkinter-Portable.exe` | इंस्टॉलर / एक फ़ाइल, इंस्टॉल की ज़रूरत नहीं |
-| macOS (Apple Silicon) | `…-Python-Tkinter-macos-arm64.dmg` / `…-macos-arm64-Portable.zip` | *Applications* में खींचें / अनज़िप करके चलाएँ |
-| Linux x86_64 / Steam Deck | `…-linux-amd64.deb`, `…-linux-x86_64.tar.gz`, `…-linux-x86_64-Portable.AppImage` | पैकेज / `install.sh` वाला आर्काइव / एक फ़ाइल |
-| Linux arm64 | वही, `arm64` के साथ | |
-| Android | `…-Android.apk` | फ़ोन ऐप, देखें [फ़ोन रिमोट](hi-Phone-Remote) |
-| iPhone | `…-iOS-unsigned.ipa` | Sideloadly से इंस्टॉल करें |
-| सोर्स कोड | `steam-idle-automation-….zip` | `start.bat` / `./start.sh` से चलाएँ |
+## 3. पहली बार चलाना
+1. **Test (2 min)** पर क्लिक करें: Steam में टेस्ट गेम चलता हुआ दिखना चाहिए।
+2. **खेल समय** या **उपलब्धियाँ** चुनें और **शुरू करें** पर क्लिक करें।
+3. आप कभी भी प्रोग्राम बंद कर सकते हैं; अगली बार यह वहीं से जारी रहेगा।
 
-**Setup या Portable?** Setup = किसी भी प्रोग्राम की तरह इंस्टॉल होता है, स्टार्ट मेनू एंट्री और अनइंस्टॉलर के साथ। Portable = एक फ़ाइल जिसे कहीं भी (USB स्टिक पर भी) रख सकते हैं; मिटाइए और ख़त्म।
+## फ़ोन रिमोट
+PC पर **सेटिंग्स → फ़ोन रिमोट** चालू करें और ऐप या कैमरे से QR कोड स्कैन करें (एक ही Wi-Fi)। घर से बाहर Tailscale इस्तेमाल करें।
 
-## 2. इंस्टॉल करें
-
-- **Windows Setup:** डबल-क्लिक करें, Windows का सवाल (UAC) स्वीकारें, *Finish* तक *Next* दबाएँ। बाद में नया Setup चलाने से प्रोग्राम बस अपडेट होता है – लाइसेंस, फ़ोल्डर और शॉर्टकट वाले पेज छोड़ दिए जाते हैं।
-- **Windows Portable:** `.exe` पर डबल-क्लिक करें। SmartScreen चेतावनी दे सकता है ("अज्ञात प्रकाशक") – *More info → Run anyway*।
-- **macOS:** `.dmg` खोलें, ऐप को *Applications* में खींचें। पहली बार: राइट-क्लिक → **Open** (ऐप Apple से साइन नहीं है)। या टर्मिनल में: `xattr -cr /Applications/SteamIdleAutomation.app`।
-- **Linux .deb:** `sudo apt install ./SteamIdleAutomation-….deb`
-- **Linux .tar.gz:** अनपैक करें, फिर `./install.sh` (`sudo` की ज़रूरत नहीं)।
-- **Linux AppImage:** फ़ाइल पर `chmod +x` (या *Properties → Allow executing*), फिर डबल-क्लिक।
-
-## 3. इसके अलावा क्या चाहिए
-
-- **Steam क्लाइंट**, चालू और लॉग-इन (आइडल और उपलब्धियों के लिए)।
-- वैकल्पिक: सटीक क्लाउड प्लेटाइम के लिए **Steam Web API कुंजी** – देखें [शुरुआत](hi-Getting-Started)।
-- Steam की लाइब्रेरी फ़ाइल (`steam_api64.dll` / `libsteam_api.dylib` / `libsteam_api.so`) आपके इंस्टॉल किए गेम में **अपने-आप** मिल जाती है। कोई न मिले तो प्रोग्राम Steam की अपनी `steamclient64.dll` इस्तेमाल करता है।
-
-## अपडेट
-
-हर प्रोग्राम शुरू होते समय नई रिलीज़ देखता है (बंद किया जा सकता है: `check_updates`)। वह सिर्फ़ अपने बदलाव दिखाता है और सिर्फ़ अपना Setup डाउनलोड करता है।
-
-## अनइंस्टॉल
-
-Windows: *Settings → Apps → Steam Idle Automation (…) → Uninstall*। `Documents/Steam Idle Automation` में आपकी सेटिंग्स और प्रगति बनी रहती है; सब हटाना हो तो वह फ़ोल्डर ख़ुद मिटाएँ।
+सेटिंग्स और प्रगति `Documents/Steam Idle Automation` में सहेजी जाती हैं।

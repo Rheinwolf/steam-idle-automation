@@ -1,45 +1,22 @@
-# FAQ e solução de problemas
+# Perguntas frequentes
 
-## Perguntas
+**Isso é permitido?**
+Use só com a sua própria conta. Deixar jogos em idle pode ir contra o espírito das regras da Steam. Nunca com jogos multijogador ou com anti-cheat – eles ficam excluídos por padrão.
 
-**Posso ser banido?**
-Para a Steam, idle é o mesmo que um jogo rodando em segundo plano. O VAC da Valve combate trapaça em multijogador – por isso jogos com anti-cheat ficam excluídos por padrão. Desbloquear conquistas pode quebrar regras de alguns jogos. Só com sua própria conta, por sua conta e risco.
+**Preciso da minha senha da Steam?**
+Não. O programa usa o cliente da Steam que já está aberto. Os Free Packages usam os cookies de login do seu navegador, guardados no Windows no Gerenciador de Credenciais.
 
-**O jogo precisa estar instalado?**
-Não. Só *um* jogo instalado é útil, porque o `steam_api64.dll` dele é emprestado – e desde a 3.1.7 nem isso é necessário (`steamclient64.dll` da Steam).
+**Por que a Steam parou de aceitar pacotes gratuitos?**
+A Steam permite cerca de 30 licenças gratuitas a cada 90 minutos. O programa espera sozinho e depois continua.
 
-**Posso jogar normalmente enquanto isso?**
-Sim. Desde a 3.1.6 o idle pausa enquanto você joga. Amigos podem ver o jogo em idle como «jogando».
+**O jogo mostra mais horas que a minha meta.**
+A Steam atualiza o número com atraso. O programa para cada jogo logo depois da meta.
 
-**Por que 30 jogos e não mais?**
-A Steam permite 32 ao mesmo tempo por conta. 30 deixa folga para você.
+**Quantos jogos ao mesmo tempo?**
+Até 30 (o limite da Steam é 32), ajustável nas configurações.
 
-**O PC precisa ficar ligado?**
-Sim, o tempo só conta enquanto o programa roda. Pare e continue quando quiser – o progresso é salvo.
-
-**Python ou Flutter?**
-Mesmas funções. Flutter é mais moderno (só Windows); Python roda também no macOS e Linux. As configurações são compartilhadas, dá para trocar.
+**Onde ficam minhas configurações e logs?**
+Em `Documentos/Steam Idle Automation` (`config.json`, `steam_idle.log`).
 
 **Encontrei um bug / um problema de segurança.**
 Bugs: abra uma [issue](https://github.com/Rheinwolf/steam-idle-automation/issues/new/choose). Problemas de segurança: relate em particular, veja a [política de segurança](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/i18n/pt-BR/SECURITY.md).
-
-## Problemas
-
-| Problema | Solução |
-|---|---|
-| O teste não mostra nada na Steam | A Steam está aberta e logada? Mesmo usuário do Windows? Veja a aba 📜 Registro. |
-| «Steam init failed» (código 3) | A Steam não está aberta, ou este jogo recusa (alguns jogos). Ele é pulado. |
-| «Problema de DLL» (código 2) | Nenhum `steam_api64.dll` encontrado → coloque `steam_library` em `steamclient` ou instale algum jogo pequeno da Steam. |
-| Só ~600 jogos em vez de todos | Atualize para 2.8.1+ (novos fragmentos appinfo da Steam). Adicione uma chave de API para precisão total. |
-| Tempos de jogo altos demais | Só na exibição – corrigido na 3.2.3. O número da Steam está certo. |
-| Free Packages: «rate limited» | Limite da Steam (≈30 a cada 90 min). O programa espera sozinho. |
-| Free Packages: HTTP 403 | Pacote bloqueado para sua conta/região; é pulado. Se *todos* falharem: faça login de novo. |
-| A janela de login fecha na hora | Atualização do Edge/Chrome; tente de novo ou use outro navegador. |
-| O celular não conecta | Mesmo Wi-Fi? Firewall liberado? Controle ligado? Endereço certo (não 127.0.0.1)? Fora de casa: Tailscale. |
-| O navegador avisa sobre o certificado | Normal (certificado autoassinado). Continue uma vez. |
-| SmartScreen / antivírus avisa | O programa não é assinado. Baixe só da página oficial de Releases. |
-| macOS: «o app está danificado» | `xattr -cr /Applications/SteamIdleAutomation.app` |
-
-## Logs
-
-Aba 📜 Registro → *Abrir arquivo de log*. Coloque o nível em *Tudo* (`debug_log_level: all`) para ver cada passo. Segredos são escondidos automaticamente, então você pode compartilhar trechos numa [issue](https://github.com/Rheinwolf/steam-idle-automation/issues).

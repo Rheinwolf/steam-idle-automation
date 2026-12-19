@@ -1,45 +1,22 @@
-# Preguntas y solución de problemas
+# Preguntas frecuentes
 
-## Preguntas
+**¿Está permitido?**
+Úsalo solo con tu propia cuenta. Hacer idle puede ir contra el espíritu de las reglas de Steam. Nunca con juegos multijugador o con antitrampas: están excluidos por defecto.
 
-**¿Me pueden banear?**
-Para Steam, el idle es lo mismo que un juego en segundo plano. El VAC de Valve va contra las trampas en multijugador – por eso los juegos con antitrampas están excluidos por defecto. Desbloquear logros puede incumplir las normas de algunos juegos. Solo con tu propia cuenta, bajo tu responsabilidad.
+**¿Necesito mi contraseña de Steam?**
+No. El programa usa el cliente de Steam que ya está abierto. Free Packages usa las cookies de inicio de sesión de tu navegador, guardadas en Windows en el Administrador de credenciales.
 
-**¿El juego tiene que estar instalado?**
-No. Solo es útil *un* juego instalado, porque se toma prestado su `steam_api64.dll` – e incluso eso ya no hace falta desde 3.1.7 (`steamclient64.dll` de Steam).
+**¿Por qué Steam deja de aceptar paquetes gratuitos?**
+Steam permite unas 30 licencias gratuitas cada 90 minutos. El programa espera solo y luego continúa.
 
-**¿Puedo jugar normalmente mientras tanto?**
-Sí. Desde 3.1.6 el idle se pausa mientras juegas. Tus amigos pueden ver el juego en idle como «jugando».
+**El juego muestra más horas que mi objetivo.**
+Steam actualiza su número con retraso. El programa detiene cada juego justo después del objetivo.
 
-**¿Por qué 30 juegos y no más?**
-Steam permite 32 a la vez por cuenta. 30 te deja margen.
+**¿Cuántos juegos a la vez?**
+Hasta 30 (el límite de Steam es 32), ajustable en los ajustes.
 
-**¿El PC tiene que seguir encendido?**
-Sí, el tiempo solo cuenta mientras el programa se ejecuta. Para y continúa cuando quieras – el progreso se guarda.
-
-**¿Python o Flutter?**
-Mismas funciones. Flutter es más moderno (solo Windows); Python también funciona en macOS y Linux. Los ajustes son compartidos, así que puedes cambiar.
+**¿Dónde están mis ajustes y registros?**
+En `Documentos/Steam Idle Automation` (`config.json`, `steam_idle.log`).
 
 **Encontré un error / un problema de seguridad.**
 Errores: abre un [issue](https://github.com/Rheinwolf/steam-idle-automation/issues/new/choose). Problemas de seguridad: infórmalos en privado, ver la [política de seguridad](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/i18n/es/SECURITY.md).
-
-## Problemas
-
-| Problema | Solución |
-|---|---|
-| La prueba no muestra nada en Steam | ¿Steam abierto y con sesión? ¿Mismo usuario de Windows? Mira la pestaña 📜 Registro. |
-| «Steam init failed» (código 3) | Steam no está abierto, o este juego lo rechaza (algunos juegos). Se omite. |
-| «Problema de DLL» (código 2) | No se encontró `steam_api64.dll` → pon `steam_library` en `steamclient` o instala algún juego pequeño de Steam. |
-| Solo ~600 juegos en vez de todos | Actualiza a 2.8.1+ (nuevos fragmentos appinfo de Steam). Añade una clave API para máxima precisión. |
-| Tiempos de juego demasiado altos | Solo visual – corregido en 3.2.3. El número de Steam es correcto. |
-| Free Packages: «rate limited» | Límite de Steam (≈30 cada 90 min). El programa espera solo. |
-| Free Packages: HTTP 403 | Paquete bloqueado para tu cuenta/región; se omite. Si fallan *todos*: vuelve a iniciar sesión. |
-| La ventana de inicio de sesión se cierra al instante | Actualización de Edge/Chrome; reintenta o usa otro navegador. |
-| El móvil no conecta | ¿Misma Wi-Fi? ¿Cortafuegos permitido? ¿Mando activado? ¿Dirección correcta (no 127.0.0.1)? Fuera de casa: Tailscale. |
-| El navegador avisa del certificado | Normal (certificado autofirmado). Continúa una vez. |
-| SmartScreen / antivirus avisa | El programa no está firmado. Descarga solo desde la página oficial de Releases. |
-| macOS: «la app está dañada» | `xattr -cr /Applications/SteamIdleAutomation.app` |
-
-## Registros
-
-Pestaña 📜 Registro → *Abrir archivo de registro*. Pon el nivel en *Todo* (`debug_log_level: all`) para ver cada paso. Los secretos se ocultan solos, así que puedes compartir fragmentos en una [incidencia](https://github.com/Rheinwolf/steam-idle-automation/issues).
