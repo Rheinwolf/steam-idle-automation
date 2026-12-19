@@ -4,6 +4,12 @@
 
 The phone app shares the version number of the PC programs and is rebuilt for every release. A version that is missing here contains no changes to the app.
 
+## [3.3.4] – 2026-12-19
+
+### Added – Alarm when the PC goes offline
+- **Offline alarm:** with notifications on, the app now also warns you when a PC that answered before stays unreachable for 15 to 240 minutes (power cut, crash, update restart), once per outage, and tells you when it is reachable again. Setting per PC on the *Remote* page (on, 30 minutes). Android checks about every 15 minutes, iOS when the system lets the app run.
+- **Tests:** 4 new tests (`offline_alarm_test.dart`), 25 in total.
+
 ## [3.2.8] – 2026-12-19
 
 ### Security – iPhone network protection

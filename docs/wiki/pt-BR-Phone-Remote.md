@@ -28,6 +28,8 @@ Controle o programa do PC pelo celular – sem nuvem, sem conta. O celular fala 
 
 Visão geral com progresso e tempo restante; iniciar/parar Tempo de jogo, Conquistas e Free Packages; listas com busca; iniciar um jogo só; mudar quantos jogos ao mesmo tempo; ler o log; receber notificações (alvo atingido, pacotes adicionados, rodada concluída). Conquistas só começam após confirmação no celular.
 
+**Alarme offline:** se um PC ficar inacessível por 30 minutos (15–240, ajustável por PC), o celular avisa uma vez, e de novo quando ele voltar.
+
 ## Segurança
 
 - **Desligado por padrão.**

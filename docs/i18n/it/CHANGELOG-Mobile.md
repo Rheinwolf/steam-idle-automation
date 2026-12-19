@@ -4,6 +4,12 @@
 
 L'app condivide il numero di versione dei programmi PC e viene ricompilata a ogni release. Una versione assente qui non contiene modifiche all'app.
 
+## [3.3.4] – 2026-12-19
+
+### Aggiunto – Allarme quando il PC va offline
+- **Allarme offline:** con le notifiche attive, l'app avvisa anche quando un PC che rispondeva resta irraggiungibile da 15 a 240 minuti (blackout, crash, riavvio per aggiornamento), una volta per interruzione, e segnala quando è di nuovo raggiungibile. Impostazione per PC nella pagina *Telecomando* (attivo, 30 minuti). Android controlla circa ogni 15 minuti, iOS quando il sistema lascia funzionare l'app.
+- **Test:** 4 nuovi test (`offline_alarm_test.dart`), 25 in totale.
+
 ## [3.2.8] – 2026-12-19
 
 ### Sicurezza – Protezione di rete dell'iPhone

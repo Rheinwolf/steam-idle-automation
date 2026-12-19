@@ -11,6 +11,10 @@
 | `steam_path` | 自动 | Steam 文件夹 |
 | `steam_library` | `auto` | `auto` = 某款游戏的 `steam_api64.dll`，否则用 Steam 的 `steamclient64.dll`；`steamclient` = 始终用 Steam 自己的 |
 | `check_updates` | 开 | 启动时检查新版本 |
+| `autostart` | 关 | 随电脑启动（每个版本一个登录启动项） |
+| `autostart_resume` | 开 | 重启后继续之前运行的模式 |
+| `autostart_minimized` | 开 | 随电脑启动时最小化 |
+| `autostart_delay` | 60 | 登录后继续前等待的秒数（0–900）；也会等待 Steam |
 | `test_appid` | 480 | 测试按钮使用的游戏 |
 
 ## 库

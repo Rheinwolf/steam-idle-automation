@@ -11,6 +11,10 @@ Todas as configurações ficam em `config.json` na pasta de dados e são compart
 | `steam_path` | auto | pasta da Steam |
 | `steam_library` | `auto` | `auto` = `steam_api64.dll` de um jogo, senão `steamclient64.dll` da Steam; `steamclient` = sempre o da Steam |
 | `check_updates` | sim | procurar versão nova ao abrir |
+| `autostart` | não | iniciar com o PC (uma entrada de login por edição) |
+| `autostart_resume` | sim | após reiniciar, continuar os modos que estavam rodando |
+| `autostart_minimized` | sim | iniciar minimizado ao iniciar com o PC |
+| `autostart_delay` | 60 | segundos de espera após o login antes de continuar (0–900); também espera pela Steam |
 | `test_appid` | 480 | jogo do botão de teste |
 
 ## Biblioteca

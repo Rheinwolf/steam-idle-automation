@@ -103,3 +103,9 @@ fp_text	The PC shows its fingerprint under Settings → Phone remote. Only conti
 fp_ok	Same – connect
 enc_on	Encrypted
 enc_off	Not encrypted (turn on "Encrypt" on the PC)
+offline_alarm_text	Alarm when this PC goes offline: it answered before and then stays unreachable (power cut, crash, Windows update restart).
+offline_after	Alarm after
+minutes_n	%1$d min
+n_offline	Not reachable for %1$d minutes – is the PC still on?
+n_back	Reachable again
+n_channel_offline	PC offline alarm

@@ -74,16 +74,55 @@ class Background {
         // First contact, or the PC program was restarted (lower seq): remember, don't report old news.
         if (pc.lastSeq < 0 || ev.seq < pc.lastSeq) {
           await store.update(pc.id, (p) => p.copyWith(lastSeq: ev.seq));
-          continue;
+        } else {
+          for (final e in ev.events.where((e) => e.seq > pc.lastSeq)) {
+            await _show(pc, e);
+          }
+          await store.update(pc.id, (p) => p.copyWith(lastSeq: ev.seq > p.lastSeq ? ev.seq : p.lastSeq));
         }
-        for (final e in ev.events.where((e) => e.seq > pc.lastSeq)) {
-          await _show(pc, e);
-        }
-        await store.update(pc.id, (p) => p.copyWith(lastSeq: ev.seq > p.lastSeq ? ev.seq : p.lastSeq));
+        await _offline(store, pc, reachable: true);
+      } on OfflineError {
+        await _offline(store, pc, reachable: false);
       } on ApiError {
-        // PC off or not reachable: next round.
+        // wrong code, locked, … – the PC answered, so it is not offline; the app shows the reason.
       }
     }
+  }
+
+  static Future<void> _offline(PcStore store, Pc pc, {required bool reachable}) async {
+    final now = DateTime.now().millisecondsSinceEpoch;
+    final fresh = (await store.load()).where((p) => p.id == pc.id).firstOrNull ?? pc;
+    final (next, note) = offlineStep(fresh, reachable: reachable, nowMs: now);
+    if (next != fresh) await store.update(pc.id, (_) => next);
+    if (note != null) await _notify(pc, note, offline: note != t('n_back'));
+  }
+
+  /// The offline alarm as a pure rule (tested without a phone): returns the PC with its
+  /// new watch state and the notification text, or null when there is nothing to say.
+  /// Like a smoke detector with a test button: it beeps once when the PC goes quiet, and once more when it is back.
+  static (Pc, String?) offlineStep(Pc pc, {required bool reachable, required int nowMs}) {
+    if (reachable) {
+      final back = pc.offlineAlerted;
+      return (pc.copyWith(lastOkMs: nowMs, offlineAlerted: false), back && pc.offlineAlarm ? t('n_back') : null);
+    }
+    if (!pc.offlineAlarm || pc.lastOkMs <= 0 || pc.offlineAlerted) return (pc, null);
+    final minutes = (nowMs - pc.lastOkMs) ~/ 60000;
+    if (minutes < pc.offlineMinutes) return (pc, null);
+    return (pc.copyWith(offlineAlerted: true), t('n_offline', [minutes]));
+  }
+
+  static Future<void> _notify(Pc pc, String body, {required bool offline}) async {
+    await _init();
+    await _notes.show(
+      id: (pc.id.hashCode * 31 + 7) & 0x7fffffff,
+      title: pc.name,
+      body: body,
+      notificationDetails: NotificationDetails(
+        android: AndroidNotificationDetails('pc_offline', t('n_channel_offline'),
+            importance: offline ? Importance.high : Importance.defaultImportance),
+        iOS: const DarwinNotificationDetails(),
+      ),
+    );
   }
 
   /// The text for one event, or null when it is not worth a notification.

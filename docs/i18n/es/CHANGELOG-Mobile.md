@@ -4,6 +4,12 @@
 
 La app móvil comparte el número de versión de los programas del PC y se compila de nuevo en cada versión. Una versión que falta aquí no contiene cambios en la app.
 
+## [3.3.4] – 2026-12-19
+
+### Añadido – Alarma cuando el PC se desconecta
+- **Alarma sin conexión:** con las notificaciones activadas, la app también avisa cuando un PC que respondía queda inaccesible de 15 a 240 minutos (corte de luz, fallo, reinicio por actualización), una vez por caída, y avisa cuando vuelve a estar accesible. Ajuste por PC en la página *Control remoto* (activado, 30 minutos). Android comprueba cada 15 minutos aprox., iOS cuando el sistema deja ejecutar la app.
+- **Pruebas:** 4 pruebas nuevas (`offline_alarm_test.dart`), 25 en total.
+
 ## [3.2.8] – 2026-12-19
 
 ### Seguridad – Protección de red del iPhone

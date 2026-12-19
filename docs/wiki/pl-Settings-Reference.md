@@ -11,6 +11,10 @@ Wszystkie ustawienia są zapisane w `config.json` w folderze danych i wspólne d
 | `steam_path` | auto | folder Steam |
 | `steam_library` | `auto` | `auto` = `steam_api64.dll` z gry, inaczej `steamclient64.dll` Steam; `steamclient` = zawsze ta od Steam |
 | `check_updates` | wł. | szukaj nowego wydania przy starcie |
+| `autostart` | wył. | uruchamiaj z komputerem (jeden wpis logowania na wersję) |
+| `autostart_resume` | wł. | po restarcie kontynuuj tryby, które działały |
+| `autostart_minimized` | wł. | uruchamiaj zminimalizowany przy starcie z komputerem |
+| `autostart_delay` | 60 | sekundy oczekiwania po zalogowaniu przed wznowieniem (0–900); czeka też na Steam |
 | `test_appid` | 480 | gra dla przycisku testu |
 
 ## Biblioteka

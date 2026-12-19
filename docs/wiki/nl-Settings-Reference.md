@@ -11,6 +11,10 @@ Alle instellingen staan in `config.json` in de gegevensmap en gelden voor beide 
 | `steam_path` | auto | Steam-map |
 | `steam_library` | `auto` | `auto` = `steam_api64.dll` van een game, anders Steams `steamclient64.dll`; `steamclient` = altijd die van Steam |
 | `check_updates` | aan | bij het starten naar een nieuwe release zoeken |
+| `autostart` | uit | met de pc starten (één aanmeldvermelding per editie) |
+| `autostart_resume` | aan | na een herstart de modi hervatten die liepen |
+| `autostart_minimized` | aan | geminimaliseerd starten bij starten met de pc |
+| `autostart_delay` | 60 | seconden wachten na aanmelden vóór het hervatten (0–900); wacht ook op Steam |
 | `test_appid` | 480 | game voor de testknop |
 
 ## Bibliotheek

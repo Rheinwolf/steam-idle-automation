@@ -11,6 +11,10 @@
 | `steam_path` | 자동 | Steam 폴더 |
 | `steam_library` | `auto` | `auto` = 어떤 게임의 `steam_api64.dll`, 없으면 Steam의 `steamclient64.dll`; `steamclient` = 항상 Steam 자체 것 |
 | `check_updates` | 켜짐 | 시작 시 새 릴리스 확인 |
+| `autostart` | 꺼짐 | PC와 함께 시작 (에디션마다 로그인 항목 1개) |
+| `autostart_resume` | 켜짐 | 재시작 후 실행 중이던 모드를 이어서 진행 |
+| `autostart_minimized` | 켜짐 | PC와 함께 시작할 때 최소화로 시작 |
+| `autostart_delay` | 60 | 로그인 후 이어서 진행하기 전 대기 시간(초, 0–900); Steam도 기다림 |
 | `test_appid` | 480 | 테스트 버튼용 게임 |
 
 ## 라이브러리

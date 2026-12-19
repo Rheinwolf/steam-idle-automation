@@ -4,6 +4,12 @@
 
 Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Release. Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [3.3.4] – 2026-12-19
+
+### Neu – Mit dem PC starten und nach einem Neustart weitermachen
+- **Autostart:** *Einstellungen › Mit dem PC starten* legt einen Anmelde-Eintrag für diese Version an (Windows-Registry *Run*, Linux-Autostart-Ordner, macOS-LaunchAgent; ohne Administratorrechte). Optionen: *danach weiter idlen* (an) wartet, bis Steam läuft, plus eine Schonfrist (60 s, einstellbar) und startet Spielzeit und/oder Achievements neu, wenn sie vor dem Neustart liefen; *minimiert* (an). Der Stopp-Knopf löscht den Merkzettel (`resume.json`, von beiden Versionen geteilt), Fenster schließen nicht – ein Stromausfall oder ein Neustart durch Windows-Update beendet lange Idle-Läufe also nicht mehr.
+- **Tests:** 7 neue Tests (`autostart_test.dart`), insgesamt 173.
+
 ## [3.3.3] – 2026-12-19
 
 ### Doku – Vollständiges Wiki

@@ -28,6 +28,8 @@ Bedien het pc-programma vanaf je telefoon – geen cloud, geen account. De telef
 
 Overzicht met voortgang en resterende tijd; Speeltijd, Prestaties en Free Packages starten/stoppen; lijsten met zoeken; losse games starten; aantal tegelijk wijzigen; het logboek lezen; meldingen (doel bereikt, pakketten toegevoegd, run klaar). Prestaties starten pas na bevestiging op de telefoon.
 
+**Offline-alarm:** is een pc 30 minuten onbereikbaar (15–240, per pc instelbaar), dan meldt de telefoon dat één keer, en nog eens als hij terug is.
+
 ## Beveiliging
 
 - **Standaard uit.**

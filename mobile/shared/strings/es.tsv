@@ -103,3 +103,9 @@ fp_text	El PC muestra su huella en Ajustes → Control desde el móvil. Continú
 fp_ok	Igual – conectar
 enc_on	Cifrado
 enc_off	Sin cifrar (activa «Cifrar» en el PC)
+offline_alarm_text	Alarma cuando este PC se desconecta: respondía y luego deja de estar accesible (corte de luz, fallo, reinicio por actualización de Windows).
+offline_after	Alarma tras
+minutes_n	%1$d min
+n_offline	Sin conexión desde hace %1$d minutos: ¿sigue encendido el PC?
+n_back	Accesible de nuevo
+n_channel_offline	Alarma de PC sin conexión

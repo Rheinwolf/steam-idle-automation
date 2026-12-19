@@ -4,6 +4,12 @@
 
 Die Handy-App hat dieselbe Versionsnummer wie die PC-Programme und wird für jedes Release neu gebaut. Fehlt hier eine Version, hat sich an der App darin nichts geändert.
 
+## [3.3.4] – 2026-12-19
+
+### Neu – Alarm, wenn der PC offline geht
+- **Offline-Alarm:** Mit eingeschalteten Mitteilungen warnt die App jetzt auch, wenn ein PC, der vorher geantwortet hat, 15 bis 240 Minuten lang nicht erreichbar ist (Stromausfall, Absturz, Update-Neustart) – einmal pro Ausfall – und meldet, wenn er wieder erreichbar ist. Einstellung pro PC auf der Seite *Fernbedienung* (an, 30 Minuten). Android prüft etwa alle 15 Minuten, iOS, wann das System die App laufen lässt.
+- **Tests:** 4 neue Tests (`offline_alarm_test.dart`), insgesamt 25.
+
 ## [3.2.8] – 2026-12-19
 
 ### Sicherheit – iPhone-Netzwerkschutz

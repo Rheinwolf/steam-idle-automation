@@ -28,6 +28,8 @@ Control the PC program from your phone – no cloud, no account. The phone talks
 
 Overview with progress and time left; start/stop Playtime, Achievements and Free Packages; lists with search; start single games; change games at once; read the log; get notifications (target reached, packages added, run finished). Achievements only start after a confirmation on the phone.
 
+**Offline alarm:** if a PC cannot be reached for 30 minutes (15–240, set per PC), the phone notifies you once, and again when it is back.
+
 ## Security
 
 - **Off by default.**

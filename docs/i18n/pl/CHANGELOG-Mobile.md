@@ -4,6 +4,12 @@
 
 Aplikacja na telefon ma ten sam numer wersji co programy na PC i jest budowana od nowa przy każdym wydaniu. Jeśli jakiejś wersji tu brakuje, aplikacja się w niej nie zmieniła.
 
+## [3.3.4] – 2026-12-19
+
+### Dodano – Alarm, gdy komputer przejdzie w tryb offline
+- **Alarm offline:** przy włączonych powiadomieniach aplikacja ostrzega też, gdy komputer, który wcześniej odpowiadał, pozostaje nieosiągalny przez 15–240 minut (brak prądu, awaria, restart po aktualizacji) – raz na awarię – i informuje, gdy znów jest osiągalny. Ustawienie dla każdego komputera na stronie *Pilot* (wł., 30 minut). Android sprawdza mniej więcej co 15 minut, iOS wtedy, gdy system pozwala aplikacji działać.
+- **Testy:** 4 nowych testów (`offline_alarm_test.dart`), łącznie 25.
+
 ## [3.2.8] – 2026-12-19
 
 ### Bezpieczeństwo – Ochrona sieci na iPhonie

@@ -103,3 +103,9 @@ fp_text	Der PC zeigt seinen Fingerabdruck unter Einstellungen → Handy-Fernbedi
 fp_ok	Gleich – verbinden
 enc_on	Verschlüsselt
 enc_off	Nicht verschlüsselt (am PC „Verschlüsseln“ einschalten)
+offline_alarm_text	Alarm, wenn dieser PC offline geht: Er hat vorher geantwortet und ist dann nicht mehr erreichbar (Stromausfall, Absturz, Neustart durch Windows-Update).
+offline_after	Alarm nach
+minutes_n	%1$d Min.
+n_offline	Seit %1$d Minuten nicht erreichbar – läuft der PC noch?
+n_back	Wieder erreichbar
+n_channel_offline	PC-Offline-Alarm

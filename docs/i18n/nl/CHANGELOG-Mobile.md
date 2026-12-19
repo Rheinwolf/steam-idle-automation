@@ -4,6 +4,12 @@
 
 De telefoon-app heeft hetzelfde versienummer als de pc-programma's en wordt voor elke release opnieuw gebouwd. Ontbreekt een versie hier, dan is er aan de app niets veranderd.
 
+## [3.3.4] – 2026-12-19
+
+### Toegevoegd – Alarm als de pc offline gaat
+- **Offline-alarm:** met meldingen aan waarschuwt de app nu ook als een pc die eerst reageerde 15 tot 240 minuten onbereikbaar blijft (stroomstoring, crash, update-herstart), één keer per storing, en meldt wanneer hij weer bereikbaar is. Instelling per pc op de pagina *Afstandsbediening* (aan, 30 minuten). Android controleert ongeveer elke 15 minuten, iOS wanneer het systeem de app laat draaien.
+- **Tests:** 4 nieuwe tests (`offline_alarm_test.dart`), in totaal 25.
+
 ## [3.2.8] – 2026-12-19
 
 ### Beveiliging – Netwerkbescherming iPhone

@@ -31,6 +31,7 @@ import 'core/refund_guard.dart';
 import 'core/collections_tidy.dart';
 import 'core/savegames.dart';
 import 'core/stats_dashboard.dart';
+import 'core/autostart.dart';
 import 'core/storage.dart';
 import 'core/store_userdata.dart';
 import 'core/scheduler.dart';
@@ -45,9 +46,10 @@ import 'remote_qr.dart';
 import 'theme.dart';
 
 /// The one place for the app version (window, sidebar, debug log).
-const String kAppVersion = '3.3.3';
+const String kAppVersion = '3.3.4';
 
-void main() {
+void main(List<String> args) {
+  Autostart.launchArgs = args;
   WidgetsFlutterBinding.ensureInitialized();
   DebugLogger.instance.installGlobalErrorHooks();
   // Keep decoded image memory bounded when rapidly scrolling 500+ games / 60,000+ Free Packages
@@ -283,6 +285,10 @@ class _PreviewShellState extends State<PreviewShell>
   final TextEditingController _customDataDirCtrl = TextEditingController();
   String _language = '';
   bool _checkUpdates = true;
+  bool _autostartOn = false;
+  bool _autostartResume = true;
+  bool _autostartMinimized = true;
+  int _autostartDelay = Autostart.defaultDelay;
   bool _updateChecking = false;
   // Phone remote (web page served to the iPhone).
   RemoteServer? _remote;
@@ -410,6 +416,7 @@ class _PreviewShellState extends State<PreviewShell>
     if (widget.autoLoadRealLibrary) {
       unawaited(_loadRealSteamLibrary(silentIfEmpty: true));
       unawaited(_initRemoteFromConfig());
+      unawaited(_autostartBegin());
       // Own update check of the Flutter/Dart edition (can be turned off in Settings).
       Future.delayed(const Duration(seconds: 5), () async {
         if (!mounted) return;
@@ -1368,6 +1375,123 @@ class _PreviewShellState extends State<PreviewShell>
         Text(
           tr('Steam erstattet Spiele bis 14 Tage nach Kauf und unter 2 Stunden Spielzeit. Gezählt wird ab dem Tag, an dem die App das Spiel zum ersten Mal sieht. Manuell starten geht weiterhin. Zurzeit zurückgehalten: {0}',
               [RefundGuard.heldCount]),
+          style: TextStyle(color: p.muted, fontSize: 11.5),
+        ),
+      ],
+    );
+  }
+
+  // -- Autostart and resume after a restart (L) ------------------------------
+
+  /// Started by Windows at sign-in: minimize, wait for Steam (+ grace time), resume.
+  Future<void> _autostartBegin() async {
+    _autostartOn = await Autostart.isEnabled();
+    if (mounted) setState(() {});
+    if (!Autostart.startedByAutostart) return;
+    AppConfig cfg;
+    try {
+      cfg = (await ConfigStore.loadReadOnly()).config;
+    } catch (_) {
+      return;
+    }
+    if (cfg.autostartMinimized) {
+      Future.delayed(const Duration(milliseconds: 800), Autostart.minimizeWindow);
+    }
+    final modes = cfg.autostartResume ? await Autostart.resumeModes(_dataDir) : <String>[];
+    if (modes.isEmpty) return;
+    DebugLogger.instance.info('autostart', 'started at sign-in, waiting for Steam to resume $modes');
+    _showToast(tr('Automatisch gestartet – warte auf Steam (dann {0} s), um weiter zu idlen …', [cfg.autostartDelay]));
+    final started = DateTime.now();
+    DateTime? steamSeen;
+    while (mounted && !_disposed) {
+      final now = DateTime.now();
+      if (steamSeen == null && await Savegames.steamRunning()) steamSeen = now;
+      final step = Autostart.resumeReady(now, started, steamSeen, cfg.autostartDelay);
+      if (step == 'give_up') {
+        _showToast(tr('Automatisch gestartet, aber Steam lief nach 15 Minuten noch nicht – nichts fortgesetzt.'));
+        return;
+      }
+      if (step == 'go') break;
+      await Future.delayed(const Duration(seconds: 5));
+    }
+    if (!mounted || _disposed) return;
+    if (_games.isEmpty) await _loadRealSteamLibrary(silentIfEmpty: true);
+    if (!mounted) return;
+    final names = modes.map((m) => m == 'playtime' ? tr('Spielzeit') : tr('Achievements')).join(', ');
+    _showToast(tr('Weiter nach dem Neustart: {0}', [names]));
+    DebugLogger.instance.info('autostart', 'resuming $modes');
+    if (modes.contains('playtime') && !_playtimeRunning) await _togglePlaytimeBatch();
+    if (modes.contains('achievements') && !_achRunning) await _toggleAchBatch(confirmed: true);
+  }
+
+  Widget _autostartRow(AppPalette p) {
+    final small = TextStyle(color: p.muted, fontSize: 12);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Wrap(
+          spacing: 10,
+          runSpacing: 6,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            Text(tr('🚀 Autostart:'), style: TextStyle(color: p.text, fontSize: 12.5, fontWeight: FontWeight.w700)),
+            Row(mainAxisSize: MainAxisSize.min, children: [
+              Switch(
+                key: const ValueKey('autostart_switch'),
+                value: _autostartOn,
+                onChanged: (v) async {
+                  final err = await Autostart.setEnabled(v);
+                  if (!mounted) return;
+                  if (err != null) {
+                    _showToast(tr('Autostart konnte nicht geändert werden: {0}', [err]));
+                    return;
+                  }
+                  setState(() => _autostartOn = v);
+                  DebugLogger.instance.info('autostart', v ? 'sign-in entry: ${Autostart.windowsCommandLine(Autostart.command())}' : 'sign-in entry removed');
+                  _showToast(v ? tr('Autostart eingeschaltet: Die App startet bei deiner Anmeldung.') : tr('Autostart ausgeschaltet.'));
+                },
+              ),
+              Text(tr('Mit dem PC starten (bei der Anmeldung)'), style: small),
+            ]),
+            Row(mainAxisSize: MainAxisSize.min, children: [
+              Checkbox(
+                key: const ValueKey('autostart_resume'),
+                value: _autostartResume,
+                onChanged: (v) {
+                  setState(() => _autostartResume = v ?? true);
+                  unawaited(ConfigStore.savePatch({'autostart_resume': _autostartResume}));
+                },
+              ),
+              Text(tr('danach weiter idlen'), style: small),
+            ]),
+            Row(mainAxisSize: MainAxisSize.min, children: [
+              Checkbox(
+                key: const ValueKey('autostart_minimized'),
+                value: _autostartMinimized,
+                onChanged: (v) {
+                  setState(() => _autostartMinimized = v ?? true);
+                  unawaited(ConfigStore.savePatch({'autostart_minimized': _autostartMinimized}));
+                },
+              ),
+              Text(tr('minimiert'), style: small),
+            ]),
+            DropdownButton<int>(
+              key: const ValueKey('autostart_delay'),
+              value: const [0, 30, 60, 120, 300, 600].contains(_autostartDelay) ? _autostartDelay : 60,
+              items: [
+                for (final s in const [0, 30, 60, 120, 300, 600])
+                  DropdownMenuItem(value: s, child: Text(tr('{0} s warten nach Steam-Start', [s]), style: small)),
+              ],
+              onChanged: (v) {
+                if (v == null) return;
+                setState(() => _autostartDelay = v);
+                unawaited(ConfigStore.savePatch({'autostart_delay': v}));
+              },
+            ),
+          ],
+        ),
+        Text(
+          tr('Wie ein Weckruf im Hotel: Das System startet diese App, wenn du dich anmeldest. Mit „weiter idlen“ wartet sie, bis Steam läuft (plus die Wartezeit für die Steam-Anmeldung), und startet Spielzeit und/oder Achievements neu, wenn sie vor dem Neustart liefen. Der Stopp-Knopf löscht das, Fenster schließen nicht. Nur für dein Benutzerkonto, keine Administratorrechte nötig.'),
           style: TextStyle(color: p.muted, fontSize: 11.5),
         ),
       ],
@@ -3747,6 +3871,9 @@ class _PreviewShellState extends State<PreviewShell>
           _language = userState.config.language;
           L10n.setLanguage(_language);
           _checkUpdates = userState.config.checkUpdates;
+          _autostartResume = userState.config.autostartResume;
+          _autostartMinimized = userState.config.autostartMinimized;
+          _autostartDelay = userState.config.autostartDelay;
           _remoteEnabled = userState.config.remoteEnabled;
           _remotePort = userState.config.remotePort;
           _remoteToken = userState.config.remoteToken;
@@ -4181,6 +4308,7 @@ class _PreviewShellState extends State<PreviewShell>
     if (_playtimeRunning) {
       // Strictly stop ONLY Playtime workers – NEVER disturb running Achievements!
       await _workerMgr.stopOwner('idle');
+      unawaited(Autostart.markStopped(_dataDir, 'playtime'));
       setState(() {
         _playtimeRunning = false;
         _playtimeStandby = false;
@@ -4193,6 +4321,7 @@ class _PreviewShellState extends State<PreviewShell>
       return;
     }
     if (_canRunNativeSteamworks) {
+      unawaited(Autostart.markRunning(_dataDir, 'playtime'));
       setState(() {
         _playtimeRunning = true;
         _playtimeStandby = false;
@@ -4390,6 +4519,7 @@ class _PreviewShellState extends State<PreviewShell>
         _achStandby = false;
       });
       // Strictly stop ONLY Achievements workers – NEVER disturb running Playtime!
+      unawaited(Autostart.markStopped(_dataDir, 'achievements'));
       await _workerMgr.stopOwner('achievements');
       _showToast(tr('⏹ Achievements gestoppt (Spielzeit bleibt unberührt).'));
       unawaited(_afterRunCleanup());
@@ -4415,6 +4545,7 @@ class _PreviewShellState extends State<PreviewShell>
       _showToast(tr('🏆 Achievements-Demo gestartet.'));
       return;
     }
+    unawaited(Autostart.markRunning(_dataDir, 'achievements'));
     _showToast(tr('🏆 Echter Dart-FFI Achievements-Durchlauf gestartet ({0} parallel)!', [_achSlots]));
     _lastAutoRefresh ??= DateTime.now();
     unawaited(_runRealAchLoop());
@@ -8115,6 +8246,8 @@ class _PreviewShellState extends State<PreviewShell>
             _languagePicker(p),
             const SizedBox(height: 10),
             _updateRow(p),
+            const SizedBox(height: 10),
+            _autostartRow(p),
             const SizedBox(height: 10),
             _refundRow(p),
             const SizedBox(height: 14),

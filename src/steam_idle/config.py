@@ -327,6 +327,10 @@ class Settings:
     auto_refresh_minutes: int = 3         # 0 = off; periodically refresh library while Playtime/Achievements is active
     watch_for_new_games: bool = True      # when finished, stay in Standby/Pause waiting for new games until Stop
     check_updates: bool = True            # look for a newer release of this edition on start
+    autostart: bool = False               # L: start with the operating system (sign-in entry of this edition)
+    autostart_resume: bool = True         # L: after an autostart, carry on with the modes that were running
+    autostart_minimized: bool = True      # L: an autostart opens the window minimized
+    autostart_delay: int = 60             # L: seconds to wait after Steam is seen before resuming (0–900)
     refund_guard: bool = True             # do not idle games that may still be refunded
     refund_guard_days: int = 14           # Steam's refund window: bought less than X days ago …
     refund_guard_hours: float = 2.0       # … and played less than Y hours
@@ -553,6 +557,13 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     settings.free_request_delay = max(0.5, float(settings.free_request_delay))
     settings.auto_refresh_minutes = max(0, min(int(settings.auto_refresh_minutes), 1440))
     settings.remote_enabled = settings.remote_enabled is True
+    settings.autostart = settings.autostart is True
+    settings.autostart_resume = settings.autostart_resume is not False
+    settings.autostart_minimized = settings.autostart_minimized is not False
+    try:
+        settings.autostart_delay = max(0, min(int(settings.autostart_delay), 900))
+    except (TypeError, ValueError):
+        settings.autostart_delay = 60
     try:
         settings.remote_port = max(1024, min(int(settings.remote_port), 65535))
     except (TypeError, ValueError):

@@ -4,6 +4,12 @@
 
 Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [3.3.4] – 2026-12-19
+
+### Dodano – Start razem z komputerem i wznowienie po restarcie
+- **Autostart:** *Ustawienia › Uruchamiaj z komputerem* dodaje wpis logowania dla tej edycji (rejestr Windows *Run*, folder autostartu w Linuksie, LaunchAgent w macOS; bez uprawnień administratora). Opcje: *potem kontynuuj idlowanie* (wł.) czeka, aż Steam działa, plus zapas czasu (60 s, regulowany) i wznawia Czas gry i/lub Osiągnięcia, jeśli działały przed restartem; *zminimalizowane* (wł.). Przycisk Stop usuwa notatkę (`resume.json`, wspólną dla obu edycji); zamknięcie okna nie, więc brak prądu lub restart przez Windows Update nie kończy już długiej sesji.
+- **Testy:** 13 nowych testów (`test_autostart.py`), łącznie 424.
+
 ## [3.3.3] – 2026-12-19
 
 ### Dokumentacja – Pełna wiki
