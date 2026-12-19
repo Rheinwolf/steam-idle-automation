@@ -4,6 +4,13 @@
 
 Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [3.1.3] – 2026-12-19
+
+### Dodano – Porządkowanie darmowych licencji
+- **Porządkuj darmowe licencje:** nowy przycisk *Porządkuj darmowe licencje …* w karcie Free Packages pokazuje darmowe licencje na twoim koncie Steam, które Steam pozwala usunąć – tę samą listę co Steam › Konto › Licencje – z wyszukiwaniem i filtrem *tylko odebrane przez tę aplikację*.
+- Zaznacz wiersze, potwierdź, a zostaną usunięte po kolei z krótką przerwą. Nic nie jest usuwane samo. Usuniętych pakietów nie odbierze ponownie ani Free Packages, ani strażnik; odzyskać pakiet można tylko, dopóki jest darmowy.
+- **Testy:** 4 nowych testów (`license_cleanup_test.dart`), łącznie 104.
+
 ## [3.1.2] – 2026-12-19
 
 ### Dodano – Strażnik czasowych darmowych promocji

@@ -4,6 +4,13 @@
 
 Ambos programas comparten un mismo número de versión y se publican juntos. Una versión que falta aquí no contiene cambios en este programa.
 
+## [3.1.3] – 2026-12-19
+
+### Añadido – Limpiar licencias gratuitas
+- **Limpiar licencias gratuitas:** un botón nuevo *Limpiar licencias gratuitas …* en la pestaña Free Packages muestra las licencias gratuitas de tu cuenta de Steam que Steam permite quitar – la misma lista que Steam › Cuenta › Licencias – con búsqueda y un filtro *solo las que reclamó esta aplicación*.
+- Marca filas, confirma y se quitan una a una con una pausa breve. Nada se quita por sí solo. Los paquetes quitados no vuelven a ser reclamados por Free Packages ni por el vigilante; recuperar uno solo es posible mientras siga siendo gratis.
+- **Pruebas:** 4 pruebas nuevas (`license_cleanup_test.dart`), 104 en total.
+
 ## [3.1.2] – 2026-12-19
 
 ### Añadido – Vigilante de regalos por tiempo limitado

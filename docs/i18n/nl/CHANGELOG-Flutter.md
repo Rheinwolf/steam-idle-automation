@@ -4,6 +4,13 @@
 
 Beide programma's delen één versienummer en verschijnen in dezelfde release. Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [3.1.3] – 2026-12-19
+
+### Toegevoegd – Gratis licenties opruimen
+- **Gratis licenties opruimen:** een nieuwe knop *Gratis licenties opruimen …* in het tabblad Free Packages toont de gratis licenties op je Steam-account die Steam laat verwijderen – dezelfde lijst als Steam › Account › Licenties – met zoeken en het filter *alleen die deze app heeft geclaimd*.
+- Selecteer regels, bevestig, en ze worden een voor een met een korte pauze verwijderd. Er wordt niets vanzelf verwijderd. Verwijderde pakketten worden niet opnieuw geclaimd door Free Packages of de wachter; terughalen kan alleen zolang een pakket nog gratis is.
+- **Tests:** 4 nieuwe tests (`license_cleanup_test.dart`), in totaal 104.
+
 ## [3.1.2] – 2026-12-19
 
 ### Toegevoegd – Wachter voor tijdelijke gratis acties

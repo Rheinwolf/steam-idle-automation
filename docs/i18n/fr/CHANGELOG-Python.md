@@ -4,6 +4,13 @@
 
 Les deux programmes partagent un même numéro de version et sont publiés ensemble. Une version absente ici ne contient aucune modification de ce programme.
 
+## [3.1.3] – 2026-12-19
+
+### Ajouté – Nettoyer les licences gratuites
+- **Nettoyer les licences gratuites :** un nouveau bouton *Nettoyer les licences gratuites …* dans l'onglet Free Packages liste les licences gratuites de ton compte Steam que Steam permet de retirer – la même liste que Steam › Compte › Licences – avec une recherche et un filtre *seulement celles récupérées par cette application*.
+- Sélectionne des lignes, confirme, et elles sont retirées une par une avec une courte pause. Rien n'est retiré tout seul. Les paquets retirés ne sont plus récupérés par Free Packages ni par le veilleur ; on ne peut récupérer un paquet que tant qu'il est encore gratuit.
+- **Tests :** 6 nouveaux tests (`test_license_cleanup.py`), 289 au total.
+
 ## [3.1.2] – 2026-12-19
 
 ### Ajouté – Veilleur pour les jeux offerts temporairement

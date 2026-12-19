@@ -4,6 +4,13 @@
 
 Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Release. Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [3.1.3] – 2026-12-19
+
+### Neu – Gratis-Lizenzen aufräumen
+- **Gratis-Lizenzen aufräumen:** Ein neuer Knopf *Gratis-Lizenzen aufräumen …* im Reiter Free Packages listet die Gratis-Lizenzen in deinem Steam-Konto, die Steam entfernen lässt – dieselbe Liste wie Steam › Konto › Lizenzen –, mit Suche und dem Filter *nur die von dieser App eingesammelten*.
+- Zeilen markieren, bestätigen, und sie werden nacheinander mit kurzer Pause entfernt. Von selbst wird nichts entfernt. Entfernte Pakete sammelt weder der Free-Packages-Lauf noch der Wächter wieder ein; zurückholen geht nur, solange ein Paket noch gratis ist.
+- **Tests:** 6 neue Tests (`test_license_cleanup.py`), insgesamt 289.
+
 ## [3.1.2] – 2026-12-19
 
 ### Neu – Wächter für Gratis-Aktionen

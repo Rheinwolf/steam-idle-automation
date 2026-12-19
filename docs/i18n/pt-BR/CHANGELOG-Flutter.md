@@ -4,6 +4,13 @@
 
 Os dois programas compartilham um mesmo número de versão e saem no mesmo release. Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [3.1.3] – 2026-12-19
+
+### Adicionado – Limpar licenças gratuitas
+- **Limpar licenças gratuitas:** um novo botão *Limpar licenças gratuitas …* na aba Free Packages lista as licenças gratuitas da sua conta Steam que a Steam deixa remover – a mesma lista de Steam › Conta › Licenças – com busca e o filtro *só as resgatadas por este app*.
+- Marque linhas, confirme, e elas são removidas uma a uma com uma pequena pausa. Nada é removido sozinho. Pacotes removidos não são resgatados de novo pelo Free Packages nem pelo vigia; recuperar um só funciona enquanto ele ainda for grátis.
+- **Testes:** 4 testes novos (`license_cleanup_test.dart`), 104 no total.
+
 ## [3.1.2] – 2026-12-19
 
 ### Adicionado – Vigia de jogos grátis por tempo limitado
