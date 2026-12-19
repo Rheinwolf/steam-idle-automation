@@ -4,6 +4,16 @@
 
 Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Release. Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [3.2.5] – 2026-12-19
+
+### Geändert – Klügere Zeitschätzung (ETA)
+- **Free Packages in Stufen:** ersetzt die feste Annahme von 45 pro Stunde. Die Schätzung teilt die offene Liste in erwartete Claims und schnelle Übersprünge, startet bei Steams echtem Limit (≈ 20 pro Stunde) und nutzt dann dein gemessenes Tempo; neue Tage zählen mehr.
+- **Tagesrhythmus:** lernt, zu welchen Stunden die App wirklich läuft; die Fertig-Zeit ist ein echtes Kalenderdatum.
+- **Erklärung per Mauszeiger:** Über eine ETA-Kachel fahren zeigt jede Stufe, die reine Laufzeit und eine realistische Spanne.
+- **Spielzeit & Achievements:** Während Free Packages läuft, zeigen die Kacheln auch die Zeit inklusive nachkommender Spiele. Achievements lernen Startzeit und Sekunden pro Achievement (ein künstliches Neuron).
+- **Gemeinsame Lerndatei:** dieselbe `eta_stats.json` (Version 2) wie das Python-Programm; übersprungene Pakete und Laufzeit werden jetzt alle paar Sekunden erfasst statt einmal pro Runde.
+- **Tests:** 6 neue Tests, 152 insgesamt.
+
 ## [3.2.4] – 2026-12-19
 
 ### Neu – Optionales Bibliothek-Aufräumen, klügeres Gratis-Lizenzen-Aufräumen

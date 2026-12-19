@@ -4,6 +4,16 @@
 
 Entrambi i programmi condividono lo stesso numero di versione e vengono pubblicati insieme. Una versione assente qui non contiene modifiche a questo programma.
 
+## [3.2.5] – 2026-12-19
+
+### Modificato – Stima dei tempi più intelligente (ETA)
+- **Free Packages a stadi:** la stima divide l'elenco aperto in riscatti previsti e salti rapidi (appresi dalle tue esecuzioni) e parte dal vero limite di Steam di circa 30 licenze ogni 90 minuti (≈ 20 all'ora) invece dell'impostazione del contatore dell'app. Poi passa alla tua velocità misurata; i giorni recenti contano di più.
+- **Ritmo giornaliero:** il programma impara in quali ore gira davvero. L'ora di fine è ora una vera data di calendario invece di «se il PC non dorme mai».
+- **Spiegato al passaggio del mouse:** punta una scheda ETA per vedere ogni stadio: pacchetti aperti, riscatti e salti previsti, velocità misurata, tempo puro, il tuo ritmo e un intervallo realistico.
+- **Tempo di gioco e obiettivi:** mentre Free Packages è attivo, la scheda mostra anche il tempo includendo i giochi ancora in arrivo. Gli obiettivi imparano il tempo di avvio e i secondi per obiettivo (un minuscolo modello lineare – un neurone artificiale).
+- **File di apprendimento condiviso:** entrambi i programmi leggono e scrivono lo stesso `eta_stats.json` (versione 2) e conservano i dati dell'altro.
+- **Test:** 5 nuovi test, 376 in totale.
+
 ## [3.2.4] – 2026-12-19
 
 ### Aggiunto – Riordino facoltativo della libreria, pulizia più furba delle licenze gratuite

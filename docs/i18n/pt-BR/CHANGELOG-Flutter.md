@@ -4,6 +4,16 @@
 
 Os dois programas compartilham um mesmo número de versão e saem no mesmo release. Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [3.2.5] – 2026-12-19
+
+### Alterado – Estimativa de tempo mais inteligente (ETA)
+- **Free Packages em etapas:** substitui o palpite fixo de 45 por hora. Separa resgates esperados e pulos rápidos, começa pelo limite real da Steam (≈ 20 por hora) e depois usa a sua velocidade medida.
+- **Ritmo diário:** aprende em quais horas o app realmente roda; o término é uma data real.
+- **Explicado ao passar o mouse:** passe sobre um cartão de ETA para ver cada etapa, o tempo puro e uma faixa realista.
+- **Tempo de jogo e conquistas:** com o Free Packages rodando, os cartões mostram também o tempo com os jogos que ainda vão chegar. As conquistas aprendem inicialização e segundos por conquista (um neurônio artificial).
+- **Arquivo de aprendizado compartilhado:** o mesmo `eta_stats.json` (versão 2) do programa Python; pulos e tempo registrados a cada poucos segundos.
+- **Testes:** 6 testes novos, 152 no total.
+
 ## [3.2.4] – 2026-12-19
 
 ### Adicionado – Organização opcional da biblioteca, limpeza de licenças grátis mais esperta
