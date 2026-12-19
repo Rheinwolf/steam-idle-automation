@@ -4,6 +4,13 @@
 
 Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [3.3.5] – 2026-12-19
+
+### Naprawiono – DLC i mody bez gry podstawowej
+- **Gra podstawowa jest poprawnie rozpoznawana:** sprawdzane są teraz także mody społeczności (np. *Turok 2: Rok Match*) – dane sklepu Steam nie podają dla nich gry podstawowej, więc program odczytuje ją ze strony sklepu. Gdy usługa app-details Steam jest przeciążona (ok. 200 zapytań na 5 minut), pytana jest strona sklepu; DLC już się nie prześlizgnie.
+- **Gołe HTTP 500 nie jest już „możliwym cooldownem”:** Steam odrzuca DLC bez gry podstawowej pustym HTTP 500. Program od razu sprawdza wtedy sklep; jeśli brakuje gry podstawowej, pakiet jest trwale pomijany (*needs the base game … – Steam refused the claim*) i nie liczy się do podejrzenia cooldownu. Jeśli Steam wyśle własne zdanie, jest ono pokazywane dosłownie.
+- **Testy:** 3 nowe testy (`store_userdata_test.dart`), łącznie 176.
+
 ## [3.3.4] – 2026-12-19
 
 ### Dodano – Start razem z komputerem i wznowienie po restarcie

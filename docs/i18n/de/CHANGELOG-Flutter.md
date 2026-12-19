@@ -4,6 +4,13 @@
 
 Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Release. Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [3.3.5] – 2026-12-19
+
+### Behoben – DLC und Mods ohne Hauptspiel
+- **Hauptspiel wird richtig erkannt:** Community-Mods (z. B. *Turok 2: Rok Match*) werden jetzt auch geprüft – Steams Store-Daten nennen für sie kein Hauptspiel, also liest das Programm es von der Store-Seite. Ist Steams App-Details-Dienst ausgelastet (etwa 200 Abfragen pro 5 Minuten), wird stattdessen die Store-Seite gefragt; ein DLC rutscht so nicht mehr durch.
+- **Ein nacktes HTTP 500 ist kein „möglicher Cooldown“ mehr:** Steam lehnt ein DLC ohne Hauptspiel mit einem leeren HTTP 500 ab. Das Programm prüft dann sofort den Store; fehlt das Hauptspiel, wird das Paket dauerhaft übersprungen (*needs the base game … – Steam refused the claim*) und zählt nicht für die Cooldown-Vermutung. Schickt Steam einen eigenen Satz, wird er wörtlich angezeigt.
+- **Tests:** 3 neue Tests (`store_userdata_test.dart`), insgesamt 176.
+
 ## [3.3.4] – 2026-12-19
 
 ### Neu – Mit dem PC starten und nach einem Neustart weitermachen

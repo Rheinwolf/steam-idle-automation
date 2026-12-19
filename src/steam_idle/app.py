@@ -39,8 +39,8 @@ from .debug_log import (LOG_ALL, LOG_IMPORTANT, LOG_LEVELS, LOG_OFF, LVL_DEBUG, 
                         dlog_debug, dlog_info, format_file_size, format_settings_summary,
                         get_logger, normalize_log_level)
 from .store_userdata import (PRE_BASE_GAME, PRE_UNAVAILABLE, AppDetailsCache, UserData,
-                             USERDATA_TTL_SECONDS, cost_filter_reason, fetch_appdetails, fetch_userdata,
-                             list_filter_reason, precheck_reason)
+                             USERDATA_TTL_SECONDS, cost_filter_reason, fetch_appdetails, fetch_store_parent,
+                             fetch_userdata, list_filter_reason, precheck_reason)
 from .eta import (CONF_EXACT, EtaEstimate, EtaStats, FreeInflow, estimate_achievements_eta, estimate_free_eta,
                   estimate_playtime_eta, estimate_scan_eta, format_eta_duration, format_eta_finish,
                   load_eta_stats, save_eta_stats)
@@ -1975,7 +1975,37 @@ class App:
             def ui(fn) -> None:
                 self.events.put(("call", fn))
 
+            def skip_for_base_game(when: str, steam_detail: str = "") -> bool:
+                """Missing base game (DLC / soundtrack / mod): save as skipped instead of claiming."""
+                try:
+                    owned_now = self._owned_sets_fast()[0]
+                    verdict = self._base_game_verdict(session, item, owned_now, when=when)
+                except Exception as exc:  # noqa: BLE001 – never break a manual claim
+                    dlog_debug("free", f"single base-game check failed for {name}: {exc}")
+                    return False
+                if verdict is None or (when == "after" and verdict[0] != SKIP_CAT_BASE_GAME):
+                    return False
+                category, reason, _keep = verdict
+                with self._claimed_lock:
+                    hist = load_claimed(cfg.CLAIMED_FREE_FILE)
+                    hist.record_skipped(item, reason, category=category)
+                    save_claimed(hist, cfg.CLAIMED_FREE_FILE)
+                    self._manual_skip_overlay[item.key] = None
+                shown = f"{reason} (Steam: {steam_detail})" if steam_detail else reason
+                msg = self.t("free_single_failed", name=name, detail=shown)
+                ui(lambda r=reason, m=msg: (
+                    self._upsert_free_row(item, CLAIM_SKIPPED, r),
+                    self._invalidate_owned_cache(include_steam=False),
+                    self._refresh_skipped_card_count(),
+                    self._render_free_table(force=True),
+                    self._append(m),
+                    self.status.set(m),
+                ))
+                return True
+
             try:
+                if self.settings.free_precheck and skip_for_base_game("before"):
+                    return
                 subid = item.subid
                 if subid is None and item.appid is not None:
                     ui(lambda: self._upsert_free_row(item, CLAIM_CHECKING, "Resolving SubID …", at_top=True))
@@ -2071,6 +2101,8 @@ class App:
                         self._append(self.t("free_auth_failed")),
                         self.status.set(self.t("free_auth_failed")),
                     ))
+                elif status == CLAIM_ERROR and skip_for_base_game("after", detail):
+                    pass
                 else:
                     msg = self.t("free_single_failed", name=name, detail=detail)
                     ui(lambda sc=status, d=detail, m=msg: (
@@ -6440,6 +6472,54 @@ class App:
 
         threading.Thread(target=work, daemon=True).start()
 
+    def _base_game_owned_set(self, fallback: set[int]) -> set[int]:
+        """Apps that really count as "you own the base game" for DLC / soundtrack / mod checks.
+
+        The broad owned set also holds every AppID from the local ``packageinfo.vdf``, which
+        lists cached packages too (Family Sharing, free weekends …). Steam only hands out a
+        DLC when the account itself owns the base game, so when the account data from Steam is
+        available the check uses that, the Web API library and our own successful claims.
+        """
+        ud = self._store_userdata
+        if ud is None or not ud.owned_apps:
+            return fallback
+        strict = set(ud.owned_apps) | {g.appid for g in (self.games or [])}
+        try:
+            strict |= load_claimed(cfg.CLAIMED_FREE_FILE).appids
+        except Exception:  # noqa: BLE001 – a broken history file must not break claiming
+            pass
+        return strict
+
+    def _base_game_verdict(self, session: SteamWebSession, item: FreeItem, owned_apps: set[int],
+                           *, when: str) -> Optional[tuple[str, str, bool]]:
+        """Store check (missing base game, no store page) as ``(category, reason, persist)``."""
+        if item.appid is None:
+            return None
+        if self._appdetails_cache is None:
+            self._appdetails_cache = AppDetailsCache(cfg.DATA_DIR / "appdetails_cache.json")
+        cache = self._appdetails_cache
+        hit = precheck_reason(item.appid, self._base_game_owned_set(owned_apps), cache,
+                              lambda aid: fetch_appdetails(aid, session.open),
+                              lambda aid: fetch_store_parent(aid, session.open), when=when)
+        cache.save()
+        if hit is None:
+            return None
+        category = SKIP_CAT_BASE_GAME if hit[0] == PRE_BASE_GAME else SKIP_CAT_REJECTED
+        return category, hit[1], True
+
+    def _make_free_postcheck(self, session: SteamWebSession, owned_apps: set[int]):
+        """After a reason-less refusal (HTTP 500): is a missing base game the real cause?
+
+        Runs even with the pre-check switched off – it only explains an error Steam already gave.
+        Only a missing base game counts here; "no store page" stays a normal error.
+        """
+        def check(item: FreeItem) -> Optional[tuple[str, str, bool]]:
+            verdict = self._base_game_verdict(session, item, owned_apps, when="after")
+            if verdict is None or verdict[0] != SKIP_CAT_BASE_GAME:
+                return None
+            return verdict
+        return check
+
     def _make_free_precheck(self, session: SteamWebSession, owned_apps: set[int]):
         """Pre-check for claim_free_batch: user filters first (not saved), then the store check (saved)."""
         if self._appdetails_cache is None:
@@ -6464,12 +6544,7 @@ class App:
                     return SKIP_CAT_OTHER, cost_hit[1], False
             if not s.free_precheck:
                 return None
-            hit = precheck_reason(item.appid, owned_apps, cache, lambda aid: fetch_appdetails(aid, session.open))
-            cache.save()
-            if hit is None:
-                return None
-            category = SKIP_CAT_BASE_GAME if hit[0] == PRE_BASE_GAME else SKIP_CAT_REJECTED
-            return category, hit[1], True
+            return self._base_game_verdict(session, item, owned_apps, when="before")
 
         return check
 
@@ -6576,10 +6651,17 @@ class App:
                 return
             seen_keys.add(key)
             st_pair = states.get(key)
+            skipped_hist = hist.skipped.get(key)
+            if (st_pair is not None and skipped_hist is not None
+                    and skipped_hist.category != SKIP_CAT_OWNED
+                    and st_pair[0] not in (CLAIM_CLAIMING, CLAIM_CHECKING, CLAIM_OK, CLAIM_OWNED)):
+                # Saved as skipped (e.g. auto-skip after repeated rejections, base game missing):
+                # an older live "error" / "cooldown" label must not keep it in the Open tab.
+                st_pair = (CLAIM_SKIPPED, skipped_hist.reason)
             if st_pair is not None:
                 st_code, detail = st_pair
             else:
-                skipped_e = hist.skipped.get(key)
+                skipped_e = skipped_hist
                 if skipped_e is not None and skipped_e.category != SKIP_CAT_OWNED:
                     st_code, detail = CLAIM_SKIPPED, skipped_e.reason
                 else:
@@ -7294,6 +7376,7 @@ class App:
                             window_limit=s.free_window_limit,
                             window_minutes=s.free_window_minutes,
                             precheck=self._make_free_precheck(session, owned_apps),
+                            postcheck=self._make_free_postcheck(session, owned_apps),
                             on_offline=on_offline,
                         )
                     else:

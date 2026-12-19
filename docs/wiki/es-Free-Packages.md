@@ -22,6 +22,8 @@ Para reclamar hace falta sesión en la tienda de Steam (cookies `sessionid` + `s
 
 El programa pregunta a Steam qué tienes, qué está en tu lista de deseados e ignorados, y omite paquetes que Steam rechazaría igualmente (DLC sin juego base, sin página de tienda). Ahorra tiempo y activaciones.
 
+**DLC, bandas sonoras y mods (3.3.5):** el juego base sale de los datos de la tienda de Steam o, en los mods de la comunidad, de la página de la tienda. Steam rechaza un paquete así sin su juego base con un HTTP 500 vacío; el programa comprueba entonces la tienda, omite el paquete para siempre (*needs the base game …*) y no lo cuenta como señal de cooldown.
+
 ## El límite de Steam
 
 Steam permite unas **30 activaciones cada 90 minutos** (ventana móvil). El programa las cuenta (`free_window_limit` / `free_window_minutes`, ajustables) y espera durante la pausa (91 minutos por defecto) en vez de saturar a Steam.

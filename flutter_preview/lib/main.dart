@@ -46,7 +46,7 @@ import 'remote_qr.dart';
 import 'theme.dart';
 
 /// The one place for the app version (window, sidebar, debug log).
-const String kAppVersion = '3.3.4';
+const String kAppVersion = '3.3.5';
 
 void main(List<String> args) {
   Autostart.launchArgs = args;
@@ -4814,9 +4814,23 @@ class _PreviewShellState extends State<PreviewShell>
     if (!_freePrecheck || pkg.appid <= 0) return null;
     _appDetailsCache ??= AppDetailsCache.load('${_userConfig.dataDirPath}${Platform.pathSeparator}appdetails_cache.json');
     final cache = _appDetailsCache!;
-    final hit = await precheckReason(pkg.appid, _ownedAppsForFree, cache, fetchAppDetails);
+    final hit = await precheckReason(pkg.appid, _ownedAppsForFree, cache, fetchAppDetails,
+        fetchParent: fetchStoreParent);
     cache.save();
     return hit?.$2;
+  }
+
+  /// After a reason-less refusal (bare HTTP 500): is a missing base game the real cause?
+  /// Runs even with the pre-check off – it only explains an error Steam already gave.
+  Future<String?> _freePostcheckVerdict(PreviewFreePackage pkg) async {
+    if (pkg.appid <= 0) return null;
+    _appDetailsCache ??= AppDetailsCache.load('${_userConfig.dataDirPath}${Platform.pathSeparator}appdetails_cache.json');
+    final cache = _appDetailsCache!;
+    final hit = await precheckReason(pkg.appid, _ownedAppsForFree, cache, fetchAppDetails,
+        fetchParent: fetchStoreParent, after: true);
+    cache.save();
+    if (hit == null || hit.$1 != kPreBaseGame) return null;
+    return hit.$2;
   }
 
   /// Rides out an internet outage: shows "no internet for mm:ss" in the info line, checks
@@ -5209,7 +5223,15 @@ class _PreviewShellState extends State<PreviewShell>
         pkg.state = FreePkgState.claiming;
         pkg.detail = 'Sende AddFreeLicense …';
       });
-      final outcome = await FreePackagesService.claimPackage(pkg, _userConfig);
+      var outcome = await FreePackagesService.claimPackage(pkg, _userConfig);
+      if ((outcome.status == 'rate_limited' || outcome.status == 'error') && outcome.detail.startsWith('HTTP 5')) {
+        // Steam gave no reason. A DLC / soundtrack / mod without its base game is refused like
+        // this, too – then it is skipped for good instead of being kept as a "cooldown".
+        final why = await _freePostcheckVerdict(pkg);
+        if (why != null) {
+          outcome = ClaimOutcome('skipped', '$why (Steam: ${outcome.detail})', resolvedSubId: outcome.resolvedSubId);
+        }
+      }
       if (!mounted) return outcome.status;
       if (outcome.status == 'ok') {
         _onRealtimeFreeClaimSuccess(pkg, outcome.detail);

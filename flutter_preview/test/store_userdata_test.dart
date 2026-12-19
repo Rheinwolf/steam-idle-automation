@@ -76,4 +76,46 @@ void main() {
       await tmp.delete(recursive: true);
     }
   });
+
+  // v3.3.5: DLC / mods without their base game (Steam answers a bare HTTP 500).
+  test('store page names the base game of DLC and community mods', () {
+    const dlc = '<p>This content requires the base game <a href="https://store.steampowered.com/app/201310/">'
+        'X3: Albion Prelude</a> on Steam in order to play.</p>';
+    const mod = '<div class="game_area_mod_bubble game_area_bubble">\n<p>This community-made mod requires that you own '
+        '<a href="https://steamcommunity.com/linkfilter/?u=https%3A%2F%2Fstore.steampowered.com%2Fapp%2F405830%20%2F" '
+        'target="_blank">Turok 2: Seeds of Evil</a>.</p></div>';
+    expect(parseStoreParent(dlc), (201310, 'X3: Albion Prelude'));
+    expect(parseStoreParent(mod), (405830, 'Turok 2: Seeds of Evil'));
+    expect(parseStoreParent('<h1>Portal</h1>'), (0, ''));
+  });
+
+  test('mod without fullgame and rate-limited appdetails still find the base game', () async {
+    final cache = AppDetailsCache(null);
+    var pages = 0;
+    Future<StoreAppInfo?> mod(int a) async => StoreAppInfo(ok: true, type: 'mod', checkedAt: 9999999999);
+    Future<(int, String)?> parent(int a) async {
+      pages++;
+      return (405830, 'Turok 2: Seeds of Evil');
+    }
+
+    final hit = await precheckReason(3753120, <int>{}, cache, mod, fetchParent: parent);
+    expect(hit!.$1, kPreBaseGame);
+    expect(FreePackagesService.skipCategory(hit.$2), 'base_game');
+    expect(await precheckReason(3753120, {405830}, cache, mod, fetchParent: parent), isNull);
+    expect(pages, 1); // cached after the first look
+
+    final busy = await precheckReason(483330, <int>{}, AppDetailsCache(null), (a) async => null,
+        fetchParent: (a) async => (201310, 'X3: Albion Prelude'), after: true);
+    expect(busy!.$1, kPreBaseGame);
+    expect(busy.$2, contains('nach Steam-Fehler'));
+    expect(FreePackagesService.skipCategory(busy.$2), 'base_game');
+  });
+
+  test('a 5xx page with Steam\'s own sentence shows that sentence', () {
+    const page = '<div id="error_box">Für dieses Produkt wird das Basisspiel benötigt.</div>';
+    final out = FreePackagesService.interpretClaimResponse(500, page);
+    expect(out.status, 'skipped');
+    expect(out.detail, contains('Basisspiel'));
+    expect(FreePackagesService.interpretClaimResponse(500, '').status, 'rate_limited');
+  });
 }

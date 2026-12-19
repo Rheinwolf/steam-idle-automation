@@ -22,6 +22,8 @@ Per riscattare serve l'accesso al negozio Steam (cookie `sessionid` + `steamLogi
 
 Il programma chiede a Steam cosa possiedi già, cosa c'è in lista desideri e ignorati, e salta i pacchetti che Steam rifiuterebbe comunque (DLC senza gioco base, senza pagina del negozio). Risparmia tempo e attivazioni.
 
+**DLC, colonne sonore e mod (3.3.5):** il gioco base arriva dai dati dello store di Steam o, per le mod della community, dalla pagina dello store. Steam rifiuta un pacchetto del genere senza il gioco base con un HTTP 500 vuoto; il programma controlla allora lo store, salta il pacchetto definitivamente (*needs the base game …*) e non lo considera un segnale di cooldown.
+
 ## Il limite di Steam
 
 Steam consente circa **30 attivazioni ogni 90 minuti** (finestra mobile). Il programma le conta da sé (`free_window_limit` / `free_window_minutes`, regolabili) e attende durante la pausa (91 minuti predefiniti) invece di bombardare Steam.

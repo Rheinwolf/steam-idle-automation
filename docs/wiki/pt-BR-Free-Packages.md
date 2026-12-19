@@ -22,6 +22,8 @@ Para resgatar é preciso login na loja Steam (cookies `sessionid` + `steamLoginS
 
 O programa pergunta à Steam o que você já tem, o que está na lista de desejos e de ignorados, e pula pacotes que a Steam recusaria de qualquer jeito (DLC sem jogo base, sem página na loja). Economiza tempo e ativações.
 
+**DLC, trilhas sonoras e mods (3.3.5):** o jogo base vem dos dados da loja Steam ou, para mods da comunidade, da página da loja. A Steam recusa um pacote assim sem o jogo base com um HTTP 500 vazio; o programa então verifica a loja, pula o pacote de vez (*needs the base game …*) e não o conta como sinal de cooldown.
+
 ## O limite da Steam
 
 A Steam permite cerca de **30 ativações a cada 90 minutos** (janela móvel). O programa conta sozinho (`free_window_limit` / `free_window_minutes`, ajustáveis) e espera durante a pausa (91 minutos por padrão) em vez de bombardear a Steam.

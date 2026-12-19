@@ -22,6 +22,8 @@ Odbieranie wymaga logowania do sklepu Steam (ciasteczka `sessionid` + `steamLogi
 
 Program pyta Steam, co już posiadasz, co jest na liście życzeń i ignorowanych, i pomija pakiety, które Steam i tak by odrzucił (DLC bez gry podstawowej, brak strony w sklepie). Oszczędza czas i aktywacje.
 
+**DLC, ścieżki dźwiękowe i mody (3.3.5):** gra podstawowa pochodzi z danych sklepu Steam lub, dla modów społeczności, ze strony sklepu. Steam odrzuca taki pakiet bez gry podstawowej pustym HTTP 500; program sprawdza wtedy sklep, trwale pomija pakiet (*needs the base game …*) i nie traktuje tego jako oznaki cooldownu.
+
 ## Limit Steam
 
 Steam pozwala na około **30 aktywacji na 90 minut** (okno przesuwne). Program sam je liczy (`free_window_limit` / `free_window_minutes`, do ustawienia) i czeka w przerwie (domyślnie 91 minut), zamiast zasypywać Steam.

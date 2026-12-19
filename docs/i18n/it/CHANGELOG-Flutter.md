@@ -4,6 +4,13 @@
 
 Entrambi i programmi condividono lo stesso numero di versione e vengono pubblicati insieme. Una versione assente qui non contiene modifiche a questo programma.
 
+## [3.3.5] – 2026-12-19
+
+### Corretto – DLC e mod senza il gioco base
+- **Gioco base riconosciuto correttamente:** ora vengono controllate anche le mod della community (ad es. *Turok 2: Rok Match*): i dati dello store di Steam non indicano un gioco base per loro, quindi il programma lo legge dalla pagina dello store. Se il servizio app-details di Steam è sovraccarico (circa 200 richieste ogni 5 minuti), viene interrogata la pagina dello store: un DLC non sfugge più.
+- **Un HTTP 500 vuoto non è più un «possibile cooldown»:** Steam rifiuta un DLC senza gioco base con un HTTP 500 vuoto. Il programma controlla subito lo store; se manca il gioco base, il pacchetto viene saltato definitivamente (*needs the base game … – Steam refused the claim*) e non conta per l'ipotesi di cooldown. Se Steam invia una propria frase, viene mostrata parola per parola.
+- **Test:** 3 nuovi test (`store_userdata_test.dart`), 176 in totale.
+
 ## [3.3.4] – 2026-12-19
 
 ### Aggiunto – Avvio con il PC e ripresa dopo un riavvio

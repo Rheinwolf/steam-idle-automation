@@ -4,6 +4,13 @@
 
 Beide programma's delen één versienummer en verschijnen in dezelfde release. Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [3.3.5] – 2026-12-19
+
+### Opgelost – DLC en mods zonder basisspel
+- **Basisspel wordt goed herkend:** communitymods (bijv. *Turok 2: Rok Match*) worden nu ook gecontroleerd – Steams storegegevens noemen voor hen geen basisspel, dus leest het programma het van de storepagina. Is Steams app-details-dienst overbelast (ongeveer 200 verzoeken per 5 minuten), dan wordt de storepagina gevraagd; een DLC glipt er zo niet meer doorheen.
+- **Een kale HTTP 500 is geen "mogelijke cooldown" meer:** Steam weigert een DLC zonder basisspel met een lege HTTP 500. Het programma controleert dan meteen de store; ontbreekt het basisspel, dan wordt het pakket definitief overgeslagen (*needs the base game … – Steam refused the claim*) en telt het niet mee voor het cooldown-vermoeden. Stuurt Steam een eigen zin, dan wordt die letterlijk getoond.
+- **Tests:** 3 nieuwe tests (`store_userdata_test.dart`), 176 in totaal.
+
 ## [3.3.4] – 2026-12-19
 
 ### Toegevoegd – Starten met de pc en doorgaan na een herstart
