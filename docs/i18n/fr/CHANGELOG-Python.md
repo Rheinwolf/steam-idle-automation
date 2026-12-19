@@ -4,6 +4,12 @@
 
 Les deux programmes partagent un même numéro de version et sont publiés ensemble. Une version absente ici ne contient aucune modification de ce programme.
 
+## [3.4.8] – 2026-12-19
+
+### Corrigé – « session expirée » alors que tu étais connecté
+- **Fini les faux « session expirée » :** après environ 30 paquets en quelques minutes, Steam renvoyait les suivants vers sa page de connexion, alors que la connexion était valide (la vérification disait *connecté* à chaque fois). L’app y voyait une session expirée, la renouvelait encore et encore puis réclamait de nouveaux cookies. Désormais elle vérifie la connexion : connecté mais renvoyé vers la page de connexion = limite d’activations de Steam, le délai d’attente normal démarre et la session n’est pas touchée.
+- **Tests :** 4 nouveaux tests (`test_login_redirect_limit.py`), 545 au total.
+
 ## [3.4.7] – 2026-12-19
 
 ### Corrigé – Chaque release contient exactement sa propre version

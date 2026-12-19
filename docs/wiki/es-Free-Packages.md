@@ -56,6 +56,10 @@ El programa pregunta a Steam qué tienes, qué está en tu lista de deseados e i
 
 - **Primero lo que se ve arriba:** con *búsqueda en la tienda: más recientes* y la lista ordenada por logros, la app tomaba los títulos más nuevos (a menudo sin número de logros conocido, es decir, muy abajo en la lista) mientras la parte superior no se movía. Ahora toma los paquetes exactamente en el orden de la lista: el primer título se comprueba, se añade y sale de *Pendientes*, y el siguiente sube.
 
+**Página de inicio de sesión con sesión activa = límite de activaciones (3.4.8):**
+
+- **Se acabó el falso «sesión caducada»:** tras unos 30 paquetes en pocos minutos, Steam respondía a los siguientes enviándolos a su página de inicio de sesión, aunque la sesión estaba bien (la comprobación decía *conectado* cada vez). La app lo tomaba por una sesión caducada, la renovaba una y otra vez y al final pedía cookies nuevas. Ahora comprueba la sesión: conectado pero enviado a la página de inicio = límite de activaciones de Steam, así que empieza la espera normal y la sesión no se toca.
+
 ## El límite de Steam
 
 Steam permite unas **30 activaciones cada 90 minutos** (ventana móvil). El programa las cuenta (`free_window_limit` / `free_window_minutes`, ajustables) y espera durante la pausa (91 minutos por defecto) en vez de saturar a Steam.

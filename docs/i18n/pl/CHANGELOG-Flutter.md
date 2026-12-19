@@ -4,6 +4,12 @@
 
 Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [3.4.8] – 2026-12-19
+
+### Naprawiono – „sesja wygasła”, choć byłeś zalogowany
+- **Koniec z fałszywym „sesja wygasła”:** po około 30 pakietach w kilka minut Steam odsyłał kolejne na swoją stronę logowania, choć logowanie było w porządku (sprawdzenie za każdym razem mówiło *zalogowany*). Aplikacja uznawała to za wygasłą sesję, odnawiała ją raz za razem i w końcu prosiła o nowe ciasteczka. Teraz sprawdza logowanie: zalogowany, a mimo to odesłany na stronę logowania = limit aktywacji Steam, więc rusza zwykłe odliczanie, a sesja zostaje nietknięta.
+- **Testy:** łącznie 202.
+
 ## [3.4.7] – 2026-12-19
 
 ### Naprawiono – Każde wydanie zawiera dokładnie swoją wersję

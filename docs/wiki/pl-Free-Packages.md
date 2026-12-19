@@ -56,6 +56,10 @@ Program pyta Steam, co już posiadasz, co jest na liście życzeń i ignorowanyc
 
 - **Najpierw to, co widać na górze:** przy *wyszukiwaniu w sklepie: najnowsze* i liście posortowanej według osiągnięć aplikacja brała najnowsze tytuły (często bez znanej liczby osiągnięć, czyli daleko w dole), a góra listy stała w miejscu. Teraz bierze pakiety dokładnie w kolejności listy: pierwszy tytuł jest sprawdzany, dodawany i znika z *Otwarte*, a następny przesuwa się w górę.
 
+**Strona logowania mimo logowania = limit aktywacji (3.4.8):**
+
+- **Koniec z fałszywym „sesja wygasła”:** po około 30 pakietach w kilka minut Steam odsyłał kolejne na swoją stronę logowania, choć logowanie było w porządku (sprawdzenie za każdym razem mówiło *zalogowany*). Aplikacja uznawała to za wygasłą sesję, odnawiała ją raz za razem i w końcu prosiła o nowe ciasteczka. Teraz sprawdza logowanie: zalogowany, a mimo to odesłany na stronę logowania = limit aktywacji Steam, więc rusza zwykłe odliczanie, a sesja zostaje nietknięta.
+
 ## Limit Steam
 
 Steam pozwala na około **30 aktywacji na 90 minut** (okno przesuwne). Program sam je liczy (`free_window_limit` / `free_window_minutes`, do ustawienia) i czeka w przerwie (domyślnie 91 minut), zamiast zasypywać Steam.

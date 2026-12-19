@@ -56,6 +56,10 @@ Le programme demande à Steam ce que vous possédez déjà, ce qui est dans votr
 
 - **Le haut visible passe en premier :** avec *recherche Store : les plus récents* et la liste triée par succès, l’app prenait les titres les plus récents (souvent sans nombre de succès connu, donc loin en bas) pendant que le haut de la liste ne bougeait pas. Elle prend maintenant les paquets exactement dans l’ordre affiché : le premier titre est vérifié, ajouté et quitte *En attente*, puis le suivant remonte.
 
+**Page de connexion alors que connecté = limite d’activations (3.4.8) :**
+
+- **Fini les faux « session expirée » :** après environ 30 paquets en quelques minutes, Steam renvoyait les suivants vers sa page de connexion, alors que la connexion était valide (la vérification disait *connecté* à chaque fois). L’app y voyait une session expirée, la renouvelait encore et encore puis réclamait de nouveaux cookies. Désormais elle vérifie la connexion : connecté mais renvoyé vers la page de connexion = limite d’activations de Steam, le délai d’attente normal démarre et la session n’est pas touchée.
+
 ## La limite de Steam
 
 Steam autorise environ **30 activations par 90 minutes** (fenêtre glissante). Le programme les compte lui-même (`free_window_limit` / `free_window_minutes`, réglables) et attend pendant la pause (91 minutes par défaut) au lieu de bombarder Steam.

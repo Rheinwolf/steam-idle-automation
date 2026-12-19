@@ -56,6 +56,10 @@ Das Programm fragt Steam, was du schon besitzt, was auf Wunsch- und Ignorierlist
 
 - **Die sichtbare Spitze kommt zuerst dran:** Mit *Store-Suche: neueste* und der Liste nach Achievements sortiert holte die App die neuesten Titel (oft ohne bekannte Achievement-Zahl, also weit unten in der Liste), während sich oben in der Liste nichts bewegte. Jetzt holt sie Pakete genau in der Reihenfolge, die die Liste zeigt: Der oberste Titel wird geprüft, hinzugefügt und verschwindet aus *Offen*, dann rückt der nächste nach.
 
+**Login-Seite trotz Login = Aktivierungslimit (3.4.8):**
+
+- **Kein falsches „Session abgelaufen“ mehr:** Nach rund 30 Paketen in wenigen Minuten hat Steam die nächsten auf seine Login-Seite umgeleitet – obwohl der Login selbst in Ordnung war (die Prüfung sagte jedes Mal *eingeloggt*). Die App hielt das für eine abgelaufene Session, erneuerte sie immer wieder und verlangte am Ende neue Cookies. Jetzt prüft sie den Login: eingeloggt, aber trotzdem zur Login-Seite geschickt = Steams Aktivierungslimit, also startet der normale Cooldown und die Session bleibt unangetastet.
+
 ## Steams Grenze
 
 Steam erlaubt etwa **30 Aktivierungen pro 90 Minuten** (gleitendes Fenster). Das Programm zählt selbst mit (`free_window_limit` / `free_window_minutes`, einstellbar) und wartet in der Pause (Standard 91 Minuten), statt Steam zu bombardieren.

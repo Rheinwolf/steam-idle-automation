@@ -4,6 +4,12 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [3.4.8] – 2026-12-19
+
+### Düzeltildi – giriş yapmış olmana rağmen “oturum süresi doldu”
+- **Artık sahte “oturum süresi doldu” yok:** birkaç dakikada yaklaşık 30 paketten sonra Steam sonrakileri giriş sayfasına yönlendirdi, oysa giriş sorunsuzdu (kontrol her seferinde *giriş yapıldı* dedi). Uygulama bunu süresi dolmuş oturum sandı, oturumu tekrar tekrar yeniledi ve sonunda yeni çerezler istedi. Artık girişi kontrol ediyor: giriş yapılmış ama yine de giriş sayfasına gönderilmiş = Steam’in etkinleştirme sınırı, böylece normal bekleme başlar ve oturuma dokunulmaz.
+- **Testler:** 4 yeni test (`test_login_redirect_limit.py`), toplam 545.
+
 ## [3.4.7] – 2026-12-19
 
 ### Düzeltildi – Her sürüm tam olarak kendi versiyonunu içerir

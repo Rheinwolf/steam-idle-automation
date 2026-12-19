@@ -4,6 +4,12 @@
 
 Ambos programas comparten un mismo número de versión y se publican juntos. Una versión que falta aquí no contiene cambios en este programa.
 
+## [3.4.8] – 2026-12-19
+
+### Corregido – «sesión caducada» aunque habías iniciado sesión
+- **Se acabó el falso «sesión caducada»:** tras unos 30 paquetes en pocos minutos, Steam respondía a los siguientes enviándolos a su página de inicio de sesión, aunque la sesión estaba bien (la comprobación decía *conectado* cada vez). La app lo tomaba por una sesión caducada, la renovaba una y otra vez y al final pedía cookies nuevas. Ahora comprueba la sesión: conectado pero enviado a la página de inicio = límite de activaciones de Steam, así que empieza la espera normal y la sesión no se toca.
+- **Pruebas:** 4 pruebas nuevas (`test_login_redirect_limit.py`), 545 en total.
+
 ## [3.4.7] – 2026-12-19
 
 ### Corregido – Cada release contiene exactamente su propia versión

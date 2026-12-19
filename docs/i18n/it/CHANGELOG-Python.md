@@ -4,6 +4,12 @@
 
 Entrambi i programmi condividono lo stesso numero di versione e vengono pubblicati insieme. Una versione assente qui non contiene modifiche a questo programma.
 
+## [3.4.8] – 2026-12-19
+
+### Corretto – «sessione scaduta» anche se eri connesso
+- **Basta falsi «sessione scaduta»:** dopo circa 30 pacchetti in pochi minuti Steam rispondeva ai successivi mandandoli alla sua pagina di accesso, anche se l’accesso era valido (il controllo diceva *connesso* ogni volta). L’app lo prendeva per una sessione scaduta, la rinnovava di continuo e alla fine chiedeva nuovi cookie. Ora controlla l’accesso: connesso ma mandato alla pagina di accesso = limite di attivazioni di Steam, parte la normale attesa e la sessione resta com’è.
+- **Test:** 4 nuovi test (`test_login_redirect_limit.py`), 545 in totale.
+
 ## [3.4.7] – 2026-12-19
 
 ### Corretto – Ogni release contiene esattamente la propria versione
