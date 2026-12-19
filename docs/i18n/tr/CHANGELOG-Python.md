@@ -4,6 +4,16 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [3.0.3] – 2026-12-19
+
+### Düzeltildi – Free Packages: Steam'in gerçek sınırı ve anlaşılır hata mesajları
+- **Artık yeniden giriş döngüsü yok:** Steam'den gelen HTTP 403 artık *bu paket hesabın için engelli* (bölge kilidi veya kaldırılmış) anlamına geliyor, *oturum kapandı* değil. Önceden böyle tek bir paket (ör. SubID 105502) uygulamanın girişi binlerce kez yenilemesine yol açıyordu. Ayrıca bir acil fren, 10 dakika içinde 3 oturum yenilemesinden sonra işlem hattını durdurur.
+- **Steam'in gerçek sınırı:** saatte 50 değil, 90 dakikada yaklaşık 30 ücretsiz lisans. Uygulama kendi etkinleştirmelerini sayar (iki program için ortak) ve Steam reddetmeden önce kendiliğinden duraklar. Ayarlar: *Steam sınırı: azami etkinleştirme* ve *başına (dk)*, 0 = kapalı, serbestçe ayarlanabilir. Yeni kurulumlar 30 / 90 ile başlar; mevcut kurulumlar sen değiştirene kadar 50 / 60'ı korur.
+- **Steam'in 84 sonuç kodunun tamamı:** her yanıt önce numarasına göre sınıflandırılır (sahip olunan, sınır, ana oyun eksik, mevcut değil, geçici, hesap) ve Not sütunu Steam'in mesajını uygulama dilinde gösterir – Steam bir hata sayfası gönderirse kelimesi kelimesine. Ana oyun gerektiren veya bölge kilitli paketler yeniden denenmek yerine hemen atlanır.
+- **Daha küçük günlük:** 10 MB'ı geçince günlük dosyası `.1` olarak yeniden adlandırılır (en fazla 3 eski dosya tutulur).
+- **Günlük sınırları size kalmış (Günlük sekmesi):** günlüğü istediğiniz boyutta ya da hiç bölmeyin, istediğiniz kadar eski parça saklayın (0 = hepsi, en eskisi önce silinir). Bir ipucu, bölme olmadan hiçbir şeyin otomatik silinmediğini ve yalnızca "Dosyayı temizle"nin yer açtığını açıklar. "Dosyayı temizle" artık eski parçaları da siler; günlük düzeyi Ayarlar'dan Günlük sekmesine taşındı.
+- **Testler:** 21 yeni test (`test_claim_limits.py`), toplam 231.
+
 ## [3.0.2] – 2026-12-18
 
 ### Eklendi – her sütunda bir arama kutusu

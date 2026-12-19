@@ -3,8 +3,11 @@ import 'dart:io';
 import 'dart:math' as math;
 
 import '../models.dart';
+import 'claim_window.dart';
 import 'config_store.dart';
 import 'debug_log.dart';
+import 'l10n.dart';
+import 'purchase_result.dart';
 
 class FreeCacheLoadResult {
   const FreeCacheLoadResult({
@@ -548,39 +551,183 @@ class FreePackagesService {
         return const ClaimOutcome('skipped', 'Fehlende SubID');
       }
 
-      final uri = Uri.https('store.steampowered.com', '/checkout/addfreelicense');
-      final req = await client.postUrl(uri);
-      req.headers.set(HttpHeaders.cookieHeader, cookieHeader);
-      req.headers.set(HttpHeaders.contentTypeHeader, 'application/x-www-form-urlencoded');
-      req.headers.set(HttpHeaders.userAgentHeader, 'Mozilla/5.0');
-      req.write('action=add_to_cart&sessionid=${Uri.encodeQueryComponent(cfg.freeSessionId)}&subid=$subid');
+      final lang = steamLanguageParam();
+      final sid = Uri.encodeQueryComponent(cfg.freeSessionId);
 
-      final resp = await req.close().timeout(const Duration(seconds: 12));
-      final body = await resp.transform(utf8.decoder).join();
-      DebugLogger.instance.debug(
-        'free',
-        'AddFreeLicense subid=$subid appid=${pkg.appid} http=${resp.statusCode} bodyLen=${body.length}',
+      Future<ClaimOutcome> post(Uri uri, String body) async {
+        final req = await client.postUrl(uri);
+        req.followRedirects = false;
+        req.headers.set(HttpHeaders.cookieHeader, cookieHeader);
+        req.headers.set(HttpHeaders.contentTypeHeader, 'application/x-www-form-urlencoded; charset=UTF-8');
+        req.headers.set(HttpHeaders.userAgentHeader, 'Mozilla/5.0');
+        req.headers.set(HttpHeaders.refererHeader, 'https://store.steampowered.com/account/licenses/');
+        req.headers.set('Origin', 'https://store.steampowered.com');
+        req.headers.set('X-Requested-With', 'XMLHttpRequest');
+        req.write(body);
+        final resp = await req.close().timeout(const Duration(seconds: 15));
+        final text = await resp.transform(utf8.decoder).join();
+        final location = resp.headers.value(HttpHeaders.locationHeader) ?? '';
+        DebugLogger.instance.debug(
+          'free',
+          'AddFreeLicense ${uri.path} subid=$subid appid=${pkg.appid} http=${resp.statusCode} bodyLen=${text.length}',
+        );
+        return interpretClaimResponse(resp.statusCode, text, finalUrl: location, subid: subid);
+      }
+
+      // 1) Same endpoint as Steam's own "Add to account" button (answers with a result code).
+      var out = await post(
+        Uri.parse('https://store.steampowered.com/freelicense/addfreelicense/$subid?l=$lang'),
+        'ajax=true&sessionid=$sid',
       );
+      // 2) Fallback: checkout page (answers with an HTML page in the chosen language).
+      if ((out.status == 'error' || out.status == 'rate_limited') && !out.detail.contains('(code ')) {
+        out = await post(
+          Uri.parse('https://store.steampowered.com/checkout/addfreelicense?l=$lang'),
+          'action=add_to_cart&sessionid=$sid&subid=$subid',
+        );
+      }
 
-      if (resp.statusCode == 401 || resp.statusCode == 403 || body.contains('/login/')) {
-        return const ClaimOutcome('auth_error', 'Steam-Web-Session abgelaufen');
+      // HTTP 403 while the login is still valid = Steam refuses this one package
+      // (region lock / retired). Before v3.0.3 this was taken for "logged out" and
+      // caused an endless re-login loop.
+      if (out.status == 'auth_error' && out.detail.startsWith('HTTP 403')) {
+        final (ok, _) = await verifySession(
+          sessionId: cfg.freeSessionId,
+          steamLoginSecure: cfg.freeSteamLoginSecure,
+        );
+        if (ok) return ClaimOutcome('skipped', forbiddenDetail(), resolvedSubId: subid);
       }
-      if (resp.statusCode == 429 || resp.statusCode == 500) {
-        return ClaimOutcome('rate_limited', 'HTTP ${resp.statusCode} (Cooldown / abgelehnt)', resolvedSubId: subid);
-      }
-      if (resp.statusCode == 200 &&
-          (body.contains('add_free_content_success') || body.contains('added to your account'))) {
-        return ClaimOutcome('ok', 'SubID $subid hinzugefügt', resolvedSubId: subid);
-      }
-      if (body.contains('already in your Steam library') || body.contains('bereits in Ihrer Steam-Bibliothek')) {
-        return ClaimOutcome('owned', 'Bereits in Bibliothek', resolvedSubId: subid);
-      }
-      return ClaimOutcome('rate_limited', 'HTTP ${resp.statusCode} (Cooldown möglich)', resolvedSubId: subid);
+      return out;
     } catch (e) {
       return ClaimOutcome('error', 'Netzwerkfehler: $e');
     } finally {
       client.close(force: true);
     }
+  }
+
+  static String forbiddenDetail() => L10n.language == 'de'
+      ? 'HTTP 403 – Steam verweigert dieses Paket für deinen Account (Regionssperre oder eingestellt)'
+      : 'HTTP 403 – Steam refuses this package for your account (region lock or retired package)';
+
+  static const Map<String, String> _groupStatus = {
+    kGroupOwned: 'owned',
+    kGroupRateLimit: 'rate_limited',
+    kGroupBaseGame: 'skipped',
+    kGroupUnavailable: 'skipped',
+    // Transient hiccups go through the existing cooldown/probe logic.
+    kGroupTemporary: 'rate_limited',
+    kGroupAccount: 'error',
+    kGroupOther: 'error',
+  };
+
+  /// Classifies Steam's answer like the Python app: login redirects first, then Steam's
+  /// numeric result code (works in every language), then HTTP status, then the text of
+  /// Steam's own error page (shown word for word in the note column).
+  static ClaimOutcome interpretClaimResponse(int statusCode, String body,
+      {String finalUrl = '', int? subid}) {
+    if (statusCode == 429) {
+      return ClaimOutcome('rate_limited', 'HTTP 429 – ${describePurchaseResult(53)}', resolvedSubId: subid);
+    }
+    if (statusCode == 401 || finalUrl.toLowerCase().contains('/login')) {
+      return ClaimOutcome('auth_error', 'HTTP $statusCode (Login nötig)', resolvedSubId: subid);
+    }
+    final trimmed = body.trim();
+    if (trimmed.startsWith('{') || trimmed.startsWith('[')) {
+      Object? parsed;
+      try {
+        parsed = jsonDecode(trimmed);
+      } catch (_) {
+        parsed = null;
+      }
+      if (parsed is List && parsed.isEmpty && statusCode == 200) {
+        return ClaimOutcome('ok', 'SubID ${subid ?? ''} hinzugefügt'.trim(), resolvedSubId: subid);
+      }
+      final first = parsed is List && parsed.isNotEmpty ? parsed.first : parsed;
+      if (first is Map) {
+        final rawDetail = first['purchaseresultdetail'] ?? first['purchase_result_detail'];
+        final code = rawDetail is num ? rawDetail.toInt() : int.tryParse('${rawDetail ?? ''}');
+        if (code != null && code != 0) {
+          final res = lookupPurchaseResult(code);
+          final st = res == null ? 'error' : (_groupStatus[res.group] ?? 'error');
+          return ClaimOutcome(st, describePurchaseResult(code), resolvedSubId: subid);
+        }
+        if (first['success'] == 84) {
+          return ClaimOutcome('rate_limited', describePurchaseResult(53), resolvedSubId: subid);
+        }
+        final err = first['error'];
+        if (err != null && '$err'.isNotEmpty) {
+          return _fromText('$err', statusCode, subid, shownText: '$err');
+        }
+        if ((first['success'] == 1 || first['success'] == true) && statusCode == 200) {
+          return ClaimOutcome('ok', 'SubID ${subid ?? ''} hinzugefügt'.trim(), resolvedSubId: subid);
+        }
+      }
+    }
+    if (statusCode == 403) {
+      return ClaimOutcome('auth_error', 'HTTP 403 (Login nötig?)', resolvedSubId: subid);
+    }
+    if (statusCode >= 500) {
+      return ClaimOutcome('rate_limited', 'HTTP $statusCode (Steam lehnt ab – evtl. Limit)', resolvedSubId: subid);
+    }
+    return _fromText(trimmed, statusCode, subid, shownText: extractPageError(trimmed));
+  }
+
+  static ClaimOutcome _fromText(String text, int statusCode, int? subid, {String shownText = ''}) {
+    final low = text.toLowerCase();
+    String shown(int code) =>
+        shownText.isNotEmpty ? 'Steam: $shownText (code $code)' : describePurchaseResult(code);
+    bool any(List<String> keys) => keys.any(low.contains);
+    if (any(['too many', 'rate limit', 'try again later', 'zu viele', 'später erneut', 'versuche es später'])) {
+      return ClaimOutcome('rate_limited', shown(53), resolvedSubId: subid);
+    }
+    if (any(['already own', 'already in your steam library', 'bereits in ihrer steam-bibliothek',
+        'besitzen dieses produkt bereits'])) {
+      return ClaimOutcome('owned', shown(9), resolvedSubId: subid);
+    }
+    if (any(['please sign in', 'must be logged in', 'login_btn_signin', 'bitte melden sie sich an'])) {
+      return ClaimOutcome('auth_error', 'Steam-Web-Session abgelaufen', resolvedSubId: subid);
+    }
+    if (any(['base game', 'basisspiel', 'requires ownership', 'benötigt das hauptspiel'])) {
+      return ClaimOutcome('skipped', shown(24), resolvedSubId: subid);
+    }
+    if (any(['add_free_content_success', 'has been added to your account', 'added to your account',
+        'wurde ihrem account hinzugefügt', 'ihrem steam-account hinzugefügt'])) {
+      return ClaimOutcome('ok', 'SubID ${subid ?? ''} hinzugefügt'.trim(), resolvedSubId: subid);
+    }
+    if (statusCode == 200 && text.isEmpty) {
+      return ClaimOutcome('ok', 'SubID ${subid ?? ''} hinzugefügt'.trim(), resolvedSubId: subid);
+    }
+    // Unknown refusal (often "There was a problem adding this product"): the cooldown probe
+    // decides whether it is Steam's limit or this one package.
+    final msg = shownText.isNotEmpty ? 'Steam: $shownText' : 'HTTP $statusCode (Steam lehnt ab – evtl. Limit)';
+    return ClaimOutcome('rate_limited', msg, resolvedSubId: subid);
+  }
+
+  /// Activation timestamps (Unix seconds) from `claimed_free.json`, shared with the Python app.
+  static Future<List<double>> loadActivations(String dataDir) async {
+    if (dataDir.isEmpty) return <double>[];
+    final file = File('$dataDir${Platform.pathSeparator}claimed_free.json');
+    try {
+      if (!await file.exists()) return <double>[];
+      final raw = jsonDecode(await file.readAsString());
+      if (raw is Map) return ClaimWindow.prune(ClaimWindow.parse(raw['activations']));
+    } catch (_) {}
+    return <double>[];
+  }
+
+  /// Writes the activation list back (e.g. after Steam reported its limit early).
+  static Future<void> saveActivations(String dataDir, List<double> activations) async {
+    if (dataDir.isEmpty) return;
+    final file = File('$dataDir${Platform.pathSeparator}claimed_free.json');
+    try {
+      final map = <String, dynamic>{'appids': <int>[], 'subids': <int>[], 'skipped': <String, dynamic>{}};
+      if (await file.exists()) {
+        final raw = jsonDecode(await file.readAsString());
+        if (raw is Map<String, dynamic>) map.addAll(raw);
+      }
+      map['activations'] = ClaimWindow.prune(activations).map((t) => (t * 1000).round() / 1000).toList();
+      await file.writeAsString('${const JsonEncoder.withIndent('  ').convert(map)}\n');
+    } catch (_) {}
   }
 
   /// Persists a claimed or skipped package into `claimed_free.json` (compatible with v1.2.1).
@@ -590,6 +737,7 @@ class FreePackagesService {
     required bool claimed,
     String reason = '',
     String category = 'manual',
+    bool countActivation = false,
   }) async {
     if (dataDir.isEmpty) return;
     final file = File('$dataDir${Platform.pathSeparator}claimed_free.json');
@@ -609,6 +757,10 @@ class FreePackagesService {
         if (pkg.subid > 0) subids.add(pkg.subid);
         map['appids'] = appids.toList()..sort();
         map['subids'] = subids.toList()..sort();
+        if (countActivation) {
+          final acts = ClaimWindow.parse(map['activations'])..add(ClaimWindow.nowSeconds());
+          map['activations'] = ClaimWindow.prune(acts).map((t) => (t * 1000).round() / 1000).toList();
+        }
         if (map['skipped'] is Map) {
           (map['skipped'] as Map).remove(key);
         }
@@ -650,7 +802,14 @@ class FreePackagesService {
   /// Skipped-dialog category from the stored reason text, matching the
   /// Python app's groups: manual, rejected, base_game, no_free_sub, owned, skipped.
   static String skipCategory(String detail) {
+    final res = lookupPurchaseResult(codeFromDetail(detail));
+    if (res != null) {
+      if (res.group == kGroupBaseGame) return 'base_game';
+      if (res.group == kGroupOwned) return 'owned';
+      if (res.group == kGroupUnavailable) return 'rejected';
+    }
     final d = detail.toLowerCase();
+    if (d.contains('http 403')) return 'rejected';
     if (d.contains('manuell') || d.contains('manual')) return 'manual';
     if (d.contains('abgelehnt') || d.contains('rejected') || d.contains('auto-skip')) return 'rejected';
     if (d.contains('basisspiel') || d.contains('base game')) return 'base_game';

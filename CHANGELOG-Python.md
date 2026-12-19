@@ -4,6 +4,16 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [3.0.3] – 2026-12-19
+
+### Fixed – Free Packages: Steam's real limit and clear error messages
+- **No more re-login loop:** HTTP 403 from Steam now means *this package is blocked for your account* (region lock or retired), not *logged out*. Before, a single such package (e.g. SubID 105502) made the app renew the login thousands of times. An emergency brake also stops the pipeline after 3 session renewals within 10 minutes.
+- **Steam's real limit:** about 30 free licenses per 90 minutes, not 50 per hour. The app counts its own activations (shared by both programs) and pauses by itself before Steam refuses. Settings: *Steam limit: max. activations* and *per (min)*, 0 = off, freely adjustable. New installations start with 30 / 90; existing installations keep 50 / 60 until you change it.
+- **All 84 Steam result codes:** every answer is sorted by its number first (owned, limit, base game missing, not available, temporary, account), and the note column shows Steam's message in the app language – word for word when Steam sends an error page. Packages that need a base game or are region-locked are skipped at once instead of being retried.
+- **Smaller log:** past 10 MB the log file is renamed to `.1` (at most 3 old files are kept).
+- **Log limits of your own choice (Log tab):** split the log at any size or never, keep any number of old parts (0 = all, the oldest goes first). A hint explains that without splitting nothing is deleted automatically and only "Clear file" frees space. "Clear file" now also removes the old parts; the log level moved from Settings to the Log tab.
+- **Tests:** 21 new tests (`test_claim_limits.py`), 231 in total.
+
 ## [3.0.2] – 2026-12-18
 
 ### Added – a search box in every column

@@ -98,6 +98,7 @@ class DebugLogger {
   }) async {
     _level = normalizeLevel(level);
     _file = logFilePath.isNotEmpty ? File(logFilePath) : null;
+    _rotateChecked = false;
     if (_level == levelOff || _file == null || !startSession) return;
 
     try {
@@ -105,6 +106,7 @@ class DebugLogger {
       if (!await dir.exists()) {
         await dir.create(recursive: true);
       }
+      rotateIfNeeded();
       final exists = await _file!.exists();
       final prefix = exists ? '\n\n\n' : '';
       final ts = DateTime.now().toIso8601String();
@@ -165,8 +167,88 @@ class DebugLogger {
     }
 
     if (_level == levelOff || _file == null) return;
+    rotateIfNeeded();
     try {
       _file!.writeAsStringSync('$line\n', mode: FileMode.append, flush: false);
+    } catch (_) {}
+  }
+
+  /// Max size of one log file before it becomes `.1` (older ones `.2`, `.3` …); 0 = never split.
+  static int rotateBytes = 10 * 1024 * 1024;
+
+  /// Old parts kept after a split; the oldest goes first. 0 = keep every part.
+  static int rotateKeep = 3;
+  int _writesSinceCheck = 0;
+  bool _rotateChecked = false;
+
+  /// Limits chosen in the Log tab (same keys as Python: log_rotate_mb, log_keep_files).
+  void setRotation(int maxMb, int keep) {
+    rotateBytes = maxMb.clamp(0, 10000) * 1024 * 1024;
+    rotateKeep = keep.clamp(0, 999);
+    _rotateChecked = false;
+    _writesSinceCheck = 0;
+  }
+
+  /// Old parts `steam_idle.log.1`, `.2` … that exist, sorted by number.
+  List<File> partFiles() {
+    final f = _file;
+    if (f == null) return const [];
+    final prefix = '${f.uri.pathSegments.last}.';
+    final found = <(int, File)>[];
+    try {
+      for (final e in f.parent.listSync()) {
+        if (e is! File) continue;
+        final name = e.uri.pathSegments.last;
+        if (!name.startsWith(prefix)) continue;
+        final n = int.tryParse(name.substring(prefix.length));
+        if (n != null) found.add((n, e));
+      }
+    } catch (_) {
+      return const [];
+    }
+    found.sort((a, b) => a.$1.compareTo(b.$1));
+    return [for (final e in found) e.$2];
+  }
+
+  /// Size of the current log plus every old part, in bytes.
+  int totalBytes() {
+    var total = 0;
+    try {
+      if (_file != null && _file!.existsSync()) total += _file!.lengthSync();
+    } catch (_) {}
+    for (final part in partFiles()) {
+      try {
+        total += part.lengthSync();
+      } catch (_) {}
+    }
+    return total;
+  }
+
+  /// Keeps the log small: past [rotateBytes] the file is renamed to `.1` and a new one starts.
+  void rotateIfNeeded() {
+    final f = _file;
+    if (f == null || rotateBytes <= 0) return;
+    _writesSinceCheck++;
+    if (_rotateChecked && _writesSinceCheck < 200) return;
+    _writesSinceCheck = 0;
+    _rotateChecked = true;
+    try {
+      if (!f.existsSync() || f.lengthSync() < rotateBytes) return;
+      var highest = 0;
+      for (final part in partFiles()) {
+        final n = int.tryParse(part.path.split('.').last) ?? 0;
+        if (n > highest) highest = n;
+      }
+      for (var i = highest; i >= 1; i--) {
+        final older = File('${f.path}.$i');
+        if (!older.existsSync()) continue;
+        if (rotateKeep > 0 && i >= rotateKeep) {
+          older.deleteSync();
+        } else {
+          older.renameSync('${f.path}.${i + 1}');
+        }
+      }
+      f.renameSync('${f.path}.1');
     } catch (_) {}
   }
 
@@ -177,6 +259,17 @@ class DebugLogger {
         await _file!.writeAsString('');
       } catch (_) {}
     }
+    for (final part in partFiles()) {
+      try {
+        part.deleteSync();
+      } catch (_) {}
+    }
+  }
+
+  static String formatBytes(int bytes) {
+    if (bytes < 1024) return '$bytes B';
+    if (bytes < 1024 * 1024) return '${(bytes / 1024).toStringAsFixed(1)} KB';
+    return '${(bytes / (1024 * 1024)).toStringAsFixed(2)} MB';
   }
 
   Future<String> fileSizeLabel() async {
