@@ -4,9 +4,9 @@
 
 > ℹ️ 這是翻譯版本，以英文版本為準。
 
-一個具有圖形介面的小型 Windows 工具（Python + Tkinter），它會逐一處理**你自己的** Steam 遊戲庫，讓 Steam 為每款遊戲累計遊戲時數——而無需真正啟動遊戲。
+一個具有圖形介面、針對**你自己的** Steam 遊戲庫的一體化工具箱：累計遊戲時數、依你選擇的節奏解鎖成就（可選，預設關閉）、領取免費 Steam 套件，並提供更多 Steam 輔助功能——無需真正啟動遊戲，無需終端機，也無需手動編輯設定檔。它包含兩個獨立程式——Python/Tkinter（Windows、macOS Apple Silicon 與 Linux）與 Flutter/Dart（Windows）——以及可選的手機遙控（Android/iOS）。
 
-> ✅ **穩定正式版 v3.0.0 – Windows x64、macOS Apple Silicon (ARM64)、Linux x86_64 與 Linux ARM64。** 提供全 4 平台開箱即用安裝包（Windows `.exe`、macOS ARM64 `.dmg`、Linux `.tar.gz` + `.deb`），支援本機/API 收藏庫、遊戲時數、成就（7 種排序）、內建登入的 Free Packages 以及共用資料夾 `Documents/Steam Idle Automation`。
+> ✅ **最新版本 ([GitHub Releases](https://github.com/Rheinwolf/steam-idle-automation/releases/latest)) – Windows x64、macOS Apple Silicon (ARM64)、Linux x86_64 與 Linux ARM64。** 提供全 4 平台開箱即用安裝包（Windows `.exe`、macOS ARM64 `.dmg`、Linux `.tar.gz` + `.deb`），支援本機/API 收藏庫、遊戲時數、成就（7 種排序）、內建登入的 Free Packages 以及共用資料夾 `Documents/Steam Idle Automation`。
 
 ## 兩個獨立程式
 
@@ -25,7 +25,7 @@ Steam Idle Automation 以 **兩個獨立程式** 提供，你可以分別安裝�
 
 每個發佈都以共同的版本號包含兩個程式。每個程式自行檢查更新，只顯示自己的變更，只下載自己的 Setup。設定與進度（`文件/Steam Idle Automation`）是共用的。
 
-## 它將具備的功能
+## 功能
 
 - 透過 Steam Web API（`IPlayerService/GetOwnedGames`，包含玩過的免費遊戲）載入你的完整 Steam 遊戲庫。
 - 為每款遊戲啟動一個不可見的背景處理程序。該程序透過 `steam_api64.dll`（經由 `ctypes` 呼叫 Steamworks Flat API）以遊戲的 AppID 向 Steam 註冊，因此 Steam 會將遊戲顯示為「執行中」並累計遊戲時數。

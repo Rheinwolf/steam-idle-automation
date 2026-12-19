@@ -4,9 +4,9 @@
 
 > ℹ️ यह एक अनुवाद है। अंग्रेज़ी संस्करण ही मान्य है।
 
-ग्राफ़िकल इंटरफ़ेस (Python + Tkinter) वाला एक छोटा Windows टूल, जो **आपकी अपनी** Steam लाइब्रेरी को एक-एक करके चलाता है और Steam से हर गेम का प्लेटाइम गिनवाता है – गेम को असल में शुरू किए बिना।
+**आपकी अपनी** Steam लाइब्रेरी के लिए ग्राफ़िकल इंटरफ़ेस वाला ऑल-इन-वन टूलबॉक्स: यह प्लेटाइम जोड़ता है, आपकी चुनी गति से अचीवमेंट अनलॉक करता है (वैकल्पिक, डिफ़ॉल्ट रूप से बंद), मुफ़्त Steam पैकेज क्लेम करता है और कई अन्य Steam सहायक सुविधाएँ देता है – बिना कोई गेम वास्तव में चलाए, बिना टर्मिनल और बिना कॉन्फ़िगरेशन फ़ाइलें हाथ से बदले। यह दो स्वतंत्र प्रोग्राम के रूप में आता है – Python/Tkinter (Windows, macOS Apple Silicon और Linux) और Flutter/Dart (Windows) – साथ में एक वैकल्पिक फ़ोन रिमोट (Android/iOS)।
 
-> ✅ **स्थिर रिलीज़ v3.0.0 – Windows x64, macOS Apple Silicon (ARM64), Linux x86_64 व Linux ARM64।** सभी 4 प्लेटफ़ॉर्म के लिए तैयार पैकेज (Windows `.exe`, macOS ARM64 `.dmg`, Linux `.tar.gz` + `.deb`), लोकल/API लाइब्रेरी, प्ले-टाइम, अचीवमेंट्स (7 क्रम), मिनी-ब्राउज़र Free Packages और साझा फ़ोल्डर `Documents/Steam Idle Automation`।
+> ✅ **वर्तमान रिलीज़ ([GitHub Releases](https://github.com/Rheinwolf/steam-idle-automation/releases/latest)) – Windows x64, macOS Apple Silicon (ARM64), Linux x86_64 व Linux ARM64।** सभी 4 प्लेटफ़ॉर्म के लिए तैयार पैकेज (Windows `.exe`, macOS ARM64 `.dmg`, Linux `.tar.gz` + `.deb`), लोकल/API लाइब्रेरी, प्ले-टाइम, अचीवमेंट्स (7 क्रम), मिनी-ब्राउज़र Free Packages और साझा फ़ोल्डर `Documents/Steam Idle Automation`।
 
 ## दो स्वतंत्र प्रोग्राम
 
@@ -25,7 +25,7 @@ Steam Idle Automation **दो स्वतंत्र प्रोग्रा
 
 हर रिलीज़ में दोनों प्रोग्राम एक साझा संस्करण संख्या के साथ होते हैं। हर प्रोग्राम खुद अपडेट खोजता है, केवल अपने बदलाव दिखाता है और केवल अपना Setup डाउनलोड करता है। सेटिंग्स और प्रगति (`Documents/Steam Idle Automation`) साझा हैं।
 
-## यह क्या करेगा
+## यह क्या करता है
 
 - Steam Web API (`IPlayerService/GetOwnedGames`, खेले गए फ़्री-टू-प्ले गेम सहित) के ज़रिए आपकी पूरी Steam लाइब्रेरी लोड करता है।
 - हर गेम के लिए एक अदृश्य बैकग्राउंड प्रोसेस शुरू करता है। यह प्रोसेस `steam_api64.dll` (`ctypes` के ज़रिए Steamworks Flat API) से गेम की AppID के साथ Steam में रजिस्टर होता है, जिससे Steam गेम को "चल रहा है" दिखाता है और प्लेटाइम गिनता है।

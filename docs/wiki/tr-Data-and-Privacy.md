@@ -22,6 +22,13 @@ Varsayılan olarak **`Belgeler/Steam Idle Automation`** içinde – iki program 
 | `savegames/`, `collections_backup/` | yedekler |
 | `location.json` (kullanıcı başına) | hangi veri klasörünün etkin olduğu |
 
+## Güvenli kaydetme ve kurtarma (3.4.5)
+
+- Her dosya önce benzersiz adlı geçici bir dosyaya yazılır, kontrol edilir ve ancak ondan sonra değiştirilir. Çökme, elektrik kesintisi veya dolu disk önceki sürüme dokunmaz.
+- Her kaydetmeden önce son sağlam sürüm `<dosya>.bak` olarak saklanır (dosya başına bir kopya). Başlangıçta bir dosya bozuksa program onu `.bak` dosyasından otomatik olarak geri yükler, bozuk olanı `<dosya>.corrupt` olarak saklar ve size bildirir.
+- İki program aynı anda çalışabilir: kaydetme yalnızca gerçekten değiştirdiğiniz ayarları yazar ve diğer programın değişikliklerini korur (aynı ayar için sonraki kayıt geçerli olur). Bitmiş oyun listeleri birleştirilir, hiçbir şey kaybolmaz.
+- Kaydetme başarısız olursa (disk dolu, yazma izni yok) açık bir mesaj görürsünüz – asla kaydedilmiş gibi gösterilmez.
+
 ## Ne nereye gider
 
 - Program **yalnızca** Steam (mağaza, topluluk, Web API) ve – kullanıyorsanız – IsThereAnyDeal ve GitHub (güncelleme kontrolü) ile konuşur.

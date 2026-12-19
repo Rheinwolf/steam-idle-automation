@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'config_store.dart';
+import 'safe_store.dart';
 
 /// Clean up free licenses (#14 of the comparison checklist).
 ///
@@ -200,9 +201,11 @@ class LicenseCleanup {
       final got = await fetchPackageKinds(missing, get: get, pause: pause);
       got.forEach((id, v) => fresh[id] = {'k': v.$1, 'a': v.$2, 'ids': v.$3, 't': t});
       try {
-        await file.parent.create(recursive: true);
-        await file.writeAsString(jsonEncode({for (final e in fresh.entries) '${e.key}': e.value}));
-      } catch (_) {}
+        await SafeStore.atomicWriteJson(file.path, {for (final e in fresh.entries) '${e.key}': e.value},
+            indent: null, keepBackup: false);
+      } catch (_) {
+        // Cache only; refetched next time (logged by SafeStore).
+      }
     }
     for (final l in list) {
       final v = fresh[l.packageId];

@@ -26,6 +26,7 @@ from pathlib import Path
 from typing import Optional
 
 from . import config as cfg
+from . import safe_store
 
 FLAG = "--autostart"
 MODES = ("playtime", "achievements")
@@ -178,9 +179,11 @@ def _write_modes(modes: list[str]) -> None:
     path = _resume_file()
     try:
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps({"modes": [m for m in MODES if m in modes]}, separators=(",", ":")), encoding="utf-8")
+        data = {"modes": [m for m in MODES if m in modes]}
+        # Exact compact format shared with the Flutter app (no trailing newline).
+        safe_store.atomic_write_json(path, data, text=json.dumps(data, separators=(",", ":")), keep_backup=False)
     except OSError:
-        pass
+        pass  # resume after restart just does not happen; logged by safe_store
 
 
 def mark_running(mode: str) -> None:

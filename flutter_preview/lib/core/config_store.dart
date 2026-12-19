@@ -3,7 +3,9 @@ import 'dart:io';
 
 import 'collections_tidy.dart';
 import 'credential_store.dart';
+import 'debug_log.dart';
 import 'price_target.dart';
+import 'safe_store.dart';
 
 /// Shared settings & progress store 100 % compatible with v1.x's
 /// `Documents/Steam Idle Automation/config.json` (+ all new Flutter/Dart v2.2 settings).
@@ -432,10 +434,10 @@ class ConfigStore {
   }
 
   static Future<void> saveStorageChoice(String mode, String customDir) async {
-    final f = File(locationPointerFile());
-    await f.parent.create(recursive: true);
-    await f.writeAsString(
-      '${const JsonEncoder.withIndent('  ').convert({'mode': mode, 'custom_dir': customDir.trim()})}\n',
+    await SafeStore.atomicWriteJson(
+      locationPointerFile(),
+      {'mode': mode, 'custom_dir': customDir.trim()},
+      keepBackup: false,
     );
   }
 
@@ -473,7 +475,25 @@ class ConfigStore {
     return copied;
   }
 
-  static Future<LoadedUserState> loadReadOnly({String? overrideDir}) async {
+  /// Last problem of a save (shown by the UI); `null` after a successful save.
+  static String? lastSaveError;
+
+  /// Called after a save failed (the UI shows a message). Never called on success.
+  static void Function(String file, Object error)? onSaveError;
+
+  static void _reportSaveError(String file, Object error) {
+    lastSaveError = '$file: ${error.runtimeType}';
+    DebugLogger.instance.error('config', 'Saving $file failed: $error');
+    try {
+      onSaveError?.call(file, error);
+    } catch (_) {
+      // The UI callback must never turn a logged save error into a crash.
+    }
+  }
+
+  /// [asBaseline]: the caller fills the settings form from this result, so the values
+  /// become the base of the three-way merge on the next [savePatch] (see SafeStore).
+  static Future<LoadedUserState> loadReadOnly({String? overrideDir, bool asBaseline = false}) async {
     final dirPath = (overrideDir != null && overrideDir.isNotEmpty)
         ? overrideDir
         : activeDataDir();
@@ -482,10 +502,12 @@ class ConfigStore {
     final achDoneFile = File('$dirPath${Platform.pathSeparator}achievements_done.json');
 
     var config = AppConfig(dataDirPath: dirPath);
-    if (dirPath.isNotEmpty && await cfgFile.exists()) {
+    if (dirPath.isNotEmpty) {
       try {
-        final raw = jsonDecode(await cfgFile.readAsString());
+        // Damaged/empty config.json -> kept as config.json.corrupt, last good .bak used.
+        final raw = await SafeStore.readJson(cfgFile.path, expect: (v) => v is Map);
         if (raw is Map<String, dynamic>) {
+          if (asBaseline) SafeStore.remember(cfgFile.path, raw);
           // Windows: cookies live in the Credential Manager (v3.0.7); move
           // plain-text cookies of an older config.json there.
           if (CredentialStore.applyOnLoad(raw)) {
@@ -493,8 +515,11 @@ class ConfigStore {
               ..['free_sessionid'] = ''
               ..['free_steam_login_secure'] = '';
             try {
-              await cfgFile.writeAsString('${const JsonEncoder.withIndent('  ').convert(blanked)}\n');
-            } catch (_) {}
+              await SafeStore.withLock(cfgFile.path, () => SafeStore.atomicWriteJson(cfgFile.path, blanked));
+            } catch (e) {
+              // Cookies stay in the file until the next successful save; logged, not hidden.
+              DebugLogger.instance.warn('config', 'Could not blank cookies in config.json: ${e.runtimeType}');
+            }
           }
           final excl = _parseIntList(raw['excluded']).toSet();
           final extra = _parseIntList(raw['extra_appids']);
@@ -622,11 +647,13 @@ class ConfigStore {
             dataDirPath: dirPath,
           );
         }
-      } catch (_) {}
+      } catch (e) {
+        DebugLogger.instance.error('config', 'config.json could not be applied: ${e.runtimeType}: $e');
+      }
     }
 
-    final doneIds = await _readIdSet(doneFile);
-    final achDoneIds = await _readIdSet(achDoneFile);
+    final doneIds = await _readIdSet(doneFile, asBaseline: asBaseline);
+    final achDoneIds = await _readIdSet(achDoneFile, asBaseline: asBaseline);
     return LoadedUserState(
       config: config,
       doneAppIds: doneIds,
@@ -640,47 +667,46 @@ class ConfigStore {
     return 'owned';
   }
 
-  /// Merge-safe update of `config.json`. Preserves every existing v1.x key.
+  /// Merge-safe update of `config.json` (lock + re-read + three-way merge + atomic
+  /// write, shared with the Python app). Preserves every key this app does not know.
+  /// Returns `false` (and reports via [onSaveError]) when the file could not be written;
+  /// the previous file stays intact then.
   static Future<bool> savePatch(Map<String, dynamic> patch, {String? customDir}) async {
     final dirPath = (customDir != null && customDir.isNotEmpty)
         ? customDir
         : activeDataDir();
     if (dirPath.isEmpty) return false;
+    final cfgPath = '$dirPath${Platform.pathSeparator}config.json';
     try {
-      final dir = Directory(dirPath);
-      if (!await dir.exists()) {
-        await dir.create(recursive: true);
-      }
-      final cfgFile = File('$dirPath${Platform.pathSeparator}config.json');
-      final existing = <String, dynamic>{};
-      if (await cfgFile.exists()) {
-        final decoded = jsonDecode(await cfgFile.readAsString());
-        if (decoded is Map<String, dynamic>) {
-          existing.addAll(decoded);
-        }
-      }
       final safePatch = Map<String, dynamic>.from(patch);
       CredentialStore.applyOnSave(safePatch);
-      existing.addAll(safePatch);
-      const encoder = JsonEncoder.withIndent('  ');
-      await cfgFile.writeAsString('${encoder.convert(existing)}\n');
+      await SafeStore.saveJsonMerged(cfgPath, safePatch);
+      lastSaveError = null;
       return true;
-    } catch (_) {
+    } catch (e) {
+      _reportSaveError('config.json', e);
       return false;
     }
   }
 
-  static Future<void> saveIdSet(String filename, Set<int> ids, {String? customDir}) async {
+  /// Saves a done list, merged with additions/removals the Python app made meanwhile.
+  static Future<bool> saveIdSet(String filename, Set<int> ids, {String? customDir}) async {
     final dirPath =
         (customDir != null && customDir.isNotEmpty) ? customDir : activeDataDir();
-    if (dirPath.isEmpty) return;
+    if (dirPath.isEmpty) return false;
     try {
-      final dir = Directory(dirPath);
-      if (!await dir.exists()) await dir.create(recursive: true);
-      final file = File('$dirPath${Platform.pathSeparator}$filename');
-      final sorted = ids.toList()..sort();
-      await file.writeAsString('${const JsonEncoder.withIndent('  ').convert(sorted)}\n');
-    } catch (_) {}
+      final merged = await SafeStore.saveIdSetMerged('$dirPath${Platform.pathSeparator}$filename', ids);
+      // Adopt games the other app finished (or reset) meanwhile.
+      if (merged.length != ids.length || !merged.every(ids.contains)) {
+        ids
+          ..clear()
+          ..addAll(merged);
+      }
+      return true;
+    } catch (e) {
+      _reportSaveError(filename, e);
+      return false;
+    }
   }
 
   static List<int> parseIdListText(String raw) {
@@ -704,18 +730,16 @@ class ConfigStore {
     return out;
   }
 
-  static Future<Set<int>> _readIdSet(File file) async {
+  static Future<Set<int>> _readIdSet(File file, {bool asBaseline = false}) async {
     final out = <int>{};
-    if (!await file.exists()) return out;
-    try {
-      final raw = jsonDecode(await file.readAsString());
-      if (raw is List) {
-        for (final v in raw) {
-          final id = int.tryParse(v.toString());
-          if (id != null) out.add(id);
-        }
+    final raw = await SafeStore.readJson(file.path, fallback: const [], expect: (v) => v is List);
+    if (raw is List) {
+      for (final v in raw) {
+        final id = int.tryParse(v.toString());
+        if (id != null) out.add(id);
       }
-    } catch (_) {}
+    }
+    if (asBaseline) SafeStore.remember(file.path, out.toList()..sort());
     return out;
   }
 

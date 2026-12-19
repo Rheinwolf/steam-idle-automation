@@ -4,6 +4,19 @@
 
 Beide programma's delen één versienummer en verschijnen in dezelfde release. Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [3.4.5] – 2026-12-19
+
+### Opgelost – Crashbestendig opslaan, beide programma's tegelijk
+- **Geen verloren of half geschreven bestanden meer:** elk gegevensbestand (instellingen, voltooide spellen, geschiedenis van gratis pakketten, caches, certificaat van de afstandsbediening …) wordt naar een tijdelijk bestand met unieke naam geschreven, gecontroleerd en pas dan omgewisseld. Een crash, stroomuitval of volle schijf laat de vorige versie staan.
+- **Automatisch herstel:** de laatste goede versie blijft als `<bestand>.bak`. Een beschadigd bestand wordt bij het starten daaruit hersteld, het beschadigde blijft als `<bestand>.corrupt`, en het programma laat het je weten.
+- **Python en Flutter tegelijk:** bij opslaan worden alleen de gewijzigde instellingen geschreven en blijft behouden wat het andere programma intussen wijzigde (zelfde instelling: de latere opslag wint); lijsten met voltooide spellen worden samengevoegd.
+- **Mislukt opslaan wordt getoond:** een volle schijf of ontbrekende schrijfrechten geven nu een duidelijke melding in plaats van stil te mislukken.
+- **Meer geheimen verborgen in het logboek:** token en koppelcode van de afstandsbediening en de IsThereAnyDeal-sleutel worden ook gemaskeerd.
+- **Release alleen met groene tests:** een release wordt pas gebouwd als alle Python- en Flutter-tests geslaagd zijn.
+- **Documentatie:** inleiding, banner en koppen van de README gecorrigeerd in alle 17 talen; de wikipagina *Gegevens en privacy* legt veilig opslaan uit.
+- **Afstandsbediening:** te grote opdrachten worden geweigerd voordat ze volledig gelezen zijn, net als in het Python-programma.
+- **Tests:** 20 nieuwe tests (`safe_store_test.dart` met een echte heen-en-terug met het Python-programma, `remote_limits_test.dart`), 202 in totaal.
+
 ## [3.4.4] – 2026-12-19
 
 ### Gewijzigd – Design Alpha: lijst van gekopieerde bestanden in plaats van de draaier

@@ -31,10 +31,13 @@ cd flutter_preview && flutter test
 - 공통 버전 번호 하나를 `VERSION`, `src/steam_idle/__init__.py`, `flutter_preview/pubspec.yaml`, `mobile/pubspec.yaml`, `flutter_preview/lib/main.dart`의 `kAppVersion`, `mobile/lib/version.dart`에. 두 자리 부분은 절대 금지(2.10.0 불가). 작은 변경 = 패치 단계.
 - 버전마다: `CHANGELOG-Python.md`, `CHANGELOG-Flutter.md`(휴대폰 앱이 바뀌었으면 `CHANGELOG-Mobile.md`도)에 항목을 추가하고 16개 번역도.
 - 저장소는 **SHA-256 객체 ID**를 씁니다: `actions/checkout`이 동작하지 않아 워크플로는 `git init --object-format=sha256`을 사용합니다.
+- 데이터 파일은 반드시 **safe_store**(`src/steam_idle/safe_store.py` / `flutter_preview/lib/core/safe_store.dart`)로만 저장합니다: 고유한 임시 파일, 검사, `.bak`, 잠금, 두 프로그램이 저장할 때의 병합. 두 앱 공용 테스트 데이터: `tests/fixtures/shared/`.
 
 ## 릴리스
 
 `main`에 push할 때마다 릴리스 `v<VERSION>` 하나를 빌드합니다: 두 프로그램의 Windows Setup/Portable + Combo Setup, macOS `.dmg`/Portable, Linux `.AppImage`/`.tar.gz`/`.deb`(x86_64 + arm64), Android `.apk`, 서명 없는 iOS `.ipa`, 소스 ZIP, GHCR Docker 패키지.
+
+릴리스는 `verify` 작업(모든 Python·Flutter 테스트와 `flutter analyze`)이 통과한 뒤에만 빌드됩니다.
 
 ## 이 위키를 최신으로 유지하기
 

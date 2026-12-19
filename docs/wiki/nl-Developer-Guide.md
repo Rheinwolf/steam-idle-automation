@@ -31,10 +31,13 @@ De worker geeft `STATUS starting|achievements|running|finished|stopped|error`; e
 - Eén gedeeld versienummer in `VERSION`, `src/steam_idle/__init__.py`, `flutter_preview/pubspec.yaml`, `mobile/pubspec.yaml`, `kAppVersion` in `flutter_preview/lib/main.dart` en `mobile/lib/version.dart`. Nooit tweecijferige delen (geen 2.10.0); kleine dingen = patchstap.
 - Elke versie: items in `CHANGELOG-Python.md`, `CHANGELOG-Flutter.md` (en `CHANGELOG-Mobile.md` als de telefoon-app verandert) plus hun 16 vertalingen.
 - De repository gebruikt **SHA-256-object-ID's**: `actions/checkout` werkt niet, de workflows gebruiken `git init --object-format=sha256`.
+- Sla gegevensbestanden alleen op via **safe_store** (`src/steam_idle/safe_store.py` / `flutter_preview/lib/core/safe_store.dart`): uniek tijdelijk bestand, controle, `.bak`, vergrendeling en samenvoegen als beide programma's opslaan. Gedeelde testgegevens voor beide apps: `tests/fixtures/shared/`.
 
 ## Release
 
 Elke push naar `main` bouwt één release `v<VERSION>`: Windows-setup/portable voor beide programma's + Combo-setup, macOS `.dmg`/portable, Linux `.AppImage`/`.tar.gz`/`.deb` (x86_64 + arm64), Android-`.apk`, niet-ondertekende iOS-`.ipa`, broncode-ZIP en een GHCR-Docker-pakket.
+
+Een release wordt pas gebouwd als de job `verify` (alle Python- en Flutter-tests plus `flutter analyze`) geslaagd is.
 
 ## Deze wiki actueel houden
 

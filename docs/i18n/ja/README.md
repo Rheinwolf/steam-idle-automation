@@ -4,9 +4,9 @@
 
 > ℹ️ これは翻訳です。英語版が正式なものとなります。
 
-**ご自身の** Steam ライブラリを順番に処理し、実際にゲームを起動することなく、各ゲームのプレイ時間を Steam にカウントさせる、GUI 付きの小さな Windows ツール（Python + Tkinter）です。
+**ご自身の** Steam ライブラリのための、GUI 付きオールインワン・ツールボックスです。プレイ時間を積み上げ、実績を好みのペースで解除し（任意・初期設定はオフ）、無料の Steam パッケージを受け取り、ほかにも多数の Steam 補助機能を備えています。ゲームを実際に起動することも、ターミナルを使うことも、設定ファイルを手で編集することもありません。2 つの独立したプログラム（Python/Tkinter：Windows・macOS Apple Silicon・Linux、Flutter/Dart：Windows）と、任意のスマホ用リモコン（Android/iOS）があります。
 
-> ✅ **安定版リリース v3.0.0 – Windows x64 / macOS Apple Silicon (ARM64) / Linux x86_64・ARM64。** 4 プラットフォーム向けネイティブパッケージ（Windows `.exe`、macOS ARM64 `.dmg`、Linux `.tar.gz` + `.deb`）、ローカル/Web API ライブラリ、プレイ時間・実績（7 種の並び順）・Free Packages 自動化と共有データフォルダ `Documents/Steam Idle Automation` に対応。
+> ✅ **最新リリース ([GitHub Releases](https://github.com/Rheinwolf/steam-idle-automation/releases/latest)) – Windows x64 / macOS Apple Silicon (ARM64) / Linux x86_64・ARM64。** 4 プラットフォーム向けネイティブパッケージ（Windows `.exe`、macOS ARM64 `.dmg`、Linux `.tar.gz` + `.deb`）、ローカル/Web API ライブラリ、プレイ時間・実績（7 種の並び順）・Free Packages 自動化と共有データフォルダ `Documents/Steam Idle Automation` に対応。
 
 ## 2つの独立したプログラム
 
@@ -25,7 +25,7 @@ Steam Idle Automation は **2つの独立したプログラム** として提供
 
 各リリースには共通のバージョン番号で両方のプログラムが含まれます。各プログラムは自分で更新を確認し、自分の変更点だけを表示し、自分の Setup だけをダウンロードします。設定と進捗（`ドキュメント/Steam Idle Automation`）は共有されます。
 
-## できるようになること
+## できること
 
 - Steam Web API（`IPlayerService/GetOwnedGames`、プレイ済みの基本プレイ無料ゲームを含む）を使って Steam ライブラリ全体を読み込みます。
 - ゲームごとに非表示のバックグラウンドプロセスを起動します。このプロセスは `steam_api64.dll`（`ctypes` 経由の Steamworks Flat API）を通じてゲームの AppID で Steam に登録されるため、Steam はゲームを「プレイ中」と表示し、プレイ時間をカウントします。

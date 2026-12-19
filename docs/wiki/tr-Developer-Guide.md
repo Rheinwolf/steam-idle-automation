@@ -31,10 +31,13 @@ Worker `STATUS starting|achievements|running|finished|stopped|error` yazdırır;
 - `VERSION`, `src/steam_idle/__init__.py`, `flutter_preview/pubspec.yaml`, `mobile/pubspec.yaml`, `flutter_preview/lib/main.dart` içindeki `kAppVersion` ve `mobile/lib/version.dart` içinde tek ortak sürüm numarası. Asla iki haneli parçalar yok (2.10.0 yok); küçük şeyler = yama adımı.
 - Her sürüm: `CHANGELOG-Python.md`, `CHANGELOG-Flutter.md` (ve telefon uygulaması değiştiyse `CHANGELOG-Mobile.md`) kayıtları artı 16 çevirisi.
 - Depo **SHA-256 nesne kimlikleri** kullanır: `actions/checkout` çalışmaz, iş akışları `git init --object-format=sha256` kullanır.
+- Veri dosyalarını yalnızca **safe_store** üzerinden kaydedin (`src/steam_idle/safe_store.py` / `flutter_preview/lib/core/safe_store.dart`): benzersiz geçici dosya, kontrol, `.bak`, kilit ve iki program kaydettiğinde birleştirme. İki uygulama için ortak test verileri: `tests/fixtures/shared/`.
 
 ## Sürüm
 
 `main`'e her push tek bir `v<VERSION>` sürümü derler: iki program için Windows Setup/Portable + Combo Setup, macOS `.dmg`/Portable, Linux `.AppImage`/`.tar.gz`/`.deb` (x86_64 + arm64), Android `.apk`, imzasız iOS `.ipa`, kaynak ZIP ve bir GHCR Docker paketi.
+
+Bir sürüm ancak `verify` işi (tüm Python ve Flutter testleri ile `flutter analyze`) başarılı olduktan sonra derlenir.
 
 ## Bu wiki'yi güncel tutmak
 

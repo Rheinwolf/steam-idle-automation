@@ -11,7 +11,7 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Iterable, Optional
 
-from . import credstore
+from . import credstore, safe_store
 from .debug_log import (LOG_ALL, LOG_IMPORTANT, LOG_LEVELS, LOG_OFF, clamp_rotate_keep, clamp_rotate_mb,
                         normalize_log_level)
 
@@ -461,10 +461,8 @@ def parse_excluded(text: str) -> list[int]:
 
 
 def _write_json(path: Path, data) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_suffix(path.suffix + ".tmp")
-    tmp.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
-    os.replace(tmp, path)
+    """Crash-safe write (unique temp file, fsync, validate, one rolling .bak) – see safe_store."""
+    safe_store.atomic_write_json(Path(path), data)
 
 
 FREE_WINDOW_LIMIT_MAX = 200
@@ -489,9 +487,10 @@ def _migrate_free_window(settings: Settings, data: dict) -> None:
 def load_settings(path: Optional[Path] = None) -> Settings:
     target = CONFIG_FILE if path is None else Path(path)
     settings = Settings()
-    try:
-        data = json.loads(target.read_text(encoding="utf-8"))
-    except (OSError, ValueError):
+    # Damaged/empty file: kept as config.json.corrupt and the last good config.json.bak is used.
+    data = safe_store.read_json(target, default=None, expect=dict)
+    if data is None:
+        safe_store.remember(target, asdict(settings))
         return settings
     for key, value in data.items():
         if hasattr(settings, key):
@@ -590,7 +589,15 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     settings.log_keep_files = clamp_rotate_keep(settings.log_keep_files)
     settings.excluded = [int(x) for x in settings.excluded]
     settings.extra_appids = [int(x) for x in settings.extra_appids]
+    # What this process now believes is in the file: the base of the three-way merge on save,
+    # so settings changed meanwhile by the Flutter app (or another window) are not overwritten.
+    safe_store.remember(target, asdict(settings))
     return settings
+
+
+def settings_load_status(path: Optional[Path] = None) -> str:
+    """``ok`` / ``missing`` / ``recovered`` (backup used) / ``corrupt`` for the last load of config.json."""
+    return safe_store.last_status(CONFIG_FILE if path is None else Path(path))
 
 
 _VIEW_SORTS = ("achievements_desc", "achievements_asc", "name_asc", "name_desc",
@@ -612,25 +619,35 @@ def _migrate_free_sort(settings: Settings, data: dict) -> None:
 
 
 def save_settings(settings: Settings, path: Optional[Path] = None) -> None:
+    """Save the settings without losing changes made elsewhere in the meantime.
+
+    Under a lock shared with the Flutter app, the file is re-read and merged three-way:
+    keys this app knows but did not change keep the value now on disk, keys only the other app
+    knows are kept, keys changed here win. Raises :class:`safe_store.StoreError` when the file
+    could not be written (the previous file stays intact).
+    """
     target = CONFIG_FILE if path is None else Path(path)
-    # Keep keys this app does not know (e.g. written by the Flutter app) instead of dropping them.
-    try:
-        existing = json.loads(target.read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        existing = {}
-    data = dict(existing) if isinstance(existing, dict) else {}
-    data.update(asdict(settings))
+    ours = asdict(settings)
+    blank_cookies = False
     if not settings.free_save_cookies:
         # Keep Steam web cookies strictly in RAM unless the user explicitly opted into disk storage.
-        data["free_sessionid"] = ""
-        data["free_steam_login_secure"] = ""
+        blank_cookies = True
         if credstore.available() and credstore.load_cookies() != ("", ""):
             credstore.clear_cookies()
     elif credstore.save_cookies(settings.free_sessionid, settings.free_steam_login_secure):
         # Windows: the cookies live in the Credential Manager, never in the file.
-        data["free_sessionid"] = ""
-        data["free_steam_login_secure"] = ""
-    _write_json(target, data)
+        blank_cookies = True
+    if blank_cookies:
+        ours["free_sessionid"] = ""
+        ours["free_steam_login_secure"] = ""
+
+    def _never_cookies(merged: dict) -> dict:
+        if blank_cookies:
+            merged["free_sessionid"] = ""
+            merged["free_steam_login_secure"] = ""
+        return merged
+
+    safe_store.save_json_merged(target, ours, transform=_never_cookies)
 
 
 def _apply_credential_store(settings: Settings, data: dict, target: Path) -> None:
@@ -646,8 +663,9 @@ def _apply_credential_store(settings: Settings, data: dict, target: Path) -> Non
             data["free_steam_login_secure"] = ""
             try:
                 _write_json(target, data)
-            except OSError:
-                pass
+            except OSError as exc:  # cookies stay in the file until the next successful save
+                from .debug_log import dlog_warn
+                dlog_warn("config", f"Could not blank cookies in {target.name}: {exc.__class__.__name__}")
         return
     sid, sec = credstore.load_cookies()
     if sid or sec:
@@ -657,11 +675,20 @@ def _apply_credential_store(settings: Settings, data: dict, target: Path) -> Non
 
 def load_done(path: Optional[Path] = None) -> set[int]:
     target = DONE_FILE if path is None else Path(path)
+    raw = safe_store.read_json(target, default=[], expect=list)
     try:
-        return {int(x) for x in json.loads(target.read_text(encoding="utf-8"))}
-    except (OSError, ValueError, TypeError):
-        return set()
+        ids = {int(x) for x in raw}
+    except (TypeError, ValueError):
+        ids = set()
+    safe_store.remember(target, sorted(ids))
+    return ids
 
 
 def save_done(done: set[int], path: Optional[Path] = None) -> None:
-    _write_json(DONE_FILE if path is None else Path(path), sorted(done))
+    """Merge our additions/removals into the list on disk (the other app may have added games)."""
+    target = DONE_FILE if path is None else Path(path)
+    merged = safe_store.save_id_set_merged(target, done)
+    # Adopt the merged state (entries the other app finished or reset meanwhile).
+    if set(merged) != done:
+        done.intersection_update(merged)
+        done.update(merged)

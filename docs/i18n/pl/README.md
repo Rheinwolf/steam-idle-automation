@@ -4,9 +4,9 @@
 
 > ℹ️ To jest tłumaczenie. Wiążąca jest wersja angielska.
 
-Małe narzędzie dla Windows z interfejsem graficznym (Python + Tkinter), które przechodzi przez **Twoją własną** bibliotekę Steam i sprawia, że Steam nalicza czas gry dla każdej gry – bez faktycznego uruchamiania gry.
+Zestaw narzędzi „wszystko w jednym” z interfejsem graficznym dla **Twojej własnej** biblioteki Steam: nalicza czas gry, odblokowuje osiągnięcia w wybranym tempie (opcjonalnie, domyślnie wyłączone), odbiera darmowe pakiety Steam i oferuje wiele innych pomocników Steam – bez faktycznego uruchamiania gier, bez terminala i bez ręcznej edycji plików konfiguracyjnych. Dostępny jako dwa niezależne programy – Python/Tkinter (Windows, macOS Apple Silicon i Linux) oraz Flutter/Dart (Windows) – plus opcjonalny pilot w telefonie (Android/iOS).
 
-> ✅ **Stabilne wydanie v3.0.0 – Windows x64, macOS Apple Silicon (ARM64), Linux x86_64 i Linux ARM64.** Gotowe pakiety na wszystkie 4 platformy (Windows `.exe`, macOS ARM64 `.dmg`, Linux `.tar.gz` + `.deb`), biblioteka lokalna/API, czas gry, osiągnięcia (7 trybów kolejności), Free Packages z mini-przeglądarką i wspólny folder `Documents/Steam Idle Automation`.
+> ✅ **Aktualne wydanie ([GitHub Releases](https://github.com/Rheinwolf/steam-idle-automation/releases/latest)) – Windows x64, macOS Apple Silicon (ARM64), Linux x86_64 i Linux ARM64.** Gotowe pakiety na wszystkie 4 platformy (Windows `.exe`, macOS ARM64 `.dmg`, Linux `.tar.gz` + `.deb`), biblioteka lokalna/API, czas gry, osiągnięcia (7 trybów kolejności), Free Packages z mini-przeglądarką i wspólny folder `Documents/Steam Idle Automation`.
 
 ## Dwa niezależne programy
 
@@ -25,7 +25,7 @@ Steam Idle Automation to **dwa niezależne programy**, które możesz instalowa�
 
 Każde wydanie zawiera oba programy ze wspólnym numerem wersji. Każdy program sam szuka aktualizacji, pokazuje tylko swoje zmiany i pobiera tylko własny Setup. Ustawienia i postęp (`Dokumenty/Steam Idle Automation`) są wspólne.
 
-## Co będzie robić
+## Co robi
 
 - Wczytuje całą Twoją bibliotekę Steam przez Steam Web API (`IPlayerService/GetOwnedGames`, łącznie z uruchamianymi grami free-to-play).
 - Dla każdej gry uruchamia niewidoczny proces w tle. Proces rejestruje się w Steam z AppID gry przez `steam_api64.dll` (Steamworks Flat API przez `ctypes`), dzięki czemu Steam pokazuje grę jako „uruchomioną” i nalicza czas gry.

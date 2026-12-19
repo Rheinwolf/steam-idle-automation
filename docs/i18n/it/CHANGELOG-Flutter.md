@@ -4,6 +4,19 @@
 
 Entrambi i programmi condividono lo stesso numero di versione e vengono pubblicati insieme. Una versione assente qui non contiene modifiche a questo programma.
 
+## [3.4.5] – 2026-12-19
+
+### Corretto – Salvataggio a prova di crash, entrambi i programmi insieme
+- **Niente più file persi o scritti a metà:** ogni file di dati (impostazioni, giochi completati, cronologia dei pacchetti gratuiti, cache, certificato del telecomando …) viene scritto in un file temporaneo con nome univoco, verificato e solo allora sostituito. Un crash, un blackout o un disco pieno mantengono la versione precedente.
+- **Riparazione automatica:** l'ultima versione valida resta come `<file>.bak`. Un file danneggiato viene ripristinato all'avvio, quello danneggiato resta come `<file>.corrupt` e il programma te lo segnala.
+- **Python e Flutter insieme:** il salvataggio scrive solo le impostazioni cambiate e conserva ciò che l'altro programma ha modificato nel frattempo (stessa impostazione: vince il salvataggio più recente); gli elenchi dei giochi completati vengono uniti.
+- **I salvataggi falliti vengono mostrati:** disco pieno o permessi di scrittura mancanti producono ora un messaggio chiaro invece di un errore silenzioso.
+- **Più segreti nascosti nel log:** anche il token e il codice di abbinamento del telecomando e la chiave IsThereAnyDeal vengono mascherati.
+- **Release solo con test verdi:** una release viene costruita solo dopo che tutti i test Python e Flutter sono stati superati.
+- **Documentazione:** introduzione, banner e titoli del README corretti in tutte le 17 lingue; la pagina wiki *Dati e privacy* spiega il salvataggio sicuro.
+- **Telecomando:** i comandi troppo grandi vengono rifiutati prima di essere letti per intero, come nel programma Python.
+- **Test:** 20 nuovi test (`safe_store_test.dart` con un vero andata e ritorno con il programma Python, `remote_limits_test.dart`), 202 in totale.
+
 ## [3.4.4] – 2026-12-19
 
 ### Modificato – Design Alpha: elenco dei file copiati al posto dell'animazione

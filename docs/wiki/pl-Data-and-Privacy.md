@@ -22,6 +22,13 @@ Domyślnie w **`Dokumenty/Steam Idle Automation`** – wspólnie dla obu program
 | `savegames/`, `collections_backup/` | kopie zapasowe |
 | `location.json` (na użytkownika) | który folder danych jest aktywny |
 
+## Bezpieczny zapis i odzyskiwanie (3.4.5)
+
+- Każdy plik jest najpierw zapisywany do pliku tymczasowego o unikalnej nazwie, sprawdzany i dopiero wtedy podmieniany. Awaria, zanik prądu czy pełny dysk pozostawiają poprzednią wersję nietkniętą.
+- Przed każdym zapisem ostatnia dobra wersja zostaje jako `<plik>.bak` (jedna kopia na plik). Jeśli przy starcie plik jest uszkodzony, program automatycznie przywraca go z `.bak`, zachowuje uszkodzony jako `<plik>.corrupt` i informuje o tym.
+- Oba programy mogą działać jednocześnie: zapis obejmuje tylko ustawienia, które naprawdę zmieniłeś, a zmiany drugiego programu zostają zachowane (przy tym samym ustawieniu wygrywa późniejszy zapis). Listy ukończonych gier są scalane, nic nie ginie.
+- Jeśli zapis się nie powiedzie (pełny dysk, brak uprawnień), pojawi się jasny komunikat – nigdy nie jest to pokazywane jako zapisane.
+
 ## Co trafia dokąd
 
 - Program rozmawia **tylko** ze Steam (sklep, społeczność, Web API) oraz – jeśli z nich korzystasz – z IsThereAnyDeal i GitHubem (sprawdzanie aktualizacji).
