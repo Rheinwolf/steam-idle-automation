@@ -4,6 +4,13 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [3.0.7] – 2026-12-19
+
+### Security – Steam login cookies in the Windows Credential Manager
+- **No more cookies in plain text:** on Windows the two Steam cookies for Free Packages (`sessionid`, `steamLoginSecure`) now live in the Windows Credential Manager (*Control Panel › Credential Manager › Windows Credentials*, entry `SteamIdleAutomation/FreePackagesCookies`), encrypted with your Windows login. `config.json` only keeps empty fields, so a copied or synced data folder no longer carries your Steam login.
+- **Moved automatically:** cookies an older version left in `config.json` are moved there at the next start and removed from the file. Both programs share the entry, so logging in once is enough. Switching *Save cookies* off deletes it. macOS and Linux keep the old behaviour for now.
+- **Tests:** 7 new tests (`test_credstore.py`), 259 in total.
+
 ## [3.0.6] – 2026-12-19
 
 ### Added – Protected achievements and refund protection

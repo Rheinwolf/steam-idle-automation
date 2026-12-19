@@ -299,6 +299,7 @@ const Map<String, String> enTexts = {
   'Pipeline: Spielzeit': 'Pipeline: playtime',
   'Pipeline: Endlos-Schleife': 'Pipeline: endless loop',
   'Cookies in config.json speichern': 'Save cookies in config.json',
+  'Cookies speichern (Windows-Anmeldeinformationsverwaltung)': 'Save cookies (Windows Credential Manager)',
   'sessionid Cookie (via Mini-Browser)': 'sessionid cookie (via mini browser)',
   'steamLoginSecure Cookie (via Mini-Browser)': 'steamLoginSecure cookie (via mini browser)',
   'Mini-Browser läuft…': 'Mini browser running…',

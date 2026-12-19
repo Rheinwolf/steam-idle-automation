@@ -97,6 +97,37 @@ jobs:
           flutter analyze --no-fatal-infos
           flutter test
 
+  credential-store-windows:
+    name: Credential Manager self test (windows-x64, Dart)
+    runs-on: windows-latest
+    steps:
+      # SHA-256 repository: actions/checkout is not supported, use plain git.
+      - name: Check out (SHA-256 repository)
+        shell: bash
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth 1 origin "$GITHUB_REF"
+          git checkout -q FETCH_HEAD
+
+      - name: Set up Dart (stable)
+        uses: dart-lang/setup-dart@v1
+        with:
+          sdk: stable
+
+      - name: Write, read and delete a real Credential Manager entry
+        shell: bash
+        run: |
+          # Plain script outside the Flutter package (the store uses only dart:ffi).
+          W="$RUNNER_TEMP/credtest"
+          mkdir -p "$W/tool" "$W/lib/core"
+          cp flutter_preview/tool/credstore_selftest.dart "$W/tool/"
+          cp flutter_preview/lib/core/credential_store.dart "$W/lib/core/"
+          cd "$W"
+          dart run tool/credstore_selftest.dart
+
   combo-setup:
     name: Setups dry run – single + combo, install + update (windows-x64)
     runs-on: windows-latest

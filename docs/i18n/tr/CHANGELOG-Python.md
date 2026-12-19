@@ -4,6 +4,13 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [3.0.7] – 2026-12-19
+
+### Güvenlik – Steam oturum çerezleri Windows Kimlik Bilgileri Yöneticisi'nde
+- **Artık düz metin çerez yok:** Windows'ta Free Packages için iki Steam çerezi (`sessionid`, `steamLoginSecure`) artık Windows Kimlik Bilgileri Yöneticisi'nde (*Denetim Masası › Kimlik Bilgileri Yöneticisi › Windows Kimlik Bilgileri*, kayıt `SteamIdleAutomation/FreePackagesCookies`) Windows oturumunla şifrelenmiş olarak durur. `config.json` yalnızca boş alanlar tutar; kopyalanan veya eşitlenen bir veri klasörü artık Steam oturumunu taşımaz.
+- **Otomatik taşınır:** eski bir sürümün `config.json` içinde bıraktığı çerezler bir sonraki açılışta oraya taşınır ve dosyadan silinir. İki program aynı kaydı paylaşır, bir kez giriş yapmak yeter. *Çerezleri kaydet* kapatılınca kayıt silinir. macOS ve Linux şimdilik eskisi gibi çalışır.
+- **Testler:** 7 yeni test (`test_credstore.py`), toplam 259.
+
 ## [3.0.6] – 2026-12-19
 
 ### Eklendi – Korumalı başarımlar ve iade koruması

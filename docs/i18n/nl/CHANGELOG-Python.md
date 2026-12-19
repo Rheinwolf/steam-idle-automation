@@ -4,6 +4,13 @@
 
 Beide programma's delen één versienummer en verschijnen in dezelfde release. Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [3.0.7] – 2026-12-19
+
+### Beveiliging – Steam-inlogcookies in Windows Referentiebeheer
+- **Geen cookies meer als platte tekst:** op Windows staan de twee Steam-cookies voor Free Packages (`sessionid`, `steamLoginSecure`) nu in Windows Referentiebeheer (*Configuratiescherm › Referentiebeheer › Windows-referenties*, item `SteamIdleAutomation/FreePackagesCookies`), versleuteld met je Windows-login. `config.json` bevat alleen nog lege velden, dus een gekopieerde of gesynchroniseerde datamap draagt je Steam-login niet meer mee.
+- **Automatisch verhuisd:** cookies die een oudere versie in `config.json` achterliet, gaan bij de volgende start daarheen en worden uit het bestand verwijderd. Beide programma's delen het item, één keer inloggen is genoeg. *Cookies opslaan* uitzetten verwijdert het. macOS en Linux houden voorlopig het oude gedrag.
+- **Tests:** 7 nieuwe tests (`test_credstore.py`), in totaal 259.
+
 ## [3.0.6] – 2026-12-19
 
 ### Toegevoegd – Beschermde prestaties en terugbetalingsbescherming

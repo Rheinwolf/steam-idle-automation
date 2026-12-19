@@ -4,6 +4,13 @@
 
 两个程序共用一个版本号，并在同一个发布中提供。此处缺少的版本表示该程序在该版本中没有变化。
 
+## [3.0.7] – 2026-12-19
+
+### 安全 – Steam 登录 Cookie 存入 Windows 凭据管理器
+- **不再以明文保存 Cookie：** 在 Windows 上，Free Packages 所需的两个 Steam Cookie（`sessionid`、`steamLoginSecure`）现在保存在 Windows 凭据管理器中（*控制面板 › 凭据管理器 › Windows 凭据*，条目 `SteamIdleAutomation/FreePackagesCookies`），并用你的 Windows 登录加密。`config.json` 里只剩空字段，因此复制或同步的数据文件夹不再带着你的 Steam 登录。
+- **自动迁移：** 旧版本留在 `config.json` 中的 Cookie 会在下次启动时移过去并从文件中删除。两个程序共用这个条目，登录一次即可。关闭*保存 Cookie* 会删除该条目。macOS 和 Linux 暂时保持原有行为。
+- **测试：** 新增 7 个测试（`test_credstore.py`），共 259 个。
+
 ## [3.0.6] – 2026-12-19
 
 ### 新增 – 受保护成就与退款保护

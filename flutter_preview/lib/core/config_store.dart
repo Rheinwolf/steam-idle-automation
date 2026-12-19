@@ -1,6 +1,8 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'credential_store.dart';
+
 /// Shared settings & progress store 100 % compatible with v1.x's
 /// `Documents/Steam Idle Automation/config.json` (+ all new Flutter/Dart v2.2 settings).
 class AppConfig {
@@ -376,6 +378,16 @@ class ConfigStore {
       try {
         final raw = jsonDecode(await cfgFile.readAsString());
         if (raw is Map<String, dynamic>) {
+          // Windows: cookies live in the Credential Manager (v3.0.7); move
+          // plain-text cookies of an older config.json there.
+          if (CredentialStore.applyOnLoad(raw)) {
+            final blanked = Map<String, dynamic>.from(raw)
+              ..['free_sessionid'] = ''
+              ..['free_steam_login_secure'] = '';
+            try {
+              await cfgFile.writeAsString('${const JsonEncoder.withIndent('  ').convert(blanked)}\n');
+            } catch (_) {}
+          }
           final excl = _parseIntList(raw['excluded']).toSet();
           final extra = _parseIntList(raw['extra_appids']);
           final ccMode = _normalizeCoverCacheMode(raw['cover_cache_mode']);
@@ -494,7 +506,9 @@ class ConfigStore {
           existing.addAll(decoded);
         }
       }
-      existing.addAll(patch);
+      final safePatch = Map<String, dynamic>.from(patch);
+      CredentialStore.applyOnSave(safePatch);
+      existing.addAll(safePatch);
       const encoder = JsonEncoder.withIndent('  ');
       await cfgFile.writeAsString('${encoder.convert(existing)}\n');
       return true;

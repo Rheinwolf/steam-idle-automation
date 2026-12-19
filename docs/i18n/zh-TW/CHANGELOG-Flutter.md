@@ -4,6 +4,13 @@
 
 兩個程式共用一個版本號，並在同一個發佈中提供。此處缺少的版本表示該程式在該版本中沒有變更。
 
+## [3.0.7] – 2026-12-19
+
+### 安全 – Steam 登入 Cookie 存入 Windows 認證管理員
+- **不再以明文保存 Cookie：** 在 Windows 上，Free Packages 所需的兩個 Steam Cookie（`sessionid`、`steamLoginSecure`）現在保存在 Windows 認證管理員中（*控制台 › 認證管理員 › Windows 認證*，項目 `SteamIdleAutomation/FreePackagesCookies`），並以你的 Windows 登入加密。`config.json` 只剩空欄位，因此複製或同步的資料夾不再帶著你的 Steam 登入。
+- **自動搬移：** 舊版本留在 `config.json` 的 Cookie 會在下次啟動時搬過去並從檔案刪除。兩個程式共用這個項目，登入一次就夠。關閉*儲存 Cookie* 會刪除該項目。macOS 與 Linux 暫時維持原本行為。
+- **測試：** 新增 4 個測試（`credential_store_test.dart`），共 90 個。
+
 ## [3.0.6] – 2026-12-19
 
 ### 新增 – 受保護成就與退款保護

@@ -10,6 +10,7 @@ import 'core/claim_window.dart';
 import 'core/cleanup.dart';
 import 'core/column_filter.dart';
 import 'core/config_store.dart';
+import 'core/credential_store.dart';
 import 'core/cover_cache.dart';
 import 'core/debug_log.dart';
 import 'core/eta.dart';
@@ -30,7 +31,7 @@ import 'remote_qr.dart';
 import 'theme.dart';
 
 /// The one place for the app version (window, sidebar, debug log).
-const String kAppVersion = '3.0.6';
+const String kAppVersion = '3.0.7';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -5903,7 +5904,7 @@ class _PreviewShellState extends State<PreviewShell>
                 _miniToggleChip(p, tr('Pipeline: Achievements'), _pipelineAchievements, (v) => setState(() => _pipelineAchievements = v)),
                 _miniToggleChip(p, tr('Pipeline: Spielzeit'), _pipelinePlaytime, (v) => setState(() => _pipelinePlaytime = v)),
                 _miniToggleChip(p, tr('Pipeline: Endlos-Schleife'), _pipelineLoop, (v) => setState(() => _pipelineLoop = v)),
-                _miniToggleChip(p, tr('Cookies in config.json speichern'), _freeSaveCookies, (v) => setState(() => _freeSaveCookies = v)),
+                _miniToggleChip(p, CredentialStore.available ? tr('Cookies speichern (Windows-Anmeldeinformationsverwaltung)') : tr('Cookies in config.json speichern'), _freeSaveCookies, (v) => setState(() => _freeSaveCookies = v)),
               ],
             ),
             const SizedBox(height: 10),
