@@ -4,6 +4,13 @@
 
 Beide programma's delen één versienummer en verschijnen in dezelfde release. Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [3.0.9] – 2026-12-19
+
+### Toegevoegd – Free Packages: alleen weggeefacties, demo's echt uit
+- **Alleen weggeefacties (−100 %):** een nieuw filter laat spellen weg die altijd gratis zijn (free to play) en houdt alleen tijdelijke weggeefacties over, die je na het activeren voor altijd houdt. De app vraagt het vlak voor het activeren aan de Steam Store (antwoorden een week bewaard in `appdetails_cache.json`).
+- **Demo's echt uit:** staat *Demo's* uit, dan worden demo's die door de zoekfunctie van Steam glippen nu aan hun winkelgegevens herkend en ook weggelaten. Beide filters verbergen alleen pakketten en slaan niets op als overgeslagen; uitzetten brengt alles terug.
+- **Tests:** 5 nieuwe tests (`test_cost_filter.py`), in totaal 264.
+
 ## [3.0.7] – 2026-12-19
 
 ### Beveiliging – Steam-inlogcookies in Windows Referentiebeheer

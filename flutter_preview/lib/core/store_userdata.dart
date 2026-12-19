@@ -41,6 +41,8 @@ class StoreUserData {
 
 const kFilterIgnored = 'ignored';
 const kFilterNotWishlist = 'not_wishlist';
+const kFilterPermanentFree = 'permanent_free';
+const kFilterDemo = 'demo';
 const kPreBaseGame = 'base_game';
 const kPreUnavailable = 'unavailable';
 const Set<String> kNeedsBaseGameTypes = {'dlc', 'music'};
@@ -114,15 +116,26 @@ Future<StoreUserData?> fetchStoreUserData({required String sessionId, required S
 }
 
 class StoreAppInfo {
-  const StoreAppInfo({required this.ok, this.type = '', this.parent = 0, this.parentName = '', required this.checkedAt});
+  const StoreAppInfo(
+      {required this.ok,
+      this.type = '',
+      this.parent = 0,
+      this.parentName = '',
+      required this.checkedAt,
+      this.isFree,
+      this.discount = 0});
   final bool ok;
+  /// true = always free (free to play); false = has a price (a -100 % giveaway); null = unknown.
+  final bool? isFree;
+  final int discount;
   final String type;
   final int parent;
   final String parentName;
   final int checkedAt; // seconds since epoch
 
   Map<String, Object> toJson() =>
-      {'ok': ok, 'type': type, 'parent': parent, 'parent_name': parentName, 'checked_at': checkedAt};
+      {'ok': ok, 'type': type, 'parent': parent, 'parent_name': parentName, 'checked_at': checkedAt,
+       if (isFree != null) 'is_free': isFree!, 'discount': discount};
 
   static StoreAppInfo fromJson(Map m) => StoreAppInfo(
         ok: m['ok'] == true,
@@ -130,6 +143,8 @@ class StoreAppInfo {
         parent: m['parent'] is int ? m['parent'] as int : int.tryParse('${m['parent']}') ?? 0,
         parentName: '${m['parent_name'] ?? ''}',
         checkedAt: m['checked_at'] is num ? (m['checked_at'] as num).toInt() : 0,
+        isFree: m['is_free'] is bool ? m['is_free'] as bool : null,
+        discount: m['discount'] is num ? (m['discount'] as num).toInt() : 0,
       );
 }
 
@@ -150,6 +165,10 @@ StoreAppInfo? parseAppDetails(int appid, Object? data, {int? now}) {
     parent: parent,
     parentName: '${full['name'] ?? ''}',
     checkedAt: stamp,
+    isFree: body['is_free'] is bool ? body['is_free'] as bool : null,
+    discount: (body['price_overview'] is Map && body['price_overview']['discount_percent'] is num)
+        ? (body['price_overview']['discount_percent'] as num).toInt()
+        : 0,
   );
 }
 
@@ -241,6 +260,17 @@ Future<(String, String)?> precheckReason(
   if (kNeedsBaseGameTypes.contains(info.type) && info.parent > 0 && !ownedApps.contains(info.parent)) {
     final name = info.parentName.isNotEmpty ? info.parentName : 'App ${info.parent}';
     return (kPreBaseGame, 'Braucht das Basisspiel $name (AppID ${info.parent}) – vorab geprüft');
+  }
+  return null;
+}
+
+/// Filters that need the store details (#7): "only limited-time giveaways" and
+/// "no demos". Never saved as a skip; unknown details never filter.
+(String, String)? costFilterReason(StoreAppInfo? info, {required bool onlyPromos, required bool includeDemos}) {
+  if (info == null || !info.ok) return null;
+  if (!includeDemos && info.type == 'demo') return (kFilterDemo, 'Demo – Demos sind ausgeschaltet');
+  if (onlyPromos && info.isFree == true) {
+    return (kFilterPermanentFree, 'Dauerhaft kostenlos (Free to Play), keine zeitlich begrenzte Gratis-Aktion');
   }
   return null;
 }
