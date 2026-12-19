@@ -16,6 +16,12 @@ Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. We
 - **Dokumentacja:** wstęp, baner i nagłówki README poprawione we wszystkich 17 językach; strona wiki *Dane i prywatność* wyjaśnia bezpieczny zapis.
 - **Testy:** 35 nowych testów (bezpieczny zapis, zgodność ustawień z programem Flutter przez wspólne dane testowe, teksty interfejsu, AppId instalatorów), łącznie 535.
 
+## [3.4.4] – 2026-12-19
+
+### Zmieniono – Design Alpha: lista skopiowanych plików zamiast animacji
+- **Setup Design Alpha – lista plików na żywo:** na stronie instalacji Setup Design Alpha pokazuje teraz każdy właśnie skopiowany plik na przewijającej się liście, z licznikiem (*skopiowano 123 pliki*). Krążąca kometa zniknęła. Zwykły Setup się nie zmienia.
+- **Testy:** testy Setupu zaktualizowane, łącznie 500.
+
 ## [3.4.3] – 2026-12-19
 
 ### Naprawiono – Wczesny dostęp nie był rozpoznawany, błędny cooldown

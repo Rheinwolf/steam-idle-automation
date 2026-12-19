@@ -16,6 +16,12 @@ Both programs share one version number and come in the same release. A version t
 - **Docs:** README intro, banner and headings corrected in all 17 languages; wiki *Data and privacy* explains safe saving.
 - **Tests:** 35 new tests (safe saving, settings compatibility with the Flutter program using shared test data, interface texts, Setup AppIds), 535 in total.
 
+## [3.4.4] – 2026-12-19
+
+### Changed – Design Alpha: list of copied files instead of the spinner
+- **Design Alpha Setup – live file list:** on the Installing page the Design Alpha Setup now shows every file it has just copied, in a list that scrolls along, with a counter (*123 files copied*). The circling comet is gone. The normal Setup is unchanged.
+- **Tests:** Setup tests updated, 500 in total.
+
 ## [3.4.3] – 2026-12-19
 
 ### Fixed – Early Access was not recognised, a wrong cooldown

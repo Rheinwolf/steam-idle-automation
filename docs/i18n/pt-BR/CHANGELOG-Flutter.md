@@ -17,6 +17,11 @@ Os dois programas compartilham um mesmo número de versão e saem no mesmo relea
 - **Controle remoto:** comandos grandes demais são recusados antes de serem lidos por completo, como no programa Python.
 - **Testes:** 20 testes novos (`safe_store_test.dart` com um vaivém real com o programa Python, `remote_limits_test.dart`), 202 no total.
 
+## [3.4.4] – 2026-12-19
+
+### Alterado – Design Alpha: lista de arquivos copiados no lugar da animação
+- **Setup Design Alpha – lista de arquivos ao vivo:** na página de instalação, o Setup Design Alpha agora mostra cada arquivo que acabou de copiar, em uma lista que rola sozinha, com um contador (*123 arquivos copiados*). O cometa girando saiu. O Setup normal não muda.
+
 ## [3.4.3] – 2026-12-19
 
 ### Corrigido – Acesso Antecipado não era reconhecido, um cooldown errado

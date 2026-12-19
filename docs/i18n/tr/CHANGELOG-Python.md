@@ -16,6 +16,12 @@
 - **Belgeler:** README girişi, başlık bandı ve başlıklar 17 dilin tamamında düzeltildi; *Veri ve gizlilik* wiki sayfası güvenli kaydetmeyi açıklıyor.
 - **Testler:** 35 yeni test (güvenli kaydetme, ortak test verileriyle Flutter programıyla ayar uyumluluğu, arayüz metinleri, Setup AppId'leri), toplam 535.
 
+## [3.4.4] – 2026-12-19
+
+### Değiştirildi – Design Alpha: dönen animasyon yerine kopyalanan dosyaların listesi
+- **Design Alpha Setup – canlı dosya listesi:** Design Alpha Setup kurulum sayfasında artık az önce kopyaladığı her dosyayı, kendiliğinden kayan bir listede sayaçla (*123 dosya kopyalandı*) gösterir. Dönen kuyruklu yıldız kaldırıldı. Normal Setup değişmedi.
+- **Testler:** Setup testleri güncellendi, toplam 500.
+
 ## [3.4.3] – 2026-12-19
 
 ### Düzeltildi – Erken Erişim tanınmıyordu, yanlış bekleme süresi

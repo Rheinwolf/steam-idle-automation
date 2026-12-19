@@ -17,6 +17,11 @@ Both programs share one version number and come in the same release. A version t
 - **Phone remote:** oversized commands are refused before they are read completely, like in the Python program.
 - **Tests:** 20 new tests (`safe_store_test.dart` incl. a real round trip with the Python program, `remote_limits_test.dart`), 202 in total.
 
+## [3.4.4] – 2026-12-19
+
+### Changed – Design Alpha: list of copied files instead of the spinner
+- **Design Alpha Setup – live file list:** on the Installing page the Design Alpha Setup now shows every file it has just copied, in a list that scrolls along, with a counter (*123 files copied*). The circling comet is gone. The normal Setup is unchanged.
+
 ## [3.4.3] – 2026-12-19
 
 ### Fixed – Early Access was not recognised, a wrong cooldown

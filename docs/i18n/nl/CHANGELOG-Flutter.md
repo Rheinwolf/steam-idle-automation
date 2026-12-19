@@ -17,6 +17,11 @@ Beide programma's delen één versienummer en verschijnen in dezelfde release. E
 - **Afstandsbediening:** te grote opdrachten worden geweigerd voordat ze volledig gelezen zijn, net als in het Python-programma.
 - **Tests:** 20 nieuwe tests (`safe_store_test.dart` met een echte heen-en-terug met het Python-programma, `remote_limits_test.dart`), 202 in totaal.
 
+## [3.4.4] – 2026-12-19
+
+### Gewijzigd – Design Alpha: lijst van gekopieerde bestanden in plaats van de draaier
+- **Design Alpha-Setup – live bestandslijst:** op de installatiepagina toont de Design Alpha-Setup nu elk bestand dat zojuist is gekopieerd, in een meescrollende lijst, met een teller (*123 bestanden gekopieerd*). De draaiende komeet is weg. De normale Setup blijft ongewijzigd.
+
 ## [3.4.3] – 2026-12-19
 
 ### Opgelost – Early Access werd niet herkend, een onterechte cooldown

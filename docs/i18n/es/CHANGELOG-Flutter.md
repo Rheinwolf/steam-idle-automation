@@ -17,6 +17,11 @@ Ambos programas comparten un mismo número de versión y se publican juntos. Una
 - **Mando a distancia:** las órdenes demasiado grandes se rechazan antes de leerlas por completo, como en el programa Python.
 - **Pruebas:** 20 pruebas nuevas (`safe_store_test.dart` con un viaje de ida y vuelta real con el programa Python, `remote_limits_test.dart`), 202 en total.
 
+## [3.4.4] – 2026-12-19
+
+### Cambiado – Design Alpha: lista de archivos copiados en lugar de la animación
+- **Setup Design Alpha – lista de archivos en vivo:** en la página de instalación, el Setup Design Alpha muestra ahora cada archivo que acaba de copiar, en una lista que se desplaza sola, con un contador (*123 archivos copiados*). El cometa giratorio ha desaparecido. El Setup normal no cambia.
+
 ## [3.4.3] – 2026-12-19
 
 ### Corregido – El acceso anticipado no se reconocía, un cooldown falso

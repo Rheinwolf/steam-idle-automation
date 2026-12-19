@@ -16,6 +16,12 @@ Beide programma's delen één versienummer en verschijnen in dezelfde release. E
 - **Documentatie:** inleiding, banner en koppen van de README gecorrigeerd in alle 17 talen; de wikipagina *Gegevens en privacy* legt veilig opslaan uit.
 - **Tests:** 35 nieuwe tests (veilig opslaan, compatibiliteit van instellingen met het Flutter-programma via gedeelde testgegevens, interfaceteksten, Setup-AppIds), 535 in totaal.
 
+## [3.4.4] – 2026-12-19
+
+### Gewijzigd – Design Alpha: lijst van gekopieerde bestanden in plaats van de draaier
+- **Design Alpha-Setup – live bestandslijst:** op de installatiepagina toont de Design Alpha-Setup nu elk bestand dat zojuist is gekopieerd, in een meescrollende lijst, met een teller (*123 bestanden gekopieerd*). De draaiende komeet is weg. De normale Setup blijft ongewijzigd.
+- **Tests:** Setup-tests aangepast, 500 in totaal.
+
 ## [3.4.3] – 2026-12-19
 
 ### Opgelost – Early Access werd niet herkend, een onterechte cooldown

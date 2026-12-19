@@ -16,6 +16,12 @@ Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Releas
 - **Doku:** README-Einleitung, Banner und Überschriften in allen 17 Sprachen korrigiert; die Wiki-Seite *Daten und Datenschutz* erklärt das sichere Speichern.
 - **Tests:** 35 neue Tests (sicheres Speichern, Einstellungs-Kompatibilität mit dem Flutter-Programm über gemeinsame Testdaten, Oberflächentexte, Setup-AppIds), insgesamt 535.
 
+## [3.4.4] – 2026-12-19
+
+### Geändert – Design-Alpha: Liste der kopierten Dateien statt Kreisel
+- **Design-Alpha-Setup – Live-Dateiliste:** Auf der Installieren-Seite zeigt das Design-Alpha-Setup jetzt jede gerade kopierte Datei in einer mitlaufenden Liste, mit Zähler (*123 Dateien kopiert*). Der kreisende Komet ist weg. Das normale Setup bleibt unverändert.
+- **Tests:** Setup-Tests angepasst, insgesamt 500.
+
 ## [3.4.3] – 2026-12-19
 
 ### Behoben – Early Access wurde nicht erkannt, falscher Cooldown

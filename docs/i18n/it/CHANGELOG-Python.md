@@ -16,6 +16,12 @@ Entrambi i programmi condividono lo stesso numero di versione e vengono pubblica
 - **Documentazione:** introduzione, banner e titoli del README corretti in tutte le 17 lingue; la pagina wiki *Dati e privacy* spiega il salvataggio sicuro.
 - **Test:** 35 nuovi test (salvataggio sicuro, compatibilità delle impostazioni con il programma Flutter tramite dati di test comuni, testi dell'interfaccia, AppId dei Setup), 535 in totale.
 
+## [3.4.4] – 2026-12-19
+
+### Modificato – Design Alpha: elenco dei file copiati al posto dell'animazione
+- **Setup Design Alpha – elenco file in tempo reale:** nella pagina di installazione il Setup Design Alpha mostra ora ogni file appena copiato, in un elenco che scorre da solo, con un contatore (*123 file copiati*). La cometa rotante è sparita. Il Setup normale non cambia.
+- **Test:** test del Setup aggiornati, 500 in totale.
+
 ## [3.4.3] – 2026-12-19
 
 ### Corretto – L'accesso anticipato non veniva riconosciuto, un cooldown sbagliato

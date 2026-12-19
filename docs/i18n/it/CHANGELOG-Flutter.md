@@ -17,6 +17,11 @@ Entrambi i programmi condividono lo stesso numero di versione e vengono pubblica
 - **Telecomando:** i comandi troppo grandi vengono rifiutati prima di essere letti per intero, come nel programma Python.
 - **Test:** 20 nuovi test (`safe_store_test.dart` con un vero andata e ritorno con il programma Python, `remote_limits_test.dart`), 202 in totale.
 
+## [3.4.4] – 2026-12-19
+
+### Modificato – Design Alpha: elenco dei file copiati al posto dell'animazione
+- **Setup Design Alpha – elenco file in tempo reale:** nella pagina di installazione il Setup Design Alpha mostra ora ogni file appena copiato, in un elenco che scorre da solo, con un contatore (*123 file copiati*). La cometa rotante è sparita. Il Setup normale non cambia.
+
 ## [3.4.3] – 2026-12-19
 
 ### Corretto – L'accesso anticipato non veniva riconosciuto, un cooldown sbagliato

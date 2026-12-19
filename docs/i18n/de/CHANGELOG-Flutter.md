@@ -17,6 +17,11 @@ Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Releas
 - **Handy-Fernbedienung:** Zu große Befehle werden abgelehnt, bevor sie vollständig gelesen sind – wie im Python-Programm.
 - **Tests:** 20 neue Tests (`safe_store_test.dart` inkl. echtem Hin-und-zurück mit dem Python-Programm, `remote_limits_test.dart`), insgesamt 202.
 
+## [3.4.4] – 2026-12-19
+
+### Geändert – Design-Alpha: Liste der kopierten Dateien statt Kreisel
+- **Design-Alpha-Setup – Live-Dateiliste:** Auf der Installieren-Seite zeigt das Design-Alpha-Setup jetzt jede gerade kopierte Datei in einer mitlaufenden Liste, mit Zähler (*123 Dateien kopiert*). Der kreisende Komet ist weg. Das normale Setup bleibt unverändert.
+
 ## [3.4.3] – 2026-12-19
 
 ### Behoben – Early Access wurde nicht erkannt, falscher Cooldown

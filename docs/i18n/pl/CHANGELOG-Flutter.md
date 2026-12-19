@@ -17,6 +17,11 @@ Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. We
 - **Pilot:** zbyt duże polecenia są odrzucane, zanim zostaną w całości odczytane – jak w programie w Pythonie.
 - **Testy:** 20 nowych testów (`safe_store_test.dart` z prawdziwą wymianą w obie strony z programem w Pythonie, `remote_limits_test.dart`), łącznie 202.
 
+## [3.4.4] – 2026-12-19
+
+### Zmieniono – Design Alpha: lista skopiowanych plików zamiast animacji
+- **Setup Design Alpha – lista plików na żywo:** na stronie instalacji Setup Design Alpha pokazuje teraz każdy właśnie skopiowany plik na przewijającej się liście, z licznikiem (*skopiowano 123 pliki*). Krążąca kometa zniknęła. Zwykły Setup się nie zmienia.
+
 ## [3.4.3] – 2026-12-19
 
 ### Naprawiono – Wczesny dostęp nie był rozpoznawany, błędny cooldown

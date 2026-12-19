@@ -17,6 +17,11 @@
 - **Telefon kumandası:** çok büyük komutlar, Python programındaki gibi tamamen okunmadan reddedilir.
 - **Testler:** 20 yeni test (Python programıyla gerçek bir gidiş-dönüş dahil `safe_store_test.dart`, `remote_limits_test.dart`), toplam 202.
 
+## [3.4.4] – 2026-12-19
+
+### Değiştirildi – Design Alpha: dönen animasyon yerine kopyalanan dosyaların listesi
+- **Design Alpha Setup – canlı dosya listesi:** Design Alpha Setup kurulum sayfasında artık az önce kopyaladığı her dosyayı, kendiliğinden kayan bir listede sayaçla (*123 dosya kopyalandı*) gösterir. Dönen kuyruklu yıldız kaldırıldı. Normal Setup değişmedi.
+
 ## [3.4.3] – 2026-12-19
 
 ### Düzeltildi – Erken Erişim tanınmıyordu, yanlış bekleme süresi

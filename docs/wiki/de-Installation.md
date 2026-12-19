@@ -21,8 +21,7 @@
 ## 2. Installieren
 
 - **Windows-Setup:** doppelklicken, die Windows-Frage (UAC) bestätigen, *Weiter* bis *Fertigstellen*. Ein neueres Setup später aktualisiert einfach: Lizenz- und Ordnerseite werden übersprungen, es zeigt nur *Desktop-Symbol behalten* (gesetzt, wenn das Symbol gerade auf dem Desktop liegt – Haken weg löscht das Symbol). Läuft das Programm, fragt das Setup zuerst und beendet es (sanft, nach 6 Sekunden hart).
-- **Design-Alpha (Test):** `…-Setup-Design-Alpha.exe` ist dasselbe Setup im neuen dunklen Look (Hintergrundbild, Willkommensseite, Animation). Es installiert genau dasselbe Programm.
-- **Design-Alpha (Test):** `…-Setup-Design-Alpha.exe` ist dasselbe Setup im neuen dunklen Look (Hintergrundbild, Willkommensseite, Animation). Es installiert genau dasselbe Programm.
+- **Design-Alpha (Test):** `…-Setup-Design-Alpha.exe` ist dasselbe Setup im neuen dunklen Look (Hintergrundbild, Willkommensseite, Live-Liste der kopierten Dateien). Es installiert genau dasselbe Programm.
 - **Windows-Portable:** die `.exe` doppelklicken. SmartScreen warnt evtl. („unbekannter Herausgeber“) – *Weitere Informationen → Trotzdem ausführen*.
 - **macOS:** `.dmg` öffnen, App nach *Programme* ziehen. Erster Start: Rechtsklick → **Öffnen** (die App ist nicht von Apple signiert). Oder im Terminal: `xattr -cr /Applications/SteamIdleAutomation.app`.
 - **Linux .deb:** `sudo apt install ./SteamIdleAutomation-….deb`

@@ -4,8 +4,11 @@
 ; /DDesignAlpha builds the "Design Alpha" look (design.isi, needs Inno Setup 6.7+).
 #ifdef DesignAlpha
   #define DesignSuffix "-Design-Alpha"
+  ; every copied file is written to the live list on the Installing page
+  #define DesignFileHook "; AfterInstall: DesignFileCopied"
 #else
   #define DesignSuffix ""
+  #define DesignFileHook ""
 #endif
 
 #ifndef AppVersion
@@ -67,8 +70,8 @@ Name: "german"; MessagesFile: "compiler:Languages\German.isl"
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
 
 [Files]
-Source: "..\dist\SteamIdleAutomation\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
-Source: "..\dist\installed.flag"; DestDir: "{app}"; Flags: ignoreversion
+Source: "..\dist\SteamIdleAutomation\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs{#DesignFileHook}
+Source: "..\dist\installed.flag"; DestDir: "{app}"; Flags: ignoreversion{#DesignFileHook}
 
 [InstallDelete]
 ; Shortcuts of v2.7.2 and older used the name "Steam Idle Automation (Python)".

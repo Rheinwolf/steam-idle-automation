@@ -4736,28 +4736,21 @@ class _PreviewShellState extends State<PreviewShell>
             .where((x) => x.state == FreePkgState.waiting)
             .toList();
         if (next.isNotEmpty) {
-          // Own limit counter: only a guess (manual adds, the Python app and Steam's own
-          // rules can make it run ahead). When it says "full", Steam gets the final word:
-          // this package is tried anyway. Accepted -> trust Steam until it reports the limit;
-          // refused -> the rate-limit branch in _freeClaimStep pauses as before.
+          // Own limit counter: pause before Steam starts refusing.
           final limit = _liveFreeWindowLimit;
           final winMin = _liveFreeWindowMinutes.toDouble();
-          final used = ClaimWindow.count(_freeActivations, winMin);
-          final probing = limit > 0 && !_freeCounterOverruled && used >= limit;
-          if (probing) {
-            _addLog(
-                tr('Free Packages: eigener Zähler sagt {0}/{1} in {2} Min. – frage Steam mit {3}, bevor gewartet wird.',
-                    [used, limit, _liveFreeWindowMinutes, next.first.name]),
-                tag: 'free');
+          if (limit > 0 && ClaimWindow.count(_freeActivations, winMin) >= limit) {
+            final now = ClaimWindow.nowSeconds();
+            final waitSec = (ClaimWindow.resumeAt(_freeActivations, limit, winMin, now: now) - now + 15).ceil();
+            await _freeClaimPause(
+              tr('⏳ Eigenes Limit erreicht: {0} Aktivierungen in {1} Min. – warte, bis Steam wieder Platz hat', [limit, _liveFreeWindowMinutes]),
+              Duration(seconds: waitSec < 15 ? 15 : waitSec),
+            );
+            _freeActivations = await FreePackagesService.loadActivations(_userConfig.dataDirPath);
+            continue;
           }
           final r = await _freeClaimStep(next.first);
           if (r == 'stop') break;
-          if (r == 'ok' && probing) {
-            _freeCounterOverruled = true;
-            _addLog(
-                tr('Free Packages: Steam hat es angenommen, obwohl unser Zähler voll war – Steam entscheidet, bis es selbst das Limit meldet.'),
-                tag: 'free');
-          }
           if (r == 'ok') claimedThisRound++;
           if (!RunControl.batchReached(claimedThisRound, _liveFreeBatchSize)) continue;
         }
@@ -4937,9 +4930,6 @@ class _PreviewShellState extends State<PreviewShell>
   }
 
   final Set<int> _freeBaseTried = {};
-
-  /// True once Steam accepted a package although the own activation counter said "full".
-  bool _freeCounterOverruled = false;
 
   /// Adds a DLC's free base game first. 'owned' = the base game is there now; otherwise why not.
   Future<String> _claimFreeBaseFirst(PreviewFreePackage dlc, PreviewFreePackage base) async {
@@ -5141,7 +5131,6 @@ class _PreviewShellState extends State<PreviewShell>
         return 'next';
       }
       if (mounted) setState(() {});
-      _freeCounterOverruled = false; // Steam itself reported the limit: the counter counts again
       if (_liveFreeWindowLimit > 0) {
         _freeActivations = ClaimWindow.fill(
             _freeActivations, _liveFreeWindowLimit, _liveFreeWindowMinutes.toDouble());
