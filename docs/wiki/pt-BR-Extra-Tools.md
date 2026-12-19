@@ -1,0 +1,27 @@
+# Ferramentas extras
+
+Além do idle, os dois programas trazem uma pequena caixa de ferramentas, quase tudo em **⚙ Configurações** ou na aba **🎁 Free Packages**.
+
+## 🃏 Cartas colecionáveis (3.1.5)
+Deixa em idle os jogos que ainda dão cartas e confere sua página de insígnias a cada 20 minutos (`cards_check_minutes`). 4 jogos ao mesmo tempo por padrão (`cards_parallel`). Precisa do login de Free Packages.
+
+## 💖 Lista de desejos e alarme de ofertas (3.1.9)
+*Lista de desejos …* na aba Free Packages: sua lista com preços de hoje, descontos e fim da promoção. O **alarme de ofertas** verifica a cada N horas (`wishlist_check_hours`) e escreve uma linha no log quando um jogo chega ao seu desconto mínimo (`wishlist_min_discount`, padrão 50 %) ou preço máximo (`wishlist_max_price`). Cada preço é avisado uma vez.
+
+## 🔑 Ativar chaves (3.1.8)
+Cole várias chaves Steam de uma vez; o programa ativa uma por uma respeitando o limite da Steam. A lista de resultados (`keys_redeemed.json`) guarda as chaves só **mascaradas**.
+
+## 💾 Saves (3.2.2)
+Lista cada jogo com saves na Steam Cloud neste PC. Faça backup de jogos escolhidos ou de todos em ZIP, mantenha os N mais recentes por jogo (`savegame_keep`) e restaure qualquer backup. Antes de cada restauração os arquivos atuais são salvos primeiro. Para levar a outro PC: copie a pasta de backups, escolha-a lá e restaure.
+
+## 💽 Espaço em disco e instalações (3.2.0)
+Cada pasta de biblioteca Steam com espaço livre, cada jogo instalado por tamanho e última vez jogado, *Abrir pasta*, *Desinstalar na Steam*. **Sobras** (cache de shaders, arquivos do workshop, downloads abandonados de jogos que não existem mais) vão só para a **lixeira** – nunca apagadas de vez, nunca uma pasta de jogo.
+
+## 🗂 Organizar coleções (3.2.4, opcional)
+Cria coleções extras na Steam por regras que você marca: gênero, faixas de tempo de jogo, instalados, licenças grátis, conquistas 100 %. **Por padrão nada acontece.** Suas coleções nunca são tocadas – o programa só grava coleções com o próprio prefixo (`SIA · `). A Steam precisa estar fechada; antes é feito um backup, *Restaurar backup* desfaz.
+
+## 🧹 Sobras da Steam
+Remove pastas `shadercache` vazias e chaves de registro órfãs de jogos desinstalados (ligado por padrão, `cleanup_steam_leftovers`). Botões *Limpar sobras da Steam* e *Reiniciar Steam*.
+
+## 🔎 Busca em cada coluna (3.0.2)
+Toda tabela tem uma busca por coluna: texto, `!palavra` (sem), `>20`, `<5`, `5..10`, `a | b` (ou).

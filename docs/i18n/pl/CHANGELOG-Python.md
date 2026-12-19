@@ -8,7 +8,15 @@ Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. We
 
 ### Dodano – Start razem z komputerem i wznowienie po restarcie
 - **Autostart:** *Ustawienia › Uruchamiaj z komputerem* dodaje wpis logowania dla tej edycji (rejestr Windows *Run*, folder autostartu w Linuksie, LaunchAgent w macOS; bez uprawnień administratora). Opcje: *potem kontynuuj idlowanie* (wł.) czeka, aż Steam działa, plus zapas czasu (60 s, regulowany) i wznawia Czas gry i/lub Osiągnięcia, jeśli działały przed restartem; *zminimalizowane* (wł.). Przycisk Stop usuwa notatkę (`resume.json`, wspólną dla obu edycji); zamknięcie okna nie, więc brak prądu lub restart przez Windows Update nie kończy już długiej sesji.
-- **Testy:** 13 nowych testów (`test_autostart.py`), łącznie 419.
+- **Testy:** 13 nowych testów (`test_autostart.py`), łącznie 424.
+
+## [3.3.3] – 2026-12-19
+
+### Dokumentacja – Pełna wiki
+- **12 stron wiki w 17 językach:** instalacja, pierwsze kroki, czas gry, osiągnięcia, Free Packages, dodatkowe narzędzia, pilot w telefonie, opis ustawień (każde ustawienie z wartością domyślną), dane i prywatność, FAQ i rozwiązywanie problemów, przewodnik dla programistów.
+- **Zawsze aktualna:** każda zmiana funkcji lub ustawienia aktualizuje wiki w tym samym pull requeście; nowy test (`tests/test_wiki.py`) sprawdza, czy każda strona istnieje we wszystkich językach i czy linki wiki działają.
+- **W samym programie nic się nie zmienia.**
+
 ## [3.3.1] – 2026-12-19
 
 ### Naprawiono – Free Packages działa dalej po awarii internetu

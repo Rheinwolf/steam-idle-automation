@@ -8,7 +8,15 @@ Os dois programas compartilham um mesmo número de versão e saem no mesmo relea
 
 ### Adicionado – Iniciar com o PC e continuar após reiniciar
 - **Início automático:** *Configurações › Iniciar com o PC* cria uma entrada de login para esta edição (registro do Windows *Run*, pasta autostart do Linux, LaunchAgent do macOS; sem direitos de administrador). Opções: *depois continuar o idle* (ligado) espera o Steam rodar mais uma folga (60 s, ajustável) e reinicia Tempo de jogo e/ou Conquistas se estavam rodando antes do reinício; *minimizado* (ligado). O botão Parar apaga o lembrete (`resume.json`, compartilhado pelas duas edições); fechar a janela não, então uma queda de energia ou um reinício do Windows Update não encerra mais uma sessão longa.
-- **Testes:** 13 testes novos (`test_autostart.py`), 419 no total.
+- **Testes:** 13 testes novos (`test_autostart.py`), 424 no total.
+
+## [3.3.3] – 2026-12-19
+
+### Docs – Wiki completa
+- **12 páginas de wiki em 17 idiomas:** instalação, primeiros passos, tempo de jogo, conquistas, Free Packages, ferramentas extras, controle pelo celular, referência de configurações (cada configuração com seu padrão), dados e privacidade, perguntas frequentes e solução de problemas, guia do desenvolvedor.
+- **Sempre atual:** cada mudança em um recurso ou configuração atualiza a wiki no mesmo pull request; um novo teste (`tests/test_wiki.py`) verifica que cada página existe em todos os idiomas e que os links da wiki funcionam.
+- **Nada muda no programa em si.**
+
 ## [3.3.1] – 2026-12-19
 
 ### Corrigido – Free Packages continua após uma queda de internet

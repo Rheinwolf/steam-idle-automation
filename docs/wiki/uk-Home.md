@@ -1,12 +1,47 @@
 # Steam Idle Automation – Вікі
 
-Steam Idle Automation накручує ігровий час, відкриває досягнення (за бажанням, типово вимкнено) і забирає безкоштовні пакети для **вашої власної** бібліотеки Steam – без запуску справжніх ігор. Є дві настільні програми (Python/Tkinter і Flutter/Dart) та застосунок для телефона.
+> 🌍 **Мови:** [English](Home) · [Deutsch](de-Home) · [Français](fr-Home) · [Español](es-Home) · [Italiano](it-Home) · [Português (BR)](pt-BR-Home) · [Nederlands](nl-Home) · [Polski](pl-Home) · [Русский](ru-Home) · **Українська** · [Türkçe](tr-Home) · [日本語](ja-Home) · [简体中文](zh-CN-Home) · [繁體中文](zh-TW-Home) · [한국어](ko-Home) · [العربية](ar-Home) · [हिन्दी](hi-Home)
 
-## Сторінки
-- [Встановлення і перший запуск](uk-Installation)
-- [FAQ – часті питання](uk-FAQ)
+Steam Idle Automation проходить **вашою власною** бібліотекою Steam: накручує ігровий час, за бажанням відкриває досягнення, забирає безкоштовні пакети Steam і фармить колекційні картки – не запускаючи справжніх ігор. Steam бачить лише маленький невидимий допоміжний процес, який «є» грою.
+
+Уявіть ввічливого дублера: він сидить на місці гри, щоб годинник ішов, але саму гру ніколи не чіпає.
+
+## Яка сторінка мені потрібна?
+
+| Я хочу … | Сторінка |
+|---|---|
+| завантажити й встановити програму | [Встановлення](uk-Installation) |
+| запустити вперше | [Перші кроки](uk-Getting-Started) |
+| накручувати ігровий час | [Ігровий час](uk-Playtime) |
+| відкривати досягнення | [Досягнення](uk-Achievements) |
+| забирати безкоштовні ігри й ліцензії | [Free Packages](uk-Free-Packages) |
+| користуватися картками, списком бажаного, ключами, збереженнями, місцем на диску … | [Додаткові інструменти](uk-Extra-Tools) |
+| керувати ПК з телефона | [Пульт з телефона](uk-Phone-Remote) |
+| знайти одне налаштування | [Довідник налаштувань](uk-Settings-Reference) |
+| дізнатися, які файли пише програма | [Дані й конфіденційність](uk-Data-and-Privacy) |
+| розв'язати проблему | [FAQ і усунення несправностей](uk-FAQ) |
+| зібрати чи змінити код | [Посібник розробника](uk-Developer-Guide) |
+
+## Дві програми, одна версія
+
+| | 🐍 Python/Tkinter | 🎯 Flutter/Dart |
+|---|---|---|
+| Системи | Windows, macOS (Apple Silicon), Linux (x86_64, arm64) | Windows |
+| Вигляд | класичний, легкий | сучасний, 3 теми |
+| Функції | однакові – обидві програми підтримуються на одному рівні | однакові |
+
+Обидві програми входять у кожен реліз зі спільним номером версії й ділять налаштування та прогрес (`Документи/Steam Idle Automation`). У кожен реліз також входить застосунок для Android та iPhone.
+
+## Важливо
+
+- Лише для **свого** акаунта Steam.
+- Ніколи не айдліть ігри з античитом (CS2, Dota 2, PUBG, Rust …). Типово вони у списку винятків.
+- Досягнення типово **вимкнені**.
+- Програмі ніколи не потрібен ваш пароль Steam.
 
 ## Більше
 - [README](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/i18n/uk/README.md) – усі функції докладно
 - [Завантаження (останній реліз)](https://github.com/Rheinwolf/steam-idle-automation/releases/latest)
 - [Кодекс поведінки](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/i18n/uk/CODE_OF_CONDUCT.md) · [Як долучитися](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/i18n/uk/CONTRIBUTING.md) · [Політика безпеки](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/i18n/uk/SECURITY.md) · [Доступність](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/i18n/uk/ACCESSIBILITY.md) · [Підтримка](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/i18n/uk/SUPPORT.md)
+
+*Ця вікі зберігається в репозиторії в `docs/wiki/` і публікується автоматично при кожній зміні. Поточна версія: див. [Releases](https://github.com/Rheinwolf/steam-idle-automation/releases).*

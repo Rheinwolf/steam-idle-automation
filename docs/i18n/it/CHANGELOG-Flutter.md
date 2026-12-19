@@ -9,6 +9,14 @@ Entrambi i programmi condividono lo stesso numero di versione e vengono pubblica
 ### Aggiunto – Avvio con il PC e ripresa dopo un riavvio
 - **Avvio automatico:** *Impostazioni › Avvia con il PC* aggiunge una voce di accesso per questa edizione (registro di Windows *Run*, cartella autostart di Linux, LaunchAgent di macOS; senza diritti di amministratore). Opzioni: *poi continua l'idle* (attivo) attende che Steam sia in esecuzione più un margine (60 s, regolabile) e riavvia Tempo di gioco e/o Obiettivi se erano attivi prima del riavvio; *ridotto a icona* (attivo). Il pulsante Stop cancella il promemoria (`resume.json`, condiviso dalle due edizioni); chiudere la finestra no, quindi un blackout o un riavvio di Windows Update non interrompe più una lunga sessione.
 - **Test:** 7 nuovi test (`autostart_test.dart`), 173 in totale.
+
+## [3.3.3] – 2026-12-19
+
+### Documentazione – Wiki completo
+- **12 pagine wiki in 17 lingue:** installazione, primi passi, tempo di gioco, obiettivi, Free Packages, strumenti extra, telecomando da telefono, riferimento impostazioni (ogni impostazione con il suo valore predefinito), dati e privacy, FAQ e risoluzione problemi, guida per sviluppatori.
+- **Sempre aggiornato:** ogni modifica a una funzione o impostazione aggiorna il wiki nella stessa pull request; un nuovo test (`tests/test_wiki.py`) verifica che ogni pagina esista in tutte le lingue e che i link del wiki funzionino.
+- **Nel programma stesso non cambia nulla.**
+
 ## [3.3.1] – 2026-12-19
 
 ### Corretto – Free Packages prosegue dopo un'interruzione di Internet

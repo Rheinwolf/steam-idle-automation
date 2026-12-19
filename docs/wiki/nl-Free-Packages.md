@@ -1,0 +1,45 @@
+# Free Packages 🎁
+
+Steam geeft regelmatig games, DLC's en tools gratis weg („gratis licenties”). Het programma vindt ze en voegt ze toe aan je account – als een verzamelaar die door de winkel loopt en elk gratis proefje meeneemt.
+
+## Inloggen
+
+Voor claimen is een Steam-winkellogin nodig (cookies `sessionid` + `steamLoginSecure`).
+
+1. Tabblad 🎁 → **🌐 Steam-login**. Er opent een klein browservenster (Edge/Chrome/Brave).
+2. Log gewoon in (met Steam Guard). Het venster sluit vanzelf.
+3. Op Windows worden de cookies opgeslagen in **Windows Referentiebeheer** (item `SteamIdleAutomation/FreePackagesCookies`), niet als platte tekst. *Onthoud mij* vernieuwt ze elke 24 uur op de achtergrond.
+
+## Zoeken en filters
+
+- Soorten: games, demo's (standaard uit), DLC, software, soundtracks, mods.
+- Alleen met prestaties (aan), alleen met kaarten, zoekterm.
+- **Alleen weggeefacties** (`free_only_promos`): alleen tijdelijke -100 %-aanbiedingen, geen free-to-play.
+- **Alleen verlanglijst**, genegeerde overslaan, bezit overslaan.
+- Een lijst SubID's van **SteamDB** plakken.
+
+## Controles vóór het claimen (3.0.5)
+
+Het programma vraagt Steam wat je al bezit, wat op je verlang- en negeerlijst staat, en slaat pakketten over die Steam toch zou weigeren (DLC zonder basisgame, geen winkelpagina). Scheelt tijd en activaties.
+
+## Steams limiet
+
+Steam staat ongeveer **30 activaties per 90 minuten** toe (glijdend venster). Het programma telt zelf mee (`free_window_limit` / `free_window_minutes`, instelbaar) en wacht tijdens de pauze (standaard 91 minuten) in plaats van Steam te bestoken.
+
+## Fouten uitgelegd
+
+Elk antwoord van Steam (alle 84 aankoopresultaatcodes) wordt in gewone taal getoond, gegroepeerd (limiet, al in bezit, regioblokkade, …). **HTTP 403 met geldige login** = dit pakket is geblokkeerd, het wordt overgeslagen. Na 3 bevestigde weigeringen wordt een pakket automatisch overgeslagen (`free_max_item_rejections`). Rechtsklik › *Overslaan* / *Opnieuw proberen* met de hand.
+
+**Geen internet (3.3.1):** is Steam helemaal niet bereikbaar, dan telt dat niet als weigering. Het programma toont *Geen internet*, wacht tot de verbinding terug is en probeert daarna hetzelfde pakket opnieuw. Een storing veroorzaakt dus nooit een pauze of automatisch overslaan.
+
+## Automatische pijplijn
+
+Na het claimen optioneel: bibliotheek herladen → prestaties ontgrendelen → speeltijd idlen → opnieuw (`pipeline_*`). Alles op de achtergrond.
+
+## Wachter (3.1.2)
+
+Kijkt elke N uur naar nieuwe weggeefacties (`free_watch_hours`, 0 = uit) en claimt ze (of meldt ze alleen).
+
+## Gratis licenties opruimen (3.1.3)
+
+Toont de gratis licenties op je account met soort (game, demo, DLC, software) en prestaties. Verwijder wat je niet wilt (bijv. alle demo's). **Games met prestaties zijn standaard beschermd.**

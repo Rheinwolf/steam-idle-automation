@@ -1,0 +1,32 @@
+# Logros 🏆
+
+> Los logros están **desactivados por defecto**. Desbloquearlos es tu decisión – muchos jugadores lo ven como trampa en su propio perfil, y algunos juegos reaccionan.
+
+## Modos
+
+- **Solo logros:** el programa recorre juegos con logros y los desbloquea, sin acumular tiempo (sesión de 5 segundos por juego).
+- **Vista de logros por juego** (3.1.0): clic derecho en un juego › *Logros …* muestra cada logro con su porcentaje de desbloqueo. Desbloquea o **vuelve a bloquear** logros sueltos.
+- **Desbloqueo natural** (3.1.1): primero los logros más comunes (porcentaje mundial), con pausa aleatoria – parece juego real y no 50 trofeos en un segundo.
+
+## Ajustes
+
+| Ajuste | Significado |
+|---|---|
+| Juegos a la vez (`achievements_max_parallel`) | separado del tiempo de juego, por defecto 1 |
+| Máximo por juego (`achievements_max`) | `0` = todos |
+| Pausa entre logros (`achievements_delay_seconds`) | segundos entre dos logros |
+| Aleatorio hasta (`achievements_delay_max_seconds`) | en desbloqueo natural: pausa aleatoria entre ambos valores |
+| Orden natural (`achievements_natural`) | los comunes primero |
+| Orden (`achievements_order`) | progreso, más/menos logros, más abiertos, nombre, aleatorio |
+
+## Listas
+
+Pestañas **Todos / Abiertos / Terminados / Revisados / Omitidos**. *Revisados* son juegos donde no se pudo desbloquear nada (p. ej. logros protegidos por servidor).
+
+## Logros protegidos
+
+Algunos juegos guardan los logros en sus servidores. El programa lee el esquema de Steam (`appcache/stats/UserGameStatsSchema_<id>.bin`) y los omite en vez de reintentar sin fin. Los juegos que Steam rechaza (p. ej. error de inicio) se omiten en la sesión actual.
+
+## Recuentos por adelantado
+
+Con clave API ves *desbloqueados / total* de cada juego al instante, y los juegos al 100 % se omiten solos. Sin clave, solo muestran recuentos los juegos que Steam ya tiene en caché.

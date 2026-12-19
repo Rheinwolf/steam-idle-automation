@@ -8,7 +8,15 @@ Les deux programmes partagent un même numéro de version et sont publiés ensem
 
 ### Ajouté – Démarrer avec le PC et reprendre après un redémarrage
 - **Démarrage automatique :** *Paramètres › Démarrer avec le PC* ajoute une entrée de connexion pour cette édition (registre Windows *Run*, dossier autostart Linux, LaunchAgent macOS ; sans droits administrateur). Options : *puis continuer l'idle* (activé) attend que Steam tourne plus un délai de grâce (60 s, réglable) et relance Temps de jeu et/ou Succès s'ils tournaient avant le redémarrage ; *réduit* (activé). Le bouton Arrêter efface la note (`resume.json`, partagé par les deux éditions) ; fermer la fenêtre non – une coupure de courant ou un redémarrage de Windows Update n'interrompt donc plus une longue session.
-- **Tests :** 13 nouveaux tests (`test_autostart.py`), 419 au total.
+- **Tests :** 13 nouveaux tests (`test_autostart.py`), 424 au total.
+
+## [3.3.3] – 2026-12-19
+
+### Docs – Wiki complet
+- **12 pages de wiki en 17 langues :** installation, premiers pas, temps de jeu, succès, Free Packages, outils supplémentaires, télécommande mobile, référence des réglages (chaque réglage avec sa valeur par défaut), données et confidentialité, FAQ et dépannage, guide du développeur.
+- **Toujours à jour :** chaque modification d'une fonction ou d'un réglage met à jour le wiki dans la même pull request ; un nouveau test (`tests/test_wiki.py`) vérifie que chaque page existe dans toutes les langues et que les liens du wiki fonctionnent.
+- **Rien ne change dans le programme lui-même.**
+
 ## [3.3.1] – 2026-12-19
 
 ### Corrigé – Free Packages continue après une coupure d'Internet

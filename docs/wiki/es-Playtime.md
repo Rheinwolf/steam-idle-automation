@@ -1,0 +1,46 @@
+# Tiempo de juego ⏱
+
+## Cómo funciona
+
+Para cada juego, el programa inicia un pequeño proceso invisible. Este le dice a Steam «soy el juego 12345» mediante la propia biblioteca de Steam – Steam muestra el juego como *en ejecución* y cuenta tiempo de juego. El juego real nunca se inicia, no se descarga nada, ni siquiera tiene que estar instalado.
+
+Como una chaqueta en una silla de cafetería: el sitio cuenta como ocupado aunque nadie esté comiendo.
+
+## ¿Qué juegos se ejecutan?
+
+La cola contiene toda tu biblioteca – juegos comprados, licencias gratuitas, apps/herramientas instaladas y AppIDs añadidos a mano – **menos**:
+
+- los juegos que ya alcanzaron el **tiempo objetivo**,
+- los juegos de la **lista de exclusión** (antitrampas/multijugador por defecto),
+- los juegos que aún podrían **reembolsarse** (protección de reembolso, ver abajo),
+- los juegos omitidos con clic derecho.
+
+## Objetivo y límites
+
+| Ajuste | Significado |
+|---|---|
+| Tiempo objetivo (`skip_above_hours`) | cada juego se ejecuta hasta tener estas horas (más ~6 minutos de margen) y se detiene. `0` = sin objetivo |
+| Horas por juego (`hours_per_game`) | límite de una sesión, `0` = sin límite |
+| Juegos a la vez (`max_parallel`) | 1–32, por defecto 30 |
+| Orden (`playtime_order`) | menos horas restantes primero (defecto), más, nombre A–Z / Z–A, aleatorio |
+| Modo de objetivo (`target_mode`) | `hours` = un objetivo fijo, `price` = por juego hasta que su **precio por hora** alcance una meta (desde 3.2.7) |
+
+**Precio por hora (3.2.7):** un juego de 0,49 € se ejecuta hasta que 0,49 € ÷ horas se redondee a 0,00 € → 98 h. Un límite superior (`price_max_hours`) evita que los juegos caros necesiten miles de horas. Fuentes de precio: precio normal de Steam, precio actual, precio más bajo histórico (IsThereAnyDeal, clave gratuita propia) o tus propios precios (clic derecho › *Fijar mi precio*, o importación CSV).
+
+## Mientras se ejecuta
+
+- La lista muestra cada juego con *horas actuales / objetivo*, tiempo restante y estado (en marcha, esperando, terminado).
+- **Actualización automática** (cada 3 minutos por defecto): recarga la biblioteca, los juegos nuevos se añaden solos.
+- **Espera:** cuando todo termina, el programa espera nuevos juegos en lugar de finalizar (`watch_for_new_games`).
+- **Pausa mientras juegas** (3.1.6): si abres un juego real, el idle se pausa y luego continúa.
+- **Clic derecho** en un juego: iniciar solo este, omitir, abrir la tienda, copiar el AppID, fijar un precio propio.
+
+## Protección
+
+- **Protección de reembolso** (3.0.6): los juegos comprados hace menos de 14 días **y** jugados menos de 2 horas no se tocan, para que nunca pierdas tu derecho a reembolso.
+- **Lista de exclusión:** los juegos con antitrampas nunca se inician.
+- Steam permite 32 juegos a la vez por cuenta; el programa nunca lo supera.
+
+## Tiempo estimado (ETA)
+
+El programa aprende lo rápido que trabaja de verdad y cuándo suele estar encendido tu PC. La hora de fin es una fecha real. Pasa el ratón sobre la tarjeta ETA para ver el cálculo.

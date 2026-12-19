@@ -8,7 +8,15 @@ Beide programma's delen één versienummer en verschijnen in dezelfde release. E
 
 ### Toegevoegd – Starten met de pc en doorgaan na een herstart
 - **Autostart:** *Instellingen › Starten met de pc* maakt een aanmeldingsitem voor deze editie (Windows-register *Run*, Linux-autostartmap, macOS-LaunchAgent; geen beheerdersrechten nodig). Opties: *daarna doorgaan met idlen* (aan) wacht tot Steam draait plus een marge (60 s, instelbaar) en herstart Speeltijd en/of Achievements als die vóór de herstart liepen; *geminimaliseerd* (aan). De Stop-knop wist het briefje (`resume.json`, gedeeld door beide edities); het venster sluiten niet – een stroomstoring of herstart door Windows Update beëindigt een lange sessie dus niet meer.
-- **Tests:** 13 nieuwe tests (`test_autostart.py`), in totaal 419.
+- **Tests:** 13 nieuwe tests (`test_autostart.py`), in totaal 424.
+
+## [3.3.3] – 2026-12-19
+
+### Docs – Volledige wiki
+- **12 wikipagina's in 17 talen:** installatie, aan de slag, speeltijd, prestaties, Free Packages, extra hulpmiddelen, telefoonbediening, instellingenoverzicht (elke instelling met standaardwaarde), gegevens en privacy, FAQ en probleemoplossing, ontwikkelaarsgids.
+- **Altijd actueel:** elke wijziging aan een functie of instelling werkt de wiki bij in dezelfde pull request; een nieuwe test (`tests/test_wiki.py`) controleert dat elke pagina in alle talen bestaat en dat de wikilinks werken.
+- **Aan het programma zelf verandert niets.**
+
 ## [3.3.1] – 2026-12-19
 
 ### Opgelost – Free Packages gaat door na een internetstoring
