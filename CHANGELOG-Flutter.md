@@ -4,6 +4,16 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [3.2.5] – 2026-12-19
+
+### Changed – Smarter time estimates (ETA)
+- **Free Packages in stages:** replaces the fixed guess of 45 per hour. The estimate splits the open list into expected claims and quick skips, starts from Steam's real limit (≈ 20 per hour) and then uses your measured speed; recent days count more.
+- **Daily rhythm:** learns in which hours the app actually runs; the finish time is a real calendar date.
+- **Explained on hover:** hover an ETA card to see every stage, the pure running time and a realistic range.
+- **Playtime & Achievements:** while Free Packages is running, the cards also show the time including games still coming in. Achievements learn start-up time and seconds per achievement (one artificial neuron).
+- **Shared learning file:** same `eta_stats.json` (version 2) as the Python program; skipped packages and running time are now recorded every few seconds instead of once per round.
+- **Tests:** 6 new tests, 152 in total.
+
 ## [3.2.4] – 2026-12-19
 
 ### Added – Optional library tidy-up, smarter free-license clean-up

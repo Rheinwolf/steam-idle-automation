@@ -4,6 +4,16 @@
 
 Les deux programmes partagent un même numéro de version et sont publiés ensemble. Une version absente ici ne contient aucune modification de ce programme.
 
+## [3.2.5] – 2026-12-19
+
+### Modifié – Estimation du temps plus intelligente (ETA)
+- **Free Packages par étapes :** l'estimation sépare la liste ouverte en réclamations attendues et en sauts rapides (appris de vos exécutions) et part de la vraie limite de Steam d'environ 30 licences par 90 minutes (≈ 20 par heure) au lieu du réglage du compteur de l'appli. Ensuite, votre vitesse mesurée prend le relais ; les jours récents comptent davantage.
+- **Rythme quotidien :** le programme apprend à quelles heures il tourne vraiment. L'heure de fin est désormais une vraie date du calendrier au lieu de « si le PC ne dort jamais ».
+- **Expliqué au survol :** pointez une carte ETA pour voir chaque étape : paquets ouverts, réclamations et sauts attendus, vitesse mesurée, temps de fonctionnement pur, votre rythme et une fourchette réaliste.
+- **Temps de jeu & succès :** pendant que Free Packages tourne, la carte indique aussi la durée en comptant les jeux encore à venir. Les succès apprennent le temps de démarrage et les secondes par succès (un minuscule modèle linéaire – un neurone artificiel).
+- **Fichier d'apprentissage commun :** les deux programmes lisent et écrivent le même `eta_stats.json` (version 2) et conservent les données de l'autre.
+- **Tests :** 5 nouveaux tests, 376 au total.
+
 ## [3.2.4] – 2026-12-19
 
 ### Ajouté – Rangement facultatif de la bibliothèque, nettoyage plus malin des licences gratuites

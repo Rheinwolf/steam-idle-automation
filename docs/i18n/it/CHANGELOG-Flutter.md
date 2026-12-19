@@ -4,6 +4,16 @@
 
 Entrambi i programmi condividono lo stesso numero di versione e vengono pubblicati insieme. Una versione assente qui non contiene modifiche a questo programma.
 
+## [3.2.5] – 2026-12-19
+
+### Modificato – Stima dei tempi più intelligente (ETA)
+- **Free Packages a stadi:** sostituisce la stima fissa di 45 all'ora. Separa riscatti previsti e salti rapidi, parte dal vero limite di Steam (≈ 20 all'ora) e poi usa la tua velocità misurata.
+- **Ritmo giornaliero:** impara in quali ore l'app gira davvero; l'ora di fine è una vera data.
+- **Spiegato al passaggio del mouse:** passa sopra una scheda ETA per vedere ogni stadio, il tempo puro e un intervallo realistico.
+- **Tempo di gioco e obiettivi:** con Free Packages attivo, le schede mostrano anche il tempo con i giochi in arrivo. Gli obiettivi imparano avvio e secondi per obiettivo (un neurone artificiale).
+- **File di apprendimento condiviso:** lo stesso `eta_stats.json` (versione 2) del programma Python; salti e tempo registrati ogni pochi secondi.
+- **Test:** 6 nuovi test, 152 in totale.
+
 ## [3.2.4] – 2026-12-19
 
 ### Aggiunto – Riordino facoltativo della libreria, pulizia più furba delle licenze gratuite

@@ -4,6 +4,16 @@
 
 Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [3.2.5] – 2026-12-19
+
+### Zmieniono – Mądrzejsze szacowanie czasu (ETA)
+- **Free Packages etapami:** zastępuje stałe założenie 45 na godzinę. Dzieli spodziewane odebrania i szybkie pominięcia, startuje od prawdziwego limitu Steam (≈ 20 na godzinę), potem używa zmierzonego tempa.
+- **Rytm dnia:** uczy się, w których godzinach aplikacja naprawdę działa; zakończenie to prawdziwa data.
+- **Wyjaśnienie po najechaniu:** najedź na kafelek ETA, by zobaczyć każdy etap, czysty czas i realistyczny zakres.
+- **Czas gry i osiągnięcia:** podczas Free Packages kafelki pokazują też czas z grami, które jeszcze dojdą. Osiągnięcia uczą się czasu startu i sekund na osiągnięcie (jeden sztuczny neuron).
+- **Wspólny plik nauki:** ten sam `eta_stats.json` (wersja 2) co program w Pythonie; pominięcia i czas pracy zapisywane co kilka sekund.
+- **Testy:** 6 nowych testów, łącznie 152.
+
 ## [3.2.4] – 2026-12-19
 
 ### Dodano – Opcjonalne porządkowanie biblioteki, sprytniejsze usuwanie darmowych licencji

@@ -43,7 +43,7 @@ import 'remote_qr.dart';
 import 'theme.dart';
 
 /// The one place for the app version (window, sidebar, debug log).
-const String kAppVersion = '3.2.4';
+const String kAppVersion = '3.2.5';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -132,6 +132,44 @@ class _PreviewShellState extends State<PreviewShell>
   final Map<int, String> _achLastError = {};
   final Map<String, int> _freeFailCounts = {};
   EtaEngine _eta = EtaEngine();
+  EtaResult? _lastFreeEta;
+  DateTime? _etaLastTick;
+  DateTime _etaLastSave = DateTime.now();
+
+  /// Games the running Free Packages pipeline will still hand to Playtime / Achievements.
+  FreeInflow? _freeInflow() {
+    if (!_freeRunning) return null;
+    final waiting = _freePackages.where((x) => x.state == FreePkgState.waiting).toList();
+    final est = _lastFreeEta ?? _eta.estimateFreePackages(waiting.length, cfg: _userConfig, running: true);
+    if (est.claims < 1 || (est.ratePerHour ?? 0) <= 0) return null;
+    final withAch = waiting.where((x) => x.achievements > 0).toList();
+    final share = waiting.isEmpty ? 1.0 : withAch.length / waiting.length;
+    final avg = withAch.isEmpty ? 12.0 : withAch.fold<int>(0, (a, b) => a + b.achievements) / withAch.length;
+    return FreeInflow(count: est.claims, ratePerHour: est.ratePerHour!, achShare: share, avgAchievements: avg);
+  }
+
+  /// Learns when the app is working (daily rhythm) and how long Free Packages runs.
+  void _etaTick() {
+    final now = DateTime.now();
+    final last = _etaLastTick;
+    final anyActive = _playtimeRunning || _achRunning || _freeRunning || _cardFarmer != null;
+    if (!anyActive) {
+      _etaLastTick = null;
+      return;
+    }
+    _etaLastTick = now;
+    if (last == null) return;
+    final dt = (now.difference(last).inMilliseconds / 1000.0).clamp(0.0, 10.0);
+    _eta.recordActivity(dt);
+    if (_freeRunning) _eta.recordFreeProgress(activeSec: dt);
+    if (now.difference(_etaLastSave).inSeconds >= 30) {
+      _etaLastSave = now;
+      unawaited(_eta.save(_userConfig.dataDirPath));
+    }
+  }
+
+  Widget _etaTip(EtaResult eta, Widget child) =>
+      eta.details.isEmpty ? child : Tooltip(message: eta.details, waitDuration: const Duration(milliseconds: 300), child: child);
   String _librarySourceLabel = 'Demo-Bibliothek';
   final List<String> _logs = [];
   final TextEditingController _apiKeyCtrl = TextEditingController();
@@ -529,8 +567,9 @@ class _PreviewShellState extends State<PreviewShell>
     final open = _games.where((g) => g.state == GameRunState.queued || g.state == GameRunState.running).length;
     final done = _games.where((g) => g.state == GameRunState.done).length;
     final avg = _games.isEmpty ? 0.0 : _games.map((g) => g.playtimeProgress).reduce((a, b) => a + b) / _games.length;
-    final ptEta = _eta.estimatePlaytime(_games, _userConfig, _playtimeSlots);
-    final achEta = _eta.estimateAchievements(_games, _userConfig, _achSlots);
+    final ptEta = _eta.estimatePlaytime(_games, _userConfig, _playtimeSlots,
+        running: _playtimeRunning, inflow: _freeInflow());
+    final achEta = _eta.estimateAchievements(_games, _userConfig, _achSlots, running: _achRunning, inflow: _freeInflow());
     final achGames = _games.where((g) => g.achTotal > 0);
     final achIds = _workerMgr.runningAppIdsForOwner('achievements');
     final ptIds = _workerMgr.runningAppIdsForOwner('idle');
@@ -4209,7 +4248,6 @@ class _PreviewShellState extends State<PreviewShell>
   /// 2. reload the library, 3. start achievements, 4. start playtime,
   /// 5. "Endlos-Schleife": wait "Cooldown (Min.)" and start the next round.
   Future<void> _runRealFreeLoop() async {
-    final loopStart = DateTime.now();
     var round = 0;
     var claimedThisRound = 0;
     _freeActivations = await FreePackagesService.loadActivations(_userConfig.dataDirPath);
@@ -4255,8 +4293,7 @@ class _PreviewShellState extends State<PreviewShell>
         RunControl.cooldown(_liveFreeCooldownMinutes),
       );
     }
-    final elapsedSec = DateTime.now().difference(loopStart).inSeconds.toDouble();
-    _eta.recordFreeProgress(activeSec: elapsedSec);
+    // running seconds are recorded every tick (_etaTick); just persist what was learned
     unawaited(_eta.save(_userConfig.dataDirPath));
   }
 
@@ -4531,6 +4568,7 @@ class _PreviewShellState extends State<PreviewShell>
   }
 
   void _onSimTick() {
+    _etaTick();
     if (!_playtimeRunning && !_achRunning && !_freeRunning) return;
     _tickCount++;
     setState(() {
@@ -4618,7 +4656,7 @@ class _PreviewShellState extends State<PreviewShell>
           });
         },
         onAchDone: (aid, newly, u, t, elapsedSec) {
-          _eta.recordAchGame(elapsedSec);
+          _eta.recordAchGame(elapsedSec, unlocked: newly, delaySeconds: _userConfig.achievementsDelaySeconds);
           unawaited(_eta.save(_userConfig.dataDirPath));
           if (!mounted) return;
           setState(() {
@@ -4661,6 +4699,7 @@ class _PreviewShellState extends State<PreviewShell>
             pkg.detail = '⚑ ${tr(filtered)}';
           });
         }
+        _eta.recordFreeProgress(processed: 1);
         _addLog(tr('Free Packages: ⏭ {0} – {1}', [pkg.name, tr(filtered)]), tag: 'free');
         return 'skipped';
       }
@@ -4678,6 +4717,7 @@ class _PreviewShellState extends State<PreviewShell>
             pkg.detail = verdict;
           });
         }
+        _eta.recordFreeProgress(processed: 1);
         _addLog(tr('Free Packages: ⏭ {0} – {1}', [pkg.name, verdict]), tag: 'free');
         return 'skipped';
       }
@@ -4724,6 +4764,7 @@ class _PreviewShellState extends State<PreviewShell>
           pkg.state = FreePkgState.skipped;
           pkg.detail = outcome.detail;
         });
+        _eta.recordFreeProgress(processed: 1);
       }
       return outcome.status;
     }
@@ -5378,7 +5419,8 @@ class _PreviewShellState extends State<PreviewShell>
         ? 0.0
         : _games.map((g) => g.playtimeProgress).reduce((a, b) => a + b) / _games.length;
 
-    final playtimeEta = _eta.estimatePlaytime(_games, _userConfig, _playtimeSlots);
+    final playtimeEta = _eta.estimatePlaytime(_games, _userConfig, _playtimeSlots,
+        running: _playtimeRunning, inflow: _freeInflow());
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
       child: Column(
@@ -5405,7 +5447,7 @@ class _PreviewShellState extends State<PreviewShell>
                       _playtimeStandby ? p.warning : p.success,
                     ),
                     _miniKpi(p, tr('Offen'), '$open', tr('Queue'), p.warning),
-                    _miniKpi(p, 'ETA', playtimeEta.label, playtimeEta.subLabel, p.accentSecondary),
+                    _etaTip(playtimeEta, _miniKpi(p, 'ETA', playtimeEta.label, playtimeEta.subLabel, p.accentSecondary)),
                     Tooltip(
                       message: tr('Sammelkarten farmen: Spiele mit übrigen Karten-Drops laufen lassen'),
                       child: TextButton.icon(
@@ -5919,7 +5961,7 @@ class _PreviewShellState extends State<PreviewShell>
     final knownTotal = _games.where((g) => g.achTotal > 0).fold<int>(0, (s, g) => s + g.achTotal);
     final unlocked = _games.where((g) => g.achTotal > 0).fold<int>(0, (s, g) => s + g.achUnlocked);
 
-    final achEta = _eta.estimateAchievements(_games, _userConfig, _achSlots);
+    final achEta = _eta.estimateAchievements(_games, _userConfig, _achSlots, running: _achRunning, inflow: _freeInflow());
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
       child: Column(
@@ -5951,7 +5993,7 @@ class _PreviewShellState extends State<PreviewShell>
                       : (p.playfulBadges ? '${unlocked * 10} XP ✨' : tr('Mit Stats')),
                   p.warning,
                 ),
-                _miniKpi(p, 'ETA', achEta.label, achEta.subLabel, p.accent),
+                _etaTip(achEta, _miniKpi(p, 'ETA', achEta.label, achEta.subLabel, p.accent)),
                 _sortDropdown(p),
                 if (_achOrder == 'random')
                   Tooltip(
@@ -6194,7 +6236,8 @@ class _PreviewShellState extends State<PreviewShell>
     final totalSkipped = _freePackages.where((x) => x.state == FreePkgState.skipped).length;
     final totalCooldown = _freePackages.where((x) => x.state == FreePkgState.cooldown).length;
     final filteredOpen = _filteredFreePackages(overrideStatusFilter: 'waiting').length;
-    final freeEta = _eta.estimateFreePackages(filteredOpen);
+    final freeEta = _eta.estimateFreePackages(filteredOpen, cfg: _userConfig, running: _freeRunning);
+    _lastFreeEta = freeEta;
     final handledCount = totalClaimed + totalSkipped;
     final progressRatio = totalLoaded <= 0 ? 0.0 : (handledCount / totalLoaded).clamp(0.0, 1.0);
     final progressPct = (progressRatio * 100).round();
@@ -6309,12 +6352,15 @@ class _PreviewShellState extends State<PreviewShell>
                         p.warning,
                       ),
                     ),
-                    _miniKpi(
-                      p,
-                      tr('ETA ({0} offen)', [filteredOpen]),
-                      freeEta.label,
-                      totalCooldown > 0 ? tr('⏳ Cooldown') : freeEta.subLabel,
-                      p.accent,
+                    _etaTip(
+                      freeEta,
+                      _miniKpi(
+                        p,
+                        tr('ETA ({0} offen)', [filteredOpen]),
+                        freeEta.label,
+                        totalCooldown > 0 ? tr('⏳ Cooldown') : freeEta.subLabel,
+                        p.accent,
+                      ),
                     ),
                   ],
                 ),

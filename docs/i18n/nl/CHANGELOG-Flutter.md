@@ -4,6 +4,16 @@
 
 Beide programma's delen één versienummer en verschijnen in dezelfde release. Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [3.2.5] – 2026-12-19
+
+### Gewijzigd – Slimmere tijdschatting (ETA)
+- **Free Packages in stappen:** vervangt de vaste aanname van 45 per uur. Splitst verwachte claims en snelle overslagen, begint bij Steams echte limiet (≈ 20 per uur) en gebruikt dan je gemeten tempo.
+- **Dagritme:** leert op welke uren de app echt draait; de eindtijd is een echte datum.
+- **Uitleg bij aanwijzen:** beweeg over een ETA-kaart voor elke stap, de pure looptijd en een realistische marge.
+- **Speeltijd & prestaties:** tijdens Free Packages tonen de kaarten ook de tijd inclusief games die nog komen. Prestaties leren opstarttijd en seconden per prestatie (één kunstmatig neuron).
+- **Gedeeld leerbestand:** hetzelfde `eta_stats.json` (versie 2) als het Python-programma; overslagen en looptijd worden elke paar seconden vastgelegd.
+- **Tests:** 6 nieuwe tests, 152 in totaal.
+
 ## [3.2.4] – 2026-12-19
 
 ### Toegevoegd – Optioneel bibliotheek opruimen, slimmer opruimen van gratis licenties
