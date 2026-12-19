@@ -4,6 +4,14 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [3.1.0] – 2026-12-19
+
+### Eklendi – Oyun başına başarım görünümü (tek tek başarımları açma veya yeniden kilitleme)
+- **Bir oyuna sağ tık → Başarımları göster:** bir pencere o oyunun tüm başarımlarını durumu, açıklaması, açtığın tarih ve dünyada kaç oyuncunun ona sahip olduğuyla listeler. Arama ve *Tümü / Açık / Kilitli* filtresi dahil. Metinler Steam istemcinin dilinde gelir.
+- **Tam olarak seçtiğini aç veya yeniden kilitle** – onayla, hemen Steam'e kaydedilir. Yeniden kilitlemek (Steam Achievement Manager gibi) açma tarihini de siler. Korumalı 🔒 başarımlar (yalnızca oyunun sunucusu değiştirebilir) atlanır. Otomatik çalıştırmalar başarımlara hâlâ asla kendiliğinden dokunmaz.
+- **Nasıl çalışır:** worker'ın iki yeni modu var: `--list-achievements` ve başarım adlarıyla `--unlock` / `--lock`; okurken veya kaydederken Steam oyunu birkaç saniye çalışıyor gösterir.
+- **Testler:** 2 yeni test (`achievement_view_test.dart`), toplam 94.
+
 ## [3.0.9] – 2026-12-19
 
 ### Eklendi – Free Packages: yalnızca ücretsiz kampanyalar, demolar gerçekten kapalı

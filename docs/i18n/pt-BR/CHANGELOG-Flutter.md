@@ -4,6 +4,14 @@
 
 Os dois programas compartilham um mesmo número de versão e saem no mesmo release. Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [3.1.0] – 2026-12-19
+
+### Adicionado – Visão de conquistas por jogo (desbloquear ou bloquear conquistas específicas)
+- **Clique direito num jogo → Mostrar conquistas:** uma janela lista todas as conquistas desse jogo com estado, descrição, a data em que você desbloqueou e quantos jogadores no mundo a têm. Com busca e filtro *Todas / Desbloqueadas / Bloqueadas*. Os textos vêm no idioma do seu cliente Steam.
+- **Desbloqueie ou bloqueie de novo exatamente o que você selecionar** – com confirmação, salvo na Steam na hora. Bloquear de novo (como o Steam Achievement Manager) também apaga a data de desbloqueio. Conquistas protegidas 🔒 (só o servidor do jogo pode mudá-las) ficam de fora. As execuções automáticas continuam nunca mexendo em conquistas sozinhas.
+- **Como funciona:** o worker tem dois modos novos, `--list-achievements` e `--unlock` / `--lock` com nomes de conquistas; a Steam mostra o jogo em execução por alguns segundos enquanto lê ou salva.
+- **Testes:** 2 testes novos (`achievement_view_test.dart`), 94 no total.
+
 ## [3.0.9] – 2026-12-19
 
 ### Adicionado – Free Packages: só promoções grátis, demos realmente fora

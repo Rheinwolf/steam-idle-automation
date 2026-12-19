@@ -6,6 +6,7 @@ import 'dart:ui' show AppExitResponse;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import 'core/achievement_view.dart';
 import 'core/claim_window.dart';
 import 'core/cleanup.dart';
 import 'core/column_filter.dart';
@@ -31,7 +32,7 @@ import 'remote_qr.dart';
 import 'theme.dart';
 
 /// The one place for the app version (window, sidebar, debug log).
-const String kAppVersion = '3.0.9';
+const String kAppVersion = '3.1.0';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -1195,12 +1196,16 @@ class _PreviewShellState extends State<PreviewShell>
         if (g.state == GameRunState.done) _ctxItem('requeue', Icons.replay_rounded, tr('Wieder in die Warteschlange')),
       ],
       const PopupMenuDivider(),
+      _ctxItem('ach_view', Icons.military_tech_rounded, tr('Achievements anzeigen (einzeln freischalten / sperren) …'),
+          enabled: _usingRealSteam),
       _ctxItem('store', Icons.public_rounded, tr('Steam-Seite öffnen')),
       _ctxItem('copy', Icons.copy_rounded, tr('AppID {0} kopieren', [g.appid])),
     ];
     final choice = await _showCtxMenu(pos, items);
     if (!mounted || choice == null) return;
     switch (choice) {
+      case 'ach_view':
+        await _openAchievementView(g);
       case 'idle':
         await _toggleSingleGameIdle(g);
       case 'requeue':
@@ -1266,6 +1271,227 @@ class _PreviewShellState extends State<PreviewShell>
       case 'copy':
         await _copyToClipboard(idText, idLabel);
     }
+  }
+
+  /// Achievement view (#11): every achievement of one game, unlock or lock single ones.
+  Future<void> _openAchievementView(PreviewGame g) async {
+    final worker = NativeWorkerManager.findWorkerExe();
+    final dll = _steamDllPath;
+    if (worker == null || dll == null) {
+      _showToast(tr('⚠ Steamworks-DLL oder steam_worker.exe nicht gefunden.'));
+      return;
+    }
+    final steamDir = await SteamLibraryService.findSteamDir(_userConfig.steamPath);
+    if (!mounted) return;
+    final steamPath = steamDir?.path ?? '';
+    final p = AppPalette.of(widget.preset);
+    var rows = <AchievementRow>[];
+    final selected = <String>{};
+    var busy = true;
+    var status = tr('Lese die Achievements von {0} aus Steam … (Steam zeigt das Spiel ein paar Sekunden als laufend)', [g.name]);
+    var needle = '';
+    var show = 'all';
+    var started = false;
+
+    String summaryText() {
+      final (got, total, prot) = AchievementView.summary(rows);
+      return tr('{0}: {1} von {2} freigeschaltet · {3} geschützt', [g.name, got, total, prot]);
+    }
+
+    await showDialog<void>(
+      context: context,
+      builder: (ctx) => StatefulBuilder(builder: (ctx, setD) {
+        Future<void> load() async {
+          setD(() {
+            busy = true;
+            status = tr('Lese die Achievements von {0} aus Steam … (Steam zeigt das Spiel ein paar Sekunden als laufend)', [g.name]);
+          });
+          final res = await AchievementView.runWorker(
+              workerExe: worker, appid: g.appid, dllPath: dll, listAll: true, steamPath: steamPath);
+          if (res.rows.isNotEmpty) {
+            AchievementView.applyPercentages(res.rows, await AchievementView.fetchGlobalPercentages(g.appid));
+          }
+          if (!ctx.mounted) return;
+          setD(() {
+            busy = false;
+            rows = res.rows;
+            selected.removeWhere((n) => !rows.any((r) => r.name == n));
+            if (res.error.isNotEmpty && rows.isEmpty) {
+              status = tr('Steam hat nicht geantwortet: {0}', [res.error]);
+            } else if (rows.isEmpty) {
+              status = tr('{0} hat keine Achievements (oder Steam hat keine geschickt).', [g.name]);
+            } else {
+              status = summaryText();
+            }
+          });
+        }
+
+        Future<void> change(bool unlock) async {
+          final names = AchievementView.planChanges(rows, selected, unlock: unlock);
+          if (names.isEmpty) {
+            _showToast(tr('Nichts zu ändern: markiere Achievements, die noch nicht in diesem Zustand sind (geschützte werden ausgelassen).'));
+            return;
+          }
+          final ok = await _confirm(
+            title: unlock ? tr('Achievements freischalten?') : tr('Achievements wieder sperren?'),
+            message: unlock
+                ? tr('{0} Achievement(s) von {1} freischalten? Steam speichert das sofort in deinem Profil.', [names.length, g.name])
+                : tr('{0} Achievement(s) von {1} wieder sperren? Das Freischalt-Datum geht verloren; Steam speichert das sofort.', [names.length, g.name]),
+            okLabel: unlock ? tr('Ja, freischalten') : tr('Ja, sperren'),
+            danger: true,
+          );
+          if (!ok || !ctx.mounted) return;
+          setD(() {
+            busy = true;
+            status = tr('Speichere die Änderung bei Steam …');
+          });
+          final res = await AchievementView.runWorker(
+            workerExe: worker,
+            appid: g.appid,
+            dllPath: dll,
+            unlock: unlock ? names : const [],
+            lock: unlock ? const [] : names,
+            steamPath: steamPath,
+          );
+          final msg = res.error.isNotEmpty
+              ? tr('Steam hat nicht geantwortet: {0}', [res.error])
+              : tr('{0}: {1} von {2} Achievement(s) geändert.', [g.name, res.changedCount, names.length]);
+          DebugLogger.instance.info('achview', msg);
+          _showToast(msg);
+          if (ctx.mounted) await load();
+        }
+
+        if (!started) {
+          started = true;
+          unawaited(Future<void>.microtask(load));
+        }
+        final visible = rows.where((r) => AchievementView.matches(r, needle, show)).toList();
+        Widget filterChip(String key, String label) => Padding(
+              padding: const EdgeInsets.only(left: 6),
+              child: ChoiceChip(
+                label: Text(label, style: TextStyle(fontSize: 12, color: show == key ? p.bg : p.text)),
+                selected: show == key,
+                selectedColor: p.accent,
+                backgroundColor: p.card,
+                onSelected: (_) => setD(() => show = key),
+              ),
+            );
+        return AlertDialog(
+          backgroundColor: p.surface,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(p.cardRadius),
+            side: BorderSide(color: p.cardBorder),
+          ),
+          title: Text(tr('Achievements – {0}', [g.name]), style: TextStyle(color: p.text)),
+          content: SizedBox(
+            width: 860,
+            height: 520,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(status, style: TextStyle(color: p.text, fontSize: 13, fontWeight: FontWeight.w600)),
+                const SizedBox(height: 4),
+                Text(
+                  tr('Eine oder mehrere Zeilen markieren und freischalten oder wieder sperren. 🔒 = geschützt: nur der Server des Spiels darf es ändern, Steam ignoriert die App. In den automatischen Läufen bleiben Achievements aus – dieses Fenster ändert nur, was du markierst.'),
+                  style: TextStyle(color: p.muted, fontSize: 12, height: 1.35),
+                ),
+                const SizedBox(height: 8),
+                Row(
+                  children: [
+                    SizedBox(
+                      width: 260,
+                      child: TextField(
+                        style: TextStyle(color: p.text, fontSize: 13),
+                        decoration: InputDecoration(
+                          isDense: true,
+                          prefixIcon: Icon(Icons.search_rounded, size: 18, color: p.muted),
+                          hintText: tr('Suche …'),
+                          hintStyle: TextStyle(color: p.muted),
+                        ),
+                        onChanged: (v) => setD(() => needle = v),
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    filterChip('all', tr('Alle')),
+                    filterChip('unlocked', tr('Freigeschaltet')),
+                    filterChip('locked', tr('Gesperrt')),
+                    const Spacer(),
+                    TextButton(
+                      onPressed: busy ? null : () => setD(() => selected.addAll(visible.map((r) => r.name))),
+                      child: Text(tr('Alle sichtbaren markieren'), style: TextStyle(color: p.accent, fontSize: 12)),
+                    ),
+                    TextButton(
+                      onPressed: busy ? null : () => setD(selected.clear),
+                      child: Text(tr('Markierung aufheben'), style: TextStyle(color: p.muted, fontSize: 12)),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 6),
+                if (busy) LinearProgressIndicator(color: p.accent, backgroundColor: p.card, minHeight: 2),
+                Expanded(
+                  child: ListView.builder(
+                    itemCount: visible.length,
+                    itemBuilder: (_, i) {
+                      final r = visible[i];
+                      final sel = selected.contains(r.name);
+                      final desc = r.desc.isNotEmpty ? r.desc : (r.hidden ? tr('(verstecktes Achievement)') : '');
+                      final when = AchievementView.formatUnlockTime(r.unlockTime);
+                      final pct = r.percent == null ? '' : '${r.percent!.toStringAsFixed(1)} %';
+                      return Material(
+                        color: sel ? p.accent.withValues(alpha: 0.14) : Colors.transparent,
+                        child: CheckboxListTile(
+                          key: ValueKey('ach_${r.name}'),
+                          dense: true,
+                          value: sel,
+                          activeColor: p.accent,
+                          enabled: !busy,
+                          onChanged: (v) => setD(() => v == true ? selected.add(r.name) : selected.remove(r.name)),
+                          secondary: Text(
+                            '${r.protectedAch ? '🔒' : ''}${r.achieved ? '✓' : '✗'}',
+                            style: TextStyle(color: r.achieved ? p.success : p.muted, fontSize: 16),
+                          ),
+                          title: Text(r.display, style: TextStyle(color: p.text, fontSize: 13, fontWeight: FontWeight.w600)),
+                          subtitle: Text(
+                            [desc, if (when.isNotEmpty) tr('freigeschaltet am {0}', [when]), if (pct.isNotEmpty) tr('{0} der Spieler', [pct])]
+                                .where((e) => e.isNotEmpty)
+                                .join(' · '),
+                            style: TextStyle(color: p.muted, fontSize: 12),
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+                ),
+              ],
+            ),
+          ),
+          actions: [
+            ElevatedButton.icon(
+              key: const ValueKey('achview_unlock'),
+              style: ElevatedButton.styleFrom(backgroundColor: p.accent, foregroundColor: p.bg),
+              onPressed: busy ? null : () => change(true),
+              icon: const Icon(Icons.lock_open_rounded, size: 16),
+              label: Text(tr('Markierte freischalten')),
+            ),
+            ElevatedButton.icon(
+              key: const ValueKey('achview_lock'),
+              style: ElevatedButton.styleFrom(backgroundColor: p.danger, foregroundColor: p.bg),
+              onPressed: busy ? null : () => change(false),
+              icon: const Icon(Icons.lock_rounded, size: 16),
+              label: Text(tr('Markierte wieder sperren')),
+            ),
+            TextButton(
+              onPressed: busy ? null : load,
+              child: Text(tr('↻ Neu laden'), style: TextStyle(color: p.accent)),
+            ),
+            TextButton(
+              onPressed: () => Navigator.of(ctx).pop(),
+              child: Text(tr('Schließen'), style: TextStyle(color: p.muted)),
+            ),
+          ],
+        );
+      }),
+    );
   }
 
   Future<void> _unskipFreePackage(PreviewFreePackage pkg, {bool quiet = false}) async {

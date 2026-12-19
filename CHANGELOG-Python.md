@@ -4,6 +4,14 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [3.1.0] – 2026-12-19
+
+### Added – Achievement view for each game (unlock or lock single achievements)
+- **Right-click a game → Show achievements:** a window lists every achievement of that game with its state, description, the date you unlocked it and how many players worldwide have it. Search and *All / Unlocked / Locked* filter included. The texts come in the language of your Steam client.
+- **Unlock or lock again exactly what you select** – with a confirmation, saved on Steam right away. Locking again (like Steam Achievement Manager) also removes the unlock date. Protected 🔒 achievements (only the game's server may change them) are left out. The automatic runs still never touch achievements on their own.
+- **How it works:** the worker has two new modes, `--list-achievements` and `--unlock` / `--lock` with achievement names; Steam shows the game as running for a few seconds while it reads or saves.
+- **Tests:** 8 new tests (`test_achievement_view.py`), 272 in total.
+
 ## [3.0.9] – 2026-12-19
 
 ### Added – Free Packages: only giveaways, demos really off

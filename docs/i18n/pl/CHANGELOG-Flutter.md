@@ -4,6 +4,14 @@
 
 Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [3.1.0] – 2026-12-19
+
+### Dodano – Widok osiągnięć dla każdej gry (odblokowanie lub ponowne zablokowanie wybranych)
+- **Prawy klik na grę → Pokaż osiągnięcia:** okno pokazuje wszystkie osiągnięcia tej gry ze stanem, opisem, datą odblokowania i odsetkiem graczy na świecie, którzy je mają. Z wyszukiwaniem i filtrem *Wszystkie / Odblokowane / Zablokowane*. Teksty są w języku twojego klienta Steam.
+- **Odblokuj lub zablokuj ponownie dokładnie to, co zaznaczysz** – z potwierdzeniem, od razu zapisane w Steam. Ponowne zablokowanie (jak w Steam Achievement Manager) usuwa też datę odblokowania. Chronione 🔒 osiągnięcia (zmienić je może tylko serwer gry) są pomijane. Automatyczne przebiegi nadal nigdy same nie ruszają osiągnięć.
+- **Jak to działa:** worker ma dwa nowe tryby, `--list-achievements` oraz `--unlock` / `--lock` z nazwami osiągnięć; podczas odczytu lub zapisu Steam przez kilka sekund pokazuje grę jako uruchomioną.
+- **Testy:** 2 nowych testów (`achievement_view_test.dart`), łącznie 94.
+
 ## [3.0.9] – 2026-12-19
 
 ### Dodano – Free Packages: tylko rozdawnictwa, dema naprawdę wyłączone

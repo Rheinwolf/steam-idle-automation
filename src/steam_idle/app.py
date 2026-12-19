@@ -23,6 +23,8 @@ if __package__ in (None, ""):
     __package__ = "steam_idle"  # noqa: A001
 
 from . import __version__, config as cfg
+from .achievement_view import (RESULTS_OK, apply_percentages, fetch_global_percentages, format_unlock_time,
+                               plan_changes, run_worker, summary)
 from .cleanup import cleanup_steam_leftovers, restart_steam
 from .config import (ACH_ORDER_MODES, ACH_ORDER_PROGRESS, ACH_ORDER_RANDOM, FREE_WINDOW_LIMIT_MAX, PT_ORDER_LEAST_LEFT,
                      PT_ORDER_MODES,
@@ -1931,6 +1933,10 @@ class App:
                 command=lambda aid=appid, nm=name: self._start_single_playtime(aid, nm),
             )
             menu.add_separator()
+        menu.add_command(
+            label=t("lib_ctx_ach_view"),
+            command=lambda aid=appid, nm=name: self._open_achievement_view(aid, nm),
+        )
         menu.add_command(label=t("free_ctx_open_steam"), command=lambda r=row: self._on_lib_row_activate(0, r))
 
         def _copy_appid(val: str = appid_str) -> None:
@@ -3464,6 +3470,135 @@ class App:
                 label = f"● {label}"
             btn.configure(text=label, style="CompactAccent.TButton" if tab == self._ach_status_tab
                           else "Compact.TButton")
+
+    # -- achievement view (one game) ----------------------------------------
+    def _open_achievement_view(self, appid: int, name: str) -> None:
+        """Window with every achievement of one game; unlock or lock single ones."""
+        dll = self._dll()
+        if dll is None:
+            return
+        t = self.t
+        win = tk.Toplevel(self.root)
+        win.title(t("achv_title", name=name))
+        win.geometry("920x600")
+        win.configure(bg=PANEL)
+        head = ttk.Label(win, text=t("achv_loading", name=name), padding=(12, 10, 12, 4), justify="left")
+        head.pack(fill="x")
+        ttk.Label(win, text=t("achv_hint"), padding=(12, 0, 12, 6), justify="left",
+                  foreground=MUTED, wraplength=880).pack(fill="x")
+        bar = ttk.Frame(win, padding=(12, 0, 12, 6))
+        bar.pack(fill="x")
+        search_var = tk.StringVar()
+        show_var = tk.StringVar(value="all")
+        ttk.Label(bar, text=t("achv_search")).pack(side="left")
+        search = ttk.Entry(bar, textvariable=search_var, width=28)
+        search.pack(side="left", padx=(4, 12))
+        for key in ("all", "unlocked", "locked"):
+            ttk.Radiobutton(bar, text=t(f"achv_show_{key}"), value=key, variable=show_var).pack(side="left", padx=3)
+        frame = ttk.Frame(win)
+        frame.pack(fill="both", expand=True, padx=12)
+        cols = ("state", "display", "desc", "when", "percent")
+        tree = ttk.Treeview(frame, columns=cols, show="headings", selectmode="extended")
+        for col, width, anchor in (("state", 46, "center"), ("display", 220, "w"), ("desc", 380, "w"),
+                                   ("when", 130, "w"), ("percent", 80, "e")):
+            tree.heading(col, text=t(f"achv_col_{col}"), anchor=anchor)
+            tree.column(col, width=width, anchor=anchor, stretch=col in ("display", "desc"))
+        scroll = ttk.Scrollbar(frame, orient="vertical", command=tree.yview)
+        tree.configure(yscrollcommand=scroll.set)
+        scroll.pack(side="right", fill="y")
+        tree.pack(side="left", fill="both", expand=True)
+        buttons = ttk.Frame(win, padding=12)
+        buttons.pack(fill="x")
+        state: dict = {"rows": [], "busy": False}
+
+        def render() -> None:
+            needle = search_var.get().strip().lower()
+            show = show_var.get()
+            tree.delete(*tree.get_children())
+            for row in state["rows"]:
+                if show == "unlocked" and not row.achieved:
+                    continue
+                if show == "locked" and row.achieved:
+                    continue
+                if needle and needle not in f"{row.display} {row.desc} {row.name}".lower():
+                    continue
+                mark = ("🔒" if row.protected else "") + ("✓" if row.achieved else "✗")
+                desc = row.desc or (t("achv_hidden") if row.hidden else "")
+                pct = "" if row.percent is None else f"{row.percent:.1f} %"
+                tree.insert("", "end", iid=row.name,
+                            values=(mark, row.display, desc, format_unlock_time(row.unlocktime), pct))
+            got, total, prot = summary(state["rows"])
+            head.configure(text=t("achv_summary", name=name, got=got, total=total, protected=prot))
+
+        search_var.trace_add("write", lambda *_: render())
+        show_var.trace_add("write", lambda *_: render())
+
+        def set_busy(busy: bool, text: str = "") -> None:
+            state["busy"] = busy
+            for btn in (b_unlock, b_lock, b_reload):
+                btn.state(["disabled"] if busy else ["!disabled"])
+            if text:
+                head.configure(text=text)
+
+        def load() -> None:
+            set_busy(True, t("achv_loading", name=name))
+
+            def work() -> None:
+                result = run_worker(appid, list_all=True, dll=dll, steam_path=self.settings.steam_path)
+                percents = fetch_global_percentages(appid) if result.rows else {}
+                apply_percentages(result.rows, percents)
+
+                def done() -> None:
+                    if not win.winfo_exists():
+                        return
+                    state["rows"] = result.rows
+                    set_busy(False)
+                    if result.error and not result.rows:
+                        head.configure(text=t("achv_error", error=result.error))
+                    elif not result.rows:
+                        head.configure(text=t("achv_none", name=name))
+                    else:
+                        render()
+                self.events.put(("call", done))
+
+            threading.Thread(target=work, daemon=True).start()
+
+        def change(unlock: bool) -> None:
+            if state["busy"]:
+                return
+            names = plan_changes(state["rows"], tree.selection(), unlock)
+            if not names:
+                messagebox.showinfo(t("title"), t("achv_nothing_selected"), parent=win)
+                return
+            key = "achv_confirm_unlock" if unlock else "achv_confirm_lock"
+            if not messagebox.askyesno(t("title"), t(key, n=len(names), name=name), parent=win):
+                return
+            set_busy(True, t("achv_saving"))
+
+            def work() -> None:
+                result = run_worker(appid, unlock=names if unlock else (), lock=() if unlock else names,
+                                    dll=dll, steam_path=self.settings.steam_path)
+                ok = sum(1 for _, r in result.changes if r in RESULTS_OK)
+                msg = (t("achv_error", error=result.error) if result.error
+                       else t("achv_changed", ok=ok, n=len(names), name=name))
+
+                def done() -> None:
+                    self._append(msg)
+                    self.status.set(msg)
+                    if win.winfo_exists():
+                        load()
+                self.events.put(("call", done))
+
+            threading.Thread(target=work, daemon=True).start()
+
+        b_unlock = ttk.Button(buttons, text=t("achv_unlock"), command=lambda: change(True))
+        b_unlock.pack(side="left")
+        b_lock = ttk.Button(buttons, text=t("achv_lock"), command=lambda: change(False))
+        b_lock.pack(side="left", padx=8)
+        b_reload = ttk.Button(buttons, text=t("achv_reload"), command=load)
+        b_reload.pack(side="left")
+        ttk.Button(buttons, text=t("free_skipped_close"), command=win.destroy).pack(side="right")
+        load()
 
     def _show_list(self, games: list[Game]) -> None:
         sel = select_games(games, self.done, self.settings, random_seed=self._pt_random_seed)

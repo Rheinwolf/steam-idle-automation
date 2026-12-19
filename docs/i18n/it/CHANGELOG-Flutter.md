@@ -4,6 +4,14 @@
 
 Entrambi i programmi condividono lo stesso numero di versione e vengono pubblicati insieme. Una versione assente qui non contiene modifiche a questo programma.
 
+## [3.1.0] – 2026-12-19
+
+### Aggiunto – Vista obiettivi per gioco (sbloccare o ribloccare singoli obiettivi)
+- **Clic destro su un gioco → Mostra obiettivi:** una finestra elenca tutti gli obiettivi di quel gioco con stato, descrizione, la data in cui l'hai sbloccato e quanti giocatori nel mondo lo hanno. Con ricerca e filtro *Tutti / Sbloccati / Bloccati*. I testi arrivano nella lingua del tuo client Steam.
+- **Sblocca o riblocca esattamente ciò che selezioni** – con conferma, salvato subito su Steam. Ribloccare (come Steam Achievement Manager) cancella anche la data di sblocco. Gli obiettivi protetti 🔒 (solo il server del gioco può cambiarli) vengono esclusi. Le esecuzioni automatiche continuano a non toccare mai gli obiettivi da sole.
+- **Come funziona:** il worker ha due nuove modalità, `--list-achievements` e `--unlock` / `--lock` con i nomi degli obiettivi; Steam mostra il gioco in esecuzione per qualche secondo durante lettura o salvataggio.
+- **Test:** 2 nuovi test (`achievement_view_test.dart`), 94 in totale.
+
 ## [3.0.9] – 2026-12-19
 
 ### Aggiunto – Free Packages: solo promozioni gratuite, demo davvero escluse

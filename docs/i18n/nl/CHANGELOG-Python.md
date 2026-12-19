@@ -4,6 +4,14 @@
 
 Beide programma's delen één versienummer en verschijnen in dezelfde release. Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [3.1.0] – 2026-12-19
+
+### Toegevoegd – Prestatieoverzicht per spel (losse prestaties ontgrendelen of weer vergrendelen)
+- **Rechtsklik op een spel → Prestaties tonen:** een venster toont alle prestaties van dat spel met status, beschrijving, de datum waarop je ze ontgrendelde en hoeveel spelers wereldwijd ze hebben. Met zoeken en filter *Alle / Ontgrendeld / Vergrendeld*. De teksten komen in de taal van je Steam-client.
+- **Precies ontgrendelen of weer vergrendelen wat je selecteert** – met bevestiging, meteen op Steam opgeslagen. Weer vergrendelen (zoals Steam Achievement Manager) wist ook de ontgrendeldatum. Beschermde 🔒 prestaties (alleen de server van het spel mag ze wijzigen) worden overgeslagen. De automatische runs raken prestaties nog steeds nooit uit zichzelf aan.
+- **Hoe het werkt:** de worker heeft twee nieuwe modi, `--list-achievements` en `--unlock` / `--lock` met prestatienamen; Steam toont het spel een paar seconden als actief tijdens lezen of opslaan.
+- **Tests:** 8 nieuwe tests (`test_achievement_view.py`), in totaal 272.
+
 ## [3.0.9] – 2026-12-19
 
 ### Toegevoegd – Free Packages: alleen weggeefacties, demo's echt uit
