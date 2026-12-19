@@ -4,6 +4,15 @@
 
 Ambos programas comparten un mismo número de versión y se publican juntos. Una versión que falta aquí no contiene cambios en este programa.
 
+## [3.1.0] – 2026-12-19
+
+### Seguridad – Control remoto móvil cifrado
+- **HTTPS con certificado propio del PC:** el control remoto móvil ahora va cifrado (TLS). El programa crea su propio certificado al primer inicio; ambos programas lo comparten (`remote_tls_cert.pem` junto a `config.json`).
+- **Pinning:** el código QR lleva la huella del certificado. La app solo acepta ese certificado, así nadie en la misma Wi-Fi puede escuchar ni hacerse pasar por tu PC. *Ajustes → Control remoto móvil* muestra la huella.
+- **Nuevo certificado – tú decides:** *nunca*, *en cada inicio* (predeterminado) o *cada X días/semanas*. Los móviles emparejados adoptan el nuevo solos, protegidos por un secreto del QR – sin volver a escanear.
+- **Navegador:** el control web avisa una vez por certificado (autofirmado); es normal. El cifrado se puede desactivar.
+- **Pruebas:** 11 pruebas nuevas, 270 en total.
+
 ## [3.0.9] – 2026-12-19
 
 ### Añadido – Free Packages: solo promociones gratis, demos de verdad fuera

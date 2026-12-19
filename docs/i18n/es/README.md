@@ -74,6 +74,7 @@ Tienes el resumen con progreso y tiempo restante, iniciar/detener ⏱ Tiempo de 
 
 - **Fuera de casa:** instala [Tailscale](https://tailscale.com/) en el PC y en el móvil y usa la dirección marcada *Tailscale* (100.x.x.x).
 - **Seguridad:** desactivado por defecto. Cada petición necesita el código de emparejamiento, 10 códigos erróneos bloquean esa dirección un minuto, *Nuevo código* desconecta todos los móviles. Los logros solo empiezan tras una confirmación en el móvil.
+- **Cifrado (nuevo en 3.1.0):** la conexión es HTTPS con un certificado que crea el propio PC; la app comprueba su huella desde el QR, así nadie en medio puede escuchar ni hacerse pasar por el PC. *Nuevo certificado*: *nunca*, *en cada inicio* o *cada X días/semanas* – los móviles emparejados lo adoptan solos. Un navegador avisa una vez por certificado (autofirmado); es normal.
 - **Desarrolladores:** la API para una futura app nativa está en [docs/REMOTE_API.md](../../REMOTE_API.md).
 
 ### 📱 App móvil para Android y iPhone (nuevo en 3.0.8)

@@ -4,6 +4,15 @@
 
 Les deux programmes partagent un même numéro de version et sont publiés ensemble. Une version absente ici ne contient aucune modification de ce programme.
 
+## [3.1.0] – 2026-12-19
+
+### Sécurité – Télécommande mobile chiffrée
+- **HTTPS avec le certificat du PC :** la télécommande mobile est désormais chiffrée (TLS). Le programme crée son propre certificat au premier démarrage ; les deux programmes le partagent (`remote_tls_cert.pem` à côté de `config.json`).
+- **Épinglage :** le QR code contient l'empreinte du certificat. L'app n'accepte que ce certificat : personne sur le même Wi-Fi ne peut écouter ni se faire passer pour votre PC. *Paramètres → Télécommande mobile* affiche l'empreinte.
+- **Nouveau certificat – à vous de choisir :** *jamais*, *à chaque démarrage* (par défaut) ou *tous les X jours/semaines*. Les téléphones appairés reprennent le nouveau tout seuls, grâce à un secret du QR code – sans nouveau scan.
+- **Navigateur :** la télécommande web avertit une fois par certificat (auto-signé) ; c'est normal. Le chiffrement peut être désactivé.
+- **Tests :** 11 nouveaux tests, 270 au total.
+
 ## [3.0.9] – 2026-12-19
 
 ### Ajouté – Free Packages : seulement les offres gratuites, démos vraiment exclues

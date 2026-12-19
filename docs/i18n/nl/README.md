@@ -74,6 +74,7 @@ Je krijgt het overzicht met voortgang en resterende tijd, starten/stoppen voor �
 
 - **Onderweg:** installeer [Tailscale](https://tailscale.com/) op pc en telefoon en gebruik het adres gemarkeerd met *Tailscale* (100.x.x.x).
 - **Veiligheid:** standaard uit. Elk verzoek vraagt de koppelcode, 10 foute codes blokkeren dat adres een minuut, *Nieuwe code* koppelt alle telefoons los. Prestaties starten pas na een bevestiging op de telefoon.
+- **Versleuteling (nieuw in 3.1.0):** de verbinding is HTTPS met een certificaat dat de pc zelf maakt; de app controleert de vingerafdruk uit de QR-code, dus niemand ertussen kan meeluisteren of zich voordoen als de pc. *Nieuw certificaat*: *nooit*, *bij elke start* of *elke X dagen/weken* – gekoppelde telefoons nemen het zelf over. Een browser waarschuwt één keer per certificaat (zelf gemaakt); dat is normaal.
 - **Ontwikkelaars:** de API voor een toekomstige native app staat in [docs/REMOTE_API.md](../../REMOTE_API.md).
 
 ### 📱 Telefoon-app voor Android en iPhone (nieuw in 3.0.8)
