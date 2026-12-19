@@ -4,6 +4,12 @@
 
 Les deux programmes partagent un même numéro de version et sont publiés ensemble. Une version absente ici ne contient aucune modification de ce programme.
 
+## [3.3.9] – 2026-12-19
+
+### Modifié – Réessayer les succès protégés
+- **Bouton déplacé :** *Réessayer les protégés* n'est plus placé entre les onglets Succès comme un onglet de plus. Il n'apparaît que dans l'onglet *Vérifié – protégé*, à l'écart et sans nombre : *🔁 Réessayer ▾* ouvre un menu avec *Tous les titres protégés (n)*. Un seul titre retourne dans *Ouverts* par clic droit › *🔁 Réessayer ce titre protégé*.
+- **Tests :** 4 nouveaux tests (`test_retry_protected_menu.py`), 469 au total.
+
 ## [3.3.8] – 2026-12-19
 
 ### Modifié – Le cache des Free Packages est lisible

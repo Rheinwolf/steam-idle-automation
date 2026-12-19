@@ -4,6 +4,12 @@
 
 Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Release. Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [3.3.9] – 2026-12-19
+
+### Geändert – Geschützte Achievements erneut versuchen
+- **Knopf umgezogen:** *Geschützte erneut versuchen* steht nicht mehr zwischen den Achievements-Reitern, wo er wie ein eigener Reiter aussah. Er erscheint nur noch im Reiter *Geprüft – geschützt*, mit Abstand und ohne Zahl: *🔁 Erneut versuchen ▾* öffnet ein Menü mit *Alle geschützten Titel (n)*. Ein einzelner Titel kommt per Rechtsklick › *Wieder in die Achievement-Liste* zurück nach *Offen*.
+- **Tests:** insgesamt 178.
+
 ## [3.3.8] – 2026-12-19
 
 ### Geändert – Free-Packages-Cache ist lesbar

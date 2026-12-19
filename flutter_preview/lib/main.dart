@@ -46,7 +46,7 @@ import 'remote_qr.dart';
 import 'theme.dart';
 
 /// The one place for the app version (window, sidebar, debug log).
-const String kAppVersion = '3.3.8';
+const String kAppVersion = '3.3.9';
 
 void main(List<String> args) {
   Autostart.launchArgs = args;
@@ -6664,13 +6664,42 @@ class _PreviewShellState extends State<PreviewShell>
               _achTabPill(p, 'done', tr('Fertig ({0})', [tabCounts['done']])),
               _achTabPill(p, 'checked', tr('Geprüft – geschützt ({0})', [tabCounts['checked']])),
               _achTabPill(p, 'skipped', tr('Übersprungen ({0})', [tabCounts['skipped']])),
-              // Like "Übersprungene erneut versuchen" in Free Packages, for the protected titles.
-              TextButton.icon(
-                onPressed: (tabCounts['checked'] ?? 0) == 0 ? null : () => unawaited(_retryProtectedAch()),
-                icon: const Icon(Icons.replay_rounded, size: 15),
-                label: Text(tr('Geschützte erneut versuchen ({0})', [tabCounts['checked']]),
-                    style: const TextStyle(fontSize: 11.5)),
-              ),
+              // Like "Übersprungene erneut versuchen" in Free Packages: only on the
+              // protected tab, set apart from the pills and without a count (the
+              // count is in its menu). Single titles: right-click › "Wieder in die
+              // Achievement-Liste".
+              if (_achTab == 'checked') ...[
+                const SizedBox(width: 10),
+                PopupMenuButton<String>(
+                  key: const ValueKey('ach_retry_protected_menu'),
+                  enabled: (tabCounts['checked'] ?? 0) > 0,
+                  tooltip: tr('Geschützte Titel erneut versuchen'),
+                  onSelected: (v) {
+                    if (v == 'all') unawaited(_retryProtectedAch());
+                  },
+                  itemBuilder: (_) => [
+                    PopupMenuItem(
+                      value: 'all',
+                      child: Text(tr('Alle geschützten Titel ({0})', [tabCounts['checked']])),
+                    ),
+                    PopupMenuItem(
+                      enabled: false,
+                      child: Text(tr('Einzelner Titel: in der Liste rechtsklicken')),
+                    ),
+                  ],
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(Icons.replay_rounded, size: 15, color: p.warning),
+                        const SizedBox(width: 4),
+                        Text(tr('Erneut versuchen ▾'), style: TextStyle(color: p.warning, fontSize: 11.5)),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
             ],
           ),
           const SizedBox(height: 10),

@@ -4,6 +4,12 @@
 
 Beide programma's delen één versienummer en verschijnen in dezelfde release. Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [3.3.9] – 2026-12-19
+
+### Gewijzigd – Beschermde prestaties opnieuw proberen
+- **Knop verplaatst:** *Beschermde opnieuw proberen* staat niet meer tussen de Prestaties-tabbladen alsof het een extra tabblad is. Hij verschijnt alleen op het tabblad *Gecontroleerd – beschermd*, met wat ruimte en zonder getal: *🔁 Opnieuw proberen ▾* opent een menu met *Alle beschermde titels (n)*. Eén titel gaat terug naar *Open* via rechtsklik › *Terug in de prestatielijst*.
+- **Tests:** 178 in totaal.
+
 ## [3.3.8] – 2026-12-19
 
 ### Gewijzigd – Free Packages-cache is leesbaar

@@ -23,7 +23,7 @@
 
 Onglets **Tous / Ouverts / Terminés / Vérifiés / Ignorés**. *Vérifiés* = jeux où rien n'a pu être débloqué (ex. succès protégés par le serveur).
 
-- **Réessayer les protégés :** les onglets Succès ont un nouveau bouton *🔁 Réessayer les protégés (n)*, comme *Réessayer les ignorés* dans Free Packages. Il renvoie chaque titre de *Vérifié – protégé* vers *Ouverts*, et le prochain passage Succès le revérifie avec la liste actuelle de Steam. Les succès que Steam marque comme protégés (serveur uniquement) restent impossibles à débloquer par un outil – réessayer aide si un jeu a été mis à jour ou si quelque chose a échoué avant. (3.3.7)
+- **Réessayer les protégés :** les onglets Succès ont un nouveau bouton *🔁 Réessayer les protégés (n)*, comme *Réessayer les ignorés* dans Free Packages. Il renvoie chaque titre de *Vérifié – protégé* vers *Ouverts*, et le prochain passage Succès le revérifie avec la liste actuelle de Steam. Les succès que Steam marque comme protégés (serveur uniquement) restent impossibles à débloquer par un outil – réessayer aide si un jeu a été mis à jour ou si quelque chose a échoué avant. (3.3.7) Depuis 3.3.9, le bouton *🔁 Réessayer ▾* n'apparaît que dans l'onglet *Vérifié – protégé*, à l'écart et sans nombre ; son menu propose tous les titres protégés, un seul titre se réessaie par clic droit.
 
 ## Succès protégés
 

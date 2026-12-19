@@ -4,6 +4,12 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [3.3.9] – 2026-12-19
+
+### Changed – Retry protected achievements
+- **Retry button moved:** *Retry protected* no longer sits between the Achievements tabs like an extra tab. It only appears on the *Checked – protected* tab, set apart and without a number: *🔁 Retry ▾* opens a menu with *All protected titles (n)*. A single title goes back to *Open* with a right-click › *🔁 Retry this protected title*.
+- **Tests:** 4 new tests (`test_retry_protected_menu.py`), 469 in total.
+
 ## [3.3.8] – 2026-12-19
 
 ### Changed – Free Packages cache is readable

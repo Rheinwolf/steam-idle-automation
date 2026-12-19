@@ -4,6 +4,12 @@
 
 Entrambi i programmi condividono lo stesso numero di versione e vengono pubblicati insieme. Una versione assente qui non contiene modifiche a questo programma.
 
+## [3.3.9] – 2026-12-19
+
+### Modificato – Riprova obiettivi protetti
+- **Pulsante spostato:** *Riprova protetti* non sta più tra le schede Obiettivi come se fosse un'altra scheda. Compare solo nella scheda *Controllato – protetto*, distanziato e senza numero: *🔁 Riprova ▾* apre un menu con *Tutti i titoli protetti (n)*. Un singolo titolo torna in *Aperti* con clic destro › *Rimetti nell'elenco obiettivi*.
+- **Test:** 178 in totale.
+
 ## [3.3.8] – 2026-12-19
 
 ### Modificato – La cache dei Free Packages è leggibile
