@@ -120,6 +120,10 @@ Steam Idle Automation 以 **两个独立程序** 提供，你可以分别安装�
 | 0.26.1 | **防连续 3+ 锁区包死锁的全列表随机抽检：** 连续 3 次 `HTTP 500` 进入冷却前从全目录随机抽取最多 2 个新包验证（10+ 连续锁区包也能自动跳过不卡死，冷却探测同步随机化） | ✅ |
 | 1.0.0 | 完善细节与完整手册 | ✅ |
 
+## 社区
+
+[行为准则](CODE_OF_CONDUCT.md) · [贡献指南](CONTRIBUTING.md) · [安全策略](SECURITY.md) · [无障碍](ACCESSIBILITY.md) · [支持](SUPPORT.md) · [Wiki](https://github.com/Rheinwolf/steam-idle-automation/wiki/zh-CN-Home)
+
 ## 免责声明
 
 本项目仅供在**你自己的** Steam 账户上使用。挂机累计游戏时长和解锁成就可能违背 Steam 订户协议的精神以及部分游戏的规则。切勿在带有反作弊保护的游戏中使用。使用风险自负。本项目与 Valve Corporation 无关。Steam 及 Steam 标志是 Valve Corporation 的商标。

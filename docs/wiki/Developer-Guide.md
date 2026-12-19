@@ -41,6 +41,6 @@ Every push to `main` builds one release `v<VERSION>`: Windows Setup/Portable for
 The wiki lives in **`docs/wiki/`** in the repository. The workflow `wiki.yml` copies it to the GitHub wiki on every push to `main` that touches `docs/wiki/`. **Don't edit pages on the wiki website** – they are overwritten.
 
 - English pages: `docs/wiki/<Page>.md`
-- Translations: `docs/wiki/<lang>/<lang>-<Page>.md` (wiki page names must be unique)
+- Translations: `docs/wiki/<lang>-<Page>.md` (wiki page names must be unique)
 - Every change to a feature or setting → update the English page **and** the 16 translations in the same pull request.
 - `tests/test_wiki.py` checks that every page exists in all 17 languages and that wiki links point to existing pages.

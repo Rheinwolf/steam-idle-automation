@@ -14,7 +14,12 @@
 **Reference**
 - [⚙ Settings](Settings-Reference)
 - [🔐 Data and privacy](Data-and-Privacy)
-- [❓ FAQ & troubleshooting](FAQ-and-Troubleshooting)
+- [❓ FAQ & troubleshooting](FAQ)
 - [🛠 Developer guide](Developer-Guide)
 
-**🌍** [de](de-Home) · [fr](fr-Home) · [es](es-Home) · [it](it-Home) · [pt-BR](pt-BR-Home) · [nl](nl-Home) · [pl](pl-Home) · [ru](ru-Home) · [uk](uk-Home) · [tr](tr-Home) · [ja](ja-Home) · [zh-CN](zh-CN-Home) · [zh-TW](zh-TW-Home) · [ko](ko-Home) · [ar](ar-Home) · [hi](hi-Home)
+**🌍 Languages**
+[English](Home) · [Deutsch](de-Home) · [Français](fr-Home) · [Español](es-Home) · [Italiano](it-Home) · [Português (BR)](pt-BR-Home) · [Nederlands](nl-Home) · [Polski](pl-Home) · [Русский](ru-Home) · [Українська](uk-Home) · [Türkçe](tr-Home) · [日本語](ja-Home) · [简体中文](zh-CN-Home) · [繁體中文](zh-TW-Home) · [한국어](ko-Home) · [العربية](ar-Home) · [हिन्दी](hi-Home)
+
+*Each language's start page lists all its pages.*
+
+**📦 [Downloads](https://github.com/Rheinwolf/steam-idle-automation/releases/latest)**

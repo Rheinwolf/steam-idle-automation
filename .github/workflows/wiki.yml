@@ -1,16 +1,12 @@
-name: Publish wiki
+name: Sync wiki
 
-# The wiki is written in the repository (docs/wiki/: English pages plus the
-# 16 translations in docs/wiki/<lang>/). Every push to main that changes it
-# mirrors the folder 1:1 to the GitHub wiki (Rheinwolf/steam-idle-automation.wiki),
-# so the wiki is always as current as main. Pages edited on the wiki website
-# are overwritten – change docs/wiki/ instead.
+# The wiki pages live in docs/wiki/ (English + 16 translations), so they are
+# reviewed in pull requests like any other file. Every push to main that
+# changes docs/wiki/ copies them into the GitHub wiki.
 on:
   push:
     branches: [main]
-    paths:
-      - "docs/wiki/**"
-      - ".github/workflows/wiki.yml"
+    paths: ["docs/wiki/**", ".github/workflows/wiki.yml"]
   workflow_dispatch:
 
 permissions:
@@ -21,33 +17,36 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  publish:
+  sync:
     runs-on: ubuntu-latest
     steps:
-      # SHA-256 repository: actions/checkout does not support it yet.
+      # SHA-256 repository: actions/checkout cannot fetch it, use plain git.
       - name: Check out (SHA-256 repository)
         env:
           TOKEN: ${{ github.token }}
         run: |
-          git init -q --object-format=sha256 src
-          cd src
+          git init -q --object-format=sha256 repo
+          cd repo
           git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
-          git fetch -q --depth 1 origin "$GITHUB_SHA"
+          git fetch -q --depth 1 origin "$GITHUB_REF"
           git checkout -q FETCH_HEAD
 
-      - name: Mirror docs/wiki to the GitHub wiki
+      - name: Push pages to the wiki
         env:
           TOKEN: ${{ github.token }}
         run: |
           git clone -q "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.wiki.git" wiki
-          rsync -a --delete --exclude ".git" src/docs/wiki/ wiki/
           cd wiki
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Replace every page with the version from docs/wiki/ (flat names).
+          git rm -q -r --ignore-unmatch -- '*.md' > /dev/null
+          cp ../repo/docs/wiki/*.md .
           git add -A
           if git diff --cached --quiet; then
             echo "Wiki already up to date."
             exit 0
           fi
-          git commit -q -m "Sync wiki from ${GITHUB_SHA::12} (docs/wiki)"
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -q -m "Sync wiki from docs/wiki (${GITHUB_SHA:0:12})"
           git push -q origin HEAD
+          echo "Wiki updated."

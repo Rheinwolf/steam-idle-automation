@@ -120,6 +120,10 @@ Une vraie app au lieu de la page web – les mêmes fonctions, plus un scanner Q
 | 0.26.1 | **Test aléatoire sur tout le catalogue contre les blocs de 3+ paquets bloqués :** Avant un cooldown après 3 `HTTP 500`, teste jusqu’à 2 nouveaux paquets au hasard dans toute la liste (aucun blocage même avec 10+ jeux restreints à la suite ; sondes aléatoires) | ✅ |
 | 1.0.0 | Finitions et manuel complet | ✅ |
 
+## Communauté
+
+[Code de conduite](CODE_OF_CONDUCT.md) · [Contribuer](CONTRIBUTING.md) · [Politique de sécurité](SECURITY.md) · [Accessibilité](ACCESSIBILITY.md) · [Assistance](SUPPORT.md) · [Wiki](https://github.com/Rheinwolf/steam-idle-automation/wiki/fr-Home)
+
 ## Avertissement
 
 Ce projet est destiné uniquement à **votre propre** compte Steam. Faire tourner des jeux pour le temps de jeu et débloquer des succès peut aller à l'encontre de l'esprit de l'accord de souscription Steam et des règles de certains jeux. Ne l'utilisez jamais avec des jeux protégés par un anti-triche. Utilisation à vos risques et périls. Ce projet n'est pas affilié à Valve Corporation. Steam et le logo Steam sont des marques de Valve Corporation.

@@ -4,6 +4,14 @@
 
 Os dois programas compartilham um mesmo número de versão e saem no mesmo release. Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [3.3.0] – 2026-12-19
+
+### Documentação – Padrões da comunidade e wiki
+- **Arquivos da comunidade:** novo código de conduta, guia de contribuição, política de segurança (como relatar uma vulnerabilidade em particular), declaração de acessibilidade e página de suporte – todos em 17 idiomas.
+- **Modelos do GitHub:** formulários para bugs e pedidos de recursos, um link para relatos de segurança privados e uma checklist de pull request.
+- **Wiki:** início, instalação e perguntas frequentes em 17 idiomas; as páginas ficam em `docs/wiki/` e são copiadas automaticamente para o wiki do GitHub a cada push.
+- **Nada muda no programa em si.**
+
 ## [3.2.7] – 2026-12-19
 
 ### Adicionado – Meta de idle "preço por hora"

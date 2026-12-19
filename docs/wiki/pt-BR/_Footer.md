@@ -1,1 +1,0 @@
-[Steam Idle Automation](https://github.com/Rheinwolf/steam-idle-automation) · Licença MIT · Sem vínculo com a Valve. Steam é marca da Valve Corporation. · Esta wiki é gerada a partir de [`docs/wiki/`](https://github.com/Rheinwolf/steam-idle-automation/tree/main/docs/wiki) – edições no site são sobrescritas.

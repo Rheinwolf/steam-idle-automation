@@ -19,7 +19,7 @@ Think of it as a polite stand-in: it sits in the game's seat so the clock keeps 
 | control the PC from my phone | [Phone remote](Phone-Remote) |
 | look up one setting | [Settings reference](Settings-Reference) |
 | know which files the program writes | [Data and privacy](Data-and-Privacy) |
-| fix a problem | [FAQ and troubleshooting](FAQ-and-Troubleshooting) |
+| fix a problem | [FAQ and troubleshooting](FAQ) |
 | build or change the code | [Developer guide](Developer-Guide) |
 
 ## Two programs, one version
@@ -38,5 +38,10 @@ Both programs come in every release with one shared version number and share the
 - Never idle games with anti-cheat (CS2, Dota 2, PUBG, Rust …). They are on the exclusion list by default.
 - Achievements are **off** by default.
 - The program never needs your Steam password.
+
+## More
+- [README](https://github.com/Rheinwolf/steam-idle-automation#readme) – all features in detail
+- [Downloads (latest release)](https://github.com/Rheinwolf/steam-idle-automation/releases/latest)
+- [Code of Conduct](https://github.com/Rheinwolf/steam-idle-automation/blob/main/CODE_OF_CONDUCT.md) · [Contributing](https://github.com/Rheinwolf/steam-idle-automation/blob/main/CONTRIBUTING.md) · [Security policy](https://github.com/Rheinwolf/steam-idle-automation/blob/main/SECURITY.md) · [Accessibility](https://github.com/Rheinwolf/steam-idle-automation/blob/main/ACCESSIBILITY.md) · [Support](https://github.com/Rheinwolf/steam-idle-automation/blob/main/SUPPORT.md)
 
 *This wiki is kept in the repository under `docs/wiki/` and published automatically with every change. Current version: see [Releases](https://github.com/Rheinwolf/steam-idle-automation/releases).*

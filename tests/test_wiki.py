@@ -1,4 +1,4 @@
-"""The wiki in docs/wiki/: every page in all 17 languages, no broken wiki links."""
+"""The wiki in docs/wiki/ (flat: <Page>.md + <lang>-<Page>.md): every page in all 17 languages, no broken wiki links."""
 
 import re
 import unittest
@@ -12,7 +12,9 @@ LINK = re.compile(r"\]\(([^)\s#:]+)(?:#[^)]*)?\)")
 
 
 def english_pages():
-    return sorted(p.stem for p in WIKI.glob("*.md"))
+    """English pages are the files without a language prefix (flat wiki layout)."""
+    prefixes = tuple(f"{lang}-" for lang in LANGS)
+    return sorted(p.stem for p in WIKI.glob("*.md") if not p.stem.startswith(prefixes))
 
 
 class WikiTest(unittest.TestCase):
@@ -24,8 +26,9 @@ class WikiTest(unittest.TestCase):
     def test_every_page_translated(self):
         for lang in LANGS:
             for page in english_pages():
-                name = page if page.startswith("_") else f"{lang}-{page}"
-                path = WIKI / lang / f"{name}.md"
+                if page.startswith("_"):
+                    continue  # one sidebar and footer for the whole wiki
+                path = WIKI / f"{lang}-{page}.md"
                 with self.subTest(lang=lang, page=page):
                     self.assertTrue(path.is_file(), f"missing {path.relative_to(WIKI)}")
                     self.assertGreater(len(path.read_text(encoding="utf-8").strip()), 20)
@@ -33,19 +36,18 @@ class WikiTest(unittest.TestCase):
     def test_no_extra_translated_pages(self):
         known = set(english_pages())
         for lang in LANGS:
-            for path in (WIKI / lang).glob("*.md"):
-                stem = path.stem
-                base = stem if stem.startswith("_") else stem[len(lang) + 1:]
+            for path in WIKI.glob(f"{lang}-*.md"):
+                base = path.stem[len(lang) + 1:]
                 with self.subTest(file=str(path.relative_to(WIKI))):
                     self.assertIn(base, known, "translation without an English page")
 
-    def test_page_names_unique(self):
-        names = [p.stem for p in WIKI.rglob("*.md") if not p.stem.startswith("_")]
-        self.assertEqual(len(names), len(set(names)))
+    def test_flat_layout(self):
+        # The wiki sync copies docs/wiki/*.md only: no sub folders.
+        self.assertEqual([p for p in WIKI.iterdir() if p.is_dir()], [])
 
     def test_wiki_links_point_to_pages(self):
-        names = {p.stem for p in WIKI.rglob("*.md")}
-        for path in WIKI.rglob("*.md"):
+        names = {p.stem for p in WIKI.glob("*.md")}
+        for path in WIKI.glob("*.md"):
             for target in LINK.findall(path.read_text(encoding="utf-8")):
                 if "." in target or "/" in target:
                     continue  # file in the repository or external

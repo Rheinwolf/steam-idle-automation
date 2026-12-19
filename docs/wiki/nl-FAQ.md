@@ -1,0 +1,45 @@
+# FAQ en probleemoplossing
+
+## Vragen
+
+**Kan ik verbannen worden?**
+Voor Steam is idlen hetzelfde als een game die op de achtergrond draait. Valves VAC is gericht op valsspelen in multiplayer – daarom zijn anti-cheat-games standaard uitgesloten. Prestaties ontgrendelen kan tegen de regels van sommige games ingaan. Alleen met je eigen account, op eigen risico.
+
+**Moet de game geïnstalleerd zijn?**
+Nee. Alleen *één* geïnstalleerde game is nuttig, omdat zijn `steam_api64.dll` wordt geleend – en zelfs dat is sinds 3.1.7 niet meer nodig (Steams eigen `steamclient64.dll`).
+
+**Kan ik ondertussen gewoon spelen?**
+Ja. Sinds 3.1.6 pauzeert het idlen terwijl je zelf speelt. Vrienden zien de geïdlede game mogelijk als „speelt nu”.
+
+**Waarom 30 games en niet meer?**
+Steam staat 32 tegelijk per account toe. 30 laat ruimte voor jou.
+
+**Moet de pc aan blijven?**
+Ja, speeltijd telt alleen zolang het programma draait. Stop en ga verder wanneer je wilt – de voortgang wordt bewaard.
+
+**Python of Flutter?**
+Dezelfde functies. Flutter ziet er moderner uit (alleen Windows); Python draait ook op macOS en Linux. Instellingen worden gedeeld, dus je kunt wisselen.
+
+**Ik heb een fout / beveiligingsprobleem gevonden.**
+Fouten: open een [issue](https://github.com/Rheinwolf/steam-idle-automation/issues/new/choose). Beveiligingsproblemen: meld ze vertrouwelijk, zie het [beveiligingsbeleid](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/i18n/nl/SECURITY.md).
+
+## Problemen
+
+| Probleem | Oplossing |
+|---|---|
+| Test toont niets in Steam | Draait Steam en ben je ingelogd? Zelfde Windows-gebruiker? Kijk in het 📜 Logboek. |
+| „Steam init failed” (code 3) | Steam draait niet, of deze game weigert (sommige games). Hij wordt overgeslagen. |
+| „DLL-probleem” (code 2) | Geen `steam_api64.dll` gevonden → zet `steam_library` op `steamclient` of installeer een kleine Steam-game. |
+| Maar ~600 games in plaats van alle | Update naar 2.8.1+ (Steams nieuwe appinfo-delen). Voeg een API-key toe voor volledige nauwkeurigheid. |
+| Speeltijden te hoog weergegeven | Alleen weergave – opgelost in 3.2.3. Steams eigen getal klopt. |
+| Free Packages: „rate limited” | Steams limiet (≈30 per 90 min). Het programma wacht vanzelf. |
+| Free Packages: HTTP 403 | Pakket geblokkeerd voor je account/regio; wordt overgeslagen. Als *alles* mislukt: opnieuw inloggen. |
+| Loginvenster sluit meteen | Edge/Chrome-update; opnieuw proberen of andere browser. |
+| Telefoon maakt geen verbinding | Zelfde wifi? Firewall toegestaan? Bediening aan? Juist adres (niet 127.0.0.1)? Onderweg: Tailscale. |
+| Browser waarschuwt over certificaat | Normaal (zelfgemaakt certificaat). Eén keer doorgaan. |
+| SmartScreen / virusscanner waarschuwt | Het programma is niet ondertekend. Download alleen van de officiële Releases-pagina. |
+| macOS: „app is beschadigd” | `xattr -cr /Applications/SteamIdleAutomation.app` |
+
+## Logs
+
+📜 Logboek → *Logbestand openen*. Zet het niveau op *Alles* (`debug_log_level: all`) om elke stap te zien. Geheimen worden automatisch verborgen, dus je kunt logfragmenten delen in een [issue](https://github.com/Rheinwolf/steam-idle-automation/issues).
