@@ -4,6 +4,13 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [3.2.0] – 2026-12-19
+
+### Added – Disk space and installs
+- **Disk space & installs:** a new button in Settings opens a window with every Steam library folder (free space and a fill bar), every installed game by size with last played date, an *Open folder* and an *Uninstall in Steam* button (Steam does the uninstalling).
+- **Leftovers:** shader cache and workshop files of games that are no longer installed, plus abandoned downloads and temp folders, with their sizes. Selected leftovers go to the recycle bin only (Windows Recycle Bin, macOS Trash, Linux trash) – never deleted for good, and never a game folder.
+- **Tests:** 7 new tests (`test_storage.py`), 333 in total.
+
 ## [3.1.9] – 2026-12-19
 
 ### Added – Wishlist and deal alarm

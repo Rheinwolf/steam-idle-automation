@@ -4,6 +4,13 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [3.2.0] – 2026-12-19
+
+### Eklendi – Disk alanı ve kurulumlar
+- **Disk alanı ve kurulumlar:** Ayarlar'daki yeni düğme her Steam kütüphane klasörünü (boş alan ve doluluk çubuğu), boyuta göre her kurulu oyunu son oynanma tarihiyle ve *Klasörü aç* ile *Steam'de kaldır* düğmeleriyle gösteren bir pencere açar (kaldırmayı Steam yapar).
+- **Artıklar:** artık kurulu olmayan oyunların gölgelendirici önbelleği ve Atölye dosyaları, ayrıca yarım kalan indirmeler ve geçici klasörler, boyutlarıyla. Seçilen artıklar yalnızca geri dönüşüm kutusuna gider (Windows, macOS, Linux) – asla kalıcı silinmez ve asla bir oyun klasörü değildir.
+- **Testler:** 5 yeni test (`storage_test.dart`), toplam 129.
+
 ## [3.1.9] – 2026-12-19
 
 ### Eklendi – İstek listesi ve indirim alarmı

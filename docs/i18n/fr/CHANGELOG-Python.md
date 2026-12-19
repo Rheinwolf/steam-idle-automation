@@ -4,6 +4,13 @@
 
 Les deux programmes partagent un même numéro de version et sont publiés ensemble. Une version absente ici ne contient aucune modification de ce programme.
 
+## [3.2.0] – 2026-12-19
+
+### Ajouté – Espace disque et installations
+- **Espace disque & installations :** un nouveau bouton dans les Paramètres ouvre une fenêtre avec chaque dossier de bibliothèque Steam (espace libre et barre de remplissage), chaque jeu installé par taille avec la date de dernière partie, un bouton *Ouvrir le dossier* et *Désinstaller dans Steam* (c'est Steam qui désinstalle).
+- **Restes :** cache de shaders et fichiers Workshop de jeux qui ne sont plus installés, ainsi que téléchargements abandonnés et dossiers temporaires, avec leur taille. Les restes sélectionnés vont uniquement à la corbeille (Windows, macOS, Linux) – jamais supprimés définitivement, et jamais un dossier de jeu.
+- **Tests :** 7 nouveaux tests (`test_storage.py`), 333 au total.
+
 ## [3.1.9] – 2026-12-19
 
 ### Ajouté – Liste de souhaits et alerte promo

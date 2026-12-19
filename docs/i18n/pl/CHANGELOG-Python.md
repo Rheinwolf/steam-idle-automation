@@ -4,6 +4,13 @@
 
 Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [3.2.0] – 2026-12-19
+
+### Dodano – Miejsce na dysku i instalacje
+- **Miejsce i instalacje:** nowy przycisk w Ustawieniach otwiera okno z każdym folderem biblioteki Steam (wolne miejsce i pasek zapełnienia), każdą zainstalowaną grą według rozmiaru z datą ostatniej gry oraz przyciskami *Otwórz folder* i *Odinstaluj w Steam* (odinstalowuje Steam).
+- **Pozostałości:** pamięć podręczna shaderów i pliki Warsztatu gier, które nie są już zainstalowane, a także porzucone pobrania i foldery tymczasowe, z rozmiarem. Zaznaczone pozostałości trafiają tylko do kosza (Windows, macOS, Linux) – nigdy nie są usuwane na stałe i nigdy nie jest to folder gry.
+- **Testy:** 7 nowych testów (`test_storage.py`), łącznie 333.
+
 ## [3.1.9] – 2026-12-19
 
 ### Dodano – Lista życzeń i alarm promocji

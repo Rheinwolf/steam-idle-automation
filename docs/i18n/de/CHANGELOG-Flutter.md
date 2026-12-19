@@ -4,6 +4,13 @@
 
 Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Release. Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [3.2.0] – 2026-12-19
+
+### Neu – Speicher und Installationen
+- **Speicher & Installationen:** Ein neuer Knopf in den Einstellungen öffnet ein Fenster mit jedem Steam-Bibliotheksordner (freier Platz und Füllbalken), jedem installierten Spiel nach Größe mit „zuletzt gespielt“, einem Knopf *Ordner öffnen* und *In Steam deinstallieren* (das Deinstallieren macht Steam).
+- **Reste:** Shader-Cache und Workshop-Dateien von Spielen, die nicht mehr installiert sind, dazu abgebrochene Downloads und Temp-Ordner, jeweils mit Größe. Markierte Reste wandern nur in den Papierkorb (Windows-Papierkorb, macOS-Papierkorb, Linux-Papierkorb) – nie endgültig gelöscht und nie ein Spielordner.
+- **Tests:** 5 neue Tests (`storage_test.dart`), insgesamt 129.
+
 ## [3.1.9] – 2026-12-19
 
 ### Neu – Wunschliste und Angebots-Alarm
