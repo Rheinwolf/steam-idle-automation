@@ -36,6 +36,14 @@ typedef _GetAchDart = int Function(Pointer<Void> self, Pointer<Uint8> name, Poin
 typedef _SetAchNative = Uint8 Function(Pointer<Void> self, Pointer<Uint8> name);
 typedef _SetAchDart = int Function(Pointer<Void> self, Pointer<Uint8> name);
 
+typedef _GetAchTimeNative = Uint8 Function(
+    Pointer<Void> self, Pointer<Uint8> name, Pointer<Uint8> outAchieved, Pointer<Uint32> outTime);
+typedef _GetAchTimeDart = int Function(
+    Pointer<Void> self, Pointer<Uint8> name, Pointer<Uint8> outAchieved, Pointer<Uint32> outTime);
+
+typedef _GetAttrNative = Pointer<Uint8> Function(Pointer<Void> self, Pointer<Uint8> name, Pointer<Uint8> key);
+typedef _GetAttrDart = Pointer<Uint8> Function(Pointer<Void> self, Pointer<Uint8> name, Pointer<Uint8> key);
+
 typedef _StoreStatsNative = Uint8 Function(Pointer<Void> self);
 typedef _StoreStatsDart = int Function(Pointer<Void> self);
 
@@ -197,6 +205,167 @@ Future<void> _unlockAchievements(
   _say('ACH_DONE $newlyUnlocked/${alreadyUnlocked + newlyUnlocked}/$total');
 }
 
+/// Achievement view (#11): list every achievement (`ACH_ITEM <json>`) and/or
+/// unlock and lock exactly the named ones (`ACH_SET <result> <name>`).
+/// Same lines as the Python worker; read by lib/core/achievement_view.dart.
+Future<void> _manageAchievements(
+  DynamicLibrary lib,
+  _VoidDart? runCallbacks, {
+  required bool listAll,
+  required List<String> unlock,
+  required List<String> lock,
+  Set<String> protectedNames = const {},
+}) async {
+  final stats = _findUserStats(lib);
+  if (stats == nullptr) {
+    _say('STATUS error No ISteamUserStats interface found in this DLL.');
+    return;
+  }
+  try {
+    lib.lookupFunction<_ReqStatsNative, _ReqStatsDart>('SteamAPI_ISteamUserStats_RequestCurrentStats')(stats);
+  } catch (_) {}
+  final getNum = lib.lookupFunction<_GetNumAchNative, _GetNumAchDart>('SteamAPI_ISteamUserStats_GetNumAchievements');
+  final getName = lib.lookupFunction<_GetAchNameNative, _GetAchNameDart>('SteamAPI_ISteamUserStats_GetAchievementName');
+  final getAch = lib.lookupFunction<_GetAchNative, _GetAchDart>('SteamAPI_ISteamUserStats_GetAchievement');
+  _GetAchTimeDart? getTime;
+  _GetAttrDart? getAttr;
+  try {
+    getTime = lib.lookupFunction<_GetAchTimeNative, _GetAchTimeDart>(
+        'SteamAPI_ISteamUserStats_GetAchievementAndUnlockTime');
+  } catch (_) {}
+  try {
+    getAttr = lib.lookupFunction<_GetAttrNative, _GetAttrDart>('SteamAPI_ISteamUserStats_GetAchievementDisplayAttribute');
+  } catch (_) {}
+
+  final k32 = DynamicLibrary.open('kernel32.dll');
+  final heap = k32.lookupFunction<_GetProcessHeapNative, _GetProcessHeapDart>('GetProcessHeap')();
+  final heapAlloc = k32.lookupFunction<_HeapAllocNative, _HeapAllocDart>('HeapAlloc');
+  final heapFree = k32.lookupFunction<_HeapFreeNative, _HeapFreeDart>('HeapFree');
+  final allocated = <Pointer<Uint8>>[];
+  Pointer<Uint8> cstr(String text) {
+    final bytes = utf8.encode(text);
+    final p = heapAlloc(heap, 0x08, bytes.length + 1);
+    p.asTypedList(bytes.length).setAll(0, bytes);
+    allocated.add(p);
+    return p;
+  }
+
+  final flag = heapAlloc(heap, 0x08, 8);
+  allocated.add(flag);
+  final stamp = heapAlloc(heap, 0x08, 8);
+  allocated.add(stamp);
+  try {
+    // Wait until Steam has delivered the user's stats (first achievement readable).
+    var total = 0;
+    for (var i = 0; i < 75; i++) {
+      runCallbacks?.call();
+      total = getNum(stats);
+      if (total > 0) {
+        final first = getName(stats, 0);
+        if (first != nullptr && getAch(stats, first, flag) != 0) break;
+      }
+      await Future<void>.delayed(const Duration(milliseconds: 200));
+    }
+    final names = <String>[];
+    for (var i = 0; i < total; i++) {
+      final p = getName(stats, i);
+      if (p != nullptr) names.add(_cString(p));
+    }
+    final keyName = cstr('name');
+    final keyDesc = cstr('desc');
+    final keyHidden = cstr('hidden');
+    String attr(Pointer<Uint8> name, Pointer<Uint8> key) {
+      if (getAttr == null) return '';
+      final p = getAttr(stats, name, key);
+      return p == nullptr ? '' : _cString(p);
+    }
+
+    if (listAll) {
+      for (final api in names) {
+        final n = cstr(api);
+        flag[0] = 0;
+        stamp.cast<Uint32>()[0] = 0;
+        if (getTime != null) {
+          getTime(stats, n, flag, stamp.cast<Uint32>());
+        } else {
+          getAch(stats, n, flag);
+        }
+        final achieved = flag[0] != 0;
+        final display = attr(n, keyName);
+        _say('ACH_ITEM ${jsonEncode({
+              'name': api,
+              'display': display.isEmpty ? api : display,
+              'desc': attr(n, keyDesc),
+              'hidden': attr(n, keyHidden) == '1',
+              'achieved': achieved,
+              'unlocktime': achieved ? stamp.cast<Uint32>()[0] : 0,
+              'protected': protectedNames.contains(api),
+            })}');
+      }
+      _say('ACH_LIST_DONE ${names.length}');
+    }
+
+    if (unlock.isNotEmpty || lock.isNotEmpty) {
+      final setAch = lib.lookupFunction<_SetAchNative, _SetAchDart>('SteamAPI_ISteamUserStats_SetAchievement');
+      final clearAch = lib.lookupFunction<_SetAchNative, _SetAchDart>('SteamAPI_ISteamUserStats_ClearAchievement');
+      final storeStats = lib.lookupFunction<_StoreStatsNative, _StoreStatsDart>('SteamAPI_ISteamUserStats_StoreStats');
+      final known = names.toSet();
+      var changed = 0;
+      var count = 0;
+      for (final (want, list) in [(true, unlock), (false, lock)]) {
+        for (final api in list) {
+          count++;
+          String result;
+          if (!known.contains(api)) {
+            result = 'unknown';
+          } else if (protectedNames.contains(api)) {
+            result = 'protected';
+          } else {
+            final n = cstr(api);
+            flag[0] = 0;
+            if (getAch(stats, n, flag) != 0 && (flag[0] != 0) == want) {
+              result = 'unchanged';
+            } else if ((want ? setAch(stats, n) : clearAch(stats, n)) != 0) {
+              changed++;
+              result = want ? 'unlocked' : 'locked';
+            } else {
+              result = 'failed';
+            }
+          }
+          _say('ACH_SET $result $api');
+        }
+      }
+      if (changed > 0) {
+        runCallbacks?.call();
+        if (storeStats(stats) == 0) {
+          await Future<void>.delayed(const Duration(milliseconds: 500));
+          runCallbacks?.call();
+          storeStats(stats);
+        }
+      }
+      _say('ACH_SET_DONE $changed/$count');
+      // Give Steam a moment to send the change to its servers.
+      for (var i = 0; i < 20; i++) {
+        runCallbacks?.call();
+        await Future<void>.delayed(const Duration(milliseconds: 250));
+      }
+    }
+  } finally {
+    for (final p in allocated) {
+      heapFree(heap, 0, p);
+    }
+  }
+}
+
+List<String> splitNames(String text) {
+  final out = <String>[];
+  for (final part in text.split(',')) {
+    final name = part.trim();
+    if (name.isNotEmpty && !out.contains(name)) out.add(name);
+  }
+  return out;
+}
+
 Future<void> main(List<String> args) async {
   int? appid;
   String? dllPath;
@@ -206,6 +375,9 @@ Future<void> main(List<String> args) async {
   var achMax = 0;
   var achDelay = 1.0;
   var steamPath = '';
+  var listAll = false;
+  var unlockNames = <String>[];
+  var lockNames = <String>[];
 
   for (var i = 0; i < args.length; i++) {
     final a = args[i];
@@ -225,6 +397,12 @@ Future<void> main(List<String> args) async {
       achDelay = double.tryParse(args[++i]) ?? 1.0;
     } else if (a == '--steam-path' && i + 1 < args.length) {
       steamPath = args[++i];
+    } else if (a == '--list-achievements') {
+      listAll = true;
+    } else if (a == '--unlock' && i + 1 < args.length) {
+      unlockNames = splitNames(args[++i]);
+    } else if (a == '--lock' && i + 1 < args.length) {
+      lockNames = splitNames(args[++i]);
     }
   }
 
@@ -283,7 +461,16 @@ Future<void> main(List<String> args) async {
   var stopped = false;
 
   try {
-    if (achievementsOnly) {
+    if (listAll || unlockNames.isNotEmpty || lockNames.isNotEmpty) {
+      await _manageAchievements(
+        lib,
+        runCallbacks,
+        listAll: listAll,
+        unlock: unlockNames,
+        lock: lockNames,
+        protectedNames: steamPath.isEmpty ? const {} : AchSchema.readProtectedSync(Directory(steamPath), appid),
+      );
+    } else if (achievementsOnly) {
       await _unlockAchievements(
         lib,
         runCallbacks,
