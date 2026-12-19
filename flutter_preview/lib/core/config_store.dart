@@ -60,6 +60,8 @@ class AppConfig {
     this.freeWatchClaim = true,
     this.cardsParallel = 4,
     this.cardsCheckMinutes = 20,
+    this.pauseWhenPlaying = true,
+    this.pauseIgnore = const {},
     this.refundGuard = true,
     this.refundGuardDays = 14,
     this.refundGuardHours = 2.0,
@@ -174,6 +176,10 @@ class AppConfig {
   /// Card farming (#15): games idled at the same time / badges page check interval.
   final int cardsParallel;
   final int cardsCheckMinutes;
+
+  /// #16: stop idling while you play a game yourself; extra AppIDs that do not count.
+  final bool pauseWhenPlaying;
+  final Set<int> pauseIgnore;
   final bool refundGuard;
   final int refundGuardDays;
   final double refundGuardHours;
@@ -465,6 +471,8 @@ class ConfigStore {
             freeWatchClaim: raw['free_watch_claim'] != false,
             cardsParallel: _toInt(raw['cards_parallel'], 4).clamp(1, 32),
             cardsCheckMinutes: _toInt(raw['cards_check_minutes'], 20).clamp(5, 120),
+            pauseWhenPlaying: raw['pause_when_playing'] != false,
+            pauseIgnore: _parseIntList(raw['pause_ignore']).toSet(),
             refundGuard: raw['refund_guard'] != false,
             refundGuardDays: _toInt(raw['refund_guard_days'], 14).clamp(1, 60),
             refundGuardHours: _toDouble(raw['refund_guard_hours'], 2.0).clamp(0.5, 24.0),

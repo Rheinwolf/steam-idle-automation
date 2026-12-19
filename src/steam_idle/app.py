@@ -71,7 +71,7 @@ from .scheduler import (MODE_ACHIEVEMENTS, MODE_IDLE, SKIP_DONE, SKIP_EXCLUDED, 
 from .steam_login import capture_steam_login, clear_login_profile, refresh_steam_cookies_headless
 from .steamworks import SteamworksError, find_dll
 from .virtual_table import VirtualTable
-from . import card_farming, free_watch, license_cleanup, purchase_result, qrcodegen, refund_guard, remote_server, updater
+from . import card_farming, free_watch, play_detect, license_cleanup, purchase_result, qrcodegen, refund_guard, remote_server, updater
 
 # Emergency brake for silent session renewals inside the Free Packages pipeline
 RENEW_BRAKE_MAX = 3
@@ -419,6 +419,8 @@ class App:
         self.card_farmer: Optional[card_farming.CardFarmer] = None
         self._card_win: Optional[tk.Toplevel] = None
         self._card_ui_hook = None
+        self._play_detector = play_detect.PlayDetector()
+        self._play_next_check = 0.0
         self.playtime_scheduler: Optional[Scheduler] = None
         self.playtime_snapshot: Optional[Snapshot] = None
         self.ach_scheduler: Optional[Scheduler] = None
@@ -1067,6 +1069,11 @@ class App:
         self.vars["watch_for_new_games"] = tk.BooleanVar(value=s.watch_for_new_games)
         ttk.Checkbutton(run, text=t("watch_for_new_games"), variable=self.vars["watch_for_new_games"]
                         ).grid(row=7, column=0, columnspan=3, sticky="w", pady=(3, 2))
+        self.vars["pause_when_playing"] = tk.BooleanVar(value=s.pause_when_playing)
+        ttk.Checkbutton(run, text=t("pause_when_playing"), variable=self.vars["pause_when_playing"]
+                        ).grid(row=8, column=0, columnspan=3, sticky="w", pady=(3, 2))
+        self.vars["pause_ignore"] = tk.StringVar(value=", ".join(str(x) for x in s.pause_ignore))
+        field(run, 9, "pause_ignore", ttk.Entry(run, textvariable=self.vars["pause_ignore"]), t("hint_pause_ignore"))
         self.vars["hours_per_game"].trace_add("write", lambda *_: self._update_playtime_mode_preview())
         self.vars["skip_above_hours"].trace_add("write", lambda *_: self._update_playtime_mode_preview())
         self.vars["max_parallel"].trace_add("write", lambda *_: self._update_slot_pool_preview())
@@ -2202,6 +2209,7 @@ class App:
             self._free_eta_last_tick = now
         else:
             self._free_eta_last_tick = None
+        self._check_own_play(now)
         self._update_controls()
         if self.view_mode == "free":
             self._update_free_eta_card()
@@ -2997,6 +3005,8 @@ class App:
         s.excluded = parse_excluded(self.vars["excluded"].get())
         s.auto_refresh_minutes = number("auto_refresh_minutes", int)
         s.watch_for_new_games = bool(self.vars["watch_for_new_games"].get())
+        s.pause_when_playing = bool(self.vars["pause_when_playing"].get())
+        s.pause_ignore = play_detect.parse_ignore_list(self.vars["pause_ignore"].get())
         s.extra_appids = parse_excluded(self.vars["extra_appids"].get())
         s.steam_path = self.vars["steam_path"].get().strip()
         s.unlock_achievements = False
@@ -4314,6 +4324,58 @@ class App:
             pass
         self._update_free_filter_summary()
         self._render_free_table(force=True)
+
+    # -- Pause while you play yourself (#16) ----------------------------------
+    def _idle_runners(self) -> list:
+        return [r for r in (self.playtime_scheduler, self.ach_scheduler) if r is not None]
+
+    def _check_own_play(self, now: float) -> None:
+        """Every few seconds: is a game running that this tool did not start?"""
+        det = self._play_detector
+        active = bool(self._idle_runners()) or self.card_farmer is not None
+        if not self.settings.pause_when_playing or play_detect.env_disabled() or not active:
+            if det.paused:
+                det.reset()
+                self._set_own_play_pause(False, set())
+            return
+        if now < self._play_next_check:
+            return
+        self._play_next_check = now + play_detect.CHECK_SECONDS
+        det.ignored = set(play_detect.DEFAULT_IGNORED) | set(self.settings.pause_ignore)
+        action, playing = det.check(self.slot_pool.active_appids())
+        if action == "pause":
+            self._set_own_play_pause(True, playing)
+        elif action == "resume":
+            self._set_own_play_pause(False, set())
+        elif det.paused:
+            # a run started while you play waits too
+            for runner in self._idle_runners():
+                if not runner.is_paused:
+                    runner.pause()
+            if self.card_farmer is not None and not self.card_farmer.paused:
+                self.card_farmer.set_paused(True)
+
+    def _game_name(self, appid: int) -> str:
+        for g in self.games or []:
+            if g.appid == appid:
+                return g.name
+        return f"App {appid}"
+
+    def _set_own_play_pause(self, paused: bool, playing: set[int]) -> None:
+        for runner in self._idle_runners():
+            if paused:
+                runner.pause()
+            else:
+                runner.resume()
+        if self.card_farmer is not None:
+            self.card_farmer.set_paused(paused)
+        if paused:
+            names = ", ".join(f"{self._game_name(a)} ({a})" for a in sorted(playing))
+            self._append(self.t("play_paused", games=names))
+            self.status.set(self.t("play_paused_status", games=names))
+        else:
+            self._append(self.t("play_resumed"))
+            self.status.set(self.t("play_resumed"))
 
     # -- Trading card farming (#15) -------------------------------------------
     def _card_session(self) -> tuple[Optional["card_farming.CommunitySession"], Optional[int]]:
@@ -6103,6 +6165,8 @@ class App:
         s.steam_id = self.vars["steam_id"].get().strip()
         s.excluded = parse_excluded(self.vars["excluded"].get())
         s.watch_for_new_games = bool(self.vars["watch_for_new_games"].get())
+        s.pause_when_playing = bool(self.vars["pause_when_playing"].get())
+        s.pause_ignore = play_detect.parse_ignore_list(self.vars["pause_ignore"].get())
         try:
             s.auto_refresh_minutes = max(0, min(int(str(self.vars["auto_refresh_minutes"].get()).strip()), 1440))
         except (KeyError, ValueError):

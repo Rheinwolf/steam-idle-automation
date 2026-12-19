@@ -183,9 +183,31 @@ class CardFarmer {
   int rounds = 0;
   bool authFailed = false;
   bool _stop = false;
+  bool _paused = false;
   Completer<void>? _sleeper;
 
   bool get stopping => _stop;
+  bool get paused => _paused;
+
+  /// #16: while you play yourself every farmed game stops; farming goes on afterwards.
+  void setPaused(bool value) {
+    _paused = value;
+    final s = _sleeper;
+    if (value && s != null && !s.isCompleted) s.complete();
+  }
+
+  Future<void> _hold() async {
+    if (!_paused) return;
+    await _stopAll();
+    while (_paused && !_stop) {
+      final w = wait;
+      if (w != null) {
+        await w(const Duration(seconds: 1));
+      } else {
+        await Future<void>.delayed(const Duration(seconds: 1));
+      }
+    }
+  }
 
   void stop() {
     _stop = true;
@@ -257,6 +279,8 @@ class CardFarmer {
   Future<void> run() async {
     try {
       while (!_stop) {
+        await _hold();
+        if (_stop) break;
         if (!await runRound()) {
           if (!_stop && !authFailed && rounds > 0 && todo.isEmpty) {
             await _stopAll();

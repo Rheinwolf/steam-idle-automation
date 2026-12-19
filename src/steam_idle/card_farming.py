@@ -195,6 +195,7 @@ class CardFarmer:
         self.rounds = 0
         self.auth_failed = False
         self._stop = threading.Event()
+        self._paused = threading.Event()
         self._thread: Optional[threading.Thread] = None
 
     # -- control ------------------------------------------------------------
@@ -204,6 +205,17 @@ class CardFarmer:
 
     def stop(self) -> None:
         self._stop.set()
+
+    def set_paused(self, paused: bool) -> None:
+        """#16: while you play yourself every farmed game stops; farming goes on afterwards."""
+        if paused:
+            self._paused.set()
+        else:
+            self._paused.clear()
+
+    @property
+    def paused(self) -> bool:
+        return self._paused.is_set()
 
     @property
     def stopping(self) -> bool:
@@ -263,12 +275,22 @@ class CardFarmer:
 
     def _wait(self) -> None:
         until = self.clock() + self.check_seconds
-        while not self._stop.is_set() and self.clock() < until:
+        while not self._stop.is_set() and self.clock() < until and not self._paused.is_set():
             self.sleep(1.0)
+        self._hold()
+
+    def _hold(self) -> None:
+        if self._paused.is_set():
+            self._stop_all()
+            while self._paused.is_set() and not self._stop.is_set():
+                self.sleep(1.0)
 
     def run(self) -> None:
         try:
             while not self._stop.is_set():
+                self._hold()
+                if self._stop.is_set():
+                    break
                 if not self.run_round():
                     if not self._stop.is_set() and not self.auth_failed and self.rounds > 0 and not self.todo:
                         self._stop_all()
