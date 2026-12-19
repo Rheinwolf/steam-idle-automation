@@ -7,6 +7,7 @@ import ctypes
 import os
 import queue
 import random
+import re
 import ssl
 import subprocess
 import tempfile
@@ -39,7 +40,8 @@ from .debug_log import (LOG_ALL, LOG_IMPORTANT, LOG_LEVELS, LOG_OFF, LVL_DEBUG, 
                         dlog_debug, dlog_info, format_file_size, format_settings_summary,
                         get_logger, normalize_log_level)
 from .store_userdata import (PRE_BASE_GAME, PRE_UNAVAILABLE, AppDetailsCache, UserData,
-                             USERDATA_TTL_SECONDS, cost_filter_reason, fetch_appdetails, fetch_store_parent,
+                             USERDATA_TTL_SECONDS, base_appid_from_reason, base_game_is_free,
+                             cost_filter_reason, paid_reason, fetch_appdetails, fetch_store_parent,
                              fetch_userdata, list_filter_reason, precheck_reason)
 from .eta import (CONF_EXACT, EtaEstimate, EtaStats, FreeInflow, estimate_achievements_eta, estimate_free_eta,
                   estimate_playtime_eta, estimate_scan_eta, format_eta_duration, format_eta_finish,
@@ -48,13 +50,14 @@ from .freepackages import (CLAIM_AUTH_ERROR, CLAIM_CHECKING, CLAIM_CLAIMING, CLA
                            CLAIM_OK, CLAIM_OWNED, CLAIM_RATE_LIMITED, CLAIM_SKIPPED, DEFAULT_BATCH_SIZE,
                            DEFAULT_COOLDOWN_MINUTES, DEFAULT_COOLDOWN_PROBE_SECONDS, DEFAULT_MAX_ITEM_REJECTIONS,
                            DEFAULT_REQUEST_DELAY, SKIP_CAT_BASE_GAME, SKIP_CAT_MANUAL, SKIP_CAT_NO_FREE_SUB,
-                           SKIP_CAT_OTHER, SKIP_CAT_OWNED, SKIP_CAT_REJECTED, SORT_MOST_ACHIEVEMENTS,
+                           SKIP_CAT_OTHER, SKIP_CAT_OWNED, SKIP_CAT_PAID, SKIP_CAT_REJECTED, SORT_MOST_ACHIEVEMENTS,
+                           RETRY_ALL_CATEGORIES,
                            STATUS_TAB_ALL, STATUS_TAB_CLAIMED, STATUS_TAB_OPEN, STATUS_TAB_SKIPPED,
                            STATUS_TABS, VIEW_SORTS, count_status_tabs, filter_status_tab,
                            normalize_store_sort, normalize_view_sort, scan_sort_for, sort_view_entries,
                            STEAM_FREE_HOURLY_LIMIT, BatchClaimStats, ClaimedHistory, FreeItem, FreePackageCache,
                            FreePackagesError, FreeSearchFilter, SkippedEntry, SteamWebSession,
-                           apply_cached_achievements, claim_free_batch, claim_free_license,
+                           apply_cached_achievements, base_not_added_reason, claim_free_batch, claim_free_license,
                            collect_store_candidates, filter_cache_key, load_claimed, load_free_cache,
                            parse_subid_import, preset_filter, probe_cooldown_ready, resolve_free_subid,
                            save_claimed, save_free_cache, search_free_store_page, sort_free_items,
@@ -943,8 +946,9 @@ class App:
                              command=lambda tb=tab: self._set_free_status_tab(tb))
             btn.pack(side="left", padx=(0, 5))
             self._free_tab_buttons[tab] = btn
-        ttk.Button(view_row, text=t("free_skipped_retry_rejected"), style="Compact.TButton",
-                   command=self.on_free_retry_rejected).pack(side="left", padx=(10, 0))
+        self._free_retry_btn = ttk.Button(view_row, text=t("free_skipped_retry_all"), style="Compact.TButton",
+                                          command=self._open_free_retry_menu)
+        self._free_retry_btn.pack(side="left", padx=(10, 0))
         ttk.Button(view_row, text=t("lic_open"), style="Compact.TButton",
                    command=self._open_license_cleanup).pack(side="left", padx=(6, 0))
         ttk.Button(view_row, text=t("keys_open"), style="Compact.TButton",
@@ -1975,8 +1979,12 @@ class App:
             def ui(fn) -> None:
                 self.events.put(("call", fn))
 
-            def skip_for_base_game(when: str, steam_detail: str = "") -> bool:
-                """Missing base game (DLC / soundtrack / mod): save as skipped instead of claiming."""
+            def skip_for_base_game(when: str, steam_detail: str = "") -> object:
+                """Missing base game (DLC / soundtrack / mod): save as skipped instead of claiming.
+
+                A free base game is added first: then the answer is False (go on and claim)
+                or ``"retry"`` after Steam already refused the DLC once.
+                """
                 try:
                     owned_now = self._owned_sets_fast()[0]
                     verdict = self._base_game_verdict(session, item, owned_now, when=when)
@@ -1985,7 +1993,16 @@ class App:
                     return False
                 if verdict is None or (when == "after" and verdict[0] != SKIP_CAT_BASE_GAME):
                     return False
-                category, reason, _keep = verdict
+                category, reason = verdict[0], verdict[1]
+                if len(verdict) > 3:
+                    base = verdict[3]
+                    ui(lambda b=base: self._upsert_free_row(
+                        item, CLAIM_CHECKING, f"adding the free base game {b.display_name} first …", at_top=True))
+                    got = self._claim_base_inline(session, base)
+                    if got == "owned":
+                        ui(lambda b=base: self._append(f"🧩 {b.display_name} ✔ – {name}"))
+                        return "retry" if when == "after" else False
+                    reason = base_not_added_reason(reason, got)
                 with self._claimed_lock:
                     hist = load_claimed(cfg.CLAIMED_FREE_FILE)
                     hist.record_skipped(item, reason, category=category)
@@ -2053,6 +2070,13 @@ class App:
 
                 ui(lambda s_id=subid: self._upsert_free_row(item, CLAIM_CLAIMING, f"AddFreeLicense({s_id}) …", at_top=True))
                 status, detail = claim_free_license(subid, session)
+                if status == CLAIM_ERROR:
+                    post = skip_for_base_game("after", detail)
+                    if post == "retry":
+                        status, detail = claim_free_license(subid, session)
+                        post = False
+                    if post is True:
+                        return
 
                 if status == CLAIM_OK:
                     with self._claimed_lock:
@@ -2101,8 +2125,6 @@ class App:
                         self._append(self.t("free_auth_failed")),
                         self.status.set(self.t("free_auth_failed")),
                     ))
-                elif status == CLAIM_ERROR and skip_for_base_game("after", detail):
-                    pass
                 else:
                     msg = self.t("free_single_failed", name=name, detail=detail)
                     ui(lambda sc=status, d=detail, m=msg: (
@@ -2262,12 +2284,24 @@ class App:
         with self._claimed_lock:
             hist = load_claimed(cfg.CLAIMED_FREE_FILE)
             already_skipped = item.key in hist.skipped
+            skip_entry = hist.skipped.get(item.key)
+        # Free-to-play games without a web licence (Simutrans …) can only be added by the Steam
+        # client – for the game itself (no free SubID) or for a DLC's free base game.
+        client_appid: Optional[int] = None
+        if skip_entry is not None:
+            if skip_entry.category == SKIP_CAT_BASE_GAME and "Steam client" in (skip_entry.reason or ""):
+                client_appid = base_appid_from_reason(skip_entry.reason)
+            elif skip_entry.category == SKIP_CAT_NO_FREE_SUB and item.appid:
+                client_appid = item.appid
         menu = tk.Menu(
             self.root, tearoff=0, bg=CARD, fg=TEXT,
             activebackground="#2e5c8a", activeforeground="#ffffff",
             relief="flat", bd=1,
         )
         menu.add_command(label=t("free_ctx_claim_now"), command=lambda it=item: self._claim_single_free_item(it))
+        if client_appid:
+            label = t("free_ctx_add_base_client") if client_appid != item.appid else t("free_ctx_add_in_client")
+            menu.add_command(label=label, command=lambda a=client_appid: self._add_in_steam_client(a))
         menu.add_separator()
         if already_skipped:
             menu.add_command(label=t("free_ctx_unskip"), command=lambda k=item.key: self._unskip_free_item(k))
@@ -2292,6 +2326,23 @@ class App:
             menu.tk_popup(event.x_root, event.y_root)
         finally:
             menu.grab_release()
+
+    def _add_in_steam_client(self, appid: int) -> None:
+        """Hand a free-to-play game to the Steam client (``steam://install``).
+
+        Steam adds such games only through the client (the web has no licence for them). The
+        client shows its install window; closing it is fine – the game is in the library then.
+        DLCs that waited for this base game come back by themselves on the next run.
+        """
+        try:
+            webbrowser.open(f"steam://install/{int(appid)}")
+        except Exception as exc:  # noqa: BLE001
+            self._append(f"steam://install/{appid}: {exc}")
+            return
+        msg = self.t("free_client_add_started", appid=appid)
+        self.status.set(msg)
+        self._append(msg)
+        self._invalidate_owned_cache()
 
     def _show_rows(self, rows: list[tuple[str, tuple, tuple]]) -> None:
         """Update the virtualized overview table in O(1) — stays smooth even with 20,000+ titles."""
@@ -6504,8 +6555,60 @@ class App:
         cache.save()
         if hit is None:
             return None
-        category = SKIP_CAT_BASE_GAME if hit[0] == PRE_BASE_GAME else SKIP_CAT_REJECTED
-        return category, hit[1], True
+        if hit[0] != PRE_BASE_GAME:
+            return SKIP_CAT_REJECTED, hit[1], True
+        base = self._free_base_item(session, hit[1])
+        if base is not None:
+            # The base game costs nothing itself (Simutrans, free-to-play, -100 % giveaway):
+            # the claimer adds it first and then the DLC instead of skipping the DLC for good.
+            return SKIP_CAT_BASE_GAME, hit[1], True, base
+        return SKIP_CAT_BASE_GAME, hit[1], True
+
+    def _claim_base_inline(self, session: SteamWebSession, base: FreeItem) -> str:
+        """Add a free base game right away (manual single claim). ``"owned"`` or why not."""
+        if base.appid is None:
+            return "no AppID"
+        subid, rstatus = resolve_free_subid(base.appid, session)
+        if rstatus == CLAIM_OWNED:
+            return "owned"
+        if subid is None:
+            why = "no free SubID on store page" if rstatus == CLAIM_SKIPPED else str(rstatus)
+            if rstatus == CLAIM_SKIPPED:
+                with self._claimed_lock:
+                    hist = load_claimed(cfg.CLAIMED_FREE_FILE)
+                    hist.record_skipped(base, why, category=SKIP_CAT_NO_FREE_SUB)
+                    save_claimed(hist, cfg.CLAIMED_FREE_FILE)
+            return why
+        base.subid = subid
+        status, detail = claim_free_license(subid, session)
+        if status in (CLAIM_OK, CLAIM_OWNED):
+            with self._claimed_lock:
+                hist = load_claimed(cfg.CLAIMED_FREE_FILE)
+                if status == CLAIM_OK:
+                    hist.record_success(base)
+                else:
+                    hist.record_skipped(base, detail, category=SKIP_CAT_OWNED)
+                save_claimed(hist, cfg.CLAIMED_FREE_FILE)
+            return "owned"
+        return detail or status
+
+    def _free_base_item(self, session: SteamWebSession, reason: str) -> Optional[FreeItem]:
+        """The missing base game as a claimable FreeItem when it is free itself, else ``None``."""
+        base_id = base_appid_from_reason(reason)
+        if base_id is None or self._appdetails_cache is None:
+            return None
+        cache = self._appdetails_cache
+        info = cache.get(base_id)
+        if info is None:
+            info = fetch_appdetails(base_id, session.open)
+            if info is None:
+                return None
+            cache.put(base_id, info)
+            cache.save()
+        if not base_game_is_free(info):
+            return None
+        m = re.search(r"needs the base game (.+?) \(AppID \d+\)", reason)
+        return FreeItem(appid=base_id, name=m.group(1) if m else "", source="base")
 
     def _make_free_postcheck(self, session: SteamWebSession, owned_apps: set[int]):
         """After a reason-less refusal (HTTP 500): is a missing base game the real cause?
@@ -6544,6 +6647,18 @@ class App:
                     return SKIP_CAT_OTHER, cost_hit[1], False
             if not s.free_precheck:
                 return None
+            if item.appid is not None and item.subid is None:
+                # Found by the "free" store search but it has a price (free weekend, trial):
+                # there is no free licence to add, so do not even look for a SubID.
+                info = cache.get(item.appid)
+                if info is None:
+                    info = fetch_appdetails(item.appid, session.open)
+                    if info is not None:
+                        cache.put(item.appid, info)
+                        cache.save()
+                paid = paid_reason(info)
+                if paid is not None:
+                    return SKIP_CAT_PAID, f"{paid} – checked before claiming", True
             return self._base_game_verdict(session, item, owned_apps, when="before")
 
         return check
@@ -6923,16 +7038,49 @@ class App:
             self.free_card_vars["free_card_skipped"].set(self.t("free_sub_skipped", skipped=f"{count:,}"))
         return count
 
-    def on_free_retry_rejected(self) -> int:
-        """Re-enable every package Steam rejected, so the next run tries them again.
+    def _open_free_retry_menu(self) -> None:
+        """Menu under the retry button: all skipped packages, or one kind of skip, with counts."""
+        with self._claimed_lock:
+            hist = load_claimed(cfg.CLAIMED_FREE_FILE)
+        counts = collections.Counter(e.category for e in hist.skipped.values())
+        t = self.t
+        menu = tk.Menu(self.root, tearoff=0, bg=CARD, fg=TEXT,
+                       activebackground="#2e5c8a", activeforeground="#ffffff", relief="flat", bd=1)
+        total = sum(counts.get(c, 0) for c in RETRY_ALL_CATEGORIES)
+        menu.add_command(label=t("free_retry_menu_all", count=total),
+                         command=lambda: self.on_free_retry_skipped(RETRY_ALL_CATEGORIES),
+                         state="normal" if total else "disabled")
+        menu.add_separator()
+        for cat in (*RETRY_ALL_CATEGORIES, SKIP_CAT_MANUAL):
+            n = counts.get(cat, 0)
+            menu.add_command(label=f"{t('free_skipped_cat_' + cat)}  ({n})",
+                             command=lambda c=cat: self.on_free_retry_skipped((c,)),
+                             state="normal" if n else "disabled")
+        btn = getattr(self, "_free_retry_btn", None)
+        try:
+            if btn is not None:
+                menu.tk_popup(btn.winfo_rootx(), btn.winfo_rooty() + btn.winfo_height())
+            else:
+                menu.tk_popup(self.root.winfo_pointerx(), self.root.winfo_pointery())
+        finally:
+            menu.grab_release()
 
-        Used by the button next to the status tabs (the Skipped tab replaced the old
-        separate "Skipped packages" window).
+    def on_free_retry_rejected(self) -> int:
+        """Re-enable every package Steam rejected (kept for the phone remote / older callers)."""
+        return self.on_free_retry_skipped((SKIP_CAT_REJECTED,))
+
+    def on_free_retry_skipped(self, categories: tuple[str, ...] = RETRY_ALL_CATEGORIES) -> int:
+        """Re-enable skipped packages of the given kinds, so the next run tries them again.
+
+        Before 3.3.6 the button only took "rejected" ones back – DLCs waiting for a base game,
+        "no free SubID" and the rest stayed skipped, so the button looked dead.
         """
         with self._claimed_lock:
             hist = load_claimed(cfg.CLAIMED_FREE_FILE)
-            rejected_keys = [k for k, e in hist.skipped.items() if e.category == SKIP_CAT_REJECTED]
-            n = hist.unskip_category(SKIP_CAT_REJECTED)
+            rejected_keys = [k for k, e in hist.skipped.items() if e.category in categories]
+            for k in rejected_keys:
+                hist.unskip(k)
+            n = len(rejected_keys)
             if n <= 0:
                 self.status.set(self.t("free_skipped_retried_many", count=0))
                 return 0
@@ -7276,6 +7424,14 @@ class App:
                         owned_apps |= self._store_userdata.owned_apps
                         owned_subs |= self._store_userdata.owned_subs
                     history = load_claimed(cfg.CLAIMED_FREE_FILE)
+                    revived = history.revive_skips(self._base_game_owned_set(owned_apps))
+                    if revived:
+                        self._save_claimed_safe(history)
+                        with self._free_lock:
+                            for k in revived:
+                                self._free_item_states.pop(k, None)
+                        self.log(f"Free Packages: ↻ {len(revived)} skipped package(s) back in the queue "
+                                 f"(base game now owned, or a week-old price check)")
 
                     # Wait briefly for the first wave of items if background stream just started
                     if use_store and not imported_subids:

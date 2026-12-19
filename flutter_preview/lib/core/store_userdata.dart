@@ -128,11 +128,16 @@ class StoreAppInfo {
       this.parentName = '',
       required this.checkedAt,
       this.isFree,
-      this.discount = 0});
+      this.discount = 0,
+      this.priceFinal = -1,
+      this.priceText = ''});
   final bool ok;
   /// true = always free (free to play); false = has a price (a -100 % giveaway); null = unknown.
   final bool? isFree;
   final int discount;
+  /// Current price in cents (-1 = no price shown / unknown) and as the store writes it.
+  final int priceFinal;
+  final String priceText;
   final String type;
   final int parent;
   final String parentName;
@@ -140,7 +145,8 @@ class StoreAppInfo {
 
   Map<String, Object> toJson() =>
       {'ok': ok, 'type': type, 'parent': parent, 'parent_name': parentName, 'checked_at': checkedAt,
-       if (isFree != null) 'is_free': isFree!, 'discount': discount};
+       if (isFree != null) 'is_free': isFree!, 'discount': discount,
+       'price_final': priceFinal, 'price_text': priceText};
 
   static StoreAppInfo fromJson(Map m) => StoreAppInfo(
         ok: m['ok'] == true,
@@ -150,6 +156,8 @@ class StoreAppInfo {
         checkedAt: m['checked_at'] is num ? (m['checked_at'] as num).toInt() : 0,
         isFree: m['is_free'] is bool ? m['is_free'] as bool : null,
         discount: m['discount'] is num ? (m['discount'] as num).toInt() : 0,
+        priceFinal: m['price_final'] is num ? (m['price_final'] as num).toInt() : -1,
+        priceText: '${m['price_text'] ?? ''}',
       );
 }
 
@@ -174,6 +182,10 @@ StoreAppInfo? parseAppDetails(int appid, Object? data, {int? now}) {
     discount: (body['price_overview'] is Map && body['price_overview']['discount_percent'] is num)
         ? (body['price_overview']['discount_percent'] as num).toInt()
         : 0,
+    priceFinal: (body['price_overview'] is Map && body['price_overview']['final'] is num)
+        ? (body['price_overview']['final'] as num).toInt()
+        : -1,
+    priceText: body['price_overview'] is Map ? '${body['price_overview']['final_formatted'] ?? ''}' : '',
   );
 }
 
@@ -338,6 +350,8 @@ Future<(String, String)?> precheckReason(
         checkedAt: info.checkedAt,
         isFree: info.isFree,
         discount: info.discount,
+        priceFinal: info.priceFinal,
+        priceText: info.priceText,
       );
       cache.put(appid, info);
     }
@@ -357,4 +371,25 @@ Future<(String, String)?> precheckReason(
     return (kFilterPermanentFree, 'Dauerhaft kostenlos (Free to Play), keine zeitlich begrenzte Gratis-Aktion');
   }
   return null;
+}
+
+
+/// Why an app from the "free" store search is not free at all right now, else null (3.3.6).
+/// Steam's search also lists games in a free weekend (Battlefield 6 for 17,49 €) – there is no
+/// free licence to add. A -100 % giveaway, free to play and an unknown price are never paid.
+String? paidReason(StoreAppInfo? info) {
+  if (info == null || !info.ok || info.isFree == true) return null;
+  if (info.discount >= 100 || info.priceFinal <= 0) return null;
+  final price = info.priceText.isNotEmpty ? info.priceText : (info.priceFinal / 100).toStringAsFixed(2);
+  return 'Kostet Geld ($price) – gerade nicht kostenlos, nichts zu holen';
+}
+
+/// True when a base game costs nothing itself: free to play or a -100 % giveaway.
+bool baseGameIsFree(StoreAppInfo? info) =>
+    info != null && info.ok && (info.isFree == true || info.discount >= 100);
+
+/// The base game's AppID from a "… (AppID N) …" reason, else null.
+int? baseAppIdFromReason(String reason) {
+  final m = RegExp(r'\(AppID (\d+)\)').firstMatch(reason);
+  return m == null ? null : int.tryParse(m.group(1)!);
 }

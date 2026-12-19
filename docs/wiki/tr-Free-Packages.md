@@ -24,6 +24,13 @@ Program Steam'e neye zaten sahip olduğunuzu, istek ve yok sayma listenizde ne o
 
 **DLC, film müzikleri ve modlar (3.3.5):** ana oyun Steam mağaza verilerinden ya da topluluk modlarında mağaza sayfasından gelir. Steam, böyle bir paketi ana oyunu olmadan boş bir HTTP 500 ile reddeder; program o zaman mağazayı kontrol eder, paketi kalıcı olarak atlar (*needs the base game …*) ve bunu bekleme süresi işareti saymaz.
 
+**Free Packages: ücretsiz ana oyunlar, ücretli oyunlar, Yeniden dene düğmesi (3.3.6):**
+
+- **Önce ücretsiz ana oyun:** Bir DLC kendisi ücretsiz olan bir ana oyun gerektiriyorsa (free-to-play ya da %100 indirimli hediye), program DLC'yi kalıcı olarak atlamak yerine önce ana oyunu, sonra DLC'yi ekler. Bazı free-to-play oyunlar (ör. *Simutrans*) yalnızca Steam istemcisinde eklenebilir – o zaman DLC bunu belirtir ve sağ tık › *Ana oyunu Steam'de ekle (istemci)* Steam'in kurulum penceresini açar (kapatmanız yeterli, oyun kütüphanede kalır).
+- **Atlananlar kendiliğinden geri gelir:** Ana oyun bekleyen DLC'ler, ana oyuna sahip olur olmaz yeniden *Açık* listesine döner.
+- **Ücretli oyunlar artık denenmiyor:** Steam'in "ücretsiz" araması ücretsiz hafta sonu ya da deneme sürümündeki oyunları da listeler (ör. 17,49 € fiyatlı *Battlefield 6*). Bunlar artık lisans aranmadan önce *Ücretli* olarak atlanır.
+- **Yeniden dene düğmesi onarıldı:** *Atlananları yeniden dene ▾* bir menü açar: tüm atlanan paketler (zaten sahip olunanlar ve elle atlananlar hariç) ya da tek bir atlama türü, her biri sayısıyla. Önceden yalnızca "reddedilen" paketleri geri alıyor, hiçbir şey yapmıyor gibi görünüyordu. "Ücretli" olanlar bir hafta sonra yeniden kontrol edilir.
+
 ## Steam'in sınırı
 
 Steam yaklaşık **90 dakikada 30 aktivasyona** izin verir (kayan pencere). Program bunları kendisi sayar (`free_window_limit` / `free_window_minutes`, ayarlanabilir) ve Steam'i yüklenmek yerine bekleme süresinde (varsayılan 91 dakika) bekler.

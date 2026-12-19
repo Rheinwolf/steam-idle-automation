@@ -4,6 +4,15 @@
 
 Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Release. Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [3.3.6] – 2026-12-19
+
+### Behoben – Free Packages: kostenlose Basisspiele, Spiele mit Preis, Erneut-versuchen-Knopf
+- **Kostenloses Basisspiel zuerst:** Braucht ein DLC ein Basisspiel, das selbst kostenlos ist (Free-to-Play oder -100-%-Aktion), holt das Programm zuerst das Basisspiel und dann den DLC, statt den DLC für immer zu überspringen. Manche Free-to-Play-Spiele (z. B. *Simutrans*) lassen sich nur im Steam-Client hinzufügen – dann steht das beim DLC, und Rechtsklick › *Basisspiel in Steam hinzufügen (Client)* öffnet Steams Installationsfenster (einfach schließen, das Spiel bleibt in der Bibliothek).
+- **Übersprungenes kommt von selbst zurück:** DLCs, die auf ein Basisspiel warten, stehen wieder unter *Offen*, sobald du das Basisspiel besitzt.
+- **Spiele mit Preis werden nicht mehr versucht:** Steams „Gratis“-Suche listet auch Spiele im Gratis-Wochenende oder als Testversion (z. B. *Battlefield 6* für 17,49 €). Sie werden jetzt als *Kostet Geld* übersprungen, bevor das Programm überhaupt nach einer Lizenz sucht.
+- **Erneut-versuchen-Knopf repariert:** *Übersprungene erneut versuchen* holt jetzt jedes übersprungene Paket zurück, außer bereits vorhandenen und manuell übersprungenen. Vorher nur „abgelehnte“ – er schien deshalb nichts zu tun.
+- **Tests:** 1 neuer Test (`store_userdata_test.dart`), insgesamt 177.
+
 ## [3.3.5] – 2026-12-19
 
 ### Behoben – DLC und Mods ohne Hauptspiel

@@ -46,7 +46,7 @@ import 'remote_qr.dart';
 import 'theme.dart';
 
 /// The one place for the app version (window, sidebar, debug log).
-const String kAppVersion = '3.3.5';
+const String kAppVersion = '3.3.6';
 
 void main(List<String> args) {
   Autostart.launchArgs = args;
@@ -1880,9 +1880,17 @@ class _PreviewShellState extends State<PreviewShell>
     final skipped = pkg.state == FreePkgState.skipped;
     final idText = pkg.appid > 0 ? '${pkg.appid}' : '${pkg.subid}';
     final idLabel = pkg.appid > 0 ? 'AppID' : 'SubID';
+    // Free-to-play games without a web licence (Simutrans …) only the Steam client can add (3.3.6).
+    final cat = skipped ? FreePackagesService.skipCategory(pkg.detail) : '';
+    int? clientAppId;
+    if (cat == 'base_game' && (pkg.detail.contains('Steam-Client') || pkg.detail.contains('Steam client'))) clientAppId = baseAppIdFromReason(pkg.detail);
+    if (cat == 'no_free_sub' && pkg.appid > 0) clientAppId = pkg.appid;
     final items = <PopupMenuEntry<String>>[
       _ctxItem('claim', Icons.card_giftcard_rounded, tr('Jetzt hinzufügen'),
           enabled: pkg.state == FreePkgState.waiting || pkg.state == FreePkgState.cooldown),
+      if (clientAppId != null)
+        _ctxItem('client', Icons.add_box_rounded,
+            clientAppId == pkg.appid ? tr('In Steam hinzufügen (Client)') : tr('Basisspiel in Steam hinzufügen (Client)')),
       const PopupMenuDivider(),
       if (skipped)
         _ctxItem('unskip', Icons.lock_open_rounded, tr('Nicht mehr überspringen'))
@@ -1901,6 +1909,9 @@ class _PreviewShellState extends State<PreviewShell>
         await _manualSkipFreePackage(pkg);
       case 'unskip':
         await _unskipFreePackage(pkg);
+      case 'client':
+        _openSteamUrl('steam://install/$clientAppId');
+        _showToast(tr('Steam-Client geöffnet: Installationsfenster einfach schließen, das Spiel bleibt in deiner Bibliothek. Wartende DLCs kommen beim nächsten Lauf zurück.'));
       case 'store':
         pkg.appid > 0
             ? _openSteamStore(pkg.appid)
@@ -4668,6 +4679,8 @@ class _PreviewShellState extends State<PreviewShell>
     var claimedThisRound = 0;
     _freeActivations = await FreePackagesService.loadActivations(_userConfig.dataDirPath);
     await _refreshStoreUserdata();
+    _freeBaseTried.clear();
+    await _reviveFreeBaseGameSkips();
     while (_freeRunning && !_disposed) {
       if (_pipelineClaim) {
         final next = _filteredFreePackages(overrideStatusFilter: 'waiting')
@@ -4814,6 +4827,20 @@ class _PreviewShellState extends State<PreviewShell>
     if (!_freePrecheck || pkg.appid <= 0) return null;
     _appDetailsCache ??= AppDetailsCache.load('${_userConfig.dataDirPath}${Platform.pathSeparator}appdetails_cache.json');
     final cache = _appDetailsCache!;
+    if (pkg.subid <= 0) {
+      // Found by the "free" store search but it has a price (free weekend, trial): no free
+      // licence to add, so do not even look for a SubID (3.3.6).
+      var info = cache.get(pkg.appid);
+      if (info == null) {
+        info = await fetchAppDetails(pkg.appid);
+        if (info != null) {
+          cache.put(pkg.appid, info);
+          cache.save();
+        }
+      }
+      final paid = paidReason(info);
+      if (paid != null) return '$paid – vorab geprüft';
+    }
     final hit = await precheckReason(pkg.appid, _ownedAppsForFree, cache, fetchAppDetails,
         fetchParent: fetchStoreParent);
     cache.save();
@@ -4831,6 +4858,72 @@ class _PreviewShellState extends State<PreviewShell>
     cache.save();
     if (hit == null || hit.$1 != kPreBaseGame) return null;
     return hit.$2;
+  }
+
+  /// The missing base game as a package when it costs nothing itself (Simutrans, free to play,
+  /// -100 % giveaway), else null (3.3.6).
+  Future<PreviewFreePackage?> _freeBaseOf(String reason) async {
+    final baseId = baseAppIdFromReason(reason);
+    if (baseId == null) return null;
+    _appDetailsCache ??= AppDetailsCache.load('${_userConfig.dataDirPath}${Platform.pathSeparator}appdetails_cache.json');
+    final cache = _appDetailsCache!;
+    var info = cache.get(baseId);
+    if (info == null) {
+      info = await fetchAppDetails(baseId);
+      if (info == null) return null;
+      cache.put(baseId, info);
+      cache.save();
+    }
+    if (!baseGameIsFree(info)) return null;
+    final m = RegExp(r'Basisspiel (.+?) \(AppID').firstMatch(reason);
+    return PreviewFreePackage(appid: baseId, subid: 0, name: m?.group(1) ?? 'App $baseId',
+        achievements: 0, isDemo: false);
+  }
+
+  final Set<int> _freeBaseTried = {};
+
+  /// Adds a DLC's free base game first. 'owned' = the base game is there now; otherwise why not.
+  Future<String> _claimFreeBaseFirst(PreviewFreePackage dlc, PreviewFreePackage base) async {
+    if (_ownedAppsForFree.contains(base.appid)) return 'owned';
+    if (_freeBaseTried.contains(base.appid)) return 'Kein kostenloser SubID auf Store-Seite';
+    _freeBaseTried.add(base.appid);
+    if (mounted) setState(() => dlc.detail = tr('Hole zuerst das kostenlose Basisspiel {0} …', [base.name]));
+    _addLog(tr('Free Packages: 🧩 {0} braucht {1} – das Basisspiel ist kostenlos, wird zuerst geholt …',
+        [dlc.name, base.name]), tag: 'free');
+    final out = await FreePackagesService.claimPackage(base, _userConfig);
+    if (out.status == 'ok') {
+      _onRealtimeFreeClaimSuccess(base, out.detail);
+      return 'owned';
+    }
+    if (out.status == 'owned') {
+      unawaited(FreePackagesService.recordHistory(dataDir: _userConfig.dataDirPath, pkg: base, claimed: true));
+      return 'owned';
+    }
+    return out.detail;
+  }
+
+  String _baseNotAddedReason(String reason, String why) {
+    if (why.toLowerCase().contains('subid')) {
+      return '$reason; ${tr('das Basisspiel ist kostenlos, aber Steam fügt es nur im Steam-Client hinzu (Rechtsklick → Basisspiel in Steam hinzufügen) – der DLC kommt danach von selbst zurück')}';
+    }
+    return '$reason; ${tr('das kostenlose Basisspiel ließ sich nicht zuerst holen ({0})', [why])}';
+  }
+
+  /// Skipped DLCs whose base game you own now come back to "Open" (3.3.6).
+  Future<void> _reviveFreeBaseGameSkips() async {
+    final owned = _ownedAppsForFree;
+    final back = _freePackages.where((x) {
+      if (x.state != FreePkgState.skipped || FreePackagesService.skipCategory(x.detail) != 'base_game') return false;
+      final id = baseAppIdFromReason(x.detail);
+      return id != null && owned.contains(id);
+    }).toList();
+    for (final x in back) {
+      await _unskipFreePackage(x, quiet: true);
+    }
+    if (back.isNotEmpty) {
+      _addLog(tr('Free Packages: ↻ {0} übersprungene DLCs zurück in der Liste – das Basisspiel ist jetzt da.',
+          [back.length]), tag: 'free');
+    }
   }
 
   /// Rides out an internet outage: shows "no internet for mm:ss" in the info line, checks
@@ -5201,22 +5294,30 @@ class _PreviewShellState extends State<PreviewShell>
         _addLog(tr('Free Packages: ⏭ {0} – {1}', [pkg.name, tr(filtered)]), tag: 'free');
         return 'skipped';
       }
-      final verdict = await _freePrecheckVerdict(pkg);
-      if (verdict != null) {
+      var verdict = await _freePrecheckVerdict(pkg);
+      if (verdict != null && FreePackagesService.skipCategory(verdict) == 'base_game') {
+        final base = await _freeBaseOf(verdict);
+        if (base != null) {
+          final got = await _claimFreeBaseFirst(pkg, base);
+          verdict = got == 'owned' ? null : _baseNotAddedReason(verdict, got);
+        }
+      }
+      final skipWhy = verdict;
+      if (skipWhy != null) {
         unawaited(FreePackagesService.recordHistory(
           dataDir: _userConfig.dataDirPath,
           pkg: pkg,
           claimed: false,
-          reason: verdict,
+          reason: skipWhy,
         ));
         if (mounted) {
           setState(() {
             pkg.state = FreePkgState.skipped;
-            pkg.detail = verdict;
+            pkg.detail = skipWhy;
           });
         }
         _eta.recordFreeProgress(processed: 1);
-        _addLog(tr('Free Packages: ⏭ {0} – {1}', [pkg.name, verdict]), tag: 'free');
+        _addLog(tr('Free Packages: ⏭ {0} – {1}', [pkg.name, skipWhy]), tag: 'free');
         return 'skipped';
       }
       setState(() {
@@ -5227,7 +5328,19 @@ class _PreviewShellState extends State<PreviewShell>
       if ((outcome.status == 'rate_limited' || outcome.status == 'error') && outcome.detail.startsWith('HTTP 5')) {
         // Steam gave no reason. A DLC / soundtrack / mod without its base game is refused like
         // this, too – then it is skipped for good instead of being kept as a "cooldown".
-        final why = await _freePostcheckVerdict(pkg);
+        var why = await _freePostcheckVerdict(pkg);
+        if (why != null) {
+          final base = await _freeBaseOf(why);
+          if (base != null) {
+            final got = await _claimFreeBaseFirst(pkg, base);
+            if (got == 'owned') {
+              outcome = await FreePackagesService.claimPackage(pkg, _userConfig);
+              why = null;
+            } else {
+              why = _baseNotAddedReason(why, got);
+            }
+          }
+        }
         if (why != null) {
           outcome = ClaimOutcome('skipped', '$why (Steam: ${outcome.detail})', resolvedSubId: outcome.resolvedSubId);
         }
@@ -6953,11 +7066,11 @@ class _PreviewShellState extends State<PreviewShell>
                     _freeStatusPill(p, 'skipped', tr('Überspr. ({0})', [totalSkipped])),
                     if (_freeStatusFilter == 'skipped')
                       Tooltip(
-                        message: tr('Alle Abgelehnten erneut versuchen'),
+                        message: tr('Alle übersprungenen erneut versuchen (außer „bereits vorhanden“ und manuell übersprungene)'),
                         child: TextButton.icon(
                           onPressed: () => unawaited(_retryRejectedFreePackages()),
                           icon: Icon(Icons.replay_rounded, size: 16, color: p.warning),
-                          label: Text(tr('Abgelehnte erneut versuchen'),
+                          label: Text(tr('Übersprungene erneut versuchen'),
                               style: TextStyle(color: p.warning, fontSize: 12)),
                         ),
                       ),
@@ -9273,20 +9386,24 @@ class _PreviewShellState extends State<PreviewShell>
 
   /// Re-enables every package Steam rejected (the "Skipped" tab replaced the
   /// old separate "Skipped packages" window).
+  /// 3.3.6: takes back every kind of skip except "already owned" and manual ones – before, only
+  /// "rejected" came back, so DLCs waiting for a base game or "no free SubID" looked stuck.
   Future<void> _retryRejectedFreePackages() async {
+    const keep = {'owned', 'manual'};
     final rejected = _freePackages
-        .where((x) => x.state == FreePkgState.skipped && FreePackagesService.skipCategory(x.detail) == 'rejected')
+        .where((x) => x.state == FreePkgState.skipped && !keep.contains(FreePackagesService.skipCategory(x.detail)))
         .toList();
     if (rejected.isEmpty) {
-      _showToast(tr('Keine abgelehnten Pakete.'));
+      _showToast(tr('Keine übersprungenen Pakete zum erneut Versuchen.'));
       return;
     }
+    _freeBaseTried.clear();
     for (final x in rejected) {
       await _unskipFreePackage(x, quiet: true);
       _freeFailCounts.remove(x.appid > 0 ? 'app:${x.appid}' : 'sub:${x.subid}');
     }
     if (mounted) setState(() {});
-    _showToast(tr('↻ {0} abgelehnte Pakete werden erneut versucht.', [rejected.length]));
+    _showToast(tr('↻ {0} übersprungene Pakete werden erneut versucht.', [rejected.length]));
   }
 
   // ---- Column search boxes: one search field under every table heading ----

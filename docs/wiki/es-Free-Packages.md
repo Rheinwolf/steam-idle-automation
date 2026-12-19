@@ -24,6 +24,13 @@ El programa pregunta a Steam qué tienes, qué está en tu lista de deseados e i
 
 **DLC, bandas sonoras y mods (3.3.5):** el juego base sale de los datos de la tienda de Steam o, en los mods de la comunidad, de la página de la tienda. Steam rechaza un paquete así sin su juego base con un HTTP 500 vacío; el programa comprueba entonces la tienda, omite el paquete para siempre (*needs the base game …*) y no lo cuenta como señal de cooldown.
 
+**Free Packages: juegos base gratuitos, juegos de pago, botón Reintentar (3.3.6):**
+
+- **Primero el juego base gratuito:** cuando un DLC necesita un juego base que es gratuito (free-to-play o regalo al -100 %), el programa añade primero el juego base y luego el DLC, en vez de omitir el DLC para siempre. Algunos free-to-play (p. ej. *Simutrans*) solo se añaden desde el cliente de Steam – entonces el DLC lo indica, y clic derecho › *Añadir juego base en Steam (cliente)* abre la ventana de instalación de Steam (ciérrala, el juego queda en la biblioteca).
+- **Lo omitido vuelve solo:** los DLC que esperan un juego base vuelven a *Abiertos* en cuanto tienes el juego base.
+- **Ya no se intentan juegos de pago:** la búsqueda «gratis» de Steam también muestra juegos en fin de semana gratuito o prueba (p. ej. *Battlefield 6* por 17,49 €). Ahora se omiten como *Cuesta dinero* antes de buscar siquiera una licencia.
+- **Botón Reintentar arreglado:** *Reintentar omitidos ▾* abre un menú: todos los paquetes omitidos (salvo los ya tuyos y los omitidos a mano) o un tipo de motivo, cada uno con su cantidad. Antes solo recuperaba los «rechazados» y parecía no hacer nada. Los de «cuesta dinero» se revisan de nuevo tras una semana.
+
 ## El límite de Steam
 
 Steam permite unas **30 activaciones cada 90 minutos** (ventana móvil). El programa las cuenta (`free_window_limit` / `free_window_minutes`, ajustables) y espera durante la pausa (91 minutos por defecto) en vez de saturar a Steam.

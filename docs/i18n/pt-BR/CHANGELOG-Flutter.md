@@ -4,6 +4,15 @@
 
 Os dois programas compartilham um mesmo número de versão e saem no mesmo release. Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [3.3.6] – 2026-12-19
+
+### Corrigido – Free Packages: jogos base gratuitos, jogos pagos, botão Tentar de novo
+- **Primeiro o jogo base gratuito:** quando um DLC precisa de um jogo base que é gratuito (free-to-play ou brinde a -100 %), o programa adiciona primeiro o jogo base e depois o DLC, em vez de pular o DLC para sempre. Alguns free-to-play (ex.: *Simutrans*) só podem ser adicionados no cliente Steam – aí o DLC avisa, e clique direito › *Adicionar jogo base no Steam (cliente)* abre a janela de instalação do Steam (feche-a, o jogo fica na biblioteca).
+- **Pulados voltam sozinhos:** DLCs que esperam um jogo base voltam para *Abertos* assim que você tiver o jogo base.
+- **Jogos pagos não são mais tentados:** a busca "grátis" do Steam também lista jogos em fim de semana grátis ou teste (ex.: *Battlefield 6* por 17,49 €). Agora são pulados como *Custa dinheiro* antes mesmo de procurar uma licença.
+- **Botão Tentar de novo consertado:** *Tentar pulados de novo* agora recupera todo pacote pulado, exceto os já seus e os pulados à mão. Antes só os "recusados" – parecia não fazer nada.
+- **Testes:** 1 teste novo (`store_userdata_test.dart`), 177 no total.
+
 ## [3.3.5] – 2026-12-19
 
 ### Corrigido – DLC e mods sem o jogo base

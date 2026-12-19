@@ -24,6 +24,13 @@ The program asks Steam what you already own, what's on your wishlist and ignore 
 
 **DLC, soundtracks and mods (3.3.5):** the base game comes from Steam's store data or, for community mods, from the store page. Steam refuses such a package without its base game with an empty HTTP 500; the program then checks the store, skips the package for good (*needs the base game …*) and does not count it as a cooldown sign.
 
+**Free Packages: free base games, paid games, retry button (3.3.6):**
+
+- **Free base game first:** when a DLC needs a base game that is free itself (free to play or a -100 % giveaway), the program adds the base game first and then the DLC, instead of skipping the DLC for good. Some free-to-play games (e.g. *Simutrans*) can only be added in the Steam client – then the DLC says so, and right-click › *Add base game in Steam (client)* opens Steam's install window (just close it, the game stays in your library).
+- **Skips come back by themselves:** DLCs waiting for a base game return to *Open* as soon as you own the base game.
+- **Paid games are no longer tried:** Steam's "free" search also lists games in a free weekend or trial (e.g. *Battlefield 6* for 17,49 €). They are now skipped as *Costs money* before the program even looks for a licence.
+- **Retry button fixed:** *Retry skipped ▾* opens a menu: all skipped packages (except already owned and manually skipped ones) or one kind of skip, each with its count. Before, it only took back "rejected" packages, so it seemed to do nothing. "Costs money" skips are checked again after a week.
+
 ## Steam's limit
 
 Steam allows about **30 activations per 90 minutes** (rolling window). The program counts them itself (`free_window_limit` / `free_window_minutes`, adjustable) and waits during the cooldown (default 91 minutes) instead of hammering Steam.

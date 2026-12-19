@@ -24,6 +24,13 @@ O programa pergunta à Steam o que você já tem, o que está na lista de desejo
 
 **DLC, trilhas sonoras e mods (3.3.5):** o jogo base vem dos dados da loja Steam ou, para mods da comunidade, da página da loja. A Steam recusa um pacote assim sem o jogo base com um HTTP 500 vazio; o programa então verifica a loja, pula o pacote de vez (*needs the base game …*) e não o conta como sinal de cooldown.
 
+**Free Packages: jogos base gratuitos, jogos pagos, botão Tentar de novo (3.3.6):**
+
+- **Primeiro o jogo base gratuito:** quando um DLC precisa de um jogo base que é gratuito (free-to-play ou brinde a -100 %), o programa adiciona primeiro o jogo base e depois o DLC, em vez de pular o DLC para sempre. Alguns free-to-play (ex.: *Simutrans*) só podem ser adicionados no cliente Steam – aí o DLC avisa, e clique direito › *Adicionar jogo base no Steam (cliente)* abre a janela de instalação do Steam (feche-a, o jogo fica na biblioteca).
+- **Pulados voltam sozinhos:** DLCs que esperam um jogo base voltam para *Abertos* assim que você tiver o jogo base.
+- **Jogos pagos não são mais tentados:** a busca "grátis" do Steam também lista jogos em fim de semana grátis ou teste (ex.: *Battlefield 6* por 17,49 €). Agora são pulados como *Custa dinheiro* antes mesmo de procurar uma licença.
+- **Botão Tentar de novo consertado:** *Tentar pulados de novo ▾* abre um menu: todos os pacotes pulados (exceto os já seus e os pulados à mão) ou um tipo de motivo, cada um com a contagem. Antes só recuperava os "recusados" e parecia não fazer nada. "Custa dinheiro" é verificado de novo após uma semana.
+
 ## O limite da Steam
 
 A Steam permite cerca de **30 ativações a cada 90 minutos** (janela móvel). O programa conta sozinho (`free_window_limit` / `free_window_minutes`, ajustáveis) e espera durante a pausa (91 minutos por padrão) em vez de bombardear a Steam.

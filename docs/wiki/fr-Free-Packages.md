@@ -24,6 +24,13 @@ Le programme demande à Steam ce que vous possédez déjà, ce qui est dans votr
 
 **DLC, bandes-son et mods (3.3.5) :** le jeu de base vient des données de la boutique Steam ou, pour les mods communautaires, de la page de la boutique. Steam refuse un tel paquet sans son jeu de base avec un HTTP 500 vide ; le programme vérifie alors la boutique, ignore le paquet définitivement (*needs the base game …*) et ne le compte pas comme signe de cooldown.
 
+**Free Packages : jeux de base gratuits, jeux payants, bouton Réessayer (3.3.6):**
+
+- **Jeu de base gratuit d'abord :** quand un DLC exige un jeu de base lui-même gratuit (free-to-play ou offert à -100 %), le programme ajoute d'abord le jeu de base puis le DLC, au lieu d'ignorer le DLC pour toujours. Certains free-to-play (p. ex. *Simutrans*) ne s'ajoutent que dans le client Steam – le DLC l'indique alors, et clic droit › *Ajouter le jeu de base dans Steam (client)* ouvre la fenêtre d'installation de Steam (fermez-la, le jeu reste dans la bibliothèque).
+- **Les éléments ignorés reviennent d'eux-mêmes :** les DLC qui attendent un jeu de base repassent dans *Ouverts* dès que vous possédez le jeu de base.
+- **Les jeux payants ne sont plus tentés :** la recherche « gratuit » de Steam liste aussi des jeux en week-end gratuit ou en essai (p. ex. *Battlefield 6* à 17,49 €). Ils sont désormais ignorés comme *Payant* avant même la recherche d'une licence.
+- **Bouton Réessayer réparé :** *Réessayer les ignorés ▾* ouvre un menu : tous les paquets ignorés (sauf ceux déjà possédés et ignorés à la main) ou un type de motif, chacun avec son nombre. Avant, il ne reprenait que les paquets « refusés » et semblait ne rien faire. Les « payants » sont revérifiés après une semaine.
+
 ## La limite de Steam
 
 Steam autorise environ **30 activations par 90 minutes** (fenêtre glissante). Le programme les compte lui-même (`free_window_limit` / `free_window_minutes`, réglables) et attend pendant la pause (91 minutes par défaut) au lieu de bombarder Steam.

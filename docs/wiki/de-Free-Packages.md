@@ -24,6 +24,13 @@ Das Programm fragt Steam, was du schon besitzt, was auf Wunsch- und Ignorierlist
 
 **DLC, Soundtracks und Mods (3.3.5):** Das Hauptspiel kommt aus Steams Store-Daten oder, bei Community-Mods, von der Store-Seite. Steam lehnt so ein Paket ohne Hauptspiel mit einem leeren HTTP 500 ab; das Programm prüft dann den Store, überspringt das Paket dauerhaft (*needs the base game …*) und wertet es nicht als Cooldown-Zeichen.
 
+**Free Packages: kostenlose Basisspiele, Spiele mit Preis, Erneut-versuchen-Knopf (3.3.6):**
+
+- **Kostenloses Basisspiel zuerst:** Braucht ein DLC ein Basisspiel, das selbst kostenlos ist (Free-to-Play oder -100-%-Aktion), holt das Programm zuerst das Basisspiel und dann den DLC, statt den DLC für immer zu überspringen. Manche Free-to-Play-Spiele (z. B. *Simutrans*) lassen sich nur im Steam-Client hinzufügen – dann steht das beim DLC, und Rechtsklick › *Basisspiel in Steam hinzufügen (Client)* öffnet Steams Installationsfenster (einfach schließen, das Spiel bleibt in der Bibliothek).
+- **Übersprungenes kommt von selbst zurück:** DLCs, die auf ein Basisspiel warten, stehen wieder unter *Offen*, sobald du das Basisspiel besitzt.
+- **Spiele mit Preis werden nicht mehr versucht:** Steams „Gratis“-Suche listet auch Spiele im Gratis-Wochenende oder als Testversion (z. B. *Battlefield 6* für 17,49 €). Sie werden jetzt als *Kostet Geld* übersprungen, bevor das Programm überhaupt nach einer Lizenz sucht.
+- **Erneut-versuchen-Knopf repariert:** *Übersprungene erneut versuchen ▾* öffnet ein Menü: alle übersprungenen Pakete (außer bereits vorhandenen und manuell übersprungenen) oder eine Art von Überspringen, jeweils mit Anzahl. Vorher holte er nur „abgelehnte“ Pakete zurück und schien deshalb nichts zu tun. „Kostet Geld“ wird nach einer Woche erneut geprüft.
+
 ## Steams Grenze
 
 Steam erlaubt etwa **30 Aktivierungen pro 90 Minuten** (gleitendes Fenster). Das Programm zählt selbst mit (`free_window_limit` / `free_window_minutes`, einstellbar) und wartet in der Pause (Standard 91 Minuten), statt Steam zu bombardieren.

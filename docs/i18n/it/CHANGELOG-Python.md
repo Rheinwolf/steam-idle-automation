@@ -4,6 +4,15 @@
 
 Entrambi i programmi condividono lo stesso numero di versione e vengono pubblicati insieme. Una versione assente qui non contiene modifiche a questo programma.
 
+## [3.3.6] – 2026-12-19
+
+### Corretto – Free Packages: giochi base gratuiti, giochi a pagamento, pulsante Riprova
+- **Prima il gioco base gratuito:** se un DLC richiede un gioco base a sua volta gratuito (free-to-play o regalo al -100 %), il programma aggiunge prima il gioco base e poi il DLC, invece di saltare il DLC per sempre. Alcuni free-to-play (es. *Simutrans*) si aggiungono solo dal client Steam – il DLC lo segnala e clic destro › *Aggiungi gioco base in Steam (client)* apre la finestra di installazione di Steam (chiudila, il gioco resta in libreria).
+- **Gli elementi saltati tornano da soli:** i DLC in attesa di un gioco base tornano in *Aperti* appena possiedi il gioco base.
+- **Niente più tentativi su giochi a pagamento:** la ricerca «gratis» di Steam elenca anche giochi in weekend gratuito o prova (es. *Battlefield 6* a 17,49 €). Ora vengono saltati come *A pagamento* prima ancora di cercare una licenza.
+- **Pulsante Riprova sistemato:** *Riprova saltati ▾* apre un menu: tutti i pacchetti saltati (tranne quelli già posseduti e saltati a mano) o un tipo di motivo, ciascuno con il numero. Prima riprendeva solo i «rifiutati» e sembrava non fare nulla. Gli «a pagamento» vengono ricontrollati dopo una settimana.
+- **Test:** 13 nuovi test (`test_free_base_and_paid.py`).
+
 ## [3.3.5] – 2026-12-19
 
 ### Corretto – DLC e mod senza il gioco base

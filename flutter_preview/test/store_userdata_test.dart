@@ -118,4 +118,22 @@ void main() {
     expect(out.detail, contains('Basisspiel'));
     expect(FreePackagesService.interpretClaimResponse(500, '').status, 'rate_limited');
   });
+
+  test('3.3.6: free weekend games cost money, free base games are recognised', () {
+    final bf = parseAppDetails(5, {
+      '5': {'success': true, 'data': {'type': 'game', 'is_free': false,
+        'price_overview': {'final': 1749, 'final_formatted': '17,49€', 'discount_percent': 75}}}
+    })!;
+    expect(bf.priceFinal, 1749);
+    expect(paidReason(bf), contains('17,49€'));
+    expect(FreePackagesService.skipCategory(paidReason(bf)!), 'paid');
+    expect(StoreAppInfo.fromJson(bf.toJson()).priceText, '17,49€');
+    expect(paidReason(const StoreAppInfo(ok: true, checkedAt: 0, isFree: true)), isNull);
+    expect(paidReason(const StoreAppInfo(ok: true, checkedAt: 0, isFree: false, discount: 100, priceFinal: 0)), isNull);
+    expect(paidReason(const StoreAppInfo(ok: true, checkedAt: 0, isFree: false)), isNull);
+    expect(baseGameIsFree(const StoreAppInfo(ok: true, checkedAt: 0, isFree: true)), isTrue);
+    expect(baseGameIsFree(const StoreAppInfo(ok: true, checkedAt: 0, isFree: false, priceFinal: 999)), isFalse);
+    expect(baseAppIdFromReason('Braucht das Basisspiel Simutrans (AppID 434520) – vorab geprüft'), 434520);
+    expect(baseAppIdFromReason('Kein kostenloser SubID'), isNull);
+  });
 }

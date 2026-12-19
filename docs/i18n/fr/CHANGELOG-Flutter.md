@@ -4,6 +4,15 @@
 
 Les deux programmes partagent un même numéro de version et sont publiés ensemble. Une version absente ici ne contient aucune modification de ce programme.
 
+## [3.3.6] – 2026-12-19
+
+### Corrigé – Free Packages : jeux de base gratuits, jeux payants, bouton Réessayer
+- **Jeu de base gratuit d'abord :** quand un DLC exige un jeu de base lui-même gratuit (free-to-play ou offert à -100 %), le programme ajoute d'abord le jeu de base puis le DLC, au lieu d'ignorer le DLC pour toujours. Certains free-to-play (p. ex. *Simutrans*) ne s'ajoutent que dans le client Steam – le DLC l'indique alors, et clic droit › *Ajouter le jeu de base dans Steam (client)* ouvre la fenêtre d'installation de Steam (fermez-la, le jeu reste dans la bibliothèque).
+- **Les éléments ignorés reviennent d'eux-mêmes :** les DLC qui attendent un jeu de base repassent dans *Ouverts* dès que vous possédez le jeu de base.
+- **Les jeux payants ne sont plus tentés :** la recherche « gratuit » de Steam liste aussi des jeux en week-end gratuit ou en essai (p. ex. *Battlefield 6* à 17,49 €). Ils sont désormais ignorés comme *Payant* avant même la recherche d'une licence.
+- **Bouton Réessayer réparé :** *Réessayer les ignorés* reprend désormais tout paquet ignoré, sauf ceux déjà possédés et ignorés à la main. Avant, seulement les « refusés » – il semblait ne rien faire.
+- **Tests :** 1 nouveau test (`store_userdata_test.dart`), 177 au total.
+
 ## [3.3.5] – 2026-12-19
 
 ### Corrigé – DLC et mods sans leur jeu de base

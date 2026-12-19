@@ -4,6 +4,15 @@
 
 Beide programma's delen één versienummer en verschijnen in dezelfde release. Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [3.3.6] – 2026-12-19
+
+### Opgelost – Free Packages: gratis basisspellen, betaalde spellen, knop Opnieuw proberen
+- **Eerst het gratis basisspel:** als een DLC een basisspel nodig heeft dat zelf gratis is (free-to-play of een -100 %-actie), voegt het programma eerst het basisspel en dan de DLC toe, in plaats van de DLC voorgoed over te slaan. Sommige free-to-play-spellen (bijv. *Simutrans*) kun je alleen in de Steam-client toevoegen – dan meldt de DLC dat, en rechtsklik › *Basisspel in Steam toevoegen (client)* opent het installatievenster van Steam (gewoon sluiten, het spel blijft in je bibliotheek).
+- **Overgeslagen komt vanzelf terug:** DLC's die op een basisspel wachten, staan weer onder *Open* zodra je het basisspel hebt.
+- **Betaalde spellen worden niet meer geprobeerd:** Steams "gratis"-zoekopdracht toont ook spellen in een gratis weekend of proefversie (bijv. *Battlefield 6* voor 17,49 €). Die worden nu als *Kost geld* overgeslagen voordat het programma zelfs maar naar een licentie zoekt.
+- **Knop Opnieuw proberen gerepareerd:** *Overgeslagen opnieuw proberen* haalt nu elk overgeslagen pakket terug, behalve al bezeten en handmatig overgeslagen. Eerder alleen "geweigerde" – hij leek niets te doen.
+- **Tests:** 1 nieuwe test (`store_userdata_test.dart`), 177 in totaal.
+
 ## [3.3.5] – 2026-12-19
 
 ### Opgelost – DLC en mods zonder basisspel
