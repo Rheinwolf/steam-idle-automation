@@ -71,7 +71,7 @@ from .scheduler import (MODE_ACHIEVEMENTS, MODE_IDLE, SKIP_DONE, SKIP_EXCLUDED, 
 from .steam_login import capture_steam_login, clear_login_profile, refresh_steam_cookies_headless
 from .steamworks import SteamworksError, find_dll
 from .virtual_table import VirtualTable
-from . import card_farming, free_watch, play_detect, key_redeem, license_cleanup, purchase_result, qrcodegen, refund_guard, remote_server, updater, wishlist
+from . import card_farming, free_watch, play_detect, key_redeem, license_cleanup, purchase_result, qrcodegen, refund_guard, remote_server, storage, updater, wishlist
 
 # Emergency brake for silent session renewals inside the Free Packages pipeline
 RENEW_BRAKE_MAX = 3
@@ -1176,6 +1176,7 @@ class App:
         self.btn_cleanup.pack(side="left")
         self.btn_restart_steam = ttk.Button(cleanup_row, text=t("restart_steam_btn"), command=self.on_restart_steam)
         self.btn_restart_steam.pack(side="left", padx=(8, 0))
+        ttk.Button(cleanup_row, text=t("storage_open"), command=self._open_storage).pack(side="left", padx=(8, 0))
         cleanup_row.grid(row=7, column=0, columnspan=3, sticky="w", pady=(2, 4))
         ttk.Label(extras, text=t("steam_installed_hint"), style="Muted.TLabel",
                   wraplength=820, justify="left").grid(row=8, column=0, columnspan=3, sticky="w", pady=(0, 2))
@@ -4602,6 +4603,150 @@ class App:
         load()
 
     # -- Redeem many keys (G) -------------------------------------------------
+    # -- Installation and disk space (H) ---------------------------------------
+    def _open_storage(self) -> None:
+        """Window: library folders, installed apps by size, leftovers that can go to the recycle bin."""
+        from .library import find_steam_folder
+        t = self.t
+        steam = find_steam_folder(self.settings.steam_path)
+        if steam is None:
+            messagebox.showwarning(t("title"), t("storage_no_steam"))
+            return
+        win = tk.Toplevel(self.root)
+        win.title(t("storage_title"))
+        win.geometry("940x680")
+        win.transient(self.root)
+        frame = ttk.Frame(win, padding=10)
+        frame.pack(fill="both", expand=True)
+        ttk.Label(frame, text=t("storage_hint"), style="Muted.TLabel", wraplength=900,
+                  justify="left").pack(anchor="w", pady=(0, 6))
+        folders_var = tk.StringVar(value=t("storage_loading"))
+        ttk.Label(frame, textvariable=folders_var, justify="left").pack(anchor="w", pady=(0, 6))
+        nb = ttk.Notebook(frame)
+        nb.pack(fill="both", expand=True)
+        apps_tab, left_tab = ttk.Frame(nb, padding=4), ttk.Frame(nb, padding=4)
+        nb.add(apps_tab, text=t("storage_tab_apps"))
+        nb.add(left_tab, text=t("storage_tab_leftovers"))
+        app_cols = ("name", "size", "folder", "played", "updated")
+        apps_tree = ttk.Treeview(apps_tab, columns=app_cols, show="headings", selectmode="browse")
+        for col, width in zip(app_cols, (380, 100, 200, 100, 100)):
+            apps_tree.heading(col, text=t(f"storage_col_{col}"))
+            apps_tree.column(col, width=width, anchor="w" if col in ("name", "folder") else "center")
+        apps_tree.pack(fill="both", expand=True)
+        left_cols = ("kind", "appid", "size", "path")
+        left_tree = ttk.Treeview(left_tab, columns=left_cols, show="headings", selectmode="extended")
+        for col, width in zip(left_cols, (170, 90, 100, 500)):
+            left_tree.heading(col, text=t(f"storage_col_{col}"))
+            left_tree.column(col, width=width, anchor="w" if col in ("kind", "path") else "center")
+        left_tree.pack(fill="both", expand=True)
+        status = tk.StringVar(value="")
+        ttk.Label(frame, textvariable=status, style="Muted.TLabel", wraplength=900,
+                  justify="left").pack(anchor="w", pady=(6, 0))
+        buttons = ttk.Frame(frame)
+        buttons.pack(fill="x", pady=(6, 0))
+        state: dict = {"report": None, "busy": False}
+
+        def fill(report: "storage.StorageReport") -> None:
+            if not win.winfo_exists():
+                return
+            state["report"], state["busy"] = report, False
+            lines = [t("storage_folder_line", path=str(f.path), apps=len(f.apps), size=storage.human_size(f.apps_size),
+                       free=storage.human_size(f.free), total=storage.human_size(f.total)) for f in report.folders]
+            folders_var.set("\n".join(lines) or t("storage_no_steam"))
+            apps_tree.delete(*apps_tree.get_children())
+            names = {}
+            for app in report.apps:
+                names[app.appid] = app.name
+                apps_tree.insert("", "end", iid=f"{app.library}|{app.appid}",
+                                 values=(app.name, storage.human_size(app.size), str(app.library),
+                                         storage.format_time(app.last_played), storage.format_time(app.last_updated)))
+            left_tree.delete(*left_tree.get_children())
+            for i, item in enumerate(report.leftovers):
+                left_tree.insert("", "end", iid=str(i),
+                                 values=(t(f"storage_kind_{item.kind}"), item.appid, storage.human_size(item.size),
+                                         str(item.path)))
+            status.set(t("storage_summary", apps=len(report.apps), size=storage.human_size(
+                sum(a.size for a in report.apps)), left=len(report.leftovers),
+                left_size=storage.human_size(report.leftover_size)))
+            btn_reload.state(["!disabled"])
+
+        def load() -> None:
+            if state["busy"]:
+                return
+            state["busy"] = True
+            btn_reload.state(["disabled"])
+            status.set(t("storage_loading"))
+
+            def work() -> None:
+                report = storage.scan(steam)
+                self.events.put(("call", lambda: fill(report)))
+            threading.Thread(target=work, daemon=True).start()
+
+        def trash_selected() -> None:
+            report = state["report"]
+            if report is None or state["busy"]:
+                return
+            picked = [report.leftovers[int(i)] for i in left_tree.selection()]
+            picked = [p for p in picked if storage.is_safe_leftover(p.path, p.library)]
+            if not picked:
+                status.set(t("storage_pick_first"))
+                return
+            total = storage.human_size(sum(p.size for p in picked))
+            if not messagebox.askyesno(t("storage_title"), t("storage_confirm", n=len(picked), size=total), parent=win):
+                return
+            state["busy"] = True
+            status.set(t("storage_trashing"))
+
+            def work() -> None:
+                ok = 0
+                for item in picked:
+                    done, detail = storage.move_to_trash(item.path)
+                    ok += int(done)
+                    self.log(t("storage_trashed_log", path=str(item.path), size=storage.human_size(item.size))
+                             if done else t("storage_trash_failed", path=str(item.path), detail=detail))
+                report2 = storage.scan(steam)
+
+                def after() -> None:
+                    fill(report2)
+                    status.set(t("storage_trashed", ok=ok, n=len(picked), size=total))
+                self.events.put(("call", after))
+            threading.Thread(target=work, daemon=True).start()
+
+        def uninstall() -> None:
+            sel = apps_tree.selection()
+            if sel:
+                webbrowser.open(f"steam://uninstall/{sel[0].rsplit('|', 1)[1]}")
+
+        def open_folder() -> None:
+            report = state["report"]
+            sel = apps_tree.selection()
+            if report is None or not sel:
+                return
+            lib, appid = sel[0].rsplit("|", 1)
+            for app in report.apps:
+                if str(app.library) == lib and str(app.appid) == appid:
+                    self._open_path(app.path if app.path.exists() else app.library)
+
+        btn_reload = ttk.Button(buttons, text=t("storage_reload"), command=load)
+        btn_reload.pack(side="left")
+        ttk.Button(buttons, text=t("storage_trash_btn"), style="Accent.TButton",
+                   command=trash_selected).pack(side="left", padx=(6, 0))
+        ttk.Button(buttons, text=t("storage_uninstall_btn"), command=uninstall).pack(side="left", padx=(6, 0))
+        ttk.Button(buttons, text=t("storage_open_btn"), command=open_folder).pack(side="left", padx=(6, 0))
+        ttk.Button(buttons, text=t("free_skipped_close"), command=win.destroy).pack(side="right")
+        load()
+
+    def _open_path(self, path: Path) -> None:
+        try:
+            if sys.platform.startswith("win"):
+                os.startfile(str(path))  # type: ignore[attr-defined]
+            elif sys.platform == "darwin":
+                subprocess.Popen(["open", str(path)])
+            else:
+                subprocess.Popen(["xdg-open", str(path)])
+        except OSError:
+            pass
+
     # -- Wishlist and deal alarm (E) -------------------------------------------
     def _wishlist_steam_id(self) -> str:
         from .library import detect_local_steam_id, find_steam_folder
