@@ -1,0 +1,27 @@
+# Herramientas extra
+
+Además del idle, ambos programas traen una pequeña caja de herramientas, sobre todo en **⚙ Ajustes** o en la pestaña **🎁 Free Packages**.
+
+## 🃏 Cromos (3.1.5)
+Deja en idle los juegos que aún sueltan cromos y revisa tu página de insignias cada 20 minutos (`cards_check_minutes`). 4 juegos a la vez por defecto (`cards_parallel`). Necesita el inicio de sesión de Free Packages.
+
+## 💖 Lista de deseados y alarma de ofertas (3.1.9)
+*Lista de deseados …* en la pestaña Free Packages: tu lista con precios de hoy, descuentos y fin de la oferta. La **alarma de ofertas** revisa cada N horas (`wishlist_check_hours`) y escribe una línea en el registro cuando un juego llega a tu descuento mínimo (`wishlist_min_discount`, 50 % por defecto) o a tu precio máximo (`wishlist_max_price`). Cada precio se avisa una vez.
+
+## 🔑 Activar claves (3.1.8)
+Pega muchas claves de Steam a la vez; el programa las activa una a una respetando el límite de Steam. La lista de resultados (`keys_redeemed.json`) guarda las claves solo **enmascaradas**.
+
+## 💾 Partidas guardadas (3.2.2)
+Lista cada juego con partidas en Steam Cloud en este PC. Haz copia de juegos elegidos o de todos en ZIP, conserva las N más recientes por juego (`savegame_keep`) y restaura cualquier copia. Antes de cada restauración se copian primero los archivos actuales. Para llevar partidas a otro PC: copia la carpeta de copias, elígela allí y restaura.
+
+## 💽 Espacio en disco e instalaciones (3.2.0)
+Cada carpeta de biblioteca de Steam con espacio libre, cada juego instalado por tamaño y última partida, *Abrir carpeta*, *Desinstalar en Steam*. Los **restos** (caché de sombreadores, archivos del workshop, descargas abandonadas de juegos que ya no están) van solo a la **papelera** – nunca se borran definitivamente, nunca una carpeta de juego.
+
+## 🗂 Ordenar colecciones (3.2.4, opcional)
+Crea colecciones de Steam adicionales según reglas que marques: género, grupos de tiempo de juego, instalados, licencias gratuitas, logros al 100 %. **Por defecto no pasa nada.** Tus colecciones nunca se tocan – el programa solo escribe colecciones con su prefijo (`SIA · `). Steam debe estar cerrado; antes se hace una copia, *Restaurar copia* lo deshace.
+
+## 🧹 Restos de Steam
+Elimina carpetas `shadercache` vacías y claves de registro huérfanas de juegos desinstalados (activado por defecto, `cleanup_steam_leftovers`). Botones *Limpiar restos de Steam* y *Reiniciar Steam*.
+
+## 🔎 Búsqueda en cada columna (3.0.2)
+Cada tabla tiene un buscador por columna: texto, `!palabra` (sin), `>20`, `<5`, `5..10`, `a | b` (o).
