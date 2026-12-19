@@ -1,0 +1,186 @@
+"""Statistics dashboard: library numbers, achievements and account value.
+
+Pure functions (no Tk, no network) so both the GUI and the tests can use them.
+Prices come from ``price_target`` (``prices_cache.json`` + ``own_prices.json``),
+the same files the price-per-hour target uses; the Flutter app has the same
+rules in ``lib/core/stats_dashboard.dart``.
+
+Account value: the sum of one price per game. Free licenses and games without
+a price do not count. Three values are shown side by side, like SteamDB's
+account calculator: regular price, current price (sales included) and the
+lowest price ever recorded (IsThereAnyDeal, only with a key). An own price set
+by right click / CSV always replaces the store price.
+"""
+
+from __future__ import annotations
+
+import statistics
+from dataclasses import dataclass, field
+from typing import Iterable, Mapping, Optional
+
+from . import price_target
+from .library import KIND_FREE, Game
+
+TOP_N = 10
+
+# (key, lower bound in hours inclusive, upper bound exclusive); None = open end
+BUCKETS: tuple[tuple[str, float, Optional[float]], ...] = (
+    ("never", 0.0, 0.0),
+    ("lt1", 0.0, 1.0),
+    ("h1_5", 1.0, 5.0),
+    ("h5_20", 5.0, 20.0),
+    ("h20_100", 20.0, 100.0),
+    ("h100", 100.0, None),
+)
+
+
+@dataclass
+class GameValue:
+    appid: int
+    name: str
+    hours: float
+    price: float
+    per_hour: Optional[float]  # None = never played
+
+
+@dataclass
+class Stats:
+    total: int = 0
+    by_kind: dict[str, int] = field(default_factory=dict)
+    played: int = 0
+    unplayed: int = 0
+    total_hours: float = 0.0
+    avg_hours: float = 0.0       # over played games
+    median_hours: float = 0.0    # over played games
+    buckets: list[tuple[str, int]] = field(default_factory=list)
+    top_played: list[tuple[int, str, float]] = field(default_factory=list)
+    # achievements
+    ach_games: int = 0
+    ach_unlocked: int = 0
+    ach_total: int = 0
+    ach_perfect: int = 0
+    ach_started: int = 0
+    ach_avg_percent: float = 0.0  # mean completion over games with achievements
+    # account value (in the store currency)
+    currency: str = "EUR"
+    priced: int = 0
+    value_regular: float = 0.0
+    value_current: float = 0.0
+    value_lowest: float = 0.0
+    lowest_known: int = 0
+    value_chosen: float = 0.0
+    value_unplayed: float = 0.0
+    per_hour: Optional[float] = None  # chosen value / hours of priced games
+    at_goal: int = 0                  # price per hour already rounds to 0.00
+    worst_value: list[GameValue] = field(default_factory=list)
+    closest: list[GameValue] = field(default_factory=list)
+
+    @property
+    def saved(self) -> float:
+        """What sales saved compared to regular prices (current vs. regular)."""
+        return max(0.0, self.value_regular - self.value_current)
+
+
+def bucket_key(hours: float) -> str:
+    if hours <= 0:
+        return "never"
+    for key, low, high in BUCKETS[1:]:
+        if hours >= low and (high is None or hours < high):
+            return key
+    return BUCKETS[-1][0]
+
+
+def _cents(value: Optional[int]) -> float:
+    return (value or 0) / 100.0
+
+
+def compute(games: Iterable[Game], store: Mapping[int, price_target.StorePrice],
+            own: Mapping[int, float], source: str = price_target.SOURCE_REGULAR) -> Stats:
+    """Every number the dashboard shows, from the library and the price cache."""
+    games = list(games)
+    s = Stats(total=len(games))
+    counts = {key: 0 for key, _, _ in BUCKETS}
+    played_hours: list[float] = []
+    percents: list[float] = []
+    values: list[GameValue] = []
+    priced_hours = 0.0
+    for g in games:
+        s.by_kind[g.kind] = s.by_kind.get(g.kind, 0) + 1
+        hours = g.playtime_minutes / 60.0
+        counts[bucket_key(hours)] += 1
+        if hours > 0:
+            played_hours.append(hours)
+            s.total_hours += hours
+        total = g.achievements_total or 0
+        if total > 0:
+            s.ach_games += 1
+            unlocked = min(g.achievements_unlocked, total)
+            s.ach_unlocked += unlocked
+            s.ach_total += total
+            percents.append(unlocked / total * 100.0)
+            if unlocked > 0:
+                s.ach_started += 1
+            if unlocked >= total:
+                s.ach_perfect += 1
+        # account value
+        if g.kind == KIND_FREE:
+            continue
+        sp = store.get(g.appid)
+        if sp is not None and sp.currency:
+            s.currency = sp.currency
+        if sp is not None and not sp.free:
+            s.value_regular += _cents(sp.regular or sp.final)
+            s.value_current += _cents(sp.final if sp.final is not None else sp.regular)
+            if sp.lowest is not None:
+                s.lowest_known += 1
+                s.value_lowest += _cents(sp.lowest)
+            else:
+                s.value_lowest += _cents(sp.regular or sp.final)
+        price = price_target.choose_price(g.appid, sp, own, source)
+        if not price:
+            continue
+        s.priced += 1
+        s.value_chosen += price
+        if hours <= 0:
+            s.value_unplayed += price
+            values.append(GameValue(g.appid, g.name, 0.0, price, None))
+            continue
+        priced_hours += hours
+        per = price / hours
+        if per < price_target.ROUNDING:
+            s.at_goal += 1
+        values.append(GameValue(g.appid, g.name, hours, price, per))
+    s.played = len(played_hours)
+    s.unplayed = s.total - s.played
+    if played_hours:
+        s.avg_hours = s.total_hours / len(played_hours)
+        s.median_hours = float(statistics.median(played_hours))
+    s.buckets = [(key, counts[key]) for key, _, _ in BUCKETS]
+    s.top_played = [(g.appid, g.name, g.playtime_minutes / 60.0)
+                    for g in sorted(games, key=lambda x: (-x.playtime_minutes, x.name.lower()))[:TOP_N]
+                    if g.playtime_minutes > 0]
+    if percents:
+        s.ach_avg_percent = sum(percents) / len(percents)
+    if priced_hours > 0:
+        played_value = s.value_chosen - s.value_unplayed
+        s.per_hour = played_value / priced_hours
+    played_values = [v for v in values if v.per_hour is not None]
+    s.worst_value = sorted(played_values, key=lambda v: (-(v.per_hour or 0), v.name.lower()))[:TOP_N]
+    open_values = [v for v in played_values if (v.per_hour or 0) >= price_target.ROUNDING]
+    s.closest = sorted(open_values, key=lambda v: (v.per_hour or 0, v.name.lower()))[:TOP_N]
+    return s
+
+
+def _number(text: str, german: bool) -> str:
+    return text.replace(",", "_").replace(".", ",").replace("_", ".") if german else text
+
+
+def money(value: float, currency: str = "EUR", german: bool = True) -> str:
+    """``1234.5`` -> ``1.234,50 €`` (German) or ``1,234.50 €`` (English)."""
+    text = _number(f"{value:,.2f}", german)
+    return f"{text} €" if currency.upper() == "EUR" else f"{text} {currency}"
+
+
+def hours_text(hours: float, german: bool = True) -> str:
+    text = f"{hours:,.0f}" if hours >= 100 else f"{hours:,.1f}"
+    return _number(text, german) + " h"

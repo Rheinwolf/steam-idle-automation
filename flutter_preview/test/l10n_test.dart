@@ -76,7 +76,7 @@ void main() {
     expect(find.text('Themes & Settings'), findsOneWidget);
     expect(find.text('Show list'), findsWidgets);
     expect(find.text('Liste anzeigen'), findsNothing);
-    for (final tab in ['Achievements', 'Free Packages', 'Themes & Settings', 'Playtime']) {
+    for (final tab in ['Achievements', 'Free Packages', 'Statistics', 'Themes & Settings', 'Playtime']) {
       await tester.tap(find.text(tab).first);
       await tester.pump(const Duration(milliseconds: 300));
     }
