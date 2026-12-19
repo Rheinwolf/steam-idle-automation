@@ -11,6 +11,7 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Iterable, Optional
 
+from . import credstore
 from .debug_log import (LOG_ALL, LOG_IMPORTANT, LOG_LEVELS, LOG_OFF, clamp_rotate_keep, clamp_rotate_mb,
                         normalize_log_level)
 
@@ -452,6 +453,7 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     for key, value in data.items():
         if hasattr(settings, key):
             setattr(settings, key, value)
+    _apply_credential_store(settings, data, target)
     _migrate_free_sort(settings, data)
     _migrate_free_window(settings, data)
     settings.hours_per_game = max(0.0, float(settings.hours_per_game))
@@ -516,7 +518,35 @@ def save_settings(settings: Settings, path: Optional[Path] = None) -> None:
         # Keep Steam web cookies strictly in RAM unless the user explicitly opted into disk storage.
         data["free_sessionid"] = ""
         data["free_steam_login_secure"] = ""
+        if credstore.available() and credstore.load_cookies() != ("", ""):
+            credstore.clear_cookies()
+    elif credstore.save_cookies(settings.free_sessionid, settings.free_steam_login_secure):
+        # Windows: the cookies live in the Credential Manager, never in the file.
+        data["free_sessionid"] = ""
+        data["free_steam_login_secure"] = ""
     _write_json(target, data)
+
+
+def _apply_credential_store(settings: Settings, data: dict, target: Path) -> None:
+    """Windows: fill the cookies from the Credential Manager; move plain-text
+    cookies left in an older ``config.json`` there and blank them in the file."""
+    if not credstore.available():
+        return
+    file_sid = str(data.get("free_sessionid") or "").strip()
+    file_sec = str(data.get("free_steam_login_secure") or "").strip()
+    if file_sid or file_sec:
+        if credstore.save_cookies(file_sid, file_sec):
+            data["free_sessionid"] = ""
+            data["free_steam_login_secure"] = ""
+            try:
+                _write_json(target, data)
+            except OSError:
+                pass
+        return
+    sid, sec = credstore.load_cookies()
+    if sid or sec:
+        settings.free_sessionid = sid
+        settings.free_steam_login_secure = sec
 
 
 def load_done(path: Optional[Path] = None) -> set[int]:

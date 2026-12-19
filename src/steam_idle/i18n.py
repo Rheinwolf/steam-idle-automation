@@ -449,7 +449,7 @@ TEXTS = {
         "free_session_missing_badge": "⚠ Not signed in (click Steam Login)",
         "free_session_ready_badge": "✔ Session configured",
         "free_cookie_help_btn": "❓ How to get cookies",
-        "free_save_cookies": "Save cookies in config.json (otherwise kept in RAM for this session only)",
+        "free_save_cookies": "Save cookies (Windows: in the Credential Manager, elsewhere in config.json; otherwise kept in RAM for this session only)",
         "free_cookie_note": "Never written to logs and only sent directly to store.steampowered.com.",
         "free_cookie_help_title": "How to get sessionid & steamLoginSecure",
         "free_cookie_help_body": (
@@ -1038,7 +1038,7 @@ TEXTS = {
         "free_session_missing_badge": "⚠ Nicht angemeldet (Steam-Login klicken)",
         "free_session_ready_badge": "✔ Session hinterlegt",
         "free_cookie_help_btn": "❓ Anleitung (Cookies)",
-        "free_save_cookies": "Cookies in config.json speichern (sonst nur im RAM bis zum Schließen)",
+        "free_save_cookies": "Cookies speichern (Windows: in der Anmeldeinformationsverwaltung, sonst in config.json; aus = nur im RAM bis zum Schließen)",
         "free_cookie_note": "Werden niemals ins Protokoll geschrieben und nur direkt an store.steampowered.com gesendet.",
         "free_cookie_help_title": "So findest du sessionid & steamLoginSecure",
         "free_cookie_help_body": (
