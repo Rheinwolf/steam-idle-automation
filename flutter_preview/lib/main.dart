@@ -20,6 +20,7 @@ import 'core/card_farming.dart';
 import 'core/free_watch.dart';
 import 'core/play_detect.dart';
 import 'core/license_cleanup.dart';
+import 'core/key_redeem.dart';
 import 'core/l10n.dart';
 
 import 'core/remote_server.dart';
@@ -36,7 +37,7 @@ import 'remote_qr.dart';
 import 'theme.dart';
 
 /// The one place for the app version (window, sidebar, debug log).
-const String kAppVersion = '3.1.7';
+const String kAppVersion = '3.1.8';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -1749,6 +1750,152 @@ class _PreviewShellState extends State<PreviewShell>
         );
       }),
     );
+  }
+
+  String _keyStateLabel(KeyState s) => switch (s) {
+        KeyState.redeemed => tr('✔ eingelöst'),
+        KeyState.owned => tr('schon im Besitz'),
+        KeyState.invalid => tr('ungültiger Key'),
+        KeyState.used => tr('schon benutzt'),
+        KeyState.baseGame => tr('Basisspiel fehlt'),
+        KeyState.region => tr('Region gesperrt'),
+        KeyState.rateLimit => tr('Steam-Limit erreicht'),
+        KeyState.auth => tr('nicht angemeldet'),
+        KeyState.failed => tr('Fehler'),
+        KeyState.waiting => tr('wartet'),
+      };
+
+  /// Checklist item G: paste any text, every Steam key in it is redeemed one after another.
+  Future<void> _openKeyRedeem() async {
+    if (!_usingRealSteam || !_userConfig.hasFreeSession) {
+      _showToast(tr('Bitte zuerst bei Free Packages anmelden (Steam-Login).'));
+      return;
+    }
+    final p = AppPalette.of(widget.preset);
+    final cfg = _userConfig;
+    final input = TextEditingController();
+    var keys = <String>[];
+    final results = <String, KeyResult>{};
+    var busy = false;
+    var stop = false;
+    var status = tr('Text mit Keys einfügen – egal wie formatiert.');
+
+    await showDialog<void>(
+      context: context,
+      builder: (ctx) => StatefulBuilder(builder: (ctx, setD) {
+        Future<void> start() async {
+          if (keys.isEmpty) return;
+          final ok = await _confirm(
+            title: tr('Keys einlösen'),
+            message: tr('{0} Key(s) jetzt in deinem Steam-Konto einlösen? Steam erlaubt nur eine begrenzte Zahl Versuche pro Stunde; bei Erreichen des Limits hält die App an.',
+                ['${keys.length}']),
+            okLabel: tr('Einlösen'),
+          );
+          if (!ok || !ctx.mounted) return;
+          setD(() {
+            busy = true;
+            stop = false;
+            results.clear();
+          });
+          final all = await KeyRedeem.redeemAll(
+            List.of(keys),
+            (k) => KeyRedeem.redeem(cfg, k),
+            shouldStop: () => stop,
+            onResult: (r) {
+              final pkg = r.title.isEmpty ? '' : ' – ${r.title}';
+              _addLog(tr('Keys: {0} → {1}{2}', [KeyRedeem.mask(r.key), _keyStateLabel(r.state), pkg]),
+                  tag: 'free', severity: r.state == KeyState.redeemed || r.state == KeyState.waiting ? 'info' : 'warn');
+              if (ctx.mounted) {
+                setD(() {
+                  results[r.key] = r;
+                  status = tr('{0} von {1} bearbeitet …', ['${results.length}', '${keys.length}']);
+                });
+              }
+            },
+          );
+          await KeyRedeem.appendHistory(cfg.dataDirPath, all);
+          final sum = KeyRedeem.summary(all);
+          var msg = tr('Keys: {0} eingelöst, {1} nicht eingelöst, {2} wartend.', [
+            '${sum[KeyState.redeemed] ?? 0}',
+            '${all.length - (sum[KeyState.redeemed] ?? 0) - (sum[KeyState.waiting] ?? 0)}',
+            '${sum[KeyState.waiting] ?? 0}',
+          ]);
+          if ((sum[KeyState.rateLimit] ?? 0) > 0) {
+            msg += ' ${tr('Steam-Limit erreicht – den Rest in etwa einer Stunde erneut versuchen.')}';
+          }
+          _addLog(msg, tag: 'free');
+          if (!ctx.mounted) return;
+          setD(() {
+            busy = false;
+            status = msg;
+          });
+        }
+
+        return AlertDialog(
+          backgroundColor: p.surface,
+          title: Text(tr('Keys einlösen'), style: TextStyle(color: p.text)),
+          content: SizedBox(
+            width: 760,
+            height: 500,
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(
+                  tr('Füge hier beliebigen Text ein (Mail, Bundle-Seite, Liste). Die App findet jeden Steam-Key darin und löst ihn nacheinander mit ein paar Sekunden Abstand ein. Im Verlauf werden Keys nur gekürzt gespeichert.'),
+                  style: TextStyle(color: p.muted, fontSize: 12, height: 1.35)),
+              const SizedBox(height: 8),
+              SizedBox(
+                height: 120,
+                child: TextField(
+                  key: const ValueKey('keys_input'),
+                  controller: input,
+                  enabled: !busy,
+                  maxLines: null,
+                  expands: true,
+                  style: TextStyle(color: p.text, fontSize: 12, fontFamily: 'monospace'),
+                  decoration: InputDecoration(isDense: true, hintText: 'AAAAA-BBBBB-CCCCC'),
+                  onChanged: (v) => setD(() => keys = KeyRedeem.extractKeys(v)),
+                ),
+              ),
+              const SizedBox(height: 6),
+              Text(tr('{0} Key(s) gefunden', ['${keys.length}']),
+                  key: const ValueKey('keys_found'), style: TextStyle(color: p.text, fontSize: 12)),
+              const SizedBox(height: 6),
+              Expanded(
+                child: ListView.builder(
+                  itemCount: keys.length,
+                  itemBuilder: (_, i) {
+                    final k = keys[i];
+                    final r = results[k];
+                    final color = r == null
+                        ? p.muted
+                        : (r.state == KeyState.redeemed
+                            ? p.success
+                            : (r.state == KeyState.waiting || r.state == KeyState.owned ? p.warning : p.danger));
+                    return ListTile(
+                      dense: true,
+                      title: Text(KeyRedeem.mask(k), style: TextStyle(color: p.text, fontSize: 12.5, fontFamily: 'monospace')),
+                      subtitle: r == null || r.title.isEmpty ? null : Text(r.title, style: TextStyle(color: p.muted, fontSize: 11)),
+                      trailing: Text(r == null ? '–' : _keyStateLabel(r.state), style: TextStyle(color: color, fontSize: 12)),
+                    );
+                  },
+                ),
+              ),
+              const SizedBox(height: 6),
+              Text(status, style: TextStyle(color: p.muted, fontSize: 11.5)),
+            ]),
+          ),
+          actions: [
+            TextButton(
+              key: const ValueKey('keys_start'),
+              onPressed: busy || keys.isEmpty ? null : () => unawaited(start()),
+              child: Text(tr('Einlösen')),
+            ),
+            TextButton(onPressed: busy ? () => setD(() => stop = true) : null, child: Text(tr('Stopp'))),
+            TextButton(onPressed: busy ? null : () => Navigator.of(ctx).pop(), child: Text(tr('Schließen'))),
+          ],
+        );
+      }),
+    );
+    input.dispose();
   }
 
   Future<void> _openAchievementView(PreviewGame g) async {
@@ -5053,6 +5200,15 @@ class _PreviewShellState extends State<PreviewShell>
                         onPressed: () => unawaited(_openLicenseCleanup()),
                         icon: Icon(Icons.cleaning_services_outlined, size: 16, color: p.muted),
                         label: Text(tr('Gratis-Lizenzen aufräumen …'), style: TextStyle(color: p.muted, fontSize: 12)),
+                      ),
+                    ),
+                    Tooltip(
+                      message: tr('Viele Steam-Keys auf einmal einlösen'),
+                      child: TextButton.icon(
+                        key: const ValueKey('keys_open'),
+                        onPressed: () => unawaited(_openKeyRedeem()),
+                        icon: Icon(Icons.vpn_key_outlined, size: 16, color: p.muted),
+                        label: Text(tr('Keys einlösen …'), style: TextStyle(color: p.muted, fontSize: 12)),
                       ),
                     ),
                     _freeSortDropdown(p),

@@ -4,6 +4,13 @@
 
 Ambos programas comparten un mismo número de versión y se publican juntos. Una versión que falta aquí no contiene cambios en este programa.
 
+## [3.1.8] – 2026-12-19
+
+### Añadido – Canjear muchas claves de Steam a la vez
+- **Canjear claves:** un nuevo botón *Canjear claves …* en la pestaña Free Packages abre una ventana. Pega cualquier texto (correo, página de bundle, lista): la aplicación encuentra cada clave de Steam y las canjea una tras otra en tu cuenta, con unos segundos de pausa, usando el inicio de sesión de Free Packages.
+- Cada clave muestra su resultado (canjeada, ya en propiedad, no válida, ya usada, falta el juego base, bloqueada por región …). Al alcanzar el límite por hora de Steam la aplicación se detiene y el resto queda *en espera*. El historial `keys_redeemed.json` guarda las claves solo recortadas (`ABCDE-*****-*****`).
+- **Pruebas:** 5 pruebas nuevas (`key_redeem_test.dart`), 119 en total.
+
 ## [3.1.7] – 2026-12-19
 
 ### Añadido – La steamclient64.dll propia de Steam

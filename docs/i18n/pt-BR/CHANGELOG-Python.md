@@ -4,6 +4,13 @@
 
 Os dois programas compartilham um mesmo número de versão e saem no mesmo release. Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [3.1.8] – 2026-12-19
+
+### Adicionado – Resgatar muitas chaves Steam de uma vez
+- **Resgatar chaves:** um novo botão *Resgatar chaves …* na aba Free Packages abre uma janela. Cole qualquer texto (e-mail, página de bundle, lista) – o app encontra cada chave Steam e as resgata uma após a outra na sua conta, com alguns segundos de intervalo, usando o login do Free Packages.
+- Cada chave mostra seu resultado (resgatada, já possuída, inválida, já usada, falta o jogo base, bloqueada por região …). Ao atingir o limite por hora da Steam o app para e o resto fica *aguardando*. O histórico `keys_redeemed.json` guarda as chaves só abreviadas (`ABCDE-*****-*****`).
+- **Testes:** 8 testes novos (`test_key_redeem.py`), 318 no total.
+
 ## [3.1.7] – 2026-12-19
 
 ### Adicionado – A steamclient64.dll da própria Steam
