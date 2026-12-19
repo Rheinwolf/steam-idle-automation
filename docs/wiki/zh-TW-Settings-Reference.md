@@ -54,6 +54,7 @@
 | `free_only_achievements` / `free_only_trading_cards` | 開 / 關 | 特性 |
 | `free_skip_owned` / `free_owned_from_steam` / `free_precheck` / `free_skip_ignored` | 開 | 領取前檢查 |
 | `free_only_wishlist` / `free_only_promos` | 關 | 縮小範圍 |
+| `free_reload_search` / `free_reload_details` / `free_reload_auto_skips` / `free_reload_manual_skips` | 開 / 開 / 開 / 關 | 🔄 重新載入對話方塊：要清除的內容（記住上次的選擇） |
 | `free_window_limit` / `free_window_minutes` / `free_cooldown_minutes` | 30 / 90 / 91 | Steam 的啟用限制 |
 | `free_max_item_rejections` | 3 | 被拒 N 次後自動跳過，0 = 從不 |
 | `free_request_delay` | 1.5 | 請求之間的秒數 |

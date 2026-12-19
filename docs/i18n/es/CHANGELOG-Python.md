@@ -4,6 +4,15 @@
 
 Ambos programas comparten un mismo número de versión y se publican juntos. Una versión que falta aquí no contiene cambios en este programa.
 
+## [3.3.7] – 2026-12-19
+
+### Añadido – Reintentar logros protegidos, recarga real de Free Packages, resaltado
+- **Reintentar protegidos:** las pestañas de Logros tienen un botón nuevo *🔁 Reintentar protegidos (n)*, como *Reintentar omitidos* en Free Packages. Devuelve cada título de *Revisado – protegido* a *Abiertos*, y la siguiente pasada de Logros lo revisa otra vez con la lista actual de Steam. Los logros que Steam marca como protegidos (solo servidor) siguen sin poder desbloquearse con ninguna herramienta – reintentar ayuda si un juego se actualizó o algo falló antes.
+- **🔄 Recargar empieza de verdad desde cero:** un pequeño diálogo pregunta qué borrar: caché de búsqueda (lista, total, número de logros), caché de detalles de la app (precios, juegos base), omitidos automáticos (cuesta dinero, falta el juego base, sin paquete gratis …) y, si quieres, tus propios omitidos. La elección se recuerda. Los títulos ya añadidos siempre se quedan. Los contadores empiezan en 0 y vuelven a crecer mientras se recorre toda la Store. *⚡ Cargar TODO*, en cambio, lo conserva todo y solo continúa donde se quedó la última búsqueda.
+- **El resaltado desaparece:** un clic fuera de una lista (encima, en un botón, en otra lista) o en una zona vacía de la lista ahora quita la fila resaltada. Elegir una entrada del menú del clic derecho la conserva.
+- **Los errores de actualización vuelven a mostrarse:** si falla la descarga de una actualización, la ventana muestra el mensaje de error en lugar de fallar en silencio.
+- **Pruebas:** 12 pruebas nuevas (`test_retry_protected_reload.py`), 462 en total.
+
 ## [3.3.6] – 2026-12-19
 
 ### Corregido – Free Packages: juegos base gratuitos, juegos de pago, botón Reintentar

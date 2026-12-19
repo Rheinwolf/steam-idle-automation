@@ -4,6 +4,13 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [3.3.7] – 2026-12-19
+
+### Added – Retry protected achievements, a real Free Packages reload, row highlight
+- **Retry protected:** the Achievements tabs have a new button *🔁 Retry protected (n)*, like *Retry skipped* in Free Packages. It sends every title from *Checked – protected* back to *Open*, and the next Achievements run checks it again against Steam's current list. Achievements that Steam marks as protected (server-only) still cannot be unlocked by any tool – a retry helps when a game was updated or something failed before.
+- **🔄 Reload really starts from zero:** a short dialog asks what to wipe: the search cache (list, total, achievement counts), the App-details cache (prices, base games), automatic skips (costs money, base game missing, no free package …) and, if you want, your own manual skips. The choice is remembered. Titles already added always stay. The counters start at 0 and grow again while the whole Store is searched. *⚡ Load ALL* in contrast keeps everything and only continues where the last search stopped.
+- **Tests:** 177 in total.
+
 ## [3.3.6] – 2026-12-19
 
 ### Fixed – Free Packages: free base games, paid games, retry button

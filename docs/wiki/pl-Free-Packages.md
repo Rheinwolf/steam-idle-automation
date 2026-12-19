@@ -31,6 +31,11 @@ Program pyta Steam, co już posiadasz, co jest na liście życzeń i ignorowanyc
 - **Płatne gry nie są już próbowane:** wyszukiwanie „darmowe” w Steam pokazuje też gry w darmowy weekend lub wersji próbnej (np. *Battlefield 6* za 17,49 €). Teraz są pomijane jako *Kosztuje* zanim program w ogóle szuka licencji.
 - **Naprawiony przycisk Ponów:** *Ponów pominięte ▾* otwiera menu: wszystkie pominięte pakiety (oprócz już posiadanych i pominiętych ręcznie) albo jeden rodzaj, każdy z liczbą. Wcześniej przywracał tylko „odrzucone”, więc wyglądało, że nic nie robi. „Kosztuje” jest sprawdzane ponownie po tygodniu.
 
+**Ponów chronione osiągnięcia, prawdziwe przeładowanie Free Packages, zaznaczenie (3.3.7):**
+
+- **🔄 Przeładuj naprawdę zaczyna od zera:** krótkie okno pyta, co usunąć: pamięć wyszukiwania (lista, suma, liczba osiągnięć), pamięć szczegółów aplikacji (ceny, gry podstawowe), automatycznie pominięte (płatne, brak gry podstawowej, brak darmowego pakietu …) i, jeśli chcesz, pominięte przez ciebie. Wybór jest zapamiętywany. Już dodane tytuły zawsze zostają. Liczniki zaczynają od 0 i rosną ponownie, gdy przeszukiwany jest cały Sklep. *⚡ Wczytaj WSZYSTKO* natomiast zachowuje wszystko i tylko kontynuuje tam, gdzie skończyło się ostatnie wyszukiwanie.
+- **Zaznaczenie znika:** kliknięcie gdziekolwiek poza listą (nad nią, na przycisk, w inną listę) lub w puste miejsce listy usuwa teraz zaznaczony wiersz. Wybór pozycji z menu prawego przycisku go zachowuje.
+
 ## Limit Steam
 
 Steam pozwala na około **30 aktywacji na 90 minut** (okno przesuwne). Program sam je liczy (`free_window_limit` / `free_window_minutes`, do ustawienia) i czeka w przerwie (domyślnie 91 minut), zamiast zasypywać Steam.

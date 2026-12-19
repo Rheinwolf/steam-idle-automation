@@ -46,7 +46,7 @@ import 'remote_qr.dart';
 import 'theme.dart';
 
 /// The one place for the app version (window, sidebar, debug log).
-const String kAppVersion = '3.3.6';
+const String kAppVersion = '3.3.7';
 
 void main(List<String> args) {
   Autostart.launchArgs = args;
@@ -224,6 +224,11 @@ class _PreviewShellState extends State<PreviewShell>
   bool _freeOwnedFromSteam = true;
   bool _freePrecheck = true;
   bool _freeSkipIgnored = true;
+  // "Neu laden" dialog: what to wipe (remembered in config.json, same keys as Python).
+  bool _freeReloadSearch = true;
+  bool _freeReloadDetails = true;
+  bool _freeReloadAutoSkips = true;
+  bool _freeReloadManualSkips = false;
   bool _freeOnlyWishlist = false;
   bool _freeOnlyPromos = false;
   // Watcher mode for giveaways (#13)
@@ -3908,6 +3913,10 @@ class _PreviewShellState extends State<PreviewShell>
           _freeOwnedFromSteam = userState.config.freeOwnedFromSteam;
           _freePrecheck = userState.config.freePrecheck;
           _freeSkipIgnored = userState.config.freeSkipIgnored;
+          _freeReloadSearch = userState.config.freeReloadSearch;
+          _freeReloadDetails = userState.config.freeReloadDetails;
+          _freeReloadAutoSkips = userState.config.freeReloadAutoSkips;
+          _freeReloadManualSkips = userState.config.freeReloadManualSkips;
           _freeOnlyWishlist = userState.config.freeOnlyWishlist;
           _freeOnlyPromos = userState.config.freeOnlyPromos;
           _freeWatchHours = userState.config.freeWatchHours;
@@ -6655,6 +6664,13 @@ class _PreviewShellState extends State<PreviewShell>
               _achTabPill(p, 'done', tr('Fertig ({0})', [tabCounts['done']])),
               _achTabPill(p, 'checked', tr('Geprüft – geschützt ({0})', [tabCounts['checked']])),
               _achTabPill(p, 'skipped', tr('Übersprungen ({0})', [tabCounts['skipped']])),
+              // Like "Übersprungene erneut versuchen" in Free Packages, for the protected titles.
+              TextButton.icon(
+                onPressed: (tabCounts['checked'] ?? 0) == 0 ? null : () => unawaited(_retryProtectedAch()),
+                icon: const Icon(Icons.replay_rounded, size: 15),
+                label: Text(tr('Geschützte erneut versuchen ({0})', [tabCounts['checked']]),
+                    style: const TextStyle(fontSize: 11.5)),
+              ),
             ],
           ),
           const SizedBox(height: 10),
@@ -7158,51 +7174,7 @@ class _PreviewShellState extends State<PreviewShell>
                           _showToast(tr('⏹ Store-Scan gestoppt.'));
                           return;
                         }
-                        final scanOpts = _currentFreeScanOptions();
-                        setState(() {
-                          _scanningFreeStore = true;
-                          _freeScanPaused = false;
-                          _freeScanPage = 0;
-                          _freeScanAddedSession = 0;
-                          _freeScanStoreTotal = 0;
-                          _freeScanStatusReason = tr('🔍 Starte Steam-Store-Scan ({0})…', [filterSummary]);
-                        });
-                        _showToast(tr('🔍 Steam-Store-Scan mit aktiven Filtern gestartet ({0}) …', [filterSummary]));
-                        final existing = _freePackages.map((x) => x.appid).toSet();
-                        final added = await FreePackagesService.scanAllStorePackages(
-                          dataDir: _userConfig.dataDirPath,
-                          existingAppIds: existing,
-                          options: scanOpts,
-                          apiKey: _userConfig.apiKey,
-                          steamId: _userConfig.steamId,
-                          isCancelled: () => _disposed || !_scanningFreeStore,
-                          onBatch: (batch, total) {
-                            if (!mounted) return;
-                            setState(() => _freePackages.insertAll(0, batch));
-                            unawaited(_ensureFreeAchEnrichment());
-                          },
-                          onProgress: (page, scannedTotal, addedTotal, storeTotal) {
-                            if (!mounted) return;
-                            setState(() {
-                              _freeScanPage = page;
-                              _freeScanAddedSession = addedTotal;
-                              if (storeTotal > 0) _freeScanStoreTotal = storeTotal;
-                            });
-                          },
-                          onStatus: (reason, {isPaused = false, retrySeconds, storeTotal}) {
-                            if (!mounted) return;
-                            setState(() {
-                              _freeScanStatusReason = trDyn(reason);
-                              _freeScanPaused = isPaused;
-                              if (storeTotal != null && storeTotal > 0) {
-                                _freeScanStoreTotal = storeTotal;
-                              }
-                            });
-                          },
-                        );
-                        if (!mounted) return;
-                        setState(() => _scanningFreeStore = false);
-                        _showToast(tr('🔍 Store-Scan beendet: {0} neue Pakete gecacht!', [added]));
+                        await _startFreeStoreScan(filterSummary);
                       },
                       style: OutlinedButton.styleFrom(
                         foregroundColor: _scanningFreeStore ? p.danger : p.accent,
@@ -7215,6 +7187,18 @@ class _PreviewShellState extends State<PreviewShell>
                         _scanningFreeStore ? tr('Stopp') : tr('Scan'),
                         style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700),
                       ),
+                    ),
+                    OutlinedButton.icon(
+                      // "Alles neu laden": every Free Packages cache goes, counters start at 0.
+                      onPressed: _scanningFreeStore ? null : () => unawaited(_startFreeStoreScan(filterSummary, wipe: true)),
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: p.accent,
+                        side: BorderSide(color: p.cardBorder),
+                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                      ),
+                      icon: const Icon(Icons.refresh_rounded, size: 15),
+                      label: Text(tr('Neu laden'), style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700)),
                     ),
                     OutlinedButton.icon(
                       onPressed: _loginActive ? null : () => unawaited(_runSteamMiniBrowserLogin()),
@@ -9703,6 +9687,210 @@ class _PreviewShellState extends State<PreviewShell>
         ),
       ),
     );
+  }
+
+  /// Store scan with the active filters. With [wipe] ("Alles neu laden") every
+  /// Free Packages cache is deleted first (free_cache.json, appdetails_cache.json)
+  /// and the list starts empty, so the counters grow again from zero. The
+  /// history (claimed_free.json) stays: added/skipped titles keep their state.
+  Future<void> _startFreeStoreScan(String filterSummary, {bool wipe = false}) async {
+    final keep = <int, PreviewFreePackage>{};
+    if (wipe) {
+      final choice = await _askFreeReloadOptions();
+      if (choice == null) return;
+      // Automatic skips came from the caches (price, base game, no free SubID …):
+      // by default they are reset and checked again. Added titles always stay.
+      var dropped = 0;
+      for (final pkg in List<PreviewFreePackage>.of(_freePackages)) {
+        if (pkg.state == FreePkgState.skipped) {
+          final cat = FreePackagesService.skipCategory(pkg.detail);
+          final reset = cat == 'manual' ? choice['manual_skips']! : (cat != 'owned' && choice['auto_skips']!);
+          if (reset) {
+            await _unskipFreePackage(pkg, quiet: true);
+            _freeFailCounts.remove(pkg.appid > 0 ? 'app:${pkg.appid}' : 'sub:${pkg.subid}');
+            dropped++;
+            continue;
+          }
+        }
+        if (pkg.state == FreePkgState.claimed || pkg.state == FreePkgState.skipped) keep[pkg.appid] = pkg;
+      }
+      _freeBaseTried.clear();
+      final sep = Platform.pathSeparator;
+      var removed = 0;
+      for (final name in [
+        if (choice['search']!) 'free_cache.json',
+        if (choice['details']!) 'appdetails_cache.json',
+      ]) {
+        try {
+          final f = File('${_userConfig.dataDirPath}$sep$name');
+          if (await f.exists()) {
+            await f.delete();
+            removed++;
+          }
+        } catch (_) {}
+      }
+      if (choice['details']!) _appDetailsCache = null;
+      setState(() => _freePackages = []);
+      _addLog(tr('🔄 Neu laden: Free-Packages-Caches gelöscht ({0} Dateien) – der ganze Store wird von null an neu durchsucht. {1} Übersprungene wurden zurückgesetzt und werden neu geprüft; Hinzugefügte bleiben.', ['$removed', '$dropped']), tag: 'free');
+    }
+    final scanOpts = _currentFreeScanOptions();
+    setState(() {
+      _scanningFreeStore = true;
+      _freeScanPaused = false;
+      _freeScanPage = 0;
+      _freeScanAddedSession = 0;
+      _freeScanStoreTotal = 0;
+      _freeScanStatusReason = tr('🔍 Starte Steam-Store-Scan ({0})…', [filterSummary]);
+    });
+    _showToast(tr('🔍 Steam-Store-Scan mit aktiven Filtern gestartet ({0}) …', [filterSummary]));
+    final existing = _freePackages.map((x) => x.appid).toSet();
+    final added = await FreePackagesService.scanAllStorePackages(
+      dataDir: _userConfig.dataDirPath,
+      existingAppIds: existing,
+      options: scanOpts,
+      apiKey: _userConfig.apiKey,
+      steamId: _userConfig.steamId,
+      isCancelled: () => _disposed || !_scanningFreeStore,
+      onBatch: (batch, total) {
+        if (!mounted) return;
+        for (final item in batch) {
+          final old = keep[item.appid];
+          if (old != null) {
+            item.state = old.state;
+            item.detail = old.detail;
+          }
+        }
+        setState(() => _freePackages.insertAll(0, batch));
+        unawaited(_ensureFreeAchEnrichment());
+      },
+      onProgress: (page, scannedTotal, addedTotal, storeTotal) {
+        if (!mounted) return;
+        setState(() {
+          _freeScanPage = page;
+          _freeScanAddedSession = addedTotal;
+          if (storeTotal > 0) _freeScanStoreTotal = storeTotal;
+        });
+      },
+      onStatus: (reason, {isPaused = false, retrySeconds, storeTotal}) {
+        if (!mounted) return;
+        setState(() {
+          _freeScanStatusReason = trDyn(reason);
+          _freeScanPaused = isPaused;
+          if (storeTotal != null && storeTotal > 0) {
+            _freeScanStoreTotal = storeTotal;
+          }
+        });
+      },
+    );
+    if (!mounted) return;
+    setState(() => _scanningFreeStore = false);
+    _showToast(tr('🔍 Store-Scan beendet: {0} neue Pakete gecacht!', [added]));
+  }
+
+  /// "Neu laden" asks what to wipe first; the choice is remembered (same keys as Python).
+  Future<Map<String, bool>?> _askFreeReloadOptions() async {
+    final p = AppPalette.of(widget.preset);
+    final vals = <String, bool>{
+      'search': _freeReloadSearch,
+      'details': _freeReloadDetails,
+      'auto_skips': _freeReloadAutoSkips,
+      'manual_skips': _freeReloadManualSkips,
+    };
+    final labels = <String, String>{
+      'search': tr('Such-Cache (Liste, Gesamtzahl und Achievement-Zahlen)'),
+      'details': tr('App-Details-Cache (Preise, Basisspiele)'),
+      'auto_skips': tr('Automatisch Übersprungene (kostet Geld, Basisspiel fehlt, kein Gratis-Paket …) – werden neu geprüft'),
+      'manual_skips': tr('Von mir selbst Übersprungene (Rechtsklick → überspringen)'),
+    };
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setD) => AlertDialog(
+          backgroundColor: p.surface,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(p.cardRadius),
+            side: BorderSide(color: p.cardBorder),
+          ),
+          title: Text(tr('🔄 Free Packages neu laden'), style: TextStyle(color: p.text)),
+          content: SizedBox(
+            width: 480,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(tr('Den ganzen Steam-Store von null an neu durchsuchen. Was soll vorher gelöscht werden?'),
+                    style: TextStyle(color: p.muted, fontSize: 13)),
+                const SizedBox(height: 8),
+                for (final k in labels.keys)
+                  CheckboxListTile(
+                    dense: true,
+                    contentPadding: EdgeInsets.zero,
+                    controlAffinity: ListTileControlAffinity.leading,
+                    value: vals[k],
+                    onChanged: (v) => setD(() => vals[k] = v ?? false),
+                    title: Text(labels[k]!, style: TextStyle(color: p.text, fontSize: 12.5)),
+                  ),
+                const SizedBox(height: 6),
+                Text(tr('Schon hinzugefügte Titel bleiben immer. Deine Auswahl wird fürs nächste Mal gemerkt.'),
+                    style: TextStyle(color: p.muted, fontSize: 11.5)),
+              ],
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(ctx).pop(false),
+              child: Text(tr('Abbrechen'), style: TextStyle(color: p.muted)),
+            ),
+            ElevatedButton(
+              style: ElevatedButton.styleFrom(backgroundColor: p.accent, foregroundColor: p.bg),
+              onPressed: () => Navigator.of(ctx).pop(true),
+              child: Text(tr('🔄 Neu laden'), style: const TextStyle(fontWeight: FontWeight.w800)),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (ok != true) return null;
+    setState(() {
+      _freeReloadSearch = vals['search']!;
+      _freeReloadDetails = vals['details']!;
+      _freeReloadAutoSkips = vals['auto_skips']!;
+      _freeReloadManualSkips = vals['manual_skips']!;
+    });
+    _saveUiPref({
+      'free_reload_search': _freeReloadSearch,
+      'free_reload_details': _freeReloadDetails,
+      'free_reload_auto_skips': _freeReloadAutoSkips,
+      'free_reload_manual_skips': _freeReloadManualSkips,
+    });
+    return vals;
+  }
+
+  /// Sends every "Geprüft – geschützt" title back to "Offen" so the next
+  /// Achievements run checks it again against Steam's current list.
+  Future<void> _retryProtectedAch() async {
+    final ids = [for (final g in _games) if (RunControl.achievementTabOf(g) == 'checked') g.appid];
+    if (ids.isEmpty) {
+      _showToast(tr('Gerade steht kein Titel unter „Geprüft – geschützt“.'));
+      return;
+    }
+    final ok = await _confirm(
+      title: tr('Geschützte erneut versuchen?'),
+      message: tr('{0} Titel aus „Geprüft – geschützt“ zurück nach „Offen“ schicken? Der nächste Achievements-Lauf prüft sie noch einmal. Achievements, die Steam als geschützt markiert (nur der Server darf sie vergeben), kann trotzdem kein Tool freischalten – ein neuer Versuch hilft nur, wenn das Spiel aktualisiert wurde oder vorher etwas schiefging.', ['${ids.length}']),
+      okLabel: tr('Erneut versuchen'),
+    );
+    if (!ok) return;
+    final wanted = ids.toSet();
+    setState(() {
+      for (final g in _games) {
+        if (wanted.contains(g.appid)) g.achCheckedProtected = false;
+      }
+      _achDoneIds.removeAll(wanted);
+      _achTab = 'open';
+    });
+    if (_usingRealSteam) await ConfigStore.saveIdSet('achievements_done.json', _achDoneIds);
+    _addLog(tr('🔁 {0} geschützte Titel stehen wieder unter „Offen“ und werden erneut geprüft.', ['${ids.length}']));
+    _showToast(tr('🔁 {0} geschützte Titel stehen wieder unter „Offen“ und werden erneut geprüft.', ['${ids.length}']));
   }
 
   Widget _achTabPill(AppPalette p, String id, String label) {

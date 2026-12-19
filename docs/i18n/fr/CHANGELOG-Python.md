@@ -4,6 +4,15 @@
 
 Les deux programmes partagent un même numéro de version et sont publiés ensemble. Une version absente ici ne contient aucune modification de ce programme.
 
+## [3.3.7] – 2026-12-19
+
+### Ajouté – Réessayer les succès protégés, vrai rechargement des Free Packages, surlignage
+- **Réessayer les protégés :** les onglets Succès ont un nouveau bouton *🔁 Réessayer les protégés (n)*, comme *Réessayer les ignorés* dans Free Packages. Il renvoie chaque titre de *Vérifié – protégé* vers *Ouverts*, et le prochain passage Succès le revérifie avec la liste actuelle de Steam. Les succès que Steam marque comme protégés (serveur uniquement) restent impossibles à débloquer par un outil – réessayer aide si un jeu a été mis à jour ou si quelque chose a échoué avant.
+- **🔄 Recharger repart vraiment de zéro :** une petite fenêtre demande quoi effacer : cache de recherche (liste, total, nombre de succès), cache des détails d'app (prix, jeux de base), ignorés automatiques (payant, jeu de base manquant, pas de paquet gratuit …) et, si vous voulez, vos propres ignorés. Le choix est mémorisé. Les titres déjà ajoutés restent toujours. Les compteurs repartent de 0 pendant que tout le Store est parcouru. *⚡ Tout charger* garde tout et reprend seulement là où la dernière recherche s'est arrêtée.
+- **Le surlignage disparaît :** un clic en dehors d'une liste (au-dessus, sur un bouton, dans une autre liste) ou sur une zone vide de la liste retire maintenant la ligne surlignée. Choisir une entrée du menu clic droit la garde.
+- **Erreurs de mise à jour de nouveau affichées :** si le téléchargement d'une mise à jour échoue, la fenêtre affiche le message d'erreur au lieu de planter en silence.
+- **Tests :** 12 nouveaux tests (`test_retry_protected_reload.py`), 462 au total.
+
 ## [3.3.6] – 2026-12-19
 
 ### Corrigé – Free Packages : jeux de base gratuits, jeux payants, bouton Réessayer

@@ -64,6 +64,10 @@ class AppConfig {
     this.freeOwnedFromSteam = true,
     this.freePrecheck = true,
     this.freeSkipIgnored = true,
+    this.freeReloadSearch = true,
+    this.freeReloadDetails = true,
+    this.freeReloadAutoSkips = true,
+    this.freeReloadManualSkips = false,
     this.freeOnlyWishlist = false,
     this.freeOnlyPromos = false,
     this.freeWatchHours = 0,
@@ -204,6 +208,13 @@ class AppConfig {
 
   /// Leave out apps on the Steam ignore list.
   final bool freeSkipIgnored;
+
+  /// "Neu laden" dialog (3.3.7), last choice: wipe the search cache (free_cache.json),
+  /// the App-details cache, automatic skips, own manual skips.
+  final bool freeReloadSearch;
+  final bool freeReloadDetails;
+  final bool freeReloadAutoSkips;
+  final bool freeReloadManualSkips;
 
   /// Only claim apps on the Steam wishlist.
   final bool freeOnlyWishlist;
@@ -542,6 +553,10 @@ class ConfigStore {
             freeOwnedFromSteam: raw['free_owned_from_steam'] != false,
             freePrecheck: raw['free_precheck'] != false,
             freeSkipIgnored: raw['free_skip_ignored'] != false,
+            freeReloadSearch: raw['free_reload_search'] != false,
+            freeReloadDetails: raw['free_reload_details'] != false,
+            freeReloadAutoSkips: raw['free_reload_auto_skips'] != false,
+            freeReloadManualSkips: raw['free_reload_manual_skips'] == true,
             freeOnlyWishlist: raw['free_only_wishlist'] == true,
             freeOnlyPromos: raw['free_only_promos'] == true,
             freeWatchHours: _toInt(raw['free_watch_hours'], 0).clamp(0, 168),

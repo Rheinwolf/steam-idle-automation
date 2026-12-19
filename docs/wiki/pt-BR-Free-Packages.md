@@ -31,6 +31,11 @@ O programa pergunta à Steam o que você já tem, o que está na lista de desejo
 - **Jogos pagos não são mais tentados:** a busca "grátis" do Steam também lista jogos em fim de semana grátis ou teste (ex.: *Battlefield 6* por 17,49 €). Agora são pulados como *Custa dinheiro* antes mesmo de procurar uma licença.
 - **Botão Tentar de novo consertado:** *Tentar pulados de novo ▾* abre um menu: todos os pacotes pulados (exceto os já seus e os pulados à mão) ou um tipo de motivo, cada um com a contagem. Antes só recuperava os "recusados" e parecia não fazer nada. "Custa dinheiro" é verificado de novo após uma semana.
 
+**Tentar de novo conquistas protegidas, recarga real dos Free Packages, destaque (3.3.7):**
+
+- **🔄 Recarregar começa mesmo do zero:** uma pequena janela pergunta o que apagar: cache de busca (lista, total, número de conquistas), cache de detalhes do app (preços, jogos base), ignorados automáticos (custa dinheiro, falta o jogo base, sem pacote grátis …) e, se quiser, seus próprios ignorados. A escolha é lembrada. Títulos já adicionados sempre ficam. Os contadores começam em 0 e crescem de novo enquanto toda a Loja é percorrida. *⚡ Carregar TUDO*, ao contrário, mantém tudo e só continua de onde a última busca parou.
+- **O destaque some:** um clique fora de uma lista (acima, num botão, em outra lista) ou numa parte vazia da lista agora remove a linha destacada. Escolher um item do menu do clique direito a mantém.
+
 ## O limite da Steam
 
 A Steam permite cerca de **30 ativações a cada 90 minutos** (janela móvel). O programa conta sozinho (`free_window_limit` / `free_window_minutes`, ajustáveis) e espera durante a pausa (91 minutos por padrão) em vez de bombardear a Steam.

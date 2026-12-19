@@ -23,6 +23,8 @@
 
 Schede **Tutti / Aperti / Finiti / Controllati / Saltati**. *Controllati* sono giochi in cui non si è potuto sbloccare nulla (es. obiettivi protetti dal server).
 
+- **Riprova protetti:** le schede Obiettivi hanno un nuovo pulsante *🔁 Riprova protetti (n)*, come *Riprova saltati* in Free Packages. Rimanda ogni titolo da *Controllato – protetto* ad *Aperti*, e il prossimo giro Obiettivi lo ricontrolla con l'elenco attuale di Steam. Gli obiettivi che Steam segna come protetti (solo server) restano impossibili da sbloccare con qualsiasi strumento – riprovare aiuta se un gioco è stato aggiornato o qualcosa è andato storto prima. (3.3.7)
+
 ## Obiettivi protetti
 
 Alcuni giochi tengono gli obiettivi sui propri server. Il programma legge lo schema di Steam (`appcache/stats/UserGameStatsSchema_<id>.bin`) e li salta invece di riprovare all'infinito. I giochi rifiutati da Steam (es. errore di init) vengono saltati per la sessione corrente.

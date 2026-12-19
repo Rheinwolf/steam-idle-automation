@@ -4,6 +4,13 @@
 
 Os dois programas compartilham um mesmo número de versão e saem no mesmo release. Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [3.3.7] – 2026-12-19
+
+### Adicionado – Tentar de novo conquistas protegidas, recarga real dos Free Packages, destaque
+- **Tentar protegidas de novo:** as abas de Conquistas têm um botão novo *🔁 Tentar protegidas de novo (n)*, como *Tentar ignorados de novo* em Free Packages. Ele manda cada título de *Verificado – protegido* de volta para *Abertos*, e a próxima rodada de Conquistas o verifica de novo com a lista atual da Steam. Conquistas que a Steam marca como protegidas (só servidor) continuam impossíveis de desbloquear por qualquer ferramenta – tentar de novo ajuda quando um jogo foi atualizado ou algo falhou antes.
+- **🔄 Recarregar começa mesmo do zero:** uma pequena janela pergunta o que apagar: cache de busca (lista, total, número de conquistas), cache de detalhes do app (preços, jogos base), ignorados automáticos (custa dinheiro, falta o jogo base, sem pacote grátis …) e, se quiser, seus próprios ignorados. A escolha é lembrada. Títulos já adicionados sempre ficam. Os contadores começam em 0 e crescem de novo enquanto toda a Loja é percorrida. *⚡ Carregar TUDO*, ao contrário, mantém tudo e só continua de onde a última busca parou.
+- **Testes:** 177 no total.
+
 ## [3.3.6] – 2026-12-19
 
 ### Corrigido – Free Packages: jogos base gratuitos, jogos pagos, botão Tentar de novo

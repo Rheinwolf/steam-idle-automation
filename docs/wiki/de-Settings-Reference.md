@@ -54,6 +54,7 @@ Alle Einstellungen liegen in `config.json` im Datenordner und gelten für beide 
 | `free_only_achievements` / `free_only_trading_cards` | an / aus | Merkmale |
 | `free_skip_owned` / `free_owned_from_steam` / `free_precheck` / `free_skip_ignored` | an | Prüfungen vor dem Holen |
 | `free_only_wishlist` / `free_only_promos` | aus | eingrenzen |
+| `free_reload_search` / `free_reload_details` / `free_reload_auto_skips` / `free_reload_manual_skips` | an / an / an / aus | 🔄 Neu-laden-Abfrage: was gelöscht wird (letzte Auswahl wird gemerkt) |
 | `free_window_limit` / `free_window_minutes` / `free_cooldown_minutes` | 30 / 90 / 91 | Steams Aktivierungsgrenze |
 | `free_max_item_rejections` | 3 | nach N Ablehnungen überspringen, 0 = nie |
 | `free_request_delay` | 1,5 | Sekunden zwischen Anfragen |

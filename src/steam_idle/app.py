@@ -37,7 +37,7 @@ from .config import (ACH_ORDER_MODES, ACH_ORDER_PROGRESS, ACH_ORDER_RANDOM, FREE
                      save_done, save_settings)
 from .debug_log import (LOG_ALL, LOG_IMPORTANT, LOG_LEVELS, LOG_OFF, LVL_DEBUG, LVL_INFO, LVL_WARN,
                         LOG_ROTATE_KEEP_MAX, LOG_ROTATE_MB_MAX, clamp_rotate_keep, clamp_rotate_mb,
-                        dlog_debug, dlog_info, format_file_size, format_settings_summary,
+                        dlog_debug, dlog_info, dlog_warn, format_file_size, format_settings_summary,
                         get_logger, normalize_log_level)
 from .store_userdata import (PRE_BASE_GAME, PRE_UNAVAILABLE, AppDetailsCache, UserData,
                              USERDATA_TTL_SECONDS, base_appid_from_reason, base_game_is_free,
@@ -66,8 +66,8 @@ from .freepackages import (CLAIM_AUTH_ERROR, CLAIM_CHECKING, CLAIM_CLAIMING, CLA
 from .i18n import LANGUAGE_NAMES, Translator
 from .library import (KIND_FREE, Game, LibraryError, apply_achievement_progress, fetch_achievement_progress,
                       fetch_library, find_steam_folder, read_owned_package_ids, read_packageinfo)
-from .progress import (ACH_TAB_ALL, ACH_TAB_OPEN, ACH_TABS, achievement_tab_of, count_achievement_tabs,
-                       filter_achievement_tab,
+from .progress import (ACH_TAB_ALL, ACH_TAB_OPEN, ACH_TABS, achievement_tab_of, checked_appids,
+                       count_achievement_tabs, filter_achievement_tab, without_protected,
                        ROW_CHECKED, ROW_DONE, ROW_EXCLUDED, ROW_FILTERED, ROW_NO_ACHIEVEMENTS, ROW_OPEN,
                        ROW_RUNNING, ROW_WAITING, build_achievement_view, build_view)
 from .scheduler import (MODE_ACHIEVEMENTS, MODE_IDLE, SKIP_DONE, SKIP_EXCLUDED, SKIP_NO_STATS, SKIP_PLAYTIME,
@@ -390,6 +390,16 @@ class _QuietMessages:
 
 class App:
     _pt_random_seed: Optional[int] = None
+    _ach_protected_retry: frozenset[int] = frozenset()  # titles the user sent back via "Retry protected"
+
+    @property
+    def games(self) -> Optional[list[Game]]:
+        return self.__dict__.get("_games_list")
+
+    @games.setter
+    def games(self, value: Optional[list[Game]]) -> None:
+        # Every fresh library load re-reads the protected counts; keep the user's retry in force.
+        self.__dict__["_games_list"] = without_protected(value, self._ach_protected_retry)
     _ach_status_tab: str = ACH_TAB_ALL  # set in __init__; class default keeps light-weight test doubles working
 
     def __init__(self, root: tk.Tk) -> None:
@@ -670,6 +680,10 @@ class App:
                              command=lambda tb=ach_tab: self._set_ach_status_tab(tb))
             btn.pack(side="left", padx=(0, 5))
             self._ach_tab_buttons[ach_tab] = btn
+        # Like "Retry skipped" in Free Packages: send every "Checked – protected" title back to Open.
+        self.btn_ach_retry_protected = ttk.Button(self.ach_order_bar, text=t("ach_retry_protected", n="0"),
+                                                  style="Compact.TButton", command=self.on_ach_retry_protected)
+        self.btn_ach_retry_protected.pack(side="left", padx=(0, 5))
         ttk.Label(self.ach_order_bar, text=t("achievements_order") + ":", style="Muted.TLabel").pack(
             side="left", padx=(10, 0))
         self.ach_order_combo = ttk.Combobox(
@@ -4259,6 +4273,44 @@ class App:
                 label = f"● {label}"
             btn.configure(text=label, style="CompactAccent.TButton" if tab == self._ach_status_tab
                           else "Compact.TButton")
+        retry_btn = getattr(self, "btn_ach_retry_protected", None)
+        if retry_btn is not None:
+            n = counts.get("checked", 0)
+            retry_btn.configure(text=self.t("ach_retry_protected", n=f"{n:,}"),
+                                state="normal" if n else "disabled")
+
+    def on_ach_retry_protected(self) -> None:
+        """Send every "Checked – protected" title back to Open so the next Achievements run re-checks it."""
+        if not self.games:
+            return
+        snap = self.ach_snapshot if self.ach_scheduler is not None else None
+        view = build_achievement_view(self.games, self.settings, self.ach_done, snap,
+                                      self.session_unlocked, snap is not None, self.session_ach_totals,
+                                      random_seed=self._ach_random_seed)
+        appids = checked_appids(view.rows)
+        if not appids:
+            messagebox.showinfo(self.t("title"), self.t("ach_retry_protected_none"))
+            return
+        if not messagebox.askyesno(self.t("title"), self.t("ach_retry_protected_confirm", n=f"{len(appids):,}")):
+            return
+        self._ach_protected_retry = frozenset(self._ach_protected_retry | set(appids))
+        for aid in appids:
+            self.ach_done.discard(aid)
+        save_done(self.ach_done, cfg.ACHIEVEMENTS_DONE_FILE)
+        self.games = self.games  # re-apply: these titles count no protected achievements any more
+        dlog_info("ui", f"Retry protected achievements: {len(appids)} titles back to Open")
+        if self.ach_scheduler is not None and not self._pipeline_owns_ach:
+            wanted = set(appids)
+            games = [g for g in self.games if g.appid in wanted]
+            self.ach_scheduler.enqueue_games(games, sort_order=self.settings.achievements_order,
+                                             random_seed=self._ach_random_seed, force_requeue=True)
+            self._ach_was_standby = False
+            self.ach_snapshot = self.ach_scheduler.snapshot()
+        msg = self.t("ach_retry_protected_done", n=f"{len(appids):,}")
+        self._append(msg)
+        self.status.set(msg)
+        self._set_ach_status_tab(ACH_TAB_OPEN)
+        self._update_controls()
 
     # -- achievement view (one game) ----------------------------------------
     def _open_achievement_view(self, appid: int, name: str) -> None:
@@ -6990,9 +7042,123 @@ class App:
         self._start_free_scan(force_refresh=False)
 
     def on_free_rescan(self) -> None:
+        """🔄 Reload: a short dialog asks what to wipe, then the whole Store is searched again from zero.
+
+        Options (remembered): search cache, App-details cache, automatic skips, manual skips.
+        Added titles always stay. The counters start at 0 again and grow while the search runs.
+        "⚡ Load ALL" in contrast keeps everything and only continues where the last search stopped.
+        """
         if self._free_scan_active:
             return
+        if self.pipeline_active:
+            messagebox.showinfo(self.t("title"), self.t("busy_free"))
+            return
+        choice = self._ask_free_reload_options()
+        if choice is None:
+            return
+        removed = self._wipe_free_caches(**choice)
+        msg = self.t("free_rescan_wiped", files=removed, skips=f"{self._free_skips_dropped:,}")
+        self.log(msg)
+        self.free_status_var.set(msg)
         self._start_free_scan(force_refresh=True)
+
+    def _ask_free_reload_options(self) -> Optional[dict[str, bool]]:
+        """Small dialog: what should "Reload" wipe? Returns the choice, or None on Cancel."""
+        t, s = self.t, self.settings
+        win = tk.Toplevel(self.root)
+        win.title(t("free_reload_title"))
+        win.configure(bg=PANEL)
+        win.transient(self.root)
+        win.resizable(False, False)
+        ttk.Label(win, text=t("free_reload_intro"), padding=(14, 12, 14, 6), wraplength=460,
+                  justify="left").pack(fill="x")
+        opts = (("search", "free_reload_search"), ("details", "free_reload_details"),
+                ("auto_skips", "free_reload_auto_skips"), ("manual_skips", "free_reload_manual_skips"))
+        vars_: dict[str, tk.BooleanVar] = {}
+        for name, key in opts:
+            var = tk.BooleanVar(value=bool(getattr(s, key)))
+            vars_[name] = var
+            ttk.Checkbutton(win, text=t(f"free_reload_opt_{name}"), variable=var).pack(anchor="w", padx=18, pady=2)
+        ttk.Label(win, text=t("free_reload_keep_note"), padding=(14, 6, 14, 4), wraplength=460,
+                  justify="left", foreground=MUTED).pack(fill="x")
+        result: dict[str, Optional[dict[str, bool]]] = {"choice": None}
+
+        def ok() -> None:
+            choice = {name: bool(var.get()) for name, var in vars_.items()}
+            for name, key in opts:
+                setattr(s, key, choice[name])
+            save_settings(s)
+            result["choice"] = choice
+            win.destroy()
+
+        bar = ttk.Frame(win, padding=(14, 8, 14, 12))
+        bar.pack(fill="x")
+        ttk.Button(bar, text=t("free_reload_ok"), style="Accent.TButton", command=ok).pack(side="right")
+        ttk.Button(bar, text=t("free_reload_cancel"), command=win.destroy).pack(side="right", padx=(0, 8))
+        win.bind("<Return>", lambda _e: ok())
+        win.bind("<Escape>", lambda _e: win.destroy())
+        win.grab_set()
+        self.root.wait_window(win)
+        return result["choice"]
+
+    def _wipe_free_caches(self, search: bool = True, details: bool = True,
+                          auto_skips: bool = True, manual_skips: bool = False) -> int:
+        """Delete the chosen Free Packages caches and skips (never the added titles).
+
+        Returns how many cache files were removed; ``self._free_skips_dropped`` = skips reset.
+        """
+        removed = 0
+        paths = []
+        if search:
+            self._free_cache = FreePackageCache()
+            paths.append(cfg.FREE_CACHE_FILE)
+        if details:
+            paths.append(cfg.DATA_DIR / "appdetails_cache.json")
+        for path in paths:
+            try:
+                path.unlink()
+                removed += 1
+            except FileNotFoundError:
+                pass
+            except OSError as exc:
+                dlog_warn("free", f"Could not delete cache {path.name}: {exc}")
+        if details:
+            self._appdetails_cache = None
+        self._store_userdata = None
+        # Automatic skips came from those caches (price, base game, no free SubID …), so by
+        # default they go too and get checked again. Added titles always stay.
+        cats = [*(RETRY_ALL_CATEGORIES if auto_skips else ()), *((SKIP_CAT_MANUAL,) if manual_skips else ())]
+        dropped = 0
+        if cats:
+            with self._claimed_lock:
+                history = load_claimed(cfg.CLAIMED_FREE_FILE)
+                dropped = sum(history.unskip_category(cat) for cat in cats)
+                if dropped:
+                    save_claimed(history, cfg.CLAIMED_FREE_FILE)
+                if manual_skips and hasattr(self, "_manual_skip_overlay"):
+                    self._manual_skip_overlay.clear()
+        self._free_skips_dropped = dropped
+        self._invalidate_owned_cache()
+        with self._free_lock:
+            self._free_catalog_items = []
+            self._free_item_states.clear()
+            self._free_total_matches = 0
+            self._free_scan_complete = False
+        self._free_last_open_count = 0
+        if hasattr(self, "free_card_subs"):
+            self.free_card_subs["free_card_matches"].set("")
+        if hasattr(self, "free_card_vars"):
+            self._update_free_matches_card()
+            self._update_free_eta_card()
+        if hasattr(self, "free_bar"):
+            self.free_bar["value"] = 0
+            self.free_progress_var.set("")
+        if hasattr(self, "free_vtable"):
+            self._clear_free_table()
+        if hasattr(self, "free_card_vars"):
+            self._refresh_skipped_card_count()
+        dlog_info("free", f"Reload: Free Packages caches wiped ({removed} files, {dropped} automatic skips)")
+        return removed
 
     def on_free_clear_history(self) -> None:
         if self.pipeline_active or self._free_scan_active:
@@ -7972,7 +8138,8 @@ class App:
                     try:
                         path = updater.download(url, name, progress, sha256=info.digests.get(name, ""))
                     except Exception as exc:
-                        self.events.put(("call", lambda: (status.set(t("update_failed", error=str(exc))),
+                        err = str(exc)  # "exc" is gone once the except block ends; the lambda runs later
+                        self.events.put(("call", lambda: (status.set(t("update_failed", error=err)),
                                                           btn_install.state(["!disabled"]))))
                         return
                     self.events.put(("call", lambda: self._run_installer(path)))

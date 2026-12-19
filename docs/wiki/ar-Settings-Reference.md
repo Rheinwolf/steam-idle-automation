@@ -54,6 +54,7 @@
 | `free_only_achievements` / `free_only_trading_cards` | مفعّل / معطّل | الخصائص |
 | `free_skip_owned` / `free_owned_from_steam` / `free_precheck` / `free_skip_ignored` | مفعّل | فحوصات قبل الحصول |
 | `free_only_wishlist` / `free_only_promos` | معطّل | تضييق الاختيار |
+| `free_reload_search` / `free_reload_details` / `free_reload_auto_skips` / `free_reload_manual_skips` | مفعّل / مفعّل / مفعّل / معطّل | نافذة 🔄 إعادة التحميل: ما الذي يُحذف (يُحفظ آخر اختيار) |
 | `free_window_limit` / `free_window_minutes` / `free_cooldown_minutes` | 30 / 90 / 91 | حد التفعيل في Steam |
 | `free_max_item_rejections` | 3 | تخطٍّ تلقائي بعد N رفضات، 0 = أبدًا |
 | `free_request_delay` | 1.5 | ثوانٍ بين الطلبات |

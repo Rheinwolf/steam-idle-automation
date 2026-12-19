@@ -4,6 +4,13 @@
 
 Beide programma's delen één versienummer en verschijnen in dezelfde release. Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [3.3.7] – 2026-12-19
+
+### Toegevoegd – Beschermde prestaties opnieuw proberen, echt herladen bij Free Packages, markering
+- **Beschermde opnieuw proberen:** de Prestaties-tabbladen hebben een nieuwe knop *🔁 Beschermde opnieuw proberen (n)*, net als *Overgeslagen opnieuw proberen* bij Free Packages. Hij stuurt elke titel uit *Gecontroleerd – beschermd* terug naar *Open*, en de volgende Prestaties-ronde controleert hem opnieuw tegen de huidige lijst van Steam. Prestaties die Steam als beschermd markeert (alleen de server) kan nog steeds geen enkele tool vrijspelen – opnieuw proberen helpt als een spel is bijgewerkt of er eerder iets misging.
+- **🔄 Herladen begint echt bij nul:** een kort venster vraagt wat gewist moet worden: zoekcache (lijst, totaal, aantal prestaties), app-detailscache (prijzen, basisspellen), automatisch overgeslagen (kost geld, basisspel ontbreekt, geen gratis pakket …) en desgewenst je eigen overgeslagen titels. De keuze wordt onthouden. Al toegevoegde titels blijven altijd staan. De tellers beginnen bij 0 en groeien weer terwijl de hele Store wordt doorzocht. *⚡ ALLES laden* houdt daarentegen alles en gaat alleen verder waar de laatste zoektocht stopte.
+- **Tests:** 177 in totaal.
+
 ## [3.3.6] – 2026-12-19
 
 ### Opgelost – Free Packages: gratis basisspellen, betaalde spellen, knop Opnieuw proberen

@@ -31,6 +31,11 @@ El programa pregunta a Steam qué tienes, qué está en tu lista de deseados e i
 - **Ya no se intentan juegos de pago:** la búsqueda «gratis» de Steam también muestra juegos en fin de semana gratuito o prueba (p. ej. *Battlefield 6* por 17,49 €). Ahora se omiten como *Cuesta dinero* antes de buscar siquiera una licencia.
 - **Botón Reintentar arreglado:** *Reintentar omitidos ▾* abre un menú: todos los paquetes omitidos (salvo los ya tuyos y los omitidos a mano) o un tipo de motivo, cada uno con su cantidad. Antes solo recuperaba los «rechazados» y parecía no hacer nada. Los de «cuesta dinero» se revisan de nuevo tras una semana.
 
+**Reintentar logros protegidos, recarga real de Free Packages, resaltado (3.3.7):**
+
+- **🔄 Recargar empieza de verdad desde cero:** un pequeño diálogo pregunta qué borrar: caché de búsqueda (lista, total, número de logros), caché de detalles de la app (precios, juegos base), omitidos automáticos (cuesta dinero, falta el juego base, sin paquete gratis …) y, si quieres, tus propios omitidos. La elección se recuerda. Los títulos ya añadidos siempre se quedan. Los contadores empiezan en 0 y vuelven a crecer mientras se recorre toda la Store. *⚡ Cargar TODO*, en cambio, lo conserva todo y solo continúa donde se quedó la última búsqueda.
+- **El resaltado desaparece:** un clic fuera de una lista (encima, en un botón, en otra lista) o en una zona vacía de la lista ahora quita la fila resaltada. Elegir una entrada del menú del clic derecho la conserva.
+
 ## El límite de Steam
 
 Steam permite unas **30 activaciones cada 90 minutos** (ventana móvil). El programa las cuenta (`free_window_limit` / `free_window_minutes`, ajustables) y espera durante la pausa (91 minutos por defecto) en vez de saturar a Steam.

@@ -31,6 +31,11 @@ The program asks Steam what you already own, what's on your wishlist and ignore 
 - **Paid games are no longer tried:** Steam's "free" search also lists games in a free weekend or trial (e.g. *Battlefield 6* for 17,49 €). They are now skipped as *Costs money* before the program even looks for a licence.
 - **Retry button fixed:** *Retry skipped ▾* opens a menu: all skipped packages (except already owned and manually skipped ones) or one kind of skip, each with its count. Before, it only took back "rejected" packages, so it seemed to do nothing. "Costs money" skips are checked again after a week.
 
+**Retry protected achievements, a real Free Packages reload, row highlight (3.3.7):**
+
+- **🔄 Reload really starts from zero:** a short dialog asks what to wipe: the search cache (list, total, achievement counts), the App-details cache (prices, base games), automatic skips (costs money, base game missing, no free package …) and, if you want, your own manual skips. The choice is remembered. Titles already added always stay. The counters start at 0 and grow again while the whole Store is searched. *⚡ Load ALL* in contrast keeps everything and only continues where the last search stopped.
+- **Row highlight goes away:** clicking anywhere outside a list (above it, on a button, in another list) or on an empty part of the list now removes the highlighted row. Picking an entry from a right-click menu keeps it.
+
 ## Steam's limit
 
 Steam allows about **30 activations per 90 minutes** (rolling window). The program counts them itself (`free_window_limit` / `free_window_minutes`, adjustable) and waits during the cooldown (default 91 minutes) instead of hammering Steam.

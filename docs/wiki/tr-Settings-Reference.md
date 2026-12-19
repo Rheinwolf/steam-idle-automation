@@ -54,6 +54,7 @@ Tüm ayarlar veri klasöründeki `config.json` içinde saklanır ve iki program 
 | `free_only_achievements` / `free_only_trading_cards` | açık / kapalı | özellikler |
 | `free_skip_owned` / `free_owned_from_steam` / `free_precheck` / `free_skip_ignored` | açık | almadan önce kontroller |
 | `free_only_wishlist` / `free_only_promos` | kapalı | daraltma |
+| `free_reload_search` / `free_reload_details` / `free_reload_auto_skips` / `free_reload_manual_skips` | açık / açık / açık / kapalı | 🔄 Yeniden yükle penceresi: neyin silineceği (son seçim hatırlanır) |
 | `free_window_limit` / `free_window_minutes` / `free_cooldown_minutes` | 30 / 90 / 91 | Steam'in aktivasyon sınırı |
 | `free_max_item_rejections` | 3 | N retten sonra otomatik atla, 0 = asla |
 | `free_request_delay` | 1.5 | istekler arası saniye |
