@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
-enum NavTab { playtime, achievements, freePackages, logs, settings }
+enum NavTab { playtime, achievements, freePackages, stats, logs, settings }
 
 enum GameRunState { running, queued, done, excluded }
 

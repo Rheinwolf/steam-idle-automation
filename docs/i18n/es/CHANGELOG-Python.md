@@ -12,6 +12,12 @@ Ambos programas comparten un mismo número de versión y se publican juntos. Una
 - **Wiki:** inicio, instalación y preguntas frecuentes en 17 idiomas; las páginas están en `docs/wiki/` y se copian automáticamente al wiki de GitHub en cada push.
 - **El programa en sí no cambia.**
 
+## [3.2.9] – 2026-12-19
+
+### Añadido – Panel de estadísticas
+- **Nueva página Estadísticas:** títulos, jugados vs. nunca iniciados, tiempo total, media y mediana por juego jugado, un gráfico de distribución del tiempo de juego y tus juegos más jugados. Logros: desbloqueados del total, juegos perfectos, juegos empezados y progreso medio.
+- **Valor de la cuenta como SteamDB:** valor de tu biblioteca a precio normal, precio actual y precio más bajo de la historia (clave de IsThereAnyDeal), valor de los juegos nunca jugados, tu precio por hora global, cuántos juegos ya redondean a 0,00 €/h y dos listas: horas más caras y juegos casi a 0,00 €/h. *Cargar precios* obtiene precios de la tienda sin clave API; los precios propios siempre ganan.
+- **Pruebas:** 6 pruebas nuevas (`test_stats_dashboard.py`), 396 en total.
 ## [3.2.8] – 2026-12-19
 
 ### Seguridad – Actualizaciones y mando del móvil más seguros
