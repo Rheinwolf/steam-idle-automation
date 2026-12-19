@@ -4,6 +4,13 @@
 
 Os dois programas compartilham um mesmo número de versão e saem no mesmo release. Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [3.1.4] – 2026-12-19
+
+### Adicionado – Farmar cartas colecionáveis
+- **Farmar cartas colecionáveis:** um novo botão *Cartas colecionáveis* na visão Tempo de jogo lê sua página de insígnias no steamcommunity.com (com o login da aba Free Packages) e lista cada jogo que ainda tem cartas a receber, primeiro os que têm menos.
+- *Iniciar farm* roda até N desses jogos ao mesmo tempo (padrão 4), lê a página de insígnias de novo a cada poucos minutos (padrão 20), para os jogos sem cartas restantes e inicia os próximos até não sobrar nenhuma. Jogos excluídos ficam de fora; o farm divide o limite de 32 jogos do Steam com os outros modos.
+- **Testes:** 5 testes novos (`card_farming_test.dart`), 109 no total.
+
 ## [3.1.3] – 2026-12-19
 
 ### Adicionado – Limpar licenças gratuitas

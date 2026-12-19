@@ -4,6 +4,13 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [3.1.4] – 2026-12-19
+
+### Added – Farm trading cards
+- **Farm trading cards:** a new button *Trading cards* in the Playtime view reads your badges page on steamcommunity.com (with the login from the Free Packages tab) and lists every game that still has card drops left, fewest drops first.
+- *Start farming* idles up to N of these games at once (default 4), looks at the badges page again every few minutes (default 20), stops games whose drops are used up and starts the next ones until no drops are left. Excluded games are left out; farming shares Steam's 32-game limit with the other modes.
+- **Tests:** 10 new tests (`test_card_farming.py`), 294 in total.
+
 ## [3.1.3] – 2026-12-19
 
 ### Added – Clean up free licenses

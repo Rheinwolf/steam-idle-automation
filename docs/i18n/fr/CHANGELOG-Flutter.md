@@ -4,6 +4,13 @@
 
 Les deux programmes partagent un même numéro de version et sont publiés ensemble. Une version absente ici ne contient aucune modification de ce programme.
 
+## [3.1.4] – 2026-12-19
+
+### Ajouté – Farmer les cartes à collectionner
+- **Farmer les cartes à collectionner :** un nouveau bouton *Cartes à collectionner* dans la vue Temps de jeu lit ta page de badges sur steamcommunity.com (avec la connexion de l'onglet Free Packages) et liste chaque jeu qui a encore des cartes à obtenir, ceux qui en ont le moins en premier.
+- *Lancer le farm* fait tourner jusqu'à N de ces jeux à la fois (4 par défaut), relit la page de badges toutes les quelques minutes (20 par défaut), arrête les jeux sans cartes restantes et lance les suivants jusqu'à ce qu'il n'en reste plus. Les jeux exclus sont ignorés ; le farm partage la limite Steam de 32 jeux avec les autres modes.
+- **Tests :** 5 nouveaux tests (`card_farming_test.dart`), 109 au total.
+
 ## [3.1.3] – 2026-12-19
 
 ### Ajouté – Nettoyer les licences gratuites

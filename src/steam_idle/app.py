@@ -8,6 +8,7 @@ import os
 import queue
 import random
 import subprocess
+import tempfile
 import sys
 import threading
 import time
@@ -65,12 +66,12 @@ from .progress import (ACH_TAB_ALL, ACH_TAB_OPEN, ACH_TABS, achievement_tab_of, 
                        ROW_CHECKED, ROW_DONE, ROW_EXCLUDED, ROW_FILTERED, ROW_NO_ACHIEVEMENTS, ROW_OPEN,
                        ROW_RUNNING, ROW_WAITING, build_achievement_view, build_view)
 from .scheduler import (MODE_ACHIEVEMENTS, MODE_IDLE, SKIP_DONE, SKIP_EXCLUDED, SKIP_NO_STATS, SKIP_PLAYTIME,
-                        Scheduler, Snapshot, SteamSlotPool, is_endless_mode, run_seconds,
+                        Job, Scheduler, Snapshot, SteamSlotPool, is_endless_mode, run_seconds,
                         select_achievement_games, select_games)
 from .steam_login import capture_steam_login, clear_login_profile, refresh_steam_cookies_headless
 from .steamworks import SteamworksError, find_dll
 from .virtual_table import VirtualTable
-from . import free_watch, license_cleanup, purchase_result, qrcodegen, refund_guard, remote_server, updater
+from . import card_farming, free_watch, license_cleanup, purchase_result, qrcodegen, refund_guard, remote_server, updater
 
 # Emergency brake for silent session renewals inside the Free Packages pipeline
 RENEW_BRAKE_MAX = 3
@@ -415,6 +416,9 @@ class App:
         self.games: Optional[list[Game]] = None
         # Shared 32-slot Steam process pool across independent Playtime & Achievements runners
         self.slot_pool = SteamSlotPool(STEAM_PARALLEL_LIMIT)
+        self.card_farmer: Optional[card_farming.CardFarmer] = None
+        self._card_win: Optional[tk.Toplevel] = None
+        self._card_ui_hook = None
         self.playtime_scheduler: Optional[Scheduler] = None
         self.playtime_snapshot: Optional[Snapshot] = None
         self.ach_scheduler: Optional[Scheduler] = None
@@ -554,7 +558,8 @@ class App:
         for key, command, style in (("start", self.on_start, "CompactAccent.TButton"),
                                     ("stop", self.on_stop, "CompactDanger.TButton"),
                                     ("show", self.on_show, "Compact.TButton"),
-                                    ("test", self.on_test, "Compact.TButton")):
+                                    ("test", self.on_test, "Compact.TButton"),
+                                    ("cards_open", self._open_card_farming, "Compact.TButton")):
             self.btn[key] = ttk.Button(self.lib_actions, text=t(key), command=command, style=style)
             self.btn[key].pack(side="left", padx=(0, 6))
         self.btn["stop"].state(["disabled"])
@@ -4310,6 +4315,209 @@ class App:
         self._update_free_filter_summary()
         self._render_free_table(force=True)
 
+    # -- Trading card farming (#15) -------------------------------------------
+    def _card_session(self) -> tuple[Optional["card_farming.CommunitySession"], Optional[int]]:
+        self._sync_free_vars_to_settings()
+        s = self.settings
+        session = card_farming.CommunitySession(s.free_sessionid, s.free_steam_login_secure)
+        steamid = card_farming.steamid_from_login_secure(s.free_steam_login_secure)
+        if not session.is_configured or steamid is None:
+            return None, None
+        return session, steamid
+
+    def _start_card_farming(self) -> bool:
+        """Start the farming loop; False when something is missing."""
+        t = self.t
+        if getattr(self, "card_farmer", None) is not None:
+            return True
+        session, steamid = self._card_session()
+        if session is None or steamid is None:
+            messagebox.showwarning(t("title"), t("free_need_cookies"))
+            return False
+        dll = self._dll()
+        if dll is None:
+            return False
+        stop_dir = Path(tempfile.mkdtemp(prefix="steam_idle_cards_"))
+        s = self.settings
+
+        def fetch():
+            return card_farming.fetch_card_games(session, steamid)
+
+        def start(game: "card_farming.CardGame"):
+            if not self.slot_pool.try_acquire(game.appid, "cards"):
+                return None
+            try:
+                return Job(Game(game.appid, game.name), 0.0, False, dll, stop_dir,
+                           lambda job, line: None, steam_path=s.steam_path)
+            except OSError as exc:
+                self.slot_pool.release(game.appid)
+                self.log(t("cards_start_failed", name=game.name, error=exc))
+                return None
+
+        def release(game: "card_farming.CardGame") -> None:
+            self.slot_pool.release(game.appid)
+
+        def on_event(kind: str, *args) -> None:
+            if kind == card_farming.EV_ROUND:
+                todo = args[0]
+                self.log(t("cards_round", games=len(todo), drops=sum(g.drops for g in todo)))
+            elif kind == card_farming.EV_STARTED:
+                self.log(t("cards_started_one", name=args[0].name, drops=args[0].drops))
+            elif kind == card_farming.EV_FINISHED:
+                self.log(t("cards_finished_one", name=args[0].name))
+            elif kind == card_farming.EV_AUTH:
+                self.log(t("cards_auth"))
+            elif kind == card_farming.EV_ERROR:
+                self.log(t("cards_error", error=args[0]))
+            elif kind == card_farming.EV_DONE:
+                self.log(t("cards_all_done"))
+            elif kind == card_farming.EV_ENDED:
+                def ended() -> None:
+                    self.card_farmer = None
+                    self._card_ui_refresh()
+                self.events.put(("call", ended))
+                return
+            self.events.put(("call", self._card_ui_refresh))
+
+        self.card_farmer = card_farming.CardFarmer(
+            fetch, start, release, on_event, max_parallel=s.cards_parallel,
+            check_minutes=s.cards_check_minutes, excluded=s.excluded)
+        self.card_farmer.start()
+        self._append(t("cards_on", n=s.cards_parallel, minutes=s.cards_check_minutes))
+        return True
+
+    def _stop_card_farming(self) -> None:
+        if getattr(self, "card_farmer", None) is not None:
+            self.card_farmer.stop()
+            self._append(self.t("cards_stopping"))
+
+    def _card_ui_refresh(self) -> None:
+        hook = getattr(self, "_card_ui_hook", None)
+        if hook is not None:
+            try:
+                hook()
+            except tk.TclError:
+                self._card_ui_hook = None
+
+    def _open_card_farming(self) -> None:
+        """Window: games with card drops left, settings, Start/Stop farming."""
+        t = self.t
+        session, steamid = self._card_session()
+        if session is None or steamid is None:
+            messagebox.showwarning(t("title"), t("free_need_cookies"))
+            return
+        old = getattr(self, "_card_win", None)
+        if old is not None:
+            try:
+                old.lift()
+                return
+            except tk.TclError:
+                pass
+        win = tk.Toplevel(self.root)
+        self._card_win = win
+        win.title(t("cards_title"))
+        win.geometry("820x560")
+        win.transient(self.root)
+        frame = ttk.Frame(win, padding=10)
+        frame.pack(fill="both", expand=True)
+        ttk.Label(frame, text=t("cards_hint"), style="Muted.TLabel", wraplength=780,
+                  justify="left").pack(anchor="w", pady=(0, 6))
+        opts = ttk.Frame(frame)
+        opts.pack(fill="x", pady=(0, 6))
+        par = tk.StringVar(value=str(self.settings.cards_parallel))
+        mins = tk.StringVar(value=str(self.settings.cards_check_minutes))
+        ttk.Label(opts, text=t("cards_parallel")).pack(side="left")
+        ttk.Spinbox(opts, from_=1, to=32, increment=1, width=5, textvariable=par).pack(side="left", padx=(4, 14))
+        ttk.Label(opts, text=t("cards_check_minutes")).pack(side="left")
+        ttk.Spinbox(opts, from_=card_farming.MIN_CHECK_MINUTES, to=card_farming.MAX_CHECK_MINUTES, increment=5,
+                    width=5, textvariable=mins).pack(side="left", padx=(4, 0))
+        cols = ("name", "appid", "drops", "hours", "state")
+        tree = ttk.Treeview(frame, columns=cols, show="headings", selectmode="none")
+        for col, width in zip(cols, (380, 90, 90, 90, 120)):
+            tree.heading(col, text=t(f"cards_col_{col}"))
+            tree.column(col, width=width, anchor="w" if col == "name" else "center")
+        tree.pack(fill="both", expand=True)
+        status = tk.StringVar(value="")
+        ttk.Label(frame, textvariable=status, style="Muted.TLabel").pack(anchor="w", pady=(6, 0))
+        buttons = ttk.Frame(frame)
+        buttons.pack(fill="x", pady=(6, 0))
+        state: dict = {"games": [], "busy": False}
+
+        def fill() -> None:
+            farmer = getattr(self, "card_farmer", None)
+            games = farmer.todo if farmer is not None and farmer.rounds > 0 else state["games"]
+            running = farmer.running_appids() if farmer is not None else set()
+            tree.delete(*tree.get_children())
+            for g in card_farming.with_drops(games, self.settings.excluded):
+                tree.insert("", "end", iid=str(g.appid), values=(
+                    g.name, g.appid, g.drops, f"{g.hours:g}",
+                    t("cards_state_running") if g.appid in running else ""))
+            left = card_farming.with_drops(games, self.settings.excluded)
+            if state["busy"]:
+                status.set(t("cards_loading"))
+            elif farmer is not None:
+                status.set(t("cards_status_running", running=len(running), games=len(left),
+                             drops=sum(g.drops for g in left)))
+            else:
+                status.set(t("cards_status_idle", games=len(left), drops=sum(g.drops for g in left)))
+            btn_start.state(["disabled"] if farmer is not None else ["!disabled"])
+            btn_stop.state(["!disabled"] if farmer is not None and not farmer.stopping else ["disabled"])
+
+        def load() -> None:
+            state["busy"] = True
+            fill()
+
+            def work() -> None:
+                try:
+                    games = card_farming.fetch_card_games(session, steamid)
+                    err = None if games is not None else t("cards_auth")
+                except Exception as exc:  # shown in the window
+                    games, err = None, str(exc)
+
+                def done() -> None:
+                    state["busy"] = False
+                    if not win.winfo_exists():
+                        return
+                    if games is None:
+                        fill()
+                        status.set(t("cards_error", error=err))
+                        return
+                    state["games"] = games
+                    fill()
+                self.events.put(("call", done))
+            threading.Thread(target=work, daemon=True).start()
+
+        def start() -> None:
+            s = self.settings
+            s.cards_parallel = max(1, min(32, int(par.get()) if par.get().strip().isdigit() else s.cards_parallel))
+            s.cards_check_minutes = card_farming.normalize_check_minutes(mins.get())
+            mins.set(str(s.cards_check_minutes))
+            try:
+                save_settings(s)
+            except OSError:
+                pass
+            if self._start_card_farming():
+                fill()
+
+        def stop() -> None:
+            self._stop_card_farming()
+            fill()
+
+        def close() -> None:
+            self._card_ui_hook = None
+            self._card_win = None
+            win.destroy()
+
+        btn_start = ttk.Button(buttons, text=t("cards_start"), style="Accent.TButton", command=start)
+        btn_start.pack(side="left")
+        btn_stop = ttk.Button(buttons, text=t("cards_stop"), command=stop)
+        btn_stop.pack(side="left", padx=(6, 0))
+        ttk.Button(buttons, text=t("lic_reload"), command=load).pack(side="left", padx=(6, 0))
+        ttk.Button(buttons, text=t("free_skipped_close"), command=close).pack(side="right")
+        win.protocol("WM_DELETE_WINDOW", close)
+        self._card_ui_hook = lambda: fill() if win.winfo_exists() else None
+        load()
+
     # -- Clean up free licenses (#14) ----------------------------------------
     def _open_license_cleanup(self) -> None:
         """Window listing the account's free licenses; removes only what the person picks."""
@@ -5841,6 +6049,8 @@ class App:
         if getattr(self, "_closing", False):
             return
         self._login_stop.set()
+        if getattr(self, "card_farmer", None) is not None:
+            self.card_farmer.stop()
         any_active = (self.playtime_scheduler is not None or self.ach_scheduler is not None
                       or self.pipeline_active or self._free_scan_active)
         if any_active:

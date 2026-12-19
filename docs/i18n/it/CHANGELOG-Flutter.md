@@ -4,6 +4,13 @@
 
 Entrambi i programmi condividono lo stesso numero di versione e vengono pubblicati insieme. Una versione assente qui non contiene modifiche a questo programma.
 
+## [3.1.4] – 2026-12-19
+
+### Aggiunto – Farmare le carte collezionabili
+- **Farmare le carte collezionabili:** un nuovo pulsante *Carte collezionabili* nella vista Tempo di gioco legge la tua pagina delle medaglie su steamcommunity.com (con l'accesso della scheda Free Packages) ed elenca ogni gioco che ha ancora carte da ottenere, prima quelli con meno carte.
+- *Avvia il farm* fa girare fino a N di questi giochi insieme (4 di default), rilegge la pagina delle medaglie ogni pochi minuti (20 di default), ferma i giochi senza carte rimaste e avvia i successivi finché non ne restano più. I giochi esclusi vengono saltati; il farm condivide il limite di 32 giochi di Steam con le altre modalità.
+- **Test:** 5 nuovi test (`card_farming_test.dart`), 109 in totale.
+
 ## [3.1.3] – 2026-12-19
 
 ### Aggiunto – Pulizia delle licenze gratuite

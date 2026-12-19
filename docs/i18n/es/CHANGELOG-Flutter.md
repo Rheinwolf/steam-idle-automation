@@ -4,6 +4,13 @@
 
 Ambos programas comparten un mismo número de versión y se publican juntos. Una versión que falta aquí no contiene cambios en este programa.
 
+## [3.1.4] – 2026-12-19
+
+### Añadido – Farmear cromos
+- **Farmear cromos:** un nuevo botón *Cromos* en la vista Tiempo de juego lee tu página de insignias en steamcommunity.com (con el inicio de sesión de la pestaña Free Packages) y muestra cada juego que aún tiene cromos por obtener, primero los que tienen menos.
+- *Empezar a farmear* ejecuta hasta N de esos juegos a la vez (4 por defecto), vuelve a leer la página de insignias cada pocos minutos (20 por defecto), detiene los juegos sin cromos restantes e inicia los siguientes hasta que no quede ninguno. Los juegos excluidos se omiten; el farmeo comparte el límite de 32 juegos de Steam con los demás modos.
+- **Pruebas:** 5 pruebas nuevas (`card_farming_test.dart`), 109 en total.
+
 ## [3.1.3] – 2026-12-19
 
 ### Añadido – Limpiar licencias gratuitas

@@ -4,6 +4,13 @@
 
 Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [3.1.4] – 2026-12-19
+
+### Dodano – Farmienie kart kolekcjonerskich
+- **Farmienie kart kolekcjonerskich:** nowy przycisk *Karty kolekcjonerskie* w widoku Czas gry czyta twoją stronę odznak na steamcommunity.com (z logowaniem z zakładki Free Packages) i pokazuje każdą grę, która ma jeszcze karty do zdobycia – najpierw te z najmniejszą liczbą.
+- *Rozpocznij farmienie* uruchamia do N takich gier naraz (domyślnie 4), co kilka minut ponownie czyta stronę odznak (domyślnie 20), zatrzymuje gry bez pozostałych kart i uruchamia kolejne, aż nic nie zostanie. Wykluczone gry są pomijane; farmienie dzieli limit 32 gier Steam z innymi trybami.
+- **Testy:** 5 nowych testów (`card_farming_test.dart`), łącznie 109.
+
 ## [3.1.3] – 2026-12-19
 
 ### Dodano – Porządkowanie darmowych licencji
