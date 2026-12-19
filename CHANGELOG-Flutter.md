@@ -4,6 +4,11 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [1.0.4] – 2026-12-19
+
+### Fixed – Each release contains exactly its own version
+- **Release builds the right commit:** every build job of a release now checks out exactly the commit that started it. Before, a job took whatever `main` pointed to when it started, so a pull request merged during a build could end up under the previous version number, or a version was skipped (v1.0.0 got no downloads this way).
+
 ## [1.0.2] – 2026-12-19
 
 ### Fixed – Crash-safe saving, both programs at once

@@ -4,6 +4,11 @@
 
 Ambos programas comparten un mismo número de versión y se publican juntos. Una versión que falta aquí no contiene cambios en este programa.
 
+## [1.0.4] – 2026-12-19
+
+### Corregido – Cada release contiene exactamente su propia versión
+- **La release construye el commit correcto:** cada paso de compilación de una release obtiene ahora exactamente el commit que la inició. Antes tomaba aquello a lo que apuntaba `main` al empezar, así que una pull request fusionada durante una compilación podía acabar con el número de versión anterior, o se saltaba una versión (v1.0.0 se quedó así sin descargas).
+
 ## [1.0.2] – 2026-12-19
 
 ### Corregido – Guardado a prueba de fallos, ambos programas a la vez

@@ -4,6 +4,11 @@
 
 Beide programma's delen één versienummer en verschijnen in dezelfde release. Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [1.0.4] – 2026-12-19
+
+### Opgelost – Elke release bevat precies zijn eigen versie
+- **Release bouwt de juiste commit:** elke buildstap van een release haalt nu precies de commit op die hem startte. Eerst nam hij waar `main` bij de start naar wees, waardoor een tijdens de build samengevoegde pull request onder het vorige versienummer kon belanden, of een versie werd overgeslagen (v1.0.0 kreeg zo geen downloads).
+
 ## [1.0.2] – 2026-12-19
 
 ### Opgelost – Crashbestendig opslaan, beide programma's tegelijk

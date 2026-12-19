@@ -4,6 +4,11 @@
 
 Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [1.0.4] – 2026-12-19
+
+### Naprawiono – Każde wydanie zawiera dokładnie swoją wersję
+- **Wydanie buduje właściwy commit:** każdy krok budowania wydania pobiera teraz dokładnie commit, który je uruchomił. Wcześniej brał to, na co wskazywał `main` w chwili startu, więc pull request scalony w trakcie budowania mógł trafić pod poprzedni numer wersji albo wersja była pomijana (v1.0.0 nie dostała w ten sposób plików do pobrania).
+
 ## [1.0.2] – 2026-12-19
 
 ### Naprawiono – Zapis odporny na awarie, oba programy jednocześnie
