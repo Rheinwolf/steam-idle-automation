@@ -9,6 +9,13 @@ Les deux programmes partagent un même numéro de version et sont publiés ensem
 ### Ajouté – Démarrer avec le PC et reprendre après un redémarrage
 - **Démarrage automatique :** *Paramètres › Démarrer avec le PC* ajoute une entrée de connexion pour cette édition (registre Windows *Run*, dossier autostart Linux, LaunchAgent macOS ; sans droits administrateur). Options : *puis continuer l'idle* (activé) attend que Steam tourne plus un délai de grâce (60 s, réglable) et relance Temps de jeu et/ou Succès s'ils tournaient avant le redémarrage ; *réduit* (activé). Le bouton Arrêter efface la note (`resume.json`, partagé par les deux éditions) ; fermer la fenêtre non – une coupure de courant ou un redémarrage de Windows Update n'interrompt donc plus une longue session.
 - **Tests :** 7 nouveaux tests (`autostart_test.dart`), 171 au total.
+## [3.3.1] – 2026-12-19
+
+### Corrigé – Free Packages continue après une coupure d'Internet
+- **Plus de fausses erreurs :** quand Internet tombe, les paquets ne sont plus marqués en échec (« store page network error »). Le programme voit que Steam est injoignable, affiche « 📡 Pas d'Internet 0:12:34 » et attend.
+- **Reprend tout seul :** il vérifie toutes les 10 à 60 secondes et reprend le même paquet dès que la connexion revient ; le journal indique quand elle a disparu et quand elle est revenue. Une coupure ne compte plus comme un refus de Steam : elle ne peut ni simuler un cooldown ni ignorer automatiquement de bons paquets.
+- **Avant**, une coupure passait le paquet en « ignoré – Netzwerkfehler » et il n'était plus retenté pendant cette session.
+- **Tests :** 2 nouveaux tests (`offline_resume_test.dart`), 166 au total.
 
 ## [3.3.0] – 2026-12-19
 

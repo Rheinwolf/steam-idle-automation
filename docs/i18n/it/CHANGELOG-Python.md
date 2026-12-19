@@ -9,6 +9,13 @@ Entrambi i programmi condividono lo stesso numero di versione e vengono pubblica
 ### Aggiunto – Avvio con il PC e ripresa dopo un riavvio
 - **Avvio automatico:** *Impostazioni › Avvia con il PC* aggiunge una voce di accesso per questa edizione (registro di Windows *Run*, cartella autostart di Linux, LaunchAgent di macOS; senza diritti di amministratore). Opzioni: *poi continua l'idle* (attivo) attende che Steam sia in esecuzione più un margine (60 s, regolabile) e riavvia Tempo di gioco e/o Obiettivi se erano attivi prima del riavvio; *ridotto a icona* (attivo). Il pulsante Stop cancella il promemoria (`resume.json`, condiviso dalle due edizioni); chiudere la finestra no, quindi un blackout o un riavvio di Windows Update non interrompe più una lunga sessione.
 - **Test:** 13 nuovi test (`test_autostart.py`), 409 in totale.
+## [3.3.1] – 2026-12-19
+
+### Corretto – Free Packages prosegue dopo un'interruzione di Internet
+- **Niente più errori falsi:** quando cade Internet, i pacchetti non vengono più segnati come falliti («store page network error»). Il programma capisce che Steam non è raggiungibile, mostra «📡 Nessuna connessione 0:12:34» e attende.
+- **Riparte da solo:** controlla ogni 10–60 secondi e continua con lo stesso pacchetto appena torna la connessione; il registro dice quando è sparita e quando è tornata. Un'interruzione non conta più come rifiuto di Steam, quindi non può simulare un cooldown né saltare pacchetti validi.
+- **Scansione dello Store:** un'interruzione non consuma più i tentativi della scansione: si mette in pausa e riprende da dove si era fermata.
+- **Test:** 10 nuovi test (`test_offline_resume.py`), 406 in totale.
 
 ## [3.3.0] – 2026-12-19
 

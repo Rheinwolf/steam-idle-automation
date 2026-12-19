@@ -9,6 +9,13 @@
 ### Eklendi – PC ile başlat ve yeniden başlatmadan sonra devam et
 - **Otomatik başlatma:** *Ayarlar › PC ile başlat* bu sürüm için bir oturum açma girdisi ekler (Windows kayıt defteri *Run*, Linux autostart klasörü, macOS LaunchAgent; yönetici hakkı gerekmez). Seçenekler: *sonra idle'a devam et* (açık) Steam çalışana kadar artı bir bekleme süresi (60 sn, ayarlanabilir) bekler ve yeniden başlatmadan önce çalışıyorlarsa Oyun süresi ve/veya Başarımları yeniden başlatır; *simge durumunda* (açık). Durdur düğmesi notu siler (`resume.json`, iki sürüm ortak kullanır); pencereyi kapatmak silmez – böylece elektrik kesintisi veya Windows Update yeniden başlatması uzun bir oturumu artık bitirmez.
 - **Testler:** 13 yeni test (`test_autostart.py`), toplam 409.
+## [3.3.1] – 2026-12-19
+
+### Düzeltildi – Free Packages internet kesintisinden sonra devam ediyor
+- **Artık sahte hata yok:** internet gidince paketler artık başarısız olarak işaretlenmiyor ("store page network error"). Program Steam'e hiç ulaşılamadığını fark eder, "📡 İnternet yok 0:12:34" gösterir ve bekler.
+- **Kendi kendine devam eder:** her 10–60 saniyede kontrol eder ve bağlantı gelir gelmez aynı paketle devam eder; günlük bağlantının ne zaman gidip ne zaman geldiğini yazar. Kesinti artık Steam reddi sayılmaz; sahte bir cooldown başlatamaz ve iyi paketleri atlatamaz.
+- **Mağaza taraması:** kesinti artık taramanın deneme hakkını tüketmez – tarama duraklar ve kaldığı yerden devam eder.
+- **Testler:** 10 yeni test (`test_offline_resume.py`), toplam 406.
 
 ## [3.3.0] – 2026-12-19
 

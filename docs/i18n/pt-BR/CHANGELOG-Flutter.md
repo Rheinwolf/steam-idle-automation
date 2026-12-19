@@ -9,6 +9,13 @@ Os dois programas compartilham um mesmo número de versão e saem no mesmo relea
 ### Adicionado – Iniciar com o PC e continuar após reiniciar
 - **Início automático:** *Configurações › Iniciar com o PC* cria uma entrada de login para esta edição (registro do Windows *Run*, pasta autostart do Linux, LaunchAgent do macOS; sem direitos de administrador). Opções: *depois continuar o idle* (ligado) espera o Steam rodar mais uma folga (60 s, ajustável) e reinicia Tempo de jogo e/ou Conquistas se estavam rodando antes do reinício; *minimizado* (ligado). O botão Parar apaga o lembrete (`resume.json`, compartilhado pelas duas edições); fechar a janela não, então uma queda de energia ou um reinício do Windows Update não encerra mais uma sessão longa.
 - **Testes:** 7 testes novos (`autostart_test.dart`), 171 no total.
+## [3.3.1] – 2026-12-19
+
+### Corrigido – Free Packages continua após uma queda de internet
+- **Sem erros falsos:** quando a internet cai, os pacotes não são mais marcados como falha ("store page network error"). O programa percebe que a Steam está inacessível, mostra "📡 Sem internet 0:12:34" e espera.
+- **Retoma sozinho:** verifica a cada 10–60 segundos e continua com o mesmo pacote assim que a conexão volta; o log informa quando ela caiu e quando voltou. Uma queda não conta mais como recusa da Steam, então não pode simular um cooldown nem pular pacotes bons.
+- **Antes**, uma queda marcava o pacote como "pulado – Netzwerkfehler" e ele não era tentado de novo naquela execução.
+- **Testes:** 2 testes novos (`offline_resume_test.dart`), 166 no total.
 
 ## [3.3.0] – 2026-12-19
 

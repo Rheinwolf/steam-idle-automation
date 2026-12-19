@@ -9,6 +9,13 @@ Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. We
 ### Dodano – Start razem z komputerem i wznowienie po restarcie
 - **Autostart:** *Ustawienia › Uruchamiaj z komputerem* dodaje wpis logowania dla tej edycji (rejestr Windows *Run*, folder autostartu w Linuksie, LaunchAgent w macOS; bez uprawnień administratora). Opcje: *potem kontynuuj idlowanie* (wł.) czeka, aż Steam działa, plus zapas czasu (60 s, regulowany) i wznawia Czas gry i/lub Osiągnięcia, jeśli działały przed restartem; *zminimalizowane* (wł.). Przycisk Stop usuwa notatkę (`resume.json`, wspólną dla obu edycji); zamknięcie okna nie, więc brak prądu lub restart przez Windows Update nie kończy już długiej sesji.
 - **Testy:** 13 nowych testów (`test_autostart.py`), łącznie 409.
+## [3.3.1] – 2026-12-19
+
+### Naprawiono – Free Packages działa dalej po awarii internetu
+- **Koniec fałszywych błędów:** gdy znika internet, pakiety nie są już oznaczane jako nieudane („store page network error”). Program wykrywa, że Steam jest nieosiągalny, pokazuje „📡 Brak internetu 0:12:34” i czeka.
+- **Wznawia sam:** sprawdza co 10–60 sekund i kontynuuje ten sam pakiet, gdy tylko połączenie wróci; dziennik podaje, kiedy zniknęło i kiedy wróciło. Awaria nie liczy się już jako odmowa Steam, więc nie może udawać cooldownu ani pomijać dobrych pakietów.
+- **Skan sklepu:** awaria nie zużywa już prób ponowienia skanu – skan się wstrzymuje i wznawia w tym samym miejscu.
+- **Testy:** 10 nowych testów (`test_offline_resume.py`), łącznie 406.
 
 ## [3.3.0] – 2026-12-19
 

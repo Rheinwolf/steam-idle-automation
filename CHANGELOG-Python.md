@@ -9,6 +9,13 @@ Both programs share one version number and come in the same release. A version t
 ### Added – Start with the PC and carry on after a restart
 - **Autostart:** *Settings › Start with the PC* adds a sign-in entry for this edition (Windows registry *Run*, Linux autostart folder, macOS LaunchAgent; no administrator rights). Options: *then carry on idling* (on) waits until Steam runs plus a grace time (60 s, adjustable) and restarts Playtime and/or Achievements if they were running before the restart; *minimized* (on). The Stop button clears the note (`resume.json`, shared by both editions); closing the window does not, so a power cut or a Windows update restart no longer ends a long idle run.
 - **Tests:** 13 new tests (`test_autostart.py`), 409 in total.
+## [3.3.1] – 2026-12-19
+
+### Fixed – Free Packages keep going after an internet outage
+- **No more false errors:** when the internet drops, packages are no longer marked as failed ("store page network error"). The program notices that Steam cannot be reached at all, shows "📡 No internet 0:12:34" and waits.
+- **Resumes by itself:** it checks every 10–60 seconds and continues with the same package as soon as the connection is back; the log says when it went and when it came back. An outage no longer counts as a Steam rejection, so it can neither fake a cooldown nor auto-skip good packages.
+- **Store scan:** an outage no longer uses up the scan's retry budget – the scan pauses and resumes where it stopped.
+- **Tests:** 10 new tests (`test_offline_resume.py`), 406 in total.
 
 ## [3.3.0] – 2026-12-19
 

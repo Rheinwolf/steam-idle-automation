@@ -9,6 +9,13 @@ Beide programma's delen één versienummer en verschijnen in dezelfde release. E
 ### Toegevoegd – Starten met de pc en doorgaan na een herstart
 - **Autostart:** *Instellingen › Starten met de pc* maakt een aanmeldingsitem voor deze editie (Windows-register *Run*, Linux-autostartmap, macOS-LaunchAgent; geen beheerdersrechten nodig). Opties: *daarna doorgaan met idlen* (aan) wacht tot Steam draait plus een marge (60 s, instelbaar) en herstart Speeltijd en/of Achievements als die vóór de herstart liepen; *geminimaliseerd* (aan). De Stop-knop wist het briefje (`resume.json`, gedeeld door beide edities); het venster sluiten niet – een stroomstoring of herstart door Windows Update beëindigt een lange sessie dus niet meer.
 - **Tests:** 13 nieuwe tests (`test_autostart.py`), in totaal 409.
+## [3.3.1] – 2026-12-19
+
+### Opgelost – Free Packages gaat door na een internetstoring
+- **Geen valse fouten meer:** valt het internet weg, dan worden pakketten niet meer als mislukt gemarkeerd ("store page network error"). Het programma merkt dat Steam helemaal niet bereikbaar is, toont "📡 Geen internet 0:12:34" en wacht.
+- **Gaat zelf verder:** het controleert elke 10–60 seconden en gaat verder met hetzelfde pakket zodra de verbinding terug is; het logboek zegt wanneer ze wegviel en terugkwam. Een storing telt niet meer als weigering door Steam en kan dus geen nep-cooldown veroorzaken of goede pakketten overslaan.
+- **Store-scan:** een storing verbruikt niet meer de herhaalpogingen van de scan – hij pauzeert en gaat verder waar hij was.
+- **Tests:** 10 nieuwe tests (`test_offline_resume.py`), 406 in totaal.
 
 ## [3.3.0] – 2026-12-19
 
