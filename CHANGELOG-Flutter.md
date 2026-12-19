@@ -4,6 +4,14 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [3.3.1] – 2026-12-19
+
+### Fixed – Free Packages keep going after an internet outage
+- **No more false errors:** when the internet drops, packages are no longer marked as failed ("store page network error"). The program notices that Steam cannot be reached at all, shows "📡 No internet 0:12:34" and waits.
+- **Resumes by itself:** it checks every 10–60 seconds and continues with the same package as soon as the connection is back; the log says when it went and when it came back. An outage no longer counts as a Steam rejection, so it can neither fake a cooldown nor auto-skip good packages.
+- **Before**, an outage set the package to "skipped – Netzwerkfehler" and it was not tried again in that run.
+- **Tests:** 2 new tests (`offline_resume_test.dart`), 166 in total.
+
 ## [3.3.0] – 2026-12-19
 
 ### Docs – Community standards and wiki

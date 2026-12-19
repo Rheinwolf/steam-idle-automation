@@ -4,6 +4,14 @@
 
 Entrambi i programmi condividono lo stesso numero di versione e vengono pubblicati insieme. Una versione assente qui non contiene modifiche a questo programma.
 
+## [3.3.1] – 2026-12-19
+
+### Corretto – Free Packages prosegue dopo un'interruzione di Internet
+- **Niente più errori falsi:** quando cade Internet, i pacchetti non vengono più segnati come falliti («store page network error»). Il programma capisce che Steam non è raggiungibile, mostra «📡 Nessuna connessione 0:12:34» e attende.
+- **Riparte da solo:** controlla ogni 10–60 secondi e continua con lo stesso pacchetto appena torna la connessione; il registro dice quando è sparita e quando è tornata. Un'interruzione non conta più come rifiuto di Steam, quindi non può simulare un cooldown né saltare pacchetti validi.
+- **Scansione dello Store:** un'interruzione non consuma più i tentativi della scansione: si mette in pausa e riprende da dove si era fermata.
+- **Test:** 10 nuovi test (`test_offline_resume.py`), 406 in totale.
+
 ## [3.3.0] – 2026-12-19
 
 ### Documentazione – Standard della comunità e wiki

@@ -70,6 +70,19 @@ CLAIM_RATE_LIMITED = "rate_limited"
 CLAIM_AUTH_ERROR = "auth_error"
 CLAIM_SKIPPED = "skipped"
 CLAIM_ERROR = "error"
+# No internet connection (DNS/timeout/connection refused – Steam itself was never reached).
+# Never an item problem: the claimer waits for the network and retries the same package.
+CLAIM_OFFLINE = "offline"
+
+# Hosts probed to tell "my internet is down" apart from "this one request failed".
+# Only Steam's own servers: if none of them answers, claiming is impossible anyway.
+CONNECTIVITY_URLS = (
+    "https://store.steampowered.com/favicon.ico",
+    "https://api.steampowered.com/",
+    "https://steamcommunity.com/favicon.ico",
+)
+OFFLINE_POLL_FIRST = 10.0
+OFFLINE_POLL_MAX = 60.0
 
 # Steam's server-side limit for free licenses is a *rolling* window: measured in 12/2026 it
 # allows about 30 activations per 90 minutes (older tools still assume 50 per hour). Both
@@ -291,6 +304,63 @@ class FreePackagesError(RuntimeError):
         self.status_code = status_code
         self.retry_after = retry_after
         self.retryable = retryable
+
+
+def internet_available(timeout: float = 6.0,
+                       opener: Optional[Callable[..., object]] = None) -> bool:
+    """True when at least one well-known host answers at all (any HTTP status counts).
+
+    Only a failure to reach *every* host (DNS error, timeout, connection refused) means
+    the internet is down; an HTTP error page still proves the line works.
+    """
+    fetch = urllib.request.urlopen if opener is None else opener
+    for url in CONNECTIVITY_URLS:
+        req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT}, method="GET")
+        try:
+            with fetch(req, timeout=timeout) as resp:  # type: ignore[operator]
+                resp.read(64)
+            return True
+        except urllib.error.HTTPError:
+            return True
+        except (urllib.error.URLError, TimeoutError, OSError, http.client.HTTPException, ValueError):
+            continue
+    dlog_debug("free", "internet_available: no host reachable -> offline")
+    return False
+
+
+def wait_for_internet(
+    stop: threading.Event,
+    *,
+    connectivity_fn: Callable[[], bool] = internet_available,
+    on_tick: Optional[Callable[[float], None]] = None,
+    first_interval: float = OFFLINE_POLL_FIRST,
+    max_interval: float = OFFLINE_POLL_MAX,
+    monotonic: Callable[[], float] = time.monotonic,
+    sleep: Callable[[float], None] = time.sleep,
+) -> float:
+    """Block until ``connectivity_fn()`` is True again (or ``stop`` is set).
+
+    Checks after ``first_interval`` seconds, then backs off up to ``max_interval``.
+    ``on_tick(offline_seconds)`` is called about once per second for a live display.
+    Returns how long the outage lasted in seconds (-1 when stopped).
+    """
+    t0 = monotonic()
+    interval = max(0.0, first_interval)
+    while not stop.is_set():
+        deadline = monotonic() + interval
+        while not stop.is_set():
+            now = monotonic()
+            if on_tick is not None:
+                on_tick(now - t0)
+            if now >= deadline:
+                break
+            sleep(min(1.0, max(0.0, deadline - now)))
+        if stop.is_set():
+            break
+        if connectivity_fn():
+            return monotonic() - t0
+        interval = min(max_interval, max(1.0, interval * 1.5))
+    return -1.0
 
 
 # -- search & parsing --------------------------------------------------------
@@ -626,6 +696,7 @@ def stream_all_store_packages(
     on_wait: Optional[Callable[[str, float, int, int, int], None]] = None,
     search_fn: Callable[[FreeSearchFilter, int, int], tuple[int, list[FreeItem]]] = search_free_store_page,
     ach_fn: Optional[Callable[[Iterable[int]], dict[int, int]]] = None,
+    connectivity_fn: Optional[Callable[[], bool]] = None,
 ) -> CachedSearch:
     """Stream ALL matching Steam Store free packages page-by-page into ``cache``.
 
@@ -764,6 +835,22 @@ def stream_all_store_packages(
                 wait_with_countdown("rate_limit", wait_sec, rl_attempts)
                 continue
             is_retryable = exc.retryable or any(code in msg for code in ("500", "502", "503", "504", "timed out", "Timeout"))
+            if (is_retryable and exc.status_code is None and connectivity_fn is not None
+                    and not stop.is_set() and not connectivity_fn()):
+                # The internet is gone: wait for it without using up the retry budget.
+                persist_cache()
+                loaded_now = len(entry.items)
+                total_now = max(entry.total, loaded_now)
+                dlog_warn("free", f"Store scan: no internet at offset={offset}; waiting for the connection")
+                secs = wait_for_internet(
+                    stop,
+                    connectivity_fn=connectivity_fn,
+                    on_tick=(lambda s_: on_wait("offline", s_, 0, loaded_now, total_now)) if on_wait else None,
+                )
+                if secs >= 0:
+                    dlog_info("free", f"Store scan: internet back after {secs:.0f}s, resuming at offset={offset}")
+                    transient_errors = 0
+                continue
             if is_retryable and transient_errors < max_transient_errors and not stop.is_set():
                 transient_errors += 1
                 clean_streak = 0
@@ -1088,7 +1175,7 @@ def resolve_free_subid(appid: int, session: SteamWebSession,
     """Find the claimable free ``subid`` for ``appid``.
 
     Returns ``(subid, status)`` where ``status`` is ``"ok"``, ``"already_owned"``,
-    ``"auth_error"``, ``"rate_limited"``, ``"no_free_sub"``, or ``"error"``.
+    ``"auth_error"``, ``"rate_limited"``, ``"no_free_sub"``, ``"offline"`` (Steam not reachable) or ``"error"``.
     """
     fetch = session.open if opener is None else opener
     t0 = time.monotonic()
@@ -1118,7 +1205,7 @@ def resolve_free_subid(appid: int, session: SteamWebSession,
             return None, CLAIM_AUTH_ERROR
     except (urllib.error.URLError, TimeoutError, OSError) as exc:
         dlog_debug("free", f"resolve_free_subid appid={appid} network error: {exc}")
-        return None, CLAIM_ERROR
+        return None, CLAIM_OFFLINE
 
     # Fallback: public appdetails JSON (for free DLCs / zero-price packages; skip PC Café licenses)
     url = f"{STORE_APPDETAILS_URL}?appids={appid}&cc=us&l=en"
@@ -1142,8 +1229,12 @@ def resolve_free_subid(appid: int, session: SteamWebSession,
         dlog_debug("free", f"resolve_free_subid appdetails appid={appid} HTTP {exc.code}")
         if exc.code == 429:
             return None, CLAIM_RATE_LIMITED
-    except (urllib.error.URLError, ValueError, TimeoutError, OSError) as exc:
+    except ValueError as exc:
         dlog_debug("free", f"resolve_free_subid appdetails appid={appid} error: {exc}")
+    except (urllib.error.URLError, TimeoutError, OSError) as exc:
+        # Losing the line here must not bury the package as "no free SubID".
+        dlog_debug("free", f"resolve_free_subid appdetails appid={appid} network error: {exc}")
+        return None, CLAIM_OFFLINE
     dlog_debug("free", f"resolve_free_subid appid={appid} -> no_free_sub (ms={(time.monotonic() - t0) * 1000:.0f})")
     return None, "no_free_sub"
 
@@ -1352,7 +1443,7 @@ def _claim_free_license_once(subid: int, session: SteamWebSession,
             return CLAIM_ERROR, det
         primary_err = det
     except (urllib.error.URLError, TimeoutError, OSError) as exc:
-        return CLAIM_ERROR, str(exc)
+        return CLAIM_OFFLINE, f"network error: {exc}"
 
     # Fallback endpoint (/checkout/addfreelicense)
     fb_bytes = urllib.parse.urlencode({
@@ -1375,7 +1466,7 @@ def _claim_free_license_once(subid: int, session: SteamWebSession,
             pass
         return _interpret_claim_response(err_body2, exc.code)
     except (urllib.error.URLError, TimeoutError, OSError) as exc:
-        return CLAIM_ERROR, primary_err or str(exc)
+        return CLAIM_OFFLINE, f"network error: {exc}"
 
 
 # -- claimed history persistence ---------------------------------------------
@@ -1598,6 +1689,9 @@ def save_claimed(history: ClaimedHistory, path: Path) -> None:
 
 # -- batch claim engine (rate-limit aware, transparent per-item status) ------
 
+_RETRY = object()  # attempt_one(): "try the same package again"
+
+
 @dataclass
 class BatchClaimStats:
     claimed: int = 0
@@ -1615,6 +1709,9 @@ class BatchClaimStats:
     # Set when our own rolling-window count says Steam's limit is reached (no request sent).
     window_full: bool = False
     resume_at: float = 0.0  # Unix time of the next free slot (0 = unknown)
+    # Internet outages ridden out during this batch (none of them counts as an item error).
+    offline_waits: int = 0
+    offline_seconds: float = 0.0
 
 
 def claim_free_batch(
@@ -1645,6 +1742,10 @@ def claim_free_batch(
     window_minutes: float = STEAM_FREE_WINDOW_MINUTES,
     clock: Callable[[], float] = time.time,
     precheck: Optional[Callable[[FreeItem], Optional[tuple[str, str, bool]]]] = None,
+    connectivity_fn: Callable[[], bool] = internet_available,
+    on_offline: Optional[Callable[[bool, float], None]] = None,
+    offline_first_interval: float = OFFLINE_POLL_FIRST,
+    offline_max_interval: float = OFFLINE_POLL_MAX,
 ) -> BatchClaimStats:
     """Claim free packages with full per-item status, cooldown detection & auto-skip.
 
@@ -1661,6 +1762,10 @@ def claim_free_batch(
       claimer pauses *before* Steam starts rejecting instead of guessing afterwards.
     * ``precheck(item)`` returns ``(category, reason, persist)`` for packages Steam would refuse
       anyway (base game missing, no store page, user filter); they are skipped without a claim.
+    * A request that never reaches Steam (``CLAIM_OFFLINE``) is checked with ``connectivity_fn``:
+      if the internet is down the claimer waits (``on_offline(True, seconds)`` once per second,
+      ``on_offline(False, seconds)`` when it is back) and retries the *same* package. Outages
+      never count as errors, never trigger the cooldown guess and never skip a package.
     """
     stats = BatchClaimStats(next_store_offset=max(0, start_offset))
     stop = stop_event or threading.Event()
@@ -1874,7 +1979,45 @@ def claim_free_batch(
         if on_item_event is not None:
             on_item_event(item, status, detail)
 
+    def wait_offline(item: FreeItem) -> bool:
+        """Ride out an internet outage. True = back online (retry the item), False = stopped."""
+        stats.offline_waits += 1
+        emit(item, CLAIM_OFFLINE, "no internet – waiting for the connection …")
+        if on_offline is None:
+            log(f"Free Packages: 📡 No internet connection – waiting, {item.display_name} will be retried automatically.")
+        notify("No internet connection – waiting …")
+        secs = wait_for_internet(
+            stop,
+            connectivity_fn=connectivity_fn,
+            on_tick=(lambda s_: on_offline(True, s_)) if on_offline is not None else None,
+            first_interval=offline_first_interval,
+            max_interval=offline_max_interval,
+        )
+        if secs < 0:
+            return False
+        stats.offline_seconds += secs
+        if on_offline is not None:
+            on_offline(False, secs)
+        else:
+            log(f"Free Packages: 📶 Internet is back after {secs / 60:.1f} min – continuing with {item.display_name}.")
+        emit(item, "waiting", "")
+        return True
+
     def handle_one(item: FreeItem) -> bool:
+        blips = 0
+        while True:
+            res = attempt_one(item, allow_offline=blips < 2)
+            if res is not _RETRY:
+                return bool(res)
+            blips += 1
+
+    def offline_verdict(item: FreeItem) -> object:
+        """``_RETRY`` (wait/blip handled, try again), False (stopped) or None (internet fine -> real error)."""
+        if not connectivity_fn():
+            return _RETRY if wait_offline(item) else False
+        return None
+
+    def attempt_one(item: FreeItem, allow_offline: bool) -> object:
         nonlocal consecutive_errors
         if stop.is_set():
             return False
@@ -1896,6 +2039,15 @@ def claim_free_batch(
             emit(item, CLAIM_CHECKING, "resolving free SubID …")
             notify(f"Checking {item.display_name} …")
             resolved, rstatus = resolve_fn(item.appid, session)
+            if rstatus == CLAIM_OFFLINE:
+                verdict = offline_verdict(item)
+                if verdict is not None:
+                    return verdict
+                if allow_offline:
+                    # Internet is fine – a one-off hiccup. Try the same package again shortly.
+                    sleep_coop(min(3.0, max(1.0, request_delay)))
+                    return _RETRY
+                rstatus = CLAIM_ERROR
             if rstatus == CLAIM_AUTH_ERROR:
                 stats.auth_error = True
                 emit(item, CLAIM_AUTH_ERROR, "session expired / invalid")
@@ -1962,6 +2114,15 @@ def claim_free_batch(
         emit(item, CLAIM_CLAIMING, f"AddFreeLicense({subid}) …")
         notify(f"Adding {item.display_name} (SubID {subid}) …")
         status, detail = claim_fn(subid, session)
+
+        if status == CLAIM_OFFLINE:
+            verdict = offline_verdict(item)
+            if verdict is not None:
+                return verdict
+            if allow_offline:
+                sleep_coop(min(3.0, max(1.0, request_delay)))
+                return _RETRY
+            status = CLAIM_ERROR
 
         if status == CLAIM_OK:
             consecutive_errors = 0
@@ -2185,6 +2346,7 @@ def probe_cooldown_ready(
       * ``"auth_error"``     – session expired/invalid.
       * ``"ready_retry"``    – only already-owned/ineligible items were encountered; restart scan.
       * ``"exhausted"``      – no pending candidates left to probe.
+      * ``"offline"``        – Steam was not reachable at all (no internet); nothing recorded.
     """
     def persist() -> None:
         if save_history is not None:
@@ -2210,6 +2372,9 @@ def probe_cooldown_ready(
         if subid is None and item.appid is not None:
             emit(item, CLAIM_CHECKING, "cooldown probe: resolving SubID …")
             resolved, rstatus = resolve_fn(item.appid, session)
+            if rstatus == CLAIM_OFFLINE:
+                emit(item, "waiting", "")
+                return "offline", item, "no internet connection"
             if rstatus == CLAIM_AUTH_ERROR:
                 emit(item, CLAIM_AUTH_ERROR, "session expired / invalid")
                 return "auth_error", item, "session expired / invalid"
@@ -2251,6 +2416,10 @@ def probe_cooldown_ready(
 
         emit(item, CLAIM_CLAIMING, f"Cooldown probe: AddFreeLicense({subid}) …")
         status, detail = claim_fn(subid, session)
+
+        if status == CLAIM_OFFLINE:
+            emit(item, "waiting", "")
+            return "offline", item, "no internet connection"
 
         if status == CLAIM_OK:
             history.record_success(item)

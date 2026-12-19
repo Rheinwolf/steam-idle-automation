@@ -4,6 +4,14 @@
 
 Beide programma's delen één versienummer en verschijnen in dezelfde release. Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [3.3.1] – 2026-12-19
+
+### Opgelost – Free Packages gaat door na een internetstoring
+- **Geen valse fouten meer:** valt het internet weg, dan worden pakketten niet meer als mislukt gemarkeerd ("store page network error"). Het programma merkt dat Steam helemaal niet bereikbaar is, toont "📡 Geen internet 0:12:34" en wacht.
+- **Gaat zelf verder:** het controleert elke 10–60 seconden en gaat verder met hetzelfde pakket zodra de verbinding terug is; het logboek zegt wanneer ze wegviel en terugkwam. Een storing telt niet meer als weigering door Steam en kan dus geen nep-cooldown veroorzaken of goede pakketten overslaan.
+- **Vroeger** zette een storing het pakket op "overgeslagen – Netzwerkfehler" en werd het in die ronde niet opnieuw geprobeerd.
+- **Tests:** 2 nieuwe tests (`offline_resume_test.dart`), 166 in totaal.
+
 ## [3.3.0] – 2026-12-19
 
 ### Documentatie – Communitystandaarden en wiki

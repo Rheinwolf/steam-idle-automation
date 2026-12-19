@@ -4,6 +4,14 @@
 
 Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Release. Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [3.3.1] – 2026-12-19
+
+### Behoben – Free Packages machen nach einem Internetausfall weiter
+- **Keine falschen Fehler mehr:** Fällt das Internet aus, werden Pakete nicht mehr als Fehler abgehakt („store page network error“). Das Programm merkt, dass Steam gar nicht erreichbar ist, zeigt „📡 Kein Internet 0:12:34“ und wartet.
+- **Macht selbst weiter:** Es prüft alle 10–60 Sekunden und macht mit demselben Paket weiter, sobald die Verbindung zurück ist; das Protokoll sagt, wann sie weg war und wann sie wiederkam. Ein Ausfall zählt nicht mehr als Ablehnung durch Steam und kann so weder einen falschen Cooldown auslösen noch gute Pakete automatisch überspringen.
+- **Vorher** setzte ein Ausfall das Paket auf „übersprungen – Netzwerkfehler“, und es wurde in diesem Durchlauf nicht mehr versucht.
+- **Tests:** 2 neue Tests (`offline_resume_test.dart`), insgesamt 166.
+
 ## [3.3.0] – 2026-12-19
 
 ### Doku – Community-Standards und Wiki

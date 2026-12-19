@@ -4,6 +4,14 @@
 
 Os dois programas compartilham um mesmo número de versão e saem no mesmo release. Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [3.3.1] – 2026-12-19
+
+### Corrigido – Free Packages continua após uma queda de internet
+- **Sem erros falsos:** quando a internet cai, os pacotes não são mais marcados como falha ("store page network error"). O programa percebe que a Steam está inacessível, mostra "📡 Sem internet 0:12:34" e espera.
+- **Retoma sozinho:** verifica a cada 10–60 segundos e continua com o mesmo pacote assim que a conexão volta; o log informa quando ela caiu e quando voltou. Uma queda não conta mais como recusa da Steam, então não pode simular um cooldown nem pular pacotes bons.
+- **Varredura da loja:** uma queda não gasta mais as tentativas da varredura – ela pausa e continua de onde parou.
+- **Testes:** 10 testes novos (`test_offline_resume.py`), 406 no total.
+
 ## [3.3.0] – 2026-12-19
 
 ### Documentação – Padrões da comunidade e wiki

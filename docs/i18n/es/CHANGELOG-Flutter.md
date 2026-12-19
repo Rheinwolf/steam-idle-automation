@@ -4,6 +4,14 @@
 
 Ambos programas comparten un mismo número de versión y se publican juntos. Una versión que falta aquí no contiene cambios en este programa.
 
+## [3.3.1] – 2026-12-19
+
+### Corregido – Free Packages sigue tras un corte de Internet
+- **Sin errores falsos:** cuando se cae Internet, los paquetes ya no se marcan como fallidos («store page network error»). El programa detecta que Steam no es accesible, muestra «📡 Sin Internet 0:12:34» y espera.
+- **Continúa solo:** comprueba cada 10–60 segundos y sigue con el mismo paquete en cuanto vuelve la conexión; el registro indica cuándo se fue y cuándo volvió. Un corte ya no cuenta como rechazo de Steam, así que no puede simular un cooldown ni saltar paquetes buenos.
+- **Antes**, un corte ponía el paquete en «omitido – Netzwerkfehler» y no se volvía a intentar en esa ejecución.
+- **Pruebas:** 2 pruebas nuevas (`offline_resume_test.dart`), 166 en total.
+
 ## [3.3.0] – 2026-12-19
 
 ### Documentación – Estándares de comunidad y wiki

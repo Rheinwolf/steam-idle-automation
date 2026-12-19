@@ -4,6 +4,14 @@
 
 Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Release. Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [3.3.1] – 2026-12-19
+
+### Behoben – Free Packages machen nach einem Internetausfall weiter
+- **Keine falschen Fehler mehr:** Fällt das Internet aus, werden Pakete nicht mehr als Fehler abgehakt („store page network error“). Das Programm merkt, dass Steam gar nicht erreichbar ist, zeigt „📡 Kein Internet 0:12:34“ und wartet.
+- **Macht selbst weiter:** Es prüft alle 10–60 Sekunden und macht mit demselben Paket weiter, sobald die Verbindung zurück ist; das Protokoll sagt, wann sie weg war und wann sie wiederkam. Ein Ausfall zählt nicht mehr als Ablehnung durch Steam und kann so weder einen falschen Cooldown auslösen noch gute Pakete automatisch überspringen.
+- **Store-Scan:** Ein Ausfall verbraucht nicht mehr die Wiederholungsversuche des Scans – er pausiert und läuft an derselben Stelle weiter.
+- **Tests:** 10 neue Tests (`test_offline_resume.py`), insgesamt 406.
+
 ## [3.3.0] – 2026-12-19
 
 ### Doku – Community-Standards und Wiki

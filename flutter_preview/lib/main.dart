@@ -45,7 +45,7 @@ import 'remote_qr.dart';
 import 'theme.dart';
 
 /// The one place for the app version (window, sidebar, debug log).
-const String kAppVersion = '3.3.0';
+const String kAppVersion = '3.3.1';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -196,6 +196,8 @@ class _PreviewShellState extends State<PreviewShell>
   List<double> _freeActivations = <double>[];
   /// Emergency brake: times of silent session renewals during the pipeline.
   final List<DateTime> _freeRenewTimes = <DateTime>[];
+  /// Quick retries of one package while the internet itself works (single hiccup).
+  final Map<String, int> _freeOfflineBlips = <String, int>{};
   final TextEditingController _freeProbeSecCtrl = TextEditingController(text: '60');
   final TextEditingController _freeMaxRejCtrl = TextEditingController(text: '3');
   final TextEditingController _freeReqDelayCtrl = TextEditingController(text: '1.5');
@@ -4686,9 +4688,75 @@ class _PreviewShellState extends State<PreviewShell>
     return hit?.$2;
   }
 
+  /// Rides out an internet outage: shows "no internet for mm:ss" in the info line, checks
+  /// every 10–60 s and returns as soon as Steam answers again (or the pipeline is stopped).
+  Future<void> _freeWaitForInternet(PreviewFreePackage pkg) async {
+    final started = DateTime.now();
+    _addLog(tr('Free Packages: 📡 Internetverbindung weg – warte. Das aktuelle Paket wird automatisch erneut versucht, sobald die Verbindung zurück ist.'),
+        tag: 'free', severity: 'warn');
+    _showToast(tr('📡 Kein Internet – Free Packages warten und machen automatisch weiter.'));
+    var interval = 10;
+    while (_freeRunning && !_disposed) {
+      final until = DateTime.now().add(Duration(seconds: interval));
+      while (_freeRunning && !_disposed && DateTime.now().isBefore(until)) {
+        final off = DateTime.now().difference(started).inSeconds;
+        final clock = '${off ~/ 3600}:${(off % 3600 ~/ 60).toString().padLeft(2, '0')}:${(off % 60).toString().padLeft(2, '0')}';
+        if (mounted) {
+          setState(() {
+            _freeClaimPauseReason = tr(
+                '📡 Seit {0} keine Internetverbindung – warte und mache automatisch weiter, sobald sie zurück ist (nichts wird als Fehler abgehakt)',
+                [clock]);
+            _freeClaimPauseUntil = null;
+          });
+        }
+        await Future<void>.delayed(const Duration(seconds: 1));
+      }
+      if (!_freeRunning || _disposed) break;
+      if (await FreePackagesService.internetAvailable()) {
+        final off = DateTime.now().difference(started).inSeconds;
+        final clock = '${off ~/ 3600}:${(off % 3600 ~/ 60).toString().padLeft(2, '0')}:${(off % 60).toString().padLeft(2, '0')}';
+        _addLog(tr('Free Packages: 📶 Internet ist zurück (war {0} weg) – mache weiter.', [clock]), tag: 'free');
+        _showToast(tr('📶 Internet ist zurück – Free Packages machen weiter.'));
+        break;
+      }
+      interval = math.min(60, (interval * 1.5).round());
+    }
+    if (mounted) {
+      setState(() {
+        _freeClaimPauseReason = '';
+        _freeClaimPauseUntil = null;
+        if (pkg.state == FreePkgState.waiting) pkg.detail = '';
+      });
+    }
+  }
+
   Future<String> _freeClaimStep(PreviewFreePackage pkg) async {
     final outcome = await _claimFreePackage(pkg, fromAuto: true);
     if (!_freeRunning || _disposed) return 'stop';
+    final pkgKey = pkg.appid > 0 ? 'app:${pkg.appid}' : 'sub:${pkg.subid}';
+
+    if (outcome == 'offline') {
+      if (!await FreePackagesService.internetAvailable()) {
+        await _freeWaitForInternet(pkg);
+        return _freeRunning && !_disposed ? 'next' : 'stop';
+      }
+      // The internet works – a one-off hiccup. Retry the same package twice, then give up on it.
+      final blips = (_freeOfflineBlips[pkgKey] ?? 0) + 1;
+      _freeOfflineBlips[pkgKey] = blips;
+      if (blips <= 2) {
+        await Future<void>.delayed(const Duration(seconds: 3));
+        return 'next';
+      }
+      _freeOfflineBlips.remove(pkgKey);
+      if (mounted) {
+        setState(() {
+          pkg.state = FreePkgState.skipped;
+          pkg.detail = tr('Netzwerkfehler bei diesem Paket – „Abgelehnte erneut versuchen“ holt es zurück');
+        });
+      }
+      return 'error';
+    }
+    _freeOfflineBlips.remove(pkgKey);
 
     if (outcome == 'auth_error') {
       final nowDt = DateTime.now();
@@ -4746,7 +4814,9 @@ class _PreviewShellState extends State<PreviewShell>
       ClaimOutcome? probeOutcome;
       if (probeItem != null) {
         probeOutcome = await FreePackagesService.claimPackage(probeItem, _userConfig);
-        if (probeOutcome.status == 'ok') {
+        if (probeOutcome.status == 'offline') {
+          probeOutcome = null; // no answer from Steam says nothing about the limit
+        } else if (probeOutcome.status == 'ok') {
           _onRealtimeFreeClaimSuccess(probeItem, probeOutcome.detail);
         }
       }
@@ -5031,6 +5101,12 @@ class _PreviewShellState extends State<PreviewShell>
         setState(() {
           pkg.state = FreePkgState.waiting;
           pkg.detail = outcome.detail;
+        });
+      } else if (outcome.status == 'offline') {
+        // No internet: the package stays waiting and is retried, nothing is marked as failed.
+        setState(() {
+          pkg.state = FreePkgState.waiting;
+          pkg.detail = tr('📡 Kein Internet – wird automatisch erneut versucht');
         });
       } else {
         if (outcome.status == 'skipped') {
