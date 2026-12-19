@@ -284,6 +284,12 @@ class AppState extends ChangeNotifier {
     return false;
   }
 
+  /// Offline alarm (checklist L): on/off and after how many minutes without an answer.
+  Future<void> setOfflineAlarm(String id, {bool? on, int? minutes}) async {
+    await _saveAll([for (final p in pcs) p.id == id ? p.copyWith(offlineAlarm: on, offlineMinutes: minutes) : p]);
+    notifyListeners();
+  }
+
   Future<void> setNotify(String id, bool on) async {
     await _saveAll([for (final p in pcs) p.id == id ? p.copyWith(notify: on) : p]);
     if (on) {

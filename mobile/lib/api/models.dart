@@ -27,6 +27,10 @@ class Pc {
     this.lastSeq = -1,
     this.fp = '',
     this.secret = '',
+    this.offlineAlarm = true,
+    this.offlineMinutes = 30,
+    this.lastOkMs = 0,
+    this.offlineAlerted = false,
   }) : name = name ?? host;
 
   final String id, host, token, name, app, version;
@@ -40,25 +44,42 @@ class Pc {
   final bool notify;
   final int lastSeq;
 
+  /// Offline alarm: tell me when this PC was reachable and then stays unreachable for [offlineMinutes].
+  final bool offlineAlarm;
+  final int offlineMinutes;
+
+  /// Last time the background check reached the PC (ms since epoch), 0 = never.
+  final int lastOkMs;
+
+  /// The offline alarm was already shown for this outage (no repeat until the PC is back).
+  final bool offlineAlerted;
+
   bool get encrypted => fp.isNotEmpty;
   String get baseUrl => '${encrypted ? 'https' : 'http'}://${host.contains(':') ? '[$host]' : host}:$port';
   String get programLabel => switch (app) { 'python' => 'Python/Tkinter', 'flutter' => 'Flutter/Dart', _ => app };
 
-  Pc copyWith({String? token, String? name, String? app, String? version, bool? notify, int? lastSeq, String? fp, String? secret}) => Pc(
+  Pc copyWith({String? token, String? name, String? app, String? version, bool? notify, int? lastSeq, String? fp, String? secret,
+          bool? offlineAlarm, int? offlineMinutes, int? lastOkMs, bool? offlineAlerted}) =>
+      Pc(
         id: id, host: host, port: port, token: token ?? this.token, name: name ?? this.name,
         app: app ?? this.app, version: version ?? this.version, notify: notify ?? this.notify,
         lastSeq: lastSeq ?? this.lastSeq, fp: fp ?? this.fp, secret: secret ?? this.secret,
+        offlineAlarm: offlineAlarm ?? this.offlineAlarm, offlineMinutes: offlineMinutes ?? this.offlineMinutes,
+        lastOkMs: lastOkMs ?? this.lastOkMs, offlineAlerted: offlineAlerted ?? this.offlineAlerted,
       );
 
   Map<String, dynamic> toJson() => {
         'id': id, 'host': host, 'port': port, 'token': token, 'name': name, 'app': app,
         'version': version, 'notify': notify, 'lastSeq': lastSeq, 'fp': fp, 'secret': secret,
+        'offlineAlarm': offlineAlarm, 'offlineMinutes': offlineMinutes, 'lastOkMs': lastOkMs, 'offlineAlerted': offlineAlerted,
       };
 
   factory Pc.fromJson(Map<String, dynamic> j) => Pc(
         id: _s(j['id']), host: _s(j['host']), port: _i(j['port'], 8765), token: _s(j['token']),
         name: _s(j['name'], _s(j['host'])), app: _s(j['app']), version: _s(j['version']),
         notify: _b(j['notify'], true), lastSeq: _i(j['lastSeq'], -1), fp: _s(j['fp']), secret: _s(j['secret']),
+        offlineAlarm: _b(j['offlineAlarm'], true), offlineMinutes: _i(j['offlineMinutes'], 30).clamp(15, 24 * 60),
+        lastOkMs: _i(j['lastOkMs'], 0), offlineAlerted: _b(j['offlineAlerted'], false),
       );
 
   @override
