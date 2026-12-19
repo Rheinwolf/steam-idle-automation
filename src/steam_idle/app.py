@@ -2415,7 +2415,7 @@ class App:
         try:
             info = remote_tls.CertStore(cfg.DATA_DIR).ensure(s.remote_cert_renew, s.remote_cert_every,
                                                             s.remote_cert_unit, starting=starting)
-        except OSError as exc:
+        except (OSError, RuntimeError) as exc:  # RuntimeError: 'cryptography' is not installed
             self._append(self.t("remote_tls_failed", error=exc), level=LVL_WARN, component="remote")
             return None
         if info.renewed:

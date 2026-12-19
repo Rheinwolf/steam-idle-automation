@@ -4,6 +4,13 @@
 
 Les deux programmes partagent un même numéro de version et sont publiés ensemble. Une version absente ici ne contient aucune modification de ce programme.
 
+## [3.2.6] – 2026-12-19
+
+### Sécurité – Certificats issus de bibliothèques éprouvées
+- **Plus de cryptographie maison :** la clé et la signature de la télécommande mobile sont désormais créées par `pointycastle` au lieu de nos propres calculs de courbe. Le certificat est aussi plus strict (pas de champ vide dans l'algorithme de signature), donc même les bibliothèques TLS strictes l'acceptent.
+- **Rien ne change pour vous :** mêmes fichiers, les téléphones appairés continuent de fonctionner, l'empreinte ne change que lorsqu'un nouveau certificat est de toute façon prévu.
+- **Tests :** tests de certificat réécrits (vérifiés avec OpenSSL), 142 au total.
+
 ## [3.2.2] – 2026-12-19
 
 ### Ajouté – Gestionnaire de sauvegardes

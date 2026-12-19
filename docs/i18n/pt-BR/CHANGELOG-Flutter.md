@@ -4,6 +4,13 @@
 
 Os dois programas compartilham um mesmo número de versão e saem no mesmo release. Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [3.2.6] – 2026-12-19
+
+### Segurança – Certificados de bibliotecas comprovadas
+- **Sem criptografia própria:** a chave e a assinatura do controle remoto pelo celular agora são criadas pelo `pointycastle` em vez dos nossos próprios cálculos de curva. O certificado também ficou mais rigoroso (sem campo vazio no algoritmo de assinatura), então até bibliotecas TLS rigorosas o aceitam.
+- **Nada muda para você:** os mesmos arquivos, celulares pareados continuam funcionando, a impressão digital só muda quando um novo certificado já estava previsto.
+- **Testes:** testes de certificado reescritos (verificados com OpenSSL), 142 no total.
+
 ## [3.2.2] – 2026-12-19
 
 ### Adicionado – Gerenciador de saves

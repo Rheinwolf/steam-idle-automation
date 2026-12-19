@@ -4,6 +4,13 @@
 
 Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [3.2.6] – 2026-12-19
+
+### Bezpieczeństwo – Certyfikaty ze sprawdzonych bibliotek
+- **Koniec z własną kryptografią:** klucz i podpis pilota w telefonie tworzy teraz `pointycastle` zamiast naszych własnych obliczeń na krzywej. Certyfikat jest też bardziej rygorystyczny (bez pustego pola w algorytmie podpisu), więc akceptują go nawet surowe biblioteki TLS.
+- **Dla Ciebie nic się nie zmienia:** te same pliki, sparowane telefony działają dalej, odcisk zmienia się tylko wtedy, gdy i tak przypada nowy certyfikat.
+- **Testy:** testy certyfikatów napisane od nowa (sprawdzone OpenSSL), łącznie 142.
+
 ## [3.2.2] – 2026-12-19
 
 ### Dodano – Menedżer zapisów gier

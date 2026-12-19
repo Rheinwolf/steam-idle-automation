@@ -4,6 +4,14 @@
 
 Les deux programmes partagent un même numéro de version et sont publiés ensemble. Une version absente ici ne contient aucune modification de ce programme.
 
+## [3.2.6] – 2026-12-19
+
+### Sécurité – Certificats issus de bibliothèques éprouvées
+- **Plus de cryptographie maison :** la clé et le certificat de la télécommande mobile sont désormais créés par le paquet `cryptography` (OpenSSL) au lieu de nos propres calculs de courbe.
+- **Rien ne change pour vous :** mêmes fichiers, les téléphones appairés continuent de fonctionner, l'empreinte ne change que lorsqu'un nouveau certificat est de toute façon prévu.
+- **Lancement depuis les sources :** `start.bat` / `start.sh` installent `cryptography` s'il manque ; sans lui, la télécommande fonctionne sans chiffrement et le signale dans le journal.
+- **Tests :** tests de certificat réécrits (vérifiés avec OpenSSL), 359 au total.
+
 ## [3.2.3] – 2026-12-19
 
 ### Corrigé – Heures des jeux en cours affichées trop hautes

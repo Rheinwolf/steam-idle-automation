@@ -4,6 +4,13 @@
 
 Entrambi i programmi condividono lo stesso numero di versione e vengono pubblicati insieme. Una versione assente qui non contiene modifiche a questo programma.
 
+## [3.2.6] – 2026-12-19
+
+### Sicurezza – Certificati da librerie collaudate
+- **Niente più crittografia fatta in casa:** chiave e firma del telecomando da telefono ora le crea `pointycastle` invece dei nostri calcoli sulla curva. Il certificato è anche più rigoroso (nessun campo vuoto nell'algoritmo di firma), quindi lo accettano anche le librerie TLS più severe.
+- **Per te non cambia nulla:** stessi file, i telefoni associati continuano a funzionare, l'impronta cambia solo quando è comunque previsto un nuovo certificato.
+- **Test:** test dei certificati riscritti (verificati con OpenSSL), 142 in totale.
+
 ## [3.2.2] – 2026-12-19
 
 ### Aggiunto – Gestore dei salvataggi

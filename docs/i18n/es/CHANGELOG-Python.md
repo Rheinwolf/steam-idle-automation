@@ -4,6 +4,14 @@
 
 Ambos programas comparten un mismo número de versión y se publican juntos. Una versión que falta aquí no contiene cambios en este programa.
 
+## [3.2.6] – 2026-12-19
+
+### Seguridad – Certificados de bibliotecas probadas
+- **Se acabó la criptografía propia:** la clave y el certificado del control remoto móvil los crea ahora el paquete `cryptography` (OpenSSL) en lugar de nuestros propios cálculos de curva.
+- **Para ti no cambia nada:** mismos archivos, los móviles emparejados siguen funcionando, la huella solo cambia cuando toca un certificado nuevo de todos modos.
+- **Ejecutar desde el código:** `start.bat` / `start.sh` instalan `cryptography` si falta; sin él, el control remoto funciona sin cifrado y lo indica en el registro.
+- **Pruebas:** pruebas de certificado reescritas (comprobadas con OpenSSL), 359 en total.
+
 ## [3.2.3] – 2026-12-19
 
 ### Corregido – Horas de los juegos en marcha mostradas demasiado altas

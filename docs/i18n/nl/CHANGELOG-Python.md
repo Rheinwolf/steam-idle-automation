@@ -4,6 +4,14 @@
 
 Beide programma's delen één versienummer en verschijnen in dezelfde release. Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [3.2.6] – 2026-12-19
+
+### Beveiliging – Certificaten uit beproefde bibliotheken
+- **Geen eigen cryptografie meer:** sleutel en certificaat van de telefoonbediening maakt nu het pakket `cryptography` (OpenSSL) in plaats van onze eigen curve-berekening.
+- **Voor jou verandert er niets:** dezelfde bestanden, gekoppelde telefoons blijven werken, de vingerafdruk verandert alleen als er toch een nieuw certificaat aan de beurt is.
+- **Starten vanuit de broncode:** `start.bat` / `start.sh` installeren `cryptography` zelf als het ontbreekt; zonder werkt de bediening onversleuteld en meldt dat in het logboek.
+- **Tests:** certificaattests herschreven (gecontroleerd met OpenSSL), 359 in totaal.
+
 ## [3.2.3] – 2026-12-19
 
 ### Opgelost – Uren van lopende spellen te hoog getoond

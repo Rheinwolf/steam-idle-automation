@@ -4,6 +4,13 @@
 
 Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Release. Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [3.2.6] – 2026-12-19
+
+### Sicherheit – Zertifikate aus geprüften Bibliotheken
+- **Keine eigene Kryptografie mehr:** Schlüssel und Signatur der Handy-Fernbedienung erzeugt jetzt `pointycastle` statt unserer eigenen Kurvenrechnung. Das Zertifikat ist außerdem strenger aufgebaut (kein leeres Feld im Signaturverfahren), damit auch strenge TLS-Bibliotheken es annehmen.
+- **Für dich ändert sich nichts:** dieselben Dateien, gekoppelte Handys funktionieren weiter, der Fingerabdruck ändert sich nur, wenn ohnehin ein neues Zertifikat fällig ist.
+- **Tests:** Zertifikat-Tests neu geschrieben (mit OpenSSL geprüft), insgesamt 142.
+
 ## [3.2.2] – 2026-12-19
 
 ### Neu – Spielstand-Manager
