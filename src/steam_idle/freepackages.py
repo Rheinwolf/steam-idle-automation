@@ -625,6 +625,16 @@ def scan_sort_for(view_sort: str, store_sort: str) -> str:
     return ""
 
 
+def sort_view_items(items: list[FreeItem], view_sort: str, seed: int = 0) -> list[FreeItem]:
+    """The claim order = the order the list shows (3.4.4).
+
+    The catalog keeps the Store scan order (e.g. newest first), the list may be sorted by
+    achievements: without this the claimer took titles from somewhere down the list while
+    the visible top never moved.
+    """
+    return [e[0] for e in sort_view_entries([(it,) for it in items], view_sort, seed)]
+
+
 def status_tab_of(status_code: str) -> str:
     """Which status tab a row belongs to (claimed also covers 'already owned')."""
     if status_code in (CLAIM_OK, CLAIM_OWNED):

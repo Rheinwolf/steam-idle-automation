@@ -4,6 +4,12 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [3.4.6] – 2026-12-19
+
+### Fixed – packages are added in the order the list shows
+- **The visible top is taken first:** with *Store scan: newest* and the list sorted by achievements, the claimer took the newest titles (often without a known achievement count, so far down the list) while the top of the list never moved. It now takes packages exactly in the order the list shows: the title at the top is checked, added and leaves the *Open* list, then the next one moves up.
+- **Tests:** 3 new tests (`test_claim_follows_view.py`), 538 in total.
+
 ## [3.4.5] – 2026-12-19
 
 ### Fixed – Crash-safe saving, both programs at once

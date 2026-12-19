@@ -4,6 +4,12 @@
 
 Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Release. Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [3.4.6] – 2026-12-19
+
+### Behoben – Pakete werden in der Reihenfolge der Liste geholt
+- **Die sichtbare Spitze kommt zuerst dran:** Mit *Store-Suche: neueste* und der Liste nach Achievements sortiert holte die App die neuesten Titel (oft ohne bekannte Achievement-Zahl, also weit unten in der Liste), während sich oben in der Liste nichts bewegte. Jetzt holt sie Pakete genau in der Reihenfolge, die die Liste zeigt: Der oberste Titel wird geprüft, hinzugefügt und verschwindet aus *Offen*, dann rückt der nächste nach.
+- **Tests:** 3 neue Tests (`test_claim_follows_view.py`), insgesamt 538.
+
 ## [3.4.5] – 2026-12-19
 
 ### Behoben – Absturzsicheres Speichern, beide Programme gleichzeitig

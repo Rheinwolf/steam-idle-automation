@@ -52,6 +52,10 @@ O programa pergunta à Steam o que você já tem, o que está na lista de desejo
 - **Playtests fechados:** Gridiron, NightSpawn e páginas parecidas só oferecem *Solicitar acesso* – a lista agora diz *playtest fechado – só por "Solicitar acesso" na página da loja*.
 - **A Steam decide o limite, não nosso contador:** o contador próprio (cerca de 30 a cada 90 minutos) só estima o limite da Steam; adições manuais e o outro app podem adiantá-lo (mostrava 32/30 enquanto adicionar à mão ainda funcionava). Quando ele diz "cheio", o próximo pacote é tentado mesmo assim: se a Steam aceitar, a Steam decide a partir daí até ela mesma informar o limite – só então começa o cooldown.
 
+**Ordem de resgate = ordem da lista (3.4.6):**
+
+- **O topo visível vem primeiro:** com *busca na loja: mais recentes* e a lista ordenada por conquistas, o app pegava os títulos mais novos (muitas vezes sem número de conquistas conhecido, ou seja, bem abaixo na lista) enquanto o topo não se mexia. Agora ele pega os pacotes exatamente na ordem da lista: o primeiro título é verificado, adicionado e sai de *Abertos*, e o próximo sobe.
+
 ## O limite da Steam
 
 A Steam permite cerca de **30 ativações a cada 90 minutos** (janela móvel). O programa conta sozinho (`free_window_limit` / `free_window_minutes`, ajustáveis) e espera durante a pausa (91 minutos por padrão) em vez de bombardear a Steam.

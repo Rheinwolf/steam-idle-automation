@@ -4,6 +4,12 @@
 
 Entrambi i programmi condividono lo stesso numero di versione e vengono pubblicati insieme. Una versione assente qui non contiene modifiche a questo programma.
 
+## [3.4.6] – 2026-12-19
+
+### Corretto – i pacchetti vengono aggiunti nell’ordine mostrato dalla lista
+- **Prima la parte visibile in alto:** con *ricerca Store: più recenti* e la lista ordinata per obiettivi, l’app prendeva i titoli più nuovi (spesso senza numero di obiettivi noto, quindi molto in basso) mentre la cima della lista restava ferma. Ora prende i pacchetti esattamente nell’ordine mostrato: il primo titolo viene controllato, aggiunto ed esce da *Aperti*, poi sale il successivo.
+- **Test:** 3 nuovi test (`test_claim_follows_view.py`), 538 in totale.
+
 ## [3.4.5] – 2026-12-19
 
 ### Corretto – Salvataggio a prova di crash, entrambi i programmi insieme

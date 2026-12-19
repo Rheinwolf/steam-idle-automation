@@ -4,6 +4,12 @@
 
 Beide programma's delen één versienummer en verschijnen in dezelfde release. Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [3.4.6] – 2026-12-19
+
+### Opgelost – pakketten worden toegevoegd in de volgorde van de lijst
+- **De zichtbare top eerst:** met *Store-zoektocht: nieuwste* en de lijst gesorteerd op prestaties pakte de app de nieuwste titels (vaak zonder bekend aantal prestaties, dus ver onderaan) terwijl de top van de lijst niet bewoog. Nu pakt hij pakketten precies in de volgorde van de lijst: de bovenste titel wordt gecontroleerd, toegevoegd en verdwijnt uit *Open*, daarna schuift de volgende op.
+- **Tests:** 3 nieuwe tests (`test_claim_follows_view.py`), 538 in totaal.
+
 ## [3.4.5] – 2026-12-19
 
 ### Opgelost – Crashbestendig opslaan, beide programma's tegelijk
