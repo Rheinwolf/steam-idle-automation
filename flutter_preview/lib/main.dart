@@ -44,7 +44,7 @@ import 'remote_qr.dart';
 import 'theme.dart';
 
 /// The one place for the app version (window, sidebar, debug log).
-const String kAppVersion = '3.2.7';
+const String kAppVersion = '3.2.8';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -1014,7 +1014,7 @@ class _PreviewShellState extends State<PreviewShell>
                     : () async {
                         busy.value = true;
                         try {
-                          final path = await AppUpdater.download(setup.$2, setup.$1, onProgress: (done, total) {
+                          final path = await AppUpdater.download(setup.$2, setup.$1, sha256: info.digests[setup.$1] ?? '', onProgress: (done, total) {
                             status.value = total > 0
                                 ? tr('Setup wird geladen… {0} %', [done * 100 ~/ total])
                                 : tr('Setup wird geladen…');

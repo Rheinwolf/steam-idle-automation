@@ -84,5 +84,66 @@ class UpdaterTests(unittest.TestCase):
             self.assertTrue(updater.is_installed_copy(Path(tmp)))
 
 
+class _DlResp(io.BytesIO):
+    def __init__(self, data: bytes, url: str):
+        super().__init__(data)
+        self._url = url
+        self.headers = {"Content-Length": str(len(data))}
+
+    def geturl(self):
+        return self._url
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *_):
+        return False
+
+
+class DownloadSecurityTests(unittest.TestCase):
+    URL = "https://github.com/Rheinwolf/steam-idle-automation/releases/download/v9.9.9/x.exe"
+
+    def _opener(self, data: bytes, final_url: str = ""):
+        return lambda req, timeout=0: _DlResp(data, final_url or req.full_url)
+
+    def test_digest_is_read_from_release(self):
+        import hashlib
+        h = hashlib.sha256(b"abc").hexdigest()
+        rel = dict(RELEASE)
+        rel["assets"] = [dict(RELEASE["assets"][3], digest="sha256:" + h), RELEASE["assets"][2]]
+        info = updater.parse_release(rel)
+        self.assertEqual(info.digests, {"SteamIdleAutomation-v2.9.1-Python-Tkinter-Setup.exe": h})
+
+    def test_matching_checksum_is_accepted(self):
+        import hashlib
+        data = b"installer bytes"
+        path = updater.download(self.URL, "SIA-Setup.exe", sha256=hashlib.sha256(data).hexdigest(),
+                                opener=self._opener(data))
+        self.assertEqual(path.read_bytes(), data)
+        self.assertEqual(path.name, "SIA-Setup.exe")
+
+    def test_wrong_checksum_is_rejected_and_deleted(self):
+        with self.assertRaises(updater.UpdateVerifyError):
+            updater.download(self.URL, "SIA-Setup.exe", sha256="0" * 64, opener=self._opener(b"evil"))
+
+    def test_untrusted_hosts_are_refused(self):
+        for url in ("http://github.com/x.exe", "https://evil.example/x.exe",
+                    "https://github.com.evil.example/x.exe", "file:///C:/x.exe"):
+            with self.assertRaises(updater.UpdateVerifyError, msg=url):
+                updater.download(url, "x.exe", opener=self._opener(b"x"))
+
+    def test_redirect_to_untrusted_host_is_refused(self):
+        with self.assertRaises(updater.UpdateVerifyError):
+            updater.download(self.URL, "x.exe", opener=self._opener(b"x", "https://evil.example/x.exe"))
+
+    def test_unsafe_names_are_refused(self):
+        for name in ("..", "dir/..", "", ".hidden", "a..exe", "x y.exe"):
+            with self.assertRaises(updater.UpdateVerifyError, msg=name):
+                updater.safe_file_name(name)
+        self.assertEqual(updater.safe_file_name("dir/SIA-v1.2.3-Setup.exe"), "SIA-v1.2.3-Setup.exe")
+        # Folders are cut off, so a name can never climb out of the download folder.
+        self.assertEqual(updater.safe_file_name("..\\..\\Startup\\x.exe"), "x.exe")
+
+
 if __name__ == "__main__":
     unittest.main()

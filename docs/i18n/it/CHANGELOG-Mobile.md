@@ -4,6 +4,11 @@
 
 L'app condivide il numero di versione dei programmi PC e viene ricompilata a ogni release. Una versione assente qui non contiene modifiche all'app.
 
+## [3.2.8] – 2026-12-19
+
+### Sicurezza – Protezione di rete dell'iPhone
+- **iPhone:** l'app non disattiva più la protezione di rete di Apple (App Transport Security) per tutti gli indirizzi. Resta consentita solo la rete di casa, tutto ciò che serve; la connessione al PC è sempre verificata tramite la sua impronta.
+
 ## [3.2.1] – 2026-12-19
 
 ### Sicurezza – Connessione cifrata
