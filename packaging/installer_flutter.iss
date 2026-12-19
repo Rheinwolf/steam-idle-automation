@@ -4,8 +4,11 @@
 ; /DDesignAlpha builds the "Design Alpha" look (design.isi, needs Inno Setup 6.7+).
 #ifdef DesignAlpha
   #define DesignSuffix "-Design-Alpha"
+  ; every copied file is written to the live list on the Installing page
+  #define DesignFileHook "; AfterInstall: DesignFileCopied"
 #else
   #define DesignSuffix ""
+  #define DesignFileHook ""
 #endif
 
 #ifndef AppVersion
@@ -68,7 +71,7 @@ Name: "german"; MessagesFile: "compiler:Languages\German.isl"
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
 
 [Files]
-Source: "..\flutter_preview\build\windows\x64\runner\Release\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "..\flutter_preview\build\windows\x64\runner\Release\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs{#DesignFileHook}
 
 [InstallDelete]
 ; Shortcuts of v2.7.2 and older used the name "Steam Idle Automation (Flutter)".

@@ -4,6 +4,12 @@
 
 Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Release. Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [3.4.4] – 2026-12-19
+
+### Geändert – Design-Alpha: Liste der kopierten Dateien statt Kreisel
+- **Design-Alpha-Setup – Live-Dateiliste:** Auf der Installieren-Seite zeigt das Design-Alpha-Setup jetzt jede gerade kopierte Datei in einer mitlaufenden Liste, mit Zähler (*123 Dateien kopiert*). Der kreisende Komet ist weg. Das normale Setup bleibt unverändert.
+- **Tests:** Setup-Tests angepasst, insgesamt 492.
+
 ## [3.4.2] – 2026-12-19
 
 ### Geändert – Schlaueres Setup, optional neuer Look

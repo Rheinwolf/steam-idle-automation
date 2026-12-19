@@ -4,6 +4,12 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [3.4.4] – 2026-12-19
+
+### Changed – Design Alpha: list of copied files instead of the spinner
+- **Design Alpha Setup – live file list:** on the Installing page the Design Alpha Setup now shows every file it has just copied, in a list that scrolls along, with a counter (*123 files copied*). The circling comet is gone. The normal Setup is unchanged.
+- **Tests:** Setup tests updated, 492 in total.
+
 ## [3.4.2] – 2026-12-19
 
 ### Changed – Smarter Setup, optional new look

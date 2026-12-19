@@ -4,6 +4,11 @@
 
 Entrambi i programmi condividono lo stesso numero di versione e vengono pubblicati insieme. Una versione assente qui non contiene modifiche a questo programma.
 
+## [3.4.4] – 2026-12-19
+
+### Modificato – Design Alpha: elenco dei file copiati al posto dell'animazione
+- **Setup Design Alpha – elenco file in tempo reale:** nella pagina di installazione il Setup Design Alpha mostra ora ogni file appena copiato, in un elenco che scorre da solo, con un contatore (*123 file copiati*). La cometa rotante è sparita. Il Setup normale non cambia.
+
 ## [3.4.2] – 2026-12-19
 
 ### Modificato – Setup più furbo, nuovo look opzionale
