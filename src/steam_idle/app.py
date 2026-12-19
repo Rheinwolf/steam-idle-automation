@@ -27,7 +27,7 @@ if __package__ in (None, ""):
 from . import __version__, config as cfg
 from .achievement_view import (RESULTS_OK, apply_percentages, fetch_global_percentages, format_unlock_time,
                                plan_changes, run_worker, summary)
-from .cleanup import cleanup_steam_leftovers, restart_steam
+from .cleanup import cleanup_steam_leftovers, restart_steam, steam_is_running
 from .config import (ACH_ORDER_MODES, ACH_ORDER_PROGRESS, ACH_ORDER_RANDOM, FREE_WINDOW_LIMIT_MAX, PT_ORDER_LEAST_LEFT,
                      PT_ORDER_MODES,
                      PT_ORDER_RANDOM, ROOT, STEAM_PARALLEL_LIMIT, normalize_playtime_order,
@@ -72,7 +72,7 @@ from .scheduler import (MODE_ACHIEVEMENTS, MODE_IDLE, SKIP_DONE, SKIP_EXCLUDED, 
 from .steam_login import capture_steam_login, clear_login_profile, refresh_steam_cookies_headless
 from .steamworks import SteamworksError, find_dll
 from .virtual_table import VirtualTable
-from . import card_farming, collections_tidy, free_watch, play_detect, key_redeem, license_cleanup, price_target, purchase_result, qrcodegen, refund_guard, remote_server, remote_tls, savegames, stats_dashboard, storage, updater, wishlist
+from . import autostart, card_farming, collections_tidy, free_watch, play_detect, key_redeem, license_cleanup, price_target, purchase_result, qrcodegen, refund_guard, remote_server, remote_tls, savegames, stats_dashboard, storage, updater, wishlist
 
 # Emergency brake for silent session renewals inside the Free Packages pipeline
 RENEW_BRAKE_MAX = 3
@@ -507,6 +507,7 @@ class App:
             self.root.after(4000, lambda: self.on_check_updates(manual=False))
         if self.settings.remote_enabled:
             self.root.after(300, self._remote_start)
+        self._autostart_begin()
 
     # -- layout --------------------------------------------------------------
     def _build(self) -> None:
@@ -1221,6 +1222,23 @@ class App:
         refund_row.grid(row=11, column=0, columnspan=3, sticky="w", pady=(8, 2))
         ttk.Label(extras, text=t("refund_guard_hint"), style="Muted.TLabel",
                   wraplength=820, justify="left").grid(row=12, column=0, columnspan=3, sticky="w", pady=(0, 2))
+        # L: start with Windows/macOS/Linux and carry on idling after a restart
+        auto_row = ttk.Frame(extras)
+        self.vars["autostart"] = tk.BooleanVar(value=autostart.is_enabled())
+        ttk.Checkbutton(auto_row, text=t("autostart"), variable=self.vars["autostart"]).pack(side="left")
+        self.vars["autostart_resume"] = tk.BooleanVar(value=s.autostart_resume)
+        ttk.Checkbutton(auto_row, text=t("autostart_resume"), variable=self.vars["autostart_resume"]
+                        ).pack(side="left", padx=(12, 0))
+        self.vars["autostart_minimized"] = tk.BooleanVar(value=s.autostart_minimized)
+        ttk.Checkbutton(auto_row, text=t("autostart_minimized"), variable=self.vars["autostart_minimized"]
+                        ).pack(side="left", padx=(12, 0))
+        self.vars["autostart_delay"] = tk.StringVar(value=str(s.autostart_delay))
+        ttk.Spinbox(auto_row, from_=0, to=900, increment=15, width=5, textvariable=self.vars["autostart_delay"]
+                    ).pack(side="left", padx=(12, 2))
+        ttk.Label(auto_row, text=t("autostart_delay")).pack(side="left")
+        auto_row.grid(row=13, column=0, columnspan=3, sticky="w", pady=(8, 2))
+        ttk.Label(extras, text=t("autostart_hint"), style="Muted.TLabel",
+                  wraplength=820, justify="left").grid(row=14, column=0, columnspan=3, sticky="w", pady=(0, 2))
 
         # Group 4: Free Packages – Steam web session (Mini-Browser one-click login + optional manual fields)
         sess_grp = group(4, "free_group_session")
@@ -2802,6 +2820,7 @@ class App:
             return {"ok": True, "message": t("remote_msg_pt_started")}
         if action == "playtime_stop":
             sched = self.playtime_scheduler
+            autostart.mark_stopped("playtime")
             if sched is not None:
                 self._append(t("stopping_playtime"))
                 threading.Thread(target=sched.stop, daemon=True).start()
@@ -2818,6 +2837,7 @@ class App:
             return {"ok": True, "message": t("remote_msg_ach_started")}
         if action == "achievements_stop":
             sched = self.ach_scheduler
+            autostart.mark_stopped("achievements")
             if sched is not None:
                 self._append(t("stopping_ach"))
                 threading.Thread(target=sched.stop, daemon=True).start()
@@ -3279,6 +3299,7 @@ class App:
         s.unlock_achievements = False
         s.cleanup_steam_leftovers = bool(self.vars["cleanup_steam_leftovers"].get())
         s.check_updates = bool(self.vars["check_updates"].get())
+        self._sync_autostart_vars_to_settings()
         self._sync_refund_vars_to_settings()
         s.debug_log_level = normalize_log_level(self._selected_debug_level())
         self._sync_free_vars_to_settings()
@@ -4386,6 +4407,7 @@ class App:
             self.status.set(self.t("ach_nothing"))
             return
         self._set_view_mode("achievements")
+        autostart.mark_running("achievements")
         self._ach_was_standby = not sel.todo
         if sel.todo:
             self._append(self.t("ach_started", todo=len(sel.todo), parallel=self.settings.achievements_max_parallel,
@@ -4407,6 +4429,7 @@ class App:
             self.status.set(self.t("nothing"))
             return
         self._set_view_mode("playtime")
+        autostart.mark_running("playtime")
         self._playtime_was_standby = not sel.todo
         s = self.settings
         if not sel.todo:
@@ -4470,6 +4493,7 @@ class App:
                 return
             self._append(self.t("stopping_ach"))
             self.status.set(self.t("stopping_ach"))
+            autostart.mark_stopped("achievements")
             self.btn["stop"].state(["disabled"])
             threading.Thread(target=sched.stop, daemon=True).start()
             return
@@ -4478,6 +4502,7 @@ class App:
             return
         self._append(self.t("stopping_playtime"))
         self.status.set(self.t("stopping_playtime"))
+        autostart.mark_stopped("playtime")
         self.btn["stop"].state(["disabled"])
         threading.Thread(target=sched.stop, daemon=True).start()
 
@@ -4947,6 +4972,73 @@ class App:
             pass
         self._update_free_filter_summary()
         self._render_free_table(force=True)
+
+    # -- Autostart and resume after a restart (L) -----------------------------
+    def _sync_autostart_vars_to_settings(self) -> None:
+        s = self.settings
+        if "autostart" not in self.vars:
+            return
+        s.autostart_resume = bool(self.vars["autostart_resume"].get())
+        s.autostart_minimized = bool(self.vars["autostart_minimized"].get())
+        try:
+            s.autostart_delay = max(0, min(int(str(self.vars["autostart_delay"].get()).strip()), 900))
+        except ValueError:
+            pass
+        want = bool(self.vars["autostart"].get())
+        s.autostart = want
+        if want == autostart.is_enabled():
+            return
+        try:
+            autostart.set_enabled(want)
+            self._append(self.t("autostart_on" if want else "autostart_off"))
+            if want:
+                dlog_info("autostart", f"sign-in entry: {autostart.describe()}")
+        except OSError as exc:
+            self._append(self.t("autostart_failed", error=str(exc)))
+
+    def _autostart_begin(self) -> None:
+        """Started by the system at sign-in: minimize, wait for Steam, resume what ran before."""
+        if not autostart.started_by_autostart():
+            return
+        s = self.settings
+        if s.autostart_minimized:
+            self.root.after(500, self.root.iconify)
+        modes = autostart.resume_modes() if s.autostart_resume else []
+        if not modes:
+            return
+        self._append(self.t("autostart_waiting", delay=s.autostart_delay))
+        self.status.set(self.t("autostart_waiting", delay=s.autostart_delay))
+        state = {"started": time.time(), "steam": None}
+
+        def check() -> None:
+            if getattr(self, "_closing", False):
+                return
+            now = time.time()
+            if state["steam"] is None and steam_is_running():
+                state["steam"] = now
+            step = autostart.resume_ready(now, state["started"], state["steam"], s.autostart_delay)
+            if step == "wait":
+                self.root.after(5000, check)
+                return
+            if step == "give_up":
+                self._append(self.t("autostart_no_steam"))
+                return
+            self._autostart_resume(modes)
+
+        self.root.after(1000, check)
+
+    def _autostart_resume(self, modes: list[str]) -> None:
+        dll = self._dll()
+        if dll is None:
+            return
+        names = ", ".join(self.t("autostart_mode_" + m) for m in modes)
+        self._append(self.t("autostart_resumed", modes=names))
+        self.status.set(self.t("autostart_resumed", modes=names))
+        if "playtime" in modes and self.playtime_scheduler is None:
+            self._load_library(lambda games: self._start_run(games, dll), force=True)
+        if "achievements" in modes and self.ach_scheduler is None:
+            self._load_library(lambda games: self._start_achievements(games, dll), force=True,
+                               include_achievements=True)
 
     # -- Pause while you play yourself (#16) ----------------------------------
     def _idle_runners(self) -> list:
@@ -7677,6 +7769,7 @@ class App:
         s.unlock_achievements = False
         s.cleanup_steam_leftovers = bool(self.vars["cleanup_steam_leftovers"].get())
         s.check_updates = bool(self.vars["check_updates"].get())
+        self._sync_autostart_vars_to_settings()
         self._sync_refund_vars_to_settings()
         s.debug_log_level = normalize_log_level(self._selected_debug_level())
         self._sync_free_vars_to_settings()
