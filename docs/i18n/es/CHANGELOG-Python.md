@@ -4,6 +4,24 @@
 
 Ambos programas comparten un mismo número de versión y se publican juntos. Una versión que falta aquí no contiene cambios en este programa.
 
+## [3.2.6] – 2026-12-19
+
+### Seguridad – Certificados de bibliotecas probadas
+- **Se acabó la criptografía propia:** la clave y el certificado del control remoto móvil los crea ahora el paquete `cryptography` (OpenSSL) en lugar de nuestros propios cálculos de curva.
+- **Para ti no cambia nada:** mismos archivos, los móviles emparejados siguen funcionando, la huella solo cambia cuando toca un certificado nuevo de todos modos.
+- **Ejecutar desde el código:** `start.bat` / `start.sh` instalan `cryptography` si falta; sin él, el control remoto funciona sin cifrado y lo indica en el registro.
+- **Pruebas:** pruebas de certificado reescritas (comprobadas con OpenSSL), 376 en total.
+
+## [3.2.5] – 2026-12-19
+
+### Cambiado – Estimación de tiempo más inteligente (ETA)
+- **Free Packages por etapas:** la estimación divide la lista abierta en reclamaciones esperadas y saltos rápidos (aprendidos de tus ejecuciones) y parte del límite real de Steam de unas 30 licencias cada 90 minutos (≈ 20 por hora) en lugar del ajuste del contador de la app. Después usa tu velocidad medida; los días recientes cuentan más.
+- **Ritmo diario:** el programa aprende en qué horas funciona de verdad. La hora de fin es ahora una fecha real del calendario en vez de «si el PC nunca duerme».
+- **Explicado al pasar el ratón:** señala una tarjeta ETA para ver cada etapa: paquetes abiertos, reclamaciones y saltos esperados, velocidad medida, tiempo puro, tu ritmo y un rango realista.
+- **Tiempo de juego y logros:** mientras Free Packages funciona, la tarjeta muestra también el tiempo contando los juegos que aún llegarán. Los logros aprenden el tiempo de arranque y los segundos por logro (un diminuto modelo lineal: una neurona artificial).
+- **Archivo de aprendizaje compartido:** ambos programas leen y escriben el mismo `eta_stats.json` (versión 2) y conservan los datos del otro.
+- **Pruebas:** 5 pruebas nuevas, 376 en total.
+
 ## [3.2.4] – 2026-12-19
 
 ### Añadido – Orden opcional de la biblioteca, limpieza de licencias gratuitas más lista

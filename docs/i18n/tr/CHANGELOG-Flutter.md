@@ -4,6 +4,23 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [3.2.6] – 2026-12-19
+
+### Güvenlik – Kanıtlanmış kütüphanelerden sertifikalar
+- **Artık kendi kriptografimiz yok:** telefon kumandasının anahtarı ve imzası artık kendi eğri hesaplarımız yerine `pointycastle` tarafından oluşturuluyor. Sertifika da daha katı (imza algoritmasında boş alan yok), böylece katı TLS kütüphaneleri bile kabul ediyor.
+- **Sizin için hiçbir şey değişmiyor:** aynı dosyalar, eşleşmiş telefonlar çalışmaya devam ediyor, parmak izi yalnızca zaten yeni bir sertifika zamanı geldiğinde değişiyor.
+- **Testler:** sertifika testleri yeniden yazıldı (OpenSSL ile denetlendi), toplam 152.
+
+## [3.2.5] – 2026-12-19
+
+### Değiştirildi – Daha akıllı süre tahmini (ETA)
+- **Aşamalı Free Packages:** saatte 45'lik sabit tahminin yerini alır. Beklenen alımları ve hızlı atlamaları ayırır, Steam'in gerçek sınırından (≈ saatte 20) başlar, sonra ölçülen hızınızı kullanır.
+- **Günlük ritim:** uygulamanın hangi saatlerde gerçekten çalıştığını öğrenir; bitiş gerçek bir tarihtir.
+- **Üzerine gelince açıklama:** her aşamayı, saf süreyi ve gerçekçi aralığı görmek için bir ETA kartının üzerine gelin.
+- **Oyun süresi ve başarımlar:** Free Packages sırasında kartlar, henüz gelecek oyunlar dahil süreyi de gösterir. Başarımlar açılış süresini ve başarım başına saniyeyi öğrenir (tek bir yapay nöron).
+- **Ortak öğrenme dosyası:** Python programıyla aynı `eta_stats.json` (sürüm 2); atlamalar ve çalışma süresi birkaç saniyede bir kaydedilir.
+- **Testler:** 6 yeni test, toplam 152.
+
 ## [3.2.4] – 2026-12-19
 
 ### Eklendi – İsteğe bağlı kütüphane düzenleme, daha akıllı ücretsiz lisans temizliği

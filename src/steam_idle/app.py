@@ -41,7 +41,7 @@ from .debug_log import (LOG_ALL, LOG_IMPORTANT, LOG_LEVELS, LOG_OFF, LVL_DEBUG, 
 from .store_userdata import (PRE_BASE_GAME, PRE_UNAVAILABLE, AppDetailsCache, UserData,
                              USERDATA_TTL_SECONDS, cost_filter_reason, fetch_appdetails, fetch_userdata,
                              list_filter_reason, precheck_reason)
-from .eta import (CONF_EXACT, EtaEstimate, EtaStats, estimate_achievements_eta, estimate_free_eta,
+from .eta import (CONF_EXACT, EtaEstimate, EtaStats, FreeInflow, estimate_achievements_eta, estimate_free_eta,
                   estimate_playtime_eta, estimate_scan_eta, format_eta_duration, format_eta_finish,
                   load_eta_stats, save_eta_stats)
 from .freepackages import (CLAIM_AUTH_ERROR, CLAIM_CHECKING, CLAIM_CLAIMING, CLAIM_ERROR, CLAIM_OK,
@@ -463,6 +463,11 @@ class App:
         self._free_eta_last_save = time.monotonic()
         self._free_scan_started_at = 0.0
         self._free_last_open_count = 0
+        self._free_open_ach_share = 1.0
+        self._free_open_avg_ach = 12.0
+        self._free_last_eta: Optional[EtaEstimate] = None
+        self._activity_last_tick: Optional[float] = None
+        self._eta_tip_texts: dict[str, str] = {"main": "", "free": ""}
         self._free_cache: FreePackageCache = load_free_cache(cfg.FREE_CACHE_FILE)
         self._free_imported_subids: list[int] = []
         self._free_catalog_items: list[FreeItem] = []
@@ -611,7 +616,9 @@ class App:
             self.card_vars[key] = tk.StringVar(value="–")
             ttk.Label(card, textvariable=self.card_vars[key], style="CardValue.TLabel").pack(anchor="w")
             if key == "card_remaining":
-                ttk.Label(card, textvariable=self.card_eta_sub, style="CardSub.TLabel").pack(anchor="w")
+                sub_lbl = ttk.Label(card, textvariable=self.card_eta_sub, style="CardSub.TLabel")
+                sub_lbl.pack(anchor="w")
+                self._attach_eta_tip([card, sub_lbl, *card.winfo_children()], "main")
 
         overall = ttk.Frame(lib)
         overall.pack(fill="x", pady=(14, 6))
@@ -780,6 +787,8 @@ class App:
                 self.free_skipped_link_lbl = lbl_sub
             else:
                 ttk.Label(card, textvariable=self.free_card_subs[key], style="MiniCardSub.TLabel").pack(anchor="w")
+            if key == "free_card_eta":
+                self._attach_eta_tip([card, *card.winfo_children()], "free")
         # Keep alias so existing updates to skipped count display cleanly under the Added card
         self.free_card_vars["free_card_skipped"] = self.free_card_subs["free_card_claimed"]
         self._refresh_skipped_card_count()
@@ -1607,10 +1616,83 @@ class App:
             self.free_card_subs["free_card_eta"].set("")
             return
         with self._eta_lock:
-            est = estimate_free_eta(remaining_open, self.settings, self.eta_stats)
+            est = estimate_free_eta(remaining_open, self.settings, self.eta_stats,
+                                    running_now=self.pipeline_active)
+        self._free_last_eta = est
         val, sub = self._format_eta_card(est)
         self.free_card_vars["free_card_eta"].set(val)
         self.free_card_subs["free_card_eta"].set(sub)
+        self._eta_tip_texts["free"] = self._free_eta_explain(est)
+
+    def _free_inflow(self) -> Optional[FreeInflow]:
+        """Games the running Free Packages pipeline will still hand to Playtime/Achievements."""
+        est = self._free_last_eta
+        if not self.pipeline_active or est is None or est.done or not est.stages:
+            return None
+        claims = float(est.stages.get("claims", 0.0))
+        rate = float(est.rate_per_hour or 0.0)
+        if claims < 1 or rate <= 0:
+            return None
+        return FreeInflow(count=claims, rate_per_hour=rate, ach_share=self._free_open_ach_share,
+                          avg_achievements=self._free_open_avg_ach)
+
+    def _free_eta_explain(self, est: EtaEstimate) -> str:
+        """Plain-language breakdown of every stage, shown when hovering the ETA card."""
+        t = self.t
+        if est.done or not est.stages:
+            return ""
+        st = est.stages
+        lines = [t("eta_tip_title"),
+                 t("eta_tip_open", open=f"{int(st['open']):,}"),
+                 t("eta_tip_mix", claims=f"{int(round(st['claims'])):,}", skips=f"{int(round(st['skips'])):,}",
+                   pct=f"{st['skip_share'] * 100:.1f}"),
+                 t("eta_tip_rate", steam=f"{st['steam_rate']:.0f}", rate=f"{st['claim_rate']:.1f}",
+                   hours=f"{st['obs_hours']:.0f}"),
+                 t("eta_tip_skip", sec=f"{st['skip_sec']:.1f}")]
+        if est.work_seconds is not None:
+            lines.append(t("eta_tip_work", dur=format_eta_duration(t, est.work_seconds)))
+        lines.extend(self._eta_tip_common(est))
+        return "\n".join(lines)
+
+    def _eta_tip_common(self, est: EtaEstimate) -> list[str]:
+        t = self.t
+        lines = []
+        if est.uptime is not None:
+            lines.append(t("eta_tip_rhythm", pct=f"{est.uptime * 100:.0f}",
+                           dur=format_eta_duration(t, est.remaining_seconds)))
+        else:
+            lines.append(t("eta_tip_no_rhythm"))
+        if est.low_seconds is not None and est.high_seconds is not None:
+            lines.append(t("eta_tip_range", low=format_eta_duration(t, est.low_seconds),
+                           high=format_eta_duration(t, est.high_seconds)))
+        if est.inflow_seconds is not None:
+            lines.append(t("eta_tip_inflow", dur=format_eta_duration(t, est.inflow_seconds)))
+        return lines
+
+    def _attach_eta_tip(self, widgets, which: str) -> None:
+        """Hover a card -> small dark popup that explains how its ETA is calculated."""
+        state = {"win": None}
+
+        def show(event) -> None:
+            text = self._eta_tip_texts.get(which) or ""
+            if not text or state["win"] is not None:
+                return
+            win = tk.Toplevel(self.root)
+            win.wm_overrideredirect(True)
+            win.configure(bg="#3d4450")
+            tk.Label(win, text=text, justify="left", bg="#1b2838", fg="#c7d5e0",
+                     font=("Segoe UI", 9), padx=10, pady=8).pack(padx=1, pady=1)
+            win.wm_geometry(f"+{event.x_root + 14}+{event.y_root + 14}")
+            state["win"] = win
+
+        def hide(_event=None) -> None:
+            if state["win"] is not None:
+                state["win"].destroy()
+                state["win"] = None
+
+        for w in widgets:
+            w.bind("<Enter>", show, add="+")
+            w.bind("<Leave>", hide, add="+")
 
     def _render(self, snap: Optional[Snapshot] = None) -> None:
         t = self.t
@@ -1645,17 +1727,31 @@ class App:
                 eta_sub = t("standby_manual_hint")
         else:
             with self._eta_lock:
+                inflow = self._free_inflow()
                 if is_ach_view:
                     eta = estimate_achievements_eta(
                         self.games, self.ach_done, self.settings, snap if active else None,
-                        active, self.eta_stats, effective_parallel=eff_parallel,
+                        active, self.eta_stats, effective_parallel=eff_parallel, inflow=inflow,
                     )
                 else:
                     eta = estimate_playtime_eta(
                         self.games, self.done, self.settings, snap if active else None,
-                        active, self.eta_stats, effective_parallel=eff_parallel,
+                        active, self.eta_stats, effective_parallel=eff_parallel, inflow=inflow,
                     )
             eta_val, eta_sub = self._format_eta_card(eta)
+            if eta.inflow_seconds is not None:
+                eta_sub += "\n" + t("eta_sub_inflow", dur=format_eta_duration(t, eta.inflow_seconds))
+            tip = [t("eta_tip_title_ach" if is_ach_view else "eta_tip_title_pt")]
+            if eta.stages:
+                if is_ach_view:
+                    tip.append(t("eta_tip_ach_model", per_game=f"{eta.stages['per_game']:.1f}",
+                                 per_ach=f"{eta.stages['per_ach']:.2f}"))
+                tip.append(t("eta_tip_slots", games=f"{eta.stages['games']:,}", slots=eta.stages["slots"]))
+            if eta.work_seconds is not None:
+                tip.append(t("eta_tip_work", dur=format_eta_duration(t, eta.work_seconds)))
+            if not eta.done and not eta.endless:
+                tip.extend(self._eta_tip_common(eta))
+            self._eta_tip_texts["main"] = "\n".join(tip) if len(tip) > 1 else ""
         self.card_vars["card_remaining"].set(eta_val)
         self.card_eta_sub.set(eta_sub)
 
@@ -2215,6 +2311,17 @@ class App:
         self._maybe_run_free_watch()
         self._maybe_run_wishlist_check()
 
+        # Learn when the app is actually working (any mode) -> daily rhythm for wall-clock ETAs
+        any_active = (self.playtime_scheduler is not None or self.ach_scheduler is not None
+                      or self.pipeline_active or self.card_farmer is not None)
+        if any_active:
+            if self._activity_last_tick is not None:
+                with self._eta_lock:
+                    self.eta_stats.record_activity(max(0.0, min(10.0, now - self._activity_last_tick)))
+            self._activity_last_tick = now
+        else:
+            self._activity_last_tick = None
+
         # Accumulate real wall-clock Free Packages runtime (including cooldown & pipeline) for rhythm ETA
         if self.pipeline_active:
             if self._free_eta_last_tick is not None:
@@ -2421,7 +2528,7 @@ class App:
         try:
             info = remote_tls.CertStore(cfg.DATA_DIR).ensure(s.remote_cert_renew, s.remote_cert_every,
                                                             s.remote_cert_unit, starting=starting)
-        except OSError as exc:
+        except (OSError, RuntimeError) as exc:  # RuntimeError: 'cryptography' is not installed
             self._append(self.t("remote_tls_failed", error=exc), level=LVL_WARN, component="remote")
             return None
         if info.renewed:
@@ -6230,6 +6337,12 @@ class App:
             key_fn=lambda e: e[0].key,
             reset_scroll=reset_scroll,
         )
+
+        known_ach = [e[0].achievements for e in pending_entries if e[0].achievements is not None]
+        if known_ach:
+            with_ach = [a for a in known_ach if a > 0]
+            self._free_open_ach_share = len(with_ach) / len(known_ach)
+            self._free_open_avg_ach = (sum(with_ach) / len(with_ach)) if with_ach else 12.0
 
         # Overall progress across ALL packages (no artificial X / 50 batch cap!)
         grand_total = max(total_matches + len(imported), total_done + total_open)

@@ -4,6 +4,23 @@
 
 Ambos programas comparten un mismo número de versión y se publican juntos. Una versión que falta aquí no contiene cambios en este programa.
 
+## [3.2.6] – 2026-12-19
+
+### Seguridad – Certificados de bibliotecas probadas
+- **Se acabó la criptografía propia:** la clave y la firma del control remoto móvil las crea ahora `pointycastle` en lugar de nuestros propios cálculos de curva. El certificado también es más estricto (sin campo vacío en el algoritmo de firma), así que hasta las bibliotecas TLS estrictas lo aceptan.
+- **Para ti no cambia nada:** mismos archivos, los móviles emparejados siguen funcionando, la huella solo cambia cuando toca un certificado nuevo de todos modos.
+- **Pruebas:** pruebas de certificado reescritas (comprobadas con OpenSSL), 152 en total.
+
+## [3.2.5] – 2026-12-19
+
+### Cambiado – Estimación de tiempo más inteligente (ETA)
+- **Free Packages por etapas:** sustituye la suposición fija de 45 por hora. Separa reclamaciones esperadas y saltos rápidos, parte del límite real de Steam (≈ 20 por hora) y luego usa tu velocidad medida.
+- **Ritmo diario:** aprende en qué horas funciona de verdad la app; la hora de fin es una fecha real.
+- **Explicado al pasar el ratón:** pasa sobre una tarjeta ETA para ver cada etapa, el tiempo puro y un rango realista.
+- **Tiempo de juego y logros:** con Free Packages en marcha, las tarjetas muestran también el tiempo con los juegos que aún llegarán. Los logros aprenden arranque y segundos por logro (una neurona artificial).
+- **Archivo de aprendizaje compartido:** el mismo `eta_stats.json` (versión 2) que el programa Python; saltos y tiempo se registran cada pocos segundos.
+- **Pruebas:** 6 pruebas nuevas, 152 en total.
+
 ## [3.2.4] – 2026-12-19
 
 ### Añadido – Orden opcional de la biblioteca, limpieza de licencias gratuitas más lista

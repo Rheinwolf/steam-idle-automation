@@ -4,6 +4,24 @@
 
 Beide programma's delen één versienummer en verschijnen in dezelfde release. Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [3.2.6] – 2026-12-19
+
+### Beveiliging – Certificaten uit beproefde bibliotheken
+- **Geen eigen cryptografie meer:** sleutel en certificaat van de telefoonbediening maakt nu het pakket `cryptography` (OpenSSL) in plaats van onze eigen curve-berekening.
+- **Voor jou verandert er niets:** dezelfde bestanden, gekoppelde telefoons blijven werken, de vingerafdruk verandert alleen als er toch een nieuw certificaat aan de beurt is.
+- **Starten vanuit de broncode:** `start.bat` / `start.sh` installeren `cryptography` zelf als het ontbreekt; zonder werkt de bediening onversleuteld en meldt dat in het logboek.
+- **Tests:** certificaattests herschreven (gecontroleerd met OpenSSL), 376 in totaal.
+
+## [3.2.5] – 2026-12-19
+
+### Gewijzigd – Slimmere tijdschatting (ETA)
+- **Free Packages in stappen:** de schatting splitst de open lijst in verwachte claims en snelle overslagen (geleerd van je runs) en begint bij Steams echte limiet van ongeveer 30 licenties per 90 minuten (≈ 20 per uur) in plaats van de eigen tellerinstelling. Daarna neemt je gemeten tempo het over; recente dagen tellen zwaarder.
+- **Dagritme:** het programma leert op welke uren het echt draait. De eindtijd is nu een echte kalenderdatum in plaats van „als de pc nooit slaapt”.
+- **Uitleg bij aanwijzen:** wijs een ETA-kaart aan om elke stap te zien: open pakketten, verwachte claims en overslagen, gemeten tempo, pure looptijd, je ritme en een realistische marge.
+- **Speeltijd & prestaties:** terwijl Free Packages draait, toont de kaart ook de tijd inclusief de games die nog binnenkomen. Prestaties leren de opstarttijd en de seconden per prestatie (een piepklein lineair model – één kunstmatig neuron).
+- **Gedeeld leerbestand:** beide programma's lezen en schrijven hetzelfde `eta_stats.json` (versie 2) en bewaren elkaars gegevens.
+- **Tests:** 5 nieuwe tests, 376 in totaal.
+
 ## [3.2.4] – 2026-12-19
 
 ### Toegevoegd – Optioneel bibliotheek opruimen, slimmer opruimen van gratis licenties

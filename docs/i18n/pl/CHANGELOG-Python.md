@@ -4,6 +4,24 @@
 
 Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [3.2.6] – 2026-12-19
+
+### Bezpieczeństwo – Certyfikaty ze sprawdzonych bibliotek
+- **Koniec z własną kryptografią:** klucz i certyfikat pilota w telefonie tworzy teraz pakiet `cryptography` (OpenSSL) zamiast naszych własnych obliczeń na krzywej.
+- **Dla Ciebie nic się nie zmienia:** te same pliki, sparowane telefony działają dalej, odcisk zmienia się tylko wtedy, gdy i tak przypada nowy certyfikat.
+- **Uruchamianie ze źródeł:** `start.bat` / `start.sh` same instalują `cryptography`, jeśli go brakuje; bez niego pilot działa bez szyfrowania i zgłasza to w dzienniku.
+- **Testy:** testy certyfikatów napisane od nowa (sprawdzone OpenSSL), łącznie 376.
+
+## [3.2.5] – 2026-12-19
+
+### Zmieniono – Mądrzejsze szacowanie czasu (ETA)
+- **Free Packages etapami:** szacunek dzieli otwartą listę na spodziewane odebrania i szybkie pominięcia (wyuczone z twoich przebiegów) i startuje od prawdziwego limitu Steam, około 30 licencji na 90 minut (≈ 20 na godzinę), zamiast od ustawienia licznika aplikacji. Potem przejmuje twoje zmierzone tempo; ostatnie dni liczą się bardziej.
+- **Rytm dnia:** program uczy się, w których godzinach naprawdę działa. Czas zakończenia to teraz prawdziwa data w kalendarzu zamiast „gdyby PC nigdy nie spał”.
+- **Wyjaśnienie po najechaniu:** wskaż kafelek ETA, aby zobaczyć każdy etap: otwarte pakiety, spodziewane odebrania i pominięcia, zmierzone tempo, czysty czas pracy, twój rytm i realistyczny zakres.
+- **Czas gry i osiągnięcia:** gdy działa Free Packages, kafelek pokazuje też czas z grami, które jeszcze dojdą. Osiągnięcia uczą się czasu startu i sekund na osiągnięcie (malutki model liniowy – jeden sztuczny neuron).
+- **Wspólny plik nauki:** oba programy czytają i zapisują ten sam `eta_stats.json` (wersja 2) i zachowują dane drugiego.
+- **Testy:** 5 nowych testów, łącznie 376.
+
 ## [3.2.4] – 2026-12-19
 
 ### Dodano – Opcjonalne porządkowanie biblioteki, sprytniejsze usuwanie darmowych licencji
