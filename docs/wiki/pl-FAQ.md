@@ -1,22 +1,45 @@
-# FAQ – częste pytania
+# FAQ i rozwiązywanie problemów
 
-**Czy to dozwolone?**
-Używaj tylko na własnym koncie. Idlowanie może być sprzeczne z duchem zasad Steam. Nigdy z grami wieloosobowymi lub z anty-cheatem – są domyślnie wykluczone.
+## Pytania
 
-**Czy potrzebuję hasła do Steam?**
-Nie. Program korzysta z już uruchomionego klienta Steam. Free Packages używa ciasteczek logowania z przeglądarki, w Windows zapisanych w Menedżerze poświadczeń.
+**Czy mogę dostać bana?**
+Dla Steam idle to to samo, co gra działająca w tle. VAC od Valve dotyczy oszukiwania w multiplayerze – dlatego gry z anty-cheatem są domyślnie wykluczone. Odblokowywanie osiągnięć może łamać zasady niektórych gier. Tylko z własnym kontem, na własne ryzyko.
 
-**Dlaczego Steam przestaje przyjmować darmowe pakiety?**
-Steam pozwala na około 30 darmowych licencji na 90 minut. Program sam czeka i potem kontynuuje.
+**Czy gra musi być zainstalowana?**
+Nie. Przydaje się tylko *jedna* zainstalowana gra, bo pożyczany jest jej `steam_api64.dll` – a od 3.1.7 nawet to nie jest potrzebne (`steamclient64.dll` od Steam).
 
-**Gra pokazuje więcej godzin niż mój cel.**
-Steam aktualizuje swoją liczbę z opóźnieniem. Program zatrzymuje każdą grę zaraz po osiągnięciu celu.
+**Czy mogę w tym czasie normalnie grać?**
+Tak. Od 3.1.6 idle wstrzymuje się, gdy sam grasz. Znajomi mogą widzieć idlowaną grę jako „w grze”.
 
-**Ile gier jednocześnie?**
-Do 30 (limit Steam to 32), do ustawienia w ustawieniach.
+**Dlaczego 30 gier, a nie więcej?**
+Steam pozwala na 32 jednocześnie na konto. 30 zostawia ci zapas.
 
-**Gdzie są moje ustawienia i logi?**
-W `Dokumenty/Steam Idle Automation` (`config.json`, `steam_idle.log`).
+**Czy komputer musi być włączony?**
+Tak, czas liczy się tylko, gdy program działa. Zatrzymuj i wznawiaj, kiedy chcesz – postęp jest zapisywany.
+
+**Python czy Flutter?**
+Te same funkcje. Flutter wygląda nowocześniej (tylko Windows); Python działa też na macOS i Linuksie. Ustawienia są wspólne, więc możesz się przełączać.
 
 **Znalazłem błąd / problem z bezpieczeństwem.**
 Błędy: otwórz [issue](https://github.com/Rheinwolf/steam-idle-automation/issues/new/choose). Problemy z bezpieczeństwem zgłaszaj prywatnie, zobacz [politykę bezpieczeństwa](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/i18n/pl/SECURITY.md).
+
+## Problemy
+
+| Problem | Rozwiązanie |
+|---|---|
+| Test nic nie pokazuje w Steam | Czy Steam działa i jesteś zalogowany? Ten sam użytkownik Windows? Zajrzyj do zakładki 📜 Dziennik. |
+| „Steam init failed” (kod 3) | Steam nie działa albo ta gra odmawia (niektóre gry). Zostaje pominięta. |
+| „Problem z DLL” (kod 2) | Nie znaleziono `steam_api64.dll` → ustaw `steam_library` na `steamclient` albo zainstaluj jakąś małą grę Steam. |
+| Tylko ~600 gier zamiast wszystkich | Zaktualizuj do 2.8.1+ (nowe fragmenty appinfo Steam). Dodaj klucz API dla pełnej dokładności. |
+| Za wysokie czasy gry | Tylko wyświetlanie – naprawione w 3.2.3. Liczba Steam jest poprawna. |
+| Free Packages: „rate limited” | Limit Steam (≈30 na 90 min). Program czeka sam. |
+| Free Packages: HTTP 403 | Pakiet zablokowany dla twojego konta/regionu; zostaje pominięty. Jeśli zawodzą *wszystkie*: zaloguj się ponownie. |
+| Okno logowania od razu się zamyka | Aktualizacja Edge/Chrome; spróbuj ponownie lub użyj innej przeglądarki. |
+| Telefon się nie łączy | Ta sama sieć Wi-Fi? Zapora zezwala? Pilot włączony? Właściwy adres (nie 127.0.0.1)? W drodze: Tailscale. |
+| Przeglądarka ostrzega o certyfikacie | Normalne (certyfikat własny). Kontynuuj raz. |
+| SmartScreen / antywirus ostrzega | Program nie jest podpisany. Pobieraj tylko z oficjalnej strony Releases. |
+| macOS: „aplikacja jest uszkodzona” | `xattr -cr /Applications/SteamIdleAutomation.app` |
+
+## Dzienniki
+
+Zakładka 📜 Dziennik → *Otwórz plik dziennika*. Ustaw poziom na *Wszystko* (`debug_log_level: all`), aby zobaczyć każdy krok. Sekrety są ukrywane automatycznie, więc możesz udostępniać fragmenty w [zgłoszeniu](https://github.com/Rheinwolf/steam-idle-automation/issues).
