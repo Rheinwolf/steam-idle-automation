@@ -4,7 +4,7 @@
 
 Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
-## [3.4.4] – 2026-12-19
+## [3.4.5] – 2026-12-19
 
 ### Naprawiono – Zapis odporny na awarie, oba programy jednocześnie
 - **Koniec z utraconymi lub w połowie zapisanymi plikami:** każdy plik danych (ustawienia, ukończone gry, historia darmowych pakietów, pamięci podręczne, certyfikat pilota …) jest zapisywany do pliku tymczasowego o unikalnej nazwie, sprawdzany i dopiero wtedy podmieniany. Awaria, zanik prądu czy pełny dysk zachowują poprzednią wersję.
@@ -15,7 +15,15 @@ Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. We
 - **Wydanie tylko przy zielonych testach:** wydanie powstaje dopiero po zaliczeniu wszystkich testów Pythona i Fluttera.
 - **Dokumentacja:** wstęp, baner i nagłówki README poprawione we wszystkich 17 językach; strona wiki *Dane i prywatność* wyjaśnia bezpieczny zapis.
 - **Pilot:** zbyt duże polecenia są odrzucane, zanim zostaną w całości odczytane – jak w programie w Pythonie.
-- **Testy:** 20 nowych testów (`safe_store_test.dart` z prawdziwą wymianą w obie strony z programem w Pythonie, `remote_limits_test.dart`), łącznie 201.
+- **Testy:** 20 nowych testów (`safe_store_test.dart` z prawdziwą wymianą w obie strony z programem w Pythonie, `remote_limits_test.dart`), łącznie 202.
+
+## [3.4.3] – 2026-12-19
+
+### Naprawiono – Wczesny dostęp nie był rozpoznawany, błędny cooldown
+- **Wczesny dostęp jest rozpoznawany:** 3.4.1 wciąż pisała „brak darmowego SubID” przy Idle Medieval Tavern. Powód: każda strona sklepu Steam zawiera regułę stylu wspominającą okno zakupu, nawet gdy strona żadnego nie ma, a sprawdzanie brało ją za okno zakupu. Teraz liczy się tylko prawdziwe okno zakupu, więc lista pokazuje *Wczesny dostęp bez opcji zakupu – nie jest już sprzedawany nowym graczom*. Gdy `/api/appdetails` nic nie wie o aplikacji (gry wycofane ze sklepu), czytana jest też sama strona sklepu zamiast „brak strony sklepu dla twojego konta”.
+- **Zamknięte playtesty:** Gridiron, NightSpawn i podobne strony oferują tylko *Poproś o dostęp* – lista pokazuje teraz *zamknięty playtest – tylko przez „Poproś o dostęp” na stronie sklepu*.
+- **O limicie decyduje Steam, nie nasz licznik:** własny licznik (ok. 30 na 90 minut) tylko szacuje limit Steam; ręczne dodawanie i druga aplikacja mogą go wyprzedzić (pokazywał 32/30, choć ręczne dodawanie wciąż działało). Gdy mówi „pełny”, następna paczka i tak jest próbowana: jeśli Steam ją przyjmie, od tej chwili decyduje Steam, aż sam zgłosi limit – dopiero wtedy zaczyna się cooldown.
+- **Testy:** łącznie 182.
 
 ## [3.4.2] – 2026-12-19
 

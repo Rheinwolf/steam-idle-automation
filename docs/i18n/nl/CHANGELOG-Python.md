@@ -4,7 +4,7 @@
 
 Beide programma's delen één versienummer en verschijnen in dezelfde release. Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
-## [3.4.4] – 2026-12-19
+## [3.4.5] – 2026-12-19
 
 ### Opgelost – Crashbestendig opslaan, beide programma's tegelijk
 - **Geen verloren of half geschreven bestanden meer:** elk gegevensbestand (instellingen, voltooide spellen, geschiedenis van gratis pakketten, caches, certificaat van de afstandsbediening …) wordt naar een tijdelijk bestand met unieke naam geschreven, gecontroleerd en pas dan omgewisseld. Een crash, stroomuitval of volle schijf laat de vorige versie staan.
@@ -14,7 +14,15 @@ Beide programma's delen één versienummer en verschijnen in dezelfde release. E
 - **Meer geheimen verborgen in het logboek:** token en koppelcode van de afstandsbediening en de IsThereAnyDeal-sleutel worden ook gemaskeerd.
 - **Release alleen met groene tests:** een release wordt pas gebouwd als alle Python- en Flutter-tests geslaagd zijn.
 - **Documentatie:** inleiding, banner en koppen van de README gecorrigeerd in alle 17 talen; de wikipagina *Gegevens en privacy* legt veilig opslaan uit.
-- **Tests:** 35 nieuwe tests (veilig opslaan, compatibiliteit van instellingen met het Flutter-programma via gedeelde testgegevens, interfaceteksten, Setup-AppIds), 527 in totaal.
+- **Tests:** 35 nieuwe tests (veilig opslaan, compatibiliteit van instellingen met het Flutter-programma via gedeelde testgegevens, interfaceteksten, Setup-AppIds), 535 in totaal.
+
+## [3.4.3] – 2026-12-19
+
+### Opgelost – Early Access werd niet herkend, een onterechte cooldown
+- **Early Access wordt nu herkend:** 3.4.1 schreef bij Idle Medieval Tavern nog "geen gratis SubID". De oorzaak: elke Steam-winkelpagina bevat een stijlregel die het koopvak noemt, ook als de pagina helemaal geen koopvak heeft, en de controle zag dat aan voor een koopvak. Nu telt alleen een echt koopvak, dus de lijst zegt *Early Access zonder koopoptie – wordt niet meer aan nieuwe spelers verkocht*. Als `/api/appdetails` niets over een app weet (uit de winkel gehaalde games), wordt ook de winkelpagina zelf gelezen in plaats van "geen winkelpagina voor je account".
+- **Gesloten playtests:** Gridiron, NightSpawn en soortgelijke pagina's bieden alleen *Toegang aanvragen* – de lijst zegt nu *gesloten playtest – alleen via "Toegang aanvragen" op de winkelpagina*.
+- **Steam beslist over de limiet, niet onze teller:** de eigen teller (ongeveer 30 per 90 minuten) schat Steams limiet alleen; handmatig toevoegen en de andere app kunnen hem laten voorlopen (hij toonde 32/30 terwijl handmatig toevoegen nog werkte). Zegt hij "vol", dan wordt het volgende pakket toch geprobeerd: accepteert Steam het, dan beslist Steam vanaf dan tot het zelf de limiet meldt – pas dan begint de cooldown.
+- **Tests:** 8 nieuwe tests (`test_store_page_reason_real.py`), 500 in totaal.
 
 ## [3.4.2] – 2026-12-19
 

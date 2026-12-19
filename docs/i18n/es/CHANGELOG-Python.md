@@ -4,7 +4,7 @@
 
 Ambos programas comparten un mismo número de versión y se publican juntos. Una versión que falta aquí no contiene cambios en este programa.
 
-## [3.4.4] – 2026-12-19
+## [3.4.5] – 2026-12-19
 
 ### Corregido – Guardado a prueba de fallos, ambos programas a la vez
 - **Se acabaron los archivos perdidos o a medio escribir:** cada archivo de datos (ajustes, juegos terminados, historial de paquetes gratis, cachés, certificado del mando a distancia …) se escribe en un archivo temporal con nombre único, se comprueba y solo entonces se reemplaza. Un fallo, un corte de luz o un disco lleno conservan la versión anterior.
@@ -14,7 +14,15 @@ Ambos programas comparten un mismo número de versión y se publican juntos. Una
 - **Más secretos ocultos en el registro:** el token y el código de emparejamiento del mando a distancia y la clave de IsThereAnyDeal también se enmascaran.
 - **Release solo con pruebas en verde:** una release solo se construye cuando todas las pruebas de Python y Flutter han pasado.
 - **Documentación:** introducción, banner y títulos del README corregidos en los 17 idiomas; la página wiki *Datos y privacidad* explica el guardado seguro.
-- **Pruebas:** 35 pruebas nuevas (guardado seguro, compatibilidad de ajustes con el programa Flutter mediante datos de prueba comunes, textos de la interfaz, AppId de los Setups), 527 en total.
+- **Pruebas:** 35 pruebas nuevas (guardado seguro, compatibilidad de ajustes con el programa Flutter mediante datos de prueba comunes, textos de la interfaz, AppId de los Setups), 535 en total.
+
+## [3.4.3] – 2026-12-19
+
+### Corregido – El acceso anticipado no se reconocía, un cooldown falso
+- **El acceso anticipado se reconoce:** la 3.4.1 aún escribía «sin SubID gratuito» para Idle Medieval Tavern. El motivo: cada página de la tienda de Steam lleva una regla de estilo que menciona la caja de compra, aunque la página no tenga ninguna, y la comprobación la tomaba por una. Ahora solo cuenta una caja de compra real, así que la lista dice *Acceso anticipado sin opción de compra – ya no se vende a jugadores nuevos*. Cuando `/api/appdetails` no sabe nada de una app (juegos retirados), también se lee la propia página de la tienda en vez de «sin página de tienda para tu cuenta».
+- **Playtests cerrados:** Gridiron, NightSpawn y páginas parecidas solo ofrecen *Solicitar acceso* – la lista dice ahora *playtest cerrado – solo mediante «Solicitar acceso» en la página de la tienda*.
+- **Steam decide el límite, no nuestro contador:** el contador propio (unos 30 cada 90 minutos) solo estima el límite de Steam; añadir a mano y la otra app pueden adelantarlo (mostraba 32/30 mientras añadir a mano seguía funcionando). Cuando dice «lleno», el siguiente paquete se intenta igualmente: si Steam lo acepta, Steam decide desde entonces hasta que informe del límite él mismo; solo entonces empieza el cooldown.
+- **Pruebas:** 8 pruebas nuevas (`test_store_page_reason_real.py`), 500 en total.
 
 ## [3.4.2] – 2026-12-19
 

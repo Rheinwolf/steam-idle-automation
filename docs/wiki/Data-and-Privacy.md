@@ -22,7 +22,7 @@ By default in **`Documents/Steam Idle Automation`** – shared by both programs 
 | `savegames/`, `collections_backup/` | backups |
 | `location.json` (per user) | which data folder is active |
 
-## Safe saving and recovery (3.4.4)
+## Safe saving and recovery (3.4.5)
 
 - Every file is first written to a temporary file with a unique name, checked, and only then swapped in. A crash, power cut or full disk leaves the previous version untouched.
 - Before each save, the last good version is kept as `<file>.bak` (one copy per file). If a file is damaged on start, the program restores it from `.bak` automatically, keeps the damaged one as `<file>.corrupt` and tells you so.

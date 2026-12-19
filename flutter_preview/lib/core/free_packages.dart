@@ -859,7 +859,12 @@ class FreePackagesService {
     if (html.isEmpty) return noFreeSubText;
     final low = html.toLowerCase();
     final early = low.contains('early_access_header') || low.contains('early access game');
-    final start = low.indexOf('game_area_purchase_game');
+    // Only a real buy box counts: the page's inline CSS always mentions
+    // ".game_area_purchase_game_dropdown_right_panel", even when there is no box at all.
+    final start = RegExp(r'class="game_area_purchase_game(?:\s[^"]*)?"', caseSensitive: false)
+            .firstMatch(html)
+            ?.start ??
+        -1;
     if (start >= 0) {
       final end = (start + 6000).clamp(0, html.length);
       final box = html.substring(start, end);
@@ -875,6 +880,9 @@ class FreePackagesService {
           final shown = d == null ? price : '$price, ${d.group(1)!.trim()}';
           return 'Kostet Geld ($shown) – gerade nicht gratis, nichts hinzuzufügen';
         }
+      }
+      if (boxLow.contains('game_pt_note') || boxLow.contains('request access') || boxLow.contains('zugang anfordern')) {
+        return 'Geschlossener Playtest – nur über „Zugang anfordern“ auf der Store-Seite, der Entwickler lässt Spieler rein (keine freie SubID)';
       }
       if (boxLow.contains('free to play') || boxLow.contains('free-to-play') ||
           boxLow.contains('play game') || boxLow.contains('spiel spielen')) {

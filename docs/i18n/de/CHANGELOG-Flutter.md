@@ -4,7 +4,7 @@
 
 Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Release. Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
-## [3.4.4] – 2026-12-19
+## [3.4.5] – 2026-12-19
 
 ### Behoben – Absturzsicheres Speichern, beide Programme gleichzeitig
 - **Keine verlorenen oder halb geschriebenen Dateien mehr:** Jede Datendatei (Einstellungen, fertige Spiele, Gratis-Paket-Verlauf, Caches, Zertifikat der Handy-Fernbedienung …) wird in eine temporäre Datei mit eindeutigem Namen geschrieben, geprüft und erst dann ausgetauscht. Absturz, Stromausfall oder volle Festplatte lassen die vorige Fassung stehen.
@@ -15,7 +15,15 @@ Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Releas
 - **Release nur mit grünen Tests:** Ein Release wird erst gebaut, wenn alle Python- und Flutter-Tests bestanden sind.
 - **Doku:** README-Einleitung, Banner und Überschriften in allen 17 Sprachen korrigiert; die Wiki-Seite *Daten und Datenschutz* erklärt das sichere Speichern.
 - **Handy-Fernbedienung:** Zu große Befehle werden abgelehnt, bevor sie vollständig gelesen sind – wie im Python-Programm.
-- **Tests:** 20 neue Tests (`safe_store_test.dart` inkl. echtem Hin-und-zurück mit dem Python-Programm, `remote_limits_test.dart`), insgesamt 201.
+- **Tests:** 20 neue Tests (`safe_store_test.dart` inkl. echtem Hin-und-zurück mit dem Python-Programm, `remote_limits_test.dart`), insgesamt 202.
+
+## [3.4.3] – 2026-12-19
+
+### Behoben – Early Access wurde nicht erkannt, falscher Cooldown
+- **Early Access wird jetzt erkannt:** 3.4.1 schrieb bei Idle Medieval Tavern noch „no free SubID“. Der Grund: Jede Steam-Store-Seite enthält eine Stilregel, die den Kaufkasten erwähnt – auch wenn die Seite gar keinen Kaufkasten hat –, und die Prüfung hielt das für einen. Jetzt zählt nur ein echter Kaufkasten, die Liste sagt also *Early Access ohne Kaufoption – wird nicht mehr an neue Spieler verkauft*. Weiß `/api/appdetails` nichts über eine App (aus dem Store genommene Spiele), wird zusätzlich die Store-Seite selbst gelesen statt „keine Store-Seite für dein Konto“.
+- **Geschlossene Playtests:** Gridiron, NightSpawn und ähnliche Seiten bieten nur *Zugang anfordern* – die Liste sagt jetzt *geschlossener Playtest – nur über „Zugang anfordern“ auf der Store-Seite*.
+- **Steam entscheidet über das Limit, nicht unser Zähler:** Der eigene Zähler (etwa 30 pro 90 Minuten) schätzt Steams Limit nur; manuelles Hinzufügen und die andere App können ihn vorauslaufen lassen (er zeigte 32/30, während Hinzufügen von Hand noch klappte). Sagt er „voll“, wird das nächste Paket trotzdem versucht: Nimmt Steam es an, entscheidet ab dann Steam, bis es selbst das Limit meldet – erst dann beginnt der Cooldown.
+- **Tests:** insgesamt 182.
 
 ## [3.4.2] – 2026-12-19
 

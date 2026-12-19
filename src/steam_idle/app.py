@@ -59,7 +59,7 @@ from .freepackages import (CLAIM_AUTH_ERROR, CLAIM_CHECKING, CLAIM_CLAIMING, CLA
                            FreePackagesError, FreeSearchFilter, SkippedEntry, SteamWebSession,
                            apply_cached_achievements, base_not_added_reason, claim_free_batch, claim_free_license,
                            collect_store_candidates, filter_cache_key, load_claimed, load_free_cache,
-                           parse_subid_import, preset_filter, probe_cooldown_ready, resolve_free_subid, no_free_sub_detail,
+                           parse_subid_import, preset_filter, probe_cooldown_ready, resolve_free_subid, no_free_sub_detail, store_page_reason,
                            save_claimed, save_free_cache, search_free_store_page, sort_free_items,
                            stream_all_store_packages, verify_session, internet_available,
                            wait_for_internet)
@@ -6702,12 +6702,14 @@ class App:
         cache = self._appdetails_cache
         hit = precheck_reason(item.appid, self._base_game_owned_set(owned_apps), cache,
                               lambda aid: fetch_appdetails(aid, session.open),
-                              lambda aid: fetch_store_parent(aid, session.open), when=when)
+                              lambda aid: fetch_store_parent(aid, session.open), when=when,
+                              fetch_page_reason=lambda aid: store_page_reason(aid, session.open))
         cache.save()
         if hit is None:
             return None
         if hit[0] != PRE_BASE_GAME:
-            return SKIP_CAT_REJECTED, hit[1], True
+            cat = SKIP_CAT_PAID if hit[1].startswith("costs money") else SKIP_CAT_REJECTED
+            return cat, hit[1], True
         base = self._free_base_item(session, hit[1])
         if base is not None:
             # The base game costs nothing itself (Simutrans, free-to-play, -100 % giveaway):

@@ -22,7 +22,7 @@ Par défaut dans **`Documents/Steam Idle Automation`** – partagé par les deux
 | `savegames/`, `collections_backup/` | sauvegardes |
 | `location.json` (par utilisateur) | dossier de données actif |
 
-## Enregistrement sûr et récupération (3.4.4)
+## Enregistrement sûr et récupération (3.4.5)
 
 - Chaque fichier est d'abord écrit dans un fichier temporaire au nom unique, vérifié, puis seulement remplacé. Un plantage, une coupure de courant ou un disque plein laissent la version précédente intacte.
 - Avant chaque enregistrement, la dernière bonne version est conservée sous `<fichier>.bak` (une copie par fichier). Si un fichier est endommagé au démarrage, le programme le restaure automatiquement depuis `.bak`, garde l'abîmé sous `<fichier>.corrupt` et vous prévient.

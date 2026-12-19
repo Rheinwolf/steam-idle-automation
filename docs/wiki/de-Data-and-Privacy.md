@@ -22,7 +22,7 @@ Standardmäßig in **`Dokumente/Steam Idle Automation`** – gemeinsam für beid
 | `savegames/`, `collections_backup/` | Sicherungen |
 | `location.json` (pro Benutzer) | welcher Datenordner aktiv ist |
 
-## Sicheres Speichern und Wiederherstellen (3.4.4)
+## Sicheres Speichern und Wiederherstellen (3.4.5)
 
 - Jede Datei wird zuerst in eine temporäre Datei mit eindeutigem Namen geschrieben, geprüft und erst dann ausgetauscht. Absturz, Stromausfall oder volle Festplatte lassen die vorige Fassung unangetastet.
 - Vor jedem Speichern bleibt die letzte gute Fassung als `<Datei>.bak` erhalten (eine Kopie pro Datei). Ist eine Datei beim Start beschädigt, stellt das Programm sie automatisch aus `.bak` wieder her, behält die beschädigte als `<Datei>.corrupt` und sagt dir Bescheid.

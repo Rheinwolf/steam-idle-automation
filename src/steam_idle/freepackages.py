@@ -1192,6 +1192,7 @@ _PRICE_PATTERNS = (
     re.compile(r'class="discount_final_price[^"]*"[^>]*>\s*([^<]+?)\s*<', re.I),
     re.compile(r'class="game_purchase_price price[^"]*"[^>]*>\s*([^<]+?)\s*<', re.I),
 )
+_BUY_BOX_RE = re.compile(r'class="game_area_purchase_game(?:\s[^"]*)?"', re.I)
 _DISCOUNT_RE = re.compile(r'class="discount_pct"[^>]*>\s*(-\d+\s*%)\s*<', re.I)
 _DELISTED_MARKERS = (
     "is no longer available on the steam store",
@@ -1223,7 +1224,10 @@ def describe_store_page_without_free_sub(page_html: str) -> tuple[str, str]:
     low = page_html.lower()
     early = "early_access_header" in low or "early access game" in low
     ea = " (Early Access)" if early else ""
-    start = low.find("game_area_purchase_game")
+    # Only a real buy box counts: the page's inline CSS always mentions
+    # ".game_area_purchase_game_dropdown_right_panel", even when there is no box at all.
+    box_m = _BUY_BOX_RE.search(page_html)
+    start = box_m.start() if box_m else -1
     if start >= 0:
         # The first buy box belongs to the app itself; DLC rows further down have their own prices.
         box = page_html[start:start + 6000]
@@ -1235,6 +1239,9 @@ def describe_store_page_without_free_sub(page_html: str) -> tuple[str, str]:
                 if price and any(ch.isdigit() for ch in price):
                     d = _DISCOUNT_RE.search(box)
                     return SKIP_CAT_PAID, paid_text(price, d.group(1) if d else "")
+        if "game_pt_note" in box_low or "request access" in box_low or "zugang anfordern" in box_low:
+            return (SKIP_CAT_NO_FREE_SUB,
+                    "closed playtest – only via \"Request access\" on the store page, the developer lets players in (no free SubID)")
         if "free to play" in box_low or "free-to-play" in box_low or "play game" in box_low or "spiel spielen" in box_low:
             return (SKIP_CAT_NO_FREE_SUB,
                     "free to play only through the Steam client (\"Play Game\") – no free SubID to add on the web")
@@ -1249,6 +1256,31 @@ def describe_store_page_without_free_sub(page_html: str) -> tuple[str, str]:
         return (SKIP_CAT_NO_FREE_SUB,
                 "no buy option on the store page – delisted or not sold in your region (no free SubID)")
     return SKIP_CAT_NO_FREE_SUB, NO_FREE_SUB_TEXT
+
+
+def store_page_reason(appid: int, opener: Callable[..., object]) -> Optional[str]:
+    """Why a store page offers nothing to add, read from the page itself; ``None`` if unknown.
+
+    Used when ``/api/appdetails`` has no data for an app (delisted games, region locks): the
+    page often still exists – Idle Medieval Tavern is an Early Access page without a buy box.
+    A redirect away from ``/app/<id>`` means the page is really gone (``None``).
+    """
+    req = urllib.request.Request(
+        STORE_APP_URL.format(appid=appid),
+        headers={"User-Agent": USER_AGENT, "Referer": "https://store.steampowered.com/",
+                 "Cookie": "birthtime=0; lastagecheckage=1-0-1990; wants_mature_content=1"},
+    )
+    try:
+        with opener(req, timeout=20) as resp:  # type: ignore[operator]
+            final_url = str(getattr(resp, "geturl", lambda: "")() or "")
+            page = resp.read().decode("utf-8", errors="replace")
+    except (urllib.error.URLError, TimeoutError, OSError, ValueError) as exc:
+        dlog_debug("free", f"store_page_reason appid={appid}: {exc}")
+        return None
+    if final_url and f"/app/{appid}" not in final_url:
+        return None
+    _cat, text = describe_store_page_without_free_sub(page)
+    return None if text == NO_FREE_SUB_TEXT else text
 
 
 def _remember_no_sub(appid: int, category: str, text: str) -> None:
@@ -1934,6 +1966,10 @@ def claim_free_batch(
     retry_queue: list[FreeItem] = []
     rejected_keys: set[str] = set()
     deep_probe_tried: set[str] = set()
+    # Own activation counter vs. Steam: [True] once Steam accepted a package although the
+    # counter said "full" (then Steam alone decides), [True] once Steam itself said "limit".
+    counter_overruled = [False]
+    counter_probe_spent = [False]
 
     def limit_reached() -> bool:
         return limit is not None and stats.claimed >= limit
@@ -2341,10 +2377,18 @@ def claim_free_batch(
             emit(item, CLAIM_SKIPPED, "no SubID")
             return True
 
-        if window_limit > 0:
+        window_probe = False
+        if window_limit > 0 and not counter_overruled[0]:
             now_ts = clock()
             used = history.window_count(window_minutes, now_ts)
-            if used >= window_limit:
+            if used >= window_limit and not counter_probe_spent[0]:
+                # Our own counter only guesses Steam's limit (manual adds, the other app and
+                # Steam's own rules can make it run ahead). Steam has the final word: try this
+                # one package. Accepted -> the counter was wrong; refused -> real cooldown.
+                window_probe = True
+                log(f"Free Packages: own counter says {used}/{window_limit} in {window_minutes:g} min – "
+                    f"asking Steam with {item.display_name} before waiting.")
+            elif used >= window_limit:
                 stats.rate_limited = True
                 stats.window_full = True
                 stats.resume_at = history.window_resume_at(window_limit, window_minutes, now_ts)
@@ -2370,6 +2414,10 @@ def claim_free_batch(
             status = CLAIM_ERROR
 
         if status == CLAIM_OK:
+            if window_probe:
+                counter_overruled[0] = True
+                log("Free Packages: Steam accepted it although our counter said the limit was reached – "
+                    "trusting Steam until it reports the limit itself.")
             consecutive_errors = 0
             confirm_streak_non_cooldown()
             error_streak_items.clear()
@@ -2400,6 +2448,8 @@ def claim_free_batch(
             return True
 
         if status == CLAIM_RATE_LIMITED:
+            counter_probe_spent[0] = True
+            counter_overruled[0] = False
             stats.rate_limited = True
             stats.rate_limit_reason = detail
             if window_limit > 0:

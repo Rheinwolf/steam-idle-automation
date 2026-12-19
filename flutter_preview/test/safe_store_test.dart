@@ -1,4 +1,4 @@
-// Crash-safe storage + three-way merge (v3.4.4). Only artificial data in temp folders.
+// Crash-safe storage + three-way merge (v3.4.5). Only artificial data in temp folders.
 import 'dart:convert';
 import 'dart:io';
 

@@ -4,7 +4,7 @@
 
 Entrambi i programmi condividono lo stesso numero di versione e vengono pubblicati insieme. Una versione assente qui non contiene modifiche a questo programma.
 
-## [3.4.4] – 2026-12-19
+## [3.4.5] – 2026-12-19
 
 ### Corretto – Salvataggio a prova di crash, entrambi i programmi insieme
 - **Niente più file persi o scritti a metà:** ogni file di dati (impostazioni, giochi completati, cronologia dei pacchetti gratuiti, cache, certificato del telecomando …) viene scritto in un file temporaneo con nome univoco, verificato e solo allora sostituito. Un crash, un blackout o un disco pieno mantengono la versione precedente.
@@ -14,7 +14,15 @@ Entrambi i programmi condividono lo stesso numero di versione e vengono pubblica
 - **Più segreti nascosti nel log:** anche il token e il codice di abbinamento del telecomando e la chiave IsThereAnyDeal vengono mascherati.
 - **Release solo con test verdi:** una release viene costruita solo dopo che tutti i test Python e Flutter sono stati superati.
 - **Documentazione:** introduzione, banner e titoli del README corretti in tutte le 17 lingue; la pagina wiki *Dati e privacy* spiega il salvataggio sicuro.
-- **Test:** 35 nuovi test (salvataggio sicuro, compatibilità delle impostazioni con il programma Flutter tramite dati di test comuni, testi dell'interfaccia, AppId dei Setup), 527 in totale.
+- **Test:** 35 nuovi test (salvataggio sicuro, compatibilità delle impostazioni con il programma Flutter tramite dati di test comuni, testi dell'interfaccia, AppId dei Setup), 535 in totale.
+
+## [3.4.3] – 2026-12-19
+
+### Corretto – L'accesso anticipato non veniva riconosciuto, un cooldown sbagliato
+- **L'accesso anticipato viene riconosciuto:** la 3.4.1 scriveva ancora «nessun SubID gratuito» per Idle Medieval Tavern. Il motivo: ogni pagina dello store di Steam contiene una regola di stile che nomina il riquadro d'acquisto, anche quando la pagina non ne ha, e il controllo la scambiava per uno. Ora conta solo un vero riquadro d'acquisto, quindi l'elenco dice *Accesso anticipato senza opzione d'acquisto – non più venduto ai nuovi giocatori*. Quando `/api/appdetails` non sa nulla di un'app (giochi ritirati), viene letta anche la pagina dello store invece di «nessuna pagina dello store per il tuo account».
+- **Playtest chiusi:** Gridiron, NightSpawn e pagine simili offrono solo *Richiedi accesso* – l'elenco ora dice *playtest chiuso – solo tramite «Richiedi accesso» nella pagina dello store*.
+- **Il limite lo decide Steam, non il nostro contatore:** il contatore interno (circa 30 ogni 90 minuti) stima soltanto il limite di Steam; le aggiunte manuali e l'altra app possono farlo correre avanti (mostrava 32/30 mentre l'aggiunta manuale funzionava ancora). Quando dice «pieno», il pacchetto successivo viene provato comunque: se Steam lo accetta, da lì decide Steam finché non segnala lui stesso il limite – solo allora inizia il cooldown.
+- **Test:** 8 nuovi test (`test_store_page_reason_real.py`), 500 in totale.
 
 ## [3.4.2] – 2026-12-19
 

@@ -22,7 +22,7 @@ Domyślnie w **`Dokumenty/Steam Idle Automation`** – wspólnie dla obu program
 | `savegames/`, `collections_backup/` | kopie zapasowe |
 | `location.json` (na użytkownika) | który folder danych jest aktywny |
 
-## Bezpieczny zapis i odzyskiwanie (3.4.4)
+## Bezpieczny zapis i odzyskiwanie (3.4.5)
 
 - Każdy plik jest najpierw zapisywany do pliku tymczasowego o unikalnej nazwie, sprawdzany i dopiero wtedy podmieniany. Awaria, zanik prądu czy pełny dysk pozostawiają poprzednią wersję nietkniętą.
 - Przed każdym zapisem ostatnia dobra wersja zostaje jako `<plik>.bak` (jedna kopia na plik). Jeśli przy starcie plik jest uszkodzony, program automatycznie przywraca go z `.bak`, zachowuje uszkodzony jako `<plik>.corrupt` i informuje o tym.

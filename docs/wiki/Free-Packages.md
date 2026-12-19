@@ -46,6 +46,12 @@ The program asks Steam what you already own, what's on your wishlist and ignore 
 - **Clear reasons instead of "no free SubID":** when a store page offers nothing to add, the list now says why: *costs money (17,49€, -75%)* for games that are only discounted or in a free weekend, *Early Access without a buy option – no longer sold to new players*, *removed from sale*, *not released yet (coming soon)*, *free to play only through the Steam client* or *no buy option on the store page – delisted or not sold in your region*. Paid titles land in the *costs money* group and are checked again after a week.
 - Entries skipped before keep their old text until you use *Retry skipped*.
 
+**Early Access, closed playtests, Steam decides about the limit (3.4.3):**
+
+- **Early Access is recognised now:** 3.4.1 still wrote "no free SubID" for Idle Medieval Tavern. The reason: every Steam store page carries a style rule that mentions the buy box, even when the page has no buy box at all, and the check took it for one. Only a real buy box counts now, so the list says *Early Access without a buy option – no longer sold to new players*. When `/api/appdetails` knows nothing about an app (delisted games), the store page itself is read too instead of "no store page for your account".
+- **Closed playtests:** Gridiron, NightSpawn and similar pages only offer *Request access* – the list now says *closed playtest – only via "Request access" on the store page*.
+- **Steam decides about the limit, not our counter:** the own counter (about 30 per 90 minutes) only guesses Steam's limit; manual adds and the other app can make it run ahead (it showed 32/30 while adding by hand still worked). When it says "full", the next package is tried anyway: if Steam accepts it, Steam decides from then on until it reports the limit itself; only then the cooldown starts.
+
 ## Steam's limit
 
 Steam allows about **30 activations per 90 minutes** (rolling window). The program counts them itself (`free_window_limit` / `free_window_minutes`, adjustable) and waits during the cooldown (default 91 minutes) instead of hammering Steam.

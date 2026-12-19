@@ -4,7 +4,7 @@
 
 Les deux programmes partagent un même numéro de version et sont publiés ensemble. Une version absente ici ne contient aucune modification de ce programme.
 
-## [3.4.4] – 2026-12-19
+## [3.4.5] – 2026-12-19
 
 ### Corrigé – Enregistrement à l'épreuve des plantages, les deux programmes en même temps
 - **Plus de fichiers perdus ou à moitié écrits :** chaque fichier de données (réglages, jeux terminés, historique des paquets gratuits, caches, certificat de la télécommande …) est écrit dans un fichier temporaire au nom unique, vérifié, puis seulement remplacé. Un plantage, une coupure de courant ou un disque plein conservent la version précédente.
@@ -15,7 +15,15 @@ Les deux programmes partagent un même numéro de version et sont publiés ensem
 - **Release seulement avec des tests verts :** une release n'est construite qu'une fois tous les tests Python et Flutter réussis.
 - **Docs :** introduction, bannière et titres du README corrigés dans les 17 langues ; la page wiki *Données et confidentialité* explique l'enregistrement sûr.
 - **Télécommande :** les commandes trop grandes sont refusées avant d'être lues entièrement, comme dans le programme Python.
-- **Tests :** 20 nouveaux tests (`safe_store_test.dart` avec un vrai aller-retour avec le programme Python, `remote_limits_test.dart`), 201 au total.
+- **Tests :** 20 nouveaux tests (`safe_store_test.dart` avec un vrai aller-retour avec le programme Python, `remote_limits_test.dart`), 202 au total.
+
+## [3.4.3] – 2026-12-19
+
+### Corrigé – L'accès anticipé n'était pas reconnu, un faux cooldown
+- **L'accès anticipé est reconnu :** la 3.4.1 écrivait encore « pas de SubID gratuit » pour Idle Medieval Tavern. La raison : chaque page du magasin Steam contient une règle de style qui mentionne la zone d'achat, même quand la page n'en a pas, et la vérification la prenait pour une. Seule une vraie zone d'achat compte désormais, la liste affiche donc *Accès anticipé sans option d'achat – n'est plus vendu aux nouveaux joueurs*. Quand `/api/appdetails` ne sait rien d'une app (jeux retirés), la page du magasin elle-même est lue au lieu de « pas de page magasin pour ton compte ».
+- **Playtests fermés :** Gridiron, NightSpawn et pages similaires ne proposent que *Demander l'accès* – la liste affiche maintenant *playtest fermé – uniquement via « Demander l'accès » sur la page du magasin*.
+- **Steam décide de la limite, pas notre compteur :** notre compteur (environ 30 par 90 minutes) ne fait qu'estimer la limite de Steam ; les ajouts manuels et l'autre app peuvent le faire avancer trop vite (il affichait 32/30 alors que l'ajout manuel marchait encore). Quand il dit « plein », le paquet suivant est quand même essayé : si Steam l'accepte, c'est Steam qui décide ensuite jusqu'à ce qu'il signale lui-même la limite – seulement alors le cooldown commence.
+- **Tests :** 182 au total.
 
 ## [3.4.2] – 2026-12-19
 

@@ -22,7 +22,7 @@ Standaard in **`Documenten/Steam Idle Automation`** – gedeeld door beide progr
 | `savegames/`, `collections_backup/` | back-ups |
 | `location.json` (per gebruiker) | welke gegevensmap actief is |
 
-## Veilig opslaan en herstellen (3.4.4)
+## Veilig opslaan en herstellen (3.4.5)
 
 - Elk bestand wordt eerst naar een tijdelijk bestand met een unieke naam geschreven, gecontroleerd en pas dan omgewisseld. Een crash, stroomuitval of volle schijf laat de vorige versie ongemoeid.
 - Vóór elke keer opslaan blijft de laatste goede versie bewaard als `<bestand>.bak` (één kopie per bestand). Is een bestand bij het starten beschadigd, dan herstelt het programma het automatisch uit `.bak`, bewaart het beschadigde als `<bestand>.corrupt` en laat je dat weten.

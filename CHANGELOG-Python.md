@@ -4,7 +4,7 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
-## [3.4.4] – 2026-12-19
+## [3.4.5] – 2026-12-19
 
 ### Fixed – Crash-safe saving, both programs at once
 - **No more lost or half-written files:** every data file (settings, finished games, free-package history, caches, phone remote certificate …) is written to a temporary file with a unique name, checked and only then swapped in. A crash, power cut or full disk keeps the previous version.
@@ -14,7 +14,15 @@ Both programs share one version number and come in the same release. A version t
 - **More secrets hidden in the log:** the phone remote token and pairing code and the IsThereAnyDeal key are masked too.
 - **Release only with green tests:** a release is built only after all Python and Flutter tests have passed.
 - **Docs:** README intro, banner and headings corrected in all 17 languages; wiki *Data and privacy* explains safe saving.
-- **Tests:** 35 new tests (safe saving, settings compatibility with the Flutter program using shared test data, interface texts, Setup AppIds), 527 in total.
+- **Tests:** 35 new tests (safe saving, settings compatibility with the Flutter program using shared test data, interface texts, Setup AppIds), 535 in total.
+
+## [3.4.3] – 2026-12-19
+
+### Fixed – Early Access was not recognised, a wrong cooldown
+- **Early Access is recognised now:** 3.4.1 still wrote "no free SubID" for Idle Medieval Tavern. The reason: every Steam store page carries a style rule that mentions the buy box, even when the page has no buy box at all, and the check took it for one. Only a real buy box counts now, so the list says *Early Access without a buy option – no longer sold to new players*. When `/api/appdetails` knows nothing about an app (delisted games), the store page itself is read too instead of "no store page for your account".
+- **Closed playtests:** Gridiron, NightSpawn and similar pages only offer *Request access* – the list now says *closed playtest – only via "Request access" on the store page*.
+- **Steam decides about the limit, not our counter:** the own counter (about 30 per 90 minutes) only guesses Steam's limit; manual adds and the other app can make it run ahead (it showed 32/30 while adding by hand still worked). When it says "full", the next package is tried anyway: if Steam accepts it, Steam decides from then on until it reports the limit itself; only then the cooldown starts.
+- **Tests:** 8 new tests (`test_store_page_reason_real.py`), 500 in total.
 
 ## [3.4.2] – 2026-12-19
 

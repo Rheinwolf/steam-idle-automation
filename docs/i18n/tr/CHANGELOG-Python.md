@@ -4,7 +4,7 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
-## [3.4.4] – 2026-12-19
+## [3.4.5] – 2026-12-19
 
 ### Düzeltildi – Çökmeye dayanıklı kaydetme, iki program aynı anda
 - **Artık kaybolan veya yarım yazılmış dosya yok:** her veri dosyası (ayarlar, bitmiş oyunlar, ücretsiz paket geçmişi, önbellekler, telefon kumandası sertifikası …) benzersiz adlı geçici bir dosyaya yazılır, kontrol edilir ve ancak ondan sonra değiştirilir. Çökme, elektrik kesintisi veya dolu disk önceki sürümü korur.
@@ -14,7 +14,15 @@
 - **Günlükte daha fazla gizli bilgi saklanıyor:** telefon kumandasının jetonu ve eşleştirme kodu ile IsThereAnyDeal anahtarı da maskelenir.
 - **Sürüm yalnızca yeşil testlerle:** bir sürüm ancak tüm Python ve Flutter testleri geçtikten sonra derlenir.
 - **Belgeler:** README girişi, başlık bandı ve başlıklar 17 dilin tamamında düzeltildi; *Veri ve gizlilik* wiki sayfası güvenli kaydetmeyi açıklıyor.
-- **Testler:** 35 yeni test (güvenli kaydetme, ortak test verileriyle Flutter programıyla ayar uyumluluğu, arayüz metinleri, Setup AppId'leri), toplam 527.
+- **Testler:** 35 yeni test (güvenli kaydetme, ortak test verileriyle Flutter programıyla ayar uyumluluğu, arayüz metinleri, Setup AppId'leri), toplam 535.
+
+## [3.4.3] – 2026-12-19
+
+### Düzeltildi – Erken Erişim tanınmıyordu, yanlış bekleme süresi
+- **Erken Erişim artık tanınıyor:** 3.4.1, Idle Medieval Tavern için hâlâ "ücretsiz SubID yok" yazıyordu. Nedeni: her Steam mağaza sayfasında, sayfada hiç satın alma kutusu olmasa bile satın alma kutusundan bahseden bir stil kuralı var ve kontrol bunu bir kutu sanıyordu. Artık yalnızca gerçek bir satın alma kutusu sayılır; liste *satın alma seçeneği olmayan Erken Erişim – artık yeni oyunculara satılmıyor* der. `/api/appdetails` bir uygulama hakkında bir şey bilmiyorsa (mağazadan kaldırılan oyunlar), "hesabın için mağaza sayfası yok" yerine mağaza sayfasının kendisi de okunur.
+- **Kapalı oyun testleri:** Gridiron, NightSpawn ve benzeri sayfalar yalnızca *Erişim iste* sunar – liste artık *kapalı oyun testi – yalnızca mağaza sayfasındaki "Erişim iste" ile* der.
+- **Limite sayacımız değil Steam karar verir:** kendi sayacımız (90 dakikada yaklaşık 30) Steam'in limitini yalnızca tahmin eder; elle ekleme ve diğer uygulama onu öne geçirebilir (elle ekleme hâlâ çalışırken 32/30 gösteriyordu). "Dolu" dediğinde bir sonraki paket yine de denenir: Steam kabul ederse, limiti kendisi bildirene kadar bundan sonra Steam karar verir – bekleme süresi ancak o zaman başlar.
+- **Testler:** 8 yeni test (`test_store_page_reason_real.py`), toplam 500.
 
 ## [3.4.2] – 2026-12-19
 

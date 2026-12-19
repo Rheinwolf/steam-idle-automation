@@ -22,7 +22,7 @@ Por padrão em **`Documentos/Steam Idle Automation`** – compartilhado pelos do
 | `savegames/`, `collections_backup/` | backups |
 | `location.json` (por usuário) | qual pasta de dados está ativa |
 
-## Salvamento seguro e recuperação (3.4.4)
+## Salvamento seguro e recuperação (3.4.5)
 
 - Cada arquivo é gravado primeiro num arquivo temporário com nome único, verificado e só então substituído. Uma falha, queda de energia ou disco cheio deixam a versão anterior intacta.
 - Antes de cada salvamento, a última versão boa fica guardada como `<arquivo>.bak` (uma cópia por arquivo). Se um arquivo estiver danificado ao iniciar, o programa o restaura automaticamente do `.bak`, guarda o danificado como `<arquivo>.corrupt` e avisa você.
