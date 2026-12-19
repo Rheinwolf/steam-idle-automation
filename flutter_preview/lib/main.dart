@@ -36,7 +36,7 @@ import 'remote_qr.dart';
 import 'theme.dart';
 
 /// The one place for the app version (window, sidebar, debug log).
-const String kAppVersion = '3.1.6';
+const String kAppVersion = '3.1.7';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -188,6 +188,7 @@ class _PreviewShellState extends State<PreviewShell>
   VoidCallback? _cardDialogRefresh;
   bool _pauseWhenPlaying = true;
   final TextEditingController _pauseIgnoreCtrl = TextEditingController();
+  bool _steamClientOnly = false; // #17 always use Steam's own steamclient64.dll
   final PlayDetector _playDetector = PlayDetector();
   bool _ownPlayPaused = false;
   Timer? _playTimer;
@@ -2025,7 +2026,8 @@ class _PreviewShellState extends State<PreviewShell>
       final sz = await DebugLogger.instance.fileSizeLabel();
       final covSt = await CoverCache.instance.stats();
       final res = await SteamLibraryService.loadRealLibrary(userState);
-      final dll = await SteamworksFinder.findDll(customSteamPath: userState.config.steamPath);
+      final dll = await SteamworksFinder.findDll(
+          customSteamPath: userState.config.steamPath, mode: userState.config.steamLibrary);
       final ownedIds = res.games.map((g) => g.appid).toSet();
       final freeRes = await FreePackagesService.loadCachedPackages(
         userState.config.dataDirPath,
@@ -2116,6 +2118,7 @@ class _PreviewShellState extends State<PreviewShell>
           _cardsCheckMinutes = userState.config.cardsCheckMinutes;
           _pauseWhenPlaying = userState.config.pauseWhenPlaying;
           _pauseIgnoreCtrl.text = (userState.config.pauseIgnore.toList()..sort()).join(', ');
+          _steamClientOnly = userState.config.steamLibrary == 'steamclient';
           _freeWatchHoursCtrl.text = '$_freeWatchHours';
           unawaited(FreeWatchState.load(userState.config.dataDirPath).then((st) {
             if (mounted) setState(() => _freeWatchState = st);
@@ -5595,6 +5598,7 @@ class _PreviewShellState extends State<PreviewShell>
       'watch_for_new_games': _watchForNewGames,
       'pause_when_playing': _pauseWhenPlaying,
       'pause_ignore': (PlayDetect.parseIgnoreList(_pauseIgnoreCtrl.text).toList()..sort()),
+      'steam_library': _steamClientOnly ? 'steamclient' : 'auto',
       'auto_refresh_minutes': autoRef.clamp(0, 1440),
       'cleanup_steam_leftovers': _cleanupSteamLeftovers,
       'achievements_max_parallel': _achSlots,
@@ -6330,6 +6334,27 @@ class _PreviewShellState extends State<PreviewShell>
                   style: OutlinedButton.styleFrom(foregroundColor: p.accent, side: BorderSide(color: p.cardBorder)),
                   icon: const Icon(Icons.science_rounded, size: 15),
                   label: Text(tr('Test starten'), style: TextStyle(fontSize: 12)),
+                ),
+              ],
+            ),
+            const SizedBox(height: 8),
+            Wrap(
+              spacing: 8,
+              runSpacing: 6,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                _miniToggleChip(p, tr('Immer Steams eigene steamclient64.dll verwenden'), _steamClientOnly, (v) async {
+                  setState(() => _steamClientOnly = v);
+                  final dll = await SteamworksFinder.findDll(
+                      customSteamPath: _steamPathCtrl.text.trim(), mode: v ? 'steamclient' : 'auto');
+                  if (!mounted) return;
+                  setState(() => _steamDllPath = dll);
+                }),
+                Text(
+                  _steamDllPath == null
+                      ? tr('Steam-Bibliothek: nicht gefunden')
+                      : tr('Steam-Bibliothek: {0}', [_steamDllPath!]),
+                  style: TextStyle(color: p.muted, fontSize: 11.5),
                 ),
               ],
             ),

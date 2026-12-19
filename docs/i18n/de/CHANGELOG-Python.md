@@ -4,6 +4,13 @@
 
 Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Release. Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [3.1.7] – 2026-12-19
+
+### Neu – Steams eigene steamclient64.dll
+- **Steams eigene Bibliothek:** Neben der `steam_api64.dll` eines Spiels kann die App jetzt über die `steamclient64.dll` des Steam-Clients selbst mit Steam reden (wie Steam Achievement Manager). Sie passt immer zu deiner Steam-Version und braucht überhaupt kein installiertes Spiel.
+- *Automatisch* (Standard) nimmt weiter die `steam_api64.dll` eines Spiels und wechselt nur zu Steams eigener Bibliothek, wenn keine gefunden wird. *Immer Steams eigene* (Einstellungen) nimmt sie jedes Mal.
+- **Tests:** 8 neue Tests (`test_steamclient.py`), insgesamt 310.
+
 ## [3.1.6] – 2026-12-19
 
 ### Neu – Pause, wenn du selbst spielst

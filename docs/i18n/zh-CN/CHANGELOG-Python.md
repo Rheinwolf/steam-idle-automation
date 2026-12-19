@@ -4,6 +4,13 @@
 
 两个程序共用一个版本号，并在同一个发布中提供。此处缺少的版本表示该程序在该版本中没有变化。
 
+## [3.1.7] – 2026-12-19
+
+### 新增 – Steam 自带的 steamclient64.dll
+- **Steam 自带的库：** 除了游戏附带的 `steam_api64.dll`，应用现在也可以通过 Steam 客户端自己的 `steamclient64.dll` 与 Steam 通信（与 Steam Achievement Manager 相同）。它始终与你的 Steam 版本匹配，完全不需要安装任何游戏。
+- *自动*（默认）继续使用游戏的 `steam_api64.dll`，只有找不到时才改用 Steam 自带的库。*始终使用 Steam 自带*（设置）每次都使用它。
+- **测试：** 新增 8 个测试（`test_steamclient.py`），共 310 个。
+
 ## [3.1.6] – 2026-12-19
 
 ### 新增 – 你自己玩时暂停

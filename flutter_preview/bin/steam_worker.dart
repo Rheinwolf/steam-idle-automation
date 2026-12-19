@@ -5,49 +5,12 @@ import 'dart:math' as math;
 
 import 'package:steam_idle_preview/core/ach_schema.dart';
 import 'package:steam_idle_preview/core/achievement_view.dart';
+import 'package:steam_idle_preview/core/steam_ffi.dart';
 
 /// Standalone pure-Dart FFI Steamworks worker (`dart compile exe bin/steam_worker.dart -o steam_worker.exe`).
 ///
 /// Supports both playtime idling and paced `ISteamUserStats` achievement unlocking
 /// using only standard `dart:ffi` (zero third-party packages).
-
-typedef _InitFlatNative = Int32 Function(Pointer<Uint8> errBuf);
-typedef _InitFlatDart = int Function(Pointer<Uint8> errBuf);
-
-typedef _InitLegacyNative = Uint8 Function();
-typedef _InitLegacyDart = int Function();
-
-typedef _VoidNative = Void Function();
-typedef _VoidDart = void Function();
-
-typedef _GetStatsNative = Pointer<Void> Function();
-typedef _GetStatsDart = Pointer<Void> Function();
-
-typedef _ReqStatsNative = Uint8 Function(Pointer<Void> self);
-typedef _ReqStatsDart = int Function(Pointer<Void> self);
-
-typedef _GetNumAchNative = Uint32 Function(Pointer<Void> self);
-typedef _GetNumAchDart = int Function(Pointer<Void> self);
-
-typedef _GetAchNameNative = Pointer<Uint8> Function(Pointer<Void> self, Uint32 idx);
-typedef _GetAchNameDart = Pointer<Uint8> Function(Pointer<Void> self, int idx);
-
-typedef _GetAchNative = Uint8 Function(Pointer<Void> self, Pointer<Uint8> name, Pointer<Uint8> outAchieved);
-typedef _GetAchDart = int Function(Pointer<Void> self, Pointer<Uint8> name, Pointer<Uint8> outAchieved);
-
-typedef _SetAchNative = Uint8 Function(Pointer<Void> self, Pointer<Uint8> name);
-typedef _SetAchDart = int Function(Pointer<Void> self, Pointer<Uint8> name);
-
-typedef _GetAchTimeNative = Uint8 Function(
-    Pointer<Void> self, Pointer<Uint8> name, Pointer<Uint8> outAchieved, Pointer<Uint32> outTime);
-typedef _GetAchTimeDart = int Function(
-    Pointer<Void> self, Pointer<Uint8> name, Pointer<Uint8> outAchieved, Pointer<Uint32> outTime);
-
-typedef _GetAttrNative = Pointer<Uint8> Function(Pointer<Void> self, Pointer<Uint8> name, Pointer<Uint8> key);
-typedef _GetAttrDart = Pointer<Uint8> Function(Pointer<Void> self, Pointer<Uint8> name, Pointer<Uint8> key);
-
-typedef _StoreStatsNative = Uint8 Function(Pointer<Void> self);
-typedef _StoreStatsDart = int Function(Pointer<Void> self);
 
 // Windows Kernel32 HeapAlloc / HeapFree for tiny 1-byte native out-param without external packages
 typedef _GetProcessHeapNative = Pointer<Void> Function();
@@ -61,23 +24,6 @@ void _say(String line) {
   stdout.writeln(line);
 }
 
-Pointer<Void> _findUserStats(DynamicLibrary lib) {
-  for (final sym in [
-    'SteamAPI_SteamUserStats_v013',
-    'SteamAPI_SteamUserStats_v012',
-    'SteamAPI_SteamUserStats_v011',
-    'SteamAPI_SteamUserStats_v010',
-    'SteamUserStats',
-  ]) {
-    try {
-      final fn = lib.lookupFunction<_GetStatsNative, _GetStatsDart>(sym);
-      final ptr = fn();
-      if (ptr != nullptr) return ptr;
-    } catch (_) {}
-  }
-  return nullptr;
-}
-
 String _cString(Pointer<Uint8> p) {
   var len = 0;
   while (p[len] != 0 && len < 512) {
@@ -87,8 +33,8 @@ String _cString(Pointer<Uint8> p) {
 }
 
 Future<void> _unlockAchievements(
-  DynamicLibrary lib,
-  _VoidDart? runCallbacks,
+  SteamStats? api,
+  VoidDart runCallbacks,
   File? stopFile, {
   required int maxCount,
   required double delaySec,
@@ -96,41 +42,27 @@ Future<void> _unlockAchievements(
   Map<String, double> naturalRates = const {},
   Set<String> protectedNames = const {},
 }) async {
-  final stats = _findUserStats(lib);
-  if (stats == nullptr) {
+  if (api == null) {
     _say('ACH_DONE 0/0/0');
     return;
   }
-
+  final stats = api.self;
   try {
-    final reqStats = lib.lookupFunction<_ReqStatsNative, _ReqStatsDart>(
-      'SteamAPI_ISteamUserStats_RequestCurrentStats',
-    );
-    reqStats(stats);
+    api.request?.call(stats);
   } catch (_) {}
 
   // Pump callbacks briefly so Steam delivers stats from local client cache
   for (var i = 0; i < 15; i++) {
-    runCallbacks?.call();
+    runCallbacks();
     if (stopFile != null && stopFile.existsSync()) return;
     await Future<void>.delayed(const Duration(milliseconds: 100));
   }
 
-  _GetNumAchDart getNum;
-  _GetAchNameDart getName;
-  _GetAchDart getAch;
-  _SetAchDart setAch;
-  _StoreStatsDart storeStats;
-  try {
-    getNum = lib.lookupFunction<_GetNumAchNative, _GetNumAchDart>('SteamAPI_ISteamUserStats_GetNumAchievements');
-    getName = lib.lookupFunction<_GetAchNameNative, _GetAchNameDart>('SteamAPI_ISteamUserStats_GetAchievementName');
-    getAch = lib.lookupFunction<_GetAchNative, _GetAchDart>('SteamAPI_ISteamUserStats_GetAchievement');
-    setAch = lib.lookupFunction<_SetAchNative, _SetAchDart>('SteamAPI_ISteamUserStats_SetAchievement');
-    storeStats = lib.lookupFunction<_StoreStatsNative, _StoreStatsDart>('SteamAPI_ISteamUserStats_StoreStats');
-  } catch (e) {
-    _say('ERROR ISteamUserStats flat exports missing: $e');
-    return;
-  }
+  final getNum = api.getNum;
+  final getName = api.getName;
+  final getAch = api.getAch;
+  final setAch = api.setAch;
+  final storeStats = api.storeStats;
 
   final total = getNum(stats);
   if (total == 0) {
@@ -186,7 +118,7 @@ Future<void> _unlockAchievements(
         newlyUnlocked++;
         if (delaySec > 0) {
           storeStats(stats);
-          runCallbacks?.call();
+          runCallbacks();
         }
         _say('ACH_PROGRESS ${alreadyUnlocked + newlyUnlocked}/$total');
         if (delaySec > 0) {
@@ -197,7 +129,7 @@ Future<void> _unlockAchievements(
             if (stopFile != null && stopFile.existsSync()) break;
             final step = (ms - waited).clamp(1, 200);
             await Future<void>.delayed(Duration(milliseconds: step));
-            runCallbacks?.call();
+            runCallbacks();
             waited += step;
           }
         }
@@ -207,7 +139,7 @@ Future<void> _unlockAchievements(
     if (newlyUnlocked > 0) {
       storeStats(stats);
       for (var i = 0; i < 6; i++) {
-        runCallbacks?.call();
+        runCallbacks();
         await Future<void>.delayed(const Duration(milliseconds: 120));
       }
     }
@@ -222,33 +154,26 @@ Future<void> _unlockAchievements(
 /// unlock and lock exactly the named ones (`ACH_SET <result> <name>`).
 /// Same lines as the Python worker; read by lib/core/achievement_view.dart.
 Future<void> _manageAchievements(
-  DynamicLibrary lib,
-  _VoidDart? runCallbacks, {
+  SteamStats? api,
+  VoidDart runCallbacks, {
   required bool listAll,
   required List<String> unlock,
   required List<String> lock,
   Set<String> protectedNames = const {},
 }) async {
-  final stats = _findUserStats(lib);
-  if (stats == nullptr) {
+  if (api == null) {
     _say('STATUS error No ISteamUserStats interface found in this DLL.');
     return;
   }
+  final stats = api.self;
   try {
-    lib.lookupFunction<_ReqStatsNative, _ReqStatsDart>('SteamAPI_ISteamUserStats_RequestCurrentStats')(stats);
+    api.request?.call(stats);
   } catch (_) {}
-  final getNum = lib.lookupFunction<_GetNumAchNative, _GetNumAchDart>('SteamAPI_ISteamUserStats_GetNumAchievements');
-  final getName = lib.lookupFunction<_GetAchNameNative, _GetAchNameDart>('SteamAPI_ISteamUserStats_GetAchievementName');
-  final getAch = lib.lookupFunction<_GetAchNative, _GetAchDart>('SteamAPI_ISteamUserStats_GetAchievement');
-  _GetAchTimeDart? getTime;
-  _GetAttrDart? getAttr;
-  try {
-    getTime = lib.lookupFunction<_GetAchTimeNative, _GetAchTimeDart>(
-        'SteamAPI_ISteamUserStats_GetAchievementAndUnlockTime');
-  } catch (_) {}
-  try {
-    getAttr = lib.lookupFunction<_GetAttrNative, _GetAttrDart>('SteamAPI_ISteamUserStats_GetAchievementDisplayAttribute');
-  } catch (_) {}
+  final getNum = api.getNum;
+  final getName = api.getName;
+  final getAch = api.getAch;
+  final getTime = api.getTime;
+  final getAttr = api.getAttr;
 
   final k32 = DynamicLibrary.open('kernel32.dll');
   final heap = k32.lookupFunction<_GetProcessHeapNative, _GetProcessHeapDart>('GetProcessHeap')();
@@ -271,7 +196,7 @@ Future<void> _manageAchievements(
     // Wait until Steam has delivered the user's stats (first achievement readable).
     var total = 0;
     for (var i = 0; i < 75; i++) {
-      runCallbacks?.call();
+      runCallbacks();
       total = getNum(stats);
       if (total > 0) {
         final first = getName(stats, 0);
@@ -319,9 +244,9 @@ Future<void> _manageAchievements(
     }
 
     if (unlock.isNotEmpty || lock.isNotEmpty) {
-      final setAch = lib.lookupFunction<_SetAchNative, _SetAchDart>('SteamAPI_ISteamUserStats_SetAchievement');
-      final clearAch = lib.lookupFunction<_SetAchNative, _SetAchDart>('SteamAPI_ISteamUserStats_ClearAchievement');
-      final storeStats = lib.lookupFunction<_StoreStatsNative, _StoreStatsDart>('SteamAPI_ISteamUserStats_StoreStats');
+      final setAch = api.setAch;
+      final clearAch = api.clearAch;
+      final storeStats = api.storeStats;
       final known = names.toSet();
       var changed = 0;
       var count = 0;
@@ -349,17 +274,17 @@ Future<void> _manageAchievements(
         }
       }
       if (changed > 0) {
-        runCallbacks?.call();
+        runCallbacks();
         if (storeStats(stats) == 0) {
           await Future<void>.delayed(const Duration(milliseconds: 500));
-          runCallbacks?.call();
+          runCallbacks();
           storeStats(stats);
         }
       }
       _say('ACH_SET_DONE $changed/$count');
       // Give Steam a moment to send the change to its servers.
       for (var i = 0; i < 20; i++) {
-        runCallbacks?.call();
+        runCallbacks();
         await Future<void>.delayed(const Duration(milliseconds: 250));
       }
     }
@@ -430,50 +355,24 @@ Future<void> main(List<String> args) async {
     exit(2);
   }
 
-  DynamicLibrary lib;
+  SteamSession session;
   try {
-    lib = DynamicLibrary.open(dllPath);
+    session = SteamSession.open(dllPath);
   } catch (e) {
     _say('ERROR failed to load Steamworks DLL: $e');
     exit(3);
   }
 
-  var initialized = false;
+  String method;
   try {
-    final initFlat = lib.lookupFunction<_InitFlatNative, _InitFlatDart>('SteamAPI_InitFlat');
-    final rc = initFlat(nullptr);
-    if (rc == 0) {
-      initialized = true;
-    } else {
-      _say('ERROR SteamAPI_InitFlat failed (code=$rc) - is Steam running & game owned?');
-      exit(4);
-    }
-  } catch (_) {
-    try {
-      final initLegacy = lib.lookupFunction<_InitLegacyNative, _InitLegacyDart>('SteamAPI_Init');
-      if (initLegacy() != 0) {
-        initialized = true;
-      } else {
-        _say('ERROR SteamAPI_Init failed - is Steam running & game owned?');
-        exit(4);
-      }
-    } catch (e) {
-      _say('ERROR neither SteamAPI_InitFlat nor SteamAPI_Init found: $e');
-      exit(4);
-    }
+    method = session.init();
+  } catch (e) {
+    _say('ERROR $e');
+    exit(4);
   }
+  final VoidDart runCallbacks = session.runCallbacks;
 
-  if (!initialized) exit(4);
-
-  _VoidDart? runCallbacks;
-  _VoidDart? shutdown;
-  try {
-    runCallbacks = lib.lookupFunction<_VoidNative, _VoidDart>('SteamAPI_RunCallbacks');
-  } catch (_) {}
-  try {
-    shutdown = lib.lookupFunction<_VoidNative, _VoidDart>('SteamAPI_Shutdown');
-  } catch (_) {}
-
+  _say('LOG connected via $method (${dllPath.replaceAll('\\', '/').split('/').last})');
   _say('STATUS running appid=$appid');
 
   final stopF = stopFile != null ? File(stopFile) : null;
@@ -482,7 +381,7 @@ Future<void> main(List<String> args) async {
   try {
     if (listAll || unlockNames.isNotEmpty || lockNames.isNotEmpty) {
       await _manageAchievements(
-        lib,
+        session.stats(),
         runCallbacks,
         listAll: listAll,
         unlock: unlockNames,
@@ -491,7 +390,7 @@ Future<void> main(List<String> args) async {
       );
     } else if (achievementsOnly) {
       await _unlockAchievements(
-        lib,
+        session.stats(),
         runCallbacks,
         stopF,
         maxCount: achMax,
@@ -504,7 +403,7 @@ Future<void> main(List<String> args) async {
     } else {
       final sw = Stopwatch()..start();
       while (true) {
-        runCallbacks?.call();
+        runCallbacks();
         if (stopF != null && stopF.existsSync()) {
           stopped = true;
           break;
@@ -516,9 +415,7 @@ Future<void> main(List<String> args) async {
       }
     }
   } finally {
-    try {
-      shutdown?.call();
-    } catch (_) {}
+    session.shutdown();
   }
 
   _say(stopped ? 'STATUS stopped' : 'STATUS done');

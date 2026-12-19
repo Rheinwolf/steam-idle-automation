@@ -4,6 +4,13 @@
 
 Os dois programas compartilham um mesmo número de versão e saem no mesmo release. Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [3.1.7] – 2026-12-19
+
+### Adicionado – A steamclient64.dll da própria Steam
+- **A biblioteca da própria Steam:** além do `steam_api64.dll` de um jogo, o app agora pode falar com a Steam pelo `steamclient64.dll` do próprio cliente Steam (como o Steam Achievement Manager). Ela sempre combina com a sua versão da Steam e não precisa de nenhum jogo instalado.
+- *Automático* (padrão) continua usando o `steam_api64.dll` de um jogo e só muda para a biblioteca da Steam quando não encontra nenhum. *Sempre a da Steam* (Configurações) a usa toda vez.
+- **Testes:** 2 testes novos (`steam_ffi_test.dart`), 114 no total.
+
 ## [3.1.6] – 2026-12-19
 
 ### Adicionado – Pausa quando você mesmo joga
