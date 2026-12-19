@@ -4,6 +4,14 @@
 
 Entrambi i programmi condividono lo stesso numero di versione e vengono pubblicati insieme. Una versione assente qui non contiene modifiche a questo programma.
 
+## [3.2.4] – 2026-12-19
+
+### Aggiunto – Riordino facoltativo della libreria, pulizia più furba delle licenze gratuite
+- **Riordina raccolte (facoltativo):** un nuovo pulsante nelle Impostazioni crea raccolte Steam aggiuntive secondo le regole spuntate: genere principale nello store, tempo di gioco (mai / meno di 1 h / 1–10 h / oltre 10 h), installato su questo PC, licenze gratuite / app e obiettivi al 100 %. Di default non succede nulla. Le tue raccolte e il tuo ordine non vengono mai toccati: l'app scrive e rimuove solo le raccolte create da lei (riconoscibili da un prefisso). Steam deve essere chiuso, ogni scrittura fa prima un backup e *Ripristina backup* lo rimette.
+- **La pulizia delle licenze gratuite sa cosa contiene un pacchetto:** nuove colonne *Tipo* (gioco, demo, DLC, software, altro) e *Obiettivi*, lette dallo store di Steam e memorizzate per 30 giorni, più un filtro per tipo, ad es. solo *Demo*.
+- **I giochi con obiettivi sono protetti:** *Proteggi i giochi con obiettivi* è attivo di default. Queste licenze sono in grigio, non si possono selezionare e vengono escluse dalla rimozione: i giochi gratuiti con obiettivi restano, le demo possono sparire.
+- **Test:** 12 nuovi test (`test_collections_tidy.py, test_license_cleanup.py`), 371 in totale.
+
 ## [3.2.3] – 2026-12-19
 
 ### Corretto – Ore dei giochi in esecuzione mostrate troppo alte

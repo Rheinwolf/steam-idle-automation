@@ -576,7 +576,7 @@ packages:
       path: "../flutter_preview"
       relative: true
     source: path
-    version: "3.2.2+1"
+    version: "3.2.4+1"
   stream_channel:
     dependency: transitive
     description:

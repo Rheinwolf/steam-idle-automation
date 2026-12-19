@@ -18,7 +18,18 @@ class FreeLicense {
   final String name;
   final String acquired;
   bool claimedByApp;
+
+  /// game / demo / dlc / software / other ('' = not known yet), from the Steam store.
+  String kind = '';
+
+  /// A game in the package has Steam achievements (null = not known).
+  bool? achievements;
+  List<int> appIds = const [];
+
+  bool isProtected(bool protectAchievements) => protectAchievements && achievements == true;
 }
+
+typedef StoreJsonGet = Future<Object?> Function(Uri url);
 
 enum RemoveResult { removed, failed, authError }
 
@@ -82,13 +93,125 @@ class LicenseCleanup {
     return list;
   }
 
-  static List<FreeLicense> filter(List<FreeLicense> list, {String text = '', bool onlyClaimed = false}) {
+  static List<FreeLicense> filter(List<FreeLicense> list,
+      {String text = '', bool onlyClaimed = false, String kind = filterAll}) {
     final needle = text.trim().toLowerCase();
     return list
         .where((l) =>
             (!onlyClaimed || l.claimedByApp) &&
+            (kind.isEmpty || kind == filterAll || l.kind == kind) &&
             (needle.isEmpty || l.name.toLowerCase().contains(needle) || needle == '${l.packageId}'))
         .toList();
+  }
+
+  // -- what a package contains (demo / game …), mirror of license_cleanup.py --
+  static const String kindGame = 'game', kindDemo = 'demo', kindDlc = 'dlc', kindSoftware = 'software', kindOther = 'other';
+  static const List<String> kinds = [kindGame, kindDemo, kindDlc, kindSoftware, kindOther];
+  static const String filterAll = 'all';
+  static const String kindCacheFile = 'license_kinds_cache.json';
+  static const int kindTtlSeconds = 30 * 86400;
+  static const int achievementsCategory = 22;
+  static const Map<int, String> _storeTypes = {0: kindGame, 1: kindDemo, 4: kindDlc, 6: kindSoftware, 13: kindSoftware};
+
+  static List<FreeLicense> removable(List<FreeLicense> list, bool protectAchievements) =>
+      [for (final l in list) if (!l.isProtected(protectAchievements)) l];
+
+  static (String, bool?, List<int>) classifyItem(Map item) {
+    final inc = item['included_items'];
+    final apps = inc is Map && inc['included_apps'] is List ? inc['included_apps'] as List : const [];
+    final found = <String>[];
+    final ids = <int>[];
+    var ach = false;
+    for (final a in apps) {
+      if (a is! Map) continue;
+      if (a['appid'] != null) ids.add(int.parse('${a['appid']}'));
+      found.add(a['type'] == null ? kindOther : (_storeTypes[a['type']] ?? kindOther));
+      final cats = a['categories'];
+      final feats = cats is Map && cats['feature_categoryids'] is List ? cats['feature_categoryids'] as List : const [];
+      if (feats.contains(achievementsCategory)) ach = true;
+    }
+    bool? achVal = ach;
+    if (found.isEmpty) {
+      final types = item['included_types'] is List ? item['included_types'] as List : const [];
+      final incIds = [for (final a in (item['included_appids'] is List ? item['included_appids'] as List : const [])) int.parse('$a')];
+      if (types.isEmpty) return ('', null, incIds);
+      found.addAll(types.map((t) => _storeTypes[t] ?? kindOther));
+      ids.addAll(incIds);
+      achVal = null;
+    }
+    for (final k in [kindGame, kindSoftware, kindDlc, kindDemo]) {
+      if (found.contains(k)) return (k, achVal, ids);
+    }
+    return (kindOther, achVal, ids);
+  }
+
+  static Future<Object?> _storeJson(Uri url) async {
+    final client = HttpClient()..connectionTimeout = const Duration(seconds: 15);
+    try {
+      final req = await client.getUrl(url);
+      req.headers.set('User-Agent', 'SteamIdleAutomation (licenses)');
+      final resp = await req.close().timeout(const Duration(seconds: 30));
+      return jsonDecode(await resp.transform(utf8.decoder).join());
+    } finally {
+      client.close(force: true);
+    }
+  }
+
+  static Future<Map<int, (String, bool?, List<int>)>> fetchPackageKinds(List<int> ids,
+      {StoreJsonGet? get, Future<void> Function()? pause}) async {
+    final out = <int, (String, bool?, List<int>)>{};
+    for (var i = 0; i < ids.length; i += 50) {
+      final chunk = ids.sublist(i, (i + 50).clamp(0, ids.length));
+      final body = {
+        'ids': [for (final p in chunk) {'packageid': p}],
+        'context': {'language': 'english', 'country_code': 'US'},
+        'data_request': {'include_included_items': true, 'include_basic_info': true},
+      };
+      try {
+        final data = await (get ?? _storeJson)(Uri.https(
+            'api.steampowered.com', '/IStoreBrowseService/GetItems/v1/', {'input_json': jsonEncode(body)}));
+        final items = data is Map && data['response'] is Map ? (data['response'] as Map)['store_items'] : null;
+        for (final it in (items is List ? items : const [])) {
+          if (it is Map && it['id'] != null && it['success'] == 1) out[int.parse('${it['id']}')] = classifyItem(it);
+        }
+      } catch (_) {}
+      if (i + 50 < ids.length) await (pause ?? () => Future.delayed(const Duration(milliseconds: 400)))();
+    }
+    return out;
+  }
+
+  /// Fills kind/achievements, asking Steam only for packages not in the 30-day cache (same file as Python).
+  static Future<List<FreeLicense>> applyKinds(List<FreeLicense> list, String dataDir,
+      {StoreJsonGet? get, Future<void> Function()? pause, double? now}) async {
+    final t = now ?? DateTime.now().millisecondsSinceEpoch / 1000;
+    final file = File('$dataDir${Platform.pathSeparator}$kindCacheFile');
+    var cache = <String, dynamic>{};
+    try {
+      final raw = jsonDecode(await file.readAsString());
+      if (raw is Map) cache = Map<String, dynamic>.from(raw);
+    } catch (_) {}
+    final fresh = <int, Map>{};
+    cache.forEach((k, v) {
+      final id = int.tryParse(k);
+      if (id != null && v is Map && v['t'] is num && t - (v['t'] as num) < kindTtlSeconds) fresh[id] = v;
+    });
+    final missing = [for (final l in list) if (!fresh.containsKey(l.packageId)) l.packageId];
+    if (missing.isNotEmpty) {
+      final got = await fetchPackageKinds(missing, get: get, pause: pause);
+      got.forEach((id, v) => fresh[id] = {'k': v.$1, 'a': v.$2, 'ids': v.$3, 't': t});
+      try {
+        await file.parent.create(recursive: true);
+        await file.writeAsString(jsonEncode({for (final e in fresh.entries) '${e.key}': e.value}));
+      } catch (_) {}
+    }
+    for (final l in list) {
+      final v = fresh[l.packageId];
+      if (v == null) continue;
+      l.kind = '${v['k'] ?? ''}';
+      l.achievements = v['a'] is bool ? v['a'] as bool : null;
+      l.appIds = [for (final a in (v['ids'] is List ? v['ids'] as List : const [])) int.parse('$a')];
+    }
+    return list;
   }
 
   static (RemoveResult, String) interpretRemove(int status, String body) {

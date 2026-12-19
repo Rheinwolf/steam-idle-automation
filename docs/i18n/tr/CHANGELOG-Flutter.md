@@ -4,6 +4,14 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [3.2.4] – 2026-12-19
+
+### Eklendi – İsteğe bağlı kütüphane düzenleme, daha akıllı ücretsiz lisans temizliği
+- **Koleksiyonları düzenle (isteğe bağlı):** Ayarlar'daki yeni düğme, işaretlediğin kurallara göre ek Steam koleksiyonları oluşturur: mağazadaki ana tür, oynama süresi (hiç / 1 saatten az / 1–10 saat / 10 saatten fazla), bu bilgisayarda kurulu, ücretsiz lisanslar / uygulamalar ve %100 başarım. Varsayılan olarak hiçbir şey olmaz. Kendi koleksiyonlarına ve sıralamana asla dokunulmaz: uygulama yalnızca kendi oluşturduğu koleksiyonları (ad önekiyle işaretli) yazar ve siler. Steam kapalı olmalı, her yazmadan önce yedek alınır ve *Yedeği geri yükle* onu geri koyar.
+- **Ücretsiz lisans temizliği paketin içinde ne olduğunu bilir:** Steam mağazasından okunan ve 30 gün önbelleğe alınan yeni *Tür* (oyun, demo, DLC, yazılım, diğer) ve *Başarımlar* sütunları, ayrıca tür filtresi, ör. yalnızca *Demo*.
+- **Başarımlı oyunlar korunur:** *Başarımlı oyunları koru* varsayılan olarak açık. Bu lisanslar gri görünür, seçilemez ve silmede atlanır: başarımlı ücretsiz oyunlar kalır, demolar gidebilir.
+- **Testler:** 4 yeni test (`collections_tidy_test.dart, license_cleanup_test.dart`), toplam 146.
+
 ## [3.2.2] – 2026-12-19
 
 ### Eklendi – Kayıt dosyası yöneticisi

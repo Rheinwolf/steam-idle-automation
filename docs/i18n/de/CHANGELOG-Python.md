@@ -4,6 +4,14 @@
 
 Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Release. Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [3.2.4] – 2026-12-19
+
+### Neu – Optionales Bibliothek-Aufräumen, klügeres Gratis-Lizenzen-Aufräumen
+- **Sammlungen aufräumen (optional):** Ein neuer Knopf in den Einstellungen legt zusätzliche Steam-Sammlungen nach Regeln an, die du ankreuzt: Haupt-Genre im Store, Spielzeit (nie / unter 1 h / 1–10 h / über 10 h), auf diesem PC installiert, Gratis-Lizenzen / Apps und 100 % Achievements. Von selbst passiert nichts. Deine eigenen Sammlungen und Sortierungen werden nie angefasst: Die App schreibt und entfernt nur Sammlungen, die sie selbst angelegt hat (erkennbar am Namens-Präfix). Steam muss geschlossen sein, vor jedem Schreiben wird ein Backup angelegt, und *Backup wiederherstellen* spielt es zurück.
+- **Gratis-Lizenzen-Aufräumen weiß, was in einem Paket steckt:** neue Spalten *Art* (Spiel, Demo, DLC, Software, Sonstiges) und *Achievements*, aus dem Steam-Store gelesen und 30 Tage zwischengespeichert, dazu ein Filter nach Art, z. B. nur *Demo*.
+- **Spiele mit Achievements sind geschützt:** *Spiele mit Achievements schützen* ist standardmäßig an. Solche Lizenzen sind ausgegraut, lassen sich nicht markieren und werden beim Entfernen ausgelassen – Gratisspiele mit Erfolgen bleiben, Demos können weg.
+- **Tests:** 12 neue Tests (`test_collections_tidy.py, test_license_cleanup.py`), insgesamt 371.
+
 ## [3.2.3] – 2026-12-19
 
 ### Behoben – Stunden laufender Spiele zu hoch angezeigt

@@ -4,6 +4,14 @@
 
 Os dois programas compartilham um mesmo número de versão e saem no mesmo release. Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [3.2.4] – 2026-12-19
+
+### Adicionado – Organização opcional da biblioteca, limpeza de licenças grátis mais esperta
+- **Organizar coleções (opcional):** um novo botão nas Configurações cria coleções extras da Steam pelas regras que você marcar: gênero principal da loja, tempo de jogo (nunca / menos de 1 h / 1–10 h / mais de 10 h), instalado neste PC, licenças grátis / apps e 100 % das conquistas. Por padrão nada acontece. Suas próprias coleções e ordenações nunca são tocadas: o app só grava e remove coleções que ele mesmo criou (marcadas por um prefixo). A Steam precisa estar fechada, cada gravação faz um backup antes e *Restaurar backup* o devolve.
+- **A limpeza de licenças grátis sabe o que há em um pacote:** novas colunas *Tipo* (jogo, demo, DLC, software, outro) e *Conquistas*, lidas da loja Steam e guardadas por 30 dias, mais um filtro por tipo, ex.: só *Demo*.
+- **Jogos com conquistas ficam protegidos:** *Proteger jogos com conquistas* vem ligado. Essas licenças aparecem em cinza, não podem ser marcadas e ficam de fora da remoção: jogos grátis com conquistas ficam, demos podem sair.
+- **Testes:** 12 testes novos (`test_collections_tidy.py, test_license_cleanup.py`), 371 no total.
+
 ## [3.2.3] – 2026-12-19
 
 ### Corrigido – Horas dos jogos em execução exibidas altas demais
