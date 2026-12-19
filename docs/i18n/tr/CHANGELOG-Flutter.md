@@ -4,6 +4,13 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [0.7.4] – 2026-12-19
+
+### Eklendi – Çok sayıda Steam anahtarını tek seferde etkinleştirme
+- **Anahtar etkinleştir:** Free Packages sekmesindeki yeni *Anahtar etkinleştir …* düğmesi bir pencere açar. Herhangi bir metni yapıştırın (e-posta, paket sayfası, liste) – uygulama içindeki her Steam anahtarını bulur ve Free Packages girişiyle birkaç saniye arayla hesabınızda tek tek etkinleştirir.
+- Her anahtar sonucunu gösterir (etkinleştirildi, zaten sahip, geçersiz, zaten kullanılmış, ana oyun eksik, bölge kilitli …). Steam'in saatlik sınırına ulaşılınca uygulama durur, kalanlar *bekliyor* olarak kalır. Geçmiş dosyası `keys_redeemed.json` anahtarları yalnızca kısaltılmış saklar (`ABCDE-*****-*****`).
+- **Testler:** 5 yeni test (`key_redeem_test.dart`), toplam 119.
+
 ## [0.7.3] – 2026-12-19
 
 ### Eklendi – Steam'in kendi steamclient64.dll'i
