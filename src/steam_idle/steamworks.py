@@ -259,6 +259,24 @@ def find_dll(explicit: Optional[str] = None, steam_path: str = "",
     )
 
 
+def natural_order(names: list[bytes], rates: dict[str, float]) -> list[bytes]:
+    """Most common achievements first (by worldwide unlock rate), unknown ones last; ties keep their order."""
+    def key(item: tuple[int, bytes]) -> tuple[int, float, int]:
+        idx, name = item
+        rate = rates.get(name.decode("utf-8", "replace"))
+        return (1, 0.0, idx) if rate is None else (0, -rate, idx)
+    return [name for _, name in sorted(enumerate(names), key=key)]
+
+
+def pause_seconds(delay: float, delay_max: float = 0.0,
+                  rng: Optional[Callable[[float, float], float]] = None) -> float:
+    """Fixed ``delay``, or a random pause between ``delay`` and ``delay_max`` when that is larger."""
+    if delay_max > delay:
+        import random
+        return (rng or random.uniform)(delay, delay_max)
+    return delay
+
+
 class Steamworks:
     """Minimal Steamworks session for exactly one AppID."""
 
@@ -428,7 +446,9 @@ class Steamworks:
     def unlock_achievements(self, max_count: int = 0, delay_seconds: float = 0.0,
                             should_stop: Callable[[], bool] = lambda: False,
                             on_unlock: Optional[Callable[[int, int, str], None]] = None,
-                            skip: Optional[set[str]] = None) -> tuple[int, int, int]:
+                            skip: Optional[set[str]] = None, order: Optional[dict[str, float]] = None,
+                            delay_max_seconds: float = 0.0,
+                            rng: Optional[Callable[[float, float], float]] = None) -> tuple[int, int, int]:
         """Unlock achievements, optionally capped at ``max_count`` and spaced by ``delay_seconds``.
 
         ``skip`` holds API names that must not be touched (protected, server-only
@@ -437,6 +457,11 @@ class Steamworks:
         Returns ``(newly_unlocked, total, remaining_locked)``. When ``delay_seconds`` > 0,
         ``StoreStats`` is called after each individual achievement so Steam records
         distinct unlock timestamps, and waiting aborts promptly when ``should_stop`` triggers.
+
+        Natural unlocking: ``order`` maps API names to their worldwide unlock rate,
+        so the most common achievements come first (unknown ones last, schema order
+        kept), and with ``delay_max_seconds`` > ``delay_seconds`` every pause is a
+        random length in between.
         """
         total = self.load_stats()
         if total == 0:
@@ -468,6 +493,8 @@ class Steamworks:
         if not locked:
             return 0, total, 0
 
+        if order:
+            locked = natural_order(locked, order)
         batch = locked[:max_count] if max_count > 0 else locked
         unlocked = 0
         attempted = 0
@@ -493,7 +520,7 @@ class Steamworks:
                     if on_unlock is not None:
                         on_unlock(unlocked, len(batch), name.decode("utf-8", "replace"))
                 if idx + 1 < len(batch):
-                    wait_until = time.monotonic() + delay_seconds
+                    wait_until = time.monotonic() + pause_seconds(delay_seconds, delay_max_seconds, rng)
                     while time.monotonic() < wait_until:
                         if should_stop():
                             break

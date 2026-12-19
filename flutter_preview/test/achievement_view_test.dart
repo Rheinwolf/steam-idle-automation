@@ -71,4 +71,14 @@ void main() {
       '--unlock', 'A,B', '--lock', 'C', '--steam-path', 'C:/Steam',
     ]);
   });
+
+  test('natural order: most common first, unknown last, ties keep order', () {
+    expect(
+      AchievementView.naturalOrder(['RARE', 'UNKNOWN', 'COMMON', 'MID', 'UNKNOWN2'],
+          {'RARE': 0.4, 'COMMON': 87.5, 'MID': 20.0}),
+      ['COMMON', 'MID', 'RARE', 'UNKNOWN', 'UNKNOWN2'],
+    );
+    expect(AchievementView.naturalOrder(['B', 'A'], {'A': 5.0, 'B': 5.0}), ['B', 'A']);
+    expect(AchievementView.naturalOrder(['X', 'Y'], {}), ['X', 'Y']);
+  });
 }

@@ -325,7 +325,8 @@ def select_achievement_games(
 def worker_command(appid: int, seconds: float, achievements: bool, dll: Optional[str],
                    stop_file: Optional[str], achievements_only: bool = False,
                    frozen: Optional[bool] = None, achievements_max: int = 0,
-                   achievements_delay: float = 0.0, debug: bool = False, steam_path: str = "") -> list[str]:
+                   achievements_delay: float = 0.0, debug: bool = False, steam_path: str = "",
+                   achievements_natural: bool = False, achievements_delay_max: float = 0.0) -> list[str]:
     is_exe = bool(getattr(sys, "frozen", False)) if frozen is None else frozen
     prefix = [sys.executable, "--worker"] if is_exe else [sys.executable, "-m", "steam_idle.worker"]
     cmd = [*prefix, "--appid", str(appid),
@@ -339,6 +340,10 @@ def worker_command(appid: int, seconds: float, achievements: bool, dll: Optional
             cmd += ["--achievements-max", str(achievements_max)]
         if achievements_delay > 0:
             cmd += ["--achievements-delay", f"{achievements_delay:g}"]
+        if achievements_delay_max > achievements_delay:
+            cmd += ["--achievements-delay-max", f"{achievements_delay_max:g}"]
+        if achievements_natural:
+            cmd.append("--achievements-natural")
     if dll:
         cmd += ["--dll", dll]
     if stop_file:
@@ -419,6 +424,7 @@ class Job:
     def __init__(self, game: Game, seconds: float, achievements: bool, dll: Optional[str],
                  stop_dir: Path, on_line: Callable[["Job", str], None], achievements_only: bool = False,
                  achievements_max: int = 0, achievements_delay: float = 0.0, debug: bool = False,
+                 achievements_natural: bool = False, achievements_delay_max: float = 0.0,
                  steam_path: str = "") -> None:
         self.game = game
         self.seconds = seconds
@@ -438,6 +444,7 @@ class Job:
         env["PYTHONUNBUFFERED"] = "1"
         cmd = worker_command(game.appid, seconds, achievements, dll, str(self.stop_file), achievements_only,
                              achievements_max=achievements_max, achievements_delay=achievements_delay, debug=debug,
+                             achievements_natural=achievements_natural, achievements_delay_max=achievements_delay_max,
                              steam_path=steam_path)
         self.process = subprocess.Popen(
             cmd,
@@ -754,7 +761,10 @@ class Scheduler:
         if self.mode == MODE_ACHIEVEMENTS:
             if self.settings.achievements_delay_seconds > 0:
                 est_count = self.settings.achievements_max if self.settings.achievements_max > 0 else 10
-                return max(ACHIEVEMENT_SECONDS, est_count * self.settings.achievements_delay_seconds + 5.0)
+                delay = self.settings.achievements_delay_seconds
+                delay_max = getattr(self.settings, "achievements_delay_max_seconds", 0.0) or 0.0
+                pause = (delay + delay_max) / 2 if delay_max > delay else delay
+                return max(ACHIEVEMENT_SECONDS, est_count * pause + 5.0)
             return ACHIEVEMENT_SECONDS
         return run_seconds(game, self.settings)
 
@@ -905,6 +915,8 @@ class Scheduler:
                                          achievements_only=ach_only,
                                          achievements_max=self.settings.achievements_max,
                                          achievements_delay=self.settings.achievements_delay_seconds,
+                                         achievements_natural=bool(getattr(self.settings, "achievements_natural", False)),
+                                         achievements_delay_max=float(getattr(self.settings, "achievements_delay_max_seconds", 0.0) or 0.0),
                                          debug=is_debug_all(),
                                          steam_path=getattr(self.settings, "steam_path", "") or ""))
                     started = True

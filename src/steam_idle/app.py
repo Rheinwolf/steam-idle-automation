@@ -1079,6 +1079,10 @@ class App:
         self.vars["achievements_delay_seconds"] = tk.StringVar(value=f"{s.achievements_delay_seconds:g}")
         ttk.Spinbox(pacing_row, from_=0, to=86400, increment=5, width=5,
                     textvariable=self.vars["achievements_delay_seconds"]).pack(side="left", padx=(6, 0))
+        ttk.Label(pacing_row, text=t("achievements_delay_max_seconds")).pack(side="left", padx=(8, 0))
+        self.vars["achievements_delay_max_seconds"] = tk.StringVar(value=f"{s.achievements_delay_max_seconds:g}")
+        ttk.Spinbox(pacing_row, from_=0, to=86400, increment=5, width=5,
+                    textvariable=self.vars["achievements_delay_max_seconds"]).pack(side="left", padx=(6, 0))
         ttk.Label(extras, text=t("achievements_pacing")).grid(row=0, column=0, sticky="w", pady=2, padx=(0, 12))
         pacing_row.grid(row=0, column=1, columnspan=2, sticky="w", pady=2)
         self.vars["pacing_preview"] = tk.StringVar(value="")
@@ -1089,6 +1093,11 @@ class App:
         ))
         self.vars["achievements_max"].trace_add("write", lambda *_: self._update_pacing_preview())
         self.vars["achievements_delay_seconds"].trace_add("write", lambda *_: self._update_pacing_preview())
+        self.vars["achievements_delay_max_seconds"].trace_add("write", lambda *_: self._update_pacing_preview())
+        self.vars["achievements_natural"] = tk.BooleanVar(value=s.achievements_natural)
+        ttk.Checkbutton(extras, text=t("achievements_natural"), variable=self.vars["achievements_natural"],
+                        command=self._update_pacing_preview
+                        ).grid(row=5, column=0, columnspan=3, sticky="w", pady=(4, 2))
         self._update_pacing_preview()
         self._update_slot_pool_preview()
         ach_order_settings_combo = ttk.Combobox(
@@ -2862,6 +2871,15 @@ class App:
             text = self.t("pacing_preview_cap_instant", par=par_label, max=max_cnt)
         else:
             text = self.t("pacing_preview_cap_delay", par=par_label, max=max_cnt, sec=f"{delay:g}")
+        try:
+            delay_max = float(str(self.vars["achievements_delay_max_seconds"].get()).replace(",", ".").strip() or 0)
+        except (KeyError, ValueError):
+            delay_max = 0.0
+        if delay > 0 and delay_max > delay:
+            text += " " + self.t("pacing_preview_random", lo=f"{delay:g}", hi=f"{delay_max:g}")
+        natural = self.vars.get("achievements_natural")
+        if natural is not None and natural.get():
+            text += " " + self.t("pacing_preview_natural")
         self.vars["pacing_preview"].set(text)
 
     def _selected_storage_mode(self) -> str:
@@ -2941,6 +2959,8 @@ class App:
         s.achievements_max_parallel = number("achievements_max_parallel", int)
         s.achievements_max = number("achievements_max", int)
         s.achievements_delay_seconds = number("achievements_delay_seconds", float)
+        s.achievements_delay_max_seconds = number("achievements_delay_max_seconds", float)
+        s.achievements_natural = bool(self.vars["achievements_natural"].get())
         s.achievements_order = normalize_achievements_order(self._selected_ach_order())
         s.test_appid = number("test_appid", int)
         s.excluded = parse_excluded(self.vars["excluded"].get())
@@ -3674,6 +3694,11 @@ class App:
         max_text = str(s.achievements_max) if s.achievements_max > 0 else self.t("pacing_all")
         delay_text = (self.t("pacing_every", sec=f"{s.achievements_delay_seconds:g}")
                       if s.achievements_delay_seconds > 0 else self.t("pacing_instant"))
+        if s.achievements_delay_seconds > 0 and s.achievements_delay_max_seconds > s.achievements_delay_seconds:
+            delay_text = self.t("pacing_every_random", lo=f"{s.achievements_delay_seconds:g}",
+                                hi=f"{s.achievements_delay_max_seconds:g}")
+        if s.achievements_natural:
+            delay_text += ", " + self.t("pacing_natural_short")
         return self.t("pacing_summary_custom", par=par_label, max=max_text, delay=delay_text)
 
     def on_achievements(self) -> None:
@@ -5599,6 +5624,11 @@ class App:
             s.achievements_delay_seconds = max(0.0, float(str(self.vars["achievements_delay_seconds"].get()).replace(",", ".")))
         except ValueError:
             pass
+        try:
+            s.achievements_delay_max_seconds = max(0.0, float(str(self.vars["achievements_delay_max_seconds"].get()).replace(",", ".")))
+        except ValueError:
+            pass
+        s.achievements_natural = bool(self.vars["achievements_natural"].get())
         s.achievements_order = normalize_achievements_order(self._selected_ach_order())
         save_settings(s)
 

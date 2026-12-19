@@ -66,6 +66,10 @@ def parse_args(argv: Optional[list[str]] = None) -> argparse.Namespace:
                         help="maximum achievements to unlock per run (0 = all)")
     parser.add_argument("--achievements-delay", type=float, default=0.0,
                         help="seconds to wait between each unlocked achievement (0 = instant)")
+    parser.add_argument("--achievements-natural", action="store_true",
+                        help="natural unlocking: most common achievements first (worldwide unlock rate)")
+    parser.add_argument("--achievements-delay-max", type=float, default=0.0,
+                        help="random pause between --achievements-delay and this many seconds")
     parser.add_argument("--list-achievements", action="store_true",
                         help="print every achievement as 'ACH_ITEM <json>' and exit")
     parser.add_argument("--unlock", default="", help="comma-separated achievement API names to unlock")
@@ -83,6 +87,8 @@ def parse_args(argv: Optional[list[str]] = None) -> argparse.Namespace:
         parser.error("--achievements-max must be zero or positive")
     if args.achievements_delay < 0:
         parser.error("--achievements-delay must be zero or positive")
+    if args.achievements_delay_max < 0:
+        parser.error("--achievements-delay-max must be zero or positive")
     if args.minutes is not None:
         args.seconds = args.minutes * 60
     else:
@@ -210,6 +216,18 @@ def _protected_names(appid: int, steam_path: str = "") -> set[str]:
         return set()
 
 
+def _global_rates(appid: int) -> dict[str, float]:
+    """Worldwide unlock rate per achievement (empty without network)."""
+    try:
+        if __package__ in (None, ""):
+            from steam_idle.achievement_view import fetch_global_percentages
+        else:
+            from .achievement_view import fetch_global_percentages
+        return fetch_global_percentages(appid)
+    except Exception:
+        return {}
+
+
 def run(args: argparse.Namespace) -> int:
     appid = args.appid
     debug = bool(getattr(args, "debug", False))
@@ -274,12 +292,19 @@ def run(args: argparse.Namespace) -> int:
                 if protected:
                     say(appid, f"{len(protected)} protected achievement(s) skipped "
                                "(server-only, Steam ignores a client unlock)")
+                order = None
+                if getattr(args, "achievements_natural", False):
+                    order = _global_rates(appid)
+                    say(appid, f"Natural unlocking: {len(order)} worldwide unlock rate(s), most common first"
+                               if order else "Natural unlocking: no worldwide unlock rates, game order kept")
                 unlocked, total, remaining = steam.unlock_achievements(
                     max_count=args.achievements_max,
                     delay_seconds=args.achievements_delay,
                     should_stop=should_stop,
                     on_unlock=on_unlock,
                     skip=protected,
+                    order=order,
+                    delay_max_seconds=getattr(args, "achievements_delay_max", 0.0),
                 )
                 say(appid, f"Achievements: {unlocked} newly unlocked, {total} in total, {remaining} remaining, "
                            f"{steam.last_protected} protected")

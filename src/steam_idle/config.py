@@ -304,6 +304,8 @@ class Settings:
     achievements_max_parallel: int = 1       # separate concurrency for Achievements mode (1–32)
     achievements_max: int = 0                # 0 = unlock all achievements per game
     achievements_delay_seconds: float = 0.0  # 0 = instant; >0 = wait N seconds between achievements
+    achievements_delay_max_seconds: float = 0.0  # > delay = random pause between the two (natural unlocking)
+    achievements_natural: bool = False       # most common achievements first (worldwide unlock rate)
     achievements_order: str = ACH_ORDER_PROGRESS  # queue & overview ordering for Achievements mode
     playtime_order: str = PT_ORDER_LEAST_LEFT     # queue & overview ordering for Playtime mode
     language: str = ""  # "" = automatic
@@ -462,6 +464,8 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     settings.achievements_max_parallel = max(1, min(int(settings.achievements_max_parallel), STEAM_PARALLEL_LIMIT))
     settings.achievements_max = max(0, int(settings.achievements_max))
     settings.achievements_delay_seconds = max(0.0, float(settings.achievements_delay_seconds))
+    settings.achievements_delay_max_seconds = max(0.0, float(settings.achievements_delay_max_seconds))
+    settings.achievements_natural = bool(settings.achievements_natural)
     settings.achievements_order = normalize_achievements_order(settings.achievements_order)
     settings.playtime_order = normalize_playtime_order(settings.playtime_order)
     settings.free_batch_size = max(0, min(int(settings.free_batch_size), 50))

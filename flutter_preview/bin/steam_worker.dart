@@ -1,8 +1,10 @@
 import 'dart:convert';
 import 'dart:ffi';
 import 'dart:io';
+import 'dart:math' as math;
 
 import 'package:steam_idle_preview/core/ach_schema.dart';
+import 'package:steam_idle_preview/core/achievement_view.dart';
 
 /// Standalone pure-Dart FFI Steamworks worker (`dart compile exe bin/steam_worker.dart -o steam_worker.exe`).
 ///
@@ -90,6 +92,8 @@ Future<void> _unlockAchievements(
   File? stopFile, {
   required int maxCount,
   required double delaySec,
+  double delayMaxSec = 0,
+  Map<String, double> naturalRates = const {},
   Set<String> protectedNames = const {},
 }) async {
   final stats = _findUserStats(lib);
@@ -163,6 +167,14 @@ Future<void> _unlockAchievements(
       }
     }
     if (protectedSkipped > 0) _say('ACH_PROTECTED $protectedSkipped');
+    if (naturalRates.isNotEmpty) {
+      final ordered = AchievementView.naturalOrder(lockedPtrs.map(_cString).toList(), naturalRates);
+      final byName = {for (final p in lockedPtrs) _cString(p): p};
+      lockedPtrs
+        ..clear()
+        ..addAll(ordered.map((n) => byName[n]!));
+    }
+    final rnd = math.Random();
 
     _say('ACH_PROGRESS $alreadyUnlocked/$total');
 
@@ -178,7 +190,8 @@ Future<void> _unlockAchievements(
         }
         _say('ACH_PROGRESS ${alreadyUnlocked + newlyUnlocked}/$total');
         if (delaySec > 0) {
-          final ms = (delaySec * 1000).round();
+          final pause = delayMaxSec > delaySec ? delaySec + rnd.nextDouble() * (delayMaxSec - delaySec) : delaySec;
+          final ms = (pause * 1000).round();
           var waited = 0;
           while (waited < ms) {
             if (stopFile != null && stopFile.existsSync()) break;
@@ -374,6 +387,8 @@ Future<void> main(List<String> args) async {
   var achievementsOnly = false;
   var achMax = 0;
   var achDelay = 1.0;
+  var achDelayMax = 0.0;
+  var achNatural = false;
   var steamPath = '';
   var listAll = false;
   var unlockNames = <String>[];
@@ -397,6 +412,10 @@ Future<void> main(List<String> args) async {
       achDelay = double.tryParse(args[++i]) ?? 1.0;
     } else if (a == '--steam-path' && i + 1 < args.length) {
       steamPath = args[++i];
+    } else if (a == '--achievements-delay-max' && i + 1 < args.length) {
+      achDelayMax = double.tryParse(args[++i]) ?? 0.0;
+    } else if (a == '--achievements-natural') {
+      achNatural = true;
     } else if (a == '--list-achievements') {
       listAll = true;
     } else if (a == '--unlock' && i + 1 < args.length) {
@@ -477,6 +496,8 @@ Future<void> main(List<String> args) async {
         stopF,
         maxCount: achMax,
         delaySec: achDelay,
+        delayMaxSec: achDelayMax,
+        naturalRates: achNatural ? await AchievementView.fetchGlobalPercentages(appid) : const {},
         protectedNames: steamPath.isEmpty ? const {} : AchSchema.readProtectedSync(Directory(steamPath), appid),
       );
       if (stopF != null && stopF.existsSync()) stopped = true;
