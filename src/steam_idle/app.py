@@ -19,7 +19,7 @@ import webbrowser
 from pathlib import Path
 from tkinter import filedialog, font as tkfont
 from tkinter import messagebox, scrolledtext, simpledialog, ttk
-from typing import Optional
+from typing import Iterable, Optional
 
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -66,7 +66,7 @@ from .freepackages import (CLAIM_AUTH_ERROR, CLAIM_CHECKING, CLAIM_CLAIMING, CLA
 from .i18n import LANGUAGE_NAMES, Translator
 from .library import (KIND_FREE, Game, LibraryError, apply_achievement_progress, fetch_achievement_progress,
                       fetch_library, find_steam_folder, read_owned_package_ids, read_packageinfo)
-from .progress import (ACH_TAB_ALL, ACH_TAB_OPEN, ACH_TABS, achievement_tab_of, checked_appids,
+from .progress import (ACH_TAB_ALL, ACH_TAB_CHECKED, ACH_TAB_OPEN, ACH_TABS, achievement_tab_of, checked_appids,
                        count_achievement_tabs, filter_achievement_tab, without_protected,
                        ROW_CHECKED, ROW_DONE, ROW_EXCLUDED, ROW_FILTERED, ROW_NO_ACHIEVEMENTS, ROW_OPEN,
                        ROW_RUNNING, ROW_WAITING, build_achievement_view, build_view)
@@ -680,12 +680,13 @@ class App:
                              command=lambda tb=ach_tab: self._set_ach_status_tab(tb))
             btn.pack(side="left", padx=(0, 5))
             self._ach_tab_buttons[ach_tab] = btn
-        # Like "Retry skipped" in Free Packages: send every "Checked – protected" title back to Open.
-        self.btn_ach_retry_protected = ttk.Button(self.ach_order_bar, text=t("ach_retry_protected", n="0"),
-                                                  style="Compact.TButton", command=self.on_ach_retry_protected)
-        self.btn_ach_retry_protected.pack(side="left", padx=(0, 5))
-        ttk.Label(self.ach_order_bar, text=t("achievements_order") + ":", style="Muted.TLabel").pack(
-            side="left", padx=(10, 0))
+        # Like "Retry skipped ▾" in Free Packages, set apart from the tabs and without a count:
+        # a menu that sends "Checked – protected" titles back to Open. Shown only on that tab.
+        self.btn_ach_retry_protected = ttk.Button(self.ach_order_bar, text=t("ach_retry_protected_btn"),
+                                                  style="Compact.TButton", command=self._open_ach_retry_menu)
+        self.ach_order_label = ttk.Label(self.ach_order_bar, text=t("achievements_order") + ":",
+                                         style="Muted.TLabel")
+        self.ach_order_label.pack(side="left", padx=(10, 0))
         self.ach_order_combo = ttk.Combobox(
             self.ach_order_bar,
             values=list(self._ach_order_labels.values()),
@@ -2173,6 +2174,11 @@ class App:
                 menu.add_command(
                     label=t("lib_ctx_requeue_ach"),
                     command=lambda aid=appid, nm=name: self._requeue_achievement_game(aid, nm),
+                )
+            if self._ach_status_tab == ACH_TAB_CHECKED:
+                menu.add_command(
+                    label=t("lib_ctx_retry_protected"),
+                    command=lambda aid=appid: self.on_ach_retry_protected(only=(aid,)),
                 )
             menu.add_separator()
         else:
@@ -4275,23 +4281,55 @@ class App:
                           else "Compact.TButton")
         retry_btn = getattr(self, "btn_ach_retry_protected", None)
         if retry_btn is not None:
-            n = counts.get("checked", 0)
-            retry_btn.configure(text=self.t("ach_retry_protected", n=f"{n:,}"),
-                                state="normal" if n else "disabled")
+            self._ach_checked_count = counts.get("checked", 0)
+            show = self._ach_status_tab == ACH_TAB_CHECKED
+            if show and not retry_btn.winfo_manager():
+                retry_btn.pack(side="left", padx=(10, 0), before=self.ach_order_label)
+            elif not show and retry_btn.winfo_manager():
+                retry_btn.pack_forget()
+            retry_btn.configure(state="normal" if self._ach_checked_count else "disabled")
 
-    def on_ach_retry_protected(self) -> None:
-        """Send every "Checked – protected" title back to Open so the next Achievements run re-checks it."""
+    def _protected_appids_now(self) -> list[int]:
+        """AppIDs currently in the "Checked – protected" tab."""
         if not self.games:
-            return
+            return []
         snap = self.ach_snapshot if self.ach_scheduler is not None else None
         view = build_achievement_view(self.games, self.settings, self.ach_done, snap,
                                       self.session_unlocked, snap is not None, self.session_ach_totals,
                                       random_seed=self._ach_random_seed)
-        appids = checked_appids(view.rows)
+        return checked_appids(view.rows)
+
+    def _open_ach_retry_menu(self) -> None:
+        """Menu under the retry button: all protected titles, with their count."""
+        n = len(self._protected_appids_now())
+        menu = tk.Menu(self.root, tearoff=0, bg=CARD, fg=TEXT,
+                       activebackground="#2e5c8a", activeforeground="#ffffff", relief="flat", bd=1)
+        menu.add_command(label=self.t("ach_retry_menu_all", n=f"{n:,}"), command=self.on_ach_retry_protected,
+                         state="normal" if n else "disabled")
+        menu.add_separator()
+        menu.add_command(label=self.t("ach_retry_menu_hint"), state="disabled")
+        btn = self.btn_ach_retry_protected
+        try:
+            menu.tk_popup(btn.winfo_rootx(), btn.winfo_rooty() + btn.winfo_height())
+        finally:
+            menu.grab_release()
+
+    def on_ach_retry_protected(self, only: Optional[Iterable[int]] = None) -> None:
+        """Send "Checked – protected" titles back to Open so the next Achievements run re-checks them.
+
+        ``only`` limits it to the given AppIDs (right-click on one title); otherwise all of them.
+        """
+        if not self.games:
+            return
+        appids = self._protected_appids_now()
+        if only is not None:
+            wanted_ids = set(only)
+            appids = [a for a in appids if a in wanted_ids]
         if not appids:
             messagebox.showinfo(self.t("title"), self.t("ach_retry_protected_none"))
             return
-        if not messagebox.askyesno(self.t("title"), self.t("ach_retry_protected_confirm", n=f"{len(appids):,}")):
+        if only is None and not messagebox.askyesno(
+                self.t("title"), self.t("ach_retry_protected_confirm", n=f"{len(appids):,}")):
             return
         self._ach_protected_retry = frozenset(self._ach_protected_retry | set(appids))
         for aid in appids:
@@ -4309,7 +4347,10 @@ class App:
         msg = self.t("ach_retry_protected_done", n=f"{len(appids):,}")
         self._append(msg)
         self.status.set(msg)
-        self._set_ach_status_tab(ACH_TAB_OPEN)
+        if only is None:
+            self._set_ach_status_tab(ACH_TAB_OPEN)
+        else:
+            self._render()
         self._update_controls()
 
     # -- achievement view (one game) ----------------------------------------
