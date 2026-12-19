@@ -4,6 +4,13 @@
 
 Beide programma's delen één versienummer en verschijnen in dezelfde release. Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [3.1.5] – 2026-12-19
+
+### Toegevoegd – Ruilkaarten farmen
+- **Ruilkaarten farmen:** een nieuwe knop *Ruilkaarten* in de speeltijdweergave leest je badgepagina op steamcommunity.com (met de login uit het tabblad Free Packages) en toont elk spel dat nog kaartdrops over heeft, die met de minste eerst.
+- *Farmen starten* laat tot N van deze spellen tegelijk draaien (standaard 4), leest de badgepagina om de paar minuten opnieuw (standaard 20), stopt spellen zonder drops en start de volgende tot er geen drops meer over zijn. Uitgesloten spellen worden overgeslagen; farmen deelt Steams limiet van 32 spellen met de andere modi.
+- **Tests:** 10 nieuwe tests (`test_card_farming.py`), in totaal 294.
+
 ## [3.1.3] – 2026-12-19
 
 ### Toegevoegd – Gratis licenties opruimen

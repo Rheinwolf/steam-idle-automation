@@ -4,6 +4,13 @@
 
 Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Release. Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [3.1.5] – 2026-12-19
+
+### Neu – Sammelkarten farmen
+- **Sammelkarten farmen:** Ein neuer Knopf *Sammelkarten* in der Spielzeit-Ansicht liest deine Abzeichen-Seite auf steamcommunity.com (mit dem Login aus dem Reiter Free Packages) und listet jedes Spiel, das noch Karten-Drops übrig hat – die mit den wenigsten zuerst.
+- *Farmen starten* lässt bis zu N dieser Spiele gleichzeitig laufen (Standard 4), liest die Abzeichen-Seite alle paar Minuten neu (Standard 20), stoppt Spiele ohne Drops und startet die nächsten, bis keine Drops mehr übrig sind. Ausgeschlossene Spiele bleiben außen vor; das Farmen teilt sich Steams 32-Spiele-Grenze mit den anderen Modi.
+- **Tests:** 5 neue Tests (`card_farming_test.dart`), insgesamt 109.
+
 ## [3.1.3] – 2026-12-19
 
 ### Neu – Gratis-Lizenzen aufräumen

@@ -353,6 +353,8 @@ class Settings:
     free_only_promos: bool = False         # only limited-time giveaways (-100 %), no free-to-play
     free_watch_hours: int = 0              # watcher mode (#13): check for new giveaways every N hours, 0 = off
     free_watch_claim: bool = True          # watcher mode claims new giveaways itself (else only reports them)
+    cards_parallel: int = 4                # card farming (#15): games idled at the same time
+    cards_check_minutes: int = 20          # card farming: look at the badges page every N minutes
     free_batch_size: int = 0        # 0 = run continuously until Steam's activation limit; 1–50 = pause/pipeline checkpoint
     free_cooldown_minutes: int = 91
     # Own activation counter (rolling window). New installs: 30 per 90 minutes (Steam's real limit).
@@ -465,6 +467,8 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     _migrate_free_window(settings, data)
     settings.free_watch_hours = max(0, min(int(settings.free_watch_hours), 168))
     settings.free_watch_claim = bool(settings.free_watch_claim)
+    settings.cards_parallel = max(1, min(int(settings.cards_parallel), 32))
+    settings.cards_check_minutes = max(5, min(int(settings.cards_check_minutes), 120))
     settings.hours_per_game = max(0.0, float(settings.hours_per_game))
     settings.max_parallel = max(1, min(int(settings.max_parallel), STEAM_PARALLEL_LIMIT))
     settings.achievements_max_parallel = max(1, min(int(settings.achievements_max_parallel), STEAM_PARALLEL_LIMIT))

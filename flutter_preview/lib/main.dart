@@ -16,6 +16,7 @@ import 'core/cover_cache.dart';
 import 'core/debug_log.dart';
 import 'core/eta.dart';
 import 'core/free_packages.dart';
+import 'core/card_farming.dart';
 import 'core/free_watch.dart';
 import 'core/license_cleanup.dart';
 import 'core/l10n.dart';
@@ -34,7 +35,7 @@ import 'remote_qr.dart';
 import 'theme.dart';
 
 /// The one place for the app version (window, sidebar, debug log).
-const String kAppVersion = '3.1.3';
+const String kAppVersion = '3.1.5';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -179,6 +180,11 @@ class _PreviewShellState extends State<PreviewShell>
   bool _freeWatchBusy = false;
   FreeWatchState _freeWatchState = FreeWatchState();
   Timer? _freeWatchTimer;
+  CardFarmer? _cardFarmer;
+  int _cardsParallel = 4;
+  int _cardsCheckMinutes = 20;
+  List<CardGame> _cardGames = const [];
+  VoidCallback? _cardDialogRefresh;
   final TextEditingController _freeWatchHoursCtrl = TextEditingController(text: '0');
   bool _refundGuard = true;
   int _refundGuardDays = 14;
@@ -1003,6 +1009,7 @@ class _PreviewShellState extends State<PreviewShell>
   void dispose() {
     _disposed = true;
     _freeWatchTimer?.cancel();
+    _cardFarmer?.stop();
     _freeWatchHoursCtrl.dispose();
     WidgetsBinding.instance.removeObserver(this);
     unawaited(_remote?.stop());
@@ -1290,6 +1297,226 @@ class _PreviewShellState extends State<PreviewShell>
 
   /// Achievement view (#11): every achievement of one game, unlock or lock single ones.
   // -- Clean up free licenses (#14) ----------------------------------------
+
+  // -- Trading card farming (#15) ---------------------------------------------
+  int? get _cardSteamId => CardFarming.steamIdFromLoginSecure(_userConfig.freeSteamLoginSecure);
+
+  void _cardEvent(CardEvent ev, [Object? data]) {
+    switch (ev) {
+      case CardEvent.round:
+        final todo = data as List<CardGame>;
+        _cardGames = todo;
+        _addLog(tr('Karten-Farmen: {0} Spiel(e) mit {1} Drop(s) übrig.',
+            ['${todo.length}', '${todo.fold<int>(0, (a, g) => a + g.drops)}']), tag: 'cards');
+      case CardEvent.started:
+        final g = data as CardGame;
+        _addLog(tr('Karten-Farmen: {0} gestartet ({1} Drop(s) übrig).', [g.name, '${g.drops}']), tag: 'cards');
+      case CardEvent.finished:
+        _addLog(tr('Karten-Farmen: {0} hat keine Drops mehr und wurde gestoppt.', [(data as CardGame).name]), tag: 'cards');
+      case CardEvent.auth:
+        _addLog(tr('Steam Community sieht deinen Login nicht. Melde dich bei Free Packages neu an.'),
+            tag: 'cards', severity: 'warn');
+      case CardEvent.error:
+        _addLog(tr('Karten-Farmen: {0}', ['$data']), tag: 'cards', severity: 'warn');
+      case CardEvent.done:
+        _addLog(tr('Karten-Farmen fertig: keine Karten-Drops mehr übrig.'), tag: 'cards');
+        _showToast(tr('🃏 Karten-Farmen fertig: keine Drops mehr übrig.'));
+      case CardEvent.stopped:
+        _addLog(tr('Karten-Farmen gestoppt.'), tag: 'cards');
+      case CardEvent.ended:
+        _cardFarmer = null;
+    }
+    if (mounted && !_disposed) setState(() {});
+    _cardDialogRefresh?.call();
+  }
+
+  Future<bool> _startCardFarming() async {
+    if (_cardFarmer != null) return true;
+    final steamId = _cardSteamId;
+    if (!_usingRealSteam || !_userConfig.hasFreeSession || steamId == null) {
+      _showToast(tr('Bitte zuerst bei Free Packages anmelden (Steam-Login).'));
+      return false;
+    }
+    if (!_canRunNativeSteamworks) {
+      _showToast(tr('⚠ Steamworks-DLL oder steam_worker.exe nicht gefunden.'));
+      return false;
+    }
+    final cfg = _userConfig;
+    final dll = _steamDllPath!;
+    final farmer = CardFarmer(
+      fetch: () => CardFarming.fetch(cfg.freeSessionId, cfg.freeSteamLoginSecure, steamId),
+      startGame: (g) => _workerMgr.startGame(appid: g.appid, dllPath: dll, seconds: 0, owner: 'cards'),
+      stopGame: (id) => _workerMgr.stopGame(id),
+      isRunning: (id) => _slotPool.ownerOf(id) == 'cards',
+      onEvent: _cardEvent,
+      maxParallel: _cardsParallel,
+      checkMinutes: _cardsCheckMinutes,
+      excluded: cfg.excluded,
+    );
+    setState(() => _cardFarmer = farmer);
+    _addLog(tr('Karten-Farmen gestartet ({0} Spiel(e) gleichzeitig, Prüfung alle {1} Min.).',
+        ['$_cardsParallel', '$_cardsCheckMinutes']), tag: 'cards');
+    unawaited(farmer.run());
+    return true;
+  }
+
+  Future<void> _openCardFarming() async {
+    final steamId = _cardSteamId;
+    if (!_usingRealSteam || !_userConfig.hasFreeSession || steamId == null) {
+      _showToast(tr('Bitte zuerst bei Free Packages anmelden (Steam-Login).'));
+      return;
+    }
+    final p = AppPalette.of(widget.preset);
+    final cfg = _userConfig;
+    var busy = true;
+    var status = tr('Lese deine Abzeichen-Seite …');
+    var started = false;
+    final parCtrl = TextEditingController(text: '$_cardsParallel');
+    final minCtrl = TextEditingController(text: '$_cardsCheckMinutes');
+
+    await showDialog<void>(
+      context: context,
+      builder: (ctx) => StatefulBuilder(builder: (ctx, setD) {
+        _cardDialogRefresh = () {
+          if (ctx.mounted) setD(() {});
+        };
+        Future<void> load() async {
+          setD(() {
+            busy = true;
+            status = tr('Lese deine Abzeichen-Seite …');
+          });
+          List<CardGame>? got;
+          var err = '';
+          try {
+            got = await CardFarming.fetch(cfg.freeSessionId, cfg.freeSteamLoginSecure, steamId);
+            if (got == null) err = tr('Steam Community sieht deinen Login nicht.');
+          } catch (e) {
+            err = '$e';
+          }
+          if (!ctx.mounted) return;
+          setD(() {
+            busy = false;
+            if (got == null) {
+              status = tr('Abzeichen-Seite konnte nicht gelesen werden: {0}', [err]);
+            } else {
+              _cardGames = got;
+              status = '';
+            }
+          });
+        }
+
+        if (!started) {
+          started = true;
+          Future.microtask(load);
+        }
+        final farmer = _cardFarmer;
+        final rows = CardFarming.withDrops(_cardGames, excluded: cfg.excluded);
+        final drops = rows.fold<int>(0, (a, g) => a + g.drops);
+        final runningIds = farmer?.running.keys.toSet() ?? const <int>{};
+        final line = busy
+            ? status
+            : status.isNotEmpty
+                ? status
+                : farmer != null
+                    ? tr('Farmen: {0} Spiel(e) laufen · {1} Spiel(e) mit {2} Drop(s) übrig.',
+                        ['${runningIds.length}', '${rows.length}', '$drops'])
+                    : tr('{0} Spiel(e) mit {1} Karten-Drop(s) übrig. Farmen ist aus.', ['${rows.length}', '$drops']);
+        return AlertDialog(
+          backgroundColor: p.surface,
+          title: Text(tr('Sammelkarten farmen'), style: TextStyle(color: p.text)),
+          content: SizedBox(
+            width: 720,
+            height: 460,
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(
+                  tr('Steam lässt Sammelkarten fallen, solange ein Spiel läuft, bis sein Zähler „Karten-Drops übrig“ bei 0 ist. Die Liste kommt von deiner Abzeichen-Seite auf steamcommunity.com (Login aus Free Packages). Beim Farmen laufen die Spiele unten (bis zur eingestellten Anzahl), alle paar Minuten wird die Abzeichen-Seite neu gelesen, fertige Spiele stoppen und die nächsten starten. Ausgeschlossene Spiele bleiben außen vor.'),
+                  style: TextStyle(color: p.muted, fontSize: 12, height: 1.35)),
+              const SizedBox(height: 8),
+              Row(children: [
+                SizedBox(
+                  width: 170,
+                  child: TextField(
+                    key: const ValueKey('cards_parallel'),
+                    controller: parCtrl,
+                    enabled: farmer == null,
+                    style: TextStyle(color: p.text, fontSize: 12),
+                    decoration: InputDecoration(isDense: true, labelText: tr('Spiele gleichzeitig')),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                SizedBox(
+                  width: 170,
+                  child: TextField(
+                    key: const ValueKey('cards_minutes'),
+                    controller: minCtrl,
+                    enabled: farmer == null,
+                    style: TextStyle(color: p.text, fontSize: 12),
+                    decoration: InputDecoration(isDense: true, labelText: tr('Prüfen alle (Minuten)')),
+                  ),
+                ),
+              ]),
+              const SizedBox(height: 8),
+              Expanded(
+                child: ListView.builder(
+                  itemCount: rows.length,
+                  itemBuilder: (_, i) {
+                    final g = rows[i];
+                    final on = runningIds.contains(g.appid);
+                    return ListTile(
+                      key: ValueKey('card_${g.appid}'),
+                      dense: true,
+                      leading: Icon(on ? Icons.play_circle_fill_rounded : Icons.style_outlined,
+                          size: 18, color: on ? p.success : p.muted),
+                      title: Text(g.name, style: TextStyle(color: p.text, fontSize: 12.5)),
+                      subtitle: Text(
+                          '${tr('{0} Drop(s) übrig', ['${g.drops}'])} · ${g.hours.toStringAsFixed(1)} h · App ${g.appid}${on ? ' · ${tr('läuft')}' : ''}',
+                          style: TextStyle(color: p.muted, fontSize: 11)),
+                    );
+                  },
+                ),
+              ),
+              const SizedBox(height: 6),
+              Text(line, style: TextStyle(color: p.muted, fontSize: 11.5)),
+            ]),
+          ),
+          actions: [
+            TextButton(onPressed: busy ? null : () => unawaited(load()), child: Text(tr('↻ Neu laden'))),
+            if (farmer == null)
+              TextButton(
+                key: const ValueKey('cards_start'),
+                onPressed: busy
+                    ? null
+                    : () async {
+                        _cardsParallel = (int.tryParse(parCtrl.text.trim()) ?? _cardsParallel).clamp(1, 32);
+                        _cardsCheckMinutes = CardFarming.normalizeCheckMinutes(minCtrl.text);
+                        parCtrl.text = '$_cardsParallel';
+                        minCtrl.text = '$_cardsCheckMinutes';
+                        _saveUiPref({'cards_parallel': _cardsParallel, 'cards_check_minutes': _cardsCheckMinutes});
+                        await _startCardFarming();
+                        if (ctx.mounted) setD(() {});
+                      },
+                child: Text(tr('Farmen starten'), style: TextStyle(color: p.success)),
+              )
+            else
+              TextButton(
+                key: const ValueKey('cards_stop'),
+                onPressed: farmer.stopping
+                    ? null
+                    : () {
+                        farmer.stop();
+                        setD(() {});
+                      },
+                child: Text(tr('Farmen stoppen'), style: TextStyle(color: p.danger)),
+              ),
+            TextButton(onPressed: () => Navigator.of(ctx).pop(), child: Text(tr('Schließen'))),
+          ],
+        );
+      }),
+    );
+    _cardDialogRefresh = null;
+    parCtrl.dispose();
+    minCtrl.dispose();
+  }
 
   Future<void> _openLicenseCleanup() async {
     if (!_usingRealSteam || !_userConfig.hasFreeSession) {
@@ -1824,6 +2051,8 @@ class _PreviewShellState extends State<PreviewShell>
           _freeOnlyPromos = userState.config.freeOnlyPromos;
           _freeWatchHours = userState.config.freeWatchHours;
           _freeWatchClaim = userState.config.freeWatchClaim;
+          _cardsParallel = userState.config.cardsParallel;
+          _cardsCheckMinutes = userState.config.cardsCheckMinutes;
           _freeWatchHoursCtrl.text = '$_freeWatchHours';
           unawaited(FreeWatchState.load(userState.config.dataDirPath).then((st) {
             if (mounted) setState(() => _freeWatchState = st);
@@ -3755,6 +3984,16 @@ class _PreviewShellState extends State<PreviewShell>
                     ),
                     _miniKpi(p, tr('Offen'), '$open', tr('Queue'), p.warning),
                     _miniKpi(p, 'ETA', playtimeEta.label, playtimeEta.subLabel, p.accentSecondary),
+                    Tooltip(
+                      message: tr('Sammelkarten farmen: Spiele mit übrigen Karten-Drops laufen lassen'),
+                      child: TextButton.icon(
+                        key: const ValueKey('cards_open'),
+                        onPressed: () => unawaited(_openCardFarming()),
+                        icon: Icon(Icons.style_outlined, size: 16, color: _cardFarmer != null ? p.success : p.muted),
+                        label: Text(_cardFarmer != null ? tr('Sammelkarten (läuft)') : tr('Sammelkarten'),
+                            style: TextStyle(color: _cardFarmer != null ? p.success : p.muted, fontSize: 12)),
+                      ),
+                    ),
                     _ptSortDropdown(p),
                     if (_ptOrder == 'random')
                       Tooltip(
@@ -5312,6 +5551,8 @@ class _PreviewShellState extends State<PreviewShell>
       'free_only_promos': _freeOnlyPromos,
       'free_watch_hours': _freeWatchHours,
       'free_watch_claim': _freeWatchClaim,
+      'cards_parallel': _cardsParallel,
+      'cards_check_minutes': _cardsCheckMinutes,
       'refund_guard': _refundGuard,
       'refund_guard_days': _refundGuardDays,
       'refund_guard_hours': _refundGuardHours,

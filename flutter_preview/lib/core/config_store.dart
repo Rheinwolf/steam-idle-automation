@@ -58,6 +58,8 @@ class AppConfig {
     this.freeOnlyPromos = false,
     this.freeWatchHours = 0,
     this.freeWatchClaim = true,
+    this.cardsParallel = 4,
+    this.cardsCheckMinutes = 20,
     this.refundGuard = true,
     this.refundGuardDays = 14,
     this.refundGuardHours = 2.0,
@@ -168,6 +170,10 @@ class AppConfig {
 
   /// Watcher mode claims new giveaways itself (else only reports them).
   final bool freeWatchClaim;
+
+  /// Card farming (#15): games idled at the same time / badges page check interval.
+  final int cardsParallel;
+  final int cardsCheckMinutes;
   final bool refundGuard;
   final int refundGuardDays;
   final double refundGuardHours;
@@ -457,6 +463,8 @@ class ConfigStore {
             freeOnlyPromos: raw['free_only_promos'] == true,
             freeWatchHours: _toInt(raw['free_watch_hours'], 0).clamp(0, 168),
             freeWatchClaim: raw['free_watch_claim'] != false,
+            cardsParallel: _toInt(raw['cards_parallel'], 4).clamp(1, 32),
+            cardsCheckMinutes: _toInt(raw['cards_check_minutes'], 20).clamp(5, 120),
             refundGuard: raw['refund_guard'] != false,
             refundGuardDays: _toInt(raw['refund_guard_days'], 14).clamp(1, 60),
             refundGuardHours: _toDouble(raw['refund_guard_hours'], 2.0).clamp(0.5, 24.0),

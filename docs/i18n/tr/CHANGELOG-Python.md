@@ -4,6 +4,13 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [3.1.5] – 2026-12-19
+
+### Eklendi – Koleksiyon kartı kasma
+- **Koleksiyon kartı kasma:** Oynama süresi görünümündeki yeni *Koleksiyon kartları* düğmesi steamcommunity.com'daki rozet sayfanı (Free Packages sekmesindeki girişle) okur ve hâlâ kart düşecek her oyunu listeler; en az kartı kalanlar önce.
+- *Kasmayı başlat* bu oyunlardan aynı anda en fazla N tanesini çalıştırır (varsayılan 4), rozet sayfasını birkaç dakikada bir yeniden okur (varsayılan 20), kartı kalmayan oyunları durdurup sıradakileri başlatır ve hiç kart kalmayana kadar sürer. Hariç tutulan oyunlar atlanır; kasma Steam'in 32 oyun sınırını diğer modlarla paylaşır.
+- **Testler:** 10 yeni test (`test_card_farming.py`), toplam 294.
+
 ## [3.1.3] – 2026-12-19
 
 ### Eklendi – Ücretsiz lisansları temizle
