@@ -21,7 +21,7 @@ Open [Releases](https://github.com/Rheinwolf/steam-idle-automation/releases) en 
 ## 2. Installeren
 
 - **Windows-Setup:** dubbelklik, bevestig de Windows-vraag (UAC), klik *Volgende* tot *Voltooien*. Een nieuwere Setup werkt het programma later gewoon bij: hij slaat de licentie- en mappagina over en toont alleen *Bureaubladsnelkoppeling behouden* (aangevinkt als de snelkoppeling nu op het bureaublad staat – uitvinken verwijdert hem). Draait het programma, dan vraagt de Setup eerst en sluit het (netjes, na 6 seconden geforceerd).
-- **Design Alpha (test):** `…-Setup-Design-Alpha.exe` is dezelfde Setup in een nieuwe donkere look (achtergrondafbeelding, welkomstpagina, animatie). Hij installeert precies hetzelfde programma.
+- **Design Alpha (test):** `…-Setup-Design-Alpha.exe` is dezelfde Setup in een nieuwe donkere look (achtergrondafbeelding, welkomstpagina, live lijst van de gekopieerde bestanden). Hij installeert precies hetzelfde programma.
 - **Windows-portable:** dubbelklik op de `.exe`. SmartScreen kan waarschuwen („onbekende uitgever”) – *Meer informatie → Toch uitvoeren*.
 - **macOS:** open de `.dmg`, sleep de app naar *Programma's*. Eerste start: rechtsklik → **Open** (de app is niet door Apple ondertekend). Of in Terminal: `xattr -cr /Applications/SteamIdleAutomation.app`.
 - **Linux .deb:** `sudo apt install ./SteamIdleAutomation-….deb`

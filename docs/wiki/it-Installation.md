@@ -21,7 +21,7 @@ Apri [Releases](https://github.com/Rheinwolf/steam-idle-automation/releases) e s
 ## 2. Installare
 
 - **Setup di Windows:** doppio clic, conferma la domanda di Windows (UAC), clicca *Avanti* fino a *Fine*. Un Setup più recente aggiorna semplicemente il programma: salta le pagine di licenza e cartella e mostra solo *Mantieni il collegamento sul desktop* (spuntata se il collegamento è sul desktop – togli la spunta per eliminarlo). Se il programma è in esecuzione, il Setup chiede prima e lo chiude (con delicatezza, con la forza dopo 6 secondi).
-- **Design Alpha (test):** `…-Setup-Design-Alpha.exe` è lo stesso Setup con un nuovo look scuro (immagine di sfondo, pagina di benvenuto, animazione). Installa esattamente lo stesso programma.
+- **Design Alpha (test):** `…-Setup-Design-Alpha.exe` è lo stesso Setup con un nuovo look scuro (immagine di sfondo, pagina di benvenuto, elenco in tempo reale dei file copiati). Installa esattamente lo stesso programma.
 - **Portable Windows:** doppio clic sul `.exe`. SmartScreen può avvisare («autore sconosciuto») – *Ulteriori informazioni → Esegui comunque*.
 - **macOS:** apri il `.dmg`, trascina l'app in *Applicazioni*. Primo avvio: clic destro → **Apri** (l'app non è firmata da Apple). Oppure nel Terminale: `xattr -cr /Applications/SteamIdleAutomation.app`.
 - **Linux .deb:** `sudo apt install ./SteamIdleAutomation-….deb`

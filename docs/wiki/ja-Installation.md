@@ -21,7 +21,7 @@
 ## 2. インストール
 
 - **Windows Setup：** ダブルクリックし、Windows の確認（UAC）を承認して、*完了*まで*次へ*をクリックします。後で新しい Setup を実行すると、そのまま更新されます。ライセンスとフォルダーのページは省略され、*デスクトップのショートカットを残す* だけが表示されます（今ショートカットがデスクトップにあればチェック済み。外すと削除）。プログラムが実行中なら、Setup はまず尋ねてから終了させます（穏やかに、6 秒後は強制的に）。
-- **Design Alpha（テスト）：** `…-Setup-Design-Alpha.exe` は新しいダークな見た目の同じ Setup です（背景画像、ようこそページ、アニメーション）。インストールされるプログラムはまったく同じです。
+- **Design Alpha（テスト）：** `…-Setup-Design-Alpha.exe` は新しいダークな見た目の同じ Setup です（背景画像、ようこそページ、コピーしたファイルのライブ一覧）。インストールされるプログラムはまったく同じです。
 - **Windows Portable:** `.exe` をダブルクリック。SmartScreen が警告することがあります（「不明な発行元」）――*詳細情報 → 実行*。
 - **macOS:** `.dmg` を開き、アプリを*アプリケーション*へドラッグ。初回起動：右クリック → **開く**（Apple の署名がないため）。またはターミナルで：`xattr -cr /Applications/SteamIdleAutomation.app`。
 - **Linux .deb:** `sudo apt install ./SteamIdleAutomation-….deb`

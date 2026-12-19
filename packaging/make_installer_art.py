@@ -12,7 +12,6 @@ screen's DPI):
     side*.png   tall picture of the Welcome and Finished pages: app icon in
                 a glowing orbit, name in Inter
     small*.png  app icon with a soft glow for the top right corner
-    spin00-23.png  frames of the "comet" that circles on the Installing page
 """
 
 from __future__ import annotations
@@ -155,25 +154,12 @@ def small(size: int) -> Image.Image:
     return img
 
 
-def spinner_frame(i: int, frames: int, size: int = 96) -> Image.Image:
-    img = Image.new("RGBA", (size, size), (0, 0, 0, 0))
-    c = size / 2
-    track = ImageDraw.Draw(img)
-    r = size * 0.36
-    track.ellipse([c - r, c - r, c + r, c + r], outline=(102, 192, 244, 45), width=max(2, size // 32))
-    orbit(img, (c, c), r, max(3, size // 24), -90 + 360 * i / frames, 250, CYAN)
-    return img
-
-
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     for scale, suffix in ((1, ""), (1.5, "@150"), (2, "@2x")):
         background(round(600 * scale), round(450 * scale)).save(OUT / f"back{suffix}.png", optimize=True)
         side(round(164 * scale), round(314 * scale)).save(OUT / f"side{suffix}.png", optimize=True)
         small(round(58 * scale)).save(OUT / f"small{suffix}.png", optimize=True)
-    frames = 24
-    for i in range(frames):
-        spinner_frame(i, frames).save(OUT / f"spin{i:02d}.png", optimize=True)
     print(f"Artwork written to {OUT}")
 
 

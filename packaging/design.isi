@@ -9,8 +9,9 @@
 ;   can be. Dark Steam colours with a night-blue background picture (soft
 ;   aurora, fine dot grid), a tall picture with the app icon in a glowing
 ;   orbit on the Welcome and Finished pages, a glowing icon in the corner,
-;   a soft fade-in of the window and a "comet" circling on the Installing
-;   page. The pictures come from packaging/make_installer_art.py.
+;   a soft fade-in of the window and, on the Installing page, a live list
+;   of every file that has just been copied (with a counter). The pictures
+;   come from packaging/make_installer_art.py.
 ;   Needs Inno Setup 6.7 or newer (background pictures, dark style).
 
 #ifdef DesignAlpha
@@ -28,20 +29,22 @@ WizardImageBackColor=#0b111b
 ; The Welcome page shows the tall picture; the classic build skips it.
 DisableWelcomePage=no
 
-[Files]
-Source: "installer_art\spin*.png"; Flags: dontcopy
+[CustomMessages]
+english.DesignCopied=%1 files copied
+german.DesignCopied=%1 Dateien kopiert
+english.DesignCopiedOne=1 file copied
+german.DesignCopiedOne=1 Datei kopiert
 
 [Code]
 const
-  DesignFrames = 24;
   DesignGwlExStyle = -20;
   DesignWsExLayered = $80000;
   DesignLwaAlpha = 2;
 
 var
-  DesignSpin: array of TBitmapImage;
-  DesignSpinFrame: Integer;
-  DesignSpinTimer: LongWord;
+  DesignLog: TNewListBox;
+  DesignLogCount: TNewStaticText;
+  DesignCopied: Integer;
   DesignFadeTimer: LongWord;
   DesignFadeAlpha: Integer;
 
@@ -98,71 +101,58 @@ begin
   end;
 end;
 
-{ --- The comet on the Installing page: 24 pictures shown one after another. --- }
+{ --- Installing page: a live list of the files that were just copied. --- }
 
-procedure DesignSpinTick(Wnd, Msg, IDEvent, Time: LongWord);
+procedure DesignCreateLog();
 var
-  Next: Integer;
+  Top: Integer;
 begin
-  if GetArrayLength(DesignSpin) <> DesignFrames then exit;
-  Next := (DesignSpinFrame + 1) mod DesignFrames;
-  DesignSpin[Next].Visible := True;
-  DesignSpin[DesignSpinFrame].Visible := False;
-  DesignSpinFrame := Next;
+  if DesignLog <> nil then exit;
+  Top := WizardForm.ProgressGauge.Top + WizardForm.ProgressGauge.Height + ScaleY(10);
+  DesignLogCount := TNewStaticText.Create(WizardForm);
+  DesignLogCount.Parent := WizardForm.InstallingPage;
+  DesignLogCount.Left := WizardForm.ProgressGauge.Left;
+  DesignLogCount.Top := Top;
+  DesignLogCount.Caption := '';
+  DesignLog := TNewListBox.Create(WizardForm);
+  DesignLog.Parent := WizardForm.InstallingPage;
+  DesignLog.SetBounds(WizardForm.ProgressGauge.Left, Top + ScaleY(18),
+    WizardForm.ProgressGauge.Width, WizardForm.InstallingPage.ClientHeight - Top - ScaleY(22));
+  DesignLog.TabStop := False;
 end;
 
-procedure DesignStartSpinner();
+{ AfterInstall of every [Files] entry (DesignFileHook): called once per file,
+  also for each file a wildcard entry copies. }
+procedure DesignFileCopied();
 var
-  I, Size: Integer;
-  Name: String;
+  Name, App: String;
 begin
-  if GetArrayLength(DesignSpin) > 0 then exit;
-  try
-    Size := ScaleX(56);
-    SetArrayLength(DesignSpin, DesignFrames);
-    for I := 0 to DesignFrames - 1 do begin
-      Name := Format('spin%.2d.png', [I]);
-      ExtractTemporaryFile(Name);
-      DesignSpin[I] := TBitmapImage.Create(WizardForm);
-      DesignSpin[I].Parent := WizardForm.InstallingPage;
-      DesignSpin[I].Stretch := True;
-      DesignSpin[I].SetBounds((WizardForm.InstallingPage.ClientWidth - Size) div 2,
-        WizardForm.ProgressGauge.Top + WizardForm.ProgressGauge.Height + ScaleY(28), Size, Size);
-      DesignSpin[I].PngImage.LoadFromFile(ExpandConstant('{tmp}\') + Name);
-      DesignSpin[I].Visible := (I = 0);
-    end;
-    DesignSpinFrame := 0;
-    DesignSpinTimer := DesignSetTimer(0, 0, 40, CreateCallback(@DesignSpinTick));
-  except
-    Log('Design spinner not available: ' + GetExceptionMessage);
-  end;
-end;
-
-procedure DesignStopSpinner();
-var
-  I: Integer;
-begin
-  if DesignSpinTimer <> 0 then DesignKillTimer(0, DesignSpinTimer);
-  DesignSpinTimer := 0;
-  for I := 0 to GetArrayLength(DesignSpin) - 1 do
-    if DesignSpin[I] <> nil then DesignSpin[I].Visible := False;
+  if DesignLog = nil then exit;
+  Name := ExpandConstant(CurrentFileName);
+  App := AddBackslash(ExpandConstant('{app}'));
+  if Pos(Lowercase(App), Lowercase(Name)) = 1 then
+    Name := Copy(Name, Length(App) + 1, Length(Name));
+  DesignCopied := DesignCopied + 1;
+  DesignLog.Items.Add(Name);
+  { LB_SETTOPINDEX: keep the newest file in view }
+  SendMessage(DesignLog.Handle, $0197, DesignLog.Items.Count - 1, 0);
+  if DesignCopied = 1 then
+    DesignLogCount.Caption := CustomMessage('DesignCopiedOne')
+  else
+    DesignLogCount.Caption := FmtMessage(CustomMessage('DesignCopied'), [IntToStr(DesignCopied)]);
 end;
 
 <event('CurPageChanged')>
 procedure DesignCurPageChanged(CurPageID: Integer);
 begin
   if CurPageID = wpInstalling then
-    DesignStartSpinner()
-  else
-    DesignStopSpinner();
+    DesignCreateLog();
 end;
 
 <event('DeinitializeSetup')>
 procedure DesignDeinitializeSetup;
 begin
-  if DesignSpinTimer <> 0 then DesignKillTimer(0, DesignSpinTimer);
   if DesignFadeTimer <> 0 then DesignKillTimer(0, DesignFadeTimer);
-  DesignSpinTimer := 0;
   DesignFadeTimer := 0;
 end;
 
