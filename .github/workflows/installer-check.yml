@@ -1,0 +1,77 @@
+name: Installer check
+
+# Compiles every Windows Setup (Python, Flutter, combo, and the "Design Alpha"
+# look) whenever the installer scripts change, BEFORE they reach main. The
+# Python Setups contain the real program, so the uploaded artifacts can be
+# installed and tried out. The Flutter and combo Setups are compiled with a
+# stand-in program (only the Setup script itself is checked).
+on:
+  pull_request:
+    paths:
+      - "packaging/**"
+      - ".github/workflows/installer-check.yml"
+  push:
+    branches: ["claude/**"]
+    paths:
+      - "packaging/**"
+      - ".github/workflows/installer-check.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compile:
+    runs-on: windows-latest
+    steps:
+      - name: Check out (SHA-256 repository)
+        shell: bash
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth 1 origin "$GITHUB_REF"
+          git checkout -q FETCH_HEAD
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Inno Setup 6.7.1 and PyInstaller
+        shell: pwsh
+        run: |
+          choco install innosetup --version=6.7.1 -y --force --no-progress
+          python -m pip install --upgrade pip pyinstaller cryptography
+
+      - name: Build the Python program and its normal Setup
+        run: python packaging/build.py
+
+      - name: Compile all Setups (normal + Design Alpha)
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
+          $ver = (Get-Content VERSION -Raw).Trim()
+          & $iscc "/DAppVersion=$ver" /DDesignAlpha packaging\installer.iss
+          if ($LASTEXITCODE -ne 0) { throw "Python Design Alpha Setup failed" }
+          # Stand-in Flutter program: only the Setup script is checked here.
+          $fl = "flutter_preview\build\windows\x64\runner\Release"
+          New-Item -ItemType Directory -Force -Path $fl | Out-Null
+          Copy-Item dist\SteamIdleAutomation\SteamIdleAutomation.exe "$fl\steam_idle_preview.exe"
+          & $iscc "/DAppVersion=$ver" packaging\installer_flutter.iss
+          if ($LASTEXITCODE -ne 0) { throw "Flutter Setup failed" }
+          & $iscc "/DAppVersion=$ver" /DDesignAlpha packaging\installer_flutter.iss
+          if ($LASTEXITCODE -ne 0) { throw "Flutter Design Alpha Setup failed" }
+          & $iscc "/DAppVersion=$ver" packaging\installer_combo.iss
+          if ($LASTEXITCODE -ne 0) { throw "Combo Setup failed" }
+          Get-ChildItem dist\*.exe | ForEach-Object { "{0}  {1:N1} MB" -f $_.Name, ($_.Length / 1MB) }
+
+      - name: Upload the Python Setups (real program) for testing
+        uses: actions/upload-artifact@v4
+        with:
+          name: python-setups
+          path: |
+            dist/*-Python-Tkinter-Setup.exe
+            dist/*-Python-Tkinter-Setup-Design-Alpha.exe
+          retention-days: 14

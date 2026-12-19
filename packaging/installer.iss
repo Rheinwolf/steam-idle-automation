@@ -1,6 +1,13 @@
 ; Inno Setup script for Steam Idle Automation – classic Python/Tkinter edition (Windows Installer)
 ; Compile with: iscc /DAppVersion=0.8.0 packaging\installer.iss
 
+; /DDesignAlpha builds the "Design Alpha" look (design.isi, needs Inno Setup 6.7+).
+#ifdef DesignAlpha
+  #define DesignSuffix "-Design-Alpha"
+#else
+  #define DesignSuffix ""
+#endif
+
 #ifndef AppVersion
   #define AppVersion "0.8.0"
 #endif
@@ -11,6 +18,8 @@
 #define ShortName "Steam Idle Automation (Python-Tkinter)"
 #define AppExeName "SteamIdleAutomation.exe"
 #define AppPublisher "Rheinwolf"
+; Closed before an update when they run from the installed folder (close_running.isi).
+#define CloseExes "SteamIdleAutomation.exe"
 #define UninstallKey "{3B6F0C52-9D7E-4A61-B8F4-5C2E7A9D1E42}_is1"
 #define AppURL "https://github.com/Rheinwolf/steam-idle-automation"
 
@@ -32,12 +41,12 @@ UsePreviousGroup=no
 AllowNoIcons=yes
 LicenseFile=..\LICENSE
 OutputDir=..\dist
-OutputBaseFilename=SteamIdleAutomation-v{#AppVersion}-Python-Tkinter-Setup
+OutputBaseFilename=SteamIdleAutomation-v{#AppVersion}-Python-Tkinter-Setup{#DesignSuffix}
 SetupIconFile=..\assets\icon.ico
 UninstallDisplayIcon={app}\{#AppExeName}
 Compression=lzma2/ultra64
 SolidCompression=yes
-WizardStyle=modern
+; WizardStyle comes from design.isi (classic or "Design Alpha").
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 PrivilegesRequired=lowest
@@ -78,3 +87,4 @@ Filename: "{app}\{#AppExeName}"; Description: "{cm:LaunchProgram,{#StringChange(
 Type: files; Name: "{app}\installed.flag"
 
 #include "update_mode.isi"
+#include "design.isi"

@@ -1,6 +1,13 @@
 ; Inno Setup script for Steam Idle Automation – Flutter + Dart Edition (Windows x64 Installer)
 ; Compile with: iscc /DAppVersion=2.2.0 packaging\installer_flutter.iss
 
+; /DDesignAlpha builds the "Design Alpha" look (design.isi, needs Inno Setup 6.7+).
+#ifdef DesignAlpha
+  #define DesignSuffix "-Design-Alpha"
+#else
+  #define DesignSuffix ""
+#endif
+
 #ifndef AppVersion
   #define AppVersion "2.2.0"
 #endif
@@ -12,6 +19,8 @@
 #define DirName "Steam Idle Automation"
 #define AppExeName "steam_idle_preview.exe"
 #define AppPublisher "Rheinwolf"
+; Closed before an update when they run from the installed folder (close_running.isi).
+#define CloseExes "steam_idle_preview.exe,steam_worker.exe"
 #define UninstallKey "{7E84A2F3-4C19-4C87-A923-9E2E5F3D7A01}_is1"
 #define AppURL "https://github.com/Rheinwolf/steam-idle-automation"
 
@@ -33,12 +42,12 @@ UsePreviousGroup=no
 AllowNoIcons=yes
 LicenseFile=..\LICENSE
 OutputDir=..\dist
-OutputBaseFilename=SteamIdleAutomation-v{#AppVersion}-Flutter-Dart-Setup
+OutputBaseFilename=SteamIdleAutomation-v{#AppVersion}-Flutter-Dart-Setup{#DesignSuffix}
 SetupIconFile=..\assets\icon.ico
 UninstallDisplayIcon={app}\{#AppExeName}
 Compression=lzma2/ultra64
 SolidCompression=yes
-WizardStyle=modern
+; WizardStyle comes from design.isi (classic or "Design Alpha").
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 PrivilegesRequired=lowest
@@ -82,3 +91,4 @@ Name: "{autodesktop}\{#ShortName}"; Filename: "{app}\{#AppExeName}"; Tasks: desk
 Filename: "{app}\{#AppExeName}"; Description: "{cm:LaunchProgram,{#StringChange(AppName, '&', '&&')}}"; Flags: nowait postinstall skipifsilent
 
 #include "update_mode.isi"
+#include "design.isi"

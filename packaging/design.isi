@@ -1,0 +1,168 @@
+; Shared by installer.iss and installer_flutter.iss (#include, at the end).
+;
+; The look of the Setup wizard.
+; - Normal build: the classic Windows look (WizardStyle=modern).
+; - /DDesignAlpha: the "Design Alpha" look, a test of how elegant the Setup
+;   can be. Dark Steam colours with a night-blue background picture (soft
+;   aurora, fine dot grid), a tall picture with the app icon in a glowing
+;   orbit on the Welcome and Finished pages, a glowing icon in the corner,
+;   a soft fade-in of the window and a "comet" circling on the Installing
+;   page. The pictures come from packaging/make_installer_art.py.
+;   Needs Inno Setup 6.7 or newer (background pictures, dark style).
+
+#ifdef DesignAlpha
+
+#if Ver < EncodeVer(6,7,0)
+  #error The Design Alpha look needs Inno Setup 6.7 or newer.
+#endif
+
+[Setup]
+WizardStyle=modern dark hidebevels
+WizardBackImageFile=installer_art\back.png,installer_art\back@150.png,installer_art\back@2x.png
+WizardImageFile=installer_art\side.png,installer_art\side@150.png,installer_art\side@2x.png
+WizardSmallImageFile=installer_art\small.png,installer_art\small@150.png,installer_art\small@2x.png
+WizardImageBackColor=#0b111b
+; The Welcome page shows the tall picture; the classic build skips it.
+DisableWelcomePage=no
+
+[Files]
+Source: "installer_art\spin*.png"; Flags: dontcopy
+
+[Code]
+const
+  DesignFrames = 24;
+  DesignGwlExStyle = -20;
+  DesignWsExLayered = $80000;
+  DesignLwaAlpha = 2;
+
+var
+  DesignSpin: array of TBitmapImage;
+  DesignSpinFrame: Integer;
+  DesignSpinTimer: LongWord;
+  DesignFadeTimer: LongWord;
+  DesignFadeAlpha: Integer;
+
+function DesignSetTimer(Wnd: HWND; IDEvent, Elapse: LongWord; TimerFunc: LongWord): LongWord;
+  external 'SetTimer@user32.dll stdcall';
+function DesignKillTimer(Wnd: HWND; IDEvent: LongWord): BOOL;
+  external 'KillTimer@user32.dll stdcall';
+function DesignGetWindowLong(Wnd: HWND; Index: Integer): Longint;
+  external 'GetWindowLongW@user32.dll stdcall';
+function DesignSetWindowLong(Wnd: HWND; Index: Integer; NewLong: Longint): Longint;
+  external 'SetWindowLongW@user32.dll stdcall';
+function DesignSetLayeredWindowAttributes(Wnd: HWND; Key: DWORD; Alpha: BYTE; Flags: DWORD): BOOL;
+  external 'SetLayeredWindowAttributes@user32.dll stdcall';
+function DesignIsWindowVisible(Wnd: HWND): BOOL;
+  external 'IsWindowVisible@user32.dll stdcall';
+
+{ --- Fade-in: the window appears softly within about a third of a second. --- }
+
+procedure DesignFadeDone();
+begin
+  if DesignFadeTimer <> 0 then DesignKillTimer(0, DesignFadeTimer);
+  DesignFadeTimer := 0;
+  DesignSetLayeredWindowAttributes(WizardForm.Handle, 0, 255, DesignLwaAlpha);
+  { Back to a normal window, so nothing else is affected by the effect. }
+  DesignSetWindowLong(WizardForm.Handle, DesignGwlExStyle,
+    DesignGetWindowLong(WizardForm.Handle, DesignGwlExStyle) and not DesignWsExLayered);
+end;
+
+procedure DesignFadeTick(Wnd, Msg, IDEvent, Time: LongWord);
+begin
+  if not DesignIsWindowVisible(WizardForm.Handle) then exit;
+  DesignFadeAlpha := DesignFadeAlpha + 24;
+  if DesignFadeAlpha >= 255 then
+    DesignFadeDone()
+  else
+    DesignSetLayeredWindowAttributes(WizardForm.Handle, 0, DesignFadeAlpha, DesignLwaAlpha);
+end;
+
+procedure DesignInitializeWizard(); <event('InitializeWizard')>;
+begin
+  if WizardSilent then exit;
+  try
+    DesignFadeAlpha := 0;
+    DesignSetWindowLong(WizardForm.Handle, DesignGwlExStyle,
+      DesignGetWindowLong(WizardForm.Handle, DesignGwlExStyle) or DesignWsExLayered);
+    DesignSetLayeredWindowAttributes(WizardForm.Handle, 0, 0, DesignLwaAlpha);
+    DesignFadeTimer := DesignSetTimer(0, 0, 25, CreateCallback(@DesignFadeTick));
+    { No timer: show the window at once rather than never. }
+    if DesignFadeTimer = 0 then DesignFadeDone();
+  except
+    Log('Design fade-in not available: ' + GetExceptionMessage);
+    DesignFadeDone();
+  end;
+end;
+
+{ --- The comet on the Installing page: 24 pictures shown one after another. --- }
+
+procedure DesignSpinTick(Wnd, Msg, IDEvent, Time: LongWord);
+var
+  Next: Integer;
+begin
+  if GetArrayLength(DesignSpin) <> DesignFrames then exit;
+  Next := (DesignSpinFrame + 1) mod DesignFrames;
+  DesignSpin[Next].Visible := True;
+  DesignSpin[DesignSpinFrame].Visible := False;
+  DesignSpinFrame := Next;
+end;
+
+procedure DesignStartSpinner();
+var
+  I, Size: Integer;
+  Name: String;
+begin
+  if GetArrayLength(DesignSpin) > 0 then exit;
+  try
+    Size := ScaleX(56);
+    SetArrayLength(DesignSpin, DesignFrames);
+    for I := 0 to DesignFrames - 1 do begin
+      Name := Format('spin%.2d.png', [I]);
+      ExtractTemporaryFile(Name);
+      DesignSpin[I] := TBitmapImage.Create(WizardForm);
+      DesignSpin[I].Parent := WizardForm.InstallingPage;
+      DesignSpin[I].Stretch := True;
+      DesignSpin[I].SetBounds((WizardForm.InstallingPage.ClientWidth - Size) div 2,
+        WizardForm.ProgressGauge.Top + WizardForm.ProgressGauge.Height + ScaleY(28), Size, Size);
+      DesignSpin[I].PngImage.LoadFromFile(ExpandConstant('{tmp}\') + Name);
+      DesignSpin[I].Visible := (I = 0);
+    end;
+    DesignSpinFrame := 0;
+    DesignSpinTimer := DesignSetTimer(0, 0, 40, CreateCallback(@DesignSpinTick));
+  except
+    Log('Design spinner not available: ' + GetExceptionMessage);
+  end;
+end;
+
+procedure DesignStopSpinner();
+var
+  I: Integer;
+begin
+  if DesignSpinTimer <> 0 then DesignKillTimer(0, DesignSpinTimer);
+  DesignSpinTimer := 0;
+  for I := 0 to GetArrayLength(DesignSpin) - 1 do
+    if DesignSpin[I] <> nil then DesignSpin[I].Visible := False;
+end;
+
+procedure DesignCurPageChanged(CurPageID: Integer); <event('CurPageChanged')>;
+begin
+  if CurPageID = wpInstalling then
+    DesignStartSpinner()
+  else
+    DesignStopSpinner();
+end;
+
+procedure DesignDeinitializeSetup(); <event('DeinitializeSetup')>;
+begin
+  if DesignSpinTimer <> 0 then DesignKillTimer(0, DesignSpinTimer);
+  if DesignFadeTimer <> 0 then DesignKillTimer(0, DesignFadeTimer);
+  DesignSpinTimer := 0;
+  DesignFadeTimer := 0;
+end;
+
+#else
+
+[Setup]
+WizardStyle=modern
+
+#endif
