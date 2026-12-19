@@ -11,7 +11,7 @@ Per impostazione predefinita in **`Documenti/Steam Idle Automation`** – condiv
 | `config.json` | tutte le impostazioni |
 | `done.json` / `achievements_done.json` | giochi finiti (per fermarsi e riprendere) |
 | `claimed_free.json` | pacchetti gratuiti riscattati e saltati, contatore attivazioni |
-| `free_cache.json`, `appdetails_cache.json`, `license_kinds_cache.json`, `store_tags_cache.json`, `prices_cache.json` | cache dei dati del negozio Steam |
+| `free_cache.json`, `appdetails_cache.json`, `license_kinds_cache.json`, `store_tags_cache.json`, `prices_cache.json` | cache dei dati del negozio Steam; `free_cache.json` e `appdetails_cache.json` vengono salvati leggibili, una voce per riga (3.3.8) |
 | `eta_stats.json` | ciò che la stima dei tempi ha imparato |
 | `first_seen.json` | quando un gioco è comparso la prima volta (protezione rimborso) |
 | `own_prices.json` | i tuoi prezzi (obiettivo prezzo all'ora) |

@@ -11,7 +11,7 @@ Varsayılan olarak **`Belgeler/Steam Idle Automation`** içinde – iki program 
 | `config.json` | tüm ayarlar |
 | `done.json` / `achievements_done.json` | biten oyunlar (durdurup devam edebilmeniz için) |
 | `claimed_free.json` | alınan ve atlanan ücretsiz paketler, aktivasyon sayacı |
-| `free_cache.json`, `appdetails_cache.json`, `license_kinds_cache.json`, `store_tags_cache.json`, `prices_cache.json` | Steam mağaza verisi önbellekleri |
+| `free_cache.json`, `appdetails_cache.json`, `license_kinds_cache.json`, `store_tags_cache.json`, `prices_cache.json` | Steam mağaza verisi önbellekleri; `free_cache.json` ve `appdetails_cache.json` okunabilir biçimde, satır başına bir kayıt olarak kaydedilir (3.3.8) |
 | `eta_stats.json` | süre tahmininin öğrendikleri |
 | `first_seen.json` | bir oyunun ilk göründüğü zaman (iade koruması) |
 | `own_prices.json` | kendi fiyatlarınız (saat başına fiyat hedefi) |

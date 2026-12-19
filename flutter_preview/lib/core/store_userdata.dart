@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'readable_json.dart';
 
 /// What the logged-in Steam account owns, wishes for and ignores, plus a cheap
 /// pre-check per package. Same logic as `store_userdata.py` in the Python app.
@@ -231,7 +232,7 @@ class AppDetailsCache {
     try {
       final f = File(p);
       f.parent.createSync(recursive: true);
-      f.writeAsStringSync(jsonEncode({
+      f.writeAsStringSync(readableJson({
         'apps': {for (final e in _items.entries) '${e.key}': e.value.toJson()}
       }));
       _dirty = false;

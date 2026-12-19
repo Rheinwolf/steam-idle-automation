@@ -11,7 +11,7 @@ Standaard in **`Documenten/Steam Idle Automation`** – gedeeld door beide progr
 | `config.json` | alle instellingen |
 | `done.json` / `achievements_done.json` | voltooide games (zodat je kunt stoppen en verdergaan) |
 | `claimed_free.json` | geclaimde en overgeslagen gratis pakketten, activatieteller |
-| `free_cache.json`, `appdetails_cache.json`, `license_kinds_cache.json`, `store_tags_cache.json`, `prices_cache.json` | caches van Steam-winkelgegevens |
+| `free_cache.json`, `appdetails_cache.json`, `license_kinds_cache.json`, `store_tags_cache.json`, `prices_cache.json` | caches van Steam-winkelgegevens; `free_cache.json` en `appdetails_cache.json` worden leesbaar opgeslagen, één item per regel (3.3.8) |
 | `eta_stats.json` | wat de tijdschatting heeft geleerd |
 | `first_seen.json` | wanneer een game voor het eerst verscheen (terugbetalingsbescherming) |
 | `own_prices.json` | je eigen prijzen (doel prijs per uur) |

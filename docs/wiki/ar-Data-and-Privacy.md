@@ -11,7 +11,7 @@
 | `config.json` | كل الإعدادات |
 | `done.json` / `achievements_done.json` | الألعاب المنتهية (لتتمكن من الإيقاف والمتابعة) |
 | `claimed_free.json` | الحزم المجانية المستلمة والمتخطّاة، عدّاد التفعيلات |
-| `free_cache.json` و`appdetails_cache.json` و`license_kinds_cache.json` و`store_tags_cache.json` و`prices_cache.json` | ذاكرات مؤقتة لبيانات متجر Steam |
+| `free_cache.json` و`appdetails_cache.json` و`license_kinds_cache.json` و`store_tags_cache.json` و`prices_cache.json` | ذاكرات مؤقتة لبيانات متجر Steam؛ يُحفظ `free_cache.json` و`appdetails_cache.json` بشكل مقروء، إدخال واحد في كل سطر (3.3.8) |
 | `eta_stats.json` | ما تعلّمه تقدير الوقت |
 | `first_seen.json` | متى ظهرت اللعبة أول مرة (حماية الاسترداد) |
 | `own_prices.json` | أسعارك الخاصة (هدف سعر الساعة) |

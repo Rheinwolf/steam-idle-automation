@@ -29,6 +29,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Callable, Iterable, Optional
 
+from .readable_json import dumps_readable
 from . import purchase_result
 from .debug_log import dlog_debug, dlog_info, dlog_warn
 
@@ -549,8 +550,8 @@ def save_free_cache(cache: FreePackageCache, path: Path) -> None:
         "achievements": {str(k): v for k, v in cache.achievements.items()},
         "searches": searches_payload,
     }
-    # Compact JSON keeps even 66,000 cached items fast (<50 ms) and small (~2-3 MB).
-    tmp.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    # One item per line (readable in any text editor) – still fast for 66,000 items.
+    tmp.write_text(dumps_readable(payload), encoding="utf-8")
     tmp.replace(path)
 
 
