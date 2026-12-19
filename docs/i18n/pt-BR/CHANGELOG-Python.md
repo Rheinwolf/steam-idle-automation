@@ -4,6 +4,15 @@
 
 Os dois programas compartilham um mesmo número de versão e saem no mesmo release. Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [3.2.1] – 2026-12-19
+
+### Segurança – Controle remoto pelo celular criptografado
+- **HTTPS com certificado próprio do PC:** o controle remoto pelo celular agora é criptografado (TLS). O programa cria o próprio certificado na primeira execução; os dois programas o compartilham (`remote_tls_cert.pem` ao lado de `config.json`).
+- **Pinning:** o QR code traz a impressão digital do certificado. O app só aceita esse certificado, então ninguém no mesmo Wi-Fi consegue espionar ou se passar pelo seu PC. *Configurações → Controle remoto pelo celular* mostra a impressão digital.
+- **Novo certificado – você escolhe:** *nunca*, *a cada início* (padrão) ou *a cada X dias/semanas*. Celulares pareados adotam o novo sozinhos, protegidos por um segredo do QR – sem novo escaneamento.
+- **Navegador:** o controle web avisa uma vez por certificado (autoassinado); é esperado. A criptografia pode ser desligada.
+- **Testes:** 11 testes novos, 344 no total.
+
 ## [3.2.0] – 2026-12-19
 
 ### Adicionado – Espaço em disco e instalações

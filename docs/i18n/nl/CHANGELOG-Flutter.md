@@ -4,6 +4,15 @@
 
 Beide programma's delen één versienummer en verschijnen in dezelfde release. Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [3.2.1] – 2026-12-19
+
+### Beveiliging – Versleutelde telefoonbediening
+- **HTTPS met eigen pc-certificaat:** de telefoonbediening is nu versleuteld (TLS). Het programma maakt bij de eerste start zijn eigen certificaat; beide programma's delen het (`remote_tls_cert.pem` naast `config.json`).
+- **Pinning:** de QR-code bevat de vingerafdruk van het certificaat. De app accepteert alleen dat certificaat, dus niemand op hetzelfde wifi kan meeluisteren of zich voordoen als je pc. *Instellingen → Telefoonbediening* toont de vingerafdruk.
+- **Nieuw certificaat – jij kiest:** *nooit*, *bij elke start* (standaard) of *elke X dagen/weken*. Gekoppelde telefoons nemen het nieuwe zelf over, beveiligd met een geheim uit de QR-code – geen nieuwe scan nodig.
+- **Browser:** de webbediening waarschuwt één keer per certificaat (zelf gemaakt); dat is normaal. Versleuteling kan uit.
+- **Tests:** 8 nieuwe tests, 137 in totaal.
+
 ## [3.2.0] – 2026-12-19
 
 ### Toegevoegd – Schijfruimte en installaties

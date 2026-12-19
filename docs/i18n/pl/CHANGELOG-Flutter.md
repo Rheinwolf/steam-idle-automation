@@ -4,6 +4,15 @@
 
 Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [3.2.1] – 2026-12-19
+
+### Bezpieczeństwo – Szyfrowany pilot w telefonie
+- **HTTPS z własnym certyfikatem PC:** pilot w telefonie działa teraz szyfrowanie (TLS). Program tworzy własny certyfikat przy pierwszym uruchomieniu; oba programy go współdzielą (`remote_tls_cert.pem` obok `config.json`).
+- **Pinning:** kod QR zawiera odcisk certyfikatu. Aplikacja akceptuje tylko ten certyfikat, więc nikt w tej samej sieci Wi-Fi nie podsłucha ani nie podszyje się pod Twój PC. *Ustawienia → Pilot w telefonie* pokazuje odcisk.
+- **Nowy certyfikat – Ty decydujesz:** *nigdy*, *przy każdym uruchomieniu* (domyślnie) lub *co X dni/tygodni*. Sparowane telefony same przejmują nowy, zabezpieczone sekretem z kodu QR – bez ponownego skanowania.
+- **Przeglądarka:** pilot webowy ostrzega raz na certyfikat (samopodpisany); to normalne. Szyfrowanie można wyłączyć.
+- **Testy:** 8 nowych testów, łącznie 137.
+
 ## [3.2.0] – 2026-12-19
 
 ### Dodano – Miejsce na dysku i instalacje

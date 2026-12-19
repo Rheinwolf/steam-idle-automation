@@ -4,6 +4,15 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [3.2.1] – 2026-12-19
+
+### Security – Encrypted phone remote
+- **HTTPS with the PC's own certificate:** the phone remote now runs encrypted (TLS). The program makes its own certificate on first start; both programs share it (`remote_tls_cert.pem` next to `config.json`).
+- **Pinning:** the QR code carries the certificate's fingerprint. The phone app accepts only that certificate, so nobody on the same Wi-Fi can listen in or pretend to be your PC. *Settings → Phone remote* shows the fingerprint.
+- **New certificate – you choose:** *never*, *at every program start* (default) or *every X days/weeks*. Paired phones take the new one over by themselves, secured by a secret from the QR code – no new scan needed.
+- **Browser:** the web remote shows a one-time warning per certificate (self-made, not from an authority); that is expected. Encryption can be switched off.
+- **Tests:** 8 new tests, 137 in total.
+
 ## [3.2.0] – 2026-12-19
 
 ### Added – Disk space and installs

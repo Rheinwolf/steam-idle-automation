@@ -4,6 +4,15 @@
 
 Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Release. Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [3.2.1] – 2026-12-19
+
+### Sicherheit – Verschlüsselte Handy-Fernbedienung
+- **HTTPS mit eigenem PC-Zertifikat:** Die Handy-Fernbedienung läuft jetzt verschlüsselt (TLS). Das Programm erstellt beim ersten Start sein eigenes Zertifikat; beide Programme teilen es (`remote_tls_cert.pem` neben `config.json`).
+- **Pinning:** Der QR-Code enthält den Fingerabdruck des Zertifikats. Die Handy-App akzeptiert nur dieses Zertifikat, also kann niemand im selben WLAN mitlesen oder sich als dein PC ausgeben. *Einstellungen → Handy-Fernbedienung* zeigt den Fingerabdruck.
+- **Neues Zertifikat – du entscheidest:** *nie*, *bei jedem Programmstart* (Standard) oder *alle X Tage/Wochen*. Gekoppelte Handys übernehmen das neue selbst, abgesichert durch ein Geheimnis aus dem QR-Code – kein neuer Scan nötig.
+- **Browser:** Die Web-Fernbedienung warnt einmal pro Zertifikat (selbst erstellt, nicht von einer Zertifizierungsstelle); das ist normal. Die Verschlüsselung lässt sich ausschalten.
+- **Tests:** 11 neue Tests, insgesamt 344.
+
 ## [3.2.0] – 2026-12-19
 
 ### Neu – Speicher und Installationen

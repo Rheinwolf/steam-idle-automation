@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:steam_idle_preview/core/column_filter.dart' show cellMatches;
 
 import '../api/models.dart';
+import '../api/pairing.dart';
 import '../app_state.dart';
 import '../l10n/l10n.dart';
 import '../version.dart';
@@ -141,6 +142,7 @@ class _ConnBanner extends StatelessWidget {
       Conn.auth => 'err_auth',
       Conn.locked => 'err_locked',
       Conn.tooNew => 'err_api',
+      Conn.cert => 'conn_cert',
       _ => null,
     };
     if (key == null) return const SizedBox.shrink();
@@ -429,6 +431,7 @@ class _SettingsState extends State<_Settings> {
       Section(title: t('about'), tag: '', children: [
         Note(t('app_version', [kAppVersion])),
         Note('${t('pc_program')}: ${pc.programLabel} v${st?.version ?? pc.version} · ${pc.host}:${pc.port}'),
+        Note(pc.encrypted ? '🔒 ${t('enc_on')} · ${Pairing.prettyFingerprint(pc.fp, 4)}' : '⚠ ${t('enc_off')}'),
       ]),
       const SizedBox(height: 16),
       OutlinedButton(

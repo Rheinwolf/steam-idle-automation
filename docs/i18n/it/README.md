@@ -74,6 +74,7 @@ Ottieni la panoramica con avanzamento e tempo rimanente, avvio/arresto di ⏱ Te
 
 - **Fuori casa:** installa [Tailscale](https://tailscale.com/) su PC e telefono e usa l'indirizzo segnato *Tailscale* (100.x.x.x).
 - **Sicurezza:** disattivato per impostazione predefinita. Ogni richiesta richiede il codice di abbinamento, 10 codici errati bloccano l'indirizzo per un minuto, *Nuovo codice* scollega tutti i telefoni. Gli obiettivi partono solo dopo una conferma sul telefono.
+- **Cifratura (novità 3.2.1):** la connessione è HTTPS con un certificato creato dal PC; l'app ne controlla l'impronta dal QR, quindi nessuno in mezzo può ascoltare o fingersi il PC. *Nuovo certificato*: *mai*, *a ogni avvio* o *ogni X giorni/settimane* – i telefoni associati lo adottano da soli. Un browser avvisa una volta per certificato (autofirmato); è normale.
 - **Sviluppatori:** l'API per una futura app nativa è descritta in [docs/REMOTE_API.md](../../REMOTE_API.md).
 
 ### 📱 App per Android e iPhone (novità in 3.0.8)

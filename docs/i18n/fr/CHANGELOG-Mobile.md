@@ -4,6 +4,14 @@
 
 L'app mobile partage le numéro de version des programmes PC et est reconstruite à chaque version. Une version absente ici ne contient aucun changement de l'app.
 
+## [3.2.1] – 2026-12-19
+
+### Sécurité – Connexion chiffrée
+- **Vérifie l'empreinte du PC :** avec un PC en 3.2.1 ou plus, l'app utilise HTTPS et n'accepte que le certificat du QR code. Les anciens PC fonctionnent toujours sans chiffrement.
+- **Nouveaux certificats sans scanner :** quand le PC crée un nouveau certificat, l'app vérifie une preuve du PC et le reprend seule, même en arrière-plan. Si la preuve est fausse, elle s'arrête et demande un nouveau scan.
+- **Appairage par saisie :** l'app affiche l'empreinte du PC à comparer avec l'écran du PC. L'aperçu affiche 🔒 quand la connexion est chiffrée.
+- **Tests :** 3 nouveaux tests (2 contre un vrai serveur Python chiffré), 21 au total.
+
 ## [3.0.8] – 2026-12-19
 
 ### Ajouté – L'application mobile pour Android et iPhone

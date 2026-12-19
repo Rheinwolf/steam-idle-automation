@@ -96,3 +96,10 @@ n_stopped	%1$s detenido con trabajo pendiente
 n_standby	%1$s espera juegos nuevos
 n_game_finished	%1$s alcanzó su objetivo
 n_free_claimed	%1$d paquetes gratis nuevos añadidos
+err_cert	El certificado del PC no coincide con el código QR. Vuelve a escanear el código QR actual del PC.
+conn_cert	El PC muestra un certificado nuevo que este teléfono no puede verificar. Vuelve a vincular el PC (Añadir PC).
+fp_title	Comparar la huella
+fp_text	El PC muestra su huella en Ajustes → Control desde el móvil. Continúa solo si empieza igual:
+fp_ok	Igual – conectar
+enc_on	Cifrado
+enc_off	Sin cifrar (activa «Cifrar» en el PC)
