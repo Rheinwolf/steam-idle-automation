@@ -1,0 +1,81 @@
+# 設定參考
+
+所有設定都儲存在資料資料夾中的 `config.json` 裡，由兩個程式共享。`code` 中的名稱就是檔案中的鍵。
+
+## 常規
+| 鍵 | 預設值 | 含義 |
+|---|---|---|
+| `api_key` | 空 | Steam Web API 金鑰（可選，32 個字元） |
+| `steam_id` | 自動 | 你的 17 位 SteamID64 |
+| `language` | 自動 | 程式語言 |
+| `steam_path` | 自動 | Steam 資料夾 |
+| `steam_library` | `auto` | `auto` = 某款遊戲的 `steam_api64.dll`，否則用 Steam 的 `steamclient64.dll`；`steamclient` = 始終用 Steam 自己的 |
+| `check_updates` | 開 | 啟動時檢查新版本 |
+| `test_appid` | 480 | 測試按鈕使用的遊戲 |
+
+## 收藏庫
+| 鍵 | 預設值 | 含義 |
+|---|---|---|
+| `include_games` / `include_free` / `include_apps` / `include_extra` | 開 | 哪些算作收藏庫 |
+| `extra_appids` | 空 | 手動新增的 AppID |
+| `excluded` | 反作弊遊戲 | 永不啟動 |
+| `auto_refresh_minutes` | 3 | 執行時重新載入收藏庫，0 = 關 |
+| `watch_for_new_games` | 開 | 待機而不是結束 |
+
+## 遊戲時間
+| 鍵 | 預設值 | 含義 |
+|---|---|---|
+| `skip_above_hours` | 100 | 目標遊戲時間，0 = 無目標 |
+| `hours_per_game` | 12 | 每次執行的上限，0 = 無 |
+| `max_parallel` | 30 | 同時執行的遊戲數（1–32） |
+| `playtime_order` | `least_left` | 順序 |
+| `target_mode` | `hours` | `hours` 或 `price` |
+| `price_source` / `price_goal` / `price_max_hours` / `price_country` / `itad_key` | `regular` / 0.00 / 0 / `DE` / 空 | 每小時價格目標 |
+| `refund_guard` / `refund_guard_days` / `refund_guard_hours` | 開 / 14 / 2.0 | 退款保護 |
+| `pause_when_playing` / `pause_ignore` | 開 / 空 | 你玩時暫停 |
+
+## 成就
+| 鍵 | 預設值 | 含義 |
+|---|---|---|
+| `achievements_max_parallel` | 1 | 同時執行的遊戲數 |
+| `achievements_max` | 0 | 每款遊戲最多，0 = 全部 |
+| `achievements_delay_seconds` / `achievements_delay_max_seconds` | 0 / 0 | 成就之間的停頓 |
+| `achievements_natural` | 關 | 常見的優先 |
+| `achievements_order` | `progress` | 順序 |
+
+## Free Packages
+| 鍵 | 預設值 | 含義 |
+|---|---|---|
+| `free_include_games` / `_demos` / `_dlc` / `_software` / `_soundtracks` / `_mods` | 開/關/開/開/關/關 | 型別 |
+| `free_only_achievements` / `free_only_trading_cards` | 開 / 關 | 特性 |
+| `free_skip_owned` / `free_owned_from_steam` / `free_precheck` / `free_skip_ignored` | 開 | 領取前檢查 |
+| `free_only_wishlist` / `free_only_promos` | 關 | 縮小範圍 |
+| `free_window_limit` / `free_window_minutes` / `free_cooldown_minutes` | 30 / 90 / 91 | Steam 的啟用限制 |
+| `free_max_item_rejections` | 3 | 被拒 N 次後自動跳過，0 = 從不 |
+| `free_request_delay` | 1.5 | 請求之間的秒數 |
+| `free_watch_hours` / `free_watch_claim` | 0 / 開 | 監視器 |
+| `pipeline_claim` / `_reload` / `_achievements` / `_playtime` / `_loop` | 開 | 自動流水線 |
+
+## 工具
+| 鍵 | 預設值 | 含義 |
+|---|---|---|
+| `cards_parallel` / `cards_check_minutes` | 4 / 20 | 集換式卡牌 |
+| `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / 自動 | 折扣提醒 |
+| `savegame_dir` / `savegame_keep` | 資料資料夾 / 10 | 存檔 |
+| `collections_rules` / `collections_prefix` | `tag`, `playtime` / `SIA · ` | 整理收藏夾 |
+| `cleanup_steam_leftovers` | 開 | Steam 殘留 |
+
+## 手機遙控
+| 鍵 | 預設值 | 含義 |
+|---|---|---|
+| `remote_enabled` | 關 | 開/關 |
+| `remote_port` | 8765 | 埠 |
+| `remote_tls` | 開 | 加密 |
+| `remote_cert_renew` / `remote_cert_every` / `remote_cert_unit` | `start` / 30 / `days` | 證書更新 |
+
+## 日誌
+| 鍵 | 預設值 | 含義 |
+|---|---|---|
+| `debug_log_level` | `important` | `off` / `important` / `all` |
+| `log_rotate_mb` | 10 | 日誌達到此大小時分割，0 = 從不 |
+| `log_keep_files` | 3 | 保留的舊分段數，0 = 全部 |
