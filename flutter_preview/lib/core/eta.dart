@@ -5,6 +5,7 @@ import 'dart:math' as math;
 import '../models.dart';
 import 'config_store.dart';
 import 'l10n.dart';
+import 'price_target.dart';
 
 class EtaResult {
   const EtaResult({
@@ -79,12 +80,14 @@ class EtaEngine {
   }
 
   static bool isEndlessPlaytime(AppConfig cfg) =>
-      cfg.hoursPerGame <= 0 && cfg.skipAboveHours <= 0;
+      cfg.hoursPerGame <= 0 && cfg.skipAboveHours <= 0 && !PriceTarget.isPriceMode(cfg);
 
   static double runSecondsForGame(PreviewGame g, AppConfig cfg) {
     final limitH = cfg.hoursPerGame;
-    if (cfg.skipAboveHours > 0) {
-      final neededH = (cfg.skipAboveHours - (g.playtimeMinutes / 60.0)) + 0.1;
+    final targetH = PriceTarget.targetHoursFor(g.appid, cfg);
+    if (PriceTarget.isPriceMode(cfg) && targetH <= 0) return 0.0; // no price: not idled
+    if (targetH > 0) {
+      final neededH = (targetH - (g.playtimeMinutes / 60.0)) + 0.1;
       if (neededH <= 0) return 0.0;
       final h = limitH > 0 ? math.min(limitH, neededH) : neededH;
       return math.max(60.0, h * 3600.0);

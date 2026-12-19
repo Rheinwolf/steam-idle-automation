@@ -26,6 +26,7 @@ import 'core/l10n.dart';
 import 'core/remote_server.dart';
 import 'core/remote_tls.dart';
 import 'core/run_control.dart';
+import 'core/price_target.dart';
 import 'core/refund_guard.dart';
 import 'core/collections_tidy.dart';
 import 'core/savegames.dart';
@@ -214,6 +215,14 @@ class _PreviewShellState extends State<PreviewShell>
   int _refundGuardDays = 14;
   double _refundGuardHours = 2.0;
   final _refundDaysCtrl = TextEditingController(text: '14');
+  // Price-per-hour target (price_target.dart)
+  String _ptTargetMode = PriceTarget.modeHours;
+  String _ptPriceSource = PriceTarget.sourceRegular;
+  final _priceGoalCtrl = TextEditingController(text: '0.00');
+  final _priceMaxCtrl = TextEditingController(text: '0');
+  final _priceCountryCtrl = TextEditingController(text: 'DE');
+  final _itadKeyCtrl = TextEditingController();
+  String _priceStatus = '';
   final _refundHoursCtrl = TextEditingController(text: '2.0');
   StoreUserData? _storeUserdata;
   AppDetailsCache? _appDetailsCache;
@@ -988,6 +997,261 @@ class _PreviewShellState extends State<PreviewShell>
     );
   }
 
+  String get _priceDataDir =>
+      _userConfig.dataDirPath.isNotEmpty ? _userConfig.dataDirPath : ConfigStore.activeDataDir();
+
+  Map<String, dynamic> _pricePatch() {
+    final country = _priceCountryCtrl.text.trim().toUpperCase();
+    return {
+      'target_mode': _ptTargetMode,
+      'price_source': _ptPriceSource,
+      'price_goal': (double.tryParse(_priceGoalCtrl.text.trim().replaceAll(',', '.')) ?? 0.0).clamp(0.0, 100.0),
+      'price_max_hours': (double.tryParse(_priceMaxCtrl.text.trim().replaceAll(',', '.')) ?? 0.0).clamp(0.0, 1000000.0),
+      'price_country': RegExp(r'^[A-Z]{2}$').hasMatch(country) ? country : 'DE',
+      'itad_key': _itadKeyCtrl.text.trim(),
+    };
+  }
+
+  /// Price-per-hour target: loads prices (cache: 1 day) and gives every game
+  /// its own target. Free games and games without a price are left out.
+  Future<void> _refreshPriceTargets({bool force = false}) async {
+    final cfg = _userConfig;
+    if (!_usingRealSteam || !PriceTarget.isPriceMode(cfg)) {
+      PriceTarget.clear();
+      if (mounted && _priceStatus.isNotEmpty) setState(() => _priceStatus = '');
+      _applyGameTargets(cfg);
+      return;
+    }
+    final paid = [for (final g in _games) if (!g.isFree) g.appid];
+    if (mounted) setState(() => _priceStatus = tr('Lade Preise für {0} Spiele…', [paid.length]));
+    final dir = _priceDataDir;
+    final own = await PriceTarget.loadOwn(dir);
+    final store = await PriceTarget.refreshPrices(paid, dir,
+        source: cfg.priceSource,
+        country: cfg.priceCountry,
+        itadKey: cfg.itadKey,
+        log: (m) => DebugLogger.instance.info('price', m),
+        maxAge: force ? 0 : PriceTarget.cacheMaxAge);
+    final targets = PriceTarget.computeTargets(paid, store, own, cfg.priceSource, cfg.priceGoal, cfg.priceMaxHours);
+    for (final g in _games) {
+      if (g.isFree) targets[g.appid] = null;
+    }
+    PriceTarget.setTargets(targets);
+    if (!mounted) return;
+    final priced = targets.values.where((v) => v != null && v > 0).length;
+    var msg = tr('Preis pro Stunde: {0} von {1} Spielen haben einen Preis und ein Ziel ({2} eigene Preise).',
+        [priced, targets.length, own.length]);
+    if (cfg.priceSource == PriceTarget.sourceLowest && cfg.itadKey.trim().isEmpty) {
+      msg += ' ${tr('Kein IsThereAnyDeal-Schlüssel: statt des Tiefstpreises gilt der Normalpreis.')}';
+    }
+    setState(() => _priceStatus = msg);
+    _applyGameTargets(cfg);
+    _addLog('💶 $msg');
+  }
+
+  /// Writes each game's target into its row and moves games that reached it to "done".
+  void _applyGameTargets(AppConfig cfg) {
+    if (!mounted) return;
+    setState(() {
+      for (final g in _games) {
+        g.targetMinutes = PriceTarget.targetMinutesFor(g.appid, cfg);
+        if (g.state == GameRunState.queued &&
+            !PriceTarget.lacksPrice(g.appid, cfg) &&
+            RunControl.isPlaytimeDone(_doneIds, g.appid, g.playtimeMinutes, cfg)) {
+          g.state = GameRunState.done;
+        } else if (g.state == GameRunState.done &&
+            (PriceTarget.isPriceMode(cfg) || cfg.skipAboveHours > 0) &&
+            !PriceTarget.lacksPrice(g.appid, cfg) &&
+            !RunControl.isPlaytimeDone(_doneIds, g.appid, g.playtimeMinutes, cfg)) {
+          g.state = GameRunState.queued;
+        }
+      }
+    });
+  }
+
+  Future<void> _savePriceSettings({bool force = false}) async {
+    await ConfigStore.savePatch(_pricePatch());
+    final fresh = await ConfigStore.loadReadOnly();
+    if (!mounted) return;
+    setState(() => _userConfig = fresh.config);
+    await _refreshPriceTargets(force: force);
+  }
+
+  Future<void> _askOwnPrice(PreviewGame g) async {
+    final dir = _priceDataDir;
+    final own = await PriceTarget.loadOwn(dir);
+    final ctrl = TextEditingController(text: own[g.appid]?.toStringAsFixed(2) ?? '');
+    if (!mounted) return;
+    final answer = await showDialog<String>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(tr('Eigener Preis')),
+        content: TextField(
+          key: const ValueKey('own_price_field'),
+          controller: ctrl,
+          autofocus: true,
+          decoration: InputDecoration(
+              helperText: tr('Was hast du für {0} bezahlt? (z. B. 1,79 – leer lassen zum Entfernen)', [g.name])),
+          onSubmitted: (v) => Navigator.pop(ctx, v),
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx), child: Text(tr('Abbrechen'))),
+          FilledButton(onPressed: () => Navigator.pop(ctx, ctrl.text), child: Text(tr('Speichern'))),
+        ],
+      ),
+    );
+    ctrl.dispose();
+    if (answer == null) return;
+    final price = PriceTarget.parsePrice(answer);
+    if (price == null) {
+      own.remove(g.appid);
+    } else {
+      own[g.appid] = price;
+    }
+    await PriceTarget.saveOwn(dir, own);
+    _addLog(tr('Eigener Preis für {0}: {1}', [g.name, price?.toStringAsFixed(2) ?? '–']));
+    await _refreshPriceTargets();
+  }
+
+  Future<void> _importOwnPrices() async {
+    final ctrl = TextEditingController();
+    final text = await showDialog<String>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(tr('Eigene Preise importieren (CSV)…')),
+        content: SizedBox(
+          width: 520,
+          child: TextField(
+            key: const ValueKey('price_csv_field'),
+            controller: ctrl,
+            maxLines: 12,
+            decoration: InputDecoration(
+              hintText: 'AppID;Preis\n2835570;1,79\nThe Village;0,49',
+              helperText: tr('CSV-Inhalt hier einfügen. Format pro Zeile: AppID;Preis oder Name;Preis'),
+            ),
+          ),
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx), child: Text(tr('Abbrechen'))),
+          FilledButton(onPressed: () => Navigator.pop(ctx, ctrl.text), child: Text(tr('Importieren'))),
+        ],
+      ),
+    );
+    ctrl.dispose();
+    if (text == null || text.trim().isEmpty) return;
+    final (found, bad) = PriceTarget.parseCsv(text, {for (final g in _games) g.name: g.appid});
+    final dir = _priceDataDir;
+    final own = await PriceTarget.loadOwn(dir)..addAll(found);
+    await PriceTarget.saveOwn(dir, own);
+    final msg = tr('{0} eigene Preise importiert, {1} Zeilen nicht verstanden.', [found.length, bad.length]);
+    _addLog('💶 $msg');
+    _showToast(msg);
+    await _refreshPriceTargets();
+  }
+
+  Widget _priceTargetBox(AppPalette p) {
+    final style = TextStyle(color: p.text, fontSize: 12.5);
+    final modeLabels = {
+      PriceTarget.modeHours: tr('Feste Ziel-Spielzeit (oben)'),
+      PriceTarget.modePrice: tr('Bis Preis pro Stunde erreicht'),
+    };
+    final sourceLabels = {
+      PriceTarget.sourceRegular: tr('Steam-Normalpreis (ohne Rabatt)'),
+      PriceTarget.sourceCurrent: tr('Aktueller Steam-Preis (mit Sale)'),
+      PriceTarget.sourceLowest: tr('Steam-Tiefstpreis aller Zeiten (IsThereAnyDeal)'),
+      PriceTarget.sourceOwn: tr('Nur meine eigenen Preise'),
+    };
+    Widget field(Key key, TextEditingController c, String label, {double width = 130, bool secret = false}) =>
+        SizedBox(
+          width: width,
+          child: TextField(
+            key: key,
+            controller: c,
+            obscureText: secret,
+            style: style,
+            decoration: InputDecoration(labelText: label, isDense: true),
+            onSubmitted: (_) => _savePriceSettings(),
+          ),
+        );
+    return Container(
+      padding: const EdgeInsets.all(10),
+      decoration: BoxDecoration(border: Border.all(color: p.muted.withValues(alpha: 0.3)), borderRadius: BorderRadius.circular(8)),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(tr('Ziel pro Spiel: Preis pro Stunde'), style: TextStyle(color: p.text, fontWeight: FontWeight.w600)),
+          const SizedBox(height: 6),
+          Wrap(
+            spacing: 12,
+            runSpacing: 8,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              DropdownButton<String>(
+                key: const ValueKey('price_target_mode'),
+                value: _ptTargetMode,
+                style: style,
+                dropdownColor: p.card,
+                items: [for (final e in modeLabels.entries) DropdownMenuItem(value: e.key, child: Text(e.value))],
+                onChanged: (v) {
+                  if (v == null) return;
+                  setState(() => _ptTargetMode = v);
+                  _savePriceSettings();
+                },
+              ),
+              DropdownButton<String>(
+                key: const ValueKey('price_source'),
+                value: _ptPriceSource,
+                style: style,
+                dropdownColor: p.card,
+                items: [for (final e in sourceLabels.entries) DropdownMenuItem(value: e.key, child: Text(e.value))],
+                onChanged: (v) {
+                  if (v == null) return;
+                  setState(() => _ptPriceSource = v);
+                  _savePriceSettings();
+                },
+              ),
+              field(const ValueKey('price_goal'), _priceGoalCtrl, tr('Ziel (€ pro Stunde)')),
+              field(const ValueKey('price_max_hours'), _priceMaxCtrl, tr('Obergrenze (Stunden, 0 = keine)'), width: 190),
+              field(const ValueKey('price_country'), _priceCountryCtrl, tr('Store-Land'), width: 80),
+              field(const ValueKey('itad_key'), _itadKeyCtrl, tr('IsThereAnyDeal-Schlüssel'), width: 260, secret: true),
+            ],
+          ),
+          const SizedBox(height: 6),
+          Text(
+            tr('0,00 = läuft, bis der Preis pro Stunde gerundet 0,00 € zeigt (unter 0,005 €). Beispiel: 0,49 € → 98 Std., 1,79 € → 358 Std. Ein selbst eingetragener Preis (Rechtsklick aufs Spiel oder CSV-Import) gewinnt immer. Gratisspiele und Spiele ohne Preis bleiben außen vor. Den kostenlosen IsThereAnyDeal-Schlüssel gibt es auf isthereanydeal.com (Apps → App registrieren).'),
+            style: TextStyle(color: p.muted, fontSize: 11.5),
+          ),
+          const SizedBox(height: 6),
+          Wrap(spacing: 8, runSpacing: 6, children: [
+            OutlinedButton(
+              key: const ValueKey('price_save'),
+              onPressed: () => _savePriceSettings(),
+              child: Text(tr('Übernehmen')),
+            ),
+            OutlinedButton(
+              key: const ValueKey('price_import'),
+              onPressed: _usingRealSteam ? _importOwnPrices : null,
+              child: Text(tr('Eigene Preise importieren (CSV)…')),
+            ),
+            OutlinedButton(
+              key: const ValueKey('price_reload'),
+              onPressed: _usingRealSteam ? () => _savePriceSettings(force: true) : null,
+              child: Text(tr('Preise jetzt neu laden')),
+            ),
+            OutlinedButton(
+              onPressed: () => _openSteamUrl('https://isthereanydeal.com/apps/my/'),
+              child: Text(tr('Schlüssel holen…')),
+            ),
+          ]),
+          if (_priceStatus.isNotEmpty) ...[
+            const SizedBox(height: 4),
+            Text(_priceStatus, style: TextStyle(color: p.muted, fontSize: 11.5)),
+          ],
+        ],
+      ),
+    );
+  }
+
   /// Refund protection (#9): recently bought games (first seen < N days ago,
   /// under N hours played) are not idled automatically, so Steam's refund
   /// window (14 days / 2 hours) stays open. Manual start still works.
@@ -1194,6 +1458,10 @@ class _PreviewShellState extends State<PreviewShell>
     _playtimeScrollCtrl.dispose();
     _achScrollCtrl.dispose();
     _refundDaysCtrl.dispose();
+    _priceGoalCtrl.dispose();
+    _priceMaxCtrl.dispose();
+    _priceCountryCtrl.dispose();
+    _itadKeyCtrl.dispose();
     _refundHoursCtrl.dispose();
     _freeScrollCtrl.dispose();
     for (final c in _colFilterCtrls.values) {
@@ -1391,6 +1659,7 @@ class _PreviewShellState extends State<PreviewShell>
             running ? tr('Spielzeit für dieses Spiel stoppen') : tr('Jetzt idlen (Spielzeit sofort starten)'),
             enabled: g.state != GameRunState.excluded),
         if (g.state == GameRunState.done) _ctxItem('requeue', Icons.replay_rounded, tr('Wieder in die Warteschlange')),
+        _ctxItem('own_price', Icons.euro_rounded, tr('€ Eigenen Preis eintragen…'), enabled: _usingRealSteam),
       ],
       const PopupMenuDivider(),
       _ctxItem('ach_view', Icons.military_tech_rounded, tr('Achievements anzeigen (einzeln freischalten / sperren) …'),
@@ -1405,6 +1674,8 @@ class _PreviewShellState extends State<PreviewShell>
         await _openAchievementView(g);
       case 'idle':
         await _toggleSingleGameIdle(g);
+      case 'own_price':
+        await _askOwnPrice(g);
       case 'requeue':
         setState(() {
           g.state = GameRunState.queued;
@@ -3479,6 +3750,12 @@ class _PreviewShellState extends State<PreviewShell>
           _refundGuardDays = userState.config.refundGuardDays;
           _refundGuardHours = userState.config.refundGuardHours;
           _refundDaysCtrl.text = '$_refundGuardDays';
+          _ptTargetMode = PriceTarget.normalizeMode(userState.config.targetMode);
+          _ptPriceSource = PriceTarget.normalizeSource(userState.config.priceSource);
+          _priceGoalCtrl.text = userState.config.priceGoal.toStringAsFixed(2);
+          _priceMaxCtrl.text = userState.config.priceMaxHours.toStringAsFixed(0);
+          _priceCountryCtrl.text = userState.config.priceCountry;
+          _itadKeyCtrl.text = userState.config.itadKey;
           _refundHoursCtrl.text = _refundGuardHours.toStringAsFixed(1);
           _libraryOwnedIds = ownedIds;
           _freeSortBy = _normalizeFreeSort(userState.config.freeSortBy);
@@ -3524,6 +3801,7 @@ class _PreviewShellState extends State<PreviewShell>
         });
         _syncAmbientController();
         unawaited(_updateRefundGuard(announce: true));
+        unawaited(_refreshPriceTargets());
         _showToast(
           freeRes.packages.isNotEmpty
               ? tr('📂 {0} + {1} Free Packages geladen!', [res.sourceLabel, freeRes.packages.length])
@@ -4000,6 +4278,7 @@ class _PreviewShellState extends State<PreviewShell>
       });
       _addLog(tr('🔄 {0}: Bibliothek aktualisiert ({1} Titel, +{2} neu).', [reason, res.games.length, added]));
       await _updateRefundGuard(announce: added > 0);
+      await _refreshPriceTargets();
       if (added > 0) _showToast(tr('🔄 {0}: {1} neue Spiele gefunden und eingereiht.', [reason, added]));
       return added;
     } catch (e) {
@@ -7007,6 +7286,7 @@ class _PreviewShellState extends State<PreviewShell>
       'refund_guard': _refundGuard,
       'refund_guard_days': _refundGuardDays,
       'refund_guard_hours': _refundGuardHours,
+      ..._pricePatch(),
       'free_sort_by': _freeSortBy,
       'free_store_sort_by': _freeStoreSort,
       'free_search_term': _freeStoreTermCtrl.text.trim(),
@@ -7920,12 +8200,16 @@ class _PreviewShellState extends State<PreviewShell>
             ),
             const SizedBox(height: 8),
             Text(
-              RunControl.playtimeModeText(
-                double.tryParse(_targetHoursCtrl.text.replaceAll(',', '.')) ?? 0,
-                double.tryParse(_maxHoursCtrl.text.replaceAll(',', '.')) ?? 0,
-              ),
+              _ptTargetMode == PriceTarget.modePrice
+                  ? tr('Jedes Spiel läuft bis zu seinem eigenen Ziel aus dem Preis pro Stunde (siehe unten).')
+                  : RunControl.playtimeModeText(
+                      double.tryParse(_targetHoursCtrl.text.replaceAll(',', '.')) ?? 0,
+                      double.tryParse(_maxHoursCtrl.text.replaceAll(',', '.')) ?? 0,
+                    ),
               style: TextStyle(color: p.muted, fontSize: 12),
             ),
+            const SizedBox(height: 8),
+            _priceTargetBox(p),
             const SizedBox(height: 2),
             Text(
               RunControl.pacingPreview(

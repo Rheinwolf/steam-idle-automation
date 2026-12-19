@@ -366,6 +366,12 @@ class Settings:
     savegame_keep: int = 10                # A: manual backups kept per game, 0 = all
     collections_rules: list[str] = field(default_factory=lambda: ["tag", "playtime"])  # D: rules for app collections
     collections_prefix: str = "SIA · "     # D: name prefix of the collections the app writes
+    target_mode: str = "hours"             # "hours" = fixed target playtime, "price" = per game until price per hour
+    price_source: str = "regular"          # regular | current | lowest (IsThereAnyDeal) | own
+    price_goal: float = 0.0                # price per hour to reach, rounded to cents (0.00 = below 0.005)
+    price_max_hours: float = 0.0           # 0 = no upper limit for the per-game target
+    price_country: str = "DE"              # store country for prices (currency)
+    itad_key: str = ""                     # own IsThereAnyDeal API key (only for the lowest price)
     cards_parallel: int = 4                # card farming (#15): games idled at the same time
     cards_check_minutes: int = 20          # card farming: look at the badges page every N minutes
     pause_when_playing: bool = True        # #16: stop idling while you play a game yourself
@@ -501,6 +507,20 @@ def load_settings(path: Optional[Path] = None) -> Settings:
         from . import collections_tidy as _ct
         settings.collections_rules = _ct.normalize_rules(settings.collections_rules)
         settings.collections_prefix = _ct.normalize_prefix(settings.collections_prefix)
+        from . import price_target as _pt
+        settings.target_mode = _pt.normalize_mode(settings.target_mode)
+        settings.price_source = _pt.normalize_source(settings.price_source)
+        try:
+            settings.price_goal = max(0.0, min(float(settings.price_goal), 100.0))
+        except (TypeError, ValueError):
+            settings.price_goal = 0.0
+        try:
+            settings.price_max_hours = max(0.0, float(settings.price_max_hours))
+        except (TypeError, ValueError):
+            settings.price_max_hours = 0.0
+        country = str(settings.price_country or "DE").strip().upper()
+        settings.price_country = country if len(country) == 2 and country.isalpha() else "DE"
+        settings.itad_key = str(settings.itad_key or "").strip()
     except Exception:  # noqa: BLE001
         pass
     settings.cards_parallel = max(1, min(int(settings.cards_parallel), 32))

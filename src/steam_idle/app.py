@@ -17,7 +17,7 @@ import tkinter as tk
 import webbrowser
 from pathlib import Path
 from tkinter import filedialog, font as tkfont
-from tkinter import messagebox, scrolledtext, ttk
+from tkinter import messagebox, scrolledtext, simpledialog, ttk
 from typing import Optional
 
 if __package__ in (None, ""):
@@ -72,7 +72,7 @@ from .scheduler import (MODE_ACHIEVEMENTS, MODE_IDLE, SKIP_DONE, SKIP_EXCLUDED, 
 from .steam_login import capture_steam_login, clear_login_profile, refresh_steam_cookies_headless
 from .steamworks import SteamworksError, find_dll
 from .virtual_table import VirtualTable
-from . import card_farming, collections_tidy, free_watch, play_detect, key_redeem, license_cleanup, purchase_result, qrcodegen, refund_guard, remote_server, remote_tls, savegames, storage, updater, wishlist
+from . import card_farming, collections_tidy, free_watch, play_detect, key_redeem, license_cleanup, price_target, purchase_result, qrcodegen, refund_guard, remote_server, remote_tls, savegames, storage, updater, wishlist
 
 # Emergency brake for silent session renewals inside the Free Packages pipeline
 RENEW_BRAKE_MAX = 3
@@ -1079,6 +1079,7 @@ class App:
                         ).grid(row=8, column=0, columnspan=3, sticky="w", pady=(3, 2))
         self.vars["pause_ignore"] = tk.StringVar(value=", ".join(str(x) for x in s.pause_ignore))
         field(run, 9, "pause_ignore", ttk.Entry(run, textvariable=self.vars["pause_ignore"]), t("hint_pause_ignore"))
+        self._build_price_box(run, 10)
         self.vars["hours_per_game"].trace_add("write", lambda *_: self._update_playtime_mode_preview())
         self.vars["skip_above_hours"].trace_add("write", lambda *_: self._update_playtime_mode_preview())
         self.vars["max_parallel"].trace_add("write", lambda *_: self._update_slot_pool_preview())
@@ -1713,13 +1714,13 @@ class App:
         self.overall_bar["value"] = int(view.fraction * 1000)
         self.overall_text.set(t("overall_text", percent=f"{view.fraction * 100:.1f}", done=view.done,
                                 total=view.counted, all=len(view.rows)))
-        target = self.settings.skip_above_hours
         rows = []
         for row in view.rows:
             state = t(self.ROW_KEYS[row.state])
             if row.state == ROW_RUNNING and row.detail:
                 state = t(self.STATE_KEYS.get(row.detail, "state_running"))
-            played = f"{row.played_hours:.1f}" + (f" / {target:g}" if target > 0 else "")
+            target = row.target
+            played = f"{row.played_hours:.1f}" + (f" / {target:.1f}".rstrip("0").rstrip(".") if target > 0 else "")
             bar = t("endless_label") if (row.state == ROW_RUNNING and snap and snap.endless) else progress_bar(row.fraction)
             tag = {ROW_RUNNING: "running", ROW_DONE: "done", ROW_EXCLUDED: "muted", ROW_FILTERED: "muted"}.get(row.state, "")
             rows.append((str(row.appid), (row.name, t("kind_" + row.kind), played, bar, state),
@@ -1991,6 +1992,10 @@ class App:
             menu.add_command(
                 label=t("lib_ctx_start_playtime"),
                 command=lambda aid=appid, nm=name: self._start_single_playtime(aid, nm),
+            )
+            menu.add_command(
+                label=t("price_ctx_own"),
+                command=lambda aid=appid, nm=name: self._ask_own_price(aid, nm),
             )
             menu.add_separator()
         menu.add_command(
@@ -2529,7 +2534,7 @@ class App:
         total = row.total_achievements
         return {
             "appid": row.appid, "name": row.name, "state": self._remote_row_state(row.state),
-            "hours": row.played_hours, "target_hours": target, "progress": row.fraction,
+            "hours": row.played_hours, "target_hours": row.target or target, "progress": row.fraction,
             "ach_unlocked": row.unlocked, "ach_total": -1 if total is None else total,
             "ach_tab": achievement_tab_of(row.state),
         }
@@ -2968,6 +2973,10 @@ class App:
         if max_h < 0 or target_h < 0:
             self.vars["playtime_mode_preview"].set("")
             return
+        if "target_mode" in self.vars and self._price_mode_value() == price_target.TARGET_PRICE:
+            self.vars["playtime_mode_preview"].set(self.t("playtime_mode_price"))
+            self.playtime_mode_lbl.configure(style="Hint.TLabel")
+            return
         if max_h == 0 and target_h == 0:
             self.vars["playtime_mode_preview"].set(self.t("playtime_mode_endless"))
             self.playtime_mode_lbl.configure(style="Danger.TLabel")
@@ -3133,6 +3142,14 @@ class App:
         s.hours_per_game = number("hours_per_game", float)
         s.max_parallel = number("max_parallel", int)
         s.skip_above_hours = number("skip_above_hours", float)
+        if "target_mode" in self.vars:
+            s.target_mode = self._price_mode_value()
+            s.price_source = self._price_source_value()
+            s.price_goal = max(0.0, number("price_goal", float))
+            s.price_max_hours = max(0.0, number("price_max_hours", float))
+            country = self.vars["price_country"].get().strip().upper()
+            s.price_country = country if len(country) == 2 and country.isalpha() else "DE"
+            s.itad_key = self.vars["itad_key"].get().strip()
         s.achievements_max_parallel = number("achievements_max_parallel", int)
         s.achievements_max = number("achievements_max", int)
         s.achievements_delay_seconds = number("achievements_delay_seconds", float)
@@ -3510,6 +3527,164 @@ class App:
             self._append(self.t("refund_held", count=len(held), days=s.refund_guard_days,
                                 hours=f"{s.refund_guard_hours:g}", names=preview))
 
+    # -- price per hour target -------------------------------------------------
+    def _build_price_box(self, parent, row: int) -> None:
+        t = self.t
+        s = self.settings
+        box = ttk.Labelframe(parent, text=t("group_price"), padding=8)
+        box.grid(row=row, column=0, columnspan=3, sticky="we", pady=(8, 2))
+        box.columnconfigure(1, weight=1)
+
+        def line(r: int, key: str, widget, hint: str = "") -> None:
+            ttk.Label(box, text=t(key)).grid(row=r, column=0, sticky="w", pady=2, padx=(0, 12))
+            widget.grid(row=r, column=1, sticky="w", pady=2)
+            if hint:
+                ttk.Label(box, text=hint, style="Muted.TLabel", wraplength=420,
+                          justify="left").grid(row=r, column=2, sticky="w", padx=(10, 0))
+
+        self._price_mode_labels = {m: t("target_mode_" + m) for m in price_target.TARGET_MODES}
+        self.vars["target_mode"] = tk.StringVar(value=self._price_mode_labels[price_target.normalize_mode(s.target_mode)])
+        mode_combo = ttk.Combobox(box, values=list(self._price_mode_labels.values()), width=34,
+                                  textvariable=self.vars["target_mode"], state="readonly")
+        line(0, "target_mode", mode_combo, t("hint_target_mode"))
+        self._price_source_labels = {m: t("price_source_" + m) for m in price_target.SOURCES}
+        self.vars["price_source"] = tk.StringVar(
+            value=self._price_source_labels[price_target.normalize_source(s.price_source)])
+        source_combo = ttk.Combobox(box, values=list(self._price_source_labels.values()), width=34,
+                                    textvariable=self.vars["price_source"], state="readonly")
+        line(1, "price_source", source_combo, t("hint_price_source"))
+        self.vars["price_goal"] = tk.StringVar(value=f"{s.price_goal:.2f}")
+        line(2, "price_goal", ttk.Spinbox(box, from_=0, to=10, increment=0.01, width=8, format="%.2f",
+                                          textvariable=self.vars["price_goal"]), t("hint_price_goal"))
+        self.vars["price_max_hours"] = tk.StringVar(value=f"{s.price_max_hours:g}")
+        line(3, "price_max_hours", ttk.Spinbox(box, from_=0, to=100000, increment=10, width=8,
+                                               textvariable=self.vars["price_max_hours"]), t("hint_price_max_hours"))
+        self.vars["price_country"] = tk.StringVar(value=s.price_country)
+        line(4, "price_country", ttk.Entry(box, textvariable=self.vars["price_country"], width=5),
+             t("hint_price_country"))
+        self.vars["itad_key"] = tk.StringVar(value=s.itad_key)
+        key_row = ttk.Frame(box)
+        ttk.Entry(key_row, textvariable=self.vars["itad_key"], show="•", width=40).pack(side="left")
+        ttk.Button(key_row, text=t("itad_get_key"),
+                   command=lambda: webbrowser.open("https://isthereanydeal.com/apps/my/")).pack(side="left", padx=(8, 0))
+        line(5, "itad_key", key_row, t("hint_itad_key"))
+        buttons = ttk.Frame(box)
+        buttons.grid(row=6, column=0, columnspan=3, sticky="w", pady=(6, 2))
+        ttk.Button(buttons, text=t("price_import_csv"), command=self._import_own_prices).pack(side="left")
+        ttk.Button(buttons, text=t("price_reload"), command=lambda: self._refresh_price_targets(
+            self.games, force=True)).pack(side="left", padx=(8, 0))
+        self.vars["price_status"] = tk.StringVar(value="")
+        ttk.Label(box, textvariable=self.vars["price_status"], style="Hint.TLabel", wraplength=780,
+                  justify="left").grid(row=7, column=0, columnspan=3, sticky="w")
+        for key in ("target_mode", "price_source"):
+            self.vars[key].trace_add("write", lambda *_: self._update_playtime_mode_preview())
+
+    def _price_mode_value(self) -> str:
+        label = self.vars["target_mode"].get()
+        for mode, text in self._price_mode_labels.items():
+            if text == label:
+                return mode
+        return price_target.TARGET_HOURS
+
+    def _price_source_value(self) -> str:
+        label = self.vars["price_source"].get()
+        for src, text in self._price_source_labels.items():
+            if text == label:
+                return src
+        return price_target.SOURCE_REGULAR
+
+    def _refresh_price_targets(self, games: Optional[list[Game]], force: bool = False) -> None:
+        """Load prices in the background and compute each game's target (price mode only)."""
+        s = self.settings
+        if price_target.normalize_mode(s.target_mode) != price_target.TARGET_PRICE or not games:
+            price_target.clear()
+            if "price_status" in self.vars:
+                self.vars["price_status"].set("")
+            return
+        appids = [g.appid for g in games if g.kind != "free"]
+        free_ids = {g.appid for g in games if g.kind == "free"}
+        source, country, key = s.price_source, s.price_country, s.itad_key
+        goal, cap = s.price_goal, s.price_max_hours
+        data_dir = cfg.DATA_DIR
+        if "price_status" in self.vars:
+            self.vars["price_status"].set(self.t("price_loading", count=len(appids)))
+
+        def work():
+            own = price_target.load_own(data_dir / price_target.OWN_FILE_NAME)
+            store = price_target.refresh_prices(appids, data_dir, source=source, country=country, itad_key=key,
+                                                log=self.log, max_age=0 if force else price_target.CACHE_MAX_AGE)
+            targets = price_target.compute_targets(appids, store, own, source, goal, cap)
+            for appid in free_ids:
+                targets[appid] = None
+            priced = sum(1 for v in targets.values() if v)
+            no_low = (source == price_target.SOURCE_LOWEST and not key.strip())
+
+            def apply():
+                price_target.set_targets(targets, active=True)
+                msg = self.t("price_loaded", priced=priced, total=len(targets), own=len(own))
+                if no_low:
+                    msg += " " + self.t("price_no_itad_key")
+                if "price_status" in self.vars:
+                    self.vars["price_status"].set(msg)
+                self._append(msg)
+                if self.playtime_scheduler is not None:
+                    try:
+                        self.playtime_scheduler.refresh_playtime_queue()
+                    except Exception:  # noqa: BLE001 - never break the UI on a queue refresh
+                        pass
+                self._render()
+
+            self.events.put(("call", apply))
+
+        threading.Thread(target=work, daemon=True).start()
+
+    def _ask_own_price(self, appid: int, name: str) -> None:
+        path = cfg.DATA_DIR / price_target.OWN_FILE_NAME
+        own = price_target.load_own(path)
+        current = f"{own[appid]:.2f}" if appid in own else ""
+        answer = simpledialog.askstring(self.t("price_own_title"), self.t("price_own_prompt", name=name),
+                                        initialvalue=current, parent=self.root)
+        if answer is None:
+            return
+        price = price_target.parse_price(answer)
+        if price is None:
+            own.pop(appid, None)
+        else:
+            own[appid] = price
+        try:
+            price_target.save_own(path, own)
+        except OSError as exc:
+            messagebox.showerror(self.t("title"), str(exc))
+            return
+        self._append(self.t("price_own_saved", name=name,
+                            price=f"{price:.2f}" if price is not None else "–"))
+        self._refresh_price_targets(self.games)
+
+    def _import_own_prices(self) -> None:
+        file = filedialog.askopenfilename(parent=self.root, title=self.t("price_import_csv"),
+                                          filetypes=[("CSV", "*.csv *.txt"), ("*", "*")])
+        if not file:
+            return
+        try:
+            text = Path(file).read_text(encoding="utf-8-sig", errors="replace")
+        except OSError as exc:
+            messagebox.showerror(self.t("title"), str(exc))
+            return
+        names = {g.name: g.appid for g in (self.games or [])}
+        found, bad = price_target.parse_csv(text, names)
+        path = cfg.DATA_DIR / price_target.OWN_FILE_NAME
+        own = price_target.load_own(path)
+        own.update(found)
+        try:
+            price_target.save_own(path, own)
+        except OSError as exc:
+            messagebox.showerror(self.t("title"), str(exc))
+            return
+        msg = self.t("price_imported", count=len(found), bad=len(bad))
+        self._append(msg)
+        messagebox.showinfo(self.t("title"), msg)
+        self._refresh_price_targets(self.games)
+
     def _load_library(self, then, *, force: bool = False, include_achievements: bool = False,
                       silent: bool = False) -> None:
         """Fetch the library in a background thread, then call ``then(games)`` in the UI thread."""
@@ -3569,6 +3744,7 @@ class App:
                 self.games = merged
                 self._invalidate_owned_cache()
                 self._update_refund_guard(merged, announce=not silent)
+                self._refresh_price_targets(merged)
                 if not silent:
                     counts = {kind: sum(1 for g in merged if g.kind == kind) for kind in ("game", "free", "app", "extra")}
                     self._append(self.t("loaded_detail", count=len(merged), **counts))
@@ -3634,6 +3810,7 @@ class App:
     def on_save(self) -> None:
         if self._read_form() is not None:
             self.status.set(self.t("save"))
+            self._refresh_price_targets(self.games)
             if self.settings.auto_refresh_minutes > 0 and (self.playtime_scheduler is not None or self.ach_scheduler is not None):
                 self._next_auto_refresh_at = time.monotonic() + self.settings.auto_refresh_minutes * 60.0
             if self.playtime_scheduler is None and self.ach_scheduler is None and not self.pipeline_active:
