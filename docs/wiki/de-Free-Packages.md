@@ -22,6 +22,8 @@ Zum Holen braucht es eine Steam-Store-Anmeldung (Cookies `sessionid` + `steamLog
 
 Das Programm fragt Steam, was du schon besitzt, was auf Wunsch- und Ignorierliste steht, und überspringt Pakete, die Steam ohnehin ablehnen würde (DLC ohne Hauptspiel, keine Store-Seite). Spart Zeit und Aktivierungen.
 
+**DLC, Soundtracks und Mods (3.3.5):** Das Hauptspiel kommt aus Steams Store-Daten oder, bei Community-Mods, von der Store-Seite. Steam lehnt so ein Paket ohne Hauptspiel mit einem leeren HTTP 500 ab; das Programm prüft dann den Store, überspringt das Paket dauerhaft (*needs the base game …*) und wertet es nicht als Cooldown-Zeichen.
+
 ## Steams Grenze
 
 Steam erlaubt etwa **30 Aktivierungen pro 90 Minuten** (gleitendes Fenster). Das Programm zählt selbst mit (`free_window_limit` / `free_window_minutes`, einstellbar) und wartet in der Pause (Standard 91 Minuten), statt Steam zu bombardieren.

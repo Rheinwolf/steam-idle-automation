@@ -22,6 +22,8 @@ Claiming needs a Steam store login (cookies `sessionid` + `steamLoginSecure`).
 
 The program asks Steam what you already own, what's on your wishlist and ignore list, and skips packages that Steam would refuse anyway (DLC without base game, no store page). Saves time and activations.
 
+**DLC, soundtracks and mods (3.3.5):** the base game comes from Steam's store data or, for community mods, from the store page. Steam refuses such a package without its base game with an empty HTTP 500; the program then checks the store, skips the package for good (*needs the base game …*) and does not count it as a cooldown sign.
+
 ## Steam's limit
 
 Steam allows about **30 activations per 90 minutes** (rolling window). The program counts them itself (`free_window_limit` / `free_window_minutes`, adjustable) and waits during the cooldown (default 91 minutes) instead of hammering Steam.

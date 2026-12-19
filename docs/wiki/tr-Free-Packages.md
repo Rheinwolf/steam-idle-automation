@@ -22,6 +22,8 @@ Almak için Steam mağazası oturumu gerekir (çerezler `sessionid` + `steamLogi
 
 Program Steam'e neye zaten sahip olduğunuzu, istek ve yok sayma listenizde ne olduğunu sorar ve Steam'in zaten reddedeceği paketleri atlar (temel oyunsuz DLC, mağaza sayfası olmayanlar). Zaman ve aktivasyon kazandırır.
 
+**DLC, film müzikleri ve modlar (3.3.5):** ana oyun Steam mağaza verilerinden ya da topluluk modlarında mağaza sayfasından gelir. Steam, böyle bir paketi ana oyunu olmadan boş bir HTTP 500 ile reddeder; program o zaman mağazayı kontrol eder, paketi kalıcı olarak atlar (*needs the base game …*) ve bunu bekleme süresi işareti saymaz.
+
 ## Steam'in sınırı
 
 Steam yaklaşık **90 dakikada 30 aktivasyona** izin verir (kayan pencere). Program bunları kendisi sayar (`free_window_limit` / `free_window_minutes`, ayarlanabilir) ve Steam'i yüklenmek yerine bekleme süresinde (varsayılan 91 dakika) bekler.

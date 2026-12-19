@@ -22,6 +22,8 @@ Pour récupérer, il faut une connexion au magasin Steam (cookies `sessionid` + 
 
 Le programme demande à Steam ce que vous possédez déjà, ce qui est dans votre liste de souhaits et d'ignorés, et saute les paquets que Steam refuserait de toute façon (DLC sans jeu de base, pas de page magasin). Économise du temps et des activations.
 
+**DLC, bandes-son et mods (3.3.5) :** le jeu de base vient des données de la boutique Steam ou, pour les mods communautaires, de la page de la boutique. Steam refuse un tel paquet sans son jeu de base avec un HTTP 500 vide ; le programme vérifie alors la boutique, ignore le paquet définitivement (*needs the base game …*) et ne le compte pas comme signe de cooldown.
+
 ## La limite de Steam
 
 Steam autorise environ **30 activations par 90 minutes** (fenêtre glissante). Le programme les compte lui-même (`free_window_limit` / `free_window_minutes`, réglables) et attend pendant la pause (91 minutes par défaut) au lieu de bombarder Steam.

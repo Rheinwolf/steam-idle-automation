@@ -22,6 +22,8 @@ Voor claimen is een Steam-winkellogin nodig (cookies `sessionid` + `steamLoginSe
 
 Het programma vraagt Steam wat je al bezit, wat op je verlang- en negeerlijst staat, en slaat pakketten over die Steam toch zou weigeren (DLC zonder basisgame, geen winkelpagina). Scheelt tijd en activaties.
 
+**DLC, soundtracks en mods (3.3.5):** het basisspel komt uit Steams storegegevens of, bij communitymods, van de storepagina. Steam weigert zo'n pakket zonder basisspel met een lege HTTP 500; het programma controleert dan de store, slaat het pakket definitief over (*needs the base game …*) en telt het niet als cooldown-teken.
+
 ## Steams limiet
 
 Steam staat ongeveer **30 activaties per 90 minuten** toe (glijdend venster). Het programma telt zelf mee (`free_window_limit` / `free_window_minutes`, instelbaar) en wacht tijdens de pauze (standaard 91 minuten) in plaats van Steam te bestoken.

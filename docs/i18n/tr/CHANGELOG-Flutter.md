@@ -4,6 +4,13 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [3.3.5] – 2026-12-19
+
+### Düzeltildi – Ana oyunu olmayan DLC ve modlar
+- **Ana oyun doğru tanınıyor:** topluluk modları (ör. *Turok 2: Rok Match*) artık da kontrol ediliyor – Steam mağaza verileri onlar için ana oyun belirtmiyor, bu yüzden program onu mağaza sayfasından okuyor. Steam'in app-details hizmeti meşgulse (5 dakikada yaklaşık 200 istek), bunun yerine mağaza sayfası soruluyor; bir DLC artık gözden kaçmıyor.
+- **Boş bir HTTP 500 artık "olası bekleme süresi" değil:** Steam, ana oyunu olmayan bir DLC'yi boş bir HTTP 500 ile reddeder. Program hemen mağazayı kontrol eder; ana oyun yoksa paket kalıcı olarak atlanır (*needs the base game … – Steam refused the claim*) ve bekleme süresi tahminine sayılmaz. Steam kendi cümlesini gönderirse, kelimesi kelimesine gösterilir.
+- **Testler:** 3 yeni test (`store_userdata_test.dart`), toplam 176.
+
 ## [3.3.4] – 2026-12-19
 
 ### Eklendi – PC ile başlat ve yeniden başlatmadan sonra devam et

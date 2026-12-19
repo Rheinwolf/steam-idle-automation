@@ -4,6 +4,14 @@
 
 Os dois programas compartilham um mesmo número de versão e saem no mesmo release. Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [3.3.5] – 2026-12-19
+
+### Corrigido – DLC e mods sem o jogo base
+- **Jogo base detectado corretamente:** mods da comunidade (ex.: *Turok 2: Rok Match*) agora também são verificados – os dados da loja Steam não informam jogo base para eles, então o programa o lê na página da loja. Quando o serviço app-details da Steam está ocupado (cerca de 200 consultas a cada 5 minutos), a página da loja é consultada no lugar: um DLC não escapa mais.
+- **Um HTTP 500 vazio não é mais um "possível cooldown":** a Steam recusa um DLC sem jogo base com um HTTP 500 vazio. O programa verifica a loja na hora; se faltar o jogo base, o pacote é pulado de vez (*needs the base game … – Steam refused the claim*) e não conta para a suspeita de cooldown. Se a Steam enviar uma frase própria, ela é mostrada palavra por palavra.
+- **Pulado continua pulado:** pacotes salvos como pulados não reaparecem mais no topo da aba *Abertos* com um antigo rótulo *Erro* depois de *Tentar de novo todos os recusados*. Resgatar um único pacote manualmente usa as mesmas verificações.
+- **Testes:** 13 testes novos (`test_dlc_base_game.py`), 437 no total.
+
 ## [3.3.4] – 2026-12-19
 
 ### Adicionado – Iniciar com o PC e continuar após reiniciar
