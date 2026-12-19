@@ -12,6 +12,14 @@ Les deux programmes partagent un même numéro de version et sont publiés ensem
 - **Steam décide de la limite, pas notre compteur :** notre compteur (environ 30 par 90 minutes) ne fait qu'estimer la limite de Steam ; les ajouts manuels et l'autre app peuvent le faire avancer trop vite (il affichait 32/30 alors que l'ajout manuel marchait encore). Quand il dit « plein », le paquet suivant est quand même essayé : si Steam l'accepte, c'est Steam qui décide ensuite jusqu'à ce qu'il signale lui-même la limite – seulement alors le cooldown commence.
 - **Tests :** 182 au total.
 
+## [3.4.2] – 2026-12-19
+
+### Modifié – Setup plus malin, nouveau look en option
+- **Le programme en cours est fermé d'abord :** avant d'installer, le Setup Windows vérifie si le programme tourne depuis son dossier d'installation et demande s'il faut le fermer. Il le ferme d'abord en douceur (comme en cliquant sur le X, pour que l'idle s'arrête proprement), puis de force s'il tourne encore après 6 secondes. Les copies Portable ailleurs continuent de tourner.
+- **Raccourci du bureau lors d'une mise à jour :** une mise à jour affiche désormais la case *Conserver le raccourci du bureau*, cochée si le raccourci est sur votre bureau. Décochez-la et le raccourci est supprimé. Le Setup combo fait de même pour les deux programmes.
+- **Design Alpha :** un Setup supplémentaire `…-Setup-Design-Alpha.exe` avec un nouveau look sombre (image de fond, page d'accueil, fondu, animation pendant l'installation). Il installe exactement le même programme.
+- **Tests :** l'essai à blanc Windows vérifie aussi la fermeture et le raccourci ; 181 tests Flutter.
+
 ## [3.4.1] – 2026-12-19
 
 ### Modifié – Une raison claire pour chaque titre sans licence gratuite

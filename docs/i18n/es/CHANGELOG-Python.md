@@ -10,7 +10,15 @@ Ambos programas comparten un mismo número de versión y se publican juntos. Una
 - **El acceso anticipado se reconoce:** la 3.4.1 aún escribía «sin SubID gratuito» para Idle Medieval Tavern. El motivo: cada página de la tienda de Steam lleva una regla de estilo que menciona la caja de compra, aunque la página no tenga ninguna, y la comprobación la tomaba por una. Ahora solo cuenta una caja de compra real, así que la lista dice *Acceso anticipado sin opción de compra – ya no se vende a jugadores nuevos*. Cuando `/api/appdetails` no sabe nada de una app (juegos retirados), también se lee la propia página de la tienda en vez de «sin página de tienda para tu cuenta».
 - **Playtests cerrados:** Gridiron, NightSpawn y páginas parecidas solo ofrecen *Solicitar acceso* – la lista dice ahora *playtest cerrado – solo mediante «Solicitar acceso» en la página de la tienda*.
 - **Steam decide el límite, no nuestro contador:** el contador propio (unos 30 cada 90 minutos) solo estima el límite de Steam; añadir a mano y la otra app pueden adelantarlo (mostraba 32/30 mientras añadir a mano seguía funcionando). Cuando dice «lleno», el siguiente paquete se intenta igualmente: si Steam lo acepta, Steam decide desde entonces hasta que informe del límite él mismo; solo entonces empieza el cooldown.
-- **Pruebas:** 8 pruebas nuevas (`test_store_page_reason_real.py`), 495 en total.
+- **Pruebas:** 8 pruebas nuevas (`test_store_page_reason_real.py`), 500 en total.
+
+## [3.4.2] – 2026-12-19
+
+### Cambiado – Setup más listo, nuevo aspecto opcional
+- **Primero se cierra el programa en marcha:** antes de instalar, el Setup de Windows comprueba si el programa se está ejecutando desde su carpeta de instalación y pregunta si debe cerrarlo. Primero lo cierra con suavidad (como al pulsar la X, para que el idle se detenga limpiamente) y a la fuerza si sigue abierto tras 6 segundos. Las copias Portable en otros lugares siguen funcionando.
+- **Acceso directo del escritorio al actualizar:** una actualización muestra ahora la casilla *Conservar el acceso directo del escritorio*, marcada si el acceso directo está en tu escritorio. Desmárcala y se elimina. El Setup combinado hace lo mismo para ambos programas.
+- **Design Alpha:** un Setup adicional `…-Setup-Design-Alpha.exe` con un nuevo aspecto oscuro (imagen de fondo, página de bienvenida, fundido, animación durante la instalación). Instala exactamente el mismo programa.
+- **Tests:** 5 tests nuevos del Setup (`test_combo_installer.py`), 492 en total; la prueba en seco de Windows también comprueba el cierre y el acceso directo.
 
 ## [3.4.1] – 2026-12-19
 

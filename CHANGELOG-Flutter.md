@@ -12,6 +12,14 @@ Both programs share one version number and come in the same release. A version t
 - **Steam decides about the limit, not our counter:** the own counter (about 30 per 90 minutes) only guesses Steam's limit; manual adds and the other app can make it run ahead (it showed 32/30 while adding by hand still worked). When it says "full", the next package is tried anyway: if Steam accepts it, Steam decides from then on until it reports the limit itself; only then the cooldown starts.
 - **Tests:** 182 in total.
 
+## [3.4.2] – 2026-12-19
+
+### Changed – Smarter Setup, optional new look
+- **Running program is closed first:** before installing, the Windows Setup checks whether the program is running from its installation folder and asks whether to close it. It closes it gently first (like clicking the X, so idling stops cleanly), and firmly if it is still running after 6 seconds. Portable copies elsewhere keep running.
+- **Desktop shortcut on update:** an update now shows the checkbox *Keep the desktop shortcut*, ticked when the shortcut is on your desktop. Untick it and the shortcut is removed. The combo Setup does the same for both programs.
+- **Design Alpha:** an extra Setup `…-Setup-Design-Alpha.exe` in a new dark look (background picture, Welcome page, fade-in, animation while installing). It installs exactly the same program.
+- **Tests:** the Windows dry run now also checks closing and the shortcut; 181 Flutter tests.
+
 ## [3.4.1] – 2026-12-19
 
 ### Changed – A clear reason for every title without a free licence

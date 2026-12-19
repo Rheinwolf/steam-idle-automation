@@ -10,7 +10,15 @@ Both programs share one version number and come in the same release. A version t
 - **Early Access is recognised now:** 3.4.1 still wrote "no free SubID" for Idle Medieval Tavern. The reason: every Steam store page carries a style rule that mentions the buy box, even when the page has no buy box at all, and the check took it for one. Only a real buy box counts now, so the list says *Early Access without a buy option – no longer sold to new players*. When `/api/appdetails` knows nothing about an app (delisted games), the store page itself is read too instead of "no store page for your account".
 - **Closed playtests:** Gridiron, NightSpawn and similar pages only offer *Request access* – the list now says *closed playtest – only via "Request access" on the store page*.
 - **Steam decides about the limit, not our counter:** the own counter (about 30 per 90 minutes) only guesses Steam's limit; manual adds and the other app can make it run ahead (it showed 32/30 while adding by hand still worked). When it says "full", the next package is tried anyway: if Steam accepts it, Steam decides from then on until it reports the limit itself; only then the cooldown starts.
-- **Tests:** 8 new tests (`test_store_page_reason_real.py`), 495 in total.
+- **Tests:** 8 new tests (`test_store_page_reason_real.py`), 500 in total.
+
+## [3.4.2] – 2026-12-19
+
+### Changed – Smarter Setup, optional new look
+- **Running program is closed first:** before installing, the Windows Setup checks whether the program is running from its installation folder and asks whether to close it. It closes it gently first (like clicking the X, so idling stops cleanly), and firmly if it is still running after 6 seconds. Portable copies elsewhere keep running.
+- **Desktop shortcut on update:** an update now shows the checkbox *Keep the desktop shortcut*, ticked when the shortcut is on your desktop. Untick it and the shortcut is removed. The combo Setup does the same for both programs.
+- **Design Alpha:** an extra Setup `…-Setup-Design-Alpha.exe` in a new dark look (background picture, Welcome page, fade-in, animation while installing). It installs exactly the same program.
+- **Tests:** 5 new Setup tests (`test_combo_installer.py`), 492 in total; the Windows dry run now also checks closing and the shortcut.
 
 ## [3.4.1] – 2026-12-19
 

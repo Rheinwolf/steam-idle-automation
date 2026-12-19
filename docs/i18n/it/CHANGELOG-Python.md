@@ -10,7 +10,15 @@ Entrambi i programmi condividono lo stesso numero di versione e vengono pubblica
 - **L'accesso anticipato viene riconosciuto:** la 3.4.1 scriveva ancora «nessun SubID gratuito» per Idle Medieval Tavern. Il motivo: ogni pagina dello store di Steam contiene una regola di stile che nomina il riquadro d'acquisto, anche quando la pagina non ne ha, e il controllo la scambiava per uno. Ora conta solo un vero riquadro d'acquisto, quindi l'elenco dice *Accesso anticipato senza opzione d'acquisto – non più venduto ai nuovi giocatori*. Quando `/api/appdetails` non sa nulla di un'app (giochi ritirati), viene letta anche la pagina dello store invece di «nessuna pagina dello store per il tuo account».
 - **Playtest chiusi:** Gridiron, NightSpawn e pagine simili offrono solo *Richiedi accesso* – l'elenco ora dice *playtest chiuso – solo tramite «Richiedi accesso» nella pagina dello store*.
 - **Il limite lo decide Steam, non il nostro contatore:** il contatore interno (circa 30 ogni 90 minuti) stima soltanto il limite di Steam; le aggiunte manuali e l'altra app possono farlo correre avanti (mostrava 32/30 mentre l'aggiunta manuale funzionava ancora). Quando dice «pieno», il pacchetto successivo viene provato comunque: se Steam lo accetta, da lì decide Steam finché non segnala lui stesso il limite – solo allora inizia il cooldown.
-- **Test:** 8 nuovi test (`test_store_page_reason_real.py`), 495 in totale.
+- **Test:** 8 nuovi test (`test_store_page_reason_real.py`), 500 in totale.
+
+## [3.4.2] – 2026-12-19
+
+### Modificato – Setup più furbo, nuovo look opzionale
+- **Il programma in esecuzione viene chiuso prima:** prima di installare, il Setup di Windows controlla se il programma è in esecuzione dalla sua cartella di installazione e chiede se chiuderlo. Prima lo chiude con delicatezza (come cliccando sulla X, così l'idle si ferma in modo pulito), poi con la forza se dopo 6 secondi è ancora aperto. Le copie Portable altrove continuano a funzionare.
+- **Collegamento sul desktop durante l'aggiornamento:** un aggiornamento mostra ora la casella *Mantieni il collegamento sul desktop*, spuntata se il collegamento è sul tuo desktop. Togli la spunta e il collegamento viene eliminato. Il Setup combinato fa lo stesso per entrambi i programmi.
+- **Design Alpha:** un Setup aggiuntivo `…-Setup-Design-Alpha.exe` con un nuovo look scuro (immagine di sfondo, pagina di benvenuto, dissolvenza, animazione durante l'installazione). Installa esattamente lo stesso programma.
+- **Test:** 5 nuovi test del Setup (`test_combo_installer.py`), 492 in totale; la prova a secco su Windows controlla anche la chiusura e il collegamento.
 
 ## [3.4.1] – 2026-12-19
 

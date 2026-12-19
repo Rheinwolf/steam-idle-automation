@@ -10,7 +10,15 @@ Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. We
 - **Wczesny dostęp jest rozpoznawany:** 3.4.1 wciąż pisała „brak darmowego SubID” przy Idle Medieval Tavern. Powód: każda strona sklepu Steam zawiera regułę stylu wspominającą okno zakupu, nawet gdy strona żadnego nie ma, a sprawdzanie brało ją za okno zakupu. Teraz liczy się tylko prawdziwe okno zakupu, więc lista pokazuje *Wczesny dostęp bez opcji zakupu – nie jest już sprzedawany nowym graczom*. Gdy `/api/appdetails` nic nie wie o aplikacji (gry wycofane ze sklepu), czytana jest też sama strona sklepu zamiast „brak strony sklepu dla twojego konta”.
 - **Zamknięte playtesty:** Gridiron, NightSpawn i podobne strony oferują tylko *Poproś o dostęp* – lista pokazuje teraz *zamknięty playtest – tylko przez „Poproś o dostęp” na stronie sklepu*.
 - **O limicie decyduje Steam, nie nasz licznik:** własny licznik (ok. 30 na 90 minut) tylko szacuje limit Steam; ręczne dodawanie i druga aplikacja mogą go wyprzedzić (pokazywał 32/30, choć ręczne dodawanie wciąż działało). Gdy mówi „pełny”, następna paczka i tak jest próbowana: jeśli Steam ją przyjmie, od tej chwili decyduje Steam, aż sam zgłosi limit – dopiero wtedy zaczyna się cooldown.
-- **Testy:** 8 nowych testów (`test_store_page_reason_real.py`), łącznie 495.
+- **Testy:** 8 nowych testów (`test_store_page_reason_real.py`), łącznie 500.
+
+## [3.4.2] – 2026-12-19
+
+### Zmieniono – Sprytniejszy Setup, opcjonalnie nowy wygląd
+- **Uruchomiony program jest najpierw zamykany:** przed instalacją Setup Windows sprawdza, czy program działa z folderu instalacji, i pyta, czy go zamknąć. Najpierw zamyka go łagodnie (jak kliknięcie X, by idlowanie zatrzymało się czysto), a siłą, jeśli po 6 sekundach nadal działa. Kopie Portable w innych miejscach działają dalej.
+- **Skrót na pulpicie przy aktualizacji:** aktualizacja pokazuje teraz pole *Zachowaj skrót na pulpicie*, zaznaczone, gdy skrót jest na pulpicie. Odznacz je, a skrót zostanie usunięty. Setup combo robi to samo dla obu programów.
+- **Design Alpha:** dodatkowy Setup `…-Setup-Design-Alpha.exe` w nowym ciemnym wyglądzie (obraz tła, strona powitalna, płynne pojawianie się, animacja podczas instalacji). Instaluje dokładnie ten sam program.
+- **Testy:** 5 nowych testów Setupu (`test_combo_installer.py`), łącznie 492; próbne uruchomienie na Windows sprawdza teraz też zamykanie i skrót.
 
 ## [3.4.1] – 2026-12-19
 

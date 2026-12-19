@@ -12,6 +12,14 @@
 - **Limite sayacımız değil Steam karar verir:** kendi sayacımız (90 dakikada yaklaşık 30) Steam'in limitini yalnızca tahmin eder; elle ekleme ve diğer uygulama onu öne geçirebilir (elle ekleme hâlâ çalışırken 32/30 gösteriyordu). "Dolu" dediğinde bir sonraki paket yine de denenir: Steam kabul ederse, limiti kendisi bildirene kadar bundan sonra Steam karar verir – bekleme süresi ancak o zaman başlar.
 - **Testler:** toplam 182.
 
+## [3.4.2] – 2026-12-19
+
+### Değiştirildi – Daha akıllı Setup, isteğe bağlı yeni görünüm
+- **Çalışan program önce kapatılır:** Windows Setup kurulumdan önce programın kurulum klasöründen çalışıp çalışmadığını kontrol eder ve kapatılıp kapatılmayacağını sorar. Önce nazikçe kapatır (X'e tıklamak gibi, böylece idle temiz şekilde durur), 6 saniye sonra hâlâ çalışıyorsa zorla kapatır. Başka yerlerdeki Portable kopyalar çalışmaya devam eder.
+- **Güncellemede masaüstü kısayolu:** güncelleme artık *Masaüstü kısayolunu koru* kutusunu gösterir; kısayol masaüstündeyse işaretlidir. İşareti kaldırırsanız kısayol silinir. Combo Setup aynısını iki program için yapar.
+- **Design Alpha:** yeni koyu görünümlü ek bir Setup `…-Setup-Design-Alpha.exe` (arka plan resmi, karşılama sayfası, yumuşak açılış, kurulum sırasında animasyon). Tamamen aynı programı kurar.
+- **Testler:** Windows deneme çalıştırması artık kapatmayı ve kısayolu da kontrol ediyor; 181 Flutter testi.
+
 ## [3.4.1] – 2026-12-19
 
 ### Değiştirildi – Ücretsiz lisansı olmayan her oyun için açık bir neden

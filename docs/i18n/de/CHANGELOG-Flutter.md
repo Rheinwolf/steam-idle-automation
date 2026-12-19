@@ -12,6 +12,14 @@ Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Releas
 - **Steam entscheidet über das Limit, nicht unser Zähler:** Der eigene Zähler (etwa 30 pro 90 Minuten) schätzt Steams Limit nur; manuelles Hinzufügen und die andere App können ihn vorauslaufen lassen (er zeigte 32/30, während Hinzufügen von Hand noch klappte). Sagt er „voll“, wird das nächste Paket trotzdem versucht: Nimmt Steam es an, entscheidet ab dann Steam, bis es selbst das Limit meldet – erst dann beginnt der Cooldown.
 - **Tests:** insgesamt 182.
 
+## [3.4.2] – 2026-12-19
+
+### Geändert – Schlaueres Setup, optional neuer Look
+- **Laufendes Programm wird zuerst beendet:** Vor der Installation prüft das Windows-Setup, ob das Programm aus seinem Installationsordner läuft, und fragt, ob es beendet werden soll. Es schließt es zuerst sanft (wie mit dem X, damit das Idlen sauber stoppt) und hart, wenn es nach 6 Sekunden noch läuft. Portable-Kopien an anderen Orten laufen weiter.
+- **Desktop-Symbol beim Update:** Ein Update zeigt jetzt den Haken *Desktop-Symbol behalten*, gesetzt, wenn das Symbol auf deinem Desktop liegt. Nimmst du ihn weg, wird das Symbol gelöscht. Das Combo-Setup macht das für beide Programme.
+- **Design-Alpha:** ein zusätzliches Setup `…-Setup-Design-Alpha.exe` im neuen dunklen Look (Hintergrundbild, Willkommensseite, Einblenden, Animation beim Installieren). Es installiert genau dasselbe Programm.
+- **Tests:** Der Windows-Probelauf prüft jetzt auch das Beenden und das Symbol; 181 Flutter-Tests.
+
 ## [3.4.1] – 2026-12-19
 
 ### Geändert – Ein klarer Grund für jeden Titel ohne Gratis-Lizenz

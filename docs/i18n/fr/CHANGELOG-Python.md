@@ -10,7 +10,15 @@ Les deux programmes partagent un même numéro de version et sont publiés ensem
 - **L'accès anticipé est reconnu :** la 3.4.1 écrivait encore « pas de SubID gratuit » pour Idle Medieval Tavern. La raison : chaque page du magasin Steam contient une règle de style qui mentionne la zone d'achat, même quand la page n'en a pas, et la vérification la prenait pour une. Seule une vraie zone d'achat compte désormais, la liste affiche donc *Accès anticipé sans option d'achat – n'est plus vendu aux nouveaux joueurs*. Quand `/api/appdetails` ne sait rien d'une app (jeux retirés), la page du magasin elle-même est lue au lieu de « pas de page magasin pour ton compte ».
 - **Playtests fermés :** Gridiron, NightSpawn et pages similaires ne proposent que *Demander l'accès* – la liste affiche maintenant *playtest fermé – uniquement via « Demander l'accès » sur la page du magasin*.
 - **Steam décide de la limite, pas notre compteur :** notre compteur (environ 30 par 90 minutes) ne fait qu'estimer la limite de Steam ; les ajouts manuels et l'autre app peuvent le faire avancer trop vite (il affichait 32/30 alors que l'ajout manuel marchait encore). Quand il dit « plein », le paquet suivant est quand même essayé : si Steam l'accepte, c'est Steam qui décide ensuite jusqu'à ce qu'il signale lui-même la limite – seulement alors le cooldown commence.
-- **Tests :** 8 nouveaux tests (`test_store_page_reason_real.py`), 495 au total.
+- **Tests :** 8 nouveaux tests (`test_store_page_reason_real.py`), 500 au total.
+
+## [3.4.2] – 2026-12-19
+
+### Modifié – Setup plus malin, nouveau look en option
+- **Le programme en cours est fermé d'abord :** avant d'installer, le Setup Windows vérifie si le programme tourne depuis son dossier d'installation et demande s'il faut le fermer. Il le ferme d'abord en douceur (comme en cliquant sur le X, pour que l'idle s'arrête proprement), puis de force s'il tourne encore après 6 secondes. Les copies Portable ailleurs continuent de tourner.
+- **Raccourci du bureau lors d'une mise à jour :** une mise à jour affiche désormais la case *Conserver le raccourci du bureau*, cochée si le raccourci est sur votre bureau. Décochez-la et le raccourci est supprimé. Le Setup combo fait de même pour les deux programmes.
+- **Design Alpha :** un Setup supplémentaire `…-Setup-Design-Alpha.exe` avec un nouveau look sombre (image de fond, page d'accueil, fondu, animation pendant l'installation). Il installe exactement le même programme.
+- **Tests :** 5 nouveaux tests du Setup (`test_combo_installer.py`), 492 au total ; l'essai à blanc Windows vérifie aussi la fermeture et le raccourci.
 
 ## [3.4.1] – 2026-12-19
 
