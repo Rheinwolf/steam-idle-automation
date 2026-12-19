@@ -71,8 +71,12 @@ jobs:
         shell: pwsh
         run: |
           $ver = (Get-Content VERSION -Raw).Trim()
+          # build.py removes this marker after its own Setup; this Setup needs it too
+          Set-Content dist\installed.flag "installed"
           & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" "/DAppVersion=$ver" /DDesignAlpha packaging\installer.iss
-          if ($LASTEXITCODE) { throw "Python Design Alpha Setup failed" }
+          $code = $LASTEXITCODE
+          Remove-Item dist\installed.flag
+          if ($code) { throw "Python Design Alpha Setup failed" }
           Get-ChildItem dist\*.exe | ForEach-Object { "{0}  {1:N1} MB" -f $_.Name, ($_.Length / 1MB) }
 
       - name: Upload the Python Setups (real program) for testing

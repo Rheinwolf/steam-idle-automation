@@ -159,8 +159,12 @@ jobs:
         shell: pwsh
         run: |
           choco install innosetup --version=6.7.1 -y --force --no-progress
+          # build.py removes this marker after its own Setup; this Setup needs it too
+          Set-Content dist\installed.flag "installed"
           & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" "/DAppVersion=${{ needs.release.outputs.version }}" /DDesignAlpha packaging\installer.iss
-          if ($LASTEXITCODE) { throw "Design Alpha Setup failed" }
+          $code = $LASTEXITCODE
+          Remove-Item dist\installed.flag
+          if ($code) { throw "Design Alpha Setup failed" }
 
       - name: Upload Windows executables to release
         shell: bash
