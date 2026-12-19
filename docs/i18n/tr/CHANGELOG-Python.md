@@ -4,6 +4,13 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [3.1.3] – 2026-12-19
+
+### Eklendi – Ücretsiz lisansları temizle
+- **Ücretsiz lisansları temizle:** Free Packages sekmesindeki yeni *Ücretsiz lisansları temizle …* düğmesi, Steam'in kaldırmana izin verdiği ücretsiz lisansları – Steam › Hesap › Lisanslar ile aynı liste – arama ve *yalnızca bu uygulamanın aldıkları* filtresiyle listeler.
+- Satırları seç, onayla; kısa aralıklarla tek tek kaldırılırlar. Hiçbir şey kendiliğinden kaldırılmaz. Kaldırılan paketleri ne Free Packages ne de bekçi yeniden alır; bir paketi geri almak yalnızca hâlâ ücretsizken mümkündür.
+- **Testler:** 6 yeni test (`test_license_cleanup.py`), toplam 289.
+
 ## [3.1.2] – 2026-12-19
 
 ### Eklendi – Süreli ücretsiz kampanyalar için bekçi

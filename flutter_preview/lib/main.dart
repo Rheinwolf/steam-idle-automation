@@ -17,6 +17,7 @@ import 'core/debug_log.dart';
 import 'core/eta.dart';
 import 'core/free_packages.dart';
 import 'core/free_watch.dart';
+import 'core/license_cleanup.dart';
 import 'core/l10n.dart';
 
 import 'core/remote_server.dart';
@@ -33,7 +34,7 @@ import 'remote_qr.dart';
 import 'theme.dart';
 
 /// The one place for the app version (window, sidebar, debug log).
-const String kAppVersion = '3.1.2';
+const String kAppVersion = '3.1.3';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -1288,6 +1289,179 @@ class _PreviewShellState extends State<PreviewShell>
   }
 
   /// Achievement view (#11): every achievement of one game, unlock or lock single ones.
+  // -- Clean up free licenses (#14) ----------------------------------------
+
+  Future<void> _openLicenseCleanup() async {
+    if (!_usingRealSteam || !_userConfig.hasFreeSession) {
+      _showToast(tr('Bitte zuerst bei Free Packages anmelden (Steam-Login).'));
+      return;
+    }
+    final p = AppPalette.of(widget.preset);
+    final cfg = _userConfig;
+    var all = <FreeLicense>[];
+    final selected = <int>{};
+    var busy = true;
+    var onlyClaimed = true;
+    var needle = '';
+    var status = tr('lese deine Lizenzen von Steam …');
+    var started = false;
+
+    await showDialog<void>(
+      context: context,
+      builder: (ctx) => StatefulBuilder(builder: (ctx, setD) {
+        List<FreeLicense> shown() => LicenseCleanup.filter(all, text: needle, onlyClaimed: onlyClaimed);
+
+        Future<void> load() async {
+          setD(() {
+            busy = true;
+            status = tr('lese deine Lizenzen von Steam …');
+          });
+          List<FreeLicense>? got;
+          String err = '';
+          try {
+            got = await LicenseCleanup.fetch(cfg);
+            if (got == null) err = tr('nicht angemeldet');
+          } catch (e) {
+            err = '$e';
+          }
+          final claimed = await FreeWatch.loadClaimed(cfg.dataDirPath);
+          if (!ctx.mounted) return;
+          setD(() {
+            busy = false;
+            if (got == null) {
+              status = tr('Lizenzen konnten nicht gelesen werden: {0}', [err]);
+            } else {
+              all = LicenseCleanup.markClaimed(got, claimed.subs);
+              selected.clear();
+              status = tr('{0} von {1} Gratis-Lizenzen angezeigt', ['${shown().length}', '${all.length}']);
+            }
+          });
+        }
+
+        Future<void> removeSelected() async {
+          final picked = all.where((l) => selected.contains(l.packageId)).toList();
+          if (picked.isEmpty) return;
+          final names = picked.take(12).map((l) => '• ${l.name}').join('\n') + (picked.length > 12 ? '\n…' : '');
+          final ok = await _confirm(
+            title: tr('Gratis-Lizenzen aufräumen'),
+            message: tr('Wirklich {0} Lizenz(en) aus deinem Steam-Konto entfernen?\n\n{1}\n\nZurückholen geht nur, solange ein Paket noch gratis ist.',
+                ['${picked.length}', names]),
+            okLabel: tr('Markierte entfernen'),
+            danger: true,
+          );
+          if (!ok || !ctx.mounted) return;
+          setD(() => busy = true);
+          final removed = <int>{};
+          for (var i = 0; i < picked.length; i++) {
+            final l = picked[i];
+            if (ctx.mounted) setD(() => status = tr('entferne {0}/{1}: {2} …', ['${i + 1}', '${picked.length}', l.name]));
+            final (res, detail) = await LicenseCleanup.remove(cfg, l.packageId);
+            if (res == RemoveResult.removed) {
+              removed.add(l.packageId);
+              _addLog(tr('Lizenzen: {0} (Paket {1}) aus deinem Konto entfernt.', [l.name, '${l.packageId}']), tag: 'free');
+            } else {
+              _addLog(tr('Lizenzen: {0} (Paket {1}) konnte nicht entfernt werden – {2}', [l.name, '${l.packageId}', detail]),
+                  tag: 'free', severity: 'warn');
+              if (res == RemoveResult.authError) break;
+            }
+            if (i < picked.length - 1) await Future<void>.delayed(LicenseCleanup.removeDelay);
+          }
+          final msg = tr('Lizenzen: {0} von {1} entfernt.', ['${removed.length}', '${picked.length}']);
+          _addLog(msg, tag: 'free');
+          if (!ctx.mounted) return;
+          setD(() {
+            busy = false;
+            all.removeWhere((l) => removed.contains(l.packageId));
+            selected.removeAll(removed);
+            status = msg;
+          });
+        }
+
+        if (!started) {
+          started = true;
+          Future.microtask(load);
+        }
+        final rows = shown();
+        return AlertDialog(
+          backgroundColor: p.surface,
+          title: Text(tr('Gratis-Lizenzen aufräumen'), style: TextStyle(color: p.text)),
+          content: SizedBox(
+            width: 760,
+            height: 480,
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(
+                  tr('Das sind die Gratis-Lizenzen in deinem Steam-Konto, die Steam entfernen lässt (dieselbe Liste wie Steam › Konto › Lizenzen). Zeilen markieren und entfernen – von selbst wird nichts entfernt. Entfernte Pakete sammelt weder der Free-Packages-Lauf noch der Wächter wieder ein. Zurückholen geht nur, solange ein Paket noch gratis ist.'),
+                  style: TextStyle(color: p.muted, fontSize: 12, height: 1.35)),
+              const SizedBox(height: 8),
+              Row(children: [
+                SizedBox(
+                  width: 240,
+                  child: TextField(
+                    style: TextStyle(color: p.text, fontSize: 12),
+                    decoration: InputDecoration(isDense: true, hintText: tr('Suche …')),
+                    onChanged: (v) => setD(() => needle = v),
+                  ),
+                ),
+                const SizedBox(width: 10),
+                FilterChip(
+                  key: const ValueKey('license_only_claimed'),
+                  label: Text(tr('nur die von dieser App eingesammelten'), style: const TextStyle(fontSize: 11.5)),
+                  selected: onlyClaimed,
+                  onSelected: (v) => setD(() => onlyClaimed = v),
+                ),
+                const Spacer(),
+                TextButton(
+                  onPressed: busy
+                      ? null
+                      : () => setD(() {
+                            if (rows.every((l) => selected.contains(l.packageId))) {
+                              selected.removeAll(rows.map((l) => l.packageId));
+                            } else {
+                              selected.addAll(rows.map((l) => l.packageId));
+                            }
+                          }),
+                  child: Text(tr('Alle sichtbaren markieren'), style: const TextStyle(fontSize: 11.5)),
+                ),
+              ]),
+              const SizedBox(height: 6),
+              Expanded(
+                child: ListView.builder(
+                  itemCount: rows.length,
+                  itemBuilder: (_, i) {
+                    final l = rows[i];
+                    return CheckboxListTile(
+                      key: ValueKey('license_${l.packageId}'),
+                      dense: true,
+                      value: selected.contains(l.packageId),
+                      onChanged: busy
+                          ? null
+                          : (v) => setD(() => v == true ? selected.add(l.packageId) : selected.remove(l.packageId)),
+                      title: Text(l.name, style: TextStyle(color: p.text, fontSize: 12.5)),
+                      subtitle: Text(
+                          '${tr('Paket-ID')} ${l.packageId} · ${l.acquired}${l.claimedByApp ? ' · ${tr('von dieser App')}' : ''}',
+                          style: TextStyle(color: p.muted, fontSize: 11)),
+                    );
+                  },
+                ),
+              ),
+              const SizedBox(height: 6),
+              Text(status, style: TextStyle(color: p.muted, fontSize: 11.5)),
+            ]),
+          ),
+          actions: [
+            TextButton(onPressed: busy ? null : () => unawaited(load()), child: Text(tr('↻ Neu laden'))),
+            TextButton(
+              key: const ValueKey('license_remove'),
+              onPressed: busy || selected.isEmpty ? null : () => unawaited(removeSelected()),
+              child: Text(tr('Markierte entfernen'), style: TextStyle(color: p.danger)),
+            ),
+            TextButton(onPressed: () => Navigator.of(ctx).pop(), child: Text(tr('Schließen'))),
+          ],
+        );
+      }),
+    );
+  }
+
   Future<void> _openAchievementView(PreviewGame g) async {
     final worker = NativeWorkerManager.findWorkerExe();
     final dll = _steamDllPath;
@@ -4563,6 +4737,15 @@ class _PreviewShellState extends State<PreviewShell>
                               style: TextStyle(color: p.warning, fontSize: 12)),
                         ),
                       ),
+                    Tooltip(
+                      message: tr('Gratis-Lizenzen aus deinem Steam-Konto entfernen (nur was du markierst)'),
+                      child: TextButton.icon(
+                        key: const ValueKey('license_cleanup_open'),
+                        onPressed: () => unawaited(_openLicenseCleanup()),
+                        icon: Icon(Icons.cleaning_services_outlined, size: 16, color: p.muted),
+                        label: Text(tr('Gratis-Lizenzen aufräumen …'), style: TextStyle(color: p.muted, fontSize: 12)),
+                      ),
+                    ),
                     _freeSortDropdown(p),
                     if (_freeSortBy == 'random')
                       Tooltip(

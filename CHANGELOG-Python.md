@@ -4,6 +4,13 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [3.1.3] – 2026-12-19
+
+### Added – Clean up free licenses
+- **Clean up free licenses:** a new button *Clean up free licenses …* in the Free Packages tab lists the free licenses on your Steam account that Steam lets you remove – the same list as Steam › Account › Licenses – with search and a filter *only those this app claimed*.
+- Select rows, confirm, and they are removed one by one with a short pause. Nothing is removed on its own. Removed packages are not claimed again by the Free Packages run or the watcher; getting one back only works while it is still free.
+- **Tests:** 6 new tests (`test_license_cleanup.py`), 289 in total.
+
 ## [3.1.2] – 2026-12-19
 
 ### Added – Watcher for limited-time giveaways
