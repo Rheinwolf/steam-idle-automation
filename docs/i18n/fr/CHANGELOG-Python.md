@@ -4,7 +4,7 @@
 
 Les deux programmes partagent un même numéro de version et sont publiés ensemble. Une version absente ici ne contient aucune modification de ce programme.
 
-## [3.2.8] – 2026-12-19
+## [3.2.9] – 2026-12-19
 
 ### Ajouté – Tableau de bord des statistiques
 - **Nouvelle page Statistiques :** titres, joués vs. jamais lancés, temps de jeu total, moyenne et médiane par jeu joué, un graphique de répartition du temps de jeu et vos jeux les plus joués. Succès : débloqués sur le total, jeux parfaits, jeux commencés et progression moyenne.

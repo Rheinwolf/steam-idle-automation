@@ -4,7 +4,7 @@
 
 Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Release. Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
-## [3.2.8] – 2026-12-19
+## [3.2.9] – 2026-12-19
 
 ### Neu – Statistik-Dashboard
 - **Neue Seite „Statistik“:** Titel, gespielt vs. nie gestartet, Gesamtspielzeit, Durchschnitt und Median pro gespieltem Spiel, ein Diagramm zur Verteilung der Spielzeit und deine meistgespielten Spiele. Achievements: freigeschaltet von gesamt, perfekte Spiele, angefangene Spiele und durchschnittlicher Fortschritt.

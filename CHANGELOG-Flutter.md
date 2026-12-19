@@ -4,7 +4,7 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
-## [3.2.8] – 2026-12-19
+## [3.2.9] – 2026-12-19
 
 ### Added – Statistics dashboard
 - **New Statistics page:** titles, played vs. never started, total playtime, average and median per played game, a playtime distribution chart and your most played games. Achievements: unlocked of total, perfect games, started games and average completion.

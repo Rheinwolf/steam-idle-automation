@@ -4,7 +4,7 @@
 
 Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
-## [3.2.8] – 2026-12-19
+## [3.2.9] – 2026-12-19
 
 ### Dodano – Panel statystyk
 - **Nowa strona Statystyki:** tytuły, grane vs. nigdy nieuruchomione, łączny czas gry, średnia i mediana na graną grę, wykres rozkładu czasu gry i najczęściej grane gry. Osiągnięcia: odblokowane z wszystkich, gry ukończone w 100%, rozpoczęte gry i średni postęp.

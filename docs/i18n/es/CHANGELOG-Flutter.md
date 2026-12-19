@@ -4,7 +4,7 @@
 
 Ambos programas comparten un mismo número de versión y se publican juntos. Una versión que falta aquí no contiene cambios en este programa.
 
-## [3.2.8] – 2026-12-19
+## [3.2.9] – 2026-12-19
 
 ### Añadido – Panel de estadísticas
 - **Nueva página Estadísticas:** títulos, jugados vs. nunca iniciados, tiempo total, media y mediana por juego jugado, un gráfico de distribución del tiempo de juego y tus juegos más jugados. Logros: desbloqueados del total, juegos perfectos, juegos empezados y progreso medio.
