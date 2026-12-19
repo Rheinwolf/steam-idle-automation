@@ -1,0 +1,81 @@
+# सेटिंग्स संदर्भ
+
+सारी सेटिंग्स डेटा फ़ोल्डर में `config.json` में रखी जाती हैं और दोनों प्रोग्राम साझा करते हैं। `code` में लिखा नाम फ़ाइल की कुंजी है।
+
+## सामान्य
+| कुंजी | डिफ़ॉल्ट | अर्थ |
+|---|---|---|
+| `api_key` | ख़ाली | Steam Web API कुंजी (वैकल्पिक, 32 अक्षर) |
+| `steam_id` | ऑटो | आपका 17 अंकों का SteamID64 |
+| `language` | ऑटो | प्रोग्राम की भाषा |
+| `steam_path` | ऑटो | Steam फ़ोल्डर |
+| `steam_library` | `auto` | `auto` = किसी गेम की `steam_api64.dll`, नहीं तो Steam की `steamclient64.dll`; `steamclient` = हमेशा Steam की अपनी |
+| `check_updates` | चालू | शुरू होने पर नई रिलीज़ देखें |
+| `test_appid` | 480 | टेस्ट बटन का गेम |
+
+## लाइब्रेरी
+| कुंजी | डिफ़ॉल्ट | अर्थ |
+|---|---|---|
+| `include_games` / `include_free` / `include_apps` / `include_extra` | चालू | क्या लाइब्रेरी माना जाए |
+| `extra_appids` | ख़ाली | हाथ से जोड़े AppID |
+| `excluded` | एंटी-चीट गेम | कभी शुरू नहीं होते |
+| `auto_refresh_minutes` | 3 | चलते समय लाइब्रेरी फिर से लोड करें, 0 = बंद |
+| `watch_for_new_games` | चालू | बंद होने के बजाय स्टैंडबाय |
+
+## खेलने का समय
+| कुंजी | डिफ़ॉल्ट | अर्थ |
+|---|---|---|
+| `skip_above_hours` | 100 | लक्ष्य प्लेटाइम, 0 = कोई लक्ष्य नहीं |
+| `hours_per_game` | 12 | हर रन की ऊपरी सीमा, 0 = कोई नहीं |
+| `max_parallel` | 30 | एक साथ गेम (1–32) |
+| `playtime_order` | `least_left` | क्रम |
+| `target_mode` | `hours` | `hours` या `price` |
+| `price_source` / `price_goal` / `price_max_hours` / `price_country` / `itad_key` | `regular` / 0.00 / 0 / `DE` / ख़ाली | प्रति घंटा कीमत लक्ष्य |
+| `refund_guard` / `refund_guard_days` / `refund_guard_hours` | चालू / 14 / 2.0 | रिफ़ंड सुरक्षा |
+| `pause_when_playing` / `pause_ignore` | चालू / ख़ाली | आप खेलें तो रुकें |
+
+## उपलब्धियाँ
+| कुंजी | डिफ़ॉल्ट | अर्थ |
+|---|---|---|
+| `achievements_max_parallel` | 1 | एक साथ गेम |
+| `achievements_max` | 0 | हर गेम अधिकतम, 0 = सभी |
+| `achievements_delay_seconds` / `achievements_delay_max_seconds` | 0 / 0 | उपलब्धियों के बीच विराम |
+| `achievements_natural` | बंद | आम वाली पहले |
+| `achievements_order` | `progress` | क्रम |
+
+## Free Packages
+| कुंजी | डिफ़ॉल्ट | अर्थ |
+|---|---|---|
+| `free_include_games` / `_demos` / `_dlc` / `_software` / `_soundtracks` / `_mods` | चालू/बंद/चालू/चालू/बंद/बंद | प्रकार |
+| `free_only_achievements` / `free_only_trading_cards` | चालू / बंद | विशेषताएँ |
+| `free_skip_owned` / `free_owned_from_steam` / `free_precheck` / `free_skip_ignored` | चालू | लेने से पहले जाँच |
+| `free_only_wishlist` / `free_only_promos` | बंद | दायरा सीमित करें |
+| `free_window_limit` / `free_window_minutes` / `free_cooldown_minutes` | 30 / 90 / 91 | Steam की एक्टिवेशन सीमा |
+| `free_max_item_rejections` | 3 | N इनकार के बाद अपने-आप छोड़ें, 0 = कभी नहीं |
+| `free_request_delay` | 1.5 | अनुरोधों के बीच सेकंड |
+| `free_watch_hours` / `free_watch_claim` | 0 / चालू | वॉचर |
+| `pipeline_claim` / `_reload` / `_achievements` / `_playtime` / `_loop` | चालू | ऑटो पाइपलाइन |
+
+## टूल
+| कुंजी | डिफ़ॉल्ट | अर्थ |
+|---|---|---|
+| `cards_parallel` / `cards_check_minutes` | 4 / 20 | ट्रेडिंग कार्ड |
+| `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / ऑटो | सेल अलार्म |
+| `savegame_dir` / `savegame_keep` | डेटा फ़ोल्डर / 10 | सेवगेम |
+| `collections_rules` / `collections_prefix` | `tag`, `playtime` / `SIA · ` | कलेक्शन व्यवस्थित करें |
+| `cleanup_steam_leftovers` | चालू | Steam के बचे-खुचे |
+
+## फ़ोन रिमोट
+| कुंजी | डिफ़ॉल्ट | अर्थ |
+|---|---|---|
+| `remote_enabled` | बंद | चालू/बंद |
+| `remote_port` | 8765 | पोर्ट |
+| `remote_tls` | चालू | एन्क्रिप्शन |
+| `remote_cert_renew` / `remote_cert_every` / `remote_cert_unit` | `start` / 30 / `days` | सर्टिफ़िकेट नवीनीकरण |
+
+## लॉग
+| कुंजी | डिफ़ॉल्ट | अर्थ |
+|---|---|---|
+| `debug_log_level` | `important` | `off` / `important` / `all` |
+| `log_rotate_mb` | 10 | इस आकार पर लॉग बाँटें, 0 = कभी नहीं |
+| `log_keep_files` | 3 | रखे जाने वाले पुराने हिस्से, 0 = सभी |

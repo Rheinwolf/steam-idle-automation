@@ -1,0 +1,81 @@
+# Settings reference
+
+All settings are stored in `config.json` in the data folder and are shared by both programs. The name in `code` is the key in the file.
+
+## General
+| Key | Default | Meaning |
+|---|---|---|
+| `api_key` | empty | Steam Web API key (optional, 32 characters) |
+| `steam_id` | auto | your 17-digit SteamID64 |
+| `language` | auto | program language |
+| `steam_path` | auto | Steam folder |
+| `steam_library` | `auto` | `auto` = a game's `steam_api64.dll`, else Steam's `steamclient64.dll`; `steamclient` = always Steam's own |
+| `check_updates` | on | look for a new release on start |
+| `test_appid` | 480 | game for the test button |
+
+## Library
+| Key | Default | Meaning |
+|---|---|---|
+| `include_games` / `include_free` / `include_apps` / `include_extra` | on | what counts as library |
+| `extra_appids` | empty | AppIDs added by hand |
+| `excluded` | anti-cheat games | never started |
+| `auto_refresh_minutes` | 3 | reload library while running, 0 = off |
+| `watch_for_new_games` | on | standby instead of ending |
+
+## Playtime
+| Key | Default | Meaning |
+|---|---|---|
+| `skip_above_hours` | 100 | target playtime, 0 = no target |
+| `hours_per_game` | 12 | upper limit per run, 0 = none |
+| `max_parallel` | 30 | games at once (1–32) |
+| `playtime_order` | `least_left` | order |
+| `target_mode` | `hours` | `hours` or `price` |
+| `price_source` / `price_goal` / `price_max_hours` / `price_country` / `itad_key` | `regular` / 0.00 / 0 / `DE` / empty | price-per-hour target |
+| `refund_guard` / `refund_guard_days` / `refund_guard_hours` | on / 14 / 2.0 | refund protection |
+| `pause_when_playing` / `pause_ignore` | on / empty | pause while you play |
+
+## Achievements
+| Key | Default | Meaning |
+|---|---|---|
+| `achievements_max_parallel` | 1 | games at once |
+| `achievements_max` | 0 | max per game, 0 = all |
+| `achievements_delay_seconds` / `achievements_delay_max_seconds` | 0 / 0 | pause between achievements |
+| `achievements_natural` | off | common ones first |
+| `achievements_order` | `progress` | order |
+
+## Free Packages
+| Key | Default | Meaning |
+|---|---|---|
+| `free_include_games` / `_demos` / `_dlc` / `_software` / `_soundtracks` / `_mods` | on/off/on/on/off/off | types |
+| `free_only_achievements` / `free_only_trading_cards` | on / off | features |
+| `free_skip_owned` / `free_owned_from_steam` / `free_precheck` / `free_skip_ignored` | on | checks before claiming |
+| `free_only_wishlist` / `free_only_promos` | off | narrow down |
+| `free_window_limit` / `free_window_minutes` / `free_cooldown_minutes` | 30 / 90 / 91 | Steam's activation limit |
+| `free_max_item_rejections` | 3 | auto-skip after N refusals, 0 = never |
+| `free_request_delay` | 1.5 | seconds between requests |
+| `free_watch_hours` / `free_watch_claim` | 0 / on | watcher |
+| `pipeline_claim` / `_reload` / `_achievements` / `_playtime` / `_loop` | on | auto pipeline |
+
+## Tools
+| Key | Default | Meaning |
+|---|---|---|
+| `cards_parallel` / `cards_check_minutes` | 4 / 20 | trading cards |
+| `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / auto | deal alarm |
+| `savegame_dir` / `savegame_keep` | data folder / 10 | savegames |
+| `collections_rules` / `collections_prefix` | `tag`, `playtime` / `SIA · ` | tidy collections |
+| `cleanup_steam_leftovers` | on | Steam leftovers |
+
+## Phone remote
+| Key | Default | Meaning |
+|---|---|---|
+| `remote_enabled` | off | on/off |
+| `remote_port` | 8765 | port |
+| `remote_tls` | on | encryption |
+| `remote_cert_renew` / `remote_cert_every` / `remote_cert_unit` | `start` / 30 / `days` | certificate renewal |
+
+## Log
+| Key | Default | Meaning |
+|---|---|---|
+| `debug_log_level` | `important` | `off` / `important` / `all` |
+| `log_rotate_mb` | 10 | split log at this size, 0 = never |
+| `log_keep_files` | 3 | old parts kept, 0 = all |

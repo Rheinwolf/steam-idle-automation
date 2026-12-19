@@ -1,0 +1,81 @@
+# Referência de configurações
+
+Todas as configurações ficam em `config.json` na pasta de dados e são compartilhadas pelos dois programas. O nome em `code` é a chave no arquivo.
+
+## Geral
+| Chave | Padrão | Significado |
+|---|---|---|
+| `api_key` | vazio | chave da Steam Web API (opcional, 32 caracteres) |
+| `steam_id` | auto | seu SteamID64 de 17 dígitos |
+| `language` | auto | idioma do programa |
+| `steam_path` | auto | pasta da Steam |
+| `steam_library` | `auto` | `auto` = `steam_api64.dll` de um jogo, senão `steamclient64.dll` da Steam; `steamclient` = sempre o da Steam |
+| `check_updates` | sim | procurar versão nova ao abrir |
+| `test_appid` | 480 | jogo do botão de teste |
+
+## Biblioteca
+| Chave | Padrão | Significado |
+|---|---|---|
+| `include_games` / `include_free` / `include_apps` / `include_extra` | sim | o que conta como biblioteca |
+| `extra_appids` | vazio | AppIDs adicionados à mão |
+| `excluded` | jogos com anti-cheat | nunca abertos |
+| `auto_refresh_minutes` | 3 | recarregar biblioteca durante a execução, 0 = não |
+| `watch_for_new_games` | sim | espera em vez de encerrar |
+
+## Tempo de jogo
+| Chave | Padrão | Significado |
+|---|---|---|
+| `skip_above_hours` | 100 | tempo alvo, 0 = sem alvo |
+| `hours_per_game` | 12 | limite por sessão, 0 = nenhum |
+| `max_parallel` | 30 | jogos ao mesmo tempo (1–32) |
+| `playtime_order` | `least_left` | ordem |
+| `target_mode` | `hours` | `hours` ou `price` |
+| `price_source` / `price_goal` / `price_max_hours` / `price_country` / `itad_key` | `regular` / 0,00 / 0 / `DE` / vazio | alvo preço por hora |
+| `refund_guard` / `refund_guard_days` / `refund_guard_hours` | sim / 14 / 2,0 | proteção de reembolso |
+| `pause_when_playing` / `pause_ignore` | sim / vazio | pausa enquanto você joga |
+
+## Conquistas
+| Chave | Padrão | Significado |
+|---|---|---|
+| `achievements_max_parallel` | 1 | jogos ao mesmo tempo |
+| `achievements_max` | 0 | máximo por jogo, 0 = todas |
+| `achievements_delay_seconds` / `achievements_delay_max_seconds` | 0 / 0 | pausa entre conquistas |
+| `achievements_natural` | não | comuns primeiro |
+| `achievements_order` | `progress` | ordem |
+
+## Free Packages
+| Chave | Padrão | Significado |
+|---|---|---|
+| `free_include_games` / `_demos` / `_dlc` / `_software` / `_soundtracks` / `_mods` | sim/não/sim/sim/não/não | tipos |
+| `free_only_achievements` / `free_only_trading_cards` | sim / não | características |
+| `free_skip_owned` / `free_owned_from_steam` / `free_precheck` / `free_skip_ignored` | sim | verificações antes de resgatar |
+| `free_only_wishlist` / `free_only_promos` | não | restringir |
+| `free_window_limit` / `free_window_minutes` / `free_cooldown_minutes` | 30 / 90 / 91 | limite de ativações da Steam |
+| `free_max_item_rejections` | 3 | pular após N recusas, 0 = nunca |
+| `free_request_delay` | 1,5 | segundos entre pedidos |
+| `free_watch_hours` / `free_watch_claim` | 0 / sim | vigia |
+| `pipeline_claim` / `_reload` / `_achievements` / `_playtime` / `_loop` | sim | pipeline automático |
+
+## Ferramentas
+| Chave | Padrão | Significado |
+|---|---|---|
+| `cards_parallel` / `cards_check_minutes` | 4 / 20 | cartas colecionáveis |
+| `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / auto | alarme de ofertas |
+| `savegame_dir` / `savegame_keep` | pasta de dados / 10 | saves |
+| `collections_rules` / `collections_prefix` | `tag`, `playtime` / `SIA · ` | organizar coleções |
+| `cleanup_steam_leftovers` | sim | sobras da Steam |
+
+## Controle pelo celular
+| Chave | Padrão | Significado |
+|---|---|---|
+| `remote_enabled` | não | ligado/desligado |
+| `remote_port` | 8765 | porta |
+| `remote_tls` | sim | criptografia |
+| `remote_cert_renew` / `remote_cert_every` / `remote_cert_unit` | `start` / 30 / `days` | renovação do certificado |
+
+## Registro
+| Chave | Padrão | Significado |
+|---|---|---|
+| `debug_log_level` | `important` | `off` / `important` / `all` |
+| `log_rotate_mb` | 10 | dividir o log neste tamanho, 0 = nunca |
+| `log_keep_files` | 3 | partes antigas mantidas, 0 = todas |

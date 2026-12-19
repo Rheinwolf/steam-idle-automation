@@ -1,0 +1,81 @@
+# Riferimento impostazioni
+
+Tutte le impostazioni sono salvate in `config.json` nella cartella dati e condivise dai due programmi. Il nome in `code` è la chiave nel file.
+
+## Generale
+| Chiave | Predefinito | Significato |
+|---|---|---|
+| `api_key` | vuoto | chiave Steam Web API (facoltativa, 32 caratteri) |
+| `steam_id` | auto | il tuo SteamID64 di 17 cifre |
+| `language` | auto | lingua del programma |
+| `steam_path` | auto | cartella di Steam |
+| `steam_library` | `auto` | `auto` = `steam_api64.dll` di un gioco, altrimenti `steamclient64.dll` di Steam; `steamclient` = sempre quella di Steam |
+| `check_updates` | sì | cerca una nuova release all'avvio |
+| `test_appid` | 480 | gioco del pulsante di prova |
+
+## Libreria
+| Chiave | Predefinito | Significato |
+|---|---|---|
+| `include_games` / `include_free` / `include_apps` / `include_extra` | sì | cosa conta come libreria |
+| `extra_appids` | vuoto | AppID aggiunti a mano |
+| `excluded` | giochi anti-cheat | mai avviati |
+| `auto_refresh_minutes` | 3 | ricarica la libreria durante l'esecuzione, 0 = no |
+| `watch_for_new_games` | sì | attesa invece di terminare |
+
+## Ore di gioco
+| Chiave | Predefinito | Significato |
+|---|---|---|
+| `skip_above_hours` | 100 | ore obiettivo, 0 = nessun obiettivo |
+| `hours_per_game` | 12 | limite per sessione, 0 = nessuno |
+| `max_parallel` | 30 | giochi contemporanei (1–32) |
+| `playtime_order` | `least_left` | ordine |
+| `target_mode` | `hours` | `hours` o `price` |
+| `price_source` / `price_goal` / `price_max_hours` / `price_country` / `itad_key` | `regular` / 0,00 / 0 / `DE` / vuoto | obiettivo prezzo all'ora |
+| `refund_guard` / `refund_guard_days` / `refund_guard_hours` | sì / 14 / 2,0 | protezione rimborso |
+| `pause_when_playing` / `pause_ignore` | sì / vuoto | pausa mentre giochi |
+
+## Obiettivi
+| Chiave | Predefinito | Significato |
+|---|---|---|
+| `achievements_max_parallel` | 1 | giochi contemporanei |
+| `achievements_max` | 0 | massimo per gioco, 0 = tutti |
+| `achievements_delay_seconds` / `achievements_delay_max_seconds` | 0 / 0 | pausa tra obiettivi |
+| `achievements_natural` | no | i comuni prima |
+| `achievements_order` | `progress` | ordine |
+
+## Free Packages
+| Chiave | Predefinito | Significato |
+|---|---|---|
+| `free_include_games` / `_demos` / `_dlc` / `_software` / `_soundtracks` / `_mods` | sì/no/sì/sì/no/no | tipi |
+| `free_only_achievements` / `free_only_trading_cards` | sì / no | caratteristiche |
+| `free_skip_owned` / `free_owned_from_steam` / `free_precheck` / `free_skip_ignored` | sì | controlli prima del riscatto |
+| `free_only_wishlist` / `free_only_promos` | no | restringere |
+| `free_window_limit` / `free_window_minutes` / `free_cooldown_minutes` | 30 / 90 / 91 | limite di attivazioni di Steam |
+| `free_max_item_rejections` | 3 | salta dopo N rifiuti, 0 = mai |
+| `free_request_delay` | 1,5 | secondi tra le richieste |
+| `free_watch_hours` / `free_watch_claim` | 0 / sì | sentinella |
+| `pipeline_claim` / `_reload` / `_achievements` / `_playtime` / `_loop` | sì | pipeline automatica |
+
+## Strumenti
+| Chiave | Predefinito | Significato |
+|---|---|---|
+| `cards_parallel` / `cards_check_minutes` | 4 / 20 | carte collezionabili |
+| `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / auto | allarme offerte |
+| `savegame_dir` / `savegame_keep` | cartella dati / 10 | salvataggi |
+| `collections_rules` / `collections_prefix` | `tag`, `playtime` / `SIA · ` | riordinare le collezioni |
+| `cleanup_steam_leftovers` | sì | residui di Steam |
+
+## Telecomando dal telefono
+| Chiave | Predefinito | Significato |
+|---|---|---|
+| `remote_enabled` | no | acceso/spento |
+| `remote_port` | 8765 | porta |
+| `remote_tls` | sì | cifratura |
+| `remote_cert_renew` / `remote_cert_every` / `remote_cert_unit` | `start` / 30 / `days` | rinnovo del certificato |
+
+## Registro
+| Chiave | Predefinito | Significato |
+|---|---|---|
+| `debug_log_level` | `important` | `off` / `important` / `all` |
+| `log_rotate_mb` | 10 | dividi il log a questa dimensione, 0 = mai |
+| `log_keep_files` | 3 | parti vecchie conservate, 0 = tutte |

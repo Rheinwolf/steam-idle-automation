@@ -1,0 +1,40 @@
+# Données et confidentialité
+
+## Où sont mes données ?
+
+Par défaut dans **`Documents/Steam Idle Automation`** – partagé par les deux programmes et toutes les versions. *Réglages → Dossier de données* permet de passer à : à côté du programme (portable), le dossier de données d'application du système, ou tout dossier de votre choix. Les fichiers existants sont copiés, rien n'est supprimé.
+
+## Fichiers
+
+| Fichier | Contenu |
+|---|---|
+| `config.json` | tous les réglages |
+| `done.json` / `achievements_done.json` | jeux terminés (pour arrêter et reprendre) |
+| `claimed_free.json` | paquets gratuits récupérés et ignorés, compteur d'activations |
+| `free_cache.json`, `appdetails_cache.json`, `license_kinds_cache.json`, `store_tags_cache.json`, `prices_cache.json` | caches des données du magasin Steam |
+| `eta_stats.json` | ce que l'estimation du temps a appris |
+| `first_seen.json` | première apparition d'un jeu (protection remboursement) |
+| `own_prices.json` | vos propres prix (cible prix par heure) |
+| `free_watch.json`, `wishlist_alerts.json` | mémoire du veilleur et de l'alerte promo |
+| `keys_redeemed.json` | clés activées, **masquées** |
+| `remote_tls_cert.pem`, `remote_tls_key.pem`, `remote_tls.json` | certificat de la télécommande mobile |
+| `steam_idle.log` (+ parties) | fichier journal |
+| `savegames/`, `collections_backup/` | sauvegardes |
+| `location.json` (par utilisateur) | dossier de données actif |
+
+## Ce qui va où
+
+- Le programme ne parle **qu'à** Steam (magasin, communauté, Web API) et – si vous l'utilisez – à IsThereAnyDeal et GitHub (vérification des mises à jour).
+- Pas de télémétrie, pas de compte chez nous, pas de cloud.
+- Télécommande mobile : téléphone ↔ PC directement, chiffré.
+
+## Secrets
+
+- **Mot de passe Steam :** jamais nécessaire, jamais stocké.
+- **Cookies du magasin :** sous Windows dans le Gestionnaire d'identification ; ailleurs dans `config.json` seulement si *Se souvenir de moi* est activé.
+- **Clé API :** dans `config.json`. Le journal masque automatiquement clés, cookies et codes.
+- Ne partagez pas `config.json` ni de captures des réglages.
+
+## Tout supprimer
+
+Désinstallez le programme, puis supprimez `Documents/Steam Idle Automation`. Sous Windows, retirez l'entrée `SteamIdleAutomation/FreePackagesCookies` du Gestionnaire d'identification.

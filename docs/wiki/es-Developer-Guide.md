@@ -1,0 +1,46 @@
+# Guía para desarrolladores
+
+## Estructura del repositorio
+
+| Ruta | Contenido |
+|---|---|
+| `src/steam_idle/` | programa Python/Tkinter (`app.py` interfaz, `scheduler.py`, `worker.py` + `steamworks.py` / `steamclient.py` = un juego, `library.py`, `freepackages.py`, herramientas …) |
+| `flutter_preview/` | programa Flutter/Dart (`lib/main.dart`, `lib/core/*`, worker Dart `bin/steam_worker.dart`) |
+| `mobile/` | app móvil (Flutter, Android + iOS) |
+| `tests/` | tests de Python (`unittest`), bibliotecas Steam falsas en C |
+| `packaging/` | scripts de PyInstaller/Inno Setup, ayudas de compilación |
+| `docs/` | `REMOTE_API.md`, traducciones en `docs/i18n/<lang>/`, **esta wiki en `docs/wiki/`** |
+| `.github/workflows/` | `tests.yml`, `release.yml`, `wiki.yml` |
+
+## Ejecutar y probar
+
+```bat
+set PYTHONPATH=src
+python -m steam_idle.app                 :: la interfaz
+python -m steam_idle.worker --appid 480 --minutes 2
+python -m unittest discover -s tests     :: la CI usa unittest – escribe tests como unittest.TestCase
+cd flutter_preview && flutter test
+```
+
+El worker imprime `STATUS starting|achievements|running|finished|stopped|error`; códigos de salida `0` terminado/detenido, `2` problema de biblioteca, `3` fallo al iniciar Steam.
+
+## Reglas del proyecto
+
+- Todo en **inglés**, más 16 traducciones: `de fr es it pt-BR nl pl ru uk tr ja zh-CN zh-TW ko ar hi`.
+- **Ambos programas** reciben cada función (paridad).
+- Un número de versión común en `VERSION`, `src/steam_idle/__init__.py`, `flutter_preview/pubspec.yaml`, `mobile/pubspec.yaml`, `kAppVersion` en `flutter_preview/lib/main.dart` y `mobile/lib/version.dart`. Nunca partes de dos cifras (no 2.10.0); cosas pequeñas = paso de parche.
+- Cada versión: entradas en `CHANGELOG-Python.md`, `CHANGELOG-Flutter.md` (y `CHANGELOG-Mobile.md` si cambia la app móvil) más sus 16 traducciones.
+- El repositorio usa **identificadores de objeto SHA-256**: `actions/checkout` no funciona, los workflows usan `git init --object-format=sha256`.
+
+## Publicación
+
+Cada push a `main` crea una versión `v<VERSION>`: Setup/Portable de Windows para ambos programas + Combo Setup, macOS `.dmg`/Portable, Linux `.AppImage`/`.tar.gz`/`.deb` (x86_64 + arm64), `.apk` de Android, `.ipa` de iOS sin firmar, ZIP del código y un paquete Docker en GHCR.
+
+## Mantener esta wiki al día
+
+La wiki está en **`docs/wiki/`** del repositorio. El workflow `wiki.yml` la copia a la wiki de GitHub con cada push a `main` que cambie `docs/wiki/`. **No edites páginas en el sitio de la wiki** – se sobrescriben.
+
+- Páginas en inglés: `docs/wiki/<Página>.md`
+- Traducciones: `docs/wiki/<lang>-<Página>.md` (los nombres de página deben ser únicos)
+- Cada cambio de función o ajuste → actualiza la página en inglés **y** las 16 traducciones en la misma pull request.
+- `tests/test_wiki.py` comprueba que cada página existe en los 17 idiomas y que los enlaces de la wiki apuntan a páginas existentes.
