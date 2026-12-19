@@ -1,0 +1,42 @@
+# FAQ e risoluzione problemi
+
+## Domande
+
+**Posso essere bannato?**
+Per Steam l'idle equivale a un gioco in background. Il VAC di Valve riguarda i cheat nel multigiocatore – per questo i giochi anti-cheat sono esclusi per impostazione predefinita. Sbloccare obiettivi può violare le regole di singoli giochi. Solo con il tuo account, a tuo rischio.
+
+**Il gioco deve essere installato?**
+No. È utile solo *un* gioco installato, perché si prende in prestito il suo `steam_api64.dll` – e dalla 3.1.7 nemmeno quello serve più (`steamclient64.dll` di Steam).
+
+**Posso giocare normalmente nel frattempo?**
+Sì. Dalla 3.1.6 l'idle va in pausa mentre giochi. Gli amici potrebbero vedere il gioco in idle come «in gioco».
+
+**Perché 30 giochi e non di più?**
+Steam ne consente 32 contemporanei per account. 30 ti lascia margine.
+
+**Il PC deve restare acceso?**
+Sì, le ore contano solo mentre il programma è in esecuzione. Fermati e riprendi quando vuoi – i progressi sono salvati.
+
+**Python o Flutter?**
+Stesse funzioni. Flutter è più moderno (solo Windows); Python gira anche su macOS e Linux. Le impostazioni sono condivise, puoi cambiare.
+
+## Problemi
+
+| Problema | Soluzione |
+|---|---|
+| Il test non mostra nulla in Steam | Steam è avviato e con accesso? Stesso utente Windows? Guarda la scheda 📜 Registro. |
+| «Steam init failed» (codice 3) | Steam non è avviato, oppure questo gioco rifiuta (alcuni giochi). Viene saltato. |
+| «Problema DLL» (codice 2) | Nessun `steam_api64.dll` trovato → imposta `steam_library` su `steamclient` o installa un piccolo gioco Steam. |
+| Solo ~600 giochi invece di tutti | Aggiorna alla 2.8.1+ (nuovi frammenti appinfo di Steam). Aggiungi una chiave API per la massima precisione. |
+| Ore di gioco mostrate troppo alte | Solo visualizzazione – corretto nella 3.2.3. Il numero di Steam è giusto. |
+| Free Packages: «rate limited» | Limite di Steam (≈30 ogni 90 min). Il programma aspetta da solo. |
+| Free Packages: HTTP 403 | Pacchetto bloccato per il tuo account/regione; viene saltato. Se falliscono *tutti*: accedi di nuovo. |
+| La finestra di accesso si chiude subito | Aggiornamento di Edge/Chrome; riprova o usa un altro browser. |
+| Il telefono non si collega | Stessa Wi-Fi? Firewall consentito? Telecomando attivo? Indirizzo giusto (non 127.0.0.1)? Fuori casa: Tailscale. |
+| Il browser avvisa del certificato | Normale (certificato autofirmato). Continua una volta. |
+| SmartScreen / antivirus avvisa | Il programma non è firmato. Scarica solo dalla pagina Releases ufficiale. |
+| macOS: «l'app è danneggiata» | `xattr -cr /Applications/SteamIdleAutomation.app` |
+
+## Log
+
+Scheda 📜 Registro → *Apri file di log*. Imposta il livello su *Tutto* (`debug_log_level: all`) per vedere ogni passo. I segreti sono nascosti in automatico, quindi puoi condividere estratti in una [segnalazione](https://github.com/Rheinwolf/steam-idle-automation/issues).
