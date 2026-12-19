@@ -881,7 +881,7 @@ TEXTS = {
             "  • By default this app keeps cookies only in RAM until you close it (tick 'Save cookies' only on your private PC).\n"
             "  • Steam limits free licenses (about 30 per 90 minutes); the app counts along and waits out the cooldown automatically in the background."
         ),
-        "free_group_pipeline": "🎁 Free Packages – Auto-Pipeline & Cooldown",
+        "free_group_pipeline": "🎁 Free Packages – Claiming & Cooldown",
         "free_step_claim": "1. Add Free Packages",
         "free_batch_size": "Checkpoint every (0 = nonstop):",
         "free_cooldown_minutes": "Max cooldown (min):",
@@ -898,7 +898,7 @@ TEXTS = {
         "free_step_achievements": "3. Unlock Achievements",
         "free_step_playtime": "4. Idle Playtime",
         "free_step_loop": "Continuous loop (next batch after cooldown)",
-        "free_pipeline_hint": "Session cookies, cooldown test & pipeline steps are configured under Settings → Free Packages.",
+        "free_pipeline_hint": "Session cookies, cooldown & cooldown test are configured under Settings → Free Packages.",
         "free_col_rank": "#",
         "free_col_id": "App / SubID",
         "free_col_name": "Game / Package",
@@ -963,7 +963,7 @@ TEXTS = {
         "free_confirm_clear_history": "Reset claimed history AND clear the local Free Packages disk cache (free_cache.json)?",
         "free_history_cleared": "Free Packages history cleared.",
         "free_auth_failed": "Steam web session expired or invalid. Please copy fresh 'sessionid' and 'steamLoginSecure' cookies from store.steampowered.com.",
-        "free_pipeline_started": "Pipeline started (steps: {steps}).",
+        "free_pipeline_started": "Free Packages started – claiming only (Achievements and Playtime run on their own tabs).",
         "free_pipeline_finished": "Pipeline finished. Added: {claimed}, skipped/owned: {skipped}.",
         "free_pipeline_stopped": "Pipeline stopped. Added: {claimed}, skipped/owned: {skipped}.",
         "debug_log_level": "Debug log (file)",
@@ -1901,7 +1901,7 @@ TEXTS = {
             "  • Standardmäßig bleiben Cookies nur im Arbeitsspeicher bis zum Schließen (Haken „Cookies speichern“ nur auf deinem privaten PC setzen).\n"
             "  • Steam begrenzt kostenlose Lizenzen (etwa 30 pro 90 Minuten); die App zählt mit und wartet die Sperre automatisch im Hintergrund ab."
         ),
-        "free_group_pipeline": "🎁 Free Packages – Automatik-Pipeline & Cooldown",
+        "free_group_pipeline": "🎁 Free Packages – Holen & Cooldown",
         "free_step_claim": "1. Free Packages hinzufügen",
         "free_batch_size": "Zwischenstopp nach (0 = durchlaufen):",
         "free_cooldown_minutes": "Max. Cooldown (Min.):",
@@ -1918,7 +1918,7 @@ TEXTS = {
         "free_step_achievements": "3. Achievements freischalten",
         "free_step_playtime": "4. Spielzeit idlen",
         "free_step_loop": "Dauerlauf-Schleife (nach Cooldown automatisch nächste Pakete holen)",
-        "free_pipeline_hint": "Web-Session, Cooldown-Test & Pipeline-Schritte findest du unter Einstellungen → Free Packages.",
+        "free_pipeline_hint": "Web-Session, Cooldown & Cooldown-Test findest du unter Einstellungen → Free Packages.",
         "free_col_rank": "#",
         "free_col_id": "App / SubID",
         "free_col_name": "Spiel / Paket",
@@ -1983,7 +1983,7 @@ TEXTS = {
         "free_confirm_clear_history": "Verlauf der hinzugefügten Pakete UND den lokalen Free-Packages-Cache (free_cache.json) zurücksetzen?",
         "free_history_cleared": "Free-Packages-Verlauf zurückgesetzt.",
         "free_auth_failed": "Steam-Web-Session abgelaufen oder ungültig. Bitte kopiere frische „sessionid“- und „steamLoginSecure“-Cookies von store.steampowered.com.",
-        "free_pipeline_started": "Pipeline gestartet (Schritte: {steps}).",
+        "free_pipeline_started": "Free Packages gestartet – nur Pakete holen (Achievements und Spielzeit startest du in ihren eigenen Tabs).",
         "free_pipeline_finished": "Pipeline abgeschlossen. Hinzugefügt: {claimed}, übersprungen/vorhanden: {skipped}.",
         "free_pipeline_stopped": "Pipeline gestoppt. Hinzugefügt: {claimed}, übersprungen/vorhanden: {skipped}.",
         "debug_log_level": "Debug-Protokoll (Datei)",

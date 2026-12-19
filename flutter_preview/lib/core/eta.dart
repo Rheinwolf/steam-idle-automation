@@ -529,12 +529,7 @@ class EtaEngine {
     final appCap = c.freeWindowLimit > 0
         ? math.min(appHourlyCap, c.freeWindowLimit * 60.0 / math.max(1, c.freeWindowMinutes))
         : appHourlyCap;
-    var priorRate = math.min(appCap, steamRate) * 0.92;
-    if (c.pipelinePlaytime) {
-      priorRate = math.max(8.0, priorRate * 0.55);
-    } else if (c.pipelineAchievements) {
-      priorRate = math.max(10.0, priorRate * 0.78);
-    }
+    final priorRate = math.min(appCap, steamRate) * 0.92;
     var wHours = 0.0, wCap = 0.0, wClaimed = 0.0, wProc = 0.0, rawHours = 0.0;
     final blocks = <int, List<double>>{};
     final activeByHour = <int, double>{};
