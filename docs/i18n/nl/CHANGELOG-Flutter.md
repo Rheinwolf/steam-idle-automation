@@ -4,6 +4,13 @@
 
 Beide programma's delen één versienummer en verschijnen in dezelfde release. Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [3.2.6] – 2026-12-19
+
+### Beveiliging – Certificaten uit beproefde bibliotheken
+- **Geen eigen cryptografie meer:** sleutel en handtekening van de telefoonbediening maakt nu `pointycastle` in plaats van onze eigen curve-berekening. Het certificaat is ook strenger opgebouwd (geen leeg veld in het handtekeningalgoritme), zodat ook strenge TLS-bibliotheken het accepteren.
+- **Voor jou verandert er niets:** dezelfde bestanden, gekoppelde telefoons blijven werken, de vingerafdruk verandert alleen als er toch een nieuw certificaat aan de beurt is.
+- **Tests:** certificaattests herschreven (gecontroleerd met OpenSSL), 152 in totaal.
+
 ## [3.2.5] – 2026-12-19
 
 ### Gewijzigd – Slimmere tijdschatting (ETA)

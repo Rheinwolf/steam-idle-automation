@@ -4,6 +4,14 @@
 
 Os dois programas compartilham um mesmo número de versão e saem no mesmo release. Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [3.2.6] – 2026-12-19
+
+### Segurança – Certificados de bibliotecas comprovadas
+- **Sem criptografia própria:** a chave e o certificado do controle remoto pelo celular agora são criados pelo pacote `cryptography` (OpenSSL) em vez dos nossos próprios cálculos de curva.
+- **Nada muda para você:** os mesmos arquivos, celulares pareados continuam funcionando, a impressão digital só muda quando um novo certificado já estava previsto.
+- **Executar pelo código-fonte:** `start.bat` / `start.sh` instalam `cryptography` sozinhos se faltar; sem ele, o controle remoto funciona sem criptografia e avisa no log.
+- **Testes:** testes de certificado reescritos (verificados com OpenSSL), 376 no total.
+
 ## [3.2.5] – 2026-12-19
 
 ### Alterado – Estimativa de tempo mais inteligente (ETA)

@@ -4,6 +4,14 @@
 
 Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Release. Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [3.2.6] – 2026-12-19
+
+### Sicherheit – Zertifikate aus geprüften Bibliotheken
+- **Keine eigene Kryptografie mehr:** Schlüssel und Zertifikat der Handy-Fernbedienung erzeugt jetzt das Paket `cryptography` (OpenSSL) statt unserer eigenen Kurvenrechnung.
+- **Für dich ändert sich nichts:** dieselben Dateien, gekoppelte Handys funktionieren weiter, der Fingerabdruck ändert sich nur, wenn ohnehin ein neues Zertifikat fällig ist.
+- **Start aus dem Quellcode:** `start.bat` / `start.sh` installieren `cryptography` selbst, wenn es fehlt; ohne läuft die Fernbedienung unverschlüsselt und meldet das im Protokoll.
+- **Tests:** Zertifikat-Tests neu geschrieben (mit OpenSSL geprüft), insgesamt 376.
+
 ## [3.2.5] – 2026-12-19
 
 ### Geändert – Klügere Zeitschätzung (ETA)

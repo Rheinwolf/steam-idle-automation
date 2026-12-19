@@ -4,6 +4,13 @@
 
 Ambos programas comparten un mismo número de versión y se publican juntos. Una versión que falta aquí no contiene cambios en este programa.
 
+## [3.2.6] – 2026-12-19
+
+### Seguridad – Certificados de bibliotecas probadas
+- **Se acabó la criptografía propia:** la clave y la firma del control remoto móvil las crea ahora `pointycastle` en lugar de nuestros propios cálculos de curva. El certificado también es más estricto (sin campo vacío en el algoritmo de firma), así que hasta las bibliotecas TLS estrictas lo aceptan.
+- **Para ti no cambia nada:** mismos archivos, los móviles emparejados siguen funcionando, la huella solo cambia cuando toca un certificado nuevo de todos modos.
+- **Pruebas:** pruebas de certificado reescritas (comprobadas con OpenSSL), 152 en total.
+
 ## [3.2.5] – 2026-12-19
 
 ### Cambiado – Estimación de tiempo más inteligente (ETA)

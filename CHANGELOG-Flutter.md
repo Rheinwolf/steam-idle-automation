@@ -4,6 +4,13 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [3.2.6] – 2026-12-19
+
+### Security – Certificates from proven libraries
+- **No cryptography of our own any more:** the phone remote's key and signature are now made by `pointycastle` instead of our own curve maths. The certificate is also stricter now (no empty field in the signature algorithm), so even strict TLS libraries accept it.
+- **Nothing changes for you:** same files, paired phones keep working, the fingerprint only changes when a new certificate is due anyway.
+- **Tests:** certificate tests rewritten (checked with OpenSSL), 152 in total.
+
 ## [3.2.5] – 2026-12-19
 
 ### Changed – Smarter time estimates (ETA)

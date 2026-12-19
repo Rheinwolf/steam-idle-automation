@@ -4,6 +4,14 @@
 
 Entrambi i programmi condividono lo stesso numero di versione e vengono pubblicati insieme. Una versione assente qui non contiene modifiche a questo programma.
 
+## [3.2.6] – 2026-12-19
+
+### Sicurezza – Certificati da librerie collaudate
+- **Niente più crittografia fatta in casa:** chiave e certificato del telecomando da telefono ora li crea il pacchetto `cryptography` (OpenSSL) invece dei nostri calcoli sulla curva.
+- **Per te non cambia nulla:** stessi file, i telefoni associati continuano a funzionare, l'impronta cambia solo quando è comunque previsto un nuovo certificato.
+- **Avvio dai sorgenti:** `start.bat` / `start.sh` installano `cryptography` da soli se manca; senza, il telecomando funziona senza cifratura e lo segnala nel registro.
+- **Test:** test dei certificati riscritti (verificati con OpenSSL), 376 in totale.
+
 ## [3.2.5] – 2026-12-19
 
 ### Modificato – Stima dei tempi più intelligente (ETA)

@@ -4,6 +4,14 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [3.2.6] – 2026-12-19
+
+### Security – Certificates from proven libraries
+- **No cryptography of our own any more:** the phone remote's key and certificate are now made by the `cryptography` package (OpenSSL) instead of our own curve maths.
+- **Nothing changes for you:** same files, paired phones keep working, the fingerprint only changes when a new certificate is due anyway.
+- **Running from source:** `start.bat` / `start.sh` install `cryptography` by themselves if it is missing; without it the remote runs unencrypted and says so in the log.
+- **Tests:** certificate tests rewritten (checked with OpenSSL), 376 in total.
+
 ## [3.2.5] – 2026-12-19
 
 ### Changed – Smarter time estimates (ETA)

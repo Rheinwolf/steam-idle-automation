@@ -4,6 +4,14 @@
 
 Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [3.2.6] – 2026-12-19
+
+### Bezpieczeństwo – Certyfikaty ze sprawdzonych bibliotek
+- **Koniec z własną kryptografią:** klucz i certyfikat pilota w telefonie tworzy teraz pakiet `cryptography` (OpenSSL) zamiast naszych własnych obliczeń na krzywej.
+- **Dla Ciebie nic się nie zmienia:** te same pliki, sparowane telefony działają dalej, odcisk zmienia się tylko wtedy, gdy i tak przypada nowy certyfikat.
+- **Uruchamianie ze źródeł:** `start.bat` / `start.sh` same instalują `cryptography`, jeśli go brakuje; bez niego pilot działa bez szyfrowania i zgłasza to w dzienniku.
+- **Testy:** testy certyfikatów napisane od nowa (sprawdzone OpenSSL), łącznie 376.
+
 ## [3.2.5] – 2026-12-19
 
 ### Zmieniono – Mądrzejsze szacowanie czasu (ETA)
