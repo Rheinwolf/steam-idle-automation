@@ -4,6 +4,13 @@
 
 Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [3.4.0] – 2026-12-19
+
+### Naprawiono – Liczniki podczas wyszukiwania, okna na właściwym monitorze
+- **Liczniki podczas wyszukiwania:** *Wczytane / Razem* pokazuje łączną liczbę ze Steam z *~*, dopóki nie wczytają się wszystkie strony (Steam ją tylko szacuje), a *otwarte* liczy tylko już wczytane tytuły – tę samą liczbę co karta *Otwarte*, np. *10 530 otwartych · ~13 104 jeszcze niewczytanych*. Wcześniej niewczytane tytuły liczyły się jako otwarte (23 634 zamiast 10 530). Wiersz postępu brzmi *Wczytane: 11 600 / ~24 704*.
+- **Okna otwierają się na właściwym monitorze:** dodatkowe okna (okno Przeładuj, historia, porządkowanie licencji …) i komunikaty otwierają się na środku okna programu, na tym samym monitorze. Wcześniej Windows umieszczał je w lewym górnym rogu głównego monitora – gdy program działał na pełnym ekranie na drugim monitorze, wyglądało to jak awaria.
+- **Testy:** 8 nowych testów (`test_dialog_place_and_counts.py`), łącznie 477.
+
 ## [3.3.9] – 2026-12-19
 
 ### Zmieniono – Ponów chronione osiągnięcia

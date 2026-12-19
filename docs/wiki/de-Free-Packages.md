@@ -36,6 +36,11 @@ Das Programm fragt Steam, was du schon besitzt, was auf Wunsch- und Ignorierlist
 - **🔄 Neu laden fängt wirklich bei null an:** Eine kurze Abfrage fragt, was gelöscht werden soll: Such-Cache (Liste, Gesamtzahl, Achievement-Zahlen), App-Details-Cache (Preise, Basisspiele), automatisch Übersprungene (kostet Geld, Basisspiel fehlt, kein Gratis-Paket …) und auf Wunsch deine selbst Übersprungenen. Die Auswahl wird gemerkt. Schon hinzugefügte Titel bleiben immer. Die Zähler starten bei 0 und wachsen wieder, während der ganze Store durchsucht wird. *⚡ ALLE laden* behält dagegen alles und macht nur dort weiter, wo die letzte Suche aufgehört hat.
 - **Markierung verschwindet:** Ein Klick irgendwo außerhalb einer Liste (darüber, auf einen Knopf, in eine andere Liste) oder auf eine leere Stelle der Liste hebt die markierte Zeile jetzt auf. Ein Eintrag aus dem Rechtsklick-Menü behält sie.
 
+**Zähler während der Suche, Fenster auf dem richtigen Monitor (3.4.0):**
+
+- **Zähler während der Suche:** *Geladen / Gesamt* zeigt Steams Gesamtzahl mit einem *~*, bis alle Seiten geladen sind (Steam schätzt sie nur), und *offen* zählt nur schon geladene Titel – dieselbe Zahl wie im Reiter *Offen*, z. B. *10.530 offen · ~13.104 noch nicht geladen*. Vorher zählten noch nicht geladene Titel als offen (23.634 statt 10.530). Die Fortschrittszeile lautet *Geladen: 11.600 / ~24.704*.
+- **Fenster öffnen auf dem richtigen Monitor:** Zusatzfenster (Neu-laden-Abfrage, Verlauf, Lizenzen aufräumen …) und Meldungen öffnen mittig über dem Programmfenster, auf demselben Monitor. Vorher setzte Windows sie oben links auf den Hauptmonitor – lief das Programm im Vollbild auf einem zweiten Monitor, sah das wie ein Absturz aus.
+
 ## Steams Grenze
 
 Steam erlaubt etwa **30 Aktivierungen pro 90 Minuten** (gleitendes Fenster). Das Programm zählt selbst mit (`free_window_limit` / `free_window_minutes`, einstellbar) und wartet in der Pause (Standard 91 Minuten), statt Steam zu bombardieren.

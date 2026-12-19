@@ -4,6 +4,13 @@
 
 Les deux programmes partagent un même numéro de version et sont publiés ensemble. Une version absente ici ne contient aucune modification de ce programme.
 
+## [3.4.0] – 2026-12-19
+
+### Corrigé – Compteurs pendant la recherche, fenêtres sur le bon écran
+- **Compteurs pendant la recherche :** *Chargés / Total* affiche le total de Steam avec un *~* tant que toutes les pages ne sont pas chargées (Steam ne fait que l'estimer), et *ouverts* ne compte que les titres déjà chargés – le même nombre que l'onglet *Ouverts*, p. ex. *10 530 ouverts · ~13 104 pas encore chargés*. Avant, les titres pas encore chargés comptaient comme ouverts (23 634 au lieu de 10 530). La ligne de progression indique *Chargés : 11 600 / ~24 704*.
+- **Les fenêtres s'ouvrent sur le bon écran :** les fenêtres supplémentaires (fenêtre Recharger, historique, nettoyage des licences …) et les messages s'ouvrent centrés sur la fenêtre du programme, sur le même écran. Avant, Windows les plaçait en haut à gauche de l'écran principal – avec le programme en plein écran sur un second écran, on aurait dit un plantage.
+- **Tests :** 8 nouveaux tests (`test_dialog_place_and_counts.py`), 477 au total.
+
 ## [3.3.9] – 2026-12-19
 
 ### Modifié – Réessayer les succès protégés

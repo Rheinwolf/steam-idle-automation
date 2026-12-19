@@ -36,6 +36,11 @@ Program pyta Steam, co już posiadasz, co jest na liście życzeń i ignorowanyc
 - **🔄 Przeładuj naprawdę zaczyna od zera:** krótkie okno pyta, co usunąć: pamięć wyszukiwania (lista, suma, liczba osiągnięć), pamięć szczegółów aplikacji (ceny, gry podstawowe), automatycznie pominięte (płatne, brak gry podstawowej, brak darmowego pakietu …) i, jeśli chcesz, pominięte przez ciebie. Wybór jest zapamiętywany. Już dodane tytuły zawsze zostają. Liczniki zaczynają od 0 i rosną ponownie, gdy przeszukiwany jest cały Sklep. *⚡ Wczytaj WSZYSTKO* natomiast zachowuje wszystko i tylko kontynuuje tam, gdzie skończyło się ostatnie wyszukiwanie.
 - **Zaznaczenie znika:** kliknięcie gdziekolwiek poza listą (nad nią, na przycisk, w inną listę) lub w puste miejsce listy usuwa teraz zaznaczony wiersz. Wybór pozycji z menu prawego przycisku go zachowuje.
 
+**Liczniki podczas wyszukiwania, okna na właściwym monitorze (3.4.0):**
+
+- **Liczniki podczas wyszukiwania:** *Wczytane / Razem* pokazuje łączną liczbę ze Steam z *~*, dopóki nie wczytają się wszystkie strony (Steam ją tylko szacuje), a *otwarte* liczy tylko już wczytane tytuły – tę samą liczbę co karta *Otwarte*, np. *10 530 otwartych · ~13 104 jeszcze niewczytanych*. Wcześniej niewczytane tytuły liczyły się jako otwarte (23 634 zamiast 10 530). Wiersz postępu brzmi *Wczytane: 11 600 / ~24 704*.
+- **Okna otwierają się na właściwym monitorze:** dodatkowe okna (okno Przeładuj, historia, porządkowanie licencji …) i komunikaty otwierają się na środku okna programu, na tym samym monitorze. Wcześniej Windows umieszczał je w lewym górnym rogu głównego monitora – gdy program działał na pełnym ekranie na drugim monitorze, wyglądało to jak awaria.
+
 ## Limit Steam
 
 Steam pozwala na około **30 aktywacji na 90 minut** (okno przesuwne). Program sam je liczy (`free_window_limit` / `free_window_minutes`, do ustawienia) i czeka w przerwie (domyślnie 91 minut), zamiast zasypywać Steam.

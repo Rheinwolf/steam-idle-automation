@@ -4,6 +4,13 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [3.4.0] – 2026-12-19
+
+### Fixed – Counters while searching, windows on the right monitor
+- **Counters while the search runs:** *Loaded / Total* shows Steam's total with a *~* until every page is loaded (Steam only estimates it), and *open* counts only titles that are already loaded – the same number as the *Open* tab, e.g. *10,530 open · ~13,104 not loaded yet*. Before, titles not loaded yet counted as open (23,634 instead of 10,530). The progress line reads *Loaded: 11,600 / ~24,704*.
+- **Windows open on the right monitor:** extra windows (Reload dialog, history, licence clean-up …) and message boxes open centred over the program window, on the same monitor. Before, Windows put them top left on the main monitor – with the program full screen on a second monitor that looked like a crash.
+- **Tests:** 8 new tests (`test_dialog_place_and_counts.py`), 477 in total.
+
 ## [3.3.9] – 2026-12-19
 
 ### Changed – Retry protected achievements

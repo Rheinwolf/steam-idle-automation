@@ -4,6 +4,13 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [3.4.0] – 2026-12-19
+
+### Düzeltildi – Arama sırasında sayaçlar, pencereler doğru monitörde
+- **Arama sırasında sayaçlar:** *Yüklenen / Toplam*, tüm sayfalar yüklenene kadar Steam'in toplamını *~* ile gösterir (Steam bunu yalnızca tahmin eder), *açık* ise yalnızca yüklenmiş oyunları sayar – *Açık* sekmesiyle aynı sayı, ör. *10.530 açık · ~13.104 henüz yüklenmedi*. Önceden henüz yüklenmemiş oyunlar açık sayılıyordu (10.530 yerine 23.634). İlerleme satırı *Yüklenen: 11.600 / ~24.704* şeklinde.
+- **Pencereler doğru monitörde açılır:** ek pencereler (Yeniden yükle penceresi, geçmiş, lisans temizliği …) ve mesajlar programın penceresinin ortasında, aynı monitörde açılır. Önceden Windows bunları ana monitörün sol üst köşesine koyuyordu – program ikinci monitörde tam ekrandayken bu bir çökme gibi görünüyordu.
+- **Testler:** 8 yeni test (`test_dialog_place_and_counts.py`), toplam 477.
+
 ## [3.3.9] – 2026-12-19
 
 ### Değişti – Korumalı başarımları yeniden dene

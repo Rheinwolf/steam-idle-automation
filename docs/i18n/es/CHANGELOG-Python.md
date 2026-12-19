@@ -4,6 +4,13 @@
 
 Ambos programas comparten un mismo número de versión y se publican juntos. Una versión que falta aquí no contiene cambios en este programa.
 
+## [3.4.0] – 2026-12-19
+
+### Corregido – Contadores durante la búsqueda, ventanas en el monitor correcto
+- **Contadores durante la búsqueda:** *Cargados / Total* muestra el total de Steam con un *~* hasta que se cargan todas las páginas (Steam solo lo estima), y *abiertos* cuenta solo los títulos ya cargados – el mismo número que la pestaña *Abiertos*, p. ej. *10.530 abiertos · ~13.104 aún sin cargar*. Antes, los títulos aún sin cargar contaban como abiertos (23.634 en vez de 10.530). La línea de progreso dice *Cargados: 11.600 / ~24.704*.
+- **Las ventanas se abren en el monitor correcto:** las ventanas adicionales (diálogo Recargar, historial, limpieza de licencias …) y los mensajes se abren centrados sobre la ventana del programa, en el mismo monitor. Antes, Windows las ponía arriba a la izquierda del monitor principal – con el programa a pantalla completa en un segundo monitor parecía un fallo.
+- **Pruebas:** 8 pruebas nuevas (`test_dialog_place_and_counts.py`), 477 en total.
+
 ## [3.3.9] – 2026-12-19
 
 ### Cambiado – Reintentar logros protegidos

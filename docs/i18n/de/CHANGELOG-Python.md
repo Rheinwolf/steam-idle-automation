@@ -4,6 +4,13 @@
 
 Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Release. Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [3.4.0] – 2026-12-19
+
+### Behoben – Zähler während der Suche, Fenster auf dem richtigen Monitor
+- **Zähler während der Suche:** *Geladen / Gesamt* zeigt Steams Gesamtzahl mit einem *~*, bis alle Seiten geladen sind (Steam schätzt sie nur), und *offen* zählt nur schon geladene Titel – dieselbe Zahl wie im Reiter *Offen*, z. B. *10.530 offen · ~13.104 noch nicht geladen*. Vorher zählten noch nicht geladene Titel als offen (23.634 statt 10.530). Die Fortschrittszeile lautet *Geladen: 11.600 / ~24.704*.
+- **Fenster öffnen auf dem richtigen Monitor:** Zusatzfenster (Neu-laden-Abfrage, Verlauf, Lizenzen aufräumen …) und Meldungen öffnen mittig über dem Programmfenster, auf demselben Monitor. Vorher setzte Windows sie oben links auf den Hauptmonitor – lief das Programm im Vollbild auf einem zweiten Monitor, sah das wie ein Absturz aus.
+- **Tests:** 8 neue Tests (`test_dialog_place_and_counts.py`), insgesamt 477.
+
 ## [3.3.9] – 2026-12-19
 
 ### Geändert – Geschützte Achievements erneut versuchen

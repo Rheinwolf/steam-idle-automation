@@ -36,6 +36,11 @@ Program Steam'e neye zaten sahip olduğunuzu, istek ve yok sayma listenizde ne o
 - **🔄 Yeniden yükle gerçekten sıfırdan başlar:** kısa bir pencere neyin silineceğini sorar: arama önbelleği (liste, toplam, başarım sayıları), uygulama ayrıntıları önbelleği (fiyatlar, ana oyunlar), otomatik atlananlar (ücretli, ana oyun eksik, ücretsiz paket yok …) ve isterseniz kendi atladıklarınız. Seçim hatırlanır. Zaten eklenen oyunlar her zaman kalır. Sayaçlar 0'dan başlar ve tüm Mağaza taranırken yeniden artar. *⚡ HEPSİNİ yükle* ise her şeyi korur ve yalnızca son aramanın kaldığı yerden devam eder.
 - **Vurgu kaybolur:** bir listenin dışında herhangi bir yere (üstüne, bir düğmeye, başka bir listeye) veya listenin boş bir yerine tıklamak artık vurgulanan satırı kaldırır. Sağ tık menüsünden bir öğe seçmek onu korur.
 
+**Arama sırasında sayaçlar, pencereler doğru monitörde (3.4.0):**
+
+- **Arama sırasında sayaçlar:** *Yüklenen / Toplam*, tüm sayfalar yüklenene kadar Steam'in toplamını *~* ile gösterir (Steam bunu yalnızca tahmin eder), *açık* ise yalnızca yüklenmiş oyunları sayar – *Açık* sekmesiyle aynı sayı, ör. *10.530 açık · ~13.104 henüz yüklenmedi*. Önceden henüz yüklenmemiş oyunlar açık sayılıyordu (10.530 yerine 23.634). İlerleme satırı *Yüklenen: 11.600 / ~24.704* şeklinde.
+- **Pencereler doğru monitörde açılır:** ek pencereler (Yeniden yükle penceresi, geçmiş, lisans temizliği …) ve mesajlar programın penceresinin ortasında, aynı monitörde açılır. Önceden Windows bunları ana monitörün sol üst köşesine koyuyordu – program ikinci monitörde tam ekrandayken bu bir çökme gibi görünüyordu.
+
 ## Steam'in sınırı
 
 Steam yaklaşık **90 dakikada 30 aktivasyona** izin verir (kayan pencere). Program bunları kendisi sayar (`free_window_limit` / `free_window_minutes`, ayarlanabilir) ve Steam'i yüklenmek yerine bekleme süresinde (varsayılan 91 dakika) bekler.

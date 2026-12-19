@@ -36,6 +36,11 @@ El programa pregunta a Steam qué tienes, qué está en tu lista de deseados e i
 - **🔄 Recargar empieza de verdad desde cero:** un pequeño diálogo pregunta qué borrar: caché de búsqueda (lista, total, número de logros), caché de detalles de la app (precios, juegos base), omitidos automáticos (cuesta dinero, falta el juego base, sin paquete gratis …) y, si quieres, tus propios omitidos. La elección se recuerda. Los títulos ya añadidos siempre se quedan. Los contadores empiezan en 0 y vuelven a crecer mientras se recorre toda la Store. *⚡ Cargar TODO*, en cambio, lo conserva todo y solo continúa donde se quedó la última búsqueda.
 - **El resaltado desaparece:** un clic fuera de una lista (encima, en un botón, en otra lista) o en una zona vacía de la lista ahora quita la fila resaltada. Elegir una entrada del menú del clic derecho la conserva.
 
+**Contadores durante la búsqueda, ventanas en el monitor correcto (3.4.0):**
+
+- **Contadores durante la búsqueda:** *Cargados / Total* muestra el total de Steam con un *~* hasta que se cargan todas las páginas (Steam solo lo estima), y *abiertos* cuenta solo los títulos ya cargados – el mismo número que la pestaña *Abiertos*, p. ej. *10.530 abiertos · ~13.104 aún sin cargar*. Antes, los títulos aún sin cargar contaban como abiertos (23.634 en vez de 10.530). La línea de progreso dice *Cargados: 11.600 / ~24.704*.
+- **Las ventanas se abren en el monitor correcto:** las ventanas adicionales (diálogo Recargar, historial, limpieza de licencias …) y los mensajes se abren centrados sobre la ventana del programa, en el mismo monitor. Antes, Windows las ponía arriba a la izquierda del monitor principal – con el programa a pantalla completa en un segundo monitor parecía un fallo.
+
 ## El límite de Steam
 
 Steam permite unas **30 activaciones cada 90 minutos** (ventana móvil). El programa las cuenta (`free_window_limit` / `free_window_minutes`, ajustables) y espera durante la pausa (91 minutos por defecto) en vez de saturar a Steam.
