@@ -4,6 +4,13 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [3.1.2] – 2026-12-19
+
+### Added – Watcher for limited-time giveaways
+- **Watcher:** a new row in the Free Packages tab asks the Steam Store every few hours (you pick how many, 0 = off) which paid games are 100 % off right now – free to keep – and claims the new ones by itself, while the app is open. Free-to-play titles are left out.
+- It respects your activation limit, skips what you own, already claimed or skipped, and only reports the finds when automatic claiming is off or you are not logged in. *Check now* runs it at once; the row shows the next and the last check. Off by default; both apps share the file free_watch.json.
+- **Tests:** 7 new tests (`test_free_watch.py`), 283 in total.
+
 ## [3.1.1] – 2026-12-19
 
 ### Added – Natural achievement unlocking

@@ -4,6 +4,13 @@
 
 Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [3.1.2] – 2026-12-19
+
+### Dodano – Strażnik czasowych darmowych promocji
+- **Strażnik:** nowy wiersz w karcie Free Packages co kilka godzin (sam wybierasz co ile, 0 = wyłączony) pyta Steam Store, które płatne gry mają teraz 100 % zniżki – za darmo na zawsze – i sam odbiera nowe, dopóki aplikacja jest otwarta. Gry free-to-play są pomijane.
+- Przestrzega twojego limitu aktywacji, pomija to, co już masz, odebrałeś lub pominąłeś, i tylko zgłasza znaleziska, gdy automatyczne odbieranie jest wyłączone albo nie jesteś zalogowany. *Sprawdź teraz* uruchamia go od razu; wiersz pokazuje następne i ostatnie sprawdzenie. Domyślnie wyłączony; obie aplikacje współdzielą plik free_watch.json.
+- **Testy:** 7 nowych testów (`test_free_watch.py`), łącznie 283.
+
 ## [3.1.1] – 2026-12-19
 
 ### Dodano – Naturalne odblokowywanie osiągnięć

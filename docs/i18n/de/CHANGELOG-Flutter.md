@@ -4,6 +4,13 @@
 
 Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Release. Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [3.1.2] – 2026-12-19
+
+### Neu – Wächter für Gratis-Aktionen
+- **Wächter:** Eine neue Zeile im Reiter Free Packages fragt den Steam Store alle paar Stunden (du wählst wie oft, 0 = aus), welche Kaufspiele gerade zu 100 % reduziert sind – gratis zum Behalten –, und sammelt die neuen von selbst ein, solange die App offen ist. Free-to-play-Titel bleiben draußen.
+- Er hält dein Aktivierungs-Limit ein, überspringt, was du besitzt, schon eingesammelt oder übersprungen hast, und meldet die Funde nur, wenn automatisches Einsammeln aus ist oder du nicht angemeldet bist. *Jetzt prüfen* startet ihn sofort; die Zeile zeigt nächste und letzte Prüfung. Standardmäßig aus; beide Apps teilen sich die Datei free_watch.json.
+- **Tests:** 5 neue Tests (`free_watch_test.dart`), insgesamt 100.
+
 ## [3.1.1] – 2026-12-19
 
 ### Neu – Achievements natürlich freischalten

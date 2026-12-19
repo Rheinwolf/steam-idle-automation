@@ -4,6 +4,13 @@
 
 Ambos programas comparten un mismo número de versión y se publican juntos. Una versión que falta aquí no contiene cambios en este programa.
 
+## [3.1.2] – 2026-12-19
+
+### Añadido – Vigilante de regalos por tiempo limitado
+- **Vigilante:** una fila nueva en la pestaña Free Packages pregunta a la Steam Store cada pocas horas (tú eliges cada cuántas, 0 = apagado) qué juegos de pago están ahora al 100 % de descuento – gratis para siempre – y reclama los nuevos por sí solo mientras la aplicación está abierta. Los free-to-play quedan fuera.
+- Respeta tu límite de activaciones, omite lo que ya tienes, ya reclamaste u omitiste, y solo informa de lo encontrado si la reclamación automática está apagada o no has iniciado sesión. *Comprobar ahora* lo lanza al momento; la fila muestra la próxima y la última comprobación. Apagado por defecto; ambas aplicaciones comparten el archivo free_watch.json.
+- **Pruebas:** 7 pruebas nuevas (`test_free_watch.py`), 283 en total.
+
 ## [3.1.1] – 2026-12-19
 
 ### Añadido – Desbloqueo natural de logros

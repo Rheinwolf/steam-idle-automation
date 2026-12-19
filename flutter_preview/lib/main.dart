@@ -16,6 +16,7 @@ import 'core/cover_cache.dart';
 import 'core/debug_log.dart';
 import 'core/eta.dart';
 import 'core/free_packages.dart';
+import 'core/free_watch.dart';
 import 'core/l10n.dart';
 
 import 'core/remote_server.dart';
@@ -32,7 +33,7 @@ import 'remote_qr.dart';
 import 'theme.dart';
 
 /// The one place for the app version (window, sidebar, debug log).
-const String kAppVersion = '3.1.1';
+const String kAppVersion = '3.1.2';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -171,6 +172,13 @@ class _PreviewShellState extends State<PreviewShell>
   bool _freeSkipIgnored = true;
   bool _freeOnlyWishlist = false;
   bool _freeOnlyPromos = false;
+  // Watcher mode for giveaways (#13)
+  int _freeWatchHours = 0;
+  bool _freeWatchClaim = true;
+  bool _freeWatchBusy = false;
+  FreeWatchState _freeWatchState = FreeWatchState();
+  Timer? _freeWatchTimer;
+  final TextEditingController _freeWatchHoursCtrl = TextEditingController(text: '0');
   bool _refundGuard = true;
   int _refundGuardDays = 14;
   double _refundGuardHours = 2.0;
@@ -301,6 +309,7 @@ class _PreviewShellState extends State<PreviewShell>
     )..repeat(reverse: true);
 
     _simTimer = Timer.periodic(const Duration(milliseconds: 1200), (_) => _onSimTick());
+    _freeWatchTimer = Timer.periodic(const Duration(seconds: 30), (_) => _maybeRunFreeWatch());
 
     if (widget.autoLoadRealLibrary) {
       unawaited(_loadRealSteamLibrary(silentIfEmpty: true));
@@ -992,6 +1001,8 @@ class _PreviewShellState extends State<PreviewShell>
   @override
   void dispose() {
     _disposed = true;
+    _freeWatchTimer?.cancel();
+    _freeWatchHoursCtrl.dispose();
     WidgetsBinding.instance.removeObserver(this);
     unawaited(_remote?.stop());
     CoverCache.instance.close();
@@ -1637,6 +1648,12 @@ class _PreviewShellState extends State<PreviewShell>
           _freeSkipIgnored = userState.config.freeSkipIgnored;
           _freeOnlyWishlist = userState.config.freeOnlyWishlist;
           _freeOnlyPromos = userState.config.freeOnlyPromos;
+          _freeWatchHours = userState.config.freeWatchHours;
+          _freeWatchClaim = userState.config.freeWatchClaim;
+          _freeWatchHoursCtrl.text = '$_freeWatchHours';
+          unawaited(FreeWatchState.load(userState.config.dataDirPath).then((st) {
+            if (mounted) setState(() => _freeWatchState = st);
+          }));
           _refundGuard = userState.config.refundGuard;
           _refundGuardDays = userState.config.refundGuardDays;
           _refundGuardHours = userState.config.refundGuardHours;
@@ -4834,6 +4851,8 @@ class _PreviewShellState extends State<PreviewShell>
                             ),
                           ],
                         ),
+                        const SizedBox(height: 4),
+                        _freeWatchRow(p),
                       ],
                     ),
                   ),
@@ -5108,6 +5127,8 @@ class _PreviewShellState extends State<PreviewShell>
       'free_skip_ignored': _freeSkipIgnored,
       'free_only_wishlist': _freeOnlyWishlist,
       'free_only_promos': _freeOnlyPromos,
+      'free_watch_hours': _freeWatchHours,
+      'free_watch_claim': _freeWatchClaim,
       'refund_guard': _refundGuard,
       'refund_guard_days': _refundGuardDays,
       'refund_guard_hours': _refundGuardHours,
@@ -6902,6 +6923,158 @@ class _PreviewShellState extends State<PreviewShell>
         ),
       ),
     );
+  }
+
+  // -- Watcher mode for giveaways (#13) -------------------------------------
+
+  void _setFreeWatchHours(String raw) {
+    final hours = FreeWatch.normalizeHours(raw);
+    if (hours == _freeWatchHours) return;
+    setState(() => _freeWatchHours = hours);
+    _saveUiPref({'free_watch_hours': hours});
+    _addLog(
+        hours > 0
+            ? tr('Wächter: sucht alle {0} h nach neuen Gratis-Aktionen, solange die App offen ist.', ['$hours'])
+            : tr('Wächter ausgeschaltet.'),
+        tag: 'free');
+  }
+
+  String _freeWatchStatusText() {
+    String two(int v) => v.toString().padLeft(2, '0');
+    String clock(double secs) {
+      final d = DateTime.fromMillisecondsSinceEpoch((secs * 1000).round());
+      return '${two(d.hour)}:${two(d.minute)}';
+    }
+
+    var text = _freeWatchBusy
+        ? tr('frage Steam nach Gratis-Aktionen …')
+        : _freeWatchHours <= 0
+            ? tr('Wächter ist aus')
+            : (_freeWatchState.nextCheckAt(_freeWatchHours) > FreeWatchState.nowSeconds()
+                ? tr('nächste Prüfung um {0}', [clock(_freeWatchState.nextCheckAt(_freeWatchHours))])
+                : tr('nächste Prüfung um {0}', [tr('gleich')]));
+    if (_freeWatchState.lastCheck > 0) {
+      final d = DateTime.fromMillisecondsSinceEpoch((_freeWatchState.lastCheck * 1000).round());
+      text += '  ·  ${tr('zuletzt {0}', ['${two(d.day)}.${two(d.month)}. ${two(d.hour)}:${two(d.minute)}'])}';
+    }
+    return text;
+  }
+
+  Widget _freeWatchRow(AppPalette p) {
+    return Wrap(
+      spacing: 6,
+      runSpacing: 4,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      children: [
+        Tooltip(
+          message: tr('Fragt den Steam Store regelmäßig nach Spielen, die gerade zu 100 % reduziert sind (Gratis zum Behalten), und sammelt neue ein.'),
+          child: Text(tr('Wächter:'), style: TextStyle(color: p.text, fontSize: 11.5, fontWeight: FontWeight.w600)),
+        ),
+        Text(tr('alle'), style: TextStyle(color: p.muted, fontSize: 11.5)),
+        SizedBox(
+          width: 46,
+          height: 30,
+          child: TextField(
+            key: const ValueKey('free_watch_hours'),
+            controller: _freeWatchHoursCtrl,
+            keyboardType: TextInputType.number,
+            style: TextStyle(color: p.text, fontSize: 11.5),
+            decoration: const InputDecoration(isDense: true),
+            onSubmitted: _setFreeWatchHours,
+            onTapOutside: (_) => _setFreeWatchHours(_freeWatchHoursCtrl.text),
+          ),
+        ),
+        Text(tr('Stunden nach neuen Gratis-Aktionen suchen (0 = aus)'), style: TextStyle(color: p.muted, fontSize: 11.5)),
+        _tinyScanChip(p, tr('automatisch einsammeln'), _freeWatchClaim, (v) {
+          setState(() => _freeWatchClaim = v);
+          _saveUiPref({'free_watch_claim': v});
+        }),
+        TextButton(
+          key: const ValueKey('free_watch_now'),
+          onPressed: _freeWatchBusy ? null : () => unawaited(_runFreeWatch(manual: true)),
+          child: Text(tr('Jetzt prüfen'), style: const TextStyle(fontSize: 11.5)),
+        ),
+        Text(_freeWatchStatusText(), style: TextStyle(color: p.muted, fontSize: 11)),
+      ],
+    );
+  }
+
+  void _maybeRunFreeWatch() {
+    if (!mounted || _freeWatchBusy || _freeRunning || !_usingRealSteam) return;
+    if (_freeWatchState.isDue(_freeWatchHours)) unawaited(_runFreeWatch());
+  }
+
+  /// Asks Steam for current giveaways and claims the new ones (same rules as the Python app).
+  Future<void> _runFreeWatch({bool manual = false}) async {
+    if (_freeWatchBusy) return;
+    if (_freeRunning && manual) {
+      _showToast(tr('Free Packages läuft gerade – der Lauf übernimmt das.'));
+      return;
+    }
+    setState(() => _freeWatchBusy = true);
+    final dataDir = _userConfig.dataDirPath;
+    final claim = _freeWatchClaim && _usingRealSteam && _userConfig.hasFreeSession;
+    final results = <String, String>{};
+    var items = <PreviewFreePackage>[];
+    try {
+      items = await FreeWatch.findGiveaways();
+      final claimed = await FreeWatch.loadClaimed(dataDir);
+      final fresh = FreeWatch.selectNew(items,
+          claimedAppIds: claimed.apps,
+          claimedSubIds: claimed.subs,
+          skippedKeys: claimed.skipped,
+          ownedAppIds: _ownedAppsForFree);
+      _addLog(tr('Wächter: Steam listet gerade {0} Gratis-Aktion(en), davon {1} neu für dich.',
+          ['${items.length}', '${fresh.length}']), tag: 'free');
+      if (fresh.isNotEmpty && !claim) {
+        final names = fresh.take(10).map((e) => e.name).join(', ');
+        _addLog(
+            _freeWatchClaim
+                ? tr('Wächter: neue Gratis-Aktionen – nicht eingesammelt, weil du bei Free Packages nicht angemeldet bist: {0}', [names])
+                : tr('Wächter: neue Gratis-Aktionen (nicht eingesammelt, automatisches Einsammeln ist aus): {0}', [names]),
+            tag: 'free');
+        for (final e in fresh) {
+          results[FreeWatch.keyOf(e)] = 'found';
+        }
+      }
+      if (claim) {
+        for (final pkg in fresh) {
+          if (!mounted) break;
+          if (_freeRunning) {
+            _addLog(tr('Wächter: der Free-Packages-Lauf wurde gestartet – er übernimmt den Rest.'), tag: 'free');
+            break;
+          }
+          final acts = await FreePackagesService.loadActivations(dataDir);
+          if (_userConfig.freeWindowLimit > 0 &&
+              ClaimWindow.count(acts, _userConfig.freeWindowMinutes.toDouble()) >= _userConfig.freeWindowLimit) {
+            _addLog(tr('Wächter: Steams Aktivierungs-Limit ist erreicht – der Rest folgt bei der nächsten Prüfung.'), tag: 'free');
+            break;
+          }
+          final existing = _freePackages.where((e) => FreeWatch.keyOf(e) == FreeWatch.keyOf(pkg));
+          final target = existing.isNotEmpty ? existing.first : pkg;
+          if (existing.isEmpty) setState(() => _freePackages.insert(0, pkg));
+          if (target.state != FreePkgState.waiting) continue;
+          final status = await _claimFreePackage(target, fromAuto: true);
+          results[FreeWatch.keyOf(target)] = status;
+          if (status == 'ok') {
+            _addLog(tr('Wächter: {0} gratis zur Bibliothek hinzugefügt.', [target.name]), tag: 'free');
+          } else if (status == 'rate_limited') {
+            _addLog(tr('Wächter: Steams Aktivierungs-Limit ist erreicht – der Rest folgt bei der nächsten Prüfung.'), tag: 'free');
+            break;
+          } else if (status == 'auth_error') {
+            break;
+          }
+          await Future<void>.delayed(const Duration(milliseconds: 1500));
+        }
+      }
+    } catch (e) {
+      _addLog(tr('Wächter: Steam nicht erreichbar ({0}) – nächster Versuch bei der nächsten Prüfung.', ['$e']),
+          tag: 'free', severity: 'warn');
+    } finally {
+      _freeWatchState.remember(items, results);
+      await _freeWatchState.save(dataDir);
+      if (mounted) setState(() => _freeWatchBusy = false);
+    }
   }
 
   Widget _tinyScanChip(AppPalette p, String label, bool value, ValueChanged<bool> onChanged) {
