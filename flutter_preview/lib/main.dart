@@ -18,6 +18,7 @@ import 'core/eta.dart';
 import 'core/free_packages.dart';
 import 'core/card_farming.dart';
 import 'core/free_watch.dart';
+import 'core/play_detect.dart';
 import 'core/license_cleanup.dart';
 import 'core/l10n.dart';
 
@@ -35,7 +36,7 @@ import 'remote_qr.dart';
 import 'theme.dart';
 
 /// The one place for the app version (window, sidebar, debug log).
-const String kAppVersion = '3.1.5';
+const String kAppVersion = '3.1.6';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -185,6 +186,11 @@ class _PreviewShellState extends State<PreviewShell>
   int _cardsCheckMinutes = 20;
   List<CardGame> _cardGames = const [];
   VoidCallback? _cardDialogRefresh;
+  bool _pauseWhenPlaying = true;
+  final TextEditingController _pauseIgnoreCtrl = TextEditingController();
+  final PlayDetector _playDetector = PlayDetector();
+  bool _ownPlayPaused = false;
+  Timer? _playTimer;
   final TextEditingController _freeWatchHoursCtrl = TextEditingController(text: '0');
   bool _refundGuard = true;
   int _refundGuardDays = 14;
@@ -317,6 +323,7 @@ class _PreviewShellState extends State<PreviewShell>
 
     _simTimer = Timer.periodic(const Duration(milliseconds: 1200), (_) => _onSimTick());
     _freeWatchTimer = Timer.periodic(const Duration(seconds: 30), (_) => _maybeRunFreeWatch());
+    _playTimer = Timer.periodic(PlayDetect.checkEvery, (_) => unawaited(_checkOwnPlay()));
 
     if (widget.autoLoadRealLibrary) {
       unawaited(_loadRealSteamLibrary(silentIfEmpty: true));
@@ -1010,6 +1017,8 @@ class _PreviewShellState extends State<PreviewShell>
     _disposed = true;
     _freeWatchTimer?.cancel();
     _cardFarmer?.stop();
+    _playTimer?.cancel();
+    _pauseIgnoreCtrl.dispose();
     _freeWatchHoursCtrl.dispose();
     WidgetsBinding.instance.removeObserver(this);
     unawaited(_remote?.stop());
@@ -1297,6 +1306,58 @@ class _PreviewShellState extends State<PreviewShell>
 
   /// Achievement view (#11): every achievement of one game, unlock or lock single ones.
   // -- Clean up free licenses (#14) ----------------------------------------
+
+  // -- Pause while you play yourself (#16) ------------------------------------
+  Future<void> _checkOwnPlay() async {
+    if (_disposed || !_usingRealSteam) return;
+    final active = _playtimeRunning || _achRunning || _cardFarmer != null;
+    if (!_pauseWhenPlaying || !active) {
+      if (_playDetector.paused || _ownPlayPaused) {
+        _playDetector.reset();
+        _setOwnPlayPause(false, const {});
+      }
+      return;
+    }
+    _playDetector.ignored = {...PlayDetect.defaultIgnored, ...PlayDetect.parseIgnoreList(_pauseIgnoreCtrl.text)};
+    final ours = {
+      ..._workerMgr.runningAppIdsForOwner('idle'),
+      ..._workerMgr.runningAppIdsForOwner('achievements'),
+      ..._workerMgr.runningAppIdsForOwner('cards'),
+      ..._workerMgr.runningAppIdsForOwner('test'),
+    };
+    final (action, playing) = await _playDetector.check(ours);
+    if (action == PlayAction.pause) {
+      _setOwnPlayPause(true, playing);
+    } else if (action == PlayAction.resume) {
+      _setOwnPlayPause(false, const {});
+    } else if (_playDetector.paused && _cardFarmer != null && !_cardFarmer!.paused) {
+      _cardFarmer!.setPaused(true);
+    }
+  }
+
+  String _gameName(int appid) {
+    for (final g in _games) {
+      if (g.appid == appid) return g.name;
+    }
+    return 'App $appid';
+  }
+
+  void _setOwnPlayPause(bool paused, Set<int> playing) {
+    if (!mounted || _disposed) return;
+    setState(() => _ownPlayPaused = paused);
+    _cardFarmer?.setPaused(paused);
+    if (paused) {
+      unawaited(_workerMgr.stopOwner('idle'));
+      unawaited(_workerMgr.stopOwner('achievements'));
+      final names = (playing.toList()..sort()).map((a) => '${_gameName(a)} ($a)').join(', ');
+      _addLog(tr('Du spielst {0} – Idlen ist pausiert und läuft weiter, sobald du das Spiel schließt.', [names]), tag: 'app');
+      _showToast(tr('⏸ Pausiert: du spielst {0}', [names]));
+    } else {
+      _addLog(tr('Dein Spiel ist zu – Idlen läuft weiter.'), tag: 'app');
+      _showToast(tr('▶ Dein Spiel ist zu – Idlen läuft weiter.'));
+      if (_playtimeRunning) unawaited(_pumpPlaytimeSlots());
+    }
+  }
 
   // -- Trading card farming (#15) ---------------------------------------------
   int? get _cardSteamId => CardFarming.steamIdFromLoginSecure(_userConfig.freeSteamLoginSecure);
@@ -2053,6 +2114,8 @@ class _PreviewShellState extends State<PreviewShell>
           _freeWatchClaim = userState.config.freeWatchClaim;
           _cardsParallel = userState.config.cardsParallel;
           _cardsCheckMinutes = userState.config.cardsCheckMinutes;
+          _pauseWhenPlaying = userState.config.pauseWhenPlaying;
+          _pauseIgnoreCtrl.text = (userState.config.pauseIgnore.toList()..sort()).join(', ');
           _freeWatchHoursCtrl.text = '$_freeWatchHours';
           unawaited(FreeWatchState.load(userState.config.dataDirPath).then((st) {
             if (mounted) setState(() => _freeWatchState = st);
@@ -2476,7 +2539,7 @@ class _PreviewShellState extends State<PreviewShell>
   }
 
   Future<void> _pumpPlaytimeSlots() async {
-    if (!_playtimeRunning || !_canRunNativeSteamworks || _disposed || _playtimePumpBusy) return;
+    if (!_playtimeRunning || !_canRunNativeSteamworks || _disposed || _playtimePumpBusy || _ownPlayPaused) return;
     _playtimePumpBusy = true;
     try {
       final room = _playtimeSlots - _workerMgr.activeCountForOwner('idle');
@@ -2681,7 +2744,11 @@ class _PreviewShellState extends State<PreviewShell>
   Future<void> _runRealAchLoop() async {
     while (_achRunning && !_disposed) {
       final activeAch = _workerMgr.activeCountForOwner('achievements');
-      final room = _achSlots - activeAch;
+      final room = _ownPlayPaused ? 0 : _achSlots - activeAch;
+      if (_ownPlayPaused) {
+        await Future<void>.delayed(const Duration(seconds: 2));
+        continue;
+      }
       if (room > 0) {
         final candidates = _sortedAchievementGames()
             .where((g) =>
@@ -5526,6 +5593,8 @@ class _PreviewShellState extends State<PreviewShell>
       'hours_per_game': maxH < 0 ? 0.0 : maxH,
       'max_parallel': _playtimeSlots,
       'watch_for_new_games': _watchForNewGames,
+      'pause_when_playing': _pauseWhenPlaying,
+      'pause_ignore': (PlayDetect.parseIgnoreList(_pauseIgnoreCtrl.text).toList()..sort()),
       'auto_refresh_minutes': autoRef.clamp(0, 1440),
       'cleanup_steam_leftovers': _cleanupSteamLeftovers,
       'achievements_max_parallel': _achSlots,
@@ -6471,6 +6540,18 @@ class _PreviewShellState extends State<PreviewShell>
               runSpacing: 8,
               children: [
                 _miniToggleChip(p, tr('Standby / Auf neue Spiele warten'), _watchForNewGames, (v) => setState(() => _watchForNewGames = v)),
+                _miniToggleChip(p, tr('Pausieren, während ich selbst spiele'), _pauseWhenPlaying,
+                    (v) => setState(() => _pauseWhenPlaying = v)),
+                SizedBox(
+                  width: 260,
+                  child: TextField(
+                    key: const ValueKey('pause_ignore'),
+                    controller: _pauseIgnoreCtrl,
+                    style: TextStyle(color: p.text, fontSize: 12),
+                    decoration: InputDecoration(
+                        isDense: true, labelText: tr('Zählt nicht als Spielen (AppIDs)')),
+                  ),
+                ),
                 _miniToggleChip(p, tr('Natürlich freischalten (häufigste zuerst)'), _achNatural, (v) => setState(() => _achNatural = v)),
                 _miniToggleChip(p, tr('Steam-Reste automatisch bereinigen'), _cleanupSteamLeftovers, (v) => setState(() => _cleanupSteamLeftovers = v)),
               ],

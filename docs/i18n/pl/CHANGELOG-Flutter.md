@@ -4,6 +4,13 @@
 
 Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [3.1.6] – 2026-12-19
+
+### Dodano – Pauza, gdy grasz sam
+- **Pauza, gdy grasz sam:** co 10 sekund aplikacja sprawdza, które aplikacje Steam działają (rejestr Windows, registry.vdf w Linuksie). Gdy działa gra, której aplikacja nie uruchomiła, Czas gry, Osiągnięcia i farmienie kart się wstrzymują – ich gry się zatrzymują, a przerwane wracają na początek kolejki z już naliczonym czasem.
+- Około 20 sekund po zamknięciu twojej gry wszystko rusza samo. Narzędzia, które działają zawsze (Wallpaper Engine, SteamVR, pakiety redystrybucyjne, środowiska Linux), się nie liczą; dodaj kolejne AppID w polu *Nie liczy się jako granie*. Domyślnie włączone, można wyłączyć w ustawieniach.
+- **Testy:** 3 nowych testów (`play_detect_test.dart`), łącznie 112.
+
 ## [3.1.5] – 2026-12-19
 
 ### Dodano – Farmienie kart kolekcjonerskich

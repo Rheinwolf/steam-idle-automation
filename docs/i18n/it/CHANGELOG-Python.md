@@ -4,6 +4,13 @@
 
 Entrambi i programmi condividono lo stesso numero di versione e vengono pubblicati insieme. Una versione assente qui non contiene modifiche a questo programma.
 
+## [3.1.6] – 2026-12-19
+
+### Aggiunto – Pausa quando giochi tu
+- **Pausa quando giochi tu:** ogni 10 secondi l'app controlla quali app di Steam sono in esecuzione (registro di Windows, registry.vdf su Linux). Se gira un gioco che l'app non ha avviato, Tempo di gioco, Obiettivi e il farm di carte vanno in pausa: i loro giochi si fermano e quelli interrotti tornano in testa alla coda con il tempo già fatto.
+- Circa 20 secondi dopo la chiusura del tuo gioco tutto riparte da solo. Gli strumenti sempre attivi (Wallpaper Engine, SteamVR, redistributable, runtime Linux) non contano; aggiungi altri AppID in *Non conta come giocare*. Attivo di default, disattivabile nelle impostazioni.
+- **Test:** 8 nuovi test (`test_play_detect.py`), 302 in totale.
+
 ## [3.1.5] – 2026-12-19
 
 ### Aggiunto – Farmare le carte collezionabili

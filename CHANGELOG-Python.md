@@ -4,6 +4,13 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [3.1.6] – 2026-12-19
+
+### Added – Pause while you play yourself
+- **Pause while you play yourself:** every 10 seconds the app looks at which Steam apps are running (Windows registry, Linux registry.vdf). When a game runs that this app did not start, Playtime, Achievements and card farming pause – their games stop and the ones cut short go back to the front of the queue with the time they already ran.
+- Once your game has been closed for about 20 seconds, everything goes on by itself. Tools that always run (Wallpaper Engine, SteamVR, redistributables, Linux runtimes) do not count; add more AppIDs under *Not counted as playing*. On by default, can be switched off in Settings.
+- **Tests:** 8 new tests (`test_play_detect.py`), 302 in total.
+
 ## [3.1.5] – 2026-12-19
 
 ### Added – Farm trading cards

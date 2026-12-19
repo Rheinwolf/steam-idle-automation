@@ -4,6 +4,13 @@
 
 Ambos programas comparten un mismo número de versión y se publican juntos. Una versión que falta aquí no contiene cambios en este programa.
 
+## [3.1.6] – 2026-12-19
+
+### Añadido – Pausa cuando juegas tú
+- **Pausa cuando juegas tú:** cada 10 segundos la aplicación mira qué aplicaciones de Steam se están ejecutando (registro de Windows, registry.vdf en Linux). Si se ejecuta un juego que la aplicación no inició, Tiempo de juego, Logros y el farmeo de cromos se pausan: sus juegos se detienen y los interrumpidos vuelven al principio de la cola con el tiempo ya jugado.
+- Unos 20 segundos después de cerrar tu juego, todo sigue solo. Las herramientas que siempre se ejecutan (Wallpaper Engine, SteamVR, redistribuibles, runtimes de Linux) no cuentan; añade más AppID en *No cuenta como jugar*. Activado por defecto, se puede desactivar en Ajustes.
+- **Pruebas:** 8 pruebas nuevas (`test_play_detect.py`), 302 en total.
+
 ## [3.1.5] – 2026-12-19
 
 ### Añadido – Farmear cromos
