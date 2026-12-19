@@ -4,6 +4,13 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [3.2.8] – 2026-12-19
+
+### Eklendi – İstatistik paneli
+- **Yeni İstatistik sayfası:** oyun sayısı, oynanan ve hiç başlatılmayanlar, toplam oyun süresi, oynanan oyun başına ortalama ve medyan, oyun süresi dağılımı grafiği ve en çok oynadığın oyunlar. Başarımlar: toplamdan açılanlar, kusursuz oyunlar, başlanmış oyunlar ve ortalama ilerleme.
+- **SteamDB gibi hesap değeri:** kütüphanenin normal fiyat, güncel fiyat ve tüm zamanların en düşük fiyatıyla (IsThereAnyDeal anahtarı) değeri, hiç oynanmayan oyunların değeri, genel saat başına fiyatın, kaç oyunun zaten 0,00 €/sa'e yuvarlandığı ve iki liste: en pahalı saatler ve 0,00 €/sa'e yakın oyunlar. *Fiyatları yükle* mağaza fiyatlarını API anahtarı olmadan getirir; kendi fiyatların her zaman kazanır.
+- **Testler:** 6 yeni test (`test_stats_dashboard.py`), toplam 396.
+
 ## [3.2.7] – 2026-12-19
 
 ### Eklendi – "Saat başına fiyat" idle hedefi

@@ -4,6 +4,13 @@
 
 Entrambi i programmi condividono lo stesso numero di versione e vengono pubblicati insieme. Una versione assente qui non contiene modifiche a questo programma.
 
+## [3.2.8] – 2026-12-19
+
+### Aggiunto – Dashboard delle statistiche
+- **Nuova pagina Statistiche:** titoli, giocati vs. mai avviati, tempo di gioco totale, media e mediana per gioco giocato, un grafico della distribuzione del tempo di gioco e i giochi più giocati. Obiettivi: sbloccati sul totale, giochi perfetti, giochi iniziati e completamento medio.
+- **Valore dell'account come SteamDB:** valore della libreria a prezzo normale, prezzo attuale e prezzo più basso di sempre (chiave IsThereAnyDeal), valore dei giochi mai giocati, il tuo prezzo all'ora complessivo, quanti giochi arrotondano già a 0,00 €/h e due elenchi: ore più care e giochi quasi a 0,00 €/h. *Carica prezzi* scarica i prezzi dello store senza chiave API; i prezzi personali vincono sempre.
+- **Test:** 6 nuovi test (`test_stats_dashboard.py`), 396 in totale.
+
 ## [3.2.7] – 2026-12-19
 
 ### Aggiunto – Obiettivo di idle «prezzo all'ora»
