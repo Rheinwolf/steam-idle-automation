@@ -123,5 +123,9 @@ class SetupSmartsTest(unittest.TestCase):
         self.assertIn("WizardStyle=modern\n", self.design)
         for name in re.findall(r"installer_art\\([\w@]+\.png)", self.design):
             self.assertTrue((PACK / "installer_art" / name).is_file(), name)
-        for i in range(24):
-            self.assertTrue((PACK / "installer_art" / f"spin{i:02d}.png").is_file())
+        # v3.4.4: live list of copied files instead of the spinner
+        self.assertIn("procedure DesignFileCopied", self.design)
+        self.assertNotIn("spin", self.design.lower())
+        for iss in (self.py, self.fl):
+            self.assertIn('#define DesignFileHook "; AfterInstall: DesignFileCopied"', iss)
+            self.assertIn("{#DesignFileHook}", iss)

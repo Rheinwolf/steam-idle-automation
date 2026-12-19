@@ -4,6 +4,12 @@
 
 Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [3.4.4] – 2026-12-19
+
+### Zmieniono – Design Alpha: lista skopiowanych plików zamiast animacji
+- **Setup Design Alpha – lista plików na żywo:** na stronie instalacji Setup Design Alpha pokazuje teraz każdy właśnie skopiowany plik na przewijającej się liście, z licznikiem (*skopiowano 123 pliki*). Krążąca kometa zniknęła. Zwykły Setup się nie zmienia.
+- **Testy:** testy Setupu zaktualizowane, łącznie 500.
+
 ## [3.4.3] – 2026-12-19
 
 ### Naprawiono – Wczesny dostęp nie był rozpoznawany, błędny cooldown

@@ -4,6 +4,12 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [3.4.4] – 2026-12-19
+
+### Değiştirildi – Design Alpha: dönen animasyon yerine kopyalanan dosyaların listesi
+- **Design Alpha Setup – canlı dosya listesi:** Design Alpha Setup kurulum sayfasında artık az önce kopyaladığı her dosyayı, kendiliğinden kayan bir listede sayaçla (*123 dosya kopyalandı*) gösterir. Dönen kuyruklu yıldız kaldırıldı. Normal Setup değişmedi.
+- **Testler:** Setup testleri güncellendi, toplam 500.
+
 ## [3.4.3] – 2026-12-19
 
 ### Düzeltildi – Erken Erişim tanınmıyordu, yanlış bekleme süresi

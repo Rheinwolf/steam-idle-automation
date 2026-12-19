@@ -21,7 +21,7 @@
 ## 2. Kurun
 
 - **Windows Setup:** çift tıklayın, Windows sorusunu (UAC) onaylayın, *Son*'a kadar *İleri*'ye tıklayın. Daha yeni bir Setup sonradan programı basitçe günceller: lisans ve klasör sayfalarını atlar ve yalnızca *Masaüstü kısayolunu koru* seçeneğini gösterir (kısayol şu an masaüstündeyse işaretli – kaldırmak için işareti kaldırın). Program çalışıyorsa Setup önce sorar ve kapatır (nazikçe, 6 saniye sonra zorla).
-- **Design Alpha (test):** `…-Setup-Design-Alpha.exe` yeni koyu görünümlü aynı Setup'tır (arka plan resmi, karşılama sayfası, animasyon). Tamamen aynı programı kurar.
+- **Design Alpha (test):** `…-Setup-Design-Alpha.exe` yeni koyu görünümlü aynı Setup'tır (arka plan resmi, karşılama sayfası, kopyalanan dosyaların canlı listesi). Tamamen aynı programı kurar.
 - **Windows Portable:** `.exe`'ye çift tıklayın. SmartScreen uyarabilir ("bilinmeyen yayımcı") – *Daha fazla bilgi → Yine de çalıştır*.
 - **macOS:** `.dmg`'yi açın, uygulamayı *Uygulamalar*'a sürükleyin. İlk başlatma: sağ tık → **Aç** (uygulama Apple tarafından imzalı değil). Ya da Terminal'de: `xattr -cr /Applications/SteamIdleAutomation.app`.
 - **Linux .deb:** `sudo apt install ./SteamIdleAutomation-….deb`

@@ -4,6 +4,12 @@
 
 Os dois programas compartilham um mesmo número de versão e saem no mesmo release. Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [3.4.4] – 2026-12-19
+
+### Alterado – Design Alpha: lista de arquivos copiados no lugar da animação
+- **Setup Design Alpha – lista de arquivos ao vivo:** na página de instalação, o Setup Design Alpha agora mostra cada arquivo que acabou de copiar, em uma lista que rola sozinha, com um contador (*123 arquivos copiados*). O cometa girando saiu. O Setup normal não muda.
+- **Testes:** testes do Setup atualizados, 500 no total.
+
 ## [3.4.3] – 2026-12-19
 
 ### Corrigido – Acesso Antecipado não era reconhecido, um cooldown errado
