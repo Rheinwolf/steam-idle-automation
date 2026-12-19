@@ -1,47 +1,12 @@
 # Steam Idle Automation – Wiki
 
-> 🌍 **Languages:** **English** · [Deutsch](de-Home) · [Français](fr-Home) · [Español](es-Home) · [Italiano](it-Home) · [Português (BR)](pt-BR-Home) · [Nederlands](nl-Home) · [Polski](pl-Home) · [Русский](ru-Home) · [Українська](uk-Home) · [Türkçe](tr-Home) · [日本語](ja-Home) · [简体中文](zh-CN-Home) · [繁體中文](zh-TW-Home) · [한국어](ko-Home) · [العربية](ar-Home) · [हिन्दी](hi-Home)
+Steam Idle Automation idles playtime, unlocks achievements (optional, off by default) and claims free packages for **your own** Steam library – without starting the real games. It comes as two desktop programs (Python/Tkinter and Flutter/Dart) and a phone app.
 
-Steam Idle Automation works through **your own** Steam library: it collects playtime, unlocks achievements if you want, claims free Steam packages and farms trading cards – without starting the real games. Steam simply sees a small invisible helper process that "is" the game.
-
-Think of it as a polite stand-in: it sits in the game's seat so the clock keeps running, but it never touches the game itself.
-
-## Which page do I need?
-
-| I want to … | Page |
-|---|---|
-| download and install the program | [Installation](Installation) |
-| start for the first time | [Getting started](Getting-Started) |
-| collect playtime | [Playtime](Playtime) |
-| unlock achievements | [Achievements](Achievements) |
-| claim free games and licenses | [Free Packages](Free-Packages) |
-| use cards, wishlist, keys, savegames, disk space … | [Extra tools](Extra-Tools) |
-| control the PC from my phone | [Phone remote](Phone-Remote) |
-| look up one setting | [Settings reference](Settings-Reference) |
-| know which files the program writes | [Data and privacy](Data-and-Privacy) |
-| fix a problem | [FAQ and troubleshooting](FAQ) |
-| build or change the code | [Developer guide](Developer-Guide) |
-
-## Two programs, one version
-
-| | 🐍 Python/Tkinter | 🎯 Flutter/Dart |
-|---|---|---|
-| Systems | Windows, macOS (Apple Silicon), Linux (x86_64, arm64) | Windows |
-| Look | classic, light-weight | modern, 3 themes |
-| Features | the same – both programs are kept on the same level | the same |
-
-Both programs come in every release with one shared version number and share their settings and progress (`Documents/Steam Idle Automation`). A phone app for Android and iPhone comes with every release, too.
-
-## Important
-
-- Only for **your own** Steam account.
-- Never idle games with anti-cheat (CS2, Dota 2, PUBG, Rust …). They are on the exclusion list by default.
-- Achievements are **off** by default.
-- The program never needs your Steam password.
+## Pages
+- [Installation and first start](Installation)
+- [FAQ – frequent questions](FAQ)
 
 ## More
 - [README](https://github.com/Rheinwolf/steam-idle-automation#readme) – all features in detail
 - [Downloads (latest release)](https://github.com/Rheinwolf/steam-idle-automation/releases/latest)
 - [Code of Conduct](https://github.com/Rheinwolf/steam-idle-automation/blob/main/CODE_OF_CONDUCT.md) · [Contributing](https://github.com/Rheinwolf/steam-idle-automation/blob/main/CONTRIBUTING.md) · [Security policy](https://github.com/Rheinwolf/steam-idle-automation/blob/main/SECURITY.md) · [Accessibility](https://github.com/Rheinwolf/steam-idle-automation/blob/main/ACCESSIBILITY.md) · [Support](https://github.com/Rheinwolf/steam-idle-automation/blob/main/SUPPORT.md)
-
-*This wiki is kept in the repository under `docs/wiki/` and published automatically with every change. Current version: see [Releases](https://github.com/Rheinwolf/steam-idle-automation/releases).*

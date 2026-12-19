@@ -1,42 +1,23 @@
-# Installatie
+# Installatie en eerste start
 
-## 1. Het juiste bestand kiezen
+## 1. Downloaden
+Open de [nieuwste release](https://github.com/Rheinwolf/steam-idle-automation/releases/latest) en kies een bestand:
+- **Windows:** `…-Flutter-Dart-Setup.exe` (aanbevolen), `…-Python-Tkinter-Setup.exe` of `…-Combo-Setup.exe` voor beide. Portable versies (`…-Portable.exe`) hoeven niet geïnstalleerd te worden.
+- **macOS (Apple Silicon):** `…-macos-arm64.dmg` – eerste start: rechtsklik → **Open**.
+- **Linux / Steam Deck:** `.deb`, `.tar.gz` of `-Portable.AppImage` (uitvoerbaar maken, dan dubbelklikken).
+- **Telefoon:** `…-Android.apk` of `…-iOS-unsigned.ipa` (installeren met Sideloadly).
 
-Open [Releases](https://github.com/Rheinwolf/steam-idle-automation/releases) en download het bestand voor je systeem (`X.Y.Z` is de versie):
+## 2. Starten
+1. Start Steam en log in.
+2. Start Steam Idle Automation. Je bibliotheek laadt vanzelf – geen API-sleutel nodig.
+3. *Optioneel:* vul onder **Instellingen** een gratis Steam Web API-sleutel en je SteamID64 in voor exacte cloudspeeltijden. Deel de sleutel nooit.
 
-| Systeem | Bestand | Wat het is |
-|---|---|---|
-| Windows – beide programma's | `SteamIdleAutomation-vX.Y.Z-Combo-Setup.exe` | één installer voor beide, vink uit wat je niet wilt |
-| Windows – Flutter | `…-Flutter-Dart-Setup.exe` / `…-Flutter-Dart-Portable.exe` | installer / één bestand, zonder installatie |
-| Windows – Python | `…-Python-Tkinter-Setup.exe` / `…-Python-Tkinter-Portable.exe` | installer / één bestand, zonder installatie |
-| macOS (Apple Silicon) | `…-Python-Tkinter-macos-arm64.dmg` / `…-macos-arm64-Portable.zip` | naar *Programma's* slepen / uitpakken en starten |
-| Linux x86_64 / Steam Deck | `…-linux-amd64.deb`, `…-linux-x86_64.tar.gz`, `…-linux-x86_64-Portable.AppImage` | pakket / archief met `install.sh` / één bestand |
-| Linux arm64 | hetzelfde met `arm64` | |
-| Android | `…-Android.apk` | telefoon-app, zie [Telefoonbediening](nl-Phone-Remote) |
-| iPhone | `…-iOS-unsigned.ipa` | installeren met Sideloadly |
-| Broncode | `steam-idle-automation-….zip` | starten met `start.bat` / `./start.sh` |
+## 3. Eerste run
+1. Klik op **Test (2 min)**: Steam moet de testgame als actief tonen.
+2. Kies **Speeltijd** of **Achievements** en klik op **Start**.
+3. Je kunt het programma altijd sluiten; bij de volgende start gaat het verder waar het stopte.
 
-**Setup of Portable?** Setup = geïnstalleerd zoals elk programma, met Startmenu-item en verwijderprogramma. Portable = één bestand dat je overal kunt neerzetten (ook op een USB-stick); verwijderen en het is weg.
+## Telefoonbediening
+Zet op de pc **Instellingen → Telefoonbediening** aan en scan de QR-code met de app of de camera (zelfde wifi). Onderweg gebruik je Tailscale.
 
-## 2. Installeren
-
-- **Windows-setup:** dubbelklikken, de Windows-vraag (UAC) bevestigen, *Volgende* tot *Voltooien*. Een nieuwere setup werkt later gewoon bij – licentie-, map- en snelkoppelingpagina's worden overgeslagen.
-- **Windows-portable:** dubbelklik op de `.exe`. SmartScreen kan waarschuwen („onbekende uitgever”) – *Meer informatie → Toch uitvoeren*.
-- **macOS:** open de `.dmg`, sleep de app naar *Programma's*. Eerste start: rechtsklik → **Open** (de app is niet door Apple ondertekend). Of in Terminal: `xattr -cr /Applications/SteamIdleAutomation.app`.
-- **Linux .deb:** `sudo apt install ./SteamIdleAutomation-….deb`
-- **Linux .tar.gz:** uitpakken, dan `./install.sh` (geen `sudo` nodig).
-- **Linux AppImage:** maak het uitvoerbaar met `chmod +x` (of *Eigenschappen → Uitvoeren toestaan*), dan dubbelklikken.
-
-## 3. Wat je verder nodig hebt
-
-- De **Steam-client**, gestart en ingelogd (voor speeltijd en prestaties).
-- Optioneel: een **Steam Web API-key** voor exacte cloud-speeltijden – zie [Aan de slag](nl-Getting-Started).
-- Steams bibliotheekbestand (`steam_api64.dll` / `libsteam_api.dylib` / `libsteam_api.so`) wordt **automatisch** gevonden in je geïnstalleerde games. Ontbreekt het, dan gebruikt het programma Steams eigen `steamclient64.dll`.
-
-## Updates
-
-Elk programma zoekt bij het starten naar een nieuwere release (uit te zetten: `check_updates`). Het toont alleen zijn eigen wijzigingen en downloadt alleen zijn eigen setup.
-
-## Verwijderen
-
-Windows: *Instellingen → Apps → Steam Idle Automation (…) → Verwijderen*. Instellingen en voortgang in `Documenten/Steam Idle Automation` blijven; verwijder die map handmatig als je alles weg wilt.
+Instellingen en voortgang staan in `Documenten/Steam Idle Automation`.

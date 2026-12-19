@@ -1,42 +1,23 @@
-# 安裝
+# 安裝與首次啟動
 
-## 1. 選擇正確的檔案
+## 1. 下載
+開啟[最新版本](https://github.com/Rheinwolf/steam-idle-automation/releases/latest)，選擇一個檔案：
+- **Windows：** `…-Flutter-Dart-Setup.exe`（推薦）、`…-Python-Tkinter-Setup.exe`，或同時安裝兩者的 `…-Combo-Setup.exe`。可攜版（`…-Portable.exe`）不需安裝。
+- **macOS（Apple Silicon）：** `…-macos-arm64.dmg` – 首次啟動：按右鍵 → **打開**。
+- **Linux / Steam Deck：** `.deb`、`.tar.gz` 或 `-Portable.AppImage`（設為可執行後按兩下）。
+- **手機：** `…-Android.apk` 或 `…-iOS-unsigned.ipa`（用 Sideloadly 安裝）。
 
-開啟 [Releases](https://github.com/Rheinwolf/steam-idle-automation/releases)，下載適合你係統的檔案（`X.Y.Z` 為版本號）：
+## 2. 啟動
+1. 啟動 Steam 並登入。
+2. 啟動 Steam Idle Automation。收藏庫會自動載入 – 不需要 API 金鑰。
+3. *可選：* 在**設定**中填入免費的 Steam Web API 金鑰和你的 SteamID64，以取得精確的雲端遊戲時數。絕不要分享金鑰。
 
-| 系統 | 檔案 | 說明 |
-|---|---|---|
-| Windows – 兩個程式 | `SteamIdleAutomation-vX.Y.Z-Combo-Setup.exe` | 兩者合一的安裝程式，取消勾選不需要的 |
-| Windows – Flutter | `…-Flutter-Dart-Setup.exe` / `…-Flutter-Dart-Portable.exe` | 安裝程式 / 單檔案，免安裝 |
-| Windows – Python | `…-Python-Tkinter-Setup.exe` / `…-Python-Tkinter-Portable.exe` | 安裝程式 / 單檔案，免安裝 |
-| macOS（Apple Silicon） | `…-Python-Tkinter-macos-arm64.dmg` / `…-macos-arm64-Portable.zip` | 拖到*應用程式* / 解壓後啟動 |
-| Linux x86_64 / Steam Deck | `…-linux-amd64.deb`、`…-linux-x86_64.tar.gz`、`…-linux-x86_64-Portable.AppImage` | 軟體包 / 帶 `install.sh` 的壓縮包 / 單檔案 |
-| Linux arm64 | 同上，帶 `arm64` | |
-| Android | `…-Android.apk` | 手機應用，見[手機遙控](zh-TW-Phone-Remote) |
-| iPhone | `…-iOS-unsigned.ipa` | 用 Sideloadly 安裝 |
-| 原始碼 | `steam-idle-automation-….zip` | 用 `start.bat` / `./start.sh` 啟動 |
+## 3. 首次執行
+1. 點選 **Test (2 min)**：Steam 應顯示測試遊戲正在執行。
+2. 選擇**遊戲時數**或**成就**，點選**開始**。
+3. 你可以隨時關閉程式；下次啟動會從中斷處繼續。
 
-**Setup 還是 Portable？** Setup = 像普通程式一樣安裝，帶開始選單項和解除安裝程式。Portable = 一個可以放在任何地方（包括 U 盤）的檔案；刪掉就沒了。
+## 手機遙控
+在電腦上開啟**設定 → 手機遙控**，用 App 或相機掃描 QR 碼（同一 Wi-Fi）。外出時使用 Tailscale。
 
-## 2. 安裝
-
-- **Windows Setup：** 雙擊，確認 Windows 的提示（UAC），一路點*下一步*直到*完成*。以後執行更新的 Setup 只會更新程式——會跳過許可、資料夾和快捷方式頁面。
-- **Windows Portable：** 雙擊 `.exe`。SmartScreen 可能會警告（「未知釋出者」）——*更多資訊 → 仍要執行*。
-- **macOS：** 開啟 `.dmg`，把應用拖進*應用程式*。首次啟動：右鍵 → **開啟**（應用未經 Apple 簽名）。或在終端中：`xattr -cr /Applications/SteamIdleAutomation.app`。
-- **Linux .deb：** `sudo apt install ./SteamIdleAutomation-….deb`
-- **Linux .tar.gz：** 解壓後執行 `./install.sh`（無需 `sudo`）。
-- **Linux AppImage：** 對檔案執行 `chmod +x`（或*屬性 → 允許執行*），然後雙擊。
-
-## 3. 其他需要的東西
-
-- **Steam 客戶端**，已執行並登入（用於掛機和成就）。
-- 可選：用於精確雲端遊戲時間的 **Steam Web API 金鑰**——見[入門](zh-TW-Getting-Started)。
-- Steam 的函式庫檔案（`steam_api64.dll` / `libsteam_api.dylib` / `libsteam_api.so`）會在已安裝的遊戲中**自動**找到。如果一個都沒有，程式會使用 Steam 自己的 `steamclient64.dll`。
-
-## 更新
-
-每個程式啟動時都會檢查新版本（可關閉：`check_updates`）。它只顯示自己的更改，也只下載自己的 Setup。
-
-## 解除安裝
-
-Windows：*設定 → 應用 → Steam Idle Automation (…) → 解除安裝*。`文件/Steam Idle Automation` 中的設定和進度會保留；想全部刪除就手動刪掉該資料夾。
+設定和進度儲存在 `文件/Steam Idle Automation`。

@@ -1,47 +1,12 @@
 # Steam Idle Automation – Wiki
 
-> 🌍 **Langues :** [English](Home) · [Deutsch](de-Home) · **Français** · [Español](es-Home) · [Italiano](it-Home) · [Português (BR)](pt-BR-Home) · [Nederlands](nl-Home) · [Polski](pl-Home) · [Русский](ru-Home) · [Українська](uk-Home) · [Türkçe](tr-Home) · [日本語](ja-Home) · [简体中文](zh-CN-Home) · [繁體中文](zh-TW-Home) · [한국어](ko-Home) · [العربية](ar-Home) · [हिन्दी](hi-Home)
+Steam Idle Automation accumule du temps de jeu, débloque des succès (optionnel, désactivé par défaut) et récupère des paquets gratuits pour **ta propre** bibliothèque Steam – sans lancer les vrais jeux. Il existe deux programmes de bureau (Python/Tkinter et Flutter/Dart) et une application mobile.
 
-Steam Idle Automation parcourt **votre propre** bibliothèque Steam : il accumule du temps de jeu, débloque des succès si vous le souhaitez, récupère des paquets Steam gratuits et farme des cartes à collectionner – sans lancer les vrais jeux. Steam ne voit qu'un petit processus invisible qui « est » le jeu.
-
-Imaginez un remplaçant poli : il occupe la place du jeu pour que l'horloge tourne, mais ne touche jamais au jeu lui-même.
-
-## Quelle page me faut-il ?
-
-| Je veux … | Page |
-|---|---|
-| télécharger et installer le programme | [Installation](fr-Installation) |
-| le lancer pour la première fois | [Premiers pas](fr-Getting-Started) |
-| accumuler du temps de jeu | [Temps de jeu](fr-Playtime) |
-| débloquer des succès | [Succès](fr-Achievements) |
-| récupérer des jeux et licences gratuits | [Free Packages](fr-Free-Packages) |
-| utiliser cartes, liste de souhaits, clés, sauvegardes, espace disque … | [Outils supplémentaires](fr-Extra-Tools) |
-| piloter le PC depuis mon téléphone | [Télécommande mobile](fr-Phone-Remote) |
-| chercher un réglage | [Référence des réglages](fr-Settings-Reference) |
-| savoir quels fichiers le programme écrit | [Données et confidentialité](fr-Data-and-Privacy) |
-| résoudre un problème | [FAQ et dépannage](fr-FAQ) |
-| compiler ou modifier le code | [Guide du développeur](fr-Developer-Guide) |
-
-## Deux programmes, une version
-
-| | 🐍 Python/Tkinter | 🎯 Flutter/Dart |
-|---|---|---|
-| Systèmes | Windows, macOS (Apple Silicon), Linux (x86_64, arm64) | Windows |
-| Apparence | classique, léger | moderne, 3 thèmes |
-| Fonctions | identiques – les deux programmes sont maintenus au même niveau | identiques |
-
-Les deux programmes sont livrés dans chaque version avec un numéro de version commun et partagent réglages et progression (`Documents/Steam Idle Automation`). Une application mobile pour Android et iPhone accompagne aussi chaque version.
-
-## Important
-
-- Uniquement pour **votre propre** compte Steam.
-- Ne jamais faire tourner des jeux avec anti-triche (CS2, Dota 2, PUBG, Rust …). Ils sont dans la liste d'exclusion par défaut.
-- Les succès sont **désactivés** par défaut.
-- Le programme n'a jamais besoin de votre mot de passe Steam.
+## Pages
+- [Installation et premier lancement](fr-Installation)
+- [FAQ – questions fréquentes](fr-FAQ)
 
 ## Plus
 - [README](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/i18n/fr/README.md) – toutes les fonctions en détail
 - [Téléchargements (dernière version)](https://github.com/Rheinwolf/steam-idle-automation/releases/latest)
 - [Code de conduite](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/i18n/fr/CODE_OF_CONDUCT.md) · [Contribuer](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/i18n/fr/CONTRIBUTING.md) · [Politique de sécurité](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/i18n/fr/SECURITY.md) · [Accessibilité](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/i18n/fr/ACCESSIBILITY.md) · [Assistance](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/i18n/fr/SUPPORT.md)
-
-*Ce wiki se trouve dans le dépôt sous `docs/wiki/` et est publié automatiquement à chaque modification. Version actuelle : voir [Releases](https://github.com/Rheinwolf/steam-idle-automation/releases).*

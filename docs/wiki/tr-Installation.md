@@ -1,42 +1,23 @@
-# Kurulum
+# Kurulum ve ilk başlatma
 
-## 1. Doğru dosyayı seçin
+## 1. İndir
+[En son sürümü](https://github.com/Rheinwolf/steam-idle-automation/releases/latest) aç ve bir dosya seç:
+- **Windows:** `…-Flutter-Dart-Setup.exe` (önerilen), `…-Python-Tkinter-Setup.exe` veya ikisi için `…-Combo-Setup.exe`. Taşınabilir sürümler (`…-Portable.exe`) kurulum gerektirmez.
+- **macOS (Apple Silicon):** `…-macos-arm64.dmg` – ilk açılışta: sağ tık → **Aç**.
+- **Linux / Steam Deck:** `.deb`, `.tar.gz` veya `-Portable.AppImage` (çalıştırılabilir yap, sonra çift tıkla).
+- **Telefon:** `…-Android.apk` veya `…-iOS-unsigned.ipa` (Sideloadly ile kur).
 
-[Releases](https://github.com/Rheinwolf/steam-idle-automation/releases) sayfasını açın ve sisteminize uygun dosyayı indirin (`X.Y.Z` sürümdür):
+## 2. Başlat
+1. Steam'i başlat ve giriş yap.
+2. Steam Idle Automation'ı başlat. Kütüphanen kendiliğinden yüklenir – API anahtarı gerekmez.
+3. *İsteğe bağlı:* kesin bulut oynama süreleri için **Ayarlar** altında ücretsiz bir Steam Web API anahtarı ve SteamID64'ünü gir. Anahtarı asla paylaşma.
 
-| Sistem | Dosya | Nedir |
-|---|---|---|
-| Windows – iki program | `SteamIdleAutomation-vX.Y.Z-Combo-Setup.exe` | ikisi için tek kurulum, istemediğinizin işaretini kaldırın |
-| Windows – Flutter | `…-Flutter-Dart-Setup.exe` / `…-Flutter-Dart-Portable.exe` | kurulum / tek dosya, kurulumsuz |
-| Windows – Python | `…-Python-Tkinter-Setup.exe` / `…-Python-Tkinter-Portable.exe` | kurulum / tek dosya, kurulumsuz |
-| macOS (Apple Silicon) | `…-Python-Tkinter-macos-arm64.dmg` / `…-macos-arm64-Portable.zip` | *Uygulamalar*'a sürükleyin / açın ve başlatın |
-| Linux x86_64 / Steam Deck | `…-linux-amd64.deb`, `…-linux-x86_64.tar.gz`, `…-linux-x86_64-Portable.AppImage` | paket / `install.sh` içeren arşiv / tek dosya |
-| Linux arm64 | aynısı `arm64` ile | |
-| Android | `…-Android.apk` | telefon uygulaması, bkz. [Telefon kumandası](tr-Phone-Remote) |
-| iPhone | `…-iOS-unsigned.ipa` | Sideloadly ile kurun |
-| Kaynak kod | `steam-idle-automation-….zip` | `start.bat` / `./start.sh` ile başlatın |
+## 3. İlk çalıştırma
+1. **Test (2 min)**'e tıkla: Steam test oyununu çalışıyor olarak göstermeli.
+2. **Oynama süresi** veya **Başarımlar**'ı seç ve **Başlat**'a tıkla.
+3. Programı istediğin zaman kapatabilirsin; bir sonraki başlatmada kaldığı yerden devam eder.
 
-**Setup mı Portable mı?** Setup = her program gibi kurulur, Başlat menüsü kaydı ve kaldırıcı ile. Portable = istediğiniz yere (USB belleğe de) koyabileceğiniz tek dosya; silerseniz gider.
+## Telefon kumandası
+Bilgisayarda **Ayarlar → Telefon kumandası**'nı aç ve QR kodunu uygulamayla veya kamerayla tara (aynı Wi-Fi). Evden uzaktayken Tailscale kullan.
 
-## 2. Kurun
-
-- **Windows Setup:** çift tıklayın, Windows sorusunu (UAC) onaylayın, *Son*'a kadar *İleri*'ye tıklayın. Daha sonra yeni bir Setup çalıştırmak programı yalnızca günceller – lisans, klasör ve kısayol sayfaları atlanır.
-- **Windows Portable:** `.exe`'ye çift tıklayın. SmartScreen uyarabilir ("bilinmeyen yayımcı") – *Daha fazla bilgi → Yine de çalıştır*.
-- **macOS:** `.dmg`'yi açın, uygulamayı *Uygulamalar*'a sürükleyin. İlk başlatma: sağ tık → **Aç** (uygulama Apple tarafından imzalı değil). Ya da Terminal'de: `xattr -cr /Applications/SteamIdleAutomation.app`.
-- **Linux .deb:** `sudo apt install ./SteamIdleAutomation-….deb`
-- **Linux .tar.gz:** açın, sonra `./install.sh` (`sudo` gerekmez).
-- **Linux AppImage:** dosyaya `chmod +x` (veya *Özellikler → Çalıştırmaya izin ver*), sonra çift tıklayın.
-
-## 3. Bunun dışında gerekenler
-
-- **Steam istemcisi**, açık ve oturum açılmış (idle ve başarımlar için).
-- İsteğe bağlı: buluttaki kesin oyun süreleri için bir **Steam Web API anahtarı** – bkz. [Başlarken](tr-Getting-Started).
-- Steam'in kütüphane dosyası (`steam_api64.dll` / `libsteam_api.dylib` / `libsteam_api.so`) kurulu oyunlarınızda **otomatik** bulunur. Hiç bulunmazsa program Steam'in kendi `steamclient64.dll` dosyasını kullanır.
-
-## Güncellemeler
-
-Her program başlarken yeni bir sürüm arar (kapatılabilir: `check_updates`). Yalnızca kendi değişikliklerini gösterir ve yalnızca kendi Setup'ını indirir.
-
-## Kaldırma
-
-Windows: *Ayarlar → Uygulamalar → Steam Idle Automation (…) → Kaldır*. `Belgeler/Steam Idle Automation` içindeki ayarlarınız ve ilerlemeniz kalır; her şeyin gitmesini istiyorsanız o klasörü elle silin.
+Ayarlar ve ilerleme `Belgeler/Steam Idle Automation` içinde saklanır.
