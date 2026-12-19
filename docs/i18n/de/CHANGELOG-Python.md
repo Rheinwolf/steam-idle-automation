@@ -8,7 +8,7 @@ Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Releas
 
 ### Neu – Mit dem PC starten und nach einem Neustart weitermachen
 - **Autostart:** *Einstellungen › Mit dem PC starten* legt einen Anmelde-Eintrag für diese Version an (Windows-Registry *Run*, Linux-Autostart-Ordner, macOS-LaunchAgent; ohne Administratorrechte). Optionen: *danach weiter idlen* (an) wartet, bis Steam läuft, plus eine Schonfrist (60 s, einstellbar) und startet Spielzeit und/oder Achievements neu, wenn sie vor dem Neustart liefen; *minimiert* (an). Der Stopp-Knopf löscht den Merkzettel (`resume.json`, von beiden Versionen geteilt), Fenster schließen nicht – ein Stromausfall oder ein Neustart durch Windows-Update beendet lange Idle-Läufe also nicht mehr.
-- **Tests:** 13 neue Tests (`test_autostart.py`), insgesamt 409.
+- **Tests:** 13 neue Tests (`test_autostart.py`), insgesamt 419.
 ## [3.3.1] – 2026-12-19
 
 ### Behoben – Free Packages machen nach einem Internetausfall weiter

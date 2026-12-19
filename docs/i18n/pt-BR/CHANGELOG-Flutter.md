@@ -8,7 +8,7 @@ Os dois programas compartilham um mesmo número de versão e saem no mesmo relea
 
 ### Adicionado – Iniciar com o PC e continuar após reiniciar
 - **Início automático:** *Configurações › Iniciar com o PC* cria uma entrada de login para esta edição (registro do Windows *Run*, pasta autostart do Linux, LaunchAgent do macOS; sem direitos de administrador). Opções: *depois continuar o idle* (ligado) espera o Steam rodar mais uma folga (60 s, ajustável) e reinicia Tempo de jogo e/ou Conquistas se estavam rodando antes do reinício; *minimizado* (ligado). O botão Parar apaga o lembrete (`resume.json`, compartilhado pelas duas edições); fechar a janela não, então uma queda de energia ou um reinício do Windows Update não encerra mais uma sessão longa.
-- **Testes:** 7 testes novos (`autostart_test.dart`), 171 no total.
+- **Testes:** 7 testes novos (`autostart_test.dart`), 173 no total.
 ## [3.3.1] – 2026-12-19
 
 ### Corrigido – Free Packages continua após uma queda de internet

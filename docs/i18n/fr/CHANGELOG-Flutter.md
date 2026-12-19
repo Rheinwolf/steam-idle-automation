@@ -8,7 +8,7 @@ Les deux programmes partagent un même numéro de version et sont publiés ensem
 
 ### Ajouté – Démarrer avec le PC et reprendre après un redémarrage
 - **Démarrage automatique :** *Paramètres › Démarrer avec le PC* ajoute une entrée de connexion pour cette édition (registre Windows *Run*, dossier autostart Linux, LaunchAgent macOS ; sans droits administrateur). Options : *puis continuer l'idle* (activé) attend que Steam tourne plus un délai de grâce (60 s, réglable) et relance Temps de jeu et/ou Succès s'ils tournaient avant le redémarrage ; *réduit* (activé). Le bouton Arrêter efface la note (`resume.json`, partagé par les deux éditions) ; fermer la fenêtre non – une coupure de courant ou un redémarrage de Windows Update n'interrompt donc plus une longue session.
-- **Tests :** 7 nouveaux tests (`autostart_test.dart`), 171 au total.
+- **Tests :** 7 nouveaux tests (`autostart_test.dart`), 173 au total.
 ## [3.3.1] – 2026-12-19
 
 ### Corrigé – Free Packages continue après une coupure d'Internet

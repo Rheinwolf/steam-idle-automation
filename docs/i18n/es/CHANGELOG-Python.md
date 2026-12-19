@@ -8,7 +8,7 @@ Ambos programas comparten un mismo número de versión y se publican juntos. Una
 
 ### Añadido – Iniciar con el PC y continuar tras un reinicio
 - **Inicio automático:** *Ajustes › Iniciar con el PC* añade una entrada de inicio de sesión para esta edición (registro de Windows *Run*, carpeta autostart de Linux, LaunchAgent de macOS; sin derechos de administrador). Opciones: *y seguir en idle* (activado) espera a que Steam esté en marcha más un margen (60 s, ajustable) y reanuda Tiempo de juego y/o Logros si estaban activos antes del reinicio; *minimizado* (activado). El botón Detener borra la nota (`resume.json`, compartido por ambas ediciones); cerrar la ventana no, así que un corte de luz o un reinicio por Windows Update ya no termina una sesión larga.
-- **Pruebas:** 13 pruebas nuevas (`test_autostart.py`), 409 en total.
+- **Pruebas:** 13 pruebas nuevas (`test_autostart.py`), 419 en total.
 ## [3.3.1] – 2026-12-19
 
 ### Corregido – Free Packages sigue tras un corte de Internet
