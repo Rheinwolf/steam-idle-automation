@@ -4,6 +4,12 @@
 
 L'app mobile partage le numéro de version des programmes PC et est reconstruite à chaque version. Une version absente ici ne contient aucun changement de l'app.
 
+## [3.3.3] – 2026-12-19
+
+### Ajouté – Alerte quand le PC se déconnecte
+- **Alerte hors ligne :** avec les notifications activées, l'application prévient aussi quand un PC qui répondait reste injoignable pendant 15 à 240 minutes (coupure de courant, plantage, redémarrage de mise à jour), une fois par panne, et indique quand il est de nouveau joignable. Réglage par PC sur la page *Télécommande* (activé, 30 minutes). Android vérifie environ toutes les 15 minutes, iOS quand le système laisse tourner l'application.
+- **Tests :** 4 nouveaux tests (`offline_alarm_test.dart`), 25 au total.
+
 ## [3.2.8] – 2026-12-19
 
 ### Sécurité – Protection réseau de l'iPhone

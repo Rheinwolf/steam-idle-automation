@@ -4,6 +4,12 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [3.3.3] – 2026-12-19
+
+### Eklendi – PC ile başlat ve yeniden başlatmadan sonra devam et
+- **Otomatik başlatma:** *Ayarlar › PC ile başlat* bu sürüm için bir oturum açma girdisi ekler (Windows kayıt defteri *Run*, Linux autostart klasörü, macOS LaunchAgent; yönetici hakkı gerekmez). Seçenekler: *sonra idle'a devam et* (açık) Steam çalışana kadar artı bir bekleme süresi (60 sn, ayarlanabilir) bekler ve yeniden başlatmadan önce çalışıyorlarsa Oyun süresi ve/veya Başarımları yeniden başlatır; *simge durumunda* (açık). Durdur düğmesi notu siler (`resume.json`, iki sürüm ortak kullanır); pencereyi kapatmak silmez – böylece elektrik kesintisi veya Windows Update yeniden başlatması uzun bir oturumu artık bitirmez.
+- **Testler:** 7 yeni test (`autostart_test.dart`), toplam 171.
+
 ## [3.3.0] – 2026-12-19
 
 ### Belgeler – Topluluk standartları ve wiki

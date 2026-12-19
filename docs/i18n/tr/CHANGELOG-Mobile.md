@@ -4,6 +4,12 @@
 
 Telefon uygulaması PC programlarıyla aynı sürüm numarasını taşır ve her sürüm için yeniden derlenir. Burada olmayan bir sürüm uygulamada değişiklik içermez.
 
+## [3.3.3] – 2026-12-19
+
+### Eklendi – PC çevrimdışı olduğunda alarm
+- **Çevrimdışı alarmı:** bildirimler açıkken uygulama artık daha önce yanıt veren bir PC 15–240 dakika erişilemez kalırsa da uyarır (elektrik kesintisi, çökme, güncelleme yeniden başlatması), kesinti başına bir kez, ve yeniden erişilebilir olduğunda haber verir. Her PC için *Uzaktan kumanda* sayfasında ayar (açık, 30 dakika). Android yaklaşık 15 dakikada bir, iOS sistem uygulamayı çalıştırdığında kontrol eder.
+- **Testler:** 4 yeni test (`offline_alarm_test.dart`), toplam 25.
+
 ## [3.2.8] – 2026-12-19
 
 ### Güvenlik – iPhone ağ koruması

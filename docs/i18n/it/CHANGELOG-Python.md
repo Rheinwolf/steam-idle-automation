@@ -4,6 +4,12 @@
 
 Entrambi i programmi condividono lo stesso numero di versione e vengono pubblicati insieme. Una versione assente qui non contiene modifiche a questo programma.
 
+## [3.3.3] – 2026-12-19
+
+### Aggiunto – Avvio con il PC e ripresa dopo un riavvio
+- **Avvio automatico:** *Impostazioni › Avvia con il PC* aggiunge una voce di accesso per questa edizione (registro di Windows *Run*, cartella autostart di Linux, LaunchAgent di macOS; senza diritti di amministratore). Opzioni: *poi continua l'idle* (attivo) attende che Steam sia in esecuzione più un margine (60 s, regolabile) e riavvia Tempo di gioco e/o Obiettivi se erano attivi prima del riavvio; *ridotto a icona* (attivo). Il pulsante Stop cancella il promemoria (`resume.json`, condiviso dalle due edizioni); chiudere la finestra no, quindi un blackout o un riavvio di Windows Update non interrompe più una lunga sessione.
+- **Test:** 13 nuovi test (`test_autostart.py`), 409 in totale.
+
 ## [3.3.0] – 2026-12-19
 
 ### Documentazione – Standard della comunità e wiki
