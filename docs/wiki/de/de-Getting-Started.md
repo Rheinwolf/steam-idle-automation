@@ -1,0 +1,41 @@
+# Erste Schritte
+
+## Der erste Start in 4 Schritten
+
+1. **Steam starten** und anmelden.
+2. **Steam Idle Automation starten.** Dein Konto wird automatisch gefunden (`loginusers.vdf`), die Bibliothek lädt aus Steams lokalem Zwischenspeicher – kein API-Key nötig.
+3. **Testen:** **Test (2 Min.)** klicken. In deiner Steam-Freundesliste sollte jetzt „Spielt Spacewar“ stehen (AppID 480, Valves kostenloses Testspiel). Wenn ja, funktioniert alles.
+4. **Starten:** ⏱ **Spielzeit** oder 🏆 **Achievements** wählen und **▶ Start** klicken.
+
+Du kannst das Fenster jederzeit schließen. Laufende Spiele werden sauber beendet, und der nächste Start macht dort weiter, wo du aufgehört hast.
+
+## Die Reiter
+
+| Reiter | Was dort ist |
+|---|---|
+| 📊 Übersicht | die Listen für Spielzeit und Achievements, Fortschritt, Restzeit, Start/Stopp |
+| 🎁 Free Packages | Gratis-Pakete suchen und holen, Wunschliste, Keys |
+| ⚙ Einstellungen | alles Einstellbare, plus Werkzeuge (Spielstände, Speicherplatz, Sammlungen …) |
+| 📜 Protokoll | was das Programm gerade tut, Log-Datei, Log-Grenzen |
+
+## Mit oder ohne API-Key?
+
+| | ohne Key (lokal) | mit Key *(empfohlen)* |
+|---|---|---|
+| Einrichtung | keine | kostenloser Key, 1 Minute |
+| Privates Profil | geht | *Spieldetails* müssen öffentlich sein |
+| Spielzeiten | die auf diesem PC synchronisierten | exakte Cloud-Spielzeiten von allen PCs |
+| Achievement-Zahlen | nur Spiele, die Steam zwischengespeichert hat | jedes Spiel, sofort |
+| Idlen / Freischalten | identisch | identisch |
+
+**Key holen:** <https://steamcommunity.com/dev/apikey> öffnen, anmelden, als Domain `localhost` eintragen, Haken setzen, **Registrieren** klicken. Den 32-stelligen Key in *Einstellungen → API-Key* kopieren, **Speichern** klicken. Deine 17-stellige SteamID64 wird von selbst eingetragen.
+
+> 🔐 Behandle den Key wie ein Passwort: nie in einen Chat oder auf einen Screenshot.
+
+## Gute erste Einstellungen
+
+- **Ziel-Spielzeit:** wie viele Stunden jedes Spiel erreichen soll (z. B. 26). Spiele darüber werden übersprungen.
+- **Gleichzeitig:** bis 30 (Steam erlaubt 32 pro Konto; das Programm lässt dir 2 frei).
+- **Ausschlussliste:** die Anti-Cheat-Spiele drinlassen.
+
+Details zu jedem Feld: [Einstellungen](de-Settings-Reference).

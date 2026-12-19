@@ -1,0 +1,27 @@
+# Extra tools
+
+Besides idling, both programs bring a small toolbox. Most of it is in **⚙ Settings** or on the **🎁 Free Packages** tab.
+
+## 🃏 Trading cards (3.1.5)
+Idles games that still have card drops and checks your badges page every 20 minutes (`cards_check_minutes`). 4 games at once by default (`cards_parallel`). Needs the Free Packages login.
+
+## 💖 Wishlist and deal alarm (3.1.9)
+*Wishlist …* on the Free Packages tab: your wishlist with today's prices, discounts and when the sale ends. The **deal alarm** checks every N hours (`wishlist_check_hours`) and writes a log line when a game reaches your minimum discount (`wishlist_min_discount`, default 50 %) or price limit (`wishlist_max_price`). Each price is reported once.
+
+## 🔑 Redeem keys (3.1.8)
+Paste many Steam keys at once; the program redeems them one by one and respects Steam's limit. The result list (`keys_redeemed.json`) stores keys only **masked**.
+
+## 💾 Savegames (3.2.2)
+Lists every game with Steam Cloud saves on this PC. Back up selected or all games as ZIP, keep the newest N per game (`savegame_keep`), restore any backup. Before every restore the current files are backed up first. To move saves to another PC: copy the backup folder, choose it there, restore.
+
+## 💽 Disk space & installs (3.2.0)
+Every Steam library folder with free space, every installed game by size and last played date, *Open folder*, *Uninstall in Steam*. **Leftovers** (shader cache, workshop files, abandoned downloads of games that are gone) go to the **recycle bin** only – never deleted for good, never a game folder.
+
+## 🗂 Tidy collections (3.2.4, optional)
+Builds extra Steam collections by rules you tick: genre, playtime groups, installed, free licenses, 100 % achievements. **Nothing happens by default.** Your own collections are never touched – the program only writes collections with its own name prefix (`SIA · `). Steam must be closed; a backup is made first, *Restore backup* undoes it.
+
+## 🧹 Steam leftovers
+Removes empty `shadercache` folders and orphaned registry keys of uninstalled games (on by default, `cleanup_steam_leftovers`). Buttons *Clean Steam leftovers now* and *Restart Steam*.
+
+## 🔎 Search in every column (3.0.2)
+Every table has a search box per column: text, `!word` (without), `>20`, `<5`, `5..10`, `a | b` (or).

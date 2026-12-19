@@ -1,0 +1,42 @@
+# Installation
+
+## 1. Pick the right file
+
+Open [Releases](https://github.com/Rheinwolf/steam-idle-automation/releases) and download the file for your system (`X.Y.Z` is the version):
+
+| System | File | What it is |
+|---|---|---|
+| Windows – both programs | `SteamIdleAutomation-vX.Y.Z-Combo-Setup.exe` | one installer for both, untick what you don't want |
+| Windows – Flutter | `…-Flutter-Dart-Setup.exe` / `…-Flutter-Dart-Portable.exe` | installer / one file, no install |
+| Windows – Python | `…-Python-Tkinter-Setup.exe` / `…-Python-Tkinter-Portable.exe` | installer / one file, no install |
+| macOS (Apple Silicon) | `…-Python-Tkinter-macos-arm64.dmg` / `…-macos-arm64-Portable.zip` | drag to *Applications* / unzip and start |
+| Linux x86_64 / Steam Deck | `…-linux-amd64.deb`, `…-linux-x86_64.tar.gz`, `…-linux-x86_64-Portable.AppImage` | package / archive with `install.sh` / one file |
+| Linux arm64 | the same with `arm64` | |
+| Android | `…-Android.apk` | phone app, see [Phone remote](Phone-Remote) |
+| iPhone | `…-iOS-unsigned.ipa` | install with Sideloadly |
+| Source code | `steam-idle-automation-….zip` | start with `start.bat` / `./start.sh` |
+
+**Setup or Portable?** Setup = installed like any program, with Start menu entry and uninstaller. Portable = one file you can put anywhere (USB stick too); delete it and it's gone.
+
+## 2. Install
+
+- **Windows Setup:** double-click, confirm the Windows question (UAC), click *Next* until *Finish*. Running a newer Setup later simply updates the program – it skips licence, folder and shortcut pages.
+- **Windows Portable:** double-click the `.exe`. SmartScreen may warn ("unknown publisher") – *More info → Run anyway*.
+- **macOS:** open the `.dmg`, drag the app into *Applications*. First start: right-click → **Open** (the app is not signed by Apple). Or in Terminal: `xattr -cr /Applications/SteamIdleAutomation.app`.
+- **Linux .deb:** `sudo apt install ./SteamIdleAutomation-….deb`
+- **Linux .tar.gz:** unpack, then `./install.sh` (no `sudo` needed).
+- **Linux AppImage:** `chmod +x` the file (or *Properties → Allow executing*), then double-click.
+
+## 3. What you need besides
+
+- The **Steam client**, running and logged in (for idling and achievements).
+- Optional: a **Steam Web API key** for exact cloud playtimes – see [Getting started](Getting-Started).
+- Steam's library file (`steam_api64.dll` / `libsteam_api.dylib` / `libsteam_api.so`) is found **automatically** in your installed games. If none is found, the program uses Steam's own `steamclient64.dll`.
+
+## Updates
+
+Each program checks for a newer release on start (can be turned off: `check_updates`). It only shows its own changes and downloads only its own Setup.
+
+## Uninstall
+
+Windows: *Settings → Apps → Steam Idle Automation (…) → Uninstall*. Your settings and progress in `Documents/Steam Idle Automation` stay; delete that folder by hand if you want everything gone.

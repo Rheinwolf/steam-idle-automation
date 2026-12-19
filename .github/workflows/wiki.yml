@@ -1,0 +1,53 @@
+name: Publish wiki
+
+# The wiki is written in the repository (docs/wiki/: English pages plus the
+# 16 translations in docs/wiki/<lang>/). Every push to main that changes it
+# mirrors the folder 1:1 to the GitHub wiki (Rheinwolf/steam-idle-automation.wiki),
+# so the wiki is always as current as main. Pages edited on the wiki website
+# are overwritten – change docs/wiki/ instead.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "docs/wiki/**"
+      - ".github/workflows/wiki.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: wiki
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      # SHA-256 repository: actions/checkout does not support it yet.
+      - name: Check out (SHA-256 repository)
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 src
+          cd src
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth 1 origin "$GITHUB_SHA"
+          git checkout -q FETCH_HEAD
+
+      - name: Mirror docs/wiki to the GitHub wiki
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git clone -q "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.wiki.git" wiki
+          rsync -a --delete --exclude ".git" src/docs/wiki/ wiki/
+          cd wiki
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Wiki already up to date."
+            exit 0
+          fi
+          git commit -q -m "Sync wiki from ${GITHUB_SHA::12} (docs/wiki)"
+          git push -q origin HEAD

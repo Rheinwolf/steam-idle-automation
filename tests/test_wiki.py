@@ -1,0 +1,57 @@
+"""The wiki in docs/wiki/: every page in all 17 languages, no broken wiki links."""
+
+import re
+import unittest
+from pathlib import Path
+
+WIKI = Path(__file__).resolve().parent.parent / "docs" / "wiki"
+LANGS = ["de", "fr", "es", "it", "pt-BR", "nl", "pl", "ru", "uk", "tr",
+         "ja", "zh-CN", "zh-TW", "ko", "ar", "hi"]
+# Markdown links without a scheme, anchor or file extension are wiki page links.
+LINK = re.compile(r"\]\(([^)\s#:]+)(?:#[^)]*)?\)")
+
+
+def english_pages():
+    return sorted(p.stem for p in WIKI.glob("*.md"))
+
+
+class WikiTest(unittest.TestCase):
+    def test_english_pages_exist(self):
+        pages = english_pages()
+        for needed in ("Home", "_Sidebar", "_Footer", "Installation", "Settings-Reference"):
+            self.assertIn(needed, pages)
+
+    def test_every_page_translated(self):
+        for lang in LANGS:
+            for page in english_pages():
+                name = page if page.startswith("_") else f"{lang}-{page}"
+                path = WIKI / lang / f"{name}.md"
+                with self.subTest(lang=lang, page=page):
+                    self.assertTrue(path.is_file(), f"missing {path.relative_to(WIKI)}")
+                    self.assertGreater(len(path.read_text(encoding="utf-8").strip()), 20)
+
+    def test_no_extra_translated_pages(self):
+        known = set(english_pages())
+        for lang in LANGS:
+            for path in (WIKI / lang).glob("*.md"):
+                stem = path.stem
+                base = stem if stem.startswith("_") else stem[len(lang) + 1:]
+                with self.subTest(file=str(path.relative_to(WIKI))):
+                    self.assertIn(base, known, "translation without an English page")
+
+    def test_page_names_unique(self):
+        names = [p.stem for p in WIKI.rglob("*.md") if not p.stem.startswith("_")]
+        self.assertEqual(len(names), len(set(names)))
+
+    def test_wiki_links_point_to_pages(self):
+        names = {p.stem for p in WIKI.rglob("*.md")}
+        for path in WIKI.rglob("*.md"):
+            for target in LINK.findall(path.read_text(encoding="utf-8")):
+                if "." in target or "/" in target:
+                    continue  # file in the repository or external
+                with self.subTest(file=str(path.relative_to(WIKI)), link=target):
+                    self.assertIn(target, names)
+
+
+if __name__ == "__main__":
+    unittest.main()
