@@ -4,6 +4,12 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [1.0.3] – 2026-12-19
+
+### Düzeltildi – paketler listede görünen sırayla ekleniyor
+- **Önce görünen üst kısım:** *Mağaza araması: en yeni* ve başarımlara göre sıralı listeyle uygulama en yeni oyunları (çoğu zaman başarım sayısı bilinmeyen, yani listenin çok altındaki) alıyordu, listenin üstü ise hiç kıpırdamıyordu. Artık paketleri tam olarak listenin sırasıyla alıyor: en üstteki oyun kontrol edilip eklenir ve *Açık* listesinden çıkar, sonra sıradaki yukarı kayar.
+- **Testler:** 3 yeni test (`test_claim_follows_view.py`), toplam 538.
+
 ## [1.0.2] – 2026-12-19
 
 ### Düzeltildi – Çökmeye dayanıklı kaydetme, iki program aynı anda
