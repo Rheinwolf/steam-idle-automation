@@ -26,6 +26,7 @@ import 'core/l10n.dart';
 import 'core/remote_server.dart';
 import 'core/run_control.dart';
 import 'core/refund_guard.dart';
+import 'core/storage.dart';
 import 'core/store_userdata.dart';
 import 'core/scheduler.dart';
 import 'core/steam_library.dart';
@@ -39,7 +40,7 @@ import 'remote_qr.dart';
 import 'theme.dart';
 
 /// The one place for the app version (window, sidebar, debug log).
-const String kAppVersion = '3.1.9';
+const String kAppVersion = '3.2.0';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -1755,6 +1756,205 @@ class _PreviewShellState extends State<PreviewShell>
               key: const ValueKey('license_remove'),
               onPressed: busy || selected.isEmpty ? null : () => unawaited(removeSelected()),
               child: Text(tr('Markierte entfernen'), style: TextStyle(color: p.danger)),
+            ),
+            TextButton(onPressed: () => Navigator.of(ctx).pop(), child: Text(tr('Schließen'))),
+          ],
+        );
+      }),
+    );
+  }
+
+  // -- Installation and disk space (H) ----------------------------------------
+
+  String _leftoverLabel(LeftoverKind k) => switch (k) {
+        LeftoverKind.shadercache => tr('Shader-Cache'),
+        LeftoverKind.workshop => tr('Workshop-Dateien'),
+        LeftoverKind.downloading => tr('Abgebrochener Download'),
+        LeftoverKind.temp => tr('Temporäre Dateien'),
+      };
+
+  Future<void> _openStorage() async {
+    final steamDir = await SteamLibraryService.findSteamDir(_userConfig.steamPath);
+    if (!mounted) return;
+    if (steamDir == null) {
+      _showToast(tr('Steam-Ordner nicht gefunden – bitte in den Einstellungen angeben.'));
+      return;
+    }
+    final p = AppPalette.of(widget.preset);
+    StorageReport? report;
+    final picked = <String>{};
+    var busy = true;
+    var tab = 0;
+    var status = tr('lese Bibliotheksordner …');
+    var started = false;
+
+    await showDialog<void>(
+      context: context,
+      builder: (ctx) => StatefulBuilder(builder: (ctx, setD) {
+        String summary(StorageReport r) => tr('{0} installierte Spiele ({1}) · {2} Reste ({3}) können weg.', [
+              '${r.apps.length}',
+              StorageScan.humanSize(r.apps.fold(0, (a, b) => a + b.size)),
+              '${r.leftovers.length}',
+              StorageScan.humanSize(r.leftoverSize),
+            ]);
+
+        Future<void> load() async {
+          setD(() {
+            busy = true;
+            status = tr('lese Bibliotheksordner …');
+          });
+          final r = await StorageScan.scan(steamDir.path);
+          if (!ctx.mounted) return;
+          setD(() {
+            report = r;
+            picked.clear();
+            busy = false;
+            status = summary(r);
+          });
+        }
+
+        Future<void> trash() async {
+          final r = report;
+          if (r == null) return;
+          final items = r.leftovers.where((l) => picked.contains(l.path) && StorageScan.isSafeLeftover(l.path, l.library)).toList();
+          if (items.isEmpty) {
+            setD(() => status = tr('Erst im zweiten Reiter Reste markieren.'));
+            return;
+          }
+          final size = StorageScan.humanSize(items.fold(0, (a, b) => a + b.size));
+          final ok = await _confirm(
+            title: tr('Installation und Speicher'),
+            message: tr('{0} Rest-Ordner ({1}) in den Papierkorb verschieben?', ['${items.length}', size]),
+            okLabel: tr('In den Papierkorb'),
+          );
+          if (!ok || !ctx.mounted) return;
+          setD(() {
+            busy = true;
+            status = tr('verschiebe in den Papierkorb …');
+          });
+          var done = 0;
+          for (final l in items) {
+            final (moved, detail) = await StorageScan.moveToTrash(l.path);
+            if (moved) {
+              done++;
+              _addLog(tr('Speicher: {0} ({1}) in den Papierkorb verschoben.', [l.path, StorageScan.humanSize(l.size)]), tag: 'storage');
+            } else {
+              _addLog(tr('Speicher: {0} konnte nicht in den Papierkorb – {1}', [l.path, detail]), tag: 'storage', severity: 'warn');
+            }
+          }
+          final r2 = await StorageScan.scan(steamDir.path);
+          if (!ctx.mounted) return;
+          setD(() {
+            report = r2;
+            picked.clear();
+            busy = false;
+            status = tr('{0} von {1} Rest-Ordner(n) in den Papierkorb verschoben ({2}).', ['$done', '${items.length}', size]);
+          });
+        }
+
+        if (!started) {
+          started = true;
+          Future.microtask(load);
+        }
+        final r = report;
+        final apps = r?.apps ?? const <InstalledApp>[];
+        final left = r?.leftovers ?? const <Leftover>[];
+        TextStyle cell([Color? c]) => TextStyle(color: c ?? p.text, fontSize: 12);
+        return AlertDialog(
+          backgroundColor: p.surface,
+          title: Text(tr('Installation und Speicher'), style: TextStyle(color: p.text)),
+          content: SizedBox(
+            width: 880,
+            height: 540,
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(
+                  tr('Jeder Steam-Bibliotheksordner mit freiem Platz, jedes installierte Spiel nach Größe und Reste, die Steam vergessen hat: Shader-Cache und Workshop-Dateien von Spielen, die nicht mehr installiert sind, und liegengebliebene Downloads. Entfernen lassen sich hier nur Reste, und zwar nur in den Papierkorb. Spiele deinstalliert Steam selbst.'),
+                  style: TextStyle(color: p.muted, fontSize: 12, height: 1.35)),
+              const SizedBox(height: 8),
+              for (final f in r?.folders ?? const <LibraryFolder>[])
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 4),
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Text(
+                        tr('{0}: {1} Spiele, {2} · {3} frei von {4}', [
+                          f.path,
+                          '${f.apps.length}',
+                          StorageScan.humanSize(f.appsSize),
+                          StorageScan.humanSize(f.free),
+                          StorageScan.humanSize(f.total)
+                        ]),
+                        style: cell()),
+                    if (f.total > 0)
+                      LinearProgressIndicator(
+                          value: (f.total - f.free) / f.total, minHeight: 4, color: p.accent, backgroundColor: p.cardBorder),
+                  ]),
+                ),
+              const SizedBox(height: 6),
+              Row(children: [
+                ChoiceChip(
+                    key: const ValueKey('storage_tab_apps'),
+                    label: Text(tr('Installierte Spiele')),
+                    selected: tab == 0,
+                    onSelected: (_) => setD(() => tab = 0)),
+                const SizedBox(width: 8),
+                ChoiceChip(
+                    key: const ValueKey('storage_tab_left'),
+                    label: Text('${tr('Reste')} (${left.length})'),
+                    selected: tab == 1,
+                    onSelected: (_) => setD(() => tab = 1)),
+              ]),
+              const SizedBox(height: 6),
+              Expanded(
+                child: tab == 0
+                    ? ListView.builder(
+                        itemCount: apps.length,
+                        itemBuilder: (_, i) {
+                          final a = apps[i];
+                          return ListTile(
+                            dense: true,
+                            title: Text(a.name, style: cell()),
+                            subtitle: Text(
+                                '${a.library} · ${tr('Zuletzt gespielt')}: ${StorageScan.formatTime(a.lastPlayed)}',
+                                style: cell(p.muted)),
+                            trailing: Row(mainAxisSize: MainAxisSize.min, children: [
+                              Text(StorageScan.humanSize(a.size), style: cell()),
+                              IconButton(
+                                tooltip: tr('Ordner öffnen'),
+                                icon: Icon(Icons.folder_open_outlined, size: 18, color: p.muted),
+                                onPressed: () => _openFolder(Directory(a.path).existsSync() ? a.path : a.library),
+                              ),
+                              IconButton(
+                                tooltip: tr('In Steam deinstallieren …'),
+                                icon: Icon(Icons.delete_outline, size: 18, color: p.muted),
+                                onPressed: () => _openSteamUrl('steam://uninstall/${a.appid}'),
+                              ),
+                            ]),
+                          );
+                        })
+                    : ListView.builder(
+                        itemCount: left.length,
+                        itemBuilder: (_, i) {
+                          final l = left[i];
+                          return CheckboxListTile(
+                            key: ValueKey('leftover_$i'),
+                            dense: true,
+                            value: picked.contains(l.path),
+                            onChanged: busy ? null : (v) => setD(() => v == true ? picked.add(l.path) : picked.remove(l.path)),
+                            title: Text('${_leftoverLabel(l.kind)} · AppID ${l.appid} · ${StorageScan.humanSize(l.size)}', style: cell()),
+                            subtitle: Text(l.path, style: cell(p.muted)),
+                          );
+                        }),
+              ),
+              const SizedBox(height: 6),
+              Text(status, key: const ValueKey('storage_status'), style: TextStyle(color: p.muted, fontSize: 11.5)),
+            ]),
+          ),
+          actions: [
+            TextButton(onPressed: busy ? null : () => unawaited(load()), child: Text(tr('↻ Neu laden'))),
+            TextButton(
+              key: const ValueKey('storage_trash'),
+              onPressed: busy || picked.isEmpty ? null : () => unawaited(trash()),
+              child: Text(tr('Markierte Reste in den Papierkorb'), style: TextStyle(color: p.warning)),
             ),
             TextButton(onPressed: () => Navigator.of(ctx).pop(), child: Text(tr('Schließen'))),
           ],
@@ -7006,6 +7206,13 @@ class _PreviewShellState extends State<PreviewShell>
                   style: OutlinedButton.styleFrom(foregroundColor: p.warning, side: BorderSide(color: p.cardBorder)),
                   icon: const Icon(Icons.restart_alt_rounded, size: 15),
                   label: Text(tr('Steam neu starten'), style: TextStyle(fontSize: 12)),
+                ),
+                OutlinedButton.icon(
+                  key: const ValueKey('storage_open'),
+                  onPressed: () => unawaited(_openStorage()),
+                  style: OutlinedButton.styleFrom(foregroundColor: p.accent, side: BorderSide(color: p.cardBorder)),
+                  icon: const Icon(Icons.storage_rounded, size: 15),
+                  label: Text(tr('Speicher & Installationen …'), style: TextStyle(fontSize: 12)),
                 ),
                 OutlinedButton.icon(
                   onPressed: () async {

@@ -4,6 +4,13 @@
 
 Os dois programas compartilham um mesmo número de versão e saem no mesmo release. Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [3.2.0] – 2026-12-19
+
+### Adicionado – Espaço em disco e instalações
+- **Espaço e instalações:** um novo botão nas Configurações abre uma janela com cada pasta de biblioteca da Steam (espaço livre e barra de ocupação), cada jogo instalado por tamanho com a data da última vez jogado, e os botões *Abrir pasta* e *Desinstalar na Steam* (quem desinstala é a Steam).
+- **Restos:** cache de shaders e arquivos do Workshop de jogos que não estão mais instalados, além de downloads abandonados e pastas temporárias, com o tamanho. Os restos marcados vão só para a lixeira (Windows, macOS, Linux) – nunca apagados de vez e nunca uma pasta de jogo.
+- **Testes:** 5 testes novos (`storage_test.dart`), 129 no total.
+
 ## [3.1.9] – 2026-12-19
 
 ### Adicionado – Lista de desejos e alarme de ofertas

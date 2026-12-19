@@ -4,6 +4,13 @@
 
 Beide programma's delen één versienummer en verschijnen in dezelfde release. Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [3.2.0] – 2026-12-19
+
+### Toegevoegd – Schijfruimte en installaties
+- **Schijfruimte & installaties:** een nieuwe knop in Instellingen opent een venster met elke Steam-bibliotheekmap (vrije ruimte en vulbalk), elk geïnstalleerd spel op grootte met laatst gespeeld, en de knoppen *Map openen* en *Verwijderen in Steam* (Steam doet het verwijderen).
+- **Restanten:** shadercache en Workshop-bestanden van spellen die niet meer geïnstalleerd zijn, plus afgebroken downloads en tijdelijke mappen, met hun grootte. Gemarkeerde restanten gaan alleen naar de prullenbak (Windows, macOS, Linux) – nooit definitief gewist en nooit een spelmap.
+- **Tests:** 7 nieuwe tests (`test_storage.py`), in totaal 333.
+
 ## [3.1.9] – 2026-12-19
 
 ### Toegevoegd – Verlanglijst en aanbiedingsalarm
