@@ -11,7 +11,8 @@ Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. We
 - **Prawdziwy limit Steam:** około 30 darmowych licencji na 90 minut, a nie 50 na godzinę. Aplikacja sama liczy swoje aktywacje (wspólne dla obu programów) i robi przerwę, zanim Steam odmówi. Ustawienia: *Limit Steam: maks. aktywacji* i *na (min)*, 0 = wył., dowolnie ustawiane. Nowe instalacje zaczynają od 30 / 90; istniejące zachowują 50 / 60, dopóki tego nie zmienisz.
 - **Wszystkie 84 kody wyników Steam:** każda odpowiedź jest najpierw klasyfikowana według numeru (posiadane, limit, brak gry podstawowej, niedostępne, chwilowe, konto), a kolumna Uwagi pokazuje komunikat Steam w języku aplikacji – słowo w słowo, gdy Steam wyśle stronę błędu. Pakiety wymagające gry podstawowej lub z blokadą regionalną są od razu pomijane zamiast ponawiane.
 - **Mniejszy dziennik:** powyżej 10 MB plik dziennika zmienia nazwę na `.1` (zachowywane są najwyżej 3 stare pliki).
-- **Testy:** 16 nowych testów (`test_claim_limits.py`), łącznie 226.
+- **Limity dziennika do wyboru (karta Dziennik):** dzielenie dziennika przy dowolnym rozmiarze lub nigdy, dowolna liczba zachowanych starych części (0 = wszystkie, najstarsza znika pierwsza). Podpowiedź wyjaśnia, że bez dzielenia nic nie jest usuwane automatycznie, a miejsce zwalnia tylko „Wyczyść plik”. „Wyczyść plik” usuwa teraz także stare części; poziom dziennika przeniesiono z Ustawień do karty Dziennik.
+- **Testy:** 21 nowych testów (`test_claim_limits.py`), łącznie 231.
 
 ## [3.0.2] – 2026-12-18
 

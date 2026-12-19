@@ -111,4 +111,36 @@ void main() {
       await tmp.delete(recursive: true);
     }
   });
+
+  test('log keeps only the chosen number of old parts, 0 keeps all, mb 0 never splits', () async {
+    final tmp = await Directory.systemTemp.createTemp('sia_log2');
+    final path = '${tmp.path}${Platform.pathSeparator}steam_idle.log';
+    Future<void> fill(int rounds) async {
+      for (var i = 0; i < rounds; i++) {
+        File(path).writeAsStringSync('x' * 2048);
+        DebugLogger.instance.setRotation(1, DebugLogger.rotateKeep);
+        DebugLogger.rotateBytes = 1024;
+        DebugLogger.instance.rotateIfNeeded();
+      }
+    }
+    try {
+      await DebugLogger.instance.configure(level: 'off', logFilePath: path, appVersion: 'test');
+      DebugLogger.instance.setRotation(1, 2);
+      await fill(5);
+      expect(DebugLogger.instance.partFiles().length, 2);
+      DebugLogger.instance.setRotation(1, 0);
+      await fill(3);
+      expect(DebugLogger.instance.partFiles().length, 5);
+      await DebugLogger.instance.clearFile();
+      expect(DebugLogger.instance.partFiles(), isEmpty);
+      DebugLogger.instance.setRotation(0, 3);
+      File(path).writeAsStringSync('x' * 4096);
+      DebugLogger.instance.rotateIfNeeded();
+      expect(DebugLogger.instance.partFiles(), isEmpty);
+    } finally {
+      DebugLogger.instance.setRotation(10, 3);
+      await DebugLogger.instance.configure(level: 'off', logFilePath: '', appVersion: 'test');
+      await tmp.delete(recursive: true);
+    }
+  });
 }

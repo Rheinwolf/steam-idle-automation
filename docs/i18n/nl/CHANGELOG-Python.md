@@ -11,7 +11,8 @@ Beide programma's delen één versienummer en verschijnen in dezelfde release. E
 - **De echte limiet van Steam:** ongeveer 30 gratis licenties per 90 minuten, niet 50 per uur. De app telt zijn eigen activaties (gedeeld door beide programma's) en pauzeert zelf voordat Steam weigert. Instellingen: *Steam-limiet: max. activaties* en *per (min)*, 0 = uit, vrij instelbaar. Nieuwe installaties beginnen met 30 / 90; bestaande installaties houden 50 / 60 tot je het wijzigt.
 - **Alle 84 resultaatcodes van Steam:** elk antwoord wordt eerst op nummer ingedeeld (in bezit, limiet, basisspel ontbreekt, niet beschikbaar, tijdelijk, account), en de kolom Opmerking toont het bericht van Steam in de taal van de app – woord voor woord als Steam een foutpagina stuurt. Pakketten die een basisspel nodig hebben of een regioslot hebben, worden meteen overgeslagen in plaats van opnieuw geprobeerd.
 - **Kleiner logboek:** boven 10 MB wordt het logbestand hernoemd naar `.1` (hooguit 3 oude bestanden blijven bewaard).
-- **Tests:** 16 nieuwe tests (`test_claim_limits.py`), 226 in totaal.
+- **Loglimieten naar keuze (tabblad Log):** het log bij elke gewenste grootte splitsen of nooit, zoveel oude delen bewaren als je wilt (0 = alle, het oudste gaat eerst). Een tip legt uit dat zonder splitsen niets automatisch wordt verwijderd en alleen "Bestand legen" ruimte vrijmaakt. "Bestand legen" verwijdert nu ook de oude delen; het logniveau is van Instellingen naar het tabblad Log verhuisd.
+- **Tests:** 21 nieuwe tests (`test_claim_limits.py`), 231 in totaal.
 
 ## [3.0.2] – 2026-12-18
 

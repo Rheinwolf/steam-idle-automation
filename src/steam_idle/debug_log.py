@@ -40,8 +40,12 @@ LVL_ERROR = "ERROR"
 
 RESTART_BLANK_LINES = 3
 BANNER_LINE = "=" * 80
-LOG_ROTATE_BYTES = 10 * 1024 * 1024  # 10 MB per file
-LOG_ROTATE_KEEP = 3                  # steam_idle.log.1 … .3 (max ~40 MB in total)
+LOG_ROTATE_MB_DEFAULT = 10           # split the log at 10 MB (0 = never split)
+LOG_ROTATE_KEEP_DEFAULT = 3          # keep steam_idle.log.1 … .3 (0 = keep every old part)
+LOG_ROTATE_MB_MAX = 10000
+LOG_ROTATE_KEEP_MAX = 999
+LOG_ROTATE_BYTES = LOG_ROTATE_MB_DEFAULT * 1024 * 1024
+LOG_ROTATE_KEEP = LOG_ROTATE_KEEP_DEFAULT
 
 _SECRET_PATTERNS: tuple[tuple[re.Pattern[str], str], ...] = (
     (re.compile(r"(?i)([?&;]key=)([0-9a-f]{16,64})"), r"\1<REDACTED>"),
@@ -59,6 +63,20 @@ def normalize_log_level(value: Any) -> str:
     if text in LOG_LEVELS:
         return text
     return LOG_IMPORTANT
+
+
+def clamp_rotate_mb(value: Any) -> int:
+    try:
+        return max(0, min(int(float(value)), LOG_ROTATE_MB_MAX))
+    except (TypeError, ValueError):
+        return LOG_ROTATE_MB_DEFAULT
+
+
+def clamp_rotate_keep(value: Any) -> int:
+    try:
+        return max(0, min(int(float(value)), LOG_ROTATE_KEEP_MAX))
+    except (TypeError, ValueError):
+        return LOG_ROTATE_KEEP_DEFAULT
 
 
 def format_file_size(num_bytes: int) -> str:
@@ -125,6 +143,8 @@ class DebugLogger:
         self._orig_thread_excepthook: Any = None
         self._writes_since_check: int = 0
         self._rotate_checked: bool = False
+        self._rotate_bytes: int = LOG_ROTATE_BYTES
+        self._rotate_keep: int = LOG_ROTATE_KEEP
 
     # -- properties & state --------------------------------------------------
     @property
@@ -309,9 +329,52 @@ class DebugLogger:
         self._append_raw(payload)
         self._session_started = True
 
-    def _rotate_if_needed(self) -> None:
-        """Keep the log small: past LOG_ROTATE_BYTES it becomes ``.1`` (older ones ``.2``, ``.3``)."""
+    # -- size limits ---------------------------------------------------------
+    def set_rotation(self, max_mb: Any, keep: Any) -> None:
+        """Split the log at ``max_mb`` MB (0 = never) and keep ``keep`` old parts (0 = all of them)."""
+        mb = clamp_rotate_mb(max_mb)
+        kept = clamp_rotate_keep(keep)
+        with self._lock:
+            self._rotate_bytes = mb * 1024 * 1024
+            self._rotate_keep = kept
+            self._rotate_checked = False
+            self._writes_since_check = 0
+
+    @property
+    def rotate_bytes(self) -> int:
+        return self._rotate_bytes
+
+    @property
+    def rotate_keep(self) -> int:
+        return self._rotate_keep
+
+    def part_paths(self) -> list[Path]:
+        """Old parts ``steam_idle.log.1``, ``.2`` … that exist, newest first."""
         if self._path is None:
+            return []
+        parts: list[tuple[int, Path]] = []
+        prefix = self._path.name + "."
+        try:
+            for entry in self._path.parent.iterdir():
+                if entry.name.startswith(prefix) and entry.name[len(prefix):].isdigit():
+                    parts.append((int(entry.name[len(prefix):]), entry))
+        except OSError:
+            return []
+        return [path for _, path in sorted(parts)]
+
+    def total_size(self) -> int:
+        """Size of the current log plus every old part."""
+        total = self.file_size()
+        for part in self.part_paths():
+            try:
+                total += int(part.stat().st_size)
+            except OSError:
+                pass
+        return total
+
+    def _rotate_if_needed(self) -> None:
+        """Past the size limit the log becomes ``.1`` (older ones ``.2``, ``.3`` …); parts past the keep limit go."""
+        if self._path is None or self._rotate_bytes <= 0:
             return
         self._writes_since_check += 1
         if self._writes_since_check < 200 and self._rotate_checked:
@@ -319,19 +382,29 @@ class DebugLogger:
         self._writes_since_check = 0
         self._rotate_checked = True
         try:
-            if self._path.stat().st_size < LOG_ROTATE_BYTES:
+            if self._path.stat().st_size < self._rotate_bytes:
                 return
         except OSError:
             return
+        self._rotate_now()
+
+    def _rotate_now(self) -> None:
+        if self._path is None:
+            return
         try:
-            for idx in range(LOG_ROTATE_KEEP, 0, -1):
+            parts = self.part_paths()
+            highest = 0
+            for part in parts:
+                highest = max(highest, int(part.name.rsplit(".", 1)[1]))
+            keep = self._rotate_keep
+            for idx in range(highest, 0, -1):
                 older = self._path.with_name(f"{self._path.name}.{idx}")
-                if idx == LOG_ROTATE_KEEP:
+                if not older.exists():
+                    continue
+                if keep and idx >= keep:
                     older.unlink(missing_ok=True)
                 else:
-                    newer = self._path.with_name(f"{self._path.name}.{idx + 1}")
-                    if older.exists():
-                        os.replace(older, newer)
+                    os.replace(older, self._path.with_name(f"{self._path.name}.{idx + 1}"))
             os.replace(self._path, self._path.with_name(f"{self._path.name}.1"))
         except OSError:
             pass
@@ -431,6 +504,8 @@ class DebugLogger:
             try:
                 if self._path.is_file():
                     self._path.write_text("", encoding="utf-8")
+                for part in self.part_paths():
+                    part.unlink(missing_ok=True)
                 self._session_started = False
                 if self._level != LOG_OFF:
                     self._write_session_header()

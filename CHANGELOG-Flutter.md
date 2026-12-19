@@ -11,7 +11,8 @@ Both programs share one version number and come in the same release. A version t
 - **Steam's real limit:** about 30 free licenses per 90 minutes, not 50 per hour. The app counts its own activations (shared by both programs) and pauses by itself before Steam refuses. Settings: *Steam limit: max. activations* and *per (min)*, 0 = off, freely adjustable. New installations start with 30 / 90; existing installations keep 50 / 60 until you change it.
 - **All 84 Steam result codes:** every answer is sorted by its number first (owned, limit, base game missing, not available, temporary, account), and the note column shows Steam's message in the app language – word for word when Steam sends an error page. Packages that need a base game or are region-locked are skipped at once instead of being retried.
 - **Smaller log:** past 10 MB the log file is renamed to `.1` (at most 3 old files are kept).
-- **Tests:** 8 new tests (`claim_limits_test.dart`), 75 in total.
+- **Log limits of your own choice (Log tab):** split the log at any size or never, keep any number of old parts (0 = all, the oldest goes first). A hint explains that without splitting nothing is deleted automatically and only "Clear file" frees space. "Clear file" now also removes the old parts; the log level moved from Settings to the Log tab.
+- **Tests:** 9 new tests (`claim_limits_test.dart`), 76 in total.
 
 ## [3.0.2] – 2026-12-18
 

@@ -11,7 +11,8 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Iterable, Optional
 
-from .debug_log import LOG_ALL, LOG_IMPORTANT, LOG_LEVELS, LOG_OFF, normalize_log_level
+from .debug_log import (LOG_ALL, LOG_IMPORTANT, LOG_LEVELS, LOG_OFF, clamp_rotate_keep, clamp_rotate_mb,
+                        normalize_log_level)
 
 APP_NAME = "Steam Idle Automation"
 ROOT = Path(__file__).resolve().parent.parent.parent
@@ -315,6 +316,8 @@ class Settings:
     remote_port: int = 8765
     remote_token: str = ""                # pairing code, generated when the remote is first turned on
     debug_log_level: str = LOG_IMPORTANT  # "off" | "important" | "all" – continuous file logging level
+    log_rotate_mb: int = 10               # split the log file at this size; 0 = never split
+    log_keep_files: int = 3               # old parts kept after a split; 0 = keep all of them
     # Free Packages discovery & Auto-Pipeline settings
     free_include_games: bool = True
     free_include_demos: bool = False
@@ -461,6 +464,8 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     settings.remote_token = str(settings.remote_token or "").strip()
     settings.watch_for_new_games = bool(settings.watch_for_new_games)
     settings.debug_log_level = normalize_log_level(settings.debug_log_level)
+    settings.log_rotate_mb = clamp_rotate_mb(settings.log_rotate_mb)
+    settings.log_keep_files = clamp_rotate_keep(settings.log_keep_files)
     settings.excluded = [int(x) for x in settings.excluded]
     settings.extra_appids = [int(x) for x in settings.extra_appids]
     return settings

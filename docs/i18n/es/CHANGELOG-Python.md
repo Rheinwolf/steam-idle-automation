@@ -11,7 +11,8 @@ Ambos programas comparten un mismo número de versión y se publican juntos. Una
 - **El límite real de Steam:** unas 30 licencias gratuitas cada 90 minutos, no 50 por hora. La app cuenta sus propias activaciones (compartidas por ambos programas) y se pausa sola antes de que Steam rechace. Ajustes: *Límite de Steam: activaciones máx.* y *por (min)*, 0 = desactivado, ajustable libremente. Las instalaciones nuevas empiezan con 30 / 90; las existentes conservan 50 / 60 hasta que lo cambies.
 - **Los 84 códigos de resultado de Steam:** cada respuesta se clasifica primero por su número (en propiedad, límite, falta el juego base, no disponible, temporal, cuenta), y la columna Nota muestra el mensaje de Steam en el idioma de la app, palabra por palabra cuando Steam envía una página de error. Los paquetes que necesitan un juego base o tienen bloqueo regional se omiten al instante en vez de reintentarse.
 - **Registro más pequeño:** a partir de 10 MB el archivo de registro se renombra a `.1` (se guardan como máximo 3 archivos antiguos).
-- **Pruebas:** 16 pruebas nuevas (`test_claim_limits.py`), 226 en total.
+- **Límites del registro a tu elección (pestaña Registro):** dividir el registro en el tamaño que quieras o nunca, conservar cuantas partes antiguas quieras (0 = todas, la más antigua se borra primero). Un aviso explica que sin dividir no se borra nada automáticamente y solo «Vaciar archivo» libera espacio. «Vaciar archivo» ahora también borra las partes antiguas; el nivel de registro pasó de Ajustes a la pestaña Registro.
+- **Pruebas:** 21 pruebas nuevas (`test_claim_limits.py`), 231 en total.
 
 ## [3.0.2] – 2026-12-18
 

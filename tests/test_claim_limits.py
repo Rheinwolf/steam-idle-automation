@@ -181,5 +181,64 @@ class LogRotationTests(unittest.TestCase):
             self.assertLess(path.stat().st_size, 2048)
 
 
+# -- log size limits (v3.0.3, chosen in the Log tab) -------------------------
+def _fill_log(logger, path, rounds):
+    for _ in range(rounds):
+        path.write_text("x" * 2048, encoding="utf-8")
+        logger._rotate_checked = False
+        logger._rotate_if_needed()
+
+
+def test_log_rotation_keeps_only_n_parts(tmp_path):
+    from steam_idle.debug_log import DebugLogger
+    path = tmp_path / "steam_idle.log"
+    logger = DebugLogger(path=path, level="important")
+    logger.set_rotation(1, 2)
+    logger._rotate_bytes = 1024  # 1 KB for the test
+    _fill_log(logger, path, 5)
+    names = sorted(p.name for p in logger.part_paths())
+    assert names == ["steam_idle.log.1", "steam_idle.log.2"]
+
+
+def test_log_rotation_keep_zero_keeps_everything(tmp_path):
+    from steam_idle.debug_log import DebugLogger
+    path = tmp_path / "steam_idle.log"
+    logger = DebugLogger(path=path, level="important")
+    logger.set_rotation(1, 0)
+    logger._rotate_bytes = 1024
+    _fill_log(logger, path, 5)
+    assert len(logger.part_paths()) == 5
+
+
+def test_log_never_split_when_mb_zero(tmp_path):
+    from steam_idle.debug_log import DebugLogger
+    path = tmp_path / "steam_idle.log"
+    logger = DebugLogger(path=path, level="important")
+    logger.set_rotation(0, 3)
+    _fill_log(logger, path, 3)
+    assert logger.part_paths() == []
+
+
+def test_clear_file_removes_old_parts(tmp_path):
+    from steam_idle.debug_log import DebugLogger
+    path = tmp_path / "steam_idle.log"
+    logger = DebugLogger(path=path, level="off")
+    (tmp_path / "steam_idle.log.1").write_text("old", encoding="utf-8")
+    (tmp_path / "steam_idle.log.2").write_text("older", encoding="utf-8")
+    path.write_text("now", encoding="utf-8")
+    assert logger.clear_file()
+    assert logger.part_paths() == []
+    assert path.read_text(encoding="utf-8") == ""
+
+
+def test_log_limit_settings_are_clamped(tmp_path):
+    from steam_idle.config import Settings, load_settings, save_settings
+    assert (Settings().log_rotate_mb, Settings().log_keep_files) == (10, 3)
+    path = tmp_path / "config.json"
+    save_settings(Settings(log_rotate_mb=-5, log_keep_files=5000), path)
+    back = load_settings(path)
+    assert (back.log_rotate_mb, back.log_keep_files) == (0, 999)
+
+
 if __name__ == "__main__":
     unittest.main()

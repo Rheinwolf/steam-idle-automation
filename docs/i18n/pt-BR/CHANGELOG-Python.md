@@ -11,7 +11,8 @@ Os dois programas compartilham um mesmo número de versão e saem no mesmo relea
 - **O limite real da Steam:** cerca de 30 licenças gratuitas a cada 90 minutos, não 50 por hora. O app conta as próprias ativações (compartilhadas pelos dois programas) e pausa sozinho antes que a Steam recuse. Configurações: *Limite da Steam: máx. de ativações* e *por (min)*, 0 = desligado, livremente ajustável. Instalações novas começam com 30 / 90; instalações existentes mantêm 50 / 60 até você mudar.
 - **Todos os 84 códigos de resultado da Steam:** cada resposta é classificada primeiro pelo número (já possui, limite, falta o jogo base, indisponível, temporário, conta), e a coluna Observação mostra a mensagem da Steam no idioma do app – palavra por palavra quando a Steam envia uma página de erro. Pacotes que exigem um jogo base ou têm bloqueio regional são pulados na hora em vez de serem tentados de novo.
 - **Log menor:** acima de 10 MB o arquivo de log é renomeado para `.1` (no máximo 3 arquivos antigos são mantidos).
-- **Testes:** 16 testes novos (`test_claim_limits.py`), 226 no total.
+- **Limites do log à sua escolha (aba Log):** dividir o log em qualquer tamanho ou nunca, manter quantas partes antigas quiser (0 = todas, a mais antiga sai primeiro). Um aviso explica que sem dividir nada é apagado automaticamente e só "Limpar arquivo" libera espaço. "Limpar arquivo" agora também apaga as partes antigas; o nível de log saiu das Configurações para a aba Log.
+- **Testes:** 21 testes novos (`test_claim_limits.py`), 231 no total.
 
 ## [3.0.2] – 2026-12-18
 

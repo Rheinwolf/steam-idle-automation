@@ -31,6 +31,7 @@ from .config import (ACH_ORDER_MODES, ACH_ORDER_PROGRESS, ACH_ORDER_RANDOM, FREE
                      Settings, load_done, load_settings, normalize_achievements_order, parse_excluded,
                      save_done, save_settings)
 from .debug_log import (LOG_ALL, LOG_IMPORTANT, LOG_LEVELS, LOG_OFF, LVL_DEBUG, LVL_INFO, LVL_WARN,
+                        LOG_ROTATE_KEEP_MAX, LOG_ROTATE_MB_MAX, clamp_rotate_keep, clamp_rotate_mb,
                         dlog_debug, dlog_info, format_file_size, format_settings_summary,
                         get_logger, normalize_log_level)
 from .eta import (CONF_EXACT, EtaEstimate, EtaStats, estimate_achievements_eta, estimate_free_eta,
@@ -401,6 +402,7 @@ class App:
             app_version=__version__,
             storage_mode=self.storage_mode,
         )
+        self._dlog.set_rotation(self.settings.log_rotate_mb, self.settings.log_keep_files)
         self.t = Translator(self.settings.language)
         purchase_result.set_message_language(self.t.language)
         self.done = load_done()
@@ -1088,10 +1090,7 @@ class App:
         self.vars["debug_log_level"] = tk.StringVar(
             value=self._debug_labels.get(s.debug_log_level, self._debug_labels[LOG_IMPORTANT])
         )
-        debug_combo = ttk.Combobox(extras, values=list(self._debug_labels.values()), width=32,
-                                   textvariable=self.vars["debug_log_level"], state="readonly")
-        debug_combo.bind("<<ComboboxSelected>>", lambda *_: self._on_debug_level_changed())
-        field(extras, 5, "debug_log_level", debug_combo, t("hint_debug_log"))
+        # The log level and the size limits live in the Log tab since v3.0.3.
         self.vars["cleanup_steam_leftovers"] = tk.BooleanVar(value=s.cleanup_steam_leftovers)
         ttk.Checkbutton(extras, text=t("cleanup_steam_leftovers"), variable=self.vars["cleanup_steam_leftovers"]
                         ).grid(row=6, column=0, columnspan=3, sticky="w", pady=(6, 2))
@@ -1262,6 +1261,33 @@ class App:
                    command=self.on_clear_log_file).pack(side="right", padx=(5, 0))
         ttk.Button(bar2, text=t("log_clear_view"), style="Compact.TButton",
                    command=self.on_clear_log_view).pack(side="right")
+
+        bar3 = ttk.Frame(tab)
+        bar3.pack(fill="x", pady=(0, 2))
+        self.vars["log_split_on"] = tk.BooleanVar(value=self.settings.log_rotate_mb > 0)
+        ttk.Checkbutton(bar3, text=t("log_split_on"), variable=self.vars["log_split_on"],
+                        command=self._on_log_limits_changed).pack(side="left")
+        self.vars["log_rotate_mb"] = tk.StringVar(value=str(self.settings.log_rotate_mb or 10))
+        self.log_mb_spin = ttk.Spinbox(bar3, from_=1, to=LOG_ROTATE_MB_MAX, width=6,
+                                       textvariable=self.vars["log_rotate_mb"],
+                                       command=self._on_log_limits_changed)
+        self.log_mb_spin.pack(side="left", padx=(6, 2))
+        self.log_mb_spin.bind("<FocusOut>", lambda *_: self._on_log_limits_changed())
+        self.log_mb_spin.bind("<Return>", lambda *_: self._on_log_limits_changed())
+        ttk.Label(bar3, text="MB").pack(side="left")
+        ttk.Label(bar3, text=t("log_keep_files") + ":").pack(side="left", padx=(16, 6))
+        self.vars["log_keep_files"] = tk.StringVar(value=str(self.settings.log_keep_files))
+        self.log_keep_spin = ttk.Spinbox(bar3, from_=0, to=LOG_ROTATE_KEEP_MAX, width=5,
+                                         textvariable=self.vars["log_keep_files"],
+                                         command=self._on_log_limits_changed)
+        self.log_keep_spin.pack(side="left")
+        self.log_keep_spin.bind("<FocusOut>", lambda *_: self._on_log_limits_changed())
+        self.log_keep_spin.bind("<Return>", lambda *_: self._on_log_limits_changed())
+        ttk.Label(bar3, text=t("log_keep_files_unit"), style="Muted.TLabel").pack(side="left", padx=(6, 0))
+        self.log_limits_hint_var = tk.StringVar(value="")
+        ttk.Label(tab, textvariable=self.log_limits_hint_var, style="Muted.TLabel", anchor="w",
+                  wraplength=900, justify="left").pack(fill="x", pady=(0, 6))
+        self._refresh_log_limits_ui()
         self._update_log_file_info()
 
         log_frame = ttk.Frame(tab)
@@ -2523,6 +2549,48 @@ class App:
                 self.t("log_level_changed", level=self._debug_labels[new_level]),
             )
 
+    def _read_log_limits(self) -> tuple[int, int]:
+        split_on = bool(self.vars["log_split_on"].get())
+        try:
+            mb = clamp_rotate_mb(str(self.vars["log_rotate_mb"].get()).strip()) if split_on else 0
+        except (KeyError, ValueError):
+            mb = self.settings.log_rotate_mb
+        if split_on and mb <= 0:
+            mb = 1
+        try:
+            keep = clamp_rotate_keep(str(self.vars["log_keep_files"].get()).strip())
+        except (KeyError, ValueError):
+            keep = self.settings.log_keep_files
+        return mb, keep
+
+    def _refresh_log_limits_ui(self) -> None:
+        if not hasattr(self, "log_limits_hint_var"):
+            return
+        mb, keep = self._read_log_limits()
+        self.log_mb_spin.configure(state="normal" if mb > 0 else "disabled")
+        self.log_keep_spin.configure(state="normal" if mb > 0 else "disabled")
+        if mb <= 0:
+            text = self.t("log_limits_hint_never")
+        elif keep == 0:
+            text = self.t("log_limits_hint_keep_all", mb=mb)
+        else:
+            text = self.t("log_limits_hint", mb=mb, keep=keep, total=mb * (keep + 1))
+        self.log_limits_hint_var.set("💡 " + text)
+
+    def _on_log_limits_changed(self) -> None:
+        mb, keep = self._read_log_limits()
+        s = self.settings
+        if (mb, keep) != (s.log_rotate_mb, s.log_keep_files):
+            s.log_rotate_mb, s.log_keep_files = mb, keep
+            self._dlog.set_rotation(mb, keep)
+            dlog_info("log", f"Log limits changed: split at {mb} MB (0 = never), keep {keep} old parts (0 = all)")
+            try:
+                save_settings(s)
+            except OSError:
+                pass
+        self._refresh_log_limits_ui()
+        self._update_log_file_info()
+
     def _update_log_file_info(self) -> None:
         if not hasattr(self, "log_file_info_var"):
             return
@@ -2531,6 +2599,10 @@ class App:
             self.log_file_info_var.set(self.t("log_file_info_off", path=path_str))
         else:
             size_str = format_file_size(self._dlog.file_size())
+            parts = self._dlog.part_paths()
+            if parts:
+                size_str += " · " + self.t("log_file_parts", count=len(parts),
+                                           total=format_file_size(self._dlog.total_size()))
             self.log_file_info_var.set(self.t("log_file_info", path=path_str, size=size_str))
 
     def on_open_log_file(self) -> None:
@@ -2556,7 +2628,7 @@ class App:
 
     def on_clear_log_file(self) -> None:
         target = cfg.LOG_FILE
-        if not target.is_file() or self._dlog.file_size() == 0:
+        if (not target.is_file() or self._dlog.file_size() == 0) and not self._dlog.part_paths():
             messagebox.showinfo(self.t("title"), self.t("log_file_missing", path=str(target)))
             return
         if not messagebox.askyesno(self.t("title"), self.t("log_clear_file_confirm", path=str(target))):

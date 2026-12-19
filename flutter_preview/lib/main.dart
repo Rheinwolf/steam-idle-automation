@@ -236,6 +236,9 @@ class _PreviewShellState extends State<PreviewShell>
   DateTime? _freeClaimPauseUntil;
   String _debugLevel = DebugLogger.levelImportant;
   String _logFileSize = '0 B';
+  bool _logSplitOn = true;
+  final TextEditingController _logRotateMbCtrl = TextEditingController(text: '10');
+  final TextEditingController _logKeepCtrl = TextEditingController(text: '3');
   bool _cooldownProbeEnabled = true;
   int _cooldownProbeSeconds = 60;
   int _maxItemRejections = 3;
@@ -921,6 +924,8 @@ class _PreviewShellState extends State<PreviewShell>
     _freeBatchCtrl.dispose();
     _freeCooldownCtrl.dispose();
     _freeWindowLimitCtrl.dispose();
+    _logRotateMbCtrl.dispose();
+    _logKeepCtrl.dispose();
     _freeWindowMinCtrl.dispose();
     _freeProbeSecCtrl.dispose();
     _freeMaxRejCtrl.dispose();
@@ -1207,6 +1212,7 @@ class _PreviewShellState extends State<PreviewShell>
         userState.config.freeSessionId,
         userState.config.freeSteamLoginSecure,
       ]);
+      DebugLogger.instance.setRotation(userState.config.logRotateMb, userState.config.logKeepFiles);
       await DebugLogger.instance.configure(
         logFilePath:
             '${userState.config.dataDirPath}${Platform.pathSeparator}steam_idle.log',
@@ -1272,6 +1278,9 @@ class _PreviewShellState extends State<PreviewShell>
           _ambientEnabled = userState.config.uiAmbientEnabled;
           _debugLevel = DebugLogger.normalizeLevel(userState.config.debugLogLevel);
           _debugShowInWindow = userState.config.debugShowInWindow;
+          _logSplitOn = userState.config.logRotateMb > 0;
+          _logRotateMbCtrl.text = '${userState.config.logRotateMb > 0 ? userState.config.logRotateMb : 10}';
+          _logKeepCtrl.text = '${userState.config.logKeepFiles}';
           _coverCacheMode = userState.config.coverCacheMode;
           final (ptrMode, ptrCustom) = ConfigStore.loadStorageChoice();
           _storageMode = ptrMode;
@@ -4622,6 +4631,8 @@ class _PreviewShellState extends State<PreviewShell>
       'cover_cache_mode': _coverCacheMode,
       'debug_log_level': _debugLevel,
       'debug_show_in_window': _debugShowInWindow,
+      'log_rotate_mb': _logLimits().$1,
+      'log_keep_files': _logLimits().$2,
       'ui_theme': widget.preset.name,
       'ui_osd_safe': _osdSafeMode,
       'ui_osd_sidebar_pad': _osdSidebarTopPad,
@@ -4719,6 +4730,94 @@ class _PreviewShellState extends State<PreviewShell>
           ],
         ),
       ),
+    );
+  }
+
+  /// (MB, kept parts) as chosen in the Log tab. MB 0 = never split, parts 0 = keep all.
+  (int, int) _logLimits() {
+    var mb = (int.tryParse(_logRotateMbCtrl.text.trim()) ?? 10).clamp(0, 10000);
+    if (!_logSplitOn) {
+      mb = 0;
+    } else if (mb <= 0) {
+      mb = 1;
+    }
+    final keep = (int.tryParse(_logKeepCtrl.text.trim()) ?? 3).clamp(0, 999);
+    return (mb, keep);
+  }
+
+  void _applyLogLimits() {
+    final (mb, keep) = _logLimits();
+    DebugLogger.instance.setRotation(mb, keep);
+    DebugLogger.instance.info('log', 'Log limits changed: split at $mb MB (0 = never), keep $keep old parts (0 = all)');
+    _saveUiPref({'log_rotate_mb': mb, 'log_keep_files': keep});
+    setState(() {});
+  }
+
+  String _logLimitsHint() {
+    final (mb, keep) = _logLimits();
+    if (mb <= 0) {
+      return tr('Der Log wird nie geteilt. Deshalb wird auch nichts automatisch gelöscht, und die Datei wächst immer weiter. Platz schaffst du nur, indem du den gesamten Log mit "Datei leeren" löschst.');
+    }
+    if (keep == 0) {
+      return tr('Bei {0} MB beginnt ein neuer Teil, aber es wird nie ein Teil gelöscht: Der Log wächst immer weiter. Alte Teile musst du selbst löschen oder mit "Datei leeren".', [mb]);
+    }
+    return tr('Bei {0} MB wird der Log zu steam_idle.log.1 und eine neue Datei beginnt. Höchstens {1} alte Teile bleiben, der älteste wird automatisch gelöscht. So belegt der Log nie mehr als etwa {2} MB.', [mb, keep, mb * (keep + 1)]);
+  }
+
+  Widget _buildLogLimitsRow(AppPalette p) {
+    final parts = DebugLogger.instance.partFiles();
+    final (mb, _) = _logLimits();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            _miniToggleChip(p, tr('Log-Datei teilen bei'), _logSplitOn, (v) {
+              _logSplitOn = v;
+              _applyLogLimits();
+            }),
+            SizedBox(
+              width: 70,
+              child: TextField(
+                controller: _logRotateMbCtrl,
+                enabled: mb > 0,
+                keyboardType: TextInputType.number,
+                style: TextStyle(color: p.text, fontSize: 12.5),
+                decoration: const InputDecoration(suffixText: 'MB', isDense: true),
+                onSubmitted: (_) => _applyLogLimits(),
+                onEditingComplete: _applyLogLimits,
+                onTapOutside: (_) => _applyLogLimits(),
+              ),
+            ),
+            Text(tr('alte Teile behalten:'), style: TextStyle(color: p.muted, fontSize: 12)),
+            SizedBox(
+              width: 60,
+              child: TextField(
+                controller: _logKeepCtrl,
+                enabled: mb > 0,
+                keyboardType: TextInputType.number,
+                style: TextStyle(color: p.text, fontSize: 12.5),
+                decoration: const InputDecoration(isDense: true),
+                onSubmitted: (_) => _applyLogLimits(),
+                onEditingComplete: _applyLogLimits,
+                onTapOutside: (_) => _applyLogLimits(),
+              ),
+            ),
+            Text(tr('(0 = alle behalten, der älteste Teil wird zuerst gelöscht)'),
+                style: TextStyle(color: p.muted, fontSize: 11.5)),
+            if (parts.isNotEmpty)
+              Text(
+                tr('{0} alte Teile, zusammen {1}', [parts.length, DebugLogger.formatBytes(DebugLogger.instance.totalBytes())]),
+                style: TextStyle(color: p.muted, fontSize: 11.5),
+              ),
+          ],
+        ),
+        const SizedBox(height: 4),
+        Text('💡 ${_logLimitsHint()}', style: TextStyle(color: p.muted, fontSize: 11.5)),
+      ],
     );
   }
 
@@ -4844,6 +4943,8 @@ class _PreviewShellState extends State<PreviewShell>
               ),
             ],
           ),
+          const SizedBox(height: 8),
+          _buildLogLimitsRow(p),
           const SizedBox(height: 10),
           Expanded(
             child: Container(
@@ -5638,56 +5739,11 @@ class _PreviewShellState extends State<PreviewShell>
             ),
           ]),
 
-          // Card 7: Continuous 3-Level Debug Logging
+          // Card 7: the log level and size limits live in the Log tab since v3.0.3.
           _settingsCard(p, tr('🧾 Debug-Log-Datei (steam_idle.log)'), [
             Text(
-              tr('Fortlaufende Log-Datei mit Leerzeilen-Trenner bei jedem Neustart & automatischer Geheimnis-Schwärzung (Größe: {0}).', [_logFileSize]),
+              tr('Log-Stufe, Teilen ab einer Größe und wie viele alte Teile bleiben stellst du jetzt direkt im Reiter "Live-Log" ein (Größe: {0}).', [_logFileSize]),
               style: TextStyle(color: p.muted, fontSize: 11.5),
-            ),
-            const SizedBox(height: 8),
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              crossAxisAlignment: WrapCrossAlignment.center,
-              children: [
-                for (final entry in [
-                  (DebugLogger.levelOff, tr('Aus')),
-                  (DebugLogger.levelImportant, tr('Wichtig (Standard)')),
-                  (DebugLogger.levelAll, tr('Alles (Komplett-Debug)')),
-                ])
-                  InkWell(
-                    borderRadius: BorderRadius.circular(10),
-                    onTap: () {
-                      setState(() => _debugLevel = entry.$1);
-                      DebugLogger.instance.setLevel(entry.$1);
-                      _saveUiPref({'debug_log_level': entry.$1});
-                    },
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                      decoration: BoxDecoration(
-                        color: _debugLevel == entry.$1 ? p.accent.withValues(alpha: 0.2) : p.surface,
-                        borderRadius: BorderRadius.circular(10),
-                        border: Border.all(color: _debugLevel == entry.$1 ? p.accent : p.cardBorder),
-                      ),
-                      child: Text(entry.$2, style: TextStyle(color: _debugLevel == entry.$1 ? p.accent : p.muted, fontSize: 11.5, fontWeight: FontWeight.w700)),
-                    ),
-                  ),
-                _miniToggleChip(
-                  p,
-                  tr('DEBUG live im Log-Tab anzeigen'),
-                  _debugShowInWindow,
-                  (v) {
-                    setState(() {
-                      _debugShowInWindow = v;
-                      DebugLogger.instance.showDebugInWindow = v;
-                      _logs
-                        ..clear()
-                        ..addAll(DebugLogger.instance.visibleLines);
-                    });
-                    _saveUiPref({'debug_show_in_window': v});
-                  },
-                ),
-              ],
             ),
           ]),
         ],

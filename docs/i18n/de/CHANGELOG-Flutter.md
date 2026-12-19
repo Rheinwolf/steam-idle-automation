@@ -11,7 +11,8 @@ Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Releas
 - **Steams echtes Limit:** etwa 30 Gratis-Lizenzen pro 90 Minuten, nicht 50 pro Stunde. Die App zählt ihre Aktivierungen selbst mit (gemeinsam für beide Programme) und pausiert von sich aus, bevor Steam ablehnt. Einstellungen: *Steam-Limit: max. Aktivierungen* und *pro (Min.)*, 0 = aus, frei einstellbar. Neuinstallationen starten mit 30 / 90; bestehende Installationen behalten 50 / 60, bis du es änderst.
 - **Alle 84 Steam-Ergebniscodes:** jede Antwort wird zuerst nach ihrer Nummer einsortiert (im Besitz, Limit, Basisspiel fehlt, nicht erhältlich, vorübergehend, Account), und die Hinweis-Spalte zeigt Steams Meldung in der App-Sprache – wortwörtlich, wenn Steam eine Fehlerseite schickt. Pakete, die ein Basisspiel brauchen oder regionsgesperrt sind, werden sofort übersprungen statt wiederholt.
 - **Kleineres Protokoll:** ab 10 MB wird die Logdatei in `.1` umbenannt (höchstens 3 alte Dateien bleiben).
-- **Tests:** 8 neue Tests (`claim_limits_test.dart`), insgesamt 75.
+- **Log-Grenzen frei wählbar (Reiter Log):** Log bei beliebiger Größe teilen oder nie, beliebig viele alte Teile behalten (0 = alle, der älteste geht zuerst). Ein Hinweis erklärt, dass ohne Teilen nichts automatisch gelöscht wird und nur „Datei leeren“ Platz schafft. „Datei leeren“ löscht jetzt auch die alten Teile; die Log-Stufe ist aus den Einstellungen in den Log-Reiter gewandert.
+- **Tests:** 9 neue Tests (`claim_limits_test.dart`), insgesamt 76.
 
 ## [3.0.2] – 2026-12-18
 
