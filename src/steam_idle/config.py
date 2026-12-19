@@ -351,6 +351,7 @@ class Settings:
     free_precheck: bool = True             # skip packages Steam would refuse (base game missing, no store page)
     free_skip_ignored: bool = True         # leave out apps on the Steam ignore list
     free_only_wishlist: bool = False       # only claim apps on the Steam wishlist
+    free_only_promos: bool = False         # only limited-time giveaways (-100 %), no free-to-play
     free_batch_size: int = 0        # 0 = run continuously until Steam's activation limit; 1–50 = pause/pipeline checkpoint
     free_cooldown_minutes: int = 91
     # Own activation counter (rolling window). New installs: 30 per 90 minutes (Steam's real limit).

@@ -509,4 +509,7 @@ const Map<String, String> enTexts = {
   'Die Handy-App prüft diesen Fingerabdruck (er steckt im QR-Code), so kann sich niemand als dieser PC ausgeben. Gekoppelte Handys übernehmen ein neues Zertifikat von selbst. Ein Browser warnt einmal pro Zertifikat, weil der PC es selbst gemacht hat – das ist normal. „Neuer Code“ meldet alle Handys ab.': 'The phone app checks this fingerprint (it is part of the QR code), so nobody can pretend to be this PC. Paired phones take a new certificate over by themselves. A browser shows a warning once per certificate because the PC made it itself – that is expected. "New code" signs out every phone.',
   'Neues Zertifikat für die Handy-Fernbedienung (Fingerabdruck {0}).': 'New certificate for the phone remote (fingerprint {0}).',
   'Verschlüsselung ließ sich nicht starten ({0}) – die Fernbedienung läuft ohne.': 'Encryption could not start ({0}) – the remote runs without it.',
+  'Nur Gratis-Aktionen (−100 %)': 'Only giveaways (−100 %)',
+  'Demo – Demos sind ausgeschaltet': 'Demo – demos are switched off',
+  'Dauerhaft kostenlos (Free to Play), keine zeitlich begrenzte Gratis-Aktion': 'Always free (free to play), not a limited-time giveaway',
 };

@@ -4,6 +4,13 @@
 
 Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Release. Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [3.0.9] – 2026-12-19
+
+### Neu – Free Packages: nur Gratis-Aktionen, Demos wirklich aus
+- **Nur Gratis-Aktionen (−100 %):** Ein neuer Filter lässt Spiele weg, die sowieso immer kostenlos sind (Free to Play), und behält nur zeitlich begrenzte Gratis-Aktionen – die, die du nach dem Aktivieren für immer behältst. Die App fragt dafür direkt vor dem Aktivieren im Steam Store nach (Antworten eine Woche gespeichert in `appdetails_cache.json`).
+- **Demos wirklich aus:** Ist *Demos* ausgeschaltet, werden Demos, die durch Steams Suche rutschen, jetzt auch an ihren Store-Daten erkannt und weggelassen. Beide Filter blenden Pakete nur aus und speichern nichts als übersprungen; abschalten bringt alles zurück.
+- **Tests:** 5 neue Tests (`test_cost_filter.py`), insgesamt 264.
+
 ## [3.0.7] – 2026-12-19
 
 ### Sicherheit – Steam-Login-Cookies in der Windows-Anmeldeinformationsverwaltung

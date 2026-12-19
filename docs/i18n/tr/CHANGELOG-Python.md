@@ -4,6 +4,13 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [3.0.9] – 2026-12-19
+
+### Eklendi – Free Packages: yalnızca ücretsiz kampanyalar, demolar gerçekten kapalı
+- **Yalnızca ücretsiz kampanyalar (−100 %):** yeni bir filtre zaten her zaman ücretsiz olan oyunları (free to play) dışarıda bırakır ve yalnızca süreli ücretsiz kampanyaları tutar – etkinleştirdikten sonra sonsuza kadar sende kalanları. Uygulama etkinleştirmeden hemen önce Steam Store'a sorar (yanıtlar bir hafta `appdetails_cache.json` içinde saklanır).
+- **Demolar gerçekten kapalı:** *Demolar* kapalıyken Steam aramasından sızan demolar artık mağaza verilerinden tanınıp onlar da dışarıda bırakılır. İki filtre de yalnızca paketleri gizler, hiçbir şeyi atlanmış olarak kaydetmez; kapatınca her şey geri gelir.
+- **Testler:** 5 yeni test (`test_cost_filter.py`), toplam 264.
+
 ## [3.0.7] – 2026-12-19
 
 ### Güvenlik – Steam oturum çerezleri Windows Kimlik Bilgileri Yöneticisi'nde
