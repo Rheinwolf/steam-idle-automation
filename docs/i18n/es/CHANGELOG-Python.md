@@ -4,14 +4,21 @@
 
 Ambos programas comparten un mismo número de versión y se publican juntos. Una versión que falta aquí no contiene cambios en este programa.
 
-## [3.1.3] – 2026-12-19
+## [3.1.4] – 2026-12-19
 
 ### Seguridad – Control remoto móvil cifrado
 - **HTTPS con certificado propio del PC:** el control remoto móvil ahora va cifrado (TLS). El programa crea su propio certificado al primer inicio; ambos programas lo comparten (`remote_tls_cert.pem` junto a `config.json`).
 - **Pinning:** el código QR lleva la huella del certificado. La app solo acepta ese certificado, así nadie en la misma Wi-Fi puede escuchar ni hacerse pasar por tu PC. *Ajustes → Control remoto móvil* muestra la huella.
 - **Nuevo certificado – tú decides:** *nunca*, *en cada inicio* (predeterminado) o *cada X días/semanas*. Los móviles emparejados adoptan el nuevo solos, protegidos por un secreto del QR – sin volver a escanear.
 - **Navegador:** el control web avisa una vez por certificado (autofirmado); es normal. El cifrado se puede desactivar.
-- **Pruebas:** 11 pruebas nuevas, 289 en total.
+- **Pruebas:** 11 pruebas nuevas, 295 en total.
+
+## [3.1.3] – 2026-12-19
+
+### Añadido – Limpiar licencias gratuitas
+- **Limpiar licencias gratuitas:** un botón nuevo *Limpiar licencias gratuitas …* en la pestaña Free Packages muestra las licencias gratuitas de tu cuenta de Steam que Steam permite quitar – la misma lista que Steam › Cuenta › Licencias – con búsqueda y un filtro *solo las que reclamó esta aplicación*.
+- Marca filas, confirma y se quitan una a una con una pausa breve. Nada se quita por sí solo. Los paquetes quitados no vuelven a ser reclamados por Free Packages ni por el vigilante; recuperar uno solo es posible mientras siga siendo gratis.
+- **Pruebas:** 6 pruebas nuevas (`test_license_cleanup.py`), 289 en total.
 
 ## [3.1.2] – 2026-12-19
 

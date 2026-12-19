@@ -74,7 +74,7 @@ Dostajesz przegląd z postępem i pozostałym czasem, start/stop dla ⏱ Czasu g
 
 - **Poza domem:** zainstaluj [Tailscale](https://tailscale.com/) na PC i telefonie i użyj adresu oznaczonego *Tailscale* (100.x.x.x).
 - **Bezpieczeństwo:** domyślnie wyłączony. Każde żądanie wymaga kodu parowania, 10 błędnych kodów blokuje adres na minutę, *Nowy kod* rozłącza wszystkie telefony. Osiągnięcia startują dopiero po potwierdzeniu na telefonie.
-- **Szyfrowanie (nowość w 3.1.3):** połączenie to HTTPS z certyfikatem tworzonym przez PC; aplikacja sprawdza jego odcisk z kodu QR, więc nikt po drodze nie podsłucha ani nie podszyje się pod PC. *Nowy certyfikat*: *nigdy*, *przy każdym uruchomieniu* lub *co X dni/tygodni* – sparowane telefony przejmują go same. Przeglądarka ostrzega raz na certyfikat (samopodpisany); to normalne.
+- **Szyfrowanie (nowość w 3.1.4):** połączenie to HTTPS z certyfikatem tworzonym przez PC; aplikacja sprawdza jego odcisk z kodu QR, więc nikt po drodze nie podsłucha ani nie podszyje się pod PC. *Nowy certyfikat*: *nigdy*, *przy każdym uruchomieniu* lub *co X dni/tygodni* – sparowane telefony przejmują go same. Przeglądarka ostrzega raz na certyfikat (samopodpisany); to normalne.
 - **Programiści:** API dla przyszłej natywnej aplikacji opisano w [docs/REMOTE_API.md](../../REMOTE_API.md).
 
 ### 📱 Aplikacja na telefon z Androidem i iPhone (nowość w 3.0.8)

@@ -71,7 +71,7 @@ from .scheduler import (MODE_ACHIEVEMENTS, MODE_IDLE, SKIP_DONE, SKIP_EXCLUDED, 
 from .steam_login import capture_steam_login, clear_login_profile, refresh_steam_cookies_headless
 from .steamworks import SteamworksError, find_dll
 from .virtual_table import VirtualTable
-from . import free_watch, purchase_result, qrcodegen, refund_guard, remote_server, remote_tls, updater
+from . import free_watch, license_cleanup, purchase_result, qrcodegen, refund_guard, remote_server, remote_tls, updater
 
 # Emergency brake for silent session renewals inside the Free Packages pipeline
 RENEW_BRAKE_MAX = 3
@@ -923,6 +923,8 @@ class App:
             self._free_tab_buttons[tab] = btn
         ttk.Button(view_row, text=t("free_skipped_retry_rejected"), style="Compact.TButton",
                    command=self.on_free_retry_rejected).pack(side="left", padx=(10, 0))
+        ttk.Button(view_row, text=t("lic_open"), style="Compact.TButton",
+                   command=self._open_license_cleanup).pack(side="left", padx=(6, 0))
         self._free_view_sort_map = {key: t(f"free_view_sort_{key}") for key in VIEW_SORTS}
         self.vars["free_sort_by"] = tk.StringVar(
             value=self._free_view_sort_map[normalize_view_sort(s.free_sort_by)]
@@ -4430,6 +4432,127 @@ class App:
             pass
         self._update_free_filter_summary()
         self._render_free_table(force=True)
+
+    # -- Clean up free licenses (#14) ----------------------------------------
+    def _open_license_cleanup(self) -> None:
+        """Window listing the account's free licenses; removes only what the person picks."""
+        t = self.t
+        self._sync_free_vars_to_settings()
+        s = self.settings
+        session = SteamWebSession(s.free_sessionid, s.free_steam_login_secure)
+        if not session.is_configured:
+            messagebox.showwarning(t("title"), t("free_need_cookies"))
+            return
+        win = tk.Toplevel(self.root)
+        win.title(t("lic_title"))
+        win.geometry("860x560")
+        win.transient(self.root)
+        frame = ttk.Frame(win, padding=10)
+        frame.pack(fill="both", expand=True)
+        ttk.Label(frame, text=t("lic_hint"), style="Muted.TLabel", wraplength=820,
+                  justify="left").pack(anchor="w", pady=(0, 6))
+        top = ttk.Frame(frame)
+        top.pack(fill="x", pady=(0, 6))
+        search = tk.StringVar(value="")
+        only_claimed = tk.BooleanVar(value=True)
+        ttk.Label(top, text=t("free_search_term")).pack(side="left")
+        ttk.Entry(top, textvariable=search, width=28).pack(side="left", padx=(4, 10))
+        ttk.Checkbutton(top, text=t("lic_only_claimed"), variable=only_claimed,
+                        command=lambda: fill()).pack(side="left")
+        cols = ("name", "packageid", "acquired", "app")
+        tree = ttk.Treeview(frame, columns=cols, show="headings", selectmode="extended")
+        for col, width in zip(cols, (440, 100, 130, 120)):
+            tree.heading(col, text=t(f"lic_col_{col}"))
+            tree.column(col, width=width, anchor="w" if col == "name" else "center")
+        tree.pack(fill="both", expand=True)
+        status = tk.StringVar(value=t("lic_loading"))
+        ttk.Label(frame, textvariable=status, style="Muted.TLabel").pack(anchor="w", pady=(6, 0))
+        buttons = ttk.Frame(frame)
+        buttons.pack(fill="x", pady=(6, 0))
+        state = {"all": [], "busy": False}
+
+        def fill() -> None:
+            tree.delete(*tree.get_children())
+            shown = license_cleanup.filter_licenses(state["all"], search.get(), only_claimed.get())
+            for lic in shown:
+                tree.insert("", "end", iid=str(lic.packageid), values=(
+                    lic.name, lic.packageid, lic.acquired, "✓" if lic.claimed_by_app else ""))
+            if not state["busy"]:
+                status.set(t("lic_count", shown=len(shown), total=len(state["all"])))
+
+        search.trace_add("write", lambda *_: fill())
+
+        def load() -> None:
+            state["busy"] = True
+            status.set(t("lic_loading"))
+
+            def work() -> None:
+                try:
+                    lics = license_cleanup.fetch_free_licenses(session)
+                    err = None if lics is not None else t("free_auth_failed")
+                except Exception as exc:  # network errors are shown in the window
+                    lics, err = None, str(exc)
+                with self._claimed_lock:
+                    hist = load_claimed(cfg.CLAIMED_FREE_FILE)
+
+                def done() -> None:
+                    if not win.winfo_exists():
+                        return
+                    state["busy"] = False
+                    if lics is None:
+                        status.set(t("lic_error", error=err))
+                        return
+                    state["all"] = license_cleanup.mark_claimed(lics, hist.subids)
+                    fill()
+                self.events.put(("call", done))
+            threading.Thread(target=work, daemon=True).start()
+
+        def remove_selected() -> None:
+            if state["busy"]:
+                return
+            picked = [lic for lic in state["all"] if str(lic.packageid) in set(tree.selection())]
+            if not picked:
+                messagebox.showinfo(t("title"), t("lic_pick_first"), parent=win)
+                return
+            names = "\n".join(f"• {lic.name}" for lic in picked[:12])
+            if len(picked) > 12:
+                names += "\n…"
+            if not messagebox.askyesno(t("title"), t("lic_confirm", n=len(picked), names=names), parent=win):
+                return
+            state["busy"] = True
+
+            def work() -> None:
+                removed: list[int] = []
+                for i, lic in enumerate(picked, 1):
+                    self.events.put(("call", lambda i=i, lic=lic: status.set(
+                        t("lic_removing", i=i, n=len(picked), name=lic.name))))
+                    result, detail = license_cleanup.remove_free_license(lic.packageid, session)
+                    if result == license_cleanup.REMOVE_OK:
+                        removed.append(lic.packageid)
+                        self.log(t("lic_removed_one", name=lic.name, id=lic.packageid))
+                    else:
+                        self.log(t("lic_failed_one", name=lic.name, id=lic.packageid, detail=detail))
+                        if result == license_cleanup.REMOVE_AUTH:
+                            break
+                    if i < len(picked):
+                        time.sleep(license_cleanup.REMOVE_DELAY_SECONDS)
+
+                def done() -> None:
+                    state["busy"] = False
+                    state["all"] = [lic for lic in state["all"] if lic.packageid not in removed]
+                    msg = t("lic_done", removed=len(removed), n=len(picked))
+                    self._append(msg)
+                    self._invalidate_owned_cache()
+                    if win.winfo_exists():
+                        fill()
+                        status.set(msg)
+                self.events.put(("call", done))
+            threading.Thread(target=work, daemon=True).start()
+
+        ttk.Button(buttons, text=t("lic_remove"), command=remove_selected).pack(side="left")
+        ttk.Button(buttons, text=t("lic_reload"), command=load).pack(side="left", padx=(6, 0))
+        ttk.Button(buttons, text=t("free_skipped_close"), command=win.destroy).pack(side="right")
+        load()
 
     # -- Watcher mode for giveaways (#13) -------------------------------------
     def _on_free_watch_changed(self) -> None:

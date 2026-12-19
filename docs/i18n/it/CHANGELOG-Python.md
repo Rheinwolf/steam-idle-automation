@@ -4,14 +4,21 @@
 
 Entrambi i programmi condividono lo stesso numero di versione e vengono pubblicati insieme. Una versione assente qui non contiene modifiche a questo programma.
 
-## [3.1.3] – 2026-12-19
+## [3.1.4] – 2026-12-19
 
 ### Sicurezza – Telecomando da telefono cifrato
 - **HTTPS con certificato del PC:** il telecomando da telefono ora è cifrato (TLS). Il programma crea il proprio certificato al primo avvio; entrambi i programmi lo condividono (`remote_tls_cert.pem` accanto a `config.json`).
 - **Pinning:** il codice QR contiene l'impronta del certificato. L'app accetta solo quel certificato, quindi nessuno sulla stessa Wi-Fi può ascoltare o fingersi il tuo PC. *Impostazioni → Telecomando da telefono* mostra l'impronta.
 - **Nuovo certificato – scegli tu:** *mai*, *a ogni avvio* (predefinito) o *ogni X giorni/settimane*. I telefoni associati adottano quello nuovo da soli, protetti da un segreto del QR – senza nuova scansione.
 - **Browser:** il telecomando web avvisa una volta per certificato (autofirmato); è normale. La cifratura si può disattivare.
-- **Test:** 11 nuovi test, 289 in totale.
+- **Test:** 11 nuovi test, 295 in totale.
+
+## [3.1.3] – 2026-12-19
+
+### Aggiunto – Pulizia delle licenze gratuite
+- **Pulisci licenze gratuite:** un nuovo pulsante *Pulisci licenze gratuite …* nella scheda Free Packages elenca le licenze gratuite del tuo account Steam che Steam permette di rimuovere – la stessa lista di Steam › Account › Licenze – con ricerca e il filtro *solo quelle riscattate da questa app*.
+- Seleziona le righe, conferma, e vengono rimosse una alla volta con una breve pausa. Niente viene rimosso da solo. I pacchetti rimossi non vengono più riscattati da Free Packages né dalla sentinella; riaverne uno è possibile solo finché è ancora gratis.
+- **Test:** 6 nuovi test (`test_license_cleanup.py`), 289 in totale.
 
 ## [3.1.2] – 2026-12-19
 

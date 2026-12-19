@@ -79,7 +79,7 @@ Du bekommst die Übersicht mit Fortschritt und Restzeit, Start/Stopp für ⏱ Sp
 
 - **Unterwegs:** [Tailscale](https://tailscale.com/) auf PC und Handy installieren und die mit *Tailscale* markierte Adresse (100.x.x.x) nehmen.
 - **Sicherheit:** standardmäßig aus. Jede Anfrage braucht den Kopplungscode, 10 falsche Codes sperren die Adresse für eine Minute, *Neuer Code* trennt alle Handys. Achievements starten erst nach einer Bestätigung am Handy.
-- **Verschlüsselung (neu in 3.1.3):** Die Verbindung ist HTTPS mit einem Zertifikat, das der PC selbst erstellt; die Handy-App prüft dessen Fingerabdruck aus dem QR-Code, also kann niemand dazwischen mitlesen oder sich als PC ausgeben. *Neues Zertifikat*: *nie*, *bei jedem Programmstart* oder *alle X Tage/Wochen* – gekoppelte Handys übernehmen es selbst. Ein Browser warnt einmal pro Zertifikat (selbst erstellt); das ist normal.
+- **Verschlüsselung (neu in 3.1.4):** Die Verbindung ist HTTPS mit einem Zertifikat, das der PC selbst erstellt; die Handy-App prüft dessen Fingerabdruck aus dem QR-Code, also kann niemand dazwischen mitlesen oder sich als PC ausgeben. *Neues Zertifikat*: *nie*, *bei jedem Programmstart* oder *alle X Tage/Wochen* – gekoppelte Handys übernehmen es selbst. Ein Browser warnt einmal pro Zertifikat (selbst erstellt); das ist normal.
 - **Entwickler:** Die API für eine spätere native App steht in [docs/REMOTE_API.md](../../REMOTE_API.md).
 
 ### 📱 Handy-App für Android und iPhone (neu in 3.0.8)

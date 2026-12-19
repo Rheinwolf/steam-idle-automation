@@ -74,7 +74,7 @@ Vous obtenez la vue d'ensemble avec progression et temps restant, démarrer/arr�
 
 - **En déplacement :** installez [Tailscale](https://tailscale.com/) sur le PC et le téléphone et utilisez l'adresse marquée *Tailscale* (100.x.x.x).
 - **Sécurité :** désactivé par défaut. Chaque requête exige le code d'appairage, 10 codes faux bloquent l'adresse pendant une minute, *Nouveau code* déconnecte tous les téléphones. Les succès ne démarrent qu'après confirmation sur le téléphone.
-- **Chiffrement (nouveau en 3.1.3) :** la connexion passe en HTTPS avec un certificat créé par le PC ; l'app vérifie son empreinte depuis le QR code, personne ne peut donc écouter ni se faire passer pour le PC. *Nouveau certificat* : *jamais*, *à chaque démarrage* ou *tous les X jours/semaines* – les téléphones appairés le reprennent seuls. Un navigateur avertit une fois par certificat (auto-signé) ; c'est normal.
+- **Chiffrement (nouveau en 3.1.4) :** la connexion passe en HTTPS avec un certificat créé par le PC ; l'app vérifie son empreinte depuis le QR code, personne ne peut donc écouter ni se faire passer pour le PC. *Nouveau certificat* : *jamais*, *à chaque démarrage* ou *tous les X jours/semaines* – les téléphones appairés le reprennent seuls. Un navigateur avertit une fois par certificat (auto-signé) ; c'est normal.
 - **Développeurs :** l'API pour une future app native est décrite dans [docs/REMOTE_API.md](../../REMOTE_API.md).
 
 ### 📱 Application mobile pour Android et iPhone (nouveau en 3.0.8)

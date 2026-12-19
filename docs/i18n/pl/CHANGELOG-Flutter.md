@@ -4,14 +4,21 @@
 
 Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
-## [3.1.3] – 2026-12-19
+## [3.1.4] – 2026-12-19
 
 ### Bezpieczeństwo – Szyfrowany pilot w telefonie
 - **HTTPS z własnym certyfikatem PC:** pilot w telefonie działa teraz szyfrowanie (TLS). Program tworzy własny certyfikat przy pierwszym uruchomieniu; oba programy go współdzielą (`remote_tls_cert.pem` obok `config.json`).
 - **Pinning:** kod QR zawiera odcisk certyfikatu. Aplikacja akceptuje tylko ten certyfikat, więc nikt w tej samej sieci Wi-Fi nie podsłucha ani nie podszyje się pod Twój PC. *Ustawienia → Pilot w telefonie* pokazuje odcisk.
 - **Nowy certyfikat – Ty decydujesz:** *nigdy*, *przy każdym uruchomieniu* (domyślnie) lub *co X dni/tygodni*. Sparowane telefony same przejmują nowy, zabezpieczone sekretem z kodu QR – bez ponownego skanowania.
 - **Przeglądarka:** pilot webowy ostrzega raz na certyfikat (samopodpisany); to normalne. Szyfrowanie można wyłączyć.
-- **Testy:** 8 nowych testów, łącznie 108.
+- **Testy:** 8 nowych testów, łącznie 112.
+
+## [3.1.3] – 2026-12-19
+
+### Dodano – Porządkowanie darmowych licencji
+- **Porządkuj darmowe licencje:** nowy przycisk *Porządkuj darmowe licencje …* w karcie Free Packages pokazuje darmowe licencje na twoim koncie Steam, które Steam pozwala usunąć – tę samą listę co Steam › Konto › Licencje – z wyszukiwaniem i filtrem *tylko odebrane przez tę aplikację*.
+- Zaznacz wiersze, potwierdź, a zostaną usunięte po kolei z krótką przerwą. Nic nie jest usuwane samo. Usuniętych pakietów nie odbierze ponownie ani Free Packages, ani strażnik; odzyskać pakiet można tylko, dopóki jest darmowy.
+- **Testy:** 4 nowych testów (`license_cleanup_test.dart`), łącznie 104.
 
 ## [3.1.2] – 2026-12-19
 
