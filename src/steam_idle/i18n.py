@@ -287,6 +287,16 @@ TEXTS = {
         "busy": "A run is already in progress.",
         "save": "Settings saved.",
         "check_updates": "Check for a newer version of this app on start (only the Python/Tkinter edition)",
+        "refund_guard": "Refund protection: do not idle games that are still refundable",
+        "refund_guard_days": "days in the library",
+        "refund_guard_hours": "hours played",
+        "refund_guard_hint": ("Steam refunds a game bought less than 14 days ago with less than 2 hours played. "
+                              "Idling would quietly use up that right, so such games wait until the time is over. "
+                              "Steam does not tell apps the purchase date, so the app counts from the day it first "
+                              "saw the game in your library (the first scan counts everything as old). Free licenses, "
+                              "tools and extra AppIDs are never held back. Starting one game by hand still works."),
+        "refund_held": ("Refund protection: {count} game(s) wait (less than {hours} h played, in the library for less "
+                        "than {days} days): {names}"),
         "remote_group": "📱 Phone remote (iPhone & Android)",
         "remote_intro": "Control Playtime, Achievements and Free Packages from your phone. This PC serves the remote page: open it in Safari on the iPhone and choose \"Add to Home Screen\". On the go it works with the free Tailscale app on PC and phone.",
         "remote_enable": "Turn on the phone remote",
@@ -865,6 +875,17 @@ TEXTS = {
         "busy": "Es läuft bereits ein Durchgang.",
         "save": "Einstellungen gespeichert.",
         "check_updates": "Beim Start nach einer neuen Version dieser App suchen (nur die Python/Tkinter-Version)",
+        "refund_guard": "Refund-Schutz: Spiele, die man noch zurückgeben kann, nicht idlen",
+        "refund_guard_days": "Tage in der Bibliothek",
+        "refund_guard_hours": "Stunden gespielt",
+        "refund_guard_hint": ("Steam erstattet ein Spiel, das vor weniger als 14 Tagen gekauft und weniger als "
+                              "2 Stunden gespielt wurde. Idlen würde dieses Recht still aufbrauchen, deshalb warten "
+                              "solche Spiele, bis die Frist vorbei ist. Steam verrät Apps das Kaufdatum nicht, also "
+                              "zählt die App ab dem Tag, an dem sie das Spiel zum ersten Mal in deiner Bibliothek "
+                              "gesehen hat (beim allerersten Laden gilt alles als alt). Gratis-Lizenzen, Tools und "
+                              "Extra-AppIDs werden nie zurückgehalten. Ein Spiel per Hand starten geht weiterhin."),
+        "refund_held": ("Refund-Schutz: {count} Spiel(e) warten (unter {hours} h gespielt, seit weniger als {days} "
+                        "Tagen in der Bibliothek): {names}"),
         "remote_group": "📱 Handy-Fernbedienung (iPhone & Android)",
         "remote_intro": "Steuere Spielzeit, Achievements und Free Packages vom Handy aus. Die Seite kommt von diesem PC: auf dem iPhone in Safari öffnen und „Zum Home-Bildschirm“ wählen. Unterwegs klappt es mit der kostenlosen App Tailscale auf PC und Handy.",
         "remote_enable": "Handy-Fernbedienung einschalten",

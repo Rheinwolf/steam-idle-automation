@@ -51,6 +51,9 @@ class AppConfig {
     this.freePrecheck = true,
     this.freeSkipIgnored = true,
     this.freeOnlyWishlist = false,
+    this.refundGuard = true,
+    this.refundGuardDays = 14,
+    this.refundGuardHours = 2.0,
     this.freeSortBy = 'achievements_desc',
     this.freeSearchTerm = '',
     this.freeStoreSortBy = '',
@@ -145,6 +148,9 @@ class AppConfig {
 
   /// Only claim apps on the Steam wishlist.
   final bool freeOnlyWishlist;
+  final bool refundGuard;
+  final int refundGuardDays;
+  final double refundGuardHours;
   final String freeSortBy;
   /// Store search term sent as `term` (same key as the Python app).
   final String freeSearchTerm;
@@ -415,6 +421,9 @@ class ConfigStore {
             freePrecheck: raw['free_precheck'] != false,
             freeSkipIgnored: raw['free_skip_ignored'] != false,
             freeOnlyWishlist: raw['free_only_wishlist'] == true,
+            refundGuard: raw['refund_guard'] != false,
+            refundGuardDays: _toInt(raw['refund_guard_days'], 14).clamp(1, 60),
+            refundGuardHours: _toDouble(raw['refund_guard_hours'], 2.0).clamp(0.5, 24.0),
             freeSortBy: (raw['free_sort_by'] ?? 'achievements_desc').toString(),
             freeSearchTerm: (raw['free_search_term'] ?? '').toString(),
             freeStoreSortBy: (raw['free_store_sort_by'] ?? '').toString(),

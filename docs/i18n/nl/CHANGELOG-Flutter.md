@@ -4,6 +4,13 @@
 
 Beide programma's delen één versienummer en verschijnen in dezelfde release. Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [3.0.6] – 2026-12-19
+
+### Toegevoegd – Beschermde prestaties en terugbetalingsbescherming
+- **Beschermde prestaties worden overgeslagen:** sommige prestaties kan alleen de server van het spel zelf toekennen (Steam Achievement Manager noemt ze *beschermd*). De app leest ze uit de lokale cache van Steam (`appcache/stats/UserGameStatsSchema_<AppID>.bin`), probeert ze niet meer te ontgrendelen en telt een spel als klaar als alleen beschermde over zijn. De lijst toont ze als `🔒 n`.
+- **Terugbetalingsbescherming:** Steam betaalt een spel terug binnen 14 dagen na aankoop als het minder dan 2 uur gespeeld is. Spellen die de app voor het eerst ziet, blijven nu met rust tot 14 dagen voorbij zijn of 2 uur bereikt is, dus idlen kost je nooit je terugbetaling. De app onthoudt wanneer hij elk spel voor het eerst zag (`first_seen.json`, gedeeld door beide programma's); bij de allereerste start telt elk spel als oud, dus er wordt niets tegengehouden. Gratis licenties tellen niet mee, en een spel met de hand starten werkt nog steeds. Instelling: *Terugbetalingsbescherming* (aan), dagen en uren instelbaar.
+- **Tests:** 6 nieuwe tests (`refund_protected_test.dart`), in totaal 86.
+
 ## [3.0.5] – 2026-12-19
 
 ### Toegevoegd – Free Packages: controles vóór het activeren

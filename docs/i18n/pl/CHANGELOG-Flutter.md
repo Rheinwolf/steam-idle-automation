@@ -4,6 +4,13 @@
 
 Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [3.0.6] – 2026-12-19
+
+### Dodano – Chronione osiągnięcia i ochrona zwrotu
+- **Chronione osiągnięcia są pomijane:** niektóre osiągnięcia może przyznać tylko serwer gry (Steam Achievement Manager nazywa je *chronionymi*). Aplikacja odczytuje je z lokalnej pamięci podręcznej Steam (`appcache/stats/UserGameStatsSchema_<AppID>.bin`), nie próbuje ich już odblokować i uznaje grę za ukończoną, gdy zostały tylko chronione. Lista pokazuje je jako `🔒 n`.
+- **Ochrona zwrotu:** Steam zwraca pieniądze za grę do 14 dni od zakupu, jeśli grano w nią krócej niż 2 godziny. Gry, które aplikacja widzi po raz pierwszy, są teraz zostawiane w spokoju, aż minie 14 dni lub zostaną osiągnięte 2 godziny, więc idlowanie nigdy nie zabierze ci prawa do zwrotu. Aplikacja zapamiętuje, kiedy pierwszy raz zobaczyła każdą grę (`first_seen.json`, wspólny dla obu programów); przy pierwszym w ogóle uruchomieniu każda gra liczy się jako stara, więc nic nie jest wstrzymywane. Darmowe licencje się nie liczą, a ręczne uruchomienie gry nadal działa. Ustawienie: *Ochrona zwrotu* (wł.), dni i godziny do ustawienia.
+- **Testy:** 6 nowych testów (`refund_protected_test.dart`), łącznie 86.
+
 ## [3.0.5] – 2026-12-19
 
 ### Dodano – Free Packages: sprawdzanie przed aktywacją

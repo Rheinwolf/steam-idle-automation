@@ -4,6 +4,13 @@
 
 Les deux programmes partagent un même numéro de version et sont publiés ensemble. Une version absente ici ne contient aucune modification de ce programme.
 
+## [3.0.6] – 2026-12-19
+
+### Ajouté – Succès protégés et protection du remboursement
+- **Les succès protégés sont ignorés :** certains succès ne peuvent être accordés que par le serveur du jeu (Steam Achievement Manager les appelle *protégés*). L'application les lit dans le cache local de Steam (`appcache/stats/UserGameStatsSchema_<AppID>.bin`), n'essaie plus de les débloquer et considère un jeu comme terminé quand il ne reste que des succès protégés. La liste les affiche sous la forme `🔒 n`.
+- **Protection du remboursement :** Steam rembourse un jeu dans les 14 jours suivant l'achat s'il a été joué moins de 2 heures. Les jeux que l'application voit pour la première fois ne sont plus touchés tant que 14 jours ne sont pas passés ou que 2 heures ne sont pas atteintes, l'idle ne mange donc jamais ton droit au remboursement. L'application retient quand elle a vu chaque jeu pour la première fois (`first_seen.json`, partagé par les deux programmes) ; au tout premier démarrage, chaque jeu compte comme ancien, rien n'est donc retenu. Les licences gratuites ne comptent pas, et lancer un jeu à la main fonctionne toujours. Réglage : *Protection du remboursement* (activé), jours et heures réglables.
+- **Tests :** 6 nouveaux tests (`refund_protected_test.dart`), 86 au total.
+
 ## [3.0.5] – 2026-12-19
 
 ### Ajouté – Free Packages : vérifications avant l'activation
