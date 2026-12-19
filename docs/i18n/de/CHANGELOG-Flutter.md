@@ -4,6 +4,13 @@
 
 Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Release. Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [3.1.6] – 2026-12-19
+
+### Neu – Pause, wenn du selbst spielst
+- **Pause, wenn du selbst spielst:** Alle 10 Sekunden schaut die App, welche Steam-Apps laufen (Windows-Registry, unter Linux registry.vdf). Läuft ein Spiel, das die App nicht selbst gestartet hat, pausieren Spielzeit, Achievements und Karten-Farmen – ihre Spiele stoppen, und abgebrochene kommen mit der schon gelaufenen Zeit wieder vorne in die Warteschlange.
+- Ist dein Spiel etwa 20 Sekunden zu, geht alles von selbst weiter. Tools, die immer laufen (Wallpaper Engine, SteamVR, Redistributables, Linux-Runtimes), zählen nicht; weitere AppIDs kommen unter *Zählt nicht als Spielen*. Standardmäßig an, in den Einstellungen abschaltbar.
+- **Tests:** 3 neue Tests (`play_detect_test.dart`), insgesamt 112.
+
 ## [3.1.5] – 2026-12-19
 
 ### Neu – Sammelkarten farmen

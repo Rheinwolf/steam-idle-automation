@@ -4,6 +4,13 @@
 
 Beide programma's delen één versienummer en verschijnen in dezelfde release. Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [3.1.6] – 2026-12-19
+
+### Toegevoegd – Pauze als je zelf speelt
+- **Pauze als je zelf speelt:** elke 10 seconden kijkt de app welke Steam-apps draaien (Windows-register, registry.vdf op Linux). Draait er een spel dat de app niet zelf startte, dan pauzeren Speeltijd, Prestaties en kaarten farmen – hun spellen stoppen en afgebroken spellen gaan met de al gedraaide tijd weer vooraan in de wachtrij.
+- Zo'n 20 seconden nadat je spel dicht is, gaat alles vanzelf verder. Tools die altijd draaien (Wallpaper Engine, SteamVR, redistributables, Linux-runtimes) tellen niet mee; voeg meer AppID's toe bij *Telt niet als spelen*. Standaard aan, uit te zetten in Instellingen.
+- **Tests:** 8 nieuwe tests (`test_play_detect.py`), in totaal 302.
+
 ## [3.1.5] – 2026-12-19
 
 ### Toegevoegd – Ruilkaarten farmen

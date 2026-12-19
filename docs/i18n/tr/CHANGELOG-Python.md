@@ -4,6 +4,13 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [3.1.6] – 2026-12-19
+
+### Eklendi – Kendin oynarken duraklat
+- **Kendin oynarken duraklat:** Uygulama her 10 saniyede bir hangi Steam uygulamalarının çalıştığına bakar (Windows kayıt defteri, Linux'ta registry.vdf). Uygulamanın başlatmadığı bir oyun çalışıyorsa Oynama süresi, Başarımlar ve kart kasma duraklar – oyunları durur, yarıda kalanlar geçen süreyle birlikte kuyruğun başına döner.
+- Oyununu kapattıktan yaklaşık 20 saniye sonra her şey kendiliğinden devam eder. Hep çalışan araçlar (Wallpaper Engine, SteamVR, yeniden dağıtılabilirler, Linux çalışma ortamları) sayılmaz; başka AppID'leri *Oynamak sayılmaz* alanına ekle. Varsayılan olarak açık, Ayarlar'dan kapatılabilir.
+- **Testler:** 8 yeni test (`test_play_detect.py`), toplam 302.
+
 ## [3.1.5] – 2026-12-19
 
 ### Eklendi – Koleksiyon kartı kasma

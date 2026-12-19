@@ -4,6 +4,13 @@
 
 Les deux programmes partagent un même numéro de version et sont publiés ensemble. Une version absente ici ne contient aucune modification de ce programme.
 
+## [3.1.6] – 2026-12-19
+
+### Ajouté – Pause quand tu joues toi-même
+- **Pause quand tu joues toi-même :** toutes les 10 secondes, l'application regarde quelles applications Steam tournent (registre Windows, registry.vdf sous Linux). Si un jeu tourne sans avoir été lancé par l'application, Temps de jeu, Succès et le farm de cartes se mettent en pause – leurs jeux s'arrêtent et ceux interrompus repartent en tête de file avec le temps déjà écoulé.
+- Une vingtaine de secondes après la fermeture de ton jeu, tout reprend tout seul. Les outils toujours actifs (Wallpaper Engine, SteamVR, redistribuables, runtimes Linux) ne comptent pas ; ajoute d'autres AppID sous *Ne compte pas comme jouer*. Activé par défaut, désactivable dans les paramètres.
+- **Tests :** 3 nouveaux tests (`play_detect_test.dart`), 112 au total.
+
 ## [3.1.5] – 2026-12-19
 
 ### Ajouté – Farmer les cartes à collectionner
