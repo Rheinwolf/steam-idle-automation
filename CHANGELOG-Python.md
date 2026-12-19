@@ -4,6 +4,12 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [3.4.7] – 2026-12-19
+
+### Fixed – Each release contains exactly its own version
+- **Release builds the right commit:** every build job of a release now checks out exactly the commit that started it. Before, a job took whatever `main` pointed to when it started, so a pull request merged during a build could end up under the previous version number, or a version was skipped (v3.4.3 got no downloads this way).
+- **Tests:** 3 new tests (`test_release_workflow.py`), 538 in total.
+
 ## [3.4.5] – 2026-12-19
 
 ### Fixed – Crash-safe saving, both programs at once

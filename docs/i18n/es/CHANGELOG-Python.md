@@ -4,6 +4,12 @@
 
 Ambos programas comparten un mismo número de versión y se publican juntos. Una versión que falta aquí no contiene cambios en este programa.
 
+## [3.4.7] – 2026-12-19
+
+### Corregido – Cada release contiene exactamente su propia versión
+- **La release construye el commit correcto:** cada paso de compilación de una release obtiene ahora exactamente el commit que la inició. Antes tomaba aquello a lo que apuntaba `main` al empezar, así que una pull request fusionada durante una compilación podía acabar con el número de versión anterior, o se saltaba una versión (v3.4.3 se quedó así sin descargas).
+- **Pruebas:** 3 pruebas nuevas (`test_release_workflow.py`), 538 en total.
+
 ## [3.4.5] – 2026-12-19
 
 ### Corregido – Guardado a prueba de fallos, ambos programas a la vez

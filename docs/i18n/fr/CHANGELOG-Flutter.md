@@ -4,6 +4,11 @@
 
 Les deux programmes partagent un même numéro de version et sont publiés ensemble. Une version absente ici ne contient aucune modification de ce programme.
 
+## [3.4.7] – 2026-12-19
+
+### Corrigé – Chaque release contient exactement sa propre version
+- **La release construit le bon commit :** chaque étape de build d'une release récupère désormais exactement le commit qui l'a lancée. Avant, elle prenait ce vers quoi `main` pointait au démarrage : une pull request fusionnée pendant un build pouvait se retrouver sous le numéro de version précédent, ou une version était sautée (v3.4.3 n'a ainsi reçu aucun téléchargement).
+
 ## [3.4.5] – 2026-12-19
 
 ### Corrigé – Enregistrement à l'épreuve des plantages, les deux programmes en même temps
