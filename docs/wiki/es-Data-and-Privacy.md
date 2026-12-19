@@ -22,6 +22,13 @@ Por defecto en **`Documentos/Steam Idle Automation`** – compartido por ambos p
 | `savegames/`, `collections_backup/` | copias de seguridad |
 | `location.json` (por usuario) | qué carpeta de datos está activa |
 
+## Guardado seguro y recuperación (3.4.5)
+
+- Cada archivo se escribe primero en un archivo temporal con nombre único, se comprueba y solo entonces se reemplaza. Un cierre inesperado, un corte de luz o un disco lleno dejan intacta la versión anterior.
+- Antes de cada guardado se conserva la última versión buena como `<archivo>.bak` (una copia por archivo). Si un archivo está dañado al iniciar, el programa lo restaura automáticamente desde `.bak`, guarda el dañado como `<archivo>.corrupt` y te avisa.
+- Ambos programas pueden ejecutarse a la vez: al guardar solo se escriben los ajustes que realmente cambiaste y se conservan los cambios del otro programa (para el mismo ajuste gana el guardado posterior). Las listas de juegos terminados se combinan, no se pierde nada.
+- Si el guardado falla (disco lleno, sin permisos de escritura), verás un mensaje claro: nunca se muestra como guardado.
+
 ## Qué va adónde
 
 - El programa habla **solo** con Steam (tienda, comunidad, Web API) y – si lo usas – con IsThereAnyDeal y GitHub (búsqueda de actualizaciones).

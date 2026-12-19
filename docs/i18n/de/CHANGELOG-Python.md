@@ -8,7 +8,19 @@ Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Releas
 
 ### Behoben – Pakete werden in der Reihenfolge der Liste geholt
 - **Die sichtbare Spitze kommt zuerst dran:** Mit *Store-Suche: neueste* und der Liste nach Achievements sortiert holte die App die neuesten Titel (oft ohne bekannte Achievement-Zahl, also weit unten in der Liste), während sich oben in der Liste nichts bewegte. Jetzt holt sie Pakete genau in der Reihenfolge, die die Liste zeigt: Der oberste Titel wird geprüft, hinzugefügt und verschwindet aus *Offen*, dann rückt der nächste nach.
-- **Tests:** 3 neue Tests (`test_claim_follows_view.py`), insgesamt 503.
+- **Tests:** 3 neue Tests (`test_claim_follows_view.py`), insgesamt 538.
+
+## [3.4.5] – 2026-12-19
+
+### Behoben – Absturzsicheres Speichern, beide Programme gleichzeitig
+- **Keine verlorenen oder halb geschriebenen Dateien mehr:** Jede Datendatei (Einstellungen, fertige Spiele, Gratis-Paket-Verlauf, Caches, Zertifikat der Handy-Fernbedienung …) wird in eine temporäre Datei mit eindeutigem Namen geschrieben, geprüft und erst dann ausgetauscht. Absturz, Stromausfall oder volle Festplatte lassen die vorige Fassung stehen.
+- **Automatische Reparatur:** Die letzte gute Fassung bleibt als `<Datei>.bak`. Eine beschädigte Datei wird beim Start daraus wiederhergestellt, die beschädigte bleibt als `<Datei>.corrupt`, und das Programm sagt Bescheid.
+- **Python und Flutter gleichzeitig:** Beim Speichern werden nur die geänderten Einstellungen geschrieben, Änderungen des anderen Programms bleiben erhalten (gleiche Einstellung: das spätere Speichern gewinnt); Listen fertiger Spiele werden zusammengeführt.
+- **Fehlgeschlagenes Speichern wird angezeigt:** Volle Festplatte oder fehlende Schreibrechte ergeben jetzt eine klare Meldung statt eines stillen Fehlers.
+- **Mehr Geheimnisse im Log verborgen:** Token und Kopplungscode der Handy-Fernbedienung sowie der IsThereAnyDeal-Schlüssel werden ebenfalls maskiert.
+- **Release nur mit grünen Tests:** Ein Release wird erst gebaut, wenn alle Python- und Flutter-Tests bestanden sind.
+- **Doku:** README-Einleitung, Banner und Überschriften in allen 17 Sprachen korrigiert; die Wiki-Seite *Daten und Datenschutz* erklärt das sichere Speichern.
+- **Tests:** 35 neue Tests (sicheres Speichern, Einstellungs-Kompatibilität mit dem Flutter-Programm über gemeinsame Testdaten, Oberflächentexte, Setup-AppIds), insgesamt 535.
 
 ## [3.4.4] – 2026-12-19
 

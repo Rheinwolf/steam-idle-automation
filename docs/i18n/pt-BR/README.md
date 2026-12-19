@@ -4,9 +4,9 @@
 
 > ℹ️ Esta é uma tradução. A versão em inglês é a que prevalece.
 
-Uma pequena ferramenta para Windows com interface gráfica (Python + Tkinter) que percorre a **sua própria** biblioteca Steam e faz o Steam contar tempo de jogo para cada jogo – sem realmente iniciar o jogo.
+Uma caixa de ferramentas tudo-em-um com interface gráfica para a **sua própria** biblioteca Steam: acumula tempo de jogo, desbloqueia conquistas no seu ritmo (opcional, desativado por padrão), resgata pacotes gratuitos da Steam e oferece muitos outros utilitários para Steam – sem realmente iniciar nenhum jogo, sem terminal e sem editar arquivos de configuração à mão. São dois programas independentes – Python/Tkinter (Windows, macOS Apple Silicon e Linux) e Flutter/Dart (Windows) – além de um controle remoto opcional pelo celular (Android/iOS).
 
-> ✅ **Versão estável v3.0.0 – Windows x64, macOS Apple Silicon (ARM64), Linux x86_64 e Linux ARM64.** Pacotes prontos para as 4 plataformas (Windows `.exe`, macOS ARM64 `.dmg`, Linux `.tar.gz` + `.deb`), biblioteca local/API, tempo de jogo, conquistas (7 ordens), Free Packages com mini-navegador e pasta compartilhada `Documents/Steam Idle Automation`.
+> ✅ **Versão atual ([GitHub Releases](https://github.com/Rheinwolf/steam-idle-automation/releases/latest)) – Windows x64, macOS Apple Silicon (ARM64), Linux x86_64 e Linux ARM64.** Pacotes prontos para as 4 plataformas (Windows `.exe`, macOS ARM64 `.dmg`, Linux `.tar.gz` + `.deb`), biblioteca local/API, tempo de jogo, conquistas (7 ordens), Free Packages com mini-navegador e pasta compartilhada `Documents/Steam Idle Automation`.
 
 ## Dois programas independentes
 
@@ -25,7 +25,7 @@ O Steam Idle Automation vem como **dois programas independentes** que você pode
 
 Cada release traz os dois programas com um número de versão em comum. Cada programa procura suas próprias atualizações, mostra só as suas mudanças e baixa só o seu próprio Setup. Configurações e progresso (`Documentos/Steam Idle Automation`) são compartilhados.
 
-## O que ela fará
+## O que ela faz
 
 - Carrega toda a sua biblioteca Steam pela Steam Web API (`IPlayerService/GetOwnedGames`, incluindo jogos free-to-play já jogados).
 - Inicia um processo invisível em segundo plano para cada jogo. O processo se registra no Steam com o AppID do jogo por meio da `steam_api64.dll` (Steamworks Flat API via `ctypes`), para que o Steam mostre o jogo como "em execução" e conte o tempo de jogo.

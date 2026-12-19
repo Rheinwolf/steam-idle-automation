@@ -8,7 +8,19 @@ Ambos programas comparten un mismo número de versión y se publican juntos. Una
 
 ### Corregido – los paquetes se añaden en el orden que muestra la lista
 - **Primero lo que se ve arriba:** con *búsqueda en la tienda: más recientes* y la lista ordenada por logros, la app tomaba los títulos más nuevos (a menudo sin número de logros conocido, es decir, muy abajo en la lista) mientras la parte superior no se movía. Ahora toma los paquetes exactamente en el orden de la lista: el primer título se comprueba, se añade y sale de *Pendientes*, y el siguiente sube.
-- **Pruebas:** 3 pruebas nuevas (`test_claim_follows_view.py`), 503 en total.
+- **Pruebas:** 3 pruebas nuevas (`test_claim_follows_view.py`), 538 en total.
+
+## [3.4.5] – 2026-12-19
+
+### Corregido – Guardado a prueba de fallos, ambos programas a la vez
+- **Se acabaron los archivos perdidos o a medio escribir:** cada archivo de datos (ajustes, juegos terminados, historial de paquetes gratis, cachés, certificado del mando a distancia …) se escribe en un archivo temporal con nombre único, se comprueba y solo entonces se reemplaza. Un fallo, un corte de luz o un disco lleno conservan la versión anterior.
+- **Reparación automática:** la última versión buena queda como `<archivo>.bak`. Un archivo dañado se restaura al iniciar, el dañado se guarda como `<archivo>.corrupt` y el programa te avisa.
+- **Python y Flutter a la vez:** al guardar solo se escriben los ajustes cambiados y se conserva lo que el otro programa cambió mientras tanto (mismo ajuste: gana el guardado posterior); las listas de juegos terminados se combinan.
+- **Los guardados fallidos se muestran:** un disco lleno o la falta de permisos de escritura dan ahora un mensaje claro en lugar de fallar en silencio.
+- **Más secretos ocultos en el registro:** el token y el código de emparejamiento del mando a distancia y la clave de IsThereAnyDeal también se enmascaran.
+- **Release solo con pruebas en verde:** una release solo se construye cuando todas las pruebas de Python y Flutter han pasado.
+- **Documentación:** introducción, banner y títulos del README corregidos en los 17 idiomas; la página wiki *Datos y privacidad* explica el guardado seguro.
+- **Pruebas:** 35 pruebas nuevas (guardado seguro, compatibilidad de ajustes con el programa Flutter mediante datos de prueba comunes, textos de la interfaz, AppId de los Setups), 535 en total.
 
 ## [3.4.4] – 2026-12-19
 

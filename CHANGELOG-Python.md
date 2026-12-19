@@ -8,7 +8,19 @@ Both programs share one version number and come in the same release. A version t
 
 ### Fixed – packages are added in the order the list shows
 - **The visible top is taken first:** with *Store scan: newest* and the list sorted by achievements, the claimer took the newest titles (often without a known achievement count, so far down the list) while the top of the list never moved. It now takes packages exactly in the order the list shows: the title at the top is checked, added and leaves the *Open* list, then the next one moves up.
-- **Tests:** 3 new tests (`test_claim_follows_view.py`), 503 in total.
+- **Tests:** 3 new tests (`test_claim_follows_view.py`), 538 in total.
+
+## [3.4.5] – 2026-12-19
+
+### Fixed – Crash-safe saving, both programs at once
+- **No more lost or half-written files:** every data file (settings, finished games, free-package history, caches, phone remote certificate …) is written to a temporary file with a unique name, checked and only then swapped in. A crash, power cut or full disk keeps the previous version.
+- **Automatic repair:** the last good version stays as `<file>.bak`. A damaged file is restored from it on start, the damaged one is kept as `<file>.corrupt`, and the program tells you.
+- **Python and Flutter at the same time:** saving writes only the settings you changed and keeps what the other program changed meanwhile (same setting: the later save wins); finished-games lists are merged.
+- **Failed saves are shown:** a full disk or missing write access now gives a clear message instead of failing silently.
+- **More secrets hidden in the log:** the phone remote token and pairing code and the IsThereAnyDeal key are masked too.
+- **Release only with green tests:** a release is built only after all Python and Flutter tests have passed.
+- **Docs:** README intro, banner and headings corrected in all 17 languages; wiki *Data and privacy* explains safe saving.
+- **Tests:** 35 new tests (safe saving, settings compatibility with the Flutter program using shared test data, interface texts, Setup AppIds), 535 in total.
 
 ## [3.4.4] – 2026-12-19
 

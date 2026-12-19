@@ -4,6 +4,19 @@
 
 Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [3.4.5] – 2026-12-19
+
+### Naprawiono – Zapis odporny na awarie, oba programy jednocześnie
+- **Koniec z utraconymi lub w połowie zapisanymi plikami:** każdy plik danych (ustawienia, ukończone gry, historia darmowych pakietów, pamięci podręczne, certyfikat pilota …) jest zapisywany do pliku tymczasowego o unikalnej nazwie, sprawdzany i dopiero wtedy podmieniany. Awaria, zanik prądu czy pełny dysk zachowują poprzednią wersję.
+- **Automatyczna naprawa:** ostatnia dobra wersja zostaje jako `<plik>.bak`. Uszkodzony plik jest przy starcie z niej przywracany, uszkodzony zostaje jako `<plik>.corrupt`, a program o tym informuje.
+- **Python i Flutter jednocześnie:** zapis obejmuje tylko zmienione ustawienia i zachowuje to, co w międzyczasie zmienił drugi program (to samo ustawienie: wygrywa późniejszy zapis); listy ukończonych gier są scalane.
+- **Nieudany zapis jest pokazywany:** pełny dysk lub brak uprawnień do zapisu dają teraz jasny komunikat zamiast cichego błędu.
+- **Więcej sekretów ukrytych w logu:** token i kod parowania pilota oraz klucz IsThereAnyDeal są również maskowane.
+- **Wydanie tylko przy zielonych testach:** wydanie powstaje dopiero po zaliczeniu wszystkich testów Pythona i Fluttera.
+- **Dokumentacja:** wstęp, baner i nagłówki README poprawione we wszystkich 17 językach; strona wiki *Dane i prywatność* wyjaśnia bezpieczny zapis.
+- **Pilot:** zbyt duże polecenia są odrzucane, zanim zostaną w całości odczytane – jak w programie w Pythonie.
+- **Testy:** 20 nowych testów (`safe_store_test.dart` z prawdziwą wymianą w obie strony z programem w Pythonie, `remote_limits_test.dart`), łącznie 202.
+
 ## [3.4.4] – 2026-12-19
 
 ### Zmieniono – Design Alpha: lista skopiowanych plików zamiast animacji

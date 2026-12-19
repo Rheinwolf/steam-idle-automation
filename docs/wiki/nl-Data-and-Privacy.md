@@ -22,6 +22,13 @@ Standaard in **`Documenten/Steam Idle Automation`** – gedeeld door beide progr
 | `savegames/`, `collections_backup/` | back-ups |
 | `location.json` (per gebruiker) | welke gegevensmap actief is |
 
+## Veilig opslaan en herstellen (3.4.5)
+
+- Elk bestand wordt eerst naar een tijdelijk bestand met een unieke naam geschreven, gecontroleerd en pas dan omgewisseld. Een crash, stroomuitval of volle schijf laat de vorige versie ongemoeid.
+- Vóór elke keer opslaan blijft de laatste goede versie bewaard als `<bestand>.bak` (één kopie per bestand). Is een bestand bij het starten beschadigd, dan herstelt het programma het automatisch uit `.bak`, bewaart het beschadigde als `<bestand>.corrupt` en laat je dat weten.
+- Beide programma's mogen tegelijk draaien: bij opslaan worden alleen de instellingen geschreven die je echt hebt gewijzigd en blijven de wijzigingen van het andere programma behouden (bij dezelfde instelling wint de latere opslag). Lijsten met voltooide spellen worden samengevoegd, er gaat niets verloren.
+- Mislukt het opslaan (schijf vol, geen schrijfrechten), dan zie je een duidelijke melding – het wordt nooit als opgeslagen getoond.
+
 ## Wat gaat waarheen
 
 - Het programma praat **alleen** met Steam (winkel, community, Web API) en – als je het gebruikt – IsThereAnyDeal en GitHub (updatecontrole).

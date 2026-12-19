@@ -4,9 +4,9 @@
 
 > ℹ️ Dies ist eine Übersetzung. Maßgeblich ist die englische Fassung.
 
-Ein kleines Windows-Tool mit grafischer Oberfläche (Python + Tkinter), das **deine eigene** Steam-Bibliothek abarbeitet und Steam für jedes Spiel Spielzeit zählen lässt – ohne dass das Spiel wirklich startet.
+Ein Alles-in-einem-Werkzeugkasten mit grafischer Oberfläche für **deine eigene** Steam-Bibliothek: Er sammelt Spielzeit, schaltet Erfolge in deinem Tempo frei (optional, standardmäßig aus), holt kostenlose Steam-Pakete ab und bietet viele weitere Steam-Helfer – ohne dass ein Spiel wirklich startet, ohne Terminal und ohne Konfigurationsdateien von Hand zu bearbeiten. Es gibt zwei eigenständige Programme – Python/Tkinter (Windows, macOS Apple Silicon & Linux) und Flutter/Dart (Windows) – plus eine optionale Handy-Fernbedienung (Android/iOS).
 
-> ✅ **Stabiles Release v3.0.0 – Windows x64, macOS Apple Silicon (ARM64), Linux x86_64 & Linux ARM64.** Fertige Pakete für alle 4 Plattformen (Windows `.exe` Installer & Portable, macOS ARM64 `.dmg`, Linux `.tar.gz` + `.deb`), vollständiger lokaler & Web-API-Scan, Spielzeit-, Achievements- (7 Reihenfolgen + Live-Umsortierung) & Free-Packages-Automatik mit Mini-Browser-Login und gemeinsamem Datenordner `Dokumente/Steam Idle Automation`.
+> ✅ **Aktuelles Release ([GitHub Releases](https://github.com/Rheinwolf/steam-idle-automation/releases/latest)) – Windows x64, macOS Apple Silicon (ARM64), Linux x86_64 & Linux ARM64.** Fertige Pakete für alle 4 Plattformen (Windows `.exe` Installer & Portable, macOS ARM64 `.dmg`, Linux `.tar.gz` + `.deb`), vollständiger lokaler & Web-API-Scan, Spielzeit-, Achievements- (7 Reihenfolgen + Live-Umsortierung) & Free-Packages-Automatik mit Mini-Browser-Login und gemeinsamem Datenordner `Dokumente/Steam Idle Automation`.
 
 ## Zwei eigenständige Programme
 
@@ -25,7 +25,7 @@ Steam Idle Automation gibt es als **zwei unabhängige Programme**, die du getren
 
 Jedes Release enthält beide Programme mit einer gemeinsamen Versionsnummer. Jedes Programm sucht selbst nach Updates, zeigt nur seine eigenen Änderungen und lädt nur sein eigenes Setup. Einstellungen und Fortschritt (`Dokumente/Steam Idle Automation`) teilen sich beide.
 
-## Was es können wird
+## Was es kann
 
 - Lädt deine komplette Steam-Bibliothek sowohl über die Steam Web API (`IPlayerService/GetOwnedGames`) als auch aus deinem lokalen Steam-Client-Cache (`appinfo.vdf`, `packageinfo.vdf`, `localconfig.vdf`) – inklusive ungespielter/kaum gespielter kostenloser Lizenzen, Apps und Werkzeuge, die die Web API weglässt.
 - Startet pro Spiel einen unsichtbaren Hintergrundprozess. Dieser meldet sich über `steam_api64.dll` (Steamworks Flat API per `ctypes`) mit der AppID des Spiels bei Steam an, sodass Steam das Spiel als „läuft“ anzeigt und Spielzeit zählt.

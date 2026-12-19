@@ -917,10 +917,16 @@ class Scheduler:
                         complete = reaches_target(job.game, self.settings)
                     if self.remember and complete:
                         self.done.add(job.game.appid)
-                        if self.done_file is not None:
-                            save_done(self.done, self.done_file)
-                        else:
-                            save_done(self.done)
+                        try:
+                            if self.done_file is not None:
+                                save_done(self.done, self.done_file)
+                            else:
+                                save_done(self.done)
+                        except OSError as exc:
+                            # Stays in memory; retried with the next finished game / on exit.
+                            dlog_warn("store", f"done list not saved: {exc}")
+                            self.log(f"⚠ Could not save the done list ({exc.__class__.__name__}); "
+                                     "it is kept in memory and saved again with the next finished game.")
                 elif job.final_status != "stopped":
                     err_msg = f"{job.game.name}: worker ended without finishing (exit code {job.process.returncode})"
                     dlog_warn("worker", f"[{job.game.appid}] {err_msg}")

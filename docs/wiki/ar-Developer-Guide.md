@@ -31,10 +31,13 @@ cd flutter_preview && flutter test
 - رقم إصدار مشترك واحد في `VERSION` و`src/steam_idle/__init__.py` و`flutter_preview/pubspec.yaml` و`mobile/pubspec.yaml` و`kAppVersion` في `flutter_preview/lib/main.dart` و`mobile/lib/version.dart`. لا أجزاء من رقمين أبدًا (لا 2.10.0)؛ الأشياء الصغيرة = خطوة تصحيح.
 - كل إصدار: إدخالات في `CHANGELOG-Python.md` و`CHANGELOG-Flutter.md` (و`CHANGELOG-Mobile.md` إن تغيّر تطبيق الهاتف) إضافة إلى ترجماتها الـ 16.
 - يستخدم المستودع **معرّفات كائنات SHA-256**: لا يعمل `actions/checkout`، وتستخدم سير العمل `git init --object-format=sha256`.
+- احفظ ملفات البيانات عبر **safe_store** فقط (`src/steam_idle/safe_store.py` / `flutter_preview/lib/core/safe_store.dart`): ملف مؤقت فريد، فحص، `.bak`، قفل ودمج عندما يحفظ البرنامجان. بيانات اختبار مشتركة للتطبيقين: `tests/fixtures/shared/`.
 
 ## الإصدار
 
 كل دفع إلى `main` يبني إصدارًا واحدًا `v<VERSION>`: ‏Windows Setup/Portable للبرنامجين + Combo Setup، وmacOS ‏`.dmg`/Portable، وLinux ‏`.AppImage`/`.tar.gz`/`.deb` ‏(x86_64 + arm64)، وAndroid ‏`.apk`، وiOS ‏`.ipa` غير موقّع، وZIP للمصدر وحزمة Docker على GHCR.
+
+لا يُبنى الإصدار إلا بعد نجاح مهمة `verify` (جميع اختبارات Python وFlutter بالإضافة إلى `flutter analyze`).
 
 ## إبقاء هذا الويكي محدّثًا
 

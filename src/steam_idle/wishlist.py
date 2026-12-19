@@ -22,6 +22,7 @@ from pathlib import Path
 from typing import Any, Callable, Iterable, Optional
 
 from .debug_log import dlog_debug
+from . import safe_store
 
 WISHLIST_URL = "https://api.steampowered.com/IWishlistService/GetWishlist/v1/"
 ITEMS_URL = "https://api.steampowered.com/IStoreBrowseService/GetItems/v1/"
@@ -261,7 +262,7 @@ def save_alerts(path: Path, reported: dict[int, int], last_check: float) -> None
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     data = {"last_check": last_check, "reported": {str(k): v for k, v in sorted(reported.items())}}
-    path.write_text(json.dumps(data, indent=1), encoding="utf-8")
+    safe_store.atomic_write_json(path, data, indent=1)
 
 
 def new_deals(items: list[WishItem], reported: dict[int, int], min_discount: int,

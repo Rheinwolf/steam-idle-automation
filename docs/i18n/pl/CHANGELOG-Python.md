@@ -8,7 +8,19 @@ Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. We
 
 ### Naprawiono – pakiety są dodawane w kolejności widocznej na liście
 - **Najpierw to, co widać na górze:** przy *wyszukiwaniu w sklepie: najnowsze* i liście posortowanej według osiągnięć aplikacja brała najnowsze tytuły (często bez znanej liczby osiągnięć, czyli daleko w dole), a góra listy stała w miejscu. Teraz bierze pakiety dokładnie w kolejności listy: pierwszy tytuł jest sprawdzany, dodawany i znika z *Otwarte*, a następny przesuwa się w górę.
-- **Testy:** 3 nowe testy (`test_claim_follows_view.py`), łącznie 503.
+- **Testy:** 3 nowe testy (`test_claim_follows_view.py`), łącznie 538.
+
+## [3.4.5] – 2026-12-19
+
+### Naprawiono – Zapis odporny na awarie, oba programy jednocześnie
+- **Koniec z utraconymi lub w połowie zapisanymi plikami:** każdy plik danych (ustawienia, ukończone gry, historia darmowych pakietów, pamięci podręczne, certyfikat pilota …) jest zapisywany do pliku tymczasowego o unikalnej nazwie, sprawdzany i dopiero wtedy podmieniany. Awaria, zanik prądu czy pełny dysk zachowują poprzednią wersję.
+- **Automatyczna naprawa:** ostatnia dobra wersja zostaje jako `<plik>.bak`. Uszkodzony plik jest przy starcie z niej przywracany, uszkodzony zostaje jako `<plik>.corrupt`, a program o tym informuje.
+- **Python i Flutter jednocześnie:** zapis obejmuje tylko zmienione ustawienia i zachowuje to, co w międzyczasie zmienił drugi program (to samo ustawienie: wygrywa późniejszy zapis); listy ukończonych gier są scalane.
+- **Nieudany zapis jest pokazywany:** pełny dysk lub brak uprawnień do zapisu dają teraz jasny komunikat zamiast cichego błędu.
+- **Więcej sekretów ukrytych w logu:** token i kod parowania pilota oraz klucz IsThereAnyDeal są również maskowane.
+- **Wydanie tylko przy zielonych testach:** wydanie powstaje dopiero po zaliczeniu wszystkich testów Pythona i Fluttera.
+- **Dokumentacja:** wstęp, baner i nagłówki README poprawione we wszystkich 17 językach; strona wiki *Dane i prywatność* wyjaśnia bezpieczny zapis.
+- **Testy:** 35 nowych testów (bezpieczny zapis, zgodność ustawień z programem Flutter przez wspólne dane testowe, teksty interfejsu, AppId instalatorów), łącznie 535.
 
 ## [3.4.4] – 2026-12-19
 

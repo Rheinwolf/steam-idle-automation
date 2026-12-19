@@ -35,6 +35,7 @@ from pathlib import Path
 from typing import Any, Callable, Iterable, Optional
 
 from .library import KIND_APP, KIND_FREE, Game
+from . import safe_store
 
 NS_FILE = "cloud-storage-namespace-1.json"
 MODIFIED_FILE = "cloud-storage-namespace-1.modified.json"
@@ -309,7 +310,7 @@ def main_tags(appids: list[int], data_dir: Path, language: str, *,
             cache["names_time"] = now
     cache.update(apps={str(k): v for k, v in fresh.items()}, names=names, lang=language)
     try:
-        path.write_text(json.dumps(cache), encoding="utf-8")
+        safe_store.atomic_write_json(path, cache, indent=None, keep_backup=False)
     except OSError:
-        pass
+        pass  # tag cache only; logged by safe_store
     return {a: names.get(str(fresh[a][0]), "") for a in appids if a in fresh and fresh[a][0]}

@@ -22,6 +22,13 @@ Per impostazione predefinita in **`Documenti/Steam Idle Automation`** – condiv
 | `savegames/`, `collections_backup/` | backup |
 | `location.json` (per utente) | quale cartella dati è attiva |
 
+## Salvataggio sicuro e ripristino (3.4.5)
+
+- Ogni file viene prima scritto in un file temporaneo con nome univoco, verificato e solo allora sostituito. Un crash, un blackout o un disco pieno lasciano intatta la versione precedente.
+- Prima di ogni salvataggio l'ultima versione valida resta come `<file>.bak` (una copia per file). Se all'avvio un file è danneggiato, il programma lo ripristina automaticamente da `.bak`, conserva quello danneggiato come `<file>.corrupt` e te lo segnala.
+- I due programmi possono essere aperti insieme: il salvataggio scrive solo le impostazioni che hai davvero cambiato e conserva le modifiche dell'altro programma (per la stessa impostazione vince il salvataggio più recente). Gli elenchi dei giochi completati vengono uniti, non si perde nulla.
+- Se il salvataggio non riesce (disco pieno, nessun permesso di scrittura) compare un messaggio chiaro: non viene mai mostrato come salvato.
+
 ## Cosa va dove
 
 - Il programma parla **solo** con Steam (negozio, community, Web API) e – se lo usi – con IsThereAnyDeal e GitHub (controllo aggiornamenti).

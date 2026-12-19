@@ -8,7 +8,19 @@ Os dois programas compartilham um mesmo número de versão e saem no mesmo relea
 
 ### Corrigido – os pacotes são adicionados na ordem que a lista mostra
 - **O topo visível vem primeiro:** com *busca na loja: mais recentes* e a lista ordenada por conquistas, o app pegava os títulos mais novos (muitas vezes sem número de conquistas conhecido, ou seja, bem abaixo na lista) enquanto o topo não se mexia. Agora ele pega os pacotes exatamente na ordem da lista: o primeiro título é verificado, adicionado e sai de *Abertos*, e o próximo sobe.
-- **Testes:** 3 testes novos (`test_claim_follows_view.py`), 503 no total.
+- **Testes:** 3 testes novos (`test_claim_follows_view.py`), 538 no total.
+
+## [3.4.5] – 2026-12-19
+
+### Corrigido – Salvamento à prova de falhas, os dois programas ao mesmo tempo
+- **Chega de arquivos perdidos ou gravados pela metade:** cada arquivo de dados (configurações, jogos concluídos, histórico de pacotes grátis, caches, certificado do controle remoto …) é gravado num arquivo temporário com nome único, verificado e só então substituído. Uma falha, queda de energia ou disco cheio mantêm a versão anterior.
+- **Reparo automático:** a última versão boa fica como `<arquivo>.bak`. Um arquivo danificado é restaurado ao iniciar, o danificado fica como `<arquivo>.corrupt` e o programa avisa você.
+- **Python e Flutter ao mesmo tempo:** o salvamento grava só as configurações alteradas e mantém o que o outro programa mudou nesse meio-tempo (mesma configuração: vale o salvamento mais recente); as listas de jogos concluídos são mescladas.
+- **Falhas ao salvar são mostradas:** disco cheio ou falta de permissão de gravação agora geram uma mensagem clara em vez de falhar em silêncio.
+- **Mais segredos ocultos no log:** o token e o código de pareamento do controle remoto e a chave do IsThereAnyDeal também são mascarados.
+- **Release só com testes verdes:** uma release só é gerada depois que todos os testes Python e Flutter passaram.
+- **Documentação:** introdução, banner e títulos do README corrigidos nos 17 idiomas; a página wiki *Dados e privacidade* explica o salvamento seguro.
+- **Testes:** 35 testes novos (salvamento seguro, compatibilidade das configurações com o programa Flutter por dados de teste comuns, textos da interface, AppIds dos Setups), 535 no total.
 
 ## [3.4.4] – 2026-12-19
 

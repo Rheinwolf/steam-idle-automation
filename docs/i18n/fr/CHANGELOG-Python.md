@@ -8,7 +8,19 @@ Les deux programmes partagent un même numéro de version et sont publiés ensem
 
 ### Corrigé – les paquets sont ajoutés dans l’ordre affiché par la liste
 - **Le haut visible passe en premier :** avec *recherche Store : les plus récents* et la liste triée par succès, l’app prenait les titres les plus récents (souvent sans nombre de succès connu, donc loin en bas) pendant que le haut de la liste ne bougeait pas. Elle prend maintenant les paquets exactement dans l’ordre affiché : le premier titre est vérifié, ajouté et quitte *En attente*, puis le suivant remonte.
-- **Tests :** 3 nouveaux tests (`test_claim_follows_view.py`), 503 au total.
+- **Tests :** 3 nouveaux tests (`test_claim_follows_view.py`), 538 au total.
+
+## [3.4.5] – 2026-12-19
+
+### Corrigé – Enregistrement à l'épreuve des plantages, les deux programmes en même temps
+- **Plus de fichiers perdus ou à moitié écrits :** chaque fichier de données (réglages, jeux terminés, historique des paquets gratuits, caches, certificat de la télécommande …) est écrit dans un fichier temporaire au nom unique, vérifié, puis seulement remplacé. Un plantage, une coupure de courant ou un disque plein conservent la version précédente.
+- **Réparation automatique :** la dernière bonne version reste sous `<fichier>.bak`. Un fichier endommagé est restauré au démarrage, l'abîmé est conservé sous `<fichier>.corrupt`, et le programme vous prévient.
+- **Python et Flutter en même temps :** l'enregistrement n'écrit que les réglages modifiés et garde ce que l'autre programme a changé entre-temps (même réglage : le dernier enregistrement l'emporte) ; les listes de jeux terminés sont fusionnées.
+- **Les échecs d'enregistrement sont signalés :** un disque plein ou l'absence de droits d'écriture affichent désormais un message clair au lieu d'échouer en silence.
+- **Plus de secrets masqués dans le journal :** le jeton et le code d'appairage de la télécommande ainsi que la clé IsThereAnyDeal sont masqués aussi.
+- **Release seulement avec des tests verts :** une release n'est construite qu'une fois tous les tests Python et Flutter réussis.
+- **Docs :** introduction, bannière et titres du README corrigés dans les 17 langues ; la page wiki *Données et confidentialité* explique l'enregistrement sûr.
+- **Tests :** 35 nouveaux tests (enregistrement sûr, compatibilité des réglages avec le programme Flutter grâce à des données de test communes, textes de l'interface, AppId des Setups), 535 au total.
 
 ## [3.4.4] – 2026-12-19
 
