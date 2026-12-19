@@ -366,6 +366,10 @@ class JobView:
     total: float
     unlocked_now: int = 0
     achievements_total: Optional[int] = None
+    # Playtime the game had when this run started (-1 = unknown). The window shows
+    # start + elapsed instead of "library + elapsed": the library is refreshed while
+    # the game runs and Steam's number already contains part of this run.
+    start_hours: float = -1.0
 
     @property
     def fraction(self) -> float:
@@ -805,7 +809,7 @@ class Scheduler:
     def snapshot(self) -> Snapshot:
         with self._lock:
             running = [JobView(j.game.appid, j.game.name, j.state, j.elapsed(), j.remaining(), j.seconds,
-                               j.unlocked_now, j.achievements_total)
+                               j.unlocked_now, j.achievements_total, j.game.playtime_hours)
                        for j in self.jobs]
             pending = list(self.pending)
             history = list(self.history)

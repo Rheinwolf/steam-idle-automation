@@ -4,6 +4,12 @@
 
 Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [3.2.3] – 2026-12-19
+
+### Naprawiono – Zbyt wysokie godziny uruchomionych gier
+- **Godziny uruchomionych gier:** gdy gra była idlowana, przegląd dodawał cały czas działania do liczby ze Steam. Biblioteka jest jednak odświeżana co kilka minut, a liczba ze Steam zawiera już część sesji – była więc liczona podwójnie. Gra pokazywała np. 30,8 / 26 h, choć naprawdę miała 25,9 h, i wyglądało na to, że zatrzymanie przy celu nie działa. Samo zatrzymanie zawsze było poprawne (każda gra działa tylko do celu + 6 min). Teraz lista pokazuje *godziny przy starcie + czas działania* (liczba ze Steam wygrywa tylko, gdy jest wyższa).
+- **Testy:** 3 nowe testy (`test_live_hours.py`), łącznie 348.
+
 ## [3.2.2] – 2026-12-19
 
 ### Dodano – Menedżer zapisów gier
@@ -11,6 +17,7 @@ Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. We
 - **Bezpieczne przywracanie:** przed każdym przywróceniem najpierw zapisywany jest obecny stan (te kopie bezpieczeństwa nigdy nie są usuwane), pliki spoza kopii pozostają na miejscu, niebezpieczne ścieżki w ZIP są odrzucane, a aplikacja ostrzega, gdy Steam nadal działa.
 - **Naprawiono:** przycisk *Otwórz* obok folderu danych pokazywał od v3.2.0 tekst przycisku miejsca na dysku.
 - **Testy:** 12 nowych testów (`test_savegames.py`), łącznie 345.
+
 ## [3.2.1] – 2026-12-19
 
 ### Bezpieczeństwo – Szyfrowany pilot w telefonie

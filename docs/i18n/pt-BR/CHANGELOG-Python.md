@@ -4,6 +4,12 @@
 
 Os dois programas compartilham um mesmo número de versão e saem no mesmo release. Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [3.2.3] – 2026-12-19
+
+### Corrigido – Horas dos jogos em execução exibidas altas demais
+- **Horas dos jogos em execução:** enquanto um jogo estava em idle, a visão geral somava todo o tempo de execução ao número da Steam. Mas a biblioteca é recarregada a cada poucos minutos e o número da Steam já contém parte da sessão – ela era contada duas vezes. Um jogo mostrava, por ex., 30,8 / 26 h quando na verdade tinha 25,9 h, e parecia que a parada na meta não funcionava. A parada sempre esteve certa (cada jogo roda só até a meta + 6 min). Agora a lista mostra *horas no início + tempo rodado* (o número da Steam só vence se for maior).
+- **Testes:** 3 testes novos (`test_live_hours.py`), 348 no total.
+
 ## [3.2.2] – 2026-12-19
 
 ### Adicionado – Gerenciador de saves
@@ -11,6 +17,7 @@ Os dois programas compartilham um mesmo número de versão e saem no mesmo relea
 - **Restauração segura:** antes de cada restauração os arquivos atuais são salvos primeiro (essas cópias de segurança nunca são apagadas), arquivos que não estão no backup ficam onde estão, caminhos inseguros num ZIP são recusados e o app avisa se a Steam ainda estiver aberta.
 - **Corrigido:** o botão *Abrir* ao lado da pasta de dados mostrava desde a v3.2.0 o texto do botão de espaço em disco.
 - **Testes:** 12 testes novos (`test_savegames.py`), 345 no total.
+
 ## [3.2.1] – 2026-12-19
 
 ### Segurança – Controle remoto pelo celular criptografado

@@ -4,6 +4,12 @@
 
 Beide programma's delen één versienummer en verschijnen in dezelfde release. Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [3.2.3] – 2026-12-19
+
+### Opgelost – Uren van lopende spellen te hoog getoond
+- **Uren van lopende spellen:** terwijl een spel idlede, telde het overzicht de hele looptijd bij het getal van Steam op. De bibliotheek wordt echter om de paar minuten herladen en het getal van Steam bevat al een deel van de sessie – die werd dus dubbel geteld. Een spel toonde bijv. 30,8 / 26 u terwijl het echt 25,9 u had, en het leek alsof de doelstop niet werkte. De stop zelf was altijd juist (elk spel loopt alleen tot doel + 6 min). Nu toont de lijst *uren bij start + verstreken tijd* (het getal van Steam wint alleen als het hoger is).
+- **Tests:** 3 nieuwe tests (`test_live_hours.py`), 348 in totaal.
+
 ## [3.2.2] – 2026-12-19
 
 ### Toegevoegd – Savegame-beheer
@@ -11,6 +17,7 @@ Beide programma's delen één versienummer en verschijnen in dezelfde release. E
 - **Veilig terugzetten:** voor elke terugzetting worden de huidige bestanden eerst geback-upt (deze veiligheidskopieën worden nooit opgeruimd), bestanden die niet in de back-up staan blijven staan, onveilige paden in een ZIP worden geweigerd en de app waarschuwt als Steam nog draait.
 - **Opgelost:** de knop *Openen* naast de gegevensmap toonde sinds v3.2.0 de tekst van de schijfruimteknop.
 - **Tests:** 12 nieuwe tests (`test_savegames.py`), in totaal 345.
+
 ## [3.2.1] – 2026-12-19
 
 ### Beveiliging – Versleutelde telefoonbediening

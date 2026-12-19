@@ -4,6 +4,12 @@
 
 Les deux programmes partagent un même numéro de version et sont publiés ensemble. Une version absente ici ne contient aucune modification de ce programme.
 
+## [3.2.3] – 2026-12-19
+
+### Corrigé – Heures des jeux en cours affichées trop hautes
+- **Heures des jeux en cours :** pendant qu'un jeu tournait, l'aperçu ajoutait toute la durée d'exécution au chiffre de Steam. Or la bibliothèque est rechargée toutes les quelques minutes et le chiffre de Steam contient déjà une partie de la session – elle était donc comptée deux fois. Un jeu affichait par ex. 30,8 / 26 h alors qu'il avait en réalité 25,9 h, et l'arrêt à l'objectif semblait ne pas fonctionner. L'arrêt lui-même a toujours été correct (chaque jeu tourne seulement jusqu'à l'objectif + 6 min). La liste affiche maintenant *heures au démarrage + temps écoulé* (le chiffre de Steam l'emporte seulement s'il est plus élevé).
+- **Tests :** 3 nouveaux tests (`test_live_hours.py`), 348 au total.
+
 ## [3.2.2] – 2026-12-19
 
 ### Ajouté – Gestionnaire de sauvegardes
@@ -11,6 +17,7 @@ Les deux programmes partagent un même numéro de version et sont publiés ensem
 - **Restauration sûre :** avant chaque restauration, les fichiers actuels sont d'abord sauvegardés (ces copies de sécurité ne sont jamais supprimées), les fichiers absents de la sauvegarde restent en place, les chemins dangereux d'un ZIP sont refusés, et l'application avertit si Steam tourne encore.
 - **Corrigé :** le bouton *Ouvrir* à côté du dossier de données affichait depuis la v3.2.0 le texte du bouton d'espace disque.
 - **Tests :** 12 nouveaux tests (`test_savegames.py`), 345 au total.
+
 ## [3.2.1] – 2026-12-19
 
 ### Sécurité – Télécommande mobile chiffrée

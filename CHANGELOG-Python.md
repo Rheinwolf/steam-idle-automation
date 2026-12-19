@@ -4,6 +4,12 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [3.2.3] – 2026-12-19
+
+### Fixed – Hours of running games shown too high
+- **Hours of running games:** while a game was idling, the overview added the whole run time on top of Steam's number. But the library is refreshed every few minutes, and Steam's number already contains part of the run – so the run was counted twice. A game showed e.g. 30.8 / 26 h while it really had 25.9 h, and it looked as if the target stop did not work. The stop itself was always right (each game runs only until target + 6 min). Now the list shows *hours at start + time run* (Steam's number wins only when it is higher).
+- **Tests:** 3 new tests (`test_live_hours.py`), 348 in total.
+
 ## [3.2.2] – 2026-12-19
 
 ### Added – Savegame manager
@@ -11,6 +17,7 @@ Both programs share one version number and come in the same release. A version t
 - **Safe restore:** before every restore the current files are backed up first (these safety copies are never pruned), files not in the backup are left alone, unsafe paths in a ZIP are refused, and the app warns when Steam is still running.
 - **Fixed:** the *Open* button next to the data folder showed the disk-space button's text since v3.2.0.
 - **Tests:** 12 new tests (`test_savegames.py`), 345 in total.
+
 ## [3.2.1] – 2026-12-19
 
 ### Security – Encrypted phone remote
