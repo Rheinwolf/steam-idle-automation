@@ -76,6 +76,14 @@ Dostajesz przegląd z postępem i pozostałym czasem, start/stop dla ⏱ Czasu g
 - **Bezpieczeństwo:** domyślnie wyłączony. Każde żądanie wymaga kodu parowania, 10 błędnych kodów blokuje adres na minutę, *Nowy kod* rozłącza wszystkie telefony. Osiągnięcia startują dopiero po potwierdzeniu na telefonie.
 - **Programiści:** API dla przyszłej natywnej aplikacji opisano w [docs/REMOTE_API.md](../../REMOTE_API.md).
 
+### 📱 Aplikacja na telefon z Androidem i iPhone (nowość w 3.0.8)
+
+Prawdziwa aplikacja zamiast strony w przeglądarce – te same funkcje, do tego skaner QR, kilka komputerów i powiadomienia w tle. Jeden kod Flutter dla obu telefonów (`mobile/`); każde wydanie zawiera ją z tym samym numerem wersji co programy na PC.
+
+- **Android:** pobierz `SteamIdleAutomation-vX.Y.Z-Android.apk` z wydania, otwórz i raz zezwól na *Instalowanie nieznanych aplikacji*. Aktualizacje instalują się na starą wersję.
+- **iPhone:** pobierz `SteamIdleAutomation-vX.Y.Z-iOS-unsigned.ipa` i zainstaluj przez [Sideloadly](https://sideloadly.io/) z własnym Apple ID (za darmo). Apple pozwala takim aplikacjom działać 7 dni; Sideloadly odnawia je automatycznie, dopóki działa na PC.
+- **Parowanie:** na PC włącz *Ustawienia → Pilot w telefonie*, w aplikacji stuknij *Dodaj PC → Skanuj kod QR*.
+
 ## Plan rozwoju
 
 | Wersja | Zawartość | Status |

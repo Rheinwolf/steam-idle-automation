@@ -1,6 +1,6 @@
 # Phone remote – API v1
 
-Both programs (Python/Tkinter and Flutter/Dart) serve the same page and the same JSON API, so one phone remote works with either of them. This file is the contract for every client: the built-in web page today, a native phone app later.
+Both programs (Python/Tkinter and Flutter/Dart) serve the same page and the same JSON API, so one phone remote works with either of them. This file is the contract for every client: the built-in web page and the phone app for Android and iPhone (`mobile/`, since 3.0.8).
 
 **Stability promise:** inside API version 1, fields and endpoints are only ever *added*. A client must ignore fields it does not know. Anything that would break a client raises `api` to 2 and moves to `/api/v2/`. New features are announced in `capabilities` (see `/api/v1/ping`), so a client can show a button only when the PC can do it.
 
@@ -118,8 +118,15 @@ Body `{"action": "…", …}`. Answer `{"ok": true, "message": "…"}` or `{"ok"
 
 ## Native app checklist
 
+The phone app in `mobile/` follows these steps (`lib/api/`, `lib/app_state.dart`, `lib/background.dart`). For development without Steam, `python mobile/tool/fake_pc.py` runs the real Python server with made-up games.
+
+
 1. Scan the QR code → host, port, code. Call `ping`, check `api == 1`.
 2. Store host, port and code securely; several PCs are fine.
 3. Poll `status` every few seconds while visible; `events` in the background for notifications.
 4. Show buttons only for actions listed in `capabilities`.
 5. Ask the user before `achievements_start` and send `confirm: true`.
+
+## Planned: encryption (TLS with certificate pinning)
+
+Next step, announced through a new capability so old clients keep working: the PC creates its own TLS certificate on first start and also listens with HTTPS; the QR code then carries the certificate's SHA-256 fingerprint (`&fp=…`) and the phone accepts only that certificate (pinning). TLS encrypts with AES-256-GCM, so nobody on the same Wi-Fi can read or change the traffic. For the road, a private tunnel (Tailscale / WireGuard) stays the recommendation instead of opening a port to the internet.

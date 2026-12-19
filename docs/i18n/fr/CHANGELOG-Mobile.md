@@ -1,0 +1,16 @@
+# Journal des modifications – Steam Idle Remote (app mobile, Android + iPhone)
+
+> 🌍 [English](../../../CHANGELOG-Mobile.md) · Français
+
+L'app mobile partage le numéro de version des programmes PC et est reconstruite à chaque version. Une version absente ici ne contient aucun changement de l'app.
+
+## [3.0.8] – 2026-12-19
+
+### Ajouté – L'application mobile pour Android et iPhone
+- **Une app pour les deux téléphones :** écrite en Flutter (`mobile/`), Android et iPhone ont donc toujours les mêmes fonctions et la même version. Elle réutilise du code du programme Flutter de bureau (règles du code d'appairage, version de l'API, règles de recherche).
+- **Appairage :** scanne le code QR de *Paramètres → Télécommande mobile* ou saisis le lien / l'adresse et le code. Plusieurs PC sont possibles ; adresse, port et code sont gardés dans le coffre du téléphone (Android Keystore / trousseau iPhone).
+- **Tout ce que fait la télécommande web :** aperçu avec progression et temps restant, démarrer/arrêter Temps de jeu, Succès (avec confirmation) et Paquets gratuits, recharger la bibliothèque, les listes avec filtres et recherche (mêmes règles que les tableaux du PC : `>20`, `!demo`, `a | b`, `5..10`), démarrer/arrêter un jeu d'un geste, jeux en même temps, le journal. Les boutons n'apparaissent que pour ce que le PC propose.
+- **Notifications :** interroge chaque PC environ toutes les 15 minutes en arrière-plan et signale les tâches terminées ou arrêtées, les jeux ayant atteint leur objectif et les nouveaux paquets gratuits.
+- **17 langues**, le look sombre Steam des programmes PC.
+- **Téléchargements à chaque version :** `…-Android.apk` (signé avec la clé du projet, les mises à jour s'installent par-dessus) et `…-iOS-unsigned.ipa` (à installer avec Sideloadly et ton identifiant Apple).
+- **Tests :** 18 tests, dont 3 contre le vrai serveur Python de télécommande (`mobile/tool/fake_pc.py`) ; ils ont trouvé et corrigé un `Content-Length` manquant sur les commandes.

@@ -76,6 +76,14 @@ Steam Idle Automation은 따로 또는 나란히 설치·사용·업데이트할
 - **보안:** 기본값은 꺼짐. 모든 요청에 페어링 코드가 필요하고, 10번 틀리면 해당 주소가 1분간 잠기며, *새 코드*는 모든 휴대폰의 연결을 끊습니다. 도전 과제는 휴대폰에서 확인한 뒤에만 시작됩니다.
 - **개발자:** 향후 네이티브 앱용 API는 [docs/REMOTE_API.md](../../REMOTE_API.md)에 설명되어 있습니다.
 
+### 📱 Android 및 iPhone용 휴대폰 앱 (3.0.8 신규)
+
+브라우저 페이지 대신 진짜 앱 – 같은 기능에 QR 스캐너, 여러 PC, 백그라운드 알림이 더해졌습니다. 두 휴대폰에 하나의 Flutter 코드(`mobile/`)를 사용하며, 모든 릴리스에 PC 프로그램과 같은 버전 번호로 포함됩니다.
+
+- **Android:** 릴리스에서 `SteamIdleAutomation-vX.Y.Z-Android.apk`를 내려받아 열고 *알 수 없는 앱 설치*를 한 번 허용하세요. 업데이트는 이전 버전 위에 설치됩니다.
+- **iPhone:** `SteamIdleAutomation-vX.Y.Z-iOS-unsigned.ipa`를 내려받아 [Sideloadly](https://sideloadly.io/)와 본인 Apple ID(무료)로 설치하세요. Apple은 이런 앱을 7일 동안 실행하도록 허용하며, Sideloadly가 PC에서 실행 중이면 자동으로 갱신합니다.
+- **페어링:** PC에서 *설정 → 휴대폰 리모컨*을 켜고, 앱에서 *PC 추가 → QR 코드 스캔*을 누르세요.
+
 ## 로드맵
 
 | 버전 | 내용 | 상태 |

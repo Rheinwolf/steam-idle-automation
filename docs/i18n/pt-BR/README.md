@@ -76,6 +76,14 @@ Você tem a visão geral com progresso e tempo restante, iniciar/parar ⏱ Tempo
 - **Segurança:** desligado por padrão. Toda requisição exige o código de pareamento, 10 códigos errados bloqueiam o endereço por um minuto, *Novo código* desconecta todos os celulares. As conquistas só começam após confirmação no celular.
 - **Desenvolvedores:** a API para um futuro app nativo está em [docs/REMOTE_API.md](../../REMOTE_API.md).
 
+### 📱 App de celular para Android e iPhone (novo na 3.0.8)
+
+Um app de verdade em vez da página do navegador – as mesmas funções, mais leitor de QR, vários PCs e notificações em segundo plano. Um só código Flutter para os dois celulares (`mobile/`); cada release o traz com o mesmo número de versão dos programas do PC.
+
+- **Android:** baixe `SteamIdleAutomation-vX.Y.Z-Android.apk` do release, abra e permita *Instalar apps desconhecidos* uma vez. Atualizações instalam por cima da versão antiga.
+- **iPhone:** baixe `SteamIdleAutomation-vX.Y.Z-iOS-unsigned.ipa` e instale com o [Sideloadly](https://sideloadly.io/) e seu próprio Apple ID (grátis). A Apple deixa esses apps rodarem por 7 dias; o Sideloadly os renova automaticamente enquanto estiver rodando no PC.
+- **Parear:** no PC ative *Configurações → Controle pelo celular*, no app toque em *Adicionar PC → Ler código QR*.
+
 ## Roteiro
 
 | Versão | Conteúdo | Status |

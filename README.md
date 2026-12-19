@@ -84,7 +84,15 @@ You get the overview with progress and time left, start/stop for ⏱ Playtime, �
 
 - **On the road:** install [Tailscale](https://tailscale.com/) on the PC and the phone and use the address marked *Tailscale* (100.x.x.x).
 - **Security:** off by default. Every request needs the pairing code, 10 wrong codes lock that address for a minute, *New code* disconnects every phone. Achievements only start after a confirmation on the phone.
-- **Developers:** the API for a future native app is described in [docs/REMOTE_API.md](docs/REMOTE_API.md).
+- **Developers:** the API (used by the web page and the phone app) is described in [docs/REMOTE_API.md](docs/REMOTE_API.md).
+
+### 📱 Phone app for Android and iPhone (new in 3.0.8)
+
+A real app instead of the browser page – same features, plus a QR scanner, several PCs, and notifications in the background. One Flutter code base for both phones (`mobile/`); every release ships it with the same version number as the PC programs.
+
+- **Android:** download `SteamIdleAutomation-vX.Y.Z-Android.apk` from the release, open it, allow *Install unknown apps* once. Updates install over the old version.
+- **iPhone:** download `SteamIdleAutomation-vX.Y.Z-iOS-unsigned.ipa` and install it with [Sideloadly](https://sideloadly.io/) and your own Apple ID (free). Apple lets such apps run for 7 days; Sideloadly renews them automatically while it runs on the PC.
+- **Pair:** on the PC turn on *Settings → Phone remote*, in the app tap *Add PC → Scan QR code*.
 
 ## Roadmap
 

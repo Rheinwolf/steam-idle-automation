@@ -1,0 +1,16 @@
+# Changelog – Steam Idle Remote (phone app, Android + iPhone)
+
+> 🌍 **Translations:** [Deutsch](docs/i18n/de/CHANGELOG-Mobile.md) · [Français](docs/i18n/fr/CHANGELOG-Mobile.md) · [Español](docs/i18n/es/CHANGELOG-Mobile.md) · [Italiano](docs/i18n/it/CHANGELOG-Mobile.md) · [Português (BR)](docs/i18n/pt-BR/CHANGELOG-Mobile.md) · [Nederlands](docs/i18n/nl/CHANGELOG-Mobile.md) · [Polski](docs/i18n/pl/CHANGELOG-Mobile.md) · [Русский](docs/i18n/ru/CHANGELOG-Mobile.md) · [Українська](docs/i18n/uk/CHANGELOG-Mobile.md) · [Türkçe](docs/i18n/tr/CHANGELOG-Mobile.md) · [日本語](docs/i18n/ja/CHANGELOG-Mobile.md) · [简体中文](docs/i18n/zh-CN/CHANGELOG-Mobile.md) · [繁體中文](docs/i18n/zh-TW/CHANGELOG-Mobile.md) · [한국어](docs/i18n/ko/CHANGELOG-Mobile.md) · [العربية](docs/i18n/ar/CHANGELOG-Mobile.md) · [हिन्दी](docs/i18n/hi/CHANGELOG-Mobile.md)
+
+The phone app shares the version number of the PC programs and is rebuilt for every release. A version that is missing here contains no changes to the app.
+
+## [3.0.8] – 2026-12-19
+
+### Added – The phone app for Android and iPhone
+- **One app for both phones:** written in Flutter (`mobile/`), so Android and iPhone always have the same features and the same version. It reuses code of the Flutter desktop program (pairing-code rules, API version, search rules).
+- **Pairing:** scan the QR code of *Settings → Phone remote* or type the link / address and code. Several PCs are fine; address, port and code are kept in the phone's safe (Android Keystore / iPhone Keychain).
+- **Everything the web remote can do:** overview with progress and time left, start/stop for Playtime, Achievements (with a confirmation) and Free Packages, reload the library, the lists with filters and search (the same rules as the PC tables: `>20`, `!demo`, `a | b`, `5..10`), start/stop single games with a tap, games at the same time, the log. Buttons only appear for what the PC offers.
+- **Notifications:** checks each PC about every 15 minutes in the background and reports finished or stopped runs, games that reached their target and new free packages.
+- **17 languages**, the dark Steam look of the PC programs.
+- **Downloads in every release:** `…-Android.apk` (signed with the project key, updates install over the old version) and `…-iOS-unsigned.ipa` (install with Sideloadly and your own Apple ID).
+- **Tests:** 18 tests, 3 of them against the real Python remote server (`mobile/tool/fake_pc.py`); they found and fixed a missing `Content-Length` on commands.

@@ -1,0 +1,98 @@
+app_name	Steam Idle Remote
+pcs_title	Ваші ПК
+pcs_empty	Ще немає пов'язаних ПК. На ПК відкрийте Налаштування → Пульт на телефоні, увімкніть його та відскануйте QR-код.
+add_pc	Додати ПК
+pair_title	Пов'язати ПК
+pair_scan	Сканувати QR-код
+pair_or_manual	…або ввести вручну
+pair_link	Посилання з ПК (http://…/?t=…)
+pair_host	Адреса (IP або ім'я)
+pair_port	Порт
+pair_code	Код зв'язку
+pair_connect	Під'єднати
+pair_checking	Перевірка…
+pair_tailscale	Не вдома? Встановіть Tailscale на ПК і телефон та використовуйте адресу ПК виду 100.x.
+err_offline	ПК недоступний. Він увімкнений і в тій самій мережі (або в Tailscale)?
+err_auth	Неправильний код зв'язку. Пов'яжіть ПК знову.
+err_locked	Забагато неправильних кодів. Зачекайте хвилину й спробуйте знову.
+err_api	Цей ПК використовує новішу версію пульта. Оновіть застосунок.
+err_server	Відповідь ПК: %1$s
+err_link	Це не схоже на посилання для зв'язку чи адресу.
+err_scan	Сканер недоступний. Введіть посилання або код вручну.
+tab_home	Огляд
+tab_lists	Списки
+tab_log	Журнал
+tab_settings	Налаштування
+sec_playtime	Час у грі
+sec_achievements	Досягнення
+sec_free	Безкоштовні пакети
+sec_library	Бібліотека
+state_live	працює
+state_standby	очікування
+state_idle	зупинено
+k_active	Активні
+k_open	Залишилось
+k_eta	Залишилось часу
+k_waiting	Очікують
+k_claimed	Отримано
+k_session	Цей запуск
+progress_done	%1$d %% · готово %2$d з %3$d
+ach_progress	%1$d / %2$d відкрито
+start	Старт
+stop	Стоп
+reload_library	Оновити бібліотеку
+lib_titles	Ігор: %1$d
+lib_loading	завантаження…
+lib_source	Джерело: %1$s
+free_no_session	Вхід у Steam на ПК ще не налаштовано.
+free_pause_until	до %1$s
+active_title	Зараз працює
+nothing_running	Зараз нічого не запущено.
+ach_confirm_title	Відкрити досягнення?
+ach_confirm_text	Це відкриє справжні досягнення у вашому акаунті Steam. Скасувати неможливо.
+ach_confirm_ok	Відкрити
+cancel	Скасувати
+f_all	Усі
+f_running	Працюють
+f_open	Відкриті
+f_done	Готово
+f_checked	Перевірено
+f_skipped	Пропущено
+f_waiting	Очікують
+f_claimed	Отримано
+f_cooldown	Пауза
+search_hint	Назва або ID застосунку
+load_more	Завантажити ще
+list_count	Записів: %1$d
+st_running	працює
+st_queued	у черзі
+st_done	готово
+st_excluded	виключено
+st_waiting	очікує
+st_claiming	отримання
+st_cooldown	пауза
+st_claimed	отримано
+st_skipped	пропущено
+hours_of	%1$s / %2$s год
+hours	%1$s год
+ach_of	%1$d / %2$d досягнень
+log_empty	Журнал порожній.
+slots	Ігор одночасно
+notifications	Сповіщення
+notifications_text	Опитує цей ПК приблизно кожні 15 хвилин і повідомляє, коли щось завершилось або зупинилось.
+forget_pc	Видалити цей ПК
+forget_confirm	Видалити %1$s з цього телефона? Його можна знову пов'язати будь-коли.
+remove	Видалити
+offline_banner	Зв'язок втрачено – повторюємо…
+sent	Надіслано
+game_toggle	Запустити або зупинити цю гру
+about	Про застосунок
+app_version	Версія застосунку %1$s · API пульта v1
+pc_program	Програма на ПК
+n_channel	Активність ПК
+n_started	%1$s: запущено
+n_finished	%1$s: готово, більше нічого робити
+n_stopped	%1$s: зупинено, робота залишилась
+n_standby	%1$s: чекає на нові ігри
+n_game_finished	%1$s досягла мети
+n_free_claimed	Додано нових безкоштовних пакетів: %1$d

@@ -1,0 +1,98 @@
+app_name	Steam Idle Remote
+pcs_title	Your PCs
+pcs_empty	No PC paired yet. On your PC open Settings → Phone remote, turn it on and scan the QR code.
+add_pc	Add PC
+pair_title	Pair a PC
+pair_scan	Scan QR code
+pair_or_manual	…or enter it by hand
+pair_link	Link from the PC (http://…/?t=…)
+pair_host	Address (IP or name)
+pair_port	Port
+pair_code	Pairing code
+pair_connect	Connect
+pair_checking	Checking…
+pair_tailscale	On the road? Install Tailscale on the PC and the phone and use the PC's 100.x address.
+err_offline	PC not reachable. Is it on and in the same network (or in Tailscale)?
+err_auth	Wrong pairing code. Pair the PC again.
+err_locked	Too many wrong codes. Wait a minute and try again.
+err_api	This PC speaks a newer remote version. Please update this app.
+err_server	The PC answered: %1$s
+err_link	That does not look like a pairing link or address.
+err_scan	The scanner is not available. Enter the link or the code by hand.
+tab_home	Overview
+tab_lists	Lists
+tab_log	Log
+tab_settings	Settings
+sec_playtime	Playtime
+sec_achievements	Achievements
+sec_free	Free packages
+sec_library	Library
+state_live	running
+state_standby	standby
+state_idle	stopped
+k_active	Running
+k_open	Open
+k_eta	Remaining
+k_waiting	Waiting
+k_claimed	Claimed
+k_session	This run
+progress_done	%1$d %% · %2$d of %3$d done
+ach_progress	%1$d / %2$d unlocked
+start	Start
+stop	Stop
+reload_library	Reload library
+lib_titles	%1$d titles
+lib_loading	loading…
+lib_source	Source: %1$s
+free_no_session	The Steam login is not set up on the PC yet.
+free_pause_until	until %1$s
+active_title	Running now
+nothing_running	Nothing is running right now.
+ach_confirm_title	Unlock achievements?
+ach_confirm_text	This unlocks real achievements on your Steam account. It cannot be undone.
+ach_confirm_ok	Unlock
+cancel	Cancel
+f_all	All
+f_running	Running
+f_open	Open
+f_done	Done
+f_checked	Checked
+f_skipped	Skipped
+f_waiting	Waiting
+f_claimed	Claimed
+f_cooldown	Cooldown
+search_hint	Name or app ID
+load_more	Load more
+list_count	%1$d entries
+st_running	running
+st_queued	queued
+st_done	done
+st_excluded	excluded
+st_waiting	waiting
+st_claiming	claiming
+st_cooldown	cooldown
+st_claimed	claimed
+st_skipped	skipped
+hours_of	%1$s / %2$s h
+hours	%1$s h
+ach_of	%1$d / %2$d achievements
+log_empty	The log is empty.
+slots	Games at the same time
+notifications	Notifications
+notifications_text	Checks this PC about every 15 minutes and tells you when something finishes or stops.
+forget_pc	Remove this PC
+forget_confirm	Remove %1$s from this phone? You can pair it again any time.
+remove	Remove
+offline_banner	Connection lost – trying again…
+sent	Sent
+game_toggle	Start or stop this game
+about	About
+app_version	App version %1$s · remote API v1
+pc_program	PC program
+n_channel	PC activity
+n_started	%1$s started
+n_finished	%1$s finished – nothing left to do
+n_stopped	%1$s stopped with work left
+n_standby	%1$s is waiting for new games
+n_game_finished	%1$s reached its goal
+n_free_claimed	%1$d new free packages added

@@ -1,0 +1,16 @@
+# Değişiklik günlüğü – Steam Idle Remote (telefon uygulaması, Android + iPhone)
+
+> 🌍 [English](../../../CHANGELOG-Mobile.md) · Türkçe
+
+Telefon uygulaması PC programlarıyla aynı sürüm numarasını taşır ve her sürüm için yeniden derlenir. Burada olmayan bir sürüm uygulamada değişiklik içermez.
+
+## [3.0.8] – 2026-12-19
+
+### Eklendi – Android ve iPhone için telefon uygulaması
+- **İki telefon için tek uygulama:** Flutter ile yazıldı (`mobile/`), böylece Android ve iPhone her zaman aynı özelliklere ve aynı sürüme sahip olur. Flutter masaüstü programının kodunu yeniden kullanır (eşleştirme kodu kuralları, API sürümü, arama kuralları).
+- **Eşleştirme:** *Ayarlar → Telefon kumandası*'ndaki QR kodu tarayın veya bağlantıyı / adresi ve kodu yazın. Birden çok PC olur; adres, port ve kod telefonun kasasında saklanır (Android Keystore / iPhone Anahtar Zinciri).
+- **Web kumandasının yaptığı her şey:** ilerleme ve kalan süreyle genel bakış, Oynama süresi, Başarımlar (onaylı) ve Ücretsiz paketler için başlat/durdur, kütüphaneyi yeniden yükleme, filtre ve aramalı listeler (PC tablolarıyla aynı kurallar: `>20`, `!demo`, `a | b`, `5..10`), tek oyunları bir dokunuşla başlatma/durdurma, aynı anda oyun sayısı, günlük. Düğmeler yalnızca PC'nin sunduğu şeyler için görünür.
+- **Bildirimler:** her PC'yi arka planda yaklaşık 15 dakikada bir yoklar ve biten ya da durdurulan çalışmaları, hedefe ulaşan oyunları ve yeni ücretsiz paketleri bildirir.
+- **17 dil**, PC programlarının koyu Steam görünümü.
+- **Her sürümde indirmeler:** `…-Android.apk` (proje anahtarıyla imzalı, güncellemeler eski sürümün üzerine kurulur) ve `…-iOS-unsigned.ipa` (Sideloadly ve Apple Kimliğinizle kurun).
+- **Testler:** 18 test, 3'ü gerçek Python kumanda sunucusuna karşı (`mobile/tool/fake_pc.py`); komutlarda eksik bir `Content-Length` bulup düzelttiler.

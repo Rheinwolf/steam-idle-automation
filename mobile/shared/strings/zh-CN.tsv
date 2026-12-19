@@ -1,0 +1,98 @@
+app_name	Steam Idle Remote
+pcs_title	你的电脑
+pcs_empty	还没有配对的电脑。在电脑上打开“设置 → 手机遥控”,开启后扫描二维码。
+add_pc	添加电脑
+pair_title	配对电脑
+pair_scan	扫描二维码
+pair_or_manual	…或手动输入
+pair_link	电脑上的链接 (http://…/?t=…)
+pair_host	地址(IP 或名称)
+pair_port	端口
+pair_code	配对码
+pair_connect	连接
+pair_checking	正在检查…
+pair_tailscale	在外面?在电脑和手机上安装 Tailscale,并使用电脑的 100.x 地址。
+err_offline	无法连接电脑。它是否开机并在同一网络(或 Tailscale)中?
+err_auth	配对码错误。请重新配对电脑。
+err_locked	错误的配对码太多。请等一分钟再试。
+err_api	这台电脑使用更新版本的遥控。请更新此应用。
+err_server	电脑回复:%1$s
+err_link	这看起来不像配对链接或地址。
+err_scan	扫描器不可用。请手动输入链接或配对码。
+tab_home	概览
+tab_lists	列表
+tab_log	日志
+tab_settings	设置
+sec_playtime	游戏时间
+sec_achievements	成就
+sec_free	免费游戏包
+sec_library	游戏库
+state_live	运行中
+state_standby	待机
+state_idle	已停止
+k_active	运行中
+k_open	剩余
+k_eta	剩余时间
+k_waiting	等待中
+k_claimed	已领取
+k_session	本次运行
+progress_done	%1$d %% · 已完成 %2$d / %3$d
+ach_progress	已解锁 %1$d / %2$d
+start	开始
+stop	停止
+reload_library	重新加载游戏库
+lib_titles	%1$d 个游戏
+lib_loading	加载中…
+lib_source	来源:%1$s
+free_no_session	电脑上还没有设置 Steam 登录。
+free_pause_until	直到 %1$s
+active_title	正在运行
+nothing_running	目前没有运行任何内容。
+ach_confirm_title	解锁成就?
+ach_confirm_text	这会在你的 Steam 账户中解锁真实成就,无法撤销。
+ach_confirm_ok	解锁
+cancel	取消
+f_all	全部
+f_running	运行中
+f_open	未完成
+f_done	已完成
+f_checked	已检查
+f_skipped	已跳过
+f_waiting	等待中
+f_claimed	已领取
+f_cooldown	冷却中
+search_hint	名称或应用 ID
+load_more	加载更多
+list_count	%1$d 条
+st_running	运行中
+st_queued	排队中
+st_done	已完成
+st_excluded	已排除
+st_waiting	等待中
+st_claiming	领取中
+st_cooldown	冷却中
+st_claimed	已领取
+st_skipped	已跳过
+hours_of	%1$s / %2$s 小时
+hours	%1$s 小时
+ach_of	成就 %1$d / %2$d
+log_empty	日志为空。
+slots	同时运行的游戏数
+notifications	通知
+notifications_text	大约每 15 分钟检查一次这台电脑,在任务完成或停止时提醒你。
+forget_pc	移除这台电脑
+forget_confirm	要从这部手机上移除 %1$s 吗?随时可以重新配对。
+remove	移除
+offline_banner	连接中断 – 正在重试…
+sent	已发送
+game_toggle	开始或停止此游戏
+about	关于
+app_version	应用版本 %1$s · 遥控 API v1
+pc_program	电脑程序
+n_channel	电脑动态
+n_started	%1$s 已开始
+n_finished	%1$s 已完成 – 没有剩余任务
+n_stopped	%1$s 已停止,仍有任务未完成
+n_standby	%1$s 正在等待新游戏
+n_game_finished	%1$s 已达到目标
+n_free_claimed	新增 %1$d 个免费游戏包

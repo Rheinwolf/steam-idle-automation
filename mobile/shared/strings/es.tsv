@@ -1,0 +1,98 @@
+app_name	Steam Idle Remote
+pcs_title	Tus PC
+pcs_empty	Aún no hay ningún PC vinculado. En tu PC abre Ajustes → Mando del móvil, actívalo y escanea el código QR.
+add_pc	Añadir PC
+pair_title	Vincular un PC
+pair_scan	Escanear código QR
+pair_or_manual	…o escríbelo a mano
+pair_link	Enlace del PC (http://…/?t=…)
+pair_host	Dirección (IP o nombre)
+pair_port	Puerto
+pair_code	Código de vinculación
+pair_connect	Conectar
+pair_checking	Comprobando…
+pair_tailscale	¿Fuera de casa? Instala Tailscale en el PC y en el móvil y usa la dirección 100.x del PC.
+err_offline	No se puede contactar con el PC. ¿Está encendido y en la misma red (o en Tailscale)?
+err_auth	Código de vinculación incorrecto. Vuelve a vincular el PC.
+err_locked	Demasiados códigos erróneos. Espera un minuto e inténtalo de nuevo.
+err_api	Este PC usa una versión más nueva del mando remoto. Actualiza esta app.
+err_server	El PC responde: %1$s
+err_link	Eso no parece un enlace de vinculación ni una dirección.
+err_scan	El escáner no está disponible. Escribe el enlace o el código a mano.
+tab_home	Resumen
+tab_lists	Listas
+tab_log	Registro
+tab_settings	Ajustes
+sec_playtime	Tiempo de juego
+sec_achievements	Logros
+sec_free	Paquetes gratis
+sec_library	Biblioteca
+state_live	en marcha
+state_standby	en espera
+state_idle	detenido
+k_active	Activos
+k_open	Pendientes
+k_eta	Restante
+k_waiting	En espera
+k_claimed	Obtenidos
+k_session	Esta sesión
+progress_done	%1$d %% · %2$d de %3$d hechos
+ach_progress	%1$d / %2$d desbloqueados
+start	Iniciar
+stop	Detener
+reload_library	Recargar biblioteca
+lib_titles	%1$d títulos
+lib_loading	cargando…
+lib_source	Fuente: %1$s
+free_no_session	El inicio de sesión de Steam aún no está configurado en el PC.
+free_pause_until	hasta las %1$s
+active_title	En marcha ahora
+nothing_running	Ahora mismo no hay nada en marcha.
+ach_confirm_title	¿Desbloquear logros?
+ach_confirm_text	Esto desbloquea logros reales en tu cuenta de Steam. No se puede deshacer.
+ach_confirm_ok	Desbloquear
+cancel	Cancelar
+f_all	Todos
+f_running	En marcha
+f_open	Pendientes
+f_done	Hechos
+f_checked	Revisados
+f_skipped	Omitidos
+f_waiting	En espera
+f_claimed	Obtenidos
+f_cooldown	Enfriamiento
+search_hint	Nombre o ID de app
+load_more	Cargar más
+list_count	%1$d entradas
+st_running	en marcha
+st_queued	en cola
+st_done	hecho
+st_excluded	excluido
+st_waiting	en espera
+st_claiming	obteniendo
+st_cooldown	enfriamiento
+st_claimed	obtenido
+st_skipped	omitido
+hours_of	%1$s / %2$s h
+hours	%1$s h
+ach_of	%1$d / %2$d logros
+log_empty	El registro está vacío.
+slots	Juegos a la vez
+notifications	Notificaciones
+notifications_text	Consulta este PC cada 15 minutos aprox. y te avisa cuando algo termina o se detiene.
+forget_pc	Quitar este PC
+forget_confirm	¿Quitar %1$s de este móvil? Puedes volver a vincularlo cuando quieras.
+remove	Quitar
+offline_banner	Conexión perdida – reintentando…
+sent	Enviado
+game_toggle	Iniciar o detener este juego
+about	Información
+app_version	Versión de la app %1$s · API remota v1
+pc_program	Programa del PC
+n_channel	Actividad del PC
+n_started	%1$s iniciado
+n_finished	%1$s terminado – no queda nada por hacer
+n_stopped	%1$s detenido con trabajo pendiente
+n_standby	%1$s espera juegos nuevos
+n_game_finished	%1$s alcanzó su objetivo
+n_free_claimed	%1$d paquetes gratis nuevos añadidos

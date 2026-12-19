@@ -76,6 +76,14 @@ Je krijgt het overzicht met voortgang en resterende tijd, starten/stoppen voor �
 - **Veiligheid:** standaard uit. Elk verzoek vraagt de koppelcode, 10 foute codes blokkeren dat adres een minuut, *Nieuwe code* koppelt alle telefoons los. Prestaties starten pas na een bevestiging op de telefoon.
 - **Ontwikkelaars:** de API voor een toekomstige native app staat in [docs/REMOTE_API.md](../../REMOTE_API.md).
 
+### 📱 Telefoon-app voor Android en iPhone (nieuw in 3.0.8)
+
+Een echte app in plaats van de browserpagina – dezelfde functies, plus een QR-scanner, meerdere pc's en meldingen op de achtergrond. Eén Flutter-codebasis voor beide telefoons (`mobile/`); elke release levert hem met hetzelfde versienummer als de pc-programma's.
+
+- **Android:** download `SteamIdleAutomation-vX.Y.Z-Android.apk` uit de release, open hem en sta één keer *Onbekende apps installeren* toe. Updates installeren over de oude versie heen.
+- **iPhone:** download `SteamIdleAutomation-vX.Y.Z-iOS-unsigned.ipa` en installeer hem met [Sideloadly](https://sideloadly.io/) en je eigen Apple ID (gratis). Apple laat zulke apps 7 dagen draaien; Sideloadly vernieuwt ze automatisch zolang het op de pc draait.
+- **Koppelen:** zet op de pc *Instellingen → Telefoon-afstandsbediening* aan, tik in de app op *Pc toevoegen → QR-code scannen*.
+
 ## Roadmap
 
 | Versie | Inhoud | Status |

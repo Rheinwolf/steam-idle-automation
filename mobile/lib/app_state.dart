@@ -1,0 +1,273 @@
+import 'dart:async';
+import 'dart:math';
+
+import 'package:flutter/foundation.dart';
+
+import 'api/api.dart';
+import 'api/models.dart';
+import 'api/pairing.dart';
+import 'api/pc_store.dart';
+import 'background.dart';
+
+/// True when the search box uses the PC's column-filter rules instead of a plain word.
+bool isAdvancedQuery(String q) => RegExp(r'[!<>=|]|\.\.').hasMatch(q);
+
+enum Conn { connecting, online, offline, auth, locked, tooNew }
+
+class ListState {
+  const ListState({this.list = GameList.playtime, this.filter = 'all', this.query = '', this.items = const [], this.total = 0, this.loading = false});
+  final GameList list;
+  final String filter, query;
+  final List<Game> items;
+  final int total;
+  final bool loading;
+
+  ListState copyWith({String? filter, String? query, List<Game>? items, int? total, bool? loading}) => ListState(
+        list: list, filter: filter ?? this.filter, query: query ?? this.query, items: items ?? this.items,
+        total: total ?? this.total, loading: loading ?? this.loading);
+}
+
+/// Everything the screens show, in one place (like the "brain" behind the buttons).
+class AppState extends ChangeNotifier {
+  AppState({PcStore? store}) : _store = store ?? PcStore();
+  final PcStore _store;
+
+  List<Pc> pcs = [];
+  bool loaded = false;
+
+  // ---- the open PC ----
+  String? openId;
+  Status? status;
+  Ping? ping;
+  Conn conn = Conn.connecting;
+  ListState lists = const ListState();
+  List<String> log = [];
+  int _fails = 0;
+  int _listToken = 0;
+  Timer? _debounce;
+
+  /// Short messages for a snackbar; the remote page listens and shows them.
+  final messages = StreamController<String>.broadcast();
+
+  // ---- pairing ----
+  bool pairBusy = false;
+  String pairError = '';
+
+  Pc? get current => pcs.where((p) => p.id == openId).firstOrNull;
+
+  Future<void> init() async {
+    pcs = await _store.load();
+    loaded = true;
+    if (pcs.length == 1) openId = pcs.first.id;
+    notifyListeners();
+    if (pcs.any((p) => p.notify)) unawaited(Background.schedule());
+    if (openId != null) unawaited(open(openId!));
+  }
+
+  Future<void> open(String id) async {
+    if (pcs.every((p) => p.id != id)) return;
+    openId = id;
+    status = null;
+    ping = null;
+    log = [];
+    conn = Conn.connecting;
+    _fails = 0;
+    lists = const ListState();
+    notifyListeners();
+    await refresh();
+    await _loadPing();
+  }
+
+  void close() {
+    openId = null;
+    notifyListeners();
+  }
+
+  Future<void> _loadPing() async {
+    final pc = current;
+    if (pc == null) return;
+    try {
+      ping = await Api.forPc(pc).ping();
+    } on TooNewError {
+      conn = Conn.tooNew;
+    } on ApiError {
+      // try again with the next status poll
+    }
+    notifyListeners();
+  }
+
+  /// One poll of `GET /status` (every 3 seconds while the overview is on screen).
+  Future<void> refresh() async {
+    final pc = current;
+    if (pc == null) return;
+    try {
+      final s = await Api.forPc(pc).status();
+      if (openId != pc.id) return;
+      status = s;
+      conn = Conn.online;
+      _fails = 0;
+      if (ping == null) unawaited(_loadPing());
+      if (s.host.isNotEmpty && (s.host != pc.name || s.version != pc.version || s.app != pc.app)) {
+        await _saveAll([for (final p in pcs) p.id == pc.id ? p.copyWith(name: s.host, version: s.version, app: s.app) : p]);
+      }
+    } on AuthError {
+      conn = Conn.auth;
+    } on LockedError {
+      conn = Conn.locked;
+    } on ApiError {
+      _fails++;
+      if (_fails >= 2 || status == null) conn = Conn.offline;
+    }
+    notifyListeners();
+  }
+
+  Future<void> action(String name, [Map<String, Object> extra = const {}]) async {
+    final pc = current;
+    if (pc == null) return;
+    try {
+      final msg = await Api.forPc(pc).action(name, extra);
+      messages.add(msg.isEmpty ? 'sent' : '=$msg');
+    } on ServerError catch (e) {
+      messages.add('=${e.text}');
+    } on AuthError {
+      conn = Conn.auth;
+      notifyListeners();
+    } on ApiError {
+      messages.add('err_offline');
+    }
+    await Future<void>.delayed(const Duration(milliseconds: 600));
+    await refresh();
+    if (lists.items.isNotEmpty) reloadList();
+  }
+
+  // ---- lists ----
+  void setList(GameList l) {
+    lists = ListState(list: l);
+    reloadList();
+  }
+
+  void setFilter(String f) {
+    lists = lists.copyWith(filter: f);
+    reloadList();
+  }
+
+  void setQuery(String q) {
+    lists = lists.copyWith(query: q);
+    notifyListeners();
+    _debounce?.cancel();
+    _debounce = Timer(const Duration(milliseconds: 350), reloadList);
+  }
+
+  void reloadList() => _loadPage(0);
+  void loadMore() => _loadPage(lists.items.length);
+
+  Future<void> _loadPage(int offset) async {
+    final pc = current;
+    if (pc == null) return;
+    final token = ++_listToken;
+    final st = lists;
+    lists = st.copyWith(loading: true);
+    notifyListeners();
+    try {
+      // Search rules like on the PC (`>20`, `!demo`, `a | b`, `5..10`) are applied on the phone,
+      // so the PC is asked for everything; a plain word is searched by the PC itself.
+      final advanced = isAdvancedQuery(st.query);
+      final page = await Api.forPc(pc).games(st.list, st.filter, advanced ? '' : st.query.trim(), offset, limit: advanced ? 200 : 50);
+      if (token != _listToken) return;
+      lists = lists.copyWith(items: offset == 0 ? page.items : [...lists.items, ...page.items], total: page.total, loading: false);
+    } on ApiError {
+      if (token != _listToken) return;
+      lists = lists.copyWith(loading: false);
+    }
+    notifyListeners();
+  }
+
+  Future<void> loadLog() async {
+    final pc = current;
+    if (pc == null) return;
+    try {
+      log = await Api.forPc(pc).log(200);
+      notifyListeners();
+    } on ApiError {
+      // keep the old lines
+    }
+  }
+
+  // ---- pairing and PC management ----
+  Future<bool> pair(PairTarget? target) async {
+    if (target == null) {
+      pairError = 'err_link';
+      notifyListeners();
+      return false;
+    }
+    pairBusy = true;
+    pairError = '';
+    notifyListeners();
+    try {
+      final api = Api.forTarget(target);
+      final p = await api.ping();
+      final s = await api.status(); // proves the code
+      final existing = pcs.where((x) => x.host == target.host && x.port == target.port).firstOrNull;
+      final pc = (existing ?? Pc(id: _newId(), host: target.host, port: target.port, token: target.token)).copyWith(
+        token: target.token,
+        name: s.host.isNotEmpty ? s.host : (p.name.isNotEmpty ? p.name : target.host),
+        app: p.app,
+        version: p.version,
+        lastSeq: -1,
+      );
+      await _saveAll([...pcs.where((x) => x.id != pc.id), pc]);
+      unawaited(Background.schedule());
+      pairBusy = false;
+      await open(pc.id);
+      return true;
+    } on AuthError {
+      pairError = 'err_auth';
+    } on LockedError {
+      pairError = 'err_locked';
+    } on TooNewError {
+      pairError = 'err_api';
+    } on ServerError catch (e) {
+      pairError = '=${e.text}';
+    } on ApiError {
+      pairError = 'err_offline';
+    }
+    pairBusy = false;
+    notifyListeners();
+    return false;
+  }
+
+  Future<void> setNotify(String id, bool on) async {
+    await _saveAll([for (final p in pcs) p.id == id ? p.copyWith(notify: on) : p]);
+    if (on) {
+      await Background.requestPermission();
+      await Background.schedule();
+    }
+    notifyListeners();
+  }
+
+  Future<void> forget(String id) async {
+    await _saveAll(pcs.where((p) => p.id != id).toList());
+    openId = null;
+    notifyListeners();
+  }
+
+  Future<void> _saveAll(List<Pc> list) async {
+    // The background check may have advanced lastSeq in the meantime: keep the newer value.
+    final stored = {for (final p in await _store.load()) p.id: p};
+    final merged = [for (final p in list) stored[p.id] == null ? p : p.copyWith(lastSeq: max(p.lastSeq, stored[p.id]!.lastSeq))];
+    await _store.save(merged);
+    pcs = merged;
+  }
+
+  static String _newId() {
+    final r = Random.secure();
+    return List.generate(16, (_) => r.nextInt(256).toRadixString(16).padLeft(2, '0')).join();
+  }
+
+  @override
+  void dispose() {
+    _debounce?.cancel();
+    messages.close();
+    super.dispose();
+  }
+}

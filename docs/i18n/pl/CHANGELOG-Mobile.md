@@ -1,0 +1,16 @@
+# Dziennik zmian – Steam Idle Remote (aplikacja na telefon, Android + iPhone)
+
+> 🌍 [English](../../../CHANGELOG-Mobile.md) · Polski
+
+Aplikacja na telefon ma ten sam numer wersji co programy na PC i jest budowana od nowa przy każdym wydaniu. Jeśli jakiejś wersji tu brakuje, aplikacja się w niej nie zmieniła.
+
+## [3.0.8] – 2026-12-19
+
+### Nowość – Aplikacja na telefon z Androidem i iPhone
+- **Jedna aplikacja na oba telefony:** napisana we Flutterze (`mobile/`), aby Android i iPhone zawsze miały te same funkcje i tę samą wersję. Korzysta z kodu programu Flutter na komputer (zasady kodu parowania, wersja API, zasady wyszukiwania).
+- **Parowanie:** zeskanuj kod QR z *Ustawienia → Pilot w telefonie* albo wpisz link / adres i kod. Można dodać kilka komputerów; adres, port i kod są w sejfie telefonu (Android Keystore / pęk kluczy iPhone).
+- **Wszystko, co potrafi pilot w przeglądarce:** przegląd z postępem i pozostałym czasem, start/stop dla Czasu gry, Osiągnięć (z potwierdzeniem) i Darmowych pakietów, ponowne wczytanie biblioteki, listy z filtrami i wyszukiwaniem (te same zasady co w tabelach na PC: `>20`, `!demo`, `a | b`, `5..10`), start/stop pojedynczych gier jednym stuknięciem, liczba gier naraz, dziennik. Przyciski pojawiają się tylko dla tego, co oferuje PC.
+- **Powiadomienia:** mniej więcej co 15 minut sprawdza w tle każdy PC i zgłasza zakończone lub zatrzymane przebiegi, gry, które osiągnęły cel, i nowe darmowe pakiety.
+- **17 języków**, ciemny wygląd Steam jak w programach na PC.
+- **Pliki w każdym wydaniu:** `…-Android.apk` (podpisany kluczem projektu, aktualizacje instalują się na starą wersję) i `…-iOS-unsigned.ipa` (instalacja przez Sideloadly z Twoim Apple ID).
+- **Testy:** 18 testów, 3 z nich na prawdziwym serwerze pilota w Pythonie (`mobile/tool/fake_pc.py`); wykryły i pomogły naprawić brakujący `Content-Length` przy poleceniach.

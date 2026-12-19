@@ -1,0 +1,98 @@
+app_name	Steam Idle Remote
+pcs_title	Ваши ПК
+pcs_empty	Пока нет связанных ПК. На ПК откройте Настройки → Пульт на телефоне, включите его и отсканируйте QR-код.
+add_pc	Добавить ПК
+pair_title	Связать ПК
+pair_scan	Сканировать QR-код
+pair_or_manual	…или ввести вручную
+pair_link	Ссылка с ПК (http://…/?t=…)
+pair_host	Адрес (IP или имя)
+pair_port	Порт
+pair_code	Код связи
+pair_connect	Подключить
+pair_checking	Проверка…
+pair_tailscale	Не дома? Установите Tailscale на ПК и телефон и используйте адрес ПК вида 100.x.
+err_offline	ПК недоступен. Он включён и в той же сети (или в Tailscale)?
+err_auth	Неверный код связи. Свяжите ПК заново.
+err_locked	Слишком много неверных кодов. Подождите минуту и попробуйте снова.
+err_api	Этот ПК использует более новую версию пульта. Обновите приложение.
+err_server	Ответ ПК: %1$s
+err_link	Это не похоже на ссылку для связи или адрес.
+err_scan	Сканер недоступен. Введите ссылку или код вручную.
+tab_home	Обзор
+tab_lists	Списки
+tab_log	Журнал
+tab_settings	Настройки
+sec_playtime	Время в игре
+sec_achievements	Достижения
+sec_free	Бесплатные пакеты
+sec_library	Библиотека
+state_live	работает
+state_standby	ожидание
+state_idle	остановлено
+k_active	Активно
+k_open	Осталось
+k_eta	Осталось времени
+k_waiting	Ожидают
+k_claimed	Получено
+k_session	Этот запуск
+progress_done	%1$d %% · готово %2$d из %3$d
+ach_progress	%1$d / %2$d открыто
+start	Старт
+stop	Стоп
+reload_library	Обновить библиотеку
+lib_titles	Игр: %1$d
+lib_loading	загрузка…
+lib_source	Источник: %1$s
+free_no_session	Вход в Steam на ПК ещё не настроен.
+free_pause_until	до %1$s
+active_title	Сейчас работает
+nothing_running	Сейчас ничего не запущено.
+ach_confirm_title	Открыть достижения?
+ach_confirm_text	Это откроет настоящие достижения в вашем аккаунте Steam. Отменить нельзя.
+ach_confirm_ok	Открыть
+cancel	Отмена
+f_all	Все
+f_running	Работают
+f_open	Открытые
+f_done	Готово
+f_checked	Проверено
+f_skipped	Пропущено
+f_waiting	Ожидают
+f_claimed	Получено
+f_cooldown	Пауза
+search_hint	Название или ID приложения
+load_more	Загрузить ещё
+list_count	Записей: %1$d
+st_running	работает
+st_queued	в очереди
+st_done	готово
+st_excluded	исключено
+st_waiting	ожидает
+st_claiming	получение
+st_cooldown	пауза
+st_claimed	получено
+st_skipped	пропущено
+hours_of	%1$s / %2$s ч
+hours	%1$s ч
+ach_of	%1$d / %2$d достижений
+log_empty	Журнал пуст.
+slots	Игр одновременно
+notifications	Уведомления
+notifications_text	Опрашивает этот ПК примерно каждые 15 минут и сообщает, когда что-то завершилось или остановилось.
+forget_pc	Удалить этот ПК
+forget_confirm	Удалить %1$s с этого телефона? Его можно снова связать в любой момент.
+remove	Удалить
+offline_banner	Связь потеряна – повторяем…
+sent	Отправлено
+game_toggle	Запустить или остановить эту игру
+about	О приложении
+app_version	Версия приложения %1$s · API пульта v1
+pc_program	Программа на ПК
+n_channel	Активность ПК
+n_started	%1$s: запущено
+n_finished	%1$s: готово, больше делать нечего
+n_stopped	%1$s: остановлено, работа осталась
+n_standby	%1$s: ждёт новых игр
+n_game_finished	%1$s достигла цели
+n_free_claimed	Добавлено новых бесплатных пакетов: %1$d

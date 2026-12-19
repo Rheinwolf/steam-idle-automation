@@ -1,0 +1,98 @@
+app_name	Steam Idle Remote
+pcs_title	Bilgisayarların
+pcs_empty	Henüz eşleşmiş bilgisayar yok. Bilgisayarda Ayarlar → Telefon kumandası'nı aç, etkinleştir ve QR kodunu tara.
+add_pc	Bilgisayar ekle
+pair_title	Bilgisayar eşleştir
+pair_scan	QR kodu tara
+pair_or_manual	…ya da elle gir
+pair_link	Bilgisayardaki bağlantı (http://…/?t=…)
+pair_host	Adres (IP veya ad)
+pair_port	Port
+pair_code	Eşleştirme kodu
+pair_connect	Bağlan
+pair_checking	Kontrol ediliyor…
+pair_tailscale	Dışarıda mısın? Bilgisayara ve telefona Tailscale kur ve bilgisayarın 100.x adresini kullan.
+err_offline	Bilgisayara ulaşılamıyor. Açık ve aynı ağda (veya Tailscale'de) mı?
+err_auth	Yanlış eşleştirme kodu. Bilgisayarı yeniden eşleştir.
+err_locked	Çok fazla yanlış kod. Bir dakika bekleyip tekrar dene.
+err_api	Bu bilgisayar kumandanın daha yeni bir sürümünü kullanıyor. Lütfen uygulamayı güncelle.
+err_server	Bilgisayarın yanıtı: %1$s
+err_link	Bu bir eşleştirme bağlantısına veya adrese benzemiyor.
+err_scan	Tarayıcı kullanılamıyor. Bağlantıyı veya kodu elle gir.
+tab_home	Genel bakış
+tab_lists	Listeler
+tab_log	Günlük
+tab_settings	Ayarlar
+sec_playtime	Oyun süresi
+sec_achievements	Başarımlar
+sec_free	Ücretsiz paketler
+sec_library	Kütüphane
+state_live	çalışıyor
+state_standby	beklemede
+state_idle	durduruldu
+k_active	Etkin
+k_open	Açık
+k_eta	Kalan süre
+k_waiting	Bekleyen
+k_claimed	Alınan
+k_session	Bu çalışma
+progress_done	%%%1$d · %3$d içinden %2$d bitti
+ach_progress	%1$d / %2$d açıldı
+start	Başlat
+stop	Durdur
+reload_library	Kütüphaneyi yenile
+lib_titles	%1$d oyun
+lib_loading	yükleniyor…
+lib_source	Kaynak: %1$s
+free_no_session	Steam girişi bilgisayarda henüz ayarlanmadı.
+free_pause_until	%1$s saatine kadar
+active_title	Şu an çalışan
+nothing_running	Şu anda hiçbir şey çalışmıyor.
+ach_confirm_title	Başarımlar açılsın mı?
+ach_confirm_text	Bu, Steam hesabında gerçek başarımlar açar. Geri alınamaz.
+ach_confirm_ok	Aç
+cancel	İptal
+f_all	Tümü
+f_running	Çalışan
+f_open	Açık
+f_done	Biten
+f_checked	Kontrol edilen
+f_skipped	Atlanan
+f_waiting	Bekleyen
+f_claimed	Alınan
+f_cooldown	Bekleme süresi
+search_hint	Ad veya uygulama kimliği
+load_more	Daha fazla yükle
+list_count	%1$d kayıt
+st_running	çalışıyor
+st_queued	sırada
+st_done	bitti
+st_excluded	hariç
+st_waiting	bekliyor
+st_claiming	alınıyor
+st_cooldown	bekleme süresi
+st_claimed	alındı
+st_skipped	atlandı
+hours_of	%1$s / %2$s sa
+hours	%1$s sa
+ach_of	%1$d / %2$d başarım
+log_empty	Günlük boş.
+slots	Aynı anda oyun
+notifications	Bildirimler
+notifications_text	Bu bilgisayarı yaklaşık 15 dakikada bir yoklar ve bir şey bittiğinde veya durduğunda haber verir.
+forget_pc	Bu bilgisayarı kaldır
+forget_confirm	%1$s bu telefondan kaldırılsın mı? İstediğin zaman yeniden eşleştirebilirsin.
+remove	Kaldır
+offline_banner	Bağlantı koptu – yeniden deneniyor…
+sent	Gönderildi
+game_toggle	Bu oyunu başlat veya durdur
+about	Hakkında
+app_version	Uygulama sürümü %1$s · kumanda API v1
+pc_program	Bilgisayar programı
+n_channel	Bilgisayar etkinliği
+n_started	%1$s başladı
+n_finished	%1$s bitti – yapılacak bir şey kalmadı
+n_stopped	%1$s durduruldu, iş kaldı
+n_standby	%1$s yeni oyun bekliyor
+n_game_finished	%1$s hedefine ulaştı
+n_free_claimed	%1$d yeni ücretsiz paket eklendi
