@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'config_store.dart';
 import 'purchase_result.dart';
+import 'safe_store.dart';
 
 /// Redeem many Steam keys in one go (checklist item G). Same rules as the
 /// Python app's `key_redeem.py`: find every key in pasted text, POST each to
@@ -166,8 +167,7 @@ class KeyRedeem {
       });
     }
     if (rows.length > historyLimit) rows = rows.sublist(rows.length - historyLimit);
-    await file.parent.create(recursive: true);
-    await file.writeAsString(const JsonEncoder.withIndent(' ').convert(rows));
+    await SafeStore.atomicWriteJson(file.path, rows, indent: ' ');
   }
 
   static Future<(int, String)> _post(Uri uri, String cookies, String body) async {

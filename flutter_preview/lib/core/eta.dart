@@ -6,6 +6,7 @@ import '../models.dart';
 import 'config_store.dart';
 import 'l10n.dart';
 import 'price_target.dart';
+import 'safe_store.dart';
 
 /// Result shown on an ETA card. [details] explains every stage (hover tooltip).
 class EtaResult {
@@ -168,10 +169,10 @@ class EtaEngine {
         map.remove(k);
       }
       map.addAll(toMap());
-      final tmp = File('${f.path}.tmp');
-      await tmp.writeAsString('${const JsonEncoder.withIndent('  ').convert(map)}\n');
-      await tmp.rename(f.path);
-    } catch (_) {}
+      await SafeStore.atomicWriteJson(f.path, map);
+    } catch (_) {
+      // Statistics only; logged by SafeStore and saved again after the next finished game.
+    }
   }
 
   void prune() {

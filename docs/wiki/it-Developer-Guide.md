@@ -31,10 +31,13 @@ Il worker stampa `STATUS starting|achievements|running|finished|stopped|error`; 
 - Un numero di versione comune in `VERSION`, `src/steam_idle/__init__.py`, `flutter_preview/pubspec.yaml`, `mobile/pubspec.yaml`, `kAppVersion` in `flutter_preview/lib/main.dart` e `mobile/lib/version.dart`. Mai parti a due cifre (niente 2.10.0); piccole cose = passo di patch.
 - Ogni versione: voci in `CHANGELOG-Python.md`, `CHANGELOG-Flutter.md` (e `CHANGELOG-Mobile.md` se cambia l'app) più le loro 16 traduzioni.
 - Il repository usa **ID oggetto SHA-256**: `actions/checkout` non funziona, i workflow usano `git init --object-format=sha256`.
+- Salva i file di dati solo tramite **safe_store** (`src/steam_idle/safe_store.py` / `flutter_preview/lib/core/safe_store.dart`): file temporaneo univoco, verifica, `.bak`, blocco e unione quando salvano entrambi i programmi. Dati di test comuni alle due app: `tests/fixtures/shared/`.
 
 ## Release
 
 Ogni push su `main` crea una release `v<VERSION>`: Setup/Portable Windows per entrambi i programmi + Combo Setup, macOS `.dmg`/Portable, Linux `.AppImage`/`.tar.gz`/`.deb` (x86_64 + arm64), `.apk` Android, `.ipa` iOS non firmato, ZIP dei sorgenti e un pacchetto Docker GHCR.
+
+Una release viene costruita solo dopo che il job `verify` (tutti i test Python e Flutter più `flutter analyze`) è stato superato.
 
 ## Tenere aggiornata questa wiki
 

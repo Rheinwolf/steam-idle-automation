@@ -36,6 +36,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Callable, Iterable, Mapping, Optional
 
+from . import safe_store
+
 TARGET_HOURS = "hours"
 TARGET_PRICE = "price"
 TARGET_MODES = (TARGET_HOURS, TARGET_PRICE)
@@ -163,9 +165,7 @@ def known(appid: int) -> bool:
 
 def _write_json(path: Path, data: Any) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_suffix(".tmp")
-    tmp.write_text(json.dumps(data, indent=1, ensure_ascii=False), encoding="utf-8")
-    os.replace(tmp, path)
+    safe_store.atomic_write_json(path, data, indent=1)
 
 
 def load_cache(path: Path) -> dict[int, StorePrice]:

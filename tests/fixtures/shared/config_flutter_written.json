@@ -1,0 +1,14 @@
+{
+  "api_key": "FAKE0000000000000000000000000000",
+  "steam_id": "76561190000000001",
+  "max_parallel": 12,
+  "skip_above_hours": 26.0,
+  "playtime_order": "least_left",
+  "ui_theme": "steamNeon",
+  "ui_osd_safe": false,
+  "pipeline_claim": true,
+  "cover_cache_mode": "owned",
+  "free_window_limit": 30,
+  "free_window_minutes": 90,
+  "name_filter": "Ünïcødé 日本語"
+}

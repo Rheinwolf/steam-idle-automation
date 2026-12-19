@@ -30,6 +30,7 @@ from typing import Callable, Iterable, Optional
 
 from . import purchase_result as pr
 from .freepackages import USER_AGENT, SteamWebSession
+from . import safe_store
 
 REGISTER_URL = "https://store.steampowered.com/account/ajaxregisterkey/"
 REFERER = "https://store.steampowered.com/account/registerkey"
@@ -193,4 +194,4 @@ def append_history(folder: Path, results: Iterable[RedeemResult], now: Optional[
                      "packages": [[pid, name] for pid, name in r.packages], "time": stamp})
     path = Path(folder) / HISTORY_FILE
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(rows[-HISTORY_LIMIT:], ensure_ascii=False, indent=1), encoding="utf-8")
+    safe_store.atomic_write_json(path, rows[-HISTORY_LIMIT:], indent=1)

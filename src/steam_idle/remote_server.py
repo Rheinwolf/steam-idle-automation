@@ -298,11 +298,18 @@ class RemoteServer:
 
     def _watch(self, stop: threading.Event) -> None:
         """Feeds the event list from a status snapshot every few seconds."""
+        last_logged = 0.0
         while not stop.wait(EVENT_POLL_SECONDS):
             try:
                 self.feed.observe(self.bridge.remote_status())
-            except Exception:
-                pass
+            except Exception as exc:  # noqa: BLE001 - next tick tries again (e.g. UI busy)
+                if time.monotonic() - last_logged > 60:
+                    last_logged = time.monotonic()
+                    try:
+                        from .debug_log import dlog_debug
+                        dlog_debug("remote", f"event feed status failed: {exc.__class__.__name__}")
+                    except Exception:  # noqa: BLE001
+                        pass
 
     def stop(self) -> None:
         self._watch_stop.set()

@@ -177,9 +177,12 @@ class CertStore:
         der, key_der = build_certificate(common_name, now=now)
         self.folder.mkdir(parents=True, exist_ok=True)
         _write_private(self.key_file, pem("PRIVATE KEY", key_der))
-        self.cert_file.write_text(pem("CERTIFICATE", der), encoding="ascii")
+        from . import safe_store
+        # Atomic: a crash can never leave half a certificate that both apps would reject.
+        safe_store.atomic_write_text(self.cert_file, pem("CERTIFICATE", der), keep_backup=False)
         fp = fingerprint(der)
-        self.meta_file.write_text(json.dumps({"created": now, "fingerprint": fp}), encoding="utf-8")
+        safe_store.atomic_write_json(self.meta_file, {"created": now, "fingerprint": fp}, indent=None,
+                                     keep_backup=False)
         return CertInfo(self.cert_file, self.key_file, fp, now, renewed=True)
 
     def ensure(self, mode: str, every: int, unit: str, *, starting: bool,
@@ -197,4 +200,6 @@ def _write_private(path: Path, text: str) -> None:
     fd = os.open(str(tmp), os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
     with os.fdopen(fd, "w", encoding="ascii") as fh:
         fh.write(text)
+        fh.flush()
+        os.fsync(fh.fileno())
     os.replace(tmp, path)

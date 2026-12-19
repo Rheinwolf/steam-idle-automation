@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'safe_store.dart';
 
 /// Wishlist and deal alarm (checklist item E). Same rules and file as the Python
 /// app's `wishlist.py`: the wishlist comes from `IWishlistService/GetWishlist`
@@ -225,12 +226,11 @@ class Wishlist {
   static Future<void> saveAlerts(String dataDir, Map<int, int> reported, double lastCheck) async {
     if (dataDir.isEmpty) return;
     final f = _file(dataDir);
-    await f.parent.create(recursive: true);
     final keys = reported.keys.toList()..sort();
-    await f.writeAsString(const JsonEncoder.withIndent(' ').convert({
+    await SafeStore.atomicWriteJson(f.path, {
       'last_check': lastCheck,
       'reported': {for (final k in keys) '$k': reported[k]},
-    }));
+    }, indent: ' ');
   }
 
   static Future<Object?> _getJson(Uri uri) async {

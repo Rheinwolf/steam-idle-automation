@@ -25,6 +25,8 @@ import time
 from pathlib import Path
 from typing import Iterable, Mapping, Optional
 
+from . import safe_store
+
 FIRST_SEEN_FILE_NAME = "first_seen.json"
 DEFAULT_DAYS = 14
 DEFAULT_HOURS = 2.0
@@ -54,10 +56,8 @@ def load_first_seen(path: Path) -> Optional[dict[int, float]]:
 
 def save_first_seen(path: Path, first_seen: Mapping[int, float]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_suffix(".tmp")
     data = {"version": 1, "apps": {str(k): round(v, 3) for k, v in sorted(first_seen.items())}}
-    tmp.write_text(json.dumps(data, indent=1), encoding="utf-8")
-    os.replace(tmp, path)
+    safe_store.atomic_write_json(path, data, indent=1)
 
 
 def update_first_seen(existing: Optional[Mapping[int, float]], appids: Iterable[int],

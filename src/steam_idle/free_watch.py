@@ -27,6 +27,7 @@ from .freepackages import (
     FreePackagesError,
     parse_search_results_html,
 )
+from . import safe_store
 
 WATCH_HOURS_MAX = 168          # once a week at most
 WATCH_SEEN_MAX = 500           # keep the file small
@@ -145,10 +146,8 @@ def load_watch_state(path: Path) -> WatchState:
 
 def save_watch_state(state: WatchState, path: Path) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_suffix(".tmp")
-    tmp.write_text(json.dumps({"last_check": state.last_check, "seen": state.seen,
-                               "history": state.history}, indent=2), encoding="utf-8")
-    tmp.replace(path)
+    safe_store.atomic_write_json(path, {"last_check": state.last_check, "seen": state.seen,
+                                   "history": state.history}, indent=2)
 
 
 def normalize_watch_hours(value: object) -> int:

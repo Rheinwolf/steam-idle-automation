@@ -2,6 +2,8 @@ import 'dart:convert';
 import 'dart:io';
 
 import '../models.dart';
+import 'debug_log.dart';
+import 'safe_store.dart';
 
 /// Refund protection: games that may still be refunded are not idled.
 ///
@@ -103,10 +105,11 @@ class RefundGuard {
       final upd = updateFirstSeen(existing, games.map((g) => g.appid), now);
       firstSeen = upd.$1;
       if (upd.$2) {
-        await f.parent.create(recursive: true);
-        await f.writeAsString(encode(firstSeen));
+        await SafeStore.atomicWriteJson(f.path, null, text: encode(firstSeen));
       }
-    } catch (_) {}
+    } catch (e) {
+      DebugLogger.instance.warn('refund', 'first_seen.json not updated: ${e.runtimeType}');
+    }
     final held = enabled ? computeHeld(games, firstSeen, days: days, hours: hours, now: now) : <int, double>{};
     setHeld(held);
     return held;

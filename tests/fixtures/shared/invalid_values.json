@@ -1,0 +1,9 @@
+{
+  "max_parallel": 999,
+  "hours_per_game": -5,
+  "remote_port": "abc",
+  "remote_enabled": "yes",
+  "playtime_order": "nonsense",
+  "free_window_limit": 100000,
+  "excluded": [1, 2]
+}

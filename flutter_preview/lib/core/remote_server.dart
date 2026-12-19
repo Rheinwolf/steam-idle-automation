@@ -2,9 +2,11 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:math' as math;
+import 'dart:typed_data';
 
 import 'remote_tls.dart';
 import 'remote_web_assets.dart';
+import 'debug_log.dart';
 
 /// Version of the phone remote API. Bump only for breaking changes; new
 /// features go into [kRemoteCapabilities] (same list as the Python app).
@@ -166,6 +168,21 @@ class RemoteServer {
 
   /// Wrong-code bookkeeping is capped at this many addresses.
   static const int maxTrackedAddresses = 4096;
+
+  /// Largest accepted body of POST /api/v1/action (bytes), like the Python server.
+  static const int maxActionBody = 4096;
+
+  /// Reads at most [limit] bytes of [body]; `null` when the declared or actual size is larger.
+  static Future<String?> readLimitedBody(Stream<List<int>> body, int limit, {int declaredLength = -1}) async {
+    if (body is HttpRequest && body.contentLength > limit) return null;
+    if (declaredLength > limit) return null;
+    final buf = BytesBuilder(copy: false);
+    await for (final chunk in body) {
+      if (buf.length + chunk.length > limit) return null;
+      buf.add(chunk);
+    }
+    return utf8.decode(buf.takeBytes(), allowMalformed: true);
+  }
   final Map<String, DateTime> _lockedUntil = {};
 
   RemoteCertInfo? _tls;
@@ -208,9 +225,18 @@ class RemoteServer {
     _watch = Timer.periodic(const Duration(seconds: 5), (_) {
       try {
         feed.observe(bridge.remoteStatus());
-      } catch (_) {}
+      } catch (e) {
+        // Next tick tries again; logged once per minute at most (debug level).
+        final now = DateTime.now();
+        if (_lastWatchError == null || now.difference(_lastWatchError!) > const Duration(minutes: 1)) {
+          _lastWatchError = now;
+          DebugLogger.instance.debug('remote', 'event feed status failed: ${e.runtimeType}');
+        }
+      }
     });
   }
+
+  DateTime? _lastWatchError;
 
   Future<void> stop() async {
     _watch?.cancel();
@@ -370,8 +396,9 @@ class RemoteServer {
       final n = (int.tryParse(q['n'] ?? '') ?? 100).clamp(1, 1000);
       _json(res, 200, {'lines': bridge.remoteLog(n)});
     } else if (req.method == 'POST' && endpoint == 'action') {
-      final raw = await utf8.decoder.bind(req).join();
-      if (raw.length > 4096) {
+      // Same limit as the Python server, checked BEFORE reading: a huge body is never buffered.
+      final raw = await readLimitedBody(req, maxActionBody);
+      if (raw == null) {
         _json(res, 413, {'error': 'too large'});
         return;
       }

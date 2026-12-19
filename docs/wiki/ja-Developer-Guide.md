@@ -31,10 +31,13 @@ cd flutter_preview && flutter test
 - 共通のバージョン番号を `VERSION`、`src/steam_idle/__init__.py`、`flutter_preview/pubspec.yaml`、`mobile/pubspec.yaml`、`flutter_preview/lib/main.dart` の `kAppVersion`、`mobile/lib/version.dart` に。2 桁の部分は使わない（2.10.0 は不可）。小さな変更 = パッチ番号。
 - 各バージョン：`CHANGELOG-Python.md`、`CHANGELOG-Flutter.md`（スマホアプリが変わった場合は `CHANGELOG-Mobile.md` も）に記入し、その 16 の翻訳も。
 - リポジトリは **SHA-256 オブジェクト ID** を使用：`actions/checkout` は動かないため、ワークフローは `git init --object-format=sha256` を使います。
+- データファイルの保存は必ず **safe_store**（`src/steam_idle/safe_store.py` / `flutter_preview/lib/core/safe_store.dart`）を通します：一意の一時ファイル、検証、`.bak`、ロック、そして両プログラムが保存するときの統合。両アプリ共通のテストデータ：`tests/fixtures/shared/`。
 
 ## リリース
 
 `main` への push ごとに 1 つのリリース `v<VERSION>` をビルド：両プログラムの Windows Setup/Portable + Combo Setup、macOS `.dmg`/Portable、Linux `.AppImage`/`.tar.gz`/`.deb`（x86_64 + arm64）、Android `.apk`、署名なし iOS `.ipa`、ソース ZIP、GHCR の Docker パッケージ。
+
+リリースは、ジョブ `verify`（Python と Flutter の全テストおよび `flutter analyze`）が成功した後にのみビルドされます。
 
 ## この Wiki を最新に保つ
 

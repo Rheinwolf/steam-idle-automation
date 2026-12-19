@@ -3,6 +3,7 @@ import 'dart:io';
 
 import '../models.dart';
 import 'free_packages.dart';
+import 'safe_store.dart';
 
 /// Watcher mode for limited-time free giveaways (#13 of the comparison checklist).
 ///
@@ -211,7 +212,9 @@ class FreeWatchState {
   Future<void> save(String dataDir) async {
     if (dataDir.isEmpty) return;
     try {
-      await _file(dataDir).writeAsString(const JsonEncoder.withIndent('  ').convert(toJson()));
-    } catch (_) {}
+      await SafeStore.atomicWriteJson(_file(dataDir).path, toJson());
+    } catch (_) {
+      // Logged by SafeStore; the watcher state is saved again after the next check.
+    }
   }
 }

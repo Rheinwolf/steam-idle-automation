@@ -24,6 +24,7 @@ from pathlib import Path
 from typing import Any, Callable, Iterable, Optional
 
 from .freepackages import USER_AGENT, SteamWebSession
+from . import safe_store
 
 LICENSES_URL = "https://store.steampowered.com/account/licenses/"
 REMOVE_URL = "https://store.steampowered.com/account/removelicense"
@@ -197,9 +198,10 @@ def apply_kinds(licenses: list[FreeLicense], data_dir: Optional[Path], *,
         if path is not None:
             try:
                 path.parent.mkdir(parents=True, exist_ok=True)
-                path.write_text(json.dumps({str(k): v for k, v in fresh.items()}), encoding="utf-8")
+                safe_store.atomic_write_json(path, {str(k): v for k, v in fresh.items()}, indent=None,
+                                             keep_backup=False)
             except OSError:
-                pass
+                pass  # cache only; refetched next time (the failure is logged by safe_store)
     for lic in licenses:
         v = fresh.get(lic.packageid)
         if v:

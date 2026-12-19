@@ -12,6 +12,7 @@ import 'dart:io';
 import 'package:crypto/crypto.dart' as crypto;
 
 import 'storage.dart';
+import 'safe_store.dart';
 
 typedef JsonGet = Future<Object?> Function(Uri url);
 
@@ -359,8 +360,10 @@ class CollectionsTidy {
     cache['names'] = names;
     cache['lang'] = language;
     try {
-      await File(path).writeAsString(jsonEncode(cache));
-    } catch (_) {}
+      await SafeStore.atomicWriteJson(path, cache, indent: null, keepBackup: false);
+    } catch (_) {
+      // Tag cache only (logged by SafeStore).
+    }
     return {
       for (final a in appids)
         if (fresh[a] != null && fresh[a]![0] != 0 && names['${fresh[a]![0].toInt()}'] != null)
