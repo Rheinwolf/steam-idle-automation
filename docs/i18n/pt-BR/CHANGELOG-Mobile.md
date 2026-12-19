@@ -4,6 +4,11 @@
 
 O app de celular tem o mesmo número de versão dos programas do PC e é recompilado a cada release. Se uma versão não aparece aqui, ela não traz mudanças no app.
 
+## [3.2.8] – 2026-12-19
+
+### Segurança – Proteção de rede do iPhone
+- **iPhone:** o app não desliga mais a proteção de rede da Apple (App Transport Security) para todos os endereços. Só a rede de casa continua liberada, que é tudo o que ele precisa; a conexão com o PC continua verificada pela impressão digital.
+
 ## [3.2.1] – 2026-12-19
 
 ### Segurança – Conexão criptografada

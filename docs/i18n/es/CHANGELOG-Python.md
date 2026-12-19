@@ -4,6 +4,14 @@
 
 Ambos programas comparten un mismo número de versión y se publican juntos. Una versión que falta aquí no contiene cambios en este programa.
 
+## [3.2.8] – 2026-12-19
+
+### Seguridad – Actualizaciones y mando del móvil más seguros
+- **Actualizaciones verificadas:** el actualizador integrado solo descarga desde GitHub por HTTPS, comprueba la suma SHA-256 que GitHub publica para cada archivo y rechaza el que no coincide, antes de que el instalador se ejecute con permisos de administrador. Las descargas van a una carpeta temporal nueva y privada, y un nombre de archivo ya no puede apuntar fuera de ella.
+- **Mando del móvil:** las respuestas de error ya no incluyen texto de error interno (podía revelar nombres de carpetas del PC) y la lista de intentos con código erróneo está limitada para que muchas direcciones no llenen la memoria.
+- **Análisis de código revisado:** se revisaron los 118 avisos del code scanning de GitHub (CodeQL). Son falsas alarmas: las rutas «no controladas» vienen de tus propios ajustes, variables de entorno, pruebas y scripts de compilación, y los programas siempre se inician sin shell. Se reforzó el único punto que valía la pena: la ubicación de la AppImage de Linux solo se acepta si apunta de verdad a un archivo `.AppImage`.
+- **Pruebas:** 6 pruebas nuevas para la descarga de actualizaciones (suma incorrecta, servidores ajenos, redirecciones, nombres de archivo inseguros).
+
 ## [3.2.7] – 2026-12-19
 
 ### Añadido – Objetivo de idle «precio por hora»

@@ -4,6 +4,14 @@
 
 Os dois programas compartilham um mesmo número de versão e saem no mesmo release. Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [3.2.8] – 2026-12-19
+
+### Segurança – Atualizações e controle pelo celular mais seguros
+- **Atualizações verificadas:** o atualizador integrado só baixa do GitHub via HTTPS, confere o checksum SHA-256 que o GitHub publica para cada arquivo e recusa um arquivo que não bate, antes de o Setup iniciar com direitos de administrador. Os downloads vão para uma pasta temporária nova e privada, e um nome de arquivo não consegue mais apontar para fora dela.
+- **Controle pelo celular:** respostas de erro não trazem mais o texto interno do erro (podia revelar nomes de pastas do PC), e a lista de tentativas com código errado é limitada para que muitos endereços não encham a memória.
+- **Análise de código conferida:** os 118 alertas do code scanning do GitHub (CodeQL) foram revisados. São alarmes falsos: os caminhos "não controlados" vêm das suas próprias configurações, variáveis de ambiente, testes e scripts de build, e os programas sempre são iniciados sem shell. O único ponto que valia reforçar foi corrigido: o local da AppImage no Linux só é aceito se apontar de fato para um arquivo `.AppImage`.
+- **Testes:** 6 novos testes para o download de atualizações (checksum errado, servidores estranhos, redirecionamentos, nomes de arquivo inseguros).
+
 ## [3.2.7] – 2026-12-19
 
 ### Adicionado – Meta de idle "preço por hora"

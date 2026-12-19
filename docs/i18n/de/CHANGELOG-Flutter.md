@@ -4,6 +4,13 @@
 
 Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Release. Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [3.2.8] – 2026-12-19
+
+### Sicherheit – Sicherere Updates und Handy-Fernbedienung
+- **Geprüfte Updates:** Der eingebaute Updater lädt nur noch per HTTPS von GitHub, prüft die SHA-256-Prüfsumme, die GitHub für jede Release-Datei veröffentlicht, und lehnt eine Datei ab, die nicht passt – bevor das Setup mit Adminrechten startet. Downloads landen jetzt in einem frischen, eigenen Temp-Ordner, und ein Dateiname kann nicht mehr aus ihm herauszeigen.
+- **Handy-Fernbedienung:** Fehlerantworten enthalten keinen internen Fehlertext mehr (er konnte Ordnernamen auf dem PC verraten), und die Liste falscher Code-Versuche ist begrenzt, damit viele ratende Adressen nicht den Speicher füllen.
+- **Tests:** 2 neue Tests für den Update-Download (fremde Server, unsichere Dateinamen, Prüfsummen).
+
 ## [3.2.7] – 2026-12-19
 
 ### Neu – Idle-Ziel „Preis pro Stunde“

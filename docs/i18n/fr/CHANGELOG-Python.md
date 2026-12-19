@@ -4,6 +4,14 @@
 
 Les deux programmes partagent un même numéro de version et sont publiés ensemble. Une version absente ici ne contient aucune modification de ce programme.
 
+## [3.2.8] – 2026-12-19
+
+### Sécurité – Mises à jour et télécommande plus sûres
+- **Mises à jour vérifiées :** le système de mise à jour intégré ne télécharge plus que depuis GitHub en HTTPS, vérifie la somme de contrôle SHA-256 publiée par GitHub pour chaque fichier et refuse un fichier qui ne correspond pas – avant que le Setup ne démarre avec les droits administrateur. Les téléchargements vont dans un dossier temporaire neuf et privé, et un nom de fichier ne peut plus pointer en dehors.
+- **Télécommande mobile :** les réponses d'erreur ne contiennent plus de texte d'erreur interne (il pouvait révéler des noms de dossiers du PC), et la liste des tentatives de code erronées est limitée pour que de nombreuses adresses ne remplissent pas la mémoire.
+- **Analyse de code vérifiée :** les 118 alertes du code scanning de GitHub (CodeQL) ont été examinées. Ce sont de fausses alertes : les chemins « non contrôlés » viennent de vos propres réglages, variables d'environnement, tests et scripts de build, et les programmes sont toujours lancés sans shell. Le seul point utile à renforcer est corrigé : l'emplacement de l'AppImage Linux n'est accepté que s'il désigne vraiment un fichier `.AppImage`.
+- **Tests :** 6 nouveaux tests pour le téléchargement des mises à jour (mauvaise somme de contrôle, hôtes étrangers, redirections, noms de fichier dangereux).
+
 ## [3.2.7] – 2026-12-19
 
 ### Ajouté – Objectif d'idle « prix par heure »

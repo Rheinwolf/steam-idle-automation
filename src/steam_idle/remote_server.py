@@ -39,6 +39,7 @@ CAPABILITIES = (
 )
 EVENT_POLL_SECONDS = 5.0
 DEFAULT_PORT = 8765
+MAX_TRACKED_ADDRESSES = 4096  # wrong-code bookkeeping is capped at this many addresses
 TOKEN_ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"  # no 0/O, 1/I/L
 LISTS = ("playtime", "achievements", "free")
 
@@ -330,6 +331,10 @@ class RemoteServer:
             self._failures[ip] = n
             if n >= self.max_failures:
                 self._locked_until[ip] = now + self.lockout_seconds
+            # Bounded memory: many addresses guessing cannot grow these tables forever.
+            for table in (self._failures, self._locked_until):
+                while len(table) > MAX_TRACKED_ADDRESSES:
+                    table.pop(next(iter(table)))
             return 401
 
 
@@ -429,9 +434,10 @@ def _make_handler(server: RemoteServer) -> type[BaseHTTPRequestHandler]:
                     self._api(method, path[len("/api/v1/"):], parse_qs(url.query))
                 else:
                     self._json(404, {"error": "not found"})
-            except Exception as exc:  # never kill the server thread
+            except Exception:  # never kill the server thread
                 try:
-                    self._json(500, {"error": str(exc)})
+                    # No exception text: it can name files and folders on the PC.
+                    self._json(500, {"error": "internal error"})
                 except Exception:
                     pass
 
