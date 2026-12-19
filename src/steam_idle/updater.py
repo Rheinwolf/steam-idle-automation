@@ -11,6 +11,8 @@ returns the part that belongs to this edition.
 
 from __future__ import annotations
 
+import hashlib
+import hmac
 import json
 import os
 import re
@@ -20,6 +22,7 @@ import urllib.request
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Callable, Optional
+from urllib.parse import urlsplit
 
 from . import __version__
 
@@ -32,6 +35,33 @@ EDITION_TAG = "Python-Tkinter"  # part of every file name of this edition
 NOTES_MARKER = "python"         # word that identifies this edition's notes heading
 
 _VERSION_RE = re.compile(r"(\d+)\.(\d+)(?:\.(\d+))?")
+
+# Downloads only come from GitHub over HTTPS (release files redirect to these hosts).
+TRUSTED_HOSTS = ("github.com", "objects.githubusercontent.com", "release-assets.githubusercontent.com")
+_SAFE_NAME_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,150}$")
+_DIGEST_RE = re.compile(r"^sha256:([0-9a-f]{64})$")
+
+
+class UpdateVerifyError(ValueError):
+    """The download is not from GitHub, has an unsafe name or a wrong checksum."""
+
+
+def is_trusted_url(url: str) -> bool:
+    """True for an ``https://`` address on GitHub (or its release download hosts)."""
+    try:
+        parts = urlsplit(url or "")
+    except ValueError:
+        return False
+    host = (parts.hostname or "").lower()
+    return parts.scheme == "https" and host in TRUSTED_HOSTS
+
+
+def safe_file_name(name: str) -> str:
+    """A release file name that cannot leave the download folder (no ``..``, no slashes)."""
+    base = (name or "").replace("\\", "/").rsplit("/", 1)[-1]
+    if not _SAFE_NAME_RE.match(base) or ".." in base:
+        raise UpdateVerifyError(f"unsafe file name: {name!r}")
+    return base
 
 
 def parse_version(text: str) -> tuple[int, int, int]:
@@ -52,6 +82,7 @@ class ReleaseInfo:
     page_url: str
     notes: str = ""
     assets: dict[str, str] = field(default_factory=dict)  # file name → download URL
+    digests: dict[str, str] = field(default_factory=dict)  # file name → SHA-256 (hex) from GitHub
 
     def asset_for(self, kind: str) -> Optional[tuple[str, str]]:
         """Returns ``(name, url)`` of this edition's file, ``kind`` = ``"Setup"`` or ``"Portable"``."""
@@ -107,12 +138,18 @@ def parse_release(data: dict) -> ReleaseInfo:
         for a in data.get("assets") or []
         if a.get("name") and a.get("browser_download_url")
     }
+    digests: dict[str, str] = {}
+    for a in data.get("assets") or []:
+        m = _DIGEST_RE.match(str(a.get("digest") or "").strip().lower())
+        if a.get("name") and m:
+            digests[str(a.get("name"))] = m.group(1)
     version = ".".join(str(n) for n in parse_version(tag))
     return ReleaseInfo(
         version=version,
         page_url=str(data.get("html_url") or RELEASES_URL),
         notes=edition_notes(str(data.get("body") or "")),
         assets=assets,
+        digests=digests,
     )
 
 
@@ -145,22 +182,49 @@ def is_installed_copy(executable_dir: Optional[Path] = None) -> bool:
 
 
 def download(url: str, name: str, progress: Optional[Callable[[int, int], None]] = None,
-             timeout: float = 30.0) -> Path:
-    """Downloads ``url`` into the temp folder and returns the file path."""
-    target = Path(tempfile.gettempdir()) / name
+             timeout: float = 30.0, sha256: str = "",
+             opener: Callable[..., object] = urllib.request.urlopen) -> Path:
+    """Downloads ``url`` into a new private temp folder and returns the file path.
+
+    Security (v3.2.8): only HTTPS addresses on GitHub are fetched, the file name
+    cannot point outside the folder, the folder is fresh (nothing can be planted
+    there beforehand) and, when GitHub reports a SHA-256 checksum for the file,
+    the download must match it or it is deleted and :class:`UpdateVerifyError`
+    is raised. The file is started afterwards, so this is what stands between a
+    tampered download and a program that runs with admin rights.
+    """
+    if not is_trusted_url(url):
+        raise UpdateVerifyError(f"refusing to download from {url!r}")
+    base = safe_file_name(name)
+    expected = (sha256 or "").strip().lower()
+    if expected and not re.fullmatch(r"[0-9a-f]{64}", expected):
+        raise UpdateVerifyError("invalid checksum")
+    folder = Path(tempfile.mkdtemp(prefix="sia-update-"))
+    target = folder / base
+    tmp = folder / (base + ".part")
     req = urllib.request.Request(url, headers={"User-Agent": f"SteamIdleAutomation-Python/{__version__}"})
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
+    digest = hashlib.sha256()
+    with opener(req, timeout=timeout) as resp:  # type: ignore[attr-defined]
+        final_url = getattr(resp, "geturl", lambda: url)()
+        if not is_trusted_url(final_url):
+            raise UpdateVerifyError(f"download was redirected to {final_url!r}")
         total = int(resp.headers.get("Content-Length") or 0)
         done = 0
-        tmp = target.with_suffix(target.suffix + ".part")
         with open(tmp, "wb") as fh:
             while True:
                 chunk = resp.read(256 * 1024)
                 if not chunk:
                     break
                 fh.write(chunk)
+                digest.update(chunk)
                 done += len(chunk)
                 if progress:
                     progress(done, total)
+    if expected and not hmac.compare_digest(digest.hexdigest(), expected):
+        try:
+            tmp.unlink()
+        except OSError:
+            pass
+        raise UpdateVerifyError("checksum mismatch: the download is damaged or was changed")
     os.replace(tmp, target)
     return target

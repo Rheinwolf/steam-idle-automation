@@ -12,6 +12,13 @@
 - **Wiki:** ana sayfa, kurulum ve SSS 17 dilde; sayfalar `docs/wiki/` içinde durur ve her push'ta otomatik olarak GitHub wiki'sine kopyalanır.
 - **Programın kendisinde hiçbir şey değişmez.**
 
+## [3.2.8] – 2026-12-19
+
+### Güvenlik – Daha güvenli güncellemeler ve telefon kumandası
+- **Doğrulanmış güncellemeler:** yerleşik güncelleyici artık yalnızca HTTPS ile GitHub'dan indirir, GitHub'ın her dosya için yayımladığı SHA-256 sağlama toplamını kontrol eder ve uyuşmayan dosyayı reddeder – kurulum yönetici haklarıyla başlamadan önce. İndirmeler artık yeni ve özel bir geçici klasöre gider ve bir dosya adı artık bu klasörün dışını gösteremez.
+- **Telefon kumandası:** hata yanıtları artık dahili hata metni içermez (PC'deki klasör adlarını açığa çıkarabiliyordu) ve yanlış kod denemeleri listesi sınırlıdır, böylece çok sayıda tahmin eden adres belleği dolduramaz.
+- **Testler:** güncelleme indirmesi için 2 yeni test (yabancı sunucular, güvensiz dosya adları, sağlama toplamları).
+
 ## [3.2.7] – 2026-12-19
 
 ### Eklendi – "Saat başına fiyat" idle hedefi

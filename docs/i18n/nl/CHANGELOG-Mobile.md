@@ -4,6 +4,11 @@
 
 De telefoon-app heeft hetzelfde versienummer als de pc-programma's en wordt voor elke release opnieuw gebouwd. Ontbreekt een versie hier, dan is er aan de app niets veranderd.
 
+## [3.2.8] – 2026-12-19
+
+### Beveiliging – Netwerkbescherming iPhone
+- **iPhone:** de app zet Apples netwerkbescherming (App Transport Security) niet meer voor alle adressen uit. Alleen het thuisnetwerk blijft toegestaan, meer heeft de app niet nodig; de verbinding met de pc wordt nog steeds via de vingerafdruk gecontroleerd.
+
 ## [3.2.1] – 2026-12-19
 
 ### Beveiliging – Versleutelde verbinding

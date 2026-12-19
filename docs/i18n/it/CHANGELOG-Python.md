@@ -12,6 +12,14 @@ Entrambi i programmi condividono lo stesso numero di versione e vengono pubblica
 - **Wiki:** home, installazione e FAQ in 17 lingue; le pagine sono in `docs/wiki/` e vengono copiate automaticamente nel wiki di GitHub a ogni push.
 - **Nel programma non cambia nulla.**
 
+## [3.2.8] – 2026-12-19
+
+### Sicurezza – Aggiornamenti e telecomando più sicuri
+- **Aggiornamenti verificati:** l'aggiornamento integrato scarica solo da GitHub via HTTPS, controlla il checksum SHA-256 che GitHub pubblica per ogni file e rifiuta un file che non corrisponde, prima che il Setup parta con i diritti di amministratore. I download finiscono in una cartella temporanea nuova e privata e un nome file non può più puntare fuori da essa.
+- **Telecomando dal telefono:** le risposte di errore non contengono più il testo interno dell'errore (poteva rivelare nomi di cartelle del PC) e l'elenco dei tentativi con codice errato è limitato, così molti indirizzi non riempiono la memoria.
+- **Scansione del codice verificata:** sono stati esaminati tutti i 118 avvisi del code scanning di GitHub (CodeQL). Sono falsi allarmi: i percorsi «non controllati» provengono dalle tue impostazioni, variabili d'ambiente, test e script di build, e i programmi vengono sempre avviati senza shell. L'unico punto da rafforzare è stato corretto: la posizione dell'AppImage Linux è accettata solo se punta davvero a un file `.AppImage`.
+- **Test:** 6 nuovi test per il download degli aggiornamenti (checksum errato, host estranei, reindirizzamenti, nomi file non sicuri).
+
 ## [3.2.7] – 2026-12-19
 
 ### Aggiunto – Obiettivo di idle «prezzo all'ora»
