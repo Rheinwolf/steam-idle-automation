@@ -9,6 +9,9 @@ name: Release and package
 # - macOS Apple Silicon (ARM64): .dmg (.app bundle) & Portable .zip (same .app)
 # - Linux x86_64: Portable .AppImage, .tar.gz (+ install.sh) & amd64 .deb
 # - Linux ARM64:  Portable .AppImage, .tar.gz (+ install.sh) & arm64 .deb
+# - Phone app (Flutter, mobile/): Android .apk and an unsigned iPhone .ipa
+#   (install with Sideloadly/AltStore). Rebuilt for EVERY release, so the
+#   phone app always carries the same version number as the PC programs.
 on:
   push:
     branches: [main]
@@ -59,6 +62,7 @@ jobs:
           dl="https://github.com/${REPO}/releases/download/v${V}/SteamIdleAutomation-v${V}"
           py="$(section CHANGELOG-Python.md)"
           fl="$(section CHANGELOG-Flutter.md)"
+          mo="$(section CHANGELOG-Mobile.md)"
           {
             echo "Two separate programs in one release. Install the one you use, or both side by side: they have their own installer, their own shortcut and their own update check."
             echo
@@ -75,6 +79,14 @@ jobs:
             echo "**Downloads:** [Windows Setup](${dl}-Flutter-Dart-Setup.exe) · [Windows Portable (single EXE)](${dl}-Flutter-Dart-Portable.exe) · [Portable ZIP](${dl}-Flutter-Dart-Portable.zip)"
             echo
             if [ -n "$(echo "$fl" | tr -d '[:space:]')" ]; then echo "$fl"; else echo "No changes in this edition – rebuilt with the shared version number."; fi
+            echo
+            echo "## 📱 Phone app (Android + iPhone)"
+            echo
+            echo "Remote control for either PC program (Settings → Phone remote → scan the QR code)."
+            echo
+            echo "**Downloads:** [Android (.apk)](${dl}-Android.apk) · [iPhone (.ipa, unsigned – install with Sideloadly)](${dl}-iOS-unsigned.ipa)"
+            echo
+            if [ -n "$(echo "$mo" | tr -d '[:space:]')" ]; then echo "$mo"; else echo "No changes in this edition – rebuilt with the shared version number."; fi
           } > notes.md
           cat notes.md
 
@@ -375,3 +387,100 @@ jobs:
             "dist/SteamIdleAutomation-v${{ needs.release.outputs.version }}-Python-Tkinter-linux-${{ matrix.tar_arch }}-Portable.AppImage" \
             "dist/SteamIdleAutomation-v${{ needs.release.outputs.version }}-Python-Tkinter-linux-${{ matrix.deb_arch }}.deb" \
             --clobber
+
+  build-mobile-android:
+    # The phone app for Android. Signed with the project's release key (GitHub
+    # secrets SIA_ANDROID_KEYSTORE_B64 / SIA_ANDROID_STORE_PASSWORD): Android
+    # only installs an update when every version carries the SAME signature.
+    needs: release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Check out (SHA-256 repository)
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth 1 origin "$GITHUB_REF"
+          git checkout -q FETCH_HEAD
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Flutter (stable)
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Build the APK
+        working-directory: mobile
+        env:
+          SIA_ANDROID_KEYSTORE_B64: ${{ secrets.SIA_ANDROID_KEYSTORE_B64 }}
+          SIA_ANDROID_STORE_PASSWORD: ${{ secrets.SIA_ANDROID_STORE_PASSWORD }}
+        run: |
+          v="${{ needs.release.outputs.version }}"
+          IFS=. read -r a b c <<< "$v"
+          if [ -z "$SIA_ANDROID_KEYSTORE_B64" ]; then
+            echo "::warning::No release key (secret SIA_ANDROID_KEYSTORE_B64) – the APK is signed with a throw-away debug key and cannot update an installed app."
+          fi
+          flutter pub get
+          flutter build apk --release --build-name "$v" --build-number "$((a * 10000 + b * 100 + c))"
+          mkdir -p ../dist
+          cp build/app/outputs/flutter-apk/app-release.apk "../dist/SteamIdleAutomation-v$v-Android.apk"
+
+      - name: Upload to release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="v${{ needs.release.outputs.version }}"
+          gh release upload "$tag" "dist/SteamIdleAutomation-v${{ needs.release.outputs.version }}-Android.apk" --clobber
+
+  build-mobile-ios:
+    # The phone app for the iPhone, built WITHOUT a signature (no Apple developer
+    # account). Sideloadly/AltStore sign it with the user's own Apple ID when installing.
+    needs: release
+    runs-on: macos-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    steps:
+      - name: Check out (SHA-256 repository)
+        shell: bash
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth 1 origin "$GITHUB_REF"
+          git checkout -q FETCH_HEAD
+
+      - name: Set up Flutter (stable)
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Build the unsigned IPA
+        working-directory: mobile
+        run: |
+          v="${{ needs.release.outputs.version }}"
+          IFS=. read -r a b c <<< "$v"
+          flutter pub get
+          flutter build ios --release --no-codesign --build-name "$v" --build-number "$((a * 10000 + b * 100 + c))"
+          rm -rf Payload && mkdir Payload
+          cp -R build/ios/iphoneos/Runner.app Payload/
+          mkdir -p ../dist
+          zip -qry "../dist/SteamIdleAutomation-v$v-iOS-unsigned.ipa" Payload
+
+      - name: Upload to release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="v${{ needs.release.outputs.version }}"
+          gh release upload "$tag" "dist/SteamIdleAutomation-v${{ needs.release.outputs.version }}-iOS-unsigned.ipa" --clobber

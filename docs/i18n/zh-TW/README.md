@@ -76,6 +76,14 @@ Steam Idle Automation 以 **兩個獨立程式** 提供，你可以分別安裝�
 - **安全：** 預設關閉。每個請求都需要配對碼，輸錯 10 次會將該位址鎖定一分鐘，*新配對碼* 會中斷所有手機。成就只有在手機上確認後才會開始。
 - **開發者：** 未來原生 App 使用的 API 請見 [docs/REMOTE_API.md](../../REMOTE_API.md)。
 
+### 📱 Android 與 iPhone 手機 App（3.0.8 新增）
+
+用真正的 App 取代瀏覽器頁面——功能相同，另有 QR 掃描器、多台電腦和背景通知。兩種手機共用一套 Flutter 程式碼（`mobile/`）；每個版本都會以與電腦程式相同的版本號發佈它。
+
+- **Android：** 從發佈頁下載 `SteamIdleAutomation-vX.Y.Z-Android.apk`，開啟並允許一次 *安裝不明應用程式*。更新會直接覆蓋舊版本安裝。
+- **iPhone：** 下載 `SteamIdleAutomation-vX.Y.Z-iOS-unsigned.ipa`，用 [Sideloadly](https://sideloadly.io/) 和你自己的 Apple ID（免費）安裝。Apple 允許此類 App 執行 7 天；只要 Sideloadly 在電腦上執行，就會自動續期。
+- **配對：** 在電腦上開啟 *設定 → 手機遙控*，在 App 中點 *新增電腦 → 掃描 QR 碼*。
+
 ## 路線圖
 
 | 版本 | 內容 | 狀態 |

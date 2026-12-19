@@ -81,6 +81,14 @@ Du bekommst die Übersicht mit Fortschritt und Restzeit, Start/Stopp für ⏱ Sp
 - **Sicherheit:** standardmäßig aus. Jede Anfrage braucht den Kopplungscode, 10 falsche Codes sperren die Adresse für eine Minute, *Neuer Code* trennt alle Handys. Achievements starten erst nach einer Bestätigung am Handy.
 - **Entwickler:** Die API für eine spätere native App steht in [docs/REMOTE_API.md](../../REMOTE_API.md).
 
+### 📱 Handy-App für Android und iPhone (neu in 3.0.8)
+
+Eine echte App statt der Browserseite – dieselben Funktionen, dazu QR-Scanner, mehrere PCs und Benachrichtigungen im Hintergrund. Ein Flutter-Code für beide Handys (`mobile/`); jedes Release liefert sie mit derselben Versionsnummer wie die PC-Programme.
+
+- **Android:** `SteamIdleAutomation-vX.Y.Z-Android.apk` aus dem Release laden, öffnen, einmal *Unbekannte Apps installieren* erlauben. Updates installieren sich über die alte Version.
+- **iPhone:** `SteamIdleAutomation-vX.Y.Z-iOS-unsigned.ipa` laden und mit [Sideloadly](https://sideloadly.io/) und deiner eigenen Apple-ID (kostenlos) installieren. Apple lässt solche Apps 7 Tage laufen; Sideloadly erneuert sie automatisch, solange es am PC läuft.
+- **Koppeln:** am PC *Einstellungen → Handy-Fernbedienung* einschalten, in der App *PC hinzufügen → QR-Code scannen* tippen.
+
 ## Fahrplan
 
 | Version | Inhalt | Status |

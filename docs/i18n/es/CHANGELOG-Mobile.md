@@ -1,0 +1,16 @@
+# Registro de cambios – Steam Idle Remote (app móvil, Android + iPhone)
+
+> 🌍 [English](../../../CHANGELOG-Mobile.md) · Español
+
+La app móvil comparte el número de versión de los programas del PC y se compila de nuevo en cada versión. Una versión que falta aquí no contiene cambios en la app.
+
+## [3.0.8] – 2026-12-19
+
+### Añadido – La app móvil para Android y iPhone
+- **Una app para ambos móviles:** escrita en Flutter (`mobile/`), así Android y iPhone tienen siempre las mismas funciones y la misma versión. Reutiliza código del programa Flutter de escritorio (reglas del código de vinculación, versión de la API, reglas de búsqueda).
+- **Vinculación:** escanea el código QR de *Ajustes → Mando del móvil* o escribe el enlace / la dirección y el código. Se admiten varios PC; dirección, puerto y código se guardan en la caja fuerte del móvil (Android Keystore / llavero del iPhone).
+- **Todo lo que hace el mando web:** resumen con progreso y tiempo restante, iniciar/detener Tiempo de juego, Logros (con confirmación) y Paquetes gratis, recargar la biblioteca, las listas con filtros y búsqueda (mismas reglas que las tablas del PC: `>20`, `!demo`, `a | b`, `5..10`), iniciar/detener juegos con un toque, juegos a la vez, el registro. Los botones solo aparecen para lo que ofrece el PC.
+- **Notificaciones:** consulta cada PC cada 15 minutos aprox. en segundo plano y avisa de tareas terminadas o detenidas, juegos que alcanzaron su objetivo y nuevos paquetes gratis.
+- **17 idiomas**, el aspecto oscuro de Steam de los programas del PC.
+- **Descargas en cada versión:** `…-Android.apk` (firmado con la clave del proyecto, las actualizaciones se instalan encima) y `…-iOS-unsigned.ipa` (instalar con Sideloadly y tu Apple ID).
+- **Tests:** 18 tests, 3 de ellos contra el servidor remoto real de Python (`mobile/tool/fake_pc.py`); encontraron y corrigieron un `Content-Length` que faltaba en los comandos.

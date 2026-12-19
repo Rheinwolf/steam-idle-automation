@@ -1,0 +1,16 @@
+# Änderungsprotokoll – Steam Idle Remote (Handy-App, Android + iPhone)
+
+> 🌍 [English](../../../CHANGELOG-Mobile.md) · Deutsch
+
+Die Handy-App hat dieselbe Versionsnummer wie die PC-Programme und wird für jedes Release neu gebaut. Fehlt hier eine Version, hat sich an der App darin nichts geändert.
+
+## [3.0.8] – 2026-12-19
+
+### Neu – Die Handy-App für Android und iPhone
+- **Eine App für beide Handys:** in Flutter geschrieben (`mobile/`), damit Android und iPhone immer dieselben Funktionen und dieselbe Version haben. Sie nutzt Code des Flutter-Desktopprogramms mit (Regeln für den Kopplungscode, API-Version, Suchregeln).
+- **Koppeln:** den QR-Code aus *Einstellungen → Handy-Fernbedienung* scannen oder Link / Adresse und Code eintippen. Mehrere PCs gehen; Adresse, Port und Code liegen im Tresor des Handys (Android Keystore / iPhone-Schlüsselbund).
+- **Alles, was die Web-Fernbedienung kann:** Übersicht mit Fortschritt und Restzeit, Start/Stopp für Spielzeit, Erfolge (mit Rückfrage) und Gratis-Pakete, Bibliothek neu laden, die Listen mit Filtern und Suche (dieselben Regeln wie die PC-Tabellen: `>20`, `!demo`, `a | b`, `5..10`), einzelne Spiele per Tipp starten/stoppen, Spiele gleichzeitig, das Protokoll. Knöpfe erscheinen nur für das, was der PC anbietet.
+- **Benachrichtigungen:** fragt jeden PC etwa alle 15 Minuten im Hintergrund ab und meldet fertige oder gestoppte Läufe, Spiele am Ziel und neue Gratis-Pakete.
+- **17 Sprachen**, das dunkle Steam-Design der PC-Programme.
+- **Downloads in jedem Release:** `…-Android.apk` (mit dem Projektschlüssel signiert, Updates installieren sich über die alte Version) und `…-iOS-unsigned.ipa` (mit Sideloadly und deiner Apple-ID installieren).
+- **Tests:** 18 Tests, 3 davon gegen den echten Python-Fernbedienungsserver (`mobile/tool/fake_pc.py`); dabei wurde ein fehlendes `Content-Length` bei Befehlen gefunden und behoben.

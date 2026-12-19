@@ -1,0 +1,98 @@
+app_name	Steam Idle Remote
+pcs_title	Je pc's
+pcs_empty	Nog geen pc gekoppeld. Open op je pc Instellingen → Telefoonbediening, zet hem aan en scan de QR-code.
+add_pc	Pc toevoegen
+pair_title	Pc koppelen
+pair_scan	QR-code scannen
+pair_or_manual	…of typ het zelf in
+pair_link	Link van de pc (http://…/?t=…)
+pair_host	Adres (IP of naam)
+pair_port	Poort
+pair_code	Koppelcode
+pair_connect	Verbinden
+pair_checking	Controleren…
+pair_tailscale	Onderweg? Installeer Tailscale op pc en telefoon en gebruik het 100.x-adres van de pc.
+err_offline	Pc niet bereikbaar. Staat hij aan en in hetzelfde netwerk (of in Tailscale)?
+err_auth	Verkeerde koppelcode. Koppel de pc opnieuw.
+err_locked	Te veel verkeerde codes. Wacht een minuut en probeer het opnieuw.
+err_api	Deze pc gebruikt een nieuwere versie van de bediening. Werk deze app bij.
+err_server	De pc antwoordt: %1$s
+err_link	Dat lijkt niet op een koppellink of adres.
+err_scan	De scanner is niet beschikbaar. Typ de link of de code zelf in.
+tab_home	Overzicht
+tab_lists	Lijsten
+tab_log	Logboek
+tab_settings	Instellingen
+sec_playtime	Speeltijd
+sec_achievements	Prestaties
+sec_free	Gratis pakketten
+sec_library	Bibliotheek
+state_live	actief
+state_standby	stand-by
+state_idle	gestopt
+k_active	Actief
+k_open	Open
+k_eta	Resterend
+k_waiting	Wachtend
+k_claimed	Opgehaald
+k_session	Deze ronde
+progress_done	%1$d %% · %2$d van %3$d klaar
+ach_progress	%1$d / %2$d vrijgespeeld
+start	Start
+stop	Stop
+reload_library	Bibliotheek herladen
+lib_titles	%1$d titels
+lib_loading	laden…
+lib_source	Bron: %1$s
+free_no_session	De Steam-login is nog niet ingesteld op de pc.
+free_pause_until	tot %1$s
+active_title	Nu actief
+nothing_running	Er draait nu niets.
+ach_confirm_title	Prestaties vrijspelen?
+ach_confirm_text	Dit speelt echte prestaties vrij op je Steam-account. Dat kan niet ongedaan worden gemaakt.
+ach_confirm_ok	Vrijspelen
+cancel	Annuleren
+f_all	Alle
+f_running	Actief
+f_open	Open
+f_done	Klaar
+f_checked	Gecontroleerd
+f_skipped	Overgeslagen
+f_waiting	Wachtend
+f_claimed	Opgehaald
+f_cooldown	Afkoelen
+search_hint	Naam of app-ID
+load_more	Meer laden
+list_count	%1$d items
+st_running	actief
+st_queued	in wachtrij
+st_done	klaar
+st_excluded	uitgesloten
+st_waiting	wachtend
+st_claiming	ophalen
+st_cooldown	afkoelen
+st_claimed	opgehaald
+st_skipped	overgeslagen
+hours_of	%1$s / %2$s u
+hours	%1$s u
+ach_of	%1$d / %2$d prestaties
+log_empty	Het logboek is leeg.
+slots	Spellen tegelijk
+notifications	Meldingen
+notifications_text	Vraagt deze pc ongeveer elk kwartier op en meldt wanneer iets klaar is of stopt.
+forget_pc	Deze pc verwijderen
+forget_confirm	%1$s van deze telefoon verwijderen? Je kunt hem altijd opnieuw koppelen.
+remove	Verwijderen
+offline_banner	Verbinding verbroken – opnieuw proberen…
+sent	Verzonden
+game_toggle	Dit spel starten of stoppen
+about	Info
+app_version	App-versie %1$s · bedienings-API v1
+pc_program	Pc-programma
+n_channel	Pc-activiteit
+n_started	%1$s gestart
+n_finished	%1$s klaar – niets meer te doen
+n_stopped	%1$s gestopt, er is nog werk over
+n_standby	%1$s wacht op nieuwe spellen
+n_game_finished	%1$s heeft zijn doel bereikt
+n_free_claimed	%1$d nieuwe gratis pakketten toegevoegd

@@ -76,6 +76,14 @@ Ottieni la panoramica con avanzamento e tempo rimanente, avvio/arresto di ⏱ Te
 - **Sicurezza:** disattivato per impostazione predefinita. Ogni richiesta richiede il codice di abbinamento, 10 codici errati bloccano l'indirizzo per un minuto, *Nuovo codice* scollega tutti i telefoni. Gli obiettivi partono solo dopo una conferma sul telefono.
 - **Sviluppatori:** l'API per una futura app nativa è descritta in [docs/REMOTE_API.md](../../REMOTE_API.md).
 
+### 📱 App per Android e iPhone (novità in 3.0.8)
+
+Una vera app al posto della pagina web – le stesse funzioni, più scanner QR, più PC e notifiche in background. Un solo codice Flutter per entrambi i telefoni (`mobile/`); ogni release la include con lo stesso numero di versione dei programmi PC.
+
+- **Android:** scarica `SteamIdleAutomation-vX.Y.Z-Android.apk` dalla release, aprilo e consenti una volta *Installa app sconosciute*. Gli aggiornamenti si installano sopra la versione precedente.
+- **iPhone:** scarica `SteamIdleAutomation-vX.Y.Z-iOS-unsigned.ipa` e installalo con [Sideloadly](https://sideloadly.io/) e il tuo Apple ID (gratis). Apple fa funzionare queste app per 7 giorni; Sideloadly le rinnova automaticamente finché è in esecuzione sul PC.
+- **Associare:** sul PC attiva *Impostazioni → Telecomando del telefono*, nell'app tocca *Aggiungi PC → Scansiona codice QR*.
+
 ## Tabella di marcia
 
 | Versione | Contenuto | Stato |

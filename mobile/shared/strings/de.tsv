@@ -1,0 +1,98 @@
+app_name	Steam Idle Remote
+pcs_title	Deine PCs
+pcs_empty	Noch kein PC gekoppelt. Öffne am PC Einstellungen → Handy-Fernbedienung, schalte sie ein und scanne den QR-Code.
+add_pc	PC hinzufügen
+pair_title	PC koppeln
+pair_scan	QR-Code scannen
+pair_or_manual	…oder von Hand eingeben
+pair_link	Link vom PC (http://…/?t=…)
+pair_host	Adresse (IP oder Name)
+pair_port	Port
+pair_code	Kopplungscode
+pair_connect	Verbinden
+pair_checking	Prüfe…
+pair_tailscale	Unterwegs? Installiere Tailscale auf PC und Handy und nimm die 100.x-Adresse des PCs.
+err_offline	PC nicht erreichbar. Ist er an und im selben Netz (oder in Tailscale)?
+err_auth	Falscher Kopplungscode. Bitte den PC neu koppeln.
+err_locked	Zu viele falsche Codes. Warte eine Minute und versuch es nochmal.
+err_api	Dieser PC spricht eine neuere Fernbedienungs-Version. Bitte aktualisiere diese App.
+err_server	Der PC antwortet: %1$s
+err_link	Das sieht nicht nach einem Kopplungs-Link oder einer Adresse aus.
+err_scan	Der Scanner ist nicht verfügbar. Gib den Link oder den Code von Hand ein.
+tab_home	Übersicht
+tab_lists	Listen
+tab_log	Protokoll
+tab_settings	Einstellungen
+sec_playtime	Spielzeit
+sec_achievements	Erfolge
+sec_free	Gratis-Pakete
+sec_library	Bibliothek
+state_live	läuft
+state_standby	Standby
+state_idle	gestoppt
+k_active	Laufen
+k_open	Offen
+k_eta	Restzeit
+k_waiting	Wartend
+k_claimed	Geholt
+k_session	Dieser Lauf
+progress_done	%1$d %% · %2$d von %3$d fertig
+ach_progress	%1$d / %2$d freigeschaltet
+start	Start
+stop	Stopp
+reload_library	Bibliothek neu laden
+lib_titles	%1$d Titel
+lib_loading	lädt…
+lib_source	Quelle: %1$s
+free_no_session	Der Steam-Login ist am PC noch nicht eingerichtet.
+free_pause_until	bis %1$s
+active_title	Läuft gerade
+nothing_running	Gerade läuft nichts.
+ach_confirm_title	Erfolge freischalten?
+ach_confirm_text	Das schaltet echte Erfolge in deinem Steam-Konto frei. Das lässt sich nicht rückgängig machen.
+ach_confirm_ok	Freischalten
+cancel	Abbrechen
+f_all	Alle
+f_running	Laufend
+f_open	Offen
+f_done	Fertig
+f_checked	Geprüft
+f_skipped	Übersprungen
+f_waiting	Wartend
+f_claimed	Geholt
+f_cooldown	Abkühlen
+search_hint	Name oder App-ID
+load_more	Mehr laden
+list_count	%1$d Einträge
+st_running	läuft
+st_queued	wartet
+st_done	fertig
+st_excluded	ausgeschlossen
+st_waiting	wartend
+st_claiming	wird geholt
+st_cooldown	Abkühlen
+st_claimed	geholt
+st_skipped	übersprungen
+hours_of	%1$s / %2$s Std.
+hours	%1$s Std.
+ach_of	%1$d / %2$d Erfolge
+log_empty	Das Protokoll ist leer.
+slots	Spiele gleichzeitig
+notifications	Benachrichtigungen
+notifications_text	Fragt diesen PC etwa alle 15 Minuten ab und meldet, wenn etwas fertig wird oder stoppt.
+forget_pc	Diesen PC entfernen
+forget_confirm	%1$s von diesem Handy entfernen? Du kannst ihn jederzeit neu koppeln.
+remove	Entfernen
+offline_banner	Verbindung weg – versuche es weiter…
+sent	Gesendet
+game_toggle	Dieses Spiel starten oder stoppen
+about	Info
+app_version	App-Version %1$s · Fernbedienungs-API v1
+pc_program	PC-Programm
+n_channel	PC-Aktivität
+n_started	%1$s gestartet
+n_finished	%1$s fertig – nichts mehr zu tun
+n_stopped	%1$s gestoppt, es ist noch etwas übrig
+n_standby	%1$s wartet auf neue Spiele
+n_game_finished	%1$s hat sein Ziel erreicht
+n_free_claimed	%1$d neue Gratis-Pakete hinzugefügt

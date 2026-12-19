@@ -76,6 +76,14 @@ Her iki programı telefonunun tarayıcısından yönet – uygulama mağazası, 
 - **Güvenlik:** varsayılan olarak kapalı. Her istek eşleştirme kodunu ister, 10 yanlış kod o adresi bir dakika kilitler, *Yeni kod* tüm telefonların bağlantısını keser. Başarımlar yalnızca telefonda onaydan sonra başlar.
 - **Geliştiriciler:** gelecekteki yerel uygulama için API [docs/REMOTE_API.md](../../REMOTE_API.md) dosyasında anlatılıyor.
 
+### 📱 Android ve iPhone için telefon uygulaması (3.0.8 ile yeni)
+
+Tarayıcı sayfası yerine gerçek bir uygulama – aynı özellikler, ayrıca QR tarayıcı, birden çok PC ve arka planda bildirimler. İki telefon için tek bir Flutter kodu (`mobile/`); her sürüm onu PC programlarıyla aynı sürüm numarasıyla getirir.
+
+- **Android:** sürümden `SteamIdleAutomation-vX.Y.Z-Android.apk` dosyasını indirin, açın ve bir kez *Bilinmeyen uygulamaları yükle* izni verin. Güncellemeler eski sürümün üzerine kurulur.
+- **iPhone:** `SteamIdleAutomation-vX.Y.Z-iOS-unsigned.ipa` dosyasını indirin ve [Sideloadly](https://sideloadly.io/) ile kendi Apple Kimliğinizle (ücretsiz) kurun. Apple bu tür uygulamaları 7 gün çalıştırır; Sideloadly PC'de çalıştığı sürece onları otomatik yeniler.
+- **Eşleştirme:** PC'de *Ayarlar → Telefon kumandası*'nı açın, uygulamada *PC ekle → QR kodu tara*'ya dokunun.
+
 ## Yol Haritası
 
 | Sürüm | İçerik | Durum |

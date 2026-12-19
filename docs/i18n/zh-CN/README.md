@@ -76,6 +76,14 @@ Steam Idle Automation 以 **两个独立程序** 提供，你可以分别安装�
 - **安全：** 默认关闭。每个请求都需要配对码，输错 10 次会把该地址锁定一分钟，*新配对码* 会断开所有手机。成就只有在手机上确认后才会开始。
 - **开发者：** 未来原生应用使用的 API 见 [docs/REMOTE_API.md](../../REMOTE_API.md)。
 
+### 📱 Android 和 iPhone 手机应用（3.0.8 新增）
+
+用真正的应用代替浏览器页面——功能相同，另有二维码扫描、多台电脑和后台通知。两种手机共用一套 Flutter 代码（`mobile/`）；每个版本都会以与电脑程序相同的版本号发布它。
+
+- **Android：** 从发布页下载 `SteamIdleAutomation-vX.Y.Z-Android.apk`，打开并允许一次 *安装未知应用*。更新会直接覆盖旧版本安装。
+- **iPhone：** 下载 `SteamIdleAutomation-vX.Y.Z-iOS-unsigned.ipa`，用 [Sideloadly](https://sideloadly.io/) 和你自己的 Apple ID（免费）安装。Apple 允许此类应用运行 7 天；只要 Sideloadly 在电脑上运行，就会自动续期。
+- **配对：** 在电脑上打开 *设置 → 手机遥控*，在应用中点 *添加电脑 → 扫描二维码*。
+
 ## 路线图
 
 | 版本 | 内容 | 状态 |
