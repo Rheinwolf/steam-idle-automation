@@ -7,6 +7,7 @@ import ctypes
 import os
 import queue
 import random
+import ssl
 import subprocess
 import tempfile
 import sys
@@ -71,7 +72,7 @@ from .scheduler import (MODE_ACHIEVEMENTS, MODE_IDLE, SKIP_DONE, SKIP_EXCLUDED, 
 from .steam_login import capture_steam_login, clear_login_profile, refresh_steam_cookies_headless
 from .steamworks import SteamworksError, find_dll
 from .virtual_table import VirtualTable
-from . import card_farming, free_watch, play_detect, key_redeem, license_cleanup, purchase_result, qrcodegen, refund_guard, remote_server, savegames, storage, updater, wishlist
+from . import card_farming, free_watch, play_detect, key_redeem, license_cleanup, purchase_result, qrcodegen, refund_guard, remote_server, remote_tls, savegames, storage, updater, wishlist
 
 # Emergency brake for silent session renewals inside the Free Packages pipeline
 RENEW_BRAKE_MAX = 3
@@ -2255,8 +2256,35 @@ class App:
         self.remote_state_var = tk.StringVar(value="")
         ttk.Label(top, textvariable=self.remote_state_var, style="Hint.TLabel").pack(side="left", padx=(14, 0))
 
+        tls_row = ttk.Frame(grp)
+        tls_row.grid(row=3, column=0, columnspan=3, sticky="w", pady=(4, 0))
+        self.vars["remote_tls"] = tk.BooleanVar(value=bool(s.remote_tls))
+        ttk.Checkbutton(tls_row, text="🔒 " + t("remote_tls"), variable=self.vars["remote_tls"],
+                        command=self._remote_apply_tls).pack(side="left")
+        ttk.Label(tls_row, text=t("remote_renew")).pack(side="left", padx=(16, 4))
+        self._renew_labels = {"never": t("remote_renew_never"), "start": t("remote_renew_start"),
+                              "interval": t("remote_renew_interval")}
+        self.vars["remote_cert_renew"] = tk.StringVar(value=self._renew_labels[s.remote_cert_renew])
+        renew_box = ttk.Combobox(tls_row, state="readonly", width=22, textvariable=self.vars["remote_cert_renew"],
+                                 values=list(self._renew_labels.values()))
+        renew_box.pack(side="left")
+        renew_box.bind("<<ComboboxSelected>>", lambda _e: self._remote_apply_tls())
+        self.vars["remote_cert_every"] = tk.StringVar(value=str(s.remote_cert_every))
+        every_box = ttk.Spinbox(tls_row, from_=1, to=999, increment=1, width=5,
+                                textvariable=self.vars["remote_cert_every"], command=self._remote_apply_tls)
+        every_box.pack(side="left", padx=(6, 4))
+        every_box.bind("<FocusOut>", lambda _e: self._remote_apply_tls())
+        every_box.bind("<Return>", lambda _e: self._remote_apply_tls())
+        self._unit_labels = {"days": t("remote_unit_days"), "weeks": t("remote_unit_weeks")}
+        self.vars["remote_cert_unit"] = tk.StringVar(value=self._unit_labels[s.remote_cert_unit])
+        unit_box = ttk.Combobox(tls_row, state="readonly", width=8, textvariable=self.vars["remote_cert_unit"],
+                                values=list(self._unit_labels.values()))
+        unit_box.pack(side="left")
+        unit_box.bind("<<ComboboxSelected>>", lambda _e: self._remote_apply_tls())
+        self._remote_interval_widgets = (every_box, unit_box)
+
         body = ttk.Frame(grp)
-        body.grid(row=2, column=0, columnspan=3, sticky="w", pady=(6, 2))
+        body.grid(row=4, column=0, columnspan=3, sticky="w", pady=(6, 2))
         self.remote_body = body
         self.remote_qr = tk.Canvas(body, width=184, height=184, bg="white", highlightthickness=0, bd=0)
         self.remote_qr.grid(row=0, column=0, rowspan=8, sticky="nw", padx=(0, 16))
@@ -2272,6 +2300,12 @@ class App:
         ttk.Label(body, text=t("remote_addresses"), style="Muted.TLabel").grid(row=4, column=1, sticky="w")
         self.remote_addr_frame = ttk.Frame(body)
         self.remote_addr_frame.grid(row=5, column=1, sticky="w")
+        self.remote_fp_var = tk.StringVar(value="")
+        ttk.Label(body, textvariable=self.remote_fp_var, style="Muted.TLabel").grid(row=6, column=1, sticky="w",
+                                                                                    pady=(6, 0))
+        self.remote_tls_hint = ttk.Label(body, text=t("remote_tls_hint"), style="Hint.TLabel", wraplength=560,
+                                         justify="left")
+        self.remote_tls_hint.grid(row=7, column=1, sticky="w")
         self._remote_addrs: list[tuple[str, str]] = []
         self._remote_qr_index = 0
         self.vars["remote_qr_index"] = tk.IntVar(value=0)
@@ -2295,13 +2329,25 @@ class App:
             return
         self.remote_body.grid()
         self.remote_code_var.set(remote_server.pretty_token(s.remote_token))
+        for w in self._remote_interval_widgets:
+            w.configure(state=("normal" if s.remote_cert_renew == "interval" else "disabled")
+                        if w.winfo_class() == "TSpinbox" else
+                        ("readonly" if s.remote_cert_renew == "interval" else "disabled"))
+        tls = server.tls if server is not None and server.encrypted else None
+        if tls is not None:
+            self.remote_fp_var.set(f"🔒 {t('remote_fp')}: {remote_tls.pretty_fingerprint(tls.fingerprint)}")
+            self.remote_tls_hint.grid()
+        else:
+            self.remote_fp_var.set("")
+            self.remote_tls_hint.grid_remove()
+        scheme = "https" if tls is not None else "http"
         for w in self.remote_addr_frame.winfo_children():
             w.destroy()
         kinds = {"home": t("remote_kind_home"), "tailscale": t("remote_kind_tailscale"), "other": t("remote_kind_other")}
         if not self._remote_addrs:
             ttk.Label(self.remote_addr_frame, text=t("remote_no_address"), style="Hint.TLabel").pack(anchor="w")
         for i, (ip, kind) in enumerate(self._remote_addrs):
-            ttk.Radiobutton(self.remote_addr_frame, text=f"http://{ip}:{s.remote_port}   ({kinds[kind]})",
+            ttk.Radiobutton(self.remote_addr_frame, text=f"{scheme}://{ip}:{s.remote_port}   ({kinds[kind]})",
                             value=i, variable=self.vars["remote_qr_index"],
                             command=self._remote_draw_qr).pack(anchor="w")
         self._remote_draw_qr()
@@ -2313,7 +2359,10 @@ class App:
             return
         idx = min(max(0, int(self.vars["remote_qr_index"].get())), len(self._remote_addrs) - 1)
         ip = self._remote_addrs[idx][0]
-        url = remote_server.remote_url(ip, self.settings.remote_port, self.settings.remote_token)
+        server = getattr(self, "_remote_server", None)
+        tls = server.tls if server is not None and server.encrypted else None
+        url = remote_server.remote_url(ip, self.settings.remote_port, self.settings.remote_token,
+                                       tls.fingerprint if tls else "", self.settings.remote_pair_secret)
         qr = qrcodegen.QrCode.encode_text(url, qrcodegen.QrCode.Ecc.MEDIUM)
         n = qr.get_size()
         size = int(canvas.cget("width"))
@@ -2333,9 +2382,17 @@ class App:
         if getattr(self, "_remote_server", None) is None:
             bridge = remote_server.UiThreadBridge(self, lambda fn: self.events.put(("call", fn)))
             self._remote_server = remote_server.RemoteServer(bridge, version=__version__, app_kind="python")
+        tls = self._remote_cert()
         try:
-            self._remote_server.start(int(s.remote_port), s.remote_token)
+            try:
+                self._remote_server.start(int(s.remote_port), s.remote_token, tls=tls,
+                                          pair_secret=s.remote_pair_secret)
+            except (ssl.SSLError, ValueError) as exc:
+                self._append(self.t("remote_tls_failed", error=exc), level=LVL_WARN, component="remote")
+                self._remote_server.start(int(s.remote_port), s.remote_token)
             self._remote_error = ""
+            if tls is not None and not getattr(self, "_remote_cert_timer", None):
+                self._remote_cert_timer = self.root.after(600_000, self._remote_cert_tick)
             self._remote_addrs = remote_server.local_addresses()
             self._append(self.t("remote_log_started", port=s.remote_port,
                                 ips=", ".join(ip for ip, _ in self._remote_addrs) or "–"))
@@ -2343,6 +2400,70 @@ class App:
             self._remote_error = self.t("remote_port_busy", port=s.remote_port)
             self._append(f"{self._remote_error} ({exc})", level=LVL_WARN, component="remote")
         self._remote_refresh_ui()
+
+    def _remote_cert(self, starting: Optional[bool] = None) -> Optional[remote_tls.CertInfo]:
+        """The certificate to use (made or renewed as the settings say), None without encryption."""
+        s = self.settings
+        if not s.remote_tls:
+            return None
+        if not s.remote_pair_secret:
+            s.remote_pair_secret = remote_tls.new_pair_secret()
+            save_settings(s)
+        if starting is None:
+            starting = not getattr(self, "_remote_cert_checked", False)
+        self._remote_cert_checked = True
+        try:
+            info = remote_tls.CertStore(cfg.DATA_DIR).ensure(s.remote_cert_renew, s.remote_cert_every,
+                                                            s.remote_cert_unit, starting=starting)
+        except OSError as exc:
+            self._append(self.t("remote_tls_failed", error=exc), level=LVL_WARN, component="remote")
+            return None
+        if info.renewed:
+            self._append(self.t("remote_log_cert_new", fp=remote_tls.pretty_fingerprint(info.fingerprint, 4)),
+                         component="remote")
+        return info
+
+    def _remote_cert_tick(self) -> None:
+        """Renews the certificate while the program runs ("every X days/weeks")."""
+        self._remote_cert_timer = self.root.after(600_000, self._remote_cert_tick)
+        server = getattr(self, "_remote_server", None)
+        if server is None or not server.running or not server.encrypted:
+            return
+        if self.settings.remote_cert_renew != "interval" or server.tls is None:
+            return
+        if not remote_tls.renew_due("interval", server.tls.created, self.settings.remote_cert_every,
+                                    self.settings.remote_cert_unit, starting=False):
+            return
+        info = self._remote_cert(starting=False)
+        if info is not None:
+            try:
+                server.reload_tls(info)
+            except (ssl.SSLError, OSError) as exc:
+                self._append(self.t("remote_tls_failed", error=exc), level=LVL_WARN, component="remote")
+            self._remote_refresh_ui()
+
+    def _remote_apply_tls(self) -> None:
+        s = self.settings
+        tls_on = bool(self.vars["remote_tls"].get())
+        renew = next((k for k, v in self._renew_labels.items() if v == self.vars["remote_cert_renew"].get()),
+                     s.remote_cert_renew)
+        unit = next((k for k, v in self._unit_labels.items() if v == self.vars["remote_cert_unit"].get()),
+                    s.remote_cert_unit)
+        try:
+            every = max(1, min(int(str(self.vars["remote_cert_every"].get()).strip()), 999))
+        except ValueError:
+            every = s.remote_cert_every
+        self.vars["remote_cert_every"].set(str(every))
+        restart = tls_on != s.remote_tls
+        if (tls_on, renew, every, unit) == (s.remote_tls, s.remote_cert_renew, s.remote_cert_every,
+                                            s.remote_cert_unit):
+            return
+        s.remote_tls, s.remote_cert_renew, s.remote_cert_every, s.remote_cert_unit = tls_on, renew, every, unit
+        save_settings(s)
+        if restart and s.remote_enabled:
+            self._remote_start()
+        else:
+            self._remote_refresh_ui()
 
     def _remote_stop(self) -> None:
         server = getattr(self, "_remote_server", None)
@@ -2379,6 +2500,8 @@ class App:
         if not messagebox.askyesno(self.t("title"), self.t("remote_new_code_confirm")):
             return
         self.settings.remote_token = remote_server.generate_token()
+        # A new secret too: phones paired before cannot take over later certificates any more.
+        self.settings.remote_pair_secret = remote_tls.new_pair_secret()
         save_settings(self.settings)
         if self.settings.remote_enabled:
             self._remote_start()

@@ -4,6 +4,14 @@
 
 L'app condivide il numero di versione dei programmi PC e viene ricompilata a ogni release. Una versione assente qui non contiene modifiche all'app.
 
+## [3.2.1] – 2026-12-19
+
+### Sicurezza – Connessione cifrata
+- **Controlla l'impronta del PC:** con un PC 3.2.1 o successivo l'app usa HTTPS e accetta solo il certificato del QR. I PC più vecchi funzionano ancora senza cifratura.
+- **Nuovi certificati senza scansione:** quando il PC crea un nuovo certificato, l'app verifica una prova del PC e lo adotta da sola, anche in background. Se la prova è errata si ferma e chiede una nuova scansione.
+- **Associazione digitando:** l'app mostra l'impronta del PC da confrontare con lo schermo del PC. La panoramica mostra 🔒 quando la connessione è cifrata.
+- **Test:** 3 nuovi test (2 contro un vero server Python cifrato), 21 in totale.
+
 ## [3.0.8] – 2026-12-19
 
 ### Aggiunto – L'app per Android e iPhone

@@ -4,6 +4,14 @@
 
 Die Handy-App hat dieselbe Versionsnummer wie die PC-Programme und wird für jedes Release neu gebaut. Fehlt hier eine Version, hat sich an der App darin nichts geändert.
 
+## [3.2.1] – 2026-12-19
+
+### Sicherheit – Verschlüsselte Verbindung
+- **Prüft den Fingerabdruck des PCs:** Mit einem PC ab 3.2.1 spricht die App HTTPS und akzeptiert nur das Zertifikat aus dem QR-Code. Ältere PCs funktionieren weiter ohne Verschlüsselung.
+- **Neue PC-Zertifikate ohne Scannen:** Erstellt der PC ein neues Zertifikat, prüft die App einen Nachweis des PCs und übernimmt es selbst, auch im Hintergrund. Stimmt der Nachweis nicht, stoppt sie und bittet um einen neuen Scan.
+- **Koppeln per Eingabe:** Die App zeigt den Fingerabdruck des PCs zum Vergleich mit dem PC-Bildschirm. Die PC-Übersicht zeigt 🔒, wenn die Verbindung verschlüsselt ist.
+- **Tests:** 3 neue Tests (2 gegen einen echten verschlüsselten Python-Server), insgesamt 21.
+
 ## [3.0.8] – 2026-12-19
 
 ### Neu – Die Handy-App für Android und iPhone

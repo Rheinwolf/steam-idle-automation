@@ -24,6 +24,7 @@ import 'core/key_redeem.dart';
 import 'core/l10n.dart';
 
 import 'core/remote_server.dart';
+import 'core/remote_tls.dart';
 import 'core/run_control.dart';
 import 'core/refund_guard.dart';
 import 'core/savegames.dart';
@@ -232,6 +233,14 @@ class _PreviewShellState extends State<PreviewShell>
   bool _remoteEnabled = false;
   int _remotePort = 8765;
   String _remoteToken = '';
+  bool _remoteTls = true;
+  String _remoteCertRenew = 'start';
+  int _remoteCertEvery = 30;
+  String _remoteCertUnit = 'days';
+  String _remotePairSecret = '';
+  String _remoteDataDir = '';
+  bool _remoteCertChecked = false;
+  Timer? _remoteCertTimer;
   String _remoteError = '';
   List<RemoteAddress> _remoteAddrs = const [];
   int _remoteQrIndex = 0;
@@ -366,6 +375,12 @@ class _PreviewShellState extends State<PreviewShell>
         _remoteEnabled = st.config.remoteEnabled;
         _remotePort = st.config.remotePort;
         _remoteToken = st.config.remoteToken;
+        _remoteTls = st.config.remoteTls;
+        _remoteCertRenew = st.config.remoteCertRenew;
+        _remoteCertEvery = st.config.remoteCertEvery;
+        _remoteCertUnit = st.config.remoteCertUnit;
+        _remotePairSecret = st.config.remotePairSecret;
+        _remoteDataDir = st.config.dataDirPath.isNotEmpty ? st.config.dataDirPath : ConfigStore.activeDataDir();
       });
       if (_remoteEnabled) await _startRemote();
     } catch (_) {}
@@ -378,8 +393,16 @@ class _PreviewShellState extends State<PreviewShell>
       await ConfigStore.savePatch({'remote_token': _remoteToken});
     }
     final server = _remote ??= RemoteServer(bridge: this, appKind: 'flutter', version: kAppVersion);
+    final cert = await _remoteCert();
     try {
-      await server.start(port: _remotePort, token: _remoteToken);
+      try {
+        await server.start(port: _remotePort, token: _remoteToken, tls: cert, pairSecret: _remotePairSecret);
+      } on TlsException catch (e) {
+        _addLog(tr('Verschlüsselung ließ sich nicht starten ({0}) – die Fernbedienung läuft ohne.', ['$e']),
+            tag: 'remote', severity: 'warn');
+        await server.start(port: _remotePort, token: _remoteToken);
+      }
+      _remoteCertTimer ??= Timer.periodic(const Duration(minutes: 10), (_) => unawaited(_remoteCertTick()));
       final addrs = await RemoteServer.localAddresses();
       if (!mounted) return;
       setState(() {
@@ -393,6 +416,60 @@ class _PreviewShellState extends State<PreviewShell>
       setState(() => _remoteError = tr('Port {0} ist belegt (läuft die andere Steam-Idle-App mit Fernbedienung?).', [_remotePort]));
       _addLog('Fernbedienung konnte nicht starten: $e', tag: 'remote', severity: 'warn');
     }
+  }
+
+  /// The certificate to use (made or renewed as the settings say), null without encryption.
+  Future<RemoteCertInfo?> _remoteCert({bool? starting}) async {
+    if (!_remoteTls) return null;
+    if (_remotePairSecret.isEmpty) {
+      _remotePairSecret = RemoteTls.newPairSecret();
+      await ConfigStore.savePatch({'remote_pair_secret': _remotePairSecret});
+    }
+    final first = starting ?? !_remoteCertChecked;
+    _remoteCertChecked = true;
+    try {
+      final dir = _remoteDataDir.isNotEmpty ? _remoteDataDir : ConfigStore.activeDataDir();
+      final info = RemoteCertStore(Directory(dir)).ensure(_remoteCertRenew, _remoteCertEvery, _remoteCertUnit, starting: first);
+      if (info.renewed) {
+        _addLog(tr('Neues Zertifikat für die Handy-Fernbedienung (Fingerabdruck {0}).', [RemoteTls.pretty(info.fingerprint, 4)]),
+            tag: 'remote');
+      }
+      return info;
+    } catch (e) {
+      _addLog(tr('Verschlüsselung ließ sich nicht starten ({0}) – die Fernbedienung läuft ohne.', ['$e']),
+          tag: 'remote', severity: 'warn');
+      return null;
+    }
+  }
+
+  /// Renews the certificate while the program runs ("every X days/weeks").
+  Future<void> _remoteCertTick() async {
+    final server = _remote;
+    final t = server?.tls;
+    if (server == null || !server.running || t == null || _remoteCertRenew != 'interval') return;
+    if (!RemoteTls.renewDue('interval', t.created, _remoteCertEvery, _remoteCertUnit, starting: false)) return;
+    _remoteCertChecked = true;
+    // Dart cannot swap the certificate of a running server: restart it (takes a moment).
+    final dir = _remoteDataDir.isNotEmpty ? _remoteDataDir : ConfigStore.activeDataDir();
+    RemoteCertStore(Directory(dir)).create();
+    await _startRemote();
+  }
+
+  Future<void> _setRemoteTls({bool? on, String? renew, int? every, String? unit}) async {
+    final restart = on != null && on != _remoteTls;
+    setState(() {
+      if (on != null) _remoteTls = on;
+      if (renew != null) _remoteCertRenew = renew;
+      if (every != null) _remoteCertEvery = every.clamp(1, 999);
+      if (unit != null) _remoteCertUnit = unit;
+    });
+    await ConfigStore.savePatch({
+      'remote_tls': _remoteTls,
+      'remote_cert_renew': _remoteCertRenew,
+      'remote_cert_every': _remoteCertEvery,
+      'remote_cert_unit': _remoteCertUnit,
+    });
+    if (restart && _remoteEnabled) await _startRemote();
   }
 
   Future<void> _setRemoteEnabled(bool on) async {
@@ -415,8 +492,12 @@ class _PreviewShellState extends State<PreviewShell>
       okLabel: tr('Neuer Code'),
     );
     if (!ok) return;
-    setState(() => _remoteToken = RemoteToken.generate());
-    await ConfigStore.savePatch({'remote_token': _remoteToken});
+    setState(() {
+      _remoteToken = RemoteToken.generate();
+      // A new secret too: phones paired before cannot take over later certificates any more.
+      _remotePairSecret = RemoteTls.newPairSecret();
+    });
+    await ConfigStore.savePatch({'remote_token': _remoteToken, 'remote_pair_secret': _remotePairSecret});
     if (_remoteEnabled) await _startRemote();
   }
 
@@ -652,6 +733,58 @@ class _PreviewShellState extends State<PreviewShell>
             _tinyTag(p, running ? tr('● Aktiv') : tr('● Aus'), running ? p.success : p.danger),
         ],
       ),
+      const SizedBox(height: 6),
+      Wrap(
+        spacing: 10,
+        runSpacing: 6,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        children: [
+          Row(mainAxisSize: MainAxisSize.min, children: [
+            Switch(
+              key: const ValueKey('remote_tls_switch'),
+              value: _remoteTls,
+              onChanged: (v) => unawaited(_setRemoteTls(on: v)),
+            ),
+            Text('🔒 ${tr('Verschlüsseln (HTTPS)')}', style: TextStyle(color: p.text, fontSize: 12.5, fontWeight: FontWeight.w700)),
+          ]),
+          Text(tr('Neues Zertifikat:'), style: TextStyle(color: p.muted, fontSize: 12.5)),
+          DropdownButton<String>(
+            key: const ValueKey('remote_cert_renew'),
+            value: _remoteCertRenew,
+            dropdownColor: p.surface,
+            style: TextStyle(color: p.text, fontSize: 12.5),
+            items: [
+              DropdownMenuItem(value: 'never', child: Text(tr('nie'))),
+              DropdownMenuItem(value: 'start', child: Text(tr('bei jedem Programmstart'))),
+              DropdownMenuItem(value: 'interval', child: Text(tr('alle'))),
+            ],
+            onChanged: _remoteTls ? (v) => unawaited(_setRemoteTls(renew: v)) : null,
+          ),
+          if (_remoteCertRenew == 'interval') ...[
+            SizedBox(
+              width: 64,
+              child: TextFormField(
+                key: ValueKey('remote_cert_every_$_remoteCertEvery'),
+                initialValue: '$_remoteCertEvery',
+                keyboardType: TextInputType.number,
+                style: TextStyle(color: p.text, fontSize: 12.5),
+                decoration: const InputDecoration(isDense: true),
+                onFieldSubmitted: (v) => unawaited(_setRemoteTls(every: int.tryParse(v.trim()) ?? _remoteCertEvery)),
+              ),
+            ),
+            DropdownButton<String>(
+              value: _remoteCertUnit,
+              dropdownColor: p.surface,
+              style: TextStyle(color: p.text, fontSize: 12.5),
+              items: [
+                DropdownMenuItem(value: 'days', child: Text(tr('Tage'))),
+                DropdownMenuItem(value: 'weeks', child: Text(tr('Wochen'))),
+              ],
+              onChanged: _remoteTls ? (v) => unawaited(_setRemoteTls(unit: v)) : null,
+            ),
+          ],
+        ],
+      ),
       if (_remoteError.isNotEmpty) ...[
         const SizedBox(height: 6),
         Text(_remoteError, style: TextStyle(color: p.danger, fontSize: 12)),
@@ -662,7 +795,10 @@ class _PreviewShellState extends State<PreviewShell>
           spacing: 18,
           runSpacing: 12,
           children: [
-            if (qrAddr != null) RemoteQrCode(data: qrAddr.url(_remotePort, token: _remoteToken)),
+            if (qrAddr != null)
+              RemoteQrCode(
+                  data: qrAddr.url(_remotePort,
+                      token: _remoteToken, fingerprint: _remote?.tls?.fingerprint ?? '', secret: _remotePairSecret)),
             ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 460),
               child: Column(
@@ -694,7 +830,7 @@ class _PreviewShellState extends State<PreviewShell>
                           Icon(i == _remoteQrIndex ? Icons.qr_code_2_rounded : Icons.circle_outlined,
                               size: 15, color: i == _remoteQrIndex ? p.accent : p.muted),
                           const SizedBox(width: 6),
-                          SelectableText('http://${addrs[i].ip}:$_remotePort',
+                          SelectableText('${_remote?.encrypted == true ? 'https' : 'http'}://${addrs[i].ip}:$_remotePort',
                               style: TextStyle(color: p.text, fontSize: 12.5, fontWeight: FontWeight.w700)),
                           const SizedBox(width: 8),
                           Text(kindLabel(addrs[i].kind), style: TextStyle(color: p.muted, fontSize: 11.5)),
@@ -704,6 +840,15 @@ class _PreviewShellState extends State<PreviewShell>
                   if (addrs.isEmpty)
                     Text(tr('Keine Netzwerkadresse gefunden – ist der PC mit dem WLAN/LAN verbunden?'),
                         style: TextStyle(color: p.warning, fontSize: 12)),
+                  if (_remote?.tls != null) ...[
+                    const SizedBox(height: 8),
+                    SelectableText('🔒 ${tr('Fingerabdruck')}: ${RemoteTls.pretty(_remote!.tls!.fingerprint)}',
+                        style: TextStyle(color: p.text, fontSize: 12.5, fontWeight: FontWeight.w700)),
+                    Text(
+                      tr('Die Handy-App prüft diesen Fingerabdruck (er steckt im QR-Code), so kann sich niemand als dieser PC ausgeben. Gekoppelte Handys übernehmen ein neues Zertifikat von selbst. Ein Browser warnt einmal pro Zertifikat, weil der PC es selbst gemacht hat – das ist normal. „Neuer Code“ meldet alle Handys ab.'),
+                      style: TextStyle(color: p.muted, fontSize: 11.5),
+                    ),
+                  ],
                 ],
               ),
             ),
@@ -1038,6 +1183,7 @@ class _PreviewShellState extends State<PreviewShell>
     _pauseIgnoreCtrl.dispose();
     _freeWatchHoursCtrl.dispose();
     WidgetsBinding.instance.removeObserver(this);
+    _remoteCertTimer?.cancel();
     unawaited(_remote?.stop());
     CoverCache.instance.close();
     unawaited(_workerMgr.stopAll());

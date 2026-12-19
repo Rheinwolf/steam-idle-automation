@@ -10,6 +10,14 @@ Ambos programas comparten un mismo número de versión y se publican juntos. Una
 - **Partidas guardadas:** un nuevo botón en Ajustes muestra cada juego con partidas de Steam Cloud en este PC (archivos, tamaño, último cambio). Haz copia de los juegos elegidos o de todos como archivos ZIP en la carpeta que quieras, conserva las N más recientes por juego y restaura cualquier copia. Para llevarlas a otro PC, copia la carpeta, elígela allí y restaura. Ambas apps usan el mismo formato ZIP.
 - **Restauración segura:** antes de cada restauración se copian primero los archivos actuales (estas copias de seguridad nunca se borran), los archivos que no están en la copia se quedan, las rutas inseguras de un ZIP se rechazan y la app avisa si Steam sigue abierto.
 - **Pruebas:** 5 pruebas nuevas (`savegames_test.dart`), 134 en total.
+## [3.2.1] – 2026-12-19
+
+### Seguridad – Control remoto móvil cifrado
+- **HTTPS con certificado propio del PC:** el control remoto móvil ahora va cifrado (TLS). El programa crea su propio certificado al primer inicio; ambos programas lo comparten (`remote_tls_cert.pem` junto a `config.json`).
+- **Pinning:** el código QR lleva la huella del certificado. La app solo acepta ese certificado, así nadie en la misma Wi-Fi puede escuchar ni hacerse pasar por tu PC. *Ajustes → Control remoto móvil* muestra la huella.
+- **Nuevo certificado – tú decides:** *nunca*, *en cada inicio* (predeterminado) o *cada X días/semanas*. Los móviles emparejados adoptan el nuevo solos, protegidos por un secreto del QR – sin volver a escanear.
+- **Navegador:** el control web avisa una vez por certificado (autofirmado); es normal. El cifrado se puede desactivar.
+- **Pruebas:** 8 pruebas nuevas, 137 en total.
 
 ## [3.2.0] – 2026-12-19
 

@@ -10,6 +10,14 @@ Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. We
 - **Zapisy gier:** nowy przycisk w Ustawieniach pokazuje każdą grę z zapisami Steam Cloud na tym komputerze (pliki, rozmiar, ostatnia zmiana). Twórz kopie wybranych lub wszystkich gier jako pliki ZIP w dowolnym folderze, zachowuj N najnowszych na grę i przywracaj dowolną kopię. Aby przenieść zapisy na inny komputer, skopiuj folder, wybierz go tam i przywróć. Obie aplikacje używają tego samego formatu ZIP.
 - **Bezpieczne przywracanie:** przed każdym przywróceniem najpierw zapisywany jest obecny stan (te kopie bezpieczeństwa nigdy nie są usuwane), pliki spoza kopii pozostają na miejscu, niebezpieczne ścieżki w ZIP są odrzucane, a aplikacja ostrzega, gdy Steam nadal działa.
 - **Testy:** 5 nowych testów (`savegames_test.dart`), łącznie 134.
+## [3.2.1] – 2026-12-19
+
+### Bezpieczeństwo – Szyfrowany pilot w telefonie
+- **HTTPS z własnym certyfikatem PC:** pilot w telefonie działa teraz szyfrowanie (TLS). Program tworzy własny certyfikat przy pierwszym uruchomieniu; oba programy go współdzielą (`remote_tls_cert.pem` obok `config.json`).
+- **Pinning:** kod QR zawiera odcisk certyfikatu. Aplikacja akceptuje tylko ten certyfikat, więc nikt w tej samej sieci Wi-Fi nie podsłucha ani nie podszyje się pod Twój PC. *Ustawienia → Pilot w telefonie* pokazuje odcisk.
+- **Nowy certyfikat – Ty decydujesz:** *nigdy*, *przy każdym uruchomieniu* (domyślnie) lub *co X dni/tygodni*. Sparowane telefony same przejmują nowy, zabezpieczone sekretem z kodu QR – bez ponownego skanowania.
+- **Przeglądarka:** pilot webowy ostrzega raz na certyfikat (samopodpisany); to normalne. Szyfrowanie można wyłączyć.
+- **Testy:** 8 nowych testów, łącznie 137.
 
 ## [3.2.0] – 2026-12-19
 

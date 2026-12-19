@@ -11,6 +11,14 @@
 - **Güvenli geri yükleme:** her geri yüklemeden önce mevcut dosyalar yedeklenir (bu güvenlik kopyaları asla silinmez), yedekte olmayan dosyalara dokunulmaz, ZIP içindeki güvensiz yollar reddedilir ve Steam hâlâ açıksa uygulama uyarır.
 - **Düzeltildi:** veri klasörünün yanındaki *Aç* düğmesi v3.2.0'dan beri disk alanı düğmesinin metnini gösteriyordu.
 - **Testler:** 12 yeni test (`test_savegames.py`), toplam 345.
+## [3.2.1] – 2026-12-19
+
+### Güvenlik – Şifreli telefon kumandası
+- **PC'nin kendi sertifikasıyla HTTPS:** telefon kumandası artık şifreli (TLS) çalışıyor. Program ilk açılışta kendi sertifikasını oluşturur; iki program da aynısını kullanır (`config.json` yanında `remote_tls_cert.pem`).
+- **Pinning:** QR kod sertifikanın parmak izini taşır. Uygulama yalnızca o sertifikayı kabul eder; aynı Wi-Fi'deki kimse dinleyemez veya PC'niz gibi davranamaz. *Ayarlar → Telefon kumandası* parmak izini gösterir.
+- **Yeni sertifika – siz seçin:** *asla*, *her açılışta* (varsayılan) veya *her X günde/haftada*. Eşleşmiş telefonlar yenisini QR koddaki bir sırla güvenceye alınmış olarak kendiliğinden devralır – yeniden taramaya gerek yok.
+- **Tarayıcı:** web kumandası her sertifika için bir kez uyarır (kendinden imzalı); bu beklenen bir durum. Şifreleme kapatılabilir.
+- **Testler:** 11 yeni test, toplam 344.
 
 ## [3.2.0] – 2026-12-19
 

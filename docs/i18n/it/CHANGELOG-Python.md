@@ -11,6 +11,14 @@ Entrambi i programmi condividono lo stesso numero di versione e vengono pubblica
 - **Ripristino sicuro:** prima di ogni ripristino viene salvato lo stato attuale (queste copie di sicurezza non vengono mai eliminate), i file non presenti nel backup restano dove sono, i percorsi pericolosi in uno ZIP vengono rifiutati e l'app avvisa se Steam è ancora in esecuzione.
 - **Corretto:** il pulsante *Apri* accanto alla cartella dei dati mostrava dalla v3.2.0 il testo del pulsante dello spazio su disco.
 - **Test:** 12 nuovi test (`test_savegames.py`), 345 in totale.
+## [3.2.1] – 2026-12-19
+
+### Sicurezza – Telecomando da telefono cifrato
+- **HTTPS con certificato del PC:** il telecomando da telefono ora è cifrato (TLS). Il programma crea il proprio certificato al primo avvio; entrambi i programmi lo condividono (`remote_tls_cert.pem` accanto a `config.json`).
+- **Pinning:** il codice QR contiene l'impronta del certificato. L'app accetta solo quel certificato, quindi nessuno sulla stessa Wi-Fi può ascoltare o fingersi il tuo PC. *Impostazioni → Telecomando da telefono* mostra l'impronta.
+- **Nuovo certificato – scegli tu:** *mai*, *a ogni avvio* (predefinito) o *ogni X giorni/settimane*. I telefoni associati adottano quello nuovo da soli, protetti da un segreto del QR – senza nuova scansione.
+- **Browser:** il telecomando web avvisa una volta per certificato (autofirmato); è normale. La cifratura si può disattivare.
+- **Test:** 11 nuovi test, 344 in totale.
 
 ## [3.2.0] – 2026-12-19
 

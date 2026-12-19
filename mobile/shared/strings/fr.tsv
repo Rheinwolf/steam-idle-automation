@@ -96,3 +96,10 @@ n_stopped	%1$s arrêté, il reste du travail
 n_standby	%1$s attend de nouveaux jeux
 n_game_finished	%1$s a atteint son objectif
 n_free_claimed	%1$d nouveaux paquets gratuits ajoutés
+err_cert	Le certificat du PC ne correspond pas au code QR. Scannez à nouveau le code QR actuel du PC.
+conn_cert	Le PC présente un nouveau certificat que ce téléphone ne peut pas vérifier. Associez à nouveau le PC (Ajouter un PC).
+fp_title	Comparer l'empreinte
+fp_text	Le PC affiche son empreinte sous Paramètres → Télécommande mobile. Ne continuez que si elle commence de la même façon :
+fp_ok	Identique – connecter
+enc_on	Chiffré
+enc_off	Non chiffré (activez « Chiffrer » sur le PC)

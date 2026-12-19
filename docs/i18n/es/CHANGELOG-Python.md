@@ -11,6 +11,14 @@ Ambos programas comparten un mismo número de versión y se publican juntos. Una
 - **Restauración segura:** antes de cada restauración se copian primero los archivos actuales (estas copias de seguridad nunca se borran), los archivos que no están en la copia se quedan, las rutas inseguras de un ZIP se rechazan y la app avisa si Steam sigue abierto.
 - **Corregido:** el botón *Abrir* junto a la carpeta de datos mostraba desde la v3.2.0 el texto del botón de espacio en disco.
 - **Pruebas:** 12 pruebas nuevas (`test_savegames.py`), 345 en total.
+## [3.2.1] – 2026-12-19
+
+### Seguridad – Control remoto móvil cifrado
+- **HTTPS con certificado propio del PC:** el control remoto móvil ahora va cifrado (TLS). El programa crea su propio certificado al primer inicio; ambos programas lo comparten (`remote_tls_cert.pem` junto a `config.json`).
+- **Pinning:** el código QR lleva la huella del certificado. La app solo acepta ese certificado, así nadie en la misma Wi-Fi puede escuchar ni hacerse pasar por tu PC. *Ajustes → Control remoto móvil* muestra la huella.
+- **Nuevo certificado – tú decides:** *nunca*, *en cada inicio* (predeterminado) o *cada X días/semanas*. Los móviles emparejados adoptan el nuevo solos, protegidos por un secreto del QR – sin volver a escanear.
+- **Navegador:** el control web avisa una vez por certificado (autofirmado); es normal. El cifrado se puede desactivar.
+- **Pruebas:** 11 pruebas nuevas, 344 en total.
 
 ## [3.2.0] – 2026-12-19
 

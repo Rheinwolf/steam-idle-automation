@@ -330,6 +330,11 @@ class Settings:
     remote_enabled: bool = False          # phone remote: serve the remote page + API on remote_port
     remote_port: int = 8765
     remote_token: str = ""                # pairing code, generated when the remote is first turned on
+    remote_tls: bool = True               # HTTPS with the PC's own certificate (pinned by the phone)
+    remote_cert_renew: str = "start"      # "never" | "start" (every program start) | "interval"
+    remote_cert_every: int = 30           # with "interval": renew after this many …
+    remote_cert_unit: str = "days"        # … "days" or "weeks"
+    remote_pair_secret: str = ""          # proves renewed certificates to paired phones; new with "New code"
     debug_log_level: str = LOG_IMPORTANT  # "off" | "important" | "all" – continuous file logging level
     log_rotate_mb: int = 10               # split the log file at this size; 0 = never split
     log_keep_files: int = 3               # old parts kept after a split; 0 = keep all of them
@@ -522,6 +527,16 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     except (TypeError, ValueError):
         settings.remote_port = 8765
     settings.remote_token = str(settings.remote_token or "").strip()
+    settings.remote_tls = settings.remote_tls is not False
+    if settings.remote_cert_renew not in ("never", "start", "interval"):
+        settings.remote_cert_renew = "start"
+    try:
+        settings.remote_cert_every = max(1, min(int(settings.remote_cert_every), 999))
+    except (TypeError, ValueError):
+        settings.remote_cert_every = 30
+    if settings.remote_cert_unit not in ("days", "weeks"):
+        settings.remote_cert_unit = "days"
+    settings.remote_pair_secret = str(settings.remote_pair_secret or "").strip()
     settings.watch_for_new_games = bool(settings.watch_for_new_games)
     settings.debug_log_level = normalize_log_level(settings.debug_log_level)
     settings.log_rotate_mb = clamp_rotate_mb(settings.log_rotate_mb)

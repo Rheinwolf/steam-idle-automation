@@ -53,7 +53,7 @@ class FakeBridge:
         done = sum(r["state"] == "done" for r in rows)
         active = [r for r in rows if r["state"] == "running"]
         return {
-            "api": 1, "app": "python", "version": "3.0.8", "host": "FAKE-PC", "time": int(time.time()),
+            "api": 1, "app": "python", "version": "3.2.1", "host": "FAKE-PC", "time": int(time.time()),
             "library": {"total": len(rows), "loading": False, "source": "Steam Web API"},
             "playtime": {"running": self.playtime, "standby": False, "slots": self.slots, "active": len(active),
                          "open": len(rows) - done, "done": done, "total": len(rows), "progress": done / len(rows),
@@ -101,10 +101,18 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--port", type=int, default=8765)
     ap.add_argument("--token", default="TESTTEST")
+    ap.add_argument("--tls", action="store_true", help="HTTPS with a fresh self-made certificate")
+    ap.add_argument("--secret", default="test-pair-secret", help="pairing secret for certificate renewals")
     a = ap.parse_args()
-    srv = RemoteServer(FakeBridge(), version="3.0.8")
-    srv.start(a.port, a.token)
-    print(f"fake PC on port {srv.port}, code {a.token}", flush=True)
+    srv = RemoteServer(FakeBridge(), version="3.2.1")
+    cert = None
+    if a.tls:
+        import tempfile
+        from steam_idle.remote_tls import CertStore
+        cert = CertStore(Path(tempfile.mkdtemp(prefix="sia_fake_pc_"))).create()
+    srv.start(a.port, a.token, tls=cert, pair_secret=a.secret)
+    print(f"fake PC on port {srv.port}, code {a.token}" + (f", fingerprint {cert.fingerprint}" if cert else ""),
+          flush=True)
     try:
         while True:
             time.sleep(1)

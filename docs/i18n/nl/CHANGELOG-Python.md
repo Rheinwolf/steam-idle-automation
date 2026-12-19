@@ -11,6 +11,14 @@ Beide programma's delen één versienummer en verschijnen in dezelfde release. E
 - **Veilig terugzetten:** voor elke terugzetting worden de huidige bestanden eerst geback-upt (deze veiligheidskopieën worden nooit opgeruimd), bestanden die niet in de back-up staan blijven staan, onveilige paden in een ZIP worden geweigerd en de app waarschuwt als Steam nog draait.
 - **Opgelost:** de knop *Openen* naast de gegevensmap toonde sinds v3.2.0 de tekst van de schijfruimteknop.
 - **Tests:** 12 nieuwe tests (`test_savegames.py`), in totaal 345.
+## [3.2.1] – 2026-12-19
+
+### Beveiliging – Versleutelde telefoonbediening
+- **HTTPS met eigen pc-certificaat:** de telefoonbediening is nu versleuteld (TLS). Het programma maakt bij de eerste start zijn eigen certificaat; beide programma's delen het (`remote_tls_cert.pem` naast `config.json`).
+- **Pinning:** de QR-code bevat de vingerafdruk van het certificaat. De app accepteert alleen dat certificaat, dus niemand op hetzelfde wifi kan meeluisteren of zich voordoen als je pc. *Instellingen → Telefoonbediening* toont de vingerafdruk.
+- **Nieuw certificaat – jij kiest:** *nooit*, *bij elke start* (standaard) of *elke X dagen/weken*. Gekoppelde telefoons nemen het nieuwe zelf over, beveiligd met een geheim uit de QR-code – geen nieuwe scan nodig.
+- **Browser:** de webbediening waarschuwt één keer per certificaat (zelf gemaakt); dat is normaal. Versleuteling kan uit.
+- **Tests:** 11 nieuwe tests, 344 in totaal.
 
 ## [3.2.0] – 2026-12-19
 
