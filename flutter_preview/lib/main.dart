@@ -46,7 +46,7 @@ import 'remote_qr.dart';
 import 'theme.dart';
 
 /// The one place for the app version (window, sidebar, debug log).
-const String kAppVersion = '0.9.7';
+const String kAppVersion = '0.9.8';
 
 void main(List<String> args) {
   Autostart.launchArgs = args;

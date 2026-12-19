@@ -577,7 +577,7 @@ class FreePackagesService {
         }
         final m = RegExp(r'AddFreeLicense\(\s*(\d+)').firstMatch(html);
         if (m == null) {
-          return const ClaimOutcome('skipped', 'Kein kostenloser SubID auf Store-Seite');
+          return ClaimOutcome('skipped', describeStorePageWithoutFreeSub(html));
         }
         subid = int.tryParse(m.group(1)!) ?? 0;
       }
@@ -838,6 +838,61 @@ class FreePackagesService {
         await file.writeAsString('${const JsonEncoder.withIndent('  ').convert(raw)}\n');
       }
     } catch (_) {}
+  }
+
+  static const String noFreeSubText = 'Kein kostenloser SubID auf Store-Seite';
+
+  /// Why a store page offers no free licence (same order as the Python app's
+  /// `describe_store_page_without_free_sub`): a price in the app's own buy box,
+  /// "Play Game" only in the client, coming soon, removed from sale, Early Access
+  /// without a buy box, no buy box at all. Every text but the paid one keeps
+  /// "SubID", so [skipCategory] sorts it into the same group as before.
+  static String describeStorePageWithoutFreeSub(String html) {
+    if (html.isEmpty) return noFreeSubText;
+    final low = html.toLowerCase();
+    final early = low.contains('early_access_header') || low.contains('early access game');
+    final start = low.indexOf('game_area_purchase_game');
+    if (start >= 0) {
+      final end = (start + 6000).clamp(0, html.length);
+      final box = html.substring(start, end);
+      final boxLow = box.toLowerCase();
+      for (final rx in [
+        RegExp(r'class="discount_final_price[^"]*"[^>]*>\s*([^<]+?)\s*<', caseSensitive: false),
+        RegExp(r'class="game_purchase_price price[^"]*"[^>]*>\s*([^<]+?)\s*<', caseSensitive: false),
+      ]) {
+        final m = rx.firstMatch(box);
+        final price = m == null ? '' : cleanHtmlName(m.group(1)!).trim();
+        if (price.isNotEmpty && RegExp(r'\d').hasMatch(price)) {
+          final d = RegExp(r'class="discount_pct"[^>]*>\s*(-\d+\s*%)\s*<', caseSensitive: false).firstMatch(box);
+          final shown = d == null ? price : '$price, ${d.group(1)!.trim()}';
+          return 'Kostet Geld ($shown) – gerade nicht gratis, nichts hinzuzufügen';
+        }
+      }
+      if (boxLow.contains('free to play') || boxLow.contains('free-to-play') ||
+          boxLow.contains('play game') || boxLow.contains('spiel spielen')) {
+        return 'Nur über den Steam-Client spielbar („Spiel spielen“) – keine freie SubID im Web';
+      }
+    }
+    if (low.contains('game_area_comingsoon') || low.contains('coming_soon_wrapper')) {
+      return 'Noch nicht erschienen (demnächst) – noch keine freie SubID';
+    }
+    const delisted = [
+      'is no longer available on the steam store',
+      'no longer available for purchase',
+      'is not available for purchase',
+      'not available in your country',
+      'nicht mehr im steam-shop erhältlich',
+      'nicht mehr zum kauf verfügbar',
+    ];
+    if (delisted.any(low.contains)) {
+      return 'Aus dem Verkauf genommen – keine Kaufoption auf der Store-Seite (keine freie SubID)';
+    }
+    if (start < 0) {
+      return early
+          ? 'Early Access ohne Kaufoption – wird nicht mehr an neue Spieler verkauft (keine freie SubID)'
+          : 'Keine Kaufoption auf der Store-Seite – entfernt oder in deiner Region nicht verkauft (keine freie SubID)';
+    }
+    return noFreeSubText;
   }
 
   /// Skipped-dialog category from the stored reason text, matching the

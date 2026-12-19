@@ -59,7 +59,7 @@ from .freepackages import (CLAIM_AUTH_ERROR, CLAIM_CHECKING, CLAIM_CLAIMING, CLA
                            FreePackagesError, FreeSearchFilter, SkippedEntry, SteamWebSession,
                            apply_cached_achievements, base_not_added_reason, claim_free_batch, claim_free_license,
                            collect_store_candidates, filter_cache_key, load_claimed, load_free_cache,
-                           parse_subid_import, preset_filter, probe_cooldown_ready, resolve_free_subid,
+                           parse_subid_import, preset_filter, probe_cooldown_ready, resolve_free_subid, no_free_sub_detail,
                            save_claimed, save_free_cache, search_free_store_page, sort_free_items,
                            stream_all_store_packages, verify_session, internet_available,
                            wait_for_internet)
@@ -2069,7 +2069,7 @@ class App:
                         ))
                         return
                     if resolved is None:
-                        detail = "no free SubID on store page" if rstatus == CLAIM_SKIPPED else rstatus
+                        detail = no_free_sub_detail(item.appid)[1] if rstatus == CLAIM_SKIPPED else rstatus
                         msg = self.t("free_single_failed", name=name, detail=detail)
                         ui(lambda d=detail, m=msg: (
                             self._upsert_free_row(item, CLAIM_SKIPPED, d),
@@ -6670,11 +6670,11 @@ class App:
         if rstatus == CLAIM_OWNED:
             return "owned"
         if subid is None:
-            why = "no free SubID on store page" if rstatus == CLAIM_SKIPPED else str(rstatus)
+            why_cat, why = no_free_sub_detail(base.appid) if rstatus == CLAIM_SKIPPED else (SKIP_CAT_NO_FREE_SUB, str(rstatus))
             if rstatus == CLAIM_SKIPPED:
                 with self._claimed_lock:
                     hist = load_claimed(cfg.CLAIMED_FREE_FILE)
-                    hist.record_skipped(base, why, category=SKIP_CAT_NO_FREE_SUB)
+                    hist.record_skipped(base, why, category=why_cat)
                     save_claimed(hist, cfg.CLAIMED_FREE_FILE)
             return why
         base.subid = subid

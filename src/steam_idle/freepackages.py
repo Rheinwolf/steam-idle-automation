@@ -1179,6 +1179,91 @@ def extract_free_subid_from_store_html(page_html: str) -> tuple[Optional[int], s
     return None, "no_free_sub"
 
 
+NO_FREE_SUB_TEXT = "no free SubID on store page"
+
+# Why the last store-page lookup of an app found nothing to add (appid -> (category, text)).
+# resolve_free_subid() keeps its two-value answer; callers ask no_free_sub_detail() for the
+# reason, so the list can say "costs money (17,49€)" or "no buy option (Early Access)"
+# instead of the same bare "no free SubID" for every title.
+_NO_SUB_DETAILS: dict[int, tuple[str, str]] = {}
+_NO_SUB_DETAILS_MAX = 2000
+
+_PRICE_PATTERNS = (
+    re.compile(r'class="discount_final_price[^"]*"[^>]*>\s*([^<]+?)\s*<', re.I),
+    re.compile(r'class="game_purchase_price price[^"]*"[^>]*>\s*([^<]+?)\s*<', re.I),
+)
+_DISCOUNT_RE = re.compile(r'class="discount_pct"[^>]*>\s*(-\d+\s*%)\s*<', re.I)
+_DELISTED_MARKERS = (
+    "is no longer available on the steam store",
+    "no longer available for purchase",
+    "is not available for purchase",
+    "not available in your country",
+    "nicht mehr im steam-shop erhältlich",
+    "nicht mehr zum kauf verfügbar",
+)
+
+
+def paid_text(price: str, discount: str = "") -> str:
+    """The skip text for something that costs money; ``_classify_skip_category`` maps it to "paid"."""
+    price = (price or "").strip()
+    shown = f"{price}, {discount.strip()}" if discount and discount.strip() else price
+    return f"costs money ({shown}) – not free right now, nothing to add"
+
+
+def describe_store_page_without_free_sub(page_html: str) -> tuple[str, str]:
+    """Explain a store page that offers no free licence: ``(skip category, text)``.
+
+    The order matters: a price in the main buy box wins (a free weekend still costs money to
+    keep), then "coming soon", then pages without any buy box (delisted, Early Access that
+    stopped selling, region locked). Every non-paid text keeps the words "no free SubID" so a
+    saved entry without a category is still sorted into the same group.
+    """
+    if not page_html:
+        return SKIP_CAT_NO_FREE_SUB, NO_FREE_SUB_TEXT
+    low = page_html.lower()
+    early = "early_access_header" in low or "early access game" in low
+    ea = " (Early Access)" if early else ""
+    start = low.find("game_area_purchase_game")
+    if start >= 0:
+        # The first buy box belongs to the app itself; DLC rows further down have their own prices.
+        box = page_html[start:start + 6000]
+        box_low = box.lower()
+        for rx in _PRICE_PATTERNS:
+            m = rx.search(box)
+            if m:
+                price = html_mod.unescape(m.group(1)).strip()
+                if price and any(ch.isdigit() for ch in price):
+                    d = _DISCOUNT_RE.search(box)
+                    return SKIP_CAT_PAID, paid_text(price, d.group(1) if d else "")
+        if "free to play" in box_low or "free-to-play" in box_low or "play game" in box_low or "spiel spielen" in box_low:
+            return (SKIP_CAT_NO_FREE_SUB,
+                    "free to play only through the Steam client (\"Play Game\") – no free SubID to add on the web")
+    if "game_area_comingsoon" in low or "coming_soon_wrapper" in low:
+        return SKIP_CAT_NO_FREE_SUB, f"not released yet (coming soon){ea} – no free SubID to add yet"
+    if any(marker in low for marker in _DELISTED_MARKERS):
+        return SKIP_CAT_NO_FREE_SUB, f"removed from sale – the store page has no buy option{ea} (no free SubID)"
+    if start < 0:
+        if early:
+            return (SKIP_CAT_NO_FREE_SUB,
+                    "Early Access without a buy option – no longer sold to new players (no free SubID)")
+        return (SKIP_CAT_NO_FREE_SUB,
+                "no buy option on the store page – delisted or not sold in your region (no free SubID)")
+    return SKIP_CAT_NO_FREE_SUB, NO_FREE_SUB_TEXT
+
+
+def _remember_no_sub(appid: int, category: str, text: str) -> None:
+    if len(_NO_SUB_DETAILS) >= _NO_SUB_DETAILS_MAX:
+        _NO_SUB_DETAILS.clear()
+    _NO_SUB_DETAILS[int(appid)] = (category, text)
+
+
+def no_free_sub_detail(appid: Optional[int]) -> tuple[str, str]:
+    """``(skip category, text)`` for an app whose lookup just ended with "no free SubID"."""
+    if appid is None:
+        return SKIP_CAT_NO_FREE_SUB, NO_FREE_SUB_TEXT
+    return _NO_SUB_DETAILS.pop(int(appid), (SKIP_CAT_NO_FREE_SUB, NO_FREE_SUB_TEXT))
+
+
 def resolve_free_subid(appid: int, session: SteamWebSession,
                        opener: Optional[Callable[..., object]] = None) -> tuple[Optional[int], str]:
     """Find the claimable free ``subid`` for ``appid``.
@@ -1203,6 +1288,8 @@ def resolve_free_subid(appid: int, session: SteamWebSession,
             dlog_debug("free", f"resolve_free_subid appid={appid} -> auth_error (not signed in)")
             return None, CLAIM_AUTH_ERROR
         subid, status = extract_free_subid_from_store_html(page)
+        if subid is None and status != CLAIM_OWNED:
+            _remember_no_sub(appid, *describe_store_page_without_free_sub(page))
         if subid is not None or status == CLAIM_OWNED:
             dlog_debug("free", f"resolve_free_subid appid={appid} -> subid={subid} status={status} (html, ms={(time.monotonic() - t0) * 1000:.0f})")
             return subid, status
@@ -1234,6 +1321,18 @@ def resolve_free_subid(appid: int, session: SteamWebSession,
                     if pid:
                         dlog_debug("free", f"resolve_free_subid appid={appid} -> subid={pid} status=ok (appdetails, ms={(time.monotonic() - t0) * 1000:.0f})")
                         return int(pid), "ok"
+        # No free package: when the HTML said nothing clearer, the JSON price or release
+        # state still names the reason (the store page may have been unreachable above).
+        prev = _NO_SUB_DETAILS.get(int(appid))
+        if prev is None or prev[1] == NO_FREE_SUB_TEXT:
+            po = app_data.get("price_overview") or {}
+            if po.get("final") and int(po.get("final") or 0) > 0 and int(po.get("discount_percent") or 0) < 100:
+                pct = int(po.get("discount_percent") or 0)
+                _remember_no_sub(appid, SKIP_CAT_PAID,
+                                 paid_text(str(po.get("final_formatted") or f"{int(po['final']) / 100:.2f}"),
+                                           f"-{pct} %" if pct else ""))
+            elif (app_data.get("release_date") or {}).get("coming_soon"):
+                _remember_no_sub(appid, SKIP_CAT_NO_FREE_SUB, "not released yet (coming soon) – no free SubID to add yet")
     except urllib.error.HTTPError as exc:
         dlog_debug("free", f"resolve_free_subid appdetails appid={appid} HTTP {exc.code}")
         if exc.code == 429:
@@ -2025,9 +2124,10 @@ def claim_free_batch(
                     continue
                 if resolved is None:
                     stats.skipped += 1
-                    history.record_skipped(cand, "no free SubID on store page", category=SKIP_CAT_NO_FREE_SUB)
+                    why_cat, why = no_free_sub_detail(cand.appid)
+                    history.record_skipped(cand, why, category=why_cat)
                     persist()
-                    emit(cand, CLAIM_SKIPPED, "no free SubID on store page")
+                    emit(cand, CLAIM_SKIPPED, why)
                     continue
                 subid = resolved
                 cand.subid = subid
@@ -2221,10 +2321,11 @@ def claim_free_batch(
                 return True
             if resolved is None:
                 stats.skipped += 1
-                history.record_skipped(item, "no free SubID on store page", category=SKIP_CAT_NO_FREE_SUB)
+                why_cat, why = no_free_sub_detail(item.appid)
+                history.record_skipped(item, why, category=why_cat)
                 persist()
-                emit(item, CLAIM_SKIPPED, "no free SubID on store page")
-                log(f"Free Packages: skipped {item.display_name} (App {item.appid}) – no claimable free SubID.")
+                emit(item, CLAIM_SKIPPED, why)
+                log(f"Free Packages: skipped {item.display_name} (App {item.appid}) – {why}.")
                 return True
             subid = resolved
             item.subid = subid
@@ -2548,9 +2649,10 @@ def probe_cooldown_ready(
                 emit(item, CLAIM_RATE_LIMITED, "probe: store lookup error")
                 return "still_cooldown", item, "store lookup error"
             if resolved is None:
-                history.record_skipped(item, "no free SubID on store page", category=SKIP_CAT_NO_FREE_SUB)
+                why_cat, why = no_free_sub_detail(item.appid)
+                history.record_skipped(item, why, category=why_cat)
                 persist()
-                emit(item, CLAIM_SKIPPED, "no free SubID on store page")
+                emit(item, CLAIM_SKIPPED, why)
                 skips += 1
                 if skips >= max_skips:
                     return "ready_retry", item, "skipped ineligible items"
