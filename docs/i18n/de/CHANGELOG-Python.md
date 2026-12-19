@@ -4,6 +4,13 @@
 
 Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Release. Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [3.3.3] – 2026-12-19
+
+### Doku – Vollständiges Wiki
+- **12 Wiki-Seiten in 17 Sprachen:** Installation, Erste Schritte, Spielzeit, Erfolge, Free Packages, Extra-Werkzeuge, Handy-Fernbedienung, Einstellungs-Referenz (jede Einstellung mit Standardwert), Daten und Datenschutz, FAQ und Fehlerhilfe, Entwickler-Leitfaden.
+- **Immer aktuell:** jede Änderung an einer Funktion oder Einstellung aktualisiert das Wiki im selben Pull Request; ein neuer Test (`tests/test_wiki.py`) prüft, dass jede Seite in allen Sprachen existiert und die Wiki-Links funktionieren.
+- **Am Programm selbst ändert sich nichts.**
+
 ## [3.3.1] – 2026-12-19
 
 ### Behoben – Free Packages machen nach einem Internetausfall weiter

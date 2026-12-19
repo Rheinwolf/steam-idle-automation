@@ -1,0 +1,40 @@
+# Dados e privacidade
+
+## Onde ficam meus dados?
+
+Por padrão em **`Documentos/Steam Idle Automation`** – compartilhado pelos dois programas e todas as versões. *Configurações → Pasta de dados* permite trocar para: ao lado do programa (portable), a pasta de dados de apps do sistema ou qualquer pasta. Os arquivos existentes são copiados, nada é apagado.
+
+## Arquivos
+
+| Arquivo | Conteúdo |
+|---|---|
+| `config.json` | todas as configurações |
+| `done.json` / `achievements_done.json` | jogos concluídos (para parar e continuar) |
+| `claimed_free.json` | pacotes grátis resgatados e pulados, contador de ativações |
+| `free_cache.json`, `appdetails_cache.json`, `license_kinds_cache.json`, `store_tags_cache.json`, `prices_cache.json` | caches de dados da loja Steam |
+| `eta_stats.json` | o que a estimativa de tempo aprendeu |
+| `first_seen.json` | quando um jogo apareceu pela primeira vez (proteção de reembolso) |
+| `own_prices.json` | seus preços próprios (alvo preço por hora) |
+| `free_watch.json`, `wishlist_alerts.json` | memória do vigia e do alarme de ofertas |
+| `keys_redeemed.json` | chaves ativadas, **mascaradas** |
+| `remote_tls_cert.pem`, `remote_tls_key.pem`, `remote_tls.json` | certificado do controle pelo celular |
+| `steam_idle.log` (+ partes) | arquivo de log |
+| `savegames/`, `collections_backup/` | backups |
+| `location.json` (por usuário) | qual pasta de dados está ativa |
+
+## O que vai para onde
+
+- O programa fala **só** com a Steam (loja, comunidade, Web API) e – se você usar – com IsThereAnyDeal e GitHub (verificação de atualizações).
+- Sem telemetria, sem conta conosco, sem nuvem.
+- Controle pelo celular: celular ↔ PC direto, criptografado.
+
+## Segredos
+
+- **Senha da Steam:** nunca necessária, nunca guardada.
+- **Cookies da loja:** no Windows no Gerenciador de Credenciais; em outros sistemas em `config.json` só com *Lembrar de mim* ligado.
+- **Chave de API:** em `config.json`. O log esconde automaticamente chaves, cookies e códigos.
+- Não compartilhe `config.json` nem prints das configurações.
+
+## Apagar tudo
+
+Desinstale o programa e apague `Documentos/Steam Idle Automation`. No Windows, remova o item `SteamIdleAutomation/FreePackagesCookies` do Gerenciador de Credenciais.

@@ -1,0 +1,32 @@
+# Conquistas 🏆
+
+> As conquistas vêm **desligadas por padrão**. Desbloqueá-las é decisão sua – muitos jogadores consideram trapaça no próprio perfil, e alguns jogos reagem.
+
+## Modos
+
+- **Só conquistas:** o programa percorre jogos com conquistas e as desbloqueia, sem acumular tempo (sessão de 5 segundos por jogo).
+- **Visão de conquistas por jogo** (3.1.0): clique direito num jogo › *Conquistas …* mostra cada conquista com sua taxa de desbloqueio. Desbloqueie ou **bloqueie de novo** conquistas individuais.
+- **Desbloqueio natural** (3.1.1): primeiro as conquistas mais comuns (taxa mundial), com pausas aleatórias – parece jogo de verdade, e não 50 troféus em um segundo.
+
+## Configurações
+
+| Configuração | Significado |
+|---|---|
+| Jogos ao mesmo tempo (`achievements_max_parallel`) | separado do tempo de jogo, padrão 1 |
+| Máximo por jogo (`achievements_max`) | `0` = todas |
+| Pausa entre conquistas (`achievements_delay_seconds`) | segundos entre duas conquistas |
+| Aleatório até (`achievements_delay_max_seconds`) | no desbloqueio natural: pausa aleatória entre os dois valores |
+| Ordem natural (`achievements_natural`) | comuns primeiro |
+| Ordem (`achievements_order`) | progresso, mais/menos conquistas, mais abertas, nome, aleatória |
+
+## Listas
+
+Abas **Todas / Abertas / Concluídas / Verificadas / Puladas**. *Verificadas* são jogos em que nada pôde ser desbloqueado (ex.: conquistas protegidas pelo servidor).
+
+## Conquistas protegidas
+
+Alguns jogos guardam conquistas nos próprios servidores. O programa lê o esquema da Steam (`appcache/stats/UserGameStatsSchema_<id>.bin`) e as pula em vez de tentar sem parar. Jogos que a Steam recusa (ex.: erro de inicialização) são pulados na rodada atual.
+
+## Contagens antecipadas
+
+Com chave de API você vê *desbloqueadas / total* de cada jogo na hora, e jogos com 100 % são pulados automaticamente. Sem chave, só mostram contagens os jogos que a Steam já tem em cache.

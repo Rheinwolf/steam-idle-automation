@@ -1,0 +1,81 @@
+# مرجع الإعدادات
+
+تُحفظ كل الإعدادات في `config.json` داخل مجلد البيانات، ويتشاركها البرنامجان. الاسم في `code` هو المفتاح في الملف.
+
+## عام
+| المفتاح | الافتراضي | المعنى |
+|---|---|---|
+| `api_key` | فارغ | مفتاح Steam Web API (اختياري، 32 حرفًا) |
+| `steam_id` | تلقائي | ‏SteamID64 الخاص بك المكوّن من 17 رقمًا |
+| `language` | تلقائي | لغة البرنامج |
+| `steam_path` | تلقائي | مجلد Steam |
+| `steam_library` | `auto` | ‏`auto` = ملف `steam_api64.dll` من إحدى الألعاب، وإلا `steamclient64.dll` من Steam؛ `steamclient` = دائمًا مكتبة Steam نفسها |
+| `check_updates` | مفعّل | البحث عن إصدار جديد عند التشغيل |
+| `test_appid` | 480 | لعبة زر الاختبار |
+
+## المكتبة
+| المفتاح | الافتراضي | المعنى |
+|---|---|---|
+| `include_games` / `include_free` / `include_apps` / `include_extra` | مفعّل | ما يُعدّ مكتبة |
+| `extra_appids` | فارغ | أرقام AppID مضافة يدويًا |
+| `excluded` | ألعاب الحماية من الغش | لا تُشغَّل أبدًا |
+| `auto_refresh_minutes` | 3 | إعادة تحميل المكتبة أثناء التشغيل، 0 = معطّل |
+| `watch_for_new_games` | مفعّل | وضع الانتظار بدل الإنهاء |
+
+## وقت اللعب
+| المفتاح | الافتراضي | المعنى |
+|---|---|---|
+| `skip_above_hours` | 100 | وقت اللعب المستهدف، 0 = بلا هدف |
+| `hours_per_game` | 12 | الحد الأعلى لكل تشغيل، 0 = بلا حد |
+| `max_parallel` | 30 | ألعاب في آن واحد (1–32) |
+| `playtime_order` | `least_left` | الترتيب |
+| `target_mode` | `hours` | ‏`hours` أو `price` |
+| `price_source` / `price_goal` / `price_max_hours` / `price_country` / `itad_key` | ‏`regular` / 0.00 / 0 / `DE` / فارغ | هدف سعر الساعة |
+| `refund_guard` / `refund_guard_days` / `refund_guard_hours` | مفعّل / 14 / 2.0 | حماية الاسترداد |
+| `pause_when_playing` / `pause_ignore` | مفعّل / فارغ | إيقاف مؤقت أثناء لعبك |
+
+## الإنجازات
+| المفتاح | الافتراضي | المعنى |
+|---|---|---|
+| `achievements_max_parallel` | 1 | ألعاب في آن واحد |
+| `achievements_max` | 0 | الحد الأقصى لكل لعبة، 0 = الكل |
+| `achievements_delay_seconds` / `achievements_delay_max_seconds` | 0 / 0 | التوقف بين الإنجازات |
+| `achievements_natural` | معطّل | الشائعة أولًا |
+| `achievements_order` | `progress` | الترتيب |
+
+## Free Packages
+| المفتاح | الافتراضي | المعنى |
+|---|---|---|
+| `free_include_games` / `_demos` / `_dlc` / `_software` / `_soundtracks` / `_mods` | مفعّل/معطّل/مفعّل/مفعّل/معطّل/معطّل | الأنواع |
+| `free_only_achievements` / `free_only_trading_cards` | مفعّل / معطّل | الخصائص |
+| `free_skip_owned` / `free_owned_from_steam` / `free_precheck` / `free_skip_ignored` | مفعّل | فحوصات قبل الحصول |
+| `free_only_wishlist` / `free_only_promos` | معطّل | تضييق الاختيار |
+| `free_window_limit` / `free_window_minutes` / `free_cooldown_minutes` | 30 / 90 / 91 | حد التفعيل في Steam |
+| `free_max_item_rejections` | 3 | تخطٍّ تلقائي بعد N رفضات، 0 = أبدًا |
+| `free_request_delay` | 1.5 | ثوانٍ بين الطلبات |
+| `free_watch_hours` / `free_watch_claim` | 0 / مفعّل | المراقب |
+| `pipeline_claim` / `_reload` / `_achievements` / `_playtime` / `_loop` | مفعّل | خط المعالجة التلقائي |
+
+## الأدوات
+| المفتاح | الافتراضي | المعنى |
+|---|---|---|
+| `cards_parallel` / `cards_check_minutes` | 4 / 20 | بطاقات التداول |
+| `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / تلقائي | تنبيه التخفيضات |
+| `savegame_dir` / `savegame_keep` | مجلد البيانات / 10 | حفظ الألعاب |
+| `collections_rules` / `collections_prefix` | ‏`tag`, `playtime` / `SIA · ` | ترتيب المجموعات |
+| `cleanup_steam_leftovers` | مفعّل | بقايا Steam |
+
+## التحكم من الهاتف
+| المفتاح | الافتراضي | المعنى |
+|---|---|---|
+| `remote_enabled` | معطّل | تفعيل/تعطيل |
+| `remote_port` | 8765 | المنفذ |
+| `remote_tls` | مفعّل | التشفير |
+| `remote_cert_renew` / `remote_cert_every` / `remote_cert_unit` | ‏`start` / 30 / `days` | تجديد الشهادة |
+
+## السجل
+| المفتاح | الافتراضي | المعنى |
+|---|---|---|
+| `debug_log_level` | `important` | ‏`off` / `important` / `all` |
+| `log_rotate_mb` | 10 | تقسيم السجل عند هذا الحجم، 0 = أبدًا |
+| `log_keep_files` | 3 | عدد الأجزاء القديمة المحفوظة، 0 = الكل |

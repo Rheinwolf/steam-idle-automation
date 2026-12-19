@@ -1,0 +1,45 @@
+# Free Packages 🎁
+
+A Steam distribui com frequência jogos, DLCs e ferramentas de graça («licenças gratuitas»). O programa encontra e adiciona à sua conta – como um colecionador que passa pela loja pegando cada amostra grátis.
+
+## Login
+
+Para resgatar é preciso login na loja Steam (cookies `sessionid` + `steamLoginSecure`).
+
+1. Aba 🎁 → **🌐 Login Steam**. Abre uma pequena janela de navegador (Edge/Chrome/Brave).
+2. Faça login normalmente (com Steam Guard). A janela fecha sozinha.
+3. No Windows os cookies ficam no **Gerenciador de Credenciais do Windows** (item `SteamIdleAutomation/FreePackagesCookies`), não em texto puro. *Lembrar de mim* os renova a cada 24 horas em segundo plano.
+
+## Busca e filtros
+
+- Tipos: jogos, demos (desligadas por padrão), DLC, software, trilhas sonoras, mods.
+- Só com conquistas (ligado), só com cartas, termo de busca.
+- **Só brindes** (`free_only_promos`): só ofertas -100 % por tempo limitado, sem free-to-play.
+- **Só lista de desejos**, pular ignorados, pular o que você já tem.
+- Colar uma lista de SubIDs do **SteamDB**.
+
+## Verificações antes de resgatar (3.0.5)
+
+O programa pergunta à Steam o que você já tem, o que está na lista de desejos e de ignorados, e pula pacotes que a Steam recusaria de qualquer jeito (DLC sem jogo base, sem página na loja). Economiza tempo e ativações.
+
+## O limite da Steam
+
+A Steam permite cerca de **30 ativações a cada 90 minutos** (janela móvel). O programa conta sozinho (`free_window_limit` / `free_window_minutes`, ajustáveis) e espera durante a pausa (91 minutos por padrão) em vez de bombardear a Steam.
+
+## Erros explicados
+
+Cada resposta da Steam (os 84 códigos de resultado de compra) aparece em linguagem simples, agrupada (limite, já possui, bloqueio regional, …). **HTTP 403 com login válido** = pacote bloqueado, é pulado. Após 3 recusas confirmadas, um pacote é pulado automaticamente (`free_max_item_rejections`). Clique direito › *Pular* / *Tentar de novo* à mão.
+
+**Sem internet (3.3.1):** se a Steam não puder ser alcançada, isso não conta como recusa. O programa mostra *Sem internet*, espera a conexão voltar e tenta o mesmo pacote de novo. Uma queda nunca causa pausa nem pulo automático.
+
+## Pipeline automático
+
+Depois de resgatar, opcionalmente: recarregar biblioteca → desbloquear conquistas → acumular tempo → recomeçar (`pipeline_*`). Tudo em segundo plano.
+
+## Vigia (3.1.2)
+
+Procura a cada N horas novos brindes (`free_watch_hours`, 0 = desligado) e os resgata (ou só avisa).
+
+## Limpar licenças gratuitas (3.1.3)
+
+Lista as licenças grátis da sua conta com tipo (jogo, demo, DLC, software) e conquistas. Remova as que não quiser (ex.: todas as demos). **Jogos com conquistas ficam protegidos** por padrão.

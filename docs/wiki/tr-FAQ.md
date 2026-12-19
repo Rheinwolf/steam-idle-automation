@@ -1,22 +1,45 @@
-# SSS – sık sorulan sorular
+# SSS ve sorun giderme
 
-**Buna izin var mı?**
-Yalnızca kendi hesabınla kullan. Idle yapmak Steam kurallarının ruhuna aykırı olabilir. Çok oyunculu veya anti-cheat'li oyunlarla asla kullanma – bunlar varsayılan olarak hariç tutulur.
+## Sorular
 
-**Steam şifreme ihtiyacım var mı?**
-Hayır. Program zaten çalışan Steam istemcisini kullanır. Free Packages, tarayıcının giriş çerezlerini kullanır; bunlar Windows'ta Kimlik Bilgileri Yöneticisi'nde saklanır.
+**Ban yiyebilir miyim?**
+Idle, Steam için arka planda çalışan bir oyunla aynı şeydir. Valve'ın VAC'ı çok oyunculu oyunlarda hile içindir – bu yüzden hile korumalı oyunlar varsayılan olarak hariç tutulur. Başarımların kilidini açmak bazı oyunların kurallarını çiğneyebilir. Yalnızca kendi hesabınızla, kendi sorumluluğunuzda kullanın.
 
-**Steam neden ücretsiz paket kabul etmeyi bırakıyor?**
-Steam 90 dakikada yaklaşık 30 ücretsiz lisansa izin verir. Program kendiliğinden bekler ve sonra devam eder.
+**Oyunun kurulu olması gerekir mi?**
+Hayır. Yalnızca *bir* kurulu oyun işe yarar, çünkü onun `steam_api64.dll` dosyası ödünç alınır – 3.1.7'den beri bu bile gerekmez (Steam'in kendi `steamclient64.dll` dosyası).
 
-**Oyun hedefimden fazla saat gösteriyor.**
-Steam sayısını gecikmeli günceller. Program her oyunu hedeften hemen sonra durdurur.
+**Bu arada normal oynayabilir miyim?**
+Evet. 3.1.6'dan beri siz oynarken idle duraklar. Steam idle edilen oyunu arkadaşlarınıza "oynuyor" gösterebilir.
 
-**Aynı anda kaç oyun?**
-30'a kadar (Steam'in sınırı 32), ayarlardan değiştirilebilir.
+**Neden 30 oyun, daha fazla değil?**
+Steam hesap başına aynı anda 32'ye izin verir. 30 size yer bırakır.
 
-**Ayarlarım ve loglarım nerede?**
-`Belgeler/Steam Idle Automation` içinde (`config.json`, `steam_idle.log`).
+**PC'nin açık kalması gerekir mi?**
+Evet, oyun süresi yalnızca program çalışırken sayılır. İstediğiniz zaman durdurup devam edin – ilerleme kaydedilir.
+
+**Python mı Flutter mı?**
+Aynı özellikler. Flutter daha modern görünür (yalnızca Windows); Python macOS ve Linux'ta da çalışır. Ayarlar paylaşılır, yani geçiş yapabilirsiniz.
 
 **Bir hata / güvenlik sorunu buldum.**
 Hatalar: bir [issue](https://github.com/Rheinwolf/steam-idle-automation/issues/new/choose) aç. Güvenlik sorunlarını gizli olarak bildir, bkz. [güvenlik politikası](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/i18n/tr/SECURITY.md).
+
+## Sorunlar
+
+| Sorun | Çözüm |
+|---|---|
+| Test Steam'de hiçbir şey göstermiyor | Steam açık ve oturum açılmış mı? Aynı Windows kullanıcısı mı? 📜 Günlük sekmesine bakın. |
+| "Steam init failed" (çıkış kodu 3) | Steam çalışmıyor veya bu oyun reddediyor (bazı oyunlar). Atlanır. |
+| "DLL sorunu" (çıkış kodu 2) | `steam_api64.dll` bulunamadı → `steam_library` ayarını `steamclient` yapın veya küçük bir Steam oyunu kurun. |
+| Tümü yerine yalnızca ~600 oyun | 2.8.1+ sürümüne güncelleyin (Steam'in yeni appinfo parçaları). Tam doğruluk için API anahtarı ekleyin. |
+| Oyun süreleri çok yüksek görünüyor | Yalnızca görüntüleme – 3.2.3'te düzeltildi. Steam'in kendi sayısı doğrudur. |
+| Free Packages: "rate limited" | Steam'in sınırı (≈90 dakikada 30). Program kendiliğinden bekler. |
+| Free Packages: HTTP 403 | Paket hesabınız/bölgeniz için engelli; atlanır. *Hepsi* başarısızsa: yeniden giriş yapın. |
+| Giriş penceresi hemen kapanıyor | Edge/Chrome güncellemesi; tekrar deneyin veya başka bir tarayıcı. |
+| Telefon bağlanamıyor | Aynı Wi-Fi mı? Güvenlik duvarına izin verildi mi? Kumanda açık mı? Doğru adres mi (127.0.0.1 değil)? Yolda: Tailscale. |
+| Tarayıcı sertifika hakkında uyarıyor | Beklenen durum (kendi yapımı sertifika). Bir kez devam edin. |
+| SmartScreen / antivirüs uyarıyor | Program kod imzalı değil. Yalnızca resmi Releases sayfasından indirin. |
+| macOS: "uygulama hasarlı" | `xattr -cr /Applications/SteamIdleAutomation.app` |
+
+## Günlükler
+
+📜 Günlük sekmesi → *Günlük dosyasını aç*. Her adımı görmek için seviyeyi *Her şey* (`debug_log_level: all`) yapın. Gizli bilgiler otomatik gizlenir, böylece günlük alıntılarını bir [issue](https://github.com/Rheinwolf/steam-idle-automation/issues) içinde paylaşabilirsiniz.

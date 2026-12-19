@@ -1,0 +1,46 @@
+# Speeltijd ⏱
+
+## Hoe het werkt
+
+Voor elke game start het programma een klein onzichtbaar hulpproces. Dat zegt via Steams eigen bibliotheek tegen Steam „ik ben game 12345” – Steam toont de game als *actief* en telt speeltijd. De echte game wordt nooit gestart, er wordt niets gedownload, de game hoeft niet eens geïnstalleerd te zijn.
+
+Als een jas op een stoel in een café: de plek telt als bezet, ook al eet er niemand.
+
+## Welke games lopen?
+
+De wachtrij bevat je hele bibliotheek – gekochte games, gratis licenties, geïnstalleerde apps/tools en handmatig toegevoegde AppID's – **min**:
+
+- games die de **doel-speeltijd** al hebben gehaald,
+- games op de **uitsluitingslijst** (standaard anti-cheat/multiplayer),
+- games die nog **terugbetaald** kunnen worden (terugbetalingsbescherming, zie hieronder),
+- games die je met rechtsklik hebt overgeslagen.
+
+## Doel en grenzen
+
+| Instelling | Betekenis |
+|---|---|
+| Doel-speeltijd (`skip_above_hours`) | elke game loopt tot hij zoveel uur heeft (plus ~6 minuten marge) en stopt dan. `0` = geen doel |
+| Uren per game (`hours_per_game`) | bovengrens voor één run, `0` = geen |
+| Tegelijk (`max_parallel`) | 1–32, standaard 30 |
+| Volgorde (`playtime_order`) | minste resterende uren eerst (standaard), meeste, naam A–Z / Z–A, willekeurig |
+| Doelmodus (`target_mode`) | `hours` = één vast doel, `price` = per game tot de **prijs per uur** een doel bereikt (sinds 3.2.7) |
+
+**Prijs per uur (3.2.7):** een game van € 0,49 loopt tot € 0,49 ÷ uren afgerond € 0,00 is → 98 u. Een bovengrens (`price_max_hours`) voorkomt dat dure games duizenden uren nodig hebben. Prijsbronnen: normale Steam-prijs, huidige prijs, laagste prijs ooit (IsThereAnyDeal, eigen gratis key) of je eigen prijzen (rechtsklik › *Mijn prijs instellen*, of CSV-import).
+
+## Terwijl het loopt
+
+- De lijst toont elke game met *uren nu / doel*, resterende tijd en status (actief, wachtend, klaar).
+- **Automatisch vernieuwen** (standaard elke 3 minuten) laadt de bibliotheek opnieuw; nieuw geclaimde games komen er vanzelf bij.
+- **Stand-by:** als alles klaar is, wacht het programma op nieuwe games in plaats van te stoppen (`watch_for_new_games`).
+- **Pauze als je zelf speelt** (3.1.6): start je zelf een echte game, dan pauzeert het idlen en gaat daarna verder.
+- **Rechtsklik** op een game: alleen deze starten, overslaan, winkelpagina openen, AppID kopiëren, eigen prijs instellen.
+
+## Bescherming
+
+- **Terugbetalingsbescherming** (3.0.6): games die minder dan 14 dagen geleden zijn gekocht **en** minder dan 2 uur gespeeld, blijven onaangeroerd – idlen kost je nooit je recht op terugbetaling.
+- **Uitsluitingslijst:** anti-cheat-games worden nooit gestart.
+- Steam staat 32 games tegelijk per account toe; het programma gaat daar nooit overheen.
+
+## Geschatte tijd (ETA)
+
+Het programma leert hoe snel het echt werkt en wanneer je pc meestal aanstaat. De eindtijd is een echte datum. Beweeg de muis over de ETA-kaart om de berekening te zien.

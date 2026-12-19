@@ -1,0 +1,81 @@
+# Spis ustawień
+
+Wszystkie ustawienia są zapisane w `config.json` w folderze danych i wspólne dla obu programów. Nazwa w `code` to klucz w pliku.
+
+## Ogólne
+| Klucz | Domyślnie | Znaczenie |
+|---|---|---|
+| `api_key` | puste | klucz Steam Web API (opcjonalny, 32 znaki) |
+| `steam_id` | auto | twój 17-cyfrowy SteamID64 |
+| `language` | auto | język programu |
+| `steam_path` | auto | folder Steam |
+| `steam_library` | `auto` | `auto` = `steam_api64.dll` z gry, inaczej `steamclient64.dll` Steam; `steamclient` = zawsze ta od Steam |
+| `check_updates` | wł. | szukaj nowego wydania przy starcie |
+| `test_appid` | 480 | gra dla przycisku testu |
+
+## Biblioteka
+| Klucz | Domyślnie | Znaczenie |
+|---|---|---|
+| `include_games` / `include_free` / `include_apps` / `include_extra` | wł. | co liczy się do biblioteki |
+| `extra_appids` | puste | ręcznie dodane AppID |
+| `excluded` | gry z anty-cheatem | nigdy nie uruchamiane |
+| `auto_refresh_minutes` | 3 | przeładowanie biblioteki w trakcie, 0 = wył. |
+| `watch_for_new_games` | wł. | czuwanie zamiast kończenia |
+
+## Czas gry
+| Klucz | Domyślnie | Znaczenie |
+|---|---|---|
+| `skip_above_hours` | 100 | docelowy czas gry, 0 = brak celu |
+| `hours_per_game` | 12 | limit na sesję, 0 = brak |
+| `max_parallel` | 30 | jednocześnie (1–32) |
+| `playtime_order` | `least_left` | kolejność |
+| `target_mode` | `hours` | `hours` lub `price` |
+| `price_source` / `price_goal` / `price_max_hours` / `price_country` / `itad_key` | `regular` / 0,00 / 0 / `DE` / puste | cel ceny za godzinę |
+| `refund_guard` / `refund_guard_days` / `refund_guard_hours` | wł. / 14 / 2,0 | ochrona zwrotu |
+| `pause_when_playing` / `pause_ignore` | wł. / puste | pauza, gdy grasz |
+
+## Osiągnięcia
+| Klucz | Domyślnie | Znaczenie |
+|---|---|---|
+| `achievements_max_parallel` | 1 | jednocześnie |
+| `achievements_max` | 0 | maksymalnie na grę, 0 = wszystkie |
+| `achievements_delay_seconds` / `achievements_delay_max_seconds` | 0 / 0 | przerwa między osiągnięciami |
+| `achievements_natural` | wył. | częste najpierw |
+| `achievements_order` | `progress` | kolejność |
+
+## Free Packages
+| Klucz | Domyślnie | Znaczenie |
+|---|---|---|
+| `free_include_games` / `_demos` / `_dlc` / `_software` / `_soundtracks` / `_mods` | wł./wył./wł./wł./wył./wył. | rodzaje |
+| `free_only_achievements` / `free_only_trading_cards` | wł. / wył. | cechy |
+| `free_skip_owned` / `free_owned_from_steam` / `free_precheck` / `free_skip_ignored` | wł. | sprawdzenia przed odebraniem |
+| `free_only_wishlist` / `free_only_promos` | wył. | zawężenie |
+| `free_window_limit` / `free_window_minutes` / `free_cooldown_minutes` | 30 / 90 / 91 | limit aktywacji Steam |
+| `free_max_item_rejections` | 3 | pomiń po N odmowach, 0 = nigdy |
+| `free_request_delay` | 1,5 | sekundy między żądaniami |
+| `free_watch_hours` / `free_watch_claim` | 0 / wł. | strażnik |
+| `pipeline_claim` / `_reload` / `_achievements` / `_playtime` / `_loop` | wł. | automatyczny potok |
+
+## Narzędzia
+| Klucz | Domyślnie | Znaczenie |
+|---|---|---|
+| `cards_parallel` / `cards_check_minutes` | 4 / 20 | karty kolekcjonerskie |
+| `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / auto | alarm promocji |
+| `savegame_dir` / `savegame_keep` | folder danych / 10 | zapisy gier |
+| `collections_rules` / `collections_prefix` | `tag`, `playtime` / `SIA · ` | porządkowanie kolekcji |
+| `cleanup_steam_leftovers` | wł. | resztki Steam |
+
+## Pilot w telefonie
+| Klucz | Domyślnie | Znaczenie |
+|---|---|---|
+| `remote_enabled` | wył. | wł./wył. |
+| `remote_port` | 8765 | port |
+| `remote_tls` | wł. | szyfrowanie |
+| `remote_cert_renew` / `remote_cert_every` / `remote_cert_unit` | `start` / 30 / `days` | odnawianie certyfikatu |
+
+## Dziennik
+| Klucz | Domyślnie | Znaczenie |
+|---|---|---|
+| `debug_log_level` | `important` | `off` / `important` / `all` |
+| `log_rotate_mb` | 10 | dziel dziennik przy tym rozmiarze, 0 = nigdy |
+| `log_keep_files` | 3 | zachowane stare części, 0 = wszystkie |

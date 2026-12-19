@@ -1,22 +1,45 @@
-# FAQ – häufige Fragen
+# FAQ und Fehlerhilfe
 
-**Ist das erlaubt?**
-Nutze es nur mit deinem eigenen Konto. Idlen kann dem Geist der Steam-Regeln widersprechen. Nie mit Mehrspieler- oder Anti-Cheat-Spielen verwenden – die sind standardmäßig ausgeschlossen.
+## Fragen
 
-**Brauche ich mein Steam-Passwort?**
-Nein. Das Programm nutzt den laufenden Steam-Client. Free Packages nutzen deine Browser-Login-Cookies, unter Windows in der Anmeldeinformationsverwaltung gespeichert.
+**Kann ich gebannt werden?**
+Idlen ist für Steam dasselbe wie ein Spiel, das im Hintergrund läuft. Valves VAC richtet sich gegen Cheaten in Multiplayer-Spielen – deshalb sind Anti-Cheat-Spiele standardmäßig ausgeschlossen. Achievements freischalten kann gegen die Regeln einzelner Spiele verstoßen. Nur mit deinem eigenen Konto, auf eigenes Risiko.
 
-**Warum nimmt Steam keine Gratis-Pakete mehr an?**
-Steam erlaubt etwa 30 Gratis-Lizenzen pro 90 Minuten. Das Programm wartet von selbst und macht dann weiter.
+**Muss das Spiel installiert sein?**
+Nein. Nur *ein* installiertes Spiel ist nützlich, weil dessen `steam_api64.dll` ausgeliehen wird – und selbst das ist seit 3.1.7 nicht mehr nötig (Steams eigene `steamclient64.dll`).
 
-**Das Spiel zeigt mehr Stunden als mein Ziel.**
-Steam aktualisiert seine Zahl verzögert. Das Programm stoppt jedes Spiel direkt nach dem Ziel.
+**Kann ich nebenbei normal spielen?**
+Ja. Seit 3.1.6 pausiert das Idlen, während du selbst spielst. Freunde sehen das geidlete Spiel evtl. als „spielt gerade“.
 
-**Wie viele Spiele gleichzeitig?**
-Bis zu 30 (Steams Grenze ist 32), einstellbar in den Einstellungen.
+**Warum 30 Spiele und nicht mehr?**
+Steam erlaubt 32 gleichzeitig pro Konto. 30 lässt dir Luft.
 
-**Wo liegen Einstellungen und Logs?**
-In `Dokumente/Steam Idle Automation` (`config.json`, `steam_idle.log`).
+**Muss der PC anbleiben?**
+Ja, Spielzeit zählt nur, solange das Programm läuft. Jederzeit stoppen und weitermachen – der Fortschritt wird gespeichert.
+
+**Python oder Flutter?**
+Gleiche Funktionen. Flutter sieht moderner aus (nur Windows); Python läuft auch auf macOS und Linux. Die Einstellungen sind gemeinsam, du kannst also wechseln.
 
 **Ich habe einen Fehler / ein Sicherheitsproblem gefunden.**
 Fehler: öffne ein [Issue](https://github.com/Rheinwolf/steam-idle-automation/issues/new/choose). Sicherheitsprobleme bitte vertraulich melden, siehe [Sicherheitsrichtlinie](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/i18n/de/SECURITY.md).
+
+## Probleme
+
+| Problem | Lösung |
+|---|---|
+| Test zeigt nichts in Steam | Läuft Steam und bist du angemeldet? Gleicher Windows-Benutzer? Im 📜-Protokoll nachsehen. |
+| „Steam init failed“ (Exit-Code 3) | Steam läuft nicht, oder dieses Spiel lehnt ab (manche Spiele). Es wird übersprungen. |
+| „DLL-Problem“ (Exit-Code 2) | Keine `steam_api64.dll` gefunden → `steam_library` auf `steamclient` stellen oder irgendein kleines Steam-Spiel installieren. |
+| Nur ~600 Spiele statt aller | Auf 2.8.1+ aktualisieren (Steams neue appinfo-Teildateien). API-Key für volle Genauigkeit eintragen. |
+| Spielzeiten zu hoch angezeigt | Nur Anzeige – in 3.2.3 behoben. Steams eigene Zahl stimmt. |
+| Free Packages: „rate limited“ | Steams Grenze (≈30 pro 90 Min.). Das Programm wartet von selbst. |
+| Free Packages: HTTP 403 | Paket für dein Konto/deine Region gesperrt; wird übersprungen. Wenn *alle* scheitern: neu anmelden. |
+| Login-Fenster schließt sofort | Edge/Chrome-Update; nochmal versuchen oder anderen Browser. |
+| Handy verbindet nicht | Gleiches WLAN? Firewall erlaubt? Fernbedienung an? Richtige Adresse (nicht 127.0.0.1)? Unterwegs: Tailscale. |
+| Browser warnt wegen Zertifikat | Normal (selbst erstelltes Zertifikat). Einmal fortfahren. |
+| SmartScreen / Virenscanner warnt | Das Programm ist nicht code-signiert. Nur von der offiziellen Releases-Seite laden. |
+| macOS: „App ist beschädigt“ | `xattr -cr /Applications/SteamIdleAutomation.app` |
+
+## Logs
+
+📜 Protokoll → *Log-Datei öffnen*. Stufe auf *Alles* stellen (`debug_log_level: all`), um jeden Schritt zu sehen. Geheimnisse werden automatisch versteckt, du kannst Log-Auszüge also in einem [Issue](https://github.com/Rheinwolf/steam-idle-automation/issues) teilen.

@@ -1,0 +1,27 @@
+# Zusatz-Werkzeuge
+
+Neben dem Idlen bringen beide Programme einen kleinen Werkzeugkasten mit. Das meiste liegt in **⚙ Einstellungen** oder im Reiter **🎁 Free Packages**.
+
+## 🃏 Sammelkarten (3.1.5)
+Idlet Spiele, die noch Karten-Drops haben, und schaut alle 20 Minuten auf deine Abzeichen-Seite (`cards_check_minutes`). Standardmäßig 4 Spiele gleichzeitig (`cards_parallel`). Braucht den Free-Packages-Login.
+
+## 💖 Wunschliste und Schnäppchen-Alarm (3.1.9)
+*Wunschliste …* im Free-Packages-Reiter: deine Wunschliste mit heutigen Preisen, Rabatten und Ende der Aktion. Der **Schnäppchen-Alarm** prüft alle N Stunden (`wishlist_check_hours`) und schreibt eine Log-Zeile, wenn ein Spiel deinen Mindestrabatt (`wishlist_min_discount`, Standard 50 %) oder deine Preisgrenze (`wishlist_max_price`) erreicht. Jeder Preis wird einmal gemeldet.
+
+## 🔑 Keys einlösen (3.1.8)
+Viele Steam-Keys auf einmal einfügen; das Programm löst sie nacheinander ein und beachtet Steams Grenze. Die Ergebnisliste (`keys_redeemed.json`) speichert Keys nur **maskiert**.
+
+## 💾 Spielstände (3.2.2)
+Listet jedes Spiel mit Steam-Cloud-Spielständen auf diesem PC. Ausgewählte oder alle Spiele als ZIP sichern, die neuesten N pro Spiel behalten (`savegame_keep`), jede Sicherung wiederherstellen. Vor jedem Wiederherstellen werden die aktuellen Dateien zuerst gesichert. Spielstände auf einen anderen PC: Sicherungsordner kopieren, dort auswählen, wiederherstellen.
+
+## 💽 Speicherplatz & Installationen (3.2.0)
+Jeder Steam-Bibliotheksordner mit freiem Platz, jedes installierte Spiel nach Größe und zuletzt gespielt, *Ordner öffnen*, *In Steam deinstallieren*. **Reste** (Shader-Cache, Workshop-Dateien, abgebrochene Downloads nicht mehr installierter Spiele) kommen nur in den **Papierkorb** – nie endgültig gelöscht, nie ein Spielordner.
+
+## 🗂 Sammlungen aufräumen (3.2.4, optional)
+Baut zusätzliche Steam-Sammlungen nach Regeln, die du ankreuzt: Genre, Spielzeit-Gruppen, installiert, Gratis-Lizenzen, 100 % Achievements. **Standardmäßig passiert nichts.** Deine eigenen Sammlungen werden nie angefasst – das Programm schreibt nur Sammlungen mit seinem eigenen Namens-Präfix (`SIA · `). Steam muss geschlossen sein; vorher wird eine Sicherung gemacht, *Sicherung wiederherstellen* macht es rückgängig.
+
+## 🧹 Steam-Reste
+Entfernt leere `shadercache`-Ordner und verwaiste Registry-Schlüssel deinstallierter Spiele (standardmäßig an, `cleanup_steam_leftovers`). Knöpfe *Steam-Reste jetzt aufräumen* und *Steam neu starten*.
+
+## 🔎 Suche in jeder Spalte (3.0.2)
+Jede Tabelle hat ein Suchfeld pro Spalte: Text, `!wort` (ohne), `>20`, `<5`, `5..10`, `a | b` (oder).

@@ -1,0 +1,81 @@
+# Instellingen-overzicht
+
+Alle instellingen staan in `config.json` in de gegevensmap en gelden voor beide programma's. De naam in `code` is de sleutel in het bestand.
+
+## Algemeen
+| Sleutel | Standaard | Betekenis |
+|---|---|---|
+| `api_key` | leeg | Steam Web API-key (optioneel, 32 tekens) |
+| `steam_id` | auto | je 17-cijferige SteamID64 |
+| `language` | auto | taal van het programma |
+| `steam_path` | auto | Steam-map |
+| `steam_library` | `auto` | `auto` = `steam_api64.dll` van een game, anders Steams `steamclient64.dll`; `steamclient` = altijd die van Steam |
+| `check_updates` | aan | bij het starten naar een nieuwe release zoeken |
+| `test_appid` | 480 | game voor de testknop |
+
+## Bibliotheek
+| Sleutel | Standaard | Betekenis |
+|---|---|---|
+| `include_games` / `include_free` / `include_apps` / `include_extra` | aan | wat als bibliotheek telt |
+| `extra_appids` | leeg | handmatig toegevoegde AppID's |
+| `excluded` | anti-cheat-games | worden nooit gestart |
+| `auto_refresh_minutes` | 3 | bibliotheek herladen tijdens het lopen, 0 = uit |
+| `watch_for_new_games` | aan | stand-by in plaats van stoppen |
+
+## Speeltijd
+| Sleutel | Standaard | Betekenis |
+|---|---|---|
+| `skip_above_hours` | 100 | doel-speeltijd, 0 = geen doel |
+| `hours_per_game` | 12 | bovengrens per run, 0 = geen |
+| `max_parallel` | 30 | tegelijk (1–32) |
+| `playtime_order` | `least_left` | volgorde |
+| `target_mode` | `hours` | `hours` of `price` |
+| `price_source` / `price_goal` / `price_max_hours` / `price_country` / `itad_key` | `regular` / 0,00 / 0 / `DE` / leeg | doel prijs per uur |
+| `refund_guard` / `refund_guard_days` / `refund_guard_hours` | aan / 14 / 2,0 | terugbetalingsbescherming |
+| `pause_when_playing` / `pause_ignore` | aan / leeg | pauze als je zelf speelt |
+
+## Prestaties
+| Sleutel | Standaard | Betekenis |
+|---|---|---|
+| `achievements_max_parallel` | 1 | tegelijk |
+| `achievements_max` | 0 | maximaal per game, 0 = alle |
+| `achievements_delay_seconds` / `achievements_delay_max_seconds` | 0 / 0 | pauze tussen prestaties |
+| `achievements_natural` | uit | veelvoorkomende eerst |
+| `achievements_order` | `progress` | volgorde |
+
+## Free Packages
+| Sleutel | Standaard | Betekenis |
+|---|---|---|
+| `free_include_games` / `_demos` / `_dlc` / `_software` / `_soundtracks` / `_mods` | aan/uit/aan/aan/uit/uit | soorten |
+| `free_only_achievements` / `free_only_trading_cards` | aan / uit | kenmerken |
+| `free_skip_owned` / `free_owned_from_steam` / `free_precheck` / `free_skip_ignored` | aan | controles vóór het claimen |
+| `free_only_wishlist` / `free_only_promos` | uit | beperken |
+| `free_window_limit` / `free_window_minutes` / `free_cooldown_minutes` | 30 / 90 / 91 | Steams activatielimiet |
+| `free_max_item_rejections` | 3 | overslaan na N weigeringen, 0 = nooit |
+| `free_request_delay` | 1,5 | seconden tussen verzoeken |
+| `free_watch_hours` / `free_watch_claim` | 0 / aan | wachter |
+| `pipeline_claim` / `_reload` / `_achievements` / `_playtime` / `_loop` | aan | automatische pijplijn |
+
+## Hulpmiddelen
+| Sleutel | Standaard | Betekenis |
+|---|---|---|
+| `cards_parallel` / `cards_check_minutes` | 4 / 20 | ruilkaarten |
+| `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / auto | koopjesalarm |
+| `savegame_dir` / `savegame_keep` | gegevensmap / 10 | savegames |
+| `collections_rules` / `collections_prefix` | `tag`, `playtime` / `SIA · ` | collecties opruimen |
+| `cleanup_steam_leftovers` | aan | Steam-restanten |
+
+## Telefoonbediening
+| Sleutel | Standaard | Betekenis |
+|---|---|---|
+| `remote_enabled` | uit | aan/uit |
+| `remote_port` | 8765 | poort |
+| `remote_tls` | aan | versleuteling |
+| `remote_cert_renew` / `remote_cert_every` / `remote_cert_unit` | `start` / 30 / `days` | certificaat vernieuwen |
+
+## Logboek
+| Sleutel | Standaard | Betekenis |
+|---|---|---|
+| `debug_log_level` | `important` | `off` / `important` / `all` |
+| `log_rotate_mb` | 10 | log splitsen bij deze grootte, 0 = nooit |
+| `log_keep_files` | 3 | oude delen bewaren, 0 = alle |
