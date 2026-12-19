@@ -96,3 +96,10 @@ n_stopped	%1$s parado com tarefas pendentes
 n_standby	%1$s aguardando novos jogos
 n_game_finished	%1$s atingiu a meta
 n_free_claimed	%1$d novos pacotes grátis adicionados
+err_cert	O certificado do PC não corresponde ao código QR. Leia de novo o código QR atual do PC.
+conn_cert	O PC mostra um novo certificado que este celular não consegue verificar. Pareie o PC de novo (Adicionar PC).
+fp_title	Comparar a impressão digital
+fp_text	O PC mostra sua impressão digital em Configurações → Controle pelo celular. Só continue se ela começar igual:
+fp_ok	Igual – conectar
+enc_on	Criptografado
+enc_off	Sem criptografia (ative "Criptografar" no PC)

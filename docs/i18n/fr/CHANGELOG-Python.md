@@ -8,7 +8,24 @@ Les deux programmes partagent un même numéro de version et sont publiés ensem
 
 ### Corrigé – Heures des jeux en cours affichées trop hautes
 - **Heures des jeux en cours :** pendant qu'un jeu tournait, l'aperçu ajoutait toute la durée d'exécution au chiffre de Steam. Or la bibliothèque est rechargée toutes les quelques minutes et le chiffre de Steam contient déjà une partie de la session – elle était donc comptée deux fois. Un jeu affichait par ex. 30,8 / 26 h alors qu'il avait en réalité 25,9 h, et l'arrêt à l'objectif semblait ne pas fonctionner. L'arrêt lui-même a toujours été correct (chaque jeu tourne seulement jusqu'à l'objectif + 6 min). La liste affiche maintenant *heures au démarrage + temps écoulé* (le chiffre de Steam l'emporte seulement s'il est plus élevé).
-- **Tests :** 3 nouveaux tests (`test_live_hours.py`), 336 au total.
+- **Tests :** 3 nouveaux tests (`test_live_hours.py`), 348 au total.
+
+## [3.2.2] – 2026-12-19
+
+### Ajouté – Gestionnaire de sauvegardes
+- **Sauvegardes de jeu :** un nouveau bouton dans les Paramètres liste chaque jeu ayant des sauvegardes Steam Cloud sur ce PC (fichiers, taille, dernière modification). Sauvegardez les jeux choisis ou tous en fichiers ZIP dans le dossier de votre choix, gardez les N plus récentes par jeu et restaurez n'importe quelle sauvegarde. Pour changer de PC, copiez le dossier, choisissez-le là-bas et restaurez. Les deux applications utilisent le même format ZIP.
+- **Restauration sûre :** avant chaque restauration, les fichiers actuels sont d'abord sauvegardés (ces copies de sécurité ne sont jamais supprimées), les fichiers absents de la sauvegarde restent en place, les chemins dangereux d'un ZIP sont refusés, et l'application avertit si Steam tourne encore.
+- **Corrigé :** le bouton *Ouvrir* à côté du dossier de données affichait depuis la v3.2.0 le texte du bouton d'espace disque.
+- **Tests :** 12 nouveaux tests (`test_savegames.py`), 345 au total.
+
+## [3.2.1] – 2026-12-19
+
+### Sécurité – Télécommande mobile chiffrée
+- **HTTPS avec le certificat du PC :** la télécommande mobile est désormais chiffrée (TLS). Le programme crée son propre certificat au premier démarrage ; les deux programmes le partagent (`remote_tls_cert.pem` à côté de `config.json`).
+- **Épinglage :** le QR code contient l'empreinte du certificat. L'app n'accepte que ce certificat : personne sur le même Wi-Fi ne peut écouter ni se faire passer pour votre PC. *Paramètres → Télécommande mobile* affiche l'empreinte.
+- **Nouveau certificat – à vous de choisir :** *jamais*, *à chaque démarrage* (par défaut) ou *tous les X jours/semaines*. Les téléphones appairés reprennent le nouveau tout seuls, grâce à un secret du QR code – sans nouveau scan.
+- **Navigateur :** la télécommande web avertit une fois par certificat (auto-signé) ; c'est normal. Le chiffrement peut être désactivé.
+- **Tests :** 11 nouveaux tests, 344 au total.
 
 ## [3.2.0] – 2026-12-19
 

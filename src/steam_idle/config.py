@@ -330,6 +330,11 @@ class Settings:
     remote_enabled: bool = False          # phone remote: serve the remote page + API on remote_port
     remote_port: int = 8765
     remote_token: str = ""                # pairing code, generated when the remote is first turned on
+    remote_tls: bool = True               # HTTPS with the PC's own certificate (pinned by the phone)
+    remote_cert_renew: str = "start"      # "never" | "start" (every program start) | "interval"
+    remote_cert_every: int = 30           # with "interval": renew after this many …
+    remote_cert_unit: str = "days"        # … "days" or "weeks"
+    remote_pair_secret: str = ""          # proves renewed certificates to paired phones; new with "New code"
     debug_log_level: str = LOG_IMPORTANT  # "off" | "important" | "all" – continuous file logging level
     log_rotate_mb: int = 10               # split the log file at this size; 0 = never split
     log_keep_files: int = 3               # old parts kept after a split; 0 = keep all of them
@@ -357,6 +362,8 @@ class Settings:
     wishlist_min_discount: int = 50        # E: report wishlist games with at least this discount (%), 0 = ignore
     wishlist_max_price: float = 0.0        # E: report discounted wishlist games at or below this price, 0 = ignore
     wishlist_country: str = ""             # E: store country for prices ("" = from the system language)
+    savegame_dir: str = ""                 # A: savegame backups ("" = <data folder>/savegames)
+    savegame_keep: int = 10                # A: manual backups kept per game, 0 = all
     cards_parallel: int = 4                # card farming (#15): games idled at the same time
     cards_check_minutes: int = 20          # card farming: look at the badges page every N minutes
     pause_when_playing: bool = True        # #16: stop idling while you play a game yourself
@@ -482,6 +489,12 @@ def load_settings(path: Optional[Path] = None) -> Settings:
         settings.wishlist_country = _wl.normalize_country(settings.wishlist_country)
     except Exception:  # noqa: BLE001 - never block loading settings
         pass
+    try:
+        from . import savegames as _sg
+        settings.savegame_keep = _sg.normalize_keep(settings.savegame_keep)
+        settings.savegame_dir = str(settings.savegame_dir or "").strip()
+    except Exception:  # noqa: BLE001
+        pass
     settings.cards_parallel = max(1, min(int(settings.cards_parallel), 32))
     settings.cards_check_minutes = max(5, min(int(settings.cards_check_minutes), 120))
     settings.pause_when_playing = bool(settings.pause_when_playing)
@@ -514,6 +527,16 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     except (TypeError, ValueError):
         settings.remote_port = 8765
     settings.remote_token = str(settings.remote_token or "").strip()
+    settings.remote_tls = settings.remote_tls is not False
+    if settings.remote_cert_renew not in ("never", "start", "interval"):
+        settings.remote_cert_renew = "start"
+    try:
+        settings.remote_cert_every = max(1, min(int(settings.remote_cert_every), 999))
+    except (TypeError, ValueError):
+        settings.remote_cert_every = 30
+    if settings.remote_cert_unit not in ("days", "weeks"):
+        settings.remote_cert_unit = "days"
+    settings.remote_pair_secret = str(settings.remote_pair_secret or "").strip()
     settings.watch_for_new_games = bool(settings.watch_for_new_games)
     settings.debug_log_level = normalize_log_level(settings.debug_log_level)
     settings.log_rotate_mb = clamp_rotate_mb(settings.log_rotate_mb)

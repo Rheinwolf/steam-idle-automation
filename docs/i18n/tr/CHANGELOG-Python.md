@@ -8,7 +8,24 @@
 
 ### Düzeltildi – Çalışan oyunların saatleri fazla gösteriliyordu
 - **Çalışan oyunların saatleri:** bir oyun idle edilirken genel bakış tüm çalışma süresini Steam'in sayısının üstüne ekliyordu. Ancak kütüphane birkaç dakikada bir yenileniyor ve Steam'in sayısı oturumun bir kısmını zaten içeriyor – oturum iki kez sayılıyordu. Bir oyun örneğin 30,8 / 26 sa gösterirken gerçekte 25,9 saatti ve hedefte durma çalışmıyor gibi görünüyordu. Durmanın kendisi hep doğruydu (her oyun yalnızca hedef + 6 dk'ya kadar çalışır). Artık liste *başlangıçtaki saat + geçen süre* gösteriyor (Steam'in sayısı yalnızca daha yüksekse kazanır).
-- **Testler:** 3 yeni test (`test_live_hours.py`), toplam 336.
+- **Testler:** 3 yeni test (`test_live_hours.py`), toplam 348.
+
+## [3.2.2] – 2026-12-19
+
+### Eklendi – Kayıt dosyası yöneticisi
+- **Oyun kayıtları:** Ayarlar'daki yeni düğme, bu bilgisayarda Steam Cloud kaydı olan her oyunu listeler (dosyalar, boyut, son değişiklik). Seçilen ya da tüm oyunları istediğin bir klasöre ZIP dosyası olarak yedekle, oyun başına en yeni N tanesini sakla ve istediğin yedeği geri yükle. Başka bir bilgisayara taşımak için klasörü kopyala, orada seç ve geri yükle. İki uygulama da aynı ZIP biçimini kullanır.
+- **Güvenli geri yükleme:** her geri yüklemeden önce mevcut dosyalar yedeklenir (bu güvenlik kopyaları asla silinmez), yedekte olmayan dosyalara dokunulmaz, ZIP içindeki güvensiz yollar reddedilir ve Steam hâlâ açıksa uygulama uyarır.
+- **Düzeltildi:** veri klasörünün yanındaki *Aç* düğmesi v3.2.0'dan beri disk alanı düğmesinin metnini gösteriyordu.
+- **Testler:** 12 yeni test (`test_savegames.py`), toplam 345.
+
+## [3.2.1] – 2026-12-19
+
+### Güvenlik – Şifreli telefon kumandası
+- **PC'nin kendi sertifikasıyla HTTPS:** telefon kumandası artık şifreli (TLS) çalışıyor. Program ilk açılışta kendi sertifikasını oluşturur; iki program da aynısını kullanır (`config.json` yanında `remote_tls_cert.pem`).
+- **Pinning:** QR kod sertifikanın parmak izini taşır. Uygulama yalnızca o sertifikayı kabul eder; aynı Wi-Fi'deki kimse dinleyemez veya PC'niz gibi davranamaz. *Ayarlar → Telefon kumandası* parmak izini gösterir.
+- **Yeni sertifika – siz seçin:** *asla*, *her açılışta* (varsayılan) veya *her X günde/haftada*. Eşleşmiş telefonlar yenisini QR koddaki bir sırla güvenceye alınmış olarak kendiliğinden devralır – yeniden taramaya gerek yok.
+- **Tarayıcı:** web kumandası her sertifika için bir kez uyarır (kendinden imzalı); bu beklenen bir durum. Şifreleme kapatılabilir.
+- **Testler:** 11 yeni test, toplam 344.
 
 ## [3.2.0] – 2026-12-19
 

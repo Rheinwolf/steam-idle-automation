@@ -4,6 +4,21 @@
 
 Beide programma's delen één versienummer en verschijnen in dezelfde release. Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [3.2.2] – 2026-12-19
+
+### Toegevoegd – Savegame-beheer
+- **Savegames:** een nieuwe knop in Instellingen toont elk spel met Steam Cloud-saves op deze pc (bestanden, grootte, laatste wijziging). Maak een back-up van gekozen spellen of alle spellen als ZIP-bestanden in een map naar keuze, bewaar de nieuwste N per spel en zet elke back-up terug. Naar een andere pc: kopieer de map, kies hem daar en zet terug. Beide apps gebruiken hetzelfde ZIP-formaat.
+- **Veilig terugzetten:** voor elke terugzetting worden de huidige bestanden eerst geback-upt (deze veiligheidskopieën worden nooit opgeruimd), bestanden die niet in de back-up staan blijven staan, onveilige paden in een ZIP worden geweigerd en de app waarschuwt als Steam nog draait.
+- **Tests:** 5 nieuwe tests (`savegames_test.dart`), in totaal 134.
+## [3.2.1] – 2026-12-19
+
+### Beveiliging – Versleutelde telefoonbediening
+- **HTTPS met eigen pc-certificaat:** de telefoonbediening is nu versleuteld (TLS). Het programma maakt bij de eerste start zijn eigen certificaat; beide programma's delen het (`remote_tls_cert.pem` naast `config.json`).
+- **Pinning:** de QR-code bevat de vingerafdruk van het certificaat. De app accepteert alleen dat certificaat, dus niemand op hetzelfde wifi kan meeluisteren of zich voordoen als je pc. *Instellingen → Telefoonbediening* toont de vingerafdruk.
+- **Nieuw certificaat – jij kiest:** *nooit*, *bij elke start* (standaard) of *elke X dagen/weken*. Gekoppelde telefoons nemen het nieuwe zelf over, beveiligd met een geheim uit de QR-code – geen nieuwe scan nodig.
+- **Browser:** de webbediening waarschuwt één keer per certificaat (zelf gemaakt); dat is normaal. Versleuteling kan uit.
+- **Tests:** 8 nieuwe tests, 137 in totaal.
+
 ## [3.2.0] – 2026-12-19
 
 ### Toegevoegd – Schijfruimte en installaties

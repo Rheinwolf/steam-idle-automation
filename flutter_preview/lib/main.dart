@@ -24,8 +24,10 @@ import 'core/key_redeem.dart';
 import 'core/l10n.dart';
 
 import 'core/remote_server.dart';
+import 'core/remote_tls.dart';
 import 'core/run_control.dart';
 import 'core/refund_guard.dart';
+import 'core/savegames.dart';
 import 'core/storage.dart';
 import 'core/store_userdata.dart';
 import 'core/scheduler.dart';
@@ -185,6 +187,8 @@ class _PreviewShellState extends State<PreviewShell>
   bool _freeWatchBusy = false;
   FreeWatchState _freeWatchState = FreeWatchState();
   Timer? _freeWatchTimer;
+  String _saveDir = '';
+  int _saveKeep = Savegames.defaultKeep;
   int _wishHours = 0;
   int _wishMinDiscount = 50;
   double _wishMaxPrice = 0;
@@ -229,6 +233,14 @@ class _PreviewShellState extends State<PreviewShell>
   bool _remoteEnabled = false;
   int _remotePort = 8765;
   String _remoteToken = '';
+  bool _remoteTls = true;
+  String _remoteCertRenew = 'start';
+  int _remoteCertEvery = 30;
+  String _remoteCertUnit = 'days';
+  String _remotePairSecret = '';
+  String _remoteDataDir = '';
+  bool _remoteCertChecked = false;
+  Timer? _remoteCertTimer;
   String _remoteError = '';
   List<RemoteAddress> _remoteAddrs = const [];
   int _remoteQrIndex = 0;
@@ -363,6 +375,12 @@ class _PreviewShellState extends State<PreviewShell>
         _remoteEnabled = st.config.remoteEnabled;
         _remotePort = st.config.remotePort;
         _remoteToken = st.config.remoteToken;
+        _remoteTls = st.config.remoteTls;
+        _remoteCertRenew = st.config.remoteCertRenew;
+        _remoteCertEvery = st.config.remoteCertEvery;
+        _remoteCertUnit = st.config.remoteCertUnit;
+        _remotePairSecret = st.config.remotePairSecret;
+        _remoteDataDir = st.config.dataDirPath.isNotEmpty ? st.config.dataDirPath : ConfigStore.activeDataDir();
       });
       if (_remoteEnabled) await _startRemote();
     } catch (_) {}
@@ -375,8 +393,16 @@ class _PreviewShellState extends State<PreviewShell>
       await ConfigStore.savePatch({'remote_token': _remoteToken});
     }
     final server = _remote ??= RemoteServer(bridge: this, appKind: 'flutter', version: kAppVersion);
+    final cert = await _remoteCert();
     try {
-      await server.start(port: _remotePort, token: _remoteToken);
+      try {
+        await server.start(port: _remotePort, token: _remoteToken, tls: cert, pairSecret: _remotePairSecret);
+      } on TlsException catch (e) {
+        _addLog(tr('Verschlüsselung ließ sich nicht starten ({0}) – die Fernbedienung läuft ohne.', ['$e']),
+            tag: 'remote', severity: 'warn');
+        await server.start(port: _remotePort, token: _remoteToken);
+      }
+      _remoteCertTimer ??= Timer.periodic(const Duration(minutes: 10), (_) => unawaited(_remoteCertTick()));
       final addrs = await RemoteServer.localAddresses();
       if (!mounted) return;
       setState(() {
@@ -390,6 +416,60 @@ class _PreviewShellState extends State<PreviewShell>
       setState(() => _remoteError = tr('Port {0} ist belegt (läuft die andere Steam-Idle-App mit Fernbedienung?).', [_remotePort]));
       _addLog('Fernbedienung konnte nicht starten: $e', tag: 'remote', severity: 'warn');
     }
+  }
+
+  /// The certificate to use (made or renewed as the settings say), null without encryption.
+  Future<RemoteCertInfo?> _remoteCert({bool? starting}) async {
+    if (!_remoteTls) return null;
+    if (_remotePairSecret.isEmpty) {
+      _remotePairSecret = RemoteTls.newPairSecret();
+      await ConfigStore.savePatch({'remote_pair_secret': _remotePairSecret});
+    }
+    final first = starting ?? !_remoteCertChecked;
+    _remoteCertChecked = true;
+    try {
+      final dir = _remoteDataDir.isNotEmpty ? _remoteDataDir : ConfigStore.activeDataDir();
+      final info = RemoteCertStore(Directory(dir)).ensure(_remoteCertRenew, _remoteCertEvery, _remoteCertUnit, starting: first);
+      if (info.renewed) {
+        _addLog(tr('Neues Zertifikat für die Handy-Fernbedienung (Fingerabdruck {0}).', [RemoteTls.pretty(info.fingerprint, 4)]),
+            tag: 'remote');
+      }
+      return info;
+    } catch (e) {
+      _addLog(tr('Verschlüsselung ließ sich nicht starten ({0}) – die Fernbedienung läuft ohne.', ['$e']),
+          tag: 'remote', severity: 'warn');
+      return null;
+    }
+  }
+
+  /// Renews the certificate while the program runs ("every X days/weeks").
+  Future<void> _remoteCertTick() async {
+    final server = _remote;
+    final t = server?.tls;
+    if (server == null || !server.running || t == null || _remoteCertRenew != 'interval') return;
+    if (!RemoteTls.renewDue('interval', t.created, _remoteCertEvery, _remoteCertUnit, starting: false)) return;
+    _remoteCertChecked = true;
+    // Dart cannot swap the certificate of a running server: restart it (takes a moment).
+    final dir = _remoteDataDir.isNotEmpty ? _remoteDataDir : ConfigStore.activeDataDir();
+    RemoteCertStore(Directory(dir)).create();
+    await _startRemote();
+  }
+
+  Future<void> _setRemoteTls({bool? on, String? renew, int? every, String? unit}) async {
+    final restart = on != null && on != _remoteTls;
+    setState(() {
+      if (on != null) _remoteTls = on;
+      if (renew != null) _remoteCertRenew = renew;
+      if (every != null) _remoteCertEvery = every.clamp(1, 999);
+      if (unit != null) _remoteCertUnit = unit;
+    });
+    await ConfigStore.savePatch({
+      'remote_tls': _remoteTls,
+      'remote_cert_renew': _remoteCertRenew,
+      'remote_cert_every': _remoteCertEvery,
+      'remote_cert_unit': _remoteCertUnit,
+    });
+    if (restart && _remoteEnabled) await _startRemote();
   }
 
   Future<void> _setRemoteEnabled(bool on) async {
@@ -412,8 +492,12 @@ class _PreviewShellState extends State<PreviewShell>
       okLabel: tr('Neuer Code'),
     );
     if (!ok) return;
-    setState(() => _remoteToken = RemoteToken.generate());
-    await ConfigStore.savePatch({'remote_token': _remoteToken});
+    setState(() {
+      _remoteToken = RemoteToken.generate();
+      // A new secret too: phones paired before cannot take over later certificates any more.
+      _remotePairSecret = RemoteTls.newPairSecret();
+    });
+    await ConfigStore.savePatch({'remote_token': _remoteToken, 'remote_pair_secret': _remotePairSecret});
     if (_remoteEnabled) await _startRemote();
   }
 
@@ -649,6 +733,58 @@ class _PreviewShellState extends State<PreviewShell>
             _tinyTag(p, running ? tr('● Aktiv') : tr('● Aus'), running ? p.success : p.danger),
         ],
       ),
+      const SizedBox(height: 6),
+      Wrap(
+        spacing: 10,
+        runSpacing: 6,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        children: [
+          Row(mainAxisSize: MainAxisSize.min, children: [
+            Switch(
+              key: const ValueKey('remote_tls_switch'),
+              value: _remoteTls,
+              onChanged: (v) => unawaited(_setRemoteTls(on: v)),
+            ),
+            Text('🔒 ${tr('Verschlüsseln (HTTPS)')}', style: TextStyle(color: p.text, fontSize: 12.5, fontWeight: FontWeight.w700)),
+          ]),
+          Text(tr('Neues Zertifikat:'), style: TextStyle(color: p.muted, fontSize: 12.5)),
+          DropdownButton<String>(
+            key: const ValueKey('remote_cert_renew'),
+            value: _remoteCertRenew,
+            dropdownColor: p.surface,
+            style: TextStyle(color: p.text, fontSize: 12.5),
+            items: [
+              DropdownMenuItem(value: 'never', child: Text(tr('nie'))),
+              DropdownMenuItem(value: 'start', child: Text(tr('bei jedem Programmstart'))),
+              DropdownMenuItem(value: 'interval', child: Text(tr('alle'))),
+            ],
+            onChanged: _remoteTls ? (v) => unawaited(_setRemoteTls(renew: v)) : null,
+          ),
+          if (_remoteCertRenew == 'interval') ...[
+            SizedBox(
+              width: 64,
+              child: TextFormField(
+                key: ValueKey('remote_cert_every_$_remoteCertEvery'),
+                initialValue: '$_remoteCertEvery',
+                keyboardType: TextInputType.number,
+                style: TextStyle(color: p.text, fontSize: 12.5),
+                decoration: const InputDecoration(isDense: true),
+                onFieldSubmitted: (v) => unawaited(_setRemoteTls(every: int.tryParse(v.trim()) ?? _remoteCertEvery)),
+              ),
+            ),
+            DropdownButton<String>(
+              value: _remoteCertUnit,
+              dropdownColor: p.surface,
+              style: TextStyle(color: p.text, fontSize: 12.5),
+              items: [
+                DropdownMenuItem(value: 'days', child: Text(tr('Tage'))),
+                DropdownMenuItem(value: 'weeks', child: Text(tr('Wochen'))),
+              ],
+              onChanged: _remoteTls ? (v) => unawaited(_setRemoteTls(unit: v)) : null,
+            ),
+          ],
+        ],
+      ),
       if (_remoteError.isNotEmpty) ...[
         const SizedBox(height: 6),
         Text(_remoteError, style: TextStyle(color: p.danger, fontSize: 12)),
@@ -659,7 +795,10 @@ class _PreviewShellState extends State<PreviewShell>
           spacing: 18,
           runSpacing: 12,
           children: [
-            if (qrAddr != null) RemoteQrCode(data: qrAddr.url(_remotePort, token: _remoteToken)),
+            if (qrAddr != null)
+              RemoteQrCode(
+                  data: qrAddr.url(_remotePort,
+                      token: _remoteToken, fingerprint: _remote?.tls?.fingerprint ?? '', secret: _remotePairSecret)),
             ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 460),
               child: Column(
@@ -691,7 +830,7 @@ class _PreviewShellState extends State<PreviewShell>
                           Icon(i == _remoteQrIndex ? Icons.qr_code_2_rounded : Icons.circle_outlined,
                               size: 15, color: i == _remoteQrIndex ? p.accent : p.muted),
                           const SizedBox(width: 6),
-                          SelectableText('http://${addrs[i].ip}:$_remotePort',
+                          SelectableText('${_remote?.encrypted == true ? 'https' : 'http'}://${addrs[i].ip}:$_remotePort',
                               style: TextStyle(color: p.text, fontSize: 12.5, fontWeight: FontWeight.w700)),
                           const SizedBox(width: 8),
                           Text(kindLabel(addrs[i].kind), style: TextStyle(color: p.muted, fontSize: 11.5)),
@@ -701,6 +840,15 @@ class _PreviewShellState extends State<PreviewShell>
                   if (addrs.isEmpty)
                     Text(tr('Keine Netzwerkadresse gefunden – ist der PC mit dem WLAN/LAN verbunden?'),
                         style: TextStyle(color: p.warning, fontSize: 12)),
+                  if (_remote?.tls != null) ...[
+                    const SizedBox(height: 8),
+                    SelectableText('🔒 ${tr('Fingerabdruck')}: ${RemoteTls.pretty(_remote!.tls!.fingerprint)}',
+                        style: TextStyle(color: p.text, fontSize: 12.5, fontWeight: FontWeight.w700)),
+                    Text(
+                      tr('Die Handy-App prüft diesen Fingerabdruck (er steckt im QR-Code), so kann sich niemand als dieser PC ausgeben. Gekoppelte Handys übernehmen ein neues Zertifikat von selbst. Ein Browser warnt einmal pro Zertifikat, weil der PC es selbst gemacht hat – das ist normal. „Neuer Code“ meldet alle Handys ab.'),
+                      style: TextStyle(color: p.muted, fontSize: 11.5),
+                    ),
+                  ],
                 ],
               ),
             ),
@@ -1035,6 +1183,7 @@ class _PreviewShellState extends State<PreviewShell>
     _pauseIgnoreCtrl.dispose();
     _freeWatchHoursCtrl.dispose();
     WidgetsBinding.instance.removeObserver(this);
+    _remoteCertTimer?.cancel();
     unawaited(_remote?.stop());
     CoverCache.instance.close();
     unawaited(_workerMgr.stopAll());
@@ -1963,6 +2112,294 @@ class _PreviewShellState extends State<PreviewShell>
     );
   }
 
+  // -- Savegame manager (A) ---------------------------------------------------
+
+  String get _saveDirPath =>
+      _saveDir.trim().isNotEmpty ? _saveDir.trim() : '$_dataDir${Platform.pathSeparator}savegames';
+
+  String _saveWhen(double s) {
+    if (s <= 0) return '–';
+    final d = DateTime.fromMillisecondsSinceEpoch((s * 1000).round());
+    String two(int n) => n.toString().padLeft(2, '0');
+    return '${two(d.day)}.${two(d.month)}.${d.year} ${two(d.hour)}:${two(d.minute)}';
+  }
+
+  Future<void> _openSavegames() async {
+    final steamDir = await SteamLibraryService.findSteamDir(_userConfig.steamPath);
+    if (!mounted) return;
+    if (steamDir == null) {
+      _showToast(tr('Steam-Ordner nicht gefunden – bitte in den Einstellungen angeben.'));
+      return;
+    }
+    final account = Savegames.accountId(await _wishSteamId());
+    if (!mounted) return;
+    final p = AppPalette.of(widget.preset);
+    final dirCtrl = TextEditingController(text: _saveDirPath);
+    final keepCtrl = TextEditingController(text: '$_saveKeep');
+    var saves = <SaveSet>[];
+    var backups = <SaveBackup>[];
+    final picked = <int>{};
+    int? pickedBackup;
+    var busy = true;
+    var tab = 0;
+    var status = tr('Lese Spielstände …');
+    var started = false;
+
+    Future<void> applyOptions() async {
+      final text = dirCtrl.text.trim();
+      final def = '$_dataDir${Platform.pathSeparator}savegames';
+      _saveDir = text == def ? '' : text;
+      _saveKeep = Savegames.normalizeKeep(keepCtrl.text);
+      await ConfigStore.savePatch({'savegame_dir': _saveDir, 'savegame_keep': _saveKeep});
+    }
+
+    await showDialog<void>(
+      context: context,
+      builder: (ctx) => StatefulBuilder(builder: (ctx, setD) {
+        String summary() => tr('{0} Spiele mit Cloud-Spielständen ({1}), {2} Sicherungen im Sicherungsordner.', [
+              '${saves.length}',
+              StorageScan.humanSize(saves.fold(0, (a, b) => a + b.size)),
+              '${backups.length}',
+            ]);
+
+        Future<void> load() async {
+          setD(() {
+            busy = true;
+            status = tr('Lese Spielstände …');
+          });
+          final s = await Savegames.scan(steamDir.path, account: account, names: _gameName);
+          final b = await Savegames.listBackups(_saveDirPath);
+          if (!ctx.mounted) return;
+          setD(() {
+            saves = s;
+            backups = b;
+            picked.clear();
+            pickedBackup = null;
+            busy = false;
+            status = summary();
+          });
+        }
+
+        Future<void> runBackups(List<SaveSet> items) async {
+          if (items.isEmpty) {
+            setD(() => status = tr('Erst ein Spiel (oder eine Sicherung) auswählen.'));
+            return;
+          }
+          await applyOptions();
+          setD(() {
+            busy = true;
+            status = tr('Sichere …');
+          });
+          var done = 0;
+          var size = 0;
+          for (final item in items) {
+            try {
+              final b = await Savegames.backup(item, _saveDirPath, keep: _saveKeep);
+              done++;
+              size += b.size;
+              _addLog(tr('Spielstände: Sicherung von {0} ({1}) -> {2}', [item.name, '${item.appid}', b.path]), tag: 'savegames');
+            } on FileSystemException catch (e) {
+              _addLog(tr('Spielstände: Sicherung von {0} ({1}) fehlgeschlagen: {2}', [item.name, '${item.appid}', e.message]),
+                  tag: 'savegames', severity: 'warn');
+            }
+          }
+          await load();
+          if (!ctx.mounted) return;
+          setD(() => status = tr('{0} Sicherungen geschrieben ({1}).', ['$done', StorageScan.humanSize(size)]));
+        }
+
+        Future<void> restoreSelected() async {
+          final i = pickedBackup;
+          if (i == null || i >= backups.length) {
+            setD(() {
+              tab = 1;
+              status = tr('Erst ein Spiel (oder eine Sicherung) auswählen.');
+            });
+            return;
+          }
+          final item = backups[i];
+          var acc = account;
+          if (acc == 0) {
+            for (final s in saves) {
+              if (s.appid == item.appid) {
+                acc = s.account;
+                break;
+              }
+            }
+          }
+          if (acc == 0) {
+            final accs = await Savegames.accounts(steamDir.path);
+            if (accs.length == 1) acc = accs.first;
+          }
+          if (acc == 0) {
+            setD(() => status = tr('Für dieses Spiel gibt es keinen Steam-Kontoordner. Starte das Spiel einmal auf diesem PC und versuche es dann erneut.'));
+            return;
+          }
+          final name = item.name.isNotEmpty ? item.name : _gameName(item.appid);
+          var ok = await _confirm(
+            title: tr('Spielstände (Steam Cloud)'),
+            message: tr('Sicherung von {0} vom {1} zurückspielen?\n\nDer aktuelle Stand wird vorher gesichert. Schließe das Spiel (am besten auch Steam), bevor du weitermachst.',
+                [name, _saveWhen(item.created)]),
+            okLabel: tr('Zurückspielen'),
+          );
+          if (!ok) return;
+          if (await Savegames.steamRunning()) {
+            ok = await _confirm(
+              title: tr('Spielstände (Steam Cloud)'),
+              message: tr('Steam läuft. Steam kann die zurückgespielten Dateien mit der Cloud-Kopie überschreiben. Für ein sauberes Zurückspielen Steam vorher schließen.\n\nTrotzdem zurückspielen?'),
+              okLabel: tr('Zurückspielen'),
+              danger: true,
+            );
+            if (!ok) return;
+          }
+          await applyOptions();
+          final res = await Savegames.restore(item, Savegames.targetFor(steamDir.path, acc, item.appid), _saveDirPath, account: acc);
+          final msg = res.ok
+              ? tr('{0} Dateien von {1} zurückgespielt. Sicherheitskopie: {2}', ['${res.files}', name, res.safetyBackup ?? '–'])
+              : tr('Zurückspielen fehlgeschlagen: {0}', [res.detail]);
+          _addLog(msg, tag: 'savegames', severity: res.ok ? 'info' : 'warn');
+          await load();
+          if (!ctx.mounted) return;
+          setD(() => status = msg);
+        }
+
+        if (!started) {
+          started = true;
+          Future.microtask(load);
+        }
+        TextStyle cell([Color? c]) => TextStyle(color: c ?? p.text, fontSize: 12);
+        return AlertDialog(
+          backgroundColor: p.surface,
+          title: Text(tr('Spielstände (Steam Cloud)'), style: TextStyle(color: p.text)),
+          content: SizedBox(
+            width: 880,
+            height: 560,
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(
+                  tr('Steam hält von jedem Spiel eine lokale Kopie der Cloud-Spielstände. Hier sicherst du sie als ZIP-Dateien, spielst einen älteren Stand zurück oder nimmst sie auf einen anderen PC mit (Sicherungsordner kopieren, dort auswählen, zurückspielen). Vor jedem Zurückspielen wird der aktuelle Stand zuerst gesichert. Schließe vorher das Spiel, am besten auch Steam; fragt Steam danach nach einem Cloud-Konflikt, wähle die Dateien auf diesem Computer.'),
+                  style: TextStyle(color: p.muted, fontSize: 12, height: 1.35)),
+              const SizedBox(height: 8),
+              Row(children: [
+                Expanded(
+                  child: TextField(
+                    key: const ValueKey('save_dir'),
+                    controller: dirCtrl,
+                    style: cell(),
+                    decoration: InputDecoration(labelText: tr('Sicherungsordner'), isDense: true),
+                    onSubmitted: (_) async {
+                      await applyOptions();
+                      await load();
+                    },
+                  ),
+                ),
+                const SizedBox(width: 10),
+                SizedBox(
+                  width: 120,
+                  child: TextField(
+                    controller: keepCtrl,
+                    style: cell(),
+                    keyboardType: TextInputType.number,
+                    decoration: InputDecoration(labelText: tr('Pro Spiel behalten'), isDense: true),
+                  ),
+                ),
+              ]),
+              const SizedBox(height: 4),
+              Text(tr('(0 = alle behalten; Sicherheitskopien vor dem Zurückspielen werden nie gelöscht)'),
+                  style: TextStyle(color: p.muted, fontSize: 11)),
+              const SizedBox(height: 6),
+              Row(children: [
+                ChoiceChip(
+                    key: const ValueKey('save_tab_games'),
+                    label: Text('${tr('Spiele mit Spielständen')} (${saves.length})'),
+                    selected: tab == 0,
+                    onSelected: (_) => setD(() => tab = 0)),
+                const SizedBox(width: 8),
+                ChoiceChip(
+                    key: const ValueKey('save_tab_backups'),
+                    label: Text('${tr('Sicherungen')} (${backups.length})'),
+                    selected: tab == 1,
+                    onSelected: (_) => setD(() => tab = 1)),
+              ]),
+              const SizedBox(height: 6),
+              Expanded(
+                child: tab == 0
+                    ? ListView.builder(
+                        itemCount: saves.length,
+                        itemBuilder: (_, i) {
+                          final s = saves[i];
+                          return CheckboxListTile(
+                            key: ValueKey('save_game_$i'),
+                            dense: true,
+                            value: picked.contains(i),
+                            onChanged: busy ? null : (v) => setD(() => v == true ? picked.add(i) : picked.remove(i)),
+                            title: Text('${s.name} · AppID ${s.appid}', style: cell()),
+                            subtitle: Text(
+                                '${s.files} ${tr('Dateien')} · ${StorageScan.humanSize(s.size)} · ${tr('Letzte Änderung')}: ${_saveWhen(s.modified)}',
+                                style: cell(p.muted)),
+                          );
+                        })
+                    : ListView.builder(
+                        itemCount: backups.length,
+                        itemBuilder: (_, i) {
+                          final b = backups[i];
+                          final kind = b.tag == Savegames.tagBeforeRestore ? tr('Vor Zurückspielen') : tr('Sicherung');
+                          return ListTile(
+                            key: ValueKey('save_backup_$i'),
+                            dense: true,
+                            selected: pickedBackup == i,
+                            leading: Icon(pickedBackup == i ? Icons.radio_button_checked : Icons.radio_button_unchecked,
+                                size: 18, color: pickedBackup == i ? p.accent : p.muted),
+                            onTap: busy ? null : () => setD(() => pickedBackup = i),
+                            title: Text('${b.name.isNotEmpty ? b.name : _gameName(b.appid)} · ${_saveWhen(b.created)}', style: cell()),
+                            subtitle: Text('$kind · ${b.files} ${tr('Dateien')} · ${StorageScan.humanSize(b.size)}', style: cell(p.muted)),
+                          );
+                        }),
+              ),
+              const SizedBox(height: 6),
+              Text(status, key: const ValueKey('save_status'), style: TextStyle(color: p.muted, fontSize: 11.5)),
+            ]),
+          ),
+          actions: [
+            TextButton(onPressed: busy ? null : () => unawaited(load()), child: Text(tr('↻ Neu laden'))),
+            TextButton(
+              onPressed: () async {
+                await applyOptions();
+                await Directory(_saveDirPath).create(recursive: true);
+                _openFolder(_saveDirPath);
+              },
+              child: Text(tr('Sicherungsordner öffnen')),
+            ),
+            TextButton(
+              key: const ValueKey('save_restore'),
+              onPressed: busy ? null : () => unawaited(restoreSelected()),
+              child: Text(tr('Gewählte Sicherung zurückspielen'), style: TextStyle(color: p.warning)),
+            ),
+            TextButton(
+              key: const ValueKey('save_backup_all'),
+              onPressed: busy || saves.isEmpty ? null : () => unawaited(runBackups(List.of(saves))),
+              child: Text(tr('Alle sichern')),
+            ),
+            TextButton(
+              key: const ValueKey('save_backup_sel'),
+              onPressed: busy || picked.isEmpty
+                  ? null
+                  : () => unawaited(runBackups([for (final i in picked.toList()..sort()) saves[i]])),
+              child: Text(tr('Auswahl sichern')),
+            ),
+            TextButton(
+                onPressed: () async {
+                  await applyOptions();
+                  if (ctx.mounted) Navigator.of(ctx).pop();
+                },
+                child: Text(tr('Schließen'))),
+          ],
+        );
+      }),
+    );
+    dirCtrl.dispose();
+    keepCtrl.dispose();
+  }
+
   // -- Wishlist and deal alarm (E) --------------------------------------------
 
   Future<String> _wishSteamId() async {
@@ -2684,6 +3121,8 @@ class _PreviewShellState extends State<PreviewShell>
           _freeOnlyPromos = userState.config.freeOnlyPromos;
           _freeWatchHours = userState.config.freeWatchHours;
           _freeWatchClaim = userState.config.freeWatchClaim;
+          _saveDir = userState.config.savegameDir;
+          _saveKeep = userState.config.savegameKeep;
           _wishHours = userState.config.wishlistCheckHours;
           _wishMinDiscount = userState.config.wishlistMinDiscount;
           _wishMaxPrice = userState.config.wishlistMaxPrice;
@@ -6220,6 +6659,8 @@ class _PreviewShellState extends State<PreviewShell>
       'wishlist_min_discount': _wishMinDiscount,
       'wishlist_max_price': _wishMaxPrice,
       'wishlist_country': _wishCountry,
+      'savegame_dir': _saveDir,
+      'savegame_keep': _saveKeep,
       'cards_parallel': _cardsParallel,
       'cards_check_minutes': _cardsCheckMinutes,
       'refund_guard': _refundGuard,
@@ -7213,6 +7654,13 @@ class _PreviewShellState extends State<PreviewShell>
                   style: OutlinedButton.styleFrom(foregroundColor: p.accent, side: BorderSide(color: p.cardBorder)),
                   icon: const Icon(Icons.storage_rounded, size: 15),
                   label: Text(tr('Speicher & Installationen …'), style: TextStyle(fontSize: 12)),
+                ),
+                OutlinedButton.icon(
+                  key: const ValueKey('savegames_open'),
+                  onPressed: () => unawaited(_openSavegames()),
+                  style: OutlinedButton.styleFrom(foregroundColor: p.accent, side: BorderSide(color: p.cardBorder)),
+                  icon: const Icon(Icons.save_alt_rounded, size: 15),
+                  label: Text(tr('Spielstände …'), style: TextStyle(fontSize: 12)),
                 ),
                 OutlinedButton.icon(
                   onPressed: () async {

@@ -8,7 +8,24 @@ Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Releas
 
 ### Behoben – Stunden laufender Spiele zu hoch angezeigt
 - **Stunden laufender Spiele:** Während ein Spiel idlete, hat die Übersicht die ganze Laufzeit auf Steams Zahl draufgerechnet. Die Bibliothek wird aber alle paar Minuten neu geladen, und Steams Zahl enthält schon einen Teil des Laufs – der Lauf wurde also doppelt gezählt. Ein Spiel zeigte z. B. 30,8 / 26 Std., hatte in Wahrheit aber 25,9 Std., und es sah so aus, als würde der Ziel-Stopp nicht greifen. Der Stopp selbst war immer richtig (jedes Spiel läuft nur bis Ziel + 6 Min.). Jetzt zeigt die Liste *Stunden beim Start + gelaufene Zeit* (Steams Zahl gewinnt nur, wenn sie höher ist).
-- **Tests:** 3 neue Tests (`test_live_hours.py`), insgesamt 336.
+- **Tests:** 3 neue Tests (`test_live_hours.py`), insgesamt 348.
+
+## [3.2.2] – 2026-12-19
+
+### Neu – Spielstand-Manager
+- **Spielstände:** Ein neuer Knopf in den Einstellungen listet jedes Spiel mit Steam-Cloud-Spielständen auf diesem PC (Dateien, Größe, letzte Änderung). Einzelne oder alle Spiele lassen sich als ZIP-Dateien in einen frei wählbaren Sicherungsordner sichern, die neuesten N pro Spiel bleiben, und jede Sicherung lässt sich zurückspielen. Zum Umzug auf einen anderen PC den Sicherungsordner kopieren, dort auswählen und zurückspielen. Beide Apps nutzen dasselbe ZIP-Format.
+- **Sicheres Zurückspielen:** Vor jedem Zurückspielen wird der aktuelle Stand zuerst gesichert (diese Sicherheitskopien werden nie aufgeräumt), Dateien, die nicht in der Sicherung sind, bleiben liegen, unsichere Pfade in einer ZIP werden abgelehnt, und die App warnt, wenn Steam noch läuft.
+- **Behoben:** Der Knopf *Öffnen* neben dem Datenordner zeigte seit v3.2.0 den Text des Speicher-Knopfs.
+- **Tests:** 12 neue Tests (`test_savegames.py`), insgesamt 345.
+
+## [3.2.1] – 2026-12-19
+
+### Sicherheit – Verschlüsselte Handy-Fernbedienung
+- **HTTPS mit eigenem PC-Zertifikat:** Die Handy-Fernbedienung läuft jetzt verschlüsselt (TLS). Das Programm erstellt beim ersten Start sein eigenes Zertifikat; beide Programme teilen es (`remote_tls_cert.pem` neben `config.json`).
+- **Pinning:** Der QR-Code enthält den Fingerabdruck des Zertifikats. Die Handy-App akzeptiert nur dieses Zertifikat, also kann niemand im selben WLAN mitlesen oder sich als dein PC ausgeben. *Einstellungen → Handy-Fernbedienung* zeigt den Fingerabdruck.
+- **Neues Zertifikat – du entscheidest:** *nie*, *bei jedem Programmstart* (Standard) oder *alle X Tage/Wochen*. Gekoppelte Handys übernehmen das neue selbst, abgesichert durch ein Geheimnis aus dem QR-Code – kein neuer Scan nötig.
+- **Browser:** Die Web-Fernbedienung warnt einmal pro Zertifikat (selbst erstellt, nicht von einer Zertifizierungsstelle); das ist normal. Die Verschlüsselung lässt sich ausschalten.
+- **Tests:** 11 neue Tests, insgesamt 344.
 
 ## [3.2.0] – 2026-12-19
 

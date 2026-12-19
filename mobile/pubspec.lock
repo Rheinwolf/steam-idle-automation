@@ -82,7 +82,7 @@ packages:
     source: hosted
     version: "1.19.1"
   crypto:
-    dependency: transitive
+    dependency: "direct main"
     description:
       name: crypto
       sha256: e3626ae6270383c9e3a549f34c9e4cd26c09ae6a9adaab2bf4737a00340efdc4
@@ -576,7 +576,7 @@ packages:
       path: "../flutter_preview"
       relative: true
     source: path
-    version: "3.2.0+1"
+    version: "3.2.2+1"
   stream_channel:
     dependency: transitive
     description:

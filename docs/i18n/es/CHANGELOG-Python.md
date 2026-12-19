@@ -8,7 +8,24 @@ Ambos programas comparten un mismo número de versión y se publican juntos. Una
 
 ### Corregido – Horas de los juegos en marcha mostradas demasiado altas
 - **Horas de los juegos en marcha:** mientras un juego estaba en idle, la vista general sumaba todo el tiempo de ejecución al número de Steam. Pero la biblioteca se recarga cada pocos minutos y el número de Steam ya contiene parte de la sesión, así que se contaba dos veces. Un juego mostraba p. ej. 30,8 / 26 h cuando en realidad tenía 25,9 h, y parecía que la parada en el objetivo no funcionaba. La parada siempre fue correcta (cada juego solo se ejecuta hasta el objetivo + 6 min). Ahora la lista muestra *horas al inicio + tiempo ejecutado* (el número de Steam gana solo si es mayor).
-- **Pruebas:** 3 pruebas nuevas (`test_live_hours.py`), 336 en total.
+- **Pruebas:** 3 pruebas nuevas (`test_live_hours.py`), 348 en total.
+
+## [3.2.2] – 2026-12-19
+
+### Añadido – Gestor de partidas guardadas
+- **Partidas guardadas:** un nuevo botón en Ajustes muestra cada juego con partidas de Steam Cloud en este PC (archivos, tamaño, último cambio). Haz copia de los juegos elegidos o de todos como archivos ZIP en la carpeta que quieras, conserva las N más recientes por juego y restaura cualquier copia. Para llevarlas a otro PC, copia la carpeta, elígela allí y restaura. Ambas apps usan el mismo formato ZIP.
+- **Restauración segura:** antes de cada restauración se copian primero los archivos actuales (estas copias de seguridad nunca se borran), los archivos que no están en la copia se quedan, las rutas inseguras de un ZIP se rechazan y la app avisa si Steam sigue abierto.
+- **Corregido:** el botón *Abrir* junto a la carpeta de datos mostraba desde la v3.2.0 el texto del botón de espacio en disco.
+- **Pruebas:** 12 pruebas nuevas (`test_savegames.py`), 345 en total.
+
+## [3.2.1] – 2026-12-19
+
+### Seguridad – Control remoto móvil cifrado
+- **HTTPS con certificado propio del PC:** el control remoto móvil ahora va cifrado (TLS). El programa crea su propio certificado al primer inicio; ambos programas lo comparten (`remote_tls_cert.pem` junto a `config.json`).
+- **Pinning:** el código QR lleva la huella del certificado. La app solo acepta ese certificado, así nadie en la misma Wi-Fi puede escuchar ni hacerse pasar por tu PC. *Ajustes → Control remoto móvil* muestra la huella.
+- **Nuevo certificado – tú decides:** *nunca*, *en cada inicio* (predeterminado) o *cada X días/semanas*. Los móviles emparejados adoptan el nuevo solos, protegidos por un secreto del QR – sin volver a escanear.
+- **Navegador:** el control web avisa una vez por certificado (autofirmado); es normal. El cifrado se puede desactivar.
+- **Pruebas:** 11 pruebas nuevas, 344 en total.
 
 ## [3.2.0] – 2026-12-19
 

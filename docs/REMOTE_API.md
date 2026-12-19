@@ -6,22 +6,28 @@ Both programs (Python/Tkinter and Flutter/Dart) serve the same page and the same
 
 ## Turning it on
 
-Settings → *Phone remote* → *Turn on*. The PC shows a QR code, an 8-character pairing code (`K7QM-3XRP`) and its addresses. Default port `8765` (allowed 1024–65535). Config keys in `config.json`: `remote_enabled` (default `false`), `remote_port`, `remote_token`.
+Settings → *Phone remote* → *Turn on*. The PC shows a QR code, an 8-character pairing code (`K7QM-3XRP`) and its addresses. Default port `8765` (allowed 1024–65535). Config keys in `config.json`: `remote_enabled` (default `false`), `remote_port`, `remote_token`, and since 3.2.1 `remote_tls` (default `true`), `remote_cert_renew` (`never` | `start` | `interval`, default `start`), `remote_cert_every` (1–999, default 30), `remote_cert_unit` (`days` | `weeks`) and `remote_pair_secret`.
 
 ## Pairing (QR code / link)
 
 ```
-http://<ip>:<port>/?t=<CODE>
+https://<ip>:<port>/?t=<CODE>&fp=<FINGERPRINT>&s=<SECRET>     (encrypted, default since 3.2.1)
+http://<ip>:<port>/?t=<CODE>                                  (encryption turned off)
 ```
 
 - `<CODE>`: 8 characters from `ABCDEFGHJKMNPQRSTUVWXYZ23456789` (no 0/O, 1/I/L). Clients may accept it with dashes, spaces or in lower case; the server normalises it (upper case, letters and digits only).
 - The web page stores the code in `localStorage` and removes `?t=` from the address bar. A native app should keep it in the platform's secure storage (Keychain / Keystore) together with host and port.
-- *New code* on the PC invalidates every paired phone at once.
+- `<FINGERPRINT>`: SHA-256 of the PC's certificate (DER), base64url without padding (43 characters). The app accepts only this certificate (pinning).
+- `<SECRET>`: pairing secret, 32 random bytes as base64url. It lets the phone take over a *new* certificate without scanning again (see *Certificate renewal*). Keep it secret like the code.
+- *New code* on the PC invalidates every paired phone at once (it also makes a new pairing secret).
 
 ## Transport and security
 
-- Plain HTTP on all IPv4 interfaces. In the home network that is enough for a pairing code; on the road use **Tailscale** (WireGuard, encrypted). Tailscale addresses (`100.64.0.0/10`) are labelled on the PC.
-- Every `/api/v1/*` call except `ping` needs `Authorization: Bearer <CODE>`. The comparison is constant-time.
+- **HTTPS** (TLS 1.2 or newer) on all IPv4 interfaces since 3.2.1. The PC makes its own certificate (ECDSA P-256, valid 10 years, CN `Steam Idle Automation`) and stores it next to `config.json` as `remote_tls_cert.pem`, `remote_tls_key.pem` and `remote_tls.json` (`created`, `fingerprint`). Both programs use the same files. With `remote_tls` off it is plain HTTP as before.
+- **Pinning:** no certificate authority is involved. The phone app compares the SHA-256 of the certificate it gets with the fingerprint from the QR code and refuses everything else, so nobody in between can read or change the traffic or pretend to be the PC. A browser shows a one-time warning per certificate (self-made); that is expected.
+- `ping` reports `"tls": true` and the capability `tls` when the connection is encrypted.
+- On the road use **Tailscale** (WireGuard, encrypted) instead of opening a port to the internet. Tailscale addresses (`100.64.0.0/10`) are labelled on the PC.
+- Every `/api/v1/*` call except `ping` and `cert` needs `Authorization: Bearer <CODE>`. The comparison is constant-time.
 - After **10 wrong codes** from one address, that address gets `429` for **60 seconds**.
 - CORS: `/api/` answers `OPTIONS` preflights and sends `Access-Control-Allow-Origin: *`, `Access-Control-Allow-Headers: Authorization, Content-Type`, `Access-Control-Allow-Methods: GET, POST, OPTIONS`. (The code is still required; CORS only lets a client from another origin ask.)
 - POST bodies: JSON, at most 4 KB.
@@ -33,6 +39,8 @@ http://<ip>:<port>/?t=<CODE>
 | GET | `/` | – | the web page |
 | GET | `/icon.png` · `/manifest.webmanifest` | – | icon and PWA manifest (home screen) |
 | GET | `/api/v1/ping` | – | who is this PC (see below) |
+| GET | `/api/v1/cert` | – | `{"fingerprint", "proof"}` of the current certificate (`404` without encryption) |
+| GET | `/api/v1/pairing` | ✔ | `{"fingerprint", "secret"}` – for a phone paired by typing the address |
 | GET | `/api/v1/status` | ✔ | everything the overview shows |
 | GET | `/api/v1/games?list=…` | ✔ | one page of a list |
 | GET | `/api/v1/log?n=100` | ✔ | `{"lines": […]}`, newest first (`n` 1–1000) |
@@ -44,8 +52,8 @@ Errors: `{"error": "…"}` with `400`, `401` (wrong code), `404`, `413`, `429`, 
 ### `GET /api/v1/ping`
 
 ```json
-{"app": "python", "version": "3.0.0", "api": 1, "name": "GAMING-PC",
- "capabilities": ["status", "games", "log", "events", "action:playtime_start", "…"]}
+{"app": "python", "version": "3.2.1", "api": 1, "name": "GAMING-PC", "tls": true,
+ "capabilities": ["status", "games", "log", "events", "tls", "action:playtime_start", "…"]}
 ```
 
 `app` is `python` or `flutter`. Use it to recognise a PC before pairing and to check `api`.
@@ -121,12 +129,19 @@ Body `{"action": "…", …}`. Answer `{"ok": true, "message": "…"}` or `{"ok"
 The phone app in `mobile/` follows these steps (`lib/api/`, `lib/app_state.dart`, `lib/background.dart`). For development without Steam, `python mobile/tool/fake_pc.py` runs the real Python server with made-up games.
 
 
-1. Scan the QR code → host, port, code. Call `ping`, check `api == 1`.
+1. Scan the QR code → host, port, code (and `fp`, `s`). Call `ping` over HTTPS with the pinned fingerprint, check `api == 1`.
 2. Store host, port and code securely; several PCs are fine.
 3. Poll `status` every few seconds while visible; `events` in the background for notifications.
 4. Show buttons only for actions listed in `capabilities`.
 5. Ask the user before `achievements_start` and send `confirm: true`.
 
-## Planned: encryption (TLS with certificate pinning)
+## Certificate renewal
 
-Next step, announced through a new capability so old clients keep working: the PC creates its own TLS certificate on first start and also listens with HTTPS; the QR code then carries the certificate's SHA-256 fingerprint (`&fp=…`) and the phone accepts only that certificate (pinning). TLS encrypts with AES-256-GCM, so nobody on the same Wi-Fi can read or change the traffic. For the road, a private tunnel (Tailscale / WireGuard) stays the recommendation instead of opening a port to the internet.
+Setting *New certificate* (`remote_cert_renew`): `never`, `start` (at every program start, default) or `interval` (every `remote_cert_every` `days`/`weeks`; checked every 10 minutes while running). A new certificate means a new fingerprint. Paired phones take it over without scanning again:
+
+1. The pinned fingerprint does not match → the app stops (no data sent).
+2. It asks `GET /api/v1/cert` (certificate check skipped for this one call) and gets `fingerprint` and `proof`.
+3. It checks that `fingerprint` is the certificate it just saw and that `proof == HMAC-SHA256(secret, "sia-cert-v1|" + fingerprint_hex_lowercase)` (constant-time). Only the real PC knows the pairing secret, so an attacker cannot make a valid proof.
+4. Then it stores the new fingerprint and repeats the call. Without a secret, or with a wrong proof, the app shows *certificate changed – scan the QR code again*.
+
+Pairing by typing the address: the app reads the certificate, shows its fingerprint (`AB12 CD34 …`, the PC shows the same in *Settings → Phone remote*) and asks the user to compare; after pairing it fetches the secret from `/api/v1/pairing`.

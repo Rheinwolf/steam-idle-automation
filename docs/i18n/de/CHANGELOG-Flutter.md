@@ -4,6 +4,21 @@
 
 Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Release. Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [3.2.2] – 2026-12-19
+
+### Neu – Spielstand-Manager
+- **Spielstände:** Ein neuer Knopf in den Einstellungen listet jedes Spiel mit Steam-Cloud-Spielständen auf diesem PC (Dateien, Größe, letzte Änderung). Einzelne oder alle Spiele lassen sich als ZIP-Dateien in einen frei wählbaren Sicherungsordner sichern, die neuesten N pro Spiel bleiben, und jede Sicherung lässt sich zurückspielen. Zum Umzug auf einen anderen PC den Sicherungsordner kopieren, dort auswählen und zurückspielen. Beide Apps nutzen dasselbe ZIP-Format.
+- **Sicheres Zurückspielen:** Vor jedem Zurückspielen wird der aktuelle Stand zuerst gesichert (diese Sicherheitskopien werden nie aufgeräumt), Dateien, die nicht in der Sicherung sind, bleiben liegen, unsichere Pfade in einer ZIP werden abgelehnt, und die App warnt, wenn Steam noch läuft.
+- **Tests:** 5 neue Tests (`savegames_test.dart`), insgesamt 134.
+## [3.2.1] – 2026-12-19
+
+### Sicherheit – Verschlüsselte Handy-Fernbedienung
+- **HTTPS mit eigenem PC-Zertifikat:** Die Handy-Fernbedienung läuft jetzt verschlüsselt (TLS). Das Programm erstellt beim ersten Start sein eigenes Zertifikat; beide Programme teilen es (`remote_tls_cert.pem` neben `config.json`).
+- **Pinning:** Der QR-Code enthält den Fingerabdruck des Zertifikats. Die Handy-App akzeptiert nur dieses Zertifikat, also kann niemand im selben WLAN mitlesen oder sich als dein PC ausgeben. *Einstellungen → Handy-Fernbedienung* zeigt den Fingerabdruck.
+- **Neues Zertifikat – du entscheidest:** *nie*, *bei jedem Programmstart* (Standard) oder *alle X Tage/Wochen*. Gekoppelte Handys übernehmen das neue selbst, abgesichert durch ein Geheimnis aus dem QR-Code – kein neuer Scan nötig.
+- **Browser:** Die Web-Fernbedienung warnt einmal pro Zertifikat (selbst erstellt, nicht von einer Zertifizierungsstelle); das ist normal. Die Verschlüsselung lässt sich ausschalten.
+- **Tests:** 8 neue Tests, insgesamt 137.
+
 ## [3.2.0] – 2026-12-19
 
 ### Neu – Speicher und Installationen

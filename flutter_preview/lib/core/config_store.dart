@@ -18,6 +18,11 @@ class AppConfig {
     this.remoteEnabled = false,
     this.remotePort = 8765,
     this.remoteToken = '',
+    this.remoteTls = true,
+    this.remoteCertRenew = 'start',
+    this.remoteCertEvery = 30,
+    this.remoteCertUnit = 'days',
+    this.remotePairSecret = '',
     // Library & Filters
     this.includeGames = true,
     this.includeFree = true,
@@ -63,6 +68,8 @@ class AppConfig {
     this.pauseWhenPlaying = true,
     this.pauseIgnore = const {},
     this.steamLibrary = 'auto',
+    this.savegameDir = '',
+    this.savegameKeep = 10,
     this.wishlistCheckHours = 0,
     this.wishlistMinDiscount = 50,
     this.wishlistMaxPrice = 0.0,
@@ -119,6 +126,14 @@ class AppConfig {
   final bool remoteEnabled;
   final int remotePort;
   final String remoteToken;
+
+  /// Encryption of the phone remote (`remote_tls`, `remote_cert_renew` never/start/interval,
+  /// `remote_cert_every` + `remote_cert_unit` days/weeks, `remote_pair_secret`), shared with Python.
+  final bool remoteTls;
+  final String remoteCertRenew;
+  final int remoteCertEvery;
+  final String remoteCertUnit;
+  final String remotePairSecret;
 
   final bool includeGames;
   final bool includeFree;
@@ -191,6 +206,9 @@ class AppConfig {
 
   /// E: wishlist deal alarm – check every N hours (0 = off), report from this discount (%) or price.
   final int wishlistCheckHours;
+  /// A: savegame backups folder ('' = <data folder>/savegames) and manual backups kept per game (0 = all).
+  final String savegameDir;
+  final int savegameKeep;
   final int wishlistMinDiscount;
   final double wishlistMaxPrice;
   final String wishlistCountry;
@@ -445,6 +463,13 @@ class ConfigStore {
             remoteEnabled: raw['remote_enabled'] == true,
             remotePort: _toInt(raw['remote_port'], 8765).clamp(1024, 65535),
             remoteToken: (raw['remote_token'] ?? '').toString().trim(),
+            remoteTls: raw['remote_tls'] != false,
+            remoteCertRenew: const ['never', 'start', 'interval'].contains(raw['remote_cert_renew'])
+                ? raw['remote_cert_renew'] as String
+                : 'start',
+            remoteCertEvery: _toInt(raw['remote_cert_every'], 30).clamp(1, 999),
+            remoteCertUnit: raw['remote_cert_unit'] == 'weeks' ? 'weeks' : 'days',
+            remotePairSecret: (raw['remote_pair_secret'] ?? '').toString().trim(),
             includeGames: raw['include_games'] != false,
             includeFree: raw['include_free'] != false,
             includeApps: raw['include_apps'] != false,
@@ -488,6 +513,8 @@ class ConfigStore {
             pauseWhenPlaying: raw['pause_when_playing'] != false,
             pauseIgnore: _parseIntList(raw['pause_ignore']).toSet(),
             steamLibrary: raw['steam_library'] == 'steamclient' ? 'steamclient' : 'auto',
+            savegameDir: '${raw['savegame_dir'] ?? ''}'.trim(),
+            savegameKeep: _toInt(raw['savegame_keep'], 10).clamp(0, 999),
             wishlistCheckHours: _toInt(raw['wishlist_check_hours'], 0).clamp(0, 168),
             wishlistMinDiscount: _toInt(raw['wishlist_min_discount'], 50).clamp(0, 100),
             wishlistMaxPrice: _toDouble(raw['wishlist_max_price'], 0.0).clamp(0.0, 100000.0),

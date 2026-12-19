@@ -7,6 +7,7 @@ import ctypes
 import os
 import queue
 import random
+import ssl
 import subprocess
 import tempfile
 import sys
@@ -71,7 +72,7 @@ from .scheduler import (MODE_ACHIEVEMENTS, MODE_IDLE, SKIP_DONE, SKIP_EXCLUDED, 
 from .steam_login import capture_steam_login, clear_login_profile, refresh_steam_cookies_headless
 from .steamworks import SteamworksError, find_dll
 from .virtual_table import VirtualTable
-from . import card_farming, free_watch, play_detect, key_redeem, license_cleanup, purchase_result, qrcodegen, refund_guard, remote_server, storage, updater, wishlist
+from . import card_farming, free_watch, play_detect, key_redeem, license_cleanup, purchase_result, qrcodegen, refund_guard, remote_server, remote_tls, savegames, storage, updater, wishlist
 
 # Emergency brake for silent session renewals inside the Free Packages pipeline
 RENEW_BRAKE_MAX = 3
@@ -1176,7 +1177,8 @@ class App:
         self.btn_cleanup.pack(side="left")
         self.btn_restart_steam = ttk.Button(cleanup_row, text=t("restart_steam_btn"), command=self.on_restart_steam)
         self.btn_restart_steam.pack(side="left", padx=(8, 0))
-        ttk.Button(cleanup_row, text=t("storage_open"), command=self._open_storage).pack(side="left", padx=(8, 0))
+        ttk.Button(cleanup_row, text=t("storage_win_open"), command=self._open_storage).pack(side="left", padx=(8, 0))
+        ttk.Button(cleanup_row, text=t("save_open"), command=self._open_savegames).pack(side="left", padx=(8, 0))
         cleanup_row.grid(row=7, column=0, columnspan=3, sticky="w", pady=(2, 4))
         ttk.Label(extras, text=t("steam_installed_hint"), style="Muted.TLabel",
                   wraplength=820, justify="left").grid(row=8, column=0, columnspan=3, sticky="w", pady=(0, 2))
@@ -2254,8 +2256,35 @@ class App:
         self.remote_state_var = tk.StringVar(value="")
         ttk.Label(top, textvariable=self.remote_state_var, style="Hint.TLabel").pack(side="left", padx=(14, 0))
 
+        tls_row = ttk.Frame(grp)
+        tls_row.grid(row=3, column=0, columnspan=3, sticky="w", pady=(4, 0))
+        self.vars["remote_tls"] = tk.BooleanVar(value=bool(s.remote_tls))
+        ttk.Checkbutton(tls_row, text="🔒 " + t("remote_tls"), variable=self.vars["remote_tls"],
+                        command=self._remote_apply_tls).pack(side="left")
+        ttk.Label(tls_row, text=t("remote_renew")).pack(side="left", padx=(16, 4))
+        self._renew_labels = {"never": t("remote_renew_never"), "start": t("remote_renew_start"),
+                              "interval": t("remote_renew_interval")}
+        self.vars["remote_cert_renew"] = tk.StringVar(value=self._renew_labels[s.remote_cert_renew])
+        renew_box = ttk.Combobox(tls_row, state="readonly", width=22, textvariable=self.vars["remote_cert_renew"],
+                                 values=list(self._renew_labels.values()))
+        renew_box.pack(side="left")
+        renew_box.bind("<<ComboboxSelected>>", lambda _e: self._remote_apply_tls())
+        self.vars["remote_cert_every"] = tk.StringVar(value=str(s.remote_cert_every))
+        every_box = ttk.Spinbox(tls_row, from_=1, to=999, increment=1, width=5,
+                                textvariable=self.vars["remote_cert_every"], command=self._remote_apply_tls)
+        every_box.pack(side="left", padx=(6, 4))
+        every_box.bind("<FocusOut>", lambda _e: self._remote_apply_tls())
+        every_box.bind("<Return>", lambda _e: self._remote_apply_tls())
+        self._unit_labels = {"days": t("remote_unit_days"), "weeks": t("remote_unit_weeks")}
+        self.vars["remote_cert_unit"] = tk.StringVar(value=self._unit_labels[s.remote_cert_unit])
+        unit_box = ttk.Combobox(tls_row, state="readonly", width=8, textvariable=self.vars["remote_cert_unit"],
+                                values=list(self._unit_labels.values()))
+        unit_box.pack(side="left")
+        unit_box.bind("<<ComboboxSelected>>", lambda _e: self._remote_apply_tls())
+        self._remote_interval_widgets = (every_box, unit_box)
+
         body = ttk.Frame(grp)
-        body.grid(row=2, column=0, columnspan=3, sticky="w", pady=(6, 2))
+        body.grid(row=4, column=0, columnspan=3, sticky="w", pady=(6, 2))
         self.remote_body = body
         self.remote_qr = tk.Canvas(body, width=184, height=184, bg="white", highlightthickness=0, bd=0)
         self.remote_qr.grid(row=0, column=0, rowspan=8, sticky="nw", padx=(0, 16))
@@ -2271,6 +2300,12 @@ class App:
         ttk.Label(body, text=t("remote_addresses"), style="Muted.TLabel").grid(row=4, column=1, sticky="w")
         self.remote_addr_frame = ttk.Frame(body)
         self.remote_addr_frame.grid(row=5, column=1, sticky="w")
+        self.remote_fp_var = tk.StringVar(value="")
+        ttk.Label(body, textvariable=self.remote_fp_var, style="Muted.TLabel").grid(row=6, column=1, sticky="w",
+                                                                                    pady=(6, 0))
+        self.remote_tls_hint = ttk.Label(body, text=t("remote_tls_hint"), style="Hint.TLabel", wraplength=560,
+                                         justify="left")
+        self.remote_tls_hint.grid(row=7, column=1, sticky="w")
         self._remote_addrs: list[tuple[str, str]] = []
         self._remote_qr_index = 0
         self.vars["remote_qr_index"] = tk.IntVar(value=0)
@@ -2294,13 +2329,25 @@ class App:
             return
         self.remote_body.grid()
         self.remote_code_var.set(remote_server.pretty_token(s.remote_token))
+        for w in self._remote_interval_widgets:
+            w.configure(state=("normal" if s.remote_cert_renew == "interval" else "disabled")
+                        if w.winfo_class() == "TSpinbox" else
+                        ("readonly" if s.remote_cert_renew == "interval" else "disabled"))
+        tls = server.tls if server is not None and server.encrypted else None
+        if tls is not None:
+            self.remote_fp_var.set(f"🔒 {t('remote_fp')}: {remote_tls.pretty_fingerprint(tls.fingerprint)}")
+            self.remote_tls_hint.grid()
+        else:
+            self.remote_fp_var.set("")
+            self.remote_tls_hint.grid_remove()
+        scheme = "https" if tls is not None else "http"
         for w in self.remote_addr_frame.winfo_children():
             w.destroy()
         kinds = {"home": t("remote_kind_home"), "tailscale": t("remote_kind_tailscale"), "other": t("remote_kind_other")}
         if not self._remote_addrs:
             ttk.Label(self.remote_addr_frame, text=t("remote_no_address"), style="Hint.TLabel").pack(anchor="w")
         for i, (ip, kind) in enumerate(self._remote_addrs):
-            ttk.Radiobutton(self.remote_addr_frame, text=f"http://{ip}:{s.remote_port}   ({kinds[kind]})",
+            ttk.Radiobutton(self.remote_addr_frame, text=f"{scheme}://{ip}:{s.remote_port}   ({kinds[kind]})",
                             value=i, variable=self.vars["remote_qr_index"],
                             command=self._remote_draw_qr).pack(anchor="w")
         self._remote_draw_qr()
@@ -2312,7 +2359,10 @@ class App:
             return
         idx = min(max(0, int(self.vars["remote_qr_index"].get())), len(self._remote_addrs) - 1)
         ip = self._remote_addrs[idx][0]
-        url = remote_server.remote_url(ip, self.settings.remote_port, self.settings.remote_token)
+        server = getattr(self, "_remote_server", None)
+        tls = server.tls if server is not None and server.encrypted else None
+        url = remote_server.remote_url(ip, self.settings.remote_port, self.settings.remote_token,
+                                       tls.fingerprint if tls else "", self.settings.remote_pair_secret)
         qr = qrcodegen.QrCode.encode_text(url, qrcodegen.QrCode.Ecc.MEDIUM)
         n = qr.get_size()
         size = int(canvas.cget("width"))
@@ -2332,9 +2382,17 @@ class App:
         if getattr(self, "_remote_server", None) is None:
             bridge = remote_server.UiThreadBridge(self, lambda fn: self.events.put(("call", fn)))
             self._remote_server = remote_server.RemoteServer(bridge, version=__version__, app_kind="python")
+        tls = self._remote_cert()
         try:
-            self._remote_server.start(int(s.remote_port), s.remote_token)
+            try:
+                self._remote_server.start(int(s.remote_port), s.remote_token, tls=tls,
+                                          pair_secret=s.remote_pair_secret)
+            except (ssl.SSLError, ValueError) as exc:
+                self._append(self.t("remote_tls_failed", error=exc), level=LVL_WARN, component="remote")
+                self._remote_server.start(int(s.remote_port), s.remote_token)
             self._remote_error = ""
+            if tls is not None and not getattr(self, "_remote_cert_timer", None):
+                self._remote_cert_timer = self.root.after(600_000, self._remote_cert_tick)
             self._remote_addrs = remote_server.local_addresses()
             self._append(self.t("remote_log_started", port=s.remote_port,
                                 ips=", ".join(ip for ip, _ in self._remote_addrs) or "–"))
@@ -2342,6 +2400,70 @@ class App:
             self._remote_error = self.t("remote_port_busy", port=s.remote_port)
             self._append(f"{self._remote_error} ({exc})", level=LVL_WARN, component="remote")
         self._remote_refresh_ui()
+
+    def _remote_cert(self, starting: Optional[bool] = None) -> Optional[remote_tls.CertInfo]:
+        """The certificate to use (made or renewed as the settings say), None without encryption."""
+        s = self.settings
+        if not s.remote_tls:
+            return None
+        if not s.remote_pair_secret:
+            s.remote_pair_secret = remote_tls.new_pair_secret()
+            save_settings(s)
+        if starting is None:
+            starting = not getattr(self, "_remote_cert_checked", False)
+        self._remote_cert_checked = True
+        try:
+            info = remote_tls.CertStore(cfg.DATA_DIR).ensure(s.remote_cert_renew, s.remote_cert_every,
+                                                            s.remote_cert_unit, starting=starting)
+        except OSError as exc:
+            self._append(self.t("remote_tls_failed", error=exc), level=LVL_WARN, component="remote")
+            return None
+        if info.renewed:
+            self._append(self.t("remote_log_cert_new", fp=remote_tls.pretty_fingerprint(info.fingerprint, 4)),
+                         component="remote")
+        return info
+
+    def _remote_cert_tick(self) -> None:
+        """Renews the certificate while the program runs ("every X days/weeks")."""
+        self._remote_cert_timer = self.root.after(600_000, self._remote_cert_tick)
+        server = getattr(self, "_remote_server", None)
+        if server is None or not server.running or not server.encrypted:
+            return
+        if self.settings.remote_cert_renew != "interval" or server.tls is None:
+            return
+        if not remote_tls.renew_due("interval", server.tls.created, self.settings.remote_cert_every,
+                                    self.settings.remote_cert_unit, starting=False):
+            return
+        info = self._remote_cert(starting=False)
+        if info is not None:
+            try:
+                server.reload_tls(info)
+            except (ssl.SSLError, OSError) as exc:
+                self._append(self.t("remote_tls_failed", error=exc), level=LVL_WARN, component="remote")
+            self._remote_refresh_ui()
+
+    def _remote_apply_tls(self) -> None:
+        s = self.settings
+        tls_on = bool(self.vars["remote_tls"].get())
+        renew = next((k for k, v in self._renew_labels.items() if v == self.vars["remote_cert_renew"].get()),
+                     s.remote_cert_renew)
+        unit = next((k for k, v in self._unit_labels.items() if v == self.vars["remote_cert_unit"].get()),
+                    s.remote_cert_unit)
+        try:
+            every = max(1, min(int(str(self.vars["remote_cert_every"].get()).strip()), 999))
+        except ValueError:
+            every = s.remote_cert_every
+        self.vars["remote_cert_every"].set(str(every))
+        restart = tls_on != s.remote_tls
+        if (tls_on, renew, every, unit) == (s.remote_tls, s.remote_cert_renew, s.remote_cert_every,
+                                            s.remote_cert_unit):
+            return
+        s.remote_tls, s.remote_cert_renew, s.remote_cert_every, s.remote_cert_unit = tls_on, renew, every, unit
+        save_settings(s)
+        if restart and s.remote_enabled:
+            self._remote_start()
+        else:
+            self._remote_refresh_ui()
 
     def _remote_stop(self) -> None:
         server = getattr(self, "_remote_server", None)
@@ -2378,6 +2500,8 @@ class App:
         if not messagebox.askyesno(self.t("title"), self.t("remote_new_code_confirm")):
             return
         self.settings.remote_token = remote_server.generate_token()
+        # A new secret too: phones paired before cannot take over later certificates any more.
+        self.settings.remote_pair_secret = remote_tls.new_pair_secret()
         save_settings(self.settings)
         if self.settings.remote_enabled:
             self._remote_start()
@@ -4746,6 +4870,217 @@ class App:
                 subprocess.Popen(["xdg-open", str(path)])
         except OSError:
             pass
+
+    # -- Savegame manager (A) --------------------------------------------------
+    def _savegame_dir(self) -> Path:
+        custom = (self.settings.savegame_dir or "").strip()
+        return Path(custom).expanduser() if custom else cfg.DATA_DIR / "savegames"
+
+    def _open_savegames(self) -> None:
+        """Window: Steam Cloud saves per game, ZIP backups, restore (also from another PC)."""
+        from .cleanup import steam_is_running
+        from .library import find_steam_folder
+        t = self.t
+        steam = find_steam_folder(self.settings.steam_path)
+        if steam is None:
+            messagebox.showwarning(t("title"), t("save_no_steam"))
+            return
+        account = savegames.account_id(self._wishlist_steam_id())
+        win = tk.Toplevel(self.root)
+        win.title(t("save_title"))
+        win.geometry("940x680")
+        win.transient(self.root)
+        frame = ttk.Frame(win, padding=10)
+        frame.pack(fill="both", expand=True)
+        ttk.Label(frame, text=t("save_hint"), style="Muted.TLabel", wraplength=900,
+                  justify="left").pack(anchor="w", pady=(0, 6))
+        opts = ttk.Frame(frame)
+        opts.pack(fill="x", pady=(0, 6))
+        ttk.Label(opts, text=t("save_dir")).pack(side="left")
+        v_dir = tk.StringVar(value=str(self._savegame_dir()))
+        ttk.Entry(opts, textvariable=v_dir, width=60).pack(side="left", padx=(6, 0), fill="x", expand=True)
+        ttk.Label(opts, text=t("save_keep")).pack(side="left", padx=(10, 0))
+        v_keep = tk.StringVar(value=str(self.settings.savegame_keep))
+        ttk.Spinbox(opts, from_=0, to=999, textvariable=v_keep, width=5).pack(side="left", padx=(6, 0))
+        ttk.Label(frame, text=t("save_keep_hint"), style="Muted.TLabel").pack(anchor="w")
+        nb = ttk.Notebook(frame)
+        nb.pack(fill="both", expand=True, pady=(6, 0))
+        games_tab, backups_tab = ttk.Frame(nb, padding=4), ttk.Frame(nb, padding=4)
+        nb.add(games_tab, text=t("save_tab_games"))
+        nb.add(backups_tab, text=t("save_tab_backups"))
+        g_cols = ("name", "appid", "files", "size", "modified", "account")
+        games_tree = ttk.Treeview(games_tab, columns=g_cols, show="headings", selectmode="extended")
+        for col, width in zip(g_cols, (340, 80, 70, 90, 140, 100)):
+            games_tree.heading(col, text=t(f"save_col_{col}"))
+            games_tree.column(col, width=width, anchor="w" if col == "name" else "center")
+        games_tree.pack(fill="both", expand=True)
+        b_cols = ("name", "appid", "created", "tag", "files", "size")
+        backups_tree = ttk.Treeview(backups_tab, columns=b_cols, show="headings", selectmode="browse")
+        for col, width in zip(b_cols, (320, 80, 150, 130, 70, 90)):
+            backups_tree.heading(col, text=t(f"save_col_{col}"))
+            backups_tree.column(col, width=width, anchor="w" if col == "name" else "center")
+        backups_tree.pack(fill="both", expand=True)
+        status = tk.StringVar(value="")
+        ttk.Label(frame, textvariable=status, style="Muted.TLabel", wraplength=900,
+                  justify="left").pack(anchor="w", pady=(6, 0))
+        buttons = ttk.Frame(frame)
+        buttons.pack(fill="x", pady=(6, 0))
+        state: dict = {"saves": [], "backups": [], "busy": False}
+
+        def when(stamp: float) -> str:
+            return time.strftime("%d.%m.%Y %H:%M", time.localtime(stamp)) if stamp else "–"
+
+        def apply_options() -> Path:
+            text = v_dir.get().strip()
+            default = cfg.DATA_DIR / "savegames"
+            self.settings.savegame_dir = "" if not text or Path(text).expanduser() == default else text
+            self.settings.savegame_keep = savegames.normalize_keep(v_keep.get())
+            try:
+                save_settings(self.settings)
+            except OSError:
+                pass
+            return self._savegame_dir()
+
+        def fill(saves: list, backups: list) -> None:
+            if not win.winfo_exists():
+                return
+            state.update(saves=saves, backups=backups, busy=False)
+            games_tree.delete(*games_tree.get_children())
+            for i, s in enumerate(saves):
+                games_tree.insert("", "end", iid=str(i), values=(
+                    s.name, s.appid, s.files, storage.human_size(s.size), when(s.modified), s.account))
+            backups_tree.delete(*backups_tree.get_children())
+            for i, b in enumerate(backups):
+                backups_tree.insert("", "end", iid=str(i), values=(
+                    b.name or self._game_name(b.appid), b.appid, when(b.created),
+                    t(f"save_tag_{b.tag}") if b.tag in (savegames.TAG_MANUAL, savegames.TAG_BEFORE_RESTORE) else b.tag,
+                    b.files, storage.human_size(b.size)))
+            status.set(t("save_summary", n=len(saves), size=storage.human_size(sum(s.size for s in saves)),
+                         b=len(backups)))
+
+        def load() -> None:
+            if state["busy"]:
+                return
+            state["busy"] = True
+            status.set(t("save_loading"))
+            dest = self._savegame_dir()
+
+            def work() -> None:
+                saves = savegames.scan(steam, account, self._game_name)
+                backups = savegames.list_backups(dest)
+                self.events.put(("call", lambda: fill(saves, backups)))
+            threading.Thread(target=work, daemon=True).start()
+
+        def run_backups(items: list) -> None:
+            if not items or state["busy"]:
+                if not items:
+                    status.set(t("save_pick_first"))
+                return
+            dest = apply_options()
+            keep = self.settings.savegame_keep
+            state["busy"] = True
+            status.set(t("save_loading"))
+
+            def work() -> None:
+                done, size = 0, 0
+                for item in items:
+                    try:
+                        b = savegames.backup(item, dest, keep=keep)
+                        done += 1
+                        size += b.size
+                        self.log(t("save_backup_log", name=item.name, appid=item.appid, path=str(b.path)))
+                    except OSError as exc:
+                        self.log(t("save_backup_failed", name=item.name, appid=item.appid, detail=str(exc)))
+                saves = savegames.scan(steam, account, self._game_name)
+                backups = savegames.list_backups(dest)
+
+                def after() -> None:
+                    fill(saves, backups)
+                    status.set(t("save_backed_up", n=done, size=storage.human_size(size)))
+                self.events.put(("call", after))
+            threading.Thread(target=work, daemon=True).start()
+
+        def backup_selected() -> None:
+            run_backups([state["saves"][int(i)] for i in games_tree.selection()])
+
+        def backup_all() -> None:
+            run_backups(list(state["saves"]))
+
+        def do_restore(item: "savegames.Backup") -> None:
+            acc = account
+            if not acc:
+                for s in state["saves"]:
+                    if s.appid == item.appid:
+                        acc = s.account
+                        break
+            if not acc:
+                accs = savegames.accounts(steam)
+                acc = accs[0] if len(accs) == 1 else 0
+            if not acc:
+                messagebox.showwarning(t("save_title"), t("save_no_target"), parent=win)
+                return
+            name = item.name or self._game_name(item.appid)
+            if not messagebox.askyesno(t("save_title"), t("save_confirm_restore", name=name, date=when(item.created)),
+                                       parent=win):
+                return
+            if steam_is_running() and not messagebox.askyesno(t("save_title"), t("save_steam_running"), parent=win):
+                return
+            dest = apply_options()
+            res = savegames.restore(item, savegames.target_for(steam, acc, item.appid), dest, account=acc)
+            if res.ok:
+                msg = t("save_restored", files=res.files, name=name, safety=str(res.safety_backup or "–"))
+            else:
+                msg = t("save_restore_failed", detail=res.detail)
+            self.log(msg)
+            load()
+            status.set(msg)
+
+        def restore_selected() -> None:
+            sel = backups_tree.selection()
+            if not sel:
+                nb.select(backups_tab)
+                status.set(t("save_pick_first"))
+                return
+            do_restore(state["backups"][int(sel[0])])
+
+        def import_file() -> None:
+            path = filedialog.askopenfilename(parent=win, title=t("save_import_btn"),
+                                              filetypes=[("ZIP", "*.zip")])
+            if not path:
+                return
+            item = savegames.read_backup(Path(path))
+            if item is None or item.appid <= 0:
+                messagebox.showwarning(t("save_title"), t("save_bad_file"), parent=win)
+                return
+            do_restore(item)
+
+        def open_dir() -> None:
+            dest = apply_options()
+            dest.mkdir(parents=True, exist_ok=True)
+            self._open_path(dest)
+
+        def pick_dir() -> None:
+            chosen = filedialog.askdirectory(parent=win, initialdir=v_dir.get(), title=t("save_dir"))
+            if chosen:
+                v_dir.set(chosen)
+                apply_options()
+                load()
+
+        ttk.Button(opts, text=t("save_dir_pick"), command=pick_dir).pack(side="left", padx=(6, 0))
+        ttk.Button(buttons, text=t("save_backup_btn"), style="Accent.TButton",
+                   command=backup_selected).pack(side="left")
+        ttk.Button(buttons, text=t("save_backup_all"), command=backup_all).pack(side="left", padx=(6, 0))
+        ttk.Button(buttons, text=t("save_restore_btn"), command=restore_selected).pack(side="left", padx=(6, 0))
+        ttk.Button(buttons, text=t("save_import_btn"), command=import_file).pack(side="left", padx=(6, 0))
+        ttk.Button(buttons, text=t("save_open_dir"), command=open_dir).pack(side="left", padx=(6, 0))
+        ttk.Button(buttons, text=t("save_reload"), command=load).pack(side="left", padx=(6, 0))
+
+        def close() -> None:
+            apply_options()
+            win.destroy()
+        ttk.Button(buttons, text=t("free_skipped_close"), command=close).pack(side="right")
+        win.protocol("WM_DELETE_WINDOW", close)
+        load()
 
     # -- Wishlist and deal alarm (E) -------------------------------------------
     def _wishlist_steam_id(self) -> str:

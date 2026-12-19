@@ -29,7 +29,30 @@ class _PairPageState extends State<PairPage> {
   }
 
   Future<void> _pair(PairTarget? target) async {
-    final ok = await widget.state.pair(target);
+    final st = widget.state;
+    var ok = await st.pair(target);
+    if (!ok && st.pairConfirmFp.isNotEmpty && st.pairConfirmTarget != null && mounted) {
+      // Typed address of an encrypted PC: compare the fingerprint with the PC's screen.
+      final next = st.pairConfirmTarget!;
+      final same = await showDialog<bool>(
+        context: context,
+        builder: (c) => AlertDialog(
+          title: Text(t('fp_title')),
+          content: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(t('fp_text')),
+            const SizedBox(height: 12),
+            SelectableText(Pairing.prettyFingerprint(st.pairConfirmFp),
+                style: const TextStyle(fontFamily: 'monospace', fontSize: 16, fontWeight: FontWeight.w700, color: Sia.accent)),
+          ]),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(c, false), child: Text(t('cancel'))),
+            FilledButton(onPressed: () => Navigator.pop(c, true), child: Text(t('fp_ok'))),
+          ],
+        ),
+      );
+      st.pairConfirmFp = '';
+      if (same == true) ok = await st.pair(next);
+    }
     if (ok && mounted) Navigator.of(context).popUntil((r) => r.isFirst);
   }
 

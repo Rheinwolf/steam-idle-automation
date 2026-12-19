@@ -8,7 +8,24 @@ Os dois programas compartilham um mesmo número de versão e saem no mesmo relea
 
 ### Corrigido – Horas dos jogos em execução exibidas altas demais
 - **Horas dos jogos em execução:** enquanto um jogo estava em idle, a visão geral somava todo o tempo de execução ao número da Steam. Mas a biblioteca é recarregada a cada poucos minutos e o número da Steam já contém parte da sessão – ela era contada duas vezes. Um jogo mostrava, por ex., 30,8 / 26 h quando na verdade tinha 25,9 h, e parecia que a parada na meta não funcionava. A parada sempre esteve certa (cada jogo roda só até a meta + 6 min). Agora a lista mostra *horas no início + tempo rodado* (o número da Steam só vence se for maior).
-- **Testes:** 3 testes novos (`test_live_hours.py`), 336 no total.
+- **Testes:** 3 testes novos (`test_live_hours.py`), 348 no total.
+
+## [3.2.2] – 2026-12-19
+
+### Adicionado – Gerenciador de saves
+- **Saves:** um novo botão nas Configurações lista cada jogo com saves do Steam Cloud neste PC (arquivos, tamanho, última alteração). Faça backup dos jogos escolhidos ou de todos como arquivos ZIP numa pasta à sua escolha, mantenha os N mais recentes por jogo e restaure qualquer backup. Para levar a outro PC, copie a pasta, escolha-a lá e restaure. Os dois apps usam o mesmo formato ZIP.
+- **Restauração segura:** antes de cada restauração os arquivos atuais são salvos primeiro (essas cópias de segurança nunca são apagadas), arquivos que não estão no backup ficam onde estão, caminhos inseguros num ZIP são recusados e o app avisa se a Steam ainda estiver aberta.
+- **Corrigido:** o botão *Abrir* ao lado da pasta de dados mostrava desde a v3.2.0 o texto do botão de espaço em disco.
+- **Testes:** 12 testes novos (`test_savegames.py`), 345 no total.
+
+## [3.2.1] – 2026-12-19
+
+### Segurança – Controle remoto pelo celular criptografado
+- **HTTPS com certificado próprio do PC:** o controle remoto pelo celular agora é criptografado (TLS). O programa cria o próprio certificado na primeira execução; os dois programas o compartilham (`remote_tls_cert.pem` ao lado de `config.json`).
+- **Pinning:** o QR code traz a impressão digital do certificado. O app só aceita esse certificado, então ninguém no mesmo Wi-Fi consegue espionar ou se passar pelo seu PC. *Configurações → Controle remoto pelo celular* mostra a impressão digital.
+- **Novo certificado – você escolhe:** *nunca*, *a cada início* (padrão) ou *a cada X dias/semanas*. Celulares pareados adotam o novo sozinhos, protegidos por um segredo do QR – sem novo escaneamento.
+- **Navegador:** o controle web avisa uma vez por certificado (autoassinado); é esperado. A criptografia pode ser desligada.
+- **Testes:** 11 testes novos, 344 no total.
 
 ## [3.2.0] – 2026-12-19
 
