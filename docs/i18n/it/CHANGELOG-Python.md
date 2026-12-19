@@ -4,6 +4,12 @@
 
 Entrambi i programmi condividono lo stesso numero di versione e vengono pubblicati insieme. Una versione assente qui non contiene modifiche a questo programma.
 
+## [3.2.3] – 2026-12-19
+
+### Corretto – Ore dei giochi in esecuzione mostrate troppo alte
+- **Ore dei giochi in esecuzione:** mentre un gioco era in idle, la panoramica sommava l'intero tempo di esecuzione al numero di Steam. Ma la libreria viene ricaricata ogni pochi minuti e il numero di Steam contiene già parte della sessione, che veniva quindi contata due volte. Un gioco mostrava ad es. 30,8 / 26 h mentre in realtà ne aveva 25,9, e sembrava che lo stop all'obiettivo non funzionasse. Lo stop è sempre stato corretto (ogni gioco gira solo fino all'obiettivo + 6 min). Ora l'elenco mostra *ore all'avvio + tempo trascorso* (il numero di Steam vince solo se è più alto).
+- **Test:** 3 nuovi test (`test_live_hours.py`), 336 in totale.
+
 ## [3.2.0] – 2026-12-19
 
 ### Aggiunto – Spazio su disco e installazioni

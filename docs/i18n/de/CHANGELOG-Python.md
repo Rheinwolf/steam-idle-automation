@@ -4,6 +4,12 @@
 
 Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Release. Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [3.2.3] – 2026-12-19
+
+### Behoben – Stunden laufender Spiele zu hoch angezeigt
+- **Stunden laufender Spiele:** Während ein Spiel idlete, hat die Übersicht die ganze Laufzeit auf Steams Zahl draufgerechnet. Die Bibliothek wird aber alle paar Minuten neu geladen, und Steams Zahl enthält schon einen Teil des Laufs – der Lauf wurde also doppelt gezählt. Ein Spiel zeigte z. B. 30,8 / 26 Std., hatte in Wahrheit aber 25,9 Std., und es sah so aus, als würde der Ziel-Stopp nicht greifen. Der Stopp selbst war immer richtig (jedes Spiel läuft nur bis Ziel + 6 Min.). Jetzt zeigt die Liste *Stunden beim Start + gelaufene Zeit* (Steams Zahl gewinnt nur, wenn sie höher ist).
+- **Tests:** 3 neue Tests (`test_live_hours.py`), insgesamt 336.
+
 ## [3.2.0] – 2026-12-19
 
 ### Neu – Speicher und Installationen

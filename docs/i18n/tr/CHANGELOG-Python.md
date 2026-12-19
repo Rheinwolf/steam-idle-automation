@@ -4,6 +4,12 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [3.2.3] – 2026-12-19
+
+### Düzeltildi – Çalışan oyunların saatleri fazla gösteriliyordu
+- **Çalışan oyunların saatleri:** bir oyun idle edilirken genel bakış tüm çalışma süresini Steam'in sayısının üstüne ekliyordu. Ancak kütüphane birkaç dakikada bir yenileniyor ve Steam'in sayısı oturumun bir kısmını zaten içeriyor – oturum iki kez sayılıyordu. Bir oyun örneğin 30,8 / 26 sa gösterirken gerçekte 25,9 saatti ve hedefte durma çalışmıyor gibi görünüyordu. Durmanın kendisi hep doğruydu (her oyun yalnızca hedef + 6 dk'ya kadar çalışır). Artık liste *başlangıçtaki saat + geçen süre* gösteriyor (Steam'in sayısı yalnızca daha yüksekse kazanır).
+- **Testler:** 3 yeni test (`test_live_hours.py`), toplam 336.
+
 ## [3.2.0] – 2026-12-19
 
 ### Eklendi – Disk alanı ve kurulumlar

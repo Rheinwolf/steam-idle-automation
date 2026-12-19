@@ -4,6 +4,12 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [3.2.3] – 2026-12-19
+
+### Fixed – Hours of running games shown too high
+- **Hours of running games:** while a game was idling, the overview added the whole run time on top of Steam's number. But the library is refreshed every few minutes, and Steam's number already contains part of the run – so the run was counted twice. A game showed e.g. 30.8 / 26 h while it really had 25.9 h, and it looked as if the target stop did not work. The stop itself was always right (each game runs only until target + 6 min). Now the list shows *hours at start + time run* (Steam's number wins only when it is higher).
+- **Tests:** 3 new tests (`test_live_hours.py`), 336 in total.
+
 ## [3.2.0] – 2026-12-19
 
 ### Added – Disk space and installs
