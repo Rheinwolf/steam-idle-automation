@@ -1302,8 +1302,10 @@ def _interpret_claim_response(body: str, http_code: int = 200, final_url: str = 
 
     if http_code == 403:
         return CLAIM_AUTH_ERROR, "HTTP 403 (login required?)"
-    if http_code >= 500:
+    if http_code >= 500 and not purchase_result.extract_page_error(trimmed):
         return CLAIM_ERROR, f"HTTP {http_code} (Steam rejected – possible cooldown)"
+    # A 5xx page that carries Steam's own sentence falls through: the user sees what the
+    # website shows ("requires the base game …") instead of a bare status code.
 
     if trimmed:
         try:
@@ -1439,8 +1441,10 @@ def _claim_free_license_once(subid: int, session: SteamWebSession,
         st, det = _interpret_claim_response(err_body, exc.code)
         if st in (CLAIM_RATE_LIMITED, CLAIM_AUTH_ERROR, CLAIM_OWNED, CLAIM_SKIPPED):
             return st, det
-        if exc.code >= 500:
+        if exc.code >= 500 and det.startswith("Steam:"):
             return CLAIM_ERROR, det
+        # A bare HTTP 500 from the AJAX endpoint says nothing. The website's own form
+        # (/checkout/addfreelicense) renders Steam's sentence, so ask that once for the reason.
         primary_err = det
     except (urllib.error.URLError, TimeoutError, OSError) as exc:
         return CLAIM_OFFLINE, f"network error: {exc}"
@@ -1455,17 +1459,25 @@ def _claim_free_license_once(subid: int, session: SteamWebSession,
     try:
         with fetch(req2, timeout=20) as resp2:  # type: ignore[operator]
             text2 = resp2.read().decode("utf-8", errors="replace")
-            return _interpret_claim_response(
+            st2, det2 = _interpret_claim_response(
                 text2, getattr(resp2, "status", 200), str(getattr(resp2, "geturl", lambda: "")())
             )
+            if st2 == CLAIM_ERROR and not det2.startswith("Steam:") and primary_err.startswith("HTTP 5"):
+                return CLAIM_ERROR, primary_err
+            return st2, det2
     except urllib.error.HTTPError as exc:
         err_body2 = ""
         try:
             err_body2 = exc.read().decode("utf-8", errors="replace")
         except Exception:
             pass
-        return _interpret_claim_response(err_body2, exc.code)
+        st2, det2 = _interpret_claim_response(err_body2, exc.code)
+        if st2 == CLAIM_ERROR and not det2.startswith("Steam:") and primary_err.startswith("HTTP 5"):
+            return CLAIM_ERROR, primary_err  # neither endpoint gave a reason – keep the first answer
+        return st2, det2
     except (urllib.error.URLError, TimeoutError, OSError) as exc:
+        if primary_err.startswith("HTTP 5"):
+            return CLAIM_ERROR, primary_err
         return CLAIM_OFFLINE, f"network error: {exc}"
 
 
@@ -1742,6 +1754,7 @@ def claim_free_batch(
     window_minutes: float = STEAM_FREE_WINDOW_MINUTES,
     clock: Callable[[], float] = time.time,
     precheck: Optional[Callable[[FreeItem], Optional[tuple[str, str, bool]]]] = None,
+    postcheck: Optional[Callable[[FreeItem], Optional[tuple[str, str, bool]]]] = None,
     connectivity_fn: Callable[[], bool] = internet_available,
     on_offline: Optional[Callable[[bool, float], None]] = None,
     offline_first_interval: float = OFFLINE_POLL_FIRST,
@@ -1762,6 +1775,10 @@ def claim_free_batch(
       claimer pauses *before* Steam starts rejecting instead of guessing afterwards.
     * ``precheck(item)`` returns ``(category, reason, persist)`` for packages Steam would refuse
       anyway (base game missing, no store page, user filter); they are skipped without a claim.
+    * ``postcheck(item)`` (same answer shape) runs when Steam refuses a claim with a generic
+      error such as HTTP 500. Steam gives no reason then; if the store says the base game is
+      missing (DLC, soundtrack, community mod) the package is skipped for good instead of
+      being retried as a "possible cooldown" and never counts towards the cooldown guess.
     * A request that never reaches Steam (``CLAIM_OFFLINE``) is checked with ``connectivity_fn``:
       if the internet is down the claimer waits (``on_offline(True, seconds)`` once per second,
       ``on_offline(False, seconds)`` when it is back) and retries the *same* package. Outages
@@ -1797,6 +1814,27 @@ def claim_free_batch(
             persist()
         emit(item, CLAIM_SKIPPED, reason)
         log(f"Free Packages: ⏭ {item.display_name} – {reason}")
+        return True
+
+    def explained_by_postcheck(item: FreeItem, detail: str) -> bool:
+        """After a reason-less refusal (HTTP 500 …): is a missing base game the real cause?"""
+        if postcheck is None:
+            return False
+        try:
+            verdict = postcheck(item)
+        except Exception as exc:  # never break claiming
+            dlog_debug("free", f"postcheck failed for {item.display_name}: {exc}")
+            return False
+        if verdict is None:
+            return False
+        category, reason, keep = verdict
+        unrecord_rejected(item)
+        stats.skipped += 1
+        if keep:
+            history.record_skipped(item, reason, category=category)
+            persist()
+        emit(item, CLAIM_SKIPPED, reason)
+        log(f"Free Packages: ⏭ {item.display_name} – {reason} (Steam: {detail})")
         return True
 
     def record_rejected(item: FreeItem) -> None:
@@ -1938,6 +1976,8 @@ def claim_free_batch(
                 persist()
                 emit(cand, CLAIM_SKIPPED, p_detail)
                 continue
+            if explained_by_postcheck(cand, p_detail):
+                continue  # base game missing – not a cooldown sign
             # Generic CLAIM_ERROR (e.g. HTTP 500): restore cand immediately back to normal waiting rank
             # so it never stays stuck green/pinned at the top, and allow 1 second independent random pick!
             emit(cand, "waiting", "")
@@ -2188,6 +2228,10 @@ def claim_free_batch(
             return True
 
         # CLAIM_ERROR (HTTP 500, generic Steam failure, network error): do NOT bury immediately!
+        # First ask the store whether a missing base game explains it (Steam says no reason).
+        if explained_by_postcheck(item, detail):
+            sleep_coop(min(0.5, request_delay))
+            return True
         stats.errors += 1
         consecutive_errors += 1
         record_rejected(item)

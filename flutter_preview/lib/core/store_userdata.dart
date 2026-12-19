@@ -45,7 +45,12 @@ const kFilterPermanentFree = 'permanent_free';
 const kFilterDemo = 'demo';
 const kPreBaseGame = 'base_game';
 const kPreUnavailable = 'unavailable';
-const Set<String> kNeedsBaseGameTypes = {'dlc', 'music'};
+/// "mod" = community mods (e.g. "Turok 2: Rok Match"): `/api/appdetails` has no
+/// `fullgame` for them, the base game is only named on the store page.
+const Set<String> kNeedsBaseGameTypes = {'dlc', 'music', 'mod'};
+
+/// `StoreAppInfo.parent` for "store page read, it names no base game" (asked once, cached).
+const int kParentNone = -1;
 
 Set<int> _intSet(Object? raw) {
   final out = <int>{};
@@ -239,27 +244,106 @@ Future<StoreAppInfo?> fetchAppDetails(int appid) async {
   }
 }
 
+final RegExp _dlcBubbleRe =
+    RegExp(r'requires the base game\s*<a[^>]*?/app/(\d+)[^>]*>([^<]*)</a>', caseSensitive: false, dotAll: true);
+final RegExp _modBubbleRe = RegExp(
+    r'game_area_mod_bubble.{0,1500}?requires that you own\s*<a[^>]*?app(?:/|%2F)(\d+)[^>]*>([^<]*)</a>',
+    caseSensitive: false,
+    dotAll: true);
+
+String _unescapeHtml(String s) => s
+    .replaceAll('&amp;', '&')
+    .replaceAll('&quot;', '"')
+    .replaceAll('&#39;', "'")
+    .replaceAll('&apos;', "'")
+    .replaceAll('&lt;', '<')
+    .replaceAll('&gt;', '>');
+
+/// Base game named on a store page: `(appid, name)`; `(0, '')` when the page names none.
+/// Same as `parse_store_parent` in the Python app (DLC box and community-mod box).
+(int, String) parseStoreParent(String html) {
+  for (final rx in [_dlcBubbleRe, _modBubbleRe]) {
+    final m = rx.firstMatch(html);
+    if (m != null) {
+      final id = int.tryParse(m.group(1)!) ?? 0;
+      if (id > 0) return (id, _unescapeHtml(m.group(2)!).trim());
+    }
+  }
+  return (0, '');
+}
+
+/// Reads the base game from the English store page. `null` on network errors.
+Future<(int, String)?> fetchStoreParent(int appid) async {
+  final client = HttpClient()..connectionTimeout = const Duration(seconds: 10);
+  try {
+    final req = await client.getUrl(Uri.https('store.steampowered.com', '/app/$appid/', {'l': 'english'}));
+    req.headers.set(HttpHeaders.userAgentHeader, 'Mozilla/5.0 SteamIdleAutomation');
+    req.headers.set(HttpHeaders.cookieHeader, 'birthtime=0; lastagecheckage=1-0-1990; wants_mature_content=1');
+    final resp = await req.close().timeout(const Duration(seconds: 20));
+    final body = await resp.transform(utf8.decoder).join();
+    if (resp.statusCode != 200) return null;
+    return parseStoreParent(body);
+  } catch (_) {
+    return null;
+  } finally {
+    client.close(force: true);
+  }
+}
+
 /// `(category, reason)` when Steam would refuse this package anyway, else `null`.
+///
+/// * DLC / soundtracks: base game from `fullgame` in `/api/appdetails`.
+/// * Community mods (and DLC without `fullgame`): base game from the store page via
+///   [fetchParent] – asked once, then cached with the app details.
+/// * `/api/appdetails` is rate limited; when it answers nothing the store page is asked.
+///
+/// [after] words the reason for the check after Steam refused a claim (HTTP 500).
 /// Unknown answers (network error, no AppID) never block a claim.
 Future<(String, String)?> precheckReason(
   int appid,
   Set<int> ownedApps,
   AppDetailsCache cache,
-  Future<StoreAppInfo?> Function(int appid) fetch,
-) async {
+  Future<StoreAppInfo?> Function(int appid) fetch, {
+  Future<(int, String)?> Function(int appid)? fetchParent,
+  bool after = false,
+}) async {
   if (appid <= 0) return null;
+  final suffix = after ? 'nach Steam-Fehler geprüft' : 'vorab geprüft';
+  (String, String) baseGame(int id, String name) {
+    final shown = name.isNotEmpty ? name : 'App $id';
+    return (kPreBaseGame, 'Braucht das Basisspiel $shown (AppID $id) – $suffix');
+  }
+
   var info = cache.get(appid);
   if (info == null) {
     info = await fetch(appid);
-    if (info == null) return null;
+    if (info == null) {
+      final found = fetchParent == null ? null : await fetchParent(appid);
+      if (found != null && found.$1 > 0 && !ownedApps.contains(found.$1)) return baseGame(found.$1, found.$2);
+      return null;
+    }
     cache.put(appid, info);
   }
   if (!info.ok) {
-    return (kPreUnavailable, 'Keine Store-Seite für deinen Account (Regionssperre oder entfernt) – vorab geprüft');
+    return (kPreUnavailable, 'Keine Store-Seite für deinen Account (Regionssperre oder entfernt) – $suffix');
+  }
+  if (kNeedsBaseGameTypes.contains(info.type) && info.parent == 0 && fetchParent != null) {
+    final found = await fetchParent(appid);
+    if (found != null) {
+      info = StoreAppInfo(
+        ok: info.ok,
+        type: info.type,
+        parent: found.$1 > 0 ? found.$1 : kParentNone,
+        parentName: found.$1 > 0 ? found.$2 : '',
+        checkedAt: info.checkedAt,
+        isFree: info.isFree,
+        discount: info.discount,
+      );
+      cache.put(appid, info);
+    }
   }
   if (kNeedsBaseGameTypes.contains(info.type) && info.parent > 0 && !ownedApps.contains(info.parent)) {
-    final name = info.parentName.isNotEmpty ? info.parentName : 'App ${info.parent}';
-    return (kPreBaseGame, 'Braucht das Basisspiel $name (AppID ${info.parent}) – vorab geprüft');
+    return baseGame(info.parent, info.parentName);
   }
   return null;
 }

@@ -18,6 +18,7 @@ the ~30 activations per 90 minutes nor a round-trip to the claim endpoint.
 from __future__ import annotations
 
 import json
+import re
 import time
 import urllib.error
 import urllib.request
@@ -29,12 +30,18 @@ from .debug_log import dlog_debug
 
 USERDATA_URL = "https://store.steampowered.com/dynamicstore/userdata/"
 APPDETAILS_URL = "https://store.steampowered.com/api/appdetails?appids={appid}&l=english"
+STORE_PAGE_URL = "https://store.steampowered.com/app/{appid}/?l=english"
 USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) SteamIdleAutomation"
 APPDETAILS_TTL_SECONDS = 7 * 24 * 3600
 USERDATA_TTL_SECONDS = 15 * 60
 
 # Types whose packages Steam only hands out to owners of the base game.
-NEEDS_BASE_GAME_TYPES = frozenset({"dlc", "music"})
+# "mod" = community mods (e.g. "Turok 2: Rok Match"): /api/appdetails gives them no
+# ``fullgame`` field, the base game is only named on the store page.
+NEEDS_BASE_GAME_TYPES = frozenset({"dlc", "music", "mod"})
+
+# AppInfo.parent value for "store page read, it names no base game" (asked once, then cached).
+PARENT_NONE = -1
 
 FILTER_IGNORED = "ignored"
 FILTER_NOT_WISHLIST = "not_wishlist"
@@ -236,25 +243,90 @@ def fetch_appdetails(appid: int, opener: Callable[..., Any]) -> Optional[AppInfo
         return None
 
 
+_MOD_BUBBLE_RE = re.compile(
+    r'game_area_mod_bubble.{0,1500}?requires that you own\s*<a[^>]*?app(?:/|%2F)(\d+)[^>]*>([^<]*)</a>',
+    re.S | re.I)
+_DLC_BUBBLE_RE = re.compile(
+    r'requires the base game\s*<a[^>]*?/app/(\d+)[^>]*>([^<]*)</a>', re.S | re.I)
+
+
+def parse_store_parent(html: str) -> tuple[int, str]:
+    """Base game named on a store page: ``(appid, name)``; ``(0, "")`` when the page names none.
+
+    Two boxes exist: the DLC box ("This content requires the base game <a …/app/N/>Name</a>")
+    and the community-mod box ("This community-made mod requires that you own <a …>Name</a>",
+    with the link wrapped in Steam's linkfilter, so the AppID is URL-encoded as ``app%2FN``).
+    """
+    import html as _html
+    for rx in (_DLC_BUBBLE_RE, _MOD_BUBBLE_RE):
+        m = rx.search(html or "")
+        if m:
+            try:
+                return int(m.group(1)), _html.unescape(m.group(2)).strip()
+            except ValueError:
+                continue
+    return 0, ""
+
+
+def fetch_store_parent(appid: int, opener: Callable[..., Any]) -> Optional[tuple[int, str]]:
+    """Read the base game from the store page. ``None`` on network errors (never blocks a claim)."""
+    req = urllib.request.Request(
+        STORE_PAGE_URL.format(appid=appid),
+        headers={"User-Agent": USER_AGENT, "Accept": "text/html",
+                 "Cookie": "birthtime=0; lastagecheckage=1-0-1990; wants_mature_content=1"},
+    )
+    try:
+        with opener(req, timeout=20) as resp:
+            body = resp.read().decode("utf-8", errors="replace")
+    except (urllib.error.URLError, TimeoutError, OSError, ValueError) as exc:
+        dlog_debug("free", f"store page {appid}: {exc}")
+        return None
+    return parse_store_parent(body)
+
+
 def precheck_reason(appid: Optional[int], owned_apps: set[int], cache: AppDetailsCache,
-                    fetch: Callable[[int], Optional[AppInfo]]) -> Optional[tuple[str, str]]:
+                    fetch: Callable[[int], Optional[AppInfo]],
+                    fetch_parent: Optional[Callable[[int], Optional[tuple[int, str]]]] = None,
+                    *, when: str = "before") -> Optional[tuple[str, str]]:
     """``(category, reason)`` when Steam would refuse this package anyway, else ``None``.
 
+    * DLC / soundtracks: base game from ``fullgame`` in ``/api/appdetails``.
+    * Community mods (and DLC without ``fullgame``): base game from the store page via
+      ``fetch_parent`` – asked once, the answer is cached with the app details.
+    * The base game may itself be a DLC (``X3: Farnham's Legacy`` → ``X3: Albion Prelude`` →
+      ``X3: Terran Conflict``); it only counts as present when the account owns it.
+
+    ``when="after"`` words the reason for the check that runs after Steam refused a claim.
     Unknown answers (network error, no AppID) never block a claim.
     """
     if appid is None:
         return None
+    suffix = "checked before claiming" if when == "before" else "Steam refused the claim"
     info = cache.get(appid)
     if info is None:
         info = fetch(appid)
         if info is None:
+            # /api/appdetails is rate limited (about 200 calls per 5 minutes) and then answers
+            # nothing. The store page is a different endpoint: its DLC / mod box still names
+            # the base game, so a DLC no longer slips through just because appdetails was busy.
+            found = fetch_parent(appid) if fetch_parent is not None else None
+            if found is not None and found[0] > 0 and found[0] not in owned_apps:
+                name = found[1] or f"App {found[0]}"
+                return PRE_BASE_GAME, f"needs the base game {name} (AppID {found[0]}) – {suffix}"
             return None
         cache.put(appid, info)
     if not info.ok:
-        return PRE_UNAVAILABLE, "no store page for your account (region lock or removed) – checked before claiming"
-    if info.type in NEEDS_BASE_GAME_TYPES and info.parent and info.parent not in owned_apps:
+        return PRE_UNAVAILABLE, f"no store page for your account (region lock or removed) – {suffix}"
+    if info.type in NEEDS_BASE_GAME_TYPES and info.parent == 0 and fetch_parent is not None:
+        found = fetch_parent(appid)
+        if found is not None:
+            parent, parent_name = found
+            info.parent = parent if parent > 0 else PARENT_NONE
+            info.parent_name = parent_name if parent > 0 else ""
+            cache.put(appid, info)
+    if info.type in NEEDS_BASE_GAME_TYPES and info.parent > 0 and info.parent not in owned_apps:
         name = info.parent_name or f"App {info.parent}"
-        return PRE_BASE_GAME, f"needs the base game {name} (AppID {info.parent}) – checked before claiming"
+        return PRE_BASE_GAME, f"needs the base game {name} (AppID {info.parent}) – {suffix}"
     return None
 
 

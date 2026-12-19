@@ -704,7 +704,9 @@ class FreePackagesService {
     if (statusCode == 403) {
       return ClaimOutcome('auth_error', 'HTTP 403 (Login nötig?)', resolvedSubId: subid);
     }
-    if (statusCode >= 500) {
+    // A 5xx page that carries Steam's own sentence falls through to the text check below,
+    // so the note column shows what the website says instead of a bare status code.
+    if (statusCode >= 500 && extractPageError(trimmed).isEmpty) {
       return ClaimOutcome('rate_limited', 'HTTP $statusCode (Steam lehnt ab – evtl. Limit)', resolvedSubId: subid);
     }
     return _fromText(trimmed, statusCode, subid, shownText: extractPageError(trimmed));
