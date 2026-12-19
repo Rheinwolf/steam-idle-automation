@@ -1014,7 +1014,7 @@ class _PreviewShellState extends State<PreviewShell>
                     : () async {
                         busy.value = true;
                         try {
-                          final path = await AppUpdater.download(setup.$2, setup.$1, onProgress: (done, total) {
+                          final path = await AppUpdater.download(setup.$2, setup.$1, sha256: info.digests[setup.$1] ?? '', onProgress: (done, total) {
                             status.value = total > 0
                                 ? tr('Setup wird geladen… {0} %', [done * 100 ~/ total])
                                 : tr('Setup wird geladen…');

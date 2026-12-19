@@ -19,6 +19,13 @@ Les deux programmes partagent un même numéro de version et sont publiés ensem
 - **Wiki :** accueil, installation et FAQ en 17 langues ; les pages sont dans `docs/wiki/` et sont copiées automatiquement dans le wiki GitHub à chaque push.
 - **Rien ne change dans le programme lui-même.**
 
+## [3.2.8] – 2026-12-19
+
+### Sécurité – Mises à jour et télécommande plus sûres
+- **Mises à jour vérifiées :** le système de mise à jour intégré ne télécharge plus que depuis GitHub en HTTPS, vérifie la somme de contrôle SHA-256 publiée par GitHub pour chaque fichier et refuse un fichier qui ne correspond pas – avant que le Setup ne démarre avec les droits administrateur. Les téléchargements vont dans un dossier temporaire neuf et privé, et un nom de fichier ne peut plus pointer en dehors.
+- **Télécommande mobile :** les réponses d'erreur ne contiennent plus de texte d'erreur interne (il pouvait révéler des noms de dossiers du PC), et la liste des tentatives de code erronées est limitée pour que de nombreuses adresses ne remplissent pas la mémoire.
+- **Tests :** 2 nouveaux tests pour le téléchargement des mises à jour (hôtes étrangers, noms de fichier dangereux, sommes de contrôle).
+
 ## [3.2.7] – 2026-12-19
 
 ### Ajouté – Objectif d'idle « prix par heure »

@@ -4,6 +4,11 @@
 
 Telefon uygulaması PC programlarıyla aynı sürüm numarasını taşır ve her sürüm için yeniden derlenir. Burada olmayan bir sürüm uygulamada değişiklik içermez.
 
+## [3.2.8] – 2026-12-19
+
+### Güvenlik – iPhone ağ koruması
+- **iPhone:** uygulama artık Apple'ın ağ korumasını (App Transport Security) tüm adresler için kapatmıyor. Yalnızca ev ağına izin veriliyor, uygulamanın ihtiyacı da bu kadar; PC bağlantısı hâlâ parmak iziyle doğrulanıyor.
+
 ## [3.2.1] – 2026-12-19
 
 ### Güvenlik – Şifreli bağlantı

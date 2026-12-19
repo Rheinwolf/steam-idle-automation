@@ -127,8 +127,9 @@ class HttpsServerTests(unittest.TestCase):
     def _get(self, path, token=None):
         """Like the phone: accept the self-made certificate only if its fingerprint is the pinned one."""
         ctx = ssl.create_default_context()
+        ctx.minimum_version = ssl.TLSVersion.TLSv1_2
         ctx.check_hostname = False
-        ctx.verify_mode = ssl.CERT_NONE
+        ctx.verify_mode = ssl.CERT_NONE  # the test checks the pinned fingerprint itself
         with socket.create_connection(("127.0.0.1", self.port), timeout=10) as raw:
             with ctx.wrap_socket(raw, server_hostname="127.0.0.1") as sock:
                 fp = hashlib.sha256(sock.getpeercert(binary_form=True)).hexdigest()

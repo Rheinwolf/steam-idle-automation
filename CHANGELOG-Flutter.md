@@ -19,6 +19,13 @@ Both programs share one version number and come in the same release. A version t
 - **Wiki:** home page, installation and FAQ in 17 languages; the pages live in `docs/wiki/` and are copied into the GitHub wiki automatically on every push.
 - **Nothing changes in the program itself.**
 
+## [3.2.8] – 2026-12-19
+
+### Security – Safer updates and phone remote
+- **Verified updates:** the built-in updater only downloads from GitHub over HTTPS, checks the SHA-256 checksum GitHub publishes for every release file and refuses a file that does not match – before the Setup starts with admin rights. Downloads now go into a fresh private temp folder, and a file name can no longer point outside it.
+- **Phone remote:** error answers no longer contain internal error text (it could reveal folder names on the PC), and the list of wrong-code attempts is capped so many guessing addresses cannot fill the memory.
+- **Tests:** 2 new tests for the update download (foreign hosts, unsafe file names, checksums).
+
 ## [3.2.7] – 2026-12-19
 
 ### Added – Idle target "price per hour"

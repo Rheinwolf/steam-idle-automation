@@ -88,7 +88,7 @@ def cloud_dir(steam: Path, account: int) -> Path:
 
 
 def own_id(name: str) -> str:
-    return OWN_ID_PREFIX + hashlib.sha1(name.encode("utf-8")).hexdigest()[:10]
+    return OWN_ID_PREFIX + hashlib.sha1(name.encode("utf-8"), usedforsecurity=False).hexdigest()[:10]
 
 
 def is_own(cid: str) -> bool:

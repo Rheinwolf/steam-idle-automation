@@ -19,6 +19,13 @@ Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. We
 - **Wiki:** strona główna, instalacja i FAQ w 17 językach; strony leżą w `docs/wiki/` i przy każdym pushu są automatycznie kopiowane do wiki GitHub.
 - **W samym programie nic się nie zmienia.**
 
+## [3.2.8] – 2026-12-19
+
+### Bezpieczeństwo – Bezpieczniejsze aktualizacje i pilot w telefonie
+- **Sprawdzane aktualizacje:** wbudowany aktualizator pobiera już tylko z GitHuba przez HTTPS, sprawdza sumę SHA-256 publikowaną przez GitHub dla każdego pliku i odrzuca plik, który się nie zgadza – zanim instalator uruchomi się z prawami administratora. Pobrane pliki trafiają do nowego, prywatnego folderu tymczasowego, a nazwa pliku nie może już wskazywać poza niego.
+- **Pilot w telefonie:** odpowiedzi z błędem nie zawierają już wewnętrznego tekstu błędu (mógł zdradzać nazwy folderów na PC), a lista błędnych prób kodu jest ograniczona, by wiele zgadujących adresów nie zapełniło pamięci.
+- **Testy:** 2 nowe testy pobierania aktualizacji (obce serwery, niebezpieczne nazwy plików, sumy kontrolne).
+
 ## [3.2.7] – 2026-12-19
 
 ### Dodano – Cel idlowania „cena za godzinę”

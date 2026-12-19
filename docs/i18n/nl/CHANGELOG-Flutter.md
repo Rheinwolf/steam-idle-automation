@@ -19,6 +19,13 @@ Beide programma's delen één versienummer en verschijnen in dezelfde release. E
 - **Wiki:** startpagina, installatie en FAQ in 17 talen; de pagina's staan in `docs/wiki/` en worden bij elke push automatisch naar de GitHub-wiki gekopieerd.
 - **Aan het programma zelf verandert niets.**
 
+## [3.2.8] – 2026-12-19
+
+### Beveiliging – Veiligere updates en telefoonbediening
+- **Gecontroleerde updates:** de ingebouwde updater downloadt alleen nog via HTTPS van GitHub, controleert de SHA-256-controlesom die GitHub voor elk bestand publiceert en weigert een bestand dat niet klopt – voordat de Setup met beheerdersrechten start. Downloads komen nu in een nieuwe, eigen tijdelijke map en een bestandsnaam kan er niet meer buiten wijzen.
+- **Telefoonbediening:** foutantwoorden bevatten geen interne fouttekst meer (die kon mapnamen op de pc verraden) en de lijst met foute codepogingen is begrensd, zodat veel radende adressen het geheugen niet vullen.
+- **Tests:** 2 nieuwe tests voor het downloaden van updates (vreemde servers, onveilige bestandsnamen, controlesommen).
+
 ## [3.2.7] – 2026-12-19
 
 ### Toegevoegd – Idle-doel "prijs per uur"
