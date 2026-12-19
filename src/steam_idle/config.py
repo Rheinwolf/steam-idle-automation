@@ -357,6 +357,7 @@ class Settings:
     cards_check_minutes: int = 20          # card farming: look at the badges page every N minutes
     pause_when_playing: bool = True        # #16: stop idling while you play a game yourself
     pause_ignore: list[int] = field(default_factory=list)  # extra AppIDs that do not count as "playing"
+    steam_library: str = "auto"     # "auto" = a game's steam_api64.dll, else Steam's own steamclient64.dll; "steamclient" = always Steam's own
     free_batch_size: int = 0        # 0 = run continuously until Steam's activation limit; 1–50 = pause/pipeline checkpoint
     free_cooldown_minutes: int = 91
     # Own activation counter (rolling window). New installs: 30 per 90 minutes (Steam's real limit).
@@ -472,6 +473,7 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     settings.cards_parallel = max(1, min(int(settings.cards_parallel), 32))
     settings.cards_check_minutes = max(5, min(int(settings.cards_check_minutes), 120))
     settings.pause_when_playing = bool(settings.pause_when_playing)
+    settings.steam_library = settings.steam_library if settings.steam_library in ("auto", "steamclient") else "auto"
     try:
         settings.pause_ignore = sorted({int(x) for x in settings.pause_ignore if int(x) > 0})
     except (TypeError, ValueError):

@@ -4,6 +4,13 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [3.1.7] – 2026-12-19
+
+### Eklendi – Steam'in kendi steamclient64.dll'i
+- **Steam'in kendi kütüphanesi:** uygulama artık bir oyunun `steam_api64.dll` dosyasının yanı sıra Steam istemcisinin kendi `steamclient64.dll` dosyası üzerinden de Steam ile konuşabiliyor (Steam Achievement Manager gibi). Her zaman Steam sürümünle uyumludur ve hiç kurulu oyun gerektirmez.
+- *Otomatik* (varsayılan) bir oyunun `steam_api64.dll` dosyasını kullanmaya devam eder, yalnızca hiçbiri bulunamazsa Steam'in kendi kütüphanesine geçer. *Her zaman Steam'inki* (Ayarlar) onu her seferinde kullanır.
+- **Testler:** 8 yeni test (`test_steamclient.py`), toplam 310.
+
 ## [3.1.6] – 2026-12-19
 
 ### Eklendi – Kendin oynarken duraklat
