@@ -1,0 +1,15 @@
+# Support
+
+> 🌍 **Translations:** [Deutsch](docs/i18n/de/SUPPORT.md) · [Français](docs/i18n/fr/SUPPORT.md) · [Español](docs/i18n/es/SUPPORT.md) · [Italiano](docs/i18n/it/SUPPORT.md) · [Português (BR)](docs/i18n/pt-BR/SUPPORT.md) · [Nederlands](docs/i18n/nl/SUPPORT.md) · [Polski](docs/i18n/pl/SUPPORT.md) · [Русский](docs/i18n/ru/SUPPORT.md) · [Українська](docs/i18n/uk/SUPPORT.md) · [Türkçe](docs/i18n/tr/SUPPORT.md) · [日本語](docs/i18n/ja/SUPPORT.md) · [简体中文](docs/i18n/zh-CN/SUPPORT.md) · [繁體中文](docs/i18n/zh-TW/SUPPORT.md) · [한국어](docs/i18n/ko/SUPPORT.md) · [العربية](docs/i18n/ar/SUPPORT.md) · [हिन्दी](docs/i18n/hi/SUPPORT.md)
+
+## Where to get help
+- **Instructions:** start with the [README](README.md) – it explains installation, the first start and every feature.
+- **Questions and problems:** open an [issue](https://github.com/Rheinwolf/steam-idle-automation/issues/new/choose).
+- **Security problems:** please report them privately, see [SECURITY.md](SECURITY.md).
+
+## Before you ask
+- Update to the latest release.
+- Look at `steam_idle.log` in `Documents/Steam Idle Automation`.
+- Remove API keys, cookies and passwords before you share a log or screenshot.
+
+This is a hobby project without guaranteed support times, but every issue gets read.

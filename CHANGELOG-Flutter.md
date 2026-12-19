@@ -4,6 +4,14 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [3.3.0] – 2026-12-19
+
+### Docs – Community standards and wiki
+- **Community files:** new Code of Conduct, contributing guide, security policy (how to report a vulnerability privately), accessibility statement and support page – all in 17 languages.
+- **GitHub templates:** forms for bug reports and feature requests, a link for private security reports and a pull request checklist.
+- **Wiki:** home page, installation and FAQ in 17 languages; the pages live in `docs/wiki/` and are copied into the GitHub wiki automatically on every push.
+- **Nothing changes in the program itself.**
+
 ## [3.2.9] – 2026-12-19
 
 ### Added – Statistics dashboard

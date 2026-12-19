@@ -1,0 +1,17 @@
+# सहायता
+
+> 🌍 [English](../../../SUPPORT.md) · [Deutsch](../de/SUPPORT.md) · [Français](../fr/SUPPORT.md) · [Español](../es/SUPPORT.md) · [Italiano](../it/SUPPORT.md) · [Português (BR)](../pt-BR/SUPPORT.md) · [Nederlands](../nl/SUPPORT.md) · [Polski](../pl/SUPPORT.md) · [Русский](../ru/SUPPORT.md) · [Українська](../uk/SUPPORT.md) · [Türkçe](../tr/SUPPORT.md) · [日本語](../ja/SUPPORT.md) · [简体中文](../zh-CN/SUPPORT.md) · [繁體中文](../zh-TW/SUPPORT.md) · [한국어](../ko/SUPPORT.md) · [العربية](../ar/SUPPORT.md) · **हिन्दी**
+
+> ℹ️ यह एक अनुवाद है। अंग्रेज़ी संस्करण ही मान्य है।
+
+## मदद कहाँ मिलेगी
+- **निर्देश:** [README](README.md) से शुरू करें – इसमें इंस्टॉलेशन, पहली शुरुआत और सभी फ़ीचर समझाए गए हैं।
+- **सवाल और समस्याएँ:** एक [issue](https://github.com/Rheinwolf/steam-idle-automation/issues/new/choose) खोलें।
+- **सुरक्षा समस्याएँ:** कृपया निजी रूप से रिपोर्ट करें, देखें [SECURITY.md](SECURITY.md)।
+
+## पूछने से पहले
+- नवीनतम रिलीज़ पर अपडेट करें।
+- `Documents/Steam Idle Automation` में `steam_idle.log` देखें।
+- लॉग या स्क्रीनशॉट साझा करने से पहले API कुंजियाँ, कुकीज़ और पासवर्ड हटा दें।
+
+यह एक शौकिया प्रोजेक्ट है जिसमें जवाब का समय तय नहीं है, लेकिन हर issue पढ़ा जाता है।

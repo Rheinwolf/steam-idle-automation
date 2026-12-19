@@ -4,6 +4,14 @@
 
 Ambos programas comparten un mismo número de versión y se publican juntos. Una versión que falta aquí no contiene cambios en este programa.
 
+## [3.3.0] – 2026-12-19
+
+### Documentación – Estándares de comunidad y wiki
+- **Archivos de comunidad:** nuevo código de conducta, guía para contribuir, política de seguridad (cómo informar de una vulnerabilidad en privado), declaración de accesibilidad y página de soporte, todos en 17 idiomas.
+- **Plantillas de GitHub:** formularios para errores y peticiones de funciones, un enlace para informes de seguridad privados y una lista de comprobación para pull requests.
+- **Wiki:** inicio, instalación y preguntas frecuentes en 17 idiomas; las páginas están en `docs/wiki/` y se copian automáticamente al wiki de GitHub en cada push.
+- **El programa en sí no cambia.**
+
 ## [3.2.9] – 2026-12-19
 
 ### Añadido – Panel de estadísticas

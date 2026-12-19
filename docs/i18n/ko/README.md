@@ -120,6 +120,10 @@ Steam Idle Automation은 따로 또는 나란히 설치·사용·업데이트할
 | 0.26.1 | **연속 3+ 차단 패키지 클러스터 대응 전체 목록 무작위 검증:** 3회 연속 `HTTP 500` 후 쿨다운 진입 전 전체 목록에서 최대 2개의 새 무작위 패키지 검증(10+ 연속 차단 게임도 멈추지 않고 자동 스킵, 쿨다운 프로브도 무작위) | ✅ |
 | 1.0.0 | 마무리 작업 및 전체 설명서 | ✅ |
 
+## 커뮤니티
+
+[행동 강령](CODE_OF_CONDUCT.md) · [기여 안내](CONTRIBUTING.md) · [보안 정책](SECURITY.md) · [접근성](ACCESSIBILITY.md) · [지원](SUPPORT.md) · [위키](https://github.com/Rheinwolf/steam-idle-automation/wiki/ko-Home)
+
 ## 면책 조항
 
 이 프로젝트는 **본인의** Steam 계정에서만 사용하도록 만들어졌습니다. 플레이 시간 방치 누적과 도전 과제 달성 처리는 Steam 구독자 계약의 취지와 개별 게임의 규칙에 어긋날 수 있습니다. 안티치트 보호가 있는 게임에서는 절대 사용하지 마세요. 사용에 따른 책임은 본인에게 있습니다. 이 프로젝트는 Valve Corporation과 관련이 없습니다. Steam 및 Steam 로고는 Valve Corporation의 상표입니다.
