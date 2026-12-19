@@ -1,12 +1,47 @@
 # Steam Idle Automation – الويكي
 
-يجمع Steam Idle Automation وقت اللعب ويفتح الإنجازات (اختياري، معطّل افتراضيًا) ويحصل على الحزم المجانية لمكتبة Steam **الخاصة بك** – دون تشغيل الألعاب الحقيقية. يأتي ببرنامجين لسطح المكتب (Python/Tkinter وFlutter/Dart) وتطبيق للهاتف.
+> 🌍 **اللغات:** [English](Home) · [Deutsch](de-Home) · [Français](fr-Home) · [Español](es-Home) · [Italiano](it-Home) · [Português (BR)](pt-BR-Home) · [Nederlands](nl-Home) · [Polski](pl-Home) · [Русский](ru-Home) · [Українська](uk-Home) · [Türkçe](tr-Home) · [日本語](ja-Home) · [简体中文](zh-CN-Home) · [繁體中文](zh-TW-Home) · [한국어](ko-Home) · **العربية** · [हिन्दी](hi-Home)
 
-## الصفحات
-- [التثبيت والتشغيل الأول](ar-Installation)
-- [الأسئلة الشائعة](ar-FAQ)
+يمرّ Steam Idle Automation على مكتبة Steam **الخاصة بك**: يجمع ساعات اللعب، ويفتح الإنجازات إن أردت، ويحصل على حزم Steam المجانية، ويجمع بطاقات التداول – دون تشغيل الألعاب الحقيقية. كل ما يراه Steam هو عملية مساعدة صغيرة وغير مرئية «تؤدي دور» اللعبة.
+
+تخيّل بديلًا مهذبًا: يجلس في مقعد اللعبة كي تستمر الساعة في الدوران، لكنه لا يلمس اللعبة نفسها أبدًا.
+
+## أي صفحة أحتاج؟
+
+| أريد أن … | الصفحة |
+|---|---|
+| أنزّل البرنامج وأثبّته | [التثبيت](ar-Installation) |
+| أشغّله لأول مرة | [البداية](ar-Getting-Started) |
+| أجمع ساعات اللعب | [وقت اللعب](ar-Playtime) |
+| أفتح الإنجازات | [الإنجازات](ar-Achievements) |
+| أحصل على ألعاب وتراخيص مجانية | [Free Packages](ar-Free-Packages) |
+| أستخدم البطاقات وقائمة الرغبات والمفاتيح وحفظ الألعاب ومساحة القرص … | [أدوات إضافية](ar-Extra-Tools) |
+| أتحكم في الحاسوب من الهاتف | [التحكم من الهاتف](ar-Phone-Remote) |
+| أبحث عن إعداد واحد | [مرجع الإعدادات](ar-Settings-Reference) |
+| أعرف الملفات التي يكتبها البرنامج | [البيانات والخصوصية](ar-Data-and-Privacy) |
+| أحل مشكلة | [الأسئلة الشائعة وحل المشكلات](ar-FAQ) |
+| أبني الشيفرة أو أعدّلها | [دليل المطوّر](ar-Developer-Guide) |
+
+## برنامجان، إصدار واحد
+
+| | 🐍 Python/Tkinter | 🎯 Flutter/Dart |
+|---|---|---|
+| الأنظمة | Windows وmacOS (Apple Silicon) وLinux (x86_64 وarm64) | Windows |
+| الشكل | كلاسيكي وخفيف | عصري، 3 سمات |
+| الميزات | متطابقة – يُحافَظ على البرنامجين بالمستوى نفسه | متطابقة |
+
+يحتوي كل إصدار على البرنامجين برقم إصدار مشترك، ويتشاركان الإعدادات والتقدّم (`المستندات/Steam Idle Automation`). كما يتضمن كل إصدار تطبيقًا لـ Android وiPhone.
+
+## مهم
+
+- لحساب Steam **الخاص بك** فقط.
+- لا تشغّل أبدًا ألعابًا بها حماية من الغش (CS2 وDota 2 وPUBG وRust …). هي في قائمة الاستبعاد افتراضيًا.
+- الإنجازات **معطّلة** افتراضيًا.
+- لا يحتاج البرنامج أبدًا إلى كلمة مرور Steam.
 
 ## المزيد
 - [README](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/i18n/ar/README.md) – كل الميزات بالتفصيل
 - [التنزيلات (أحدث إصدار)](https://github.com/Rheinwolf/steam-idle-automation/releases/latest)
 - [مدونة السلوك](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/i18n/ar/CODE_OF_CONDUCT.md) · [المساهمة](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/i18n/ar/CONTRIBUTING.md) · [سياسة الأمان](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/i18n/ar/SECURITY.md) · [إمكانية الوصول](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/i18n/ar/ACCESSIBILITY.md) · [الدعم](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/i18n/ar/SUPPORT.md)
+
+*هذا الويكي محفوظ في المستودع داخل `docs/wiki/` ويُنشر تلقائيًا مع كل تغيير. الإصدار الحالي: انظر [Releases](https://github.com/Rheinwolf/steam-idle-automation/releases).*
