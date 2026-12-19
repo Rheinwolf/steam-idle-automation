@@ -259,6 +259,39 @@ jobs:
           }
           Write-Host "OK: single Setups update in place."
 
+      - name: Update closes the running program and keeps/removes the desktop shortcut
+        shell: pwsh
+        run: |
+          $root = "HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall"
+          $desk = [Environment]::GetFolderPath("Desktop")
+          $pyLnk = Join-Path $desk "Steam Idle Automation (Python-Tkinter).lnk"
+          $flLnk = Join-Path $desk "Steam Idle Automation (Flutter-Dart).lnk"
+          if (-not (Test-Path $pyLnk) -or -not (Test-Path $flLnk)) { throw "combo Setup did not create both desktop shortcuts" }
+          # 1) A "running program" in the Flutter folder: a copy of ping.exe
+          #    under the program's name, busy for ten minutes.
+          $fl = (Get-ItemProperty "$root\{7E84A2F3-4C19-4C87-A923-9E2E5F3D7A01}_is1").InstallLocation
+          $exe = Join-Path $fl "steam_idle_preview.exe"
+          Copy-Item "$env:WINDIR\System32\PING.EXE" $exe -Force
+          $running = Start-Process $exe -ArgumentList '-n','600','127.0.0.1' -PassThru -WindowStyle Hidden
+          Start-Sleep 2
+          if ($running.HasExited) { throw "stand-in program did not start" }
+          $p = Start-Process "dist\SteamIdleAutomation-v0.0.1-Flutter-Dart-Setup.exe" -Wait -PassThru `
+            -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES',"/LOG=$env:RUNNER_TEMP\close.log"
+          Select-String -Path "$env:RUNNER_TEMP\close.log" -Pattern "Running-program check|taskkill" | ForEach-Object { $_.Line }
+          if ($p.ExitCode) { throw "Flutter Setup (update while running) exit code $($p.ExitCode)" }
+          $running.Refresh()
+          if (-not $running.HasExited) { throw "the running program was not closed" }
+          Write-Host "OK: running program closed before the update."
+          # 2) A silent update without task options keeps the shortcut ...
+          if (-not (Test-Path $flLnk)) { throw "Flutter desktop shortcut lost during update" }
+          # ... and unticking the desktop task removes it.
+          $p = Start-Process "dist\SteamIdleAutomation-v0.0.1-Python-Tkinter-Setup.exe" -Wait -PassThru `
+            -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/MERGETASKS="!desktopicon"'
+          if ($p.ExitCode) { throw "Python Setup (remove shortcut) exit code $($p.ExitCode)" }
+          if (Test-Path $pyLnk) { throw "Python desktop shortcut was not removed" }
+          if (-not (Test-Path $flLnk)) { throw "Flutter desktop shortcut must stay" }
+          Write-Host "OK: desktop shortcut kept when ticked, removed when unticked."
+
   portable-builds:
     name: Portable build (${{ matrix.label }})
     runs-on: ${{ matrix.os }}

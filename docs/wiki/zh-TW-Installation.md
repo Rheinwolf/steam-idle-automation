@@ -20,7 +20,8 @@
 
 ## 2. 安裝
 
-- **Windows Setup：** 雙擊，確認 Windows 的提示（UAC），一路點*下一步*直到*完成*。以後執行更新的 Setup 只會更新程式——會跳過許可、資料夾和快捷方式頁面。
+- **Windows 安裝程式：** 按兩下，確認 Windows 的提問（UAC），一直點選 *下一步* 直到 *完成*。之後執行較新的安裝程式會直接更新程式：略過授權和資料夾頁面，只顯示 *保留桌面捷徑*（如果捷徑現在在桌面上則已勾選——取消勾選即刪除）。如果程式正在執行，安裝程式會先詢問並將其關閉（先溫和，6 秒後強制）。
+- **Design Alpha（測試）：** `…-Setup-Design-Alpha.exe` 是採用全新深色外觀的同一安裝程式（背景圖、歡迎頁、動畫）。安裝的程式完全相同。
 - **Windows Portable：** 雙擊 `.exe`。SmartScreen 可能會警告（「未知釋出者」）——*更多資訊 → 仍要執行*。
 - **macOS：** 開啟 `.dmg`，把應用拖進*應用程式*。首次啟動：右鍵 → **開啟**（應用未經 Apple 簽名）。或在終端中：`xattr -cr /Applications/SteamIdleAutomation.app`。
 - **Linux .deb：** `sudo apt install ./SteamIdleAutomation-….deb`
