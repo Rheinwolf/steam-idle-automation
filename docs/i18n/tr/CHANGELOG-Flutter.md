@@ -4,14 +4,36 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
-## [3.1.0] – 2026-12-19
+## [3.1.3] – 2026-12-19
 
 ### Güvenlik – Şifreli telefon kumandası
 - **PC'nin kendi sertifikasıyla HTTPS:** telefon kumandası artık şifreli (TLS) çalışıyor. Program ilk açılışta kendi sertifikasını oluşturur; iki program da aynısını kullanır (`config.json` yanında `remote_tls_cert.pem`).
 - **Pinning:** QR kod sertifikanın parmak izini taşır. Uygulama yalnızca o sertifikayı kabul eder; aynı Wi-Fi'deki kimse dinleyemez veya PC'niz gibi davranamaz. *Ayarlar → Telefon kumandası* parmak izini gösterir.
 - **Yeni sertifika – siz seçin:** *asla*, *her açılışta* (varsayılan) veya *her X günde/haftada*. Eşleşmiş telefonlar yenisini QR koddaki bir sırla güvenceye alınmış olarak kendiliğinden devralır – yeniden taramaya gerek yok.
 - **Tarayıcı:** web kumandası her sertifika için bir kez uyarır (kendinden imzalı); bu beklenen bir durum. Şifreleme kapatılabilir.
-- **Testler:** 8 yeni test, toplam 100.
+- **Testler:** 8 yeni test, toplam 108.
+
+## [3.1.2] – 2026-12-19
+
+### Eklendi – Süreli ücretsiz kampanyalar için bekçi
+- **Bekçi:** Free Packages sekmesindeki yeni bir satır, birkaç saatte bir (ne sıklıkla olacağını sen seçersin, 0 = kapalı) Steam Store'a hangi ücretli oyunların şu anda %100 indirimde – sonsuza dek ücretsiz – olduğunu sorar ve uygulama açıkken yenilerini kendiliğinden alır. Free-to-play oyunlar dışarıda kalır.
+- Etkinleştirme sınırına uyar, zaten sahip olduğun, aldığın veya atladığın oyunları atlar ve otomatik alma kapalıysa ya da giriş yapmadıysan yalnızca bulduklarını bildirir. *Şimdi kontrol et* onu hemen çalıştırır; satır bir sonraki ve son kontrolü gösterir. Varsayılan olarak kapalı; iki uygulama da free_watch.json dosyasını paylaşır.
+- **Testler:** 5 yeni test (`free_watch_test.dart`), toplam 100.
+
+## [3.1.1] – 2026-12-19
+
+### Eklendi – Başarımları doğal açma
+- **Doğal aç:** ayarlardaki yeni bir anahtar önce en yaygın başarımları açar – dünyada kaç oyuncunun sahip olduğuna göre sıralanır – böylece profilin oyunun iç sırasıyla değil, gerçek bir oyuncununki gibi dolar.
+- **Rastgele aralar:** *Gecikme*nin yanında artık bir *en fazla* alanı var. Gecikmeden büyükse, iki başarım arasındaki her ara bu ikisi arasında rastgele bir süre olur (ör. 5–30 dakika). Önizleme ve onay bunu belirtir. İkisi de varsayılan olarak kapalı; eski davranış aynı kalır.
+- **Testler:** 1 yeni test (`achievement_view_test.dart`), toplam 95.
+
+## [3.1.0] – 2026-12-19
+
+### Eklendi – Oyun başına başarım görünümü (tek tek başarımları açma veya yeniden kilitleme)
+- **Bir oyuna sağ tık → Başarımları göster:** bir pencere o oyunun tüm başarımlarını durumu, açıklaması, açtığın tarih ve dünyada kaç oyuncunun ona sahip olduğuyla listeler. Arama ve *Tümü / Açık / Kilitli* filtresi dahil. Metinler Steam istemcinin dilinde gelir.
+- **Tam olarak seçtiğini aç veya yeniden kilitle** – onayla, hemen Steam'e kaydedilir. Yeniden kilitlemek (Steam Achievement Manager gibi) açma tarihini de siler. Korumalı 🔒 başarımlar (yalnızca oyunun sunucusu değiştirebilir) atlanır. Otomatik çalıştırmalar başarımlara hâlâ asla kendiliğinden dokunmaz.
+- **Nasıl çalışır:** worker'ın iki yeni modu var: `--list-achievements` ve başarım adlarıyla `--unlock` / `--lock`; okurken veya kaydederken Steam oyunu birkaç saniye çalışıyor gösterir.
+- **Testler:** 2 yeni test (`achievement_view_test.dart`), toplam 94.
 
 ## [3.0.9] – 2026-12-19
 

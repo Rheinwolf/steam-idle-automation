@@ -4,14 +4,36 @@
 
 Les deux programmes partagent un même numéro de version et sont publiés ensemble. Une version absente ici ne contient aucune modification de ce programme.
 
-## [3.1.0] – 2026-12-19
+## [3.1.3] – 2026-12-19
 
 ### Sécurité – Télécommande mobile chiffrée
 - **HTTPS avec le certificat du PC :** la télécommande mobile est désormais chiffrée (TLS). Le programme crée son propre certificat au premier démarrage ; les deux programmes le partagent (`remote_tls_cert.pem` à côté de `config.json`).
 - **Épinglage :** le QR code contient l'empreinte du certificat. L'app n'accepte que ce certificat : personne sur le même Wi-Fi ne peut écouter ni se faire passer pour votre PC. *Paramètres → Télécommande mobile* affiche l'empreinte.
 - **Nouveau certificat – à vous de choisir :** *jamais*, *à chaque démarrage* (par défaut) ou *tous les X jours/semaines*. Les téléphones appairés reprennent le nouveau tout seuls, grâce à un secret du QR code – sans nouveau scan.
 - **Navigateur :** la télécommande web avertit une fois par certificat (auto-signé) ; c'est normal. Le chiffrement peut être désactivé.
-- **Tests :** 8 nouveaux tests, 100 au total.
+- **Tests :** 8 nouveaux tests, 108 au total.
+
+## [3.1.2] – 2026-12-19
+
+### Ajouté – Veilleur pour les jeux offerts temporairement
+- **Veilleur :** une nouvelle ligne dans l'onglet Free Packages demande au Steam Store toutes les quelques heures (tu choisis la fréquence, 0 = désactivé) quels jeux payants sont à -100 % en ce moment – gratuits à conserver – et récupère seul les nouveaux tant que l'application est ouverte. Les jeux free-to-play sont exclus.
+- Il respecte ta limite d'activations, ignore ce que tu possèdes, as déjà récupéré ou ignoré, et se contente de signaler les trouvailles si la récupération automatique est désactivée ou si tu n'es pas connecté. *Vérifier maintenant* le lance tout de suite ; la ligne affiche la prochaine et la dernière vérification. Désactivé par défaut ; les deux applications partagent le fichier free_watch.json.
+- **Tests :** 5 nouveaux tests (`free_watch_test.dart`), 100 au total.
+
+## [3.1.1] – 2026-12-19
+
+### Ajouté – Déblocage naturel des succès
+- **Débloquer naturellement :** un nouvel interrupteur dans les paramètres débloque d'abord les succès les plus courants – triés selon le nombre de joueurs qui les ont dans le monde – pour que ton profil se remplisse comme celui d'un vrai joueur, et non dans l'ordre interne du jeu.
+- **Pauses aléatoires :** à côté de *Délai* il y a maintenant un champ *jusqu'à*. S'il est plus grand que le délai, chaque pause entre deux succès a une durée aléatoire entre les deux (p. ex. 5–30 minutes). L'aperçu et la confirmation l'indiquent. Les deux sont désactivés par défaut ; le comportement actuel ne change pas.
+- **Tests :** 1 nouveaux tests (`achievement_view_test.dart`), 95 au total.
+
+## [3.1.0] – 2026-12-19
+
+### Ajouté – Vue des succès par jeu (débloquer ou rebloquer des succès précis)
+- **Clic droit sur un jeu → Afficher les succès :** une fenêtre liste tous les succès de ce jeu avec leur état, leur description, ta date de déblocage et le nombre de joueurs qui les ont dans le monde. Avec recherche et filtre *Tous / Débloqués / Verrouillés*. Les textes sont dans la langue de ton client Steam.
+- **Débloquer ou rebloquer exactement ce que tu sélectionnes** – avec confirmation, enregistré tout de suite sur Steam. Rebloquer (comme Steam Achievement Manager) efface aussi la date de déblocage. Les succès protégés 🔒 (seul le serveur du jeu peut les modifier) sont ignorés. Les exécutions automatiques ne touchent toujours jamais aux succès d'elles-mêmes.
+- **Fonctionnement :** le worker a deux nouveaux modes, `--list-achievements` et `--unlock` / `--lock` avec les noms des succès ; Steam affiche le jeu comme lancé quelques secondes pendant la lecture ou l'enregistrement.
+- **Tests :** 2 nouveaux tests (`achievement_view_test.dart`), 94 au total.
 
 ## [3.0.9] – 2026-12-19
 

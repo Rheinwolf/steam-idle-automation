@@ -242,8 +242,18 @@ class RunControl {
   }
 
   /// Live pacing preview for the achievement settings.
-  static String pacingPreview(int parallel, int maxPerGame, double delaySeconds) {
+  static String pacingPreview(int parallel, int maxPerGame, double delaySeconds,
+      {double delayMaxSeconds = 0, bool natural = false}) {
     String sec(double v) => v == v.roundToDouble() ? v.toInt().toString() : v.toStringAsFixed(1);
+    var text = _pacingBase(parallel, maxPerGame, delaySeconds, sec);
+    if (delaySeconds > 0 && delayMaxSeconds > delaySeconds) {
+      text += ' ${tr('Jede Pause ist zufällig zwischen {0} und {1} s lang.', [sec(delaySeconds), sec(delayMaxSeconds)])}';
+    }
+    if (natural) text += ' ${tr('Reihenfolge: häufigste Achievements zuerst.')}';
+    return text;
+  }
+
+  static String _pacingBase(int parallel, int maxPerGame, double delaySeconds, String Function(double) sec) {
     final instant = delaySeconds <= 0;
     if (maxPerGame <= 0) {
       return instant

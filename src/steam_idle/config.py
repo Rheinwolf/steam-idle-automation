@@ -204,6 +204,7 @@ DONE_FILE = DATA_DIR / "done.json"
 ACHIEVEMENTS_DONE_FILE = DATA_DIR / "achievements_done.json"
 CLAIMED_FREE_FILE = DATA_DIR / "claimed_free.json"
 FREE_CACHE_FILE = DATA_DIR / "free_cache.json"
+FREE_WATCH_FILE = DATA_DIR / "free_watch.json"
 ETA_STATS_FILE = DATA_DIR / "eta_stats.json"
 LOGIN_PROFILE_DIR = DATA_DIR / "steam_login_profile"
 LOG_FILE = DATA_DIR / "steam_idle.log"
@@ -211,13 +212,14 @@ LOG_FILE = DATA_DIR / "steam_idle.log"
 
 def set_data_dir(path: Path) -> Path:
     """Update the active data paths in place (used when switching storage in Settings)."""
-    global DATA_DIR, CONFIG_FILE, DONE_FILE, ACHIEVEMENTS_DONE_FILE, CLAIMED_FREE_FILE, FREE_CACHE_FILE, ETA_STATS_FILE, LOGIN_PROFILE_DIR, LOG_FILE
+    global DATA_DIR, CONFIG_FILE, DONE_FILE, ACHIEVEMENTS_DONE_FILE, CLAIMED_FREE_FILE, FREE_CACHE_FILE, FREE_WATCH_FILE, ETA_STATS_FILE, LOGIN_PROFILE_DIR, LOG_FILE
     DATA_DIR = Path(path)
     CONFIG_FILE = DATA_DIR / "config.json"
     DONE_FILE = DATA_DIR / "done.json"
     ACHIEVEMENTS_DONE_FILE = DATA_DIR / "achievements_done.json"
     CLAIMED_FREE_FILE = DATA_DIR / "claimed_free.json"
     FREE_CACHE_FILE = DATA_DIR / "free_cache.json"
+    FREE_WATCH_FILE = DATA_DIR / "free_watch.json"
     ETA_STATS_FILE = DATA_DIR / "eta_stats.json"
     LOGIN_PROFILE_DIR = DATA_DIR / "steam_login_profile"
     LOG_FILE = DATA_DIR / "steam_idle.log"
@@ -304,6 +306,8 @@ class Settings:
     achievements_max_parallel: int = 1       # separate concurrency for Achievements mode (1–32)
     achievements_max: int = 0                # 0 = unlock all achievements per game
     achievements_delay_seconds: float = 0.0  # 0 = instant; >0 = wait N seconds between achievements
+    achievements_delay_max_seconds: float = 0.0  # > delay = random pause between the two (natural unlocking)
+    achievements_natural: bool = False       # most common achievements first (worldwide unlock rate)
     achievements_order: str = ACH_ORDER_PROGRESS  # queue & overview ordering for Achievements mode
     playtime_order: str = PT_ORDER_LEAST_LEFT     # queue & overview ordering for Playtime mode
     language: str = ""  # "" = automatic
@@ -352,6 +356,8 @@ class Settings:
     free_skip_ignored: bool = True         # leave out apps on the Steam ignore list
     free_only_wishlist: bool = False       # only claim apps on the Steam wishlist
     free_only_promos: bool = False         # only limited-time giveaways (-100 %), no free-to-play
+    free_watch_hours: int = 0              # watcher mode (#13): check for new giveaways every N hours, 0 = off
+    free_watch_claim: bool = True          # watcher mode claims new giveaways itself (else only reports them)
     free_batch_size: int = 0        # 0 = run continuously until Steam's activation limit; 1–50 = pause/pipeline checkpoint
     free_cooldown_minutes: int = 91
     # Own activation counter (rolling window). New installs: 30 per 90 minutes (Steam's real limit).
@@ -462,11 +468,15 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     _apply_credential_store(settings, data, target)
     _migrate_free_sort(settings, data)
     _migrate_free_window(settings, data)
+    settings.free_watch_hours = max(0, min(int(settings.free_watch_hours), 168))
+    settings.free_watch_claim = bool(settings.free_watch_claim)
     settings.hours_per_game = max(0.0, float(settings.hours_per_game))
     settings.max_parallel = max(1, min(int(settings.max_parallel), STEAM_PARALLEL_LIMIT))
     settings.achievements_max_parallel = max(1, min(int(settings.achievements_max_parallel), STEAM_PARALLEL_LIMIT))
     settings.achievements_max = max(0, int(settings.achievements_max))
     settings.achievements_delay_seconds = max(0.0, float(settings.achievements_delay_seconds))
+    settings.achievements_delay_max_seconds = max(0.0, float(settings.achievements_delay_max_seconds))
+    settings.achievements_natural = bool(settings.achievements_natural)
     settings.achievements_order = normalize_achievements_order(settings.achievements_order)
     settings.playtime_order = normalize_playtime_order(settings.playtime_order)
     settings.free_batch_size = max(0, min(int(settings.free_batch_size), 50))

@@ -6,6 +6,7 @@ import 'dart:ui' show AppExitResponse;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import 'core/achievement_view.dart';
 import 'core/claim_window.dart';
 import 'core/cleanup.dart';
 import 'core/column_filter.dart';
@@ -15,6 +16,7 @@ import 'core/cover_cache.dart';
 import 'core/debug_log.dart';
 import 'core/eta.dart';
 import 'core/free_packages.dart';
+import 'core/free_watch.dart';
 import 'core/l10n.dart';
 
 import 'core/remote_server.dart';
@@ -32,7 +34,7 @@ import 'remote_qr.dart';
 import 'theme.dart';
 
 /// The one place for the app version (window, sidebar, debug log).
-const String kAppVersion = '3.1.0';
+const String kAppVersion = '3.1.3';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -129,6 +131,8 @@ class _PreviewShellState extends State<PreviewShell>
   final TextEditingController _maxHoursCtrl = TextEditingController();
   final TextEditingController _achMaxCtrl = TextEditingController(text: '0');
   final TextEditingController _achDelayCtrl = TextEditingController(text: '1.0');
+  final TextEditingController _achDelayMaxCtrl = TextEditingController(text: '0');
+  bool _achNatural = false;
   final TextEditingController _excludedCtrl = TextEditingController();
   final TextEditingController _steamPathCtrl = TextEditingController();
   final TextEditingController _testAppIdCtrl = TextEditingController(text: '480');
@@ -169,6 +173,13 @@ class _PreviewShellState extends State<PreviewShell>
   bool _freeSkipIgnored = true;
   bool _freeOnlyWishlist = false;
   bool _freeOnlyPromos = false;
+  // Watcher mode for giveaways (#13)
+  int _freeWatchHours = 0;
+  bool _freeWatchClaim = true;
+  bool _freeWatchBusy = false;
+  FreeWatchState _freeWatchState = FreeWatchState();
+  Timer? _freeWatchTimer;
+  final TextEditingController _freeWatchHoursCtrl = TextEditingController(text: '0');
   bool _refundGuard = true;
   int _refundGuardDays = 14;
   double _refundGuardHours = 2.0;
@@ -307,6 +318,7 @@ class _PreviewShellState extends State<PreviewShell>
     )..repeat(reverse: true);
 
     _simTimer = Timer.periodic(const Duration(milliseconds: 1200), (_) => _onSimTick());
+    _freeWatchTimer = Timer.periodic(const Duration(seconds: 30), (_) => _maybeRunFreeWatch());
 
     if (widget.autoLoadRealLibrary) {
       unawaited(_loadRealSteamLibrary(silentIfEmpty: true));
@@ -1134,6 +1146,8 @@ class _PreviewShellState extends State<PreviewShell>
   @override
   void dispose() {
     _disposed = true;
+    _freeWatchTimer?.cancel();
+    _freeWatchHoursCtrl.dispose();
     WidgetsBinding.instance.removeObserver(this);
     _remoteCertTimer?.cancel();
     unawaited(_remote?.stop());
@@ -1154,6 +1168,7 @@ class _PreviewShellState extends State<PreviewShell>
     _maxHoursCtrl.dispose();
     _achMaxCtrl.dispose();
     _achDelayCtrl.dispose();
+    _achDelayMaxCtrl.dispose();
     _excludedCtrl.dispose();
     _steamPathCtrl.dispose();
     _testAppIdCtrl.dispose();
@@ -1341,12 +1356,16 @@ class _PreviewShellState extends State<PreviewShell>
         if (g.state == GameRunState.done) _ctxItem('requeue', Icons.replay_rounded, tr('Wieder in die Warteschlange')),
       ],
       const PopupMenuDivider(),
+      _ctxItem('ach_view', Icons.military_tech_rounded, tr('Achievements anzeigen (einzeln freischalten / sperren) …'),
+          enabled: _usingRealSteam),
       _ctxItem('store', Icons.public_rounded, tr('Steam-Seite öffnen')),
       _ctxItem('copy', Icons.copy_rounded, tr('AppID {0} kopieren', [g.appid])),
     ];
     final choice = await _showCtxMenu(pos, items);
     if (!mounted || choice == null) return;
     switch (choice) {
+      case 'ach_view':
+        await _openAchievementView(g);
       case 'idle':
         await _toggleSingleGameIdle(g);
       case 'requeue':
@@ -1412,6 +1431,227 @@ class _PreviewShellState extends State<PreviewShell>
       case 'copy':
         await _copyToClipboard(idText, idLabel);
     }
+  }
+
+  /// Achievement view (#11): every achievement of one game, unlock or lock single ones.
+  Future<void> _openAchievementView(PreviewGame g) async {
+    final worker = NativeWorkerManager.findWorkerExe();
+    final dll = _steamDllPath;
+    if (worker == null || dll == null) {
+      _showToast(tr('⚠ Steamworks-DLL oder steam_worker.exe nicht gefunden.'));
+      return;
+    }
+    final steamDir = await SteamLibraryService.findSteamDir(_userConfig.steamPath);
+    if (!mounted) return;
+    final steamPath = steamDir?.path ?? '';
+    final p = AppPalette.of(widget.preset);
+    var rows = <AchievementRow>[];
+    final selected = <String>{};
+    var busy = true;
+    var status = tr('Lese die Achievements von {0} aus Steam … (Steam zeigt das Spiel ein paar Sekunden als laufend)', [g.name]);
+    var needle = '';
+    var show = 'all';
+    var started = false;
+
+    String summaryText() {
+      final (got, total, prot) = AchievementView.summary(rows);
+      return tr('{0}: {1} von {2} freigeschaltet · {3} geschützt', [g.name, got, total, prot]);
+    }
+
+    await showDialog<void>(
+      context: context,
+      builder: (ctx) => StatefulBuilder(builder: (ctx, setD) {
+        Future<void> load() async {
+          setD(() {
+            busy = true;
+            status = tr('Lese die Achievements von {0} aus Steam … (Steam zeigt das Spiel ein paar Sekunden als laufend)', [g.name]);
+          });
+          final res = await AchievementView.runWorker(
+              workerExe: worker, appid: g.appid, dllPath: dll, listAll: true, steamPath: steamPath);
+          if (res.rows.isNotEmpty) {
+            AchievementView.applyPercentages(res.rows, await AchievementView.fetchGlobalPercentages(g.appid));
+          }
+          if (!ctx.mounted) return;
+          setD(() {
+            busy = false;
+            rows = res.rows;
+            selected.removeWhere((n) => !rows.any((r) => r.name == n));
+            if (res.error.isNotEmpty && rows.isEmpty) {
+              status = tr('Steam hat nicht geantwortet: {0}', [res.error]);
+            } else if (rows.isEmpty) {
+              status = tr('{0} hat keine Achievements (oder Steam hat keine geschickt).', [g.name]);
+            } else {
+              status = summaryText();
+            }
+          });
+        }
+
+        Future<void> change(bool unlock) async {
+          final names = AchievementView.planChanges(rows, selected, unlock: unlock);
+          if (names.isEmpty) {
+            _showToast(tr('Nichts zu ändern: markiere Achievements, die noch nicht in diesem Zustand sind (geschützte werden ausgelassen).'));
+            return;
+          }
+          final ok = await _confirm(
+            title: unlock ? tr('Achievements freischalten?') : tr('Achievements wieder sperren?'),
+            message: unlock
+                ? tr('{0} Achievement(s) von {1} freischalten? Steam speichert das sofort in deinem Profil.', [names.length, g.name])
+                : tr('{0} Achievement(s) von {1} wieder sperren? Das Freischalt-Datum geht verloren; Steam speichert das sofort.', [names.length, g.name]),
+            okLabel: unlock ? tr('Ja, freischalten') : tr('Ja, sperren'),
+            danger: true,
+          );
+          if (!ok || !ctx.mounted) return;
+          setD(() {
+            busy = true;
+            status = tr('Speichere die Änderung bei Steam …');
+          });
+          final res = await AchievementView.runWorker(
+            workerExe: worker,
+            appid: g.appid,
+            dllPath: dll,
+            unlock: unlock ? names : const [],
+            lock: unlock ? const [] : names,
+            steamPath: steamPath,
+          );
+          final msg = res.error.isNotEmpty
+              ? tr('Steam hat nicht geantwortet: {0}', [res.error])
+              : tr('{0}: {1} von {2} Achievement(s) geändert.', [g.name, res.changedCount, names.length]);
+          DebugLogger.instance.info('achview', msg);
+          _showToast(msg);
+          if (ctx.mounted) await load();
+        }
+
+        if (!started) {
+          started = true;
+          unawaited(Future<void>.microtask(load));
+        }
+        final visible = rows.where((r) => AchievementView.matches(r, needle, show)).toList();
+        Widget filterChip(String key, String label) => Padding(
+              padding: const EdgeInsets.only(left: 6),
+              child: ChoiceChip(
+                label: Text(label, style: TextStyle(fontSize: 12, color: show == key ? p.bg : p.text)),
+                selected: show == key,
+                selectedColor: p.accent,
+                backgroundColor: p.card,
+                onSelected: (_) => setD(() => show = key),
+              ),
+            );
+        return AlertDialog(
+          backgroundColor: p.surface,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(p.cardRadius),
+            side: BorderSide(color: p.cardBorder),
+          ),
+          title: Text(tr('Achievements – {0}', [g.name]), style: TextStyle(color: p.text)),
+          content: SizedBox(
+            width: 860,
+            height: 520,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(status, style: TextStyle(color: p.text, fontSize: 13, fontWeight: FontWeight.w600)),
+                const SizedBox(height: 4),
+                Text(
+                  tr('Eine oder mehrere Zeilen markieren und freischalten oder wieder sperren. 🔒 = geschützt: nur der Server des Spiels darf es ändern, Steam ignoriert die App. In den automatischen Läufen bleiben Achievements aus – dieses Fenster ändert nur, was du markierst.'),
+                  style: TextStyle(color: p.muted, fontSize: 12, height: 1.35),
+                ),
+                const SizedBox(height: 8),
+                Row(
+                  children: [
+                    SizedBox(
+                      width: 260,
+                      child: TextField(
+                        style: TextStyle(color: p.text, fontSize: 13),
+                        decoration: InputDecoration(
+                          isDense: true,
+                          prefixIcon: Icon(Icons.search_rounded, size: 18, color: p.muted),
+                          hintText: tr('Suche …'),
+                          hintStyle: TextStyle(color: p.muted),
+                        ),
+                        onChanged: (v) => setD(() => needle = v),
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    filterChip('all', tr('Alle')),
+                    filterChip('unlocked', tr('Freigeschaltet')),
+                    filterChip('locked', tr('Gesperrt')),
+                    const Spacer(),
+                    TextButton(
+                      onPressed: busy ? null : () => setD(() => selected.addAll(visible.map((r) => r.name))),
+                      child: Text(tr('Alle sichtbaren markieren'), style: TextStyle(color: p.accent, fontSize: 12)),
+                    ),
+                    TextButton(
+                      onPressed: busy ? null : () => setD(selected.clear),
+                      child: Text(tr('Markierung aufheben'), style: TextStyle(color: p.muted, fontSize: 12)),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 6),
+                if (busy) LinearProgressIndicator(color: p.accent, backgroundColor: p.card, minHeight: 2),
+                Expanded(
+                  child: ListView.builder(
+                    itemCount: visible.length,
+                    itemBuilder: (_, i) {
+                      final r = visible[i];
+                      final sel = selected.contains(r.name);
+                      final desc = r.desc.isNotEmpty ? r.desc : (r.hidden ? tr('(verstecktes Achievement)') : '');
+                      final when = AchievementView.formatUnlockTime(r.unlockTime);
+                      final pct = r.percent == null ? '' : '${r.percent!.toStringAsFixed(1)} %';
+                      return Material(
+                        color: sel ? p.accent.withValues(alpha: 0.14) : Colors.transparent,
+                        child: CheckboxListTile(
+                          key: ValueKey('ach_${r.name}'),
+                          dense: true,
+                          value: sel,
+                          activeColor: p.accent,
+                          enabled: !busy,
+                          onChanged: (v) => setD(() => v == true ? selected.add(r.name) : selected.remove(r.name)),
+                          secondary: Text(
+                            '${r.protectedAch ? '🔒' : ''}${r.achieved ? '✓' : '✗'}',
+                            style: TextStyle(color: r.achieved ? p.success : p.muted, fontSize: 16),
+                          ),
+                          title: Text(r.display, style: TextStyle(color: p.text, fontSize: 13, fontWeight: FontWeight.w600)),
+                          subtitle: Text(
+                            [desc, if (when.isNotEmpty) tr('freigeschaltet am {0}', [when]), if (pct.isNotEmpty) tr('{0} der Spieler', [pct])]
+                                .where((e) => e.isNotEmpty)
+                                .join(' · '),
+                            style: TextStyle(color: p.muted, fontSize: 12),
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+                ),
+              ],
+            ),
+          ),
+          actions: [
+            ElevatedButton.icon(
+              key: const ValueKey('achview_unlock'),
+              style: ElevatedButton.styleFrom(backgroundColor: p.accent, foregroundColor: p.bg),
+              onPressed: busy ? null : () => change(true),
+              icon: const Icon(Icons.lock_open_rounded, size: 16),
+              label: Text(tr('Markierte freischalten')),
+            ),
+            ElevatedButton.icon(
+              key: const ValueKey('achview_lock'),
+              style: ElevatedButton.styleFrom(backgroundColor: p.danger, foregroundColor: p.bg),
+              onPressed: busy ? null : () => change(false),
+              icon: const Icon(Icons.lock_rounded, size: 16),
+              label: Text(tr('Markierte wieder sperren')),
+            ),
+            TextButton(
+              onPressed: busy ? null : load,
+              child: Text(tr('↻ Neu laden'), style: TextStyle(color: p.accent)),
+            ),
+            TextButton(
+              onPressed: () => Navigator.of(ctx).pop(),
+              child: Text(tr('Schließen'), style: TextStyle(color: p.muted)),
+            ),
+          ],
+        );
+      }),
+    );
   }
 
   Future<void> _unskipFreePackage(PreviewFreePackage pkg, {bool quiet = false}) async {
@@ -1554,6 +1794,12 @@ class _PreviewShellState extends State<PreviewShell>
           _freeSkipIgnored = userState.config.freeSkipIgnored;
           _freeOnlyWishlist = userState.config.freeOnlyWishlist;
           _freeOnlyPromos = userState.config.freeOnlyPromos;
+          _freeWatchHours = userState.config.freeWatchHours;
+          _freeWatchClaim = userState.config.freeWatchClaim;
+          _freeWatchHoursCtrl.text = '$_freeWatchHours';
+          unawaited(FreeWatchState.load(userState.config.dataDirPath).then((st) {
+            if (mounted) setState(() => _freeWatchState = st);
+          }));
           _refundGuard = userState.config.refundGuard;
           _refundGuardDays = userState.config.refundGuardDays;
           _refundGuardHours = userState.config.refundGuardHours;
@@ -1587,6 +1833,8 @@ class _PreviewShellState extends State<PreviewShell>
           _maxHoursCtrl.text = userState.config.hoursPerGame.toStringAsFixed(1);
           _achMaxCtrl.text = '${userState.config.achievementsMax}';
           _achDelayCtrl.text = userState.config.achievementsDelaySeconds.toStringAsFixed(1);
+          _achDelayMaxCtrl.text = userState.config.achievementsDelayMaxSeconds.toStringAsFixed(1);
+          _achNatural = userState.config.achievementsNatural;
           _excludedCtrl.text = (userState.config.excluded.toList()..sort()).join(', ');
           _freeBatchCtrl.text = '${userState.config.freeBatchSize}';
           _freeCooldownCtrl.text = '${userState.config.freeCooldownMinutes}';
@@ -2677,6 +2925,8 @@ class _PreviewShellState extends State<PreviewShell>
         steamPath: steamDir?.path ?? '',
         achievementsMax: _userConfig.achievementsMax,
         achievementsDelay: _userConfig.achievementsDelaySeconds,
+        achievementsDelayMax: _userConfig.achievementsDelayMaxSeconds,
+        achievementsNatural: _userConfig.achievementsNatural,
         onAchProgress: (aid, u, t) {
           if (!mounted) return;
           setState(() {
@@ -4747,6 +4997,8 @@ class _PreviewShellState extends State<PreviewShell>
                             ),
                           ],
                         ),
+                        const SizedBox(height: 4),
+                        _freeWatchRow(p),
                       ],
                     ),
                   ),
@@ -5003,6 +5255,8 @@ class _PreviewShellState extends State<PreviewShell>
       'achievements_max_parallel': _achSlots,
       'achievements_max': achMax < 0 ? 0 : achMax,
       'achievements_delay_seconds': achDelay < 0 ? 0.0 : achDelay,
+      'achievements_delay_max_seconds': math.max(0.0, double.tryParse(_achDelayMaxCtrl.text.replaceAll(',', '.')) ?? 0.0),
+      'achievements_natural': _achNatural,
       'achievements_order': _achOrder,
       'playtime_order': _ptOrder,
       'free_include_games': _freeIncludeGames,
@@ -5019,6 +5273,8 @@ class _PreviewShellState extends State<PreviewShell>
       'free_skip_ignored': _freeSkipIgnored,
       'free_only_wishlist': _freeOnlyWishlist,
       'free_only_promos': _freeOnlyPromos,
+      'free_watch_hours': _freeWatchHours,
+      'free_watch_claim': _freeWatchClaim,
       'refund_guard': _refundGuard,
       'refund_guard_days': _refundGuardDays,
       'refund_guard_hours': _refundGuardHours,
@@ -5900,6 +6156,16 @@ class _PreviewShellState extends State<PreviewShell>
                     decoration: InputDecoration(labelText: tr('Ach.-Verzögerung (Sek.)'), isDense: true),
                   ),
                 ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: TextField(
+                    key: const ValueKey('ach_delay_max'),
+                    controller: _achDelayMaxCtrl,
+                    onChanged: (_) => setState(() {}),
+                    style: TextStyle(color: p.text, fontSize: 12.5),
+                    decoration: InputDecoration(labelText: tr('bis (zufällig, Sek.)'), isDense: true),
+                  ),
+                ),
               ],
             ),
             const SizedBox(height: 8),
@@ -5916,6 +6182,8 @@ class _PreviewShellState extends State<PreviewShell>
                 _achSlots,
                 int.tryParse(_achMaxCtrl.text.trim()) ?? 0,
                 double.tryParse(_achDelayCtrl.text.replaceAll(',', '.')) ?? 0,
+                delayMaxSeconds: double.tryParse(_achDelayMaxCtrl.text.replaceAll(',', '.')) ?? 0,
+                natural: _achNatural,
               ),
               style: TextStyle(color: p.muted, fontSize: 12),
             ),
@@ -5925,6 +6193,7 @@ class _PreviewShellState extends State<PreviewShell>
               runSpacing: 8,
               children: [
                 _miniToggleChip(p, tr('Standby / Auf neue Spiele warten'), _watchForNewGames, (v) => setState(() => _watchForNewGames = v)),
+                _miniToggleChip(p, tr('Natürlich freischalten (häufigste zuerst)'), _achNatural, (v) => setState(() => _achNatural = v)),
                 _miniToggleChip(p, tr('Steam-Reste automatisch bereinigen'), _cleanupSteamLeftovers, (v) => setState(() => _cleanupSteamLeftovers = v)),
               ],
             ),
@@ -6800,6 +7069,158 @@ class _PreviewShellState extends State<PreviewShell>
         ),
       ),
     );
+  }
+
+  // -- Watcher mode for giveaways (#13) -------------------------------------
+
+  void _setFreeWatchHours(String raw) {
+    final hours = FreeWatch.normalizeHours(raw);
+    if (hours == _freeWatchHours) return;
+    setState(() => _freeWatchHours = hours);
+    _saveUiPref({'free_watch_hours': hours});
+    _addLog(
+        hours > 0
+            ? tr('Wächter: sucht alle {0} h nach neuen Gratis-Aktionen, solange die App offen ist.', ['$hours'])
+            : tr('Wächter ausgeschaltet.'),
+        tag: 'free');
+  }
+
+  String _freeWatchStatusText() {
+    String two(int v) => v.toString().padLeft(2, '0');
+    String clock(double secs) {
+      final d = DateTime.fromMillisecondsSinceEpoch((secs * 1000).round());
+      return '${two(d.hour)}:${two(d.minute)}';
+    }
+
+    var text = _freeWatchBusy
+        ? tr('frage Steam nach Gratis-Aktionen …')
+        : _freeWatchHours <= 0
+            ? tr('Wächter ist aus')
+            : (_freeWatchState.nextCheckAt(_freeWatchHours) > FreeWatchState.nowSeconds()
+                ? tr('nächste Prüfung um {0}', [clock(_freeWatchState.nextCheckAt(_freeWatchHours))])
+                : tr('nächste Prüfung um {0}', [tr('gleich')]));
+    if (_freeWatchState.lastCheck > 0) {
+      final d = DateTime.fromMillisecondsSinceEpoch((_freeWatchState.lastCheck * 1000).round());
+      text += '  ·  ${tr('zuletzt {0}', ['${two(d.day)}.${two(d.month)}. ${two(d.hour)}:${two(d.minute)}'])}';
+    }
+    return text;
+  }
+
+  Widget _freeWatchRow(AppPalette p) {
+    return Wrap(
+      spacing: 6,
+      runSpacing: 4,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      children: [
+        Tooltip(
+          message: tr('Fragt den Steam Store regelmäßig nach Spielen, die gerade zu 100 % reduziert sind (Gratis zum Behalten), und sammelt neue ein.'),
+          child: Text(tr('Wächter:'), style: TextStyle(color: p.text, fontSize: 11.5, fontWeight: FontWeight.w600)),
+        ),
+        Text(tr('alle'), style: TextStyle(color: p.muted, fontSize: 11.5)),
+        SizedBox(
+          width: 46,
+          height: 30,
+          child: TextField(
+            key: const ValueKey('free_watch_hours'),
+            controller: _freeWatchHoursCtrl,
+            keyboardType: TextInputType.number,
+            style: TextStyle(color: p.text, fontSize: 11.5),
+            decoration: const InputDecoration(isDense: true),
+            onSubmitted: _setFreeWatchHours,
+            onTapOutside: (_) => _setFreeWatchHours(_freeWatchHoursCtrl.text),
+          ),
+        ),
+        Text(tr('Stunden nach neuen Gratis-Aktionen suchen (0 = aus)'), style: TextStyle(color: p.muted, fontSize: 11.5)),
+        _tinyScanChip(p, tr('automatisch einsammeln'), _freeWatchClaim, (v) {
+          setState(() => _freeWatchClaim = v);
+          _saveUiPref({'free_watch_claim': v});
+        }),
+        TextButton(
+          key: const ValueKey('free_watch_now'),
+          onPressed: _freeWatchBusy ? null : () => unawaited(_runFreeWatch(manual: true)),
+          child: Text(tr('Jetzt prüfen'), style: const TextStyle(fontSize: 11.5)),
+        ),
+        Text(_freeWatchStatusText(), style: TextStyle(color: p.muted, fontSize: 11)),
+      ],
+    );
+  }
+
+  void _maybeRunFreeWatch() {
+    if (!mounted || _freeWatchBusy || _freeRunning || !_usingRealSteam) return;
+    if (_freeWatchState.isDue(_freeWatchHours)) unawaited(_runFreeWatch());
+  }
+
+  /// Asks Steam for current giveaways and claims the new ones (same rules as the Python app).
+  Future<void> _runFreeWatch({bool manual = false}) async {
+    if (_freeWatchBusy) return;
+    if (_freeRunning && manual) {
+      _showToast(tr('Free Packages läuft gerade – der Lauf übernimmt das.'));
+      return;
+    }
+    setState(() => _freeWatchBusy = true);
+    final dataDir = _userConfig.dataDirPath;
+    final claim = _freeWatchClaim && _usingRealSteam && _userConfig.hasFreeSession;
+    final results = <String, String>{};
+    var items = <PreviewFreePackage>[];
+    try {
+      items = await FreeWatch.findGiveaways();
+      final claimed = await FreeWatch.loadClaimed(dataDir);
+      final fresh = FreeWatch.selectNew(items,
+          claimedAppIds: claimed.apps,
+          claimedSubIds: claimed.subs,
+          skippedKeys: claimed.skipped,
+          ownedAppIds: _ownedAppsForFree);
+      _addLog(tr('Wächter: Steam listet gerade {0} Gratis-Aktion(en), davon {1} neu für dich.',
+          ['${items.length}', '${fresh.length}']), tag: 'free');
+      if (fresh.isNotEmpty && !claim) {
+        final names = fresh.take(10).map((e) => e.name).join(', ');
+        _addLog(
+            _freeWatchClaim
+                ? tr('Wächter: neue Gratis-Aktionen – nicht eingesammelt, weil du bei Free Packages nicht angemeldet bist: {0}', [names])
+                : tr('Wächter: neue Gratis-Aktionen (nicht eingesammelt, automatisches Einsammeln ist aus): {0}', [names]),
+            tag: 'free');
+        for (final e in fresh) {
+          results[FreeWatch.keyOf(e)] = 'found';
+        }
+      }
+      if (claim) {
+        for (final pkg in fresh) {
+          if (!mounted) break;
+          if (_freeRunning) {
+            _addLog(tr('Wächter: der Free-Packages-Lauf wurde gestartet – er übernimmt den Rest.'), tag: 'free');
+            break;
+          }
+          final acts = await FreePackagesService.loadActivations(dataDir);
+          if (_userConfig.freeWindowLimit > 0 &&
+              ClaimWindow.count(acts, _userConfig.freeWindowMinutes.toDouble()) >= _userConfig.freeWindowLimit) {
+            _addLog(tr('Wächter: Steams Aktivierungs-Limit ist erreicht – der Rest folgt bei der nächsten Prüfung.'), tag: 'free');
+            break;
+          }
+          final existing = _freePackages.where((e) => FreeWatch.keyOf(e) == FreeWatch.keyOf(pkg));
+          final target = existing.isNotEmpty ? existing.first : pkg;
+          if (existing.isEmpty) setState(() => _freePackages.insert(0, pkg));
+          if (target.state != FreePkgState.waiting) continue;
+          final status = await _claimFreePackage(target, fromAuto: true);
+          results[FreeWatch.keyOf(target)] = status;
+          if (status == 'ok') {
+            _addLog(tr('Wächter: {0} gratis zur Bibliothek hinzugefügt.', [target.name]), tag: 'free');
+          } else if (status == 'rate_limited') {
+            _addLog(tr('Wächter: Steams Aktivierungs-Limit ist erreicht – der Rest folgt bei der nächsten Prüfung.'), tag: 'free');
+            break;
+          } else if (status == 'auth_error') {
+            break;
+          }
+          await Future<void>.delayed(const Duration(milliseconds: 1500));
+        }
+      }
+    } catch (e) {
+      _addLog(tr('Wächter: Steam nicht erreichbar ({0}) – nächster Versuch bei der nächsten Prüfung.', ['$e']),
+          tag: 'free', severity: 'warn');
+    } finally {
+      _freeWatchState.remember(items, results);
+      await _freeWatchState.save(dataDir);
+      if (mounted) setState(() => _freeWatchBusy = false);
+    }
   }
 
   Widget _tinyScanChip(AppPalette p, String label, bool value, ValueChanged<bool> onChanged) {

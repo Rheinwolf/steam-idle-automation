@@ -4,14 +4,36 @@
 
 Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Release. Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
-## [3.1.0] – 2026-12-19
+## [3.1.3] – 2026-12-19
 
 ### Sicherheit – Verschlüsselte Handy-Fernbedienung
 - **HTTPS mit eigenem PC-Zertifikat:** Die Handy-Fernbedienung läuft jetzt verschlüsselt (TLS). Das Programm erstellt beim ersten Start sein eigenes Zertifikat; beide Programme teilen es (`remote_tls_cert.pem` neben `config.json`).
 - **Pinning:** Der QR-Code enthält den Fingerabdruck des Zertifikats. Die Handy-App akzeptiert nur dieses Zertifikat, also kann niemand im selben WLAN mitlesen oder sich als dein PC ausgeben. *Einstellungen → Handy-Fernbedienung* zeigt den Fingerabdruck.
 - **Neues Zertifikat – du entscheidest:** *nie*, *bei jedem Programmstart* (Standard) oder *alle X Tage/Wochen*. Gekoppelte Handys übernehmen das neue selbst, abgesichert durch ein Geheimnis aus dem QR-Code – kein neuer Scan nötig.
 - **Browser:** Die Web-Fernbedienung warnt einmal pro Zertifikat (selbst erstellt, nicht von einer Zertifizierungsstelle); das ist normal. Die Verschlüsselung lässt sich ausschalten.
-- **Tests:** 11 neue Tests, insgesamt 270.
+- **Tests:** 11 neue Tests, insgesamt 289.
+
+## [3.1.2] – 2026-12-19
+
+### Neu – Wächter für Gratis-Aktionen
+- **Wächter:** Eine neue Zeile im Reiter Free Packages fragt den Steam Store alle paar Stunden (du wählst wie oft, 0 = aus), welche Kaufspiele gerade zu 100 % reduziert sind – gratis zum Behalten –, und sammelt die neuen von selbst ein, solange die App offen ist. Free-to-play-Titel bleiben draußen.
+- Er hält dein Aktivierungs-Limit ein, überspringt, was du besitzt, schon eingesammelt oder übersprungen hast, und meldet die Funde nur, wenn automatisches Einsammeln aus ist oder du nicht angemeldet bist. *Jetzt prüfen* startet ihn sofort; die Zeile zeigt nächste und letzte Prüfung. Standardmäßig aus; beide Apps teilen sich die Datei free_watch.json.
+- **Tests:** 7 neue Tests (`test_free_watch.py`), insgesamt 283.
+
+## [3.1.1] – 2026-12-19
+
+### Neu – Achievements natürlich freischalten
+- **Natürlich freischalten:** Ein neuer Schalter in den Einstellungen schaltet die häufigsten Achievements zuerst frei – sortiert danach, wie viele Spieler weltweit sie haben –, damit sich dein Profil so füllt wie bei einem echten Spieler statt in der internen Reihenfolge des Spiels.
+- **Zufällige Pausen:** Neben *Abstand* gibt es jetzt ein Feld *bis*. Ist es größer als der Abstand, ist jede Pause zwischen zwei Achievements zufällig lang, irgendwo dazwischen (z. B. 5–30 Minuten). Vorschau und Sicherheitsabfrage sagen das. Beides ist standardmäßig aus; das bisherige Verhalten bleibt gleich.
+- **Tests:** 4 neue Tests (`test_natural_unlock.py`), insgesamt 276.
+
+## [3.1.0] – 2026-12-19
+
+### Neu – Achievement-Ansicht pro Spiel (einzelne Achievements freischalten oder sperren)
+- **Rechtsklick auf ein Spiel → Achievements anzeigen:** Ein Fenster listet alle Achievements dieses Spiels mit Zustand, Beschreibung, deinem Freischalt-Datum und wie viele Spieler weltweit es haben. Mit Suche und Filter *Alle / Freigeschaltet / Gesperrt*. Die Texte kommen in der Sprache deines Steam-Clients.
+- **Genau das freischalten oder wieder sperren, was du markierst** – mit Sicherheitsabfrage, sofort bei Steam gespeichert. Wieder sperren (wie im Steam Achievement Manager) löscht auch das Freischalt-Datum. Geschützte 🔒 Achievements (nur der Server des Spiels darf sie ändern) werden ausgelassen. Die automatischen Läufe fassen Achievements weiterhin nie von selbst an.
+- **So funktioniert's:** Der Worker hat zwei neue Modi, `--list-achievements` und `--unlock` / `--lock` mit Achievement-Namen; Steam zeigt das Spiel beim Lesen oder Speichern ein paar Sekunden als laufend.
+- **Tests:** 8 neue Tests (`test_achievement_view.py`), insgesamt 272.
 
 ## [3.0.9] – 2026-12-19
 

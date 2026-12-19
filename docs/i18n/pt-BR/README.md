@@ -74,7 +74,7 @@ Você tem a visão geral com progresso e tempo restante, iniciar/parar ⏱ Tempo
 
 - **Fora de casa:** instale o [Tailscale](https://tailscale.com/) no PC e no celular e use o endereço marcado *Tailscale* (100.x.x.x).
 - **Segurança:** desligado por padrão. Toda requisição exige o código de pareamento, 10 códigos errados bloqueiam o endereço por um minuto, *Novo código* desconecta todos os celulares. As conquistas só começam após confirmação no celular.
-- **Criptografia (novo na 3.1.0):** a conexão é HTTPS com um certificado criado pelo próprio PC; o app confere a impressão digital do QR, então ninguém no meio consegue espionar ou se passar pelo PC. *Novo certificado*: *nunca*, *a cada início* ou *a cada X dias/semanas* – celulares pareados o adotam sozinhos. Um navegador avisa uma vez por certificado (autoassinado); é esperado.
+- **Criptografia (novo na 3.1.3):** a conexão é HTTPS com um certificado criado pelo próprio PC; o app confere a impressão digital do QR, então ninguém no meio consegue espionar ou se passar pelo PC. *Novo certificado*: *nunca*, *a cada início* ou *a cada X dias/semanas* – celulares pareados o adotam sozinhos. Um navegador avisa uma vez por certificado (autoassinado); é esperado.
 - **Desenvolvedores:** a API para um futuro app nativo está em [docs/REMOTE_API.md](../../REMOTE_API.md).
 
 ### 📱 App de celular para Android e iPhone (novo na 3.0.8)

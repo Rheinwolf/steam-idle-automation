@@ -4,10 +4,10 @@
 
 De telefoon-app heeft hetzelfde versienummer als de pc-programma's en wordt voor elke release opnieuw gebouwd. Ontbreekt een versie hier, dan is er aan de app niets veranderd.
 
-## [3.1.0] – 2026-12-19
+## [3.1.3] – 2026-12-19
 
 ### Beveiliging – Versleutelde verbinding
-- **Controleert de vingerafdruk van de pc:** met een pc vanaf 3.1.0 gebruikt de app HTTPS en accepteert alleen het certificaat uit de QR-code. Oudere pc's werken nog zonder versleuteling.
+- **Controleert de vingerafdruk van de pc:** met een pc vanaf 3.1.3 gebruikt de app HTTPS en accepteert alleen het certificaat uit de QR-code. Oudere pc's werken nog zonder versleuteling.
 - **Nieuwe pc-certificaten zonder scannen:** maakt de pc een nieuw certificaat, dan controleert de app een bewijs van de pc en neemt het zelf over, ook op de achtergrond. Klopt het bewijs niet, dan stopt ze en vraagt om opnieuw te scannen.
 - **Koppelen door te typen:** de app toont de vingerafdruk van de pc om te vergelijken met het pc-scherm. Het overzicht toont 🔒 als de verbinding versleuteld is.
 - **Tests:** 3 nieuwe tests (2 tegen een echte versleutelde Python-server), 21 in totaal.

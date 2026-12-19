@@ -4,14 +4,36 @@
 
 Os dois programas compartilham um mesmo número de versão e saem no mesmo release. Uma versão que não aparece aqui não traz mudanças para este programa.
 
-## [3.1.0] – 2026-12-19
+## [3.1.3] – 2026-12-19
 
 ### Segurança – Controle remoto pelo celular criptografado
 - **HTTPS com certificado próprio do PC:** o controle remoto pelo celular agora é criptografado (TLS). O programa cria o próprio certificado na primeira execução; os dois programas o compartilham (`remote_tls_cert.pem` ao lado de `config.json`).
 - **Pinning:** o QR code traz a impressão digital do certificado. O app só aceita esse certificado, então ninguém no mesmo Wi-Fi consegue espionar ou se passar pelo seu PC. *Configurações → Controle remoto pelo celular* mostra a impressão digital.
 - **Novo certificado – você escolhe:** *nunca*, *a cada início* (padrão) ou *a cada X dias/semanas*. Celulares pareados adotam o novo sozinhos, protegidos por um segredo do QR – sem novo escaneamento.
 - **Navegador:** o controle web avisa uma vez por certificado (autoassinado); é esperado. A criptografia pode ser desligada.
-- **Testes:** 8 testes novos, 100 no total.
+- **Testes:** 8 testes novos, 108 no total.
+
+## [3.1.2] – 2026-12-19
+
+### Adicionado – Vigia de jogos grátis por tempo limitado
+- **Vigia:** uma nova linha na aba Free Packages pergunta à Steam Store a cada poucas horas (você escolhe de quanto em quanto, 0 = desligado) quais jogos pagos estão com 100 % de desconto agora – grátis para sempre – e resgata os novos sozinho enquanto o app está aberto. Jogos free-to-play ficam de fora.
+- Ele respeita seu limite de ativações, pula o que você já tem, já resgatou ou pulou, e só informa o que encontrou se o resgate automático estiver desligado ou você não estiver conectado. *Verificar agora* executa na hora; a linha mostra a próxima e a última verificação. Desligado por padrão; os dois apps compartilham o arquivo free_watch.json.
+- **Testes:** 5 testes novos (`free_watch_test.dart`), 100 no total.
+
+## [3.1.1] – 2026-12-19
+
+### Adicionado – Desbloqueio natural de conquistas
+- **Desbloquear naturalmente:** um novo botão nas configurações desbloqueia primeiro as conquistas mais comuns – ordenadas por quantos jogadores no mundo as têm – para que seu perfil se preencha como o de um jogador de verdade, e não na ordem interna do jogo.
+- **Pausas aleatórias:** ao lado de *Intervalo* agora há um campo *até*. Se for maior que o intervalo, cada pausa entre duas conquistas tem uma duração aleatória entre os dois (ex.: 5–30 minutos). A prévia e a confirmação mostram isso. Ambos ficam desligados por padrão; o comportamento antigo continua igual.
+- **Testes:** 1 testes novos (`achievement_view_test.dart`), 95 no total.
+
+## [3.1.0] – 2026-12-19
+
+### Adicionado – Visão de conquistas por jogo (desbloquear ou bloquear conquistas específicas)
+- **Clique direito num jogo → Mostrar conquistas:** uma janela lista todas as conquistas desse jogo com estado, descrição, a data em que você desbloqueou e quantos jogadores no mundo a têm. Com busca e filtro *Todas / Desbloqueadas / Bloqueadas*. Os textos vêm no idioma do seu cliente Steam.
+- **Desbloqueie ou bloqueie de novo exatamente o que você selecionar** – com confirmação, salvo na Steam na hora. Bloquear de novo (como o Steam Achievement Manager) também apaga a data de desbloqueio. Conquistas protegidas 🔒 (só o servidor do jogo pode mudá-las) ficam de fora. As execuções automáticas continuam nunca mexendo em conquistas sozinhas.
+- **Como funciona:** o worker tem dois modos novos, `--list-achievements` e `--unlock` / `--lock` com nomes de conquistas; a Steam mostra o jogo em execução por alguns segundos enquanto lê ou salva.
+- **Testes:** 2 testes novos (`achievement_view_test.dart`), 94 no total.
 
 ## [3.0.9] – 2026-12-19
 

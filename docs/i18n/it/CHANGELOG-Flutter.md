@@ -4,14 +4,36 @@
 
 Entrambi i programmi condividono lo stesso numero di versione e vengono pubblicati insieme. Una versione assente qui non contiene modifiche a questo programma.
 
-## [3.1.0] – 2026-12-19
+## [3.1.3] – 2026-12-19
 
 ### Sicurezza – Telecomando da telefono cifrato
 - **HTTPS con certificato del PC:** il telecomando da telefono ora è cifrato (TLS). Il programma crea il proprio certificato al primo avvio; entrambi i programmi lo condividono (`remote_tls_cert.pem` accanto a `config.json`).
 - **Pinning:** il codice QR contiene l'impronta del certificato. L'app accetta solo quel certificato, quindi nessuno sulla stessa Wi-Fi può ascoltare o fingersi il tuo PC. *Impostazioni → Telecomando da telefono* mostra l'impronta.
 - **Nuovo certificato – scegli tu:** *mai*, *a ogni avvio* (predefinito) o *ogni X giorni/settimane*. I telefoni associati adottano quello nuovo da soli, protetti da un segreto del QR – senza nuova scansione.
 - **Browser:** il telecomando web avvisa una volta per certificato (autofirmato); è normale. La cifratura si può disattivare.
-- **Test:** 8 nuovi test, 100 in totale.
+- **Test:** 8 nuovi test, 108 in totale.
+
+## [3.1.2] – 2026-12-19
+
+### Aggiunto – Sentinella per i giochi gratis a tempo
+- **Sentinella:** una nuova riga nella scheda Free Packages chiede allo Steam Store ogni poche ore (scegli tu ogni quante, 0 = spento) quali giochi a pagamento sono ora scontati del 100 % – gratis per sempre – e riscatta da sola quelli nuovi finché l'app è aperta. I free-to-play restano fuori.
+- Rispetta il tuo limite di attivazioni, salta ciò che possiedi, hai già riscattato o saltato, e si limita a segnalare le scoperte se il riscatto automatico è spento o non hai effettuato l'accesso. *Controlla ora* la avvia subito; la riga mostra il prossimo e l'ultimo controllo. Spenta di default; le due app condividono il file free_watch.json.
+- **Test:** 5 nuovi test (`free_watch_test.dart`), 100 in totale.
+
+## [3.1.1] – 2026-12-19
+
+### Aggiunto – Sblocco naturale degli obiettivi
+- **Sblocca in modo naturale:** un nuovo interruttore nelle impostazioni sblocca prima gli obiettivi più comuni – ordinati in base a quanti giocatori nel mondo li hanno – così il tuo profilo si riempie come quello di un giocatore vero e non nell'ordine interno del gioco.
+- **Pause casuali:** accanto a *Ritardo* ora c'è un campo *fino a*. Se è maggiore del ritardo, ogni pausa tra due obiettivi ha una durata casuale tra i due valori (es. 5–30 minuti). L'anteprima e la conferma lo indicano. Entrambe le opzioni sono disattivate di default; il comportamento di prima resta uguale.
+- **Test:** 1 nuovi test (`achievement_view_test.dart`), 95 in totale.
+
+## [3.1.0] – 2026-12-19
+
+### Aggiunto – Vista obiettivi per gioco (sbloccare o ribloccare singoli obiettivi)
+- **Clic destro su un gioco → Mostra obiettivi:** una finestra elenca tutti gli obiettivi di quel gioco con stato, descrizione, la data in cui l'hai sbloccato e quanti giocatori nel mondo lo hanno. Con ricerca e filtro *Tutti / Sbloccati / Bloccati*. I testi arrivano nella lingua del tuo client Steam.
+- **Sblocca o riblocca esattamente ciò che selezioni** – con conferma, salvato subito su Steam. Ribloccare (come Steam Achievement Manager) cancella anche la data di sblocco. Gli obiettivi protetti 🔒 (solo il server del gioco può cambiarli) vengono esclusi. Le esecuzioni automatiche continuano a non toccare mai gli obiettivi da sole.
+- **Come funziona:** il worker ha due nuove modalità, `--list-achievements` e `--unlock` / `--lock` con i nomi degli obiettivi; Steam mostra il gioco in esecuzione per qualche secondo durante lettura o salvataggio.
+- **Test:** 2 nuovi test (`achievement_view_test.dart`), 94 in totale.
 
 ## [3.0.9] – 2026-12-19
 

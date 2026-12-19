@@ -4,14 +4,36 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
-## [3.1.0] – 2026-12-19
+## [3.1.3] – 2026-12-19
 
 ### Security – Encrypted phone remote
 - **HTTPS with the PC's own certificate:** the phone remote now runs encrypted (TLS). The program makes its own certificate on first start; both programs share it (`remote_tls_cert.pem` next to `config.json`).
 - **Pinning:** the QR code carries the certificate's fingerprint. The phone app accepts only that certificate, so nobody on the same Wi-Fi can listen in or pretend to be your PC. *Settings → Phone remote* shows the fingerprint.
 - **New certificate – you choose:** *never*, *at every program start* (default) or *every X days/weeks*. Paired phones take the new one over by themselves, secured by a secret from the QR code – no new scan needed.
 - **Browser:** the web remote shows a one-time warning per certificate (self-made, not from an authority); that is expected. Encryption can be switched off.
-- **Tests:** 8 new tests, 100 in total.
+- **Tests:** 8 new tests, 108 in total.
+
+## [3.1.2] – 2026-12-19
+
+### Added – Watcher for limited-time giveaways
+- **Watcher:** a new row in the Free Packages tab asks the Steam Store every few hours (you pick how many, 0 = off) which paid games are 100 % off right now – free to keep – and claims the new ones by itself, while the app is open. Free-to-play titles are left out.
+- It respects your activation limit, skips what you own, already claimed or skipped, and only reports the finds when automatic claiming is off or you are not logged in. *Check now* runs it at once; the row shows the next and the last check. Off by default; both apps share the file free_watch.json.
+- **Tests:** 5 new tests (`free_watch_test.dart`), 100 in total.
+
+## [3.1.1] – 2026-12-19
+
+### Added – Natural achievement unlocking
+- **Unlock naturally:** a new switch in the settings unlocks the most common achievements first – sorted by how many players worldwide have them – so your profile fills up the way it would for a real player instead of in the game's internal order.
+- **Random pauses:** next to *Delay* there is now a *to* field. When it is larger than the delay, every pause between two achievements is a random length in between (e.g. 5–30 minutes). The preview and the confirmation say so. Both are off by default; the old behaviour stays the same.
+- **Tests:** 1 new tests (`achievement_view_test.dart`), 95 in total.
+
+## [3.1.0] – 2026-12-19
+
+### Added – Achievement view for each game (unlock or lock single achievements)
+- **Right-click a game → Show achievements:** a window lists every achievement of that game with its state, description, the date you unlocked it and how many players worldwide have it. Search and *All / Unlocked / Locked* filter included. The texts come in the language of your Steam client.
+- **Unlock or lock again exactly what you select** – with a confirmation, saved on Steam right away. Locking again (like Steam Achievement Manager) also removes the unlock date. Protected 🔒 achievements (only the game's server may change them) are left out. The automatic runs still never touch achievements on their own.
+- **How it works:** the worker has two new modes, `--list-achievements` and `--unlock` / `--lock` with achievement names; Steam shows the game as running for a few seconds while it reads or saves.
+- **Tests:** 2 new tests (`achievement_view_test.dart`), 94 in total.
 
 ## [3.0.9] – 2026-12-19
 

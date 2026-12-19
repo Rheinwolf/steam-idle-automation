@@ -24,7 +24,7 @@ import sys
 import time
 from ctypes import POINTER, c_bool, c_char_p, c_int, c_int32, c_uint32, c_void_p, create_string_buffer
 from pathlib import Path
-from typing import Callable, Optional
+from typing import Callable, Iterable, Optional
 
 from . import config as cfg
 
@@ -259,6 +259,24 @@ def find_dll(explicit: Optional[str] = None, steam_path: str = "",
     )
 
 
+def natural_order(names: list[bytes], rates: dict[str, float]) -> list[bytes]:
+    """Most common achievements first (by worldwide unlock rate), unknown ones last; ties keep their order."""
+    def key(item: tuple[int, bytes]) -> tuple[int, float, int]:
+        idx, name = item
+        rate = rates.get(name.decode("utf-8", "replace"))
+        return (1, 0.0, idx) if rate is None else (0, -rate, idx)
+    return [name for _, name in sorted(enumerate(names), key=key)]
+
+
+def pause_seconds(delay: float, delay_max: float = 0.0,
+                  rng: Optional[Callable[[float, float], float]] = None) -> float:
+    """Fixed ``delay``, or a random pause between ``delay`` and ``delay_max`` when that is larger."""
+    if delay_max > delay:
+        import random
+        return (rng or random.uniform)(delay, delay_max)
+    return delay
+
+
 class Steamworks:
     """Minimal Steamworks session for exactly one AppID."""
 
@@ -428,7 +446,9 @@ class Steamworks:
     def unlock_achievements(self, max_count: int = 0, delay_seconds: float = 0.0,
                             should_stop: Callable[[], bool] = lambda: False,
                             on_unlock: Optional[Callable[[int, int, str], None]] = None,
-                            skip: Optional[set[str]] = None) -> tuple[int, int, int]:
+                            skip: Optional[set[str]] = None, order: Optional[dict[str, float]] = None,
+                            delay_max_seconds: float = 0.0,
+                            rng: Optional[Callable[[float, float], float]] = None) -> tuple[int, int, int]:
         """Unlock achievements, optionally capped at ``max_count`` and spaced by ``delay_seconds``.
 
         ``skip`` holds API names that must not be touched (protected, server-only
@@ -437,6 +457,11 @@ class Steamworks:
         Returns ``(newly_unlocked, total, remaining_locked)``. When ``delay_seconds`` > 0,
         ``StoreStats`` is called after each individual achievement so Steam records
         distinct unlock timestamps, and waiting aborts promptly when ``should_stop`` triggers.
+
+        Natural unlocking: ``order`` maps API names to their worldwide unlock rate,
+        so the most common achievements come first (unknown ones last, schema order
+        kept), and with ``delay_max_seconds`` > ``delay_seconds`` every pause is a
+        random length in between.
         """
         total = self.load_stats()
         if total == 0:
@@ -468,6 +493,8 @@ class Steamworks:
         if not locked:
             return 0, total, 0
 
+        if order:
+            locked = natural_order(locked, order)
         batch = locked[:max_count] if max_count > 0 else locked
         unlocked = 0
         attempted = 0
@@ -493,7 +520,7 @@ class Steamworks:
                     if on_unlock is not None:
                         on_unlock(unlocked, len(batch), name.decode("utf-8", "replace"))
                 if idx + 1 < len(batch):
-                    wait_until = time.monotonic() + delay_seconds
+                    wait_until = time.monotonic() + pause_seconds(delay_seconds, delay_max_seconds, rng)
                     while time.monotonic() < wait_until:
                         if should_stop():
                             break
@@ -503,6 +530,104 @@ class Steamworks:
                         break
         self.run_callbacks()
         return unlocked, total, max(0, len(locked) - attempted)
+
+    def list_achievements(self, skip: Optional[set[str]] = None) -> list[dict]:
+        """Every achievement of the game with its state, for the achievement view.
+
+        Each entry: ``name`` (API name), ``display``, ``desc``, ``hidden``,
+        ``achieved``, ``unlocktime`` (Unix time, 0 = unknown) and ``protected``.
+        Texts come in the language of the Steam client.
+        """
+        total = self.load_stats()
+        if total == 0:
+            return []
+        stats = self._user_stats()
+        get_name = self._stats_fn("GetAchievementName", c_char_p, [c_uint32])
+        get_state = self._stats_fn("GetAchievement", c_bool, [c_char_p, POINTER(c_bool)])
+        get_time = self._stats_fn("GetAchievementAndUnlockTime", c_bool,
+                                  [c_char_p, POINTER(c_bool), POINTER(c_uint32)])
+        get_attr = self._stats_fn("GetAchievementDisplayAttribute", c_char_p, [c_char_p, c_char_p])
+        if get_name is None:
+            raise SteamworksError("GetAchievementName is missing in this DLL.")
+        skip = skip or set()
+
+        def attr(name: bytes, key: bytes) -> str:
+            if get_attr is None:
+                return ""
+            raw = get_attr(stats, name, key)
+            return raw.decode("utf-8", "replace") if raw else ""
+
+        items: list[dict] = []
+        for index in range(total):
+            name = get_name(stats, index)
+            if not name:
+                continue
+            achieved = c_bool(False)
+            stamp = c_uint32(0)
+            if get_time is not None:
+                get_time(stats, name, ctypes.byref(achieved), ctypes.byref(stamp))
+            elif get_state is not None:
+                get_state(stats, name, ctypes.byref(achieved))
+            api = name.decode("utf-8", "replace")
+            items.append({
+                "name": api,
+                "display": attr(name, b"name") or api,
+                "desc": attr(name, b"desc"),
+                "hidden": attr(name, b"hidden") == "1",
+                "achieved": bool(achieved.value),
+                "unlocktime": int(stamp.value) if achieved.value else 0,
+                "protected": api in skip,
+            })
+        return items
+
+    def set_achievements(self, unlock: Iterable[str] = (), lock: Iterable[str] = (),
+                         skip: Optional[set[str]] = None) -> list[tuple[str, str]]:
+        """Unlock and lock (clear) exactly the named achievements, then save once.
+
+        Returns ``(name, result)`` pairs, result = ``unlocked``, ``locked``,
+        ``unchanged``, ``protected``, ``unknown`` or ``failed``.
+        """
+        total = self.load_stats()
+        stats = self._user_stats()
+        get_name = self._stats_fn("GetAchievementName", c_char_p, [c_uint32])
+        get_state = self._stats_fn("GetAchievement", c_bool, [c_char_p, POINTER(c_bool)])
+        set_ach = self._stats_fn("SetAchievement", c_bool, [c_char_p])
+        clear_ach = self._stats_fn("ClearAchievement", c_bool, [c_char_p])
+        store = self._stats_fn("StoreStats", c_bool)
+        if not (get_name and set_ach and clear_ach and store):
+            raise SteamworksError("Achievement functions are missing in this DLL.")
+        known: set[str] = set()
+        for index in range(total):
+            raw = get_name(stats, index)
+            if raw:
+                known.add(raw.decode("utf-8", "replace"))
+        skip = skip or set()
+        results: list[tuple[str, str]] = []
+        changed = 0
+        for want, names in ((True, list(unlock)), (False, list(lock))):
+            for api in names:
+                if api not in known:
+                    results.append((api, "unknown"))
+                    continue
+                if api in skip:
+                    results.append((api, "protected"))
+                    continue
+                key = api.encode("utf-8")
+                if get_state is not None:
+                    current = c_bool(False)
+                    if get_state(stats, key, ctypes.byref(current)) and bool(current.value) == want:
+                        results.append((api, "unchanged"))
+                        continue
+                ok = set_ach(stats, key) if want else clear_ach(stats, key)
+                if ok:
+                    changed += 1
+                    results.append((api, "unlocked" if want else "locked"))
+                else:
+                    results.append((api, "failed"))
+        if changed:
+            self._store_stats(stats, store)
+        self.run_callbacks()
+        return results
 
     def unlock_all_achievements(self) -> tuple[int, int]:
         """Unlock every achievement at once. Returns (newly_unlocked, total)."""

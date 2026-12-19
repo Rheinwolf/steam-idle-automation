@@ -4,14 +4,36 @@
 
 Beide programma's delen één versienummer en verschijnen in dezelfde release. Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
-## [3.1.0] – 2026-12-19
+## [3.1.3] – 2026-12-19
 
 ### Beveiliging – Versleutelde telefoonbediening
 - **HTTPS met eigen pc-certificaat:** de telefoonbediening is nu versleuteld (TLS). Het programma maakt bij de eerste start zijn eigen certificaat; beide programma's delen het (`remote_tls_cert.pem` naast `config.json`).
 - **Pinning:** de QR-code bevat de vingerafdruk van het certificaat. De app accepteert alleen dat certificaat, dus niemand op hetzelfde wifi kan meeluisteren of zich voordoen als je pc. *Instellingen → Telefoonbediening* toont de vingerafdruk.
 - **Nieuw certificaat – jij kiest:** *nooit*, *bij elke start* (standaard) of *elke X dagen/weken*. Gekoppelde telefoons nemen het nieuwe zelf over, beveiligd met een geheim uit de QR-code – geen nieuwe scan nodig.
 - **Browser:** de webbediening waarschuwt één keer per certificaat (zelf gemaakt); dat is normaal. Versleuteling kan uit.
-- **Tests:** 8 nieuwe tests, 100 in totaal.
+- **Tests:** 8 nieuwe tests, 108 in totaal.
+
+## [3.1.2] – 2026-12-19
+
+### Toegevoegd – Wachter voor tijdelijke gratis acties
+- **Wachter:** een nieuwe regel in het tabblad Free Packages vraagt de Steam Store om de paar uur (jij kiest hoe vaak, 0 = uit) welke betaalde games nu 100 % korting hebben – gratis om te houden – en claimt de nieuwe vanzelf zolang de app open is. Free-to-play-titels blijven erbuiten.
+- Hij houdt zich aan je activeringslimiet, slaat over wat je al hebt, al geclaimd of overgeslagen hebt, en meldt de vondsten alleen als automatisch claimen uit staat of je niet ingelogd bent. *Nu controleren* start hem meteen; de regel toont de volgende en de laatste controle. Standaard uit; beide apps delen het bestand free_watch.json.
+- **Tests:** 5 nieuwe tests (`free_watch_test.dart`), in totaal 100.
+
+## [3.1.1] – 2026-12-19
+
+### Toegevoegd – Prestaties natuurlijk ontgrendelen
+- **Natuurlijk ontgrendelen:** een nieuwe schakelaar in de instellingen ontgrendelt eerst de meest voorkomende prestaties – gesorteerd op hoeveel spelers wereldwijd ze hebben – zodat je profiel zich vult zoals bij een echte speler in plaats van in de interne volgorde van het spel.
+- **Willekeurige pauzes:** naast *Vertraging* staat nu een veld *tot*. Is dat groter dan de vertraging, dan duurt elke pauze tussen twee prestaties willekeurig lang, ergens daartussen (bijv. 5–30 minuten). Voorbeeld en bevestiging vermelden dat. Beide staan standaard uit; het oude gedrag blijft hetzelfde.
+- **Tests:** 1 nieuwe tests (`achievement_view_test.dart`), in totaal 95.
+
+## [3.1.0] – 2026-12-19
+
+### Toegevoegd – Prestatieoverzicht per spel (losse prestaties ontgrendelen of weer vergrendelen)
+- **Rechtsklik op een spel → Prestaties tonen:** een venster toont alle prestaties van dat spel met status, beschrijving, de datum waarop je ze ontgrendelde en hoeveel spelers wereldwijd ze hebben. Met zoeken en filter *Alle / Ontgrendeld / Vergrendeld*. De teksten komen in de taal van je Steam-client.
+- **Precies ontgrendelen of weer vergrendelen wat je selecteert** – met bevestiging, meteen op Steam opgeslagen. Weer vergrendelen (zoals Steam Achievement Manager) wist ook de ontgrendeldatum. Beschermde 🔒 prestaties (alleen de server van het spel mag ze wijzigen) worden overgeslagen. De automatische runs raken prestaties nog steeds nooit uit zichzelf aan.
+- **Hoe het werkt:** de worker heeft twee nieuwe modi, `--list-achievements` en `--unlock` / `--lock` met prestatienamen; Steam toont het spel een paar seconden als actief tijdens lezen of opslaan.
+- **Tests:** 2 nieuwe tests (`achievement_view_test.dart`), in totaal 94.
 
 ## [3.0.9] – 2026-12-19
 

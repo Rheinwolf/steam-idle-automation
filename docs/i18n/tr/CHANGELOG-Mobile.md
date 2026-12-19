@@ -4,10 +4,10 @@
 
 Telefon uygulaması PC programlarıyla aynı sürüm numarasını taşır ve her sürüm için yeniden derlenir. Burada olmayan bir sürüm uygulamada değişiklik içermez.
 
-## [3.1.0] – 2026-12-19
+## [3.1.3] – 2026-12-19
 
 ### Güvenlik – Şifreli bağlantı
-- **PC'nin parmak izini denetler:** 3.1.0 veya daha yeni bir PC ile uygulama HTTPS kullanır ve yalnızca QR koddaki sertifikayı kabul eder. Eski PC'ler şifresiz çalışmaya devam eder.
+- **PC'nin parmak izini denetler:** 3.1.3 veya daha yeni bir PC ile uygulama HTTPS kullanır ve yalnızca QR koddaki sertifikayı kabul eder. Eski PC'ler şifresiz çalışmaya devam eder.
 - **Taramadan yeni PC sertifikaları:** PC yeni bir sertifika oluşturduğunda uygulama PC'den gelen bir kanıtı denetler ve onu arka planda da kendiliğinden devralır. Kanıt yanlışsa durur ve yeniden taramanızı ister.
 - **Yazarak eşleme:** uygulama, PC ekranıyla karşılaştırmanız için PC'nin parmak izini gösterir. Genel bakış, bağlantı şifreliyken 🔒 gösterir.
 - **Testler:** 3 yeni test (2'si gerçek şifreli Python sunucusuna karşı), toplam 21.

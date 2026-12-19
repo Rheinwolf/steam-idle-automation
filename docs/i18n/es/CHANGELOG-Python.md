@@ -4,14 +4,36 @@
 
 Ambos programas comparten un mismo número de versión y se publican juntos. Una versión que falta aquí no contiene cambios en este programa.
 
-## [3.1.0] – 2026-12-19
+## [3.1.3] – 2026-12-19
 
 ### Seguridad – Control remoto móvil cifrado
 - **HTTPS con certificado propio del PC:** el control remoto móvil ahora va cifrado (TLS). El programa crea su propio certificado al primer inicio; ambos programas lo comparten (`remote_tls_cert.pem` junto a `config.json`).
 - **Pinning:** el código QR lleva la huella del certificado. La app solo acepta ese certificado, así nadie en la misma Wi-Fi puede escuchar ni hacerse pasar por tu PC. *Ajustes → Control remoto móvil* muestra la huella.
 - **Nuevo certificado – tú decides:** *nunca*, *en cada inicio* (predeterminado) o *cada X días/semanas*. Los móviles emparejados adoptan el nuevo solos, protegidos por un secreto del QR – sin volver a escanear.
 - **Navegador:** el control web avisa una vez por certificado (autofirmado); es normal. El cifrado se puede desactivar.
-- **Pruebas:** 11 pruebas nuevas, 270 en total.
+- **Pruebas:** 11 pruebas nuevas, 289 en total.
+
+## [3.1.2] – 2026-12-19
+
+### Añadido – Vigilante de regalos por tiempo limitado
+- **Vigilante:** una fila nueva en la pestaña Free Packages pregunta a la Steam Store cada pocas horas (tú eliges cada cuántas, 0 = apagado) qué juegos de pago están ahora al 100 % de descuento – gratis para siempre – y reclama los nuevos por sí solo mientras la aplicación está abierta. Los free-to-play quedan fuera.
+- Respeta tu límite de activaciones, omite lo que ya tienes, ya reclamaste u omitiste, y solo informa de lo encontrado si la reclamación automática está apagada o no has iniciado sesión. *Comprobar ahora* lo lanza al momento; la fila muestra la próxima y la última comprobación. Apagado por defecto; ambas aplicaciones comparten el archivo free_watch.json.
+- **Pruebas:** 7 pruebas nuevas (`test_free_watch.py`), 283 en total.
+
+## [3.1.1] – 2026-12-19
+
+### Añadido – Desbloqueo natural de logros
+- **Desbloquear de forma natural:** un interruptor nuevo en los ajustes desbloquea primero los logros más comunes – ordenados por cuántos jugadores del mundo los tienen – para que tu perfil se llene como el de un jugador real y no en el orden interno del juego.
+- **Pausas aleatorias:** junto a *Retraso* ahora hay un campo *hasta*. Si es mayor que el retraso, cada pausa entre dos logros dura un tiempo aleatorio entre ambos (p. ej. 5–30 minutos). La vista previa y la confirmación lo indican. Ambas opciones están desactivadas por defecto; el comportamiento de siempre no cambia.
+- **Pruebas:** 4 pruebas nuevas (`test_natural_unlock.py`), 276 en total.
+
+## [3.1.0] – 2026-12-19
+
+### Añadido – Vista de logros por juego (desbloquear o bloquear logros concretos)
+- **Clic derecho en un juego → Mostrar logros:** una ventana lista todos los logros de ese juego con su estado, descripción, la fecha en que lo desbloqueaste y cuántos jugadores del mundo lo tienen. Con búsqueda y filtro *Todos / Desbloqueados / Bloqueados*. Los textos llegan en el idioma de tu cliente de Steam.
+- **Desbloquea o vuelve a bloquear exactamente lo que selecciones** – con confirmación, guardado en Steam al momento. Volver a bloquear (como Steam Achievement Manager) también borra la fecha de desbloqueo. Los logros protegidos 🔒 (solo el servidor del juego puede cambiarlos) se omiten. Las ejecuciones automáticas siguen sin tocar nunca los logros por su cuenta.
+- **Cómo funciona:** el worker tiene dos modos nuevos, `--list-achievements` y `--unlock` / `--lock` con nombres de logros; Steam muestra el juego en ejecución unos segundos mientras lee o guarda.
+- **Pruebas:** 8 pruebas nuevas (`test_achievement_view.py`), 272 en total.
 
 ## [3.0.9] – 2026-12-19
 

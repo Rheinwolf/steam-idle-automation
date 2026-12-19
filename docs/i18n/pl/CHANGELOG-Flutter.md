@@ -4,14 +4,36 @@
 
 Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
-## [3.1.0] – 2026-12-19
+## [3.1.3] – 2026-12-19
 
 ### Bezpieczeństwo – Szyfrowany pilot w telefonie
 - **HTTPS z własnym certyfikatem PC:** pilot w telefonie działa teraz szyfrowanie (TLS). Program tworzy własny certyfikat przy pierwszym uruchomieniu; oba programy go współdzielą (`remote_tls_cert.pem` obok `config.json`).
 - **Pinning:** kod QR zawiera odcisk certyfikatu. Aplikacja akceptuje tylko ten certyfikat, więc nikt w tej samej sieci Wi-Fi nie podsłucha ani nie podszyje się pod Twój PC. *Ustawienia → Pilot w telefonie* pokazuje odcisk.
 - **Nowy certyfikat – Ty decydujesz:** *nigdy*, *przy każdym uruchomieniu* (domyślnie) lub *co X dni/tygodni*. Sparowane telefony same przejmują nowy, zabezpieczone sekretem z kodu QR – bez ponownego skanowania.
 - **Przeglądarka:** pilot webowy ostrzega raz na certyfikat (samopodpisany); to normalne. Szyfrowanie można wyłączyć.
-- **Testy:** 8 nowych testów, łącznie 100.
+- **Testy:** 8 nowych testów, łącznie 108.
+
+## [3.1.2] – 2026-12-19
+
+### Dodano – Strażnik czasowych darmowych promocji
+- **Strażnik:** nowy wiersz w karcie Free Packages co kilka godzin (sam wybierasz co ile, 0 = wyłączony) pyta Steam Store, które płatne gry mają teraz 100 % zniżki – za darmo na zawsze – i sam odbiera nowe, dopóki aplikacja jest otwarta. Gry free-to-play są pomijane.
+- Przestrzega twojego limitu aktywacji, pomija to, co już masz, odebrałeś lub pominąłeś, i tylko zgłasza znaleziska, gdy automatyczne odbieranie jest wyłączone albo nie jesteś zalogowany. *Sprawdź teraz* uruchamia go od razu; wiersz pokazuje następne i ostatnie sprawdzenie. Domyślnie wyłączony; obie aplikacje współdzielą plik free_watch.json.
+- **Testy:** 5 nowych testów (`free_watch_test.dart`), łącznie 100.
+
+## [3.1.1] – 2026-12-19
+
+### Dodano – Naturalne odblokowywanie osiągnięć
+- **Odblokowuj naturalnie:** nowy przełącznik w ustawieniach odblokowuje najpierw najczęstsze osiągnięcia – posortowane według tego, ilu graczy na świecie je ma – żeby profil zapełniał się jak u prawdziwego gracza, a nie w wewnętrznej kolejności gry.
+- **Losowe przerwy:** obok *Opóźnienia* jest teraz pole *do*. Jeśli jest większe niż opóźnienie, każda przerwa między dwoma osiągnięciami ma losową długość pomiędzy nimi (np. 5–30 minut). Podgląd i potwierdzenie to pokazują. Obie opcje są domyślnie wyłączone; dotychczasowe działanie się nie zmienia.
+- **Testy:** 1 nowych testów (`achievement_view_test.dart`), łącznie 95.
+
+## [3.1.0] – 2026-12-19
+
+### Dodano – Widok osiągnięć dla każdej gry (odblokowanie lub ponowne zablokowanie wybranych)
+- **Prawy klik na grę → Pokaż osiągnięcia:** okno pokazuje wszystkie osiągnięcia tej gry ze stanem, opisem, datą odblokowania i odsetkiem graczy na świecie, którzy je mają. Z wyszukiwaniem i filtrem *Wszystkie / Odblokowane / Zablokowane*. Teksty są w języku twojego klienta Steam.
+- **Odblokuj lub zablokuj ponownie dokładnie to, co zaznaczysz** – z potwierdzeniem, od razu zapisane w Steam. Ponowne zablokowanie (jak w Steam Achievement Manager) usuwa też datę odblokowania. Chronione 🔒 osiągnięcia (zmienić je może tylko serwer gry) są pomijane. Automatyczne przebiegi nadal nigdy same nie ruszają osiągnięć.
+- **Jak to działa:** worker ma dwa nowe tryby, `--list-achievements` oraz `--unlock` / `--lock` z nazwami osiągnięć; podczas odczytu lub zapisu Steam przez kilka sekund pokazuje grę jako uruchomioną.
+- **Testy:** 2 nowych testów (`achievement_view_test.dart`), łącznie 94.
 
 ## [3.0.9] – 2026-12-19
 

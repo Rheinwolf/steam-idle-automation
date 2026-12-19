@@ -5,6 +5,8 @@ Usage (from the project folder)::
     python -m steam_idle.worker --appid 440 --minutes 2
     python -m steam_idle.worker --appid 440 --hours 12 --achievements
     python -m steam_idle.worker --appid 440 --achievements-only
+    python -m steam_idle.worker --appid 440 --list-achievements
+    python -m steam_idle.worker --appid 440 --unlock ACH_A,ACH_B --lock ACH_C
 
 The worker registers with the running Steam client under the given AppID, so
 Steam shows the game as running and counts playtime. The real game is never
@@ -20,6 +22,7 @@ Exit codes: 0 = finished or stopped, 2 = DLL problem, 3 = Steam init failed.
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import signal
 import subprocess
@@ -63,6 +66,14 @@ def parse_args(argv: Optional[list[str]] = None) -> argparse.Namespace:
                         help="maximum achievements to unlock per run (0 = all)")
     parser.add_argument("--achievements-delay", type=float, default=0.0,
                         help="seconds to wait between each unlocked achievement (0 = instant)")
+    parser.add_argument("--achievements-natural", action="store_true",
+                        help="natural unlocking: most common achievements first (worldwide unlock rate)")
+    parser.add_argument("--achievements-delay-max", type=float, default=0.0,
+                        help="random pause between --achievements-delay and this many seconds")
+    parser.add_argument("--list-achievements", action="store_true",
+                        help="print every achievement as 'ACH_ITEM <json>' and exit")
+    parser.add_argument("--unlock", default="", help="comma-separated achievement API names to unlock")
+    parser.add_argument("--lock", default="", help="comma-separated achievement API names to lock again")
     parser.add_argument("--dll", help="path to steam_api64.dll")
     parser.add_argument("--steam-path", default="",
                         help="Steam folder (for the protected-achievement list; found automatically if empty)")
@@ -76,6 +87,8 @@ def parse_args(argv: Optional[list[str]] = None) -> argparse.Namespace:
         parser.error("--achievements-max must be zero or positive")
     if args.achievements_delay < 0:
         parser.error("--achievements-delay must be zero or positive")
+    if args.achievements_delay_max < 0:
+        parser.error("--achievements-delay-max must be zero or positive")
     if args.minutes is not None:
         args.seconds = args.minutes * 60
     else:
@@ -85,7 +98,24 @@ def parse_args(argv: Optional[list[str]] = None) -> argparse.Namespace:
     if args.achievements_only:
         args.achievements = True
         args.seconds = ACHIEVEMENT_FLUSH_SECONDS
+    args.unlock_names = split_names(args.unlock)
+    args.lock_names = split_names(args.lock)
+    args.manage = bool(args.list_achievements or args.unlock_names or args.lock_names)
+    if args.manage:
+        args.achievements = False
+        args.achievements_only = False
+        args.seconds = ACHIEVEMENT_FLUSH_SECONDS if (args.unlock_names or args.lock_names) else 0.0
     return args
+
+
+def split_names(text: str) -> list[str]:
+    """``"A, B,,C"`` -> ``["A", "B", "C"]`` (order kept, duplicates removed)."""
+    seen: list[str] = []
+    for part in (text or "").split(","):
+        name = part.strip()
+        if name and name not in seen:
+            seen.append(name)
+    return seen
 
 
 def _configure_utf8_stdio() -> None:
@@ -186,10 +216,22 @@ def _protected_names(appid: int, steam_path: str = "") -> set[str]:
         return set()
 
 
+def _global_rates(appid: int) -> dict[str, float]:
+    """Worldwide unlock rate per achievement (empty without network)."""
+    try:
+        if __package__ in (None, ""):
+            from steam_idle.achievement_view import fetch_global_percentages
+        else:
+            from .achievement_view import fetch_global_percentages
+        return fetch_global_percentages(appid)
+    except Exception:
+        return {}
+
+
 def run(args: argparse.Namespace) -> int:
     appid = args.appid
     debug = bool(getattr(args, "debug", False))
-    endless = args.seconds == 0 and not args.achievements_only
+    endless = args.seconds == 0 and not args.achievements_only and not getattr(args, "manage", False)
     if debug:
         say(
             appid,
@@ -232,6 +274,9 @@ def run(args: argparse.Namespace) -> int:
             return True
         return False
 
+    if getattr(args, "manage", False):
+        return _manage_achievements(steam, args, should_stop, method, dll.name)
+
     try:
         say(appid, f"Connected to Steam via {method} ({dll.name})")
         if args.achievements:
@@ -247,12 +292,19 @@ def run(args: argparse.Namespace) -> int:
                 if protected:
                     say(appid, f"{len(protected)} protected achievement(s) skipped "
                                "(server-only, Steam ignores a client unlock)")
+                order = None
+                if getattr(args, "achievements_natural", False):
+                    order = _global_rates(appid)
+                    say(appid, f"Natural unlocking: {len(order)} worldwide unlock rate(s), most common first"
+                               if order else "Natural unlocking: no worldwide unlock rates, game order kept")
                 unlocked, total, remaining = steam.unlock_achievements(
                     max_count=args.achievements_max,
                     delay_seconds=args.achievements_delay,
                     should_stop=should_stop,
                     on_unlock=on_unlock,
                     skip=protected,
+                    order=order,
+                    delay_max_seconds=getattr(args, "achievements_delay_max", 0.0),
                 )
                 say(appid, f"Achievements: {unlocked} newly unlocked, {total} in total, {remaining} remaining, "
                            f"{steam.last_protected} protected")
@@ -288,6 +340,39 @@ def run(args: argparse.Namespace) -> int:
             say(appid, f"DEBUG shutdown stop_requested={_stop_requested}")
         steam.shutdown()
     status(appid, "finished" if finished else "stopped")
+    return EXIT_OK
+
+
+def _manage_achievements(steam: Steamworks, args: argparse.Namespace, should_stop, method: str,
+                         dll_name: str) -> int:
+    """Achievement view: list every achievement, or unlock/lock exactly the named ones."""
+    appid = args.appid
+    try:
+        say(appid, f"Connected to Steam via {method} ({dll_name})")
+        protected = _protected_names(appid, getattr(args, "steam_path", ""))
+        status(appid, "achievements")
+        if args.list_achievements:
+            items = steam.list_achievements(skip=protected)
+            for item in items:
+                say(appid, "ACH_ITEM " + json.dumps(item, ensure_ascii=False))
+            say(appid, f"ACH_LIST_DONE {len(items)}")
+        if args.unlock_names or args.lock_names:
+            results = steam.set_achievements(args.unlock_names, args.lock_names, skip=protected)
+            for name, result in results:
+                say(appid, f"ACH_SET {result} {name}")
+            changed = sum(1 for _, r in results if r in ("unlocked", "locked"))
+            say(appid, f"ACH_SET_DONE {changed}/{len(results)}")
+            status(appid, "saving")
+            end = time.monotonic() + args.seconds  # let Steam send the change to its servers
+            while time.monotonic() < end and not should_stop():
+                steam.run_callbacks()
+                time.sleep(0.25)
+    except SteamworksError as exc:
+        status(appid, "error", str(exc))
+        steam.shutdown()
+        return EXIT_OK
+    steam.shutdown()
+    status(appid, "finished")
     return EXIT_OK
 
 

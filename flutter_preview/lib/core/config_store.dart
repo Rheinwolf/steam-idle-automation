@@ -42,6 +42,8 @@ class AppConfig {
     this.achievementsMaxParallel = 1,
     this.achievementsMax = 0,
     this.achievementsDelaySeconds = 1.0,
+    this.achievementsDelayMaxSeconds = 0.0,
+    this.achievementsNatural = false,
     this.achievementsOrder = 'progress',
     this.playtimeOrder = 'least_left',
     // Free Packages Discovery & Pipeline
@@ -59,6 +61,8 @@ class AppConfig {
     this.freeSkipIgnored = true,
     this.freeOnlyWishlist = false,
     this.freeOnlyPromos = false,
+    this.freeWatchHours = 0,
+    this.freeWatchClaim = true,
     this.refundGuard = true,
     this.refundGuardDays = 14,
     this.refundGuardHours = 2.0,
@@ -138,6 +142,12 @@ class AppConfig {
   final int achievementsMaxParallel;
   final int achievementsMax;
   final double achievementsDelaySeconds;
+
+  /// > achievementsDelaySeconds = every pause is random between the two (natural unlocking, #12).
+  final double achievementsDelayMaxSeconds;
+
+  /// Most common achievements first (worldwide unlock rate), like a real player (#12).
+  final bool achievementsNatural;
   final String achievementsOrder;
 
   /// Playtime queue + table order: least_left | most_left | name_asc | name_desc | random.
@@ -165,6 +175,12 @@ class AppConfig {
   /// Only claim apps on the Steam wishlist.
   final bool freeOnlyWishlist;
   final bool freeOnlyPromos;
+
+  /// Watcher mode (#13): check for new giveaways every N hours (0 = off).
+  final int freeWatchHours;
+
+  /// Watcher mode claims new giveaways itself (else only reports them).
+  final bool freeWatchClaim;
   final bool refundGuard;
   final int refundGuardDays;
   final double refundGuardHours;
@@ -440,6 +456,9 @@ class ConfigStore {
             achievementsMax: _toInt(raw['achievements_max'], 0).clamp(0, 10000),
             achievementsDelaySeconds:
                 _toDouble(raw['achievements_delay_seconds'], 1.0).clamp(0.0, 600.0),
+            achievementsDelayMaxSeconds:
+                _toDouble(raw['achievements_delay_max_seconds'], 0.0).clamp(0.0, 86400.0),
+            achievementsNatural: raw['achievements_natural'] == true,
             achievementsOrder: (raw['achievements_order'] ?? 'progress').toString(),
             playtimeOrder: (raw['playtime_order'] ?? 'least_left').toString(),
             freeIncludeGames: raw['free_include_games'] != false,
@@ -456,6 +475,8 @@ class ConfigStore {
             freeSkipIgnored: raw['free_skip_ignored'] != false,
             freeOnlyWishlist: raw['free_only_wishlist'] == true,
             freeOnlyPromos: raw['free_only_promos'] == true,
+            freeWatchHours: _toInt(raw['free_watch_hours'], 0).clamp(0, 168),
+            freeWatchClaim: raw['free_watch_claim'] != false,
             refundGuard: raw['refund_guard'] != false,
             refundGuardDays: _toInt(raw['refund_guard_days'], 14).clamp(1, 60),
             refundGuardHours: _toDouble(raw['refund_guard_hours'], 2.0).clamp(0.5, 24.0),

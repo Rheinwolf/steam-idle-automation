@@ -24,6 +24,8 @@ if __package__ in (None, ""):
     __package__ = "steam_idle"  # noqa: A001
 
 from . import __version__, config as cfg
+from .achievement_view import (RESULTS_OK, apply_percentages, fetch_global_percentages, format_unlock_time,
+                               plan_changes, run_worker, summary)
 from .cleanup import cleanup_steam_leftovers, restart_steam
 from .config import (ACH_ORDER_MODES, ACH_ORDER_PROGRESS, ACH_ORDER_RANDOM, FREE_WINDOW_LIMIT_MAX, PT_ORDER_LEAST_LEFT,
                      PT_ORDER_MODES,
@@ -69,7 +71,7 @@ from .scheduler import (MODE_ACHIEVEMENTS, MODE_IDLE, SKIP_DONE, SKIP_EXCLUDED, 
 from .steam_login import capture_steam_login, clear_login_profile, refresh_steam_cookies_headless
 from .steamworks import SteamworksError, find_dll
 from .virtual_table import VirtualTable
-from . import purchase_result, qrcodegen, refund_guard, remote_server, remote_tls, updater
+from . import free_watch, purchase_result, qrcodegen, refund_guard, remote_server, remote_tls, updater
 
 # Emergency brake for silent session renewals inside the Free Packages pipeline
 RENEW_BRAKE_MAX = 3
@@ -432,6 +434,8 @@ class App:
         self._pending_load_callbacks: list[tuple] = []
         self._next_auto_refresh_at = 0.0
         self._free_claim_refresh_at = 0.0
+        self._free_watch_busy = False
+        self._free_watch_state = free_watch.load_watch_state(cfg.FREE_WATCH_FILE)
         self._realtime_claimed_games: dict[int, Game] = {}
         self._realtime_feed_after_id: Optional[str] = None
         self._closing = False
@@ -883,6 +887,26 @@ class App:
                             command=self._on_free_checks_changed).pack(side="left", padx=(0, 10))
         check_row.grid(row=5, column=1, sticky="w", pady=1)
 
+        # Watcher mode (#13): look for new limited-time giveaways every few hours
+        watch_row = ttk.Frame(flt_grp)
+        ttk.Label(flt_grp, text=t("free_watch")).grid(row=6, column=0, sticky="w", padx=(0, 8), pady=1)
+        ttk.Label(watch_row, text=t("free_watch_every")).pack(side="left", padx=(0, 4))
+        self.vars["free_watch_hours"] = tk.StringVar(value=str(s.free_watch_hours))
+        watch_spin = ttk.Spinbox(watch_row, from_=0, to=free_watch.WATCH_HOURS_MAX, increment=1, width=5,
+                                 textvariable=self.vars["free_watch_hours"], command=self._on_free_watch_changed)
+        watch_spin.pack(side="left")
+        watch_spin.bind("<FocusOut>", lambda *_: self._on_free_watch_changed())
+        ttk.Label(watch_row, text=t("free_watch_hours_off")).pack(side="left", padx=(4, 10))
+        self.vars["free_watch_claim"] = tk.BooleanVar(value=s.free_watch_claim)
+        ttk.Checkbutton(watch_row, text=t("free_watch_claim"), variable=self.vars["free_watch_claim"],
+                        command=self._on_free_watch_changed).pack(side="left", padx=(0, 10))
+        ttk.Button(watch_row, text=t("free_watch_now"), style="Compact.TButton",
+                   command=lambda: self._run_free_watch(manual=True)).pack(side="left", padx=(0, 10))
+        self.vars["free_watch_status"] = tk.StringVar(value="")
+        ttk.Label(watch_row, textvariable=self.vars["free_watch_status"], style="Muted.TLabel").pack(side="left")
+        watch_row.grid(row=6, column=1, sticky="w", pady=1)
+        self._update_free_watch_status()
+
         self.vars["free_filter_summary"] = tk.StringVar(value="")
         ttk.Label(flt_grp, textvariable=self.vars["free_filter_summary"], style="Muted.TLabel",
                   wraplength=880, justify="left").grid(row=4, column=0, columnspan=2, sticky="w", pady=(1, 0))
@@ -1078,6 +1102,10 @@ class App:
         self.vars["achievements_delay_seconds"] = tk.StringVar(value=f"{s.achievements_delay_seconds:g}")
         ttk.Spinbox(pacing_row, from_=0, to=86400, increment=5, width=5,
                     textvariable=self.vars["achievements_delay_seconds"]).pack(side="left", padx=(6, 0))
+        ttk.Label(pacing_row, text=t("achievements_delay_max_seconds")).pack(side="left", padx=(8, 0))
+        self.vars["achievements_delay_max_seconds"] = tk.StringVar(value=f"{s.achievements_delay_max_seconds:g}")
+        ttk.Spinbox(pacing_row, from_=0, to=86400, increment=5, width=5,
+                    textvariable=self.vars["achievements_delay_max_seconds"]).pack(side="left", padx=(6, 0))
         ttk.Label(extras, text=t("achievements_pacing")).grid(row=0, column=0, sticky="w", pady=2, padx=(0, 12))
         pacing_row.grid(row=0, column=1, columnspan=2, sticky="w", pady=2)
         self.vars["pacing_preview"] = tk.StringVar(value="")
@@ -1088,6 +1116,11 @@ class App:
         ))
         self.vars["achievements_max"].trace_add("write", lambda *_: self._update_pacing_preview())
         self.vars["achievements_delay_seconds"].trace_add("write", lambda *_: self._update_pacing_preview())
+        self.vars["achievements_delay_max_seconds"].trace_add("write", lambda *_: self._update_pacing_preview())
+        self.vars["achievements_natural"] = tk.BooleanVar(value=s.achievements_natural)
+        ttk.Checkbutton(extras, text=t("achievements_natural"), variable=self.vars["achievements_natural"],
+                        command=self._update_pacing_preview
+                        ).grid(row=5, column=0, columnspan=3, sticky="w", pady=(4, 2))
         self._update_pacing_preview()
         self._update_slot_pool_preview()
         ach_order_settings_combo = ttk.Combobox(
@@ -1932,6 +1965,10 @@ class App:
                 command=lambda aid=appid, nm=name: self._start_single_playtime(aid, nm),
             )
             menu.add_separator()
+        menu.add_command(
+            label=t("lib_ctx_ach_view"),
+            command=lambda aid=appid, nm=name: self._open_achievement_view(aid, nm),
+        )
         menu.add_command(label=t("free_ctx_open_steam"), command=lambda r=row: self._on_lib_row_activate(0, r))
 
         def _copy_appid(val: str = appid_str) -> None:
@@ -2141,6 +2178,8 @@ class App:
                 include_achievements=(self.ach_scheduler is not None or self.view_mode == "achievements"),
                 silent=True,
             )
+
+        self._maybe_run_free_watch()
 
         # Accumulate real wall-clock Free Packages runtime (including cooldown & pipeline) for rhythm ETA
         if self.pipeline_active:
@@ -2979,6 +3018,15 @@ class App:
             text = self.t("pacing_preview_cap_instant", par=par_label, max=max_cnt)
         else:
             text = self.t("pacing_preview_cap_delay", par=par_label, max=max_cnt, sec=f"{delay:g}")
+        try:
+            delay_max = float(str(self.vars["achievements_delay_max_seconds"].get()).replace(",", ".").strip() or 0)
+        except (KeyError, ValueError):
+            delay_max = 0.0
+        if delay > 0 and delay_max > delay:
+            text += " " + self.t("pacing_preview_random", lo=f"{delay:g}", hi=f"{delay_max:g}")
+        natural = self.vars.get("achievements_natural")
+        if natural is not None and natural.get():
+            text += " " + self.t("pacing_preview_natural")
         self.vars["pacing_preview"].set(text)
 
     def _selected_storage_mode(self) -> str:
@@ -3058,6 +3106,8 @@ class App:
         s.achievements_max_parallel = number("achievements_max_parallel", int)
         s.achievements_max = number("achievements_max", int)
         s.achievements_delay_seconds = number("achievements_delay_seconds", float)
+        s.achievements_delay_max_seconds = number("achievements_delay_max_seconds", float)
+        s.achievements_natural = bool(self.vars["achievements_natural"].get())
         s.achievements_order = normalize_achievements_order(self._selected_ach_order())
         s.test_appid = number("test_appid", int)
         s.excluded = parse_excluded(self.vars["excluded"].get())
@@ -3588,6 +3638,135 @@ class App:
             btn.configure(text=label, style="CompactAccent.TButton" if tab == self._ach_status_tab
                           else "Compact.TButton")
 
+    # -- achievement view (one game) ----------------------------------------
+    def _open_achievement_view(self, appid: int, name: str) -> None:
+        """Window with every achievement of one game; unlock or lock single ones."""
+        dll = self._dll()
+        if dll is None:
+            return
+        t = self.t
+        win = tk.Toplevel(self.root)
+        win.title(t("achv_title", name=name))
+        win.geometry("920x600")
+        win.configure(bg=PANEL)
+        head = ttk.Label(win, text=t("achv_loading", name=name), padding=(12, 10, 12, 4), justify="left")
+        head.pack(fill="x")
+        ttk.Label(win, text=t("achv_hint"), padding=(12, 0, 12, 6), justify="left",
+                  foreground=MUTED, wraplength=880).pack(fill="x")
+        bar = ttk.Frame(win, padding=(12, 0, 12, 6))
+        bar.pack(fill="x")
+        search_var = tk.StringVar()
+        show_var = tk.StringVar(value="all")
+        ttk.Label(bar, text=t("achv_search")).pack(side="left")
+        search = ttk.Entry(bar, textvariable=search_var, width=28)
+        search.pack(side="left", padx=(4, 12))
+        for key in ("all", "unlocked", "locked"):
+            ttk.Radiobutton(bar, text=t(f"achv_show_{key}"), value=key, variable=show_var).pack(side="left", padx=3)
+        frame = ttk.Frame(win)
+        frame.pack(fill="both", expand=True, padx=12)
+        cols = ("state", "display", "desc", "when", "percent")
+        tree = ttk.Treeview(frame, columns=cols, show="headings", selectmode="extended")
+        for col, width, anchor in (("state", 46, "center"), ("display", 220, "w"), ("desc", 380, "w"),
+                                   ("when", 130, "w"), ("percent", 80, "e")):
+            tree.heading(col, text=t(f"achv_col_{col}"), anchor=anchor)
+            tree.column(col, width=width, anchor=anchor, stretch=col in ("display", "desc"))
+        scroll = ttk.Scrollbar(frame, orient="vertical", command=tree.yview)
+        tree.configure(yscrollcommand=scroll.set)
+        scroll.pack(side="right", fill="y")
+        tree.pack(side="left", fill="both", expand=True)
+        buttons = ttk.Frame(win, padding=12)
+        buttons.pack(fill="x")
+        state: dict = {"rows": [], "busy": False}
+
+        def render() -> None:
+            needle = search_var.get().strip().lower()
+            show = show_var.get()
+            tree.delete(*tree.get_children())
+            for row in state["rows"]:
+                if show == "unlocked" and not row.achieved:
+                    continue
+                if show == "locked" and row.achieved:
+                    continue
+                if needle and needle not in f"{row.display} {row.desc} {row.name}".lower():
+                    continue
+                mark = ("🔒" if row.protected else "") + ("✓" if row.achieved else "✗")
+                desc = row.desc or (t("achv_hidden") if row.hidden else "")
+                pct = "" if row.percent is None else f"{row.percent:.1f} %"
+                tree.insert("", "end", iid=row.name,
+                            values=(mark, row.display, desc, format_unlock_time(row.unlocktime), pct))
+            got, total, prot = summary(state["rows"])
+            head.configure(text=t("achv_summary", name=name, got=got, total=total, protected=prot))
+
+        search_var.trace_add("write", lambda *_: render())
+        show_var.trace_add("write", lambda *_: render())
+
+        def set_busy(busy: bool, text: str = "") -> None:
+            state["busy"] = busy
+            for btn in (b_unlock, b_lock, b_reload):
+                btn.state(["disabled"] if busy else ["!disabled"])
+            if text:
+                head.configure(text=text)
+
+        def load() -> None:
+            set_busy(True, t("achv_loading", name=name))
+
+            def work() -> None:
+                result = run_worker(appid, list_all=True, dll=dll, steam_path=self.settings.steam_path)
+                percents = fetch_global_percentages(appid) if result.rows else {}
+                apply_percentages(result.rows, percents)
+
+                def done() -> None:
+                    if not win.winfo_exists():
+                        return
+                    state["rows"] = result.rows
+                    set_busy(False)
+                    if result.error and not result.rows:
+                        head.configure(text=t("achv_error", error=result.error))
+                    elif not result.rows:
+                        head.configure(text=t("achv_none", name=name))
+                    else:
+                        render()
+                self.events.put(("call", done))
+
+            threading.Thread(target=work, daemon=True).start()
+
+        def change(unlock: bool) -> None:
+            if state["busy"]:
+                return
+            names = plan_changes(state["rows"], tree.selection(), unlock)
+            if not names:
+                messagebox.showinfo(t("title"), t("achv_nothing_selected"), parent=win)
+                return
+            key = "achv_confirm_unlock" if unlock else "achv_confirm_lock"
+            if not messagebox.askyesno(t("title"), t(key, n=len(names), name=name), parent=win):
+                return
+            set_busy(True, t("achv_saving"))
+
+            def work() -> None:
+                result = run_worker(appid, unlock=names if unlock else (), lock=() if unlock else names,
+                                    dll=dll, steam_path=self.settings.steam_path)
+                ok = sum(1 for _, r in result.changes if r in RESULTS_OK)
+                msg = (t("achv_error", error=result.error) if result.error
+                       else t("achv_changed", ok=ok, n=len(names), name=name))
+
+                def done() -> None:
+                    self._append(msg)
+                    self.status.set(msg)
+                    if win.winfo_exists():
+                        load()
+                self.events.put(("call", done))
+
+            threading.Thread(target=work, daemon=True).start()
+
+        b_unlock = ttk.Button(buttons, text=t("achv_unlock"), command=lambda: change(True))
+        b_unlock.pack(side="left")
+        b_lock = ttk.Button(buttons, text=t("achv_lock"), command=lambda: change(False))
+        b_lock.pack(side="left", padx=8)
+        b_reload = ttk.Button(buttons, text=t("achv_reload"), command=load)
+        b_reload.pack(side="left")
+        ttk.Button(buttons, text=t("free_skipped_close"), command=win.destroy).pack(side="right")
+        load()
+
     def _show_list(self, games: list[Game]) -> None:
         sel = select_games(games, self.done, self.settings, random_seed=self._pt_random_seed)
         win = tk.Toplevel(self.root)
@@ -3662,6 +3841,11 @@ class App:
         max_text = str(s.achievements_max) if s.achievements_max > 0 else self.t("pacing_all")
         delay_text = (self.t("pacing_every", sec=f"{s.achievements_delay_seconds:g}")
                       if s.achievements_delay_seconds > 0 else self.t("pacing_instant"))
+        if s.achievements_delay_seconds > 0 and s.achievements_delay_max_seconds > s.achievements_delay_seconds:
+            delay_text = self.t("pacing_every_random", lo=f"{s.achievements_delay_seconds:g}",
+                                hi=f"{s.achievements_delay_max_seconds:g}")
+        if s.achievements_natural:
+            delay_text += ", " + self.t("pacing_natural_short")
         return self.t("pacing_summary_custom", par=par_label, max=max_text, delay=delay_text)
 
     def on_achievements(self) -> None:
@@ -3803,9 +3987,12 @@ class App:
             "free_owned_from_steam", "free_precheck", "free_skip_ignored", "free_only_wishlist", "free_only_promos",
             "free_save_cookies", "free_cooldown_probe_enabled", "pipeline_claim",
             "pipeline_reload", "pipeline_achievements", "pipeline_playtime", "pipeline_loop",
+            "free_watch_claim",
         ):
             if attr in self.vars:
                 setattr(s, attr, bool(self.vars[attr].get()))
+        if "free_watch_hours" in self.vars:
+            s.free_watch_hours = free_watch.normalize_watch_hours(self.vars["free_watch_hours"].get())
         if "free_search_term" in self.vars:
             s.free_search_term = self.vars["free_search_term"].get().strip()
         if "free_store_sort_by" in self.vars:
@@ -4243,6 +4430,152 @@ class App:
             pass
         self._update_free_filter_summary()
         self._render_free_table(force=True)
+
+    # -- Watcher mode for giveaways (#13) -------------------------------------
+    def _on_free_watch_changed(self) -> None:
+        before = self.settings.free_watch_hours
+        self._sync_free_vars_to_settings()
+        try:
+            save_settings(self.settings)
+        except OSError:
+            pass
+        if self.settings.free_watch_hours != before:
+            if self.settings.free_watch_hours > 0:
+                self._append(self.t("free_watch_on", hours=self.settings.free_watch_hours))
+            else:
+                self._append(self.t("free_watch_off"))
+        self._update_free_watch_status()
+
+    def _update_free_watch_status(self) -> None:
+        if "free_watch_status" not in self.vars:
+            return
+        hours = self.settings.free_watch_hours
+        st = self._free_watch_state
+        if self._free_watch_busy:
+            text = self.t("free_watch_checking")
+        elif hours <= 0:
+            text = self.t("free_watch_status_off")
+        else:
+            nxt = st.next_check_at(hours)
+            when = time.strftime("%H:%M", time.localtime(nxt)) if nxt > time.time() else self.t("free_watch_soon")
+            text = self.t("free_watch_status_next", when=when)
+        if st.last_check > 0:
+            text += "  ·  " + self.t("free_watch_last",
+                                      when=time.strftime("%d.%m. %H:%M", time.localtime(st.last_check)))
+        self.vars["free_watch_status"].set(text)
+
+    def _maybe_run_free_watch(self) -> None:
+        hours = self.settings.free_watch_hours
+        if hours <= 0 or self._free_watch_busy or self.pipeline_active:
+            return
+        if self._free_watch_state.is_due(hours):
+            self._run_free_watch(manual=False)
+
+    def _run_free_watch(self, manual: bool = False) -> None:
+        """Ask Steam for current giveaways and claim the new ones (in the background)."""
+        if self._free_watch_busy:
+            return
+        if self.pipeline_active and manual:
+            messagebox.showinfo(self.t("title"), self.t("busy_free"))
+            return
+        if manual:
+            self._sync_free_vars_to_settings()
+        s = self.settings
+        session = SteamWebSession(s.free_sessionid, s.free_steam_login_secure)
+        claim = bool(s.free_watch_claim) and session.is_configured
+        owned_apps, _owned_subs, _hist = self._owned_sets_fast()
+        owned_apps = set(owned_apps)
+        self._free_watch_busy = True
+        self._update_free_watch_status()
+        t = self.t
+
+        def ui(fn) -> None:
+            self.events.put(("call", fn))
+
+        def work() -> None:
+            results: dict[str, str] = {}
+            items: list[FreeItem] = []
+            lines: list[str] = []
+            try:
+                items = free_watch.find_giveaways()
+                with self._claimed_lock:
+                    hist = load_claimed(cfg.CLAIMED_FREE_FILE)
+                new = free_watch.select_new_giveaways(items, hist, owned_apps)
+                lines.append(t("free_watch_found", total=len(items), new=len(new)))
+                if new and not claim:
+                    names = ", ".join(i.display_name for i in new[:10])
+                    lines.append(t("free_watch_report_only", names=names) if s.free_watch_claim
+                                 else t("free_watch_report", names=names))
+                    for item in new:
+                        results[item.key] = "found"
+                for item in (new if claim else []):
+                    if self.pipeline_active:
+                        lines.append(t("free_watch_pipeline_took_over"))
+                        break
+                    with self._claimed_lock:
+                        hist = load_claimed(cfg.CLAIMED_FREE_FILE)
+                    if s.free_window_limit > 0 and hist.window_count(s.free_window_minutes) >= s.free_window_limit:
+                        lines.append(t("free_watch_window_full"))
+                        break
+                    subid = item.subid
+                    if subid is None and item.appid is not None:
+                        subid, rstatus = resolve_free_subid(item.appid, session)
+                        if rstatus == CLAIM_AUTH_ERROR:
+                            lines.append(t("free_auth_failed"))
+                            break
+                        if rstatus == CLAIM_OWNED:
+                            results[item.key] = CLAIM_OWNED
+                            continue
+                    if subid is None:
+                        results[item.key] = CLAIM_SKIPPED
+                        lines.append(t("free_single_failed", name=item.display_name, detail="no free SubID"))
+                        continue
+                    item.subid = subid
+                    status, detail = claim_free_license(subid, session)
+                    results[item.key] = status
+                    with self._claimed_lock:
+                        hist = load_claimed(cfg.CLAIMED_FREE_FILE)
+                        if status == CLAIM_OK:
+                            hist.record_success(item)
+                        elif status == CLAIM_OWNED:
+                            hist.record_skipped(item, detail, category=SKIP_CAT_OWNED)
+                        if status in (CLAIM_OK, CLAIM_OWNED):
+                            save_claimed(hist, cfg.CLAIMED_FREE_FILE)
+                    if status == CLAIM_OK:
+                        lines.append(t("free_watch_claimed", name=item.display_name))
+                    elif status == CLAIM_OWNED:
+                        lines.append(t("free_single_owned", name=item.display_name))
+                    elif status == CLAIM_RATE_LIMITED:
+                        lines.append(t("free_watch_window_full"))
+                        break
+                    elif status == CLAIM_AUTH_ERROR:
+                        lines.append(t("free_auth_failed"))
+                        break
+                    else:
+                        lines.append(t("free_single_failed", name=item.display_name, detail=detail))
+                    time.sleep(max(0.5, float(s.free_request_delay)))
+            except FreePackagesError as exc:
+                lines.append(t("free_watch_error", error=str(exc)))
+            finally:
+                state = self._free_watch_state
+                state.remember(items, results)
+                try:
+                    free_watch.save_watch_state(state, cfg.FREE_WATCH_FILE)
+                except OSError:
+                    pass
+
+                def done() -> None:
+                    self._free_watch_busy = False
+                    for line in lines:
+                        self._append(line)
+                    if any(r == CLAIM_OK for r in results.values()):
+                        self._invalidate_owned_cache(include_steam=False)
+                        if self.view_mode == "free":
+                            self._render_free_table(force=True)
+                    self._update_free_watch_status()
+                ui(done)
+
+        threading.Thread(target=work, daemon=True).start()
 
     def _make_free_precheck(self, session: SteamWebSession, owned_apps: set[int]):
         """Pre-check for claim_free_batch: user filters first (not saved), then the store check (saved)."""
@@ -5587,6 +5920,11 @@ class App:
             s.achievements_delay_seconds = max(0.0, float(str(self.vars["achievements_delay_seconds"].get()).replace(",", ".")))
         except ValueError:
             pass
+        try:
+            s.achievements_delay_max_seconds = max(0.0, float(str(self.vars["achievements_delay_max_seconds"].get()).replace(",", ".")))
+        except ValueError:
+            pass
+        s.achievements_natural = bool(self.vars["achievements_natural"].get())
         s.achievements_order = normalize_achievements_order(self._selected_ach_order())
         save_settings(s)
 
