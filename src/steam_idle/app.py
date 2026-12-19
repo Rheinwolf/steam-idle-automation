@@ -1100,6 +1100,13 @@ class App:
         ttk.Label(source, textvariable=self.vars["storage_preview"], style="Muted.TLabel"
                   ).grid(row=3, column=1, columnspan=2, sticky="w", pady=(0, 2))
         self._update_storage_preview()
+        self._steam_library_labels = {mode: t("steam_library_" + mode) for mode in ("auto", "steamclient")}
+        self.vars["steam_library"] = tk.StringVar(
+            value=self._steam_library_labels.get(s.steam_library, self._steam_library_labels["auto"]))
+        field(source, 4, "steam_library",
+              ttk.Combobox(source, values=list(self._steam_library_labels.values()), width=40,
+                           textvariable=self.vars["steam_library"], state="readonly"),
+              t("hint_steam_library"))
 
         extras = group(3, "group_extras")
         pacing_row = ttk.Frame(extras)
@@ -3007,6 +3014,7 @@ class App:
         s.watch_for_new_games = bool(self.vars["watch_for_new_games"].get())
         s.pause_when_playing = bool(self.vars["pause_when_playing"].get())
         s.pause_ignore = play_detect.parse_ignore_list(self.vars["pause_ignore"].get())
+        s.steam_library = self._steam_library_mode()
         s.extra_appids = parse_excluded(self.vars["extra_appids"].get())
         s.steam_path = self.vars["steam_path"].get().strip()
         s.unlock_achievements = False
@@ -3030,9 +3038,17 @@ class App:
             return None
         return s
 
+    def _steam_library_mode(self) -> str:
+        chosen = self.vars["steam_library"].get() if "steam_library" in self.vars else ""
+        for mode, label in getattr(self, "_steam_library_labels", {}).items():
+            if label == chosen:
+                return mode
+        return getattr(self.settings, "steam_library", "auto")
+
     def _dll(self) -> Optional[str]:
         try:
-            return str(find_dll(steam_path=self.settings.steam_path))
+            return str(find_dll(steam_path=self.settings.steam_path,
+                                mode=getattr(self.settings, "steam_library", "auto")))
         except SteamworksError as exc:
             messagebox.showerror(self.t("title"), f"{self.t('dll_missing')}\n\n{exc}")
             return None
@@ -6167,6 +6183,7 @@ class App:
         s.watch_for_new_games = bool(self.vars["watch_for_new_games"].get())
         s.pause_when_playing = bool(self.vars["pause_when_playing"].get())
         s.pause_ignore = play_detect.parse_ignore_list(self.vars["pause_ignore"].get())
+        s.steam_library = self._steam_library_mode()
         try:
             s.auto_refresh_minutes = max(0, min(int(str(self.vars["auto_refresh_minutes"].get()).strip()), 1440))
         except (KeyError, ValueError):

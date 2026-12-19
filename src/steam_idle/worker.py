@@ -34,8 +34,10 @@ from typing import Optional
 if __package__ in (None, ""):  # allow "python worker.py" as well
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
     from steam_idle.steamworks import Steamworks, SteamworksError, environment_for, find_dll  # noqa: E402
+    from steam_idle.steamclient import SteamClientSession, is_steamclient  # noqa: E402
 else:
     from .steamworks import Steamworks, SteamworksError, environment_for, find_dll
+    from .steamclient import SteamClientSession, is_steamclient
 
 EXIT_OK = 0
 EXIT_DLL = 2
@@ -245,7 +247,8 @@ def run(args: argparse.Namespace) -> int:
         dll = find_dll(args.dll)
         if debug:
             say(appid, f"DEBUG dll={dll}")
-        steam = Steamworks(dll, log=lambda m: say(appid, m))
+        session = SteamClientSession if is_steamclient(dll) else Steamworks
+        steam = session(dll, log=lambda m: say(appid, m))
     except SteamworksError as exc:
         status(appid, "error", str(exc))
         return EXIT_DLL

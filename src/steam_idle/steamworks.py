@@ -210,11 +210,14 @@ def find_steam_dll(steam_folder: Optional[Path], max_candidates: int = 16,
 
 
 def find_dll(explicit: Optional[str] = None, steam_path: str = "",
-             *, platform: Optional[str] = None, machine: Optional[str] = None) -> Path:
+             *, platform: Optional[str] = None, machine: Optional[str] = None,
+             mode: str = "auto") -> Path:
     """Return the path to the Steamworks shared library for the current OS & CPU architecture.
 
     Search order: ``explicit`` argument, user data folder, executable/project folder,
-    current working directory, package folder, and installed Steam games.
+    current working directory, package folder, and installed Steam games. When none
+    of those has a ``steam_api`` library, the Steam client's own ``steamclient64.dll``
+    is used instead. ``mode="steamclient"`` goes straight to the Steam client library.
     """
     if explicit:
         path = Path(explicit)
@@ -222,7 +225,17 @@ def find_dll(explicit: Optional[str] = None, steam_path: str = "",
             return path
         raise SteamworksError(f"Steamworks library not found: {path}")
 
+    from . import steamclient
+
     plat = sys.platform if platform is None else platform
+    if steamclient.normalize_mode(mode) == "steamclient":
+        own = steamclient.find_steamclient(steam_path, plat=plat)
+        if own is not None:
+            return own
+        raise SteamworksError(
+            f"{steamclient.library_names(plat)[0]} not found – is Steam installed? "
+            "Set the Steam folder in Settings or switch the Steam library back to automatic."
+        )
     names = platform_library_names(plat)
     here = Path(__file__).resolve().parent
     seen: set[Path] = set()
@@ -237,9 +250,13 @@ def find_dll(explicit: Optional[str] = None, steam_path: str = "",
 
     from .library import find_steam_folder
 
-    found = find_steam_dll(find_steam_folder(steam_path, platform=plat), platform=plat, machine=machine)
+    steam_folder = find_steam_folder(steam_path, platform=plat)
+    found = find_steam_dll(steam_folder, platform=plat, machine=machine)
     if found is not None:
         return found
+    own = steamclient.find_steamclient(steam_path, plat=plat, steam_folder=steam_folder)
+    if own is not None:
+        return own
 
     if plat == "darwin":
         arch_hint = "arm64 / Universal2" if _is_arm64_machine(machine) else "x86_64 / Universal2"
