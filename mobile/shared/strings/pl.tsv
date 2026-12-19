@@ -103,3 +103,9 @@ fp_text	Komputer pokazuje swój odcisk w Ustawienia → Pilot w telefonie. Konty
 fp_ok	Taki sam – połącz
 enc_on	Zaszyfrowane
 enc_off	Bez szyfrowania (włącz „Szyfruj” na komputerze)
+offline_alarm_text	Alarm, gdy ten komputer przejdzie w tryb offline: wcześniej odpowiadał, a potem jest nieosiągalny (brak prądu, awaria, restart przez aktualizację Windows).
+offline_after	Alarm po
+minutes_n	%1$d min
+n_offline	Nieosiągalny od %1$d minut – czy komputer nadal działa?
+n_back	Znów osiągalny
+n_channel_offline	Alarm: komputer offline

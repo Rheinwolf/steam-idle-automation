@@ -28,6 +28,8 @@ Controlla il programma del PC dal telefono – niente cloud, niente account. Il 
 
 Panoramica con avanzamento e tempo rimanente; avvia/ferma Ore di gioco, Obiettivi e Free Packages; liste con ricerca; avvia un singolo gioco; cambia i giochi contemporanei; leggi il log; ricevi notifiche (obiettivo raggiunto, pacchetti aggiunti, sessione finita). Gli obiettivi partono solo dopo una conferma sul telefono.
 
+**Allarme offline:** se un PC non è raggiungibile per 30 minuti (15–240, impostabile per PC), il telefono ti avvisa una volta, e di nuovo quando torna.
+
 ## Sicurezza
 
 - **Disattivato per impostazione predefinita.**

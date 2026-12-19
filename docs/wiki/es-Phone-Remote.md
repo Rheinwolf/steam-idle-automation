@@ -28,6 +28,8 @@ Controla el programa del PC desde tu móvil – sin nube, sin cuenta. El móvil 
 
 Resumen con progreso y tiempo restante; iniciar/detener Tiempo de juego, Logros y Free Packages; listas con búsqueda; iniciar un solo juego; cambiar juegos a la vez; leer el registro; recibir notificaciones (objetivo alcanzado, paquetes añadidos, sesión terminada). Los logros solo empiezan tras confirmarlo en el móvil.
 
+**Alarma sin conexión:** si un PC no responde durante 30 minutos (15–240, ajustable por PC), el móvil te avisa una vez, y otra vez cuando vuelve.
+
 ## Seguridad
 
 - **Desactivado por defecto.**

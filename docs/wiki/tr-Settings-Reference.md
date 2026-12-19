@@ -11,6 +11,10 @@ Tüm ayarlar veri klasöründeki `config.json` içinde saklanır ve iki program 
 | `steam_path` | otomatik | Steam klasörü |
 | `steam_library` | `auto` | `auto` = bir oyunun `steam_api64.dll` dosyası, yoksa Steam'in `steamclient64.dll` dosyası; `steamclient` = her zaman Steam'in kendisi |
 | `check_updates` | açık | başlarken yeni sürüm ara |
+| `autostart` | kapalı | bilgisayarla birlikte başlat (sürüm başına bir oturum açma kaydı) |
+| `autostart_resume` | açık | yeniden başlatmadan sonra çalışan modlara devam et |
+| `autostart_minimized` | açık | bilgisayarla başlarken simge durumunda başlat |
+| `autostart_delay` | 60 | devam etmeden önce oturum açtıktan sonra beklenecek saniye (0–900); Steam'i de bekler |
 | `test_appid` | 480 | test düğmesi için oyun |
 
 ## Kütüphane

@@ -28,6 +28,8 @@ Pilotez le programme du PC depuis votre téléphone – pas de cloud, pas de com
 
 Vue d'ensemble avec progression et temps restant ; démarrer/arrêter Temps de jeu, Succès et Free Packages ; listes avec recherche ; lancer un seul jeu ; changer le nombre de jeux simultanés ; lire le journal ; recevoir des notifications (cible atteinte, paquets ajoutés, session terminée). Les succès ne démarrent qu'après confirmation sur le téléphone.
 
+**Alarme hors ligne :** si un PC est injoignable pendant 30 minutes (15–240, réglable par PC), le téléphone vous prévient une fois, puis à nouveau quand il revient.
+
 ## Sécurité
 
 - **Désactivée par défaut.**

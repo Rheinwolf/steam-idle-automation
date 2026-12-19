@@ -28,6 +28,8 @@ PC programını telefonunuzdan kontrol edin – bulut yok, hesap yok. Telefon do
 
 İlerleme ve kalan süreyle genel bakış; Oyun süresi, Başarımlar ve Free Packages'ı başlat/durdur; aramalı listeler; tek oyun başlatma; oyunları anında değiştirme; günlüğü okuma; bildirimler (hedefe ulaşıldı, paketler eklendi, çalışma bitti). Başarımlar yalnızca telefonda onaydan sonra başlar.
 
+**Çevrimdışı alarmı:** bir bilgisayara 30 dakika ulaşılamazsa (15–240, bilgisayar başına ayarlanır) telefon bir kez, geri geldiğinde de bir kez bildirir.
+
 ## Güvenlik
 
 - **Varsayılan olarak kapalı.**

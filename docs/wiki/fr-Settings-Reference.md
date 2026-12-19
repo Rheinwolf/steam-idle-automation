@@ -11,6 +11,10 @@ Tous les réglages sont stockés dans `config.json` dans le dossier de données 
 | `steam_path` | auto | dossier Steam |
 | `steam_library` | `auto` | `auto` = le `steam_api64.dll` d'un jeu, sinon le `steamclient64.dll` de Steam ; `steamclient` = toujours celui de Steam |
 | `check_updates` | activé | chercher une nouvelle version au démarrage |
+| `autostart` | désactivé | démarrer avec le PC (une entrée de connexion par édition) |
+| `autostart_resume` | activé | après un redémarrage, reprendre les modes en cours |
+| `autostart_minimized` | activé | démarrer réduit lors du démarrage avec le PC |
+| `autostart_delay` | 60 | secondes d'attente après la connexion avant de reprendre (0–900) ; attend aussi Steam |
 | `test_appid` | 480 | jeu du bouton de test |
 
 ## Bibliothèque

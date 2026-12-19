@@ -103,3 +103,9 @@ fp_text	O PC mostra sua impressão digital em Configurações → Controle pelo 
 fp_ok	Igual – conectar
 enc_on	Criptografado
 enc_off	Sem criptografia (ative "Criptografar" no PC)
+offline_alarm_text	Alarme quando este PC fica offline: ele respondia e depois deixa de ser alcançável (queda de energia, travamento, reinício por atualização do Windows).
+offline_after	Alarme após
+minutes_n	%1$d min
+n_offline	Inacessível há %1$d minutos – o PC ainda está ligado?
+n_back	Acessível novamente
+n_channel_offline	Alarme de PC offline

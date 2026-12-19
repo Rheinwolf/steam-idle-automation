@@ -11,6 +11,10 @@ Tutte le impostazioni sono salvate in `config.json` nella cartella dati e condiv
 | `steam_path` | auto | cartella di Steam |
 | `steam_library` | `auto` | `auto` = `steam_api64.dll` di un gioco, altrimenti `steamclient64.dll` di Steam; `steamclient` = sempre quella di Steam |
 | `check_updates` | sì | cerca una nuova release all'avvio |
+| `autostart` | no | avvia con il PC (una voce di accesso per edizione) |
+| `autostart_resume` | sì | dopo un riavvio, riprendi le modalità in corso |
+| `autostart_minimized` | sì | avvia ridotto a icona all'avvio con il PC |
+| `autostart_delay` | 60 | secondi di attesa dopo l'accesso prima di riprendere (0–900); attende anche Steam |
 | `test_appid` | 480 | gioco del pulsante di prova |
 
 ## Libreria

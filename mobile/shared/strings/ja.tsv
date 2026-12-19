@@ -103,3 +103,9 @@ fp_text	PC は 設定 → スマホリモコン にフィンガープリント�
 fp_ok	同じ – 接続
 enc_on	暗号化済み
 enc_off	暗号化なし（PC で「暗号化」をオン）
+offline_alarm_text	このPCがオフラインになったら通知:応答していたのに到達できなくなった場合(停電、クラッシュ、Windows Update による再起動)。
+offline_after	通知までの時間
+minutes_n	%1$d 分
+n_offline	%1$d 分間応答がありません – PCはまだ動いていますか?
+n_back	再び接続できます
+n_channel_offline	PCオフライン通知

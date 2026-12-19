@@ -103,3 +103,9 @@ fp_text	Le PC affiche son empreinte sous Paramètres → Télécommande mobile. 
 fp_ok	Identique – connecter
 enc_on	Chiffré
 enc_off	Non chiffré (activez « Chiffrer » sur le PC)
+offline_alarm_text	Alerte quand ce PC se déconnecte : il répondait puis devient injoignable (coupure de courant, plantage, redémarrage par une mise à jour Windows).
+offline_after	Alerte après
+minutes_n	%1$d min
+n_offline	Injoignable depuis %1$d minutes – le PC est-il toujours allumé ?
+n_back	De nouveau joignable
+n_channel_offline	Alerte PC hors ligne

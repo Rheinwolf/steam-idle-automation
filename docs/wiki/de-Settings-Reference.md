@@ -11,6 +11,10 @@ Alle Einstellungen liegen in `config.json` im Datenordner und gelten für beide 
 | `steam_path` | auto | Steam-Ordner |
 | `steam_library` | `auto` | `auto` = `steam_api64.dll` eines Spiels, sonst Steams `steamclient64.dll`; `steamclient` = immer Steams eigene |
 | `check_updates` | an | beim Start nach neuem Release suchen |
+| `autostart` | aus | mit dem PC starten (ein Anmelde-Eintrag pro Version) |
+| `autostart_resume` | an | nach einem Neustart die Modi fortsetzen, die liefen |
+| `autostart_minimized` | an | beim Start mit dem PC minimiert starten |
+| `autostart_delay` | 60 | Sekunden Wartezeit nach der Anmeldung vor dem Fortsetzen (0–900); wartet auch auf Steam |
 | `test_appid` | 480 | Spiel für den Test-Knopf |
 
 ## Bibliothek

@@ -11,6 +11,10 @@
 | `steam_path` | ऑटो | Steam फ़ोल्डर |
 | `steam_library` | `auto` | `auto` = किसी गेम की `steam_api64.dll`, नहीं तो Steam की `steamclient64.dll`; `steamclient` = हमेशा Steam की अपनी |
 | `check_updates` | चालू | शुरू होने पर नई रिलीज़ देखें |
+| `autostart` | बंद | PC के साथ शुरू करें (हर संस्करण के लिए एक साइन-इन प्रविष्टि) |
+| `autostart_resume` | चालू | रीस्टार्ट के बाद चल रहे मोड जारी रखें |
+| `autostart_minimized` | चालू | PC के साथ शुरू होने पर मिनिमाइज़ करके शुरू करें |
+| `autostart_delay` | 60 | साइन-इन के बाद जारी रखने से पहले प्रतीक्षा के सेकंड (0–900); Steam का भी इंतज़ार करता है |
 | `test_appid` | 480 | टेस्ट बटन का गेम |
 
 ## लाइब्रेरी

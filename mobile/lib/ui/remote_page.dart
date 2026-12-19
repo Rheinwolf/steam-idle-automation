@@ -426,6 +426,30 @@ class _SettingsState extends State<_Settings> {
           Expanded(child: Note(t('notifications_text'))),
           Switch(value: pc.notify, onChanged: (v) => s.setNotify(pc.id, v)),
         ]),
+        if (pc.notify) ...[
+          const SizedBox(height: 8),
+          Row(children: [
+            Expanded(child: Note(t('offline_alarm_text'))),
+            Switch(
+              key: const ValueKey('offline_alarm'),
+              value: pc.offlineAlarm,
+              onChanged: (v) => s.setOfflineAlarm(pc.id, on: v),
+            ),
+          ]),
+          if (pc.offlineAlarm)
+            Row(children: [
+              Expanded(child: Note(t('offline_after'))),
+              DropdownButton<int>(
+                key: const ValueKey('offline_minutes'),
+                value: const [15, 30, 60, 120, 240].contains(pc.offlineMinutes) ? pc.offlineMinutes : 30,
+                items: [
+                  for (final m in const [15, 30, 60, 120, 240])
+                    DropdownMenuItem(value: m, child: Text(t('minutes_n', [m]))),
+                ],
+                onChanged: (m) => m == null ? null : s.setOfflineAlarm(pc.id, minutes: m),
+              ),
+            ]),
+        ],
       ]),
       const SizedBox(height: 12),
       Section(title: t('about'), tag: '', children: [

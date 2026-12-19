@@ -103,3 +103,9 @@ fp_text	De pc toont zijn vingerafdruk onder Instellingen → Telefoon-afstandsbe
 fp_ok	Gelijk – verbinden
 enc_on	Versleuteld
 enc_off	Niet versleuteld (zet op de pc "Versleutelen" aan)
+offline_alarm_text	Alarm als deze pc offline gaat: hij reageerde eerst en is daarna onbereikbaar (stroomstoring, crash, herstart door Windows-update).
+offline_after	Alarm na
+minutes_n	%1$d min
+n_offline	Al %1$d minuten onbereikbaar – staat de pc nog aan?
+n_back	Weer bereikbaar
+n_channel_offline	Pc-offline-alarm

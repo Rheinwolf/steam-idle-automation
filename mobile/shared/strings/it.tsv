@@ -103,3 +103,9 @@ fp_text	Il PC mostra la sua impronta in Impostazioni → Telecomando dal telefon
 fp_ok	Uguale – connetti
 enc_on	Cifrato
 enc_off	Non cifrato (attiva «Cifra» sul PC)
+offline_alarm_text	Allarme quando questo PC va offline: rispondeva e poi non è più raggiungibile (blackout, crash, riavvio per aggiornamento di Windows).
+offline_after	Allarme dopo
+minutes_n	%1$d min
+n_offline	Non raggiungibile da %1$d minuti – il PC è ancora acceso?
+n_back	Di nuovo raggiungibile
+n_channel_offline	Allarme PC offline

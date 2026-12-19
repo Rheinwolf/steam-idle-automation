@@ -103,3 +103,9 @@ fp_text	電腦在 設定 → 手機遙控 中顯示其指紋。只有開頭相�
 fp_ok	相同 – 連線
 enc_on	已加密
 enc_off	未加密（在電腦上開啟「加密」）
+offline_alarm_text	此電腦離線時提醒:之前有回應,之後一直無法連線(停電、當機、Windows 更新重新啟動)。
+offline_after	提醒時間
+minutes_n	%1$d 分鐘
+n_offline	已 %1$d 分鐘無法連線 – 電腦還在運作嗎?
+n_back	已恢復連線
+n_channel_offline	電腦離線提醒

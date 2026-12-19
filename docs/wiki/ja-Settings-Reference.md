@@ -11,6 +11,10 @@
 | `steam_path` | 自動 | Steam フォルダー |
 | `steam_library` | `auto` | `auto` = いずれかのゲームの `steam_api64.dll`、なければ Steam の `steamclient64.dll`。`steamclient` = 常に Steam 自身のもの |
 | `check_updates` | オン | 起動時に新しいリリースを確認 |
+| `autostart` | オフ | PC と一緒に起動（エディションごとにサインイン項目を 1 つ） |
+| `autostart_resume` | オン | 再起動後、動いていたモードを再開 |
+| `autostart_minimized` | オン | PC と一緒に起動したときは最小化して起動 |
+| `autostart_delay` | 60 | サインイン後、再開までの待ち時間（秒、0–900）。Steam の起動も待つ |
 | `test_appid` | 480 | テストボタン用のゲーム |
 
 ## ライブラリ

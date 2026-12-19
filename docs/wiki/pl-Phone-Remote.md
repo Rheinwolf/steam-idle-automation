@@ -28,6 +28,8 @@ Steruj programem na komputerze z telefonu – bez chmury, bez konta. Telefon roz
 
 Przegląd z postępem i pozostałym czasem; start/stop Czasu gry, Osiągnięć i Free Packages; listy z wyszukiwaniem; uruchamianie pojedynczych gier; zmiana liczby gier naraz; czytanie dziennika; powiadomienia (cel osiągnięty, pakiety dodane, przebieg zakończony). Osiągnięcia startują dopiero po potwierdzeniu w telefonie.
 
+**Alarm offline:** jeśli komputer jest nieosiągalny przez 30 minut (15–240, ustawiane dla każdego PC), telefon powiadomi raz i ponownie, gdy wróci.
+
 ## Bezpieczeństwo
 
 - **Domyślnie wyłączony.**

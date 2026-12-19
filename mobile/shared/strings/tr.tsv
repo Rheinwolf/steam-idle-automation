@@ -103,3 +103,9 @@ fp_text	PC parmak izini Ayarlar → Telefon kumandası altında gösterir. Yaln�
 fp_ok	Aynı – bağlan
 enc_on	Şifreli
 enc_off	Şifresiz (PC'de "Şifrele"yi açın)
+offline_alarm_text	Bu PC çevrimdışı olduğunda alarm: önce yanıt verdi, sonra erişilemez oldu (elektrik kesintisi, çökme, Windows güncellemesi yeniden başlatması).
+offline_after	Şu süreden sonra alarm
+minutes_n	%1$d dk
+n_offline	%1$d dakikadır erişilemiyor – PC hâlâ açık mı?
+n_back	Yeniden erişilebilir
+n_channel_offline	PC çevrimdışı alarmı

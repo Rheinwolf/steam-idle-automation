@@ -103,3 +103,9 @@ fp_text	PC는 설정 → 휴대폰 리모컨에 지문을 표시합니다. 시�
 fp_ok	같음 – 연결
 enc_on	암호화됨
 enc_off	암호화 안 됨 (PC에서 "암호화"를 켜세요)
+offline_alarm_text	이 PC가 오프라인이 되면 알림: 응답하다가 연결할 수 없게 된 경우(정전, 충돌, Windows 업데이트 재시작).
+offline_after	알림 시점
+minutes_n	%1$d분
+n_offline	%1$d분째 연결할 수 없음 – PC가 아직 켜져 있나요?
+n_back	다시 연결됨
+n_channel_offline	PC 오프라인 알림

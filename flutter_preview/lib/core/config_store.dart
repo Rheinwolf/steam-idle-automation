@@ -16,6 +16,9 @@ class AppConfig {
     this.testAppId = 480,
     this.language = '',
     this.checkUpdates = true,
+    this.autostartResume = true,
+    this.autostartMinimized = true,
+    this.autostartDelay = 60,
     // Phone remote
     this.remoteEnabled = false,
     this.remotePort = 8765,
@@ -131,6 +134,15 @@ class AppConfig {
 
   /// Look for a newer release of this edition on start (`check_updates`, shared with the Python app).
   final bool checkUpdates;
+
+  /// L: after an autostart carry on with the modes that ran (`autostart_resume`, shared with Python).
+  final bool autostartResume;
+
+  /// L: an autostart opens the window minimized (`autostart_minimized`).
+  final bool autostartMinimized;
+
+  /// L: seconds to wait after Steam is seen before resuming (`autostart_delay`, 0–900).
+  final int autostartDelay;
 
   /// Phone remote (`remote_enabled`, `remote_port`, `remote_token`, shared with the Python app).
   final bool remoteEnabled;
@@ -483,6 +495,9 @@ class ConfigStore {
             testAppId: _toInt(raw['test_appid'], 480).clamp(1, 99999999),
             language: (raw['language'] ?? '').toString().trim(),
             checkUpdates: raw['check_updates'] != false,
+            autostartResume: raw['autostart_resume'] != false,
+            autostartMinimized: raw['autostart_minimized'] != false,
+            autostartDelay: _toInt(raw['autostart_delay'], 60).clamp(0, 900),
             remoteEnabled: raw['remote_enabled'] == true,
             remotePort: _toInt(raw['remote_port'], 8765).clamp(1024, 65535),
             remoteToken: (raw['remote_token'] ?? '').toString().trim(),

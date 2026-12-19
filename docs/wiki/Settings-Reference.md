@@ -11,6 +11,10 @@ All settings are stored in `config.json` in the data folder and are shared by bo
 | `steam_path` | auto | Steam folder |
 | `steam_library` | `auto` | `auto` = a game's `steam_api64.dll`, else Steam's `steamclient64.dll`; `steamclient` = always Steam's own |
 | `check_updates` | on | look for a new release on start |
+| `autostart` | off | start with the PC (one sign-in entry per edition) |
+| `autostart_resume` | on | after a restart, continue the modes that were running |
+| `autostart_minimized` | on | start minimized when started with the PC |
+| `autostart_delay` | 60 | seconds to wait after sign-in before continuing (0–900); also waits for Steam |
 | `test_appid` | 480 | game for the test button |
 
 ## Library

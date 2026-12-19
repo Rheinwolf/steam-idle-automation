@@ -28,6 +28,8 @@ Steuere das PC-Programm vom Handy aus – keine Cloud, kein Konto. Das Handy spr
 
 Übersicht mit Fortschritt und Restzeit; Spielzeit, Achievements und Free Packages starten/stoppen; Listen mit Suche; einzelne Spiele starten; Anzahl gleichzeitig ändern; Log lesen; Benachrichtigungen (Ziel erreicht, Pakete hinzugefügt, Lauf fertig). Achievements starten erst nach einer Bestätigung auf dem Handy.
 
+**Offline-Alarm:** Ist ein PC 30 Minuten lang nicht erreichbar (15–240, pro PC einstellbar), meldet sich das Handy einmal, und noch einmal, wenn er wieder da ist.
+
 ## Sicherheit
 
 - **Standardmäßig aus.**
