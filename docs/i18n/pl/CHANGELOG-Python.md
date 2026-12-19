@@ -4,6 +4,13 @@
 
 Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [3.0.9] – 2026-12-19
+
+### Dodano – Free Packages: tylko rozdawnictwa, dema naprawdę wyłączone
+- **Tylko rozdawnictwa (−100 %):** nowy filtr pomija gry, które zawsze są darmowe (free to play), i zostawia tylko czasowe rozdawnictwa – te, które po aktywacji zostają twoje na zawsze. Aplikacja pyta Steam Store tuż przed aktywacją (odpowiedzi zapamiętywane na tydzień w `appdetails_cache.json`).
+- **Dema naprawdę wyłączone:** przy wyłączonych *Demach* dema, które przemkną przez wyszukiwarkę Steam, są teraz rozpoznawane po danych ze sklepu i też pomijane. Oba filtry tylko ukrywają pakiety i niczego nie zapisują jako pominięte; wyłączenie przywraca wszystko.
+- **Testy:** 5 nowych testów (`test_cost_filter.py`), łącznie 264.
+
 ## [3.0.7] – 2026-12-19
 
 ### Bezpieczeństwo – Ciasteczka logowania Steam w Menedżerze poświadczeń Windows

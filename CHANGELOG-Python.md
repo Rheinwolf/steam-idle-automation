@@ -4,6 +4,13 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [3.0.9] – 2026-12-19
+
+### Added – Free Packages: only giveaways, demos really off
+- **Only giveaways (−100 %):** a new filter leaves out games that are always free (free to play) and keeps only limited-time giveaways – the ones you keep forever once claimed. The app asks the Steam Store right before claiming (answers cached for a week in `appdetails_cache.json`).
+- **Demos really off:** with *Demos* switched off, demos that slip through Steam's search are now recognised by their store details and left out too. Both filters only hide packages and are never saved as skips, so switching them off brings everything back.
+- **Tests:** 5 new tests (`test_cost_filter.py`), 264 in total.
+
 ## [3.0.7] – 2026-12-19
 
 ### Security – Steam login cookies in the Windows Credential Manager

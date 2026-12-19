@@ -4,6 +4,13 @@
 
 Entrambi i programmi condividono lo stesso numero di versione e vengono pubblicati insieme. Una versione assente qui non contiene modifiche a questo programma.
 
+## [3.0.9] – 2026-12-19
+
+### Aggiunto – Free Packages: solo promozioni gratuite, demo davvero escluse
+- **Solo promozioni gratuite (−100 %):** un nuovo filtro esclude i giochi sempre gratuiti (free to play) e tiene solo le promozioni gratuite a tempo limitato, quelle che conservi per sempre dopo l'attivazione. L'app chiede allo Steam Store subito prima dell'attivazione (risposte salvate per una settimana in `appdetails_cache.json`).
+- **Demo davvero escluse:** con *Demo* disattivato, le demo che sfuggono alla ricerca di Steam ora vengono riconosciute dai dati del negozio ed escluse anch'esse. Entrambi i filtri nascondono solo i pacchetti senza salvarli come saltati; disattivarli riporta tutto.
+- **Test:** 2 nuovi test (`cost_filter_test.dart`), 92 in totale.
+
 ## [3.0.7] – 2026-12-19
 
 ### Sicurezza – Cookie di accesso Steam nel Gestione credenziali di Windows

@@ -31,7 +31,7 @@ import 'remote_qr.dart';
 import 'theme.dart';
 
 /// The one place for the app version (window, sidebar, debug log).
-const String kAppVersion = '3.0.8';
+const String kAppVersion = '3.0.9';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -167,6 +167,7 @@ class _PreviewShellState extends State<PreviewShell>
   bool _freePrecheck = true;
   bool _freeSkipIgnored = true;
   bool _freeOnlyWishlist = false;
+  bool _freeOnlyPromos = false;
   bool _refundGuard = true;
   int _refundGuardDays = 14;
   double _refundGuardHours = 2.0;
@@ -1406,6 +1407,7 @@ class _PreviewShellState extends State<PreviewShell>
           _freePrecheck = userState.config.freePrecheck;
           _freeSkipIgnored = userState.config.freeSkipIgnored;
           _freeOnlyWishlist = userState.config.freeOnlyWishlist;
+          _freeOnlyPromos = userState.config.freeOnlyPromos;
           _refundGuard = userState.config.refundGuard;
           _refundGuardDays = userState.config.refundGuardDays;
           _refundGuardHours = userState.config.refundGuardHours;
@@ -2265,6 +2267,22 @@ class _PreviewShellState extends State<PreviewShell>
     });
   }
 
+  /// "Only giveaways" / "no demos" from the store details (#7); not saved as a skip.
+  Future<String?> _freeCostFilter(PreviewFreePackage pkg) async {
+    if (pkg.appid <= 0 || !(_freeOnlyPromos || (_freePrecheck && !_freeIncludeDemos))) return null;
+    _appDetailsCache ??= AppDetailsCache.load('${_userConfig.dataDirPath}${Platform.pathSeparator}appdetails_cache.json');
+    final cache = _appDetailsCache!;
+    var info = cache.get(pkg.appid);
+    if (info == null) {
+      info = await fetchAppDetails(pkg.appid);
+      if (info != null) {
+        cache.put(pkg.appid, info);
+        cache.save();
+      }
+    }
+    return costFilterReason(info, onlyPromos: _freeOnlyPromos, includeDemos: _freeIncludeDemos)?.$2;
+  }
+
   /// Store pre-check right before a claim; a verdict is saved like a Steam answer.
   Future<String?> _freePrecheckVerdict(PreviewFreePackage pkg) async {
     if (!_freePrecheck || pkg.appid <= 0) return null;
@@ -2560,6 +2578,17 @@ class _PreviewShellState extends State<PreviewShell>
 
   Future<String> _claimFreePackage(PreviewFreePackage pkg, {bool fromAuto = false}) async {
     if (_usingRealSteam && _userConfig.hasFreeSession && pkg.state == FreePkgState.waiting) {
+      final filtered = await _freeCostFilter(pkg);
+      if (filtered != null) {
+        if (mounted) {
+          setState(() {
+            pkg.state = FreePkgState.skipped;
+            pkg.detail = '⚑ ${tr(filtered)}';
+          });
+        }
+        _addLog(tr('Free Packages: ⏭ {0} – {1}', [pkg.name, tr(filtered)]), tag: 'free');
+        return 'skipped';
+      }
       final verdict = await _freePrecheckVerdict(pkg);
       if (verdict != null) {
         unawaited(FreePackagesService.recordHistory(
@@ -4520,6 +4549,21 @@ class _PreviewShellState extends State<PreviewShell>
                               _saveUiPref({'free_only_wishlist': v});
                               unawaited(_refreshStoreUserdata());
                             }),
+                            _tinyScanChip(p, tr('Nur Gratis-Aktionen (−100 %)'), _freeOnlyPromos, (v) {
+                              setState(() {
+                                _freeOnlyPromos = v;
+                                if (!v) {
+                                  for (final pkg in _freePackages) {
+                                    if (pkg.state == FreePkgState.skipped && pkg.detail.startsWith('⚑ ')) {
+                                      pkg.state = FreePkgState.waiting;
+                                      pkg.detail = '';
+                                    }
+                                  }
+                                }
+                              });
+                              _saveUiPref({'free_only_promos': v});
+                              if (!v) unawaited(_refreshStoreUserdata());
+                            }),
                             Text('•', style: TextStyle(color: p.muted)),
                             Tooltip(
                               message: tr('Reihenfolge, in der der Steam Store die Gratis-Titel beim Scan liefert'),
@@ -4828,6 +4872,7 @@ class _PreviewShellState extends State<PreviewShell>
       'free_precheck': _freePrecheck,
       'free_skip_ignored': _freeSkipIgnored,
       'free_only_wishlist': _freeOnlyWishlist,
+      'free_only_promos': _freeOnlyPromos,
       'refund_guard': _refundGuard,
       'refund_guard_days': _refundGuardDays,
       'refund_guard_hours': _refundGuardHours,
