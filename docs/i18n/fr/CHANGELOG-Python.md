@@ -8,7 +8,13 @@ Les deux programmes partagent un même numéro de version et sont publiés ensem
 
 ### Corrigé – Chaque release contient exactement sa propre version
 - **La release construit le bon commit :** chaque étape de build d'une release récupère désormais exactement le commit qui l'a lancée. Avant, elle prenait ce vers quoi `main` pointait au démarrage : une pull request fusionnée pendant un build pouvait se retrouver sous le numéro de version précédent, ou une version était sautée (v3.4.3 n'a ainsi reçu aucun téléchargement).
-- **Tests :** 3 nouveaux tests (`test_release_workflow.py`), 538 au total.
+- **Tests :** 3 nouveaux tests (`test_release_workflow.py`), 541 au total.
+
+## [3.4.6] – 2026-12-19
+
+### Corrigé – les paquets sont ajoutés dans l’ordre affiché par la liste
+- **Le haut visible passe en premier :** avec *recherche Store : les plus récents* et la liste triée par succès, l’app prenait les titres les plus récents (souvent sans nombre de succès connu, donc loin en bas) pendant que le haut de la liste ne bougeait pas. Elle prend maintenant les paquets exactement dans l’ordre affiché : le premier titre est vérifié, ajouté et quitte *En attente*, puis le suivant remonte.
+- **Tests :** 3 nouveaux tests (`test_claim_follows_view.py`), 538 au total.
 
 ## [3.4.5] – 2026-12-19
 

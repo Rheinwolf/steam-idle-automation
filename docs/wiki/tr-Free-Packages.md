@@ -52,6 +52,10 @@ Program Steam'e neye zaten sahip olduğunuzu, istek ve yok sayma listenizde ne o
 - **Kapalı oyun testleri:** Gridiron, NightSpawn ve benzeri sayfalar yalnızca *Erişim iste* sunar – liste artık *kapalı oyun testi – yalnızca mağaza sayfasındaki "Erişim iste" ile* der.
 - **Limite sayacımız değil Steam karar verir:** kendi sayacımız (90 dakikada yaklaşık 30) Steam'in limitini yalnızca tahmin eder; elle ekleme ve diğer uygulama onu öne geçirebilir (elle ekleme hâlâ çalışırken 32/30 gösteriyordu). "Dolu" dediğinde bir sonraki paket yine de denenir: Steam kabul ederse, limiti kendisi bildirene kadar bundan sonra Steam karar verir – bekleme süresi ancak o zaman başlar.
 
+**Ekleme sırası = liste sırası (3.4.6):**
+
+- **Önce görünen üst kısım:** *Mağaza araması: en yeni* ve başarımlara göre sıralı listeyle uygulama en yeni oyunları (çoğu zaman başarım sayısı bilinmeyen, yani listenin çok altındaki) alıyordu, listenin üstü ise hiç kıpırdamıyordu. Artık paketleri tam olarak listenin sırasıyla alıyor: en üstteki oyun kontrol edilip eklenir ve *Açık* listesinden çıkar, sonra sıradaki yukarı kayar.
+
 ## Steam'in sınırı
 
 Steam yaklaşık **90 dakikada 30 aktivasyona** izin verir (kayan pencere). Program bunları kendisi sayar (`free_window_limit` / `free_window_minutes`, ayarlanabilir) ve Steam'i yüklenmek yerine bekleme süresinde (varsayılan 91 dakika) bekler.

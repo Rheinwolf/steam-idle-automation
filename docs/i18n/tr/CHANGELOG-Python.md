@@ -8,7 +8,13 @@
 
 ### Düzeltildi – Her sürüm tam olarak kendi versiyonunu içerir
 - **Sürüm doğru commit'i derler:** bir sürümün her derleme adımı artık tam olarak onu başlatan commit'i alır. Önceden başladığı anda `main`'in gösterdiği yeri alıyordu; derleme sırasında birleştirilen bir pull request önceki sürüm numarasıyla çıkabiliyor ya da bir sürüm atlanıyordu (v3.4.3 bu yüzden indirme almadı).
-- **Testler:** 3 yeni test (`test_release_workflow.py`), toplam 538.
+- **Testler:** 3 yeni test (`test_release_workflow.py`), toplam 541.
+
+## [3.4.6] – 2026-12-19
+
+### Düzeltildi – paketler listede görünen sırayla ekleniyor
+- **Önce görünen üst kısım:** *Mağaza araması: en yeni* ve başarımlara göre sıralı listeyle uygulama en yeni oyunları (çoğu zaman başarım sayısı bilinmeyen, yani listenin çok altındaki) alıyordu, listenin üstü ise hiç kıpırdamıyordu. Artık paketleri tam olarak listenin sırasıyla alıyor: en üstteki oyun kontrol edilip eklenir ve *Açık* listesinden çıkar, sonra sıradaki yukarı kayar.
+- **Testler:** 3 yeni test (`test_claim_follows_view.py`), toplam 538.
 
 ## [3.4.5] – 2026-12-19
 

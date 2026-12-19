@@ -8,7 +8,13 @@ Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Releas
 
 ### Behoben – Jedes Release enthält genau seine eigene Version
 - **Release baut den richtigen Stand:** Jeder Build-Schritt eines Releases holt jetzt genau den Commit, der es gestartet hat. Vorher nahm er den Stand, auf den `main` beim Start gerade zeigte. Ein währenddessen gemergter Pull Request konnte so unter der vorigen Versionsnummer landen, oder eine Version fiel aus (v3.4.3 bekam so keine Downloads).
-- **Tests:** 3 neue Tests (`test_release_workflow.py`), insgesamt 538.
+- **Tests:** 3 neue Tests (`test_release_workflow.py`), insgesamt 541.
+
+## [3.4.6] – 2026-12-19
+
+### Behoben – Pakete werden in der Reihenfolge der Liste geholt
+- **Die sichtbare Spitze kommt zuerst dran:** Mit *Store-Suche: neueste* und der Liste nach Achievements sortiert holte die App die neuesten Titel (oft ohne bekannte Achievement-Zahl, also weit unten in der Liste), während sich oben in der Liste nichts bewegte. Jetzt holt sie Pakete genau in der Reihenfolge, die die Liste zeigt: Der oberste Titel wird geprüft, hinzugefügt und verschwindet aus *Offen*, dann rückt der nächste nach.
+- **Tests:** 3 neue Tests (`test_claim_follows_view.py`), insgesamt 538.
 
 ## [3.4.5] – 2026-12-19
 
