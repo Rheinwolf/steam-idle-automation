@@ -4,6 +4,13 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [3.1.1] – 2026-12-19
+
+### Added – Natural achievement unlocking
+- **Unlock naturally:** a new switch in the settings unlocks the most common achievements first – sorted by how many players worldwide have them – so your profile fills up the way it would for a real player instead of in the game's internal order.
+- **Random pauses:** next to *Delay* there is now a *to* field. When it is larger than the delay, every pause between two achievements is a random length in between (e.g. 5–30 minutes). The preview and the confirmation say so. Both are off by default; the old behaviour stays the same.
+- **Tests:** 1 new tests (`achievement_view_test.dart`), 95 in total.
+
 ## [3.1.0] – 2026-12-19
 
 ### Added – Achievement view for each game (unlock or lock single achievements)

@@ -32,7 +32,7 @@ import 'remote_qr.dart';
 import 'theme.dart';
 
 /// The one place for the app version (window, sidebar, debug log).
-const String kAppVersion = '3.1.0';
+const String kAppVersion = '3.1.1';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -129,6 +129,8 @@ class _PreviewShellState extends State<PreviewShell>
   final TextEditingController _maxHoursCtrl = TextEditingController();
   final TextEditingController _achMaxCtrl = TextEditingController(text: '0');
   final TextEditingController _achDelayCtrl = TextEditingController(text: '1.0');
+  final TextEditingController _achDelayMaxCtrl = TextEditingController(text: '0');
+  bool _achNatural = false;
   final TextEditingController _excludedCtrl = TextEditingController();
   final TextEditingController _steamPathCtrl = TextEditingController();
   final TextEditingController _testAppIdCtrl = TextEditingController(text: '480');
@@ -1009,6 +1011,7 @@ class _PreviewShellState extends State<PreviewShell>
     _maxHoursCtrl.dispose();
     _achMaxCtrl.dispose();
     _achDelayCtrl.dispose();
+    _achDelayMaxCtrl.dispose();
     _excludedCtrl.dispose();
     _steamPathCtrl.dispose();
     _testAppIdCtrl.dispose();
@@ -1667,6 +1670,8 @@ class _PreviewShellState extends State<PreviewShell>
           _maxHoursCtrl.text = userState.config.hoursPerGame.toStringAsFixed(1);
           _achMaxCtrl.text = '${userState.config.achievementsMax}';
           _achDelayCtrl.text = userState.config.achievementsDelaySeconds.toStringAsFixed(1);
+          _achDelayMaxCtrl.text = userState.config.achievementsDelayMaxSeconds.toStringAsFixed(1);
+          _achNatural = userState.config.achievementsNatural;
           _excludedCtrl.text = (userState.config.excluded.toList()..sort()).join(', ');
           _freeBatchCtrl.text = '${userState.config.freeBatchSize}';
           _freeCooldownCtrl.text = '${userState.config.freeCooldownMinutes}';
@@ -2757,6 +2762,8 @@ class _PreviewShellState extends State<PreviewShell>
         steamPath: steamDir?.path ?? '',
         achievementsMax: _userConfig.achievementsMax,
         achievementsDelay: _userConfig.achievementsDelaySeconds,
+        achievementsDelayMax: _userConfig.achievementsDelayMaxSeconds,
+        achievementsNatural: _userConfig.achievementsNatural,
         onAchProgress: (aid, u, t) {
           if (!mounted) return;
           setState(() {
@@ -5083,6 +5090,8 @@ class _PreviewShellState extends State<PreviewShell>
       'achievements_max_parallel': _achSlots,
       'achievements_max': achMax < 0 ? 0 : achMax,
       'achievements_delay_seconds': achDelay < 0 ? 0.0 : achDelay,
+      'achievements_delay_max_seconds': math.max(0.0, double.tryParse(_achDelayMaxCtrl.text.replaceAll(',', '.')) ?? 0.0),
+      'achievements_natural': _achNatural,
       'achievements_order': _achOrder,
       'playtime_order': _ptOrder,
       'free_include_games': _freeIncludeGames,
@@ -5980,6 +5989,16 @@ class _PreviewShellState extends State<PreviewShell>
                     decoration: InputDecoration(labelText: tr('Ach.-Verzögerung (Sek.)'), isDense: true),
                   ),
                 ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: TextField(
+                    key: const ValueKey('ach_delay_max'),
+                    controller: _achDelayMaxCtrl,
+                    onChanged: (_) => setState(() {}),
+                    style: TextStyle(color: p.text, fontSize: 12.5),
+                    decoration: InputDecoration(labelText: tr('bis (zufällig, Sek.)'), isDense: true),
+                  ),
+                ),
               ],
             ),
             const SizedBox(height: 8),
@@ -5996,6 +6015,8 @@ class _PreviewShellState extends State<PreviewShell>
                 _achSlots,
                 int.tryParse(_achMaxCtrl.text.trim()) ?? 0,
                 double.tryParse(_achDelayCtrl.text.replaceAll(',', '.')) ?? 0,
+                delayMaxSeconds: double.tryParse(_achDelayMaxCtrl.text.replaceAll(',', '.')) ?? 0,
+                natural: _achNatural,
               ),
               style: TextStyle(color: p.muted, fontSize: 12),
             ),
@@ -6005,6 +6026,7 @@ class _PreviewShellState extends State<PreviewShell>
               runSpacing: 8,
               children: [
                 _miniToggleChip(p, tr('Standby / Auf neue Spiele warten'), _watchForNewGames, (v) => setState(() => _watchForNewGames = v)),
+                _miniToggleChip(p, tr('Natürlich freischalten (häufigste zuerst)'), _achNatural, (v) => setState(() => _achNatural = v)),
                 _miniToggleChip(p, tr('Steam-Reste automatisch bereinigen'), _cleanupSteamLeftovers, (v) => setState(() => _cleanupSteamLeftovers = v)),
               ],
             ),

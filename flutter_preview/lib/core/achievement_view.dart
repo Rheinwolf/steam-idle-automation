@@ -107,6 +107,23 @@ class AchievementView {
     return out;
   }
 
+  /// Natural unlocking (#12): most common achievements first (worldwide
+  /// unlock rate), unknown ones last; ties keep the game's order. Same as
+  /// `natural_order` in `steamworks.py`.
+  static List<String> naturalOrder(List<String> names, Map<String, double> rates) {
+    final idx = [for (var i = 0; i < names.length; i++) i];
+    idx.sort((a, b) {
+      final ra = rates[names[a]];
+      final rb = rates[names[b]];
+      if (ra == null && rb == null) return a.compareTo(b);
+      if (ra == null) return 1;
+      if (rb == null) return -1;
+      final c = rb.compareTo(ra);
+      return c != 0 ? c : a.compareTo(b);
+    });
+    return [for (final i in idx) names[i]];
+  }
+
   static void applyPercentages(List<AchievementRow> rows, Map<String, double> pct) {
     for (final r in rows) {
       if (pct.containsKey(r.name)) r.percent = pct[r.name];

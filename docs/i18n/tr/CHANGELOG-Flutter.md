@@ -4,6 +4,13 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [3.1.1] – 2026-12-19
+
+### Eklendi – Başarımları doğal açma
+- **Doğal aç:** ayarlardaki yeni bir anahtar önce en yaygın başarımları açar – dünyada kaç oyuncunun sahip olduğuna göre sıralanır – böylece profilin oyunun iç sırasıyla değil, gerçek bir oyuncununki gibi dolar.
+- **Rastgele aralar:** *Gecikme*nin yanında artık bir *en fazla* alanı var. Gecikmeden büyükse, iki başarım arasındaki her ara bu ikisi arasında rastgele bir süre olur (ör. 5–30 dakika). Önizleme ve onay bunu belirtir. İkisi de varsayılan olarak kapalı; eski davranış aynı kalır.
+- **Testler:** 1 yeni test (`achievement_view_test.dart`), toplam 95.
+
 ## [3.1.0] – 2026-12-19
 
 ### Eklendi – Oyun başına başarım görünümü (tek tek başarımları açma veya yeniden kilitleme)

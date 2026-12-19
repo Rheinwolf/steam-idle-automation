@@ -37,6 +37,8 @@ class AppConfig {
     this.achievementsMaxParallel = 1,
     this.achievementsMax = 0,
     this.achievementsDelaySeconds = 1.0,
+    this.achievementsDelayMaxSeconds = 0.0,
+    this.achievementsNatural = false,
     this.achievementsOrder = 'progress',
     this.playtimeOrder = 'least_left',
     // Free Packages Discovery & Pipeline
@@ -125,6 +127,12 @@ class AppConfig {
   final int achievementsMaxParallel;
   final int achievementsMax;
   final double achievementsDelaySeconds;
+
+  /// > achievementsDelaySeconds = every pause is random between the two (natural unlocking, #12).
+  final double achievementsDelayMaxSeconds;
+
+  /// Most common achievements first (worldwide unlock rate), like a real player (#12).
+  final bool achievementsNatural;
   final String achievementsOrder;
 
   /// Playtime queue + table order: least_left | most_left | name_asc | name_desc | random.
@@ -420,6 +428,9 @@ class ConfigStore {
             achievementsMax: _toInt(raw['achievements_max'], 0).clamp(0, 10000),
             achievementsDelaySeconds:
                 _toDouble(raw['achievements_delay_seconds'], 1.0).clamp(0.0, 600.0),
+            achievementsDelayMaxSeconds:
+                _toDouble(raw['achievements_delay_max_seconds'], 0.0).clamp(0.0, 86400.0),
+            achievementsNatural: raw['achievements_natural'] == true,
             achievementsOrder: (raw['achievements_order'] ?? 'progress').toString(),
             playtimeOrder: (raw['playtime_order'] ?? 'least_left').toString(),
             freeIncludeGames: raw['free_include_games'] != false,

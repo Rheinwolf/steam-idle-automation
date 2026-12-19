@@ -4,6 +4,13 @@
 
 Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Release. Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [3.1.1] – 2026-12-19
+
+### Neu – Achievements natürlich freischalten
+- **Natürlich freischalten:** Ein neuer Schalter in den Einstellungen schaltet die häufigsten Achievements zuerst frei – sortiert danach, wie viele Spieler weltweit sie haben –, damit sich dein Profil so füllt wie bei einem echten Spieler statt in der internen Reihenfolge des Spiels.
+- **Zufällige Pausen:** Neben *Abstand* gibt es jetzt ein Feld *bis*. Ist es größer als der Abstand, ist jede Pause zwischen zwei Achievements zufällig lang, irgendwo dazwischen (z. B. 5–30 Minuten). Vorschau und Sicherheitsabfrage sagen das. Beides ist standardmäßig aus; das bisherige Verhalten bleibt gleich.
+- **Tests:** 4 neue Tests (`test_natural_unlock.py`), insgesamt 276.
+
 ## [3.1.0] – 2026-12-19
 
 ### Neu – Achievement-Ansicht pro Spiel (einzelne Achievements freischalten oder sperren)

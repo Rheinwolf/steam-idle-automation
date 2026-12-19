@@ -4,6 +4,13 @@
 
 Os dois programas compartilham um mesmo número de versão e saem no mesmo release. Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [3.1.1] – 2026-12-19
+
+### Adicionado – Desbloqueio natural de conquistas
+- **Desbloquear naturalmente:** um novo botão nas configurações desbloqueia primeiro as conquistas mais comuns – ordenadas por quantos jogadores no mundo as têm – para que seu perfil se preencha como o de um jogador de verdade, e não na ordem interna do jogo.
+- **Pausas aleatórias:** ao lado de *Intervalo* agora há um campo *até*. Se for maior que o intervalo, cada pausa entre duas conquistas tem uma duração aleatória entre os dois (ex.: 5–30 minutos). A prévia e a confirmação mostram isso. Ambos ficam desligados por padrão; o comportamento antigo continua igual.
+- **Testes:** 4 testes novos (`test_natural_unlock.py`), 276 no total.
+
 ## [3.1.0] – 2026-12-19
 
 ### Adicionado – Visão de conquistas por jogo (desbloquear ou bloquear conquistas específicas)

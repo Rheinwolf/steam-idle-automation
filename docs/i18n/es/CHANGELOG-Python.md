@@ -4,6 +4,13 @@
 
 Ambos programas comparten un mismo número de versión y se publican juntos. Una versión que falta aquí no contiene cambios en este programa.
 
+## [3.1.1] – 2026-12-19
+
+### Añadido – Desbloqueo natural de logros
+- **Desbloquear de forma natural:** un interruptor nuevo en los ajustes desbloquea primero los logros más comunes – ordenados por cuántos jugadores del mundo los tienen – para que tu perfil se llene como el de un jugador real y no en el orden interno del juego.
+- **Pausas aleatorias:** junto a *Retraso* ahora hay un campo *hasta*. Si es mayor que el retraso, cada pausa entre dos logros dura un tiempo aleatorio entre ambos (p. ej. 5–30 minutos). La vista previa y la confirmación lo indican. Ambas opciones están desactivadas por defecto; el comportamiento de siempre no cambia.
+- **Pruebas:** 4 pruebas nuevas (`test_natural_unlock.py`), 276 en total.
+
 ## [3.1.0] – 2026-12-19
 
 ### Añadido – Vista de logros por juego (desbloquear o bloquear logros concretos)
