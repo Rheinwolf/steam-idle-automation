@@ -1,0 +1,46 @@
+# 开发者指南
+
+## 仓库结构
+
+| 路径 | 内容 |
+|---|---|
+| `src/steam_idle/` | Python/Tkinter 程序（`app.py` 图形界面、`scheduler.py`、`worker.py` + `steamworks.py` / `steamclient.py` = 一款游戏、`library.py`、`freepackages.py`、工具 …） |
+| `flutter_preview/` | Flutter/Dart 程序（`lib/main.dart`、`lib/core/*`、Dart worker `bin/steam_worker.dart`） |
+| `mobile/` | 手机应用（Flutter，Android + iOS） |
+| `tests/` | Python 测试（`unittest`），用 C 写的假 Steam 库 |
+| `packaging/` | PyInstaller/Inno Setup 脚本、构建辅助工具 |
+| `docs/` | `REMOTE_API.md`、`docs/i18n/<lang>/` 中的翻译、**本 Wiki 位于 `docs/wiki/`** |
+| `.github/workflows/` | `tests.yml`、`release.yml`、`wiki.yml` |
+
+## 运行与测试
+
+```bat
+set PYTHONPATH=src
+python -m steam_idle.app                 :: 图形界面
+python -m steam_idle.worker --appid 480 --minutes 2
+python -m unittest discover -s tests     :: CI 使用 unittest – 测试请写成 unittest.TestCase
+cd flutter_preview && flutter test
+```
+
+worker 会输出 `STATUS starting|achievements|running|finished|stopped|error`；退出代码 `0` 完成/已停止，`2` 库问题，`3` Steam init failed。
+
+## 项目规则
+
+- 一切用**英语**，外加 16 种翻译：`de fr es it pt-BR nl pl ru uk tr ja zh-CN zh-TW ko ar hi`。
+- **两个程序**都要获得每项功能（功能对等）。
+- 一个共同的版本号，位于 `VERSION`、`src/steam_idle/__init__.py`、`flutter_preview/pubspec.yaml`、`mobile/pubspec.yaml`、`flutter_preview/lib/main.dart` 中的 `kAppVersion` 和 `mobile/lib/version.dart`。绝不使用两位数部分（不要 2.10.0）；小改动 = 补丁号。
+- 每个版本：在 `CHANGELOG-Python.md`、`CHANGELOG-Flutter.md`（手机应用有变化时还有 `CHANGELOG-Mobile.md`）中添加条目，外加它们的 16 种翻译。
+- 仓库使用 **SHA-256 对象 ID**：`actions/checkout` 不可用，工作流使用 `git init --object-format=sha256`。
+
+## 发布
+
+每次推送到 `main` 都会构建一个版本 `v<VERSION>`：两个程序的 Windows Setup/Portable + Combo Setup、macOS `.dmg`/Portable、Linux `.AppImage`/`.tar.gz`/`.deb`（x86_64 + arm64）、Android `.apk`、未签名的 iOS `.ipa`、源码 ZIP 和一个 GHCR Docker 包。
+
+## 保持本 Wiki 最新
+
+Wiki 位于仓库的 **`docs/wiki/`** 中。每次推送到 `main` 且涉及 `docs/wiki/` 时，工作流 `wiki.yml` 会把它复制到 GitHub Wiki。**不要在 Wiki 网站上编辑页面**——它们会被覆盖。
+
+- 英文页面：`docs/wiki/<Page>.md`
+- 翻译：`docs/wiki/<lang>-<Page>.md`（Wiki 页面名称必须唯一）
+- 每次修改功能或设置 → 在同一个 pull request 中更新英文页面**和** 16 种翻译。
+- `tests/test_wiki.py` 检查每个页面都存在于全部 17 种语言中，并且 Wiki 链接指向已存在的页面。

@@ -1,0 +1,45 @@
+# Free Packages 🎁
+
+Steam regala spesso giochi, DLC e strumenti («licenze gratuite»). Il programma li trova e li aggiunge al tuo account – come un collezionista che gira per il negozio e prende ogni campione omaggio.
+
+## Accesso
+
+Per riscattare serve l'accesso al negozio Steam (cookie `sessionid` + `steamLoginSecure`).
+
+1. Scheda 🎁 → **🌐 Accesso Steam**. Si apre una piccola finestra del browser (Edge/Chrome/Brave).
+2. Accedi come al solito (Steam Guard incluso). La finestra si chiude da sola.
+3. Su Windows i cookie sono salvati in **Gestione credenziali di Windows** (voce `SteamIdleAutomation/FreePackagesCookies`), non in chiaro. *Ricordami* li rinnova ogni 24 ore in background.
+
+## Ricerca e filtri
+
+- Tipi: giochi, demo (disattivate per impostazione predefinita), DLC, software, colonne sonore, mod.
+- Solo con obiettivi (attivo), solo con carte, termine di ricerca.
+- **Solo omaggi** (`free_only_promos`): solo offerte -100 % a tempo, niente free-to-play.
+- **Solo lista desideri**, salta gli ignorati, salta ciò che possiedi.
+- Incolla un elenco di SubID da **SteamDB**.
+
+## Controlli prima del riscatto (3.0.5)
+
+Il programma chiede a Steam cosa possiedi già, cosa c'è in lista desideri e ignorati, e salta i pacchetti che Steam rifiuterebbe comunque (DLC senza gioco base, senza pagina del negozio). Risparmia tempo e attivazioni.
+
+## Il limite di Steam
+
+Steam consente circa **30 attivazioni ogni 90 minuti** (finestra mobile). Il programma le conta da sé (`free_window_limit` / `free_window_minutes`, regolabili) e attende durante la pausa (91 minuti predefiniti) invece di bombardare Steam.
+
+## Errori spiegati
+
+Ogni risposta di Steam (tutti gli 84 codici di risultato d'acquisto) è mostrata in parole semplici, raggruppata (limite, già posseduto, blocco regionale, …). **HTTP 403 con accesso valido** = pacchetto bloccato, viene saltato. Dopo 3 rifiuti confermati un pacchetto viene saltato in automatico (`free_max_item_rejections`). Clic destro › *Salta* / *Riprova* a mano.
+
+**Nessuna connessione (3.3.1):** se Steam non è raggiungibile, non conta come rifiuto. Il programma mostra *Nessuna connessione*, attende il ritorno della rete e poi riprova lo stesso pacchetto. Un'interruzione non provoca quindi mai una pausa né un salto automatico.
+
+## Pipeline automatica
+
+Dopo il riscatto, a scelta: ricarica la libreria → sblocca obiettivi → accumula ore → ricomincia (`pipeline_*`). Tutto in background.
+
+## Sentinella (3.1.2)
+
+Controlla ogni N ore se ci sono nuovi omaggi (`free_watch_hours`, 0 = disattivata) e li riscatta (o li segnala soltanto).
+
+## Pulire le licenze gratuite (3.1.3)
+
+Elenca le licenze gratuite del tuo account con tipo (gioco, demo, DLC, software) e obiettivi. Rimuovi quelle che non vuoi (es. tutte le demo). **I giochi con obiettivi sono protetti** per impostazione predefinita.
