@@ -30,6 +30,7 @@ import 'core/price_target.dart';
 import 'core/refund_guard.dart';
 import 'core/collections_tidy.dart';
 import 'core/savegames.dart';
+import 'core/stats_dashboard.dart';
 import 'core/storage.dart';
 import 'core/store_userdata.dart';
 import 'core/scheduler.dart';
@@ -261,6 +262,9 @@ class _PreviewShellState extends State<PreviewShell>
   final _priceCountryCtrl = TextEditingController(text: 'DE');
   final _itadKeyCtrl = TextEditingController();
   String _priceStatus = '';
+  Map<int, StorePrice> _statsStore = {};
+  Map<int, double> _statsOwn = {};
+  bool _statsLoading = false;
   final _refundHoursCtrl = TextEditingController(text: '2.0');
   StoreUserData? _storeUserdata;
   AppDetailsCache? _appDetailsCache;
@@ -5246,6 +5250,7 @@ class _PreviewShellState extends State<PreviewShell>
                               NavTab.playtime => _buildPlaytimeView(p),
                               NavTab.achievements => _buildAchievementsView(p),
                               NavTab.freePackages => _buildFreePackagesView(p),
+                              NavTab.stats => _buildStatsView(p),
                               NavTab.logs => _buildLogView(p),
                               NavTab.settings => _buildSettingsView(p),
                             },
@@ -5369,6 +5374,7 @@ class _PreviewShellState extends State<PreviewShell>
             _freePackages.where((x) => x.state == FreePkgState.waiting).length,
             _freeRunning,
           ),
+          _navItem(p, NavTab.stats, Icons.insights_rounded, tr('Statistik'), null, false),
           const SizedBox(height: 6),
           Divider(color: p.cardBorder),
           const SizedBox(height: 6),
@@ -5476,7 +5482,10 @@ class _PreviewShellState extends State<PreviewShell>
         color: Colors.transparent,
         child: InkWell(
           borderRadius: BorderRadius.circular(p.cardRadius * 0.65),
-          onTap: () => setState(() => _tab = tab),
+          onTap: () {
+            setState(() => _tab = tab);
+            if (tab == NavTab.stats) _loadStatsCache();
+          },
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 180),
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 9),
@@ -7541,6 +7550,281 @@ class _PreviewShellState extends State<PreviewShell>
         ),
         const SizedBox(height: 4),
         Text('💡 ${_logLimitsHint()}', style: TextStyle(color: p.muted, fontSize: 11.5)),
+      ],
+    );
+  }
+
+  // -- statistics dashboard -------------------------------------------------------
+
+  Future<void> _loadStatsCache() async {
+    final dir = _priceDataDir;
+    Map<int, StorePrice> store = {};
+    try {
+      final f = File('$dir${Platform.pathSeparator}${PriceTarget.cacheFile}');
+      if (await f.exists()) store = PriceTarget.decodeCache(await f.readAsString());
+    } catch (_) {}
+    final own = await PriceTarget.loadOwn(dir);
+    if (!mounted) return;
+    setState(() {
+      _statsStore = store;
+      _statsOwn = own;
+    });
+  }
+
+  Future<void> _loadStatsPrices() async {
+    final cfg = _userConfig;
+    final paid = [for (final g in _games) if (!g.isFree) g.appid];
+    if (paid.isEmpty) return;
+    setState(() => _statsLoading = true);
+    try {
+      await PriceTarget.refreshPrices(paid, _priceDataDir,
+          source: cfg.itadKey.trim().isNotEmpty ? PriceTarget.sourceLowest : PriceTarget.sourceRegular,
+          country: cfg.priceCountry,
+          itadKey: cfg.itadKey,
+          log: (m) => DebugLogger.instance.info('stats', m));
+    } catch (e) {
+      _addLog(tr('⚠ Preise nicht geladen: {0}', [e]));
+    }
+    if (!mounted) return;
+    setState(() => _statsLoading = false);
+    await _loadStatsCache();
+  }
+
+  Widget _statTile(AppPalette p, String key, String title, String value, String sub, Color color) {
+    return Container(
+      key: ValueKey('stat_$key'),
+      width: 232,
+      padding: const EdgeInsets.fromLTRB(12, 9, 12, 10),
+      decoration: BoxDecoration(
+        color: p.card,
+        borderRadius: BorderRadius.circular(p.cardRadius * 0.75),
+        border: Border.all(color: p.cardBorder),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            width: 3,
+            height: 46,
+            decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(2)),
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(title.toUpperCase(),
+                    style: TextStyle(color: p.muted, fontSize: 10, fontWeight: FontWeight.w700, letterSpacing: 0.4)),
+                const SizedBox(height: 2),
+                Text(value, style: TextStyle(color: p.text, fontSize: 20, fontWeight: FontWeight.w800)),
+                const SizedBox(height: 2),
+                Text(sub, style: TextStyle(color: color, fontSize: 10.5, fontWeight: FontWeight.w600)),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _statsListCard(AppPalette p, String title, List<Widget> rows, {String empty = '–'}) {
+    return Container(
+      width: 360,
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: p.card,
+        borderRadius: BorderRadius.circular(p.cardRadius * 0.75),
+        border: Border.all(color: p.cardBorder),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(title, style: TextStyle(color: p.text, fontSize: 13.5, fontWeight: FontWeight.w800)),
+          const SizedBox(height: 8),
+          if (rows.isEmpty) Text(empty, style: TextStyle(color: p.muted, fontSize: 11.5)) else ...rows,
+        ],
+      ),
+    );
+  }
+
+  Widget _statsRow(AppPalette p, String name, List<String> cells) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 2.5),
+      child: Row(
+        children: [
+          Expanded(
+            child: Text(name,
+                maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: p.text, fontSize: 12)),
+          ),
+          for (final c in cells)
+            SizedBox(
+              width: 72,
+              child: Text(c, textAlign: TextAlign.right, style: TextStyle(color: p.muted, fontSize: 11.5)),
+            ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildStatsView(AppPalette p) {
+    final de = L10n.language == 'de';
+    final cfg = _userConfig;
+    final source = PriceTarget.normalizeSource(cfg.priceSource);
+    final st = StatsDashboard.compute(_games, _statsStore, _statsOwn, source);
+    final cur = st.currency;
+    String money(double v) => StatsDashboard.money(v, cur, de);
+    String hrs(double v) => StatsDashboard.hoursText(v, de);
+    String cnt(int v) => StatsDashboard.count(v, de);
+    String pct(num a, num b) => b == 0 ? '–' : '${(a / b * 100).toStringAsFixed(0)} %';
+    final sourceLabel = switch (source) {
+      PriceTarget.sourceCurrent => tr('aktueller Steam-Preis'),
+      PriceTarget.sourceLowest => tr('Steam-Tiefstpreis (IsThereAnyDeal)'),
+      PriceTarget.sourceOwn => tr('nur eigene Preise'),
+      _ => tr('Steam-Normalpreis'),
+    };
+    final String status;
+    if (_games.isEmpty) {
+      status = tr('Lade zuerst deine Bibliothek – dann erscheinen hier alle Zahlen.');
+    } else if (_statsStore.isEmpty) {
+      status = tr('Noch keine Preise geladen – klick auf „Preise laden“ für Kontowert und Preis pro Stunde (Steam-Store, kostenlos, ohne Schlüssel).');
+    } else {
+      status = tr('{0} Titel, {1} mit Preis. Kontowert und Preis pro Stunde nutzen: {2} (änderbar unter Spielzeit › Preis pro Stunde). Eigene Preise gewinnen immer.',
+          [st.total, st.priced, sourceLabel]);
+    }
+    final peak = st.buckets.fold<int>(1, (m, b) => b.$2 > m ? b.$2 : m);
+    final bucketLabels = {
+      'never': tr('nie'),
+      'lt1': '< 1 h',
+      'h1_5': '1–5 h',
+      'h5_20': '5–20 h',
+      'h20_100': '20–100 h',
+      'h100': '100+ h',
+    };
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
+      children: [
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            Text(tr('📈 Statistik deiner Bibliothek'),
+                style: TextStyle(color: p.text, fontSize: 15, fontWeight: FontWeight.w800)),
+            OutlinedButton.icon(
+              key: const ValueKey('stats_refresh'),
+              onPressed: _loadStatsCache,
+              icon: const Icon(Icons.refresh_rounded, size: 15),
+              label: Text(tr('Aktualisieren')),
+            ),
+            FilledButton.icon(
+              key: const ValueKey('stats_load_prices'),
+              onPressed: _statsLoading || _games.isEmpty ? null : _loadStatsPrices,
+              icon: const Icon(Icons.euro_rounded, size: 15),
+              label: Text(_statsLoading ? tr('Lade Preise…') : tr('Preise laden')),
+            ),
+          ],
+        ),
+        const SizedBox(height: 6),
+        Text(status, style: TextStyle(color: p.accent, fontSize: 11.5)),
+        const SizedBox(height: 12),
+        Wrap(
+          spacing: 10,
+          runSpacing: 10,
+          children: [
+            _statTile(p, 'games', tr('Titel'), cnt(st.total),
+                tr('{0} Spiele · {1} gratis', [cnt(st.total - st.free), cnt(st.free)]), p.accent),
+            _statTile(p, 'played', tr('Gespielt'), cnt(st.played),
+                tr('{0} gespielt · {1} nie gestartet', [pct(st.played, st.total), cnt(st.unplayed)]), p.accent),
+            _statTile(p, 'hours', tr('Gesamtspielzeit'), hrs(st.totalHours),
+                tr('das sind {0} Tage am Stück', [(st.totalHours / 24).toStringAsFixed(0)]), p.accent),
+            _statTile(p, 'avg', tr('Ø pro gespieltem Spiel'), hrs(st.avgHours),
+                tr('Median {0}', [hrs(st.medianHours)]), p.accent),
+            _statTile(p, 'value', tr('Kontowert'), st.priced > 0 ? money(st.valueChosen) : '–',
+                tr('normal {0} · jetzt {1}\nTiefstpreis {2}', [
+                  money(st.valueRegular),
+                  money(st.valueCurrent),
+                  st.lowestKnown > 0 ? money(st.valueLowest) : '–',
+                ]),
+                p.success),
+            _statTile(p, 'unplayed_value', tr('Wert nie gespielt'), st.priced > 0 ? money(st.valueUnplayed) : '–',
+                tr('der berühmte Pile of Shame'), p.warning),
+            _statTile(p, 'per_hour', tr('Preis pro Stunde'), st.perHour == null ? '–' : '${money(st.perHour!)} / h',
+                tr('über {0} Spiele mit Preis (gespielte)', [st.priced]), p.success),
+            _statTile(p, 'at_goal', tr('Bei 0,00 € pro Stunde'), cnt(st.atGoal),
+                tr('Spiele, die schon auf 0,00 €/h runden'), p.success),
+            _statTile(p, 'ach', tr('Achievements'),
+                st.achTotal > 0 ? '${cnt(st.achUnlocked)} / ${cnt(st.achTotal)}' : '–',
+                st.achTotal > 0 ? pct(st.achUnlocked, st.achTotal) : tr('erst Achievement-Zahlen laden'),
+                p.accentSecondary),
+            _statTile(p, 'perfect', tr('Perfekte Spiele'), cnt(st.achPerfect),
+                tr('von {0} Spielen mit Achievements', [st.achGames]), p.accentSecondary),
+            _statTile(p, 'started', tr('Angefangen'), cnt(st.achStarted),
+                tr('Spiele mit mindestens einem Achievement'), p.accentSecondary),
+            _statTile(
+                p,
+                'ach_avg',
+                tr('Ø Fortschritt'),
+                st.achGames > 0
+                    ? '${st.achAvgPercent.toStringAsFixed(1).replaceAll('.', de ? ',' : '.')} %'
+                    : '–',
+                tr('über alle Spiele mit Achievements'),
+                p.accentSecondary),
+          ],
+        ),
+        const SizedBox(height: 14),
+        Wrap(
+          spacing: 10,
+          runSpacing: 10,
+          crossAxisAlignment: WrapCrossAlignment.start,
+          children: [
+            _statsListCard(p, tr('Verteilung der Spielzeit'), [
+              SizedBox(
+                height: 170,
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    for (final b in st.buckets)
+                      Expanded(
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 4),
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.end,
+                            children: [
+                              Text('${b.$2}', style: TextStyle(color: p.text, fontSize: 11)),
+                              const SizedBox(height: 3),
+                              Container(
+                                height: 120 * b.$2 / peak + 2,
+                                decoration: BoxDecoration(
+                                  color: b.$1 == 'never' ? p.muted : p.accent,
+                                  borderRadius: BorderRadius.circular(4),
+                                ),
+                              ),
+                              const SizedBox(height: 4),
+                              Text(bucketLabels[b.$1] ?? b.$1,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: TextStyle(color: p.muted, fontSize: 10)),
+                            ],
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+            ]),
+            _statsListCard(p, tr('Meistgespielt'), [
+              for (final t in st.topPlayed) _statsRow(p, t.$2, [hrs(t.$3)]),
+            ]),
+            _statsListCard(p, tr('Teuerste Stunden'), [
+              for (final v in st.worstValue)
+                _statsRow(p, v.name, [money(v.price), hrs(v.hours), money(v.perHour ?? 0)]),
+            ], empty: tr('Noch keine Preise geladen.')),
+            _statsListCard(p, tr('Fast bei 0,00 €/h'), [
+              for (final v in st.closest)
+                _statsRow(p, v.name, [money(v.price), hrs(v.hours), money(v.perHour ?? 0)]),
+            ], empty: tr('Noch keine Preise geladen.')),
+          ],
+        ),
       ],
     );
   }

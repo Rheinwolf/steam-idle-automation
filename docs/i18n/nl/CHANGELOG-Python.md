@@ -19,6 +19,12 @@ Beide programma's delen één versienummer en verschijnen in dezelfde release. E
 - **Wiki:** startpagina, installatie en FAQ in 17 talen; de pagina's staan in `docs/wiki/` en worden bij elke push automatisch naar de GitHub-wiki gekopieerd.
 - **Aan het programma zelf verandert niets.**
 
+## [3.2.9] – 2026-12-19
+
+### Toegevoegd – Statistiekendashboard
+- **Nieuwe pagina Statistieken:** titels, gespeeld vs. nooit gestart, totale speeltijd, gemiddelde en mediaan per gespeeld spel, een grafiek van de speeltijdverdeling en je meest gespeelde spellen. Achievements: ontgrendeld van totaal, perfecte spellen, begonnen spellen en gemiddelde voortgang.
+- **Accountwaarde zoals bij SteamDB:** waarde van je bibliotheek tegen normale prijs, huidige prijs en laagste prijs ooit (IsThereAnyDeal-sleutel), waarde van nooit gespeelde spellen, je totale prijs per uur, hoeveel spellen al op 0,00 €/u afronden en twee lijsten: duurste uren en spellen bijna op 0,00 €/u. *Prijzen laden* haalt winkelprijzen zonder API-sleutel op; eigen prijzen winnen altijd.
+- **Tests:** 6 nieuwe tests (`test_stats_dashboard.py`), in totaal 396.
 ## [3.2.8] – 2026-12-19
 
 ### Beveiliging – Veiligere updates en telefoonbediening
