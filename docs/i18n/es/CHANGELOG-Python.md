@@ -4,6 +4,12 @@
 
 Ambos programas comparten un mismo número de versión y se publican juntos. Una versión que falta aquí no contiene cambios en este programa.
 
+## [3.4.1] – 2026-12-19
+
+### Cambiado – Un motivo claro para cada título sin licencia gratuita
+- **Motivos claros en vez de «sin SubID gratuito»:** cuando una página de la tienda no ofrece nada que añadir, la lista dice ahora por qué: *cuesta dinero (17,49€, -75%)* en juegos solo rebajados o con fin de semana gratis, *Acceso anticipado sin opción de compra – ya no se vende a jugadores nuevos*, *retirado de la venta*, *aún no publicado (próximamente)*, *free-to-play solo a través del cliente de Steam* o *sin opción de compra en la página – retirado o no vendido en tu región*. Los títulos de pago van al grupo *cuesta dinero* y se revisan de nuevo tras una semana. Las entradas omitidas antes conservan su texto antiguo hasta que uses *Reintentar omitidos*.
+- **Pruebas:** 10 pruebas nuevas (`test_no_free_sub_reason.py`), 487 en total.
+
 ## [3.4.0] – 2026-12-19
 
 ### Corregido – Contadores durante la búsqueda, ventanas en el monitor correcto

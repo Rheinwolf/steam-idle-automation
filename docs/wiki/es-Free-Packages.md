@@ -41,6 +41,11 @@ El programa pregunta a Steam qué tienes, qué está en tu lista de deseados e i
 - **Contadores durante la búsqueda:** *Cargados / Total* muestra el total de Steam con un *~* hasta que se cargan todas las páginas (Steam solo lo estima), y *abiertos* cuenta solo los títulos ya cargados – el mismo número que la pestaña *Abiertos*, p. ej. *10.530 abiertos · ~13.104 aún sin cargar*. Antes, los títulos aún sin cargar contaban como abiertos (23.634 en vez de 10.530). La línea de progreso dice *Cargados: 11.600 / ~24.704*.
 - **Las ventanas se abren en el monitor correcto:** las ventanas adicionales (diálogo Recargar, historial, limpieza de licencias …) y los mensajes se abren centrados sobre la ventana del programa, en el mismo monitor. Antes, Windows las ponía arriba a la izquierda del monitor principal – con el programa a pantalla completa en un segundo monitor parecía un fallo.
 
+**Un motivo claro en vez de «sin SubID gratuito» (3.4.1):**
+
+- **Motivos claros en vez de «sin SubID gratuito»:** cuando una página de la tienda no ofrece nada que añadir, la lista dice ahora por qué: *cuesta dinero (17,49€, -75%)* en juegos solo rebajados o con fin de semana gratis, *Acceso anticipado sin opción de compra – ya no se vende a jugadores nuevos*, *retirado de la venta*, *aún no publicado (próximamente)*, *free-to-play solo a través del cliente de Steam* o *sin opción de compra en la página – retirado o no vendido en tu región*. Los títulos de pago van al grupo *cuesta dinero* y se revisan de nuevo tras una semana.
+- Las entradas omitidas antes conservan su texto antiguo hasta que uses *Reintentar omitidos*.
+
 ## El límite de Steam
 
 Steam permite unas **30 activaciones cada 90 minutos** (ventana móvil). El programa las cuenta (`free_window_limit` / `free_window_minutes`, ajustables) y espera durante la pausa (91 minutos por defecto) en vez de saturar a Steam.

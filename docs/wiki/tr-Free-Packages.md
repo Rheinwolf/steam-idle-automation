@@ -41,6 +41,11 @@ Program Steam'e neye zaten sahip olduğunuzu, istek ve yok sayma listenizde ne o
 - **Arama sırasında sayaçlar:** *Yüklenen / Toplam*, tüm sayfalar yüklenene kadar Steam'in toplamını *~* ile gösterir (Steam bunu yalnızca tahmin eder), *açık* ise yalnızca yüklenmiş oyunları sayar – *Açık* sekmesiyle aynı sayı, ör. *10.530 açık · ~13.104 henüz yüklenmedi*. Önceden henüz yüklenmemiş oyunlar açık sayılıyordu (10.530 yerine 23.634). İlerleme satırı *Yüklenen: 11.600 / ~24.704* şeklinde.
 - **Pencereler doğru monitörde açılır:** ek pencereler (Yeniden yükle penceresi, geçmiş, lisans temizliği …) ve mesajlar programın penceresinin ortasında, aynı monitörde açılır. Önceden Windows bunları ana monitörün sol üst köşesine koyuyordu – program ikinci monitörde tam ekrandayken bu bir çökme gibi görünüyordu.
 
+**"Ücretsiz SubID yok" yerine açık bir neden (3.4.1):**
+
+- **"Ücretsiz SubID yok" yerine açık nedenler:** bir mağaza sayfasında eklenecek bir şey yoksa liste artık nedenini söyler: yalnızca indirimde olan veya ücretsiz hafta sonu sunan oyunlar için *ücretli (17,49€, -75%)*, *satın alma seçeneği olmayan Erken Erişim – artık yeni oyunculara satılmıyor*, *satıştan kaldırıldı*, *henüz çıkmadı (yakında)*, *yalnızca Steam istemcisiyle ücretsiz oynanır* ya da *sayfada satın alma seçeneği yok – kaldırılmış veya bölgende satılmıyor*. Ücretli oyunlar *ücretli* grubuna girer ve bir hafta sonra yeniden kontrol edilir.
+- Daha önce atlanan girişler, *Atlananları yeniden dene* kullanılana kadar eski metinlerini korur.
+
 ## Steam'in sınırı
 
 Steam yaklaşık **90 dakikada 30 aktivasyona** izin verir (kayan pencere). Program bunları kendisi sayar (`free_window_limit` / `free_window_minutes`, ayarlanabilir) ve Steam'i yüklenmek yerine bekleme süresinde (varsayılan 91 dakika) bekler.

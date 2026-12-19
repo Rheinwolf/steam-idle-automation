@@ -41,6 +41,11 @@ The program asks Steam what you already own, what's on your wishlist and ignore 
 - **Counters while the search runs:** *Loaded / Total* shows Steam's total with a *~* until every page is loaded (Steam only estimates it), and *open* counts only titles that are already loaded – the same number as the *Open* tab, e.g. *10,530 open · ~13,104 not loaded yet*. Before, titles not loaded yet counted as open (23,634 instead of 10,530). The progress line reads *Loaded: 11,600 / ~24,704*.
 - **Windows open on the right monitor:** extra windows (Reload dialog, history, licence clean-up …) and message boxes open centred over the program window, on the same monitor. Before, Windows put them top left on the main monitor – with the program full screen on a second monitor that looked like a crash.
 
+**A clear reason instead of "no free SubID" (3.4.1):**
+
+- **Clear reasons instead of "no free SubID":** when a store page offers nothing to add, the list now says why: *costs money (17,49€, -75%)* for games that are only discounted or in a free weekend, *Early Access without a buy option – no longer sold to new players*, *removed from sale*, *not released yet (coming soon)*, *free to play only through the Steam client* or *no buy option on the store page – delisted or not sold in your region*. Paid titles land in the *costs money* group and are checked again after a week.
+- Entries skipped before keep their old text until you use *Retry skipped*.
+
 ## Steam's limit
 
 Steam allows about **30 activations per 90 minutes** (rolling window). The program counts them itself (`free_window_limit` / `free_window_minutes`, adjustable) and waits during the cooldown (default 91 minutes) instead of hammering Steam.

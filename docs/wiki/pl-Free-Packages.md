@@ -41,6 +41,11 @@ Program pyta Steam, co już posiadasz, co jest na liście życzeń i ignorowanyc
 - **Liczniki podczas wyszukiwania:** *Wczytane / Razem* pokazuje łączną liczbę ze Steam z *~*, dopóki nie wczytają się wszystkie strony (Steam ją tylko szacuje), a *otwarte* liczy tylko już wczytane tytuły – tę samą liczbę co karta *Otwarte*, np. *10 530 otwartych · ~13 104 jeszcze niewczytanych*. Wcześniej niewczytane tytuły liczyły się jako otwarte (23 634 zamiast 10 530). Wiersz postępu brzmi *Wczytane: 11 600 / ~24 704*.
 - **Okna otwierają się na właściwym monitorze:** dodatkowe okna (okno Przeładuj, historia, porządkowanie licencji …) i komunikaty otwierają się na środku okna programu, na tym samym monitorze. Wcześniej Windows umieszczał je w lewym górnym rogu głównego monitora – gdy program działał na pełnym ekranie na drugim monitorze, wyglądało to jak awaria.
 
+**Jasny powód zamiast „brak darmowego SubID” (3.4.1):**
+
+- **Jasne powody zamiast „brak darmowego SubID”:** gdy strona sklepu nie oferuje niczego do dodania, lista mówi teraz dlaczego: *kosztuje (17,49€, -75%)* dla gier tylko przecenionych lub z darmowym weekendem, *Wczesny dostęp bez opcji zakupu – nie jest już sprzedawany nowym graczom*, *wycofany ze sprzedaży*, *jeszcze nie wydany (wkrótce)*, *free-to-play tylko przez klienta Steam* albo *brak opcji zakupu na stronie – usunięty lub niesprzedawany w twoim regionie*. Płatne tytuły trafiają do grupy *kosztuje* i są sprawdzane ponownie po tygodniu.
+- Wcześniej pominięte wpisy zachowują stary tekst, dopóki nie użyjesz *Ponów pominięte*.
+
 ## Limit Steam
 
 Steam pozwala na około **30 aktywacji na 90 minut** (okno przesuwne). Program sam je liczy (`free_window_limit` / `free_window_minutes`, do ustawienia) i czeka w przerwie (domyślnie 91 minut), zamiast zasypywać Steam.
