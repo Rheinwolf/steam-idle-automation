@@ -6,9 +6,9 @@
 
 > ℹ️ هذه ترجمة. النسخة الإنجليزية هي المعتمدة.
 
-أداة صغيرة لنظام Windows بواجهة رسومية (Python + Tkinter) تمر على مكتبة Steam **الخاصة بك** وتجعل Steam يحتسب وقت اللعب لكل لعبة – دون تشغيل اللعبة فعليًا.
+صندوق أدوات متكامل بواجهة رسومية لمكتبة Steam **الخاصة بك**: يجمع وقت اللعب، ويفتح الإنجازات بالوتيرة التي تختارها (اختياري، معطّل افتراضيًا)، ويحصل على حزم Steam المجانية، ويقدّم العديد من أدوات Steam المساعدة الأخرى – دون تشغيل أي لعبة فعليًا، ودون طرفية، ودون تعديل ملفات الإعدادات يدويًا. يأتي كبرنامجين مستقلين – Python/Tkinter (Windows وmacOS Apple Silicon وLinux) وFlutter/Dart (Windows) – بالإضافة إلى جهاز تحكم اختياري عبر الهاتف (Android/iOS).
 
-> ✅ **إصدار مستقر v3.0.0 – Windows x64 و macOS Apple Silicon (ARM64) و Linux x86_64 و Linux ARM64.** حزم جاهزة للمنصات الأربع (Windows `.exe` و macOS ARM64 `.dmg` و Linux `.tar.gz` + `.deb`) مع مكتبة محلية/API ووقت اللعب والإنجازات (7 أوضاع ترتيب) و Free Packages بالمتصفح المصغّر ومجلد البيانات المشترك `Documents/Steam Idle Automation`.
+> ✅ **الإصدار الحالي ([GitHub Releases](https://github.com/Rheinwolf/steam-idle-automation/releases/latest)) – Windows x64 و macOS Apple Silicon (ARM64) و Linux x86_64 و Linux ARM64.** حزم جاهزة للمنصات الأربع (Windows `.exe` و macOS ARM64 `.dmg` و Linux `.tar.gz` + `.deb`) مع مكتبة محلية/API ووقت اللعب والإنجازات (7 أوضاع ترتيب) و Free Packages بالمتصفح المصغّر ومجلد البيانات المشترك `Documents/Steam Idle Automation`.
 
 ## برنامجان مستقلان
 
@@ -27,7 +27,7 @@
 
 يحتوي كل إصدار على البرنامجين برقم إصدار مشترك. يبحث كل برنامج عن تحديثاته بنفسه، ويعرض تغييراته فقط، وينزّل Setup الخاص به فقط. الإعدادات والتقدم (`المستندات/Steam Idle Automation`) مشتركة.
 
-## ما الذي ستفعله
+## ما الذي تفعله
 
 - تحمّل مكتبة Steam الكاملة الخاصة بك عبر Steam Web API (`IPlayerService/GetOwnedGames`، بما في ذلك الألعاب المجانية التي لعبتها).
 - تشغّل عملية خلفية غير مرئية لكل لعبة. تسجّل هذه العملية نفسها لدى Steam برقم AppID الخاص باللعبة عبر `steam_api64.dll` (واجهة Steamworks Flat API عبر `ctypes`)، فيعرض Steam اللعبة على أنها "قيد التشغيل" ويحتسب وقت اللعب.

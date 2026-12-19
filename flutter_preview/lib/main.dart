@@ -406,7 +406,7 @@ class _PreviewShellState extends State<PreviewShell>
           .replaceAll('{file}', file)
           .replaceAll('{error}', error.runtimeType.toString()));
     };
-    unawaited(_reportStorageRecovery());
+    _storageRecoveryTimer = Timer(const Duration(seconds: 3), () => unawaited(_reportStorageRecovery()));
     _games = buildDemoGames();
     _freePackages = buildDemoFreePackages();
     _workerMgr = NativeWorkerManager(
@@ -1682,6 +1682,7 @@ class _PreviewShellState extends State<PreviewShell>
     DebugLogger.instance.endSession('clean shutdown');
     _simTimer?.cancel();
     _toastTimer?.cancel();
+    _storageRecoveryTimer?.cancel();
     super.dispose();
   }
 
@@ -1787,8 +1788,9 @@ class _PreviewShellState extends State<PreviewShell>
   DateTime? _lastSaveErrorToast;
 
   /// After start: tell the user when a damaged data file was replaced by its backup.
+  Timer? _storageRecoveryTimer;
+
   Future<void> _reportStorageRecovery() async {
-    await Future<void>.delayed(const Duration(seconds: 3));
     if (!mounted) return;
     final dir = ConfigStore.activeDataDir();
     if (dir.isEmpty) return;
@@ -3841,6 +3843,9 @@ class _PreviewShellState extends State<PreviewShell>
         userState.config.apiKey,
         userState.config.freeSessionId,
         userState.config.freeSteamLoginSecure,
+        userState.config.remoteToken,
+        userState.config.remotePairSecret,
+        userState.config.itadKey,
       ]);
       DebugLogger.instance.setRotation(userState.config.logRotateMb, userState.config.logKeepFiles);
       await DebugLogger.instance.configure(
@@ -4557,6 +4562,9 @@ class _PreviewShellState extends State<PreviewShell>
         _userConfig.apiKey,
         _userConfig.freeSessionId,
         _userConfig.freeSteamLoginSecure,
+        _userConfig.remoteToken,
+        _userConfig.remotePairSecret,
+        _userConfig.itadKey,
       ]);
       _showToast(tr('✔ Frische Steam-Web-Session gespeichert! Free Packages einsatzbereit.'));
     } else {

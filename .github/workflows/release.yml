@@ -22,7 +22,46 @@ permissions:
   packages: write
 
 jobs:
+  # Gate: no release is published unless the core checks pass on this exact commit
+  # (the full matrix runs in tests.yml; this is the minimum that must be green).
+  # Each step fails the job on the first error (bash -e, no pipes that hide exit codes).
+  verify:
+    name: verify before release (Python + Flutter tests)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Check out (SHA-256 repository)
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth 1 origin "$GITHUB_SHA"
+          git checkout -q FETCH_HEAD
+
+      - name: Python unit tests
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q python3 python3-tk python3-cryptography gcc
+          # Same command as tests.yml (GUI tests skip themselves without a display).
+          python3 -m unittest discover -s tests
+
+      - name: Set up Flutter (stable)
+        uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
+        with:
+          channel: stable
+          cache: true
+
+      - name: Flutter analyze & tests
+        working-directory: flutter_preview
+        run: |
+          flutter pub get
+          flutter analyze --no-fatal-infos
+          flutter test
+
   release:
+    needs: verify
     runs-on: ubuntu-latest
     outputs:
       version: ${{ steps.v.outputs.version }}

@@ -118,8 +118,9 @@ class Autostart {
   static Future<void> _write(String dataDir, List<String> list) async {
     try {
       final f = _resumeFile(dataDir);
-      await SafeStore.atomicWriteJson(f.path, {'modes': [for (final m in modes) if (list.contains(m)) m]},
-          indent: null, keepBackup: false);
+      final data = {'modes': [for (final m in modes) if (list.contains(m)) m]};
+      // Exact compact format shared with the Python app (no trailing newline).
+      await SafeStore.atomicWriteJson(f.path, data, text: jsonEncode(data), keepBackup: false);
     } catch (_) {
       // Resume after restart just does not happen; logged by SafeStore.
     }

@@ -4,9 +4,9 @@
 
 > ℹ️ Bu bir çeviridir. Esas alınan sürüm İngilizce olandır.
 
-**Kendi** Steam kütüphanenizi tek tek işleyen ve oyunu gerçekten başlatmadan Steam'in her oyun için oynama süresi saymasını sağlayan, grafik arayüzlü (Python + Tkinter) küçük bir Windows aracı.
+**Kendi** Steam kütüphaneniz için grafik arayüzlü hepsi bir arada bir araç kutusu: oynama süresi biriktirir, başarımları seçtiğiniz hızda açar (isteğe bağlı, varsayılan olarak kapalı), ücretsiz Steam paketlerini alır ve daha birçok Steam yardımcısı sunar – oyunu gerçekten başlatmadan, terminal olmadan ve yapılandırma dosyalarını elle düzenlemeden. İki bağımsız program olarak gelir – Python/Tkinter (Windows, macOS Apple Silicon ve Linux) ve Flutter/Dart (Windows) – ayrıca isteğe bağlı bir telefon kumandası (Android/iOS).
 
-> ✅ **Kararlı Sürüm v3.0.0 – Windows x64, macOS Apple Silicon (ARM64), Linux x86_64 & Linux ARM64.** 4 platform için hazır paketler (Windows `.exe`, macOS ARM64 `.dmg`, Linux `.tar.gz` + `.deb`), yerel/API kütüphane, oynama süresi, başarımlar (7 sıralama), mini tarayıcılı Free Packages ve ortak `Documents/Steam Idle Automation` klasörü.
+> ✅ **Güncel sürüm ([GitHub Releases](https://github.com/Rheinwolf/steam-idle-automation/releases/latest)) – Windows x64, macOS Apple Silicon (ARM64), Linux x86_64 & Linux ARM64.** 4 platform için hazır paketler (Windows `.exe`, macOS ARM64 `.dmg`, Linux `.tar.gz` + `.deb`), yerel/API kütüphane, oynama süresi, başarımlar (7 sıralama), mini tarayıcılı Free Packages ve ortak `Documents/Steam Idle Automation` klasörü.
 
 ## İki bağımsız program
 
@@ -25,7 +25,7 @@ Steam Idle Automation, ayrı ayrı ya da yan yana kurup kullanabileceğin ve gü
 
 Her sürüm iki programı ortak bir sürüm numarasıyla içerir. Her program güncellemeleri kendisi denetler, yalnızca kendi değişikliklerini gösterir ve yalnızca kendi Setup dosyasını indirir. Ayarlar ve ilerleme (`Belgeler/Steam Idle Automation`) ortaktır.
 
-## Neler yapacak
+## Neler yapar
 
 - Steam Web API üzerinden tüm Steam kütüphanenizi yükler (`IPlayerService/GetOwnedGames`, oynanmış ücretsiz oyunlar dahil).
 - Her oyun için görünmez bir arka plan işlemi başlatır. Bu işlem `steam_api64.dll` (`ctypes` ile Steamworks Flat API) aracılığıyla oyunun AppID'si ile Steam'e kaydolur; böylece Steam oyunu "çalışıyor" olarak gösterir ve oynama süresini sayar.

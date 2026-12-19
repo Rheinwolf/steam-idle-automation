@@ -4,9 +4,9 @@
 
 > ℹ️ Dit is een vertaling. De Engelse versie is leidend.
 
-Een kleine Windows-tool met grafische interface (Python + Tkinter) die **je eigen** Steam-bibliotheek afwerkt en Steam voor elk spel speeltijd laat tellen – zonder dat het spel echt start.
+Een alles-in-één-gereedschapskist met grafische interface voor **je eigen** Steam-bibliotheek: hij verzamelt speeltijd, ontgrendelt achievements in jouw tempo (optioneel, standaard uit), claimt gratis Steam-pakketten en biedt nog veel meer Steam-hulpmiddelen – zonder dat een spel echt start, zonder terminal en zonder configuratiebestanden met de hand te bewerken. Er zijn twee zelfstandige programma's – Python/Tkinter (Windows, macOS Apple Silicon & Linux) en Flutter/Dart (Windows) – plus een optionele afstandsbediening voor je telefoon (Android/iOS).
 
-> ✅ **Stabiele release v3.0.0 – Windows x64, macOS Apple Silicon (ARM64), Linux x86_64 & Linux ARM64.** Kant-en-klare pakketten voor alle 4 platformen (Windows `.exe`, macOS ARM64 `.dmg`, Linux `.tar.gz` + `.deb`), lokale/API-bibliotheek, speeltijd, achievements (7 volgordes), Free Packages met mini-browser en gedeelde map `Documents/Steam Idle Automation`.
+> ✅ **Huidige release ([GitHub Releases](https://github.com/Rheinwolf/steam-idle-automation/releases/latest)) – Windows x64, macOS Apple Silicon (ARM64), Linux x86_64 & Linux ARM64.** Kant-en-klare pakketten voor alle 4 platformen (Windows `.exe`, macOS ARM64 `.dmg`, Linux `.tar.gz` + `.deb`), lokale/API-bibliotheek, speeltijd, achievements (7 volgordes), Free Packages met mini-browser en gedeelde map `Documents/Steam Idle Automation`.
 
 ## Twee zelfstandige programma's
 
@@ -25,7 +25,7 @@ Steam Idle Automation bestaat uit **twee onafhankelijke programma's** die je apa
 
 Elke release bevat beide programma's met één gedeeld versienummer. Elk programma zoekt zelf naar updates, toont alleen de eigen wijzigingen en downloadt alleen de eigen Setup. Instellingen en voortgang (`Documenten/Steam Idle Automation`) worden gedeeld.
 
-## Wat het gaat doen
+## Wat het doet
 
 - Laadt je volledige Steam-bibliotheek via de Steam Web API (`IPlayerService/GetOwnedGames`, inclusief gespeelde free-to-play-spellen).
 - Start per spel een onzichtbaar achtergrondproces. Dat proces meldt zich via `steam_api64.dll` (Steamworks Flat API via `ctypes`) met de AppID van het spel aan bij Steam, zodat Steam het spel als „actief” toont en speeltijd telt.

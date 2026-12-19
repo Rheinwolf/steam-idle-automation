@@ -81,7 +81,7 @@ void main() {
 
     test('interrupted rename keeps the old file and leaves no temp file', () async {
       await SafeStore.atomicWriteJson(p('config.json'), {'v': 1});
-      SafeStore.renameOverride = (_, __) async => throw const FileSystemException('simulated crash');
+      SafeStore.renameOverride = (_, _) async => throw const FileSystemException('simulated crash');
       await expectLater(SafeStore.atomicWriteJson(p('config.json'), {'v': 2}), throwsA(isA<FileSystemException>()));
       SafeStore.renameOverride = null;
       expect(jsonDecode(File(p('config.json')).readAsStringSync()), {'v': 1});
@@ -92,7 +92,7 @@ void main() {
       await SafeStore.atomicWriteJson(p('config.json'), {'max_parallel': 30});
       Object? reported;
       ConfigStore.onSaveError = (_, e) => reported = e;
-      SafeStore.renameOverride = (_, __) async => throw const FileSystemException('disk full');
+      SafeStore.renameOverride = (_, _) async => throw const FileSystemException('disk full');
       final ok = await ConfigStore.savePatch({'max_parallel': 3}, customDir: tmp.path);
       SafeStore.renameOverride = null;
       ConfigStore.onSaveError = null;

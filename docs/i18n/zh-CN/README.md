@@ -4,9 +4,9 @@
 
 > ℹ️ 这是翻译版本，以英文版本为准。
 
-一个带图形界面的小型 Windows 工具（Python + Tkinter），它会逐个处理**你自己的** Steam 游戏库，让 Steam 为每款游戏累计游戏时长——而无需真正启动游戏。
+一个带图形界面、面向**你自己的** Steam 游戏库的一体化工具箱：累计游戏时长、按你选择的节奏解锁成就（可选，默认关闭）、领取免费 Steam 包，并提供更多 Steam 辅助功能——无需真正启动游戏，无需终端，也无需手动编辑配置文件。它包含两个独立程序——Python/Tkinter（Windows、macOS Apple Silicon 和 Linux）与 Flutter/Dart（Windows）——以及可选的手机遥控（Android/iOS）。
 
-> ✅ **稳定正式版 v3.0.0 – Windows x64、macOS Apple Silicon (ARM64)、Linux x86_64 与 Linux ARM64。** 提供全 4 平台开箱即用安装包（Windows `.exe`、macOS ARM64 `.dmg`、Linux `.tar.gz` + `.deb`），支持本地/API 游戏库、游戏时长、成就（7 种排序）、带内置登录的 Free Packages 以及共享数据目录 `Documents/Steam Idle Automation`。
+> ✅ **最新版本 ([GitHub Releases](https://github.com/Rheinwolf/steam-idle-automation/releases/latest)) – Windows x64、macOS Apple Silicon (ARM64)、Linux x86_64 与 Linux ARM64。** 提供全 4 平台开箱即用安装包（Windows `.exe`、macOS ARM64 `.dmg`、Linux `.tar.gz` + `.deb`），支持本地/API 游戏库、游戏时长、成就（7 种排序）、带内置登录的 Free Packages 以及共享数据目录 `Documents/Steam Idle Automation`。
 
 ## 两个独立程序
 
@@ -25,7 +25,7 @@ Steam Idle Automation 以 **两个独立程序** 提供，你可以分别安装�
 
 每个发布都以共同的版本号包含两个程序。每个程序自行检查更新，只显示自己的变化，只下载自己的 Setup。设置和进度（`文档/Steam Idle Automation`）是共享的。
 
-## 它将具备的功能
+## 功能
 
 - 通过 Steam Web API（`IPlayerService/GetOwnedGames`，包括玩过的免费游戏）加载你的完整 Steam 游戏库。
 - 为每款游戏启动一个不可见的后台进程。该进程通过 `steam_api64.dll`（经由 `ctypes` 调用 Steamworks Flat API）以游戏的 AppID 向 Steam 注册，因此 Steam 会将游戏显示为“正在运行”并累计游戏时长。

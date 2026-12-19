@@ -21,6 +21,28 @@ def define(iss: str, name: str) -> str:
     return match.group(1)
 
 
+# AppIds already shipped to users. Inno Setup finds an existing installation
+# (update in place, uninstaller, "is it running?") only through this id: a
+# changed value would install a second copy next to the old one. Values from
+# v2.7.2 (#51, Python), v2.6.0 (#48, Flutter) and v3.0.1 (#57, combo).
+PUBLISHED_APP_IDS = {
+    "installer.iss": "{3B6F0C52-9D7E-4A61-B8F4-5C2E7A9D1E42}",
+    "installer_flutter.iss": "{7E84A2F3-4C19-4C87-A923-9E2E5F3D7A01}",
+    "installer_combo.iss": "{5C1A9E3D-2B47-4F80-9D6A-8E4B3C7F1A25}",
+}
+
+
+class PublishedAppIdTest(unittest.TestCase):
+    def test_app_ids_never_change(self):
+        for name, expected in PUBLISHED_APP_IDS.items():
+            with self.subTest(setup=name):
+                iss = (PACK / name).read_text(encoding="utf-8")
+                self.assertEqual(app_id(iss), expected)
+
+    def test_app_ids_are_distinct(self):
+        self.assertEqual(len(set(PUBLISHED_APP_IDS.values())), len(PUBLISHED_APP_IDS))
+
+
 class ComboInstallerTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

@@ -2993,7 +2993,8 @@ class App:
     # -- helpers -------------------------------------------------------------
     def _sync_log_secrets(self) -> None:
         s = self.settings
-        self._dlog.set_secrets((s.api_key, s.free_sessionid, s.free_steam_login_secure))
+        self._dlog.set_secrets((s.api_key, s.free_sessionid, s.free_steam_login_secure,
+                                s.remote_token, s.remote_pair_secret, s.itad_key))
 
     def _selected_debug_level(self) -> str:
         chosen = self.vars["debug_log_level"].get()
