@@ -31,10 +31,13 @@ cd flutter_preview && flutter test
 - Один спільний номер версії в `VERSION`, `src/steam_idle/__init__.py`, `flutter_preview/pubspec.yaml`, `mobile/pubspec.yaml`, `kAppVersion` у `flutter_preview/lib/main.dart` і `mobile/lib/version.dart`. Ніколи двозначних частин (жодної 2.10.0); дрібниці = крок патча.
 - Кожна версія: записи в `CHANGELOG-Python.md`, `CHANGELOG-Flutter.md` (і `CHANGELOG-Mobile.md`, якщо змінювався застосунок для телефона) плюс їхні 16 перекладів.
 - Репозиторій використовує **ідентифікатори об'єктів SHA-256**: `actions/checkout` не працює, workflows використовують `git init --object-format=sha256`.
+- Зберігайте файли даних лише через **safe_store** (`src/steam_idle/safe_store.py` / `flutter_preview/lib/core/safe_store.dart`): унікальний тимчасовий файл, перевірка, `.bak`, блокування та злиття, коли зберігають обидві програми. Спільні тестові дані обох застосунків: `tests/fixtures/shared/`.
 
 ## Реліз
 
 Кожен push у `main` збирає один реліз `v<VERSION>`: Windows Setup/Portable для обох програм + комбінований інсталятор, macOS `.dmg`/Portable, Linux `.AppImage`/`.tar.gz`/`.deb` (x86_64 + arm64), Android `.apk`, непідписаний iOS `.ipa`, ZIP з вихідним кодом і Docker-пакет у GHCR.
+
+Реліз збирається лише після успішного завдання `verify` (усі тести Python і Flutter плюс `flutter analyze`).
 
 ## Як підтримувати цю вікі актуальною
 

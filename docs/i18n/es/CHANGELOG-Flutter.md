@@ -4,6 +4,19 @@
 
 Ambos programas comparten un mismo número de versión y se publican juntos. Una versión que falta aquí no contiene cambios en este programa.
 
+## [3.4.4] – 2026-12-19
+
+### Corregido – Guardado a prueba de fallos, ambos programas a la vez
+- **Se acabaron los archivos perdidos o a medio escribir:** cada archivo de datos (ajustes, juegos terminados, historial de paquetes gratis, cachés, certificado del mando a distancia …) se escribe en un archivo temporal con nombre único, se comprueba y solo entonces se reemplaza. Un fallo, un corte de luz o un disco lleno conservan la versión anterior.
+- **Reparación automática:** la última versión buena queda como `<archivo>.bak`. Un archivo dañado se restaura al iniciar, el dañado se guarda como `<archivo>.corrupt` y el programa te avisa.
+- **Python y Flutter a la vez:** al guardar solo se escriben los ajustes cambiados y se conserva lo que el otro programa cambió mientras tanto (mismo ajuste: gana el guardado posterior); las listas de juegos terminados se combinan.
+- **Los guardados fallidos se muestran:** un disco lleno o la falta de permisos de escritura dan ahora un mensaje claro en lugar de fallar en silencio.
+- **Más secretos ocultos en el registro:** el token y el código de emparejamiento del mando a distancia y la clave de IsThereAnyDeal también se enmascaran.
+- **Release solo con pruebas en verde:** una release solo se construye cuando todas las pruebas de Python y Flutter han pasado.
+- **Documentación:** introducción, banner y títulos del README corregidos en los 17 idiomas; la página wiki *Datos y privacidad* explica el guardado seguro.
+- **Mando a distancia:** las órdenes demasiado grandes se rechazan antes de leerlas por completo, como en el programa Python.
+- **Pruebas:** 20 pruebas nuevas (`safe_store_test.dart` con un viaje de ida y vuelta real con el programa Python, `remote_limits_test.dart`), 201 en total.
+
 ## [3.4.2] – 2026-12-19
 
 ### Cambiado – Setup más listo, nuevo aspecto opcional

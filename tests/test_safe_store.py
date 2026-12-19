@@ -1,4 +1,4 @@
-"""Crash-safe storage + three-way merge (v3.4.2). Only artificial data in temporary folders."""
+"""Crash-safe storage + three-way merge (v3.4.4). Only artificial data in temporary folders."""
 
 from __future__ import annotations
 

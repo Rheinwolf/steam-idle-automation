@@ -31,10 +31,13 @@ worker 會輸出 `STATUS starting|achievements|running|finished|stopped|error`�
 - 一個共同的版本號，位於 `VERSION`、`src/steam_idle/__init__.py`、`flutter_preview/pubspec.yaml`、`mobile/pubspec.yaml`、`flutter_preview/lib/main.dart` 中的 `kAppVersion` 和 `mobile/lib/version.dart`。絕不使用兩位數部分（不要 2.10.0）；小改動 = 補丁號。
 - 每個版本：在 `CHANGELOG-Python.md`、`CHANGELOG-Flutter.md`（手機應用有變化時還有 `CHANGELOG-Mobile.md`）中新增條目，外加它們的 16 種翻譯。
 - 倉庫使用 **SHA-256 物件 ID**：`actions/checkout` 不可用，工作流使用 `git init --object-format=sha256`。
+- 資料檔只能透過 **safe_store**（`src/steam_idle/safe_store.py` / `flutter_preview/lib/core/safe_store.dart`）儲存：唯一的暫存檔、檢查、`.bak`、鎖定，以及兩個程式同時儲存時的合併。兩個應用程式共用的測試資料：`tests/fixtures/shared/`。
 
 ## 釋出
 
 每次推送到 `main` 都會構建一個版本 `v<VERSION>`：兩個程式的 Windows Setup/Portable + Combo Setup、macOS `.dmg`/Portable、Linux `.AppImage`/`.tar.gz`/`.deb`（x86_64 + arm64）、Android `.apk`、未簽名的 iOS `.ipa`、原始碼 ZIP 和一個 GHCR Docker 包。
+
+只有在 `verify` 工作（全部 Python 與 Flutter 測試以及 `flutter analyze`）通過後才會建置發行版本。
 
 ## 保持本 Wiki 最新
 

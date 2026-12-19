@@ -4,6 +4,18 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [3.4.4] – 2026-12-19
+
+### Düzeltildi – Çökmeye dayanıklı kaydetme, iki program aynı anda
+- **Artık kaybolan veya yarım yazılmış dosya yok:** her veri dosyası (ayarlar, bitmiş oyunlar, ücretsiz paket geçmişi, önbellekler, telefon kumandası sertifikası …) benzersiz adlı geçici bir dosyaya yazılır, kontrol edilir ve ancak ondan sonra değiştirilir. Çökme, elektrik kesintisi veya dolu disk önceki sürümü korur.
+- **Otomatik onarım:** son sağlam sürüm `<dosya>.bak` olarak kalır. Bozuk bir dosya başlangıçta buradan geri yüklenir, bozuk olan `<dosya>.corrupt` olarak saklanır ve program size bildirir.
+- **Python ve Flutter aynı anda:** kaydetme yalnızca değiştirilen ayarları yazar ve diğer programın bu arada yaptığı değişiklikleri korur (aynı ayar: sonraki kayıt geçerli olur); bitmiş oyun listeleri birleştirilir.
+- **Başarısız kayıtlar gösterilir:** dolu disk veya eksik yazma izni artık sessizce başarısız olmak yerine açık bir mesaj verir.
+- **Günlükte daha fazla gizli bilgi saklanıyor:** telefon kumandasının jetonu ve eşleştirme kodu ile IsThereAnyDeal anahtarı da maskelenir.
+- **Sürüm yalnızca yeşil testlerle:** bir sürüm ancak tüm Python ve Flutter testleri geçtikten sonra derlenir.
+- **Belgeler:** README girişi, başlık bandı ve başlıklar 17 dilin tamamında düzeltildi; *Veri ve gizlilik* wiki sayfası güvenli kaydetmeyi açıklıyor.
+- **Testler:** 35 yeni test (güvenli kaydetme, ortak test verileriyle Flutter programıyla ayar uyumluluğu, arayüz metinleri, Setup AppId'leri), toplam 527.
+
 ## [3.4.2] – 2026-12-19
 
 ### Değiştirildi – Daha akıllı Setup, isteğe bağlı yeni görünüm

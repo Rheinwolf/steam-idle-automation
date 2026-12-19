@@ -4,6 +4,19 @@
 
 Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Release. Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [3.4.4] – 2026-12-19
+
+### Behoben – Absturzsicheres Speichern, beide Programme gleichzeitig
+- **Keine verlorenen oder halb geschriebenen Dateien mehr:** Jede Datendatei (Einstellungen, fertige Spiele, Gratis-Paket-Verlauf, Caches, Zertifikat der Handy-Fernbedienung …) wird in eine temporäre Datei mit eindeutigem Namen geschrieben, geprüft und erst dann ausgetauscht. Absturz, Stromausfall oder volle Festplatte lassen die vorige Fassung stehen.
+- **Automatische Reparatur:** Die letzte gute Fassung bleibt als `<Datei>.bak`. Eine beschädigte Datei wird beim Start daraus wiederhergestellt, die beschädigte bleibt als `<Datei>.corrupt`, und das Programm sagt Bescheid.
+- **Python und Flutter gleichzeitig:** Beim Speichern werden nur die geänderten Einstellungen geschrieben, Änderungen des anderen Programms bleiben erhalten (gleiche Einstellung: das spätere Speichern gewinnt); Listen fertiger Spiele werden zusammengeführt.
+- **Fehlgeschlagenes Speichern wird angezeigt:** Volle Festplatte oder fehlende Schreibrechte ergeben jetzt eine klare Meldung statt eines stillen Fehlers.
+- **Mehr Geheimnisse im Log verborgen:** Token und Kopplungscode der Handy-Fernbedienung sowie der IsThereAnyDeal-Schlüssel werden ebenfalls maskiert.
+- **Release nur mit grünen Tests:** Ein Release wird erst gebaut, wenn alle Python- und Flutter-Tests bestanden sind.
+- **Doku:** README-Einleitung, Banner und Überschriften in allen 17 Sprachen korrigiert; die Wiki-Seite *Daten und Datenschutz* erklärt das sichere Speichern.
+- **Handy-Fernbedienung:** Zu große Befehle werden abgelehnt, bevor sie vollständig gelesen sind – wie im Python-Programm.
+- **Tests:** 20 neue Tests (`safe_store_test.dart` inkl. echtem Hin-und-zurück mit dem Python-Programm, `remote_limits_test.dart`), insgesamt 201.
+
 ## [3.4.2] – 2026-12-19
 
 ### Geändert – Schlaueres Setup, optional neuer Look

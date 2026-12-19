@@ -31,10 +31,13 @@ cd flutter_preview && flutter test
 - एक साझा संस्करण संख्या `VERSION`, `src/steam_idle/__init__.py`, `flutter_preview/pubspec.yaml`, `mobile/pubspec.yaml`, `flutter_preview/lib/main.dart` में `kAppVersion` और `mobile/lib/version.dart` में। कभी दो अंकों वाले हिस्से नहीं (2.10.0 नहीं); छोटी चीज़ें = पैच कदम।
 - हर संस्करण: `CHANGELOG-Python.md`, `CHANGELOG-Flutter.md` (और फ़ोन ऐप बदला हो तो `CHANGELOG-Mobile.md`) में प्रविष्टियाँ और उनके 16 अनुवाद।
 - रिपॉज़िटरी **SHA-256 ऑब्जेक्ट ID** इस्तेमाल करती है: `actions/checkout` काम नहीं करता, वर्कफ़्लो `git init --object-format=sha256` इस्तेमाल करते हैं।
+- डेटा फ़ाइलें सिर्फ़ **safe_store** (`src/steam_idle/safe_store.py` / `flutter_preview/lib/core/safe_store.dart`) से सहेजें: अनोखी अस्थायी फ़ाइल, जाँच, `.bak`, लॉक और दोनों प्रोग्राम के सहेजने पर मिलान। दोनों ऐप के साझा टेस्ट डेटा: `tests/fixtures/shared/`।
 
 ## रिलीज़
 
 `main` पर हर push एक रिलीज़ `v<VERSION>` बनाता है: दोनों प्रोग्राम के Windows Setup/Portable + Combo Setup, macOS `.dmg`/Portable, Linux `.AppImage`/`.tar.gz`/`.deb` (x86_64 + arm64), Android `.apk`, बिना साइन iOS `.ipa`, सोर्स ZIP और एक GHCR Docker पैकेज।
+
+रिलीज़ तभी बनती है जब `verify` जॉब (सभी Python और Flutter टेस्ट और `flutter analyze`) पास हो जाए।
 
 ## इस विकी को अद्यतन रखना
 
