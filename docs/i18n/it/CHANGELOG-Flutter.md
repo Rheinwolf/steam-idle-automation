@@ -4,6 +4,13 @@
 
 Entrambi i programmi condividono lo stesso numero di versione e vengono pubblicati insieme. Una versione assente qui non contiene modifiche a questo programma.
 
+## [3.1.1] – 2026-12-19
+
+### Aggiunto – Sblocco naturale degli obiettivi
+- **Sblocca in modo naturale:** un nuovo interruttore nelle impostazioni sblocca prima gli obiettivi più comuni – ordinati in base a quanti giocatori nel mondo li hanno – così il tuo profilo si riempie come quello di un giocatore vero e non nell'ordine interno del gioco.
+- **Pause casuali:** accanto a *Ritardo* ora c'è un campo *fino a*. Se è maggiore del ritardo, ogni pausa tra due obiettivi ha una durata casuale tra i due valori (es. 5–30 minuti). L'anteprima e la conferma lo indicano. Entrambe le opzioni sono disattivate di default; il comportamento di prima resta uguale.
+- **Test:** 1 nuovi test (`achievement_view_test.dart`), 95 in totale.
+
 ## [3.1.0] – 2026-12-19
 
 ### Aggiunto – Vista obiettivi per gioco (sbloccare o ribloccare singoli obiettivi)

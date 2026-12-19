@@ -526,4 +526,8 @@ const Map<String, String> enTexts = {
   'Markierte wieder sperren': 'Lock selected again',
   '↻ Neu laden': '↻ Reload',
   'Achievements anzeigen (einzeln freischalten / sperren) …': 'Show achievements (unlock / lock single ones) …',
+  'Jede Pause ist zufällig zwischen {0} und {1} s lang.': 'Each pause is random between {0} and {1} s.',
+  'Reihenfolge: häufigste Achievements zuerst.': 'Order: most common achievements first.',
+  'bis (zufällig, Sek.)': 'to (random, sec.)',
+  'Natürlich freischalten (häufigste zuerst)': 'Unlock naturally (most common first)',
 };

@@ -4,6 +4,13 @@
 
 Beide programma's delen één versienummer en verschijnen in dezelfde release. Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [3.1.1] – 2026-12-19
+
+### Toegevoegd – Prestaties natuurlijk ontgrendelen
+- **Natuurlijk ontgrendelen:** een nieuwe schakelaar in de instellingen ontgrendelt eerst de meest voorkomende prestaties – gesorteerd op hoeveel spelers wereldwijd ze hebben – zodat je profiel zich vult zoals bij een echte speler in plaats van in de interne volgorde van het spel.
+- **Willekeurige pauzes:** naast *Vertraging* staat nu een veld *tot*. Is dat groter dan de vertraging, dan duurt elke pauze tussen twee prestaties willekeurig lang, ergens daartussen (bijv. 5–30 minuten). Voorbeeld en bevestiging vermelden dat. Beide staan standaard uit; het oude gedrag blijft hetzelfde.
+- **Tests:** 1 nieuwe tests (`achievement_view_test.dart`), in totaal 95.
+
 ## [3.1.0] – 2026-12-19
 
 ### Toegevoegd – Prestatieoverzicht per spel (losse prestaties ontgrendelen of weer vergrendelen)

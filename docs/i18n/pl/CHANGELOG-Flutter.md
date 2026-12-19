@@ -4,6 +4,13 @@
 
 Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [3.1.1] – 2026-12-19
+
+### Dodano – Naturalne odblokowywanie osiągnięć
+- **Odblokowuj naturalnie:** nowy przełącznik w ustawieniach odblokowuje najpierw najczęstsze osiągnięcia – posortowane według tego, ilu graczy na świecie je ma – żeby profil zapełniał się jak u prawdziwego gracza, a nie w wewnętrznej kolejności gry.
+- **Losowe przerwy:** obok *Opóźnienia* jest teraz pole *do*. Jeśli jest większe niż opóźnienie, każda przerwa między dwoma osiągnięciami ma losową długość pomiędzy nimi (np. 5–30 minut). Podgląd i potwierdzenie to pokazują. Obie opcje są domyślnie wyłączone; dotychczasowe działanie się nie zmienia.
+- **Testy:** 1 nowych testów (`achievement_view_test.dart`), łącznie 95.
+
 ## [3.1.0] – 2026-12-19
 
 ### Dodano – Widok osiągnięć dla każdej gry (odblokowanie lub ponowne zablokowanie wybranych)

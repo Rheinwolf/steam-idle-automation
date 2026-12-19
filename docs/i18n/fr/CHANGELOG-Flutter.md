@@ -4,6 +4,13 @@
 
 Les deux programmes partagent un même numéro de version et sont publiés ensemble. Une version absente ici ne contient aucune modification de ce programme.
 
+## [3.1.1] – 2026-12-19
+
+### Ajouté – Déblocage naturel des succès
+- **Débloquer naturellement :** un nouvel interrupteur dans les paramètres débloque d'abord les succès les plus courants – triés selon le nombre de joueurs qui les ont dans le monde – pour que ton profil se remplisse comme celui d'un vrai joueur, et non dans l'ordre interne du jeu.
+- **Pauses aléatoires :** à côté de *Délai* il y a maintenant un champ *jusqu'à*. S'il est plus grand que le délai, chaque pause entre deux succès a une durée aléatoire entre les deux (p. ex. 5–30 minutes). L'aperçu et la confirmation l'indiquent. Les deux sont désactivés par défaut ; le comportement actuel ne change pas.
+- **Tests :** 1 nouveaux tests (`achievement_view_test.dart`), 95 au total.
+
 ## [3.1.0] – 2026-12-19
 
 ### Ajouté – Vue des succès par jeu (débloquer ou rebloquer des succès précis)
