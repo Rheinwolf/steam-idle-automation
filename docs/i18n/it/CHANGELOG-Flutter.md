@@ -4,13 +4,6 @@
 
 Entrambi i programmi condividono lo stesso numero di versione e vengono pubblicati insieme. Una versione assente qui non contiene modifiche a questo programma.
 
-## [3.3.2] – 2026-12-19
-
-### Documentazione – Wiki completo
-- **12 pagine wiki in 17 lingue:** installazione, primi passi, tempo di gioco, obiettivi, Free Packages, strumenti extra, telecomando da telefono, riferimento impostazioni (ogni impostazione con il suo valore predefinito), dati e privacy, FAQ e risoluzione problemi, guida per sviluppatori.
-- **Sempre aggiornato:** ogni modifica a una funzione o impostazione aggiorna il wiki nella stessa pull request; un nuovo test (`tests/test_wiki.py`) verifica che ogni pagina esista in tutte le lingue e che i link del wiki funzionino.
-- **Nel programma stesso non cambia nulla.**
-
 ## [3.3.0] – 2026-12-19
 
 ### Documentazione – Standard della comunità e wiki

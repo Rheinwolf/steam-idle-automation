@@ -1,42 +1,23 @@
-# التثبيت
+# التثبيت والتشغيل الأول
 
-## 1. اختر الملف الصحيح
+## 1. التنزيل
+افتح [أحدث إصدار](https://github.com/Rheinwolf/steam-idle-automation/releases/latest) واختر ملفًا:
+- **Windows:** `…-Flutter-Dart-Setup.exe` (مُوصى به) أو `…-Python-Tkinter-Setup.exe` أو `…-Combo-Setup.exe` للاثنين معًا. النسخ المحمولة (`…-Portable.exe`) لا تحتاج إلى تثبيت.
+- **macOS (Apple Silicon):** `…-macos-arm64.dmg` – في أول تشغيل: نقرة يمنى ← **فتح**.
+- **Linux / Steam Deck:** `.deb` أو `.tar.gz` أو `-Portable.AppImage` (اجعله قابلًا للتنفيذ ثم انقر مرتين).
+- **الهاتف:** `…-Android.apk` أو `…-iOS-unsigned.ipa` (ثبّته باستخدام Sideloadly).
 
-افتح [Releases](https://github.com/Rheinwolf/steam-idle-automation/releases) ونزّل الملف المناسب لنظامك (`X.Y.Z` هو الإصدار):
+## 2. البدء
+1. شغّل Steam وسجّل الدخول.
+2. شغّل Steam Idle Automation. تُحمَّل مكتبتك تلقائيًا – لا حاجة لمفتاح API.
+3. *اختياري:* أدخل في **الإعدادات** مفتاح Steam Web API مجانيًا وSteamID64 الخاص بك للحصول على أوقات لعب سحابية دقيقة. لا تشارك المفتاح أبدًا.
 
-| النظام | الملف | ما هو |
-|---|---|---|
-| Windows – البرنامجان | `SteamIdleAutomation-vX.Y.Z-Combo-Setup.exe` | مثبّت واحد للاثنين، ألغِ تحديد ما لا تريده |
-| Windows – Flutter | `…-Flutter-Dart-Setup.exe` / `…-Flutter-Dart-Portable.exe` | مثبّت / ملف واحد بلا تثبيت |
-| Windows – Python | `…-Python-Tkinter-Setup.exe` / `…-Python-Tkinter-Portable.exe` | مثبّت / ملف واحد بلا تثبيت |
-| macOS (Apple Silicon) | `…-Python-Tkinter-macos-arm64.dmg` / `…-macos-arm64-Portable.zip` | اسحبه إلى *التطبيقات* / فك الضغط وشغّل |
-| Linux x86_64 / Steam Deck | `…-linux-amd64.deb` و`…-linux-x86_64.tar.gz` و`…-linux-x86_64-Portable.AppImage` | حزمة / أرشيف مع `install.sh` / ملف واحد |
-| Linux arm64 | نفسها مع `arm64` | |
-| Android | `…-Android.apk` | تطبيق الهاتف، انظر [التحكم من الهاتف](ar-Phone-Remote) |
-| iPhone | `…-iOS-unsigned.ipa` | ثبّته عبر Sideloadly |
-| الشيفرة المصدرية | `steam-idle-automation-….zip` | شغّل بـ `start.bat` / `./start.sh` |
+## 3. أول تشغيل
+1. اضغط **Test (2 min)**: يجب أن يُظهر Steam لعبة الاختبار قيد التشغيل.
+2. اختر **وقت اللعب** أو **الإنجازات** واضغط **ابدأ**.
+3. يمكنك إغلاق البرنامج في أي وقت؛ في المرة التالية يكمل من حيث توقف.
 
-**Setup أم Portable؟** Setup = يُثبَّت كأي برنامج، مع اختصار في قائمة ابدأ وأداة إلغاء تثبيت. Portable = ملف واحد تضعه أينما شئت (وعلى ذاكرة USB أيضًا)؛ احذفه فيختفي.
+## التحكم عن بُعد بالهاتف
+فعّل على الحاسوب **الإعدادات ← التحكم بالهاتف** وامسح رمز QR بالتطبيق أو بالكاميرا (نفس شبكة Wi-Fi). خارج المنزل استخدم Tailscale.
 
-## 2. التثبيت
-
-- **Windows Setup:** انقر نقرًا مزدوجًا، وافق على سؤال Windows (UAC)، وانقر *التالي* حتى *إنهاء*. تشغيل Setup أحدث لاحقًا يحدّث البرنامج فقط – ويتخطى صفحات الترخيص والمجلد والاختصارات.
-- **Windows Portable:** انقر نقرًا مزدوجًا على `.exe`. قد يحذّر SmartScreen («ناشر غير معروف») – *مزيد من المعلومات ← التشغيل على أي حال*.
-- **macOS:** افتح `.dmg` واسحب التطبيق إلى *التطبيقات*. أول تشغيل: نقر بالزر الأيمن ← **فتح** (التطبيق غير موقّع من Apple). أو في الطرفية: `xattr -cr /Applications/SteamIdleAutomation.app`.
-- **Linux .deb:** `sudo apt install ./SteamIdleAutomation-….deb`
-- **Linux .tar.gz:** فك الضغط ثم `./install.sh` (لا حاجة إلى `sudo`).
-- **Linux AppImage:** نفّذ `chmod +x` على الملف (أو *الخصائص ← السماح بالتنفيذ*) ثم انقر نقرًا مزدوجًا.
-
-## 3. ما تحتاجه إلى جانب ذلك
-
-- **عميل Steam** يعمل ومسجّل الدخول (للتشغيل الخامل والإنجازات).
-- اختياري: **مفتاح Steam Web API** لأوقات لعب سحابية دقيقة – انظر [البداية](ar-Getting-Started).
-- يُعثر على ملف مكتبة Steam (`steam_api64.dll` / `libsteam_api.dylib` / `libsteam_api.so`) **تلقائيًا** في ألعابك المثبتة. وإن لم يوجد أي منها، يستخدم البرنامج `steamclient64.dll` الخاص بـ Steam.
-
-## التحديثات
-
-يبحث كل برنامج عن إصدار أحدث عند التشغيل (يمكن تعطيله: `check_updates`). لا يعرض إلا تغييراته ولا ينزّل إلا Setup الخاص به.
-
-## إلغاء التثبيت
-
-Windows: *الإعدادات ← التطبيقات ← Steam Idle Automation (…) ← إلغاء التثبيت*. تبقى إعداداتك وتقدّمك في `المستندات/Steam Idle Automation`؛ احذف هذا المجلد يدويًا إن أردت إزالة كل شيء.
+تُحفظ الإعدادات والتقدّم في `المستندات/Steam Idle Automation`.

@@ -1,45 +1,22 @@
-# 常见问题与故障排除
+# 常见问题
 
-## 问题
+**这样做允许吗？**
+只用于你自己的账号。挂时长可能违背 Steam 规则的精神。绝不要用于多人游戏或有反作弊的游戏 – 它们默认被排除。
 
-**我会被封号吗？**
-对 Steam 来说，挂机本身就和游戏在后台运行一样。Valve 的 VAC 针对的是多人游戏中的作弊——所以反作弊游戏默认被排除。解锁成就可能违反个别游戏的规则。只用于你自己的账户，风险自负。
+**需要我的 Steam 密码吗？**
+不需要。程序使用已经在运行的 Steam 客户端。Free Packages 使用浏览器的登录 Cookie，在 Windows 上保存在凭据管理器中。
 
-**游戏必须安装吗？**
-不必。只有*一款*已安装的游戏有用，因为要借用它的 `steam_api64.dll`——而自 3.1.7 起连这也不需要了（Steam 自己的 `steamclient64.dll`）。
+**为什么 Steam 不再接受免费包？**
+Steam 每 90 分钟大约只允许 30 个免费许可。程序会自动等待然后继续。
 
-**期间我能正常玩游戏吗？**
-能。自 3.1.6 起，你自己玩的时候挂机会暂停。好友可能会看到挂机的游戏显示为“正在玩”。
+**游戏显示的时长超过了我的目标。**
+Steam 更新数字有延迟。程序会在达到目标后立即停止每个游戏。
 
-**为什么是 30 款而不是更多？**
-Steam 每个账户最多同时 32 款。30 款给你留出余地。
+**同时能运行多少个游戏？**
+最多 30 个（Steam 上限为 32），可在设置中调整。
 
-**电脑必须一直开着吗？**
-是的，只有程序运行时才计算游戏时间。随时停止、随时继续——进度会保存。
-
-**Python 还是 Flutter？**
-功能相同。Flutter 看起来更现代（仅 Windows）；Python 还能在 macOS 和 Linux 上运行。设置是共享的，可以随意切换。
+**设置和日志在哪里？**
+在 `文档/Steam Idle Automation`（`config.json`、`steam_idle.log`）。
 
 **我发现了一个错误 / 安全问题。**
 错误：创建一个 [issue](https://github.com/Rheinwolf/steam-idle-automation/issues/new/choose)。安全问题请私下报告，见[安全策略](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/i18n/zh-CN/SECURITY.md)。
-
-## 问题排查
-
-| 问题 | 解决办法 |
-|---|---|
-| 测试时 Steam 里什么都没显示 | Steam 在运行并已登录吗？是同一个 Windows 用户吗？查看 📜 日志 选项卡。 |
-| “Steam init failed”（退出代码 3） | Steam 没运行，或这款游戏拒绝（部分游戏）。会被跳过。 |
-| “DLL 问题”（退出代码 2） | 找不到 `steam_api64.dll` → 把 `steam_library` 设为 `steamclient`，或随便安装一款小型 Steam 游戏。 |
-| 只有约 600 款而不是全部 | 更新到 2.8.1+（Steam 新的 appinfo 分片）。添加 API 密钥以获得完全准确的结果。 |
-| 游戏时间看起来太高 | 只是显示问题——已在 3.2.3 修复。Steam 自己的数字是对的。 |
-| Free Packages：“rate limited” | Steam 的限制（约 90 分钟 30 次）。程序会自动等待。 |
-| Free Packages：HTTP 403 | 该包对你的账户/地区被封锁；会被跳过。如果*全部*失败：重新登录。 |
-| 登录窗口立刻关闭 | Edge/Chrome 更新；再试一次，或换个浏览器。 |
-| 手机连不上 | 同一 Wi-Fi？防火墙已允许？遥控已开启？地址正确（不是 127.0.0.1）？在外面：Tailscale。 |
-| 浏览器警告证书 | 正常（自签名证书）。继续一次即可。 |
-| SmartScreen / 杀毒软件警告 | 程序没有代码签名。只从官方 Releases 页面下载。 |
-| macOS：“应用已损坏” | `xattr -cr /Applications/SteamIdleAutomation.app` |
-
-## 日志
-
-📜 日志 选项卡 → *打开日志文件*。把级别设为 *全部*（`debug_log_level: all`）即可看到每一步。机密信息会自动隐藏，所以你可以在 [issue](https://github.com/Rheinwolf/steam-idle-automation/issues) 中分享日志片段。
