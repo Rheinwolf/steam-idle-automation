@@ -4,6 +4,14 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [3.2.4] – 2026-12-19
+
+### Added – Optional library tidy-up, smarter free-license clean-up
+- **Tidy collections (optional):** a new button in Settings builds extra Steam collections from rules you tick: main store genre, playtime (never / under 1 h / 1–10 h / over 10 h), installed on this PC, free licenses / apps, and 100 % achievements. Nothing happens by default. Your own collections and sorting are never touched: the app only writes and removes collections it created itself (marked by a name prefix). Steam has to be closed, every write makes a backup first, and *Restore backup* puts it back.
+- **Free-license clean-up knows what a package is:** new *Type* column (game, demo, DLC, software, other) and *Achievements* column, read from the Steam store and cached for 30 days, plus a type filter, e.g. *Demo* only.
+- **Games with achievements are protected:** *Protect games with achievements* is on by default. Such licenses are greyed out, cannot be selected and are left out of a removal, so free games with achievements stay while demos can go.
+- **Tests:** 12 new tests (`test_collections_tidy.py, test_license_cleanup.py`), 371 in total.
+
 ## [3.2.3] – 2026-12-19
 
 ### Fixed – Hours of running games shown too high

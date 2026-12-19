@@ -4,6 +4,14 @@
 
 Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [3.2.4] – 2026-12-19
+
+### Dodano – Opcjonalne porządkowanie biblioteki, sprytniejsze usuwanie darmowych licencji
+- **Porządkowanie kolekcji (opcjonalne):** nowy przycisk w Ustawieniach tworzy dodatkowe kolekcje Steam według zaznaczonych reguł: główny gatunek ze sklepu, czas gry (nigdy / poniżej 1 h / 1–10 h / ponad 10 h), zainstalowane na tym PC, darmowe licencje / aplikacje i 100 % osiągnięć. Domyślnie nic się nie dzieje. Twoje własne kolekcje i sortowanie nigdy nie są ruszane: aplikacja zapisuje i usuwa tylko kolekcje, które sama utworzyła (oznaczone prefiksem). Steam musi być zamknięty, każdy zapis najpierw tworzy kopię, a *Przywróć kopię* ją przywraca.
+- **Usuwanie darmowych licencji wie, co jest w pakiecie:** nowe kolumny *Rodzaj* (gra, demo, DLC, oprogramowanie, inne) i *Osiągnięcia*, odczytywane ze sklepu Steam i zapamiętywane na 30 dni, oraz filtr rodzaju, np. tylko *Demo*.
+- **Gry z osiągnięciami są chronione:** *Chroń gry z osiągnięciami* jest domyślnie włączone. Takie licencje są wyszarzone, nie da się ich zaznaczyć i są pomijane przy usuwaniu: darmowe gry z osiągnięciami zostają, dema mogą zniknąć.
+- **Testy:** 4 nowych testów (`collections_tidy_test.dart, license_cleanup_test.dart`), łącznie 146.
+
 ## [3.2.2] – 2026-12-19
 
 ### Dodano – Menedżer zapisów gier

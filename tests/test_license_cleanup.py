@@ -1,4 +1,5 @@
 import io
+import json
 import os
 import sys
 import tempfile
@@ -99,6 +100,52 @@ class LicenseCleanupTests(unittest.TestCase):
         self.assertEqual(lc.remove_free_license(1, SteamWebSession("", ""))[0], lc.REMOVE_AUTH)
 
 
+def _fake_kinds(lics, *_a, **_k):
+    for lic in lics:
+        lic.kind, lic.achievements = (lc.KIND_GAME, True) if lic.packageid == 12345 else (lc.KIND_DEMO, False)
+    return lics
+
+
+class LicenseKindTests(unittest.TestCase):
+    GAME = {"id": 1, "success": 1, "included_items": {"included_apps": [
+        {"appid": 220, "type": 0, "categories": {"feature_categoryids": [22, 29]}},
+        {"appid": 219, "type": 1}]}}
+    DEMO = {"id": 2, "success": 1, "included_items": {"included_apps": [
+        {"appid": 219, "type": 1, "related_items": {"parent_appid": 220}}]}}
+    TOOL = {"id": 3, "success": 1, "included_items": {"included_apps": [
+        {"appid": 431960, "type": 6, "categories": {"feature_categoryids": [22]}}]}}
+    BARE = {"id": 4, "success": 1, "included_types": [4], "included_appids": [9]}
+
+    def test_classify(self):
+        self.assertEqual(lc.classify_item(self.GAME), (lc.KIND_GAME, True, [220, 219]))
+        self.assertEqual(lc.classify_item(self.DEMO), (lc.KIND_DEMO, False, [219]))
+        self.assertEqual(lc.classify_item(self.TOOL), (lc.KIND_SOFTWARE, True, [431960]))
+        self.assertEqual(lc.classify_item(self.BARE), (lc.KIND_DLC, None, [9]))
+        self.assertEqual(lc.classify_item({"id": 5}), (lc.KIND_UNKNOWN, None, []))
+
+    def test_apply_kinds_caches_and_filters(self):
+        calls = []
+
+        def opener(req, timeout=0):
+            calls.append(req.full_url)
+            return _Resp(json.dumps({"response": {"store_items": [
+                dict(self.GAME, id=12345), dict(self.DEMO, id=777), {"id": 5, "success": 15}]}}).encode())
+
+        with tempfile.TemporaryDirectory() as tmp:
+            lics = lc.parse_licenses_page(PAGE)
+            lc.apply_kinds(lics, Path(tmp), opener=opener, sleep=lambda s: None, now=1000)
+            by = {x.packageid: x for x in lics}
+            self.assertEqual((by[12345].kind, by[12345].achievements), (lc.KIND_GAME, True))
+            self.assertEqual((by[777].kind, by[777].achievements), (lc.KIND_DEMO, False))
+            self.assertEqual([x.packageid for x in lc.filter_licenses(lics, kind=lc.KIND_DEMO)], [777])
+            self.assertEqual([x.packageid for x in lc.removable(lics, True)], [777])
+            self.assertEqual(len(lc.removable(lics, False)), 2)
+            again = lc.parse_licenses_page(PAGE)
+            lc.apply_kinds(again, Path(tmp), opener=opener, now=2000)
+            self.assertEqual(len(calls), 1)            # answered from the cache
+            self.assertEqual(again[0].kind, lc.KIND_GAME)
+
+
 class LicenseCleanupWindowTests(unittest.TestCase):
     def test_window_lists_and_removes_selected(self):
         if sys.platform != "win32" and not os.environ.get("DISPLAY"):
@@ -129,6 +176,7 @@ class LicenseCleanupWindowTests(unittest.TestCase):
                             mock.patch.object(app_mod.license_cleanup, "remove_free_license",
                                               lambda pid, *_a, **_k: (removed.append(pid), (lc.REMOVE_OK, ""))[1]), \
                             mock.patch.object(app_mod.license_cleanup, "REMOVE_DELAY_SECONDS", 0.0), \
+                            mock.patch.object(app_mod.license_cleanup, "apply_kinds", _fake_kinds), \
                             mock.patch.object(app_mod.messagebox, "askyesno", lambda *a, **k: True), \
                             mock.patch.object(app_mod.messagebox, "showerror", lambda *a, **k: None), \
                             mock.patch.object(app_mod.messagebox, "showwarning",
@@ -161,7 +209,9 @@ class LicenseCleanupWindowTests(unittest.TestCase):
                         check.invoke()
                         pump(lambda: len(tree.get_children()) == 2)
                         self.assertEqual(list(tree.get_children()), ["12345", "777"])
-                        tree.selection_set(["777"])
+                        # the game with achievements is protected: selecting both removes only the demo
+                        self.assertEqual(tree.item("12345", "tags"), ("protected",))
+                        tree.selection_set(["777", "12345"])
                         btn = [b for b in win.winfo_children()[0].winfo_children()[-1].winfo_children()
                                if "entfernen" in str(b.cget("text")).lower() or "remove" in str(b.cget("text")).lower()][0]
                         btn.invoke()

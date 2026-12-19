@@ -27,6 +27,7 @@ import 'core/remote_server.dart';
 import 'core/remote_tls.dart';
 import 'core/run_control.dart';
 import 'core/refund_guard.dart';
+import 'core/collections_tidy.dart';
 import 'core/savegames.dart';
 import 'core/storage.dart';
 import 'core/store_userdata.dart';
@@ -42,7 +43,7 @@ import 'remote_qr.dart';
 import 'theme.dart';
 
 /// The one place for the app version (window, sidebar, debug log).
-const String kAppVersion = '3.2.3';
+const String kAppVersion = '3.2.4';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -189,6 +190,8 @@ class _PreviewShellState extends State<PreviewShell>
   Timer? _freeWatchTimer;
   String _saveDir = '';
   int _saveKeep = Savegames.defaultKeep;
+  List<String> _collRules = const ['tag', 'playtime'];
+  String _collPrefix = CollectionsTidy.defaultPrefix;
   int _wishHours = 0;
   int _wishMinDiscount = 50;
   double _wishMaxPrice = 0;
@@ -1754,13 +1757,24 @@ class _PreviewShellState extends State<PreviewShell>
     var busy = true;
     var onlyClaimed = true;
     var needle = '';
+    var kindFilter = LicenseCleanup.filterAll;
+    var protect = true;
+    String kindName(String k) => switch (k) {
+          LicenseCleanup.kindGame => tr('Spiel'),
+          LicenseCleanup.kindDemo => tr('Demo'),
+          LicenseCleanup.kindDlc => tr('DLC'),
+          LicenseCleanup.kindSoftware => tr('Software / Tool'),
+          LicenseCleanup.kindOther => tr('Sonstiges'),
+          LicenseCleanup.filterAll => tr('alle'),
+          _ => '?',
+        };
     var status = tr('lese deine Lizenzen von Steam …');
     var started = false;
 
     await showDialog<void>(
       context: context,
       builder: (ctx) => StatefulBuilder(builder: (ctx, setD) {
-        List<FreeLicense> shown() => LicenseCleanup.filter(all, text: needle, onlyClaimed: onlyClaimed);
+        List<FreeLicense> shown() => LicenseCleanup.filter(all, text: needle, onlyClaimed: onlyClaimed, kind: kindFilter);
 
         Future<void> load() async {
           setD(() {
@@ -1772,6 +1786,10 @@ class _PreviewShellState extends State<PreviewShell>
           try {
             got = await LicenseCleanup.fetch(cfg);
             if (got == null) err = tr('nicht angemeldet');
+            if (got != null && got.isNotEmpty) {
+              if (ctx.mounted) setD(() => status = tr('prüfe im Steam-Store, was in jedem Paket steckt …'));
+              await LicenseCleanup.applyKinds(got, cfg.dataDirPath);
+            }
           } catch (e) {
             err = '$e';
           }
@@ -1790,9 +1808,21 @@ class _PreviewShellState extends State<PreviewShell>
         }
 
         Future<void> removeSelected() async {
-          final picked = all.where((l) => selected.contains(l.packageId)).toList();
-          if (picked.isEmpty) return;
-          final names = picked.take(12).map((l) => '• ${l.name}').join('\n') + (picked.length > 12 ? '\n…' : '');
+          final chosenRows = all.where((l) => selected.contains(l.packageId)).toList();
+          if (chosenRows.isEmpty) return;
+          final picked = LicenseCleanup.removable(chosenRows, protect);
+          final skipped = chosenRows.length - picked.length;
+          if (picked.isEmpty) {
+            setD(() => status = tr('Alle markierten Lizenzen haben Achievements und sind geschützt. Haken bei „Spiele mit Achievements schützen“ entfernen, um sie trotzdem zu entfernen.'));
+            return;
+          }
+          final skipNote = skipped > 0
+              ? '\n\n${tr('{0} Lizenz(en) mit Achievements sind geschützt und wurden ausgelassen.', ['$skipped'])}'
+              : '';
+          if (skipped > 0) {
+            _addLog(tr('{0} Lizenz(en) mit Achievements sind geschützt und wurden ausgelassen.', ['$skipped']), tag: 'free');
+          }
+          final names = picked.take(12).map((l) => '• ${l.name}').join('\n') + (picked.length > 12 ? '\n…' : '') + skipNote;
           final ok = await _confirm(
             title: tr('Gratis-Lizenzen aufräumen'),
             message: tr('Wirklich {0} Lizenz(en) aus deinem Steam-Konto entfernen?\n\n{1}\n\nZurückholen geht nur, solange ein Paket noch gratis ist.',
@@ -1860,15 +1890,36 @@ class _PreviewShellState extends State<PreviewShell>
                   selected: onlyClaimed,
                   onSelected: (v) => setD(() => onlyClaimed = v),
                 ),
+                const SizedBox(width: 8),
+                DropdownButton<String>(
+                  key: const ValueKey('license_kind'),
+                  value: kindFilter,
+                  isDense: true,
+                  dropdownColor: p.surface,
+                  style: TextStyle(color: p.text, fontSize: 12),
+                  items: [
+                    for (final k in [LicenseCleanup.filterAll, ...LicenseCleanup.kinds])
+                      DropdownMenuItem(value: k, child: Text('${tr('Art:')} ${kindName(k)}')),
+                  ],
+                  onChanged: (v) => setD(() => kindFilter = v ?? LicenseCleanup.filterAll),
+                ),
+                const SizedBox(width: 8),
+                FilterChip(
+                  key: const ValueKey('license_protect'),
+                  label: Text(tr('Spiele mit Achievements schützen'), style: const TextStyle(fontSize: 11.5)),
+                  selected: protect,
+                  onSelected: (v) => setD(() => protect = v),
+                ),
                 const Spacer(),
                 TextButton(
                   onPressed: busy
                       ? null
                       : () => setD(() {
-                            if (rows.every((l) => selected.contains(l.packageId))) {
-                              selected.removeAll(rows.map((l) => l.packageId));
+                            final free = LicenseCleanup.removable(rows, protect);
+                            if (free.every((l) => selected.contains(l.packageId))) {
+                              selected.removeAll(free.map((l) => l.packageId));
                             } else {
-                              selected.addAll(rows.map((l) => l.packageId));
+                              selected.addAll(free.map((l) => l.packageId));
                             }
                           }),
                   child: Text(tr('Alle sichtbaren markieren'), style: const TextStyle(fontSize: 11.5)),
@@ -1880,16 +1931,18 @@ class _PreviewShellState extends State<PreviewShell>
                   itemCount: rows.length,
                   itemBuilder: (_, i) {
                     final l = rows[i];
+                    final locked = l.isProtected(protect);
+                    final ach = l.achievements == null ? '?' : (l.achievements! ? '✓' : '–');
                     return CheckboxListTile(
                       key: ValueKey('license_${l.packageId}'),
                       dense: true,
-                      value: selected.contains(l.packageId),
-                      onChanged: busy
+                      value: !locked && selected.contains(l.packageId),
+                      onChanged: busy || locked
                           ? null
                           : (v) => setD(() => v == true ? selected.add(l.packageId) : selected.remove(l.packageId)),
-                      title: Text(l.name, style: TextStyle(color: p.text, fontSize: 12.5)),
+                      title: Text(l.name, style: TextStyle(color: locked ? p.muted : p.text, fontSize: 12.5)),
                       subtitle: Text(
-                          '${tr('Paket-ID')} ${l.packageId} · ${l.acquired}${l.claimedByApp ? ' · ${tr('von dieser App')}' : ''}',
+                          '${kindName(l.kind)} · ${tr('Achievements')} $ach · ${tr('Paket-ID')} ${l.packageId} · ${l.acquired}${l.claimedByApp ? ' · ${tr('von dieser App')}' : ''}${locked ? ' · ${tr('geschützt')}' : ''}',
                           style: TextStyle(color: p.muted, fontSize: 11)),
                     );
                   },
@@ -2398,6 +2451,290 @@ class _PreviewShellState extends State<PreviewShell>
     );
     dirCtrl.dispose();
     keepCtrl.dispose();
+  }
+
+  // -- Library tidy-up: Steam collections (D) -----------------------------------
+
+  Future<void> _openCollections() async {
+    final steamDir = await SteamLibraryService.findSteamDir(_userConfig.steamPath);
+    if (!mounted) return;
+    if (steamDir == null) {
+      _showToast(tr('Steam-Ordner oder Steam-Konto nicht gefunden.'));
+      return;
+    }
+    var account = Savegames.accountId(await _wishSteamId());
+    if (account == 0) {
+      final ud = Directory([steamDir.path, 'userdata'].join(Platform.pathSeparator));
+      final ids = <int>[];
+      if (await ud.exists()) {
+        await for (final e in ud.list()) {
+          final n = int.tryParse(e.path.split(RegExp(r'[\\/]')).last);
+          if (e is Directory && n != null && n > 0) ids.add(n);
+        }
+      }
+      if (ids.length == 1) account = ids.first;
+    }
+    if (!mounted) return;
+    if (account == 0) {
+      _showToast(tr('Steam-Ordner oder Steam-Konto nicht gefunden.'));
+      return;
+    }
+    final folder = CollectionsTidy.cloudDir(steamDir.path, account);
+    if (!await File('$folder${Platform.pathSeparator}${CollectionsTidy.nsFile}').exists()) {
+      _showToast(tr('Keine Steam-Sammlungsdatei für Konto {0} gefunden. Bitte Steam einmal mit diesem Konto öffnen.', ['$account']));
+      return;
+    }
+    final installed = await CollectionsTidy.installedAppIds(steamDir.path);
+    if (!mounted) return;
+    final p = AppPalette.of(widget.preset);
+    final chosen = _collRules.toSet();
+    final prefixCtrl = TextEditingController(text: _collPrefix);
+    Map<int, String>? tags;
+    var existing = <SteamCollection>[];
+    CollectionPlan? plan;
+    var busy = false;
+    var status = '';
+    var started = false;
+    final labels = <String, String>{
+      'pt_never': tr('Nie gespielt'),
+      'pt_under1': tr('Unter 1 Stunde'),
+      'pt_1to10': tr('1–10 Stunden'),
+      'pt_over10': tr('Über 10 Stunden'),
+      'installed': tr('Installiert'),
+      'kind_free': tr('Gratis-Lizenzen'),
+      'kind_app': tr('Apps & Tools'),
+      'done': tr('100 % Achievements'),
+    };
+    final ruleNames = <String, String>{
+      CollectionsTidy.ruleTag: tr('Haupt-Genre im Store (Action, Strategie …)'),
+      CollectionsTidy.rulePlaytime: tr('Spielzeit (nie / < 1 h / 1–10 h / > 10 h)'),
+      CollectionsTidy.ruleInstalled: tr('Auf diesem PC installiert'),
+      CollectionsTidy.ruleKind: tr('Gratis-Lizenzen / Apps & Tools'),
+      CollectionsTidy.ruleDone: tr('Alle Achievements freigeschaltet'),
+    };
+    List<String> rulesNow() => [for (final r in CollectionsTidy.rules) if (chosen.contains(r)) r];
+    Future<void> saveChoice() async {
+      _collRules = rulesNow();
+      _collPrefix = CollectionsTidy.normalizePrefix(prefixCtrl.text);
+      await ConfigStore.savePatch({'collections_rules': _collRules, 'collections_prefix': _collPrefix});
+    }
+
+    Future<bool> steamClosed() async {
+      if (await Savegames.steamRunning()) {
+        _showToast(tr('Steam läuft noch. Bitte Steam erst ganz beenden – sonst überschreibt es die Sammlungen.'));
+        return false;
+      }
+      return true;
+    }
+
+    await showDialog<void>(
+      context: context,
+      builder: (ctx) => StatefulBuilder(builder: (ctx, setD) {
+        Future<void> show() async {
+          final ex = await CollectionsTidy.read(folder);
+          final games = [
+            for (final g in _games)
+              TidyGame(g.appid,
+                  playtimeMinutes: g.playtimeMinutes,
+                  isFree: g.isFree,
+                  achDone: g.achTotal > 0 && g.achUnlocked + g.achProtected >= g.achTotal)
+          ];
+          final wanted = CollectionsTidy.build(games, rulesNow(),
+              prefix: prefixCtrl.text, installed: installed, tags: tags ?? const {}, labels: (k) => labels[k] ?? k);
+          if (!ctx.mounted) return;
+          final pl = CollectionsTidy.plan(ex, wanted);
+          setD(() {
+            existing = ex;
+            plan = pl;
+            status = tr('{0} App-Sammlungen ({1} Einträge), {2} zu entfernen · {3} eigene bleiben unberührt', [
+              '${wanted.length}',
+              '${wanted.fold<int>(0, (a, c) => a + c.added.length)}',
+              '${pl.delete.length}',
+              '${ex.where((c) => !c.own).length}',
+            ]);
+          });
+        }
+
+        Future<void> preview() async {
+          if (chosen.contains(CollectionsTidy.ruleTag) && tags == null && !busy) {
+            setD(() {
+              busy = true;
+              status = tr('Lade Genres aus dem Steam-Store …');
+            });
+            final got = await CollectionsTidy.mainTags([for (final g in _games) g.appid], _dataDir,
+                L10n.language == 'de' ? 'german' : 'english');
+            if (!ctx.mounted) return;
+            tags = got;
+            setD(() => busy = false);
+          }
+          if (!busy) await show();
+        }
+
+        Future<void> write() async {
+          final pl = plan;
+          if (pl == null || busy || !await steamClosed()) return;
+          final ok = await _confirm(
+            title: tr('Bibliothek aufräumen (Steam-Sammlungen)'),
+            message: tr('{0} App-Sammlungen schreiben und {1} alte entfernen?\nDeine eigenen Sammlungen bleiben unberührt. Vorher wird ein Backup angelegt.',
+                ['${pl.write.length}', '${pl.delete.length}']),
+            okLabel: tr('In Steam schreiben'),
+          );
+          if (!ok) return;
+          await saveChoice();
+          try {
+            final bak = await CollectionsTidy.backup(folder, _dataDir);
+            final (w, d) = await CollectionsTidy.apply(folder, pl);
+            final msg = tr('Fertig: {0} geschrieben, {1} entfernt. Backup: {2}', ['$w', '$d', bak]);
+            _addLog(msg, tag: 'collections');
+            if (ctx.mounted) setD(() => status = msg);
+          } catch (e) {
+            if (ctx.mounted) setD(() => status = tr('Schreiben fehlgeschlagen: {0}', ['$e']));
+            return;
+          }
+          await show();
+        }
+
+        Future<void> removeAll() async {
+          final own = [for (final c in await CollectionsTidy.read(folder)) if (c.own) c.cid];
+          if (own.isEmpty) {
+            setD(() => status = tr('Nichts zu entfernen.'));
+            return;
+          }
+          if (!await steamClosed()) return;
+          final ok = await _confirm(
+            title: tr('Bibliothek aufräumen (Steam-Sammlungen)'),
+            message: tr('Alle {0} von der App angelegten Sammlungen entfernen?\nDie Spiele bleiben in der Bibliothek, deine eigenen Sammlungen bleiben unberührt.', ['${own.length}']),
+            okLabel: tr('App-Sammlungen entfernen'),
+            danger: true,
+          );
+          if (!ok) return;
+          try {
+            final bak = await CollectionsTidy.backup(folder, _dataDir);
+            final (w, d) = await CollectionsTidy.apply(folder, CollectionPlan(const [], own));
+            final msg = tr('Fertig: {0} geschrieben, {1} entfernt. Backup: {2}', ['$w', '$d', bak]);
+            _addLog(msg, tag: 'collections');
+            if (ctx.mounted) setD(() => status = msg);
+          } catch (e) {
+            if (ctx.mounted) setD(() => status = tr('Schreiben fehlgeschlagen: {0}', ['$e']));
+            return;
+          }
+          await show();
+        }
+
+        Future<void> restoreLatest() async {
+          final list = await CollectionsTidy.listBackups(_dataDir);
+          if (list.isEmpty) {
+            setD(() => status = tr('Noch kein Backup vorhanden.'));
+            return;
+          }
+          if (!await steamClosed()) return;
+          final name = list.first.split(RegExp(r'[\\/]')).last;
+          final ok = await _confirm(
+            title: tr('Bibliothek aufräumen (Steam-Sammlungen)'),
+            message: tr('Backup vom {0} wiederherstellen?\nDas ersetzt die aktuelle Sammlungsdatei (auch seitdem gemachte Änderungen).', [name]),
+            okLabel: tr('Backup wiederherstellen …'),
+            danger: true,
+          );
+          if (!ok) return;
+          final n = await CollectionsTidy.restore(list.first, folder);
+          _addLog(tr('Backup wiederhergestellt ({0} Dateien).', ['$n']), tag: 'collections');
+          await show();
+        }
+
+        if (!started) {
+          started = true;
+          Future.microtask(preview);
+        }
+        TextStyle cell([Color? c]) => TextStyle(color: c ?? p.text, fontSize: 12);
+        final pl = plan;
+        final oldOwn = {for (final c in existing) if (c.own) c.cid};
+        final byId = {for (final c in existing) c.cid: c};
+        final rows = <(String, int, String, Color)>[
+          if (pl != null)
+            for (final c in pl.write)
+              (c.name, c.added.length, oldOwn.contains(c.cid) ? tr('aktualisieren') : tr('neu'), p.accent),
+          if (pl != null)
+            for (final cid in pl.delete)
+              (byId[cid]?.name ?? cid, byId[cid]?.added.length ?? 0, tr('entfernen'), p.warning),
+          for (final c in existing.where((c) => !c.own)) (c.name, c.added.length, tr('deine (unberührt)'), p.muted),
+        ];
+        return AlertDialog(
+          backgroundColor: p.surface,
+          title: Text(tr('Bibliothek aufräumen (Steam-Sammlungen)'), style: TextStyle(color: p.text)),
+          content: SizedBox(
+            width: 780,
+            height: 560,
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(
+                  tr('Optional: legt zusätzliche Steam-Sammlungen nach Regeln an, die du auswählst. Deine eigenen Sammlungen und Sortierungen werden nie angefasst – die App schreibt und entfernt nur Sammlungen, die sie selbst angelegt hat (sie beginnen mit dem Präfix unten). Steam muss beim Schreiben geschlossen sein; vor jedem Schreiben wird ein Backup angelegt.'),
+                  style: TextStyle(color: p.muted, fontSize: 12, height: 1.35)),
+              const SizedBox(height: 8),
+              Wrap(spacing: 8, runSpacing: 4, children: [
+                for (final r in CollectionsTidy.rules)
+                  FilterChip(
+                    key: ValueKey('coll_rule_$r'),
+                    label: Text(ruleNames[r]!, style: const TextStyle(fontSize: 12)),
+                    selected: chosen.contains(r),
+                    onSelected: busy
+                        ? null
+                        : (v) {
+                            setD(() => v ? chosen.add(r) : chosen.remove(r));
+                            unawaited(preview());
+                          },
+                  ),
+              ]),
+              const SizedBox(height: 6),
+              Row(children: [
+                SizedBox(
+                  width: 180,
+                  child: TextField(
+                    key: const ValueKey('coll_prefix'),
+                    controller: prefixCtrl,
+                    style: cell(),
+                    decoration: InputDecoration(labelText: tr('Namens-Präfix:'), isDense: true),
+                    onSubmitted: (_) => unawaited(preview()),
+                  ),
+                ),
+                const SizedBox(width: 10),
+                OutlinedButton(onPressed: busy ? null : () => unawaited(preview()), child: Text(tr('Vorschau'))),
+              ]),
+              const SizedBox(height: 6),
+              Expanded(
+                child: ListView.builder(
+                  itemCount: rows.length,
+                  itemBuilder: (_, i) {
+                    final (name, count, state, color) = rows[i];
+                    return ListTile(
+                      key: ValueKey('coll_row_$i'),
+                      dense: true,
+                      title: Text(name, style: cell()),
+                      subtitle: Text('$count ${tr('Spiele')}', style: cell(p.muted)),
+                      trailing: Text(state, style: TextStyle(color: color, fontSize: 12)),
+                    );
+                  },
+                ),
+              ),
+              const SizedBox(height: 6),
+              Text(status, key: const ValueKey('coll_status'), style: TextStyle(color: p.muted, fontSize: 11.5)),
+            ]),
+          ),
+          actions: [
+            TextButton(onPressed: busy ? null : () => unawaited(restoreLatest()), child: Text(tr('Backup wiederherstellen …'))),
+            TextButton(
+              key: const ValueKey('coll_remove'),
+              onPressed: busy ? null : () => unawaited(removeAll()),
+              child: Text(tr('App-Sammlungen entfernen'), style: TextStyle(color: p.warning)),
+            ),
+            TextButton(
+              key: const ValueKey('coll_write'),
+              onPressed: busy || plan == null ? null : () => unawaited(write()),
+              child: Text(tr('In Steam schreiben')),
+            ),
+            TextButton(onPressed: () => Navigator.of(ctx).pop(), child: Text(tr('Schließen'))),
+          ],
+        );
+      }),
+    );
   }
 
   // -- Wishlist and deal alarm (E) --------------------------------------------
@@ -3123,6 +3460,8 @@ class _PreviewShellState extends State<PreviewShell>
           _freeWatchClaim = userState.config.freeWatchClaim;
           _saveDir = userState.config.savegameDir;
           _saveKeep = userState.config.savegameKeep;
+          _collRules = userState.config.collectionsRules;
+          _collPrefix = userState.config.collectionsPrefix;
           _wishHours = userState.config.wishlistCheckHours;
           _wishMinDiscount = userState.config.wishlistMinDiscount;
           _wishMaxPrice = userState.config.wishlistMaxPrice;
@@ -6661,6 +7000,8 @@ class _PreviewShellState extends State<PreviewShell>
       'wishlist_country': _wishCountry,
       'savegame_dir': _saveDir,
       'savegame_keep': _saveKeep,
+      'collections_rules': _collRules,
+      'collections_prefix': _collPrefix,
       'cards_parallel': _cardsParallel,
       'cards_check_minutes': _cardsCheckMinutes,
       'refund_guard': _refundGuard,
@@ -7661,6 +8002,13 @@ class _PreviewShellState extends State<PreviewShell>
                   style: OutlinedButton.styleFrom(foregroundColor: p.accent, side: BorderSide(color: p.cardBorder)),
                   icon: const Icon(Icons.save_alt_rounded, size: 15),
                   label: Text(tr('Spielstände …'), style: TextStyle(fontSize: 12)),
+                ),
+                OutlinedButton.icon(
+                  key: const ValueKey('collections_open'),
+                  onPressed: () => unawaited(_openCollections()),
+                  style: OutlinedButton.styleFrom(foregroundColor: p.accent, side: BorderSide(color: p.cardBorder)),
+                  icon: const Icon(Icons.label_outline_rounded, size: 15),
+                  label: Text(tr('Sammlungen aufräumen …'), style: TextStyle(fontSize: 12)),
                 ),
                 OutlinedButton.icon(
                   onPressed: () async {

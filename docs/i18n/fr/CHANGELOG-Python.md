@@ -4,6 +4,14 @@
 
 Les deux programmes partagent un même numéro de version et sont publiés ensemble. Une version absente ici ne contient aucune modification de ce programme.
 
+## [3.2.4] – 2026-12-19
+
+### Ajouté – Rangement facultatif de la bibliothèque, nettoyage plus malin des licences gratuites
+- **Ranger les collections (facultatif) :** un nouveau bouton dans les Paramètres crée des collections Steam supplémentaires selon les règles cochées : genre principal du magasin, temps de jeu (jamais / moins d'1 h / 1–10 h / plus de 10 h), installé sur ce PC, licences gratuites / applications et succès à 100 %. Rien ne se passe par défaut. Vos propres collections et tris ne sont jamais touchés : l'application n'écrit et ne supprime que les collections qu'elle a créées (repérées par un préfixe). Steam doit être fermé, chaque écriture fait d'abord une sauvegarde et *Restaurer la sauvegarde* la remet en place.
+- **Le nettoyage des licences gratuites sait ce que contient un paquet :** nouvelles colonnes *Type* (jeu, démo, DLC, logiciel, autre) et *Succès*, lues dans le magasin Steam et mises en cache 30 jours, plus un filtre par type, p. ex. *Démo* uniquement.
+- **Les jeux avec succès sont protégés :** *Protéger les jeux avec succès* est activé par défaut. Ces licences sont grisées, ne peuvent pas être sélectionnées et sont exclues de la suppression : les jeux gratuits avec succès restent, les démos peuvent partir.
+- **Tests :** 12 nouveaux tests (`test_collections_tidy.py, test_license_cleanup.py`), 371 au total.
+
 ## [3.2.3] – 2026-12-19
 
 ### Corrigé – Heures des jeux en cours affichées trop hautes

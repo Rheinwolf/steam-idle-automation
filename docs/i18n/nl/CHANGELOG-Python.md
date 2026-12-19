@@ -4,6 +4,14 @@
 
 Beide programma's delen één versienummer en verschijnen in dezelfde release. Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [3.2.4] – 2026-12-19
+
+### Toegevoegd – Optioneel bibliotheek opruimen, slimmer opruimen van gratis licenties
+- **Collecties opruimen (optioneel):** een nieuwe knop in Instellingen maakt extra Steam-collecties volgens de regels die je aanvinkt: hoofdgenre in de winkel, speeltijd (nooit / onder 1 u / 1–10 u / boven 10 u), geïnstalleerd op deze pc, gratis licenties / apps en 100 % prestaties. Standaard gebeurt er niets. Je eigen collecties en sortering worden nooit aangeraakt: de app schrijft en verwijdert alleen collecties die hij zelf maakte (herkenbaar aan een voorvoegsel). Steam moet gesloten zijn, elke schrijfactie maakt eerst een back-up en *Back-up terugzetten* zet die terug.
+- **Gratis licenties opruimen weet wat er in een pakket zit:** nieuwe kolommen *Soort* (spel, demo, DLC, software, overig) en *Prestaties*, uit de Steam-winkel gelezen en 30 dagen bewaard, plus een filter op soort, bv. alleen *Demo*.
+- **Spellen met prestaties zijn beschermd:** *Spellen met prestaties beschermen* staat standaard aan. Zulke licenties zijn grijs, kunnen niet gekozen worden en worden bij verwijderen overgeslagen: gratis spellen met prestaties blijven, demo's mogen weg.
+- **Tests:** 12 nieuwe tests (`test_collections_tidy.py, test_license_cleanup.py`), in totaal 371.
+
 ## [3.2.3] – 2026-12-19
 
 ### Opgelost – Uren van lopende spellen te hoog getoond

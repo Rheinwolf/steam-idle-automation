@@ -4,6 +4,14 @@
 
 Ambos programas comparten un mismo número de versión y se publican juntos. Una versión que falta aquí no contiene cambios en este programa.
 
+## [3.2.4] – 2026-12-19
+
+### Añadido – Orden opcional de la biblioteca, limpieza de licencias gratuitas más lista
+- **Ordenar colecciones (opcional):** un nuevo botón en Ajustes crea colecciones de Steam adicionales según las reglas que marques: género principal de la tienda, tiempo de juego (nunca / menos de 1 h / 1–10 h / más de 10 h), instalado en este PC, licencias gratuitas / apps y logros al 100 %. Por defecto no pasa nada. Tus propias colecciones y tu orden nunca se tocan: la app solo escribe y borra las colecciones que creó ella (marcadas con un prefijo). Steam debe estar cerrado, cada escritura hace antes una copia y *Restaurar copia* la devuelve.
+- **La limpieza de licencias gratuitas sabe qué contiene un paquete:** nuevas columnas *Tipo* (juego, demo, DLC, software, otro) y *Logros*, leídas de la tienda de Steam y guardadas 30 días, además de un filtro por tipo, p. ej. solo *Demo*.
+- **Los juegos con logros están protegidos:** *Proteger juegos con logros* está activado por defecto. Esas licencias aparecen en gris, no se pueden marcar y quedan fuera al borrar: los juegos gratis con logros se quedan, las demos pueden irse.
+- **Pruebas:** 12 pruebas nuevas (`test_collections_tidy.py, test_license_cleanup.py`), 371 en total.
+
 ## [3.2.3] – 2026-12-19
 
 ### Corregido – Horas de los juegos en marcha mostradas demasiado altas
