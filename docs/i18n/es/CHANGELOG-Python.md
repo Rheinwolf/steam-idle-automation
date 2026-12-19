@@ -4,6 +4,13 @@
 
 Ambos programas comparten un mismo número de versión y se publican juntos. Una versión que falta aquí no contiene cambios en este programa.
 
+## [3.2.2] – 2026-12-19
+
+### Añadido – Gestor de partidas guardadas
+- **Partidas guardadas:** un nuevo botón en Ajustes muestra cada juego con partidas de Steam Cloud en este PC (archivos, tamaño, último cambio). Haz copia de los juegos elegidos o de todos como archivos ZIP en la carpeta que quieras, conserva las N más recientes por juego y restaura cualquier copia. Para llevarlas a otro PC, copia la carpeta, elígela allí y restaura. Ambas apps usan el mismo formato ZIP.
+- **Restauración segura:** antes de cada restauración se copian primero los archivos actuales (estas copias de seguridad nunca se borran), los archivos que no están en la copia se quedan, las rutas inseguras de un ZIP se rechazan y la app avisa si Steam sigue abierto.
+- **Corregido:** el botón *Abrir* junto a la carpeta de datos mostraba desde la v3.2.0 el texto del botón de espacio en disco.
+- **Pruebas:** 12 pruebas nuevas (`test_savegames.py`), 345 en total.
 ## [3.2.1] – 2026-12-19
 
 ### Seguridad – Control remoto móvil cifrado

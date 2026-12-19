@@ -4,6 +4,13 @@
 
 Entrambi i programmi condividono lo stesso numero di versione e vengono pubblicati insieme. Una versione assente qui non contiene modifiche a questo programma.
 
+## [3.2.2] – 2026-12-19
+
+### Aggiunto – Gestore dei salvataggi
+- **Salvataggi:** un nuovo pulsante nelle Impostazioni elenca ogni gioco con salvataggi Steam Cloud su questo PC (file, dimensione, ultima modifica). Esegui il backup dei giochi scelti o di tutti come file ZIP in una cartella a tua scelta, conserva i N più recenti per gioco e ripristina qualsiasi backup. Per passare a un altro PC copia la cartella, sceglila lì e ripristina. Entrambe le app usano lo stesso formato ZIP.
+- **Ripristino sicuro:** prima di ogni ripristino viene salvato lo stato attuale (queste copie di sicurezza non vengono mai eliminate), i file non presenti nel backup restano dove sono, i percorsi pericolosi in uno ZIP vengono rifiutati e l'app avvisa se Steam è ancora in esecuzione.
+- **Corretto:** il pulsante *Apri* accanto alla cartella dei dati mostrava dalla v3.2.0 il testo del pulsante dello spazio su disco.
+- **Test:** 12 nuovi test (`test_savegames.py`), 345 in totale.
 ## [3.2.1] – 2026-12-19
 
 ### Sicurezza – Telecomando da telefono cifrato

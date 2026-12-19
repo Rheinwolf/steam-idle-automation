@@ -4,6 +4,12 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [3.2.2] – 2026-12-19
+
+### Added – Savegame manager
+- **Savegames:** a new button in Settings lists every game with Steam Cloud saves on this PC (files, size, last change). Back up selected games or all of them as ZIP files into a backup folder of your choice, keep the newest N per game, and restore any backup. To move saves to another PC, copy the backup folder, choose it there and restore. Both apps use the same ZIP format.
+- **Safe restore:** before every restore the current files are backed up first (these safety copies are never pruned), files not in the backup are left alone, unsafe paths in a ZIP are refused, and the app warns when Steam is still running.
+- **Tests:** 5 new tests (`savegames_test.dart`), 134 in total.
 ## [3.2.1] – 2026-12-19
 
 ### Security – Encrypted phone remote

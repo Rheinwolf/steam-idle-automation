@@ -4,6 +4,12 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [3.2.2] – 2026-12-19
+
+### Eklendi – Kayıt dosyası yöneticisi
+- **Oyun kayıtları:** Ayarlar'daki yeni düğme, bu bilgisayarda Steam Cloud kaydı olan her oyunu listeler (dosyalar, boyut, son değişiklik). Seçilen ya da tüm oyunları istediğin bir klasöre ZIP dosyası olarak yedekle, oyun başına en yeni N tanesini sakla ve istediğin yedeği geri yükle. Başka bir bilgisayara taşımak için klasörü kopyala, orada seç ve geri yükle. İki uygulama da aynı ZIP biçimini kullanır.
+- **Güvenli geri yükleme:** her geri yüklemeden önce mevcut dosyalar yedeklenir (bu güvenlik kopyaları asla silinmez), yedekte olmayan dosyalara dokunulmaz, ZIP içindeki güvensiz yollar reddedilir ve Steam hâlâ açıksa uygulama uyarır.
+- **Testler:** 5 yeni test (`savegames_test.dart`), toplam 134.
 ## [3.2.1] – 2026-12-19
 
 ### Güvenlik – Şifreli telefon kumandası

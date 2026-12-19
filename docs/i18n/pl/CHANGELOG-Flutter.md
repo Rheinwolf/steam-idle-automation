@@ -4,6 +4,12 @@
 
 Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [3.2.2] – 2026-12-19
+
+### Dodano – Menedżer zapisów gier
+- **Zapisy gier:** nowy przycisk w Ustawieniach pokazuje każdą grę z zapisami Steam Cloud na tym komputerze (pliki, rozmiar, ostatnia zmiana). Twórz kopie wybranych lub wszystkich gier jako pliki ZIP w dowolnym folderze, zachowuj N najnowszych na grę i przywracaj dowolną kopię. Aby przenieść zapisy na inny komputer, skopiuj folder, wybierz go tam i przywróć. Obie aplikacje używają tego samego formatu ZIP.
+- **Bezpieczne przywracanie:** przed każdym przywróceniem najpierw zapisywany jest obecny stan (te kopie bezpieczeństwa nigdy nie są usuwane), pliki spoza kopii pozostają na miejscu, niebezpieczne ścieżki w ZIP są odrzucane, a aplikacja ostrzega, gdy Steam nadal działa.
+- **Testy:** 5 nowych testów (`savegames_test.dart`), łącznie 134.
 ## [3.2.1] – 2026-12-19
 
 ### Bezpieczeństwo – Szyfrowany pilot w telefonie
