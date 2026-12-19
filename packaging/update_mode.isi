@@ -113,7 +113,9 @@ procedure UpdateCurPageChanged(CurPageID: Integer);
 var
   I: Integer;
 begin
-  if (CurPageID <> wpSelectTasks) or TasksPrepared or not IsUpdate then exit;
+  { Silent Setup: the tasks come from the command line (/MERGETASKS) or the
+    previous installation; the desktop must not override them. }
+  if (CurPageID <> wpSelectTasks) or TasksPrepared or not IsUpdate or WizardSilent then exit;
   TasksPrepared := True;
   HadDesktopIcon := DesktopIconExists();
   if HadDesktopIcon then begin

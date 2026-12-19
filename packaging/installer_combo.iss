@@ -293,7 +293,7 @@ var
 <event('CurPageChanged')>
 procedure ComboCurPageChanged(CurPageID: Integer);
 begin
-  if (CurPageID <> wpSelectTasks) or ComboTasksPrepared then exit;
+  if (CurPageID <> wpSelectTasks) or ComboTasksPrepared or WizardSilent then exit;
   ComboTasksPrepared := True;
   if ShortcutOnDesktop('Steam Idle Automation (Python-Tkinter)') or
      ShortcutOnDesktop('Steam Idle Automation (Flutter-Dart)') then
