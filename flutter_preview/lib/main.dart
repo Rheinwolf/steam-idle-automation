@@ -47,7 +47,7 @@ import 'remote_qr.dart';
 import 'theme.dart';
 
 /// The one place for the app version (window, sidebar, debug log).
-const String kAppVersion = '3.4.7';
+const String kAppVersion = '3.4.8';
 
 void main(List<String> args) {
   Autostart.launchArgs = args;
@@ -280,10 +280,8 @@ class _PreviewShellState extends State<PreviewShell>
   AppDetailsCache? _appDetailsCache;
   Set<int> _libraryOwnedIds = <int>{};
   bool _freeSaveCookies = false;
-  bool _pipelineClaim = true;
-  bool _pipelineReload = true;
-  bool _pipelineAchievements = true;
-  bool _pipelinePlaytime = true;
+  // Since 3.4.8 Free Packages only claims; Achievements and Playtime are started on their own tabs.
+  final bool _pipelineClaim = true;
   bool _pipelineLoop = true;
   bool _debugShowInWindow = false;
   String _coverCacheMode = CoverCache.modeOwned;
@@ -3993,10 +3991,6 @@ class _PreviewShellState extends State<PreviewShell>
               : '';
           _freeStoreTermCtrl.text = userState.config.freeSearchTerm;
           _freeSaveCookies = userState.config.freeSaveCookies;
-          _pipelineClaim = userState.config.pipelineClaim;
-          _pipelineReload = userState.config.pipelineReload;
-          _pipelineAchievements = userState.config.pipelineAchievements;
-          _pipelinePlaytime = userState.config.pipelinePlaytime;
           _pipelineLoop = userState.config.pipelineLoop;
           _cooldownProbeEnabled = userState.config.freeCooldownProbeEnabled;
           _cooldownProbeSeconds = userState.config.freeCooldownProbeSeconds;
@@ -4671,7 +4665,7 @@ class _PreviewShellState extends State<PreviewShell>
       _showToast(tr('🎁 Free Packages Demo gestartet (für Echtbetrieb bitte Steam-Login nutzen).'));
       return;
     }
-    _showToast(tr('🚀 Echte Free Packages Auto-Claim-Pipeline gestartet!'));
+    _showToast(tr('🚀 Free Packages gestartet – holt nur Pakete (Achievements und Spielzeit startest du in ihren Tabs).'));
     unawaited(_runRealFreeLoop());
   }
 
@@ -4756,8 +4750,7 @@ class _PreviewShellState extends State<PreviewShell>
         }
       }
       if (!_freeRunning || _disposed) break;
-      // Round finished (batch full, nothing left to claim, or claiming switched off).
-      await _runFreePipelineDownstream(claimed: claimedThisRound, firstRound: round == 0);
+      // Round finished (batch full or nothing left to claim).
       round++;
       claimedThisRound = 0;
       if (!_freeRunning || _disposed) break;
@@ -4773,25 +4766,6 @@ class _PreviewShellState extends State<PreviewShell>
     }
     // running seconds are recorded every tick (_etaTick); just persist what was learned
     unawaited(_eta.save(_userConfig.dataDirPath));
-  }
-
-  /// Pipeline steps 2-4 after a claim round. Skips the follow-up steps when a
-  /// later round claimed nothing new (nothing would change).
-  Future<void> _runFreePipelineDownstream({required int claimed, required bool firstRound}) async {
-    if (_pipelineClaim && claimed == 0 && !firstRound) return;
-    if (_pipelineReload && _usingRealSteam) {
-      if (mounted) {
-        setState(() {
-          _freeClaimPauseReason = tr('🔄 Pipeline: lade Steam-Bibliothek neu …');
-          _freeClaimPauseUntil = null;
-        });
-      }
-      await _refreshLibraryLive(reason: tr('Pipeline'));
-      if (mounted) setState(() => _freeClaimPauseReason = '');
-    }
-    if (!_freeRunning || _disposed) return;
-    if (_pipelineAchievements && !_achRunning) await _toggleAchBatch();
-    if (_pipelinePlaytime && !_playtimeRunning) await _togglePlaytimeBatch();
   }
 
   /// Claims one package and handles login expiry / Steam's hourly limit.
@@ -7751,10 +7725,10 @@ class _PreviewShellState extends State<PreviewShell>
       'free_save_cookies': _freeSaveCookies,
       'free_sessionid': _freeSaveCookies ? _freeSessionIdCtrl.text.trim() : '',
       'free_steam_login_secure': _freeSaveCookies ? _freeLoginSecureCtrl.text.trim() : '',
-      'pipeline_claim': _pipelineClaim,
-      'pipeline_reload': _pipelineReload,
-      'pipeline_achievements': _pipelineAchievements,
-      'pipeline_playtime': _pipelinePlaytime,
+      'pipeline_claim': true,
+      'pipeline_reload': false,
+      'pipeline_achievements': false,
+      'pipeline_playtime': false,
       'pipeline_loop': _pipelineLoop,
       'cover_cache_mode': _coverCacheMode,
       'debug_log_level': _debugLevel,
@@ -9051,7 +9025,7 @@ class _PreviewShellState extends State<PreviewShell>
           ]),
 
           // Card 6: Free Packages, Session & Auto-Pipeline
-          _settingsCard(p, tr('🎁 Free Packages, Web-Session & Auto-Pipeline'), [
+          _settingsCard(p, tr('🎁 Free Packages, Web-Session & Cooldown'), [
             Row(
               children: [
                 Expanded(
@@ -9153,11 +9127,7 @@ class _PreviewShellState extends State<PreviewShell>
               runSpacing: 8,
               children: [
                 _miniToggleChip(p, tr('Cooldown-Früh-Probe aktiv'), _cooldownProbeEnabled, (v) => setState(() => _cooldownProbeEnabled = v)),
-                _miniToggleChip(p, tr('Pipeline: Claimen'), _pipelineClaim, (v) => setState(() => _pipelineClaim = v)),
-                _miniToggleChip(p, tr('Pipeline: Neu laden'), _pipelineReload, (v) => setState(() => _pipelineReload = v)),
-                _miniToggleChip(p, tr('Pipeline: Achievements'), _pipelineAchievements, (v) => setState(() => _pipelineAchievements = v)),
-                _miniToggleChip(p, tr('Pipeline: Spielzeit'), _pipelinePlaytime, (v) => setState(() => _pipelinePlaytime = v)),
-                _miniToggleChip(p, tr('Pipeline: Endlos-Schleife'), _pipelineLoop, (v) => setState(() => _pipelineLoop = v)),
+                _miniToggleChip(p, tr('Endlos-Schleife (nach Cooldown nächste Pakete holen)'), _pipelineLoop, (v) => setState(() => _pipelineLoop = v)),
                 _miniToggleChip(p, CredentialStore.available ? tr('Cookies speichern (Windows-Anmeldeinformationsverwaltung)') : tr('Cookies in config.json speichern'), _freeSaveCookies, (v) => setState(() => _freeSaveCookies = v)),
               ],
             ),

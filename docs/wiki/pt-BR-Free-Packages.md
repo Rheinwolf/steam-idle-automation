@@ -56,6 +56,10 @@ O programa pergunta à Steam o que você já tem, o que está na lista de desejo
 
 - **O topo visível vem primeiro:** com *busca na loja: mais recentes* e a lista ordenada por conquistas, o app pegava os títulos mais novos (muitas vezes sem número de conquistas conhecido, ou seja, bem abaixo na lista) enquanto o topo não se mexia. Agora ele pega os pacotes exatamente na ordem da lista: o primeiro título é verificado, adicionado e sai de *Abertos*, e o próximo sobe.
 
+**Página de login mesmo logado = limite de ativações (3.4.8):**
+
+- **Chega de falso “sessão expirada”:** depois de uns 30 pacotes em poucos minutos, a Steam passava a mandar os seguintes para a página de login, embora o login estivesse certo (a verificação dizia *logado* toda vez). O app achava que a sessão tinha expirado, renovava de novo e de novo e no fim pedia cookies novos. Agora ele confere o login: logado, mas mandado para a página de login = limite de ativações da Steam, então começa a espera normal e a sessão fica como está.
+
 ## O limite da Steam
 
 A Steam permite cerca de **30 ativações a cada 90 minutos** (janela móvel). O programa conta sozinho (`free_window_limit` / `free_window_minutes`, ajustáveis) e espera durante a pausa (91 minutos por padrão) em vez de bombardear a Steam.
@@ -66,9 +70,9 @@ Cada resposta da Steam (os 84 códigos de resultado de compra) aparece em lingua
 
 **Sem internet (3.3.1):** se a Steam não puder ser alcançada, isso não conta como recusa. O programa mostra *Sem internet*, espera a conexão voltar e tenta o mesmo pacote de novo. Uma queda nunca causa pausa nem pulo automático.
 
-## Pipeline automático
+## Só adicionar pacotes (desde 3.4.8)
 
-Depois de resgatar, opcionalmente: recarregar biblioteca → desbloquear conquistas → acumular tempo → recomeçar (`pipeline_*`). Tudo em segundo plano.
+*Iniciar* só adiciona pacotes. Com o loop contínuo (`pipeline_loop`) ligado, os próximos pacotes são buscados automaticamente depois da espera. Conquistas e Tempo de jogo são iniciados separadamente nas próprias abas; a antiga cadeia automática (recarregar biblioteca → conquistas → tempo de jogo) foi removida na 3.4.8.
 
 ## Vigia (3.1.2)
 

@@ -59,7 +59,7 @@
 | `free_max_item_rejections` | 3 | 被拒 N 次后自动跳过，0 = 从不 |
 | `free_request_delay` | 1.5 | 请求之间的秒数 |
 | `free_watch_hours` / `free_watch_claim` | 0 / 开 | 监视器 |
-| `pipeline_claim` / `_reload` / `_achievements` / `_playtime` / `_loop` | 开 | 自动流水线 |
+| `pipeline_loop` | 开 | 连续循环:冷却后领取下一批(其余流水线步骤已在 3.4.8 中移除) |
 
 ## 工具
 | 键 | 默认值 | 含义 |

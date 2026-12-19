@@ -4,6 +4,15 @@
 
 Os dois programas compartilham um mesmo número de versão e saem no mesmo release. Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [3.4.8] – 2026-12-19
+
+### Corrigido – “sessão expirada” mesmo com você logado
+- **Chega de falso “sessão expirada”:** depois de uns 30 pacotes em poucos minutos, a Steam passava a mandar os seguintes para a página de login, embora o login estivesse certo (a verificação dizia *logado* toda vez). O app achava que a sessão tinha expirado, renovava de novo e de novo e no fim pedia cookies novos. Agora ele confere o login: logado, mas mandado para a página de login = limite de ativações da Steam, então começa a espera normal e a sessão fica como está.
+
+### Alterado – Free Packages só adiciona pacotes
+- **Chega de pipeline automática:** *Iniciar* em Free Packages agora só adiciona pacotes – com a espera (cooldown) e, se ligado, o loop contínuo que busca os próximos pacotes depois da espera. Os botões *Recarregar biblioteca*, *Desbloquear conquistas* e *Acumular tempo de jogo* saíram: Conquistas e Tempo de jogo são iniciados nas próprias abas, e Free Packages não assume mais esse trabalho. Configurações antigas são desligadas automaticamente.
+- **Testes:** 7 testes novos (`test_login_redirect_limit.py`, `test_claim_only.py`), 548 no total.
+
 ## [3.4.7] – 2026-12-19
 
 ### Corrigido – Cada release contém exatamente a sua própria versão

@@ -59,7 +59,7 @@
 | `free_max_item_rejections` | 3 | تخطٍّ تلقائي بعد N رفضات، 0 = أبدًا |
 | `free_request_delay` | 1.5 | ثوانٍ بين الطلبات |
 | `free_watch_hours` / `free_watch_claim` | 0 / مفعّل | المراقب |
-| `pipeline_claim` / `_reload` / `_achievements` / `_playtime` / `_loop` | مفعّل | خط المعالجة التلقائي |
+| `pipeline_loop` | مفعّل | الحلقة المستمرة: الحزم التالية بعد الانتظار (أُزيلت خطوات السلسلة الأخرى في 3.4.8) |
 
 ## الأدوات
 | المفتاح | الافتراضي | المعنى |

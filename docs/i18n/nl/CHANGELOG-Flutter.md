@@ -4,6 +4,15 @@
 
 Beide programma's delen één versienummer en verschijnen in dezelfde release. Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [3.4.8] – 2026-12-19
+
+### Opgelost – ‘sessie verlopen’ terwijl je ingelogd was
+- **Geen valse ‘sessie verlopen’ meer:** na zo’n 30 pakketten in een paar minuten stuurde Steam de volgende naar zijn inlogpagina, terwijl de login gewoon in orde was (de controle zei elke keer *ingelogd*). De app zag dat als een verlopen sessie, vernieuwde die steeds opnieuw en vroeg uiteindelijk om nieuwe cookies. Nu controleert hij de login: ingelogd maar toch naar de inlogpagina gestuurd = activatielimiet van Steam, dus start de normale wachttijd en blijft de sessie ongemoeid.
+
+### Gewijzigd – Free Packages voegt alleen nog pakketten toe
+- **Geen automatische pipeline meer:** *Start* bij Free Packages voegt nu alleen pakketten toe – met de wachttijd (cooldown) en, als die aanstaat, de doorlopende lus die na de wachttijd de volgende pakketten haalt. De schakelaars *Bibliotheek herladen*, *Prestaties ontgrendelen* en *Speeltijd idlen* zijn weg: Prestaties en Speeltijd start je op hun eigen tabbladen, en Free Packages neemt ze niet meer over. Oude instellingen worden automatisch uitgeschakeld.
+- **Tests:** 204 in totaal.
+
 ## [3.4.7] – 2026-12-19
 
 ### Opgelost – Elke release bevat precies zijn eigen versie

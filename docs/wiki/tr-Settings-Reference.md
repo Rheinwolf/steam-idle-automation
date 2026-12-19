@@ -59,7 +59,7 @@ Tüm ayarlar veri klasöründeki `config.json` içinde saklanır ve iki program 
 | `free_max_item_rejections` | 3 | N retten sonra otomatik atla, 0 = asla |
 | `free_request_delay` | 1.5 | istekler arası saniye |
 | `free_watch_hours` / `free_watch_claim` | 0 / açık | gözcü |
-| `pipeline_claim` / `_reload` / `_achievements` / `_playtime` / `_loop` | açık | otomatik işlem hattı |
+| `pipeline_loop` | açık | sürekli döngü: beklemeden sonra sıradaki paketler (diğer ardışık düzen adımları 3.4.8’de kaldırıldı) |
 
 ## Araçlar
 | Anahtar | Varsayılan | Anlamı |

@@ -4,6 +4,15 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [3.4.8] – 2026-12-19
+
+### Fixed – "session expired" although you were logged in
+- **No more false "session expired":** after about 30 claims in a few minutes Steam answered the next ones by sending them to its login page – while the login itself was fine (the check said *logged in* every time). The app took that for an expired session, renewed it again and again and finally asked for new cookies. Now it checks the login: logged in, yet sent to the login page = Steam's activation limit, so the normal cooldown starts and the session is left alone.
+
+### Changed – Free Packages only claims packages
+- **No more automatic pipeline:** *Start* in Free Packages now only claims packages – with cooldown and, if switched on, the endless loop that fetches the next packages after the cooldown. The switches *Reload library*, *Unlock achievements* and *Idle playtime* are gone: Achievements and Playtime are started on their own tabs, and Free Packages no longer takes them over. Old settings are switched off automatically.
+- **Tests:** 7 new tests (`test_login_redirect_limit.py`, `test_claim_only.py`), 548 in total.
+
 ## [3.4.7] – 2026-12-19
 
 ### Fixed – Each release contains exactly its own version

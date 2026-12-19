@@ -1532,6 +1532,10 @@ def _interpret_claim_response(body: str, http_code: int = 200, final_url: str = 
     return CLAIM_ERROR, f"unexpected HTTP {http_code}"
 
 
+LOGIN_REDIRECT_LIMIT_DETAIL = ("Steam sends the claim to its login page although the login is valid – "
+                               "Steam refuses more activations for now (activation limit)")
+
+
 def claim_free_license(subid: int, session: SteamWebSession,
                        opener: Optional[Callable[..., object]] = None) -> tuple[str, str]:
     """Claim one free package ``subid`` using the CookieJar-backed Steam web session."""
@@ -1550,6 +1554,12 @@ def claim_free_license(subid: int, session: SteamWebSession,
                 status, detail = _claim_free_license_once(subid, session, opener=None)
                 if status == CLAIM_AUTH_ERROR and detail.startswith("HTTP 403"):
                     status, detail = CLAIM_SKIPPED, FORBIDDEN_DETAIL
+                elif status == CLAIM_AUTH_ERROR:
+                    # Logged in (verified twice), yet Steam sends the claim to its login page:
+                    # that is how Steam refuses activations past its limit (seen 19.12. after
+                    # ~30 claims in a few minutes). Taking it for an expired login made the app
+                    # renew the session over and over and finally say "session expired".
+                    status, detail = CLAIM_RATE_LIMITED, LOGIN_REDIRECT_LIMIT_DETAIL
     dlog_debug("free", f"claim_free_license subid={subid} -> status={status} detail={detail!r} ms={(time.monotonic() - t0) * 1000:.0f}")
     return status, detail
 
