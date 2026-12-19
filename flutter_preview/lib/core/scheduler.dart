@@ -87,6 +87,7 @@ class NativeWorkerManager {
     bool achievementsOnly = false,
     int achievementsMax = 0,
     double achievementsDelay = 1.0,
+    String steamPath = '',
     void Function(int appid, int unlocked, int total)? onAchProgress,
     void Function(int appid, int newlyUnlocked, int unlocked, int total, double elapsedSec)? onAchDone,
   }) async {
@@ -116,6 +117,7 @@ class NativeWorkerManager {
       if (achievementsOnly) '--achievements-only',
       if (achievementsOnly) ...['--achievements-max', '$achievementsMax'],
       if (achievementsOnly) ...['--achievements-delay', achievementsDelay.toStringAsFixed(2)],
+      if (achievementsOnly && steamPath.isNotEmpty) ...['--steam-path', steamPath],
     ];
 
     try {

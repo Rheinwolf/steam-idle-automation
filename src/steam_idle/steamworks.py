@@ -272,6 +272,7 @@ class Steamworks:
             raise SteamworksError(f"Could not load {self.dll_path.name}: {exc}") from exc
         self._stats: Optional[int] = None
         self.initialized = False
+        self.last_protected = 0
 
     # -- helpers -----------------------------------------------------------
     def _fn(self, name: str, restype=None, argtypes=()):
@@ -426,8 +427,12 @@ class Steamworks:
 
     def unlock_achievements(self, max_count: int = 0, delay_seconds: float = 0.0,
                             should_stop: Callable[[], bool] = lambda: False,
-                            on_unlock: Optional[Callable[[int, int, str], None]] = None) -> tuple[int, int, int]:
+                            on_unlock: Optional[Callable[[int, int, str], None]] = None,
+                            skip: Optional[set[str]] = None) -> tuple[int, int, int]:
         """Unlock achievements, optionally capped at ``max_count`` and spaced by ``delay_seconds``.
+
+        ``skip`` holds API names that must not be touched (protected, server-only
+        achievements); how many locked ones were skipped ends up in ``self.last_protected``.
 
         Returns ``(newly_unlocked, total, remaining_locked)``. When ``delay_seconds`` > 0,
         ``StoreStats`` is called after each individual achievement so Steam records
@@ -444,6 +449,8 @@ class Steamworks:
         if not (get_name and set_ach and store):
             raise SteamworksError("Achievement functions are missing in this DLL.")
 
+        skip_names = {n.encode("utf-8") for n in (skip or ())}
+        self.last_protected = 0
         locked: list[bytes] = []
         for index in range(total):
             name = get_name(stats, index)
@@ -453,6 +460,9 @@ class Steamworks:
                 achieved = c_bool(False)
                 if get_state(stats, name, ctypes.byref(achieved)) and achieved.value:
                     continue
+            if name in skip_names:
+                self.last_protected += 1
+                continue
             locked.append(name)
 
         if not locked:

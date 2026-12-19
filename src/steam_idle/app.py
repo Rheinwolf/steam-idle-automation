@@ -68,7 +68,7 @@ from .scheduler import (MODE_ACHIEVEMENTS, MODE_IDLE, SKIP_DONE, SKIP_EXCLUDED, 
 from .steam_login import capture_steam_login, clear_login_profile, refresh_steam_cookies_headless
 from .steamworks import SteamworksError, find_dll
 from .virtual_table import VirtualTable
-from . import purchase_result, qrcodegen, remote_server, updater
+from . import purchase_result, qrcodegen, refund_guard, remote_server, updater
 
 # Emergency brake for silent session renewals inside the Free Packages pipeline
 RENEW_BRAKE_MAX = 3
@@ -1130,6 +1130,20 @@ class App:
         ttk.Label(update_row, text=t("update_current", version=__version__, edition=updater.EDITION),
                   style="Muted.TLabel").pack(side="left", padx=(10, 0))
         update_row.grid(row=10, column=0, columnspan=3, sticky="w", pady=(2, 4))
+        refund_row = ttk.Frame(extras)
+        self.vars["refund_guard"] = tk.BooleanVar(value=s.refund_guard)
+        ttk.Checkbutton(refund_row, text=t("refund_guard"), variable=self.vars["refund_guard"]).pack(side="left")
+        self.vars["refund_guard_days"] = tk.StringVar(value=str(s.refund_guard_days))
+        ttk.Spinbox(refund_row, from_=1, to=60, width=4, textvariable=self.vars["refund_guard_days"]
+                    ).pack(side="left", padx=(8, 2))
+        ttk.Label(refund_row, text=t("refund_guard_days")).pack(side="left")
+        self.vars["refund_guard_hours"] = tk.StringVar(value=f"{s.refund_guard_hours:g}")
+        ttk.Spinbox(refund_row, from_=0.5, to=24, increment=0.5, width=5,
+                    textvariable=self.vars["refund_guard_hours"]).pack(side="left", padx=(8, 2))
+        ttk.Label(refund_row, text=t("refund_guard_hours")).pack(side="left")
+        refund_row.grid(row=11, column=0, columnspan=3, sticky="w", pady=(8, 2))
+        ttk.Label(extras, text=t("refund_guard_hint"), style="Muted.TLabel",
+                  wraplength=820, justify="left").grid(row=12, column=0, columnspan=3, sticky="w", pady=(0, 2))
 
         # Group 4: Free Packages – Steam web session (Mini-Browser one-click login + optional manual fields)
         sess_grp = group(4, "free_group_session")
@@ -1617,6 +1631,8 @@ class App:
                     metric, bar = "–", "–"
                 elif row.total_achievements is not None and row.total_achievements > 0:
                     metric = f"{row.unlocked} / {row.total_achievements}"
+                    if row.protected and row.unlocked < row.total_achievements:
+                        metric += f"  (🔒 {row.protected})"
                     bar = progress_bar(row.fraction)
                 else:
                     metric = "…" if self.ach_loading else "?"
@@ -2928,6 +2944,7 @@ class App:
         s.unlock_achievements = False
         s.cleanup_steam_leftovers = bool(self.vars["cleanup_steam_leftovers"].get())
         s.check_updates = bool(self.vars["check_updates"].get())
+        self._sync_refund_vars_to_settings()
         s.debug_log_level = normalize_log_level(self._selected_debug_level())
         self._sync_free_vars_to_settings()
         self._sync_log_secrets()
@@ -3071,6 +3088,7 @@ class App:
                 kind=g.kind,
                 achievements_unlocked=ach_unl,
                 achievements_total=ach_tot,
+                achievements_protected=g.achievements_protected or (old.achievements_protected if old else 0),
             ))
 
         # Keep freshly claimed real-time Free Packages visible even if Steam's Web API lags behind!
@@ -3237,6 +3255,46 @@ class App:
             self._update_controls()
         return added_pt, added_ach
 
+    def _sync_refund_vars_to_settings(self) -> None:
+        s = self.settings
+        if "refund_guard" not in self.vars:
+            return
+        s.refund_guard = bool(self.vars["refund_guard"].get())
+        try:
+            s.refund_guard_days = max(1, min(int(float(str(self.vars["refund_guard_days"].get()).replace(",", "."))), 60))
+        except ValueError:
+            pass
+        try:
+            s.refund_guard_hours = max(0.5, min(float(str(self.vars["refund_guard_hours"].get()).replace(",", ".")), 24.0))
+        except ValueError:
+            pass
+        if self.games:
+            self._update_refund_guard(self.games)
+
+    def _update_refund_guard(self, games: list[Game], announce: bool = False) -> None:
+        """Remember when each game first appeared and hold back games that may still be refunded."""
+        path = cfg.DATA_DIR / refund_guard.FIRST_SEEN_FILE_NAME
+        try:
+            existing = refund_guard.load_first_seen(path)
+            first_seen, changed = refund_guard.update_first_seen(existing, (g.appid for g in games))
+            if changed:
+                refund_guard.save_first_seen(path, first_seen)
+        except OSError as exc:
+            dlog_warn("refund", f"first_seen.json not usable: {exc}")
+            first_seen = {}
+        s = self.settings
+        if not s.refund_guard:
+            refund_guard.set_held({})
+            return
+        before = refund_guard.held_count()
+        held = refund_guard.compute_held(games, first_seen, days=s.refund_guard_days, hours=s.refund_guard_hours)
+        refund_guard.set_held(held)
+        if held and (announce or len(held) != before):
+            names = sorted(g.name for g in games if g.appid in held)
+            preview = ", ".join(names[:5]) + (" …" if len(names) > 5 else "")
+            self._append(self.t("refund_held", count=len(held), days=s.refund_guard_days,
+                                hours=f"{s.refund_guard_hours:g}", names=preview))
+
     def _load_library(self, then, *, force: bool = False, include_achievements: bool = False,
                       silent: bool = False) -> None:
         """Fetch the library in a background thread, then call ``then(games)`` in the UI thread."""
@@ -3295,6 +3353,7 @@ class App:
                 merged = self._merge_live_library(games)
                 self.games = merged
                 self._invalidate_owned_cache()
+                self._update_refund_guard(merged, announce=not silent)
                 if not silent:
                     counts = {kind: sum(1 for g in merged if g.kind == kind) for kind in ("game", "free", "app", "extra")}
                     self._append(self.t("loaded_detail", count=len(merged), **counts))
@@ -4922,6 +4981,7 @@ class App:
                             merged = self._merge_live_library(glist)
                             self.games = merged
                             self._invalidate_owned_cache()
+                            self._update_refund_guard(merged, announce=False)
                             self._feed_active_schedulers(merged)
                             self._render()
                         ui(_set_games)
@@ -5372,6 +5432,7 @@ class App:
         s.unlock_achievements = False
         s.cleanup_steam_leftovers = bool(self.vars["cleanup_steam_leftovers"].get())
         s.check_updates = bool(self.vars["check_updates"].get())
+        self._sync_refund_vars_to_settings()
         s.debug_log_level = normalize_log_level(self._selected_debug_level())
         self._sync_free_vars_to_settings()
         self._sync_log_secrets()

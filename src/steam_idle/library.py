@@ -62,6 +62,13 @@ class Game:
     kind: str = KIND_GAME
     achievements_unlocked: int = 0
     achievements_total: Optional[int] = None  # None = not loaded yet; 0 = confirmed no achievements
+    achievements_protected: int = 0  # server-only achievements a client cannot unlock
+
+    @property
+    def achievements_reachable_done(self) -> bool:
+        """Every achievement a client can unlock is unlocked (protected ones do not count)."""
+        return (self.achievements_total is not None and self.achievements_total > 0
+                and self.achievements_unlocked + self.achievements_protected >= self.achievements_total)
 
     @property
     def playtime_hours(self) -> float:
@@ -860,6 +867,79 @@ def read_local_achievement_progress(steam: Optional[Path], steam_id: str) -> dic
     return progress
 
 
+# Achievements whose schema "permission" has one of the two low bits set can only be
+# granted by the game's own server. Steam silently ignores a client-side unlock, so
+# trying them again and again is pointless (Steam Achievement Manager shows them as
+# "protected" for the same reason).
+ACH_PERMISSION_PROTECTED_MASK = 3
+
+
+def _as_int(value: object) -> int:
+    try:
+        return int(value)  # type: ignore[arg-type]
+    except (TypeError, ValueError):
+        return 0
+
+
+def parse_protected_achievements(buf: bytes, appid: int) -> tuple[set[str], int]:
+    """Return ``(protected API names, achievement count)`` from a ``UserGameStatsSchema`` blob."""
+    kv, _ = _read_bvdf_skipping(buf, 0, {"display", "progress"})
+    root = kv.get(str(appid)) or (next(iter(kv.values())) if kv else {})
+    stats_block = root.get("stats", {}) if isinstance(root, dict) else {}
+    protected: set[str] = set()
+    total = 0
+    if not isinstance(stats_block, dict):
+        return protected, 0
+    for stat_id, sdef in stats_block.items():
+        if not isinstance(sdef, dict):
+            continue
+        bits = sdef.get("bits")
+        if not isinstance(bits, dict) or not bits:
+            continue
+        stat_perm = _as_int(sdef.get("permission", 0))
+        for bit_id, bdef in bits.items():
+            if not isinstance(bdef, dict):
+                continue
+            total += 1
+            perm = _as_int(bdef.get("permission", 0)) | stat_perm
+            if perm & ACH_PERMISSION_PROTECTED_MASK:
+                protected.add(str(bdef.get("name") or f"{stat_id}_{bit_id}"))
+    return protected, total
+
+
+def read_protected_achievements(steam: Optional[Path], appid: int) -> set[str]:
+    """Protected achievement API names of one game, read from Steam's local schema cache."""
+    if steam is None:
+        return set()
+    path = steam / "appcache" / "stats" / f"UserGameStatsSchema_{appid}.bin"
+    try:
+        return parse_protected_achievements(path.read_bytes(), appid)[0]
+    except (OSError, ValueError, struct.error, IndexError):
+        return set()
+
+
+def read_protected_counts(steam: Optional[Path]) -> dict[int, int]:
+    """``appid -> number of protected achievements`` for every cached schema (only > 0)."""
+    if steam is None:
+        return {}
+    stats_dir = steam / "appcache" / "stats"
+    if not stats_dir.is_dir():
+        return {}
+    counts: dict[int, int] = {}
+    for schema_path in stats_dir.glob("UserGameStatsSchema_*.bin"):
+        aid_str = schema_path.stem.rsplit("_", 1)[-1]
+        if not aid_str.isdigit():
+            continue
+        appid = int(aid_str)
+        try:
+            names, _ = parse_protected_achievements(schema_path.read_bytes(), appid)
+        except (OSError, ValueError, struct.error, IndexError):
+            continue
+        if names:
+            counts[appid] = len(names)
+    return counts
+
+
 def fetch_library(api_key: str, steam_id: str, steam_path: str = "", extra_ids: Iterable[int] = (),
                   log=lambda message: None) -> list[Game]:
     """The whole library from every available source.
@@ -903,5 +983,10 @@ def fetch_library(api_key: str, steam_id: str, steam_path: str = "", extra_ids: 
         dlog_debug("lib", f"Local Steam scan: local_games={len(local)} playtimes={len(local_playtimes)} names={len(extra_names)} installed={len(installed)} in {(time.monotonic() - t_loc) * 1000:.0f}ms")
     merged = merge_library(owned, free, installed, extra_ids, local=local,
                            local_playtimes=local_playtimes, extra_names=extra_names)
+    protected = read_protected_counts(steam)
+    if protected:
+        merged = [replace(g, achievements_protected=protected[g.appid]) if g.appid in protected else g
+                  for g in merged]
+        dlog_debug("lib", f"Protected achievements found in {len(protected)} game(s)")
     dlog_info("lib", f"fetch_library complete: merged={len(merged)} (api_owned={len(owned)}, api_free={len(free)}, local={len(local)}, installed={len(installed)}) in {(time.monotonic() - t0) * 1000:.0f}ms")
     return merged

@@ -17,6 +17,7 @@ class PreviewGame {
     this.isFree = false,
     this.justAddedRealtime = false,
     this.achCheckedProtected = false,
+    this.achProtected = 0,
   });
 
   final int appid;
@@ -29,6 +30,9 @@ class PreviewGame {
   final bool isFree;
   bool justAddedRealtime;
   bool achCheckedProtected;
+
+  /// Server-only achievements a client cannot unlock (from Steam's schema cache).
+  int achProtected;
 
   String get headerUrl =>
       'https://cdn.cloudflare.steamstatic.com/steam/apps/$appid/header.jpg';
@@ -44,10 +48,12 @@ class PreviewGame {
   String get achLabel {
     if (achTotal < 0) return 'offen (?)';
     if (achTotal == 0) return '—';
+    if (achProtected > 0 && achUnlocked < achTotal) return '$achUnlocked / $achTotal  (🔒 $achProtected)';
     return '$achUnlocked / $achTotal';
   }
 
-  bool get hasOpenAchievements => achTotal < 0 || (achTotal > 0 && achUnlocked < achTotal);
+  /// Open achievements a client can still unlock (protected ones do not count).
+  bool get hasOpenAchievements => achTotal < 0 || (achTotal > 0 && achUnlocked + achProtected < achTotal);
 }
 
 enum FreePkgState { waiting, claiming, claimed, cooldown, skipped }

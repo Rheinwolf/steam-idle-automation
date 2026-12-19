@@ -89,6 +89,7 @@ class Row:
     detail: str = ""  # e.g. worker state or achievements
     unlocked: int = 0
     total_achievements: Optional[int] = None
+    protected: int = 0  # server-only achievements a client cannot unlock
 
     @property
     def counts(self) -> bool:
@@ -208,7 +209,11 @@ def build_achievement_view(games: Iterable[Game], settings: Settings, ach_done: 
             (total is not None and total > 0 and unlocked >= total)
             or (total is None and in_done)
         )
-        is_checked_partial = (not is_complete) and in_done
+        protected = max(0, int(getattr(game, "achievements_protected", 0) or 0))
+        # Every achievement a client can reach is unlocked: the rest is protected.
+        reachable_done = (total is not None and total > 0 and protected > 0
+                          and unlocked + protected >= total)
+        is_checked_partial = (not is_complete) and (in_done or reachable_done)
 
         if not has_ach:
             fraction = 0.0
@@ -237,7 +242,8 @@ def build_achievement_view(games: Iterable[Game], settings: Settings, ach_done: 
             state = ROW_OPEN
 
         rows.append(Row(game.appid, game.name, game.kind, state, game.playtime_hours, fraction,
-                        job.state if job else "", unlocked=unlocked, total_achievements=total))
+                        job.state if job else "", unlocked=unlocked, total_achievements=total,
+                        protected=protected))
 
     def _row_sort_key(r: Row) -> tuple:
         if r.state == ROW_WAITING:

@@ -4,6 +4,7 @@ import '../models.dart';
 import 'config_store.dart';
 import 'eta.dart';
 import 'l10n.dart';
+import 'refund_guard.dart';
 
 /// What the playtime queue should do once it finds no more free work.
 enum PlaytimeIdleDecision { keepRunning, standby, finished }
@@ -90,7 +91,9 @@ class RunControl {
     int seed = 0,
   }) {
     if (room <= 0) return const [];
-    final queued = games.where((g) => g.state == GameRunState.queued && !isRunning(g.appid)).toList();
+    final queued = games
+        .where((g) => g.state == GameRunState.queued && !isRunning(g.appid) && !RefundGuard.isHeld(g.appid))
+        .toList();
     if (cfg != null) {
       queued.sort((a, b) => comparePlaytime(a, b, cfg, order, seed: seed));
     }
@@ -205,6 +208,7 @@ class RunControl {
         old.achTotal = f.achTotal;
         old.achUnlocked = f.achUnlocked;
       }
+      if (f.achProtected > 0) old.achProtected = f.achProtected;
     }
     return added;
   }

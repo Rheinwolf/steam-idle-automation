@@ -64,6 +64,8 @@ def parse_args(argv: Optional[list[str]] = None) -> argparse.Namespace:
     parser.add_argument("--achievements-delay", type=float, default=0.0,
                         help="seconds to wait between each unlocked achievement (0 = instant)")
     parser.add_argument("--dll", help="path to steam_api64.dll")
+    parser.add_argument("--steam-path", default="",
+                        help="Steam folder (for the protected-achievement list; found automatically if empty)")
     parser.add_argument("--parent-pid", type=int, help="stop when this process exits")
     parser.add_argument("--stop-file", help="stop as soon as this file exists")
     parser.add_argument("--debug", action="store_true", help="emit verbose DEBUG lines for full trace logging")
@@ -172,6 +174,18 @@ def relaunch_with_environment(argv: list[str], appid: int) -> int:
         return EXIT_OK
 
 
+def _protected_names(appid: int, steam_path: str = "") -> set[str]:
+    """Protected achievement names from Steam's local schema cache (empty when unknown)."""
+    try:
+        if __package__ in (None, ""):
+            from steam_idle.library import find_steam_folder, read_protected_achievements
+        else:
+            from .library import find_steam_folder, read_protected_achievements
+        return read_protected_achievements(find_steam_folder(steam_path or ""), appid)
+    except Exception:  # never let a cache problem stop the worker
+        return set()
+
+
 def run(args: argparse.Namespace) -> int:
     appid = args.appid
     debug = bool(getattr(args, "debug", False))
@@ -229,13 +243,19 @@ def run(args: argparse.Namespace) -> int:
                     on_unlock = lambda n, planned, name: say(appid, f"DEBUG Achievement {n}/{planned}: {name}")
                 else:
                     on_unlock = None
+                protected = _protected_names(appid, getattr(args, "steam_path", ""))
+                if protected:
+                    say(appid, f"{len(protected)} protected achievement(s) skipped "
+                               "(server-only, Steam ignores a client unlock)")
                 unlocked, total, remaining = steam.unlock_achievements(
                     max_count=args.achievements_max,
                     delay_seconds=args.achievements_delay,
                     should_stop=should_stop,
                     on_unlock=on_unlock,
+                    skip=protected,
                 )
-                say(appid, f"Achievements: {unlocked} newly unlocked, {total} in total, {remaining} remaining")
+                say(appid, f"Achievements: {unlocked} newly unlocked, {total} in total, {remaining} remaining, "
+                           f"{steam.last_protected} protected")
             except SteamworksError as exc:
                 say(appid, f"Achievements skipped: {exc}")
                 if args.achievements_only:

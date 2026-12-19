@@ -1,5 +1,8 @@
+import 'dart:convert';
 import 'dart:ffi';
 import 'dart:io';
+
+import 'package:steam_idle_preview/core/ach_schema.dart';
 
 /// Standalone pure-Dart FFI Steamworks worker (`dart compile exe bin/steam_worker.dart -o steam_worker.exe`).
 ///
@@ -65,12 +68,21 @@ Pointer<Void> _findUserStats(DynamicLibrary lib) {
   return nullptr;
 }
 
+String _cString(Pointer<Uint8> p) {
+  var len = 0;
+  while (p[len] != 0 && len < 512) {
+    len++;
+  }
+  return utf8.decode(p.asTypedList(len), allowMalformed: true);
+}
+
 Future<void> _unlockAchievements(
   DynamicLibrary lib,
   _VoidDart? runCallbacks,
   File? stopFile, {
   required int maxCount,
   required double delaySec,
+  Set<String> protectedNames = const {},
 }) async {
   final stats = _findUserStats(lib);
   if (stats == nullptr) {
@@ -124,6 +136,7 @@ Future<void> _unlockAchievements(
 
   var alreadyUnlocked = 0;
   var newlyUnlocked = 0;
+  var protectedSkipped = 0;
 
   try {
     final lockedPtrs = <Pointer<Uint8>>[];
@@ -134,10 +147,14 @@ Future<void> _unlockAchievements(
       final ok = getAch(stats, namePtr, outFlag);
       if (ok != 0 && outFlag[0] != 0) {
         alreadyUnlocked++;
+      } else if (protectedNames.isNotEmpty && protectedNames.contains(_cString(namePtr))) {
+        // Server-only achievement: Steam ignores a client unlock, so do not try.
+        protectedSkipped++;
       } else {
         lockedPtrs.add(namePtr);
       }
     }
+    if (protectedSkipped > 0) _say('ACH_PROTECTED $protectedSkipped');
 
     _say('ACH_PROGRESS $alreadyUnlocked/$total');
 
@@ -188,6 +205,7 @@ Future<void> main(List<String> args) async {
   var achievementsOnly = false;
   var achMax = 0;
   var achDelay = 1.0;
+  var steamPath = '';
 
   for (var i = 0; i < args.length; i++) {
     final a = args[i];
@@ -205,6 +223,8 @@ Future<void> main(List<String> args) async {
       achMax = int.tryParse(args[++i]) ?? 0;
     } else if (a == '--achievements-delay' && i + 1 < args.length) {
       achDelay = double.tryParse(args[++i]) ?? 1.0;
+    } else if (a == '--steam-path' && i + 1 < args.length) {
+      steamPath = args[++i];
     }
   }
 
@@ -270,6 +290,7 @@ Future<void> main(List<String> args) async {
         stopF,
         maxCount: achMax,
         delaySec: achDelay,
+        protectedNames: steamPath.isEmpty ? const {} : AchSchema.readProtectedSync(Directory(steamPath), appid),
       );
       if (stopF != null && stopF.existsSync()) stopped = true;
     } else {

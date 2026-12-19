@@ -7,6 +7,7 @@ import 'config_store.dart';
 import 'debug_log.dart';
 import 'run_control.dart';
 import 'vdf_reader.dart';
+import 'ach_schema.dart';
 
 class LibraryLoadResult {
   const LibraryLoadResult({
@@ -104,6 +105,14 @@ class SteamLibraryService {
           );
         }
       }
+    }
+
+    // 3b. Protected (server-only) achievements from the local schema cache
+    if (steamDir != null) {
+      try {
+        final prot = await AchSchema.readProtectedCounts(steamDir);
+        prot.forEach((aid, n) => byId[aid]?.achProtected = n);
+      } catch (_) {}
     }
 
     // 4. Extra manual AppIDs from settings (`extra_appids`)
@@ -211,6 +220,9 @@ class SteamLibraryService {
       client.close(force: true);
     }
   }
+
+  /// The Steam folder (custom path or the default locations), or `null`.
+  static Future<Directory?> findSteamDir(String customSteamPath) => _findSteamDir(customSteamPath);
 
   static Future<Directory?> _findSteamDir(String customSteamPath) async {
     final candidates = <String>[

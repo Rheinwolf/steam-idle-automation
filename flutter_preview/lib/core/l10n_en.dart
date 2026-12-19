@@ -491,4 +491,10 @@ const Map<String, String> enTexts = {
   'Steam-Limit: max. Aktivierungen (0 = aus)': 'Steam limit: max. activations (0 = off)',
   '… pro (Min.)': '… per (min)',
   'Die App zählt ihre Aktivierungen selbst mit und pausiert, bevor Steam sperrt (Steams echtes Limit: etwa 30 pro 90 Min.).': 'The app counts its own activations and pauses before Steam blocks (Steam\'s real limit: about 30 per 90 min).',
+  '🛡 Refund-Schutz: {0} frisch gekaufte Spiele werden noch nicht automatisch gestartet.': '🛡 Refund protection: {0} freshly bought games are not started automatically yet.',
+  '🛡 Refund-Schutz:': '🛡 Refund protection:',
+  'Neu gekaufte Spiele nicht automatisch idlen': 'Don\'t idle newly bought games automatically',
+  'Tage:': 'Days:',
+  'Stunden:': 'Hours:',
+  'Steam erstattet Spiele bis 14 Tage nach Kauf und unter 2 Stunden Spielzeit. Gezählt wird ab dem Tag, an dem die App das Spiel zum ersten Mal sieht. Manuell starten geht weiterhin. Zurzeit zurückgehalten: {0}': 'Steam refunds games up to 14 days after purchase with less than 2 hours played. The clock starts on the day the app first sees the game. Starting a game manually still works. Currently held back: {0}',
 };

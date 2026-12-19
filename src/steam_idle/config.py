@@ -319,6 +319,9 @@ class Settings:
     auto_refresh_minutes: int = 3         # 0 = off; periodically refresh library while Playtime/Achievements is active
     watch_for_new_games: bool = True      # when finished, stay in Standby/Pause waiting for new games until Stop
     check_updates: bool = True            # look for a newer release of this edition on start
+    refund_guard: bool = True             # do not idle games that may still be refunded
+    refund_guard_days: int = 14           # Steam's refund window: bought less than X days ago …
+    refund_guard_hours: float = 2.0       # … and played less than Y hours
     remote_enabled: bool = False          # phone remote: serve the remote page + API on remote_port
     remote_port: int = 8765
     remote_token: str = ""                # pairing code, generated when the remote is first turned on
