@@ -96,3 +96,10 @@ n_stopped	%1$s stopped with work left
 n_standby	%1$s is waiting for new games
 n_game_finished	%1$s reached its goal
 n_free_claimed	%1$d new free packages added
+err_cert	The PC's certificate does not match the QR code. Scan the current QR code on the PC again.
+conn_cert	The PC shows a new certificate this phone cannot verify. Pair the PC again (Add PC).
+fp_title	Compare the fingerprint
+fp_text	The PC shows its fingerprint under Settings → Phone remote. Only continue if it starts the same:
+fp_ok	Same – connect
+enc_on	Encrypted
+enc_off	Not encrypted (turn on "Encrypt" on the PC)

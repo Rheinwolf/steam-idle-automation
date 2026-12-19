@@ -96,3 +96,10 @@ n_stopped	%1$s gestoppt, es ist noch etwas übrig
 n_standby	%1$s wartet auf neue Spiele
 n_game_finished	%1$s hat sein Ziel erreicht
 n_free_claimed	%1$d neue Gratis-Pakete hinzugefügt
+err_cert	Das Zertifikat des PCs passt nicht zum QR-Code. Bitte den aktuellen QR-Code am PC neu scannen.
+conn_cert	Der PC zeigt ein neues Zertifikat, das dieses Handy nicht prüfen kann. Bitte den PC neu koppeln (PC hinzufügen).
+fp_title	Fingerabdruck vergleichen
+fp_text	Der PC zeigt seinen Fingerabdruck unter Einstellungen → Handy-Fernbedienung. Nur weitermachen, wenn er genauso anfängt:
+fp_ok	Gleich – verbinden
+enc_on	Verschlüsselt
+enc_off	Nicht verschlüsselt (am PC „Verschlüsseln“ einschalten)

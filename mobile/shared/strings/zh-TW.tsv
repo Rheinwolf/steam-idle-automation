@@ -96,3 +96,10 @@ n_stopped	%1$s 已停止,仍有工作未完成
 n_standby	%1$s 正在等待新遊戲
 n_game_finished	%1$s 已達成目標
 n_free_claimed	新增 %1$d 個免費套件
+err_cert	電腦的憑證與 QR 碼不符。請重新掃描電腦上目前的 QR 碼。
+conn_cert	電腦顯示了一個本手機無法驗證的新憑證。請重新配對電腦（新增電腦）。
+fp_title	比對指紋
+fp_text	電腦在 設定 → 手機遙控 中顯示其指紋。只有開頭相同時才繼續：
+fp_ok	相同 – 連線
+enc_on	已加密
+enc_off	未加密（在電腦上開啟「加密」）

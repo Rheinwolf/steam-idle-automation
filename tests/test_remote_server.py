@@ -222,7 +222,8 @@ class AppRemoteTests(unittest.TestCase):
             with tempfile.TemporaryDirectory() as tmp:
                 cfg.set_data_dir(Path(tmp))
                 save_settings(Settings(debug_log_level="off", steam_path="__nonexistent__", remote_enabled=True,
-                                       remote_port=port, remote_token="ABCD2345", skip_above_hours=10),
+                                       remote_port=port, remote_token="ABCD2345", skip_above_hours=10,
+                                       remote_tls=False),
                               cfg.CONFIG_FILE)
                 import steam_idle.app as app_module
                 real_box = app_module.messagebox
