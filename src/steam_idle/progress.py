@@ -7,7 +7,7 @@ from typing import Iterable, Mapping, Optional
 
 from .config import Settings
 from .library import Game
-from .scheduler import Snapshot, achievement_sort_key, passes_filter, playtime_sort_key
+from .scheduler import Snapshot, achievement_sort_key, game_target, lacks_price, passes_filter, playtime_sort_key
 
 # Row states, in the order they are sorted in the table
 ROW_RUNNING = "running"
@@ -90,6 +90,7 @@ class Row:
     unlocked: int = 0
     total_achievements: Optional[int] = None
     protected: int = 0  # server-only achievements a client cannot unlock
+    target: float = 0.0  # target hours of this game (per game in price-per-hour mode)
 
     @property
     def counts(self) -> bool:
@@ -141,9 +142,9 @@ def build_view(games: Iterable[Game], settings: Settings, done: set[int], snapsh
             running = {job.appid: job for job in snapshot.running}
             pending = {g.appid: i for i, g in enumerate(snapshot.pending)}
     excluded = set(settings.excluded)
-    target = settings.skip_above_hours
     rows = []
     for game in games:
+        target = game_target(game.appid, settings)
         job = running.get(game.appid)
         played = game.playtime_hours + session.get(game.appid, 0.0) / 3600
         if job is not None:
@@ -154,7 +155,7 @@ def build_view(games: Iterable[Game], settings: Settings, done: set[int], snapsh
             fraction = 1.0
         else:
             fraction = job.fraction if job else 0.0
-        if not passes_filter(game, settings):
+        if not passes_filter(game, settings) or (job is None and lacks_price(game, settings)):
             state = ROW_FILTERED
         elif game.appid in excluded:
             state = ROW_EXCLUDED
@@ -166,7 +167,8 @@ def build_view(games: Iterable[Game], settings: Settings, done: set[int], snapsh
             state = ROW_DONE
         else:
             state = ROW_OPEN
-        rows.append(Row(game.appid, game.name, game.kind, state, played, fraction, job.state if job else ""))
+        rows.append(Row(game.appid, game.name, game.kind, state, played, fraction, job.state if job else "",
+                        target=target))
     def order_key(r: Row) -> tuple:
         # One list for running, waiting and open games, sorted live by the chosen order
         # (default: least time left first). The queue uses the same order, so the games

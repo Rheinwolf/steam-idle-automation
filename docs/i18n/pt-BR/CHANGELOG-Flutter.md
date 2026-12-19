@@ -4,6 +4,14 @@
 
 Os dois programas compartilham um mesmo número de versão e saem no mesmo release. Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [3.2.7] – 2026-12-19
+
+### Adicionado – Meta de idle "preço por hora"
+- **Nova meta por jogo:** em vez de um tempo-alvo fixo, cada jogo pode rodar até seu preço por hora atingir uma meta (Configurações › Meta). Padrão 0,00 €: o jogo roda até preço ÷ horas arredondar para 0,00 € (abaixo de 0,005 €), ex.: 0,49 € → 98 h, 1,79 € → 358 h. Um limite máximo opcional impede que jogos caros precisem de milhares de horas. Jogos grátis e sem preço ficam de fora.
+- **Quatro fontes de preço:** preço normal da Steam (padrão), preço atual com promoção, menor preço da Steam de todos os tempos (IsThereAnyDeal, exige sua própria chave grátis; sem ela vale o preço normal) ou só seus preços. Os preços da loja vêm sem chave de API e ficam um dia em cache em `prices_cache.json`.
+- **Preços próprios:** clique direito num jogo › *Informar meu preço* ou importar um CSV (`AppID;preço` ou `nome;preço`). Um preço próprio sempre vence e fica em `own_prices.json`, compartilhado pelos dois apps. A visão geral mostra a meta de cada jogo (ex.: 12,3 / 98).
+- **Testes:** 5 testes novos (`price_target_test.dart`), 157 no total.
+
 ## [3.2.6] – 2026-12-19
 
 ### Segurança – Certificados de bibliotecas comprovadas

@@ -23,7 +23,7 @@ class PreviewGame {
   final int appid;
   final String name;
   double playtimeMinutes;
-  final double targetMinutes;
+  double targetMinutes;
   int achUnlocked;
   int achTotal;
   GameRunState state;

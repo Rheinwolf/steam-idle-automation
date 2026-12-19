@@ -4,6 +4,14 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [3.2.7] – 2026-12-19
+
+### Eklendi – "Saat başına fiyat" idle hedefi
+- **Oyun başına yeni hedef:** tek bir sabit hedef süre yerine her oyun, saat başına fiyatı bir hedefe ulaşana kadar çalışabilir (Ayarlar › Hedef). Varsayılan 0,00 €: oyun, fiyat ÷ saat 0,00 €'ya yuvarlanana kadar (0,005 €'nun altı) çalışır, ör. 0,49 € → 98 sa, 1,79 € → 358 sa. İsteğe bağlı üst sınır, pahalı oyunların binlerce saat gerektirmesini önler. Ücretsiz ve fiyatı olmayan oyunlar dahil edilmez.
+- **Dört fiyat kaynağı:** normal Steam fiyatı (varsayılan), indirimli güncel fiyat, tüm zamanların en düşük Steam fiyatı (IsThereAnyDeal, kendi ücretsiz anahtarını ister; yoksa normal fiyat kullanılır) veya yalnızca kendi fiyatların. Mağaza fiyatları API anahtarı gerektirmez ve `prices_cache.json` içinde bir gün önbelleğe alınır.
+- **Kendi fiyatların:** bir oyuna sağ tık › *Kendi fiyatımı gir* veya CSV içe aktar (`AppID;fiyat` ya da `ad;fiyat`). Kendi fiyatın her zaman önceliklidir ve iki uygulamanın paylaştığı `own_prices.json` dosyasına kaydedilir. Genel bakış her oyunun kendi hedefini gösterir (ör. 12,3 / 98).
+- **Testler:** 8 yeni test (`test_price_target.py`), toplam 384.
+
 ## [3.2.6] – 2026-12-19
 
 ### Güvenlik – Kanıtlanmış kütüphanelerden sertifikalar

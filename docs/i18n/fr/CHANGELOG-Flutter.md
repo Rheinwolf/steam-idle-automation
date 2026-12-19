@@ -4,6 +4,14 @@
 
 Les deux programmes partagent un même numéro de version et sont publiés ensemble. Une version absente ici ne contient aucune modification de ce programme.
 
+## [3.2.7] – 2026-12-19
+
+### Ajouté – Objectif d'idle « prix par heure »
+- **Nouvel objectif par jeu :** au lieu d'un temps de jeu cible fixe, chaque jeu peut tourner jusqu'à ce que son prix par heure atteigne un objectif (Paramètres › Objectif). Par défaut 0,00 € : le jeu tourne jusqu'à ce que prix ÷ heures s'arrondisse à 0,00 € (moins de 0,005 €), p. ex. 0,49 € → 98 h, 1,79 € → 358 h. Une limite haute facultative évite que les jeux chers demandent des milliers d'heures. Les jeux gratuits et sans prix sont exclus.
+- **Quatre sources de prix :** prix Steam normal (par défaut), prix actuel avec promo, prix Steam le plus bas de tous les temps (IsThereAnyDeal, nécessite votre propre clé gratuite ; sans elle, le prix normal est utilisé) ou uniquement vos propres prix. Les prix du magasin s'obtiennent sans clé API et sont mis en cache un jour dans `prices_cache.json`.
+- **Prix personnels :** clic droit sur un jeu › *Saisir mon prix* ou import CSV (`AppID;prix` ou `nom;prix`). Un prix personnel l'emporte toujours et est enregistré dans `own_prices.json`, partagé par les deux applications. L'aperçu affiche l'objectif propre à chaque jeu (p. ex. 12,3 / 98).
+- **Tests :** 5 nouveaux tests (`price_target_test.dart`), 157 au total.
+
 ## [3.2.6] – 2026-12-19
 
 ### Sécurité – Certificats issus de bibliothèques éprouvées

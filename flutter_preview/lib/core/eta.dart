@@ -5,6 +5,7 @@ import 'dart:math' as math;
 import '../models.dart';
 import 'config_store.dart';
 import 'l10n.dart';
+import 'price_target.dart';
 
 /// Result shown on an ETA card. [details] explains every stage (hover tooltip).
 class EtaResult {
@@ -364,14 +365,18 @@ class EtaEngine {
 
   // -- estimators ------------------------------------------------------------------
 
-  static bool isEndlessPlaytime(AppConfig cfg) => cfg.hoursPerGame <= 0 && cfg.skipAboveHours <= 0;
+  static bool isEndlessPlaytime(AppConfig cfg) =>
+      cfg.hoursPerGame <= 0 && cfg.skipAboveHours <= 0 && !PriceTarget.isPriceMode(cfg);
 
-  static double runSecondsForGame(PreviewGame g, AppConfig cfg) => runSecondsFor(g.playtimeMinutes, cfg);
+  static double runSecondsForGame(PreviewGame g, AppConfig cfg) => runSecondsFor(g.playtimeMinutes, cfg, appid: g.appid);
 
-  static double runSecondsFor(double playtimeMinutes, AppConfig cfg) {
+  /// Run time for a game with [playtimeMinutes]; with [appid] the per-game price target applies.
+  static double runSecondsFor(double playtimeMinutes, AppConfig cfg, {int? appid}) {
     final limitH = cfg.hoursPerGame;
-    if (cfg.skipAboveHours > 0) {
-      final neededH = (cfg.skipAboveHours - (playtimeMinutes / 60.0)) + 0.1;
+    final targetH = appid == null ? (cfg.skipAboveHours > 0 ? cfg.skipAboveHours : 0.0) : PriceTarget.targetHoursFor(appid, cfg);
+    if (appid != null && PriceTarget.isPriceMode(cfg) && targetH <= 0) return 0.0; // no price: not idled
+    if (targetH > 0) {
+      final neededH = (targetH - (playtimeMinutes / 60.0)) + 0.1;
       if (neededH <= 0) return 0.0;
       final h = limitH > 0 ? math.min(limitH, neededH) : neededH;
       return math.max(60.0, h * 3600.0);
