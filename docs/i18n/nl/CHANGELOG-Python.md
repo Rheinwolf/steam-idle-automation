@@ -10,6 +10,13 @@ Beide programma's delen één versienummer en verschijnen in dezelfde release. E
 - **Nieuwe pagina Statistieken:** titels, gespeeld vs. nooit gestart, totale speeltijd, gemiddelde en mediaan per gespeeld spel, een grafiek van de speeltijdverdeling en je meest gespeelde spellen. Achievements: ontgrendeld van totaal, perfecte spellen, begonnen spellen en gemiddelde voortgang.
 - **Accountwaarde zoals bij SteamDB:** waarde van je bibliotheek tegen normale prijs, huidige prijs en laagste prijs ooit (IsThereAnyDeal-sleutel), waarde van nooit gespeelde spellen, je totale prijs per uur, hoeveel spellen al op 0,00 €/u afronden en twee lijsten: duurste uren en spellen bijna op 0,00 €/u. *Prijzen laden* haalt winkelprijzen zonder API-sleutel op; eigen prijzen winnen altijd.
 - **Tests:** 6 nieuwe tests (`test_stats_dashboard.py`), in totaal 396.
+## [3.2.8] – 2026-12-19
+
+### Beveiliging – Veiligere updates en telefoonbediening
+- **Gecontroleerde updates:** de ingebouwde updater downloadt alleen nog via HTTPS van GitHub, controleert de SHA-256-controlesom die GitHub voor elk bestand publiceert en weigert een bestand dat niet klopt – voordat de Setup met beheerdersrechten start. Downloads komen nu in een nieuwe, eigen tijdelijke map en een bestandsnaam kan er niet meer buiten wijzen.
+- **Telefoonbediening:** foutantwoorden bevatten geen interne fouttekst meer (die kon mapnamen op de pc verraden) en de lijst met foute codepogingen is begrensd, zodat veel radende adressen het geheugen niet vullen.
+- **Codescan nagekeken:** alle 118 meldingen van GitHubs code scanning (CodeQL) zijn bekeken. Het zijn vals alarmen: de "ongecontroleerde" paden komen uit je eigen instellingen, omgevingsvariabelen, tests en buildscripts, en programma's worden altijd zonder shell gestart. Het ene punt dat versterking waard was, is opgelost: de locatie van de Linux-AppImage telt alleen als die echt naar een `.AppImage`-bestand wijst.
+- **Tests:** 6 nieuwe tests voor het downloaden van updates (verkeerde controlesom, vreemde servers, omleidingen, onveilige bestandsnamen).
 
 ## [3.2.7] – 2026-12-19
 

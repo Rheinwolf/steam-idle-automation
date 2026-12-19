@@ -10,6 +10,13 @@ Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Releas
 - **Neue Seite „Statistik“:** Titel, gespielt vs. nie gestartet, Gesamtspielzeit, Durchschnitt und Median pro gespieltem Spiel, ein Diagramm zur Verteilung der Spielzeit und deine meistgespielten Spiele. Achievements: freigeschaltet von gesamt, perfekte Spiele, angefangene Spiele und durchschnittlicher Fortschritt.
 - **Kontowert wie bei SteamDB:** Wert deiner Bibliothek zum Normalpreis, aktuellen Preis und Tiefstpreis aller Zeiten (IsThereAnyDeal-Schlüssel), Wert der nie gespielten Spiele, dein Gesamt-Preis pro Stunde, wie viele Spiele schon auf 0,00 €/h runden und zwei Listen: teuerste Stunden und Spiele fast bei 0,00 €/h. *Preise laden* holt Store-Preise ohne API-Key; eigene Preise gewinnen immer.
 - **Tests:** 6 neue Tests (`test_stats_dashboard.py`), insgesamt 396.
+## [3.2.8] – 2026-12-19
+
+### Sicherheit – Sicherere Updates und Handy-Fernbedienung
+- **Geprüfte Updates:** Der eingebaute Updater lädt nur noch per HTTPS von GitHub, prüft die SHA-256-Prüfsumme, die GitHub für jede Release-Datei veröffentlicht, und lehnt eine Datei ab, die nicht passt – bevor das Setup mit Adminrechten startet. Downloads landen jetzt in einem frischen, eigenen Temp-Ordner, und ein Dateiname kann nicht mehr aus ihm herauszeigen.
+- **Handy-Fernbedienung:** Fehlerantworten enthalten keinen internen Fehlertext mehr (er konnte Ordnernamen auf dem PC verraten), und die Liste falscher Code-Versuche ist begrenzt, damit viele ratende Adressen nicht den Speicher füllen.
+- **Code-Scan geprüft:** Alle 118 Funde von GitHubs Code-Scanning (CodeQL) wurden durchgesehen. Es sind Fehlalarme: Die „unkontrollierten“ Pfade stammen aus deinen eigenen Einstellungen, Umgebungsvariablen, Tests und Build-Skripten, und Programme werden immer ohne Shell gestartet. Der eine Fund, bei dem sich Härten lohnte, ist behoben: Der Ort der Linux-AppImage zählt nur noch, wenn er wirklich auf eine `.AppImage`-Datei zeigt.
+- **Tests:** 6 neue Tests für den Update-Download (falsche Prüfsumme, fremde Server, Umleitungen, unsichere Dateinamen).
 
 ## [3.2.7] – 2026-12-19
 

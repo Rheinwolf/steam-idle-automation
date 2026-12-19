@@ -10,6 +10,12 @@ Les deux programmes partagent un même numéro de version et sont publiés ensem
 - **Nouvelle page Statistiques :** titres, joués vs. jamais lancés, temps de jeu total, moyenne et médiane par jeu joué, un graphique de répartition du temps de jeu et vos jeux les plus joués. Succès : débloqués sur le total, jeux parfaits, jeux commencés et progression moyenne.
 - **Valeur du compte comme SteamDB :** valeur de votre bibliothèque au prix normal, au prix actuel et au prix le plus bas de tous les temps (clé IsThereAnyDeal), valeur des jeux jamais joués, votre prix par heure global, le nombre de jeux déjà arrondis à 0,00 €/h et deux listes : heures les plus chères et jeux presque à 0,00 €/h. *Charger les prix* récupère les prix du magasin sans clé API ; les prix personnels l'emportent toujours.
 - **Tests :** 5 nouveaux tests (`stats_dashboard_test.dart`), 166 au total.
+## [3.2.8] – 2026-12-19
+
+### Sécurité – Mises à jour et télécommande plus sûres
+- **Mises à jour vérifiées :** le système de mise à jour intégré ne télécharge plus que depuis GitHub en HTTPS, vérifie la somme de contrôle SHA-256 publiée par GitHub pour chaque fichier et refuse un fichier qui ne correspond pas – avant que le Setup ne démarre avec les droits administrateur. Les téléchargements vont dans un dossier temporaire neuf et privé, et un nom de fichier ne peut plus pointer en dehors.
+- **Télécommande mobile :** les réponses d'erreur ne contiennent plus de texte d'erreur interne (il pouvait révéler des noms de dossiers du PC), et la liste des tentatives de code erronées est limitée pour que de nombreuses adresses ne remplissent pas la mémoire.
+- **Tests :** 2 nouveaux tests pour le téléchargement des mises à jour (hôtes étrangers, noms de fichier dangereux, sommes de contrôle).
 
 ## [3.2.7] – 2026-12-19
 

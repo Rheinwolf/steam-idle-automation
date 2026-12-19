@@ -10,6 +10,13 @@ Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. We
 - **Nowa strona Statystyki:** tytuły, grane vs. nigdy nieuruchomione, łączny czas gry, średnia i mediana na graną grę, wykres rozkładu czasu gry i najczęściej grane gry. Osiągnięcia: odblokowane z wszystkich, gry ukończone w 100%, rozpoczęte gry i średni postęp.
 - **Wartość konta jak w SteamDB:** wartość biblioteki w cenie normalnej, aktualnej i najniższej w historii (klucz IsThereAnyDeal), wartość nigdy nieuruchomionych gier, łączna cena za godzinę, ile gier już zaokrągla się do 0,00 €/h oraz dwie listy: najdroższe godziny i gry prawie przy 0,00 €/h. *Wczytaj ceny* pobiera ceny ze sklepu bez klucza API; własne ceny zawsze wygrywają.
 - **Testy:** 6 nowych testów (`test_stats_dashboard.py`), łącznie 396.
+## [3.2.8] – 2026-12-19
+
+### Bezpieczeństwo – Bezpieczniejsze aktualizacje i pilot w telefonie
+- **Sprawdzane aktualizacje:** wbudowany aktualizator pobiera już tylko z GitHuba przez HTTPS, sprawdza sumę SHA-256 publikowaną przez GitHub dla każdego pliku i odrzuca plik, który się nie zgadza – zanim instalator uruchomi się z prawami administratora. Pobrane pliki trafiają do nowego, prywatnego folderu tymczasowego, a nazwa pliku nie może już wskazywać poza niego.
+- **Pilot w telefonie:** odpowiedzi z błędem nie zawierają już wewnętrznego tekstu błędu (mógł zdradzać nazwy folderów na PC), a lista błędnych prób kodu jest ograniczona, by wiele zgadujących adresów nie zapełniło pamięci.
+- **Skan kodu sprawdzony:** przejrzano wszystkie 118 alertów code scanningu GitHuba (CodeQL). To fałszywe alarmy: „niekontrolowane” ścieżki pochodzą z Twoich ustawień, zmiennych środowiskowych, testów i skryptów budowania, a programy są zawsze uruchamiane bez powłoki. Jedyny punkt wart wzmocnienia poprawiono: lokalizacja AppImage w Linuksie jest akceptowana tylko, gdy naprawdę wskazuje plik `.AppImage`.
+- **Testy:** 6 nowych testów pobierania aktualizacji (zła suma kontrolna, obce serwery, przekierowania, niebezpieczne nazwy plików).
 
 ## [3.2.7] – 2026-12-19
 

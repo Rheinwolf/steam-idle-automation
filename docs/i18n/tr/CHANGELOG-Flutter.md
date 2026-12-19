@@ -10,6 +10,12 @@
 - **Yeni İstatistik sayfası:** oyun sayısı, oynanan ve hiç başlatılmayanlar, toplam oyun süresi, oynanan oyun başına ortalama ve medyan, oyun süresi dağılımı grafiği ve en çok oynadığın oyunlar. Başarımlar: toplamdan açılanlar, kusursuz oyunlar, başlanmış oyunlar ve ortalama ilerleme.
 - **SteamDB gibi hesap değeri:** kütüphanenin normal fiyat, güncel fiyat ve tüm zamanların en düşük fiyatıyla (IsThereAnyDeal anahtarı) değeri, hiç oynanmayan oyunların değeri, genel saat başına fiyatın, kaç oyunun zaten 0,00 €/sa'e yuvarlandığı ve iki liste: en pahalı saatler ve 0,00 €/sa'e yakın oyunlar. *Fiyatları yükle* mağaza fiyatlarını API anahtarı olmadan getirir; kendi fiyatların her zaman kazanır.
 - **Testler:** 5 yeni test (`stats_dashboard_test.dart`), toplam 166.
+## [3.2.8] – 2026-12-19
+
+### Güvenlik – Daha güvenli güncellemeler ve telefon kumandası
+- **Doğrulanmış güncellemeler:** yerleşik güncelleyici artık yalnızca HTTPS ile GitHub'dan indirir, GitHub'ın her dosya için yayımladığı SHA-256 sağlama toplamını kontrol eder ve uyuşmayan dosyayı reddeder – kurulum yönetici haklarıyla başlamadan önce. İndirmeler artık yeni ve özel bir geçici klasöre gider ve bir dosya adı artık bu klasörün dışını gösteremez.
+- **Telefon kumandası:** hata yanıtları artık dahili hata metni içermez (PC'deki klasör adlarını açığa çıkarabiliyordu) ve yanlış kod denemeleri listesi sınırlıdır, böylece çok sayıda tahmin eden adres belleği dolduramaz.
+- **Testler:** güncelleme indirmesi için 2 yeni test (yabancı sunucular, güvensiz dosya adları, sağlama toplamları).
 
 ## [3.2.7] – 2026-12-19
 

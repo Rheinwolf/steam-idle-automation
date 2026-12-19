@@ -10,6 +10,12 @@ Ambos programas comparten un mismo número de versión y se publican juntos. Una
 - **Nueva página Estadísticas:** títulos, jugados vs. nunca iniciados, tiempo total, media y mediana por juego jugado, un gráfico de distribución del tiempo de juego y tus juegos más jugados. Logros: desbloqueados del total, juegos perfectos, juegos empezados y progreso medio.
 - **Valor de la cuenta como SteamDB:** valor de tu biblioteca a precio normal, precio actual y precio más bajo de la historia (clave de IsThereAnyDeal), valor de los juegos nunca jugados, tu precio por hora global, cuántos juegos ya redondean a 0,00 €/h y dos listas: horas más caras y juegos casi a 0,00 €/h. *Cargar precios* obtiene precios de la tienda sin clave API; los precios propios siempre ganan.
 - **Pruebas:** 5 pruebas nuevas (`stats_dashboard_test.dart`), 166 en total.
+## [3.2.8] – 2026-12-19
+
+### Seguridad – Actualizaciones y mando del móvil más seguros
+- **Actualizaciones verificadas:** el actualizador integrado solo descarga desde GitHub por HTTPS, comprueba la suma SHA-256 que GitHub publica para cada archivo y rechaza el que no coincide, antes de que el instalador se ejecute con permisos de administrador. Las descargas van a una carpeta temporal nueva y privada, y un nombre de archivo ya no puede apuntar fuera de ella.
+- **Mando del móvil:** las respuestas de error ya no incluyen texto de error interno (podía revelar nombres de carpetas del PC) y la lista de intentos con código erróneo está limitada para que muchas direcciones no llenen la memoria.
+- **Pruebas:** 2 pruebas nuevas para la descarga de actualizaciones (servidores ajenos, nombres de archivo inseguros, sumas de comprobación).
 
 ## [3.2.7] – 2026-12-19
 
