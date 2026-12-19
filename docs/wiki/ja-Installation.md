@@ -1,23 +1,42 @@
-# インストールと初回起動
+# インストール
 
-## 1. ダウンロード
-[最新リリース](https://github.com/Rheinwolf/steam-idle-automation/releases/latest)を開き、ファイルを 1 つ選びます：
-- **Windows:** `…-Flutter-Dart-Setup.exe`（おすすめ）、`…-Python-Tkinter-Setup.exe`、または両方入る `…-Combo-Setup.exe`。ポータブル版（`…-Portable.exe`）はインストール不要です。
-- **macOS（Apple Silicon）:** `…-macos-arm64.dmg` – 初回は右クリック → **開く**。
-- **Linux / Steam Deck:** `.deb`、`.tar.gz`、または `-Portable.AppImage`（実行可能にしてからダブルクリック）。
-- **スマホ:** `…-Android.apk` または `…-iOS-unsigned.ipa`（Sideloadly でインストール）。
+## 1. 正しいファイルを選ぶ
 
-## 2. 起動
-1. Steam を起動してログインします。
-2. Steam Idle Automation を起動します。ライブラリは自動で読み込まれます – API キーは不要です。
-3. *任意:* 正確なクラウドのプレイ時間のために、**設定**で無料の Steam Web API キーと SteamID64 を入力します。キーは決して共有しないでください。
+[Releases](https://github.com/Rheinwolf/steam-idle-automation/releases) を開き、お使いのシステム用のファイルをダウンロードします（`X.Y.Z` はバージョン）：
 
-## 3. 最初の実行
-1. **Test (2 min)** をクリック：Steam にテスト用ゲームが起動中と表示されるはずです。
-2. **プレイ時間**か**実績**を選び、**開始**をクリックします。
-3. プログラムはいつでも閉じられます。次に起動すると続きから再開します。
+| システム | ファイル | 内容 |
+|---|---|---|
+| Windows – 両方のプログラム | `SteamIdleAutomation-vX.Y.Z-Combo-Setup.exe` | 両方用の 1 つのインストーラー、不要なものはチェックを外す |
+| Windows – Flutter | `…-Flutter-Dart-Setup.exe` / `…-Flutter-Dart-Portable.exe` | インストーラー / インストール不要の 1 ファイル |
+| Windows – Python | `…-Python-Tkinter-Setup.exe` / `…-Python-Tkinter-Portable.exe` | インストーラー / インストール不要の 1 ファイル |
+| macOS (Apple Silicon) | `…-Python-Tkinter-macos-arm64.dmg` / `…-macos-arm64-Portable.zip` | *アプリケーション*へドラッグ / 解凍して起動 |
+| Linux x86_64 / Steam Deck | `…-linux-amd64.deb`、`…-linux-x86_64.tar.gz`、`…-linux-x86_64-Portable.AppImage` | パッケージ / `install.sh` 付きアーカイブ / 1 ファイル |
+| Linux arm64 | 同じものの `arm64` 版 | |
+| Android | `…-Android.apk` | スマホアプリ、[スマホリモコン](ja-Phone-Remote)を参照 |
+| iPhone | `…-iOS-unsigned.ipa` | Sideloadly でインストール |
+| ソースコード | `steam-idle-automation-….zip` | `start.bat` / `./start.sh` で起動 |
 
-## スマホリモコン
-PC で **設定 → スマホリモコン** をオンにし、アプリかカメラで QR コードを読み取ります（同じ Wi-Fi）。外出先では Tailscale を使います。
+**Setup と Portable どっち？** Setup = 普通のプログラムと同じようにインストールされ、スタートメニュー項目とアンインストーラーが付きます。Portable = どこにでも（USB メモリにも）置ける 1 ファイル。削除すれば消えます。
 
-設定と進行状況は `ドキュメント/Steam Idle Automation` に保存されます。
+## 2. インストール
+
+- **Windows Setup:** ダブルクリックし、Windows の確認（UAC）を承認して、*完了*まで*次へ*をクリック。後で新しい Setup を実行するとプログラムが更新されるだけで、ライセンス・フォルダー・ショートカットのページは飛ばされます。
+- **Windows Portable:** `.exe` をダブルクリック。SmartScreen が警告することがあります（「不明な発行元」）――*詳細情報 → 実行*。
+- **macOS:** `.dmg` を開き、アプリを*アプリケーション*へドラッグ。初回起動：右クリック → **開く**（Apple の署名がないため）。またはターミナルで：`xattr -cr /Applications/SteamIdleAutomation.app`。
+- **Linux .deb:** `sudo apt install ./SteamIdleAutomation-….deb`
+- **Linux .tar.gz:** 展開して `./install.sh`（`sudo` 不要）。
+- **Linux AppImage:** ファイルに `chmod +x`（または*プロパティ → 実行を許可*）してダブルクリック。
+
+## 3. ほかに必要なもの
+
+- 起動してログイン済みの **Steam クライアント**（アイドルと実績用）。
+- 任意：正確なクラウドのプレイ時間のための **Steam Web API キー**――[はじめに](ja-Getting-Started)を参照。
+- Steam のライブラリファイル（`steam_api64.dll` / `libsteam_api.dylib` / `libsteam_api.so`）はインストール済みのゲームから**自動的に**見つかります。見つからない場合は Steam 自身の `steamclient64.dll` を使います。
+
+## アップデート
+
+各プログラムは起動時に新しいリリースを確認します（オフにできます：`check_updates`）。自分の変更点だけを表示し、自分の Setup だけをダウンロードします。
+
+## アンインストール
+
+Windows：*設定 → アプリ → Steam Idle Automation (…) → アンインストール*。`ドキュメント/Steam Idle Automation` の設定と進捗は残ります。すべて消したい場合はそのフォルダーを手動で削除してください。
