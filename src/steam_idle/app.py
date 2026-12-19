@@ -70,7 +70,7 @@ from .scheduler import (MODE_ACHIEVEMENTS, MODE_IDLE, SKIP_DONE, SKIP_EXCLUDED, 
 from .steam_login import capture_steam_login, clear_login_profile, refresh_steam_cookies_headless
 from .steamworks import SteamworksError, find_dll
 from .virtual_table import VirtualTable
-from . import purchase_result, qrcodegen, refund_guard, remote_server, updater
+from . import free_watch, purchase_result, qrcodegen, refund_guard, remote_server, updater
 
 # Emergency brake for silent session renewals inside the Free Packages pipeline
 RENEW_BRAKE_MAX = 3
@@ -433,6 +433,8 @@ class App:
         self._pending_load_callbacks: list[tuple] = []
         self._next_auto_refresh_at = 0.0
         self._free_claim_refresh_at = 0.0
+        self._free_watch_busy = False
+        self._free_watch_state = free_watch.load_watch_state(cfg.FREE_WATCH_FILE)
         self._realtime_claimed_games: dict[int, Game] = {}
         self._realtime_feed_after_id: Optional[str] = None
         self._closing = False
@@ -883,6 +885,26 @@ class App:
             ttk.Checkbutton(check_row, text=t(label_key), variable=self.vars[attr],
                             command=self._on_free_checks_changed).pack(side="left", padx=(0, 10))
         check_row.grid(row=5, column=1, sticky="w", pady=1)
+
+        # Watcher mode (#13): look for new limited-time giveaways every few hours
+        watch_row = ttk.Frame(flt_grp)
+        ttk.Label(flt_grp, text=t("free_watch")).grid(row=6, column=0, sticky="w", padx=(0, 8), pady=1)
+        ttk.Label(watch_row, text=t("free_watch_every")).pack(side="left", padx=(0, 4))
+        self.vars["free_watch_hours"] = tk.StringVar(value=str(s.free_watch_hours))
+        watch_spin = ttk.Spinbox(watch_row, from_=0, to=free_watch.WATCH_HOURS_MAX, increment=1, width=5,
+                                 textvariable=self.vars["free_watch_hours"], command=self._on_free_watch_changed)
+        watch_spin.pack(side="left")
+        watch_spin.bind("<FocusOut>", lambda *_: self._on_free_watch_changed())
+        ttk.Label(watch_row, text=t("free_watch_hours_off")).pack(side="left", padx=(4, 10))
+        self.vars["free_watch_claim"] = tk.BooleanVar(value=s.free_watch_claim)
+        ttk.Checkbutton(watch_row, text=t("free_watch_claim"), variable=self.vars["free_watch_claim"],
+                        command=self._on_free_watch_changed).pack(side="left", padx=(0, 10))
+        ttk.Button(watch_row, text=t("free_watch_now"), style="Compact.TButton",
+                   command=lambda: self._run_free_watch(manual=True)).pack(side="left", padx=(0, 10))
+        self.vars["free_watch_status"] = tk.StringVar(value="")
+        ttk.Label(watch_row, textvariable=self.vars["free_watch_status"], style="Muted.TLabel").pack(side="left")
+        watch_row.grid(row=6, column=1, sticky="w", pady=1)
+        self._update_free_watch_status()
 
         self.vars["free_filter_summary"] = tk.StringVar(value="")
         ttk.Label(flt_grp, textvariable=self.vars["free_filter_summary"], style="Muted.TLabel",
@@ -2155,6 +2177,8 @@ class App:
                 include_achievements=(self.ach_scheduler is not None or self.view_mode == "achievements"),
                 silent=True,
             )
+
+        self._maybe_run_free_watch()
 
         # Accumulate real wall-clock Free Packages runtime (including cooldown & pipeline) for rhythm ETA
         if self.pipeline_active:
@@ -3840,9 +3864,12 @@ class App:
             "free_owned_from_steam", "free_precheck", "free_skip_ignored", "free_only_wishlist", "free_only_promos",
             "free_save_cookies", "free_cooldown_probe_enabled", "pipeline_claim",
             "pipeline_reload", "pipeline_achievements", "pipeline_playtime", "pipeline_loop",
+            "free_watch_claim",
         ):
             if attr in self.vars:
                 setattr(s, attr, bool(self.vars[attr].get()))
+        if "free_watch_hours" in self.vars:
+            s.free_watch_hours = free_watch.normalize_watch_hours(self.vars["free_watch_hours"].get())
         if "free_search_term" in self.vars:
             s.free_search_term = self.vars["free_search_term"].get().strip()
         if "free_store_sort_by" in self.vars:
@@ -4280,6 +4307,152 @@ class App:
             pass
         self._update_free_filter_summary()
         self._render_free_table(force=True)
+
+    # -- Watcher mode for giveaways (#13) -------------------------------------
+    def _on_free_watch_changed(self) -> None:
+        before = self.settings.free_watch_hours
+        self._sync_free_vars_to_settings()
+        try:
+            save_settings(self.settings)
+        except OSError:
+            pass
+        if self.settings.free_watch_hours != before:
+            if self.settings.free_watch_hours > 0:
+                self._append(self.t("free_watch_on", hours=self.settings.free_watch_hours))
+            else:
+                self._append(self.t("free_watch_off"))
+        self._update_free_watch_status()
+
+    def _update_free_watch_status(self) -> None:
+        if "free_watch_status" not in self.vars:
+            return
+        hours = self.settings.free_watch_hours
+        st = self._free_watch_state
+        if self._free_watch_busy:
+            text = self.t("free_watch_checking")
+        elif hours <= 0:
+            text = self.t("free_watch_status_off")
+        else:
+            nxt = st.next_check_at(hours)
+            when = time.strftime("%H:%M", time.localtime(nxt)) if nxt > time.time() else self.t("free_watch_soon")
+            text = self.t("free_watch_status_next", when=when)
+        if st.last_check > 0:
+            text += "  ·  " + self.t("free_watch_last",
+                                      when=time.strftime("%d.%m. %H:%M", time.localtime(st.last_check)))
+        self.vars["free_watch_status"].set(text)
+
+    def _maybe_run_free_watch(self) -> None:
+        hours = self.settings.free_watch_hours
+        if hours <= 0 or self._free_watch_busy or self.pipeline_active:
+            return
+        if self._free_watch_state.is_due(hours):
+            self._run_free_watch(manual=False)
+
+    def _run_free_watch(self, manual: bool = False) -> None:
+        """Ask Steam for current giveaways and claim the new ones (in the background)."""
+        if self._free_watch_busy:
+            return
+        if self.pipeline_active and manual:
+            messagebox.showinfo(self.t("title"), self.t("busy_free"))
+            return
+        if manual:
+            self._sync_free_vars_to_settings()
+        s = self.settings
+        session = SteamWebSession(s.free_sessionid, s.free_steam_login_secure)
+        claim = bool(s.free_watch_claim) and session.is_configured
+        owned_apps, _owned_subs, _hist = self._owned_sets_fast()
+        owned_apps = set(owned_apps)
+        self._free_watch_busy = True
+        self._update_free_watch_status()
+        t = self.t
+
+        def ui(fn) -> None:
+            self.events.put(("call", fn))
+
+        def work() -> None:
+            results: dict[str, str] = {}
+            items: list[FreeItem] = []
+            lines: list[str] = []
+            try:
+                items = free_watch.find_giveaways()
+                with self._claimed_lock:
+                    hist = load_claimed(cfg.CLAIMED_FREE_FILE)
+                new = free_watch.select_new_giveaways(items, hist, owned_apps)
+                lines.append(t("free_watch_found", total=len(items), new=len(new)))
+                if new and not claim:
+                    names = ", ".join(i.display_name for i in new[:10])
+                    lines.append(t("free_watch_report_only", names=names) if s.free_watch_claim
+                                 else t("free_watch_report", names=names))
+                    for item in new:
+                        results[item.key] = "found"
+                for item in (new if claim else []):
+                    if self.pipeline_active:
+                        lines.append(t("free_watch_pipeline_took_over"))
+                        break
+                    with self._claimed_lock:
+                        hist = load_claimed(cfg.CLAIMED_FREE_FILE)
+                    if s.free_window_limit > 0 and hist.window_count(s.free_window_minutes) >= s.free_window_limit:
+                        lines.append(t("free_watch_window_full"))
+                        break
+                    subid = item.subid
+                    if subid is None and item.appid is not None:
+                        subid, rstatus = resolve_free_subid(item.appid, session)
+                        if rstatus == CLAIM_AUTH_ERROR:
+                            lines.append(t("free_auth_failed"))
+                            break
+                        if rstatus == CLAIM_OWNED:
+                            results[item.key] = CLAIM_OWNED
+                            continue
+                    if subid is None:
+                        results[item.key] = CLAIM_SKIPPED
+                        lines.append(t("free_single_failed", name=item.display_name, detail="no free SubID"))
+                        continue
+                    item.subid = subid
+                    status, detail = claim_free_license(subid, session)
+                    results[item.key] = status
+                    with self._claimed_lock:
+                        hist = load_claimed(cfg.CLAIMED_FREE_FILE)
+                        if status == CLAIM_OK:
+                            hist.record_success(item)
+                        elif status == CLAIM_OWNED:
+                            hist.record_skipped(item, detail, category=SKIP_CAT_OWNED)
+                        if status in (CLAIM_OK, CLAIM_OWNED):
+                            save_claimed(hist, cfg.CLAIMED_FREE_FILE)
+                    if status == CLAIM_OK:
+                        lines.append(t("free_watch_claimed", name=item.display_name))
+                    elif status == CLAIM_OWNED:
+                        lines.append(t("free_single_owned", name=item.display_name))
+                    elif status == CLAIM_RATE_LIMITED:
+                        lines.append(t("free_watch_window_full"))
+                        break
+                    elif status == CLAIM_AUTH_ERROR:
+                        lines.append(t("free_auth_failed"))
+                        break
+                    else:
+                        lines.append(t("free_single_failed", name=item.display_name, detail=detail))
+                    time.sleep(max(0.5, float(s.free_request_delay)))
+            except FreePackagesError as exc:
+                lines.append(t("free_watch_error", error=str(exc)))
+            finally:
+                state = self._free_watch_state
+                state.remember(items, results)
+                try:
+                    free_watch.save_watch_state(state, cfg.FREE_WATCH_FILE)
+                except OSError:
+                    pass
+
+                def done() -> None:
+                    self._free_watch_busy = False
+                    for line in lines:
+                        self._append(line)
+                    if any(r == CLAIM_OK for r in results.values()):
+                        self._invalidate_owned_cache(include_steam=False)
+                        if self.view_mode == "free":
+                            self._render_free_table(force=True)
+                    self._update_free_watch_status()
+                ui(done)
+
+        threading.Thread(target=work, daemon=True).start()
 
     def _make_free_precheck(self, session: SteamWebSession, owned_apps: set[int]):
         """Pre-check for claim_free_batch: user filters first (not saved), then the store check (saved)."""
