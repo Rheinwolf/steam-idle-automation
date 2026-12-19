@@ -4,10 +4,10 @@
 
 La app móvil comparte el número de versión de los programas del PC y se compila de nuevo en cada versión. Una versión que falta aquí no contiene cambios en la app.
 
-## [3.1.4] – 2026-12-19
+## [3.2.1] – 2026-12-19
 
 ### Seguridad – Conexión cifrada
-- **Comprueba la huella del PC:** con un PC en 3.1.4 o superior la app usa HTTPS y solo acepta el certificado del QR. Los PC antiguos siguen funcionando sin cifrado.
+- **Comprueba la huella del PC:** con un PC en 3.2.1 o superior la app usa HTTPS y solo acepta el certificado del QR. Los PC antiguos siguen funcionando sin cifrado.
 - **Nuevos certificados sin escanear:** cuando el PC crea un certificado nuevo, la app comprueba una prueba del PC y lo adopta sola, también en segundo plano. Si la prueba falla, se detiene y pide escanear de nuevo.
 - **Emparejar escribiendo:** la app muestra la huella del PC para compararla con la pantalla del PC. El resumen muestra 🔒 cuando la conexión está cifrada.
 - **Pruebas:** 3 pruebas nuevas (2 contra un servidor Python cifrado real), 21 en total.

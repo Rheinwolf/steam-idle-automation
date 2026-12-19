@@ -4,14 +4,56 @@
 
 Beide programma's delen één versienummer en verschijnen in dezelfde release. Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
-## [3.1.4] – 2026-12-19
+## [3.2.1] – 2026-12-19
 
 ### Beveiliging – Versleutelde telefoonbediening
 - **HTTPS met eigen pc-certificaat:** de telefoonbediening is nu versleuteld (TLS). Het programma maakt bij de eerste start zijn eigen certificaat; beide programma's delen het (`remote_tls_cert.pem` naast `config.json`).
 - **Pinning:** de QR-code bevat de vingerafdruk van het certificaat. De app accepteert alleen dat certificaat, dus niemand op hetzelfde wifi kan meeluisteren of zich voordoen als je pc. *Instellingen → Telefoonbediening* toont de vingerafdruk.
 - **Nieuw certificaat – jij kiest:** *nooit*, *bij elke start* (standaard) of *elke X dagen/weken*. Gekoppelde telefoons nemen het nieuwe zelf over, beveiligd met een geheim uit de QR-code – geen nieuwe scan nodig.
 - **Browser:** de webbediening waarschuwt één keer per certificaat (zelf gemaakt); dat is normaal. Versleuteling kan uit.
-- **Tests:** 8 nieuwe tests, 112 in totaal.
+- **Tests:** 8 nieuwe tests, 137 in totaal.
+
+## [3.2.0] – 2026-12-19
+
+### Toegevoegd – Schijfruimte en installaties
+- **Schijfruimte & installaties:** een nieuwe knop in Instellingen opent een venster met elke Steam-bibliotheekmap (vrije ruimte en vulbalk), elk geïnstalleerd spel op grootte met laatst gespeeld, en de knoppen *Map openen* en *Verwijderen in Steam* (Steam doet het verwijderen).
+- **Restanten:** shadercache en Workshop-bestanden van spellen die niet meer geïnstalleerd zijn, plus afgebroken downloads en tijdelijke mappen, met hun grootte. Gemarkeerde restanten gaan alleen naar de prullenbak (Windows, macOS, Linux) – nooit definitief gewist en nooit een spelmap.
+- **Tests:** 5 nieuwe tests (`storage_test.dart`), in totaal 129.
+
+## [3.1.9] – 2026-12-19
+
+### Toegevoegd – Verlanglijst en aanbiedingsalarm
+- **Verlanglijst:** een nieuwe knop *Verlanglijst …* op het tabblad Free Packages toont je Steam-verlanglijst met de prijzen van vandaag, kortingen en wanneer elke aanbieding eindigt – grootste korting eerst. Dubbelklikken opent de winkelpagina.
+- **Aanbiedingsalarm:** stel een minimale korting (standaard 50 %) en/of een prijsgrens in en hoe vaak gecontroleerd wordt (uren, 0 = uit). Nieuwe aanbiedingen komen één keer per prijs in het logboek; eindigt een aanbieding, dan wordt het spel vergeten zodat de volgende weer gemeld wordt (`wishlist_alerts.json`). Werkt zonder Free Packages-login – de verlanglijst moet openbaar zijn of er moet een Web API-sleutel ingevuld zijn.
+- **Tests:** 5 nieuwe tests (`wishlist_test.dart`), in totaal 124.
+
+## [3.1.8] – 2026-12-19
+
+### Toegevoegd – Veel Steam-keys tegelijk inwisselen
+- **Keys inwisselen:** een nieuwe knop *Keys inwisselen …* op het tabblad Free Packages opent een venster. Plak willekeurige tekst (mail, bundelpagina, lijst) – de app vindt elke Steam-key erin en wisselt ze een voor een in op je account, met een paar seconden pauze, via de Free Packages-login.
+- Elke key toont zijn resultaat (ingewisseld, al in bezit, ongeldig, al gebruikt, basisspel ontbreekt, regio geblokkeerd …). Bij Steams uurlimiet stopt de app en blijft de rest *wachtend*. Het geschiedenisbestand `keys_redeemed.json` bewaart keys alleen ingekort (`ABCDE-*****-*****`).
+- **Tests:** 5 nieuwe tests (`key_redeem_test.dart`), in totaal 119.
+
+## [3.1.7] – 2026-12-19
+
+### Toegevoegd – Steams eigen steamclient64.dll
+- **Steams eigen bibliotheek:** naast de `steam_api64.dll` van een spel kan de app nu via de `steamclient64.dll` van de Steam-client zelf met Steam praten (zoals Steam Achievement Manager). Die past altijd bij je Steam-versie en heeft helemaal geen geïnstalleerd spel nodig.
+- *Automatisch* (standaard) blijft de `steam_api64.dll` van een spel gebruiken en schakelt alleen over op Steams eigen bibliotheek als er geen gevonden wordt. *Altijd die van Steam* (Instellingen) gebruikt hem elke keer.
+- **Tests:** 2 nieuwe tests (`steam_ffi_test.dart`), in totaal 114.
+
+## [3.1.6] – 2026-12-19
+
+### Toegevoegd – Pauze als je zelf speelt
+- **Pauze als je zelf speelt:** elke 10 seconden kijkt de app welke Steam-apps draaien (Windows-register, registry.vdf op Linux). Draait er een spel dat de app niet zelf startte, dan pauzeren Speeltijd, Prestaties en kaarten farmen – hun spellen stoppen en afgebroken spellen gaan met de al gedraaide tijd weer vooraan in de wachtrij.
+- Zo'n 20 seconden nadat je spel dicht is, gaat alles vanzelf verder. Tools die altijd draaien (Wallpaper Engine, SteamVR, redistributables, Linux-runtimes) tellen niet mee; voeg meer AppID's toe bij *Telt niet als spelen*. Standaard aan, uit te zetten in Instellingen.
+- **Tests:** 3 nieuwe tests (`play_detect_test.dart`), in totaal 112.
+
+## [3.1.5] – 2026-12-19
+
+### Toegevoegd – Ruilkaarten farmen
+- **Ruilkaarten farmen:** een nieuwe knop *Ruilkaarten* in de speeltijdweergave leest je badgepagina op steamcommunity.com (met de login uit het tabblad Free Packages) en toont elk spel dat nog kaartdrops over heeft, die met de minste eerst.
+- *Farmen starten* laat tot N van deze spellen tegelijk draaien (standaard 4), leest de badgepagina om de paar minuten opnieuw (standaard 20), stopt spellen zonder drops en start de volgende tot er geen drops meer over zijn. Uitgesloten spellen worden overgeslagen; farmen deelt Steams limiet van 32 spellen met de andere modi.
+- **Tests:** 5 nieuwe tests (`card_farming_test.dart`), in totaal 109.
 
 ## [3.1.3] – 2026-12-19
 

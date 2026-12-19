@@ -4,14 +4,56 @@
 
 Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
-## [3.1.4] – 2026-12-19
+## [3.2.1] – 2026-12-19
 
 ### Bezpieczeństwo – Szyfrowany pilot w telefonie
 - **HTTPS z własnym certyfikatem PC:** pilot w telefonie działa teraz szyfrowanie (TLS). Program tworzy własny certyfikat przy pierwszym uruchomieniu; oba programy go współdzielą (`remote_tls_cert.pem` obok `config.json`).
 - **Pinning:** kod QR zawiera odcisk certyfikatu. Aplikacja akceptuje tylko ten certyfikat, więc nikt w tej samej sieci Wi-Fi nie podsłucha ani nie podszyje się pod Twój PC. *Ustawienia → Pilot w telefonie* pokazuje odcisk.
 - **Nowy certyfikat – Ty decydujesz:** *nigdy*, *przy każdym uruchomieniu* (domyślnie) lub *co X dni/tygodni*. Sparowane telefony same przejmują nowy, zabezpieczone sekretem z kodu QR – bez ponownego skanowania.
 - **Przeglądarka:** pilot webowy ostrzega raz na certyfikat (samopodpisany); to normalne. Szyfrowanie można wyłączyć.
-- **Testy:** 11 nowych testów, łącznie 295.
+- **Testy:** 11 nowych testów, łącznie 344.
+
+## [3.2.0] – 2026-12-19
+
+### Dodano – Miejsce na dysku i instalacje
+- **Miejsce i instalacje:** nowy przycisk w Ustawieniach otwiera okno z każdym folderem biblioteki Steam (wolne miejsce i pasek zapełnienia), każdą zainstalowaną grą według rozmiaru z datą ostatniej gry oraz przyciskami *Otwórz folder* i *Odinstaluj w Steam* (odinstalowuje Steam).
+- **Pozostałości:** pamięć podręczna shaderów i pliki Warsztatu gier, które nie są już zainstalowane, a także porzucone pobrania i foldery tymczasowe, z rozmiarem. Zaznaczone pozostałości trafiają tylko do kosza (Windows, macOS, Linux) – nigdy nie są usuwane na stałe i nigdy nie jest to folder gry.
+- **Testy:** 7 nowych testów (`test_storage.py`), łącznie 333.
+
+## [3.1.9] – 2026-12-19
+
+### Dodano – Lista życzeń i alarm promocji
+- **Lista życzeń:** nowy przycisk *Lista życzeń …* na karcie Free Packages pokazuje twoją listę życzeń Steam z dzisiejszymi cenami, rabatami i końcem każdej promocji – największy rabat na górze. Dwuklik otwiera stronę sklepu.
+- **Alarm promocji:** ustaw minimalny rabat (domyślnie 50 %) i/lub limit ceny oraz co ile sprawdzać (godziny, 0 = wyłączone). Nowe promocje trafiają do dziennika raz na cenę; gdy promocja się kończy, gra jest zapominana, więc następna zostanie znów zgłoszona (`wishlist_alerts.json`). Działa bez logowania Free Packages – lista musi być publiczna albo trzeba wpisać klucz Web API.
+- **Testy:** 8 nowych testów (`test_wishlist.py`), łącznie 326.
+
+## [3.1.8] – 2026-12-19
+
+### Dodano – Aktywacja wielu kluczy Steam naraz
+- **Aktywuj klucze:** nowy przycisk *Aktywuj klucze …* na karcie Free Packages otwiera okno. Wklej dowolny tekst (mail, strona bundla, lista) – aplikacja znajdzie w nim każdy klucz Steam i aktywuje je po kolei na twoim koncie, co kilka sekund, używając logowania Free Packages.
+- Każdy klucz pokazuje wynik (aktywowany, już posiadany, nieprawidłowy, już użyty, brak gry podstawowej, blokada regionu …). Po osiągnięciu godzinnego limitu Steama aplikacja się zatrzymuje, a reszta pozostaje *oczekująca*. Plik historii `keys_redeemed.json` zapisuje klucze tylko skrócone (`ABCDE-*****-*****`).
+- **Testy:** 8 nowych testów (`test_key_redeem.py`), łącznie 318.
+
+## [3.1.7] – 2026-12-19
+
+### Dodano – Własna steamclient64.dll Steama
+- **Własna biblioteka Steama:** oprócz `steam_api64.dll` z gry aplikacja może teraz rozmawiać ze Steamem przez `steamclient64.dll` samego klienta Steam (jak Steam Achievement Manager). Zawsze pasuje do twojej wersji Steama i nie wymaga żadnej zainstalowanej gry.
+- *Automatycznie* (domyślnie) dalej używa `steam_api64.dll` z gry i przełącza się na bibliotekę Steama tylko wtedy, gdy żadnej nie znajdzie. *Zawsze ta od Steama* (Ustawienia) używa jej za każdym razem.
+- **Testy:** 8 nowych testów (`test_steamclient.py`), łącznie 310.
+
+## [3.1.6] – 2026-12-19
+
+### Dodano – Pauza, gdy grasz sam
+- **Pauza, gdy grasz sam:** co 10 sekund aplikacja sprawdza, które aplikacje Steam działają (rejestr Windows, registry.vdf w Linuksie). Gdy działa gra, której aplikacja nie uruchomiła, Czas gry, Osiągnięcia i farmienie kart się wstrzymują – ich gry się zatrzymują, a przerwane wracają na początek kolejki z już naliczonym czasem.
+- Około 20 sekund po zamknięciu twojej gry wszystko rusza samo. Narzędzia, które działają zawsze (Wallpaper Engine, SteamVR, pakiety redystrybucyjne, środowiska Linux), się nie liczą; dodaj kolejne AppID w polu *Nie liczy się jako granie*. Domyślnie włączone, można wyłączyć w ustawieniach.
+- **Testy:** 8 nowych testów (`test_play_detect.py`), łącznie 302.
+
+## [3.1.5] – 2026-12-19
+
+### Dodano – Farmienie kart kolekcjonerskich
+- **Farmienie kart kolekcjonerskich:** nowy przycisk *Karty kolekcjonerskie* w widoku Czas gry czyta twoją stronę odznak na steamcommunity.com (z logowaniem z zakładki Free Packages) i pokazuje każdą grę, która ma jeszcze karty do zdobycia – najpierw te z najmniejszą liczbą.
+- *Rozpocznij farmienie* uruchamia do N takich gier naraz (domyślnie 4), co kilka minut ponownie czyta stronę odznak (domyślnie 20), zatrzymuje gry bez pozostałych kart i uruchamia kolejne, aż nic nie zostanie. Wykluczone gry są pomijane; farmienie dzieli limit 32 gier Steam z innymi trybami.
+- **Testy:** 10 nowych testów (`test_card_farming.py`), łącznie 294.
 
 ## [3.1.3] – 2026-12-19
 

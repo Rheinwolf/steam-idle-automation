@@ -4,14 +4,56 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
-## [3.1.4] – 2026-12-19
+## [3.2.1] – 2026-12-19
 
 ### Güvenlik – Şifreli telefon kumandası
 - **PC'nin kendi sertifikasıyla HTTPS:** telefon kumandası artık şifreli (TLS) çalışıyor. Program ilk açılışta kendi sertifikasını oluşturur; iki program da aynısını kullanır (`config.json` yanında `remote_tls_cert.pem`).
 - **Pinning:** QR kod sertifikanın parmak izini taşır. Uygulama yalnızca o sertifikayı kabul eder; aynı Wi-Fi'deki kimse dinleyemez veya PC'niz gibi davranamaz. *Ayarlar → Telefon kumandası* parmak izini gösterir.
 - **Yeni sertifika – siz seçin:** *asla*, *her açılışta* (varsayılan) veya *her X günde/haftada*. Eşleşmiş telefonlar yenisini QR koddaki bir sırla güvenceye alınmış olarak kendiliğinden devralır – yeniden taramaya gerek yok.
 - **Tarayıcı:** web kumandası her sertifika için bir kez uyarır (kendinden imzalı); bu beklenen bir durum. Şifreleme kapatılabilir.
-- **Testler:** 11 yeni test, toplam 295.
+- **Testler:** 11 yeni test, toplam 344.
+
+## [3.2.0] – 2026-12-19
+
+### Eklendi – Disk alanı ve kurulumlar
+- **Disk alanı ve kurulumlar:** Ayarlar'daki yeni düğme her Steam kütüphane klasörünü (boş alan ve doluluk çubuğu), boyuta göre her kurulu oyunu son oynanma tarihiyle ve *Klasörü aç* ile *Steam'de kaldır* düğmeleriyle gösteren bir pencere açar (kaldırmayı Steam yapar).
+- **Artıklar:** artık kurulu olmayan oyunların gölgelendirici önbelleği ve Atölye dosyaları, ayrıca yarım kalan indirmeler ve geçici klasörler, boyutlarıyla. Seçilen artıklar yalnızca geri dönüşüm kutusuna gider (Windows, macOS, Linux) – asla kalıcı silinmez ve asla bir oyun klasörü değildir.
+- **Testler:** 7 yeni test (`test_storage.py`), toplam 333.
+
+## [3.1.9] – 2026-12-19
+
+### Eklendi – İstek listesi ve indirim alarmı
+- **İstek listesi:** Free Packages sekmesindeki yeni *İstek listesi …* düğmesi Steam istek listenizi bugünkü fiyatlar, indirimler ve her indirimin bitiş zamanıyla gösterir – en büyük indirim önce. Çift tıklama mağaza sayfasını açar.
+- **İndirim alarmı:** en düşük indirimi (varsayılan %50) ve/veya bir fiyat sınırını ve kontrol sıklığını (saat, 0 = kapalı) ayarlayın. Yeni indirimler her fiyat için bir kez günlüğe yazılır; indirim bitince oyun unutulur, böylece bir sonraki yeniden bildirilir (`wishlist_alerts.json`). Free Packages girişi olmadan çalışır – liste herkese açık olmalı ya da bir Web API anahtarı girilmeli.
+- **Testler:** 8 yeni test (`test_wishlist.py`), toplam 326.
+
+## [3.1.8] – 2026-12-19
+
+### Eklendi – Çok sayıda Steam anahtarını tek seferde etkinleştirme
+- **Anahtar etkinleştir:** Free Packages sekmesindeki yeni *Anahtar etkinleştir …* düğmesi bir pencere açar. Herhangi bir metni yapıştırın (e-posta, paket sayfası, liste) – uygulama içindeki her Steam anahtarını bulur ve Free Packages girişiyle birkaç saniye arayla hesabınızda tek tek etkinleştirir.
+- Her anahtar sonucunu gösterir (etkinleştirildi, zaten sahip, geçersiz, zaten kullanılmış, ana oyun eksik, bölge kilitli …). Steam'in saatlik sınırına ulaşılınca uygulama durur, kalanlar *bekliyor* olarak kalır. Geçmiş dosyası `keys_redeemed.json` anahtarları yalnızca kısaltılmış saklar (`ABCDE-*****-*****`).
+- **Testler:** 8 yeni test (`test_key_redeem.py`), toplam 318.
+
+## [3.1.7] – 2026-12-19
+
+### Eklendi – Steam'in kendi steamclient64.dll'i
+- **Steam'in kendi kütüphanesi:** uygulama artık bir oyunun `steam_api64.dll` dosyasının yanı sıra Steam istemcisinin kendi `steamclient64.dll` dosyası üzerinden de Steam ile konuşabiliyor (Steam Achievement Manager gibi). Her zaman Steam sürümünle uyumludur ve hiç kurulu oyun gerektirmez.
+- *Otomatik* (varsayılan) bir oyunun `steam_api64.dll` dosyasını kullanmaya devam eder, yalnızca hiçbiri bulunamazsa Steam'in kendi kütüphanesine geçer. *Her zaman Steam'inki* (Ayarlar) onu her seferinde kullanır.
+- **Testler:** 8 yeni test (`test_steamclient.py`), toplam 310.
+
+## [3.1.6] – 2026-12-19
+
+### Eklendi – Kendin oynarken duraklat
+- **Kendin oynarken duraklat:** Uygulama her 10 saniyede bir hangi Steam uygulamalarının çalıştığına bakar (Windows kayıt defteri, Linux'ta registry.vdf). Uygulamanın başlatmadığı bir oyun çalışıyorsa Oynama süresi, Başarımlar ve kart kasma duraklar – oyunları durur, yarıda kalanlar geçen süreyle birlikte kuyruğun başına döner.
+- Oyununu kapattıktan yaklaşık 20 saniye sonra her şey kendiliğinden devam eder. Hep çalışan araçlar (Wallpaper Engine, SteamVR, yeniden dağıtılabilirler, Linux çalışma ortamları) sayılmaz; başka AppID'leri *Oynamak sayılmaz* alanına ekle. Varsayılan olarak açık, Ayarlar'dan kapatılabilir.
+- **Testler:** 8 yeni test (`test_play_detect.py`), toplam 302.
+
+## [3.1.5] – 2026-12-19
+
+### Eklendi – Koleksiyon kartı kasma
+- **Koleksiyon kartı kasma:** Oynama süresi görünümündeki yeni *Koleksiyon kartları* düğmesi steamcommunity.com'daki rozet sayfanı (Free Packages sekmesindeki girişle) okur ve hâlâ kart düşecek her oyunu listeler; en az kartı kalanlar önce.
+- *Kasmayı başlat* bu oyunlardan aynı anda en fazla N tanesini çalıştırır (varsayılan 4), rozet sayfasını birkaç dakikada bir yeniden okur (varsayılan 20), kartı kalmayan oyunları durdurup sıradakileri başlatır ve hiç kart kalmayana kadar sürer. Hariç tutulan oyunlar atlanır; kasma Steam'in 32 oyun sınırını diğer modlarla paylaşır.
+- **Testler:** 10 yeni test (`test_card_farming.py`), toplam 294.
 
 ## [3.1.3] – 2026-12-19
 

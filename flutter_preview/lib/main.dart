@@ -16,26 +16,32 @@ import 'core/cover_cache.dart';
 import 'core/debug_log.dart';
 import 'core/eta.dart';
 import 'core/free_packages.dart';
+import 'core/card_farming.dart';
 import 'core/free_watch.dart';
+import 'core/play_detect.dart';
 import 'core/license_cleanup.dart';
+import 'core/key_redeem.dart';
 import 'core/l10n.dart';
 
 import 'core/remote_server.dart';
 import 'core/remote_tls.dart';
 import 'core/run_control.dart';
 import 'core/refund_guard.dart';
+import 'core/storage.dart';
 import 'core/store_userdata.dart';
 import 'core/scheduler.dart';
 import 'core/steam_library.dart';
 import 'core/steam_login.dart';
 import 'core/steamworks_finder.dart';
 import 'core/updater.dart';
+import 'core/vdf_reader.dart';
+import 'core/wishlist.dart';
 import 'models.dart';
 import 'remote_qr.dart';
 import 'theme.dart';
 
 /// The one place for the app version (window, sidebar, debug log).
-const String kAppVersion = '3.1.4';
+const String kAppVersion = '3.2.1';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -180,6 +186,23 @@ class _PreviewShellState extends State<PreviewShell>
   bool _freeWatchBusy = false;
   FreeWatchState _freeWatchState = FreeWatchState();
   Timer? _freeWatchTimer;
+  int _wishHours = 0;
+  int _wishMinDiscount = 50;
+  double _wishMaxPrice = 0;
+  String _wishCountry = '';
+  bool _wishBusy = false;
+  double? _wishLastCheck;
+  CardFarmer? _cardFarmer;
+  int _cardsParallel = 4;
+  int _cardsCheckMinutes = 20;
+  List<CardGame> _cardGames = const [];
+  VoidCallback? _cardDialogRefresh;
+  bool _pauseWhenPlaying = true;
+  final TextEditingController _pauseIgnoreCtrl = TextEditingController();
+  bool _steamClientOnly = false; // #17 always use Steam's own steamclient64.dll
+  final PlayDetector _playDetector = PlayDetector();
+  bool _ownPlayPaused = false;
+  Timer? _playTimer;
   final TextEditingController _freeWatchHoursCtrl = TextEditingController(text: '0');
   bool _refundGuard = true;
   int _refundGuardDays = 14;
@@ -319,7 +342,11 @@ class _PreviewShellState extends State<PreviewShell>
     )..repeat(reverse: true);
 
     _simTimer = Timer.periodic(const Duration(milliseconds: 1200), (_) => _onSimTick());
-    _freeWatchTimer = Timer.periodic(const Duration(seconds: 30), (_) => _maybeRunFreeWatch());
+    _freeWatchTimer = Timer.periodic(const Duration(seconds: 30), (_) {
+      _maybeRunFreeWatch();
+      _maybeRunWishlistCheck();
+    });
+    _playTimer = Timer.periodic(PlayDetect.checkEvery, (_) => unawaited(_checkOwnPlay()));
 
     if (widget.autoLoadRealLibrary) {
       unawaited(_loadRealSteamLibrary(silentIfEmpty: true));
@@ -1148,6 +1175,9 @@ class _PreviewShellState extends State<PreviewShell>
   void dispose() {
     _disposed = true;
     _freeWatchTimer?.cancel();
+    _cardFarmer?.stop();
+    _playTimer?.cancel();
+    _pauseIgnoreCtrl.dispose();
     _freeWatchHoursCtrl.dispose();
     WidgetsBinding.instance.removeObserver(this);
     _remoteCertTimer?.cancel();
@@ -1437,6 +1467,278 @@ class _PreviewShellState extends State<PreviewShell>
   /// Achievement view (#11): every achievement of one game, unlock or lock single ones.
   // -- Clean up free licenses (#14) ----------------------------------------
 
+  // -- Pause while you play yourself (#16) ------------------------------------
+  Future<void> _checkOwnPlay() async {
+    if (_disposed || !_usingRealSteam) return;
+    final active = _playtimeRunning || _achRunning || _cardFarmer != null;
+    if (!_pauseWhenPlaying || !active) {
+      if (_playDetector.paused || _ownPlayPaused) {
+        _playDetector.reset();
+        _setOwnPlayPause(false, const {});
+      }
+      return;
+    }
+    _playDetector.ignored = {...PlayDetect.defaultIgnored, ...PlayDetect.parseIgnoreList(_pauseIgnoreCtrl.text)};
+    final ours = {
+      ..._workerMgr.runningAppIdsForOwner('idle'),
+      ..._workerMgr.runningAppIdsForOwner('achievements'),
+      ..._workerMgr.runningAppIdsForOwner('cards'),
+      ..._workerMgr.runningAppIdsForOwner('test'),
+    };
+    final (action, playing) = await _playDetector.check(ours);
+    if (action == PlayAction.pause) {
+      _setOwnPlayPause(true, playing);
+    } else if (action == PlayAction.resume) {
+      _setOwnPlayPause(false, const {});
+    } else if (_playDetector.paused && _cardFarmer != null && !_cardFarmer!.paused) {
+      _cardFarmer!.setPaused(true);
+    }
+  }
+
+  String _gameName(int appid) {
+    for (final g in _games) {
+      if (g.appid == appid) return g.name;
+    }
+    return 'App $appid';
+  }
+
+  void _setOwnPlayPause(bool paused, Set<int> playing) {
+    if (!mounted || _disposed) return;
+    setState(() => _ownPlayPaused = paused);
+    _cardFarmer?.setPaused(paused);
+    if (paused) {
+      unawaited(_workerMgr.stopOwner('idle'));
+      unawaited(_workerMgr.stopOwner('achievements'));
+      final names = (playing.toList()..sort()).map((a) => '${_gameName(a)} ($a)').join(', ');
+      _addLog(tr('Du spielst {0} – Idlen ist pausiert und läuft weiter, sobald du das Spiel schließt.', [names]), tag: 'app');
+      _showToast(tr('⏸ Pausiert: du spielst {0}', [names]));
+    } else {
+      _addLog(tr('Dein Spiel ist zu – Idlen läuft weiter.'), tag: 'app');
+      _showToast(tr('▶ Dein Spiel ist zu – Idlen läuft weiter.'));
+      if (_playtimeRunning) unawaited(_pumpPlaytimeSlots());
+    }
+  }
+
+  // -- Trading card farming (#15) ---------------------------------------------
+  int? get _cardSteamId => CardFarming.steamIdFromLoginSecure(_userConfig.freeSteamLoginSecure);
+
+  void _cardEvent(CardEvent ev, [Object? data]) {
+    switch (ev) {
+      case CardEvent.round:
+        final todo = data as List<CardGame>;
+        _cardGames = todo;
+        _addLog(tr('Karten-Farmen: {0} Spiel(e) mit {1} Drop(s) übrig.',
+            ['${todo.length}', '${todo.fold<int>(0, (a, g) => a + g.drops)}']), tag: 'cards');
+      case CardEvent.started:
+        final g = data as CardGame;
+        _addLog(tr('Karten-Farmen: {0} gestartet ({1} Drop(s) übrig).', [g.name, '${g.drops}']), tag: 'cards');
+      case CardEvent.finished:
+        _addLog(tr('Karten-Farmen: {0} hat keine Drops mehr und wurde gestoppt.', [(data as CardGame).name]), tag: 'cards');
+      case CardEvent.auth:
+        _addLog(tr('Steam Community sieht deinen Login nicht. Melde dich bei Free Packages neu an.'),
+            tag: 'cards', severity: 'warn');
+      case CardEvent.error:
+        _addLog(tr('Karten-Farmen: {0}', ['$data']), tag: 'cards', severity: 'warn');
+      case CardEvent.done:
+        _addLog(tr('Karten-Farmen fertig: keine Karten-Drops mehr übrig.'), tag: 'cards');
+        _showToast(tr('🃏 Karten-Farmen fertig: keine Drops mehr übrig.'));
+      case CardEvent.stopped:
+        _addLog(tr('Karten-Farmen gestoppt.'), tag: 'cards');
+      case CardEvent.ended:
+        _cardFarmer = null;
+    }
+    if (mounted && !_disposed) setState(() {});
+    _cardDialogRefresh?.call();
+  }
+
+  Future<bool> _startCardFarming() async {
+    if (_cardFarmer != null) return true;
+    final steamId = _cardSteamId;
+    if (!_usingRealSteam || !_userConfig.hasFreeSession || steamId == null) {
+      _showToast(tr('Bitte zuerst bei Free Packages anmelden (Steam-Login).'));
+      return false;
+    }
+    if (!_canRunNativeSteamworks) {
+      _showToast(tr('⚠ Steamworks-DLL oder steam_worker.exe nicht gefunden.'));
+      return false;
+    }
+    final cfg = _userConfig;
+    final dll = _steamDllPath!;
+    final farmer = CardFarmer(
+      fetch: () => CardFarming.fetch(cfg.freeSessionId, cfg.freeSteamLoginSecure, steamId),
+      startGame: (g) => _workerMgr.startGame(appid: g.appid, dllPath: dll, seconds: 0, owner: 'cards'),
+      stopGame: (id) => _workerMgr.stopGame(id),
+      isRunning: (id) => _slotPool.ownerOf(id) == 'cards',
+      onEvent: _cardEvent,
+      maxParallel: _cardsParallel,
+      checkMinutes: _cardsCheckMinutes,
+      excluded: cfg.excluded,
+    );
+    setState(() => _cardFarmer = farmer);
+    _addLog(tr('Karten-Farmen gestartet ({0} Spiel(e) gleichzeitig, Prüfung alle {1} Min.).',
+        ['$_cardsParallel', '$_cardsCheckMinutes']), tag: 'cards');
+    unawaited(farmer.run());
+    return true;
+  }
+
+  Future<void> _openCardFarming() async {
+    final steamId = _cardSteamId;
+    if (!_usingRealSteam || !_userConfig.hasFreeSession || steamId == null) {
+      _showToast(tr('Bitte zuerst bei Free Packages anmelden (Steam-Login).'));
+      return;
+    }
+    final p = AppPalette.of(widget.preset);
+    final cfg = _userConfig;
+    var busy = true;
+    var status = tr('Lese deine Abzeichen-Seite …');
+    var started = false;
+    final parCtrl = TextEditingController(text: '$_cardsParallel');
+    final minCtrl = TextEditingController(text: '$_cardsCheckMinutes');
+
+    await showDialog<void>(
+      context: context,
+      builder: (ctx) => StatefulBuilder(builder: (ctx, setD) {
+        _cardDialogRefresh = () {
+          if (ctx.mounted) setD(() {});
+        };
+        Future<void> load() async {
+          setD(() {
+            busy = true;
+            status = tr('Lese deine Abzeichen-Seite …');
+          });
+          List<CardGame>? got;
+          var err = '';
+          try {
+            got = await CardFarming.fetch(cfg.freeSessionId, cfg.freeSteamLoginSecure, steamId);
+            if (got == null) err = tr('Steam Community sieht deinen Login nicht.');
+          } catch (e) {
+            err = '$e';
+          }
+          if (!ctx.mounted) return;
+          setD(() {
+            busy = false;
+            if (got == null) {
+              status = tr('Abzeichen-Seite konnte nicht gelesen werden: {0}', [err]);
+            } else {
+              _cardGames = got;
+              status = '';
+            }
+          });
+        }
+
+        if (!started) {
+          started = true;
+          Future.microtask(load);
+        }
+        final farmer = _cardFarmer;
+        final rows = CardFarming.withDrops(_cardGames, excluded: cfg.excluded);
+        final drops = rows.fold<int>(0, (a, g) => a + g.drops);
+        final runningIds = farmer?.running.keys.toSet() ?? const <int>{};
+        final line = busy
+            ? status
+            : status.isNotEmpty
+                ? status
+                : farmer != null
+                    ? tr('Farmen: {0} Spiel(e) laufen · {1} Spiel(e) mit {2} Drop(s) übrig.',
+                        ['${runningIds.length}', '${rows.length}', '$drops'])
+                    : tr('{0} Spiel(e) mit {1} Karten-Drop(s) übrig. Farmen ist aus.', ['${rows.length}', '$drops']);
+        return AlertDialog(
+          backgroundColor: p.surface,
+          title: Text(tr('Sammelkarten farmen'), style: TextStyle(color: p.text)),
+          content: SizedBox(
+            width: 720,
+            height: 460,
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(
+                  tr('Steam lässt Sammelkarten fallen, solange ein Spiel läuft, bis sein Zähler „Karten-Drops übrig“ bei 0 ist. Die Liste kommt von deiner Abzeichen-Seite auf steamcommunity.com (Login aus Free Packages). Beim Farmen laufen die Spiele unten (bis zur eingestellten Anzahl), alle paar Minuten wird die Abzeichen-Seite neu gelesen, fertige Spiele stoppen und die nächsten starten. Ausgeschlossene Spiele bleiben außen vor.'),
+                  style: TextStyle(color: p.muted, fontSize: 12, height: 1.35)),
+              const SizedBox(height: 8),
+              Row(children: [
+                SizedBox(
+                  width: 170,
+                  child: TextField(
+                    key: const ValueKey('cards_parallel'),
+                    controller: parCtrl,
+                    enabled: farmer == null,
+                    style: TextStyle(color: p.text, fontSize: 12),
+                    decoration: InputDecoration(isDense: true, labelText: tr('Spiele gleichzeitig')),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                SizedBox(
+                  width: 170,
+                  child: TextField(
+                    key: const ValueKey('cards_minutes'),
+                    controller: minCtrl,
+                    enabled: farmer == null,
+                    style: TextStyle(color: p.text, fontSize: 12),
+                    decoration: InputDecoration(isDense: true, labelText: tr('Prüfen alle (Minuten)')),
+                  ),
+                ),
+              ]),
+              const SizedBox(height: 8),
+              Expanded(
+                child: ListView.builder(
+                  itemCount: rows.length,
+                  itemBuilder: (_, i) {
+                    final g = rows[i];
+                    final on = runningIds.contains(g.appid);
+                    return ListTile(
+                      key: ValueKey('card_${g.appid}'),
+                      dense: true,
+                      leading: Icon(on ? Icons.play_circle_fill_rounded : Icons.style_outlined,
+                          size: 18, color: on ? p.success : p.muted),
+                      title: Text(g.name, style: TextStyle(color: p.text, fontSize: 12.5)),
+                      subtitle: Text(
+                          '${tr('{0} Drop(s) übrig', ['${g.drops}'])} · ${g.hours.toStringAsFixed(1)} h · App ${g.appid}${on ? ' · ${tr('läuft')}' : ''}',
+                          style: TextStyle(color: p.muted, fontSize: 11)),
+                    );
+                  },
+                ),
+              ),
+              const SizedBox(height: 6),
+              Text(line, style: TextStyle(color: p.muted, fontSize: 11.5)),
+            ]),
+          ),
+          actions: [
+            TextButton(onPressed: busy ? null : () => unawaited(load()), child: Text(tr('↻ Neu laden'))),
+            if (farmer == null)
+              TextButton(
+                key: const ValueKey('cards_start'),
+                onPressed: busy
+                    ? null
+                    : () async {
+                        _cardsParallel = (int.tryParse(parCtrl.text.trim()) ?? _cardsParallel).clamp(1, 32);
+                        _cardsCheckMinutes = CardFarming.normalizeCheckMinutes(minCtrl.text);
+                        parCtrl.text = '$_cardsParallel';
+                        minCtrl.text = '$_cardsCheckMinutes';
+                        _saveUiPref({'cards_parallel': _cardsParallel, 'cards_check_minutes': _cardsCheckMinutes});
+                        await _startCardFarming();
+                        if (ctx.mounted) setD(() {});
+                      },
+                child: Text(tr('Farmen starten'), style: TextStyle(color: p.success)),
+              )
+            else
+              TextButton(
+                key: const ValueKey('cards_stop'),
+                onPressed: farmer.stopping
+                    ? null
+                    : () {
+                        farmer.stop();
+                        setD(() {});
+                      },
+                child: Text(tr('Farmen stoppen'), style: TextStyle(color: p.danger)),
+              ),
+            TextButton(onPressed: () => Navigator.of(ctx).pop(), child: Text(tr('Schließen'))),
+          ],
+        );
+      }),
+    );
+    _cardDialogRefresh = null;
+    parCtrl.dispose();
+    minCtrl.dispose();
+  }
+
   Future<void> _openLicenseCleanup() async {
     if (!_usingRealSteam || !_userConfig.hasFreeSession) {
       _showToast(tr('Bitte zuerst bei Free Packages anmelden (Steam-Login).'));
@@ -1606,6 +1908,563 @@ class _PreviewShellState extends State<PreviewShell>
         );
       }),
     );
+  }
+
+  // -- Installation and disk space (H) ----------------------------------------
+
+  String _leftoverLabel(LeftoverKind k) => switch (k) {
+        LeftoverKind.shadercache => tr('Shader-Cache'),
+        LeftoverKind.workshop => tr('Workshop-Dateien'),
+        LeftoverKind.downloading => tr('Abgebrochener Download'),
+        LeftoverKind.temp => tr('Temporäre Dateien'),
+      };
+
+  Future<void> _openStorage() async {
+    final steamDir = await SteamLibraryService.findSteamDir(_userConfig.steamPath);
+    if (!mounted) return;
+    if (steamDir == null) {
+      _showToast(tr('Steam-Ordner nicht gefunden – bitte in den Einstellungen angeben.'));
+      return;
+    }
+    final p = AppPalette.of(widget.preset);
+    StorageReport? report;
+    final picked = <String>{};
+    var busy = true;
+    var tab = 0;
+    var status = tr('lese Bibliotheksordner …');
+    var started = false;
+
+    await showDialog<void>(
+      context: context,
+      builder: (ctx) => StatefulBuilder(builder: (ctx, setD) {
+        String summary(StorageReport r) => tr('{0} installierte Spiele ({1}) · {2} Reste ({3}) können weg.', [
+              '${r.apps.length}',
+              StorageScan.humanSize(r.apps.fold(0, (a, b) => a + b.size)),
+              '${r.leftovers.length}',
+              StorageScan.humanSize(r.leftoverSize),
+            ]);
+
+        Future<void> load() async {
+          setD(() {
+            busy = true;
+            status = tr('lese Bibliotheksordner …');
+          });
+          final r = await StorageScan.scan(steamDir.path);
+          if (!ctx.mounted) return;
+          setD(() {
+            report = r;
+            picked.clear();
+            busy = false;
+            status = summary(r);
+          });
+        }
+
+        Future<void> trash() async {
+          final r = report;
+          if (r == null) return;
+          final items = r.leftovers.where((l) => picked.contains(l.path) && StorageScan.isSafeLeftover(l.path, l.library)).toList();
+          if (items.isEmpty) {
+            setD(() => status = tr('Erst im zweiten Reiter Reste markieren.'));
+            return;
+          }
+          final size = StorageScan.humanSize(items.fold(0, (a, b) => a + b.size));
+          final ok = await _confirm(
+            title: tr('Installation und Speicher'),
+            message: tr('{0} Rest-Ordner ({1}) in den Papierkorb verschieben?', ['${items.length}', size]),
+            okLabel: tr('In den Papierkorb'),
+          );
+          if (!ok || !ctx.mounted) return;
+          setD(() {
+            busy = true;
+            status = tr('verschiebe in den Papierkorb …');
+          });
+          var done = 0;
+          for (final l in items) {
+            final (moved, detail) = await StorageScan.moveToTrash(l.path);
+            if (moved) {
+              done++;
+              _addLog(tr('Speicher: {0} ({1}) in den Papierkorb verschoben.', [l.path, StorageScan.humanSize(l.size)]), tag: 'storage');
+            } else {
+              _addLog(tr('Speicher: {0} konnte nicht in den Papierkorb – {1}', [l.path, detail]), tag: 'storage', severity: 'warn');
+            }
+          }
+          final r2 = await StorageScan.scan(steamDir.path);
+          if (!ctx.mounted) return;
+          setD(() {
+            report = r2;
+            picked.clear();
+            busy = false;
+            status = tr('{0} von {1} Rest-Ordner(n) in den Papierkorb verschoben ({2}).', ['$done', '${items.length}', size]);
+          });
+        }
+
+        if (!started) {
+          started = true;
+          Future.microtask(load);
+        }
+        final r = report;
+        final apps = r?.apps ?? const <InstalledApp>[];
+        final left = r?.leftovers ?? const <Leftover>[];
+        TextStyle cell([Color? c]) => TextStyle(color: c ?? p.text, fontSize: 12);
+        return AlertDialog(
+          backgroundColor: p.surface,
+          title: Text(tr('Installation und Speicher'), style: TextStyle(color: p.text)),
+          content: SizedBox(
+            width: 880,
+            height: 540,
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(
+                  tr('Jeder Steam-Bibliotheksordner mit freiem Platz, jedes installierte Spiel nach Größe und Reste, die Steam vergessen hat: Shader-Cache und Workshop-Dateien von Spielen, die nicht mehr installiert sind, und liegengebliebene Downloads. Entfernen lassen sich hier nur Reste, und zwar nur in den Papierkorb. Spiele deinstalliert Steam selbst.'),
+                  style: TextStyle(color: p.muted, fontSize: 12, height: 1.35)),
+              const SizedBox(height: 8),
+              for (final f in r?.folders ?? const <LibraryFolder>[])
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 4),
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Text(
+                        tr('{0}: {1} Spiele, {2} · {3} frei von {4}', [
+                          f.path,
+                          '${f.apps.length}',
+                          StorageScan.humanSize(f.appsSize),
+                          StorageScan.humanSize(f.free),
+                          StorageScan.humanSize(f.total)
+                        ]),
+                        style: cell()),
+                    if (f.total > 0)
+                      LinearProgressIndicator(
+                          value: (f.total - f.free) / f.total, minHeight: 4, color: p.accent, backgroundColor: p.cardBorder),
+                  ]),
+                ),
+              const SizedBox(height: 6),
+              Row(children: [
+                ChoiceChip(
+                    key: const ValueKey('storage_tab_apps'),
+                    label: Text(tr('Installierte Spiele')),
+                    selected: tab == 0,
+                    onSelected: (_) => setD(() => tab = 0)),
+                const SizedBox(width: 8),
+                ChoiceChip(
+                    key: const ValueKey('storage_tab_left'),
+                    label: Text('${tr('Reste')} (${left.length})'),
+                    selected: tab == 1,
+                    onSelected: (_) => setD(() => tab = 1)),
+              ]),
+              const SizedBox(height: 6),
+              Expanded(
+                child: tab == 0
+                    ? ListView.builder(
+                        itemCount: apps.length,
+                        itemBuilder: (_, i) {
+                          final a = apps[i];
+                          return ListTile(
+                            dense: true,
+                            title: Text(a.name, style: cell()),
+                            subtitle: Text(
+                                '${a.library} · ${tr('Zuletzt gespielt')}: ${StorageScan.formatTime(a.lastPlayed)}',
+                                style: cell(p.muted)),
+                            trailing: Row(mainAxisSize: MainAxisSize.min, children: [
+                              Text(StorageScan.humanSize(a.size), style: cell()),
+                              IconButton(
+                                tooltip: tr('Ordner öffnen'),
+                                icon: Icon(Icons.folder_open_outlined, size: 18, color: p.muted),
+                                onPressed: () => _openFolder(Directory(a.path).existsSync() ? a.path : a.library),
+                              ),
+                              IconButton(
+                                tooltip: tr('In Steam deinstallieren …'),
+                                icon: Icon(Icons.delete_outline, size: 18, color: p.muted),
+                                onPressed: () => _openSteamUrl('steam://uninstall/${a.appid}'),
+                              ),
+                            ]),
+                          );
+                        })
+                    : ListView.builder(
+                        itemCount: left.length,
+                        itemBuilder: (_, i) {
+                          final l = left[i];
+                          return CheckboxListTile(
+                            key: ValueKey('leftover_$i'),
+                            dense: true,
+                            value: picked.contains(l.path),
+                            onChanged: busy ? null : (v) => setD(() => v == true ? picked.add(l.path) : picked.remove(l.path)),
+                            title: Text('${_leftoverLabel(l.kind)} · AppID ${l.appid} · ${StorageScan.humanSize(l.size)}', style: cell()),
+                            subtitle: Text(l.path, style: cell(p.muted)),
+                          );
+                        }),
+              ),
+              const SizedBox(height: 6),
+              Text(status, key: const ValueKey('storage_status'), style: TextStyle(color: p.muted, fontSize: 11.5)),
+            ]),
+          ),
+          actions: [
+            TextButton(onPressed: busy ? null : () => unawaited(load()), child: Text(tr('↻ Neu laden'))),
+            TextButton(
+              key: const ValueKey('storage_trash'),
+              onPressed: busy || picked.isEmpty ? null : () => unawaited(trash()),
+              child: Text(tr('Markierte Reste in den Papierkorb'), style: TextStyle(color: p.warning)),
+            ),
+            TextButton(onPressed: () => Navigator.of(ctx).pop(), child: Text(tr('Schließen'))),
+          ],
+        );
+      }),
+    );
+  }
+
+  // -- Wishlist and deal alarm (E) --------------------------------------------
+
+  Future<String> _wishSteamId() async {
+    final sid = _userConfig.steamId.trim();
+    if (RegExp(r'^\d{17}$').hasMatch(sid)) return sid;
+    try {
+      final dir = await SteamLibraryService.findSteamDir(_userConfig.steamPath);
+      if (dir != null) {
+        final local = await SteamVdfReader.detectSteamId64(dir);
+        if (local != null && local.isNotEmpty) return local;
+      }
+    } catch (_) {}
+    final fromLogin = _cardSteamId;
+    return fromLogin == null ? '' : '$fromLogin';
+  }
+
+  void _maybeRunWishlistCheck() {
+    if (!_usingRealSteam || _wishHours <= 0 || _wishBusy) return;
+    final last = _wishLastCheck;
+    if (last == null) {
+      _wishBusy = true;
+      unawaited(Wishlist.loadAlerts(_userConfig.dataDirPath).then((v) {
+        _wishLastCheck = v.$2;
+        _wishBusy = false;
+      }));
+      return;
+    }
+    if (Wishlist.isDue(last, _wishHours)) unawaited(_runWishlistCheck());
+  }
+
+  /// Loads wishlist + prices, logs new deals. Returns (all items sorted, new deals, error text).
+  Future<(List<WishItem>, List<WishItem>, String)> _runWishlistCheck({bool manual = false}) async {
+    if (_wishBusy) return (<WishItem>[], <WishItem>[], tr('läuft schon …'));
+    _wishBusy = true;
+    try {
+      final sid = await _wishSteamId();
+      if (sid.isEmpty) return (<WishItem>[], <WishItem>[], tr('Keine SteamID64 gefunden – bitte in den Einstellungen eintragen.'));
+      final now = DateTime.now().millisecondsSinceEpoch / 1000;
+      _wishLastCheck = now;
+      final wish = await Wishlist.fetchWishlist(sid, _userConfig.apiKey);
+      if (wish == null) return (<WishItem>[], <WishItem>[], tr('Wunschliste konnte nicht geladen werden (Netzwerk?).'));
+      if (wish.isEmpty) {
+        return (
+          <WishItem>[],
+          <WishItem>[],
+          tr('Wunschliste ist leer oder privat – in Steam › Profil › Privatsphäre öffentlich stellen oder einen Web-API-Key eintragen.')
+        );
+      }
+      final country = _wishCountry.isNotEmpty ? _wishCountry : Wishlist.defaultCountry();
+      final prices = await Wishlist.fetchPrices([for (final w in wish) w.appid], country,
+          language: L10n.language == 'de' ? 'german' : 'english');
+      final items = Wishlist.sortItems(Wishlist.merge(wish, prices));
+      final (reported, _) = await Wishlist.loadAlerts(_userConfig.dataDirPath);
+      final (deals, updated) = Wishlist.newDeals(items, reported, _wishMinDiscount, _wishMaxPrice);
+      await Wishlist.saveAlerts(_userConfig.dataDirPath, updated, now);
+      _addLog(tr('Wunschliste: {0} Spiele, {1} im Angebot, {2} neue(s) Angebot(e).',
+          ['${items.length}', '${items.where((i) => i.onSale).length}', '${deals.length}']), tag: 'wishlist');
+      for (final d in deals.take(25)) {
+        _addLog(tr('Angebot auf deiner Wunschliste: {0} −{1} % für {2} (sonst {3}).',
+            [d.displayName, '${d.discountPct}', d.priceText, d.originalText.isEmpty ? '–' : d.originalText]),
+            tag: 'wishlist', severity: 'warn');
+      }
+      if (deals.isNotEmpty && !manual && mounted) {
+        _showToast(tr('🏷 {0} neue(s) Angebot(e) auf deiner Wunschliste', ['${deals.length}']));
+      }
+      return (items, deals, '');
+    } finally {
+      _wishBusy = false;
+    }
+  }
+
+  Future<void> _openWishlist() async {
+    final p = AppPalette.of(widget.preset);
+    final hoursCtrl = TextEditingController(text: '$_wishHours');
+    final discCtrl = TextEditingController(text: '$_wishMinDiscount');
+    final priceCtrl = TextEditingController(text: _wishMaxPrice == 0 ? '0' : '$_wishMaxPrice');
+    final ccCtrl = TextEditingController(text: _wishCountry);
+    var items = <WishItem>[];
+    var busy = false;
+    var status = tr('„Jetzt prüfen“ drücken, um die Wunschliste zu laden.');
+
+    void saveOpts() {
+      _wishHours = Wishlist.normalizeHours(hoursCtrl.text);
+      _wishMinDiscount = Wishlist.normalizeDiscount(discCtrl.text);
+      _wishMaxPrice = Wishlist.normalizePrice(priceCtrl.text);
+      _wishCountry = Wishlist.normalizeCountry(ccCtrl.text);
+      _saveUiPref({
+        'wishlist_check_hours': _wishHours,
+        'wishlist_min_discount': _wishMinDiscount,
+        'wishlist_max_price': _wishMaxPrice,
+        'wishlist_country': _wishCountry,
+      });
+    }
+
+    Widget field(String label, TextEditingController c, double w, String key) => Row(mainAxisSize: MainAxisSize.min, children: [
+          Text(label, style: TextStyle(color: p.text, fontSize: 12)),
+          const SizedBox(width: 4),
+          SizedBox(
+            width: w,
+            child: TextField(
+              key: ValueKey(key),
+              controller: c,
+              style: TextStyle(color: p.text, fontSize: 12),
+              decoration: const InputDecoration(isDense: true),
+            ),
+          ),
+        ]);
+
+    await showDialog<void>(
+      context: context,
+      builder: (ctx) => StatefulBuilder(builder: (ctx, setD) {
+        Future<void> check() async {
+          saveOpts();
+          setD(() {
+            busy = true;
+            status = tr('lade Wunschliste und Preise …');
+          });
+          final (got, deals, err) = await _runWishlistCheck(manual: true);
+          if (!ctx.mounted) return;
+          setD(() {
+            busy = false;
+            if (got.isNotEmpty) items = got;
+            status = err.isNotEmpty
+                ? err
+                : tr('Wunschliste: {0} Spiele, {1} im Angebot, {2} neue(s) Angebot(e).',
+                    ['${got.length}', '${got.where((i) => i.onSale).length}', '${deals.length}']);
+          });
+        }
+
+        String ends(WishItem i) {
+          if (i.discountEnd <= 0) return '';
+          final d = DateTime.fromMillisecondsSinceEpoch(i.discountEnd * 1000);
+          String two(int v) => v.toString().padLeft(2, '0');
+          return '${two(d.day)}.${two(d.month)}. ${two(d.hour)}:${two(d.minute)}';
+        }
+
+        return AlertDialog(
+          backgroundColor: p.surface,
+          title: Text(tr('Wunschliste und Angebots-Alarm'), style: TextStyle(color: p.text)),
+          content: SizedBox(
+            width: 820,
+            height: 520,
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(
+                  tr('Deine Steam-Wunschliste mit den heutigen Preisen. Die App meldet ein Spiel einmal, wenn sein Rabatt deinen Prozentwert erreicht oder der Angebotspreis auf deine Grenze fällt (0 = diese Regel ignorieren). Mit einem Prüf-Abstand schaut die App selbst nach und schreibt neue Angebote ins Protokoll. Die Wunschliste muss öffentlich sein oder ein Web-API-Key eingetragen. Doppelklick öffnet die Store-Seite.'),
+                  style: TextStyle(color: p.muted, fontSize: 12, height: 1.35)),
+              const SizedBox(height: 8),
+              Wrap(spacing: 14, runSpacing: 6, crossAxisAlignment: WrapCrossAlignment.center, children: [
+                field(tr('Prüfen alle (Std., 0 = aus)'), hoursCtrl, 44, 'wish_hours'),
+                field(tr('ab Rabatt %'), discCtrl, 44, 'wish_discount'),
+                field(tr('oder Preis ≤'), priceCtrl, 60, 'wish_price'),
+                field('${tr('Land')} (${Wishlist.defaultCountry()})', ccCtrl, 36, 'wish_country'),
+              ]),
+              const SizedBox(height: 8),
+              Expanded(
+                child: ListView.builder(
+                  itemCount: items.length,
+                  itemBuilder: (_, i) {
+                    final it = items[i];
+                    final deal = Wishlist.isDeal(it, _wishMinDiscount, _wishMaxPrice);
+                    return InkWell(
+                      key: ValueKey('wish_${it.appid}'),
+                      onDoubleTap: () => _openSteamUrl(it.url),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 4),
+                        child: Row(children: [
+                          Expanded(
+                              child: Text(it.displayName,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: TextStyle(color: deal ? p.success : p.text, fontSize: 12.5))),
+                          SizedBox(
+                              width: 70,
+                              child: Text(it.onSale ? '-${it.discountPct} %' : '',
+                                  style: TextStyle(color: deal ? p.success : p.muted, fontSize: 12))),
+                          SizedBox(width: 90, child: Text(it.priceText, style: TextStyle(color: p.text, fontSize: 12))),
+                          SizedBox(
+                              width: 90,
+                              child: Text(it.onSale ? it.originalText : '',
+                                  style: TextStyle(color: p.muted, fontSize: 11.5, decoration: TextDecoration.lineThrough))),
+                          SizedBox(width: 110, child: Text(ends(it), style: TextStyle(color: p.muted, fontSize: 11.5))),
+                        ]),
+                      ),
+                    );
+                  },
+                ),
+              ),
+              const SizedBox(height: 6),
+              Text(status, key: const ValueKey('wish_status'), style: TextStyle(color: p.muted, fontSize: 11.5)),
+            ]),
+          ),
+          actions: [
+            TextButton(
+              key: const ValueKey('wish_check'),
+              onPressed: busy ? null : () => unawaited(check()),
+              child: Text(tr('Jetzt prüfen')),
+            ),
+            TextButton(
+                onPressed: () {
+                  saveOpts();
+                  Navigator.of(ctx).pop();
+                },
+                child: Text(tr('Schließen'))),
+          ],
+        );
+      }),
+    );
+    hoursCtrl.dispose();
+    discCtrl.dispose();
+    priceCtrl.dispose();
+    ccCtrl.dispose();
+  }
+
+  String _keyStateLabel(KeyState s) => switch (s) {
+        KeyState.redeemed => tr('✔ eingelöst'),
+        KeyState.owned => tr('schon im Besitz'),
+        KeyState.invalid => tr('ungültiger Key'),
+        KeyState.used => tr('schon benutzt'),
+        KeyState.baseGame => tr('Basisspiel fehlt'),
+        KeyState.region => tr('Region gesperrt'),
+        KeyState.rateLimit => tr('Steam-Limit erreicht'),
+        KeyState.auth => tr('nicht angemeldet'),
+        KeyState.failed => tr('Fehler'),
+        KeyState.waiting => tr('wartet'),
+      };
+
+  /// Checklist item G: paste any text, every Steam key in it is redeemed one after another.
+  Future<void> _openKeyRedeem() async {
+    if (!_usingRealSteam || !_userConfig.hasFreeSession) {
+      _showToast(tr('Bitte zuerst bei Free Packages anmelden (Steam-Login).'));
+      return;
+    }
+    final p = AppPalette.of(widget.preset);
+    final cfg = _userConfig;
+    final input = TextEditingController();
+    var keys = <String>[];
+    final results = <String, KeyResult>{};
+    var busy = false;
+    var stop = false;
+    var status = tr('Text mit Keys einfügen – egal wie formatiert.');
+
+    await showDialog<void>(
+      context: context,
+      builder: (ctx) => StatefulBuilder(builder: (ctx, setD) {
+        Future<void> start() async {
+          if (keys.isEmpty) return;
+          final ok = await _confirm(
+            title: tr('Keys einlösen'),
+            message: tr('{0} Key(s) jetzt in deinem Steam-Konto einlösen? Steam erlaubt nur eine begrenzte Zahl Versuche pro Stunde; bei Erreichen des Limits hält die App an.',
+                ['${keys.length}']),
+            okLabel: tr('Einlösen'),
+          );
+          if (!ok || !ctx.mounted) return;
+          setD(() {
+            busy = true;
+            stop = false;
+            results.clear();
+          });
+          final all = await KeyRedeem.redeemAll(
+            List.of(keys),
+            (k) => KeyRedeem.redeem(cfg, k),
+            shouldStop: () => stop,
+            onResult: (r) {
+              final pkg = r.title.isEmpty ? '' : ' – ${r.title}';
+              _addLog(tr('Keys: {0} → {1}{2}', [KeyRedeem.mask(r.key), _keyStateLabel(r.state), pkg]),
+                  tag: 'free', severity: r.state == KeyState.redeemed || r.state == KeyState.waiting ? 'info' : 'warn');
+              if (ctx.mounted) {
+                setD(() {
+                  results[r.key] = r;
+                  status = tr('{0} von {1} bearbeitet …', ['${results.length}', '${keys.length}']);
+                });
+              }
+            },
+          );
+          await KeyRedeem.appendHistory(cfg.dataDirPath, all);
+          final sum = KeyRedeem.summary(all);
+          var msg = tr('Keys: {0} eingelöst, {1} nicht eingelöst, {2} wartend.', [
+            '${sum[KeyState.redeemed] ?? 0}',
+            '${all.length - (sum[KeyState.redeemed] ?? 0) - (sum[KeyState.waiting] ?? 0)}',
+            '${sum[KeyState.waiting] ?? 0}',
+          ]);
+          if ((sum[KeyState.rateLimit] ?? 0) > 0) {
+            msg += ' ${tr('Steam-Limit erreicht – den Rest in etwa einer Stunde erneut versuchen.')}';
+          }
+          _addLog(msg, tag: 'free');
+          if (!ctx.mounted) return;
+          setD(() {
+            busy = false;
+            status = msg;
+          });
+        }
+
+        return AlertDialog(
+          backgroundColor: p.surface,
+          title: Text(tr('Keys einlösen'), style: TextStyle(color: p.text)),
+          content: SizedBox(
+            width: 760,
+            height: 500,
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(
+                  tr('Füge hier beliebigen Text ein (Mail, Bundle-Seite, Liste). Die App findet jeden Steam-Key darin und löst ihn nacheinander mit ein paar Sekunden Abstand ein. Im Verlauf werden Keys nur gekürzt gespeichert.'),
+                  style: TextStyle(color: p.muted, fontSize: 12, height: 1.35)),
+              const SizedBox(height: 8),
+              SizedBox(
+                height: 120,
+                child: TextField(
+                  key: const ValueKey('keys_input'),
+                  controller: input,
+                  enabled: !busy,
+                  maxLines: null,
+                  expands: true,
+                  style: TextStyle(color: p.text, fontSize: 12, fontFamily: 'monospace'),
+                  decoration: InputDecoration(isDense: true, hintText: 'AAAAA-BBBBB-CCCCC'),
+                  onChanged: (v) => setD(() => keys = KeyRedeem.extractKeys(v)),
+                ),
+              ),
+              const SizedBox(height: 6),
+              Text(tr('{0} Key(s) gefunden', ['${keys.length}']),
+                  key: const ValueKey('keys_found'), style: TextStyle(color: p.text, fontSize: 12)),
+              const SizedBox(height: 6),
+              Expanded(
+                child: ListView.builder(
+                  itemCount: keys.length,
+                  itemBuilder: (_, i) {
+                    final k = keys[i];
+                    final r = results[k];
+                    final color = r == null
+                        ? p.muted
+                        : (r.state == KeyState.redeemed
+                            ? p.success
+                            : (r.state == KeyState.waiting || r.state == KeyState.owned ? p.warning : p.danger));
+                    return ListTile(
+                      dense: true,
+                      title: Text(KeyRedeem.mask(k), style: TextStyle(color: p.text, fontSize: 12.5, fontFamily: 'monospace')),
+                      subtitle: r == null || r.title.isEmpty ? null : Text(r.title, style: TextStyle(color: p.muted, fontSize: 11)),
+                      trailing: Text(r == null ? '–' : _keyStateLabel(r.state), style: TextStyle(color: color, fontSize: 12)),
+                    );
+                  },
+                ),
+              ),
+              const SizedBox(height: 6),
+              Text(status, style: TextStyle(color: p.muted, fontSize: 11.5)),
+            ]),
+          ),
+          actions: [
+            TextButton(
+              key: const ValueKey('keys_start'),
+              onPressed: busy || keys.isEmpty ? null : () => unawaited(start()),
+              child: Text(tr('Einlösen')),
+            ),
+            TextButton(onPressed: busy ? () => setD(() => stop = true) : null, child: Text(tr('Stopp'))),
+            TextButton(onPressed: busy ? null : () => Navigator.of(ctx).pop(), child: Text(tr('Schließen'))),
+          ],
+        );
+      }),
+    );
+    input.dispose();
   }
 
   Future<void> _openAchievementView(PreviewGame g) async {
@@ -1883,7 +2742,8 @@ class _PreviewShellState extends State<PreviewShell>
       final sz = await DebugLogger.instance.fileSizeLabel();
       final covSt = await CoverCache.instance.stats();
       final res = await SteamLibraryService.loadRealLibrary(userState);
-      final dll = await SteamworksFinder.findDll(customSteamPath: userState.config.steamPath);
+      final dll = await SteamworksFinder.findDll(
+          customSteamPath: userState.config.steamPath, mode: userState.config.steamLibrary);
       final ownedIds = res.games.map((g) => g.appid).toSet();
       final freeRes = await FreePackagesService.loadCachedPackages(
         userState.config.dataDirPath,
@@ -1970,6 +2830,15 @@ class _PreviewShellState extends State<PreviewShell>
           _freeOnlyPromos = userState.config.freeOnlyPromos;
           _freeWatchHours = userState.config.freeWatchHours;
           _freeWatchClaim = userState.config.freeWatchClaim;
+          _wishHours = userState.config.wishlistCheckHours;
+          _wishMinDiscount = userState.config.wishlistMinDiscount;
+          _wishMaxPrice = userState.config.wishlistMaxPrice;
+          _wishCountry = userState.config.wishlistCountry;
+          _cardsParallel = userState.config.cardsParallel;
+          _cardsCheckMinutes = userState.config.cardsCheckMinutes;
+          _pauseWhenPlaying = userState.config.pauseWhenPlaying;
+          _pauseIgnoreCtrl.text = (userState.config.pauseIgnore.toList()..sort()).join(', ');
+          _steamClientOnly = userState.config.steamLibrary == 'steamclient';
           _freeWatchHoursCtrl.text = '$_freeWatchHours';
           unawaited(FreeWatchState.load(userState.config.dataDirPath).then((st) {
             if (mounted) setState(() => _freeWatchState = st);
@@ -2393,7 +3262,7 @@ class _PreviewShellState extends State<PreviewShell>
   }
 
   Future<void> _pumpPlaytimeSlots() async {
-    if (!_playtimeRunning || !_canRunNativeSteamworks || _disposed || _playtimePumpBusy) return;
+    if (!_playtimeRunning || !_canRunNativeSteamworks || _disposed || _playtimePumpBusy || _ownPlayPaused) return;
     _playtimePumpBusy = true;
     try {
       final room = _playtimeSlots - _workerMgr.activeCountForOwner('idle');
@@ -2598,7 +3467,11 @@ class _PreviewShellState extends State<PreviewShell>
   Future<void> _runRealAchLoop() async {
     while (_achRunning && !_disposed) {
       final activeAch = _workerMgr.activeCountForOwner('achievements');
-      final room = _achSlots - activeAch;
+      final room = _ownPlayPaused ? 0 : _achSlots - activeAch;
+      if (_ownPlayPaused) {
+        await Future<void>.delayed(const Duration(seconds: 2));
+        continue;
+      }
       if (room > 0) {
         final candidates = _sortedAchievementGames()
             .where((g) =>
@@ -3901,6 +4774,16 @@ class _PreviewShellState extends State<PreviewShell>
                     ),
                     _miniKpi(p, tr('Offen'), '$open', tr('Queue'), p.warning),
                     _miniKpi(p, 'ETA', playtimeEta.label, playtimeEta.subLabel, p.accentSecondary),
+                    Tooltip(
+                      message: tr('Sammelkarten farmen: Spiele mit übrigen Karten-Drops laufen lassen'),
+                      child: TextButton.icon(
+                        key: const ValueKey('cards_open'),
+                        onPressed: () => unawaited(_openCardFarming()),
+                        icon: Icon(Icons.style_outlined, size: 16, color: _cardFarmer != null ? p.success : p.muted),
+                        label: Text(_cardFarmer != null ? tr('Sammelkarten (läuft)') : tr('Sammelkarten'),
+                            style: TextStyle(color: _cardFarmer != null ? p.success : p.muted, fontSize: 12)),
+                      ),
+                    ),
                     _ptSortDropdown(p),
                     if (_ptOrder == 'random')
                       Tooltip(
@@ -4892,6 +5775,24 @@ class _PreviewShellState extends State<PreviewShell>
                         label: Text(tr('Gratis-Lizenzen aufräumen …'), style: TextStyle(color: p.muted, fontSize: 12)),
                       ),
                     ),
+                    Tooltip(
+                      message: tr('Viele Steam-Keys auf einmal einlösen'),
+                      child: TextButton.icon(
+                        key: const ValueKey('keys_open'),
+                        onPressed: () => unawaited(_openKeyRedeem()),
+                        icon: Icon(Icons.vpn_key_outlined, size: 16, color: p.muted),
+                        label: Text(tr('Keys einlösen …'), style: TextStyle(color: p.muted, fontSize: 12)),
+                      ),
+                    ),
+                    Tooltip(
+                      message: tr('Wunschliste mit heutigen Preisen und Angebots-Alarm'),
+                      child: TextButton.icon(
+                        key: const ValueKey('wish_open'),
+                        onPressed: () => unawaited(_openWishlist()),
+                        icon: Icon(Icons.local_offer_outlined, size: 16, color: p.muted),
+                        label: Text(tr('Wunschliste …'), style: TextStyle(color: p.muted, fontSize: 12)),
+                      ),
+                    ),
                     _freeSortDropdown(p),
                     if (_freeSortBy == 'random')
                       Tooltip(
@@ -5433,6 +6334,9 @@ class _PreviewShellState extends State<PreviewShell>
       'hours_per_game': maxH < 0 ? 0.0 : maxH,
       'max_parallel': _playtimeSlots,
       'watch_for_new_games': _watchForNewGames,
+      'pause_when_playing': _pauseWhenPlaying,
+      'pause_ignore': (PlayDetect.parseIgnoreList(_pauseIgnoreCtrl.text).toList()..sort()),
+      'steam_library': _steamClientOnly ? 'steamclient' : 'auto',
       'auto_refresh_minutes': autoRef.clamp(0, 1440),
       'cleanup_steam_leftovers': _cleanupSteamLeftovers,
       'achievements_max_parallel': _achSlots,
@@ -5458,6 +6362,12 @@ class _PreviewShellState extends State<PreviewShell>
       'free_only_promos': _freeOnlyPromos,
       'free_watch_hours': _freeWatchHours,
       'free_watch_claim': _freeWatchClaim,
+      'wishlist_check_hours': _wishHours,
+      'wishlist_min_discount': _wishMinDiscount,
+      'wishlist_max_price': _wishMaxPrice,
+      'wishlist_country': _wishCountry,
+      'cards_parallel': _cardsParallel,
+      'cards_check_minutes': _cardsCheckMinutes,
       'refund_guard': _refundGuard,
       'refund_guard_days': _refundGuardDays,
       'refund_guard_hours': _refundGuardHours,
@@ -6169,6 +7079,27 @@ class _PreviewShellState extends State<PreviewShell>
                 ),
               ],
             ),
+            const SizedBox(height: 8),
+            Wrap(
+              spacing: 8,
+              runSpacing: 6,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                _miniToggleChip(p, tr('Immer Steams eigene steamclient64.dll verwenden'), _steamClientOnly, (v) async {
+                  setState(() => _steamClientOnly = v);
+                  final dll = await SteamworksFinder.findDll(
+                      customSteamPath: _steamPathCtrl.text.trim(), mode: v ? 'steamclient' : 'auto');
+                  if (!mounted) return;
+                  setState(() => _steamDllPath = dll);
+                }),
+                Text(
+                  _steamDllPath == null
+                      ? tr('Steam-Bibliothek: nicht gefunden')
+                      : tr('Steam-Bibliothek: {0}', [_steamDllPath!]),
+                  style: TextStyle(color: p.muted, fontSize: 11.5),
+                ),
+              ],
+            ),
             const SizedBox(height: 10),
             Wrap(
               spacing: 8,
@@ -6376,6 +7307,18 @@ class _PreviewShellState extends State<PreviewShell>
               runSpacing: 8,
               children: [
                 _miniToggleChip(p, tr('Standby / Auf neue Spiele warten'), _watchForNewGames, (v) => setState(() => _watchForNewGames = v)),
+                _miniToggleChip(p, tr('Pausieren, während ich selbst spiele'), _pauseWhenPlaying,
+                    (v) => setState(() => _pauseWhenPlaying = v)),
+                SizedBox(
+                  width: 260,
+                  child: TextField(
+                    key: const ValueKey('pause_ignore'),
+                    controller: _pauseIgnoreCtrl,
+                    style: TextStyle(color: p.text, fontSize: 12),
+                    decoration: InputDecoration(
+                        isDense: true, labelText: tr('Zählt nicht als Spielen (AppIDs)')),
+                  ),
+                ),
                 _miniToggleChip(p, tr('Natürlich freischalten (häufigste zuerst)'), _achNatural, (v) => setState(() => _achNatural = v)),
                 _miniToggleChip(p, tr('Steam-Reste automatisch bereinigen'), _cleanupSteamLeftovers, (v) => setState(() => _cleanupSteamLeftovers = v)),
               ],
@@ -6409,6 +7352,13 @@ class _PreviewShellState extends State<PreviewShell>
                   style: OutlinedButton.styleFrom(foregroundColor: p.warning, side: BorderSide(color: p.cardBorder)),
                   icon: const Icon(Icons.restart_alt_rounded, size: 15),
                   label: Text(tr('Steam neu starten'), style: TextStyle(fontSize: 12)),
+                ),
+                OutlinedButton.icon(
+                  key: const ValueKey('storage_open'),
+                  onPressed: () => unawaited(_openStorage()),
+                  style: OutlinedButton.styleFrom(foregroundColor: p.accent, side: BorderSide(color: p.cardBorder)),
+                  icon: const Icon(Icons.storage_rounded, size: 15),
+                  label: Text(tr('Speicher & Installationen …'), style: TextStyle(fontSize: 12)),
                 ),
                 OutlinedButton.icon(
                   onPressed: () async {

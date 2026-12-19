@@ -4,10 +4,10 @@
 
 The phone app shares the version number of the PC programs and is rebuilt for every release. A version that is missing here contains no changes to the app.
 
-## [3.1.4] – 2026-12-19
+## [3.2.1] – 2026-12-19
 
 ### Security – Encrypted connection
-- **Checks the PC's fingerprint:** with a PC on 3.1.4 or newer the app talks HTTPS and accepts only the certificate from the QR code. Older PCs keep working without encryption.
+- **Checks the PC's fingerprint:** with a PC on 3.2.1 or newer the app talks HTTPS and accepts only the certificate from the QR code. Older PCs keep working without encryption.
 - **New PC certificates without scanning:** when the PC makes a new certificate, the app checks a proof from the PC and takes it over by itself, also in the background. If the proof is wrong it stops and asks you to scan again.
 - **Pairing by typing:** the app shows the PC's fingerprint to compare with the PC screen. The PC overview shows 🔒 when the connection is encrypted.
 - **Tests:** 3 new tests (2 against a real encrypted Python server), 21 in total.

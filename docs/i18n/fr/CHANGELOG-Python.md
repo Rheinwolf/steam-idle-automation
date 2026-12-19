@@ -4,14 +4,56 @@
 
 Les deux programmes partagent un même numéro de version et sont publiés ensemble. Une version absente ici ne contient aucune modification de ce programme.
 
-## [3.1.4] – 2026-12-19
+## [3.2.1] – 2026-12-19
 
 ### Sécurité – Télécommande mobile chiffrée
 - **HTTPS avec le certificat du PC :** la télécommande mobile est désormais chiffrée (TLS). Le programme crée son propre certificat au premier démarrage ; les deux programmes le partagent (`remote_tls_cert.pem` à côté de `config.json`).
 - **Épinglage :** le QR code contient l'empreinte du certificat. L'app n'accepte que ce certificat : personne sur le même Wi-Fi ne peut écouter ni se faire passer pour votre PC. *Paramètres → Télécommande mobile* affiche l'empreinte.
 - **Nouveau certificat – à vous de choisir :** *jamais*, *à chaque démarrage* (par défaut) ou *tous les X jours/semaines*. Les téléphones appairés reprennent le nouveau tout seuls, grâce à un secret du QR code – sans nouveau scan.
 - **Navigateur :** la télécommande web avertit une fois par certificat (auto-signé) ; c'est normal. Le chiffrement peut être désactivé.
-- **Tests :** 11 nouveaux tests, 295 au total.
+- **Tests :** 11 nouveaux tests, 344 au total.
+
+## [3.2.0] – 2026-12-19
+
+### Ajouté – Espace disque et installations
+- **Espace disque & installations :** un nouveau bouton dans les Paramètres ouvre une fenêtre avec chaque dossier de bibliothèque Steam (espace libre et barre de remplissage), chaque jeu installé par taille avec la date de dernière partie, un bouton *Ouvrir le dossier* et *Désinstaller dans Steam* (c'est Steam qui désinstalle).
+- **Restes :** cache de shaders et fichiers Workshop de jeux qui ne sont plus installés, ainsi que téléchargements abandonnés et dossiers temporaires, avec leur taille. Les restes sélectionnés vont uniquement à la corbeille (Windows, macOS, Linux) – jamais supprimés définitivement, et jamais un dossier de jeu.
+- **Tests :** 7 nouveaux tests (`test_storage.py`), 333 au total.
+
+## [3.1.9] – 2026-12-19
+
+### Ajouté – Liste de souhaits et alerte promo
+- **Liste de souhaits :** un nouveau bouton *Liste de souhaits …* dans l'onglet Free Packages affiche votre liste de souhaits Steam avec les prix du jour, les réductions et la fin de chaque promo – la plus forte réduction en premier. Un double-clic ouvre la page du magasin.
+- **Alerte promo :** réglez une réduction minimale (50 % par défaut) et/ou un prix limite, et la fréquence de vérification (heures, 0 = désactivé). Les nouvelles promos sont écrites une fois par prix dans le journal ; quand une promo se termine, le jeu est oublié pour que la suivante soit signalée (`wishlist_alerts.json`). Fonctionne sans la connexion Free Packages – la liste doit être publique, ou une clé Web API saisie.
+- **Tests :** 8 nouveaux tests (`test_wishlist.py`), 326 au total.
+
+## [3.1.8] – 2026-12-19
+
+### Ajouté – Activer plusieurs clés Steam d'un coup
+- **Activer des clés :** un nouveau bouton *Activer des clés …* dans l'onglet Free Packages ouvre une fenêtre. Collez n'importe quel texte (mail, page de bundle, liste) – l'application y trouve chaque clé Steam et les active une par une sur votre compte, à quelques secondes d'intervalle, avec la connexion Free Packages.
+- Chaque clé affiche son résultat (activée, déjà possédée, invalide, déjà utilisée, jeu de base manquant, bloquée par région …). Quand la limite horaire de Steam est atteinte, l'application s'arrête et le reste reste *en attente*. Le fichier d'historique `keys_redeemed.json` ne garde les clés que raccourcies (`ABCDE-*****-*****`).
+- **Tests :** 8 nouveaux tests (`test_key_redeem.py`), 318 au total.
+
+## [3.1.7] – 2026-12-19
+
+### Ajouté – La steamclient64.dll de Steam
+- **La bibliothèque de Steam :** en plus du `steam_api64.dll` d'un jeu, l'application peut maintenant parler à Steam via le `steamclient64.dll` du client Steam lui-même (comme Steam Achievement Manager). Elle correspond toujours à ta version de Steam et ne demande aucun jeu installé.
+- *Automatique* (par défaut) continue d'utiliser le `steam_api64.dll` d'un jeu et ne passe à la bibliothèque de Steam que si aucun n'est trouvé. *Toujours celle de Steam* (Paramètres) l'utilise à chaque fois.
+- **Tests :** 8 nouveaux tests (`test_steamclient.py`), 310 au total.
+
+## [3.1.6] – 2026-12-19
+
+### Ajouté – Pause quand tu joues toi-même
+- **Pause quand tu joues toi-même :** toutes les 10 secondes, l'application regarde quelles applications Steam tournent (registre Windows, registry.vdf sous Linux). Si un jeu tourne sans avoir été lancé par l'application, Temps de jeu, Succès et le farm de cartes se mettent en pause – leurs jeux s'arrêtent et ceux interrompus repartent en tête de file avec le temps déjà écoulé.
+- Une vingtaine de secondes après la fermeture de ton jeu, tout reprend tout seul. Les outils toujours actifs (Wallpaper Engine, SteamVR, redistribuables, runtimes Linux) ne comptent pas ; ajoute d'autres AppID sous *Ne compte pas comme jouer*. Activé par défaut, désactivable dans les paramètres.
+- **Tests :** 8 nouveaux tests (`test_play_detect.py`), 302 au total.
+
+## [3.1.5] – 2026-12-19
+
+### Ajouté – Farmer les cartes à collectionner
+- **Farmer les cartes à collectionner :** un nouveau bouton *Cartes à collectionner* dans la vue Temps de jeu lit ta page de badges sur steamcommunity.com (avec la connexion de l'onglet Free Packages) et liste chaque jeu qui a encore des cartes à obtenir, ceux qui en ont le moins en premier.
+- *Lancer le farm* fait tourner jusqu'à N de ces jeux à la fois (4 par défaut), relit la page de badges toutes les quelques minutes (20 par défaut), arrête les jeux sans cartes restantes et lance les suivants jusqu'à ce qu'il n'en reste plus. Les jeux exclus sont ignorés ; le farm partage la limite Steam de 32 jeux avec les autres modes.
+- **Tests :** 10 nouveaux tests (`test_card_farming.py`), 294 au total.
 
 ## [3.1.3] – 2026-12-19
 

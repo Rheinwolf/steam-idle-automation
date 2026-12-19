@@ -358,6 +358,15 @@ class Settings:
     free_only_promos: bool = False         # only limited-time giveaways (-100 %), no free-to-play
     free_watch_hours: int = 0              # watcher mode (#13): check for new giveaways every N hours, 0 = off
     free_watch_claim: bool = True          # watcher mode claims new giveaways itself (else only reports them)
+    wishlist_check_hours: int = 0          # E: look at wishlist prices every N hours, 0 = off
+    wishlist_min_discount: int = 50        # E: report wishlist games with at least this discount (%), 0 = ignore
+    wishlist_max_price: float = 0.0        # E: report discounted wishlist games at or below this price, 0 = ignore
+    wishlist_country: str = ""             # E: store country for prices ("" = from the system language)
+    cards_parallel: int = 4                # card farming (#15): games idled at the same time
+    cards_check_minutes: int = 20          # card farming: look at the badges page every N minutes
+    pause_when_playing: bool = True        # #16: stop idling while you play a game yourself
+    pause_ignore: list[int] = field(default_factory=list)  # extra AppIDs that do not count as "playing"
+    steam_library: str = "auto"     # "auto" = a game's steam_api64.dll, else Steam's own steamclient64.dll; "steamclient" = always Steam's own
     free_batch_size: int = 0        # 0 = run continuously until Steam's activation limit; 1–50 = pause/pipeline checkpoint
     free_cooldown_minutes: int = 91
     # Own activation counter (rolling window). New installs: 30 per 90 minutes (Steam's real limit).
@@ -470,6 +479,22 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     _migrate_free_window(settings, data)
     settings.free_watch_hours = max(0, min(int(settings.free_watch_hours), 168))
     settings.free_watch_claim = bool(settings.free_watch_claim)
+    try:
+        from . import wishlist as _wl
+        settings.wishlist_check_hours = _wl.normalize_hours(settings.wishlist_check_hours)
+        settings.wishlist_min_discount = _wl.normalize_discount(settings.wishlist_min_discount)
+        settings.wishlist_max_price = _wl.normalize_price(settings.wishlist_max_price)
+        settings.wishlist_country = _wl.normalize_country(settings.wishlist_country)
+    except Exception:  # noqa: BLE001 - never block loading settings
+        pass
+    settings.cards_parallel = max(1, min(int(settings.cards_parallel), 32))
+    settings.cards_check_minutes = max(5, min(int(settings.cards_check_minutes), 120))
+    settings.pause_when_playing = bool(settings.pause_when_playing)
+    settings.steam_library = settings.steam_library if settings.steam_library in ("auto", "steamclient") else "auto"
+    try:
+        settings.pause_ignore = sorted({int(x) for x in settings.pause_ignore if int(x) > 0})
+    except (TypeError, ValueError):
+        settings.pause_ignore = []
     settings.hours_per_game = max(0.0, float(settings.hours_per_game))
     settings.max_parallel = max(1, min(int(settings.max_parallel), STEAM_PARALLEL_LIMIT))
     settings.achievements_max_parallel = max(1, min(int(settings.achievements_max_parallel), STEAM_PARALLEL_LIMIT))

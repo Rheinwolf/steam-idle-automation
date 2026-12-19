@@ -4,14 +4,56 @@
 
 Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Release. Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
-## [3.1.4] – 2026-12-19
+## [3.2.1] – 2026-12-19
 
 ### Sicherheit – Verschlüsselte Handy-Fernbedienung
 - **HTTPS mit eigenem PC-Zertifikat:** Die Handy-Fernbedienung läuft jetzt verschlüsselt (TLS). Das Programm erstellt beim ersten Start sein eigenes Zertifikat; beide Programme teilen es (`remote_tls_cert.pem` neben `config.json`).
 - **Pinning:** Der QR-Code enthält den Fingerabdruck des Zertifikats. Die Handy-App akzeptiert nur dieses Zertifikat, also kann niemand im selben WLAN mitlesen oder sich als dein PC ausgeben. *Einstellungen → Handy-Fernbedienung* zeigt den Fingerabdruck.
 - **Neues Zertifikat – du entscheidest:** *nie*, *bei jedem Programmstart* (Standard) oder *alle X Tage/Wochen*. Gekoppelte Handys übernehmen das neue selbst, abgesichert durch ein Geheimnis aus dem QR-Code – kein neuer Scan nötig.
 - **Browser:** Die Web-Fernbedienung warnt einmal pro Zertifikat (selbst erstellt, nicht von einer Zertifizierungsstelle); das ist normal. Die Verschlüsselung lässt sich ausschalten.
-- **Tests:** 11 neue Tests, insgesamt 295.
+- **Tests:** 11 neue Tests, insgesamt 344.
+
+## [3.2.0] – 2026-12-19
+
+### Neu – Speicher und Installationen
+- **Speicher & Installationen:** Ein neuer Knopf in den Einstellungen öffnet ein Fenster mit jedem Steam-Bibliotheksordner (freier Platz und Füllbalken), jedem installierten Spiel nach Größe mit „zuletzt gespielt“, einem Knopf *Ordner öffnen* und *In Steam deinstallieren* (das Deinstallieren macht Steam).
+- **Reste:** Shader-Cache und Workshop-Dateien von Spielen, die nicht mehr installiert sind, dazu abgebrochene Downloads und Temp-Ordner, jeweils mit Größe. Markierte Reste wandern nur in den Papierkorb (Windows-Papierkorb, macOS-Papierkorb, Linux-Papierkorb) – nie endgültig gelöscht und nie ein Spielordner.
+- **Tests:** 7 neue Tests (`test_storage.py`), insgesamt 333.
+
+## [3.1.9] – 2026-12-19
+
+### Neu – Wunschliste und Angebots-Alarm
+- **Wunschliste:** Ein neuer Knopf *Wunschliste …* im Reiter Free Packages zeigt deine Steam-Wunschliste mit heutigen Preisen, Rabatten und dem Ende jedes Angebots – größter Rabatt zuerst. Doppelklick öffnet die Store-Seite.
+- **Angebots-Alarm:** Mindest-Rabatt (Standard 50 %) und/oder Preisgrenze sowie den Prüf-Abstand (Stunden, 0 = aus) einstellen. Neue Angebote landen einmal pro Preis im Protokoll; endet ein Angebot, wird das Spiel vergessen, damit das nächste wieder gemeldet wird (`wishlist_alerts.json`). Klappt ohne Free-Packages-Login – die Wunschliste muss öffentlich sein oder ein Web-API-Key eingetragen.
+- **Tests:** 8 neue Tests (`test_wishlist.py`), insgesamt 326.
+
+## [3.1.8] – 2026-12-19
+
+### Neu – Viele Steam-Keys auf einmal einlösen
+- **Keys einlösen:** Ein neuer Knopf *Keys einlösen …* im Reiter Free Packages öffnet ein Fenster. Beliebigen Text einfügen (Mail, Bundle-Seite, Liste) – die App findet jeden Steam-Key darin und löst ihn mit dem Free-Packages-Login nacheinander mit ein paar Sekunden Abstand in deinem Konto ein.
+- Jeder Key zeigt sein Ergebnis (eingelöst, schon im Besitz, ungültig, schon benutzt, Basisspiel fehlt, Region gesperrt …). Erreicht Steam sein Stundenlimit, hält die App an und der Rest bleibt *wartend*. Die Verlaufsdatei `keys_redeemed.json` speichert Keys nur gekürzt (`ABCDE-*****-*****`).
+- **Tests:** 8 neue Tests (`test_key_redeem.py`), insgesamt 318.
+
+## [3.1.7] – 2026-12-19
+
+### Neu – Steams eigene steamclient64.dll
+- **Steams eigene Bibliothek:** Neben der `steam_api64.dll` eines Spiels kann die App jetzt über die `steamclient64.dll` des Steam-Clients selbst mit Steam reden (wie Steam Achievement Manager). Sie passt immer zu deiner Steam-Version und braucht überhaupt kein installiertes Spiel.
+- *Automatisch* (Standard) nimmt weiter die `steam_api64.dll` eines Spiels und wechselt nur zu Steams eigener Bibliothek, wenn keine gefunden wird. *Immer Steams eigene* (Einstellungen) nimmt sie jedes Mal.
+- **Tests:** 8 neue Tests (`test_steamclient.py`), insgesamt 310.
+
+## [3.1.6] – 2026-12-19
+
+### Neu – Pause, wenn du selbst spielst
+- **Pause, wenn du selbst spielst:** Alle 10 Sekunden schaut die App, welche Steam-Apps laufen (Windows-Registry, unter Linux registry.vdf). Läuft ein Spiel, das die App nicht selbst gestartet hat, pausieren Spielzeit, Achievements und Karten-Farmen – ihre Spiele stoppen, und abgebrochene kommen mit der schon gelaufenen Zeit wieder vorne in die Warteschlange.
+- Ist dein Spiel etwa 20 Sekunden zu, geht alles von selbst weiter. Tools, die immer laufen (Wallpaper Engine, SteamVR, Redistributables, Linux-Runtimes), zählen nicht; weitere AppIDs kommen unter *Zählt nicht als Spielen*. Standardmäßig an, in den Einstellungen abschaltbar.
+- **Tests:** 8 neue Tests (`test_play_detect.py`), insgesamt 302.
+
+## [3.1.5] – 2026-12-19
+
+### Neu – Sammelkarten farmen
+- **Sammelkarten farmen:** Ein neuer Knopf *Sammelkarten* in der Spielzeit-Ansicht liest deine Abzeichen-Seite auf steamcommunity.com (mit dem Login aus dem Reiter Free Packages) und listet jedes Spiel, das noch Karten-Drops übrig hat – die mit den wenigsten zuerst.
+- *Farmen starten* lässt bis zu N dieser Spiele gleichzeitig laufen (Standard 4), liest die Abzeichen-Seite alle paar Minuten neu (Standard 20), stoppt Spiele ohne Drops und startet die nächsten, bis keine Drops mehr übrig sind. Ausgeschlossene Spiele bleiben außen vor; das Farmen teilt sich Steams 32-Spiele-Grenze mit den anderen Modi.
+- **Tests:** 10 neue Tests (`test_card_farming.py`), insgesamt 294.
 
 ## [3.1.3] – 2026-12-19
 

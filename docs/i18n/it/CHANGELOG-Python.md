@@ -4,14 +4,56 @@
 
 Entrambi i programmi condividono lo stesso numero di versione e vengono pubblicati insieme. Una versione assente qui non contiene modifiche a questo programma.
 
-## [3.1.4] – 2026-12-19
+## [3.2.1] – 2026-12-19
 
 ### Sicurezza – Telecomando da telefono cifrato
 - **HTTPS con certificato del PC:** il telecomando da telefono ora è cifrato (TLS). Il programma crea il proprio certificato al primo avvio; entrambi i programmi lo condividono (`remote_tls_cert.pem` accanto a `config.json`).
 - **Pinning:** il codice QR contiene l'impronta del certificato. L'app accetta solo quel certificato, quindi nessuno sulla stessa Wi-Fi può ascoltare o fingersi il tuo PC. *Impostazioni → Telecomando da telefono* mostra l'impronta.
 - **Nuovo certificato – scegli tu:** *mai*, *a ogni avvio* (predefinito) o *ogni X giorni/settimane*. I telefoni associati adottano quello nuovo da soli, protetti da un segreto del QR – senza nuova scansione.
 - **Browser:** il telecomando web avvisa una volta per certificato (autofirmato); è normale. La cifratura si può disattivare.
-- **Test:** 11 nuovi test, 295 in totale.
+- **Test:** 11 nuovi test, 344 in totale.
+
+## [3.2.0] – 2026-12-19
+
+### Aggiunto – Spazio su disco e installazioni
+- **Spazio e installazioni:** un nuovo pulsante nelle Impostazioni apre una finestra con ogni cartella della libreria Steam (spazio libero e barra di riempimento), ogni gioco installato per dimensione con la data dell'ultima partita, e i pulsanti *Apri cartella* e *Disinstalla in Steam* (la disinstallazione la fa Steam).
+- **Residui:** cache degli shader e file del Workshop di giochi non più installati, più download abbandonati e cartelle temporanee, con le dimensioni. I residui selezionati finiscono solo nel cestino (Windows, macOS, Linux): mai eliminati per sempre e mai una cartella di gioco.
+- **Test:** 7 nuovi test (`test_storage.py`), 333 in totale.
+
+## [3.1.9] – 2026-12-19
+
+### Aggiunto – Lista dei desideri e allarme offerte
+- **Lista dei desideri:** un nuovo pulsante *Lista dei desideri …* nella scheda Free Packages mostra la tua lista dei desideri di Steam con i prezzi di oggi, gli sconti e la fine di ogni offerta, con lo sconto maggiore in cima. Il doppio clic apre la pagina del negozio.
+- **Allarme offerte:** imposta uno sconto minimo (predefinito 50 %) e/o un prezzo limite e ogni quanto controllare (ore, 0 = spento). Le nuove offerte vengono scritte nel registro una volta per prezzo; quando un'offerta finisce il gioco viene dimenticato, così la successiva viene segnalata di nuovo (`wishlist_alerts.json`). Funziona senza l'accesso di Free Packages: la lista deve essere pubblica o va inserita una chiave Web API.
+- **Test:** 8 nuovi test (`test_wishlist.py`), 326 in totale.
+
+## [3.1.8] – 2026-12-19
+
+### Aggiunto – Riscattare molte chiavi Steam in una volta
+- **Riscatta chiavi:** un nuovo pulsante *Riscatta chiavi …* nella scheda Free Packages apre una finestra. Incolla qualsiasi testo (mail, pagina di un bundle, elenco): l'app trova ogni chiave Steam e le riscatta una dopo l'altra sul tuo account, a pochi secondi di distanza, con l'accesso di Free Packages.
+- Ogni chiave mostra il suo esito (riscattata, già posseduta, non valida, già usata, manca il gioco base, bloccata per regione …). Raggiunto il limite orario di Steam l'app si ferma e il resto resta *in attesa*. Il file di cronologia `keys_redeemed.json` conserva le chiavi solo abbreviate (`ABCDE-*****-*****`).
+- **Test:** 8 nuovi test (`test_key_redeem.py`), 318 in totale.
+
+## [3.1.7] – 2026-12-19
+
+### Aggiunto – La steamclient64.dll di Steam
+- **La libreria di Steam:** oltre allo `steam_api64.dll` di un gioco, l'app ora può parlare con Steam tramite lo `steamclient64.dll` del client Steam stesso (come Steam Achievement Manager). Corrisponde sempre alla tua versione di Steam e non richiede alcun gioco installato.
+- *Automatico* (predefinito) continua a usare lo `steam_api64.dll` di un gioco e passa alla libreria di Steam solo se non ne trova nessuno. *Sempre quella di Steam* (Impostazioni) la usa ogni volta.
+- **Test:** 8 nuovi test (`test_steamclient.py`), 310 in totale.
+
+## [3.1.6] – 2026-12-19
+
+### Aggiunto – Pausa quando giochi tu
+- **Pausa quando giochi tu:** ogni 10 secondi l'app controlla quali app di Steam sono in esecuzione (registro di Windows, registry.vdf su Linux). Se gira un gioco che l'app non ha avviato, Tempo di gioco, Obiettivi e il farm di carte vanno in pausa: i loro giochi si fermano e quelli interrotti tornano in testa alla coda con il tempo già fatto.
+- Circa 20 secondi dopo la chiusura del tuo gioco tutto riparte da solo. Gli strumenti sempre attivi (Wallpaper Engine, SteamVR, redistributable, runtime Linux) non contano; aggiungi altri AppID in *Non conta come giocare*. Attivo di default, disattivabile nelle impostazioni.
+- **Test:** 8 nuovi test (`test_play_detect.py`), 302 in totale.
+
+## [3.1.5] – 2026-12-19
+
+### Aggiunto – Farmare le carte collezionabili
+- **Farmare le carte collezionabili:** un nuovo pulsante *Carte collezionabili* nella vista Tempo di gioco legge la tua pagina delle medaglie su steamcommunity.com (con l'accesso della scheda Free Packages) ed elenca ogni gioco che ha ancora carte da ottenere, prima quelli con meno carte.
+- *Avvia il farm* fa girare fino a N di questi giochi insieme (4 di default), rilegge la pagina delle medaglie ogni pochi minuti (20 di default), ferma i giochi senza carte rimaste e avvia i successivi finché non ne restano più. I giochi esclusi vengono saltati; il farm condivide il limite di 32 giochi di Steam con le altre modalità.
+- **Test:** 10 nuovi test (`test_card_farming.py`), 294 in totale.
 
 ## [3.1.3] – 2026-12-19
 

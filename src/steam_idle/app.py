@@ -9,6 +9,7 @@ import queue
 import random
 import ssl
 import subprocess
+import tempfile
 import sys
 import threading
 import time
@@ -66,12 +67,12 @@ from .progress import (ACH_TAB_ALL, ACH_TAB_OPEN, ACH_TABS, achievement_tab_of, 
                        ROW_CHECKED, ROW_DONE, ROW_EXCLUDED, ROW_FILTERED, ROW_NO_ACHIEVEMENTS, ROW_OPEN,
                        ROW_RUNNING, ROW_WAITING, build_achievement_view, build_view)
 from .scheduler import (MODE_ACHIEVEMENTS, MODE_IDLE, SKIP_DONE, SKIP_EXCLUDED, SKIP_NO_STATS, SKIP_PLAYTIME,
-                        Scheduler, Snapshot, SteamSlotPool, is_endless_mode, run_seconds,
+                        Job, Scheduler, Snapshot, SteamSlotPool, is_endless_mode, run_seconds,
                         select_achievement_games, select_games)
 from .steam_login import capture_steam_login, clear_login_profile, refresh_steam_cookies_headless
 from .steamworks import SteamworksError, find_dll
 from .virtual_table import VirtualTable
-from . import free_watch, license_cleanup, purchase_result, qrcodegen, refund_guard, remote_server, remote_tls, updater
+from . import card_farming, free_watch, play_detect, key_redeem, license_cleanup, purchase_result, qrcodegen, refund_guard, remote_server, remote_tls, storage, updater, wishlist
 
 # Emergency brake for silent session renewals inside the Free Packages pipeline
 RENEW_BRAKE_MAX = 3
@@ -416,6 +417,11 @@ class App:
         self.games: Optional[list[Game]] = None
         # Shared 32-slot Steam process pool across independent Playtime & Achievements runners
         self.slot_pool = SteamSlotPool(STEAM_PARALLEL_LIMIT)
+        self.card_farmer: Optional[card_farming.CardFarmer] = None
+        self._card_win: Optional[tk.Toplevel] = None
+        self._card_ui_hook = None
+        self._play_detector = play_detect.PlayDetector()
+        self._play_next_check = 0.0
         self.playtime_scheduler: Optional[Scheduler] = None
         self.playtime_snapshot: Optional[Snapshot] = None
         self.ach_scheduler: Optional[Scheduler] = None
@@ -555,7 +561,8 @@ class App:
         for key, command, style in (("start", self.on_start, "CompactAccent.TButton"),
                                     ("stop", self.on_stop, "CompactDanger.TButton"),
                                     ("show", self.on_show, "Compact.TButton"),
-                                    ("test", self.on_test, "Compact.TButton")):
+                                    ("test", self.on_test, "Compact.TButton"),
+                                    ("cards_open", self._open_card_farming, "Compact.TButton")):
             self.btn[key] = ttk.Button(self.lib_actions, text=t(key), command=command, style=style)
             self.btn[key].pack(side="left", padx=(0, 6))
         self.btn["stop"].state(["disabled"])
@@ -925,6 +932,10 @@ class App:
                    command=self.on_free_retry_rejected).pack(side="left", padx=(10, 0))
         ttk.Button(view_row, text=t("lic_open"), style="Compact.TButton",
                    command=self._open_license_cleanup).pack(side="left", padx=(6, 0))
+        ttk.Button(view_row, text=t("keys_open"), style="Compact.TButton",
+                   command=self._open_key_redeem).pack(side="left", padx=(6, 0))
+        ttk.Button(view_row, text=t("wish_open"), style="Compact.TButton",
+                   command=self._open_wishlist).pack(side="left", padx=(6, 0))
         self._free_view_sort_map = {key: t(f"free_view_sort_{key}") for key in VIEW_SORTS}
         self.vars["free_sort_by"] = tk.StringVar(
             value=self._free_view_sort_map[normalize_view_sort(s.free_sort_by)]
@@ -1063,6 +1074,11 @@ class App:
         self.vars["watch_for_new_games"] = tk.BooleanVar(value=s.watch_for_new_games)
         ttk.Checkbutton(run, text=t("watch_for_new_games"), variable=self.vars["watch_for_new_games"]
                         ).grid(row=7, column=0, columnspan=3, sticky="w", pady=(3, 2))
+        self.vars["pause_when_playing"] = tk.BooleanVar(value=s.pause_when_playing)
+        ttk.Checkbutton(run, text=t("pause_when_playing"), variable=self.vars["pause_when_playing"]
+                        ).grid(row=8, column=0, columnspan=3, sticky="w", pady=(3, 2))
+        self.vars["pause_ignore"] = tk.StringVar(value=", ".join(str(x) for x in s.pause_ignore))
+        field(run, 9, "pause_ignore", ttk.Entry(run, textvariable=self.vars["pause_ignore"]), t("hint_pause_ignore"))
         self.vars["hours_per_game"].trace_add("write", lambda *_: self._update_playtime_mode_preview())
         self.vars["skip_above_hours"].trace_add("write", lambda *_: self._update_playtime_mode_preview())
         self.vars["max_parallel"].trace_add("write", lambda *_: self._update_slot_pool_preview())
@@ -1089,6 +1105,13 @@ class App:
         ttk.Label(source, textvariable=self.vars["storage_preview"], style="Muted.TLabel"
                   ).grid(row=3, column=1, columnspan=2, sticky="w", pady=(0, 2))
         self._update_storage_preview()
+        self._steam_library_labels = {mode: t("steam_library_" + mode) for mode in ("auto", "steamclient")}
+        self.vars["steam_library"] = tk.StringVar(
+            value=self._steam_library_labels.get(s.steam_library, self._steam_library_labels["auto"]))
+        field(source, 4, "steam_library",
+              ttk.Combobox(source, values=list(self._steam_library_labels.values()), width=40,
+                           textvariable=self.vars["steam_library"], state="readonly"),
+              t("hint_steam_library"))
 
         extras = group(3, "group_extras")
         pacing_row = ttk.Frame(extras)
@@ -1154,6 +1177,7 @@ class App:
         self.btn_cleanup.pack(side="left")
         self.btn_restart_steam = ttk.Button(cleanup_row, text=t("restart_steam_btn"), command=self.on_restart_steam)
         self.btn_restart_steam.pack(side="left", padx=(8, 0))
+        ttk.Button(cleanup_row, text=t("storage_open"), command=self._open_storage).pack(side="left", padx=(8, 0))
         cleanup_row.grid(row=7, column=0, columnspan=3, sticky="w", pady=(2, 4))
         ttk.Label(extras, text=t("steam_installed_hint"), style="Muted.TLabel",
                   wraplength=820, justify="left").grid(row=8, column=0, columnspan=3, sticky="w", pady=(0, 2))
@@ -2182,6 +2206,7 @@ class App:
             )
 
         self._maybe_run_free_watch()
+        self._maybe_run_wishlist_check()
 
         # Accumulate real wall-clock Free Packages runtime (including cooldown & pipeline) for rhythm ETA
         if self.pipeline_active:
@@ -2198,6 +2223,7 @@ class App:
             self._free_eta_last_tick = now
         else:
             self._free_eta_last_tick = None
+        self._check_own_play(now)
         self._update_controls()
         if self.view_mode == "free":
             self._update_free_eta_card()
@@ -3115,6 +3141,9 @@ class App:
         s.excluded = parse_excluded(self.vars["excluded"].get())
         s.auto_refresh_minutes = number("auto_refresh_minutes", int)
         s.watch_for_new_games = bool(self.vars["watch_for_new_games"].get())
+        s.pause_when_playing = bool(self.vars["pause_when_playing"].get())
+        s.pause_ignore = play_detect.parse_ignore_list(self.vars["pause_ignore"].get())
+        s.steam_library = self._steam_library_mode()
         s.extra_appids = parse_excluded(self.vars["extra_appids"].get())
         s.steam_path = self.vars["steam_path"].get().strip()
         s.unlock_achievements = False
@@ -3138,9 +3167,17 @@ class App:
             return None
         return s
 
+    def _steam_library_mode(self) -> str:
+        chosen = self.vars["steam_library"].get() if "steam_library" in self.vars else ""
+        for mode, label in getattr(self, "_steam_library_labels", {}).items():
+            if label == chosen:
+                return mode
+        return getattr(self.settings, "steam_library", "auto")
+
     def _dll(self) -> Optional[str]:
         try:
-            return str(find_dll(steam_path=self.settings.steam_path))
+            return str(find_dll(steam_path=self.settings.steam_path,
+                                mode=getattr(self.settings, "steam_library", "auto")))
         except SteamworksError as exc:
             messagebox.showerror(self.t("title"), f"{self.t('dll_missing')}\n\n{exc}")
             return None
@@ -4432,6 +4469,708 @@ class App:
             pass
         self._update_free_filter_summary()
         self._render_free_table(force=True)
+
+    # -- Pause while you play yourself (#16) ----------------------------------
+    def _idle_runners(self) -> list:
+        return [r for r in (self.playtime_scheduler, self.ach_scheduler) if r is not None]
+
+    def _check_own_play(self, now: float) -> None:
+        """Every few seconds: is a game running that this tool did not start?"""
+        det = self._play_detector
+        active = bool(self._idle_runners()) or self.card_farmer is not None
+        if not self.settings.pause_when_playing or play_detect.env_disabled() or not active:
+            if det.paused:
+                det.reset()
+                self._set_own_play_pause(False, set())
+            return
+        if now < self._play_next_check:
+            return
+        self._play_next_check = now + play_detect.CHECK_SECONDS
+        det.ignored = set(play_detect.DEFAULT_IGNORED) | set(self.settings.pause_ignore)
+        action, playing = det.check(self.slot_pool.active_appids())
+        if action == "pause":
+            self._set_own_play_pause(True, playing)
+        elif action == "resume":
+            self._set_own_play_pause(False, set())
+        elif det.paused:
+            # a run started while you play waits too
+            for runner in self._idle_runners():
+                if not runner.is_paused:
+                    runner.pause()
+            if self.card_farmer is not None and not self.card_farmer.paused:
+                self.card_farmer.set_paused(True)
+
+    def _game_name(self, appid: int) -> str:
+        for g in self.games or []:
+            if g.appid == appid:
+                return g.name
+        return f"App {appid}"
+
+    def _set_own_play_pause(self, paused: bool, playing: set[int]) -> None:
+        for runner in self._idle_runners():
+            if paused:
+                runner.pause()
+            else:
+                runner.resume()
+        if self.card_farmer is not None:
+            self.card_farmer.set_paused(paused)
+        if paused:
+            names = ", ".join(f"{self._game_name(a)} ({a})" for a in sorted(playing))
+            self._append(self.t("play_paused", games=names))
+            self.status.set(self.t("play_paused_status", games=names))
+        else:
+            self._append(self.t("play_resumed"))
+            self.status.set(self.t("play_resumed"))
+
+    # -- Trading card farming (#15) -------------------------------------------
+    def _card_session(self) -> tuple[Optional["card_farming.CommunitySession"], Optional[int]]:
+        self._sync_free_vars_to_settings()
+        s = self.settings
+        session = card_farming.CommunitySession(s.free_sessionid, s.free_steam_login_secure)
+        steamid = card_farming.steamid_from_login_secure(s.free_steam_login_secure)
+        if not session.is_configured or steamid is None:
+            return None, None
+        return session, steamid
+
+    def _start_card_farming(self) -> bool:
+        """Start the farming loop; False when something is missing."""
+        t = self.t
+        if getattr(self, "card_farmer", None) is not None:
+            return True
+        session, steamid = self._card_session()
+        if session is None or steamid is None:
+            messagebox.showwarning(t("title"), t("free_need_cookies"))
+            return False
+        dll = self._dll()
+        if dll is None:
+            return False
+        stop_dir = Path(tempfile.mkdtemp(prefix="steam_idle_cards_"))
+        s = self.settings
+
+        def fetch():
+            return card_farming.fetch_card_games(session, steamid)
+
+        def start(game: "card_farming.CardGame"):
+            if not self.slot_pool.try_acquire(game.appid, "cards"):
+                return None
+            try:
+                return Job(Game(game.appid, game.name), 0.0, False, dll, stop_dir,
+                           lambda job, line: None, steam_path=s.steam_path)
+            except OSError as exc:
+                self.slot_pool.release(game.appid)
+                self.log(t("cards_start_failed", name=game.name, error=exc))
+                return None
+
+        def release(game: "card_farming.CardGame") -> None:
+            self.slot_pool.release(game.appid)
+
+        def on_event(kind: str, *args) -> None:
+            if kind == card_farming.EV_ROUND:
+                todo = args[0]
+                self.log(t("cards_round", games=len(todo), drops=sum(g.drops for g in todo)))
+            elif kind == card_farming.EV_STARTED:
+                self.log(t("cards_started_one", name=args[0].name, drops=args[0].drops))
+            elif kind == card_farming.EV_FINISHED:
+                self.log(t("cards_finished_one", name=args[0].name))
+            elif kind == card_farming.EV_AUTH:
+                self.log(t("cards_auth"))
+            elif kind == card_farming.EV_ERROR:
+                self.log(t("cards_error", error=args[0]))
+            elif kind == card_farming.EV_DONE:
+                self.log(t("cards_all_done"))
+            elif kind == card_farming.EV_ENDED:
+                def ended() -> None:
+                    self.card_farmer = None
+                    self._card_ui_refresh()
+                self.events.put(("call", ended))
+                return
+            self.events.put(("call", self._card_ui_refresh))
+
+        self.card_farmer = card_farming.CardFarmer(
+            fetch, start, release, on_event, max_parallel=s.cards_parallel,
+            check_minutes=s.cards_check_minutes, excluded=s.excluded)
+        self.card_farmer.start()
+        self._append(t("cards_on", n=s.cards_parallel, minutes=s.cards_check_minutes))
+        return True
+
+    def _stop_card_farming(self) -> None:
+        if getattr(self, "card_farmer", None) is not None:
+            self.card_farmer.stop()
+            self._append(self.t("cards_stopping"))
+
+    def _card_ui_refresh(self) -> None:
+        hook = getattr(self, "_card_ui_hook", None)
+        if hook is not None:
+            try:
+                hook()
+            except tk.TclError:
+                self._card_ui_hook = None
+
+    def _open_card_farming(self) -> None:
+        """Window: games with card drops left, settings, Start/Stop farming."""
+        t = self.t
+        session, steamid = self._card_session()
+        if session is None or steamid is None:
+            messagebox.showwarning(t("title"), t("free_need_cookies"))
+            return
+        old = getattr(self, "_card_win", None)
+        if old is not None:
+            try:
+                old.lift()
+                return
+            except tk.TclError:
+                pass
+        win = tk.Toplevel(self.root)
+        self._card_win = win
+        win.title(t("cards_title"))
+        win.geometry("820x560")
+        win.transient(self.root)
+        frame = ttk.Frame(win, padding=10)
+        frame.pack(fill="both", expand=True)
+        ttk.Label(frame, text=t("cards_hint"), style="Muted.TLabel", wraplength=780,
+                  justify="left").pack(anchor="w", pady=(0, 6))
+        opts = ttk.Frame(frame)
+        opts.pack(fill="x", pady=(0, 6))
+        par = tk.StringVar(value=str(self.settings.cards_parallel))
+        mins = tk.StringVar(value=str(self.settings.cards_check_minutes))
+        ttk.Label(opts, text=t("cards_parallel")).pack(side="left")
+        ttk.Spinbox(opts, from_=1, to=32, increment=1, width=5, textvariable=par).pack(side="left", padx=(4, 14))
+        ttk.Label(opts, text=t("cards_check_minutes")).pack(side="left")
+        ttk.Spinbox(opts, from_=card_farming.MIN_CHECK_MINUTES, to=card_farming.MAX_CHECK_MINUTES, increment=5,
+                    width=5, textvariable=mins).pack(side="left", padx=(4, 0))
+        cols = ("name", "appid", "drops", "hours", "state")
+        tree = ttk.Treeview(frame, columns=cols, show="headings", selectmode="none")
+        for col, width in zip(cols, (380, 90, 90, 90, 120)):
+            tree.heading(col, text=t(f"cards_col_{col}"))
+            tree.column(col, width=width, anchor="w" if col == "name" else "center")
+        tree.pack(fill="both", expand=True)
+        status = tk.StringVar(value="")
+        ttk.Label(frame, textvariable=status, style="Muted.TLabel").pack(anchor="w", pady=(6, 0))
+        buttons = ttk.Frame(frame)
+        buttons.pack(fill="x", pady=(6, 0))
+        state: dict = {"games": [], "busy": False}
+
+        def fill() -> None:
+            farmer = getattr(self, "card_farmer", None)
+            games = farmer.todo if farmer is not None and farmer.rounds > 0 else state["games"]
+            running = farmer.running_appids() if farmer is not None else set()
+            tree.delete(*tree.get_children())
+            for g in card_farming.with_drops(games, self.settings.excluded):
+                tree.insert("", "end", iid=str(g.appid), values=(
+                    g.name, g.appid, g.drops, f"{g.hours:g}",
+                    t("cards_state_running") if g.appid in running else ""))
+            left = card_farming.with_drops(games, self.settings.excluded)
+            if state["busy"]:
+                status.set(t("cards_loading"))
+            elif farmer is not None:
+                status.set(t("cards_status_running", running=len(running), games=len(left),
+                             drops=sum(g.drops for g in left)))
+            else:
+                status.set(t("cards_status_idle", games=len(left), drops=sum(g.drops for g in left)))
+            btn_start.state(["disabled"] if farmer is not None else ["!disabled"])
+            btn_stop.state(["!disabled"] if farmer is not None and not farmer.stopping else ["disabled"])
+
+        def load() -> None:
+            state["busy"] = True
+            fill()
+
+            def work() -> None:
+                try:
+                    games = card_farming.fetch_card_games(session, steamid)
+                    err = None if games is not None else t("cards_auth")
+                except Exception as exc:  # shown in the window
+                    games, err = None, str(exc)
+
+                def done() -> None:
+                    state["busy"] = False
+                    if not win.winfo_exists():
+                        return
+                    if games is None:
+                        fill()
+                        status.set(t("cards_error", error=err))
+                        return
+                    state["games"] = games
+                    fill()
+                self.events.put(("call", done))
+            threading.Thread(target=work, daemon=True).start()
+
+        def start() -> None:
+            s = self.settings
+            s.cards_parallel = max(1, min(32, int(par.get()) if par.get().strip().isdigit() else s.cards_parallel))
+            s.cards_check_minutes = card_farming.normalize_check_minutes(mins.get())
+            mins.set(str(s.cards_check_minutes))
+            try:
+                save_settings(s)
+            except OSError:
+                pass
+            if self._start_card_farming():
+                fill()
+
+        def stop() -> None:
+            self._stop_card_farming()
+            fill()
+
+        def close() -> None:
+            self._card_ui_hook = None
+            self._card_win = None
+            win.destroy()
+
+        btn_start = ttk.Button(buttons, text=t("cards_start"), style="Accent.TButton", command=start)
+        btn_start.pack(side="left")
+        btn_stop = ttk.Button(buttons, text=t("cards_stop"), command=stop)
+        btn_stop.pack(side="left", padx=(6, 0))
+        ttk.Button(buttons, text=t("lic_reload"), command=load).pack(side="left", padx=(6, 0))
+        ttk.Button(buttons, text=t("free_skipped_close"), command=close).pack(side="right")
+        win.protocol("WM_DELETE_WINDOW", close)
+        self._card_ui_hook = lambda: fill() if win.winfo_exists() else None
+        load()
+
+    # -- Redeem many keys (G) -------------------------------------------------
+    # -- Installation and disk space (H) ---------------------------------------
+    def _open_storage(self) -> None:
+        """Window: library folders, installed apps by size, leftovers that can go to the recycle bin."""
+        from .library import find_steam_folder
+        t = self.t
+        steam = find_steam_folder(self.settings.steam_path)
+        if steam is None:
+            messagebox.showwarning(t("title"), t("storage_no_steam"))
+            return
+        win = tk.Toplevel(self.root)
+        win.title(t("storage_title"))
+        win.geometry("940x680")
+        win.transient(self.root)
+        frame = ttk.Frame(win, padding=10)
+        frame.pack(fill="both", expand=True)
+        ttk.Label(frame, text=t("storage_hint"), style="Muted.TLabel", wraplength=900,
+                  justify="left").pack(anchor="w", pady=(0, 6))
+        folders_var = tk.StringVar(value=t("storage_loading"))
+        ttk.Label(frame, textvariable=folders_var, justify="left").pack(anchor="w", pady=(0, 6))
+        nb = ttk.Notebook(frame)
+        nb.pack(fill="both", expand=True)
+        apps_tab, left_tab = ttk.Frame(nb, padding=4), ttk.Frame(nb, padding=4)
+        nb.add(apps_tab, text=t("storage_tab_apps"))
+        nb.add(left_tab, text=t("storage_tab_leftovers"))
+        app_cols = ("name", "size", "folder", "played", "updated")
+        apps_tree = ttk.Treeview(apps_tab, columns=app_cols, show="headings", selectmode="browse")
+        for col, width in zip(app_cols, (380, 100, 200, 100, 100)):
+            apps_tree.heading(col, text=t(f"storage_col_{col}"))
+            apps_tree.column(col, width=width, anchor="w" if col in ("name", "folder") else "center")
+        apps_tree.pack(fill="both", expand=True)
+        left_cols = ("kind", "appid", "size", "path")
+        left_tree = ttk.Treeview(left_tab, columns=left_cols, show="headings", selectmode="extended")
+        for col, width in zip(left_cols, (170, 90, 100, 500)):
+            left_tree.heading(col, text=t(f"storage_col_{col}"))
+            left_tree.column(col, width=width, anchor="w" if col in ("kind", "path") else "center")
+        left_tree.pack(fill="both", expand=True)
+        status = tk.StringVar(value="")
+        ttk.Label(frame, textvariable=status, style="Muted.TLabel", wraplength=900,
+                  justify="left").pack(anchor="w", pady=(6, 0))
+        buttons = ttk.Frame(frame)
+        buttons.pack(fill="x", pady=(6, 0))
+        state: dict = {"report": None, "busy": False}
+
+        def fill(report: "storage.StorageReport") -> None:
+            if not win.winfo_exists():
+                return
+            state["report"], state["busy"] = report, False
+            lines = [t("storage_folder_line", path=str(f.path), apps=len(f.apps), size=storage.human_size(f.apps_size),
+                       free=storage.human_size(f.free), total=storage.human_size(f.total)) for f in report.folders]
+            folders_var.set("\n".join(lines) or t("storage_no_steam"))
+            apps_tree.delete(*apps_tree.get_children())
+            names = {}
+            for app in report.apps:
+                names[app.appid] = app.name
+                apps_tree.insert("", "end", iid=f"{app.library}|{app.appid}",
+                                 values=(app.name, storage.human_size(app.size), str(app.library),
+                                         storage.format_time(app.last_played), storage.format_time(app.last_updated)))
+            left_tree.delete(*left_tree.get_children())
+            for i, item in enumerate(report.leftovers):
+                left_tree.insert("", "end", iid=str(i),
+                                 values=(t(f"storage_kind_{item.kind}"), item.appid, storage.human_size(item.size),
+                                         str(item.path)))
+            status.set(t("storage_summary", apps=len(report.apps), size=storage.human_size(
+                sum(a.size for a in report.apps)), left=len(report.leftovers),
+                left_size=storage.human_size(report.leftover_size)))
+            btn_reload.state(["!disabled"])
+
+        def load() -> None:
+            if state["busy"]:
+                return
+            state["busy"] = True
+            btn_reload.state(["disabled"])
+            status.set(t("storage_loading"))
+
+            def work() -> None:
+                report = storage.scan(steam)
+                self.events.put(("call", lambda: fill(report)))
+            threading.Thread(target=work, daemon=True).start()
+
+        def trash_selected() -> None:
+            report = state["report"]
+            if report is None or state["busy"]:
+                return
+            picked = [report.leftovers[int(i)] for i in left_tree.selection()]
+            picked = [p for p in picked if storage.is_safe_leftover(p.path, p.library)]
+            if not picked:
+                status.set(t("storage_pick_first"))
+                return
+            total = storage.human_size(sum(p.size for p in picked))
+            if not messagebox.askyesno(t("storage_title"), t("storage_confirm", n=len(picked), size=total), parent=win):
+                return
+            state["busy"] = True
+            status.set(t("storage_trashing"))
+
+            def work() -> None:
+                ok = 0
+                for item in picked:
+                    done, detail = storage.move_to_trash(item.path)
+                    ok += int(done)
+                    self.log(t("storage_trashed_log", path=str(item.path), size=storage.human_size(item.size))
+                             if done else t("storage_trash_failed", path=str(item.path), detail=detail))
+                report2 = storage.scan(steam)
+
+                def after() -> None:
+                    fill(report2)
+                    status.set(t("storage_trashed", ok=ok, n=len(picked), size=total))
+                self.events.put(("call", after))
+            threading.Thread(target=work, daemon=True).start()
+
+        def uninstall() -> None:
+            sel = apps_tree.selection()
+            if sel:
+                webbrowser.open(f"steam://uninstall/{sel[0].rsplit('|', 1)[1]}")
+
+        def open_folder() -> None:
+            report = state["report"]
+            sel = apps_tree.selection()
+            if report is None or not sel:
+                return
+            lib, appid = sel[0].rsplit("|", 1)
+            for app in report.apps:
+                if str(app.library) == lib and str(app.appid) == appid:
+                    self._open_path(app.path if app.path.exists() else app.library)
+
+        btn_reload = ttk.Button(buttons, text=t("storage_reload"), command=load)
+        btn_reload.pack(side="left")
+        ttk.Button(buttons, text=t("storage_trash_btn"), style="Accent.TButton",
+                   command=trash_selected).pack(side="left", padx=(6, 0))
+        ttk.Button(buttons, text=t("storage_uninstall_btn"), command=uninstall).pack(side="left", padx=(6, 0))
+        ttk.Button(buttons, text=t("storage_open_btn"), command=open_folder).pack(side="left", padx=(6, 0))
+        ttk.Button(buttons, text=t("free_skipped_close"), command=win.destroy).pack(side="right")
+        load()
+
+    def _open_path(self, path: Path) -> None:
+        try:
+            if sys.platform.startswith("win"):
+                os.startfile(str(path))  # type: ignore[attr-defined]
+            elif sys.platform == "darwin":
+                subprocess.Popen(["open", str(path)])
+            else:
+                subprocess.Popen(["xdg-open", str(path)])
+        except OSError:
+            pass
+
+    # -- Wishlist and deal alarm (E) -------------------------------------------
+    def _wishlist_steam_id(self) -> str:
+        from .library import detect_local_steam_id, find_steam_folder
+        sid = self.settings.steam_id.strip()
+        if sid.isdigit():
+            return sid
+        try:
+            return detect_local_steam_id(find_steam_folder(self.settings.steam_path))
+        except Exception:  # noqa: BLE001
+            return ""
+
+    def _maybe_run_wishlist_check(self) -> None:
+        s = self.settings
+        if s.wishlist_check_hours <= 0 or getattr(self, "_wishlist_busy", False):
+            return
+        last = getattr(self, "_wishlist_last_check", None)
+        if last is None:
+            last = self._wishlist_last_check = wishlist.load_last_check(cfg.DATA_DIR / wishlist.ALERTS_FILE)
+        if wishlist.is_due(last, s.wishlist_check_hours):
+            self._run_wishlist_check(manual=False)
+
+    def _run_wishlist_check(self, manual: bool = False, on_done=None) -> None:
+        """Reads wishlist + prices in the background, logs new deals; ``on_done(items, deals, error)`` in the UI."""
+        if getattr(self, "_wishlist_busy", False):
+            return
+        s = self.settings
+        sid = self._wishlist_steam_id()
+        t = self.t
+        if not sid:
+            if on_done:
+                on_done([], [], t("wish_no_steamid"))
+            return
+        self._wishlist_busy = True
+        country = s.wishlist_country or wishlist.default_country()
+        language = "german" if self.t.language == "de" else "english"
+        min_discount, max_price = s.wishlist_min_discount, s.wishlist_max_price
+        alerts_path = cfg.DATA_DIR / wishlist.ALERTS_FILE
+
+        def work() -> None:
+            items: list = []
+            deals: list = []
+            error = ""
+            now = time.time()
+            wish = wishlist.fetch_wishlist(sid, s.api_key)
+            if wish is None:
+                error = t("wish_error")
+            elif not wish:
+                error = t("wish_empty")
+            else:
+                prices = wishlist.fetch_prices([w.appid for w in wish], country, language)
+                items = wishlist.sort_items(wishlist.merge(wish, prices))
+                reported = wishlist.load_alerts(alerts_path)
+                deals, updated = wishlist.new_deals(items, reported, min_discount, max_price)
+                try:
+                    wishlist.save_alerts(alerts_path, updated, now)
+                except OSError:
+                    pass
+            self._wishlist_last_check = now
+
+            def done() -> None:
+                self._wishlist_busy = False
+                if items:
+                    on_sale = sum(1 for i in items if i.on_sale)
+                    self._append(t("wish_checked", total=len(items), sale=on_sale, new=len(deals)), component="wishlist")
+                for d in deals[:25]:
+                    self._append(t("wish_deal", name=d.display_name, pct=d.discount_pct, price=d.price_text,
+                                   was=d.original_text or "–"), level=LVL_WARN, component="wishlist")
+                if error and manual:
+                    self._append(error, component="wishlist")
+                if on_done:
+                    on_done(items, deals, error)
+            self.events.put(("call", done))
+
+        threading.Thread(target=work, daemon=True).start()
+
+    def _open_wishlist(self) -> None:
+        """Window: wishlist with current prices, deal alarm settings and a check button."""
+        t = self.t
+        old = getattr(self, "_wish_win", None)
+        if old is not None:
+            try:
+                old.lift()
+                return
+            except tk.TclError:
+                pass
+        s = self.settings
+        win = tk.Toplevel(self.root)
+        self._wish_win = win
+        win.title(t("wish_title"))
+        win.geometry("900x620")
+        win.transient(self.root)
+        frame = ttk.Frame(win, padding=10)
+        frame.pack(fill="both", expand=True)
+        ttk.Label(frame, text=t("wish_hint"), style="Muted.TLabel", wraplength=860,
+                  justify="left").pack(anchor="w", pady=(0, 6))
+        opts = ttk.Frame(frame)
+        opts.pack(fill="x", pady=(0, 6))
+        v_hours = tk.StringVar(value=str(s.wishlist_check_hours))
+        v_disc = tk.StringVar(value=str(s.wishlist_min_discount))
+        v_price = tk.StringVar(value=(f"{s.wishlist_max_price:g}" if s.wishlist_max_price else "0"))
+        v_cc = tk.StringVar(value=s.wishlist_country)
+        ttk.Label(opts, text=t("wish_every")).pack(side="left")
+        ttk.Spinbox(opts, from_=0, to=wishlist.HOURS_MAX, width=5, textvariable=v_hours).pack(side="left", padx=(4, 2))
+        ttk.Label(opts, text=t("wish_hours_off")).pack(side="left", padx=(0, 12))
+        ttk.Label(opts, text=t("wish_min_discount")).pack(side="left")
+        ttk.Spinbox(opts, from_=0, to=100, increment=5, width=5, textvariable=v_disc).pack(side="left", padx=(4, 12))
+        ttk.Label(opts, text=t("wish_max_price")).pack(side="left")
+        ttk.Entry(opts, textvariable=v_price, width=7).pack(side="left", padx=(4, 12))
+        ttk.Label(opts, text=t("wish_country")).pack(side="left")
+        ttk.Entry(opts, textvariable=v_cc, width=4).pack(side="left", padx=(4, 0))
+        ttk.Label(opts, text=f"({wishlist.default_country()})", style="Muted.TLabel").pack(side="left", padx=(4, 0))
+        cols = ("name", "price", "was", "discount", "ends")
+        tree = ttk.Treeview(frame, columns=cols, show="headings", selectmode="browse")
+        for col, width in zip(cols, (420, 100, 100, 80, 150)):
+            tree.heading(col, text=t(f"wish_col_{col}"))
+            tree.column(col, width=width, anchor="w" if col == "name" else "center")
+        tree.tag_configure("deal", foreground=GREEN)
+        tree.pack(fill="both", expand=True)
+        status = tk.StringVar(value=t("wish_press_check"))
+        ttk.Label(frame, textvariable=status, style="Muted.TLabel", wraplength=860,
+                  justify="left").pack(anchor="w", pady=(6, 0))
+        buttons = ttk.Frame(frame)
+        buttons.pack(fill="x", pady=(6, 0))
+        urls: dict[str, str] = {}
+
+        def save_opts() -> None:
+            s.wishlist_check_hours = wishlist.normalize_hours(v_hours.get())
+            s.wishlist_min_discount = wishlist.normalize_discount(v_disc.get())
+            s.wishlist_max_price = wishlist.normalize_price(v_price.get())
+            s.wishlist_country = wishlist.normalize_country(v_cc.get())
+            v_cc.set(s.wishlist_country)
+            try:
+                save_settings(s)
+            except OSError:
+                pass
+
+        def fill(items, deals, error) -> None:
+            if not win.winfo_exists():
+                return
+            btn_check.state(["!disabled"])
+            tree.delete(*tree.get_children())
+            urls.clear()
+            for item in items:
+                iid = str(item.appid)
+                urls[iid] = item.url
+                ends = time.strftime("%d.%m. %H:%M", time.localtime(item.discount_end)) if item.discount_end else ""
+                deal = wishlist.is_deal(item, s.wishlist_min_discount, s.wishlist_max_price)
+                tree.insert("", "end", iid=iid, tags=("deal",) if deal else (),
+                            values=(item.display_name, item.price_text,
+                                    item.original_text if item.on_sale else "",
+                                    f"-{item.discount_pct} %" if item.on_sale else "", ends))
+            if error:
+                status.set(error)
+            else:
+                status.set(t("wish_checked", total=len(items), sale=sum(1 for i in items if i.on_sale), new=len(deals)))
+
+        def check() -> None:
+            save_opts()
+            btn_check.state(["disabled"])
+            status.set(t("wish_loading"))
+            self._run_wishlist_check(manual=True, on_done=fill)
+
+        def open_store(_event=None) -> None:
+            sel = tree.selection()
+            if sel and sel[0] in urls:
+                webbrowser.open(urls[sel[0]])
+
+        def close() -> None:
+            save_opts()
+            self._wish_win = None
+            win.destroy()
+
+        btn_check = ttk.Button(buttons, text=t("wish_check_now"), style="Accent.TButton", command=check)
+        btn_check.pack(side="left")
+        ttk.Button(buttons, text=t("wish_open_store"), command=open_store).pack(side="left", padx=(6, 0))
+        ttk.Button(buttons, text=t("free_skipped_close"), command=close).pack(side="right")
+        tree.bind("<Double-1>", open_store)
+        win.protocol("WM_DELETE_WINDOW", close)
+
+    def _open_key_redeem(self) -> None:
+        """Window: paste text, every Steam key in it is redeemed one after another."""
+        t = self.t
+        self._sync_free_vars_to_settings()
+        s = self.settings
+        session = SteamWebSession(s.free_sessionid, s.free_steam_login_secure)
+        if not session.is_configured:
+            messagebox.showwarning(t("title"), t("free_need_cookies"))
+            return
+        old = getattr(self, "_keys_win", None)
+        if old is not None:
+            try:
+                old.lift()
+                return
+            except tk.TclError:
+                pass
+        win = tk.Toplevel(self.root)
+        self._keys_win = win
+        win.title(t("keys_title"))
+        win.geometry("820x600")
+        win.transient(self.root)
+        frame = ttk.Frame(win, padding=10)
+        frame.pack(fill="both", expand=True)
+        ttk.Label(frame, text=t("keys_hint"), style="Muted.TLabel", wraplength=780,
+                  justify="left").pack(anchor="w", pady=(0, 6))
+        text = tk.Text(frame, height=7, wrap="word", bg=CARD, fg=TEXT, insertbackground=TEXT,
+                       bd=0, highlightthickness=0, padx=8, pady=6)
+        text.pack(fill="x")
+        found = tk.StringVar(value=t("keys_found", n=0))
+        ttk.Label(frame, textvariable=found, style="Muted.TLabel").pack(anchor="w", pady=(4, 6))
+        cols = ("key", "state", "title")
+        tree = ttk.Treeview(frame, columns=cols, show="headings", selectmode="none")
+        for col, width in zip(cols, (210, 170, 400)):
+            tree.heading(col, text=t(f"keys_col_{col}"))
+            tree.column(col, width=width, anchor="w")
+        tree.pack(fill="both", expand=True)
+        status = tk.StringVar(value="")
+        ttk.Label(frame, textvariable=status, style="Muted.TLabel", wraplength=780,
+                  justify="left").pack(anchor="w", pady=(6, 0))
+        buttons = ttk.Frame(frame)
+        buttons.pack(fill="x", pady=(6, 0))
+        state: dict = {"busy": False, "stop": False}
+
+        def keys_now() -> list[str]:
+            return key_redeem.extract_keys(text.get("1.0", "end"))
+
+        def refresh_found(*_args) -> None:
+            found.set(t("keys_found", n=len(keys_now())))
+
+        def show(result: "key_redeem.RedeemResult") -> None:
+            label = t(f"keys_state_{result.state}")
+            title = result.title or result.detail
+            iid = result.key
+            if tree.exists(iid):
+                tree.item(iid, values=(result.key, label, title))
+            else:
+                tree.insert("", "end", iid=iid, values=(result.key, label, title))
+
+        def start() -> None:
+            keys = keys_now()
+            if not keys or state["busy"]:
+                return
+            if not messagebox.askyesno(t("keys_title"), t("keys_confirm", n=len(keys)), parent=win):
+                return
+            state["busy"], state["stop"] = True, False
+            tree.delete(*tree.get_children())
+            for key in keys:
+                show(key_redeem.RedeemResult(key, key_redeem.STATE_WAITING))
+            btn_start.state(["disabled"])
+            btn_stop.state(["!disabled"])
+            status.set(t("keys_running"))
+
+            def work() -> None:
+                def on_result(result) -> None:
+                    self.events.put(("call", lambda r=result: show(r) if win.winfo_exists() else None))
+                    if result.state != key_redeem.STATE_WAITING:
+                        self.log(f"Key {key_redeem.mask(result.key)}: {result.state} {result.title or result.detail}")
+
+                results = key_redeem.redeem_all(keys, lambda k: key_redeem.redeem_key(k, session),
+                                                on_result=on_result, should_stop=lambda: state["stop"])
+                try:
+                    key_redeem.append_history(cfg.DATA_DIR, results)
+                except OSError:
+                    pass
+
+                def done() -> None:
+                    state["busy"] = False
+                    if not win.winfo_exists():
+                        return
+                    counts = key_redeem.summary(results)
+                    msg = t("keys_done", ok=counts.get(key_redeem.STATE_REDEEMED, 0),
+                            owned=counts.get(key_redeem.STATE_OWNED, 0),
+                            waiting=counts.get(key_redeem.STATE_WAITING, 0))
+                    if counts.get(key_redeem.STATE_RATE_LIMIT):
+                        msg += " " + t("keys_rate_limited")
+                    if counts.get(key_redeem.STATE_AUTH):
+                        msg += " " + t("free_need_cookies")
+                    status.set(msg)
+                    btn_start.state(["!disabled"])
+                    btn_stop.state(["disabled"])
+                self.events.put(("call", done))
+            threading.Thread(target=work, daemon=True).start()
+
+        def stop() -> None:
+            state["stop"] = True
+            btn_stop.state(["disabled"])
+
+        def close() -> None:
+            state["stop"] = True
+            self._keys_win = None
+            win.destroy()
+
+        btn_start = ttk.Button(buttons, text=t("keys_start"), style="Accent.TButton", command=start)
+        btn_start.pack(side="left")
+        btn_stop = ttk.Button(buttons, text=t("cards_stop"), command=stop)
+        btn_stop.pack(side="left", padx=(6, 0))
+        btn_stop.state(["disabled"])
+        ttk.Button(buttons, text=t("free_skipped_close"), command=close).pack(side="right")
+        text.bind("<KeyRelease>", refresh_found)
+        text.bind("<<Paste>>", lambda e: win.after(50, refresh_found))
+        win.protocol("WM_DELETE_WINDOW", close)
+        text.focus_set()
 
     # -- Clean up free licenses (#14) ----------------------------------------
     def _open_license_cleanup(self) -> None:
@@ -5964,6 +6703,8 @@ class App:
         if getattr(self, "_closing", False):
             return
         self._login_stop.set()
+        if getattr(self, "card_farmer", None) is not None:
+            self.card_farmer.stop()
         any_active = (self.playtime_scheduler is not None or self.ach_scheduler is not None
                       or self.pipeline_active or self._free_scan_active)
         if any_active:
@@ -6016,6 +6757,9 @@ class App:
         s.steam_id = self.vars["steam_id"].get().strip()
         s.excluded = parse_excluded(self.vars["excluded"].get())
         s.watch_for_new_games = bool(self.vars["watch_for_new_games"].get())
+        s.pause_when_playing = bool(self.vars["pause_when_playing"].get())
+        s.pause_ignore = play_detect.parse_ignore_list(self.vars["pause_ignore"].get())
+        s.steam_library = self._steam_library_mode()
         try:
             s.auto_refresh_minutes = max(0, min(int(str(self.vars["auto_refresh_minutes"].get()).strip()), 1440))
         except (KeyError, ValueError):

@@ -6,12 +6,12 @@ Both programs (Python/Tkinter and Flutter/Dart) serve the same page and the same
 
 ## Turning it on
 
-Settings → *Phone remote* → *Turn on*. The PC shows a QR code, an 8-character pairing code (`K7QM-3XRP`) and its addresses. Default port `8765` (allowed 1024–65535). Config keys in `config.json`: `remote_enabled` (default `false`), `remote_port`, `remote_token`, and since 3.1.4 `remote_tls` (default `true`), `remote_cert_renew` (`never` | `start` | `interval`, default `start`), `remote_cert_every` (1–999, default 30), `remote_cert_unit` (`days` | `weeks`) and `remote_pair_secret`.
+Settings → *Phone remote* → *Turn on*. The PC shows a QR code, an 8-character pairing code (`K7QM-3XRP`) and its addresses. Default port `8765` (allowed 1024–65535). Config keys in `config.json`: `remote_enabled` (default `false`), `remote_port`, `remote_token`, and since 3.2.1 `remote_tls` (default `true`), `remote_cert_renew` (`never` | `start` | `interval`, default `start`), `remote_cert_every` (1–999, default 30), `remote_cert_unit` (`days` | `weeks`) and `remote_pair_secret`.
 
 ## Pairing (QR code / link)
 
 ```
-https://<ip>:<port>/?t=<CODE>&fp=<FINGERPRINT>&s=<SECRET>     (encrypted, default since 3.1.4)
+https://<ip>:<port>/?t=<CODE>&fp=<FINGERPRINT>&s=<SECRET>     (encrypted, default since 3.2.1)
 http://<ip>:<port>/?t=<CODE>                                  (encryption turned off)
 ```
 
@@ -23,7 +23,7 @@ http://<ip>:<port>/?t=<CODE>                                  (encryption turned
 
 ## Transport and security
 
-- **HTTPS** (TLS 1.2 or newer) on all IPv4 interfaces since 3.1.4. The PC makes its own certificate (ECDSA P-256, valid 10 years, CN `Steam Idle Automation`) and stores it next to `config.json` as `remote_tls_cert.pem`, `remote_tls_key.pem` and `remote_tls.json` (`created`, `fingerprint`). Both programs use the same files. With `remote_tls` off it is plain HTTP as before.
+- **HTTPS** (TLS 1.2 or newer) on all IPv4 interfaces since 3.2.1. The PC makes its own certificate (ECDSA P-256, valid 10 years, CN `Steam Idle Automation`) and stores it next to `config.json` as `remote_tls_cert.pem`, `remote_tls_key.pem` and `remote_tls.json` (`created`, `fingerprint`). Both programs use the same files. With `remote_tls` off it is plain HTTP as before.
 - **Pinning:** no certificate authority is involved. The phone app compares the SHA-256 of the certificate it gets with the fingerprint from the QR code and refuses everything else, so nobody in between can read or change the traffic or pretend to be the PC. A browser shows a one-time warning per certificate (self-made); that is expected.
 - `ping` reports `"tls": true` and the capability `tls` when the connection is encrypted.
 - On the road use **Tailscale** (WireGuard, encrypted) instead of opening a port to the internet. Tailscale addresses (`100.64.0.0/10`) are labelled on the PC.
@@ -52,7 +52,7 @@ Errors: `{"error": "…"}` with `400`, `401` (wrong code), `404`, `413`, `429`, 
 ### `GET /api/v1/ping`
 
 ```json
-{"app": "python", "version": "3.1.4", "api": 1, "name": "GAMING-PC", "tls": true,
+{"app": "python", "version": "3.2.1", "api": 1, "name": "GAMING-PC", "tls": true,
  "capabilities": ["status", "games", "log", "events", "tls", "action:playtime_start", "…"]}
 ```
 

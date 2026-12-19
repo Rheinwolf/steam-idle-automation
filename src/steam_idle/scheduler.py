@@ -12,7 +12,7 @@ import sys
 import tempfile
 import threading
 import time
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Callable, Iterable, Mapping, Optional
 
@@ -552,6 +552,8 @@ class Scheduler:
         self.finished = 0
         self._stop = threading.Event()
         self._wake = threading.Event()
+        self._paused = threading.Event()  # #16: you play yourself -> no workers
+        self._requeue: set[int] = set()   # appids stopped by pause(), back into the queue when reaped
         self._lock = threading.Lock()
         self._stop_dir = Path(tempfile.mkdtemp(prefix="steam_idle_"))
         self._thread = threading.Thread(target=self._loop, daemon=True)
@@ -589,6 +591,38 @@ class Scheduler:
                 pass
         self._reap()
         self._flush_cleanup(force=True)
+        self._notify()
+
+    # -- pause while you play yourself (#16) ---------------------------------
+    @property
+    def is_paused(self) -> bool:
+        return self._paused.is_set()
+
+    def pause(self) -> int:
+        """Stop every running worker and start nothing new until :meth:`resume`.
+
+        The stopped games go back to the front of the queue with the time they
+        already ran credited. Returns how many workers were asked to stop.
+        """
+        if self._paused.is_set():
+            return 0
+        self._paused.set()
+        with self._lock:
+            jobs = list(self.jobs)
+            self._requeue.update(j.game.appid for j in jobs)
+        for job in jobs:
+            job.request_stop()
+        dlog_info("sched", f"Scheduler paused mode={self.mode} stopping={len(jobs)}")
+        self._wake.set()
+        self._notify()
+        return len(jobs)
+
+    def resume(self) -> None:
+        if not self._paused.is_set():
+            return
+        self._paused.clear()
+        dlog_info("sched", f"Scheduler resumed mode={self.mode} pending={len(self.pending)}")
+        self._wake.set()
         self._notify()
 
     @property
@@ -825,6 +859,17 @@ class Scheduler:
                 if job.achievements is not None:
                     self.unlocked += job.achievements[0]
                     detail = f"{job.achievements[0]}/{job.achievements[1]}"
+                if job.game.appid in self._requeue and job.final_status != "finished" and not self._stop.is_set():
+                    self._requeue.discard(job.game.appid)
+                    game = job.game
+                    if self.mode == MODE_IDLE and job.state != "starting":
+                        game = replace(game, playtime_minutes=game.playtime_minutes + int(job.elapsed() // 60))
+                    self.pending.insert(0, game)
+                    dlog_debug("sched", f"requeued paused appid={game.appid} ran={job.elapsed():.0f}s")
+                    if self.on_cleanup is not None:
+                        self._cleanup_queue[job.game.appid] = time.monotonic() + self.cleanup_delay
+                    continue
+                self._requeue.discard(job.game.appid)
                 self.history.append((job.game.name, job.final_status or "error", detail))
                 if job.final_status == "finished":
                     self.finished += 1
@@ -882,6 +927,8 @@ class Scheduler:
                 pass
 
     def _fill(self) -> None:
+        if self._paused.is_set():
+            return
         with self._lock:
             started = False
             idx = 0
@@ -936,7 +983,7 @@ class Scheduler:
             self._reap()
             self._flush_cleanup(force=False)
             self._fill()
-            if not self.pending and not self.jobs:
+            if not self.pending and not self.jobs and not self._paused.is_set():
                 if not self.watch_mode:
                     break
                 if not self._standby_cleanup_flushed and self._cleanup_queue:

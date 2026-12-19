@@ -6,9 +6,32 @@ import 'config_store.dart';
 /// Pure-Dart 64-bit Steamworks library auto-discovery (mirrors Python `steamworks.py`).
 class SteamworksFinder {
   /// Returns the path to a valid 64-bit `steam_api64.dll` (Windows), or `null` if not found.
-  static Future<String?> findDll({String customSteamPath = ''}) async {
+  ///
+  /// #17: when no game ships one, Steam's own `steamclient64.dll` is used instead.
+  /// [mode] `steamclient` skips the search and always uses Steam's own library.
+  static Future<String?> findDll({String customSteamPath = '', String mode = 'auto'}) async {
     if (!Platform.isWindows) return null;
+    if (mode == 'steamclient') return findSteamClient(customSteamPath: customSteamPath);
+    final found = await _findSteamApi(customSteamPath: customSteamPath);
+    return found ?? await findSteamClient(customSteamPath: customSteamPath);
+  }
 
+  /// Steam's own 64-bit client library (`<Steam>\steamclient64.dll`), or null.
+  static Future<String?> findSteamClient({String customSteamPath = ''}) async {
+    for (final s in _steamDirs(customSteamPath)) {
+      final p = '$s\\steamclient64.dll';
+      if (await _isValidPe64Dll(p)) return p;
+    }
+    return null;
+  }
+
+  static List<String> _steamDirs(String customSteamPath) => <String>[
+        if (customSteamPath.isNotEmpty) customSteamPath,
+        r'C:\Program Files (x86)\Steam',
+        r'C:\Program Files\Steam',
+      ];
+
+  static Future<String?> _findSteamApi({String customSteamPath = ''}) async {
     // 1. Check user data folder & app executable folder first
     final directCandidates = <String>[
       '${ConfigStore.defaultDocumentsDir()}\\steam_api64.dll',
@@ -19,11 +42,7 @@ class SteamworksFinder {
     }
 
     // 2. Scan Steam library folders (prefer newest / modern SDK DLLs)
-    final steamDirs = <String>[
-      if (customSteamPath.isNotEmpty) customSteamPath,
-      r'C:\Program Files (x86)\Steam',
-      r'C:\Program Files\Steam',
-    ];
+    final steamDirs = _steamDirs(customSteamPath);
 
     Directory? steamRoot;
     for (final s in steamDirs) {

@@ -74,7 +74,7 @@ Her iki programı telefonunun tarayıcısından yönet – uygulama mağazası, 
 
 - **Dışarıdayken:** PC'ye ve telefona [Tailscale](https://tailscale.com/) kur ve *Tailscale* olarak işaretli adresi (100.x.x.x) kullan.
 - **Güvenlik:** varsayılan olarak kapalı. Her istek eşleştirme kodunu ister, 10 yanlış kod o adresi bir dakika kilitler, *Yeni kod* tüm telefonların bağlantısını keser. Başarımlar yalnızca telefonda onaydan sonra başlar.
-- **Şifreleme (3.1.4'da yeni):** bağlantı, PC'nin kendi oluşturduğu sertifikayla HTTPS üzerinden yapılır; uygulama parmak izini QR koddan denetler, böylece aradaki kimse dinleyemez veya PC gibi davranamaz. *Yeni sertifika*: *asla*, *her açılışta* veya *her X günde/haftada* – eşleşmiş telefonlar kendiliğinden devralır. Tarayıcı her sertifika için bir kez uyarır (kendinden imzalı); bu normal.
+- **Şifreleme (3.2.1'da yeni):** bağlantı, PC'nin kendi oluşturduğu sertifikayla HTTPS üzerinden yapılır; uygulama parmak izini QR koddan denetler, böylece aradaki kimse dinleyemez veya PC gibi davranamaz. *Yeni sertifika*: *asla*, *her açılışta* veya *her X günde/haftada* – eşleşmiş telefonlar kendiliğinden devralır. Tarayıcı her sertifika için bir kez uyarır (kendinden imzalı); bu normal.
 - **Geliştiriciler:** gelecekteki yerel uygulama için API [docs/REMOTE_API.md](../../REMOTE_API.md) dosyasında anlatılıyor.
 
 ### 📱 Android ve iPhone için telefon uygulaması (3.0.8 ile yeni)

@@ -4,14 +4,56 @@
 
 Ambos programas comparten un mismo número de versión y se publican juntos. Una versión que falta aquí no contiene cambios en este programa.
 
-## [3.1.4] – 2026-12-19
+## [3.2.1] – 2026-12-19
 
 ### Seguridad – Control remoto móvil cifrado
 - **HTTPS con certificado propio del PC:** el control remoto móvil ahora va cifrado (TLS). El programa crea su propio certificado al primer inicio; ambos programas lo comparten (`remote_tls_cert.pem` junto a `config.json`).
 - **Pinning:** el código QR lleva la huella del certificado. La app solo acepta ese certificado, así nadie en la misma Wi-Fi puede escuchar ni hacerse pasar por tu PC. *Ajustes → Control remoto móvil* muestra la huella.
 - **Nuevo certificado – tú decides:** *nunca*, *en cada inicio* (predeterminado) o *cada X días/semanas*. Los móviles emparejados adoptan el nuevo solos, protegidos por un secreto del QR – sin volver a escanear.
 - **Navegador:** el control web avisa una vez por certificado (autofirmado); es normal. El cifrado se puede desactivar.
-- **Pruebas:** 11 pruebas nuevas, 295 en total.
+- **Pruebas:** 11 pruebas nuevas, 344 en total.
+
+## [3.2.0] – 2026-12-19
+
+### Añadido – Espacio en disco e instalaciones
+- **Espacio y instalaciones:** un nuevo botón en Ajustes abre una ventana con cada carpeta de biblioteca de Steam (espacio libre y barra de llenado), cada juego instalado por tamaño con la fecha de última partida, y los botones *Abrir carpeta* y *Desinstalar en Steam* (la desinstalación la hace Steam).
+- **Restos:** caché de shaders y archivos del Workshop de juegos que ya no están instalados, además de descargas abandonadas y carpetas temporales, con su tamaño. Los restos marcados solo van a la papelera (Windows, macOS, Linux): nunca se borran para siempre y nunca una carpeta de juego.
+- **Pruebas:** 7 pruebas nuevas (`test_storage.py`), 333 en total.
+
+## [3.1.9] – 2026-12-19
+
+### Añadido – Lista de deseados y alarma de ofertas
+- **Lista de deseados:** un nuevo botón *Lista de deseados …* en la pestaña Free Packages muestra tu lista de deseados de Steam con los precios de hoy, los descuentos y cuándo termina cada oferta, con el mayor descuento primero. Doble clic abre la página de la tienda.
+- **Alarma de ofertas:** elige un descuento mínimo (50 % por defecto) y/o un precio límite y cada cuánto comprobar (horas, 0 = desactivado). Las ofertas nuevas se escriben una vez por precio en el registro; al terminar una oferta el juego se olvida, para avisar de la siguiente (`wishlist_alerts.json`). Funciona sin el inicio de sesión de Free Packages: la lista debe ser pública o hay que introducir una clave Web API.
+- **Pruebas:** 8 pruebas nuevas (`test_wishlist.py`), 326 en total.
+
+## [3.1.8] – 2026-12-19
+
+### Añadido – Canjear muchas claves de Steam a la vez
+- **Canjear claves:** un nuevo botón *Canjear claves …* en la pestaña Free Packages abre una ventana. Pega cualquier texto (correo, página de bundle, lista): la aplicación encuentra cada clave de Steam y las canjea una tras otra en tu cuenta, con unos segundos de pausa, usando el inicio de sesión de Free Packages.
+- Cada clave muestra su resultado (canjeada, ya en propiedad, no válida, ya usada, falta el juego base, bloqueada por región …). Al alcanzar el límite por hora de Steam la aplicación se detiene y el resto queda *en espera*. El historial `keys_redeemed.json` guarda las claves solo recortadas (`ABCDE-*****-*****`).
+- **Pruebas:** 8 pruebas nuevas (`test_key_redeem.py`), 318 en total.
+
+## [3.1.7] – 2026-12-19
+
+### Añadido – La steamclient64.dll propia de Steam
+- **La biblioteca propia de Steam:** además del `steam_api64.dll` de un juego, la aplicación ahora puede hablar con Steam a través del `steamclient64.dll` del propio cliente de Steam (como Steam Achievement Manager). Siempre coincide con tu versión de Steam y no necesita ningún juego instalado.
+- *Automático* (por defecto) sigue usando el `steam_api64.dll` de un juego y solo cambia a la biblioteca de Steam si no encuentra ninguno. *Siempre la de Steam* (Ajustes) la usa siempre.
+- **Pruebas:** 8 pruebas nuevas (`test_steamclient.py`), 310 en total.
+
+## [3.1.6] – 2026-12-19
+
+### Añadido – Pausa cuando juegas tú
+- **Pausa cuando juegas tú:** cada 10 segundos la aplicación mira qué aplicaciones de Steam se están ejecutando (registro de Windows, registry.vdf en Linux). Si se ejecuta un juego que la aplicación no inició, Tiempo de juego, Logros y el farmeo de cromos se pausan: sus juegos se detienen y los interrumpidos vuelven al principio de la cola con el tiempo ya jugado.
+- Unos 20 segundos después de cerrar tu juego, todo sigue solo. Las herramientas que siempre se ejecutan (Wallpaper Engine, SteamVR, redistribuibles, runtimes de Linux) no cuentan; añade más AppID en *No cuenta como jugar*. Activado por defecto, se puede desactivar en Ajustes.
+- **Pruebas:** 8 pruebas nuevas (`test_play_detect.py`), 302 en total.
+
+## [3.1.5] – 2026-12-19
+
+### Añadido – Farmear cromos
+- **Farmear cromos:** un nuevo botón *Cromos* en la vista Tiempo de juego lee tu página de insignias en steamcommunity.com (con el inicio de sesión de la pestaña Free Packages) y muestra cada juego que aún tiene cromos por obtener, primero los que tienen menos.
+- *Empezar a farmear* ejecuta hasta N de esos juegos a la vez (4 por defecto), vuelve a leer la página de insignias cada pocos minutos (20 por defecto), detiene los juegos sin cromos restantes e inicia los siguientes hasta que no quede ninguno. Los juegos excluidos se omiten; el farmeo comparte el límite de 32 juegos de Steam con los demás modos.
+- **Pruebas:** 10 pruebas nuevas (`test_card_farming.py`), 294 en total.
 
 ## [3.1.3] – 2026-12-19
 

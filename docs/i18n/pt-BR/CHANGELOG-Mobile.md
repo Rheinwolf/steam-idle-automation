@@ -4,10 +4,10 @@
 
 O app de celular tem o mesmo número de versão dos programas do PC e é recompilado a cada release. Se uma versão não aparece aqui, ela não traz mudanças no app.
 
-## [3.1.4] – 2026-12-19
+## [3.2.1] – 2026-12-19
 
 ### Segurança – Conexão criptografada
-- **Confere a impressão digital do PC:** com um PC 3.1.4 ou mais novo o app usa HTTPS e só aceita o certificado do QR. PCs antigos continuam funcionando sem criptografia.
+- **Confere a impressão digital do PC:** com um PC 3.2.1 ou mais novo o app usa HTTPS e só aceita o certificado do QR. PCs antigos continuam funcionando sem criptografia.
 - **Novos certificados sem escanear:** quando o PC cria um certificado novo, o app confere uma prova do PC e o adota sozinho, também em segundo plano. Se a prova estiver errada, ele para e pede um novo escaneamento.
 - **Parear digitando:** o app mostra a impressão digital do PC para comparar com a tela do PC. A visão geral mostra 🔒 quando a conexão é criptografada.
 - **Testes:** 3 testes novos (2 contra um servidor Python criptografado real), 21 no total.

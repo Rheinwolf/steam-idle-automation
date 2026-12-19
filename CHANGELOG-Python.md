@@ -4,14 +4,56 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
-## [3.1.4] – 2026-12-19
+## [3.2.1] – 2026-12-19
 
 ### Security – Encrypted phone remote
 - **HTTPS with the PC's own certificate:** the phone remote now runs encrypted (TLS). The program makes its own certificate on first start; both programs share it (`remote_tls_cert.pem` next to `config.json`).
 - **Pinning:** the QR code carries the certificate's fingerprint. The phone app accepts only that certificate, so nobody on the same Wi-Fi can listen in or pretend to be your PC. *Settings → Phone remote* shows the fingerprint.
 - **New certificate – you choose:** *never*, *at every program start* (default) or *every X days/weeks*. Paired phones take the new one over by themselves, secured by a secret from the QR code – no new scan needed.
 - **Browser:** the web remote shows a one-time warning per certificate (self-made, not from an authority); that is expected. Encryption can be switched off.
-- **Tests:** 11 new tests, 295 in total.
+- **Tests:** 11 new tests, 344 in total.
+
+## [3.2.0] – 2026-12-19
+
+### Added – Disk space and installs
+- **Disk space & installs:** a new button in Settings opens a window with every Steam library folder (free space and a fill bar), every installed game by size with last played date, an *Open folder* and an *Uninstall in Steam* button (Steam does the uninstalling).
+- **Leftovers:** shader cache and workshop files of games that are no longer installed, plus abandoned downloads and temp folders, with their sizes. Selected leftovers go to the recycle bin only (Windows Recycle Bin, macOS Trash, Linux trash) – never deleted for good, and never a game folder.
+- **Tests:** 7 new tests (`test_storage.py`), 333 in total.
+
+## [3.1.9] – 2026-12-19
+
+### Added – Wishlist and deal alarm
+- **Wishlist:** a new *Wishlist …* button on the Free Packages tab shows your Steam wishlist with today's prices, discounts and when each sale ends – biggest discount first. Double-click opens the store page.
+- **Deal alarm:** set a minimum discount (default 50 %) and/or a price limit and how often to check (hours, 0 = off). New deals are written to the log once per price; when a sale ends the game is forgotten, so the next sale is reported again (`wishlist_alerts.json`). Works without the Free Packages login – the wishlist must be public, or a Web API key entered.
+- **Tests:** 8 new tests (`test_wishlist.py`), 326 in total.
+
+## [3.1.8] – 2026-12-19
+
+### Added – Redeem many Steam keys at once
+- **Redeem keys:** a new *Redeem keys …* button on the Free Packages tab opens a window. Paste any text (a mail, a bundle page, a list) – the app finds every Steam key in it and redeems them on your account one after another, a few seconds apart, using the Free Packages login.
+- Each key shows its result (redeemed, already owned, invalid, already used, base game missing, region locked …). When Steam's hourly limit is reached the app stops and the rest stay *waiting*. The history file `keys_redeemed.json` keeps keys only shortened (`ABCDE-*****-*****`).
+- **Tests:** 8 new tests (`test_key_redeem.py`), 318 in total.
+
+## [3.1.7] – 2026-12-19
+
+### Added – Steam's own steamclient64.dll
+- **Steam's own library:** besides a game's `steam_api64.dll`, the app can now talk to Steam through the Steam client's own `steamclient64.dll` (like Steam Achievement Manager does). It always matches your Steam version and needs no installed game at all.
+- *Automatic* (default) keeps using a game's `steam_api64.dll` and only switches to Steam's own library when none is found. *Always Steam's own* (Settings) uses it every time.
+- **Tests:** 8 new tests (`test_steamclient.py`), 310 in total.
+
+## [3.1.6] – 2026-12-19
+
+### Added – Pause while you play yourself
+- **Pause while you play yourself:** every 10 seconds the app looks at which Steam apps are running (Windows registry, Linux registry.vdf). When a game runs that this app did not start, Playtime, Achievements and card farming pause – their games stop and the ones cut short go back to the front of the queue with the time they already ran.
+- Once your game has been closed for about 20 seconds, everything goes on by itself. Tools that always run (Wallpaper Engine, SteamVR, redistributables, Linux runtimes) do not count; add more AppIDs under *Not counted as playing*. On by default, can be switched off in Settings.
+- **Tests:** 8 new tests (`test_play_detect.py`), 302 in total.
+
+## [3.1.5] – 2026-12-19
+
+### Added – Farm trading cards
+- **Farm trading cards:** a new button *Trading cards* in the Playtime view reads your badges page on steamcommunity.com (with the login from the Free Packages tab) and lists every game that still has card drops left, fewest drops first.
+- *Start farming* idles up to N of these games at once (default 4), looks at the badges page again every few minutes (default 20), stops games whose drops are used up and starts the next ones until no drops are left. Excluded games are left out; farming shares Steam's 32-game limit with the other modes.
+- **Tests:** 10 new tests (`test_card_farming.py`), 294 in total.
 
 ## [3.1.3] – 2026-12-19
 

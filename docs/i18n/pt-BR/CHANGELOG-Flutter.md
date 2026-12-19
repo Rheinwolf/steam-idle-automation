@@ -4,14 +4,56 @@
 
 Os dois programas compartilham um mesmo número de versão e saem no mesmo release. Uma versão que não aparece aqui não traz mudanças para este programa.
 
-## [3.1.4] – 2026-12-19
+## [3.2.1] – 2026-12-19
 
 ### Segurança – Controle remoto pelo celular criptografado
 - **HTTPS com certificado próprio do PC:** o controle remoto pelo celular agora é criptografado (TLS). O programa cria o próprio certificado na primeira execução; os dois programas o compartilham (`remote_tls_cert.pem` ao lado de `config.json`).
 - **Pinning:** o QR code traz a impressão digital do certificado. O app só aceita esse certificado, então ninguém no mesmo Wi-Fi consegue espionar ou se passar pelo seu PC. *Configurações → Controle remoto pelo celular* mostra a impressão digital.
 - **Novo certificado – você escolhe:** *nunca*, *a cada início* (padrão) ou *a cada X dias/semanas*. Celulares pareados adotam o novo sozinhos, protegidos por um segredo do QR – sem novo escaneamento.
 - **Navegador:** o controle web avisa uma vez por certificado (autoassinado); é esperado. A criptografia pode ser desligada.
-- **Testes:** 8 testes novos, 112 no total.
+- **Testes:** 8 testes novos, 137 no total.
+
+## [3.2.0] – 2026-12-19
+
+### Adicionado – Espaço em disco e instalações
+- **Espaço e instalações:** um novo botão nas Configurações abre uma janela com cada pasta de biblioteca da Steam (espaço livre e barra de ocupação), cada jogo instalado por tamanho com a data da última vez jogado, e os botões *Abrir pasta* e *Desinstalar na Steam* (quem desinstala é a Steam).
+- **Restos:** cache de shaders e arquivos do Workshop de jogos que não estão mais instalados, além de downloads abandonados e pastas temporárias, com o tamanho. Os restos marcados vão só para a lixeira (Windows, macOS, Linux) – nunca apagados de vez e nunca uma pasta de jogo.
+- **Testes:** 5 testes novos (`storage_test.dart`), 129 no total.
+
+## [3.1.9] – 2026-12-19
+
+### Adicionado – Lista de desejos e alarme de ofertas
+- **Lista de desejos:** um novo botão *Lista de desejos …* na aba Free Packages mostra sua lista de desejos da Steam com os preços de hoje, os descontos e quando cada oferta termina – maior desconto primeiro. Clique duplo abre a página da loja.
+- **Alarme de ofertas:** defina um desconto mínimo (padrão 50 %) e/ou um preço limite e de quanto em quanto tempo verificar (horas, 0 = desligado). Novas ofertas vão para o log uma vez por preço; quando uma oferta acaba o jogo é esquecido, para a próxima ser avisada de novo (`wishlist_alerts.json`). Funciona sem o login do Free Packages – a lista precisa ser pública ou uma chave Web API informada.
+- **Testes:** 5 testes novos (`wishlist_test.dart`), 124 no total.
+
+## [3.1.8] – 2026-12-19
+
+### Adicionado – Resgatar muitas chaves Steam de uma vez
+- **Resgatar chaves:** um novo botão *Resgatar chaves …* na aba Free Packages abre uma janela. Cole qualquer texto (e-mail, página de bundle, lista) – o app encontra cada chave Steam e as resgata uma após a outra na sua conta, com alguns segundos de intervalo, usando o login do Free Packages.
+- Cada chave mostra seu resultado (resgatada, já possuída, inválida, já usada, falta o jogo base, bloqueada por região …). Ao atingir o limite por hora da Steam o app para e o resto fica *aguardando*. O histórico `keys_redeemed.json` guarda as chaves só abreviadas (`ABCDE-*****-*****`).
+- **Testes:** 5 testes novos (`key_redeem_test.dart`), 119 no total.
+
+## [3.1.7] – 2026-12-19
+
+### Adicionado – A steamclient64.dll da própria Steam
+- **A biblioteca da própria Steam:** além do `steam_api64.dll` de um jogo, o app agora pode falar com a Steam pelo `steamclient64.dll` do próprio cliente Steam (como o Steam Achievement Manager). Ela sempre combina com a sua versão da Steam e não precisa de nenhum jogo instalado.
+- *Automático* (padrão) continua usando o `steam_api64.dll` de um jogo e só muda para a biblioteca da Steam quando não encontra nenhum. *Sempre a da Steam* (Configurações) a usa toda vez.
+- **Testes:** 2 testes novos (`steam_ffi_test.dart`), 114 no total.
+
+## [3.1.6] – 2026-12-19
+
+### Adicionado – Pausa quando você mesmo joga
+- **Pausa quando você mesmo joga:** a cada 10 segundos o app verifica quais apps da Steam estão rodando (registro do Windows, registry.vdf no Linux). Se roda um jogo que o app não iniciou, Tempo de jogo, Conquistas e o farm de cartas pausam – os jogos param e os interrompidos voltam ao início da fila com o tempo já rodado.
+- Cerca de 20 segundos depois de você fechar o jogo, tudo continua sozinho. Ferramentas que sempre rodam (Wallpaper Engine, SteamVR, redistribuíveis, runtimes do Linux) não contam; adicione mais AppIDs em *Não conta como jogar*. Ligado por padrão, pode ser desligado nas configurações.
+- **Testes:** 3 testes novos (`play_detect_test.dart`), 112 no total.
+
+## [3.1.5] – 2026-12-19
+
+### Adicionado – Farmar cartas colecionáveis
+- **Farmar cartas colecionáveis:** um novo botão *Cartas colecionáveis* na visão Tempo de jogo lê sua página de insígnias no steamcommunity.com (com o login da aba Free Packages) e lista cada jogo que ainda tem cartas a receber, primeiro os que têm menos.
+- *Iniciar farm* roda até N desses jogos ao mesmo tempo (padrão 4), lê a página de insígnias de novo a cada poucos minutos (padrão 20), para os jogos sem cartas restantes e inicia os próximos até não sobrar nenhuma. Jogos excluídos ficam de fora; o farm divide o limite de 32 jogos do Steam com os outros modos.
+- **Testes:** 5 testes novos (`card_farming_test.dart`), 109 no total.
 
 ## [3.1.3] – 2026-12-19
 

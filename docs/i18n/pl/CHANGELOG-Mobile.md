@@ -4,10 +4,10 @@
 
 Aplikacja na telefon ma ten sam numer wersji co programy na PC i jest budowana od nowa przy każdym wydaniu. Jeśli jakiejś wersji tu brakuje, aplikacja się w niej nie zmieniła.
 
-## [3.1.4] – 2026-12-19
+## [3.2.1] – 2026-12-19
 
 ### Bezpieczeństwo – Szyfrowane połączenie
-- **Sprawdza odcisk PC:** z PC w wersji 3.1.4 lub nowszej aplikacja używa HTTPS i akceptuje tylko certyfikat z kodu QR. Starsze PC działają dalej bez szyfrowania.
+- **Sprawdza odcisk PC:** z PC w wersji 3.2.1 lub nowszej aplikacja używa HTTPS i akceptuje tylko certyfikat z kodu QR. Starsze PC działają dalej bez szyfrowania.
 - **Nowe certyfikaty PC bez skanowania:** gdy PC utworzy nowy certyfikat, aplikacja sprawdza dowód od PC i sama go przejmuje, także w tle. Przy błędnym dowodzie zatrzymuje się i prosi o ponowne skanowanie.
 - **Parowanie przez wpisanie:** aplikacja pokazuje odcisk PC do porównania z ekranem PC. Przegląd pokazuje 🔒, gdy połączenie jest szyfrowane.
 - **Testy:** 3 nowe testy (2 z prawdziwym szyfrowanym serwerem Python), łącznie 21.

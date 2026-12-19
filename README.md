@@ -84,7 +84,7 @@ You get the overview with progress and time left, start/stop for ⏱ Playtime, �
 
 - **On the road:** install [Tailscale](https://tailscale.com/) on the PC and the phone and use the address marked *Tailscale* (100.x.x.x).
 - **Security:** off by default. Every request needs the pairing code, 10 wrong codes lock that address for a minute, *New code* disconnects every phone. Achievements only start after a confirmation on the phone.
-- **Encryption (new in 3.1.4):** the connection is HTTPS with a certificate the PC makes itself; the phone app checks its fingerprint from the QR code, so nobody in between can listen in or pretend to be the PC. *New certificate* can be *never*, *at every program start* or *every X days/weeks* – paired phones take it over by themselves. A browser warns once per certificate (self-made); that is expected.
+- **Encryption (new in 3.2.1):** the connection is HTTPS with a certificate the PC makes itself; the phone app checks its fingerprint from the QR code, so nobody in between can listen in or pretend to be the PC. *New certificate* can be *never*, *at every program start* or *every X days/weeks* – paired phones take it over by themselves. A browser warns once per certificate (self-made); that is expected.
 - **Developers:** the API (used by the web page and the phone app) is described in [docs/REMOTE_API.md](docs/REMOTE_API.md).
 
 ### 📱 Phone app for Android and iPhone (new in 3.0.8)
