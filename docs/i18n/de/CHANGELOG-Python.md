@@ -11,6 +11,15 @@ Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Releas
 - **macOS-Portable-ZIP:** `…-Python-Tkinter-macos-arm64-Portable.zip` enthält dieselbe ad-hoc signierte `SteamIdleAutomation.app` wie die `.dmg` plus eine kurze *First Launch*-Anleitung. Entpacken, ablegen wo du willst, starten (beim ersten Mal: Rechtsklick → *Öffnen*).
 - **Datenordner neben der AppImage:** Eine AppImage läuft aus einem temporären Ordner, der sich bei jedem Start ändert. Das Programm nimmt jetzt den Ordner, in dem die `.AppImage`-Datei liegt, als eigenen Ordner – *Datenordner → Neben dem Programm* und eine danebengelegte `libsteam_api.so` funktionieren also.
 - **In jedem Pull Request geprüft:** Ein neuer Check baut und testet die AppImage (x86_64 + ARM64) und das macOS-ZIP. 4 neue Tests (`test_portable_builds.py`).
+## [3.0.3] – 2026-12-19
+
+### Behoben – Free Packages: Steams echtes Limit und klare Fehlermeldungen
+- **Keine Login-Schleife mehr:** HTTP 403 von Steam heißt jetzt *dieses Paket ist für deinen Account gesperrt* (Regionssperre oder eingestellt), nicht *abgemeldet*. Vorher ließ ein einziges solches Paket (z. B. SubID 105502) die App den Login tausendfach erneuern. Zusätzlich stoppt eine Notbremse die Pipeline nach 3 Session-Erneuerungen innerhalb von 10 Minuten.
+- **Steams echtes Limit:** etwa 30 Gratis-Lizenzen pro 90 Minuten, nicht 50 pro Stunde. Die App zählt ihre Aktivierungen selbst mit (gemeinsam für beide Programme) und pausiert von sich aus, bevor Steam ablehnt. Einstellungen: *Steam-Limit: max. Aktivierungen* und *pro (Min.)*, 0 = aus, frei einstellbar. Neuinstallationen starten mit 30 / 90; bestehende Installationen behalten 50 / 60, bis du es änderst.
+- **Alle 84 Steam-Ergebniscodes:** jede Antwort wird zuerst nach ihrer Nummer einsortiert (im Besitz, Limit, Basisspiel fehlt, nicht erhältlich, vorübergehend, Account), und die Hinweis-Spalte zeigt Steams Meldung in der App-Sprache – wortwörtlich, wenn Steam eine Fehlerseite schickt. Pakete, die ein Basisspiel brauchen oder regionsgesperrt sind, werden sofort übersprungen statt wiederholt.
+- **Kleineres Protokoll:** ab 10 MB wird die Logdatei in `.1` umbenannt (höchstens 3 alte Dateien bleiben).
+- **Log-Grenzen frei wählbar (Reiter Log):** Log bei beliebiger Größe teilen oder nie, beliebig viele alte Teile behalten (0 = alle, der älteste geht zuerst). Ein Hinweis erklärt, dass ohne Teilen nichts automatisch gelöscht wird und nur „Datei leeren“ Platz schafft. „Datei leeren“ löscht jetzt auch die alten Teile; die Log-Stufe ist aus den Einstellungen in den Log-Reiter gewandert.
+- **Tests:** 21 neue Tests (`test_claim_limits.py`), insgesamt 231.
 
 ## [3.0.2] – 2026-12-18
 

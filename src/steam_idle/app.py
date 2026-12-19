@@ -24,12 +24,14 @@ if __package__ in (None, ""):
 
 from . import __version__, config as cfg
 from .cleanup import cleanup_steam_leftovers, restart_steam
-from .config import (ACH_ORDER_MODES, ACH_ORDER_PROGRESS, ACH_ORDER_RANDOM, PT_ORDER_LEAST_LEFT, PT_ORDER_MODES,
+from .config import (ACH_ORDER_MODES, ACH_ORDER_PROGRESS, ACH_ORDER_RANDOM, FREE_WINDOW_LIMIT_MAX, PT_ORDER_LEAST_LEFT,
+                     PT_ORDER_MODES,
                      PT_ORDER_RANDOM, ROOT, STEAM_PARALLEL_LIMIT, normalize_playtime_order,
                      STORAGE_APPDATA, STORAGE_CUSTOM, STORAGE_DOCUMENTS, STORAGE_LOCAL, STORAGE_MODES,
                      Settings, load_done, load_settings, normalize_achievements_order, parse_excluded,
                      save_done, save_settings)
 from .debug_log import (LOG_ALL, LOG_IMPORTANT, LOG_LEVELS, LOG_OFF, LVL_DEBUG, LVL_INFO, LVL_WARN,
+                        LOG_ROTATE_KEEP_MAX, LOG_ROTATE_MB_MAX, clamp_rotate_keep, clamp_rotate_mb,
                         dlog_debug, dlog_info, format_file_size, format_settings_summary,
                         get_logger, normalize_log_level)
 from .eta import (CONF_EXACT, EtaEstimate, EtaStats, estimate_achievements_eta, estimate_free_eta,
@@ -63,7 +65,11 @@ from .scheduler import (MODE_ACHIEVEMENTS, MODE_IDLE, SKIP_DONE, SKIP_EXCLUDED, 
 from .steam_login import capture_steam_login, clear_login_profile, refresh_steam_cookies_headless
 from .steamworks import SteamworksError, find_dll
 from .virtual_table import VirtualTable
-from . import qrcodegen, remote_server, updater
+from . import purchase_result, qrcodegen, remote_server, updater
+
+# Emergency brake for silent session renewals inside the Free Packages pipeline
+RENEW_BRAKE_MAX = 3
+RENEW_BRAKE_WINDOW = 600.0  # seconds
 
 # Colours inspired by the Steam client
 BG = "#171a21"
@@ -396,7 +402,9 @@ class App:
             app_version=__version__,
             storage_mode=self.storage_mode,
         )
+        self._dlog.set_rotation(self.settings.log_rotate_mb, self.settings.log_keep_files)
         self.t = Translator(self.settings.language)
+        purchase_result.set_message_language(self.t.language)
         self.done = load_done()
         self.ach_done = load_done(cfg.ACHIEVEMENTS_DONE_FILE)
         self.games: Optional[list[Game]] = None
@@ -1082,10 +1090,7 @@ class App:
         self.vars["debug_log_level"] = tk.StringVar(
             value=self._debug_labels.get(s.debug_log_level, self._debug_labels[LOG_IMPORTANT])
         )
-        debug_combo = ttk.Combobox(extras, values=list(self._debug_labels.values()), width=32,
-                                   textvariable=self.vars["debug_log_level"], state="readonly")
-        debug_combo.bind("<<ComboboxSelected>>", lambda *_: self._on_debug_level_changed())
-        field(extras, 5, "debug_log_level", debug_combo, t("hint_debug_log"))
+        # The log level and the size limits live in the Log tab since v3.0.3.
         self.vars["cleanup_steam_leftovers"] = tk.BooleanVar(value=s.cleanup_steam_leftovers)
         ttk.Checkbutton(extras, text=t("cleanup_steam_leftovers"), variable=self.vars["cleanup_steam_leftovers"]
                         ).grid(row=6, column=0, columnspan=3, sticky="w", pady=(6, 2))
@@ -1204,6 +1209,19 @@ class App:
         ttk.Checkbutton(pipe_grp, text=t("free_step_loop"), variable=self.vars["pipeline_loop"]
                         ).grid(row=4, column=0, columnspan=3, sticky="w", pady=(1, 2))
 
+        win_row = ttk.Frame(pipe_grp)
+        ttk.Label(win_row, text=t("free_window_limit")).pack(side="left")
+        self.vars["free_window_limit"] = tk.StringVar(value=str(s.free_window_limit))
+        ttk.Spinbox(win_row, from_=0, to=FREE_WINDOW_LIMIT_MAX, increment=1, width=4,
+                    textvariable=self.vars["free_window_limit"]).pack(side="left", padx=(4, 6))
+        ttk.Label(win_row, text=t("free_window_minutes")).pack(side="left")
+        self.vars["free_window_minutes"] = tk.StringVar(value=str(s.free_window_minutes))
+        ttk.Spinbox(win_row, from_=1, to=1440, increment=5, width=5,
+                    textvariable=self.vars["free_window_minutes"]).pack(side="left", padx=(4, 0))
+        win_row.grid(row=5, column=0, columnspan=3, sticky="w", pady=(4, 0))
+        ttk.Label(pipe_grp, text=t("free_window_hint"), style="Muted.TLabel",
+                  wraplength=820, justify="left").grid(row=6, column=0, columnspan=3, sticky="w", pady=(0, 3))
+
         self._build_remote_group(inner, 6)
 
         actions = ttk.Frame(inner)
@@ -1243,6 +1261,33 @@ class App:
                    command=self.on_clear_log_file).pack(side="right", padx=(5, 0))
         ttk.Button(bar2, text=t("log_clear_view"), style="Compact.TButton",
                    command=self.on_clear_log_view).pack(side="right")
+
+        bar3 = ttk.Frame(tab)
+        bar3.pack(fill="x", pady=(0, 2))
+        self.vars["log_split_on"] = tk.BooleanVar(value=self.settings.log_rotate_mb > 0)
+        ttk.Checkbutton(bar3, text=t("log_split_on"), variable=self.vars["log_split_on"],
+                        command=self._on_log_limits_changed).pack(side="left")
+        self.vars["log_rotate_mb"] = tk.StringVar(value=str(self.settings.log_rotate_mb or 10))
+        self.log_mb_spin = ttk.Spinbox(bar3, from_=1, to=LOG_ROTATE_MB_MAX, width=6,
+                                       textvariable=self.vars["log_rotate_mb"],
+                                       command=self._on_log_limits_changed)
+        self.log_mb_spin.pack(side="left", padx=(6, 2))
+        self.log_mb_spin.bind("<FocusOut>", lambda *_: self._on_log_limits_changed())
+        self.log_mb_spin.bind("<Return>", lambda *_: self._on_log_limits_changed())
+        ttk.Label(bar3, text="MB").pack(side="left")
+        ttk.Label(bar3, text=t("log_keep_files") + ":").pack(side="left", padx=(16, 6))
+        self.vars["log_keep_files"] = tk.StringVar(value=str(self.settings.log_keep_files))
+        self.log_keep_spin = ttk.Spinbox(bar3, from_=0, to=LOG_ROTATE_KEEP_MAX, width=5,
+                                         textvariable=self.vars["log_keep_files"],
+                                         command=self._on_log_limits_changed)
+        self.log_keep_spin.pack(side="left")
+        self.log_keep_spin.bind("<FocusOut>", lambda *_: self._on_log_limits_changed())
+        self.log_keep_spin.bind("<Return>", lambda *_: self._on_log_limits_changed())
+        ttk.Label(bar3, text=t("log_keep_files_unit"), style="Muted.TLabel").pack(side="left", padx=(6, 0))
+        self.log_limits_hint_var = tk.StringVar(value="")
+        ttk.Label(tab, textvariable=self.log_limits_hint_var, style="Muted.TLabel", anchor="w",
+                  wraplength=900, justify="left").pack(fill="x", pady=(0, 6))
+        self._refresh_log_limits_ui()
         self._update_log_file_info()
 
         log_frame = ttk.Frame(tab)
@@ -2504,6 +2549,48 @@ class App:
                 self.t("log_level_changed", level=self._debug_labels[new_level]),
             )
 
+    def _read_log_limits(self) -> tuple[int, int]:
+        split_on = bool(self.vars["log_split_on"].get())
+        try:
+            mb = clamp_rotate_mb(str(self.vars["log_rotate_mb"].get()).strip()) if split_on else 0
+        except (KeyError, ValueError):
+            mb = self.settings.log_rotate_mb
+        if split_on and mb <= 0:
+            mb = 1
+        try:
+            keep = clamp_rotate_keep(str(self.vars["log_keep_files"].get()).strip())
+        except (KeyError, ValueError):
+            keep = self.settings.log_keep_files
+        return mb, keep
+
+    def _refresh_log_limits_ui(self) -> None:
+        if not hasattr(self, "log_limits_hint_var"):
+            return
+        mb, keep = self._read_log_limits()
+        self.log_mb_spin.configure(state="normal" if mb > 0 else "disabled")
+        self.log_keep_spin.configure(state="normal" if mb > 0 else "disabled")
+        if mb <= 0:
+            text = self.t("log_limits_hint_never")
+        elif keep == 0:
+            text = self.t("log_limits_hint_keep_all", mb=mb)
+        else:
+            text = self.t("log_limits_hint", mb=mb, keep=keep, total=mb * (keep + 1))
+        self.log_limits_hint_var.set("💡 " + text)
+
+    def _on_log_limits_changed(self) -> None:
+        mb, keep = self._read_log_limits()
+        s = self.settings
+        if (mb, keep) != (s.log_rotate_mb, s.log_keep_files):
+            s.log_rotate_mb, s.log_keep_files = mb, keep
+            self._dlog.set_rotation(mb, keep)
+            dlog_info("log", f"Log limits changed: split at {mb} MB (0 = never), keep {keep} old parts (0 = all)")
+            try:
+                save_settings(s)
+            except OSError:
+                pass
+        self._refresh_log_limits_ui()
+        self._update_log_file_info()
+
     def _update_log_file_info(self) -> None:
         if not hasattr(self, "log_file_info_var"):
             return
@@ -2512,6 +2599,10 @@ class App:
             self.log_file_info_var.set(self.t("log_file_info_off", path=path_str))
         else:
             size_str = format_file_size(self._dlog.file_size())
+            parts = self._dlog.part_paths()
+            if parts:
+                size_str += " · " + self.t("log_file_parts", count=len(parts),
+                                           total=format_file_size(self._dlog.total_size()))
             self.log_file_info_var.set(self.t("log_file_info", path=path_str, size=size_str))
 
     def on_open_log_file(self) -> None:
@@ -2537,7 +2628,7 @@ class App:
 
     def on_clear_log_file(self) -> None:
         target = cfg.LOG_FILE
-        if not target.is_file() or self._dlog.file_size() == 0:
+        if (not target.is_file() or self._dlog.file_size() == 0) and not self._dlog.part_paths():
             messagebox.showinfo(self.t("title"), self.t("log_file_missing", path=str(target)))
             return
         if not messagebox.askyesno(self.t("title"), self.t("log_clear_file_confirm", path=str(target))):
@@ -3535,6 +3626,15 @@ class App:
         except (KeyError, ValueError):
             pass
         try:
+            s.free_window_limit = max(0, min(int(str(self.vars["free_window_limit"].get()).strip()),
+                                             FREE_WINDOW_LIMIT_MAX))
+        except (KeyError, ValueError):
+            pass
+        try:
+            s.free_window_minutes = max(1, min(int(str(self.vars["free_window_minutes"].get()).strip()), 1440))
+        except (KeyError, ValueError):
+            pass
+        try:
             s.free_cooldown_probe_seconds = max(
                 15, min(int(str(self.vars["free_cooldown_probe_seconds"].get()).strip()), 3600)
             )
@@ -4455,10 +4555,24 @@ class App:
                 pending.append(it)
             return pending
 
+        renew_times: list[float] = []
+
         def try_auto_renew_session() -> bool:
-            """Silently renew expired 24h cookies via the saved Mini-Browser profile (if present)."""
+            """Silently renew expired 24h cookies via the saved Mini-Browser profile (if present).
+
+            Emergency brake: at most RENEW_BRAKE_MAX renewals per RENEW_BRAKE_WINDOW seconds. A real
+            expired session needs one renewal; dozens in a row mean Steam refuses something else
+            (e.g. a blocked package answering HTTP 403), and looping would only hammer Steam.
+            """
             if not cfg.LOGIN_PROFILE_DIR.is_dir() or stop.is_set():
                 return False
+            now_m = time.monotonic()
+            renew_times[:] = [ts for ts in renew_times if now_m - ts < RENEW_BRAKE_WINDOW]
+            if len(renew_times) >= RENEW_BRAKE_MAX:
+                self.log(t("free_renew_brake", count=len(renew_times),
+                           minutes=int(RENEW_BRAKE_WINDOW // 60)))
+                return False
+            renew_times.append(now_m)
             self.log(t("free_auto_renew_trying"))
             set_phase(t("free_verify_checking"), t("free_auto_renew_trying"))
             res = refresh_steam_cookies_headless(
@@ -4523,6 +4637,7 @@ class App:
             while not stop.is_set():
                 next_claim_at = 0.0
                 cooldown_reason = ""
+                window_wait = False
                 exhausted = False
                 batch_claimed = probe_pre_claimed
                 hit_rate_limit = False
@@ -4581,7 +4696,7 @@ class App:
 
                     base_claimed = probe_pre_claimed
                     probe_pre_claimed = 0
-                    # batch_size == 0 -> nonstop until Steam 50/h cooldown or catalog exhausted!
+                    # batch_size == 0 -> nonstop until Steam's activation limit or catalog exhausted!
                     if s.free_batch_size > 0:
                         effective_limit = max(0, s.free_batch_size - base_claimed)
                         run_claim = effective_limit > 0
@@ -4653,6 +4768,8 @@ class App:
                             on_progress=on_prog,
                             on_item_event=on_item,
                             save_history=self._save_claimed_safe,
+                            window_limit=s.free_window_limit,
+                            window_minutes=s.free_window_minutes,
                         )
                     else:
                         stats = BatchClaimStats()
@@ -4670,7 +4787,13 @@ class App:
                     else:
                         exhausted = (not self._free_scan_active and self._free_scan_complete
                                      and not remaining_now and not last_rejected)
-                    next_claim_at = time.monotonic() + s.free_cooldown_minutes * 60.0
+                    window_wait = bool(stats.window_full and stats.resume_at > 0)
+                    if window_wait:
+                        # Our own limit counter says the window is full: wait exactly until the
+                        # oldest activation leaves it (plus a small safety margin), no probing.
+                        next_claim_at = time.monotonic() + max(0.0, stats.resume_at - time.time()) + 15.0
+                    else:
+                        next_claim_at = time.monotonic() + s.free_cooldown_minutes * 60.0
                     if stats.claimed > 0 and (self.playtime_scheduler is not None or self.ach_scheduler is not None):
                         self._free_claim_refresh_at = time.monotonic() + 5.0
                     sk_disp = max(len(history.skipped), self._free_session_skipped)
@@ -4811,7 +4934,7 @@ class App:
                     left = next_claim_at - now
                     if left <= 0:
                         break
-                    probe_enabled = bool(s.free_cooldown_probe_enabled)
+                    probe_enabled = bool(s.free_cooldown_probe_enabled) and not window_wait
                     probe_interval = max(15, int(s.free_cooldown_probe_seconds))
 
                     if probe_enabled and probe_candidates and now >= next_probe_at:
@@ -4881,7 +5004,7 @@ class App:
                     if probe_enabled and probe_candidates:
                         p_clock = format_clock(max(0.0, next_probe_at - now))
                         banner = t("free_cooldown_probe_banner",
-                                   reason=cooldown_reason or "50/h",
+                                   reason=cooldown_reason or t("free_limit_short"),
                                    probe_clock=p_clock, attempt=probe_attempt + 1, clock=clock)
                     else:
                         banner = (t("free_cooldown_banner", reason=cooldown_reason, clock=clock)

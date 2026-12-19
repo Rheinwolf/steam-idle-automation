@@ -11,6 +11,15 @@ Entrambi i programmi condividono lo stesso numero di versione e vengono pubblica
 - **ZIP portable macOS:** `…-Python-Tkinter-macos-arm64-Portable.zip` contiene la stessa `SteamIdleAutomation.app` con firma ad hoc del `.dmg`, più una breve nota *First Launch*. Estrai, tienila dove vuoi, avviala (la prima volta: clic destro → *Apri*).
 - **Cartella dati accanto all'AppImage:** un'AppImage gira da una cartella temporanea che cambia a ogni avvio. Il programma ora usa come propria la cartella che contiene il file `.AppImage`, quindi *Cartella dati → Accanto al programma* e una `libsteam_api.so` messa lì accanto funzionano.
 - **Verificato in ogni pull request:** un nuovo controllo compila e testa l'AppImage (x86_64 + ARM64) e lo ZIP macOS. 4 nuovi test (`test_portable_builds.py`).
+## [3.0.3] – 2026-12-19
+
+### Corretto – Free Packages: il vero limite di Steam e messaggi di errore chiari
+- **Niente più ciclo di riaccesso:** un HTTP 403 di Steam ora significa *questo pacchetto è bloccato per il tuo account* (blocco regionale o ritirato), non *disconnesso*. Prima un solo pacchetto del genere (ad es. SubID 105502) faceva rinnovare l'accesso migliaia di volte. Inoltre un freno d'emergenza ferma la pipeline dopo 3 rinnovi di sessione in 10 minuti.
+- **Il vero limite di Steam:** circa 30 licenze gratuite ogni 90 minuti, non 50 all'ora. L'app conta le proprie attivazioni (condivise dai due programmi) e si mette in pausa da sola prima che Steam rifiuti. Impostazioni: *Limite Steam: attivazioni max.* e *ogni (min)*, 0 = disattivato, liberamente regolabile. Le nuove installazioni partono con 30 / 90; quelle esistenti mantengono 50 / 60 finché non lo cambi.
+- **Tutti gli 84 codici di risultato di Steam:** ogni risposta viene prima classificata in base al numero (posseduto, limite, gioco base mancante, non disponibile, temporaneo, account) e la colonna Nota mostra il messaggio di Steam nella lingua dell'app, parola per parola quando Steam invia una pagina di errore. I pacchetti che richiedono un gioco base o sono bloccati per regione vengono saltati subito invece di essere ritentati.
+- **Registro più piccolo:** oltre 10 MB il file di registro viene rinominato in `.1` (si conservano al massimo 3 file vecchi).
+- **Limiti del registro a scelta (scheda Registro):** dividere il registro a qualsiasi dimensione o mai, conservare quante parti vecchie si vuole (0 = tutte, la più vecchia va per prima). Un avviso spiega che senza divisione nulla viene eliminato automaticamente e solo «Svuota file» libera spazio. «Svuota file» ora elimina anche le parti vecchie; il livello di registro è passato dalle Impostazioni alla scheda Registro.
+- **Test:** 21 nuovi test (`test_claim_limits.py`), 231 in totale.
 
 ## [3.0.2] – 2026-12-18
 

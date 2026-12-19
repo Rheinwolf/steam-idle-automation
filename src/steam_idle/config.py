@@ -11,7 +11,8 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Iterable, Optional
 
-from .debug_log import LOG_ALL, LOG_IMPORTANT, LOG_LEVELS, LOG_OFF, normalize_log_level
+from .debug_log import (LOG_ALL, LOG_IMPORTANT, LOG_LEVELS, LOG_OFF, clamp_rotate_keep, clamp_rotate_mb,
+                        normalize_log_level)
 
 APP_NAME = "Steam Idle Automation"
 ROOT = Path(__file__).resolve().parent.parent.parent
@@ -322,6 +323,8 @@ class Settings:
     remote_port: int = 8765
     remote_token: str = ""                # pairing code, generated when the remote is first turned on
     debug_log_level: str = LOG_IMPORTANT  # "off" | "important" | "all" – continuous file logging level
+    log_rotate_mb: int = 10               # split the log file at this size; 0 = never split
+    log_keep_files: int = 3               # old parts kept after a split; 0 = keep all of them
     # Free Packages discovery & Auto-Pipeline settings
     free_include_games: bool = True
     free_include_demos: bool = False
@@ -335,8 +338,13 @@ class Settings:
     free_sort_by: str = "achievements_desc"   # list order, same values as the Flutter app
     free_store_sort_by: str = ""              # Store scan order: "" | "Released_DESC" | "Reviews_DESC"
     free_skip_owned: bool = True
-    free_batch_size: int = 0        # 0 = run continuously until Steam 50/h cooldown; 1–50 = pause/pipeline checkpoint
-    free_cooldown_minutes: int = 61
+    free_batch_size: int = 0        # 0 = run continuously until Steam's activation limit; 1–50 = pause/pipeline checkpoint
+    free_cooldown_minutes: int = 91
+    # Own activation counter (rolling window). New installs: 30 per 90 minutes (Steam's real limit).
+    # Existing installs without these keys keep the old assumption 50 per 60 minutes (see load_settings).
+    # free_window_limit 0 = counter off (only Steam's own "rate limited" answer pauses the pipeline).
+    free_window_limit: int = 30
+    free_window_minutes: int = 90
     free_cooldown_probe_enabled: bool = True
     free_cooldown_probe_seconds: int = 60
     free_max_item_rejections: int = 3  # 0 = never auto-skip; N = skip a single package after N confirmed non-cooldown rejections
@@ -408,6 +416,25 @@ def _write_json(path: Path, data) -> None:
     os.replace(tmp, path)
 
 
+FREE_WINDOW_LIMIT_MAX = 200
+LEGACY_FREE_WINDOW_LIMIT = 50
+LEGACY_FREE_WINDOW_MINUTES = 60
+
+
+def _migrate_free_window(settings: Settings, data: dict) -> None:
+    """Existing installs (config written before v3.0.3) keep the old 50-per-hour assumption.
+
+    Only brand-new installs get Steam's real limit (30 per 90 minutes) as default; everyone can
+    change both values freely in the settings.
+    """
+    if "free_window_limit" not in data:
+        settings.free_window_limit = LEGACY_FREE_WINDOW_LIMIT
+    if "free_window_minutes" not in data:
+        settings.free_window_minutes = LEGACY_FREE_WINDOW_MINUTES
+    if "free_cooldown_minutes" not in data and data:
+        settings.free_cooldown_minutes = 61
+
+
 def load_settings(path: Optional[Path] = None) -> Settings:
     target = CONFIG_FILE if path is None else Path(path)
     settings = Settings()
@@ -419,6 +446,7 @@ def load_settings(path: Optional[Path] = None) -> Settings:
         if hasattr(settings, key):
             setattr(settings, key, value)
     _migrate_free_sort(settings, data)
+    _migrate_free_window(settings, data)
     settings.hours_per_game = max(0.0, float(settings.hours_per_game))
     settings.max_parallel = max(1, min(int(settings.max_parallel), STEAM_PARALLEL_LIMIT))
     settings.achievements_max_parallel = max(1, min(int(settings.achievements_max_parallel), STEAM_PARALLEL_LIMIT))
@@ -428,6 +456,8 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     settings.playtime_order = normalize_playtime_order(settings.playtime_order)
     settings.free_batch_size = max(0, min(int(settings.free_batch_size), 50))
     settings.free_cooldown_minutes = max(1, min(int(settings.free_cooldown_minutes), 1440))
+    settings.free_window_limit = max(0, min(int(settings.free_window_limit), FREE_WINDOW_LIMIT_MAX))
+    settings.free_window_minutes = max(1, min(int(settings.free_window_minutes), 1440))
     settings.free_cooldown_probe_enabled = bool(settings.free_cooldown_probe_enabled)
     settings.free_cooldown_probe_seconds = max(15, min(int(settings.free_cooldown_probe_seconds), 3600))
     settings.free_max_item_rejections = max(0, min(int(settings.free_max_item_rejections), 20))
@@ -441,6 +471,8 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     settings.remote_token = str(settings.remote_token or "").strip()
     settings.watch_for_new_games = bool(settings.watch_for_new_games)
     settings.debug_log_level = normalize_log_level(settings.debug_log_level)
+    settings.log_rotate_mb = clamp_rotate_mb(settings.log_rotate_mb)
+    settings.log_keep_files = clamp_rotate_keep(settings.log_keep_files)
     settings.excluded = [int(x) for x in settings.excluded]
     settings.extra_appids = [int(x) for x in settings.extra_appids]
     return settings

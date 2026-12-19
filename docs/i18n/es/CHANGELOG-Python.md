@@ -11,6 +11,15 @@ Ambos programas comparten un mismo número de versión y se publican juntos. Una
 - **ZIP portátil de macOS:** `…-Python-Tkinter-macos-arm64-Portable.zip` contiene la misma `SteamIdleAutomation.app` con firma ad hoc que el `.dmg`, más una breve nota *First Launch*. Descomprime, guárdala donde quieras y ábrela (la primera vez: clic derecho → *Abrir*).
 - **Carpeta de datos junto al AppImage:** un AppImage se ejecuta desde una carpeta temporal que cambia en cada inicio. Ahora el programa usa como carpeta propia la que contiene el archivo `.AppImage`, así que *Carpeta de datos → Junto al programa* y una `libsteam_api.so` colocada al lado funcionan.
 - **Comprobado en cada pull request:** una nueva comprobación compila y prueba el AppImage (x86_64 + ARM64) y el ZIP de macOS. 4 pruebas nuevas (`test_portable_builds.py`).
+## [3.0.3] – 2026-12-19
+
+### Corregido – Free Packages: el límite real de Steam y mensajes de error claros
+- **Se acabó el bucle de reinicio de sesión:** un HTTP 403 de Steam ahora significa *este paquete está bloqueado para tu cuenta* (bloqueo regional o retirado), no *sesión cerrada*. Antes, un solo paquete así (p. ej. SubID 105502) hacía que la app renovara el inicio de sesión miles de veces. Además, un freno de emergencia detiene el proceso tras 3 renovaciones de sesión en 10 minutos.
+- **El límite real de Steam:** unas 30 licencias gratuitas cada 90 minutos, no 50 por hora. La app cuenta sus propias activaciones (compartidas por ambos programas) y se pausa sola antes de que Steam rechace. Ajustes: *Límite de Steam: activaciones máx.* y *por (min)*, 0 = desactivado, ajustable libremente. Las instalaciones nuevas empiezan con 30 / 90; las existentes conservan 50 / 60 hasta que lo cambies.
+- **Los 84 códigos de resultado de Steam:** cada respuesta se clasifica primero por su número (en propiedad, límite, falta el juego base, no disponible, temporal, cuenta), y la columna Nota muestra el mensaje de Steam en el idioma de la app, palabra por palabra cuando Steam envía una página de error. Los paquetes que necesitan un juego base o tienen bloqueo regional se omiten al instante en vez de reintentarse.
+- **Registro más pequeño:** a partir de 10 MB el archivo de registro se renombra a `.1` (se guardan como máximo 3 archivos antiguos).
+- **Límites del registro a tu elección (pestaña Registro):** dividir el registro en el tamaño que quieras o nunca, conservar cuantas partes antiguas quieras (0 = todas, la más antigua se borra primero). Un aviso explica que sin dividir no se borra nada automáticamente y solo «Vaciar archivo» libera espacio. «Vaciar archivo» ahora también borra las partes antiguas; el nivel de registro pasó de Ajustes a la pestaña Registro.
+- **Pruebas:** 21 pruebas nuevas (`test_claim_limits.py`), 231 en total.
 
 ## [3.0.2] – 2026-12-18
 

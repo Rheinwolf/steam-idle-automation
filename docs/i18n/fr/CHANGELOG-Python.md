@@ -11,6 +11,15 @@ Les deux programmes partagent un même numéro de version et sont publiés ensem
 - **ZIP portable macOS :** `…-Python-Tkinter-macos-arm64-Portable.zip` contient la même `SteamIdleAutomation.app` signée ad hoc que le `.dmg`, plus une courte note *First Launch*. Décompressez, placez-la où vous voulez, lancez-la (la première fois : clic droit → *Ouvrir*).
 - **Dossier de données à côté de l'AppImage :** une AppImage s'exécute depuis un dossier temporaire qui change à chaque lancement. Le programme utilise désormais le dossier contenant le fichier `.AppImage` comme son propre dossier : *Dossier de données → À côté du programme* et une `libsteam_api.so` placée à côté fonctionnent.
 - **Vérifié à chaque pull request :** un nouveau contrôle construit et teste l'AppImage (x86_64 + ARM64) et le ZIP macOS. 4 nouveaux tests (`test_portable_builds.py`).
+## [3.0.3] – 2026-12-19
+
+### Corrigé – Free Packages : la vraie limite de Steam et des messages d'erreur clairs
+- **Fin de la boucle de reconnexion :** un HTTP 403 de Steam signifie désormais *ce paquet est bloqué pour votre compte* (blocage régional ou retiré), et non *déconnecté*. Avant, un seul paquet de ce type (p. ex. SubID 105502) faisait renouveler la connexion des milliers de fois. Un frein d'urgence arrête aussi le pipeline après 3 renouvellements de session en 10 minutes.
+- **La vraie limite de Steam :** environ 30 licences gratuites par 90 minutes, et non 50 par heure. L'application compte ses propres activations (partagées par les deux programmes) et se met en pause d'elle-même avant que Steam ne refuse. Réglages : *Limite Steam : activations max.* et *par (min)*, 0 = désactivé, librement réglable. Les nouvelles installations démarrent avec 30 / 90 ; les installations existantes gardent 50 / 60 jusqu'à ce que vous le changiez.
+- **Les 84 codes de résultat de Steam :** chaque réponse est d'abord classée selon son numéro (possédé, limite, jeu de base manquant, indisponible, temporaire, compte), et la colonne Remarque affiche le message de Steam dans la langue de l'application – mot pour mot quand Steam envoie une page d'erreur. Les paquets qui exigent un jeu de base ou sont bloqués par région sont ignorés aussitôt au lieu d'être retentés.
+- **Journal plus petit :** au-delà de 10 Mo, le fichier journal est renommé en `.1` (3 anciens fichiers au plus sont conservés).
+- **Limites du journal au choix (onglet Journal) :** découper le journal à la taille voulue ou jamais, garder autant d'anciennes parties que souhaité (0 = toutes, la plus ancienne part en premier). Une note explique que sans découpage rien n'est supprimé automatiquement et que seul « Vider le fichier » libère de la place. « Vider le fichier » supprime aussi les anciennes parties ; le niveau de journal passe des Paramètres à l'onglet Journal.
+- **Tests :** 21 nouveaux tests (`test_claim_limits.py`), 231 au total.
 
 ## [3.0.2] – 2026-12-18
 

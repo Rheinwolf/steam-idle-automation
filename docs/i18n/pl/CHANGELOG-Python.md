@@ -11,6 +11,15 @@ Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. We
 - **Przenośny ZIP dla macOS:** `…-Python-Tkinter-macos-arm64-Portable.zip` zawiera tę samą podpisaną ad hoc `SteamIdleAutomation.app` co `.dmg` oraz krótką notatkę *First Launch*. Rozpakuj, trzymaj gdzie chcesz, uruchom (za pierwszym razem: prawy klik → *Otwórz*).
 - **Folder danych obok AppImage:** AppImage działa z tymczasowego folderu, który zmienia się przy każdym starcie. Program używa teraz jako własnego folderu tego, w którym leży plik `.AppImage`, więc *Folder danych → Obok programu* i położona obok `libsteam_api.so` działają.
 - **Sprawdzane w każdym pull requeście:** nowy test buduje i sprawdza AppImage (x86_64 + ARM64) oraz ZIP dla macOS. 4 nowe testy (`test_portable_builds.py`).
+## [3.0.3] – 2026-12-19
+
+### Naprawiono – Free Packages: prawdziwy limit Steam i jasne komunikaty błędów
+- **Koniec pętli ponownego logowania:** HTTP 403 ze Steam oznacza teraz *ten pakiet jest zablokowany dla twojego konta* (blokada regionalna lub wycofany), a nie *wylogowano*. Wcześniej jeden taki pakiet (np. SubID 105502) powodował tysiące odnowień logowania. Dodatkowo hamulec awaryjny zatrzymuje potok po 3 odnowieniach sesji w ciągu 10 minut.
+- **Prawdziwy limit Steam:** około 30 darmowych licencji na 90 minut, a nie 50 na godzinę. Aplikacja sama liczy swoje aktywacje (wspólne dla obu programów) i robi przerwę, zanim Steam odmówi. Ustawienia: *Limit Steam: maks. aktywacji* i *na (min)*, 0 = wył., dowolnie ustawiane. Nowe instalacje zaczynają od 30 / 90; istniejące zachowują 50 / 60, dopóki tego nie zmienisz.
+- **Wszystkie 84 kody wyników Steam:** każda odpowiedź jest najpierw klasyfikowana według numeru (posiadane, limit, brak gry podstawowej, niedostępne, chwilowe, konto), a kolumna Uwagi pokazuje komunikat Steam w języku aplikacji – słowo w słowo, gdy Steam wyśle stronę błędu. Pakiety wymagające gry podstawowej lub z blokadą regionalną są od razu pomijane zamiast ponawiane.
+- **Mniejszy dziennik:** powyżej 10 MB plik dziennika zmienia nazwę na `.1` (zachowywane są najwyżej 3 stare pliki).
+- **Limity dziennika do wyboru (karta Dziennik):** dzielenie dziennika przy dowolnym rozmiarze lub nigdy, dowolna liczba zachowanych starych części (0 = wszystkie, najstarsza znika pierwsza). Podpowiedź wyjaśnia, że bez dzielenia nic nie jest usuwane automatycznie, a miejsce zwalnia tylko „Wyczyść plik”. „Wyczyść plik” usuwa teraz także stare części; poziom dziennika przeniesiono z Ustawień do karty Dziennik.
+- **Testy:** 21 nowych testów (`test_claim_limits.py`), łącznie 231.
 
 ## [3.0.2] – 2026-12-18
 

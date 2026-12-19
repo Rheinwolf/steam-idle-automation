@@ -78,8 +78,16 @@ class EtaTests(unittest.TestCase):
         self.assertEqual(est1.confidence, CONF_PRECISE)
         self.assertGreater(est1.remaining_seconds, est0.remaining_seconds + 15.0)
 
+    def test_free_packages_eta_uses_activation_window(self) -> None:
+        s = Settings(pipeline_achievements=False, pipeline_playtime=False)  # new install: 30 per 90 min
+        est = estimate_free_eta(300, s, EtaStats(), now_ts=1_765_660_000.0)
+        assert est.rate_per_hour is not None
+        self.assertAlmostEqual(est.rate_per_hour, 20.0 * 0.92, places=3)
+
     def test_free_packages_eta_burst_guard_and_two_day_rhythm_convergence(self) -> None:
-        s = Settings(free_cooldown_minutes=61, pipeline_achievements=False, pipeline_playtime=False)
+        # Legacy install (pre-v3.0.3 config): 50 activations per 60 minutes.
+        s = Settings(free_cooldown_minutes=61, pipeline_achievements=False, pipeline_playtime=False,
+                     free_window_limit=50, free_window_minutes=60)
         now = 1_765_660_000.0
         stats = EtaStats()
 
