@@ -498,4 +498,7 @@ const Map<String, String> enTexts = {
   'Tage:': 'Days:',
   'Stunden:': 'Hours:',
   'Steam erstattet Spiele bis 14 Tage nach Kauf und unter 2 Stunden Spielzeit. Gezählt wird ab dem Tag, an dem die App das Spiel zum ersten Mal sieht. Manuell starten geht weiterhin. Zurzeit zurückgehalten: {0}': 'Steam refunds games up to 14 days after purchase with less than 2 hours played. The clock starts on the day the app first sees the game. Starting a game manually still works. Currently held back: {0}',
+  'Nur Gratis-Aktionen (−100 %)': 'Only giveaways (−100 %)',
+  'Demo – Demos sind ausgeschaltet': 'Demo – demos are switched off',
+  'Dauerhaft kostenlos (Free to Play), keine zeitlich begrenzte Gratis-Aktion': 'Always free (free to play), not a limited-time giveaway',
 };

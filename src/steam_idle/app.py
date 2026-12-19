@@ -35,8 +35,8 @@ from .debug_log import (LOG_ALL, LOG_IMPORTANT, LOG_LEVELS, LOG_OFF, LVL_DEBUG, 
                         dlog_debug, dlog_info, format_file_size, format_settings_summary,
                         get_logger, normalize_log_level)
 from .store_userdata import (PRE_BASE_GAME, PRE_UNAVAILABLE, AppDetailsCache, UserData,
-                             USERDATA_TTL_SECONDS, fetch_appdetails, fetch_userdata, list_filter_reason,
-                             precheck_reason)
+                             USERDATA_TTL_SECONDS, cost_filter_reason, fetch_appdetails, fetch_userdata,
+                             list_filter_reason, precheck_reason)
 from .eta import (CONF_EXACT, EtaEstimate, EtaStats, estimate_achievements_eta, estimate_free_eta,
                   estimate_playtime_eta, estimate_scan_eta, format_eta_duration, format_eta_finish,
                   load_eta_stats, save_eta_stats)
@@ -875,6 +875,7 @@ class App:
             ("free_precheck", "free_precheck"),
             ("free_skip_ignored", "free_skip_ignored"),
             ("free_only_wishlist", "free_only_wishlist"),
+            ("free_only_promos", "free_only_promos"),
         ):
             self.vars[attr] = tk.BooleanVar(value=getattr(s, attr))
             ttk.Checkbutton(check_row, text=t(label_key), variable=self.vars[attr],
@@ -3676,7 +3677,7 @@ class App:
             "free_include_games", "free_include_demos", "free_include_dlc",
             "free_include_software", "free_include_soundtracks", "free_include_mods",
             "free_only_achievements", "free_only_trading_cards", "free_skip_owned",
-            "free_owned_from_steam", "free_precheck", "free_skip_ignored", "free_only_wishlist",
+            "free_owned_from_steam", "free_precheck", "free_skip_ignored", "free_only_wishlist", "free_only_promos",
             "free_save_cookies", "free_cooldown_probe_enabled", "pipeline_claim",
             "pipeline_reload", "pipeline_achievements", "pipeline_playtime", "pipeline_loop",
         ):
@@ -4131,6 +4132,17 @@ class App:
             flt_hit = self._free_list_filter(item)
             if flt_hit is not None:
                 return SKIP_CAT_OTHER, flt_hit[1], False
+            if item.appid is not None and (s.free_only_promos or (s.free_precheck and not s.free_include_demos)):
+                info = cache.get(item.appid)
+                if info is None:
+                    info = fetch_appdetails(item.appid, session.open)
+                    if info is not None:
+                        cache.put(item.appid, info)
+                        cache.save()
+                cost_hit = cost_filter_reason(info, only_promos=s.free_only_promos,
+                                              include_demos=s.free_include_demos)
+                if cost_hit is not None:
+                    return SKIP_CAT_OTHER, cost_hit[1], False
             if not s.free_precheck:
                 return None
             hit = precheck_reason(item.appid, owned_apps, cache, lambda aid: fetch_appdetails(aid, session.open))

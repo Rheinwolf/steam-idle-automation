@@ -38,6 +38,8 @@ NEEDS_BASE_GAME_TYPES = frozenset({"dlc", "music"})
 
 FILTER_IGNORED = "ignored"
 FILTER_NOT_WISHLIST = "not_wishlist"
+FILTER_PERMANENT_FREE = "permanent_free"
+FILTER_DEMO = "demo"
 PRE_BASE_GAME = "base_game"
 PRE_UNAVAILABLE = "unavailable"
 
@@ -140,6 +142,8 @@ class AppInfo:
     parent: int = 0          # base game for dlc / music
     parent_name: str = ""
     checked_at: float = 0.0
+    is_free: Optional[bool] = None   # True = always free (free to play); False = has a price (a -100 % giveaway)
+    discount: int = 0                # current discount in percent (100 = limited-time giveaway)
 
 
 def parse_appdetails(appid: int, data: Any, now: Optional[float] = None) -> Optional[AppInfo]:
@@ -157,8 +161,15 @@ def parse_appdetails(appid: int, data: Any, now: Optional[float] = None) -> Opti
         parent = int(full.get("appid") or 0)
     except (TypeError, ValueError):
         parent = 0
+    price = body.get("price_overview") if isinstance(body.get("price_overview"), dict) else {}
+    try:
+        discount = int(price.get("discount_percent") or 0)
+    except (TypeError, ValueError):
+        discount = 0
+    is_free = body.get("is_free")
     return AppInfo(ok=True, type=str(body.get("type") or "").lower(), parent=parent,
-                   parent_name=str(full.get("name") or ""), checked_at=stamp)
+                   parent_name=str(full.get("name") or ""), checked_at=stamp,
+                   is_free=is_free if isinstance(is_free, bool) else None, discount=discount)
 
 
 class AppDetailsCache:
@@ -176,6 +187,8 @@ class AppDetailsCache:
                         ok=bool(val.get("ok")), type=str(val.get("type") or ""),
                         parent=int(val.get("parent") or 0), parent_name=str(val.get("parent_name") or ""),
                         checked_at=float(val.get("checked_at") or 0.0),
+                        is_free=val.get("is_free") if isinstance(val.get("is_free"), bool) else None,
+                        discount=int(val.get("discount") or 0),
                     )
             except (OSError, ValueError, AttributeError, TypeError):
                 self._items = {}
@@ -195,7 +208,8 @@ class AppDetailsCache:
         if not self._dirty or self.path is None:
             return
         data = {"apps": {str(k): {"ok": v.ok, "type": v.type, "parent": v.parent,
-                                  "parent_name": v.parent_name, "checked_at": v.checked_at}
+                                  "parent_name": v.parent_name, "checked_at": v.checked_at,
+                                  "is_free": v.is_free, "discount": v.discount}
                          for k, v in self._items.items()}}
         try:
             self.path.parent.mkdir(parents=True, exist_ok=True)
@@ -241,4 +255,19 @@ def precheck_reason(appid: Optional[int], owned_apps: set[int], cache: AppDetail
     if info.type in NEEDS_BASE_GAME_TYPES and info.parent and info.parent not in owned_apps:
         name = info.parent_name or f"App {info.parent}"
         return PRE_BASE_GAME, f"needs the base game {name} (AppID {info.parent}) – checked before claiming"
+    return None
+
+
+def cost_filter_reason(info: Optional[AppInfo], *, only_promos: bool,
+                       include_demos: bool) -> Optional[tuple[str, str]]:
+    """Filters that need the store details (#7): "only limited-time giveaways" and "no demos".
+
+    Like the list filters they are never saved as a skip. Unknown details never filter.
+    """
+    if info is None or not info.ok:
+        return None
+    if not include_demos and info.type == "demo":
+        return FILTER_DEMO, "demo – demos are switched off"
+    if only_promos and info.is_free is True:
+        return FILTER_PERMANENT_FREE, "always free (free to play), not a limited-time giveaway"
     return None
