@@ -4,6 +4,14 @@
 
 Beide programma's delen één versienummer en verschijnen in dezelfde release. Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [3.0.5] – 2026-12-19
+
+### Toegevoegd – Free Packages: controles vóór het activeren
+- **Bezit rechtstreeks van je Steam-account:** één verzoek aan Steam (`/dynamicstore/userdata`) geeft alle apps en pakketten die je bezit, plus je verlanglijst en negeerlijst. Wat je al hebt wordt niet meer geprobeerd. Instelling: *Bezit van Steam-account* (aan).
+- **Voorcontrole:** vóór een activering vraagt de app de Steam Store of het pakket een DLC of soundtrack is waarvan je het basisspel niet hebt, of dat er voor je account geen winkelpagina is (regioslot, verwijderd). Die worden meteen overgeslagen en met reden opgeslagen, dus ze kosten geen van de ~30 activeringen per 90 minuten. Antwoorden worden een week bewaard (`appdetails_cache.json`). Instelling: *Voorcontrole* (aan).
+- **Nieuwe filters:** *Genegeerde spellen weglaten* (aan) en *Alleen verlanglijst* (uit). Ze verbergen alleen pakketten en slaan niets op als overgeslagen; uitzetten brengt alles terug.
+- **Tests:** 9 nieuwe tests (`test_store_userdata.py`), in totaal 244.
+
 ## [3.0.4] – 2026-12-19
 
 ### Toegevoegd – portable versies voor Linux en macOS

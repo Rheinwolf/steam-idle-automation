@@ -4,6 +4,14 @@
 
 Ambos programas comparten un mismo número de versión y se publican juntos. Una versión que falta aquí no contiene cambios en este programa.
 
+## [3.0.5] – 2026-12-19
+
+### Añadido – Free Packages: comprobaciones antes de activar
+- **Juegos en propiedad directamente desde tu cuenta de Steam:** una sola petición a Steam (`/dynamicstore/userdata`) devuelve todas las apps y paquetes que tienes, además de tu lista de deseados y de ignorados. Lo que ya tienes ya no se intenta. Ajuste: *Propiedad desde la cuenta de Steam* (activado).
+- **Comprobación previa:** antes de activar, la app pregunta a la Steam Store si el paquete es un DLC o banda sonora cuyo juego base no tienes, o si no tiene página en la tienda para tu cuenta (bloqueo regional, retirado). Esos se saltan al instante y se guardan con el motivo, así que no gastan ninguna de las ~30 activaciones cada 90 minutos. Las respuestas se guardan una semana (`appdetails_cache.json`). Ajuste: *Comprobación previa* (activado).
+- **Filtros nuevos:** *Omitir juegos ignorados* (activado) y *Solo lista de deseados* (desactivado). Solo ocultan paquetes y no guardan nada como omitido; al desactivarlos vuelve todo.
+- **Pruebas:** 4 pruebas nuevas (`store_userdata_test.dart`), 80 en total.
+
 ## [3.0.3] – 2026-12-19
 
 ### Corregido – Free Packages: el límite real de Steam y mensajes de error claros

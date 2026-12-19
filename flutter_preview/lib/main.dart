@@ -18,6 +18,7 @@ import 'core/l10n.dart';
 
 import 'core/remote_server.dart';
 import 'core/run_control.dart';
+import 'core/store_userdata.dart';
 import 'core/scheduler.dart';
 import 'core/steam_library.dart';
 import 'core/steam_login.dart';
@@ -28,7 +29,7 @@ import 'remote_qr.dart';
 import 'theme.dart';
 
 /// The one place for the app version (window, sidebar, debug log).
-const String kAppVersion = '3.0.4';
+const String kAppVersion = '3.0.5';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -160,6 +161,13 @@ class _PreviewShellState extends State<PreviewShell>
   bool _freeOnlyAchievements = true;
   bool _freeOnlyTradingCards = false;
   bool _freeSkipOwned = true;
+  bool _freeOwnedFromSteam = true;
+  bool _freePrecheck = true;
+  bool _freeSkipIgnored = true;
+  bool _freeOnlyWishlist = false;
+  StoreUserData? _storeUserdata;
+  AppDetailsCache? _appDetailsCache;
+  Set<int> _libraryOwnedIds = <int>{};
   bool _freeSaveCookies = false;
   bool _pipelineClaim = true;
   bool _pipelineReload = true;
@@ -1308,6 +1316,11 @@ class _PreviewShellState extends State<PreviewShell>
           _freeOnlyAchievements = userState.config.freeOnlyAchievements;
           _freeOnlyTradingCards = userState.config.freeOnlyTradingCards;
           _freeSkipOwned = userState.config.freeSkipOwned;
+          _freeOwnedFromSteam = userState.config.freeOwnedFromSteam;
+          _freePrecheck = userState.config.freePrecheck;
+          _freeSkipIgnored = userState.config.freeSkipIgnored;
+          _freeOnlyWishlist = userState.config.freeOnlyWishlist;
+          _libraryOwnedIds = ownedIds;
           _freeSortBy = _normalizeFreeSort(userState.config.freeSortBy);
           _freeStoreSort = const ['', 'Released_DESC', 'Reviews_DESC'].contains(userState.config.freeStoreSortBy)
               ? userState.config.freeStoreSortBy
@@ -2031,6 +2044,7 @@ class _PreviewShellState extends State<PreviewShell>
     var round = 0;
     var claimedThisRound = 0;
     _freeActivations = await FreePackagesService.loadActivations(_userConfig.dataDirPath);
+    await _refreshStoreUserdata();
     while (_freeRunning && !_disposed) {
       if (_pipelineClaim) {
         final next = _filteredFreePackages(overrideStatusFilter: 'waiting')
@@ -2099,6 +2113,74 @@ class _PreviewShellState extends State<PreviewShell>
   /// Claims one package and handles login expiry / Steam's hourly limit.
   /// Returns 'stop' (end the pipeline), 'next' (try the next package now)
   /// or the claim outcome ('ok', 'owned', 'skipped', …).
+  /// Owned apps: library + (optionally) what the Steam account reports.
+  Set<int> get _ownedAppsForFree {
+    final out = <int>{..._libraryOwnedIds};
+    final ud = _storeUserdata;
+    if (_freeOwnedFromSteam && ud != null) out.addAll(ud.ownedApps);
+    return out;
+  }
+
+  /// Reads owned / wishlist / ignored from the Steam account (at most every 15 minutes) and marks
+  /// the list: owned packages as already there, filtered ones as skipped (not saved).
+  Future<void> _refreshStoreUserdata({bool force = false}) async {
+    if (!_usingRealSteam || !_userConfig.hasFreeSession) return;
+    if (!(_freeOwnedFromSteam || _freeSkipIgnored || _freeOnlyWishlist)) return;
+    final cur = _storeUserdata;
+    if (force || cur == null || cur.isStale) {
+      final fresh = await fetchStoreUserData(
+        sessionId: _userConfig.freeSessionId,
+        steamLoginSecure: _userConfig.freeSteamLoginSecure,
+      );
+      if (fresh != null) {
+        _storeUserdata = fresh;
+        _addLog(
+          tr('Free Packages: Steam-Konto gelesen – {0} Apps und {1} Pakete im Besitz, {2} auf der Wunschliste, {3} ignoriert.',
+              [fresh.ownedApps.length, fresh.ownedSubs.length, fresh.wishlist.length, fresh.ignoredApps.length]),
+          tag: 'free',
+        );
+      }
+    }
+    _applyStoreUserdataToList();
+  }
+
+  void _applyStoreUserdataToList() {
+    final ud = _storeUserdata;
+    if (ud == null || !mounted) return;
+    setState(() {
+      for (final pkg in _freePackages) {
+        if (pkg.state != FreePkgState.waiting && !(pkg.state == FreePkgState.skipped && pkg.detail.startsWith('⚑ '))) {
+          continue;
+        }
+        if (_freeOwnedFromSteam && _freeSkipOwned &&
+            ((pkg.appid > 0 && ud.ownedApps.contains(pkg.appid)) || (pkg.subid > 0 && ud.ownedSubs.contains(pkg.subid)))) {
+          pkg.state = FreePkgState.claimed;
+          pkg.detail = tr('Bereits im Besitz (laut Steam-Konto)');
+          continue;
+        }
+        final hit = listFilterReason(pkg.appid, pkg.subid, ud,
+            skipIgnored: _freeSkipIgnored, onlyWishlist: _freeOnlyWishlist);
+        if (hit != null) {
+          pkg.state = FreePkgState.skipped;
+          pkg.detail = '⚑ ${tr(hit.$2)}';
+        } else if (pkg.state == FreePkgState.skipped) {
+          pkg.state = FreePkgState.waiting; // filter switched off again
+          pkg.detail = '';
+        }
+      }
+    });
+  }
+
+  /// Store pre-check right before a claim; a verdict is saved like a Steam answer.
+  Future<String?> _freePrecheckVerdict(PreviewFreePackage pkg) async {
+    if (!_freePrecheck || pkg.appid <= 0) return null;
+    _appDetailsCache ??= AppDetailsCache.load('${_userConfig.dataDirPath}${Platform.pathSeparator}appdetails_cache.json');
+    final cache = _appDetailsCache!;
+    final hit = await precheckReason(pkg.appid, _ownedAppsForFree, cache, fetchAppDetails);
+    cache.save();
+    return hit?.$2;
+  }
+
   Future<String> _freeClaimStep(PreviewFreePackage pkg) async {
     final outcome = await _claimFreePackage(pkg, fromAuto: true);
     if (!_freeRunning || _disposed) return 'stop';
@@ -2382,6 +2464,23 @@ class _PreviewShellState extends State<PreviewShell>
 
   Future<String> _claimFreePackage(PreviewFreePackage pkg, {bool fromAuto = false}) async {
     if (_usingRealSteam && _userConfig.hasFreeSession && pkg.state == FreePkgState.waiting) {
+      final verdict = await _freePrecheckVerdict(pkg);
+      if (verdict != null) {
+        unawaited(FreePackagesService.recordHistory(
+          dataDir: _userConfig.dataDirPath,
+          pkg: pkg,
+          claimed: false,
+          reason: verdict,
+        ));
+        if (mounted) {
+          setState(() {
+            pkg.state = FreePkgState.skipped;
+            pkg.detail = verdict;
+          });
+        }
+        _addLog(tr('Free Packages: ⏭ {0} – {1}', [pkg.name, verdict]), tag: 'free');
+        return 'skipped';
+      }
       setState(() {
         pkg.state = FreePkgState.claiming;
         pkg.detail = 'Sende AddFreeLicense …';
@@ -4306,6 +4405,26 @@ class _PreviewShellState extends State<PreviewShell>
                               _saveUiPref({'free_skip_owned': v});
                             }),
                             Text('•', style: TextStyle(color: p.muted)),
+                            _tinyScanChip(p, tr('Besitz vom Steam-Konto'), _freeOwnedFromSteam, (v) {
+                              setState(() => _freeOwnedFromSteam = v);
+                              _saveUiPref({'free_owned_from_steam': v});
+                              unawaited(_refreshStoreUserdata());
+                            }),
+                            _tinyScanChip(p, tr('Vorab-Prüfung'), _freePrecheck, (v) {
+                              setState(() => _freePrecheck = v);
+                              _saveUiPref({'free_precheck': v});
+                            }),
+                            _tinyScanChip(p, tr('Ignorierte weglassen'), _freeSkipIgnored, (v) {
+                              setState(() => _freeSkipIgnored = v);
+                              _saveUiPref({'free_skip_ignored': v});
+                              unawaited(_refreshStoreUserdata());
+                            }),
+                            _tinyScanChip(p, tr('Nur Wunschliste'), _freeOnlyWishlist, (v) {
+                              setState(() => _freeOnlyWishlist = v);
+                              _saveUiPref({'free_only_wishlist': v});
+                              unawaited(_refreshStoreUserdata());
+                            }),
+                            Text('•', style: TextStyle(color: p.muted)),
                             Tooltip(
                               message: tr('Reihenfolge, in der der Steam Store die Gratis-Titel beim Scan liefert'),
                               child: DropdownButtonHideUnderline(
@@ -4609,6 +4728,10 @@ class _PreviewShellState extends State<PreviewShell>
       'free_only_achievements': _freeOnlyAchievements,
       'free_only_trading_cards': _freeOnlyTradingCards,
       'free_skip_owned': _freeSkipOwned,
+      'free_owned_from_steam': _freeOwnedFromSteam,
+      'free_precheck': _freePrecheck,
+      'free_skip_ignored': _freeSkipIgnored,
+      'free_only_wishlist': _freeOnlyWishlist,
       'free_sort_by': _freeSortBy,
       'free_store_sort_by': _freeStoreSort,
       'free_search_term': _freeStoreTermCtrl.text.trim(),

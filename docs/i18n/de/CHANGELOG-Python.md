@@ -4,6 +4,14 @@
 
 Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Release. Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [3.0.5] – 2026-12-19
+
+### Neu – Free Packages: Prüfungen vor dem Aktivieren
+- **Besitz direkt vom Steam-Konto:** Eine Anfrage an Steam (`/dynamicstore/userdata`) liefert alle Apps und Pakete, die du besitzt, dazu Wunschliste und Ignorierliste. Was du schon hast, wird gar nicht erst versucht. Einstellung: *Besitz vom Steam-Konto* (an).
+- **Vorab-Prüfung:** Vor dem Aktivieren fragt die App im Steam Store nach, ob das Paket ein DLC oder Soundtrack ist, dessen Basisspiel dir fehlt, oder ob es für deinen Account keine Store-Seite gibt (Regionssperre, entfernt). Solche Pakete werden sofort übersprungen und mit Grund gespeichert, sie kosten also keine der ~30 Aktivierungen pro 90 Minuten. Antworten werden eine Woche gemerkt (`appdetails_cache.json`). Einstellung: *Vorab-Prüfung* (an).
+- **Neue Filter:** *Ignorierte weglassen* (an) und *Nur Wunschliste* (aus). Sie blenden Pakete nur aus und speichern nichts als übersprungen; abschalten bringt alles zurück.
+- **Tests:** 9 neue Tests (`test_store_userdata.py`), insgesamt 244.
+
 ## [3.0.4] – 2026-12-19
 
 ### Neu – Portable-Versionen für Linux und macOS
