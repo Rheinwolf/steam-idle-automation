@@ -4,6 +4,13 @@
 
 Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Release. Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [3.0.7] – 2026-12-19
+
+### Sicherheit – Steam-Login-Cookies in der Windows-Anmeldeinformationsverwaltung
+- **Keine Cookies mehr im Klartext:** Unter Windows liegen die zwei Steam-Cookies für Free Packages (`sessionid`, `steamLoginSecure`) jetzt in der Windows-Anmeldeinformationsverwaltung (*Systemsteuerung › Anmeldeinformationsverwaltung › Windows-Anmeldeinformationen*, Eintrag `SteamIdleAutomation/FreePackagesCookies`), verschlüsselt mit deinem Windows-Login. In `config.json` stehen nur noch leere Felder – ein kopierter oder synchronisierter Datenordner trägt deinen Steam-Login also nicht mehr mit sich herum.
+- **Automatisch umgezogen:** Cookies, die eine ältere Version in `config.json` hinterlassen hat, wandern beim nächsten Start dorthin und werden aus der Datei gelöscht. Beide Programme teilen sich den Eintrag, einmal einloggen reicht. *Cookies speichern* ausschalten löscht ihn. macOS und Linux verhalten sich vorerst wie bisher.
+- **Tests:** 4 neue Tests (`credential_store_test.dart`), insgesamt 90.
+
 ## [3.0.6] – 2026-12-19
 
 ### Neu – Geschützte Achievements und Refund-Schutz

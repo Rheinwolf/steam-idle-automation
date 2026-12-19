@@ -4,6 +4,13 @@
 
 Entrambi i programmi condividono lo stesso numero di versione e vengono pubblicati insieme. Una versione assente qui non contiene modifiche a questo programma.
 
+## [3.0.7] – 2026-12-19
+
+### Sicurezza – Cookie di accesso Steam nel Gestione credenziali di Windows
+- **Niente più cookie in chiaro:** su Windows i due cookie Steam per i Free Packages (`sessionid`, `steamLoginSecure`) ora stanno nel Gestione credenziali di Windows (*Pannello di controllo › Gestione credenziali › Credenziali di Windows*, voce `SteamIdleAutomation/FreePackagesCookies`), cifrati con il tuo accesso a Windows. `config.json` contiene solo campi vuoti, quindi una cartella dati copiata o sincronizzata non porta più con sé il tuo accesso Steam.
+- **Spostati in automatico:** i cookie lasciati in `config.json` da una versione precedente vengono spostati lì al prossimo avvio e rimossi dal file. I due programmi condividono la voce, basta accedere una volta. Disattivare *Salva cookie* la elimina. macOS e Linux per ora mantengono il comportamento precedente.
+- **Test:** 4 nuovi test (`credential_store_test.dart`), 90 in totale.
+
 ## [3.0.6] – 2026-12-19
 
 ### Aggiunto – Obiettivi protetti e protezione del rimborso

@@ -4,6 +4,13 @@
 
 Les deux programmes partagent un même numéro de version et sont publiés ensemble. Une version absente ici ne contient aucune modification de ce programme.
 
+## [3.0.7] – 2026-12-19
+
+### Sécurité – Cookies de connexion Steam dans le Gestionnaire d'identification Windows
+- **Plus de cookies en clair :** sous Windows, les deux cookies Steam des Free Packages (`sessionid`, `steamLoginSecure`) sont désormais dans le Gestionnaire d'identification Windows (*Panneau de configuration › Gestionnaire d'identification › Informations d'identification Windows*, entrée `SteamIdleAutomation/FreePackagesCookies`), chiffrés avec ta session Windows. `config.json` ne contient plus que des champs vides, un dossier de données copié ou synchronisé n'emporte donc plus ta connexion Steam.
+- **Déplacés automatiquement :** les cookies laissés dans `config.json` par une ancienne version y sont déplacés au prochain démarrage et retirés du fichier. Les deux programmes partagent l'entrée, une seule connexion suffit. Désactiver *Enregistrer les cookies* la supprime. macOS et Linux gardent l'ancien comportement pour l'instant.
+- **Tests :** 7 nouveaux tests (`test_credstore.py`), 259 au total.
+
 ## [3.0.6] – 2026-12-19
 
 ### Ajouté – Succès protégés et protection du remboursement

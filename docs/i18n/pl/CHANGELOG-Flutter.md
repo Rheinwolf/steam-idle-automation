@@ -4,6 +4,13 @@
 
 Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [3.0.7] – 2026-12-19
+
+### Bezpieczeństwo – Ciasteczka logowania Steam w Menedżerze poświadczeń Windows
+- **Koniec z ciasteczkami jawnym tekstem:** w Windows dwa ciasteczka Steam dla Free Packages (`sessionid`, `steamLoginSecure`) są teraz w Menedżerze poświadczeń Windows (*Panel sterowania › Menedżer poświadczeń › Poświadczenia systemu Windows*, wpis `SteamIdleAutomation/FreePackagesCookies`), zaszyfrowane twoim logowaniem do Windows. W `config.json` zostają tylko puste pola, więc skopiowany lub synchronizowany folder danych nie zabiera już twojego logowania do Steam.
+- **Przenoszone automatycznie:** ciasteczka, które starsza wersja zostawiła w `config.json`, trafiają tam przy następnym uruchomieniu i znikają z pliku. Oba programy współdzielą wpis, wystarczy zalogować się raz. Wyłączenie *Zapisuj ciasteczka* usuwa go. macOS i Linux na razie działają po staremu.
+- **Testy:** 4 nowych testów (`credential_store_test.dart`), łącznie 90.
+
 ## [3.0.6] – 2026-12-19
 
 ### Dodano – Chronione osiągnięcia i ochrona zwrotu

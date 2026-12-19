@@ -4,6 +4,13 @@
 
 Ambos programas comparten un mismo número de versión y se publican juntos. Una versión que falta aquí no contiene cambios en este programa.
 
+## [3.0.7] – 2026-12-19
+
+### Seguridad – Cookies de inicio de sesión de Steam en el Administrador de credenciales de Windows
+- **Se acabaron las cookies en texto plano:** en Windows, las dos cookies de Steam para Free Packages (`sessionid`, `steamLoginSecure`) ahora están en el Administrador de credenciales de Windows (*Panel de control › Administrador de credenciales › Credenciales de Windows*, entrada `SteamIdleAutomation/FreePackagesCookies`), cifradas con tu inicio de sesión de Windows. `config.json` solo guarda campos vacíos, así que una carpeta de datos copiada o sincronizada ya no lleva tu sesión de Steam.
+- **Se mueven solas:** las cookies que una versión anterior dejó en `config.json` se trasladan allí en el siguiente inicio y se borran del archivo. Ambos programas comparten la entrada, basta con iniciar sesión una vez. Desactivar *Guardar cookies* la elimina. macOS y Linux mantienen por ahora el comportamiento anterior.
+- **Pruebas:** 4 pruebas nuevas (`credential_store_test.dart`), 90 en total.
+
 ## [3.0.6] – 2026-12-19
 
 ### Añadido – Logros protegidos y protección de reembolso
