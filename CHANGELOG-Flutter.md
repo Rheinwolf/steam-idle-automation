@@ -4,6 +4,13 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [3.0.6] – 2026-12-19
+
+### Added – Protected achievements and refund protection
+- **Protected achievements are skipped:** some achievements can only be granted by the game's own server (Steam Achievement Manager calls them *protected*). The app reads them from Steam's local cache (`appcache/stats/UserGameStatsSchema_<AppID>.bin`), no longer tries to unlock them and counts a game as finished when only protected ones are left. The list shows them as `🔒 n`.
+- **Refund protection:** Steam refunds a game within 14 days of purchase with less than 2 hours played. Games the app sees for the first time are now left alone until 14 days have passed or 2 hours are reached, so idling never eats your refund window. The app remembers when it first saw each game (`first_seen.json`, shared by both programs); on the very first start every game counts as old, so nothing is held back. Free licenses don't count, and starting a game by hand still works. Setting: *Refund protection* (on), days and hours adjustable.
+- **Tests:** 6 new tests (`refund_protected_test.dart`), 86 in total.
+
 ## [3.0.5] – 2026-12-19
 
 ### Added – Free Packages: checks before claiming

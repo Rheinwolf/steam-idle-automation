@@ -4,6 +4,13 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [3.0.6] – 2026-12-19
+
+### Eklendi – Korumalı başarımlar ve iade koruması
+- **Korumalı başarımlar atlanır:** bazı başarımları yalnızca oyunun kendi sunucusu verebilir (Steam Achievement Manager bunlara *korumalı* der). Uygulama bunları Steam'in yerel önbelleğinden (`appcache/stats/UserGameStatsSchema_<AppID>.bin`) okur, artık açmaya çalışmaz ve yalnızca korumalılar kaldığında oyunu bitmiş sayar. Liste bunları `🔒 n` olarak gösterir.
+- **İade koruması:** Steam, satın alımdan sonraki 14 gün içinde ve 2 saatten az oynanmış bir oyunu iade eder. Uygulamanın ilk kez gördüğü oyunlara artık 14 gün geçene veya 2 saate ulaşılana kadar dokunulmaz; böylece idle asla iade hakkını yemez. Uygulama her oyunu ilk ne zaman gördüğünü hatırlar (`first_seen.json`, iki program için ortak); en ilk açılışta her oyun eski sayılır, yani hiçbir şey bekletilmez. Ücretsiz lisanslar sayılmaz ve bir oyunu elle başlatmak hâlâ çalışır. Ayar: *İade koruması* (açık), gün ve saat ayarlanabilir.
+- **Testler:** 6 yeni test (`refund_protected_test.dart`), toplam 86.
+
 ## [3.0.5] – 2026-12-19
 
 ### Eklendi – Free Packages: etkinleştirmeden önce denetim

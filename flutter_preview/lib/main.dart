@@ -18,6 +18,7 @@ import 'core/l10n.dart';
 
 import 'core/remote_server.dart';
 import 'core/run_control.dart';
+import 'core/refund_guard.dart';
 import 'core/store_userdata.dart';
 import 'core/scheduler.dart';
 import 'core/steam_library.dart';
@@ -29,7 +30,7 @@ import 'remote_qr.dart';
 import 'theme.dart';
 
 /// The one place for the app version (window, sidebar, debug log).
-const String kAppVersion = '3.0.5';
+const String kAppVersion = '3.0.6';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -165,6 +166,11 @@ class _PreviewShellState extends State<PreviewShell>
   bool _freePrecheck = true;
   bool _freeSkipIgnored = true;
   bool _freeOnlyWishlist = false;
+  bool _refundGuard = true;
+  int _refundGuardDays = 14;
+  double _refundGuardHours = 2.0;
+  final _refundDaysCtrl = TextEditingController(text: '14');
+  final _refundHoursCtrl = TextEditingController(text: '2.0');
   StoreUserData? _storeUserdata;
   AppDetailsCache? _appDetailsCache;
   Set<int> _libraryOwnedIds = <int>{};
@@ -789,6 +795,83 @@ class _PreviewShellState extends State<PreviewShell>
     );
   }
 
+  /// Refund protection (#9): recently bought games (first seen < N days ago,
+  /// under N hours played) are not idled automatically, so Steam's refund
+  /// window (14 days / 2 hours) stays open. Manual start still works.
+  Future<void> _updateRefundGuard({bool announce = false}) async {
+    if (!_usingRealSteam) return;
+    final dir = _userConfig.dataDirPath.isNotEmpty ? _userConfig.dataDirPath : ConfigStore.activeDataDir();
+    final held = await RefundGuard.refresh(dir, _games,
+        enabled: _refundGuard, days: _refundGuardDays, hours: _refundGuardHours);
+    if (!mounted) return;
+    setState(() {});
+    if (announce && held.isNotEmpty) {
+      _addLog(tr('🛡 Refund-Schutz: {0} frisch gekaufte Spiele werden noch nicht automatisch gestartet.',
+          [held.length]));
+    }
+  }
+
+  Widget _refundRow(AppPalette p) {
+    Future<void> save() async {
+      final d = (int.tryParse(_refundDaysCtrl.text.trim()) ?? 14).clamp(1, 60);
+      final h = (double.tryParse(_refundHoursCtrl.text.trim().replaceAll(',', '.')) ?? 2.0).clamp(0.5, 24.0);
+      setState(() {
+        _refundGuardDays = d;
+        _refundGuardHours = h;
+      });
+      await ConfigStore.savePatch({
+        'refund_guard': _refundGuard,
+        'refund_guard_days': d,
+        'refund_guard_hours': h,
+      });
+      await _updateRefundGuard();
+    }
+
+    Widget numField(Key key, TextEditingController c) => SizedBox(
+          width: 64,
+          child: TextField(
+            key: key,
+            controller: c,
+            style: TextStyle(color: p.text, fontSize: 12.5),
+            decoration: const InputDecoration(isDense: true),
+            onSubmitted: (_) => save(),
+            onEditingComplete: save,
+          ),
+        );
+
+    return Wrap(
+      spacing: 10,
+      runSpacing: 8,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      children: [
+        Text(tr('🛡 Refund-Schutz:'), style: TextStyle(color: p.text, fontSize: 12.5, fontWeight: FontWeight.w700)),
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Switch(
+              key: const ValueKey('refund_guard_switch'),
+              value: _refundGuard,
+              onChanged: (v) {
+                setState(() => _refundGuard = v);
+                unawaited(save());
+              },
+            ),
+            Text(tr('Neu gekaufte Spiele nicht automatisch idlen'), style: TextStyle(color: p.muted, fontSize: 12)),
+          ],
+        ),
+        Text(tr('Tage:'), style: TextStyle(color: p.muted, fontSize: 12)),
+        numField(const ValueKey('refund_days'), _refundDaysCtrl),
+        Text(tr('Stunden:'), style: TextStyle(color: p.muted, fontSize: 12)),
+        numField(const ValueKey('refund_hours'), _refundHoursCtrl),
+        Text(
+          tr('Steam erstattet Spiele bis 14 Tage nach Kauf und unter 2 Stunden Spielzeit. Gezählt wird ab dem Tag, an dem die App das Spiel zum ersten Mal sieht. Manuell starten geht weiterhin. Zurzeit zurückgehalten: {0}',
+              [RefundGuard.heldCount]),
+          style: TextStyle(color: p.muted, fontSize: 11.5),
+        ),
+      ],
+    );
+  }
+
   /// Settings row: on/off switch for the start-up check + "check now" button.
   Widget _updateRow(AppPalette p) {
     return Wrap(
@@ -911,6 +994,8 @@ class _PreviewShellState extends State<PreviewShell>
     _ambientCtrl.dispose();
     _playtimeScrollCtrl.dispose();
     _achScrollCtrl.dispose();
+    _refundDaysCtrl.dispose();
+    _refundHoursCtrl.dispose();
     _freeScrollCtrl.dispose();
     for (final c in _colFilterCtrls.values) {
       c.dispose();
@@ -1320,6 +1405,11 @@ class _PreviewShellState extends State<PreviewShell>
           _freePrecheck = userState.config.freePrecheck;
           _freeSkipIgnored = userState.config.freeSkipIgnored;
           _freeOnlyWishlist = userState.config.freeOnlyWishlist;
+          _refundGuard = userState.config.refundGuard;
+          _refundGuardDays = userState.config.refundGuardDays;
+          _refundGuardHours = userState.config.refundGuardHours;
+          _refundDaysCtrl.text = '$_refundGuardDays';
+          _refundHoursCtrl.text = _refundGuardHours.toStringAsFixed(1);
           _libraryOwnedIds = ownedIds;
           _freeSortBy = _normalizeFreeSort(userState.config.freeSortBy);
           _freeStoreSort = const ['', 'Released_DESC', 'Reviews_DESC'].contains(userState.config.freeStoreSortBy)
@@ -1361,6 +1451,7 @@ class _PreviewShellState extends State<PreviewShell>
           _loadingSteam = false;
         });
         _syncAmbientController();
+        unawaited(_updateRefundGuard(announce: true));
         _showToast(
           freeRes.packages.isNotEmpty
               ? tr('📂 {0} + {1} Free Packages geladen!', [res.sourceLabel, freeRes.packages.length])
@@ -1836,6 +1927,7 @@ class _PreviewShellState extends State<PreviewShell>
         );
       });
       _addLog(tr('🔄 {0}: Bibliothek aktualisiert ({1} Titel, +{2} neu).', [reason, res.games.length, added]));
+      await _updateRefundGuard(announce: added > 0);
       if (added > 0) _showToast(tr('🔄 {0}: {1} neue Spiele gefunden und eingereiht.', [reason, added]));
       return added;
     } catch (e) {
@@ -1942,6 +2034,7 @@ class _PreviewShellState extends State<PreviewShell>
                 g.hasOpenAchievements &&
                 !g.achCheckedProtected &&
                 !_achFailedIds.contains(g.appid) &&
+                !RefundGuard.isHeld(g.appid) &&
                 g.state != GameRunState.excluded &&
                 !_slotPool.isRunning(g.appid))
             .take(room)
@@ -2409,12 +2502,14 @@ class _PreviewShellState extends State<PreviewShell>
     // A manual retry outside a run gets a fresh chance (and a fresh message).
     if (!_achRunning) _achFailedIds.remove(g.appid);
     if (_canRunNativeSteamworks) {
+      final steamDir = await SteamLibraryService.findSteamDir(_userConfig.steamPath);
       final ok = await _workerMgr.startGame(
         appid: g.appid,
         dllPath: _steamDllPath!,
         seconds: 60,
         owner: 'achievements',
         achievementsOnly: true,
+        steamPath: steamDir?.path ?? '',
         achievementsMax: _userConfig.achievementsMax,
         achievementsDelay: _userConfig.achievementsDelaySeconds,
         onAchProgress: (aid, u, t) {
@@ -4732,6 +4827,9 @@ class _PreviewShellState extends State<PreviewShell>
       'free_precheck': _freePrecheck,
       'free_skip_ignored': _freeSkipIgnored,
       'free_only_wishlist': _freeOnlyWishlist,
+      'refund_guard': _refundGuard,
+      'refund_guard_days': _refundGuardDays,
+      'refund_guard_hours': _refundGuardHours,
       'free_sort_by': _freeSortBy,
       'free_store_sort_by': _freeStoreSort,
       'free_search_term': _freeStoreTermCtrl.text.trim(),
@@ -5154,6 +5252,8 @@ class _PreviewShellState extends State<PreviewShell>
             _languagePicker(p),
             const SizedBox(height: 10),
             _updateRow(p),
+            const SizedBox(height: 10),
+            _refundRow(p),
             const SizedBox(height: 14),
             Row(
               children: AppStylePreset.values.map((preset) {
@@ -5895,7 +5995,11 @@ class _PreviewShellState extends State<PreviewShell>
     final String summary;
     if (achievements) {
       todo = _sortedAchievementGames()
-          .where((g) => g.hasOpenAchievements && !g.achCheckedProtected && g.state != GameRunState.excluded)
+          .where((g) =>
+              g.hasOpenAchievements &&
+              !g.achCheckedProtected &&
+              !RefundGuard.isHeld(g.appid) &&
+              g.state != GameRunState.excluded)
           .toList();
       final known = todo.where((g) => g.achTotal > 0).fold<int>(0, (a, g) => a + (g.achTotal - g.achUnlocked));
       final unknown = todo.where((g) => g.achTotal < 0).length;

@@ -4,6 +4,13 @@
 
 Ambos programas comparten un mismo número de versión y se publican juntos. Una versión que falta aquí no contiene cambios en este programa.
 
+## [3.0.6] – 2026-12-19
+
+### Añadido – Logros protegidos y protección de reembolso
+- **Los logros protegidos se omiten:** algunos logros solo los puede otorgar el servidor del propio juego (Steam Achievement Manager los llama *protegidos*). La app los lee de la caché local de Steam (`appcache/stats/UserGameStatsSchema_<AppID>.bin`), ya no intenta desbloquearlos y da un juego por terminado cuando solo quedan protegidos. La lista los muestra como `🔒 n`.
+- **Protección de reembolso:** Steam reembolsa un juego dentro de los 14 días siguientes a la compra si se jugó menos de 2 horas. Los juegos que la app ve por primera vez ahora se dejan en paz hasta que pasen 14 días o se lleguen a 2 horas, así el idle nunca se come tu plazo de reembolso. La app recuerda cuándo vio cada juego por primera vez (`first_seen.json`, compartido por ambos programas); en el primerísimo inicio todos los juegos cuentan como antiguos, así que no se retiene nada. Las licencias gratuitas no cuentan, y lanzar un juego a mano sigue funcionando. Ajuste: *Protección de reembolso* (activado), días y horas ajustables.
+- **Pruebas:** 8 pruebas nuevas (`test_refund_protected.py`), 252 en total.
+
 ## [3.0.5] – 2026-12-19
 
 ### Añadido – Free Packages: comprobaciones antes de activar

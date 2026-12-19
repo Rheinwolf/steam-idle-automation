@@ -4,6 +4,13 @@
 
 Entrambi i programmi condividono lo stesso numero di versione e vengono pubblicati insieme. Una versione assente qui non contiene modifiche a questo programma.
 
+## [3.0.6] – 2026-12-19
+
+### Aggiunto – Obiettivi protetti e protezione del rimborso
+- **Gli obiettivi protetti vengono saltati:** alcuni obiettivi possono essere assegnati solo dal server del gioco (Steam Achievement Manager li chiama *protetti*). L'app li legge dalla cache locale di Steam (`appcache/stats/UserGameStatsSchema_<AppID>.bin`), non prova più a sbloccarli e considera un gioco finito quando restano solo quelli protetti. L'elenco li mostra come `🔒 n`.
+- **Protezione del rimborso:** Steam rimborsa un gioco entro 14 giorni dall'acquisto se è stato giocato meno di 2 ore. I giochi che l'app vede per la prima volta ora restano intatti finché non passano 14 giorni o si arriva a 2 ore, così l'idle non ti fa mai perdere il rimborso. L'app ricorda quando ha visto ogni gioco per la prima volta (`first_seen.json`, condiviso da entrambi i programmi); al primissimo avvio ogni gioco conta come vecchio, quindi nulla viene trattenuto. Le licenze gratuite non contano e avviare un gioco a mano funziona ancora. Impostazione: *Protezione del rimborso* (attiva), giorni e ore regolabili.
+- **Test:** 6 nuovi test (`refund_protected_test.dart`), 86 in totale.
+
 ## [3.0.5] – 2026-12-19
 
 ### Aggiunto – Free Packages: controlli prima dell'attivazione

@@ -4,6 +4,13 @@
 
 Os dois programas compartilham um mesmo número de versão e saem no mesmo release. Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [3.0.6] – 2026-12-19
+
+### Adicionado – Conquistas protegidas e proteção de reembolso
+- **Conquistas protegidas são puladas:** algumas conquistas só podem ser concedidas pelo servidor do próprio jogo (o Steam Achievement Manager as chama de *protegidas*). O app as lê do cache local do Steam (`appcache/stats/UserGameStatsSchema_<AppID>.bin`), não tenta mais desbloqueá-las e considera um jogo concluído quando só restam protegidas. A lista as mostra como `🔒 n`.
+- **Proteção de reembolso:** o Steam reembolsa um jogo em até 14 dias após a compra se ele foi jogado por menos de 2 horas. Jogos que o app vê pela primeira vez agora ficam intocados até passarem 14 dias ou chegarem a 2 horas, então o idle nunca come seu prazo de reembolso. O app lembra quando viu cada jogo pela primeira vez (`first_seen.json`, compartilhado pelos dois programas); no primeiríssimo início todo jogo conta como antigo, então nada é retido. Licenças gratuitas não contam, e iniciar um jogo manualmente continua funcionando. Opção: *Proteção de reembolso* (ligada), dias e horas ajustáveis.
+- **Testes:** 6 testes novos (`refund_protected_test.dart`), 86 no total.
+
 ## [3.0.5] – 2026-12-19
 
 ### Adicionado – Free Packages: verificações antes de ativar

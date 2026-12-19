@@ -36,6 +36,7 @@ from .config import (
     save_done,
 )
 from .debug_log import LVL_DEBUG, LVL_INFO, LVL_WARN, dlog_debug, dlog_error, dlog_info, dlog_warn, get_logger, is_debug_all
+from . import refund_guard
 from .library import Game
 from .steamworks import environment_for
 
@@ -56,6 +57,7 @@ SKIP_EXCLUDED = "excluded"
 SKIP_PLAYTIME = "playtime"
 SKIP_NO_STATS = "no_stats"
 SKIP_FILTERED = "filtered"
+SKIP_REFUND = "refund"
 
 
 def passes_filter(game: Game, settings: Settings) -> bool:
@@ -72,7 +74,8 @@ def passes_filter(game: Game, settings: Settings) -> bool:
 class Selection:
     todo: list[Game] = field(default_factory=list)
     skipped: dict[str, list[Game]] = field(default_factory=lambda: {
-        SKIP_DONE: [], SKIP_EXCLUDED: [], SKIP_PLAYTIME: [], SKIP_FILTERED: [], SKIP_NO_STATS: []})
+        SKIP_DONE: [], SKIP_EXCLUDED: [], SKIP_PLAYTIME: [], SKIP_FILTERED: [], SKIP_NO_STATS: [],
+        SKIP_REFUND: []})
 
     def estimated_hours(self, settings: Settings) -> float:
         """How long the whole queue takes when every free slot takes the next game."""
@@ -162,6 +165,8 @@ def select_games(games: Iterable[Game], done: set[int], settings: Settings,
             selection.skipped[SKIP_EXCLUDED].append(game)
         elif at_target(game, settings):
             selection.skipped[SKIP_PLAYTIME].append(game)
+        elif refund_guard.is_held(game.appid):
+            selection.skipped[SKIP_REFUND].append(game)
         else:
             selection.todo.append(game)
     # Default: games closest to the target first, so they are finished soonest
@@ -296,11 +301,12 @@ def select_achievement_games(
             selection.skipped[SKIP_FILTERED].append(game)
         elif game.appid in excluded:
             selection.skipped[SKIP_EXCLUDED].append(game)
-        elif game.appid in done or (game.achievements_total is not None and game.achievements_total > 0
-                                    and game.achievements_unlocked >= game.achievements_total):
+        elif game.appid in done or game.achievements_reachable_done:
             selection.skipped[SKIP_DONE].append(game)
         elif not game.has_achievements:
             selection.skipped[SKIP_NO_STATS].append(game)
+        elif refund_guard.is_held(game.appid):
+            selection.skipped[SKIP_REFUND].append(game)
         else:
             selection.todo.append(game)
     order = normalize_achievements_order(settings.achievements_order)
@@ -319,7 +325,7 @@ def select_achievement_games(
 def worker_command(appid: int, seconds: float, achievements: bool, dll: Optional[str],
                    stop_file: Optional[str], achievements_only: bool = False,
                    frozen: Optional[bool] = None, achievements_max: int = 0,
-                   achievements_delay: float = 0.0, debug: bool = False) -> list[str]:
+                   achievements_delay: float = 0.0, debug: bool = False, steam_path: str = "") -> list[str]:
     is_exe = bool(getattr(sys, "frozen", False)) if frozen is None else frozen
     prefix = [sys.executable, "--worker"] if is_exe else [sys.executable, "-m", "steam_idle.worker"]
     cmd = [*prefix, "--appid", str(appid),
@@ -337,6 +343,8 @@ def worker_command(appid: int, seconds: float, achievements: bool, dll: Optional
         cmd += ["--dll", dll]
     if stop_file:
         cmd += ["--stop-file", stop_file]
+    if steam_path.strip() and (achievements or achievements_only):
+        cmd += ["--steam-path", steam_path.strip()]
     if debug:
         cmd.append("--debug")
     return cmd
@@ -400,7 +408,8 @@ def estimate_remaining(running_remaining: Iterable[float], pending: Iterable[flo
     return end
 
 
-ACHIEVEMENT_LINE = re.compile(r"Achievements: (\d+) newly unlocked, (\d+) in total(?:, (\d+) remaining)?")
+ACHIEVEMENT_LINE = re.compile(
+    r"Achievements: (\d+) newly unlocked, (\d+) in total(?:, (\d+) remaining)?(?:, (\d+) protected)?")
 SINGLE_ACHIEVEMENT_LINE = re.compile(r"Achievement (\d+)/(\d+):")
 
 
@@ -409,7 +418,8 @@ class Job:
 
     def __init__(self, game: Game, seconds: float, achievements: bool, dll: Optional[str],
                  stop_dir: Path, on_line: Callable[["Job", str], None], achievements_only: bool = False,
-                 achievements_max: int = 0, achievements_delay: float = 0.0, debug: bool = False) -> None:
+                 achievements_max: int = 0, achievements_delay: float = 0.0, debug: bool = False,
+                 steam_path: str = "") -> None:
         self.game = game
         self.seconds = seconds
         self.started = time.monotonic()
@@ -418,6 +428,7 @@ class Job:
         self.final_status: Optional[str] = None
         self.achievements: Optional[tuple[int, int]] = None  # (newly unlocked, total)
         self.achievements_remaining: Optional[int] = None
+        self.achievements_protected: Optional[int] = None
         self.unlocked_now = 0
         self.achievements_total: Optional[int] = game.achievements_total
         env = environment_for(game.appid)
@@ -426,7 +437,8 @@ class Job:
         env["PYTHONIOENCODING"] = "utf-8"
         env["PYTHONUNBUFFERED"] = "1"
         cmd = worker_command(game.appid, seconds, achievements, dll, str(self.stop_file), achievements_only,
-                             achievements_max=achievements_max, achievements_delay=achievements_delay, debug=debug)
+                             achievements_max=achievements_max, achievements_delay=achievements_delay, debug=debug,
+                             steam_path=steam_path)
         self.process = subprocess.Popen(
             cmd,
             env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
@@ -454,6 +466,8 @@ class Job:
                 self.unlocked_now = max(self.unlocked_now, int(found.group(1)))
                 self.achievements_total = int(found.group(2))
                 self.achievements_remaining = int(found.group(3)) if found.group(3) is not None else 0
+                if found.group(4) is not None:
+                    self.achievements_protected = int(found.group(4))
             if " STATUS " in f" {line} ":
                 parts = line.split("STATUS ", 1)[1].split()
                 if parts:
@@ -891,7 +905,8 @@ class Scheduler:
                                          achievements_only=ach_only,
                                          achievements_max=self.settings.achievements_max,
                                          achievements_delay=self.settings.achievements_delay_seconds,
-                                         debug=is_debug_all()))
+                                         debug=is_debug_all(),
+                                         steam_path=getattr(self.settings, "steam_path", "") or ""))
                     started = True
                 except OSError as exc:
                     if self.slot_pool is not None:

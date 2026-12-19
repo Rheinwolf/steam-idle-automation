@@ -4,6 +4,13 @@
 
 Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Release. Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [3.0.6] – 2026-12-19
+
+### Neu – Geschützte Achievements und Refund-Schutz
+- **Geschützte Achievements werden übersprungen:** Manche Achievements kann nur der Server des Spiels vergeben (Steam Achievement Manager nennt sie *geschützt*). Die App liest sie aus Steams lokalem Cache (`appcache/stats/UserGameStatsSchema_<AppID>.bin`), versucht sie nicht mehr freizuschalten und zählt ein Spiel als fertig, wenn nur noch geschützte übrig sind. Die Liste zeigt sie als `🔒 n`.
+- **Refund-Schutz:** Steam erstattet ein Spiel bis 14 Tage nach dem Kauf, wenn es unter 2 Stunden gespielt wurde. Spiele, die die App zum ersten Mal sieht, bleiben jetzt unangetastet, bis 14 Tage vorbei oder 2 Stunden erreicht sind – Idlen frisst dir also nie die Erstattung weg. Die App merkt sich, wann sie jedes Spiel zuerst gesehen hat (`first_seen.json`, gemeinsam für beide Programme); beim allerersten Start gilt jedes Spiel als alt, es wird also nichts zurückgehalten. Gratis-Lizenzen zählen nicht, und von Hand starten geht weiterhin. Einstellung: *Refund-Schutz* (an), Tage und Stunden einstellbar.
+- **Tests:** 6 neue Tests (`refund_protected_test.dart`), insgesamt 86.
+
 ## [3.0.5] – 2026-12-19
 
 ### Neu – Free Packages: Prüfungen vor dem Aktivieren
