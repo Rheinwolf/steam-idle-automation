@@ -4,7 +4,7 @@
 
 O app de celular tem o mesmo número de versão dos programas do PC e é recompilado a cada release. Se uma versão não aparece aqui, ela não traz mudanças no app.
 
-## [3.3.3] – 2026-12-19
+## [3.3.4] – 2026-12-19
 
 ### Adicionado – Alarme quando o PC fica offline
 - **Alarme offline:** com as notificações ligadas, o app também avisa quando um PC que respondia fica inacessível por 15 a 240 minutos (queda de energia, travamento, reinício por atualização), uma vez por queda, e avisa quando volta a ficar acessível. Configuração por PC na página *Controle remoto* (ligado, 30 minutos). O Android verifica a cada 15 minutos aprox., o iOS quando o sistema deixa o app rodar.
