@@ -46,6 +46,12 @@ O programa pergunta à Steam o que você já tem, o que está na lista de desejo
 - **Motivos claros em vez de "sem SubID gratuito":** quando uma página da loja não oferece nada para adicionar, a lista agora diz por quê: *custa dinheiro (17,49€, -75%)* para jogos só em promoção ou em fim de semana grátis, *Acesso Antecipado sem opção de compra – não é mais vendido a novos jogadores*, *retirado da venda*, *ainda não lançado (em breve)*, *free-to-play só pelo cliente Steam* ou *sem opção de compra na página – removido ou não vendido na sua região*. Títulos pagos vão para o grupo *custa dinheiro* e são verificados de novo após uma semana.
 - Entradas puladas antes mantêm o texto antigo até você usar *Tentar pulados de novo*.
 
+**Acesso Antecipado, playtests fechados, a Steam decide o limite (3.4.3):**
+
+- **Acesso Antecipado agora é reconhecido:** a 3.4.1 ainda escrevia "sem SubID gratuito" para Idle Medieval Tavern. O motivo: toda página da loja Steam tem uma regra de estilo que cita a caixa de compra, mesmo quando a página não tem nenhuma, e a verificação achava que era uma. Agora só conta uma caixa de compra de verdade, então a lista diz *Acesso Antecipado sem opção de compra – não é mais vendido a novos jogadores*. Quando `/api/appdetails` não sabe nada de um app (jogos retirados), a própria página da loja também é lida em vez de "sem página da loja para sua conta".
+- **Playtests fechados:** Gridiron, NightSpawn e páginas parecidas só oferecem *Solicitar acesso* – a lista agora diz *playtest fechado – só por "Solicitar acesso" na página da loja*.
+- **A Steam decide o limite, não nosso contador:** o contador próprio (cerca de 30 a cada 90 minutos) só estima o limite da Steam; adições manuais e o outro app podem adiantá-lo (mostrava 32/30 enquanto adicionar à mão ainda funcionava). Quando ele diz "cheio", o próximo pacote é tentado mesmo assim: se a Steam aceitar, a Steam decide a partir daí até ela mesma informar o limite – só então começa o cooldown.
+
 ## O limite da Steam
 
 A Steam permite cerca de **30 ativações a cada 90 minutos** (janela móvel). O programa conta sozinho (`free_window_limit` / `free_window_minutes`, ajustáveis) e espera durante a pausa (91 minutos por padrão) em vez de bombardear a Steam.

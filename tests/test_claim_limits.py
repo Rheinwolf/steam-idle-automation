@@ -123,13 +123,32 @@ class WindowTests(unittest.TestCase):
             preset_filter("all"), SteamWebSession("s", "l"), set(), set(), h,
             preloaded_items=[FreeItem(appid=1, subid=101, name="A")],
             use_store_search=False, request_delay=0.0,
-            claim_fn=lambda sid, _s: (calls.append(sid), (CLAIM_OK, "added"))[1],
+            claim_fn=lambda sid, _s: (calls.append(sid), (CLAIM_RATE_LIMITED, "code 53"))[1],
             window_limit=3, window_minutes=90, clock=lambda: now,
         )
-        self.assertEqual(calls, [])  # never asked Steam
+        # v3.4.3: the own counter only guesses – Steam is asked once and has the final word.
+        self.assertEqual(calls, [101])
         self.assertTrue(stats.rate_limited)
-        self.assertTrue(stats.window_full)
+        self.assertEqual(stats.claimed, 0)
         self.assertGreater(stats.resume_at, now)
+
+    def test_steam_overrules_a_full_counter(self) -> None:
+        # Tobias' case: counter said 32/30, but adding by hand worked – Steam decides.
+        h = ClaimedHistory()
+        now = 2_500_000.0
+        for i in range(32):
+            h.record_success(FreeItem(subid=800 + i), now=now - 1000 + i)
+        items = [FreeItem(appid=i, subid=100 + i, name=f"G{i}") for i in range(1, 4)]
+        calls: list[int] = []
+        stats = claim_free_batch(
+            preset_filter("all"), SteamWebSession("s", "l"), set(), set(), h,
+            preloaded_items=items, use_store_search=False, request_delay=0.0, batch_size=0,
+            claim_fn=lambda sid, _s: (calls.append(sid), (CLAIM_OK, "added"))[1],
+            window_limit=30, window_minutes=90, clock=lambda: now,
+        )
+        self.assertEqual(calls, [101, 102, 103])
+        self.assertEqual(stats.claimed, 3)
+        self.assertFalse(stats.rate_limited)
 
     def test_batch_counts_new_activations(self) -> None:
         h = ClaimedHistory()
@@ -138,11 +157,12 @@ class WindowTests(unittest.TestCase):
         stats = claim_free_batch(
             preset_filter("all"), SteamWebSession("s", "l"), set(), set(), h,
             preloaded_items=items, use_store_search=False, request_delay=0.0, batch_size=0,
-            claim_fn=lambda *_: (CLAIM_OK, "added"),
+            claim_fn=lambda sid, _s: (CLAIM_OK, "added") if sid < 103 else (CLAIM_RATE_LIMITED, "code 53"),
             window_limit=2, window_minutes=90, clock=lambda: now,
         )
         self.assertEqual(stats.claimed, 2)
-        self.assertTrue(stats.window_full)
+        self.assertEqual(h.window_count(90, now), 2)
+        self.assertTrue(stats.rate_limited)
 
 
 class ConfigTests(unittest.TestCase):

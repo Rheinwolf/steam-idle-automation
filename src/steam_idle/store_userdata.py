@@ -307,7 +307,9 @@ def fetch_store_parent(appid: int, opener: Callable[..., Any]) -> Optional[tuple
 def precheck_reason(appid: Optional[int], owned_apps: set[int], cache: AppDetailsCache,
                     fetch: Callable[[int], Optional[AppInfo]],
                     fetch_parent: Optional[Callable[[int], Optional[tuple[int, str]]]] = None,
-                    *, when: str = "before") -> Optional[tuple[str, str]]:
+                    *, when: str = "before",
+                    fetch_page_reason: Optional[Callable[[int], Optional[str]]] = None,
+                    ) -> Optional[tuple[str, str]]:
     """``(category, reason)`` when Steam would refuse this package anyway, else ``None``.
 
     * DLC / soundtracks: base game from ``fullgame`` in ``/api/appdetails``.
@@ -336,6 +338,11 @@ def precheck_reason(appid: Optional[int], owned_apps: set[int], cache: AppDetail
             return None
         cache.put(appid, info)
     if not info.ok:
+        # appdetails knows nothing, but the store page may still say why (Early Access
+        # without a buy box, removed from sale, coming soon, a price in another region).
+        page_why = fetch_page_reason(appid) if fetch_page_reason is not None else None
+        if page_why:
+            return PRE_UNAVAILABLE, f"{page_why} – {suffix}"
         return PRE_UNAVAILABLE, f"no store page for your account (region lock or removed) – {suffix}"
     if info.type in NEEDS_BASE_GAME_TYPES and info.parent == 0 and fetch_parent is not None:
         found = fetch_parent(appid)

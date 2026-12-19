@@ -46,6 +46,12 @@ El programa pregunta a Steam qué tienes, qué está en tu lista de deseados e i
 - **Motivos claros en vez de «sin SubID gratuito»:** cuando una página de la tienda no ofrece nada que añadir, la lista dice ahora por qué: *cuesta dinero (17,49€, -75%)* en juegos solo rebajados o con fin de semana gratis, *Acceso anticipado sin opción de compra – ya no se vende a jugadores nuevos*, *retirado de la venta*, *aún no publicado (próximamente)*, *free-to-play solo a través del cliente de Steam* o *sin opción de compra en la página – retirado o no vendido en tu región*. Los títulos de pago van al grupo *cuesta dinero* y se revisan de nuevo tras una semana.
 - Las entradas omitidas antes conservan su texto antiguo hasta que uses *Reintentar omitidos*.
 
+**Acceso anticipado, playtests cerrados, Steam decide el límite (3.4.3):**
+
+- **El acceso anticipado se reconoce:** la 3.4.1 aún escribía «sin SubID gratuito» para Idle Medieval Tavern. El motivo: cada página de la tienda de Steam lleva una regla de estilo que menciona la caja de compra, aunque la página no tenga ninguna, y la comprobación la tomaba por una. Ahora solo cuenta una caja de compra real, así que la lista dice *Acceso anticipado sin opción de compra – ya no se vende a jugadores nuevos*. Cuando `/api/appdetails` no sabe nada de una app (juegos retirados), también se lee la propia página de la tienda en vez de «sin página de tienda para tu cuenta».
+- **Playtests cerrados:** Gridiron, NightSpawn y páginas parecidas solo ofrecen *Solicitar acceso* – la lista dice ahora *playtest cerrado – solo mediante «Solicitar acceso» en la página de la tienda*.
+- **Steam decide el límite, no nuestro contador:** el contador propio (unos 30 cada 90 minutos) solo estima el límite de Steam; añadir a mano y la otra app pueden adelantarlo (mostraba 32/30 mientras añadir a mano seguía funcionando). Cuando dice «lleno», el siguiente paquete se intenta igualmente: si Steam lo acepta, Steam decide desde entonces hasta que informe del límite él mismo; solo entonces empieza el cooldown.
+
 ## El límite de Steam
 
 Steam permite unas **30 activaciones cada 90 minutos** (ventana móvil). El programa las cuenta (`free_window_limit` / `free_window_minutes`, ajustables) y espera durante la pausa (91 minutos por defecto) en vez de saturar a Steam.
