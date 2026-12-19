@@ -4,6 +4,13 @@
 
 Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Release. Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [3.1.8] – 2026-12-19
+
+### Neu – Viele Steam-Keys auf einmal einlösen
+- **Keys einlösen:** Ein neuer Knopf *Keys einlösen …* im Reiter Free Packages öffnet ein Fenster. Beliebigen Text einfügen (Mail, Bundle-Seite, Liste) – die App findet jeden Steam-Key darin und löst ihn mit dem Free-Packages-Login nacheinander mit ein paar Sekunden Abstand in deinem Konto ein.
+- Jeder Key zeigt sein Ergebnis (eingelöst, schon im Besitz, ungültig, schon benutzt, Basisspiel fehlt, Region gesperrt …). Erreicht Steam sein Stundenlimit, hält die App an und der Rest bleibt *wartend*. Die Verlaufsdatei `keys_redeemed.json` speichert Keys nur gekürzt (`ABCDE-*****-*****`).
+- **Tests:** 5 neue Tests (`key_redeem_test.dart`), insgesamt 119.
+
 ## [3.1.7] – 2026-12-19
 
 ### Neu – Steams eigene steamclient64.dll

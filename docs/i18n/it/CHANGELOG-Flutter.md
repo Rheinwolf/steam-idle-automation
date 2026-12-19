@@ -4,6 +4,13 @@
 
 Entrambi i programmi condividono lo stesso numero di versione e vengono pubblicati insieme. Una versione assente qui non contiene modifiche a questo programma.
 
+## [3.1.8] – 2026-12-19
+
+### Aggiunto – Riscattare molte chiavi Steam in una volta
+- **Riscatta chiavi:** un nuovo pulsante *Riscatta chiavi …* nella scheda Free Packages apre una finestra. Incolla qualsiasi testo (mail, pagina di un bundle, elenco): l'app trova ogni chiave Steam e le riscatta una dopo l'altra sul tuo account, a pochi secondi di distanza, con l'accesso di Free Packages.
+- Ogni chiave mostra il suo esito (riscattata, già posseduta, non valida, già usata, manca il gioco base, bloccata per regione …). Raggiunto il limite orario di Steam l'app si ferma e il resto resta *in attesa*. Il file di cronologia `keys_redeemed.json` conserva le chiavi solo abbreviate (`ABCDE-*****-*****`).
+- **Test:** 5 nuovi test (`key_redeem_test.dart`), 119 in totale.
+
 ## [3.1.7] – 2026-12-19
 
 ### Aggiunto – La steamclient64.dll di Steam

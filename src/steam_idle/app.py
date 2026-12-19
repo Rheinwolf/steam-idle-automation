@@ -71,7 +71,7 @@ from .scheduler import (MODE_ACHIEVEMENTS, MODE_IDLE, SKIP_DONE, SKIP_EXCLUDED, 
 from .steam_login import capture_steam_login, clear_login_profile, refresh_steam_cookies_headless
 from .steamworks import SteamworksError, find_dll
 from .virtual_table import VirtualTable
-from . import card_farming, free_watch, play_detect, license_cleanup, purchase_result, qrcodegen, refund_guard, remote_server, updater
+from . import card_farming, free_watch, play_detect, key_redeem, license_cleanup, purchase_result, qrcodegen, refund_guard, remote_server, updater
 
 # Emergency brake for silent session renewals inside the Free Packages pipeline
 RENEW_BRAKE_MAX = 3
@@ -931,6 +931,8 @@ class App:
                    command=self.on_free_retry_rejected).pack(side="left", padx=(10, 0))
         ttk.Button(view_row, text=t("lic_open"), style="Compact.TButton",
                    command=self._open_license_cleanup).pack(side="left", padx=(6, 0))
+        ttk.Button(view_row, text=t("keys_open"), style="Compact.TButton",
+                   command=self._open_key_redeem).pack(side="left", padx=(6, 0))
         self._free_view_sort_map = {key: t(f"free_view_sort_{key}") for key in VIEW_SORTS}
         self.vars["free_sort_by"] = tk.StringVar(
             value=self._free_view_sort_map[normalize_view_sort(s.free_sort_by)]
@@ -4595,6 +4597,130 @@ class App:
         win.protocol("WM_DELETE_WINDOW", close)
         self._card_ui_hook = lambda: fill() if win.winfo_exists() else None
         load()
+
+    # -- Redeem many keys (G) -------------------------------------------------
+    def _open_key_redeem(self) -> None:
+        """Window: paste text, every Steam key in it is redeemed one after another."""
+        t = self.t
+        self._sync_free_vars_to_settings()
+        s = self.settings
+        session = SteamWebSession(s.free_sessionid, s.free_steam_login_secure)
+        if not session.is_configured:
+            messagebox.showwarning(t("title"), t("free_need_cookies"))
+            return
+        old = getattr(self, "_keys_win", None)
+        if old is not None:
+            try:
+                old.lift()
+                return
+            except tk.TclError:
+                pass
+        win = tk.Toplevel(self.root)
+        self._keys_win = win
+        win.title(t("keys_title"))
+        win.geometry("820x600")
+        win.transient(self.root)
+        frame = ttk.Frame(win, padding=10)
+        frame.pack(fill="both", expand=True)
+        ttk.Label(frame, text=t("keys_hint"), style="Muted.TLabel", wraplength=780,
+                  justify="left").pack(anchor="w", pady=(0, 6))
+        text = tk.Text(frame, height=7, wrap="word", bg=CARD, fg=TEXT, insertbackground=TEXT,
+                       bd=0, highlightthickness=0, padx=8, pady=6)
+        text.pack(fill="x")
+        found = tk.StringVar(value=t("keys_found", n=0))
+        ttk.Label(frame, textvariable=found, style="Muted.TLabel").pack(anchor="w", pady=(4, 6))
+        cols = ("key", "state", "title")
+        tree = ttk.Treeview(frame, columns=cols, show="headings", selectmode="none")
+        for col, width in zip(cols, (210, 170, 400)):
+            tree.heading(col, text=t(f"keys_col_{col}"))
+            tree.column(col, width=width, anchor="w")
+        tree.pack(fill="both", expand=True)
+        status = tk.StringVar(value="")
+        ttk.Label(frame, textvariable=status, style="Muted.TLabel", wraplength=780,
+                  justify="left").pack(anchor="w", pady=(6, 0))
+        buttons = ttk.Frame(frame)
+        buttons.pack(fill="x", pady=(6, 0))
+        state: dict = {"busy": False, "stop": False}
+
+        def keys_now() -> list[str]:
+            return key_redeem.extract_keys(text.get("1.0", "end"))
+
+        def refresh_found(*_args) -> None:
+            found.set(t("keys_found", n=len(keys_now())))
+
+        def show(result: "key_redeem.RedeemResult") -> None:
+            label = t(f"keys_state_{result.state}")
+            title = result.title or result.detail
+            iid = result.key
+            if tree.exists(iid):
+                tree.item(iid, values=(result.key, label, title))
+            else:
+                tree.insert("", "end", iid=iid, values=(result.key, label, title))
+
+        def start() -> None:
+            keys = keys_now()
+            if not keys or state["busy"]:
+                return
+            if not messagebox.askyesno(t("keys_title"), t("keys_confirm", n=len(keys)), parent=win):
+                return
+            state["busy"], state["stop"] = True, False
+            tree.delete(*tree.get_children())
+            for key in keys:
+                show(key_redeem.RedeemResult(key, key_redeem.STATE_WAITING))
+            btn_start.state(["disabled"])
+            btn_stop.state(["!disabled"])
+            status.set(t("keys_running"))
+
+            def work() -> None:
+                def on_result(result) -> None:
+                    self.events.put(("call", lambda r=result: show(r) if win.winfo_exists() else None))
+                    if result.state != key_redeem.STATE_WAITING:
+                        self.log(f"Key {key_redeem.mask(result.key)}: {result.state} {result.title or result.detail}")
+
+                results = key_redeem.redeem_all(keys, lambda k: key_redeem.redeem_key(k, session),
+                                                on_result=on_result, should_stop=lambda: state["stop"])
+                try:
+                    key_redeem.append_history(cfg.DATA_DIR, results)
+                except OSError:
+                    pass
+
+                def done() -> None:
+                    state["busy"] = False
+                    if not win.winfo_exists():
+                        return
+                    counts = key_redeem.summary(results)
+                    msg = t("keys_done", ok=counts.get(key_redeem.STATE_REDEEMED, 0),
+                            owned=counts.get(key_redeem.STATE_OWNED, 0),
+                            waiting=counts.get(key_redeem.STATE_WAITING, 0))
+                    if counts.get(key_redeem.STATE_RATE_LIMIT):
+                        msg += " " + t("keys_rate_limited")
+                    if counts.get(key_redeem.STATE_AUTH):
+                        msg += " " + t("free_need_cookies")
+                    status.set(msg)
+                    btn_start.state(["!disabled"])
+                    btn_stop.state(["disabled"])
+                self.events.put(("call", done))
+            threading.Thread(target=work, daemon=True).start()
+
+        def stop() -> None:
+            state["stop"] = True
+            btn_stop.state(["disabled"])
+
+        def close() -> None:
+            state["stop"] = True
+            self._keys_win = None
+            win.destroy()
+
+        btn_start = ttk.Button(buttons, text=t("keys_start"), style="Accent.TButton", command=start)
+        btn_start.pack(side="left")
+        btn_stop = ttk.Button(buttons, text=t("cards_stop"), command=stop)
+        btn_stop.pack(side="left", padx=(6, 0))
+        btn_stop.state(["disabled"])
+        ttk.Button(buttons, text=t("free_skipped_close"), command=close).pack(side="right")
+        text.bind("<KeyRelease>", refresh_found)
+        text.bind("<<Paste>>", lambda e: win.after(50, refresh_found))
+        win.protocol("WM_DELETE_WINDOW", close)
+        text.focus_set()
 
     # -- Clean up free licenses (#14) ----------------------------------------
     def _open_license_cleanup(self) -> None:

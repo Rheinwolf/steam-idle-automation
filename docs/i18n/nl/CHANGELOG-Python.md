@@ -4,6 +4,13 @@
 
 Beide programma's delen één versienummer en verschijnen in dezelfde release. Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [3.1.8] – 2026-12-19
+
+### Toegevoegd – Veel Steam-keys tegelijk inwisselen
+- **Keys inwisselen:** een nieuwe knop *Keys inwisselen …* op het tabblad Free Packages opent een venster. Plak willekeurige tekst (mail, bundelpagina, lijst) – de app vindt elke Steam-key erin en wisselt ze een voor een in op je account, met een paar seconden pauze, via de Free Packages-login.
+- Elke key toont zijn resultaat (ingewisseld, al in bezit, ongeldig, al gebruikt, basisspel ontbreekt, regio geblokkeerd …). Bij Steams uurlimiet stopt de app en blijft de rest *wachtend*. Het geschiedenisbestand `keys_redeemed.json` bewaart keys alleen ingekort (`ABCDE-*****-*****`).
+- **Tests:** 8 nieuwe tests (`test_key_redeem.py`), in totaal 318.
+
 ## [3.1.7] – 2026-12-19
 
 ### Toegevoegd – Steams eigen steamclient64.dll

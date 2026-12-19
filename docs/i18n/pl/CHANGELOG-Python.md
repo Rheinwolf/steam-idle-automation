@@ -4,6 +4,13 @@
 
 Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [3.1.8] – 2026-12-19
+
+### Dodano – Aktywacja wielu kluczy Steam naraz
+- **Aktywuj klucze:** nowy przycisk *Aktywuj klucze …* na karcie Free Packages otwiera okno. Wklej dowolny tekst (mail, strona bundla, lista) – aplikacja znajdzie w nim każdy klucz Steam i aktywuje je po kolei na twoim koncie, co kilka sekund, używając logowania Free Packages.
+- Każdy klucz pokazuje wynik (aktywowany, już posiadany, nieprawidłowy, już użyty, brak gry podstawowej, blokada regionu …). Po osiągnięciu godzinnego limitu Steama aplikacja się zatrzymuje, a reszta pozostaje *oczekująca*. Plik historii `keys_redeemed.json` zapisuje klucze tylko skrócone (`ABCDE-*****-*****`).
+- **Testy:** 8 nowych testów (`test_key_redeem.py`), łącznie 318.
+
 ## [3.1.7] – 2026-12-19
 
 ### Dodano – Własna steamclient64.dll Steama

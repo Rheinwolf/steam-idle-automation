@@ -4,6 +4,13 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [3.1.8] – 2026-12-19
+
+### Added – Redeem many Steam keys at once
+- **Redeem keys:** a new *Redeem keys …* button on the Free Packages tab opens a window. Paste any text (a mail, a bundle page, a list) – the app finds every Steam key in it and redeems them on your account one after another, a few seconds apart, using the Free Packages login.
+- Each key shows its result (redeemed, already owned, invalid, already used, base game missing, region locked …). When Steam's hourly limit is reached the app stops and the rest stay *waiting*. The history file `keys_redeemed.json` keeps keys only shortened (`ABCDE-*****-*****`).
+- **Tests:** 5 new tests (`key_redeem_test.dart`), 119 in total.
+
 ## [3.1.7] – 2026-12-19
 
 ### Added – Steam's own steamclient64.dll
