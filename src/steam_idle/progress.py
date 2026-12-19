@@ -107,6 +107,21 @@ class LibraryView:
     achievements_total: int = 0
 
 
+def live_played_hours(library_hours: float, job) -> float:
+    """Hours of a running game without counting the current run twice.
+
+    The library is reloaded while games run (auto refresh) and Steam's own number
+    already contains part of the current run. Adding the whole run time on top of
+    that showed e.g. 30.8 h for a game that really had 25.9 h with a 26 h target.
+    The run itself started at ``job.start_hours``, so start + run time is the true
+    value; Steam's number wins only when it is higher.
+    """
+    start = getattr(job, "start_hours", -1.0)
+    if start is None or start < 0:
+        return library_hours + job.elapsed / 3600
+    return max(library_hours, start + job.elapsed / 3600)
+
+
 def build_view(games: Iterable[Game], settings: Settings, done: set[int], snapshot: Optional[Snapshot],
                session_seconds: Optional[dict[int, float]] = None, active: bool = False,
                *, random_seed: Optional[int] = None) -> LibraryView:
@@ -130,8 +145,9 @@ def build_view(games: Iterable[Game], settings: Settings, done: set[int], snapsh
     rows = []
     for game in games:
         job = running.get(game.appid)
-        extra = session.get(game.appid, 0.0) + (job.elapsed if job else 0.0)
-        played = game.playtime_hours + extra / 3600
+        played = game.playtime_hours + session.get(game.appid, 0.0) / 3600
+        if job is not None:
+            played = live_played_hours(played, job)
         if target > 0:
             fraction = min(1.0, played / target)
         elif game.appid in done:
