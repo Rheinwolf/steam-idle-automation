@@ -77,7 +77,8 @@ begin
     DesignSetLayeredWindowAttributes(WizardForm.Handle, 0, DesignFadeAlpha, DesignLwaAlpha);
 end;
 
-procedure DesignInitializeWizard; <event('InitializeWizard')>;
+<event('InitializeWizard')>
+procedure DesignInitializeWizard;
 begin
   if WizardSilent then exit;
   try
@@ -144,7 +145,8 @@ begin
     if DesignSpin[I] <> nil then DesignSpin[I].Visible := False;
 end;
 
-procedure DesignCurPageChanged(CurPageID: Integer); <event('CurPageChanged')>;
+<event('CurPageChanged')>
+procedure DesignCurPageChanged(CurPageID: Integer);
 begin
   if CurPageID = wpInstalling then
     DesignStartSpinner()
@@ -152,7 +154,8 @@ begin
     DesignStopSpinner();
 end;
 
-procedure DesignDeinitializeSetup; <event('DeinitializeSetup')>;
+<event('DeinitializeSetup')>
+procedure DesignDeinitializeSetup;
 begin
   if DesignSpinTimer <> 0 then DesignKillTimer(0, DesignSpinTimer);
   if DesignFadeTimer <> 0 then DesignKillTimer(0, DesignFadeTimer);

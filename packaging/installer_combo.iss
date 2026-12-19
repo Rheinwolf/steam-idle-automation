@@ -267,7 +267,8 @@ end;
 
 { Before the wizard: is one of the installed programs running? Offer to
   close it (the sub-Setups would otherwise have to do it without asking). }
-function ComboInitializeSetup: Boolean; <event('InitializeSetup')>;
+<event('InitializeSetup')>
+function ComboInitializeSetup: Boolean;
 var
   Dirs: TArrayOfString;
 begin
@@ -289,7 +290,8 @@ var
 
 { The desktop checkbox starts ticked when a program's shortcut is on the
   desktop right now, so an update keeps it unless the user unticks it. }
-procedure ComboCurPageChanged(CurPageID: Integer); <event('CurPageChanged')>;
+<event('CurPageChanged')>
+procedure ComboCurPageChanged(CurPageID: Integer);
 begin
   if (CurPageID <> wpSelectTasks) or ComboTasksPrepared then exit;
   ComboTasksPrepared := True;

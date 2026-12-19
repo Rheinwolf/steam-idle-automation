@@ -85,14 +85,16 @@ begin
 end;
 
 { 1) Before the wizard: is the program running? Offer to close it. }
-function UpdateInitializeSetup: Boolean; <event('InitializeSetup')>;
+<event('InitializeSetup')>
+function UpdateInitializeSetup: Boolean;
 begin
   Result := SiaAskAndClose('{#AppName}', SiaCloseDirs(), SiaSplit('{#CloseExes}'), not WizardSilent);
 end;
 
 { 2) Right before copying files: it may have been started again meanwhile
      (the user already agreed, so no second question). }
-function UpdatePrepareToInstall(var NeedsRestart: Boolean): String; <event('PrepareToInstall')>;
+<event('PrepareToInstall')>
+function UpdatePrepareToInstall(var NeedsRestart: Boolean): String;
 begin
   Result := '';
   if SiaInstallDir('{#UninstallKey}') = '' then exit;
@@ -106,7 +108,8 @@ begin
 end;
 
 { 3) Update: the checkbox follows the desktop as it is now. }
-procedure UpdateCurPageChanged(CurPageID: Integer); <event('CurPageChanged')>;
+<event('CurPageChanged')>
+procedure UpdateCurPageChanged(CurPageID: Integer);
 var
   I: Integer;
 begin
