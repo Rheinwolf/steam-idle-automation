@@ -180,12 +180,8 @@ jobs:
             os: ubuntu-latest
           - label: linux-arm64 AppImage
             os: ubuntu-24.04-arm
-          - label: macos-arm64 ZIP (macos-latest)
+          - label: macos-arm64 ZIP
             os: macos-latest
-          - label: macos-arm64 ZIP (macos-14)
-            os: macos-14
-          - label: macos-arm64 ZIP (macos-15)
-            os: macos-15
     steps:
       - name: Check out (SHA-256 repository)
         shell: bash
