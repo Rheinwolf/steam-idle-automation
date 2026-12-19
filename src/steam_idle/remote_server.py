@@ -6,8 +6,9 @@ documented in ``docs/REMOTE_API.md``.
 
 Security: every API call needs the 8-character pairing code (``Authorization:
 Bearer <code>``). After ``max_failures`` wrong codes an address is locked out
-for ``lockout_seconds``. The server only speaks plain HTTP: in the home network
-that is fine for a pairing code, on the road Tailscale encrypts the traffic.
+for ``lockout_seconds``. With encryption on (the default) the server speaks
+HTTPS with a certificate the PC made itself (``remote_tls``); the phone pins its
+fingerprint from the QR code. Without it the server speaks plain HTTP.
 """
 from __future__ import annotations
 
@@ -16,6 +17,7 @@ import json
 import re
 import secrets
 import socket
+import ssl
 import sys
 import threading
 import time
@@ -23,6 +25,8 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any, Callable, Optional, Protocol
 from urllib.parse import parse_qs, urlsplit
+
+from . import remote_tls
 
 API_VERSION = 1
 # What a client (the web page today, a native app later) may rely on. Bump
@@ -114,8 +118,18 @@ def local_addresses() -> list[tuple[str, str]]:
     return out
 
 
-def remote_url(ip: str, port: int, token: str = "") -> str:
-    return f"http://{ip}:{port}/" + (f"?t={normalize_token(token)}" if token else "")
+def remote_url(ip: str, port: int, token: str = "", fingerprint: str = "", secret: str = "") -> str:
+    """Link for the QR code. With a certificate fingerprint it is ``https`` and carries
+    the fingerprint (``fp``, base64url) and the pairing secret (``s``) for pinning."""
+    scheme = "https" if fingerprint else "http"
+    params = []
+    if token:
+        params.append(f"t={normalize_token(token)}")
+    if fingerprint:
+        params.append(f"fp={remote_tls.fingerprint_b64(fingerprint)}")
+        if secret:
+            params.append(f"s={secret}")
+    return f"{scheme}://{ip}:{port}/" + ("?" + "&".join(params) if params else "")
 
 
 def page(rows: list[dict], offset: int, limit: int) -> dict:
@@ -124,10 +138,11 @@ def page(rows: list[dict], offset: int, limit: int) -> dict:
     return {"total": total, "offset": start, "items": rows[start:start + limit]}
 
 
-def ping_info(app_kind: str, version: str) -> dict:
+def ping_info(app_kind: str, version: str, tls: bool = False) -> dict:
     """Unauthenticated hello: lets a client recognise the PC before pairing."""
+    caps = list(CAPABILITIES) + (["tls"] if tls else [])
     return {"app": app_kind, "version": version, "api": API_VERSION, "name": socket.gethostname(),
-            "capabilities": list(CAPABILITIES)}
+            "tls": tls, "capabilities": caps}
 
 
 def manifest() -> dict:
@@ -230,6 +245,9 @@ class RemoteServer:
         self.feed = EventFeed()
         self._watch_stop = threading.Event()
         self._watch_thread: Optional[threading.Thread] = None
+        self.tls: Optional[remote_tls.CertInfo] = None
+        self.pair_secret = ""
+        self._ssl: Optional[ssl.SSLContext] = None
 
     @property
     def running(self) -> bool:
@@ -239,14 +257,25 @@ class RemoteServer:
     def port(self) -> int:
         return self._httpd.server_address[1] if self._httpd else 0
 
-    def start(self, port: int, token: str, host: str = "0.0.0.0") -> None:
-        """Starts listening (restarts when running). Raises OSError when the port is taken."""
+    def start(self, port: int, token: str, host: str = "0.0.0.0",
+              tls: Optional[remote_tls.CertInfo] = None, pair_secret: str = "") -> None:
+        """Starts listening (restarts when running). Raises OSError when the port is taken,
+        ``ssl.SSLError`` when the certificate files cannot be used."""
         self.stop()
         self.token = token
+        self.pair_secret = pair_secret
         self._failures.clear()
         self._locked_until.clear()
+        self.tls = tls
+        self._ssl = None
+        if tls is not None:
+            ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+            ctx.minimum_version = ssl.TLSVersion.TLSv1_2
+            ctx.load_cert_chain(str(tls.cert_file), str(tls.key_file))
+            self._ssl = ctx
         handler = _make_handler(self)
         httpd = _RemoteHTTPServer((host, port), handler)
+        httpd.ssl_context = self._ssl
         httpd.daemon_threads = True
         self._httpd = httpd
         self._thread = threading.Thread(target=httpd.serve_forever, name="remote-server", daemon=True)
@@ -255,6 +284,16 @@ class RemoteServer:
         self._watch_thread = threading.Thread(target=self._watch, args=(self._watch_stop,),
                                               name="remote-events", daemon=True)
         self._watch_thread.start()
+
+    @property
+    def encrypted(self) -> bool:
+        return self._ssl is not None
+
+    def reload_tls(self, tls: remote_tls.CertInfo) -> None:
+        """Switches to a renewed certificate; new connections use it right away."""
+        if self._ssl is not None:
+            self._ssl.load_cert_chain(str(tls.cert_file), str(tls.key_file))
+            self.tls = tls
 
     def _watch(self, stop: threading.Event) -> None:
         """Feeds the event list from a status snapshot every few seconds."""
@@ -299,6 +338,19 @@ class _RemoteHTTPServer(ThreadingHTTPServer):
     requests, so a taken port must fail there: exclusive use instead."""
 
     allow_reuse_address = sys.platform != "win32"
+    ssl_context: Optional[ssl.SSLContext] = None
+
+    def get_request(self):  # type: ignore[override]
+        sock, addr = super().get_request()
+        ctx = self.ssl_context
+        if ctx is not None:
+            # The handshake runs in the request thread (first read), so one slow
+            # or broken client cannot block the others.
+            sock = ctx.wrap_socket(sock, server_side=True, do_handshake_on_connect=False)
+        return sock, addr
+
+    def handle_error(self, request: Any, client_address: Any) -> None:
+        return  # a phone that drops the connection or rejects the certificate is not an error
 
     def server_bind(self) -> None:
         if sys.platform == "win32" and hasattr(socket, "SO_EXCLUSIVEADDRUSE"):
@@ -310,6 +362,7 @@ def _make_handler(server: RemoteServer) -> type[BaseHTTPRequestHandler]:
     class Handler(BaseHTTPRequestHandler):
         protocol_version = "HTTP/1.1"
         server_version = "SteamIdleRemote"
+        timeout = 30  # also bounds the TLS handshake
 
         def log_message(self, *_args: Any) -> None:  # keep the console quiet
             return
@@ -364,7 +417,14 @@ def _make_handler(server: RemoteServer) -> type[BaseHTTPRequestHandler]:
                 elif method == "OPTIONS" and path.startswith("/api/"):
                     self._send(204, b"", "text/plain")
                 elif method == "GET" and path == "/api/v1/ping":
-                    self._json(200, ping_info(server.app_kind, server.version))
+                    self._json(200, ping_info(server.app_kind, server.version, server.encrypted))
+                elif method == "GET" and path == "/api/v1/cert":
+                    # No code needed: the phone checks the proof before it sends its code.
+                    if server.tls is None or not server.pair_secret:
+                        self._json(404, {"error": "not encrypted"})
+                    else:
+                        fp = server.tls.fingerprint
+                        self._json(200, {"fingerprint": fp, "proof": remote_tls.cert_proof(server.pair_secret, fp)})
                 elif path.startswith("/api/v1/"):
                     self._api(method, path[len("/api/v1/"):], parse_qs(url.query))
                 else:
@@ -400,6 +460,10 @@ def _make_handler(server: RemoteServer) -> type[BaseHTTPRequestHandler]:
                 offset = max(0, _int(q("offset"), 0))
                 limit = min(200, max(1, _int(q("limit"), 50)))
                 self._json(200, bridge.remote_list(name, q("filter", "all") or "all", q("q"), offset, limit))
+            elif method == "GET" and endpoint == "pairing":
+                # Lets a phone that was paired by typing learn the secret for later renewals.
+                self._json(200, {"fingerprint": server.tls.fingerprint if server.tls else "",
+                                 "secret": server.pair_secret if server.tls else ""})
             elif method == "GET" and endpoint == "events":
                 self._json(200, server.feed.since(max(0, _int(q("since"), 0))))
             elif method == "GET" and endpoint == "log":

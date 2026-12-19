@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/widgets.dart';
@@ -68,7 +69,8 @@ class Background {
     final store = PcStore();
     for (final pc in (await store.load()).where((p) => p.notify)) {
       try {
-        final ev = await Api.forPc(pc).events(pc.lastSeq);
+        final ev = await Api.forPc(pc, onPinChanged: (fp) => unawaited(store.update(pc.id, (p) => p.copyWith(fp: fp))))
+            .events(pc.lastSeq);
         // First contact, or the PC program was restarted (lower seq): remember, don't report old news.
         if (pc.lastSeq < 0 || ev.seq < pc.lastSeq) {
           await store.update(pc.id, (p) => p.copyWith(lastSeq: ev.seq));

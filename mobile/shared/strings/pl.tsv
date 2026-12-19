@@ -96,3 +96,10 @@ n_stopped	%1$s zatrzymano, zostało jeszcze coś do zrobienia
 n_standby	%1$s czeka na nowe gry
 n_game_finished	%1$s osiągnął cel
 n_free_claimed	Dodano %1$d nowych darmowych pakietów
+err_cert	Certyfikat komputera nie pasuje do kodu QR. Zeskanuj ponownie aktualny kod QR z komputera.
+conn_cert	Komputer pokazuje nowy certyfikat, którego ten telefon nie może sprawdzić. Sparuj komputer ponownie (Dodaj PC).
+fp_title	Porównaj odcisk
+fp_text	Komputer pokazuje swój odcisk w Ustawienia → Pilot w telefonie. Kontynuuj tylko, jeśli zaczyna się tak samo:
+fp_ok	Taki sam – połącz
+enc_on	Zaszyfrowane
+enc_off	Bez szyfrowania (włącz „Szyfruj” na komputerze)

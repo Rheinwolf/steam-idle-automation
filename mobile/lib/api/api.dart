@@ -2,7 +2,9 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:crypto/crypto.dart';
 import 'package:steam_idle_preview/core/remote_server.dart' show kRemoteApiVersion;
+import 'package:steam_idle_preview/core/remote_tls.dart' show RemoteTls;
 
 import 'models.dart';
 import 'pairing.dart';
@@ -30,6 +32,14 @@ class TooNewError extends ApiError {
   final int api;
 }
 
+/// The PC showed another certificate than the pinned one and could not prove it
+/// (no pairing secret, or a wrong proof): someone may be in between, or the PC
+/// signed all phones out. The user has to pair again.
+class CertError extends ApiError {
+  const CertError(this.seen);
+  final String seen;
+}
+
 class ServerError extends ApiError {
   const ServerError(this.code, this.text);
   final int code;
@@ -37,12 +47,36 @@ class ServerError extends ApiError {
 }
 
 /// Client for the remote API v1 of one PC (docs/REMOTE_API.md).
+///
+/// For an encrypted PC (`https`) the connection is accepted only when the
+/// certificate's SHA-256 fingerprint is the pinned [fp]. When the PC shows a
+/// new certificate, the client asks it for a proof (`GET /api/v1/cert`, an
+/// HMAC with the pairing [secret]); a valid proof replaces the pin
+/// ([onPinChanged]) and the call is repeated, otherwise [CertError].
 class Api {
-  Api(this.baseUrl, this.token);
-  Api.forPc(Pc pc) : this(pc.baseUrl, pc.token);
-  Api.forTarget(PairTarget t) : this(Pc(id: '', host: t.host, port: t.port, token: t.token).baseUrl, t.token);
+  Api(this.baseUrl, this.token, {this.fp = '', this.secret = '', this.onPinChanged});
+  Api.forPc(Pc pc, {void Function(String fp)? onPinChanged})
+      : this(pc.baseUrl, pc.token, fp: pc.fp, secret: pc.secret, onPinChanged: onPinChanged);
+  Api.forTarget(PairTarget t)
+      : this(Pc(id: '', host: t.host, port: t.port, token: t.token, fp: t.fp).baseUrl, t.token, fp: t.fp, secret: t.secret);
 
   final String baseUrl, token;
+  String fp;
+  final String secret;
+  final void Function(String fp)? onPinChanged;
+
+  /// Connects without a pin and reports the PC's certificate fingerprint – only
+  /// for showing it to the user before pairing ("compare with the PC").
+  static Future<(Ping, String)> probe(String host, int port) async {
+    final api = Api(Pc(id: '', host: host, port: port, token: '', fp: 'x').baseUrl, '');
+    final (json, seen) = await api._once('GET', 'ping', auth: false, trustAny: true);
+    final p = Ping.fromJson(json);
+    if (p.api > supportedApi) throw TooNewError(p.api);
+    return (p, seen);
+  }
+
+  /// `GET /api/v1/pairing`: the secret for later renewals (after pairing by typing).
+  Future<String> pairingSecret() async => '${(await _call('GET', 'pairing'))['secret'] ?? ''}';
 
   /// The newest API version this app understands – the same constant the PC programs use.
   static const supportedApi = kRemoteApiVersion;
@@ -73,7 +107,44 @@ class Api {
   }
 
   Future<Map<String, dynamic>> _call(String method, String path, {Map<String, Object>? body, bool auth = true}) async {
+    try {
+      return (await _once(method, path, body: body, auth: auth)).$1;
+    } on CertError catch (e) {
+      if (secret.isEmpty || !baseUrl.startsWith('https')) rethrow;
+      fp = await _renewPin(e.seen);
+      onPinChanged?.call(fp);
+      return (await _once(method, path, body: body, auth: auth)).$1;
+    }
+  }
+
+  /// The PC has a new certificate: accept it only with a valid proof made with the pairing secret.
+  Future<String> _renewPin(String seen) async {
+    final (json, got) = await _once('GET', 'cert', auth: false, trustAny: true);
+    final claimed = '${json['fingerprint'] ?? ''}'.toLowerCase();
+    final proof = '${json['proof'] ?? ''}'.toLowerCase();
+    final expected = RemoteTls.certProof(secret, got);
+    if (got.isEmpty || claimed != got || !_sameText(proof, expected)) throw CertError(got.isEmpty ? seen : got);
+    return got;
+  }
+
+  static bool _sameText(String a, String b) {
+    if (a.length != b.length) return false;
+    var diff = 0;
+    for (var i = 0; i < a.length; i++) {
+      diff |= a.codeUnitAt(i) ^ b.codeUnitAt(i);
+    }
+    return diff == 0;
+  }
+
+  Future<(Map<String, dynamic>, String)> _once(String method, String path,
+      {Map<String, Object>? body, bool auth = true, bool trustAny = false}) async {
+    var seen = '';
     final client = HttpClient()..connectionTimeout = const Duration(seconds: 6);
+    client.badCertificateCallback = (cert, host, port) {
+      // The PC's certificate is self-made, so it always lands here: pinning decides.
+      seen = sha256.convert(cert.der).toString();
+      return trustAny || (fp.isNotEmpty && seen == fp.toLowerCase());
+    };
     try {
       final req = await client.openUrl(method, Uri.parse('$baseUrl/api/v1/$path'));
       req.headers.set(HttpHeaders.acceptHeader, 'application/json');
@@ -100,10 +171,11 @@ class Api {
       final err = '${json['error'] ?? ''}';
       if (code >= 400) throw ServerError(code, err.isEmpty ? 'HTTP $code' : err);
       if (json['ok'] == false) throw ServerError(code, err);
-      return json;
+      return (json, seen);
     } on ApiError {
       rethrow;
     } on Object catch (e) {
+      if (!trustAny && seen.isNotEmpty && seen != fp.toLowerCase()) throw CertError(seen);
       // SocketException, TimeoutException, HandshakeException, …
       throw OfflineError(e);
     } finally {

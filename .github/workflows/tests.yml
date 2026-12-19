@@ -134,10 +134,11 @@ jobs:
         working-directory: mobile
         run: |
           python3 tool/fake_pc.py --port 18765 &
+          python3 tool/fake_pc.py --port 18766 --tls &
           sleep 2
           flutter pub get
           flutter analyze --no-fatal-infos
-          SIA_FAKE_PC=127.0.0.1:18765 flutter test
+          SIA_FAKE_PC=127.0.0.1:18765 SIA_FAKE_PC_TLS=127.0.0.1:18766 flutter test
 
       - name: Build check (debug APK)
         working-directory: mobile

@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:math' as math;
 
+import 'remote_tls.dart';
 import 'remote_web_assets.dart';
 
 /// Version of the phone remote API. Bump only for breaking changes; new
@@ -17,12 +18,13 @@ const List<String> kRemoteCapabilities = [
 ];
 
 /// Unauthenticated hello: lets a client recognise the PC before pairing.
-Map<String, dynamic> remotePingInfo(String appKind, String version) => {
+Map<String, dynamic> remotePingInfo(String appKind, String version, {bool tls = false}) => {
       'app': appKind,
       'version': version,
       'api': kRemoteApiVersion,
       'name': Platform.localHostname,
-      'capabilities': kRemoteCapabilities,
+      'tls': tls,
+      'capabilities': [...kRemoteCapabilities, if (tls) 'tls'],
     };
 
 /// Turns successive status snapshots into events (run started/finished/stopped,
@@ -163,17 +165,40 @@ class RemoteServer {
   final Map<String, int> _failures = {};
   final Map<String, DateTime> _lockedUntil = {};
 
+  RemoteCertInfo? _tls;
+  String _pairSecret = '';
+
   bool get running => _server != null;
   int get port => _server?.port ?? 0;
+  bool get encrypted => _tls != null;
+  RemoteCertInfo? get tls => _tls;
 
   /// Starts listening (restarts when already running). Throws a
-  /// [SocketException] when the port is taken.
-  Future<void> start({required int port, required String token, InternetAddress? address}) async {
+  /// [SocketException] when the port is taken, a [TlsException] when the
+  /// certificate files cannot be used. With [tls] the server speaks HTTPS.
+  Future<void> start({
+    required int port,
+    required String token,
+    InternetAddress? address,
+    RemoteCertInfo? tls,
+    String pairSecret = '',
+  }) async {
     await stop();
     _token = token;
+    _pairSecret = pairSecret;
     _failures.clear();
     _lockedUntil.clear();
-    final server = await HttpServer.bind(address ?? InternetAddress.anyIPv4, port, shared: false);
+    final addr = address ?? InternetAddress.anyIPv4;
+    final HttpServer server;
+    if (tls != null) {
+      final ctx = SecurityContext(withTrustedRoots: false)
+        ..useCertificateChainBytes(tls.certFile.readAsBytesSync())
+        ..usePrivateKeyBytes(tls.keyFile.readAsBytesSync());
+      server = await HttpServer.bindSecure(addr, port, ctx, shared: false);
+    } else {
+      server = await HttpServer.bind(addr, port, shared: false);
+    }
+    _tls = tls;
     server.autoCompress = true;
     _server = server;
     server.listen((req) => unawaited(_handle(req)), onError: (_) {});
@@ -189,6 +214,7 @@ class RemoteServer {
     _watch = null;
     final s = _server;
     _server = null;
+    _tls = null;
     if (s != null) await s.close(force: true);
   }
 
@@ -248,7 +274,15 @@ class RemoteServer {
       } else if (req.method == 'OPTIONS' && path.startsWith('/api/')) {
         res.statusCode = HttpStatus.noContent;
       } else if (req.method == 'GET' && path == '/api/v1/ping') {
-        _json(res, 200, remotePingInfo(appKind, version));
+        _json(res, 200, remotePingInfo(appKind, version, tls: encrypted));
+      } else if (req.method == 'GET' && path == '/api/v1/cert') {
+        // No code needed: the phone checks the proof before it sends its code.
+        final t = _tls;
+        if (t == null || _pairSecret.isEmpty) {
+          _json(res, 404, {'error': 'not encrypted'});
+        } else {
+          _json(res, 200, {'fingerprint': t.fingerprint, 'proof': RemoteTls.certProof(_pairSecret, t.fingerprint)});
+        }
       } else if (path.startsWith('/api/v1/')) {
         await _api(req, res, path.substring('/api/v1/'.length));
       } else {
@@ -316,6 +350,9 @@ class RemoteServer {
       final offset = math.max(0, int.tryParse(q['offset'] ?? '') ?? 0);
       final limit = (int.tryParse(q['limit'] ?? '') ?? 50).clamp(1, 200);
       _json(res, 200, bridge.remoteList(list, q['filter'] ?? 'all', q['q'] ?? '', offset, limit));
+    } else if (req.method == 'GET' && endpoint == 'pairing') {
+      // Lets a phone that was paired by typing learn the secret for later renewals.
+      _json(res, 200, {'fingerprint': _tls?.fingerprint ?? '', 'secret': _tls != null ? _pairSecret : ''});
     } else if (req.method == 'GET' && endpoint == 'events') {
       _json(res, 200, feed.since(math.max(0, int.tryParse(q['since'] ?? '') ?? 0)));
     } else if (req.method == 'GET' && endpoint == 'log') {
@@ -361,8 +398,16 @@ class RemoteAddress {
   final String interfaceName;
   final RemoteAddressKind kind;
 
-  String url(int port, {String token = ''}) =>
-      'http://$ip:$port/${token.isEmpty ? '' : '?t=${RemoteToken.normalize(token)}'}';
+  /// Link for the QR code. With a certificate [fingerprint] it is `https` and
+  /// carries the fingerprint (`fp`, base64url) and the pairing [secret] (`s`).
+  String url(int port, {String token = '', String fingerprint = '', String secret = ''}) {
+    final params = <String>[
+      if (token.isNotEmpty) 't=${RemoteToken.normalize(token)}',
+      if (fingerprint.isNotEmpty) 'fp=${RemoteTls.fingerprintB64(fingerprint)}',
+      if (fingerprint.isNotEmpty && secret.isNotEmpty) 's=$secret',
+    ];
+    return '${fingerprint.isEmpty ? 'http' : 'https'}://$ip:$port/${params.isEmpty ? '' : '?${params.join('&')}'}';
+  }
 }
 
 /// Applies the phone's search text + chip filter to a list of rows (shared by

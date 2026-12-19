@@ -18,6 +18,11 @@ class AppConfig {
     this.remoteEnabled = false,
     this.remotePort = 8765,
     this.remoteToken = '',
+    this.remoteTls = true,
+    this.remoteCertRenew = 'start',
+    this.remoteCertEvery = 30,
+    this.remoteCertUnit = 'days',
+    this.remotePairSecret = '',
     // Library & Filters
     this.includeGames = true,
     this.includeFree = true,
@@ -119,6 +124,14 @@ class AppConfig {
   final bool remoteEnabled;
   final int remotePort;
   final String remoteToken;
+
+  /// Encryption of the phone remote (`remote_tls`, `remote_cert_renew` never/start/interval,
+  /// `remote_cert_every` + `remote_cert_unit` days/weeks, `remote_pair_secret`), shared with Python.
+  final bool remoteTls;
+  final String remoteCertRenew;
+  final int remoteCertEvery;
+  final String remoteCertUnit;
+  final String remotePairSecret;
 
   final bool includeGames;
   final bool includeFree;
@@ -445,6 +458,13 @@ class ConfigStore {
             remoteEnabled: raw['remote_enabled'] == true,
             remotePort: _toInt(raw['remote_port'], 8765).clamp(1024, 65535),
             remoteToken: (raw['remote_token'] ?? '').toString().trim(),
+            remoteTls: raw['remote_tls'] != false,
+            remoteCertRenew: const ['never', 'start', 'interval'].contains(raw['remote_cert_renew'])
+                ? raw['remote_cert_renew'] as String
+                : 'start',
+            remoteCertEvery: _toInt(raw['remote_cert_every'], 30).clamp(1, 999),
+            remoteCertUnit: raw['remote_cert_unit'] == 'weeks' ? 'weeks' : 'days',
+            remotePairSecret: (raw['remote_pair_secret'] ?? '').toString().trim(),
             includeGames: raw['include_games'] != false,
             includeFree: raw['include_free'] != false,
             includeApps: raw['include_apps'] != false,

@@ -14,7 +14,7 @@ import 'package:steam_idle_remote/version.dart';
 void main() {
   group('pairing', () {
     test('reads the QR link', () {
-      expect(Pairing.parse('http://192.168.1.20:8765/?t=K7QM3XRP'), const PairTarget('192.168.1.20', 8765, 'K7QM3XRP'));
+      expect(Pairing.parse('http://192.168.1.20:8765/?t=K7QM3XRP'), const PairTarget('192.168.1.20', 8765, 'K7QM3XRP', https: false));
     });
     test('normalises dashes, spaces and lower case like the PC', () {
       expect(Pairing.parse('http://pc:9000/?x=1&t=k7qm-3xrp')!.token, 'K7QM3XRP');
@@ -27,6 +27,20 @@ void main() {
       expect(Pairing.parse(''), isNull);
       expect(Pairing.parse('ftp://pc/?t=K7QM3XRP'), isNull);
       expect(Pairing.parse('http://pc:8765/'), isNull);
+    });
+    test('reads fingerprint and secret of an encrypted PC', () {
+      final fp = List.generate(32, (i) => i.toRadixString(16).padLeft(2, '0')).join();
+      final b64 = base64Url.encode(List.generate(32, (i) => i)).replaceAll('=', '');
+      final t = Pairing.parse('https://192.168.1.20:8765/?t=K7QM3XRP&fp=$b64&s=SeCrEt_-1')!;
+      expect(t.https, isTrue);
+      expect(t.fp, fp);
+      expect(t.secret, 'SeCrEt_-1');
+      expect(Pairing.fingerprintFromB64('short'), '');
+      expect(Pairing.prettyFingerprint(fp, 2), '0001 0203');
+      final pc = Pc(id: 'a', host: '192.168.1.20', port: 8765, token: 'K7QM3XRP', fp: fp, secret: 's');
+      expect(pc.baseUrl, 'https://192.168.1.20:8765');
+      expect(Pc.fromJson(pc.toJson()), pc);
+      expect(Pc(id: 'a', host: 'h', port: 1, token: 't').baseUrl, 'http://h:1');
     });
     test('plausible codes', () {
       expect(Pairing.isPlausibleCode('K7QM3XRP'), isTrue);

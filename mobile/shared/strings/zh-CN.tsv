@@ -96,3 +96,10 @@ n_stopped	%1$s 已停止,仍有任务未完成
 n_standby	%1$s 正在等待新游戏
 n_game_finished	%1$s 已达到目标
 n_free_claimed	新增 %1$d 个免费游戏包
+err_cert	电脑的证书与二维码不符。请重新扫描电脑上当前的二维码。
+conn_cert	电脑显示了一个本手机无法验证的新证书。请重新配对电脑（添加电脑）。
+fp_title	比对指纹
+fp_text	电脑在 设置 → 手机遥控 中显示其指纹。只有开头相同时才继续：
+fp_ok	相同 – 连接
+enc_on	已加密
+enc_off	未加密（在电脑上开启“加密”）

@@ -96,3 +96,10 @@ n_stopped	%1$s durduruldu, iş kaldı
 n_standby	%1$s yeni oyun bekliyor
 n_game_finished	%1$s hedefine ulaştı
 n_free_claimed	%1$d yeni ücretsiz paket eklendi
+err_cert	PC'nin sertifikası QR koduyla eşleşmiyor. PC'deki güncel QR kodu yeniden tarayın.
+conn_cert	PC bu telefonun doğrulayamadığı yeni bir sertifika gösteriyor. PC'yi yeniden eşleştirin (PC ekle).
+fp_title	Parmak izini karşılaştırın
+fp_text	PC parmak izini Ayarlar → Telefon kumandası altında gösterir. Yalnızca aynı başlıyorsa devam edin:
+fp_ok	Aynı – bağlan
+enc_on	Şifreli
+enc_off	Şifresiz (PC'de "Şifrele"yi açın)

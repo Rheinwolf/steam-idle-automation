@@ -96,3 +96,10 @@ n_stopped	%1$s 중지됨, 남은 작업이 있습니다
 n_standby	%1$s이(가) 새 게임을 기다리는 중
 n_game_finished	%1$s이(가) 목표에 도달했습니다
 n_free_claimed	새 무료 패키지 %1$d개 추가됨
+err_cert	PC 인증서가 QR 코드와 일치하지 않습니다. PC의 현재 QR 코드를 다시 스캔하세요.
+conn_cert	PC가 이 휴대폰이 확인할 수 없는 새 인증서를 보여 줍니다. PC를 다시 페어링하세요(PC 추가).
+fp_title	지문 비교
+fp_text	PC는 설정 → 휴대폰 리모컨에 지문을 표시합니다. 시작 부분이 같을 때만 계속하세요:
+fp_ok	같음 – 연결
+enc_on	암호화됨
+enc_off	암호화 안 됨 (PC에서 "암호화"를 켜세요)

@@ -96,3 +96,10 @@ n_stopped	%1$s fermato con lavoro rimasto
 n_standby	%1$s attende nuovi giochi
 n_game_finished	%1$s ha raggiunto l'obiettivo
 n_free_claimed	%1$d nuovi pacchetti gratuiti aggiunti
+err_cert	Il certificato del PC non corrisponde al codice QR. Scansiona di nuovo il codice QR attuale del PC.
+conn_cert	Il PC mostra un nuovo certificato che questo telefono non può verificare. Abbina di nuovo il PC (Aggiungi PC).
+fp_title	Confronta l'impronta
+fp_text	Il PC mostra la sua impronta in Impostazioni → Telecomando dal telefono. Continua solo se inizia allo stesso modo:
+fp_ok	Uguale – connetti
+enc_on	Cifrato
+enc_off	Non cifrato (attiva «Cifra» sul PC)

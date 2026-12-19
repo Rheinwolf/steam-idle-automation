@@ -12,7 +12,7 @@ import 'background.dart';
 /// True when the search box uses the PC's column-filter rules instead of a plain word.
 bool isAdvancedQuery(String q) => RegExp(r'[!<>=|]|\.\.').hasMatch(q);
 
-enum Conn { connecting, online, offline, auth, locked, tooNew }
+enum Conn { connecting, online, offline, auth, locked, tooNew, cert }
 
 class ListState {
   const ListState({this.list = GameList.playtime, this.filter = 'all', this.query = '', this.items = const [], this.total = 0, this.loading = false});
@@ -53,6 +53,16 @@ class AppState extends ChangeNotifier {
   bool pairBusy = false;
   String pairError = '';
 
+  /// Set when the user typed an address of an encrypted PC: the fingerprint to
+  /// compare with the PC's screen before pairing ([pairConfirmTarget] then pairs).
+  String pairConfirmFp = '';
+  PairTarget? pairConfirmTarget;
+
+  /// API client that stores a renewed certificate pin of [pc] right away.
+  Api _api(Pc pc) => Api.forPc(pc, onPinChanged: (fp) {
+        unawaited(_saveAll([for (final p in pcs) p.id == pc.id ? p.copyWith(fp: fp) : p]));
+      });
+
   Pc? get current => pcs.where((p) => p.id == openId).firstOrNull;
 
   Future<void> init() async {
@@ -87,7 +97,7 @@ class AppState extends ChangeNotifier {
     final pc = current;
     if (pc == null) return;
     try {
-      ping = await Api.forPc(pc).ping();
+      ping = await _api(pc).ping();
     } on TooNewError {
       conn = Conn.tooNew;
     } on ApiError {
@@ -101,7 +111,7 @@ class AppState extends ChangeNotifier {
     final pc = current;
     if (pc == null) return;
     try {
-      final s = await Api.forPc(pc).status();
+      final s = await _api(pc).status();
       if (openId != pc.id) return;
       status = s;
       conn = Conn.online;
@@ -114,6 +124,8 @@ class AppState extends ChangeNotifier {
       conn = Conn.auth;
     } on LockedError {
       conn = Conn.locked;
+    } on CertError {
+      conn = Conn.cert;
     } on ApiError {
       _fails++;
       if (_fails >= 2 || status == null) conn = Conn.offline;
@@ -125,12 +137,15 @@ class AppState extends ChangeNotifier {
     final pc = current;
     if (pc == null) return;
     try {
-      final msg = await Api.forPc(pc).action(name, extra);
+      final msg = await _api(pc).action(name, extra);
       messages.add(msg.isEmpty ? 'sent' : '=$msg');
     } on ServerError catch (e) {
       messages.add('=${e.text}');
     } on AuthError {
       conn = Conn.auth;
+      notifyListeners();
+    } on CertError {
+      conn = Conn.cert;
       notifyListeners();
     } on ApiError {
       messages.add('err_offline');
@@ -172,7 +187,7 @@ class AppState extends ChangeNotifier {
       // Search rules like on the PC (`>20`, `!demo`, `a | b`, `5..10`) are applied on the phone,
       // so the PC is asked for everything; a plain word is searched by the PC itself.
       final advanced = isAdvancedQuery(st.query);
-      final page = await Api.forPc(pc).games(st.list, st.filter, advanced ? '' : st.query.trim(), offset, limit: advanced ? 200 : 50);
+      final page = await _api(pc).games(st.list, st.filter, advanced ? '' : st.query.trim(), offset, limit: advanced ? 200 : 50);
       if (token != _listToken) return;
       lists = lists.copyWith(items: offset == 0 ? page.items : [...lists.items, ...page.items], total: page.total, loading: false);
     } on ApiError {
@@ -186,7 +201,7 @@ class AppState extends ChangeNotifier {
     final pc = current;
     if (pc == null) return;
     try {
-      log = await Api.forPc(pc).log(200);
+      log = await _api(pc).log(200);
       notifyListeners();
     } on ApiError {
       // keep the old lines
@@ -202,18 +217,49 @@ class AppState extends ChangeNotifier {
     }
     pairBusy = true;
     pairError = '';
+    pairConfirmFp = '';
+    pairConfirmTarget = null;
     notifyListeners();
     try {
+      if (target.fp.isEmpty && target.https != false) {
+        // Typed address (or an https link without fingerprint): look at the PC's
+        // certificate and let the user compare it with the PC's screen first.
+        try {
+          final (_, seen) = await Api.probe(target.host, target.port);
+          if (seen.isNotEmpty) {
+            pairConfirmFp = seen;
+            pairConfirmTarget = target.withFp(seen);
+            pairBusy = false;
+            notifyListeners();
+            return false;
+          }
+        } on ApiError {
+          if (target.https == true) rethrow;
+          // Typed address: maybe an older PC program without encryption.
+        }
+        target = target.plain();
+      }
       final api = Api.forTarget(target);
       final p = await api.ping();
       final s = await api.status(); // proves the code
-      final existing = pcs.where((x) => x.host == target.host && x.port == target.port).firstOrNull;
+      var secret = target.secret;
+      if (target.fp.isNotEmpty && secret.isEmpty) {
+        try {
+          secret = await api.pairingSecret();
+        } on ApiError {
+          secret = '';
+        }
+      }
+      final tg = target;
+      final existing = pcs.where((x) => x.host == tg.host && x.port == tg.port).firstOrNull;
       final pc = (existing ?? Pc(id: _newId(), host: target.host, port: target.port, token: target.token)).copyWith(
         token: target.token,
         name: s.host.isNotEmpty ? s.host : (p.name.isNotEmpty ? p.name : target.host),
         app: p.app,
         version: p.version,
         lastSeq: -1,
+        fp: target.fp,
+        secret: secret,
       );
       await _saveAll([...pcs.where((x) => x.id != pc.id), pc]);
       unawaited(Background.schedule());
@@ -226,6 +272,8 @@ class AppState extends ChangeNotifier {
       pairError = 'err_locked';
     } on TooNewError {
       pairError = 'err_api';
+    } on CertError {
+      pairError = 'err_cert';
     } on ServerError catch (e) {
       pairError = '=${e.text}';
     } on ApiError {

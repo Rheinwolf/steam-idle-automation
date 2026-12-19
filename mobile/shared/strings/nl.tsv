@@ -96,3 +96,10 @@ n_stopped	%1$s gestopt, er is nog werk over
 n_standby	%1$s wacht op nieuwe spellen
 n_game_finished	%1$s heeft zijn doel bereikt
 n_free_claimed	%1$d nieuwe gratis pakketten toegevoegd
+err_cert	Het certificaat van de pc past niet bij de QR-code. Scan de huidige QR-code op de pc opnieuw.
+conn_cert	De pc toont een nieuw certificaat dat deze telefoon niet kan controleren. Koppel de pc opnieuw (Pc toevoegen).
+fp_title	Vingerafdruk vergelijken
+fp_text	De pc toont zijn vingerafdruk onder Instellingen → Telefoon-afstandsbediening. Ga alleen verder als die hetzelfde begint:
+fp_ok	Gelijk – verbinden
+enc_on	Versleuteld
+enc_off	Niet versleuteld (zet op de pc "Versleutelen" aan)

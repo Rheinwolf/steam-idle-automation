@@ -25,31 +25,40 @@ class Pc {
     this.version = '',
     this.notify = true,
     this.lastSeq = -1,
+    this.fp = '',
+    this.secret = '',
   }) : name = name ?? host;
 
   final String id, host, token, name, app, version;
+
+  /// Pinned SHA-256 fingerprint of the PC's certificate (hex); empty = plain HTTP.
+  final String fp;
+
+  /// Pairing secret: lets the phone check a renewed certificate without a new QR code.
+  final String secret;
   final int port;
   final bool notify;
   final int lastSeq;
 
-  String get baseUrl => 'http://${host.contains(':') ? '[$host]' : host}:$port';
+  bool get encrypted => fp.isNotEmpty;
+  String get baseUrl => '${encrypted ? 'https' : 'http'}://${host.contains(':') ? '[$host]' : host}:$port';
   String get programLabel => switch (app) { 'python' => 'Python/Tkinter', 'flutter' => 'Flutter/Dart', _ => app };
 
-  Pc copyWith({String? token, String? name, String? app, String? version, bool? notify, int? lastSeq}) => Pc(
+  Pc copyWith({String? token, String? name, String? app, String? version, bool? notify, int? lastSeq, String? fp, String? secret}) => Pc(
         id: id, host: host, port: port, token: token ?? this.token, name: name ?? this.name,
         app: app ?? this.app, version: version ?? this.version, notify: notify ?? this.notify,
-        lastSeq: lastSeq ?? this.lastSeq,
+        lastSeq: lastSeq ?? this.lastSeq, fp: fp ?? this.fp, secret: secret ?? this.secret,
       );
 
   Map<String, dynamic> toJson() => {
         'id': id, 'host': host, 'port': port, 'token': token, 'name': name, 'app': app,
-        'version': version, 'notify': notify, 'lastSeq': lastSeq,
+        'version': version, 'notify': notify, 'lastSeq': lastSeq, 'fp': fp, 'secret': secret,
       };
 
   factory Pc.fromJson(Map<String, dynamic> j) => Pc(
         id: _s(j['id']), host: _s(j['host']), port: _i(j['port'], 8765), token: _s(j['token']),
         name: _s(j['name'], _s(j['host'])), app: _s(j['app']), version: _s(j['version']),
-        notify: _b(j['notify'], true), lastSeq: _i(j['lastSeq'], -1),
+        notify: _b(j['notify'], true), lastSeq: _i(j['lastSeq'], -1), fp: _s(j['fp']), secret: _s(j['secret']),
       );
 
   @override
@@ -59,16 +68,17 @@ class Pc {
 }
 
 class Ping {
-  const Ping({this.app = '', this.version = '', this.api = 1, this.name = '', this.capabilities = const {}});
+  const Ping({this.app = '', this.version = '', this.api = 1, this.name = '', this.capabilities = const {}, this.tls = false});
   final String app, version, name;
   final int api;
+  final bool tls;
   final Set<String> capabilities;
 
   /// Buttons are shown only for actions the PC announces (empty list = old PC, show all).
   bool can(String action) => capabilities.isEmpty || capabilities.contains('action:$action');
 
   factory Ping.fromJson(Map<String, dynamic> j) => Ping(
-        app: _s(j['app']), version: _s(j['version']), api: _i(j['api'], 1), name: _s(j['name']),
+        app: _s(j['app']), version: _s(j['version']), api: _i(j['api'], 1), name: _s(j['name']), tls: _b(j['tls'], false),
         capabilities: (j['capabilities'] is List ? (j['capabilities'] as List) : const []).map((e) => '$e').toSet(),
       );
 }
