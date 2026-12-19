@@ -4,6 +4,12 @@
 
 Beide programma's delen één versienummer en verschijnen in dezelfde release. Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [3.4.7] – 2026-12-19
+
+### Opgelost – Elke release bevat precies zijn eigen versie
+- **Release bouwt de juiste commit:** elke buildstap van een release haalt nu precies de commit op die hem startte. Eerst nam hij waar `main` bij de start naar wees, waardoor een tijdens de build samengevoegde pull request onder het vorige versienummer kon belanden, of een versie werd overgeslagen (v3.4.3 kreeg zo geen downloads).
+- **Tests:** 3 nieuwe tests (`test_release_workflow.py`), 541 in totaal.
+
 ## [3.4.6] – 2026-12-19
 
 ### Opgelost – pakketten worden toegevoegd in de volgorde van de lijst

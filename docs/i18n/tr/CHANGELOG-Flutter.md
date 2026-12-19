@@ -4,6 +4,11 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [3.4.7] – 2026-12-19
+
+### Düzeltildi – Her sürüm tam olarak kendi versiyonunu içerir
+- **Sürüm doğru commit'i derler:** bir sürümün her derleme adımı artık tam olarak onu başlatan commit'i alır. Önceden başladığı anda `main`'in gösterdiği yeri alıyordu; derleme sırasında birleştirilen bir pull request önceki sürüm numarasıyla çıkabiliyor ya da bir sürüm atlanıyordu (v3.4.3 bu yüzden indirme almadı).
+
 ## [3.4.5] – 2026-12-19
 
 ### Düzeltildi – Çökmeye dayanıklı kaydetme, iki program aynı anda

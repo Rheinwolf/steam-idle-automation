@@ -4,6 +4,12 @@
 
 Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [3.4.7] – 2026-12-19
+
+### Naprawiono – Każde wydanie zawiera dokładnie swoją wersję
+- **Wydanie buduje właściwy commit:** każdy krok budowania wydania pobiera teraz dokładnie commit, który je uruchomił. Wcześniej brał to, na co wskazywał `main` w chwili startu, więc pull request scalony w trakcie budowania mógł trafić pod poprzedni numer wersji albo wersja była pomijana (v3.4.3 nie dostała w ten sposób plików do pobrania).
+- **Testy:** 3 nowe testy (`test_release_workflow.py`), łącznie 541.
+
 ## [3.4.6] – 2026-12-19
 
 ### Naprawiono – pakiety są dodawane w kolejności widocznej na liście

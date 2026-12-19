@@ -4,6 +4,12 @@
 
 Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Release. Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [3.4.7] – 2026-12-19
+
+### Behoben – Jedes Release enthält genau seine eigene Version
+- **Release baut den richtigen Stand:** Jeder Build-Schritt eines Releases holt jetzt genau den Commit, der es gestartet hat. Vorher nahm er den Stand, auf den `main` beim Start gerade zeigte. Ein währenddessen gemergter Pull Request konnte so unter der vorigen Versionsnummer landen, oder eine Version fiel aus (v3.4.3 bekam so keine Downloads).
+- **Tests:** 3 neue Tests (`test_release_workflow.py`), insgesamt 541.
+
 ## [3.4.6] – 2026-12-19
 
 ### Behoben – Pakete werden in der Reihenfolge der Liste geholt
