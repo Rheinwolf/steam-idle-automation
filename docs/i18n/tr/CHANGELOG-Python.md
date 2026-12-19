@@ -4,6 +4,14 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [0.8.2] – 2026-12-19
+
+### Güvenlik – Kanıtlanmış kütüphanelerden sertifikalar
+- **Artık kendi kriptografimiz yok:** telefon kumandasının anahtarı ve sertifikası artık kendi eğri hesaplarımız yerine `cryptography` paketi (OpenSSL) tarafından oluşturuluyor.
+- **Sizin için hiçbir şey değişmiyor:** aynı dosyalar, eşleşmiş telefonlar çalışmaya devam ediyor, parmak izi yalnızca zaten yeni bir sertifika zamanı geldiğinde değişiyor.
+- **Kaynaktan çalıştırma:** `start.bat` / `start.sh` eksikse `cryptography` paketini kendileri kurar; o olmadan kumanda şifresiz çalışır ve bunu günlüğe yazar.
+- **Testler:** sertifika testleri yeniden yazıldı (OpenSSL ile denetlendi), toplam 376.
+
 ## [0.8.1] – 2026-12-19
 
 ### Değiştirildi – Daha akıllı süre tahmini (ETA)

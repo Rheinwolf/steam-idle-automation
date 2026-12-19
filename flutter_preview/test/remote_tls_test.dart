@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:basic_utils/basic_utils.dart' show X509Utils;
 import 'package:crypto/crypto.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:steam_idle_preview/core/remote_server.dart';
@@ -18,17 +19,29 @@ class _Bridge implements RemoteBridge {
   Future<Map<String, dynamic>> remoteAction(String action, Map<String, dynamic> body) async => {'ok': true};
 }
 
-// RFC 6979, A.2.5: P-256 with SHA-256, message "sample".
-final _key = BigInt.parse('C9AFA9D845BA75166B5C215767B1D6934E50C3DB36E89B127B8A622B120F6721', radix: 16);
-final _r = BigInt.parse('EFD48B2AACB6A8FD1140DD9CD45E81D69D2C877B56AAF991C34D0EA84EAF3716', radix: 16);
-final _s = BigInt.parse('F7CB1C942D657C41D436C7A1B6E29F65F3E900DBB9AFF4064DC4AB2F843ACDA8', radix: 16);
-
 void main() {
-  test('RFC 6979 test vector and verification', () {
-    expect(RemoteTls.sign(_key, utf8.encode('sample')), [_r, _s]);
-    final q = RemoteTls.publicKey(_key);
-    expect(RemoteTls.verify(q, utf8.encode('sample'), [_r, _s]), isTrue);
-    expect(RemoteTls.verify(q, utf8.encode('samplE'), [_r, _s]), isFalse);
+  test('certificate comes from basic_utils: P-256, self-signed, key matches', () {
+    final dir = Directory.systemTemp.createTempSync('sia_tls_cert');
+    try {
+      final info = RemoteCertStore(dir).create();
+      final certPem = info.certFile.readAsStringSync();
+      expect(info.keyFile.readAsStringSync(), startsWith('-----BEGIN PRIVATE KEY-----'));
+      expect(info.fingerprint, sha256.convert(RemoteTls.pemToDer(certPem)).toString());
+      final data = X509Utils.x509CertificateFromPem(certPem);
+      expect(data.tbsCertificate!.subject['2.5.4.3'], 'Steam Idle Automation');
+      expect(data.tbsCertificate!.issuer['2.5.4.3'], 'Steam Idle Automation');
+      expect(data.tbsCertificate!.extensions!.subjectAlternativNames, contains(RemoteTls.sanName));
+      final validity = data.tbsCertificate!.validity;
+      expect(validity.notAfter.difference(validity.notBefore).inDays, greaterThanOrEqualTo(RemoteTls.validDays));
+      // BoringSSL accepts certificate and key together (throws if they do not match).
+      SecurityContext(withTrustedRoots: false)
+        ..useCertificateChain(info.certFile.path)
+        ..usePrivateKey(info.keyFile.path);
+      // A second certificate has another key and fingerprint.
+      expect(RemoteCertStore(dir).create().fingerprint, isNot(info.fingerprint));
+    } finally {
+      dir.deleteSync(recursive: true);
+    }
   });
 
   test('same proof and formats as the Python edition', () {
