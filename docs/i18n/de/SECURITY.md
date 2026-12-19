@@ -1,0 +1,38 @@
+# Sicherheitsrichtlinie
+
+> 🌍 [English](../../../SECURITY.md) · **Deutsch** · [Français](../fr/SECURITY.md) · [Español](../es/SECURITY.md) · [Italiano](../it/SECURITY.md) · [Português (BR)](../pt-BR/SECURITY.md) · [Nederlands](../nl/SECURITY.md) · [Polski](../pl/SECURITY.md) · [Русский](../ru/SECURITY.md) · [Українська](../uk/SECURITY.md) · [Türkçe](../tr/SECURITY.md) · [日本語](../ja/SECURITY.md) · [简体中文](../zh-CN/SECURITY.md) · [繁體中文](../zh-TW/SECURITY.md) · [한국어](../ko/SECURITY.md) · [العربية](../ar/SECURITY.md) · [हिन्दी](../hi/SECURITY.md)
+
+> ℹ️ Dies ist eine Übersetzung. Maßgeblich ist die englische Fassung.
+
+## Unterstützte Versionen
+Nur das **neueste Release** bekommt Sicherheitsupdates. Bitte aktualisiere vor einer Meldung – beide Desktop-Programme und die Handy-App suchen selbst nach Updates.
+
+| Version | Unterstützt |
+|---|---|
+| Neuestes 3.x-Release | ✅ |
+| Ältere Releases | ❌ |
+
+## Sicherheitslücke melden
+**Bitte öffne für Sicherheitsprobleme kein öffentliches Issue.**
+
+1. Geh auf den [Reiter Security](https://github.com/Rheinwolf/steam-idle-automation/security) und klick **Report a vulnerability** (private Meldung, nur der Maintainer sieht sie).
+2. Beschreib, was betroffen ist (Programm, Version, System), wie man es nachstellt und was ein Angreifer tun könnte.
+3. Schick nie deinen echten API-Schlüssel, Steam-Cookies oder Passwörter mit.
+
+## Wie es weitergeht
+- Du bekommst innerhalb von **7 Tagen** eine erste Antwort.
+- Bestätigte Probleme werden so schnell wie möglich in einem neuen Release behoben, schwere zuerst.
+- Wenn du möchtest, wirst du im Changelog genannt.
+- Bitte gib uns angemessen Zeit für die Behebung, bevor du öffentlich darüber sprichst.
+
+## Besonders sensible Bereiche
+- **Steam-Login-Cookies** für Free Packages (in der Windows-Anmeldeinformationsverwaltung gespeichert).
+- **Steam-Web-API-Schlüssel** in `config.json`.
+- **Handy-Fernbedienung:** lokaler Webserver, Kopplungscode, TLS-Zertifikat und Pinning.
+- **Worker-Prozesse**, die `steam_api64.dll` / `steamclient64.dll` laden.
+- **Update-Prüfung und Installer.**
+
+## Nicht abgedeckt
+- Probleme, für die jemand deinen PC oder dein Windows-Konto schon kontrollieren muss.
+- Steams eigene Regeln oder Grenzen (z. B. das Limit für Gratis-Lizenzen).
+- Fehler in Steam, Windows oder anderer Software, die wir nicht mitliefern.

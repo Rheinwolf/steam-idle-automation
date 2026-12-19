@@ -1,0 +1,27 @@
+# Barrierefreiheit
+
+> 🌍 [English](../../../ACCESSIBILITY.md) · **Deutsch** · [Français](../fr/ACCESSIBILITY.md) · [Español](../es/ACCESSIBILITY.md) · [Italiano](../it/ACCESSIBILITY.md) · [Português (BR)](../pt-BR/ACCESSIBILITY.md) · [Nederlands](../nl/ACCESSIBILITY.md) · [Polski](../pl/ACCESSIBILITY.md) · [Русский](../ru/ACCESSIBILITY.md) · [Українська](../uk/ACCESSIBILITY.md) · [Türkçe](../tr/ACCESSIBILITY.md) · [日本語](../ja/ACCESSIBILITY.md) · [简体中文](../zh-CN/ACCESSIBILITY.md) · [繁體中文](../zh-TW/ACCESSIBILITY.md) · [한국어](../ko/ACCESSIBILITY.md) · [العربية](../ar/ACCESSIBILITY.md) · [हिन्दी](../hi/ACCESSIBILITY.md)
+
+> ℹ️ Dies ist eine Übersetzung. Maßgeblich ist die englische Fassung.
+
+Alle sollen Steam Idle Automation benutzen können.
+
+## Was wir tun
+- **Farben:** dunkle Designs mit starkem Textkontrast; das Flutter-Programm bietet drei Themes (Steam Neon, Arcade Trophy, Minimal Studio).
+- **Tastatur:** die Hauptfunktionen sind per Tastatur erreichbar (Tab, Enter, Leertaste, Pfeiltasten in Tabellen).
+- **Klare Texte:** kurze, einfache Sprache und Erklärungen beim Drüberfahren mit der Maus.
+- **Sprachen:** Englisch und Deutsch in den Programmen; Doku in 17 Sprachen.
+- **Skalierung:** die Programme folgen der Anzeigeskalierung von Windows, macOS und Linux.
+- **Handy-App:** folgt der System-Schriftgröße von Android und iPhone.
+
+## Unterstützte Umgebungen
+- Windows 10/11, macOS 12+ (Apple Silicon), Linux (x86_64, arm64).
+- Android 7+ und iPhone (iOS 15+) für die Handy-App.
+
+## Bekannte Einschränkungen
+- Das Python/Tkinter-Programm hat nur ein dunkles Design und nur einfache Unterstützung für Screenreader (NVDA, JAWS, Sprachausgabe, VoiceOver), weil Tkinter wenig Barrierefreiheits-Infos liefert.
+- Große Tabellen sind mit Screenreader mühsam; das Flutter-Programm ist hier besser.
+- Manche Statusfarben (grün/rot) brauchen den Text daneben, damit sie für Farbenblinde eindeutig sind.
+
+## Barriere melden
+Öffne ein Issue mit dem Formular **Bug report** und schreib das Wort `accessibility` dazu. Nenne Programm, Hilfstechnik und was schiefging. Barrieren behandeln wir wie Fehler.

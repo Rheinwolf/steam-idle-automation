@@ -148,6 +148,10 @@ Modules: `library` (Web API + local Steam cache), `freepackages` (Steam Store fr
 
 The worker prints `STATUS starting|achievements|running|finished|stopped|error` lines; exit codes: `0` finished/stopped, `2` DLL problem, `3` Steam init failed. The tests use a fake Steam library compiled with gcc (Linux/macOS).
 
+## Community
+
+[Code of Conduct](CODE_OF_CONDUCT.md) · [Contributing](CONTRIBUTING.md) · [Security policy](SECURITY.md) · [Accessibility](ACCESSIBILITY.md) · [Support](SUPPORT.md) · [Wiki](https://github.com/Rheinwolf/steam-idle-automation/wiki)
+
 ## Disclaimer
 
 This project is meant for use with **your own** Steam account only. Idling playtime and unlocking achievements may go against the spirit of the Steam Subscriber Agreement and individual game rules. Never use it with games that have anti-cheat protection. Use at your own risk. This project is not affiliated with Valve Corporation. Steam and the Steam logo are trademarks of Valve Corporation.

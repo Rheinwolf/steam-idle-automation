@@ -1,0 +1,27 @@
+# Accessibilità
+
+> 🌍 [English](../../../ACCESSIBILITY.md) · [Deutsch](../de/ACCESSIBILITY.md) · [Français](../fr/ACCESSIBILITY.md) · [Español](../es/ACCESSIBILITY.md) · **Italiano** · [Português (BR)](../pt-BR/ACCESSIBILITY.md) · [Nederlands](../nl/ACCESSIBILITY.md) · [Polski](../pl/ACCESSIBILITY.md) · [Русский](../ru/ACCESSIBILITY.md) · [Українська](../uk/ACCESSIBILITY.md) · [Türkçe](../tr/ACCESSIBILITY.md) · [日本語](../ja/ACCESSIBILITY.md) · [简体中文](../zh-CN/ACCESSIBILITY.md) · [繁體中文](../zh-TW/ACCESSIBILITY.md) · [한국어](../ko/ACCESSIBILITY.md) · [العربية](../ar/ACCESSIBILITY.md) · [हिन्दी](../hi/ACCESSIBILITY.md)
+
+> ℹ️ Questa è una traduzione. Fa fede la versione inglese.
+
+Vogliamo che tutti possano usare Steam Idle Automation.
+
+## Cosa facciamo
+- **Colori:** temi scuri con forte contrasto del testo; il programma Flutter offre tre temi (Steam Neon, Arcade Trophy, Minimal Studio).
+- **Tastiera:** le funzioni principali si raggiungono da tastiera (Tab, Invio, Spazio, frecce nelle tabelle).
+- **Testi chiari:** linguaggio breve e semplice e spiegazioni al passaggio del mouse.
+- **Lingue:** inglese e tedesco nei programmi; documentazione in 17 lingue.
+- **Scalatura:** i programmi seguono la scalatura dello schermo di Windows, macOS e Linux.
+- **App per telefono:** segue la dimensione del testo di sistema di Android e iPhone.
+
+## Ambienti supportati
+- Windows 10/11, macOS 12+ (Apple Silicon), Linux (x86_64, arm64).
+- Android 7+ e iPhone (iOS 15+) per l'app per telefono.
+
+## Limiti noti
+- Il programma Python/Tkinter ha un solo tema scuro e un supporto di base per gli screen reader (NVDA, JAWS, Assistente vocale, VoiceOver), perché Tkinter fornisce poche informazioni di accessibilità.
+- Le tabelle grandi sono difficili con uno screen reader; il programma Flutter funziona meglio.
+- Alcuni colori di stato (verde/rosso) hanno bisogno del testo accanto per essere chiari ai daltonici.
+
+## Segnalare una barriera
+Apri una issue con il modulo **Bug report** e aggiungi la parola `accessibility`. Indica il programma, la tecnologia assistiva e cosa non ha funzionato. Trattiamo le barriere come bug.

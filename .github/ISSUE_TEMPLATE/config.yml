@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 🔒 Report a security vulnerability (private)
+    url: https://github.com/Rheinwolf/steam-idle-automation/security/advisories/new
+    about: Please report security problems privately, never in a public issue.
+  - name: 📖 Read the instructions
+    url: https://github.com/Rheinwolf/steam-idle-automation#readme
+    about: Installation, first start and all features explained.

@@ -4,6 +4,14 @@
 
 Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Release. Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [0.8.6] – 2026-12-19
+
+### Doku – Community-Standards und Wiki
+- **Community-Dateien:** neuer Verhaltenskodex, Anleitung zum Mitmachen, Sicherheitsrichtlinie (wie man Lücken vertraulich meldet), Barrierefreiheits-Erklärung und Hilfe-Seite – alle in 17 Sprachen.
+- **GitHub-Vorlagen:** Formulare für Fehlermeldungen und Funktionswünsche, ein Link für private Sicherheitsmeldungen und eine Pull-Request-Checkliste.
+- **Wiki:** Startseite, Installation und FAQ in 17 Sprachen; die Seiten liegen in `docs/wiki/` und werden bei jedem Push automatisch ins GitHub-Wiki übernommen.
+- **Am Programm ändert sich nichts.**
+
 ## [0.8.5] – 2026-12-19
 
 ### Neu – Statistik-Dashboard

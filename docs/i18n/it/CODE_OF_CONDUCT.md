@@ -1,0 +1,31 @@
+# Codice di condotta
+
+> 🌍 [English](../../../CODE_OF_CONDUCT.md) · [Deutsch](../de/CODE_OF_CONDUCT.md) · [Français](../fr/CODE_OF_CONDUCT.md) · [Español](../es/CODE_OF_CONDUCT.md) · **Italiano** · [Português (BR)](../pt-BR/CODE_OF_CONDUCT.md) · [Nederlands](../nl/CODE_OF_CONDUCT.md) · [Polski](../pl/CODE_OF_CONDUCT.md) · [Русский](../ru/CODE_OF_CONDUCT.md) · [Українська](../uk/CODE_OF_CONDUCT.md) · [Türkçe](../tr/CODE_OF_CONDUCT.md) · [日本語](../ja/CODE_OF_CONDUCT.md) · [简体中文](../zh-CN/CODE_OF_CONDUCT.md) · [繁體中文](../zh-TW/CODE_OF_CONDUCT.md) · [한국어](../ko/CODE_OF_CONDUCT.md) · [العربية](../ar/CODE_OF_CONDUCT.md) · [हिन्दी](../hi/CODE_OF_CONDUCT.md)
+
+> ℹ️ Questa è una traduzione. Fa fede la versione inglese.
+
+## Il nostro impegno
+Vogliamo che Steam Idle Automation sia un luogo accogliente per tutti, indipendentemente da età, corpo, disabilità, origine, identità di genere, esperienza, istruzione, nazionalità, aspetto, religione o orientamento sessuale.
+
+## Comportamenti positivi
+- Sii gentile e paziente, soprattutto con i principianti.
+- Rispetta opinioni ed esperienze diverse.
+- Dai e accetta feedback utili.
+- Ammetti i tuoi errori e impara da essi.
+- Pensa a cosa è meglio per chi usa lo strumento.
+
+## Non va bene
+- Insulti, molestie, trolling o attacchi personali.
+- Linguaggio o immagini a sfondo sessuale.
+- Pubblicare dati privati altrui (indirizzi, accessi Steam, chiavi API) senza permesso.
+- Chiedere o condividere modi per barare nei giochi multigiocatore o aggirare l'anti-cheat.
+- Qualsiasi altro comportamento inappropriato in un contesto professionale.
+
+## Ambito
+Vale in tutti gli spazi del progetto (issue, pull request, discussioni) e quando rappresenti il progetto altrove.
+
+## Applicazione
+Segnala i problemi in privato al maintainer tramite il contatto del [profilo GitHub](https://github.com/Rheinwolf) o con una segnalazione di sicurezza privata (vedi [SECURITY.md](SECURITY.md)). Ogni segnalazione viene letta e trattata in modo riservato. In base alla gravità il maintainer può modificare o rimuovere commenti e codice e ammonire o bandire persone: correzione, avvertimento, ban temporaneo o permanente.
+
+## Attribuzione
+Adattato dal [Contributor Covenant](https://www.contributor-covenant.org), versione 2.1.

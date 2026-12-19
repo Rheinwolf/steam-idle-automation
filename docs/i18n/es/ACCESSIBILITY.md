@@ -1,0 +1,27 @@
+# Accesibilidad
+
+> 🌍 [English](../../../ACCESSIBILITY.md) · [Deutsch](../de/ACCESSIBILITY.md) · [Français](../fr/ACCESSIBILITY.md) · **Español** · [Italiano](../it/ACCESSIBILITY.md) · [Português (BR)](../pt-BR/ACCESSIBILITY.md) · [Nederlands](../nl/ACCESSIBILITY.md) · [Polski](../pl/ACCESSIBILITY.md) · [Русский](../ru/ACCESSIBILITY.md) · [Українська](../uk/ACCESSIBILITY.md) · [Türkçe](../tr/ACCESSIBILITY.md) · [日本語](../ja/ACCESSIBILITY.md) · [简体中文](../zh-CN/ACCESSIBILITY.md) · [繁體中文](../zh-TW/ACCESSIBILITY.md) · [한국어](../ko/ACCESSIBILITY.md) · [العربية](../ar/ACCESSIBILITY.md) · [हिन्दी](../hi/ACCESSIBILITY.md)
+
+> ℹ️ Esta es una traducción. La versión en inglés es la que prevalece.
+
+Queremos que todo el mundo pueda usar Steam Idle Automation.
+
+## Lo que hacemos
+- **Colores:** diseños oscuros con buen contraste de texto; el programa Flutter ofrece tres temas (Steam Neon, Arcade Trophy, Minimal Studio).
+- **Teclado:** las funciones principales se pueden usar con el teclado (Tab, Intro, Espacio, flechas en las tablas).
+- **Textos claros:** lenguaje breve y sencillo y explicaciones al pasar el ratón.
+- **Idiomas:** inglés y alemán en los programas; documentación en 17 idiomas.
+- **Escalado:** los programas siguen el escalado de pantalla de Windows, macOS y Linux.
+- **App móvil:** sigue el tamaño de texto del sistema en Android y iPhone.
+
+## Entornos compatibles
+- Windows 10/11, macOS 12+ (Apple Silicon), Linux (x86_64, arm64).
+- Android 7+ e iPhone (iOS 15+) para la app móvil.
+
+## Limitaciones conocidas
+- El programa Python/Tkinter solo tiene un diseño oscuro y un soporte básico de lectores de pantalla (NVDA, JAWS, Narrador, VoiceOver), porque Tkinter ofrece poca información de accesibilidad.
+- Las tablas grandes son difíciles con lector de pantalla; el programa Flutter funciona mejor.
+- Algunos colores de estado (verde/rojo) necesitan el texto de al lado para ser claros para personas daltónicas.
+
+## Informar de una barrera
+Abre un issue con el formulario **Bug report** y añade la palabra `accessibility`. Indica el programa, la tecnología de apoyo y qué falló. Tratamos las barreras como errores.

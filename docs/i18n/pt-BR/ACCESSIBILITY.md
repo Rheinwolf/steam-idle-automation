@@ -1,0 +1,27 @@
+# Acessibilidade
+
+> 🌍 [English](../../../ACCESSIBILITY.md) · [Deutsch](../de/ACCESSIBILITY.md) · [Français](../fr/ACCESSIBILITY.md) · [Español](../es/ACCESSIBILITY.md) · [Italiano](../it/ACCESSIBILITY.md) · **Português (BR)** · [Nederlands](../nl/ACCESSIBILITY.md) · [Polski](../pl/ACCESSIBILITY.md) · [Русский](../ru/ACCESSIBILITY.md) · [Українська](../uk/ACCESSIBILITY.md) · [Türkçe](../tr/ACCESSIBILITY.md) · [日本語](../ja/ACCESSIBILITY.md) · [简体中文](../zh-CN/ACCESSIBILITY.md) · [繁體中文](../zh-TW/ACCESSIBILITY.md) · [한국어](../ko/ACCESSIBILITY.md) · [العربية](../ar/ACCESSIBILITY.md) · [हिन्दी](../hi/ACCESSIBILITY.md)
+
+> ℹ️ Esta é uma tradução. A versão em inglês é a que prevalece.
+
+Queremos que todos possam usar o Steam Idle Automation.
+
+## O que fazemos
+- **Cores:** visuais escuros com bom contraste de texto; o programa Flutter oferece três temas (Steam Neon, Arcade Trophy, Minimal Studio).
+- **Teclado:** as funções principais podem ser usadas pelo teclado (Tab, Enter, Espaço, setas nas tabelas).
+- **Textos claros:** linguagem curta e simples e explicações ao passar o mouse.
+- **Idiomas:** inglês e alemão nos programas; documentação em 17 idiomas.
+- **Escala:** os programas seguem a escala de exibição do Windows, macOS e Linux.
+- **App de celular:** segue o tamanho de texto do sistema no Android e no iPhone.
+
+## Ambientes com suporte
+- Windows 10/11, macOS 12+ (Apple Silicon), Linux (x86_64, arm64).
+- Android 7+ e iPhone (iOS 15+) para o app de celular.
+
+## Limitações conhecidas
+- O programa Python/Tkinter tem só um visual escuro e suporte básico a leitores de tela (NVDA, JAWS, Narrador, VoiceOver), porque o Tkinter oferece poucas informações de acessibilidade.
+- Tabelas grandes são difíceis com leitor de tela; o programa Flutter funciona melhor.
+- Algumas cores de status (verde/vermelho) precisam do texto ao lado para ficarem claras para pessoas daltônicas.
+
+## Relatar uma barreira
+Abra uma issue com o formulário **Bug report** e inclua a palavra `accessibility`. Diga qual programa, qual tecnologia assistiva e o que deu errado. Tratamos barreiras como bugs.
