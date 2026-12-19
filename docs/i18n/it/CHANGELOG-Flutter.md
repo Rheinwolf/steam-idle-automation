@@ -4,6 +4,13 @@
 
 Entrambi i programmi condividono lo stesso numero di versione e vengono pubblicati insieme. Una versione assente qui non contiene modifiche a questo programma.
 
+## [3.1.2] – 2026-12-19
+
+### Aggiunto – Sentinella per i giochi gratis a tempo
+- **Sentinella:** una nuova riga nella scheda Free Packages chiede allo Steam Store ogni poche ore (scegli tu ogni quante, 0 = spento) quali giochi a pagamento sono ora scontati del 100 % – gratis per sempre – e riscatta da sola quelli nuovi finché l'app è aperta. I free-to-play restano fuori.
+- Rispetta il tuo limite di attivazioni, salta ciò che possiedi, hai già riscattato o saltato, e si limita a segnalare le scoperte se il riscatto automatico è spento o non hai effettuato l'accesso. *Controlla ora* la avvia subito; la riga mostra il prossimo e l'ultimo controllo. Spenta di default; le due app condividono il file free_watch.json.
+- **Test:** 5 nuovi test (`free_watch_test.dart`), 100 in totale.
+
 ## [3.1.1] – 2026-12-19
 
 ### Aggiunto – Sblocco naturale degli obiettivi

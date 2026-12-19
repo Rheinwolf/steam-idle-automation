@@ -4,6 +4,13 @@
 
 Beide programma's delen één versienummer en verschijnen in dezelfde release. Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [3.1.2] – 2026-12-19
+
+### Toegevoegd – Wachter voor tijdelijke gratis acties
+- **Wachter:** een nieuwe regel in het tabblad Free Packages vraagt de Steam Store om de paar uur (jij kiest hoe vaak, 0 = uit) welke betaalde games nu 100 % korting hebben – gratis om te houden – en claimt de nieuwe vanzelf zolang de app open is. Free-to-play-titels blijven erbuiten.
+- Hij houdt zich aan je activeringslimiet, slaat over wat je al hebt, al geclaimd of overgeslagen hebt, en meldt de vondsten alleen als automatisch claimen uit staat of je niet ingelogd bent. *Nu controleren* start hem meteen; de regel toont de volgende en de laatste controle. Standaard uit; beide apps delen het bestand free_watch.json.
+- **Tests:** 7 nieuwe tests (`test_free_watch.py`), in totaal 283.
+
 ## [3.1.1] – 2026-12-19
 
 ### Toegevoegd – Prestaties natuurlijk ontgrendelen

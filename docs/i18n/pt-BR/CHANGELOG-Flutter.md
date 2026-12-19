@@ -4,6 +4,13 @@
 
 Os dois programas compartilham um mesmo número de versão e saem no mesmo release. Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [3.1.2] – 2026-12-19
+
+### Adicionado – Vigia de jogos grátis por tempo limitado
+- **Vigia:** uma nova linha na aba Free Packages pergunta à Steam Store a cada poucas horas (você escolhe de quanto em quanto, 0 = desligado) quais jogos pagos estão com 100 % de desconto agora – grátis para sempre – e resgata os novos sozinho enquanto o app está aberto. Jogos free-to-play ficam de fora.
+- Ele respeita seu limite de ativações, pula o que você já tem, já resgatou ou pulou, e só informa o que encontrou se o resgate automático estiver desligado ou você não estiver conectado. *Verificar agora* executa na hora; a linha mostra a próxima e a última verificação. Desligado por padrão; os dois apps compartilham o arquivo free_watch.json.
+- **Testes:** 5 testes novos (`free_watch_test.dart`), 100 no total.
+
 ## [3.1.1] – 2026-12-19
 
 ### Adicionado – Desbloqueio natural de conquistas

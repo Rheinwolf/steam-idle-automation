@@ -4,6 +4,13 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [3.1.2] – 2026-12-19
+
+### Eklendi – Süreli ücretsiz kampanyalar için bekçi
+- **Bekçi:** Free Packages sekmesindeki yeni bir satır, birkaç saatte bir (ne sıklıkla olacağını sen seçersin, 0 = kapalı) Steam Store'a hangi ücretli oyunların şu anda %100 indirimde – sonsuza dek ücretsiz – olduğunu sorar ve uygulama açıkken yenilerini kendiliğinden alır. Free-to-play oyunlar dışarıda kalır.
+- Etkinleştirme sınırına uyar, zaten sahip olduğun, aldığın veya atladığın oyunları atlar ve otomatik alma kapalıysa ya da giriş yapmadıysan yalnızca bulduklarını bildirir. *Şimdi kontrol et* onu hemen çalıştırır; satır bir sonraki ve son kontrolü gösterir. Varsayılan olarak kapalı; iki uygulama da free_watch.json dosyasını paylaşır.
+- **Testler:** 5 yeni test (`free_watch_test.dart`), toplam 100.
+
 ## [3.1.1] – 2026-12-19
 
 ### Eklendi – Başarımları doğal açma

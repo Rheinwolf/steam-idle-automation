@@ -4,6 +4,13 @@
 
 Les deux programmes partagent un même numéro de version et sont publiés ensemble. Une version absente ici ne contient aucune modification de ce programme.
 
+## [3.1.2] – 2026-12-19
+
+### Ajouté – Veilleur pour les jeux offerts temporairement
+- **Veilleur :** une nouvelle ligne dans l'onglet Free Packages demande au Steam Store toutes les quelques heures (tu choisis la fréquence, 0 = désactivé) quels jeux payants sont à -100 % en ce moment – gratuits à conserver – et récupère seul les nouveaux tant que l'application est ouverte. Les jeux free-to-play sont exclus.
+- Il respecte ta limite d'activations, ignore ce que tu possèdes, as déjà récupéré ou ignoré, et se contente de signaler les trouvailles si la récupération automatique est désactivée ou si tu n'es pas connecté. *Vérifier maintenant* le lance tout de suite ; la ligne affiche la prochaine et la dernière vérification. Désactivé par défaut ; les deux applications partagent le fichier free_watch.json.
+- **Tests :** 5 nouveaux tests (`free_watch_test.dart`), 100 au total.
+
 ## [3.1.1] – 2026-12-19
 
 ### Ajouté – Déblocage naturel des succès
