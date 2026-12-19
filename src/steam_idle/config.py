@@ -364,6 +364,8 @@ class Settings:
     wishlist_country: str = ""             # E: store country for prices ("" = from the system language)
     savegame_dir: str = ""                 # A: savegame backups ("" = <data folder>/savegames)
     savegame_keep: int = 10                # A: manual backups kept per game, 0 = all
+    collections_rules: list[str] = field(default_factory=lambda: ["tag", "playtime"])  # D: rules for app collections
+    collections_prefix: str = "SIA · "     # D: name prefix of the collections the app writes
     cards_parallel: int = 4                # card farming (#15): games idled at the same time
     cards_check_minutes: int = 20          # card farming: look at the badges page every N minutes
     pause_when_playing: bool = True        # #16: stop idling while you play a game yourself
@@ -493,6 +495,12 @@ def load_settings(path: Optional[Path] = None) -> Settings:
         from . import savegames as _sg
         settings.savegame_keep = _sg.normalize_keep(settings.savegame_keep)
         settings.savegame_dir = str(settings.savegame_dir or "").strip()
+    except Exception:  # noqa: BLE001
+        pass
+    try:
+        from . import collections_tidy as _ct
+        settings.collections_rules = _ct.normalize_rules(settings.collections_rules)
+        settings.collections_prefix = _ct.normalize_prefix(settings.collections_prefix)
     except Exception:  # noqa: BLE001
         pass
     settings.cards_parallel = max(1, min(int(settings.cards_parallel), 32))

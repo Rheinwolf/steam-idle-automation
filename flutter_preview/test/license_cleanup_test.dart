@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:steam_idle_preview/core/config_store.dart';
 import 'package:steam_idle_preview/core/license_cleanup.dart';
@@ -66,5 +68,39 @@ void main() {
     expect(LicenseCleanup.interpretRemove(403, '').$1, RemoveResult.authError);
     expect(LicenseCleanup.interpretRemove(500, '').$1, RemoveResult.failed);
     expect(LicenseCleanup.interpretRemove(200, '<html>please login</html>').$1, RemoveResult.authError);
+  });
+
+  test('package kinds: demos are told apart, games with achievements protected', () async {
+    final game = {'id': 12345, 'success': 1, 'included_items': {'included_apps': [
+      {'appid': 220, 'type': 0, 'categories': {'feature_categoryids': [22, 29]}},
+      {'appid': 219, 'type': 1},
+    ]}};
+    final demo = {'id': 777, 'success': 1, 'included_items': {'included_apps': [
+      {'appid': 219, 'type': 1, 'related_items': {'parent_appid': 220}},
+    ]}};
+    List<Object?> flat((String, bool?, List<int>) r) => [r.$1, r.$2, ...r.$3];
+    expect(flat(LicenseCleanup.classifyItem(game)), ['game', true, 220, 219]);
+    expect(flat(LicenseCleanup.classifyItem(demo)), ['demo', false, 219]);
+    expect(flat(LicenseCleanup.classifyItem({'id': 4, 'included_types': [4], 'included_appids': [9]})), ['dlc', null, 9]);
+    final tmp = await Directory.systemTemp.createTemp('lk');
+    try {
+      var calls = 0;
+      Future<Object?> get(Uri u) async {
+        calls++;
+        return {'response': {'store_items': [game, demo]}};
+      }
+
+      final lics = await LicenseCleanup.applyKinds(LicenseCleanup.parsePage(_page), tmp.path, get: get, now: 1000);
+      final by = {for (final l in lics) l.packageId: l};
+      expect(by[12345]!.kind, 'game');
+      expect(by[777]!.kind, 'demo');
+      expect(LicenseCleanup.filter(lics, kind: 'demo').map((l) => l.packageId), [777]);
+      expect(LicenseCleanup.removable(lics, true).map((l) => l.packageId), [777]);
+      expect(LicenseCleanup.removable(lics, false).length, 2);
+      await LicenseCleanup.applyKinds(LicenseCleanup.parsePage(_page), tmp.path, get: get, now: 2000);
+      expect(calls, 1);
+    } finally {
+      await tmp.delete(recursive: true);
+    }
   });
 }
