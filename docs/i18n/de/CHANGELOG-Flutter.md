@@ -4,6 +4,14 @@
 
 Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Release. Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [3.1.0] – 2026-12-19
+
+### Neu – Achievement-Ansicht pro Spiel (einzelne Achievements freischalten oder sperren)
+- **Rechtsklick auf ein Spiel → Achievements anzeigen:** Ein Fenster listet alle Achievements dieses Spiels mit Zustand, Beschreibung, deinem Freischalt-Datum und wie viele Spieler weltweit es haben. Mit Suche und Filter *Alle / Freigeschaltet / Gesperrt*. Die Texte kommen in der Sprache deines Steam-Clients.
+- **Genau das freischalten oder wieder sperren, was du markierst** – mit Sicherheitsabfrage, sofort bei Steam gespeichert. Wieder sperren (wie im Steam Achievement Manager) löscht auch das Freischalt-Datum. Geschützte 🔒 Achievements (nur der Server des Spiels darf sie ändern) werden ausgelassen. Die automatischen Läufe fassen Achievements weiterhin nie von selbst an.
+- **So funktioniert's:** Der Worker hat zwei neue Modi, `--list-achievements` und `--unlock` / `--lock` mit Achievement-Namen; Steam zeigt das Spiel beim Lesen oder Speichern ein paar Sekunden als laufend.
+- **Tests:** 2 neue Tests (`achievement_view_test.dart`), insgesamt 94.
+
 ## [3.0.9] – 2026-12-19
 
 ### Neu – Free Packages: nur Gratis-Aktionen, Demos wirklich aus

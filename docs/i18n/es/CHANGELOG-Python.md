@@ -4,6 +4,14 @@
 
 Ambos programas comparten un mismo número de versión y se publican juntos. Una versión que falta aquí no contiene cambios en este programa.
 
+## [3.1.0] – 2026-12-19
+
+### Añadido – Vista de logros por juego (desbloquear o bloquear logros concretos)
+- **Clic derecho en un juego → Mostrar logros:** una ventana lista todos los logros de ese juego con su estado, descripción, la fecha en que lo desbloqueaste y cuántos jugadores del mundo lo tienen. Con búsqueda y filtro *Todos / Desbloqueados / Bloqueados*. Los textos llegan en el idioma de tu cliente de Steam.
+- **Desbloquea o vuelve a bloquear exactamente lo que selecciones** – con confirmación, guardado en Steam al momento. Volver a bloquear (como Steam Achievement Manager) también borra la fecha de desbloqueo. Los logros protegidos 🔒 (solo el servidor del juego puede cambiarlos) se omiten. Las ejecuciones automáticas siguen sin tocar nunca los logros por su cuenta.
+- **Cómo funciona:** el worker tiene dos modos nuevos, `--list-achievements` y `--unlock` / `--lock` con nombres de logros; Steam muestra el juego en ejecución unos segundos mientras lee o guarda.
+- **Pruebas:** 8 pruebas nuevas (`test_achievement_view.py`), 272 en total.
+
 ## [3.0.9] – 2026-12-19
 
 ### Añadido – Free Packages: solo promociones gratis, demos de verdad fuera

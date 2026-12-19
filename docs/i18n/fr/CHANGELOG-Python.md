@@ -4,6 +4,14 @@
 
 Les deux programmes partagent un même numéro de version et sont publiés ensemble. Une version absente ici ne contient aucune modification de ce programme.
 
+## [3.1.0] – 2026-12-19
+
+### Ajouté – Vue des succès par jeu (débloquer ou rebloquer des succès précis)
+- **Clic droit sur un jeu → Afficher les succès :** une fenêtre liste tous les succès de ce jeu avec leur état, leur description, ta date de déblocage et le nombre de joueurs qui les ont dans le monde. Avec recherche et filtre *Tous / Débloqués / Verrouillés*. Les textes sont dans la langue de ton client Steam.
+- **Débloquer ou rebloquer exactement ce que tu sélectionnes** – avec confirmation, enregistré tout de suite sur Steam. Rebloquer (comme Steam Achievement Manager) efface aussi la date de déblocage. Les succès protégés 🔒 (seul le serveur du jeu peut les modifier) sont ignorés. Les exécutions automatiques ne touchent toujours jamais aux succès d'elles-mêmes.
+- **Fonctionnement :** le worker a deux nouveaux modes, `--list-achievements` et `--unlock` / `--lock` avec les noms des succès ; Steam affiche le jeu comme lancé quelques secondes pendant la lecture ou l'enregistrement.
+- **Tests :** 8 nouveaux tests (`test_achievement_view.py`), 272 au total.
+
 ## [3.0.9] – 2026-12-19
 
 ### Ajouté – Free Packages : seulement les offres gratuites, démos vraiment exclues
