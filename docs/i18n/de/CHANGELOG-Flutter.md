@@ -4,6 +4,14 @@
 
 Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Release. Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [3.2.7] – 2026-12-19
+
+### Neu – Idle-Ziel „Preis pro Stunde“
+- **Neues Ziel pro Spiel:** Statt einer festen Ziel-Spielzeit kann jedes Spiel laufen, bis sein Preis pro Stunde ein Ziel erreicht (Einstellungen › Ziel). Standard 0,00 €: Das Spiel läuft, bis Preis ÷ Stunden gerundet 0,00 € ergibt (unter 0,005 €), z. B. 0,49 € → 98 Std., 1,79 € → 358 Std. Eine optionale Obergrenze bremst teure Spiele, die sonst tausende Stunden bräuchten. Gratisspiele und Spiele ohne Preis bleiben außen vor.
+- **Vier Preisquellen:** Steam-Normalpreis (Standard), aktueller Preis mit Sale, Steam-Tiefstpreis aller Zeiten (IsThereAnyDeal, braucht deinen eigenen kostenlosen Schlüssel; ohne gilt der Normalpreis) oder nur deine eigenen Preise. Store-Preise kommen ohne API-Key und werden einen Tag in `prices_cache.json` gespeichert.
+- **Eigene Preise:** Rechtsklick aufs Spiel › *Eigenen Preis eintragen* oder CSV importieren (`AppID;Preis` oder `Name;Preis`). Ein eigener Preis gewinnt immer und liegt in `own_prices.json`, die beide Programme teilen. Die Übersicht zeigt das eigene Ziel jedes Spiels (z. B. 12,3 / 98).
+- **Tests:** 5 neue Tests (`price_target_test.dart`), insgesamt 157.
+
 ## [3.2.6] – 2026-12-19
 
 ### Sicherheit – Zertifikate aus geprüften Bibliotheken

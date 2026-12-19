@@ -4,6 +4,14 @@
 
 Ambos programas comparten un mismo número de versión y se publican juntos. Una versión que falta aquí no contiene cambios en este programa.
 
+## [3.2.7] – 2026-12-19
+
+### Añadido – Objetivo de idle «precio por hora»
+- **Nuevo objetivo por juego:** en lugar de un tiempo objetivo fijo, cada juego puede ejecutarse hasta que su precio por hora alcance una meta (Ajustes › Objetivo). Por defecto 0,00 €: el juego corre hasta que precio ÷ horas se redondee a 0,00 € (menos de 0,005 €), p. ej. 0,49 € → 98 h, 1,79 € → 358 h. Un límite superior opcional evita que los juegos caros necesiten miles de horas. Los juegos gratis y sin precio quedan fuera.
+- **Cuatro fuentes de precio:** precio normal de Steam (por defecto), precio actual con oferta, precio más bajo de Steam de la historia (IsThereAnyDeal, requiere tu propia clave gratuita; sin ella se usa el precio normal) o solo tus propios precios. Los precios de la tienda no necesitan clave API y se guardan un día en `prices_cache.json`.
+- **Precios propios:** clic derecho en un juego › *Poner mi precio* o importar un CSV (`AppID;precio` o `nombre;precio`). Un precio propio siempre gana y se guarda en `own_prices.json`, compartido por ambas apps. La vista general muestra el objetivo de cada juego (p. ej. 12,3 / 98).
+- **Pruebas:** 8 pruebas nuevas (`test_price_target.py`), 384 en total.
+
 ## [3.2.6] – 2026-12-19
 
 ### Seguridad – Certificados de bibliotecas probadas

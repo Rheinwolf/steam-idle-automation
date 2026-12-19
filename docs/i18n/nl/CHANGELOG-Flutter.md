@@ -4,6 +4,14 @@
 
 Beide programma's delen één versienummer en verschijnen in dezelfde release. Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [3.2.7] – 2026-12-19
+
+### Toegevoegd – Idle-doel "prijs per uur"
+- **Nieuw doel per spel:** in plaats van één vaste doelspeeltijd kan elk spel draaien tot zijn prijs per uur een doel bereikt (Instellingen › Doel). Standaard 0,00 €: het spel draait tot prijs ÷ uren afgerond 0,00 € is (onder 0,005 €), bv. 0,49 € → 98 u, 1,79 € → 358 u. Een optionele bovengrens voorkomt dat dure spellen duizenden uren nodig hebben. Gratis spellen en spellen zonder prijs doen niet mee.
+- **Vier prijsbronnen:** normale Steam-prijs (standaard), huidige prijs met korting, laagste Steam-prijs ooit (IsThereAnyDeal, vraagt je eigen gratis sleutel; zonder geldt de normale prijs) of alleen je eigen prijzen. Winkelprijzen komen zonder API-sleutel en worden een dag bewaard in `prices_cache.json`.
+- **Eigen prijzen:** rechtsklik op een spel › *Mijn eigen prijs invullen* of een CSV importeren (`AppID;prijs` of `naam;prijs`). Een eigen prijs wint altijd en staat in `own_prices.json`, gedeeld door beide apps. Het overzicht toont het eigen doel van elk spel (bv. 12,3 / 98).
+- **Tests:** 5 nieuwe tests (`price_target_test.dart`), in totaal 157.
+
 ## [3.2.6] – 2026-12-19
 
 ### Beveiliging – Certificaten uit beproefde bibliotheken

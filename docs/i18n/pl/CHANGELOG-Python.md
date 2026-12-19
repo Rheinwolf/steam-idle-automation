@@ -4,6 +4,14 @@
 
 Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [3.2.7] – 2026-12-19
+
+### Dodano – Cel idlowania „cena za godzinę”
+- **Nowy cel dla każdej gry:** zamiast jednego stałego celu czasu gry każda gra może działać, aż jej cena za godzinę osiągnie cel (Ustawienia › Cel). Domyślnie 0,00 €: gra działa, aż cena ÷ godziny zaokrągli się do 0,00 € (poniżej 0,005 €), np. 0,49 € → 98 h, 1,79 € → 358 h. Opcjonalny górny limit sprawia, że drogie gry nie potrzebują tysięcy godzin. Gry darmowe i bez ceny są pomijane.
+- **Cztery źródła ceny:** normalna cena Steam (domyślnie), aktualna cena z promocją, najniższa cena Steam w historii (IsThereAnyDeal, wymaga własnego darmowego klucza; bez niego obowiązuje cena normalna) albo tylko własne ceny. Ceny ze sklepu nie wymagają klucza API i są zapamiętywane na dzień w `prices_cache.json`.
+- **Własne ceny:** prawy klik na grze › *Wpisz moją cenę* lub import CSV (`AppID;cena` albo `nazwa;cena`). Własna cena zawsze wygrywa i jest zapisywana w `own_prices.json`, wspólnym dla obu aplikacji. Przegląd pokazuje cel każdej gry (np. 12,3 / 98).
+- **Testy:** 8 nowych testów (`test_price_target.py`), łącznie 384.
+
 ## [3.2.6] – 2026-12-19
 
 ### Bezpieczeństwo – Certyfikaty ze sprawdzonych bibliotek
