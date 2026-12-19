@@ -1,1 +1,1 @@
-These pages are generated from [`docs/wiki/`](https://github.com/Rheinwolf/steam-idle-automation/tree/main/docs/wiki) – edit them there with a pull request.
+[Steam Idle Automation](https://github.com/Rheinwolf/steam-idle-automation) · MIT license · Not affiliated with Valve. Steam is a trademark of Valve Corporation. · This wiki is generated from [`docs/wiki/`](https://github.com/Rheinwolf/steam-idle-automation/tree/main/docs/wiki) – edits on the website are overwritten.

@@ -1,0 +1,27 @@
+# Outils supplémentaires
+
+En plus de l'idle, les deux programmes offrent une petite boîte à outils, surtout dans **⚙ Réglages** ou l'onglet **🎁 Free Packages**.
+
+## 🃏 Cartes à collectionner (3.1.5)
+Fait tourner les jeux qui ont encore des cartes à obtenir et consulte votre page de badges toutes les 20 minutes (`cards_check_minutes`). 4 jeux simultanés par défaut (`cards_parallel`). Nécessite la connexion Free Packages.
+
+## 💖 Liste de souhaits et alerte promo (3.1.9)
+*Liste de souhaits …* dans l'onglet Free Packages : votre liste avec prix du jour, remises et fin des promotions. L'**alerte promo** vérifie toutes les N heures (`wishlist_check_hours`) et écrit une ligne de journal quand un jeu atteint votre remise minimale (`wishlist_min_discount`, 50 % par défaut) ou votre prix limite (`wishlist_max_price`). Chaque prix n'est signalé qu'une fois.
+
+## 🔑 Activer des clés (3.1.8)
+Collez de nombreuses clés Steam d'un coup ; le programme les active une par une en respectant la limite de Steam. La liste des résultats (`keys_redeemed.json`) ne stocke les clés que **masquées**.
+
+## 💾 Sauvegardes de jeu (3.2.2)
+Liste chaque jeu avec sauvegardes Steam Cloud sur ce PC. Sauvegardez certains ou tous les jeux en ZIP, gardez les N plus récentes par jeu (`savegame_keep`), restaurez n'importe quelle sauvegarde. Avant chaque restauration, les fichiers actuels sont d'abord sauvegardés. Vers un autre PC : copiez le dossier de sauvegarde, choisissez-le là-bas, restaurez.
+
+## 💽 Espace disque et installations (3.2.0)
+Chaque dossier de bibliothèque Steam avec espace libre, chaque jeu installé par taille et date de dernier jeu, *Ouvrir le dossier*, *Désinstaller dans Steam*. Les **restes** (cache de shaders, fichiers workshop, téléchargements abandonnés de jeux disparus) vont uniquement à la **corbeille** – jamais supprimés définitivement, jamais un dossier de jeu.
+
+## 🗂 Ranger les collections (3.2.4, facultatif)
+Crée des collections Steam supplémentaires selon les règles cochées : genre, tranches de temps de jeu, installés, licences gratuites, succès à 100 %. **Rien ne se passe par défaut.** Vos propres collections ne sont jamais touchées – le programme n'écrit que des collections avec son préfixe (`SIA · `). Steam doit être fermé ; une sauvegarde est faite avant, *Restaurer la sauvegarde* annule.
+
+## 🧹 Restes de Steam
+Supprime les dossiers `shadercache` vides et les clés de registre orphelines de jeux désinstallés (activé par défaut, `cleanup_steam_leftovers`). Boutons *Nettoyer les restes Steam* et *Redémarrer Steam*.
+
+## 🔎 Recherche dans chaque colonne (3.0.2)
+Chaque tableau a un champ de recherche par colonne : texte, `!mot` (sans), `>20`, `<5`, `5..10`, `a | b` (ou).

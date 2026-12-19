@@ -1,22 +1,45 @@
-# FAQ – domande frequenti
+# FAQ e risoluzione problemi
 
-**È consentito?**
-Usalo solo con il tuo account. L'idle può andare contro lo spirito delle regole di Steam. Mai con giochi multigiocatore o con anti-cheat – sono esclusi di default.
+## Domande
 
-**Mi serve la password di Steam?**
-No. Il programma usa il client Steam già avviato. I Free Packages usano i cookie di accesso del tuo browser, salvati su Windows in Gestione credenziali.
+**Posso essere bannato?**
+Per Steam l'idle equivale a un gioco in background. Il VAC di Valve riguarda i cheat nel multigiocatore – per questo i giochi anti-cheat sono esclusi per impostazione predefinita. Sbloccare obiettivi può violare le regole di singoli giochi. Solo con il tuo account, a tuo rischio.
 
-**Perché Steam non accetta più pacchetti gratuiti?**
-Steam permette circa 30 licenze gratuite ogni 90 minuti. Il programma aspetta da solo e poi continua.
+**Il gioco deve essere installato?**
+No. È utile solo *un* gioco installato, perché si prende in prestito il suo `steam_api64.dll` – e dalla 3.1.7 nemmeno quello serve più (`steamclient64.dll` di Steam).
 
-**Il gioco mostra più ore del mio obiettivo.**
-Steam aggiorna il suo numero in ritardo. Il programma ferma ogni gioco subito dopo l'obiettivo.
+**Posso giocare normalmente nel frattempo?**
+Sì. Dalla 3.1.6 l'idle va in pausa mentre giochi. Gli amici potrebbero vedere il gioco in idle come «in gioco».
 
-**Quanti giochi alla volta?**
-Fino a 30 (il limite di Steam è 32), regolabile nelle impostazioni.
+**Perché 30 giochi e non di più?**
+Steam ne consente 32 contemporanei per account. 30 ti lascia margine.
 
-**Dove sono impostazioni e log?**
-In `Documenti/Steam Idle Automation` (`config.json`, `steam_idle.log`).
+**Il PC deve restare acceso?**
+Sì, le ore contano solo mentre il programma è in esecuzione. Fermati e riprendi quando vuoi – i progressi sono salvati.
+
+**Python o Flutter?**
+Stesse funzioni. Flutter è più moderno (solo Windows); Python gira anche su macOS e Linux. Le impostazioni sono condivise, puoi cambiare.
 
 **Ho trovato un bug / un problema di sicurezza.**
 Bug: apri una [issue](https://github.com/Rheinwolf/steam-idle-automation/issues/new/choose). Problemi di sicurezza: segnalali in privato, vedi la [politica di sicurezza](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/i18n/it/SECURITY.md).
+
+## Problemi
+
+| Problema | Soluzione |
+|---|---|
+| Il test non mostra nulla in Steam | Steam è avviato e con accesso? Stesso utente Windows? Guarda la scheda 📜 Registro. |
+| «Steam init failed» (codice 3) | Steam non è avviato, oppure questo gioco rifiuta (alcuni giochi). Viene saltato. |
+| «Problema DLL» (codice 2) | Nessun `steam_api64.dll` trovato → imposta `steam_library` su `steamclient` o installa un piccolo gioco Steam. |
+| Solo ~600 giochi invece di tutti | Aggiorna alla 2.8.1+ (nuovi frammenti appinfo di Steam). Aggiungi una chiave API per la massima precisione. |
+| Ore di gioco mostrate troppo alte | Solo visualizzazione – corretto nella 3.2.3. Il numero di Steam è giusto. |
+| Free Packages: «rate limited» | Limite di Steam (≈30 ogni 90 min). Il programma aspetta da solo. |
+| Free Packages: HTTP 403 | Pacchetto bloccato per il tuo account/regione; viene saltato. Se falliscono *tutti*: accedi di nuovo. |
+| La finestra di accesso si chiude subito | Aggiornamento di Edge/Chrome; riprova o usa un altro browser. |
+| Il telefono non si collega | Stessa Wi-Fi? Firewall consentito? Telecomando attivo? Indirizzo giusto (non 127.0.0.1)? Fuori casa: Tailscale. |
+| Il browser avvisa del certificato | Normale (certificato autofirmato). Continua una volta. |
+| SmartScreen / antivirus avvisa | Il programma non è firmato. Scarica solo dalla pagina Releases ufficiale. |
+| macOS: «l'app è danneggiata» | `xattr -cr /Applications/SteamIdleAutomation.app` |
+
+## Log
+
+Scheda 📜 Registro → *Apri file di log*. Imposta il livello su *Tutto* (`debug_log_level: all`) per vedere ogni passo. I segreti sono nascosti in automatico, quindi puoi condividere estratti in una [segnalazione](https://github.com/Rheinwolf/steam-idle-automation/issues).

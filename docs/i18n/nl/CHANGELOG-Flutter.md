@@ -4,6 +4,13 @@
 
 Beide programma's delen één versienummer en verschijnen in dezelfde release. Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [3.3.2] – 2026-12-19
+
+### Docs – Volledige wiki
+- **12 wikipagina's in 17 talen:** installatie, aan de slag, speeltijd, prestaties, Free Packages, extra hulpmiddelen, telefoonbediening, instellingenoverzicht (elke instelling met standaardwaarde), gegevens en privacy, FAQ en probleemoplossing, ontwikkelaarsgids.
+- **Altijd actueel:** elke wijziging aan een functie of instelling werkt de wiki bij in dezelfde pull request; een nieuwe test (`tests/test_wiki.py`) controleert dat elke pagina in alle talen bestaat en dat de wikilinks werken.
+- **Aan het programma zelf verandert niets.**
+
 ## [3.3.0] – 2026-12-19
 
 ### Documentatie – Communitystandaarden en wiki

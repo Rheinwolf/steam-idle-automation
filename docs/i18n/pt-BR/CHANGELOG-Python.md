@@ -4,6 +4,13 @@
 
 Os dois programas compartilham um mesmo número de versão e saem no mesmo release. Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [3.3.2] – 2026-12-19
+
+### Docs – Wiki completa
+- **12 páginas de wiki em 17 idiomas:** instalação, primeiros passos, tempo de jogo, conquistas, Free Packages, ferramentas extras, controle pelo celular, referência de configurações (cada configuração com seu padrão), dados e privacidade, perguntas frequentes e solução de problemas, guia do desenvolvedor.
+- **Sempre atual:** cada mudança em um recurso ou configuração atualiza a wiki no mesmo pull request; um novo teste (`tests/test_wiki.py`) verifica que cada página existe em todos os idiomas e que os links da wiki funcionam.
+- **Nada muda no programa em si.**
+
 ## [3.3.0] – 2026-12-19
 
 ### Documentação – Padrões da comunidade e wiki

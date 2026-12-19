@@ -1,0 +1,27 @@
+# Ek araçlar
+
+Idle dışında iki programda da küçük bir alet çantası var – çoğunlukla **⚙ Ayarlar**'da veya **🎁 Free Packages** sekmesinde.
+
+## 🃏 Koleksiyon kartları (3.1.5)
+Hâlâ kart düşüren oyunları idle eder ve rozet sayfasını her 20 dakikada kontrol eder (`cards_check_minutes`). Varsayılan aynı anda 4 oyun (`cards_parallel`). Free Packages oturumu gerekir.
+
+## 💖 İstek listesi ve indirim alarmı (3.1.9)
+Free Packages sekmesinde *İstek listesi …*: bugünkü fiyatlar, indirimler ve indirim bitişiyle listeniz. **İndirim alarmı** her N saatte kontrol eder (`wishlist_check_hours`) ve bir oyun minimum indiriminize (`wishlist_min_discount`, varsayılan %50) veya fiyat sınırınıza (`wishlist_max_price`) ulaştığında günlüğe bir satır yazar. Her fiyat bir kez bildirilir.
+
+## 🔑 Anahtar etkinleştirme (3.1.8)
+Birçok Steam anahtarını aynı anda yapıştırın; program Steam'in sınırına uyarak sırayla etkinleştirir. Sonuç listesi (`keys_redeemed.json`) anahtarları yalnızca **maskelenmiş** saklar.
+
+## 💾 Oyun kayıtları (3.2.2)
+Bu PC'de Steam Cloud kaydı olan her oyunu gösterir. Seçili veya tüm oyunları ZIP olarak yedekleyin, oyun başına en yeni N tanesini tutun (`savegame_keep`), herhangi bir yedeği geri yükleyin. Her geri yüklemeden önce mevcut dosyalar önce yedeklenir. Başka bir PC'ye: yedek klasörünü kopyalayın, orada seçin ve geri yükleyin.
+
+## 💽 Disk alanı ve kurulumlar (3.2.0)
+Boş alanıyla her Steam kütüphane klasörü, boyuta ve son oynanmaya göre her kurulu oyun, *Klasörü aç*, *Steam'de kaldır*. **Artıklar** (gölgelendirici önbelleği, atölye dosyaları, artık olmayan oyunların yarım indirmeleri) yalnızca **çöp kutusuna** gider – asla kalıcı silinmez, oyun klasörüne asla dokunulmaz.
+
+## 🗂 Koleksiyonları düzenleme (3.2.4, isteğe bağlı)
+İşaretlenen kurallara göre ek Steam koleksiyonları oluşturur: tür, oyun süresi grupları, kurulu, ücretsiz lisanslar, %100 başarım. **Varsayılan olarak hiçbir şey olmaz.** Kendi koleksiyonlarınıza asla dokunulmaz – program yalnızca kendi önekiyle (`SIA · `) koleksiyon yazar. Steam kapalı olmalıdır; önce bir yedek oluşturulur, *Yedeği geri yükle* değişiklikleri geri alır.
+
+## 🧹 Steam artıkları
+Boş `shadercache` klasörlerini ve kaldırılan oyunların sahipsiz kayıt defteri anahtarlarını siler (varsayılan açık, `cleanup_steam_leftovers`). *Steam artıklarını temizle* ve *Steam'i yeniden başlat* düğmeleri.
+
+## 🔎 Her sütunda arama (3.0.2)
+Her tabloda her sütunda bir arama alanı vardır: metin, `!kelime` (hariç), `>20`, `<5`, `5..10`, `a | b` (veya).

@@ -1,0 +1,46 @@
+# Oyun süresi ⏱
+
+## Nasıl çalışır
+
+Program her oyun için küçük, görünmez bir yardımcı süreç başlatır. Yardımcı, Steam'in kendi kütüphanesi üzerinden Steam'e "ben 12345 numaralı oyunum" der – Steam oyunu *çalışıyor* gösterir ve süreyi sayar. Gerçek oyun asla başlatılmaz, hiçbir şey indirilmez, oyunun kurulu olması bile gerekmez.
+
+Kafede sandalyeye bırakılan bir mont gibi: kimse yemek yemese de yer dolu sayılır.
+
+## Hangi oyunlar çalışır?
+
+Kuyruk tüm kütüphanenizi içerir – satın alınan oyunlar, ücretsiz lisanslar, kurulu uygulamalar/araçlar ve elle eklediğiniz AppID'ler – **şunlar hariç**:
+
+- zaten **hedef oyun süresine** ulaşmış oyunlar,
+- **hariç tutma listesindeki** oyunlar (varsayılan olarak hile koruması/çok oyunculu),
+- hâlâ **iade edilebilecek** oyunlar (iade koruması, aşağıya bakın),
+- sağ tıkla atladığınız oyunlar.
+
+## Hedef ve sınırlar
+
+| Ayar | Anlamı |
+|---|---|
+| Hedef oyun süresi (`skip_above_hours`) | her oyun bu kadar saate ulaşana kadar (artı ~6 dakika güvenlik payı) çalışır, sonra durur. `0` = hedef yok |
+| Oyun başına saat (`hours_per_game`) | tek çalışma için üst sınır, `0` = sınır yok |
+| Aynı anda oyun (`max_parallel`) | 1–32, varsayılan 30 |
+| Sıra (`playtime_order`) | önce en az saat kalan (varsayılan), en çok kalan, ad A–Z / Z–A, rastgele |
+| Hedef modu (`target_mode`) | `hours` = tek sabit hedef, `price` = oyun başına, **saat başına fiyatı** bir hedefe ulaşana kadar (3.2.7'den beri) |
+
+**Saat başına fiyat (3.2.7):** 0,49 €'ya alınan bir oyun, 0,49 € ÷ saat 0,00 €'ya yuvarlanana kadar çalışır → 98 sa. Bir üst sınır (`price_max_hours`) pahalı oyunların binlerce saate ihtiyaç duymasını önler. Fiyat kaynakları: normal Steam fiyatı, güncel fiyat, tüm zamanların en düşük fiyatı (IsThereAnyDeal, kendi ücretsiz anahtarınız) veya kendi fiyatlarınız (sağ tık › *Kendi fiyatımı belirle* ya da CSV içe aktarma).
+
+## Çalışırken
+
+- Liste her oyunu *şimdiki saat / hedef*, kalan süre ve durumla (çalışıyor, bekliyor, bitti) gösterir.
+- **Otomatik yenileme** (varsayılan her 3 dakikada) kütüphaneyi yeniden yükler, böylece yeni alınan oyunlar otomatik katılır.
+- **Bekleme modu:** her şey bittiğinde program bitmek yerine yeni oyunları bekler (`watch_for_new_games`).
+- **Siz oynarken duraklat** (3.1.6): kendiniz gerçek bir oyun başlatırsanız idle duraklar ve sonra devam eder.
+- Bir oyuna **sağ tık**: yalnızca bunu başlat, atla, mağaza sayfasını aç, AppID'yi kopyala, kendi fiyatını belirle.
+
+## Koruma
+
+- **İade koruması** (3.0.6): 14 günden kısa süre önce satın alınan **ve** 2 saatten az oynanan oyunlara dokunulmaz, böylece idle size asla iade hakkınızı kaybettirmez.
+- **Hariç tutma listesi:** hile korumalı oyunlar asla başlatılmaz.
+- Steam hesap başına aynı anda 32 oyuna izin verir; program bunu asla aşmaz.
+
+## Tahmini süre (ETA)
+
+Program gerçekte ne kadar hızlı çalıştığını ve PC'nizin genellikle ne zaman açık olduğunu öğrenir. Bitiş zamanı gerçek bir tarihtir. Nasıl hesaplandığını görmek için imleci ETA kartının üzerine getirin.

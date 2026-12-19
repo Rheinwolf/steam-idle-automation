@@ -1,0 +1,43 @@
+# Free Packages 🎁
+
+Steam verschenkt regelmäßig Spiele, DLCs und Tools („Gratis-Lizenzen“). Das Programm findet sie und fügt sie deinem Konto hinzu – wie ein Sammler, der durch den Laden geht und jede Gratis-Probe mitnimmt.
+
+## Anmeldung
+
+Zum Holen braucht es eine Steam-Store-Anmeldung (Cookies `sessionid` + `steamLoginSecure`).
+
+1. Reiter 🎁 → **🌐 Steam-Login**. Ein kleines Browserfenster (Edge/Chrome/Brave) öffnet sich.
+2. Ganz normal anmelden (mit Steam Guard). Das Fenster schließt sich von selbst.
+3. Unter Windows liegen die Cookies in der **Windows-Anmeldeinformationsverwaltung** (Eintrag `SteamIdleAutomation/FreePackagesCookies`), nicht im Klartext. *Angemeldet bleiben* erneuert sie alle 24 Stunden im Hintergrund.
+
+## Suche und Filter
+
+- Arten: Spiele, Demos (standardmäßig aus), DLC, Software, Soundtracks, Mods.
+- Nur mit Achievements (an), nur mit Sammelkarten, Suchbegriff.
+- **Nur Verschenk-Aktionen** (`free_only_promos`): nur zeitlich begrenzte -100-%-Angebote, kein Free-to-play.
+- **Nur Wunschliste**, Ignorierte überspringen, Besitz überspringen.
+- Eine SubID-Liste von **SteamDB** einfügen.
+
+## Prüfungen vor dem Holen (3.0.5)
+
+Das Programm fragt Steam, was du schon besitzt, was auf Wunsch- und Ignorierliste steht, und überspringt Pakete, die Steam ohnehin ablehnen würde (DLC ohne Hauptspiel, keine Store-Seite). Spart Zeit und Aktivierungen.
+
+## Steams Grenze
+
+Steam erlaubt etwa **30 Aktivierungen pro 90 Minuten** (gleitendes Fenster). Das Programm zählt selbst mit (`free_window_limit` / `free_window_minutes`, einstellbar) und wartet in der Pause (Standard 91 Minuten), statt Steam zu bombardieren.
+
+## Fehler erklärt
+
+Jede Steam-Antwort (alle 84 Kaufergebnis-Codes) wird in Klartext gezeigt, gruppiert (Grenze, schon im Besitz, Regionssperre, …). **HTTP 403 bei gültigem Login** = dieses Paket ist gesperrt, es wird übersprungen. Nach 3 bestätigten Ablehnungen wird ein einzelnes Paket automatisch übersprungen (`free_max_item_rejections`). Rechtsklick › *Überspringen* / *Erneut versuchen* von Hand.
+
+## Auto-Pipeline
+
+Nach dem Holen optional: Bibliothek neu laden → Achievements freischalten → Spielzeit idlen → von vorn (`pipeline_*`). Alles läuft im Hintergrund.
+
+## Wächter (3.1.2)
+
+Prüft alle N Stunden auf neue Verschenk-Aktionen (`free_watch_hours`, 0 = aus) und holt sie (oder meldet sie nur).
+
+## Gratis-Lizenzen aufräumen (3.1.3)
+
+Listet die Gratis-Lizenzen deines Kontos mit Art (Spiel, Demo, DLC, Software) und Achievements. Entferne, was du nicht willst (z. B. alle Demos). **Spiele mit Achievements sind standardmäßig geschützt.**
