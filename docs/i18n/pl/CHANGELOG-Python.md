@@ -4,6 +4,12 @@
 
 Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [3.3.8] – 2026-12-19
+
+### Zmieniono – Pamięć podręczna Free Packages jest czytelna
+- **Czytelne pliki pamięci podręcznej:** `free_cache.json` (wyszukiwanie Free Packages) i `appdetails_cache.json` (ceny, gry podstawowe) są teraz zapisywane jako uporządkowana lista: z wcięciami, jeden wpis w wierszu, zamiast jednej niekończącej się linii. Można je otworzyć w dowolnym edytorze tekstu i przewijać w dół. Istniejące pliki stają się czytelne przy następnym zapisie (każde wyszukiwanie lub *🔄 Przeładuj*). Program odczytuje oba formaty.
+- **Testy:** 3 nowe testy (`test_readable_json.py`), łącznie 465.
+
 ## [3.3.7] – 2026-12-19
 
 ### Dodano – Ponów chronione osiągnięcia, prawdziwe przeładowanie Free Packages, zaznaczenie

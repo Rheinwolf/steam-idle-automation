@@ -11,7 +11,7 @@
 | `config.json` | すべての設定 |
 | `done.json` / `achievements_done.json` | 完了したゲーム（停止して続きから再開するため） |
 | `claimed_free.json` | 受け取った/飛ばした無料パッケージ、アクティベーションカウンター |
-| `free_cache.json`、`appdetails_cache.json`、`license_kinds_cache.json`、`store_tags_cache.json`、`prices_cache.json` | Steam ストアデータのキャッシュ |
+| `free_cache.json`、`appdetails_cache.json`、`license_kinds_cache.json`、`store_tags_cache.json`、`prices_cache.json` | Steam ストアデータのキャッシュ。`free_cache.json` と `appdetails_cache.json` は 1 行に 1 件の読みやすい形式で保存(3.3.8) |
 | `eta_stats.json` | 時間推定が学習した内容 |
 | `first_seen.json` | ゲームが初めて現れた日時（返金保護） |
 | `own_prices.json` | 自分で決めた価格（1 時間あたり価格の目標） |

@@ -11,7 +11,7 @@
 | `config.json` | усі налаштування |
 | `done.json` / `achievements_done.json` | завершені ігри (щоб можна було зупинити й продовжити) |
 | `claimed_free.json` | отримані й пропущені безкоштовні пакети, лічильник активацій |
-| `free_cache.json`, `appdetails_cache.json`, `license_kinds_cache.json`, `store_tags_cache.json`, `prices_cache.json` | кеші даних магазину Steam |
+| `free_cache.json`, `appdetails_cache.json`, `license_kinds_cache.json`, `store_tags_cache.json`, `prices_cache.json` | кеші даних магазину Steam; `free_cache.json` і `appdetails_cache.json` зберігаються читабельно, по одному запису в рядку (3.3.8) |
 | `eta_stats.json` | чого навчилася оцінка часу |
 | `first_seen.json` | коли гра вперше з'явилася (захист повернення) |
 | `own_prices.json` | ваші власні ціни (ціль «ціна за годину») |

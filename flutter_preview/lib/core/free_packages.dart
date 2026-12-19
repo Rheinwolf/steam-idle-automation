@@ -9,6 +9,7 @@ import 'config_store.dart';
 import 'debug_log.dart';
 import 'l10n.dart';
 import 'purchase_result.dart';
+import 'readable_json.dart';
 
 class FreeCacheLoadResult {
   const FreeCacheLoadResult({
@@ -449,7 +450,7 @@ class FreePackagesService {
       // Persist repaired HTML-entity names back to free_cache.json cleanly once
       if (repairedCacheNames && raw is Map<String, dynamic>) {
         try {
-          await cacheFile.writeAsString(jsonEncode(raw));
+          await cacheFile.writeAsString(readableJson(raw));
         } catch (_) {}
       }
     } catch (_) {}
@@ -1121,7 +1122,7 @@ class FreePackagesService {
         if (aid > 0 && cnt >= 0) achMap['$aid'] = cnt;
       });
       root['achievements'] = achMap;
-      await file.writeAsString(jsonEncode(root));
+      await file.writeAsString(readableJson(root));
     } catch (_) {}
   }
 
@@ -1390,7 +1391,7 @@ class FreePackagesService {
       }
       root['items'] = items;
       root['achievements'] = achMap;
-      await file.writeAsString(jsonEncode(root));
+      await file.writeAsString(readableJson(root));
     } catch (_) {}
   }
 }

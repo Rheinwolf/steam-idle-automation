@@ -4,6 +4,12 @@
 
 Beide programma's delen één versienummer en verschijnen in dezelfde release. Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [3.3.8] – 2026-12-19
+
+### Gewijzigd – Free Packages-cache is leesbaar
+- **Leesbare cachebestanden:** `free_cache.json` (Free Packages-zoektocht) en `appdetails_cache.json` (prijzen, basisspellen) worden nu als nette lijst opgeslagen: ingesprongen, één item per regel, in plaats van één eindeloze regel. Je kunt ze in elke teksteditor openen en naar beneden scrollen. Bestaande bestanden worden leesbaar bij de volgende keer opslaan (elke zoektocht of *🔄 Herladen*). Het programma leest beide vormen.
+- **Tests:** 3 nieuwe tests (`test_readable_json.py`), 465 in totaal.
+
 ## [3.3.7] – 2026-12-19
 
 ### Toegevoegd – Beschermde prestaties opnieuw proberen, echt herladen bij Free Packages, markering

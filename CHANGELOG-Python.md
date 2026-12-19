@@ -4,6 +4,12 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [3.3.8] – 2026-12-19
+
+### Changed – Free Packages cache is readable
+- **Readable cache files:** `free_cache.json` (Free Packages search) and `appdetails_cache.json` (prices, base games) are now saved as a tidy list: indented, one entry per line, instead of one endless line. You can open them in any text editor and scroll down. Existing files turn readable the next time they are saved (any search or *🔄 Reload*). The program reads both layouts.
+- **Tests:** 3 new tests (`test_readable_json.py`), 465 in total.
+
 ## [3.3.7] – 2026-12-19
 
 ### Added – Retry protected achievements, a real Free Packages reload, row highlight

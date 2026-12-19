@@ -4,6 +4,12 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [3.3.8] – 2026-12-19
+
+### Değişti – Free Packages önbelleği okunabilir
+- **Okunabilir önbellek dosyaları:** `free_cache.json` (Free Packages araması) ve `appdetails_cache.json` (fiyatlar, temel oyunlar) artık tek bir sonsuz satır yerine düzenli bir liste olarak kaydediliyor: girintili, her satırda bir kayıt. Bunları herhangi bir metin düzenleyicide açıp aşağı kaydırabilirsiniz. Mevcut dosyalar bir sonraki kayıtta okunabilir hale gelir (herhangi bir arama veya *🔄 Yeniden yükle*). Program her iki biçimi de okur.
+- **Testler:** toplam 178.
+
 ## [3.3.7] – 2026-12-19
 
 ### Eklendi – Korumalı başarımları yeniden dene, Free Packages için gerçek yeniden yükleme, vurgu

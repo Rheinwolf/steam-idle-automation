@@ -4,6 +4,12 @@
 
 Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Release. Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [3.3.8] – 2026-12-19
+
+### Geändert – Free-Packages-Cache ist lesbar
+- **Lesbare Cache-Dateien:** `free_cache.json` (Free-Packages-Suche) und `appdetails_cache.json` (Preise, Basisspiele) werden jetzt als ordentliche Liste gespeichert: eingerückt, ein Eintrag pro Zeile, statt einer endlos langen Zeile. Du kannst sie in jedem Texteditor öffnen und nach unten scrollen. Vorhandene Dateien werden beim nächsten Speichern lesbar (jede Suche oder *🔄 Neu laden*). Das Programm liest beide Formen.
+- **Tests:** insgesamt 178.
+
 ## [3.3.7] – 2026-12-19
 
 ### Neu – Geschützte Achievements erneut versuchen, echtes Neu laden bei Free Packages, Markierung

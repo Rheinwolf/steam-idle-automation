@@ -11,7 +11,7 @@
 | `config.json` | सारी सेटिंग्स |
 | `done.json` / `achievements_done.json` | पूरे हुए गेम (ताकि आप रोककर जारी रख सकें) |
 | `claimed_free.json` | लिए और छोड़े गए मुफ़्त पैकेज, एक्टिवेशन काउंटर |
-| `free_cache.json`, `appdetails_cache.json`, `license_kinds_cache.json`, `store_tags_cache.json`, `prices_cache.json` | Steam स्टोर डेटा के कैश |
+| `free_cache.json`, `appdetails_cache.json`, `license_kinds_cache.json`, `store_tags_cache.json`, `prices_cache.json` | Steam स्टोर डेटा के कैश; `free_cache.json` और `appdetails_cache.json` पढ़ने योग्य रूप में, हर पंक्ति में एक प्रविष्टि सहेजी जाती हैं (3.3.8) |
 | `eta_stats.json` | समय अनुमान ने क्या सीखा |
 | `first_seen.json` | गेम पहली बार कब दिखा (रिफ़ंड सुरक्षा) |
 | `own_prices.json` | आपकी अपनी कीमतें (प्रति घंटा कीमत लक्ष्य) |

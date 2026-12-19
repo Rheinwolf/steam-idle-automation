@@ -11,7 +11,7 @@
 | `config.json` | 所有設定 |
 | `done.json` / `achievements_done.json` | 已完成的遊戲（以便停止後繼續） |
 | `claimed_free.json` | 已領取和已跳過的免費包、啟用計數器 |
-| `free_cache.json`、`appdetails_cache.json`、`license_kinds_cache.json`、`store_tags_cache.json`、`prices_cache.json` | Steam 商店資料快取 |
+| `free_cache.json`、`appdetails_cache.json`、`license_kinds_cache.json`、`store_tags_cache.json`、`prices_cache.json` | Steam 商店資料快取;`free_cache.json` 和 `appdetails_cache.json` 以易讀格式儲存,每行一筆(3.3.8) |
 | `eta_stats.json` | 時間估算學到的內容 |
 | `first_seen.json` | 遊戲首次出現的時間（退款保護） |
 | `own_prices.json` | 你自己的價格（每小時價格目標） |

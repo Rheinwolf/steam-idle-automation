@@ -26,6 +26,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable, Optional
 
+from .readable_json import dumps_readable
 from .debug_log import dlog_debug
 
 USERDATA_URL = "https://store.steampowered.com/dynamicstore/userdata/"
@@ -240,7 +241,7 @@ class AppDetailsCache:
         try:
             self.path.parent.mkdir(parents=True, exist_ok=True)
             tmp = self.path.with_suffix(".tmp")
-            tmp.write_text(json.dumps(data), encoding="utf-8")
+            tmp.write_text(dumps_readable(data), encoding="utf-8")
             tmp.replace(self.path)
             self._dirty = False
         except OSError:

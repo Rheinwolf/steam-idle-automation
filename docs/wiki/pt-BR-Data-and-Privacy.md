@@ -11,7 +11,7 @@ Por padrão em **`Documentos/Steam Idle Automation`** – compartilhado pelos do
 | `config.json` | todas as configurações |
 | `done.json` / `achievements_done.json` | jogos concluídos (para parar e continuar) |
 | `claimed_free.json` | pacotes grátis resgatados e pulados, contador de ativações |
-| `free_cache.json`, `appdetails_cache.json`, `license_kinds_cache.json`, `store_tags_cache.json`, `prices_cache.json` | caches de dados da loja Steam |
+| `free_cache.json`, `appdetails_cache.json`, `license_kinds_cache.json`, `store_tags_cache.json`, `prices_cache.json` | caches de dados da loja Steam; `free_cache.json` e `appdetails_cache.json` são salvos legíveis, um item por linha (3.3.8) |
 | `eta_stats.json` | o que a estimativa de tempo aprendeu |
 | `first_seen.json` | quando um jogo apareceu pela primeira vez (proteção de reembolso) |
 | `own_prices.json` | seus preços próprios (alvo preço por hora) |

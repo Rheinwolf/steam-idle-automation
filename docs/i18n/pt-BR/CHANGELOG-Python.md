@@ -4,6 +4,12 @@
 
 Os dois programas compartilham um mesmo número de versão e saem no mesmo release. Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [3.3.8] – 2026-12-19
+
+### Alterado – O cache dos Free Packages é legível
+- **Arquivos de cache legíveis:** `free_cache.json` (busca de Free Packages) e `appdetails_cache.json` (preços, jogos base) agora são salvos como uma lista organizada: recuada, um item por linha, em vez de uma linha sem fim. Você pode abri-los em qualquer editor de texto e rolar para baixo. Arquivos existentes ficam legíveis na próxima vez que forem salvos (qualquer busca ou *🔄 Recarregar*). O programa lê os dois formatos.
+- **Testes:** 3 testes novos (`test_readable_json.py`), 465 no total.
+
 ## [3.3.7] – 2026-12-19
 
 ### Adicionado – Tentar de novo conquistas protegidas, recarga real dos Free Packages, destaque
