@@ -1644,6 +1644,7 @@ def claim_free_batch(
     window_limit: int = 0,
     window_minutes: float = STEAM_FREE_WINDOW_MINUTES,
     clock: Callable[[], float] = time.time,
+    precheck: Optional[Callable[[FreeItem], Optional[tuple[str, str, bool]]]] = None,
 ) -> BatchClaimStats:
     """Claim free packages with full per-item status, cooldown detection & auto-skip.
 
@@ -1658,6 +1659,8 @@ def claim_free_batch(
     * ``window_limit`` (>0) keeps at most that many activations inside a rolling
       ``window_minutes`` window (timestamps persisted in ``history.activations``), so the
       claimer pauses *before* Steam starts rejecting instead of guessing afterwards.
+    * ``precheck(item)`` returns ``(category, reason, persist)`` for packages Steam would refuse
+      anyway (base game missing, no store page, user filter); they are skipped without a claim.
     """
     stats = BatchClaimStats(next_store_offset=max(0, start_offset))
     stop = stop_event or threading.Event()
@@ -1671,6 +1674,25 @@ def claim_free_batch(
 
     def limit_reached() -> bool:
         return limit is not None and stats.claimed >= limit
+
+    def skipped_by_precheck(item: FreeItem) -> bool:
+        if precheck is None:
+            return False
+        try:
+            verdict = precheck(item)
+        except Exception as exc:  # a pre-check must never break claiming
+            dlog_debug("free", f"precheck failed for {item.display_name}: {exc}")
+            return False
+        if verdict is None:
+            return False
+        category, reason, keep = verdict
+        stats.skipped += 1
+        if keep:
+            history.record_skipped(item, reason, category=category)
+            persist()
+        emit(item, CLAIM_SKIPPED, reason)
+        log(f"Free Packages: ⏭ {item.display_name} – {reason}")
+        return True
 
     def record_rejected(item: FreeItem) -> None:
         if item.key not in rejected_keys:
@@ -1723,6 +1745,8 @@ def claim_free_batch(
                 return "cooldown"
             exclude.add(cand.key)
             deep_probe_tried.add(cand.key)
+            if skipped_by_precheck(cand):
+                continue
             dlog_debug(
                 "free",
                 f"Random sanity probe #{error_verdicts + 1} testing candidate: {cand.display_name!r} "
@@ -1863,6 +1887,9 @@ def claim_free_batch(
                 stats.already_owned += 1
                 emit(item, CLAIM_OWNED, "already in library / history")
                 return True
+        if skipped_by_precheck(item):
+            sleep_coop(min(request_delay, 1.0))
+            return True
 
         subid = item.subid
         if subid is None and item.appid is not None:

@@ -4,6 +4,14 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [3.0.5] – 2026-12-19
+
+### Eklendi – Free Packages: etkinleştirmeden önce denetim
+- **Sahip olunanlar doğrudan Steam hesabından:** Steam'e tek bir istek (`/dynamicstore/userdata`) sahip olduğun tüm uygulamaları ve paketleri, ayrıca istek ve yok sayma listeni getirir. Zaten sahip olduğun şeyler artık denenmez. Ayar: *Steam hesabından sahiplik* (açık).
+- **Ön denetim:** etkinleştirmeden önce uygulama Steam Store'a paketin, ana oyununa sahip olmadığın bir DLC ya da müzik mi olduğunu veya hesabın için mağaza sayfası olup olmadığını (bölge kilidi, kaldırılmış) sorar. Bunlar hemen atlanır ve nedeniyle kaydedilir; böylece 90 dakikadaki ~30 etkinleştirmeden hiçbirini harcamaz. Yanıtlar bir hafta saklanır (`appdetails_cache.json`). Ayar: *Ön denetim* (açık).
+- **Yeni filtreler:** *Yok sayılan oyunları dışarıda bırak* (açık) ve *Yalnızca istek listesi* (kapalı). Yalnızca paketleri gizler, hiçbir şeyi atlandı olarak kaydetmez; kapatınca hepsi geri gelir.
+- **Testler:** 4 yeni test (`store_userdata_test.dart`), toplam 80.
+
 ## [3.0.3] – 2026-12-19
 
 ### Düzeltildi – Free Packages: Steam'in gerçek sınırı ve anlaşılır hata mesajları

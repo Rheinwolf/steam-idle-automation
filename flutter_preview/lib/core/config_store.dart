@@ -47,6 +47,10 @@ class AppConfig {
     this.freeOnlyAchievements = true,
     this.freeOnlyTradingCards = false,
     this.freeSkipOwned = true,
+    this.freeOwnedFromSteam = true,
+    this.freePrecheck = true,
+    this.freeSkipIgnored = true,
+    this.freeOnlyWishlist = false,
     this.freeSortBy = 'achievements_desc',
     this.freeSearchTerm = '',
     this.freeStoreSortBy = '',
@@ -129,6 +133,18 @@ class AppConfig {
   final bool freeOnlyAchievements;
   final bool freeOnlyTradingCards;
   final bool freeSkipOwned;
+
+  /// Ask Steam (/dynamicstore/userdata) what the account owns.
+  final bool freeOwnedFromSteam;
+
+  /// Skip packages Steam would refuse (base game missing, no store page) before claiming.
+  final bool freePrecheck;
+
+  /// Leave out apps on the Steam ignore list.
+  final bool freeSkipIgnored;
+
+  /// Only claim apps on the Steam wishlist.
+  final bool freeOnlyWishlist;
   final String freeSortBy;
   /// Store search term sent as `term` (same key as the Python app).
   final String freeSearchTerm;
@@ -395,6 +411,10 @@ class ConfigStore {
             freeOnlyAchievements: raw['free_only_achievements'] != false,
             freeOnlyTradingCards: raw['free_only_trading_cards'] == true,
             freeSkipOwned: raw['free_skip_owned'] != false,
+            freeOwnedFromSteam: raw['free_owned_from_steam'] != false,
+            freePrecheck: raw['free_precheck'] != false,
+            freeSkipIgnored: raw['free_skip_ignored'] != false,
+            freeOnlyWishlist: raw['free_only_wishlist'] == true,
             freeSortBy: (raw['free_sort_by'] ?? 'achievements_desc').toString(),
             freeSearchTerm: (raw['free_search_term'] ?? '').toString(),
             freeStoreSortBy: (raw['free_store_sort_by'] ?? '').toString(),

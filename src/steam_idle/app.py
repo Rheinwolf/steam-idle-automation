@@ -34,6 +34,9 @@ from .debug_log import (LOG_ALL, LOG_IMPORTANT, LOG_LEVELS, LOG_OFF, LVL_DEBUG, 
                         LOG_ROTATE_KEEP_MAX, LOG_ROTATE_MB_MAX, clamp_rotate_keep, clamp_rotate_mb,
                         dlog_debug, dlog_info, format_file_size, format_settings_summary,
                         get_logger, normalize_log_level)
+from .store_userdata import (PRE_BASE_GAME, PRE_UNAVAILABLE, AppDetailsCache, UserData,
+                             USERDATA_TTL_SECONDS, fetch_appdetails, fetch_userdata, list_filter_reason,
+                             precheck_reason)
 from .eta import (CONF_EXACT, EtaEstimate, EtaStats, estimate_achievements_eta, estimate_free_eta,
                   estimate_playtime_eta, estimate_scan_eta, format_eta_duration, format_eta_finish,
                   load_eta_stats, save_eta_stats)
@@ -454,6 +457,8 @@ class App:
         self._free_catalog_items: list[FreeItem] = []
         self._free_item_states: dict[str, tuple[str, str]] = {}
         self._steam_owned_cache: Optional[tuple[float, set[int], set[int]]] = None
+        self._store_userdata: Optional[UserData] = None
+        self._appdetails_cache: Optional[AppDetailsCache] = None
         self._claimed_hist_cache: Optional[tuple[float, ClaimedHistory]] = None
         self._free_scan_active = False
         self._free_scan_stop = threading.Event()
@@ -862,6 +867,19 @@ class App:
         sort_combo.pack(side="left")
         sort_combo.bind("<<ComboboxSelected>>", lambda *_: self._invalidate_free_queue())
         search_row.grid(row=3, column=1, sticky="w", pady=1)
+
+        check_row = ttk.Frame(flt_grp)
+        ttk.Label(flt_grp, text=t("free_checks")).grid(row=5, column=0, sticky="w", padx=(0, 8), pady=1)
+        for attr, label_key in (
+            ("free_owned_from_steam", "free_owned_from_steam"),
+            ("free_precheck", "free_precheck"),
+            ("free_skip_ignored", "free_skip_ignored"),
+            ("free_only_wishlist", "free_only_wishlist"),
+        ):
+            self.vars[attr] = tk.BooleanVar(value=getattr(s, attr))
+            ttk.Checkbutton(check_row, text=t(label_key), variable=self.vars[attr],
+                            command=self._on_free_checks_changed).pack(side="left", padx=(0, 10))
+        check_row.grid(row=5, column=1, sticky="w", pady=1)
 
         self.vars["free_filter_summary"] = tk.StringVar(value="")
         ttk.Label(flt_grp, textvariable=self.vars["free_filter_summary"], style="Muted.TLabel",
@@ -3599,6 +3617,7 @@ class App:
             "free_include_games", "free_include_demos", "free_include_dlc",
             "free_include_software", "free_include_soundtracks", "free_include_mods",
             "free_only_achievements", "free_only_trading_cards", "free_skip_owned",
+            "free_owned_from_steam", "free_precheck", "free_skip_ignored", "free_only_wishlist",
             "free_save_cookies", "free_cooldown_probe_enabled", "pipeline_claim",
             "pipeline_reload", "pipeline_achievements", "pipeline_playtime", "pipeline_loop",
         ):
@@ -4011,6 +4030,59 @@ class App:
         if include_steam:
             self._steam_owned_cache = None
 
+    def _refresh_store_userdata(self, session: SteamWebSession, *, force: bool = False) -> None:
+        """Ask Steam what the account owns / wishes for / ignores (at most every 15 minutes)."""
+        s = self.settings
+        if not session.is_configured or not (s.free_owned_from_steam or s.free_skip_ignored or s.free_only_wishlist):
+            return
+        ud = self._store_userdata
+        if not force and ud is not None and time.time() - ud.fetched_at < USERDATA_TTL_SECONDS:
+            return
+        fresh = fetch_userdata(session.open)
+        if fresh is None:
+            return
+        self._store_userdata = fresh
+        self._invalidate_owned_cache()
+        self.log(self.t("free_userdata_loaded", apps=f"{len(fresh.owned_apps):,}", subs=f"{len(fresh.owned_subs):,}",
+                        wish=f"{len(fresh.wishlist):,}", ignored=f"{len(fresh.ignored_apps):,}"))
+
+    def _free_list_filter(self, item: FreeItem) -> Optional[tuple[str, str]]:
+        s = self.settings
+        return list_filter_reason(item.appid, item.subid, self._store_userdata,
+                                  skip_ignored=s.free_skip_ignored, only_wishlist=s.free_only_wishlist)
+
+    def _on_free_checks_changed(self) -> None:
+        self._sync_free_vars_to_settings()
+        self._invalidate_owned_cache()
+        try:
+            save_settings(self.settings)
+        except OSError:
+            pass
+        self._update_free_filter_summary()
+        self._render_free_table(force=True)
+
+    def _make_free_precheck(self, session: SteamWebSession, owned_apps: set[int]):
+        """Pre-check for claim_free_batch: user filters first (not saved), then the store check (saved)."""
+        if self._appdetails_cache is None:
+            self._appdetails_cache = AppDetailsCache(cfg.DATA_DIR / "appdetails_cache.json")
+        cache = self._appdetails_cache
+        s = self.settings
+
+        def check(item: FreeItem) -> Optional[tuple[str, str, bool]]:
+            flt_hit = self._free_list_filter(item)
+            if flt_hit is not None:
+                return SKIP_CAT_OTHER, flt_hit[1], False
+            if not s.free_precheck:
+                return None
+            hit = precheck_reason(item.appid, owned_apps, cache, lambda aid: fetch_appdetails(aid, session.open))
+            cache.save()
+            if hit is None:
+                return None
+            category = SKIP_CAT_BASE_GAME if hit[0] == PRE_BASE_GAME else SKIP_CAT_REJECTED
+            return category, hit[1], True
+
+        return check
+
     def _owned_sets_fast(self) -> tuple[set[int], set[int], ClaimedHistory]:
         now = time.monotonic()
         steam_cached = self._steam_owned_cache
@@ -4024,6 +4096,10 @@ class App:
                 owned_subs = read_owned_package_ids(steam)
             else:
                 owned_subs = set()
+            ud = self._store_userdata if self.settings.free_owned_from_steam else None
+            if ud is not None:
+                owned_apps |= ud.owned_apps
+                owned_subs |= ud.owned_subs
             self._steam_owned_cache = (now, owned_apps, owned_subs)
         hist_cached = self._claimed_hist_cache
         if hist_cached is not None and (now - hist_cached[0]) < 2.0:
@@ -4120,8 +4196,11 @@ class App:
                     aid, sid = item.appid, item.subid
                     already = ((aid is not None and (aid in owned_apps or aid in hist_apps))
                                or (sid is not None and (sid in owned_subs or sid in hist_subs)))
+                    filtered = self._free_list_filter(item)
                     if already:
                         st_code, detail = CLAIM_OWNED, "already in library"
+                    elif filtered is not None:
+                        st_code, detail = CLAIM_SKIPPED, filtered[1]
                     else:
                         st_code, detail = "waiting", ""
 
@@ -4548,6 +4627,8 @@ class App:
             for it in catalog:
                 if it.key in history.skipped:
                     continue
+                if self._free_list_filter(it) is not None:
+                    continue
                 if it.appid is not None and (it.appid in owned_apps or it.appid in history.appids):
                     continue
                 if it.subid is not None and (it.subid in owned_subs or it.subid in history.subids):
@@ -4670,6 +4751,10 @@ class App:
                     steam = find_steam_folder(s.steam_path)
                     owned_apps = {g.appid for g in (self.games or [])} | set(read_packageinfo(steam).keys())
                     owned_subs = read_owned_package_ids(steam)
+                    self._refresh_store_userdata(session)
+                    if s.free_owned_from_steam and self._store_userdata is not None:
+                        owned_apps |= self._store_userdata.owned_apps
+                        owned_subs |= self._store_userdata.owned_subs
                     history = load_claimed(cfg.CLAIMED_FREE_FILE)
 
                     # Wait briefly for the first wave of items if background stream just started
@@ -4770,6 +4855,7 @@ class App:
                             save_history=self._save_claimed_safe,
                             window_limit=s.free_window_limit,
                             window_minutes=s.free_window_minutes,
+                            precheck=self._make_free_precheck(session, owned_apps),
                         )
                     else:
                         stats = BatchClaimStats()
@@ -4896,6 +4982,9 @@ class App:
                 steam = find_steam_folder(s.steam_path)
                 owned_apps = {g.appid for g in (self.games or [])} | set(read_packageinfo(steam).keys())
                 owned_subs = read_owned_package_ids(steam)
+                if s.free_owned_from_steam and self._store_userdata is not None:
+                    owned_apps |= self._store_userdata.owned_apps
+                    owned_subs |= self._store_userdata.owned_subs
                 history = load_claimed(cfg.CLAIMED_FREE_FILE)
 
                 probe_candidates: list[FreeItem] = []

@@ -4,6 +4,14 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [3.0.5] – 2026-12-19
+
+### Added – Free Packages: checks before claiming
+- **Owned games straight from your Steam account:** one request to Steam (`/dynamicstore/userdata`) lists every app and package you own, plus your wishlist and ignore list. Packages you already have are no longer even tried. Setting: *Owned from Steam account* (on).
+- **Pre-check:** before a claim the app asks the Steam Store whether the package is a DLC or soundtrack whose base game you don't own, or has no store page for your account (region lock, removed). Those are skipped right away and saved with the reason, so they cost none of the ~30 activations per 90 minutes. Answers are cached for a week (`appdetails_cache.json`). Setting: *Pre-check* (on).
+- **New filters:** *Leave out ignored games* (on) and *Only wishlist* (off). They only hide packages and are not saved as skips, so switching them off brings everything back.
+- **Tests:** 4 new tests (`store_userdata_test.dart`), 80 in total.
+
 ## [3.0.3] – 2026-12-19
 
 ### Fixed – Free Packages: Steam's real limit and clear error messages

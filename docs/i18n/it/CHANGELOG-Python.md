@@ -4,6 +4,14 @@
 
 Entrambi i programmi condividono lo stesso numero di versione e vengono pubblicati insieme. Una versione assente qui non contiene modifiche a questo programma.
 
+## [3.0.5] – 2026-12-19
+
+### Aggiunto – Free Packages: controlli prima dell'attivazione
+- **Giochi posseduti direttamente dal tuo account Steam:** una sola richiesta a Steam (`/dynamicstore/userdata`) elenca tutte le app e i pacchetti che possiedi, più lista dei desideri e lista degli ignorati. Ciò che hai già non viene più tentato. Impostazione: *Possesso dall'account Steam* (attiva).
+- **Controllo preliminare:** prima di un'attivazione l'app chiede allo Steam Store se il pacchetto è un DLC o una colonna sonora di cui non possiedi il gioco base, oppure se non ha una pagina negozio per il tuo account (blocco regionale, rimosso). Questi vengono saltati subito e salvati con il motivo, quindi non consumano nessuna delle ~30 attivazioni ogni 90 minuti. Le risposte restano in memoria una settimana (`appdetails_cache.json`). Impostazione: *Controllo preliminare* (attiva).
+- **Nuovi filtri:** *Escludi giochi ignorati* (attivo) e *Solo lista dei desideri* (disattivo). Nascondono solo i pacchetti senza salvarli come saltati; disattivarli riporta tutto.
+- **Test:** 9 nuovi test (`test_store_userdata.py`), 244 in totale.
+
 ## [3.0.4] – 2026-12-19
 
 ### Aggiunto – versioni portable per Linux e macOS
