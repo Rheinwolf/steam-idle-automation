@@ -4,6 +4,12 @@
 
 Os dois programas compartilham um mesmo número de versão e saem no mesmo release. Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [3.2.9] – 2026-12-19
+
+### Adicionado – Painel de estatísticas
+- **Nova página Estatísticas:** títulos, jogados vs. nunca iniciados, tempo total, média e mediana por jogo jogado, um gráfico da distribuição do tempo de jogo e seus jogos mais jogados. Conquistas: desbloqueadas do total, jogos perfeitos, jogos iniciados e progresso médio.
+- **Valor da conta como no SteamDB:** valor da biblioteca pelo preço normal, preço atual e menor preço de todos os tempos (chave IsThereAnyDeal), valor dos jogos nunca jogados, seu preço por hora geral, quantos jogos já arredondam para 0,00 €/h e duas listas: horas mais caras e jogos quase em 0,00 €/h. *Carregar preços* busca preços da loja sem chave de API; preços próprios sempre vencem.
+- **Testes:** 6 testes novos (`test_stats_dashboard.py`), 396 no total.
 ## [3.2.8] – 2026-12-19
 
 ### Segurança – Atualizações e controle pelo celular mais seguros

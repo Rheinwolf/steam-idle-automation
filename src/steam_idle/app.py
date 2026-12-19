@@ -72,7 +72,7 @@ from .scheduler import (MODE_ACHIEVEMENTS, MODE_IDLE, SKIP_DONE, SKIP_EXCLUDED, 
 from .steam_login import capture_steam_login, clear_login_profile, refresh_steam_cookies_headless
 from .steamworks import SteamworksError, find_dll
 from .virtual_table import VirtualTable
-from . import card_farming, collections_tidy, free_watch, play_detect, key_redeem, license_cleanup, price_target, purchase_result, qrcodegen, refund_guard, remote_server, remote_tls, savegames, storage, updater, wishlist
+from . import card_farming, collections_tidy, free_watch, play_detect, key_redeem, license_cleanup, price_target, purchase_result, qrcodegen, refund_guard, remote_server, remote_tls, savegames, stats_dashboard, storage, updater, wishlist
 
 # Emergency brake for silent session renewals inside the Free Packages pipeline
 RENEW_BRAKE_MAX = 3
@@ -533,12 +533,16 @@ class App:
         self.dashboard_tab = ttk.Frame(self.tabs, padding=14)
         self.settings_tab = ttk.Frame(self.tabs, padding=14)
         self.log_tab = ttk.Frame(self.tabs, padding=14)
+        self.stats_tab = ttk.Frame(self.tabs, padding=14)
         self.tabs.add(self.dashboard_tab, text=t("tab_dashboard"))
+        self.tabs.add(self.stats_tab, text=t("tab_stats"))
         self.tabs.add(self.settings_tab, text=t("tab_settings"))
         self.tabs.add(self.log_tab, text=t("tab_log"))
         self._build_dashboard(self.dashboard_tab)
+        self._build_stats(self.stats_tab)
         self._build_settings(self.settings_tab)
         self._build_log(self.log_tab)
+        self.tabs.bind("<<NotebookTabChanged>>", lambda _e: self._on_tab_changed(), add="+")
 
         self.status = tk.StringVar(value=t("idle"))
         ttk.Label(self.root, textvariable=self.status, style="Status.TLabel", anchor="w").pack(fill="x")
@@ -3740,8 +3744,195 @@ class App:
                     except Exception:  # noqa: BLE001 - never break the UI on a queue refresh
                         pass
                 self._render()
+                self._render_stats()
 
             self.events.put(("call", apply))
+
+        threading.Thread(target=work, daemon=True).start()
+
+    # -- statistics tab -------------------------------------------------------------
+
+    def _build_stats(self, tab: ttk.Frame) -> None:
+        t = self.t
+        top = ttk.Frame(tab)
+        top.pack(fill="x")
+        ttk.Label(top, text=t("stats_title"), style="Section.TLabel").pack(side="left")
+        ttk.Button(top, text=t("stats_load_prices"), style="Compact.TButton",
+                   command=self._load_stats_prices).pack(side="right")
+        ttk.Button(top, text=t("stats_refresh"), style="Compact.TButton",
+                   command=self._render_stats).pack(side="right", padx=(0, 6))
+        self.stats_status = tk.StringVar(value=t("stats_empty"))
+        ttk.Label(tab, textvariable=self.stats_status, style="Hint.TLabel", wraplength=960,
+                  justify="left").pack(fill="x", pady=(6, 8))
+
+        cards = ttk.Frame(tab)
+        cards.pack(fill="x")
+        self.stats_cards: dict[str, tuple[tk.StringVar, tk.StringVar]] = {}
+        layout = (("st_games", "st_played", "st_hours", "st_avg"),
+                  ("st_value", "st_unplayed_value", "st_per_hour", "st_at_goal"),
+                  ("st_ach", "st_perfect", "st_started", "st_ach_avg"))
+        for r, row in enumerate(layout):
+            for c, key in enumerate(row):
+                cards.columnconfigure(c, weight=1, uniform="stats")
+                card = ttk.Frame(cards, style="Card.TFrame", padding=(12, 6))
+                card.grid(row=r, column=c, sticky="nsew", padx=(0 if c == 0 else 8, 0), pady=(0 if r == 0 else 8, 0))
+                ttk.Label(card, text=t(key).upper(), style="CardTitle.TLabel").pack(anchor="w")
+                value, sub = tk.StringVar(value="–"), tk.StringVar(value="")
+                ttk.Label(card, textvariable=value, style="CardValue.TLabel").pack(anchor="w")
+                ttk.Label(card, textvariable=sub, style="CardSub.TLabel").pack(anchor="w")
+                self.stats_cards[key] = (value, sub)
+
+        bottom = ttk.Frame(tab)
+        bottom.pack(fill="both", expand=True, pady=(12, 0))
+        for c in range(3):
+            bottom.columnconfigure(c, weight=1, uniform="stbottom")
+        bottom.rowconfigure(1, weight=1)
+        ttk.Label(bottom, text=t("st_buckets"), style="Section.TLabel").grid(row=0, column=0, sticky="w")
+        ttk.Label(bottom, text=t("st_top_played"), style="Section.TLabel").grid(row=0, column=1, sticky="w", padx=(8, 0))
+        self.stats_canvas = tk.Canvas(bottom, bg=PANEL, highlightthickness=0, bd=0, height=180)
+        self.stats_canvas.grid(row=1, column=0, sticky="nsew")
+        self.stats_canvas.bind("<Configure>", lambda _e: self._draw_stats_buckets())
+        self._stats_last: Optional[stats_dashboard.Stats] = None
+
+        def make_tree(parent: tk.Misc, cols: tuple[tuple[str, int, str], ...]) -> ttk.Treeview:
+            frame = ttk.Frame(parent)
+            tree = ttk.Treeview(frame, columns=[c for c, _, _ in cols], show="headings", height=8, selectmode="browse")
+            for col, width, anchor in cols:
+                tree.heading(col, text=t("st_col_" + col), anchor=anchor)
+                tree.column(col, width=width, anchor=anchor, stretch=(col == "name"))
+            scroll = ttk.Scrollbar(frame, orient="vertical", command=tree.yview)
+            tree.configure(yscrollcommand=scroll.set)
+            scroll.pack(side="right", fill="y")
+            tree.pack(side="left", fill="both", expand=True)
+            tree._frame = frame  # type: ignore[attr-defined]
+            return tree
+
+        self.stats_top_tree = make_tree(bottom, (("name", 200, "w"), ("hours", 80, "e")))
+        self.stats_top_tree._frame.grid(row=1, column=1, sticky="nsew", padx=(8, 0))  # type: ignore[attr-defined]
+        nb = ttk.Notebook(bottom)
+        nb.grid(row=0, column=2, rowspan=2, sticky="nsew", padx=(8, 0))
+        value_cols = (("name", 160, "w"), ("price", 70, "e"), ("hours", 70, "e"), ("per_hour", 70, "e"))
+        self.stats_worst_tree = make_tree(nb, value_cols)
+        self.stats_close_tree = make_tree(nb, value_cols)
+        nb.add(self.stats_worst_tree._frame, text=t("st_worst"))  # type: ignore[attr-defined]
+        nb.add(self.stats_close_tree._frame, text=t("st_closest"))  # type: ignore[attr-defined]
+
+    def _on_tab_changed(self) -> None:
+        try:
+            if self.tabs.select() == str(self.stats_tab):
+                self._render_stats()
+        except tk.TclError:
+            pass
+
+    def _stats_prices(self) -> tuple[dict[int, price_target.StorePrice], dict[int, float]]:
+        data_dir = cfg.DATA_DIR
+        store = price_target.load_cache(data_dir / price_target.CACHE_FILE_NAME)
+        own = price_target.load_own(data_dir / price_target.OWN_FILE_NAME)
+        return store, own
+
+    def _render_stats(self) -> None:
+        if not hasattr(self, "stats_cards"):
+            return
+        t = self.t
+        games = list(self.games or [])
+        if not games:
+            self.stats_status.set(t("stats_empty"))
+            return
+        de = t.language == "de"
+        try:
+            store, own = self._stats_prices()
+        except Exception:  # noqa: BLE001 - a broken cache file must not break the tab
+            store, own = {}, {}
+        source = price_target.normalize_source(self.settings.price_source)
+        st = stats_dashboard.compute(games, store, own, source)
+        self._stats_last = st
+        cur = st.currency
+        money = lambda v: stats_dashboard.money(v, cur, de)  # noqa: E731
+        hrs = lambda v: stats_dashboard.hours_text(v, de)  # noqa: E731
+        pct = lambda a, b: f"{(a / b * 100):.0f} %" if b else "–"  # noqa: E731
+        kinds = ", ".join(f"{t('st_kind_' + k)} {n}" for k, n in sorted(st.by_kind.items()) if n)
+        cards = {
+            "st_games": (str(st.total), kinds),
+            "st_played": (f"{st.played}", t("st_played_sub", unplayed=st.unplayed, pct=pct(st.played, st.total))),
+            "st_hours": (hrs(st.total_hours), t("st_hours_sub", days=f"{st.total_hours / 24:.0f}")),
+            "st_avg": (hrs(st.avg_hours), t("st_avg_sub", median=hrs(st.median_hours))),
+            "st_value": ((money(st.value_chosen) if st.priced else "–"),
+                         t("st_value_sub", regular=money(st.value_regular), current=money(st.value_current),
+                           lowest=(money(st.value_lowest) if st.lowest_known else "–"))),
+            "st_unplayed_value": ((money(st.value_unplayed) if st.priced else "–"), t("st_unplayed_value_sub")),
+            "st_per_hour": ((money(st.per_hour) + " / h") if st.per_hour is not None else "–",
+                            t("st_per_hour_sub", priced=st.priced)),
+            "st_at_goal": (str(st.at_goal), t("st_at_goal_sub")),
+            "st_ach": ((f"{st.ach_unlocked:,}".replace(",", "." if de else ",") + f" / {st.ach_total:,}".replace(",", "." if de else ","))
+                       if st.ach_total else "–", pct(st.ach_unlocked, st.ach_total) if st.ach_total else t("st_ach_missing")),
+            "st_perfect": (str(st.ach_perfect), t("st_perfect_sub", games=st.ach_games)),
+            "st_started": (str(st.ach_started), t("st_started_sub")),
+            "st_ach_avg": ((f"{st.ach_avg_percent:.1f} %".replace(".", "," if de else ".")) if st.ach_games else "–",
+                           t("st_ach_avg_sub")),
+        }
+        for key, (value, sub) in cards.items():
+            self.stats_cards[key][0].set(value)
+            self.stats_cards[key][1].set(sub)
+        src_label = t("price_source_" + source)
+        if store:
+            status = t("stats_status", total=st.total, priced=st.priced, source=src_label)
+            if source == price_target.SOURCE_LOWEST and not st.lowest_known:
+                status += " " + t("price_no_itad_key")
+        else:
+            status = t("stats_no_prices")
+        self.stats_status.set(status)
+        self.stats_top_tree.delete(*self.stats_top_tree.get_children())
+        for _appid, name, hours in st.top_played:
+            self.stats_top_tree.insert("", "end", values=(name, hrs(hours)))
+        for tree, rows in ((self.stats_worst_tree, st.worst_value), (self.stats_close_tree, st.closest)):
+            tree.delete(*tree.get_children())
+            for v in rows:
+                tree.insert("", "end", values=(v.name, money(v.price), hrs(v.hours),
+                                               money(v.per_hour or 0.0)))
+        self._draw_stats_buckets()
+
+    def _draw_stats_buckets(self) -> None:
+        canvas = getattr(self, "stats_canvas", None)
+        st = getattr(self, "_stats_last", None)
+        if canvas is None:
+            return
+        canvas.delete("all")
+        if st is None or not st.buckets:
+            return
+        w, h = max(canvas.winfo_width(), 50), max(canvas.winfo_height(), 50)
+        peak = max(n for _, n in st.buckets) or 1
+        n = len(st.buckets)
+        pad, label_h = 8, 34
+        slot = (w - 2 * pad) / n
+        for i, (key, count) in enumerate(st.buckets):
+            x0 = pad + i * slot + slot * 0.15
+            x1 = pad + (i + 1) * slot - slot * 0.15
+            bar_h = (h - label_h - 22) * count / peak
+            y1 = h - label_h
+            color = MUTED if key == "never" else ACCENT
+            canvas.create_rectangle(x0, y1 - bar_h, x1, y1, fill=color, width=0)
+            canvas.create_text((x0 + x1) / 2, y1 - bar_h - 8, text=str(count), fill=TEXT, font=("Segoe UI", 9))
+            canvas.create_text((x0 + x1) / 2, y1 + 14, text=self.t("st_bucket_" + key), fill=MUTED,
+                               font=("Segoe UI", 8), width=slot)
+
+    def _load_stats_prices(self) -> None:
+        games = list(self.games or [])
+        if not games:
+            self.stats_status.set(self.t("stats_empty"))
+            return
+        s = self.settings
+        appids = [g.appid for g in games if g.kind != KIND_FREE]
+        key, country = s.itad_key, s.price_country
+        source = price_target.SOURCE_LOWEST if key.strip() else price_target.SOURCE_REGULAR
+        self.stats_status.set(self.t("price_loading", count=len(appids)))
+
+        def work():
+            try:
+                price_target.refresh_prices(appids, cfg.DATA_DIR, source=source, country=country, itad_key=key,
+                                            log=self.log)
+            except Exception as exc:  # noqa: BLE001 - network errors end up in the log
+                self.log(f"[stats] prices not loaded: {exc}")
+            self.events.put(("call", self._render_stats))
 
         threading.Thread(target=work, daemon=True).start()
 
@@ -3864,6 +4055,7 @@ class App:
                 self._feed_active_schedulers(merged)
                 self._update_controls()
                 self._render()
+                self._render_stats()
                 pending_cbs = list(self._pending_load_callbacks)
                 self._pending_load_callbacks.clear()
                 ready_cbs = [cb for cb, need_ach in pending_cbs if include_achievements or not need_ach]

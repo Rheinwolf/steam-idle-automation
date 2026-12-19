@@ -4,6 +4,12 @@
 
 Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [3.2.9] – 2026-12-19
+
+### Dodano – Panel statystyk
+- **Nowa strona Statystyki:** tytuły, grane vs. nigdy nieuruchomione, łączny czas gry, średnia i mediana na graną grę, wykres rozkładu czasu gry i najczęściej grane gry. Osiągnięcia: odblokowane z wszystkich, gry ukończone w 100%, rozpoczęte gry i średni postęp.
+- **Wartość konta jak w SteamDB:** wartość biblioteki w cenie normalnej, aktualnej i najniższej w historii (klucz IsThereAnyDeal), wartość nigdy nieuruchomionych gier, łączna cena za godzinę, ile gier już zaokrągla się do 0,00 €/h oraz dwie listy: najdroższe godziny i gry prawie przy 0,00 €/h. *Wczytaj ceny* pobiera ceny ze sklepu bez klucza API; własne ceny zawsze wygrywają.
+- **Testy:** 6 nowych testów (`test_stats_dashboard.py`), łącznie 396.
 ## [3.2.8] – 2026-12-19
 
 ### Bezpieczeństwo – Bezpieczniejsze aktualizacje i pilot w telefonie
