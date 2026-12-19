@@ -4,6 +4,14 @@
 
 Os dois programas compartilham um mesmo número de versão e saem no mesmo release. Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [3.2.2] – 2026-12-19
+
+### Adicionado – Gerenciador de saves
+- **Saves:** um novo botão nas Configurações lista cada jogo com saves do Steam Cloud neste PC (arquivos, tamanho, última alteração). Faça backup dos jogos escolhidos ou de todos como arquivos ZIP numa pasta à sua escolha, mantenha os N mais recentes por jogo e restaure qualquer backup. Para levar a outro PC, copie a pasta, escolha-a lá e restaure. Os dois apps usam o mesmo formato ZIP.
+- **Restauração segura:** antes de cada restauração os arquivos atuais são salvos primeiro (essas cópias de segurança nunca são apagadas), arquivos que não estão no backup ficam onde estão, caminhos inseguros num ZIP são recusados e o app avisa se a Steam ainda estiver aberta.
+- **Corrigido:** o botão *Abrir* ao lado da pasta de dados mostrava desde a v3.2.0 o texto do botão de espaço em disco.
+- **Testes:** 12 testes novos (`test_savegames.py`), 345 no total.
+
 ## [3.2.0] – 2026-12-19
 
 ### Adicionado – Espaço em disco e instalações

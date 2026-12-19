@@ -357,6 +357,8 @@ class Settings:
     wishlist_min_discount: int = 50        # E: report wishlist games with at least this discount (%), 0 = ignore
     wishlist_max_price: float = 0.0        # E: report discounted wishlist games at or below this price, 0 = ignore
     wishlist_country: str = ""             # E: store country for prices ("" = from the system language)
+    savegame_dir: str = ""                 # A: savegame backups ("" = <data folder>/savegames)
+    savegame_keep: int = 10                # A: manual backups kept per game, 0 = all
     cards_parallel: int = 4                # card farming (#15): games idled at the same time
     cards_check_minutes: int = 20          # card farming: look at the badges page every N minutes
     pause_when_playing: bool = True        # #16: stop idling while you play a game yourself
@@ -481,6 +483,12 @@ def load_settings(path: Optional[Path] = None) -> Settings:
         settings.wishlist_max_price = _wl.normalize_price(settings.wishlist_max_price)
         settings.wishlist_country = _wl.normalize_country(settings.wishlist_country)
     except Exception:  # noqa: BLE001 - never block loading settings
+        pass
+    try:
+        from . import savegames as _sg
+        settings.savegame_keep = _sg.normalize_keep(settings.savegame_keep)
+        settings.savegame_dir = str(settings.savegame_dir or "").strip()
+    except Exception:  # noqa: BLE001
         pass
     settings.cards_parallel = max(1, min(int(settings.cards_parallel), 32))
     settings.cards_check_minutes = max(5, min(int(settings.cards_check_minutes), 120))

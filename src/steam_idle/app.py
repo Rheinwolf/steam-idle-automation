@@ -71,7 +71,7 @@ from .scheduler import (MODE_ACHIEVEMENTS, MODE_IDLE, SKIP_DONE, SKIP_EXCLUDED, 
 from .steam_login import capture_steam_login, clear_login_profile, refresh_steam_cookies_headless
 from .steamworks import SteamworksError, find_dll
 from .virtual_table import VirtualTable
-from . import card_farming, free_watch, play_detect, key_redeem, license_cleanup, purchase_result, qrcodegen, refund_guard, remote_server, storage, updater, wishlist
+from . import card_farming, free_watch, play_detect, key_redeem, license_cleanup, purchase_result, qrcodegen, refund_guard, remote_server, savegames, storage, updater, wishlist
 
 # Emergency brake for silent session renewals inside the Free Packages pipeline
 RENEW_BRAKE_MAX = 3
@@ -1176,7 +1176,8 @@ class App:
         self.btn_cleanup.pack(side="left")
         self.btn_restart_steam = ttk.Button(cleanup_row, text=t("restart_steam_btn"), command=self.on_restart_steam)
         self.btn_restart_steam.pack(side="left", padx=(8, 0))
-        ttk.Button(cleanup_row, text=t("storage_open"), command=self._open_storage).pack(side="left", padx=(8, 0))
+        ttk.Button(cleanup_row, text=t("storage_win_open"), command=self._open_storage).pack(side="left", padx=(8, 0))
+        ttk.Button(cleanup_row, text=t("save_open"), command=self._open_savegames).pack(side="left", padx=(8, 0))
         cleanup_row.grid(row=7, column=0, columnspan=3, sticky="w", pady=(2, 4))
         ttk.Label(extras, text=t("steam_installed_hint"), style="Muted.TLabel",
                   wraplength=820, justify="left").grid(row=8, column=0, columnspan=3, sticky="w", pady=(0, 2))
@@ -4746,6 +4747,217 @@ class App:
                 subprocess.Popen(["xdg-open", str(path)])
         except OSError:
             pass
+
+    # -- Savegame manager (A) --------------------------------------------------
+    def _savegame_dir(self) -> Path:
+        custom = (self.settings.savegame_dir or "").strip()
+        return Path(custom).expanduser() if custom else cfg.DATA_DIR / "savegames"
+
+    def _open_savegames(self) -> None:
+        """Window: Steam Cloud saves per game, ZIP backups, restore (also from another PC)."""
+        from .cleanup import steam_is_running
+        from .library import find_steam_folder
+        t = self.t
+        steam = find_steam_folder(self.settings.steam_path)
+        if steam is None:
+            messagebox.showwarning(t("title"), t("save_no_steam"))
+            return
+        account = savegames.account_id(self._wishlist_steam_id())
+        win = tk.Toplevel(self.root)
+        win.title(t("save_title"))
+        win.geometry("940x680")
+        win.transient(self.root)
+        frame = ttk.Frame(win, padding=10)
+        frame.pack(fill="both", expand=True)
+        ttk.Label(frame, text=t("save_hint"), style="Muted.TLabel", wraplength=900,
+                  justify="left").pack(anchor="w", pady=(0, 6))
+        opts = ttk.Frame(frame)
+        opts.pack(fill="x", pady=(0, 6))
+        ttk.Label(opts, text=t("save_dir")).pack(side="left")
+        v_dir = tk.StringVar(value=str(self._savegame_dir()))
+        ttk.Entry(opts, textvariable=v_dir, width=60).pack(side="left", padx=(6, 0), fill="x", expand=True)
+        ttk.Label(opts, text=t("save_keep")).pack(side="left", padx=(10, 0))
+        v_keep = tk.StringVar(value=str(self.settings.savegame_keep))
+        ttk.Spinbox(opts, from_=0, to=999, textvariable=v_keep, width=5).pack(side="left", padx=(6, 0))
+        ttk.Label(frame, text=t("save_keep_hint"), style="Muted.TLabel").pack(anchor="w")
+        nb = ttk.Notebook(frame)
+        nb.pack(fill="both", expand=True, pady=(6, 0))
+        games_tab, backups_tab = ttk.Frame(nb, padding=4), ttk.Frame(nb, padding=4)
+        nb.add(games_tab, text=t("save_tab_games"))
+        nb.add(backups_tab, text=t("save_tab_backups"))
+        g_cols = ("name", "appid", "files", "size", "modified", "account")
+        games_tree = ttk.Treeview(games_tab, columns=g_cols, show="headings", selectmode="extended")
+        for col, width in zip(g_cols, (340, 80, 70, 90, 140, 100)):
+            games_tree.heading(col, text=t(f"save_col_{col}"))
+            games_tree.column(col, width=width, anchor="w" if col == "name" else "center")
+        games_tree.pack(fill="both", expand=True)
+        b_cols = ("name", "appid", "created", "tag", "files", "size")
+        backups_tree = ttk.Treeview(backups_tab, columns=b_cols, show="headings", selectmode="browse")
+        for col, width in zip(b_cols, (320, 80, 150, 130, 70, 90)):
+            backups_tree.heading(col, text=t(f"save_col_{col}"))
+            backups_tree.column(col, width=width, anchor="w" if col == "name" else "center")
+        backups_tree.pack(fill="both", expand=True)
+        status = tk.StringVar(value="")
+        ttk.Label(frame, textvariable=status, style="Muted.TLabel", wraplength=900,
+                  justify="left").pack(anchor="w", pady=(6, 0))
+        buttons = ttk.Frame(frame)
+        buttons.pack(fill="x", pady=(6, 0))
+        state: dict = {"saves": [], "backups": [], "busy": False}
+
+        def when(stamp: float) -> str:
+            return time.strftime("%d.%m.%Y %H:%M", time.localtime(stamp)) if stamp else "–"
+
+        def apply_options() -> Path:
+            text = v_dir.get().strip()
+            default = cfg.DATA_DIR / "savegames"
+            self.settings.savegame_dir = "" if not text or Path(text).expanduser() == default else text
+            self.settings.savegame_keep = savegames.normalize_keep(v_keep.get())
+            try:
+                save_settings(self.settings)
+            except OSError:
+                pass
+            return self._savegame_dir()
+
+        def fill(saves: list, backups: list) -> None:
+            if not win.winfo_exists():
+                return
+            state.update(saves=saves, backups=backups, busy=False)
+            games_tree.delete(*games_tree.get_children())
+            for i, s in enumerate(saves):
+                games_tree.insert("", "end", iid=str(i), values=(
+                    s.name, s.appid, s.files, storage.human_size(s.size), when(s.modified), s.account))
+            backups_tree.delete(*backups_tree.get_children())
+            for i, b in enumerate(backups):
+                backups_tree.insert("", "end", iid=str(i), values=(
+                    b.name or self._game_name(b.appid), b.appid, when(b.created),
+                    t(f"save_tag_{b.tag}") if b.tag in (savegames.TAG_MANUAL, savegames.TAG_BEFORE_RESTORE) else b.tag,
+                    b.files, storage.human_size(b.size)))
+            status.set(t("save_summary", n=len(saves), size=storage.human_size(sum(s.size for s in saves)),
+                         b=len(backups)))
+
+        def load() -> None:
+            if state["busy"]:
+                return
+            state["busy"] = True
+            status.set(t("save_loading"))
+            dest = self._savegame_dir()
+
+            def work() -> None:
+                saves = savegames.scan(steam, account, self._game_name)
+                backups = savegames.list_backups(dest)
+                self.events.put(("call", lambda: fill(saves, backups)))
+            threading.Thread(target=work, daemon=True).start()
+
+        def run_backups(items: list) -> None:
+            if not items or state["busy"]:
+                if not items:
+                    status.set(t("save_pick_first"))
+                return
+            dest = apply_options()
+            keep = self.settings.savegame_keep
+            state["busy"] = True
+            status.set(t("save_loading"))
+
+            def work() -> None:
+                done, size = 0, 0
+                for item in items:
+                    try:
+                        b = savegames.backup(item, dest, keep=keep)
+                        done += 1
+                        size += b.size
+                        self.log(t("save_backup_log", name=item.name, appid=item.appid, path=str(b.path)))
+                    except OSError as exc:
+                        self.log(t("save_backup_failed", name=item.name, appid=item.appid, detail=str(exc)))
+                saves = savegames.scan(steam, account, self._game_name)
+                backups = savegames.list_backups(dest)
+
+                def after() -> None:
+                    fill(saves, backups)
+                    status.set(t("save_backed_up", n=done, size=storage.human_size(size)))
+                self.events.put(("call", after))
+            threading.Thread(target=work, daemon=True).start()
+
+        def backup_selected() -> None:
+            run_backups([state["saves"][int(i)] for i in games_tree.selection()])
+
+        def backup_all() -> None:
+            run_backups(list(state["saves"]))
+
+        def do_restore(item: "savegames.Backup") -> None:
+            acc = account
+            if not acc:
+                for s in state["saves"]:
+                    if s.appid == item.appid:
+                        acc = s.account
+                        break
+            if not acc:
+                accs = savegames.accounts(steam)
+                acc = accs[0] if len(accs) == 1 else 0
+            if not acc:
+                messagebox.showwarning(t("save_title"), t("save_no_target"), parent=win)
+                return
+            name = item.name or self._game_name(item.appid)
+            if not messagebox.askyesno(t("save_title"), t("save_confirm_restore", name=name, date=when(item.created)),
+                                       parent=win):
+                return
+            if steam_is_running() and not messagebox.askyesno(t("save_title"), t("save_steam_running"), parent=win):
+                return
+            dest = apply_options()
+            res = savegames.restore(item, savegames.target_for(steam, acc, item.appid), dest, account=acc)
+            if res.ok:
+                msg = t("save_restored", files=res.files, name=name, safety=str(res.safety_backup or "–"))
+            else:
+                msg = t("save_restore_failed", detail=res.detail)
+            self.log(msg)
+            load()
+            status.set(msg)
+
+        def restore_selected() -> None:
+            sel = backups_tree.selection()
+            if not sel:
+                nb.select(backups_tab)
+                status.set(t("save_pick_first"))
+                return
+            do_restore(state["backups"][int(sel[0])])
+
+        def import_file() -> None:
+            path = filedialog.askopenfilename(parent=win, title=t("save_import_btn"),
+                                              filetypes=[("ZIP", "*.zip")])
+            if not path:
+                return
+            item = savegames.read_backup(Path(path))
+            if item is None or item.appid <= 0:
+                messagebox.showwarning(t("save_title"), t("save_bad_file"), parent=win)
+                return
+            do_restore(item)
+
+        def open_dir() -> None:
+            dest = apply_options()
+            dest.mkdir(parents=True, exist_ok=True)
+            self._open_path(dest)
+
+        def pick_dir() -> None:
+            chosen = filedialog.askdirectory(parent=win, initialdir=v_dir.get(), title=t("save_dir"))
+            if chosen:
+                v_dir.set(chosen)
+                apply_options()
+                load()
+
+        ttk.Button(opts, text=t("save_dir_pick"), command=pick_dir).pack(side="left", padx=(6, 0))
+        ttk.Button(buttons, text=t("save_backup_btn"), style="Accent.TButton",
+                   command=backup_selected).pack(side="left")
+        ttk.Button(buttons, text=t("save_backup_all"), command=backup_all).pack(side="left", padx=(6, 0))
+        ttk.Button(buttons, text=t("save_restore_btn"), command=restore_selected).pack(side="left", padx=(6, 0))
+        ttk.Button(buttons, text=t("save_import_btn"), command=import_file).pack(side="left", padx=(6, 0))
+        ttk.Button(buttons, text=t("save_open_dir"), command=open_dir).pack(side="left", padx=(6, 0))
+        ttk.Button(buttons, text=t("save_reload"), command=load).pack(side="left", padx=(6, 0))
+
+        def close() -> None:
+            apply_options()
+            win.destroy()
+        ttk.Button(buttons, text=t("free_skipped_close"), command=close).pack(side="right")
+        win.protocol("WM_DELETE_WINDOW", close)
+        load()
 
     # -- Wishlist and deal alarm (E) -------------------------------------------
     def _wishlist_steam_id(self) -> str:

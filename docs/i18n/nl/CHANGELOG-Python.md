@@ -4,6 +4,14 @@
 
 Beide programma's delen één versienummer en verschijnen in dezelfde release. Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [3.2.2] – 2026-12-19
+
+### Toegevoegd – Savegame-beheer
+- **Savegames:** een nieuwe knop in Instellingen toont elk spel met Steam Cloud-saves op deze pc (bestanden, grootte, laatste wijziging). Maak een back-up van gekozen spellen of alle spellen als ZIP-bestanden in een map naar keuze, bewaar de nieuwste N per spel en zet elke back-up terug. Naar een andere pc: kopieer de map, kies hem daar en zet terug. Beide apps gebruiken hetzelfde ZIP-formaat.
+- **Veilig terugzetten:** voor elke terugzetting worden de huidige bestanden eerst geback-upt (deze veiligheidskopieën worden nooit opgeruimd), bestanden die niet in de back-up staan blijven staan, onveilige paden in een ZIP worden geweigerd en de app waarschuwt als Steam nog draait.
+- **Opgelost:** de knop *Openen* naast de gegevensmap toonde sinds v3.2.0 de tekst van de schijfruimteknop.
+- **Tests:** 12 nieuwe tests (`test_savegames.py`), in totaal 345.
+
 ## [3.2.0] – 2026-12-19
 
 ### Toegevoegd – Schijfruimte en installaties

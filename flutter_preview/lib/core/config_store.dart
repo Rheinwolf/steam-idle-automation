@@ -63,6 +63,8 @@ class AppConfig {
     this.pauseWhenPlaying = true,
     this.pauseIgnore = const {},
     this.steamLibrary = 'auto',
+    this.savegameDir = '',
+    this.savegameKeep = 10,
     this.wishlistCheckHours = 0,
     this.wishlistMinDiscount = 50,
     this.wishlistMaxPrice = 0.0,
@@ -191,6 +193,9 @@ class AppConfig {
 
   /// E: wishlist deal alarm – check every N hours (0 = off), report from this discount (%) or price.
   final int wishlistCheckHours;
+  /// A: savegame backups folder ('' = <data folder>/savegames) and manual backups kept per game (0 = all).
+  final String savegameDir;
+  final int savegameKeep;
   final int wishlistMinDiscount;
   final double wishlistMaxPrice;
   final String wishlistCountry;
@@ -488,6 +493,8 @@ class ConfigStore {
             pauseWhenPlaying: raw['pause_when_playing'] != false,
             pauseIgnore: _parseIntList(raw['pause_ignore']).toSet(),
             steamLibrary: raw['steam_library'] == 'steamclient' ? 'steamclient' : 'auto',
+            savegameDir: '${raw['savegame_dir'] ?? ''}'.trim(),
+            savegameKeep: _toInt(raw['savegame_keep'], 10).clamp(0, 999),
             wishlistCheckHours: _toInt(raw['wishlist_check_hours'], 0).clamp(0, 168),
             wishlistMinDiscount: _toInt(raw['wishlist_min_discount'], 50).clamp(0, 100),
             wishlistMaxPrice: _toDouble(raw['wishlist_max_price'], 0.0).clamp(0.0, 100000.0),

@@ -4,6 +4,13 @@
 
 Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Release. Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [3.2.2] – 2026-12-19
+
+### Neu – Spielstand-Manager
+- **Spielstände:** Ein neuer Knopf in den Einstellungen listet jedes Spiel mit Steam-Cloud-Spielständen auf diesem PC (Dateien, Größe, letzte Änderung). Einzelne oder alle Spiele lassen sich als ZIP-Dateien in einen frei wählbaren Sicherungsordner sichern, die neuesten N pro Spiel bleiben, und jede Sicherung lässt sich zurückspielen. Zum Umzug auf einen anderen PC den Sicherungsordner kopieren, dort auswählen und zurückspielen. Beide Apps nutzen dasselbe ZIP-Format.
+- **Sicheres Zurückspielen:** Vor jedem Zurückspielen wird der aktuelle Stand zuerst gesichert (diese Sicherheitskopien werden nie aufgeräumt), Dateien, die nicht in der Sicherung sind, bleiben liegen, unsichere Pfade in einer ZIP werden abgelehnt, und die App warnt, wenn Steam noch läuft.
+- **Tests:** 5 neue Tests (`savegames_test.dart`), insgesamt 134.
+
 ## [3.2.0] – 2026-12-19
 
 ### Neu – Speicher und Installationen
