@@ -10,7 +10,28 @@ Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. We
 - **Koniec fałszywych błędów:** gdy znika internet, pakiety nie są już oznaczane jako nieudane („store page network error”). Program wykrywa, że Steam jest nieosiągalny, pokazuje „📡 Brak internetu 0:12:34” i czeka.
 - **Wznawia sam:** sprawdza co 10–60 sekund i kontynuuje ten sam pakiet, gdy tylko połączenie wróci; dziennik podaje, kiedy zniknęło i kiedy wróciło. Awaria nie liczy się już jako odmowa Steam, więc nie może udawać cooldownu ani pomijać dobrych pakietów.
 - **Wcześniej** awaria ustawiała pakiet na „pominięty – Netzwerkfehler” i w tym przebiegu nie był ponawiany.
-- **Testy:** 2 nowych testów (`offline_resume_test.dart`), łącznie 159.
+- **Testy:** 2 nowych testów (`offline_resume_test.dart`), łącznie 166.
+
+## [3.3.0] – 2026-12-19
+
+### Dokumentacja – Standardy społeczności i wiki
+- **Pliki społeczności:** nowy kodeks postępowania, przewodnik dla współtwórców, polityka bezpieczeństwa (jak prywatnie zgłosić podatność), deklaracja dostępności i strona pomocy – wszystko w 17 językach.
+- **Szablony GitHub:** formularze zgłoszeń błędów i próśb o funkcje, link do prywatnych zgłoszeń bezpieczeństwa i lista kontrolna pull requestów.
+- **Wiki:** strona główna, instalacja i FAQ w 17 językach; strony leżą w `docs/wiki/` i przy każdym pushu są automatycznie kopiowane do wiki GitHub.
+- **W samym programie nic się nie zmienia.**
+
+## [3.2.9] – 2026-12-19
+
+### Dodano – Panel statystyk
+- **Nowa strona Statystyki:** tytuły, grane vs. nigdy nieuruchomione, łączny czas gry, średnia i mediana na graną grę, wykres rozkładu czasu gry i najczęściej grane gry. Osiągnięcia: odblokowane z wszystkich, gry ukończone w 100%, rozpoczęte gry i średni postęp.
+- **Wartość konta jak w SteamDB:** wartość biblioteki w cenie normalnej, aktualnej i najniższej w historii (klucz IsThereAnyDeal), wartość nigdy nieuruchomionych gier, łączna cena za godzinę, ile gier już zaokrągla się do 0,00 €/h oraz dwie listy: najdroższe godziny i gry prawie przy 0,00 €/h. *Wczytaj ceny* pobiera ceny ze sklepu bez klucza API; własne ceny zawsze wygrywają.
+- **Testy:** 5 nowych testów (`stats_dashboard_test.dart`), łącznie 164.
+## [3.2.8] – 2026-12-19
+
+### Bezpieczeństwo – Bezpieczniejsze aktualizacje i pilot w telefonie
+- **Sprawdzane aktualizacje:** wbudowany aktualizator pobiera już tylko z GitHuba przez HTTPS, sprawdza sumę SHA-256 publikowaną przez GitHub dla każdego pliku i odrzuca plik, który się nie zgadza – zanim instalator uruchomi się z prawami administratora. Pobrane pliki trafiają do nowego, prywatnego folderu tymczasowego, a nazwa pliku nie może już wskazywać poza niego.
+- **Pilot w telefonie:** odpowiedzi z błędem nie zawierają już wewnętrznego tekstu błędu (mógł zdradzać nazwy folderów na PC), a lista błędnych prób kodu jest ograniczona, by wiele zgadujących adresów nie zapełniło pamięci.
+- **Testy:** 2 nowe testy pobierania aktualizacji (obce serwery, niebezpieczne nazwy plików, sumy kontrolne).
 
 ## [3.2.7] – 2026-12-19
 

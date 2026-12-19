@@ -120,6 +120,10 @@ Una vera app al posto della pagina web – le stesse funzioni, più scanner QR, 
 | 0.26.1 | **Test casuale sull'intero catalogo contro blocchi di 3+ pacchetti bloccati:** Prima del cooldown dopo 3 `HTTP 500`, testa fino a 2 nuovi pacchetti casuali da tutta la lista (nessun blocco nemmeno con 10+ giochi bloccati di fila; sonde casuali) | ✅ |
 | 1.0.0 | Rifinitura e manuale completo | ✅ |
 
+## Comunità
+
+[Codice di condotta](CODE_OF_CONDUCT.md) · [Contribuire](CONTRIBUTING.md) · [Politica di sicurezza](SECURITY.md) · [Accessibilità](ACCESSIBILITY.md) · [Supporto](SUPPORT.md) · [Wiki](https://github.com/Rheinwolf/steam-idle-automation/wiki/it-Home)
+
 ## Esclusione di responsabilità
 
 Questo progetto è pensato solo per il **tuo** account Steam. Accumulare tempo di gioco in background e sbloccare obiettivi può essere contrario allo spirito dell'Accordo di sottoscrizione di Steam e alle regole di alcuni giochi. Non usarlo mai con giochi protetti da anti-cheat. Uso a proprio rischio. Questo progetto non è affiliato a Valve Corporation. Steam e il logo Steam sono marchi di Valve Corporation.

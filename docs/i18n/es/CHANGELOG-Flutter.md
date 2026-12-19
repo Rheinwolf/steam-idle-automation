@@ -10,7 +10,28 @@ Ambos programas comparten un mismo número de versión y se publican juntos. Una
 - **Sin errores falsos:** cuando se cae Internet, los paquetes ya no se marcan como fallidos («store page network error»). El programa detecta que Steam no es accesible, muestra «📡 Sin Internet 0:12:34» y espera.
 - **Continúa solo:** comprueba cada 10–60 segundos y sigue con el mismo paquete en cuanto vuelve la conexión; el registro indica cuándo se fue y cuándo volvió. Un corte ya no cuenta como rechazo de Steam, así que no puede simular un cooldown ni saltar paquetes buenos.
 - **Antes**, un corte ponía el paquete en «omitido – Netzwerkfehler» y no se volvía a intentar en esa ejecución.
-- **Pruebas:** 2 pruebas nuevas (`offline_resume_test.dart`), 159 en total.
+- **Pruebas:** 2 pruebas nuevas (`offline_resume_test.dart`), 166 en total.
+
+## [3.3.0] – 2026-12-19
+
+### Documentación – Estándares de comunidad y wiki
+- **Archivos de comunidad:** nuevo código de conducta, guía para contribuir, política de seguridad (cómo informar de una vulnerabilidad en privado), declaración de accesibilidad y página de soporte, todos en 17 idiomas.
+- **Plantillas de GitHub:** formularios para errores y peticiones de funciones, un enlace para informes de seguridad privados y una lista de comprobación para pull requests.
+- **Wiki:** inicio, instalación y preguntas frecuentes en 17 idiomas; las páginas están en `docs/wiki/` y se copian automáticamente al wiki de GitHub en cada push.
+- **El programa en sí no cambia.**
+
+## [3.2.9] – 2026-12-19
+
+### Añadido – Panel de estadísticas
+- **Nueva página Estadísticas:** títulos, jugados vs. nunca iniciados, tiempo total, media y mediana por juego jugado, un gráfico de distribución del tiempo de juego y tus juegos más jugados. Logros: desbloqueados del total, juegos perfectos, juegos empezados y progreso medio.
+- **Valor de la cuenta como SteamDB:** valor de tu biblioteca a precio normal, precio actual y precio más bajo de la historia (clave de IsThereAnyDeal), valor de los juegos nunca jugados, tu precio por hora global, cuántos juegos ya redondean a 0,00 €/h y dos listas: horas más caras y juegos casi a 0,00 €/h. *Cargar precios* obtiene precios de la tienda sin clave API; los precios propios siempre ganan.
+- **Pruebas:** 5 pruebas nuevas (`stats_dashboard_test.dart`), 164 en total.
+## [3.2.8] – 2026-12-19
+
+### Seguridad – Actualizaciones y mando del móvil más seguros
+- **Actualizaciones verificadas:** el actualizador integrado solo descarga desde GitHub por HTTPS, comprueba la suma SHA-256 que GitHub publica para cada archivo y rechaza el que no coincide, antes de que el instalador se ejecute con permisos de administrador. Las descargas van a una carpeta temporal nueva y privada, y un nombre de archivo ya no puede apuntar fuera de ella.
+- **Mando del móvil:** las respuestas de error ya no incluyen texto de error interno (podía revelar nombres de carpetas del PC) y la lista de intentos con código erróneo está limitada para que muchas direcciones no llenen la memoria.
+- **Pruebas:** 2 pruebas nuevas para la descarga de actualizaciones (servidores ajenos, nombres de archivo inseguros, sumas de comprobación).
 
 ## [3.2.7] – 2026-12-19
 

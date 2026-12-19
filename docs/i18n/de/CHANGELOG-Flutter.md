@@ -10,7 +10,28 @@ Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Releas
 - **Keine falschen Fehler mehr:** Fällt das Internet aus, werden Pakete nicht mehr als Fehler abgehakt („store page network error“). Das Programm merkt, dass Steam gar nicht erreichbar ist, zeigt „📡 Kein Internet 0:12:34“ und wartet.
 - **Macht selbst weiter:** Es prüft alle 10–60 Sekunden und macht mit demselben Paket weiter, sobald die Verbindung zurück ist; das Protokoll sagt, wann sie weg war und wann sie wiederkam. Ein Ausfall zählt nicht mehr als Ablehnung durch Steam und kann so weder einen falschen Cooldown auslösen noch gute Pakete automatisch überspringen.
 - **Vorher** setzte ein Ausfall das Paket auf „übersprungen – Netzwerkfehler“, und es wurde in diesem Durchlauf nicht mehr versucht.
-- **Tests:** 2 neue Tests (`offline_resume_test.dart`), insgesamt 159.
+- **Tests:** 2 neue Tests (`offline_resume_test.dart`), insgesamt 166.
+
+## [3.3.0] – 2026-12-19
+
+### Doku – Community-Standards und Wiki
+- **Community-Dateien:** neuer Verhaltenskodex, Anleitung zum Mitmachen, Sicherheitsrichtlinie (wie man Lücken vertraulich meldet), Barrierefreiheits-Erklärung und Hilfe-Seite – alle in 17 Sprachen.
+- **GitHub-Vorlagen:** Formulare für Fehlermeldungen und Funktionswünsche, ein Link für private Sicherheitsmeldungen und eine Pull-Request-Checkliste.
+- **Wiki:** Startseite, Installation und FAQ in 17 Sprachen; die Seiten liegen in `docs/wiki/` und werden bei jedem Push automatisch ins GitHub-Wiki übernommen.
+- **Am Programm ändert sich nichts.**
+
+## [3.2.9] – 2026-12-19
+
+### Neu – Statistik-Dashboard
+- **Neue Seite „Statistik“:** Titel, gespielt vs. nie gestartet, Gesamtspielzeit, Durchschnitt und Median pro gespieltem Spiel, ein Diagramm zur Verteilung der Spielzeit und deine meistgespielten Spiele. Achievements: freigeschaltet von gesamt, perfekte Spiele, angefangene Spiele und durchschnittlicher Fortschritt.
+- **Kontowert wie bei SteamDB:** Wert deiner Bibliothek zum Normalpreis, aktuellen Preis und Tiefstpreis aller Zeiten (IsThereAnyDeal-Schlüssel), Wert der nie gespielten Spiele, dein Gesamt-Preis pro Stunde, wie viele Spiele schon auf 0,00 €/h runden und zwei Listen: teuerste Stunden und Spiele fast bei 0,00 €/h. *Preise laden* holt Store-Preise ohne API-Key; eigene Preise gewinnen immer.
+- **Tests:** 5 neue Tests (`stats_dashboard_test.dart`), insgesamt 164.
+## [3.2.8] – 2026-12-19
+
+### Sicherheit – Sicherere Updates und Handy-Fernbedienung
+- **Geprüfte Updates:** Der eingebaute Updater lädt nur noch per HTTPS von GitHub, prüft die SHA-256-Prüfsumme, die GitHub für jede Release-Datei veröffentlicht, und lehnt eine Datei ab, die nicht passt – bevor das Setup mit Adminrechten startet. Downloads landen jetzt in einem frischen, eigenen Temp-Ordner, und ein Dateiname kann nicht mehr aus ihm herauszeigen.
+- **Handy-Fernbedienung:** Fehlerantworten enthalten keinen internen Fehlertext mehr (er konnte Ordnernamen auf dem PC verraten), und die Liste falscher Code-Versuche ist begrenzt, damit viele ratende Adressen nicht den Speicher füllen.
+- **Tests:** 2 neue Tests für den Update-Download (fremde Server, unsichere Dateinamen, Prüfsummen).
 
 ## [3.2.7] – 2026-12-19
 

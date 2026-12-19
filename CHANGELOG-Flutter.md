@@ -10,7 +10,28 @@ Both programs share one version number and come in the same release. A version t
 - **No more false errors:** when the internet drops, packages are no longer marked as failed ("store page network error"). The program notices that Steam cannot be reached at all, shows "📡 No internet 0:12:34" and waits.
 - **Resumes by itself:** it checks every 10–60 seconds and continues with the same package as soon as the connection is back; the log says when it went and when it came back. An outage no longer counts as a Steam rejection, so it can neither fake a cooldown nor auto-skip good packages.
 - **Before**, an outage set the package to "skipped – Netzwerkfehler" and it was not tried again in that run.
-- **Tests:** 2 new tests (`offline_resume_test.dart`), 159 in total.
+- **Tests:** 2 new tests (`offline_resume_test.dart`), 166 in total.
+
+## [3.3.0] – 2026-12-19
+
+### Docs – Community standards and wiki
+- **Community files:** new Code of Conduct, contributing guide, security policy (how to report a vulnerability privately), accessibility statement and support page – all in 17 languages.
+- **GitHub templates:** forms for bug reports and feature requests, a link for private security reports and a pull request checklist.
+- **Wiki:** home page, installation and FAQ in 17 languages; the pages live in `docs/wiki/` and are copied into the GitHub wiki automatically on every push.
+- **Nothing changes in the program itself.**
+
+## [3.2.9] – 2026-12-19
+
+### Added – Statistics dashboard
+- **New Statistics page:** titles, played vs. never started, total playtime, average and median per played game, a playtime distribution chart and your most played games. Achievements: unlocked of total, perfect games, started games and average completion.
+- **Account value like SteamDB:** the value of your library at regular price, current price and lowest price ever (IsThereAnyDeal key), the value of games you never played, your overall price per hour, how many games already round to 0.00 €/h and two lists: most expensive hours and games almost at 0.00 €/h. *Load prices* fetches store prices without an API key; own prices always win.
+- **Tests:** 5 new tests (`stats_dashboard_test.dart`), 164 in total.
+## [3.2.8] – 2026-12-19
+
+### Security – Safer updates and phone remote
+- **Verified updates:** the built-in updater only downloads from GitHub over HTTPS, checks the SHA-256 checksum GitHub publishes for every release file and refuses a file that does not match – before the Setup starts with admin rights. Downloads now go into a fresh private temp folder, and a file name can no longer point outside it.
+- **Phone remote:** error answers no longer contain internal error text (it could reveal folder names on the PC), and the list of wrong-code attempts is capped so many guessing addresses cannot fill the memory.
+- **Tests:** 2 new tests for the update download (foreign hosts, unsafe file names, checksums).
 
 ## [3.2.7] – 2026-12-19
 

@@ -1,7 +1,17 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:crypto/crypto.dart' as crypto;
+
 import 'config_store.dart';
+
+/// The download is not from GitHub, has an unsafe name or a wrong checksum.
+class UpdateVerifyError implements Exception {
+  const UpdateVerifyError(this.message);
+  final String message;
+  @override
+  String toString() => 'UpdateVerifyError: $message';
+}
 
 /// Update check for the Flutter/Dart edition.
 ///
@@ -20,6 +30,32 @@ class AppUpdater {
   static const String notesMarker = 'flutter';
 
   static final RegExp _versionRe = RegExp(r'(\d+)\.(\d+)(?:\.(\d+))?');
+
+  /// Downloads only come from GitHub over HTTPS (release files redirect to these hosts).
+  static const List<String> trustedHosts = [
+    'github.com',
+    'objects.githubusercontent.com',
+    'release-assets.githubusercontent.com',
+  ];
+  static final RegExp _safeNameRe = RegExp(r'^[A-Za-z0-9][A-Za-z0-9._-]{0,150}$');
+  static final RegExp _digestRe = RegExp(r'^sha256:([0-9a-f]{64})$');
+  static final RegExp _hexRe = RegExp(r'^[0-9a-f]{64}$');
+
+  /// True for an `https://` address on GitHub (or its release download hosts).
+  static bool isTrustedUrl(String url) {
+    final u = Uri.tryParse(url);
+    if (u == null) return false;
+    return u.scheme == 'https' && trustedHosts.contains(u.host.toLowerCase());
+  }
+
+  /// A release file name that cannot leave the download folder (no `..`, no slashes).
+  static String safeFileName(String name) {
+    final base = name.replaceAll('\\', '/').split('/').last;
+    if (!_safeNameRe.hasMatch(base) || base.contains('..')) {
+      throw UpdateVerifyError('unsafe file name: $name');
+    }
+    return base;
+  }
 
   /// `"v2.8.0"` → `[2, 8, 0]`; unknown text → `[0, 0, 0]`.
   static List<int> parseVersion(String text) {
@@ -71,9 +107,12 @@ class AppUpdater {
   static UpdateInfo parseRelease(Map<String, dynamic> data) {
     final tag = (data['tag_name'] ?? '').toString();
     final assets = <String, String>{};
+    final digests = <String, String>{};
     for (final a in (data['assets'] as List? ?? const [])) {
       if (a is Map && a['name'] != null && a['browser_download_url'] != null) {
         assets[a['name'].toString()] = a['browser_download_url'].toString();
+        final m = _digestRe.firstMatch((a['digest'] ?? '').toString().trim().toLowerCase());
+        if (m != null) digests[a['name'].toString()] = m.group(1)!;
       }
     }
     return UpdateInfo(
@@ -81,6 +120,7 @@ class AppUpdater {
       pageUrl: (data['html_url'] ?? releasesPage).toString(),
       notes: editionNotes((data['body'] ?? '').toString()),
       assets: assets,
+      digests: digests,
     );
   }
 
@@ -118,40 +158,89 @@ class AppUpdater {
     return File('$dir${Platform.pathSeparator}unins000.exe').existsSync();
   }
 
-  /// Downloads [url] into the temp folder and returns the file path.
-  static Future<String> download(String url, String name, {void Function(int done, int total)? onProgress}) async {
-    final http = HttpClient()..connectionTimeout = const Duration(seconds: 15);
+  /// Downloads [url] into a new private temp folder and returns the file path.
+  ///
+  /// Security (v3.2.8): only HTTPS addresses on GitHub are fetched (also after
+  /// redirects), the file name cannot point outside the folder, the folder is
+  /// fresh (nothing can be planted there beforehand) and, when GitHub reports a
+  /// SHA-256 checksum for the file ([sha256]), the download must match it or it
+  /// is deleted and [UpdateVerifyError] is thrown. The file is started
+  /// afterwards with admin rights, so this check matters.
+  static Future<String> download(String url, String name,
+      {void Function(int done, int total)? onProgress, String sha256 = '', HttpClient? client}) async {
+    if (!isTrustedUrl(url)) throw UpdateVerifyError('refusing to download from $url');
+    final base = safeFileName(name);
+    final expected = sha256.trim().toLowerCase();
+    if (expected.isNotEmpty && !_hexRe.hasMatch(expected)) throw const UpdateVerifyError('invalid checksum');
+    final http = client ?? HttpClient();
+    http.connectionTimeout = const Duration(seconds: 15);
     try {
       final req = await http.getUrl(Uri.parse(url));
       req.headers.set(HttpHeaders.userAgentHeader, 'SteamIdleAutomation-Flutter');
       final resp = await req.close();
+      for (final r in resp.redirects) {
+        if (!isTrustedUrl(r.location.toString())) {
+          throw UpdateVerifyError('download was redirected to ${r.location}');
+        }
+      }
       if (resp.statusCode != 200) throw HttpException('HTTP ${resp.statusCode}');
-      final target = File('${Directory.systemTemp.path}${Platform.pathSeparator}$name');
+      final folder = Directory.systemTemp.createTempSync('sia-update-');
+      final target = File('${folder.path}${Platform.pathSeparator}$base');
       final part = File('${target.path}.part');
       final sink = part.openWrite();
+      final hashOut = _DigestSink();
+      final hasher = crypto.sha256.startChunkedConversion(hashOut);
       var done = 0;
       await for (final chunk in resp) {
         sink.add(chunk);
+        hasher.add(chunk);
         done += chunk.length;
         onProgress?.call(done, resp.contentLength);
       }
       await sink.close();
-      if (target.existsSync()) target.deleteSync();
+      hasher.close();
+      if (expected.isNotEmpty && !_sameText(hashOut.value.toString(), expected)) {
+        try {
+          part.deleteSync();
+        } catch (_) {}
+        throw const UpdateVerifyError('checksum mismatch: the download is damaged or was changed');
+      }
       await part.rename(target.path);
       return target.path;
     } finally {
-      http.close(force: true);
+      if (client == null) http.close(force: true);
     }
+  }
+
+  static bool _sameText(String a, String b) {
+    if (a.length != b.length) return false;
+    var diff = 0;
+    for (var i = 0; i < a.length; i++) {
+      diff |= a.codeUnitAt(i) ^ b.codeUnitAt(i);
+    }
+    return diff == 0;
   }
 }
 
+class _DigestSink implements Sink<crypto.Digest> {
+  late crypto.Digest value;
+  @override
+  void add(crypto.Digest data) => value = data;
+  @override
+  void close() {}
+}
+
 class UpdateInfo {
-  const UpdateInfo({required this.version, required this.pageUrl, this.notes = '', this.assets = const {}});
+  const UpdateInfo(
+      {required this.version, required this.pageUrl, this.notes = '', this.assets = const {}, this.digests = const {}});
 
   final String version;
   final String pageUrl;
   final String notes;
   final Map<String, String> assets;
+
+  /// File name → SHA-256 (hex) as GitHub reports it for the release file.
+  final Map<String, String> digests;
 
   /// `(name, url)` of this edition's file; [kind] is `Setup` or `Portable`.
   (String, String)? assetFor(String kind) {

@@ -163,6 +163,9 @@ class RemoteServer {
   final RemoteEventFeed feed = RemoteEventFeed();
   String _token = '';
   final Map<String, int> _failures = {};
+
+  /// Wrong-code bookkeeping is capped at this many addresses.
+  static const int maxTrackedAddresses = 4096;
   final Map<String, DateTime> _lockedUntil = {};
 
   RemoteCertInfo? _tls;
@@ -288,9 +291,10 @@ class RemoteServer {
       } else {
         _json(res, 404, {'error': 'not found'});
       }
-    } catch (e) {
+    } catch (_) {
       try {
-        _json(res, 500, {'error': '$e'});
+        // No exception text: it can name files and folders on the PC.
+        _json(res, 500, {'error': 'internal error'});
       } catch (_) {}
     }
     try {
@@ -327,6 +331,13 @@ class RemoteServer {
       final n = (_failures[ip] ?? 0) + 1;
       _failures[ip] = n;
       if (n >= maxFailures) _lockedUntil[ip] = DateTime.now().add(lockout);
+      // Bounded memory: many addresses guessing cannot grow these tables forever.
+      while (_failures.length > maxTrackedAddresses) {
+        _failures.remove(_failures.keys.first);
+      }
+      while (_lockedUntil.length > maxTrackedAddresses) {
+        _lockedUntil.remove(_lockedUntil.keys.first);
+      }
       _json(res, 401, {'error': 'wrong code'});
       return;
     }

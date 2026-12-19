@@ -120,6 +120,10 @@ Um app de verdade em vez da página do navegador – as mesmas funções, mais l
 | 0.26.1 | **Teste aleatório em todo o catálogo contra 3+ pacotes bloqueados seguidos:** Antes do cooldown após 3 `HTTP 500`, testa até 2 novos pacotes aleatórios de toda a lista (sem travar mesmo com 10+ jogos bloqueados seguidos; sondas aleatórias) | ✅ |
 | 1.0.0 | Acabamento e manual completo | ✅ |
 
+## Comunidade
+
+[Código de conduta](CODE_OF_CONDUCT.md) · [Como contribuir](CONTRIBUTING.md) · [Política de segurança](SECURITY.md) · [Acessibilidade](ACCESSIBILITY.md) · [Suporte](SUPPORT.md) · [Wiki](https://github.com/Rheinwolf/steam-idle-automation/wiki/pt-BR-Home)
+
 ## Aviso legal
 
 Este projeto destina-se apenas à **sua própria** conta Steam. Acumular tempo de jogo em segundo plano e desbloquear conquistas pode ir contra o espírito do Acordo de Assinatura do Steam e as regras de alguns jogos. Nunca use com jogos que tenham proteção antitrapaça. Use por sua conta e risco. Este projeto não é afiliado à Valve Corporation. Steam e o logotipo Steam são marcas registradas da Valve Corporation.

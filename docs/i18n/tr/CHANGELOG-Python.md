@@ -10,7 +10,29 @@
 - **Artık sahte hata yok:** internet gidince paketler artık başarısız olarak işaretlenmiyor ("store page network error"). Program Steam'e hiç ulaşılamadığını fark eder, "📡 İnternet yok 0:12:34" gösterir ve bekler.
 - **Kendi kendine devam eder:** her 10–60 saniyede kontrol eder ve bağlantı gelir gelmez aynı paketle devam eder; günlük bağlantının ne zaman gidip ne zaman geldiğini yazar. Kesinti artık Steam reddi sayılmaz; sahte bir cooldown başlatamaz ve iyi paketleri atlatamaz.
 - **Mağaza taraması:** kesinti artık taramanın deneme hakkını tüketmez – tarama duraklar ve kaldığı yerden devam eder.
-- **Testler:** 10 yeni test (`test_offline_resume.py`), toplam 394.
+- **Testler:** 10 yeni test (`test_offline_resume.py`), toplam 406.
+
+## [3.3.0] – 2026-12-19
+
+### Belgeler – Topluluk standartları ve wiki
+- **Topluluk dosyaları:** yeni davranış kuralları, katkı rehberi, güvenlik politikası (bir açığın gizlice nasıl bildirileceği), erişilebilirlik beyanı ve destek sayfası – hepsi 17 dilde.
+- **GitHub şablonları:** hata bildirimi ve özellik isteği formları, özel güvenlik bildirimleri için bir bağlantı ve pull request kontrol listesi.
+- **Wiki:** ana sayfa, kurulum ve SSS 17 dilde; sayfalar `docs/wiki/` içinde durur ve her push'ta otomatik olarak GitHub wiki'sine kopyalanır.
+- **Programın kendisinde hiçbir şey değişmez.**
+
+## [3.2.9] – 2026-12-19
+
+### Eklendi – İstatistik paneli
+- **Yeni İstatistik sayfası:** oyun sayısı, oynanan ve hiç başlatılmayanlar, toplam oyun süresi, oynanan oyun başına ortalama ve medyan, oyun süresi dağılımı grafiği ve en çok oynadığın oyunlar. Başarımlar: toplamdan açılanlar, kusursuz oyunlar, başlanmış oyunlar ve ortalama ilerleme.
+- **SteamDB gibi hesap değeri:** kütüphanenin normal fiyat, güncel fiyat ve tüm zamanların en düşük fiyatıyla (IsThereAnyDeal anahtarı) değeri, hiç oynanmayan oyunların değeri, genel saat başına fiyatın, kaç oyunun zaten 0,00 €/sa'e yuvarlandığı ve iki liste: en pahalı saatler ve 0,00 €/sa'e yakın oyunlar. *Fiyatları yükle* mağaza fiyatlarını API anahtarı olmadan getirir; kendi fiyatların her zaman kazanır.
+- **Testler:** 6 yeni test (`test_stats_dashboard.py`), toplam 396.
+## [3.2.8] – 2026-12-19
+
+### Güvenlik – Daha güvenli güncellemeler ve telefon kumandası
+- **Doğrulanmış güncellemeler:** yerleşik güncelleyici artık yalnızca HTTPS ile GitHub'dan indirir, GitHub'ın her dosya için yayımladığı SHA-256 sağlama toplamını kontrol eder ve uyuşmayan dosyayı reddeder – kurulum yönetici haklarıyla başlamadan önce. İndirmeler artık yeni ve özel bir geçici klasöre gider ve bir dosya adı artık bu klasörün dışını gösteremez.
+- **Telefon kumandası:** hata yanıtları artık dahili hata metni içermez (PC'deki klasör adlarını açığa çıkarabiliyordu) ve yanlış kod denemeleri listesi sınırlıdır, böylece çok sayıda tahmin eden adres belleği dolduramaz.
+- **Kod taraması incelendi:** GitHub code scanning'in (CodeQL) 118 bulgusunun tamamı incelendi. Bunlar yanlış alarm: "kontrolsüz" yollar kendi ayarlarından, ortam değişkenlerinden, testlerden ve derleme betiklerinden gelir ve programlar her zaman kabuk olmadan başlatılır. Güçlendirmeye değen tek nokta düzeltildi: Linux AppImage konumu yalnızca gerçekten bir `.AppImage` dosyasını gösteriyorsa kabul edilir.
+- **Testler:** güncelleme indirmesi için 6 yeni test (yanlış sağlama toplamı, yabancı sunucular, yönlendirmeler, güvensiz dosya adları).
 
 ## [3.2.7] – 2026-12-19
 

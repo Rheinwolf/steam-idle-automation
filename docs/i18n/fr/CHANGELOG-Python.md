@@ -10,7 +10,29 @@ Les deux programmes partagent un même numéro de version et sont publiés ensem
 - **Plus de fausses erreurs :** quand Internet tombe, les paquets ne sont plus marqués en échec (« store page network error »). Le programme voit que Steam est injoignable, affiche « 📡 Pas d'Internet 0:12:34 » et attend.
 - **Reprend tout seul :** il vérifie toutes les 10 à 60 secondes et reprend le même paquet dès que la connexion revient ; le journal indique quand elle a disparu et quand elle est revenue. Une coupure ne compte plus comme un refus de Steam : elle ne peut ni simuler un cooldown ni ignorer automatiquement de bons paquets.
 - **Analyse du Store :** une coupure n'épuise plus les tentatives de l'analyse – elle se met en pause et reprend là où elle s'était arrêtée.
-- **Tests :** 10 nouveaux tests (`test_offline_resume.py`), 394 au total.
+- **Tests :** 10 nouveaux tests (`test_offline_resume.py`), 406 au total.
+
+## [3.3.0] – 2026-12-19
+
+### Docs – Standards communautaires et wiki
+- **Fichiers communautaires :** nouveau code de conduite, guide de contribution, politique de sécurité (comment signaler une faille en privé), déclaration d'accessibilité et page d'assistance – tous en 17 langues.
+- **Modèles GitHub :** formulaires pour les bugs et les demandes de fonctions, un lien pour les signalements de sécurité privés et une checklist de pull request.
+- **Wiki :** accueil, installation et FAQ en 17 langues ; les pages sont dans `docs/wiki/` et sont copiées automatiquement dans le wiki GitHub à chaque push.
+- **Rien ne change dans le programme lui-même.**
+
+## [3.2.9] – 2026-12-19
+
+### Ajouté – Tableau de bord des statistiques
+- **Nouvelle page Statistiques :** titres, joués vs. jamais lancés, temps de jeu total, moyenne et médiane par jeu joué, un graphique de répartition du temps de jeu et vos jeux les plus joués. Succès : débloqués sur le total, jeux parfaits, jeux commencés et progression moyenne.
+- **Valeur du compte comme SteamDB :** valeur de votre bibliothèque au prix normal, au prix actuel et au prix le plus bas de tous les temps (clé IsThereAnyDeal), valeur des jeux jamais joués, votre prix par heure global, le nombre de jeux déjà arrondis à 0,00 €/h et deux listes : heures les plus chères et jeux presque à 0,00 €/h. *Charger les prix* récupère les prix du magasin sans clé API ; les prix personnels l'emportent toujours.
+- **Tests :** 6 nouveaux tests (`test_stats_dashboard.py`), 396 au total.
+## [3.2.8] – 2026-12-19
+
+### Sécurité – Mises à jour et télécommande plus sûres
+- **Mises à jour vérifiées :** le système de mise à jour intégré ne télécharge plus que depuis GitHub en HTTPS, vérifie la somme de contrôle SHA-256 publiée par GitHub pour chaque fichier et refuse un fichier qui ne correspond pas – avant que le Setup ne démarre avec les droits administrateur. Les téléchargements vont dans un dossier temporaire neuf et privé, et un nom de fichier ne peut plus pointer en dehors.
+- **Télécommande mobile :** les réponses d'erreur ne contiennent plus de texte d'erreur interne (il pouvait révéler des noms de dossiers du PC), et la liste des tentatives de code erronées est limitée pour que de nombreuses adresses ne remplissent pas la mémoire.
+- **Analyse de code vérifiée :** les 118 alertes du code scanning de GitHub (CodeQL) ont été examinées. Ce sont de fausses alertes : les chemins « non contrôlés » viennent de vos propres réglages, variables d'environnement, tests et scripts de build, et les programmes sont toujours lancés sans shell. Le seul point utile à renforcer est corrigé : l'emplacement de l'AppImage Linux n'est accepté que s'il désigne vraiment un fichier `.AppImage`.
+- **Tests :** 6 nouveaux tests pour le téléchargement des mises à jour (mauvaise somme de contrôle, hôtes étrangers, redirections, noms de fichier dangereux).
 
 ## [3.2.7] – 2026-12-19
 

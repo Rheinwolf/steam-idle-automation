@@ -1,0 +1,17 @@
+# 지원
+
+> 🌍 [English](../../../SUPPORT.md) · [Deutsch](../de/SUPPORT.md) · [Français](../fr/SUPPORT.md) · [Español](../es/SUPPORT.md) · [Italiano](../it/SUPPORT.md) · [Português (BR)](../pt-BR/SUPPORT.md) · [Nederlands](../nl/SUPPORT.md) · [Polski](../pl/SUPPORT.md) · [Русский](../ru/SUPPORT.md) · [Українська](../uk/SUPPORT.md) · [Türkçe](../tr/SUPPORT.md) · [日本語](../ja/SUPPORT.md) · [简体中文](../zh-CN/SUPPORT.md) · [繁體中文](../zh-TW/SUPPORT.md) · **한국어** · [العربية](../ar/SUPPORT.md) · [हिन्दी](../hi/SUPPORT.md)
+
+> ℹ️ 이 문서는 번역본입니다. 영어 원문이 기준입니다.
+
+## 도움 받는 곳
+- **안내서:** [README](README.md)부터 보세요 – 설치, 첫 실행, 모든 기능을 설명합니다.
+- **질문과 문제:** [이슈](https://github.com/Rheinwolf/steam-idle-automation/issues/new/choose)를 여세요.
+- **보안 문제:** 비공개로 신고하세요. [SECURITY.md](SECURITY.md) 참고.
+
+## 묻기 전에
+- 최신 릴리스로 업데이트하세요.
+- `문서/Steam Idle Automation`의 `steam_idle.log`를 확인하세요.
+- 로그나 스크린샷을 공유하기 전에 API 키, 쿠키, 비밀번호를 지우세요.
+
+취미 프로젝트라 답변 시간은 보장되지 않지만 모든 이슈를 읽습니다.

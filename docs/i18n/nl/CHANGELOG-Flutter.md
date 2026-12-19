@@ -10,7 +10,28 @@ Beide programma's delen één versienummer en verschijnen in dezelfde release. E
 - **Geen valse fouten meer:** valt het internet weg, dan worden pakketten niet meer als mislukt gemarkeerd ("store page network error"). Het programma merkt dat Steam helemaal niet bereikbaar is, toont "📡 Geen internet 0:12:34" en wacht.
 - **Gaat zelf verder:** het controleert elke 10–60 seconden en gaat verder met hetzelfde pakket zodra de verbinding terug is; het logboek zegt wanneer ze wegviel en terugkwam. Een storing telt niet meer als weigering door Steam en kan dus geen nep-cooldown veroorzaken of goede pakketten overslaan.
 - **Vroeger** zette een storing het pakket op "overgeslagen – Netzwerkfehler" en werd het in die ronde niet opnieuw geprobeerd.
-- **Tests:** 2 nieuwe tests (`offline_resume_test.dart`), 159 in totaal.
+- **Tests:** 2 nieuwe tests (`offline_resume_test.dart`), 166 in totaal.
+
+## [3.3.0] – 2026-12-19
+
+### Documentatie – Communitystandaarden en wiki
+- **Communitybestanden:** nieuwe gedragscode, handleiding om bij te dragen, beveiligingsbeleid (hoe je een kwetsbaarheid vertrouwelijk meldt), toegankelijkheidsverklaring en ondersteuningspagina – allemaal in 17 talen.
+- **GitHub-sjablonen:** formulieren voor foutmeldingen en functieverzoeken, een link voor privé beveiligingsmeldingen en een checklist voor pull requests.
+- **Wiki:** startpagina, installatie en FAQ in 17 talen; de pagina's staan in `docs/wiki/` en worden bij elke push automatisch naar de GitHub-wiki gekopieerd.
+- **Aan het programma zelf verandert niets.**
+
+## [3.2.9] – 2026-12-19
+
+### Toegevoegd – Statistiekendashboard
+- **Nieuwe pagina Statistieken:** titels, gespeeld vs. nooit gestart, totale speeltijd, gemiddelde en mediaan per gespeeld spel, een grafiek van de speeltijdverdeling en je meest gespeelde spellen. Achievements: ontgrendeld van totaal, perfecte spellen, begonnen spellen en gemiddelde voortgang.
+- **Accountwaarde zoals bij SteamDB:** waarde van je bibliotheek tegen normale prijs, huidige prijs en laagste prijs ooit (IsThereAnyDeal-sleutel), waarde van nooit gespeelde spellen, je totale prijs per uur, hoeveel spellen al op 0,00 €/u afronden en twee lijsten: duurste uren en spellen bijna op 0,00 €/u. *Prijzen laden* haalt winkelprijzen zonder API-sleutel op; eigen prijzen winnen altijd.
+- **Tests:** 5 nieuwe tests (`stats_dashboard_test.dart`), in totaal 164.
+## [3.2.8] – 2026-12-19
+
+### Beveiliging – Veiligere updates en telefoonbediening
+- **Gecontroleerde updates:** de ingebouwde updater downloadt alleen nog via HTTPS van GitHub, controleert de SHA-256-controlesom die GitHub voor elk bestand publiceert en weigert een bestand dat niet klopt – voordat de Setup met beheerdersrechten start. Downloads komen nu in een nieuwe, eigen tijdelijke map en een bestandsnaam kan er niet meer buiten wijzen.
+- **Telefoonbediening:** foutantwoorden bevatten geen interne fouttekst meer (die kon mapnamen op de pc verraden) en de lijst met foute codepogingen is begrensd, zodat veel radende adressen het geheugen niet vullen.
+- **Tests:** 2 nieuwe tests voor het downloaden van updates (vreemde servers, onveilige bestandsnamen, controlesommen).
 
 ## [3.2.7] – 2026-12-19
 
