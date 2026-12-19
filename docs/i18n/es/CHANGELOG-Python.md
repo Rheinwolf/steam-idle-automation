@@ -4,6 +4,13 @@
 
 Ambos programas comparten un mismo número de versión y se publican juntos. Una versión que falta aquí no contiene cambios en este programa.
 
+## [3.0.4] – 2026-12-19
+
+### Añadido – versiones portátiles para Linux y macOS
+- **AppImage de Linux:** cada versión incluye ahora `SteamIdleAutomation-v…-Python-Tkinter-linux-x86_64-Portable.AppImage` y `…-linux-arm64-Portable.AppImage`: un archivo, `chmod +x`, doble clic. No se instala nada; el `.tar.gz` y el `.deb` siguen igual.
+- **ZIP portátil de macOS:** `…-Python-Tkinter-macos-arm64-Portable.zip` contiene la misma `SteamIdleAutomation.app` con firma ad hoc que el `.dmg`, más una breve nota *First Launch*. Descomprime, guárdala donde quieras y ábrela (la primera vez: clic derecho → *Abrir*).
+- **Carpeta de datos junto al AppImage:** un AppImage se ejecuta desde una carpeta temporal que cambia en cada inicio. Ahora el programa usa como carpeta propia la que contiene el archivo `.AppImage`, así que *Carpeta de datos → Junto al programa* y una `libsteam_api.so` colocada al lado funcionan.
+- **Comprobado en cada pull request:** una nueva comprobación compila y prueba el AppImage (x86_64 + ARM64) y el ZIP de macOS. 4 pruebas nuevas (`test_portable_builds.py`).
 ## [3.0.3] – 2026-12-19
 
 ### Corregido – Free Packages: el límite real de Steam y mensajes de error claros

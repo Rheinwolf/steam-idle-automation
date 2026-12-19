@@ -16,10 +16,12 @@ Steam Idle Automation випускається як **дві незалежні 
 |---|---|---|
 | Назва | Steam Idle Automation vX.X (Python/Tkinter) | Steam Idle Automation vX.X (Flutter/Dart) |
 | Windows | `…-Python-Tkinter-Setup.exe` / `…-Python-Tkinter-Portable.exe` | `…-Flutter-Dart-Setup.exe` / `…-Flutter-Dart-Portable.exe` / `…-Flutter-Dart-Portable.zip` |
-| macOS / Linux | `…-Python-Tkinter-macos-arm64.dmg`, `…-Python-Tkinter-linux-….tar.gz/.deb` | – |
+| macOS / Linux | `…-Python-Tkinter-macos-arm64.dmg` / `-Portable.zip`, `…-Python-Tkinter-linux-….tar.gz/.deb/-Portable.AppImage` | – |
 | Журнал змін | [CHANGELOG-Python.md](CHANGELOG-Python.md) | [CHANGELOG-Flutter.md](CHANGELOG-Flutter.md) |
 
 **🧩 Обидві одразу (Windows):** `…-Combo-Setup.exe` — ОДИН інсталятор для обох програм. Він встановлює або оновлює кожну точно так, як її власний інсталятор: своя назва, тека, ярлик, деінсталятор і перевірка оновлень. Зніміть позначку з непотрібної. Запустіть пізніше знову, щоб оновити обидві.
+
+**🎒 Портативно на Linux і Mac:** `…-Python-Tkinter-linux-x86_64-Portable.AppImage` (або `-arm64-`) — це ОДИН файл: зробіть його виконуваним (`chmod +x` або *Властивості → Дозволити запуск*) і запустіть подвійним клацанням, нічого встановлювати не треба. На Mac розпакуйте `…-Python-Tkinter-macos-arm64-Portable.zip` і запустіть `SteamIdleAutomation.app` (уперше: правий клік → **Відкрити**, бо застосунок не підписаний Apple).
 
 Кожен реліз містить обидві програми зі спільним номером версії. Кожна програма сама перевіряє оновлення, показує лише свої зміни та завантажує лише свій Setup. Налаштування й прогрес (`Документи/Steam Idle Automation`) спільні.
 

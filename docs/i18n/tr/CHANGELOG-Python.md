@@ -4,6 +4,13 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [3.0.4] – 2026-12-19
+
+### Eklendi – Linux ve macOS için taşınabilir sürümler
+- **Linux AppImage:** her sürümde artık `SteamIdleAutomation-v…-Python-Tkinter-linux-x86_64-Portable.AppImage` ve `…-linux-arm64-Portable.AppImage` var – tek dosya, `chmod +x`, çift tık. Hiçbir şey kurulmaz; `.tar.gz` ve `.deb` eskisi gibi kalır.
+- **macOS taşınabilir ZIP:** `…-Python-Tkinter-macos-arm64-Portable.zip`, `.dmg` ile aynı ad hoc imzalı `SteamIdleAutomation.app`'i ve kısa bir *First Launch* notunu içerir. Açın, istediğiniz yere koyun, başlatın (ilk sefer: sağ tık → *Aç*).
+- **AppImage'ın yanında veri klasörü:** AppImage her başlangıçta değişen geçici bir klasörden çalışır. Program artık `.AppImage` dosyasının bulunduğu klasörü kendi klasörü sayar; böylece *Veri klasörü → Programın yanında* ve yanına konan bir `libsteam_api.so` çalışır.
+- **Her pull request'te kontrol:** yeni bir kontrol AppImage'ı (x86_64 + ARM64) ve macOS ZIP'ini derleyip test eder. 4 yeni test (`test_portable_builds.py`).
 ## [3.0.3] – 2026-12-19
 
 ### Düzeltildi – Free Packages: Steam'in gerçek sınırı ve anlaşılır hata mesajları

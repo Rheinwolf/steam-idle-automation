@@ -4,6 +4,13 @@
 
 두 프로그램은 하나의 버전 번호를 공유하며 같은 릴리스로 배포됩니다. 여기에 없는 버전에는 이 프로그램의 변경 사항이 없습니다.
 
+## [3.0.4] – 2026-12-19
+
+### 추가 – Linux와 macOS용 포터블 버전
+- **Linux AppImage:** 이제 모든 릴리스에 `SteamIdleAutomation-v…-Python-Tkinter-linux-x86_64-Portable.AppImage`와 `…-linux-arm64-Portable.AppImage`가 들어 있습니다. 파일 하나, `chmod +x`, 더블클릭. 아무것도 설치되지 않으며 `.tar.gz`와 `.deb`는 그대로입니다.
+- **macOS 포터블 ZIP:** `…-Python-Tkinter-macos-arm64-Portable.zip`에는 `.dmg`와 같은 애드혹 서명 `SteamIdleAutomation.app`과 짧은 *First Launch* 안내가 들어 있습니다. 압축을 풀어 원하는 곳에 두고 실행하세요(처음에는 오른쪽 클릭 → *열기*).
+- **AppImage 옆의 데이터 폴더:** AppImage는 실행할 때마다 바뀌는 임시 폴더에서 동작합니다. 이제 프로그램은 `.AppImage` 파일이 있는 폴더를 자기 폴더로 사용하므로 *데이터 폴더 → 프로그램 옆*과 옆에 둔 `libsteam_api.so`가 동작합니다.
+- **모든 풀 리퀘스트에서 확인:** 새 검사가 AppImage(x86_64 + ARM64)와 macOS ZIP을 빌드하고 테스트합니다. 새 테스트 4개(`test_portable_builds.py`).
 ## [3.0.3] – 2026-12-19
 
 ### 수정 – Free Packages: Steam의 실제 한도와 알기 쉬운 오류 메시지
