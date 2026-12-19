@@ -4,6 +4,14 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [3.4.2] – 2026-12-19
+
+### Changed – Smarter Setup, optional new look
+- **Running program is closed first:** before installing, the Windows Setup checks whether the program is running from its installation folder and asks whether to close it. It closes it gently first (like clicking the X, so idling stops cleanly), and firmly if it is still running after 6 seconds. Portable copies elsewhere keep running.
+- **Desktop shortcut on update:** an update now shows the checkbox *Keep the desktop shortcut*, ticked when the shortcut is on your desktop. Untick it and the shortcut is removed. The combo Setup does the same for both programs.
+- **Design Alpha:** an extra Setup `…-Setup-Design-Alpha.exe` in a new dark look (background picture, Welcome page, fade-in, animation while installing). It installs exactly the same program.
+- **Tests:** 5 new Setup tests (`test_combo_installer.py`), 492 in total; the Windows dry run now also checks closing and the shortcut.
+
 ## [3.4.1] – 2026-12-19
 
 ### Changed – A clear reason for every title without a free licence

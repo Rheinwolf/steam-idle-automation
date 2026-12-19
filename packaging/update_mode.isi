@@ -5,7 +5,16 @@
 ; user) of the existing installation, closes the running program and updates
 ; it in place. The Ready page says "Update 3.0.0 → 3.0.1".
 ;
-; Needs: #define UninstallKey "{xxxxxxxx-...}_is1" (the AppId with one brace).
+; Since v3.4.2:
+; - Before anything else, Setup checks whether the program is running from
+;   the installed folder and offers to close it (close_running.isi).
+; - The update shows ONE page with the desktop shortcut checkbox: ticked when
+;   the shortcut is on the desktop right now ("Keep desktop shortcut"), and
+;   unticking it removes the shortcut.
+;
+; Needs: #define UninstallKey "{xxxxxxxx-...}_is1" (the AppId with one brace),
+;        #define ShortName (name of the shortcut), #define CloseExes
+;        (comma-separated exe names to close, e.g. "app.exe,worker.exe").
 
 [CustomMessages]
 english.UpdateCaption=Update
@@ -18,11 +27,29 @@ english.UpdateSame=Reinstall %1
 german.UpdateSame=%1 neu installieren
 english.UpdateFolder=Folder:
 german.UpdateFolder=Ordner:
+english.KeepDesktopIcon=Keep the desktop shortcut
+german.KeepDesktopIcon=Desktop-Symbol behalten
+english.UpdateTasksLabel=Ticked: the desktop shortcut stays (or is created). Unticked: it is removed.
+german.UpdateTasksLabel=Haken gesetzt: Das Desktop-Symbol bleibt (oder wird angelegt). Haken weg: Es wird gelöscht.
+english.MemoIconKeep=Desktop shortcut: stays
+german.MemoIconKeep=Desktop-Symbol: bleibt
+english.MemoIconAdd=Desktop shortcut: will be created
+german.MemoIconAdd=Desktop-Symbol: wird angelegt
+english.MemoIconRemove=Desktop shortcut: will be removed
+german.MemoIconRemove=Desktop-Symbol: wird gelöscht
+
+[InstallDelete]
+; Unticked "Keep the desktop shortcut" during an update: remove it.
+Type: files; Name: "{autodesktop}\{#ShortName}.lnk"; Tasks: not desktopicon
+
+#include "close_running.isi"
 
 [Code]
 var
   InstalledVersion: String;
   IsUpdate: Boolean;
+  HadDesktopIcon: Boolean;
+  TasksPrepared: Boolean;
 
 function ReadInstalledVersion(): Boolean;
 var
@@ -46,8 +73,59 @@ end;
 
 function ShouldSkipPage(PageID: Integer): Boolean;
 begin
+  { The task page stays: it carries "Keep the desktop shortcut". }
   Result := IsUpdate and ((PageID = wpLicense) or (PageID = wpSelectDir) or
-            (PageID = wpSelectProgramGroup) or (PageID = wpSelectTasks));
+            (PageID = wpSelectProgramGroup));
+end;
+
+function SiaCloseDirs(): TArrayOfString;
+begin
+  SetArrayLength(Result, 1);
+  Result[0] := SiaInstallDir('{#UninstallKey}');
+end;
+
+{ 1) Before the wizard: is the program running? Offer to close it. }
+<event('InitializeSetup')>
+function UpdateInitializeSetup: Boolean;
+begin
+  Result := SiaAskAndClose('{#AppName}', SiaCloseDirs(), SiaSplit('{#CloseExes}'), not WizardSilent);
+end;
+
+{ 2) Right before copying files: it may have been started again meanwhile
+     (the user already agreed, so no second question). }
+<event('PrepareToInstall')>
+function UpdatePrepareToInstall(var NeedsRestart: Boolean): String;
+begin
+  Result := '';
+  if SiaInstallDir('{#UninstallKey}') = '' then exit;
+  if not SiaCloseNow(SiaCloseDirs(), SiaSplit('{#CloseExes}')) then
+    Result := FmtMessage(CustomMessage('SiaRunningFailed'), ['{#AppName}']);
+end;
+
+function DesktopIconExists(): Boolean;
+begin
+  Result := FileExists(ExpandConstant('{autodesktop}\{#ShortName}.lnk'));
+end;
+
+{ 3) Update: the checkbox follows the desktop as it is now. }
+<event('CurPageChanged')>
+procedure UpdateCurPageChanged(CurPageID: Integer);
+var
+  I: Integer;
+begin
+  { Silent Setup: the tasks come from the command line (/MERGETASKS) or the
+    previous installation; the desktop must not override them. }
+  if (CurPageID <> wpSelectTasks) or TasksPrepared or not IsUpdate or WizardSilent then exit;
+  TasksPrepared := True;
+  HadDesktopIcon := DesktopIconExists();
+  if HadDesktopIcon then begin
+    WizardSelectTasks('desktopicon');
+    for I := 0 to WizardForm.TasksList.Items.Count - 1 do
+      if WizardForm.TasksList.ItemCaption[I] = ExpandConstant('{cm:CreateDesktopIcon}') then
+        WizardForm.TasksList.ItemCaption[I] := CustomMessage('KeepDesktopIcon');
+  end else
+    WizardSelectTasks('!desktopicon');
+  WizardForm.SelectTasksLabel.Caption := CustomMessage('UpdateTasksLabel');
 end;
 
 function UpdateReadyMemo(Space, NewLine, MemoUserInfoInfo, MemoDirInfo, MemoTypeInfo,
@@ -65,6 +143,14 @@ begin
     Result := FmtMessage(CustomMessage('UpdateLine'), ['?', '{#AppVersion}'])
   else
     Result := FmtMessage(CustomMessage('UpdateLine'), [InstalledVersion, '{#AppVersion}']);
-  Result := Result + NewLine + CustomMessage('UpdateFolder') + ' ' + WizardForm.PrevAppDir
-          + NewLine + NewLine + CustomMessage('UpdateReady');
+  Result := Result + NewLine + CustomMessage('UpdateFolder') + ' ' + WizardForm.PrevAppDir;
+  if not TasksPrepared then HadDesktopIcon := DesktopIconExists();
+  if WizardIsTaskSelected('desktopicon') then begin
+    if HadDesktopIcon then
+      Result := Result + NewLine + CustomMessage('MemoIconKeep')
+    else
+      Result := Result + NewLine + CustomMessage('MemoIconAdd');
+  end else if HadDesktopIcon then
+    Result := Result + NewLine + CustomMessage('MemoIconRemove');
+  Result := Result + NewLine + NewLine + CustomMessage('UpdateReady');
 end;

@@ -1,0 +1,89 @@
+name: Installer check
+
+# Compiles every Windows Setup (Python, Flutter, combo, and the "Design Alpha"
+# look) whenever the installer scripts change, BEFORE they reach main. The
+# Python Setups contain the real program, so the uploaded artifacts can be
+# installed and tried out. All scripts are first compiled with stand-in
+# program files, so a script error shows up within a minute.
+on:
+  pull_request:
+    paths:
+      - "packaging/**"
+      - ".github/workflows/installer-check.yml"
+  push:
+    branches: ["claude/**"]
+    paths:
+      - "packaging/**"
+      - ".github/workflows/installer-check.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compile:
+    runs-on: windows-latest
+    steps:
+      - name: Check out (SHA-256 repository)
+        shell: bash
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth 1 origin "$GITHUB_REF"
+          git checkout -q FETCH_HEAD
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Inno Setup 6.7.1 and PyInstaller
+        shell: pwsh
+        run: |
+          choco install innosetup --version=6.7.1 -y --force --no-progress
+          python -m pip install --upgrade pip pyinstaller cryptography
+
+      - name: Compile every Setup script with stand-in program files (fast check)
+        shell: pwsh
+        run: |
+          $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
+          New-Item -ItemType Directory -Force dist\SteamIdleAutomation, flutter_preview\build\windows\x64\runner\Release | Out-Null
+          Set-Content dist\SteamIdleAutomation\SteamIdleAutomation.exe "dummy"
+          Set-Content dist\installed.flag "1"
+          Set-Content flutter_preview\build\windows\x64\runner\Release\steam_idle_preview.exe "dummy"
+          $runs = @(
+            @("packaging\installer.iss"), @("/DDesignAlpha", "packaging\installer.iss"),
+            @("packaging\installer_flutter.iss"), @("/DDesignAlpha", "packaging\installer_flutter.iss"),
+            @("packaging\installer_combo.iss"))
+          $failed = 0
+          foreach ($r in $runs) {
+            & $iscc /Q "/DAppVersion=0.0.1" @r
+            if ($LASTEXITCODE) { Write-Host "::error::$($r -join ' ') failed"; $failed++ }
+          }
+          if ($failed) { throw "$failed Setup script(s) failed to compile" }
+          Remove-Item -Recurse -Force dist
+
+      - name: Build the Python program and its normal Setup
+        run: python packaging/build.py
+
+      - name: Design Alpha Setup with the real Python program
+        shell: pwsh
+        run: |
+          $ver = (Get-Content VERSION -Raw).Trim()
+          # build.py removes this marker after its own Setup; this Setup needs it too
+          Set-Content dist\installed.flag "installed"
+          & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" "/DAppVersion=$ver" /DDesignAlpha packaging\installer.iss
+          $code = $LASTEXITCODE
+          Remove-Item dist\installed.flag
+          if ($code) { throw "Python Design Alpha Setup failed" }
+          Get-ChildItem dist\*.exe | ForEach-Object { "{0}  {1:N1} MB" -f $_.Name, ($_.Length / 1MB) }
+
+      - name: Upload the Python Setups (real program) for testing
+        uses: actions/upload-artifact@v4
+        with:
+          name: python-setups
+          path: |
+            dist/*-Python-Tkinter-Setup.exe
+            dist/*-Python-Tkinter-Setup-Design-Alpha.exe
+          retention-days: 14

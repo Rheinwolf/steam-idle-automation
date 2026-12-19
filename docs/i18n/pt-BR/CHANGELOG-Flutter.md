@@ -4,6 +4,14 @@
 
 Os dois programas compartilham um mesmo número de versão e saem no mesmo release. Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [3.4.2] – 2026-12-19
+
+### Alterado – Setup mais esperto, visual novo opcional
+- **O programa em execução é fechado primeiro:** antes de instalar, o Setup do Windows verifica se o programa está rodando a partir da pasta de instalação e pergunta se deve fechá-lo. Primeiro ele fecha com suavidade (como clicar no X, para o idle parar de forma limpa) e à força se ainda estiver aberto após 6 segundos. Cópias Portable em outros lugares continuam rodando.
+- **Atalho da área de trabalho na atualização:** uma atualização agora mostra a caixa *Manter o atalho da área de trabalho*, marcada quando o atalho está na sua área de trabalho. Desmarque e o atalho é removido. O Setup combo faz o mesmo para os dois programas.
+- **Design Alpha:** um Setup extra `…-Setup-Design-Alpha.exe` com um novo visual escuro (imagem de fundo, página de boas-vindas, fade-in, animação durante a instalação). Ele instala exatamente o mesmo programa.
+- **Testes:** o teste a seco no Windows agora também verifica o fechamento e o atalho; 181 testes Flutter.
+
 ## [3.4.1] – 2026-12-19
 
 ### Alterado – Um motivo claro para cada título sem licença gratuita

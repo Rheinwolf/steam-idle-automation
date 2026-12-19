@@ -5,7 +5,8 @@ name: Release and package
 # (from CHANGELOG-Python.md and CHANGELOG-Flutter.md):
 # - Source ZIP + GHCR Docker package
 # - Windows x64: Portable .exe & Setup.exe per program, plus ONE combo
-#   Setup that installs/updates both programs (each in its own folder)
+#   Setup that installs/updates both programs (each in its own folder),
+#   plus a "Design Alpha" Setup per program (new look, same program)
 # - macOS Apple Silicon (ARM64): .dmg (.app bundle) & Portable .zip (same .app)
 # - Linux x86_64: Portable .AppImage, .tar.gz (+ install.sh) & amd64 .deb
 # - Linux ARM64:  Portable .AppImage, .tar.gz (+ install.sh) & arm64 .deb
@@ -107,6 +108,8 @@ jobs:
             echo
             echo "**🧩 Both at once (Windows):** [Combo Setup](${dl}-Combo-Setup.exe) – one Setup that installs or updates both programs, each with its own name, folder, shortcut and uninstaller. Untick the one you don't want."
             echo
+            echo "**✨ Design Alpha (Windows, test):** [Python Setup](${dl}-Python-Tkinter-Setup-Design-Alpha.exe) · [Flutter Setup](${dl}-Flutter-Dart-Setup-Design-Alpha.exe) – the same Setup in a new dark look (background picture, Welcome page, animation). Installs exactly the same program."
+            echo
             echo "## 🐍 Python/Tkinter"
             echo
             echo "**Downloads:** [Windows Setup](${dl}-Python-Tkinter-Setup.exe) · [Windows Portable](${dl}-Python-Tkinter-Portable.exe) · [macOS (Apple Silicon)](${dl}-Python-Tkinter-macos-arm64.dmg) · [macOS Portable](${dl}-Python-Tkinter-macos-arm64-Portable.zip) · [Linux x86_64](${dl}-Python-Tkinter-linux-x86_64.tar.gz) · [Linux x86_64 Portable](${dl}-Python-Tkinter-linux-x86_64-Portable.AppImage) · [Linux ARM64](${dl}-Python-Tkinter-linux-arm64.tar.gz) · [Linux ARM64 Portable](${dl}-Python-Tkinter-linux-arm64-Portable.AppImage)"
@@ -191,6 +194,17 @@ jobs:
       - name: Build and smoke-test Portable EXE and Windows Installer
         run: python packaging/build.py --smoke-test
 
+      - name: Design Alpha Setup (Inno Setup 6.7.1)
+        shell: pwsh
+        run: |
+          choco install innosetup --version=6.7.1 -y --force --no-progress
+          # build.py removes this marker after its own Setup; this Setup needs it too
+          Set-Content dist\installed.flag "installed"
+          & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" "/DAppVersion=${{ needs.release.outputs.version }}" /DDesignAlpha packaging\installer.iss
+          $code = $LASTEXITCODE
+          Remove-Item dist\installed.flag
+          if ($code) { throw "Design Alpha Setup failed" }
+
       - name: Upload Windows executables to release
         shell: bash
         env:
@@ -200,6 +214,7 @@ jobs:
           gh release upload "$tag" \
             "dist/SteamIdleAutomation-v${{ needs.release.outputs.version }}-Python-Tkinter-Portable.exe" \
             "dist/SteamIdleAutomation-v${{ needs.release.outputs.version }}-Python-Tkinter-Setup.exe" \
+            "dist/SteamIdleAutomation-v${{ needs.release.outputs.version }}-Python-Tkinter-Setup-Design-Alpha.exe" \
             --clobber
 
   build-flutter-windows:
@@ -255,6 +270,11 @@ jobs:
             $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
           }
           & $iscc "/DAppVersion=$ver" packaging\installer_flutter.iss
+          if ($LASTEXITCODE) { throw "Flutter Setup failed" }
+          # Design Alpha look (needs Inno Setup 6.7+)
+          choco install innosetup --version=6.7.1 -y --force --no-progress
+          & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" "/DAppVersion=$ver" /DDesignAlpha packaging\installer_flutter.iss
+          if ($LASTEXITCODE) { throw "Flutter Design Alpha Setup failed" }
 
       - name: Package Portable as ONE exe (PyInstaller one-file launcher)
         shell: pwsh
@@ -279,6 +299,7 @@ jobs:
             "dist/SteamIdleAutomation-v${{ needs.release.outputs.version }}-Flutter-Dart-Portable.zip" \
             "dist/SteamIdleAutomation-v${{ needs.release.outputs.version }}-Flutter-Dart-Portable.exe" \
             "dist/SteamIdleAutomation-v${{ needs.release.outputs.version }}-Flutter-Dart-Setup.exe" \
+            "dist/SteamIdleAutomation-v${{ needs.release.outputs.version }}-Flutter-Dart-Setup-Design-Alpha.exe" \
             --clobber
 
   build-combo-windows:

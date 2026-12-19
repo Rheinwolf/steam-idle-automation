@@ -92,3 +92,58 @@ class ComboInstallerTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SetupSmartsTest(unittest.TestCase):
+    """v3.4.2: running program is closed first, desktop shortcut is kept or
+    removed on update, optional "Design Alpha" look."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.combo = (PACK / "installer_combo.iss").read_text(encoding="utf-8")
+        cls.py = (PACK / "installer.iss").read_text(encoding="utf-8")
+        cls.fl = (PACK / "installer_flutter.iss").read_text(encoding="utf-8")
+        cls.update = (PACK / "update_mode.isi").read_text(encoding="utf-8")
+        cls.close = (PACK / "close_running.isi").read_text(encoding="utf-8")
+        cls.design = (PACK / "design.isi").read_text(encoding="utf-8")
+
+    def test_every_setup_checks_for_a_running_program(self):
+        self.assertIn('#include "close_running.isi"', self.update)
+        self.assertIn('#include "close_running.isi"', self.combo)
+        self.assertIn("<event('InitializeSetup')>", self.update)
+        self.assertIn("<event('PrepareToInstall')>", self.update)
+        self.assertIn("<event('InitializeSetup')>", self.combo)
+
+    def test_close_lists_cover_gui_and_workers(self):
+        self.assertEqual(define(self.py, "CloseExes"), define(self.py, "AppExeName"))
+        fl = define(self.fl, "CloseExes").split(",")
+        self.assertEqual(fl[0], define(self.fl, "AppExeName"))
+        self.assertIn("steam_worker.exe", fl)
+        for exe in ("{#PyExe}", "{#FlutterExe}", "steam_worker.exe"):
+            self.assertIn(exe, self.combo)
+
+    def test_close_is_polite_first_then_firm(self):
+        self.assertIn("SiaPoliteWaitMs", self.close)
+        self.assertIn("'/F '", self.close)
+        # only copies from the installed folder are closed
+        self.assertIn("ExecutablePath", self.close)
+
+    def test_desktop_shortcut_kept_or_removed_on_update(self):
+        self.assertIn('Name: "{autodesktop}\\{#ShortName}.lnk"; Tasks: not desktopicon', self.update)
+        self.assertNotIn("(PageID = wpSelectTasks)", self.update)
+        self.assertIn("KeepDesktopIcon", self.update)
+        self.assertIn('/MERGETASKS="!desktopicon"', self.combo)
+        for iss in (self.py, self.fl):
+            self.assertIn("#define ShortName", iss)
+
+    def test_design_alpha_is_optional_and_complete(self):
+        for iss in (self.py, self.fl):
+            self.assertIn('#include "design.isi"', iss)
+            self.assertIn("{#DesignSuffix}", iss)
+            self.assertNotIn("\nWizardStyle=", iss)
+        self.assertIn("#ifdef DesignAlpha", self.design)
+        self.assertIn("WizardStyle=modern\n", self.design)
+        for name in re.findall(r"installer_art\\([\w@]+\.png)", self.design):
+            self.assertTrue((PACK / "installer_art" / name).is_file(), name)
+        for i in range(24):
+            self.assertTrue((PACK / "installer_art" / f"spin{i:02d}.png").is_file())
