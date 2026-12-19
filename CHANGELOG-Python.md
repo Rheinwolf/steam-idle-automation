@@ -4,6 +4,14 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [3.3.1] – 2026-12-19
+
+### Fixed – Free Packages keep going after an internet outage
+- **No more false errors:** when the internet drops, packages are no longer marked as failed ("store page network error"). The program notices that Steam cannot be reached at all, shows "📡 No internet 0:12:34" and waits.
+- **Resumes by itself:** it checks every 10–60 seconds and continues with the same package as soon as the connection is back; the log says when it went and when it came back. An outage no longer counts as a Steam rejection, so it can neither fake a cooldown nor auto-skip good packages.
+- **Store scan:** an outage no longer uses up the scan's retry budget – the scan pauses and resumes where it stopped.
+- **Tests:** 10 new tests (`test_offline_resume.py`), 394 in total.
+
 ## [3.2.7] – 2026-12-19
 
 ### Added – Idle target "price per hour"

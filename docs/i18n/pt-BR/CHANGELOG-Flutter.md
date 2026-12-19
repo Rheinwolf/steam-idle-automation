@@ -4,6 +4,14 @@
 
 Os dois programas compartilham um mesmo número de versão e saem no mesmo release. Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [3.3.1] – 2026-12-19
+
+### Corrigido – Free Packages continua após uma queda de internet
+- **Sem erros falsos:** quando a internet cai, os pacotes não são mais marcados como falha ("store page network error"). O programa percebe que a Steam está inacessível, mostra "📡 Sem internet 0:12:34" e espera.
+- **Retoma sozinho:** verifica a cada 10–60 segundos e continua com o mesmo pacote assim que a conexão volta; o log informa quando ela caiu e quando voltou. Uma queda não conta mais como recusa da Steam, então não pode simular um cooldown nem pular pacotes bons.
+- **Antes**, uma queda marcava o pacote como "pulado – Netzwerkfehler" e ele não era tentado de novo naquela execução.
+- **Testes:** 2 testes novos (`offline_resume_test.dart`), 159 no total.
+
 ## [3.2.7] – 2026-12-19
 
 ### Adicionado – Meta de idle "preço por hora"

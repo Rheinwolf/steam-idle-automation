@@ -44,8 +44,8 @@ from .store_userdata import (PRE_BASE_GAME, PRE_UNAVAILABLE, AppDetailsCache, Us
 from .eta import (CONF_EXACT, EtaEstimate, EtaStats, FreeInflow, estimate_achievements_eta, estimate_free_eta,
                   estimate_playtime_eta, estimate_scan_eta, format_eta_duration, format_eta_finish,
                   load_eta_stats, save_eta_stats)
-from .freepackages import (CLAIM_AUTH_ERROR, CLAIM_CHECKING, CLAIM_CLAIMING, CLAIM_ERROR, CLAIM_OK,
-                           CLAIM_OWNED, CLAIM_RATE_LIMITED, CLAIM_SKIPPED, DEFAULT_BATCH_SIZE,
+from .freepackages import (CLAIM_AUTH_ERROR, CLAIM_CHECKING, CLAIM_CLAIMING, CLAIM_ERROR, CLAIM_OFFLINE,
+                           CLAIM_OK, CLAIM_OWNED, CLAIM_RATE_LIMITED, CLAIM_SKIPPED, DEFAULT_BATCH_SIZE,
                            DEFAULT_COOLDOWN_MINUTES, DEFAULT_COOLDOWN_PROBE_SECONDS, DEFAULT_MAX_ITEM_REJECTIONS,
                            DEFAULT_REQUEST_DELAY, SKIP_CAT_BASE_GAME, SKIP_CAT_MANUAL, SKIP_CAT_NO_FREE_SUB,
                            SKIP_CAT_OTHER, SKIP_CAT_OWNED, SKIP_CAT_REJECTED, SORT_MOST_ACHIEVEMENTS,
@@ -58,7 +58,8 @@ from .freepackages import (CLAIM_AUTH_ERROR, CLAIM_CHECKING, CLAIM_CLAIMING, CLA
                            collect_store_candidates, filter_cache_key, load_claimed, load_free_cache,
                            parse_subid_import, preset_filter, probe_cooldown_ready, resolve_free_subid,
                            save_claimed, save_free_cache, search_free_store_page, sort_free_items,
-                           stream_all_store_packages, verify_session)
+                           stream_all_store_packages, verify_session, internet_available,
+                           wait_for_internet)
 from .i18n import LANGUAGE_NAMES, Translator
 from .library import (KIND_FREE, Game, LibraryError, apply_achievement_progress, fetch_achievement_progress,
                       fetch_library, find_steam_folder, read_owned_package_ids, read_packageinfo)
@@ -2722,7 +2723,7 @@ class App:
     @staticmethod
     def _remote_free_state(code: str) -> str:
         return {"waiting": "waiting", CLAIM_CHECKING: "claiming", CLAIM_CLAIMING: "claiming", CLAIM_OK: "claimed",
-                CLAIM_OWNED: "claimed", CLAIM_RATE_LIMITED: "cooldown"}.get(code, "skipped")
+                CLAIM_OWNED: "claimed", CLAIM_RATE_LIMITED: "cooldown", CLAIM_OFFLINE: "waiting"}.get(code, "skipped")
 
     def remote_list(self, list_name: str, flt: str, query: str, offset: int, limit: int) -> dict:
         q = (query or "").strip().lower()
@@ -4674,6 +4675,7 @@ class App:
             CLAIM_AUTH_ERROR: (t("free_row_error"), ("warn",)),
             CLAIM_SKIPPED: (t("free_row_skipped"), ("muted",)),
             CLAIM_ERROR: (t("free_row_error"), ("warn",)),
+            CLAIM_OFFLINE: (t("free_row_offline"), ("warn",)),
         }
         return mapping.get(status_code, (status_code, ()))
 
@@ -6122,6 +6124,9 @@ class App:
                     elif status == CLAIM_RATE_LIMITED:
                         lines.append(t("free_watch_window_full"))
                         break
+                    elif status == CLAIM_OFFLINE:
+                        lines.append(t("free_watch_offline"))
+                        break
                     elif status == CLAIM_AUTH_ERROR:
                         lines.append(t("free_auth_failed"))
                         break
@@ -6423,6 +6428,14 @@ class App:
             clock = format_clock(remaining_sec)
             if kind == "rate_limit":
                 msg = self.t("free_scan_rate_limit", loaded=f"{loaded:,}", total=f"{total:,}", clock=clock)
+            elif kind == "offline":
+                msg = self.t("free_scan_offline", loaded=f"{loaded:,}", total=f"{total:,}", clock=clock)
+                if last_logged_wait[0] != "offline":
+                    last_logged_wait[:] = ["offline", attempt]
+                    self.log(msg)
+                if not self.pipeline_active:
+                    self.events.put(("call", lambda m=msg: self.free_status_var.set(m)))
+                return
             else:
                 msg = self.t("free_scan_retry", attempt=attempt, loaded=f"{loaded:,}", total=f"{total:,}", clock=clock)
             if last_logged_wait != [kind, attempt]:
@@ -6448,6 +6461,7 @@ class App:
                     stop_event=self._free_scan_stop,
                     on_page=on_page,
                     on_wait=on_wait,
+                    connectivity_fn=internet_available,
                 )
             except Exception as exc:
                 err_msg = str(exc) or type(exc).__name__
@@ -6657,6 +6671,28 @@ class App:
                     self.status.set(status_line)
             ui(_apply)
 
+        offline_state = {"since": None, "logged": False}
+
+        def on_offline(is_offline: bool, secs: float, announce: bool = True) -> None:
+            """Live "no internet" display for the claimer: phase card, status line and two log lines."""
+            if is_offline:
+                if offline_state["since"] is None:
+                    offline_state["since"] = time.monotonic() - max(0.0, secs)
+                if not offline_state["logged"]:
+                    offline_state["logged"] = True
+                    self.log(t("free_offline_log"))
+                elapsed = time.monotonic() - offline_state["since"]
+                clock = format_clock(elapsed)
+                set_phase(t("free_phase_offline", clock=clock), t("free_offline_banner", clock=clock))
+                return
+            started = offline_state["since"]
+            offline_state["since"] = None
+            offline_state["logged"] = False
+            if started is not None:
+                self.log(t("free_online_again", clock=format_clock(time.monotonic() - started)))
+            if announce:
+                set_phase(t("free_phase_claim", done=self._free_session_claimed))
+
         def run_scheduler_stage(sched: Scheduler, stage: str) -> None:
             """Attach a pipeline-owned scheduler without colliding with manually-started runners."""
             attached = threading.Event()
@@ -6799,6 +6835,17 @@ class App:
             if s.pipeline_claim:
                 set_phase(t("free_verify_checking"), t("free_verify_checking"))
                 ok_sess, sess_info = verify_session(session) if session.is_configured else (False, "missing")
+                # No internet (e.g. the router restarts): wait for it instead of calling the login dead.
+                while (not ok_sess and session.is_configured and not stop.is_set()
+                       and not internet_available()):
+                    on_offline(True, 0.0)
+                    if wait_for_internet(stop, on_tick=lambda secs: on_offline(True, secs)) < 0:
+                        break
+                    on_offline(False, 0.0, announce=False)
+                    set_phase(t("free_verify_checking"), t("free_verify_checking"))
+                    ok_sess, sess_info = verify_session(session)
+                if stop.is_set():
+                    return
                 if not ok_sess and try_auto_renew_session():
                     ok_sess, sess_info = verify_session(session)
                 if not ok_sess:
@@ -6878,7 +6925,7 @@ class App:
                         self.log(t("free_restarting_from_front"))
                         with self._free_lock:
                             for k, (st_c, _d) in list(self._free_item_states.items()):
-                                if st_c in (CLAIM_RATE_LIMITED, CLAIM_ERROR, CLAIM_CHECKING, CLAIM_CLAIMING):
+                                if st_c in (CLAIM_RATE_LIMITED, CLAIM_ERROR, CLAIM_OFFLINE, CLAIM_CHECKING, CLAIM_CLAIMING):
                                     self._free_item_states.pop(k, None)
                         self._schedule_free_table_render(force=True)
                         restarted_after_cooldown = False
@@ -6963,6 +7010,7 @@ class App:
                             window_limit=s.free_window_limit,
                             window_minutes=s.free_window_minutes,
                             precheck=self._make_free_precheck(session, owned_apps),
+                            on_offline=on_offline,
                         )
                     else:
                         stats = BatchClaimStats()
@@ -7188,6 +7236,18 @@ class App:
                         if outcome == "exhausted":
                             exhausted = True
                             break
+                        if outcome == "offline":
+                            # No internet during the cooldown: keep counting down, just say so.
+                            if offline_state["since"] is None:
+                                offline_state["since"] = time.monotonic()
+                            if not offline_state["logged"]:
+                                offline_state["logged"] = True
+                                self.log(t("free_offline_cooldown_log"))
+                            cooldown_reason = t("free_offline_short")
+                            next_probe_at = time.monotonic() + probe_interval
+                            continue
+                        if offline_state["since"] is not None:
+                            on_offline(False, 0.0, announce=False)
                         # If a random background probe from deep in the catalog failed during cooldown,
                         # immediately return it to its original rank instead of pinning it at the top!
                         if p_item is not None and p_item.key not in top_rejected_keys:

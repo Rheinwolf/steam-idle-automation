@@ -4,6 +4,14 @@
 
 Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [3.3.1] – 2026-12-19
+
+### Naprawiono – Free Packages działa dalej po awarii internetu
+- **Koniec fałszywych błędów:** gdy znika internet, pakiety nie są już oznaczane jako nieudane („store page network error”). Program wykrywa, że Steam jest nieosiągalny, pokazuje „📡 Brak internetu 0:12:34” i czeka.
+- **Wznawia sam:** sprawdza co 10–60 sekund i kontynuuje ten sam pakiet, gdy tylko połączenie wróci; dziennik podaje, kiedy zniknęło i kiedy wróciło. Awaria nie liczy się już jako odmowa Steam, więc nie może udawać cooldownu ani pomijać dobrych pakietów.
+- **Skan sklepu:** awaria nie zużywa już prób ponowienia skanu – skan się wstrzymuje i wznawia w tym samym miejscu.
+- **Testy:** 10 nowych testów (`test_offline_resume.py`), łącznie 394.
+
 ## [3.2.7] – 2026-12-19
 
 ### Dodano – Cel idlowania „cena za godzinę”

@@ -798,4 +798,12 @@ const Map<String, String> enTexts = {
   'Übernehmen': 'Apply',
   'Preise jetzt neu laden': 'Reload prices now',
   'Schlüssel holen…': 'Get key…',
+  // v3.2.x: internet outage during Free Packages
+  '📡 Kein Internet – wird automatisch erneut versucht': '📡 No internet – will be retried automatically',
+  'Free Packages: 📡 Internetverbindung weg – warte. Das aktuelle Paket wird automatisch erneut versucht, sobald die Verbindung zurück ist.': 'Free Packages: 📡 Internet connection lost – waiting. The current package is retried automatically as soon as the connection is back.',
+  '📡 Kein Internet – Free Packages warten und machen automatisch weiter.': '📡 No internet – Free Packages wait and continue automatically.',
+  '📡 Seit {0} keine Internetverbindung – warte und mache automatisch weiter, sobald sie zurück ist (nichts wird als Fehler abgehakt)': '📡 No internet connection for {0} – waiting and continuing automatically as soon as it is back (nothing is marked as failed)',
+  'Free Packages: 📶 Internet ist zurück (war {0} weg) – mache weiter.': 'Free Packages: 📶 Internet is back (offline for {0}) – continuing.',
+  '📶 Internet ist zurück – Free Packages machen weiter.': '📶 Internet is back – Free Packages continue.',
+  'Netzwerkfehler bei diesem Paket – „Abgelehnte erneut versuchen“ holt es zurück': 'Network error for this package – "Retry rejected" brings it back',
 };
