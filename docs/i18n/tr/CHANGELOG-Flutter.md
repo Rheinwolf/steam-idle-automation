@@ -9,6 +9,14 @@
 ### Değiştirildi – Design Alpha: dönen animasyon yerine kopyalanan dosyaların listesi
 - **Design Alpha Setup – canlı dosya listesi:** Design Alpha Setup kurulum sayfasında artık az önce kopyaladığı her dosyayı, kendiliğinden kayan bir listede sayaçla (*123 dosya kopyalandı*) gösterir. Dönen kuyruklu yıldız kaldırıldı. Normal Setup değişmedi.
 
+## [3.4.3] – 2026-12-19
+
+### Düzeltildi – Erken Erişim tanınmıyordu, yanlış bekleme süresi
+- **Erken Erişim artık tanınıyor:** 3.4.1, Idle Medieval Tavern için hâlâ "ücretsiz SubID yok" yazıyordu. Nedeni: her Steam mağaza sayfasında, sayfada hiç satın alma kutusu olmasa bile satın alma kutusundan bahseden bir stil kuralı var ve kontrol bunu bir kutu sanıyordu. Artık yalnızca gerçek bir satın alma kutusu sayılır; liste *satın alma seçeneği olmayan Erken Erişim – artık yeni oyunculara satılmıyor* der. `/api/appdetails` bir uygulama hakkında bir şey bilmiyorsa (mağazadan kaldırılan oyunlar), "hesabın için mağaza sayfası yok" yerine mağaza sayfasının kendisi de okunur.
+- **Kapalı oyun testleri:** Gridiron, NightSpawn ve benzeri sayfalar yalnızca *Erişim iste* sunar – liste artık *kapalı oyun testi – yalnızca mağaza sayfasındaki "Erişim iste" ile* der.
+- **Limite sayacımız değil Steam karar verir:** kendi sayacımız (90 dakikada yaklaşık 30) Steam'in limitini yalnızca tahmin eder; elle ekleme ve diğer uygulama onu öne geçirebilir (elle ekleme hâlâ çalışırken 32/30 gösteriyordu). "Dolu" dediğinde bir sonraki paket yine de denenir: Steam kabul ederse, limiti kendisi bildirene kadar bundan sonra Steam karar verir – bekleme süresi ancak o zaman başlar.
+- **Testler:** toplam 182.
+
 ## [3.4.2] – 2026-12-19
 
 ### Değiştirildi – Daha akıllı Setup, isteğe bağlı yeni görünüm

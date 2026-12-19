@@ -46,6 +46,12 @@ Das Programm fragt Steam, was du schon besitzt, was auf Wunsch- und Ignorierlist
 - **Klare Gründe statt „keine freie SubID“:** Bietet eine Store-Seite nichts zum Hinzufügen, sagt die Liste jetzt warum: *kostet Geld (17,49€, -75%)* bei Spielen, die nur reduziert sind oder ein Gratis-Wochenende haben, *Early Access ohne Kaufoption – wird nicht mehr an neue Spieler verkauft*, *aus dem Verkauf genommen*, *noch nicht erschienen (demnächst)*, *nur über den Steam-Client spielbar* oder *keine Kaufoption auf der Store-Seite – entfernt oder in deiner Region nicht verkauft*. Bezahltitel landen in der Gruppe *kostet Geld* und werden nach einer Woche neu geprüft.
 - Schon früher übersprungene Einträge behalten ihren alten Text, bis du *Übersprungene erneut versuchen* nutzt.
 
+**Early Access, geschlossene Playtests, Steam entscheidet über das Limit (3.4.3):**
+
+- **Early Access wird jetzt erkannt:** 3.4.1 schrieb bei Idle Medieval Tavern noch „no free SubID“. Der Grund: Jede Steam-Store-Seite enthält eine Stilregel, die den Kaufkasten erwähnt – auch wenn die Seite gar keinen Kaufkasten hat –, und die Prüfung hielt das für einen. Jetzt zählt nur ein echter Kaufkasten, die Liste sagt also *Early Access ohne Kaufoption – wird nicht mehr an neue Spieler verkauft*. Weiß `/api/appdetails` nichts über eine App (aus dem Store genommene Spiele), wird zusätzlich die Store-Seite selbst gelesen statt „keine Store-Seite für dein Konto“.
+- **Geschlossene Playtests:** Gridiron, NightSpawn und ähnliche Seiten bieten nur *Zugang anfordern* – die Liste sagt jetzt *geschlossener Playtest – nur über „Zugang anfordern“ auf der Store-Seite*.
+- **Steam entscheidet über das Limit, nicht unser Zähler:** Der eigene Zähler (etwa 30 pro 90 Minuten) schätzt Steams Limit nur; manuelles Hinzufügen und die andere App können ihn vorauslaufen lassen (er zeigte 32/30, während Hinzufügen von Hand noch klappte). Sagt er „voll“, wird das nächste Paket trotzdem versucht: Nimmt Steam es an, entscheidet ab dann Steam, bis es selbst das Limit meldet – erst dann beginnt der Cooldown.
+
 ## Steams Grenze
 
 Steam erlaubt etwa **30 Aktivierungen pro 90 Minuten** (gleitendes Fenster). Das Programm zählt selbst mit (`free_window_limit` / `free_window_minutes`, einstellbar) und wartet in der Pause (Standard 91 Minuten), statt Steam zu bombardieren.

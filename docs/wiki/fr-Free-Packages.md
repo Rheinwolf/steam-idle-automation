@@ -46,6 +46,12 @@ Le programme demande à Steam ce que vous possédez déjà, ce qui est dans votr
 - **Des raisons claires au lieu de « pas de SubID gratuit » :** quand une page du magasin n'offre rien à ajouter, la liste dit maintenant pourquoi : *payant (17,49€, -75%)* pour les jeux seulement en promo ou en week-end gratuit, *Accès anticipé sans option d'achat – n'est plus vendu aux nouveaux joueurs*, *retiré de la vente*, *pas encore sorti (bientôt disponible)*, *free-to-play uniquement via le client Steam* ou *pas d'option d'achat sur la page – retiré ou non vendu dans ta région*. Les titres payants vont dans le groupe *payant* et sont revérifiés après une semaine.
 - Les entrées ignorées auparavant gardent leur ancien texte jusqu'à ce que tu utilises *Réessayer les ignorés*.
 
+**Accès anticipé, playtests fermés, Steam décide de la limite (3.4.3) :**
+
+- **L'accès anticipé est reconnu :** la 3.4.1 écrivait encore « pas de SubID gratuit » pour Idle Medieval Tavern. La raison : chaque page du magasin Steam contient une règle de style qui mentionne la zone d'achat, même quand la page n'en a pas, et la vérification la prenait pour une. Seule une vraie zone d'achat compte désormais, la liste affiche donc *Accès anticipé sans option d'achat – n'est plus vendu aux nouveaux joueurs*. Quand `/api/appdetails` ne sait rien d'une app (jeux retirés), la page du magasin elle-même est lue au lieu de « pas de page magasin pour ton compte ».
+- **Playtests fermés :** Gridiron, NightSpawn et pages similaires ne proposent que *Demander l'accès* – la liste affiche maintenant *playtest fermé – uniquement via « Demander l'accès » sur la page du magasin*.
+- **Steam décide de la limite, pas notre compteur :** notre compteur (environ 30 par 90 minutes) ne fait qu'estimer la limite de Steam ; les ajouts manuels et l'autre app peuvent le faire avancer trop vite (il affichait 32/30 alors que l'ajout manuel marchait encore). Quand il dit « plein », le paquet suivant est quand même essayé : si Steam l'accepte, c'est Steam qui décide ensuite jusqu'à ce qu'il signale lui-même la limite – seulement alors le cooldown commence.
+
 ## La limite de Steam
 
 Steam autorise environ **30 activations par 90 minutes** (fenêtre glissante). Le programme les compte lui-même (`free_window_limit` / `free_window_minutes`, réglables) et attend pendant la pause (91 minutes par défaut) au lieu de bombarder Steam.

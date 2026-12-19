@@ -9,6 +9,14 @@ Both programs share one version number and come in the same release. A version t
 ### Changed – Design Alpha: list of copied files instead of the spinner
 - **Design Alpha Setup – live file list:** on the Installing page the Design Alpha Setup now shows every file it has just copied, in a list that scrolls along, with a counter (*123 files copied*). The circling comet is gone. The normal Setup is unchanged.
 
+## [3.4.3] – 2026-12-19
+
+### Fixed – Early Access was not recognised, a wrong cooldown
+- **Early Access is recognised now:** 3.4.1 still wrote "no free SubID" for Idle Medieval Tavern. The reason: every Steam store page carries a style rule that mentions the buy box, even when the page has no buy box at all, and the check took it for one. Only a real buy box counts now, so the list says *Early Access without a buy option – no longer sold to new players*. When `/api/appdetails` knows nothing about an app (delisted games), the store page itself is read too instead of "no store page for your account".
+- **Closed playtests:** Gridiron, NightSpawn and similar pages only offer *Request access* – the list now says *closed playtest – only via "Request access" on the store page*.
+- **Steam decides about the limit, not our counter:** the own counter (about 30 per 90 minutes) only guesses Steam's limit; manual adds and the other app can make it run ahead (it showed 32/30 while adding by hand still worked). When it says "full", the next package is tried anyway: if Steam accepts it, Steam decides from then on until it reports the limit itself; only then the cooldown starts.
+- **Tests:** 182 in total.
+
 ## [3.4.2] – 2026-12-19
 
 ### Changed – Smarter Setup, optional new look

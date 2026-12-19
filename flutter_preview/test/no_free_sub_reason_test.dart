@@ -29,4 +29,15 @@ void main() {
     expect(why('<div>nothing</div>'), contains('Keine Kaufoption'));
     expect(why(''), FreePackagesService.noFreeSubText);
   });
+
+  test('3.4.3: CSS that names the buy box is not a buy box; closed playtest', () {
+    final ea = why('<div class="early_access_header">Early Access Game</div>'
+        '<div id="game_area_purchase" class="game_area_purchase"><style>'
+        '.game_area_purchase_game_dropdown_right_panel .btn_addtocart { float: none; }</style></div>');
+    expect(ea, contains('Early Access ohne Kaufoption'));
+    final pt = why('<div class="game_area_purchase_game"><h1>Join the GridIron Playtest</h1>'
+        '<p class="game_pt_note">Request access …</p><span>Request Access</span></div>');
+    expect(pt, contains('Playtest'));
+    expect(FreePackagesService.skipCategory(pt), 'no_free_sub');
+  });
 }

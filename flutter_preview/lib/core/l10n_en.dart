@@ -421,12 +421,16 @@ const Map<String, String> enTexts = {
   'HTTP 429 (Store-Rate-Limit)': 'HTTP 429 (store rate limit)',
   'Bereits in Steam-Bibliothek': 'Already in Steam library',
   'Kein kostenloser SubID auf Store-Seite': 'No free SubID on the store page',
+  // 3.4.3 – Steam overrules the own activation counter
+  'Free Packages: eigener Zähler sagt {0}/{1} in {2} Min. – frage Steam mit {3}, bevor gewartet wird.': 'Free Packages: own counter says {0}/{1} in {2} min – asking Steam with {3} before waiting.',
+  'Free Packages: Steam hat es angenommen, obwohl unser Zähler voll war – Steam entscheidet, bis es selbst das Limit meldet.': 'Free Packages: Steam accepted it although our counter was full – Steam decides until it reports the limit itself.',
   // 3.4.1 – a clear reason for every store page without a free licence
   'Kostet Geld ({0}) – gerade nicht gratis, nichts hinzuzufügen': 'Costs money ({0}) – not free right now, nothing to add',
   'Nur über den Steam-Client spielbar („Spiel spielen“) – keine freie SubID im Web': 'Free to play only through the Steam client ("Play Game") – no free SubID to add on the web',
   'Noch nicht erschienen (demnächst) – noch keine freie SubID': 'Not released yet (coming soon) – no free SubID to add yet',
   'Aus dem Verkauf genommen – keine Kaufoption auf der Store-Seite (keine freie SubID)': 'Removed from sale – the store page has no buy option (no free SubID)',
   'Early Access ohne Kaufoption – wird nicht mehr an neue Spieler verkauft (keine freie SubID)': 'Early Access without a buy option – no longer sold to new players (no free SubID)',
+  'Geschlossener Playtest – nur über „Zugang anfordern“ auf der Store-Seite, der Entwickler lässt Spieler rein (keine freie SubID)': 'Closed playtest – only via "Request access" on the store page, the developer lets players in (no free SubID)',
   'Keine Kaufoption auf der Store-Seite – entfernt oder in deiner Region nicht verkauft (keine freie SubID)': 'No buy option on the store page – delisted or not sold in your region (no free SubID)',
   'Fehlende SubID': 'Missing SubID',
   'Steam-Web-Session abgelaufen': 'Steam web session expired',
