@@ -4,6 +4,12 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [3.3.9] – 2026-12-19
+
+### Değişti – Korumalı başarımları yeniden dene
+- **Düğme taşındı:** *Korumalıları yeniden dene* artık Başarımlar sekmelerinin arasında ayrı bir sekme gibi durmuyor. Yalnızca *Kontrol edildi – korumalı* sekmesinde, biraz aralıklı ve sayısız görünür: *🔁 Yeniden dene ▾* içinde *Tüm korumalı oyunlar (n)* olan bir menü açar. Tek bir oyun sağ tık › *Başarım listesine geri al* ile *Açık*'a geri döner.
+- **Testler:** toplam 178.
+
 ## [3.3.8] – 2026-12-19
 
 ### Değişti – Free Packages önbelleği okunabilir

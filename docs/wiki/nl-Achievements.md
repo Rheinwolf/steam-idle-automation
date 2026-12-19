@@ -23,7 +23,7 @@
 
 Tabbladen **Alle / Open / Klaar / Gecontroleerd / Overgeslagen**. *Gecontroleerd* zijn games waar niets ontgrendeld kon worden (bijv. door de server beschermde prestaties).
 
-- **Beschermde opnieuw proberen:** de Prestaties-tabbladen hebben een nieuwe knop *🔁 Beschermde opnieuw proberen (n)*, net als *Overgeslagen opnieuw proberen* bij Free Packages. Hij stuurt elke titel uit *Gecontroleerd – beschermd* terug naar *Open*, en de volgende Prestaties-ronde controleert hem opnieuw tegen de huidige lijst van Steam. Prestaties die Steam als beschermd markeert (alleen de server) kan nog steeds geen enkele tool vrijspelen – opnieuw proberen helpt als een spel is bijgewerkt of er eerder iets misging. (3.3.7)
+- **Beschermde opnieuw proberen:** de Prestaties-tabbladen hebben een nieuwe knop *🔁 Beschermde opnieuw proberen (n)*, net als *Overgeslagen opnieuw proberen* bij Free Packages. Hij stuurt elke titel uit *Gecontroleerd – beschermd* terug naar *Open*, en de volgende Prestaties-ronde controleert hem opnieuw tegen de huidige lijst van Steam. Prestaties die Steam als beschermd markeert (alleen de server) kan nog steeds geen enkele tool vrijspelen – opnieuw proberen helpt als een spel is bijgewerkt of er eerder iets misging. (3.3.7) Sinds 3.3.9 verschijnt de knop *🔁 Opnieuw proberen ▾* alleen op het tabblad *Gecontroleerd – beschermd*, met ruimte en zonder getal; het menu biedt alle beschermde titels, één titel gaat via rechtsklik.
 
 ## Beschermde prestaties
 

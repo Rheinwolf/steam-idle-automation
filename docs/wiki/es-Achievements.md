@@ -23,7 +23,7 @@
 
 Pestañas **Todos / Abiertos / Terminados / Revisados / Omitidos**. *Revisados* son juegos donde no se pudo desbloquear nada (p. ej. logros protegidos por servidor).
 
-- **Reintentar protegidos:** las pestañas de Logros tienen un botón nuevo *🔁 Reintentar protegidos (n)*, como *Reintentar omitidos* en Free Packages. Devuelve cada título de *Revisado – protegido* a *Abiertos*, y la siguiente pasada de Logros lo revisa otra vez con la lista actual de Steam. Los logros que Steam marca como protegidos (solo servidor) siguen sin poder desbloquearse con ninguna herramienta – reintentar ayuda si un juego se actualizó o algo falló antes. (3.3.7)
+- **Reintentar protegidos:** las pestañas de Logros tienen un botón nuevo *🔁 Reintentar protegidos (n)*, como *Reintentar omitidos* en Free Packages. Devuelve cada título de *Revisado – protegido* a *Abiertos*, y la siguiente pasada de Logros lo revisa otra vez con la lista actual de Steam. Los logros que Steam marca como protegidos (solo servidor) siguen sin poder desbloquearse con ninguna herramienta – reintentar ayuda si un juego se actualizó o algo falló antes. (3.3.7) Desde 3.3.9 el botón *🔁 Reintentar ▾* solo aparece en la pestaña *Revisado – protegido*, separado y sin número; su menú ofrece todos los títulos protegidos, y un solo título se reintenta con clic derecho.
 
 ## Logros protegidos
 

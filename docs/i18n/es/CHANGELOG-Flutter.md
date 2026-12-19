@@ -4,6 +4,12 @@
 
 Ambos programas comparten un mismo número de versión y se publican juntos. Una versión que falta aquí no contiene cambios en este programa.
 
+## [3.3.9] – 2026-12-19
+
+### Cambiado – Reintentar logros protegidos
+- **Botón movido:** *Reintentar protegidos* ya no está entre las pestañas de Logros como si fuera otra pestaña. Solo aparece en la pestaña *Revisado – protegido*, separado y sin número: *🔁 Reintentar ▾* abre un menú con *Todos los títulos protegidos (n)*. Un solo título vuelve a *Abiertos* con clic derecho › *Volver a la lista de logros*.
+- **Pruebas:** 178 en total.
+
 ## [3.3.8] – 2026-12-19
 
 ### Cambiado – La caché de Free Packages es legible

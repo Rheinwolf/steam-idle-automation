@@ -4,6 +4,12 @@
 
 Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [3.3.9] – 2026-12-19
+
+### Zmieniono – Ponów chronione osiągnięcia
+- **Przycisk przeniesiony:** *Ponów chronione* nie stoi już między kartami Osiągnięć jak dodatkowa karta. Pojawia się tylko na karcie *Sprawdzone – chronione*, z odstępem i bez liczby: *🔁 Ponów ▾* otwiera menu z *Wszystkie chronione tytuły (n)*. Pojedynczy tytuł wraca do *Otwarte* przez prawy klik › *Z powrotem na listę osiągnięć*.
+- **Testy:** łącznie 178.
+
 ## [3.3.8] – 2026-12-19
 
 ### Zmieniono – Pamięć podręczna Free Packages jest czytelna

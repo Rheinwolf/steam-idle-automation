@@ -4,6 +4,12 @@
 
 Os dois programas compartilham um mesmo número de versão e saem no mesmo release. Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [3.3.9] – 2026-12-19
+
+### Alterado – Tentar de novo conquistas protegidas
+- **Botão mudou de lugar:** *Tentar protegidas de novo* não fica mais entre as abas de Conquistas como se fosse outra aba. Ele só aparece na aba *Verificado – protegido*, afastado e sem número: *🔁 Tentar de novo ▾* abre um menu com *Todos os títulos protegidos (n)*. Um único título volta para *Abertos* com clique direito › *🔁 Tentar de novo este título protegido*.
+- **Testes:** 4 testes novos (`test_retry_protected_menu.py`), 469 no total.
+
 ## [3.3.8] – 2026-12-19
 
 ### Alterado – O cache dos Free Packages é legível
