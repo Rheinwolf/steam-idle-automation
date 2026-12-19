@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Iterable, Mapping, Optional
 
 from .config import Settings
@@ -69,6 +69,27 @@ def count_achievement_tabs(rows: Iterable["Row"]) -> dict[str, int]:
         counts[ACH_TAB_ALL] += 1
         counts[achievement_tab_of(row.state)] += 1
     return counts
+
+
+def checked_appids(rows: Iterable["Row"]) -> list[int]:
+    """AppIDs of the "Checked – protected" tab: every reachable achievement is done, the rest is protected."""
+    return [r.appid for r in rows if r.state == ROW_CHECKED]
+
+
+def without_protected(games: Optional[list[Game]], appids: Iterable[int]) -> Optional[list[Game]]:
+    """Copy of ``games`` where the given titles count no protected achievements.
+
+    Used by "Retry protected": such a title is no longer "reachable done", so it
+    shows as open again and the Achievements run picks it up and re-checks it
+    against Steam's current schema. Steam re-reports the real number on that run.
+    """
+    if games is None:
+        return None
+    wanted = set(appids)
+    if not wanted:
+        return games
+    return [replace(g, achievements_protected=0) if g.appid in wanted and g.achievements_protected else g
+            for g in games]
 
 
 def filter_achievement_tab(rows: list["Row"], tab: str) -> list["Row"]:

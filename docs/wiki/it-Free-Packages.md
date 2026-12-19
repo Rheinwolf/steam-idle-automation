@@ -31,6 +31,11 @@ Il programma chiede a Steam cosa possiedi già, cosa c'è in lista desideri e ig
 - **Niente più tentativi su giochi a pagamento:** la ricerca «gratis» di Steam elenca anche giochi in weekend gratuito o prova (es. *Battlefield 6* a 17,49 €). Ora vengono saltati come *A pagamento* prima ancora di cercare una licenza.
 - **Pulsante Riprova sistemato:** *Riprova saltati ▾* apre un menu: tutti i pacchetti saltati (tranne quelli già posseduti e saltati a mano) o un tipo di motivo, ciascuno con il numero. Prima riprendeva solo i «rifiutati» e sembrava non fare nulla. Gli «a pagamento» vengono ricontrollati dopo una settimana.
 
+**Riprova obiettivi protetti, vero ricaricamento dei Free Packages, evidenziazione (3.3.7):**
+
+- **🔄 Ricarica riparte davvero da zero:** una piccola finestra chiede cosa cancellare: cache di ricerca (elenco, totale, numero di obiettivi), cache dei dettagli app (prezzi, giochi base), saltati automatici (a pagamento, gioco base mancante, nessun pacchetto gratis …) e, se vuoi, i tuoi saltati manuali. La scelta viene ricordata. I titoli già aggiunti restano sempre. I contatori ripartono da 0 e crescono di nuovo mentre si scorre tutto lo Store. *⚡ Carica TUTTO* invece tiene tutto e continua solo da dove si era fermata l'ultima ricerca.
+- **L'evidenziazione sparisce:** un clic fuori da un elenco (sopra, su un pulsante, in un altro elenco) o su una parte vuota dell'elenco ora toglie la riga evidenziata. Scegliere una voce dal menu del tasto destro la mantiene.
+
 ## Il limite di Steam
 
 Steam consente circa **30 attivazioni ogni 90 minuti** (finestra mobile). Il programma le conta da sé (`free_window_limit` / `free_window_minutes`, regolabili) e attende durante la pausa (91 minuti predefiniti) invece di bombardare Steam.

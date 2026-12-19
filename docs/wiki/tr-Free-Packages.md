@@ -31,6 +31,11 @@ Program Steam'e neye zaten sahip olduğunuzu, istek ve yok sayma listenizde ne o
 - **Ücretli oyunlar artık denenmiyor:** Steam'in "ücretsiz" araması ücretsiz hafta sonu ya da deneme sürümündeki oyunları da listeler (ör. 17,49 € fiyatlı *Battlefield 6*). Bunlar artık lisans aranmadan önce *Ücretli* olarak atlanır.
 - **Yeniden dene düğmesi onarıldı:** *Atlananları yeniden dene ▾* bir menü açar: tüm atlanan paketler (zaten sahip olunanlar ve elle atlananlar hariç) ya da tek bir atlama türü, her biri sayısıyla. Önceden yalnızca "reddedilen" paketleri geri alıyor, hiçbir şey yapmıyor gibi görünüyordu. "Ücretli" olanlar bir hafta sonra yeniden kontrol edilir.
 
+**Korumalı başarımları yeniden dene, Free Packages için gerçek yeniden yükleme, vurgu (3.3.7):**
+
+- **🔄 Yeniden yükle gerçekten sıfırdan başlar:** kısa bir pencere neyin silineceğini sorar: arama önbelleği (liste, toplam, başarım sayıları), uygulama ayrıntıları önbelleği (fiyatlar, ana oyunlar), otomatik atlananlar (ücretli, ana oyun eksik, ücretsiz paket yok …) ve isterseniz kendi atladıklarınız. Seçim hatırlanır. Zaten eklenen oyunlar her zaman kalır. Sayaçlar 0'dan başlar ve tüm Mağaza taranırken yeniden artar. *⚡ HEPSİNİ yükle* ise her şeyi korur ve yalnızca son aramanın kaldığı yerden devam eder.
+- **Vurgu kaybolur:** bir listenin dışında herhangi bir yere (üstüne, bir düğmeye, başka bir listeye) veya listenin boş bir yerine tıklamak artık vurgulanan satırı kaldırır. Sağ tık menüsünden bir öğe seçmek onu korur.
+
 ## Steam'in sınırı
 
 Steam yaklaşık **90 dakikada 30 aktivasyona** izin verir (kayan pencere). Program bunları kendisi sayar (`free_window_limit` / `free_window_minutes`, ayarlanabilir) ve Steam'i yüklenmek yerine bekleme süresinde (varsayılan 91 dakika) bekler.

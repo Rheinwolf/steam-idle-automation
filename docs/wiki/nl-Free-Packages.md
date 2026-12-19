@@ -31,6 +31,11 @@ Het programma vraagt Steam wat je al bezit, wat op je verlang- en negeerlijst st
 - **Betaalde spellen worden niet meer geprobeerd:** Steams "gratis"-zoekopdracht toont ook spellen in een gratis weekend of proefversie (bijv. *Battlefield 6* voor 17,49 €). Die worden nu als *Kost geld* overgeslagen voordat het programma zelfs maar naar een licentie zoekt.
 - **Knop Opnieuw proberen gerepareerd:** *Overgeslagen opnieuw proberen ▾* opent een menu: alle overgeslagen pakketten (behalve al bezeten en handmatig overgeslagen) of één soort, elk met aantal. Eerder haalde hij alleen "geweigerde" terug en leek hij niets te doen. "Kost geld" wordt na een week opnieuw gecontroleerd.
 
+**Beschermde prestaties opnieuw proberen, echt herladen bij Free Packages, markering (3.3.7):**
+
+- **🔄 Herladen begint echt bij nul:** een kort venster vraagt wat gewist moet worden: zoekcache (lijst, totaal, aantal prestaties), app-detailscache (prijzen, basisspellen), automatisch overgeslagen (kost geld, basisspel ontbreekt, geen gratis pakket …) en desgewenst je eigen overgeslagen titels. De keuze wordt onthouden. Al toegevoegde titels blijven altijd staan. De tellers beginnen bij 0 en groeien weer terwijl de hele Store wordt doorzocht. *⚡ ALLES laden* houdt daarentegen alles en gaat alleen verder waar de laatste zoektocht stopte.
+- **Markering verdwijnt:** een klik ergens buiten een lijst (erboven, op een knop, in een andere lijst) of op een lege plek in de lijst haalt de gemarkeerde rij nu weg. Een item uit het rechtsklikmenu kiezen houdt hem.
+
 ## Steams limiet
 
 Steam staat ongeveer **30 activaties per 90 minuten** toe (glijdend venster). Het programma telt zelf mee (`free_window_limit` / `free_window_minutes`, instelbaar) en wacht tijdens de pauze (standaard 91 minuten) in plaats van Steam te bestoken.

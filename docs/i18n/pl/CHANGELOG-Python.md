@@ -4,6 +4,15 @@
 
 Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [3.3.7] – 2026-12-19
+
+### Dodano – Ponów chronione osiągnięcia, prawdziwe przeładowanie Free Packages, zaznaczenie
+- **Ponów chronione:** karty Osiągnięć mają nowy przycisk *🔁 Ponów chronione (n)*, jak *Ponów pominięte* w Free Packages. Odsyła każdy tytuł z *Sprawdzone – chronione* z powrotem do *Otwarte*, a następny przebieg Osiągnięć sprawdza go ponownie z aktualną listą Steam. Osiągnięć, które Steam oznacza jako chronione (tylko serwer), nadal nie odblokuje żadne narzędzie – ponowienie pomaga, gdy gra została zaktualizowana lub wcześniej coś poszło nie tak.
+- **🔄 Przeładuj naprawdę zaczyna od zera:** krótkie okno pyta, co usunąć: pamięć wyszukiwania (lista, suma, liczba osiągnięć), pamięć szczegółów aplikacji (ceny, gry podstawowe), automatycznie pominięte (płatne, brak gry podstawowej, brak darmowego pakietu …) i, jeśli chcesz, pominięte przez ciebie. Wybór jest zapamiętywany. Już dodane tytuły zawsze zostają. Liczniki zaczynają od 0 i rosną ponownie, gdy przeszukiwany jest cały Sklep. *⚡ Wczytaj WSZYSTKO* natomiast zachowuje wszystko i tylko kontynuuje tam, gdzie skończyło się ostatnie wyszukiwanie.
+- **Zaznaczenie znika:** kliknięcie gdziekolwiek poza listą (nad nią, na przycisk, w inną listę) lub w puste miejsce listy usuwa teraz zaznaczony wiersz. Wybór pozycji z menu prawego przycisku go zachowuje.
+- **Błędy aktualizacji znów widoczne:** jeśli pobieranie aktualizacji się nie powiedzie, okno pokazuje komunikat o błędzie zamiast cicho się zawiesić.
+- **Testy:** 12 nowych testów (`test_retry_protected_reload.py`), łącznie 462.
+
 ## [3.3.6] – 2026-12-19
 
 ### Naprawiono – Free Packages: darmowe gry podstawowe, płatne gry, przycisk Ponów

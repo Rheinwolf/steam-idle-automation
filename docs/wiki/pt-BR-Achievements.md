@@ -23,6 +23,8 @@
 
 Abas **Todas / Abertas / Concluídas / Verificadas / Puladas**. *Verificadas* são jogos em que nada pôde ser desbloqueado (ex.: conquistas protegidas pelo servidor).
 
+- **Tentar protegidas de novo:** as abas de Conquistas têm um botão novo *🔁 Tentar protegidas de novo (n)*, como *Tentar ignorados de novo* em Free Packages. Ele manda cada título de *Verificado – protegido* de volta para *Abertos*, e a próxima rodada de Conquistas o verifica de novo com a lista atual da Steam. Conquistas que a Steam marca como protegidas (só servidor) continuam impossíveis de desbloquear por qualquer ferramenta – tentar de novo ajuda quando um jogo foi atualizado ou algo falhou antes. (3.3.7)
+
 ## Conquistas protegidas
 
 Alguns jogos guardam conquistas nos próprios servidores. O programa lê o esquema da Steam (`appcache/stats/UserGameStatsSchema_<id>.bin`) e as pula em vez de tentar sem parar. Jogos que a Steam recusa (ex.: erro de inicialização) são pulados na rodada atual.

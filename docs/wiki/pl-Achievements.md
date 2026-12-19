@@ -23,6 +23,8 @@
 
 Zakładki **Wszystkie / Otwarte / Ukończone / Sprawdzone / Pominięte**. *Sprawdzone* to gry, w których nic nie dało się odblokować (np. osiągnięcia chronione przez serwer).
 
+- **Ponów chronione:** karty Osiągnięć mają nowy przycisk *🔁 Ponów chronione (n)*, jak *Ponów pominięte* w Free Packages. Odsyła każdy tytuł z *Sprawdzone – chronione* z powrotem do *Otwarte*, a następny przebieg Osiągnięć sprawdza go ponownie z aktualną listą Steam. Osiągnięć, które Steam oznacza jako chronione (tylko serwer), nadal nie odblokuje żadne narzędzie – ponowienie pomaga, gdy gra została zaktualizowana lub wcześniej coś poszło nie tak. (3.3.7)
+
 ## Chronione osiągnięcia
 
 Niektóre gry trzymają osiągnięcia na swoich serwerach. Program czyta schemat Steam (`appcache/stats/UserGameStatsSchema_<id>.bin`) i pomija je, zamiast próbować w kółko. Gry odrzucone przez Steam (np. błąd inicjalizacji) są pomijane w bieżącym przebiegu.

@@ -4,6 +4,13 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [3.3.7] – 2026-12-19
+
+### Eklendi – Korumalı başarımları yeniden dene, Free Packages için gerçek yeniden yükleme, vurgu
+- **Korumalıları yeniden dene:** Başarımlar sekmelerinde yeni bir *🔁 Korumalıları yeniden dene (n)* düğmesi var, Free Packages'taki *Atlananları yeniden dene* gibi. *Kontrol edildi – korumalı* altındaki her oyunu *Açık*'a geri gönderir ve bir sonraki Başarımlar turu onu Steam'in güncel listesine göre yeniden kontrol eder. Steam'in korumalı (yalnızca sunucu) olarak işaretlediği başarımları hiçbir araç açamaz – yeniden denemek, oyun güncellendiyse veya daha önce bir şey ters gittiyse işe yarar.
+- **🔄 Yeniden yükle gerçekten sıfırdan başlar:** kısa bir pencere neyin silineceğini sorar: arama önbelleği (liste, toplam, başarım sayıları), uygulama ayrıntıları önbelleği (fiyatlar, ana oyunlar), otomatik atlananlar (ücretli, ana oyun eksik, ücretsiz paket yok …) ve isterseniz kendi atladıklarınız. Seçim hatırlanır. Zaten eklenen oyunlar her zaman kalır. Sayaçlar 0'dan başlar ve tüm Mağaza taranırken yeniden artar. *⚡ HEPSİNİ yükle* ise her şeyi korur ve yalnızca son aramanın kaldığı yerden devam eder.
+- **Testler:** toplam 177.
+
 ## [3.3.6] – 2026-12-19
 
 ### Düzeltildi – Free Packages: ücretsiz ana oyunlar, ücretli oyunlar, Yeniden dene düğmesi

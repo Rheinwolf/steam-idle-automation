@@ -4,6 +4,15 @@
 
 Entrambi i programmi condividono lo stesso numero di versione e vengono pubblicati insieme. Una versione assente qui non contiene modifiche a questo programma.
 
+## [3.3.7] – 2026-12-19
+
+### Aggiunto – Riprova obiettivi protetti, vero ricaricamento dei Free Packages, evidenziazione
+- **Riprova protetti:** le schede Obiettivi hanno un nuovo pulsante *🔁 Riprova protetti (n)*, come *Riprova saltati* in Free Packages. Rimanda ogni titolo da *Controllato – protetto* ad *Aperti*, e il prossimo giro Obiettivi lo ricontrolla con l'elenco attuale di Steam. Gli obiettivi che Steam segna come protetti (solo server) restano impossibili da sbloccare con qualsiasi strumento – riprovare aiuta se un gioco è stato aggiornato o qualcosa è andato storto prima.
+- **🔄 Ricarica riparte davvero da zero:** una piccola finestra chiede cosa cancellare: cache di ricerca (elenco, totale, numero di obiettivi), cache dei dettagli app (prezzi, giochi base), saltati automatici (a pagamento, gioco base mancante, nessun pacchetto gratis …) e, se vuoi, i tuoi saltati manuali. La scelta viene ricordata. I titoli già aggiunti restano sempre. I contatori ripartono da 0 e crescono di nuovo mentre si scorre tutto lo Store. *⚡ Carica TUTTO* invece tiene tutto e continua solo da dove si era fermata l'ultima ricerca.
+- **L'evidenziazione sparisce:** un clic fuori da un elenco (sopra, su un pulsante, in un altro elenco) o su una parte vuota dell'elenco ora toglie la riga evidenziata. Scegliere una voce dal menu del tasto destro la mantiene.
+- **Errori di aggiornamento di nuovo visibili:** se il download di un aggiornamento fallisce, la finestra mostra il messaggio d'errore invece di bloccarsi in silenzio.
+- **Test:** 12 nuovi test (`test_retry_protected_reload.py`), 462 in totale.
+
 ## [3.3.6] – 2026-12-19
 
 ### Corretto – Free Packages: giochi base gratuiti, giochi a pagamento, pulsante Riprova

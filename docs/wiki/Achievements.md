@@ -23,6 +23,8 @@
 
 Tabs **All / Open / Finished / Checked / Skipped**. *Checked* are games where nothing could be unlocked (e.g. server-protected achievements).
 
+- **Retry protected:** the Achievements tabs have a new button *🔁 Retry protected (n)*, like *Retry skipped* in Free Packages. It sends every title from *Checked – protected* back to *Open*, and the next Achievements run checks it again against Steam's current list. Achievements that Steam marks as protected (server-only) still cannot be unlocked by any tool – a retry helps when a game was updated or something failed before. (3.3.7)
+
 ## Protected achievements
 
 Some games keep achievements on their servers. The program reads Steam's schema (`appcache/stats/UserGameStatsSchema_<id>.bin`) and skips them instead of trying again and again. Games that Steam refuses (e.g. an init error) are skipped for the current run.

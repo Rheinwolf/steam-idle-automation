@@ -23,6 +23,8 @@
 
 Reiter **Alle / Offen / Fertig / Geprüft / Übersprungen**. *Geprüft* sind Spiele, bei denen nichts freigeschaltet werden konnte (z. B. servergeschützte Achievements).
 
+- **Geschützte erneut versuchen:** Die Achievements-Reiter haben einen neuen Knopf *🔁 Geschützte erneut versuchen (n)*, wie *Übersprungene erneut versuchen* bei Free Packages. Er schickt jeden Titel aus *Geprüft – geschützt* zurück nach *Offen*, und der nächste Achievements-Lauf prüft ihn noch einmal gegen Steams aktuelle Liste. Achievements, die Steam als geschützt markiert (nur der Server darf sie vergeben), kann trotzdem kein Tool freischalten – ein neuer Versuch hilft, wenn ein Spiel aktualisiert wurde oder vorher etwas schiefging. (3.3.7)
+
 ## Geschützte Achievements
 
 Manche Spiele halten Achievements auf ihren Servern. Das Programm liest Steams Schema (`appcache/stats/UserGameStatsSchema_<id>.bin`) und überspringt sie, statt es immer wieder zu versuchen. Spiele, die Steam ablehnt (z. B. Init-Fehler), werden für den aktuellen Durchlauf übersprungen.

@@ -31,6 +31,11 @@ Le programme demande à Steam ce que vous possédez déjà, ce qui est dans votr
 - **Les jeux payants ne sont plus tentés :** la recherche « gratuit » de Steam liste aussi des jeux en week-end gratuit ou en essai (p. ex. *Battlefield 6* à 17,49 €). Ils sont désormais ignorés comme *Payant* avant même la recherche d'une licence.
 - **Bouton Réessayer réparé :** *Réessayer les ignorés ▾* ouvre un menu : tous les paquets ignorés (sauf ceux déjà possédés et ignorés à la main) ou un type de motif, chacun avec son nombre. Avant, il ne reprenait que les paquets « refusés » et semblait ne rien faire. Les « payants » sont revérifiés après une semaine.
 
+**Réessayer les succès protégés, vrai rechargement des Free Packages, surlignage (3.3.7):**
+
+- **🔄 Recharger repart vraiment de zéro :** une petite fenêtre demande quoi effacer : cache de recherche (liste, total, nombre de succès), cache des détails d'app (prix, jeux de base), ignorés automatiques (payant, jeu de base manquant, pas de paquet gratuit …) et, si vous voulez, vos propres ignorés. Le choix est mémorisé. Les titres déjà ajoutés restent toujours. Les compteurs repartent de 0 pendant que tout le Store est parcouru. *⚡ Tout charger* garde tout et reprend seulement là où la dernière recherche s'est arrêtée.
+- **Le surlignage disparaît :** un clic en dehors d'une liste (au-dessus, sur un bouton, dans une autre liste) ou sur une zone vide de la liste retire maintenant la ligne surlignée. Choisir une entrée du menu clic droit la garde.
+
 ## La limite de Steam
 
 Steam autorise environ **30 activations par 90 minutes** (fenêtre glissante). Le programme les compte lui-même (`free_window_limit` / `free_window_minutes`, réglables) et attend pendant la pause (91 minutes par défaut) au lieu de bombarder Steam.

@@ -31,6 +31,11 @@ Das Programm fragt Steam, was du schon besitzt, was auf Wunsch- und Ignorierlist
 - **Spiele mit Preis werden nicht mehr versucht:** Steams „Gratis“-Suche listet auch Spiele im Gratis-Wochenende oder als Testversion (z. B. *Battlefield 6* für 17,49 €). Sie werden jetzt als *Kostet Geld* übersprungen, bevor das Programm überhaupt nach einer Lizenz sucht.
 - **Erneut-versuchen-Knopf repariert:** *Übersprungene erneut versuchen ▾* öffnet ein Menü: alle übersprungenen Pakete (außer bereits vorhandenen und manuell übersprungenen) oder eine Art von Überspringen, jeweils mit Anzahl. Vorher holte er nur „abgelehnte“ Pakete zurück und schien deshalb nichts zu tun. „Kostet Geld“ wird nach einer Woche erneut geprüft.
 
+**Geschützte Achievements erneut versuchen, echtes Neu laden bei Free Packages, Markierung (3.3.7):**
+
+- **🔄 Neu laden fängt wirklich bei null an:** Eine kurze Abfrage fragt, was gelöscht werden soll: Such-Cache (Liste, Gesamtzahl, Achievement-Zahlen), App-Details-Cache (Preise, Basisspiele), automatisch Übersprungene (kostet Geld, Basisspiel fehlt, kein Gratis-Paket …) und auf Wunsch deine selbst Übersprungenen. Die Auswahl wird gemerkt. Schon hinzugefügte Titel bleiben immer. Die Zähler starten bei 0 und wachsen wieder, während der ganze Store durchsucht wird. *⚡ ALLE laden* behält dagegen alles und macht nur dort weiter, wo die letzte Suche aufgehört hat.
+- **Markierung verschwindet:** Ein Klick irgendwo außerhalb einer Liste (darüber, auf einen Knopf, in eine andere Liste) oder auf eine leere Stelle der Liste hebt die markierte Zeile jetzt auf. Ein Eintrag aus dem Rechtsklick-Menü behält sie.
+
 ## Steams Grenze
 
 Steam erlaubt etwa **30 Aktivierungen pro 90 Minuten** (gleitendes Fenster). Das Programm zählt selbst mit (`free_window_limit` / `free_window_minutes`, einstellbar) und wartet in der Pause (Standard 91 Minuten), statt Steam zu bombardieren.

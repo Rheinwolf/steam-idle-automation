@@ -4,6 +4,15 @@
 
 Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Release. Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [3.3.7] – 2026-12-19
+
+### Neu – Geschützte Achievements erneut versuchen, echtes Neu laden bei Free Packages, Markierung
+- **Geschützte erneut versuchen:** Die Achievements-Reiter haben einen neuen Knopf *🔁 Geschützte erneut versuchen (n)*, wie *Übersprungene erneut versuchen* bei Free Packages. Er schickt jeden Titel aus *Geprüft – geschützt* zurück nach *Offen*, und der nächste Achievements-Lauf prüft ihn noch einmal gegen Steams aktuelle Liste. Achievements, die Steam als geschützt markiert (nur der Server darf sie vergeben), kann trotzdem kein Tool freischalten – ein neuer Versuch hilft, wenn ein Spiel aktualisiert wurde oder vorher etwas schiefging.
+- **🔄 Neu laden fängt wirklich bei null an:** Eine kurze Abfrage fragt, was gelöscht werden soll: Such-Cache (Liste, Gesamtzahl, Achievement-Zahlen), App-Details-Cache (Preise, Basisspiele), automatisch Übersprungene (kostet Geld, Basisspiel fehlt, kein Gratis-Paket …) und auf Wunsch deine selbst Übersprungenen. Die Auswahl wird gemerkt. Schon hinzugefügte Titel bleiben immer. Die Zähler starten bei 0 und wachsen wieder, während der ganze Store durchsucht wird. *⚡ ALLE laden* behält dagegen alles und macht nur dort weiter, wo die letzte Suche aufgehört hat.
+- **Markierung verschwindet:** Ein Klick irgendwo außerhalb einer Liste (darüber, auf einen Knopf, in eine andere Liste) oder auf eine leere Stelle der Liste hebt die markierte Zeile jetzt auf. Ein Eintrag aus dem Rechtsklick-Menü behält sie.
+- **Update-Fehler werden wieder angezeigt:** Schlug das Herunterladen eines Updates fehl, zeigt das Fenster jetzt die Fehlermeldung, statt still abzustürzen.
+- **Tests:** 12 neue Tests (`test_retry_protected_reload.py`), insgesamt 462.
+
 ## [3.3.6] – 2026-12-19
 
 ### Behoben – Free Packages: kostenlose Basisspiele, Spiele mit Preis, Erneut-versuchen-Knopf

@@ -54,6 +54,7 @@ All settings are stored in `config.json` in the data folder and are shared by bo
 | `free_only_achievements` / `free_only_trading_cards` | on / off | features |
 | `free_skip_owned` / `free_owned_from_steam` / `free_precheck` / `free_skip_ignored` | on | checks before claiming |
 | `free_only_wishlist` / `free_only_promos` | off | narrow down |
+| `free_reload_search` / `free_reload_details` / `free_reload_auto_skips` / `free_reload_manual_skips` | on / on / on / off | 🔄 Reload dialog: what gets wiped (last choice is remembered) |
 | `free_window_limit` / `free_window_minutes` / `free_cooldown_minutes` | 30 / 90 / 91 | Steam's activation limit |
 | `free_max_item_rejections` | 3 | auto-skip after N refusals, 0 = never |
 | `free_request_delay` | 1.5 | seconds between requests |

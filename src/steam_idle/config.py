@@ -363,6 +363,11 @@ class Settings:
     free_skip_ignored: bool = True         # leave out apps on the Steam ignore list
     free_only_wishlist: bool = False       # only claim apps on the Steam wishlist
     free_only_promos: bool = False         # only limited-time giveaways (-100 %), no free-to-play
+    # 🔄 Reload dialog (v3.3.7): what a reload wipes; the last choice is remembered.
+    free_reload_search: bool = True        # search cache: list, total, achievement counts (free_cache.json)
+    free_reload_details: bool = True       # App-details cache: prices, base games (appdetails_cache.json)
+    free_reload_auto_skips: bool = True    # automatic skips (costs money, base game missing, no free SubID …)
+    free_reload_manual_skips: bool = False # skips you chose yourself (right-click)
     free_watch_hours: int = 0              # watcher mode (#13): check for new giveaways every N hours, 0 = off
     free_watch_claim: bool = True          # watcher mode claims new giveaways itself (else only reports them)
     wishlist_check_hours: int = 0          # E: look at wishlist prices every N hours, 0 = off

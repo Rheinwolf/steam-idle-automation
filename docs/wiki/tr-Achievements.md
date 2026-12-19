@@ -23,6 +23,8 @@
 
 **Tümü / Açık / Biten / Kontrol edilen / Atlanan** sekmeleri. *Kontrol edilen*, hiçbir şeyin açılamadığı oyunlardır (ör. sunucu korumalı başarımlar).
 
+- **Korumalıları yeniden dene:** Başarımlar sekmelerinde yeni bir *🔁 Korumalıları yeniden dene (n)* düğmesi var, Free Packages'taki *Atlananları yeniden dene* gibi. *Kontrol edildi – korumalı* altındaki her oyunu *Açık*'a geri gönderir ve bir sonraki Başarımlar turu onu Steam'in güncel listesine göre yeniden kontrol eder. Steam'in korumalı (yalnızca sunucu) olarak işaretlediği başarımları hiçbir araç açamaz – yeniden denemek, oyun güncellendiyse veya daha önce bir şey ters gittiyse işe yarar. (3.3.7)
+
 ## Korumalı başarımlar
 
 Bazı oyunlar başarımları kendi sunucularında tutar. Program Steam'in şemasını (`appcache/stats/UserGameStatsSchema_<id>.bin`) okur ve tekrar tekrar denemek yerine onları atlar. Steam'in reddettiği oyunlar (ör. başlatma hatası) geçerli çalışma için atlanır.
