@@ -70,9 +70,9 @@ Ogni risposta di Steam (tutti gli 84 codici di risultato d'acquisto) è mostrata
 
 **Nessuna connessione (3.3.1):** se Steam non è raggiungibile, non conta come rifiuto. Il programma mostra *Nessuna connessione*, attende il ritorno della rete e poi riprova lo stesso pacchetto. Un'interruzione non provoca quindi mai una pausa né un salto automatico.
 
-## Pipeline automatica
+## Solo aggiunta di pacchetti (dalla 3.4.8)
 
-Dopo il riscatto, a scelta: ricarica la libreria → sblocca obiettivi → accumula ore → ricomincia (`pipeline_*`). Tutto in background.
+*Avvia* aggiunge solo pacchetti. Con il ciclo continuo (`pipeline_loop`) attivo, i pacchetti successivi vengono presi automaticamente dopo l’attesa. Obiettivi e Tempo di gioco si avviano separatamente nelle loro schede; la vecchia catena automatica (ricarica libreria → obiettivi → tempo di gioco) è stata rimossa nella 3.4.8.
 
 ## Sentinella (3.1.2)
 

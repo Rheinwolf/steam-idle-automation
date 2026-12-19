@@ -8,7 +8,10 @@ Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Releas
 
 ### Behoben – „Session abgelaufen“, obwohl du eingeloggt warst
 - **Kein falsches „Session abgelaufen“ mehr:** Nach rund 30 Paketen in wenigen Minuten hat Steam die nächsten auf seine Login-Seite umgeleitet – obwohl der Login selbst in Ordnung war (die Prüfung sagte jedes Mal *eingeloggt*). Die App hielt das für eine abgelaufene Session, erneuerte sie immer wieder und verlangte am Ende neue Cookies. Jetzt prüft sie den Login: eingeloggt, aber trotzdem zur Login-Seite geschickt = Steams Aktivierungslimit, also startet der normale Cooldown und die Session bleibt unangetastet.
-- **Tests:** insgesamt 202.
+
+### Geändert – Free Packages holt nur noch Pakete
+- **Keine Automatik-Pipeline mehr:** *Start* bei Free Packages holt jetzt nur noch Pakete – mit Cooldown und, wenn eingeschaltet, der Dauerlauf-Schleife, die nach dem Cooldown die nächsten Pakete holt. Die Schalter *Bibliothek aktualisieren*, *Achievements freischalten* und *Spielzeit idlen* sind weg: Achievements und Spielzeit startest du in ihren eigenen Tabs, und Free Packages übernimmt sie nicht mehr. Alte Einstellungen werden automatisch ausgeschaltet.
+- **Tests:** insgesamt 204.
 
 ## [3.4.7] – 2026-12-19
 

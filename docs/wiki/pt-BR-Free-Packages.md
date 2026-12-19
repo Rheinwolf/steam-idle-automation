@@ -70,9 +70,9 @@ Cada resposta da Steam (os 84 códigos de resultado de compra) aparece em lingua
 
 **Sem internet (3.3.1):** se a Steam não puder ser alcançada, isso não conta como recusa. O programa mostra *Sem internet*, espera a conexão voltar e tenta o mesmo pacote de novo. Uma queda nunca causa pausa nem pulo automático.
 
-## Pipeline automático
+## Só adicionar pacotes (desde 3.4.8)
 
-Depois de resgatar, opcionalmente: recarregar biblioteca → desbloquear conquistas → acumular tempo → recomeçar (`pipeline_*`). Tudo em segundo plano.
+*Iniciar* só adiciona pacotes. Com o loop contínuo (`pipeline_loop`) ligado, os próximos pacotes são buscados automaticamente depois da espera. Conquistas e Tempo de jogo são iniciados separadamente nas próprias abas; a antiga cadeia automática (recarregar biblioteca → conquistas → tempo de jogo) foi removida na 3.4.8.
 
 ## Vigia (3.1.2)
 

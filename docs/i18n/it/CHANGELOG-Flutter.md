@@ -8,7 +8,10 @@ Entrambi i programmi condividono lo stesso numero di versione e vengono pubblica
 
 ### Corretto – «sessione scaduta» anche se eri connesso
 - **Basta falsi «sessione scaduta»:** dopo circa 30 pacchetti in pochi minuti Steam rispondeva ai successivi mandandoli alla sua pagina di accesso, anche se l’accesso era valido (il controllo diceva *connesso* ogni volta). L’app lo prendeva per una sessione scaduta, la rinnovava di continuo e alla fine chiedeva nuovi cookie. Ora controlla l’accesso: connesso ma mandato alla pagina di accesso = limite di attivazioni di Steam, parte la normale attesa e la sessione resta com’è.
-- **Test:** 202 in totale.
+
+### Modificato – Free Packages aggiunge solo pacchetti
+- **Niente più pipeline automatica:** *Avvia* in Free Packages ora aggiunge solo pacchetti, con l’attesa (cooldown) e, se attivo, il ciclo continuo che prende i pacchetti successivi dopo l’attesa. Gli interruttori *Ricarica libreria*, *Sblocca obiettivi* e *Accumula tempo di gioco* spariscono: Obiettivi e Tempo di gioco si avviano nelle loro schede e Free Packages non li gestisce più. Le vecchie impostazioni vengono disattivate da sole.
+- **Test:** 204 in totale.
 
 ## [3.4.7] – 2026-12-19
 

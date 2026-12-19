@@ -70,9 +70,9 @@ Chaque réponse de Steam (les 84 codes de résultat d'achat) est affichée en cl
 
 **Pas d'internet (3.3.1) :** si Steam est totalement injoignable, cela ne compte pas comme un refus. Le programme affiche *Pas d'internet*, attend le retour de la connexion puis réessaie le même paquet. Une coupure ne déclenche donc jamais de pause ni d'ignorance automatique.
 
-## Pipeline automatique
+## Ajout de paquets uniquement (depuis 3.4.8)
 
-Après récupération, en option : recharger la bibliothèque → débloquer les succès → accumuler le temps → recommencer (`pipeline_*`). Tout tourne en arrière-plan.
+*Démarrer* ajoute seulement des paquets. Avec la boucle continue (`pipeline_loop`) activée, les paquets suivants sont récupérés automatiquement après l’attente. Succès et Temps de jeu se lancent séparément dans leurs propres onglets ; l’ancienne chaîne automatique (recharger la bibliothèque → succès → temps de jeu) a été supprimée en 3.4.8.
 
 ## Veilleur (3.1.2)
 

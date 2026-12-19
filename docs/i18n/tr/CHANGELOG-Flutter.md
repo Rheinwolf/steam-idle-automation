@@ -8,7 +8,10 @@
 
 ### Düzeltildi – giriş yapmış olmana rağmen “oturum süresi doldu”
 - **Artık sahte “oturum süresi doldu” yok:** birkaç dakikada yaklaşık 30 paketten sonra Steam sonrakileri giriş sayfasına yönlendirdi, oysa giriş sorunsuzdu (kontrol her seferinde *giriş yapıldı* dedi). Uygulama bunu süresi dolmuş oturum sandı, oturumu tekrar tekrar yeniledi ve sonunda yeni çerezler istedi. Artık girişi kontrol ediyor: giriş yapılmış ama yine de giriş sayfasına gönderilmiş = Steam’in etkinleştirme sınırı, böylece normal bekleme başlar ve oturuma dokunulmaz.
-- **Testler:** toplam 202.
+
+### Değiştirildi – Free Packages artık yalnızca paket ekliyor
+- **Otomatik ardışık düzen kalktı:** Free Packages’taki *Başlat* artık yalnızca paket ekliyor – bekleme süresiyle (cooldown) ve açıksa beklemeden sonra sıradaki paketleri alan sürekli döngüyle. *Kütüphaneyi yenile*, *Başarımları aç* ve *Oynama süresi biriktir* anahtarları kaldırıldı: Başarımlar ve Oynama süresi kendi sekmelerinde başlatılır, Free Packages artık onları devralmaz. Eski ayarlar otomatik olarak kapatılır.
+- **Testler:** toplam 204.
 
 ## [3.4.7] – 2026-12-19
 

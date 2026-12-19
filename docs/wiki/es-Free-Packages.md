@@ -70,9 +70,9 @@ Cada respuesta de Steam (los 84 códigos de resultado de compra) se muestra en l
 
 **Sin internet (3.3.1):** si no se puede contactar con Steam, no cuenta como rechazo. El programa muestra *Sin internet*, espera a que vuelva la conexión y luego reintenta el mismo paquete. Así, un corte nunca provoca una pausa ni un salto automático.
 
-## Pipeline automática
+## Solo añadir paquetes (desde 3.4.8)
 
-Tras reclamar, opcionalmente: recargar biblioteca → desbloquear logros → acumular tiempo → volver a empezar (`pipeline_*`). Todo en segundo plano.
+*Iniciar* solo añade paquetes. Con el bucle continuo (`pipeline_loop`) activado, los siguientes paquetes se traen automáticamente tras la espera. Logros y Tiempo de juego se inician por separado en sus propias pestañas; la antigua cadena automática (recargar biblioteca → logros → tiempo de juego) se eliminó en 3.4.8.
 
 ## Vigilante (3.1.2)
 

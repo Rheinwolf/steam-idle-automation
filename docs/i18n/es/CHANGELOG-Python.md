@@ -8,7 +8,10 @@ Ambos programas comparten un mismo número de versión y se publican juntos. Una
 
 ### Corregido – «sesión caducada» aunque habías iniciado sesión
 - **Se acabó el falso «sesión caducada»:** tras unos 30 paquetes en pocos minutos, Steam respondía a los siguientes enviándolos a su página de inicio de sesión, aunque la sesión estaba bien (la comprobación decía *conectado* cada vez). La app lo tomaba por una sesión caducada, la renovaba una y otra vez y al final pedía cookies nuevas. Ahora comprueba la sesión: conectado pero enviado a la página de inicio = límite de activaciones de Steam, así que empieza la espera normal y la sesión no se toca.
-- **Pruebas:** 4 pruebas nuevas (`test_login_redirect_limit.py`), 545 en total.
+
+### Cambiado – Free Packages solo añade paquetes
+- **Se acabó la pipeline automática:** *Iniciar* en Free Packages ahora solo añade paquetes, con la espera (cooldown) y, si está activado, el bucle continuo que trae los siguientes paquetes tras la espera. Los interruptores *Recargar biblioteca*, *Desbloquear logros* y *Acumular tiempo de juego* desaparecen: Logros y Tiempo de juego se inician en sus propias pestañas y Free Packages ya no se encarga de ellos. Los ajustes antiguos se desactivan solos.
+- **Pruebas:** 7 pruebas nuevas (`test_login_redirect_limit.py`, `test_claim_only.py`), 548 en total.
 
 ## [3.4.7] – 2026-12-19
 

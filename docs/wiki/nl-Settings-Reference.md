@@ -59,7 +59,7 @@ Alle instellingen staan in `config.json` in de gegevensmap en gelden voor beide 
 | `free_max_item_rejections` | 3 | overslaan na N weigeringen, 0 = nooit |
 | `free_request_delay` | 1,5 | seconden tussen verzoeken |
 | `free_watch_hours` / `free_watch_claim` | 0 / aan | wachter |
-| `pipeline_claim` / `_reload` / `_achievements` / `_playtime` / `_loop` | aan | automatische pijplijn |
+| `pipeline_loop` | aan | doorlopende lus: volgende pakketten na de wachttijd (de andere pipelinestappen zijn in 3.4.8 verwijderd) |
 
 ## Hulpmiddelen
 | Sleutel | Standaard | Betekenis |

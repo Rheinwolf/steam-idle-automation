@@ -70,9 +70,9 @@ Elk antwoord van Steam (alle 84 aankoopresultaatcodes) wordt in gewone taal geto
 
 **Geen internet (3.3.1):** is Steam helemaal niet bereikbaar, dan telt dat niet als weigering. Het programma toont *Geen internet*, wacht tot de verbinding terug is en probeert daarna hetzelfde pakket opnieuw. Een storing veroorzaakt dus nooit een pauze of automatisch overslaan.
 
-## Automatische pijplijn
+## Alleen pakketten toevoegen (sinds 3.4.8)
 
-Na het claimen optioneel: bibliotheek herladen → prestaties ontgrendelen → speeltijd idlen → opnieuw (`pipeline_*`). Alles op de achtergrond.
+*Start* voegt alleen pakketten toe. Met de doorlopende lus (`pipeline_loop`) aan worden na de wachttijd automatisch de volgende pakketten gehaald. Prestaties en Speeltijd start je apart op hun eigen tabbladen; de vroegere automatische keten (bibliotheek herladen → prestaties → speeltijd) is in 3.4.8 verwijderd.
 
 ## Wachter (3.1.2)
 

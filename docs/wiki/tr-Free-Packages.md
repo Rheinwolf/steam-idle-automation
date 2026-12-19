@@ -70,9 +70,9 @@ Her Steam yanıtı (84 satın alma sonuç kodunun tamamı) sade sözcüklerle, g
 
 **İnternet yok (3.3.1):** Steam'e hiç ulaşılamıyorsa bu bir ret sayılmaz. Program *İnternet yok* gösterir, bağlantı geri gelene kadar bekler ve aynı paketi yeniden dener. Bu yüzden kesintiler asla bekleme süresi ya da otomatik atlama başlatmaz.
 
-## Otomatik işlem hattı
+## Yalnızca paket ekleme (3.4.8’den beri)
 
-Aldıktan sonra isteğe bağlı: kütüphaneyi yeniden yükle → başarımların kilidini aç → oyun süresi biriktir → baştan başla (`pipeline_*`). Her şey arka planda çalışır.
+*Başlat* yalnızca paket ekler. Sürekli döngü (`pipeline_loop`) açıksa sıradaki paketler beklemeden sonra otomatik alınır. Başarımlar ve Oynama süresi kendi sekmelerinde ayrı başlatılır; eski otomatik zincir (kütüphaneyi yenile → başarımlar → oynama süresi) 3.4.8’de kaldırıldı.
 
 ## Gözcü (3.1.2)
 

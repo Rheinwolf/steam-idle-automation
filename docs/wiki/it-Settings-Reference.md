@@ -59,7 +59,7 @@ Tutte le impostazioni sono salvate in `config.json` nella cartella dati e condiv
 | `free_max_item_rejections` | 3 | salta dopo N rifiuti, 0 = mai |
 | `free_request_delay` | 1,5 | secondi tra le richieste |
 | `free_watch_hours` / `free_watch_claim` | 0 / sì | sentinella |
-| `pipeline_claim` / `_reload` / `_achievements` / `_playtime` / `_loop` | sì | pipeline automatica |
+| `pipeline_loop` | sì | ciclo continuo: pacchetti successivi dopo l’attesa (gli altri passi della pipeline sono stati rimossi nella 3.4.8) |
 
 ## Strumenti
 | Chiave | Predefinito | Significato |

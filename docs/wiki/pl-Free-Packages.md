@@ -70,9 +70,9 @@ Każda odpowiedź Steam (wszystkie 84 kody wyniku zakupu) jest pokazana prostymi
 
 **Brak internetu (3.3.1):** jeśli Steam jest całkowicie nieosiągalny, nie liczy się to jako odmowa. Program pokazuje *Brak internetu*, czeka na powrót połączenia i ponawia ten sam pakiet. Awaria nigdy więc nie wywołuje przerwy ani automatycznego pominięcia.
 
-## Automatyczny potok
+## Tylko dodawanie pakietów (od 3.4.8)
 
-Po odebraniu opcjonalnie: przeładuj bibliotekę → odblokuj osiągnięcia → nabijaj czas → od nowa (`pipeline_*`). Wszystko w tle.
+*Start* tylko dodaje pakiety. Przy włączonej pętli ciągłej (`pipeline_loop`) kolejne pakiety są pobierane automatycznie po odczekaniu. Osiągnięcia i Czas gry uruchamiasz osobno w ich własnych kartach; dawny automatyczny łańcuch (odświeżenie biblioteki → osiągnięcia → czas gry) usunięto w 3.4.8.
 
 ## Strażnik (3.1.2)
 

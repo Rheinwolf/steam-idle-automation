@@ -59,7 +59,7 @@
 | `free_max_item_rejections` | 3 | N 回拒否で自動スキップ、0 = しない |
 | `free_request_delay` | 1.5 | リクエスト間の秒数 |
 | `free_watch_hours` / `free_watch_claim` | 0 / オン | ウォッチャー |
-| `pipeline_claim` / `_reload` / `_achievements` / `_playtime` / `_loop` | オン | 自動パイプライン |
+| `pipeline_loop` | オン | 連続ループ:クールダウン後に次のパッケージ(ほかのパイプライン手順は 3.4.8 で削除) |
 
 ## ツール
 | キー | 初期値 | 意味 |

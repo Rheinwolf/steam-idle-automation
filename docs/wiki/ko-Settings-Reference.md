@@ -59,7 +59,7 @@
 | `free_max_item_rejections` | 3 | N번 거부되면 자동 건너뛰기, 0 = 안 함 |
 | `free_request_delay` | 1.5 | 요청 사이 초 |
 | `free_watch_hours` / `free_watch_claim` | 0 / 켜짐 | 감시자 |
-| `pipeline_claim` / `_reload` / `_achievements` / `_playtime` / `_loop` | 켜짐 | 자동 파이프라인 |
+| `pipeline_loop` | 켜짐 | 연속 루프: 쿨다운 후 다음 패키지 (나머지 파이프라인 단계는 3.4.8에서 제거) |
 
 ## 도구
 | 키 | 기본값 | 의미 |

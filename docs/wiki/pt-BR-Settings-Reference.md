@@ -59,7 +59,7 @@ Todas as configurações ficam em `config.json` na pasta de dados e são compart
 | `free_max_item_rejections` | 3 | pular após N recusas, 0 = nunca |
 | `free_request_delay` | 1,5 | segundos entre pedidos |
 | `free_watch_hours` / `free_watch_claim` | 0 / sim | vigia |
-| `pipeline_claim` / `_reload` / `_achievements` / `_playtime` / `_loop` | sim | pipeline automático |
+| `pipeline_loop` | sim | loop contínuo: próximos pacotes depois da espera (as outras etapas da pipeline foram removidas na 3.4.8) |
 
 ## Ferramentas
 | Chave | Padrão | Significado |

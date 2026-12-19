@@ -70,9 +70,9 @@ Jede Steam-Antwort (alle 84 Kaufergebnis-Codes) wird in Klartext gezeigt, gruppi
 
 **Kein Internet (3.3.1):** Ist Steam gar nicht erreichbar, zählt das nicht als Ablehnung. Das Programm zeigt *Kein Internet*, wartet, bis die Verbindung zurück ist, und versucht dann dasselbe Paket erneut. Ausfälle lösen deshalb nie eine Pause oder ein automatisches Überspringen aus.
 
-## Auto-Pipeline
+## Nur Pakete holen (seit 3.4.8)
 
-Nach dem Holen optional: Bibliothek neu laden → Achievements freischalten → Spielzeit idlen → von vorn (`pipeline_*`). Alles läuft im Hintergrund.
+*Start* holt nur Pakete. Mit eingeschalteter Dauerlauf-Schleife (`pipeline_loop`) werden nach dem Cooldown automatisch die nächsten Pakete geholt. Achievements und Spielzeit startest du getrennt in ihren eigenen Tabs; die frühere Automatik-Kette (Bibliothek neu laden → Achievements → Spielzeit) wurde in 3.4.8 entfernt.
 
 ## Wächter (3.1.2)
 

@@ -59,7 +59,7 @@
 | `free_max_item_rejections` | 3 | N इनकार के बाद अपने-आप छोड़ें, 0 = कभी नहीं |
 | `free_request_delay` | 1.5 | अनुरोधों के बीच सेकंड |
 | `free_watch_hours` / `free_watch_claim` | 0 / चालू | वॉचर |
-| `pipeline_claim` / `_reload` / `_achievements` / `_playtime` / `_loop` | चालू | ऑटो पाइपलाइन |
+| `pipeline_loop` | चालू | लगातार लूप: कूलडाउन के बाद अगले पैकेज (बाकी पाइपलाइन चरण 3.4.8 में हटा दिए गए) |
 
 ## टूल
 | कुंजी | डिफ़ॉल्ट | अर्थ |

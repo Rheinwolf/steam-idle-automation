@@ -70,9 +70,9 @@ Every Steam answer (all 84 purchase-result codes) is shown in plain words, group
 
 **No internet (3.3.1):** if Steam cannot be reached at all, this is not counted as a refusal. The program shows *No internet*, waits until the connection is back and then retries the same package. Outages therefore never trigger a cooldown or an automatic skip.
 
-## Auto pipeline
+## Claiming only (since 3.4.8)
 
-After claiming, optionally: reload library → unlock achievements → idle playtime → start over (`pipeline_*`). Everything runs in the background.
+*Start* only claims packages. With the endless loop (`pipeline_loop`) on, the next packages are fetched automatically after the cooldown. Achievements and Playtime are started separately on their own tabs; the former automatic chain (reload library → achievements → playtime) was removed in 3.4.8.
 
 ## Watcher (3.1.2)
 
