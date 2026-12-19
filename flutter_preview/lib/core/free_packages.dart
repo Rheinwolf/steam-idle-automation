@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:math' as math;
@@ -25,6 +26,7 @@ class ClaimOutcome {
   const ClaimOutcome(this.status, this.detail, {this.resolvedSubId});
 
   /// 'ok' | 'owned' | 'rate_limited' | 'auth_error' | 'skipped' | 'error'
+  /// | 'offline' (Steam was never reached: no internet – retry the same package later)
   final String status;
   final String detail;
   final int? resolvedSubId;
@@ -483,6 +485,38 @@ class FreePackagesService {
     return (true, name.isEmpty ? 'Steam' : name);
   }
 
+  /// Hosts probed to tell "my internet is down" apart from "this one request failed".
+  /// Only Steam's own servers: if none of them answers, claiming is impossible anyway.
+  static const List<String> connectivityUrls = [
+    'https://store.steampowered.com/favicon.ico',
+    'https://api.steampowered.com/',
+    'https://steamcommunity.com/favicon.ico',
+  ];
+
+  /// True for errors where Steam was never reached (DNS, timeout, connection refused/reset, TLS).
+  static bool isNetworkError(Object e) =>
+      e is SocketException || e is TimeoutException || e is HttpException || e is TlsException;
+
+  /// True when at least one Steam host answers at all (any HTTP status counts).
+  static Future<bool> internetAvailable({Duration timeout = const Duration(seconds: 6)}) async {
+    for (final url in connectivityUrls) {
+      final client = HttpClient()..connectionTimeout = timeout;
+      try {
+        final req = await client.getUrl(Uri.parse(url)).timeout(timeout);
+        req.headers.set(HttpHeaders.userAgentHeader, 'Mozilla/5.0');
+        final resp = await req.close().timeout(timeout);
+        await resp.drain<void>().timeout(timeout, onTimeout: () {});
+        return true;
+      } catch (_) {
+        continue;
+      } finally {
+        client.close(force: true);
+      }
+    }
+    DebugLogger.instance.debug('free', 'internetAvailable: no Steam host reachable -> offline');
+    return false;
+  }
+
   /// "Session prüfen": checks whether the stored `sessionid` +
   /// `steamLoginSecure` cookies are still logged in at the Steam Store.
   static Future<(bool, String)> verifySession({
@@ -599,6 +633,10 @@ class FreePackagesService {
       }
       return out;
     } catch (e) {
+      if (isNetworkError(e)) {
+        // Never an item problem: the caller waits for the internet and retries this package.
+        return ClaimOutcome('offline', 'Netzwerkfehler: $e');
+      }
       return ClaimOutcome('error', 'Netzwerkfehler: $e');
     } finally {
       client.close(force: true);
