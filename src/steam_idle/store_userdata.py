@@ -49,6 +49,15 @@ FILTER_PERMANENT_FREE = "permanent_free"
 FILTER_DEMO = "demo"
 PRE_BASE_GAME = "base_game"
 PRE_UNAVAILABLE = "unavailable"
+PRE_PAID = "paid"
+
+_BASE_APPID_RE = re.compile(r"\(AppID (\d+)\)")
+
+
+def base_appid_from_reason(reason: str) -> Optional[int]:
+    """The base game's AppID from a "needs the base game X (AppID N)" reason, else ``None``."""
+    m = _BASE_APPID_RE.search(reason or "")
+    return int(m.group(1)) if m else None
 
 
 @dataclass
@@ -151,6 +160,8 @@ class AppInfo:
     checked_at: float = 0.0
     is_free: Optional[bool] = None   # True = always free (free to play); False = has a price (a -100 % giveaway)
     discount: int = 0                # current discount in percent (100 = limited-time giveaway)
+    price_final: int = -1            # current price in cents (-1 = no price shown / unknown)
+    price_text: str = ""             # the price as the store writes it, e.g. "17,49€"
 
 
 def parse_appdetails(appid: int, data: Any, now: Optional[float] = None) -> Optional[AppInfo]:
@@ -173,10 +184,15 @@ def parse_appdetails(appid: int, data: Any, now: Optional[float] = None) -> Opti
         discount = int(price.get("discount_percent") or 0)
     except (TypeError, ValueError):
         discount = 0
+    try:
+        price_final = int(price["final"]) if "final" in price else -1
+    except (TypeError, ValueError):
+        price_final = -1
     is_free = body.get("is_free")
     return AppInfo(ok=True, type=str(body.get("type") or "").lower(), parent=parent,
                    parent_name=str(full.get("name") or ""), checked_at=stamp,
-                   is_free=is_free if isinstance(is_free, bool) else None, discount=discount)
+                   is_free=is_free if isinstance(is_free, bool) else None, discount=discount,
+                   price_final=price_final, price_text=str(price.get("final_formatted") or ""))
 
 
 class AppDetailsCache:
@@ -196,6 +212,8 @@ class AppDetailsCache:
                         checked_at=float(val.get("checked_at") or 0.0),
                         is_free=val.get("is_free") if isinstance(val.get("is_free"), bool) else None,
                         discount=int(val.get("discount") or 0),
+                        price_final=int(val.get("price_final", -1) if val.get("price_final") is not None else -1),
+                        price_text=str(val.get("price_text") or ""),
                     )
             except (OSError, ValueError, AttributeError, TypeError):
                 self._items = {}
@@ -216,7 +234,8 @@ class AppDetailsCache:
             return
         data = {"apps": {str(k): {"ok": v.ok, "type": v.type, "parent": v.parent,
                                   "parent_name": v.parent_name, "checked_at": v.checked_at,
-                                  "is_free": v.is_free, "discount": v.discount}
+                                  "is_free": v.is_free, "discount": v.discount,
+                                  "price_final": v.price_final, "price_text": v.price_text}
                          for k, v in self._items.items()}}
         try:
             self.path.parent.mkdir(parents=True, exist_ok=True)
@@ -328,6 +347,27 @@ def precheck_reason(appid: Optional[int], owned_apps: set[int], cache: AppDetail
         name = info.parent_name or f"App {info.parent}"
         return PRE_BASE_GAME, f"needs the base game {name} (AppID {info.parent}) – {suffix}"
     return None
+
+
+def paid_reason(info: Optional[AppInfo]) -> Optional[str]:
+    """Why an app found by the store search is not free at all right now, else ``None``.
+
+    Steam's "free" search also lists games in a free weekend or with a "Play for free" trial
+    (Battlefield 6 at -75 % for 17,49 € showed up like that). They have no free licence to add,
+    so the claimer skips them instead of asking the store page for a SubID that is not there.
+    A -100 % giveaway, a free-to-play game and anything without a known price are never paid.
+    """
+    if info is None or not info.ok or info.is_free is True:
+        return None
+    if info.discount >= 100 or info.price_final <= 0:
+        return None
+    price = info.price_text or f"{info.price_final / 100:.2f}"
+    return f"costs money ({price}) – not free right now, nothing to add"
+
+
+def base_game_is_free(info: Optional[AppInfo]) -> bool:
+    """True when a base game can be had for nothing: free to play or a -100 % giveaway."""
+    return info is not None and info.ok and (info.is_free is True or info.discount >= 100)
 
 
 def cost_filter_reason(info: Optional[AppInfo], *, only_promos: bool,

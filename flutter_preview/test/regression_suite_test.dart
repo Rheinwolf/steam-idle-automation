@@ -710,7 +710,7 @@ void main() {
       await tester.tap(find.text('Übersprungen'));
       await tester.pump(const Duration(milliseconds: 300));
       expect(find.textContaining('Übersprungene Pakete'), findsNothing);
-      expect(find.text('Abgelehnte erneut versuchen'), findsOneWidget);
+      expect(find.text('Übersprungene erneut versuchen'), findsOneWidget);
       await tester.tap(find.textContaining('Alle (').first);
       await tester.pump(const Duration(milliseconds: 300));
 

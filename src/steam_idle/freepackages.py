@@ -106,6 +106,14 @@ SKIP_CAT_BASE_GAME = "base_game"     # requires ownership of a base game (Steam 
 SKIP_CAT_NO_FREE_SUB = "no_free_sub" # store page had no claimable free SubID
 SKIP_CAT_OWNED = "owned"             # already owned according to Steam during claim/lookup
 SKIP_CAT_OTHER = "skipped"           # any other skip reason
+SKIP_CAT_PAID = "paid"               # the store search listed it, but it costs money (free weekend / trial)
+
+# Categories "Retry all skipped" re-enables: owned ones are pointless, manual ones are the user's choice.
+RETRY_ALL_CATEGORIES = (SKIP_CAT_REJECTED, SKIP_CAT_BASE_GAME, SKIP_CAT_NO_FREE_SUB, SKIP_CAT_PAID, SKIP_CAT_OTHER)
+# A "costs money" skip is looked at again after this long (a later -100 % giveaway may make it free).
+PAID_SKIP_RECHECK_SECONDS = 7 * 24 * 3600
+
+_BASE_APPID_IN_REASON = re.compile(r"\(AppID (\d+)\)")
 
 _ROW_RE = re.compile(
     r'<a\b([^>]*\bclass="[^"]*\bsearch_result_row\b[^"]*"[^>]*)>(.*?)</a>',
@@ -1516,6 +1524,8 @@ def _classify_skip_category(detail: str) -> str:
         if res.group == purchase_result.GROUP_UNAVAILABLE:
             return SKIP_CAT_REJECTED
     low = (detail or "").lower()
+    if "costs money" in low or "kostet geld" in low:
+        return SKIP_CAT_PAID
     if "code 24" in low or "base game" in low or "basisspiel" in low or "requires ownership" in low:
         return SKIP_CAT_BASE_GAME
     if "no free subid" in low or "no_free_sub" in low:
@@ -1618,6 +1628,31 @@ class ClaimedHistory:
         for k in keys:
             self.unskip(k)
         return len(keys)
+
+    def revivable_keys(self, owned_apps: set[int], now: Optional[float] = None) -> list[str]:
+        """Skips that no longer hold and should go back to "Open".
+
+        * "needs the base game X (AppID N)" once the account owns N (bought it, or added the
+          free base game in the Steam client).
+        * "costs money" after a week – a later -100 % giveaway can make the game free.
+        """
+        stamp = time.time() if now is None else now
+        keys: list[str] = []
+        for key, entry in self.skipped.items():
+            if entry.category == SKIP_CAT_BASE_GAME:
+                m = _BASE_APPID_IN_REASON.search(entry.reason or "")
+                if m and int(m.group(1)) in owned_apps:
+                    keys.append(key)
+            elif entry.category == SKIP_CAT_PAID and stamp - entry.timestamp > PAID_SKIP_RECHECK_SECONDS:
+                keys.append(key)
+        return keys
+
+    def revive_skips(self, owned_apps: set[int], now: Optional[float] = None) -> list[str]:
+        """Unskip what :meth:`revivable_keys` finds; returns the keys."""
+        keys = self.revivable_keys(owned_apps, now)
+        for k in keys:
+            self.unskip(k)
+        return keys
 
 
 def load_claimed(path: Path) -> ClaimedHistory:
@@ -1726,6 +1761,14 @@ class BatchClaimStats:
     offline_seconds: float = 0.0
 
 
+def base_not_added_reason(reason: str, why: str) -> str:
+    """Skip reason for a DLC whose free base game could not be added first."""
+    if "subid" in why.lower():
+        return (f"{reason}; the base game is free, but Steam only adds it in the Steam client "
+                f"(right-click → Add base game in Steam) – the DLC comes back by itself once you have it")
+    return f"{reason}; the free base game could not be added first ({why})"
+
+
 def claim_free_batch(
     flt: FreeSearchFilter,
     session: SteamWebSession,
@@ -1797,7 +1840,41 @@ def claim_free_batch(
     def limit_reached() -> bool:
         return limit is not None and stats.claimed >= limit
 
-    def skipped_by_precheck(item: FreeItem) -> bool:
+    base_tried: set[int] = set()
+
+    def claim_base_first(item: FreeItem, base: FreeItem) -> object:
+        """A DLC needs a base game that is free itself: add the base game first.
+
+        Returns ``"owned"`` (base game is there now – go on with the DLC), ``False`` (stop:
+        cooldown, limit, session) or a reason text why the base game could not be added.
+        """
+        if base.appid is None:
+            return "no AppID"
+        if base.appid in owned_appids:
+            return "owned"
+        prev = history.skipped.get(base.key)
+        if prev is not None and prev.category == SKIP_CAT_OWNED:
+            owned_appids.add(base.appid)
+            return "owned"
+        if prev is not None:
+            return prev.reason  # tried before (e.g. no free SubID) – do not ask Steam again
+        if base.appid in base_tried:
+            return "could not be added"
+        base_tried.add(base.appid)
+        emit(item, CLAIM_CHECKING, f"adding the free base game {base.display_name} first …")
+        log(f"Free Packages: 🧩 {item.display_name} needs {base.display_name} – the base game is free, adding it first …")
+        res = handle_one(base)
+        prev = history.skipped.get(base.key)
+        if base.appid in owned_appids or (prev is not None and prev.category == SKIP_CAT_OWNED) or (
+                base.subid is not None and base.subid in owned_subids):
+            owned_appids.add(base.appid)
+            return "owned"
+        if res is False:
+            return False
+        return prev.reason if prev is not None else "could not be added"
+
+    def skipped_by_precheck(item: FreeItem) -> object:
+        """True = skipped, False = go on and claim, ``"stop"`` = the run has to stop."""
         if precheck is None:
             return False
         try:
@@ -1807,7 +1884,17 @@ def claim_free_batch(
             return False
         if verdict is None:
             return False
-        category, reason, keep = verdict
+        category, reason, keep = verdict[0], verdict[1], verdict[2]
+        if len(verdict) > 3 and isinstance(verdict[3], FreeItem):
+            got = claim_base_first(item, verdict[3])
+            if got == "owned":
+                log(f"Free Packages: 🧩 base game ready – now adding {item.display_name}")
+                return False
+            if got is False:
+                record_rejected(item)
+                emit(item, "waiting", "")
+                return "stop"
+            reason = base_not_added_reason(reason, str(got))
         stats.skipped += 1
         if keep:
             history.record_skipped(item, reason, category=category)
@@ -1816,8 +1903,12 @@ def claim_free_batch(
         log(f"Free Packages: ⏭ {item.display_name} – {reason}")
         return True
 
-    def explained_by_postcheck(item: FreeItem, detail: str) -> bool:
-        """After a reason-less refusal (HTTP 500 …): is a missing base game the real cause?"""
+    def explained_by_postcheck(item: FreeItem, detail: str) -> object:
+        """After a reason-less refusal (HTTP 500 …): is a missing base game the real cause?
+
+        True = explained and skipped, False = a normal error, ``_RETRY`` = the free base game
+        was added just now, try the DLC again, ``"stop"`` = the run has to stop.
+        """
         if postcheck is None:
             return False
         try:
@@ -1827,7 +1918,18 @@ def claim_free_batch(
             return False
         if verdict is None:
             return False
-        category, reason, keep = verdict
+        category, reason, keep = verdict[0], verdict[1], verdict[2]
+        if len(verdict) > 3 and isinstance(verdict[3], FreeItem):
+            got = claim_base_first(item, verdict[3])
+            if got == "owned":
+                unrecord_rejected(item)
+                log(f"Free Packages: 🧩 base game ready – trying {item.display_name} again")
+                return _RETRY
+            if got is False:
+                record_rejected(item)
+                emit(item, "waiting", "")
+                return "stop"
+            reason = base_not_added_reason(reason, str(got))
         unrecord_rejected(item)
         stats.skipped += 1
         if keep:
@@ -1976,7 +2078,7 @@ def claim_free_batch(
                 persist()
                 emit(cand, CLAIM_SKIPPED, p_detail)
                 continue
-            if explained_by_postcheck(cand, p_detail):
+            if explained_by_postcheck(cand, p_detail) is not False:
                 continue  # base game missing – not a cooldown sign
             # Generic CLAIM_ERROR (e.g. HTTP 500): restore cand immediately back to normal waiting rank
             # so it never stays stuck green/pinned at the top, and allow 1 second independent random pick!
@@ -2070,7 +2172,10 @@ def claim_free_batch(
                 stats.already_owned += 1
                 emit(item, CLAIM_OWNED, "already in library / history")
                 return True
-        if skipped_by_precheck(item):
+        pre = skipped_by_precheck(item)
+        if pre == "stop":
+            return False
+        if pre:
             sleep_coop(min(request_delay, 1.0))
             return True
 
@@ -2229,7 +2334,12 @@ def claim_free_batch(
 
         # CLAIM_ERROR (HTTP 500, generic Steam failure, network error): do NOT bury immediately!
         # First ask the store whether a missing base game explains it (Steam says no reason).
-        if explained_by_postcheck(item, detail):
+        post = explained_by_postcheck(item, detail)
+        if post is _RETRY:
+            return _RETRY
+        if post == "stop":
+            return False
+        if post:
             sleep_coop(min(0.5, request_delay))
             return True
         stats.errors += 1

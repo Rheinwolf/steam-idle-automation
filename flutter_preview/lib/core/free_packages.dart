@@ -849,6 +849,7 @@ class FreePackagesService {
       if (res.group == kGroupUnavailable) return 'rejected';
     }
     final d = detail.toLowerCase();
+    if (d.contains('kostet geld') || d.contains('costs money')) return 'paid';
     if (d.contains('http 403')) return 'rejected';
     if (d.contains('manuell') || d.contains('manual')) return 'manual';
     if (d.contains('abgelehnt') || d.contains('rejected') || d.contains('auto-skip')) return 'rejected';
@@ -864,6 +865,7 @@ class FreePackagesService {
     'rejected': '✖ Abgelehnt (3×)',
     'base_game': '🔒 Basisspiel fehlt',
     'no_free_sub': '– Keine freie SubID',
+    'paid': '💰 Kostet Geld',
     'owned': '● Bereits vorhanden',
     'skipped': '– Übersprungen',
   };
