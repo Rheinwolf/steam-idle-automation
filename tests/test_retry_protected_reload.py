@@ -4,6 +4,7 @@ highlights that go away when you click somewhere else.
 """
 
 import importlib.util
+import os
 import json
 import sys
 import tempfile
@@ -175,6 +176,7 @@ class FreeReloadOptionTests(unittest.TestCase):
         self.assertEqual(fake._free_skips_dropped, 0)
 
 
+@unittest.skipUnless(sys.platform == "win32" or os.environ.get("DISPLAY"), "needs a display")
 class OutsideClickTests(unittest.TestCase):
     def test_widget_inside_walks_the_master_chain(self) -> None:
         from steam_idle.virtual_table import widget_inside

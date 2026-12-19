@@ -3,6 +3,7 @@ count and opens a menu; a single title can be retried with a right-click.
 """
 
 import importlib.util
+import os
 import sys
 import tempfile
 import unittest
@@ -84,6 +85,7 @@ class RetryOneTitleTests(unittest.TestCase):
 
 
 @unittest.skipUnless(HAS_TK, "tkinter not installed")
+@unittest.skipUnless(sys.platform == "win32" or os.environ.get("DISPLAY"), "needs a display")
 class ButtonPlacementTests(unittest.TestCase):
     def test_button_only_on_protected_tab_and_without_count(self) -> None:
         import tkinter as tk
