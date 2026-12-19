@@ -9,7 +9,25 @@ Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Releas
 ### Sicherheit – Zertifikate aus geprüften Bibliotheken
 - **Keine eigene Kryptografie mehr:** Schlüssel und Signatur der Handy-Fernbedienung erzeugt jetzt `pointycastle` statt unserer eigenen Kurvenrechnung. Das Zertifikat ist außerdem strenger aufgebaut (kein leeres Feld im Signaturverfahren), damit auch strenge TLS-Bibliotheken es annehmen.
 - **Für dich ändert sich nichts:** dieselben Dateien, gekoppelte Handys funktionieren weiter, der Fingerabdruck ändert sich nur, wenn ohnehin ein neues Zertifikat fällig ist.
-- **Tests:** Zertifikat-Tests neu geschrieben (mit OpenSSL geprüft), insgesamt 142.
+- **Tests:** Zertifikat-Tests neu geschrieben (mit OpenSSL geprüft), insgesamt 152.
+
+## [3.2.5] – 2026-12-19
+
+### Geändert – Klügere Zeitschätzung (ETA)
+- **Free Packages in Stufen:** ersetzt die feste Annahme von 45 pro Stunde. Die Schätzung teilt die offene Liste in erwartete Claims und schnelle Übersprünge, startet bei Steams echtem Limit (≈ 20 pro Stunde) und nutzt dann dein gemessenes Tempo; neue Tage zählen mehr.
+- **Tagesrhythmus:** lernt, zu welchen Stunden die App wirklich läuft; die Fertig-Zeit ist ein echtes Kalenderdatum.
+- **Erklärung per Mauszeiger:** Über eine ETA-Kachel fahren zeigt jede Stufe, die reine Laufzeit und eine realistische Spanne.
+- **Spielzeit & Achievements:** Während Free Packages läuft, zeigen die Kacheln auch die Zeit inklusive nachkommender Spiele. Achievements lernen Startzeit und Sekunden pro Achievement (ein künstliches Neuron).
+- **Gemeinsame Lerndatei:** dieselbe `eta_stats.json` (Version 2) wie das Python-Programm; übersprungene Pakete und Laufzeit werden jetzt alle paar Sekunden erfasst statt einmal pro Runde.
+- **Tests:** 6 neue Tests, 152 insgesamt.
+
+## [3.2.4] – 2026-12-19
+
+### Neu – Optionales Bibliothek-Aufräumen, klügeres Gratis-Lizenzen-Aufräumen
+- **Sammlungen aufräumen (optional):** Ein neuer Knopf in den Einstellungen legt zusätzliche Steam-Sammlungen nach Regeln an, die du ankreuzt: Haupt-Genre im Store, Spielzeit (nie / unter 1 h / 1–10 h / über 10 h), auf diesem PC installiert, Gratis-Lizenzen / Apps und 100 % Achievements. Von selbst passiert nichts. Deine eigenen Sammlungen und Sortierungen werden nie angefasst: Die App schreibt und entfernt nur Sammlungen, die sie selbst angelegt hat (erkennbar am Namens-Präfix). Steam muss geschlossen sein, vor jedem Schreiben wird ein Backup angelegt, und *Backup wiederherstellen* spielt es zurück.
+- **Gratis-Lizenzen-Aufräumen weiß, was in einem Paket steckt:** neue Spalten *Art* (Spiel, Demo, DLC, Software, Sonstiges) und *Achievements*, aus dem Steam-Store gelesen und 30 Tage zwischengespeichert, dazu ein Filter nach Art, z. B. nur *Demo*.
+- **Spiele mit Achievements sind geschützt:** *Spiele mit Achievements schützen* ist standardmäßig an. Solche Lizenzen sind ausgegraut, lassen sich nicht markieren und werden beim Entfernen ausgelassen – Gratisspiele mit Erfolgen bleiben, Demos können weg.
+- **Tests:** 4 neue Tests (`collections_tidy_test.dart, license_cleanup_test.dart`), insgesamt 146.
 
 ## [3.2.2] – 2026-12-19
 

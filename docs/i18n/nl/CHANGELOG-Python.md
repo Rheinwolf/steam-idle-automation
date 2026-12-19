@@ -10,7 +10,25 @@ Beide programma's delen één versienummer en verschijnen in dezelfde release. E
 - **Geen eigen cryptografie meer:** sleutel en certificaat van de telefoonbediening maakt nu het pakket `cryptography` (OpenSSL) in plaats van onze eigen curve-berekening.
 - **Voor jou verandert er niets:** dezelfde bestanden, gekoppelde telefoons blijven werken, de vingerafdruk verandert alleen als er toch een nieuw certificaat aan de beurt is.
 - **Starten vanuit de broncode:** `start.bat` / `start.sh` installeren `cryptography` zelf als het ontbreekt; zonder werkt de bediening onversleuteld en meldt dat in het logboek.
-- **Tests:** certificaattests herschreven (gecontroleerd met OpenSSL), 359 in totaal.
+- **Tests:** certificaattests herschreven (gecontroleerd met OpenSSL), 376 in totaal.
+
+## [3.2.5] – 2026-12-19
+
+### Gewijzigd – Slimmere tijdschatting (ETA)
+- **Free Packages in stappen:** de schatting splitst de open lijst in verwachte claims en snelle overslagen (geleerd van je runs) en begint bij Steams echte limiet van ongeveer 30 licenties per 90 minuten (≈ 20 per uur) in plaats van de eigen tellerinstelling. Daarna neemt je gemeten tempo het over; recente dagen tellen zwaarder.
+- **Dagritme:** het programma leert op welke uren het echt draait. De eindtijd is nu een echte kalenderdatum in plaats van „als de pc nooit slaapt”.
+- **Uitleg bij aanwijzen:** wijs een ETA-kaart aan om elke stap te zien: open pakketten, verwachte claims en overslagen, gemeten tempo, pure looptijd, je ritme en een realistische marge.
+- **Speeltijd & prestaties:** terwijl Free Packages draait, toont de kaart ook de tijd inclusief de games die nog binnenkomen. Prestaties leren de opstarttijd en de seconden per prestatie (een piepklein lineair model – één kunstmatig neuron).
+- **Gedeeld leerbestand:** beide programma's lezen en schrijven hetzelfde `eta_stats.json` (versie 2) en bewaren elkaars gegevens.
+- **Tests:** 5 nieuwe tests, 376 in totaal.
+
+## [3.2.4] – 2026-12-19
+
+### Toegevoegd – Optioneel bibliotheek opruimen, slimmer opruimen van gratis licenties
+- **Collecties opruimen (optioneel):** een nieuwe knop in Instellingen maakt extra Steam-collecties volgens de regels die je aanvinkt: hoofdgenre in de winkel, speeltijd (nooit / onder 1 u / 1–10 u / boven 10 u), geïnstalleerd op deze pc, gratis licenties / apps en 100 % prestaties. Standaard gebeurt er niets. Je eigen collecties en sortering worden nooit aangeraakt: de app schrijft en verwijdert alleen collecties die hij zelf maakte (herkenbaar aan een voorvoegsel). Steam moet gesloten zijn, elke schrijfactie maakt eerst een back-up en *Back-up terugzetten* zet die terug.
+- **Gratis licenties opruimen weet wat er in een pakket zit:** nieuwe kolommen *Soort* (spel, demo, DLC, software, overig) en *Prestaties*, uit de Steam-winkel gelezen en 30 dagen bewaard, plus een filter op soort, bv. alleen *Demo*.
+- **Spellen met prestaties zijn beschermd:** *Spellen met prestaties beschermen* staat standaard aan. Zulke licenties zijn grijs, kunnen niet gekozen worden en worden bij verwijderen overgeslagen: gratis spellen met prestaties blijven, demo's mogen weg.
+- **Tests:** 12 nieuwe tests (`test_collections_tidy.py, test_license_cleanup.py`), in totaal 371.
 
 ## [3.2.3] – 2026-12-19
 

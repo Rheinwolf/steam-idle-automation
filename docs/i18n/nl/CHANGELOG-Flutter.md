@@ -9,7 +9,25 @@ Beide programma's delen één versienummer en verschijnen in dezelfde release. E
 ### Beveiliging – Certificaten uit beproefde bibliotheken
 - **Geen eigen cryptografie meer:** sleutel en handtekening van de telefoonbediening maakt nu `pointycastle` in plaats van onze eigen curve-berekening. Het certificaat is ook strenger opgebouwd (geen leeg veld in het handtekeningalgoritme), zodat ook strenge TLS-bibliotheken het accepteren.
 - **Voor jou verandert er niets:** dezelfde bestanden, gekoppelde telefoons blijven werken, de vingerafdruk verandert alleen als er toch een nieuw certificaat aan de beurt is.
-- **Tests:** certificaattests herschreven (gecontroleerd met OpenSSL), 142 in totaal.
+- **Tests:** certificaattests herschreven (gecontroleerd met OpenSSL), 152 in totaal.
+
+## [3.2.5] – 2026-12-19
+
+### Gewijzigd – Slimmere tijdschatting (ETA)
+- **Free Packages in stappen:** vervangt de vaste aanname van 45 per uur. Splitst verwachte claims en snelle overslagen, begint bij Steams echte limiet (≈ 20 per uur) en gebruikt dan je gemeten tempo.
+- **Dagritme:** leert op welke uren de app echt draait; de eindtijd is een echte datum.
+- **Uitleg bij aanwijzen:** beweeg over een ETA-kaart voor elke stap, de pure looptijd en een realistische marge.
+- **Speeltijd & prestaties:** tijdens Free Packages tonen de kaarten ook de tijd inclusief games die nog komen. Prestaties leren opstarttijd en seconden per prestatie (één kunstmatig neuron).
+- **Gedeeld leerbestand:** hetzelfde `eta_stats.json` (versie 2) als het Python-programma; overslagen en looptijd worden elke paar seconden vastgelegd.
+- **Tests:** 6 nieuwe tests, 152 in totaal.
+
+## [3.2.4] – 2026-12-19
+
+### Toegevoegd – Optioneel bibliotheek opruimen, slimmer opruimen van gratis licenties
+- **Collecties opruimen (optioneel):** een nieuwe knop in Instellingen maakt extra Steam-collecties volgens de regels die je aanvinkt: hoofdgenre in de winkel, speeltijd (nooit / onder 1 u / 1–10 u / boven 10 u), geïnstalleerd op deze pc, gratis licenties / apps en 100 % prestaties. Standaard gebeurt er niets. Je eigen collecties en sortering worden nooit aangeraakt: de app schrijft en verwijdert alleen collecties die hij zelf maakte (herkenbaar aan een voorvoegsel). Steam moet gesloten zijn, elke schrijfactie maakt eerst een back-up en *Back-up terugzetten* zet die terug.
+- **Gratis licenties opruimen weet wat er in een pakket zit:** nieuwe kolommen *Soort* (spel, demo, DLC, software, overig) en *Prestaties*, uit de Steam-winkel gelezen en 30 dagen bewaard, plus een filter op soort, bv. alleen *Demo*.
+- **Spellen met prestaties zijn beschermd:** *Spellen met prestaties beschermen* staat standaard aan. Zulke licenties zijn grijs, kunnen niet gekozen worden en worden bij verwijderen overgeslagen: gratis spellen met prestaties blijven, demo's mogen weg.
+- **Tests:** 4 nieuwe tests (`collections_tidy_test.dart, license_cleanup_test.dart`), in totaal 146.
 
 ## [3.2.2] – 2026-12-19
 

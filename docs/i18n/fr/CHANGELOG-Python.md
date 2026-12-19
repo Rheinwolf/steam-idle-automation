@@ -10,7 +10,25 @@ Les deux programmes partagent un même numéro de version et sont publiés ensem
 - **Plus de cryptographie maison :** la clé et le certificat de la télécommande mobile sont désormais créés par le paquet `cryptography` (OpenSSL) au lieu de nos propres calculs de courbe.
 - **Rien ne change pour vous :** mêmes fichiers, les téléphones appairés continuent de fonctionner, l'empreinte ne change que lorsqu'un nouveau certificat est de toute façon prévu.
 - **Lancement depuis les sources :** `start.bat` / `start.sh` installent `cryptography` s'il manque ; sans lui, la télécommande fonctionne sans chiffrement et le signale dans le journal.
-- **Tests :** tests de certificat réécrits (vérifiés avec OpenSSL), 359 au total.
+- **Tests :** tests de certificat réécrits (vérifiés avec OpenSSL), 376 au total.
+
+## [3.2.5] – 2026-12-19
+
+### Modifié – Estimation du temps plus intelligente (ETA)
+- **Free Packages par étapes :** l'estimation sépare la liste ouverte en réclamations attendues et en sauts rapides (appris de vos exécutions) et part de la vraie limite de Steam d'environ 30 licences par 90 minutes (≈ 20 par heure) au lieu du réglage du compteur de l'appli. Ensuite, votre vitesse mesurée prend le relais ; les jours récents comptent davantage.
+- **Rythme quotidien :** le programme apprend à quelles heures il tourne vraiment. L'heure de fin est désormais une vraie date du calendrier au lieu de « si le PC ne dort jamais ».
+- **Expliqué au survol :** pointez une carte ETA pour voir chaque étape : paquets ouverts, réclamations et sauts attendus, vitesse mesurée, temps de fonctionnement pur, votre rythme et une fourchette réaliste.
+- **Temps de jeu & succès :** pendant que Free Packages tourne, la carte indique aussi la durée en comptant les jeux encore à venir. Les succès apprennent le temps de démarrage et les secondes par succès (un minuscule modèle linéaire – un neurone artificiel).
+- **Fichier d'apprentissage commun :** les deux programmes lisent et écrivent le même `eta_stats.json` (version 2) et conservent les données de l'autre.
+- **Tests :** 5 nouveaux tests, 376 au total.
+
+## [3.2.4] – 2026-12-19
+
+### Ajouté – Rangement facultatif de la bibliothèque, nettoyage plus malin des licences gratuites
+- **Ranger les collections (facultatif) :** un nouveau bouton dans les Paramètres crée des collections Steam supplémentaires selon les règles cochées : genre principal du magasin, temps de jeu (jamais / moins d'1 h / 1–10 h / plus de 10 h), installé sur ce PC, licences gratuites / applications et succès à 100 %. Rien ne se passe par défaut. Vos propres collections et tris ne sont jamais touchés : l'application n'écrit et ne supprime que les collections qu'elle a créées (repérées par un préfixe). Steam doit être fermé, chaque écriture fait d'abord une sauvegarde et *Restaurer la sauvegarde* la remet en place.
+- **Le nettoyage des licences gratuites sait ce que contient un paquet :** nouvelles colonnes *Type* (jeu, démo, DLC, logiciel, autre) et *Succès*, lues dans le magasin Steam et mises en cache 30 jours, plus un filtre par type, p. ex. *Démo* uniquement.
+- **Les jeux avec succès sont protégés :** *Protéger les jeux avec succès* est activé par défaut. Ces licences sont grisées, ne peuvent pas être sélectionnées et sont exclues de la suppression : les jeux gratuits avec succès restent, les démos peuvent partir.
+- **Tests :** 12 nouveaux tests (`test_collections_tidy.py, test_license_cleanup.py`), 371 au total.
 
 ## [3.2.3] – 2026-12-19
 

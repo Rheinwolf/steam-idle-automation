@@ -10,7 +10,25 @@ Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Releas
 - **Keine eigene Kryptografie mehr:** Schlüssel und Zertifikat der Handy-Fernbedienung erzeugt jetzt das Paket `cryptography` (OpenSSL) statt unserer eigenen Kurvenrechnung.
 - **Für dich ändert sich nichts:** dieselben Dateien, gekoppelte Handys funktionieren weiter, der Fingerabdruck ändert sich nur, wenn ohnehin ein neues Zertifikat fällig ist.
 - **Start aus dem Quellcode:** `start.bat` / `start.sh` installieren `cryptography` selbst, wenn es fehlt; ohne läuft die Fernbedienung unverschlüsselt und meldet das im Protokoll.
-- **Tests:** Zertifikat-Tests neu geschrieben (mit OpenSSL geprüft), insgesamt 359.
+- **Tests:** Zertifikat-Tests neu geschrieben (mit OpenSSL geprüft), insgesamt 376.
+
+## [3.2.5] – 2026-12-19
+
+### Geändert – Klügere Zeitschätzung (ETA)
+- **Free Packages in Stufen:** Die Schätzung teilt die offene Liste jetzt in erwartete Claims und schnelle Übersprünge (gelernt aus deinen Läufen) und startet bei Steams echtem Limit von etwa 30 Lizenzen pro 90 Minuten (≈ 20 pro Stunde) statt bei der eigenen Zähler-Einstellung. Danach übernimmt dein gemessenes Tempo; neue Tage zählen mehr als alte.
+- **Tagesrhythmus:** Das Programm lernt, zu welchen Stunden es wirklich läuft. Die Fertig-Zeit ist jetzt ein echtes Kalenderdatum statt „wenn der PC nie schläft“.
+- **Erklärung per Mauszeiger:** Zeig auf eine ETA-Kachel und du siehst jede Stufe: offene Pakete, erwartete Claims und Übersprünge, gemessenes Tempo, reine Laufzeit, deinen Rhythmus und eine realistische Spanne (von – bis).
+- **Spielzeit & Achievements:** Während Free Packages läuft, zeigt die Kachel auch die Zeit inklusive der Spiele, die noch nachkommen. Achievements lernen Startzeit und Sekunden pro Achievement aus fertigen Spielen (ein winziges lineares Modell – ein künstliches Neuron).
+- **Gemeinsame Lerndatei:** Beide Programme lesen und schreiben jetzt dieselbe `eta_stats.json` (Version 2) und behalten die Daten des anderen.
+- **Tests:** 5 neue Tests, 376 insgesamt.
+
+## [3.2.4] – 2026-12-19
+
+### Neu – Optionales Bibliothek-Aufräumen, klügeres Gratis-Lizenzen-Aufräumen
+- **Sammlungen aufräumen (optional):** Ein neuer Knopf in den Einstellungen legt zusätzliche Steam-Sammlungen nach Regeln an, die du ankreuzt: Haupt-Genre im Store, Spielzeit (nie / unter 1 h / 1–10 h / über 10 h), auf diesem PC installiert, Gratis-Lizenzen / Apps und 100 % Achievements. Von selbst passiert nichts. Deine eigenen Sammlungen und Sortierungen werden nie angefasst: Die App schreibt und entfernt nur Sammlungen, die sie selbst angelegt hat (erkennbar am Namens-Präfix). Steam muss geschlossen sein, vor jedem Schreiben wird ein Backup angelegt, und *Backup wiederherstellen* spielt es zurück.
+- **Gratis-Lizenzen-Aufräumen weiß, was in einem Paket steckt:** neue Spalten *Art* (Spiel, Demo, DLC, Software, Sonstiges) und *Achievements*, aus dem Steam-Store gelesen und 30 Tage zwischengespeichert, dazu ein Filter nach Art, z. B. nur *Demo*.
+- **Spiele mit Achievements sind geschützt:** *Spiele mit Achievements schützen* ist standardmäßig an. Solche Lizenzen sind ausgegraut, lassen sich nicht markieren und werden beim Entfernen ausgelassen – Gratisspiele mit Erfolgen bleiben, Demos können weg.
+- **Tests:** 12 neue Tests (`test_collections_tidy.py, test_license_cleanup.py`), insgesamt 371.
 
 ## [3.2.3] – 2026-12-19
 

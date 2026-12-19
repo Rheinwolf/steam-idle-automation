@@ -10,7 +10,25 @@ Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. We
 - **Koniec z własną kryptografią:** klucz i certyfikat pilota w telefonie tworzy teraz pakiet `cryptography` (OpenSSL) zamiast naszych własnych obliczeń na krzywej.
 - **Dla Ciebie nic się nie zmienia:** te same pliki, sparowane telefony działają dalej, odcisk zmienia się tylko wtedy, gdy i tak przypada nowy certyfikat.
 - **Uruchamianie ze źródeł:** `start.bat` / `start.sh` same instalują `cryptography`, jeśli go brakuje; bez niego pilot działa bez szyfrowania i zgłasza to w dzienniku.
-- **Testy:** testy certyfikatów napisane od nowa (sprawdzone OpenSSL), łącznie 359.
+- **Testy:** testy certyfikatów napisane od nowa (sprawdzone OpenSSL), łącznie 376.
+
+## [3.2.5] – 2026-12-19
+
+### Zmieniono – Mądrzejsze szacowanie czasu (ETA)
+- **Free Packages etapami:** szacunek dzieli otwartą listę na spodziewane odebrania i szybkie pominięcia (wyuczone z twoich przebiegów) i startuje od prawdziwego limitu Steam, około 30 licencji na 90 minut (≈ 20 na godzinę), zamiast od ustawienia licznika aplikacji. Potem przejmuje twoje zmierzone tempo; ostatnie dni liczą się bardziej.
+- **Rytm dnia:** program uczy się, w których godzinach naprawdę działa. Czas zakończenia to teraz prawdziwa data w kalendarzu zamiast „gdyby PC nigdy nie spał”.
+- **Wyjaśnienie po najechaniu:** wskaż kafelek ETA, aby zobaczyć każdy etap: otwarte pakiety, spodziewane odebrania i pominięcia, zmierzone tempo, czysty czas pracy, twój rytm i realistyczny zakres.
+- **Czas gry i osiągnięcia:** gdy działa Free Packages, kafelek pokazuje też czas z grami, które jeszcze dojdą. Osiągnięcia uczą się czasu startu i sekund na osiągnięcie (malutki model liniowy – jeden sztuczny neuron).
+- **Wspólny plik nauki:** oba programy czytają i zapisują ten sam `eta_stats.json` (wersja 2) i zachowują dane drugiego.
+- **Testy:** 5 nowych testów, łącznie 376.
+
+## [3.2.4] – 2026-12-19
+
+### Dodano – Opcjonalne porządkowanie biblioteki, sprytniejsze usuwanie darmowych licencji
+- **Porządkowanie kolekcji (opcjonalne):** nowy przycisk w Ustawieniach tworzy dodatkowe kolekcje Steam według zaznaczonych reguł: główny gatunek ze sklepu, czas gry (nigdy / poniżej 1 h / 1–10 h / ponad 10 h), zainstalowane na tym PC, darmowe licencje / aplikacje i 100 % osiągnięć. Domyślnie nic się nie dzieje. Twoje własne kolekcje i sortowanie nigdy nie są ruszane: aplikacja zapisuje i usuwa tylko kolekcje, które sama utworzyła (oznaczone prefiksem). Steam musi być zamknięty, każdy zapis najpierw tworzy kopię, a *Przywróć kopię* ją przywraca.
+- **Usuwanie darmowych licencji wie, co jest w pakiecie:** nowe kolumny *Rodzaj* (gra, demo, DLC, oprogramowanie, inne) i *Osiągnięcia*, odczytywane ze sklepu Steam i zapamiętywane na 30 dni, oraz filtr rodzaju, np. tylko *Demo*.
+- **Gry z osiągnięciami są chronione:** *Chroń gry z osiągnięciami* jest domyślnie włączone. Takie licencje są wyszarzone, nie da się ich zaznaczyć i są pomijane przy usuwaniu: darmowe gry z osiągnięciami zostają, dema mogą zniknąć.
+- **Testy:** 12 nowych testów (`test_collections_tidy.py, test_license_cleanup.py`), łącznie 371.
 
 ## [3.2.3] – 2026-12-19
 

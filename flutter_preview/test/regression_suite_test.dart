@@ -135,7 +135,7 @@ void main() {
       expect(parsed, [41201, 34912, 98112]);
     });
 
-    test('Adaptive ETA: handles endless 0/0 mode, parallel playtime, achievements & 50/h free rhythm', () {
+    test('Adaptive ETA: handles endless 0/0 mode, parallel playtime, achievements & free burst guard', () {
       final eta = EtaEngine();
       final games = [
         PreviewGame(appid: 1, name: 'G1', playtimeMinutes: 0, targetMinutes: 120, achUnlocked: 0, achTotal: 10),
@@ -158,10 +158,11 @@ void main() {
       final resAch = eta.estimateAchievements(games, const AppConfig(achievementsDelaySeconds: 1.0), 1);
       expect(resAch.seconds, greaterThan(10));
 
-      // Free Packages ETA uses 50/h cap even if burst rate was faster
-      eta.recordFreeProgress(claimed: 200, activeSec: 7200); // 100/h burst -> clamped to 50/h
+      // Free Packages: a fast burst never beats the activation limit (burst guard)
+      eta.recordFreeProgress(claimed: 200, activeSec: 3600);
       final resFree = eta.estimateFreePackages(100);
-      expect(resFree.seconds, closeTo(7200, 1)); // 100 / 50h = 2h = 7200s
+      expect(resFree.ratePerHour, lessThanOrEqualTo(50));
+      expect(resFree.details, isNotEmpty);
     });
 
     test('3-level DebugLogger writes continuously with restart dividers & redacts all secrets', () async {

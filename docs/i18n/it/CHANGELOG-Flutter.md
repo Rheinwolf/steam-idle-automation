@@ -9,7 +9,25 @@ Entrambi i programmi condividono lo stesso numero di versione e vengono pubblica
 ### Sicurezza – Certificati da librerie collaudate
 - **Niente più crittografia fatta in casa:** chiave e firma del telecomando da telefono ora le crea `pointycastle` invece dei nostri calcoli sulla curva. Il certificato è anche più rigoroso (nessun campo vuoto nell'algoritmo di firma), quindi lo accettano anche le librerie TLS più severe.
 - **Per te non cambia nulla:** stessi file, i telefoni associati continuano a funzionare, l'impronta cambia solo quando è comunque previsto un nuovo certificato.
-- **Test:** test dei certificati riscritti (verificati con OpenSSL), 142 in totale.
+- **Test:** test dei certificati riscritti (verificati con OpenSSL), 152 in totale.
+
+## [3.2.5] – 2026-12-19
+
+### Modificato – Stima dei tempi più intelligente (ETA)
+- **Free Packages a stadi:** sostituisce la stima fissa di 45 all'ora. Separa riscatti previsti e salti rapidi, parte dal vero limite di Steam (≈ 20 all'ora) e poi usa la tua velocità misurata.
+- **Ritmo giornaliero:** impara in quali ore l'app gira davvero; l'ora di fine è una vera data.
+- **Spiegato al passaggio del mouse:** passa sopra una scheda ETA per vedere ogni stadio, il tempo puro e un intervallo realistico.
+- **Tempo di gioco e obiettivi:** con Free Packages attivo, le schede mostrano anche il tempo con i giochi in arrivo. Gli obiettivi imparano avvio e secondi per obiettivo (un neurone artificiale).
+- **File di apprendimento condiviso:** lo stesso `eta_stats.json` (versione 2) del programma Python; salti e tempo registrati ogni pochi secondi.
+- **Test:** 6 nuovi test, 152 in totale.
+
+## [3.2.4] – 2026-12-19
+
+### Aggiunto – Riordino facoltativo della libreria, pulizia più furba delle licenze gratuite
+- **Riordina raccolte (facoltativo):** un nuovo pulsante nelle Impostazioni crea raccolte Steam aggiuntive secondo le regole spuntate: genere principale nello store, tempo di gioco (mai / meno di 1 h / 1–10 h / oltre 10 h), installato su questo PC, licenze gratuite / app e obiettivi al 100 %. Di default non succede nulla. Le tue raccolte e il tuo ordine non vengono mai toccati: l'app scrive e rimuove solo le raccolte create da lei (riconoscibili da un prefisso). Steam deve essere chiuso, ogni scrittura fa prima un backup e *Ripristina backup* lo rimette.
+- **La pulizia delle licenze gratuite sa cosa contiene un pacchetto:** nuove colonne *Tipo* (gioco, demo, DLC, software, altro) e *Obiettivi*, lette dallo store di Steam e memorizzate per 30 giorni, più un filtro per tipo, ad es. solo *Demo*.
+- **I giochi con obiettivi sono protetti:** *Proteggi i giochi con obiettivi* è attivo di default. Queste licenze sono in grigio, non si possono selezionare e vengono escluse dalla rimozione: i giochi gratuiti con obiettivi restano, le demo possono sparire.
+- **Test:** 4 nuovi test (`collections_tidy_test.dart, license_cleanup_test.dart`), 146 in totale.
 
 ## [3.2.2] – 2026-12-19
 

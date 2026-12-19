@@ -10,7 +10,25 @@ Ambos programas comparten un mismo número de versión y se publican juntos. Una
 - **Se acabó la criptografía propia:** la clave y el certificado del control remoto móvil los crea ahora el paquete `cryptography` (OpenSSL) en lugar de nuestros propios cálculos de curva.
 - **Para ti no cambia nada:** mismos archivos, los móviles emparejados siguen funcionando, la huella solo cambia cuando toca un certificado nuevo de todos modos.
 - **Ejecutar desde el código:** `start.bat` / `start.sh` instalan `cryptography` si falta; sin él, el control remoto funciona sin cifrado y lo indica en el registro.
-- **Pruebas:** pruebas de certificado reescritas (comprobadas con OpenSSL), 359 en total.
+- **Pruebas:** pruebas de certificado reescritas (comprobadas con OpenSSL), 376 en total.
+
+## [3.2.5] – 2026-12-19
+
+### Cambiado – Estimación de tiempo más inteligente (ETA)
+- **Free Packages por etapas:** la estimación divide la lista abierta en reclamaciones esperadas y saltos rápidos (aprendidos de tus ejecuciones) y parte del límite real de Steam de unas 30 licencias cada 90 minutos (≈ 20 por hora) en lugar del ajuste del contador de la app. Después usa tu velocidad medida; los días recientes cuentan más.
+- **Ritmo diario:** el programa aprende en qué horas funciona de verdad. La hora de fin es ahora una fecha real del calendario en vez de «si el PC nunca duerme».
+- **Explicado al pasar el ratón:** señala una tarjeta ETA para ver cada etapa: paquetes abiertos, reclamaciones y saltos esperados, velocidad medida, tiempo puro, tu ritmo y un rango realista.
+- **Tiempo de juego y logros:** mientras Free Packages funciona, la tarjeta muestra también el tiempo contando los juegos que aún llegarán. Los logros aprenden el tiempo de arranque y los segundos por logro (un diminuto modelo lineal: una neurona artificial).
+- **Archivo de aprendizaje compartido:** ambos programas leen y escriben el mismo `eta_stats.json` (versión 2) y conservan los datos del otro.
+- **Pruebas:** 5 pruebas nuevas, 376 en total.
+
+## [3.2.4] – 2026-12-19
+
+### Añadido – Orden opcional de la biblioteca, limpieza de licencias gratuitas más lista
+- **Ordenar colecciones (opcional):** un nuevo botón en Ajustes crea colecciones de Steam adicionales según las reglas que marques: género principal de la tienda, tiempo de juego (nunca / menos de 1 h / 1–10 h / más de 10 h), instalado en este PC, licencias gratuitas / apps y logros al 100 %. Por defecto no pasa nada. Tus propias colecciones y tu orden nunca se tocan: la app solo escribe y borra las colecciones que creó ella (marcadas con un prefijo). Steam debe estar cerrado, cada escritura hace antes una copia y *Restaurar copia* la devuelve.
+- **La limpieza de licencias gratuitas sabe qué contiene un paquete:** nuevas columnas *Tipo* (juego, demo, DLC, software, otro) y *Logros*, leídas de la tienda de Steam y guardadas 30 días, además de un filtro por tipo, p. ej. solo *Demo*.
+- **Los juegos con logros están protegidos:** *Proteger juegos con logros* está activado por defecto. Esas licencias aparecen en gris, no se pueden marcar y quedan fuera al borrar: los juegos gratis con logros se quedan, las demos pueden irse.
+- **Pruebas:** 12 pruebas nuevas (`test_collections_tidy.py, test_license_cleanup.py`), 371 en total.
 
 ## [3.2.3] – 2026-12-19
 

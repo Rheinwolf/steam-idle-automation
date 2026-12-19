@@ -9,7 +9,25 @@ Both programs share one version number and come in the same release. A version t
 ### Security – Certificates from proven libraries
 - **No cryptography of our own any more:** the phone remote's key and signature are now made by `pointycastle` instead of our own curve maths. The certificate is also stricter now (no empty field in the signature algorithm), so even strict TLS libraries accept it.
 - **Nothing changes for you:** same files, paired phones keep working, the fingerprint only changes when a new certificate is due anyway.
-- **Tests:** certificate tests rewritten (checked with OpenSSL), 142 in total.
+- **Tests:** certificate tests rewritten (checked with OpenSSL), 152 in total.
+
+## [3.2.5] – 2026-12-19
+
+### Changed – Smarter time estimates (ETA)
+- **Free Packages in stages:** replaces the fixed guess of 45 per hour. The estimate splits the open list into expected claims and quick skips, starts from Steam's real limit (≈ 20 per hour) and then uses your measured speed; recent days count more.
+- **Daily rhythm:** learns in which hours the app actually runs; the finish time is a real calendar date.
+- **Explained on hover:** hover an ETA card to see every stage, the pure running time and a realistic range.
+- **Playtime & Achievements:** while Free Packages is running, the cards also show the time including games still coming in. Achievements learn start-up time and seconds per achievement (one artificial neuron).
+- **Shared learning file:** same `eta_stats.json` (version 2) as the Python program; skipped packages and running time are now recorded every few seconds instead of once per round.
+- **Tests:** 6 new tests, 152 in total.
+
+## [3.2.4] – 2026-12-19
+
+### Added – Optional library tidy-up, smarter free-license clean-up
+- **Tidy collections (optional):** a new button in Settings builds extra Steam collections from rules you tick: main store genre, playtime (never / under 1 h / 1–10 h / over 10 h), installed on this PC, free licenses / apps, and 100 % achievements. Nothing happens by default. Your own collections and sorting are never touched: the app only writes and removes collections it created itself (marked by a name prefix). Steam has to be closed, every write makes a backup first, and *Restore backup* puts it back.
+- **Free-license clean-up knows what a package is:** new *Type* column (game, demo, DLC, software, other) and *Achievements* column, read from the Steam store and cached for 30 days, plus a type filter, e.g. *Demo* only.
+- **Games with achievements are protected:** *Protect games with achievements* is on by default. Such licenses are greyed out, cannot be selected and are left out of a removal, so free games with achievements stay while demos can go.
+- **Tests:** 4 new tests (`collections_tidy_test.dart, license_cleanup_test.dart`), 146 in total.
 
 ## [3.2.2] – 2026-12-19
 

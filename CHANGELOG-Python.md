@@ -10,7 +10,25 @@ Both programs share one version number and come in the same release. A version t
 - **No cryptography of our own any more:** the phone remote's key and certificate are now made by the `cryptography` package (OpenSSL) instead of our own curve maths.
 - **Nothing changes for you:** same files, paired phones keep working, the fingerprint only changes when a new certificate is due anyway.
 - **Running from source:** `start.bat` / `start.sh` install `cryptography` by themselves if it is missing; without it the remote runs unencrypted and says so in the log.
-- **Tests:** certificate tests rewritten (checked with OpenSSL), 359 in total.
+- **Tests:** certificate tests rewritten (checked with OpenSSL), 376 in total.
+
+## [3.2.5] – 2026-12-19
+
+### Changed – Smarter time estimates (ETA)
+- **Free Packages in stages:** the estimate now splits the open list into expected claims and quick skips (learned from your runs) and starts from Steam's real limit of about 30 licenses per 90 minutes (≈ 20 per hour) instead of the app's own counter setting. Then it switches to your measured speed; recent days count more than old ones.
+- **Daily rhythm:** the program learns in which hours it actually runs. The finish time is now a real calendar date instead of "if the PC never sleeps".
+- **Explained on hover:** point at an ETA card to see every stage: open packages, expected claims and skips, measured speed, pure running time, your rhythm and a realistic range (from – to).
+- **Playtime & Achievements:** while Free Packages is running, the card also shows how long it takes including the games still coming in. Achievements learn the start-up time and the seconds per achievement from finished games (a tiny linear model – one artificial neuron).
+- **Shared learning file:** both programs now read and write the same `eta_stats.json` (version 2) and keep each other's data.
+- **Tests:** 5 new tests, 376 in total.
+
+## [3.2.4] – 2026-12-19
+
+### Added – Optional library tidy-up, smarter free-license clean-up
+- **Tidy collections (optional):** a new button in Settings builds extra Steam collections from rules you tick: main store genre, playtime (never / under 1 h / 1–10 h / over 10 h), installed on this PC, free licenses / apps, and 100 % achievements. Nothing happens by default. Your own collections and sorting are never touched: the app only writes and removes collections it created itself (marked by a name prefix). Steam has to be closed, every write makes a backup first, and *Restore backup* puts it back.
+- **Free-license clean-up knows what a package is:** new *Type* column (game, demo, DLC, software, other) and *Achievements* column, read from the Steam store and cached for 30 days, plus a type filter, e.g. *Demo* only.
+- **Games with achievements are protected:** *Protect games with achievements* is on by default. Such licenses are greyed out, cannot be selected and are left out of a removal, so free games with achievements stay while demos can go.
+- **Tests:** 12 new tests (`test_collections_tidy.py, test_license_cleanup.py`), 371 in total.
 
 ## [3.2.3] – 2026-12-19
 

@@ -10,7 +10,25 @@ Entrambi i programmi condividono lo stesso numero di versione e vengono pubblica
 - **Niente più crittografia fatta in casa:** chiave e certificato del telecomando da telefono ora li crea il pacchetto `cryptography` (OpenSSL) invece dei nostri calcoli sulla curva.
 - **Per te non cambia nulla:** stessi file, i telefoni associati continuano a funzionare, l'impronta cambia solo quando è comunque previsto un nuovo certificato.
 - **Avvio dai sorgenti:** `start.bat` / `start.sh` installano `cryptography` da soli se manca; senza, il telecomando funziona senza cifratura e lo segnala nel registro.
-- **Test:** test dei certificati riscritti (verificati con OpenSSL), 359 in totale.
+- **Test:** test dei certificati riscritti (verificati con OpenSSL), 376 in totale.
+
+## [3.2.5] – 2026-12-19
+
+### Modificato – Stima dei tempi più intelligente (ETA)
+- **Free Packages a stadi:** la stima divide l'elenco aperto in riscatti previsti e salti rapidi (appresi dalle tue esecuzioni) e parte dal vero limite di Steam di circa 30 licenze ogni 90 minuti (≈ 20 all'ora) invece dell'impostazione del contatore dell'app. Poi passa alla tua velocità misurata; i giorni recenti contano di più.
+- **Ritmo giornaliero:** il programma impara in quali ore gira davvero. L'ora di fine è ora una vera data di calendario invece di «se il PC non dorme mai».
+- **Spiegato al passaggio del mouse:** punta una scheda ETA per vedere ogni stadio: pacchetti aperti, riscatti e salti previsti, velocità misurata, tempo puro, il tuo ritmo e un intervallo realistico.
+- **Tempo di gioco e obiettivi:** mentre Free Packages è attivo, la scheda mostra anche il tempo includendo i giochi ancora in arrivo. Gli obiettivi imparano il tempo di avvio e i secondi per obiettivo (un minuscolo modello lineare – un neurone artificiale).
+- **File di apprendimento condiviso:** entrambi i programmi leggono e scrivono lo stesso `eta_stats.json` (versione 2) e conservano i dati dell'altro.
+- **Test:** 5 nuovi test, 376 in totale.
+
+## [3.2.4] – 2026-12-19
+
+### Aggiunto – Riordino facoltativo della libreria, pulizia più furba delle licenze gratuite
+- **Riordina raccolte (facoltativo):** un nuovo pulsante nelle Impostazioni crea raccolte Steam aggiuntive secondo le regole spuntate: genere principale nello store, tempo di gioco (mai / meno di 1 h / 1–10 h / oltre 10 h), installato su questo PC, licenze gratuite / app e obiettivi al 100 %. Di default non succede nulla. Le tue raccolte e il tuo ordine non vengono mai toccati: l'app scrive e rimuove solo le raccolte create da lei (riconoscibili da un prefisso). Steam deve essere chiuso, ogni scrittura fa prima un backup e *Ripristina backup* lo rimette.
+- **La pulizia delle licenze gratuite sa cosa contiene un pacchetto:** nuove colonne *Tipo* (gioco, demo, DLC, software, altro) e *Obiettivi*, lette dallo store di Steam e memorizzate per 30 giorni, più un filtro per tipo, ad es. solo *Demo*.
+- **I giochi con obiettivi sono protetti:** *Proteggi i giochi con obiettivi* è attivo di default. Queste licenze sono in grigio, non si possono selezionare e vengono escluse dalla rimozione: i giochi gratuiti con obiettivi restano, le demo possono sparire.
+- **Test:** 12 nuovi test (`test_collections_tidy.py, test_license_cleanup.py`), 371 in totale.
 
 ## [3.2.3] – 2026-12-19
 

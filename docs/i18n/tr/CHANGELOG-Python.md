@@ -10,7 +10,25 @@
 - **Artık kendi kriptografimiz yok:** telefon kumandasının anahtarı ve sertifikası artık kendi eğri hesaplarımız yerine `cryptography` paketi (OpenSSL) tarafından oluşturuluyor.
 - **Sizin için hiçbir şey değişmiyor:** aynı dosyalar, eşleşmiş telefonlar çalışmaya devam ediyor, parmak izi yalnızca zaten yeni bir sertifika zamanı geldiğinde değişiyor.
 - **Kaynaktan çalıştırma:** `start.bat` / `start.sh` eksikse `cryptography` paketini kendileri kurar; o olmadan kumanda şifresiz çalışır ve bunu günlüğe yazar.
-- **Testler:** sertifika testleri yeniden yazıldı (OpenSSL ile denetlendi), toplam 359.
+- **Testler:** sertifika testleri yeniden yazıldı (OpenSSL ile denetlendi), toplam 376.
+
+## [3.2.5] – 2026-12-19
+
+### Değiştirildi – Daha akıllı süre tahmini (ETA)
+- **Aşamalı Free Packages:** tahmin artık açık listeyi beklenen alımlar ve hızlı atlamalar olarak ayırır (çalıştırmalarınızdan öğrenilir) ve uygulamanın sayaç ayarı yerine Steam'in gerçek sınırından, yani 90 dakikada yaklaşık 30 lisanstan (≈ saatte 20) başlar. Ardından ölçülen hızınız devreye girer; yakın günler daha çok sayılır.
+- **Günlük ritim:** program hangi saatlerde gerçekten çalıştığını öğrenir. Bitiş zamanı artık "PC hiç uyumazsa" yerine gerçek bir takvim tarihidir.
+- **Üzerine gelince açıklama:** her aşamayı görmek için bir ETA kartının üzerine gelin: açık paketler, beklenen alımlar ve atlamalar, ölçülen hız, saf çalışma süresi, ritminiz ve gerçekçi bir aralık.
+- **Oyun süresi ve başarımlar:** Free Packages çalışırken kart, henüz gelecek oyunlar dahil süreyi de gösterir. Başarımlar, bitmiş oyunlardan açılış süresini ve başarım başına saniyeyi öğrenir (minik bir doğrusal model – tek bir yapay nöron).
+- **Ortak öğrenme dosyası:** iki program da aynı `eta_stats.json` (sürüm 2) dosyasını okuyup yazar ve birbirinin verisini korur.
+- **Testler:** 5 yeni test, toplam 376.
+
+## [3.2.4] – 2026-12-19
+
+### Eklendi – İsteğe bağlı kütüphane düzenleme, daha akıllı ücretsiz lisans temizliği
+- **Koleksiyonları düzenle (isteğe bağlı):** Ayarlar'daki yeni düğme, işaretlediğin kurallara göre ek Steam koleksiyonları oluşturur: mağazadaki ana tür, oynama süresi (hiç / 1 saatten az / 1–10 saat / 10 saatten fazla), bu bilgisayarda kurulu, ücretsiz lisanslar / uygulamalar ve %100 başarım. Varsayılan olarak hiçbir şey olmaz. Kendi koleksiyonlarına ve sıralamana asla dokunulmaz: uygulama yalnızca kendi oluşturduğu koleksiyonları (ad önekiyle işaretli) yazar ve siler. Steam kapalı olmalı, her yazmadan önce yedek alınır ve *Yedeği geri yükle* onu geri koyar.
+- **Ücretsiz lisans temizliği paketin içinde ne olduğunu bilir:** Steam mağazasından okunan ve 30 gün önbelleğe alınan yeni *Tür* (oyun, demo, DLC, yazılım, diğer) ve *Başarımlar* sütunları, ayrıca tür filtresi, ör. yalnızca *Demo*.
+- **Başarımlı oyunlar korunur:** *Başarımlı oyunları koru* varsayılan olarak açık. Bu lisanslar gri görünür, seçilemez ve silmede atlanır: başarımlı ücretsiz oyunlar kalır, demolar gidebilir.
+- **Testler:** 12 yeni test (`test_collections_tidy.py, test_license_cleanup.py`), toplam 371.
 
 ## [3.2.3] – 2026-12-19
 

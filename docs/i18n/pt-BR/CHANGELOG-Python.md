@@ -10,7 +10,25 @@ Os dois programas compartilham um mesmo número de versão e saem no mesmo relea
 - **Sem criptografia própria:** a chave e o certificado do controle remoto pelo celular agora são criados pelo pacote `cryptography` (OpenSSL) em vez dos nossos próprios cálculos de curva.
 - **Nada muda para você:** os mesmos arquivos, celulares pareados continuam funcionando, a impressão digital só muda quando um novo certificado já estava previsto.
 - **Executar pelo código-fonte:** `start.bat` / `start.sh` instalam `cryptography` sozinhos se faltar; sem ele, o controle remoto funciona sem criptografia e avisa no log.
-- **Testes:** testes de certificado reescritos (verificados com OpenSSL), 359 no total.
+- **Testes:** testes de certificado reescritos (verificados com OpenSSL), 376 no total.
+
+## [3.2.5] – 2026-12-19
+
+### Alterado – Estimativa de tempo mais inteligente (ETA)
+- **Free Packages em etapas:** a estimativa divide a lista aberta em resgates esperados e pulos rápidos (aprendidos das suas execuções) e começa pelo limite real da Steam de cerca de 30 licenças a cada 90 minutos (≈ 20 por hora) em vez da configuração do contador do app. Depois usa a sua velocidade medida; dias recentes contam mais.
+- **Ritmo diário:** o programa aprende em quais horas ele realmente roda. O horário de término agora é uma data real do calendário em vez de "se o PC nunca dormir".
+- **Explicado ao passar o mouse:** aponte para um cartão de ETA para ver cada etapa: pacotes abertos, resgates e pulos esperados, velocidade medida, tempo puro, seu ritmo e uma faixa realista.
+- **Tempo de jogo e conquistas:** enquanto o Free Packages roda, o cartão também mostra o tempo incluindo os jogos que ainda vão chegar. As conquistas aprendem o tempo de inicialização e os segundos por conquista (um minúsculo modelo linear – um neurônio artificial).
+- **Arquivo de aprendizado compartilhado:** os dois programas leem e gravam o mesmo `eta_stats.json` (versão 2) e mantêm os dados um do outro.
+- **Testes:** 5 testes novos, 376 no total.
+
+## [3.2.4] – 2026-12-19
+
+### Adicionado – Organização opcional da biblioteca, limpeza de licenças grátis mais esperta
+- **Organizar coleções (opcional):** um novo botão nas Configurações cria coleções extras da Steam pelas regras que você marcar: gênero principal da loja, tempo de jogo (nunca / menos de 1 h / 1–10 h / mais de 10 h), instalado neste PC, licenças grátis / apps e 100 % das conquistas. Por padrão nada acontece. Suas próprias coleções e ordenações nunca são tocadas: o app só grava e remove coleções que ele mesmo criou (marcadas por um prefixo). A Steam precisa estar fechada, cada gravação faz um backup antes e *Restaurar backup* o devolve.
+- **A limpeza de licenças grátis sabe o que há em um pacote:** novas colunas *Tipo* (jogo, demo, DLC, software, outro) e *Conquistas*, lidas da loja Steam e guardadas por 30 dias, mais um filtro por tipo, ex.: só *Demo*.
+- **Jogos com conquistas ficam protegidos:** *Proteger jogos com conquistas* vem ligado. Essas licenças aparecem em cinza, não podem ser marcadas e ficam de fora da remoção: jogos grátis com conquistas ficam, demos podem sair.
+- **Testes:** 12 testes novos (`test_collections_tidy.py, test_license_cleanup.py`), 371 no total.
 
 ## [3.2.3] – 2026-12-19
 

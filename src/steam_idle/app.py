@@ -41,7 +41,7 @@ from .debug_log import (LOG_ALL, LOG_IMPORTANT, LOG_LEVELS, LOG_OFF, LVL_DEBUG, 
 from .store_userdata import (PRE_BASE_GAME, PRE_UNAVAILABLE, AppDetailsCache, UserData,
                              USERDATA_TTL_SECONDS, cost_filter_reason, fetch_appdetails, fetch_userdata,
                              list_filter_reason, precheck_reason)
-from .eta import (CONF_EXACT, EtaEstimate, EtaStats, estimate_achievements_eta, estimate_free_eta,
+from .eta import (CONF_EXACT, EtaEstimate, EtaStats, FreeInflow, estimate_achievements_eta, estimate_free_eta,
                   estimate_playtime_eta, estimate_scan_eta, format_eta_duration, format_eta_finish,
                   load_eta_stats, save_eta_stats)
 from .freepackages import (CLAIM_AUTH_ERROR, CLAIM_CHECKING, CLAIM_CLAIMING, CLAIM_ERROR, CLAIM_OK,
@@ -72,7 +72,7 @@ from .scheduler import (MODE_ACHIEVEMENTS, MODE_IDLE, SKIP_DONE, SKIP_EXCLUDED, 
 from .steam_login import capture_steam_login, clear_login_profile, refresh_steam_cookies_headless
 from .steamworks import SteamworksError, find_dll
 from .virtual_table import VirtualTable
-from . import card_farming, free_watch, play_detect, key_redeem, license_cleanup, purchase_result, qrcodegen, refund_guard, remote_server, remote_tls, savegames, storage, updater, wishlist
+from . import card_farming, collections_tidy, free_watch, play_detect, key_redeem, license_cleanup, purchase_result, qrcodegen, refund_guard, remote_server, remote_tls, savegames, storage, updater, wishlist
 
 # Emergency brake for silent session renewals inside the Free Packages pipeline
 RENEW_BRAKE_MAX = 3
@@ -463,6 +463,11 @@ class App:
         self._free_eta_last_save = time.monotonic()
         self._free_scan_started_at = 0.0
         self._free_last_open_count = 0
+        self._free_open_ach_share = 1.0
+        self._free_open_avg_ach = 12.0
+        self._free_last_eta: Optional[EtaEstimate] = None
+        self._activity_last_tick: Optional[float] = None
+        self._eta_tip_texts: dict[str, str] = {"main": "", "free": ""}
         self._free_cache: FreePackageCache = load_free_cache(cfg.FREE_CACHE_FILE)
         self._free_imported_subids: list[int] = []
         self._free_catalog_items: list[FreeItem] = []
@@ -611,7 +616,9 @@ class App:
             self.card_vars[key] = tk.StringVar(value="–")
             ttk.Label(card, textvariable=self.card_vars[key], style="CardValue.TLabel").pack(anchor="w")
             if key == "card_remaining":
-                ttk.Label(card, textvariable=self.card_eta_sub, style="CardSub.TLabel").pack(anchor="w")
+                sub_lbl = ttk.Label(card, textvariable=self.card_eta_sub, style="CardSub.TLabel")
+                sub_lbl.pack(anchor="w")
+                self._attach_eta_tip([card, sub_lbl, *card.winfo_children()], "main")
 
         overall = ttk.Frame(lib)
         overall.pack(fill="x", pady=(14, 6))
@@ -780,6 +787,8 @@ class App:
                 self.free_skipped_link_lbl = lbl_sub
             else:
                 ttk.Label(card, textvariable=self.free_card_subs[key], style="MiniCardSub.TLabel").pack(anchor="w")
+            if key == "free_card_eta":
+                self._attach_eta_tip([card, *card.winfo_children()], "free")
         # Keep alias so existing updates to skipped count display cleanly under the Added card
         self.free_card_vars["free_card_skipped"] = self.free_card_subs["free_card_claimed"]
         self._refresh_skipped_card_count()
@@ -1179,6 +1188,7 @@ class App:
         self.btn_restart_steam.pack(side="left", padx=(8, 0))
         ttk.Button(cleanup_row, text=t("storage_win_open"), command=self._open_storage).pack(side="left", padx=(8, 0))
         ttk.Button(cleanup_row, text=t("save_open"), command=self._open_savegames).pack(side="left", padx=(8, 0))
+        ttk.Button(cleanup_row, text=t("coll_open"), command=self._open_collections).pack(side="left", padx=(8, 0))
         cleanup_row.grid(row=7, column=0, columnspan=3, sticky="w", pady=(2, 4))
         ttk.Label(extras, text=t("steam_installed_hint"), style="Muted.TLabel",
                   wraplength=820, justify="left").grid(row=8, column=0, columnspan=3, sticky="w", pady=(0, 2))
@@ -1605,10 +1615,83 @@ class App:
             self.free_card_subs["free_card_eta"].set("")
             return
         with self._eta_lock:
-            est = estimate_free_eta(remaining_open, self.settings, self.eta_stats)
+            est = estimate_free_eta(remaining_open, self.settings, self.eta_stats,
+                                    running_now=self.pipeline_active)
+        self._free_last_eta = est
         val, sub = self._format_eta_card(est)
         self.free_card_vars["free_card_eta"].set(val)
         self.free_card_subs["free_card_eta"].set(sub)
+        self._eta_tip_texts["free"] = self._free_eta_explain(est)
+
+    def _free_inflow(self) -> Optional[FreeInflow]:
+        """Games the running Free Packages pipeline will still hand to Playtime/Achievements."""
+        est = self._free_last_eta
+        if not self.pipeline_active or est is None or est.done or not est.stages:
+            return None
+        claims = float(est.stages.get("claims", 0.0))
+        rate = float(est.rate_per_hour or 0.0)
+        if claims < 1 or rate <= 0:
+            return None
+        return FreeInflow(count=claims, rate_per_hour=rate, ach_share=self._free_open_ach_share,
+                          avg_achievements=self._free_open_avg_ach)
+
+    def _free_eta_explain(self, est: EtaEstimate) -> str:
+        """Plain-language breakdown of every stage, shown when hovering the ETA card."""
+        t = self.t
+        if est.done or not est.stages:
+            return ""
+        st = est.stages
+        lines = [t("eta_tip_title"),
+                 t("eta_tip_open", open=f"{int(st['open']):,}"),
+                 t("eta_tip_mix", claims=f"{int(round(st['claims'])):,}", skips=f"{int(round(st['skips'])):,}",
+                   pct=f"{st['skip_share'] * 100:.1f}"),
+                 t("eta_tip_rate", steam=f"{st['steam_rate']:.0f}", rate=f"{st['claim_rate']:.1f}",
+                   hours=f"{st['obs_hours']:.0f}"),
+                 t("eta_tip_skip", sec=f"{st['skip_sec']:.1f}")]
+        if est.work_seconds is not None:
+            lines.append(t("eta_tip_work", dur=format_eta_duration(t, est.work_seconds)))
+        lines.extend(self._eta_tip_common(est))
+        return "\n".join(lines)
+
+    def _eta_tip_common(self, est: EtaEstimate) -> list[str]:
+        t = self.t
+        lines = []
+        if est.uptime is not None:
+            lines.append(t("eta_tip_rhythm", pct=f"{est.uptime * 100:.0f}",
+                           dur=format_eta_duration(t, est.remaining_seconds)))
+        else:
+            lines.append(t("eta_tip_no_rhythm"))
+        if est.low_seconds is not None and est.high_seconds is not None:
+            lines.append(t("eta_tip_range", low=format_eta_duration(t, est.low_seconds),
+                           high=format_eta_duration(t, est.high_seconds)))
+        if est.inflow_seconds is not None:
+            lines.append(t("eta_tip_inflow", dur=format_eta_duration(t, est.inflow_seconds)))
+        return lines
+
+    def _attach_eta_tip(self, widgets, which: str) -> None:
+        """Hover a card -> small dark popup that explains how its ETA is calculated."""
+        state = {"win": None}
+
+        def show(event) -> None:
+            text = self._eta_tip_texts.get(which) or ""
+            if not text or state["win"] is not None:
+                return
+            win = tk.Toplevel(self.root)
+            win.wm_overrideredirect(True)
+            win.configure(bg="#3d4450")
+            tk.Label(win, text=text, justify="left", bg="#1b2838", fg="#c7d5e0",
+                     font=("Segoe UI", 9), padx=10, pady=8).pack(padx=1, pady=1)
+            win.wm_geometry(f"+{event.x_root + 14}+{event.y_root + 14}")
+            state["win"] = win
+
+        def hide(_event=None) -> None:
+            if state["win"] is not None:
+                state["win"].destroy()
+                state["win"] = None
+
+        for w in widgets:
+            w.bind("<Enter>", show, add="+")
+            w.bind("<Leave>", hide, add="+")
 
     def _render(self, snap: Optional[Snapshot] = None) -> None:
         t = self.t
@@ -1643,17 +1726,31 @@ class App:
                 eta_sub = t("standby_manual_hint")
         else:
             with self._eta_lock:
+                inflow = self._free_inflow()
                 if is_ach_view:
                     eta = estimate_achievements_eta(
                         self.games, self.ach_done, self.settings, snap if active else None,
-                        active, self.eta_stats, effective_parallel=eff_parallel,
+                        active, self.eta_stats, effective_parallel=eff_parallel, inflow=inflow,
                     )
                 else:
                     eta = estimate_playtime_eta(
                         self.games, self.done, self.settings, snap if active else None,
-                        active, self.eta_stats, effective_parallel=eff_parallel,
+                        active, self.eta_stats, effective_parallel=eff_parallel, inflow=inflow,
                     )
             eta_val, eta_sub = self._format_eta_card(eta)
+            if eta.inflow_seconds is not None:
+                eta_sub += "\n" + t("eta_sub_inflow", dur=format_eta_duration(t, eta.inflow_seconds))
+            tip = [t("eta_tip_title_ach" if is_ach_view else "eta_tip_title_pt")]
+            if eta.stages:
+                if is_ach_view:
+                    tip.append(t("eta_tip_ach_model", per_game=f"{eta.stages['per_game']:.1f}",
+                                 per_ach=f"{eta.stages['per_ach']:.2f}"))
+                tip.append(t("eta_tip_slots", games=f"{eta.stages['games']:,}", slots=eta.stages["slots"]))
+            if eta.work_seconds is not None:
+                tip.append(t("eta_tip_work", dur=format_eta_duration(t, eta.work_seconds)))
+            if not eta.done and not eta.endless:
+                tip.extend(self._eta_tip_common(eta))
+            self._eta_tip_texts["main"] = "\n".join(tip) if len(tip) > 1 else ""
         self.card_vars["card_remaining"].set(eta_val)
         self.card_eta_sub.set(eta_sub)
 
@@ -2208,6 +2305,17 @@ class App:
 
         self._maybe_run_free_watch()
         self._maybe_run_wishlist_check()
+
+        # Learn when the app is actually working (any mode) -> daily rhythm for wall-clock ETAs
+        any_active = (self.playtime_scheduler is not None or self.ach_scheduler is not None
+                      or self.pipeline_active or self.card_farmer is not None)
+        if any_active:
+            if self._activity_last_tick is not None:
+                with self._eta_lock:
+                    self.eta_stats.record_activity(max(0.0, min(10.0, now - self._activity_last_tick)))
+            self._activity_last_tick = now
+        else:
+            self._activity_last_tick = None
 
         # Accumulate real wall-clock Free Packages runtime (including cooldown & pipeline) for rhythm ETA
         if self.pipeline_active:
@@ -5082,6 +5190,194 @@ class App:
         win.protocol("WM_DELETE_WINDOW", close)
         load()
 
+    # -- Library tidy-up: Steam collections (D) -------------------------------
+    def _collections_folder(self) -> tuple[Optional[Path], int, Optional[Path]]:
+        """(Steam folder, account id, cloudstorage folder) – folder is None when missing."""
+        from .library import find_steam_folder
+        steam = find_steam_folder(self.settings.steam_path)
+        if steam is None:
+            return None, 0, None
+        account = savegames.account_id(self._wishlist_steam_id())
+        if not account:
+            found = savegames.accounts(steam)
+            account = found[0] if len(found) == 1 else 0
+        folder = collections_tidy.cloud_dir(steam, account) if account else None
+        if folder is not None and not (folder / collections_tidy.NS_FILE).is_file():
+            folder = None
+        return steam, account, folder
+
+    def _open_collections(self) -> None:
+        """Optional window: extra Steam collections from rules; the user's own ones are never touched."""
+        from .cleanup import installed_appids, steam_is_running
+        t = self.t
+        steam, account, folder = self._collections_folder()
+        if steam is None or not account:
+            messagebox.showwarning(t("title"), t("coll_no_steam"))
+            return
+        if folder is None:
+            messagebox.showwarning(t("title"), t("coll_no_folder", acc=account))
+            return
+        if not self.games:
+            messagebox.showinfo(t("title"), t("coll_need_games"))
+            return
+        win = tk.Toplevel(self.root)
+        win.title(t("coll_title"))
+        win.geometry("820x640")
+        win.transient(self.root)
+        frame = ttk.Frame(win, padding=10)
+        frame.pack(fill="both", expand=True)
+        ttk.Label(frame, text=t("coll_hint"), style="Muted.TLabel", wraplength=790,
+                  justify="left").pack(anchor="w", pady=(0, 6))
+        rules_box = ttk.LabelFrame(frame, text=t("coll_rules"), padding=6)
+        rules_box.pack(fill="x")
+        chosen = set(self.settings.collections_rules)
+        v_rules = {r: tk.BooleanVar(value=r in chosen) for r in collections_tidy.RULES}
+        for i, r in enumerate(collections_tidy.RULES):
+            ttk.Checkbutton(rules_box, text=t(f"coll_rule_{r}"), variable=v_rules[r],
+                            command=lambda: preview()).grid(row=i // 2, column=i % 2, sticky="w", padx=(0, 20))
+        opts = ttk.Frame(frame)
+        opts.pack(fill="x", pady=(6, 6))
+        ttk.Label(opts, text=t("coll_prefix")).pack(side="left")
+        v_prefix = tk.StringVar(value=self.settings.collections_prefix)
+        ttk.Entry(opts, textvariable=v_prefix, width=16).pack(side="left", padx=(6, 0))
+        ttk.Button(opts, text=t("coll_preview"), command=lambda: preview()).pack(side="left", padx=(8, 0))
+        cols = ("name", "count", "state")
+        tree = ttk.Treeview(frame, columns=cols, show="headings", selectmode="browse")
+        for col, width in zip(cols, (420, 90, 160)):
+            tree.heading(col, text=t(f"coll_col_{col}"))
+            tree.column(col, width=width, anchor="w" if col == "name" else "center")
+        tree.pack(fill="both", expand=True)
+        status = tk.StringVar(value="")
+        ttk.Label(frame, textvariable=status, style="Muted.TLabel").pack(anchor="w", pady=(4, 0))
+        state: dict = {"plan": None, "existing": [], "tags": None, "busy": False}
+        installed = installed_appids(steam)
+        language = "german" if t.language == "de" else "english"
+
+        def rules_now() -> list[str]:
+            return [r for r in collections_tidy.RULES if v_rules[r].get()]
+
+        def save_choice() -> None:
+            self.settings.collections_rules = rules_now()
+            self.settings.collections_prefix = collections_tidy.normalize_prefix(v_prefix.get())
+            save_settings(self.settings)
+
+        def show() -> None:
+            if not win.winfo_exists():
+                return
+            existing = collections_tidy.read_collections(folder)
+            wanted = collections_tidy.build(
+                self.games or [], rules_now(), prefix=v_prefix.get(), installed=installed,
+                tags=state["tags"] or {}, labels=lambda k: t(f"coll_{k}"))
+            p = collections_tidy.plan(existing, wanted)
+            state.update(plan=p, existing=existing)
+            old = {c.cid for c in existing if c.own}
+            tree.delete(*tree.get_children())
+            for c in wanted:
+                tree.insert("", "end", values=(c.name, len(c.added),
+                                               t("coll_state_update") if c.cid in old else t("coll_state_new")))
+            names = {c.cid: c for c in existing}
+            for cid in p.delete:
+                c = names[cid]
+                tree.insert("", "end", values=(c.name, len(c.added), t("coll_state_delete")))
+            mine = [c for c in existing if not c.own]
+            for c in mine:
+                tree.insert("", "end", values=(c.name, len(c.added), t("coll_state_user")))
+            status.set(t("coll_summary", w=len(wanted), g=sum(len(c.added) for c in wanted),
+                         d=len(p.delete), u=len(mine)))
+
+        def preview() -> None:
+            if collections_tidy.RULE_TAG in rules_now() and state["tags"] is None and not state["busy"]:
+                state["busy"] = True
+                status.set(t("coll_loading"))
+                ids = [g.appid for g in self.games or []]
+
+                def work() -> None:
+                    tags = collections_tidy.main_tags(ids, cfg.DATA_DIR, language)
+
+                    def done() -> None:
+                        state.update(tags=tags, busy=False)
+                        show()
+                    self.events.put(("call", done))
+                threading.Thread(target=work, daemon=True).start()
+                return
+            if not state["busy"]:
+                show()
+
+        def steam_closed() -> bool:
+            if steam_is_running():
+                messagebox.showwarning(t("title"), t("coll_steam_running"), parent=win)
+                return False
+            return True
+
+        def write() -> None:
+            p = state["plan"]
+            if p is None or state["busy"] or not steam_closed():
+                return
+            if not messagebox.askyesno(t("title"), t("coll_confirm_write", w=len(p.write), d=len(p.delete)),
+                                       parent=win):
+                return
+            save_choice()
+            try:
+                bak = collections_tidy.backup(folder, cfg.DATA_DIR)
+                w, d = collections_tidy.apply(folder, p)
+            except (OSError, ValueError) as exc:
+                messagebox.showerror(t("title"), t("coll_err", err=exc), parent=win)
+                return
+            self.log(f"Collections: {w} written, {d} removed (backup {bak})")
+            messagebox.showinfo(t("title"), t("coll_done_write", w=w, d=d, path=bak), parent=win)
+            show()
+
+        def remove_all() -> None:
+            own = [c.cid for c in collections_tidy.read_collections(folder) if c.own]
+            if not own:
+                messagebox.showinfo(t("title"), t("coll_nothing"), parent=win)
+                return
+            if not steam_closed() or not messagebox.askyesno(
+                    t("title"), t("coll_confirm_remove", n=len(own)), parent=win):
+                return
+            try:
+                bak = collections_tidy.backup(folder, cfg.DATA_DIR)
+                w, d = collections_tidy.apply(folder, collections_tidy.Plan([], own))
+            except (OSError, ValueError) as exc:
+                messagebox.showerror(t("title"), t("coll_err", err=exc), parent=win)
+                return
+            self.log(f"Collections: {d} app collections removed (backup {bak})")
+            messagebox.showinfo(t("title"), t("coll_done_write", w=w, d=d, path=bak), parent=win)
+            show()
+
+        def restore() -> None:
+            backups = collections_tidy.list_backups(cfg.DATA_DIR)
+            if not backups:
+                messagebox.showinfo(t("title"), t("coll_no_backup"), parent=win)
+                return
+            path = filedialog.askdirectory(parent=win, initialdir=str(backups[0].parent),
+                                           title=t("coll_restore"))
+            if not path:
+                return
+            chosen_dir = Path(path)
+            if not (chosen_dir / collections_tidy.NS_FILE).is_file() or not steam_closed():
+                return
+            if not messagebox.askyesno(t("title"), t("coll_confirm_restore", when=chosen_dir.name), parent=win):
+                return
+            try:
+                n = collections_tidy.restore(chosen_dir, folder)
+            except OSError as exc:
+                messagebox.showerror(t("title"), t("coll_err", err=exc), parent=win)
+                return
+            self.log(f"Collections: backup {chosen_dir} restored")
+            messagebox.showinfo(t("title"), t("coll_done_restore", n=n), parent=win)
+            show()
+
+        buttons = ttk.Frame(frame)
+        buttons.pack(fill="x", pady=(8, 0))
+        ttk.Button(buttons, text=t("coll_write"), command=write, style="Accent.TButton").pack(side="left")
+        ttk.Button(buttons, text=t("coll_remove"), command=remove_all).pack(side="left", padx=(6, 0))
+        ttk.Button(buttons, text=t("coll_restore"), command=restore).pack(side="left", padx=(6, 0))
+        ttk.Button(buttons, text=t("coll_close"), command=win.destroy).pack(side="right")
+        win._sia = {"preview": preview, "show": show, "state": state, "rules": v_rules,  # type: ignore[attr-defined]
+                    "tree": tree, "write": write, "remove": remove_all, "status": status}
+        preview()
+
     # -- Wishlist and deal alarm (E) -------------------------------------------
     def _wishlist_steam_id(self) -> str:
         from .library import detect_local_steam_id, find_steam_folder
@@ -5410,9 +5706,20 @@ class App:
         ttk.Entry(top, textvariable=search, width=28).pack(side="left", padx=(4, 10))
         ttk.Checkbutton(top, text=t("lic_only_claimed"), variable=only_claimed,
                         command=lambda: fill()).pack(side="left")
-        cols = ("name", "packageid", "acquired", "app")
+        kind_keys = (license_cleanup.FILTER_ALL,) + license_cleanup.KINDS
+        kind_names = [t(f"lic_kind_{k}") for k in kind_keys]
+        kind_var = tk.StringVar(value=kind_names[0])
+        ttk.Label(top, text=t("lic_filter_kind")).pack(side="left", padx=(10, 0))
+        kind_box = ttk.Combobox(top, textvariable=kind_var, values=kind_names, state="readonly", width=16)
+        kind_box.pack(side="left", padx=(4, 0))
+        kind_box.bind("<<ComboboxSelected>>", lambda _e: fill())
+        protect = tk.BooleanVar(value=True)
+        ttk.Checkbutton(top, text=t("lic_protect"), variable=protect,
+                        command=lambda: fill()).pack(side="left", padx=(10, 0))
+        cols = ("name", "packageid", "kind", "ach", "acquired", "app")
         tree = ttk.Treeview(frame, columns=cols, show="headings", selectmode="extended")
-        for col, width in zip(cols, (440, 100, 130, 120)):
+        tree.tag_configure("protected", foreground="#7a8794")
+        for col, width in zip(cols, (360, 90, 110, 100, 120, 100)):
             tree.heading(col, text=t(f"lic_col_{col}"))
             tree.column(col, width=width, anchor="w" if col == "name" else "center")
         tree.pack(fill="both", expand=True)
@@ -5424,10 +5731,14 @@ class App:
 
         def fill() -> None:
             tree.delete(*tree.get_children())
-            shown = license_cleanup.filter_licenses(state["all"], search.get(), only_claimed.get())
+            kind = kind_keys[kind_names.index(kind_var.get())] if kind_var.get() in kind_names else "all"
+            shown = license_cleanup.filter_licenses(state["all"], search.get(), only_claimed.get(), kind)
             for lic in shown:
+                ach = "?" if lic.achievements is None else ("✓" if lic.achievements else "–")
                 tree.insert("", "end", iid=str(lic.packageid), values=(
-                    lic.name, lic.packageid, lic.acquired, "✓" if lic.claimed_by_app else ""))
+                    lic.name, lic.packageid, t(f"lic_kind_{lic.kind}"), ach, lic.acquired,
+                    "✓" if lic.claimed_by_app else ""),
+                    tags=("protected",) if lic.protected(protect.get()) else ())
             if not state["busy"]:
                 status.set(t("lic_count", shown=len(shown), total=len(state["all"])))
 
@@ -5441,6 +5752,9 @@ class App:
                 try:
                     lics = license_cleanup.fetch_free_licenses(session)
                     err = None if lics is not None else t("free_auth_failed")
+                    if lics:
+                        self.events.put(("call", lambda: status.set(t("lic_kinds_loading"))))
+                        license_cleanup.apply_kinds(lics, cfg.DATA_DIR)
                 except Exception as exc:  # network errors are shown in the window
                     lics, err = None, str(exc)
                 with self._claimed_lock:
@@ -5461,13 +5775,22 @@ class App:
         def remove_selected() -> None:
             if state["busy"]:
                 return
-            picked = [lic for lic in state["all"] if str(lic.packageid) in set(tree.selection())]
-            if not picked:
+            selected = [lic for lic in state["all"] if str(lic.packageid) in set(tree.selection())]
+            if not selected:
                 messagebox.showinfo(t("title"), t("lic_pick_first"), parent=win)
                 return
+            picked = license_cleanup.removable(selected, protect.get())
+            skipped = len(selected) - len(picked)
+            if not picked:
+                messagebox.showinfo(t("title"), t("lic_all_protected"), parent=win)
+                return
+            if skipped:
+                self.log(t("lic_protected_skipped", n=skipped))
             names = "\n".join(f"• {lic.name}" for lic in picked[:12])
             if len(picked) > 12:
                 names += "\n…"
+            if skipped:
+                names += "\n\n" + t("lic_protected_skipped", n=skipped)
             if not messagebox.askyesno(t("title"), t("lic_confirm", n=len(picked), names=names), parent=win):
                 return
             state["busy"] = True
@@ -5837,6 +6160,12 @@ class App:
             key_fn=lambda e: e[0].key,
             reset_scroll=reset_scroll,
         )
+
+        known_ach = [e[0].achievements for e in pending_entries if e[0].achievements is not None]
+        if known_ach:
+            with_ach = [a for a in known_ach if a > 0]
+            self._free_open_ach_share = len(with_ach) / len(known_ach)
+            self._free_open_avg_ach = (sum(with_ach) / len(with_ach)) if with_ach else 12.0
 
         # Overall progress across ALL packages (no artificial X / 50 batch cap!)
         grand_total = max(total_matches + len(imported), total_done + total_open)

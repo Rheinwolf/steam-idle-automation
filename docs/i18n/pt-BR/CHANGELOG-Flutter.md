@@ -9,7 +9,25 @@ Os dois programas compartilham um mesmo número de versão e saem no mesmo relea
 ### Segurança – Certificados de bibliotecas comprovadas
 - **Sem criptografia própria:** a chave e a assinatura do controle remoto pelo celular agora são criadas pelo `pointycastle` em vez dos nossos próprios cálculos de curva. O certificado também ficou mais rigoroso (sem campo vazio no algoritmo de assinatura), então até bibliotecas TLS rigorosas o aceitam.
 - **Nada muda para você:** os mesmos arquivos, celulares pareados continuam funcionando, a impressão digital só muda quando um novo certificado já estava previsto.
-- **Testes:** testes de certificado reescritos (verificados com OpenSSL), 142 no total.
+- **Testes:** testes de certificado reescritos (verificados com OpenSSL), 152 no total.
+
+## [3.2.5] – 2026-12-19
+
+### Alterado – Estimativa de tempo mais inteligente (ETA)
+- **Free Packages em etapas:** substitui o palpite fixo de 45 por hora. Separa resgates esperados e pulos rápidos, começa pelo limite real da Steam (≈ 20 por hora) e depois usa a sua velocidade medida.
+- **Ritmo diário:** aprende em quais horas o app realmente roda; o término é uma data real.
+- **Explicado ao passar o mouse:** passe sobre um cartão de ETA para ver cada etapa, o tempo puro e uma faixa realista.
+- **Tempo de jogo e conquistas:** com o Free Packages rodando, os cartões mostram também o tempo com os jogos que ainda vão chegar. As conquistas aprendem inicialização e segundos por conquista (um neurônio artificial).
+- **Arquivo de aprendizado compartilhado:** o mesmo `eta_stats.json` (versão 2) do programa Python; pulos e tempo registrados a cada poucos segundos.
+- **Testes:** 6 testes novos, 152 no total.
+
+## [3.2.4] – 2026-12-19
+
+### Adicionado – Organização opcional da biblioteca, limpeza de licenças grátis mais esperta
+- **Organizar coleções (opcional):** um novo botão nas Configurações cria coleções extras da Steam pelas regras que você marcar: gênero principal da loja, tempo de jogo (nunca / menos de 1 h / 1–10 h / mais de 10 h), instalado neste PC, licenças grátis / apps e 100 % das conquistas. Por padrão nada acontece. Suas próprias coleções e ordenações nunca são tocadas: o app só grava e remove coleções que ele mesmo criou (marcadas por um prefixo). A Steam precisa estar fechada, cada gravação faz um backup antes e *Restaurar backup* o devolve.
+- **A limpeza de licenças grátis sabe o que há em um pacote:** novas colunas *Tipo* (jogo, demo, DLC, software, outro) e *Conquistas*, lidas da loja Steam e guardadas por 30 dias, mais um filtro por tipo, ex.: só *Demo*.
+- **Jogos com conquistas ficam protegidos:** *Proteger jogos com conquistas* vem ligado. Essas licenças aparecem em cinza, não podem ser marcadas e ficam de fora da remoção: jogos grátis com conquistas ficam, demos podem sair.
+- **Testes:** 4 testes novos (`collections_tidy_test.dart, license_cleanup_test.dart`), 146 no total.
 
 ## [3.2.2] – 2026-12-19
 

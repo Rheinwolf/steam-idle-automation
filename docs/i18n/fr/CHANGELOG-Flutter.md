@@ -9,7 +9,25 @@ Les deux programmes partagent un même numéro de version et sont publiés ensem
 ### Sécurité – Certificats issus de bibliothèques éprouvées
 - **Plus de cryptographie maison :** la clé et la signature de la télécommande mobile sont désormais créées par `pointycastle` au lieu de nos propres calculs de courbe. Le certificat est aussi plus strict (pas de champ vide dans l'algorithme de signature), donc même les bibliothèques TLS strictes l'acceptent.
 - **Rien ne change pour vous :** mêmes fichiers, les téléphones appairés continuent de fonctionner, l'empreinte ne change que lorsqu'un nouveau certificat est de toute façon prévu.
-- **Tests :** tests de certificat réécrits (vérifiés avec OpenSSL), 142 au total.
+- **Tests :** tests de certificat réécrits (vérifiés avec OpenSSL), 152 au total.
+
+## [3.2.5] – 2026-12-19
+
+### Modifié – Estimation du temps plus intelligente (ETA)
+- **Free Packages par étapes :** remplace l'hypothèse fixe de 45 par heure. L'estimation sépare réclamations attendues et sauts rapides, part de la vraie limite de Steam (≈ 20 par heure) puis utilise votre vitesse mesurée.
+- **Rythme quotidien :** apprend à quelles heures l'appli tourne vraiment ; l'heure de fin est une vraie date du calendrier.
+- **Expliqué au survol :** survolez une carte ETA pour voir chaque étape, le temps pur et une fourchette réaliste.
+- **Temps de jeu & succès :** pendant Free Packages, les cartes indiquent aussi la durée avec les jeux encore à venir. Les succès apprennent temps de démarrage et secondes par succès (un neurone artificiel).
+- **Fichier d'apprentissage commun :** même `eta_stats.json` (version 2) que le programme Python ; sauts et temps de fonctionnement enregistrés toutes les quelques secondes.
+- **Tests :** 6 nouveaux tests, 152 au total.
+
+## [3.2.4] – 2026-12-19
+
+### Ajouté – Rangement facultatif de la bibliothèque, nettoyage plus malin des licences gratuites
+- **Ranger les collections (facultatif) :** un nouveau bouton dans les Paramètres crée des collections Steam supplémentaires selon les règles cochées : genre principal du magasin, temps de jeu (jamais / moins d'1 h / 1–10 h / plus de 10 h), installé sur ce PC, licences gratuites / applications et succès à 100 %. Rien ne se passe par défaut. Vos propres collections et tris ne sont jamais touchés : l'application n'écrit et ne supprime que les collections qu'elle a créées (repérées par un préfixe). Steam doit être fermé, chaque écriture fait d'abord une sauvegarde et *Restaurer la sauvegarde* la remet en place.
+- **Le nettoyage des licences gratuites sait ce que contient un paquet :** nouvelles colonnes *Type* (jeu, démo, DLC, logiciel, autre) et *Succès*, lues dans le magasin Steam et mises en cache 30 jours, plus un filtre par type, p. ex. *Démo* uniquement.
+- **Les jeux avec succès sont protégés :** *Protéger les jeux avec succès* est activé par défaut. Ces licences sont grisées, ne peuvent pas être sélectionnées et sont exclues de la suppression : les jeux gratuits avec succès restent, les démos peuvent partir.
+- **Tests :** 4 nouveaux tests (`collections_tidy_test.dart, license_cleanup_test.dart`), 146 au total.
 
 ## [3.2.2] – 2026-12-19
 
