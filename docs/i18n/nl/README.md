@@ -120,6 +120,10 @@ Een echte app in plaats van de browserpagina – dezelfde functies, plus een QR-
 | 0.26.1 | **Willekeurige catalogus-check tegen 3+ geblokkeerde pakketten op rij:** Test voor cooldown bij 3× `HTTP 500` tot 2 nieuwe willekeurige pakketten uit de hele lijst (geen vastlopen zelfs bij 10+ geblokkeerde spellen; ook willekeurige cooldown-probes) | ✅ |
 | 1.0.0 | Afwerking en volledige handleiding | ✅ |
 
+## Community
+
+[Gedragscode](CODE_OF_CONDUCT.md) · [Bijdragen](CONTRIBUTING.md) · [Beveiligingsbeleid](SECURITY.md) · [Toegankelijkheid](ACCESSIBILITY.md) · [Ondersteuning](SUPPORT.md) · [Wiki](https://github.com/Rheinwolf/steam-idle-automation/wiki/nl-Home)
+
 ## Disclaimer
 
 Dit project is alleen bedoeld voor gebruik met **je eigen** Steam-account. Speeltijd laten oplopen en prestaties ontgrendelen kan ingaan tegen de geest van de Steam-abonneeovereenkomst en de regels van afzonderlijke spellen. Gebruik het nooit met spellen die anti-cheatbeveiliging hebben. Gebruik op eigen risico. Dit project is niet verbonden aan Valve Corporation. Steam en het Steam-logo zijn handelsmerken van Valve Corporation.

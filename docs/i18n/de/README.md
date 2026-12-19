@@ -125,6 +125,10 @@ Eine echte App statt der Browserseite – dieselben Funktionen, dazu QR-Scanner,
 | 0.26.1 | **Zufälliger Gesamtlisten-Kontrolltest gegen 3+ gesperrte Pakete in Folge:** Prüft vor einem Cooldown bei 3× `HTTP 500` bis zu 2 frische Zufallspakete aus dem gesamten Katalog (auch bei 10+ gesperrten Spielen ganz oben kein Hängenbleiben; Cooldown-Probes ebenfalls zufällig) | ✅ |
 | 1.0.0 | Feinschliff und vollständige Anleitung | ✅ |
 
+## Community
+
+[Verhaltenskodex](CODE_OF_CONDUCT.md) · [Mitmachen](CONTRIBUTING.md) · [Sicherheitsrichtlinie](SECURITY.md) · [Barrierefreiheit](ACCESSIBILITY.md) · [Hilfe](SUPPORT.md) · [Wiki](https://github.com/Rheinwolf/steam-idle-automation/wiki/de-Home)
+
 ## Haftungsausschluss
 
 Dieses Projekt ist nur für die Nutzung mit **deinem eigenen** Steam-Konto gedacht. Spielzeit-Idling und das Freischalten von Achievements können dem Sinn der Steam-Nutzungsbedingungen und den Regeln einzelner Spiele widersprechen. Verwende es niemals mit Spielen, die einen Anti-Cheat-Schutz haben. Nutzung auf eigene Gefahr. Dieses Projekt steht in keiner Verbindung zur Valve Corporation. Steam und das Steam-Logo sind Marken der Valve Corporation.

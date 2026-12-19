@@ -4,6 +4,14 @@
 
 Beide programma's delen één versienummer en verschijnen in dezelfde release. Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [3.3.0] – 2026-12-19
+
+### Documentatie – Communitystandaarden en wiki
+- **Communitybestanden:** nieuwe gedragscode, handleiding om bij te dragen, beveiligingsbeleid (hoe je een kwetsbaarheid vertrouwelijk meldt), toegankelijkheidsverklaring en ondersteuningspagina – allemaal in 17 talen.
+- **GitHub-sjablonen:** formulieren voor foutmeldingen en functieverzoeken, een link voor privé beveiligingsmeldingen en een checklist voor pull requests.
+- **Wiki:** startpagina, installatie en FAQ in 17 talen; de pagina's staan in `docs/wiki/` en worden bij elke push automatisch naar de GitHub-wiki gekopieerd.
+- **Aan het programma zelf verandert niets.**
+
 ## [3.2.9] – 2026-12-19
 
 ### Toegevoegd – Statistiekendashboard

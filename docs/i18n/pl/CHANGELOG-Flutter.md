@@ -4,6 +4,14 @@
 
 Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [3.3.0] – 2026-12-19
+
+### Dokumentacja – Standardy społeczności i wiki
+- **Pliki społeczności:** nowy kodeks postępowania, przewodnik dla współtwórców, polityka bezpieczeństwa (jak prywatnie zgłosić podatność), deklaracja dostępności i strona pomocy – wszystko w 17 językach.
+- **Szablony GitHub:** formularze zgłoszeń błędów i próśb o funkcje, link do prywatnych zgłoszeń bezpieczeństwa i lista kontrolna pull requestów.
+- **Wiki:** strona główna, instalacja i FAQ w 17 językach; strony leżą w `docs/wiki/` i przy każdym pushu są automatycznie kopiowane do wiki GitHub.
+- **W samym programie nic się nie zmienia.**
+
 ## [3.2.9] – 2026-12-19
 
 ### Dodano – Panel statystyk

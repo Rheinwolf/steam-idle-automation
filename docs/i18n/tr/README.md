@@ -120,6 +120,10 @@ Tarayıcı sayfası yerine gerçek bir uygulama – aynı özellikler, ayrıca Q
 | 0.26.1 | **3+ engelli paket kümesine karşı tüm katalogdan rastgele doğrulama:** 3× `HTTP 500` sonrası bekleme öncesi tüm listeden en fazla 2 yeni rastgele paket dener (10+ engelli oyunda bile takılmaz; bekleme testleri de rastgele) | ✅ |
 | 1.0.0 | Son rötuşlar ve eksiksiz kılavuz | ✅ |
 
+## Topluluk
+
+[Davranış Kuralları](CODE_OF_CONDUCT.md) · [Katkıda Bulunma](CONTRIBUTING.md) · [Güvenlik Politikası](SECURITY.md) · [Erişilebilirlik](ACCESSIBILITY.md) · [Destek](SUPPORT.md) · [Wiki](https://github.com/Rheinwolf/steam-idle-automation/wiki/tr-Home)
+
 ## Sorumluluk reddi
 
 Bu proje yalnızca **kendi** Steam hesabınızla kullanılmak içindir. Oynama süresi biriktirmek ve başarımların kilidini açmak, Steam Abone Sözleşmesi'nin ruhuna ve bazı oyunların kurallarına aykırı olabilir. Hile koruması olan oyunlarla asla kullanmayın. Kullanım riski size aittir. Bu proje Valve Corporation ile bağlantılı değildir. Steam ve Steam logosu Valve Corporation'ın ticari markalarıdır.

@@ -1,0 +1,27 @@
+# Toegankelijkheid
+
+> 🌍 [English](../../../ACCESSIBILITY.md) · [Deutsch](../de/ACCESSIBILITY.md) · [Français](../fr/ACCESSIBILITY.md) · [Español](../es/ACCESSIBILITY.md) · [Italiano](../it/ACCESSIBILITY.md) · [Português (BR)](../pt-BR/ACCESSIBILITY.md) · **Nederlands** · [Polski](../pl/ACCESSIBILITY.md) · [Русский](../ru/ACCESSIBILITY.md) · [Українська](../uk/ACCESSIBILITY.md) · [Türkçe](../tr/ACCESSIBILITY.md) · [日本語](../ja/ACCESSIBILITY.md) · [简体中文](../zh-CN/ACCESSIBILITY.md) · [繁體中文](../zh-TW/ACCESSIBILITY.md) · [한국어](../ko/ACCESSIBILITY.md) · [العربية](../ar/ACCESSIBILITY.md) · [हिन्दी](../hi/ACCESSIBILITY.md)
+
+> ℹ️ Dit is een vertaling. De Engelse versie is leidend.
+
+We willen dat iedereen Steam Idle Automation kan gebruiken.
+
+## Wat we doen
+- **Kleuren:** donkere ontwerpen met sterk tekstcontrast; het Flutter-programma heeft drie thema's (Steam Neon, Arcade Trophy, Minimal Studio).
+- **Toetsenbord:** de belangrijkste functies zijn met het toetsenbord bereikbaar (Tab, Enter, spatie, pijltjestoetsen in tabellen).
+- **Duidelijke teksten:** korte, eenvoudige taal en uitleg bij het aanwijzen met de muis.
+- **Talen:** Engels en Duits in de programma's; documentatie in 17 talen.
+- **Schaling:** de programma's volgen de beeldschaling van Windows, macOS en Linux.
+- **Telefoon-app:** volgt de systeemtekstgrootte van Android en iPhone.
+
+## Ondersteunde omgevingen
+- Windows 10/11, macOS 12+ (Apple Silicon), Linux (x86_64, arm64).
+- Android 7+ en iPhone (iOS 15+) voor de telefoon-app.
+
+## Bekende beperkingen
+- Het Python/Tkinter-programma heeft maar één donker ontwerp en alleen basisondersteuning voor schermlezers (NVDA, JAWS, Verteller, VoiceOver), omdat Tkinter weinig toegankelijkheidsinformatie levert.
+- Grote tabellen zijn lastig met een schermlezer; het Flutter-programma werkt hier beter.
+- Sommige statuskleuren (groen/rood) hebben de tekst ernaast nodig om duidelijk te zijn voor kleurenblinden.
+
+## Een drempel melden
+Open een issue met het formulier **Bug report** en voeg het woord `accessibility` toe. Vermeld het programma, de hulptechnologie en wat er misging. We behandelen drempels als fouten.

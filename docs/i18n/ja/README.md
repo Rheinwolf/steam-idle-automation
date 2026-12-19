@@ -120,6 +120,10 @@ Steam Idle Automation は **2つの独立したプログラム** として提供
 | 0.26.1 | **3件以上連続ブロック対策の全リストランダム検証：** 3回連続 `HTTP 500` 後のクールダウン判定前に全リストから最大2件の新規ランダムパッケージを検証（10件以上連続ブロックでも停滞せず、クールダウンプローブもランダム化） | ✅ |
 | 1.0.0 | 仕上げと完全なマニュアル | ✅ |
 
+## コミュニティ
+
+[行動規範](CODE_OF_CONDUCT.md) · [貢献ガイド](CONTRIBUTING.md) · [セキュリティポリシー](SECURITY.md) · [アクセシビリティ](ACCESSIBILITY.md) · [サポート](SUPPORT.md) · [Wiki](https://github.com/Rheinwolf/steam-idle-automation/wiki/ja-Home)
+
 ## 免責事項
 
 このプロジェクトは**ご自身の** Steam アカウントでの使用のみを目的としています。放置によるプレイ時間の加算や実績の解除は、Steam 利用規約の趣旨や個々のゲームのルールに反する場合があります。アンチチート保護のあるゲームでは絶対に使用しないでください。自己責任でご利用ください。このプロジェクトは Valve Corporation とは無関係です。Steam および Steam ロゴは Valve Corporation の商標です。
