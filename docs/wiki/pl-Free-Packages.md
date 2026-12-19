@@ -46,6 +46,12 @@ Program pyta Steam, co już posiadasz, co jest na liście życzeń i ignorowanyc
 - **Jasne powody zamiast „brak darmowego SubID”:** gdy strona sklepu nie oferuje niczego do dodania, lista mówi teraz dlaczego: *kosztuje (17,49€, -75%)* dla gier tylko przecenionych lub z darmowym weekendem, *Wczesny dostęp bez opcji zakupu – nie jest już sprzedawany nowym graczom*, *wycofany ze sprzedaży*, *jeszcze nie wydany (wkrótce)*, *free-to-play tylko przez klienta Steam* albo *brak opcji zakupu na stronie – usunięty lub niesprzedawany w twoim regionie*. Płatne tytuły trafiają do grupy *kosztuje* i są sprawdzane ponownie po tygodniu.
 - Wcześniej pominięte wpisy zachowują stary tekst, dopóki nie użyjesz *Ponów pominięte*.
 
+**Wczesny dostęp, zamknięte playtesty, o limicie decyduje Steam (3.4.3):**
+
+- **Wczesny dostęp jest rozpoznawany:** 3.4.1 wciąż pisała „brak darmowego SubID” przy Idle Medieval Tavern. Powód: każda strona sklepu Steam zawiera regułę stylu wspominającą okno zakupu, nawet gdy strona żadnego nie ma, a sprawdzanie brało ją za okno zakupu. Teraz liczy się tylko prawdziwe okno zakupu, więc lista pokazuje *Wczesny dostęp bez opcji zakupu – nie jest już sprzedawany nowym graczom*. Gdy `/api/appdetails` nic nie wie o aplikacji (gry wycofane ze sklepu), czytana jest też sama strona sklepu zamiast „brak strony sklepu dla twojego konta”.
+- **Zamknięte playtesty:** Gridiron, NightSpawn i podobne strony oferują tylko *Poproś o dostęp* – lista pokazuje teraz *zamknięty playtest – tylko przez „Poproś o dostęp” na stronie sklepu*.
+- **O limicie decyduje Steam, nie nasz licznik:** własny licznik (ok. 30 na 90 minut) tylko szacuje limit Steam; ręczne dodawanie i druga aplikacja mogą go wyprzedzić (pokazywał 32/30, choć ręczne dodawanie wciąż działało). Gdy mówi „pełny”, następna paczka i tak jest próbowana: jeśli Steam ją przyjmie, od tej chwili decyduje Steam, aż sam zgłosi limit – dopiero wtedy zaczyna się cooldown.
+
 ## Limit Steam
 
 Steam pozwala na około **30 aktywacji na 90 minut** (okno przesuwne). Program sam je liczy (`free_window_limit` / `free_window_minutes`, do ustawienia) i czeka w przerwie (domyślnie 91 minut), zamiast zasypywać Steam.

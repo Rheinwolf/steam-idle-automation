@@ -4,6 +4,14 @@
 
 Beide programma's delen één versienummer en verschijnen in dezelfde release. Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [3.4.3] – 2026-12-19
+
+### Opgelost – Early Access werd niet herkend, een onterechte cooldown
+- **Early Access wordt nu herkend:** 3.4.1 schreef bij Idle Medieval Tavern nog "geen gratis SubID". De oorzaak: elke Steam-winkelpagina bevat een stijlregel die het koopvak noemt, ook als de pagina helemaal geen koopvak heeft, en de controle zag dat aan voor een koopvak. Nu telt alleen een echt koopvak, dus de lijst zegt *Early Access zonder koopoptie – wordt niet meer aan nieuwe spelers verkocht*. Als `/api/appdetails` niets over een app weet (uit de winkel gehaalde games), wordt ook de winkelpagina zelf gelezen in plaats van "geen winkelpagina voor je account".
+- **Gesloten playtests:** Gridiron, NightSpawn en soortgelijke pagina's bieden alleen *Toegang aanvragen* – de lijst zegt nu *gesloten playtest – alleen via "Toegang aanvragen" op de winkelpagina*.
+- **Steam beslist over de limiet, niet onze teller:** de eigen teller (ongeveer 30 per 90 minuten) schat Steams limiet alleen; handmatig toevoegen en de andere app kunnen hem laten voorlopen (hij toonde 32/30 terwijl handmatig toevoegen nog werkte). Zegt hij "vol", dan wordt het volgende pakket toch geprobeerd: accepteert Steam het, dan beslist Steam vanaf dan tot het zelf de limiet meldt – pas dan begint de cooldown.
+- **Tests:** 182 in totaal.
+
 ## [3.4.1] – 2026-12-19
 
 ### Gewijzigd – Een duidelijke reden voor elke titel zonder gratis licentie
