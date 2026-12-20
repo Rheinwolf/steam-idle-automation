@@ -35,7 +35,8 @@ BUILD = ROOT / "build"
 ENTRY = ROOT / "src" / "steam_idle" / "entry.py"
 WORKER_ENTRY = ROOT / "packaging" / "worker_entry.py"
 X64_WORKER_NAME = "steam_worker_x64.exe"  # same name as steam_idle.worker_launch.X64_WORKER_NAME
-# Windows ARM64 only: path of the x64 helper (steam_worker_x64.exe) to bundle, see --x64-worker
+# Windows ARM64 only: the x64 helper built by the x64 job is put here (fixed place, see --with-x64-worker)
+X64_WORKER_DROP = ROOT / "x64worker" / X64_WORKER_NAME
 _X64_WORKER: Path | None = None
 ICON_ICO = ROOT / "assets" / "icon.ico"
 ICON_PNG = ROOT / "assets" / "icon.png"
@@ -711,14 +712,14 @@ def main() -> int:
                              "PyInstaller --version-file), print its path and exit")
     parser.add_argument("--x64-worker-only", action="store_true",
                         help="Windows x64: only build dist/steam_worker_x64.exe (the helper the ARM64 build bundles)")
-    parser.add_argument("--x64-worker", metavar="EXE",
-                        help="Windows ARM64: bundle this steam_worker_x64.exe so workers can load the x64-only Steam DLL")
+    parser.add_argument("--with-x64-worker", action="store_true",
+                        help="Windows ARM64: bundle x64worker/steam_worker_x64.exe so workers can load the x64-only Steam DLL")
     args = parser.parse_args()
     global _X64_WORKER
-    if args.x64_worker:
-        _X64_WORKER = Path(args.x64_worker).resolve()
-        if not _X64_WORKER.is_file():
-            parser.error(f"--x64-worker: file not found: {_X64_WORKER}")
+    if args.with_x64_worker:
+        if not X64_WORKER_DROP.is_file():
+            parser.error(f"--with-x64-worker: {X64_WORKER_DROP} not found (build it with --x64-worker-only on x64)")
+        _X64_WORKER = X64_WORKER_DROP
     if args.version_file:
         exe_name, description = args.version_file
         target = write_version_file(read_version(), version_file_path(exe_name),
@@ -738,7 +739,7 @@ def main() -> int:
         print(f"\nBuilt: {helper}")
         return 0
     if windows_tag() and _X64_WORKER is None and os.environ.get("CI"):
-        raise SystemExit("Windows ARM64 build needs --x64-worker (Steam's DLL is x64-only)")
+        raise SystemExit("Windows ARM64 build needs --with-x64-worker (Steam's DLL is x64-only)")
     outputs: list[Path] = []
 
     if sys.platform == "win32":

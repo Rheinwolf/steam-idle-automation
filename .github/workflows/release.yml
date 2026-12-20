@@ -404,7 +404,7 @@ jobs:
         run: |
           python -c "import platform, sys; m = platform.machine(); print('Python', sys.version, m); sys.exit(0 if m.upper() == 'ARM64' else 1)"
           if ($LASTEXITCODE) { throw "Python is not native ARM64" }
-          python packaging/build.py --x64-worker x64worker\steam_worker_x64.exe --smoke-test
+          python packaging/build.py --with-x64-worker --smoke-test
 
       - name: Design Alpha Setup (Inno Setup 6.7.1)
         shell: pwsh

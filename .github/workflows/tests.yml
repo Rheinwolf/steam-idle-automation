@@ -381,7 +381,7 @@ jobs:
           python -c "import platform, sys; print(sys.version, platform.machine()); sys.exit(platform.machine().upper() != 'ARM64')"
           if ($LASTEXITCODE) { throw "Python is not native ARM64" }
           python -m pip install --upgrade pip pyinstaller cryptography
-          python packaging/build.py --portable --x64-worker x64worker\steam_worker_x64.exe --smoke-test
+          python packaging/build.py --portable --with-x64-worker --smoke-test
           if ($LASTEXITCODE) { throw "ARM64 build failed" }
           $exe = (Get-ChildItem dist\*-windows-arm64-Portable.exe).FullName
           python -c "import sys; from PyInstaller.archive.readers import CArchiveReader as R; names = list(R(sys.argv[1]).toc); print([n for n in names if 'worker' in n.lower()]); sys.exit('steam_worker_x64.exe' not in names)" $exe
