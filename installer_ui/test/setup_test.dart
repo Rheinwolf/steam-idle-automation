@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:sia_setup/app.dart';
 import 'package:sia_setup/backend.dart';
 import 'package:sia_setup/backend_io.dart';
+import 'package:sia_setup/strings.dart';
 
 void main() {
   group('reading the PC', () {
@@ -22,6 +23,11 @@ void main() {
         'C:\\P\\App\\data\\app.so',
       );
       expect(parseDestFile('Installation process succeeded.'), isNull);
+      // real Inno lines end with CR LF (v3.6.8 showed no files because of the CR)
+      expect(parseDestFile('2026-12-20 23:44:00.382   Dest filename: C:\\P\\a.exe\r'), 'C:\\P\\a.exe');
+      expect(logEntryKind('2026-12-20 23:44:00.382   -- File entry --\r'), 'file');
+      expect(logEntryKind('2026-12-20 23:44:00.393   -- Icon entry --'), 'icon');
+      expect(logEntryKind('Installing the file.'), isNull);
       expect(shortPath('C:\\P\\App\\data\\app.so'), 'data\\app.so');
       expect(shortPath('app.exe'), 'app.exe');
     });
@@ -47,6 +53,57 @@ void main() {
       );
       expect(admin, containsAll(['/ALLUSERS', '/MERGETASKS=!desktopicon']));
     });
+  });
+
+  group('v3.6.9', () {
+    test('Inno logs in UTF-8 or UTF-16 are both read', () {
+      final line = 'x   Dest filename: C:\\P\\a.dll\r\n';
+      final u8 = [0xEF, 0xBB, 0xBF, ...line.codeUnits];
+      final u16 = [0xFF, 0xFE, for (final c in line.codeUnits) ...[c & 0xFF, c >> 8]];
+      expect(looksUtf16(u8), isFalse);
+      expect(looksUtf16(u16), isTrue);
+      expect(parseDestFile(decodeLog(u8, utf16: false).trim()), 'C:\\P\\a.dll');
+      expect(parseDestFile(decodeLog(u16, utf16: true).trim()), 'C:\\P\\a.dll');
+    });
+
+    test('desktop shortcut: kept, removed, created or none', () {
+      final s = S(true);
+      final there = AppState(kind: AppKind.python, installedVersion: '1.0.0', desktopShortcut: true);
+      final missing = AppState(kind: AppKind.flutter, installedVersion: '1.0.0');
+      expect(desktopHint(there, true, s).$1, 'vorhanden – bleibt erhalten');
+      expect(desktopHint(there, false, s).$1, 'vorhanden – wird entfernt');
+      expect(desktopHint(missing, true, s).$1, 'wird angelegt');
+      expect(desktopHint(missing, false, s).$1, 'keine');
+    });
+
+    test('all-users programs run in ONE elevated helper (one admin prompt)', () {
+      final b = WindowsBackend(const SetupInfo(version: '1.0.0', arch: 'x64', osName: 'W', german: false));
+      final script = b.elevatedScript([
+        ('C:\\t\\python-setup.exe', ['/VERYSILENT', '/LOG=C:\\t\\p.log'], 'C:\\t\\p.code'),
+        ("C:\\t\\it's\\flutter-setup.exe", ['/VERYSILENT'], 'C:\\t\\f.code'),
+      ]);
+      expect('Start-Process'.allMatches(script).length, 2);
+      expect(script, contains('/LOG="C:\\t\\p.log"'));
+      expect(script, contains("'C:\\t\\it''s\\flutter-setup.exe'"));
+      expect(script, isNot(contains('RunAs')));  // the helper itself is already elevated
+    });
+  });
+
+  testWidgets('language can be switched on the welcome page', (tester) async {
+    tester.view.physicalSize = const Size(1040, 680);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(SetupApp(backend: DemoBackend(speed: 50)));
+    await tester.pump(const Duration(seconds: 2));
+    expect(find.text('Bereit, wenn du es bist.'), findsOneWidget);
+    await tester.tap(find.text('English'));
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(find.text('Ready when you are.'), findsOneWidget);
+    await tester.tap(find.text('Let\'s go'));
+    await tester.pump(const Duration(seconds: 2));
+    expect(find.text('Which programs?'), findsOneWidget);
+    expect(find.textContaining('Desktop shortcut'), findsNWidgets(2));
+    await tester.pumpWidget(const SizedBox());
   });
 
   testWidgets('walks through all pages with a pretend PC', (tester) async {

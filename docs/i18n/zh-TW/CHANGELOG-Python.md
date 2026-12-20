@@ -9,6 +9,11 @@
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 - **Tests:** +2 (`tests/test_steam_login.py`)
 
+## [3.6.9] – 2026-12-20
+
+沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
+- **Tests:** +4 (`tests/test_desktop_setups.py`)
+
 ## [3.6.8] – 2026-12-20
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。

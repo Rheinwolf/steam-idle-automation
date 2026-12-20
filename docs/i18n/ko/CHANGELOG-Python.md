@@ -9,6 +9,11 @@
 개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
 - **테스트:** +2 (`tests/test_steam_login.py`)
 
+## [3.6.9] – 2026-12-20
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+- **테스트:** +4 (`tests/test_desktop_setups.py`)
+
 ## [3.6.8] – 2026-12-20
 
 개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.

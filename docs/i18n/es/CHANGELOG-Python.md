@@ -9,6 +9,11 @@ Ambos programas comparten un mismo número de versión y se publican juntos. Una
 Sin cambios propios – ver el [registro común](CHANGELOG.md).
 - **Pruebas:** +2 (`tests/test_steam_login.py`)
 
+## [3.6.9] – 2026-12-20
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+- **Pruebas:** +4 (`tests/test_desktop_setups.py`)
+
 ## [3.6.8] – 2026-12-20
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).

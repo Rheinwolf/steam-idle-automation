@@ -9,6 +9,11 @@ Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. We
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 - **Testy:** +2 (`tests/test_steam_login.py`)
 
+## [3.6.9] – 2026-12-20
+
+Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+- **Testy:** +4 (`tests/test_desktop_setups.py`)
+
 ## [3.6.8] – 2026-12-20
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).

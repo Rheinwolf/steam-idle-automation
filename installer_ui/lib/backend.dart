@@ -97,6 +97,12 @@ abstract class SetupBackend {
   /// Installs or updates one program (runs its own Setup silently).
   Stream<InstallEvent> install(AppState app, {required bool desktopIcon});
 
+  /// Called once before the programs are installed one after the other.
+  /// The Windows side starts ONE elevated helper for every all-users program,
+  /// so Windows asks for admin rights only once (v3.6.9; before, each program
+  /// Setup raised its own UAC prompt).
+  Future<void> beginInstall(List<AppState> apps, Map<AppKind, bool> desktopIcons) async {}
+
   Future<void> launch(AppState app);
 
   /// Ends the Setup window. 0 = finished, 10 = cancelled.

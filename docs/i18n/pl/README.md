@@ -4,7 +4,7 @@
 
 > ℹ️ To jest tłumaczenie. Wiążąca jest wersja angielska.
 
-Zestaw narzędzi „wszystko w jednym” z interfejsem graficznym dla **Twojej własnej** biblioteki Steam: nalicza czas gry, odblokowuje osiągnięcia w wybranym tempie (opcjonalnie, domyślnie wyłączone), odbiera darmowe pakiety Steam i oferuje wiele innych pomocników Steam – bez faktycznego uruchamiania gier, bez terminala i bez ręcznej edycji plików konfiguracyjnych. Dostępny jako dwa niezależne programy – Python/Tkinter (Windows, macOS Apple Silicon i Linux) oraz Flutter/Dart (Windows) – plus opcjonalny pilot w telefonie (Android/iOS).
+Zestaw narzędzi „wszystko w jednym” z interfejsem graficznym dla **Twojej własnej** biblioteki Steam: nalicza czas gry, odblokowuje osiągnięcia w wybranym tempie (opcjonalnie, domyślnie wyłączone), odbiera darmowe pakiety Steam i oferuje wiele innych pomocników Steam – bez faktycznego uruchamiania gier, bez terminala i bez ręcznej edycji plików konfiguracyjnych. Dostępny jako dwa niezależne programy – Python/Tkinter (Windows, macOS Apple Silicon i Linux) oraz Flutter/Dart (Windows, macOS Apple Silicon i Linux) – plus opcjonalny pilot w telefonie (Android/iOS).
 
 > ✅ **Aktualne wydanie ([GitHub Releases](https://github.com/Rheinwolf/steam-idle-automation/releases/latest)) – Windows x64, macOS Apple Silicon (ARM64), Linux x86_64 i Linux ARM64.** Gotowe pakiety na wszystkie 4 platformy (Windows `.exe`, macOS ARM64 `.dmg`, Linux `.tar.gz` + `.deb`), biblioteka lokalna/API, czas gry, osiągnięcia (7 trybów kolejności), Free Packages z mini-przeglądarką i wspólny folder `Documents/Steam Idle Automation`.
 
@@ -19,7 +19,7 @@ Steam Idle Automation to **dwa niezależne programy**, które możesz instalowa�
 | macOS / Linux | `…-Python-Tkinter-macos-arm64.dmg` / `-Portable.zip`, `…-Python-Tkinter-linux-….tar.gz/.deb/-Portable.AppImage` | – |
 | Dziennik zmian | [CHANGELOG-Python.md](CHANGELOG-Python.md) | [CHANGELOG-Flutter.md](CHANGELOG-Flutter.md) |
 
-**🧩 Jeden instalator do wszystkiego (Windows):** `…-Windows-Setup.exe` to JEDEN animowany instalator dla obu programów. Sam wybiera x64 lub ARM64, zaznaczasz, który program (lub oba) chcesz, a dla każdego pokazuje, czy zostanie zainstalowany od nowa, czy zaktualizowany. Każdy program zachowuje własną nazwę, folder, skrót, deinstalator i sprawdzanie aktualizacji. Wszystkie pojedyncze pliki z tabeli powyżej (instalatory, Portable, macOS, Linux) są w `…-All-Files.zip` na stronie wydania.
+**🧩 Jeden Setup na system:** Windows `…-Windows-Setup.exe` (animowany, sam wybiera x64 lub ARM64), Linux `…-Linux-x86_64-Setup.run` / `…-Linux-arm64-Setup.run` (uruchom przez `sh <plik>`) i macOS `…-macOS-Setup.dmg` – każdy zawiera oba programy. Wybierasz, który program(y) chcesz, a Setupy dla Windows i Linuksa pokazują dla każdego, czy będzie nowa instalacja, czy aktualizacja. Każdy program zachowuje własną nazwę, folder, skrót, deinstalator i sprawdzanie aktualizacji. Wszystkie pojedyncze pliki z tabeli powyżej (Setupy, Portable, pakiety) są w `…-All-Files.zip` na stronie wydania.
 
 **🎒 Wersja przenośna na Linux i Maca:** `…-Python-Tkinter-linux-x86_64-Portable.AppImage` (lub `-arm64-`) to JEDEN plik – nadaj mu prawo wykonywania (`chmod +x` albo *Właściwości → Zezwól na uruchamianie*) i kliknij dwukrotnie, bez instalacji. Na Macu rozpakuj `…-Python-Tkinter-macos-arm64-Portable.zip` i uruchom `SteamIdleAutomation.app` (za pierwszym razem: prawy klik → **Otwórz**, bo aplikacja nie jest podpisana przez Apple).
 
@@ -229,6 +229,7 @@ Program mówi **MCP** (Model Context Protocol) – otwartym standardem, który r
 | 3.6.6 | Poprawka Flutter: szyfrowanie starych ustawień nie blokuje już config.json | ✅ |
 | 3.6.7 | Jeden animowany instalator Windows dla obu programów (x64/ARM64), pojedyncze pliki w jednym ZIP | ✅ |
 | 3.6.8 | Aktualizacja w kilka sekund bez instalatora: pobieranie w tle, jedno kliknięcie, gry działają dalej | ✅ |
+| 3.6.9 | Program Flutter na Linuksie i macOS, osobny Setup dla Linuksa (.run) i macOS (.dmg) | ✅ |
 | 3.7.0 | Logowanie do Steam przetrwa aktualizacje, zamknięcie okna nie blokuje już przycisku | ✅ |
 
 ## Społeczność

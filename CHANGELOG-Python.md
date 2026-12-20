@@ -9,6 +9,11 @@ Both programs share one version number and come in the same release. A version t
 No individual changes – see the [shared change log](CHANGELOG.md).
 - **Tests:** +2 (`tests/test_steam_login.py`)
 
+## [3.6.9] – 2026-12-20
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+- **Tests:** +4 (`tests/test_desktop_setups.py`)
+
 ## [3.6.8] – 2026-12-20
 
 No individual changes – see the [shared change log](CHANGELOG.md).

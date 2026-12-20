@@ -17,6 +17,15 @@ Steam Idle Automation składa się z dwóch niezależnych programów, każdy z w
 - **Jaśniejszy opis:** pole nazywa się teraz *Zapamiętaj logowanie do Steam*. W Windows ciasteczka są zaszyfrowane w Menedżerze poświadczeń, nigdy w `config.json` – stary tekst wciąż wymieniał config.json.
 - **Dziennik:** klucz AI i klucz IsThereAnyDeal nie pojawiają się już jawnym tekstem w wierszu ustawień `steam_idle.log`.
 
+## [3.6.9] – 2026-12-20
+
+### Dodano – Jeden Setup na system: także Linux i macOS
+- **Linux:** `…-Linux-x86_64-Setup.run` i `…-Linux-arm64-Setup.run` zawierają oba programy. Uruchom przez `sh <plik>` (albo nadaj prawo wykonywania i kliknij dwukrotnie). Sprawdza procesor, pokazuje dla każdego programu, czy będzie nowa instalacja, czy aktualizacja (wersja przed → po), pozwala wybrać Pythona, Fluttera lub oba (małe okno, gdy działa pulpit, w przeciwnym razie menu tekstowe), najpierw zamyka działający program i nie wymaga uprawnień roota. Opcje: `--python`, `--flutter`, `--all`, `--yes`.
+- **macOS (Apple Silicon):** `…-macOS-Setup.dmg` zawiera obie aplikacje – przeciągnij wybraną(e) do *Aplikacji*. Zastąpienie aplikacji tam to aktualizacja.
+- **Strona wydania:** Setup Windows, Setupy Linux, Setup macOS, aplikacje na telefon, `…-All-Files.zip` (wszystkie pojedyncze pliki z `SHA256SUMS.txt`) oraz cztery `…-Update.zip` dla wbudowanego aktualizatora.
+- **Naprawiono:** wydanie 3.6.8 nie mogło wysłać swojego `…-All-Files.zip` (krokowi pakowania brakowało repozytorium); jest pakowany później, a każde wydanie robi to teraz niezawodnie.
+- **Setup Windows:** jedno pytanie o uprawnienia administratora dla wszystkich programów zainstalowanych dla wszystkich użytkowników (wcześniej jedno na program), wybór języka Deutsch / English na stronie startowej (wstępnie język Windows, w innym razie angielski), przełącznik skrótu na pulpicie dla każdego programu z informacją, czy skrót zostaje, zostanie usunięty, utworzony, czy go nie ma, oraz bardziej niezawodna lista kopiowanych plików na żywo.
+
 ## [3.6.8] – 2026-12-20
 
 ### Dodano – Aktualizacja w kilka sekund bez instalatora, uruchomione gry działają dalej
