@@ -243,7 +243,8 @@ class StartOver(unittest.TestCase):
                 # v3.6.2: own cache folder. The path is built from the temporary folder (not from
                 # the environment the app read at import time) and checked against the app's.
                 cache_file = Path(tmp) / cfg.CACHE_SUBDIR / "profile_features_cache.json"
-                self.assertEqual(cfg.CACHE_DIR / "profile_features_cache.json", cache_file)
+                self.assertEqual(os.path.normcase(os.path.realpath(cfg.CACHE_DIR / "profile_features_cache.json")),
+                                 os.path.normcase(os.path.realpath(cache_file)))  # Windows: case, short names
                 old = pf.ProfileFeaturesCache(cache_file)
                 old.put(1, pf.FULL)
                 old.put(2, pf.LIMITED)
