@@ -314,7 +314,7 @@ begin
     end;
     Pattern := Pattern + '\*';
   end;
-  { Inno keeps the unexpanded destination below {tmp}; accept both layouts. }
+  // Inno keeps the unexpanded destination below the tmp folder; accept both layouts.
   if FileExists(ExpandConstant('{tmp}\ui\{#UiExe}')) then
     Result := ExpandConstant('{tmp}\ui\{#UiExe}')
   else if FileExists(ExpandConstant('{tmp}\') + '{tmp}\ui\{#UiExe}') then
