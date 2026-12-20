@@ -3570,6 +3570,14 @@ class App:
             self.vars["playtime_mode_preview"].set(self.t("playtime_mode_price"))
             self.playtime_mode_lbl.configure(style="Hint.TLabel")
             return
+        if "target_mode" in self.vars and self._price_mode_value() == price_target.TARGET_COMBO:
+            if target_h > 0:
+                self.vars["playtime_mode_preview"].set(self.t("playtime_mode_combo", target=f"{target_h:g}"))
+                self.playtime_mode_lbl.configure(style="Hint.TLabel")
+            else:
+                self.vars["playtime_mode_preview"].set(self.t("playtime_mode_combo_no_free"))
+                self.playtime_mode_lbl.configure(style="Danger.TLabel")
+            return
         if max_h == 0 and target_h == 0:
             self.vars["playtime_mode_preview"].set(self.t("playtime_mode_endless"))
             self.playtime_mode_lbl.configure(style="Danger.TLabel")
@@ -4190,7 +4198,7 @@ class App:
     def _refresh_price_targets(self, games: Optional[list[Game]], force: bool = False) -> None:
         """Load prices in the background and compute each game's target (price mode only)."""
         s = self.settings
-        if price_target.normalize_mode(s.target_mode) != price_target.TARGET_PRICE or not games:
+        if not price_target.uses_prices(s.target_mode) or not games:
             price_target.clear()
             if "price_status" in self.vars:
                 self.vars["price_status"].set("")

@@ -34,7 +34,10 @@ class PriceTarget {
 
   static const modeHours = 'hours';
   static const modePrice = 'price';
-  static const modes = [modeHours, modePrice];
+  /// Combined: games with a price idle until the price per hour goal, everything
+  /// without a price (free games, apps, tools) until the fixed target playtime.
+  static const modeCombo = 'combo';
+  static const modes = [modeHours, modePrice, modeCombo];
   static const sourceRegular = 'regular';
   static const sourceCurrent = 'current';
   static const sourceLowest = 'lowest';
@@ -106,19 +109,31 @@ class PriceTarget {
   static bool get isActive => _active;
   static double? targetFor(int appid) => _targets[appid];
 
-  static bool isPriceMode(AppConfig cfg) => normalizeMode(cfg.targetMode) == modePrice;
+  /// True for the modes that need store prices (price and combo).
+  static bool isPriceMode(AppConfig cfg) => usesPrices(cfg.targetMode);
+  static bool usesPrices(Object? mode) => normalizeMode(mode) != modeHours;
+  static bool isPurePriceMode(AppConfig cfg) => normalizeMode(cfg.targetMode) == modePrice;
+  static bool isComboMode(AppConfig cfg) => normalizeMode(cfg.targetMode) == modeCombo;
 
-  /// Target hours of one game; 0 = no target (in price mode: no price, not idled).
+  /// Target hours of one game; 0 = no target (not idled in the price modes).
+  /// Combo: a game with a price uses its price target, all others the fixed
+  /// target playtime; while prices are still loading nothing has a target.
   static double targetHoursFor(int appid, AppConfig cfg) {
-    if (isPriceMode(cfg)) return _targets[appid] ?? 0.0;
-    return cfg.skipAboveHours > 0 ? cfg.skipAboveHours : 0.0;
+    final fixed = cfg.skipAboveHours > 0 ? cfg.skipAboveHours : 0.0;
+    if (isPurePriceMode(cfg)) return _targets[appid] ?? 0.0;
+    if (isComboMode(cfg)) {
+      if (!_active) return 0.0;
+      final t = _targets[appid] ?? 0.0;
+      return t > 0 ? t : fixed;
+    }
+    return fixed;
   }
 
-  static bool lacksPrice(int appid, AppConfig cfg) => isPriceMode(cfg) && (_targets[appid] ?? 0) <= 0;
+  static bool lacksPrice(int appid, AppConfig cfg) => isPriceMode(cfg) && targetHoursFor(appid, cfg) <= 0;
 
   /// Target minutes shown/used for a game row (falls back like `AppConfig.targetMinutes`).
   static double targetMinutesFor(int appid, AppConfig cfg) {
-    if (isPriceMode(cfg)) return (_targets[appid] ?? 0.0) * 60.0;
+    if (isPriceMode(cfg)) return targetHoursFor(appid, cfg) * 60.0;
     return cfg.targetMinutes;
   }
 

@@ -4,6 +4,13 @@
 
 Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [3.5.1] – 2026-12-20
+
+### Dodano – Cel łączony: gry płatne według ceny, reszta według czasu gry
+- **Nowy tryb celu *Łączony*:** gry z ceną działają do osiągnięcia celu ceny za godzinę (np. 0,00 €/h), a gry darmowe, darmowe licencje, aplikacje, narzędzia i gry bez ceny do stałego docelowego czasu gry – oba w jednym przebiegu.
+- **Bezpieczny start:** dopóki ceny się wczytują, nic nie startuje; przy docelowym czasie 0 działają tylko gry z ceną.
+- **Testy:** 1 nowe testy (`price_target_test.dart`), łącznie 219.
+
 ## [3.5.0] – 2026-12-20
 
 ### Dodano – Łączny pozostały czas dla wszystkich trzech trybów

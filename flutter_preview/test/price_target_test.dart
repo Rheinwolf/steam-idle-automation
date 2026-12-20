@@ -95,4 +95,24 @@ void main() {
     const hours = AppConfig(skipAboveHours: 26);
     expect(PriceTarget.targetHoursFor(2, hours), 26);
   });
+
+  test('combo mode: priced games by price, the rest by the fixed target', () {
+    const cfg = AppConfig(targetMode: 'combo', hoursPerGame: 0, skipAboveHours: 2);
+    expect(PriceTarget.normalizeMode('combo'), PriceTarget.modeCombo);
+    expect(PriceTarget.isPriceMode(cfg), isTrue);
+    // prices not loaded yet: nothing has a target
+    expect(PriceTarget.lacksPrice(3, cfg), isTrue);
+    PriceTarget.setTargets({1: 98.0, 3: null});
+    expect(PriceTarget.targetHoursFor(1, cfg), 98.0);
+    expect(PriceTarget.targetHoursFor(3, cfg), 2.0);
+    expect(PriceTarget.lacksPrice(3, cfg), isFalse);
+    expect(RunControl.isPlaytimeDone({}, 3, 2.5 * 60, cfg), isTrue);
+    expect(RunControl.isPlaytimeDone({}, 1, 10 * 60, cfg), isFalse);
+    expect(EtaEngine.runSecondsForGame(_g(3, 0.5), cfg), closeTo((2 - 0.5 + 0.1) * 3600, 1));
+    expect(EtaEngine.isEndlessPlaytime(cfg), isFalse);
+    // fixed target 0: only games with a price are idled
+    const noFree = AppConfig(targetMode: 'combo', hoursPerGame: 0, skipAboveHours: 0);
+    expect(PriceTarget.lacksPrice(3, noFree), isTrue);
+    expect(PriceTarget.lacksPrice(1, noFree), isFalse);
+  });
 }

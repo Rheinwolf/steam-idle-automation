@@ -1131,7 +1131,8 @@ class _PreviewShellState extends State<PreviewShell>
   }
 
   /// Price-per-hour target: loads prices (cache: 1 day) and gives every game
-  /// its own target. Free games and games without a price are left out.
+  /// its own target. Free games and games without a price are left out
+  /// (combo mode: they use the fixed target playtime instead).
   Future<void> _refreshPriceTargets({bool force = false}) async {
     final cfg = _userConfig;
     if (!_usingRealSteam || !PriceTarget.isPriceMode(cfg)) {
@@ -1272,6 +1273,7 @@ class _PreviewShellState extends State<PreviewShell>
     final modeLabels = {
       PriceTarget.modeHours: tr('Feste Ziel-Spielzeit (oben)'),
       PriceTarget.modePrice: tr('Bis Preis pro Stunde erreicht'),
+      PriceTarget.modeCombo: tr('Kombiniert: Kaufspiele nach Preis, Rest nach Spielzeit'),
     };
     final sourceLabels = {
       PriceTarget.sourceRegular: tr('Steam-Normalpreis (ohne Rabatt)'),
@@ -9001,6 +9003,11 @@ class _PreviewShellState extends State<PreviewShell>
             Text(
               _ptTargetMode == PriceTarget.modePrice
                   ? tr('Jedes Spiel läuft bis zu seinem eigenen Ziel aus dem Preis pro Stunde (siehe unten).')
+                  : _ptTargetMode == PriceTarget.modeCombo
+                      ? ((double.tryParse(_targetHoursCtrl.text.replaceAll(',', '.')) ?? 0) > 0
+                          ? tr('Kombiniert: Spiele mit Preis laufen bis zum Preis pro Stunde (unten), Gratisspiele, Apps und Tools bis {0} h.',
+                              [_targetHoursCtrl.text.trim()])
+                          : tr('Kombiniert, aber die Ziel-Spielzeit ist 0: Es laufen nur Spiele mit Preis. Trag Stunden für Gratisspiele, Apps und Tools ein.'))
                   : RunControl.playtimeModeText(
                       double.tryParse(_targetHoursCtrl.text.replaceAll(',', '.')) ?? 0,
                       double.tryParse(_maxHoursCtrl.text.replaceAll(',', '.')) ?? 0,

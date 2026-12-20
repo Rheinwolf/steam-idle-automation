@@ -4,6 +4,13 @@
 
 Os dois programas compartilham um mesmo número de versão e saem no mesmo release. Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [3.5.1] – 2026-12-20
+
+### Adicionado – Alvo combinado: jogos pagos pelo preço, o resto pelo tempo de jogo
+- **Novo modo de alvo *Combinado*:** jogos com preço rodam até a meta de preço por hora (por exemplo 0,00 €/h); jogos gratuitos, licenças gratuitas, apps, ferramentas e jogos sem preço, até o tempo de jogo alvo fixo – os dois na mesma execução.
+- **Início seguro:** enquanto os preços carregam, nada começa; com tempo alvo 0, só rodam os jogos com preço.
+- **Testes:** 2 testes novos (`test_price_target.py`), 566 no total.
+
 ## [3.5.0] – 2026-12-20
 
 ### Adicionado – Tempo restante total para os três modos

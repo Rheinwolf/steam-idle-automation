@@ -4,6 +4,13 @@
 
 Beide programma's delen één versienummer en verschijnen in dezelfde release. Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [3.5.1] – 2026-12-20
+
+### Toegevoegd – Gecombineerd doel: betaalde games op prijs, de rest op speeltijd
+- **Nieuwe doelmodus *Gecombineerd*:** games met een prijs idlen tot hun prijs-per-uur-doel (bijvoorbeeld 0,00 €/u), gratis games, gratis licenties, apps, tools en games zonder prijs tot de vaste doelspeeltijd – allebei in één run.
+- **Veilige start:** zolang de prijzen laden start er niets; met doelspeeltijd 0 draaien alleen games met een prijs.
+- **Tests:** 2 nieuwe tests (`test_price_target.py`), 566 in totaal.
+
 ## [3.5.0] – 2026-12-20
 
 ### Toegevoegd – Totale resterende tijd voor alle drie modi

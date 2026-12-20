@@ -4,6 +4,13 @@
 
 Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Release. Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [3.5.1] – 2026-12-20
+
+### Neu – Kombiniertes Ziel: Kaufspiele nach Preis, alles andere nach Spielzeit
+- **Neue Ziel-Art *Kombiniert*:** Spiele mit Preis laufen bis zu ihrem Preis-pro-Stunde-Ziel (zum Beispiel 0,00 €/h), Gratisspiele, Gratis-Lizenzen, Apps, Tools und Spiele ohne Preis bis zur festen Ziel-Spielzeit – beides in einem Durchlauf.
+- **Sicherer Start:** Solange die Preise noch laden, startet nichts; bei Ziel-Spielzeit 0 laufen nur Spiele mit Preis.
+- **Tests:** 1 neue Tests (`price_target_test.dart`), insgesamt 219.
+
 ## [3.5.0] – 2026-12-20
 
 ### Neu – Gesamt-Restzeit für alle drei Modi

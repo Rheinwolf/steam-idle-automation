@@ -27,6 +27,8 @@ Kuyruk tüm kütüphanenizi içerir – satın alınan oyunlar, ücretsiz lisans
 
 **Saat başına fiyat (3.2.7):** 0,49 €'ya alınan bir oyun, 0,49 € ÷ saat 0,00 €'ya yuvarlanana kadar çalışır → 98 sa. Bir üst sınır (`price_max_hours`) pahalı oyunların binlerce saate ihtiyaç duymasını önler. Fiyat kaynakları: normal Steam fiyatı, güncel fiyat, tüm zamanların en düşük fiyatı (IsThereAnyDeal, kendi ücretsiz anahtarınız) veya kendi fiyatlarınız (sağ tık › *Kendi fiyatımı belirle* ya da CSV içe aktarma).
 
+**Birleşik (3.5.1):** `target_mode` = `combo`, fiyatı olan oyunları saat başına fiyat hedefine, fiyatı olmayan her şeyi (ücretsiz oyunlar, uygulamalar, araçlar) sabit hedef oynama süresine kadar çalıştırır. Hedef süre 0 ise yalnızca fiyatı olan oyunlar çalışır.
+
 ## Çalışırken
 
 - Liste her oyunu *şimdiki saat / hedef*, kalan süre ve durumla (çalışıyor, bekliyor, bitti) gösterir.

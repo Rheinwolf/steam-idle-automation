@@ -4,6 +4,13 @@
 
 Entrambi i programmi condividono lo stesso numero di versione e vengono pubblicati insieme. Una versione assente qui non contiene modifiche a questo programma.
 
+## [3.5.1] – 2026-12-20
+
+### Aggiunto – Obiettivo combinato: giochi a pagamento per prezzo, il resto per tempo di gioco
+- **Nuova modalità obiettivo *Combinata*:** i giochi con un prezzo restano attivi fino al loro obiettivo di prezzo all'ora (ad esempio 0,00 €/h), i giochi gratuiti, le licenze gratuite, le app, gli strumenti e i giochi senza prezzo fino al tempo di gioco obiettivo fisso – entrambi in un'unica sessione.
+- **Avvio sicuro:** finché i prezzi si caricano non parte nulla; con un tempo obiettivo di 0 girano solo i giochi con un prezzo.
+- **Test:** 1 nuovi test (`price_target_test.dart`), 219 in totale.
+
 ## [3.5.0] – 2026-12-20
 
 ### Aggiunto – Tempo rimanente totale per tutte e tre le modalità

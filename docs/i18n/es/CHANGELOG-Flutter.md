@@ -4,6 +4,13 @@
 
 Ambos programas comparten un mismo número de versión y se publican juntos. Una versión que falta aquí no contiene cambios en este programa.
 
+## [3.5.1] – 2026-12-20
+
+### Añadido – Objetivo combinado: juegos de pago por precio, el resto por tiempo de juego
+- **Nuevo modo de objetivo *Combinado*:** los juegos con precio se ejecutan hasta su objetivo de precio por hora (por ejemplo 0,00 €/h); los juegos gratuitos, licencias gratuitas, aplicaciones, herramientas y juegos sin precio, hasta el tiempo de juego objetivo fijo – ambos en una sola pasada.
+- **Inicio seguro:** mientras se cargan los precios no empieza nada; con un tiempo objetivo de 0 solo se ejecutan los juegos con precio.
+- **Pruebas:** 1 pruebas nuevas (`price_target_test.dart`), 219 en total.
+
 ## [3.5.0] – 2026-12-20
 
 ### Añadido – Tiempo restante total para los tres modos

@@ -27,6 +27,8 @@ The queue contains your whole library – bought games, free licenses, installed
 
 **Price per hour (3.2.7):** a game that cost 0.49 € runs until 0.49 € ÷ hours rounds to 0.00 € → 98 h. An upper limit (`price_max_hours`) keeps expensive games from needing thousands of hours. Price sources: normal Steam price, current price, lowest price ever (IsThereAnyDeal, own free key) or your own prices (right-click › *Set my own price*, or CSV import).
 
+**Combined (3.5.1):** `target_mode` = `combo` idles games with a price until the price per hour goal and everything without a price (free games, apps, tools) until the fixed target playtime. With target playtime 0 only games with a price run.
+
 ## While it runs
 
 - The list shows every game with *hours now / target*, time left and status (running, waiting, done).

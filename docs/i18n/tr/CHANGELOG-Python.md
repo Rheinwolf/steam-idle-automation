@@ -4,6 +4,13 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [3.5.1] – 2026-12-20
+
+### Eklendi – Birleşik hedef: ücretli oyunlar fiyata, geri kalanı oynama süresine göre
+- **Yeni hedef modu *Birleşik*:** fiyatı olan oyunlar saat başına fiyat hedeflerine kadar (örneğin 0,00 €/sa), ücretsiz oyunlar, ücretsiz lisanslar, uygulamalar, araçlar ve fiyatı olmayan oyunlar sabit hedef oynama süresine kadar çalışır – ikisi tek çalıştırmada.
+- **Güvenli başlangıç:** fiyatlar yüklenirken hiçbir şey başlamaz; hedef oynama süresi 0 ise yalnızca fiyatı olan oyunlar çalışır.
+- **Testler:** 2 yeni test (`test_price_target.py`), toplam 566.
+
 ## [3.5.0] – 2026-12-20
 
 ### Eklendi – Üç mod için toplam kalan süre
