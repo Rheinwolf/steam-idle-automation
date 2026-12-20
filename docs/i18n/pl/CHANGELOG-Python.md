@@ -4,6 +4,11 @@
 
 Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [3.6.9] – 2026-12-20
+
+Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+- **Testy:** +4 (`tests/test_desktop_setups.py`)
+
 ## [3.6.8] – 2026-12-20
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).

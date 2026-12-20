@@ -1,5 +1,6 @@
 import 'dart:io';
 import 'l10n.dart';
+import 'steam_paths.dart';
 
 class CleanupResult {
   const CleanupResult({
@@ -18,18 +19,8 @@ class CleanupResult {
 ///   (strictly verifying `Installed != 1` and not in `appmanifest_*.acf`)
 /// - Gracefully restarts the local Steam client so ghost "installed" entries vanish
 class SteamCleanupService {
-  static Future<Directory?> findSteamDir({String customSteamPath = ''}) async {
-    final candidates = <String>[
-      if (customSteamPath.isNotEmpty) customSteamPath,
-      r'C:\Program Files (x86)\Steam',
-      r'C:\Program Files\Steam',
-    ];
-    for (final p in candidates) {
-      final d = Directory(p);
-      if (await d.exists()) return d;
-    }
-    return null;
-  }
+  static Future<Directory?> findSteamDir({String customSteamPath = ''}) =>
+      SteamPaths.findSteamDir(customSteamPath);
 
   static Future<CleanupResult> cleanLeftovers({
     String customSteamPath = '',
@@ -113,9 +104,7 @@ class SteamCleanupService {
   }
 
   static Future<({bool ok, String message})> restartSteam({String customSteamPath = ''}) async {
-    if (!Platform.isWindows) {
-      return (ok: false, message: tr('Steam-Neustart aktuell nur unter Windows unterstützt.'));
-    }
+    if (!Platform.isWindows) return _restartSteamUnix();
     final steamDir = await findSteamDir(customSteamPath: customSteamPath);
     if (steamDir == null) {
       return (ok: false, message: tr('Steam-Ordner nicht gefunden.'));
@@ -136,6 +125,31 @@ class SteamCleanupService {
         }
       }
       await Process.start(steamExe.path, const [], mode: ProcessStartMode.detached);
+      return (ok: true, message: tr('Steam wurde sauber neu gestartet.'));
+    } catch (e) {
+      return (ok: false, message: tr('Steam-Neustart fehlgeschlagen: {0}', [e]));
+    }
+  }
+
+  /// Linux: `steam -shutdown`, then `steam`. macOS: quit the Steam app, then open it.
+  static Future<({bool ok, String message})> _restartSteamUnix() async {
+    final mac = Platform.isMacOS;
+    try {
+      if (mac) {
+        await Process.run('osascript', ['-e', 'quit app "Steam"']);
+      } else {
+        await Process.run('steam', ['-shutdown']);
+      }
+      for (var i = 0; i < 30; i++) {
+        await Future<void>.delayed(const Duration(milliseconds: 500));
+        final r = await Process.run('pgrep', ['-x', mac ? 'steam_osx' : 'steam']);
+        if (r.exitCode != 0) break;
+      }
+      if (mac) {
+        await Process.start('open', ['-a', 'Steam'], mode: ProcessStartMode.detached);
+      } else {
+        await Process.start('steam', const [], mode: ProcessStartMode.detached);
+      }
       return (ok: true, message: tr('Steam wurde sauber neu gestartet.'));
     } catch (e) {
       return (ok: false, message: tr('Steam-Neustart fehlgeschlagen: {0}', [e]));

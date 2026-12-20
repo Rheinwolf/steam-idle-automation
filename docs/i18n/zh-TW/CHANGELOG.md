@@ -9,6 +9,15 @@ Steam Idle Automation 由兩個獨立程式組成，每個程式都有自己的�
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.6.9] – 2026-12-20
+
+### 新增 – 每個系統一個安裝程式：Linux 和 macOS 也有了
+- **Linux：** `…-Linux-x86_64-Setup.run` 與 `…-Linux-arm64-Setup.run` 包含兩個程式。用 `sh <檔案>` 啟動（或設為可執行後按兩下）。它會檢查處理器，顯示每個程式是全新安裝還是更新（舊版本 → 新版本），讓你選擇 Python、Flutter 或兩者（有桌面時顯示小視窗，否則為文字選單），先關閉正在執行的程式，且不需 root 權限。選項：`--python`、`--flutter`、`--all`、`--yes`。
+- **macOS（Apple Silicon）：** `…-macOS-Setup.dmg` 包含兩個 App——把需要的拖到*應用程式*。在那裡取代 App 即為更新。
+- **發行頁面：** Windows 安裝程式、Linux 安裝程式、macOS 安裝程式、手機 App、`…-All-Files.zip`（所有個別檔案及 `SHA256SUMS.txt`）以及供內建更新程式使用的四個 `…-Update.zip`。
+- **修正：** 3.6.8 版本未能上傳其 `…-All-Files.zip`（打包步驟缺少儲存庫資訊）；現已補打包，今後每個版本都會可靠地完成這一步。
+- **Windows 安裝程式：** 為所有使用者安裝的程式只需一次系統管理員確認（以前每個程式一次）；歡迎頁可切換 Deutsch / English（預選 Windows 語言，否則英文）；每個程式有單獨的桌面捷徑開關，並顯示捷徑是保留、移除、新建還是沒有；即時檔案清單更可靠。
+
 ## [3.6.8] – 2026-12-20
 
 ### 新增 – 不需安裝程式，幾秒內完成更新，正在執行的遊戲不中斷

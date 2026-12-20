@@ -35,10 +35,38 @@ String? parseRegValue(String output, String name) {
   return null;
 }
 
-/// Inno log line → the file it just copied, or null.
+/// Inno log line → the file it just copied, or null. Inno ends its lines
+/// with CR LF; the CR is cut off first (v3.6.8 missed every line because of it).
 String? parseDestFile(String line) {
-  final m = RegExp(r'Dest filename:\s*(.+)$').firstMatch(line);
-  return m?.group(1)?.trim();
+  final m = RegExp(r'Dest filename:\s*(.+)$').firstMatch(line.trimRight());
+  final f = m?.group(1)?.trim();
+  return f == null || f.isEmpty ? null : f;
+}
+
+/// `file` / `icon` for Inno's "-- File entry --" / "-- Icon entry --" lines,
+/// so that shortcuts (they also have a "Dest filename") are not counted as files.
+String? logEntryKind(String line) {
+  if (line.contains('-- File entry --')) return 'file';
+  if (line.contains('-- Icon entry --')) return 'icon';
+  if (RegExp(r'-- \w+ entry --').hasMatch(line)) return 'other';
+  return null;
+}
+
+/// True when a log starts like UTF-16 LE text (BOM or "x\0x\0").
+bool looksUtf16(List<int> head) {
+  if (head.length >= 2 && head[0] == 0xFF && head[1] == 0xFE) return true;
+  return head.length >= 4 && head[1] == 0 && head[3] == 0 && head[0] != 0;
+}
+
+/// Log bytes → text, UTF-8 (Inno's normal log) or UTF-16 LE, BOM dropped.
+String decodeLog(List<int> bytes, {required bool utf16}) {
+  if (!utf16) {
+    final t = utf8.decode(bytes, allowMalformed: true);
+    return t.startsWith('\uFEFF') ? t.substring(1) : t;
+  }
+  final units = <int>[for (var i = 0; i + 1 < bytes.length; i += 2) bytes[i] | bytes[i + 1] << 8];
+  final t = String.fromCharCodes(units);
+  return t.startsWith('\uFEFF') ? t.substring(1) : t;
 }
 
 /// The last two parts of a path ("data\app.so"), for the live file list.
@@ -152,6 +180,8 @@ class WindowsBackend extends SetupBackend {
     return out;
   }
 
+  String logPathOf(AppKind kind) => _logPath(kind);
+
   String _logPath(AppKind kind) => '${Directory.systemTemp.path}\\SteamIdleAutomation-Setup-${kind.name}.log';
 
   /// Command line for a program Setup: silent, and in the same mode (all users
@@ -169,19 +199,90 @@ class WindowsBackend extends SetupBackend {
     '/LOG=${_logPath(app.kind)}',
   ];
 
+  String _codePath(AppKind kind) => '${Directory.systemTemp.path}\\SteamIdleAutomation-Setup-${kind.name}.code';
+
+  /// Programs whose Setup runs in the one elevated helper (see [beginInstall]).
+  final Set<AppKind> _elevated = {};
+
+  /// PowerShell script for the elevated helper: runs every all-users program
+  /// Setup in turn and writes each exit code into its .code file. Pure, for tests.
+  String elevatedScript(List<(String exe, List<String> params, String codeFile)> jobs) {
+    String q(String v) => "'${v.replaceAll("'", "''")}'";
+    final b = StringBuffer('\$ErrorActionPreference = "Continue"\n');
+    for (final (exe, params, code) in jobs) {
+      final args = params.map((p) => p.startsWith('/LOG=') ? '/LOG="${p.substring(5)}"' : p).join(' ');
+      b.writeln('try { \$p = Start-Process -FilePath ${q(exe)} -ArgumentList ${q(args)} -Wait -PassThru; '
+          'Set-Content -LiteralPath ${q(code)} -Value \$p.ExitCode } '
+          'catch { Set-Content -LiteralPath ${q(code)} -Value 1 }');
+    }
+    return b.toString();
+  }
+
+  @override
+  Future<void> beginInstall(List<AppState> apps, Map<AppKind, bool> desktopIcons) async {
+    _elevated.clear();
+    final admin = apps.where((a) => a.adminInstall).toList();
+    if (admin.isEmpty) return;
+    final jobs = <(String, List<String>, String)>[];
+    for (final a in admin) {
+      final code = File(_codePath(a.kind));
+      final log = File(_logPath(a.kind));
+      for (final f in [code, log]) {
+        try {
+          if (f.existsSync()) f.deleteSync();
+        } catch (_) {}
+      }
+      jobs.add(('${info.payload}\\${setupFileOf(a.kind)}', subParams(a, desktopIcon: desktopIcons[a.kind] ?? false), code.path));
+      _elevated.add(a.kind);
+    }
+    final script = File('${Directory.systemTemp.path}\\SteamIdleAutomation-Setup-elevated.ps1');
+    script.writeAsStringSync(elevatedScript(jobs));
+    String q(String v) => "'${v.replaceAll("'", "''")}'";
+    final codes = jobs.map((j) => q(j.$3)).join(',');
+    // One UAC prompt. Refused or failed: every .code file gets 1223 (cancelled).
+    unawaited(
+      Process.run('powershell', [
+        '-NoProfile',
+        '-ExecutionPolicy',
+        'Bypass',
+        '-Command',
+        'try { Start-Process -FilePath powershell -Verb RunAs -WindowStyle Hidden -ArgumentList '
+            "${q('-NoProfile -ExecutionPolicy Bypass -File "${script.path}"')} -ErrorAction Stop } "
+            'catch { foreach (\$c in @($codes)) { Set-Content -LiteralPath \$c -Value 1223 } }',
+      ]),
+    );
+  }
+
   @override
   Stream<InstallEvent> install(AppState app, {required bool desktopIcon}) {
     final ctl = StreamController<InstallEvent>();
     () async {
       final log = File(_logPath(app.kind));
-      try {
-        if (log.existsSync()) log.deleteSync();
-      } catch (_) {}
+      // (the elevated helper may already be writing this log: cleared in beginInstall)
+      if (!_elevated.contains(app.kind)) {
+        try {
+          if (log.existsSync()) log.deleteSync();
+        } catch (_) {}
+      }
       ctl.add(InstallEvent(Phase.prepare, logPath: log.path));
       final exe = '${info.payload}\\${setupFileOf(app.kind)}';
       final params = subParams(app, desktopIcon: desktopIcon);
       late Future<int> done;
-      if (app.adminInstall) {
+      if (_elevated.contains(app.kind)) {
+        // started by the one elevated helper; its exit code arrives in a file
+        final code = File(_codePath(app.kind));
+        done = () async {
+          while (true) {
+            try {
+              if (code.existsSync()) {
+                final t = code.readAsStringSync().trim();
+                if (t.isNotEmpty) return int.tryParse(t) ?? 1;
+              }
+            } catch (_) {}
+            await Future<void>.delayed(const Duration(milliseconds: 200));
+          }
+        }();
+      } else if (app.adminInstall) {
         // An all-users installation needs admin rights: let Windows ask (UAC).
         String q(String s) => "'${s.replaceAll("'", "''")}'";
         final argList = params.map((p) => p.startsWith('/LOG=') ? '/LOG="${p.substring(5)}"' : p).join(' ');
@@ -212,6 +313,8 @@ class WindowsBackend extends SetupBackend {
       var files = 0;
       var phase = Phase.prepare;
       var carry = '';
+      var utf16 = false;
+      var entry = '';
       if (app.running) {
         phase = Phase.close;
         ctl.add(InstallEvent(phase, logPath: log.path));
@@ -224,21 +327,40 @@ class WindowsBackend extends SetupBackend {
             if (len > offset) {
               final raf = log.openSync();
               raf.setPositionSync(offset);
-              final bytes = raf.readSync(len - offset);
+              var bytes = raf.readSync(len - offset);
               raf.closeSync();
-              offset = len;
-              final text = carry + utf8.decode(bytes, allowMalformed: true);
+              if (offset == 0) utf16 = looksUtf16(bytes);
+              // UTF-16 comes in pairs of bytes: keep an odd last byte for the next round
+              if (utf16 && bytes.length.isOdd) bytes = bytes.sublist(0, bytes.length - 1);
+              offset += bytes.length;
+              final text = carry + decodeLog(bytes, utf16: utf16);
               final lines = text.split('\n');
               carry = lines.removeLast();
               String? last;
-              for (final line in lines) {
-                final f = parseDestFile(line);
-                if (f != null) {
+              for (final raw in lines) {
+                final kind = logEntryKind(raw);
+                if (kind != null) {
+                  entry = kind;
+                  continue;
+                }
+                final f = parseDestFile(raw);
+                if (f != null && entry == 'file') {
                   files++;
                   last = f;
                   phase = Phase.copy;
-                } else if (phase == Phase.copy &&
-                    (line.contains('Creating shortcut') || line.contains('Saving uninstall information'))) {
+                } else if (phase == Phase.copy && (entry == 'icon' || raw.contains('Saving uninstall information'))) {
+                  // a small program is copied faster than one poll: show its files first
+                  final total = app.expectedFiles;
+                  ctl.add(
+                    InstallEvent(
+                      Phase.copy,
+                      progress: total > 0 ? (files / total).clamp(0.0, 1.0) : null,
+                      file: last == null ? null : shortPath(last),
+                      files: files,
+                      logPath: log.path,
+                    ),
+                  );
+                  last = null;
                   phase = Phase.register;
                 }
               }

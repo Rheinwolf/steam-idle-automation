@@ -18,7 +18,10 @@ name: Release and package
 # - Phone app (Flutter, mobile/): Android .apk and an unsigned iPhone .ipa
 #   (install with Sideloadly/AltStore). Rebuilt for EVERY release, so the
 #   phone app always carries the same version number as the PC programs.
-# On the release page itself stay only: Windows Setup, phone apps, Update ZIPs
+# - Flutter edition also for Linux x86_64/ARM64 (.tar.gz) and macOS (Portable .zip), v3.6.9
+# - ONE Setup per platform with both programs: Windows Setup.exe, Linux
+#   x86_64/arm64 Setup.run (self-extracting), macOS Setup.dmg (v3.6.9)
+# On the release page itself stay only: the Setups, phone apps, Update ZIPs
 # and source. Every other single file is packed into ONE "All-Files" ZIP by
 # the last job (pack-all-files, v3.6.7: shorter, clearer release page).
 on:
@@ -120,9 +123,11 @@ jobs:
             echo "| Platform | File |"
             echo "|---|---|"
             echo "| 🪟 **Windows** (x64 + ARM64, picked automatically) | [Windows Setup](${dl}-Windows-Setup.exe) – one animated Setup for both programs: choose Python, Flutter or both; it shows what is new and what gets updated (from which version to which) |"
+            echo "| 🐧 **Linux** | [x86_64 Setup](${dl}-Linux-x86_64-Setup.run) · [ARM64 Setup](${dl}-Linux-arm64-Setup.run) – one Setup for both programs: start it with sh file.run (or make it executable and double-click), pick Python, Flutter or both; it shows new install or update |"
+            echo "| 🍏 **macOS** (Apple Silicon) | [macOS Setup (.dmg)](${dl}-macOS-Setup.dmg) – both programs in one disk image: drag the one(s) you want into *Applications* |"
             echo "| 📱 **Android** | [Android app (.apk)](${dl}-Android.apk) – remote control for the PC programs |"
-            echo "| 🍏 **iPhone** | [iPhone app (.ipa, unsigned – install with Sideloadly)](${dl}-iOS-unsigned.ipa) |"
-            echo "| 📦 **All single files** | [All-Files ZIP](${dl}-All-Files.zip) – every program's own Setup and Portable for Windows x64/ARM64, macOS and Linux (.dmg, .AppImage, .deb, .tar.gz), with SHA256SUMS.txt |"
+            echo "| 📲 **iPhone** | [iPhone app (.ipa, unsigned – install with Sideloadly)](${dl}-iOS-unsigned.ipa) |"
+            echo "| 📦 **All single files** | [All-Files ZIP](${dl}-All-Files.zip) – every program's own Setup and Portable for Windows x64/ARM64, macOS and Linux (.dmg, .zip, .AppImage, .deb, .tar.gz), with SHA256SUMS.txt |"
             echo
             echo "<sub>The four …-windows-…-Update.zip files are for the programs' built-in updater; you don't need to download them.</sub>"
             echo
@@ -140,7 +145,7 @@ jobs:
             echo
             echo "## 🎯 Flutter/Dart"
             echo
-            echo "**Single files** (in the [All-Files ZIP](${dl}-All-Files.zip)): Windows Setup, Portable (single EXE) and Portable ZIP (x64, ARM64)"
+            echo "**Single files** (in the [All-Files ZIP](${dl}-All-Files.zip)): Windows Setup, Portable (single EXE) and Portable ZIP (x64, ARM64), macOS (Apple Silicon) Portable .zip, Linux x86_64/ARM64 .tar.gz"
             echo
             if [ -n "$(echo "$fl" | tr -d '[:space:]')" ]; then echo "$fl"; else echo "No individual changes – rebuilt with the shared version number."; fi
             echo
@@ -686,6 +691,35 @@ jobs:
             "dist/SteamIdleAutomation-v${{ needs.release.outputs.version }}-Python-Tkinter-macos-arm64-Portable.zip" \
             --clobber
 
+      # v3.6.9: the Flutter edition for macOS and ONE Setup .dmg with both programs.
+      - name: Set up Flutter (stable)
+        uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
+        with:
+          channel: stable
+          cache: true
+
+      - name: Build the Flutter app (macOS ARM64), its Portable ZIP and the macOS Setup
+        run: |
+          v="${{ needs.release.outputs.version }}"
+          (cd flutter_preview && flutter pub get && flutter build macos --release --build-name "$v" \
+            && dart compile exe bin/steam_worker.dart -o build/steam_worker)
+          app=flutter_preview/build/macos/Build/Products/Release/SteamIdleAutomation-Flutter.app
+          python3 packaging/macos_setup.py flutter-app --version "$v" --app "$app" --worker flutter_preview/build/steam_worker
+          python3 packaging/macos_setup.py setup --version "$v" --python-app dist/SteamIdleAutomation.app --flutter-app "$app"
+          # smoke test: the app keeps running (perl alarm = exit 142 after 20 s)
+          rc=0; perl -e 'alarm shift; exec @ARGV' 20 "$app/Contents/MacOS/SteamIdleAutomation-Flutter" || rc=$?
+          [ "$rc" = 142 ] || { echo "::error::the Flutter app ended early (exit $rc)"; exit 1; }
+
+      - name: Upload the Flutter macOS Portable and the macOS Setup to release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          v="${{ needs.release.outputs.version }}"
+          gh release upload "v$v" \
+            "dist/SteamIdleAutomation-v$v-Flutter-Dart-macos-arm64-Portable.zip" \
+            "dist/SteamIdleAutomation-v$v-macOS-Setup.dmg" \
+            --clobber
+
   build-linux:
     name: build-linux (${{ matrix.tar_arch }})
     needs: release
@@ -741,6 +775,51 @@ jobs:
             "dist/SteamIdleAutomation-v${{ needs.release.outputs.version }}-Python-Tkinter-linux-${{ matrix.tar_arch }}.tar.gz" \
             "dist/SteamIdleAutomation-v${{ needs.release.outputs.version }}-Python-Tkinter-linux-${{ matrix.tar_arch }}-Portable.AppImage" \
             "dist/SteamIdleAutomation-v${{ needs.release.outputs.version }}-Python-Tkinter-linux-${{ matrix.deb_arch }}.deb" \
+            --clobber
+
+      # v3.6.9: the Flutter edition for Linux and ONE Setup .run with both programs.
+      - name: Set up Flutter (stable)
+        if: matrix.tar_arch == 'x86_64'
+        uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
+        with:
+          channel: stable
+          cache: true
+
+      - name: Set up Flutter (stable, from git – no ready SDK for Linux ARM64)
+        if: matrix.tar_arch == 'arm64'
+        run: |
+          git clone --depth 1 -b stable https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+
+      - name: Build the Flutter app (Linux), its package and the Linux Setup
+        run: |
+          set -euo pipefail
+          v="${{ needs.release.outputs.version }}"
+          a="${{ matrix.tar_arch }}"
+          b="$([ "$a" = arm64 ] && echo arm64 || echo x64)"
+          sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev libayatana-appindicator3-dev xvfb
+          (cd flutter_preview && flutter pub get && flutter build linux --release --build-name "$v" \
+            && dart compile exe bin/steam_worker.dart -o "build/linux/$b/release/bundle/steam_worker")
+          python3 packaging/linux_setup.py flutter-tar --version "$v" --arch "$a" --bundle "flutter_preview/build/linux/$b/release/bundle"
+          python3 packaging/linux_setup.py setup --version "$v" --arch "$a" \
+            --python-tar "dist/SteamIdleAutomation-v$v-Python-Tkinter-linux-$a.tar.gz" \
+            --flutter-tar "dist/SteamIdleAutomation-v$v-Flutter-Dart-linux-$a.tar.gz"
+          # smoke test: install both into an empty home, start the Flutter app
+          H="$(mktemp -d)"
+          HOME="$H" sh "dist/SteamIdleAutomation-v$v-Linux-$a-Setup.run" --yes --all
+          test -x "$H/.local/share/steam-idle-automation/SteamIdleAutomation"
+          test -x "$H/.local/share/steam-idle-automation-flutter/steam_worker"
+          rc=0; HOME="$H" xvfb-run -a timeout 20 "$H/.local/bin/steam-idle-automation-flutter" || rc=$?
+          [ "$rc" = 124 ] || { echo "::error::the installed Flutter app ended early (exit $rc)"; exit 1; }
+
+      - name: Upload the Flutter Linux package and the Linux Setup to release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          v="${{ needs.release.outputs.version }}"
+          gh release upload "v$v" \
+            "dist/SteamIdleAutomation-v$v-Flutter-Dart-linux-${{ matrix.tar_arch }}.tar.gz" \
+            "dist/SteamIdleAutomation-v$v-Linux-${{ matrix.tar_arch }}-Setup.run" \
             --clobber
 
   build-mobile-android:
@@ -842,7 +921,7 @@ jobs:
 
   pack-all-files:
     # Keeps the release page short (v3.6.7, Tobias' wish): on top only the
-    # Windows Setup, the phone apps, the Update ZIPs for the built-in updater
+    # Setups for Windows, Linux (x86_64/arm64) and macOS (v3.6.9), the phone apps, the Update ZIPs for the built-in updater
     # and the source code. Every single file (each program's own Setups and
     # Portables for Windows x64/ARM64, Linux and macOS) still exists, updated
     # with every release, but packed into ONE "All-Files" ZIP.
@@ -851,41 +930,20 @@ jobs:
     permissions:
       contents: write
     steps:
+      - name: Check out (SHA-256 repository)
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth 1 origin "$GITHUB_SHA"
+          git checkout -q FETCH_HEAD
       - name: Pack every single file into the All-Files ZIP and take them off the page
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          v="${{ needs.release.outputs.version }}"
-          tag="v$v"
-          mkdir -p all "SteamIdleAutomation-v$v-All-Files"
-          # what stays on the release page itself
-          keep() {
-            case "$1" in
-              steam-idle-automation-*.zip) return 0 ;;
-              *-Windows-Setup.exe|*-Android.apk|*-iOS-unsigned.ipa|*-Update.zip|*-All-Files.zip) return 0 ;;
-            esac
-            return 1
-          }
-          gh api "repos/$GITHUB_REPOSITORY/releases/tags/$tag" --jq '.assets[] | "\(.id) \(.name)"' > assets.txt
-          cat assets.txt
-          n=0
-          while read -r id name; do
-            keep "$name" && continue
-            gh api -H "Accept: application/octet-stream" "repos/$GITHUB_REPOSITORY/releases/assets/$id" > "SteamIdleAutomation-v$v-All-Files/$name"
-            n=$((n+1))
-          done < assets.txt
-          if [ "$n" -lt 10 ]; then echo "::error::only $n single files found – not packing"; exit 1; fi
-          (cd "SteamIdleAutomation-v$v-All-Files" && sha256sum * > SHA256SUMS.txt)
-          zip -r -1 "all/SteamIdleAutomation-v$v-All-Files.zip" "SteamIdleAutomation-v$v-All-Files"
-          unzip -t "all/SteamIdleAutomation-v$v-All-Files.zip" > /dev/null
-          ls -l all
-          gh release upload "$tag" "all/SteamIdleAutomation-v$v-All-Files.zip" --clobber
-          # only after the ZIP is safely on the release: remove the single files from the page
-          while read -r id name; do
-            keep "$name" && continue
-            gh api -X DELETE "repos/$GITHUB_REPOSITORY/releases/assets/$id"
-            echo "moved into the ZIP: $name"
-          done < assets.txt
+          # gh release upload needs the repo when there is no git checkout of it (v3.6.8 failed here)
+          GH_REPO: ${{ github.repository }}
+        run: bash packaging/pack_all_files.sh "${{ needs.release.outputs.version }}"
 
   # Every finished release is recorded as a GitHub deployment (environment
   # "release", listed under "Deployments" on the repository page) that links to

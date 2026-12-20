@@ -2,7 +2,7 @@
 
 > 🌍 **Translations:** [Deutsch](docs/i18n/de/README.md) · [Français](docs/i18n/fr/README.md) · [Español](docs/i18n/es/README.md) · [Italiano](docs/i18n/it/README.md) · [Português (BR)](docs/i18n/pt-BR/README.md) · [Nederlands](docs/i18n/nl/README.md) · [Polski](docs/i18n/pl/README.md) · [Русский](docs/i18n/ru/README.md) · [Українська](docs/i18n/uk/README.md) · [Türkçe](docs/i18n/tr/README.md) · [日本語](docs/i18n/ja/README.md) · [简体中文](docs/i18n/zh-CN/README.md) · [繁體中文](docs/i18n/zh-TW/README.md) · [한국어](docs/i18n/ko/README.md) · [العربية](docs/i18n/ar/README.md) · [हिन्दी](docs/i18n/hi/README.md)
 
-An all-in-one desktop toolbox with a graphical interface for **your own** Steam library: it accumulates playtime, unlocks achievements at your chosen pace and order (optional, off by default), claims free Steam packages in the background and offers many more Steam helpers – without actually launching any game, without a terminal and without editing configuration files by hand. It comes as two independent programs – Python/Tkinter (Windows, macOS Apple Silicon & Linux) and Flutter/Dart (Windows) – plus an optional phone remote (Android/iOS).
+An all-in-one desktop toolbox with a graphical interface for **your own** Steam library: it accumulates playtime, unlocks achievements at your chosen pace and order (optional, off by default), claims free Steam packages in the background and offers many more Steam helpers – without actually launching any game, without a terminal and without editing configuration files by hand. It comes as two independent programs – Python/Tkinter (Windows, macOS Apple Silicon & Linux) and Flutter/Dart (Windows, macOS Apple Silicon & Linux) – plus an optional phone remote (Android/iOS).
 
 > ✅ **Current release ([GitHub Releases](https://github.com/Rheinwolf/steam-idle-automation/releases/latest)) — Flutter + Dart Native Desktop Edition (with Inline Free Packages Scan Settings, Live Overview Statistics & 8 Sort Options, Documents Cover Cache, Complete 3-Level Debug Log & Windows Installer) + Classic Python/Tkinter Edition (Windows x64 & ARM64, macOS ARM64, Linux x86_64 & ARM64).** Features 3 live-switchable themes (**Steam Neon**, **Arcade Trophy**, **Minimal Studio**), high-density 38 px tables with cached Steam game banners, **MSI Afterburner / RTSS OSD-Safe-Zone**, subtle **Ambient Animations**, a compiled pure-Dart FFI Steamworks worker (`steam_worker.exe`) sharing a 32-slot Steam pool, real Steam Web API + local `packageinfo.vdf` library & achievement progress, **real-time Free Packages → Playtime & Achievements live push**, built-in **Steam Mini-Browser login**, **cooldown-safe 3× auto-skip + manual skip**, Steam leftover cleanup, and shared `Documents/Steam Idle Automation` settings.
 
@@ -18,7 +18,7 @@ Steam Idle Automation comes as **two independent programs** that you can install
 | macOS / Linux | `…-Python-Tkinter-macos-arm64.dmg` / `-Portable.zip`, `…-Python-Tkinter-linux-….tar.gz/.deb/-Portable.AppImage` | – |
 | Change log | [CHANGELOG-Python.md](CHANGELOG-Python.md) | [CHANGELOG-Flutter.md](CHANGELOG-Flutter.md) |
 
-**🧩 One Setup for everything (Windows):** `…-Windows-Setup.exe` is ONE animated Setup for both programs. It picks x64 or ARM64 by itself, you tick which program(s) you want, and it shows for each one whether it is installed new or updated. Each program still gets its own name, folder, shortcut, uninstaller and update check. All single files from the table above (Setups, Portables, macOS, Linux) are in `…-All-Files.zip` on the release page.
+**🧩 One Setup per system:** Windows `…-Windows-Setup.exe` (animated, picks x64 or ARM64 by itself), Linux `…-Linux-x86_64-Setup.run` / `…-Linux-arm64-Setup.run` (start with `sh <file>`) and macOS `…-macOS-Setup.dmg` – each holds both programs. You pick which program(s) you want, and the Windows and Linux Setups show for each one whether it is installed new or updated. Each program still gets its own name, folder, shortcut, uninstaller and update check. All single files from the table above (Setups, Portables, packages) are in `…-All-Files.zip` on the release page.
 
 **🎒 Portable on Linux & Mac:** `…-Python-Tkinter-linux-x86_64-Portable.AppImage` (or `-arm64-`) is ONE file – make it executable (`chmod +x`, or *Properties → Allow executing*) and double-click, nothing to install. On a Mac, unzip `…-Python-Tkinter-macos-arm64-Portable.zip` and start `SteamIdleAutomation.app` (first time: right-click → **Open**, because it isn't signed by Apple).
 
@@ -241,6 +241,7 @@ The program speaks **MCP** (Model Context Protocol), the open standard that Clau
 | 3.6.6 | Flutter fix: encrypting old settings no longer blocks config.json | ✅ |
 | 3.6.7 | One animated Windows Setup for both programs (x64/ARM64), single files in one ZIP | ✅ |
 | 3.6.8 | Update in seconds without an installer: background download, one click, running games keep going | ✅ |
+| 3.6.9 | Flutter program on Linux and macOS, one Setup each for Linux (.run) and macOS (.dmg) | ✅ |
 
 ## For developers
 

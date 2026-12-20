@@ -7,6 +7,8 @@ Ouvrez [Releases](https://github.com/Rheinwolf/steam-idle-automation/releases) e
 | Système | Fichier | Ce que c'est |
 |---|---|---|
 | Windows – les deux programmes | `SteamIdleAutomation-vX.Y.Z-Windows-Setup.exe` | un installateur animé pour les deux programmes et les deux architectures (x64/ARM64), cochez ce que vous voulez |
+| Linux – les deux programmes | `…-Linux-x86_64-Setup.run` / `…-Linux-arm64-Setup.run` | un Setup pour les deux programmes : `sh <fichier>`, choisir Python, Flutter ou les deux ; indique installation ou mise à jour |
+| macOS – les deux programmes | `…-macOS-Setup.dmg` | les deux apps dans une image disque : glissez celle(s) voulue(s) dans *Applications* |
 | Windows – Flutter | `…-Flutter-Dart-Setup.exe` / `…-Flutter-Dart-Portable.exe` | installateur / un seul fichier, sans installation |
 | Windows – Python | `…-Python-Tkinter-Setup.exe` / `…-Python-Tkinter-Portable.exe` | installateur / un seul fichier, sans installation |
 | Windows ARM64 (p. ex. Snapdragon) | `…-windows-arm64-Setup.exe` / `…-windows-arm64-Portable.exe` | fenêtre native ARM64 ; la partie Steam tourne dans l'émulation x64 de Windows |
@@ -23,6 +25,7 @@ Ouvrez [Releases](https://github.com/Rheinwolf/steam-idle-automation/releases) e
 
 - **Setup Windows :** double-cliquez, confirmez la question de Windows (UAC), cliquez *Suivant* jusqu'à *Terminer*. Un Setup plus récent met simplement le programme à jour : il saute les pages licence et dossier et n'affiche que *Conserver le raccourci du bureau* (cochée si le raccourci est sur le bureau – décochez pour le supprimer). Si le programme tourne, le Setup demande d'abord et le ferme (en douceur, de force après 6 secondes).
 - **Setup Windows (animé) :** `…-Windows-Setup.exe` indique pour chaque programme s'il est installé à neuf ou mis à jour, ferme d'abord un programme en cours et copie avec une liste de fichiers en direct. Si l'animation ne peut pas démarrer (ou avec `/VERYSILENT`), l'assistant classique s'exécute. Tous les autres fichiers du tableau – Setups séparés, Portables, macOS, Linux – sont dans `…-All-Files.zip` sur la page de release.
+- **Setup Linux (.run) :** `sh SteamIdleAutomation-vX.Y.Z-Linux-x86_64-Setup.run` (ARM64 : `…-Linux-arm64-Setup.run`). Il indique pour chaque programme installation ou mise à jour, demande le(s)quel(s) vous voulez (fenêtre ou menu texte), ferme d'abord un programme en cours et installe dans votre dossier personnel (pas de `sudo`). Sans questions : `--yes --all` (ou `--python` / `--flutter`).
 - **Portable Windows :** double-cliquez le `.exe`. SmartScreen peut avertir (« éditeur inconnu ») – *Informations complémentaires → Exécuter quand même*.
 - **macOS :** ouvrez le `.dmg`, glissez l'app dans *Applications*. Premier lancement : clic droit → **Ouvrir** (l'app n'est pas signée par Apple). Ou dans le Terminal : `xattr -cr /Applications/SteamIdleAutomation.app`.
 - **Linux .deb :** `sudo apt install ./SteamIdleAutomation-….deb`

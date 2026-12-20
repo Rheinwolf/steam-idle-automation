@@ -59,11 +59,17 @@ class SetupHome extends StatefulWidget {
 }
 
 class SetupHomeState extends State<SetupHome> {
-  late final S s = S(widget.backend.info.german);
+  /// Language of the window: the one Windows uses (German or English),
+  /// switchable on the welcome page (v3.6.9).
+  late bool german = widget.backend.info.german;
+  S get s => S(german);
   late int page = math.min(widget.startPage, 1);
   List<AppState>? apps;
   final Set<AppKind> selected = {};
-  bool desktopIcon = false;
+  /// Desktop shortcut per program. Starts as it is now: kept when there is
+  /// one, created for a new installation, left out for an installed program
+  /// without one (v3.6.9; before, one switch for both).
+  final Map<AppKind, bool> desktopIcons = {};
   final Map<AppKind, AppRun> runs = {};
   final Set<AppKind> launched = {};
   bool installing = false;
@@ -86,7 +92,9 @@ class SetupHomeState extends State<SetupHome> {
         ..clear()
         ..addAll(apps!.where((a) => a.installed).map((a) => a.kind));
       if (selected.isEmpty) selected.addAll(apps!.map((a) => a.kind));
-      desktopIcon = apps!.any((a) => a.desktopShortcut) || !apps!.any((a) => a.installed);
+      desktopIcons
+        ..clear()
+        ..addEntries(apps!.map((a) => MapEntry(a.kind, a.installed ? a.desktopShortcut : true)));
       // previews: jump straight to a later page
       if (widget.startPage == 2) page = 2;
     });
@@ -105,9 +113,10 @@ class SetupHomeState extends State<SetupHome> {
         ..clear()
         ..addEntries(chosen.map((a) => MapEntry(a.kind, AppRun())));
     });
+    await widget.backend.beginInstall(chosen, desktopIcons);
     for (final app in chosen) {
       final run = runs[app.kind]!;
-      await for (final e in widget.backend.install(app, desktopIcon: desktopIcon)) {
+      await for (final e in widget.backend.install(app, desktopIcon: desktopIcons[app.kind] ?? false)) {
         if (!mounted) return;
         setState(() {
           run.phase = e.phase;
@@ -507,6 +516,28 @@ class WelcomePage extends StatelessWidget {
                           ),
                         ],
                       ),
+                      const SizedBox(height: 22),
+                      Entrance(
+                        delay: 760,
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            const Icon(Icons.translate_rounded, size: 18, color: Sia.muted),
+                            const SizedBox(width: 10),
+                            Text(s.language, style: const TextStyle(fontSize: 13, color: Sia.muted)),
+                            const SizedBox(width: 12),
+                            for (final (de, label) in const [(true, 'Deutsch'), (false, 'English')]) ...[
+                              _LangChip(
+                                key: ValueKey('lang-${de ? 'de' : 'en'}'),
+                                label: label,
+                                selected: state.german == de,
+                                onTap: () => state.update(() => state.german = de),
+                              ),
+                              const SizedBox(width: 8),
+                            ],
+                          ],
+                        ),
+                      ),
                     ],
                   ),
                 ),
@@ -518,6 +549,35 @@ class WelcomePage extends StatelessWidget {
           children: [GlowButton(label: s.letsGo, icon: Icons.arrow_forward_rounded, onPressed: () => state.go(1))],
         ),
       ],
+    );
+  }
+}
+
+class _LangChip extends StatelessWidget {
+  const _LangChip({super.key, required this.label, required this.selected, required this.onTap});
+
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return MouseRegion(
+      cursor: SystemMouseCursors.click,
+      child: GestureDetector(
+        onTap: onTap,
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 220),
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(20),
+            gradient: selected ? Sia.accent : null,
+            color: selected ? null : Colors.white.withValues(alpha: 0.08),
+            boxShadow: selected ? [BoxShadow(color: Sia.cyan.withValues(alpha: 0.35), blurRadius: 12)] : null,
+          ),
+          child: Text(label, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600)),
+        ),
+      ),
     );
   }
 }
@@ -615,11 +675,21 @@ class ChoosePage extends StatelessWidget {
                 const SizedBox(height: 16),
                 Entrance(
                   delay: 450,
-                  child: _Toggle(
-                    value: state.desktopIcon,
-                    label: s.desktopIcon,
-                    hint: s.desktopIconHint,
-                    onChanged: (v) => state.update(() => state.desktopIcon = v),
+                  child: Wrap(
+                    spacing: 28,
+                    runSpacing: 10,
+                    children: [
+                      for (final a in apps ?? const <AppState>[])
+                        if (state.selected.contains(a.kind))
+                          _Toggle(
+                            key: ValueKey('desktop-${a.kind.name}'),
+                            value: state.desktopIcons[a.kind] ?? false,
+                            label: s.desktopIconFor(a.kind == AppKind.python ? s.pythonName : s.flutterName),
+                            hint: desktopHint(a, state.desktopIcons[a.kind] ?? false, s).$1,
+                            hintColor: desktopHint(a, state.desktopIcons[a.kind] ?? false, s).$2,
+                            onChanged: (v) => state.update(() => state.desktopIcons[a.kind] = v),
+                          ),
+                    ],
                   ),
                 ),
               ],
@@ -754,12 +824,19 @@ class _AppCard extends StatelessWidget {
   }
 }
 
+/// What happens to a program's desktop shortcut, as text + colour.
+(String, Color) desktopHint(AppState a, bool on, S s) {
+  if (a.desktopShortcut) return on ? (s.desktopKept, Sia.green) : (s.desktopRemoved, Sia.amber);
+  return on ? (s.desktopCreated, Sia.cyan) : (s.desktopNone, Sia.muted);
+}
+
 class _Toggle extends StatelessWidget {
-  const _Toggle({required this.value, required this.label, required this.onChanged, this.hint});
+  const _Toggle({super.key, required this.value, required this.label, required this.onChanged, this.hint, this.hintColor});
 
   final bool value;
   final String label;
   final String? hint;
+  final Color? hintColor;
   final ValueChanged<bool> onChanged;
 
   @override
@@ -797,7 +874,10 @@ class _Toggle extends StatelessWidget {
             Text(label, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w500)),
             if (hint != null) ...[
               const SizedBox(width: 10),
-              Text(hint!, style: const TextStyle(fontSize: 12.5, color: Sia.muted)),
+              AnimatedSwitcher(
+                duration: const Duration(milliseconds: 200),
+                child: Text(hint!, key: ValueKey(hint), style: TextStyle(fontSize: 12.5, color: hintColor ?? Sia.muted)),
+              ),
             ],
           ],
         ),
@@ -841,7 +921,7 @@ class SummaryPage extends StatelessWidget {
                             child: Entrance(
                               delay: 150 + 130 * i,
                               dy: 30,
-                              child: _SummaryCard(app: chosen[i], s: s, info: info),
+                              child: _SummaryCard(app: chosen[i], s: s, info: info, desktop: state.desktopIcons[chosen[i].kind] ?? false),
                             ),
                           ),
                         ],
@@ -879,9 +959,10 @@ class SummaryPage extends StatelessWidget {
 }
 
 class _SummaryCard extends StatelessWidget {
-  const _SummaryCard({required this.app, required this.s, required this.info});
+  const _SummaryCard({required this.app, required this.s, required this.info, required this.desktop});
 
   final AppState app;
+  final bool desktop;
   final S s;
   final SetupInfo info;
 
@@ -935,6 +1016,7 @@ class _SummaryCard extends StatelessWidget {
           row(Icons.folder_rounded, s.folder, app.location ?? s.folderNew),
           row(Icons.person_rounded, s.forWhom, app.adminInstall ? s.forAll : s.forMe),
           row(Icons.inventory_2_rounded, s.size, app.setupBytes > 0 ? _mb(app.setupBytes) : '–'),
+          row(Icons.desktop_windows_rounded, s.desktopShort, desktopHint(app, desktop, s).$1, color: desktopHint(app, desktop, s).$2),
           if (app.running) row(Icons.bolt_rounded, s.action, s.running, color: Sia.amber),
         ],
       ),

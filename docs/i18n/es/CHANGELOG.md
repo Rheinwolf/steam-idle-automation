@@ -9,6 +9,15 @@ Steam Idle Automation consta de dos programas independientes, cada uno con su pr
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.6.9] – 2026-12-20
+
+### Añadido – Un Setup por sistema: también Linux y macOS
+- **Linux:** `…-Linux-x86_64-Setup.run` y `…-Linux-arm64-Setup.run` contienen ambos programas. Ábrelo con `sh <archivo>` (o hazlo ejecutable y haz doble clic). Comprueba el procesador, muestra para cada programa si se instala de nuevo o se actualiza (versión antes → después), te deja elegir Python, Flutter o ambos (una ventanita si hay escritorio, si no un menú de texto), cierra antes un programa en marcha y no necesita permisos de root. Opciones: `--python`, `--flutter`, `--all`, `--yes`.
+- **macOS (Apple Silicon):** `…-macOS-Setup.dmg` contiene ambas apps: arrastra la(s) que quieras a *Aplicaciones*. Reemplazar la app allí es la actualización.
+- **Página de la versión:** Setup de Windows, Setups de Linux, Setup de macOS, las apps del móvil, `…-All-Files.zip` (todos los archivos sueltos con `SHA256SUMS.txt`) y los cuatro `…-Update.zip` para el actualizador integrado.
+- **Corregido:** la versión 3.6.8 no pudo subir su `…-All-Files.zip` (al paso de empaquetado le faltaba el repositorio); se empaqueta después, y cada versión lo hace ahora de forma fiable.
+- **Setup de Windows:** una sola petición de administrador para todos los programas instalados para todos los usuarios (antes: una por programa), selector de idioma Deutsch / English en la página de inicio (idioma de Windows preseleccionado, si no inglés), un interruptor de acceso directo en el escritorio por programa que indica si se conserva, se elimina, se crea o no hay ninguno, y una lista de archivos en vivo más robusta.
+
 ## [3.6.8] – 2026-12-20
 
 ### Añadido – Actualización en segundos sin instalador, los juegos en curso siguen

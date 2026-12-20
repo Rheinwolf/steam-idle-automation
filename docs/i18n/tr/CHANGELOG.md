@@ -9,6 +9,15 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.6.9] – 2026-12-20
+
+### Eklendi – Sistem başına bir Setup: artık Linux ve macOS da
+- **Linux:** `…-Linux-x86_64-Setup.run` ve `…-Linux-arm64-Setup.run` iki programı da içerir. `sh <dosya>` ile başlatın (ya da çalıştırılabilir yapıp çift tıklayın). İşlemciyi denetler, her program için yeni kurulum mu güncelleme mi olduğunu gösterir (önceki sürüm → yeni sürüm), Python, Flutter veya ikisini seçmenizi sağlar (masaüstü çalışıyorsa küçük bir pencere, yoksa metin menüsü), çalışan programı önce kapatır ve root yetkisi gerektirmez. Seçenekler: `--python`, `--flutter`, `--all`, `--yes`.
+- **macOS (Apple Silicon):** `…-macOS-Setup.dmg` iki uygulamayı da içerir – istediğinizi *Uygulamalar*'a sürükleyin. Oradaki uygulamayı değiştirmek güncellemedir.
+- **Sürüm sayfası:** Windows Setup, Linux Setup'ları, macOS Setup, telefon uygulamaları, `…-All-Files.zip` (`SHA256SUMS.txt` ile tüm tekil dosyalar) ve yerleşik güncelleyici için dört `…-Update.zip`.
+- **Düzeltildi:** 3.6.8 sürümü `…-All-Files.zip` dosyasını yükleyemedi (paketleme adımı depoyu bilmiyordu); sonradan paketlenir ve artık her sürüm bunu güvenilir şekilde yapar.
+- **Windows Setup:** tüm kullanıcılar için kurulu tüm programlar için tek bir yönetici sorusu (önceden program başına bir tane), karşılama sayfasında Deutsch / English dil seçimi (Windows dili önceden seçili, değilse İngilizce), kısayolun kalacağını, kaldırılacağını, oluşturulacağını ya da hiç olmadığını gösteren program başına masaüstü kısayolu anahtarı ve daha sağlam canlı dosya listesi.
+
 ## [3.6.8] – 2026-12-20
 
 ### Eklendi – Yükleyici olmadan saniyeler içinde güncelleme, çalışan oyunlar devam eder

@@ -4,6 +4,14 @@
 
 两个程序共用一个版本号，并在同一个发布中提供。此处缺少的版本表示该程序在该版本中没有变化。
 
+## [3.6.9] – 2026-12-20
+
+### 新增 – 可在 Linux 和 macOS 上运行
+- Flutter 程序现在也能在 **Linux**（x86_64、ARM64）和 **macOS**（Apple Silicon）上运行：它会在那里找到 Steam（Linux 包括 Flatpak 和 Snap，macOS 位于 *Application Support*），加载对应系统的 `libsteam_api` / `steamclient`，启动 Steam worker，打开 Chrome、Edge、Brave 或 Chromium 登录，并可随登录自动启动（macOS LaunchAgent、Linux 自启动）。
+- 新的单独文件：`…-Flutter-Dart-linux-<arch>.tar.gz`（含 `install.sh`）和 `…-Flutter-Dart-macos-arm64-Portable.zip`（在 `…-All-Files.zip` 中）。
+- 仍仅限 Windows：托盘图标和内置更新器（在 Linux 和 macOS 上请用新的安装程序更新）。
+- **Tests:** +8 (`test/desktop_platforms_test.dart`), +4 (`installer_ui/test/setup_test.dart`)
+
 ## [3.6.8] – 2026-12-20
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。

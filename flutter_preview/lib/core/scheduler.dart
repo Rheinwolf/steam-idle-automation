@@ -4,6 +4,7 @@ import 'dart:io';
 
 import 'debug_log.dart';
 import 'handoff.dart';
+import 'steam_paths.dart';
 
 /// Shared 32-slot Steam process pool enforcing Steam's 32 concurrent-app limit
 /// across independent Playtime (`idle`) and Achievements (`achievements`) runners.
@@ -96,7 +97,7 @@ class NativeWorkerManager {
 
   static String? findWorkerExe() {
     final dir = File(Platform.resolvedExecutable).parent.path;
-    final exe = File('$dir${Platform.pathSeparator}steam_worker.exe');
+    final exe = File(SteamPaths.join([dir, SteamPaths.workerName()]));
     return exe.existsSync() ? exe.path : null;
   }
 

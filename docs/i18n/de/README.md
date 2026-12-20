@@ -4,7 +4,7 @@
 
 > ℹ️ Dies ist eine Übersetzung. Maßgeblich ist die englische Fassung.
 
-Ein Alles-in-einem-Werkzeugkasten mit grafischer Oberfläche für **deine eigene** Steam-Bibliothek: Er sammelt Spielzeit, schaltet Erfolge in deinem Tempo frei (optional, standardmäßig aus), holt kostenlose Steam-Pakete ab und bietet viele weitere Steam-Helfer – ohne dass ein Spiel wirklich startet, ohne Terminal und ohne Konfigurationsdateien von Hand zu bearbeiten. Es gibt zwei eigenständige Programme – Python/Tkinter (Windows, macOS Apple Silicon & Linux) und Flutter/Dart (Windows) – plus eine optionale Handy-Fernbedienung (Android/iOS).
+Ein Alles-in-einem-Werkzeugkasten mit grafischer Oberfläche für **deine eigene** Steam-Bibliothek: Er sammelt Spielzeit, schaltet Erfolge in deinem Tempo frei (optional, standardmäßig aus), holt kostenlose Steam-Pakete ab und bietet viele weitere Steam-Helfer – ohne dass ein Spiel wirklich startet, ohne Terminal und ohne Konfigurationsdateien von Hand zu bearbeiten. Es gibt zwei eigenständige Programme – Python/Tkinter (Windows, macOS Apple Silicon & Linux) und Flutter/Dart (Windows, macOS Apple Silicon & Linux) – plus eine optionale Handy-Fernbedienung (Android/iOS).
 
 > ✅ **Aktuelles Release ([GitHub Releases](https://github.com/Rheinwolf/steam-idle-automation/releases/latest)) – Windows x64, macOS Apple Silicon (ARM64), Linux x86_64 & Linux ARM64.** Fertige Pakete für alle 4 Plattformen (Windows `.exe` Installer & Portable, macOS ARM64 `.dmg`, Linux `.tar.gz` + `.deb`), vollständiger lokaler & Web-API-Scan, Spielzeit-, Achievements- (7 Reihenfolgen + Live-Umsortierung) & Free-Packages-Automatik mit Mini-Browser-Login und gemeinsamem Datenordner `Dokumente/Steam Idle Automation`.
 
@@ -19,7 +19,7 @@ Steam Idle Automation gibt es als **zwei unabhängige Programme**, die du getren
 | macOS / Linux | `…-Python-Tkinter-macos-arm64.dmg` / `-Portable.zip`, `…-Python-Tkinter-linux-….tar.gz/.deb/-Portable.AppImage` | – |
 | Änderungsprotokoll | [CHANGELOG-Python.md](CHANGELOG-Python.md) | [CHANGELOG-Flutter.md](CHANGELOG-Flutter.md) |
 
-**🧩 Ein Setup für alles (Windows):** `…-Windows-Setup.exe` ist EIN animiertes Setup für beide Programme. Es wählt x64 oder ARM64 selbst, du hakst an, welche(s) Programm(e) du willst, und es zeigt für jedes, ob neu installiert oder aktualisiert wird. Jedes Programm behält eigenen Namen, Ordner, Verknüpfung, Deinstaller und Update-Prüfung. Alle Einzeldateien aus der Tabelle oben (Setups, Portables, macOS, Linux) liegen in `…-All-Files.zip` auf der Release-Seite.
+**🧩 Ein Setup pro System:** Windows `…-Windows-Setup.exe` (animiert, wählt x64 oder ARM64 selbst), Linux `…-Linux-x86_64-Setup.run` / `…-Linux-arm64-Setup.run` (Start mit `sh <Datei>`) und macOS `…-macOS-Setup.dmg` – jedes enthält beide Programme. Du wählst, welche(s) Programm(e) du willst, und die Setups für Windows und Linux zeigen für jedes, ob neu installiert oder aktualisiert wird. Jedes Programm behält eigenen Namen, Ordner, Verknüpfung, Deinstallation und Update-Prüfung. Alle Einzeldateien aus der Tabelle oben (Setups, Portables, Pakete) liegen in `…-All-Files.zip` auf der Release-Seite.
 
 **🎒 Portable für Linux & Mac:** `…-Python-Tkinter-linux-x86_64-Portable.AppImage` (oder `-arm64-`) ist EINE Datei – ausführbar machen (`chmod +x` oder *Eigenschaften → Ausführen erlauben*) und doppelklicken, keine Installation. Auf dem Mac `…-Python-Tkinter-macos-arm64-Portable.zip` entpacken und `SteamIdleAutomation.app` starten (beim ersten Mal: Rechtsklick → **Öffnen**, weil sie nicht von Apple signiert ist).
 
@@ -234,6 +234,7 @@ Das Programm spricht **MCP** (Model Context Protocol), den offenen Standard, den
 | 3.6.6 | Flutter-Fix: Verschlüsseln alter Einstellungen blockiert config.json nicht mehr | ✅ |
 | 3.6.7 | Ein animiertes Windows-Setup für beide Programme (x64/ARM64), Einzeldateien in einer ZIP | ✅ |
 | 3.6.8 | Update in Sekunden ohne Installer: Download im Hintergrund, ein Klick, laufende Spiele laufen weiter | ✅ |
+| 3.6.9 | Flutter-Programm auf Linux und macOS, je ein Setup für Linux (.run) und macOS (.dmg) | ✅ |
 
 ## Community
 

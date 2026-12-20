@@ -9,6 +9,15 @@ Steam Idle Automation は2つの独立したプログラムで構成され、そ
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.6.9] – 2026-12-20
+
+### 追加 – システムごとに 1 つの Setup：Linux と macOS も
+- **Linux：** `…-Linux-x86_64-Setup.run` と `…-Linux-arm64-Setup.run` に両方のプログラムが入っています。`sh <ファイル>` で起動します（または実行可能にしてダブルクリック）。プロセッサを確認し、各プログラムが新規インストールか更新か（旧バージョン → 新バージョン）を表示し、Python・Flutter・両方から選べます（デスクトップがあれば小さなウィンドウ、なければテキストメニュー）。起動中のプログラムは先に閉じ、root 権限は不要です。オプション：`--python`、`--flutter`、`--all`、`--yes`。
+- **macOS（Apple Silicon）：** `…-macOS-Setup.dmg` に両方のアプリが入っています。必要なものを*アプリケーション*へドラッグしてください。そこでアプリを置き換えるのが更新です。
+- **リリースページ：** Windows Setup、Linux Setup、macOS Setup、スマホアプリ、`…-All-Files.zip`（`SHA256SUMS.txt` 付きの全個別ファイル）、内蔵アップデーター用の 4 つの `…-Update.zip`。
+- **修正：** 3.6.8 のリリースは `…-All-Files.zip` をアップロードできませんでした（パッケージ処理にリポジトリが渡っていなかったため）。後から作成し、今後はどのリリースでも確実に作られます。
+- **Windows Setup：** 全ユーザー向けにインストールされたプログラムの管理者確認は 1 回だけに（以前はプログラムごと）、ようこそページに Deutsch / English の言語切り替え（Windows の言語を事前選択、それ以外は英語）、プログラムごとのデスクトップショートカットのスイッチ（残る・削除される・作成される・なし を表示）、より確実なライブファイル一覧。
+
 ## [3.6.8] – 2026-12-20
 
 ### 追加 – インストーラーなしで数秒で更新、実行中のゲームは止まりません

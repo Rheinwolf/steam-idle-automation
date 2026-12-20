@@ -1,0 +1,39 @@
+# Packs the single files of an OLDER release into its "…-All-Files.zip" and
+# takes them off the release page – for a release whose pack step failed
+# (v3.6.8: gh release upload ran without a repository). New releases do this
+# themselves in release.yml (job pack-all-files).
+name: Repack release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version without v, e.g. 3.6.8"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  repack:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out (SHA-256 repository)
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth 1 origin "$GITHUB_SHA"
+          git checkout -q FETCH_HEAD
+      - name: Pack every single file into the All-Files ZIP and take them off the page
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          case "$VERSION" in
+            [0-9]*.[0-9]*.[0-9]*) ;;
+            *) echo "::error::version must look like 3.6.8"; exit 1 ;;
+          esac
+          bash packaging/pack_all_files.sh "$VERSION"

@@ -7,6 +7,8 @@
 | सिस्टम | फ़ाइल | यह क्या है |
 |---|---|---|
 | Windows – दोनों प्रोग्राम | `SteamIdleAutomation-vX.Y.Z-Windows-Setup.exe` | दोनों प्रोग्राम और दोनों आर्किटेक्चर (x64/ARM64) के लिए एक एनिमेटेड इंस्टॉलर, जो चाहिए उस पर टिक करें |
+| Linux – दोनों प्रोग्राम | `…-Linux-x86_64-Setup.run` / `…-Linux-arm64-Setup.run` | दोनों प्रोग्राम के लिए एक Setup: `sh <फ़ाइल>`, Python, Flutter या दोनों चुनें; नया इंस्टॉल या अपडेट दिखाता है |
+| macOS – दोनों प्रोग्राम | `…-macOS-Setup.dmg` | दोनों ऐप एक डिस्क इमेज में: जो चाहिए उसे *Applications* में खींचें |
 | Windows – Flutter | `…-Flutter-Dart-Setup.exe` / `…-Flutter-Dart-Portable.exe` | इंस्टॉलर / एक फ़ाइल, इंस्टॉल की ज़रूरत नहीं |
 | Windows – Python | `…-Python-Tkinter-Setup.exe` / `…-Python-Tkinter-Portable.exe` | इंस्टॉलर / एक फ़ाइल, इंस्टॉल की ज़रूरत नहीं |
 | Windows ARM64 (जैसे Snapdragon) | `…-windows-arm64-Setup.exe` / `…-windows-arm64-Portable.exe` | विंडो नेटिव ARM64; Steam वाला हिस्सा Windows के x64 इम्यूलेशन में चलता है |
@@ -23,6 +25,7 @@
 
 - **Windows Setup:** डबल-क्लिक करें, Windows का सवाल (UAC) स्वीकार करें, *Finish* तक *Next* दबाएँ। बाद में नया Setup चलाने पर प्रोग्राम बस अपडेट हो जाता है: लाइसेंस और फ़ोल्डर पेज छोड़ देता है और सिर्फ़ *डेस्कटॉप शॉर्टकट रखें* दिखाता है (अभी शॉर्टकट डेस्कटॉप पर हो तो टिक – हटाने के लिए टिक हटाएँ)। प्रोग्राम चल रहा हो तो Setup पहले पूछता है और उसे बंद करता है (नरमी से, 6 सेकंड बाद ज़बरदस्ती)।
 - **Windows सेटअप (एनिमेटेड):** `…-Windows-Setup.exe` हर प्रोग्राम के लिए दिखाता है कि नया इंस्टॉल होगा या अपडेट, चल रहे प्रोग्राम को पहले बंद करता है और लाइव फ़ाइल सूची के साथ कॉपी करता है। अगर एनिमेशन शुरू नहीं हो पाता (या `/VERYSILENT` के साथ), तो क्लासिक विज़र्ड चलता है। तालिका की बाकी सारी फ़ाइलें – अलग सेटअप, Portable, macOS, Linux – रिलीज़ पेज पर `…-All-Files.zip` में हैं।
+- **Linux Setup (.run):** `sh SteamIdleAutomation-vX.Y.Z-Linux-x86_64-Setup.run` (ARM64: `…-Linux-arm64-Setup.run`)। हर प्रोग्राम के लिए नया इंस्टॉल या अपडेट दिखाता है, पूछता है कि कौन-सा चाहिए (विंडो या टेक्स्ट मेनू), चल रहे प्रोग्राम को पहले बंद करता है और आपके होम फ़ोल्डर में इंस्टॉल करता है (`sudo` नहीं)। बिना सवाल: `--yes --all` (या `--python` / `--flutter`)।
 - **Windows Portable:** `.exe` पर डबल-क्लिक करें। SmartScreen चेतावनी दे सकता है ("अज्ञात प्रकाशक") – *More info → Run anyway*।
 - **macOS:** `.dmg` खोलें, ऐप को *Applications* में खींचें। पहली बार: राइट-क्लिक → **Open** (ऐप Apple से साइन नहीं है)। या टर्मिनल में: `xattr -cr /Applications/SteamIdleAutomation.app`।
 - **Linux .deb:** `sudo apt install ./SteamIdleAutomation-….deb`

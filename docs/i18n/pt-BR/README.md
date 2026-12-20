@@ -4,7 +4,7 @@
 
 > ℹ️ Esta é uma tradução. A versão em inglês é a que prevalece.
 
-Uma caixa de ferramentas tudo-em-um com interface gráfica para a **sua própria** biblioteca Steam: acumula tempo de jogo, desbloqueia conquistas no seu ritmo (opcional, desativado por padrão), resgata pacotes gratuitos da Steam e oferece muitos outros utilitários para Steam – sem realmente iniciar nenhum jogo, sem terminal e sem editar arquivos de configuração à mão. São dois programas independentes – Python/Tkinter (Windows, macOS Apple Silicon e Linux) e Flutter/Dart (Windows) – além de um controle remoto opcional pelo celular (Android/iOS).
+Uma caixa de ferramentas tudo-em-um com interface gráfica para a **sua própria** biblioteca Steam: acumula tempo de jogo, desbloqueia conquistas no seu ritmo (opcional, desativado por padrão), resgata pacotes gratuitos da Steam e oferece muitos outros utilitários para Steam – sem realmente iniciar nenhum jogo, sem terminal e sem editar arquivos de configuração à mão. São dois programas independentes – Python/Tkinter (Windows, macOS Apple Silicon e Linux) e Flutter/Dart (Windows, macOS Apple Silicon e Linux) – além de um controle remoto opcional pelo celular (Android/iOS).
 
 > ✅ **Versão atual ([GitHub Releases](https://github.com/Rheinwolf/steam-idle-automation/releases/latest)) – Windows x64, macOS Apple Silicon (ARM64), Linux x86_64 e Linux ARM64.** Pacotes prontos para as 4 plataformas (Windows `.exe`, macOS ARM64 `.dmg`, Linux `.tar.gz` + `.deb`), biblioteca local/API, tempo de jogo, conquistas (7 ordens), Free Packages com mini-navegador e pasta compartilhada `Documents/Steam Idle Automation`.
 
@@ -19,7 +19,7 @@ O Steam Idle Automation vem como **dois programas independentes** que você pode
 | macOS / Linux | `…-Python-Tkinter-macos-arm64.dmg` / `-Portable.zip`, `…-Python-Tkinter-linux-….tar.gz/.deb/-Portable.AppImage` | – |
 | Registro | [CHANGELOG-Python.md](CHANGELOG-Python.md) | [CHANGELOG-Flutter.md](CHANGELOG-Flutter.md) |
 
-**🧩 Um Setup para tudo (Windows):** `…-Windows-Setup.exe` é UM Setup animado para os dois programas. Ele escolhe x64 ou ARM64 sozinho, você marca qual(is) programa(s) quer e ele mostra para cada um se será instalado do zero ou atualizado. Cada programa mantém nome, pasta, atalho, desinstalador e verificação de atualizações próprios. Todos os arquivos avulsos da tabela acima (Setups, Portables, macOS, Linux) estão em `…-All-Files.zip` na página da versão.
+**🧩 Um Setup por sistema:** Windows `…-Windows-Setup.exe` (animado, escolhe x64 ou ARM64 sozinho), Linux `…-Linux-x86_64-Setup.run` / `…-Linux-arm64-Setup.run` (abra com `sh <arquivo>`) e macOS `…-macOS-Setup.dmg` – cada um traz os dois programas. Você escolhe qual(is) programa(s) quer, e os Setups do Windows e do Linux mostram para cada um se será instalado do zero ou atualizado. Cada programa mantém nome, pasta, atalho, desinstalador e verificação de atualização próprios. Todos os arquivos avulsos da tabela acima (Setups, Portables, pacotes) estão no `…-All-Files.zip` na página da versão.
 
 **🎒 Portátil no Linux e Mac:** `…-Python-Tkinter-linux-x86_64-Portable.AppImage` (ou `-arm64-`) é UM arquivo só – torne-o executável (`chmod +x` ou *Propriedades → Permitir execução*) e dê um duplo clique, nada para instalar. No Mac, descompacte `…-Python-Tkinter-macos-arm64-Portable.zip` e abra `SteamIdleAutomation.app` (na primeira vez: clique direito → **Abrir**, pois não é assinado pela Apple).
 
@@ -229,6 +229,7 @@ O programa fala **MCP** (Model Context Protocol), o padrão aberto que Claude, C
 | 3.6.6 | Correção Flutter: criptografar configurações antigas não bloqueia mais o config.json | ✅ |
 | 3.6.7 | Um único Setup animado do Windows para os dois programas (x64/ARM64), arquivos avulsos em um ZIP | ✅ |
 | 3.6.8 | Atualização em segundos sem instalador: download em segundo plano, um clique, os jogos continuam | ✅ |
+| 3.6.9 | Programa Flutter no Linux e macOS, um Setup para Linux (.run) e outro para macOS (.dmg) | ✅ |
 
 ## Comunidade
 

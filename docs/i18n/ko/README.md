@@ -4,7 +4,7 @@
 
 > ℹ️ 이 문서는 번역본입니다. 영어 원문이 기준입니다.
 
-**본인의** Steam 라이브러리를 위한 GUI 기반 올인원 도구 모음입니다. 플레이 시간을 쌓고, 원하는 속도로 업적을 해제하며(선택 사항, 기본값은 꺼짐), 무료 Steam 패키지를 받고, 그 밖에도 다양한 Steam 도우미 기능을 제공합니다. 게임을 실제로 실행하지 않고, 터미널도 필요 없으며, 설정 파일을 직접 편집할 필요도 없습니다. 두 개의 독립 프로그램(Python/Tkinter: Windows, macOS Apple Silicon, Linux / Flutter/Dart: Windows)과 선택 사항인 휴대폰 리모컨(Android/iOS)으로 제공됩니다.
+**본인의** Steam 라이브러리를 위한 GUI 기반 올인원 도구 모음입니다. 플레이 시간을 쌓고, 원하는 속도로 업적을 해제하며(선택 사항, 기본값은 꺼짐), 무료 Steam 패키지를 받고, 그 밖에도 다양한 Steam 도우미 기능을 제공합니다. 게임을 실제로 실행하지 않고, 터미널도 필요 없으며, 설정 파일을 직접 편집할 필요도 없습니다. 두 개의 독립 프로그램(Python/Tkinter: Windows, macOS Apple Silicon, Linux / Flutter/Dart: Windows, macOS Apple Silicon, Linux)과 선택 사항인 휴대폰 리모컨(Android/iOS)으로 제공됩니다.
 
 > ✅ **최신 릴리스 ([GitHub Releases](https://github.com/Rheinwolf/steam-idle-automation/releases/latest)) – Windows x64, macOS Apple Silicon (ARM64), Linux x86_64 및 Linux ARM64.** 4개 플랫폼용 네이티브 패키지(Windows `.exe`, macOS ARM64 `.dmg`, Linux `.tar.gz` + `.deb`), 로컬/Web API 라이브러리, 플레이 시간·도전 과제(7가지 정렬)·미니 브라우저 Free Packages 및 공유 폴더 `Documents/Steam Idle Automation`을 지원합니다.
 
@@ -19,7 +19,7 @@ Steam Idle Automation은 따로 또는 나란히 설치·사용·업데이트할
 | macOS / Linux | `…-Python-Tkinter-macos-arm64.dmg` / `-Portable.zip`, `…-Python-Tkinter-linux-….tar.gz/.deb/-Portable.AppImage` | – |
 | 변경 내역 | [CHANGELOG-Python.md](CHANGELOG-Python.md) | [CHANGELOG-Flutter.md](CHANGELOG-Flutter.md) |
 
-**🧩 모든 것을 하나의 설치 프로그램으로 (Windows):** `…-Windows-Setup.exe`는 두 프로그램을 위한 애니메이션 설치 프로그램 하나입니다. x64 또는 ARM64를 스스로 고르고, 원하는 프로그램을 체크하면 각각 새로 설치인지 업데이트인지 보여 줍니다. 각 프로그램은 여전히 자체 이름, 폴더, 바로 가기, 제거 프로그램, 업데이트 확인을 가집니다. 위 표의 모든 개별 파일(설치 프로그램, 포터블, macOS, Linux)은 릴리스 페이지의 `…-All-Files.zip`에 있습니다.
+**🧩 시스템마다 하나의 Setup:** Windows `…-Windows-Setup.exe`(애니메이션, x64/ARM64 자동 선택), Linux `…-Linux-x86_64-Setup.run` / `…-Linux-arm64-Setup.run`(`sh <파일>`로 실행), macOS `…-macOS-Setup.dmg` – 각각 두 프로그램이 모두 들어 있습니다. 원하는 프로그램을 고르면 Windows와 Linux Setup이 프로그램마다 새로 설치인지 업데이트인지 보여 줍니다. 각 프로그램은 이름, 폴더, 바로 가기, 제거 프로그램, 업데이트 확인을 따로 유지합니다. 위 표의 모든 개별 파일(Setup, Portable, 패키지)은 릴리스 페이지의 `…-All-Files.zip`에 있습니다.
 
 **🎒 Linux와 Mac용 포터블:** `…-Python-Tkinter-linux-x86_64-Portable.AppImage`(또는 `-arm64-`)는 파일 하나입니다. 실행 가능하게 만들고(`chmod +x` 또는 *속성 → 실행 허용*) 더블클릭하면 끝, 설치가 필요 없습니다. Mac에서는 `…-Python-Tkinter-macos-arm64-Portable.zip`의 압축을 풀고 `SteamIdleAutomation.app`을 실행하세요(처음에는 Apple 서명이 없으므로 오른쪽 클릭 → **열기**).
 
@@ -229,6 +229,7 @@ Steam Idle Automation은 따로 또는 나란히 설치·사용·업데이트할
 | 3.6.6 | Flutter 수정: 이전 설정 암호화가 더 이상 config.json을 막지 않음 | ✅ |
 | 3.6.7 | 두 프로그램을 위한 애니메이션 Windows 설치 프로그램 하나 (x64/ARM64), 개별 파일은 ZIP 하나에 | ✅ |
 | 3.6.8 | 설치 프로그램 없이 몇 초 만에 업데이트: 백그라운드 다운로드, 클릭 한 번, 게임은 계속 | ✅ |
+| 3.6.9 | Flutter 프로그램 Linux·macOS 지원, Linux(.run)와 macOS(.dmg)용 Setup 각각 하나 | ✅ |
 
 ## 커뮤니티
 
