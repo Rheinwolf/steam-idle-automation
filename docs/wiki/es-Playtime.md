@@ -27,6 +27,10 @@ La cola contiene toda tu biblioteca – juegos comprados, licencias gratuitas, a
 
 **Precio por hora (3.2.7):** un juego de 0,49 € se ejecuta hasta que 0,49 € ÷ horas se redondee a 0,00 € → 98 h. Un límite superior (`price_max_hours`) evita que los juegos caros necesiten miles de horas. Fuentes de precio: precio normal de Steam, precio actual, precio más bajo histórico (IsThereAnyDeal, clave gratuita propia) o tus propios precios (clic derecho › *Fijar mi precio*, o importación CSV).
 
+**Combinado (3.5.1):** `target_mode` = `combo` ejecuta los juegos con precio hasta el objetivo de precio por hora y todo lo que no tiene precio (juegos gratuitos, aplicaciones, herramientas) hasta el tiempo de juego objetivo fijo. Con tiempo objetivo 0 solo se ejecutan los juegos con precio.
+
+**Cambio en vivo (3.5.1):** los cuatro tipos de objetivo (tiempo fijo, sin fin con ambos valores en 0, precio por hora, combinado) se pueden cambiar mientras Playtime se ejecuta; el programa pregunta antes y solo reinicia los juegos en curso cuyo tiempo restante cambia.
+
 ## Mientras se ejecuta
 
 - La lista muestra cada juego con *horas actuales / objetivo*, tiempo restante y estado (en marcha, esperando, terminado).

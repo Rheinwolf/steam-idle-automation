@@ -14,6 +14,14 @@ Entrambi i programmi condividono lo stesso numero di versione e vengono pubblica
 - 🔒 Ascolta **solo su 127.0.0.1** – niente nella tua rete o su Internet può raggiungerlo. Richiede una **propria chiave** (non il codice del telefono). 10 chiavi errate lo bloccano per un minuto. *Nuova chiave* scollega le app che usano l'URL; quelle collegate via `--mcp` leggono la chiave da sole. Non consegna mai la chiave Steam Web API, i cookie di accesso, il codice del telefono o il suo segreto. Le righe del registro vengono filtrate.
 - **Tests:** +31 (`tests/test_mcp.py`).
 
+## [3.5.1] – 2026-12-20
+
+### Aggiunto – Obiettivo combinato: giochi a pagamento per prezzo, il resto per tempo di gioco
+- **Nuova modalità obiettivo *Combinata*:** i giochi con un prezzo restano attivi fino al loro obiettivo di prezzo all'ora (ad esempio 0,00 €/h), i giochi gratuiti, le licenze gratuite, le app, gli strumenti e i giochi senza prezzo fino al tempo di gioco obiettivo fisso – entrambi in un'unica sessione.
+- **Avvio sicuro:** finché i prezzi si caricano non parte nulla; con un tempo obiettivo di 0 girano solo i giochi con un prezzo.
+- **Cambiare l'obiettivo durante una sessione:** passare tra tempo fisso, infinito, prezzo all'ora e combinato (o cambiare le ore o l'obiettivo €/h) mentre Playtime è attivo ora chiede prima conferma. Dopo un sì la coda viene ricostruita e i giochi in corso il cui tempo rimanente cambia ripartono subito con il nuovo tempo – il tempo già trascorso conta.
+- **Test:** 6 nuovi test (`test_price_target.py`, `test_live_retarget.py`), 570 in totale.
+
 ## [3.5.0] – 2026-12-20
 
 ### Aggiunto – Tempo rimanente totale per tutte e tre le modalità

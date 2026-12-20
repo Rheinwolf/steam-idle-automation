@@ -14,6 +14,14 @@ Les deux programmes partagent un même numéro de version et sont publiés ensem
 - 🔒 N'écoute que sur **127.0.0.1** – rien sur votre réseau ni sur Internet ne peut l'atteindre. Exige sa **propre clé** (pas le code du téléphone). 10 clés erronées le bloquent une minute. *Nouvelle clé* coupe les applis qui utilisent l'URL ; celles connectées via `--mcp` lisent la clé elles-mêmes. Ne divulgue jamais la clé Steam Web API, les cookies de connexion, le code du téléphone ni son secret. Les lignes du journal sont filtrées.
 - **Tests:** +31 (`tests/test_mcp.py`).
 
+## [3.5.1] – 2026-12-20
+
+### Ajouté – Cible combinée : jeux payants selon le prix, le reste selon le temps de jeu
+- **Nouveau mode de cible *Combiné* :** les jeux avec un prix tournent jusqu'à leur objectif de prix par heure (par exemple 0,00 €/h), les jeux gratuits, licences gratuites, applications, outils et jeux sans prix jusqu'au temps de jeu cible fixe – les deux en une seule session.
+- **Démarrage sûr :** rien ne démarre tant que les prix se chargent ; avec un temps de jeu cible de 0, seuls les jeux avec un prix tournent.
+- **Changer la cible pendant une session :** passer entre temps fixe, sans fin, prix par heure et combiné (ou changer les heures ou l'objectif €/h) pendant que Playtime tourne demande d'abord une confirmation. Après un oui, la file est reconstruite et les jeux en cours dont le temps restant change redémarrent aussitôt avec le nouveau temps restant – le temps déjà écoulé compte.
+- **Tests :** 6 nouveaux tests (`test_price_target.py`, `test_live_retarget.py`), 570 au total.
+
 ## [3.5.0] – 2026-12-20
 
 ### Ajouté – Temps restant total pour les trois modes

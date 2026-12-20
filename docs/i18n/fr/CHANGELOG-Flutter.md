@@ -4,6 +4,14 @@
 
 Les deux programmes partagent un même numéro de version et sont publiés ensemble. Une version absente ici ne contient aucune modification de ce programme.
 
+## [3.5.1] – 2026-12-20
+
+### Ajouté – Cible combinée : jeux payants selon le prix, le reste selon le temps de jeu
+- **Nouveau mode de cible *Combiné* :** les jeux avec un prix tournent jusqu'à leur objectif de prix par heure (par exemple 0,00 €/h), les jeux gratuits, licences gratuites, applications, outils et jeux sans prix jusqu'au temps de jeu cible fixe – les deux en une seule session.
+- **Démarrage sûr :** rien ne démarre tant que les prix se chargent ; avec un temps de jeu cible de 0, seuls les jeux avec un prix tournent.
+- **Changer la cible pendant une session :** passer entre temps fixe, sans fin, prix par heure et combiné (ou changer les heures ou l'objectif €/h) pendant que Playtime tourne demande d'abord une confirmation. Après un oui, la file est reconstruite et les jeux en cours dont le temps restant change redémarrent aussitôt avec le nouveau temps restant – le temps déjà écoulé compte.
+- **Tests :** 4 nouveaux tests (`price_target_test.dart`, `live_target_test.dart`), 222 au total.
+
 ## [3.5.0] – 2026-12-20
 
 ### Ajouté – Temps restant total pour les trois modes

@@ -27,6 +27,10 @@ De wachtrij bevat je hele bibliotheek – gekochte games, gratis licenties, geï
 
 **Prijs per uur (3.2.7):** een game van € 0,49 loopt tot € 0,49 ÷ uren afgerond € 0,00 is → 98 u. Een bovengrens (`price_max_hours`) voorkomt dat dure games duizenden uren nodig hebben. Prijsbronnen: normale Steam-prijs, huidige prijs, laagste prijs ooit (IsThereAnyDeal, eigen gratis key) of je eigen prijzen (rechtsklik › *Mijn prijs instellen*, of CSV-import).
 
+**Gecombineerd (3.5.1):** `target_mode` = `combo` idlet games met een prijs tot het prijs-per-uur-doel en alles zonder prijs (gratis games, apps, tools) tot de vaste doelspeeltijd. Met doelspeeltijd 0 draaien alleen games met een prijs.
+
+**Live wijzigen (3.5.1):** alle vier doelsoorten (vaste speeltijd, eindeloos met beide waarden 0, prijs per uur, gecombineerd) zijn te wisselen terwijl Playtime loopt; het programma vraagt eerst en herstart alleen lopende games waarvan de resttijd verandert.
+
 ## Terwijl het loopt
 
 - De lijst toont elke game met *uren nu / doel*, resterende tijd en status (actief, wachtend, klaar).

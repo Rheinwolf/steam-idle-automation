@@ -40,7 +40,11 @@ from . import safe_store
 
 TARGET_HOURS = "hours"
 TARGET_PRICE = "price"
-TARGET_MODES = (TARGET_HOURS, TARGET_PRICE)
+# combo: games with a price idle until the price per hour goal, everything without
+# a price (free games, apps, tools, games Steam no longer sells) until the fixed
+# target playtime ``skip_above_hours``
+TARGET_COMBO = "combo"
+TARGET_MODES = (TARGET_HOURS, TARGET_PRICE, TARGET_COMBO)
 
 SOURCE_REGULAR = "regular"
 SOURCE_CURRENT = "current"
@@ -65,6 +69,11 @@ _active = False
 
 def normalize_mode(value: object) -> str:
     return value if value in TARGET_MODES else TARGET_HOURS
+
+
+def uses_prices(mode: object) -> bool:
+    """True for the modes that need store prices (price and combo)."""
+    return normalize_mode(mode) in (TARGET_PRICE, TARGET_COMBO)
 
 
 def normalize_source(value: object) -> str:

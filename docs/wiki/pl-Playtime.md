@@ -27,6 +27,10 @@ Kolejka zawiera całą bibliotekę – kupione gry, darmowe licencje, zainstalow
 
 **Cena za godzinę (3.2.7):** gra za 0,49 € działa, aż 0,49 € ÷ godziny zaokrągli się do 0,00 € → 98 h. Górny limit (`price_max_hours`) chroni przed tysiącami godzin dla drogich gier. Źródła cen: zwykła cena Steam, aktualna cena, najniższa cena w historii (IsThereAnyDeal, własny darmowy klucz) albo twoje własne ceny (prawy klik › *Ustaw moją cenę* lub import CSV).
 
+**Łączony (3.5.1):** `target_mode` = `combo` uruchamia gry z ceną do celu ceny za godzinę, a wszystko bez ceny (gry darmowe, aplikacje, narzędzia) do stałego docelowego czasu gry. Przy docelowym czasie 0 działają tylko gry z ceną.
+
+**Zmiana na żywo (3.5.1):** wszystkie cztery rodzaje celu (stały czas, bez końca przy obu wartościach 0, cena za godzinę, łączony) można przełączać w trakcie Playtime; program najpierw pyta, a potem restartuje tylko uruchomione gry, którym zmienia się pozostały czas.
+
 ## W trakcie działania
 
 - Lista pokazuje każdą grę z *godziny teraz / cel*, pozostałym czasem i stanem (działa, czeka, gotowe).

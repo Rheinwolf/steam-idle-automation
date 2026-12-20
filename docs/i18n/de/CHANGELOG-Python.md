@@ -14,6 +14,14 @@ Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Releas
 - 🔒 Lauscht **nur auf 127.0.0.1** – nichts in deinem Netzwerk oder im Internet kommt heran. Braucht einen **eigenen Schlüssel** (nicht den Handy-Code). 10 falsche Schlüssel sperren für eine Minute. *Neuer Schlüssel* trennt Apps, die die URL nutzen; über `--mcp` verbundene Apps holen sich den Schlüssel selbst aus dem Programm. Gibt nie den Steam-Web-API-Schlüssel, Login-Cookies, den Handy-Code oder dessen Geheimnis heraus. Protokollzeilen werden gefiltert.
 - **Tests:** +31 (`tests/test_mcp.py`).
 
+## [3.5.1] – 2026-12-20
+
+### Neu – Kombiniertes Ziel: Kaufspiele nach Preis, alles andere nach Spielzeit
+- **Neue Ziel-Art *Kombiniert*:** Spiele mit Preis laufen bis zu ihrem Preis-pro-Stunde-Ziel (zum Beispiel 0,00 €/h), Gratisspiele, Gratis-Lizenzen, Apps, Tools und Spiele ohne Preis bis zur festen Ziel-Spielzeit – beides in einem Durchlauf.
+- **Sicherer Start:** Solange die Preise noch laden, startet nichts; bei Ziel-Spielzeit 0 laufen nur Spiele mit Preis.
+- **Ziel während des Laufs umstellen:** Wechselst du zwischen fester Spielzeit, endlos, Preis pro Stunde und kombiniert (oder änderst Stunden oder das €/h-Ziel), während Playtime läuft, fragt das Programm jetzt erst nach. Nach einem Ja wird die Warteschlange neu aufgebaut, und laufende Spiele, deren Restzeit sich ändert, starten sofort mit der neuen Restzeit neu – die schon gelaufene Zeit zählt.
+- **Tests:** 6 neue Tests (`test_price_target.py`, `test_live_retarget.py`), insgesamt 570.
+
 ## [3.5.0] – 2026-12-20
 
 ### Neu – Gesamt-Restzeit für alle drei Modi
