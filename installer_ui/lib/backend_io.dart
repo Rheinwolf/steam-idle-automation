@@ -35,10 +35,21 @@ String? parseRegValue(String output, String name) {
   return null;
 }
 
-/// Inno log line → the file it just copied, or null.
+/// Inno log line → the file it just copied, or null. Inno ends its lines
+/// with CR LF; the CR is cut off first (v3.6.8 missed every line because of it).
 String? parseDestFile(String line) {
-  final m = RegExp(r'Dest filename:\s*(.+)$').firstMatch(line);
-  return m?.group(1)?.trim();
+  final m = RegExp(r'Dest filename:\s*(.+)$').firstMatch(line.trimRight());
+  final f = m?.group(1)?.trim();
+  return f == null || f.isEmpty ? null : f;
+}
+
+/// `file` / `icon` for Inno's "-- File entry --" / "-- Icon entry --" lines,
+/// so that shortcuts (they also have a "Dest filename") are not counted as files.
+String? logEntryKind(String line) {
+  if (line.contains('-- File entry --')) return 'file';
+  if (line.contains('-- Icon entry --')) return 'icon';
+  if (RegExp(r'-- \w+ entry --').hasMatch(line)) return 'other';
+  return null;
 }
 
 /// True when a log starts like UTF-16 LE text (BOM or "x\0x\0").
@@ -303,6 +314,7 @@ class WindowsBackend extends SetupBackend {
       var phase = Phase.prepare;
       var carry = '';
       var utf16 = false;
+      var entry = '';
       if (app.running) {
         phase = Phase.close;
         ctl.add(InstallEvent(phase, logPath: log.path));
@@ -325,14 +337,18 @@ class WindowsBackend extends SetupBackend {
               final lines = text.split('\n');
               carry = lines.removeLast();
               String? last;
-              for (final line in lines) {
-                final f = parseDestFile(line);
-                if (f != null) {
+              for (final raw in lines) {
+                final kind = logEntryKind(raw);
+                if (kind != null) {
+                  entry = kind;
+                  continue;
+                }
+                final f = parseDestFile(raw);
+                if (f != null && entry == 'file') {
                   files++;
                   last = f;
                   phase = Phase.copy;
-                } else if (phase == Phase.copy &&
-                    (line.contains('Creating shortcut') || line.contains('Saving uninstall information'))) {
+                } else if (phase == Phase.copy && (entry == 'icon' || raw.contains('Saving uninstall information'))) {
                   phase = Phase.register;
                 }
               }

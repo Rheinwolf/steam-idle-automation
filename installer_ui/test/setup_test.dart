@@ -23,6 +23,11 @@ void main() {
         'C:\\P\\App\\data\\app.so',
       );
       expect(parseDestFile('Installation process succeeded.'), isNull);
+      // real Inno lines end with CR LF (v3.6.8 showed no files because of the CR)
+      expect(parseDestFile('2026-12-20 23:44:00.382   Dest filename: C:\\P\\a.exe\r'), 'C:\\P\\a.exe');
+      expect(logEntryKind('2026-12-20 23:44:00.382   -- File entry --\r'), 'file');
+      expect(logEntryKind('2026-12-20 23:44:00.393   -- Icon entry --'), 'icon');
+      expect(logEntryKind('Installing the file.'), isNull);
       expect(shortPath('C:\\P\\App\\data\\app.so'), 'data\\app.so');
       expect(shortPath('app.exe'), 'app.exe');
     });
