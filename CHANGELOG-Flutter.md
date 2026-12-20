@@ -4,6 +4,11 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [1.2.4] – 2026-12-20
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+- **Tests:** +1 (`test/updater_test.dart`), +6 (`installer_ui/test/setup_test.dart`)
+
 ## [1.2.3] – 2026-12-20
 
 ### Fixed – Encrypting older settings on Windows

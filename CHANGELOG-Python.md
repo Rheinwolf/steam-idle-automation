@@ -4,6 +4,11 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [1.2.4] – 2026-12-20
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+- **Tests:** +7 (`tests/test_combo_installer.py`, `tests/test_release_workflow.py`, `tests/test_updater.py`)
+
 ## [1.2.2] – 2026-12-20
 
 No individual changes – see the [shared change log](CHANGELOG.md).

@@ -60,6 +60,23 @@ void main() {
     expect(info.assetFor('Portable', arm64: true), isNull);
   });
 
+  test('one Windows Setup for both programs and both architectures (v1.2.4)', () {
+    final info = AppUpdater.parseRelease({
+      'tag_name': 'v1.2.4',
+      'html_url': '',
+      'body': '',
+      'assets': [
+        {'name': 'SteamIdleAutomation-v1.2.4-Windows-Setup.exe', 'browser_download_url': 'https://x/win'},
+        {'name': 'SteamIdleAutomation-v1.2.4-All-Files.zip', 'browser_download_url': 'https://x/all'},
+        {'name': 'SteamIdleAutomation-v1.2.4-Flutter-Dart-windows-x64-Update.zip', 'browser_download_url': 'https://x/upd'},
+      ],
+    });
+    for (final arm in [false, true]) {
+      expect(info.assetFor('Setup', arm64: arm), ('SteamIdleAutomation-v1.2.4-Windows-Setup.exe', 'https://x/win'));
+    }
+    expect(info.assetFor('Portable', arm64: false), isNull);
+  });
+
   test('notes without edition sections fall back to the whole text', () {
     expect(AppUpdater.editionNotes('just text'), 'just text');
   });

@@ -6,7 +6,7 @@
 
 | 系統 | 檔案 | 說明 |
 |---|---|---|
-| Windows – 兩個程式 | `SteamIdleAutomation-vX.Y.Z-Combo-Setup.exe` | 兩者合一的安裝程式，取消勾選不需要的 |
+| Windows – 兩個程式 | `SteamIdleAutomation-vX.Y.Z-Windows-Setup.exe` | 適用於兩個程式和兩種架構 (x64/ARM64) 的一個動畫安裝程式，勾選你想要的 |
 | Windows – Flutter | `…-Flutter-Dart-Setup.exe` / `…-Flutter-Dart-Portable.exe` | 安裝程式 / 單檔案，免安裝 |
 | Windows – Python | `…-Python-Tkinter-Setup.exe` / `…-Python-Tkinter-Portable.exe` | 安裝程式 / 單檔案，免安裝 |
 | Windows ARM64（如 Snapdragon） | `…-windows-arm64-Setup.exe` / `…-windows-arm64-Portable.exe` | 視窗為原生 ARM64；Steam 部分在 Windows 的 x64 模擬中執行 |
@@ -22,7 +22,7 @@
 ## 2. 安裝
 
 - **Windows 安裝程式：** 按兩下，確認 Windows 的提問（UAC），一直點選 *下一步* 直到 *完成*。之後執行較新的安裝程式會直接更新程式：略過授權和資料夾頁面，只顯示 *保留桌面捷徑*（如果捷徑現在在桌面上則已勾選——取消勾選即刪除）。如果程式正在執行，安裝程式會先詢問並將其關閉（先溫和，6 秒後強制）。
-- **Design Alpha（測試）：** `…-Setup-Design-Alpha.exe` 是採用全新深色外觀的同一安裝程式（背景圖、歡迎頁、已複製檔案的即時清單）。安裝的程式完全相同。
+- **Windows 安裝程式（動畫）：** `…-Windows-Setup.exe` 為每個程式顯示是全新安裝還是更新，先關閉正在執行的程式，並在複製時即時顯示檔案清單。如果動畫無法啟動（或使用 `/VERYSILENT`），則執行傳統精靈。表中的所有其他檔案——個別安裝程式、可攜版、macOS、Linux——都在發行頁面的 `…-All-Files.zip` 中。
 - **Windows Portable：** 雙擊 `.exe`。SmartScreen 可能會警告（「未知釋出者」）——*更多資訊 → 仍要執行*。
 - **macOS：** 開啟 `.dmg`，把應用拖進*應用程式*。首次啟動：右鍵 → **開啟**（應用未經 Apple 簽名）。或在終端中：`xattr -cr /Applications/SteamIdleAutomation.app`。
 - **Linux .deb：** `sudo apt install ./SteamIdleAutomation-….deb`

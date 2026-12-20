@@ -6,7 +6,7 @@
 
 | 시스템 | 파일 | 설명 |
 |---|---|---|
-| Windows – 두 프로그램 | `SteamIdleAutomation-vX.Y.Z-Combo-Setup.exe` | 둘을 위한 설치 프로그램 하나, 원하지 않는 것은 체크 해제 |
+| Windows – 두 프로그램 | `SteamIdleAutomation-vX.Y.Z-Windows-Setup.exe` | 두 프로그램과 두 아키텍처(x64/ARM64)를 위한 애니메이션 설치 프로그램 하나, 원하는 것을 체크 |
 | Windows – Flutter | `…-Flutter-Dart-Setup.exe` / `…-Flutter-Dart-Portable.exe` | 설치 프로그램 / 설치 없는 단일 파일 |
 | Windows – Python | `…-Python-Tkinter-Setup.exe` / `…-Python-Tkinter-Portable.exe` | 설치 프로그램 / 설치 없는 단일 파일 |
 | Windows ARM64(예: Snapdragon) | `…-windows-arm64-Setup.exe` / `…-windows-arm64-Portable.exe` | 창은 네이티브 ARM64, Steam 부분은 Windows의 x64 에뮬레이션에서 실행 |
@@ -22,7 +22,7 @@
 ## 2. 설치
 
 - **Windows 설치 프로그램:** 두 번 클릭하고 Windows 확인(UAC)을 승인한 뒤 *마침*까지 *다음*을 클릭합니다. 나중에 더 새로운 설치 프로그램을 실행하면 그대로 업데이트됩니다. 라이선스와 폴더 페이지는 건너뛰고 *바탕 화면 바로 가기 유지*만 표시합니다(지금 바로 가기가 바탕 화면에 있으면 체크됨 – 해제하면 삭제). 프로그램이 실행 중이면 설치 프로그램이 먼저 묻고 종료합니다(부드럽게, 6초 뒤에는 강제로).
-- **Design Alpha(테스트):** `…-Setup-Design-Alpha.exe`는 새로운 어두운 디자인의 같은 설치 프로그램입니다(배경 이미지, 환영 페이지, 복사된 파일의 실시간 목록). 설치되는 프로그램은 완전히 같습니다.
+- **Windows 설치 프로그램(애니메이션):** `…-Windows-Setup.exe`는 프로그램마다 새로 설치인지 업데이트인지 보여 주고, 실행 중인 프로그램을 먼저 종료한 뒤 실시간 파일 목록과 함께 복사합니다. 애니메이션을 시작할 수 없으면(또는 `/VERYSILENT`) 기존 마법사가 실행됩니다. 표의 다른 모든 파일(개별 설치 프로그램, 포터블, macOS, Linux)은 릴리스 페이지의 `…-All-Files.zip`에 있습니다.
 - **Windows Portable:** `.exe`를 더블클릭. SmartScreen이 경고할 수 있습니다("알 수 없는 게시자") – *추가 정보 → 실행*.
 - **macOS:** `.dmg`를 열고 앱을 *응용 프로그램*으로 드래그. 첫 실행: 오른쪽 클릭 → **열기**(Apple 서명이 없음). 또는 터미널에서: `xattr -cr /Applications/SteamIdleAutomation.app`.
 - **Linux .deb:** `sudo apt install ./SteamIdleAutomation-….deb`

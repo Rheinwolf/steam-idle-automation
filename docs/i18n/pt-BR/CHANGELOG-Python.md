@@ -4,6 +4,11 @@
 
 Os dois programas compartilham um mesmo número de versão e saem no mesmo release. Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [1.2.4] – 2026-12-20
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+- **Testes:** +7 (`tests/test_combo_installer.py`, `tests/test_release_workflow.py`, `tests/test_updater.py`)
+
 ## [1.2.2] – 2026-12-20
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
