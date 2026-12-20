@@ -66,19 +66,44 @@ def price_mode(settings: Settings) -> bool:
     return price_target.normalize_mode(getattr(settings, "target_mode", "hours")) == price_target.TARGET_PRICE
 
 
+def combo_mode(settings: Settings) -> bool:
+    """True when priced games use the price goal and all others the fixed target."""
+    return price_target.normalize_mode(getattr(settings, "target_mode", "hours")) == price_target.TARGET_COMBO
+
+
+def uses_prices(settings: Settings) -> bool:
+    return price_mode(settings) or combo_mode(settings)
+
+
 def game_target(appid: int, settings: Settings) -> float:
     """Target playtime of one game in hours; ``0`` = no target.
 
     In price mode the target is computed per game from its price; a game without
     a price (free, not sold, not loaded yet) has no target there and is not idled.
+    In combo mode a game with a price uses that target and every other title
+    (free games, apps, tools, games without a price) the fixed target playtime.
     """
+    fixed = max(0.0, float(settings.skip_above_hours or 0.0))
     if price_mode(settings):
         return price_target.target_for(appid) or 0.0
-    return max(0.0, float(settings.skip_above_hours or 0.0))
+    if combo_mode(settings):
+        if not price_target.is_active():
+            return 0.0  # prices not loaded yet: wait instead of guessing
+        return price_target.target_for(appid) or fixed
+    return fixed
 
 
 def lacks_price(game: Game, settings: Settings) -> bool:
-    return price_mode(settings) and not price_target.target_for(game.appid)
+    """True when the target mode needs a price and this title has no target from it.
+
+    Combo mode only skips titles while the prices are still loading, or titles
+    without a price when the fixed target playtime is 0.
+    """
+    if price_mode(settings):
+        return not price_target.target_for(game.appid)
+    if combo_mode(settings):
+        return game_target(game.appid, settings) <= 0
+    return False
 
 
 def passes_filter(game: Game, settings: Settings) -> bool:
@@ -136,7 +161,7 @@ def reaches_target(game: Game, settings: Settings) -> bool:
 
 
 def is_endless_mode(settings: Settings) -> bool:
-    return settings.hours_per_game <= 0 and settings.skip_above_hours <= 0 and not price_mode(settings)
+    return settings.hours_per_game <= 0 and settings.skip_above_hours <= 0 and not uses_prices(settings)
 
 
 class SteamSlotPool:
@@ -208,7 +233,7 @@ def playtime_decides(settings: Settings) -> bool:
     Steam still reports less than the target. It would show as "open" in the table but
     be skipped silently at the start. With a target, only ``at_target`` counts.
     """
-    return settings.skip_above_hours > 0 or price_mode(settings)
+    return settings.skip_above_hours > 0 or uses_prices(settings)
 
 
 def at_target(game: Game, settings: Settings) -> bool:
@@ -744,6 +769,50 @@ class Scheduler:
         self.pending.sort(key=lambda g: playtime_sort_key(g.appid, g.name, g.playtime_hours, self.settings,
                                                           random_seed=self.playtime_seed))
 
+    def retarget(self, games: Iterable[Game]) -> tuple[int, int]:
+        """Apply a target change (mode, hours, price goal) to a running Playtime run.
+
+        The waiting queue is rebuilt from the whole library with the new settings, so
+        titles the old target skipped (free games, games without a price, games that
+        were already "done") can join and titles the new target no longer wants drop
+        out. Running games whose run time changes are stopped and put back at the
+        front of the queue with the time they ran credited; they restart at once with
+        the new time left, or count as finished when they already reached the new
+        target. Returns ``(restarted, waiting)``.
+        """
+        if self.mode != MODE_IDLE or self.fixed_seconds is not None:
+            return 0, len(self.pending)
+        by_id = {g.appid: g for g in games}
+        restart: list[Job] = []
+        with self._lock:
+            running_ids = {j.game.appid for j in self.jobs}
+            candidates = [g for g in by_id.values() if g.appid not in running_ids]
+            for g in self.pending:  # keep extra AppIDs and other titles queued outside the library
+                if g.appid not in by_id and g.appid not in running_ids:
+                    candidates.append(g)
+            sel = select_games(candidates, self.done, self.settings, random_seed=self.playtime_seed)
+            self.pending = sel.todo
+            self._seen_appids.update(g.appid for g in self.pending)
+            for job in self.jobs:
+                if job.state == "starting":
+                    continue
+                credited = replace(job.game, playtime_minutes=job.game.playtime_minutes + int(job.elapsed() // 60))
+                new_seconds = run_seconds(job.game, self.settings)
+                endless_changed = (new_seconds <= 0) != (job.seconds <= 0)
+                if endless_changed or abs(new_seconds - job.seconds) > 60 or at_target(credited, self.settings) \
+                        or lacks_price(credited, self.settings):
+                    restart.append(job)
+            self._requeue.update(j.game.appid for j in restart)
+            self.total = self.finished + len(self.jobs) + len(self.pending)
+            self._sort_playtime_pending()
+        for job in restart:
+            job.request_stop()
+        dlog_info("sched", f"Retarget mode={getattr(self.settings, 'target_mode', 'hours')} "
+                           f"restart={len(restart)} waiting={len(self.pending)}")
+        self._wake.set()
+        self._notify()
+        return len(restart), len(self.pending)
+
     def refresh_playtime_queue(
         self,
         games_by_id: Optional[Mapping[int, Game]] = None,
@@ -894,6 +963,16 @@ class Scheduler:
                     game = job.game
                     if self.mode == MODE_IDLE and job.state != "starting":
                         game = replace(game, playtime_minutes=game.playtime_minutes + int(job.elapsed() // 60))
+                    if (self.mode == MODE_IDLE and self.fixed_seconds is None
+                            and (at_target(game, self.settings) or lacks_price(game, self.settings))):
+                        # a live target change made this game finished (or no longer wanted)
+                        self.history.append((game.name, "finished", "target"))
+                        self.finished += 1
+                        if self.remember and at_target(game, self.settings):
+                            self.done.add(game.appid)
+                        if self.on_cleanup is not None:
+                            self._cleanup_queue[job.game.appid] = time.monotonic() + self.cleanup_delay
+                        continue
                     self.pending.insert(0, game)
                     dlog_debug("sched", f"requeued paused appid={game.appid} ran={job.elapsed():.0f}s")
                     if self.on_cleanup is not None:

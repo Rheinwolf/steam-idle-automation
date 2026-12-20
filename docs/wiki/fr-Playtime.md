@@ -27,6 +27,10 @@ La file contient toute votre bibliothèque – jeux achetés, licences gratuites
 
 **Prix par heure (3.2.7) :** un jeu payé 0,49 € tourne jusqu'à ce que 0,49 € ÷ heures s'arrondisse à 0,00 € → 98 h. Une limite haute (`price_max_hours`) évite que les jeux chers demandent des milliers d'heures. Sources de prix : prix Steam normal, prix actuel, prix le plus bas historique (IsThereAnyDeal, clé gratuite personnelle) ou vos propres prix (clic droit › *Définir mon prix*, ou import CSV).
 
+**Combiné (3.5.1) :** `target_mode` = `combo` fait tourner les jeux avec un prix jusqu'à l'objectif de prix par heure et tout ce qui n'a pas de prix (jeux gratuits, applications, outils) jusqu'au temps de jeu cible fixe. Avec un temps cible de 0, seuls les jeux avec un prix tournent.
+
+**Changement en direct (3.5.1) :** les quatre types de cible (temps fixe, sans fin avec les deux valeurs à 0, prix par heure, combiné) se changent pendant que Playtime tourne ; le programme demande d'abord puis ne redémarre que les jeux en cours dont le temps restant change.
+
 ## Pendant l'exécution
 
 - La liste montre chaque jeu avec *heures actuelles / cible*, temps restant et état (en cours, en attente, terminé).

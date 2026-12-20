@@ -27,6 +27,10 @@ La coda contiene tutta la tua libreria – giochi acquistati, licenze gratuite, 
 
 **Prezzo all'ora (3.2.7):** un gioco da 0,49 € gira finché 0,49 € ÷ ore si arrotonda a 0,00 € → 98 h. Un limite massimo (`price_max_hours`) evita che i giochi costosi richiedano migliaia di ore. Fonti di prezzo: prezzo Steam normale, prezzo attuale, prezzo minimo storico (IsThereAnyDeal, chiave gratuita propria) o i tuoi prezzi (clic destro › *Imposta il mio prezzo*, o importazione CSV).
 
+**Combinata (3.5.1):** `target_mode` = `combo` fa girare i giochi con un prezzo fino all'obiettivo di prezzo all'ora e tutto ciò che non ha prezzo (giochi gratuiti, app, strumenti) fino al tempo di gioco obiettivo fisso. Con tempo obiettivo 0 girano solo i giochi con un prezzo.
+
+**Cambio dal vivo (3.5.1):** i quattro tipi di obiettivo (tempo fisso, infinito con entrambi i valori a 0, prezzo all'ora, combinato) si possono cambiare mentre Playtime è attivo; il programma chiede prima e riavvia solo i giochi in corso il cui tempo rimanente cambia.
+
 ## Durante l'esecuzione
 
 - La lista mostra ogni gioco con *ore attuali / obiettivo*, tempo rimanente e stato (in corso, in attesa, finito).

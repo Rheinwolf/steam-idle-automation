@@ -4,6 +4,14 @@
 
 Ambos programas comparten un mismo número de versión y se publican juntos. Una versión que falta aquí no contiene cambios en este programa.
 
+## [3.5.1] – 2026-12-20
+
+### Añadido – Objetivo combinado: juegos de pago por precio, el resto por tiempo de juego
+- **Nuevo modo de objetivo *Combinado*:** los juegos con precio se ejecutan hasta su objetivo de precio por hora (por ejemplo 0,00 €/h); los juegos gratuitos, licencias gratuitas, aplicaciones, herramientas y juegos sin precio, hasta el tiempo de juego objetivo fijo – ambos en una sola pasada.
+- **Inicio seguro:** mientras se cargan los precios no empieza nada; con un tiempo objetivo de 0 solo se ejecutan los juegos con precio.
+- **Cambiar el objetivo durante una ejecución:** pasar entre tiempo fijo, sin fin, precio por hora y combinado (o cambiar las horas o el objetivo €/h) mientras Playtime se ejecuta ahora pide confirmación. Tras un sí, la cola se reconstruye y los juegos en curso cuyo tiempo restante cambia se reinician al momento con el nuevo tiempo restante – el tiempo ya jugado cuenta.
+- **Pruebas:** 4 pruebas nuevas (`price_target_test.dart`, `live_target_test.dart`), 222 en total.
+
 ## [3.5.0] – 2026-12-20
 
 ### Añadido – Tiempo restante total para los tres modos

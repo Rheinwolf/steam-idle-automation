@@ -4,6 +4,14 @@
 
 Os dois programas compartilham um mesmo número de versão e saem no mesmo release. Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [3.5.1] – 2026-12-20
+
+### Adicionado – Alvo combinado: jogos pagos pelo preço, o resto pelo tempo de jogo
+- **Novo modo de alvo *Combinado*:** jogos com preço rodam até a meta de preço por hora (por exemplo 0,00 €/h); jogos gratuitos, licenças gratuitas, apps, ferramentas e jogos sem preço, até o tempo de jogo alvo fixo – os dois na mesma execução.
+- **Início seguro:** enquanto os preços carregam, nada começa; com tempo alvo 0, só rodam os jogos com preço.
+- **Mudar o alvo durante a execução:** trocar entre tempo fixo, infinito, preço por hora e combinado (ou mudar as horas ou a meta €/h) com o Playtime rodando agora pede confirmação. Depois de um sim, a fila é refeita e os jogos em execução cujo tempo restante muda reiniciam na hora com o novo tempo restante – o tempo já rodado conta.
+- **Testes:** 6 testes novos (`test_price_target.py`, `test_live_retarget.py`), 570 no total.
+
 ## [3.5.0] – 2026-12-20
 
 ### Adicionado – Tempo restante total para os três modos

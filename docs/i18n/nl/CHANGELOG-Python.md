@@ -4,6 +4,14 @@
 
 Beide programma's delen één versienummer en verschijnen in dezelfde release. Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [3.5.1] – 2026-12-20
+
+### Toegevoegd – Gecombineerd doel: betaalde games op prijs, de rest op speeltijd
+- **Nieuwe doelmodus *Gecombineerd*:** games met een prijs idlen tot hun prijs-per-uur-doel (bijvoorbeeld 0,00 €/u), gratis games, gratis licenties, apps, tools en games zonder prijs tot de vaste doelspeeltijd – allebei in één run.
+- **Veilige start:** zolang de prijzen laden start er niets; met doelspeeltijd 0 draaien alleen games met een prijs.
+- **Doel tijdens een run wijzigen:** wisselen tussen vaste speeltijd, eindeloos, prijs per uur en gecombineerd (of uren of het €/u-doel wijzigen) terwijl Playtime loopt, vraagt nu eerst om bevestiging. Na een ja wordt de wachtrij opnieuw opgebouwd en herstarten lopende games waarvan de resttijd verandert meteen met de nieuwe resttijd – de al gelopen tijd telt mee.
+- **Tests:** 6 nieuwe tests (`test_price_target.py`, `test_live_retarget.py`), 570 in totaal.
+
 ## [3.5.0] – 2026-12-20
 
 ### Toegevoegd – Totale resterende tijd voor alle drie modi

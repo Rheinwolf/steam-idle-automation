@@ -27,6 +27,10 @@ Die Warteschlange enthält deine ganze Bibliothek – gekaufte Spiele, Gratis-Li
 
 **Preis pro Stunde (3.2.7):** Ein Spiel für 0,49 € läuft, bis 0,49 € ÷ Stunden auf 0,00 € gerundet ist → 98 h. Eine Obergrenze (`price_max_hours`) verhindert, dass teure Spiele Tausende Stunden brauchen. Preisquellen: normaler Steam-Preis, aktueller Preis, niedrigster Preis aller Zeiten (IsThereAnyDeal, eigener kostenloser Key) oder deine eigenen Preise (Rechtsklick › *Eigenen Preis festlegen* oder CSV-Import).
 
+**Kombiniert (3.5.1):** `target_mode` = `combo` idlet Spiele mit Preis bis zum Preis-pro-Stunde-Ziel und alles ohne Preis (Gratisspiele, Apps, Tools) bis zur festen Ziel-Spielzeit. Bei Ziel-Spielzeit 0 laufen nur Spiele mit Preis.
+
+**Live umstellen (3.5.1):** Alle vier Ziel-Arten (feste Spielzeit, endlos mit beiden Werten 0, Preis pro Stunde, kombiniert) lassen sich umstellen, während Playtime läuft; das Programm fragt vorher nach und startet nur die laufenden Spiele neu, deren Restzeit sich ändert.
+
 ## Während es läuft
 
 - Die Liste zeigt jedes Spiel mit *Stunden jetzt / Ziel*, Restzeit und Status (läuft, wartet, fertig).
