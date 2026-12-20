@@ -219,6 +219,7 @@ El programa habla **MCP** (Model Context Protocol), el estándar abierto que ent
 | 3.5.6 | Comprobación del perfil de Steam explicada en los ajustes y reiniciable; cifra del perfil corregida | ✅ |
 | 3.5.7 | Hoja de ruta completa otra vez, cada versión se convierte en un despliegue de GitHub | ✅ |
 | 3.5.8 | .exe de Windows con bootloader propio y detalles de archivo (editor Rheinwolf), menos falsas alarmas de Defender | ✅ |
+| 3.5.9 | Cada versión recibe también su paquete; versiones antiguas registradas como despliegues | ✅ |
 
 ## Comunidad
 

@@ -1,7 +1,8 @@
 name: Record a deployment
 
 # Records an EXISTING release as a GitHub deployment (environment "release")
-# without building anything again. New releases do this on their own (job
+# without building the programs again. If that version has no package on
+# ghcr.io yet, it is built once from the release tag and pushed. New releases do this on their own (job
 # "deploy" in release.yml); this is for versions released before that, or when
 # a build job had to be re-run.
 on:
@@ -20,6 +21,7 @@ jobs:
     permissions:
       contents: read
       deployments: write
+      packages: write
     environment:
       name: release
       url: https://github.com/${{ github.repository }}/releases/tag/v${{ inputs.version }}
@@ -34,3 +36,33 @@ jobs:
           esac
           gh release view "v$VERSION" --repo "$GITHUB_REPOSITORY" --json tagName,assets \
             --jq '"\(.tagName): \(.assets | length) files"'
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3.7.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
+
+      - name: Make sure the package exists
+        env:
+          TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          image="ghcr.io/${GITHUB_REPOSITORY,,}:$VERSION"
+          if docker manifest inspect "$image" >/dev/null 2>&1; then
+            echo "Package $image already exists."
+            exit 0
+          fi
+          echo "Package $image is missing – building it from tag v$VERSION."
+          git init -q --object-format=sha256 src
+          cd src
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth 1 origin "refs/tags/v$VERSION"
+          git checkout -q FETCH_HEAD
+          if [ ! -f Dockerfile ]; then
+            echo "Tag v$VERSION has no Dockerfile – no package possible."
+            exit 0
+          fi
+          docker build -t "$image" .
+          docker push "$image"

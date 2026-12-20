@@ -4,6 +4,12 @@
 
 Beide programma's delen één versienummer en verschijnen in dezelfde release. Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [3.5.9] – 2026-12-20
+
+### Toegevoegd – Elke release heeft een package
+- **Packages voor elke release:** de workflow *Record a deployment* controleert nu ook of de versie zijn package op ghcr.io heeft. Ontbreekt het, dan bouwt hij het één keer vanaf de tag van die versie en publiceert het. Alleen 0.1.1 ontbrak; alle andere releases hadden er al een.
+- **Deployments voor elke release:** alle 111 releases, van 0.1.1 tot 3.5.7, staan nu als GitHub-deployments geregistreerd met een link naar hun releasepagina.
+- **Tests:** +1 (`tests/test_release_workflow.py`)
 ## [3.5.8] – 2026-12-20
 
 ### Gewijzigd – Windows-.exe-bestanden lijken voor Microsoft Defender niet meer op malware

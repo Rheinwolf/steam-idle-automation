@@ -219,6 +219,7 @@ Program mówi **MCP** (Model Context Protocol) – otwartym standardem, który r
 | 3.5.6 | Sprawdzanie profilu Steam objaśnione w ustawieniach i możliwe do ponowienia; poprawiona liczba w profilu | ✅ |
 | 3.5.7 | Mapa drogowa znowu kompletna, każde wydanie staje się wdrożeniem na GitHubie | ✅ |
 | 3.5.8 | .exe dla Windows z własnym bootloaderem i szczegółami pliku (wydawca Rheinwolf), mniej fałszywych alarmów Defendera | ✅ |
+| 3.5.9 | Każde wydanie dostaje też swój pakiet; stare wydania zapisane jako wdrożenia | ✅ |
 
 ## Społeczność
 
