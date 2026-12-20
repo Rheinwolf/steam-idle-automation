@@ -20,6 +20,9 @@ Tak, czas liczy się tylko, gdy program działa. Zatrzymuj i wznawiaj, kiedy chc
 **Python czy Flutter?**
 Te same funkcje. Flutter wygląda nowocześniej (tylko Windows); Python działa też na macOS i Linuksie. Ustawienia są wspólne, więc możesz się przełączać.
 
+**Gdzie zniknął program, gdy go zamknąłem?**
+Przy *Przycisk X okna: działaj dalej przy zegarze* dalej idluje i siedzi jako mała ikona w obszarze powiadomień w prawym dolnym rogu paska zadań (może za strzałką ^). Kliknij ją, aby zobaczyć przegląd; menu ponownie otwiera okno lub *Zakończ*. Zmiana w *Ustawienia → Dodatki*.
+
 **Znalazłem błąd / problem z bezpieczeństwem.**
 Błędy: otwórz [issue](https://github.com/Rheinwolf/steam-idle-automation/issues/new/choose). Problemy z bezpieczeństwem zgłaszaj prywatnie, zobacz [politykę bezpieczeństwa](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/i18n/pl/SECURITY.md).
 

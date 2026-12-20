@@ -4,6 +4,15 @@
 
 Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [3.5.5] – 2026-12-20
+
+### Dodano – Działanie dalej przy zegarze + pamięć okna
+- **Co robi X:** *Ustawienia → Dodatki → Przycisk X okna*: pytaj za każdym razem, działaj dalej przy zegarze lub zakończ. Pytanie ma *Zapamiętaj wybór*.
+- **Ikona przy zegarze (obszar powiadomień):** lewy klik = mały przegląd w kolorach aplikacji (Czas gry, Osiągnięcia, Free Packages ze stanem, paskiem postępu, liczbami i pozostałym czasem), podwójny klik = otwórz okno, prawy klik = menu ze stanem, *Otwórz okno*, start/stop Czasu gry i Osiągnięć oraz *Zakończ*. Podpowiedź pokazuje skrót. Opcjonalnie przycisk Minimalizuj też chowa okno tam. Rozmawia bezpośrednio z Windows, bez dodatkowych pakietów.
+- **Pamięć okna:** monitor, pozycja, rozmiar i zmaksymalizowanie/pełny ekran (**F11**) wracają przy następnym uruchomieniu. Jeśli monitora brak, okno otwiera się na monitorze głównym zamiast poza ekranem.
+- **Autostart *zminimalizowany*** trafia przy zegar, gdy ikona jest używana.
+- **Testy:** +19 (`tests/test_window_tray.py`)
+
 ## [3.5.4] – 2026-12-20
 
 ### Naprawiono – *Połącz Claude Desktop* z nowszymi wersjami Claude Desktop

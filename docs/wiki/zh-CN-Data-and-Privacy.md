@@ -13,6 +13,7 @@
 | `claimed_free.json` | 已领取和已跳过的免费包、激活计数器 |
 | `free_cache.json`、`appdetails_cache.json`、`license_kinds_cache.json`、`store_tags_cache.json`、`prices_cache.json` | Steam 商店数据缓存;`free_cache.json` 和 `appdetails_cache.json` 以易读格式保存,每行一条(3.3.8) |
 | `eta_stats.json` | 时间估算学到的内容 |
+| `window_python.json`、`window_flutter.json` | 窗口上次的位置（显示器、位置、大小、最大化/全屏） |
 | `first_seen.json` | 游戏首次出现的时间（退款保护） |
 | `own_prices.json` | 你自己的价格（每小时价格目标） |
 | `free_watch.json`、`wishlist_alerts.json` | 监视器和折扣提醒的记录 |

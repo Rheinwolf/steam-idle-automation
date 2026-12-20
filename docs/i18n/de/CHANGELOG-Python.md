@@ -4,6 +4,15 @@
 
 Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Release. Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [3.5.5] – 2026-12-20
+
+### Neu – Neben der Uhr weiterlaufen + Fenster-Gedächtnis
+- **Was das X tut:** *Einstellungen → Extras → X-Knopf des Fensters*: jedes Mal fragen, neben der Uhr weiterlaufen oder beenden. Die Frage hat *Auswahl merken*.
+- **Symbol neben der Uhr (Infobereich):** Linksklick = kleine Übersicht in den Farben der App (Spielzeit, Achievements, Free Packages mit Status, Fortschrittsbalken, Zahlen und Restzeit), Doppelklick = Fenster öffnen, Rechtsklick = Menü mit Status, *Fenster öffnen*, Spielzeit/Achievements starten/stoppen und *Beenden*. Der Tooltip zeigt eine Kurzfassung. Optional versteckt auch der Minimieren-Knopf dort. Spricht direkt mit Windows, keine Zusatzpakete.
+- **Fenster-Gedächtnis:** Monitor, Position, Größe und maximiert/Vollbild (**F11**) kommen beim nächsten Start wieder. Fehlt der Monitor, öffnet sich das Fenster auf dem Hauptmonitor statt irgendwo außerhalb.
+- **Autostart *minimiert*** landet neben der Uhr, wenn das Symbol benutzt wird.
+- **Tests:** +19 (`tests/test_window_tray.py`)
+
 ## [3.5.4] – 2026-12-20
 
 ### Behoben – *Claude Desktop verbinden* mit neueren Claude-Desktop-Versionen

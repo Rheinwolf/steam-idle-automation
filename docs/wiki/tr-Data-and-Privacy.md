@@ -13,6 +13,7 @@ Varsayılan olarak **`Belgeler/Steam Idle Automation`** içinde – iki program 
 | `claimed_free.json` | alınan ve atlanan ücretsiz paketler, aktivasyon sayacı |
 | `free_cache.json`, `appdetails_cache.json`, `license_kinds_cache.json`, `store_tags_cache.json`, `prices_cache.json` | Steam mağaza verisi önbellekleri; `free_cache.json` ve `appdetails_cache.json` okunabilir biçimde, satır başına bir kayıt olarak kaydedilir (3.3.8) |
 | `eta_stats.json` | süre tahmininin öğrendikleri |
+| `window_python.json`, `window_flutter.json` | pencerenin son konumu (monitör, konum, boyut, büyütülmüş/tam ekran) |
 | `first_seen.json` | bir oyunun ilk göründüğü zaman (iade koruması) |
 | `own_prices.json` | kendi fiyatlarınız (saat başına fiyat hedefi) |
 | `free_watch.json`, `wishlist_alerts.json` | gözcü ve indirim alarmı belleği |

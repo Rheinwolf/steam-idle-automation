@@ -1,0 +1,375 @@
+/// v3.5.5: window memory + close action + notification-area icon for the desktop app.
+///
+/// * Window memory: restores monitor, position, size and maximized/fullscreen from
+///   `window_flutter.json` in the data folder; falls back to the main monitor when the
+///   saved one is gone.
+/// * Close action: the X either asks, hides the window next to the clock, or quits.
+/// * Tray: an icon next to the clock. A click opens a menu with a small overview
+///   (status of Playtime / Achievements / Free Packages) plus Open, Start/Stop, Quit.
+library;
+
+import 'dart:async';
+import 'dart:io';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
+import 'package:screen_retriever/screen_retriever.dart';
+import 'package:tray_manager/tray_manager.dart';
+import 'package:window_manager/window_manager.dart';
+
+import 'debug_log.dart';
+import 'l10n.dart';
+import 'safe_store.dart';
+import 'window_memory.dart';
+
+/// What the main window has to provide.
+abstract class DesktopShellHost {
+  Map<String, dynamic> remoteStatus();
+  Future<Map<String, dynamic>> remoteAction(String action, Map<String, dynamic> body);
+  String get closeAction;
+  bool get minimizeToTray;
+  bool get rememberWindow;
+  String get dataDir;
+  /// Shows the "keep running or quit?" dialog. Returns 'tray', 'quit' or null (cancel).
+  Future<String?> askCloseAction();
+  /// The usual "games are still running – quit?" question; true = go ahead.
+  Future<bool> confirmQuit();
+  /// Stops workers etc. before the process ends.
+  Future<void> beforeQuit();
+  void showToast(String text);
+  /// Achievements are never started blindly from the tray: ask like the button does.
+  Future<void> startAchievementsAsked();
+}
+
+class DesktopShell with WindowListener, TrayListener {
+  DesktopShell(this.host);
+
+  final DesktopShellHost host;
+  bool _ready = false;
+  bool _trayShown = false;
+  bool inTray = false;
+  bool _fullscreen = false;
+  bool _quitting = false;
+  Rect? _normal;
+  Timer? _timer;
+  String _lastTip = '';
+
+  /// Real desktop run (not a widget test, not a phone).
+  static bool get supported {
+    if (kIsWeb) return false;
+    if (!(Platform.isWindows || Platform.isLinux || Platform.isMacOS)) return false;
+    return !Platform.environment.containsKey('FLUTTER_TEST');
+  }
+
+  static bool get traySupported => supported && Platform.isWindows;
+
+  String get _file => '$dataDir${Platform.pathSeparator}window_flutter.json';
+  String get dataDir => host.dataDir;
+
+  Future<void> init() async {
+    if (!supported) return;
+    try {
+      await windowManager.ensureInitialized();
+      windowManager.addListener(this);
+      await windowManager.setPreventClose(true);
+      HardwareKeyboard.instance.addHandler(_onKey);
+      _ready = true;
+      if (host.rememberWindow) await _restore();
+      await syncTray();
+    } catch (e) {
+      DebugLogger.instance.warn('window', 'desktop shell not available: $e');
+    }
+  }
+
+  void dispose() {
+    _timer?.cancel();
+    if (_ready) {
+      windowManager.removeListener(this);
+      HardwareKeyboard.instance.removeHandler(_onKey);
+    }
+    if (_trayShown) {
+      trayManager.removeListener(this);
+      unawaited(trayManager.destroy());
+    }
+  }
+
+  // -- window memory ----------------------------------------------------------
+  Future<List<MonitorBox>> _monitors() async {
+    final displays = await screenRetriever.getAllDisplays();
+    final primary = await screenRetriever.getPrimaryDisplay();
+    return [
+      for (final d in displays)
+        MonitorBox(
+          (d.visiblePosition?.dx ?? 0).round(),
+          (d.visiblePosition?.dy ?? 0).round(),
+          (d.visibleSize ?? d.size).width.round(),
+          (d.visibleSize ?? d.size).height.round(),
+          primary: d.id == primary.id,
+          name: (d.name ?? d.id).toString(),
+        )
+    ];
+  }
+
+  Future<void> _restore() async {
+    try {
+      final saved = WindowState.fromJson(await SafeStore.readJson(_file));
+      if (saved == null) return;
+      final (r, mon, how) = restoreRect(saved, await _monitors(), minW: 900, minH: 600);
+      await windowManager.setBounds(Rect.fromLTWH(r[0].toDouble(), r[1].toDouble(), r[2].toDouble(), r[3].toDouble()));
+      _normal = Rect.fromLTWH(r[0].toDouble(), r[1].toDouble(), r[2].toDouble(), r[3].toDouble());
+      DebugLogger.instance.info('window', 'restored ${saved.state} at ${r.join(',')} on ${mon.name} ($how)');
+      if (saved.state == 'zoomed') await windowManager.maximize();
+      if (saved.state == 'fullscreen') await _setFullscreen(true);
+    } catch (e) {
+      DebugLogger.instance.warn('window', 'could not restore the window position: $e');
+    }
+  }
+
+  Future<String> _stateName() async {
+    if (_fullscreen || await windowManager.isFullScreen()) return 'fullscreen';
+    if (await windowManager.isMaximized()) return 'zoomed';
+    return 'normal';
+  }
+
+  Future<void> _trackNormal() async {
+    if (!_ready || inTray) return;
+    try {
+      if (await _stateName() != 'normal' || await windowManager.isMinimized()) return;
+      final b = await windowManager.getBounds();
+      if (b.width >= 200 && b.height >= 150) _normal = b;
+    } catch (_) {}
+  }
+
+  Future<void> saveWindow() async {
+    if (!_ready || !host.rememberWindow || inTray) return;
+    try {
+      final b = _normal ?? await windowManager.getBounds();
+      final monitors = await _monitors();
+      final m = monitorOf(b.left.round(), b.top.round(), b.width.round(), b.height.round(), monitors);
+      final st = WindowState(
+        x: b.left.round(),
+        y: b.top.round(),
+        w: b.width.round(),
+        h: b.height.round(),
+        state: await _stateName(),
+        monitor: m?.name ?? '',
+        monitorRect: m == null ? const [] : [m.x, m.y, m.w, m.h],
+      );
+      if (st.valid) await SafeStore.atomicWriteJson(_file, st.toJson());
+    } catch (e) {
+      DebugLogger.instance.warn('window', 'could not save the window position: $e');
+    }
+  }
+
+  Future<void> _setFullscreen(bool on) async {
+    await windowManager.setFullScreen(on);
+    _fullscreen = on;
+  }
+
+  bool _onKey(KeyEvent e) {
+    if (e is KeyDownEvent && e.logicalKey == LogicalKeyboardKey.f11) {
+      unawaited(_setFullscreen(!_fullscreen));
+      return true;
+    }
+    return false;
+  }
+
+  @override
+  void onWindowMoved() => unawaited(_trackNormal());
+  @override
+  void onWindowResized() => unawaited(_trackNormal());
+  @override
+  void onWindowLeaveFullScreen() => _fullscreen = false;
+  @override
+  void onWindowEnterFullScreen() => _fullscreen = true;
+
+  @override
+  void onWindowMinimize() {
+    if (host.minimizeToTray && traySupported && !inTray) unawaited(hideToTray());
+  }
+
+  // -- close ------------------------------------------------------------------
+  @override
+  void onWindowClose() => unawaited(handleClose());
+
+  Future<void> handleClose() async {
+    if (_quitting) return;
+    var action = host.closeAction;
+    if (action == 'ask' && traySupported) {
+      final picked = await host.askCloseAction();
+      if (picked == null) return;
+      action = picked;
+    }
+    if (action == 'tray') {
+      if (await hideToTray()) return;
+      await windowManager.minimize();
+      return;
+    }
+    await quit();
+  }
+
+  Future<void> quit() async {
+    if (_quitting) return;
+    if (inTray) await showWindow();
+    if (!await host.confirmQuit()) return;
+    _quitting = true;
+    await saveWindow();
+    await host.beforeQuit();
+    _timer?.cancel();
+    if (_trayShown) await trayManager.destroy();
+    await windowManager.setPreventClose(false);
+    await windowManager.destroy();
+  }
+
+  // -- tray -------------------------------------------------------------------
+  bool get _trayWanted =>
+      traySupported && (host.closeAction == 'tray' || host.minimizeToTray || inTray);
+
+  Future<void> syncTray() async {
+    if (!_ready) return;
+    try {
+      if (_trayWanted && !_trayShown) {
+        await trayManager.setIcon('assets/tray_icon.ico');
+        trayManager.addListener(this);
+        _trayShown = true;
+        await _refreshTray();
+        _timer = Timer.periodic(const Duration(seconds: 3), (_) => unawaited(_refreshTray()));
+        DebugLogger.instance.info('tray', 'notification-area icon shown');
+      } else if (!_trayWanted && _trayShown) {
+        _timer?.cancel();
+        trayManager.removeListener(this);
+        await trayManager.destroy();
+        _trayShown = false;
+      }
+    } catch (e) {
+      _trayShown = false;
+      DebugLogger.instance.warn('tray', 'notification-area icon not available: $e');
+    }
+  }
+
+  static String stateWord(String state) => switch (state) {
+        'running' => tr('läuft'),
+        'standby' => tr('Standby'),
+        _ => tr('aus'),
+      };
+
+  static String modeTitle(String key) => switch (key) {
+        'playtime' => tr('⏱ Spielzeit'),
+        'achievements' => tr('🏆 Achievements'),
+        _ => tr('🎁 Free Packages'),
+      };
+
+  /// One menu line per mode, e.g. "⏱ Playtime: running – 45 % · 40 / 100".
+  static List<String> overviewLines(Map<String, dynamic> status) => [
+        for (final m in trayModes(status))
+          '${modeTitle(m['key'] as String)}: ${stateWord(m['state'] as String)}'
+              '${m['state'] == 'off' ? '' : ' – ${((m['fraction'] as double) * 100).round()} %'}'
+              ' · ${m['done']} / ${m['total']}'
+              '${(m['eta'] ?? '').toString().isNotEmpty && m['eta'] != '–' ? ' · ${tr('noch ca. {0}', [m['eta']])}' : ''}'
+      ];
+
+  static String tooltip(Map<String, dynamic> status) {
+    final parts = [
+      for (final m in trayModes(status))
+        if (m['state'] != 'off')
+          '${modeTitle(m['key'] as String)} ${m['state'] == 'standby' ? stateWord('standby') : '${((m['fraction'] as double) * 100).round()} %'}'
+    ];
+    final text = 'Steam Idle Automation – ${parts.isEmpty ? tr('nichts läuft') : parts.join(' · ')}';
+    return text.length > 127 ? '${text.substring(0, 126)}…' : text;
+  }
+
+  Future<void> _refreshTray() async {
+    if (!_trayShown) return;
+    Map<String, dynamic> status;
+    try {
+      status = host.remoteStatus();
+    } catch (_) {
+      return;
+    }
+    final pt = status['playtime'] as Map? ?? const {};
+    final ach = status['achievements'] as Map? ?? const {};
+    final menu = Menu(items: [
+      MenuItem(label: tr('🎮 Steam Idle Automation – Übersicht'), disabled: true),
+      MenuItem.separator(),
+      for (final line in overviewLines(status)) MenuItem(label: line, disabled: true),
+      MenuItem.separator(),
+      MenuItem(key: 'open', label: tr('Fenster öffnen')),
+      MenuItem.separator(),
+      MenuItem(
+          key: pt['running'] == true ? 'playtime_stop' : 'playtime_start',
+          label: pt['running'] == true ? tr('Spielzeit stoppen') : tr('Spielzeit starten')),
+      MenuItem(
+          key: ach['running'] == true ? 'achievements_stop' : 'achievements_start',
+          label: ach['running'] == true ? tr('Achievements stoppen') : tr('Achievements starten …')),
+      MenuItem.separator(),
+      MenuItem(key: 'quit', label: tr('Beenden')),
+    ]);
+    await trayManager.setContextMenu(menu);
+    final tip = tooltip(status);
+    if (tip != _lastTip) {
+      _lastTip = tip;
+      await trayManager.setToolTip(tip);
+    }
+  }
+
+  @override
+  void onTrayIconMouseDown() => unawaited(_popUp());
+  @override
+  void onTrayIconRightMouseDown() => unawaited(_popUp());
+
+  Future<void> _popUp() async {
+    await _refreshTray();
+    await trayManager.popUpContextMenu();
+  }
+
+  @override
+  void onTrayMenuItemClick(MenuItem menuItem) => unawaited(_onMenu(menuItem.key ?? ''));
+
+  Future<void> _onMenu(String key) async {
+    switch (key) {
+      case 'open':
+        await showWindow();
+      case 'quit':
+        await quit();
+      case 'achievements_start':
+        await showWindow();
+        await host.startAchievementsAsked();
+      case '':
+        break;
+      default:
+        final res = await host.remoteAction(key, const {});
+        final msg = (res['message'] ?? '').toString();
+        if (msg.isNotEmpty) host.showToast(msg);
+    }
+    await _refreshTray();
+  }
+
+  Future<bool> hideToTray() async {
+    if (!traySupported || !_ready) return false;
+    await saveWindow();
+    inTray = true;
+    await syncTray();
+    if (!_trayShown) {
+      inTray = false;
+      return false;
+    }
+    await windowManager.hide();
+    DebugLogger.instance.info('tray', 'window hidden into the notification area');
+    return true;
+  }
+
+  Future<void> showWindow() async {
+    inTray = false;
+    if (!_ready) return;
+    await windowManager.show();
+    if (await windowManager.isMinimized()) await windowManager.restore();
+    await windowManager.focus();
+    await syncTray();
+  }
+
+  /// Autostart "minimized": next to the clock when the tray is in use, else the taskbar.
+  Future<void> minimizeOrTray() async {
+    if ((host.closeAction == 'tray' || host.minimizeToTray) && await hideToTray()) return;
+    if (_ready) await windowManager.minimize();
+  }
+}

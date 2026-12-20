@@ -4,6 +4,15 @@
 
 Les deux programmes partagent un même numéro de version et sont publiés ensemble. Une version absente ici ne contient aucune modification de ce programme.
 
+## [3.5.5] – 2026-12-20
+
+### Ajouté – Continuer près de l'horloge + mémoire de la fenêtre
+- **Ce que fait le X :** *Paramètres → Extras → Bouton X de la fenêtre* : toujours demander, continuer près de l'horloge ou quitter. La question propose *Mémoriser mon choix*.
+- **Icône près de l'horloge (zone de notification) :** clic gauche = petit aperçu aux couleurs de l'app (Temps de jeu, Succès, Free Packages avec état, barre de progression, chiffres et temps restant), double-clic = ouvrir la fenêtre, clic droit = menu avec l'état, *Ouvrir la fenêtre*, démarrer/arrêter Temps de jeu et Succès, *Quitter*. L'info-bulle affiche un résumé. En option, le bouton Réduire y cache aussi la fenêtre. Parle directement à Windows, sans paquet supplémentaire.
+- **Mémoire de la fenêtre :** écran, position, taille et agrandie/plein écran (**F11**) reviennent au prochain démarrage. Si l'écran a disparu, la fenêtre s'ouvre sur l'écran principal au lieu de hors champ.
+- **Démarrage auto *réduit*** va près de l'horloge quand l'icône est utilisée.
+- **Tests :** +19 (`tests/test_window_tray.py`)
+
 ## [3.5.4] – 2026-12-20
 
 ### Corrigé – *Connecter Claude Desktop* avec les versions récentes de Claude Desktop

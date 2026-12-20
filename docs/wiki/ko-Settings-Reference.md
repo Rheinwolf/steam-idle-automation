@@ -17,6 +17,9 @@
 | `autostart_resume` | 켜짐 | 재시작 후 실행 중이던 모드를 이어서 진행 |
 | `autostart_minimized` | 켜짐 | PC와 함께 시작할 때 최소화로 시작 |
 | `autostart_delay` | 60 | 로그인 후 이어서 진행하기 전 대기 시간(초, 0–900); Steam도 기다림 |
+| `close_action` | 묻기 | 창의 X 동작: `ask`(묻기), `tray`(시계 옆에서 계속 실행) 또는 `quit`(종료) |
+| `minimize_to_tray` | 끔 | 최소화 버튼도 창을 시계 옆으로 숨김 |
+| `remember_window` | 켬 | 지난번처럼 같은 모니터, 같은 위치와 크기, 최대화/전체 화면으로 열기 |
 | `test_appid` | 480 | 테스트 버튼용 게임 |
 
 ## 라이브러리

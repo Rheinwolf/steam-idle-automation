@@ -20,6 +20,9 @@ Ja, speeltijd telt alleen zolang het programma draait. Stop en ga verder wanneer
 **Python of Flutter?**
 Dezelfde functies. Flutter ziet er moderner uit (alleen Windows); Python draait ook op macOS en Linux. Instellingen worden gedeeld, dus je kunt wisselen.
 
+**Waar is het programma gebleven toen ik het sloot?**
+Met *X-knop van het venster: naast de klok doorlopen* blijft het idlen en zit het als klein pictogram in het meldingsgebied rechtsonder op de taakbalk (misschien achter het ^-pijltje). Klik erop voor het overzicht; via het menu open je het venster weer of kies je *Afsluiten*. Te wijzigen onder *Instellingen → Extra's*.
+
 **Ik heb een fout / beveiligingsprobleem gevonden.**
 Fouten: open een [issue](https://github.com/Rheinwolf/steam-idle-automation/issues/new/choose). Beveiligingsproblemen: meld ze vertrouwelijk, zie het [beveiligingsbeleid](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/i18n/nl/SECURITY.md).
 

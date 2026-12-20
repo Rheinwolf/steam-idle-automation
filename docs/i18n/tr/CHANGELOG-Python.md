@@ -4,6 +4,15 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [3.5.5] – 2026-12-20
+
+### Eklendi – Saatin yanında çalışmaya devam + pencere hafızası
+- **X ne yapar:** *Ayarlar → Ekstralar → Pencere X düğmesi*: her seferinde sor, saatin yanında çalışmaya devam et veya çık. Soruda *Seçimimi hatırla* var.
+- **Saatin yanındaki simge (bildirim alanı):** sol tık = uygulamanın renklerinde küçük genel bakış (Oyun süresi, Başarımlar, Free Packages; durum, ilerleme çubuğu, sayılar ve kalan süre), çift tık = pencereyi aç, sağ tık = durum, *Pencereyi aç*, Oyun süresi ve Başarımlar başlat/durdur ve *Çık* içeren menü. İpucu kısa bir özet gösterir. İsteğe bağlı: küçült düğmesi de oraya gizler. Doğrudan Windows ile konuşur, ek paket yok.
+- **Pencere hafızası:** monitör, konum, boyut ve büyütülmüş/tam ekran (**F11**) bir sonraki başlatmada geri gelir. O monitör yoksa pencere ekran dışı yerine ana monitörde açılır.
+- **Otomatik başlatma *küçültülmüş*** simge kullanılıyorsa saatin yanına gider.
+- **Testler:** +19 (`tests/test_window_tray.py`)
+
 ## [3.5.4] – 2026-12-20
 
 ### Düzeltildi – yeni Claude Desktop sürümlerinde *Claude Desktop'u bağla*

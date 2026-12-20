@@ -4,6 +4,15 @@
 
 Os dois programas compartilham um mesmo número de versão e saem no mesmo release. Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [3.5.5] – 2026-12-20
+
+### Adicionado – Continuar ao lado do relógio + memória da janela
+- **O que o X faz:** *Configurações → Extras → Botão X da janela*: perguntar sempre, continuar ao lado do relógio ou sair. A pergunta tem *Lembrar minha escolha*.
+- **Ícone ao lado do relógio (área de notificação):** clique esquerdo = pequeno resumo nas cores do app (Tempo de jogo, Conquistas, Free Packages com estado, barra de progresso, números e tempo restante), clique duplo = abrir janela, clique direito = menu com o estado, *Abrir janela*, iniciar/parar Tempo de jogo e Conquistas, *Sair*. A dica mostra um resumo. Opcional: o botão Minimizar também esconde ali. Fala direto com o Windows, sem pacotes extras.
+- **Memória da janela:** monitor, posição, tamanho e maximizada/tela cheia (**F11**) voltam no próximo início. Se aquele monitor sumiu, a janela abre no monitor principal em vez de fora da tela.
+- **Início automático *minimizado*** vai para o lado do relógio quando o ícone está em uso.
+- **Testes:** +19 (`tests/test_window_tray.py`)
+
 ## [3.5.4] – 2026-12-20
 
 ### Corrigido – *Conectar Claude Desktop* com versões novas do Claude Desktop

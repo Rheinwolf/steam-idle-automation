@@ -15,6 +15,7 @@ import 'core/config_store.dart';
 import 'core/credential_store.dart';
 import 'core/cover_cache.dart';
 import 'core/debug_log.dart';
+import 'core/desktop_shell.dart';
 import 'core/eta.dart';
 import 'core/free_packages.dart';
 import 'core/card_farming.dart';
@@ -50,7 +51,7 @@ import 'remote_qr.dart';
 import 'theme.dart';
 
 /// The one place for the app version (window, sidebar, debug log).
-const String kAppVersion = '3.5.4';
+const String kAppVersion = '3.5.5';
 
 void main(List<String> args) {
   Autostart.launchArgs = args;
@@ -115,7 +116,7 @@ class PreviewShell extends StatefulWidget {
 
 class _PreviewShellState extends State<PreviewShell>
     with SingleTickerProviderStateMixin, WidgetsBindingObserver
-    implements RemoteBridge {
+    implements RemoteBridge, DesktopShellHost {
   NavTab _tab = NavTab.playtime;
   ViewDensity _density = ViewDensity.compactTable;
   StatusFilter _statusFilter = StatusFilter.all;
@@ -352,6 +353,12 @@ class _PreviewShellState extends State<PreviewShell>
   bool _autostartOn = false;
   bool _autostartResume = true;
   bool _autostartMinimized = true;
+  // v3.5.5: X button, notification-area icon, window memory
+  late final DesktopShell _desktop = DesktopShell(this);
+  bool _desktopStarted = false;
+  String _closeAction = 'ask';
+  bool _minimizeToTray = false;
+  bool _rememberWindow = true;
   int _autostartDelay = Autostart.defaultDelay;
   bool _updateChecking = false;
   // Phone remote (web page served to the iPhone).
@@ -1561,7 +1568,13 @@ class _PreviewShellState extends State<PreviewShell>
       return;
     }
     if (cfg.autostartMinimized) {
-      Future.delayed(const Duration(milliseconds: 800), Autostart.minimizeWindow);
+      Future.delayed(const Duration(milliseconds: 800), () async {
+        if (DesktopShell.supported) {
+          await _desktop.minimizeOrTray();
+        } else {
+          Autostart.minimizeWindow();
+        }
+      });
     }
     final modes = cfg.autostartResume ? await Autostart.resumeModes(_dataDir) : <String>[];
     if (modes.isEmpty) return;
@@ -1660,6 +1673,8 @@ class _PreviewShellState extends State<PreviewShell>
           tr('Wie ein Weckruf im Hotel: Das System startet diese App, wenn du dich anmeldest. Mit „weiter idlen“ wartet sie, bis Steam läuft (plus die Wartezeit für die Steam-Anmeldung), und startet Spielzeit und/oder Achievements neu, wenn sie vor dem Neustart liefen. Der Stopp-Knopf löscht das, Fenster schließen nicht. Nur für dein Benutzerkonto, keine Administratorrechte nötig.'),
           style: TextStyle(color: p.muted, fontSize: 11.5),
         ),
+        const SizedBox(height: 10),
+        _closeRow(p),
       ],
     );
   }
@@ -1694,6 +1709,171 @@ class _PreviewShellState extends State<PreviewShell>
         ),
         Text(tr('Installiert: v{0} ({1})', [kAppVersion, AppUpdater.edition]),
             style: TextStyle(color: p.muted, fontSize: 11.5)),
+      ],
+    );
+  }
+
+  // -- v3.5.5: DesktopShellHost ------------------------------------------------
+  @override
+  String get closeAction => _closeAction;
+  @override
+  bool get minimizeToTray => _minimizeToTray;
+  @override
+  bool get rememberWindow => _rememberWindow;
+  @override
+  String get dataDir => _dataDir;
+  @override
+  void showToast(String text) {
+    if (mounted) _showToast(text);
+  }
+
+  @override
+  Future<void> startAchievementsAsked() async {
+    if (!_achRunning) await _toggleAchBatch();
+  }
+
+  @override
+  Future<bool> confirmQuit() async {
+    final busy = _playtimeRunning || _achRunning || _freeRunning || _workerMgr.activeCountForOwner('idle') > 0 ||
+        _workerMgr.activeCountForOwner('achievements') > 0;
+    if (!busy || !mounted) return true;
+    return _confirm(
+      title: tr('Wirklich beenden?'),
+      message: tr('Es laufen noch Spiele bzw. Durchläufe. Alles stoppen und die App schließen?'),
+      okLabel: tr('Stoppen & beenden'),
+      danger: true,
+    );
+  }
+
+  @override
+  Future<void> beforeQuit() async {
+    await _workerMgr.stopAll();
+  }
+
+  @override
+  Future<String?> askCloseAction() async {
+    if (!mounted) return 'quit';
+    final p = AppPalette.of(widget.preset);
+    var remember = false;
+    final picked = await showDialog<String>(
+      context: context,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setLocal) => AlertDialog(
+          backgroundColor: p.surface,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(p.cardRadius),
+            side: BorderSide(color: p.cardBorder),
+          ),
+          title: Text(tr('Beenden oder weiterlaufen?'), style: TextStyle(color: p.text)),
+          content: SizedBox(
+            width: 480,
+            child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(
+                tr('Soll das Programm im Hintergrund weiterarbeiten? Es sitzt dann als kleines Symbol neben der Uhr (unten rechts, evtl. hinter dem ^-Pfeil) – Klick darauf zeigt eine Übersicht und das Menü mit „Beenden“.'),
+                style: TextStyle(color: p.muted, fontSize: 13, height: 1.4),
+              ),
+              const SizedBox(height: 10),
+              Row(children: [
+                Checkbox(
+                  key: const ValueKey('close_ask_remember'),
+                  value: remember,
+                  onChanged: (v) => setLocal(() => remember = v ?? false),
+                ),
+                Flexible(
+                  child: Text(tr('Auswahl merken (änderbar unter Einstellungen → Extras)'),
+                      style: TextStyle(color: p.text, fontSize: 12.5)),
+                ),
+              ]),
+            ]),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(ctx).pop(null),
+              child: Text(tr('Abbrechen'), style: TextStyle(color: p.muted)),
+            ),
+            TextButton(
+              key: const ValueKey('close_ask_quit'),
+              onPressed: () => Navigator.of(ctx).pop('quit'),
+              child: Text(tr('Beenden'), style: TextStyle(color: p.text)),
+            ),
+            ElevatedButton(
+              key: const ValueKey('close_ask_tray'),
+              style: ElevatedButton.styleFrom(backgroundColor: p.accent, foregroundColor: p.bg),
+              onPressed: () => Navigator.of(ctx).pop('tray'),
+              child: Text(tr('Neben der Uhr weiterlaufen'), style: const TextStyle(fontWeight: FontWeight.w800)),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (picked != null && remember) {
+      setState(() => _closeAction = picked);
+      unawaited(ConfigStore.savePatch({'close_action': picked}));
+    }
+    return picked;
+  }
+
+  String _closeActionLabel(String key) => switch (key) {
+        'tray' => tr('Neben der Uhr weiterlaufen'),
+        'quit' => tr('Programm beenden'),
+        _ => tr('Jedes Mal fragen'),
+      };
+
+  /// Settings row (Extras, below Autostart): X button, minimize to tray, window memory.
+  Widget _closeRow(AppPalette p) {
+    final small = TextStyle(color: p.text, fontSize: 12.5);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Wrap(
+          spacing: 12,
+          runSpacing: 6,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            Text(tr('🗔 X-Knopf des Fensters:'), style: TextStyle(color: p.text, fontSize: 12.5, fontWeight: FontWeight.w700)),
+            DropdownButton<String>(
+              key: const ValueKey('close_action'),
+              value: _closeAction,
+              items: [
+                for (final k in const ['ask', 'tray', 'quit'])
+                  DropdownMenuItem(value: k, child: Text(_closeActionLabel(k), style: small)),
+              ],
+              onChanged: (v) {
+                if (v == null) return;
+                setState(() => _closeAction = v);
+                unawaited(ConfigStore.savePatch({'close_action': v}));
+                unawaited(_desktop.syncTray());
+              },
+            ),
+            Row(mainAxisSize: MainAxisSize.min, children: [
+              Checkbox(
+                key: const ValueKey('minimize_to_tray'),
+                value: _minimizeToTray,
+                onChanged: (v) {
+                  setState(() => _minimizeToTray = v ?? false);
+                  unawaited(ConfigStore.savePatch({'minimize_to_tray': _minimizeToTray}));
+                  unawaited(_desktop.syncTray());
+                },
+              ),
+              Flexible(child: Text(tr('Minimieren-Knopf versteckt auch neben der Uhr'), style: small)),
+            ]),
+            Row(mainAxisSize: MainAxisSize.min, children: [
+              Checkbox(
+                key: const ValueKey('remember_window'),
+                value: _rememberWindow,
+                onChanged: (v) {
+                  setState(() => _rememberWindow = v ?? true);
+                  unawaited(ConfigStore.savePatch({'remember_window': _rememberWindow}));
+                },
+              ),
+              Flexible(child: Text(tr('Fensterposition merken (Monitor, Größe, maximiert/Vollbild)'), style: small)),
+            ]),
+          ],
+        ),
+        Text(
+          tr('Wie ein Laden, der nur das Rollgitter runterlässt: Mit „Neben der Uhr weiterlaufen“ versteckt das X nur das Fenster – das Idlen läuft weiter, und unten rechts im Infobereich der Taskleiste sitzt ein kleines Symbol (evtl. hinter dem ^-Pfeil). Klick darauf = Menü mit kleiner Übersicht, Fenster öffnen, Start/Stopp und Beenden. F11 schaltet Vollbild an/aus. Mit „Fensterposition merken“ öffnet sich die App auf demselben Monitor, an derselben Stelle und in derselben Größe, maximiert oder im Vollbild wie beim letzten Mal; fehlt der Monitor, erscheint sie stattdessen auf deinem Hauptmonitor.'),
+          style: TextStyle(color: p.muted, fontSize: 11.5),
+        ),
       ],
     );
   }
@@ -1779,6 +1959,7 @@ class _PreviewShellState extends State<PreviewShell>
   @override
   void dispose() {
     _disposed = true;
+    _desktop.dispose();
     _freeWatchTimer?.cancel();
     _cardFarmer?.stop();
     _playTimer?.cancel();
@@ -4076,6 +4257,13 @@ class _PreviewShellState extends State<PreviewShell>
           _autostartResume = userState.config.autostartResume;
           _autostartMinimized = userState.config.autostartMinimized;
           _autostartDelay = userState.config.autostartDelay;
+          _closeAction = userState.config.closeAction;
+          _minimizeToTray = userState.config.minimizeToTray;
+          _rememberWindow = userState.config.rememberWindow;
+          if (!_desktopStarted) {
+            _desktopStarted = true;
+            unawaited(_desktop.init());
+          }
           _remoteEnabled = userState.config.remoteEnabled;
           _remotePort = userState.config.remotePort;
           _remoteToken = userState.config.remoteToken;

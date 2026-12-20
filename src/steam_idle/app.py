@@ -78,7 +78,7 @@ from .scheduler import (MODE_ACHIEVEMENTS, MODE_IDLE, SKIP_DONE, SKIP_EXCLUDED, 
 from .steam_login import capture_steam_login, clear_login_profile, refresh_steam_cookies_headless
 from .steamworks import SteamworksError, find_dll
 from .virtual_table import VirtualTable
-from . import ai_server, autostart, card_farming, profile_features, collections_tidy, dialog_place, free_watch, play_detect, key_redeem, license_cleanup, mcp_setup, price_target, purchase_result, qrcodegen, refund_guard, remote_server, remote_tls, savegames, stats_dashboard, storage, updater, wishlist
+from . import ai_server, autostart, tray, tray_panel, window_memory, card_farming, profile_features, collections_tidy, dialog_place, free_watch, play_detect, key_redeem, license_cleanup, mcp_setup, price_target, purchase_result, qrcodegen, refund_guard, remote_server, remote_tls, savegames, stats_dashboard, storage, updater, wishlist
 
 # Emergency brake for silent session renewals inside the Free Packages pipeline
 RENEW_BRAKE_MAX = 3
@@ -542,7 +542,9 @@ class App:
         self._dlog.add_listener(self._on_dlog_entry)
         if migrated:
             self._append(self.t("storage_migrated", path=str(cfg.DATA_DIR), files=", ".join(migrated)))
-        self.root.protocol("WM_DELETE_WINDOW", self.on_close)
+        self.root.protocol("WM_DELETE_WINDOW", self.on_window_close)
+        self._window_init()
+        self._tray_sync()
         if not self.settings.validate():
             self._load_library(lambda games: None)  # works both with API key and in local Steam mode
         else:
@@ -1318,6 +1320,24 @@ class App:
         auto_row.grid(row=13, column=0, columnspan=3, sticky="w", pady=(8, 2))
         ttk.Label(extras, text=t("autostart_hint"), style="Muted.TLabel",
                   wraplength=820, justify="left").grid(row=14, column=0, columnspan=3, sticky="w", pady=(0, 2))
+        # v3.5.5: what the window's X does + notification area + window memory
+        close_row = ttk.Frame(extras)
+        ttk.Label(close_row, text=t("close_action_label")).pack(side="left")
+        self.vars["close_action"] = tk.StringVar(value=t("close_action_" + s.close_action))
+        close_box = ttk.Combobox(close_row, textvariable=self.vars["close_action"], state="readonly", width=30,
+                                 values=[t("close_action_" + k) for k in cfg.CLOSE_ACTIONS])
+        close_box.pack(side="left", padx=(8, 0))
+        close_box.bind("<<ComboboxSelected>>", lambda _e: self._on_window_setting_changed(), add="+")
+        self.vars["minimize_to_tray"] = tk.BooleanVar(value=s.minimize_to_tray)
+        ttk.Checkbutton(close_row, text=t("minimize_to_tray"), variable=self.vars["minimize_to_tray"],
+                        command=self._on_window_setting_changed).pack(side="left", padx=(12, 0))
+        self.vars["remember_window"] = tk.BooleanVar(value=s.remember_window)
+        ttk.Checkbutton(close_row, text=t("remember_window"), variable=self.vars["remember_window"],
+                        command=self._on_window_setting_changed).pack(side="left", padx=(12, 0))
+        close_row.grid(row=15, column=0, columnspan=3, sticky="w", pady=(8, 2))
+        ttk.Label(extras, text=t("close_action_hint" if tray.is_supported() else "close_action_hint_notray"),
+                  style="Muted.TLabel", wraplength=820, justify="left"
+                  ).grid(row=16, column=0, columnspan=3, sticky="w", pady=(0, 2))
         # v3.5.2: two ways to count achievements, each can be shown or hidden
         count_row = ttk.Frame(extras)
         ttk.Label(count_row, text=t("ach_count_label")).pack(side="left")
@@ -1329,9 +1349,9 @@ class App:
                         ).pack(side="left", padx=(12, 0))
         ttk.Button(count_row, text=t("ach_count_explain_btn"), command=self._explain_ach_counts
                    ).pack(side="left", padx=(12, 0))
-        count_row.grid(row=15, column=0, columnspan=3, sticky="w", pady=(8, 2))
+        count_row.grid(row=17, column=0, columnspan=3, sticky="w", pady=(8, 2))
         ttk.Label(extras, text=t("ach_count_hint"), style="Muted.TLabel",
-                  wraplength=820, justify="left").grid(row=16, column=0, columnspan=3, sticky="w", pady=(0, 2))
+                  wraplength=820, justify="left").grid(row=18, column=0, columnspan=3, sticky="w", pady=(0, 2))
 
         # Group 4: Free Packages – Steam web session (Mini-Browser one-click login + optional manual fields)
         sess_grp = group(4, "free_group_session")
@@ -2790,6 +2810,7 @@ class App:
         else:
             self._free_eta_last_tick = None
         self._check_own_play(now)
+        self._tray_tick(now)
         self._update_controls()
         self._update_total_eta()
         if self.view_mode == "free":
@@ -4116,6 +4137,7 @@ class App:
         s.cleanup_steam_leftovers = bool(self.vars["cleanup_steam_leftovers"].get())
         s.check_updates = bool(self.vars["check_updates"].get())
         self._sync_autostart_vars_to_settings()
+        self._sync_window_vars_to_settings()
         self._sync_refund_vars_to_settings()
         s.debug_log_level = normalize_log_level(self._selected_debug_level())
         self._sync_free_vars_to_settings()
@@ -5977,6 +5999,27 @@ class App:
         self._render_free_table(force=True)
 
     # -- Autostart and resume after a restart (L) -----------------------------
+    def _sync_window_vars_to_settings(self) -> None:
+        """v3.5.5: what the X does, minimize-to-tray and window memory (Settings → Extras)."""
+        s = self.settings
+        if "close_action" not in self.vars:
+            return
+        label = str(self.vars["close_action"].get())
+        for key in cfg.CLOSE_ACTIONS:
+            if label == self.t("close_action_" + key):
+                s.close_action = key
+        s.minimize_to_tray = bool(self.vars["minimize_to_tray"].get())
+        s.remember_window = bool(self.vars["remember_window"].get())
+        try:
+            self._tray_sync()
+        except Exception as exc:  # noqa: BLE001
+            dlog_warn("tray", f"tray update failed: {exc}")
+
+    def _on_window_setting_changed(self) -> None:
+        """Takes effect at once (no Save click needed): the tray icon appears/disappears right away."""
+        self._sync_window_vars_to_settings()
+        self._save_settings()
+
     def _sync_autostart_vars_to_settings(self) -> None:
         s = self.settings
         if "autostart" not in self.vars:
@@ -6005,7 +6048,7 @@ class App:
             return
         s = self.settings
         if s.autostart_minimized:
-            self.root.after(500, self.root.iconify)
+            self.root.after(500, self._minimize_or_tray)
         modes = autostart.resume_modes() if s.autostart_resume else []
         if not modes:
             return
@@ -8930,6 +8973,12 @@ class App:
                 except OSError:
                     pass
             self._read_form_silently()
+            self._save_window_state()
+            if getattr(self, "_tray_panel", None) is not None:
+                self._tray_panel.destroy()
+            if getattr(self, "_tray_icon", None) is not None:
+                self._tray_icon.stop()
+                self._tray_icon = None
             self._remote_stop()
             self._ai_stop()
             self._dlog.remove_listener(self._on_dlog_entry)
@@ -8942,6 +8991,295 @@ class App:
                     self._finish_destroy()
             else:
                 self._finish_destroy()
+
+    # -- v3.5.5: window memory, close action, notification-area icon ------------
+    def _window_init(self) -> None:
+        """Put the window back where it was last time and start following its moves."""
+        self._win_normal: Optional[tuple[int, int, int, int]] = None
+        self._win_fullscreen = False
+        self._in_tray = False
+        self._tray_icon: Optional[tray.TrayIcon] = None
+        self._tray_panel: Optional[tray_panel.TrayPanel] = None
+        self._tray_next_update = 0.0
+        self._tray_status_cache: Optional[dict] = None
+        self.root.bind("<Configure>", self._on_root_configure, add="+")
+        self.root.bind("<Unmap>", self._on_root_unmap, add="+")
+        self.root.bind("<F11>", lambda _e: self._toggle_fullscreen(), add="+")
+        if not self.settings.remember_window:
+            return
+        saved = window_memory.load(cfg.WINDOW_FILE)
+        if saved is None:
+            return
+        try:
+            monitors = window_memory.list_monitors(self.root.winfo_screenwidth(), self.root.winfo_screenheight())
+            (x, y, w, h), mon, how = window_memory.restore_rect(saved, monitors, 640, 480)
+            self.root.geometry(window_memory.format_geometry(x, y, w, h))
+            self._win_normal = (x, y, w, h)
+            dlog_info("window", f"restored {saved.state} at {x},{y} {w}x{h} on {mon.name or 'monitor'} ({how})")
+            if saved.state == "zoomed":
+                self.root.after(50, self._apply_zoomed)
+            elif saved.state == "fullscreen":
+                self.root.after(80, lambda: self._toggle_fullscreen(True))
+        except Exception as exc:  # noqa: BLE001 - a bad file must never stop the start
+            dlog_warn("window", f"could not restore the window position: {exc}")
+
+    def _apply_zoomed(self) -> None:
+        try:
+            self.root.state("zoomed")
+        except tk.TclError:
+            try:
+                self.root.attributes("-zoomed", True)   # Linux window managers
+            except tk.TclError:
+                pass
+
+    def _window_state_name(self) -> str:
+        if self._win_fullscreen:
+            return "fullscreen"
+        try:
+            if self.root.state() == "zoomed" or bool(self.root.attributes("-zoomed")):
+                return "zoomed"
+        except tk.TclError:
+            pass
+        return "normal"
+
+    def _on_root_configure(self, event: tk.Event) -> None:
+        if event.widget is not self.root or self._win_fullscreen:
+            return
+        try:
+            if self.root.state() != "normal" or self._window_state_name() != "normal":
+                return
+            rect = window_memory.parse_geometry(self.root.wm_geometry())
+        except tk.TclError:
+            return
+        if rect is not None and rect[2] >= 200 and rect[3] >= 150:
+            self._win_normal = rect
+
+    def _toggle_fullscreen(self, on: Optional[bool] = None) -> None:
+        """F11: fullscreen on/off (remembered like maximized)."""
+        want = (not self._win_fullscreen) if on is None else bool(on)
+        try:
+            self.root.attributes("-fullscreen", want)
+            self._win_fullscreen = want
+        except tk.TclError:
+            self._win_fullscreen = False
+
+    def _save_window_state(self) -> None:
+        if not getattr(self.settings, "remember_window", False) or getattr(self, "_in_tray", False):
+            return                      # hidden in the tray: the spot was saved when it was hidden
+        if not hasattr(self, "_win_normal"):
+            return                      # window memory never started (tests build a bare App)
+        try:
+            rect = self._win_normal or window_memory.parse_geometry(self.root.wm_geometry())
+            if rect is None:
+                return
+            x, y, w, h = rect
+            monitors = window_memory.list_monitors(self.root.winfo_screenwidth(), self.root.winfo_screenheight())
+            mon = window_memory.monitor_of(x, y, w, h, monitors)
+            state = window_memory.WindowState(x=x, y=y, w=w, h=h, state=self._window_state_name(),
+                                              monitor=mon.name if mon else "",
+                                              monitor_rect=[mon.x, mon.y, mon.w, mon.h] if mon else [])
+            if window_memory.save(cfg.WINDOW_FILE, state):
+                dlog_debug("window", f"saved {state.state} {x},{y} {w}x{h} on {state.monitor}")
+        except (tk.TclError, OSError) as exc:
+            dlog_warn("window", f"could not save the window position: {exc}")
+
+    def _tray_wanted(self) -> bool:
+        s = self.settings
+        return tray.is_supported() and (s.close_action == "tray" or s.minimize_to_tray or self._in_tray)
+
+    def _tray_sync(self) -> None:
+        """Show the icon next to the clock while it is useful, remove it otherwise."""
+        if self._tray_wanted():
+            if self._tray_icon is None:
+                icon = tray.TrayIcon(f"{self.t('title')} v{__version__}", _find_icon("icon.ico"),
+                                     on_click=lambda kind, x, y: self.events.put(("call", lambda: self._tray_click(kind, x, y))),
+                                     on_action=lambda a: self.events.put(("call", lambda: self._tray_action(a))))
+                icon.set_menu(self._tray_menu(self._tray_status()))
+                if icon.start():
+                    self._tray_icon = icon
+                    dlog_info("tray", "notification-area icon shown")
+                else:
+                    dlog_warn("tray", f"notification-area icon not available: {icon.error}")
+                    icon.stop()
+        elif self._tray_icon is not None:
+            self._tray_icon.stop()
+            self._tray_icon = None
+
+    def _tray_status(self) -> dict:
+        try:
+            self._tray_status_cache = self.remote_status()
+        except Exception as exc:  # noqa: BLE001
+            dlog_debug("tray", f"status for the tray failed: {exc}")
+        return self._tray_status_cache or {}
+
+    def _tray_menu(self, status: dict) -> list:
+        t = self.t
+        items = [tray.MenuItem.info(f"🎮 {t('title')} v{__version__}"), tray.MenuItem.sep()]
+        for card in tray_panel.mode_lines(status, t):
+            state = t("tray_state_" + card["state"])
+            pct = "" if card["state"] == "off" else f" – {card['fraction'] * 100:.0f} %"
+            items.append(tray.MenuItem.info(f"{card['title']}: {state}{pct}"))
+        pt_on = self.playtime_scheduler is not None
+        ach_on = self.ach_scheduler is not None
+        items += [
+            tray.MenuItem.sep(),
+            tray.MenuItem(t("tray_show_overview"), "overview"),
+            tray.MenuItem(t("tray_open"), "open", default=True),
+            tray.MenuItem.sep(),
+            tray.MenuItem(t("tray_stop_playtime" if pt_on else "tray_start_playtime"),
+                          "playtime_stop" if pt_on else "playtime_start"),
+            tray.MenuItem(t("tray_stop_achievements" if ach_on else "tray_start_achievements"),
+                          "achievements_stop" if ach_on else "achievements_start"),
+            tray.MenuItem.sep(),
+            tray.MenuItem(t("tray_quit"), "quit"),
+        ]
+        return items
+
+    def _tray_tick(self, now: float) -> None:
+        if self._tray_icon is None or now < self._tray_next_update:
+            return
+        self._tray_next_update = now + 3.0
+        status = self._tray_status()
+        self._tray_icon.set_menu(self._tray_menu(status))
+        self._tray_icon.set_tooltip(f"{self.t('title')} – {tray_panel.summary_line(status, self.t)}")
+
+    def _tray_click(self, kind: str, x: int, y: int) -> None:
+        if kind in ("double", "balloon"):
+            self._show_from_tray()
+        elif kind == "left":
+            self._toggle_tray_panel(x, y)
+
+    def _toggle_tray_panel(self, x: int, y: int) -> None:
+        if self._tray_panel is None:
+            self._tray_panel = tray_panel.TrayPanel(self.root, self.t, self.t("title"), self._tray_status,
+                                                    on_open=self._show_from_tray, on_quit=self._quit_from_tray)
+        monitors = window_memory.list_monitors(self.root.winfo_screenwidth(), self.root.winfo_screenheight())
+        mon = window_memory.monitor_of(x - 1, y - 1, 2, 2, monitors) or window_memory.primary_of(monitors)
+        self._tray_panel.toggle(x, y, mon.work)
+
+    def _tray_action(self, action: str) -> None:
+        if action == "open":
+            self._show_from_tray()
+        elif action == "overview":
+            try:
+                x, y = self.root.winfo_pointerxy()
+            except tk.TclError:
+                x, y = 0, 0
+            self._toggle_tray_panel(x, y)
+        elif action == "quit":
+            self._quit_from_tray()
+        elif action == "achievements_start":
+            # unlocking is never started blindly from a menu: show the window and ask like the button does
+            self._show_from_tray()
+            if messagebox.askyesno(self.t("title"), self.t("tray_confirm_achievements")):
+                self.remote_action(action, {"confirm": True})
+        else:
+            self.remote_action(action, {})
+        self._tray_next_update = 0.0
+
+    def _hide_to_tray(self) -> bool:
+        """Hide the window; the icon next to the clock brings it back. False = no tray here."""
+        self._in_tray = True
+        self._tray_sync()
+        if self._tray_icon is None:
+            self._in_tray = False
+            return False
+        self._save_window_state()
+        self._tray_was_state = self._window_state_name()
+        self.root.withdraw()
+        if not self.settings.tray_hint_shown:
+            self.settings.tray_hint_shown = True
+            self._save_settings()
+            self._tray_icon.notify(self.t("title"), self.t("tray_hint_bubble"))
+        self._append(self.t("tray_hidden_log"))
+        return True
+
+    def _show_from_tray(self) -> None:
+        if self._tray_panel is not None:
+            self._tray_panel.hide()
+        was = getattr(self, "_tray_was_state", "normal")
+        self._in_tray = False
+        try:
+            self.root.deiconify()
+            if was == "zoomed":
+                self._apply_zoomed()
+            self.root.lift()
+            self.root.attributes("-topmost", True)
+            self.root.after(200, lambda: self.root.attributes("-topmost", False))
+            self.root.focus_force()
+        except tk.TclError:
+            pass
+        self._tray_sync()
+
+    def _minimize_or_tray(self) -> None:
+        """Autostart 'minimized': into the notification area when the tray is in use, else the taskbar."""
+        s = self.settings
+        if (s.close_action == "tray" or s.minimize_to_tray) and self._hide_to_tray():
+            return
+        self.root.iconify()
+
+    def _on_root_unmap(self, event: tk.Event) -> None:
+        if event.widget is not self.root or not self.settings.minimize_to_tray or self._in_tray:
+            return
+        # the minimize button: let Windows finish the animation, then hide into the tray
+        self.root.after(10, lambda: self.root.state() == "iconic" and self._hide_to_tray())
+
+    def _quit_from_tray(self) -> None:
+        if self._in_tray:
+            self._show_from_tray()
+        self.on_close()
+
+    def on_window_close(self) -> None:
+        """The window's X. Depending on Settings: ask, hide next to the clock, or quit."""
+        action = self.settings.close_action
+        if action == "ask" and tray.is_supported():
+            action = self._ask_close_action()
+            if action is None:
+                return
+        if action == "tray" and self._hide_to_tray():
+            return
+        if action == "tray":               # no notification area on this system
+            self.root.iconify()
+            return
+        self.on_close()
+
+    def _ask_close_action(self) -> Optional[str]:
+        """Small dialog: 'Keep running next to the clock' / 'Quit' / cancel, with 'remember'."""
+        t = self.t
+        win = tk.Toplevel(self.root)
+        win.title(t("close_ask_title"))
+        win.transient(self.root)
+        win.resizable(False, False)
+        win.configure(bg=PANEL)
+        result: dict = {"action": None}
+        remember = tk.BooleanVar(value=False)
+        frame = ttk.Frame(win, padding=18)
+        frame.pack(fill="both", expand=True)
+        ttk.Label(frame, text=t("close_ask_title"), style="Header.TLabel").pack(anchor="w")
+        ttk.Label(frame, text=t("close_ask_text"), wraplength=440, justify="left").pack(anchor="w", pady=(6, 12))
+        buttons = ttk.Frame(frame)
+        buttons.pack(fill="x")
+
+        def pick(action: Optional[str]) -> None:
+            result["action"] = action
+            win.destroy()
+
+        ttk.Button(buttons, text=t("close_ask_tray"), style="Accent.TButton",
+                   command=lambda: pick("tray")).pack(side="left")
+        ttk.Button(buttons, text=t("close_ask_quit"), command=lambda: pick("quit")).pack(side="left", padx=(8, 0))
+        ttk.Button(buttons, text=t("close_ask_cancel"), command=lambda: pick(None)).pack(side="right")
+        ttk.Checkbutton(frame, text=t("close_ask_remember"), variable=remember).pack(anchor="w", pady=(12, 0))
+        win.bind("<Escape>", lambda _e: pick(None))
+        win.protocol("WM_DELETE_WINDOW", lambda: pick(None))
+        win.grab_set()
+        self.root.wait_window(win)
+        action = result["action"]
+        if action and remember.get():
+            self.settings.close_action = action
+            if "close_action" in self.vars:
+                self.vars["close_action"].set(t("close_action_" + action))
+            self._save_settings()
+        return action
 
     def _read_form_silently(self) -> None:
         """Save what is in the form without nagging about invalid fields."""
@@ -8961,6 +9299,7 @@ class App:
         s.cleanup_steam_leftovers = bool(self.vars["cleanup_steam_leftovers"].get())
         s.check_updates = bool(self.vars["check_updates"].get())
         self._sync_autostart_vars_to_settings()
+        self._sync_window_vars_to_settings()
         self._sync_refund_vars_to_settings()
         s.debug_log_level = normalize_log_level(self._selected_debug_level())
         self._sync_free_vars_to_settings()

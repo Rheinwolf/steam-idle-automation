@@ -4,6 +4,15 @@
 
 Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Release. Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [3.5.5] – 2026-12-20
+
+### Neu – Neben der Uhr weiterlaufen + Fenster-Gedächtnis
+- **Was das X tut:** *Einstellungen → Extras → X-Knopf des Fensters*: jedes Mal fragen, neben der Uhr weiterlaufen oder beenden. Die Frage hat *Auswahl merken*.
+- **Symbol neben der Uhr (Infobereich):** Ein Klick öffnet ein Menü mit kleiner Übersicht (Spielzeit, Achievements, Free Packages mit Status, Prozent, Zahlen und Restzeit), *Fenster öffnen*, Spielzeit/Achievements starten/stoppen und *Beenden*. Optional versteckt auch der Minimieren-Knopf dort.
+- **Fenster-Gedächtnis:** Monitor, Position, Größe und maximiert/Vollbild (**F11**) kommen beim nächsten Start wieder; fehlt der Monitor, geht es auf den Hauptmonitor.
+- Neue Plugins: `window_manager`, `tray_manager`, `screen_retriever`.
+- **Tests:** +6 (`window_memory_test.dart`)
+
 ## [3.5.2] – 2026-12-20
 
 ### Neu – Achievement-Zählung wie das Steam-Profil

@@ -13,6 +13,7 @@
 | `claimed_free.json` | полученные и пропущенные бесплатные пакеты, счётчик активаций |
 | `free_cache.json`, `appdetails_cache.json`, `license_kinds_cache.json`, `store_tags_cache.json`, `prices_cache.json` | кэши данных магазина Steam; `free_cache.json` и `appdetails_cache.json` сохраняются в читаемом виде, по одной записи в строке (3.3.8) |
 | `eta_stats.json` | чему научилась оценка времени |
+| `window_python.json`, `window_flutter.json` | где окно было в прошлый раз (монитор, позиция, размер, развёрнуто/полный экран) |
 | `first_seen.json` | когда игра впервые появилась (защита возврата) |
 | `own_prices.json` | ваши собственные цены (цель «цена за час») |
 | `free_watch.json`, `wishlist_alerts.json` | память наблюдателя и сигнала скидки |

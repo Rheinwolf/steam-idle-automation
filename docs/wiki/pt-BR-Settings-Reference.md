@@ -17,6 +17,9 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `autostart_resume` | sim | após reiniciar, continuar os modos que estavam rodando |
 | `autostart_minimized` | sim | iniciar minimizado ao iniciar com o PC |
 | `autostart_delay` | 60 | segundos de espera após o login antes de continuar (0–900); também espera pela Steam |
+| `close_action` | perguntar | o que o X da janela faz: `ask` (perguntar), `tray` (continuar ao lado do relógio) ou `quit` (sair) |
+| `minimize_to_tray` | desligado | o botão Minimizar também esconde a janela ao lado do relógio |
+| `remember_window` | ligado | reabrir no mesmo monitor, lugar e tamanho, maximizada/tela cheia como da última vez |
 | `test_appid` | 480 | jogo do botão de teste |
 
 ## Biblioteca

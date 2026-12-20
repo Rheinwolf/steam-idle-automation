@@ -20,6 +20,9 @@ Steam은 계정당 동시에 32개를 허용합니다. 30개면 직접 쓸 여�
 **Python인가요 Flutter인가요?**
 기능은 같습니다. Flutter가 더 모던해 보이고(Windows 전용), Python은 macOS와 Linux에서도 돌아갑니다. 설정을 공유하므로 바꿔 쓸 수 있습니다.
 
+**닫았더니 프로그램이 어디로 갔나요?**
+*창 X 버튼: 시계 옆에서 계속 실행*이면 아이들을 계속하며 작업 표시줄 오른쪽 아래 알림 영역에 작은 아이콘으로 남습니다(^ 화살표 안에 있을 수 있음). 클릭하면 개요가 보이고, 메뉴에서 창을 다시 열거나 *종료*합니다. *설정 → 기타*에서 바꿀 수 있습니다.
+
 **버그 / 보안 문제를 찾았어요.**
 버그: [이슈](https://github.com/Rheinwolf/steam-idle-automation/issues/new/choose)를 여세요. 보안 문제는 비공개로 신고하세요. [보안 정책](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/i18n/ko/SECURITY.md) 참고.
 

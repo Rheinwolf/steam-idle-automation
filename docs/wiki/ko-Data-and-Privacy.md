@@ -13,6 +13,7 @@
 | `claimed_free.json` | 받은/건너뛴 무료 패키지, 활성화 카운터 |
 | `free_cache.json`, `appdetails_cache.json`, `license_kinds_cache.json`, `store_tags_cache.json`, `prices_cache.json` | Steam 상점 데이터 캐시; `free_cache.json`과 `appdetails_cache.json`은 한 줄에 한 항목씩 읽기 쉽게 저장 (3.3.8) |
 | `eta_stats.json` | 시간 예측이 학습한 내용 |
+| `window_python.json`, `window_flutter.json` | 창이 지난번에 있던 곳(모니터, 위치, 크기, 최대화/전체 화면) |
 | `first_seen.json` | 게임이 처음 나타난 시점(환불 보호) |
 | `own_prices.json` | 직접 정한 가격(시간당 가격 목표) |
 | `free_watch.json`, `wishlist_alerts.json` | 감시자와 할인 알림 기록 |

@@ -4,6 +4,15 @@
 
 Ambos programas comparten un mismo número de versión y se publican juntos. Una versión que falta aquí no contiene cambios en este programa.
 
+## [3.5.5] – 2026-12-20
+
+### Añadido – Seguir junto al reloj + memoria de la ventana
+- **Qué hace la X:** *Ajustes → Extras → Botón X de la ventana*: preguntar siempre, seguir junto al reloj o salir. La pregunta tiene *Recordar mi elección*.
+- **Icono junto al reloj (área de notificación):** clic izquierdo = pequeño resumen con los colores de la app (Tiempo de juego, Logros, Free Packages con estado, barra de progreso, cifras y tiempo restante), doble clic = abrir ventana, clic derecho = menú con el estado, *Abrir ventana*, iniciar/detener Tiempo de juego y Logros, *Salir*. La información sobre herramientas muestra un resumen. Opcional: el botón Minimizar también la oculta allí. Habla directamente con Windows, sin paquetes extra.
+- **Memoria de la ventana:** monitor, posición, tamaño y maximizada/pantalla completa (**F11**) vuelven en el próximo inicio. Si ese monitor ya no está, se abre en el monitor principal en lugar de fuera de la pantalla.
+- **Inicio automático *minimizado*** va junto al reloj cuando se usa el icono.
+- **Pruebas:** +19 (`tests/test_window_tray.py`)
+
 ## [3.5.4] – 2026-12-20
 
 ### Corregido – *Conectar Claude Desktop* con versiones nuevas de Claude Desktop

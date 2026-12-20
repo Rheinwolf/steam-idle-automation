@@ -13,6 +13,7 @@
 | `claimed_free.json` | الحزم المجانية المستلمة والمتخطّاة، عدّاد التفعيلات |
 | `free_cache.json` و`appdetails_cache.json` و`license_kinds_cache.json` و`store_tags_cache.json` و`prices_cache.json` | ذاكرات مؤقتة لبيانات متجر Steam؛ يُحفظ `free_cache.json` و`appdetails_cache.json` بشكل مقروء، إدخال واحد في كل سطر (3.3.8) |
 | `eta_stats.json` | ما تعلّمه تقدير الوقت |
+| `window_python.json`، `window_flutter.json` | أين كانت النافذة آخر مرة (الشاشة، الموضع، الحجم، مكبّرة/ملء الشاشة) |
 | `first_seen.json` | متى ظهرت اللعبة أول مرة (حماية الاسترداد) |
 | `own_prices.json` | أسعارك الخاصة (هدف سعر الساعة) |
 | `free_watch.json` و`wishlist_alerts.json` | ذاكرة المراقب وتنبيه التخفيضات |
