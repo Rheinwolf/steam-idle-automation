@@ -4,6 +4,13 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [3.5.8] – 2026-12-20
+
+### Eklendi – Her sürümün bir paketi var
+- **Her sürüm için paket:** *Record a deployment* iş akışı artık sürümün ghcr.io üzerinde paketi olup olmadığını da kontrol ediyor. Eksikse, o sürümün etiketinden bir kez oluşturup yayımlıyor. Yalnızca 0.1.1 eksikti; diğer tüm sürümlerin zaten bir paketi vardı.
+- **Her sürüm için dağıtım:** 0.1.1'den 3.5.7'ye kadar 111 sürümün tamamı artık sürüm sayfasına bağlantı veren GitHub dağıtımları olarak kayıtlı.
+- **Tests:** +1 (`tests/test_release_workflow.py`)
+
 ## [3.5.7] – 2026-12-20
 
 ### Eklendi – Tam yol haritası, her sürüm bir dağıtım olur

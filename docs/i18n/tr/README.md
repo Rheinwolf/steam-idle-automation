@@ -218,6 +218,7 @@ Program **MCP** (Model Context Protocol) konuşur; Claude, ChatGPT/Codex, Gemini
 | 3.5.5 | Saatin yanında çalışmaya devam eder (özet içeren tepsi simgesi), pencereyi hatırlar | ✅ |
 | 3.5.6 | Steam profili kontrolü ayarlarda açıklanır ve yeniden başlatılabilir; profil sayısı düzeltildi | ✅ |
 | 3.5.7 | Yol haritası yeniden tam, her sürüm bir GitHub dağıtımı olur | ✅ |
+| 3.5.8 | Her sürüm kendi paketini de alır; eski sürümler dağıtım olarak kaydedildi | ✅ |
 
 ## Topluluk
 

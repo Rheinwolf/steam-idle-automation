@@ -218,6 +218,7 @@ Le programme parle **MCP** (Model Context Protocol), le standard ouvert que comp
 | 3.5.5 | Continue de tourner près de l'horloge (icône avec aperçu), mémorise la fenêtre | ✅ |
 | 3.5.6 | Vérification du profil Steam expliquée dans les réglages et relançable ; chiffre du profil corrigé | ✅ |
 | 3.5.7 | Feuille de route de nouveau complète, chaque version devient un déploiement GitHub | ✅ |
+| 3.5.8 | Chaque version reçoit aussi son package ; anciennes versions enregistrées comme déploiements | ✅ |
 
 ## Communauté
 

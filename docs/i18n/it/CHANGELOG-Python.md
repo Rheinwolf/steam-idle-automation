@@ -4,6 +4,13 @@
 
 Entrambi i programmi condividono lo stesso numero di versione e vengono pubblicati insieme. Una versione assente qui non contiene modifiche a questo programma.
 
+## [3.5.8] – 2026-12-20
+
+### Aggiunto – Ogni rilascio ha un pacchetto
+- **Pacchetti per ogni rilascio:** il workflow *Record a deployment* ora controlla anche che la versione abbia il suo pacchetto su ghcr.io. Se manca, lo crea una volta dal tag di quella versione e lo pubblica. Mancava solo quello della 0.1.1; tutti gli altri rilasci ne avevano già uno.
+- **Deployment per ogni rilascio:** tutti i 111 rilasci, da 0.1.1 a 3.5.7, sono ora registrati come deployment GitHub con un link alla loro pagina di rilascio.
+- **Tests:** +1 (`tests/test_release_workflow.py`)
+
 ## [3.5.7] – 2026-12-20
 
 ### Aggiunto – Roadmap completa, ogni rilascio diventa un deployment
