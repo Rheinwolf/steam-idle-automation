@@ -349,6 +349,18 @@ class WindowsBackend extends SetupBackend {
                   last = f;
                   phase = Phase.copy;
                 } else if (phase == Phase.copy && (entry == 'icon' || raw.contains('Saving uninstall information'))) {
+                  // a small program is copied faster than one poll: show its files first
+                  final total = app.expectedFiles;
+                  ctl.add(
+                    InstallEvent(
+                      Phase.copy,
+                      progress: total > 0 ? (files / total).clamp(0.0, 1.0) : null,
+                      file: last == null ? null : shortPath(last),
+                      files: files,
+                      logPath: log.path,
+                    ),
+                  );
+                  last = null;
                   phase = Phase.register;
                 }
               }
