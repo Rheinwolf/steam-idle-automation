@@ -220,6 +220,7 @@ Program mówi **MCP** (Model Context Protocol) – otwartym standardem, który r
 | 1.1.4 | Mapa drogowa znowu kompletna, każde wydanie staje się wdrożeniem na GitHubie | ✅ |
 | 1.1.5 | .exe dla Windows z własnym bootloaderem i szczegółami pliku (wydawca Rheinwolf), mniej fałszywych alarmów Defendera | ✅ |
 | 1.1.6 | Każde wydanie dostaje też swój pakiet; stare wydania zapisane jako wdrożenia | ✅ |
+| 1.1.7 | Każdy plik JSON czytelny i posortowany A–Z / 0–∞, nowe wpisy na swoim miejscu | ✅ |
 
 ## Społeczność
 

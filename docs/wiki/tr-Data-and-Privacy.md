@@ -23,6 +23,10 @@ Varsayılan olarak **`Belgeler/Steam Idle Automation`** içinde – iki program 
 | `savegames/`, `collections_backup/` | yedekler |
 | `location.json` (kullanıcı başına) | hangi veri klasörünün etkin olduğu |
 
+## Okunabilir, sıralı dosyalar (1.1.7)
+
+Tüm JSON dosyaları okunabilir biçimde, satır başına bir girdiyle ve A'dan Z'ye, 0'dan sonsuza sıralı kaydedilir (AppID'ler değere göre: 9, 10, 100). Yeni bir girdi, örneğin yeni kontrol edilen bir oyun, sona değil yerine yerleşir. Sırası önemli olan listeler (koleksiyon kuralları, arama sonuçları, zaman çizelgeleri) sıralarını korur. Günlük dosyası değiştirilmez.
+
 ## Güvenli kaydetme ve kurtarma (1.0.2)
 
 - Her dosya önce benzersiz adlı geçici bir dosyaya yazılır, kontrol edilir ve ancak ondan sonra değiştirilir. Çökme, elektrik kesintisi veya dolu disk önceki sürüme dokunmaz.

@@ -220,6 +220,7 @@ Het programma spreekt **MCP** (Model Context Protocol), de open standaard die Cl
 | 1.1.4 | Roadmap weer volledig, elke release wordt een GitHub-deployment | ✅ |
 | 1.1.5 | Windows-.exe met eigen bootloader en bestandsdetails (uitgever Rheinwolf), minder vals alarm van Defender | ✅ |
 | 1.1.6 | Elke release krijgt ook zijn package; oude releases vastgelegd als deployments | ✅ |
+| 1.1.7 | Elk JSON-bestand leesbaar en gesorteerd A–Z / 0–∞, nieuwe items op hun plek | ✅ |
 
 ## Community
 

@@ -27,7 +27,6 @@ from pathlib import Path
 from typing import Any, Callable, Optional
 
 from . import safe_store
-from .readable_json import dumps_readable
 from .debug_log import dlog_debug
 
 USERDATA_URL = "https://store.steampowered.com/dynamicstore/userdata/"
@@ -241,7 +240,7 @@ class AppDetailsCache:
                          for k, v in self._items.items()}}
         try:
             self.path.parent.mkdir(parents=True, exist_ok=True)
-            safe_store.atomic_write_json(self.path, data, text=dumps_readable(data), keep_backup=False)
+            safe_store.atomic_write_json(self.path, data, keep_backup=False)
             self._dirty = False
         except OSError:
             pass  # cache only: stays dirty and is written again on the next save (error is logged)

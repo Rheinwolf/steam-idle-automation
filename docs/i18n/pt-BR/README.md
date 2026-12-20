@@ -220,6 +220,7 @@ O programa fala **MCP** (Model Context Protocol), o padrão aberto que Claude, C
 | 1.1.4 | Roadmap completo de novo, cada versão vira um deployment no GitHub | ✅ |
 | 1.1.5 | .exe do Windows com bootloader próprio e detalhes do arquivo (editor Rheinwolf), menos alarmes falsos do Defender | ✅ |
 | 1.1.6 | Cada versão também ganha seu pacote; versões antigas registradas como deployments | ✅ |
+| 1.1.7 | Todo arquivo JSON legível e ordenado A–Z / 0–∞, novas entradas no seu lugar | ✅ |
 
 ## Comunidade
 

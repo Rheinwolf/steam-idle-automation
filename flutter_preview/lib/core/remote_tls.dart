@@ -5,6 +5,7 @@ import 'package:basic_utils/basic_utils.dart' show CryptoUtils;
 import 'package:pointycastle/export.dart' show ECPrivateKey, ECPublicKey;
 import 'package:pointycastle/asn1.dart';
 import 'package:crypto/crypto.dart';
+import 'readable_json.dart';
 import 'safe_store.dart';
 
 /// Encryption for the phone remote: a self-made TLS certificate and its
@@ -185,7 +186,7 @@ class RemoteCertStore {
     // Atomic: a crash never leaves half a certificate behind.
     SafeStore.atomicWriteTextSync(certFile.path, RemoteTls.pem('CERTIFICATE', der), validateJson: false);
     final fp = RemoteTls.fingerprint(der);
-    SafeStore.atomicWriteTextSync(metaFile.path, jsonEncode({'created': t.millisecondsSinceEpoch / 1000.0, 'fingerprint': fp}));
+    SafeStore.atomicWriteTextSync(metaFile.path, readableJson({'created': t.millisecondsSinceEpoch / 1000.0, 'fingerprint': fp}));
     return RemoteCertInfo(certFile, keyFile, fp, t, renewed: true);
   }
 

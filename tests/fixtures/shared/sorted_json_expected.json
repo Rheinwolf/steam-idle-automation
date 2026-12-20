@@ -1,0 +1,27 @@
+{
+  "alpha": [3, 1, 2],
+  "apps": {
+    "9": {"checked_at": 0.5, "status": "full"},
+    "10": {"checked_at": 1.25, "status": "none"},
+    "100": {"checked_at": 4.0, "status": "none"},
+    "730": {"checked_at": 3.5, "status": "full"},
+    "1691280": {"checked_at": 2.0, "status": "full"}
+  },
+  "collections_rules": ["tag", "playtime"],
+  "empty": {},
+  "file02": 1,
+  "file2": 2,
+  "file10": 10,
+  "items": [
+    [20, null, "B"],
+    [10, 1, "A"]
+  ],
+  "skipped": {
+    "App:20": {"appid": 20, "name": "Alpha", "reason": "x"},
+    "app:372000": {"appid": 372000, "name": "Äpfel", "reason": "paid"},
+    "app:1691280": {"appid": 1691280, "name": "Zeta", "reason": "base_game"},
+    "sub:5": {"appid": null, "name": "beta", "reason": "region"}
+  },
+  "version": 2,
+  "Zebra": true
+}

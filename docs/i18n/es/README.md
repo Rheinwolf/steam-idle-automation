@@ -220,6 +220,7 @@ El programa habla **MCP** (Model Context Protocol), el estándar abierto que ent
 | 1.1.4 | Hoja de ruta completa otra vez, cada versión se convierte en un despliegue de GitHub | ✅ |
 | 1.1.5 | .exe de Windows con bootloader propio y detalles de archivo (editor Rheinwolf), menos falsas alarmas de Defender | ✅ |
 | 1.1.6 | Cada versión recibe también su paquete; versiones antiguas registradas como despliegues | ✅ |
+| 1.1.7 | Cada archivo JSON legible y ordenado A–Z / 0–∞, las nuevas entradas van a su sitio | ✅ |
 
 ## Comunidad
 

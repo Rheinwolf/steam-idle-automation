@@ -301,7 +301,7 @@ def save_eta_stats(stats: EtaStats, path: Path) -> None:
         ],
         "activity": {str(h): round(v, 1) for h, v in sorted(stats.activity.items())},
     })
-    safe_store.atomic_write_json(path, payload, text=json.dumps(payload, indent=2) + "\n")
+    safe_store.atomic_write_json(path, payload)
 
 
 # -- daily rhythm & calendar --------------------------------------------------
