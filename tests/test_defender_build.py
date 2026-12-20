@@ -58,7 +58,7 @@ class VersionInfoTests(unittest.TestCase):
 
     def test_windows_builds_pass_a_version_file(self):
         src = (ROOT / "packaging" / "build.py").read_text(encoding="utf-8")
-        self.assertEqual(src.count("*_version_file_args("), 2)  # portable + onedir (Setup)
+        self.assertEqual(src.count("*_version_file_args("), 3)  # portable + onedir (Setup) + x64 helper
 
 
 class VersionFilePathTests(unittest.TestCase):
@@ -88,7 +88,7 @@ class WorkflowTests(unittest.TestCase):
         return (ROOT / ".github" / "workflows" / name).read_text(encoding="utf-8")
 
     def test_windows_builds_compile_their_own_bootloader(self):
-        for name, expected in (("release.yml", 2), ("installer-check.yml", 1)):
+        for name, expected in (("release.yml", 4), ("installer-check.yml", 1)):  # +2 ARM64 jobs (v3.6.1)
             text = self._yml(name)
             self.assertEqual(text.count('PYINSTALLER_COMPILE_BOOTLOADER = "1"'), expected, name)
             self.assertEqual(text.count("--no-binary pyinstaller"), expected, name)

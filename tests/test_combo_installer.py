@@ -115,7 +115,9 @@ class SetupSmartsTest(unittest.TestCase):
         self.assertIn("<event('InitializeSetup')>", self.combo)
 
     def test_close_lists_cover_gui_and_workers(self):
-        self.assertEqual(define(self.py, "CloseExes"), define(self.py, "AppExeName"))
+        py = define(self.py, "CloseExes").split(",")
+        self.assertEqual(py[0], define(self.py, "AppExeName"))
+        self.assertIn("steam_worker_x64.exe", py)  # x64 Steam helper of the ARM64 build (v3.6.1)
         fl = define(self.fl, "CloseExes").split(",")
         self.assertEqual(fl[0], define(self.fl, "AppExeName"))
         self.assertIn("steam_worker.exe", fl)

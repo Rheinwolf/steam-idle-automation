@@ -31,11 +31,8 @@
 #define AppExeName "SteamIdleAutomation.exe"
 #define AppPublisher "Rheinwolf"
 ; Closed before an update when they run from the installed folder (close_running.isi).
-#ifdef Arm64
-  #define CloseExes "SteamIdleAutomation.exe,steam_worker_x64.exe"
-#else
-  #define CloseExes "SteamIdleAutomation.exe"
-#endif
+; steam_worker_x64.exe only exists in the Windows ARM64 build (x64 Steam helper).
+#define CloseExes "SteamIdleAutomation.exe,steam_worker_x64.exe"
 #define UninstallKey "{3B6F0C52-9D7E-4A61-B8F4-5C2E7A9D1E42}_is1"
 #define AppURL "https://github.com/Rheinwolf/steam-idle-automation"
 
