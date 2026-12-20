@@ -9541,7 +9541,8 @@ class App:
         old_pid, replaced = self_update.parse_after_update(sys.argv[1:])
         if old_pid is None:
             return
-        if replaced is not None and self_update.is_old_onefile(replaced):
+        replaced = self_update.old_onefile_beside(replaced, sys.executable) if replaced is not None else None
+        if replaced is not None:
             self._remember_old_onefile(replaced)
             self._sweep_old_onefiles()
             if self.settings.autostart and autostart.is_enabled():
@@ -9602,8 +9603,8 @@ class App:
             return
         left = []
         for raw in paths:
-            path = Path(str(raw))
-            if not self_update.is_old_onefile(path) or not path.exists():
+            path = self_update.old_onefile_beside(str(raw), sys.executable)
+            if path is None or not path.exists():
                 continue
             try:
                 path.unlink()

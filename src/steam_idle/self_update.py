@@ -284,3 +284,17 @@ def is_old_onefile(path: Path) -> bool:
     """Only an old Portable of this program may be deleted after the update."""
     name = path.name.lower()
     return path.suffix.lower() == ".exe" and name.startswith("steamidleautomation") and "portable" in name
+
+
+def old_onefile_beside(path: str | os.PathLike, exe: str | os.PathLike) -> Optional[Path]:
+    """The old Portable, but only when it sits right next to this program's folder.
+
+    After the first update the program runs from ``<dir>/Steam Idle Automation (Python)/``
+    and the old Portable is ``<dir>/SteamIdleAutomation-…-Portable.exe``; any other
+    path (from the command line or the leftover list) is never deleted.
+    """
+    root = os.path.realpath(os.path.dirname(os.path.dirname(os.path.realpath(os.fspath(exe)))))
+    real = os.path.realpath(os.fspath(path))
+    if not real.startswith(root + os.sep) or os.path.dirname(real) != root:
+        return None
+    return Path(real) if is_old_onefile(Path(real)) else None

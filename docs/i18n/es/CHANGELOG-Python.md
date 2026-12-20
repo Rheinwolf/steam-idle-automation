@@ -7,7 +7,7 @@ Ambos programas comparten un mismo número de versión y se publican juntos. Una
 ## [3.6.8] – 2026-12-20
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).
-- **Pruebas:** +17 (`tests/test_self_update.py`)
+- **Pruebas:** +18 (`tests/test_self_update.py`)
 
 ## [3.6.5] – 2026-12-20
 

@@ -192,6 +192,19 @@ class SelfUpdateFileTests(unittest.TestCase):
         self.assertEqual((folder / "b.dll").read_text(), "old")
         self.assertFalse(any(self_update.OLD_SUFFIX in p.name for p in folder.rglob("*")))
 
+    def test_old_portable_is_only_deleted_next_to_the_new_folder(self):
+        base = self.tmp / "games"
+        folder = base / self_update.FOLDER_NAME
+        folder.mkdir(parents=True)
+        exe = folder / self_update.APP_EXE_NAME
+        exe.write_text("x")
+        old = base / "SteamIdleAutomation-v3.6.7-Python-Tkinter-Portable.exe"
+        old.write_text("x")
+        self.assertEqual(self_update.old_onefile_beside(old, exe), Path(os.path.realpath(old)))
+        elsewhere = self.tmp / "SteamIdleAutomation-v3.6.7-Python-Tkinter-Portable.exe"
+        self.assertIsNone(self_update.old_onefile_beside(elsewhere, exe))
+        self.assertIsNone(self_update.old_onefile_beside(base / "notes.exe", exe))
+
     def test_restart_arguments_and_old_portable_check(self):
         cmd = self_update.restart_command(Path("C:/x/SteamIdleAutomation.exe"), 99, Path("C:/x/old.exe"))
         self.assertEqual(self_update.parse_after_update(cmd[1:]), (99, Path("C:/x/old.exe")))

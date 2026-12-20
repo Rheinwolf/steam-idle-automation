@@ -7,7 +7,7 @@ Beide programma's delen één versienummer en verschijnen in dezelfde release. E
 ## [3.6.8] – 2026-12-20
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
-- **Tests:** +17 (`tests/test_self_update.py`)
+- **Tests:** +18 (`tests/test_self_update.py`)
 
 ## [3.6.5] – 2026-12-20
 
