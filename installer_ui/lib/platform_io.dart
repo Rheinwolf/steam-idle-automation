@@ -84,9 +84,7 @@ Future<SetupBackend> createBackend(List<String> args) async {
         'sample': sample,
         'exitCode': exitCode,
         'logBytes': logFile.existsSync() ? logFile.lengthSync() : -1,
-        'logHead': logFile.existsSync()
-            ? logFile.readAsBytesSync().take(400).map((b) => b.toRadixString(16).padLeft(2, '0')).join()
-            : '',
+        'logText': logFile.existsSync() ? utf8.decode(logFile.readAsBytesSync(), allowMalformed: true) : '',
       };
     }
     File('${info.payload}\\selftest.json').writeAsStringSync(

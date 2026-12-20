@@ -343,6 +343,8 @@ jobs:
           # file list saw the copied files (Tobias: "die kopiert Anzeige funktioniert nicht").
           $i = $j.install
           if (-not $i) { throw "no install run in the self-test" }
+          Write-Host "---- Inno log of the Python update ----"
+          Write-Host $i.logText
           if ($i.exitCode -ne 0) { throw "Python update from the Setup window failed (exit $($i.exitCode))" }
           if ($i.eventsWithFile -lt 1 -or $i.files -lt 1) { throw "the live file list saw no copied files" }
           if (-not ($i.phases -contains "copy")) { throw "the copy phase was never shown" }
