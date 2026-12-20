@@ -240,7 +240,10 @@ class StartOver(unittest.TestCase):
             with tempfile.TemporaryDirectory() as tmp:
                 cfg.set_data_dir(Path(tmp))
                 save_settings(Settings(debug_log_level="off", steam_path="__nonexistent__"), cfg.CONFIG_FILE)
-                cache_file = cfg.CACHE_DIR / "profile_features_cache.json"   # v3.6.2: own cache folder
+                # v3.6.2: own cache folder. The path is built from the temporary folder (not from
+                # the environment the app read at import time) and checked against the app's.
+                cache_file = Path(tmp) / cfg.CACHE_SUBDIR / "profile_features_cache.json"
+                self.assertEqual(cfg.CACHE_DIR / "profile_features_cache.json", cache_file)
                 old = pf.ProfileFeaturesCache(cache_file)
                 old.put(1, pf.FULL)
                 old.put(2, pf.LIMITED)
