@@ -16,6 +16,7 @@ Steam Idle Automation besteht aus zwei eigenständigen Programmen. Jedes hat sei
 - **macOS (Apple Silicon):** `…-macOS-Setup.dmg` enthält beide Apps – zieh die gewünschte(n) nach *Programme*. Eine dort ersetzte App ist das Update.
 - **Release-Seite:** Windows-Setup, Linux-Setups, macOS-Setup, die Handy-Apps, `…-All-Files.zip` (alle Einzeldateien mit `SHA256SUMS.txt`) und die vier `…-Update.zip` für den eingebauten Updater.
 - **Behoben:** Das Release 3.6.8 konnte seine `…-All-Files.zip` nicht hochladen (dem Pack-Schritt fehlte das Repository); sie wird nachträglich gepackt, und jedes Release macht das jetzt zuverlässig.
+- **Windows-Setup:** eine einzige Admin-Abfrage für alle Programme, die für alle Benutzer installiert sind (vorher eine pro Programm), Sprachwahl Deutsch / English auf der Startseite (Windows-Sprache vorgewählt, sonst Englisch), ein Desktop-Verknüpfungs-Schalter je Programm, der anzeigt, ob die Verknüpfung erhalten bleibt, entfernt oder angelegt wird oder keine da ist, und eine robustere Live-Dateiliste.
 
 ## [3.6.8] – 2026-12-20
 

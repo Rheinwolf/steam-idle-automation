@@ -16,6 +16,7 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - **macOS (Apple Silicon):** `…-macOS-Setup.dmg` iki uygulamayı da içerir – istediğinizi *Uygulamalar*'a sürükleyin. Oradaki uygulamayı değiştirmek güncellemedir.
 - **Sürüm sayfası:** Windows Setup, Linux Setup'ları, macOS Setup, telefon uygulamaları, `…-All-Files.zip` (`SHA256SUMS.txt` ile tüm tekil dosyalar) ve yerleşik güncelleyici için dört `…-Update.zip`.
 - **Düzeltildi:** 3.6.8 sürümü `…-All-Files.zip` dosyasını yükleyemedi (paketleme adımı depoyu bilmiyordu); sonradan paketlenir ve artık her sürüm bunu güvenilir şekilde yapar.
+- **Windows Setup:** tüm kullanıcılar için kurulu tüm programlar için tek bir yönetici sorusu (önceden program başına bir tane), karşılama sayfasında Deutsch / English dil seçimi (Windows dili önceden seçili, değilse İngilizce), kısayolun kalacağını, kaldırılacağını, oluşturulacağını ya da hiç olmadığını gösteren program başına masaüstü kısayolu anahtarı ve daha sağlam canlı dosya listesi.
 
 ## [3.6.8] – 2026-12-20
 

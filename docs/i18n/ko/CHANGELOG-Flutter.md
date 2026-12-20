@@ -10,7 +10,7 @@
 - Flutter 프로그램이 이제 **Linux**(x86_64, ARM64)와 **macOS**(Apple Silicon)에서도 실행됩니다. 그곳에서 Steam을 찾고(Linux는 Flatpak과 Snap 포함, macOS는 *Application Support*), 해당 시스템의 `libsteam_api` / `steamclient`를 불러오며, Steam 워커를 시작하고, 로그인용으로 Chrome, Edge, Brave 또는 Chromium을 열고, 로그인할 때 자동으로 시작할 수 있습니다(macOS LaunchAgent, Linux 자동 시작).
 - 새 개별 파일: `…-Flutter-Dart-linux-<arch>.tar.gz`(`install.sh` 포함)와 `…-Flutter-Dart-macos-arm64-Portable.zip`(`…-All-Files.zip` 안).
 - 여전히 Windows 전용: 트레이 아이콘과 내장 업데이터(Linux와 macOS에서는 새 Setup으로 업데이트하세요).
-- **테스트:** +8 (`test/desktop_platforms_test.dart`)
+- **테스트:** +8 (`test/desktop_platforms_test.dart`), +4 (`installer_ui/test/setup_test.dart`)
 
 ## [3.6.8] – 2026-12-20
 
