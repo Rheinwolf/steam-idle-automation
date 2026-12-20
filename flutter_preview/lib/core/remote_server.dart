@@ -16,8 +16,40 @@ const List<String> kRemoteCapabilities = [
   'status', 'games', 'log', 'events',
   'action:playtime_start', 'action:playtime_stop', 'action:achievements_start', 'action:achievements_stop',
   'action:free_start', 'action:free_stop', 'action:library_reload', 'action:set_playtime_slots',
-  'action:game_toggle',
+  'action:game_toggle', 'otp', 'discover',
 ];
+
+/// v3.6.5: the phone app broadcasts this on UDP (same port as the web server) to find
+/// its PC at a new address. Same rules as `remote_server.py`.
+const String kDiscoverMagic = 'SIA-DISCOVER/1';
+const int kDiscoverMinBytes = 64; // a request must be at least as big as the answer
+const int kDiscoverMaxPerSecond = 5;
+
+/// Percent-encodes everything but `A-Z a-z 0-9 - _ . ~` (same as Python's `quote(…, safe='')`):
+/// an own password for the one-time codes may hold `&`, `=`, `#` … (v3.6.5).
+String remoteQueryEscape(String s) {
+  final out = StringBuffer();
+  for (final b in utf8.encode(s)) {
+    final c = String.fromCharCode(b);
+    if (RegExp(r'[A-Za-z0-9\-_.~]').hasMatch(c)) {
+      out.write(c);
+    } else {
+      out.write('%${b.toRadixString(16).toUpperCase().padLeft(2, '0')}');
+    }
+  }
+  return out.toString();
+}
+
+/// Answer to a discovery broadcast: only the port and a secret-derived ID, `null` = ignore.
+List<int>? remoteDiscoverAnswer(List<int> request, int port, String pairSecret, bool tls) {
+  if (pairSecret.isEmpty || request.length < kDiscoverMinBytes) return null;
+  final magic = ascii.encode(kDiscoverMagic);
+  for (var i = 0; i < magic.length; i++) {
+    if (request[i] != magic[i]) return null;
+  }
+  final body = utf8.encode(jsonEncode({'sia': 1, 'port': port, 'id': RemoteTls.pcId(pairSecret), 'tls': tls}));
+  return body.length <= request.length ? body : null;
+}
 
 /// Unauthenticated hello: lets a client recognise the PC before pairing.
 Map<String, dynamic> remotePingInfo(String appKind, String version, {bool tls = false}) => {
@@ -27,6 +59,7 @@ Map<String, dynamic> remotePingInfo(String appKind, String version, {bool tls = 
       'name': Platform.localHostname,
       'tls': tls,
       'capabilities': [...kRemoteCapabilities, if (tls) 'tls'],
+      'time': DateTime.now().millisecondsSinceEpoch ~/ 1000, // lets the phone correct its clock
     };
 
 /// Turns successive status snapshots into events (run started/finished/stopped,
@@ -143,7 +176,8 @@ class RemoteToken {
 /// Tiny HTTP server for the phone remote: serves the web page and a JSON API.
 ///
 /// Listens on every network interface (home Wi-Fi and Tailscale). Every API
-/// call needs the pairing code as `Authorization: Bearer <code>`; after
+/// call needs the pairing code as `Authorization: Bearer <code>` or (v3.6.5) a
+/// one-time code from the pairing secret as `Authorization: SIA-OTP <code>`; after
 /// [maxFailures] wrong codes an address is locked out for [lockout].
 class RemoteServer {
   RemoteServer({
@@ -161,6 +195,7 @@ class RemoteServer {
   final Duration lockout;
 
   HttpServer? _server;
+  RawDatagramSocket? _discover;
   Timer? _watch;
   final RemoteEventFeed feed = RemoteEventFeed();
   String _token = '';
@@ -222,6 +257,7 @@ class RemoteServer {
     server.autoCompress = true;
     _server = server;
     server.listen((req) => unawaited(_handle(req)), onError: (_) {});
+    await _startDiscovery(addr, server.port);
     _watch = Timer.periodic(const Duration(seconds: 5), (_) {
       try {
         feed.observe(bridge.remoteStatus());
@@ -238,7 +274,34 @@ class RemoteServer {
 
   DateTime? _lastWatchError;
 
+  /// Answers the phone's broadcast on UDP [port]; failing to bind is not an error
+  /// (the phone then cannot find a moved PC by itself).
+  Future<void> _startDiscovery(InternetAddress addr, int port) async {
+    try {
+      final sock = await RawDatagramSocket.bind(addr, port, reuseAddress: false);
+      var window = 0, count = 0;
+      sock.listen((event) {
+        if (event != RawSocketEvent.read) return;
+        final dg = sock.receive();
+        if (dg == null) return;
+        final now = DateTime.now().millisecondsSinceEpoch ~/ 1000;
+        if (now != window) {
+          window = now;
+          count = 0;
+        }
+        if (++count > kDiscoverMaxPerSecond) return;
+        final answer = remoteDiscoverAnswer(dg.data, this.port, _pairSecret, encrypted);
+        if (answer != null) sock.send(answer, dg.address, dg.port);
+      }, onError: (_) {});
+      _discover = sock;
+    } catch (_) {
+      _discover = null;
+    }
+  }
+
   Future<void> stop() async {
+    _discover?.close();
+    _discover = null;
     _watch?.cancel();
     _watch = null;
     final s = _server;
@@ -352,8 +415,14 @@ class RemoteServer {
       _failures.remove(ip);
     }
     final auth = req.headers.value(HttpHeaders.authorizationHeader) ?? '';
-    final given = auth.toLowerCase().startsWith('bearer ') ? auth.substring(7) : '';
-    if (!RemoteToken.matches(given, _token)) {
+    final low = auth.toLowerCase();
+    final bool ok;
+    if (low.startsWith('sia-otp ')) {
+      ok = RemoteTls.otpMatches(auth.substring(8), _pairSecret);
+    } else {
+      ok = RemoteToken.matches(low.startsWith('bearer ') ? auth.substring(7) : '', _token);
+    }
+    if (!ok) {
       final n = (_failures[ip] ?? 0) + 1;
       _failures[ip] = n;
       if (n >= maxFailures) _lockedUntil[ip] = DateTime.now().add(lockout);
@@ -364,7 +433,8 @@ class RemoteServer {
       while (_lockedUntil.length > maxTrackedAddresses) {
         _lockedUntil.remove(_lockedUntil.keys.first);
       }
-      _json(res, 401, {'error': 'wrong code'});
+      // Server time: a phone whose clock is off can correct its one-time codes.
+      _json(res, 401, {'error': 'wrong code', 'time': DateTime.now().millisecondsSinceEpoch ~/ 1000, 'otp': _pairSecret.isNotEmpty});
       return;
     }
     _failures.remove(ip);
@@ -442,7 +512,7 @@ class RemoteAddress {
     final params = <String>[
       if (token.isNotEmpty) 't=${RemoteToken.normalize(token)}',
       if (fingerprint.isNotEmpty) 'fp=${RemoteTls.fingerprintB64(fingerprint)}',
-      if (fingerprint.isNotEmpty && secret.isNotEmpty) 's=$secret',
+      if (fingerprint.isNotEmpty && secret.isNotEmpty) 's=${remoteQueryEscape(secret)}',
     ];
     return '${fingerprint.isEmpty ? 'http' : 'https'}://$ip:$port/${params.isEmpty ? '' : '?${params.join('&')}'}';
   }

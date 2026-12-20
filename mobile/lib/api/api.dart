@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:crypto/crypto.dart';
-import 'package:steam_idle_preview/core/remote_server.dart' show kRemoteApiVersion;
+import 'package:steam_idle_preview/core/remote_server.dart' show kDiscoverMagic, kDiscoverMinBytes, kRemoteApiVersion;
 import 'package:steam_idle_preview/core/remote_tls.dart' show RemoteTls;
 
 import 'models.dart';
@@ -20,7 +20,13 @@ class OfflineError extends ApiError {
 }
 
 class AuthError extends ApiError {
-  const AuthError();
+  const AuthError([this.serverTime, this.otp = true]);
+
+  /// Unix time the PC sent with the refusal (v3.6.5+), lets the app correct its clock.
+  final int? serverTime;
+
+  /// False when the PC has no pairing secret (encryption off) and so takes no one-time codes.
+  final bool otp;
 }
 
 class LockedError extends ApiError {
@@ -53,17 +59,51 @@ class ServerError extends ApiError {
 /// new certificate, the client asks it for a proof (`GET /api/v1/cert`, an
 /// HMAC with the pairing [secret]); a valid proof replaces the pin
 /// ([onPinChanged]) and the call is repeated, otherwise [CertError].
+///
+/// v3.6.5: with a pairing [secret] every call carries a one-time code
+/// (`Authorization: SIA-OTP <code>`, TOTP) instead of the pairing code; an older
+/// PC that does not know it gets the pairing code. When the PC cannot be
+/// reached, the app looks for it on the home network ([discover]) and, if it
+/// answers at a new address, stores it ([onHostChanged]) and repeats the call.
 class Api {
-  Api(this.baseUrl, this.token, {this.fp = '', this.secret = '', this.onPinChanged});
-  Api.forPc(Pc pc, {void Function(String fp)? onPinChanged})
-      : this(pc.baseUrl, pc.token, fp: pc.fp, secret: pc.secret, onPinChanged: onPinChanged);
+  Api(this.baseUrl, this.token, {this.fp = '', this.secret = '', this.onPinChanged, this.onHostChanged, this.pcPort = 0});
+  Api.forPc(Pc pc, {void Function(String fp)? onPinChanged, void Function(String host)? onHostChanged})
+      : this(pc.baseUrl, pc.token,
+            fp: pc.fp, secret: pc.secret, onPinChanged: onPinChanged, onHostChanged: onHostChanged, pcPort: pc.port);
   Api.forTarget(PairTarget t)
       : this(Pc(id: '', host: t.host, port: t.port, token: t.token, fp: t.fp).baseUrl, t.token, fp: t.fp, secret: t.secret);
 
-  final String baseUrl, token;
+  String baseUrl;
+  final String token;
   String fp;
   final String secret;
   final void Function(String fp)? onPinChanged;
+  final void Function(String host)? onHostChanged;
+
+  /// Port of the PC, for finding it at a new address (0 = don't search).
+  final int pcPort;
+
+  /// Seconds the PC's clock is ahead of the phone's, per PC address (from a refusal).
+  static final Map<String, int> _clockOffset = {};
+
+  /// Addresses of PCs older than v3.6.5 (no one-time codes): they get the pairing code.
+  static final Set<String> _noOtp = {};
+
+  /// Last search per pairing secret, so an offline PC is not searched for on every call.
+  static final Map<String, DateTime> _lastSearch = {};
+  static const searchPause = Duration(seconds: 60);
+
+  /// Where [discover] sends its broadcast; tests point it at the loopback address.
+  static InternetAddress? discoverTarget;
+
+  bool get _useOtp => secret.isNotEmpty && !_noOtp.contains(baseUrl);
+
+  /// The `Authorization` header of the next call.
+  String authHeader() {
+    if (!_useOtp) return 'Bearer $token';
+    final now = DateTime.now().millisecondsSinceEpoch ~/ 1000 + (_clockOffset[baseUrl] ?? 0);
+    return 'SIA-OTP ${RemoteTls.otpCode(secret, atSeconds: now)}';
+  }
 
   /// Connects without a pin and reports the PC's certificate fingerprint – only
   /// for showing it to the user before pairing ("compare with the PC").
@@ -108,12 +148,83 @@ class Api {
 
   Future<Map<String, dynamic>> _call(String method, String path, {Map<String, Object>? body, bool auth = true}) async {
     try {
+      return await _callAuth(method, path, body: body, auth: auth);
+    } on OfflineError {
+      if (!await _findMovedPc()) rethrow;
+      return await _callAuth(method, path, body: body, auth: auth);
+    }
+  }
+
+  Future<Map<String, dynamic>> _callAuth(String method, String path, {Map<String, Object>? body, bool auth = true}) async {
+    try {
+      return await _callPinned(method, path, body: body, auth: auth);
+    } on AuthError catch (e) {
+      if (!auth || !_useOtp) rethrow;
+      final t = e.serverTime;
+      if (t == null || !e.otp) {
+        _noOtp.add(baseUrl); // PC before v3.6.5 or without encryption: use the pairing code
+      } else {
+        final offset = t - DateTime.now().millisecondsSinceEpoch ~/ 1000;
+        if ((offset - (_clockOffset[baseUrl] ?? 0)).abs() < 20) rethrow; // clock fine: really refused
+        _clockOffset[baseUrl] = offset;
+      }
+      return await _callPinned(method, path, body: body, auth: auth);
+    }
+  }
+
+  Future<Map<String, dynamic>> _callPinned(String method, String path, {Map<String, Object>? body, bool auth = true}) async {
+    try {
       return (await _once(method, path, body: body, auth: auth)).$1;
     } on CertError catch (e) {
       if (secret.isEmpty || !baseUrl.startsWith('https')) rethrow;
       fp = await _renewPin(e.seen);
       onPinChanged?.call(fp);
       return (await _once(method, path, body: body, auth: auth)).$1;
+    }
+  }
+
+  /// The PC did not answer: ask the home network whether it moved to a new address.
+  Future<bool> _findMovedPc() async {
+    if (secret.isEmpty || pcPort <= 0) return false;
+    final last = _lastSearch[secret];
+    if (last != null && DateTime.now().difference(last) < searchPause) return false;
+    _lastSearch[secret] = DateTime.now();
+    final host = await discover(secret, pcPort);
+    if (host == null) return false;
+    final uri = Uri.parse(baseUrl);
+    if (uri.host == host) return false;
+    baseUrl = uri.replace(host: host).toString().replaceAll(RegExp(r'/$'), '');
+    onHostChanged?.call(host);
+    return true;
+  }
+
+  /// UDP broadcast on [port]: the PC whose ID matches [secret] answers (`remote_server.py`,
+  /// `discover_answer`). Returns its address, `null` when none answered within [wait].
+  static Future<String?> discover(String secret, int port,
+      {Duration wait = const Duration(seconds: 2), InternetAddress? target}) async {
+    final id = RemoteTls.pcId(secret);
+    RawDatagramSocket? sock;
+    try {
+      sock = await RawDatagramSocket.bind(InternetAddress.anyIPv4, 0);
+      sock.broadcastEnabled = true;
+      final req = List<int>.filled(kDiscoverMinBytes, 0x20)..setAll(0, ascii.encode(kDiscoverMagic));
+      final found = Completer<String?>();
+      final s = sock;
+      s.listen((event) {
+        if (event != RawSocketEvent.read) return;
+        final dg = s.receive();
+        if (dg == null || found.isCompleted) return;
+        try {
+          final j = jsonDecode(utf8.decode(dg.data));
+          if (j is Map && j['sia'] == 1 && j['id'] == id) found.complete(dg.address.address);
+        } catch (_) {}
+      }, onError: (_) {});
+      s.send(req, target ?? discoverTarget ?? InternetAddress('255.255.255.255'), port);
+      return await found.future.timeout(wait, onTimeout: () => null);
+    } catch (_) {
+      return null;
+    } finally {
+      sock?.close();
     }
   }
 
@@ -148,7 +259,7 @@ class Api {
     try {
       final req = await client.openUrl(method, Uri.parse('$baseUrl/api/v1/$path'));
       req.headers.set(HttpHeaders.acceptHeader, 'application/json');
-      if (auth) req.headers.set(HttpHeaders.authorizationHeader, 'Bearer $token');
+      if (auth) req.headers.set(HttpHeaders.authorizationHeader, authHeader());
       if (body != null) {
         // The PC reads exactly Content-Length bytes (no chunked transfer), so set it.
         final bytes = utf8.encode(jsonEncode(body));
@@ -166,7 +277,7 @@ class Api {
         json = <String, dynamic>{};
       }
       final code = res.statusCode;
-      if (code == 401) throw const AuthError();
+      if (code == 401) throw AuthError(json['time'] is int ? json['time'] as int : null, json['otp'] != false);
       if (code == 429) throw const LockedError();
       final err = '${json['error'] ?? ''}';
       if (code >= 400) throw ServerError(code, err.isEmpty ? 'HTTP $code' : err);

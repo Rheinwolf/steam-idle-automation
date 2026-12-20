@@ -38,8 +38,26 @@ Przegląd z postępem i pozostałym czasem; start/stop Czasu gry, Osiągnięć i
 - **Nowy certyfikat:** nigdy / przy każdym starcie (domyślnie) / co X dni lub tygodni. Sparowane telefony przejmują go same.
 - Przeglądarka ostrzega raz na certyfikat (własnoręcznie podpisany) – to normalne.
 
+## Pozostaje sparowany (3.6.5)
+
+- Kod parowania, hasło parowania, klucz API Steam, klucz IsThereAnyDeal i klucz AI są zapisane **zaszyfrowane** w `config.json` (DPAPI Windows – tylko Twoje konto Windows na tym PC może je otworzyć). Jawne wartości ze starszych wersji są szyfrowane przy pierwszym uruchomieniu. Po ponownym uruchomieniu aplikacji lub PC telefon po prostu łączy się ponownie.
+- Aplikacja na telefon trzyma parowania w bezpiecznym magazynie telefonu (Keystore / Keychain).
+- **Nowy adres IP?** Aplikacja pyta w sieci domowej o swój PC (po identyfikatorze utworzonym z hasła parowania) i sama przejmuje nowy adres. iPhone: aplikacje instalowane przez sideloading mogą nie móc wysłać tego wyszukiwania – wpisz nowy adres raz.
+
+## Kody jednorazowe (3.6.5)
+
+- Aplikacja nie wysyła już stałego kodu, tylko **8-cyfrowy kod jednorazowy** (TOTP, RFC 6238, HMAC-SHA256), który zmienia się co 30 sekund i powstaje z hasła parowania. Przechwycony kod po pół minucie jest bezwartościowy.
+- Nowe parowanie dostaje losowe **hasło o długości 128 znaków**. *🔑 Hasło do kodów jednorazowych …* tworzy nowe lub przyjmuje Twoje (16–128 widocznych znaków). Zmiana rozłącza wszystkie telefony – zeskanuj kod QR ponownie.
+- Zegary telefonu i PC mogą się nieco różnić; aplikacja sama to koryguje. Strona w przeglądarce nadal używa kodu parowania.
+
+## Ustawienia aplikacji (3.6.5)
+
+Ikona zębatki w aplikacji: **Ekran startowy** – automatycznie (od razu do PC, gdy wyświetlany jest tylko jeden), zawsze przegląd, ostatnio otwarty PC lub stały PC. **Wyświetlane PC** – ukryj PC, których nie używasz; pozostają sparowane.
+
 ## W drodze
 
 Zainstaluj [Tailscale](https://tailscale.com/) na komputerze i telefonie i użyj adresu oznaczonego *Tailscale* (100.x.x.x). Nie otwieraj portu w routerze.
+
+**Proton VPN i podobne tu nie pomogą:** prowadzą telefon do internetu, a nie do Twoich urządzeń, a Android pozwala na jeden VPN naraz. Tailscale (darmowy do użytku prywatnego) łączy Twoje urządzenia bezpośrednio i szyfrowanie.
 
 Programiści: API jest opisane w [`docs/REMOTE_API.md`](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/REMOTE_API.md).

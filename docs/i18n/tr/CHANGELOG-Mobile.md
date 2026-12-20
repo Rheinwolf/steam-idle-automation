@@ -4,6 +4,13 @@
 
 Telefon uygulaması PC programlarıyla aynı sürüm numarasını taşır ve her sürüm için yeniden derlenir. Burada olmayan bir sürüm uygulamada değişiklik içermez.
 
+## [3.6.5] – 2026-12-20
+
+### Eklendi – Açılış ekranı, gizli PC'ler, tek kullanımlık kodlar
+- **Uygulama ayarları** (dişli): açılış ekranını seç – otomatik (yalnızca bir PC gösteriliyorsa doğrudan o PC), her zaman liste, en son kullanılan PC ya da sabit bir PC – ve PC'leri listeden gizle (eşleşmiş kalır, bildirim göndermeye devam eder).
+- **Tek kullanımlık kodlar** ve **PC'yi yeni adreste bulma** – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın. iPhone'da bunun için Apple'ın multicast izni gerekir; yandan yüklenen uygulamalar bu izni alamaz, orada yeni adresi gir.
+- **Testler:** +3 (`app_prefs_test.dart`), test PC'siyle +2 (`live_pc_test.dart`), toplam 30.
+
 ## [3.3.4] – 2026-12-19
 
 ### Eklendi – PC çevrimdışı olduğunda alarm

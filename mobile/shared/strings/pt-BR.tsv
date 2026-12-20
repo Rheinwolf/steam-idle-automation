@@ -109,3 +109,14 @@ minutes_n	%1$d min
 n_offline	Inacessível há %1$d minutos – o PC ainda está ligado?
 n_back	Acessível novamente
 n_channel_offline	Alarme de PC offline
+settings_title	Configurações do app
+start_title	Tela inicial
+start_hint	Com qual tela o app abre.
+start_auto	Automático – direto o PC quando só um é mostrado
+start_overview	Sempre a lista de PCs
+start_last	O último PC usado
+start_pc	Abrir %1$s direto
+shown_title	PCs na lista
+shown_hint	PCs ocultos continuam pareados e enviando notificações.
+hidden_show	Mostrar %1$d PCs ocultos
+hidden_hide	Ocultar de novo

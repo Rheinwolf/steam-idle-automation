@@ -5,7 +5,8 @@ Flutter/Dart edition, so one phone remote works with both programs. The API is
 documented in ``docs/REMOTE_API.md``.
 
 Security: every API call needs the 8-character pairing code (``Authorization:
-Bearer <code>``). After ``max_failures`` wrong codes an address is locked out
+Bearer <code>``) or, from v3.6.5, a one-time code made from the pairing secret
+(``Authorization: SIA-OTP <8 digits>``, TOTP/RFC 6238, see ``remote_tls``). After ``max_failures`` wrong codes an address is locked out
 for ``lockout_seconds``. With encryption on (the default) the server speaks
 HTTPS with a certificate the PC made itself (``remote_tls``); the phone pins its
 fingerprint from the QR code. Without it the server speaks plain HTTP.
@@ -24,7 +25,7 @@ import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any, Callable, Optional, Protocol
-from urllib.parse import parse_qs, urlsplit
+from urllib.parse import parse_qs, quote, urlsplit
 
 from . import remote_tls
 
@@ -35,10 +36,13 @@ CAPABILITIES = (
     "status", "games", "log", "events",
     "action:playtime_start", "action:playtime_stop", "action:achievements_start", "action:achievements_stop",
     "action:free_start", "action:free_stop", "action:library_reload", "action:set_playtime_slots",
-    "action:game_toggle",
+    "action:game_toggle", "otp", "discover",
 )
 EVENT_POLL_SECONDS = 5.0
 DEFAULT_PORT = 8765
+DISCOVER_MAGIC = b"SIA-DISCOVER/1"
+DISCOVER_MIN_BYTES = 64     # a request must be at least as big as the answer (no amplification)
+DISCOVER_MAX_PER_SECOND = 5
 MAX_TRACKED_ADDRESSES = 4096  # wrong-code bookkeeping is capped at this many addresses
 TOKEN_ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"  # no 0/O, 1/I/L
 LISTS = ("playtime", "achievements", "free")
@@ -129,7 +133,7 @@ def remote_url(ip: str, port: int, token: str = "", fingerprint: str = "", secre
     if fingerprint:
         params.append(f"fp={remote_tls.fingerprint_b64(fingerprint)}")
         if secret:
-            params.append(f"s={secret}")
+            params.append(f"s={quote(secret, safe='')}")  # own passwords may hold & = # …
     return f"{scheme}://{ip}:{port}/" + ("?" + "&".join(params) if params else "")
 
 
@@ -140,10 +144,83 @@ def page(rows: list[dict], offset: int, limit: int) -> dict:
 
 
 def ping_info(app_kind: str, version: str, tls: bool = False) -> dict:
-    """Unauthenticated hello: lets a client recognise the PC before pairing."""
+    """Unauthenticated hello: lets a client recognise the PC before pairing.
+    ``time`` lets a phone correct its clock for the one-time codes."""
     caps = list(CAPABILITIES) + (["tls"] if tls else [])
     return {"app": app_kind, "version": version, "api": API_VERSION, "name": socket.gethostname(),
-            "tls": tls, "capabilities": caps}
+            "tls": tls, "capabilities": caps, "time": int(time.time())}
+
+
+def discover_answer(request: bytes, port: int, pair_secret: str, tls: bool) -> Optional[bytes]:
+    """Answer to a UDP broadcast of the phone app looking for its PC at a new address.
+    Only the port and a secret-derived ID (``remote_tls.pc_id``) – no name, no code."""
+    if not pair_secret or len(request) < DISCOVER_MIN_BYTES or not request.startswith(DISCOVER_MAGIC):
+        return None
+    body = json.dumps({"sia": 1, "port": int(port), "id": remote_tls.pc_id(pair_secret), "tls": bool(tls)},
+                      separators=(",", ":")).encode("ascii")
+    return body if len(body) <= len(request) else None
+
+
+class DiscoveryResponder:
+    """Listens for the phone's broadcast on UDP ``port`` (the same number as the web server)."""
+
+    def __init__(self, server: "RemoteServer") -> None:
+        self.server = server
+        self._sock: Optional[socket.socket] = None
+        self._stop = threading.Event()
+        self._thread: Optional[threading.Thread] = None
+
+    def start(self, port: int, host: str = "0.0.0.0") -> bool:
+        self.stop()
+        try:
+            sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+            if sys.platform == "win32" and hasattr(socket, "SO_EXCLUSIVEADDRUSE"):
+                sock.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
+            sock.bind((host, port))
+            sock.settimeout(1.0)
+        except OSError:
+            return False  # the phone then simply cannot find a moved PC by itself
+        self._sock = sock
+        self._stop = threading.Event()
+        self._thread = threading.Thread(target=self._loop, args=(sock, self._stop), name="remote-discover",
+                                        daemon=True)
+        self._thread.start()
+        return True
+
+    def _loop(self, sock: socket.socket, stop: threading.Event) -> None:
+        window, count = 0, 0
+        while not stop.is_set():
+            try:
+                data, addr = sock.recvfrom(512)
+            except socket.timeout:
+                continue
+            except OSError:
+                if stop.is_set():
+                    return
+                continue
+            now = int(time.monotonic())
+            if now != window:
+                window, count = now, 0
+            count += 1
+            if count > DISCOVER_MAX_PER_SECOND:
+                continue
+            srv = self.server
+            answer = discover_answer(data, srv.port, srv.pair_secret, srv.encrypted)
+            if answer is not None:
+                try:
+                    sock.sendto(answer, addr)
+                except OSError:
+                    pass
+
+    def stop(self) -> None:
+        self._stop.set()
+        sock, self._sock = self._sock, None
+        if sock is not None:
+            try:
+                sock.close()
+            except OSError:
+                pass
+        self._thread = None
 
 
 def manifest() -> dict:
@@ -249,6 +326,7 @@ class RemoteServer:
         self.tls: Optional[remote_tls.CertInfo] = None
         self.pair_secret = ""
         self._ssl: Optional[ssl.SSLContext] = None
+        self.discovery = DiscoveryResponder(self)
 
     @property
     def running(self) -> bool:
@@ -285,6 +363,7 @@ class RemoteServer:
         self._watch_thread = threading.Thread(target=self._watch, args=(self._watch_stop,),
                                               name="remote-events", daemon=True)
         self._watch_thread.start()
+        self.discovery.start(self.port, host)
 
     @property
     def encrypted(self) -> bool:
@@ -313,6 +392,7 @@ class RemoteServer:
 
     def stop(self) -> None:
         self._watch_stop.set()
+        self.discovery.stop()
         httpd, self._httpd = self._httpd, None
         if httpd is not None:
             httpd.shutdown()
@@ -330,8 +410,12 @@ class RemoteServer:
                     return 429
                 self._locked_until.pop(ip, None)
                 self._failures.pop(ip, None)
-            given = header[7:] if header.lower().startswith("bearer ") else ""
-            if token_matches(given, self.token):
+            low = header.lower()
+            if low.startswith("sia-otp "):
+                ok = remote_tls.otp_matches(header[8:], self.pair_secret)
+            else:
+                ok = token_matches(header[7:] if low.startswith("bearer ") else "", self.token)
+            if ok:
                 self._failures.pop(ip, None)
                 return 200
             n = self._failures.get(ip, 0) + 1
@@ -457,7 +541,8 @@ def _make_handler(server: RemoteServer) -> type[BaseHTTPRequestHandler]:
                 self._json(429, {"error": "too many wrong codes, wait a minute"})
                 return
             if status != 200:
-                self._json(401, {"error": "wrong code"})
+                # Server time: a phone whose clock is off can correct its one-time codes.
+                self._json(401, {"error": "wrong code", "time": int(time.time()), "otp": bool(server.pair_secret)})
                 return
             bridge = server.bridge
             if method == "GET" and endpoint == "status":

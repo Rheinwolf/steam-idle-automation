@@ -4,6 +4,13 @@
 
 De telefoon-app heeft hetzelfde versienummer als de pc-programma's en wordt voor elke release opnieuw gebouwd. Ontbreekt een versie hier, dan is er aan de app niets veranderd.
 
+## [3.6.5] – 2026-12-20
+
+### Toegevoegd – Startscherm, verborgen pc's, eenmalige codes
+- **App-instellingen** (tandwiel): kies het startscherm – automatisch (direct de pc als er maar één wordt getoond), altijd het overzicht, de laatst gebruikte pc of een vaste pc – en verberg pc's in het overzicht (ze blijven gekoppeld en sturen nog meldingen).
+- **Eenmalige codes** en **de pc op een nieuw adres vinden** – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md). Op de iPhone heeft dat Apples multicast-toestemming nodig, die gesideloade apps niet krijgen; typ daar het nieuwe adres.
+- **Tests:** +3 (`app_prefs_test.dart`), +2 met de test-pc (`live_pc_test.dart`), 30 in totaal.
+
 ## [3.3.4] – 2026-12-19
 
 ### Toegevoegd – Alarm als de pc offline gaat

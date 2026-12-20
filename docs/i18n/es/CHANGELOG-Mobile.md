@@ -4,6 +4,13 @@
 
 La app móvil comparte el número de versión de los programas del PC y se compila de nuevo en cada versión. Una versión que falta aquí no contiene cambios en la app.
 
+## [3.6.5] – 2026-12-20
+
+### Añadido – Pantalla de inicio, PC ocultos, códigos de un solo uso
+- **Ajustes de la app** (engranaje): elige la pantalla de inicio – automática (directamente el PC si solo se muestra uno), siempre la lista, el último PC usado o un PC fijo – y oculta PC de la lista (siguen emparejados y siguen avisando).
+- **Códigos de un solo uso** y **encontrar el PC en una dirección nueva** – ver el [registro común](CHANGELOG.md). En iPhone, encontrar el PC requiere el permiso multicast de Apple, que las apps instaladas por sideloading no reciben; escribe allí la nueva dirección.
+- **Pruebas:** +3 (`app_prefs_test.dart`), +2 con el PC de prueba (`live_pc_test.dart`), 30 en total.
+
 ## [3.3.4] – 2026-12-19
 
 ### Añadido – Alarma cuando el PC se desconecta

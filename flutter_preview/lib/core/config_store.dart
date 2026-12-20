@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -6,6 +7,7 @@ import 'credential_store.dart';
 import 'debug_log.dart';
 import 'price_target.dart';
 import 'safe_store.dart';
+import 'secret_box.dart';
 import 'cache_dir.dart';
 
 /// Shared settings & progress store 100 % compatible with v1.x's
@@ -550,6 +552,17 @@ class ConfigStore {
               DebugLogger.instance.warn('config', 'Could not blank cookies in config.json: ${e.runtimeType}');
             }
           }
+          // v3.6.5: secrets are sealed with the Windows login (SecretBox); open them for the
+          // settings form, seal plain text of an older version once.
+          final needsSeal = SecretBox.hasPlain(raw);
+          final unreadable = SecretBox.openMap(raw);
+          if (unreadable.isNotEmpty) {
+            DebugLogger.instance.warn(
+                'config', 'Encrypted settings could not be opened (other PC or Windows account?): ${unreadable.join(', ')}');
+          }
+          if (needsSeal && asBaseline) {
+            unawaited(savePatch(const {}, customDir: dirPath));
+          }
           final excl = _parseIntList(raw['excluded']).toSet();
           final extra = _parseIntList(raw['extra_appids']);
           final ccMode = _normalizeCoverCacheMode(raw['cover_cache_mode']);
@@ -734,7 +747,10 @@ class ConfigStore {
     try {
       final safePatch = Map<String, dynamic>.from(patch);
       CredentialStore.applyOnSave(safePatch);
-      await SafeStore.saveJsonMerged(cfgPath, safePatch);
+      // v3.6.5: secrets as dpapi1:… (stable text per value, so unchanged ones merge as unchanged);
+      // the transform also seals plain text an older app left on disk.
+      SecretBox.sealMap(safePatch);
+      await SafeStore.saveJsonMerged(cfgPath, safePatch, transform: SecretBox.sealMap);
       lastSaveError = null;
       return true;
     } catch (e) {

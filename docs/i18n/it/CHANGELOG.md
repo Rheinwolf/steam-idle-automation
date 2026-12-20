@@ -9,6 +9,15 @@ Steam Idle Automation è composto da due programmi indipendenti, ciascuno con il
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.6.5] – 2026-12-20
+
+### Sicurezza – Abbinamento salvato cifrato, codici monouso, il PC viene ritrovato
+- **Segreti cifrati (Windows):** la chiave Steam Web API, il codice e il segreto di abbinamento del telefono, la chiave IA e quella di IsThereAnyDeal sono salvati in `config.json` come `dpapi1:…`, cifrati con il tuo accesso a Windows (DPAPI, la cassaforte che Edge e Chrome usano per le password). I valori in chiaro delle versioni precedenti vengono cifrati al primo avvio. Una copia su un altro PC o account Windows non si apre: lì va rifatto l'abbinamento. Linux e macOS restano in chiaro.
+- **Codici monouso:** l'app ora invia un codice che cambia ogni 30 secondi (TOTP secondo RFC 6238, HMAC-SHA256, 8 cifre) invece del codice di abbinamento. Il PC accetta il codice attuale ±30 secondi e comunica al telefono la sua ora se gli orologi differiscono. La pagina web e le versioni precedenti dell'app usano ancora il codice di abbinamento.
+- **Password personale:** *Telecomando → Password per i codici monouso …* genera una nuova password di 128 caratteri o usa la tua (da 16 a 128 caratteri visibili). I telefoni abbinati poi scansionano di nuovo il codice QR. Un nuovo abbinamento (*Nuovo codice*) riceve automaticamente una password di 128 caratteri.
+- **Il PC viene ritrovato:** se il router assegna al PC un nuovo indirizzo, l'app chiede nella rete di casa (broadcast UDP sulla porta del telecomando). Il PC risponde solo con un ID ricavato dal segreto e l'app memorizza da sola il nuovo indirizzo.
+- L'abbinamento sopravviveva già ai riavvii (era in `config.json`); ora è cifrato e sopravvive anche a un nuovo indirizzo IP.
+
 ## [3.6.4] – 2026-12-20
 
 ### Modificato – Un unico registro delle modifiche comune

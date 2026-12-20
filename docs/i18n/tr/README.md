@@ -225,6 +225,7 @@ Program **MCP** (Model Context Protocol) konuşur; Claude, ChatGPT/Codex, Gemini
 | 3.6.2 | Tüm Steam kataloğunu önbelleğe alma (güncelle / yeniden oluştur) ve ayrı önbellek klasörü | ✅ |
 | 3.6.3 | Katalog her uygulamayı (demo, DLC, mod …) mağaza bilgileri ve istatistik penceresiyle dizinliyor | ✅ |
 | 3.6.4 | Tek ortak günlük: ortak değişiklikler bir kez yazılır | ✅ |
+| 3.6.5 | Windows ile şifrelenen eşleşme, tek kullanımlık kodlar, PC yeniden bulunuyor, kendi TOTP parolan, uygulama açılış ekranı | ✅ |
 
 ## Topluluk
 

@@ -4,6 +4,13 @@
 
 O app de celular tem o mesmo número de versão dos programas do PC e é recompilado a cada release. Se uma versão não aparece aqui, ela não traz mudanças no app.
 
+## [3.6.5] – 2026-12-20
+
+### Adicionado – Tela inicial, PCs ocultos, códigos de uso único
+- **Configurações do app** (engrenagem): escolha a tela inicial – automática (direto o PC quando só um é mostrado), sempre a lista, o último PC usado ou um PC fixo – e oculte PCs da lista (continuam pareados e notificando).
+- **Códigos de uso único** e **encontrar o PC num novo endereço** – veja o [registro comum](CHANGELOG.md). No iPhone isso exige a permissão de multicast da Apple, que apps instalados por sideloading não recebem; digite o novo endereço lá.
+- **Testes:** +3 (`app_prefs_test.dart`), +2 com o PC de teste (`live_pc_test.dart`), 30 no total.
+
 ## [3.3.4] – 2026-12-19
 
 ### Adicionado – Alarme quando o PC fica offline

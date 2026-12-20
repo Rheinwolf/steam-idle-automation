@@ -13,7 +13,7 @@ from glob import escape as glob_escape
 from pathlib import Path
 from typing import Iterable, Optional
 
-from . import credstore, safe_store
+from . import credstore, safe_store, secret_box
 from .debug_log import (LOG_ALL, LOG_IMPORTANT, LOG_LEVELS, LOG_OFF, clamp_rotate_keep, clamp_rotate_mb,
                         normalize_log_level)
 
@@ -625,9 +625,15 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     if data is None:
         safe_store.remember(target, asdict(settings))
         return settings
-    for key, value in data.items():
+    plain = dict(data)
+    unreadable = secret_box.open_dict(plain)  # v3.6.5: secrets are sealed with the Windows login
+    for key, value in plain.items():
         if hasattr(settings, key):
             setattr(settings, key, value)
+    if unreadable:
+        from .debug_log import dlog_warn
+        dlog_warn("config", "Encrypted settings could not be opened (other PC or Windows account?): "
+                            + ", ".join(unreadable))
     _apply_credential_store(settings, data, target)
     _migrate_free_sort(settings, data)
     _migrate_free_window(settings, data)
@@ -742,7 +748,14 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     settings.extra_appids = [int(x) for x in settings.extra_appids]
     # What this process now believes is in the file: the base of the three-way merge on save,
     # so settings changed meanwhile by the Flutter app (or another window) are not overwritten.
-    safe_store.remember(target, asdict(settings))
+    safe_store.remember(target, secret_box.seal_dict(asdict(settings)))
+    if secret_box.has_plain(data):
+        # Plain-text secrets of an older version (or of an older app next to this one): seal them now.
+        try:
+            save_settings(settings, target)
+        except (OSError, safe_store.StoreError) as exc:
+            from .debug_log import dlog_warn
+            dlog_warn("config", f"Could not encrypt the secrets in {target.name}: {exc.__class__.__name__}")
     return settings
 
 
@@ -795,7 +808,11 @@ def save_settings(settings: Settings, path: Optional[Path] = None) -> None:
         ours["free_sessionid"] = ""
         ours["free_steam_login_secure"] = ""
 
+    # v3.6.5: secrets as dpapi1:… (stable ciphertext per value, so unchanged ones merge as unchanged).
+    secret_box.seal_dict(ours)
+
     def _never_cookies(merged: dict) -> dict:
+        secret_box.seal_dict(merged)  # also seals plain text another (older) app left on disk
         if blank_cookies:
             merged["free_sessionid"] = ""
             merged["free_steam_login_secure"] = ""

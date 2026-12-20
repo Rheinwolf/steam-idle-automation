@@ -9,6 +9,15 @@ Steam Idle Automation besteht aus zwei eigenständigen Programmen. Jedes hat sei
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.6.5] – 2026-12-20
+
+### Sicherheit – Kopplung verschlüsselt gespeichert, Einmal-Codes, der PC wird wiedergefunden
+- **Verschlüsselte Geheimnisse (Windows):** Steam-Web-API-Key, Kopplungscode und -geheimnis der Handy-App, KI-Key und IsThereAnyDeal-Key stehen in `config.json` als `dpapi1:…`, verschlüsselt mit deiner Windows-Anmeldung (DPAPI, der Tresor, in dem auch Edge und Chrome Passwörter ablegen). Klartext älterer Versionen wird beim ersten Start verschlüsselt. Eine Kopie auf einem anderen PC oder Windows-Konto lässt sich nicht öffnen – dort einmal neu koppeln. Linux und macOS behalten Klartext.
+- **Einmal-Codes:** Die Handy-App schickt jetzt einen Code, der sich alle 30 Sekunden ändert (TOTP nach RFC 6238, HMAC-SHA256, 8 Ziffern), statt des Kopplungscodes. Der PC nimmt den Code von jetzt ±30 Sekunden an und sagt dem Handy seine Uhrzeit, wenn die Uhren abweichen. Die Browser-Seite und ältere App-Versionen nutzen weiter den Kopplungscode.
+- **Eigenes Passwort:** *Fernbedienung → Passwort für Einmal-Codes …* erzeugt ein neues Passwort mit 128 Zeichen oder übernimmt dein eigenes (16 bis 128 sichtbare Zeichen). Gekoppelte Handys scannen danach den QR-Code neu. Eine neue Kopplung (*Neuer Code*) bekommt automatisch so ein 128-stelliges Passwort.
+- **Der PC wird wiedergefunden:** Bekommt der PC vom Router eine neue Adresse, fragt die Handy-App im Heimnetz nach (UDP-Rundruf auf dem Fernbedienungs-Port). Der PC antwortet nur mit einer aus dem Kopplungsgeheimnis berechneten Kennung, und die App merkt sich die neue Adresse selbst.
+- Die Kopplung überstand Neustarts schon vorher (sie stand in `config.json`); jetzt liegt sie verschlüsselt und übersteht auch eine neue IP-Adresse.
+
 ## [3.6.4] – 2026-12-20
 
 ### Geändert – Ein gemeinsames Änderungsprotokoll

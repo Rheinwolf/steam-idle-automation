@@ -145,3 +145,33 @@ Setting *New certificate* (`remote_cert_renew`): `never`, `start` (at every prog
 4. Then it stores the new fingerprint and repeats the call. Without a secret, or with a wrong proof, the app shows *certificate changed – scan the QR code again*.
 
 Pairing by typing the address: the app reads the certificate, shows its fingerprint (`AB12 CD34 …`, the PC shows the same in *Settings → Phone remote*) and asks the user to compare; after pairing it fetches the secret from `/api/v1/pairing`.
+
+## One-time codes, stored secrets and finding the PC again (3.6.5)
+
+### One-time codes (TOTP)
+
+- Capability `otp`. Instead of `Bearer <CODE>` a client may send `Authorization: SIA-OTP <8 digits>`.
+- The code is TOTP as in RFC 6238: HMAC-**SHA256**, step 30 seconds, 8 digits, key = the pairing secret `s` as UTF-8 bytes (not base64-decoded). The PC accepts the steps now−1, now and now+1 and compares in constant time.
+- `ping` and every `401` answer carry `"time": <unix seconds>`. A client keeps `time − its own clock` per PC and uses it for the next code, so a phone with a wrong clock still works.
+- The `401` answer also carries `"otp": true|false`. `false` means the PC has no pairing secret (very old setups); the client then falls back to `Bearer <CODE>`.
+- `Bearer <CODE>` keeps working (browser page, older apps); the lock after 10 wrong tries counts both kinds.
+- Test vectors shared by all three implementations: `tests/fixtures/shared/otp_vectors.json` (plus the RFC 6238 SHA-256 vectors).
+
+### Pairing secret / own password
+
+- New pairings get a random 128-character password from `ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789-_.~`. The user may set an own one: 16–128 visible ASCII characters (33–126). Secrets of older versions (43 characters base64url) stay valid.
+- In the pairing link `s=` is percent-encoded (`quote(safe="")` / RFC 3986 unreserved characters stay as they are). Clients must decode it.
+
+### Stored encrypted (Windows)
+
+`api_key`, `itad_key`, `remote_token`, `remote_pair_secret` and `ai_key` are written to `config.json` as `dpapi1:<base64>`: `CryptProtectData` with the user's Windows login, entropy `SteamIdleAutomation/config-secrets/v1`, no UI. Both PC programs read each other's values; a value that cannot be opened (copied from another PC or user) is treated as empty and logged. Linux/macOS keep plain text. Phone apps keep their pairings in Keystore / Keychain.
+
+### Finding the PC again (UDP discovery)
+
+Capability `discover`. Used by the phone app when a paired PC stops answering (at most once per minute per PC):
+
+1. The phone sends a UDP broadcast to `255.255.255.255:<remote port>`: `SIA-DISCOVER/1`, padded with spaces to at least **64 bytes** (shorter requests are ignored, so the answer is never larger than the request).
+2. A PC with remote control on and a pairing secret answers from the same port with compact JSON: `{"sia":1,"port":8765,"id":"<16 hex>","tls":true}`. `id` = first 16 hex characters of `HMAC-SHA256(secret, "sia-pc-id-v1")` – it identifies the pairing without revealing anything. At most 5 answers per second.
+3. The phone compares `id` with the one it computes from its own secret and switches to the sender's address. Certificate pinning and the one-time code still apply, so a fake answer leads nowhere.
+
+iOS needs the multicast entitlement for broadcasts; sideloaded apps may not have it, so there the user types the new address.

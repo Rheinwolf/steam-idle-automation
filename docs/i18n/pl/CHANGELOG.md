@@ -9,6 +9,15 @@ Steam Idle Automation składa się z dwóch niezależnych programów, każdy z w
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.6.5] – 2026-12-20
+
+### Bezpieczeństwo – Parowanie zapisane zaszyfrowane, kody jednorazowe, komputer zostaje odnaleziony
+- **Zaszyfrowane sekrety (Windows):** klucz Steam Web API, kod i sekret parowania telefonu, klucz AI i klucz IsThereAnyDeal są zapisywane w `config.json` jako `dpapi1:…`, zaszyfrowane Twoim logowaniem do Windows (DPAPI, sejf, którego Edge i Chrome używają do haseł). Jawne wartości ze starszych wersji są szyfrowane przy pierwszym uruchomieniu. Kopii na innym komputerze lub koncie Windows nie da się otworzyć – tam trzeba sparować ponownie. Linux i macOS zostają przy jawnym tekście.
+- **Kody jednorazowe:** aplikacja wysyła teraz kod zmieniający się co 30 sekund (TOTP wg RFC 6238, HMAC-SHA256, 8 cyfr) zamiast kodu parowania. Komputer przyjmuje bieżący kod ±30 sekund i podaje telefonowi swój czas, gdy zegary się różnią. Strona w przeglądarce i starsze wersje aplikacji nadal używają kodu parowania.
+- **Własne hasło:** *Pilot → Hasło do kodów jednorazowych …* tworzy nowe hasło o długości 128 znaków lub przyjmuje Twoje (16 do 128 widocznych znaków). Sparowane telefony skanują potem kod QR ponownie. Nowe parowanie (*Nowy kod*) automatycznie dostaje takie 128-znakowe hasło.
+- **Komputer zostaje odnaleziony:** gdy router da komputerowi nowy adres, aplikacja pyta sieć domową (rozgłoszenie UDP na porcie pilota). Komputer odpowiada tylko identyfikatorem wyliczonym z sekretu, a aplikacja sama zapamiętuje nowy adres.
+- Parowanie przetrwało restarty już wcześniej (było w `config.json`); teraz jest zaszyfrowane i przetrwa też nowy adres IP.
+
 ## [3.6.4] – 2026-12-20
 
 ### Zmieniono – Jeden wspólny dziennik zmian

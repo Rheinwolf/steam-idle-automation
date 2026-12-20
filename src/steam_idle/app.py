@@ -2942,6 +2942,8 @@ class App:
         ttk.Label(code_row, textvariable=self.remote_code_var, font=("Segoe UI", 16, "bold"),
                   foreground=ACCENT).pack(side="left", padx=(6, 12))
         ttk.Button(code_row, text=t("remote_new_code"), command=self._remote_new_token).pack(side="left")
+        ttk.Button(code_row, text="🔑 " + t("remote_otp_password"), command=self._remote_secret_dialog
+                   ).pack(side="left", padx=(8, 0))
         ttk.Label(body, text=t("remote_addresses"), style="Muted.TLabel").grid(row=4, column=1, sticky="w")
         self.remote_addr_frame = ttk.Frame(body)
         self.remote_addr_frame.grid(row=5, column=1, sticky="w")
@@ -3150,6 +3152,61 @@ class App:
         self._save_settings(self.settings)
         if self.settings.remote_enabled:
             self._remote_start()
+
+    def _remote_secret_dialog(self) -> None:
+        """v3.6.5: the password the one-time codes are made from – generated (128 characters)
+        or typed (16 to 128). Paired phones have to scan the QR code again afterwards."""
+        t = self.t
+        win = tk.Toplevel(self.root)
+        win.title(t("remote_otp_password"))
+        win.configure(bg=PANEL)
+        win.transient(self.root)
+        frm = ttk.Frame(win, padding=12)
+        frm.pack(fill="both", expand=True)
+        ttk.Label(frm, text=t("remote_otp_intro"), wraplength=560, justify="left").pack(anchor="w")
+        current = self.settings.remote_pair_secret
+        ttk.Label(frm, text=t("remote_otp_current", n=len(current)), style="Muted.TLabel").pack(anchor="w", pady=(6, 2))
+        value = tk.StringVar(value="")
+        entry = ttk.Entry(frm, textvariable=value, show="•", width=72, font=("Consolas", 10))
+        entry.pack(anchor="w", fill="x", pady=(4, 2))
+        show = tk.BooleanVar(value=False)
+        ttk.Checkbutton(frm, text=t("remote_otp_show"), variable=show,
+                        command=lambda: entry.configure(show="" if show.get() else "•")).pack(anchor="w")
+        info = tk.StringVar(value=t("remote_otp_length", n=0))
+        ttk.Label(frm, textvariable=info, style="Hint.TLabel").pack(anchor="w", pady=(2, 6))
+
+        def update(*_a: object) -> None:
+            text = value.get()
+            problem = remote_tls.secret_problem(text) if text else "short"
+            info.set(t("remote_otp_length", n=len(text)) + ("" if not problem else " · " + t("remote_otp_bad_" + problem)))
+            use_btn.configure(state="normal" if not problem else "disabled")
+
+        def generate() -> None:
+            value.set(remote_tls.generate_password())
+
+        def use() -> None:
+            text = value.get()
+            if remote_tls.secret_problem(text):
+                return
+            if not messagebox.askyesno(t("title"), t("remote_otp_confirm"), parent=win):
+                return
+            self.settings.remote_pair_secret = text
+            self._save_settings(self.settings)
+            self._sync_log_secrets()
+            win.destroy()
+            if self.settings.remote_enabled:
+                self._remote_start()
+            else:
+                self._remote_refresh_ui()
+
+        btns = ttk.Frame(frm)
+        btns.pack(anchor="w", pady=(4, 0))
+        ttk.Button(btns, text="🎲 " + t("remote_otp_generate"), command=generate).pack(side="left")
+        use_btn = ttk.Button(btns, text=t("remote_otp_use"), style="Accent.TButton", command=use, state="disabled")
+        use_btn.pack(side="left", padx=(8, 0))
+        ttk.Button(btns, text=t("close_ask_cancel"), command=win.destroy).pack(side="left", padx=(8, 0))
+        value.trace_add("write", update)
+        entry.focus_set()
 
     # -- AI assistants (MCP, v3.5.3) ------------------------------------------
     def _build_ai_group(self, inner: ttk.Frame) -> None:

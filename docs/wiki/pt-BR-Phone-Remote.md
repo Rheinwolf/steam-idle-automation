@@ -38,8 +38,26 @@ Visão geral com progresso e tempo restante; iniciar/parar Tempo de jogo, Conqui
 - **Novo certificado:** nunca / a cada início (padrão) / a cada X dias ou semanas. Celulares pareados o assumem sozinhos.
 - O navegador avisa uma vez por certificado (autoassinado) – é esperado.
 
+## Continua pareado (3.6.5)
+
+- Código de pareamento, senha de pareamento, chave da API Steam, chave IsThereAnyDeal e chave de IA ficam **criptografados** em `config.json` (DPAPI do Windows – só a sua conta do Windows neste PC pode abri-los). Valores em texto puro de versões antigas são criptografados na primeira inicialização. Depois de reiniciar o app ou o PC, o celular simplesmente se conecta de novo.
+- O app do celular guarda os pareamentos no armazenamento seguro do celular (Keystore / Keychain).
+- **Novo endereço IP?** O app pergunta pelo seu PC na rede de casa (por um ID gerado da senha de pareamento) e adota o novo endereço sozinho. iPhone: apps instalados por sideloading talvez não possam enviar essa busca – digite o novo endereço uma vez.
+
+## Códigos de uso único (3.6.5)
+
+- O app não envia mais o código fixo, e sim um **código de uso único de 8 dígitos** (TOTP, RFC 6238, HMAC-SHA256) que muda a cada 30 segundos e é gerado da senha de pareamento. Um código interceptado não vale nada meio minuto depois.
+- Um novo pareamento recebe uma **senha aleatória de 128 caracteres**. *🔑 Senha para códigos de uso único …* cria uma nova ou usa a sua (16–128 caracteres visíveis). Trocá-la desconecta todos os celulares – escaneie o código QR de novo.
+- Os relógios do celular e do PC podem diferir um pouco; o app corrige sozinho. A página do navegador continua usando o código de pareamento.
+
+## Configurações do app (3.6.5)
+
+Ícone de engrenagem no app: **Tela inicial** – automática (direto ao PC quando só um é mostrado), sempre a visão geral, o último PC aberto ou um PC fixo. **PCs mostrados** – oculte PCs que você não usa; eles continuam pareados.
+
 ## Fora de casa
 
 Instale o [Tailscale](https://tailscale.com/) no PC e no celular e use o endereço marcado *Tailscale* (100.x.x.x). Não abra portas no roteador.
+
+**Proton VPN e afins não ajudam aqui:** levam o celular à internet, não aos seus próprios aparelhos, e o Android roda só uma VPN por vez. O Tailscale (grátis para uso pessoal) conecta seus aparelhos diretamente e com criptografia.
 
 Desenvolvedores: a API está descrita em [`docs/REMOTE_API.md`](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/REMOTE_API.md).

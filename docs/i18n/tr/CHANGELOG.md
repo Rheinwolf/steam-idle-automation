@@ -9,6 +9,15 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.6.5] – 2026-12-20
+
+### Güvenlik – Eşleşme şifreli saklanıyor, tek kullanımlık kodlar, PC yeniden bulunuyor
+- **Şifreli gizli bilgiler (Windows):** Steam Web API anahtarı, telefonun eşleşme kodu ve sırrı, yapay zekâ anahtarı ve IsThereAnyDeal anahtarı `config.json` içinde `dpapi1:…` olarak, Windows oturumunla (DPAPI, Edge ve Chrome'un parolalar için kullandığı kasa) şifrelenmiş saklanır. Eski sürümlerin düz metin değerleri ilk açılışta şifrelenir. Başka bir PC'deki veya Windows hesabındaki kopya açılamaz – orada yeniden eşleştir. Linux ve macOS düz metinde kalır.
+- **Tek kullanımlık kodlar:** uygulama artık eşleşme kodu yerine her 30 saniyede değişen bir kod gönderir (RFC 6238'e göre TOTP, HMAC-SHA256, 8 hane). PC şu anki kodu ±30 saniye kabul eder ve saatler farklıysa telefona kendi saatini bildirir. Tarayıcı sayfası ve eski uygulama sürümleri eşleşme kodunu kullanmaya devam eder.
+- **Kendi parolan:** *Uzaktan kumanda → Tek kullanımlık kodların parolası …* 128 karakterlik yeni bir parola üretir ya da kendi parolanı alır (16–128 görünür karakter). Eşleşmiş telefonlar ardından QR kodu yeniden tarar. Yeni bir eşleştirme (*Yeni kod*) otomatik olarak böyle 128 karakterlik bir parola alır.
+- **PC yeniden bulunuyor:** modem PC'ye yeni bir adres verirse uygulama ev ağına sorar (uzaktan kumanda bağlantı noktasında UDP yayını). PC yalnızca sırdan türetilmiş bir kimlikle yanıt verir ve uygulama yeni adresi kendisi kaydeder.
+- Eşleşme yeniden başlatmalardan zaten sağ çıkıyordu (`config.json` içindeydi); artık şifreli saklanıyor ve yeni bir IP adresinden de etkilenmiyor.
+
 ## [3.6.4] – 2026-12-20
 
 ### Değişti – Tek ortak değişiklik günlüğü

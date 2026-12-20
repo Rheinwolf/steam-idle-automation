@@ -54,7 +54,7 @@ import 'core/ach_potential.dart';
 import 'core/catalog.dart';
 
 /// The one place for the app version (window, sidebar, debug log).
-const String kAppVersion = '3.6.4';
+const String kAppVersion = '3.6.5';
 
 void main(List<String> args) {
   Autostart.launchArgs = args;
@@ -660,6 +660,83 @@ class _PreviewShellState extends State<PreviewShell>
     if (_remoteEnabled) await _startRemote();
   }
 
+  /// v3.6.5: the password the one-time codes are made from – generated (128 characters)
+  /// or typed (16 to 128). Paired phones have to scan the QR code again afterwards.
+  Future<void> _remoteSecretDialog() async {
+    final p = AppPalette.of(widget.preset);
+    final ctrl = TextEditingController();
+    var show = false;
+    final chosen = await showDialog<String>(
+      context: context,
+      builder: (ctx) => StatefulBuilder(builder: (ctx, setD) {
+        final text = ctrl.text;
+        final problem = text.isEmpty ? 'short' : RemoteTls.secretProblem(text);
+        final why = switch (problem) {
+          'short' => tr('mindestens 16'),
+          'long' => tr('höchstens 128'),
+          'chars' => tr('nur sichtbare Zeichen, keine Leerzeichen oder Umlaute'),
+          _ => '',
+        };
+        return AlertDialog(
+          backgroundColor: p.surface,
+          title: Text(tr('Passwort für Einmal-Codes'), style: TextStyle(color: p.text)),
+          content: SizedBox(
+            width: 560,
+            child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(
+                  tr('Seit 3.6.5 schickt die Handy-App bei jeder Anfrage einen Einmal-Code (wie eine Authenticator-App, alle 30 Sekunden neu) statt des 8-stelligen Codes. Die Codes werden aus diesem Passwort berechnet. Bei jedem neuen Code entsteht ein zufälliges; hier kannst du ein neues erzeugen (128 Zeichen) oder ein eigenes eintippen (16 bis 128 sichtbare Zeichen, keine Leerzeichen). Danach muss jedes Handy den QR-Code neu scannen.'),
+                  style: TextStyle(color: p.muted, fontSize: 12.5, height: 1.4)),
+              const SizedBox(height: 8),
+              Text(tr('Aktuelles Passwort: {0} Zeichen (unter Windows verschlüsselt in config.json).', [_remotePairSecret.length]),
+                  style: TextStyle(color: p.muted, fontSize: 12)),
+              const SizedBox(height: 6),
+              TextField(
+                controller: ctrl,
+                obscureText: !show,
+                maxLength: RemoteTls.secretMax,
+                style: TextStyle(color: p.text, fontFamily: 'Consolas', fontSize: 12.5),
+                onChanged: (_) => setD(() {}),
+              ),
+              Row(children: [
+                Checkbox(value: show, onChanged: (v) => setD(() => show = v ?? false)),
+                Text(tr('Passwort anzeigen'), style: TextStyle(color: p.text, fontSize: 12.5)),
+                const Spacer(),
+                if (why.isNotEmpty) Text(why, style: TextStyle(color: p.muted, fontSize: 12)),
+              ]),
+            ]),
+          ),
+          actions: [
+            TextButton.icon(
+              onPressed: () => setD(() => ctrl.text = RemoteTls.generatePassword()),
+              icon: const Icon(Icons.casino_outlined, size: 16),
+              label: Text(tr('Erzeugen (128 Zeichen)')),
+            ),
+            TextButton(
+              onPressed: () => Navigator.of(ctx).pop(),
+              child: Text(tr('Abbrechen'), style: TextStyle(color: p.muted)),
+            ),
+            ElevatedButton(
+              style: ElevatedButton.styleFrom(backgroundColor: p.accent, foregroundColor: p.bg),
+              onPressed: problem.isEmpty ? () => Navigator.of(ctx).pop(text) : null,
+              child: Text(tr('Dieses Passwort verwenden')),
+            ),
+          ],
+        );
+      }),
+    );
+    ctrl.dispose();
+    if (chosen == null || chosen.isEmpty) return;
+    final ok = await _confirm(
+      title: tr('Neues Passwort verwenden?'),
+      message: tr('Jedes gekoppelte Handy wird getrennt und muss den QR-Code neu scannen.'),
+      okLabel: tr('Dieses Passwort verwenden'),
+    );
+    if (!ok) return;
+    setState(() => _remotePairSecret = chosen);
+    await ConfigStore.savePatch({'remote_pair_secret': chosen});
+    if (_remoteEnabled) await _startRemote();
+  }
+
   Future<void> _setRemotePort(int port) async {
     if (port < 1024 || port > 65535 || port == _remotePort) return;
     setState(() => _remotePort = port);
@@ -977,6 +1054,12 @@ class _PreviewShellState extends State<PreviewShell>
                       onPressed: () => unawaited(_newRemoteToken()),
                       icon: const Icon(Icons.refresh_rounded, size: 15),
                       label: Text(tr('Neuer Code'), style: const TextStyle(fontSize: 12)),
+                    ),
+                    const SizedBox(width: 8),
+                    OutlinedButton.icon(
+                      onPressed: () => unawaited(_remoteSecretDialog()),
+                      icon: const Icon(Icons.key_rounded, size: 15),
+                      label: Text(tr('Passwort für Einmal-Codes'), style: const TextStyle(fontSize: 12)),
                     ),
                   ]),
                   const SizedBox(height: 8),

@@ -109,3 +109,14 @@ minutes_n	%1$d min
 n_offline	Non raggiungibile da %1$d minuti – il PC è ancora acceso?
 n_back	Di nuovo raggiungibile
 n_channel_offline	Allarme PC offline
+settings_title	Impostazioni dell'app
+start_title	Schermata iniziale
+start_hint	Con quale schermata si apre l'app.
+start_auto	Automatico – direttamente il PC se ne è mostrato solo uno
+start_overview	Sempre l'elenco dei PC
+start_last	L'ultimo PC usato
+start_pc	Apri %1$s direttamente
+shown_title	PC nell'elenco
+shown_hint	I PC nascosti restano associati e continuano a inviare notifiche.
+hidden_show	Mostra %1$d PC nascosti
+hidden_hide	Nascondili di nuovo

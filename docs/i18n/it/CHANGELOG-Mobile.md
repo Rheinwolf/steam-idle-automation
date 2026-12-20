@@ -4,6 +4,13 @@
 
 L'app condivide il numero di versione dei programmi PC e viene ricompilata a ogni release. Una versione assente qui non contiene modifiche all'app.
 
+## [3.6.5] – 2026-12-20
+
+### Aggiunto – Schermata iniziale, PC nascosti, codici monouso
+- **Impostazioni dell'app** (ingranaggio): scegli la schermata iniziale – automatica (direttamente il PC se ne è mostrato uno solo), sempre l'elenco, l'ultimo PC usato o un PC fisso – e nascondi PC dall'elenco (restano abbinati e continuano a notificare).
+- **Codici monouso** e **ritrovare il PC a un nuovo indirizzo** – vedi il [registro comune](CHANGELOG.md). Su iPhone serve il permesso multicast di Apple, che le app installate in sideloading non ottengono; lì inserisci il nuovo indirizzo.
+- **Test:** +3 (`app_prefs_test.dart`), +2 con il PC finto (`live_pc_test.dart`), 30 in totale.
+
 ## [3.3.4] – 2026-12-19
 
 ### Aggiunto – Allarme quando il PC va offline

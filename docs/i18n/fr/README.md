@@ -225,6 +225,7 @@ Le programme parle **MCP** (Model Context Protocol), le standard ouvert que comp
 | 3.6.2 | Mettre en cache tout le catalogue Steam (mise à jour / reconstruction) et dossier de cache dédié | ✅ |
 | 3.6.3 | Le catalogue indexe chaque application (démos, DLC, mods …) avec données du magasin et fenêtre de statistiques | ✅ |
 | 3.6.4 | Un seul journal commun : changements communs écrits une fois | ✅ |
+| 3.6.5 | Appairage chiffré avec Windows, codes à usage unique, PC retrouvé, mot de passe TOTP personnel, écran de démarrage de l'app | ✅ |
 
 ## Communauté
 

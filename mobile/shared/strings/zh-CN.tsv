@@ -109,3 +109,14 @@ minutes_n	%1$d 分钟
 n_offline	已 %1$d 分钟无法连接 – 电脑还在运行吗?
 n_back	已恢复连接
 n_channel_offline	电脑离线提醒
+settings_title	应用设置
+start_title	启动界面
+start_hint	应用打开时显示的界面。
+start_auto	自动 – 只显示一台电脑时直接打开它
+start_overview	始终显示电脑列表
+start_last	上次使用的电脑
+start_pc	直接打开 %1$s
+shown_title	列表中的电脑
+shown_hint	隐藏的电脑仍保持配对，并继续发送通知。
+hidden_show	显示 %1$d 台隐藏的电脑
+hidden_hide	再次隐藏

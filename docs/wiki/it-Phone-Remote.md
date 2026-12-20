@@ -38,8 +38,26 @@ Panoramica con avanzamento e tempo rimanente; avvia/ferma Ore di gioco, Obiettiv
 - **Nuovo certificato:** mai / a ogni avvio (predefinito) / ogni X giorni o settimane. I telefoni abbinati lo adottano da soli.
 - Un browser avvisa una volta per certificato (autofirmato) – è normale.
 
+## Resta abbinato (3.6.5)
+
+- Codice di abbinamento, password di abbinamento, chiave API di Steam, chiave IsThereAnyDeal e chiave IA sono salvati **cifrati** in `config.json` (DPAPI di Windows: solo il tuo account Windows su questo PC può aprirli). I valori in chiaro delle versioni precedenti vengono cifrati al primo avvio. Dopo il riavvio dell'app o del PC il telefono si ricollega semplicemente.
+- L'app del telefono conserva gli abbinamenti nella memoria sicura del telefono (Keystore / Keychain).
+- **Nuovo indirizzo IP?** L'app cerca il suo PC nella rete di casa (tramite un ID ricavato dalla password di abbinamento) e prende da sola il nuovo indirizzo. iPhone: le app installate in sideloading potrebbero non poter inviare questa ricerca – inserisci il nuovo indirizzo una volta.
+
+## Codici monouso (3.6.5)
+
+- L'app non invia più il codice fisso ma un **codice monouso di 8 cifre** (TOTP, RFC 6238, HMAC-SHA256) che cambia ogni 30 secondi e nasce dalla password di abbinamento. Un codice intercettato non vale nulla mezzo minuto dopo.
+- Un nuovo abbinamento riceve una **password casuale di 128 caratteri**. *🔑 Password per i codici monouso …* ne crea una nuova o usa la tua (16–128 caratteri visibili). Cambiarla scollega tutti i telefoni – scansiona di nuovo il codice QR.
+- Gli orologi di telefono e PC possono differire un po'; l'app corregge da sola. La pagina del browser continua a usare il codice di abbinamento.
+
+## Impostazioni dell'app (3.6.5)
+
+Ingranaggio nell'app: **Schermata iniziale** – automatica (direttamente al PC se ne è mostrato uno solo), sempre la panoramica, l'ultimo PC aperto o un PC fisso. **PC mostrati** – nascondi i PC che non usi; restano abbinati.
+
 ## Fuori casa
 
 Installa [Tailscale](https://tailscale.com/) su PC e telefono e usa l'indirizzo segnato *Tailscale* (100.x.x.x). Non aprire porte sul router.
+
+**Proton VPN e simili qui non aiutano:** portano il telefono su internet, non ai tuoi dispositivi, e Android consente una sola VPN alla volta. Tailscale (gratis per uso privato) collega i tuoi dispositivi direttamente e in modo cifrato.
 
 Sviluppatori: l'API è descritta in [`docs/REMOTE_API.md`](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/REMOTE_API.md).

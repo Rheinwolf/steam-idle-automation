@@ -109,3 +109,14 @@ minutes_n	%1$d min
 n_offline	Injoignable depuis %1$d minutes – le PC est-il toujours allumé ?
 n_back	De nouveau joignable
 n_channel_offline	Alerte PC hors ligne
+settings_title	Réglages de l'app
+start_title	Écran de démarrage
+start_hint	L'écran par lequel l'app s'ouvre.
+start_auto	Automatique – directement le PC s'il n'y en a qu'un d'affiché
+start_overview	Toujours la liste des PC
+start_last	Le dernier PC utilisé
+start_pc	Ouvrir %1$s directement
+shown_title	PC dans la liste
+shown_hint	Les PC masqués restent appairés et continuent d'envoyer des notifications.
+hidden_show	Afficher %1$d PC masqués
+hidden_hide	Les masquer à nouveau

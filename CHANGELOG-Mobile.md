@@ -4,6 +4,13 @@
 
 The phone app shares the version number of the PC programs and is rebuilt for every release. A version that is missing here contains no changes to the app.
 
+## [3.6.5] – 2026-12-20
+
+### Added – Start screen, hidden PCs, one-time codes
+- **App settings** (gear icon): choose the start screen – automatic (the PC directly when only one is shown), always the overview, the PC used last, or one fixed PC – and hide PCs from the overview (they stay paired and keep notifying).
+- **One-time codes** and **finding a PC at a new address** – see the [shared change log](CHANGELOG.md). On the iPhone, finding a moved PC needs Apple's multicast permission, which sideloaded apps do not get; type the new address there.
+- **Tests:** +3 (`app_prefs_test.dart`), +2 with the fake PC (`live_pc_test.dart`), 30 in total.
+
 ## [3.3.4] – 2026-12-19
 
 ### Added – Alarm when the PC goes offline

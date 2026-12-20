@@ -9,6 +9,15 @@ Steam Idle Automation consists of two separate programs. Each one has its own ch
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.6.5] – 2026-12-20
+
+### Security – Pairing stored encrypted, one-time codes, the PC is found again
+- **Encrypted secrets (Windows):** the Steam Web API key, the phone pairing code and secret, the AI key and the IsThereAnyDeal key are stored in `config.json` as `dpapi1:…`, encrypted with your Windows login (DPAPI, the vault Edge and Chrome use for passwords). Plain-text values of older versions are encrypted at the first start. A copy on another PC or Windows account cannot be opened – pair once again there. Linux and macOS keep plain text.
+- **One-time codes:** the phone app now sends a code that changes every 30 seconds (TOTP as in RFC 6238, HMAC-SHA256, 8 digits) instead of the pairing code. The PC accepts the code of now ±30 seconds and tells the phone its time when the clocks differ. The browser page and older app versions keep using the pairing code.
+- **Own password:** *Phone remote → Password for one-time codes …* generates a new 128-character password or takes your own (16 to 128 visible characters). Paired phones then scan the QR code again. A new pairing (*New code*) gets such a 128-character password automatically.
+- **The PC is found again:** when the router gives the PC a new address, the phone app asks the home network (UDP broadcast on the remote port). The PC answers only with an ID made from the pairing secret, and the app stores the new address by itself.
+- The pairing already survived restarts before (it was kept in `config.json`); now it is kept encrypted and also survives a new IP address.
+
 ## [3.6.4] – 2026-12-20
 
 ### Changed – One shared change log

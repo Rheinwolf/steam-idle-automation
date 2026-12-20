@@ -29,7 +29,7 @@ import urllib.request
 from pathlib import Path
 from typing import Any, BinaryIO, Optional
 
-from . import __version__, mcp_core
+from . import __version__, mcp_core, secret_box
 
 TIMEOUT = 30.0
 
@@ -78,7 +78,8 @@ def read_connection(folder: Optional[Path] = None) -> tuple[bool, int, str]:
         port = max(1024, min(int(data.get("ai_port") or DEFAULT_PORT), 65535))
     except (TypeError, ValueError):
         port = DEFAULT_PORT
-    return data.get("ai_enabled") is True, port, str(data.get("ai_key") or "")
+    key, _ok = secret_box.open_value(data.get("ai_key") or "")  # v3.6.5: sealed with the Windows login
+    return data.get("ai_enabled") is True, port, key
 
 
 class Proxy:

@@ -109,3 +109,14 @@ minutes_n	%1$d min
 n_offline	Not reachable for %1$d minutes – is the PC still on?
 n_back	Reachable again
 n_channel_offline	PC offline alarm
+settings_title	App settings
+start_title	Start screen
+start_hint	Which screen the app opens with.
+start_auto	Automatic – the PC directly when only one is shown
+start_overview	Always the PC overview
+start_last	The PC used last
+start_pc	Open %1$s directly
+shown_title	PCs in the overview
+shown_hint	Hidden PCs stay paired and keep sending notifications.
+hidden_show	Show %1$d hidden PCs
+hidden_hide	Hide them again
