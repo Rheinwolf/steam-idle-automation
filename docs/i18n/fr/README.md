@@ -4,7 +4,7 @@
 
 > ℹ️ Ceci est une traduction. La version anglaise fait foi.
 
-Une boîte à outils tout-en-un avec interface graphique pour **votre propre** bibliothèque Steam : elle accumule du temps de jeu, débloque les succès à votre rythme (facultatif, désactivé par défaut), récupère les paquets Steam gratuits et propose de nombreux autres outils Steam – sans réellement lancer de jeu, sans terminal et sans modifier de fichiers de configuration à la main. Elle existe en deux programmes indépendants – Python/Tkinter (Windows, macOS Apple Silicon et Linux) et Flutter/Dart (Windows) – plus une télécommande mobile facultative (Android/iOS).
+Une boîte à outils tout-en-un avec interface graphique pour **votre propre** bibliothèque Steam : elle accumule du temps de jeu, débloque les succès à votre rythme (facultatif, désactivé par défaut), récupère les paquets Steam gratuits et propose de nombreux autres outils Steam – sans réellement lancer de jeu, sans terminal et sans modifier de fichiers de configuration à la main. Elle existe en deux programmes indépendants – Python/Tkinter (Windows, macOS Apple Silicon et Linux) et Flutter/Dart (Windows, macOS Apple Silicon et Linux) – plus une télécommande mobile facultative (Android/iOS).
 
 > ✅ **Version actuelle ([GitHub Releases](https://github.com/Rheinwolf/steam-idle-automation/releases/latest)) – Windows x64, macOS Apple Silicon (ARM64), Linux x86_64 & Linux ARM64.** Paquets prêts à l'emploi pour les 4 plateformes (Windows `.exe`, macOS ARM64 `.dmg`, Linux `.tar.gz` + `.deb`), analyse locale/API, temps de jeu, succès (7 ordres), Free Packages avec mini-navigateur et dossier partagé `Documents/Steam Idle Automation`.
 
@@ -19,7 +19,7 @@ Steam Idle Automation existe sous forme de **deux programmes indépendants** que
 | macOS / Linux | `…-Python-Tkinter-macos-arm64.dmg` / `-Portable.zip`, `…-Python-Tkinter-linux-….tar.gz/.deb/-Portable.AppImage` | – |
 | Journal | [CHANGELOG-Python.md](CHANGELOG-Python.md) | [CHANGELOG-Flutter.md](CHANGELOG-Flutter.md) |
 
-**🧩 Un Setup pour tout (Windows) :** `…-Windows-Setup.exe` est UN Setup animé pour les deux programmes. Il choisit x64 ou ARM64 tout seul, vous cochez le ou les programmes voulus, et il indique pour chacun s'il est installé à neuf ou mis à jour. Chaque programme garde son nom, son dossier, son raccourci, son désinstalleur et sa vérification des mises à jour. Tous les fichiers séparés du tableau ci-dessus (Setups, Portables, macOS, Linux) sont dans `…-All-Files.zip` sur la page de release.
+**🧩 Un Setup par système :** Windows `…-Windows-Setup.exe` (animé, choisit x64 ou ARM64 tout seul), Linux `…-Linux-x86_64-Setup.run` / `…-Linux-arm64-Setup.run` (lancer avec `sh <fichier>`) et macOS `…-macOS-Setup.dmg` – chacun contient les deux programmes. Vous choisissez le(s) programme(s) voulu(s), et les Setups Windows et Linux indiquent pour chacun s'il est installé ou mis à jour. Chaque programme garde son nom, son dossier, son raccourci, son désinstalleur et sa vérification de mise à jour. Tous les fichiers séparés du tableau ci-dessus (Setups, Portables, paquets) sont dans `…-All-Files.zip` sur la page de version.
 
 **🎒 Portable sous Linux & Mac :** `…-Python-Tkinter-linux-x86_64-Portable.AppImage` (ou `-arm64-`) est UN seul fichier – rendez-le exécutable (`chmod +x`, ou *Propriétés → Autoriser l'exécution*) puis double-cliquez, rien à installer. Sur Mac, décompressez `…-Python-Tkinter-macos-arm64-Portable.zip` et lancez `SteamIdleAutomation.app` (la première fois : clic droit → **Ouvrir**, car elle n'est pas signée par Apple).
 
@@ -229,6 +229,7 @@ Le programme parle **MCP** (Model Context Protocol), le standard ouvert que comp
 | 3.6.6 | Correctif Flutter : le chiffrement des anciens réglages ne bloque plus config.json | ✅ |
 | 3.6.7 | Un seul Setup Windows animé pour les deux programmes (x64/ARM64), fichiers séparés dans un ZIP | ✅ |
 | 3.6.8 | Mise à jour en quelques secondes sans installateur : téléchargement en arrière-plan, un clic, les jeux continuent | ✅ |
+| 3.6.9 | Programme Flutter sous Linux et macOS, un Setup pour Linux (.run) et un pour macOS (.dmg) | ✅ |
 
 ## Communauté
 

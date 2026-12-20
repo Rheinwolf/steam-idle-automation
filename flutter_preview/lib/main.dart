@@ -57,7 +57,7 @@ import 'core/ach_potential.dart';
 import 'core/catalog.dart';
 
 /// The one place for the app version (window, sidebar, debug log).
-const String kAppVersion = '3.6.8';
+const String kAppVersion = '3.6.9';
 
 void main(List<String> args) {
   Autostart.launchArgs = args;

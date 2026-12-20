@@ -13,13 +13,6 @@ import 'package:steam_idle_preview/core/steam_ffi.dart';
 /// Supports both playtime idling and paced `ISteamUserStats` achievement unlocking
 /// using only standard `dart:ffi` (zero third-party packages).
 
-// Windows Kernel32 HeapAlloc / HeapFree for tiny 1-byte native out-param without external packages
-typedef _GetProcessHeapNative = Pointer<Void> Function();
-typedef _GetProcessHeapDart = Pointer<Void> Function();
-typedef _HeapAllocNative = Pointer<Uint8> Function(Pointer<Void> heap, Uint32 flags, IntPtr bytes);
-typedef _HeapAllocDart = Pointer<Uint8> Function(Pointer<Void> heap, int flags, int bytes);
-typedef _HeapFreeNative = Int32 Function(Pointer<Void> heap, Uint32 flags, Pointer<Uint8> mem);
-typedef _HeapFreeDart = int Function(Pointer<Void> heap, int flags, Pointer<Uint8> mem);
 
 // v3.6.8: when the app hands this worker over to its next version, "<stop file>.handoff"
 // exists and every line is also appended to "<stop file>.out" (the pipe to the old
@@ -90,13 +83,8 @@ Future<void> _unlockAchievements(
     return;
   }
 
-  // Allocate 1-byte native bool flag on Windows process heap
-  final k32 = DynamicLibrary.open('kernel32.dll');
-  final getHeap = k32.lookupFunction<_GetProcessHeapNative, _GetProcessHeapDart>('GetProcessHeap');
-  final heapAlloc = k32.lookupFunction<_HeapAllocNative, _HeapAllocDart>('HeapAlloc');
-  final heapFree = k32.lookupFunction<_HeapFreeNative, _HeapFreeDart>('HeapFree');
-  final heap = getHeap();
-  final outFlag = heapAlloc(heap, 0x08, 4); // HEAP_ZERO_MEMORY
+  // Zeroed native bool flag (works on Windows, Linux and macOS)
+  final outFlag = NativeMem.alloc(4);
 
   var alreadyUnlocked = 0;
   var newlyUnlocked = 0;
@@ -164,7 +152,7 @@ Future<void> _unlockAchievements(
       }
     }
   } finally {
-    heapFree(heap, 0, outFlag);
+    NativeMem.free(outFlag);
   }
 
   _say('ACH_DONE $newlyUnlocked/${alreadyUnlocked + newlyUnlocked}/$total');
@@ -195,22 +183,18 @@ Future<void> _manageAchievements(
   final getTime = api.getTime;
   final getAttr = api.getAttr;
 
-  final k32 = DynamicLibrary.open('kernel32.dll');
-  final heap = k32.lookupFunction<_GetProcessHeapNative, _GetProcessHeapDart>('GetProcessHeap')();
-  final heapAlloc = k32.lookupFunction<_HeapAllocNative, _HeapAllocDart>('HeapAlloc');
-  final heapFree = k32.lookupFunction<_HeapFreeNative, _HeapFreeDart>('HeapFree');
   final allocated = <Pointer<Uint8>>[];
   Pointer<Uint8> cstr(String text) {
     final bytes = utf8.encode(text);
-    final p = heapAlloc(heap, 0x08, bytes.length + 1);
+    final p = NativeMem.alloc(bytes.length + 1);
     p.asTypedList(bytes.length).setAll(0, bytes);
     allocated.add(p);
     return p;
   }
 
-  final flag = heapAlloc(heap, 0x08, 8);
+  final flag = NativeMem.alloc(8);
   allocated.add(flag);
-  final stamp = heapAlloc(heap, 0x08, 8);
+  final stamp = NativeMem.alloc(8);
   allocated.add(stamp);
   try {
     // Wait until Steam has delivered the user's stats (first achievement readable).
@@ -310,7 +294,7 @@ Future<void> _manageAchievements(
     }
   } finally {
     for (final p in allocated) {
-      heapFree(heap, 0, p);
+      NativeMem.free(p);
     }
   }
 }

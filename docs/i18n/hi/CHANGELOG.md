@@ -9,6 +9,13 @@ Steam Idle Automation दो स्वतंत्र प्रोग्रा�
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.6.9] – 2026-12-20
+
+### जोड़ा गया – हर सिस्टम के लिए एक Setup: अब Linux और macOS भी
+- **Linux:** `…-Linux-x86_64-Setup.run` और `…-Linux-arm64-Setup.run` में दोनों प्रोग्राम हैं। इसे `sh <फ़ाइल>` से चलाएँ (या executable बनाकर डबल-क्लिक करें)। यह प्रोसेसर जाँचता है, हर प्रोग्राम के लिए दिखाता है कि नया इंस्टॉल होगा या अपडेट (पुराना संस्करण → नया), आपको Python, Flutter या दोनों चुनने देता है (डेस्कटॉप चल रहा हो तो छोटी विंडो, नहीं तो टेक्स्ट मेनू), चल रहे प्रोग्राम को पहले बंद करता है और root अधिकार नहीं चाहिए। विकल्प: `--python`, `--flutter`, `--all`, `--yes`।
+- **macOS (Apple Silicon):** `…-macOS-Setup.dmg` में दोनों ऐप हैं – जो चाहिए उसे *Applications* में खींचें। वहाँ ऐप बदलना ही अपडेट है।
+- **रिलीज़ पेज:** Windows Setup, Linux Setups, macOS Setup, फ़ोन ऐप, `…-All-Files.zip` (`SHA256SUMS.txt` सहित सभी अलग फ़ाइलें) और बिल्ट-इन अपडेटर के लिए चार `…-Update.zip`।
+
 ## [3.6.8] – 2026-12-20
 
 ### जोड़ा गया – बिना इंस्टॉलर के कुछ सेकंड में अपडेट, चल रहे गेम चलते रहते हैं

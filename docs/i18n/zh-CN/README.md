@@ -4,7 +4,7 @@
 
 > ℹ️ 这是翻译版本，以英文版本为准。
 
-一个带图形界面、面向**你自己的** Steam 游戏库的一体化工具箱：累计游戏时长、按你选择的节奏解锁成就（可选，默认关闭）、领取免费 Steam 包，并提供更多 Steam 辅助功能——无需真正启动游戏，无需终端，也无需手动编辑配置文件。它包含两个独立程序——Python/Tkinter（Windows、macOS Apple Silicon 和 Linux）与 Flutter/Dart（Windows）——以及可选的手机遥控（Android/iOS）。
+一个带图形界面、面向**你自己的** Steam 游戏库的一体化工具箱：累计游戏时长、按你选择的节奏解锁成就（可选，默认关闭）、领取免费 Steam 包，并提供更多 Steam 辅助功能——无需真正启动游戏，无需终端，也无需手动编辑配置文件。它包含两个独立程序——Python/Tkinter（Windows、macOS Apple Silicon 和 Linux）与 Flutter/Dart（Windows、macOS Apple Silicon 和 Linux）——以及可选的手机遥控（Android/iOS）。
 
 > ✅ **最新版本 ([GitHub Releases](https://github.com/Rheinwolf/steam-idle-automation/releases/latest)) – Windows x64、macOS Apple Silicon (ARM64)、Linux x86_64 与 Linux ARM64。** 提供全 4 平台开箱即用安装包（Windows `.exe`、macOS ARM64 `.dmg`、Linux `.tar.gz` + `.deb`），支持本地/API 游戏库、游戏时长、成就（7 种排序）、带内置登录的 Free Packages 以及共享数据目录 `Documents/Steam Idle Automation`。
 
@@ -19,7 +19,7 @@ Steam Idle Automation 以 **两个独立程序** 提供，你可以分别安装�
 | macOS / Linux | `…-Python-Tkinter-macos-arm64.dmg` / `-Portable.zip`、`…-Python-Tkinter-linux-….tar.gz/.deb/-Portable.AppImage` | – |
 | 更新日志 | [CHANGELOG-Python.md](CHANGELOG-Python.md) | [CHANGELOG-Flutter.md](CHANGELOG-Flutter.md) |
 
-**🧩 一个安装程序搞定一切 (Windows)：** `…-Windows-Setup.exe` 是两个程序共用的一个动画安装程序。它会自动选择 x64 或 ARM64，你勾选想要的程序，它会为每个程序显示是全新安装还是更新。每个程序仍有自己的名称、文件夹、快捷方式、卸载程序和更新检查。上表中的所有单独文件（安装程序、便携版、macOS、Linux）都在发布页面的 `…-All-Files.zip` 中。
+**🧩 每个系统一个安装程序：** Windows `…-Windows-Setup.exe`（带动画，自动选择 x64 或 ARM64）、Linux `…-Linux-x86_64-Setup.run` / `…-Linux-arm64-Setup.run`（用 `sh <文件>` 启动）和 macOS `…-macOS-Setup.dmg`——每个都包含两个程序。你选择需要的程序，Windows 和 Linux 的安装程序会为每个程序显示是全新安装还是更新。每个程序仍保留各自的名称、文件夹、快捷方式、卸载程序和更新检查。上表中的所有单独文件（安装程序、便携版、软件包）都在发布页面的 `…-All-Files.zip` 中。
 
 **🎒 Linux 和 Mac 便携版:** `…-Python-Tkinter-linux-x86_64-Portable.AppImage`(或 `-arm64-`)只有一个文件——设为可执行(`chmod +x`,或 *属性 → 允许执行*)后双击即可,无需安装。在 Mac 上解压 `…-Python-Tkinter-macos-arm64-Portable.zip` 并启动 `SteamIdleAutomation.app`(首次:右键 → **打开**,因为它没有 Apple 签名)。
 
@@ -229,6 +229,7 @@ Steam Idle Automation 以 **两个独立程序** 提供，你可以分别安装�
 | 3.6.6 | Flutter 修复：加密旧设置不再占用 config.json | ✅ |
 | 3.6.7 | 两个程序共用一个动画 Windows 安装程序 (x64/ARM64)，单独文件放在一个 ZIP 中 | ✅ |
 | 3.6.8 | 无需安装程序几秒内更新：后台下载、一键、游戏不中断 | ✅ |
+| 3.6.9 | Flutter 程序支持 Linux 和 macOS，Linux（.run）与 macOS（.dmg）各一个安装程序 | ✅ |
 
 ## 社区
 

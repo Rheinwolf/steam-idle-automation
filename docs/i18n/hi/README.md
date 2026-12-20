@@ -4,7 +4,7 @@
 
 > ℹ️ यह एक अनुवाद है। अंग्रेज़ी संस्करण ही मान्य है।
 
-**आपकी अपनी** Steam लाइब्रेरी के लिए ग्राफ़िकल इंटरफ़ेस वाला ऑल-इन-वन टूलबॉक्स: यह प्लेटाइम जोड़ता है, आपकी चुनी गति से अचीवमेंट अनलॉक करता है (वैकल्पिक, डिफ़ॉल्ट रूप से बंद), मुफ़्त Steam पैकेज क्लेम करता है और कई अन्य Steam सहायक सुविधाएँ देता है – बिना कोई गेम वास्तव में चलाए, बिना टर्मिनल और बिना कॉन्फ़िगरेशन फ़ाइलें हाथ से बदले। यह दो स्वतंत्र प्रोग्राम के रूप में आता है – Python/Tkinter (Windows, macOS Apple Silicon और Linux) और Flutter/Dart (Windows) – साथ में एक वैकल्पिक फ़ोन रिमोट (Android/iOS)।
+**आपकी अपनी** Steam लाइब्रेरी के लिए ग्राफ़िकल इंटरफ़ेस वाला ऑल-इन-वन टूलबॉक्स: यह प्लेटाइम जोड़ता है, आपकी चुनी गति से अचीवमेंट अनलॉक करता है (वैकल्पिक, डिफ़ॉल्ट रूप से बंद), मुफ़्त Steam पैकेज क्लेम करता है और कई अन्य Steam सहायक सुविधाएँ देता है – बिना कोई गेम वास्तव में चलाए, बिना टर्मिनल और बिना कॉन्फ़िगरेशन फ़ाइलें हाथ से बदले। यह दो स्वतंत्र प्रोग्राम के रूप में आता है – Python/Tkinter (Windows, macOS Apple Silicon और Linux) और Flutter/Dart (Windows, macOS Apple Silicon और Linux) – साथ में एक वैकल्पिक फ़ोन रिमोट (Android/iOS)।
 
 > ✅ **वर्तमान रिलीज़ ([GitHub Releases](https://github.com/Rheinwolf/steam-idle-automation/releases/latest)) – Windows x64, macOS Apple Silicon (ARM64), Linux x86_64 व Linux ARM64।** सभी 4 प्लेटफ़ॉर्म के लिए तैयार पैकेज (Windows `.exe`, macOS ARM64 `.dmg`, Linux `.tar.gz` + `.deb`), लोकल/API लाइब्रेरी, प्ले-टाइम, अचीवमेंट्स (7 क्रम), मिनी-ब्राउज़र Free Packages और साझा फ़ोल्डर `Documents/Steam Idle Automation`।
 
@@ -19,7 +19,7 @@ Steam Idle Automation **दो स्वतंत्र प्रोग्रा
 | macOS / Linux | `…-Python-Tkinter-macos-arm64.dmg` / `-Portable.zip`, `…-Python-Tkinter-linux-….tar.gz/.deb/-Portable.AppImage` | – |
 | बदलाव सूची | [CHANGELOG-Python.md](CHANGELOG-Python.md) | [CHANGELOG-Flutter.md](CHANGELOG-Flutter.md) |
 
-**🧩 सब कुछ के लिए एक सेटअप (Windows):** `…-Windows-Setup.exe` दोनों प्रोग्राम के लिए एक एनिमेटेड सेटअप है। यह x64 या ARM64 खुद चुनता है, आप जो प्रोग्राम चाहिए उन पर टिक करते हैं, और यह हर एक के लिए दिखाता है कि नया इंस्टॉल होगा या अपडेट। हर प्रोग्राम का अपना नाम, फ़ोल्डर, शॉर्टकट, अनइंस्टॉलर और अपडेट जाँच बना रहता है। ऊपर की तालिका की सारी अलग फ़ाइलें (सेटअप, Portable, macOS, Linux) रिलीज़ पेज पर `…-All-Files.zip` में हैं।
+**🧩 हर सिस्टम के लिए एक Setup:** Windows `…-Windows-Setup.exe` (एनिमेटेड, x64 या ARM64 खुद चुनता है), Linux `…-Linux-x86_64-Setup.run` / `…-Linux-arm64-Setup.run` (`sh <फ़ाइल>` से चलाएँ) और macOS `…-macOS-Setup.dmg` – हर एक में दोनों प्रोग्राम हैं। आप चुनते हैं कि कौन-सा प्रोग्राम चाहिए, और Windows व Linux के Setup हर प्रोग्राम के लिए दिखाते हैं कि नया इंस्टॉल होगा या अपडेट। हर प्रोग्राम का अपना नाम, फ़ोल्डर, शॉर्टकट, अनइंस्टॉलर और अपडेट जाँच बनी रहती है। ऊपर की तालिका की सभी अलग फ़ाइलें (Setups, Portables, पैकेज) रिलीज़ पेज पर `…-All-Files.zip` में हैं।
 
 **🎒 Linux और Mac पर पोर्टेबल:** `…-Python-Tkinter-linux-x86_64-Portable.AppImage` (या `-arm64-`) सिर्फ़ एक फ़ाइल है – इसे चलाने योग्य बनाएँ (`chmod +x`, या *Properties → Allow executing*) और डबल-क्लिक करें, कुछ भी इंस्टॉल नहीं करना। Mac पर `…-Python-Tkinter-macos-arm64-Portable.zip` खोलें और `SteamIdleAutomation.app` चलाएँ (पहली बार: राइट-क्लिक → **Open**, क्योंकि यह Apple से साइन नहीं है)।
 
@@ -229,6 +229,7 @@ Steam Idle Automation **दो स्वतंत्र प्रोग्रा
 | 3.6.6 | Flutter फ़िक्स: पुरानी सेटिंग्स एन्क्रिप्ट करने से अब config.json ब्लॉक नहीं होता | ✅ |
 | 3.6.7 | दोनों प्रोग्राम के लिए एक एनिमेटेड Windows सेटअप (x64/ARM64), अलग फ़ाइलें एक ZIP में | ✅ |
 | 3.6.8 | बिना इंस्टॉलर के कुछ सेकंड में अपडेट: बैकग्राउंड डाउनलोड, एक क्लिक, गेम चलते रहते हैं | ✅ |
+| 3.6.9 | Flutter प्रोग्राम Linux और macOS पर, Linux (.run) और macOS (.dmg) के लिए एक-एक Setup | ✅ |
 
 ## समुदाय
 

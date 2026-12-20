@@ -4,6 +4,14 @@
 
 Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Release. Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [3.6.9] – 2026-12-20
+
+### Neu – Läuft auf Linux und macOS
+- Das Flutter-Programm läuft jetzt auch auf **Linux** (x86_64, ARM64) und **macOS** (Apple Silicon): Es findet Steam dort (Linux inkl. Flatpak und Snap, macOS unter *Application Support*), lädt `libsteam_api` / `steamclient` des jeweiligen Systems, startet den Steam-Worker, öffnet Chrome, Edge, Brave oder Chromium für die Anmeldung und kann sich beim Anmelden selbst starten (macOS-LaunchAgent, Linux-Autostart).
+- Neue Einzeldateien: `…-Flutter-Dart-linux-<arch>.tar.gz` (mit `install.sh`) und `…-Flutter-Dart-macos-arm64-Portable.zip` (in `…-All-Files.zip`).
+- Weiterhin nur unter Windows: das Taskleisten-Symbol und der eingebaute Updater (unter Linux und macOS Updates mit dem neuen Setup installieren).
+- **Tests:** +8 (`test/desktop_platforms_test.dart`)
+
 ## [3.6.8] – 2026-12-20
 
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).

@@ -4,7 +4,7 @@
 
 > ℹ️ Dit is een vertaling. De Engelse versie is leidend.
 
-Een alles-in-één-gereedschapskist met grafische interface voor **je eigen** Steam-bibliotheek: hij verzamelt speeltijd, ontgrendelt achievements in jouw tempo (optioneel, standaard uit), claimt gratis Steam-pakketten en biedt nog veel meer Steam-hulpmiddelen – zonder dat een spel echt start, zonder terminal en zonder configuratiebestanden met de hand te bewerken. Er zijn twee zelfstandige programma's – Python/Tkinter (Windows, macOS Apple Silicon & Linux) en Flutter/Dart (Windows) – plus een optionele afstandsbediening voor je telefoon (Android/iOS).
+Een alles-in-één-gereedschapskist met grafische interface voor **je eigen** Steam-bibliotheek: hij verzamelt speeltijd, ontgrendelt achievements in jouw tempo (optioneel, standaard uit), claimt gratis Steam-pakketten en biedt nog veel meer Steam-hulpmiddelen – zonder dat een spel echt start, zonder terminal en zonder configuratiebestanden met de hand te bewerken. Er zijn twee zelfstandige programma's – Python/Tkinter (Windows, macOS Apple Silicon & Linux) en Flutter/Dart (Windows, macOS Apple Silicon & Linux) – plus een optionele afstandsbediening voor je telefoon (Android/iOS).
 
 > ✅ **Huidige release ([GitHub Releases](https://github.com/Rheinwolf/steam-idle-automation/releases/latest)) – Windows x64, macOS Apple Silicon (ARM64), Linux x86_64 & Linux ARM64.** Kant-en-klare pakketten voor alle 4 platformen (Windows `.exe`, macOS ARM64 `.dmg`, Linux `.tar.gz` + `.deb`), lokale/API-bibliotheek, speeltijd, achievements (7 volgordes), Free Packages met mini-browser en gedeelde map `Documents/Steam Idle Automation`.
 
@@ -19,7 +19,7 @@ Steam Idle Automation bestaat uit **twee onafhankelijke programma's** die je apa
 | macOS / Linux | `…-Python-Tkinter-macos-arm64.dmg` / `-Portable.zip`, `…-Python-Tkinter-linux-….tar.gz/.deb/-Portable.AppImage` | – |
 | Wijzigingslog | [CHANGELOG-Python.md](CHANGELOG-Python.md) | [CHANGELOG-Flutter.md](CHANGELOG-Flutter.md) |
 
-**🧩 Eén Setup voor alles (Windows):** `…-Windows-Setup.exe` is ÉÉN geanimeerde Setup voor beide programma's. Hij kiest zelf x64 of ARM64, jij vinkt aan welk(e) programma('s) je wilt, en hij toont per programma of het nieuw wordt geïnstalleerd of bijgewerkt. Elk programma houdt eigen naam, map, snelkoppeling, verwijderprogramma en updatecontrole. Alle losse bestanden uit de tabel hierboven (Setups, Portables, macOS, Linux) staan in `…-All-Files.zip` op de releasepagina.
+**🧩 Eén Setup per systeem:** Windows `…-Windows-Setup.exe` (geanimeerd, kiest zelf x64 of ARM64), Linux `…-Linux-x86_64-Setup.run` / `…-Linux-arm64-Setup.run` (start met `sh <bestand>`) en macOS `…-macOS-Setup.dmg` – elk bevat beide programma's. Je kiest welk(e) programma('s) je wilt, en de Setups voor Windows en Linux tonen per programma of het nieuw wordt geïnstalleerd of bijgewerkt. Elk programma houdt zijn eigen naam, map, snelkoppeling, verwijderprogramma en updatecontrole. Alle losse bestanden uit de tabel hierboven (Setups, Portables, pakketten) staan in `…-All-Files.zip` op de releasepagina.
 
 **🎒 Portable op Linux & Mac:** `…-Python-Tkinter-linux-x86_64-Portable.AppImage` (of `-arm64-`) is ÉÉN bestand – maak het uitvoerbaar (`chmod +x`, of *Eigenschappen → Uitvoeren toestaan*) en dubbelklik, niets te installeren. Op een Mac pak je `…-Python-Tkinter-macos-arm64-Portable.zip` uit en start je `SteamIdleAutomation.app` (eerste keer: rechtsklik → **Open**, omdat de app niet door Apple ondertekend is).
 
@@ -229,6 +229,7 @@ Het programma spreekt **MCP** (Model Context Protocol), de open standaard die Cl
 | 3.6.6 | Flutter-fix: versleutelen van oude instellingen blokkeert config.json niet meer | ✅ |
 | 3.6.7 | Eén geanimeerde Windows-Setup voor beide programma's (x64/ARM64), losse bestanden in één ZIP | ✅ |
 | 3.6.8 | Update in seconden zonder installer: download op de achtergrond, één klik, lopende games gaan door | ✅ |
+| 3.6.9 | Flutter-programma op Linux en macOS, één Setup voor Linux (.run) en één voor macOS (.dmg) | ✅ |
 
 ## Community
 
