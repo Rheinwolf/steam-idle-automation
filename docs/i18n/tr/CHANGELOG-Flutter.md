@@ -4,6 +4,14 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [3.6.1] – 2026-12-20
+
+### Eklendi – Yerel Windows ARM64 indirmeleri
+- **Windows ARM64:** ARM dizüstüleri (ör. Snapdragon X) için yeni indirmeler: `…-Flutter-Dart-windows-arm64-Setup.exe` / `…-windows-arm64-Portable.exe` / `…-windows-arm64-Portable.zip`. Pencere, Windows'un x64 öykünmesi yerine yerel ARM64 kodu olarak çalışır.
+- **Steam kısmı x64 kalır:** Valve, Steam kitaplığını (`steam_api64.dll`) yalnızca x64 için sunar ve bir ARM64 programı onu yükleyemez. Bu yüzden oyun başına çalışan küçük worker x64 kalır ve tıpkı ARM dizüstülerindeki Steam'in kendisi gibi Windows'un öykünmesinde çalışır. Pencerenin yanındaki `steam_worker.exe` x64 sürümüdür.
+- **Güncellemeler ARM64 kalır:** ARM64 sürümü yalnızca ARM64 dosyalarıyla güncellenir, x64 sürümü bunları asla seçmez.
+- **Tests:** +1 (`updater_test.dart`), CI builds the ARM64 window on a real Windows ARM64 machine
+
 ## [3.5.8] – 2026-12-20
 
 ### Değiştirildi – Windows .exe dosyaları Microsoft Defender'a artık kötü amaçlı yazılım gibi görünmüyor

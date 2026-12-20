@@ -4,6 +4,14 @@
 
 Os dois programas compartilham um mesmo número de versão e saem no mesmo release. Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [3.6.1] – 2026-12-20
+
+### Adicionado – Downloads nativos para Windows ARM64
+- **Windows ARM64:** novos downloads para notebooks ARM (ex.: Snapdragon X): `…-Flutter-Dart-windows-arm64-Setup.exe` / `…-windows-arm64-Portable.exe` / `…-windows-arm64-Portable.zip`. A janela roda como código ARM64 nativo em vez da emulação x64 do Windows.
+- **A parte do Steam continua x64:** a Valve só fornece a biblioteca do Steam (`steam_api64.dll`) para x64, e um programa ARM64 não consegue carregá-la. Por isso o pequeno worker por jogo continua x64 e roda na emulação do Windows, assim como o próprio Steam em notebooks ARM. O `steam_worker.exe` ao lado da janela é a versão x64.
+- **Atualizações continuam ARM64:** a versão ARM64 só se atualiza com arquivos ARM64; a versão x64 nunca os escolhe.
+- **Tests:** +1 (`updater_test.dart`), CI builds the ARM64 window on a real Windows ARM64 machine
+
 ## [3.5.8] – 2026-12-20
 
 ### Alterado – Os .exe do Windows não parecem mais malware para o Microsoft Defender

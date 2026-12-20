@@ -220,6 +220,7 @@ Le programme parle **MCP** (Model Context Protocol), le standard ouvert que comp
 | 3.5.7 | Feuille de route de nouveau complète, chaque version devient un déploiement GitHub | ✅ |
 | 3.5.8 | .exe Windows avec son propre bootloader et des détails de fichier (éditeur Rheinwolf), moins de fausses alertes Defender | ✅ |
 | 3.5.9 | Chaque version reçoit aussi son package ; anciennes versions enregistrées comme déploiements | ✅ |
+| 3.6.1 | Téléchargements Windows ARM64 natifs pour les deux programmes (le worker Steam reste x64) | ✅ |
 
 ## Communauté
 

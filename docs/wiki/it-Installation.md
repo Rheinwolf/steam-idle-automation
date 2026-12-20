@@ -9,6 +9,7 @@ Apri [Releases](https://github.com/Rheinwolf/steam-idle-automation/releases) e s
 | Windows – entrambi | `SteamIdleAutomation-vX.Y.Z-Combo-Setup.exe` | un installer per tutti e due, togli la spunta a quello che non vuoi |
 | Windows – Flutter | `…-Flutter-Dart-Setup.exe` / `…-Flutter-Dart-Portable.exe` | installer / un file, senza installazione |
 | Windows – Python | `…-Python-Tkinter-Setup.exe` / `…-Python-Tkinter-Portable.exe` | installer / un file, senza installazione |
+| Windows ARM64 (es. Snapdragon) | `…-windows-arm64-Setup.exe` / `…-windows-arm64-Portable.exe` | finestra nativa ARM64; la parte Steam gira nell'emulazione x64 di Windows |
 | macOS (Apple Silicon) | `…-Python-Tkinter-macos-arm64.dmg` / `…-macos-arm64-Portable.zip` | trascina in *Applicazioni* / decomprimi e avvia |
 | Linux x86_64 / Steam Deck | `…-linux-amd64.deb`, `…-linux-x86_64.tar.gz`, `…-linux-x86_64-Portable.AppImage` | pacchetto / archivio con `install.sh` / un file |
 | Linux arm64 | lo stesso con `arm64` | |

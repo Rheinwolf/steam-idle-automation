@@ -4,6 +4,14 @@
 
 Les deux programmes partagent un même numéro de version et sont publiés ensemble. Une version absente ici ne contient aucune modification de ce programme.
 
+## [3.6.1] – 2026-12-20
+
+### Ajouté – Téléchargements Windows ARM64 natifs
+- **Windows ARM64 :** nouveaux téléchargements pour les portables ARM (p. ex. Snapdragon X) : `…-Python-Tkinter-windows-arm64-Setup.exe` / `…-windows-arm64-Portable.exe`. La fenêtre tourne en code ARM64 natif au lieu de l'émulation x64 de Windows.
+- **La partie Steam reste x64 :** Valve ne fournit la bibliothèque Steam (`steam_api64.dll`) qu'en x64, et un programme ARM64 ne peut pas la charger. Le petit worker par jeu reste donc x64 et tourne dans l'émulation de Windows, comme Steam lui-même sur les portables ARM. Il est inclus dans le téléchargement ARM64 sous le nom `steam_worker_x64.exe`.
+- **Les mises à jour restent ARM64 :** la version ARM64 ne se met à jour qu'avec des fichiers ARM64, la version x64 ne les prend jamais.
+- **Tests:** +6 (`tests/test_worker_launch.py`, `tests/test_updater.py`), CI builds both programs on a real Windows ARM64 machine
+
 ## [3.5.9] – 2026-12-20
 
 ### Ajouté – Chaque version a un package

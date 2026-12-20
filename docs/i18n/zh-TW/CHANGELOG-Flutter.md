@@ -4,6 +4,14 @@
 
 兩個程式共用一個版本號，並在同一個發佈中提供。此處缺少的版本表示該程式在該版本中沒有變更。
 
+## [3.6.1] – 2026-12-20
+
+### 新增 – 原生 Windows ARM64 下載
+- **Windows ARM64：** 適用於 ARM 筆電（如 Snapdragon X）的新下載：`…-Flutter-Dart-windows-arm64-Setup.exe` / `…-windows-arm64-Portable.exe` / `…-windows-arm64-Portable.zip`。視窗以原生 ARM64 程式碼執行，而不是在 Windows 的 x64 模擬中。
+- **Steam 部分仍為 x64：** Valve 只提供 x64 版的 Steam 函式庫（`steam_api64.dll`），ARM64 程式無法載入它。因此每個遊戲的小型工作程序仍是 x64，在 Windows 的模擬中執行，就像 ARM 筆電上的 Steam 本身一樣。視窗旁邊的 `steam_worker.exe` 是 x64 版本。
+- **更新維持 ARM64：** ARM64 版只會更新為 ARM64 檔案，x64 版永遠不會選用它們。
+- **Tests:** +1 (`updater_test.dart`), CI builds the ARM64 window on a real Windows ARM64 machine
+
 ## [3.5.8] – 2026-12-20
 
 ### 變更 – Windows .exe 不再被 Microsoft Defender 誤認為惡意軟體

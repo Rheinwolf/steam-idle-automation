@@ -9,6 +9,7 @@
 | Windows – 两个程序 | `SteamIdleAutomation-vX.Y.Z-Combo-Setup.exe` | 两者合一的安装程序，取消勾选不需要的 |
 | Windows – Flutter | `…-Flutter-Dart-Setup.exe` / `…-Flutter-Dart-Portable.exe` | 安装程序 / 单文件，免安装 |
 | Windows – Python | `…-Python-Tkinter-Setup.exe` / `…-Python-Tkinter-Portable.exe` | 安装程序 / 单文件，免安装 |
+| Windows ARM64（如 Snapdragon） | `…-windows-arm64-Setup.exe` / `…-windows-arm64-Portable.exe` | 窗口为原生 ARM64；Steam 部分在 Windows 的 x64 仿真中运行 |
 | macOS（Apple Silicon） | `…-Python-Tkinter-macos-arm64.dmg` / `…-macos-arm64-Portable.zip` | 拖到*应用程序* / 解压后启动 |
 | Linux x86_64 / Steam Deck | `…-linux-amd64.deb`、`…-linux-x86_64.tar.gz`、`…-linux-x86_64-Portable.AppImage` | 软件包 / 带 `install.sh` 的压缩包 / 单文件 |
 | Linux arm64 | 同上，带 `arm64` | |
