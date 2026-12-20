@@ -1,6 +1,8 @@
 // GENERATED from the German UI texts (keys) – keep keys identical to the tr('…') calls.
 // ignore_for_file: lines_longer_than_80_chars
 
+import 'profile_features.dart' show kAchCountExplainDe;
+
 /// English UI texts, keyed by the German original.
 const Map<String, String> enTexts = {
   '0 Min.': '0 min',
@@ -935,4 +937,17 @@ const Map<String, String> enTexts = {
   '⑧ Realistische Spanne (Tempo von Free Packages): {0} bis {1}': '⑧ Realistic range (Free Packages speed): {0} to {1}',
   'Playtime ist endlos · alles andere ≈ {0}': 'Playtime is endless · everything else ≈ {0}',
   '{0} · Engpass: {1}': '{0} · bottleneck: {1}',
+  'Freigeschaltet (Bibliothek)': 'Unlocked (library)',
+  'Ganze Bibliothek: jedes Achievement jedes Spiels, das du besitzt.': 'Whole library: every achievement of every game you own.',
+  'Steam-Profil': 'Steam profile',
+  'prüfe {0} / {1} Spiele …': 'checking {0} / {1} games …',
+  '{0} perfekt · {1} zählen nicht': '{0} perfect · {1} not counted',
+  'Wie das Steam-Profil: Spiele mit „Steam is learning about this game“ zählt Steam nicht mit.': 'Like the Steam profile: games marked "Steam is learning about this game" are not counted by Steam.',
+  'Achievements zählen: ganze Bibliothek': 'Count achievements: whole library',
+  'Achievements zählen: wie das Steam-Profil': 'Count achievements: like the Steam profile',
+  'Warum zwei Zahlen?': 'Why two numbers?',
+  'Warum zeigt Steam weniger Achievements?': 'Why does Steam show fewer achievements?',
+  'Steam-Profil-Zählung: prüfe {0} Spiele im Steam-Store (einmalig, danach gemerkt) …': 'Steam profile count: checking {0} games on the Steam store (once, then remembered) …',
+  'Steam-Profil-Zählung: fertig – {0} von {1} Spielen mit Achievements zählt Steam nicht („Steam is learning about this game“).': 'Steam profile count: done – {0} of {1} games with achievements are not counted by Steam ("Steam is learning about this game").',
+  kAchCountExplainDe: 'Neither number is wrong – they count different things.\n\nWHOLE LIBRARY\nThe app asks Steam for every game you own: how many achievements it has and how many you unlocked, and adds it all up. Every achievement counts, from every game.\n\nLIKE THE STEAM PROFILE\nYour profile (Achievement Showcase, Achievement Collector, Completed Games) is stricter. Games whose store page shows "Steam is learning about this game" (formerly "Profile Features Limited") are left out. Steam\'s own tooltip says: "does not contribute to global Achievement or game collector counts". Steam lifts that limit automatically once a game has enough sales and real players, so cheap games with many achievements are often left out.\n\nHOW THE APP FINDS OUT\n1. More than 100 achievements: counts (limited games may not have more).\n2. Steam Trading Cards: counts (cards need full profile features).\n3. Otherwise the app reads the store page, one page every 2 seconds, so Steam never blocks it.\nThe answers are kept in profile_features_cache.json: "counts" for 60 days, "not counted" for 7 days.\n\nWHY IT CAN STILL DIFFER A LITTLE\n• Games without a store page any more (removed, region-locked) cannot be checked. The app counts them.\n• Steam stores the profile number and updates it with a delay. Unlocking one new achievement often makes Steam recount.\n• Steam counts every game on your account, also the ones the app skips (exclusion list, filter). So does this number.\n\nFun fact: Valve introduced the limit in 2019 because of games built only to hand out thousands of achievements.',
 };
