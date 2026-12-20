@@ -221,19 +221,21 @@ class TrayGuiTests(unittest.TestCase):
                 cfg.set_data_dir(Path(tmp))
                 save_settings(Settings(debug_log_level="off", steam_path="__nonexistent__",
                                        close_action="quit"), cfg.CONFIG_FILE)
-                wm.save(cfg.WINDOW_FILE, wm.WindowState(120, 90, 1100, 760, "normal"))
+                wm.save(cfg.WINDOW_FILE, wm.WindowState(10, 10, 980, 660, "normal"))
                 root = tk.Tk()
                 apply_theme(root)
                 app = App(root)
                 for _ in range(20):
                     root.update()
-                self.assertEqual(wm.parse_geometry(root.wm_geometry())[2:], (1100, 760))
-                root.geometry("1000x700+200+150")
+                # Sizes sit between the app minimum (960x620) and the 1024x768 screen of the Windows CI runner,
+                # where bigger windows are (correctly) clamped to the monitor.
+                self.assertEqual(wm.parse_geometry(root.wm_geometry())[2:], (980, 660))
+                root.geometry("970x640+20+20")
                 for _ in range(20):
                     root.update()
                 app.on_close(defer_destroy_ms=0)
                 saved = wm.load(cfg.WINDOW_FILE)
-                self.assertEqual((saved.w, saved.h), (1000, 700))
+                self.assertEqual((saved.w, saved.h), (970, 640))
                 self.assertEqual(saved.state, "normal")
         finally:
             for p in quiet:
