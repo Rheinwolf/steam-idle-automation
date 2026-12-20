@@ -465,6 +465,10 @@ class Settings:
         return problems
 
 
+# AppID lists in config.json whose order means nothing; saved sorted (v3.6.0).
+ID_SET_KEYS = ("excluded", "extra_appids", "pause_ignore")
+
+
 def parse_excluded(text: str) -> list[int]:
     """Read AppIDs from free text: numbers separated by commas, spaces or lines."""
     ids = []
@@ -659,6 +663,9 @@ def save_settings(settings: Settings, path: Optional[Path] = None) -> None:
     """
     target = CONFIG_FILE if path is None else Path(path)
     ours = asdict(settings)
+    for key in ID_SET_KEYS:  # v3.6.0: AppID lists are sets – stored 0 to infinity
+        if isinstance(ours.get(key), list):
+            ours[key] = sorted({int(x) for x in ours[key]})
     blank_cookies = False
     if not settings.free_save_cookies:
         # Keep Steam web cookies strictly in RAM unless the user explicitly opted into disk storage.

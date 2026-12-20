@@ -232,6 +232,7 @@ The program speaks **MCP** (Model Context Protocol), the open standard that Clau
 | 3.5.7 | Complete roadmap again, every release becomes a GitHub deployment | ✅ |
 | 3.5.8 | Windows .exe with its own bootloader and file details (publisher Rheinwolf), fewer Defender false alarms | ✅ |
 | 3.5.9 | Every release also gets its package; old releases recorded as deployments | ✅ |
+| 3.6.0 | Every JSON file readable and sorted A–Z / 0–∞, new entries filed in place | ✅ |
 | 3.6.1 | Native Windows ARM64 downloads for both programs (Steam worker stays x64) | ✅ |
 
 ## For developers

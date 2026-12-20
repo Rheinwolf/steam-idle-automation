@@ -12,6 +12,15 @@ Ambos programas comparten un mismo número de versión y se publican juntos. Una
 - **Las actualizaciones siguen en ARM64:** la versión ARM64 solo se actualiza con archivos ARM64; la versión x64 nunca los elige.
 - **Tests:** +6 (`tests/test_worker_launch.py`, `tests/test_updater.py`), CI builds both programs on a real Windows ARM64 machine
 
+## [3.6.0] – 2026-12-20
+
+### Cambiado – Cada archivo JSON es legible y está ordenado
+- **Ordenado de la A a la Z y de 0 a infinito:** cada archivo de datos que escribe el programa (ajustes, listas de juegos terminados, comprobación del perfil de Steam, cachés de la tienda, precios …) ahora muestra sus entradas en orden de lectura: nombres alfabéticamente, AppID por valor (9 antes de 10 antes de 100). Un juego recién comprobado se coloca en su sitio en lugar de añadirse al final.
+- **Legible en todas partes:** todos los archivos JSON usan ahora el formato legible con una entrada por línea; ninguno es ya una línea interminable. El archivo de registro no cambia.
+- **El orden con significado se mantiene:** las listas cuyo orden importa (reglas de colecciones, orden de búsqueda, historiales) lo conservan. Las listas de AppID (lista de exclusión, AppID adicionales, excepciones de pausa) se guardan ordenadas.
+- **Igual en ambas aplicaciones:** Python y Flutter escriben exactamente el mismo archivo. Los archivos existentes se ordenan la próxima vez que se guardan.
+- **Tests:** +6 (`tests/test_readable_json.py`), `tests/test_autostart.py` extended
+
 ## [3.5.9] – 2026-12-20
 
 ### Añadido – Cada versión tiene un paquete

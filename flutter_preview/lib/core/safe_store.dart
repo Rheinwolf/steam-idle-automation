@@ -3,6 +3,7 @@ import 'dart:io';
 import 'dart:math';
 
 import 'debug_log.dart';
+import 'readable_json.dart';
 
 /// Crash-safe, merge-aware JSON storage — the Dart twin of
 /// `src/steam_idle/safe_store.py` (same file names, same lock, same merge rules).
@@ -277,12 +278,15 @@ class SafeStore {
     }
   }
 
-  static String encode(Object? data, {String? indent = '  '}) =>
-      '${indent == null ? jsonEncode(data) : JsonEncoder.withIndent(indent).convert(data)}\n';
+  /// Every JSON file of the app: readable, keys A to Z / 0 to infinity (v3.6.0,
+  /// [indent] is ignored). Same layout as Python's `safe_store.dumps`.
+  static String encode(Object? data, {String? indent = '  '}) => readableJson(data);
 
+  /// Writes JSON crash-safely, always in the readable sorted layout. A ready [text]
+  /// is parsed and laid out the same way, so no file can skip the sorting.
   static Future<void> atomicWriteJson(String path, Object? data,
           {String? indent = '  ', String? text, bool keepBackup = true}) =>
-      atomicWriteText(path, text ?? encode(data, indent: indent), keepBackup: keepBackup);
+      atomicWriteText(path, encode(data ?? (text == null ? null : jsonDecode(text))), keepBackup: keepBackup);
 
   // ------------------------------------------------------------------ read
 

@@ -12,6 +12,15 @@
 - **更新保持 ARM64：** ARM64 版只会更新为 ARM64 文件，x64 版永远不会选用它们。
 - **Tests:** +6 (`tests/test_worker_launch.py`, `tests/test_updater.py`), CI builds both programs on a real Windows ARM64 machine
 
+## [3.6.0] – 2026-12-20
+
+### 变更 – 每个 JSON 文件都易读且已排序
+- **按 A 到 Z、0 到无穷排序:** 程序写入的每个数据文件（设置、已完成游戏列表、Steam 个人资料检查、商店缓存、价格……）现在都按阅读顺序列出条目：名称按字母顺序，AppID 按数值大小（9 在 10 之前，10 在 100 之前）。新检查的游戏会插入到它的位置，而不是追加到末尾。
+- **处处易读:** 所有 JSON 文件现在都使用每行一个条目的易读格式，不再有无尽的一整行。日志文件保持不变。
+- **有意义的顺序保持不变:** 顺序有意义的列表（收藏夹规则、搜索顺序、时间线）保持原有顺序。AppID 列表（排除列表、额外 AppID、暂停例外）按排序保存。
+- **两个应用完全一致:** Python 版和 Flutter 版写出完全相同的文件。现有文件会在下次保存时排序。
+- **Tests:** +6 (`tests/test_readable_json.py`), `tests/test_autostart.py` extended
+
 ## [3.5.9] – 2026-12-20
 
 ### 新增 – 每次发布都有软件包
