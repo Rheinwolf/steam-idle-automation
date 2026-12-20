@@ -49,9 +49,19 @@ class ReleaseWorkflowTest(unittest.TestCase):
         builds = set(re.findall(r"\n  (build-[\w-]+):\n", self.text))
         needs = re.search(r"needs: \[([^\]]*)\]", job).group(1)
         self.assertEqual(set(n.strip() for n in needs.split(",")), builds | {"release"})
-        self.assertLess(job.index("-All-Files.zip\" --clobber"), job.index("-X DELETE"))
-        for kept in ("*-Windows-Setup.exe", "*-Android.apk", "*-iOS-unsigned.ipa", "*-Update.zip"):
-            self.assertIn(kept, job)
+        # v3.6.9: the packing lives in packaging/pack_all_files.sh (also used by
+        # repack-release.yml); gh needs GH_REPO because there is no git remote of
+        # its own (v3.6.8's upload failed with "not a git repository").
+        self.assertIn("bash packaging/pack_all_files.sh", job)
+        self.assertIn("GH_REPO: ${{ github.repository }}", job)
+        script = (WORKFLOW.parents[2] / "packaging" / "pack_all_files.sh").read_text(encoding="utf-8")
+        self.assertLess(script.index("-All-Files.zip\" --clobber"), script.index("-X DELETE"))
+        for kept in ("*-Windows-Setup.exe", "*-Linux-*-Setup.run", "*-macOS-Setup.dmg",
+                     "*-Android.apk", "*-iOS-unsigned.ipa", "*-Update.zip"):
+            self.assertIn(kept, script)
+        repack = (WORKFLOW.parent / "repack-release.yml").read_text(encoding="utf-8")
+        self.assertIn("GH_REPO: ${{ github.repository }}", repack)
+        self.assertNotIn("${{ inputs.version }}\"", repack)  # typed text reaches the shell only via env
 
     def test_update_zips_for_the_built_in_updater(self):
         for name in ("-Python-Tkinter-windows-x64-Update.zip", "-Python-Tkinter-windows-arm64-Update.zip",

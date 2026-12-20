@@ -15,6 +15,7 @@ Steam Idle Automation 由两个独立程序组成，每个程序都有自己的�
 - **Linux：** `…-Linux-x86_64-Setup.run` 和 `…-Linux-arm64-Setup.run` 包含两个程序。用 `sh <文件>` 启动（或设为可执行后双击）。它会检查处理器，显示每个程序是全新安装还是更新（旧版本 → 新版本），让你选择 Python、Flutter 或两者（有桌面时弹出小窗口，否则为文本菜单），先关闭正在运行的程序，且无需 root 权限。选项：`--python`、`--flutter`、`--all`、`--yes`。
 - **macOS（Apple Silicon）：** `…-macOS-Setup.dmg` 包含两个应用——把需要的拖到*应用程序*。在那里替换应用即为更新。
 - **发布页面：** Windows 安装程序、Linux 安装程序、macOS 安装程序、手机应用、`…-All-Files.zip`（所有单独文件及 `SHA256SUMS.txt`）以及供内置更新器使用的四个 `…-Update.zip`。
+- **修复：** 3.6.8 版本未能上传其 `…-All-Files.zip`（打包步骤缺少仓库信息）；现已补打包，今后每个版本都会可靠地完成这一步。
 
 ## [3.6.8] – 2026-12-20
 

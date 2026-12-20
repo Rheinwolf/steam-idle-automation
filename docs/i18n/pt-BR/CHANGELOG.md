@@ -15,6 +15,7 @@ O Steam Idle Automation é formado por dois programas independentes, cada um com
 - **Linux:** `…-Linux-x86_64-Setup.run` e `…-Linux-arm64-Setup.run` trazem os dois programas. Abra com `sh <arquivo>` (ou torne-o executável e dê dois cliques). Ele verifica o processador, mostra para cada programa se será instalado do zero ou atualizado (versão antes → depois), deixa você escolher Python, Flutter ou ambos (uma janelinha quando há um desktop, senão um menu de texto), fecha antes um programa em execução e não precisa de root. Opções: `--python`, `--flutter`, `--all`, `--yes`.
 - **macOS (Apple Silicon):** `…-macOS-Setup.dmg` traz os dois apps – arraste o(s) que quiser para *Aplicativos*. Substituir o app lá é a atualização.
 - **Página da versão:** Setup do Windows, Setups do Linux, Setup do macOS, os apps de celular, `…-All-Files.zip` (todos os arquivos avulsos com `SHA256SUMS.txt`) e os quatro `…-Update.zip` para o atualizador embutido.
+- **Corrigido:** a versão 3.6.8 não conseguiu enviar seu `…-All-Files.zip` (faltava o repositório na etapa de empacotamento); ele é empacotado depois, e toda versão agora faz isso de forma confiável.
 
 ## [3.6.8] – 2026-12-20
 
