@@ -424,8 +424,9 @@ jobs:
       - name: Switch Flutter to the native ARM64 Dart SDK + engine
         shell: pwsh
         run: |
-          $root = "${{ steps.flutter.outputs['CACHE-PATH'] }}"
+          $root = $env:FLUTTER_ROOT  # set by flutter-action (the folder that holds bin\flutter.bat)
           if (-not $root) { $root = Split-Path (Split-Path (Get-Command flutter).Source) }
+          $root = (Resolve-Path $root).Path
           Remove-Item -Force "$root\bin\cache\engine-dart-sdk.stamp" -ErrorAction SilentlyContinue
           & "$root\bin\internal\update_dart_sdk.ps1"
           $dartVer = & "$root\bin\dart.bat" --version 2>&1 | Out-String
