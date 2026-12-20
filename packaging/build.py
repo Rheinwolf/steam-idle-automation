@@ -33,6 +33,11 @@ ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist"
 BUILD = ROOT / "build"
 ENTRY = ROOT / "src" / "steam_idle" / "entry.py"
+WORKER_ENTRY = ROOT / "packaging" / "worker_entry.py"
+X64_WORKER_NAME = "steam_worker_x64.exe"  # same name as steam_idle.worker_launch.X64_WORKER_NAME
+# Windows ARM64 only: the x64 helper built by the x64 job is put here (fixed place, see --with-x64-worker)
+X64_WORKER_DROP = ROOT / "x64worker" / X64_WORKER_NAME
+_X64_WORKER: Path | None = None
 ICON_ICO = ROOT / "assets" / "icon.ico"
 ICON_PNG = ROOT / "assets" / "icon.png"
 REMOTE_WEB = ROOT / "src" / "steam_idle" / "remote_web" / "index.html"
@@ -62,6 +67,13 @@ def host_arch() -> tuple[str, str]:
     return raw or "unknown", raw or "unknown"
 
 
+def windows_tag() -> str:
+    """File-name part of the Windows build: ``""`` for x64, ``"-windows-arm64"`` for native ARM64."""
+    if sys.platform == "win32" and host_arch()[0] == "arm64":
+        return "-windows-arm64"
+    return ""
+
+
 def ensure_icons() -> None:
     if not ICON_ICO.is_file() or not ICON_PNG.is_file() or not ICON_ICNS.is_file():
         subprocess.run([sys.executable, str(ROOT / "packaging" / "make_icon.py")], cwd=ROOT, check=True)
@@ -72,7 +84,9 @@ def find_iscc() -> Path | None:
     if which:
         return Path(which)
     candidates = [
-        Path(os.environ.get("LOCALAPPDATA", "")) / "Programs" / "Inno Setup 6" / "ISCC.exe",
+        # per-user Inno install (%LOCALAPPDATA%); built from the home folder so no environment
+        # value ends up in the ISCC command line (CodeQL "uncontrolled command line")
+        Path.home() / "AppData" / "Local" / "Programs" / "Inno Setup 6" / "ISCC.exe",
         Path(r"C:\Program Files (x86)\Inno Setup 6\ISCC.exe"),
         Path(r"C:\Program Files\Inno Setup 6\ISCC.exe"),
     ]
@@ -108,6 +122,9 @@ def _pyinstaller_common(version: str, *, windowed: bool = True) -> list[str]:
     # The manual (wiki, 17 languages): AI assistants read it through MCP (get_help, sia://help/…)
     cmd += ["--add-data", f"{WIKI}{os.pathsep}docs/wiki"]
     cmd += ["--hidden-import", "steam_idle.mcp_stdio"]
+    if _X64_WORKER is not None:
+        # Windows ARM64: Valve's Steam DLL is x64-only, so workers run in this bundled x64 helper
+        cmd += ["--add-binary", f"{_X64_WORKER}{os.pathsep}."]
     for mod in EXCLUDES:
         cmd += ["--exclude-module", mod]
     return cmd
@@ -190,8 +207,33 @@ def _version_file_args(version: str, name: str, description: str) -> list[str]:
     return ["--version-file", str(target)]
 
 
+def build_x64_worker(version: str) -> Path:
+    """``steam_worker_x64.exe``: only the background worker, for the Windows ARM64 build.
+
+    Built on an x64 machine; the ARM64 build bundles it (``--x64-worker``).
+    """
+    name = X64_WORKER_NAME[:-4]
+    cmd = [
+        sys.executable, "-m", "PyInstaller", "--noconfirm", "--clean",
+        "--paths", str(ROOT / "src"),
+        "--hidden-import", "steam_idle.worker",
+        "--windowed",  # like the main .exe: no console window flashing up per game
+        *_version_file_args(version, name, f"{PRODUCT} (x64 Steam helper for Windows ARM64)"),
+        "--onefile", "--name", name,
+        "--workpath", str(BUILD / "x64_worker"),
+        "--specpath", str(BUILD / "spec"),
+        "--distpath", str(DIST),
+    ]
+    if sys.platform == "win32":
+        cmd += ["--icon", str(ICON_ICO)]
+    for mod in [*EXCLUDES, "tkinter", "_tkinter"]:
+        cmd += ["--exclude-module", mod]
+    subprocess.run([*cmd, str(WORKER_ENTRY)], cwd=ROOT, check=True)
+    return DIST / X64_WORKER_NAME
+
+
 def build_portable(version: str) -> Path:
-    name = f"SteamIdleAutomation-v{version}-Python-Tkinter-Portable"
+    name = f"SteamIdleAutomation-v{version}-Python-Tkinter{windows_tag()}-Portable"
     cmd = [
         *_pyinstaller_common(version, windowed=True),
         *_version_file_args(version, name, f"{PRODUCT} (Portable)"),
@@ -231,10 +273,11 @@ def build_installer(version: str, require_iscc: bool = True) -> Path | None:
     flag = DIST / "installed.flag"
     flag.write_text("installed\n", encoding="utf-8")
     try:
-        subprocess.run([str(iscc), f"/DAppVersion={version}", str(ISS)], cwd=ROOT, check=True)
+        arch_define = ["/DArm64"] if windows_tag() else []
+        subprocess.run([str(iscc), f"/DAppVersion={version}", *arch_define, str(ISS)], cwd=ROOT, check=True)
     finally:
         flag.unlink(missing_ok=True)
-    return DIST / f"SteamIdleAutomation-v{version}-Python-Tkinter-Setup.exe"
+    return DIST / f"SteamIdleAutomation-v{version}-Python-Tkinter{windows_tag()}-Setup.exe"
 
 
 # -- macOS (Apple Silicon ARM64 / Intel) -------------------------------------
@@ -548,7 +591,8 @@ def build_linux_deb(version: str, onedir: Path) -> Path | None:
 
 # -- Smoke tests -------------------------------------------------------------
 
-def _smoke_worker_binary(label: str, exe: Path, extra_env: dict[str, str] | None = None) -> None:
+def _smoke_worker_binary(label: str, exe: Path, extra_env: dict[str, str] | None = None,
+                         *, mcp: bool = True) -> None:
     if not exe.is_file():
         raise FileNotFoundError(f"Expected built executable missing: {exe}")
     missing_lib = (
@@ -574,7 +618,8 @@ def _smoke_worker_binary(label: str, exe: Path, extra_env: dict[str, str] | None
                 f"stdout={proc.stdout!r}, stderr={proc.stderr!r}"
             )
         print(f"Smoke test OK: {label} ({mode})")
-    _smoke_mcp(label, exe, extra_env)
+    if mcp:
+        _smoke_mcp(label, exe, extra_env)
 
 
 def _smoke_mcp(label: str, exe: Path, extra_env: dict[str, str] | None = None) -> None:
@@ -620,8 +665,11 @@ def _smoke_macos_zip(version: str, arch: str) -> None:
 def smoke_test(version: str, portable: bool = True, installer: bool = True) -> None:
     """Verify packaged executables dispatch ``--worker`` and stream STATUS lines cleanly."""
     if sys.platform == "win32":
+        if _X64_WORKER is not None:
+            # runs in Windows' x64 emulation on the ARM64 build machine
+            _smoke_worker_binary("x64-helper", _X64_WORKER, mcp=False)
         if portable:
-            _smoke_worker_binary("portable", DIST / f"SteamIdleAutomation-v{version}-Python-Tkinter-Portable.exe")
+            _smoke_worker_binary("portable", DIST / f"SteamIdleAutomation-v{version}-Python-Tkinter{windows_tag()}-Portable.exe")
         if installer:
             _smoke_worker_binary("onedir", DIST / "SteamIdleAutomation" / "SteamIdleAutomation.exe")
     elif sys.platform == "darwin":
@@ -664,7 +712,16 @@ def main() -> int:
     parser.add_argument("--version-file", nargs=2, metavar=("EXE_NAME", "DESCRIPTION"),
                         help="Only write build/version/<EXE_NAME>.txt (Windows version info for "
                              "PyInstaller --version-file), print its path and exit")
+    parser.add_argument("--x64-worker-only", action="store_true",
+                        help="Windows x64: only build dist/steam_worker_x64.exe (the helper the ARM64 build bundles)")
+    parser.add_argument("--with-x64-worker", action="store_true",
+                        help="Windows ARM64: bundle x64worker/steam_worker_x64.exe so workers can load the x64-only Steam DLL")
     args = parser.parse_args()
+    global _X64_WORKER
+    if args.with_x64_worker:
+        if not X64_WORKER_DROP.is_file():
+            parser.error(f"--with-x64-worker: {X64_WORKER_DROP} not found (build it with --x64-worker-only on x64)")
+        _X64_WORKER = X64_WORKER_DROP
     if args.version_file:
         exe_name, description = args.version_file
         target = write_version_file(read_version(), version_file_path(exe_name),
@@ -677,6 +734,14 @@ def main() -> int:
     ensure_icons()
     version = read_version()
     DIST.mkdir(parents=True, exist_ok=True)
+    if args.x64_worker_only:
+        helper = build_x64_worker(version)
+        if args.smoke_test:
+            _smoke_worker_binary("x64-helper", helper, mcp=False)
+        print(f"\nBuilt: {helper}")
+        return 0
+    if windows_tag() and _X64_WORKER is None and os.environ.get("CI"):
+        raise SystemExit("Windows ARM64 build needs --with-x64-worker (Steam's DLL is x64-only)")
     outputs: list[Path] = []
 
     if sys.platform == "win32":

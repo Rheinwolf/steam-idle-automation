@@ -221,6 +221,7 @@ Program **MCP** (Model Context Protocol) konuşur; Claude, ChatGPT/Codex, Gemini
 | 1.1.5 | Kendi önyükleyicisi ve dosya ayrıntıları olan Windows .exe (yayıncı Rheinwolf), daha az Defender yanlış alarmı | ✅ |
 | 1.1.6 | Her sürüm kendi paketini de alır; eski sürümler dağıtım olarak kaydedildi | ✅ |
 | 1.1.7 | Her JSON dosyası okunabilir ve A–Z / 0–∞ sıralı, yeni girdiler yerine yerleşir | ✅ |
+| 1.1.8 | İki program için yerel Windows ARM64 indirmeleri (Steam worker'ı x64 kalır) | ✅ |
 
 ## Topluluk
 

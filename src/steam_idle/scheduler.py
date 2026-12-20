@@ -378,8 +378,9 @@ def worker_command(appid: int, seconds: float, achievements: bool, dll: Optional
                    frozen: Optional[bool] = None, achievements_max: int = 0,
                    achievements_delay: float = 0.0, debug: bool = False, steam_path: str = "",
                    achievements_natural: bool = False, achievements_delay_max: float = 0.0) -> list[str]:
-    is_exe = bool(getattr(sys, "frozen", False)) if frozen is None else frozen
-    prefix = [sys.executable, "--worker"] if is_exe else [sys.executable, "-m", "steam_idle.worker"]
+    from .worker_launch import worker_prefix
+
+    prefix = worker_prefix(frozen)
     cmd = [*prefix, "--appid", str(appid),
            "--minutes", f"{seconds / 60:.4f}", "--parent-pid", str(os.getpid())]
     if achievements_only:

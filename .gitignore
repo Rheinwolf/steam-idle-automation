@@ -28,3 +28,6 @@ desktop.ini
 .DS_Store
 .vscode/
 .idea/
+
+# x64 Steam helper handed to the Windows ARM64 build (packaging/build.py --with-x64-worker)
+x64worker/

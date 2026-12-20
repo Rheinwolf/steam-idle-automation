@@ -9,6 +9,7 @@
 | Windows – दोनों प्रोग्राम | `SteamIdleAutomation-vX.Y.Z-Combo-Setup.exe` | दोनों के लिए एक इंस्टॉलर, जो नहीं चाहिए उसका टिक हटाएँ |
 | Windows – Flutter | `…-Flutter-Dart-Setup.exe` / `…-Flutter-Dart-Portable.exe` | इंस्टॉलर / एक फ़ाइल, इंस्टॉल की ज़रूरत नहीं |
 | Windows – Python | `…-Python-Tkinter-Setup.exe` / `…-Python-Tkinter-Portable.exe` | इंस्टॉलर / एक फ़ाइल, इंस्टॉल की ज़रूरत नहीं |
+| Windows ARM64 (जैसे Snapdragon) | `…-windows-arm64-Setup.exe` / `…-windows-arm64-Portable.exe` | विंडो नेटिव ARM64; Steam वाला हिस्सा Windows के x64 इम्यूलेशन में चलता है |
 | macOS (Apple Silicon) | `…-Python-Tkinter-macos-arm64.dmg` / `…-macos-arm64-Portable.zip` | *Applications* में खींचें / अनज़िप करके चलाएँ |
 | Linux x86_64 / Steam Deck | `…-linux-amd64.deb`, `…-linux-x86_64.tar.gz`, `…-linux-x86_64-Portable.AppImage` | पैकेज / `install.sh` वाला आर्काइव / एक फ़ाइल |
 | Linux arm64 | वही, `arm64` के साथ | |

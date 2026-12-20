@@ -69,8 +69,24 @@ class UpdaterTests(unittest.TestCase):
     def test_picks_own_files_only(self):
         info = updater.parse_release(RELEASE)
         self.assertEqual(info.version, "0.5.6")
-        self.assertEqual(info.asset_for("Setup"), ("SteamIdleAutomation-v0.5.6-Python-Tkinter-Setup.exe", "https://x/py-setup"))
-        self.assertEqual(info.asset_for("Portable")[1], "https://x/py-port")
+        self.assertEqual(info.asset_for("Setup", arm64=False), ("SteamIdleAutomation-v0.5.6-Python-Tkinter-Setup.exe", "https://x/py-setup"))
+        self.assertEqual(info.asset_for("Portable", arm64=False)[1], "https://x/py-port")
+
+    def test_windows_arm64_build_picks_arm64_files_only(self):
+        info = updater.ReleaseInfo(version="1.1.8", page_url="", assets={
+            "SteamIdleAutomation-v1.1.8-Python-Tkinter-Setup.exe": "https://x/x64-setup",
+            "SteamIdleAutomation-v1.1.8-Python-Tkinter-windows-arm64-Setup.exe": "https://x/arm-setup",
+            "SteamIdleAutomation-v1.1.8-Python-Tkinter-Portable.exe": "https://x/x64-port",
+            "SteamIdleAutomation-v1.1.8-Python-Tkinter-windows-arm64-Portable.exe": "https://x/arm-port",
+        })
+        self.assertEqual(info.asset_for("Setup", arm64=True)[1], "https://x/arm-setup")
+        self.assertEqual(info.asset_for("Portable", arm64=True)[1], "https://x/arm-port")
+        self.assertEqual(info.asset_for("Setup", arm64=False)[1], "https://x/x64-setup")
+        self.assertEqual(info.asset_for("Portable", arm64=False)[1], "https://x/x64-port")
+        # an older release without ARM64 files offers the ARM64 build nothing
+        old = updater.ReleaseInfo(version="1.1.7", page_url="", assets={
+            "SteamIdleAutomation-v1.1.7-Python-Tkinter-Setup.exe": "https://x/old"})
+        self.assertIsNone(old.asset_for("Setup", arm64=True))
 
     def test_check_for_update(self):
         opener = lambda req, timeout: _Resp(json.dumps(RELEASE).encode())  # noqa: E731
