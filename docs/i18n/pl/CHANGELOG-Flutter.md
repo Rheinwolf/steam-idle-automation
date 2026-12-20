@@ -4,15 +4,14 @@
 
 Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [3.6.4] – 2026-12-20
+
+Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+
 ## [3.6.3] – 2026-12-20
 
-### Dodano – Katalog indeksuje cały Steam, z oknem statystyk
-- **Każda aplikacja, każdy rodzaj:** katalog Steam obejmuje teraz gry, dema, DLC, mody, oprogramowanie, ścieżki dźwiękowe, filmy i sprzęt i zapamiętuje dane sklepu każdej pozycji – rodzaj, darmowa czy nie, cenę, rabat, pakiet, grę podstawową, demo, osiągnięcia i karty kolekcjonerskie (`IStoreBrowseService/GetItems`, bez klucza, 200 aplikacji na zapytanie). Dane starsze niż jeden dzień są pobierane ponownie; dema znalezione na stronie gry trafiają do katalogu.
-- **Osiągnięcia:** liczby osiągnięć i sprawdzanie profilu Steam dotyczą już tylko aplikacji, które naprawdę mają osiągnięcia, więc pełny przebieg jest dużo krótszy.
-- **Free Packages** najpierw odczytuje z katalogu grę podstawową i test płatna/darmowa oraz dodaje do listy darmowych kandydatów z katalogu, których jeszcze nie masz (0 € z pakietem, free to play).
-- **Statystyki katalogu …:** nowe okno pokazuje, ile aplikacji każdego rodzaju ma Steam, ile jest teraz darmowych, free to play, rozdawanych (100 % rabatu) lub przecenionych, ile ma osiągnięcia i karty, ile z nich masz i jak daleko jest sprawdzanie profilu.
-- **Potencjał osiągnięć:** karta Osiągnięcia pokazuje też, ile osiągnięć miałbyś po aktywowaniu wszystkich free packages i odblokowaniu każdego osiągnięcia w nich (*Potencjał …*: twoje osiągnięcia, free packages, których jeszcze nie masz, ich osiągnięcia, suma, co zostało i free packages z największą liczbą osiągnięć). Aplikacje, które już masz, liczą się raz.
-- **Testy:** +6 Python (`tests/test_catalog.py`, `tests/test_ach_potential.py`), +2 Flutter (`test/catalog_test.dart`, `test/ach_potential_test.dart`)
+Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+- **Testy:** +2 (`test/catalog_test.dart`, `test/ach_potential_test.dart`)
 
 ## [3.6.2] – 2026-12-20
 

@@ -236,6 +236,7 @@ The program speaks **MCP** (Model Context Protocol), the open standard that Clau
 | 3.6.1 | Native Windows ARM64 downloads for both programs (Steam worker stays x64) | ✅ |
 | 3.6.2 | Cache the whole Steam catalog (update / rebuild) and a cache folder of its own | ✅ |
 | 3.6.3 | The catalog indexes every app (demos, DLC, mods …) with store details and a statistics window | ✅ |
+| 3.6.4 | One shared change log: shared changes written once | ✅ |
 
 ## For developers
 

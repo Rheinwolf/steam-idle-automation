@@ -4,15 +4,14 @@
 
 Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Release. Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [3.6.4] – 2026-12-20
+
+Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
+
 ## [3.6.3] – 2026-12-20
 
-### Neu – Der Katalog erfasst alles auf Steam, mit Statistik-Fenster
-- **Jede App, jede Art:** der Steam-Katalog führt jetzt Spiele, Demos, DLC, Mods, Software, Soundtracks, Videos und Hardware und merkt sich zu jeder die Store-Angaben – Art, kostenlos oder nicht, Preis, Rabatt, Paket, Basisspiel, Demo, Achievements und Sammelkarten (`IStoreBrowseService/GetItems`, ohne Key, 200 Apps pro Anfrage). Angaben, die älter als einen Tag sind, werden neu geholt; Demos von einer Spielseite kommen mit in den Katalog.
-- **Achievements:** Zahlen und Steam-Profil-Prüfung werden nur noch für Apps abgefragt, die wirklich Achievements haben – der komplette Durchlauf wird dadurch deutlich kürzer.
-- **Free Packages** liest Basisspiel und Kostenpflichtig/Kostenlos-Prüfung zuerst aus dem Katalog und nimmt kostenlose Kandidaten aus dem Katalog, die du noch nicht besitzt (0 € mit Paket, Free to Play), in die Liste auf.
-- **Katalog-Statistik …:** ein neues Fenster zeigt, wie viele Apps jeder Art Steam hat, wie viele gerade kostenlos, Free to Play, verschenkt (100 % Rabatt) oder reduziert sind, wie viele Achievements und Sammelkarten haben, wie viele davon dir gehören und wie weit die Profil-Prüfung ist.
-- **Achievement-Potenzial:** der Achievements-Tab zeigt jetzt auch, wie viele Achievements du hättest, wenn alle Free Packages eingelöst und jedes Achievement darin freigeschaltet wäre (*Potenzial …*: deine Achievements, die Free Packages, die du noch nicht besitzt, deren Achievements, die Summe, was noch offen ist und die Free Packages mit den meisten Achievements). Apps, die du schon besitzt, zählen nur einmal.
-- **Tests:** +6 Python (`tests/test_catalog.py`, `tests/test_ach_potential.py`), +2 Flutter (`test/catalog_test.dart`, `test/ach_potential_test.dart`)
+Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
+- **Tests:** +2 (`test/catalog_test.dart`, `test/ach_potential_test.dart`)
 
 ## [3.6.2] – 2026-12-20
 

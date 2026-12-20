@@ -4,15 +4,15 @@
 
 Entrambi i programmi condividono lo stesso numero di versione e vengono pubblicati insieme. Una versione assente qui non contiene modifiche a questo programma.
 
+## [3.6.4] – 2026-12-20
+
+Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+- **Test:** +3 (`tests/test_changelog_shared.py`)
+
 ## [3.6.3] – 2026-12-20
 
-### Aggiunto – Il catalogo indicizza tutto Steam, con una finestra di statistiche
-- **Ogni app, ogni tipo:** il catalogo Steam ora elenca giochi, demo, DLC, mod, software, colonne sonore, video e hardware e conserva i dati del negozio di ciascuno – tipo, gratis o no, prezzo, sconto, pacchetto, gioco base, demo, obiettivi e carte collezionabili (`IStoreBrowseService/GetItems`, senza chiave, 200 app per richiesta). I dati più vecchi di un giorno vengono riletti; le demo trovate sulla pagina di un gioco vengono aggiunte al catalogo.
-- **Obiettivi:** il numero di obiettivi e il controllo del profilo Steam vengono chiesti solo per le app che hanno davvero obiettivi, così il giro completo è molto più breve.
-- **Free Packages** legge prima dal catalogo il gioco base e il controllo a pagamento/gratis e aggiunge alla lista i candidati gratuiti del catalogo che non possiedi ancora (0 € con pacchetto, free to play).
-- **Statistiche del catalogo …:** una nuova finestra mostra quante app di ogni tipo ha Steam, quante sono gratis in questo momento, free to play, regalate (sconto 100 %) o scontate, quante hanno obiettivi e carte, quante ne possiedi e a che punto è il controllo del profilo.
-- **Potenziale di obiettivi:** la scheda Obiettivi mostra anche quanti obiettivi avresti con ogni free package riscattato e ogni obiettivo sbloccato (*Potenziale …*: i tuoi obiettivi, i free package che non possiedi ancora, i loro obiettivi, il totale, quanto resta aperto e i free package con più obiettivi). Le app che possiedi già contano una volta sola.
-- **Test:** +6 Python (`tests/test_catalog.py`, `tests/test_ach_potential.py`), +2 Flutter (`test/catalog_test.dart`, `test/ach_potential_test.dart`)
+Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+- **Test:** +6 (`tests/test_catalog.py`, `tests/test_ach_potential.py`)
 
 ## [3.6.2] – 2026-12-20
 

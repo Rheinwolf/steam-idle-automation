@@ -24,7 +24,7 @@ def roadmap(path):
 
 def changelog_versions():
     found = set()
-    for name in ("CHANGELOG-Python.md", "CHANGELOG-Flutter.md", "CHANGELOG-Mobile.md"):
+    for name in ("CHANGELOG.md", "CHANGELOG-Python.md", "CHANGELOG-Flutter.md", "CHANGELOG-Mobile.md"):
         text = (ROOT / name).read_text(encoding="utf-8")
         found |= set(re.findall(r"^## \[(\d+\.\d+\.\d+)\]", text, re.M))
     return found

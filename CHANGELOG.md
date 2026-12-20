@@ -2,7 +2,23 @@
 
 > 🌍 **Translations:** [Deutsch](docs/i18n/de/CHANGELOG.md) · [Français](docs/i18n/fr/CHANGELOG.md) · [Español](docs/i18n/es/CHANGELOG.md) · [Italiano](docs/i18n/it/CHANGELOG.md) · [Português (BR)](docs/i18n/pt-BR/CHANGELOG.md) · [Nederlands](docs/i18n/nl/CHANGELOG.md) · [Polski](docs/i18n/pl/CHANGELOG.md) · [Русский](docs/i18n/ru/CHANGELOG.md) · [Українська](docs/i18n/uk/CHANGELOG.md) · [Türkçe](docs/i18n/tr/CHANGELOG.md) · [日本語](docs/i18n/ja/CHANGELOG.md) · [简体中文](docs/i18n/zh-CN/CHANGELOG.md) · [繁體中文](docs/i18n/zh-TW/CHANGELOG.md) · [한국어](docs/i18n/ko/CHANGELOG.md) · [العربية](docs/i18n/ar/CHANGELOG.md) · [हिन्दी](docs/i18n/hi/CHANGELOG.md)
 
+Changes that concern both programs are listed here **once**, newest first. The two program change logs below only list what changed in that program alone.
+
 Steam Idle Automation consists of two separate programs. Each one has its own change log:
 
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
+
+## [3.6.4] – 2026-12-20
+
+### Changed – One shared change log
+- Changes that concern both programs are now written **once** in `CHANGELOG.md` and at the top of the release notes (*What's new in both programs*). The Python and Flutter change logs only list changes of their own and otherwise say *No individual changes*.
+
+## [3.6.3] – 2026-12-20
+
+### Added – The catalog indexes everything on Steam, with a statistics window
+- **Every app, every kind:** the Steam catalog now lists games, demos, DLC, mods, software, soundtracks, videos and hardware and keeps the store details of each one – kind, free or not, price, discount, package, base game, demo, achievements and trading cards (`IStoreBrowseService/GetItems`, no key needed, 200 apps per request). Details older than a day are fetched again; demos found on a game page are added to the catalog.
+- **Achievements:** counts and the Steam-profile check are only asked for apps that really have achievements, so the full run gets much shorter.
+- **Free Packages** reads the base game and the paid/free check from the catalog first, and adds free candidates from the catalog that you do not own yet (0 € with a package, free to play) to its list.
+- **Catalog statistics …:** a new window shows how many apps of each kind Steam has, how many are free right now, free to play, given away (100 % off) or discounted, how many have achievements and trading cards, how many of them you own and how far the profile check got.
+- **Achievement potential:** the Achievements tab now also shows how many achievements you could have with every free package redeemed and every achievement in it unlocked (*Potential …*: your achievements, the free packages you do not own yet, their achievements, the total, what is still open and the free packages with the most achievements). Apps you already own are counted once.
