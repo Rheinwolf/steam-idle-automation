@@ -231,6 +231,7 @@ Das Programm spricht **MCP** (Model Context Protocol), den offenen Standard, den
 | 3.6.3 | Katalog erfasst jede App (Demos, DLC, Mods …) mit Store-Angaben und Statistik-Fenster | ✅ |
 | 3.6.4 | Ein gemeinsames Änderungsprotokoll: gemeinsame Änderungen nur einmal | ✅ |
 | 3.6.5 | Handy-Kopplung mit Windows verschlüsselt, Einmal-Codes, PC wird wiedergefunden, eigenes TOTP-Passwort, App-Startbildschirm | ✅ |
+| 3.6.6 | Flutter-Fix: Verschlüsseln alter Einstellungen blockiert config.json nicht mehr | ✅ |
 
 ## Community
 

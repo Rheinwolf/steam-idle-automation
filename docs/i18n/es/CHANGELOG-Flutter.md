@@ -4,6 +4,11 @@
 
 Ambos programas comparten un mismo número de versión y se publican juntos. Una versión que falta aquí no contiene cambios en este programa.
 
+## [3.6.6] – 2026-12-20
+
+### Corregido – Cifrado de ajustes antiguos en Windows
+- Al iniciar, la app Flutter cifraba en segundo plano los secretos en texto plano de una versión anterior; en Windows, la siguiente lectura o escritura de `config.json` podía encontrar el archivo aún abierto («usado por otro proceso»). Ahora la app espera a que termine este paso único.
+
 ## [3.6.5] – 2026-12-20
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).
