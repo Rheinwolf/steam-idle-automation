@@ -4,6 +4,11 @@
 
 Entrambi i programmi condividono lo stesso numero di versione e vengono pubblicati insieme. Una versione assente qui non contiene modifiche a questo programma.
 
+## [3.6.7] – 2026-12-20
+
+Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+- **Test:** +1 (`test/updater_test.dart`), +6 (`installer_ui/test/setup_test.dart`)
+
 ## [3.6.6] – 2026-12-20
 
 ### Corretto – Cifratura delle vecchie impostazioni su Windows

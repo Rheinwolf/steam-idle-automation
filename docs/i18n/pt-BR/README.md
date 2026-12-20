@@ -19,7 +19,7 @@ O Steam Idle Automation vem como **dois programas independentes** que você pode
 | macOS / Linux | `…-Python-Tkinter-macos-arm64.dmg` / `-Portable.zip`, `…-Python-Tkinter-linux-….tar.gz/.deb/-Portable.AppImage` | – |
 | Registro | [CHANGELOG-Python.md](CHANGELOG-Python.md) | [CHANGELOG-Flutter.md](CHANGELOG-Flutter.md) |
 
-**🧩 Os dois de uma vez (Windows):** `…-Combo-Setup.exe` é UM Setup para os dois programas. Ele instala ou atualiza cada um exatamente como o próprio Setup – nome, pasta, atalho, desinstalador e verificação de atualizações próprios. Desmarque o que você não quiser. Execute de novo depois para atualizar os dois.
+**🧩 Um Setup para tudo (Windows):** `…-Windows-Setup.exe` é UM Setup animado para os dois programas. Ele escolhe x64 ou ARM64 sozinho, você marca qual(is) programa(s) quer e ele mostra para cada um se será instalado do zero ou atualizado. Cada programa mantém nome, pasta, atalho, desinstalador e verificação de atualizações próprios. Todos os arquivos avulsos da tabela acima (Setups, Portables, macOS, Linux) estão em `…-All-Files.zip` na página da versão.
 
 **🎒 Portátil no Linux e Mac:** `…-Python-Tkinter-linux-x86_64-Portable.AppImage` (ou `-arm64-`) é UM arquivo só – torne-o executável (`chmod +x` ou *Propriedades → Permitir execução*) e dê um duplo clique, nada para instalar. No Mac, descompacte `…-Python-Tkinter-macos-arm64-Portable.zip` e abra `SteamIdleAutomation.app` (na primeira vez: clique direito → **Abrir**, pois não é assinado pela Apple).
 
@@ -227,6 +227,7 @@ O programa fala **MCP** (Model Context Protocol), o padrão aberto que Claude, C
 | 3.6.4 | Um registro comum: mudanças compartilhadas escritas uma vez | ✅ |
 | 3.6.5 | Pareamento criptografado com o Windows, códigos de uso único, PC encontrado de novo, senha TOTP própria, tela inicial do app | ✅ |
 | 3.6.6 | Correção Flutter: criptografar configurações antigas não bloqueia mais o config.json | ✅ |
+| 3.6.7 | Um único Setup animado do Windows para os dois programas (x64/ARM64), arquivos avulsos em um ZIP | ✅ |
 
 ## Comunidade
 

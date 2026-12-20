@@ -9,6 +9,14 @@ Steam Idle Automation bestaat uit twee zelfstandige programma's, elk met een eig
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.6.7] – 2026-12-20
+
+### Toegevoegd – Eén geanimeerde Windows-Setup voor beide programma's
+- **Eén bestand in plaats van veel:** de releasepagina biedt nu één `…-Windows-Setup.exe` voor beide programma's. Die kiest zelf x64 of ARM64; je vinkt het Python-programma, het Flutter-programma of beide aan, en per programma toont hij of het nieuw wordt geïnstalleerd of bijgewerkt (versie ervoor → erna), de map, of het draait (het wordt eerst gesloten) en de snelkoppeling op het bureaublad.
+- **Geanimeerd:** een draaiend 3D-muntlogo, een noorderlichthemel met sterren boven een bewegend 3D-raster, glazen kaarten die naar de muis kantelen, oplichtende knoppen, een voortgangsring met live gekopieerde bestanden en confetti aan het eind. Kan het geanimeerde venster niet starten, dan opent de klassieke wizard; stille installaties (`/VERYSILENT`) gebruiken altijd de klassieke.
+- **Losse bestanden in één ZIP:** de losse Setups en Portable-versies van elk systeem zitten in `…-All-Files.zip` samen met `SHA256SUMS.txt`. Op de releasepagina blijven de Windows-Setup, de telefoon-apps, de ZIP en vier `…-Update.zip`-bestanden voor de ingebouwde updater.
+- **Oudere versies:** de updatecontrole van 3.6.6 en ouder zoekt de losse Setups, die nu in de ZIP zitten – installeer 3.6.7 één keer met de hand met de nieuwe Windows-Setup.
+
 ## [3.6.5] – 2026-12-20
 
 ### Beveiliging – Koppeling versleuteld opgeslagen, eenmalige codes, de pc wordt teruggevonden

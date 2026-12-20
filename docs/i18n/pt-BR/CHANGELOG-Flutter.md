@@ -4,6 +4,11 @@
 
 Os dois programas compartilham um mesmo número de versão e saem no mesmo release. Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [3.6.7] – 2026-12-20
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+- **Testes:** +1 (`test/updater_test.dart`), +6 (`installer_ui/test/setup_test.dart`)
+
 ## [3.6.6] – 2026-12-20
 
 ### Corrigido – Criptografia de configurações antigas no Windows

@@ -6,7 +6,7 @@
 
 | システム | ファイル | 内容 |
 |---|---|---|
-| Windows – 両方のプログラム | `SteamIdleAutomation-vX.Y.Z-Combo-Setup.exe` | 両方用の 1 つのインストーラー、不要なものはチェックを外す |
+| Windows – 両方のプログラム | `SteamIdleAutomation-vX.Y.Z-Windows-Setup.exe` | 両プログラム・両アーキテクチャ (x64/ARM64) 用のアニメーション付きインストーラー 1 つ、必要なものにチェック |
 | Windows – Flutter | `…-Flutter-Dart-Setup.exe` / `…-Flutter-Dart-Portable.exe` | インストーラー / インストール不要の 1 ファイル |
 | Windows – Python | `…-Python-Tkinter-Setup.exe` / `…-Python-Tkinter-Portable.exe` | インストーラー / インストール不要の 1 ファイル |
 | Windows ARM64（例: Snapdragon） | `…-windows-arm64-Setup.exe` / `…-windows-arm64-Portable.exe` | ウィンドウはネイティブ ARM64、Steam 部分は Windows の x64 エミュレーションで動作 |
@@ -22,7 +22,7 @@
 ## 2. インストール
 
 - **Windows Setup：** ダブルクリックし、Windows の確認（UAC）を承認して、*完了*まで*次へ*をクリックします。後で新しい Setup を実行すると、そのまま更新されます。ライセンスとフォルダーのページは省略され、*デスクトップのショートカットを残す* だけが表示されます（今ショートカットがデスクトップにあればチェック済み。外すと削除）。プログラムが実行中なら、Setup はまず尋ねてから終了させます（穏やかに、6 秒後は強制的に）。
-- **Design Alpha（テスト）：** `…-Setup-Design-Alpha.exe` は新しいダークな見た目の同じ Setup です（背景画像、ようこそページ、コピーしたファイルのライブ一覧）。インストールされるプログラムはまったく同じです。
+- **Windows セットアップ（アニメーション）：** `…-Windows-Setup.exe` はプログラムごとに新規インストールか更新かを表示し、実行中のプログラムを先に終了して、ファイル一覧をライブ表示しながらコピーします。アニメーションを起動できない場合（または `/VERYSILENT`）は従来のウィザードが動きます。表のその他のファイル（個別セットアップ、ポータブル、macOS、Linux）はすべてリリースページの `…-All-Files.zip` に入っています。
 - **Windows Portable:** `.exe` をダブルクリック。SmartScreen が警告することがあります（「不明な発行元」）――*詳細情報 → 実行*。
 - **macOS:** `.dmg` を開き、アプリを*アプリケーション*へドラッグ。初回起動：右クリック → **開く**（Apple の署名がないため）。またはターミナルで：`xattr -cr /Applications/SteamIdleAutomation.app`。
 - **Linux .deb:** `sudo apt install ./SteamIdleAutomation-….deb`
