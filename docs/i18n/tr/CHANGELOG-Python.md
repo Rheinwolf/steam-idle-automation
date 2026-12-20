@@ -4,6 +4,13 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [3.5.7] – 2026-12-20
+
+### Eklendi – Tam yol haritası, her sürüm bir dağıtım olur
+- **Yol haritası yeniden tam:** README'deki yol haritası (İngilizce ve 16 çevirinin tamamı) 0.1.0'dan 3.5.7'ye kadar yayımlanan her sürümü yeniden listeler. Yeni bir test, hiçbir sürümün kendi satırı olmadan yayımlanamamasını sağlar.
+- **Dağıtımlar:** biten her sürüm artık sürüm sayfasına bağlantı veren bir GitHub dağıtımı (ortam *release*) olarak kaydedilir; ancak tüm dosyalar yüklendikten sonra. Eski sürümler yeni *Record a deployment* iş akışıyla kaydedilebilir.
+- **Tests:** +6 (`tests/test_roadmap.py`, `tests/test_release_workflow.py`)
+
 ## [3.5.6] – 2026-12-20
 
 ### Eklendi – Steam profili denetimi: ayarlarda açıklama + baştan başlat

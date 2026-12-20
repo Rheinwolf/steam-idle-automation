@@ -10,7 +10,7 @@
 | `tests/` | Python-tests (`unittest`), nep-Steam-bibliotheken in C |
 | `packaging/` | PyInstaller/Inno Setup-scripts, bouwhulpen |
 | `docs/` | `REMOTE_API.md`, vertalingen in `docs/i18n/<lang>/`, **deze wiki in `docs/wiki/`** |
-| `.github/workflows/` | `tests.yml`, `release.yml`, `wiki.yml` |
+| `.github/workflows/` | `tests.yml`, `release.yml`, `deploy.yml`, `wiki.yml` |
 
 ## Starten en testen
 

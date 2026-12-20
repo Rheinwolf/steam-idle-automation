@@ -108,6 +108,7 @@ Program **MCP** (Model Context Protocol) konuşur; Claude, ChatGPT/Codex, Gemini
 | Sürüm | İçerik | Durum |
 |---|---|---|
 | 0.1.0 | Proje iskeleti, lisans, belgeler, çeviriler | ✅ |
+| 0.1.1 | Düzeltme: SHA-256 deposu için sürüm iş akışı | ✅ |
 | 0.2.0 | Arka plan işlemi (`ctypes` ile `steam_api64.dll`, birden çok SDK sürümü, isteğe bağlı başarımlar) | ✅ |
 | 0.3.0 | Tkinter arayüzü, kütüphane yükleme, filtreler, kuyruk, ilerleme dosyası, `start.bat` | ✅ |
 | 0.4.0 | Canlı genel bakışlı modern koyu arayüz: çalışan oyunlar, kalan süre, ilerleme çubukları | ✅ |
@@ -115,8 +116,11 @@ Program **MCP** (Model Context Protocol) konuşur; Claude, ChatGPT/Codex, Gemini
 | 0.6.0 | “Yalnızca başarımlar” modu: oyun süresi biriktirmeden başarımları açma | ✅ |
 | 0.7.0 | Tüm kütüphane: ücretsiz lisanslar, kurulu uygulamalar/araçlar, kendi AppID'ler, filtreler, kütüphane geneli ilerleme | ✅ |
 | 0.8.0 | Tam yerel Steam kütüphanesi (`appinfo.vdf` / `packageinfo.vdf` / `localconfig.vdf`), otomatik `steam_api64.dll`, taşınabilir ve kurulum `.exe` | ✅ |
+| 0.8.1 | Düzeltme: GitHub Actions'ta Windows sürümü hızlı testi | ✅ |
+| 0.8.2 | Düzeltme: Steam SDK 1.35–1.49 DLL'leriyle başarımlar (ISteamClient üzerinden) | ✅ |
 | 0.9.0 | Başarım hızı (oyun başına sınır + saniye bekleme) ve seçilebilir ortak veri klasörü (`Documents\Steam Idle Automation`) | ✅ |
 | 0.10.0 | Tam başarımlar genel bakışı (`açılan / toplam`, ilerleme çubukları, açık ve tamamlanan oyunlar, canlı güncellemeler) | ✅ |
+| 0.10.1 | Geçerli modu bilen Başlat düğmesi, başarım temposu önizlemesi | ✅ |
 | 0.11.0 | Başarımlar için ayrı eşzamanlı oyun sınırı (varsayılan 1), oynama süresinden bağımsız | ✅ |
 | 0.12.0 | İsteğe bağlı API anahtarı (anında yerel Steam modu + artı/eksi karşılaştırması, anahtarla hibrit mod) | ✅ |
 | 0.13.0 | Yüklü olmayan oyunlar için otomatik Steam kalıntı temizliği (boş `shadercache` ve kayıt defteri), arayüz ipucu ve tek tıkla Steam yeniden başlatma | ✅ |
@@ -136,7 +140,84 @@ Program **MCP** (Model Context Protocol) konuşur; Claude, ChatGPT/Codex, Gemini
 | 0.25.1 | **Her zaman görünür, daha büyük kaydırma çubukları:** 25.000–100.000+ satırda en az %10 tutamak yüksekliği (`virtual_table.py`), ~19 px kalıcı çelik mavisi tasarım ve **📜 Günlük** sekmesinde kalıcı kaydırma çubuğu | ✅ |
 | 0.26.0 | **Elle atlama için sağ tık menüsü:** **🎁 Free Packages** satırına sağ tıklayarak atla/geri al, Steam aç veya ID kopyala — bekleme sırasında bile anında etki eder ve **`X atlandı ↗`** içinde **👤 Elle atlandı** olarak görünür | ✅ |
 | 0.26.1 | **3+ engelli paket kümesine karşı tüm katalogdan rastgele doğrulama:** 3× `HTTP 500` sonrası bekleme öncesi tüm listeden en fazla 2 yeni rastgele paket dener (10+ engelli oyunda bile takılmaz; bekleme testleri de rastgele) | ✅ |
-| 1.0.0 | Son rötuşlar ve eksiksiz kılavuz | ✅ |
+| 0.26.2 | Başarısız rastgele testler eski yerlerine döner (takılı yeşil satır yok), daha net tablo renkleri | ✅ |
+| 0.27.0 | Seçilebilir başarım sırası (7 mod + canlı karıştırma) | ✅ |
+| 0.27.1 | Başarım tablosu başlatma kuyruğuyla 1:1 eşleşir, sağ tık "yeniden kontrol et" | ✅ |
+| 1.0.0 | Platformlar arası kararlı sürüm: Windows x64, macOS Apple Silicon, Linux x86_64 ve ARM64 | ✅ |
+| 1.1.0 | Koyu Windows başlık çubuğu, temiz açılır listeler, tek öğeyi sağ tıkla başlatma/ekleme | ✅ |
+| 1.2.0 | Free Packages yeni oyunları canlı olarak Oynama süresi ve Başarımlar'a aktarır | ✅ |
+| 1.2.1 | Düzeltme: büyütülmüş pencereyi kapatmak artık arkadaki pencereye tıklamıyor | ✅ |
+| 2.0.0 | Yeni sürüm: yerel Flutter/Dart masaüstü uygulaması | ✅ |
+| 2.1.0 | Flutter sürümü: Python uygulamasının tüm özellikleri ve gerileme testleri | ✅ |
+| 2.2.0 | Flutter sürümü: tüm ayarlar, kapak önbelleği, tam hata ayıklama günlüğü ve Windows yükleyicisi | ✅ |
+| 2.3.0 | Free Packages: canlı istatistikler, tarama ayarları yerinde, 8 sıralama | ✅ |
+| 2.3.1 | Free Packages listesi düzeltildi: başarımlar, sıralama, duraklama nedenleri, adlar, AppID ve seçim | ✅ |
+| 2.4.0 | Flutter: yalnızca kaydedilen ayarlar artık gerçekten çalışıyor, güvenlik soruları, "Listeyi göster" ve "Oturumu test et" | ✅ |
+| 2.5.0 | Flutter: sağ tık menüleri, tam atlananlar listesi, açıklamalar, kendi veri klasörü, mağaza tarama sırası | ✅ |
+| 2.6.0 | İngilizce ve Almanca Flutter uygulaması, dil seçiciyle | ✅ |
+| 2.7.0 | Python uygulaması: Free Packages liste sırası, durum sekmeleri ve tıklanabilir kutucuklar | ✅ |
+| 2.7.1 | Steam'in reddettiği oyunlar Başarımlar turunda atlanır | ✅ |
+| 2.7.2 | Python ve Flutter için ayrı yükleyiciler, doğru sürüm numaraları | ✅ |
+| 2.8.0 | Python/Tkinter ve Flutter/Dart iki ayrı program olur | ✅ |
+| 2.8.1 | Tüm kütüphane yeniden bulunur (Steam'in yeni bölünmüş appinfo önbelleği) | ✅ |
+| 2.9.0 | Oynama süresi sırası (en az kalan süre önce) ve hedefte güvenilir durma | ✅ |
+| 2.9.1 | Başlatma sırasına göre tek liste, Başarımlar sekmeleri, tek EXE olarak Flutter Portable | ✅ |
+| 3.0.0 | 📱 Her iki program için telefon uzaktan kumandası | ✅ |
+| 3.0.1 | Her iki program için birleşik Setup; her Setup aynı zamanda güncelleyicidir | ✅ |
+| 3.0.2 | Her tablo sütununda bir arama kutusu | ✅ |
+| 3.0.3 | Steam'in gerçek ücretsiz lisans sınırı, HTTP 403 düzeltmesi, 84 sonuç kodunun tamamı | ✅ |
+| 3.0.4 | Linux (AppImage) ve macOS (ZIP) için taşınabilir sürümler | ✅ |
+| 3.0.5 | Steam hesabındaki oyunlar, eklemeden önce kontrol, yok sayılanlar/istek listesi filtreleri | ✅ |
+| 3.0.6 | Korumalı başarımlar atlanır, iade koruması | ✅ |
+| 3.0.7 | Steam giriş çerezleri Windows Kimlik Bilgileri Yöneticisi'nde | ✅ |
+| 3.0.8 | 📱 Android ve iPhone için telefon uygulaması | ✅ |
+| 3.0.9 | Free Packages: yalnızca bedava dağıtımlar, demolar gerçekten kapalı | ✅ |
+| 3.1.0 | Oyun başına başarım görünümü: tek tek başarımları açma veya kilitleme | ✅ |
+| 3.1.1 | Doğal açma: en yaygınlar önce, rastgele duraklamalar | ✅ |
+| 3.1.2 | Gözcü modu: süreli bedava dağıtımları otomatik alır | ✅ |
+| 3.1.3 | Ücretsiz lisansları temizleme | ✅ |
+| 3.1.5 | Koleksiyon kartı toplama | ✅ |
+| 3.1.6 | Siz oynarken idle duraklar | ✅ |
+| 3.1.7 | Steam'in kendi steamclient64.dll dosyasını kullanır | ✅ |
+| 3.1.8 | Birçok Steam anahtarını tek seferde etkinleştirme | ✅ |
+| 3.1.9 | İstek listesi ve indirim alarmı | ✅ |
+| 3.2.0 | Disk alanı ve kurulumlar | ✅ |
+| 3.2.1 | Şifreli telefon kumandası (sertifika sabitlemeli TLS) | ✅ |
+| 3.2.2 | Kayıt dosyası yöneticisi | ✅ |
+| 3.2.3 | Çalışan oyunlar mevcut turu artık iki kez göstermiyor | ✅ |
+| 3.2.4 | İsteğe bağlı kütüphane düzenleme, daha akıllı ücretsiz lisans temizliği | ✅ |
+| 3.2.5 | Ritminizi öğrenen çok aşamalı kalan süre tahmini | ✅ |
+| 3.2.6 | Kanıtlanmış kütüphanelerden sertifikalar (kendi kriptografimiz yok) | ✅ |
+| 3.2.7 | Idle hedefi "saat başına fiyat" | ✅ |
+| 3.2.8 | Doğrulanmış güncellemeler, daha güvenli kumanda, kod taraması incelendi | ✅ |
+| 3.2.9 | Hesap değeriyle istatistik paneli | ✅ |
+| 3.3.0 | Topluluk standartları, şablonlar ve 17 dilde wiki | ✅ |
+| 3.3.1 | Free Packages internet kesintisinden sonra devam eder | ✅ |
+| 3.3.3 | Tam wiki: 17 dilde 12 sayfa | ✅ |
+| 3.3.4 | Bilgisayarla otomatik başlatma, yeniden başlatmadan sonra devam, telefonda çevrimdışı alarmı | ✅ |
+| 3.3.5 | Ana oyunu olmayan DLC ve modlar tanınır | ✅ |
+| 3.3.6 | Önce ücretsiz ana oyunlar, ücretli oyunlar atlanır, "Atlananları yeniden dene" düzeltildi | ✅ |
+| 3.3.7 | Korumalı başarımları yeniden deneme, Free Packages yeniden yükleme penceresi | ✅ |
+| 3.3.8 | Free Packages önbelleği okunabilir kaydedilir (satır başına bir kayıt) | ✅ |
+| 3.3.9 | Korumalı başarımları kendi sekmesindeki bir menüden yeniden deneme | ✅ |
+| 3.4.0 | Arama sırasında dürüst sayaçlar, iletişim kutuları uygulama penceresinin üstünde açılır | ✅ |
+| 3.4.1 | Ücretsiz lisansı olmayan her mağaza sayfası için açık bir neden | ✅ |
+| 3.4.2 | Setup önce çalışan programı kapatır, masaüstü kısayolunu korur, Design Alpha görünümü | ✅ |
+| 3.4.3 | Erken Erişim tanınır, etkinleştirme sınırına Steam karar verir | ✅ |
+| 3.4.4 | Design Alpha Setup kopyalanan dosyaların canlı listesini gösterir | ✅ |
+| 3.4.5 | Her iki uygulamada çökmeye dayanıklı kaydetme, sürüm kilidi | ✅ |
+| 3.4.6 | Paketler listenin gösterdiği sırayla eklenir | ✅ |
+| 3.4.7 | Her sürüm tam olarak onu başlatan commit'i derler | ✅ |
+| 3.4.8 | Steam sınırında artık yanlış "oturum süresi doldu" yok | ✅ |
+| 3.4.9 | Geniş ekranlarda üç sütuna kadar ayarlar sayfası | ✅ |
+| 3.5.0 | Üç modun tamamı için toplam kalan süre | ✅ |
+| 3.5.1 | Birleşik hedef, tur sırasında hedefi canlı değiştirme | ✅ |
+| 3.5.2 | Steam profilindeki gibi başarım sayımı (kapatılabilir) | ✅ |
+| 3.5.3 | 🤖 Yapay zekâ asistanları (MCP): Claude, ChatGPT/Codex, Gemini CLI, Cursor … programı okuyabilir ve (isteğe bağlı) yönetebilir | ✅ |
+| 3.5.4 | "Claude Desktop'ı bağla" yeni Claude veri klasörünü bulur | ✅ |
+| 3.5.5 | Saatin yanında çalışmaya devam eder (özet içeren tepsi simgesi), pencereyi hatırlar | ✅ |
+| 3.5.6 | Steam profili kontrolü ayarlarda açıklanır ve yeniden başlatılabilir; profil sayısı düzeltildi | ✅ |
+| 3.5.7 | Yol haritası yeniden tam, her sürüm bir GitHub dağıtımı olur | ✅ |
 
 ## Topluluk
 

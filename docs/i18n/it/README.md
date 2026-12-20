@@ -108,6 +108,7 @@ Il programma parla **MCP** (Model Context Protocol), lo standard aperto che capi
 | Versione | Contenuto | Stato |
 |---|---|---|
 | 0.1.0 | Struttura del progetto, licenza, documentazione, traduzioni | ✅ |
+| 0.1.1 | Correzione: workflow di rilascio per il repository SHA-256 | ✅ |
 | 0.2.0 | Processo in background (`steam_api64.dll` via `ctypes`, più versioni dell'SDK, obiettivi facoltativi) | ✅ |
 | 0.3.0 | Interfaccia Tkinter, caricamento della libreria, filtri, coda, file dei progressi, `start.bat` | ✅ |
 | 0.4.0 | Interfaccia scura moderna con panoramica dal vivo: giochi in corso, tempo rimanente, barre di avanzamento | ✅ |
@@ -115,8 +116,11 @@ Il programma parla **MCP** (Model Context Protocol), lo standard aperto che capi
 | 0.6.0 | Modalità «Solo obiettivi»: sbloccare gli obiettivi senza accumulare tempo di gioco | ✅ |
 | 0.7.0 | Libreria completa: licenze gratuite, app/strumenti installati, AppID propri, filtri, avanzamento globale | ✅ |
 | 0.8.0 | Libreria locale Steam completa (`appinfo.vdf` / `packageinfo.vdf` / `localconfig.vdf`), rilevamento auto `steam_api64.dll`, `.exe` portatile e installer | ✅ |
+| 0.8.1 | Correzione: test rapido del rilascio Windows in GitHub Actions | ✅ |
+| 0.8.2 | Correzione: obiettivi con le DLL dello Steam SDK 1.35–1.49 (tramite ISteamClient) | ✅ |
 | 0.9.0 | Ritmo achievement (max. per gioco e intervallo in sec.) e cartella dati condivisa selezionabile (`Documents\Steam Idle Automation`) | ✅ |
 | 0.10.0 | Panoramica completa achievement (`sbloccati / totali`, barre di avanzamento, giochi aperti e completati, aggiornamenti live) | ✅ |
+| 0.10.1 | Pulsante Avvia che conosce la modalità attuale, anteprima del ritmo degli obiettivi | ✅ |
 | 0.11.0 | Limite separato di giochi contemporanei per gli achievement (predefinito 1) | ✅ |
 | 0.12.0 | Chiave API facoltativa (modalità Steam locale immediata + confronto pro/contro, modalità ibrida con chiave) | ✅ |
 | 0.13.0 | Pulizia automatica dei residui Steam (cartelle `shadercache` vuote e registro per giochi non installati), avviso UI e riavvio Steam con un clic | ✅ |
@@ -136,7 +140,84 @@ Il programma parla **MCP** (Model Context Protocol), lo standard aperto che capi
 | 0.25.1 | **Barre di scorrimento sempre visibili e più grandi:** Altezza minima 10 % (`virtual_table.py`) anche su 25.000–100.000+ righe, stile blu acciaio permanente ~19 px con linee di presa, senza ritagli e barra fissa in **📜 Log** | ✅ |
 | 0.26.0 | **Menu contestuale per saltare manualmente:** Clic destro su una riga di **🎁 Free Packages** per saltare/annullare, aprire Steam o copiare l'ID — attivo subito anche in cooldown e mostrato come **👤 Saltato manualmente** in **`X saltati ↗`** | ✅ |
 | 0.26.1 | **Test casuale sull'intero catalogo contro blocchi di 3+ pacchetti bloccati:** Prima del cooldown dopo 3 `HTTP 500`, testa fino a 2 nuovi pacchetti casuali da tutta la lista (nessun blocco nemmeno con 10+ giochi bloccati di fila; sonde casuali) | ✅ |
-| 1.0.0 | Rifinitura e manuale completo | ✅ |
+| 0.26.2 | I test casuali falliti tornano al loro posto originale (niente righe verdi bloccate), colori della tabella più chiari | ✅ |
+| 0.27.0 | Ordine degli obiettivi selezionabile (7 modalità + rimescolamento dal vivo) | ✅ |
+| 0.27.1 | La tabella degli obiettivi corrisponde 1:1 alla coda di avvio, clic destro «ricontrolla» | ✅ |
+| 1.0.0 | Versione stabile multipiattaforma: Windows x64, macOS Apple Silicon, Linux x86_64 e ARM64 | ✅ |
+| 1.1.0 | Barra del titolo di Windows scura, menu a tendina puliti, avvio/aggiunta di singoli elementi con clic destro | ✅ |
+| 1.2.0 | I Free Packages inviano i nuovi giochi dal vivo a Tempo di gioco e Obiettivi | ✅ |
+| 1.2.1 | Correzione: chiudere una finestra ingrandita non clicca più sulla finestra dietro | ✅ |
+| 2.0.0 | Nuova edizione: app desktop nativa Flutter/Dart | ✅ |
+| 2.1.0 | Edizione Flutter: tutte le funzioni dell'app Python, più test di regressione | ✅ |
+| 2.2.0 | Edizione Flutter: tutte le impostazioni, cache delle copertine, log di debug completo e installer per Windows | ✅ |
+| 2.3.0 | Free Packages: statistiche dal vivo, impostazioni della scansione sul posto, 8 ordinamenti | ✅ |
+| 2.3.1 | Elenco Free Packages corretto: obiettivi, ordinamento, motivi di pausa, nomi, AppID e selezione | ✅ |
+| 2.4.0 | Flutter: le impostazioni che venivano solo salvate ora funzionano davvero, domande di sicurezza, «Mostra elenco» e «Prova sessione» | ✅ |
+| 2.5.0 | Flutter: menu del clic destro, elenco completo degli saltati, spiegazioni, cartella dati propria, ordine della scansione del negozio | ✅ |
+| 2.6.0 | App Flutter in inglese e tedesco con selettore della lingua | ✅ |
+| 2.7.0 | App Python: ordine dell'elenco Free Packages, schede di stato e riquadri cliccabili | ✅ |
+| 2.7.1 | I giochi rifiutati da Steam vengono saltati durante la sessione Obiettivi | ✅ |
+| 2.7.2 | Installer separati per Python e Flutter, numeri di versione corretti | ✅ |
+| 2.8.0 | Python/Tkinter e Flutter/Dart diventano due programmi separati | ✅ |
+| 2.8.1 | L'intera libreria viene di nuovo trovata (nuova cache appinfo suddivisa di Steam) | ✅ |
+| 2.9.0 | Ordine del tempo di gioco (meno tempo rimanente prima) e stop affidabile all'obiettivo | ✅ |
+| 2.9.1 | Un solo elenco in ordine di avvio, schede Obiettivi, Flutter Portable come un unico EXE | ✅ |
+| 3.0.0 | 📱 Telecomando dal telefono per entrambi i programmi | ✅ |
+| 3.0.1 | Setup combinato per entrambi i programmi; ogni Setup è anche l'aggiornamento | ✅ |
+| 3.0.2 | Una casella di ricerca in ogni colonna della tabella | ✅ |
+| 3.0.3 | Il vero limite di licenze gratuite di Steam, correzione HTTP 403, tutti gli 84 codici di risultato | ✅ |
+| 3.0.4 | Versioni portable per Linux (AppImage) e macOS (ZIP) | ✅ |
+| 3.0.5 | Giochi posseduti dall'account Steam, controllo prima dell'aggiunta, filtri ignorati/lista desideri | ✅ |
+| 3.0.6 | Gli obiettivi protetti vengono saltati, protezione del rimborso | ✅ |
+| 3.0.7 | Cookie di accesso a Steam nella Gestione credenziali di Windows | ✅ |
+| 3.0.8 | 📱 App per telefono per Android e iPhone | ✅ |
+| 3.0.9 | Free Packages: solo omaggi, demo davvero disattivate | ✅ |
+| 3.1.0 | Vista obiettivi per gioco: sbloccare o bloccare singoli obiettivi | ✅ |
+| 3.1.1 | Sblocco naturale: prima i più comuni, pause casuali | ✅ |
+| 3.1.2 | Modalità sentinella: riscatta automaticamente gli omaggi a tempo limitato | ✅ |
+| 3.1.3 | Pulire le licenze gratuite | ✅ |
+| 3.1.5 | Farmare le carte collezionabili | ✅ |
+| 3.1.6 | Il farming va in pausa mentre giochi tu | ✅ |
+| 3.1.7 | Usa lo steamclient64.dll di Steam | ✅ |
+| 3.1.8 | Riscattare molte chiavi Steam in una volta | ✅ |
+| 3.1.9 | Lista desideri e allarme offerte | ✅ |
+| 3.2.0 | Spazio su disco e installazioni | ✅ |
+| 3.2.1 | Telecomando dal telefono cifrato (TLS con pinning del certificato) | ✅ |
+| 3.2.2 | Gestore dei salvataggi | ✅ |
+| 3.2.3 | I giochi in esecuzione non mostrano più due volte la sessione attuale | ✅ |
+| 3.2.4 | Riordino facoltativo della libreria, pulizia più intelligente delle licenze gratuite | ✅ |
+| 3.2.5 | Stima del tempo rimanente in più fasi che impara il tuo ritmo | ✅ |
+| 3.2.6 | Certificati da librerie collaudate (nessuna crittografia propria) | ✅ |
+| 3.2.7 | Obiettivo di farming «prezzo all'ora» | ✅ |
+| 3.2.8 | Aggiornamenti verificati, telecomando più sicuro, scansione del codice rivista | ✅ |
+| 3.2.9 | Pannello statistiche con il valore dell'account | ✅ |
+| 3.3.0 | Standard della community, modelli e wiki in 17 lingue | ✅ |
+| 3.3.1 | I Free Packages proseguono dopo un'interruzione di Internet | ✅ |
+| 3.3.3 | Wiki completa: 12 pagine in 17 lingue | ✅ |
+| 3.3.4 | Avvio automatico con il PC, ripresa dopo il riavvio, allarme offline sul telefono | ✅ |
+| 3.3.5 | DLC e mod senza il gioco base vengono riconosciuti | ✅ |
+| 3.3.6 | Prima i giochi base gratuiti, giochi a pagamento saltati, «Riprova saltati» corretto | ✅ |
+| 3.3.7 | Riprova obiettivi protetti, finestra di ricaricamento dei Free Packages | ✅ |
+| 3.3.8 | Cache dei Free Packages salvata leggibile (una voce per riga) | ✅ |
+| 3.3.9 | Riprova obiettivi protetti da un menu nella sua scheda | ✅ |
+| 3.4.0 | Contatori onesti durante la ricerca, le finestre di dialogo si aprono sopra la finestra dell'app | ✅ |
+| 3.4.1 | Un motivo chiaro per ogni pagina del negozio senza licenza gratuita | ✅ |
+| 3.4.2 | Il Setup chiude prima il programma in esecuzione, mantiene il collegamento sul desktop, aspetto Design Alpha | ✅ |
+| 3.4.3 | Accesso anticipato riconosciuto, Steam decide sul limite di attivazione | ✅ |
+| 3.4.4 | Il Setup Design Alpha mostra un elenco dal vivo dei file copiati | ✅ |
+| 3.4.5 | Salvataggio a prova di crash in entrambe le app, blocco del rilascio | ✅ |
+| 3.4.6 | I pacchetti vengono aggiunti nell'ordine mostrato dall'elenco | ✅ |
+| 3.4.7 | Ogni rilascio compila esattamente il commit che lo ha avviato | ✅ |
+| 3.4.8 | Niente più falso «sessione scaduta» al limite di Steam | ✅ |
+| 3.4.9 | Pagina delle impostazioni fino a tre colonne sugli schermi larghi | ✅ |
+| 3.5.0 | Tempo rimanente totale per tutte e tre le modalità | ✅ |
+| 3.5.1 | Obiettivo combinato, cambiare l'obiettivo dal vivo durante una sessione | ✅ |
+| 3.5.2 | Conteggio obiettivi come nel profilo Steam (disattivabile) | ✅ |
+| 3.5.3 | 🤖 Assistenti IA (MCP): Claude, ChatGPT/Codex, Gemini CLI, Cursor … possono leggere e (facoltativamente) controllare il programma | ✅ |
+| 3.5.4 | «Collega Claude Desktop» trova la nuova cartella dati di Claude | ✅ |
+| 3.5.5 | Continua a funzionare accanto all'orologio (icona con panoramica), ricorda la finestra | ✅ |
+| 3.5.6 | Controllo del profilo Steam spiegato nelle impostazioni e riavviabile; numero del profilo corretto | ✅ |
+| 3.5.7 | Roadmap di nuovo completa, ogni rilascio diventa un deployment GitHub | ✅ |
 
 ## Comunità
 

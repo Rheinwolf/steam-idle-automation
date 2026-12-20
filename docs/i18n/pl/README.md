@@ -108,6 +108,7 @@ Program mówi **MCP** (Model Context Protocol) – otwartym standardem, który r
 | Wersja | Zawartość | Status |
 |---|---|---|
 | 0.1.0 | Szkielet projektu, licencja, dokumentacja, tłumaczenia | ✅ |
+| 0.1.1 | Poprawka: przepływ wydania dla repozytorium SHA-256 | ✅ |
 | 0.2.0 | Proces w tle (`steam_api64.dll` przez `ctypes`, różne wersje SDK, opcjonalne osiągnięcia) | ✅ |
 | 0.3.0 | Interfejs Tkinter, wczytywanie biblioteki, filtry, kolejka, plik postępu, `start.bat` | ✅ |
 | 0.4.0 | Nowoczesny ciemny interfejs z podglądem na żywo: uruchomione gry, pozostały czas, paski postępu | ✅ |
@@ -115,8 +116,11 @@ Program mówi **MCP** (Model Context Protocol) – otwartym standardem, który r
 | 0.6.0 | Tryb „Tylko osiągnięcia”: odblokowywanie osiągnięć bez nabijania czasu gry | ✅ |
 | 0.7.0 | Cała biblioteka: darmowe licencje, zainstalowane aplikacje/narzędzia, własne AppID, filtry, postęp całej biblioteki | ✅ |
 | 0.8.0 | Pełna lokalna biblioteka Steam (`appinfo.vdf` / `packageinfo.vdf` / `localconfig.vdf`), automatyczne wykrywanie `steam_api64.dll`, `.exe` portable i instalator | ✅ |
+| 0.8.1 | Poprawka: szybki test wydania Windows w GitHub Actions | ✅ |
+| 0.8.2 | Poprawka: osiągnięcia z bibliotekami DLL Steam SDK 1.35–1.49 (przez ISteamClient) | ✅ |
 | 0.9.0 | Tempo osiągnięć (maks. na grę + odstęp w sek.) i wybierany wspólny folder danych (`Documents\Steam Idle Automation`) | ✅ |
 | 0.10.0 | Pełny przegląd osiągnięć (`odblokowane / łącznie`, paski postępu, gry otwarte i ukończone, aktualizacje na żywo) | ✅ |
+| 0.10.1 | Przycisk Start zna bieżący tryb, podgląd tempa osiągnięć | ✅ |
 | 0.11.0 | Oddzielny limit gier jednocześnie dla osiągnięć (domyślnie 1), niezależny od czasu gry | ✅ |
 | 0.12.0 | Opcjonalny klucz API (natychmiastowy tryb lokalny Steam + porównanie zalet i wad, tryb hybrydowy z kluczem) | ✅ |
 | 0.13.0 | Automatyczne czyszczenie pozostałości Steam (puste foldery `shadercache` i rejestr dla niezainstalowanych gier), wskazówka w UI i restart Steam jednym kliknięciem | ✅ |
@@ -136,7 +140,84 @@ Program mówi **MCP** (Model Context Protocol) – otwartym standardem, który r
 | 0.25.1 | **Zawsze widoczne, większe paski przewijania:** Minimalna wysokość suwaka 10 % (`virtual_table.py`) dla 25 000–100 000+ wierszy, stały styl ~19 px w kolorze stalowoniebieskim z uchwytem i stały pasek w **📜 Dziennik** | ✅ |
 | 0.26.0 | **Menu PPM do ręcznego pomijania pakietów:** Prawy przycisk na wierszu w **🎁 Free Packages** pozwala pominąć/cofnąć, otworzyć Steam lub skopiować ID — działa na żywo podczas cooldownu i trafia do **👤 Pominięto ręcznie** w **`X pominięto ↗`** | ✅ |
 | 0.26.1 | **Losowy test w całym katalogu przeciwko 3+ zablokowanym pakietom pod rząd:** Przed cooldownem po 3× `HTTP 500` sprawdza do 2 nowych losowych pakietów z całej listy (brak blokady nawet przy 10+ zablokowanych grach; losowe sondy) | ✅ |
-| 1.0.0 | Dopracowanie i pełna instrukcja | ✅ |
+| 0.26.2 | Nieudane losowe testy wracają na swoje miejsce (bez zawieszonych zielonych wierszy), czytelniejsze kolory tabeli | ✅ |
+| 0.27.0 | Wybieralna kolejność osiągnięć (7 trybów + losowanie na żywo) | ✅ |
+| 0.27.1 | Tabela osiągnięć odpowiada 1:1 kolejce startowej, prawy klik „sprawdź ponownie" | ✅ |
+| 1.0.0 | Stabilna wersja wieloplatformowa: Windows x64, macOS Apple Silicon, Linux x86_64 i ARM64 | ✅ |
+| 1.1.0 | Ciemny pasek tytułu Windows, czyste listy rozwijane, start/dodanie pojedynczych pozycji prawym klikiem | ✅ |
+| 1.2.0 | Free Packages przekazują nowe gry na żywo do Czasu gry i Osiągnięć | ✅ |
+| 1.2.1 | Poprawka: zamknięcie zmaksymalizowanego okna nie klika już w okno za nim | ✅ |
+| 2.0.0 | Nowa edycja: natywna aplikacja desktopowa Flutter/Dart | ✅ |
+| 2.1.0 | Edycja Flutter: wszystkie funkcje aplikacji Python oraz testy regresji | ✅ |
+| 2.2.0 | Edycja Flutter: wszystkie ustawienia, pamięć okładek, pełny dziennik debugowania i instalator Windows | ✅ |
+| 2.3.0 | Free Packages: statystyki na żywo, ustawienia skanu na miejscu, 8 sposobów sortowania | ✅ |
+| 2.3.1 | Naprawiona lista Free Packages: osiągnięcia, sortowanie, powody pauzy, nazwy, AppID i zaznaczenie | ✅ |
+| 2.4.0 | Flutter: ustawienia, które były tylko zapisywane, teraz naprawdę działają, pytania bezpieczeństwa, „Pokaż listę" i „Testuj sesję" | ✅ |
+| 2.5.0 | Flutter: menu prawego kliku, pełna lista pominiętych, objaśnienia, własny folder danych, kolejność skanu sklepu | ✅ |
+| 2.6.0 | Aplikacja Flutter po angielsku i niemiecku z przełącznikiem języka | ✅ |
+| 2.7.0 | Aplikacja Python: kolejność listy Free Packages, karty stanu i klikalne kafelki | ✅ |
+| 2.7.1 | Gry odrzucane przez Steam są pomijane podczas przebiegu osiągnięć | ✅ |
+| 2.7.2 | Osobne instalatory dla Pythona i Fluttera, poprawne numery wersji | ✅ |
+| 2.8.0 | Python/Tkinter i Flutter/Dart stają się dwoma osobnymi programami | ✅ |
+| 2.8.1 | Cała biblioteka znowu jest znajdowana (nowa podzielona pamięć appinfo Steama) | ✅ |
+| 2.9.0 | Kolejność czasu gry (najmniej pozostałego czasu najpierw) i niezawodne zatrzymanie przy celu | ✅ |
+| 2.9.1 | Jedna lista w kolejności startu, karty osiągnięć, Flutter Portable jako jeden plik EXE | ✅ |
+| 3.0.0 | 📱 Pilot w telefonie dla obu programów | ✅ |
+| 3.0.1 | Wspólny Setup dla obu programów; każdy Setup jest też aktualizatorem | ✅ |
+| 3.0.2 | Pole wyszukiwania w każdej kolumnie tabeli | ✅ |
+| 3.0.3 | Prawdziwy limit darmowych licencji Steama, poprawka HTTP 403, wszystkie 84 kody wyników | ✅ |
+| 3.0.4 | Wersje przenośne dla Linuksa (AppImage) i macOS (ZIP) | ✅ |
+| 3.0.5 | Posiadane gry z konta Steam, sprawdzenie przed dodaniem, filtry ignorowanych/listy życzeń | ✅ |
+| 3.0.6 | Chronione osiągnięcia są pomijane, ochrona zwrotu pieniędzy | ✅ |
+| 3.0.7 | Ciasteczka logowania Steam w Menedżerze poświadczeń Windows | ✅ |
+| 3.0.8 | 📱 Aplikacja na telefon dla Androida i iPhone'a | ✅ |
+| 3.0.9 | Free Packages: tylko rozdawnictwa, wersje demo naprawdę wyłączone | ✅ |
+| 3.1.0 | Widok osiągnięć dla każdej gry: odblokowanie lub zablokowanie pojedynczych osiągnięć | ✅ |
+| 3.1.1 | Naturalne odblokowywanie: najczęstsze najpierw, losowe przerwy | ✅ |
+| 3.1.2 | Tryb strażnika: automatycznie odbiera rozdawnictwa ograniczone czasowo | ✅ |
+| 3.1.3 | Porządkowanie darmowych licencji | ✅ |
+| 3.1.5 | Zbieranie kart kolekcjonerskich | ✅ |
+| 3.1.6 | Idlowanie wstrzymuje się, gdy sam grasz | ✅ |
+| 3.1.7 | Używa własnego steamclient64.dll Steama | ✅ |
+| 3.1.8 | Aktywacja wielu kluczy Steam naraz | ✅ |
+| 3.1.9 | Lista życzeń i alarm promocji | ✅ |
+| 3.2.0 | Miejsce na dysku i instalacje | ✅ |
+| 3.2.1 | Szyfrowany pilot w telefonie (TLS z przypinaniem certyfikatu) | ✅ |
+| 3.2.2 | Menedżer zapisów gry | ✅ |
+| 3.2.3 | Uruchomione gry nie pokazują już podwójnie bieżącego przebiegu | ✅ |
+| 3.2.4 | Opcjonalne porządkowanie biblioteki, sprytniejsze sprzątanie darmowych licencji | ✅ |
+| 3.2.5 | Wieloetapowa ocena pozostałego czasu, która uczy się twojego rytmu | ✅ |
+| 3.2.6 | Certyfikaty ze sprawdzonych bibliotek (bez własnej kryptografii) | ✅ |
+| 3.2.7 | Cel idlowania „cena za godzinę" | ✅ |
+| 3.2.8 | Weryfikowane aktualizacje, bezpieczniejszy pilot, przejrzany skan kodu | ✅ |
+| 3.2.9 | Panel statystyk z wartością konta | ✅ |
+| 3.3.0 | Standardy społeczności, szablony i wiki w 17 językach | ✅ |
+| 3.3.1 | Free Packages działają dalej po awarii internetu | ✅ |
+| 3.3.3 | Pełna wiki: 12 stron w 17 językach | ✅ |
+| 3.3.4 | Autostart z komputerem, wznawianie po restarcie, alarm offline w telefonie | ✅ |
+| 3.3.5 | DLC i mody bez gry podstawowej są rozpoznawane | ✅ |
+| 3.3.6 | Najpierw darmowe gry podstawowe, płatne gry pomijane, naprawione „Ponów pominięte" | ✅ |
+| 3.3.7 | Ponawianie chronionych osiągnięć, okno ponownego wczytania Free Packages | ✅ |
+| 3.3.8 | Pamięć Free Packages zapisywana czytelnie (jeden wpis w wierszu) | ✅ |
+| 3.3.9 | Ponawianie chronionych osiągnięć z menu we własnej karcie | ✅ |
+| 3.4.0 | Uczciwe liczniki podczas wyszukiwania, okna dialogowe otwierają się nad oknem aplikacji | ✅ |
+| 3.4.1 | Jasny powód dla każdej strony sklepu bez darmowej licencji | ✅ |
+| 3.4.2 | Setup najpierw zamyka działający program, zachowuje skrót na pulpicie, wygląd Design Alpha | ✅ |
+| 3.4.3 | Wczesny dostęp rozpoznawany, Steam decyduje o limicie aktywacji | ✅ |
+| 3.4.4 | Setup Design Alpha pokazuje na żywo listę kopiowanych plików | ✅ |
+| 3.4.5 | Odporne na awarie zapisywanie w obu aplikacjach, blokada wydania | ✅ |
+| 3.4.6 | Pakiety są dodawane w kolejności pokazanej na liście | ✅ |
+| 3.4.7 | Każde wydanie buduje dokładnie ten commit, który je uruchomił | ✅ |
+| 3.4.8 | Koniec z fałszywym „sesja wygasła" przy limicie Steama | ✅ |
+| 3.4.9 | Strona ustawień w maksymalnie trzech kolumnach na szerokich ekranach | ✅ |
+| 3.5.0 | Łączny pozostały czas dla wszystkich trzech trybów | ✅ |
+| 3.5.1 | Cel łączony, zmiana celu na żywo w trakcie przebiegu | ✅ |
+| 3.5.2 | Licznik osiągnięć jak w profilu Steam (do wyłączenia) | ✅ |
+| 3.5.3 | 🤖 Asystenci AI (MCP): Claude, ChatGPT/Codex, Gemini CLI, Cursor … mogą odczytywać i (opcjonalnie) sterować programem | ✅ |
+| 3.5.4 | „Połącz Claude Desktop" znajduje nowy folder danych Claude | ✅ |
+| 3.5.5 | Działa dalej obok zegara (ikona w zasobniku z podglądem), zapamiętuje okno | ✅ |
+| 3.5.6 | Sprawdzanie profilu Steam objaśnione w ustawieniach i możliwe do ponowienia; poprawiona liczba w profilu | ✅ |
+| 3.5.7 | Mapa drogowa znowu kompletna, każde wydanie staje się wdrożeniem na GitHubie | ✅ |
 
 ## Społeczność
 
