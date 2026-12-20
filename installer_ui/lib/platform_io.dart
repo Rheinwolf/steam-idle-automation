@@ -56,8 +56,42 @@ Future<SetupBackend> createBackend(List<String> args) async {
     // CI check of the Setup shell: the window could be unpacked and started,
     // and it can read the PC. Writes what it found and ends with code 0.
     final found = await backend.detect();
+    // --selftest-install (CI): really update the Python program through the
+    // same code path as the window and record what the live file list saw.
+    Map<String, Object?>? installRun;
+    if (args.contains('--selftest-install')) {
+      final py = found.firstWhere((a) => a.kind == AppKind.python);
+      var events = 0, withFile = 0, maxFiles = 0;
+      final phases = <String>[];
+      final sample = <String>[];
+      int? exitCode;
+      await for (final e in backend.install(py, desktopIcon: false)) {
+        events++;
+        if (phases.isEmpty || phases.last != e.phase.name) phases.add(e.phase.name);
+        if (e.file != null) {
+          withFile++;
+          if (sample.length < 5) sample.add(e.file!);
+        }
+        if (e.files > maxFiles) maxFiles = e.files;
+        exitCode = e.exitCode ?? exitCode;
+      }
+      final logFile = File(backend.logPathOf(AppKind.python));
+      installRun = {
+        'events': events,
+        'eventsWithFile': withFile,
+        'files': maxFiles,
+        'phases': phases,
+        'sample': sample,
+        'exitCode': exitCode,
+        'logBytes': logFile.existsSync() ? logFile.lengthSync() : -1,
+        'logHead': logFile.existsSync()
+            ? logFile.readAsBytesSync().take(400).map((b) => b.toRadixString(16).padLeft(2, '0')).join()
+            : '',
+      };
+    }
     File('${info.payload}\\selftest.json').writeAsStringSync(
       jsonEncode({
+        'install': installRun,
         'version': info.version,
         'arch': info.arch,
         'os': info.osName,

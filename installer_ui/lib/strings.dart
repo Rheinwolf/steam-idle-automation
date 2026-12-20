@@ -56,7 +56,13 @@ class S {
   String get running => _('Running – will be closed briefly', 'Läuft – wird kurz beendet');
   String get notSelected => _('Will not be touched', 'Bleibt unverändert');
   String get desktopIcon => _('Shortcut on the desktop', 'Verknüpfung auf dem Desktop');
-  String get desktopIconHint => _('Kept if it is there already', 'Bleibt, wenn schon vorhanden');
+  String desktopIconFor(String app) => _('Desktop shortcut $app', 'Desktop-Verknüpfung $app');
+  String get desktopShort => _('Desktop', 'Desktop');
+  String get desktopKept => _('there – stays', 'vorhanden – bleibt erhalten');
+  String get desktopRemoved => _('there – will be removed', 'vorhanden – wird entfernt');
+  String get desktopCreated => _('will be created', 'wird angelegt');
+  String get desktopNone => _('none', 'keine');
+  String get language => _('Language', 'Sprache');
   String get nothingSelected => _('Select at least one program.', 'Wähle mindestens ein Programm.');
 
   String get summaryHeadline => _('Here is the plan', 'Das ist der Plan');

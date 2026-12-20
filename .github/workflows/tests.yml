@@ -329,7 +329,7 @@ jobs:
           if ($LASTEXITCODE) { throw "Windows Setup with the Setup window failed to compile" }
           $out = "$env:RUNNER_TEMP\selftest.json"
           $p = Start-Process "dist\SteamIdleAutomation-v0.0.1-Windows-Setup.exe" -Wait -PassThru `
-            -ArgumentList "/SIASELFTEST=$out", "/LOG=$env:RUNNER_TEMP\ui.log"
+            -ArgumentList "/SIASELFTEST=$out", "/SIAINSTALLTEST", "/LOG=$env:RUNNER_TEMP\ui.log"
           Get-Content "$env:RUNNER_TEMP\ui.log" | Select-String "Setup window"
           if (-not (Test-Path $out)) { throw "the Setup window did not start (no self-test file)" }
           $j = Get-Content $out -Raw | ConvertFrom-Json
@@ -339,7 +339,14 @@ jobs:
             if (-not $a.available) { throw "$($a.kind) Setup missing in the payload" }
             if (-not $a.installed) { throw "$($a.kind) installation not detected" }
           }
-          Write-Host "OK: Setup window unpacked, started, found both installed programs."
+          # v3.6.9: the window really updated the Python program and its live
+          # file list saw the copied files (Tobias: "die kopiert Anzeige funktioniert nicht").
+          $i = $j.install
+          if (-not $i) { throw "no install run in the self-test" }
+          if ($i.exitCode -ne 0) { throw "Python update from the Setup window failed (exit $($i.exitCode))" }
+          if ($i.eventsWithFile -lt 1 -or $i.files -lt 1) { throw "the live file list saw no copied files" }
+          if (-not ($i.phases -contains "copy")) { throw "the copy phase was never shown" }
+          Write-Host "OK: Setup window unpacked, started, found both installed programs, updated Python with $($i.files) files shown live."
 
   portable-builds:
     name: Portable build (${{ matrix.label }})
