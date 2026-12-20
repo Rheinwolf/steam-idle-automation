@@ -6435,13 +6435,12 @@ class App:
         s = self.settings
         if self._login_active or (s.free_sessionid and s.free_steam_login_secure):
             return
+        # refresh_steam_cookies_headless() itself answers "no_profile" when the folder is missing.
         profile_dir = cfg.LOGIN_PROFILE_DIR
-        if not profile_dir.is_dir():
-            return
         self._login_active = True
         self._login_stop.clear()
         self._update_controls()
-        dlog_info("login", "no Steam cookies at start – restoring the login from the Mini-Browser profile")
+        dlog_info("login", "no Steam cookies at start – trying to restore the login from the Mini-Browser profile")
 
         def work() -> None:
             try:
