@@ -9,7 +9,7 @@
 ### Eklendi – Steam profili denetimi: ayarlarda açıklama + baştan başlat
 - **Ayarlar denetimi gösterir:** *Steam profili gibi* altında canlı bir satır ne kadar ilerlediğini söyler (ör. *2.600 oyundan 1.514'ü denetlendi – sürüyor, en fazla yaklaşık 45 dk kaldı*; bitince: kaçı sayılıyor, kaçını Steam saymıyor, kaçının mağaza sayfası yok), ayrıca sayının neden tahminle başlayıp oyun oyun kesinleştiğine dair basit bir açıklama.
 - **Denetimi baştan başlat …** (önce sorar) `profile_features_cache.json` dosyasını yedeğiyle birlikte tamamen siler ve tüm oyunları yeniden denetler – sayı tuhaf görünüyorsa ya da denetim hatalarla durduysa. Hâlâ süren bir denetim durur ve eski dosyayı geri yazamaz.
-- **Testler:** +5 (`tests/test_profile_features.py`)
+- **Testler:** +6 (`tests/test_profile_features.py`)
 
 ## [3.5.5] – 2026-12-20
 

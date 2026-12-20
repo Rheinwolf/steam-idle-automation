@@ -26,6 +26,7 @@ overview says how many there are.
 from __future__ import annotations
 
 import json
+import os
 import time
 import urllib.error
 import urllib.parse
@@ -294,14 +295,21 @@ def delete_cache(path: Path) -> int:
         targets += sorted(path.parent.glob(glob_escape(path.name) + ".*"))  # .bak, .corrupt, .lock, .tmp
     except OSError:
         pass
+    folder = os.path.realpath(path.parent)
     for target in targets:
+        real = os.path.realpath(target)
+        # only plain files right in the data folder whose name starts with the cache's name
+        # (no symlink leading somewhere else, nothing outside the folder)
+        if not real.startswith(folder + os.sep) or not os.path.basename(real).startswith(path.name):
+            continue
         try:
-            if target.is_file():
-                target.unlink()
+            if os.path.isfile(real) and not os.path.islink(target):
+                os.remove(real)
                 removed += 1
         except OSError:
             try:
-                target.write_text('{"apps": {}}', encoding="utf-8")
+                with open(real, "w", encoding="utf-8") as fh:
+                    fh.write('{"apps": {}}')
             except OSError:
                 pass
     safe_store.forget(path)

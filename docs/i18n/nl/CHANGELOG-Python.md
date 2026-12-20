@@ -9,7 +9,7 @@ Beide programma's delen één versienummer en verschijnen in dezelfde release. E
 ### Toegevoegd – Steam-profielcontrole: uitgelegd in de instellingen + opnieuw beginnen
 - **De instellingen tonen de controle:** onder *Zoals het Steam-profiel* zegt een live regel hoe ver ze is (bijv. *1.514 van 2.600 games gecontroleerd – bezig, hooguit nog ongeveer 45 min*; daarna: hoeveel tellen, hoeveel Steam weglaat, hoeveel geen winkelpagina hebben), plus een eenvoudige uitleg waarom het getal als schatting begint en game na game exact wordt.
 - **Controle opnieuw starten …** (vraagt eerst) verwijdert `profile_features_cache.json` volledig, inclusief reservekopie, en controleert alle games opnieuw – handig als het getal vreemd lijkt of de controle met fouten stopte. Een controle die nog loopt stopt en kan het oude bestand niet terugschrijven.
-- **Tests:** +5 (`tests/test_profile_features.py`)
+- **Tests:** +6 (`tests/test_profile_features.py`)
 
 ## [3.5.5] – 2026-12-20
 

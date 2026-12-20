@@ -160,6 +160,19 @@ class StartOver(unittest.TestCase):
             self.assertEqual(pf.ProfileFeaturesCache(path).statuses(), {})
             self.assertEqual(pf.delete_cache(path), 0)  # nothing there: no error
 
+    def test_delete_cache_leaves_symlink_targets_alone(self):
+        import os
+        with tempfile.TemporaryDirectory() as tmp, tempfile.TemporaryDirectory() as outside:
+            victim = Path(outside) / "keep.txt"
+            victim.write_text("keep")
+            path = Path(tmp) / "profile_features_cache.json"
+            try:
+                os.symlink(victim, Path(tmp) / "profile_features_cache.json.bak")
+            except (OSError, NotImplementedError):
+                self.skipTest("symlinks not available")
+            pf.delete_cache(path)
+            self.assertEqual(victim.read_text(), "keep")
+
     def test_detached_cache_never_writes_back(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "profile_features_cache.json"

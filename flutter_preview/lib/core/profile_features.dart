@@ -296,7 +296,7 @@ int pfDeleteCache(String path) {
     final dir = file.parent;
     final name = file.uri.pathSegments.isNotEmpty ? file.uri.pathSegments.last : path;
     if (dir.existsSync()) {
-      for (final e in dir.listSync()) {
+      for (final e in dir.listSync(followLinks: false)) {
         if (e is File && e.uri.pathSegments.last.startsWith('$name.')) targets.add(e);
       }
     }
