@@ -51,7 +51,7 @@ import 'remote_qr.dart';
 import 'theme.dart';
 
 /// The one place for the app version (window, sidebar, debug log).
-const String kAppVersion = '3.5.5';
+const String kAppVersion = '3.5.6';
 
 void main(List<String> args) {
   Autostart.launchArgs = args;
@@ -246,6 +246,7 @@ class _PreviewShellState extends State<PreviewShell>
   Map<int, String> _profileStatuses = {};
   PfScanProgress? _profileScan;
   bool _profileScanRunning = false;
+  int _profileScanGen = 0; // v3.5.6: bumped by "start over", older scans are ignored
   final TextEditingController _excludedCtrl = TextEditingController();
   final TextEditingController _steamPathCtrl = TextEditingController();
   final TextEditingController _testAppIdCtrl = TextEditingController(text: '480');
@@ -8012,12 +8013,17 @@ class _PreviewShellState extends State<PreviewShell>
     );
   }
 
+  String _profileCachePath() {
+    final dir = _userConfig.dataDirPath.isNotEmpty ? _userConfig.dataDirPath : ConfigStore.activeDataDir();
+    return '$dir${Platform.pathSeparator}$kPfCacheFile';
+  }
+
   Future<void> _startProfileScan() async {
     if (!_achCountSteam || _profileScanRunning || _games.isEmpty) return;
-    final dir = _userConfig.dataDirPath.isNotEmpty ? _userConfig.dataDirPath : ConfigStore.activeDataDir();
-    final cache = _profileCache ??= ProfileFeaturesCache.load('$dir${Platform.pathSeparator}$kPfCacheFile');
+    final cache = _profileCache ??= ProfileFeaturesCache.load(_profileCachePath());
     final totals = <int, int?>{for (final g in _games) if (g.achTotal > 0) g.appid: g.achTotal};
     if (totals.isEmpty) return;
+    final gen = _profileScanGen;
     _profileScanRunning = true;
     if (mounted) setState(() => _profileStatuses = cache.statuses());
     final (todo, _) = pfPlan(totals, cache);
@@ -8025,20 +8031,25 @@ class _PreviewShellState extends State<PreviewShell>
       _addLog(tr('Steam-Profil-Zählung: prüfe {0} Spiele im Steam-Store (einmalig, danach gemerkt) …', [todo.length]));
     }
     var last = DateTime.fromMillisecondsSinceEpoch(0);
+    var restart = false;
     try {
       final prog = await pfScan(totals, cache,
-          shouldStop: () => _disposed || !_achCountSteam,
+          shouldStop: () => _disposed || !_achCountSteam || gen != _profileScanGen,
           onProgress: (pr) {
             final now = DateTime.now();
             if (pr.running && now.difference(last).inSeconds < 3) return;
             last = now;
-            if (!mounted) return;
+            if (!mounted || gen != _profileScanGen) return;
             setState(() {
               _profileScan = PfScanProgress(checked: pr.checked, total: pr.total, running: pr.running);
               _profileStatuses = cache.statuses();
             });
           });
       if (!mounted) return;
+      if (gen != _profileScanGen) {
+        restart = true; // "start over" was pressed while this scan ran
+        return;
+      }
       final statuses = cache.statuses();
       final limited = totals.keys.where((a) => statuses[a] == kPfLimited).length;
       setState(() {
@@ -8051,7 +8062,56 @@ class _PreviewShellState extends State<PreviewShell>
       }
     } finally {
       _profileScanRunning = false;
+      if (restart && mounted) {
+        setState(() {});
+        unawaited(_startProfileScan());
+      }
     }
+  }
+
+  /// v3.5.6: one line for the settings – how far the Steam-profile check is.
+  String _profileStatusText() {
+    if (!_achCountSteam) return tr('Steam-Profil-Prüfung: aus (oben „wie das Steam-Profil“ einschalten).');
+    final totals = <int, int?>{for (final g in _games) if (g.achTotal > 0) g.appid: g.achTotal};
+    if (totals.isEmpty) return tr('Steam-Profil-Prüfung: wartet auf die Bibliothek und ihre Achievement-Zahlen.');
+    final sum = pfSummarize(totals, _profileStatuses);
+    final scan = _profileScan;
+    if (_profileScanRunning) {
+      final useScan = scan != null && scan.total > 0;
+      final done = useScan ? scan.checked : sum.checked;
+      final total = useScan ? scan.total : sum.total;
+      final left = total - done;
+      final minutes = (pfRemainingSeconds(left) / 60).round().clamp(1, 1 << 30);
+      return tr('Steam-Profil-Prüfung: {0} von {1} Spielen geprüft – läuft, höchstens noch etwa {2} Min.',
+          [_fmtNum(done), _fmtNum(total), _fmtNum(minutes)]);
+    }
+    if (sum.open > 0) {
+      return tr('Steam-Profil-Prüfung: {0} von {1} Spielen geprüft – der Rest folgt beim nächsten Laden der Bibliothek.',
+          [_fmtNum(sum.checked), _fmtNum(sum.total)]);
+    }
+    return tr('Steam-Profil-Prüfung: alle {0} Spiele mit Achievements geprüft – {1} zählen, {2} zählt Steam nicht, {3} ohne Store-Seite (werden mitgezählt).',
+        [_fmtNum(sum.total), _fmtNum(sum.full), _fmtNum(sum.limited), _fmtNum(sum.unknown)]);
+  }
+
+  /// v3.5.6: forget every answer (profile_features_cache.json) and check all games again.
+  Future<void> _restartProfileScan() async {
+    final ok = await _confirm(
+      title: tr('Steam-Profil-Prüfung neu starten?'),
+      message: tr(kPfRestartConfirmDe),
+      okLabel: tr('Neu starten'),
+      danger: true,
+    );
+    if (!ok || !mounted) return;
+    _profileScanGen++; // a scan still running stops and its answers are dropped
+    _profileCache?.detach(); // …and it may not write the old file back
+    _profileCache = null;
+    pfDeleteCache(_profileCachePath());
+    setState(() {
+      _profileStatuses = {};
+      _profileScan = null;
+    });
+    _addLog(tr('Steam-Profil-Prüfung: Cache gelöscht, alle Spiele werden neu geprüft …'));
+    if (!_profileScanRunning) unawaited(_startProfileScan()); // else the old scan starts the new one
   }
 
   void _explainAchCounts() {
@@ -9444,9 +9504,19 @@ class _PreviewShellState extends State<PreviewShell>
                   onPressed: _explainAchCounts,
                   child: Text(tr('Warum zwei Zahlen?'), style: TextStyle(color: p.accent, fontSize: 12)),
                 ),
+                TextButton(
+                  onPressed: _restartProfileScan,
+                  child: Text(tr('Prüfung neu starten …'), style: TextStyle(color: p.accent, fontSize: 12)),
+                ),
                 _miniToggleChip(p, tr('Steam-Reste automatisch bereinigen'), _cleanupSteamLeftovers, (v) => setState(() => _cleanupSteamLeftovers = v)),
               ],
             ),
+            // v3.5.6: how far the Steam-profile check is + what it does
+            const SizedBox(height: 8),
+            Text(_profileStatusText(),
+                key: const ValueKey('profile_scan_status'), style: TextStyle(color: p.text, fontSize: 12)),
+            const SizedBox(height: 4),
+            Text(tr(kPfScanHintDe), style: TextStyle(color: p.muted, fontSize: 11.5, height: 1.35)),
             const SizedBox(height: 10),
             Wrap(
               spacing: 8,

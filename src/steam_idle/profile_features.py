@@ -8,14 +8,17 @@ Limited") are left out. Steam's own tooltip on that line reads:
     "This game is not currently eligible to appear in certain showcases on your Steam
     Profile, and does not contribute to global Achievement or game collector counts."
 
-Steam has no API field for it, so the status is found in three steps, cheapest first:
+Steam has no API field for it, so the status is found in two steps:
 
-1. More than 100 achievements -> counts. Limited games may not have more than 100.
-2. ``IStoreBrowseService/GetItems`` (100 apps per request, no key): Steam Trading Cards
-   (feature category 29) -> counts, cards need full profile features. An app that is not
-   on the store any more -> "unknown".
-3. Otherwise the store page itself is read and searched for the "learning about this game"
-   line. One page every two seconds, so Steam never throttles.
+1. ``IStoreBrowseService/GetItems`` (100 apps per request, no key): an app that is not on
+   the store any more -> "unknown".
+2. Every other game's store page is read and searched for the "learning about this game" /
+   "Profile Features Limited" line. One page every two seconds, so Steam never throttles.
+
+v3.5.6: the shortcuts of v3.5.2 ("more than 100 achievements" and "Steam Trading Cards"
+-> counts) were wrong. Older games keep their thousands of achievements and their cards
+and can still be limited ("18+": 5,000 achievements, "Deuterium Wars": cards). Caches
+written before v3.5.6 (no ``version``) therefore forget their "counts" answers once.
 
 Results go to ``profile_features_cache.json``. Steam only ever *lifts* the limit, so a
 "counts" answer is kept for 60 days, "limited" is asked again after 7 days and "unknown"
@@ -26,11 +29,13 @@ overview says how many there are.
 from __future__ import annotations
 
 import json
+import os
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
 from dataclasses import dataclass
+from glob import escape as glob_escape
 from pathlib import Path
 from typing import Any, Callable, Iterable, Mapping, Optional
 
@@ -43,8 +48,7 @@ LIMITED = "limited"    # "Steam is learning about this game": does not count
 UNKNOWN = "unknown"    # no store page (removed, region-locked …): counted, but marked
 
 TTL_SECONDS = {FULL: 60 * 24 * 3600, LIMITED: 7 * 24 * 3600, UNKNOWN: 14 * 24 * 3600}
-LIMITED_MAX_ACHIEVEMENTS = 100
-CARDS_CATEGORY = 29
+CACHE_VERSION = 2      # v3.5.6: "counts" answers of version 1 may come from the wrong shortcuts
 PAGE_DELAY_SECONDS = 2.0
 THROTTLE_PAUSE_SECONDS = 60.0
 BATCH = 100
@@ -73,8 +77,12 @@ class ProfileFeaturesCache:
         if path is not None:
             try:
                 raw = safe_store.read_json(path, {}, expect=dict, recover=False) or {}
+                old = int(raw.get("version") or 1) < CACHE_VERSION
                 for key, val in (raw.get("apps") or {}).items():
                     status = str(val.get("status") or "")
+                    if old and status == FULL:
+                        self._dirty = True  # maybe guessed from >100 achievements or cards: ask again
+                        continue
                     if status in TTL_SECONDS:
                         self._items[int(key)] = Entry(status, float(val.get("checked_at") or 0.0))
             except (OSError, ValueError, AttributeError, TypeError):
@@ -99,10 +107,15 @@ class ProfileFeaturesCache:
     def statuses(self) -> dict[int, str]:
         return {k: v.status for k, v in self._items.items()}
 
+    def detach(self) -> None:
+        """Never write this object to disk again (v3.5.6: a scan still running after "start over")."""
+        self.path = None
+        self._dirty = False
+
     def save(self) -> None:
         if not self._dirty or self.path is None:
             return
-        data = {"apps": {str(k): {"status": v.status, "checked_at": v.checked_at}
+        data = {"version": CACHE_VERSION, "apps": {str(k): {"status": v.status, "checked_at": v.checked_at}
                          for k, v in sorted(self._items.items())}}
         try:
             self.path.parent.mkdir(parents=True, exist_ok=True)
@@ -112,23 +125,13 @@ class ProfileFeaturesCache:
             pass  # cache only: written again with the next batch
 
 
-def status_from_total(total: Optional[int]) -> Optional[str]:
-    """More than 100 achievements is only allowed with full profile features."""
-    if total is not None and total > LIMITED_MAX_ACHIEVEMENTS:
-        return FULL
-    return None
-
-
 def status_from_store_item(item: Mapping[str, Any]) -> Optional[str]:
-    """``FULL`` for trading cards, ``UNKNOWN`` without a store page, else ``None`` (read the page)."""
+    """``UNKNOWN`` without a store page, else ``None`` (read the page).
+
+    Trading cards do NOT mean "counts": "Deuterium Wars" has cards and is limited.
+    """
     if not item or int(item.get("success") or 0) != 1 or item.get("visible") is False:
         return UNKNOWN
-    cats = (item.get("categories") or {}).get("feature_categoryids") or []
-    try:
-        if CARDS_CATEGORY in {int(c) for c in cats}:
-            return FULL
-    except (TypeError, ValueError):
-        pass
     return None
 
 
@@ -196,10 +199,7 @@ class ScanProgress:
 
 def plan(totals: Mapping[int, Optional[int]], cache: ProfileFeaturesCache,
          now: Optional[float] = None) -> tuple[list[int], int]:
-    """Apps still to ask (oldest/never first) and how many need a status at all.
-
-    Free answers (more than 100 achievements) are written to the cache right here.
-    """
+    """Apps still to ask and how many need a status at all."""
     stamp = time.time() if now is None else now
     todo: list[int] = []
     needed = 0
@@ -208,10 +208,6 @@ def plan(totals: Mapping[int, Optional[int]], cache: ProfileFeaturesCache,
             continue
         needed += 1
         if cache.is_fresh(appid, stamp):
-            continue
-        quick = status_from_total(total)
-        if quick:
-            cache.put(appid, quick, stamp)
             continue
         todo.append(appid)
     return todo, needed
@@ -277,6 +273,77 @@ def scan(totals: Mapping[int, Optional[int]], cache: ProfileFeaturesCache, *,
     return prog
 
 
+def delete_cache(path: Path) -> int:
+    """v3.5.6 "start over": remove the cache file and every side file safe_store may leave.
+
+    Returns how many files were removed. A file that cannot be removed is emptied instead.
+    """
+    removed = 0
+    targets = [path]
+    try:
+        targets += sorted(path.parent.glob(glob_escape(path.name) + ".*"))  # .bak, .corrupt, .lock, .tmp
+    except OSError:
+        pass
+    folder = os.path.realpath(path.parent)
+    for target in targets:
+        real = os.path.realpath(target)
+        # only plain files right in the data folder whose name starts with the cache's name
+        # (no symlink leading somewhere else, nothing outside the folder)
+        if not real.startswith(folder + os.sep) or not os.path.basename(real).startswith(path.name):
+            continue
+        try:
+            if os.path.isfile(real) and not os.path.islink(target):
+                os.remove(real)
+                removed += 1
+        except OSError:
+            try:
+                with open(real, "w", encoding="utf-8") as fh:
+                    fh.write('{"apps": {}}')
+            except OSError:
+                pass
+    safe_store.forget(path)
+    return removed
+
+
+@dataclass
+class ScanSummary:
+    full: int = 0         # count on the profile
+    limited: int = 0      # left out by Steam
+    unknown: int = 0      # no store page, counted
+    open: int = 0         # not checked yet
+
+    @property
+    def total(self) -> int:
+        return self.full + self.limited + self.unknown + self.open
+
+    @property
+    def checked(self) -> int:
+        return self.full + self.limited + self.unknown
+
+
+def summarize(totals: Mapping[int, Optional[int]], statuses: Mapping[int, str]) -> ScanSummary:
+    """How far the check is for the games with achievements in ``totals`` (for the settings)."""
+    out = ScanSummary()
+    for appid, total in totals.items():
+        if not total or total <= 0:
+            continue
+        status = statuses.get(appid)
+        if status == FULL:
+            out.full += 1
+        elif status == LIMITED:
+            out.limited += 1
+        elif status == UNKNOWN:
+            out.unknown += 1
+        else:
+            out.open += 1
+    return out
+
+
+def remaining_seconds(open_games: int, page_delay: float = PAGE_DELAY_SECONDS) -> float:
+    """Upper estimate: every open game needs its store page."""
+    return max(0, open_games) * (page_delay + 0.5)
+
+
 @dataclass
 class SteamCounts:
     unlocked: int = 0
@@ -298,8 +365,6 @@ def steam_counts(rows: Iterable[tuple[int, int, Optional[int]]], statuses: Mappi
         if not total or total <= 0:
             continue
         status = statuses.get(appid)
-        if status is None:
-            status = status_from_total(total)
         if status == LIMITED:
             out.limited += 1
             continue

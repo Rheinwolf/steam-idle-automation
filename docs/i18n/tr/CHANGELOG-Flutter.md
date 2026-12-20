@@ -4,6 +4,14 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [3.5.6] – 2026-12-20
+
+### Eklendi – Steam profili denetimi: ayarlarda açıklama + baştan başlat
+- **Ayarlar denetimi gösterir:** *Steam profili gibi* altında canlı bir satır ne kadar ilerlediğini söyler (ör. *2.600 oyundan 1.514'ü denetlendi – sürüyor, en fazla yaklaşık 45 dk kaldı*; bitince: kaçı sayılıyor, kaçını Steam saymıyor, kaçının mağaza sayfası yok), ayrıca sayının neden tahminle başlayıp oyun oyun kesinleştiğine dair basit bir açıklama.
+- **Denetimi baştan başlat …** (önce sorar) `profile_features_cache.json` dosyasını yedeğiyle birlikte tamamen siler ve tüm oyunları yeniden denetler – sayı tuhaf görünüyorsa ya da denetim hatalarla durduysa. Hâlâ süren bir denetim durur ve eski dosyayı geri yazamaz.
+- **Düzeltildi – Steam profili sayısı fazla yüksekti:** "100'den fazla başarım" ve "Steam Koleksiyon Kartları" kısayolları "profilde sayılır" kabul ediliyordu – eski oyunlarda yanlış ("18+": 5.000 başarım, "Deuterium Wars": kartlar, ikisini de Steam saymıyor). Artık her oyunun mağaza sayfası okunuyor; eski önbellekler "sayılır" yanıtlarını bir kez unutup yeniden denetliyor.
+- **Testler:** +2, 2 updated (`profile_features_test.dart`)
+
 ## [3.5.5] – 2026-12-20
 
 ### Eklendi – Saatin yanında çalışmaya devam + pencere hafızası

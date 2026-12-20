@@ -4,6 +4,14 @@
 
 Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Release. Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [3.5.6] – 2026-12-20
+
+### Neu – Steam-Profil-Prüfung: in den Einstellungen erklärt + neu starten
+- **Die Einstellungen zeigen die Prüfung:** unter *Wie das Steam-Profil* sagt eine Live-Zeile, wie weit sie ist (z. B. *1.514 von 2.600 Spielen geprüft – läuft, höchstens noch etwa 45 Min.*; danach: wie viele zählen, wie viele Steam weglässt, wie viele keine Store-Seite haben), dazu eine verständliche Erklärung, warum die Zahl als Schätzung beginnt und Spiel für Spiel genau wird.
+- **Prüfung neu starten …** (mit Rückfrage) löscht `profile_features_cache.json` komplett samt Sicherungskopie und prüft alle Spiele neu – für den Fall, dass die Zahl komisch aussieht oder die Prüfung mit Fehlern abgebrochen ist. Eine noch laufende Prüfung stoppt und kann die alte Datei nicht zurückschreiben.
+- **Behoben – Steam-Profil-Zahl zu hoch:** Die Abkürzungen „mehr als 100 Achievements“ und „Steam-Sammelkarten“ galten als „zählt fürs Profil“ – bei älteren Spielen falsch („18+“: 5.000 Achievements, „Deuterium Wars“: Karten, beide lässt Steam weg). Jetzt wird die Store-Seite jedes Spiels gelesen; alte Caches vergessen ihre „zählt“-Antworten einmalig und prüfen sie neu.
+- **Tests:** +8 (`tests/test_profile_features.py`)
+
 ## [3.5.5] – 2026-12-20
 
 ### Neu – Neben der Uhr weiterlaufen + Fenster-Gedächtnis

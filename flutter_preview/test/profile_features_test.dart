@@ -9,9 +9,10 @@ const _full = '<div class="apphub_AppName">X</div><div id="category_block">Singl
 
 void main() {
   test('status rules', () {
-    expect(pfStatusFromTotal(5000), kPfFull);
-    expect(pfStatusFromTotal(100), isNull);
-    expect(pfStatusFromStoreItem({'success': 1, 'visible': true, 'categories': {'feature_categoryids': [22, 29]}}), kPfFull);
+    // v3.5.6: cards are no shortcut ("Deuterium Wars" has cards and is limited)
+    expect(pfStatusFromStoreItem({'success': 1, 'visible': true, 'categories': {'feature_categoryids': [22, 29]}}), isNull);
+    expect(pfParseStorePage('<div class="label">Profile Features Limited&nbsp;</div>', finalUrl: '/app/5/x', appid: 5),
+        kPfLimited);
     expect(pfStatusFromStoreItem({'success': 1, 'visible': true, 'categories': {'feature_categoryids': [22]}}), isNull);
     expect(pfStatusFromStoreItem({'success': 2}), kPfUnknown);
     expect(pfStatusFromStoreItem(null), kPfUnknown);
@@ -43,12 +44,16 @@ void main() {
         },
         sleep: (_) async {});
     expect([prog.checked, prog.total, prog.running], [4, 4, false]);
-    expect(pages, [11, 12]);
+    expect(pages, [10, 11, 12]); // 9 is not on the store; >100 achievements is no shortcut
     final again = ProfileFeaturesCache.load(path);
-    expect(again.statuses(), {9: kPfFull, 10: kPfFull, 11: kPfLimited, 12: kPfFull});
+    expect(again.statuses(), {9: kPfUnknown, 10: kPfFull, 11: kPfLimited, 12: kPfFull});
     final (todo, needed) = pfPlan({9: 500, 10: 20, 11: 30, 12: 40}, again);
     expect(todo, isEmpty);
     expect(needed, 4);
+    // Old caches (no version) forget their "counts" answers once; the rest stays.
+    File(path).writeAsStringSync('{"apps": {"1": {"status": "full", "checked_at": 9999999999}, '
+        '"2": {"status": "limited", "checked_at": 9999999999}}}');
+    expect(ProfileFeaturesCache.load(path).statuses(), {2: kPfLimited});
     // Python writes checked_at as a float: still read.
     File(path).writeAsStringSync('{"apps": {"7": {"status": "limited", "checked_at": 1797727779.5}}}');
     expect(ProfileFeaturesCache.load(path).peek(7), kPfLimited);
@@ -66,5 +71,35 @@ void main() {
     }, sleep: (d) async => waits.add(d));
     expect(cache.peek(7), kPfLimited);
     expect(waits, contains(kPfThrottlePause));
+  });
+
+  test('v3.5.6: start over deletes the cache and side files, detached cache stays quiet', () {
+    final dir = Directory.systemTemp.createTempSync('pf_restart');
+    try {
+      final path = '${dir.path}${Platform.pathSeparator}$kPfCacheFile';
+      final cache = ProfileFeaturesCache(path)..put(10, kPfLimited);
+      cache.save();
+      File('$path.bak').writeAsStringSync('{}');
+      File('$path.123.abcd.tmp').writeAsStringSync('{}');
+      File('${dir.path}${Platform.pathSeparator}config.json').writeAsStringSync('{}');
+      expect(pfDeleteCache(path), 3);
+      expect(File(path).existsSync(), isFalse);
+      expect(dir.listSync().map((e) => e.uri.pathSegments.last).toList(), ['config.json']);
+      expect(pfDeleteCache(path), 0);
+      cache.detach();
+      cache.put(11, kPfFull);
+      cache.save();
+      expect(File(path).existsSync(), isFalse);
+    } finally {
+      dir.deleteSync(recursive: true);
+    }
+  });
+
+  test('v3.5.6: summary and remaining time', () {
+    final s = pfSummarize({1: 500, 2: 20, 3: 20, 4: 20, 5: 0, 6: null}, {1: kPfFull, 2: kPfLimited, 3: kPfUnknown});
+    expect([s.full, s.limited, s.unknown, s.open], [1, 1, 1, 1]);
+    expect([s.checked, s.total], [3, 4]);
+    expect(pfRemainingSeconds(0), 0);
+    expect(pfRemainingSeconds(120), closeTo(300, 0.001));
   });
 }
