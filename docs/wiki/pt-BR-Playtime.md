@@ -29,6 +29,8 @@ A fila contém toda a sua biblioteca – jogos comprados, licenças grátis, app
 
 **Combinado (3.5.1):** `target_mode` = `combo` roda os jogos com preço até a meta de preço por hora e tudo sem preço (jogos gratuitos, apps, ferramentas) até o tempo de jogo alvo fixo. Com tempo alvo 0, só rodam os jogos com preço.
 
+**Troca ao vivo (3.5.1):** os quatro tipos de alvo (tempo fixo, infinito com os dois valores em 0, preço por hora, combinado) podem ser trocados com o Playtime rodando; o programa pergunta antes e só reinicia os jogos em execução cujo tempo restante muda.
+
 ## Enquanto roda
 
 - A lista mostra cada jogo com *horas atuais / alvo*, tempo restante e status (rodando, esperando, concluído).

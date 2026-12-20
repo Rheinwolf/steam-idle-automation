@@ -29,6 +29,8 @@ Die Warteschlange enthält deine ganze Bibliothek – gekaufte Spiele, Gratis-Li
 
 **Kombiniert (3.5.1):** `target_mode` = `combo` idlet Spiele mit Preis bis zum Preis-pro-Stunde-Ziel und alles ohne Preis (Gratisspiele, Apps, Tools) bis zur festen Ziel-Spielzeit. Bei Ziel-Spielzeit 0 laufen nur Spiele mit Preis.
 
+**Live umstellen (3.5.1):** Alle vier Ziel-Arten (feste Spielzeit, endlos mit beiden Werten 0, Preis pro Stunde, kombiniert) lassen sich umstellen, während Playtime läuft; das Programm fragt vorher nach und startet nur die laufenden Spiele neu, deren Restzeit sich ändert.
+
 ## Während es läuft
 
 - Die Liste zeigt jedes Spiel mit *Stunden jetzt / Ziel*, Restzeit und Status (läuft, wartet, fertig).

@@ -29,6 +29,8 @@ Kuyruk tüm kütüphanenizi içerir – satın alınan oyunlar, ücretsiz lisans
 
 **Birleşik (3.5.1):** `target_mode` = `combo`, fiyatı olan oyunları saat başına fiyat hedefine, fiyatı olmayan her şeyi (ücretsiz oyunlar, uygulamalar, araçlar) sabit hedef oynama süresine kadar çalıştırır. Hedef süre 0 ise yalnızca fiyatı olan oyunlar çalışır.
 
+**Canlı değişiklik (3.5.1):** dört hedef türü (sabit süre, iki değer de 0 iken sonsuz, saat başına fiyat, birleşik) Playtime çalışırken değiştirilebilir; program önce sorar ve yalnızca kalan süresi değişen çalışan oyunları yeniden başlatır.
+
 ## Çalışırken
 
 - Liste her oyunu *şimdiki saat / hedef*, kalan süre ve durumla (çalışıyor, bekliyor, bitti) gösterir.

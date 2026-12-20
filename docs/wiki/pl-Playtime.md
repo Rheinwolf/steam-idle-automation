@@ -29,6 +29,8 @@ Kolejka zawiera całą bibliotekę – kupione gry, darmowe licencje, zainstalow
 
 **Łączony (3.5.1):** `target_mode` = `combo` uruchamia gry z ceną do celu ceny za godzinę, a wszystko bez ceny (gry darmowe, aplikacje, narzędzia) do stałego docelowego czasu gry. Przy docelowym czasie 0 działają tylko gry z ceną.
 
+**Zmiana na żywo (3.5.1):** wszystkie cztery rodzaje celu (stały czas, bez końca przy obu wartościach 0, cena za godzinę, łączony) można przełączać w trakcie Playtime; program najpierw pyta, a potem restartuje tylko uruchomione gry, którym zmienia się pozostały czas.
+
 ## W trakcie działania
 
 - Lista pokazuje każdą grę z *godziny teraz / cel*, pozostałym czasem i stanem (działa, czeka, gotowe).

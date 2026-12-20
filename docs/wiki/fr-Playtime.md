@@ -29,6 +29,8 @@ La file contient toute votre bibliothèque – jeux achetés, licences gratuites
 
 **Combiné (3.5.1) :** `target_mode` = `combo` fait tourner les jeux avec un prix jusqu'à l'objectif de prix par heure et tout ce qui n'a pas de prix (jeux gratuits, applications, outils) jusqu'au temps de jeu cible fixe. Avec un temps cible de 0, seuls les jeux avec un prix tournent.
 
+**Changement en direct (3.5.1) :** les quatre types de cible (temps fixe, sans fin avec les deux valeurs à 0, prix par heure, combiné) se changent pendant que Playtime tourne ; le programme demande d'abord puis ne redémarre que les jeux en cours dont le temps restant change.
+
 ## Pendant l'exécution
 
 - La liste montre chaque jeu avec *heures actuelles / cible*, temps restant et état (en cours, en attente, terminé).

@@ -9,7 +9,8 @@ Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. We
 ### Dodano – Cel łączony: gry płatne według ceny, reszta według czasu gry
 - **Nowy tryb celu *Łączony*:** gry z ceną działają do osiągnięcia celu ceny za godzinę (np. 0,00 €/h), a gry darmowe, darmowe licencje, aplikacje, narzędzia i gry bez ceny do stałego docelowego czasu gry – oba w jednym przebiegu.
 - **Bezpieczny start:** dopóki ceny się wczytują, nic nie startuje; przy docelowym czasie 0 działają tylko gry z ceną.
-- **Testy:** 1 nowe testy (`price_target_test.dart`), łącznie 219.
+- **Zmiana celu w trakcie przebiegu:** przełączanie między stałym czasem, bez końca, ceną za godzinę i trybem łączonym (lub zmiana godzin czy celu €/h) podczas działania Playtime najpierw prosi o potwierdzenie. Po „tak” kolejka jest budowana od nowa, a uruchomione gry, którym zmienia się pozostały czas, od razu startują ponownie z nowym czasem – przegrany już czas się liczy.
+- **Testy:** 4 nowe testy (`price_target_test.dart`, `live_target_test.dart`), łącznie 222.
 
 ## [3.5.0] – 2026-12-20
 

@@ -28,6 +28,7 @@ import 'core/remote_server.dart';
 import 'core/remote_tls.dart';
 import 'core/run_control.dart';
 import 'core/price_target.dart';
+import 'core/live_target.dart';
 import 'core/refund_guard.dart';
 import 'core/collections_tidy.dart';
 import 'core/savegames.dart';
@@ -392,6 +393,8 @@ class _PreviewShellState extends State<PreviewShell>
 
   /// Playtime (minutes) each running game had when its worker started.
   final Map<int, double> _ptStartMinutes = {};
+  /// Run time each Playtime worker was started with (for a live target change).
+  final Map<int, double> _ptRunSeconds = {};
   /// When each running Playtime worker started: the table adds the time it has
   /// run so far, so a running game climbs live in the sorted list.
   final Map<int, DateTime> _ptStartedAt = {};
@@ -1189,11 +1192,88 @@ class _PreviewShellState extends State<PreviewShell>
   }
 
   Future<void> _savePriceSettings({bool force = false}) async {
-    await ConfigStore.savePatch(_pricePatch());
+    final before = LiveTarget.ofConfig(_userConfig);
+    final patch = _pricePatch();
+    final live = await _confirmLiveTarget(before, LiveTarget.ofPatch(patch, _userConfig));
+    if (live == false) {
+      _resetTargetControls(_userConfig);
+      return;
+    }
+    await ConfigStore.savePatch(patch);
     final fresh = await ConfigStore.loadReadOnly();
     if (!mounted) return;
     setState(() => _userConfig = fresh.config);
     await _refreshPriceTargets(force: force);
+    if (live == true) await _restartChangedRuns();
+  }
+
+  /// Asks before a running Playtime run gets a new target. `null` = nothing to
+  /// ask (no run or no change), `true` = apply live, `false` = keep the old one.
+  Future<bool?> _confirmLiveTarget(Map<String, Object?> before, Map<String, Object?> after) async {
+    if (!_playtimeRunning || LiveTarget.same(before, after) || !mounted) return null;
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(tr('Ziel während des Laufs ändern?')),
+        content: Text(tr(
+            'Du hast das Ziel geändert, während Playtime läuft.\n\nVorher: {0}\nNeu: {1}\n\nLaufende Spiele, deren Restzeit sich ändert, stoppen kurz und starten sofort mit der neuen Restzeit neu (die schon gelaufene Zeit zählt). Spiele, die das neue Ziel schon erreicht haben, sind fertig.\n\nNeues Ziel jetzt übernehmen?',
+            [LiveTarget.summary(before), LiveTarget.summary(after)])),
+        actions: [
+          TextButton(
+              key: const ValueKey('retarget_keep'),
+              onPressed: () => Navigator.pop(ctx, false),
+              child: Text(tr('Altes Ziel behalten'))),
+          FilledButton(
+              key: const ValueKey('retarget_apply'),
+              onPressed: () => Navigator.pop(ctx, true),
+              child: Text(tr('Neues Ziel übernehmen'))),
+        ],
+      ),
+    );
+    if (ok != true) {
+      final msg = tr('Zieländerung verworfen – der Lauf behält das alte Ziel.');
+      _addLog('🎯 $msg');
+      _showToast(msg);
+      return false;
+    }
+    return true;
+  }
+
+  /// Puts the saved target back into the form after "keep the old target".
+  void _resetTargetControls(AppConfig c) {
+    if (!mounted) return;
+    setState(() {
+      _targetHoursCtrl.text = c.skipAboveHours.toStringAsFixed(1);
+      _maxHoursCtrl.text = c.hoursPerGame.toStringAsFixed(1);
+      _ptTargetMode = PriceTarget.normalizeMode(c.targetMode);
+      _ptPriceSource = PriceTarget.normalizeSource(c.priceSource);
+      _priceGoalCtrl.text = c.priceGoal.toStringAsFixed(2);
+      _priceMaxCtrl.text = c.priceMaxHours.toStringAsFixed(0);
+      _priceCountryCtrl.text = c.priceCountry;
+    });
+  }
+
+  /// After a confirmed live target change: running games whose run time changes
+  /// stop (their time is credited, they go back to the queue) and the playtime
+  /// loop starts them again with the new time left – or marks them done.
+  Future<void> _restartChangedRuns() async {
+    var restarted = 0;
+    for (final g in _games) {
+      if (g.state != GameRunState.running) continue;
+      final old = _ptRunSeconds[g.appid];
+      final start = _ptStartMinutes[g.appid];
+      if (old == null || start == null) continue;
+      final now = EtaEngine.runSecondsFor(start, _userConfig, appid: g.appid);
+      if (LiveTarget.needsRestart(
+          oldSeconds: old, newSeconds: now, noTarget: PriceTarget.lacksPrice(g.appid, _userConfig))) {
+        await _workerMgr.stopGame(g.appid);
+        restarted++;
+      }
+    }
+    final msg = tr('Ziel live geändert: {0} laufende(s) Spiel(e) starten mit neuer Restzeit neu.', [restarted]);
+    _addLog('🎯 $msg');
+    _showToast(msg);
+    if (_playtimeRunning) unawaited(_pumpPlaytimeSlots());
   }
 
   Future<void> _askOwnPrice(PreviewGame g) async {
@@ -4350,6 +4430,7 @@ class _PreviewShellState extends State<PreviewShell>
     if (owner != 'idle') return;
     final start = _ptStartMinutes.remove(appid);
     _ptStartedAt.remove(appid);
+    _ptRunSeconds.remove(appid);
     if (start == null) return;
     for (final g in _games) {
       if (g.appid != appid) continue;
@@ -4483,13 +4564,15 @@ class _PreviewShellState extends State<PreviewShell>
           atTarget++;
           continue;
         }
+        final runSeconds = EtaEngine.runSecondsForGame(g, _userConfig);
         final ok = await _workerMgr.startGame(
           appid: g.appid,
           dllPath: _steamDllPath!,
-          seconds: EtaEngine.runSecondsForGame(g, _userConfig),
+          seconds: runSeconds,
           owner: 'idle',
         );
         if (ok) {
+          _ptRunSeconds[g.appid] = runSeconds;
           _ptStartMinutes[g.appid] = g.playtimeMinutes;
           _ptStartedAt[g.appid] = DateTime.now();
           g.state = GameRunState.running;
@@ -7808,6 +7891,14 @@ class _PreviewShellState extends State<PreviewShell>
       'ui_ambient_enabled': _ambientEnabled,
     };
 
+    final targetBefore = LiveTarget.ofConfig(_userConfig);
+    final live = await _confirmLiveTarget(targetBefore, LiveTarget.ofPatch(patch, _userConfig));
+    if (live == false) {
+      for (final k in LiveTarget.keys) {
+        patch[k] = targetBefore[k];
+      }
+      _resetTargetControls(_userConfig);
+    }
     await ConfigStore.savePatch(patch);
     // Data folder switch (pointer file shared with the Python app).
     final oldDir = ConfigStore.activeDataDir();
@@ -7838,6 +7929,12 @@ class _PreviewShellState extends State<PreviewShell>
     DebugLogger.instance.showDebugInWindow = _debugShowInWindow;
     _showToast(tr('💾 Alle Einstellungen in config.json gespeichert – lade Bibliothek neu …'));
     await _loadRealSteamLibrary();
+    if (live == true) {
+      final fresh = await ConfigStore.loadReadOnly();
+      if (mounted) setState(() => _userConfig = fresh.config);
+      await _refreshPriceTargets();
+      await _restartChangedRuns();
+    }
   }
 
   /// Puts the settings cards side by side. The cards come in their one-column order

@@ -29,6 +29,8 @@ La coda contiene tutta la tua libreria – giochi acquistati, licenze gratuite, 
 
 **Combinata (3.5.1):** `target_mode` = `combo` fa girare i giochi con un prezzo fino all'obiettivo di prezzo all'ora e tutto ciò che non ha prezzo (giochi gratuiti, app, strumenti) fino al tempo di gioco obiettivo fisso. Con tempo obiettivo 0 girano solo i giochi con un prezzo.
 
+**Cambio dal vivo (3.5.1):** i quattro tipi di obiettivo (tempo fisso, infinito con entrambi i valori a 0, prezzo all'ora, combinato) si possono cambiare mentre Playtime è attivo; il programma chiede prima e riavvia solo i giochi in corso il cui tempo rimanente cambia.
+
 ## Durante l'esecuzione
 
 - La lista mostra ogni gioco con *ore attuali / obiettivo*, tempo rimanente e stato (in corso, in attesa, finito).

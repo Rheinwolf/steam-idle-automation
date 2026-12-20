@@ -9,7 +9,8 @@ Both programs share one version number and come in the same release. A version t
 ### Added – Combined target: paid games by price, everything else by playtime
 - **New target mode *Combined*:** games with a price idle until their price per hour goal (for example 0.00 €/h), while free games, free licenses, apps, tools and games without a price idle until the fixed target playtime – both in one run.
 - **Safe start:** while the prices are still loading nothing starts; with a target playtime of 0 only games with a price are idled.
-- **Tests:** 2 new tests (`test_price_target.py`), 566 in total.
+- **Change the target during a run:** switching between fixed playtime, endless, price per hour and combined (or changing hours or the €/h goal) while Playtime runs now asks first. After a yes the queue is rebuilt and running games whose time left changes restart at once with the new time left – the time they already ran counts.
+- **Tests:** 6 new tests (`test_price_target.py`, `test_live_retarget.py`), 570 in total.
 
 ## [3.5.0] – 2026-12-20
 

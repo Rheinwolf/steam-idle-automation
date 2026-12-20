@@ -9,7 +9,8 @@
 ### Eklendi – Birleşik hedef: ücretli oyunlar fiyata, geri kalanı oynama süresine göre
 - **Yeni hedef modu *Birleşik*:** fiyatı olan oyunlar saat başına fiyat hedeflerine kadar (örneğin 0,00 €/sa), ücretsiz oyunlar, ücretsiz lisanslar, uygulamalar, araçlar ve fiyatı olmayan oyunlar sabit hedef oynama süresine kadar çalışır – ikisi tek çalıştırmada.
 - **Güvenli başlangıç:** fiyatlar yüklenirken hiçbir şey başlamaz; hedef oynama süresi 0 ise yalnızca fiyatı olan oyunlar çalışır.
-- **Testler:** 2 yeni test (`test_price_target.py`), toplam 566.
+- **Çalışma sırasında hedefi değiştirme:** Playtime çalışırken sabit süre, sonsuz, saat başına fiyat ve birleşik arasında geçiş yapmak (ya da saatleri veya €/sa hedefini değiştirmek) artık önce onay ister. Evet dendikten sonra kuyruk yeniden oluşturulur ve kalan süresi değişen çalışan oyunlar yeni kalan süreyle hemen yeniden başlar – zaten geçen süre sayılır.
+- **Testler:** 6 yeni test (`test_price_target.py`, `test_live_retarget.py`), toplam 570.
 
 ## [3.5.0] – 2026-12-20
 

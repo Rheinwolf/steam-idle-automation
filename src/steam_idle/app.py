@@ -3726,9 +3726,85 @@ class App:
         self._update_storage_preview()
         self._append(self.t("storage_changed", path=str(new_dir)))
 
+    _TARGET_KEYS = ("target_mode", "skip_above_hours", "hours_per_game", "price_goal", "price_source",
+                    "price_max_hours", "price_country")
+
+    def _target_signature(self) -> dict:
+        return {k: getattr(self.settings, k) for k in self._TARGET_KEYS}
+
+    def _target_summary(self, sig: dict) -> str:
+        """One line that says what a target setting means, for the live-change question."""
+        t = self.t
+        mode = price_target.normalize_mode(sig["target_mode"])
+        goal = f"{float(sig['price_goal']):.2f}"
+        target = float(sig["skip_above_hours"] or 0)
+        per_pass = float(sig["hours_per_game"] or 0)
+        if mode == price_target.TARGET_PRICE:
+            return t("retarget_sum_price", goal=goal)
+        if mode == price_target.TARGET_COMBO:
+            rest = f"{target:g} h" if target > 0 else t("retarget_rest_none")
+            return t("retarget_sum_combo", goal=goal, rest=rest)
+        if target <= 0 and per_pass <= 0:
+            return t("retarget_sum_endless")
+        if target <= 0:
+            return t("retarget_sum_pass", hours=f"{per_pass:g}")
+        limit = f"{per_pass:g} h" if per_pass > 0 else t("retarget_no_limit")
+        return t("retarget_sum_hours", target=f"{target:g}", limit=limit)
+
+    def _restore_target_form(self, sig: dict) -> None:
+        """Put the old target back into settings and form after a declined live change."""
+        for key, value in sig.items():
+            setattr(self.settings, key, value)
+        self.vars["skip_above_hours"].set(f"{sig['skip_above_hours']:g}")
+        self.vars["hours_per_game"].set(f"{sig['hours_per_game']:g}")
+        if "target_mode" in self.vars:
+            self.vars["target_mode"].set(self._price_mode_labels[price_target.normalize_mode(sig["target_mode"])])
+            self.vars["price_source"].set(
+                self._price_source_labels[price_target.normalize_source(sig["price_source"])])
+            self.vars["price_goal"].set(f"{sig['price_goal']:.2f}")
+            self.vars["price_max_hours"].set(f"{sig['price_max_hours']:g}")
+            self.vars["price_country"].set(sig["price_country"])
+
+    def _live_target_run(self) -> bool:
+        sched = self.playtime_scheduler
+        return sched is not None and sched.fixed_seconds is None and sched.mode == MODE_IDLE
+
+    def _confirm_live_target(self, before: dict) -> None:
+        """Called after the form was read: ask before a running Playtime run gets a new target."""
+        after = self._target_signature()
+        if before == after or not self._live_target_run():
+            return
+        old_text, new_text = self._target_summary(before), self._target_summary(after)
+        if old_text == new_text and before["target_mode"] == after["target_mode"]:
+            # only a value that does not change the meaning (e.g. price source) – still a new target
+            new_text = new_text + " *"
+        if not messagebox.askyesno(self.t("title"), self.t("retarget_confirm", old=old_text, new=new_text)):
+            self._restore_target_form(before)
+            self._save_settings()
+            self._update_playtime_mode_preview()
+            self._append(self.t("retarget_cancelled"))
+            return
+        self._append(self.t("retarget_accepted", new=new_text))
+        self._retarget_pending = True
+        self._refresh_price_targets(self.games)
+
+    def _apply_retarget(self) -> None:
+        """Rebuild the running Playtime queue with the new target (after prices loaded)."""
+        if not getattr(self, "_retarget_pending", False):
+            return
+        self._retarget_pending = False
+        sched = self.playtime_scheduler
+        if not self._live_target_run() or sched is None:
+            return
+        restarted, waiting = sched.retarget(self.games or [])
+        self.playtime_snapshot = sched.snapshot()
+        self._append(self.t("retarget_done", restarted=restarted, waiting=waiting))
+        self._render()
+
     def _read_form(self) -> Optional[Settings]:
         s = self.settings
         problems = []
+        target_before = self._target_signature()
 
         def number(key, cast):
             try:
@@ -3778,6 +3854,7 @@ class App:
         s.language = next((code for code, name in LANGUAGE_NAMES.items() if name == chosen), "")
         problems += s.validate()
         self._save_settings(s)
+        self._confirm_live_target(target_before)
         header_extra = [f"Settings: {format_settings_summary(s)}"] if s.debug_log_level == LOG_ALL else []
         self._dlog.set_level(s.debug_log_level, header_lines=header_extra)
         self._update_log_file_info()
@@ -4202,6 +4279,7 @@ class App:
             price_target.clear()
             if "price_status" in self.vars:
                 self.vars["price_status"].set("")
+            self._apply_retarget()
             return
         appids = [g.appid for g in games if g.kind != "free"]
         free_ids = {g.appid for g in games if g.kind == "free"}
@@ -4229,7 +4307,14 @@ class App:
                 if "price_status" in self.vars:
                     self.vars["price_status"].set(msg)
                 self._append(msg)
-                if self.playtime_scheduler is not None:
+                pending_start = getattr(self, "_start_after_prices", None)
+                if pending_start is not None:
+                    self._start_after_prices = None
+                    if self.playtime_scheduler is None:
+                        self._start_run(*pending_start)
+                if getattr(self, "_retarget_pending", False):
+                    self._apply_retarget()
+                elif self.playtime_scheduler is not None:
                     try:
                         self.playtime_scheduler.refresh_playtime_queue()
                     except Exception:  # noqa: BLE001 - never break the UI on a queue refresh
@@ -4965,6 +5050,15 @@ class App:
                                 on_job_done=self._on_job_done, watch_mode=watch))
 
     def _start_run(self, games: list[Game], dll: str) -> None:
+        if price_target.uses_prices(self.settings.target_mode) and not price_target.is_active() \
+                and not getattr(self, "_start_waits_for_prices", False):
+            # price or combined target: wait for the prices instead of starting with none
+            self._start_waits_for_prices = True
+            self._append(self.t("start_waits_for_prices"))
+            self._start_after_prices = (games, dll)
+            self._refresh_price_targets(games)
+            return
+        self._start_waits_for_prices = False
         sel = select_games(games, self.done, self.settings, random_seed=self._pt_random_seed)
         watch = bool(self.settings.watch_for_new_games)
         if not sel.todo and not watch:

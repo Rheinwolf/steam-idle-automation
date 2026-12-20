@@ -29,6 +29,8 @@ The queue contains your whole library – bought games, free licenses, installed
 
 **Combined (3.5.1):** `target_mode` = `combo` idles games with a price until the price per hour goal and everything without a price (free games, apps, tools) until the fixed target playtime. With target playtime 0 only games with a price run.
 
+**Live change (3.5.1):** all four target kinds (fixed playtime, endless with both values 0, price per hour, combined) can be switched while Playtime runs; the program asks first and then restarts only the running games whose time left changes.
+
 ## While it runs
 
 - The list shows every game with *hours now / target*, time left and status (running, waiting, done).

@@ -9,7 +9,8 @@ Entrambi i programmi condividono lo stesso numero di versione e vengono pubblica
 ### Aggiunto – Obiettivo combinato: giochi a pagamento per prezzo, il resto per tempo di gioco
 - **Nuova modalità obiettivo *Combinata*:** i giochi con un prezzo restano attivi fino al loro obiettivo di prezzo all'ora (ad esempio 0,00 €/h), i giochi gratuiti, le licenze gratuite, le app, gli strumenti e i giochi senza prezzo fino al tempo di gioco obiettivo fisso – entrambi in un'unica sessione.
 - **Avvio sicuro:** finché i prezzi si caricano non parte nulla; con un tempo obiettivo di 0 girano solo i giochi con un prezzo.
-- **Test:** 2 nuovi test (`test_price_target.py`), 566 in totale.
+- **Cambiare l'obiettivo durante una sessione:** passare tra tempo fisso, infinito, prezzo all'ora e combinato (o cambiare le ore o l'obiettivo €/h) mentre Playtime è attivo ora chiede prima conferma. Dopo un sì la coda viene ricostruita e i giochi in corso il cui tempo rimanente cambia ripartono subito con il nuovo tempo – il tempo già trascorso conta.
+- **Test:** 6 nuovi test (`test_price_target.py`, `test_live_retarget.py`), 570 in totale.
 
 ## [3.5.0] – 2026-12-20
 

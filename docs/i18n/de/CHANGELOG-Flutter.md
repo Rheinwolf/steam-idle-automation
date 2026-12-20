@@ -9,7 +9,8 @@ Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Releas
 ### Neu – Kombiniertes Ziel: Kaufspiele nach Preis, alles andere nach Spielzeit
 - **Neue Ziel-Art *Kombiniert*:** Spiele mit Preis laufen bis zu ihrem Preis-pro-Stunde-Ziel (zum Beispiel 0,00 €/h), Gratisspiele, Gratis-Lizenzen, Apps, Tools und Spiele ohne Preis bis zur festen Ziel-Spielzeit – beides in einem Durchlauf.
 - **Sicherer Start:** Solange die Preise noch laden, startet nichts; bei Ziel-Spielzeit 0 laufen nur Spiele mit Preis.
-- **Tests:** 1 neue Tests (`price_target_test.dart`), insgesamt 219.
+- **Ziel während des Laufs umstellen:** Wechselst du zwischen fester Spielzeit, endlos, Preis pro Stunde und kombiniert (oder änderst Stunden oder das €/h-Ziel), während Playtime läuft, fragt das Programm jetzt erst nach. Nach einem Ja wird die Warteschlange neu aufgebaut, und laufende Spiele, deren Restzeit sich ändert, starten sofort mit der neuen Restzeit neu – die schon gelaufene Zeit zählt.
+- **Tests:** 4 neue Tests (`price_target_test.dart`, `live_target_test.dart`), insgesamt 222.
 
 ## [3.5.0] – 2026-12-20
 
