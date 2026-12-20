@@ -4,6 +4,11 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [3.6.6] – 2026-12-20
+
+### Düzeltildi – Windows'ta eski ayarların şifrelenmesi
+- Flutter uygulaması açılışta eski bir sürümün düz metin sırlarını arka planda şifreliyordu; Windows'ta `config.json` dosyasının sonraki okunması veya yazılması hâlâ açık dosyaya denk gelebiliyordu ("başka bir işlem tarafından kullanılıyor"). Uygulama artık bu tek seferlik adımın bitmesini bekliyor.
+
 ## [3.6.5] – 2026-12-20
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.

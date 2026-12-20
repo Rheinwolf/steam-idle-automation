@@ -4,6 +4,11 @@
 
 Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Release. Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [3.6.6] – 2026-12-20
+
+### Behoben – Verschlüsseln älterer Einstellungen unter Windows
+- Beim Start verschlüsselte die Flutter-App die Klartext-Geheimnisse einer älteren Version im Hintergrund; unter Windows konnte das nächste Lesen oder Schreiben von `config.json` dann auf die noch offene Datei treffen („von einem anderen Prozess verwendet“). Die App wartet jetzt, bis dieser einmalige Schritt fertig ist.
+
 ## [3.6.5] – 2026-12-20
 
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
