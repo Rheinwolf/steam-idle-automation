@@ -13,6 +13,7 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `steam_path` | auto | Steam-map |
 | `steam_library` | `auto` | `auto` = `steam_api64.dll` van een game, anders Steams `steamclient64.dll`; `steamclient` = altijd die van Steam |
 | `check_updates` | aan | bij het starten naar een nieuwe release zoeken |
+| `update_auto_download` | aan | update op de achtergrond downloaden; ⟳ Update now zet hem in seconden over (3.6.8) |
 | `autostart` | uit | met de pc starten (één aanmeldvermelding per editie) |
 | `autostart_resume` | aan | na een herstart de modi hervatten die liepen |
 | `autostart_minimized` | aan | geminimaliseerd starten bij starten met de pc |

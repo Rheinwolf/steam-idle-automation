@@ -39,6 +39,8 @@
 
 每個程式啟動時都會檢查新版本（可關閉：`check_updates`）。它只顯示自己的更改，也只下載自己的 Setup。
 
+**自 3.6.8 起 – 不需安裝程式，幾秒內更新：** 找到的更新會在背景下載（`…-Update.zip`，設定 `update_auto_download`）。接著出現 **⟳ Update now**；點一下即可替換程式檔案，並在幾秒內重新啟動應用程式。正在執行的遊戲時數和成就遊戲不會中斷，由新版本接手。可攜版會在第一次更新時移入旁邊的 `Steam Idle Automation (Python)` / `(Flutter)` 資料夾。為所有使用者安裝的副本（Program Files）、資料就在程式旁邊的副本以及從原始碼執行的副本仍使用 Setup 或下載頁面。
+
 ## 解除安裝
 
 Windows：*設定 → 應用 → Steam Idle Automation (…) → 解除安裝*。`文件/Steam Idle Automation` 中的設定和進度會保留；想全部刪除就手動刪掉該資料夾。

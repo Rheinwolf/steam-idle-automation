@@ -548,7 +548,7 @@ class Job:
         on_line(self, line)
 
     def handoff_record(self, mode: str) -> "handoff.HandoffJob":
-        """What the next program version needs to take this worker over (v3.6.7)."""
+        """What the next program version needs to take this worker over (v3.6.8)."""
         pid = int(self.process.pid)
         return handoff.HandoffJob(
             mode=mode, appid=self.game.appid, name=self.game.name, pid=pid,
@@ -583,7 +583,7 @@ class Job:
 
 
 class AdoptedProcess:
-    """Stands in for ``subprocess.Popen`` for a worker another window started (v3.6.7)."""
+    """Stands in for ``subprocess.Popen`` for a worker another window started (v3.6.8)."""
 
     def __init__(self, pid: int, created: str) -> None:
         self.pid = pid
@@ -732,7 +732,7 @@ class Scheduler:
         self._flush_cleanup(force=True)
         self._notify()
 
-    # -- v3.6.7: hand running workers over to the next program version ------------
+    # -- v3.6.8: hand running workers over to the next program version ------------
     def detach_for_handoff(self, grace: float = handoff.WORKER_GRACE_SECONDS) -> list["handoff.HandoffJob"]:
         """Stop managing the run WITHOUT stopping the running games.
 

@@ -9,6 +9,14 @@ Steam Idle Automation bestaat uit twee zelfstandige programma's, elk met een eig
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.6.8] – 2026-12-20
+
+### Toegevoegd – Update in seconden zonder installer, lopende games gaan door
+- **Downloadt op de achtergrond:** als er een nieuwe versie is, laadt de app stilletjes de kleine `…-Update.zip` voor zijn editie en processor (x64 of ARM64), controleert de SHA-256-checksum en toont dan **⟳ Update now** (Python: bovenbalk, Flutter: zijbalk). Hij kijkt bij het starten en elke 6 uur; *Instellingen → Updates op de achtergrond downloaden* zet dit uit.
+- **Eén klik, een paar seconden:** de programmabestanden worden ter plekke vervangen – Windows staat toe dat een draaiende EXE wordt hernoemd, dus de oude bestanden gaan opzij als `.sia-old` en worden bij de volgende start verwijderd – en de nieuwe versie start vanzelf. Kan ook maar één bestand niet worden vervangen, dan wordt elk bestand teruggezet en verandert er niets.
+- **Games blijven lopen:** lopende Speeltijd- en Prestatie-workers worden niet gestopt. Tijdens de wissel schrijven ze hun meldingen in een klein bestand; de nieuwe versie neemt ze over met hun tijd en tellers en gaat verder met de modi die liepen. Start de nieuwe versie niet, dan stoppen de workers na 5 minuten vanzelf.
+- **Portable kopieën** verhuizen bij hun eerste update naar een map `Steam Idle Automation (Python)` of `(Flutter)` naast de oude EXE; de oude EXE wordt verwijderd zodra hij niet meer draait en de Windows-autostart verhuist mee. Een kopie met de gegevens direct naast het programma, een voor alle gebruikers geïnstalleerde kopie en een kopie vanaf de broncode houden de oude weg (Setup of downloadpagina).
+
 ## [3.6.5] – 2026-12-20
 
 ### Beveiliging – Koppeling versleuteld opgeslagen, eenmalige codes, de pc wordt teruggevonden

@@ -4,6 +4,11 @@
 
 Les deux programmes partagent un même numéro de version et sont publiés ensemble. Une version absente ici ne contient aucune modification de ce programme.
 
+## [3.6.8] – 2026-12-20
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+- **Tests :** +11 (`test/self_update_test.dart`)
+
 ## [3.6.6] – 2026-12-20
 
 ### Corrigé – Chiffrement des anciens réglages sous Windows

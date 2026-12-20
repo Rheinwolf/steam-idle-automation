@@ -13,6 +13,7 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `steam_path` | auto | folder Steam |
 | `steam_library` | `auto` | `auto` = `steam_api64.dll` z gry, inaczej `steamclient64.dll` Steam; `steamclient` = zawsze ta od Steam |
 | `check_updates` | wł. | szukaj nowego wydania przy starcie |
+| `update_auto_download` | wł. | pobieraj aktualizację w tle; ⟳ Update now podmienia ją w kilka sekund (3.6.8) |
 | `autostart` | wył. | uruchamiaj z komputerem (jeden wpis logowania na wersję) |
 | `autostart_resume` | wł. | po restarcie kontynuuj tryby, które działały |
 | `autostart_minimized` | wł. | uruchamiaj zminimalizowany przy starcie z komputerem |

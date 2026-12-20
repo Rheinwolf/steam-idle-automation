@@ -13,6 +13,7 @@
 | `steam_path` | 自動 | Steam 資料夾 |
 | `steam_library` | `auto` | `auto` = 某款遊戲的 `steam_api64.dll`，否則用 Steam 的 `steamclient64.dll`；`steamclient` = 始終用 Steam 自己的 |
 | `check_updates` | 開 | 啟動時檢查新版本 |
+| `update_auto_download` | 開 | 在背景下載更新；⟳ Update now 幾秒內完成替換 (3.6.8) |
 | `autostart` | 關 | 隨電腦啟動（每個版本一個登入啟動項目） |
 | `autostart_resume` | 開 | 重新啟動後繼續先前執行的模式 |
 | `autostart_minimized` | 開 | 隨電腦啟動時最小化 |

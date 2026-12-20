@@ -227,6 +227,7 @@ Het programma spreekt **MCP** (Model Context Protocol), de open standaard die Cl
 | 3.6.4 | Eén gezamenlijk logboek: gedeelde wijzigingen één keer | ✅ |
 | 3.6.5 | Koppeling versleuteld met Windows, eenmalige codes, pc wordt teruggevonden, eigen TOTP-wachtwoord, startscherm van de app | ✅ |
 | 3.6.6 | Flutter-fix: versleutelen van oude instellingen blokkeert config.json niet meer | ✅ |
+| 3.6.8 | Update in seconden zonder installer: download op de achtergrond, één klik, lopende games gaan door | ✅ |
 
 ## Community
 

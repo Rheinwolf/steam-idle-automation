@@ -88,7 +88,7 @@ class ReleaseInfo:
         """Returns ``(name, url)`` of this edition's file, ``kind`` = ``"Setup"``, ``"Portable"`` or ``"Update"``.
 
         ``"Update"`` is the program folder as a zip (``…-windows-x64-Update.zip``)
-        that the built-in updater swaps in without a Setup (v3.6.7).
+        that the built-in updater swaps in without a Setup (v3.6.8).
 
         The native Windows ARM64 build (``…-windows-arm64-…``) only updates to
         ARM64 files, every other build never picks them (v3.6.1).

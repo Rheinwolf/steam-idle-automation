@@ -1,4 +1,4 @@
-"""Hand running idle workers over to the next program version (v3.6.7).
+"""Hand running idle workers over to the next program version (v3.6.8).
 
 When the built-in updater swaps the program files, the window closes and the
 new version starts a few seconds later. The idle workers (one process per

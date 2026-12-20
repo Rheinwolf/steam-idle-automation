@@ -13,6 +13,7 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `steam_path` | auto | Steam-Ordner |
 | `steam_library` | `auto` | `auto` = `steam_api64.dll` eines Spiels, sonst Steams `steamclient64.dll`; `steamclient` = immer Steams eigene |
 | `check_updates` | an | beim Start nach neuem Release suchen |
+| `update_auto_download` | an | gefundenes Update im Hintergrund laden; ⟳ Jetzt aktualisieren tauscht es dann in Sekunden ein (3.6.8) |
 | `autostart` | aus | mit dem PC starten (ein Anmelde-Eintrag pro Version) |
 | `autostart_resume` | an | nach einem Neustart die Modi fortsetzen, die liefen |
 | `autostart_minimized` | an | beim Start mit dem PC minimiert starten |

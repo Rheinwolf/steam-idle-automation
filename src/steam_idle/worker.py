@@ -51,7 +51,7 @@ ACHIEVEMENT_FLUSH_SECONDS = 5.0
 
 _stop_requested = False
 
-# v3.6.7: set from --stop-file. Once the window hands this worker over to the
+# v3.6.8: set from --stop-file. Once the window hands this worker over to the
 # next program version, "<stop file>.handoff" exists and every line is also
 # appended to "<stop file>.out" (the pipe to the old window is gone then).
 _handoff_file: Optional[str] = None

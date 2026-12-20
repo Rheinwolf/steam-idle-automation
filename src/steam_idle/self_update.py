@@ -1,4 +1,4 @@
-"""Built-in updater: swap the program files without a Setup (v3.6.7).
+"""Built-in updater: swap the program files without a Setup (v3.6.8).
 
 The update file is ``…-windows-<arch>-Update.zip``: the finished program
 folder (what the Setup copies), one per edition and Windows architecture.

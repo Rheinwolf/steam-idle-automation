@@ -13,6 +13,7 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `steam_path` | auto | carpeta de Steam |
 | `steam_library` | `auto` | `auto` = `steam_api64.dll` de un juego, si no `steamclient64.dll` de Steam; `steamclient` = siempre la de Steam |
 | `check_updates` | sí | buscar versión nueva al iniciar |
+| `update_auto_download` | sí | descargar la actualización en segundo plano; ⟳ Update now la aplica en segundos (3.6.8) |
 | `autostart` | no | iniciar con el PC (una entrada de inicio de sesión por edición) |
 | `autostart_resume` | sí | tras un reinicio, continuar los modos que estaban en marcha |
 | `autostart_minimized` | sí | iniciar minimizado al arrancar con el PC |

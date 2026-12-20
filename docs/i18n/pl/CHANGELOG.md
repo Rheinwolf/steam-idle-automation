@@ -9,6 +9,14 @@ Steam Idle Automation składa się z dwóch niezależnych programów, każdy z w
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.6.8] – 2026-12-20
+
+### Dodano – Aktualizacja w kilka sekund bez instalatora, uruchomione gry działają dalej
+- **Pobieranie w tle:** gdy pojawi się nowa wersja, aplikacja po cichu pobiera mały plik `…-Update.zip` dla swojej edycji i procesora (x64 lub ARM64), sprawdza sumę SHA-256 i pokazuje **⟳ Update now** (Python: górny pasek, Flutter: pasek boczny). Sprawdza przy starcie i co 6 godzin; *Ustawienia → Pobieraj aktualizacje w tle* to wyłącza.
+- **Jedno kliknięcie, kilka sekund:** pliki programu są podmieniane na miejscu – Windows pozwala zmienić nazwę działającego EXE, więc stare pliki są odkładane jako `.sia-old` i usuwane przy następnym starcie – a nowa wersja uruchamia się sama. Jeśli choć jednego pliku nie da się podmienić, wszystkie pliki wracają na miejsce i nic się nie zmienia.
+- **Gry działają dalej:** uruchomione workery Czasu gry i Osiągnięć nie są zatrzymywane. Na czas zmiany zapisują komunikaty do małego pliku; nowa wersja przejmuje je z ich czasem i licznikami i kontynuuje działające tryby. Jeśli nowa wersja się nie uruchomi, workery same kończą pracę po 5 minutach.
+- **Kopie przenośne** przy pierwszej aktualizacji przenoszą się do folderu `Steam Idle Automation (Python)` lub `(Flutter)` obok starego EXE; stary EXE jest usuwany, gdy już nie działa, a autostart Windows podąża za nim. Kopia trzymająca dane tuż obok programu, kopia zainstalowana dla wszystkich użytkowników i kopia uruchamiana ze źródeł zachowują dotychczasową drogę (Setup lub strona pobierania).
+
 ## [3.6.5] – 2026-12-20
 
 ### Bezpieczeństwo – Parowanie zapisane zaszyfrowane, kody jednorazowe, komputer zostaje odnaleziony

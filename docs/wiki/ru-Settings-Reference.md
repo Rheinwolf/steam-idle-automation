@@ -13,6 +13,7 @@
 | `steam_path` | авто | папка Steam |
 | `steam_library` | `auto` | `auto` = `steam_api64.dll` какой-нибудь игры, иначе `steamclient64.dll` от Steam; `steamclient` = всегда собственная библиотека Steam |
 | `check_updates` | вкл | искать новый релиз при запуске |
+| `update_auto_download` | вкл | скачивать обновление в фоне; ⟳ Update now ставит его за секунды (3.6.8) |
 | `autostart` | выкл | запускать вместе с ПК (одна запись автозагрузки на версию) |
 | `autostart_resume` | вкл | после перезагрузки продолжать запущенные режимы |
 | `autostart_minimized` | вкл | запускать свёрнутым при автозапуске |

@@ -413,7 +413,7 @@ class _QuietMessages:
         return None
 
 
-UPDATE_RECHECK_MS = 6 * 60 * 60 * 1000  # v3.6.7: look for a new version every 6 hours
+UPDATE_RECHECK_MS = 6 * 60 * 60 * 1000  # v3.6.8: look for a new version every 6 hours
 
 
 class App:
@@ -599,7 +599,7 @@ class App:
         ttk.Label(header, text=f"  v{__version__} ({updater.EDITION})", style="HeaderMuted.TLabel").pack(side="left", pady=(6, 0))
         self.pill = ttk.Label(header, text=t("pill_idle"), style="Pill.TLabel")
         self.pill.pack(side="right")
-        # v3.6.7: appears once a new version is downloaded and can be switched to with one click
+        # v3.6.8: appears once a new version is downloaded and can be switched to with one click
         self.btn_update_ready = ttk.Button(header, text="", style="Accent.TButton",
                                            command=self._on_update_ready_click)
 
@@ -9509,7 +9509,7 @@ class App:
         self._show_update_dialog(info)
 
     def _schedule_next_update_check(self) -> None:
-        """v3.6.7: look again every few hours while the program runs (not only at start)."""
+        """v3.6.8: look again every few hours while the program runs (not only at start)."""
         if getattr(self, "_update_recheck_id", None) is not None or getattr(self, "_closing", False):
             return
 
@@ -9523,7 +9523,7 @@ class App:
         except tk.TclError:
             pass
 
-    # -- v3.6.7: update without a Setup, games keep running ------------------------
+    # -- v3.6.8: update without a Setup, games keep running ------------------------
     def _self_update_init(self) -> None:
         """Start of every run: tidy up after an update and take over the games of the old version."""
         self._update_ready: Optional[tuple["updater.ReleaseInfo", Path]] = None
@@ -10283,7 +10283,7 @@ def _find_icon(filename: str = "icon.ico") -> Optional[Path]:
 
 
 def _wait_for_previous_version(timeout: float = 15.0) -> None:
-    """v3.6.7: right after an update, let the old window close completely first (ports, tray icon)."""
+    """v3.6.8: right after an update, let the old window close completely first (ports, tray icon)."""
     old_pid, _ = self_update.parse_after_update(sys.argv[1:])
     if not old_pid:
         return

@@ -227,6 +227,7 @@ Program mówi **MCP** (Model Context Protocol) – otwartym standardem, który r
 | 3.6.4 | Jeden wspólny dziennik: wspólne zmiany zapisane raz | ✅ |
 | 3.6.5 | Parowanie szyfrowane przez Windows, kody jednorazowe, odnajdywanie komputera, własne hasło TOTP, ekran startowy aplikacji | ✅ |
 | 3.6.6 | Poprawka Flutter: szyfrowanie starych ustawień nie blokuje już config.json | ✅ |
+| 3.6.8 | Aktualizacja w kilka sekund bez instalatora: pobieranie w tle, jedno kliknięcie, gry działają dalej | ✅ |
 
 ## Społeczność
 

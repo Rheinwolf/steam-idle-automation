@@ -227,6 +227,7 @@ Program **MCP** (Model Context Protocol) konuşur; Claude, ChatGPT/Codex, Gemini
 | 3.6.4 | Tek ortak günlük: ortak değişiklikler bir kez yazılır | ✅ |
 | 3.6.5 | Windows ile şifrelenen eşleşme, tek kullanımlık kodlar, PC yeniden bulunuyor, kendi TOTP parolan, uygulama açılış ekranı | ✅ |
 | 3.6.6 | Flutter düzeltmesi: eski ayarların şifrelenmesi artık config.json dosyasını kilitlemiyor | ✅ |
+| 3.6.8 | Yükleyici olmadan saniyeler içinde güncelleme: arka planda indirme, tek tık, oyunlar devam eder | ✅ |
 
 ## Topluluk
 

@@ -9,6 +9,14 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.6.8] – 2026-12-20
+
+### Eklendi – Yükleyici olmadan saniyeler içinde güncelleme, çalışan oyunlar devam eder
+- **Arka planda indirir:** yeni bir sürüm çıktığında uygulama, kendi sürümü ve işlemcisi (x64 veya ARM64) için küçük `…-Update.zip` dosyasını sessizce indirir, SHA-256 sağlama toplamını kontrol eder ve ardından **⟳ Update now** düğmesini gösterir (Python: üst çubuk, Flutter: kenar çubuğu). Başlangıçta ve her 6 saatte bir bakar; *Ayarlar → Güncellemeleri arka planda indir* bunu kapatır.
+- **Tek tık, birkaç saniye:** program dosyaları yerinde değiştirilir – Windows çalışan bir EXE'nin yeniden adlandırılmasına izin verir, bu yüzden eski dosyalar `.sia-old` olarak kenara alınır ve bir sonraki başlangıçta silinir – ve yeni sürüm kendiliğinden başlar. Tek bir dosya bile değiştirilemezse tüm dosyalar geri konur ve hiçbir şey değişmez.
+- **Oyunlar devam eder:** çalışan Oyun süresi ve Başarım işçileri durdurulmaz. Geçiş anında mesajlarını küçük bir dosyaya yazarlar; yeni sürüm onları süreleri ve sayaçlarıyla devralır ve çalışan modlara devam eder. Yeni sürüm başlamazsa işçiler 5 dakika sonra kendiliğinden sona erer.
+- **Taşınabilir kopyalar** ilk güncellemede eski EXE'nin yanındaki `Steam Idle Automation (Python)` veya `(Flutter)` klasörüne taşınır; eski EXE artık çalışmadığında silinir ve Windows otomatik başlatma da yeni yere geçer. Verilerini programın hemen yanında tutan bir kopya, tüm kullanıcılar için kurulmuş bir kopya ve kaynak koddan çalışan bir kopya eski yolu kullanmaya devam eder (Setup veya indirme sayfası).
+
 ## [3.6.5] – 2026-12-20
 
 ### Güvenlik – Eşleşme şifreli saklanıyor, tek kullanımlık kodlar, PC yeniden bulunuyor

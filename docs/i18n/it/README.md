@@ -227,6 +227,7 @@ Il programma parla **MCP** (Model Context Protocol), lo standard aperto che capi
 | 3.6.4 | Un unico registro comune: modifiche condivise scritte una volta | ✅ |
 | 3.6.5 | Abbinamento cifrato con Windows, codici monouso, PC ritrovato, password TOTP personale, schermata iniziale dell'app | ✅ |
 | 3.6.6 | Correzione Flutter: la cifratura delle vecchie impostazioni non blocca più config.json | ✅ |
+| 3.6.8 | Aggiornamento in pochi secondi senza installer: download in background, un clic, i giochi continuano | ✅ |
 
 ## Comunità
 

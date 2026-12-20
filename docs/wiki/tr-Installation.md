@@ -39,6 +39,8 @@
 
 Her program başlarken yeni bir sürüm arar (kapatılabilir: `check_updates`). Yalnızca kendi değişikliklerini gösterir ve yalnızca kendi Setup'ını indirir.
 
+**3.6.8'den beri – yükleyici olmadan saniyeler içinde güncelleme:** bulunan bir güncelleme arka planda indirilir (`…-Update.zip`, ayar `update_auto_download`). Ardından **⟳ Update now** görünür; tek tık program dosyalarını değiştirir ve uygulamayı birkaç saniyede yeniden başlatır. Çalışan Oyun süresi ve Başarım oyunları devam eder ve yeni sürüm tarafından devralınır. Taşınabilir bir kopya ilk güncellemede yanındaki `Steam Idle Automation (Python)` / `(Flutter)` klasörüne taşınır. Tüm kullanıcılar için kurulmuş bir kopya (Program Files), verileri programın hemen yanında olan bir kopya ve kaynak koddan çalışan bir kopya Setup'ı veya indirme sayfasını kullanmaya devam eder.
+
 ## Kaldırma
 
 Windows: *Ayarlar → Uygulamalar → Steam Idle Automation (…) → Kaldır*. `Belgeler/Steam Idle Automation` içindeki ayarlarınız ve ilerlemeniz kalır; her şeyin gitmesini istiyorsanız o klasörü elle silin.

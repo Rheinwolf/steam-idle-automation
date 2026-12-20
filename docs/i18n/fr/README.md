@@ -227,6 +227,7 @@ Le programme parle **MCP** (Model Context Protocol), le standard ouvert que comp
 | 3.6.4 | Un seul journal commun : changements communs écrits une fois | ✅ |
 | 3.6.5 | Appairage chiffré avec Windows, codes à usage unique, PC retrouvé, mot de passe TOTP personnel, écran de démarrage de l'app | ✅ |
 | 3.6.6 | Correctif Flutter : le chiffrement des anciens réglages ne bloque plus config.json | ✅ |
+| 3.6.8 | Mise à jour en quelques secondes sans installateur : téléchargement en arrière-plan, un clic, les jeux continuent | ✅ |
 
 ## Communauté
 

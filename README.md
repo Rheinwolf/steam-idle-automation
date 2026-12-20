@@ -239,6 +239,7 @@ The program speaks **MCP** (Model Context Protocol), the open standard that Clau
 | 3.6.4 | One shared change log: shared changes written once | ✅ |
 | 3.6.5 | Phone pairing encrypted with Windows, one-time codes, PC found again, own TOTP password, app start screen | ✅ |
 | 3.6.6 | Flutter fix: encrypting old settings no longer blocks config.json | ✅ |
+| 3.6.8 | Update in seconds without an installer: background download, one click, running games keep going | ✅ |
 
 ## For developers
 
