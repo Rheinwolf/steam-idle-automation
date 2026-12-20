@@ -12,7 +12,7 @@ Both programs share one version number and come in the same release. A version t
 - **Always (read-only):** status of all three modes with time left · search the big lists (thousands of games) by name, state, progress, hours or open achievements · statistics of a list · find one game everywhere · the log (secrets filtered) · events (run finished, target reached, packages added) · this manual in 17 languages.
 - **Only with *Allow control*:** start/stop Playtime, Achievements and Free Packages · reload the library · games at once · start/stop one game. Achievements additionally need a *yes* from you in the chat: the AI must ask first.
 - 🔒 Listens on **127.0.0.1 only** – nothing on your network or the internet can reach it. Needs its **own key** (not the phone code). 10 wrong keys lock it for a minute. Never hands out the Steam Web API key, login cookies, the phone code or its secret. Log lines are filtered.
-- **Tests:** +31 (`tests/test_mcp.py`).
+- **Tests:** +34 (`tests/test_mcp.py`).
 
 ## [3.5.1] – 2026-12-20
 

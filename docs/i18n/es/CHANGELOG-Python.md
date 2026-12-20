@@ -12,7 +12,7 @@ Ambos programas comparten un mismo número de versión y se publican juntos. Una
 - **Siempre (solo lectura):** estado de los tres modos con tiempo restante · buscar en las listas grandes (miles de juegos) por nombre, estado, progreso, horas o logros pendientes · estadísticas de una lista · encontrar un juego en todas partes · el registro (secretos filtrados) · eventos (ciclo terminado, objetivo alcanzado, paquetes añadidos) · este manual en 17 idiomas.
 - **Solo con *Permitir control*:** iniciar/detener Tiempo de juego, Logros y Free Packages · recargar la biblioteca · juegos a la vez · iniciar/detener un juego. Los logros necesitan además tu *sí* en el chat: la IA debe preguntar antes.
 - 🔒 Escucha **solo en 127.0.0.1** – nada de tu red ni de Internet puede alcanzarlo. Necesita su **propia clave** (no el código del móvil). 10 claves erróneas lo bloquean un minuto. *Nueva clave* desconecta las apps que usan la URL; las conectadas con `--mcp` leen la clave solas. Nunca entrega la clave de la Steam Web API, las cookies de sesión, el código del móvil ni su secreto. Las líneas del registro se filtran.
-- **Tests:** +31 (`tests/test_mcp.py`).
+- **Tests:** +34 (`tests/test_mcp.py`).
 
 ## [3.5.1] – 2026-12-20
 

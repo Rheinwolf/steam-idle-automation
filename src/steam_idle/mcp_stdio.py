@@ -23,6 +23,7 @@ import io
 import json
 import os
 import sys
+import tempfile
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -33,19 +34,42 @@ from . import __version__, mcp_core
 TIMEOUT = 30.0
 
 
+def _inside(path: str, base: str) -> Optional[str]:
+    """The real path of ``path`` if it lies inside ``base`` (after resolving links), else None."""
+    real = os.path.realpath(path)
+    root = os.path.realpath(base).rstrip(os.sep)
+    if real.startswith(root + os.sep):
+        return real
+    return None
+
+
 def data_dir() -> Path:
+    """The program's data folder. ``SIA_DATA_DIR`` (build smoke test, tests) is only honoured
+    for a folder inside the system temp folder."""
     override = os.environ.get("SIA_DATA_DIR", "").strip()
     if override:
-        return Path(override)
+        safe = _inside(override, tempfile.gettempdir())
+        if safe:
+            return Path(safe)
     from . import config as cfg
     return cfg.DATA_DIR
+
+
+def config_file(folder: Optional[Path] = None) -> Optional[Path]:
+    """``config.json`` in the data folder; None if a link points it somewhere else."""
+    base = os.fspath(folder or data_dir())
+    safe = _inside(os.path.join(base, "config.json"), base)
+    return Path(safe) if safe else None
 
 
 def read_connection(folder: Optional[Path] = None) -> tuple[bool, int, str]:
     """(enabled, port, key) from config.json; (False, default, "") when unreadable."""
     from .ai_server import DEFAULT_PORT
+    path = config_file(folder)
+    if path is None:
+        return False, DEFAULT_PORT, ""
     try:
-        data = json.loads(((folder or data_dir()) / "config.json").read_text(encoding="utf-8"))
+        data = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return False, DEFAULT_PORT, ""
     if not isinstance(data, dict):

@@ -12,7 +12,7 @@ Beide programma's delen één versienummer en verschijnen in dezelfde release. E
 - **Altijd (alleen lezen):** stand van alle drie de modi met resterende tijd · de grote lijsten (duizenden games) doorzoeken op naam, status, voortgang, uren of open prestaties · statistieken van een lijst · één game overal vinden · het logboek (geheimen gefilterd) · gebeurtenissen (ronde klaar, doel bereikt, pakketten toegevoegd) · deze handleiding in 17 talen.
 - **Alleen met *Besturen toestaan*:** Speeltijd, Prestaties en Free Packages starten/stoppen · bibliotheek herladen · games tegelijk · één game starten/stoppen. Prestaties vragen bovendien jouw *ja* in de chat: de AI moet eerst vragen.
 - 🔒 Luistert **alleen op 127.0.0.1** – niets in je netwerk of op internet kan erbij. Vereist een **eigen sleutel** (niet de telefooncode). 10 foute sleutels blokkeren een minuut. *Nieuwe sleutel* koppelt apps los die de URL gebruiken; via `--mcp` gekoppelde apps lezen de sleutel zelf. Geeft nooit de Steam Web API-sleutel, inlogcookies, de telefooncode of het geheim ervan prijs. Logregels worden gefilterd.
-- **Tests:** +31 (`tests/test_mcp.py`).
+- **Tests:** +34 (`tests/test_mcp.py`).
 
 ## [3.5.1] – 2026-12-20
 

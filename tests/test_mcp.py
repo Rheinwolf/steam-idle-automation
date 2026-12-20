@@ -2,6 +2,7 @@
 
 import io
 import json
+import os
 import socket
 import sys
 import tempfile
@@ -338,6 +339,27 @@ class StdioTests(unittest.TestCase):
         (self.folder / "config.json").write_text(json.dumps({"ai_enabled": True, "ai_port": "70000", "ai_key": "k"}))
         self.assertEqual(mcp_stdio.read_connection(self.folder), (True, 65535, "k"))
 
+    def test_data_dir_override_only_inside_temp(self):
+        old = os.environ.get("SIA_DATA_DIR")
+        try:
+            os.environ["SIA_DATA_DIR"] = str(self.folder)
+            self.assertEqual(mcp_stdio.data_dir(), Path(os.path.realpath(self.folder)))
+            os.environ["SIA_DATA_DIR"] = os.path.abspath(os.sep)
+            self.assertNotEqual(mcp_stdio.data_dir(), Path(os.path.abspath(os.sep)))
+        finally:
+            if old is None:
+                os.environ.pop("SIA_DATA_DIR", None)
+            else:
+                os.environ["SIA_DATA_DIR"] = old
+
+    @unittest.skipIf(sys.platform == "win32", "symlinks need admin rights on Windows")
+    def test_config_link_out_of_data_folder_is_ignored(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            outside = Path(tmp) / "secret.json"
+            outside.write_text(json.dumps({"ai_enabled": True, "ai_key": "x"}))
+            (self.folder / "config.json").symlink_to(outside)
+            self.assertEqual(mcp_stdio.read_connection(self.folder), (False, 8766, ""))
+
     def test_garbage_line_gives_parse_error(self):
         inp = io.BytesIO(b"not json\n")
         out = io.BytesIO()
@@ -374,7 +396,7 @@ class SetupTests(unittest.TestCase):
             f.parent.mkdir()
             f.write_text(json.dumps({"mcpServers": {"other": {"command": "x"}}, "theme": "dark"}))
             written = mcp_setup.install_claude_desktop("C:/sia.exe", ["--mcp"], {}, files=[f])
-            self.assertEqual(written, [f])
+            self.assertEqual(written, [Path(os.path.realpath(f))])
             data = json.loads(f.read_text())
             self.assertEqual(data["theme"], "dark")
             self.assertEqual(data["mcpServers"]["other"], {"command": "x"})
@@ -391,6 +413,16 @@ class SetupTests(unittest.TestCase):
             with self.assertRaises(mcp_setup.SetupError):
                 mcp_setup.install_claude_desktop("a", [], {}, files=[f])
             self.assertEqual(f.read_text(), "{broken")
+
+    def test_install_only_touches_claude_config_files(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            other = Path(tmp) / "Claude" / "settings.json"
+            wrong_folder = Path(tmp) / "Elsewhere" / "claude_desktop_config.json"
+            with self.assertRaises(mcp_setup.SetupError):
+                mcp_setup.install_claude_desktop("a", [], {}, files=[other, wrong_folder])
+            self.assertFalse(other.exists())
+            self.assertFalse(wrong_folder.exists())
+            self.assertFalse(mcp_setup.claude_desktop_connected([other]))
 
     def test_config_file_locations(self):
         files = mcp_setup.claude_desktop_config_files(appdata=r"C:\U\AppData\Roaming", localappdata="/nonexistent",

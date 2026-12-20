@@ -37,7 +37,7 @@ Everything is the Python standard library – no extra package.
 
 **Streamable HTTP** – `POST http://127.0.0.1:<ai_port>/mcp`, header `Authorization: Bearer <ai_key>`, body one JSON-RPC message (a batch array is accepted too). The answer is `application/json`; notifications get `202 Accepted` without a body. `GET /mcp` and `DELETE /mcp` answer `405` (no server-sent stream, no sessions: the server is stateless). `GET /` is a small health answer.
 
-**stdio** – `SteamIdleAutomation.exe --mcp` (packaged; also works in the windowed `.exe`, which gets its pipes as Windows standard handles) or `python -m steam_idle.mcp_stdio` with `PYTHONPATH=src`. One JSON message per line. `SIA_DATA_DIR` overrides the data folder (tests). The bridge reads only `ai_enabled`, `ai_port` and `ai_key` from `config.json`, at every message.
+**stdio** – `SteamIdleAutomation.exe --mcp` (packaged; also works in the windowed `.exe`, which gets its pipes as Windows standard handles) or `python -m steam_idle.mcp_stdio` with `PYTHONPATH=src`. One JSON message per line. `SIA_DATA_DIR` overrides the data folder (tests, build smoke test), but only for a folder inside the system temp folder; a `config.json` that links out of the data folder is ignored. *Connect Claude Desktop* only ever touches files named `claude_desktop_config.json` in a folder called `Claude`, found via the Windows known-folder API (not environment variables). The bridge reads only `ai_enabled`, `ai_port` and `ai_key` from `config.json`, at every message.
 
 Protocol versions: `2025-11-25`, `2025-06-18`, `2025-03-26`, `2024-11-05` (the client's version is echoed when known).
 

@@ -96,24 +96,73 @@ def snippet(client: str, command: str, args: list[str], env: dict, url: str, key
                       indent=2, ensure_ascii=False)
 
 
+CONFIG_NAME = "claude_desktop_config.json"
+# Windows "known folders" (asked from Windows itself, not from environment variables).
+_FOLDERID_ROAMING = "{3EB685DB-65F9-4CF6-A03A-E3EF65729F3D}"
+_FOLDERID_LOCAL = "{F1B32785-6FBA-4FCF-9D55-7B8E7F157091}"
+
+
+def _known_folder(folder_id: str) -> Optional[Path]:
+    """A Windows known folder (Roaming/Local AppData) via SHGetKnownFolderPath; None elsewhere."""
+    if sys.platform != "win32":
+        return None
+    try:
+        import ctypes
+        from ctypes import wintypes
+        import uuid
+
+        class _Guid(ctypes.Structure):
+            _fields_ = [("d1", wintypes.DWORD), ("d2", wintypes.WORD), ("d3", wintypes.WORD),
+                        ("d4", ctypes.c_ubyte * 8)]
+
+        u = uuid.UUID(folder_id)
+        guid = _Guid(u.time_low, u.time_mid, u.time_hi_version, (ctypes.c_ubyte * 8)(*u.bytes[8:]))
+        out = ctypes.c_wchar_p()
+        shell32 = ctypes.windll.shell32  # type: ignore[attr-defined]
+        if shell32.SHGetKnownFolderPath(ctypes.byref(guid), 0, None, ctypes.byref(out)) != 0:
+            return None
+        try:
+            return Path(out.value) if out.value else None
+        finally:
+            ctypes.windll.ole32.CoTaskMemFree(out)  # type: ignore[attr-defined]
+    except (OSError, AttributeError, ValueError):
+        return None
+
+
 def claude_desktop_config_files(appdata: Optional[str] = None, localappdata: Optional[str] = None,
                                 home: Optional[Path] = None, platform: Optional[str] = None) -> list[Path]:
     """Claude Desktop's config file(s): the normal install, plus the Microsoft Store install if present."""
     plat = platform or sys.platform
     home_dir = home or Path.home()
     if plat == "win32":
-        roaming = Path(appdata or os.environ.get("APPDATA") or home_dir / "AppData" / "Roaming")
-        files = [roaming / "Claude" / "claude_desktop_config.json"]
-        local = Path(localappdata or os.environ.get("LOCALAPPDATA") or home_dir / "AppData" / "Local")
+        roaming = Path(appdata) if appdata else (_known_folder(_FOLDERID_ROAMING)
+                                                 or home_dir / "AppData" / "Roaming")
+        files = [roaming / "Claude" / CONFIG_NAME]
+        local = Path(localappdata) if localappdata else (_known_folder(_FOLDERID_LOCAL)
+                                                         or home_dir / "AppData" / "Local")
         try:
             for pkg in sorted((local / "Packages").glob("Claude_*")):
-                files.append(pkg / "LocalCache" / "Roaming" / "Claude" / "claude_desktop_config.json")
+                files.append(pkg / "LocalCache" / "Roaming" / "Claude" / CONFIG_NAME)
         except OSError:
             pass
         return files
     if plat == "darwin":
-        return [home_dir / "Library" / "Application Support" / "Claude" / "claude_desktop_config.json"]
-    return [home_dir / ".config" / "Claude" / "claude_desktop_config.json"]
+        return [home_dir / "Library" / "Application Support" / "Claude" / CONFIG_NAME]
+    return [home_dir / ".config" / "Claude" / CONFIG_NAME]
+
+
+def _checked_config(path: Path) -> Optional[Path]:
+    """The real path of a Claude config file, or None if it is not one: it must be named
+    ``claude_desktop_config.json`` and sit directly in a folder called ``Claude``. We never read,
+    back up or write any other file, wherever a path came from."""
+    real = os.path.realpath(os.fspath(path))
+    folder = os.path.dirname(real)
+    expected = os.path.join(folder, CONFIG_NAME)
+    if not real.startswith(folder + os.sep) or real != expected:
+        return None
+    if os.path.basename(folder).lower() != "claude":
+        return None
+    return Path(real)
 
 
 class SetupError(Exception):
@@ -125,7 +174,10 @@ def install_claude_desktop(command: str, args: list[str], env: dict,
     """Adds/updates our entry in Claude Desktop's config. Other servers and settings stay untouched;
     the old file is kept as ``.bak``. Raises SetupError when a file is not valid JSON (we never
     overwrite what we cannot read). Returns the files written."""
-    targets = files if files is not None else claude_desktop_config_files()
+    candidates = files if files is not None else claude_desktop_config_files()
+    targets = [c for c in (_checked_config(f) for f in candidates) if c is not None]
+    if not targets:
+        raise SetupError("no Claude Desktop config file")
     existing = [f for f in targets if f.is_file()]
     if not existing:
         # Claude Desktop not started yet (or Store install without file): create the normal one.
@@ -160,7 +212,10 @@ def install_claude_desktop(command: str, args: list[str], env: dict,
 
 
 def claude_desktop_connected(files: Optional[list[Path]] = None) -> bool:
-    for f in files if files is not None else claude_desktop_config_files():
+    for given in files if files is not None else claude_desktop_config_files():
+        f = _checked_config(given)
+        if f is None:
+            continue
         try:
             data = json.loads(f.read_text(encoding="utf-8-sig"))
         except (OSError, ValueError):

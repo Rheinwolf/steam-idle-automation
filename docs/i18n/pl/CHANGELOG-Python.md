@@ -12,7 +12,7 @@ Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. We
 - **Zawsze (tylko odczyt):** stan wszystkich trzech trybów z pozostałym czasem · przeszukiwanie dużych list (tysiące gier) wg nazwy, stanu, postępu, godzin lub otwartych osiągnięć · statystyki listy · znalezienie gry wszędzie · dziennik (sekrety odfiltrowane) · zdarzenia (przebieg zakończony, cel osiągnięty, dodane pakiety) · ta instrukcja w 17 językach.
 - **Tylko z *Zezwól na sterowanie*:** start/stop Czasu gry, Osiągnięć i Free Packages · ponowne wczytanie biblioteki · gry jednocześnie · start/stop jednej gry. Osiągnięcia wymagają dodatkowo twojego *tak* na czacie: AI musi najpierw zapytać.
 - 🔒 Nasłuchuje **tylko na 127.0.0.1** – nic w twojej sieci ani w internecie go nie dosięgnie. Wymaga **własnego klucza** (nie kodu telefonu). 10 złych kluczy blokuje na minutę. *Nowy klucz* odcina aplikacje używające URL; połączone przez `--mcp` same odczytują klucz. Nigdy nie wydaje klucza Steam Web API, ciasteczek logowania, kodu telefonu ani jego sekretu. Linie dziennika są filtrowane.
-- **Tests:** +31 (`tests/test_mcp.py`).
+- **Tests:** +34 (`tests/test_mcp.py`).
 
 ## [3.5.1] – 2026-12-20
 
