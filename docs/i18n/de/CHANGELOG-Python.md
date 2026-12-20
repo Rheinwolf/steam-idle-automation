@@ -9,7 +9,14 @@ Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Releas
 ### Neu – Achievement-Zählung wie das Steam-Profil
 - **Zwei Zählungen, jede einzeln an- und abschaltbar:** *Ganze Bibliothek* zählt jedes Achievement jedes Spiels, das du besitzt (wie bisher). *Wie das Steam-Profil* lässt die Spiele weg, auf deren Store-Seite "Steam is learning about this game" steht – Steam zählt sie in den Achievement- und Abgeschlossen-Zahlen des Profils nicht mit, deshalb zeigte das Profil weniger. Beide Schalter stehen in den Einstellungen neben *Natürlich freischalten*; *Warum zwei Zahlen?* erklärt es ausführlich.
 - **So findet die App es heraus:** Mehr als 100 Achievements oder Steam-Sammelkarten zählen immer; sonst wird die Store-Seite einmal gelesen (eine Seite alle 2 Sekunden, damit Steam nicht blockt) und in `profile_features_cache.json` gemerkt (von beiden Programmen gemeinsam genutzt).
-- **Tests:** 9 neue Tests (`test_profile_features.py`), insgesamt 573.
+- **Tests:** 9 neue Tests (`test_profile_features.py`), insgesamt 579.
+## [3.5.1] – 2026-12-20
+
+### Neu – Kombiniertes Ziel: Kaufspiele nach Preis, alles andere nach Spielzeit
+- **Neue Ziel-Art *Kombiniert*:** Spiele mit Preis laufen bis zu ihrem Preis-pro-Stunde-Ziel (zum Beispiel 0,00 €/h), Gratisspiele, Gratis-Lizenzen, Apps, Tools und Spiele ohne Preis bis zur festen Ziel-Spielzeit – beides in einem Durchlauf.
+- **Sicherer Start:** Solange die Preise noch laden, startet nichts; bei Ziel-Spielzeit 0 laufen nur Spiele mit Preis.
+- **Ziel während des Laufs umstellen:** Wechselst du zwischen fester Spielzeit, endlos, Preis pro Stunde und kombiniert (oder änderst Stunden oder das €/h-Ziel), während Playtime läuft, fragt das Programm jetzt erst nach. Nach einem Ja wird die Warteschlange neu aufgebaut, und laufende Spiele, deren Restzeit sich ändert, starten sofort mit der neuen Restzeit neu – die schon gelaufene Zeit zählt.
+- **Tests:** 6 neue Tests (`test_price_target.py`, `test_live_retarget.py`), insgesamt 570.
 
 ## [3.5.0] – 2026-12-20
 

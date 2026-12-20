@@ -9,7 +9,14 @@ Entrambi i programmi condividono lo stesso numero di versione e vengono pubblica
 ### Aggiunto – Conteggio degli obiettivi come il profilo Steam
 - **Due conteggi, ognuno attivabile o disattivabile:** *Intera libreria* somma ogni obiettivo di ogni gioco che possiedi (come prima). *Come il profilo Steam* esclude i giochi la cui pagina del negozio riporta "Steam is learning about this game": Steam non li conta nei numeri di obiettivi e giochi completati del profilo, ecco perché il profilo ne mostrava meno. Entrambi gli interruttori sono nelle Impostazioni accanto a *Sblocco naturale*; *Perché due numeri?* lo spiega nel dettaglio.
 - **Come lo scopre l'app:** più di 100 obiettivi o le carte collezionabili di Steam contano sempre; altrimenti la pagina del negozio viene letta una volta (una pagina ogni 2 secondi, così Steam non blocca mai) e memorizzata in `profile_features_cache.json` (condiviso da entrambi i programmi).
-- **Test:** 4 nuovi test (`profile_features_test.dart`), 222 in totale.
+- **Test:** 4 nuovi test (`profile_features_test.dart`), 226 in totale.
+## [3.5.1] – 2026-12-20
+
+### Aggiunto – Obiettivo combinato: giochi a pagamento per prezzo, il resto per tempo di gioco
+- **Nuova modalità obiettivo *Combinata*:** i giochi con un prezzo restano attivi fino al loro obiettivo di prezzo all'ora (ad esempio 0,00 €/h), i giochi gratuiti, le licenze gratuite, le app, gli strumenti e i giochi senza prezzo fino al tempo di gioco obiettivo fisso – entrambi in un'unica sessione.
+- **Avvio sicuro:** finché i prezzi si caricano non parte nulla; con un tempo obiettivo di 0 girano solo i giochi con un prezzo.
+- **Cambiare l'obiettivo durante una sessione:** passare tra tempo fisso, infinito, prezzo all'ora e combinato (o cambiare le ore o l'obiettivo €/h) mentre Playtime è attivo ora chiede prima conferma. Dopo un sì la coda viene ricostruita e i giochi in corso il cui tempo rimanente cambia ripartono subito con il nuovo tempo – il tempo già trascorso conta.
+- **Test:** 4 nuovi test (`price_target_test.dart`, `live_target_test.dart`), 222 in totale.
 
 ## [3.5.0] – 2026-12-20
 

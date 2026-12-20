@@ -27,6 +27,10 @@ A fila contém toda a sua biblioteca – jogos comprados, licenças grátis, app
 
 **Preço por hora (3.2.7):** um jogo de 0,49 € roda até que 0,49 € ÷ horas arredonde para 0,00 € → 98 h. Um limite superior (`price_max_hours`) evita que jogos caros precisem de milhares de horas. Fontes de preço: preço normal da Steam, preço atual, menor preço histórico (IsThereAnyDeal, chave grátis própria) ou seus próprios preços (clique direito › *Definir meu preço*, ou importar CSV).
 
+**Combinado (3.5.1):** `target_mode` = `combo` roda os jogos com preço até a meta de preço por hora e tudo sem preço (jogos gratuitos, apps, ferramentas) até o tempo de jogo alvo fixo. Com tempo alvo 0, só rodam os jogos com preço.
+
+**Troca ao vivo (3.5.1):** os quatro tipos de alvo (tempo fixo, infinito com os dois valores em 0, preço por hora, combinado) podem ser trocados com o Playtime rodando; o programa pergunta antes e só reinicia os jogos em execução cujo tempo restante muda.
+
 ## Enquanto roda
 
 - A lista mostra cada jogo com *horas atuais / alvo*, tempo restante e status (rodando, esperando, concluído).

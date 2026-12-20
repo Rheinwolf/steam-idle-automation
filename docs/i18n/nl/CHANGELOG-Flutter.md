@@ -9,7 +9,14 @@ Beide programma's delen één versienummer en verschijnen in dezelfde release. E
 ### Toegevoegd – Prestaties tellen zoals het Steam-profiel
 - **Twee tellingen, elk aan of uit te zetten:** *Hele bibliotheek* telt elke prestatie van elk spel dat je bezit op (zoals voorheen). *Zoals het Steam-profiel* laat de spellen weg waarvan de winkelpagina "Steam is learning about this game" zegt – Steam telt die niet mee in de prestatie- en voltooid-cijfers van het profiel, daarom toonde het profiel er minder. Beide schakelaars staan in de Instellingen naast *Natuurlijk ontgrendelen*; *Waarom twee getallen?* legt het uitgebreid uit.
 - **Hoe de app het uitzoekt:** meer dan 100 prestaties of Steam-ruilkaarten tellen altijd; anders wordt de winkelpagina één keer gelezen (één pagina per 2 seconden, zodat Steam nooit blokkeert) en onthouden in `profile_features_cache.json` (gedeeld door beide programma's).
-- **Tests:** 4 nieuwe tests (`profile_features_test.dart`), 222 in totaal.
+- **Tests:** 4 nieuwe tests (`profile_features_test.dart`), 226 in totaal.
+## [3.5.1] – 2026-12-20
+
+### Toegevoegd – Gecombineerd doel: betaalde games op prijs, de rest op speeltijd
+- **Nieuwe doelmodus *Gecombineerd*:** games met een prijs idlen tot hun prijs-per-uur-doel (bijvoorbeeld 0,00 €/u), gratis games, gratis licenties, apps, tools en games zonder prijs tot de vaste doelspeeltijd – allebei in één run.
+- **Veilige start:** zolang de prijzen laden start er niets; met doelspeeltijd 0 draaien alleen games met een prijs.
+- **Doel tijdens een run wijzigen:** wisselen tussen vaste speeltijd, eindeloos, prijs per uur en gecombineerd (of uren of het €/u-doel wijzigen) terwijl Playtime loopt, vraagt nu eerst om bevestiging. Na een ja wordt de wachtrij opnieuw opgebouwd en herstarten lopende games waarvan de resttijd verandert meteen met de nieuwe resttijd – de al gelopen tijd telt mee.
+- **Tests:** 4 nieuwe tests (`price_target_test.dart`, `live_target_test.dart`), 222 in totaal.
 
 ## [3.5.0] – 2026-12-20
 

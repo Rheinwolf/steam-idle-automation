@@ -123,6 +123,41 @@ class SchedulerPriceModeTests(unittest.TestCase):
         pt.set_targets({1: 5.0})
         self.assertEqual(scheduler.game_target(1, s), s.skip_above_hours)
 
+    def test_combo_mode(self):
+        s = Settings()
+        s.target_mode = pt.TARGET_COMBO
+        s.hours_per_game = 0
+        s.skip_above_hours = 2.0
+        s.include_free = True
+        s.include_apps = True
+        paid, paid_done = _game(1, "paid", 10), _game(2, "paid done", 98.5)
+        free, app, free_done = _game(3, "free", 0.5, kind="free"), _game(4, "tool", 0, kind="app"), \
+            _game(5, "free done", 3, kind="free")
+        games = [paid, paid_done, free, app, free_done]
+        # prices not loaded yet: wait instead of idling everything to the fixed target
+        sel = scheduler.select_games(games, set(), s)
+        self.assertEqual(sel.todo, [])
+        pt.set_targets({1: 98.0, 2: 98.0, 3: None, 4: None, 5: None})
+        sel = scheduler.select_games(games, set(), s)
+        self.assertEqual({g.appid for g in sel.todo}, {1, 3, 4})
+        self.assertEqual({g.appid for g in sel.skipped[scheduler.SKIP_PLAYTIME]}, {2, 5})
+        self.assertEqual(scheduler.game_target(1, s), 98.0)
+        self.assertEqual(scheduler.game_target(3, s), 2.0)
+        self.assertAlmostEqual(scheduler.run_seconds(free, s), (2 - 0.5 + 0.1) * 3600, places=0)
+        self.assertFalse(scheduler.is_endless_mode(s))
+        self.assertTrue(scheduler.playtime_decides(s))
+        # fixed target 0: only priced games are idled
+        s.skip_above_hours = 0
+        sel = scheduler.select_games(games, set(), s)
+        self.assertEqual({g.appid for g in sel.todo}, {1})
+        self.assertEqual({g.appid for g in sel.skipped[scheduler.SKIP_NO_PRICE]}, {3, 4, 5})
+
+    def test_combo_mode_is_kept_by_config(self):
+        self.assertEqual(pt.normalize_mode("combo"), pt.TARGET_COMBO)
+        self.assertTrue(pt.uses_prices("combo"))
+        self.assertTrue(pt.uses_prices("price"))
+        self.assertFalse(pt.uses_prices("hours"))
+
 
 if __name__ == "__main__":
     unittest.main()

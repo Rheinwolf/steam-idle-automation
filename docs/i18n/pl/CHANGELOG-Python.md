@@ -9,7 +9,14 @@ Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. We
 ### Dodano – Liczenie osiągnięć jak w profilu Steam
 - **Dwa liczniki, każdy można włączyć lub wyłączyć:** *Cała biblioteka* sumuje każde osiągnięcie każdej posiadanej gry (jak dotąd). *Jak profil Steam* pomija gry, których strona w sklepie mówi „Steam is learning about this game” – Steam nie wlicza ich do liczby osiągnięć i ukończonych gier w profilu, dlatego profil pokazywał mniej. Oba przełączniki są w Ustawieniach obok *Naturalnego odblokowywania*; *Dlaczego dwie liczby?* wyjaśnia to szczegółowo.
 - **Jak aplikacja to ustala:** ponad 100 osiągnięć lub karty kolekcjonerskie Steam liczą się zawsze; w przeciwnym razie strona sklepu jest czytana raz (jedna strona co 2 sekundy, żeby Steam nigdy nie blokował) i zapamiętywana w `profile_features_cache.json` (wspólnym dla obu programów).
-- **Testy:** 9 nowych testów (`test_profile_features.py`), łącznie 573.
+- **Testy:** 9 nowych testów (`test_profile_features.py`), łącznie 579.
+## [3.5.1] – 2026-12-20
+
+### Dodano – Cel łączony: gry płatne według ceny, reszta według czasu gry
+- **Nowy tryb celu *Łączony*:** gry z ceną działają do osiągnięcia celu ceny za godzinę (np. 0,00 €/h), a gry darmowe, darmowe licencje, aplikacje, narzędzia i gry bez ceny do stałego docelowego czasu gry – oba w jednym przebiegu.
+- **Bezpieczny start:** dopóki ceny się wczytują, nic nie startuje; przy docelowym czasie 0 działają tylko gry z ceną.
+- **Zmiana celu w trakcie przebiegu:** przełączanie między stałym czasem, bez końca, ceną za godzinę i trybem łączonym (lub zmiana godzin czy celu €/h) podczas działania Playtime najpierw prosi o potwierdzenie. Po „tak” kolejka jest budowana od nowa, a uruchomione gry, którym zmienia się pozostały czas, od razu startują ponownie z nowym czasem – przegrany już czas się liczy.
+- **Testy:** 6 nowe testy (`test_price_target.py`, `test_live_retarget.py`), łącznie 570.
 
 ## [3.5.0] – 2026-12-20
 

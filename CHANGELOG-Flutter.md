@@ -9,7 +9,14 @@ Both programs share one version number and come in the same release. A version t
 ### Added – Achievement count like the Steam profile
 - **Two counts, each can be switched on or off:** *Whole library* adds up every achievement of every game you own (as before). *Like the Steam profile* leaves out the games whose store page says "Steam is learning about this game" – Steam does not count them in the profile's achievement and completed-games numbers, which is why the profile showed fewer. Both switches sit in the Settings next to *Natural unlocking*; *Why two numbers?* explains it in detail.
 - **How the app finds out:** more than 100 achievements or Steam Trading Cards always count; otherwise the store page is read once (one page every 2 seconds, so Steam never blocks) and remembered in `profile_features_cache.json` (shared by both programs).
-- **Tests:** 4 new tests (`profile_features_test.dart`), 222 in total.
+- **Tests:** 4 new tests (`profile_features_test.dart`), 226 in total.
+## [3.5.1] – 2026-12-20
+
+### Added – Combined target: paid games by price, everything else by playtime
+- **New target mode *Combined*:** games with a price idle until their price per hour goal (for example 0.00 €/h), while free games, free licenses, apps, tools and games without a price idle until the fixed target playtime – both in one run.
+- **Safe start:** while the prices are still loading nothing starts; with a target playtime of 0 only games with a price are idled.
+- **Change the target during a run:** switching between fixed playtime, endless, price per hour and combined (or changing hours or the €/h goal) while Playtime runs now asks first. After a yes the queue is rebuilt and running games whose time left changes restart at once with the new time left – the time they already ran counts.
+- **Tests:** 4 new tests (`price_target_test.dart`, `live_target_test.dart`), 222 in total.
 
 ## [3.5.0] – 2026-12-20
 

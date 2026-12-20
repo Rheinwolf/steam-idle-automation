@@ -9,7 +9,14 @@ Ambos programas comparten un mismo número de versión y se publican juntos. Una
 ### Añadido – Recuento de logros como el perfil de Steam
 - **Dos recuentos, cada uno se puede activar o desactivar:** *Toda la biblioteca* suma cada logro de cada juego que posees (como antes). *Como el perfil de Steam* deja fuera los juegos cuya página de la tienda dice «Steam is learning about this game»: Steam no los cuenta en las cifras de logros y juegos completados del perfil, por eso el perfil mostraba menos. Ambos interruptores están en Ajustes junto a *Desbloqueo natural*; *¿Por qué dos números?* lo explica en detalle.
 - **Cómo lo averigua la aplicación:** más de 100 logros o cromos de Steam siempre cuentan; si no, se lee la página de la tienda una vez (una página cada 2 segundos, para que Steam nunca bloquee) y se recuerda en `profile_features_cache.json` (compartido por ambos programas).
-- **Pruebas:** 9 pruebas nuevas (`test_profile_features.py`), 573 en total.
+- **Pruebas:** 9 pruebas nuevas (`test_profile_features.py`), 579 en total.
+## [3.5.1] – 2026-12-20
+
+### Añadido – Objetivo combinado: juegos de pago por precio, el resto por tiempo de juego
+- **Nuevo modo de objetivo *Combinado*:** los juegos con precio se ejecutan hasta su objetivo de precio por hora (por ejemplo 0,00 €/h); los juegos gratuitos, licencias gratuitas, aplicaciones, herramientas y juegos sin precio, hasta el tiempo de juego objetivo fijo – ambos en una sola pasada.
+- **Inicio seguro:** mientras se cargan los precios no empieza nada; con un tiempo objetivo de 0 solo se ejecutan los juegos con precio.
+- **Cambiar el objetivo durante una ejecución:** pasar entre tiempo fijo, sin fin, precio por hora y combinado (o cambiar las horas o el objetivo €/h) mientras Playtime se ejecuta ahora pide confirmación. Tras un sí, la cola se reconstruye y los juegos en curso cuyo tiempo restante cambia se reinician al momento con el nuevo tiempo restante – el tiempo ya jugado cuenta.
+- **Pruebas:** 6 pruebas nuevas (`test_price_target.py`, `test_live_retarget.py`), 570 en total.
 
 ## [3.5.0] – 2026-12-20
 
