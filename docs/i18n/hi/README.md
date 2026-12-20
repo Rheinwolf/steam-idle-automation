@@ -218,10 +218,11 @@ Steam Idle Automation **दो स्वतंत्र प्रोग्रा
 | 3.5.5 | घड़ी के पास चलता रहता है (अवलोकन वाला ट्रे आइकन), विंडो याद रखता है | ✅ |
 | 3.5.6 | Steam प्रोफ़ाइल जाँच सेटिंग्स में समझाई गई और फिर से शुरू की जा सकती है; प्रोफ़ाइल संख्या ठीक की गई | ✅ |
 | 3.5.7 | रोडमैप फिर से पूरा, हर रिलीज़ GitHub डिप्लॉयमेंट बनती है | ✅ |
+| 3.5.8 | अपने बूटलोडर और फ़ाइल विवरण (प्रकाशक Rheinwolf) वाली Windows .exe, Defender के कम झूठे अलार्म | ✅ |
 
 ## समुदाय
 
-[आचार संहिता](CODE_OF_CONDUCT.md) · [योगदान](CONTRIBUTING.md) · [सुरक्षा नीति](SECURITY.md) · [सुगम्यता](ACCESSIBILITY.md) · [सहायता](SUPPORT.md) · [विकि](https://github.com/Rheinwolf/steam-idle-automation/wiki/hi-Home)
+[आचार संहिता](CODE_OF_CONDUCT.md) · [योगदान](CONTRIBUTING.md) · [सुरक्षा नीति](SECURITY.md) · [कोड साइनिंग](CODE_SIGNING.md) · [सुगम्यता](ACCESSIBILITY.md) · [सहायता](SUPPORT.md) · [विकि](https://github.com/Rheinwolf/steam-idle-automation/wiki/hi-Home)
 
 ## अस्वीकरण
 

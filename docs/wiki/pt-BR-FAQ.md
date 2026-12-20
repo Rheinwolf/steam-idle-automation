@@ -43,7 +43,7 @@ Sim: *Configurações → Assistentes de IA (MCP)*, veja [Assistentes de IA](pt-
 | A janela de login fecha na hora | Atualização do Edge/Chrome; tente de novo ou use outro navegador. |
 | O celular não conecta | Mesmo Wi-Fi? Firewall liberado? Controle ligado? Endereço certo (não 127.0.0.1)? Fora de casa: Tailscale. |
 | O navegador avisa sobre o certificado | Normal (certificado autoassinado). Continue uma vez. |
-| SmartScreen / antivírus avisa | O programa não é assinado. Baixe só da página oficial de Releases. |
+| Defender / SmartScreen / antivírus avisa ("Trojan", "Wacatac") | Alarme falso: o programa não tem assinatura de código e é empacotado com PyInstaller. Baixe só da página oficial de Releases e compare o SHA-256 mostrado. Depois *Permitir* na Segurança do Windows e informe em [microsoft.com/wdsi/filesubmission](https://www.microsoft.com/en-us/wdsi/filesubmission) (*Incorrectly detected*). |
 | macOS: «o app está danificado» | `xattr -cr /Applications/SteamIdleAutomation.app` |
 
 ## Logs

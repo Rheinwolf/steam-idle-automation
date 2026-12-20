@@ -43,7 +43,7 @@ Evet: *Ayarlar → Yapay zekâ asistanları (MCP)*, bkz. [Yapay zekâ asistanlar
 | Giriş penceresi hemen kapanıyor | Edge/Chrome güncellemesi; tekrar deneyin veya başka bir tarayıcı. |
 | Telefon bağlanamıyor | Aynı Wi-Fi mı? Güvenlik duvarına izin verildi mi? Kumanda açık mı? Doğru adres mi (127.0.0.1 değil)? Yolda: Tailscale. |
 | Tarayıcı sertifika hakkında uyarıyor | Beklenen durum (kendi yapımı sertifika). Bir kez devam edin. |
-| SmartScreen / antivirüs uyarıyor | Program kod imzalı değil. Yalnızca resmi Releases sayfasından indirin. |
+| Defender / SmartScreen / antivirüs uyarıyor ("Trojan", "Wacatac") | Yanlış alarm: program kod imzalı değil ve PyInstaller ile paketlendi. Yalnızca resmî Releases sayfasından indirin ve orada gösterilen SHA-256'yı karşılaştırın. Sonra Windows Güvenliği'nde *İzin ver* deyin ve [microsoft.com/wdsi/filesubmission](https://www.microsoft.com/en-us/wdsi/filesubmission) adresinde bildirin (*Incorrectly detected*). |
 | macOS: "uygulama hasarlı" | `xattr -cr /Applications/SteamIdleAutomation.app` |
 
 ## Günlükler
