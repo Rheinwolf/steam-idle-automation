@@ -234,6 +234,7 @@ The program speaks **MCP** (Model Context Protocol), the open standard that Clau
 | 1.1.6 | Every release also gets its package; old releases recorded as deployments | ✅ |
 | 1.1.7 | Every JSON file readable and sorted A–Z / 0–∞, new entries filed in place | ✅ |
 | 1.1.8 | Native Windows ARM64 downloads for both programs (Steam worker stays x64) | ✅ |
+| 1.1.9 | Cache the whole Steam catalog (update / rebuild) and a cache folder of its own | ✅ |
 
 ## For developers
 

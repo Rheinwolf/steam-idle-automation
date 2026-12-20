@@ -52,6 +52,8 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `achievements_natural` | wył. | częste najpierw |
 | `ach_count_library` | wł. | liczyć wszystkie osiągnięcia biblioteki |
 | `ach_count_steam` | wł. | liczyć jak profil Steam (1.0.9) |
+| `catalog_cache` | wył. | zapisuje odpowiedzi dla każdej aplikacji na Steam, nie tylko z twojej biblioteki (1.1.9) |
+| `cache_dir` | puste | własny folder na wszystkie cache; puste = `<folder danych>\cache` (1.1.9) |
 | `achievements_order` | `progress` | kolejność |
 
 ## Free Packages

@@ -52,6 +52,8 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `achievements_natural` | off | common ones first |
 | `ach_count_library` | on | count every achievement of the library |
 | `ach_count_steam` | on | count like the Steam profile (1.0.9) |
+| `catalog_cache` | off | cache answers for every app on Steam, not only your library (1.1.9) |
+| `cache_dir` | empty | own folder for all caches; empty = `<data folder>\cache` (1.1.9) |
 | `achievements_order` | `progress` | order |
 
 ## Free Packages

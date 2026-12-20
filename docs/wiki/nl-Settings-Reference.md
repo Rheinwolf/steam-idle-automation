@@ -52,6 +52,8 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `achievements_natural` | uit | veelvoorkomende eerst |
 | `ach_count_library` | aan | elke prestatie van de bibliotheek tellen |
 | `ach_count_steam` | aan | tellen zoals het Steam-profiel (1.0.9) |
+| `catalog_cache` | uit | antwoorden cachen voor elke app op Steam, niet alleen je bibliotheek (1.1.9) |
+| `cache_dir` | leeg | eigen map voor alle caches; leeg = `<gegevensmap>\cache` (1.1.9) |
 | `achievements_order` | `progress` | volgorde |
 
 ## Free Packages

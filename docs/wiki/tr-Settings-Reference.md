@@ -52,6 +52,8 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `achievements_natural` | kapalı | önce yaygın olanlar |
 | `ach_count_library` | açık | kütüphanedeki tüm başarımları say |
 | `ach_count_steam` | açık | Steam profili gibi say (1.0.9) |
+| `catalog_cache` | kapalı | yalnızca kütüphanen için değil, Steam'deki her uygulama için yanıtları önbelleğe alır (1.1.9) |
+| `cache_dir` | boş | tüm önbellekler için ayrı klasör; boş = `<veri klasörü>\cache` (1.1.9) |
 | `achievements_order` | `progress` | sıra |
 
 ## Free Packages

@@ -13,6 +13,7 @@ import 'package:crypto/crypto.dart' as crypto;
 
 import 'storage.dart';
 import 'safe_store.dart';
+import 'cache_dir.dart';
 
 typedef JsonGet = Future<Object?> Function(Uri url);
 
@@ -325,7 +326,7 @@ class CollectionsTidy {
   static Future<Map<int, String>> mainTags(List<int> appids, String dataDir, String language,
       {JsonGet? get, Future<void> Function()? pause, double? now}) async {
     final t = now ?? DateTime.now().millisecondsSinceEpoch / 1000;
-    final path = '$dataDir$_sep$tagsCache';
+    final path = CacheDir.file(dataDir, tagsCache);
     final raw = await _readJson(path);
     final cache = raw is Map ? Map<String, dynamic>.from(raw) : <String, dynamic>{};
     final apps = cache['apps'] is Map ? cache['apps'] as Map : const {};

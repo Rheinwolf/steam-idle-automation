@@ -222,6 +222,7 @@ Le programme parle **MCP** (Model Context Protocol), le standard ouvert que comp
 | 1.1.6 | Chaque version reçoit aussi son package ; anciennes versions enregistrées comme déploiements | ✅ |
 | 1.1.7 | Chaque fichier JSON lisible et trié A–Z / 0–∞, nouvelles entrées rangées à leur place | ✅ |
 | 1.1.8 | Téléchargements Windows ARM64 natifs pour les deux programmes (le worker Steam reste x64) | ✅ |
+| 1.1.9 | Mettre en cache tout le catalogue Steam (mise à jour / reconstruction) et dossier de cache dédié | ✅ |
 
 ## Communauté
 

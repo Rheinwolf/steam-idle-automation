@@ -17,6 +17,7 @@ import 'package:steam_idle_preview/core/vdf_reader.dart';
 import 'package:steam_idle_preview/main.dart';
 import 'package:steam_idle_preview/models.dart';
 import 'package:steam_idle_preview/core/l10n.dart';
+import 'package:steam_idle_preview/core/cache_dir.dart';
 
 void main() {
   // The UI is tested in German (source language); see l10n_test.dart for English.
@@ -300,7 +301,7 @@ void main() {
         expect(cc.mode, CoverCache.modeOwned);
 
         // Seed a fake cached cover file on disk and verify stats & clearDiskCache
-        final cacheDir = await Directory('${tmp.path}${Platform.pathSeparator}cover_cache').create(recursive: true);
+        final cacheDir = await Directory('${CacheDir.of(tmp.path)}${Platform.pathSeparator}cover_cache').create(recursive: true);
         final f1 = File('${cacheDir.path}${Platform.pathSeparator}620.jpg');
         await f1.writeAsBytes(List<int>.filled(1024, 42));
 
@@ -598,7 +599,8 @@ void main() {
 
       final tmp = await Directory.systemTemp.createTemp('steam_idle_freecache_test_');
       try {
-        final cacheFile = File('${tmp.path}${Platform.pathSeparator}free_cache.json');
+        final cacheFile = File(CacheDir.file(tmp.path, 'free_cache.json'));
+        await cacheFile.parent.create(recursive: true);
         await cacheFile.writeAsString('''
 {
   "version": 1,

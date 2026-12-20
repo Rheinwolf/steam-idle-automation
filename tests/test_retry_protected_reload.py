@@ -93,8 +93,8 @@ class FreeReloadTests(unittest.TestCase):
             hist.skipped["base"] = SkippedEntry(key="base", name="DLC", appid=6, category=SKIP_CAT_BASE_GAME)
             hist.skipped["mine"] = SkippedEntry(key="mine", name="Meh", appid=7, category=SKIP_CAT_MANUAL)
             save_claimed(hist, history)
-            old = (cfg.DATA_DIR, cfg.FREE_CACHE_FILE, cfg.CLAIMED_FREE_FILE)
-            cfg.DATA_DIR, cfg.FREE_CACHE_FILE, cfg.CLAIMED_FREE_FILE = data, free_cache, history
+            old = (cfg.DATA_DIR, cfg.CACHE_DIR, cfg.FREE_CACHE_FILE, cfg.CLAIMED_FREE_FILE)
+            cfg.DATA_DIR, cfg.CACHE_DIR, cfg.FREE_CACHE_FILE, cfg.CLAIMED_FREE_FILE = data, data, free_cache, history
             try:
                 fake = SimpleNamespace(
                     _free_cache=object(), _appdetails_cache=object(), _store_userdata=object(),
@@ -107,7 +107,7 @@ class FreeReloadTests(unittest.TestCase):
                 fake._invalidate_owned_cache = lambda include_steam=True: calls.append("owned")
                 removed = app_mod.App._wipe_free_caches(fake)
             finally:
-                cfg.DATA_DIR, cfg.FREE_CACHE_FILE, cfg.CLAIMED_FREE_FILE = old
+                cfg.DATA_DIR, cfg.CACHE_DIR, cfg.FREE_CACHE_FILE, cfg.CLAIMED_FREE_FILE = old
             self.assertEqual(removed, 2)
             self.assertFalse(free_cache.exists())
             self.assertFalse(details.exists())
@@ -143,8 +143,8 @@ class FreeReloadOptionTests(unittest.TestCase):
         hist.skipped["paid"] = SkippedEntry(key="paid", name="BF6", appid=5, category=SKIP_CAT_PAID)
         hist.skipped["mine"] = SkippedEntry(key="mine", name="Meh", appid=7, category=SKIP_CAT_MANUAL)
         save_claimed(hist, history)
-        old = (cfg.DATA_DIR, cfg.FREE_CACHE_FILE, cfg.CLAIMED_FREE_FILE)
-        cfg.DATA_DIR, cfg.FREE_CACHE_FILE, cfg.CLAIMED_FREE_FILE = data, free_cache, history
+        old = (cfg.DATA_DIR, cfg.CACHE_DIR, cfg.FREE_CACHE_FILE, cfg.CLAIMED_FREE_FILE)
+        cfg.DATA_DIR, cfg.CACHE_DIR, cfg.FREE_CACHE_FILE, cfg.CLAIMED_FREE_FILE = data, data, free_cache, history
         self.addCleanup(lambda: setattr(cfg, "DATA_DIR", old[0]) or setattr(cfg, "FREE_CACHE_FILE", old[1])
                         or setattr(cfg, "CLAIMED_FREE_FILE", old[2]))
         fake = SimpleNamespace(_free_cache="keep", _appdetails_cache="keep", _store_userdata=None,

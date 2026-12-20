@@ -52,6 +52,8 @@
 | `achievements_natural` | معطّل | الشائعة أولًا |
 | `ach_count_library` | مفعّل | عدّ كل إنجازات المكتبة |
 | `ach_count_steam` | مفعّل | العدّ كما في ملف Steam (1.0.9) |
+| `catalog_cache` | معطّل | تخزين النتائج مؤقتًا لكل تطبيق على Steam، لا لمكتبتك فقط (1.1.9) |
+| `cache_dir` | فارغ | مجلد خاص لكل الذاكرات المؤقتة؛ فارغ = `<مجلد البيانات>\cache` (1.1.9) |
 | `achievements_order` | `progress` | الترتيب |
 
 ## Free Packages

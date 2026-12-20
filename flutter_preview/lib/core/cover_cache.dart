@@ -6,6 +6,7 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 
 import 'debug_log.dart';
+import 'cache_dir.dart';
 
 class CoverCacheStats {
   const CoverCacheStats({
@@ -67,7 +68,7 @@ class CoverCache {
   void configure({required String dataDir, required String mode}) {
     final normalized = (mode == modeOff || mode == modeOwned || mode == modeAll) ? mode : modeOwned;
     final newDirPath = dataDir.isNotEmpty
-        ? '$dataDir${Platform.pathSeparator}cover_cache'
+        ? '${CacheDir.of(dataDir)}${Platform.pathSeparator}cover_cache'
         : '${Directory.systemTemp.path}${Platform.pathSeparator}steam_idle_v2_covers';
     final changedDir = _cacheDir?.path != newDirPath;
     _mode = normalized;

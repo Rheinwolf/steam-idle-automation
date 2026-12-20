@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:steam_idle_preview/core/collections_tidy.dart';
+import 'package:steam_idle_preview/core/cache_dir.dart';
 
 const acc = 12345678;
 
@@ -112,7 +113,7 @@ void main() {
       expect(calls, n);
       final tmp2 = await Directory.systemTemp.createTemp('tags2');
       expect(await CollectionsTidy.mainTags([10], tmp2.path, 'english', get: (u) async => throw const SocketException('x')), isEmpty);
-      final cache = jsonDecode(await File('${tmp2.path}${Platform.pathSeparator}${CollectionsTidy.tagsCache}').readAsString()) as Map;
+      final cache = jsonDecode(await File(CacheDir.file(tmp2.path, CollectionsTidy.tagsCache)).readAsString()) as Map;
       expect(cache['apps'], isEmpty);
       await tmp2.delete(recursive: true);
     } finally {

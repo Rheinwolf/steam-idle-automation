@@ -52,6 +52,8 @@
 | `achievements_natural` | 關 | 常見的優先 |
 | `ach_count_library` | 開 | 統計收藏庫中所有成就 |
 | `ach_count_steam` | 開 | 依 Steam 個人檔案統計 (1.0.9) |
+| `catalog_cache` | 關 | 為 Steam 上的每個應用程式快取結果，而不只你的收藏庫 (1.1.9) |
+| `cache_dir` | 空白 | 所有快取的獨立資料夾；空白 = `<資料資料夾>\cache` (1.1.9) |
 | `achievements_order` | `progress` | 順序 |
 
 ## Free Packages

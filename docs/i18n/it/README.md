@@ -222,6 +222,7 @@ Il programma parla **MCP** (Model Context Protocol), lo standard aperto che capi
 | 1.1.6 | Ogni rilascio riceve anche il suo pacchetto; vecchi rilasci registrati come deployment | ✅ |
 | 1.1.7 | Ogni file JSON leggibile e ordinato A–Z / 0–∞, nuove voci inserite al loro posto | ✅ |
 | 1.1.8 | Download nativi Windows ARM64 per entrambi i programmi (il worker Steam resta x64) | ✅ |
+| 1.1.9 | Mettere in cache l'intero catalogo Steam (aggiorna / ricostruisci) e cartella cache propria | ✅ |
 
 ## Comunità
 
