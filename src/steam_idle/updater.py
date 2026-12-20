@@ -88,9 +88,17 @@ class ReleaseInfo:
         """Returns ``(name, url)`` of this edition's file, ``kind`` = ``"Setup"`` or ``"Portable"``.
 
         The native Windows ARM64 build (``…-windows-arm64-…``) only updates to
-        ARM64 files, every other build never picks them (v3.6.1).
+        ARM64 files, every other build never picks them (v3.6.1). Since v3.6.7
+        ``"Setup"`` is the one ``…-Windows-Setup.exe`` (both programs, both
+        architectures); the program's own Setup is only used without it.
         """
         want_arm = is_windows_arm64_build() if arm64 is None else arm64
+        if kind == "Setup":
+            # v3.6.7: ONE Windows Setup for both programs and both architectures
+            # (it picks x64/ARM64 itself and pre-selects the installed programs).
+            for name, url in self.assets.items():
+                if name.lower().endswith("-windows-setup.exe"):
+                    return name, url
         for name, url in self.assets.items():
             low = name.lower()
             if EDITION_TAG.lower() in low and f"-{kind}".lower() in low:

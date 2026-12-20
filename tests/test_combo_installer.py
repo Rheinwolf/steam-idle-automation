@@ -64,15 +64,20 @@ class ComboInstallerTest(unittest.TestCase):
     def test_sub_setup_names_match_release_assets(self):
         self.assertIn("-Python-Tkinter-Setup.exe", self.combo)
         self.assertIn("-Flutter-Dart-Setup.exe", self.combo)
-        self.assertIn("OutputBaseFilename=SteamIdleAutomation-v{#AppVersion}-Combo-Setup", self.combo)
+        self.assertIn("-Python-Tkinter-windows-arm64-Setup.exe", self.combo)
+        self.assertIn("-Flutter-Dart-windows-arm64-Setup.exe", self.combo)
+        self.assertIn("OutputBaseFilename={#Base}-Windows-Setup", self.combo)
 
     def test_combo_installs_nothing_itself(self):
         self.assertIn("CreateAppDir=no", self.combo)
         self.assertIn("Uninstallable=no", self.combo)
 
     def test_sub_setups_accept_install_mode_on_command_line(self):
-        for iss in (self.py, self.fl, self.combo):
+        for iss in (self.py, self.fl):
             self.assertIn("PrivilegesRequiredOverridesAllowed=dialog commandline", iss)
+        # v3.6.7: no install-mode or language question before the Setup window
+        self.assertIn("PrivilegesRequiredOverridesAllowed=commandline", self.combo)
+        self.assertIn("ShowLanguageDialog=no", self.combo)
 
     def test_single_setups_are_updaters_too(self):
         for iss in (self.py, self.fl):
@@ -85,7 +90,7 @@ class ComboInstallerTest(unittest.TestCase):
             self.assertIn(page, mode)
 
     def test_updaters_do_not_pick_the_combo_setup(self):
-        name = "SteamIdleAutomation-v9.9.9-Combo-Setup.exe".lower()
+        name = "SteamIdleAutomation-v9.9.9-Windows-Setup.exe".lower()
         self.assertNotIn("python-tkinter", name)
         self.assertNotIn("flutter-dart", name)
 
@@ -153,3 +158,41 @@ class SetupSmartsTest(unittest.TestCase):
         for iss in (self.py, self.fl):
             self.assertIn('#define DesignFileHook "; AfterInstall: DesignFileCopied"', iss)
             self.assertIn("{#DesignFileHook}", iss)
+
+
+class WindowsSetupTest(unittest.TestCase):
+    """v3.6.7: one Windows Setup for both programs and both architectures,
+    with the animated Setup window (installer_ui/) and the classic wizard as
+    fallback."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.combo = (PACK / "installer_combo.iss").read_text(encoding="utf-8")
+        cls.ui = (ROOT / "installer_ui" / "lib" / "backend_io.dart").read_text(encoding="utf-8")
+
+    def test_picks_the_architecture_itself(self):
+        self.assertIn("ArchitecturesAllowed=x64compatible or arm64", self.combo)
+        self.assertIn("if IsArm64 then", self.combo)
+        for name in ("python-x64-setup.exe", "flutter-x64-setup.exe",
+                     "python-arm64-setup.exe", "flutter-arm64-setup.exe"):
+            self.assertIn(name, self.combo)
+
+    def test_setup_window_knows_the_same_programs(self):
+        self.assertIn(f"pythonAppId = '{define(self.combo, 'PyAppId')}'", self.ui)
+        self.assertIn(f"flutterAppId = '{define(self.combo, 'FlutterAppId')}'", self.ui)
+        self.assertIn("'python-setup.exe'", self.ui)
+        self.assertIn("'flutter-setup.exe'", self.ui)
+        self.assertIn("python-setup.exe", self.combo)
+        self.assertIn("flutter-setup.exe", self.combo)
+
+    def test_classic_wizard_stays_as_fallback(self):
+        # silent runs never start the window; a window that fails falls back
+        self.assertIn("if not WizardSilent then", self.combo)
+        self.assertIn("Result := (Code = UiDone) or (Code = UiCancelled);", self.combo)
+        self.assertIn("UiCancelled = 10;", self.combo)
+        self.assertIn("quit(10)", (ROOT / "installer_ui" / "lib" / "app.dart").read_text(encoding="utf-8"))
+
+    def test_window_files_are_not_installed(self):
+        for line in self.combo.splitlines():
+            if line.startswith("Source:"):
+                self.assertIn("dontcopy", line)

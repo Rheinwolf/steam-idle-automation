@@ -88,6 +88,18 @@ class UpdaterTests(unittest.TestCase):
             "SteamIdleAutomation-v3.6.0-Python-Tkinter-Setup.exe": "https://x/old"})
         self.assertIsNone(old.asset_for("Setup", arm64=True))
 
+    def test_one_windows_setup_for_both_programs(self):
+        """v3.6.7: the release carries ONE Windows Setup (x64 + ARM64, both
+        programs); every build updates with it. The single files are in a ZIP."""
+        info = updater.ReleaseInfo(version="3.6.7", page_url="", assets={
+            "SteamIdleAutomation-v3.6.7-Windows-Setup.exe": "https://x/win",
+            "SteamIdleAutomation-v3.6.7-All-Files.zip": "https://x/all",
+            "SteamIdleAutomation-v3.6.7-Python-Tkinter-windows-x64-Update.zip": "https://x/upd",
+        })
+        for arm in (False, True):
+            self.assertEqual(info.asset_for("Setup", arm64=arm), ("SteamIdleAutomation-v3.6.7-Windows-Setup.exe", "https://x/win"))
+        self.assertIsNone(info.asset_for("Portable", arm64=False))
+
     def test_check_for_update(self):
         opener = lambda req, timeout: _Resp(json.dumps(RELEASE).encode())  # noqa: E731
         self.assertIsNotNone(updater.check_for_update("2.8.0", opener=opener))

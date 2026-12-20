@@ -248,6 +248,13 @@ class UpdateInfo {
   /// ARM64 files, every other build never picks them (v3.6.1).
   (String, String)? assetFor(String kind, {bool? arm64}) {
     final wantArm = arm64 ?? isWindowsArm64Build;
+    if (kind == 'Setup') {
+      // v3.6.7: ONE Windows Setup for both programs and both architectures
+      // (it picks x64/ARM64 itself and pre-selects the installed programs).
+      for (final e in assets.entries) {
+        if (e.key.toLowerCase().endsWith('-windows-setup.exe')) return (e.key, e.value);
+      }
+    }
     for (final e in assets.entries) {
       final n = e.key.toLowerCase();
       if (n.contains(AppUpdater.editionTag.toLowerCase()) && n.contains('-${kind.toLowerCase()}')) {
