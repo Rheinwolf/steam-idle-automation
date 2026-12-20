@@ -259,6 +259,7 @@ Future<PfScanProgress> pfScan(
     cache.save();
     onProgress?.call(prog);
   }
+  final saveEvery = pages.length < 2000 ? 10 : 50; // v3.6.2: whole catalog -> big file, write less often
   for (final appid in pages) {
     if (stop()) break;
     String? status;
@@ -274,7 +275,7 @@ Future<PfScanProgress> pfScan(
     if (status != null) {
       cache.put(appid, status);
       prog.checked++;
-      if (prog.checked % 10 == 0) cache.save();
+      if (prog.checked % saveEvery == 0) cache.save();
     }
     onProgress?.call(prog);
     await wait(pageDelay);

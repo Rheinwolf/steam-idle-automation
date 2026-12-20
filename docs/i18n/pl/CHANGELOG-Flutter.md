@@ -4,6 +4,15 @@
 
 Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [3.6.2] – 2026-12-20
+
+### Dodano – Pamięć podręczna całego katalogu Steam, cache we własnym folderze
+- **Cały katalog Steam (opcjonalnie, domyślnie wyłączone):** *Ustawienia → Zapisuj w cache cały katalog Steam* pobiera listę aplikacji i liczbę osiągnięć **każdej aplikacji na Steam** (klucz Web API + SteamID64) i wykonuje sprawdzenie profilu Steam („Steam is learning about this game”) dla każdej gry z osiągnięciami – najpierw twoje gry. Nowa gra jest wtedy znana już w chwili, gdy się pojawi. Zapisane, posortowane od 0 do ∞, w `steam_catalog.json`.
+- **Aktualizacja lub odbudowa:** *Aktualizuj katalog* pyta tylko o nowe i zmienione aplikacje (także automatycznie raz dziennie); *Odbuduj katalog …* po pytaniu usuwa `steam_catalog.json` i `profile_features_cache.json` i zaczyna od zera. Pierwsze pełne sprawdzenie profilu trwa około dwóch dni w tle (jedna strona sklepu co 2,5 sekundy), potem dochodzą tylko nowe gry.
+- **Free Packages** korzysta z liczby osiągnięć z katalogu i nie pyta już o nią Steam.
+- **Folder cache:** wszystkie pamięci podręczne są teraz we własnym folderze, oddzielone od ustawień i postępu – domyślnie `<folder danych>\cache`, w ustawieniach można wybrać dowolny inny. Istniejące pliki cache są tam przenoszone raz, nic nie jest nadpisywane ani pobierane ponownie; aktualizacje nigdy ich nie ruszają. Oba programy używają tego samego folderu (klucz `cache_dir` w `config.json`).
+- **Testy:** +6 Python (`tests/test_catalog.py`), +4 Flutter (`test/catalog_test.dart`)
+
 ## [3.6.1] – 2026-12-20
 
 ### Dodano – Natywne pobrania Windows ARM64

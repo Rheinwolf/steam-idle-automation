@@ -1,6 +1,7 @@
 // GENERATED from the German UI texts (keys) – keep keys identical to the tr('…') calls.
 // ignore_for_file: lines_longer_than_80_chars
 
+import 'catalog.dart' show kCacheDirHintDe, kCatalogHintDe, kCatalogRebuildConfirmDe;
 import 'profile_features.dart' show kAchCountExplainDe, kPfRestartConfirmDe, kPfScanHintDe;
 
 /// English UI texts, keyed by the German original.
@@ -986,4 +987,29 @@ const Map<String, String> enTexts = {
   'Minimieren-Knopf versteckt auch neben der Uhr': 'Minimize button also hides next to the clock',
   'Fensterposition merken (Monitor, Größe, maximiert/Vollbild)': 'Remember window position (monitor, size, maximized/fullscreen)',
   'Wie ein Laden, der nur das Rollgitter runterlässt: Mit „Neben der Uhr weiterlaufen“ versteckt das X nur das Fenster – das Idlen läuft weiter, und unten rechts im Infobereich der Taskleiste sitzt ein kleines Symbol (evtl. hinter dem ^-Pfeil). Klick darauf = Menü mit kleiner Übersicht, Fenster öffnen, Start/Stopp und Beenden. F11 schaltet Vollbild an/aus. Mit „Fensterposition merken“ öffnet sich die App auf demselben Monitor, an derselben Stelle und in derselben Größe, maximiert oder im Vollbild wie beim letzten Mal; fehlt der Monitor, erscheint sie stattdessen auf deinem Hauptmonitor.': 'Like a shop that only pulls down the shutter: with "Keep running next to the clock" the X only hides the window – idling carries on and a small icon sits in the notification area at the bottom right of the taskbar (maybe behind the ^ arrow). A click on it = menu with a small overview, Open window, Start/Stop and Quit. F11 switches fullscreen on/off. With "Remember window position" the app opens on the same monitor, at the same spot and size, maximized or fullscreen like last time; if that monitor is gone it appears on your main monitor instead.',
+  'Ganzen Steam-Katalog cachen (alle Apps auf Steam, nicht nur meine Bibliothek)': 'Cache the whole Steam catalog (every app on Steam, not only my library)',
+  'Katalog aktualisieren': 'Update catalog',
+  'Katalog neu erstellen …': 'Rebuild catalog …',
+  'Steam-Katalog neu erstellen?': 'Rebuild the Steam catalog?',
+  'Neu erstellen': 'Rebuild',
+  'Der Steam-Katalog braucht deinen Steam-Web-API-Key und deine SteamID64 (Einstellungen → Konto).': 'The Steam catalog needs your Steam Web API key and SteamID64 (Settings → Account).',
+  'Steam-Katalog und Profil-Cache gelöscht – alles wird neu aufgebaut.': 'Steam catalog and profile cache deleted – rebuilding everything.',
+  'Steam-Katalog: lade neue und geänderte Apps …': 'Steam catalog: loading new and changed apps …',
+  'Steam-Katalog: Steam nicht erreichbar – beim nächsten Mal geht es dort weiter, wo es aufgehört hat.': 'Steam catalog: Steam could not be reached – it goes on where it stopped next time.',
+  'Steam-Katalog fertig: {0} Apps, {1} mit Achievements ({2} neu oder geändert).': 'Steam catalog ready: {0} apps, {1} with achievements ({2} new or changed).',
+  'Aus – nur die Spiele deiner Bibliothek werden geprüft und gecacht.': 'Off – only the games of your library are checked and cached.',
+  'Lade die App-Liste von Steam: bisher {0} Apps …': 'Loading the app list from Steam: {0} apps so far …',
+  'Zähle Achievements: {0} von {1} Apps (noch etwa {2} Min.) …': 'Counting achievements: {0} of {1} apps (about {2} min left) …',
+  'Noch nicht geladen – „Katalog aktualisieren“ drücken.': 'Not loaded yet – press "Update catalog".',
+  'Katalog: {0} Apps, {1} mit Achievements · die Profil-Prüfung ist aus (oben „Steam-Profil“ einschalten).': 'Catalog: {0} apps, {1} with achievements · the profile check is off (turn on "Steam profile" above).',
+  '{0} Std.': '{0} h',
+  'Katalog: {0} Apps, {1} mit Achievements · Profil-Prüfung {2} von {1} erledigt ({3} „Steam lernt dieses Spiel noch kennen“) · noch etwa {4}': 'Catalog: {0} apps, {1} with achievements · profile check {2} of {1} done ({3} "Steam is learning about this game") · about {4} left',
+  'Cache-Ordner ist jetzt {0} ({1} Cache-Datei(en) verschoben).': 'Cache folder set to {0} ({1} cache file(s) moved).',
+  'Cache-Ordner': 'Cache folder',
+  'Standard': 'Default',
+  'Öffnen': 'Open',
+  'Aktiv: {0}': 'Active: {0}',
+  kCatalogHintDe: 'What this does: instead of looking up every new game when it arrives, the app learns the answers for ALL apps on Steam once – like taking stock of the whole supermarket instead of asking for the price of 30 new tins every day. Your own games always come first. The app list and the achievement counts (also used by Free Packages) take about half an hour; the profile check reads one store page every 2.5 seconds, so the very first full run takes about two days in the background – after that only new games are added. "Update catalog" asks only for new and changed apps (also automatically once a day), "Rebuild catalog" deletes the files and starts from zero. Everything is saved, sorted 0 to ∞, in your cache folder: {0}. App updates never touch these files.',
+  kCatalogRebuildConfirmDe: 'This deletes steam_catalog.json and profile_features_cache.json completely and loads everything from Steam again.\n\nThe app list and achievement counts take about half an hour, the profile check of every game with achievements runs for about two days in the background (your own games first).\n\n"Update catalog" is usually enough: it only asks for new and changed apps.\n\nRebuild now?',
+  kCacheDirHintDe: 'All caches (Free Packages, profile check, Steam catalog, prices, tags, covers …) live here, apart from your settings and progress. Default: the "cache" folder inside the data folder. When you pick another folder, the files move there – nothing is loaded again. Caches can always be rebuilt from Steam; updates never touch them.',
 };

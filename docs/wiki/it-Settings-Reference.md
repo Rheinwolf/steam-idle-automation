@@ -52,6 +52,8 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `achievements_natural` | no | i comuni prima |
 | `ach_count_library` | attivo | contare tutti gli obiettivi della libreria |
 | `ach_count_steam` | attivo | contare come il profilo Steam (3.5.2) |
+| `catalog_cache` | disattivato | mette in cache le risposte per ogni app di Steam, non solo la tua libreria (3.6.2) |
+| `cache_dir` | vuoto | cartella propria per tutte le cache; vuoto = `<cartella dati>\cache` (3.6.2) |
 | `achievements_order` | `progress` | ordine |
 
 ## Free Packages

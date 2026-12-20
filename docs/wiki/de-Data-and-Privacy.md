@@ -12,6 +12,7 @@ Standardmäßig in **`Dokumente/Steam Idle Automation`** – gemeinsam für beid
 | `done.json` / `achievements_done.json` | fertige Spiele (damit du stoppen und weitermachen kannst) |
 | `claimed_free.json` | geholte und übersprungene Gratis-Pakete, Aktivierungszähler |
 | `free_cache.json`, `appdetails_cache.json`, `license_kinds_cache.json`, `store_tags_cache.json`, `prices_cache.json` | Zwischenspeicher von Steam-Store-Daten; `free_cache.json` und `appdetails_cache.json` werden lesbar gespeichert, ein Eintrag pro Zeile (3.3.8) |
+| `steam_catalog.json` (3.6.2) | alle Caches, in einem eigenen Ordner (Standard `<Datenordner>\cache`, in den Einstellungen änderbar); neu in 3.6.2: `steam_catalog.json` = jede App auf Steam mit ihrer Achievement-Zahl |
 | `eta_stats.json` | was die Zeitschätzung gelernt hat |
 | `window_python.json`, `window_flutter.json` | wo das Fenster zuletzt war (Monitor, Position, Größe, maximiert/Vollbild) |
 | `first_seen.json` | wann ein Spiel zuerst auftauchte (Rückerstattungs-Schutz) |

@@ -12,6 +12,7 @@
 | `done.json` / `achievements_done.json` | 完了したゲーム（停止して続きから再開するため） |
 | `claimed_free.json` | 受け取った/飛ばした無料パッケージ、アクティベーションカウンター |
 | `free_cache.json`、`appdetails_cache.json`、`license_kinds_cache.json`、`store_tags_cache.json`、`prices_cache.json` | Steam ストアデータのキャッシュ。`free_cache.json` と `appdetails_cache.json` は 1 行に 1 件の読みやすい形式で保存(3.3.8) |
+| `steam_catalog.json` (3.6.2) | すべてのキャッシュ（専用フォルダー、既定 `<データフォルダー>\cache`、設定で変更可）。3.6.2 で追加: `steam_catalog.json` = Steam の全アプリとその実績数 |
 | `eta_stats.json` | 時間推定が学習した内容 |
 | `window_python.json`, `window_flutter.json` | 前回のウィンドウの場所（モニター、位置、サイズ、最大化/全画面） |
 | `first_seen.json` | ゲームが初めて現れた日時（返金保護） |

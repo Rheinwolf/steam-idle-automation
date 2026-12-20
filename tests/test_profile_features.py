@@ -240,7 +240,7 @@ class StartOver(unittest.TestCase):
             with tempfile.TemporaryDirectory() as tmp:
                 cfg.set_data_dir(Path(tmp))
                 save_settings(Settings(debug_log_level="off", steam_path="__nonexistent__"), cfg.CONFIG_FILE)
-                cache_file = Path(tmp) / "profile_features_cache.json"
+                cache_file = cfg.CACHE_DIR / "profile_features_cache.json"   # v3.6.2: own cache folder
                 old = pf.ProfileFeaturesCache(cache_file)
                 old.put(1, pf.FULL)
                 old.put(2, pf.LIMITED)

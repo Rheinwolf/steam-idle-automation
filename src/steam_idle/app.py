@@ -78,7 +78,7 @@ from .scheduler import (MODE_ACHIEVEMENTS, MODE_IDLE, SKIP_DONE, SKIP_EXCLUDED, 
 from .steam_login import capture_steam_login, clear_login_profile, refresh_steam_cookies_headless
 from .steamworks import SteamworksError, find_dll
 from .virtual_table import VirtualTable
-from . import ai_server, autostart, tray, tray_panel, window_memory, card_farming, profile_features, collections_tidy, dialog_place, free_watch, play_detect, key_redeem, license_cleanup, mcp_setup, price_target, purchase_result, qrcodegen, refund_guard, remote_server, remote_tls, savegames, stats_dashboard, storage, updater, wishlist
+from . import ai_server, autostart, catalog, tray, tray_panel, window_memory, card_farming, profile_features, collections_tidy, dialog_place, free_watch, play_detect, key_redeem, license_cleanup, mcp_setup, price_target, purchase_result, qrcodegen, refund_guard, remote_server, remote_tls, savegames, stats_dashboard, storage, updater, wishlist
 
 # Emergency brake for silent session renewals inside the Free Packages pipeline
 RENEW_BRAKE_MAX = 3
@@ -433,6 +433,9 @@ class App:
         migrated = cfg.ensure_data_dir()
         self.storage_mode, self.custom_data_dir = cfg.load_storage_choice()
         self.settings = load_settings()
+        # v3.6.2: caches in a folder of their own; old ones in the data folder move there once
+        cfg.set_cache_dir(self.settings.cache_dir)
+        moved_caches = cfg.move_cache_files(cfg.CACHE_DIR, [cfg.DATA_DIR, cfg.default_cache_dir()])
         self._dlog = get_logger()
         self._show_debug_in_window_flag = False
         self._sync_log_secrets()
@@ -484,6 +487,13 @@ class App:
         self._profile_scan_stop = False
         self._profile_scan_gen = 0             # v3.5.6: bumped by "start over", old scans are ignored
         self._profile_status_var: Optional[tk.StringVar] = None
+        self._profile_scan_again = False       # v3.6.2: the catalog grew while a scan ran
+        self._catalog: Optional[catalog.SteamCatalog] = None   # v3.6.2: whole Steam catalog
+        self._catalog_prog: Optional[catalog.CatalogProgress] = None
+        self._catalog_running = False
+        self._catalog_stop = False
+        self._catalog_gen = 0
+        self._catalog_status_var: Optional[tk.StringVar] = None
         self._library_gen = 0
         self._pending_load_callbacks: list[tuple] = []
         self._next_auto_refresh_at = 0.0
@@ -544,6 +554,9 @@ class App:
         self._dlog.add_listener(self._on_dlog_entry)
         if migrated:
             self._append(self.t("storage_migrated", path=str(cfg.DATA_DIR), files=", ".join(migrated)))
+        if moved_caches:
+            self._append(self.t("cache_dir_moved", path=str(cfg.CACHE_DIR), files=", ".join(moved_caches)))
+        self.root.after(5000, self._maybe_start_catalog)   # v3.6.2: also without a loaded library
         self.root.protocol("WM_DELETE_WINDOW", self.on_window_close)
         self._window_init()
         self._tray_sync()
@@ -1203,6 +1216,17 @@ class App:
         ttk.Label(source, textvariable=self.vars["storage_preview"], style="Muted.TLabel"
                   ).grid(row=3, column=1, columnspan=2, sticky="w", pady=(0, 2))
         self._update_storage_preview()
+        # v3.6.2: caches in a folder of their own (default <data folder>\cache, or any folder)
+        cache_row = ttk.Frame(source)
+        self.vars["cache_dir"] = tk.StringVar(value=str(cfg.CACHE_DIR))
+        ttk.Entry(cache_row, textvariable=self.vars["cache_dir"], width=48, state="readonly").pack(side="left")
+        ttk.Button(cache_row, text=t("storage_browse"), command=self.on_browse_cache_dir).pack(side="left", padx=(6, 0))
+        ttk.Button(cache_row, text=t("cache_dir_default_btn"), command=lambda: self._set_cache_dir("")
+                   ).pack(side="left", padx=(6, 0))
+        ttk.Button(cache_row, text=t("storage_open"), command=self.on_open_cache_dir).pack(side="left", padx=(6, 0))
+        field(source, 5, "cache_dir", cache_row)
+        ttk.Label(source, text=t("cache_dir_hint"), style="Muted.TLabel", wraplength=760, justify="left"
+                  ).grid(row=6, column=1, columnspan=2, sticky="w", pady=(0, 2))
         self._steam_library_labels = {mode: t("steam_library_" + mode) for mode in ("auto", "steamclient")}
         self.vars["steam_library"] = tk.StringVar(
             value=self._steam_library_labels.get(s.steam_library, self._steam_library_labels["auto"]))
@@ -1364,6 +1388,23 @@ class App:
         scan_row.grid(row=19, column=0, columnspan=3, sticky="w", pady=(6, 2))
         ttk.Label(extras, text=t("ach_scan_hint"), style="Muted.TLabel",
                   wraplength=820, justify="left").grid(row=20, column=0, columnspan=3, sticky="w", pady=(0, 2))
+        # v3.6.2: the same answers for EVERY app on Steam (steam_catalog.json), update or rebuild
+        cat_row = ttk.Frame(extras)
+        self.vars["catalog_cache"] = tk.BooleanVar(value=s.catalog_cache)
+        ttk.Checkbutton(cat_row, text=t("catalog_cache"), variable=self.vars["catalog_cache"],
+                        command=self._on_catalog_toggle).pack(side="left")
+        self.btn_catalog_update = ttk.Button(cat_row, text=t("catalog_update_btn"),
+                                             command=lambda: self.on_catalog_update(rebuild=False))
+        self.btn_catalog_update.pack(side="left", padx=(12, 0))
+        self.btn_catalog_rebuild = ttk.Button(cat_row, text=t("catalog_rebuild_btn"),
+                                              command=lambda: self.on_catalog_update(rebuild=True))
+        self.btn_catalog_rebuild.pack(side="left", padx=(8, 0))
+        cat_row.grid(row=21, column=0, columnspan=3, sticky="w", pady=(8, 2))
+        self._catalog_status_var = tk.StringVar(value=self._catalog_status_text())
+        ttk.Label(extras, textvariable=self._catalog_status_var, wraplength=820, justify="left"
+                  ).grid(row=22, column=0, columnspan=3, sticky="w", pady=(2, 2))
+        ttk.Label(extras, text=t("catalog_hint", folder=str(cfg.CACHE_DIR)), style="Muted.TLabel",
+                  wraplength=820, justify="left").grid(row=23, column=0, columnspan=3, sticky="w", pady=(0, 2))
 
         # Group 4: Free Packages – Steam web session (Mini-Browser one-click login + optional manual fields)
         sess_grp = group(4, "free_group_session")
@@ -4000,6 +4041,62 @@ class App:
         except OSError:
             pass
 
+    def on_browse_cache_dir(self) -> None:
+        chosen = filedialog.askdirectory(parent=self.root, initialdir=str(cfg.CACHE_DIR), title=self.t("cache_dir"))
+        if chosen:
+            self._set_cache_dir(chosen)
+
+    def on_open_cache_dir(self) -> None:
+        target = cfg.CACHE_DIR
+        try:
+            target.mkdir(parents=True, exist_ok=True)
+            if sys.platform == "win32":
+                os.startfile(str(target))  # type: ignore[attr-defined]
+            elif sys.platform == "darwin":
+                subprocess.Popen(["open", str(target)])
+            else:
+                subprocess.Popen(["xdg-open", str(target)])
+        except OSError:
+            pass
+
+    def _set_cache_dir(self, custom: str) -> None:
+        """v3.6.2: move every cache file to the new folder and read them from there from now on."""
+        custom = (custom or "").strip()
+        if cfg.resolve_cache_dir(custom) == cfg.CACHE_DIR and custom == self.settings.cache_dir:
+            return
+        old = cfg.CACHE_DIR
+        # running scans keep their objects but must not write to the old folder any more
+        self._catalog_gen += 1
+        if self._catalog is not None:
+            self._catalog.detach()
+        self._catalog = None
+        self._profile_scan_gen += 1
+        if self._profile_cache is not None:
+            self._profile_cache.detach()
+        self._profile_cache = None
+        try:
+            save_free_cache(self._free_cache, cfg.FREE_CACHE_FILE)   # newest state first, then move
+        except OSError:
+            pass
+        cfg.set_cache_dir(custom)
+        moved = cfg.move_cache_files(cfg.CACHE_DIR, [old])
+        self.settings.cache_dir = custom
+        self._save_settings(self.settings)
+        if "cache_dir" in self.vars:
+            self.vars["cache_dir"].set(str(cfg.CACHE_DIR))
+        self._free_cache = load_free_cache(cfg.FREE_CACHE_FILE)
+        self._appdetails_cache = None
+        self._profile_cache = profile_features.ProfileFeaturesCache(cfg.CACHE_DIR / "profile_features_cache.json")
+        self._profile_statuses = self._profile_cache.statuses()
+        self._append(self.t("cache_dir_changed", path=str(cfg.CACHE_DIR), n=len(moved)))
+        if self.settings.catalog_cache:
+            self._ensure_catalog()
+        if not self._profile_scan_running:
+            self._start_profile_scan()
+        if not self._catalog_running:
+            self._maybe_start_catalog()
+        self._refresh_profile_status()
+
     def _apply_storage_choice(self) -> None:
         new_mode = self._selected_storage_mode()
         new_custom = self.custom_data_dir if new_mode == STORAGE_CUSTOM else ""
@@ -4013,7 +4110,9 @@ class App:
             return
         cfg.migrate_data_files(new_dir, [old_dir], overwrite=False)
         cfg.save_storage_choice(new_mode, new_custom)
+        old_cache = cfg.CACHE_DIR
         cfg.set_data_dir(new_dir)
+        cfg.move_cache_files(cfg.CACHE_DIR, [old_cache, old_dir])   # v3.6.2: caches come along
         self.storage_mode, self.custom_data_dir = new_mode, new_custom
         header_extra = [f"Settings: {format_settings_summary(self.settings)}"] if self.settings.debug_log_level == LOG_ALL else []
         self._dlog.set_path(cfg.LOG_FILE, header_lines=header_extra)
@@ -4136,6 +4235,7 @@ class App:
         s.achievements_order = normalize_achievements_order(self._selected_ach_order())
         s.ach_count_library = bool(self.vars["ach_count_library"].get())
         s.ach_count_steam = bool(self.vars["ach_count_steam"].get())
+        s.catalog_cache = bool(self.vars["catalog_cache"].get())
         s.test_appid = number("test_appid", int)
         s.excluded = parse_excluded(self.vars["excluded"].get())
         s.auto_refresh_minutes = number("auto_refresh_minutes", int)
@@ -4589,13 +4689,13 @@ class App:
         free_ids = {g.appid for g in games if g.kind == "free"}
         source, country, key = s.price_source, s.price_country, s.itad_key
         goal, cap = s.price_goal, s.price_max_hours
-        data_dir = cfg.DATA_DIR
+        data_dir, cache_dir = cfg.DATA_DIR, cfg.CACHE_DIR
         if "price_status" in self.vars:
             self.vars["price_status"].set(self.t("price_loading", count=len(appids)))
 
         def work():
             own = price_target.load_own(data_dir / price_target.OWN_FILE_NAME)
-            store = price_target.refresh_prices(appids, data_dir, source=source, country=country, itad_key=key,
+            store = price_target.refresh_prices(appids, cache_dir, source=source, country=country, itad_key=key,
                                                 log=self.log, max_age=0 if force else price_target.CACHE_MAX_AGE)
             targets = price_target.compute_targets(appids, store, own, source, goal, cap)
             for appid in free_ids:
@@ -4706,7 +4806,7 @@ class App:
 
     def _stats_prices(self) -> tuple[dict[int, price_target.StorePrice], dict[int, float]]:
         data_dir = cfg.DATA_DIR
-        store = price_target.load_cache(data_dir / price_target.CACHE_FILE_NAME)
+        store = price_target.load_cache(cfg.CACHE_DIR / price_target.CACHE_FILE_NAME)
         own = price_target.load_own(data_dir / price_target.OWN_FILE_NAME)
         return store, own
 
@@ -4808,7 +4908,7 @@ class App:
 
         def work():
             try:
-                price_target.refresh_prices(appids, cfg.DATA_DIR, source=source, country=country, itad_key=key,
+                price_target.refresh_prices(appids, cfg.CACHE_DIR, source=source, country=country, itad_key=key,
                                             log=self.log)
             except Exception as exc:  # noqa: BLE001 - network errors end up in the log
                 self.log(f"[stats] prices not loaded: {exc}")
@@ -4967,9 +5067,10 @@ class App:
                 ((r.appid, r.unlocked, r.total_achievements) for r in view.rows), self._profile_statuses)
             text = t("overall_ach_steam", unlocked=self._num(counts.unlocked), total=self._num(counts.total),
                      perfect=self._num(counts.perfect))
-            scan = self._profile_scan
-            if scan is not None and scan.running and scan.total:
-                text += " " + t("overall_ach_steam_scan", done=self._num(scan.checked), total=self._num(scan.total))
+            lib = {r.appid: r.total_achievements for r in view.rows}
+            summ = profile_features.summarize(lib, self._profile_statuses)
+            if self._profile_scan_running and summ.open:
+                text += " " + t("overall_ach_steam_scan", done=self._num(summ.checked), total=self._num(summ.total))
             elif counts.unchecked:
                 text += " " + t("overall_ach_steam_approx")
             parts.append(text)
@@ -4983,12 +5084,18 @@ class App:
             return
         if self._profile_cache is None:
             self._profile_cache = profile_features.ProfileFeaturesCache(
-                cfg.DATA_DIR / "profile_features_cache.json")
+                cfg.CACHE_DIR / "profile_features_cache.json")
             self._profile_statuses = self._profile_cache.statuses()
         totals = {g.appid: g.achievements_total for g in self.games
                   if g.achievements_total is not None and g.achievements_total > 0}
         if not totals:
             return
+        if self.settings.catalog_cache and self._catalog is not None:
+            # v3.6.2: the rest of Steam after the own games (dict order = library first)
+            for appid, count in self._catalog.achievement_totals().items():
+                totals.setdefault(appid, count)
+        self._profile_scan_again = False
+        self._maybe_start_catalog()
         cache = self._profile_cache
         gen = self._profile_scan_gen
         self._profile_scan_running = True
@@ -5029,8 +5136,8 @@ class App:
 
                 def done() -> None:
                     self._profile_scan_running = False
-                    if gen != self._profile_scan_gen:
-                        self._start_profile_scan()  # "start over" was pressed while this one ran
+                    if gen != self._profile_scan_gen or self._profile_scan_again:
+                        self._start_profile_scan()  # "start over" was pressed / the catalog grew
                         return
                     self._profile_scan = prog
                     self._profile_statuses = statuses
@@ -5058,9 +5165,8 @@ class App:
         if not totals:
             return t("ach_scan_status_wait")
         summ = profile_features.summarize(totals, self._profile_statuses)
-        scan = self._profile_scan
-        if self._profile_scan_running:
-            done, total = (scan.checked, scan.total) if scan is not None and scan.total else (summ.checked, summ.total)
+        if self._profile_scan_running and summ.open:
+            done, total = summ.checked, summ.total   # v3.6.2: library only, the catalog has its own line
             minutes = max(1, round(profile_features.remaining_seconds(max(0, total - done)) / 60))
             return t("ach_scan_status_running", done=self._num(done), total=self._num(total),
                      minutes=self._num(minutes))
@@ -5076,6 +5182,171 @@ class App:
                 var.set(self._profile_status_text())
             except tk.TclError:
                 pass
+        cvar = self._catalog_status_var
+        if cvar is not None:
+            try:
+                cvar.set(self._catalog_status_text())
+            except tk.TclError:
+                pass
+
+    # -- v3.6.2: whole Steam catalog ---------------------------------------------------------
+    def _catalog_path(self) -> Path:
+        return cfg.CACHE_DIR / catalog.FILE_NAME
+
+    def _ensure_catalog(self) -> catalog.SteamCatalog:
+        if self._catalog is None:
+            self._catalog = catalog.SteamCatalog(self._catalog_path())
+            self._merge_catalog_into_free_cache()
+        return self._catalog
+
+    def _merge_catalog_into_free_cache(self) -> None:
+        """Free Packages: every achievement count the catalog knows need not be asked again."""
+        if self._catalog is not None and self.settings.catalog_cache:
+            catalog.merge_into_free_cache(self._catalog.known_counts(), self._free_cache.achievements)
+
+    def _maybe_start_catalog(self) -> None:
+        """On: load the catalog and update it once a day (or finish an interrupted run)."""
+        if not self.settings.catalog_cache or self._catalog_running:
+            return
+        cat = self._ensure_catalog()
+        if cat.is_due() and self.settings.has_web_api and str(self.settings.steam_id).strip().isdigit():
+            self._start_catalog_update()
+
+    def _on_catalog_toggle(self) -> None:
+        on = bool(self.vars["catalog_cache"].get())
+        if self.settings.catalog_cache != on:
+            self.settings.catalog_cache = on
+            self._save_settings(self.settings)
+        if on:
+            self._ensure_catalog()
+            self._merge_catalog_into_free_cache()
+            self._maybe_start_catalog()
+            self._restart_profile_scan_soft()
+        else:
+            self._catalog_stop = True
+        self._refresh_profile_status()
+
+    def _restart_profile_scan_soft(self) -> None:
+        """Take new catalog apps into the profile check without forgetting anything."""
+        if self._profile_scan_running:
+            self._profile_scan_again = True
+        else:
+            self._start_profile_scan()
+
+    def on_catalog_update(self, rebuild: bool = False) -> None:
+        """"Update" = only new/changed apps · "Rebuild" = delete catalog + profile cache, start from zero."""
+        if not (self.settings.has_web_api and str(self.settings.steam_id).strip().isdigit()):
+            messagebox.showinfo(self.t("catalog_title"), self.t("catalog_need_key"))
+            return
+        if rebuild:
+            if not messagebox.askyesno(self.t("catalog_rebuild_title"), self.t("catalog_rebuild_confirm")):
+                return
+            self._catalog_gen += 1
+            if self._catalog is not None:
+                self._catalog.detach()
+            self._catalog = None
+            removed = profile_features.delete_cache(self._catalog_path())
+            self._profile_scan_gen += 1
+            if self._profile_cache is not None:
+                self._profile_cache.detach()
+            self._profile_cache = None
+            removed += profile_features.delete_cache(cfg.CACHE_DIR / "profile_features_cache.json")
+            self._profile_statuses = {}
+            self._profile_scan = None
+            dlog_info("catalog", f"catalog + profile cache deleted by user ({removed} file(s))")
+            self._append(self.t("catalog_rebuild_log"), component="catalog")
+        if not self.settings.catalog_cache:
+            self.settings.catalog_cache = True
+            if "catalog_cache" in self.vars:
+                self.vars["catalog_cache"].set(True)
+            self._save_settings(self.settings)
+        self._ensure_catalog()
+        self._start_catalog_update()
+        if rebuild and not self._profile_scan_running:
+            self._start_profile_scan()
+        self._refresh_profile_status()
+
+    def _start_catalog_update(self) -> None:
+        if self._catalog_running:
+            return  # a rebuild while one runs: its done() starts the next one (new generation)
+        cat = self._ensure_catalog()
+        gen = self._catalog_gen
+        key, sid = self.settings.api_key, str(self.settings.steam_id)
+        self._catalog_running = True
+        self._catalog_stop = False
+        last = [0.0]
+
+        def on_progress(prog: catalog.CatalogProgress) -> None:
+            now = time.monotonic()
+            if prog.running and now - last[0] < 2.0:
+                return
+            last[0] = now
+            snap = catalog.CatalogProgress(**vars(prog))
+
+            def apply() -> None:
+                if gen == self._catalog_gen:
+                    self._catalog_prog = snap
+                    self._refresh_profile_status()
+
+            self.events.put(("call", apply))
+
+        def work() -> None:
+            try:
+                self.events.put(("call", lambda: self._append(self.t("catalog_start"), component="catalog")))
+                prog = catalog.update(cat, key, sid, on_progress=on_progress,
+                                      should_stop=lambda: self._catalog_stop or gen != self._catalog_gen)
+            except Exception as exc:  # never let the catalog break the app
+                dlog_error("catalog", f"catalog update failed: {exc}", exc_info=exc)
+                prog = catalog.CatalogProgress(phase=catalog.PHASE_DONE, error=catalog.ERR_NETWORK)
+
+            def done() -> None:
+                self._catalog_running = False
+                if gen != self._catalog_gen:
+                    self._start_catalog_update()   # "rebuild" was pressed while this one ran
+                    return
+                self._catalog_prog = prog
+                if prog.error == catalog.ERR_NO_KEY:
+                    self._append(self.t("catalog_need_key"), component="catalog")
+                elif prog.error:
+                    self._append(self.t("catalog_failed"), component="catalog")
+                else:
+                    self._append(self.t("catalog_done", apps=self._num(prog.apps),
+                                        ach=self._num(prog.with_achievements),
+                                        new=self._num(prog.new_or_changed)), component="catalog")
+                self._merge_catalog_into_free_cache()
+                if self.settings.catalog_cache:
+                    self._restart_profile_scan_soft()
+                self._refresh_profile_status()
+
+            self.events.put(("call", done))
+
+        threading.Thread(target=work, daemon=True).start()
+
+    def _catalog_status_text(self) -> str:
+        t = self.t
+        if not self.settings.catalog_cache:
+            return t("catalog_status_off")
+        if not (self.settings.has_web_api and str(self.settings.steam_id).strip().isdigit()):
+            return t("catalog_need_key")
+        prog = self._catalog_prog
+        if self._catalog_running and prog is not None and prog.phase == catalog.PHASE_LIST:
+            return t("catalog_status_list", n=self._num(prog.done))
+        if self._catalog_running and prog is not None and prog.phase == catalog.PHASE_COUNTS:
+            minutes = max(1, round(catalog.list_seconds_left(prog) / 60))
+            return t("catalog_status_counts", done=self._num(prog.done), total=self._num(prog.total),
+                     minutes=self._num(minutes))
+        cat = self._catalog
+        if cat is None or not cat.apps:
+            return t("catalog_status_empty")
+        totals = cat.achievement_totals()
+        summ = profile_features.summarize(totals, self._profile_statuses)
+        if not self.settings.ach_count_steam:
+            return t("catalog_status_ready_noscan", apps=self._num(len(cat.apps)), ach=self._num(len(totals)))
+        secs = profile_features.remaining_seconds(summ.open)
+        left = (t("catalog_left_h", n=self._num(round(secs / 3600))) if secs >= 5400
+                else t("catalog_left_min", n=self._num(max(0, round(secs / 60)))))
+        return t("catalog_status_ready", apps=self._num(len(cat.apps)), ach=self._num(len(totals)),
+                 checked=self._num(summ.checked), limited=self._num(summ.limited), left=left)
 
     def on_restart_profile_scan(self) -> None:
         """v3.5.6: forget every answer (profile_features_cache.json) and check all games again."""
@@ -5085,7 +5356,7 @@ class App:
         if self._profile_cache is not None:
             self._profile_cache.detach()     # …and it may not write the old file back
         self._profile_cache = None
-        removed = profile_features.delete_cache(cfg.DATA_DIR / "profile_features_cache.json")
+        removed = profile_features.delete_cache(cfg.CACHE_DIR / "profile_features_cache.json")
         self._profile_statuses = {}
         self._profile_scan = None
         dlog_info("profile", f"profile cache deleted by user ({removed} file(s))")
@@ -6869,7 +7140,7 @@ class App:
                 ids = [g.appid for g in self.games or []]
 
                 def work() -> None:
-                    tags = collections_tidy.main_tags(ids, cfg.DATA_DIR, language)
+                    tags = collections_tidy.main_tags(ids, cfg.CACHE_DIR, language)
 
                     def done() -> None:
                         state.update(tags=tags, busy=False)
@@ -7331,7 +7602,7 @@ class App:
                     err = None if lics is not None else t("free_auth_failed")
                     if lics:
                         self.events.put(("call", lambda: status.set(t("lic_kinds_loading"))))
-                        license_cleanup.apply_kinds(lics, cfg.DATA_DIR)
+                        license_cleanup.apply_kinds(lics, cfg.CACHE_DIR)
                 except Exception as exc:  # network errors are shown in the window
                     lics, err = None, str(exc)
                 with self._claimed_lock:
@@ -7578,7 +7849,7 @@ class App:
         if item.appid is None:
             return None
         if self._appdetails_cache is None:
-            self._appdetails_cache = AppDetailsCache(cfg.DATA_DIR / "appdetails_cache.json")
+            self._appdetails_cache = AppDetailsCache(cfg.CACHE_DIR / "appdetails_cache.json")
         cache = self._appdetails_cache
         hit = precheck_reason(item.appid, self._base_game_owned_set(owned_apps), cache,
                               lambda aid: fetch_appdetails(aid, session.open),
@@ -7659,7 +7930,7 @@ class App:
     def _make_free_precheck(self, session: SteamWebSession, owned_apps: set[int]):
         """Pre-check for claim_free_batch: user filters first (not saved), then the store check (saved)."""
         if self._appdetails_cache is None:
-            self._appdetails_cache = AppDetailsCache(cfg.DATA_DIR / "appdetails_cache.json")
+            self._appdetails_cache = AppDetailsCache(cfg.CACHE_DIR / "appdetails_cache.json")
         cache = self._appdetails_cache
         s = self.settings
 
@@ -8100,7 +8371,7 @@ class App:
             self._free_cache = FreePackageCache()
             paths.append(cfg.FREE_CACHE_FILE)
         if details:
-            paths.append(cfg.DATA_DIR / "appdetails_cache.json")
+            paths.append(cfg.CACHE_DIR / "appdetails_cache.json")
         for path in paths:
             try:
                 path.unlink()
@@ -9398,6 +9669,7 @@ class App:
         s.achievements_order = normalize_achievements_order(self._selected_ach_order())
         s.ach_count_library = bool(self.vars["ach_count_library"].get())
         s.ach_count_steam = bool(self.vars["ach_count_steam"].get())
+        s.catalog_cache = bool(self.vars["catalog_cache"].get())
         self._save_settings(s)
 
 

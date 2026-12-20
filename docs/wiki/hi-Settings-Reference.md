@@ -52,6 +52,8 @@
 | `achievements_natural` | बंद | आम वाली पहले |
 | `ach_count_library` | चालू | लाइब्रेरी की हर उपलब्धि गिनें |
 | `ach_count_steam` | चालू | Steam प्रोफ़ाइल की तरह गिनें (3.5.2) |
+| `catalog_cache` | बंद | केवल आपकी लाइब्रेरी नहीं, Steam के हर ऐप के उत्तर कैश करें (3.6.2) |
+| `cache_dir` | खाली | सभी कैश के लिए अलग फ़ोल्डर; खाली = `<डेटा फ़ोल्डर>\cache` (3.6.2) |
 | `achievements_order` | `progress` | क्रम |
 
 ## Free Packages

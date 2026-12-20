@@ -4,6 +4,15 @@
 
 Os dois programas compartilham um mesmo número de versão e saem no mesmo release. Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [3.6.2] – 2026-12-20
+
+### Adicionado – Cache de todo o catálogo da Steam, caches em pasta própria
+- **Catálogo completo da Steam (opcional, desligado por padrão):** *Configurações → Fazer cache de todo o catálogo da Steam* carrega a lista de apps e a contagem de conquistas de **todos os apps da Steam** (chave Web API + SteamID64) e faz a verificação do perfil Steam ("Steam is learning about this game") para cada jogo com conquistas – seus jogos primeiro. Um jogo novo já é conhecido quando chega. Salvo, ordenado de 0 a ∞, em `steam_catalog.json`.
+- **Atualizar ou recriar:** *Atualizar catálogo* pergunta só por apps novos ou alterados (também automaticamente uma vez por dia); *Recriar catálogo …* apaga, após confirmação, `steam_catalog.json` e `profile_features_cache.json` e começa do zero. A primeira verificação completa do perfil leva cerca de dois dias em segundo plano (uma página da loja a cada 2,5 segundos); depois só jogos novos são adicionados.
+- **Free Packages** reaproveita a contagem de conquistas do catálogo e não pergunta mais à Steam.
+- **Pasta de cache:** todos os caches agora ficam em uma pasta própria, separados das configurações e do progresso – padrão `<pasta de dados>\cache`, qualquer outra pasta pode ser escolhida nas configurações. Caches existentes são movidos para lá uma vez, nada é sobrescrito nem baixado de novo; atualizações nunca mexem neles. Os dois programas usam a mesma pasta (chave `cache_dir` do `config.json`).
+- **Testes:** +6 Python (`tests/test_catalog.py`), +4 Flutter (`test/catalog_test.dart`)
+
 ## [3.6.1] – 2026-12-20
 
 ### Adicionado – Downloads nativos para Windows ARM64

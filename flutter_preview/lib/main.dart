@@ -49,9 +49,11 @@ import 'core/wishlist.dart';
 import 'models.dart';
 import 'remote_qr.dart';
 import 'theme.dart';
+import 'core/cache_dir.dart';
+import 'core/catalog.dart';
 
 /// The one place for the app version (window, sidebar, debug log).
-const String kAppVersion = '3.6.1';
+const String kAppVersion = '3.6.2';
 
 void main(List<String> args) {
   Autostart.launchArgs = args;
@@ -244,9 +246,17 @@ class _PreviewShellState extends State<PreviewShell>
   bool _achCountSteam = true;
   ProfileFeaturesCache? _profileCache;
   Map<int, String> _profileStatuses = {};
-  PfScanProgress? _profileScan;
   bool _profileScanRunning = false;
   int _profileScanGen = 0; // v3.5.6: bumped by "start over", older scans are ignored
+  bool _profileScanAgain = false; // v3.6.2: the catalog grew while a scan ran
+  // v3.6.2: whole Steam catalog + own cache folder
+  bool _catalogCache = false;
+  SteamCatalog? _catalog;
+  CatalogProgress? _catalogProg;
+  bool _catalogRunning = false;
+  bool _catalogStop = false;
+  int _catalogGen = 0;
+  final TextEditingController _cacheDirCtrl = TextEditingController();
   final TextEditingController _excludedCtrl = TextEditingController();
   final TextEditingController _steamPathCtrl = TextEditingController();
   final TextEditingController _testAppIdCtrl = TextEditingController(text: '480');
@@ -4352,6 +4362,8 @@ class _PreviewShellState extends State<PreviewShell>
           _achNatural = userState.config.achievementsNatural;
           _achCountLibrary = userState.config.achCountLibrary;
           _achCountSteam = userState.config.achCountSteam;
+          _catalogCache = userState.config.catalogCache;
+          _cacheDirCtrl.text = userState.config.cacheDir;
           _excludedCtrl.text = (userState.config.excluded.toList()..sort()).join(', ');
           _freeBatchCtrl.text = '${userState.config.freeBatchSize}';
           _freeCooldownCtrl.text = '${userState.config.freeCooldownMinutes}';
@@ -5180,7 +5192,7 @@ class _PreviewShellState extends State<PreviewShell>
   /// "Only giveaways" / "no demos" from the store details (#7); not saved as a skip.
   Future<String?> _freeCostFilter(PreviewFreePackage pkg) async {
     if (pkg.appid <= 0 || !(_freeOnlyPromos || (_freePrecheck && !_freeIncludeDemos))) return null;
-    _appDetailsCache ??= AppDetailsCache.load('${_userConfig.dataDirPath}${Platform.pathSeparator}appdetails_cache.json');
+    _appDetailsCache ??= AppDetailsCache.load(CacheDir.file(_userConfig.dataDirPath, 'appdetails_cache.json'));
     final cache = _appDetailsCache!;
     var info = cache.get(pkg.appid);
     if (info == null) {
@@ -5196,7 +5208,7 @@ class _PreviewShellState extends State<PreviewShell>
   /// Store pre-check right before a claim; a verdict is saved like a Steam answer.
   Future<String?> _freePrecheckVerdict(PreviewFreePackage pkg) async {
     if (!_freePrecheck || pkg.appid <= 0) return null;
-    _appDetailsCache ??= AppDetailsCache.load('${_userConfig.dataDirPath}${Platform.pathSeparator}appdetails_cache.json');
+    _appDetailsCache ??= AppDetailsCache.load(CacheDir.file(_userConfig.dataDirPath, 'appdetails_cache.json'));
     final cache = _appDetailsCache!;
     if (pkg.subid <= 0) {
       // Found by the "free" store search but it has a price (free weekend, trial): no free
@@ -5222,7 +5234,7 @@ class _PreviewShellState extends State<PreviewShell>
   /// Runs even with the pre-check off – it only explains an error Steam already gave.
   Future<String?> _freePostcheckVerdict(PreviewFreePackage pkg) async {
     if (pkg.appid <= 0) return null;
-    _appDetailsCache ??= AppDetailsCache.load('${_userConfig.dataDirPath}${Platform.pathSeparator}appdetails_cache.json');
+    _appDetailsCache ??= AppDetailsCache.load(CacheDir.file(_userConfig.dataDirPath, 'appdetails_cache.json'));
     final cache = _appDetailsCache!;
     final hit = await precheckReason(pkg.appid, _ownedAppsForFree, cache, fetchAppDetails,
         fetchParent: fetchStoreParent, after: true);
@@ -5236,7 +5248,7 @@ class _PreviewShellState extends State<PreviewShell>
   Future<PreviewFreePackage?> _freeBaseOf(String reason) async {
     final baseId = baseAppIdFromReason(reason);
     if (baseId == null) return null;
-    _appDetailsCache ??= AppDetailsCache.load('${_userConfig.dataDirPath}${Platform.pathSeparator}appdetails_cache.json');
+    _appDetailsCache ??= AppDetailsCache.load(CacheDir.file(_userConfig.dataDirPath, 'appdetails_cache.json'));
     final cache = _appDetailsCache!;
     var info = cache.get(baseId);
     if (info == null) {
@@ -8000,9 +8012,9 @@ class _PreviewShellState extends State<PreviewShell>
 
   Widget _steamProfileKpi(AppPalette p) {
     final c = pfSteamCounts(_games.map((g) => (g.appid, g.achUnlocked, g.achTotal)), _profileStatuses);
-    final scan = _profileScan;
-    final sub = (scan != null && scan.running && scan.total > 0)
-        ? tr('prüfe {0} / {1} Spiele …', [_fmtNum(scan.checked), _fmtNum(scan.total)])
+    final lib = pfSummarize({for (final g in _games) if (g.achTotal > 0) g.appid: g.achTotal}, _profileStatuses);
+    final sub = (_profileScanRunning && lib.open > 0)
+        ? tr('prüfe {0} / {1} Spiele …', [_fmtNum(lib.checked), _fmtNum(lib.total)])
         : tr('{0} perfekt · {1} zählen nicht', [_fmtNum(c.perfect), _fmtNum(c.limited)]);
     return Tooltip(
       message: tr('Wie das Steam-Profil: Spiele mit „Steam is learning about this game“ zählt Steam nicht mit.'),
@@ -8015,7 +8027,7 @@ class _PreviewShellState extends State<PreviewShell>
 
   String _profileCachePath() {
     final dir = _userConfig.dataDirPath.isNotEmpty ? _userConfig.dataDirPath : ConfigStore.activeDataDir();
-    return '$dir${Platform.pathSeparator}$kPfCacheFile';
+    return CacheDir.file(dir, kPfCacheFile);
   }
 
   Future<void> _startProfileScan() async {
@@ -8023,6 +8035,12 @@ class _PreviewShellState extends State<PreviewShell>
     final cache = _profileCache ??= ProfileFeaturesCache.load(_profileCachePath());
     final totals = <int, int?>{for (final g in _games) if (g.achTotal > 0) g.appid: g.achTotal};
     if (totals.isEmpty) return;
+    if (_catalogCache && _catalog != null) {
+      // v3.6.2: the rest of Steam after the own games (map order = library first)
+      _catalog!.achievementTotals().forEach((a, c) => totals.putIfAbsent(a, () => c));
+    }
+    _profileScanAgain = false;
+    unawaited(_maybeStartCatalog());
     final gen = _profileScanGen;
     _profileScanRunning = true;
     if (mounted) setState(() => _profileStatuses = cache.statuses());
@@ -8033,7 +8051,7 @@ class _PreviewShellState extends State<PreviewShell>
     var last = DateTime.fromMillisecondsSinceEpoch(0);
     var restart = false;
     try {
-      final prog = await pfScan(totals, cache,
+      await pfScan(totals, cache,
           shouldStop: () => _disposed || !_achCountSteam || gen != _profileScanGen,
           onProgress: (pr) {
             final now = DateTime.now();
@@ -8041,19 +8059,17 @@ class _PreviewShellState extends State<PreviewShell>
             last = now;
             if (!mounted || gen != _profileScanGen) return;
             setState(() {
-              _profileScan = PfScanProgress(checked: pr.checked, total: pr.total, running: pr.running);
               _profileStatuses = cache.statuses();
             });
           });
       if (!mounted) return;
-      if (gen != _profileScanGen) {
-        restart = true; // "start over" was pressed while this scan ran
+      if (gen != _profileScanGen || _profileScanAgain) {
+        restart = true; // "start over" was pressed / the catalog grew while this scan ran
         return;
       }
       final statuses = cache.statuses();
       final limited = totals.keys.where((a) => statuses[a] == kPfLimited).length;
       setState(() {
-        _profileScan = prog;
         _profileStatuses = statuses;
       });
       if (todo.isNotEmpty) {
@@ -8075,11 +8091,9 @@ class _PreviewShellState extends State<PreviewShell>
     final totals = <int, int?>{for (final g in _games) if (g.achTotal > 0) g.appid: g.achTotal};
     if (totals.isEmpty) return tr('Steam-Profil-Prüfung: wartet auf die Bibliothek und ihre Achievement-Zahlen.');
     final sum = pfSummarize(totals, _profileStatuses);
-    final scan = _profileScan;
-    if (_profileScanRunning) {
-      final useScan = scan != null && scan.total > 0;
-      final done = useScan ? scan.checked : sum.checked;
-      final total = useScan ? scan.total : sum.total;
+    if (_profileScanRunning && sum.open > 0) {
+      final done = sum.checked; // v3.6.2: library only, the catalog has its own line
+      final total = sum.total;
       final left = total - done;
       final minutes = (pfRemainingSeconds(left) / 60).round().clamp(1, 1 << 30);
       return tr('Steam-Profil-Prüfung: {0} von {1} Spielen geprüft – läuft, höchstens noch etwa {2} Min.',
@@ -8108,10 +8122,171 @@ class _PreviewShellState extends State<PreviewShell>
     pfDeleteCache(_profileCachePath());
     setState(() {
       _profileStatuses = {};
-      _profileScan = null;
     });
     _addLog(tr('Steam-Profil-Prüfung: Cache gelöscht, alle Spiele werden neu geprüft …'));
     if (!_profileScanRunning) unawaited(_startProfileScan()); // else the old scan starts the new one
+  }
+
+  // -- v3.6.2: whole Steam catalog ------------------------------------------------------
+
+  String get _cacheDataDir =>
+      _userConfig.dataDirPath.isNotEmpty ? _userConfig.dataDirPath : ConfigStore.activeDataDir();
+
+  String _catalogPath() => CacheDir.file(_cacheDataDir, kCatalogFile);
+
+  bool get _hasCatalogKey =>
+      _apiKeyCtrl.text.trim().length == 32 && int.tryParse(_steamIdCtrl.text.trim()) != null;
+
+  SteamCatalog _ensureCatalog() => _catalog ??= SteamCatalog.load(_catalogPath());
+
+  Future<void> _maybeStartCatalog() async {
+    if (!_catalogCache || _catalogRunning || !_usingRealSteam) return;
+    final cat = _ensureCatalog();
+    if (cat.isDue() && _hasCatalogKey) unawaited(_startCatalogUpdate());
+  }
+
+  void _restartProfileScanSoft() {
+    if (_profileScanRunning) {
+      _profileScanAgain = true;
+    } else {
+      unawaited(_startProfileScan());
+    }
+  }
+
+  Future<void> _catalogUpdateClicked({required bool rebuild}) async {
+    if (!_hasCatalogKey) {
+      _showToast(tr('Der Steam-Katalog braucht deinen Steam-Web-API-Key und deine SteamID64 (Einstellungen → Konto).'));
+      return;
+    }
+    if (rebuild) {
+      final ok = await _confirm(
+        title: tr('Steam-Katalog neu erstellen?'),
+        message: tr(kCatalogRebuildConfirmDe),
+        okLabel: tr('Neu erstellen'),
+        danger: true,
+      );
+      if (!ok || !mounted) return;
+      _catalogGen++;
+      _catalog?.detach();
+      _catalog = null;
+      pfDeleteCache(_catalogPath());
+      _profileScanGen++;
+      _profileCache?.detach();
+      _profileCache = null;
+      pfDeleteCache(_profileCachePath());
+      setState(() {
+        _profileStatuses = {};
+      });
+      _addLog(tr('Steam-Katalog und Profil-Cache gelöscht – alles wird neu aufgebaut.'), tag: 'catalog');
+    }
+    if (!_catalogCache) {
+      setState(() => _catalogCache = true);
+      _saveUiPref({'catalog_cache': true});
+    }
+    _ensureCatalog();
+    unawaited(_startCatalogUpdate());
+    if (rebuild && !_profileScanRunning) unawaited(_startProfileScan());
+  }
+
+  Future<void> _startCatalogUpdate() async {
+    if (_catalogRunning) return;
+    final cat = _ensureCatalog();
+    final gen = _catalogGen;
+    _catalogRunning = true;
+    _catalogStop = false;
+    var last = DateTime.fromMillisecondsSinceEpoch(0);
+    _addLog(tr('Steam-Katalog: lade neue und geänderte Apps …'), tag: 'catalog');
+    CatalogProgress prog;
+    try {
+      prog = await catalogUpdate(cat, _apiKeyCtrl.text, _steamIdCtrl.text,
+          shouldStop: () => _disposed || _catalogStop || gen != _catalogGen, onProgress: (pr) {
+        final now = DateTime.now();
+        if (pr.running && now.difference(last).inSeconds < 2) return;
+        last = now;
+        if (!mounted || gen != _catalogGen) return;
+        setState(() => _catalogProg = pr.copy());
+      });
+    } catch (e) {
+      DebugLogger.instance.error('catalog', 'catalog update failed: $e');
+      prog = CatalogProgress(phase: kCatPhaseDone, error: kCatErrNetwork);
+    }
+    _catalogRunning = false;
+    if (!mounted) return;
+    if (gen != _catalogGen) {
+      unawaited(_startCatalogUpdate()); // "rebuild" was pressed while this one ran
+      return;
+    }
+    setState(() => _catalogProg = prog);
+    if (prog.error == kCatErrNoKey) {
+      _addLog(tr('Der Steam-Katalog braucht deinen Steam-Web-API-Key und deine SteamID64 (Einstellungen → Konto).'), tag: 'catalog');
+    } else if (prog.error.isNotEmpty) {
+      _addLog(tr('Steam-Katalog: Steam nicht erreichbar – beim nächsten Mal geht es dort weiter, wo es aufgehört hat.'), tag: 'catalog', severity: 'warn');
+    } else {
+      _addLog(tr('Steam-Katalog fertig: {0} Apps, {1} mit Achievements ({2} neu oder geändert).',
+          [_fmtNum(prog.apps), _fmtNum(prog.withAchievements), _fmtNum(prog.newOrChanged)]), tag: 'catalog');
+    }
+    // Free Packages: every known count need not be asked again
+    unawaited(FreePackagesService.saveAchievementCountsToCache(_cacheDataDir, cat.knownCounts(), onlyMissing: true));
+    if (_catalogCache) _restartProfileScanSoft();
+  }
+
+  String _catalogStatusText() {
+    if (!_catalogCache) return tr('Aus – nur die Spiele deiner Bibliothek werden geprüft und gecacht.');
+    if (!_hasCatalogKey) {
+      return tr('Der Steam-Katalog braucht deinen Steam-Web-API-Key und deine SteamID64 (Einstellungen → Konto).');
+    }
+    final pr = _catalogProg;
+    if (_catalogRunning && pr != null && pr.phase == kCatPhaseList) {
+      return tr('Lade die App-Liste von Steam: bisher {0} Apps …', [_fmtNum(pr.done)]);
+    }
+    if (_catalogRunning && pr != null && pr.phase == kCatPhaseCounts) {
+      final minutes = (catalogSecondsLeft(pr) / 60).round().clamp(1, 1 << 30);
+      return tr('Zähle Achievements: {0} von {1} Apps (noch etwa {2} Min.) …',
+          [_fmtNum(pr.done), _fmtNum(pr.total), _fmtNum(minutes)]);
+    }
+    final cat = _catalog;
+    if (cat == null || cat.apps.isEmpty) return tr('Noch nicht geladen – „Katalog aktualisieren“ drücken.');
+    final totals = cat.achievementTotals();
+    if (!_achCountSteam) {
+      return tr('Katalog: {0} Apps, {1} mit Achievements · die Profil-Prüfung ist aus (oben „Steam-Profil“ einschalten).',
+          [_fmtNum(cat.apps.length), _fmtNum(totals.length)]);
+    }
+    final sum = pfSummarize({for (final e in totals.entries) e.key: e.value}, _profileStatuses);
+    final secs = pfRemainingSeconds(sum.open);
+    final left = secs >= 5400
+        ? tr('{0} Std.', [_fmtNum((secs / 3600).round())])
+        : tr('{0} Min.', [_fmtNum((secs / 60).round())]);
+    return tr('Katalog: {0} Apps, {1} mit Achievements · Profil-Prüfung {2} von {1} erledigt ({3} „Steam lernt dieses Spiel noch kennen“) · noch etwa {4}',
+        [_fmtNum(cat.apps.length), _fmtNum(totals.length), _fmtNum(sum.checked), _fmtNum(sum.limited), left]);
+  }
+
+  /// v3.6.2: move every cache to [custom] ('' = `<data folder>\cache`) and read them from there.
+  Future<void> _applyCacheDir(String custom) async {
+    custom = custom.trim();
+    _catalogGen++;
+    _catalog?.detach();
+    _catalog = null;
+    _profileScanGen++;
+    _profileCache?.detach();
+    _profileCache = null;
+    _appDetailsCache = null;
+    await ConfigStore.savePatch({'cache_dir': custom});
+    final st = await ConfigStore.loadReadOnly();
+    final moved = ConfigStore.applyCacheDir(st.config, force: true);
+    _userConfig = st.config;
+    CoverCache.instance.configure(dataDir: _cacheDataDir, mode: _coverCacheMode);
+    if (!mounted) return;
+    setState(() {
+      _cacheDirCtrl.text = custom;
+      _profileStatuses = {};
+    });
+    _addLog(tr('Cache-Ordner ist jetzt {0} ({1} Cache-Datei(en) verschoben).', [CacheDir.of(_cacheDataDir), moved.length]),
+        tag: 'catalog');
+    _profileCache = ProfileFeaturesCache.load(_profileCachePath());
+    setState(() => _profileStatuses = _profileCache!.statuses());
+    if (_catalogCache) _ensureCatalog();
+    if (!_profileScanRunning) unawaited(_startProfileScan());
+    unawaited(_maybeStartCatalog());
   }
 
   void _explainAchCounts() {
@@ -8179,6 +8354,7 @@ class _PreviewShellState extends State<PreviewShell>
       'achievements_natural': _achNatural,
       'ach_count_library': _achCountLibrary,
       'ach_count_steam': _achCountSteam,
+      'catalog_cache': _catalogCache,
       'achievements_order': _achOrder,
       'playtime_order': _ptOrder,
       'free_include_games': _freeIncludeGames,
@@ -8471,7 +8647,7 @@ class _PreviewShellState extends State<PreviewShell>
     final dir = _priceDataDir;
     Map<int, StorePrice> store = {};
     try {
-      final f = File('$dir${Platform.pathSeparator}${PriceTarget.cacheFile}');
+      final f = File(CacheDir.file(dir, PriceTarget.cacheFile));
       if (await f.exists()) store = PriceTarget.decodeCache(await f.readAsString());
     } catch (_) {}
     final own = await PriceTarget.loadOwn(dir);
@@ -9065,9 +9241,47 @@ class _PreviewShellState extends State<PreviewShell>
           // Card 2: Cover Image Cache & Package Cache (in Documents)
           _settingsCard(p, tr('🖼️ Bilder-Cache & Paket-Cache (in Dokumente)'), [
             Text(
-              tr('Speichert Steam-Cover dauerhaft unter {0}\\cover_cache und Pakete in free_cache.json.', [dataDir]),
+              tr('Speichert Steam-Cover dauerhaft unter {0}\\cover_cache und Pakete in free_cache.json.', [CacheDir.of(dataDir)]),
               style: TextStyle(color: p.muted, fontSize: 11.5),
             ),
+            // v3.6.2: caches in a folder of their own
+            const SizedBox(height: 10),
+            Row(
+              children: [
+                Expanded(
+                  child: TextField(
+                    key: const ValueKey('cache_dir'),
+                    controller: _cacheDirCtrl,
+                    style: TextStyle(color: p.text, fontSize: 12.5),
+                    decoration: InputDecoration(
+                      isDense: true,
+                      labelText: tr('Cache-Ordner'),
+                      hintText: CacheDir.defaultFor(dataDir),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                OutlinedButton(
+                  onPressed: () => unawaited(_applyCacheDir(_cacheDirCtrl.text)),
+                  child: Text(tr('Übernehmen'), style: const TextStyle(fontSize: 12)),
+                ),
+                const SizedBox(width: 6),
+                OutlinedButton(
+                  onPressed: () => unawaited(_applyCacheDir('')),
+                  child: Text(tr('Standard'), style: const TextStyle(fontSize: 12)),
+                ),
+                const SizedBox(width: 6),
+                OutlinedButton(
+                  onPressed: () => _openFolder(CacheDir.of(dataDir)),
+                  child: Text(tr('Öffnen'), style: const TextStyle(fontSize: 12)),
+                ),
+              ],
+            ),
+            const SizedBox(height: 4),
+            Text(tr('Aktiv: {0}', [CacheDir.of(dataDir)]),
+                key: const ValueKey('cache_dir_active'), style: TextStyle(color: p.accentSecondary, fontSize: 12)),
+            const SizedBox(height: 4),
+            Text(tr(kCacheDirHintDe), style: TextStyle(color: p.muted, fontSize: 11.5, height: 1.35)),
             const SizedBox(height: 10),
             Wrap(
               spacing: 8,
@@ -9143,7 +9357,7 @@ class _PreviewShellState extends State<PreviewShell>
                 ),
                 OutlinedButton.icon(
                   onPressed: () async {
-                    final f = File('$dataDir${Platform.pathSeparator}free_cache.json');
+                    final f = File(CacheDir.file(dataDir, 'free_cache.json'));
                     if (await f.exists()) await f.delete();
                     setState(() => _freePackages = buildDemoFreePackages());
                     _showToast(tr('🗑 Paket-Cache (free_cache.json) geleert.'));
@@ -9517,6 +9731,43 @@ class _PreviewShellState extends State<PreviewShell>
                 key: const ValueKey('profile_scan_status'), style: TextStyle(color: p.text, fontSize: 12)),
             const SizedBox(height: 4),
             Text(tr(kPfScanHintDe), style: TextStyle(color: p.muted, fontSize: 11.5, height: 1.35)),
+            // v3.6.2: the same answers for EVERY app on Steam
+            const SizedBox(height: 10),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                _miniToggleChip(p, tr('Ganzen Steam-Katalog cachen (alle Apps auf Steam, nicht nur meine Bibliothek)'),
+                    _catalogCache, (v) {
+                  setState(() => _catalogCache = v);
+                  _saveUiPref({'catalog_cache': v});
+                  if (v) {
+                    _ensureCatalog();
+                    unawaited(_maybeStartCatalog());
+                    _restartProfileScanSoft();
+                  } else {
+                    _catalogStop = true;
+                  }
+                }),
+                TextButton(
+                  key: const ValueKey('catalog_update'),
+                  onPressed: () => unawaited(_catalogUpdateClicked(rebuild: false)),
+                  child: Text(tr('Katalog aktualisieren'), style: TextStyle(color: p.accent, fontSize: 12)),
+                ),
+                TextButton(
+                  key: const ValueKey('catalog_rebuild'),
+                  onPressed: () => unawaited(_catalogUpdateClicked(rebuild: true)),
+                  child: Text(tr('Katalog neu erstellen …'), style: TextStyle(color: p.accent, fontSize: 12)),
+                ),
+              ],
+            ),
+            const SizedBox(height: 4),
+            Text(_catalogStatusText(),
+                key: const ValueKey('catalog_status'), style: TextStyle(color: p.text, fontSize: 12)),
+            const SizedBox(height: 4),
+            Text(tr(kCatalogHintDe, [CacheDir.of(_cacheDataDir)]),
+                style: TextStyle(color: p.muted, fontSize: 11.5, height: 1.35)),
             const SizedBox(height: 10),
             Wrap(
               spacing: 8,
@@ -10329,14 +10580,13 @@ class _PreviewShellState extends State<PreviewShell>
         if (pkg.state == FreePkgState.claimed || pkg.state == FreePkgState.skipped) keep[pkg.appid] = pkg;
       }
       _freeBaseTried.clear();
-      final sep = Platform.pathSeparator;
       var removed = 0;
       for (final name in [
         if (choice['search']!) 'free_cache.json',
         if (choice['details']!) 'appdetails_cache.json',
       ]) {
         try {
-          final f = File('${_userConfig.dataDirPath}$sep$name');
+          final f = File(CacheDir.file(_userConfig.dataDirPath, name));
           if (await f.exists()) {
             await f.delete();
             removed++;

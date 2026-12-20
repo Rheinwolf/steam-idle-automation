@@ -8,6 +8,7 @@ import os
 import shutil
 import sys
 from dataclasses import asdict, dataclass, field
+from glob import escape as glob_escape
 from pathlib import Path
 from typing import Iterable, Optional
 
@@ -24,6 +25,10 @@ STORAGE_APPDATA = "appdata"
 STORAGE_CUSTOM = "custom"
 STORAGE_MODES = (STORAGE_DOCUMENTS, STORAGE_LOCAL, STORAGE_APPDATA, STORAGE_CUSTOM)
 DATA_FILES = ("config.json", "done.json", "achievements_done.json", "claimed_free.json")
+# v3.6.2: caches move along to a new data folder too (never overwritten there) – rebuilding the
+# whole Steam catalog takes days, so a folder change must not throw it away.
+CACHE_FILES = ("free_cache.json", "profile_features_cache.json", "steam_catalog.json",
+               "appdetails_cache.json", "store_tags_cache.json", "license_kinds_cache.json", "prices_cache.json")
 
 
 def is_frozen() -> bool:
@@ -206,13 +211,69 @@ CONFIG_FILE = DATA_DIR / "config.json"
 DONE_FILE = DATA_DIR / "done.json"
 ACHIEVEMENTS_DONE_FILE = DATA_DIR / "achievements_done.json"
 CLAIMED_FREE_FILE = DATA_DIR / "claimed_free.json"
-FREE_CACHE_FILE = DATA_DIR / "free_cache.json"
+FREE_CACHE_FILE = DATA_DIR / "cache" / "free_cache.json"
 FREE_WATCH_FILE = DATA_DIR / "free_watch.json"
 ETA_STATS_FILE = DATA_DIR / "eta_stats.json"
 LOGIN_PROFILE_DIR = DATA_DIR / "steam_login_profile"
 LOG_FILE = DATA_DIR / "steam_idle.log"
 WINDOW_FILE = DATA_DIR / "window_python.json"   # v3.5.5: where the main window was (monitor, spot, size)
 CLOSE_ACTIONS = ("ask", "tray", "quit")
+
+
+CACHE_SUBDIR = "cache"
+CACHE_DIR = DATA_DIR / CACHE_SUBDIR             # v3.6.2: caches live in a folder of their own
+_custom_cache_dir = ""
+
+
+def default_cache_dir(data_dir: Optional[Path] = None) -> Path:
+    """Where caches go when no folder of their own was chosen: ``<data folder>\\cache``."""
+    return Path(data_dir or DATA_DIR) / CACHE_SUBDIR
+
+
+def resolve_cache_dir(custom: str = "", data_dir: Optional[Path] = None) -> Path:
+    return Path(custom.strip()).expanduser() if custom and custom.strip() else default_cache_dir(data_dir)
+
+
+def set_cache_dir(custom: str = "") -> Path:
+    """Point every cache path at ``custom`` (``""`` = ``<data folder>\\cache``)."""
+    global CACHE_DIR, FREE_CACHE_FILE, _custom_cache_dir
+    _custom_cache_dir = (custom or "").strip()
+    CACHE_DIR = resolve_cache_dir(_custom_cache_dir)
+    FREE_CACHE_FILE = CACHE_DIR / "free_cache.json"
+    return CACHE_DIR
+
+
+def move_cache_files(target: Path, sources: Iterable[Path]) -> list[str]:
+    """v3.6.2: move every cache file (and its .bak/.lock/… side files) into ``target``.
+
+    Only files that ``target`` does not have yet are moved; nothing is ever overwritten,
+    and a file that cannot be moved stays where it is (it is read from there no more,
+    the cache is simply loaded again from Steam).
+    """
+    moved: list[str] = []
+    try:
+        target.mkdir(parents=True, exist_ok=True)
+        target_real = target.resolve()
+    except OSError:
+        return moved
+    for src in sources:
+        try:
+            if not src.is_dir() or src.resolve() == target_real:
+                continue
+        except OSError:
+            continue
+        for name in CACHE_FILES:
+            for src_file in [src / name] + sorted(src.glob(glob_escape(name) + ".*")):
+                dst_file = target / src_file.name
+                if not src_file.is_file() or src_file.is_symlink() or dst_file.exists():
+                    continue
+                try:
+                    shutil.move(str(src_file), str(dst_file))
+                    if src_file.name == name:
+                        moved.append(name)
+                except OSError:
+                    pass
+    return moved
 
 
 def set_data_dir(path: Path) -> Path:
@@ -229,6 +290,7 @@ def set_data_dir(path: Path) -> Path:
     LOGIN_PROFILE_DIR = DATA_DIR / "steam_login_profile"
     LOG_FILE = DATA_DIR / "steam_idle.log"
     WINDOW_FILE = DATA_DIR / "window_python.json"
+    set_cache_dir(_custom_cache_dir)
     return DATA_DIR
 
 
@@ -317,6 +379,8 @@ class Settings:
     achievements_order: str = ACH_ORDER_PROGRESS  # queue & overview ordering for Achievements mode
     ach_count_library: bool = True           # v3.5.2: show the app's own count (every game in the library)
     ach_count_steam: bool = True             # v3.5.2: show the count as the Steam profile does it
+    catalog_cache: bool = False              # v3.6.2: cache answers for EVERY app on Steam, not only the library
+    cache_dir: str = ""                      # v3.6.2: own folder for all caches ("" = <data folder>\\cache)
     playtime_order: str = PT_ORDER_LEAST_LEFT     # queue & overview ordering for Playtime mode
     language: str = ""  # "" = automatic
     test_appid: int = 480
@@ -572,6 +636,8 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     settings.achievements_natural = bool(settings.achievements_natural)
     settings.ach_count_library = bool(settings.ach_count_library)
     settings.ach_count_steam = bool(settings.ach_count_steam)
+    settings.catalog_cache = bool(settings.catalog_cache)
+    settings.cache_dir = str(settings.cache_dir or "").strip()
     settings.achievements_order = normalize_achievements_order(settings.achievements_order)
     settings.playtime_order = normalize_playtime_order(settings.playtime_order)
     settings.free_batch_size = max(0, min(int(settings.free_batch_size), 50))

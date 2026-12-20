@@ -52,6 +52,8 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `achievements_natural` | aus | häufige zuerst |
 | `ach_count_library` | an | jedes Achievement der Bibliothek zählen |
 | `ach_count_steam` | an | zählen wie das Steam-Profil (3.5.2) |
+| `catalog_cache` | aus | Antworten für jede App auf Steam cachen, nicht nur für deine Bibliothek (3.6.2) |
+| `cache_dir` | leer | eigener Ordner für alle Caches; leer = `<Datenordner>\cache` (3.6.2) |
 | `achievements_order` | `progress` | Reihenfolge |
 
 ## Free Packages

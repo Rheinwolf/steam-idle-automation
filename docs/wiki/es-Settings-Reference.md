@@ -52,6 +52,8 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `achievements_natural` | no | los comunes primero |
 | `ach_count_library` | activado | contar todos los logros de la biblioteca |
 | `ach_count_steam` | activado | contar como el perfil de Steam (3.5.2) |
+| `catalog_cache` | desactivado | guardar respuestas para cada aplicación de Steam, no solo tu biblioteca (3.6.2) |
+| `cache_dir` | vacío | carpeta propia para todas las cachés; vacío = `<carpeta de datos>\cache` (3.6.2) |
 | `achievements_order` | `progress` | orden |
 
 ## Free Packages

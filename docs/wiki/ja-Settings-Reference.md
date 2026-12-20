@@ -52,6 +52,8 @@
 | `achievements_natural` | オフ | よくあるものから |
 | `ach_count_library` | オン | ライブラリの全実績を数える |
 | `ach_count_steam` | オン | Steam プロフィールと同じく数える (3.5.2) |
+| `catalog_cache` | オフ | ライブラリだけでなく Steam の全アプリの結果をキャッシュ (3.6.2) |
+| `cache_dir` | 空 | 全キャッシュ用の専用フォルダー。空 = `<データフォルダー>\cache` (3.6.2) |
 | `achievements_order` | `progress` | 順序 |
 
 ## Free Packages

@@ -11,6 +11,7 @@ import 'l10n.dart';
 import 'purchase_result.dart';
 import 'readable_json.dart';
 import 'safe_store.dart';
+import 'cache_dir.dart';
 
 class FreeCacheLoadResult {
   const FreeCacheLoadResult({
@@ -328,7 +329,7 @@ class FreePackagesService {
     String dataDir,
     Set<int> ownedAppIds,
   ) async {
-    final cacheFile = File('$dataDir${Platform.pathSeparator}free_cache.json');
+    final cacheFile = File(CacheDir.file(dataDir, 'free_cache.json'));
     final claimedFile = File('$dataDir${Platform.pathSeparator}claimed_free.json');
 
     final claimedAppIds = <int>{};
@@ -1190,10 +1191,11 @@ class FreePackagesService {
   /// Persists fetched achievement counts into `free_cache.json`'s `achievements` map.
   static Future<void> saveAchievementCountsToCache(
     String dataDir,
-    Map<int, int> counts,
-  ) async {
+    Map<int, int> counts, {
+    bool onlyMissing = false, // v3.6.2: catalog counts never overwrite what the scan found
+  }) async {
     if (dataDir.isEmpty || counts.isEmpty) return;
-    final file = File('$dataDir${Platform.pathSeparator}free_cache.json');
+    final file = File(CacheDir.file(dataDir, 'free_cache.json'));
     try {
       final root = <String, dynamic>{'items': <String, dynamic>{}, 'achievements': <String, dynamic>{}};
       if (await file.exists()) {
@@ -1204,6 +1206,7 @@ class FreePackagesService {
           ? Map<String, dynamic>.from(root['achievements'] as Map)
           : <String, dynamic>{};
       counts.forEach((aid, cnt) {
+        if (onlyMissing && achMap.containsKey('$aid')) return;
         if (aid > 0 && cnt >= 0) achMap['$aid'] = cnt;
       });
       root['achievements'] = achMap;
@@ -1441,7 +1444,7 @@ class FreePackagesService {
     Map<int, int>? achCounts,
   }) async {
     if (dataDir.isEmpty || (batch.isEmpty && (achCounts == null || achCounts.isEmpty))) return;
-    final file = File('$dataDir${Platform.pathSeparator}free_cache.json');
+    final file = File(CacheDir.file(dataDir, 'free_cache.json'));
     try {
       final root = <String, dynamic>{
         'items': <String, dynamic>{},

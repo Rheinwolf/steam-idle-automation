@@ -12,6 +12,7 @@
 | `done.json` / `achievements_done.json` | 已完成的遊戲（以便停止後繼續） |
 | `claimed_free.json` | 已領取和已跳過的免費包、啟用計數器 |
 | `free_cache.json`、`appdetails_cache.json`、`license_kinds_cache.json`、`store_tags_cache.json`、`prices_cache.json` | Steam 商店資料快取;`free_cache.json` 和 `appdetails_cache.json` 以易讀格式儲存,每行一筆(3.3.8) |
+| `steam_catalog.json` (3.6.2) | 所有快取，放在獨立資料夾（預設 `<資料資料夾>\cache`，可在設定中變更）；3.6.2 新增：`steam_catalog.json` = Steam 上每個應用程式及其成就數量 |
 | `eta_stats.json` | 時間估算學到的內容 |
 | `window_python.json`、`window_flutter.json` | 視窗上次的位置（螢幕、位置、大小、最大化/全螢幕） |
 | `first_seen.json` | 遊戲首次出現的時間（退款保護） |

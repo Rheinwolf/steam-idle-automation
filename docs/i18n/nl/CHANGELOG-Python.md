@@ -4,6 +4,15 @@
 
 Beide programma's delen één versienummer en verschijnen in dezelfde release. Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [3.6.2] – 2026-12-20
+
+### Toegevoegd – De hele Steam-catalogus cachen, caches in een eigen map
+- **Hele Steam-catalogus (optioneel, standaard uit):** *Instellingen → Hele Steam-catalogus cachen* laadt de app-lijst en het aantal prestaties van **elke app op Steam** (Web API-sleutel + SteamID64) en voert de Steam-profielcontrole ("Steam is learning about this game") uit voor elk spel met prestaties – je eigen spellen eerst. Een nieuw spel is dan al bekend als het binnenkomt. Opgeslagen, gesorteerd 0 tot ∞, in `steam_catalog.json`.
+- **Bijwerken of opnieuw opbouwen:** *Catalogus bijwerken* vraagt alleen nieuwe en gewijzigde apps op (ook automatisch één keer per dag); *Catalogus opnieuw opbouwen …* verwijdert na een vraag `steam_catalog.json` en `profile_features_cache.json` en begint bij nul. De eerste volledige profielcontrole duurt ongeveer twee dagen op de achtergrond (één winkelpagina per 2,5 seconden), daarna komen alleen nieuwe spellen erbij.
+- **Free Packages** gebruikt de prestatie-aantallen van de catalogus en vraagt ze niet meer aan Steam.
+- **Cachemap:** alle caches staan nu in een eigen map, los van instellingen en voortgang – standaard `<gegevensmap>\cache`, elke andere map is te kiezen in de instellingen. Bestaande caches verhuizen er één keer heen, niets wordt overschreven of opnieuw geladen; updates raken ze nooit aan. Beide programma's gebruiken dezelfde map (`config.json`-sleutel `cache_dir`).
+- **Tests:** +6 Python (`tests/test_catalog.py`), +4 Flutter (`test/catalog_test.dart`)
+
 ## [3.6.1] – 2026-12-20
 
 ### Toegevoegd – Native Windows ARM64-downloads
