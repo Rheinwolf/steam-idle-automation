@@ -9,7 +9,7 @@ Les deux programmes partagent un même numéro de version et sont publiés ensem
 ### Modifié – la page Paramètres exploite la largeur des grands écrans
 - **Jusqu'à trois colonnes :** dans une fenêtre large (à partir d'environ 2100 px, p. ex. un écran 32" en plein écran), l'onglet Paramètres affiche ses groupes sur trois colonnes, à partir d'environ 1300 px sur deux, en dessous sur une seule comme avant. La colonne de chaque groupe est fixe, rien ne saute d'un endroit à l'autre.
 - **Les lignes passent à la ligne au lieu d'être coupées :** les rangées de boutons et de champs qui ne tiennent plus dans une colonne plus étroite continuent sur la ligne suivante, et les longs textes d'aide s'adaptent à la largeur de la colonne.
-- **Tests :** 3 nouveaux tests (`test_settings_layout.py`), 544 au total.
+- **Tests :** 3 nouveaux tests (`test_settings_layout.py`), 551 au total.
 
 ## [3.4.8] – 2026-12-19
 

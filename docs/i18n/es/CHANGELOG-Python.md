@@ -9,7 +9,7 @@ Ambos programas comparten un mismo número de versión y se publican juntos. Una
 ### Cambiado – la página de Ajustes aprovecha el ancho de las pantallas grandes
 - **Hasta tres columnas:** en una ventana ancha (desde unos 2100 px, p. ej. una pantalla de 32" a pantalla completa) la pestaña Ajustes muestra sus grupos en tres columnas, desde unos 1300 px en dos y por debajo en una, como antes. La columna de cada grupo es fija, así nada salta de sitio.
 - **Las filas se parten en vez de cortarse:** las filas de botones y campos que ya no caben en una columna más estrecha continúan en la línea siguiente, y los textos de ayuda largos se ajustan al ancho de la columna.
-- **Tests:** 3 tests nuevos (`test_settings_layout.py`), 544 en total.
+- **Tests:** 3 tests nuevos (`test_settings_layout.py`), 551 en total.
 
 ## [3.4.8] – 2026-12-19
 

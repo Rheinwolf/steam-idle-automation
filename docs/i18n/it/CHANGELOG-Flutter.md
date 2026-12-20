@@ -9,7 +9,7 @@ Entrambi i programmi condividono lo stesso numero di versione e vengono pubblica
 ### Modificato – la pagina Impostazioni sfrutta la larghezza degli schermi grandi
 - **Fino a tre colonne:** da circa 1900 px di larghezza della pagina (ad es. uno schermo da 32" a schermo intero) le schede delle impostazioni stanno su tre colonne, da circa 1150 px su due, sotto su una come prima. Sugli schermi alti la pagina ora resta in alto invece di fluttuare al centro.
 - **Obiettivo di prezzo:** i due menu a tendina hanno una larghezza fissa, così una voce lunga non allarga più la scheda oltre la sua colonna.
-- **Test:** 2 nuovi test (`settings_layout_test.dart`), 204 in totale.
+- **Test:** 2 nuovi test (`settings_layout_test.dart`), 206 in totale.
 
 ## [3.4.8] – 2026-12-19
 

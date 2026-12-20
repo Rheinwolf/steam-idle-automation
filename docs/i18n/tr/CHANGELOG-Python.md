@@ -9,7 +9,7 @@
 ### Değiştirildi – Ayarlar sayfası büyük ekranların genişliğini kullanıyor
 - **Üç sütuna kadar:** geniş bir pencerede (yaklaşık 2100 px'ten itibaren, örn. tam ekran 32" bir monitör) Ayarlar sekmesi gruplarını üç sütunda, yaklaşık 1300 px'ten itibaren iki sütunda, altında ise eskisi gibi tek sütunda gösterir. Hangi grubun hangi sütunda olduğu sabittir, böylece hiçbir şey yer değiştirmez.
 - **Satırlar kesilmek yerine alt satıra geçiyor:** daha dar bir sütuna artık sığmayan düğme ve alan sıraları bir sonraki satırda devam eder, uzun ipucu metinleri de sütun genişliğine göre kaydırılır.
-- **Testler:** 3 yeni test (`test_settings_layout.py`), toplam 544.
+- **Testler:** 3 yeni test (`test_settings_layout.py`), toplam 551.
 
 ## [3.4.8] – 2026-12-19
 

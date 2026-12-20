@@ -9,7 +9,7 @@ Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. We
 ### Zmieniono – strona Ustawień wykorzystuje szerokość dużych ekranów
 - **Do trzech kolumn:** w szerokim oknie (od ok. 2100 px, np. ekran 32" na pełnym ekranie) karta Ustawienia pokazuje grupy w trzech kolumnach, od ok. 1300 px w dwóch, poniżej jak dotąd w jednej. Przypisanie grup do kolumn jest stałe, więc nic nie przeskakuje.
 - **Wiersze się zawijają zamiast być ucinane:** rzędy przycisków i pól, które nie mieszczą się w węższej kolumnie, przechodzą do następnej linii, a długie podpowiedzi zawijają się do szerokości kolumny.
-- **Testy:** 3 nowe testy (`test_settings_layout.py`), łącznie 544.
+- **Testy:** 3 nowe testy (`test_settings_layout.py`), łącznie 551.
 
 ## [3.4.8] – 2026-12-19
 

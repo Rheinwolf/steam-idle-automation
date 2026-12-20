@@ -9,7 +9,7 @@ Os dois programas compartilham um mesmo número de versão e saem no mesmo relea
 ### Alterado – a página de Configurações aproveita a largura de telas grandes
 - **Até três colunas:** a partir de cerca de 1900 px de largura de página (por ex. um monitor de 32" em tela cheia) os cartões de configuração ficam em três colunas, a partir de cerca de 1150 px em duas e abaixo disso em uma, como antes. Em telas altas a página agora fica no topo em vez de flutuar no meio.
 - **Meta de preço:** os dois menus suspensos têm largura fixa, então uma entrada longa não deixa mais o cartão mais largo que sua coluna.
-- **Testes:** 2 testes novos (`settings_layout_test.dart`), 204 no total.
+- **Testes:** 2 testes novos (`settings_layout_test.dart`), 206 no total.
 
 ## [3.4.8] – 2026-12-19
 
