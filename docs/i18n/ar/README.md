@@ -220,11 +220,12 @@
 | 3.5.5 | يواصل العمل بجانب الساعة (أيقونة في شريط المهام مع نظرة عامة)، ويتذكر النافذة | ✅ |
 | 3.5.6 | شرح فحص ملف Steam الشخصي في الإعدادات وإمكانية إعادة بدئه؛ تصحيح رقم الملف الشخصي | ✅ |
 | 3.5.7 | خارطة الطريق كاملة من جديد، وكل إصدار يصبح عملية نشر على GitHub | ✅ |
+| 3.5.8 | ملفات ‎.exe‎ لنظام Windows بمُحمِّل إقلاع خاص وتفاصيل ملف (الناشر Rheinwolf)، إنذارات Defender الكاذبة أقل | ✅ |
 | 3.5.9 | كل إصدار يحصل أيضًا على حزمته؛ وسُجِّلت الإصدارات القديمة كعمليات نشر | ✅ |
 
 ## المجتمع
 
-[مدونة السلوك](CODE_OF_CONDUCT.md) · [المساهمة](CONTRIBUTING.md) · [سياسة الأمان](SECURITY.md) · [إمكانية الوصول](ACCESSIBILITY.md) · [الدعم](SUPPORT.md) · [الويكي](https://github.com/Rheinwolf/steam-idle-automation/wiki/ar-Home)
+[مدونة السلوك](CODE_OF_CONDUCT.md) · [المساهمة](CONTRIBUTING.md) · [سياسة الأمان](SECURITY.md) · [توقيع الشيفرة](CODE_SIGNING.md) · [إمكانية الوصول](ACCESSIBILITY.md) · [الدعم](SUPPORT.md) · [الويكي](https://github.com/Rheinwolf/steam-idle-automation/wiki/ar-Home)
 
 ## إخلاء المسؤولية
 

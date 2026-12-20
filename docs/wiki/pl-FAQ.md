@@ -43,7 +43,7 @@ Tak: *Ustawienia → Asystenci AI (MCP)*, zobacz [Asystenci AI](pl-AI-Assistants
 | Okno logowania od razu się zamyka | Aktualizacja Edge/Chrome; spróbuj ponownie lub użyj innej przeglądarki. |
 | Telefon się nie łączy | Ta sama sieć Wi-Fi? Zapora zezwala? Pilot włączony? Właściwy adres (nie 127.0.0.1)? W drodze: Tailscale. |
 | Przeglądarka ostrzega o certyfikacie | Normalne (certyfikat własny). Kontynuuj raz. |
-| SmartScreen / antywirus ostrzega | Program nie jest podpisany. Pobieraj tylko z oficjalnej strony Releases. |
+| Defender / SmartScreen / antywirus ostrzega („Trojan”, „Wacatac”) | Fałszywy alarm: program nie ma podpisu cyfrowego i jest spakowany PyInstallerem. Pobieraj tylko z oficjalnej strony Releases i porównaj podany tam SHA-256. Potem *Zezwól* w Zabezpieczeniach Windows i zgłoś plik na [microsoft.com/wdsi/filesubmission](https://www.microsoft.com/en-us/wdsi/filesubmission) (*Incorrectly detected*). |
 | macOS: „aplikacja jest uszkodzona” | `xattr -cr /Applications/SteamIdleAutomation.app` |
 
 ## Dzienniki

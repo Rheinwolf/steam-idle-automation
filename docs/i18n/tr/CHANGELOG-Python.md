@@ -10,6 +10,13 @@
 - **Her sürüm için paket:** *Record a deployment* iş akışı artık sürümün ghcr.io üzerinde paketi olup olmadığını da kontrol ediyor. Eksikse, o sürümün etiketinden bir kez oluşturup yayımlıyor. Yalnızca 0.1.1 eksikti; diğer tüm sürümlerin zaten bir paketi vardı.
 - **Her sürüm için dağıtım:** 0.1.1'den 3.5.7'ye kadar 111 sürümün tamamı artık sürüm sayfasına bağlantı veren GitHub dağıtımları olarak kayıtlı.
 - **Tests:** +1 (`tests/test_release_workflow.py`)
+## [3.5.8] – 2026-12-20
+
+### Değiştirildi – Windows .exe dosyaları Microsoft Defender'a artık kötü amaçlı yazılım gibi görünmüyor
+- **Kendi önyükleyicisi:** Microsoft Defender'ın makine öğrenmesi v3.5.7 Portable'ı "Truva atı" sandı – yanlış alarm. Nedeni, binlerce kötü amaçlı yazılımın bayt bayt paylaştığı hazır PyInstaller önyükleyicisi (.exe'nin başındaki küçük açıcı). Her sürüm artık kendi önyükleyicisini kaynak koddan derliyor; hazır olan geri gelirse bir kontrol sürümü durduruyor.
+- **Dosya ayrıntıları:** her Windows .exe artık yayıncıyı (Rheinwolf), ürünü, sürümü ve telif hakkını gösteriyor (sağ tık → *Özellikler* → *Ayrıntılar*).
+- **SSS:** Defender veya başka bir antivirüs programı bildirdiğinde ne yapılmalı.
+- **Tests:** +11 (`tests/test_defender_build.py`)
 
 ## [3.5.7] – 2026-12-20
 

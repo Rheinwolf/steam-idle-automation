@@ -228,6 +228,7 @@ The program speaks **MCP** (Model Context Protocol), the open standard that Clau
 | 3.5.5 | Keeps running next to the clock (tray icon with overview), remembers the window | ✅ |
 | 3.5.6 | Steam-profile check explained in the settings and can start over; profile number fixed | ✅ |
 | 3.5.7 | Complete roadmap again, every release becomes a GitHub deployment | ✅ |
+| 3.5.8 | Windows .exe with its own bootloader and file details (publisher Rheinwolf), fewer Defender false alarms | ✅ |
 | 3.5.9 | Every release also gets its package; old releases recorded as deployments | ✅ |
 
 ## For developers
@@ -246,7 +247,7 @@ The worker prints `STATUS starting|achievements|running|finished|stopped|error` 
 
 ## Community
 
-[Code of Conduct](CODE_OF_CONDUCT.md) · [Contributing](CONTRIBUTING.md) · [Security policy](SECURITY.md) · [Accessibility](ACCESSIBILITY.md) · [Support](SUPPORT.md) · [Wiki](https://github.com/Rheinwolf/steam-idle-automation/wiki)
+[Code of Conduct](CODE_OF_CONDUCT.md) · [Contributing](CONTRIBUTING.md) · [Security policy](SECURITY.md) · [Code signing policy](CODE_SIGNING.md) · [Accessibility](ACCESSIBILITY.md) · [Support](SUPPORT.md) · [Wiki](https://github.com/Rheinwolf/steam-idle-automation/wiki)
 
 ## Disclaimer
 

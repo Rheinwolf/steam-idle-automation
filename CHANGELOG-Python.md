@@ -10,6 +10,13 @@ Both programs share one version number and come in the same release. A version t
 - **Packages for every release:** the *Record a deployment* workflow now also checks that the version has its package on ghcr.io. If it is missing, it builds it once from that version's tag and publishes it. Only 0.1.1 was missing; every other release already had one.
 - **Deployments for every release:** all 111 releases, from 0.1.1 to 3.5.7, are now recorded as GitHub deployments that link to their release page.
 - **Tests:** +1 (`tests/test_release_workflow.py`)
+## [3.5.8] – 2026-12-20
+
+### Changed – Windows .exe files no longer look like malware to Microsoft Defender
+- **Own bootloader:** Microsoft Defender's machine learning called the v3.5.7 Portable a "Trojan" – a false alarm. The cause is the ready-made PyInstaller bootloader (the small unpacker at the start of the .exe), which thousands of malware samples share byte for byte. Every release now compiles its own bootloader from source, and a check stops the release if the stock one slips back in.
+- **File details:** every Windows .exe now names its publisher (Rheinwolf), product, version and copyright (right-click → *Properties* → *Details*).
+- **FAQ:** what to do when Defender or another virus scanner reports the program.
+- **Tests:** +11 (`tests/test_defender_build.py`)
 
 ## [3.5.7] – 2026-12-20
 

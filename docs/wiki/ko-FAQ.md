@@ -43,7 +43,7 @@ Steam은 계정당 동시에 32개를 허용합니다. 30개면 직접 쓸 여�
 | 로그인 창이 바로 닫힘 | Edge/Chrome 업데이트. 다시 시도하거나 다른 브라우저를 쓰세요. |
 | 휴대폰이 연결되지 않음 | 같은 Wi-Fi? 방화벽 허용? 리모컨 켜짐? 올바른 주소(127.0.0.1 아님)? 외출 중: Tailscale. |
 | 브라우저가 인증서 경고 | 정상입니다(자체 서명 인증서). 한 번 계속하세요. |
-| SmartScreen / 백신이 경고 | 프로그램에 코드 서명이 없습니다. 공식 Releases 페이지에서만 다운로드하세요. |
+| Defender / SmartScreen / 백신이 경고함("Trojan", "Wacatac") | 오탐입니다. 프로그램은 코드 서명이 없고 PyInstaller로 패키징되어 있습니다. 공식 Releases 페이지에서만 받고 표시된 SHA-256과 비교하세요. 그런 다음 Windows 보안에서 *허용*하고 [microsoft.com/wdsi/filesubmission](https://www.microsoft.com/en-us/wdsi/filesubmission)에 신고하세요(*Incorrectly detected*). |
 | macOS: "앱이 손상됨" | `xattr -cr /Applications/SteamIdleAutomation.app` |
 
 ## 로그

@@ -115,10 +115,86 @@ def _pyinstaller_common(version: str, *, windowed: bool = True) -> list[str]:
 
 # -- Windows -----------------------------------------------------------------
 
+PUBLISHER = "Rheinwolf"
+PRODUCT = "Steam Idle Automation"
+REPO_URL = "https://github.com/rheinwolf/steam-idle-automation"
+
+
+def version_tuple(version: str) -> tuple[int, int, int, int]:
+    """``"3.5.8"`` -> ``(3, 5, 8, 0)`` (Windows wants exactly four numbers)."""
+    parts = [int(p) for p in version.split(".") if p.isdigit()][:4]
+    return tuple(parts + [0] * (4 - len(parts)))  # type: ignore[return-value]
+
+
+def version_info_text(version: str, *, description: str, original_filename: str) -> str:
+    """Windows "Details" tab of the .exe (publisher, product, version).
+
+    An .exe without this block is one more thing that makes Microsoft Defender's
+    machine-learning guess "malware" – real programs almost always carry it.
+    """
+    vt = version_tuple(version)
+
+    def esc(text: str) -> str:
+        return text.replace("\\", "\\\\").replace("'", "\\'")
+
+    strings = [
+        ("CompanyName", PUBLISHER),
+        ("FileDescription", description),
+        ("FileVersion", version),
+        ("InternalName", PRODUCT),
+        ("LegalCopyright", f"Copyright (c) {PUBLISHER} - MIT License - {REPO_URL}"),
+        ("OriginalFilename", original_filename),
+        ("ProductName", PRODUCT),
+        ("ProductVersion", version),
+        ("Comments", f"Open source: {REPO_URL}"),
+    ]
+    rows = ",\n".join(f"          StringStruct('{k}', '{esc(v)}')" for k, v in strings)
+    return (
+        "VSVersionInfo(\n"
+        f"  ffi=FixedFileInfo(filevers={vt}, prodvers={vt}, mask=0x3f, flags=0x0,\n"
+        "                    OS=0x40004, fileType=0x1, subtype=0x0, date=(0, 0)),\n"
+        "  kids=[\n"
+        "    StringFileInfo([StringTable('040904B0', [\n"
+        f"{rows}\n"
+        "    ])]),\n"
+        "    VarFileInfo([VarStruct('Translation', [1033, 1200])])\n"
+        "  ]\n"
+        ")\n"
+    )
+
+
+VERSION_DIR = BUILD / "version"
+
+
+def version_file_path(exe_name: str) -> Path:
+    """``build/version/<exe stem>.txt`` – always inside ``build/version``."""
+    base = os.path.normpath(str(VERSION_DIR))
+    target = os.path.normpath(os.path.join(base, os.path.basename(exe_name).removesuffix(".exe") + ".txt"))
+    if not target.startswith(base + os.sep):
+        raise ValueError(f"bad exe name: {exe_name!r}")
+    return Path(target)
+
+
+def write_version_file(version: str, path: Path, *, description: str, original_filename: str) -> Path:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(version_info_text(version, description=description,
+                                      original_filename=original_filename), encoding="utf-8")
+    return path
+
+
+def _version_file_args(version: str, name: str, description: str) -> list[str]:
+    if sys.platform != "win32":
+        return []
+    target = write_version_file(version, version_file_path(f"{name}.exe"),
+                                description=description, original_filename=f"{name}.exe")
+    return ["--version-file", str(target)]
+
+
 def build_portable(version: str) -> Path:
     name = f"SteamIdleAutomation-v{version}-Python-Tkinter-Portable"
     cmd = [
         *_pyinstaller_common(version, windowed=True),
+        *_version_file_args(version, name, f"{PRODUCT} (Portable)"),
         "--onefile",
         "--name", name,
         "--workpath", str(BUILD / "portable"),
@@ -133,6 +209,7 @@ def build_portable(version: str) -> Path:
 def build_onedir(version: str, *, windowed: bool = True) -> Path:
     cmd = [
         *_pyinstaller_common(version, windowed=windowed),
+        *_version_file_args(version, "SteamIdleAutomation", PRODUCT),
         "--onedir",
         "--name", "SteamIdleAutomation",
         "--workpath", str(BUILD / "onedir"),
@@ -584,7 +661,16 @@ def main() -> int:
     parser.add_argument("--portable", action="store_true", help="Windows: portable .exe / macOS: .zip / Linux: .AppImage + .tar.gz")
     parser.add_argument("--installer", action="store_true", help="Windows: setup.exe / macOS: .dmg / Linux: .deb")
     parser.add_argument("--smoke-test", action="store_true", help="Smoke-test built executables after building")
+    parser.add_argument("--version-file", nargs=2, metavar=("EXE_NAME", "DESCRIPTION"),
+                        help="Only write build/version/<EXE_NAME>.txt (Windows version info for "
+                             "PyInstaller --version-file), print its path and exit")
     args = parser.parse_args()
+    if args.version_file:
+        exe_name, description = args.version_file
+        target = write_version_file(read_version(), version_file_path(exe_name),
+                                    description=description, original_filename=os.path.basename(exe_name))
+        print(target)
+        return 0
     do_portable = args.portable or not args.installer
     do_installer = args.installer or not args.portable
 

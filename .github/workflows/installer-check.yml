@@ -38,11 +38,23 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install Inno Setup 6.7.1 and PyInstaller
+      - name: Install Inno Setup 6.7.1
+        shell: pwsh
+        run: choco install innosetup --version=6.7.1 -y --force --no-progress
+
+      - name: Install PyInstaller with a self-built bootloader
+        # The ready-made PyInstaller bootloader (the small "unpacker" at the start
+        # of every .exe) is byte-for-byte the same one thousands of malware samples
+        # use, so Microsoft Defender's machine learning often calls our .exe a
+        # "Trojan" (v3.5.7). Building it from source here gives our .exe its own
+        # bootloader. Needs the C compiler (MSVC) that windows-latest already has.
         shell: pwsh
         run: |
-          choco install innosetup --version=6.7.1 -y --force --no-progress
-          python -m pip install --upgrade pip pyinstaller cryptography
+          python -m pip install --upgrade pip wheel cryptography
+          $env:PYINSTALLER_COMPILE_BOOTLOADER = "1"
+          python -m pip install --no-binary pyinstaller --no-cache-dir pyinstaller
+          if ($LASTEXITCODE) { throw "PyInstaller (own bootloader) failed to install" }
+          python packaging/check_bootloader.py
 
       - name: Compile every Setup script with stand-in program files (fast check)
         shell: pwsh

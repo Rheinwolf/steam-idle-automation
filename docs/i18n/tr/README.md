@@ -218,11 +218,12 @@ Program **MCP** (Model Context Protocol) konuşur; Claude, ChatGPT/Codex, Gemini
 | 3.5.5 | Saatin yanında çalışmaya devam eder (özet içeren tepsi simgesi), pencereyi hatırlar | ✅ |
 | 3.5.6 | Steam profili kontrolü ayarlarda açıklanır ve yeniden başlatılabilir; profil sayısı düzeltildi | ✅ |
 | 3.5.7 | Yol haritası yeniden tam, her sürüm bir GitHub dağıtımı olur | ✅ |
+| 3.5.8 | Kendi önyükleyicisi ve dosya ayrıntıları olan Windows .exe (yayıncı Rheinwolf), daha az Defender yanlış alarmı | ✅ |
 | 3.5.9 | Her sürüm kendi paketini de alır; eski sürümler dağıtım olarak kaydedildi | ✅ |
 
 ## Topluluk
 
-[Davranış Kuralları](CODE_OF_CONDUCT.md) · [Katkıda Bulunma](CONTRIBUTING.md) · [Güvenlik Politikası](SECURITY.md) · [Erişilebilirlik](ACCESSIBILITY.md) · [Destek](SUPPORT.md) · [Wiki](https://github.com/Rheinwolf/steam-idle-automation/wiki/tr-Home)
+[Davranış Kuralları](CODE_OF_CONDUCT.md) · [Katkıda Bulunma](CONTRIBUTING.md) · [Güvenlik Politikası](SECURITY.md) · [Kod imzalama](CODE_SIGNING.md) · [Erişilebilirlik](ACCESSIBILITY.md) · [Destek](SUPPORT.md) · [Wiki](https://github.com/Rheinwolf/steam-idle-automation/wiki/tr-Home)
 
 ## Sorumluluk reddi
 
