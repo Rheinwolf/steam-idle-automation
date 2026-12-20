@@ -72,7 +72,7 @@ class ProfileFeaturesCache:
         self._dirty = False
         if path is not None:
             try:
-                raw = json.loads(path.read_text(encoding="utf-8"))
+                raw = safe_store.read_json(path, {}, expect=dict, recover=False) or {}
                 for key, val in (raw.get("apps") or {}).items():
                     status = str(val.get("status") or "")
                     if status in TTL_SECONDS:
