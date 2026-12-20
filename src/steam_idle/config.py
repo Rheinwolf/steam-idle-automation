@@ -342,6 +342,10 @@ class Settings:
     remote_cert_every: int = 30           # with "interval": renew after this many …
     remote_cert_unit: str = "days"        # … "days" or "weeks"
     remote_pair_secret: str = ""          # proves renewed certificates to paired phones; new with "New code"
+    ai_enabled: bool = False              # AI assistants (MCP) may read status/lists on http://127.0.0.1:ai_port/mcp
+    ai_control: bool = False              # … and may start/stop modes (off = read-only)
+    ai_port: int = 8766
+    ai_key: str = ""                      # Bearer key of the MCP endpoint, made when first turned on
     debug_log_level: str = LOG_IMPORTANT  # "off" | "important" | "all" – continuous file logging level
     log_rotate_mb: int = 10               # split the log file at this size; 0 = never split
     log_keep_files: int = 3               # old parts kept after a split; 0 = keep all of them
@@ -587,6 +591,13 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     if settings.remote_cert_unit not in ("days", "weeks"):
         settings.remote_cert_unit = "days"
     settings.remote_pair_secret = str(settings.remote_pair_secret or "").strip()
+    settings.ai_enabled = settings.ai_enabled is True
+    settings.ai_control = settings.ai_control is True
+    try:
+        settings.ai_port = max(1024, min(int(settings.ai_port), 65535))
+    except (TypeError, ValueError):
+        settings.ai_port = 8766
+    settings.ai_key = str(settings.ai_key or "").strip()
     settings.watch_for_new_games = bool(settings.watch_for_new_games)
     settings.debug_log_level = normalize_log_level(settings.debug_log_level)
     settings.log_rotate_mb = clamp_rotate_mb(settings.log_rotate_mb)

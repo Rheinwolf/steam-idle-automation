@@ -23,6 +23,9 @@ Mismas funciones. Flutter es más moderno (solo Windows); Python también funcio
 **Encontré un error / un problema de seguridad.**
 Errores: abre un [issue](https://github.com/Rheinwolf/steam-idle-automation/issues/new/choose). Problemas de seguridad: infórmalos en privado, ver la [política de seguridad](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/i18n/es/SECURITY.md).
 
+**¿Puedo preguntar el estado a Claude, ChatGPT u otra IA?**
+Sí: *Ajustes → Asistentes de IA (MCP)*, ver [Asistentes de IA](es-AI-Assistants).
+
 ## Problemas
 
 | Problema | Solución |

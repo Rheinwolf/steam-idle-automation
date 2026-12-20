@@ -90,6 +90,24 @@ Eine echte App statt der Browserseite – dieselben Funktionen, dazu QR-Scanner,
 - **iPhone:** `SteamIdleAutomation-vX.Y.Z-iOS-unsigned.ipa` laden und mit [Sideloadly](https://sideloadly.io/) und deiner eigenen Apple-ID (kostenlos) installieren. Apple lässt solche Apps 7 Tage laufen; Sideloadly erneuert sie automatisch, solange es am PC läuft.
 - **Koppeln:** am PC *Einstellungen → Handy-Fernbedienung* einschalten, in der App *PC hinzufügen → QR-Code scannen* tippen.
 
+## 🤖 KI-Assistenten (MCP) (neu in 3.5.3)
+
+Frag eine KI nach deinem Idlen, statt dich durch Listen zu klicken: *„Wie weit ist meine Bibliothek?“*, *„Welche 10 Spiele sind fast fertig?“*, *„Warum pausiert Free Packages?“*, *„Wie funktioniert das Preis-Ziel?“* – und, wenn du es erlaubst, *„Stopp die Spielzeit“*.
+
+Das Programm spricht **MCP** (Model Context Protocol), den offenen Standard, den Claude, ChatGPT/Codex, Gemini CLI, Cursor, VS Code, Windsurf, LM Studio und viele mehr verstehen. Eine Schnittstelle für jede KI – keine braucht eine eigene.
+
+1. *Einstellungen → KI-Assistenten (MCP) → KI-Assistenten erlauben.*
+2. Auf **Claude Desktop verbinden** klicken – oder **Andere KI-Apps…**, deine App wählen und den angezeigten Text kopieren.
+3. Die KI-App ganz beenden und neu starten. Fragen: *„Wie weit ist Steam Idle Automation?“*
+
+- **Immer (nur lesen):** Stand aller drei Modi mit Restzeit · die großen Listen (Tausende Spiele) nach Name, Status, Fortschritt, Stunden oder offenen Achievements durchsuchen · Statistik einer Liste · ein Spiel überall finden · das Protokoll (Geheimnisse gefiltert) · Ereignisse (Lauf fertig, Ziel erreicht, Pakete dazu) · dieses Handbuch in 17 Sprachen.
+- **Nur mit *Steuern erlauben*:** Spielzeit, Achievements und Free Packages starten/stoppen · Bibliothek neu laden · Spiele gleichzeitig · ein Spiel starten/stoppen. Achievements brauchen zusätzlich dein *Ja* im Chat: Die KI muss vorher fragen.
+- **Standardmäßig aus.** Steuern ist ein zweiter, eigener Schalter (fragt einmal nach).
+- Lauscht **nur auf 127.0.0.1** – nichts in deinem Netzwerk oder im Internet kommt heran.
+- Gibt nie den Steam-Web-API-Schlüssel, Login-Cookies, den Handy-Code oder dessen Geheimnis heraus. Protokollzeilen werden gefiltert.
+- 📖 [Wiki: KI-Assistenten (MCP)](https://github.com/Rheinwolf/steam-idle-automation/wiki/de-AI-Assistants) · [docs/MCP.md](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/MCP.md) · [Claude Skill](https://github.com/Rheinwolf/steam-idle-automation/tree/main/integrations/claude-skill)
+
+
 ## Fahrplan
 
 | Version | Inhalt | Status |

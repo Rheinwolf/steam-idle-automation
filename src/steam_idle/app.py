@@ -78,7 +78,7 @@ from .scheduler import (MODE_ACHIEVEMENTS, MODE_IDLE, SKIP_DONE, SKIP_EXCLUDED, 
 from .steam_login import capture_steam_login, clear_login_profile, refresh_steam_cookies_headless
 from .steamworks import SteamworksError, find_dll
 from .virtual_table import VirtualTable
-from . import autostart, card_farming, collections_tidy, dialog_place, free_watch, play_detect, key_redeem, license_cleanup, price_target, purchase_result, qrcodegen, refund_guard, remote_server, remote_tls, savegames, stats_dashboard, storage, updater, wishlist
+from . import ai_server, autostart, card_farming, collections_tidy, dialog_place, free_watch, play_detect, key_redeem, license_cleanup, mcp_setup, price_target, purchase_result, qrcodegen, refund_guard, remote_server, remote_tls, savegames, stats_dashboard, storage, updater, wishlist
 
 # Emergency brake for silent session renewals inside the Free Packages pipeline
 RENEW_BRAKE_MAX = 3
@@ -368,12 +368,12 @@ def apply_theme(root: tk.Tk) -> ttk.Style:
 # Fixed on purpose: a group never jumps to another column when something opens or closes.
 SETTINGS_COLUMNS = {
     1: [["group_account", "group_run", "group_library", "group_extras",
-         "remote_group", "free_group_session", "free_group_pipeline"]],
-    2: [["group_account", "group_run", "group_library", "remote_group"],
+         "remote_group", "ai_group", "free_group_session", "free_group_pipeline"]],
+    2: [["group_account", "group_run", "group_library", "remote_group", "ai_group"],
         ["group_extras", "free_group_session", "free_group_pipeline"]],
     3: [["group_account", "group_run"],
         ["group_library", "group_extras"],
-        ["remote_group", "free_group_session", "free_group_pipeline"]],
+        ["remote_group", "ai_group", "free_group_session", "free_group_pipeline"]],
 }
 
 
@@ -548,6 +548,8 @@ class App:
             self.root.after(4000, lambda: self.on_check_updates(manual=False))
         if self.settings.remote_enabled:
             self.root.after(300, self._remote_start)
+        if self.settings.ai_enabled:
+            self.root.after(400, self._ai_start)
         self._autostart_begin()
 
     # -- layout --------------------------------------------------------------
@@ -1410,6 +1412,7 @@ class App:
                   wraplength=820, justify="left").grid(row=6, column=0, columnspan=3, sticky="w", pady=(0, 3))
 
         self._build_remote_group(inner, 6)
+        self._build_ai_group(inner)
 
         actions = ttk.Frame(inner)
         actions.grid(row=1, column=0, columnspan=3, sticky="w", pady=(2, 6))
@@ -3050,6 +3053,253 @@ class App:
         self._save_settings(self.settings)
         if self.settings.remote_enabled:
             self._remote_start()
+
+    # -- AI assistants (MCP, v3.5.3) ------------------------------------------
+    def _build_ai_group(self, inner: ttk.Frame) -> None:
+        t, s = self.t, self.settings
+        grp = ttk.Labelframe(inner, text=t("ai_group"), padding=(10, 6))
+        self._settings_groups["ai_group"] = grp
+        grp.columnconfigure(1, weight=1)
+        ttk.Label(grp, text=t("ai_intro"), style="Muted.TLabel", wraplength=820, justify="left"
+                  ).grid(row=0, column=0, columnspan=3, sticky="w", pady=(0, 4))
+        top = ttk.Frame(grp)
+        top.grid(row=1, column=0, columnspan=3, sticky="w")
+        self.vars["ai_enabled"] = tk.BooleanVar(value=bool(s.ai_enabled))
+        ttk.Checkbutton(top, text="🤖 " + t("ai_enable"), variable=self.vars["ai_enabled"],
+                        command=self._ai_toggle).pack(side="left")
+        ttk.Label(top, text=t("remote_port") + ":").pack(side="left", padx=(16, 4))
+        self.vars["ai_port"] = tk.StringVar(value=str(s.ai_port))
+        port_box = ttk.Spinbox(top, from_=1024, to=65535, increment=1, width=7, textvariable=self.vars["ai_port"])
+        port_box.pack(side="left")
+        port_box.bind("<FocusOut>", lambda _e: self._ai_apply_port())
+        port_box.bind("<Return>", lambda _e: self._ai_apply_port())
+        self.ai_state_var = tk.StringVar(value="")
+        ttk.Label(grp, textvariable=self.ai_state_var, style="Hint.TLabel").grid(row=2, column=0, columnspan=3,
+                                                                                sticky="w", pady=(1, 0))
+
+        ctl = ttk.Frame(grp)
+        ctl.grid(row=3, column=0, columnspan=3, sticky="w", pady=(2, 0))
+        self.vars["ai_control"] = tk.BooleanVar(value=bool(s.ai_control))
+        self.ai_control_box = ttk.Checkbutton(ctl, text="🎮 " + t("ai_control"), variable=self.vars["ai_control"],
+                                              command=self._ai_apply_control)
+        self.ai_control_box.pack(side="left")
+        ttk.Label(grp, text=t("ai_control_hint"), style="Muted.TLabel", wraplength=820, justify="left"
+                  ).grid(row=4, column=0, columnspan=3, sticky="w", pady=(0, 2))
+
+        body = ttk.Frame(grp)
+        body.grid(row=5, column=0, columnspan=3, sticky="w", pady=(4, 2))
+        self.ai_body = body
+        steps = ttk.Frame(body)
+        steps.pack(anchor="w", fill="x")
+        ttk.Button(steps, text="⚡ " + t("ai_connect_claude"), style="Accent.TButton",
+                   command=self._ai_connect_claude).pack(side="left")
+        ttk.Button(steps, text="🧩 " + t("ai_other_apps"), command=self._ai_setup_dialog).pack(side="left", padx=(8, 0))
+        ttk.Label(body, text=t("ai_connect_hint"), style="Hint.TLabel", wraplength=820, justify="left"
+                  ).pack(anchor="w", pady=(2, 6))
+        addr = ttk.Frame(body)
+        addr.pack(anchor="w", fill="x", pady=(0, 2))
+        ttk.Label(addr, text=t("ai_address") + ":").pack(side="left")
+        self.ai_url_var = tk.StringVar(value="")
+        ttk.Label(addr, textvariable=self.ai_url_var, style="Hint.TLabel").pack(side="left", padx=(6, 8))
+        ttk.Button(addr, text="📋 " + t("ai_copy"), style="Compact.TButton",
+                   command=lambda: self._ai_copy(ai_server.endpoint_url(self.settings.ai_port))).pack(side="left")
+        keyrow = ttk.Frame(body)
+        keyrow.pack(anchor="w", fill="x", pady=(0, 2))
+        ttk.Label(keyrow, text=t("ai_key") + ":").pack(side="left")
+        self.ai_key_var = tk.StringVar(value="")
+        ttk.Label(keyrow, textvariable=self.ai_key_var, font=("Consolas", 10)).pack(side="left", padx=(6, 8))
+        self._ai_key_visible = False
+        self.ai_show_btn = ttk.Button(keyrow, text="👁 " + t("ai_show"), style="Compact.TButton",
+                                      command=self._ai_toggle_key)
+        self.ai_show_btn.pack(side="left")
+        ttk.Button(keyrow, text="📋 " + t("ai_copy"), style="Compact.TButton",
+                   command=lambda: self._ai_copy(self.settings.ai_key)).pack(side="left", padx=(6, 0))
+        ttk.Button(keyrow, text="🔄 " + t("ai_new_key"), style="Compact.TButton",
+                   command=self._ai_new_key).pack(side="left", padx=(6, 0))
+        self.ai_client_var = tk.StringVar(value="")
+        ttk.Label(body, textvariable=self.ai_client_var, style="Muted.TLabel").pack(anchor="w", pady=(2, 0))
+        ttk.Label(body, text=t("ai_safety"), style="Muted.TLabel", wraplength=820, justify="left"
+                  ).pack(anchor="w", pady=(4, 0))
+        self._ai_refresh_ui()
+
+    def _ai_refresh_ui(self) -> None:
+        if not hasattr(self, "ai_state_var"):
+            return
+        s, t = self.settings, self.t
+        server = getattr(self, "_ai_server", None)
+        running = bool(server and server.running)
+        err = getattr(self, "_ai_error", "")
+        if err:
+            self.ai_state_var.set(err)
+        elif s.ai_enabled:
+            mode = t("ai_mode_control") if s.ai_control else t("ai_mode_read")
+            state = (f"● {t('ai_active')} · {mode} · {ai_server.endpoint_url(s.ai_port)}") if running else t("remote_off")
+            self.ai_state_var.set(state)
+        else:
+            self.ai_state_var.set("")
+        self.ai_control_box.configure(state="normal" if s.ai_enabled else "disabled")
+        if not (s.ai_enabled and running):
+            self.ai_body.grid_remove()
+            return
+        self.ai_body.grid()
+        self.ai_url_var.set(ai_server.endpoint_url(s.ai_port))
+        self.ai_key_var.set(s.ai_key if self._ai_key_visible else ai_server.mask_key(s.ai_key))
+        self.ai_show_btn.configure(text=("🙈 " + t("ai_hide")) if self._ai_key_visible else ("👁 " + t("ai_show")))
+        if server is not None and server.last_client:
+            when = time.strftime("%H:%M", time.localtime(server.last_seen)) if server.last_seen else "–"
+            self.ai_client_var.set(t("ai_last_client", client=server.last_client, time=when))
+        else:
+            self.ai_client_var.set(t("ai_no_client"))
+
+    def _ai_start(self) -> None:
+        s = self.settings
+        if not s.ai_key:
+            s.ai_key = ai_server.generate_key()
+            self._save_settings(s)
+        if getattr(self, "_ai_server", None) is None:
+            bridge = remote_server.UiThreadBridge(self, lambda fn: self.events.put(("call", fn)))
+            self._ai_server = ai_server.AiServer(bridge, version=__version__,
+                                                 control_allowed=lambda: bool(self.settings.ai_enabled
+                                                                              and self.settings.ai_control))
+        try:
+            self._ai_server.start(int(s.ai_port), s.ai_key)
+            self._ai_error = ""
+            self._append(self.t("ai_log_started", url=ai_server.endpoint_url(s.ai_port)), component="remote")
+            if not getattr(self, "_ai_ui_timer", None):
+                self._ai_ui_timer = self.root.after(10_000, self._ai_ui_tick)
+        except OSError as exc:
+            self._ai_error = self.t("remote_port_busy", port=s.ai_port)
+            self._append(f"{self._ai_error} ({exc})", level=LVL_WARN, component="remote")
+        self._ai_refresh_ui()
+
+    def _ai_ui_tick(self) -> None:
+        self._ai_ui_timer = None
+        server = getattr(self, "_ai_server", None)
+        if server is None or not server.running or self._closing:
+            return
+        self._ai_refresh_ui()
+        self._ai_ui_timer = self.root.after(10_000, self._ai_ui_tick)
+
+    def _ai_stop(self) -> None:
+        server = getattr(self, "_ai_server", None)
+        if server is not None:
+            server.stop()
+
+    def _ai_toggle(self) -> None:
+        s = self.settings
+        s.ai_enabled = bool(self.vars["ai_enabled"].get())
+        self._save_settings(s)
+        if s.ai_enabled:
+            self._ai_start()
+        else:
+            self._ai_stop()
+            self._ai_error = ""
+            self._append(self.t("ai_log_stopped"), component="remote")
+            self._ai_refresh_ui()
+
+    def _ai_apply_control(self) -> None:
+        want = bool(self.vars["ai_control"].get())
+        if want and not self.settings.ai_control:
+            if not messagebox.askyesno(self.t("title"), self.t("ai_control_confirm")):
+                self.vars["ai_control"].set(False)
+                return
+        self.settings.ai_control = want
+        self._save_settings(self.settings)
+        self._append(self.t("ai_log_control_on" if want else "ai_log_control_off"), component="remote")
+        self._ai_refresh_ui()
+
+    def _ai_apply_port(self) -> None:
+        try:
+            port = int(str(self.vars["ai_port"].get()).strip())
+        except ValueError:
+            port = self.settings.ai_port
+        port = max(1024, min(port, 65535))
+        self.vars["ai_port"].set(str(port))
+        if port == self.settings.ai_port:
+            return
+        self.settings.ai_port = port
+        self._save_settings(self.settings)
+        if self.settings.ai_enabled:
+            self._ai_start()
+
+    def _ai_toggle_key(self) -> None:
+        self._ai_key_visible = not self._ai_key_visible
+        self._ai_refresh_ui()
+
+    def _ai_copy(self, text: str) -> None:
+        try:
+            self.root.clipboard_clear()
+            self.root.clipboard_append(text)
+            self.status.set(self.t("ai_copied"))
+        except tk.TclError:
+            pass
+
+    def _ai_new_key(self) -> None:
+        if not messagebox.askyesno(self.t("title"), self.t("ai_new_key_confirm")):
+            return
+        self.settings.ai_key = ai_server.generate_key()
+        self._save_settings(self.settings)
+        if self.settings.ai_enabled:
+            self._ai_start()
+
+    def _ai_connect_claude(self) -> None:
+        command, args, env = mcp_setup.stdio_command()
+        try:
+            files = mcp_setup.install_claude_desktop(command, args, env)
+        except (mcp_setup.SetupError, OSError) as exc:
+            messagebox.showerror(self.t("title"), self.t("ai_connect_failed", error=exc))
+            return
+        self._append(self.t("ai_log_connected", file=", ".join(str(f) for f in files)), component="remote")
+        messagebox.showinfo(self.t("title"), self.t("ai_connect_done", file=str(files[0]) if files else "–"))
+
+    def _ai_setup_dialog(self) -> None:
+        t = self.t
+        win = tk.Toplevel(self.root)
+        win.title(t("ai_other_apps"))
+        win.geometry("760x520")
+        win.configure(bg=PANEL)
+        frm = ttk.Frame(win, padding=12)
+        frm.pack(fill="both", expand=True)
+        ttk.Label(frm, text=t("ai_setup_intro"), wraplength=720, justify="left").pack(anchor="w")
+        row = ttk.Frame(frm)
+        row.pack(anchor="w", pady=(8, 4), fill="x")
+        ttk.Label(row, text=t("ai_setup_app") + ":").pack(side="left")
+        names = [mcp_setup.CLIENT_NAMES[c] for c in mcp_setup.CLIENTS]
+        choice = tk.StringVar(value=names[0])
+        box = ttk.Combobox(row, state="readonly", values=names, textvariable=choice, width=30)
+        box.pack(side="left", padx=(6, 0))
+        place_var = tk.StringVar(value="")
+        ttk.Label(frm, textvariable=place_var, style="Hint.TLabel").pack(anchor="w", pady=(2, 2))
+        text = scrolledtext.ScrolledText(win, wrap="none", bg=CARD, fg=TEXT, bd=0, height=12,
+                                         highlightthickness=0, padx=10, pady=8, font=("Consolas", 10))
+        text.pack(in_=frm, fill="both", expand=True, pady=(2, 6))
+        hint_var = tk.StringVar(value="")
+        ttk.Label(frm, textvariable=hint_var, style="Muted.TLabel", wraplength=720, justify="left"
+                  ).pack(anchor="w")
+        btns = ttk.Frame(frm)
+        btns.pack(anchor="w", pady=(8, 0))
+
+        def current() -> str:
+            return mcp_setup.CLIENTS[names.index(choice.get())] if choice.get() in names else mcp_setup.CLIENTS[0]
+
+        def show(_e=None) -> None:
+            client = current()
+            command, args, env = mcp_setup.stdio_command()
+            snip = mcp_setup.snippet(client, command, args, env, ai_server.endpoint_url(self.settings.ai_port),
+                                     self.settings.ai_key)
+            text.configure(state="normal")
+            text.delete("1.0", "end")
+            text.insert("1.0", snip)
+            text.configure(state="disabled")
+            place_var.set("📄 " + mcp_setup.CLIENT_PLACES[client])
+            hint_var.set(t("ai_setup_hint_" + ("http" if client == "http" else
+                                               "cli" if client == "claude_code" else "file")))
+
+        box.bind("<<ComboboxSelected>>", show)
+        ttk.Button(btns, text="📋 " + t("ai_copy"), style="Accent.TButton",
+                   command=lambda: self._ai_copy(text.get("1.0", "end").strip())).pack(side="left")
+        ttk.Button(btns, text=t("coll_close"), command=win.destroy).pack(side="left", padx=(8, 0))
+        show()
 
     # The bridge methods below run on the Tk thread (UiThreadBridge).
     @staticmethod
@@ -8466,6 +8716,7 @@ class App:
                     pass
             self._read_form_silently()
             self._remote_stop()
+            self._ai_stop()
             self._dlog.remove_listener(self._on_dlog_entry)
             self._dlog.end_session("clean shutdown")
         finally:

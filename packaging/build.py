@@ -37,6 +37,7 @@ ICON_ICO = ROOT / "assets" / "icon.ico"
 ICON_PNG = ROOT / "assets" / "icon.png"
 REMOTE_WEB = ROOT / "src" / "steam_idle" / "remote_web" / "index.html"
 ICON_ICNS = ROOT / "assets" / "icon.icns"
+WIKI = ROOT / "docs" / "wiki"
 ISS = ROOT / "packaging" / "installer.iss"
 MACOS_BUNDLE_ID = "io.github.rheinwolf.steam-idle-automation"
 
@@ -104,6 +105,9 @@ def _pyinstaller_common(version: str, *, windowed: bool = True) -> list[str]:
         cmd += ["--add-data", f"{ICON_PNG}{os.pathsep}assets"]
     # Phone remote control page (served by steam_idle.remote_server)
     cmd += ["--add-data", f"{REMOTE_WEB}{os.pathsep}steam_idle/remote_web"]
+    # The manual (wiki, 17 languages): AI assistants read it through MCP (get_help, sia://help/…)
+    cmd += ["--add-data", f"{WIKI}{os.pathsep}docs/wiki"]
+    cmd += ["--hidden-import", "steam_idle.mcp_stdio"]
     for mod in EXCLUDES:
         cmd += ["--exclude-module", mod]
     return cmd
@@ -493,6 +497,30 @@ def _smoke_worker_binary(label: str, exe: Path, extra_env: dict[str, str] | None
                 f"stdout={proc.stdout!r}, stderr={proc.stderr!r}"
             )
         print(f"Smoke test OK: {label} ({mode})")
+    _smoke_mcp(label, exe, extra_env)
+
+
+def _smoke_mcp(label: str, exe: Path, extra_env: dict[str, str] | None = None) -> None:
+    """``--mcp`` must answer MCP over stdin/stdout (also in the windowed .exe) and find the bundled manual."""
+    import json
+    import tempfile
+    msgs = [
+        {"jsonrpc": "2.0", "id": 1, "method": "initialize",
+         "params": {"protocolVersion": "2025-06-18", "capabilities": {}, "clientInfo": {"name": "smoke", "version": "1"}}},
+        {"jsonrpc": "2.0", "method": "notifications/initialized"},
+        {"jsonrpc": "2.0", "id": 2, "method": "tools/call", "params": {"name": "get_help", "arguments": {"topic": "AI-Assistants"}}},
+    ]
+    with tempfile.TemporaryDirectory() as tmp:
+        env = dict(os.environ, SIA_DATA_DIR=tmp, **(extra_env or {}))
+        proc = subprocess.run([str(exe), "--mcp"], input="".join(json.dumps(m) + "\n" for m in msgs),
+                              env=env, capture_output=True, text=True, encoding="utf-8", timeout=60)
+    answers = [json.loads(x) for x in proc.stdout.splitlines() if x.strip()]
+    ok = (len(answers) == 2 and answers[0].get("result", {}).get("serverInfo", {}).get("name") == "steam-idle-automation"
+          and "MCP" in answers[1].get("result", {}).get("content", [{}])[0].get("text", ""))
+    if not ok:
+        raise RuntimeError(f"MCP smoke test failed for {label}: exit={proc.returncode}, "
+                           f"stdout={proc.stdout[:2000]!r}, stderr={proc.stderr[:2000]!r}")
+    print(f"Smoke test OK: {label} (--mcp)")
 
 
 def _smoke_macos_zip(version: str, arch: str) -> None:

@@ -1,0 +1,57 @@
+# KI-Assistenten (MCP) 🤖
+
+Frag eine KI nach deinem Idlen, statt dich durch Listen zu klicken: *„Wie weit ist meine Bibliothek?“*, *„Welche 10 Spiele sind fast fertig?“*, *„Warum pausiert Free Packages?“*, *„Wie funktioniert das Preis-Ziel?“* – und, wenn du es erlaubst, *„Stopp die Spielzeit“*.
+
+Das Programm spricht **MCP** (Model Context Protocol), den offenen Standard, den Claude, ChatGPT/Codex, Gemini CLI, Cursor, VS Code, Windsurf, LM Studio und viele mehr verstehen. Eine Schnittstelle für jede KI – keine braucht eine eigene.
+
+Stell dir MCP wie eine Universal-Steckdose vor: Das Programm ist die Steckdose, jede KI-App bringt denselben Stecker mit.
+
+> Python-Ausgabe (ab 3.5.3). Die Flutter-Ausgabe folgt.
+
+## Einschalten (2 Klicks)
+
+1. *Einstellungen → KI-Assistenten (MCP) → KI-Assistenten erlauben.*
+2. Auf **Claude Desktop verbinden** klicken – oder **Andere KI-Apps…**, deine App wählen und den angezeigten Text kopieren.
+3. Die KI-App ganz beenden und neu starten. Fragen: *„Wie weit ist Steam Idle Automation?“*
+
+Lass das Programm laufen: Die KI redet mit ihm, solange es offen ist. Ist es zu, bekommt die KI eine klare Antwort „bitte das Programm starten“.
+
+## Welche KI-App, welcher Weg?
+
+| KI-App | Wie | Wo |
+|---|---|---|
+| Claude Desktop | Knopf *Claude Desktop verbinden* | wird für dich eingetragen |
+| Claude Code | eine Zeile im Terminal (`claude mcp add …`) | *Andere KI-Apps…* |
+| Cursor · Windsurf · LM Studio · Gemini CLI | JSON in deren `mcp.json`/`settings.json` einfügen | *Andere KI-Apps…* |
+| VS Code (Copilot) | `.vscode/mcp.json` | *Andere KI-Apps…* |
+| OpenAI Codex CLI | `~/.codex/config.toml` | *Andere KI-Apps…* |
+| Apps, die nur eine URL nehmen | `http://127.0.0.1:8766/mcp` + header `Authorization: Bearer <key>` | *Andere KI-Apps…* |
+
+Webseiten in der Cloud (chatgpt.com, gemini.google.com) erreichen deinen PC nicht direkt. Nimm die Desktop- oder Kommandozeilen-Apps oben.
+
+## Was die KI kann
+
+**Immer (nur lesen):** Stand aller drei Modi mit Restzeit · die großen Listen (Tausende Spiele) nach Name, Status, Fortschritt, Stunden oder offenen Achievements durchsuchen · Statistik einer Liste · ein Spiel überall finden · das Protokoll (Geheimnisse gefiltert) · Ereignisse (Lauf fertig, Ziel erreicht, Pakete dazu) · dieses Handbuch in 17 Sprachen.
+
+**Nur mit *Steuern erlauben*:** Spielzeit, Achievements und Free Packages starten/stoppen · Bibliothek neu laden · Spiele gleichzeitig · ein Spiel starten/stoppen. Achievements brauchen zusätzlich dein *Ja* im Chat: Die KI muss vorher fragen.
+
+## Sicherheit
+
+- **Standardmäßig aus.** Steuern ist ein zweiter, eigener Schalter (fragt einmal nach).
+- Lauscht **nur auf 127.0.0.1** – nichts in deinem Netzwerk oder im Internet kommt heran.
+- Braucht einen **eigenen Schlüssel** (nicht den Handy-Code). 10 falsche Schlüssel sperren für eine Minute. *Neuer Schlüssel* trennt Apps, die die URL nutzen; über `--mcp` verbundene Apps holen sich den Schlüssel selbst aus dem Programm.
+- Gibt nie den Steam-Web-API-Schlüssel, Login-Cookies, den Handy-Code oder dessen Geheimnis heraus. Protokollzeilen werden gefiltert.
+- Webseiten können es nicht missbrauchen (Anfragen fremder Herkunft werden abgelehnt).
+
+## Für Neugierige
+
+| | |
+|---|---|
+| Endpoint | `POST http://127.0.0.1:8766/mcp` (Streamable HTTP, JSON) |
+| stdio | `SteamIdleAutomation.exe --mcp` (`python -m steam_idle.mcp_stdio`) |
+| Tools | `get_status`, `search_games`, `find_game`, `library_stats`, `get_log`, `get_events`, `get_help` · `start_mode`, `stop_mode`, `reload_library`, `set_playtime_slots`, `toggle_game` |
+| Resources | `sia://status`, `sia://help/<lang>/<page>` |
+| Prompts | `status_report`, `what_next` |
+| Claude skill | `integrations/claude-skill/` |
+
+Details für Entwickler: [docs/MCP.md](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/MCP.md).

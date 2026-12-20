@@ -23,6 +23,9 @@ Steam हर खाते में एक साथ 32 की अनुमत�
 **मुझे बग / सुरक्षा समस्या मिली।**
 बग: एक [issue](https://github.com/Rheinwolf/steam-idle-automation/issues/new/choose) खोलें। सुरक्षा समस्याएँ निजी रूप से रिपोर्ट करें, देखें [सुरक्षा नीति](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/i18n/hi/SECURITY.md)।
 
+**क्या मैं Claude, ChatGPT या किसी और AI से स्थिति पूछ सकता/सकती हूँ?**
+हाँ: *सेटिंग्स → AI असिस्टेंट (MCP)*, देखें [AI असिस्टेंट](hi-AI-Assistants)।
+
 ## समस्याएँ
 
 | समस्या | समाधान |

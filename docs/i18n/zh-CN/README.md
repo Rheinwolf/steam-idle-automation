@@ -85,6 +85,24 @@ Steam Idle Automation 以 **两个独立程序** 提供，你可以分别安装�
 - **iPhone：** 下载 `SteamIdleAutomation-vX.Y.Z-iOS-unsigned.ipa`，用 [Sideloadly](https://sideloadly.io/) 和你自己的 Apple ID（免费）安装。Apple 允许此类应用运行 7 天；只要 Sideloadly 在电脑上运行，就会自动续期。
 - **配对：** 在电脑上打开 *设置 → 手机遥控*，在应用中点 *添加电脑 → 扫描二维码*。
 
+## 🤖 AI 助手（MCP） （3.5.3 新增）
+
+不用在列表里翻来翻去，直接问 AI：*“我的游戏库进度如何？”*、*“哪 10 款游戏快完成了？”*、*“Free Packages 为什么暂停了？”*、*“价格目标是怎么算的？”*——如果你允许，还可以说 *“停止游戏时长”*。
+
+本程序使用 **MCP**（Model Context Protocol），这是 Claude、ChatGPT/Codex、Gemini CLI、Cursor、VS Code、Windsurf、LM Studio 等众多应用都能理解的开放标准。一个接口适用所有 AI——没有哪个需要单独的接口。
+
+1. *设置 → AI 助手（MCP）→ 允许 AI 助手。*
+2. 点击 **连接 Claude Desktop**——或点 **其他 AI 应用…**，选择你的应用并复制显示的文本。
+3. 完全退出 AI 应用并重新启动。问它：*“Steam Idle Automation 进度如何？”*
+
+- **始终可用（只读）：** 三种模式的状态和剩余时间 · 按名称、状态、进度、时长或未解锁成就搜索大列表（数千款游戏）· 列表统计 · 在所有列表中查找某款游戏 · 日志（已过滤机密）· 事件（运行结束、达到目标、新增游戏包）· 17 种语言的本手册。
+- **仅在 *允许控制* 时：** 启动/停止游戏时长、成就和 Free Packages · 重新加载游戏库 · 同时运行的游戏数 · 启动/停止单个游戏。成就还需要你在聊天中说 *可以*：AI 必须先询问。
+- **默认关闭。** 控制是第二个独立开关（会确认一次）。
+- **只监听 127.0.0.1**——你的网络和互联网上的任何东西都访问不到它。
+- 绝不泄露 Steam Web API 密钥、登录 Cookie、手机配对码或其密钥。日志行会被过滤。
+- 📖 [Wiki: AI 助手（MCP）](https://github.com/Rheinwolf/steam-idle-automation/wiki/zh-CN-AI-Assistants) · [docs/MCP.md](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/MCP.md) · [Claude Skill](https://github.com/Rheinwolf/steam-idle-automation/tree/main/integrations/claude-skill)
+
+
 ## 路线图
 
 | 版本 | 内容 | 状态 |

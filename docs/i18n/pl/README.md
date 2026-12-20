@@ -85,6 +85,24 @@ Prawdziwa aplikacja zamiast strony w przeglądarce – te same funkcje, do tego 
 - **iPhone:** pobierz `SteamIdleAutomation-vX.Y.Z-iOS-unsigned.ipa` i zainstaluj przez [Sideloadly](https://sideloadly.io/) z własnym Apple ID (za darmo). Apple pozwala takim aplikacjom działać 7 dni; Sideloadly odnawia je automatycznie, dopóki działa na PC.
 - **Parowanie:** na PC włącz *Ustawienia → Pilot w telefonie*, w aplikacji stuknij *Dodaj PC → Skanuj kod QR*.
 
+## 🤖 Asystenci AI (MCP) (nowość w 3.5.3)
+
+Zapytaj AI zamiast przeklikiwać listy: *„Jak daleko jest moja biblioteka?”*, *„Które 10 gier jest prawie gotowych?”*, *„Dlaczego Free Packages ma przerwę?”*, *„Jak działa cel cenowy?”* – a jeśli pozwolisz, *„Zatrzymaj czas gry”*.
+
+Program mówi **MCP** (Model Context Protocol) – otwartym standardem, który rozumieją Claude, ChatGPT/Codex, Gemini CLI, Cursor, VS Code, Windsurf, LM Studio i wiele innych. Jeden interfejs dla każdej AI – żadna nie potrzebuje własnego.
+
+1. *Ustawienia → Asystenci AI (MCP) → Zezwól asystentom AI.*
+2. Kliknij **Połącz Claude Desktop** – albo **Inne aplikacje AI…**, wybierz aplikację i skopiuj pokazany tekst.
+3. Całkowicie zamknij aplikację AI i uruchom ją ponownie. Zapytaj: *„Jak daleko jest Steam Idle Automation?”*
+
+- **Zawsze (tylko odczyt):** stan wszystkich trzech trybów z pozostałym czasem · przeszukiwanie dużych list (tysiące gier) wg nazwy, stanu, postępu, godzin lub otwartych osiągnięć · statystyki listy · znalezienie gry wszędzie · dziennik (sekrety odfiltrowane) · zdarzenia (przebieg zakończony, cel osiągnięty, dodane pakiety) · ta instrukcja w 17 językach.
+- **Tylko z *Zezwól na sterowanie*:** start/stop Czasu gry, Osiągnięć i Free Packages · ponowne wczytanie biblioteki · gry jednocześnie · start/stop jednej gry. Osiągnięcia wymagają dodatkowo twojego *tak* na czacie: AI musi najpierw zapytać.
+- **Domyślnie wyłączone.** Sterowanie to drugi, osobny przełącznik (pyta raz).
+- Nasłuchuje **tylko na 127.0.0.1** – nic w twojej sieci ani w internecie go nie dosięgnie.
+- Nigdy nie wydaje klucza Steam Web API, ciasteczek logowania, kodu telefonu ani jego sekretu. Linie dziennika są filtrowane.
+- 📖 [Wiki: Asystenci AI (MCP)](https://github.com/Rheinwolf/steam-idle-automation/wiki/pl-AI-Assistants) · [docs/MCP.md](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/MCP.md) · [Claude Skill](https://github.com/Rheinwolf/steam-idle-automation/tree/main/integrations/claude-skill)
+
+
 ## Plan rozwoju
 
 | Wersja | Zawartość | Status |

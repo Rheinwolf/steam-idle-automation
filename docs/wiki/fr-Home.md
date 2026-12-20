@@ -17,6 +17,7 @@ Imaginez un remplaçant poli : il occupe la place du jeu pour que l'horloge tour
 | récupérer des jeux et licences gratuits | [Free Packages](fr-Free-Packages) |
 | utiliser cartes, liste de souhaits, clés, sauvegardes, espace disque … | [Outils supplémentaires](fr-Extra-Tools) |
 | piloter le PC depuis mon téléphone | [Télécommande mobile](fr-Phone-Remote) |
+| interroger ou piloter le programme depuis une appli d'IA (Claude, ChatGPT …) | [Assistants IA (MCP)](fr-AI-Assistants) |
 | chercher un réglage | [Référence des réglages](fr-Settings-Reference) |
 | savoir quels fichiers le programme écrit | [Données et confidentialité](fr-Data-and-Privacy) |
 | résoudre un problème | [FAQ et dépannage](fr-FAQ) |

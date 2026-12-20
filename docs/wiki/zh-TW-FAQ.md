@@ -23,6 +23,9 @@ Steam 每個賬戶最多同時 32 款。30 款給你留出餘地。
 **我發現了一個錯誤 / 安全問題。**
 錯誤：建立一個 [issue](https://github.com/Rheinwolf/steam-idle-automation/issues/new/choose)。安全問題請私下回報，見[安全政策](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/i18n/zh-TW/SECURITY.md)。
 
+**可以問 Claude、ChatGPT 或其他 AI 目前進度嗎？**
+可以：*設定 → AI 助理（MCP）*，見 [AI 助理](zh-TW-AI-Assistants)。
+
 ## 問題排查
 
 | 問題 | 解決辦法 |

@@ -10,6 +10,7 @@
 - [🎁 Free Packages](Free-Packages)
 - [🧰 Extra tools](Extra-Tools)
 - [📱 Phone remote](Phone-Remote)
+- [🤖 AI assistants](AI-Assistants)
 
 **Reference**
 - [⚙ Settings](Settings-Reference)
