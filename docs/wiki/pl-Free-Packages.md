@@ -56,6 +56,10 @@ Program pyta Steam, co już posiadasz, co jest na liście życzeń i ignorowanyc
 
 - **Najpierw to, co widać na górze:** przy *wyszukiwaniu w sklepie: najnowsze* i liście posortowanej według osiągnięć aplikacja brała najnowsze tytuły (często bez znanej liczby osiągnięć, czyli daleko w dole), a góra listy stała w miejscu. Teraz bierze pakiety dokładnie w kolejności listy: pierwszy tytuł jest sprawdzany, dodawany i znika z *Otwarte*, a następny przesuwa się w górę.
 
+**Strona logowania mimo logowania = limit aktywacji (3.4.8):**
+
+- **Koniec z fałszywym „sesja wygasła”:** po około 30 pakietach w kilka minut Steam odsyłał kolejne na swoją stronę logowania, choć logowanie było w porządku (sprawdzenie za każdym razem mówiło *zalogowany*). Aplikacja uznawała to za wygasłą sesję, odnawiała ją raz za razem i w końcu prosiła o nowe ciasteczka. Teraz sprawdza logowanie: zalogowany, a mimo to odesłany na stronę logowania = limit aktywacji Steam, więc rusza zwykłe odliczanie, a sesja zostaje nietknięta.
+
 ## Limit Steam
 
 Steam pozwala na około **30 aktywacji na 90 minut** (okno przesuwne). Program sam je liczy (`free_window_limit` / `free_window_minutes`, do ustawienia) i czeka w przerwie (domyślnie 91 minut), zamiast zasypywać Steam.
@@ -66,9 +70,9 @@ Każda odpowiedź Steam (wszystkie 84 kody wyniku zakupu) jest pokazana prostymi
 
 **Brak internetu (3.3.1):** jeśli Steam jest całkowicie nieosiągalny, nie liczy się to jako odmowa. Program pokazuje *Brak internetu*, czeka na powrót połączenia i ponawia ten sam pakiet. Awaria nigdy więc nie wywołuje przerwy ani automatycznego pominięcia.
 
-## Automatyczny potok
+## Tylko dodawanie pakietów (od 3.4.8)
 
-Po odebraniu opcjonalnie: przeładuj bibliotekę → odblokuj osiągnięcia → nabijaj czas → od nowa (`pipeline_*`). Wszystko w tle.
+*Start* tylko dodaje pakiety. Przy włączonej pętli ciągłej (`pipeline_loop`) kolejne pakiety są pobierane automatycznie po odczekaniu. Osiągnięcia i Czas gry uruchamiasz osobno w ich własnych kartach; dawny automatyczny łańcuch (odświeżenie biblioteki → osiągnięcia → czas gry) usunięto w 3.4.8.
 
 ## Strażnik (3.1.2)
 

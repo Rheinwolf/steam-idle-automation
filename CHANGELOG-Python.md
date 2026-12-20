@@ -9,7 +9,16 @@ Both programs share one version number and come in the same release. A version t
 ### Changed – the Settings page uses the width of big screens
 - **Up to three columns:** in a wide window (from about 2100 px, e.g. a 32" screen in full screen) the Settings tab shows its groups in three columns, from about 1300 px in two, below that in one as before. Which group sits in which column is fixed, so nothing jumps around.
 - **Rows wrap instead of being cut off:** rows of buttons and fields that no longer fit into a narrower column continue on the next line, and long hint texts wrap to the column width.
-- **Tests:** 3 new tests (`test_settings_layout.py`), 544 in total.
+- **Tests:** 3 new tests (`test_settings_layout.py`), 551 in total.
+
+## [3.4.8] – 2026-12-19
+
+### Fixed – "session expired" although you were logged in
+- **No more false "session expired":** after about 30 claims in a few minutes Steam answered the next ones by sending them to its login page – while the login itself was fine (the check said *logged in* every time). The app took that for an expired session, renewed it again and again and finally asked for new cookies. Now it checks the login: logged in, yet sent to the login page = Steam's activation limit, so the normal cooldown starts and the session is left alone.
+
+### Changed – Free Packages only claims packages
+- **No more automatic pipeline:** *Start* in Free Packages now only claims packages – with cooldown and, if switched on, the endless loop that fetches the next packages after the cooldown. The switches *Reload library*, *Unlock achievements* and *Idle playtime* are gone: Achievements and Playtime are started on their own tabs, and Free Packages no longer takes them over. Old settings are switched off automatically.
+- **Tests:** 7 new tests (`test_login_redirect_limit.py`, `test_claim_only.py`), 548 in total.
 
 ## [3.4.7] – 2026-12-19
 

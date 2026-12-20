@@ -1344,9 +1344,6 @@ class App:
         # Group 5: Free Packages – Auto-Pipeline & Cooldown Auto-Probe
         pipe_grp = group(5, "free_group_pipeline")
         p_row1 = ttk.Frame(pipe_grp)
-        self.vars["pipeline_claim"] = tk.BooleanVar(value=s.pipeline_claim)
-        ttk.Checkbutton(p_row1, text=t("free_step_claim"), variable=self.vars["pipeline_claim"]
-                        ).pack(side="left", padx=(0, 14))
         ttk.Label(p_row1, text=t("free_batch_size")).pack(side="left")
         self.vars["free_batch_size"] = tk.StringVar(value=str(s.free_batch_size))
         ttk.Spinbox(p_row1, from_=0, to=STEAM_FREE_HOURLY_LIMIT, increment=5, width=4,
@@ -1377,15 +1374,7 @@ class App:
         ttk.Label(pipe_grp, text=t("free_cooldown_probe_hint"), style="Muted.TLabel",
                   wraplength=820, justify="left").grid(row=2, column=0, columnspan=3, sticky="w", pady=(0, 3))
 
-        p_row2 = ttk.Frame(pipe_grp)
-        for attr, label_key in (
-            ("pipeline_reload", "free_step_reload"),
-            ("pipeline_achievements", "free_step_achievements"),
-            ("pipeline_playtime", "free_step_playtime"),
-        ):
-            self.vars[attr] = tk.BooleanVar(value=getattr(s, attr))
-            ttk.Checkbutton(p_row2, text=t(label_key), variable=self.vars[attr]).pack(side="left", padx=(0, 14))
-        p_row2.grid(row=3, column=0, columnspan=3, sticky="w", pady=(2, 1))
+        # Since 3.4.8 Free Packages only claims: Achievements and Playtime are started on their own tabs.
         self.vars["pipeline_loop"] = tk.BooleanVar(value=s.pipeline_loop)
         ttk.Checkbutton(pipe_grp, text=t("free_step_loop"), variable=self.vars["pipeline_loop"]
                         ).grid(row=4, column=0, columnspan=3, sticky="w", pady=(1, 2))
@@ -4933,8 +4922,7 @@ class App:
             "free_include_software", "free_include_soundtracks", "free_include_mods",
             "free_only_achievements", "free_only_trading_cards", "free_skip_owned",
             "free_owned_from_steam", "free_precheck", "free_skip_ignored", "free_only_wishlist", "free_only_promos",
-            "free_save_cookies", "free_cooldown_probe_enabled", "pipeline_claim",
-            "pipeline_reload", "pipeline_achievements", "pipeline_playtime", "pipeline_loop",
+            "free_save_cookies", "free_cooldown_probe_enabled", "pipeline_loop",
             "free_watch_claim",
         ):
             if attr in self.vars:
@@ -7553,43 +7541,26 @@ class App:
         if self._read_form() is None:
             return
         s = self.settings
-        if not (s.pipeline_claim or s.pipeline_reload or s.pipeline_achievements or s.pipeline_playtime):
-            messagebox.showwarning(self.t("title"), self.t("free_need_step"))
-            return
         session = SteamWebSession(s.free_sessionid, s.free_steam_login_secure)
         flt = self._current_free_filter()
         use_store = bool(self.vars["free_use_store_search"].get())
         imported = list(self._free_imported_subids)
-        if s.pipeline_claim:
-            if not session.is_configured:
-                if cfg.LOGIN_PROFILE_DIR.is_dir():
-                    # Allow pipeline to auto-renew silently from saved Mini-Browser profile!
-                    pass
-                elif messagebox.askyesno(self.t("title"), self.t("free_need_cookies_prompt")):
-                    self.on_steam_mini_login()
-                    return
-                else:
-                    self._open_free_settings()
-                    return
-            if not imported and (not use_store or (not flt.selected_category1() and not flt.all_types_selected())):
-                messagebox.showwarning(self.t("title"), self.t("free_need_source"))
+        if not session.is_configured:
+            if cfg.LOGIN_PROFILE_DIR.is_dir():
+                # Allow the claimer to auto-renew silently from saved Mini-Browser profile!
+                pass
+            elif messagebox.askyesno(self.t("title"), self.t("free_need_cookies_prompt")):
+                self.on_steam_mini_login()
                 return
+            else:
+                self._open_free_settings()
+                return
+        if not imported and (not use_store or (not flt.selected_category1() and not flt.all_types_selected())):
+            messagebox.showwarning(self.t("title"), self.t("free_need_source"))
+            return
+        # Free Packages only claims (3.4.8): no DLL needed, Achievements/Playtime run on their own tabs.
         dll: Optional[str] = None
-        if s.pipeline_achievements or s.pipeline_playtime:
-            dll = self._dll()
-            if dll is None:
-                return
-
-        steps = []
-        if s.pipeline_claim:
-            steps.append("Claim")
-        if s.pipeline_reload:
-            steps.append("Reload")
-        if s.pipeline_achievements:
-            steps.append("Achievements")
-        if s.pipeline_playtime:
-            steps.append("Playtime")
-        self._append(self.t("free_pipeline_started", steps=" → ".join(steps)))
+        self._append(self.t("free_pipeline_started"))
 
         self.pipeline_active = True
         self.pipeline_stop.clear()
@@ -7602,7 +7573,7 @@ class App:
         self._update_controls()
 
         # Automatically start streaming ALL matching store packages in background while claiming!
-        if s.pipeline_claim and use_store and (flt.selected_category1() or flt.all_types_selected()):
+        if use_store and (flt.selected_category1() or flt.all_types_selected()):
             if not self._free_catalog_items:
                 self._load_free_cache_for_current_filter()
             if not self._free_scan_complete and not self._free_scan_active:
@@ -7653,72 +7624,6 @@ class App:
                 self.log(t("free_online_again", clock=format_clock(time.monotonic() - started)))
             if announce:
                 set_phase(t("free_phase_claim", done=self._free_session_claimed))
-
-        def run_scheduler_stage(sched: Scheduler, stage: str) -> None:
-            """Attach a pipeline-owned scheduler without colliding with manually-started runners."""
-            attached = threading.Event()
-            skipped_busy = [False]
-
-            def _attach():
-                if stage == "achievements":
-                    if self.ach_scheduler is not None:
-                        skipped_busy[0] = True
-                        attached.set()
-                        return
-                    self._pipeline_owns_ach = True
-                    self.ach_scheduler = sched
-                else:
-                    if self.playtime_scheduler is not None:
-                        skipped_busy[0] = True
-                        attached.set()
-                        return
-                    self._pipeline_owns_playtime = True
-                    self.playtime_scheduler = sched
-                self._update_controls()
-                sched.start()
-                if stage == "achievements":
-                    self.ach_snapshot = sched.snapshot()
-                else:
-                    self.playtime_snapshot = sched.snapshot()
-                self._render()
-                attached.set()
-
-            ui(_attach)
-            attached.wait(timeout=5.0)
-            if skipped_busy[0]:
-                return
-
-            for _ in range(50):
-                if sched.is_alive() or stop.is_set():
-                    break
-                time.sleep(0.05)
-            while sched.is_alive():
-                if stop.is_set():
-                    sched.stop()
-                    break
-                time.sleep(0.3)
-
-            snap = sched.snapshot()
-
-            def _detach():
-                if sched.mode == MODE_ACHIEVEMENTS:
-                    self._append(t("ach_summary", count=sched.unlocked))
-                    self.ach_snapshot = snap
-                    for aid, cnt in snap.completed_unlocked.items():
-                        self.session_unlocked[aid] = self.session_unlocked.get(aid, 0) + cnt
-                    for aid, tot in snap.known_totals.items():
-                        self.session_ach_totals[aid] = tot
-                    self.ach_scheduler = None
-                    self._pipeline_owns_ach = False
-                else:
-                    self.playtime_snapshot = snap
-                    for aid, secs in snap.completed.items():
-                        self.session_seconds[aid] = self.session_seconds.get(aid, 0.0) + secs
-                    self.playtime_scheduler = None
-                    self._pipeline_owns_playtime = False
-                self._update_controls()
-                self._render()
-            ui(_detach)
 
         def pending_store_snapshot(owned_apps: set[int], owned_subs: set[int],
                                    history: ClaimedHistory) -> list[FreeItem]:
@@ -8029,79 +7934,10 @@ class App:
                     if stop.is_set():
                         break
 
-                # Stage 2-4: Reload → Achievements → Playtime (skip redundant cycles when 0 claimed during cooldown retries)
-                run_downstream = (not s.pipeline_claim) or (batch_claimed > 0) or (loop_idx == 0)
-                games = self.games
-                if run_downstream and (s.pipeline_reload or games is None):
-                    set_phase(t("free_phase_reload"), t("loading"))
-                    try:
-                        loaded = fetch_library(s.api_key, s.steam_id, s.steam_path, s.extra_appids, log=self.log)
-                        appids_stats = [g.appid for g in loaded if g.has_stats]
-                        if appids_stats:
-                            prog = fetch_achievement_progress(s.api_key, s.steam_id, appids_stats,
-                                                              steam_path=s.steam_path, log=self.log)
-                            if prog:
-                                loaded = apply_achievement_progress(loaded, prog)
-                        games = loaded
-
-                        def _set_games(glist=loaded):
-                            self._library_gen += 1
-                            merged = self._merge_live_library(glist)
-                            self.games = merged
-                            self._invalidate_owned_cache()
-                            self._update_refund_guard(merged, announce=False)
-                            self._feed_active_schedulers(merged)
-                            self._render()
-                        ui(_set_games)
-                        self.log(t("loaded", count=len(loaded)))
-                    except LibraryError as exc:
-                        self.log(f"Pipeline reload error: {exc}")
-                    if stop.is_set():
-                        break
-
-                if run_downstream and s.pipeline_achievements and games and dll and not stop.is_set():
-                    sel = select_achievement_games(games, self.ach_done, s, random_seed=self._ach_random_seed)
-                    if sel.todo:
-                        set_phase(t("free_phase_achievements"),
-                                  t("ach_started", todo=len(sel.todo), parallel=s.achievements_max_parallel,
-                                    no_stats=len(sel.skipped[SKIP_NO_STATS]), done=len(sel.skipped[SKIP_DONE])))
-                        self.log(t("ach_started", todo=len(sel.todo), parallel=s.achievements_max_parallel,
-                                   no_stats=len(sel.skipped[SKIP_NO_STATS]), done=len(sel.skipped[SKIP_DONE])))
-                        sched = Scheduler(
-                            sel.todo, s, self.ach_done, log=self._log_ui_only,
-                            on_change=lambda r, d, n: self.events.put(("status", r, d, n)),
-                            dll=dll, done_file=cfg.ACHIEVEMENTS_DONE_FILE, mode=MODE_ACHIEVEMENTS,
-                            on_cleanup=self._cleanup_callback(), slot_pool=self.slot_pool,
-                            on_job_done=self._on_job_done,
-                        )
-                        run_scheduler_stage(sched, "achievements")
-                    if stop.is_set():
-                        break
-
-                if run_downstream and s.pipeline_playtime and games and dll and not stop.is_set():
-                    sel = select_games(games, self.done, s, random_seed=self._pt_random_seed)
-                    if sel.todo:
-                        set_phase(t("free_phase_playtime"))
-                        if is_endless_mode(s):
-                            self.log(t("started_endless", todo=len(sel.todo), parallel=s.max_parallel))
-                        elif s.skip_above_hours > 0 and s.hours_per_game <= 0:
-                            self.log(t("started_target_unlimited", todo=len(sel.todo), parallel=s.max_parallel,
-                                       target=f"{s.skip_above_hours:g}"))
-                        elif s.skip_above_hours > 0:
-                            self.log(t("started_target", todo=len(sel.todo), parallel=s.max_parallel,
-                                       target=f"{s.skip_above_hours:g}"))
-                        else:
-                            self.log(t("started", todo=len(sel.todo), parallel=s.max_parallel,
-                                       hours=f"{s.hours_per_game:g}"))
-                        sched = self._new_scheduler(sel.todo, dll)
-                        run_scheduler_stage(sched, "playtime")
-                    if stop.is_set():
-                        break
-
                 loop_idx += 1
 
                 # Decide whether to wait out cooldown & loop again
-                if not s.pipeline_loop or not s.pipeline_claim or exhausted:
+                if not s.pipeline_loop or exhausted:
                     break
                 if batch_claimed == 0 and not hit_rate_limit and not last_rejected and not remaining_now:
                     break

@@ -403,10 +403,12 @@ class Settings:
     free_save_cookies: bool = False
     free_sessionid: str = ""
     free_steam_login_secure: str = ""
+    # Since 3.4.8 Free Packages only claims; the old pipeline steps stay as fields for config
+    # compatibility with older versions and the Flutter app, but are always claim=on, rest=off.
     pipeline_claim: bool = True
-    pipeline_reload: bool = True
-    pipeline_achievements: bool = True
-    pipeline_playtime: bool = True
+    pipeline_reload: bool = False
+    pipeline_achievements: bool = False
+    pipeline_playtime: bool = False
     pipeline_loop: bool = True
 
     @property
@@ -498,6 +500,8 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     _apply_credential_store(settings, data, target)
     _migrate_free_sort(settings, data)
     _migrate_free_window(settings, data)
+    settings.pipeline_claim = True
+    settings.pipeline_reload = settings.pipeline_achievements = settings.pipeline_playtime = False
     settings.free_watch_hours = max(0, min(int(settings.free_watch_hours), 168))
     settings.free_watch_claim = bool(settings.free_watch_claim)
     try:

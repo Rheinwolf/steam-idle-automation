@@ -9,7 +9,16 @@ Both programs share one version number and come in the same release. A version t
 ### Changed – the Settings page uses the width of big screens
 - **Up to three columns:** from about 1900 px page width (e.g. a 32" screen in full screen) the settings cards sit in three columns, from about 1150 px in two, below that in one as before. On tall screens the page now stays at the top instead of floating in the middle.
 - **Price target:** both drop-down menus have a fixed width, so a long entry no longer pushes the card wider than its column.
-- **Tests:** 2 new tests (`settings_layout_test.dart`), 204 in total.
+- **Tests:** 2 new tests (`settings_layout_test.dart`), 206 in total.
+
+## [3.4.8] – 2026-12-19
+
+### Fixed – "session expired" although you were logged in
+- **No more false "session expired":** after about 30 claims in a few minutes Steam answered the next ones by sending them to its login page – while the login itself was fine (the check said *logged in* every time). The app took that for an expired session, renewed it again and again and finally asked for new cookies. Now it checks the login: logged in, yet sent to the login page = Steam's activation limit, so the normal cooldown starts and the session is left alone.
+
+### Changed – Free Packages only claims packages
+- **No more automatic pipeline:** *Start* in Free Packages now only claims packages – with cooldown and, if switched on, the endless loop that fetches the next packages after the cooldown. The switches *Reload library*, *Unlock achievements* and *Idle playtime* are gone: Achievements and Playtime are started on their own tabs, and Free Packages no longer takes them over. Old settings are switched off automatically.
+- **Tests:** 204 in total.
 
 ## [3.4.7] – 2026-12-19
 

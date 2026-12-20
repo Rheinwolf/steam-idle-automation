@@ -9,7 +9,16 @@ Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. We
 ### Zmieniono – strona Ustawień wykorzystuje szerokość dużych ekranów
 - **Do trzech kolumn:** od ok. 1900 px szerokości strony (np. ekran 32" na pełnym ekranie) karty ustawień układają się w trzech kolumnach, od ok. 1150 px w dwóch, poniżej jak dotąd w jednej. Na wysokich ekranach strona zostaje teraz na górze zamiast unosić się pośrodku.
 - **Cel cenowy:** oba menu rozwijane mają stałą szerokość, więc długa pozycja nie poszerza już karty ponad jej kolumnę.
-- **Testy:** 2 nowe testy (`settings_layout_test.dart`), łącznie 204.
+- **Testy:** 2 nowe testy (`settings_layout_test.dart`), łącznie 206.
+
+## [3.4.8] – 2026-12-19
+
+### Naprawiono – „sesja wygasła”, choć byłeś zalogowany
+- **Koniec z fałszywym „sesja wygasła”:** po około 30 pakietach w kilka minut Steam odsyłał kolejne na swoją stronę logowania, choć logowanie było w porządku (sprawdzenie za każdym razem mówiło *zalogowany*). Aplikacja uznawała to za wygasłą sesję, odnawiała ją raz za razem i w końcu prosiła o nowe ciasteczka. Teraz sprawdza logowanie: zalogowany, a mimo to odesłany na stronę logowania = limit aktywacji Steam, więc rusza zwykłe odliczanie, a sesja zostaje nietknięta.
+
+### Zmieniono – Free Packages tylko dodaje pakiety
+- **Koniec z automatycznym pipeline:** *Start* w Free Packages teraz tylko dodaje pakiety – z odczekaniem (cooldown) i, jeśli włączona, pętlą ciągłą, która po odczekaniu pobiera kolejne pakiety. Przełączniki *Odśwież bibliotekę*, *Odblokuj osiągnięcia* i *Nabijaj czas gry* zniknęły: Osiągnięcia i Czas gry uruchamiasz w ich własnych kartach, a Free Packages już ich nie przejmuje. Stare ustawienia wyłączają się automatycznie.
+- **Testy:** łącznie 204.
 
 ## [3.4.7] – 2026-12-19
 

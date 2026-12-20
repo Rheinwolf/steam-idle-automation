@@ -11,6 +11,15 @@ Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Releas
 - **Zeilen brechen um statt abgeschnitten zu werden:** Reihen aus Knöpfen und Feldern, die nicht mehr in eine schmalere Spalte passen, gehen in der nächsten Zeile weiter, und lange Hinweistexte brechen an der Spaltenbreite um.
 - **Tests:** 3 neue Tests (`test_settings_layout.py`), insgesamt 544.
 
+## [3.4.8] – 2026-12-19
+
+### Behoben – „Session abgelaufen“, obwohl du eingeloggt warst
+- **Kein falsches „Session abgelaufen“ mehr:** Nach rund 30 Paketen in wenigen Minuten hat Steam die nächsten auf seine Login-Seite umgeleitet – obwohl der Login selbst in Ordnung war (die Prüfung sagte jedes Mal *eingeloggt*). Die App hielt das für eine abgelaufene Session, erneuerte sie immer wieder und verlangte am Ende neue Cookies. Jetzt prüft sie den Login: eingeloggt, aber trotzdem zur Login-Seite geschickt = Steams Aktivierungslimit, also startet der normale Cooldown und die Session bleibt unangetastet.
+
+### Geändert – Free Packages holt nur noch Pakete
+- **Keine Automatik-Pipeline mehr:** *Start* bei Free Packages holt jetzt nur noch Pakete – mit Cooldown und, wenn eingeschaltet, der Dauerlauf-Schleife, die nach dem Cooldown die nächsten Pakete holt. Die Schalter *Bibliothek aktualisieren*, *Achievements freischalten* und *Spielzeit idlen* sind weg: Achievements und Spielzeit startest du in ihren eigenen Tabs, und Free Packages übernimmt sie nicht mehr. Alte Einstellungen werden automatisch ausgeschaltet.
+- **Tests:** 7 neue Tests (`test_login_redirect_limit.py`, `test_claim_only.py`), insgesamt 548.
+
 ## [3.4.7] – 2026-12-19
 
 ### Behoben – Jedes Release enthält genau seine eigene Version

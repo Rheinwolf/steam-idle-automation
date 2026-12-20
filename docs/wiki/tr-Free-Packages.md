@@ -56,6 +56,10 @@ Program Steam'e neye zaten sahip olduğunuzu, istek ve yok sayma listenizde ne o
 
 - **Önce görünen üst kısım:** *Mağaza araması: en yeni* ve başarımlara göre sıralı listeyle uygulama en yeni oyunları (çoğu zaman başarım sayısı bilinmeyen, yani listenin çok altındaki) alıyordu, listenin üstü ise hiç kıpırdamıyordu. Artık paketleri tam olarak listenin sırasıyla alıyor: en üstteki oyun kontrol edilip eklenir ve *Açık* listesinden çıkar, sonra sıradaki yukarı kayar.
 
+**Giriş yapılıyken giriş sayfası = etkinleştirme sınırı (3.4.8):**
+
+- **Artık sahte “oturum süresi doldu” yok:** birkaç dakikada yaklaşık 30 paketten sonra Steam sonrakileri giriş sayfasına yönlendirdi, oysa giriş sorunsuzdu (kontrol her seferinde *giriş yapıldı* dedi). Uygulama bunu süresi dolmuş oturum sandı, oturumu tekrar tekrar yeniledi ve sonunda yeni çerezler istedi. Artık girişi kontrol ediyor: giriş yapılmış ama yine de giriş sayfasına gönderilmiş = Steam’in etkinleştirme sınırı, böylece normal bekleme başlar ve oturuma dokunulmaz.
+
 ## Steam'in sınırı
 
 Steam yaklaşık **90 dakikada 30 aktivasyona** izin verir (kayan pencere). Program bunları kendisi sayar (`free_window_limit` / `free_window_minutes`, ayarlanabilir) ve Steam'i yüklenmek yerine bekleme süresinde (varsayılan 91 dakika) bekler.
@@ -66,9 +70,9 @@ Her Steam yanıtı (84 satın alma sonuç kodunun tamamı) sade sözcüklerle, g
 
 **İnternet yok (3.3.1):** Steam'e hiç ulaşılamıyorsa bu bir ret sayılmaz. Program *İnternet yok* gösterir, bağlantı geri gelene kadar bekler ve aynı paketi yeniden dener. Bu yüzden kesintiler asla bekleme süresi ya da otomatik atlama başlatmaz.
 
-## Otomatik işlem hattı
+## Yalnızca paket ekleme (3.4.8’den beri)
 
-Aldıktan sonra isteğe bağlı: kütüphaneyi yeniden yükle → başarımların kilidini aç → oyun süresi biriktir → baştan başla (`pipeline_*`). Her şey arka planda çalışır.
+*Başlat* yalnızca paket ekler. Sürekli döngü (`pipeline_loop`) açıksa sıradaki paketler beklemeden sonra otomatik alınır. Başarımlar ve Oynama süresi kendi sekmelerinde ayrı başlatılır; eski otomatik zincir (kütüphaneyi yenile → başarımlar → oynama süresi) 3.4.8’de kaldırıldı.
 
 ## Gözcü (3.1.2)
 

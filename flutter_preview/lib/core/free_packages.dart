@@ -635,6 +635,16 @@ class FreePackagesService {
         );
         if (ok) return ClaimOutcome('skipped', forbiddenDetail(), resolvedSubId: subid);
       }
+      // Logged in, yet Steam sends the claim to its login page: that is how Steam refuses
+      // activations past its limit (3.4.8). Taking it for an expired login made the app renew
+      // the session over and over.
+      if (out.status == 'auth_error' && out.detail.contains('(Login')) {
+        final (ok, _) = await verifySession(
+          sessionId: cfg.freeSessionId,
+          steamLoginSecure: cfg.freeSteamLoginSecure,
+        );
+        if (ok) return ClaimOutcome('rate_limited', loginRedirectLimitDetail(), resolvedSubId: subid);
+      }
       return out;
     } catch (e) {
       if (isNetworkError(e)) {
@@ -646,6 +656,10 @@ class FreePackagesService {
       client.close(force: true);
     }
   }
+
+  static String loginRedirectLimitDetail() => L10n.language == 'de'
+      ? 'Steam leitet das Hinzufügen zur Login-Seite um, obwohl du eingeloggt bist – Steam nimmt gerade keine weiteren Aktivierungen an (Aktivierungslimit)'
+      : 'Steam sends the claim to its login page although you are logged in – Steam refuses more activations for now (activation limit)';
 
   static String forbiddenDetail() => L10n.language == 'de'
       ? 'HTTP 403 – Steam verweigert dieses Paket für deinen Account (Regionssperre oder eingestellt)'

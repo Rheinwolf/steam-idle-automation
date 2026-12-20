@@ -61,7 +61,7 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `free_max_item_rejections` | 3 | omitir tras N rechazos, 0 = nunca |
 | `free_request_delay` | 1,5 | segundos entre peticiones |
 | `free_watch_hours` / `free_watch_claim` | 0 / sí | vigilante |
-| `pipeline_claim` / `_reload` / `_achievements` / `_playtime` / `_loop` | sí | pipeline automática |
+| `pipeline_loop` | sí | bucle continuo: siguientes paquetes tras la espera (los demás pasos de la pipeline se eliminaron en 3.4.8) |
 
 ## Herramientas
 | Clave | Defecto | Significado |

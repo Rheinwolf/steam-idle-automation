@@ -11,6 +11,15 @@ Les deux programmes partagent un même numéro de version et sont publiés ensem
 - **Objectif de prix :** les deux menus déroulants ont une largeur fixe, une longue entrée n'élargit plus la carte au-delà de sa colonne.
 - **Tests :** 2 nouveaux tests (`settings_layout_test.dart`), 204 au total.
 
+## [3.4.8] – 2026-12-19
+
+### Corrigé – « session expirée » alors que tu étais connecté
+- **Fini les faux « session expirée » :** après environ 30 paquets en quelques minutes, Steam renvoyait les suivants vers sa page de connexion, alors que la connexion était valide (la vérification disait *connecté* à chaque fois). L’app y voyait une session expirée, la renouvelait encore et encore puis réclamait de nouveaux cookies. Désormais elle vérifie la connexion : connecté mais renvoyé vers la page de connexion = limite d’activations de Steam, le délai d’attente normal démarre et la session n’est pas touchée.
+
+### Modifié – Free Packages ne fait plus qu’ajouter des paquets
+- **Fini la pipeline automatique :** *Démarrer* dans Free Packages ne fait plus qu’ajouter des paquets – avec le délai d’attente (cooldown) et, s’il est activé, la boucle continue qui récupère les paquets suivants après l’attente. Les interrupteurs *Recharger la bibliothèque*, *Débloquer les succès* et *Accumuler du temps de jeu* disparaissent : Succès et Temps de jeu se lancent dans leurs propres onglets, et Free Packages ne les prend plus en charge. Les anciens réglages sont désactivés automatiquement.
+- **Tests :** 204 au total.
+
 ## [3.4.7] – 2026-12-19
 
 ### Corrigé – Chaque release contient exactement sa propre version

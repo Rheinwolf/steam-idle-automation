@@ -61,7 +61,7 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `free_max_item_rejections` | 3 | pomiń po N odmowach, 0 = nigdy |
 | `free_request_delay` | 1,5 | sekundy między żądaniami |
 | `free_watch_hours` / `free_watch_claim` | 0 / wł. | strażnik |
-| `pipeline_claim` / `_reload` / `_achievements` / `_playtime` / `_loop` | wł. | automatyczny potok |
+| `pipeline_loop` | wł. | pętla ciągła: kolejne pakiety po odczekaniu (pozostałe kroki pipeline usunięto w 3.4.8) |
 
 ## Narzędzia
 | Klucz | Domyślnie | Znaczenie |

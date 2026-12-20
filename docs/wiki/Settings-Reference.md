@@ -61,7 +61,7 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `free_max_item_rejections` | 3 | auto-skip after N refusals, 0 = never |
 | `free_request_delay` | 1.5 | seconds between requests |
 | `free_watch_hours` / `free_watch_claim` | 0 / on | watcher |
-| `pipeline_claim` / `_reload` / `_achievements` / `_playtime` / `_loop` | on | auto pipeline |
+| `pipeline_loop` | on | endless loop: next packages after the cooldown (the other pipeline steps were removed in 3.4.8) |
 
 ## Tools
 | Key | Default | Meaning |
