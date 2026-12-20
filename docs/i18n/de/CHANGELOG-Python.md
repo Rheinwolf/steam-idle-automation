@@ -4,6 +4,14 @@
 
 Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Release. Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [3.5.4] – 2026-12-20
+
+### Behoben – *Claude Desktop verbinden* mit neueren Claude-Desktop-Versionen
+- **Wieder die richtige Datei:** Neuere Claude-Desktop-Versionen sind mit ihren Daten nach `%LOCALAPPDATA%\Claude-Data\claude_<id>\` umgezogen. Der Knopf schrieb noch in den alten Ordner, in dem nur ein Umzugs-Hinweis liegt – Claude hat das Programm deshalb nie gesehen. Jetzt findet er den neuen Ordner (direkt oder über den Hinweis) und schreibt dorthin; nach dem Umzug bleiben die alten Ordner unangetastet.
+- **„Verbunden“ stimmt wieder:** Ein alter Eintrag in einem Ordner, den Claude nicht mehr liest, zählt nicht mehr als verbunden.
+- 🔒 Weiterhin nur Dateien namens `claude_desktop_config.json`, in einem Ordner `Claude` oder in einem Ordner `claude_<id>` direkt in `Claude-Data`. Aus dem Hinweis wird nur der Ordnername übernommen, nie ein Pfad.
+- **Tests:** +8 (`tests/test_mcp.py`).
+
 ## [3.5.3] – 2026-12-20
 
 ### Neu – KI-Assistenten (MCP)

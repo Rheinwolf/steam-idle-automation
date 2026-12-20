@@ -4,6 +4,14 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [3.5.4] – 2026-12-20
+
+### Fixed – *Connect Claude Desktop* with newer Claude Desktop versions
+- **Right file again:** newer Claude Desktop versions moved their data to `%LOCALAPPDATA%\Claude-Data\claude_<id>\`. The button still wrote into the old folder, where only a "moved" note is left, so Claude never saw the program. It now finds the new folder (directly or through the note) and writes there; once Claude has moved, the old folders are left alone.
+- **"Connected" tells the truth:** an old entry in a folder Claude no longer reads no longer counts as connected.
+- 🔒 Still only files named `claude_desktop_config.json`, in a `Claude` folder or in a `claude_<id>` folder directly inside `Claude-Data`. From the note only the folder name is taken, never a path.
+- **Tests:** +8 (`tests/test_mcp.py`).
+
 ## [3.5.3] – 2026-12-20
 
 ### Added – AI assistants (MCP)

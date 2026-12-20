@@ -16,6 +16,8 @@ Pense no MCP como uma tomada universal: o programa é a tomada, cada app de IA t
 
 Deixe o programa aberto: a IA conversa com ele enquanto ele roda. Se estiver fechado, a IA recebe uma resposta clara “inicie o programa”.
 
+Desde a 3.5.4 o botão também encontra versões novas do Claude Desktop, que guardam as configurações em `%LOCALAPPDATA%\Claude-Data\claude_<id>\` em vez de `%APPDATA%\Claude\`.
+
 ## Qual app, qual caminho?
 
 | App de IA | Como | Onde |

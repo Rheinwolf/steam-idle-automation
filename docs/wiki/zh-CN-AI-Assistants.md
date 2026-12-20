@@ -16,6 +16,8 @@
 
 请保持程序运行：程序打开时 AI 才能和它对话。如果程序关闭，AI 会收到明确的“请启动程序”答复。
 
+自 3.5.4 起，按钮也能找到把设置放在 `%LOCALAPPDATA%\Claude-Data\claude_<id>\`（而不是 `%APPDATA%\Claude\`）的新版 Claude Desktop。
+
 ## 哪个应用，用哪种方式？
 
 | AI 应用 | 方式 | 位置 |

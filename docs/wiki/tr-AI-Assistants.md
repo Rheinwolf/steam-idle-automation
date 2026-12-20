@@ -16,6 +16,8 @@ MCP'yi evrensel bir priz gibi düşünün: program priz, her yapay zekâ uygulam
 
 Programı açık bırakın: yapay zekâ, program açıkken onunla konuşur. Kapalıysa yapay zekâ net bir “lütfen programı başlatın” yanıtı alır.
 
+3.5.4'ten beri düğme, ayarlarını `%APPDATA%\Claude\` yerine `%LOCALAPPDATA%\Claude-Data\claude_<id>\` içinde tutan yeni Claude Desktop sürümlerini de bulur.
+
 ## Hangi uygulama, hangi yol?
 
 | YZ uygulaması | Nasıl | Nerede |

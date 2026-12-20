@@ -16,6 +16,8 @@ Think of MCP as a universal power socket: the program is the socket, every AI ap
 
 Keep the program running: the AI talks to it while it is open. If it is closed, the AI gets a clear "please start the program" answer.
 
+Since 3.5.4 the button also finds newer Claude Desktop versions, which keep their settings in `%LOCALAPPDATA%\Claude-Data\claude_<id>\` instead of `%APPDATA%\Claude\`.
+
 ## Which AI app, which way?
 
 | AI app | How | Where |

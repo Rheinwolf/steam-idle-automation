@@ -16,6 +16,8 @@ Zie MCP als een universeel stopcontact: het programma is het stopcontact, elke A
 
 Laat het programma open: de AI praat ermee zolang het draait. Is het dicht, dan krijgt de AI een duidelijk antwoord „start het programma”.
 
+Sinds 3.5.4 vindt de knop ook nieuwere Claude Desktop-versies, die hun instellingen in `%LOCALAPPDATA%\Claude-Data\claude_<id>\` bewaren in plaats van in `%APPDATA%\Claude\`.
+
 ## Welke app, welke weg?
 
 | AI-app | Hoe | Waar |

@@ -16,6 +16,8 @@ Pomyśl o MCP jak o uniwersalnym gniazdku: program jest gniazdkiem, każda aplik
 
 Zostaw program włączony: AI rozmawia z nim, dopóki działa. Gdy jest zamknięty, AI dostaje jasną odpowiedź „uruchom program”.
 
+Od 3.5.4 przycisk znajduje też nowsze wersje Claude Desktop, które trzymają ustawienia w `%LOCALAPPDATA%\Claude-Data\claude_<id>\` zamiast w `%APPDATA%\Claude\`.
+
 ## Która aplikacja, który sposób?
 
 | Aplikacja AI | Jak | Gdzie |

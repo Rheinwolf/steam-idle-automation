@@ -16,6 +16,8 @@ Voyez MCP comme une prise universelle : le programme est la prise, chaque applic
 
 Laissez le programme ouvert : l'IA lui parle tant qu'il tourne. S'il est fermé, l'IA reçoit une réponse claire « veuillez démarrer le programme ».
 
+Depuis 3.5.4, le bouton trouve aussi les versions récentes de Claude Desktop, qui rangent leurs réglages dans `%LOCALAPPDATA%\Claude-Data\claude_<id>\` au lieu de `%APPDATA%\Claude\`.
+
 ## Quelle appli, quelle méthode ?
 
 | Appli IA | Comment | Où |

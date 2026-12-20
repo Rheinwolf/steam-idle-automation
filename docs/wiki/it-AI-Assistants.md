@@ -16,6 +16,8 @@ Pensa a MCP come a una presa universale: il programma è la presa, ogni app di I
 
 Lascia il programma aperto: l'IA gli parla finché è in esecuzione. Se è chiuso, l'IA riceve una risposta chiara «avvia il programma».
 
+Dalla 3.5.4 il pulsante trova anche le versioni recenti di Claude Desktop, che tengono le impostazioni in `%LOCALAPPDATA%\Claude-Data\claude_<id>\` invece che in `%APPDATA%\Claude\`.
+
 ## Quale app, quale via?
 
 | App IA | Come | Dove |

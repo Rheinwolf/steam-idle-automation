@@ -4,6 +4,14 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [3.5.4] – 2026-12-20
+
+### Düzeltildi – yeni Claude Desktop sürümlerinde *Claude Desktop'u bağla*
+- **Yine doğru dosya:** yeni Claude Desktop sürümleri verilerini `%LOCALAPPDATA%\Claude-Data\claude_<id>\` klasörüne taşıdı. Düğme hâlâ yalnızca bir "taşındı" notunun kaldığı eski klasöre yazıyordu, bu yüzden Claude programı hiç görmüyordu. Artık yeni klasörü (doğrudan ya da not üzerinden) bulup oraya yazıyor; taşınmadan sonra eski klasörlere dokunmuyor.
+- **"Bağlı" doğruyu söylüyor:** Claude'un artık okumadığı bir klasördeki eski kayıt artık bağlı sayılmıyor.
+- 🔒 Yine yalnızca `Claude` klasöründe ya da doğrudan `Claude-Data` içindeki bir `claude_<id>` klasöründe bulunan `claude_desktop_config.json` dosyaları. Nottan yalnızca klasör adı alınır, asla bir yol alınmaz.
+- **Testler:** +8 (`tests/test_mcp.py`).
+
 ## [3.5.3] – 2026-12-20
 
 ### Eklendi – Yapay zekâ asistanları (MCP)
