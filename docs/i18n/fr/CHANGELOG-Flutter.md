@@ -4,6 +4,13 @@
 
 Les deux programmes partagent un même numéro de version et sont publiés ensemble. Une version absente ici ne contient aucune modification de ce programme.
 
+## [3.4.9] – 2026-12-20
+
+### Ajouté – Temps restant total pour les trois modes
+- **Une seule heure de fin pour tout :** Une nouvelle tuile *Total (tous les modes)* dans les vues Temps de jeu, Succès et Free Packages indique combien de temps il faut pour que Free Packages ait tout récupéré, que tous les succès soient débloqués et que chaque jeu ait atteint ses heures cibles. Les modes tournent en parallèle : ce n'est donc pas la somme des trois ETA, mais le moment où le mode le plus lent a fini – le *goulot d'étranglement*, indiqué juste à côté de la date.
+- **Calculé en parallèle :** les jeux récupérés arrivent à la vitesse mesurée de Free Packages, un jeu avec succès est d'abord débloqué puis idlé, Succès et Temps de jeu gardent leurs propres limites et se partagent les 32 places de Steam. Ton rythme quotidien transforme le temps de fonctionnement en vraie date. Si rien ne tourne, il montre un aperçu des étapes Free Packages cochées. Survole-le pour voir le calcul étape par étape.
+- **Tests :** 12 nouveaux tests (`total_eta_test.dart`, les mêmes cas que le programme Python), 214 au total.
+
 ## [3.4.7] – 2026-12-19
 
 ### Corrigé – Chaque release contient exactement sa propre version

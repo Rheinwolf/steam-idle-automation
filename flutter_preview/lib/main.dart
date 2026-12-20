@@ -47,7 +47,7 @@ import 'remote_qr.dart';
 import 'theme.dart';
 
 /// The one place for the app version (window, sidebar, debug log).
-const String kAppVersion = '3.4.7';
+const String kAppVersion = '3.4.9';
 
 void main(List<String> args) {
   Autostart.launchArgs = args;
@@ -171,6 +171,56 @@ class _PreviewShellState extends State<PreviewShell>
       _etaLastSave = now;
       unawaited(_eta.save(_userConfig.dataDirPath));
     }
+  }
+
+  TotalEta? _totalEtaCache;
+  DateTime _totalEtaAt = DateTime.fromMillisecondsSinceEpoch(0);
+
+  /// v3.4.9: one finish time for Free Packages + Achievements + Playtime running side by
+  /// side (same simulation as the Python app). Recomputed at most every 10 s.
+  TotalEta _totalEta() {
+    final now = DateTime.now();
+    final cached = _totalEtaCache;
+    if (cached != null && now.difference(_totalEtaAt).inSeconds < 10) return cached;
+    final c = _userConfig;
+    final running = _playtimeRunning || _achRunning || _freeRunning;
+    final useFree = running ? (_freeRunning && c.pipelineClaim) : c.pipelineClaim;
+    final useAch = running ? (_achRunning || (_freeRunning && c.pipelineAchievements)) : c.pipelineAchievements;
+    final usePt = running ? (_playtimeRunning || (_freeRunning && c.pipelinePlaytime)) : c.pipelinePlaytime;
+    final waiting = _freePackages.where((x) => x.state == FreePkgState.waiting).toList();
+    FreeLoad? free;
+    FreeInflow? inflow;
+    if (useFree && waiting.isNotEmpty) {
+      free = EtaEngine.freeLoadOf(_eta.estimateFreePackages(waiting.length, cfg: c, running: _freeRunning));
+      if (free != null) {
+        final withAch = waiting.where((x) => x.achievements > 0).toList();
+        final avg = withAch.isEmpty ? 12.0 : withAch.fold<int>(0, (a, b) => a + b.achievements) / withAch.length;
+        inflow = FreeInflow(
+            count: free.claims,
+            ratePerHour: math.max(0.1, free.ratePerHour),
+            achShare: withAch.length / waiting.length,
+            avgAchievements: avg);
+      }
+    }
+    final ach = (useAch && _games.isNotEmpty) ? _eta.achievementsLoad(_games, c, _achSlots, inflow: inflow) : null;
+    final pt = (usePt && _games.isNotEmpty) ? _eta.playtimeLoad(_games, c, _playtimeSlots) : null;
+    final pool = math.max(1, 32 - _slotPool.activeForOwner('cards'));
+    final est = _eta.estimateTotal(free, ach, pt, pool: pool, running: running, preview: !running);
+    _totalEtaCache = est;
+    _totalEtaAt = now;
+    return est;
+  }
+
+  /// Small KPI with the total ETA and its explanation on hover (all three views).
+  Widget _totalEtaKpi(AppPalette p) {
+    final total = _totalEta();
+    final kpi = _miniKpi(p, tr('Gesamt (alle Modi)'), total.label, total.subLabel, p.success);
+    return KeyedSubtree(
+      key: const ValueKey('total_eta'),
+      child: total.details.isEmpty
+          ? kpi
+          : Tooltip(message: total.details, waitDuration: const Duration(milliseconds: 300), child: kpi),
+    );
   }
 
   Widget _etaTip(EtaResult eta, Widget child) =>
@@ -6127,6 +6177,7 @@ class _PreviewShellState extends State<PreviewShell>
                     ),
                     _miniKpi(p, tr('Offen'), '$open', tr('Queue'), p.warning),
                     _etaTip(playtimeEta, _miniKpi(p, 'ETA', playtimeEta.label, playtimeEta.subLabel, p.accentSecondary)),
+                    _totalEtaKpi(p),
                     Tooltip(
                       message: tr('Sammelkarten farmen: Spiele mit übrigen Karten-Drops laufen lassen'),
                       child: TextButton.icon(
@@ -6673,6 +6724,7 @@ class _PreviewShellState extends State<PreviewShell>
                   p.warning,
                 ),
                 _etaTip(achEta, _miniKpi(p, 'ETA', achEta.label, achEta.subLabel, p.accent)),
+                _totalEtaKpi(p),
                 _sortDropdown(p),
                 if (_achOrder == 'random')
                   Tooltip(
@@ -7077,6 +7129,7 @@ class _PreviewShellState extends State<PreviewShell>
                         p.accent,
                       ),
                     ),
+                    _totalEtaKpi(p),
                   ],
                 ),
                 const SizedBox(height: 8),

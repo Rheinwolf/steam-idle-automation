@@ -43,7 +43,9 @@ from .store_userdata import (PRE_BASE_GAME, PRE_UNAVAILABLE, AppDetailsCache, Us
                              USERDATA_TTL_SECONDS, base_appid_from_reason, base_game_is_free,
                              cost_filter_reason, paid_reason, fetch_appdetails, fetch_store_parent,
                              fetch_userdata, list_filter_reason, precheck_reason)
-from .eta import (CONF_EXACT, EtaEstimate, EtaStats, FreeInflow, estimate_achievements_eta, estimate_free_eta,
+from .eta import (CONF_EXACT, CONF_LEARNING, CONF_PRECISE, CONF_ROUGH, EtaEstimate, EtaStats, FreeInflow,
+                  achievements_load, estimate_total_eta, free_load, playtime_load,
+                  estimate_achievements_eta, estimate_free_eta,
                   estimate_playtime_eta, estimate_scan_eta, format_eta_duration, format_eta_finish,
                   load_eta_stats, save_eta_stats)
 from .freepackages import (CLAIM_AUTH_ERROR, CLAIM_CHECKING, CLAIM_CLAIMING, CLAIM_ERROR, CLAIM_OFFLINE,
@@ -613,6 +615,21 @@ class App:
         self.btn_free_import = ttk.Button(self.free_actions, text=t("free_import_btn"), style="Compact.TButton",
                                           command=self.on_free_import_dialog)
         self.btn_free_import.pack(side="left")
+
+        # v3.4.9: one total ETA for all three modes together (visible in every view)
+        total = ttk.Frame(tab, style="Card.TFrame", padding=(12, 5))
+        total.pack(fill="x", pady=(8, 0))
+        self.total_eta_var = tk.StringVar(value="–")
+        self.total_eta_sub = tk.StringVar(value="")
+        total_widgets = [
+            ttk.Label(total, text="🧮 " + t("total_eta_title").upper(), style="MiniCardTitle.TLabel"),
+            ttk.Label(total, textvariable=self.total_eta_var, style="MiniCardValue.TLabel"),
+            ttk.Label(total, textvariable=self.total_eta_sub, style="MiniCardSub.TLabel"),
+        ]
+        for i, w in enumerate(total_widgets):
+            w.pack(side="left", padx=(0 if i == 0 else 12, 0))
+        self.total_eta_frame = total
+        self._attach_eta_tip([total, *total_widgets], "total")
 
         # Body panel 1: Playtime / Achievements
         self.library_panel = ttk.Frame(tab)
@@ -1669,6 +1686,128 @@ class App:
         self.free_card_subs["free_card_eta"].set(sub)
         self._eta_tip_texts["free"] = self._free_eta_explain(est)
 
+    def _total_eta_inputs(self):
+        """Which modes the total ETA counts, and their remaining work."""
+        s = self.settings
+        pt_active = self.playtime_scheduler is not None
+        ach_active = self.ach_scheduler is not None
+        free_active = self.pipeline_active
+        running = pt_active or ach_active or free_active
+        if running:
+            use_free = free_active and s.pipeline_claim
+            use_ach = ach_active or (free_active and s.pipeline_achievements)
+            use_pt = pt_active or (free_active and s.pipeline_playtime)
+        else:
+            use_free, use_ach, use_pt = s.pipeline_claim, s.pipeline_achievements, s.pipeline_playtime
+        _, per_owner = self.slot_pool.counts()
+        others = sum(v for k, v in per_owner.items() if k not in (MODE_IDLE, MODE_ACHIEVEMENTS))
+        pool = max(1, STEAM_PARALLEL_LIMIT - others)
+        free = None
+        free_conf = None
+        if use_free:
+            with self._free_lock:
+                has_catalog = bool(self._free_catalog_items) or self._free_total_matches > 0
+            if has_catalog or self._free_imported_subids:
+                est = estimate_free_eta(self._free_last_open_count, s, self.eta_stats, running_now=free_active)
+                free = free_load(est)
+                free_conf = est.confidence
+        inflow = None
+        if free is not None:
+            inflow = FreeInflow(count=free.claims, rate_per_hour=max(0.1, free.rate_per_hour),
+                                ach_share=self._free_open_ach_share, avg_achievements=self._free_open_avg_ach)
+        ach = pt = None
+        ach_conf = None
+        if use_ach and (self.games is not None or ach_active):
+            snap = self.ach_snapshot if ach_active else None
+            slots = self.ach_scheduler.parallel_limit if ach_active else s.achievements_max_parallel
+            ach = achievements_load(self.games, self.ach_done, s, snap, ach_active and snap is not None,
+                                    self.eta_stats, slots=slots, inflow=inflow)
+            done_obs = self.eta_stats.ach_games_done
+            ach_conf = CONF_PRECISE if done_obs >= 8 else (CONF_LEARNING if done_obs >= 2 else CONF_ROUGH)
+        if use_pt and (self.games is not None or pt_active):
+            snap = self.playtime_snapshot if pt_active else None
+            slots = self.playtime_scheduler.parallel_limit if pt_active else s.max_parallel
+            pt = playtime_load(self.games, self.done, s, snap, pt_active and snap is not None,
+                               self.eta_stats, slots=slots)
+        return free, ach, pt, pool, running, free_conf, ach_conf
+
+    def _update_total_eta(self, force: bool = False) -> None:
+        """Refresh the total ETA strip (simulation runs at most every 10 s)."""
+        if not hasattr(self, "total_eta_var"):
+            return
+        now = time.monotonic()
+        if not force and now - getattr(self, "_total_eta_last", 0.0) < 10.0:
+            return
+        self._total_eta_last = now
+        t = self.t
+        try:
+            with self._eta_lock:
+                free, ach, pt, pool, running, free_conf, ach_conf = self._total_eta_inputs()
+                est = estimate_total_eta(free, ach, pt, self.eta_stats, pool=pool, running_now=running,
+                                         free_confidence=free_conf, ach_confidence=ach_conf)
+        except Exception as exc:  # noqa: BLE001 - a display helper must never break the UI loop
+            dlog_info("eta", f"total ETA failed: {exc}")
+            return
+        self._total_eta_last_est = est
+        mode_name = lambda m: t("total_mode_" + m)
+        if not est.modes:
+            self.total_eta_var.set("–")
+            self.total_eta_sub.set(t("total_eta_none_sub"))
+        elif est.endless:
+            self.total_eta_var.set(t("endless_label"))
+            rest = max(est.stage_end.values()) if est.stage_end else 0.0
+            self.total_eta_sub.set(t("total_eta_endless_sub", dur=format_eta_duration(t, rest)))
+        elif est.done:
+            self.total_eta_var.set(t("eta_done"))
+            self.total_eta_sub.set("")
+        else:
+            prefix = "" if est.confidence == CONF_EXACT else "~"
+            self.total_eta_var.set(prefix + format_eta_duration(t, est.remaining_seconds))
+            self.total_eta_sub.set(t("total_eta_sub", when=format_eta_finish(t, est.finish_ts),
+                                     mode=mode_name(est.bottleneck or est.modes[-1])))
+        self._eta_tip_texts["total"] = self._total_eta_explain(est, free, ach, pt, running)
+
+    def _total_eta_explain(self, est, free, ach, pt, running: bool) -> str:
+        t = self.t
+        if not est.modes:
+            return ""
+        names = ", ".join(t("total_mode_" + m) for m in est.modes)
+        lines = [t("total_tip_title"), t("total_tip_running" if running else "total_tip_preview", modes=names)]
+        ends = est.stage_end
+        jobs = est.stage_jobs
+        if free is not None and "free" in ends:
+            lines.append(t("total_tip_free", claims=f"{int(round(free.claims)):,}",
+                           rate=f"{free.rate_per_hour:.1f}", dur=format_eta_duration(t, ends["free"])))
+        if ach is not None and "achievements" in ends:
+            now_n, new_n = jobs.get("achievements", (0, 0))
+            lines.append(t("total_tip_ach", now=f"{now_n:,}", new=f"{int(round(new_n)):,}", slots=ach.slots,
+                           dur=format_eta_duration(t, ends["achievements"])))
+        if pt is not None:
+            if pt.endless:
+                lines.append(t("total_tip_pt_endless"))
+            elif "playtime" in ends:
+                now_n, new_n = jobs.get("playtime", (0, 0))
+                lines.append(t("total_tip_pt", now=f"{now_n:,}", new=f"{int(round(new_n)):,}",
+                               hours=f"{pt.per_new / 3600.0:.1f}", slots=pt.slots,
+                               dur=format_eta_duration(t, ends["playtime"])))
+        if ach is not None and pt is not None:
+            lines.append(t("total_tip_pool", pool=est.pool))
+        if est.bottleneck and len(ends) > 1:
+            lines.append(t("total_tip_bottleneck", mode=t("total_mode_" + est.bottleneck)))
+        if est.done or est.endless:
+            return "\n".join(lines)
+        lines.append(t("total_tip_work", dur=format_eta_duration(t, est.work_seconds)))
+        if est.uptime is not None:
+            lines.append(t("total_tip_rhythm", pct=f"{est.uptime * 100:.0f}",
+                           dur=format_eta_duration(t, est.remaining_seconds)))
+        else:
+            lines.append(t("total_tip_no_rhythm"))
+        if (est.low_seconds is not None and est.high_seconds is not None
+                and est.high_seconds - est.low_seconds > max(60.0, 0.01 * est.remaining_seconds)):
+            lines.append(t("total_tip_range", low=format_eta_duration(t, est.low_seconds),
+                           high=format_eta_duration(t, est.high_seconds)))
+        return "\n".join(lines)
+
     def _free_inflow(self) -> Optional[FreeInflow]:
         """Games the running Free Packages pipeline will still hand to Playtime/Achievements."""
         est = self._free_last_eta
@@ -2468,6 +2607,7 @@ class App:
             self._free_eta_last_tick = None
         self._check_own_play(now)
         self._update_controls()
+        self._update_total_eta()
         if self.view_mode == "free":
             self._update_free_eta_card()
         else:

@@ -4,6 +4,13 @@
 
 Beide programma's delen één versienummer en verschijnen in dezelfde release. Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [3.4.9] – 2026-12-20
+
+### Toegevoegd – Totale resterende tijd voor alle drie modi
+- **Eén eindtijd voor alles:** Een nieuwe balk *Totale resterende tijd (alle modi)* bovenaan het overzicht vertelt hoe lang het duurt tot Free Packages alles heeft opgehaald, alle prestaties ontgrendeld zijn en elk spel zijn doeluren heeft bereikt. De modi draaien naast elkaar, dus het is niet de som van de drie ETA's maar het moment waarop de traagste modus klaar is – de *bottleneck*, direct naast de datum vermeld.
+- **Bewust parallel berekend:** opgehaalde spellen komen binnen in het gemeten Free Packages-tempo, een spel met prestaties wordt eerst ontgrendeld en daarna geïdled, Prestaties en Speeltijd houden hun eigen limieten en delen de 32 plaatsen van Steam. Je dagritme maakt van de looptijd een echte datum. Draait er nog niets, dan toont het een voorbeeld van de aangevinkte Free Packages-stappen. Beweeg de muis erover voor de berekening stap voor stap.
+- **Tests:** 13 nieuwe tests (`test_total_eta.py`, gevallen gedeeld met het Flutter-programma), 554 in totaal.
+
 ## [3.4.7] – 2026-12-19
 
 ### Opgelost – Elke release bevat precies zijn eigen versie

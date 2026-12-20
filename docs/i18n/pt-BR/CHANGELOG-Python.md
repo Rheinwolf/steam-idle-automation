@@ -4,6 +4,13 @@
 
 Os dois programas compartilham um mesmo número de versão e saem no mesmo release. Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [3.4.9] – 2026-12-20
+
+### Adicionado – Tempo restante total para os três modos
+- **Um só horário de término para tudo:** Uma nova faixa *Tempo restante total (todos os modos)* no topo da visão geral diz quanto tempo falta até o Free Packages resgatar tudo, todas as conquistas serem desbloqueadas e cada jogo atingir suas horas-alvo. Os modos rodam lado a lado, então não é a soma dos três ETAs, e sim o momento em que o modo mais lento termina – o *gargalo*, mostrado ao lado da data.
+- **Calculado em paralelo:** os jogos resgatados chegam na velocidade medida do Free Packages, um jogo com conquistas é desbloqueado primeiro e depois idlado, Conquistas e Tempo de jogo mantêm seus próprios limites e dividem as 32 vagas da Steam. Seu ritmo diário transforma o tempo de execução numa data real. Sem nada rodando, mostra uma prévia das etapas do Free Packages marcadas. Passe o mouse por cima para ver o cálculo passo a passo.
+- **Testes:** 13 testes novos (`test_total_eta.py`, casos compartilhados com o programa Flutter), 554 no total.
+
 ## [3.4.7] – 2026-12-19
 
 ### Corrigido – Cada release contém exatamente a sua própria versão

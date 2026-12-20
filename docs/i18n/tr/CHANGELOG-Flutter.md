@@ -4,6 +4,13 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [3.4.9] – 2026-12-20
+
+### Eklendi – Üç mod için toplam kalan süre
+- **Her şey için tek bir bitiş zamanı:** Oynama süresi, Başarımlar ve Free Packages görünümlerinde yeni bir *Toplam (tüm modlar)* kutucuğu, Free Packages her şeyi alana, tüm başarımlar açılana ve her oyun hedef saatine ulaşana kadar ne kadar süre kaldığını gösterir. Modlar yan yana çalışır; bu yüzden üç ETA'nın toplamı değil, en yavaş modun bittiği andır – tarihin hemen yanında yazan *darboğaz*.
+- **Bilerek paralel hesaplanır:** alınan oyunlar ölçülen Free Packages hızında gelir, başarımı olan bir oyun önce açılır, sonra idle edilir, Başarımlar ve Oynama süresi kendi sınırlarını korur ve Steam'in 32 yerini paylaşır. Günlük ritmin çalışma süresini gerçek bir tarihe çevirir. Hiçbir şey çalışmıyorsa işaretli Free Packages adımlarının önizlemesini gösterir. Adım adım hesap için fareyle üzerine gel.
+- **Testler:** 12 yeni test (`total_eta_test.dart`, Python programıyla aynı durumlar), toplam 214.
+
 ## [3.4.7] – 2026-12-19
 
 ### Düzeltildi – Her sürüm tam olarak kendi versiyonunu içerir

@@ -23,6 +23,8 @@ class EtaResult {
     this.inflowSeconds,
     this.ratePerHour,
     this.claims = 0,
+    this.workLowSeconds,
+    this.workHighSeconds,
   });
 
   /// Wall-clock seconds until done (daily rhythm included).
@@ -38,6 +40,135 @@ class EtaResult {
   final double? inflowSeconds;
   final double? ratePerHour;
   final double claims;
+  /// Free Packages: pure running time at the fast / slow end of the range (total ETA uses it).
+  final double? workLowSeconds;
+  final double? workHighSeconds;
+}
+
+/// Work one mode (Playtime or Achievements) still has to do (same as Python's `ModeLoad`).
+class ModeLoad {
+  ModeLoad({
+    List<double>? running,
+    List<double>? pending,
+    this.slots = 1,
+    this.perNew = 0.0,
+    this.share = 1.0,
+    this.endless = false,
+  })  : running = running ?? <double>[],
+        pending = pending ?? <double>[];
+
+  /// Seconds left of each game running now.
+  final List<double> running;
+  /// Run time of each waiting game, queue order.
+  final List<double> pending;
+  final int slots;
+  /// Seconds for one game Free Packages adds.
+  final double perNew;
+  /// Share of claimed packages that become a job here.
+  final double share;
+  /// Playtime without any limit: never finishes.
+  final bool endless;
+
+  int get games => running.length + pending.length;
+}
+
+/// What Free Packages still has to claim (pure running time, no daily rhythm).
+class FreeLoad {
+  const FreeLoad({required this.claims, required this.work, this.workLow, this.workHigh, this.ratePerHour = 0});
+  final double claims;
+  final double work;
+  final double? workLow;
+  final double? workHigh;
+  final double ratePerHour;
+}
+
+/// Result of the side-by-side simulation: running-time seconds until each stage is done.
+class TotalSim {
+  const TotalSim(this.end, this.newAch, this.newPt);
+  final Map<String, double> end;
+  final double newAch;
+  final double newPt;
+}
+
+/// Total ETA of all modes together.
+class TotalEta {
+  TotalEta({
+    this.remainingSeconds = 0,
+    this.workSeconds = 0,
+    this.lowSeconds,
+    this.highSeconds,
+    this.uptime,
+    this.done = false,
+    this.endless = false,
+    List<String>? modes,
+    Map<String, double>? stageEnd,
+    this.newAch = 0,
+    this.newPt = 0,
+    this.bottleneck,
+    this.pool = 32,
+    this.label = '–',
+    this.subLabel = '',
+    this.details = '',
+  })  : modes = modes ?? <String>[],
+        stageEnd = stageEnd ?? <String, double>{};
+  final double remainingSeconds;
+  final double workSeconds;
+  final double? lowSeconds;
+  final double? highSeconds;
+  final double? uptime;
+  final bool done;
+  final bool endless;
+  final List<String> modes;
+  final Map<String, double> stageEnd;
+  final double newAch;
+  final double newPt;
+  final String? bottleneck;
+  final int pool;
+  final String label;
+  final String subLabel;
+  final String details;
+}
+
+/// Tiny binary min-heap of running jobs ordered by (end time, start order) like Python's heapq.
+class _JobHeap {
+  final List<(double, int, int, bool)> _a = [];
+  bool get isEmpty => _a.isEmpty;
+  double get topTime => _a.first.$1;
+  static bool _less((double, int, int, bool) x, (double, int, int, bool) y) =>
+      x.$1 < y.$1 || (x.$1 == y.$1 && x.$2 < y.$2);
+  void push((double, int, int, bool) v) {
+    _a.add(v);
+    var i = _a.length - 1;
+    while (i > 0) {
+      final p = (i - 1) >> 1;
+      if (!_less(_a[i], _a[p])) break;
+      final t = _a[i];
+      _a[i] = _a[p];
+      _a[p] = t;
+      i = p;
+    }
+  }
+
+  (double, int, int, bool) pop() {
+    final top = _a.first;
+    final last = _a.removeLast();
+    if (_a.isNotEmpty) {
+      _a[0] = last;
+      var i = 0;
+      while (true) {
+        final l = 2 * i + 1, r = l + 1;
+        var m = i;
+        if (l < _a.length && _less(_a[l], _a[m])) m = l;
+        if (r < _a.length && _less(_a[r], _a[m])) m = r;
+        if (m == i) break;
+        final t = _a[i];
+        _a[i] = _a[m];
+        _a[m] = t;
+        i = m;
+      }
+    }
+    return top;
+  }
 }
 
 /// Games the running Free Packages pipeline will still hand to Playtime / Achievements.
@@ -600,6 +731,326 @@ class EtaEngine {
       uptime: uptime,
       ratePerHour: claimRate,
       claims: claims,
+      workLowSeconds: claims / fast * 3600.0 + skips * skipSec,
+      workHighSeconds: claims / slow * 3600.0 + skips * skipSec,
+    );
+  }
+
+  // -- total ETA: all three modes together (v3.4.9, same maths as Python's estimate_total_eta) --
+
+  static const int totalPoolDefault = 32;
+  static const int totalMaxArrivalEvents = 4000;
+  static const int totalMaxJobs = 60000;
+
+  static int _roundHalfUp(double x) => (x + 0.5).floor();
+
+  /// Event simulation of every mode running side by side: Free Packages hands over its
+  /// claims evenly over its running time; a claimed game with achievements is unlocked
+  /// first and idled afterwards; Achievements and Playtime keep their own limits and
+  /// share Steam's [pool] (Achievements grabs free places first).
+  static TotalSim simulateTotal(FreeLoad? free, ModeLoad? ach, ModeLoad? pt,
+      {int pool = totalPoolDefault, double? freeWork}) {
+    pool = math.max(1, pool);
+    final useAch = ach != null;
+    final usePt = pt != null && !pt.endless;
+    final claims = free != null ? _roundHalfUp(free.claims) : 0;
+    final work = free != null ? (freeWork ?? free.work) : 0.0;
+    final achSlots = useAch ? math.max(1, ach.slots) : 0;
+    final ptSlots = usePt ? math.max(1, pt.slots) : 0;
+    final achNew = useAch ? math.max(0.0, ach.perNew) : 0.0;
+    final ptNew = usePt ? math.max(0.0, pt.perNew) : 0.0;
+    final achShare = (useAch && achNew > 0) ? ach.share.clamp(0.0, 1.0).toDouble() : 0.0;
+    final ptShare = (usePt && ptNew > 0) ? pt.share.clamp(0.0, 1.0).toDouble() : 0.0;
+
+    final expectedJobs =
+        claims * (achShare + ptShare) + (useAch ? ach.games : 0) + (usePt ? pt.games : 0);
+    final batch = expectedJobs > totalMaxJobs ? math.max(1, (expectedJobs / totalMaxJobs).ceil()) : 1;
+
+    var events = 0;
+    var perEvent = 1.0;
+    var interval = 0.0;
+    if (claims > 0) {
+      events = math.min(claims, totalMaxArrivalEvents);
+      perEvent = claims / events;
+      interval = math.max(0.0, work) / events;
+    }
+
+    const achId = 0, ptId = 1;
+    final heap = _JobHeap();
+    var seq = 0;
+    final run = [0, 0];
+    if (useAch) {
+      for (final rem in ach.running) {
+        heap.push((math.max(0.0, rem), seq++, achId, false));
+        run[achId]++;
+      }
+    }
+    if (usePt) {
+      for (final rem in pt.running) {
+        heap.push((math.max(0.0, rem), seq++, ptId, false));
+        run[ptId]++;
+      }
+    }
+    final qa = <(double, bool)>[for (final d in (useAch ? ach.pending : const <double>[])) (d, false)];
+    var qaHead = 0;
+    final qp = <double>[...(usePt ? pt.pending : const <double>[])];
+    var qpHead = 0;
+    double maxOf(List<double> xs) => xs.fold<double>(0.0, (a, b) => math.max(a, b));
+    final end = <String, double>{
+      'free': claims > 0 ? work : 0.0,
+      'achievements': useAch ? maxOf(ach.running) : 0.0,
+      'playtime': usePt ? maxOf(pt.running) : 0.0,
+    };
+    var accAch = 0.0, accPt = 0.0, newAch = 0.0, newPt = 0.0;
+
+    void dispatch(double now) {
+      while (qaHead < qa.length && run[achId] < achSlots && run[achId] + run[ptId] < pool) {
+        final job = qa[qaHead++];
+        heap.push((now + job.$1, seq++, achId, job.$2));
+        run[achId]++;
+      }
+      while (qpHead < qp.length && run[ptId] < ptSlots && run[achId] + run[ptId] < pool) {
+        heap.push((now + qp[qpHead++], seq++, ptId, false));
+        run[ptId]++;
+      }
+    }
+
+    var t = 0.0;
+    var arrived = 0;
+    var guard = 0;
+    while (true) {
+      dispatch(t);
+      final nextEnd = heap.isEmpty ? double.infinity : heap.topTime;
+      final nextArr = arrived < events ? (arrived + 1) * interval : double.infinity;
+      if (nextEnd == double.infinity && nextArr == double.infinity) break;
+      guard++;
+      if (guard > 4 * (totalMaxJobs + totalMaxArrivalEvents) + 10000) break;
+      if (nextArr <= nextEnd) {
+        t = nextArr;
+        arrived++;
+        final nA = perEvent * achShare;
+        final nP = perEvent * ptShare;
+        accAch += nA;
+        accPt += nP;
+        newAch += nA;
+        newPt += nP;
+        int aJobs, pJobs;
+        if (arrived >= events) {
+          aJobs = _roundHalfUp(accAch / batch);
+          pJobs = _roundHalfUp(accPt / batch);
+        } else {
+          aJobs = (accAch / batch).floor();
+          pJobs = (accPt / batch).floor();
+        }
+        accAch -= aJobs * batch;
+        accPt -= pJobs * batch;
+        final chained = math.min(aJobs, pJobs);
+        for (var i = 0; i < aJobs; i++) {
+          qa.add((achNew * batch, i < chained));
+        }
+        for (var i = 0; i < pJobs - chained; i++) {
+          qp.add(ptNew * batch);
+        }
+      } else {
+        final job = heap.pop();
+        t = job.$1;
+        run[job.$3]--;
+        final key = job.$3 == achId ? 'achievements' : 'playtime';
+        end[key] = math.max(end[key]!, t);
+        if (job.$4) qp.add(ptNew * batch);
+      }
+      // keep the queues from growing without bound in memory
+      if (qaHead > 4096 && qaHead * 2 > qa.length) {
+        qa.removeRange(0, qaHead);
+        qaHead = 0;
+      }
+      if (qpHead > 4096 && qpHead * 2 > qp.length) {
+        qp.removeRange(0, qpHead);
+        qpHead = 0;
+      }
+    }
+    return TotalSim(end, newAch, newPt);
+  }
+
+  /// Playtime's remaining work (all queued + running games, like [estimatePlaytime]).
+  ModeLoad playtimeLoad(List<PreviewGame> games, AppConfig cfg, int parallel) {
+    final ratio = playtimeOverheadRatio();
+    final pending = games
+        .where((g) => g.state == GameRunState.queued || g.state == GameRunState.running)
+        .map((g) => runSecondsForGame(g, cfg) * ratio)
+        .where((s) => s > 0)
+        .toList();
+    return ModeLoad(
+      pending: pending,
+      slots: parallel.clamp(1, 32),
+      perNew: runSecondsFor(0, cfg) * ratio,
+      endless: isEndlessPlaytime(cfg),
+    );
+  }
+
+  /// Achievements' remaining work (open games, like [estimateAchievements]).
+  ModeLoad achievementsLoad(List<PreviewGame> games, AppConfig cfg, int parallel, {FreeInflow? inflow}) {
+    final open = games
+        .where((g) => g.hasOpenAchievements && g.state != GameRunState.excluded && g.state != GameRunState.done)
+        .toList();
+    final (perGame, perAchBase) = achModel(cfg.achievementsDelaySeconds);
+    final perAch = perAchBase + (cfg.achievementsNatural ? math.max(0.0, cfg.achievementsDelayMaxSeconds) / 2 : 0.0);
+    final known = [for (final g in games) if (g.achTotal > g.achUnlocked) math.max(1, g.achTotal - g.achUnlocked)];
+    final avgUnknown = known.isEmpty ? 12.0 : known.reduce((a, b) => a + b) / known.length;
+    double secFor(double rem) {
+      final capped = cfg.achievementsMax > 0 ? math.min(rem, cfg.achievementsMax.toDouble()) : rem;
+      return math.max(4.0, perGame + capped * perAch);
+    }
+
+    final pending = [
+      for (final g in open) secFor(g.achTotal > 0 ? math.max(1, g.achTotal - g.achUnlocked).toDouble() : avgUnknown)
+    ];
+    final avgNew = inflow?.avgAchievements ?? avgUnknown;
+    return ModeLoad(
+      pending: pending,
+      slots: parallel.clamp(1, 32),
+      perNew: secFor(math.max(1, avgNew.round()).toDouble()),
+      share: inflow?.achShare ?? 1.0,
+    );
+  }
+
+  /// Free Packages card estimate -> input of the total ETA (null when nothing is left).
+  static FreeLoad? freeLoadOf(EtaResult? est) {
+    if (est == null || est.claims < 0.5 || (est.workSeconds ?? 0) <= 0) return null;
+    return FreeLoad(
+      claims: est.claims,
+      work: est.workSeconds!,
+      workLow: est.workLowSeconds,
+      workHigh: est.workHighSeconds,
+      ratePerHour: est.ratePerHour ?? 0,
+    );
+  }
+
+  static String totalModeName(String m) => switch (m) {
+        'free' => 'Free Packages',
+        'achievements' => 'Achievements',
+        _ => 'Playtime',
+      };
+
+  /// One finish time for Free Packages + Achievements + Playtime running side by side:
+  /// not the sum of the three cards but the moment the slowest stage (the bottleneck)
+  /// is done, turned into wall-clock time with the learned daily rhythm.
+  TotalEta estimateTotal(FreeLoad? free, ModeLoad? ach, ModeLoad? pt,
+      {int pool = totalPoolDefault, bool running = false, bool preview = false}) {
+    if (free != null && free.claims < 0.5) free = null;
+    final modes = <String>[
+      if (free != null) 'free',
+      if (ach != null) 'achievements',
+      if (pt != null) 'playtime',
+    ];
+    pool = math.max(1, pool);
+    if (modes.isEmpty) {
+      return TotalEta(done: true, pool: pool, label: '–', subLabel: tr('Modus starten oder Free-Packages-Schritte anhaken'));
+    }
+    final endless = pt != null && pt.endless;
+    final sim = simulateTotal(free, ach, pt, pool: pool);
+    final stageEnd = <String, double>{
+      for (final k in modes)
+        if (!(k == 'playtime' && endless)) k: sim.end[k]!,
+    };
+    final work = stageEnd.values.fold<double>(0.0, math.max);
+    String? bottleneck;
+    for (final e in stageEnd.entries) {
+      if (bottleneck == null || e.value > stageEnd[bottleneck]!) bottleneck = e.key;
+    }
+    final now = nowSeconds();
+    final rhythm = _activityRhythm();
+    final uptime = rhythmShare(rhythm);
+    final wall = calendarSeconds(work, now, rhythm, runningNow: running);
+    double? low, high;
+    if (free != null && free.workLow != null && free.workHigh != null) {
+      final lo = simulateTotal(free, ach, pt, pool: pool, freeWork: free.workLow);
+      final hi = simulateTotal(free, ach, pt, pool: pool, freeWork: free.workHigh);
+      low = calendarSeconds(stageEnd.keys.map((k) => lo.end[k]!).fold<double>(0.0, math.max), now, rhythm,
+          runningNow: running);
+      high = calendarSeconds(stageEnd.keys.map((k) => hi.end[k]!).fold<double>(0.0, math.max), now, rhythm,
+          runningNow: running);
+    }
+    final done = work <= 0 && !endless;
+
+    final lines = <String>[
+      tr('So entsteht die Gesamt-Restzeit (alle Modi gleichzeitig, nicht addiert):'),
+      preview
+          ? tr('Gezählt: {0} (noch läuft nichts – Vorschau der angehakten Free-Packages-Schritte)',
+              [modes.map(totalModeName).join(', ')])
+          : tr('Gezählt: {0} (läuft gerade oder ist nächster Schritt der laufenden Pipeline)',
+              [modes.map(totalModeName).join(', ')]),
+    ];
+    if (free != null && stageEnd.containsKey('free')) {
+      lines.add(tr('① Free Packages: noch {0} Claims mit ~{1}/Std. → alles geholt nach {2}',
+          [free.claims.round(), free.ratePerHour.toStringAsFixed(1), formatDuration(stageEnd['free']!)]));
+    }
+    if (ach != null && stageEnd.containsKey('achievements')) {
+      lines.add(tr('② Achievements: {0} Spiele + {1} aus Free Packages auf {2} Plätzen → fertig nach {3}',
+          [ach.games, sim.newAch.round(), ach.slots, formatDuration(stageEnd['achievements']!)]));
+    }
+    if (pt != null) {
+      if (endless) {
+        lines.add(tr('③ Playtime: Endlos-Modus (beide Grenzen aus) – wird von allein nie fertig'));
+      } else if (stageEnd.containsKey('playtime')) {
+        lines.add(tr('③ Playtime: {0} Spiele + {1} aus Free Packages (je {2} Std.) auf {3} Plätzen → fertig nach {4}', [
+          pt.games,
+          sim.newPt.round(),
+          (pt.perNew / 3600.0).toStringAsFixed(1),
+          pt.slots,
+          formatDuration(stageEnd['playtime']!)
+        ]));
+      }
+    }
+    if (ach != null && pt != null) {
+      lines.add(tr(
+          '④ Steam lässt max. {0} Spiele gleichzeitig laufen: Achievements und Playtime teilen sich diese Plätze; ein geholtes Spiel wird erst freigeschaltet, dann geidlet',
+          [pool]));
+    }
+    if (bottleneck != null && stageEnd.length > 1) {
+      lines.add(tr('⑤ Engpass: {0} wird zuletzt fertig – nur das bestimmt die Gesamtzeit', [totalModeName(bottleneck)]));
+    }
+    if (!done && !endless) {
+      lines.add(tr('⑥ Reine Laufzeit, wenn der PC durchgehend liefe: {0}', [formatDuration(work)]));
+      lines.add(uptime != null
+          ? tr('⑦ Dein Tagesrhythmus: irgendein Modus läuft ~{0} % der Zeit → fertig in etwa {1}',
+              [(uptime * 100).round(), formatDuration(wall)])
+          : tr('⑦ Tagesrhythmus: noch zu wenig Verlauf (braucht einen Tag), Annahme: durchgehend'));
+      if (low != null && high != null && high - low > math.max(60.0, 0.01 * wall)) {
+        lines.add(tr('⑧ Realistische Spanne (Tempo von Free Packages): {0} bis {1}',
+            [formatDuration(low), formatDuration(high)]));
+      }
+    }
+
+    String label, sub;
+    if (endless) {
+      label = tr('∞ (Endlos)');
+      sub = tr('Playtime ist endlos · alles andere ≈ {0}', [formatDuration(work)]);
+    } else if (done) {
+      label = tr('Fertig');
+      sub = '';
+    } else {
+      final exact = free == null && ach == null && rhythm == null;
+      label = '${exact ? '' : '~'}${formatDuration(wall)}';
+      sub = tr('{0} · Engpass: {1}', [_finishLabel(wall), totalModeName(bottleneck ?? modes.last)]);
+    }
+    return TotalEta(
+      remainingSeconds: wall,
+      workSeconds: work,
+      lowSeconds: low,
+      highSeconds: high,
+      uptime: uptime,
+      done: done,
+      endless: endless,
+      modes: modes,
+      stageEnd: stageEnd,
+      newAch: sim.newAch,
+      newPt: sim.newPt,
+      bottleneck: bottleneck,
+      pool: pool,
+      label: label,
+      subLabel: sub,
+      details: lines.join('\n'),
     );
   }
 
