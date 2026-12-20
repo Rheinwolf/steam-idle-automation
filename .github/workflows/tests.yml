@@ -337,3 +337,107 @@ jobs:
 
       - name: Build + smoke-test the portable files
         run: .venv/bin/python packaging/build.py --portable --smoke-test
+
+  windows-arm64-python:
+    # Native Windows ARM64 build (v3.6.1) on a real ARM64 machine: x64 Steam helper
+    # (built by x64 Python in Windows' emulation) + ARM64 window, both smoke-tested.
+    name: Windows ARM64 build (Python)
+    runs-on: windows-11-arm
+    steps:
+      - name: Check out (SHA-256 repository)
+        shell: bash
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth 1 origin "$GITHUB_REF"
+          git checkout -q FETCH_HEAD
+
+      - uses: actions/setup-python@v5
+        id: py64
+        with:
+          python-version: "3.12"
+          architecture: x64
+
+      - name: x64 Steam helper (x64 Python, emulated)
+        shell: pwsh
+        run: |
+          $py = "${{ steps.py64.outputs.python-path }}"
+          & $py -m pip install --upgrade pip pyinstaller cryptography
+          & $py packaging/build.py --x64-worker-only --smoke-test
+          if ($LASTEXITCODE) { throw "x64 helper failed" }
+          New-Item -ItemType Directory -Force x64worker | Out-Null
+          Move-Item dist\steam_worker_x64.exe x64worker\
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          architecture: arm64
+
+      - name: ARM64 Portable + onedir, smoke-tested (incl. x64 helper)
+        shell: pwsh
+        run: |
+          python -c "import platform, sys; print(sys.version, platform.machine()); sys.exit(platform.machine().upper() != 'ARM64')"
+          if ($LASTEXITCODE) { throw "Python is not native ARM64" }
+          python -m pip install --upgrade pip pyinstaller cryptography
+          python packaging/build.py --portable --x64-worker x64worker\steam_worker_x64.exe --smoke-test
+          if ($LASTEXITCODE) { throw "ARM64 build failed" }
+          $exe = (Get-ChildItem dist\*-windows-arm64-Portable.exe).FullName
+          python -c "import sys; from PyInstaller.archive.readers import CArchiveReader as R; names = list(R(sys.argv[1]).toc); print([n for n in names if 'worker' in n.lower()]); sys.exit('steam_worker_x64.exe' not in names)" $exe
+          if ($LASTEXITCODE) { throw "steam_worker_x64.exe is not inside the ARM64 Portable" }
+
+      - name: Check the CPU type inside both .exe files
+        shell: python
+        run: |
+          import glob, struct, sys
+          def machine(p):
+              b = open(p, "rb").read(4096)
+              off = struct.unpack_from("<I", b, 0x3C)[0]
+              return hex(struct.unpack_from("<H", b, off + 4)[0])
+          gui = glob.glob("dist/*-windows-arm64-Portable.exe")[0]
+          helper = "x64worker/steam_worker_x64.exe"
+          print(gui, machine(gui), helper, machine(helper))
+          sys.exit(0 if machine(gui) == "0xaa64" and machine(helper) == "0x8664" else 1)
+
+  windows-arm64-flutter:
+    name: Windows ARM64 build (Flutter)
+    runs-on: windows-11-arm
+    steps:
+      - name: Check out (SHA-256 repository)
+        shell: bash
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth 1 origin "$GITHUB_REF"
+          git checkout -q FETCH_HEAD
+
+      - name: Set up Flutter (stable, x64 SDK first)
+        id: flutter
+        uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
+        with:
+          channel: stable
+          architecture: x64
+
+      - name: Switch Flutter to the native ARM64 Dart SDK + engine
+        shell: pwsh
+        run: |
+          $root = "${{ steps.flutter.outputs['CACHE-PATH'] }}"
+          if (-not $root) { $root = Split-Path (Split-Path (Get-Command flutter).Source) }
+          Remove-Item -Force "$root\bin\cache\engine-dart-sdk.stamp" -ErrorAction SilentlyContinue
+          & "$root\bin\internal\update_dart_sdk.ps1"
+          $dartVer = & "$root\bin\dart.bat" --version 2>&1 | Out-String
+          Write-Host $dartVer
+          if ($dartVer -notmatch "windows_arm64") { throw "Expected an ARM64 Dart SDK, got: $dartVer" }
+          & "$root\bin\flutter.bat" precache --windows
+
+      - name: Build Flutter Windows ARM64
+        shell: pwsh
+        run: |
+          Set-Location flutter_preview
+          flutter build windows --release
+          Get-ChildItem build\windows\arm64\runner\Release
+          if (-not (Test-Path build\windows\arm64\runner\Release\steam_idle_preview.exe)) { throw "ARM64 build missing" }
+

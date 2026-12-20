@@ -84,14 +84,33 @@ class ReleaseInfo:
     assets: dict[str, str] = field(default_factory=dict)  # file name → download URL
     digests: dict[str, str] = field(default_factory=dict)  # file name → SHA-256 (hex) from GitHub
 
-    def asset_for(self, kind: str) -> Optional[tuple[str, str]]:
-        """Returns ``(name, url)`` of this edition's file, ``kind`` = ``"Setup"`` or ``"Portable"``."""
+    def asset_for(self, kind: str, arm64: Optional[bool] = None) -> Optional[tuple[str, str]]:
+        """Returns ``(name, url)`` of this edition's file, ``kind`` = ``"Setup"`` or ``"Portable"``.
+
+        The native Windows ARM64 build (``…-windows-arm64-…``) only updates to
+        ARM64 files, every other build never picks them (v3.6.1).
+        """
+        want_arm = is_windows_arm64_build() if arm64 is None else arm64
         for name, url in self.assets.items():
-            if EDITION_TAG.lower() in name.lower() and f"-{kind}".lower() in name.lower():
-                if kind == "Setup" and not name.lower().endswith(".exe"):
+            low = name.lower()
+            if EDITION_TAG.lower() in low and f"-{kind}".lower() in low:
+                if kind == "Setup" and not low.endswith(".exe"):
+                    continue
+                if ("-windows-arm64-" in low) != want_arm:
                     continue
                 return name, url
         return None
+
+
+def is_windows_arm64_build() -> bool:
+    """True when this program itself runs as native Windows ARM64 code.
+
+    An x64 build in Windows' emulation on an ARM laptop reports ``AMD64`` here.
+    """
+    if sys.platform != "win32":
+        return False
+    import platform
+    return platform.machine().strip().lower() in ("arm64", "aarch64")
 
 
 def edition_notes(body: str, marker: str = NOTES_MARKER) -> str:

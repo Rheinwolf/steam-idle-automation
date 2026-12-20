@@ -60,13 +60,16 @@ jobs:
         shell: pwsh
         run: |
           $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
-          New-Item -ItemType Directory -Force dist\SteamIdleAutomation, flutter_preview\build\windows\x64\runner\Release | Out-Null
+          New-Item -ItemType Directory -Force dist\SteamIdleAutomation, flutter_preview\build\windows\x64\runner\Release, flutter_preview\build\windows\arm64\runner\Release | Out-Null
           Set-Content dist\SteamIdleAutomation\SteamIdleAutomation.exe "dummy"
           Set-Content dist\installed.flag "1"
           Set-Content flutter_preview\build\windows\x64\runner\Release\steam_idle_preview.exe "dummy"
+          Set-Content flutter_preview\build\windows\arm64\runner\Release\steam_idle_preview.exe "dummy"
           $runs = @(
             @("packaging\installer.iss"), @("/DDesignAlpha", "packaging\installer.iss"),
             @("packaging\installer_flutter.iss"), @("/DDesignAlpha", "packaging\installer_flutter.iss"),
+            @("/DArm64", "packaging\installer.iss"), @("/DArm64", "/DDesignAlpha", "packaging\installer.iss"),
+            @("/DArm64", "packaging\installer_flutter.iss"), @("/DArm64", "/DDesignAlpha", "packaging\installer_flutter.iss"),
             @("packaging\installer_combo.iss"))
           $failed = 0
           foreach ($r in $runs) {

@@ -42,9 +42,22 @@ void main() {
     expect(info.version, '2.9.1');
     expect(info.notes, contains('Flutter change two'));
     expect(info.notes, isNot(contains('Python change')));
-    expect(info.assetFor('Setup'), ('SteamIdleAutomation-v2.9.1-Flutter-Dart-Setup.exe', 'https://x/fd-setup'));
-    expect(info.assetFor('Portable')!.$2, 'https://x/fd-port');
+    expect(info.assetFor('Setup', arm64: false), ('SteamIdleAutomation-v2.9.1-Flutter-Dart-Setup.exe', 'https://x/fd-setup'));
+    expect(info.assetFor('Portable', arm64: false)!.$2, 'https://x/fd-port');
     expect(AppUpdater.plainText(info.notes), 'Added\n• Flutter change one\n• Flutter change two');
+  });
+
+  test('the Windows ARM64 build picks ARM64 files only', () {
+    final info = AppUpdater.parseRelease({
+      ..._release,
+      'assets': [
+        {'name': 'SteamIdleAutomation-v2.9.1-Flutter-Dart-windows-arm64-Setup.exe', 'browser_download_url': 'https://x/arm-setup'},
+        ...(_release['assets'] as List),
+      ],
+    });
+    expect(info.assetFor('Setup', arm64: true)!.$2, 'https://x/arm-setup');
+    expect(info.assetFor('Setup', arm64: false)!.$2, 'https://x/fd-setup');
+    expect(info.assetFor('Portable', arm64: true), isNull);
   });
 
   test('notes without edition sections fall back to the whole text', () {

@@ -140,8 +140,9 @@ def format_unlock_time(stamp: int) -> str:
 def manage_command(appid: int, *, list_all: bool = False, unlock: Iterable[str] = (),
                    lock: Iterable[str] = (), dll: Optional[str] = None, steam_path: str = "",
                    frozen: Optional[bool] = None) -> list[str]:
-    is_exe = bool(getattr(sys, "frozen", False)) if frozen is None else frozen
-    prefix = [sys.executable, "--worker"] if is_exe else [sys.executable, "-m", "steam_idle.worker"]
+    from .worker_launch import worker_prefix
+
+    prefix = worker_prefix(frozen)
     cmd = [*prefix, "--appid", str(appid), "--parent-pid", str(os.getpid())]
     if list_all:
         cmd.append("--list-achievements")
