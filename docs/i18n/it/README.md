@@ -226,6 +226,7 @@ Il programma parla **MCP** (Model Context Protocol), lo standard aperto che capi
 | 3.6.3 | Il catalogo indicizza ogni app (demo, DLC, mod …) con dati del negozio e finestra di statistiche | ✅ |
 | 3.6.4 | Un unico registro comune: modifiche condivise scritte una volta | ✅ |
 | 3.6.5 | Abbinamento cifrato con Windows, codici monouso, PC ritrovato, password TOTP personale, schermata iniziale dell'app | ✅ |
+| 3.6.6 | Correzione Flutter: la cifratura delle vecchie impostazioni non blocca più config.json | ✅ |
 
 ## Comunità
 

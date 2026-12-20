@@ -4,6 +4,11 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [3.6.6] – 2026-12-20
+
+### Fixed – Encrypting older settings on Windows
+- When the Flutter app encrypted the plain-text secrets of an older version at start, it did so in the background; on Windows the next read or write of `config.json` could then hit the still open file ("used by another process"). The app now waits for this one-time step to finish.
+
 ## [3.6.5] – 2026-12-20
 
 No individual changes – see the [shared change log](CHANGELOG.md).

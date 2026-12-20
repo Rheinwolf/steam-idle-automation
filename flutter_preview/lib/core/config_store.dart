@@ -561,7 +561,13 @@ class ConfigStore {
                 'config', 'Encrypted settings could not be opened (other PC or Windows account?): ${unreadable.join(', ')}');
           }
           if (needsSeal && asBaseline) {
-            unawaited(savePatch(const {}, customDir: dirPath));
+            // Awaited (not fire-and-forget): a write still running would hold the file open,
+            // and on Windows the next read or write of config.json then fails.
+            try {
+              await savePatch(const {}, customDir: dirPath);
+            } catch (e) {
+              DebugLogger.instance.warn('config', 'Could not encrypt settings in config.json: ${e.runtimeType}');
+            }
           }
           final excl = _parseIntList(raw['excluded']).toSet();
           final extra = _parseIntList(raw['extra_appids']);
