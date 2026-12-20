@@ -4,6 +4,15 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [3.6.0] – 2026-12-20
+
+### Değiştirildi – Her JSON dosyası okunabilir ve sıralı
+- **A'dan Z'ye, 0'dan sonsuza sıralı:** programın yazdığı her veri dosyası (ayarlar, biten oyun listeleri, Steam profil kontrolü, mağaza önbellekleri, fiyatlar …) artık girdilerini okuma sırasıyla listeler: adlar alfabetik, AppID'ler değere göre (9, 10'dan; 10, 100'den önce). Yeni kontrol edilen bir oyun sona eklenmek yerine yerine yerleştirilir.
+- **Her yerde okunabilir:** tüm JSON dosyaları artık satır başına bir girdi içeren okunabilir düzeni kullanır; hiçbiri artık bitmeyen tek bir satır değil. Günlük dosyası olduğu gibi kalır.
+- **Anlamı olan sıra korunur:** sırası önemli olan listeler (koleksiyon kuralları, arama sırası, zaman çizelgeleri) sırasını korur. AppID listeleri (hariç tutma listesi, ek AppID'ler, duraklatma istisnaları) sıralı kaydedilir.
+- **İki uygulamada da aynı:** Python ve Flutter birebir aynı dosyayı yazar. Mevcut dosyalar bir sonraki kayıtta sıralanır.
+- **Tests:** +4 (`flutter_preview/test/readable_json_test.dart`)
+
 ## [3.5.8] – 2026-12-20
 
 ### Değiştirildi – Windows .exe dosyaları Microsoft Defender'a artık kötü amaçlı yazılım gibi görünmüyor

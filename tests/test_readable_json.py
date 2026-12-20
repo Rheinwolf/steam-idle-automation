@@ -11,7 +11,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from steam_idle.freepackages import (CachedSearch, FreeItem, FreePackageCache,  # noqa: E402
                                      load_free_cache, save_free_cache)
-from steam_idle.readable_json import dumps_readable  # noqa: E402
+from steam_idle import safe_store  # noqa: E402
+from steam_idle.profile_features import ProfileFeaturesCache  # noqa: E402
+from steam_idle.readable_json import dumps_readable, natural_key  # noqa: E402
 from steam_idle.store_userdata import AppDetailsCache, AppInfo  # noqa: E402
 
 
@@ -54,6 +56,59 @@ class ReadableJsonTests(unittest.TestCase):
             self.assertEqual(len([ln for ln in text.splitlines() if '"type"' in ln]), 2)
             again = AppDetailsCache(path)
             self.assertEqual(again.get(5).price_text, "17,49€")
+
+
+
+SHARED = Path(__file__).resolve().parent / "fixtures" / "shared"
+
+
+class SortedJsonTests(unittest.TestCase):
+    """v3.6.0: every JSON file is written A to Z / 0 to infinity, the same way in both apps."""
+
+    def test_shared_fixture_matches_flutter(self) -> None:
+        data = json.loads((SHARED / "sorted_json_input.json").read_text(encoding="utf-8"))
+        expected = (SHARED / "sorted_json_expected.json").read_text(encoding="utf-8")
+        self.assertEqual(dumps_readable(data), expected)
+
+    def test_natural_order(self) -> None:
+        keys = ["100", "9", "app:1691280", "Zebra", "10", "app:372000", "alpha", "file10", "file2"]
+        self.assertEqual(sorted(keys, key=natural_key),
+                         ["9", "10", "100", "alpha", "app:372000", "app:1691280", "file2", "file10", "Zebra"])
+
+    def test_lists_keep_their_order(self) -> None:
+        text = dumps_readable({"rules": ["tag", "playtime"], "fit": [3.5, 1.0, 2.0]})
+        self.assertIn('"rules": ["tag", "playtime"]', text)
+        self.assertIn('"fit": [3.5, 1.0, 2.0]', text)
+
+    def test_every_safe_store_write_is_sorted(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "any.json"
+            safe_store.atomic_write_json(path, {"b": 1, "a": {"20": 1, "3": 2}}, indent=None)
+            text = path.read_text(encoding="utf-8")
+        self.assertEqual(text, '{\n  "a": {"3": 2, "20": 1},\n  "b": 1\n}\n')
+
+    def test_new_checked_game_lands_in_its_place(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "profile_features_cache.json"
+            cache = ProfileFeaturesCache(path)
+            for appid in (730, 10, 1691280):
+                cache.put(appid, "full", 100.0)
+            cache.save()
+            cache.put(440, "none", 200.0)  # checked later, AppID in the middle
+            cache.save()
+            apps = list(json.loads(path.read_text(encoding="utf-8"))["apps"])
+        self.assertEqual(apps, ["10", "440", "730", "1691280"])
+
+    def test_config_id_lists_are_sorted(self) -> None:
+        from steam_idle import config as cfg
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "config.json"
+            cfg.save_settings(cfg.Settings(excluded=[730, 10, 440], extra_appids=[5, 3]), path)
+            data = json.loads(path.read_text(encoding="utf-8"))
+            safe_store.forget(path)
+        self.assertEqual(data["excluded"], [10, 440, 730])
+        self.assertEqual(data["extra_appids"], [3, 5])
+        self.assertEqual(list(data), sorted(data, key=natural_key))
 
 
 if __name__ == "__main__":

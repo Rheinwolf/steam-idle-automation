@@ -23,6 +23,10 @@ Standaard in **`Documenten/Steam Idle Automation`** – gedeeld door beide progr
 | `savegames/`, `collections_backup/` | back-ups |
 | `location.json` (per gebruiker) | welke gegevensmap actief is |
 
+## Leesbare, gesorteerde bestanden (3.6.0)
+
+Alle JSON-bestanden worden leesbaar opgeslagen, één item per regel, gesorteerd van A tot Z en van 0 tot oneindig (AppID's op waarde: 9, 10, 100). Een nieuw item, bijvoorbeeld een nieuw gecontroleerde game, komt op zijn plek in plaats van aan het eind. Lijsten waarvan de volgorde ertoe doet (collectieregels, zoekresultaten, tijdlijnen) houden hun volgorde. Het logbestand wordt niet gewijzigd.
+
 ## Veilig opslaan en herstellen (3.4.5)
 
 - Elk bestand wordt eerst naar een tijdelijk bestand met een unieke naam geschreven, gecontroleerd en pas dan omgewisseld. Een crash, stroomuitval of volle schijf laat de vorige versie ongemoeid.

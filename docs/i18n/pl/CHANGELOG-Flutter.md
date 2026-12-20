@@ -4,6 +4,15 @@
 
 Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [3.6.0] – 2026-12-20
+
+### Zmieniono – Każdy plik JSON jest czytelny i posortowany
+- **Posortowane od A do Z i od 0 do nieskończoności:** każdy plik danych zapisywany przez program (ustawienia, listy ukończonych gier, sprawdzanie profilu Steam, pamięć podręczna sklepu, ceny …) wymienia teraz wpisy w kolejności czytania: nazwy alfabetycznie, AppID według wartości (9 przed 10 przed 100). Nowo sprawdzona gra trafia na swoje miejsce zamiast na koniec.
+- **Czytelne wszędzie:** wszystkie pliki JSON używają teraz czytelnego układu z jednym wpisem w wierszu; żaden nie jest już jednym niekończącym się wierszem. Plik dziennika pozostaje bez zmian.
+- **Kolejność, która coś znaczy, zostaje:** listy, w których kolejność ma znaczenie (reguły kolekcji, kolejność wyszukiwania, osie czasu), ją zachowują. Listy AppID (lista wykluczeń, dodatkowe AppID, wyjątki pauzy) są zapisywane posortowane.
+- **Tak samo w obu aplikacjach:** Python i Flutter zapisują dokładnie ten sam plik. Istniejące pliki zostaną posortowane przy następnym zapisie.
+- **Tests:** +4 (`flutter_preview/test/readable_json_test.dart`)
+
 ## [3.5.8] – 2026-12-20
 
 ### Zmieniono – Pliki .exe dla Windows nie wyglądają już dla Microsoft Defender jak złośliwe oprogramowanie

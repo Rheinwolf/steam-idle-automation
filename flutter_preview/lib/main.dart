@@ -51,7 +51,7 @@ import 'remote_qr.dart';
 import 'theme.dart';
 
 /// The one place for the app version (window, sidebar, debug log).
-const String kAppVersion = '3.5.9';
+const String kAppVersion = '3.6.0';
 
 void main(List<String> args) {
   Autostart.launchArgs = args;
@@ -8160,9 +8160,9 @@ class _PreviewShellState extends State<PreviewShell>
       'include_free': _includeFree,
       'include_apps': _includeApps,
       'include_extra': _includeExtra,
-      'extra_appids': extra,
+      'extra_appids': [...extra]..sort(), // v3.6.0: ID sets stored 0 to infinity
       'name_filter': _nameFilterCtrl.text,
-      'excluded': excl,
+      'excluded': [...excl]..sort(),
       'skip_above_hours': targetH < 0 ? 0.0 : targetH,
       'hours_per_game': maxH < 0 ? 0.0 : maxH,
       'max_parallel': _playtimeSlots,

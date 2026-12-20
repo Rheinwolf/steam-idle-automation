@@ -29,7 +29,6 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Callable, Iterable, Optional
 
-from .readable_json import dumps_readable
 from . import purchase_result
 from .debug_log import dlog_debug, dlog_info, dlog_warn
 from . import safe_store
@@ -552,7 +551,7 @@ def save_free_cache(cache: FreePackageCache, path: Path) -> None:
     }
     # One item per line (readable in any text editor) – still fast for 66,000 items.
     # Large cache: no .bak copy (it is rebuilt from Steam if lost).
-    safe_store.atomic_write_json(path, payload, text=dumps_readable(payload), keep_backup=False)
+    safe_store.atomic_write_json(path, payload, keep_backup=False)
 
 
 def apply_cached_achievements(items: Iterable[FreeItem], cache: FreePackageCache) -> None:

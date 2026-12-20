@@ -23,6 +23,10 @@ By default in **`Documents/Steam Idle Automation`** – shared by both programs 
 | `savegames/`, `collections_backup/` | backups |
 | `location.json` (per user) | which data folder is active |
 
+## Readable, sorted files (3.6.0)
+
+All JSON files are saved readable, one entry per line, with their entries sorted A to Z and 0 to infinity (AppIDs by value: 9, 10, 100). A new entry, for example a newly checked game, is filed in its place instead of at the end. Lists whose order matters (collection rules, search results, timelines) keep their order. The log file is not changed.
+
 ## Safe saving and recovery (3.4.5)
 
 - Every file is first written to a temporary file with a unique name, checked, and only then swapped in. A crash, power cut or full disk leaves the previous version untouched.

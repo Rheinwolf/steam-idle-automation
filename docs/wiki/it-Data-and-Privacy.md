@@ -23,6 +23,10 @@ Per impostazione predefinita in **`Documenti/Steam Idle Automation`** – condiv
 | `savegames/`, `collections_backup/` | backup |
 | `location.json` (per utente) | quale cartella dati è attiva |
 
+## File leggibili e ordinati (3.6.0)
+
+Tutti i file JSON vengono salvati leggibili, una voce per riga, ordinate dalla A alla Z e da 0 a infinito (AppID per valore: 9, 10, 100). Una nuova voce, per esempio un gioco appena controllato, va al suo posto invece che in fondo. Gli elenchi il cui ordine conta (regole delle raccolte, risultati di ricerca, cronologie) mantengono il loro ordine. Il file di log non viene modificato.
+
 ## Salvataggio sicuro e ripristino (3.4.5)
 
 - Ogni file viene prima scritto in un file temporaneo con nome univoco, verificato e solo allora sostituito. Un crash, un blackout o un disco pieno lasciano intatta la versione precedente.

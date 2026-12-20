@@ -40,7 +40,7 @@ void main() {
       await Autostart.markRunning(dir.path, 'playtime');
       await Autostart.markRunning(dir.path, 'free');
       expect(await Autostart.resumeModes(dir.path), ['playtime', 'achievements']);
-      expect(File('${dir.path}/resume.json').readAsStringSync(), '{"modes":["playtime","achievements"]}');
+      expect(File('${dir.path}/resume.json').readAsStringSync(), '{\n  "modes": ["playtime", "achievements"]\n}\n');
       await Autostart.markStopped(dir.path, 'playtime');
       expect(await Autostart.resumeModes(dir.path), ['achievements']);
       File('${dir.path}/resume.json').writeAsStringSync('{nope');

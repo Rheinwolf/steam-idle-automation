@@ -23,6 +23,10 @@ Domyślnie w **`Dokumenty/Steam Idle Automation`** – wspólnie dla obu program
 | `savegames/`, `collections_backup/` | kopie zapasowe |
 | `location.json` (na użytkownika) | który folder danych jest aktywny |
 
+## Czytelne, posortowane pliki (3.6.0)
+
+Wszystkie pliki JSON są zapisywane czytelnie, jeden wpis w wierszu, posortowane od A do Z i od 0 do nieskończoności (AppID według wartości: 9, 10, 100). Nowy wpis, na przykład nowo sprawdzona gra, trafia na swoje miejsce zamiast na koniec. Listy, w których kolejność ma znaczenie (reguły kolekcji, wyniki wyszukiwania, osie czasu), zachowują swoją kolejność. Plik dziennika nie jest zmieniany.
+
 ## Bezpieczny zapis i odzyskiwanie (3.4.5)
 
 - Każdy plik jest najpierw zapisywany do pliku tymczasowego o unikalnej nazwie, sprawdzany i dopiero wtedy podmieniany. Awaria, zanik prądu czy pełny dysk pozostawiają poprzednią wersję nietkniętą.
