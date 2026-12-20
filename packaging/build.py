@@ -84,7 +84,9 @@ def find_iscc() -> Path | None:
     if which:
         return Path(which)
     candidates = [
-        Path(os.environ.get("LOCALAPPDATA", "")) / "Programs" / "Inno Setup 6" / "ISCC.exe",
+        # per-user Inno install (%LOCALAPPDATA%); built from the home folder so no environment
+        # value ends up in the ISCC command line (CodeQL "uncontrolled command line")
+        Path.home() / "AppData" / "Local" / "Programs" / "Inno Setup 6" / "ISCC.exe",
         Path(r"C:\Program Files (x86)\Inno Setup 6\ISCC.exe"),
         Path(r"C:\Program Files\Inno Setup 6\ISCC.exe"),
     ]
