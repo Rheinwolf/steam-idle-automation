@@ -47,6 +47,8 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `achievements_max` | 0 | máximo por juego, 0 = todos |
 | `achievements_delay_seconds` / `achievements_delay_max_seconds` | 0 / 0 | pausa entre logros |
 | `achievements_natural` | no | los comunes primero |
+| `ach_count_library` | activado | contar todos los logros de la biblioteca |
+| `ach_count_steam` | activado | contar como el perfil de Steam (3.5.2) |
 | `achievements_order` | `progress` | orden |
 
 ## Free Packages

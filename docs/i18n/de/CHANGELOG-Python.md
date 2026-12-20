@@ -14,6 +14,12 @@ Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Releas
 - 🔒 Lauscht **nur auf 127.0.0.1** – nichts in deinem Netzwerk oder im Internet kommt heran. Braucht einen **eigenen Schlüssel** (nicht den Handy-Code). 10 falsche Schlüssel sperren für eine Minute. *Neuer Schlüssel* trennt Apps, die die URL nutzen; über `--mcp` verbundene Apps holen sich den Schlüssel selbst aus dem Programm. Gibt nie den Steam-Web-API-Schlüssel, Login-Cookies, den Handy-Code oder dessen Geheimnis heraus. Protokollzeilen werden gefiltert.
 - **Tests:** +34 (`tests/test_mcp.py`).
 
+## [3.5.2] – 2026-12-20
+
+### Neu – Achievement-Zählung wie das Steam-Profil
+- **Zwei Zählungen, jede einzeln an- und abschaltbar:** *Ganze Bibliothek* zählt jedes Achievement jedes Spiels, das du besitzt (wie bisher). *Wie das Steam-Profil* lässt die Spiele weg, auf deren Store-Seite "Steam is learning about this game" steht – Steam zählt sie in den Achievement- und Abgeschlossen-Zahlen des Profils nicht mit, deshalb zeigte das Profil weniger. Beide Schalter stehen in den Einstellungen neben *Natürlich freischalten*; *Warum zwei Zahlen?* erklärt es ausführlich.
+- **So findet die App es heraus:** Mehr als 100 Achievements oder Steam-Sammelkarten zählen immer; sonst wird die Store-Seite einmal gelesen (eine Seite alle 2 Sekunden, damit Steam nicht blockt) und in `profile_features_cache.json` gemerkt (von beiden Programmen gemeinsam genutzt).
+- **Tests:** 9 neue Tests (`test_profile_features.py`), insgesamt 579.
 ## [3.5.1] – 2026-12-20
 
 ### Neu – Kombiniertes Ziel: Kaufspiele nach Preis, alles andere nach Spielzeit

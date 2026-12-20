@@ -14,6 +14,12 @@ Both programs share one version number and come in the same release. A version t
 - 🔒 Listens on **127.0.0.1 only** – nothing on your network or the internet can reach it. Needs its **own key** (not the phone code). 10 wrong keys lock it for a minute. Never hands out the Steam Web API key, login cookies, the phone code or its secret. Log lines are filtered.
 - **Tests:** +34 (`tests/test_mcp.py`).
 
+## [3.5.2] – 2026-12-20
+
+### Added – Achievement count like the Steam profile
+- **Two counts, each can be switched on or off:** *Whole library* adds up every achievement of every game you own (as before). *Like the Steam profile* leaves out the games whose store page says "Steam is learning about this game" – Steam does not count them in the profile's achievement and completed-games numbers, which is why the profile showed fewer. Both switches sit in the Settings next to *Natural unlocking*; *Why two numbers?* explains it in detail.
+- **How the app finds out:** more than 100 achievements or Steam Trading Cards always count; otherwise the store page is read once (one page every 2 seconds, so Steam never blocks) and remembered in `profile_features_cache.json` (shared by both programs).
+- **Tests:** 9 new tests (`test_profile_features.py`), 579 in total.
 ## [3.5.1] – 2026-12-20
 
 ### Added – Combined target: paid games by price, everything else by playtime

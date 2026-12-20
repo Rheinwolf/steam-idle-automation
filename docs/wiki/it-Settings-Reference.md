@@ -47,6 +47,8 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `achievements_max` | 0 | massimo per gioco, 0 = tutti |
 | `achievements_delay_seconds` / `achievements_delay_max_seconds` | 0 / 0 | pausa tra obiettivi |
 | `achievements_natural` | no | i comuni prima |
+| `ach_count_library` | attivo | contare tutti gli obiettivi della libreria |
+| `ach_count_steam` | attivo | contare come il profilo Steam (3.5.2) |
 | `achievements_order` | `progress` | ordine |
 
 ## Free Packages

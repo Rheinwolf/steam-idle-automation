@@ -47,6 +47,8 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `achievements_max` | 0 | max per game, 0 = all |
 | `achievements_delay_seconds` / `achievements_delay_max_seconds` | 0 / 0 | pause between achievements |
 | `achievements_natural` | off | common ones first |
+| `ach_count_library` | on | count every achievement of the library |
+| `ach_count_steam` | on | count like the Steam profile (3.5.2) |
 | `achievements_order` | `progress` | order |
 
 ## Free Packages

@@ -14,6 +14,12 @@ Les deux programmes partagent un même numéro de version et sont publiés ensem
 - 🔒 N'écoute que sur **127.0.0.1** – rien sur votre réseau ni sur Internet ne peut l'atteindre. Exige sa **propre clé** (pas le code du téléphone). 10 clés erronées le bloquent une minute. *Nouvelle clé* coupe les applis qui utilisent l'URL ; celles connectées via `--mcp` lisent la clé elles-mêmes. Ne divulgue jamais la clé Steam Web API, les cookies de connexion, le code du téléphone ni son secret. Les lignes du journal sont filtrées.
 - **Tests:** +34 (`tests/test_mcp.py`).
 
+## [3.5.2] – 2026-12-20
+
+### Ajouté – Comptage des succès comme le profil Steam
+- **Deux comptages, chacun activable ou désactivable :** *Toute la bibliothèque* additionne chaque succès de chaque jeu que vous possédez (comme avant). *Comme le profil Steam* exclut les jeux dont la page du magasin indique « Steam is learning about this game » – Steam ne les compte pas dans les chiffres de succès et de jeux terminés du profil, c'est pourquoi le profil en affichait moins. Les deux interrupteurs se trouvent dans les Paramètres à côté de *Déblocage naturel* ; *Pourquoi deux chiffres ?* l'explique en détail.
+- **Comment l'application le détermine :** plus de 100 succès ou des cartes à échanger Steam comptent toujours ; sinon la page du magasin est lue une fois (une page toutes les 2 secondes, pour que Steam ne bloque jamais) et mémorisée dans `profile_features_cache.json` (partagé par les deux programmes).
+- **Tests :** 9 nouveaux tests (`test_profile_features.py`), 579 au total.
 ## [3.5.1] – 2026-12-20
 
 ### Ajouté – Cible combinée : jeux payants selon le prix, le reste selon le temps de jeu

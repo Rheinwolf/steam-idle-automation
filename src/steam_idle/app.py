@@ -78,7 +78,7 @@ from .scheduler import (MODE_ACHIEVEMENTS, MODE_IDLE, SKIP_DONE, SKIP_EXCLUDED, 
 from .steam_login import capture_steam_login, clear_login_profile, refresh_steam_cookies_headless
 from .steamworks import SteamworksError, find_dll
 from .virtual_table import VirtualTable
-from . import ai_server, autostart, card_farming, collections_tidy, dialog_place, free_watch, play_detect, key_redeem, license_cleanup, mcp_setup, price_target, purchase_result, qrcodegen, refund_guard, remote_server, remote_tls, savegames, stats_dashboard, storage, updater, wishlist
+from . import ai_server, autostart, card_farming, profile_features, collections_tidy, dialog_place, free_watch, play_detect, key_redeem, license_cleanup, mcp_setup, price_target, purchase_result, qrcodegen, refund_guard, remote_server, remote_tls, savegames, stats_dashboard, storage, updater, wishlist
 
 # Emergency brake for silent session renewals inside the Free Packages pipeline
 RENEW_BRAKE_MAX = 3
@@ -476,6 +476,12 @@ class App:
         self._pt_random_seed = random.randrange(1, 2**31)
         self.loading = False
         self.ach_loading = False
+        # v3.5.2: which games count on the Steam profile (cache + background scan)
+        self._profile_cache: Optional[profile_features.ProfileFeaturesCache] = None
+        self._profile_statuses: dict[int, str] = {}
+        self._profile_scan: Optional[profile_features.ScanProgress] = None
+        self._profile_scan_running = False
+        self._profile_scan_stop = False
         self._library_gen = 0
         self._pending_load_callbacks: list[tuple] = []
         self._next_auto_refresh_at = 0.0
@@ -1312,6 +1318,20 @@ class App:
         auto_row.grid(row=13, column=0, columnspan=3, sticky="w", pady=(8, 2))
         ttk.Label(extras, text=t("autostart_hint"), style="Muted.TLabel",
                   wraplength=820, justify="left").grid(row=14, column=0, columnspan=3, sticky="w", pady=(0, 2))
+        # v3.5.2: two ways to count achievements, each can be shown or hidden
+        count_row = ttk.Frame(extras)
+        ttk.Label(count_row, text=t("ach_count_label")).pack(side="left")
+        self.vars["ach_count_library"] = tk.BooleanVar(value=s.ach_count_library)
+        ttk.Checkbutton(count_row, text=t("ach_count_library"), variable=self.vars["ach_count_library"]
+                        ).pack(side="left", padx=(10, 0))
+        self.vars["ach_count_steam"] = tk.BooleanVar(value=s.ach_count_steam)
+        ttk.Checkbutton(count_row, text=t("ach_count_steam"), variable=self.vars["ach_count_steam"]
+                        ).pack(side="left", padx=(12, 0))
+        ttk.Button(count_row, text=t("ach_count_explain_btn"), command=self._explain_ach_counts
+                   ).pack(side="left", padx=(12, 0))
+        count_row.grid(row=15, column=0, columnspan=3, sticky="w", pady=(8, 2))
+        ttk.Label(extras, text=t("ach_count_hint"), style="Muted.TLabel",
+                  wraplength=820, justify="left").grid(row=16, column=0, columnspan=3, sticky="w", pady=(0, 2))
 
         # Group 4: Free Packages – Steam web session (Mini-Browser one-click login + optional manual fields)
         sess_grp = group(4, "free_group_session")
@@ -2122,9 +2142,7 @@ class App:
             self.card_vars["card_done"].set(f"{view.done} / {view.counted}")
             self.overall_bar["value"] = int(view.fraction * 1000)
             if view.achievements_total > 0:
-                summary = t("overall_ach_text", percent=f"{view.fraction * 100:.1f}", done=view.done,
-                            total=view.counted, unlocked=view.unlocked_total,
-                            ach_total=view.achievements_total, all=len(view.rows))
+                summary = self._ach_summary_text(view)
             else:
                 summary = t("overall_text", percent=f"{view.fraction * 100:.1f}", done=view.done,
                             total=view.counted, all=len(view.rows))
@@ -4083,6 +4101,8 @@ class App:
         s.achievements_delay_max_seconds = number("achievements_delay_max_seconds", float)
         s.achievements_natural = bool(self.vars["achievements_natural"].get())
         s.achievements_order = normalize_achievements_order(self._selected_ach_order())
+        s.ach_count_library = bool(self.vars["ach_count_library"].get())
+        s.ach_count_steam = bool(self.vars["ach_count_steam"].get())
         s.test_appid = number("test_appid", int)
         s.excluded = parse_excluded(self.vars["excluded"].get())
         s.auto_refresh_minutes = number("auto_refresh_minutes", int)
@@ -4896,6 +4916,97 @@ class App:
 
         threading.Thread(target=work, daemon=True).start()
 
+    # -- v3.5.2: achievement counts, library and Steam profile -------------------------
+    def _num(self, value: int) -> str:
+        sep = "." if self.t.language == "de" else ","
+        return f"{int(value):,}".replace(",", sep)
+
+    def _ach_summary_text(self, view) -> str:
+        """Overview line of the Achievements tab with the counts the user switched on."""
+        t = self.t
+        parts = [t("overall_ach_base", percent=f"{view.fraction * 100:.1f}", done=view.done, total=view.counted)]
+        if self.settings.ach_count_library:
+            parts.append(t("overall_ach_library", unlocked=self._num(view.unlocked_total),
+                           ach_total=self._num(view.achievements_total)))
+        if self.settings.ach_count_steam:
+            counts = profile_features.steam_counts(
+                ((r.appid, r.unlocked, r.total_achievements) for r in view.rows), self._profile_statuses)
+            text = t("overall_ach_steam", unlocked=self._num(counts.unlocked), total=self._num(counts.total),
+                     perfect=self._num(counts.perfect))
+            scan = self._profile_scan
+            if scan is not None and scan.running and scan.total:
+                text += " " + t("overall_ach_steam_scan", done=self._num(scan.checked), total=self._num(scan.total))
+            elif counts.unchecked:
+                text += " " + t("overall_ach_steam_approx")
+            parts.append(text)
+        parts.append(t("overall_ach_all", all=self._num(len(view.rows))))
+        return "  ·  ".join(parts)
+
+    def _start_profile_scan(self) -> None:
+        """Find out in the background which games the Steam profile counts (cached, see profile_features)."""
+        if not self.settings.ach_count_steam or not self.games or self._profile_scan_running:
+            return
+        if self._profile_cache is None:
+            self._profile_cache = profile_features.ProfileFeaturesCache(
+                cfg.DATA_DIR / "profile_features_cache.json")
+            self._profile_statuses = self._profile_cache.statuses()
+        totals = {g.appid: g.achievements_total for g in self.games
+                  if g.achievements_total is not None and g.achievements_total > 0}
+        if not totals:
+            return
+        cache = self._profile_cache
+        self._profile_scan_running = True
+        self._profile_scan_stop = False
+        last = [0.0]
+
+        def on_progress(prog: profile_features.ScanProgress) -> None:
+            now = time.monotonic()
+            if prog.running and now - last[0] < 3.0:
+                return
+            last[0] = now
+            snap = profile_features.ScanProgress(prog.checked, prog.total, prog.running)
+            statuses = cache.statuses()
+
+            def apply() -> None:
+                self._profile_scan = snap
+                self._profile_statuses = statuses
+                if self.view_mode == "achievements":
+                    self._render()
+
+            self.events.put(("call", apply))
+
+        def work() -> None:
+            try:
+                todo, _ = profile_features.plan(totals, cache)
+                if todo:
+                    self.events.put(("call", lambda: self._append(
+                        self.t("ach_count_scan_start", n=len(todo)), component="profile")))
+                prog = profile_features.scan(totals, cache, on_progress=on_progress,
+                                             should_stop=lambda: self._profile_scan_stop
+                                             or not self.settings.ach_count_steam)
+                statuses = cache.statuses()
+                limited = sum(1 for a in totals if statuses.get(a) == profile_features.LIMITED)
+
+                def done() -> None:
+                    self._profile_scan_running = False
+                    self._profile_scan = prog
+                    self._profile_statuses = statuses
+                    if todo:
+                        self._append(self.t("ach_count_scan_done", limited=limited, total=len(totals)),
+                                     component="profile")
+                    if self.view_mode == "achievements":
+                        self._render()
+
+                self.events.put(("call", done))
+            except Exception as exc:  # never let the counting break the app
+                dlog_error("profile", f"profile scan failed: {exc}", exc_info=exc)
+                self.events.put(("call", lambda: setattr(self, "_profile_scan_running", False)))
+
+        threading.Thread(target=work, daemon=True).start()
+
+    def _explain_ach_counts(self) -> None:
+        messagebox.showinfo(self.t("ach_count_explain_title"), self.t("ach_count_explain"))
+
     def _load_achievement_progress(self, games: list[Game], gen: int, silent: bool = False,
                                    then_list: Optional[list] = None) -> None:
         """Fetch real (unlocked, total) achievement counts in the background for the overview."""
@@ -4923,6 +5034,7 @@ class App:
                         self._append(self.t("ach_progress_loaded", done=done_cnt, open=open_cnt,
                                             total=done_cnt + open_cnt))
                     self._feed_active_schedulers(self.games)
+                    self._start_profile_scan()
                 self._render()
                 for cb in (then_list or []):
                     cb(self.games)
@@ -4936,6 +5048,7 @@ class App:
         if self._read_form() is not None:
             self.status.set(self.t("save"))
             self._refresh_price_targets(self.games)
+            self._start_profile_scan()
             if self.settings.auto_refresh_minutes > 0 and (self.playtime_scheduler is not None or self.ach_scheduler is not None):
                 self._next_auto_refresh_at = time.monotonic() + self.settings.auto_refresh_minutes * 60.0
             if self.playtime_scheduler is None and self.ach_scheduler is None and not self.pipeline_active:
@@ -8874,6 +8987,8 @@ class App:
             pass
         s.achievements_natural = bool(self.vars["achievements_natural"].get())
         s.achievements_order = normalize_achievements_order(self._selected_ach_order())
+        s.ach_count_library = bool(self.vars["ach_count_library"].get())
+        s.ach_count_steam = bool(self.vars["ach_count_steam"].get())
         self._save_settings(s)
 
 

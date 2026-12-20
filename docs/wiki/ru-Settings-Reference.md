@@ -47,6 +47,8 @@
 | `achievements_max` | 0 | максимум на игру, 0 = все |
 | `achievements_delay_seconds` / `achievements_delay_max_seconds` | 0 / 0 | пауза между достижениями |
 | `achievements_natural` | выкл | сначала частые |
+| `ach_count_library` | вкл. | считать все достижения библиотеки |
+| `ach_count_steam` | вкл. | считать как профиль Steam (3.5.2) |
 | `achievements_order` | `progress` | порядок |
 
 ## Free Packages

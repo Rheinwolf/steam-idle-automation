@@ -32,3 +32,5 @@ Alguns jogos guardam conquistas nos próprios servidores. O programa lê o esque
 ## Contagens antecipadas
 
 Com chave de API você vê *desbloqueadas / total* de cada jogo na hora, e jogos com 100 % são pulados automaticamente. Sem chave, só mostram contagens os jogos que a Steam já tem em cache.
+
+**Duas contagens de conquistas** (3.5.2): *Biblioteca inteira* conta cada conquista de cada jogo que você possui. *Como o perfil Steam* deixa de fora jogos marcados "Steam is learning about this game" na loja – a Steam não os conta na vitrine de conquistas nem nos jogos concluídos. Cada contagem liga ou desliga nas Configurações ao lado de *Desbloqueio natural*. A primeira verificação lê uma página da loja a cada 2 segundos e depois fica guardada (`profile_features_cache.json`). Jogos sem página na loja não podem ser verificados e são contados.

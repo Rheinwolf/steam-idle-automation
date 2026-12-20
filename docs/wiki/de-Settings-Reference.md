@@ -47,6 +47,8 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `achievements_max` | 0 | maximal pro Spiel, 0 = alle |
 | `achievements_delay_seconds` / `achievements_delay_max_seconds` | 0 / 0 | Pause zwischen Achievements |
 | `achievements_natural` | aus | häufige zuerst |
+| `ach_count_library` | an | jedes Achievement der Bibliothek zählen |
+| `ach_count_steam` | an | zählen wie das Steam-Profil (3.5.2) |
 | `achievements_order` | `progress` | Reihenfolge |
 
 ## Free Packages

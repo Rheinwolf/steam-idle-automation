@@ -14,6 +14,12 @@ Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. We
 - 🔒 Nasłuchuje **tylko na 127.0.0.1** – nic w twojej sieci ani w internecie go nie dosięgnie. Wymaga **własnego klucza** (nie kodu telefonu). 10 złych kluczy blokuje na minutę. *Nowy klucz* odcina aplikacje używające URL; połączone przez `--mcp` same odczytują klucz. Nigdy nie wydaje klucza Steam Web API, ciasteczek logowania, kodu telefonu ani jego sekretu. Linie dziennika są filtrowane.
 - **Tests:** +34 (`tests/test_mcp.py`).
 
+## [3.5.2] – 2026-12-20
+
+### Dodano – Liczenie osiągnięć jak w profilu Steam
+- **Dwa liczniki, każdy można włączyć lub wyłączyć:** *Cała biblioteka* sumuje każde osiągnięcie każdej posiadanej gry (jak dotąd). *Jak profil Steam* pomija gry, których strona w sklepie mówi „Steam is learning about this game” – Steam nie wlicza ich do liczby osiągnięć i ukończonych gier w profilu, dlatego profil pokazywał mniej. Oba przełączniki są w Ustawieniach obok *Naturalnego odblokowywania*; *Dlaczego dwie liczby?* wyjaśnia to szczegółowo.
+- **Jak aplikacja to ustala:** ponad 100 osiągnięć lub karty kolekcjonerskie Steam liczą się zawsze; w przeciwnym razie strona sklepu jest czytana raz (jedna strona co 2 sekundy, żeby Steam nigdy nie blokował) i zapamiętywana w `profile_features_cache.json` (wspólnym dla obu programów).
+- **Testy:** 9 nowych testów (`test_profile_features.py`), łącznie 579.
 ## [3.5.1] – 2026-12-20
 
 ### Dodano – Cel łączony: gry płatne według ceny, reszta według czasu gry

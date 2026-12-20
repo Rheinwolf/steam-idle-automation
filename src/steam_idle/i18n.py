@@ -182,7 +182,45 @@ TEXTS = {
         "col_achievements": "Achievements",
         "col_open": "Open",
         "row_no_achievements": "– none",
-        "overall_ach_text": "{percent} %  ·  {done} of {total} games done  ·  {unlocked} / {ach_total} achievements  ·  {all} in library",
+        "overall_ach_base": "{percent} %  ·  {done} of {total} games done",
+        "overall_ach_library": "Library: {unlocked} / {ach_total} achievements",
+        "overall_ach_steam": "Steam profile: {unlocked} / {total} achievements, {perfect} perfect",
+        "overall_ach_steam_scan": "(checking {done} / {total} games …)",
+        "overall_ach_steam_approx": "(≈)",
+        "overall_ach_all": "{all} in library",
+        "ach_count_label": "Achievement count:",
+        "ach_count_library": "Whole library",
+        "ach_count_steam": "Like the Steam profile",
+        "ach_count_explain_btn": "Why two numbers?",
+        "ach_count_hint": "Both can be switched on or off. \"Whole library\" adds up every achievement of every game you own. \"Like the Steam profile\" leaves out the games Steam does not count (\"Steam is learning about this game\") – that is the number your profile shows. Checking which games those are takes a while the first time (one store page every 2 seconds) and is then remembered.",
+        "ach_count_explain_title": "Why does Steam show fewer achievements?",
+        "ach_count_explain": (
+            "Neither number is wrong – they count different things.\n\n"
+            "WHOLE LIBRARY\n"
+            "The app asks Steam for every game you own: how many achievements it has and how many you unlocked, "
+            "and adds it all up. Every achievement counts, from every game.\n\n"
+            "LIKE THE STEAM PROFILE\n"
+            "Your profile (Achievement Showcase, Achievement Collector, Completed Games) is stricter. Games whose store "
+            "page shows \"Steam is learning about this game\" (formerly \"Profile Features Limited\") are left out. "
+            "Steam's own tooltip says: \"does not contribute to global Achievement or game collector counts\". "
+            "Steam lifts that limit automatically once a game has enough sales and real players, so cheap games with "
+            "many achievements are often left out.\n\n"
+            "HOW THE APP FINDS OUT\n"
+            "1. More than 100 achievements: counts (limited games may not have more).\n"
+            "2. Steam Trading Cards: counts (cards need full profile features).\n"
+            "3. Otherwise the app reads the store page, one page every 2 seconds, so Steam never blocks it.\n"
+            "The answers are kept in profile_features_cache.json: \"counts\" for 60 days, \"not counted\" for 7 days.\n\n"
+            "WHY IT CAN STILL DIFFER A LITTLE\n"
+            "• Games without a store page any more (removed, region-locked) cannot be checked. The app counts them.\n"
+            "• Steam stores the profile number and updates it with a delay. Unlocking one new achievement often makes "
+            "Steam recount.\n"
+            "• Steam counts every game on your account, also the ones the app skips (exclusion list, filter). "
+            "So does this number.\n\n"
+            "Fun fact: Valve introduced the limit in 2019 because of games built only to hand out thousands of "
+            "achievements."
+        ),
+        "ach_count_scan_start": "Steam profile count: checking {n} games on the Steam store (once, then remembered) …",
+        "ach_count_scan_done": "Steam profile count: done – {limited} of {total} games with achievements are not counted by Steam (\"Steam is learning about this game\").",
         "ach_progress_loading": "Loading achievement progress …",
         "ach_progress_loaded": "Achievement progress loaded: {done} done, {open} with open achievements ({total} games with achievements).",
         "ach_list_title": "Games with open achievements",
@@ -1270,7 +1308,46 @@ TEXTS = {
         "col_achievements": "Achievements",
         "col_open": "Offen",
         "row_no_achievements": "– keine",
-        "overall_ach_text": "{percent} %  ·  {done} von {total} Spielen fertig  ·  {unlocked} / {ach_total} Achievements  ·  {all} in Bibliothek",
+        "overall_ach_base": "{percent} %  ·  {done} von {total} Spielen fertig",
+        "overall_ach_library": "Bibliothek: {unlocked} / {ach_total} Achievements",
+        "overall_ach_steam": "Steam-Profil: {unlocked} / {total} Achievements, {perfect} perfekt",
+        "overall_ach_steam_scan": "(prüfe {done} / {total} Spiele …)",
+        "overall_ach_steam_approx": "(≈)",
+        "overall_ach_all": "{all} in Bibliothek",
+        "ach_count_label": "Achievement-Zählung:",
+        "ach_count_library": "Ganze Bibliothek",
+        "ach_count_steam": "Wie das Steam-Profil",
+        "ach_count_explain_btn": "Warum zwei Zahlen?",
+        "ach_count_hint": "Beide sind einzeln an- und abschaltbar. „Ganze Bibliothek“ zählt jedes Achievement jedes Spiels, das du besitzt. „Wie das Steam-Profil“ lässt die Spiele weg, die Steam nicht mitzählt („Steam lernt dieses Spiel noch kennen“) – das ist die Zahl auf deinem Profil. Welche Spiele das sind, prüft die App beim ersten Mal eine Weile (eine Store-Seite alle 2 Sekunden) und merkt es sich dann.",
+        "ach_count_explain_title": "Warum zeigt Steam weniger Achievements?",
+        "ach_count_explain": (
+            "Keine der beiden Zahlen ist falsch – sie zählen verschiedene Dinge.\n\n"
+            "GANZE BIBLIOTHEK\n"
+            "Die App fragt Steam bei jedem Spiel, das du besitzt: Wie viele Achievements gibt es, wie viele hast du? "
+            "Das wird alles addiert. Jedes Achievement zählt, aus jedem Spiel.\n\n"
+            "WIE DAS STEAM-PROFIL\n"
+            "Dein Profil (Achievement-Vitrine, Achievement-Sammler, abgeschlossene Spiele) ist strenger. Spiele, auf "
+            "deren Store-Seite „Steam is learning about this game“ steht (früher „Profile Features Limited“), werden "
+            "weggelassen. Steams eigener Hinweis dazu: „does not contribute to global Achievement or game collector "
+            "counts“ – zählt nicht zu den Achievement- und Sammler-Zahlen. Steam hebt die Sperre automatisch auf, "
+            "sobald ein Spiel genug Verkäufe und echte Spieler hat. Billigspiele mit vielen Achievements fallen "
+            "deshalb oft raus.\n\n"
+            "SO FINDET DIE APP ES HERAUS\n"
+            "1. Mehr als 100 Achievements: zählt (gesperrte Spiele dürfen nicht mehr haben).\n"
+            "2. Steam-Sammelkarten: zählt (Karten gibt es nur mit vollen Profil-Funktionen).\n"
+            "3. Sonst liest die App die Store-Seite, eine Seite alle 2 Sekunden, damit Steam nicht blockt.\n"
+            "Die Antworten stehen in profile_features_cache.json: „zählt“ 60 Tage, „zählt nicht“ 7 Tage.\n\n"
+            "WARUM ES TROTZDEM LEICHT ABWEICHEN KANN\n"
+            "• Spiele ohne Store-Seite (entfernt, in Deutschland gesperrt) lassen sich nicht prüfen. Die App zählt sie mit.\n"
+            "• Steam speichert die Profil-Zahl und aktualisiert sie verzögert. Ein neues Achievement löst oft eine "
+            "Neuzählung aus.\n"
+            "• Steam zählt alle Spiele deines Kontos, auch die, die die App überspringt (Ausschlussliste, Filter). "
+            "Diese Zahl tut das auch.\n\n"
+            "Fun Fact: Valve hat die Sperre 2019 eingeführt – wegen Spielen, die nur gebaut wurden, um tausende "
+            "Achievements zu verteilen."
+        ),
+        "ach_count_scan_start": "Steam-Profil-Zählung: prüfe {n} Spiele im Steam-Store (einmalig, danach gemerkt) …",
+        "ach_count_scan_done": "Steam-Profil-Zählung: fertig – {limited} von {total} Spielen mit Achievements zählt Steam nicht („Steam is learning about this game“).",
         "ach_progress_loading": "Lade Achievement-Stand …",
         "ach_progress_loaded": "Achievement-Stand geladen: {done} fertig, {open} mit offenen Achievements ({total} Spiele mit Achievements).",
         "ach_list_title": "Spiele mit offenen Achievements",

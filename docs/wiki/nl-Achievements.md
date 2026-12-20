@@ -32,3 +32,5 @@ Sommige games houden prestaties op hun eigen servers. Het programma leest Steams
 ## Aantallen vooraf
 
 Met een API-key zie je *ontgrendeld / totaal* voor elke game direct, en games op 100 % worden automatisch overgeslagen. Zonder key tonen alleen games in Steams cache aantallen.
+
+**Twee prestatietellingen** (3.5.2): *Hele bibliotheek* telt elke prestatie van elk spel dat je bezit. *Zoals het Steam-profiel* laat spellen weg die in de winkel als "Steam is learning about this game" gemarkeerd zijn – Steam telt die niet mee in de prestatievitrine en bij voltooide spellen. Elke telling zet je aan of uit in de Instellingen naast *Natuurlijk ontgrendelen*. De eerste controle leest één winkelpagina per 2 seconden en wordt daarna onthouden (`profile_features_cache.json`). Spellen zonder winkelpagina kunnen niet gecontroleerd worden en tellen mee.

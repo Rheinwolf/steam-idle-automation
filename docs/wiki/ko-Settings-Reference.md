@@ -47,6 +47,8 @@
 | `achievements_max` | 0 | 게임당 최대, 0 = 전부 |
 | `achievements_delay_seconds` / `achievements_delay_max_seconds` | 0 / 0 | 도전 과제 사이 쉬는 시간 |
 | `achievements_natural` | 꺼짐 | 흔한 것부터 |
+| `ach_count_library` | 켜짐 | 라이브러리의 모든 도전 과제 집계 |
+| `ach_count_steam` | 켜짐 | Steam 프로필처럼 집계 (3.5.2) |
 | `achievements_order` | `progress` | 순서 |
 
 ## Free Packages

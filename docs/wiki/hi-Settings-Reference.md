@@ -47,6 +47,8 @@
 | `achievements_max` | 0 | हर गेम अधिकतम, 0 = सभी |
 | `achievements_delay_seconds` / `achievements_delay_max_seconds` | 0 / 0 | उपलब्धियों के बीच विराम |
 | `achievements_natural` | बंद | आम वाली पहले |
+| `ach_count_library` | चालू | लाइब्रेरी की हर उपलब्धि गिनें |
+| `ach_count_steam` | चालू | Steam प्रोफ़ाइल की तरह गिनें (3.5.2) |
 | `achievements_order` | `progress` | क्रम |
 
 ## Free Packages

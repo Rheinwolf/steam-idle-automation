@@ -4,6 +4,12 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [3.5.2] – 2026-12-20
+
+### Eklendi – Başarımları Steam profili gibi sayma
+- **İki sayım, her biri açılıp kapatılabilir:** *Tüm kütüphane*, sahip olduğun her oyunun her başarımını toplar (eskisi gibi). *Steam profili gibi*, mağaza sayfasında "Steam is learning about this game" yazan oyunları dışarıda bırakır – Steam bunları profildeki başarım ve tamamlanan oyun sayılarına katmaz, profilin daha az göstermesinin nedeni budur. İki anahtar da Ayarlar'da *Doğal açma*'nın yanında; *Neden iki sayı?* ayrıntılı açıklar.
+- **Uygulama bunu nasıl anlar:** 100'den fazla başarım ya da Steam Koleksiyon Kartları her zaman sayılır; aksi hâlde mağaza sayfası bir kez okunur (Steam engellemesin diye her 2 saniyede bir sayfa) ve `profile_features_cache.json` içinde hatırlanır (iki program da kullanır).
+- **Testler:** 4 yeni test (`profile_features_test.dart`), toplam 226.
 ## [3.5.1] – 2026-12-20
 
 ### Eklendi – Birleşik hedef: ücretli oyunlar fiyata, geri kalanı oynama süresine göre

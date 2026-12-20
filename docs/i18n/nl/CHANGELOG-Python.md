@@ -14,6 +14,12 @@ Beide programma's delen één versienummer en verschijnen in dezelfde release. E
 - 🔒 Luistert **alleen op 127.0.0.1** – niets in je netwerk of op internet kan erbij. Vereist een **eigen sleutel** (niet de telefooncode). 10 foute sleutels blokkeren een minuut. *Nieuwe sleutel* koppelt apps los die de URL gebruiken; via `--mcp` gekoppelde apps lezen de sleutel zelf. Geeft nooit de Steam Web API-sleutel, inlogcookies, de telefooncode of het geheim ervan prijs. Logregels worden gefilterd.
 - **Tests:** +34 (`tests/test_mcp.py`).
 
+## [3.5.2] – 2026-12-20
+
+### Toegevoegd – Prestaties tellen zoals het Steam-profiel
+- **Twee tellingen, elk aan of uit te zetten:** *Hele bibliotheek* telt elke prestatie van elk spel dat je bezit op (zoals voorheen). *Zoals het Steam-profiel* laat de spellen weg waarvan de winkelpagina "Steam is learning about this game" zegt – Steam telt die niet mee in de prestatie- en voltooid-cijfers van het profiel, daarom toonde het profiel er minder. Beide schakelaars staan in de Instellingen naast *Natuurlijk ontgrendelen*; *Waarom twee getallen?* legt het uitgebreid uit.
+- **Hoe de app het uitzoekt:** meer dan 100 prestaties of Steam-ruilkaarten tellen altijd; anders wordt de winkelpagina één keer gelezen (één pagina per 2 seconden, zodat Steam nooit blokkeert) en onthouden in `profile_features_cache.json` (gedeeld door beide programma's).
+- **Tests:** 9 nieuwe tests (`test_profile_features.py`), 579 in totaal.
 ## [3.5.1] – 2026-12-20
 
 ### Toegevoegd – Gecombineerd doel: betaalde games op prijs, de rest op speeltijd

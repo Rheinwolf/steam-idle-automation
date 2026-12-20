@@ -47,6 +47,8 @@
 | `achievements_max` | 0 | максимум на гру, 0 = усі |
 | `achievements_delay_seconds` / `achievements_delay_max_seconds` | 0 / 0 | пауза між досягненнями |
 | `achievements_natural` | вимк. | спершу поширені |
+| `ach_count_library` | увімк. | рахувати всі досягнення бібліотеки |
+| `ach_count_steam` | увімк. | рахувати як профіль Steam (3.5.2) |
 | `achievements_order` | `progress` | порядок |
 
 ## Free Packages

@@ -32,3 +32,5 @@ Algunos juegos guardan los logros en sus servidores. El programa lee el esquema 
 ## Recuentos por adelantado
 
 Con clave API ves *desbloqueados / total* de cada juego al instante, y los juegos al 100 % se omiten solos. Sin clave, solo muestran recuentos los juegos que Steam ya tiene en caché.
+
+**Dos recuentos de logros** (3.5.2): *Toda la biblioteca* cuenta cada logro de cada juego que posees. *Como el perfil de Steam* deja fuera los juegos marcados con «Steam is learning about this game» en la tienda: Steam no los cuenta en la vitrina de logros ni en los juegos completados. Cada recuento se activa o desactiva en Ajustes junto a *Desbloqueo natural*. La primera comprobación lee una página de la tienda cada 2 segundos y luego se recuerda (`profile_features_cache.json`). Los juegos sin página en la tienda no se pueden comprobar y se cuentan.

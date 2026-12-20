@@ -47,6 +47,8 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `achievements_max` | 0 | maximaal per game, 0 = alle |
 | `achievements_delay_seconds` / `achievements_delay_max_seconds` | 0 / 0 | pauze tussen prestaties |
 | `achievements_natural` | uit | veelvoorkomende eerst |
+| `ach_count_library` | aan | elke prestatie van de bibliotheek tellen |
+| `ach_count_steam` | aan | tellen zoals het Steam-profiel (3.5.2) |
 | `achievements_order` | `progress` | volgorde |
 
 ## Free Packages

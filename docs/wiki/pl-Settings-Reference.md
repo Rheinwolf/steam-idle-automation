@@ -47,6 +47,8 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `achievements_max` | 0 | maksymalnie na grę, 0 = wszystkie |
 | `achievements_delay_seconds` / `achievements_delay_max_seconds` | 0 / 0 | przerwa między osiągnięciami |
 | `achievements_natural` | wył. | częste najpierw |
+| `ach_count_library` | wł. | liczyć wszystkie osiągnięcia biblioteki |
+| `ach_count_steam` | wł. | liczyć jak profil Steam (3.5.2) |
 | `achievements_order` | `progress` | kolejność |
 
 ## Free Packages
