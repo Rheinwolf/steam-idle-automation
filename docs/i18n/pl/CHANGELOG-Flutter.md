@@ -4,6 +4,11 @@
 
 Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [1.2.3] – 2026-12-20
+
+### Naprawiono – Szyfrowanie starszych ustawień w Windows
+- Przy starcie aplikacja Flutter szyfrowała w tle jawne sekrety starszej wersji; w Windows kolejny odczyt lub zapis `config.json` mógł wtedy trafić na wciąż otwarty plik („używany przez inny proces”). Aplikacja czeka teraz na zakończenie tego jednorazowego kroku.
+
 ## [1.2.2] – 2026-12-20
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).

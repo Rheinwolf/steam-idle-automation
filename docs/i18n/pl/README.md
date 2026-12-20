@@ -226,6 +226,7 @@ Program mówi **MCP** (Model Context Protocol) – otwartym standardem, który r
 | 1.2.0 | Katalog indeksuje każdą aplikację (dema, DLC, mody …) z danymi sklepu i oknem statystyk | ✅ |
 | 1.2.1 | Jeden wspólny dziennik: wspólne zmiany zapisane raz | ✅ |
 | 1.2.2 | Parowanie szyfrowane przez Windows, kody jednorazowe, odnajdywanie komputera, własne hasło TOTP, ekran startowy aplikacji | ✅ |
+| 1.2.3 | Poprawka Flutter: szyfrowanie starych ustawień nie blokuje już config.json | ✅ |
 
 ## Społeczność
 

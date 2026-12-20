@@ -226,6 +226,7 @@ O programa fala **MCP** (Model Context Protocol), o padrão aberto que Claude, C
 | 1.2.0 | O catálogo indexa cada app (demos, DLC, mods …) com dados da loja e janela de estatísticas | ✅ |
 | 1.2.1 | Um registro comum: mudanças compartilhadas escritas uma vez | ✅ |
 | 1.2.2 | Pareamento criptografado com o Windows, códigos de uso único, PC encontrado de novo, senha TOTP própria, tela inicial do app | ✅ |
+| 1.2.3 | Correção Flutter: criptografar configurações antigas não bloqueia mais o config.json | ✅ |
 
 ## Comunidade
 

@@ -4,6 +4,11 @@
 
 Les deux programmes partagent un même numéro de version et sont publiés ensemble. Une version absente ici ne contient aucune modification de ce programme.
 
+## [1.2.3] – 2026-12-20
+
+### Corrigé – Chiffrement des anciens réglages sous Windows
+- Au démarrage, l'application Flutter chiffrait en arrière-plan les secrets en clair d'une ancienne version ; sous Windows, la lecture ou l'écriture suivante de `config.json` pouvait alors tomber sur le fichier encore ouvert (« utilisé par un autre processus »). L'application attend maintenant la fin de cette étape unique.
+
 ## [1.2.2] – 2026-12-20
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).

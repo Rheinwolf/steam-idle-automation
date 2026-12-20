@@ -4,6 +4,11 @@
 
 Beide programma's delen één versienummer en verschijnen in dezelfde release. Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [1.2.3] – 2026-12-20
+
+### Opgelost – Versleutelen van oudere instellingen op Windows
+- Bij het starten versleutelde de Flutter-app de platte-tekstgeheimen van een oudere versie op de achtergrond; op Windows kon het volgende lezen of schrijven van `config.json` dan op het nog open bestand stuiten ("in gebruik door een ander proces"). De app wacht nu tot deze eenmalige stap klaar is.
+
 ## [1.2.2] – 2026-12-20
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).

@@ -226,6 +226,7 @@ Het programma spreekt **MCP** (Model Context Protocol), de open standaard die Cl
 | 1.2.0 | Catalogus indexeert elke app (demo's, DLC, mods …) met winkelgegevens en statistiekvenster | ✅ |
 | 1.2.1 | Eén gezamenlijk logboek: gedeelde wijzigingen één keer | ✅ |
 | 1.2.2 | Koppeling versleuteld met Windows, eenmalige codes, pc wordt teruggevonden, eigen TOTP-wachtwoord, startscherm van de app | ✅ |
+| 1.2.3 | Flutter-fix: versleutelen van oude instellingen blokkeert config.json niet meer | ✅ |
 
 ## Community
 

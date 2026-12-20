@@ -4,6 +4,11 @@
 
 Os dois programas compartilham um mesmo número de versão e saem no mesmo release. Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [1.2.3] – 2026-12-20
+
+### Corrigido – Criptografia de configurações antigas no Windows
+- Ao iniciar, o app Flutter criptografava em segundo plano os segredos em texto puro de uma versão antiga; no Windows, a próxima leitura ou gravação de `config.json` podia encontrar o arquivo ainda aberto ("usado por outro processo"). Agora o app espera essa etapa única terminar.
+
 ## [1.2.2] – 2026-12-20
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
