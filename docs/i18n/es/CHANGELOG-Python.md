@@ -4,6 +4,12 @@
 
 Ambos programas comparten un mismo número de versión y se publican juntos. Una versión que falta aquí no contiene cambios en este programa.
 
+## [3.5.0] – 2026-12-20
+
+### Añadido – Tiempo restante total para los tres modos
+- **Una sola hora de fin para todo:** Una nueva franja *Tiempo restante total (todos los modos)* arriba en el resumen te dice cuánto falta hasta que Free Packages lo haya reclamado todo, todos los logros estén desbloqueados y cada juego haya alcanzado sus horas objetivo. Los modos funcionan a la vez, así que no es la suma de los tres ETA, sino el momento en que termina el modo más lento: el *cuello de botella*, indicado junto a la fecha.
+- **Calculado en paralelo:** los juegos reclamados llegan a la velocidad medida de Free Packages, un juego con logros primero se desbloquea y luego se idlea, Logros y Tiempo de juego mantienen sus propios límites y comparten los 32 puestos de Steam. Tu ritmo diario convierte el tiempo de ejecución en una fecha real. Si no hay nada en marcha, muestra una vista previa de los pasos de Free Packages marcados. Pasa el ratón por encima para ver el cálculo paso a paso.
+- **Pruebas:** 13 pruebas nuevas (`test_total_eta.py`, casos compartidos con el programa Flutter), 564 en total.
 ## [3.4.9] – 2026-12-20
 
 ### Cambiado – la página de Ajustes aprovecha el ancho de las pantallas grandes

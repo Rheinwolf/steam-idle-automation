@@ -44,3 +44,5 @@ A fila contém toda a sua biblioteca – jogos comprados, licenças grátis, app
 ## Tempo estimado (ETA)
 
 O programa aprende a velocidade real e quando seu PC costuma ficar ligado. O horário de término é uma data real. Passe o mouse sobre o cartão ETA para ver o cálculo.
+
+**Tempo restante total (todos os modos)** (3.5.0): a faixa no topo da visão geral (Flutter: o bloco *Total*) junta Free Packages, Conquistas e Tempo de jogo. Eles rodam lado a lado, então o total é o momento em que o modo mais lento – o *gargalo* – termina, não a soma. Jogos resgatados são desbloqueados primeiro e idlados depois; Conquistas e Tempo de jogo dividem as 32 vagas da Steam. Sem nada rodando, mostra uma prévia das etapas do Free Packages marcadas.

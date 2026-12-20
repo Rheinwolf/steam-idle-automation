@@ -4,6 +4,12 @@
 
 Entrambi i programmi condividono lo stesso numero di versione e vengono pubblicati insieme. Una versione assente qui non contiene modifiche a questo programma.
 
+## [3.5.0] – 2026-12-20
+
+### Aggiunto – Tempo rimanente totale per tutte e tre le modalità
+- **Un solo orario di fine per tutto:** Un nuovo riquadro *Totale (tutte le modalità)* nelle viste Tempo di gioco, Obiettivi e Free Packages ti dice quanto manca finché Free Packages non ha preso tutto, tutti gli obiettivi sono sbloccati e ogni gioco ha raggiunto le sue ore obiettivo. Le modalità girano in parallelo, quindi non è la somma dei tre ETA ma il momento in cui finisce la modalità più lenta – il *collo di bottiglia*, indicato accanto alla data.
+- **Calcolato in parallelo:** i giochi presi arrivano alla velocità misurata di Free Packages, un gioco con obiettivi viene prima sbloccato e poi idlato, Obiettivi e Tempo di gioco mantengono i propri limiti e condividono i 32 posti di Steam. Il tuo ritmo quotidiano trasforma il tempo di esecuzione in una data reale. Se non gira nulla, mostra un'anteprima dei passi di Free Packages spuntati. Passaci sopra col mouse per il calcolo passo per passo.
+- **Test:** 12 nuovi test (`total_eta_test.dart`, gli stessi casi del programma Python), 218 in totale.
 ## [3.4.9] – 2026-12-20
 
 ### Modificato – la pagina Impostazioni sfrutta la larghezza degli schermi grandi

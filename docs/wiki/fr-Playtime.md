@@ -44,3 +44,5 @@ La file contient toute votre bibliothèque – jeux achetés, licences gratuites
 ## Temps estimé (ETA)
 
 Le programme apprend sa vitesse réelle et les heures où votre PC est allumé. L'heure de fin est une vraie date. Survolez la tuile ETA pour voir le calcul.
+
+**Temps restant total (tous les modes)** (3.5.0) : le bandeau en haut de la vue d'ensemble (Flutter : la tuile *Total*) réunit Free Packages, Succès et Temps de jeu. Ils tournent en parallèle : le total est donc le moment où le mode le plus lent – le *goulot d'étranglement* – a fini, pas la somme. Les jeux récupérés sont d'abord débloqués puis idlés ; Succès et Temps de jeu se partagent les 32 places de Steam. Si rien ne tourne, il montre un aperçu des étapes Free Packages cochées.

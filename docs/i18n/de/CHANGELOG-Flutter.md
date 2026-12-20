@@ -4,6 +4,12 @@
 
 Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Release. Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [3.5.0] – 2026-12-20
+
+### Neu – Gesamt-Restzeit für alle drei Modi
+- **Eine Fertig-Zeit für alles:** Eine neue Kachel *Gesamt (alle Modi)* in den Ansichten Spielzeit, Achievements und Free Packages sagt dir, wie lange es dauert, bis Free Packages alles geholt hat, alle Achievements freigeschaltet sind und jedes Spiel seine Ziel-Stunden erreicht hat. Die Modi laufen gleichzeitig, deshalb ist das nicht die Summe der drei ETAs, sondern der Moment, in dem der langsamste Modus fertig ist – der *Engpass*, der direkt neben dem Datum steht.
+- **Bewusst parallel gerechnet:** Geholte Spiele kommen im gemessenen Free-Packages-Tempo an, ein Spiel mit Achievements wird erst freigeschaltet und danach geidlet, Achievements und Playtime behalten ihre eigenen Grenzen und teilen sich Steams 32 Plätze. Dein Tagesrhythmus macht aus der Laufzeit ein echtes Datum. Läuft noch nichts, zeigt es eine Vorschau der angehakten Free-Packages-Schritte. Mit der Maus darüber siehst du die Rechnung Schritt für Schritt.
+- **Tests:** 12 neue Tests (`total_eta_test.dart`, dieselben Testfälle wie das Python-Programm), insgesamt 218.
 ## [3.4.9] – 2026-12-20
 
 ### Geändert – Die Einstellungsseite nutzt die Breite großer Bildschirme

@@ -8,9 +8,12 @@ hours and days, persisted to ``eta_stats.json`` in the shared data folder).
 
 from __future__ import annotations
 
+import heapq
 import json
+import math
 import os
 import time
+from collections import deque
 from dataclasses import dataclass, field
 from datetime import datetime
 from pathlib import Path
@@ -701,8 +704,315 @@ def estimate_free_eta(
             "steam_rate": r["steam_rate"],
             "skip_sec": skip_sec,
             "obs_hours": obs_hours,
+            "work_low": work_low,
+            "work_high": work_high,
         },
     )
+
+
+# -- total ETA: all three modes together (v3.5.0) ------------------------------
+
+# Steam runs at most this many games at once; Playtime and Achievements share it.
+TOTAL_POOL_DEFAULT = 32
+# Free Packages arrivals are grouped so a 100,000-package backlog stays fast.
+TOTAL_MAX_ARRIVAL_EVENTS = 4000
+# Safety net: never simulate more than this many jobs (beyond: jobs are batched).
+TOTAL_MAX_JOBS = 60000
+TOTAL_STAGES = ("free", "achievements", "playtime")
+
+
+@dataclass
+class ModeLoad:
+    """Work one mode (Playtime or Achievements) still has to do."""
+    running: list[float] = field(default_factory=list)   # seconds left of each game running now
+    pending: list[float] = field(default_factory=list)   # run time of each waiting game, queue order
+    slots: int = 1                                       # the mode's own parallel limit
+    per_new: float = 0.0                                 # seconds for one game Free Packages adds
+    share: float = 1.0                                   # share of claimed packages that become a job here
+    endless: bool = False                                # Playtime without any limit: never finishes
+
+    @property
+    def games(self) -> int:
+        return len(self.running) + len(self.pending)
+
+
+@dataclass
+class FreeLoad:
+    """What Free Packages still has to claim (running time, without the daily rhythm)."""
+    claims: float = 0.0
+    work: float = 0.0              # pure running time until the last claim
+    work_low: Optional[float] = None
+    work_high: Optional[float] = None
+    rate_per_hour: float = 0.0
+
+
+@dataclass
+class TotalEstimate:
+    remaining_seconds: float = 0.0
+    finish_ts: Optional[float] = None
+    work_seconds: float = 0.0
+    low_seconds: Optional[float] = None
+    high_seconds: Optional[float] = None
+    uptime: Optional[float] = None
+    confidence: str = CONF_EXACT
+    done: bool = False
+    endless: bool = False
+    modes: list[str] = field(default_factory=list)
+    stage_end: dict = field(default_factory=dict)    # stage -> running-time seconds until it is done
+    stage_jobs: dict = field(default_factory=dict)   # stage -> (games now, games from Free Packages)
+    bottleneck: Optional[str] = None
+    pool: int = TOTAL_POOL_DEFAULT
+
+
+def _round_half_up(x: float) -> int:
+    """Same rounding in Python and Dart (Python's round() would round 2.5 down to 2)."""
+    return int(math.floor(x + 0.5))
+
+
+def simulate_total(free: Optional[FreeLoad], ach: Optional[ModeLoad], pt: Optional[ModeLoad],
+                   pool: int = TOTAL_POOL_DEFAULT, free_work: Optional[float] = None) -> dict:
+    """Event simulation of every mode running side by side.
+
+    * Free Packages hands over its claims evenly spread over its running time.
+    * A claimed game with achievements first goes to Achievements and only then to
+      Playtime (claim → unlock → idle), every other claimed game goes straight to Playtime.
+    * Achievements and Playtime each keep their own parallel limit and share Steam's
+      limit of ``pool`` games at once. Achievements grabs free places first (its games
+      take seconds, Playtime games take hours, exactly like the running app).
+
+    Returns running-time seconds until each stage is done plus the job counts.
+    """
+    pool = max(1, int(pool))
+    use_ach = ach is not None
+    use_pt = pt is not None and not pt.endless
+    claims = _round_half_up(free.claims) if free is not None else 0
+    work = (free.work if free_work is None else free_work) if free is not None else 0.0
+    ach_slots = max(1, ach.slots) if use_ach else 0
+    pt_slots = max(1, pt.slots) if use_pt else 0
+    ach_new_sec = max(0.0, ach.per_new) if use_ach else 0.0
+    pt_new_sec = max(0.0, pt.per_new) if use_pt else 0.0
+    ach_share = max(0.0, min(1.0, ach.share)) if use_ach and ach_new_sec > 0 else 0.0
+    pt_share = max(0.0, min(1.0, pt.share)) if use_pt and pt_new_sec > 0 else 0.0
+
+    # Batch identical new games when a gigantic backlog would make the run slow:
+    # ``batch`` games then travel together through one place (same total work).
+    expected_jobs = claims * (ach_share + pt_share) + (ach.games if use_ach else 0) + (pt.games if use_pt else 0)
+    batch = max(1, int(math.ceil(expected_jobs / TOTAL_MAX_JOBS))) if expected_jobs > TOTAL_MAX_JOBS else 1
+
+    events = 0
+    per_event = 1
+    interval = 0.0
+    if claims > 0:
+        events = min(claims, TOTAL_MAX_ARRIVAL_EVENTS)
+        per_event = claims / events
+        interval = max(0.0, work) / events
+
+    heap: list[tuple[float, int, str, bool]] = []
+    seq = 0
+    run = {"achievements": 0, "playtime": 0}
+    for name, load in (("achievements", ach if use_ach else None), ("playtime", pt if use_pt else None)):
+        if load is None:
+            continue
+        for rem in load.running:
+            heapq.heappush(heap, (max(0.0, rem), seq, name, False))
+            seq += 1
+            run[name] += 1
+    qa: deque = deque((d, False) for d in (ach.pending if use_ach else []))
+    qp: deque = deque(pt.pending if use_pt else [])
+    end = {"free": work if claims > 0 else 0.0,
+           "achievements": max([0.0] + list(ach.running)) if use_ach else 0.0,
+           "playtime": max([0.0] + list(pt.running)) if use_pt else 0.0}
+    acc_ach = acc_pt = 0.0
+    new_ach = new_pt = 0.0
+
+    def dispatch(now: float) -> None:
+        nonlocal seq
+        while qa and run["achievements"] < ach_slots and run["achievements"] + run["playtime"] < pool:
+            dur, release = qa.popleft()
+            heapq.heappush(heap, (now + dur, seq, "achievements", release))
+            seq += 1
+            run["achievements"] += 1
+        while qp and run["playtime"] < pt_slots and run["achievements"] + run["playtime"] < pool:
+            dur = qp.popleft()
+            heapq.heappush(heap, (now + dur, seq, "playtime", False))
+            seq += 1
+            run["playtime"] += 1
+
+    t = 0.0
+    arrived = 0
+    guard = 0
+    while True:
+        dispatch(t)
+        next_end = heap[0][0] if heap else math.inf
+        next_arr = (arrived + 1) * interval if arrived < events else math.inf
+        if next_end == math.inf and next_arr == math.inf:
+            break
+        guard += 1
+        if guard > 4 * (TOTAL_MAX_JOBS + TOTAL_MAX_ARRIVAL_EVENTS) + 10_000:
+            break  # never hang the UI, whatever the input
+        if next_arr <= next_end:
+            t = next_arr
+            arrived += 1
+            count = per_event
+            n_ach_f = count * ach_share
+            n_pt_f = count * pt_share
+            acc_ach += n_ach_f
+            acc_pt += n_pt_f
+            new_ach += n_ach_f
+            new_pt += n_pt_f
+            # whole batches only; the remainder waits for the next arrival (the last one rounds)
+            if arrived >= events:
+                a_jobs = _round_half_up(acc_ach / batch)
+                p_jobs = _round_half_up(acc_pt / batch)
+            else:
+                a_jobs = int(acc_ach // batch)
+                p_jobs = int(acc_pt // batch)
+            acc_ach -= a_jobs * batch
+            acc_pt -= p_jobs * batch
+            chained = min(a_jobs, p_jobs)
+            for i in range(a_jobs):
+                qa.append((ach_new_sec * batch, i < chained))
+            for _ in range(p_jobs - chained):
+                qp.append(pt_new_sec * batch)
+        else:
+            t, _s, name, release = heapq.heappop(heap)
+            run[name] -= 1
+            end[name] = max(end[name], t)
+            if release:
+                qp.append(pt_new_sec * batch)
+    return {
+        "end": end,
+        "new_ach": new_ach,
+        "new_pt": new_pt,
+    }
+
+
+def estimate_total_eta(free: Optional[FreeLoad], ach: Optional[ModeLoad], pt: Optional[ModeLoad],
+                       stats: Optional[EtaStats] = None, *, pool: int = TOTAL_POOL_DEFAULT,
+                       running_now: bool = False, now_ts: Optional[float] = None,
+                       free_confidence: Optional[str] = None,
+                       ach_confidence: Optional[str] = None) -> TotalEstimate:
+    """One finish time for Free Packages + Achievements + Playtime together.
+
+    Pass ``None`` for a mode that is not part of the plan. Everything runs in
+    parallel, so the total is *not* the sum of the three cards but the moment the
+    last stage (the bottleneck) is done, converted to wall-clock time with the
+    learned daily rhythm.
+    """
+    now = time.time() if now_ts is None else now_ts
+    if free is not None and free.claims < 0.5:
+        free = None
+    modes = [name for name, load in (("free", free), ("achievements", ach), ("playtime", pt)) if load is not None]
+    est = TotalEstimate(modes=modes, pool=max(1, int(pool)))
+    if not modes:
+        est.done = True
+        return est
+    if pt is not None and pt.endless:
+        est.endless = True
+    sim = simulate_total(free, ach, pt, pool)
+    end = sim["end"]
+    est.stage_end = {k: end[k] for k in modes if not (k == "playtime" and est.endless)}
+    est.stage_jobs = {
+        "free": (free.claims if free is not None else 0.0, 0.0),
+        "achievements": (ach.games if ach is not None else 0, sim["new_ach"]),
+        "playtime": (pt.games if pt is not None else 0, sim["new_pt"]),
+    }
+    work = max(est.stage_end.values()) if est.stage_end else 0.0
+    est.work_seconds = work
+    if work <= 0 and not est.endless:
+        est.done = True
+        return est
+    est.bottleneck = max(est.stage_end, key=lambda k: est.stage_end[k]) if est.stage_end else None
+    rhythm = _activity_rhythm(stats, now)
+    est.uptime = rhythm_share(rhythm)
+    est.remaining_seconds = calendar_seconds(work, now, rhythm, running_now)
+    est.finish_ts = now + est.remaining_seconds
+    if free is not None and free.work_low is not None and free.work_high is not None:
+        lo = simulate_total(free, ach, pt, pool, free_work=free.work_low)["end"]
+        hi = simulate_total(free, ach, pt, pool, free_work=free.work_high)["end"]
+        keys = list(est.stage_end)
+        est.low_seconds = calendar_seconds(max(lo[k] for k in keys), now, rhythm, running_now)
+        est.high_seconds = calendar_seconds(max(hi[k] for k in keys), now, rhythm, running_now)
+    conf = CONF_EXACT
+    order = [CONF_ROUGH, CONF_LEARNING, CONF_PRECISE, CONF_EXACT]
+    for c in (free_confidence if free is not None else None, ach_confidence if ach is not None else None):
+        if c in order and order.index(c) < order.index(conf):
+            conf = c
+    if rhythm is not None and conf == CONF_EXACT and (est.uptime or 1.0) < 0.97:
+        conf = CONF_PRECISE
+    est.confidence = conf
+    return est
+
+
+def playtime_load(games: Optional[Iterable[Game]], done: set[int], settings: Settings,
+                  snapshot: Optional[Snapshot] = None, active: bool = False,
+                  stats: Optional[EtaStats] = None, slots: Optional[int] = None) -> ModeLoad:
+    """Playtime's remaining work in the shape :func:`estimate_total_eta` needs."""
+    ratio = stats.playtime_overhead_ratio() if stats is not None else 1.0
+    n_slots = max(1, slots if slots is not None else settings.max_parallel)
+    endless = ((active and snapshot is not None and snapshot.endless)
+               or (not (active and snapshot is not None) and is_endless_mode(settings)))
+    per_new = run_seconds(Game(0, "", 0), settings) * ratio
+    if active and snapshot is not None:
+        running = [max(0.0, j.remaining) for j in snapshot.running]
+        pending = [run_seconds(g, settings) * ratio for g in snapshot.pending]
+    elif games is not None:
+        sel = select_games(games, done, settings)
+        running, pending = [], [run_seconds(g, settings) * ratio for g in sel.todo]
+    else:
+        running, pending = [], []
+    return ModeLoad(running=running, pending=[p for p in pending if p > 0], slots=n_slots,
+                    per_new=per_new, endless=endless)
+
+
+def achievements_load(games: Optional[Iterable[Game]], ach_done: set[int], settings: Settings,
+                      snapshot: Optional[Snapshot] = None, active: bool = False,
+                      stats: Optional[EtaStats] = None, slots: Optional[int] = None,
+                      inflow: Optional[FreeInflow] = None) -> ModeLoad:
+    """Achievements' remaining work in the shape :func:`estimate_total_eta` needs."""
+    game_list = list(games) if games is not None else []
+    known_open = [max(1, g.achievements_total - g.achievements_unlocked) for g in game_list
+                  if g.achievements_total is not None and g.achievements_total > g.achievements_unlocked]
+    avg_unknown = (sum(known_open) / len(known_open)) if known_open else 12.0
+    if stats is not None:
+        overhead, per_ach = stats.ach_model(settings.achievements_delay_seconds)
+    else:
+        overhead, per_ach = 9.0, max(0.05, settings.achievements_delay_seconds + 0.04)
+    n_slots = max(1, slots if slots is not None else settings.achievements_max_parallel)
+
+    def game_sec(g: Game) -> float:
+        return estimate_achievement_game_seconds(g, settings, overhead, avg_unknown, per_ach)
+
+    if active and snapshot is not None:
+        by_id = {g.appid: g for g in game_list}
+        running = []
+        for job in snapshot.running:
+            g = by_id.get(job.appid)
+            running.append(max(2.0, game_sec(g) - job.elapsed) if g is not None else max(2.0, job.remaining))
+        pending = [game_sec(g) for g in snapshot.pending]
+    elif games is not None:
+        sel = select_achievement_games(game_list, ach_done, settings)
+        running, pending = [], [game_sec(g) for g in sel.todo]
+    else:
+        running, pending = [], []
+    avg_new = inflow.avg_achievements if inflow is not None else avg_unknown
+    share = inflow.ach_share if inflow is not None else 1.0
+    probe = Game(0, "", 0, achievements_total=max(1, int(round(avg_new))))
+    per_new = estimate_achievement_game_seconds(probe, settings, overhead, avg_new, per_ach)
+    return ModeLoad(running=running, pending=pending, slots=n_slots, per_new=per_new, share=share)
+
+
+def free_load(est: Optional[EtaEstimate]) -> Optional[FreeLoad]:
+    """Turn the Free Packages card's estimate into the input of the total ETA."""
+    if est is None or est.done or not est.stages:
+        return None
+    claims = float(est.stages.get("claims", 0.0))
+    work = float(est.work_seconds or 0.0)
+    if claims < 0.5 or work <= 0:
+        return None
+    return FreeLoad(claims=claims, work=work,
+                    work_low=est.stages.get("work_low"), work_high=est.stages.get("work_high"),
+                    rate_per_hour=float(est.rate_per_hour or 0.0))
 
 
 def estimate_scan_eta(loaded: int, total: int, elapsed_sec: float,

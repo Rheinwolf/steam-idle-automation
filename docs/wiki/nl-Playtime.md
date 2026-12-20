@@ -44,3 +44,5 @@ De wachtrij bevat je hele bibliotheek – gekochte games, gratis licenties, geï
 ## Geschatte tijd (ETA)
 
 Het programma leert hoe snel het echt werkt en wanneer je pc meestal aanstaat. De eindtijd is een echte datum. Beweeg de muis over de ETA-kaart om de berekening te zien.
+
+**Totale resterende tijd (alle modi)** (3.5.0): de balk bovenaan het overzicht (Flutter: de tegel *Totaal*) combineert Free Packages, Prestaties en Speeltijd. Ze draaien naast elkaar, dus het totaal is het moment waarop de traagste modus – de *bottleneck* – klaar is, niet de som. Opgehaalde spellen worden eerst ontgrendeld en daarna geïdled; Prestaties en Speeltijd delen de 32 plaatsen van Steam. Draait er nog niets, dan toont hij een voorbeeld van de aangevinkte Free Packages-stappen.

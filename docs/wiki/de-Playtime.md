@@ -44,3 +44,5 @@ Die Warteschlange enthält deine ganze Bibliothek – gekaufte Spiele, Gratis-Li
 ## Geschätzte Zeit (ETA)
 
 Das Programm lernt, wie schnell es wirklich arbeitet und wann dein PC meist an ist. Die Fertig-Zeit ist ein echtes Datum. Fahr mit der Maus über die ETA-Kachel, um die Rechnung zu sehen.
+
+**Gesamt-Restzeit (alle Modi)** (3.5.0): Der Streifen oben in der Übersicht (Flutter: die Kachel *Gesamt*) fasst Free Packages, Achievements und Playtime zusammen. Sie laufen gleichzeitig, deshalb ist die Gesamtzeit der Moment, in dem der langsamste Modus – der *Engpass* – fertig ist, nicht die Summe. Geholte Spiele werden erst freigeschaltet und danach geidlet; Achievements und Playtime teilen sich Steams 32 Plätze. Läuft noch nichts, zeigt er eine Vorschau der angehakten Free-Packages-Schritte.
