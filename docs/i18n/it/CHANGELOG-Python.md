@@ -4,6 +4,11 @@
 
 Entrambi i programmi condividono lo stesso numero di versione e vengono pubblicati insieme. Una versione assente qui non contiene modifiche a questo programma.
 
+## [3.6.7] – 2026-12-20
+
+Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+- **Test:** +7 (`tests/test_combo_installer.py`, `tests/test_release_workflow.py`, `tests/test_updater.py`)
+
 ## [3.6.5] – 2026-12-20
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).

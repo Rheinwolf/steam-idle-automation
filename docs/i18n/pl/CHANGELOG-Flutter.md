@@ -4,6 +4,11 @@
 
 Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [3.6.7] – 2026-12-20
+
+Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+- **Testy:** +1 (`test/updater_test.dart`), +6 (`installer_ui/test/setup_test.dart`)
+
 ## [3.6.6] – 2026-12-20
 
 ### Naprawiono – Szyfrowanie starszych ustawień w Windows

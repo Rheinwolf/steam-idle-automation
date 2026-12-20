@@ -9,6 +9,14 @@ Steam Idle Automation se compose de deux programmes indépendants, chacun avec s
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.6.7] – 2026-12-20
+
+### Ajouté – Un seul Setup Windows animé pour les deux programmes
+- **Un fichier au lieu de plusieurs :** la page de release propose désormais un seul `…-Windows-Setup.exe` pour les deux programmes. Il choisit x64 ou ARM64 tout seul ; vous cochez le programme Python, le programme Flutter ou les deux, et pour chacun il indique s'il est installé à neuf ou mis à jour (version avant → après), le dossier, s'il est en cours d'exécution (il est fermé d'abord) et le raccourci du bureau.
+- **Animé :** un logo-pièce 3D qui tourne, un ciel d'aurore boréale étoilé au-dessus d'une grille 3D en mouvement, des cartes en verre qui s'inclinent vers la souris, des boutons lumineux, un anneau de progression avec les fichiers copiés en direct et des confettis à la fin. Si la fenêtre animée ne peut pas démarrer, l'assistant classique s'ouvre ; les installations silencieuses (`/VERYSILENT`) utilisent toujours le classique.
+- **Fichiers séparés dans un ZIP :** les Setups et versions Portable de chaque système sont regroupés dans `…-All-Files.zip` avec `SHA256SUMS.txt`. La page de release garde le Setup Windows, les applis mobiles, le ZIP et quatre fichiers `…-Update.zip` pour la mise à jour intégrée.
+- **Anciennes versions :** la vérification des mises à jour de la 3.6.6 et antérieures cherche les Setups séparés, désormais dans le ZIP – installez la 3.6.7 une fois à la main avec le nouveau Setup Windows.
+
 ## [3.6.5] – 2026-12-20
 
 ### Sécurité – Appairage stocké chiffré, codes à usage unique, le PC est retrouvé

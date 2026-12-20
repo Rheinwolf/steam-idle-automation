@@ -201,7 +201,7 @@ jobs:
           (cd "$W" && python "$S" check)
 
   combo-setup:
-    name: Setups dry run – single + combo, install + update (windows-x64)
+    name: Setups dry run – single + Windows Setup, install + update (windows-x64)
     runs-on: windows-latest
     steps:
       # SHA-256 repository: actions/checkout is not supported, use plain git.
@@ -241,7 +241,7 @@ jobs:
         shell: pwsh
         run: |
           foreach ($round in 1..2) {
-            $p = Start-Process "dist\SteamIdleAutomation-v0.0.1-Combo-Setup.exe" -Wait -PassThru `
+            $p = Start-Process "dist\SteamIdleAutomation-v0.0.1-Windows-Setup.exe" -Wait -PassThru `
               -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/CURRENTUSER','/TYPE=both','/MERGETASKS=desktopicon',"/LOG=$env:RUNNER_TEMP\combo-$round.log"
             Get-Content "$env:RUNNER_TEMP\combo-$round.log" -Tail 25
             if ($p.ExitCode) { throw "combo Setup exit code $($p.ExitCode)" }
@@ -304,6 +304,42 @@ jobs:
           if (Test-Path $pyLnk) { throw "Python desktop shortcut was not removed" }
           if (-not (Test-Path $flLnk)) { throw "Flutter desktop shortcut must stay" }
           Write-Host "OK: desktop shortcut kept when ticked, removed when unticked."
+
+      - name: Set up Flutter (stable) for the animated Setup window
+        uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
+        with:
+          channel: stable
+          cache: true
+
+      - name: Animated Setup window – analyze, test, build, start from the Setup (self-test)
+        shell: pwsh
+        run: |
+          Push-Location installer_ui
+          flutter pub get
+          flutter analyze
+          if ($LASTEXITCODE) { throw "flutter analyze failed" }
+          flutter test
+          if ($LASTEXITCODE) { throw "Setup window tests failed" }
+          flutter build windows --release
+          if ($LASTEXITCODE) { throw "Setup window build failed" }
+          Pop-Location
+          $iscc = (Get-Command iscc -ErrorAction SilentlyContinue)?.Source
+          if (-not $iscc) { $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" }
+          & $iscc /Q "/DAppVersion=0.0.1" "/DPyFilesX64=2" "/DFlFilesX64=1" packaging\installer_combo.iss
+          if ($LASTEXITCODE) { throw "Windows Setup with the Setup window failed to compile" }
+          $out = "$env:RUNNER_TEMP\selftest.json"
+          $p = Start-Process "dist\SteamIdleAutomation-v0.0.1-Windows-Setup.exe" -Wait -PassThru `
+            -ArgumentList "/SIASELFTEST=$out", "/LOG=$env:RUNNER_TEMP\ui.log"
+          Get-Content "$env:RUNNER_TEMP\ui.log" | Select-String "Setup window"
+          if (-not (Test-Path $out)) { throw "the Setup window did not start (no self-test file)" }
+          $j = Get-Content $out -Raw | ConvertFrom-Json
+          $j | ConvertTo-Json -Depth 5
+          if ($j.version -ne "0.0.1") { throw "wrong version in the Setup window" }
+          foreach ($a in $j.apps) {
+            if (-not $a.available) { throw "$($a.kind) Setup missing in the payload" }
+            if (-not $a.installed) { throw "$($a.kind) installation not detected" }
+          }
+          Write-Host "OK: Setup window unpacked, started, found both installed programs."
 
   portable-builds:
     name: Portable build (${{ matrix.label }})

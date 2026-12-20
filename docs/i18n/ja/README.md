@@ -19,7 +19,7 @@ Steam Idle Automation は **2つの独立したプログラム** として提供
 | macOS / Linux | `…-Python-Tkinter-macos-arm64.dmg` / `-Portable.zip`, `…-Python-Tkinter-linux-….tar.gz/.deb/-Portable.AppImage` | – |
 | 変更履歴 | [CHANGELOG-Python.md](CHANGELOG-Python.md) | [CHANGELOG-Flutter.md](CHANGELOG-Flutter.md) |
 
-**🧩 両方まとめて (Windows):** `…-Combo-Setup.exe` は両プログラム用のセットアップ 1 つです。各プログラムを個別のセットアップとまったく同じようにインストール/更新します（名前・フォルダー・ショートカット・アンインストーラー・更新確認はそれぞれ別）。不要な方のチェックを外してください。後で再実行すると両方を更新します。
+**🧩 すべてを 1 つのセットアップで (Windows):** `…-Windows-Setup.exe` は両プログラム用のアニメーション付きセットアップ 1 つです。x64 か ARM64 を自動で選び、必要なプログラムにチェックを入れると、それぞれ新規インストールか更新かを表示します。名前・フォルダー・ショートカット・アンインストーラー・更新確認は引き続きプログラムごとに別です。上の表の個別ファイル（セットアップ、ポータブル、macOS、Linux）はすべてリリースページの `…-All-Files.zip` に入っています。
 
 **🎒 Linux と Mac のポータブル版:** `…-Python-Tkinter-linux-x86_64-Portable.AppImage`(または `-arm64-`)はファイル 1 つだけ。実行可能にして(`chmod +x`、または *プロパティ → 実行を許可*)ダブルクリックするだけで、インストール不要です。Mac では `…-Python-Tkinter-macos-arm64-Portable.zip` を展開して `SteamIdleAutomation.app` を起動します(初回は Apple の署名がないため 右クリック → **開く**)。
 
@@ -227,6 +227,7 @@ Steam Idle Automation は **2つの独立したプログラム** として提供
 | 3.6.4 | 共通の変更履歴: 共通の変更は一度だけ記載 | ✅ |
 | 3.6.5 | Windows で暗号化したペアリング、ワンタイムコード、PC の再発見、独自の TOTP パスワード、アプリの起動画面 | ✅ |
 | 3.6.6 | Flutter 修正: 古い設定の暗号化で config.json がふさがらなくなりました | ✅ |
+| 3.6.7 | 両プログラム用のアニメーション付き Windows セットアップ 1 つ (x64/ARM64)、個別ファイルは 1 つの ZIP に | ✅ |
 
 ## コミュニティ
 

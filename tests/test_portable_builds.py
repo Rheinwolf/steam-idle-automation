@@ -73,10 +73,8 @@ class PortableBuildTest(unittest.TestCase):
         for name in ("-Python-Tkinter-linux-${{ matrix.tar_arch }}-Portable.AppImage",
                      "-Python-Tkinter-macos-arm64-Portable.zip"):
             self.assertIn(name, RELEASE)
-        for link in ("-Python-Tkinter-linux-x86_64-Portable.AppImage",
-                     "-Python-Tkinter-linux-arm64-Portable.AppImage",
-                     "-Python-Tkinter-macos-arm64-Portable.zip"):
-            self.assertIn("${dl}" + link, RELEASE)
+        # since v3.6.7 every single file is in the All-Files ZIP (linked once per program)
+        self.assertIn("${dl}-All-Files.zip", RELEASE)
         self.assertIn("appimagetool", RELEASE)
 
 

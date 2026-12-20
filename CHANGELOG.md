@@ -9,6 +9,14 @@ Steam Idle Automation consists of two separate programs. Each one has its own ch
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.6.7] – 2026-12-20
+
+### Added – One animated Windows Setup for both programs
+- **One file instead of many:** the release page now offers one `…-Windows-Setup.exe` for both programs. It picks x64 or ARM64 by itself; you tick the Python program, the Flutter program or both, and for each one it shows whether it is installed new or updated (version before → after), the folder, whether it is running (it is closed first) and the desktop shortcut.
+- **Animated:** a rotating 3D coin logo, an aurora sky with stars over a moving 3D grid, glass cards that tilt toward the mouse, glowing buttons, a progress ring with the files being copied live, and confetti at the end. If the animated window cannot start, the classic setup wizard opens instead; silent installs (`/VERYSILENT`) always use the classic one.
+- **Single files in one ZIP:** the separate Setups and Portable versions of every system are packed in `…-All-Files.zip` together with `SHA256SUMS.txt`. The release page keeps the Windows Setup, the phone apps, the ZIP and four `…-Update.zip` files for the built-in updater.
+- **Older versions:** the update check of 3.6.6 and older looks for the single Setups, which are now inside the ZIP – install 3.6.7 once by hand with the new Windows Setup.
+
 ## [3.6.5] – 2026-12-20
 
 ### Security – Pairing stored encrypted, one-time codes, the PC is found again

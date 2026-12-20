@@ -19,7 +19,7 @@ Steam Idle Automation è disponibile come **due programmi indipendenti** che puo
 | macOS / Linux | `…-Python-Tkinter-macos-arm64.dmg` / `-Portable.zip`, `…-Python-Tkinter-linux-….tar.gz/.deb/-Portable.AppImage` | – |
 | Registro | [CHANGELOG-Python.md](CHANGELOG-Python.md) | [CHANGELOG-Flutter.md](CHANGELOG-Flutter.md) |
 
-**🧩 Entrambi insieme (Windows):** `…-Combo-Setup.exe` è UN unico Setup per entrambi i programmi. Installa o aggiorna ciascuno esattamente come il suo Setup: nome, cartella, collegamento, disinstallazione e controllo aggiornamenti propri. Togli la spunta a quello che non vuoi. Riavvialo più tardi per aggiornarli entrambi.
+**🧩 Un Setup per tutto (Windows):** `…-Windows-Setup.exe` è UN Setup animato per entrambi i programmi. Sceglie da solo x64 o ARM64, spunti quale/i programma/i vuoi e per ciascuno mostra se viene installato da zero o aggiornato. Ogni programma mantiene nome, cartella, collegamento, disinstallatore e controllo aggiornamenti propri. Tutti i file singoli della tabella sopra (Setup, Portable, macOS, Linux) sono in `…-All-Files.zip` nella pagina della release.
 
 **🎒 Portable su Linux e Mac:** `…-Python-Tkinter-linux-x86_64-Portable.AppImage` (o `-arm64-`) è UN solo file: rendilo eseguibile (`chmod +x` o *Proprietà → Consenti l'esecuzione*) e fai doppio clic, niente da installare. Su Mac, estrai `…-Python-Tkinter-macos-arm64-Portable.zip` e avvia `SteamIdleAutomation.app` (la prima volta: clic destro → **Apri**, perché non è firmata da Apple).
 
@@ -227,6 +227,7 @@ Il programma parla **MCP** (Model Context Protocol), lo standard aperto che capi
 | 3.6.4 | Un unico registro comune: modifiche condivise scritte una volta | ✅ |
 | 3.6.5 | Abbinamento cifrato con Windows, codici monouso, PC ritrovato, password TOTP personale, schermata iniziale dell'app | ✅ |
 | 3.6.6 | Correzione Flutter: la cifratura delle vecchie impostazioni non blocca più config.json | ✅ |
+| 3.6.7 | Un unico Setup Windows animato per entrambi i programmi (x64/ARM64), file singoli in uno ZIP | ✅ |
 
 ## Comunità
 
