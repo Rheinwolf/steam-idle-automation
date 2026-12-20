@@ -4,6 +4,12 @@
 
 Os dois programas compartilham um mesmo número de versão e saem no mesmo release. Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [3.5.2] – 2026-12-20
+
+### Adicionado – Contagem de conquistas como o perfil Steam
+- **Duas contagens, cada uma pode ser ligada ou desligada:** *Biblioteca inteira* soma cada conquista de cada jogo que você possui (como antes). *Como o perfil Steam* deixa de fora os jogos cuja página na loja diz "Steam is learning about this game" – a Steam não os conta nos números de conquistas e jogos concluídos do perfil, por isso o perfil mostrava menos. Os dois interruptores ficam nas Configurações ao lado de *Desbloqueio natural*; *Por que dois números?* explica em detalhes.
+- **Como o app descobre:** mais de 100 conquistas ou cartas colecionáveis Steam sempre contam; caso contrário, a página da loja é lida uma vez (uma página a cada 2 segundos, para a Steam nunca bloquear) e guardada em `profile_features_cache.json` (compartilhado pelos dois programas).
+- **Testes:** 9 testes novos (`test_profile_features.py`), 579 no total.
 ## [3.5.1] – 2026-12-20
 
 ### Adicionado – Alvo combinado: jogos pagos pelo preço, o resto pelo tempo de jogo

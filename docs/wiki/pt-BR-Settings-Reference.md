@@ -47,6 +47,8 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `achievements_max` | 0 | máximo por jogo, 0 = todas |
 | `achievements_delay_seconds` / `achievements_delay_max_seconds` | 0 / 0 | pausa entre conquistas |
 | `achievements_natural` | não | comuns primeiro |
+| `ach_count_library` | ligado | contar todas as conquistas da biblioteca |
+| `ach_count_steam` | ligado | contar como o perfil Steam (3.5.2) |
 | `achievements_order` | `progress` | ordem |
 
 ## Free Packages

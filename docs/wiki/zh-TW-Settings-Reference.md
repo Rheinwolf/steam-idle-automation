@@ -47,6 +47,8 @@
 | `achievements_max` | 0 | 每款遊戲最多，0 = 全部 |
 | `achievements_delay_seconds` / `achievements_delay_max_seconds` | 0 / 0 | 成就之間的停頓 |
 | `achievements_natural` | 關 | 常見的優先 |
+| `ach_count_library` | 開 | 統計收藏庫中所有成就 |
+| `ach_count_steam` | 開 | 依 Steam 個人檔案統計 (3.5.2) |
 | `achievements_order` | `progress` | 順序 |
 
 ## Free Packages

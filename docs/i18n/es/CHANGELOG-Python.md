@@ -4,6 +4,12 @@
 
 Ambos programas comparten un mismo número de versión y se publican juntos. Una versión que falta aquí no contiene cambios en este programa.
 
+## [3.5.2] – 2026-12-20
+
+### Añadido – Recuento de logros como el perfil de Steam
+- **Dos recuentos, cada uno se puede activar o desactivar:** *Toda la biblioteca* suma cada logro de cada juego que posees (como antes). *Como el perfil de Steam* deja fuera los juegos cuya página de la tienda dice «Steam is learning about this game»: Steam no los cuenta en las cifras de logros y juegos completados del perfil, por eso el perfil mostraba menos. Ambos interruptores están en Ajustes junto a *Desbloqueo natural*; *¿Por qué dos números?* lo explica en detalle.
+- **Cómo lo averigua la aplicación:** más de 100 logros o cromos de Steam siempre cuentan; si no, se lee la página de la tienda una vez (una página cada 2 segundos, para que Steam nunca bloquee) y se recuerda en `profile_features_cache.json` (compartido por ambos programas).
+- **Pruebas:** 9 pruebas nuevas (`test_profile_features.py`), 579 en total.
 ## [3.5.1] – 2026-12-20
 
 ### Añadido – Objetivo combinado: juegos de pago por precio, el resto por tiempo de juego

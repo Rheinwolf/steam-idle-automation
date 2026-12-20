@@ -32,3 +32,5 @@ Bazı oyunlar başarımları kendi sunucularında tutar. Program Steam'in şemas
 ## Önceden sayılar
 
 API anahtarıyla her oyun için *açılan / toplam* hemen görünür ve %100'deki oyunlar otomatik atlanır. Anahtarsız yalnızca Steam'in zaten önbelleğe aldığı oyunlar sayı gösterir.
+
+**İki başarım sayımı** (3.5.2): *Tüm kütüphane*, sahip olduğun her oyunun her başarımını sayar. *Steam profili gibi*, mağazada "Steam is learning about this game" ile işaretli oyunları dışarıda bırakır – Steam bunları başarım vitrininde ve tamamlanan oyunlarda saymaz. Her sayım Ayarlar'da *Doğal açma*'nın yanında açılıp kapatılır. İlk kontrol her 2 saniyede bir mağaza sayfası okur, sonra hatırlanır (`profile_features_cache.json`). Mağaza sayfası olmayan oyunlar kontrol edilemez ve sayılır.

@@ -47,6 +47,8 @@
 | `achievements_max` | 0 | الحد الأقصى لكل لعبة، 0 = الكل |
 | `achievements_delay_seconds` / `achievements_delay_max_seconds` | 0 / 0 | التوقف بين الإنجازات |
 | `achievements_natural` | معطّل | الشائعة أولًا |
+| `ach_count_library` | مفعّل | عدّ كل إنجازات المكتبة |
+| `ach_count_steam` | مفعّل | العدّ كما في ملف Steam (3.5.2) |
 | `achievements_order` | `progress` | الترتيب |
 
 ## Free Packages

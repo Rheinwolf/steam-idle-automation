@@ -47,6 +47,8 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `achievements_max` | 0 | max par jeu, 0 = tous |
 | `achievements_delay_seconds` / `achievements_delay_max_seconds` | 0 / 0 | pause entre succès |
 | `achievements_natural` | désactivé | les courants d'abord |
+| `ach_count_library` | activé | compter tous les succès de la bibliothèque |
+| `ach_count_steam` | activé | compter comme le profil Steam (3.5.2) |
 | `achievements_order` | `progress` | ordre |
 
 ## Free Packages

@@ -32,3 +32,5 @@ Some games keep achievements on their servers. The program reads Steam's schema 
 ## Counts in advance
 
 With an API key you see *unlocked / total* for every game at once, and games at 100 % are skipped automatically. Without a key only games Steam has already cached show counts.
+
+**Two achievement counts** (3.5.2): *Whole library* counts every achievement of every game you own. *Like the Steam profile* leaves out games marked "Steam is learning about this game" on the store – Steam does not count those in the profile's Achievement Showcase and completed games. Switch each on or off in the Settings next to *Natural unlocking*. The first check reads one store page every 2 seconds and is then remembered (`profile_features_cache.json`). Games without a store page any more cannot be checked and are counted.
