@@ -1,0 +1,57 @@
+# AIアシスタント（MCP） 🤖
+
+リストをクリックして回る代わりにAIに聞きましょう：*「ライブラリはどこまで進んだ？」*、*「完了に近いゲーム10本は？」*、*「Free Packagesはなぜ一時停止中？」*、*「価格目標はどう動くの？」*――許可すれば *「プレイ時間を止めて」* も。
+
+本プログラムは **MCP**（Model Context Protocol）を話します。Claude、ChatGPT/Codex、Gemini CLI、Cursor、VS Code、Windsurf、LM Studio など多くのアプリが理解するオープン標準です。すべてのAIに1つのインターフェース――個別の仕組みは不要です。
+
+MCPは万能コンセントのようなもの：プログラムがコンセントで、どのAIアプリも同じプラグを持ってきます。
+
+> Python版（3.5.3以降）。Flutter版は後日対応予定。
+
+## 有効にする（2クリック）
+
+1. *設定 → AIアシスタント（MCP） → AIアシスタントを許可。*
+2. **Claude Desktopに接続** をクリック――または **ほかのAIアプリ…** でアプリを選び、表示されたテキストをコピー。
+3. AIアプリを完全に終了して再起動。こう聞きます：*「Steam Idle Automationの進み具合は？」*
+
+プログラムは起動したままにしてください：AIは起動中のプログラムと話します。閉じていると、AIには「プログラムを起動してください」という明確な返事が返ります。
+
+## どのアプリを、どの方法で？
+
+| AIアプリ | 方法 | 場所 |
+|---|---|---|
+| Claude Desktop | *Claude Desktopに接続* ボタン | 自動で書き込み |
+| Claude Code | ターミナルで1行（`claude mcp add …`） | *ほかのAIアプリ…* |
+| Cursor · Windsurf · LM Studio · Gemini CLI | JSONを各アプリの `mcp.json`/`settings.json` に貼り付け | *ほかのAIアプリ…* |
+| VS Code (Copilot) | `.vscode/mcp.json` | *ほかのAIアプリ…* |
+| OpenAI Codex CLI | `~/.codex/config.toml` | *ほかのAIアプリ…* |
+| URLしか受け付けないアプリ | `http://127.0.0.1:8766/mcp` + header `Authorization: Bearer <key>` | *ほかのAIアプリ…* |
+
+クラウド上のWebサイト（chatgpt.com、gemini.google.com）はあなたのPCに直接届きません。上のデスクトップ版やコマンドライン版を使ってください。
+
+## AIにできること
+
+**常に（読み取りのみ）：** 3つのモードの状態と残り時間 · 大きなリスト（数千本のゲーム）を名前・状態・進捗・時間・未解除の実績で検索 · リストの統計 · ゲームを全リストから検索 · ログ（秘密情報は除去） · イベント（完了、目標到達、パッケージ追加） · 17言語のこのマニュアル。
+
+**「操作を許可」のときだけ：** プレイ時間・実績・Free Packagesの開始/停止 · ライブラリ再読み込み · 同時ゲーム数 · 1本のゲームの開始/停止。実績にはさらにチャットでのあなたの *はい* が必要です：AIは必ず先に確認します。
+
+## 安全性
+
+- **初期設定はオフ。** 操作は別の2つ目のスイッチです（一度確認します）。
+- **127.0.0.1のみ** で待ち受け――ネットワークやインターネットからは届きません。
+- **専用のキー**（スマホのコードとは別）が必要。10回間違えると1分間ロック。*新しいキー* でURLを使うアプリは切断され、`--mcp` 接続のアプリはキーを自動で読み取ります。
+- Steam Web APIキー、ログインCookie、スマホのコードやその秘密は決して渡しません。ログ行はフィルタされます。
+- Webページからは悪用できません（外部オリジンからのリクエストは拒否）。
+
+## 詳しく知りたい人へ
+
+| | |
+|---|---|
+| Endpoint | `POST http://127.0.0.1:8766/mcp` (Streamable HTTP, JSON) |
+| stdio | `SteamIdleAutomation.exe --mcp` (`python -m steam_idle.mcp_stdio`) |
+| Tools | `get_status`, `search_games`, `find_game`, `library_stats`, `get_log`, `get_events`, `get_help` · `start_mode`, `stop_mode`, `reload_library`, `set_playtime_slots`, `toggle_game` |
+| Resources | `sia://status`, `sia://help/<lang>/<page>` |
+| Prompts | `status_report`, `what_next` |
+| Claude skill | `integrations/claude-skill/` |
+
+開発者向けの詳細: [docs/MCP.md](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/MCP.md).

@@ -4,6 +4,16 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [3.5.3] – 2026-12-20
+
+### Eklendi – Yapay zekâ asistanları (MCP)
+- **Yapay zekâ asistanları (MCP):** Program **MCP** (Model Context Protocol) konuşur; Claude, ChatGPT/Codex, Gemini CLI, Cursor, VS Code, Windsurf, LM Studio ve daha birçoğunun anladığı açık standart. Her yapay zekâ için tek arayüz – hiçbirinin kendine ait bir arayüze ihtiyacı yok.
+- *Ayarlar → Yapay zekâ asistanları (MCP) → Yapay zekâ asistanlarına izin ver.* **Claude Desktop'ı bağla**'ya tıklayın – ya da **Diğer yapay zekâ uygulamaları…**, uygulamanızı seçin ve gösterilen metni kopyalayın.
+- **Her zaman (salt okunur):** üç modun durumu ve kalan süre · büyük listelerde (binlerce oyun) ada, duruma, ilerlemeye, saate veya açık başarımlara göre arama · bir listenin istatistikleri · bir oyunu her yerde bulma · günlük (gizli bilgiler filtrelenir) · olaylar (tur bitti, hedefe ulaşıldı, paket eklendi) · 17 dilde bu kılavuz.
+- **Yalnızca *Kontrole izin ver* ile:** Oyun süresi, Başarımlar ve Free Packages başlat/durdur · kütüphaneyi yenile · aynı anda oyun sayısı · tek bir oyunu başlat/durdur. Başarımlar ayrıca sohbette sizin *evet* demenizi ister: yapay zekâ önce sormak zorundadır.
+- 🔒 **Yalnızca 127.0.0.1** üzerinde dinler – ağınızdaki veya internetteki hiçbir şey ona ulaşamaz. **Kendi anahtarını** ister (telefon kodu değil). 10 yanlış anahtar bir dakika kilitler. *Yeni anahtar*, URL kullanan uygulamaların bağlantısını keser; `--mcp` ile bağlananlar anahtarı kendileri okur. Steam Web API anahtarını, oturum çerezlerini, telefon kodunu veya sırrını asla vermez. Günlük satırları filtrelenir.
+- **Tests:** +34 (`tests/test_mcp.py`).
+
 ## [3.5.2] – 2026-12-20
 
 ### Eklendi – Başarımları Steam profili gibi sayma

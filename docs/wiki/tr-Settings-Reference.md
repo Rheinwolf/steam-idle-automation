@@ -82,6 +82,14 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `remote_tls` | açık | şifreleme |
 | `remote_cert_renew` / `remote_cert_every` / `remote_cert_unit` | `start` / 30 / `days` | sertifika yenileme |
 
+## Yapay zekâ asistanları (MCP)
+| Anahtar | Varsayılan | Anlamı |
+|---|---|---|
+| `ai_enabled` | kapalı | yapay zekâ asistanları açık/kapalı |
+| `ai_control` | kapalı | kontrole izin ver (kapalı = salt okunur) |
+| `ai_port` | 8766 | port (yalnızca 127.0.0.1) |
+| `ai_key` | – | arayüz anahtarı |
+
 ## Günlük
 | Anahtar | Varsayılan | Anlamı |
 |---|---|---|

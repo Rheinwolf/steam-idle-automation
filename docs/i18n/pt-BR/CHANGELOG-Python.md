@@ -4,6 +4,16 @@
 
 Os dois programas compartilham um mesmo número de versão e saem no mesmo release. Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [3.5.3] – 2026-12-20
+
+### Adicionado – Assistentes de IA (MCP)
+- **Assistentes de IA (MCP):** O programa fala **MCP** (Model Context Protocol), o padrão aberto que Claude, ChatGPT/Codex, Gemini CLI, Cursor, VS Code, Windsurf, LM Studio e muitos outros entendem. Uma interface para todas as IAs – nenhuma precisa da sua própria.
+- *Configurações → Assistentes de IA (MCP) → Permitir assistentes de IA.* Clique em **Conectar Claude Desktop** – ou **Outros apps de IA…**, escolha seu app e copie o texto exibido.
+- **Sempre (somente leitura):** estado dos três modos com tempo restante · buscar nas listas grandes (milhares de jogos) por nome, estado, progresso, horas ou conquistas abertas · estatísticas de uma lista · achar um jogo em todo lugar · o log (segredos filtrados) · eventos (ciclo terminado, meta atingida, pacotes adicionados) · este manual em 17 idiomas.
+- **Só com *Permitir controle*:** iniciar/parar Tempo de jogo, Conquistas e Free Packages · recarregar a biblioteca · jogos ao mesmo tempo · iniciar/parar um jogo. Conquistas precisam ainda do seu *sim* no chat: a IA tem de perguntar antes.
+- 🔒 Escuta **apenas em 127.0.0.1** – nada na sua rede ou na internet consegue alcançá-lo. Exige uma **chave própria** (não o código do celular). 10 chaves erradas bloqueiam por um minuto. *Nova chave* desconecta apps que usam a URL; os conectados via `--mcp` leem a chave sozinhos. Nunca entrega a chave da Steam Web API, cookies de login, o código do celular nem seu segredo. Linhas do log são filtradas.
+- **Tests:** +34 (`tests/test_mcp.py`).
+
 ## [3.5.2] – 2026-12-20
 
 ### Adicionado – Contagem de conquistas como o perfil Steam

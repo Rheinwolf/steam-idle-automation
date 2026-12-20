@@ -82,6 +82,14 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `remote_tls` | on | encryption |
 | `remote_cert_renew` / `remote_cert_every` / `remote_cert_unit` | `start` / 30 / `days` | certificate renewal |
 
+## AI assistants (MCP)
+| Key | Default | Meaning |
+|---|---|---|
+| `ai_enabled` | off | AI assistants on/off |
+| `ai_control` | off | allow control (off = read-only) |
+| `ai_port` | 8766 | port (127.0.0.1 only) |
+| `ai_key` | – | key of the endpoint |
+
 ## Log
 | Key | Default | Meaning |
 |---|---|---|

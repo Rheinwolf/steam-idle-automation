@@ -4,6 +4,16 @@
 
 Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [3.5.3] – 2026-12-20
+
+### Dodano – Asystenci AI (MCP)
+- **Asystenci AI (MCP):** Program mówi **MCP** (Model Context Protocol) – otwartym standardem, który rozumieją Claude, ChatGPT/Codex, Gemini CLI, Cursor, VS Code, Windsurf, LM Studio i wiele innych. Jeden interfejs dla każdej AI – żadna nie potrzebuje własnego.
+- *Ustawienia → Asystenci AI (MCP) → Zezwól asystentom AI.* Kliknij **Połącz Claude Desktop** – albo **Inne aplikacje AI…**, wybierz aplikację i skopiuj pokazany tekst.
+- **Zawsze (tylko odczyt):** stan wszystkich trzech trybów z pozostałym czasem · przeszukiwanie dużych list (tysiące gier) wg nazwy, stanu, postępu, godzin lub otwartych osiągnięć · statystyki listy · znalezienie gry wszędzie · dziennik (sekrety odfiltrowane) · zdarzenia (przebieg zakończony, cel osiągnięty, dodane pakiety) · ta instrukcja w 17 językach.
+- **Tylko z *Zezwól na sterowanie*:** start/stop Czasu gry, Osiągnięć i Free Packages · ponowne wczytanie biblioteki · gry jednocześnie · start/stop jednej gry. Osiągnięcia wymagają dodatkowo twojego *tak* na czacie: AI musi najpierw zapytać.
+- 🔒 Nasłuchuje **tylko na 127.0.0.1** – nic w twojej sieci ani w internecie go nie dosięgnie. Wymaga **własnego klucza** (nie kodu telefonu). 10 złych kluczy blokuje na minutę. *Nowy klucz* odcina aplikacje używające URL; połączone przez `--mcp` same odczytują klucz. Nigdy nie wydaje klucza Steam Web API, ciasteczek logowania, kodu telefonu ani jego sekretu. Linie dziennika są filtrowane.
+- **Tests:** +34 (`tests/test_mcp.py`).
+
 ## [3.5.2] – 2026-12-20
 
 ### Dodano – Liczenie osiągnięć jak w profilu Steam

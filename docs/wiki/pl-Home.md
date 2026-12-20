@@ -17,6 +17,7 @@ Wyobraź sobie uprzejmego zastępcę: zajmuje miejsce gry, żeby zegar tykał da
 | odbierać darmowe gry i licencje | [Free Packages](pl-Free-Packages) |
 | używać kart, listy życzeń, kluczy, zapisów gier, miejsca na dysku … | [Dodatkowe narzędzia](pl-Extra-Tools) |
 | sterować komputerem z telefonu | [Pilot w telefonie](pl-Phone-Remote) |
+| pytać lub sterować programem z aplikacji AI (Claude, ChatGPT …) | [Asystenci AI (MCP)](pl-AI-Assistants) |
 | sprawdzić jedno ustawienie | [Spis ustawień](pl-Settings-Reference) |
 | wiedzieć, jakie pliki zapisuje program | [Dane i prywatność](pl-Data-and-Privacy) |
 | rozwiązać problem | [FAQ i rozwiązywanie problemów](pl-FAQ) |

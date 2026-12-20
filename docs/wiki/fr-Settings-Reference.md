@@ -82,6 +82,14 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `remote_tls` | activé | chiffrement |
 | `remote_cert_renew` / `remote_cert_every` / `remote_cert_unit` | `start` / 30 / `days` | renouvellement du certificat |
 
+## Assistants IA (MCP)
+| Clé | Défaut | Signification |
+|---|---|---|
+| `ai_enabled` | désactivé | assistants IA activés/désactivés |
+| `ai_control` | désactivé | autoriser le contrôle (désactivé = lecture seule) |
+| `ai_port` | 8766 | port (127.0.0.1 uniquement) |
+| `ai_key` | – | clé de l'interface |
+
 ## Journal
 | Clé | Défaut | Signification |
 |---|---|---|

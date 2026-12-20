@@ -85,6 +85,24 @@ Een echte app in plaats van de browserpagina – dezelfde functies, plus een QR-
 - **iPhone:** download `SteamIdleAutomation-vX.Y.Z-iOS-unsigned.ipa` en installeer hem met [Sideloadly](https://sideloadly.io/) en je eigen Apple ID (gratis). Apple laat zulke apps 7 dagen draaien; Sideloadly vernieuwt ze automatisch zolang het op de pc draait.
 - **Koppelen:** zet op de pc *Instellingen → Telefoon-afstandsbediening* aan, tik in de app op *Pc toevoegen → QR-code scannen*.
 
+## 🤖 AI-assistenten (MCP) (nieuw in 3.5.3)
+
+Vraag een AI in plaats van door lijsten te klikken: *„Hoe ver is mijn bibliotheek?”*, *„Welke 10 games zijn bijna klaar?”*, *„Waarom pauzeert Free Packages?”*, *„Hoe werkt het prijsdoel?”* – en, als je het toestaat, *„Stop de speeltijd”*.
+
+Het programma spreekt **MCP** (Model Context Protocol), de open standaard die Claude, ChatGPT/Codex, Gemini CLI, Cursor, VS Code, Windsurf, LM Studio en vele andere begrijpen. Eén koppeling voor elke AI – geen enkele heeft een eigen nodig.
+
+1. *Instellingen → AI-assistenten (MCP) → AI-assistenten toestaan.*
+2. Klik op **Claude Desktop koppelen** – of **Andere AI-apps…**, kies je app en kopieer de getoonde tekst.
+3. Sluit de AI-app helemaal af en start hem opnieuw. Vraag: *„Hoe ver is Steam Idle Automation?”*
+
+- **Altijd (alleen lezen):** stand van alle drie de modi met resterende tijd · de grote lijsten (duizenden games) doorzoeken op naam, status, voortgang, uren of open prestaties · statistieken van een lijst · één game overal vinden · het logboek (geheimen gefilterd) · gebeurtenissen (ronde klaar, doel bereikt, pakketten toegevoegd) · deze handleiding in 17 talen.
+- **Alleen met *Besturen toestaan*:** Speeltijd, Prestaties en Free Packages starten/stoppen · bibliotheek herladen · games tegelijk · één game starten/stoppen. Prestaties vragen bovendien jouw *ja* in de chat: de AI moet eerst vragen.
+- **Standaard uit.** Besturen is een tweede, aparte schakelaar (vraagt één keer).
+- Luistert **alleen op 127.0.0.1** – niets in je netwerk of op internet kan erbij.
+- Geeft nooit de Steam Web API-sleutel, inlogcookies, de telefooncode of het geheim ervan prijs. Logregels worden gefilterd.
+- 📖 [Wiki: AI-assistenten (MCP)](https://github.com/Rheinwolf/steam-idle-automation/wiki/nl-AI-Assistants) · [docs/MCP.md](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/MCP.md) · [Claude Skill](https://github.com/Rheinwolf/steam-idle-automation/tree/main/integrations/claude-skill)
+
+
 ## Roadmap
 
 | Versie | Inhoud | Status |

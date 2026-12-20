@@ -85,6 +85,24 @@ Tarayıcı sayfası yerine gerçek bir uygulama – aynı özellikler, ayrıca Q
 - **iPhone:** `SteamIdleAutomation-vX.Y.Z-iOS-unsigned.ipa` dosyasını indirin ve [Sideloadly](https://sideloadly.io/) ile kendi Apple Kimliğinizle (ücretsiz) kurun. Apple bu tür uygulamaları 7 gün çalıştırır; Sideloadly PC'de çalıştığı sürece onları otomatik yeniler.
 - **Eşleştirme:** PC'de *Ayarlar → Telefon kumandası*'nı açın, uygulamada *PC ekle → QR kodu tara*'ya dokunun.
 
+## 🤖 Yapay zekâ asistanları (MCP) (3.5.3'te yeni)
+
+Listelerde gezinmek yerine bir yapay zekâya sorun: *“Kütüphanem ne durumda?”*, *“Bitmeye en yakın 10 oyun hangisi?”*, *“Free Packages neden duraklatıldı?”*, *“Fiyat hedefi nasıl çalışır?”* – ve izin verirseniz *“Oyun süresini durdur”*.
+
+Program **MCP** (Model Context Protocol) konuşur; Claude, ChatGPT/Codex, Gemini CLI, Cursor, VS Code, Windsurf, LM Studio ve daha birçoğunun anladığı açık standart. Her yapay zekâ için tek arayüz – hiçbirinin kendine ait bir arayüze ihtiyacı yok.
+
+1. *Ayarlar → Yapay zekâ asistanları (MCP) → Yapay zekâ asistanlarına izin ver.*
+2. **Claude Desktop'ı bağla**'ya tıklayın – ya da **Diğer yapay zekâ uygulamaları…**, uygulamanızı seçin ve gösterilen metni kopyalayın.
+3. Yapay zekâ uygulamasını tamamen kapatıp yeniden başlatın. Sorun: *“Steam Idle Automation ne durumda?”*
+
+- **Her zaman (salt okunur):** üç modun durumu ve kalan süre · büyük listelerde (binlerce oyun) ada, duruma, ilerlemeye, saate veya açık başarımlara göre arama · bir listenin istatistikleri · bir oyunu her yerde bulma · günlük (gizli bilgiler filtrelenir) · olaylar (tur bitti, hedefe ulaşıldı, paket eklendi) · 17 dilde bu kılavuz.
+- **Yalnızca *Kontrole izin ver* ile:** Oyun süresi, Başarımlar ve Free Packages başlat/durdur · kütüphaneyi yenile · aynı anda oyun sayısı · tek bir oyunu başlat/durdur. Başarımlar ayrıca sohbette sizin *evet* demenizi ister: yapay zekâ önce sormak zorundadır.
+- **Varsayılan olarak kapalı.** Kontrol ikinci, ayrı bir anahtardır (bir kez sorar).
+- **Yalnızca 127.0.0.1** üzerinde dinler – ağınızdaki veya internetteki hiçbir şey ona ulaşamaz.
+- Steam Web API anahtarını, oturum çerezlerini, telefon kodunu veya sırrını asla vermez. Günlük satırları filtrelenir.
+- 📖 [Wiki: Yapay zekâ asistanları (MCP)](https://github.com/Rheinwolf/steam-idle-automation/wiki/tr-AI-Assistants) · [docs/MCP.md](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/MCP.md) · [Claude Skill](https://github.com/Rheinwolf/steam-idle-automation/tree/main/integrations/claude-skill)
+
+
 ## Yol Haritası
 
 | Sürüm | İçerik | Durum |

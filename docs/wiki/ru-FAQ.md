@@ -23,6 +23,9 @@ Steam разрешает 32 одновременно на аккаунт. 30 о�
 **Я нашёл ошибку / проблему безопасности.**
 Ошибки: откройте [issue](https://github.com/Rheinwolf/steam-idle-automation/issues/new/choose). Проблемы безопасности сообщайте закрыто, см. [политику безопасности](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/i18n/ru/SECURITY.md).
 
+**Можно спросить состояние у Claude, ChatGPT или другого ИИ?**
+Да: *Настройки → ИИ-ассистенты (MCP)*, см. [ИИ-ассистенты](ru-AI-Assistants).
+
 ## Проблемы
 
 | Проблема | Решение |

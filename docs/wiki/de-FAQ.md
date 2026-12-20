@@ -23,6 +23,9 @@ Gleiche Funktionen. Flutter sieht moderner aus (nur Windows); Python läuft auch
 **Ich habe einen Fehler / ein Sicherheitsproblem gefunden.**
 Fehler: öffne ein [Issue](https://github.com/Rheinwolf/steam-idle-automation/issues/new/choose). Sicherheitsprobleme bitte vertraulich melden, siehe [Sicherheitsrichtlinie](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/i18n/de/SECURITY.md).
 
+**Kann ich Claude, ChatGPT oder eine andere KI nach dem Stand fragen?**
+Ja: *Einstellungen → KI-Assistenten (MCP)*, siehe [KI-Assistenten](de-AI-Assistants).
+
 ## Probleme
 
 | Problem | Lösung |

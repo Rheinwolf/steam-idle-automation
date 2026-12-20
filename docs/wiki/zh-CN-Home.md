@@ -17,6 +17,7 @@ Steam Idle Automation 会遍历**你自己的** Steam 库：累积游戏时间�
 | 领取免费游戏和许可 | [Free Packages](zh-CN-Free-Packages) |
 | 使用卡牌、愿望单、密钥、存档、磁盘空间 … | [附加工具](zh-CN-Extra-Tools) |
 | 用手机控制电脑 | [手机遥控](zh-CN-Phone-Remote) |
+| 从 AI 应用（Claude、ChatGPT …）询问或控制程序 | [AI 助手（MCP）](zh-CN-AI-Assistants) |
 | 查某一个设置 | [设置参考](zh-CN-Settings-Reference) |
 | 了解程序会写哪些文件 | [数据与隐私](zh-CN-Data-and-Privacy) |
 | 解决问题 | [常见问题与故障排除](zh-CN-FAQ) |

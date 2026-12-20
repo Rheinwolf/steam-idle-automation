@@ -1,0 +1,57 @@
+# Asystenci AI (MCP) 🤖
+
+Zapytaj AI zamiast przeklikiwać listy: *„Jak daleko jest moja biblioteka?”*, *„Które 10 gier jest prawie gotowych?”*, *„Dlaczego Free Packages ma przerwę?”*, *„Jak działa cel cenowy?”* – a jeśli pozwolisz, *„Zatrzymaj czas gry”*.
+
+Program mówi **MCP** (Model Context Protocol) – otwartym standardem, który rozumieją Claude, ChatGPT/Codex, Gemini CLI, Cursor, VS Code, Windsurf, LM Studio i wiele innych. Jeden interfejs dla każdej AI – żadna nie potrzebuje własnego.
+
+Pomyśl o MCP jak o uniwersalnym gniazdku: program jest gniazdkiem, każda aplikacja AI przynosi tę samą wtyczkę.
+
+> Wersja Python (od 3.5.3). Wersja Flutter pojawi się później.
+
+## Włączanie (2 kliknięcia)
+
+1. *Ustawienia → Asystenci AI (MCP) → Zezwól asystentom AI.*
+2. Kliknij **Połącz Claude Desktop** – albo **Inne aplikacje AI…**, wybierz aplikację i skopiuj pokazany tekst.
+3. Całkowicie zamknij aplikację AI i uruchom ją ponownie. Zapytaj: *„Jak daleko jest Steam Idle Automation?”*
+
+Zostaw program włączony: AI rozmawia z nim, dopóki działa. Gdy jest zamknięty, AI dostaje jasną odpowiedź „uruchom program”.
+
+## Która aplikacja, który sposób?
+
+| Aplikacja AI | Jak | Gdzie |
+|---|---|---|
+| Claude Desktop | przycisk *Połącz Claude Desktop* | wpisywane za ciebie |
+| Claude Code | jedna linia w terminalu (`claude mcp add …`) | *Inne aplikacje AI…* |
+| Cursor · Windsurf · LM Studio · Gemini CLI | wklej JSON do ich `mcp.json`/`settings.json` | *Inne aplikacje AI…* |
+| VS Code (Copilot) | `.vscode/mcp.json` | *Inne aplikacje AI…* |
+| OpenAI Codex CLI | `~/.codex/config.toml` | *Inne aplikacje AI…* |
+| aplikacje przyjmujące tylko URL | `http://127.0.0.1:8766/mcp` + header `Authorization: Bearer <key>` | *Inne aplikacje AI…* |
+
+Strony w chmurze (chatgpt.com, gemini.google.com) nie dosięgną twojego komputera bezpośrednio. Użyj aplikacji desktopowych lub wiersza poleceń powyżej.
+
+## Co potrafi AI
+
+**Zawsze (tylko odczyt):** stan wszystkich trzech trybów z pozostałym czasem · przeszukiwanie dużych list (tysiące gier) wg nazwy, stanu, postępu, godzin lub otwartych osiągnięć · statystyki listy · znalezienie gry wszędzie · dziennik (sekrety odfiltrowane) · zdarzenia (przebieg zakończony, cel osiągnięty, dodane pakiety) · ta instrukcja w 17 językach.
+
+**Tylko z *Zezwól na sterowanie*:** start/stop Czasu gry, Osiągnięć i Free Packages · ponowne wczytanie biblioteki · gry jednocześnie · start/stop jednej gry. Osiągnięcia wymagają dodatkowo twojego *tak* na czacie: AI musi najpierw zapytać.
+
+## Bezpieczeństwo
+
+- **Domyślnie wyłączone.** Sterowanie to drugi, osobny przełącznik (pyta raz).
+- Nasłuchuje **tylko na 127.0.0.1** – nic w twojej sieci ani w internecie go nie dosięgnie.
+- Wymaga **własnego klucza** (nie kodu telefonu). 10 złych kluczy blokuje na minutę. *Nowy klucz* odcina aplikacje używające URL; połączone przez `--mcp` same odczytują klucz.
+- Nigdy nie wydaje klucza Steam Web API, ciasteczek logowania, kodu telefonu ani jego sekretu. Linie dziennika są filtrowane.
+- Strony WWW nie mogą go nadużyć (żądania z obcych źródeł są odrzucane).
+
+## Dla ciekawskich
+
+| | |
+|---|---|
+| Endpoint | `POST http://127.0.0.1:8766/mcp` (Streamable HTTP, JSON) |
+| stdio | `SteamIdleAutomation.exe --mcp` (`python -m steam_idle.mcp_stdio`) |
+| Tools | `get_status`, `search_games`, `find_game`, `library_stats`, `get_log`, `get_events`, `get_help` · `start_mode`, `stop_mode`, `reload_library`, `set_playtime_slots`, `toggle_game` |
+| Resources | `sia://status`, `sia://help/<lang>/<page>` |
+| Prompts | `status_report`, `what_next` |
+| Claude skill | `integrations/claude-skill/` |
+
+Szczegóły dla programistów: [docs/MCP.md](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/MCP.md).

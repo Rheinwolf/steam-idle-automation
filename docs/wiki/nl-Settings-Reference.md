@@ -82,6 +82,14 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `remote_tls` | aan | versleuteling |
 | `remote_cert_renew` / `remote_cert_every` / `remote_cert_unit` | `start` / 30 / `days` | certificaat vernieuwen |
 
+## AI-assistenten (MCP)
+| Sleutel | Standaard | Betekenis |
+|---|---|---|
+| `ai_enabled` | uit | AI-assistenten aan/uit |
+| `ai_control` | uit | besturen toestaan (uit = alleen lezen) |
+| `ai_port` | 8766 | poort (alleen 127.0.0.1) |
+| `ai_key` | – | sleutel van de koppeling |
+
 ## Logboek
 | Sleutel | Standaard | Betekenis |
 |---|---|---|

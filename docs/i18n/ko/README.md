@@ -85,6 +85,24 @@ Steam Idle Automation은 따로 또는 나란히 설치·사용·업데이트할
 - **iPhone:** `SteamIdleAutomation-vX.Y.Z-iOS-unsigned.ipa`를 내려받아 [Sideloadly](https://sideloadly.io/)와 본인 Apple ID(무료)로 설치하세요. Apple은 이런 앱을 7일 동안 실행하도록 허용하며, Sideloadly가 PC에서 실행 중이면 자동으로 갱신합니다.
 - **페어링:** PC에서 *설정 → 휴대폰 리모컨*을 켜고, 앱에서 *PC 추가 → QR 코드 스캔*을 누르세요.
 
+## 🤖 AI 어시스턴트 (MCP) (3.5.3 신규)
+
+목록을 클릭하며 다니는 대신 AI에게 물어보세요: *“내 라이브러리는 얼마나 진행됐어?”*, *“거의 끝난 게임 10개는?”*, *“Free Packages가 왜 일시 정지됐어?”*, *“가격 목표는 어떻게 작동해?”* – 허용하면 *“플레이 시간 멈춰”*도 됩니다.
+
+이 프로그램은 **MCP**(Model Context Protocol)를 사용합니다. Claude, ChatGPT/Codex, Gemini CLI, Cursor, VS Code, Windsurf, LM Studio 등 많은 앱이 이해하는 개방형 표준입니다. 모든 AI에 인터페이스 하나 – 따로 만들 필요가 없습니다.
+
+1. *설정 → AI 어시스턴트(MCP) → AI 어시스턴트 허용.*
+2. **Claude Desktop 연결**을 클릭하거나 **다른 AI 앱…**에서 앱을 골라 표시된 텍스트를 복사하세요.
+3. AI 앱을 완전히 종료한 뒤 다시 시작하세요. 이렇게 물어보세요: *“Steam Idle Automation 진행 상황은?”*
+
+- **항상 (읽기 전용):** 세 모드의 상태와 남은 시간 · 큰 목록(수천 개 게임)을 이름·상태·진행률·시간·남은 도전 과제로 검색 · 목록 통계 · 모든 목록에서 게임 찾기 · 로그(비밀 정보 제거) · 이벤트(실행 완료, 목표 도달, 패키지 추가) · 17개 언어로 된 이 설명서.
+- **「제어 허용」 시에만:** 플레이 시간·도전 과제·Free Packages 시작/중지 · 라이브러리 다시 불러오기 · 동시 게임 수 · 게임 하나 시작/중지. 도전 과제는 채팅에서 당신의 *예*가 추가로 필요합니다: AI가 먼저 물어봐야 합니다.
+- **기본값은 꺼짐.** 제어는 별도의 두 번째 스위치입니다(한 번 확인).
+- **127.0.0.1에서만** 대기 – 네트워크나 인터넷에서는 접근할 수 없습니다.
+- Steam Web API 키, 로그인 쿠키, 휴대폰 코드나 그 비밀 값은 절대 넘기지 않습니다. 로그 줄은 필터링됩니다.
+- 📖 [Wiki: AI 어시스턴트 (MCP)](https://github.com/Rheinwolf/steam-idle-automation/wiki/ko-AI-Assistants) · [docs/MCP.md](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/MCP.md) · [Claude Skill](https://github.com/Rheinwolf/steam-idle-automation/tree/main/integrations/claude-skill)
+
+
 ## 로드맵
 
 | 버전 | 내용 | 상태 |

@@ -4,6 +4,16 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [3.5.3] – 2026-12-20
+
+### Added – AI assistants (MCP)
+- **AI assistants (MCP):** The program speaks **MCP** (Model Context Protocol), the open standard that Claude, ChatGPT/Codex, Gemini CLI, Cursor, VS Code, Windsurf, LM Studio and many more understand. One interface for every AI – none of them needs its own.
+- *Settings → AI assistants (MCP) → Allow AI assistants.* Click **Connect Claude Desktop** – or **Other AI apps…**, pick your app and copy the text it shows.
+- **Always (read-only):** status of all three modes with time left · search the big lists (thousands of games) by name, state, progress, hours or open achievements · statistics of a list · find one game everywhere · the log (secrets filtered) · events (run finished, target reached, packages added) · this manual in 17 languages.
+- **Only with *Allow control*:** start/stop Playtime, Achievements and Free Packages · reload the library · games at once · start/stop one game. Achievements additionally need a *yes* from you in the chat: the AI must ask first.
+- 🔒 Listens on **127.0.0.1 only** – nothing on your network or the internet can reach it. Needs its **own key** (not the phone code). 10 wrong keys lock it for a minute. Never hands out the Steam Web API key, login cookies, the phone code or its secret. Log lines are filtered.
+- **Tests:** +34 (`tests/test_mcp.py`).
+
 ## [3.5.2] – 2026-12-20
 
 ### Added – Achievement count like the Steam profile

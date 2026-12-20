@@ -4,6 +4,16 @@
 
 Ambos programas comparten un mismo número de versión y se publican juntos. Una versión que falta aquí no contiene cambios en este programa.
 
+## [3.5.3] – 2026-12-20
+
+### Añadido – Asistentes de IA (MCP)
+- **Asistentes de IA (MCP):** El programa habla **MCP** (Model Context Protocol), el estándar abierto que entienden Claude, ChatGPT/Codex, Gemini CLI, Cursor, VS Code, Windsurf, LM Studio y muchos más. Una sola interfaz para todas las IA – ninguna necesita la suya propia.
+- *Ajustes → Asistentes de IA (MCP) → Permitir asistentes de IA.* Pulsa **Conectar Claude Desktop** – o **Otras apps de IA…**, elige tu app y copia el texto que aparece.
+- **Siempre (solo lectura):** estado de los tres modos con tiempo restante · buscar en las listas grandes (miles de juegos) por nombre, estado, progreso, horas o logros pendientes · estadísticas de una lista · encontrar un juego en todas partes · el registro (secretos filtrados) · eventos (ciclo terminado, objetivo alcanzado, paquetes añadidos) · este manual en 17 idiomas.
+- **Solo con *Permitir control*:** iniciar/detener Tiempo de juego, Logros y Free Packages · recargar la biblioteca · juegos a la vez · iniciar/detener un juego. Los logros necesitan además tu *sí* en el chat: la IA debe preguntar antes.
+- 🔒 Escucha **solo en 127.0.0.1** – nada de tu red ni de Internet puede alcanzarlo. Necesita su **propia clave** (no el código del móvil). 10 claves erróneas lo bloquean un minuto. *Nueva clave* desconecta las apps que usan la URL; las conectadas con `--mcp` leen la clave solas. Nunca entrega la clave de la Steam Web API, las cookies de sesión, el código del móvil ni su secreto. Las líneas del registro se filtran.
+- **Tests:** +34 (`tests/test_mcp.py`).
+
 ## [3.5.2] – 2026-12-20
 
 ### Añadido – Recuento de logros como el perfil de Steam
