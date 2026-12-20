@@ -206,10 +206,10 @@ TEXTS = {
             "Steam lifts that limit automatically once a game has enough sales and real players, so cheap games with "
             "many achievements are often left out.\n\n"
             "HOW THE APP FINDS OUT\n"
-            "1. More than 100 achievements: counts (limited games may not have more).\n"
-            "2. Steam Trading Cards: counts (cards need full profile features).\n"
-            "3. Otherwise the app reads the store page, one page every 2 seconds, so Steam never blocks it.\n"
-            "The answers are kept in profile_features_cache.json: \"counts\" for 60 days, \"not counted\" for 7 days.\n\n"
+            "The app reads every game's store page, one page every 2 seconds, so Steam never blocks it. "
+            "There is no shortcut: older games keep their thousands of achievements and their trading cards and can "
+            "still be limited (\"18+\" has 5,000 achievements, \"Deuterium Wars\" has cards – neither counts).\n"
+            "The answers are kept in profile_features_cache.json: \"counts\" for 60 days, \"not counted\" for 7 days, \"no store page\" for 14 days. Settings → Extras shows how far the check is and can start it over.\n\n"
             "WHY IT CAN STILL DIFFER A LITTLE\n"
             "• Games without a store page any more (removed, region-locked) cannot be checked. The app counts them.\n"
             "• Steam stores the profile number and updates it with a delay. Unlocking one new achievement often makes "
@@ -221,6 +221,16 @@ TEXTS = {
         ),
         "ach_count_scan_start": "Steam profile count: checking {n} games on the Steam store (once, then remembered) …",
         "ach_count_scan_done": "Steam profile count: done – {limited} of {total} games with achievements are not counted by Steam (\"Steam is learning about this game\").",
+        "ach_scan_status_off": "Steam-profile check: off (switch on \"Like the Steam profile\" above).",
+        "ach_scan_status_wait": "Steam-profile check: waits for the library and its achievement numbers.",
+        "ach_scan_status_running": "Steam-profile check: {done} of {total} games checked – running, at most about {minutes} min left.",
+        "ach_scan_status_partial": "Steam-profile check: {done} of {total} games checked – the rest is checked on the next library load.",
+        "ach_scan_status_done": "Steam-profile check: all {total} games with achievements checked – {full} count, {limited} not counted by Steam, {unknown} without store page (counted).",
+        "ach_scan_restart_btn": "Start check over …",
+        "ach_scan_hint": "What this check does: Steam has no list of the games it leaves out of the profile count, so the app asks the Steam store game by game – politely slowly, one store page every 2 seconds, so Steam never blocks it. That is why the profile number starts as an estimate and gets more exact with every checked game, like an election projection that turns into the final result. The answers are remembered in profile_features_cache.json (\"counts\" 60 days, \"not counted\" 7 days, \"no store page\" 14 days), so the next start is exact at once and only new or expired games are checked. \"Start check over\" deletes that file completely and checks every game again – useful if the number looks wrong, the check stopped with errors or Steam changed many games.",
+        "ach_scan_restart_title": "Start the Steam-profile check over?",
+        "ach_scan_restart_confirm": "This deletes profile_features_cache.json completely – every remembered answer is gone.\n\nAfterwards the app checks all games with achievements again, one store page every 2 seconds. With a big library that can take an hour or more. Until then the \"Steam profile\" number is an estimate again.\n\nStart over?",
+        "ach_scan_restart_log": "Steam-profile check: cache deleted, checking every game again …",
         "ach_progress_loading": "Loading achievement progress …",
         "ach_progress_loaded": "Achievement progress loaded: {done} done, {open} with open achievements ({total} games with achievements).",
         "ach_list_title": "Games with open achievements",
@@ -1371,10 +1381,10 @@ TEXTS = {
             "sobald ein Spiel genug Verkäufe und echte Spieler hat. Billigspiele mit vielen Achievements fallen "
             "deshalb oft raus.\n\n"
             "SO FINDET DIE APP ES HERAUS\n"
-            "1. Mehr als 100 Achievements: zählt (gesperrte Spiele dürfen nicht mehr haben).\n"
-            "2. Steam-Sammelkarten: zählt (Karten gibt es nur mit vollen Profil-Funktionen).\n"
-            "3. Sonst liest die App die Store-Seite, eine Seite alle 2 Sekunden, damit Steam nicht blockt.\n"
-            "Die Antworten stehen in profile_features_cache.json: „zählt“ 60 Tage, „zählt nicht“ 7 Tage.\n\n"
+            "Die App liest die Store-Seite jedes Spiels, eine Seite alle 2 Sekunden, damit Steam nicht blockt. "
+            "Abkürzungen gibt es nicht: Ältere Spiele behalten ihre tausenden Achievements und ihre Sammelkarten und "
+            "können trotzdem gesperrt sein („18+“ hat 5.000 Achievements, „Deuterium Wars“ hat Karten – beide zählen nicht).\n"
+            "Die Antworten stehen in profile_features_cache.json: „zählt“ 60 Tage, „zählt nicht“ 7 Tage, „keine Store-Seite“ 14 Tage. Unter Einstellungen → Extras siehst du, wie weit die Prüfung ist, und kannst sie neu starten.\n\n"
             "WARUM ES TROTZDEM LEICHT ABWEICHEN KANN\n"
             "• Spiele ohne Store-Seite (entfernt, in Deutschland gesperrt) lassen sich nicht prüfen. Die App zählt sie mit.\n"
             "• Steam speichert die Profil-Zahl und aktualisiert sie verzögert. Ein neues Achievement löst oft eine "
@@ -1386,6 +1396,16 @@ TEXTS = {
         ),
         "ach_count_scan_start": "Steam-Profil-Zählung: prüfe {n} Spiele im Steam-Store (einmalig, danach gemerkt) …",
         "ach_count_scan_done": "Steam-Profil-Zählung: fertig – {limited} von {total} Spielen mit Achievements zählt Steam nicht („Steam is learning about this game“).",
+        "ach_scan_status_off": "Steam-Profil-Prüfung: aus (oben „Wie das Steam-Profil“ einschalten).",
+        "ach_scan_status_wait": "Steam-Profil-Prüfung: wartet auf die Bibliothek und ihre Achievement-Zahlen.",
+        "ach_scan_status_running": "Steam-Profil-Prüfung: {done} von {total} Spielen geprüft – läuft, höchstens noch etwa {minutes} Min.",
+        "ach_scan_status_partial": "Steam-Profil-Prüfung: {done} von {total} Spielen geprüft – der Rest folgt beim nächsten Laden der Bibliothek.",
+        "ach_scan_status_done": "Steam-Profil-Prüfung: alle {total} Spiele mit Achievements geprüft – {full} zählen, {limited} zählt Steam nicht, {unknown} ohne Store-Seite (werden mitgezählt).",
+        "ach_scan_restart_btn": "Prüfung neu starten …",
+        "ach_scan_hint": "Was diese Prüfung macht: Steam hat keine Liste der Spiele, die es fürs Profil nicht mitzählt. Deshalb fragt die App den Steam-Store Spiel für Spiel – höflich langsam, eine Store-Seite alle 2 Sekunden, damit Steam sie nicht blockt. Darum ist die Profil-Zahl am Anfang eine Schätzung und wird mit jedem geprüften Spiel genauer, wie eine Hochrechnung am Wahlabend, aus der das Endergebnis wird. Die Antworten merkt sich die App in profile_features_cache.json („zählt“ 60 Tage, „zählt nicht“ 7 Tage, „keine Store-Seite“ 14 Tage). Beim nächsten Start ist die Zahl deshalb sofort genau, geprüft werden nur neue oder abgelaufene Spiele. „Prüfung neu starten“ löscht diese Datei komplett und prüft alle Spiele noch einmal – sinnvoll, wenn die Zahl komisch aussieht, die Prüfung mit Fehlern abgebrochen ist oder Steam viele Spiele geändert hat.",
+        "ach_scan_restart_title": "Steam-Profil-Prüfung neu starten?",
+        "ach_scan_restart_confirm": "Damit wird profile_features_cache.json komplett gelöscht – alle gemerkten Antworten sind weg.\n\nDanach prüft die App alle Spiele mit Achievements neu, eine Store-Seite alle 2 Sekunden. Bei einer großen Bibliothek kann das eine Stunde oder länger dauern. Bis dahin ist die Zahl „Steam-Profil“ wieder eine Schätzung.\n\nNeu starten?",
+        "ach_scan_restart_log": "Steam-Profil-Prüfung: Cache gelöscht, alle Spiele werden neu geprüft …",
         "ach_progress_loading": "Lade Achievement-Stand …",
         "ach_progress_loaded": "Achievement-Stand geladen: {done} fertig, {open} mit offenen Achievements ({total} Spiele mit Achievements).",
         "ach_list_title": "Spiele mit offenen Achievements",
