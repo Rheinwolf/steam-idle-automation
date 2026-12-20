@@ -20,6 +20,9 @@ Sim, o tempo só conta enquanto o programa roda. Pare e continue quando quiser �
 **Python ou Flutter?**
 Mesmas funções. Flutter é mais moderno (só Windows); Python roda também no macOS e Linux. As configurações são compartilhadas, dá para trocar.
 
+**Para onde foi o programa quando o fechei?**
+Com *Botão X da janela: continuar ao lado do relógio* ele continua o idle e fica como um pequeno ícone na área de notificação, no canto inferior direito da barra de tarefas (talvez atrás da seta ^). Clique para ver o resumo; o menu reabre a janela ou *Sair*. Altere em *Configurações → Extras*.
+
 **Encontrei um bug / um problema de segurança.**
 Bugs: abra uma [issue](https://github.com/Rheinwolf/steam-idle-automation/issues/new/choose). Problemas de segurança: relate em particular, veja a [política de segurança](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/i18n/pt-BR/SECURITY.md).
 

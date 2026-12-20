@@ -17,6 +17,9 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `autostart_resume` | sì | dopo un riavvio, riprendi le modalità in corso |
 | `autostart_minimized` | sì | avvia ridotto a icona all'avvio con il PC |
 | `autostart_delay` | 60 | secondi di attesa dopo l'accesso prima di riprendere (0–900); attende anche Steam |
+| `close_action` | chiedi | cosa fa la X della finestra: `ask` (chiedi), `tray` (continua accanto all'orologio) o `quit` (esci) |
+| `minimize_to_tray` | off | anche il pulsante Riduci nasconde la finestra accanto all'orologio |
+| `remember_window` | on | riapri sullo stesso monitor, nello stesso punto e della stessa dimensione, ingrandita/a schermo intero come l'ultima volta |
 | `test_appid` | 480 | gioco del pulsante di prova |
 
 ## Libreria

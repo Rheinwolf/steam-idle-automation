@@ -17,6 +17,9 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `autostart_resume` | aan | na een herstart de modi hervatten die liepen |
 | `autostart_minimized` | aan | geminimaliseerd starten bij starten met de pc |
 | `autostart_delay` | 60 | seconden wachten na aanmelden vóór het hervatten (0–900); wacht ook op Steam |
+| `close_action` | vragen | wat de X van het venster doet: `ask` (vragen), `tray` (naast de klok doorlopen) of `quit` (afsluiten) |
+| `minimize_to_tray` | uit | de minimaliseerknop verbergt het venster ook naast de klok |
+| `remember_window` | aan | op dezelfde monitor, plek en grootte openen, gemaximaliseerd/volledig scherm zoals de vorige keer |
 | `test_appid` | 480 | game voor de testknop |
 
 ## Bibliotheek

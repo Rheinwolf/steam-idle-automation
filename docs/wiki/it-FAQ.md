@@ -20,6 +20,9 @@ Sì, le ore contano solo mentre il programma è in esecuzione. Fermati e riprend
 **Python o Flutter?**
 Stesse funzioni. Flutter è più moderno (solo Windows); Python gira anche su macOS e Linux. Le impostazioni sono condivise, puoi cambiare.
 
+**Dov'è finito il programma quando l'ho chiuso?**
+Con *Pulsante X della finestra: continua accanto all'orologio* continua a fare idle e resta come piccola icona nell'area di notifica in basso a destra della barra delle applicazioni (forse dietro la freccia ^). Cliccala per la panoramica; il menu riapre la finestra o *Esci*. Si cambia in *Impostazioni → Extra*.
+
 **Ho trovato un bug / un problema di sicurezza.**
 Bug: apri una [issue](https://github.com/Rheinwolf/steam-idle-automation/issues/new/choose). Problemi di sicurezza: segnalali in privato, vedi la [politica di sicurezza](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/i18n/it/SECURITY.md).
 

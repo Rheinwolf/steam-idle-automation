@@ -20,6 +20,9 @@ Steam 每个账户最多同时 32 款。30 款给你留出余地。
 **Python 还是 Flutter？**
 功能相同。Flutter 看起来更现代（仅 Windows）；Python 还能在 macOS 和 Linux 上运行。设置是共享的，可以随意切换。
 
+**我关闭后程序去哪了？**
+选择 *窗口 X 按钮：在时钟旁继续运行* 时，它会继续挂机，并以小图标留在任务栏右下角的通知区域（可能在 ^ 箭头里）。点击查看概览；通过菜单重新打开窗口或 *退出*。在 *设置 → 附加* 中更改。
+
 **我发现了一个错误 / 安全问题。**
 错误：创建一个 [issue](https://github.com/Rheinwolf/steam-idle-automation/issues/new/choose)。安全问题请私下报告，见[安全策略](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/i18n/zh-CN/SECURITY.md)。
 

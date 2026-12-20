@@ -17,6 +17,9 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `autostart_resume` | activé | après un redémarrage, reprendre les modes en cours |
 | `autostart_minimized` | activé | démarrer réduit lors du démarrage avec le PC |
 | `autostart_delay` | 60 | secondes d'attente après la connexion avant de reprendre (0–900) ; attend aussi Steam |
+| `close_action` | demander | ce que fait le X de la fenêtre : `ask` (demander), `tray` (continuer près de l'horloge) ou `quit` (quitter) |
+| `minimize_to_tray` | désactivé | le bouton Réduire cache aussi la fenêtre près de l'horloge |
+| `remember_window` | activé | rouvrir sur le même écran, au même endroit et à la même taille, agrandie/plein écran comme la dernière fois |
 | `test_appid` | 480 | jeu du bouton de test |
 
 ## Bibliothèque

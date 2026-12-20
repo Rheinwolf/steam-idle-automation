@@ -20,6 +20,9 @@ Yes, playtime only counts while the program runs. Stop and continue any time –
 **Python or Flutter?**
 Same features. Flutter looks more modern (Windows only); Python also runs on macOS and Linux. Settings are shared, so you can switch.
 
+**Where did the program go when I closed it?**
+With *Window X button: Keep running next to the clock* it keeps idling and sits as a small icon in the notification area at the bottom right of the taskbar (maybe behind the ^ arrow). Click it for the overview, use the menu to open the window again or *Quit*. Change it under *Settings → Extras*.
+
 **I found a bug / a security problem.**
 Bugs: open an [issue](https://github.com/Rheinwolf/steam-idle-automation/issues/new/choose). Security problems: report them privately, see the [security policy](https://github.com/Rheinwolf/steam-idle-automation/blob/main/SECURITY.md).
 

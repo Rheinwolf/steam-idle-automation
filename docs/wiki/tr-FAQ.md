@@ -20,6 +20,9 @@ Evet, oyun süresi yalnızca program çalışırken sayılır. İstediğiniz zam
 **Python mı Flutter mı?**
 Aynı özellikler. Flutter daha modern görünür (yalnızca Windows); Python macOS ve Linux'ta da çalışır. Ayarlar paylaşılır, yani geçiş yapabilirsiniz.
 
+**Kapattığımda program nereye gitti?**
+*Pencere X düğmesi: saatin yanında çalışmaya devam* ile idle'a devam eder ve görev çubuğunun sağ altındaki bildirim alanında küçük bir simge olarak durur (belki ^ okunun arkasında). Genel bakış için tıklayın; menüden pencereyi yeniden açın veya *Çık*. *Ayarlar → Ekstralar* altında değiştirilir.
+
 **Bir hata / güvenlik sorunu buldum.**
 Hatalar: bir [issue](https://github.com/Rheinwolf/steam-idle-automation/issues/new/choose) aç. Güvenlik sorunlarını gizli olarak bildir, bkz. [güvenlik politikası](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/i18n/tr/SECURITY.md).
 

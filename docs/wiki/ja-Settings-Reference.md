@@ -17,6 +17,9 @@
 | `autostart_resume` | オン | 再起動後、動いていたモードを再開 |
 | `autostart_minimized` | オン | PC と一緒に起動したときは最小化して起動 |
 | `autostart_delay` | 60 | サインイン後、再開までの待ち時間（秒、0–900）。Steam の起動も待つ |
+| `close_action` | 確認する | ウィンドウの X の動作：`ask`（確認）、`tray`（時計の横で動作を続ける）、`quit`（終了） |
+| `minimize_to_tray` | オフ | 最小化ボタンでもウィンドウを時計の横に隠す |
+| `remember_window` | オン | 前回と同じモニター・位置・サイズ、最大化/全画面で開く |
 | `test_appid` | 480 | テストボタン用のゲーム |
 
 ## ライブラリ

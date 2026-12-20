@@ -20,6 +20,9 @@ Oui, le temps ne compte que pendant que le programme tourne. Arrêtez et reprene
 **Python ou Flutter ?**
 Mêmes fonctions. Flutter est plus moderne (Windows seulement) ; Python tourne aussi sur macOS et Linux. Les réglages sont partagés, vous pouvez changer.
 
+**Où est passé le programme quand je l'ai fermé ?**
+Avec *Bouton X de la fenêtre : continuer près de l'horloge*, il continue l'idle et reste sous forme de petite icône dans la zone de notification en bas à droite de la barre des tâches (peut-être derrière la flèche ^). Cliquez dessus pour l'aperçu ; le menu rouvre la fenêtre ou *Quitter*. À changer sous *Paramètres → Extras*.
+
 **J'ai trouvé un bug / un problème de sécurité.**
 Bugs : ouvre une [issue](https://github.com/Rheinwolf/steam-idle-automation/issues/new/choose). Problèmes de sécurité : signale-les en privé, voir la [politique de sécurité](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/i18n/fr/SECURITY.md).
 
