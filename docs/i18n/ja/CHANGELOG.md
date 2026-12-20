@@ -22,4 +22,3 @@ Steam Idle Automation は2つの独立したプログラムで構成され、そ
 - **Free Packages** は本編と有料/無料の判定をまずカタログから読み、まだ所有していないカタログ上の無料候補（パッケージ付き 0 €、free to play）をリストに追加します。
 - **カタログ統計 …:** 新しいウィンドウに、Steam にある種類ごとのアプリ数、現在無料・free to play・無料配布（100 % オフ）・割引中の数、実績とカードがある数、そのうち所有している数、プロフィール確認の進み具合を表示します。
 - **実績の可能性:** 実績タブに、すべての free package を引き換えてその中の実績をすべて解除した場合に得られる実績数も表示します（*可能性 …*: あなたの実績、まだ所有していない free package、その実績、合計、残り、実績が多い free package）。所有済みのアプリは 1 回だけ数えます。
-- **テスト:** Python +6（`tests/test_catalog.py`、`tests/test_ach_potential.py`）、Flutter +2（`test/catalog_test.dart`、`test/ach_potential_test.dart`）

@@ -11,6 +11,7 @@ Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGEL
 ## [3.6.3] – 2026-12-20
 
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
+- **Tests:** +2 (`test/catalog_test.dart`, `test/ach_potential_test.dart`)
 
 ## [3.6.2] – 2026-12-20
 

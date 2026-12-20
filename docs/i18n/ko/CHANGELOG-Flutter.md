@@ -11,6 +11,7 @@
 ## [3.6.3] – 2026-12-20
 
 개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+- **테스트:** +2 (`test/catalog_test.dart`, `test/ach_potential_test.dart`)
 
 ## [3.6.2] – 2026-12-20
 

@@ -11,6 +11,7 @@ Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 ## [3.6.3] – 2026-12-20
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+- **Testy:** +2 (`test/catalog_test.dart`, `test/ach_potential_test.dart`)
 
 ## [3.6.2] – 2026-12-20
 

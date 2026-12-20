@@ -7,10 +7,12 @@ Entrambi i programmi condividono lo stesso numero di versione e vengono pubblica
 ## [3.6.4] – 2026-12-20
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+- **Test:** +3 (`tests/test_changelog_shared.py`)
 
 ## [3.6.3] – 2026-12-20
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+- **Test:** +6 (`tests/test_catalog.py`, `tests/test_ach_potential.py`)
 
 ## [3.6.2] – 2026-12-20
 

@@ -22,4 +22,3 @@ Steam Idle Automation 由两个独立程序组成，每个程序都有自己的�
 - **Free Packages** 先从目录读取本体游戏和付费/免费判断，并把目录中你尚未拥有的免费候选（带礼包的 0 €、免费开玩）加入列表。
 - **目录统计 …：** 新窗口显示 Steam 上每种类型各有多少应用，目前有多少免费、免费开玩、赠送（100 % 折扣）或打折，多少有成就和卡牌，其中你拥有多少，以及个人资料检查进行到哪里。
 - **成就潜力：** 成就标签页现在还会显示：如果领取所有 free package 并解锁其中每个成就，你一共能有多少成就（*潜力 …*：你的成就、尚未拥有的 free package、它们的成就、总数、尚未解锁的数量以及成就最多的 free package）。已拥有的应用只计算一次。
-- **测试：** Python +6（`tests/test_catalog.py`、`tests/test_ach_potential.py`），Flutter +2（`test/catalog_test.dart`、`test/ach_potential_test.dart`）

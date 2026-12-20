@@ -7,10 +7,12 @@ Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. We
 ## [3.6.4] – 2026-12-20
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+- **Testy:** +3 (`tests/test_changelog_shared.py`)
 
 ## [3.6.3] – 2026-12-20
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+- **Testy:** +6 (`tests/test_catalog.py`, `tests/test_ach_potential.py`)
 
 ## [3.6.2] – 2026-12-20
 

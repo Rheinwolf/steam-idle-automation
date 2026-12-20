@@ -7,10 +7,12 @@
 ## [3.6.4] – 2026-12-20
 
 個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。
+- **テスト:** +3 (`tests/test_changelog_shared.py`)
 
 ## [3.6.3] – 2026-12-20
 
 個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。
+- **テスト:** +6 (`tests/test_catalog.py`, `tests/test_ach_potential.py`)
 
 ## [3.6.2] – 2026-12-20
 

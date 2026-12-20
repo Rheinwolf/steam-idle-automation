@@ -7,10 +7,12 @@ Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Releas
 ## [3.6.4] – 2026-12-20
 
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
+- **Tests:** +3 (`tests/test_changelog_shared.py`)
 
 ## [3.6.3] – 2026-12-20
 
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
+- **Tests:** +6 (`tests/test_catalog.py`, `tests/test_ach_potential.py`)
 
 ## [3.6.2] – 2026-12-20
 

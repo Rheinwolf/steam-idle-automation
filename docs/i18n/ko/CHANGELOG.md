@@ -22,4 +22,3 @@ Steam Idle Automation은 두 개의 독립 프로그램으로 구성되며, 각�
 - **Free Packages** 는 본편과 유료/무료 확인을 먼저 카탈로그에서 읽고, 아직 보유하지 않은 카탈로그의 무료 후보(패키지가 있는 0 €, free to play)를 목록에 추가합니다.
 - **카탈로그 통계 …:** 새 창에서 Steam에 종류별로 앱이 몇 개인지, 지금 무료·free to play·무료 배포(100 % 할인)·할인 중인 앱이 몇 개인지, 도전 과제와 카드가 있는 앱, 그중 내가 가진 앱 수, 프로필 확인 진행 상황을 보여 줍니다.
 - **도전 과제 잠재력:** 도전 과제 탭에 모든 free package를 받고 그 안의 도전 과제를 전부 달성하면 몇 개가 되는지도 표시합니다(*잠재력 …*: 내 도전 과제, 아직 없는 free package, 그 도전 과제 수, 합계, 남은 수, 도전 과제가 가장 많은 free package). 이미 가진 앱은 한 번만 셉니다.
-- **테스트:** Python +6(`tests/test_catalog.py`, `tests/test_ach_potential.py`), Flutter +2(`test/catalog_test.dart`, `test/ach_potential_test.dart`)

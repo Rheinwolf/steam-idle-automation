@@ -11,6 +11,7 @@ Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
 ## [3.6.3] – 2026-12-20
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+- **Test:** +2 (`test/catalog_test.dart`, `test/ach_potential_test.dart`)
 
 ## [3.6.2] – 2026-12-20
 

@@ -7,10 +7,12 @@ Both programs share one version number and come in the same release. A version t
 ## [3.6.4] – 2026-12-20
 
 No individual changes – see the [shared change log](CHANGELOG.md).
+- **Tests:** +3 (`tests/test_changelog_shared.py`)
 
 ## [3.6.3] – 2026-12-20
 
 No individual changes – see the [shared change log](CHANGELOG.md).
+- **Tests:** +6 (`tests/test_catalog.py`, `tests/test_ach_potential.py`)
 
 ## [3.6.2] – 2026-12-20
 
