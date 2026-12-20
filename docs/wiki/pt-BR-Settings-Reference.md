@@ -82,6 +82,14 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `remote_tls` | sim | criptografia |
 | `remote_cert_renew` / `remote_cert_every` / `remote_cert_unit` | `start` / 30 / `days` | renovação do certificado |
 
+## Assistentes de IA (MCP)
+| Chave | Padrão | Significado |
+|---|---|---|
+| `ai_enabled` | não | assistentes de IA sim/não |
+| `ai_control` | não | permitir controle (não = somente leitura) |
+| `ai_port` | 8766 | porta (só 127.0.0.1) |
+| `ai_key` | – | chave da interface |
+
 ## Registro
 | Chave | Padrão | Significado |
 |---|---|---|

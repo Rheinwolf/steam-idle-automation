@@ -82,6 +82,14 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `remote_tls` | sì | cifratura |
 | `remote_cert_renew` / `remote_cert_every` / `remote_cert_unit` | `start` / 30 / `days` | rinnovo del certificato |
 
+## Assistenti IA (MCP)
+| Chiave | Predefinito | Significato |
+|---|---|---|
+| `ai_enabled` | no | assistenti IA sì/no |
+| `ai_control` | no | consenti controllo (no = sola lettura) |
+| `ai_port` | 8766 | porta (solo 127.0.0.1) |
+| `ai_key` | – | chiave dell'interfaccia |
+
 ## Registro
 | Chiave | Predefinito | Significato |
 |---|---|---|

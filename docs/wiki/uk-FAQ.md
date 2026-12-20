@@ -23,6 +23,9 @@ Steam дозволяє 32 одночасно на акаунт. 30 залиша�
 **Я знайшов помилку / проблему безпеки.**
 Помилки: відкрийте [issue](https://github.com/Rheinwolf/steam-idle-automation/issues/new/choose). Про проблеми безпеки повідомляйте закрито, див. [політику безпеки](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/i18n/uk/SECURITY.md).
 
+**Чи можу я запитати стан у Claude, ChatGPT чи іншого ШІ?**
+Так: *Налаштування → ШІ-асистенти (MCP)*, див. [ШІ-асистенти](uk-AI-Assistants).
+
 ## Проблеми
 
 | Проблема | Рішення |

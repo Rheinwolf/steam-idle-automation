@@ -23,6 +23,9 @@ Same features. Flutter looks more modern (Windows only); Python also runs on mac
 **I found a bug / a security problem.**
 Bugs: open an [issue](https://github.com/Rheinwolf/steam-idle-automation/issues/new/choose). Security problems: report them privately, see the [security policy](https://github.com/Rheinwolf/steam-idle-automation/blob/main/SECURITY.md).
 
+**Can I ask Claude, ChatGPT or another AI about the progress?**
+Yes: *Settings → AI assistants (MCP)*, see [AI assistants](AI-Assistants).
+
 ## Problems
 
 | Problem | Solution |

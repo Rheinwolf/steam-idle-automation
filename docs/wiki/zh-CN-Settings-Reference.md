@@ -82,6 +82,14 @@
 | `remote_tls` | 开 | 加密 |
 | `remote_cert_renew` / `remote_cert_every` / `remote_cert_unit` | `start` / 30 / `days` | 证书更新 |
 
+## AI 助手（MCP）
+| 键 | 默认值 | 含义 |
+|---|---|---|
+| `ai_enabled` | 关 | AI 助手 开/关 |
+| `ai_control` | 关 | 允许控制（关 = 只读） |
+| `ai_port` | 8766 | 端口（仅 127.0.0.1） |
+| `ai_key` | – | 接口密钥 |
+
 ## 日志
 | 键 | 默认值 | 含义 |
 |---|---|---|

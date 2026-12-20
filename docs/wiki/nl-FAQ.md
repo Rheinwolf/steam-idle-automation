@@ -23,6 +23,9 @@ Dezelfde functies. Flutter ziet er moderner uit (alleen Windows); Python draait 
 **Ik heb een fout / beveiligingsprobleem gevonden.**
 Fouten: open een [issue](https://github.com/Rheinwolf/steam-idle-automation/issues/new/choose). Beveiligingsproblemen: meld ze vertrouwelijk, zie het [beveiligingsbeleid](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/i18n/nl/SECURITY.md).
 
+**Kan ik Claude, ChatGPT of een andere AI naar de stand vragen?**
+Ja: *Instellingen → AI-assistenten (MCP)*, zie [AI-assistenten](nl-AI-Assistants).
+
 ## Problemen
 
 | Probleem | Oplossing |

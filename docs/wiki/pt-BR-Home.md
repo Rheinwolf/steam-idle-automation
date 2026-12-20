@@ -17,6 +17,7 @@ Pense num substituto educado: ele ocupa o lugar do jogo para o relógio continua
 | resgatar jogos e licenças grátis | [Free Packages](pt-BR-Free-Packages) |
 | usar cartas, lista de desejos, chaves, saves, espaço em disco … | [Ferramentas extras](pt-BR-Extra-Tools) |
 | controlar o PC pelo celular | [Controle pelo celular](pt-BR-Phone-Remote) |
+| perguntar ou controlar o programa a partir de um app de IA (Claude, ChatGPT …) | [Assistentes de IA (MCP)](pt-BR-AI-Assistants) |
 | consultar uma configuração | [Referência de configurações](pt-BR-Settings-Reference) |
 | saber quais arquivos o programa grava | [Dados e privacidade](pt-BR-Data-and-Privacy) |
 | resolver um problema | [FAQ e solução de problemas](pt-BR-FAQ) |

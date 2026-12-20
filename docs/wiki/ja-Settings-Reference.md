@@ -82,6 +82,14 @@
 | `remote_tls` | オン | 暗号化 |
 | `remote_cert_renew` / `remote_cert_every` / `remote_cert_unit` | `start` / 30 / `days` | 証明書の更新 |
 
+## AIアシスタント（MCP）
+| キー | 初期値 | 意味 |
+|---|---|---|
+| `ai_enabled` | オフ | AIアシスタントのオン/オフ |
+| `ai_control` | オフ | 操作を許可（オフ＝読み取りのみ） |
+| `ai_port` | 8766 | ポート（127.0.0.1のみ） |
+| `ai_key` | – | インターフェースのキー |
+
 ## ログ
 | キー | 初期値 | 意味 |
 |---|---|---|

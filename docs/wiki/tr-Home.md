@@ -17,6 +17,7 @@ Kibar bir dublör gibi düşünün: saat işlesin diye oyunun koltuğunda oturur
 | ücretsiz oyun ve lisans almak | [Free Packages](tr-Free-Packages) |
 | kartlar, istek listesi, anahtarlar, kayıtlar, disk alanı … kullanmak | [Ek araçlar](tr-Extra-Tools) |
 | PC'yi telefondan kontrol etmek | [Telefon kumandası](tr-Phone-Remote) |
+| programı bir yapay zekâ uygulamasından sorgulamak veya yönetmek (Claude, ChatGPT …) | [Yapay zekâ asistanları (MCP)](tr-AI-Assistants) |
 | tek bir ayara bakmak | [Ayarlar başvurusu](tr-Settings-Reference) |
 | programın hangi dosyaları yazdığını öğrenmek | [Veri ve gizlilik](tr-Data-and-Privacy) |
 | bir sorunu çözmek | [SSS ve sorun giderme](tr-FAQ) |

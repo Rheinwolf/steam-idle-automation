@@ -23,6 +23,9 @@ Aynı özellikler. Flutter daha modern görünür (yalnızca Windows); Python ma
 **Bir hata / güvenlik sorunu buldum.**
 Hatalar: bir [issue](https://github.com/Rheinwolf/steam-idle-automation/issues/new/choose) aç. Güvenlik sorunlarını gizli olarak bildir, bkz. [güvenlik politikası](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/i18n/tr/SECURITY.md).
 
+**Durumu Claude'a, ChatGPT'ye veya başka bir yapay zekâya sorabilir miyim?**
+Evet: *Ayarlar → Yapay zekâ asistanları (MCP)*, bkz. [Yapay zekâ asistanları](tr-AI-Assistants).
+
 ## Sorunlar
 
 | Sorun | Çözüm |

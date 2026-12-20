@@ -82,6 +82,14 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `remote_tls` | an | Verschlüsselung |
 | `remote_cert_renew` / `remote_cert_every` / `remote_cert_unit` | `start` / 30 / `days` | Zertifikat erneuern |
 
+## KI-Assistenten (MCP)
+| Schlüssel | Standard | Bedeutung |
+|---|---|---|
+| `ai_enabled` | aus | KI-Assistenten an/aus |
+| `ai_control` | aus | Steuern erlauben (aus = nur lesen) |
+| `ai_port` | 8766 | Port (nur 127.0.0.1) |
+| `ai_key` | – | Schlüssel der Schnittstelle |
+
 ## Protokoll
 | Schlüssel | Standard | Bedeutung |
 |---|---|---|

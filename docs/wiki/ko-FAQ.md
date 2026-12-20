@@ -23,6 +23,9 @@ Steam은 계정당 동시에 32개를 허용합니다. 30개면 직접 쓸 여�
 **버그 / 보안 문제를 찾았어요.**
 버그: [이슈](https://github.com/Rheinwolf/steam-idle-automation/issues/new/choose)를 여세요. 보안 문제는 비공개로 신고하세요. [보안 정책](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/i18n/ko/SECURITY.md) 참고.
 
+**Claude, ChatGPT 등 AI에게 진행 상황을 물어볼 수 있나요?**
+네: *설정 → AI 어시스턴트(MCP)*, [AI 어시스턴트](ko-AI-Assistants) 참고.
+
 ## 문제
 
 | 문제 | 해결 |

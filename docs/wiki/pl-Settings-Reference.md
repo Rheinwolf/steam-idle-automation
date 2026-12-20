@@ -82,6 +82,14 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `remote_tls` | wł. | szyfrowanie |
 | `remote_cert_renew` / `remote_cert_every` / `remote_cert_unit` | `start` / 30 / `days` | odnawianie certyfikatu |
 
+## Asystenci AI (MCP)
+| Klucz | Domyślnie | Znaczenie |
+|---|---|---|
+| `ai_enabled` | wył. | asystenci AI wł./wył. |
+| `ai_control` | wył. | zezwól na sterowanie (wył. = tylko odczyt) |
+| `ai_port` | 8766 | port (tylko 127.0.0.1) |
+| `ai_key` | – | klucz interfejsu |
+
 ## Dziennik
 | Klucz | Domyślnie | Znaczenie |
 |---|---|---|

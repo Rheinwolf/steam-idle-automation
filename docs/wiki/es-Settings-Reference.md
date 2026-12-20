@@ -82,6 +82,14 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `remote_tls` | sí | cifrado |
 | `remote_cert_renew` / `remote_cert_every` / `remote_cert_unit` | `start` / 30 / `days` | renovación del certificado |
 
+## Asistentes de IA (MCP)
+| Clave | Defecto | Significado |
+|---|---|---|
+| `ai_enabled` | no | asistentes de IA sí/no |
+| `ai_control` | no | permitir control (no = solo lectura) |
+| `ai_port` | 8766 | puerto (solo 127.0.0.1) |
+| `ai_key` | – | clave de la interfaz |
+
 ## Registro
 | Clave | Defecto | Significado |
 |---|---|---|

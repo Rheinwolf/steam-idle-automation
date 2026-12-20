@@ -17,6 +17,7 @@ Think of it as a polite stand-in: it sits in the game's seat so the clock keeps 
 | claim free games and licenses | [Free Packages](Free-Packages) |
 | use cards, wishlist, keys, savegames, disk space … | [Extra tools](Extra-Tools) |
 | control the PC from my phone | [Phone remote](Phone-Remote) |
+| ask or control the program from an AI app (Claude, ChatGPT …) | [AI assistants (MCP)](AI-Assistants) |
 | look up one setting | [Settings reference](Settings-Reference) |
 | know which files the program writes | [Data and privacy](Data-and-Privacy) |
 | fix a problem | [FAQ and troubleshooting](FAQ) |

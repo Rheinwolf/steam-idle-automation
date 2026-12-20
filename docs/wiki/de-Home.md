@@ -17,6 +17,7 @@ Stell es dir wie einen höflichen Platzhalter vor: Er sitzt auf dem Platz des Sp
 | kostenlose Spiele und Lizenzen holen | [Free Packages](de-Free-Packages) |
 | Karten, Wunschliste, Keys, Spielstände, Speicherplatz … nutzen | [Zusatz-Werkzeuge](de-Extra-Tools) |
 | den PC vom Handy aus steuern | [Handy-Fernbedienung](de-Phone-Remote) |
+| das Programm von einer KI-App aus fragen oder steuern (Claude, ChatGPT …) | [KI-Assistenten (MCP)](de-AI-Assistants) |
 | eine Einstellung nachschlagen | [Einstellungen](de-Settings-Reference) |
 | wissen, welche Dateien das Programm schreibt | [Daten und Datenschutz](de-Data-and-Privacy) |
 | ein Problem lösen | [FAQ und Fehlerhilfe](de-FAQ) |

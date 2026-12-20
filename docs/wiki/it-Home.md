@@ -17,6 +17,7 @@ Pensalo come un sostituto educato: occupa il posto del gioco perché l'orologio 
 | riscattare giochi e licenze gratis | [Free Packages](it-Free-Packages) |
 | usare carte, lista desideri, chiavi, salvataggi, spazio su disco … | [Strumenti extra](it-Extra-Tools) |
 | controllare il PC dal telefono | [Telecomando dal telefono](it-Phone-Remote) |
+| interrogare o controllare il programma da un'app di IA (Claude, ChatGPT …) | [Assistenti IA (MCP)](it-AI-Assistants) |
 | cercare un'impostazione | [Riferimento impostazioni](it-Settings-Reference) |
 | sapere quali file scrive il programma | [Dati e privacy](it-Data-and-Privacy) |
 | risolvere un problema | [FAQ e risoluzione problemi](it-FAQ) |

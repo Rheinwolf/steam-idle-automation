@@ -23,6 +23,9 @@ Steam はアカウントごとに同時 32 本まで。30 本ならあなたの�
 **バグ / セキュリティ問題を見つけた。**
 バグ：[issue](https://github.com/Rheinwolf/steam-idle-automation/issues/new/choose) を作ってください。セキュリティ問題は非公開で報告してください。[セキュリティポリシー](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/i18n/ja/SECURITY.md)を参照。
 
+**Claude、ChatGPTなどのAIに状況を聞けますか？**
+はい：*設定 → AIアシスタント（MCP）*、[AIアシスタント](ja-AI-Assistants) を参照。
+
 ## 問題
 
 | 問題 | 解決策 |

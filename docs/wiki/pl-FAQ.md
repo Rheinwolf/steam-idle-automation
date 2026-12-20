@@ -23,6 +23,9 @@ Te same funkcje. Flutter wygląda nowocześniej (tylko Windows); Python działa 
 **Znalazłem błąd / problem z bezpieczeństwem.**
 Błędy: otwórz [issue](https://github.com/Rheinwolf/steam-idle-automation/issues/new/choose). Problemy z bezpieczeństwem zgłaszaj prywatnie, zobacz [politykę bezpieczeństwa](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/i18n/pl/SECURITY.md).
 
+**Czy mogę zapytać Claude, ChatGPT lub inną AI o stan?**
+Tak: *Ustawienia → Asystenci AI (MCP)*, zobacz [Asystenci AI](pl-AI-Assistants).
+
 ## Problemy
 
 | Problem | Rozwiązanie |

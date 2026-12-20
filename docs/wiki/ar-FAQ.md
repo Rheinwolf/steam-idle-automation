@@ -23,6 +23,9 @@
 **وجدت خطأ / مشكلة أمنية.**
 الأخطاء: افتح [بلاغًا](https://github.com/Rheinwolf/steam-idle-automation/issues/new/choose). أبلغ عن مشكلات الأمان بشكل خاص، راجع [سياسة الأمان](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/i18n/ar/SECURITY.md).
 
+**هل أستطيع سؤال Claude أو ChatGPT أو ذكاء اصطناعي آخر عن الحالة؟**
+نعم: *الإعدادات ← مساعدو الذكاء الاصطناعي (MCP)*، انظر [مساعدو الذكاء الاصطناعي](ar-AI-Assistants).
+
 ## المشكلات
 
 | المشكلة | الحل |

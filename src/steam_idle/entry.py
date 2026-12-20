@@ -18,6 +18,11 @@ def _configure_utf8_stdio() -> None:
 
 def main() -> None:
     multiprocessing.freeze_support()
+    if len(sys.argv) > 1 and sys.argv[1] == "--mcp":
+        # AI assistants (MCP over stdin/stdout): no window, nothing else printed.
+        from steam_idle.mcp_stdio import main as mcp_main
+
+        sys.exit(mcp_main())
     _configure_utf8_stdio()
     if len(sys.argv) > 1 and sys.argv[1] == "--worker":
         from steam_idle.worker import main as worker_main

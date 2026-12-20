@@ -82,6 +82,14 @@
 | `remote_tls` | 켜짐 | 암호화 |
 | `remote_cert_renew` / `remote_cert_every` / `remote_cert_unit` | `start` / 30 / `days` | 인증서 갱신 |
 
+## AI 어시스턴트 (MCP)
+| 키 | 기본값 | 의미 |
+|---|---|---|
+| `ai_enabled` | 꺼짐 | AI 어시스턴트 켜기/끄기 |
+| `ai_control` | 꺼짐 | 제어 허용 (끄면 읽기 전용) |
+| `ai_port` | 8766 | 포트 (127.0.0.1만) |
+| `ai_key` | – | 인터페이스 키 |
+
 ## 로그
 | 키 | 기본값 | 의미 |
 |---|---|---|
