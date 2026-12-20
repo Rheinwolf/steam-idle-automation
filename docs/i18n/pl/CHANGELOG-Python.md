@@ -7,7 +7,7 @@ Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. We
 ## [3.6.8] – 2026-12-20
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
-- **Testy:** +16 (`tests/test_self_update.py`)
+- **Testy:** +17 (`tests/test_self_update.py`)
 
 ## [3.6.5] – 2026-12-20
 

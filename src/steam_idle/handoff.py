@@ -31,7 +31,9 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import sys
+import tempfile
 import time
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
@@ -46,12 +48,33 @@ WORKER_GRACE_SECONDS = 300.0
 MAX_AGE_SECONDS = 600.0
 
 
+class UnsafePathError(OSError):
+    """A stop file outside the temp folder or with a strange name (never touched)."""
+
+
+_STOP_NAME = re.compile(r"stop_\d{1,10}")
+
+
+def safe_stop_file(stop_file: str | os.PathLike) -> str:
+    """The stop file as a real path inside the temp folder, named ``stop_<appid>``.
+
+    Stop files come from the command line and from the hand-over file in the
+    data folder; anything else (another folder, ``..``, another name) is
+    refused, so the hand-over can only ever touch its own small files.
+    """
+    root = os.path.realpath(tempfile.gettempdir())
+    real = os.path.realpath(os.fspath(stop_file))
+    if not real.startswith(root + os.sep) or not _STOP_NAME.fullmatch(os.path.basename(real)):
+        raise UnsafePathError(f"not a stop file of this program: {stop_file}")
+    return real
+
+
 def handoff_path(stop_file: str | os.PathLike) -> Path:
-    return Path(str(stop_file) + HANDOFF_SUFFIX)
+    return Path(safe_stop_file(stop_file) + HANDOFF_SUFFIX)
 
 
 def out_path(stop_file: str | os.PathLike) -> Path:
-    return Path(str(stop_file) + OUT_SUFFIX)
+    return Path(safe_stop_file(stop_file) + OUT_SUFFIX)
 
 
 def app_handoff_file(data_dir: Path, edition: str) -> Path:
@@ -201,7 +224,10 @@ def write_worker_handoff(stop_file: str | os.PathLike, deadline: float, parent: 
 
 def claim_worker(stop_file: str | os.PathLike, new_parent: int) -> bool:
     """The new window takes over the worker (keeps the deadline for the record)."""
-    info = read_worker_handoff(handoff_path(stop_file)) or {}
+    try:
+        info = read_worker_handoff(handoff_path(stop_file)) or {}
+    except OSError:
+        return False
     try:
         deadline = float(info.get("deadline") or 0.0)
     except (TypeError, ValueError):
@@ -345,7 +371,11 @@ def final_status_in(lines: Iterable[str]) -> Optional[str]:
 
 
 def remove_worker_files(stop_file: str | os.PathLike) -> None:
-    for path in (handoff_path(stop_file), out_path(stop_file)):
+    try:
+        paths = (handoff_path(stop_file), out_path(stop_file))
+    except OSError:
+        return
+    for path in paths:
         try:
             path.unlink()
         except OSError:

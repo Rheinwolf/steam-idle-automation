@@ -264,8 +264,11 @@ def run(args: argparse.Namespace) -> int:
     global _handoff_file, _out_file
     appid = args.appid
     if args.stop_file:
-        _handoff_file = str(_handoff.handoff_path(args.stop_file))
-        _out_file = str(_handoff.out_path(args.stop_file))
+        try:
+            _handoff_file = str(_handoff.handoff_path(args.stop_file))
+            _out_file = str(_handoff.out_path(args.stop_file))
+        except OSError:  # not a stop file of ours: no hand-over for this worker
+            _handoff_file = _out_file = None
     debug = bool(getattr(args, "debug", False))
     endless = args.seconds == 0 and not args.achievements_only and not getattr(args, "manage", False)
     if debug:

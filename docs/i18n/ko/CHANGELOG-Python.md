@@ -7,7 +7,7 @@
 ## [3.6.8] – 2026-12-20
 
 개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
-- **테스트:** +16 (`tests/test_self_update.py`)
+- **테스트:** +17 (`tests/test_self_update.py`)
 
 ## [3.6.5] – 2026-12-20
 

@@ -80,6 +80,22 @@ class WorkerOwnerTests(unittest.TestCase):
         self.assertFalse(handoff.pid_alive(0))
 
 
+class StopFileSafetyTests(unittest.TestCase):
+    def test_only_own_stop_files_in_the_temp_folder(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            good = os.path.join(tmp, "stop_440")
+            self.assertEqual(handoff.safe_stop_file(good), os.path.realpath(good))
+            self.assertTrue(str(handoff.out_path(good)).endswith("stop_440.out"))
+            for bad in (os.path.join(tmp, "config.json"), os.path.join(tmp, "..", "stop_1", "..", "x"),
+                        os.path.join(os.path.expanduser("~"), "stop_440") if not os.path.realpath(
+                            os.path.expanduser("~")).startswith(os.path.realpath(tempfile.gettempdir())) else "/etc/x"):
+                with self.assertRaises(OSError):
+                    handoff.safe_stop_file(bad)
+            # A hand-over file pointing elsewhere is simply not followed.
+            self.assertFalse(handoff.claim_worker("/etc/passwd", 1))
+            handoff.remove_worker_files("/etc/passwd")  # must not raise
+
+
 class SelfUpdateFileTests(unittest.TestCase):
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp())

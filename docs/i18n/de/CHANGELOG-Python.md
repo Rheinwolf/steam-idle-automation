@@ -7,7 +7,7 @@ Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Releas
 ## [3.6.8] – 2026-12-20
 
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
-- **Tests:** +16 (`tests/test_self_update.py`)
+- **Tests:** +17 (`tests/test_self_update.py`)
 
 ## [3.6.5] – 2026-12-20
 

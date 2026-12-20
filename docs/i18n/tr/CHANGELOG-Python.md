@@ -7,7 +7,7 @@
 ## [3.6.8] – 2026-12-20
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
-- **Testler:** +16 (`tests/test_self_update.py`)
+- **Testler:** +17 (`tests/test_self_update.py`)
 
 ## [3.6.5] – 2026-12-20
 

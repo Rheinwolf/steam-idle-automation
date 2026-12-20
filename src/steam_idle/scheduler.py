@@ -772,6 +772,11 @@ class Scheduler:
             for rec in records:
                 if rec.mode != self.mode or any(j.game.appid == rec.appid for j in self.jobs):
                     continue
+                try:  # only our own stop files in the temp folder, never a path from elsewhere
+                    rec = replace(rec, stop_file=handoff.safe_stop_file(rec.stop_file))
+                except OSError:
+                    dlog_info("update", f"[{rec.appid}] hand-over ignored: unexpected stop file")
+                    continue
                 idx = next((i for i, g in enumerate(self.pending) if g.appid == rec.appid), None)
                 if idx is not None:
                     game = self.pending.pop(idx)
