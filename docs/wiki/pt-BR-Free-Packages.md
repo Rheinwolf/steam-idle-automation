@@ -24,6 +24,8 @@ O programa pergunta à Steam o que você já tem, o que está na lista de desejo
 
 **DLC, trilhas sonoras e mods (3.3.5):** o jogo base vem dos dados da loja Steam ou, para mods da comunidade, da página da loja. A Steam recusa um pacote assim sem o jogo base com um HTTP 500 vazio; o programa então verifica a loja, pula o pacote de vez (*needs the base game …*) e não o conta como sinal de cooldown.
 
+**Do catálogo** (3.6.3): com *Fazer cache de todo o catálogo da Steam*, o jogo base e a verificação pago/grátis vêm primeiro do catálogo, e apps grátis do catálogo que você ainda não tem (0 € com pacote, free to play) entram na lista.
+
 **Free Packages: jogos base gratuitos, jogos pagos, botão Tentar de novo (3.3.6):**
 
 - **Primeiro o jogo base gratuito:** quando um DLC precisa de um jogo base que é gratuito (free-to-play ou brinde a -100 %), o programa adiciona primeiro o jogo base e depois o DLC, em vez de pular o DLC para sempre. Alguns free-to-play (ex.: *Simutrans*) só podem ser adicionados no cliente Steam – aí o DLC avisa, e clique direito › *Adicionar jogo base no Steam (cliente)* abre a janela de instalação do Steam (feche-a, o jogo fica na biblioteca).

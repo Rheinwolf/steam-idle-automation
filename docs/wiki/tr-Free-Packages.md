@@ -24,6 +24,8 @@ Program Steam'e neye zaten sahip olduğunuzu, istek ve yok sayma listenizde ne o
 
 **DLC, film müzikleri ve modlar (3.3.5):** ana oyun Steam mağaza verilerinden ya da topluluk modlarında mağaza sayfasından gelir. Steam, böyle bir paketi ana oyunu olmadan boş bir HTTP 500 ile reddeder; program o zaman mağazayı kontrol eder, paketi kalıcı olarak atlar (*needs the base game …*) ve bunu bekleme süresi işareti saymaz.
 
+**Katalogdan** (3.6.3): *Tüm Steam kataloğunu önbelleğe al* açıkken ana oyun ve ücretli/ücretsiz denetimi önce katalogdan gelir, katalogdaki henüz sahip olmadığın ücretsiz uygulamalar (paketli 0 €, free to play) da listeye eklenir.
+
 **Free Packages: ücretsiz ana oyunlar, ücretli oyunlar, Yeniden dene düğmesi (3.3.6):**
 
 - **Önce ücretsiz ana oyun:** Bir DLC kendisi ücretsiz olan bir ana oyun gerektiriyorsa (free-to-play ya da %100 indirimli hediye), program DLC'yi kalıcı olarak atlamak yerine önce ana oyunu, sonra DLC'yi ekler. Bazı free-to-play oyunlar (ör. *Simutrans*) yalnızca Steam istemcisinde eklenebilir – o zaman DLC bunu belirtir ve sağ tık › *Ana oyunu Steam'de ekle (istemci)* Steam'in kurulum penceresini açar (kapatmanız yeterli, oyun kütüphanede kalır).

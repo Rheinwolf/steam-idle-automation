@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'readable_json.dart';
 import 'safe_store.dart';
+import 'store_userdata.dart';
 
 /// v3.6.2: the whole Steam catalog, cached ahead of time. Same file, same format and same
 /// steps as `catalog.py` in the Python app:
@@ -17,15 +18,51 @@ import 'safe_store.dart';
 /// "Update" asks only for new/changed apps (`if_modified_since`), "rebuild" deletes the
 /// catalog and the profile cache and starts from zero.
 const String kCatalogFile = 'steam_catalog.json';
-const int kCatalogVersion = 1;
+const int kCatalogVersion = 2;
 const int kCatalogPageSize = 50000;
 const int kCatalogCountBatch = 100;
 const Duration kCatalogCountDelay = Duration(milliseconds: 300);
 const int kCatalogRefreshAfterSec = 24 * 3600;
 const int kCatalogOverlapSec = 3600;
+// v3.6.3: store details from IStoreBrowseService/GetItems (no key, 200 apps per request)
+const int kCatalogDetailsBatch = 200;
+const Duration kCatalogDetailsDelay = Duration(milliseconds: 500);
+const int kCatalogDetailsTtlSec = 24 * 3600;
+const int kCatalogDetailsFreshForFreeSec = 48 * 3600;
+const int kCatCategoryAchievements = 22;
+const int kCatCategoryCards = 29;
+const int kCatKindNoStore = -1;
+const Map<int, String> kCatKinds = {
+  0: 'game',
+  1: 'demo',
+  2: 'mod',
+  3: 'movie',
+  4: 'dlc',
+  5: 'guide',
+  6: 'software',
+  7: 'video',
+  8: 'series',
+  9: 'episode',
+  10: 'hardware',
+  11: 'music',
+  12: 'beta',
+  13: 'tool',
+  14: 'advertising',
+};
+
+/// Free Packages' type filter -> EStoreAppType.
+const Map<String, int> kCatFreeKinds = {
+  'games': 0,
+  'demos': 1,
+  'mods': 2,
+  'dlc': 4,
+  'software': 6,
+  'soundtracks': 11,
+};
 
 const String kCatPhaseIdle = 'idle';
 const String kCatPhaseList = 'list';
+const String kCatPhaseDetails = 'details';
 const String kCatPhaseCounts = 'counts';
 const String kCatPhaseDone = 'done';
 const String kCatErrNoKey = 'no_key';
@@ -42,10 +79,87 @@ const String kCacheDirHintDe =
 int _nowSec() => DateTime.now().millisecondsSinceEpoch ~/ 1000;
 
 class CatalogApp {
-  CatalogApp({this.name = '', this.modified = 0, this.achievements});
+  CatalogApp({
+    this.name = '',
+    this.modified = 0,
+    this.achievements,
+    this.kind,
+    this.free = false,
+    this.price = -1,
+    this.discount = 0,
+    this.package = 0,
+    this.parent = 0,
+    this.storeAch,
+    this.cards = false,
+    this.detailsAt = 0,
+  });
   String name;
   int modified;
   int? achievements; // null = not asked yet, 0 = none
+  // store details (v3.6.3), detailsAt 0 = not asked yet
+  int? kind; // EStoreAppType, kCatKindNoStore = no store entry
+  bool free;
+  int price; // cheapest purchase option in cents, -1 = none shown
+  int discount;
+  int package;
+  int parent;
+  bool? storeAch;
+  bool cards;
+  double detailsAt;
+
+  String get kindName {
+    final k = kind;
+    if (k == null) return 'unknown';
+    if (k == kCatKindNoStore) return 'no_store';
+    return kCatKinds[k] ?? 'other';
+  }
+
+  /// Costs nothing right now: free to play or a purchase option at 0 (a -100 % giveaway).
+  bool get freeNow =>
+      kind != null && kind! >= 0 && (free || (package > 0 && price == 0));
+
+  Map<String, Object?> toJson() {
+    final out = <String, Object?>{
+      'ach': achievements,
+      'modified': modified,
+      'name': name,
+    };
+    if (detailsAt > 0) {
+      out['details_at'] = detailsAt.round();
+      out['kind'] = kind;
+      if (kind != null && kind! >= 0) {
+        out['store_ach'] = storeAch;
+        if (free) out['free'] = true;
+        if (cards) out['cards'] = true;
+        if (price >= 0) out['price'] = price;
+        if (discount != 0) out['discount'] = discount;
+        if (package != 0) out['package'] = package;
+        if (parent != 0) out['parent'] = parent;
+      }
+    }
+    return out;
+  }
+
+  static CatalogApp fromJson(Map v) {
+    int i(Object? x, [int d = 0]) => x is num ? x.toInt() : d;
+    final ach = v['ach'];
+    return CatalogApp(
+      name: '${v['name'] ?? ''}',
+      modified: i(v['modified']),
+      achievements: ach is num ? (ach.toInt() < 0 ? 0 : ach.toInt()) : null,
+      kind: v['kind'] is num ? (v['kind'] as num).toInt() : null,
+      free: v['free'] == true,
+      price: i(v['price'], -1),
+      discount: i(v['discount']),
+      package: i(v['package']),
+      parent: i(v['parent']),
+      storeAch: v['store_ach'] is bool ? v['store_ach'] as bool : null,
+      cards: v['cards'] == true,
+      detailsAt: v['details_at'] is num
+          ? (v['details_at'] as num).toDouble()
+          : 0,
+    );
+  }
 }
 
 class CatalogError implements Exception {
@@ -72,20 +186,19 @@ class SteamCatalog {
       if (!f.existsSync()) return c;
       final raw = jsonDecode(f.readAsStringSync());
       if (raw is! Map) return c;
-      c.syncedAt = raw['synced_at'] is num ? (raw['synced_at'] as num).toDouble() : 0;
+      c.syncedAt = raw['synced_at'] is num
+          ? (raw['synced_at'] as num).toDouble()
+          : 0;
       c.complete = raw['complete'] == true;
-      c.resumeAppid = raw['resume_appid'] is num ? (raw['resume_appid'] as num).toInt() : 0;
+      c.resumeAppid = raw['resume_appid'] is num
+          ? (raw['resume_appid'] as num).toInt()
+          : 0;
       final list = raw['apps'];
       if (list is Map) {
         list.forEach((k, v) {
           final id = int.tryParse('$k');
           if (id == null || v is! Map) return;
-          final ach = v['ach'];
-          c.apps[id] = CatalogApp(
-            name: '${v['name'] ?? ''}',
-            modified: v['modified'] is num ? (v['modified'] as num).toInt() : 0,
-            achievements: ach is num ? (ach.toInt() < 0 ? 0 : ach.toInt()) : null,
-          );
+          c.apps[id] = CatalogApp.fromJson(v);
         });
       }
     } catch (_) {
@@ -99,29 +212,117 @@ class SteamCatalog {
 
   /// Every app on Steam with achievements -> how many.
   Map<int, int> achievementTotals() => {
-        for (final e in apps.entries)
-          if ((e.value.achievements ?? 0) > 0) e.key: e.value.achievements!
-      };
+    for (final e in apps.entries)
+      if ((e.value.achievements ?? 0) > 0) e.key: e.value.achievements!,
+  };
 
   /// Every app whose count is known (also 0) – for the Free Packages cache.
   Map<int, int> knownCounts() => {
-        for (final e in apps.entries)
-          if (e.value.achievements != null) e.key: e.value.achievements!
-      };
+    for (final e in apps.entries)
+      if (e.value.achievements != null) e.key: e.value.achievements!,
+  };
 
-  List<int> needsCounts() =>
-      [for (final e in apps.entries) if (e.value.achievements == null) e.key]..sort();
+  /// Apps whose count is still unknown – except those the store says have none.
+  List<int> needsCounts() => [
+    for (final e in apps.entries)
+      if (e.value.achievements == null && e.value.storeAch != false) e.key,
+  ]..sort();
+
+  List<int> needsDetails({int? now}) {
+    final stamp = now ?? _nowSec();
+    return [
+      for (final e in apps.entries)
+        if (e.value.detailsAt <= 0 ||
+            stamp - e.value.detailsAt > kCatalogDetailsTtlSec)
+          e.key,
+    ]..sort();
+  }
+
+  /// Apps the Steam-profile check should visit.
+  Map<int, int> profileCandidates() => {
+    for (final e in apps.entries)
+      if ((e.value.achievements ?? 0) > 0 && e.value.storeAch != false)
+        e.key: e.value.achievements!,
+  };
 
   bool isDue({int? now}) {
     final stamp = now ?? _nowSec();
-    return !complete || needsCounts().isNotEmpty || stamp - syncedAt > kCatalogRefreshAfterSec;
+    return !complete ||
+        needsCounts().isNotEmpty ||
+        needsDetails(now: stamp).isNotEmpty ||
+        stamp - syncedAt > kCatalogRefreshAfterSec;
+  }
+
+  /// Store one GetItems answer. Returns the demo AppIDs it names.
+  List<int> setDetails(int appid, Map item, double now) {
+    final e = apps[appid] ??= CatalogApp();
+    e.detailsAt = now;
+    _dirty = true;
+    if ((item['success'] is num ? (item['success'] as num).toInt() : 0) != 1) {
+      e.kind = kCatKindNoStore;
+      return const [];
+    }
+    int i(Object? x, [int d = 0]) =>
+        x is num ? x.toInt() : (int.tryParse('${x ?? ''}') ?? d);
+    e.kind = i(item['type']);
+    if (e.name.isEmpty && item['name'] != null) e.name = '${item['name']}';
+    e.free = item['is_free'] == true;
+    final best = item['best_purchase_option'] is Map
+        ? item['best_purchase_option'] as Map
+        : const {};
+    e.price = best.containsKey('final_price_in_cents')
+        ? i(best['final_price_in_cents'], -1)
+        : -1;
+    e.discount = i(best['discount_pct']);
+    e.package = i(best['packageid']);
+    final cats = item['categories'] is Map
+        ? item['categories'] as Map
+        : const {};
+    final feature = <int>{
+      for (final c
+          in (cats['feature_categoryids'] is List
+              ? cats['feature_categoryids'] as List
+              : const []))
+        if (c is num) c.toInt(),
+    };
+    e.storeAch = feature.contains(kCatCategoryAchievements);
+    e.cards = feature.contains(kCatCategoryCards);
+    if (e.storeAch == false && e.achievements == null) e.achievements = 0;
+    final related = item['related_items'] is Map
+        ? item['related_items'] as Map
+        : const {};
+    e.parent = i(related['parent_appid']);
+    final demos = <int>{};
+    for (final key in const ['demo_appid', 'standalone_demo_appid']) {
+      final list = related[key];
+      if (list is List) {
+        for (final d in list) {
+          final v = i(d);
+          if (v > 0) demos.add(v);
+        }
+      }
+    }
+    return demos.toList()..sort();
+  }
+
+  bool addFound(int appid) {
+    if (appid <= 0 || apps.containsKey(appid)) return false;
+    apps[appid] = CatalogApp();
+    _dirty = true;
+    return true;
   }
 
   bool mergeApp(int appid, String name, int modified) {
     final e = apps[appid];
     if (e != null && e.modified == modified && e.name == name) return false;
-    if (e == null || e.modified != modified) {
+    if (e == null) {
       apps[appid] = CatalogApp(name: name, modified: modified);
+    } else if (e.modified != modified) {
+      e
+        ..name = name
+        ..modified = modified
+        ..achievements = null
+        ..detailsAt = 0;
     } else {
       e.name = name;
     }
@@ -146,17 +347,15 @@ class SteamCatalog {
       Directory(File(p).parent.path).createSync(recursive: true);
       final keys = apps.keys.toList()..sort();
       SafeStore.atomicWriteTextSync(
-          p,
-          readableJson({
-            'version': kCatalogVersion,
-            'synced_at': (syncedAt * 10).round() / 10,
-            'complete': complete,
-            'resume_appid': resumeAppid,
-            'apps': {
-              for (final k in keys)
-                '$k': {'ach': apps[k]!.achievements, 'modified': apps[k]!.modified, 'name': apps[k]!.name}
-            },
-          }));
+        p,
+        readableJson({
+          'version': kCatalogVersion,
+          'synced_at': (syncedAt * 10).round() / 10,
+          'complete': complete,
+          'resume_appid': resumeAppid,
+          'apps': {for (final k in keys) '$k': apps[k]!.toJson()},
+        }),
+      );
       _dirty = false;
     } catch (_) {
       // cache only: written again with the next batch
@@ -182,16 +381,20 @@ class CatalogProgress {
   int newOrChanged;
   String error;
 
-  bool get running => phase == kCatPhaseList || phase == kCatPhaseCounts;
+  bool get running =>
+      phase == kCatPhaseList ||
+      phase == kCatPhaseDetails ||
+      phase == kCatPhaseCounts;
 
   CatalogProgress copy() => CatalogProgress(
-      phase: phase,
-      done: done,
-      total: total,
-      apps: apps,
-      withAchievements: withAchievements,
-      newOrChanged: newOrChanged,
-      error: error);
+    phase: phase,
+    done: done,
+    total: total,
+    apps: apps,
+    withAchievements: withAchievements,
+    newOrChanged: newOrChanged,
+    error: error,
+  );
 }
 
 typedef CatalogGet = Future<Map> Function(Uri uri);
@@ -200,7 +403,10 @@ Future<Map> catalogHttpGet(Uri uri) async {
   final client = HttpClient()..connectionTimeout = const Duration(seconds: 15);
   try {
     final req = await client.getUrl(uri);
-    req.headers.set(HttpHeaders.userAgentHeader, 'Mozilla/5.0 SteamIdleAutomation');
+    req.headers.set(
+      HttpHeaders.userAgentHeader,
+      'Mozilla/5.0 SteamIdleAutomation',
+    );
     req.headers.set(HttpHeaders.acceptHeader, 'application/json');
     final resp = await req.close().timeout(const Duration(seconds: 60));
     final body = await resp.transform(utf8.decoder).join();
@@ -216,30 +422,40 @@ Future<Map> catalogHttpGet(Uri uri) async {
   }
 }
 
-Uri catalogAppListUri(String key, int lastAppid, int ifModifiedSince) => Uri.https(
-      'api.steampowered.com',
-      '/IStoreService/GetAppList/v1/',
-      {
-        'key': key,
-        'include_games': 'true',
-        'include_dlc': 'true',
-        'include_software': 'true',
-        'max_results': '$kCatalogPageSize',
-        'last_appid': '${lastAppid < 0 ? 0 : lastAppid}',
-        if (ifModifiedSince > 0) 'if_modified_since': '$ifModifiedSince',
-      },
-    );
+Uri catalogAppListUri(String key, int lastAppid, int ifModifiedSince) =>
+    Uri.https('api.steampowered.com', '/IStoreService/GetAppList/v1/', {
+      'key': key,
+      'include_games': 'true',
+      'include_dlc': 'true',
+      'include_software': 'true',
+      'include_videos': 'true',
+      'include_hardware': 'true',
+      'max_results': '$kCatalogPageSize',
+      'last_appid': '${lastAppid < 0 ? 0 : lastAppid}',
+      if (ifModifiedSince > 0) 'if_modified_since': '$ifModifiedSince',
+    });
 
 Uri catalogCountsUri(String key, String steamId, List<int> appids) => Uri.https(
-      'api.steampowered.com',
-      '/IPlayerService/GetTopAchievementsForGames/v1/',
-      {
-        'key': key,
-        'steamid': steamId,
-        'max_achievements': '1',
-        for (var i = 0; i < appids.length; i++) 'appids[$i]': '${appids[i]}',
-      },
-    );
+  'api.steampowered.com',
+  '/IPlayerService/GetTopAchievementsForGames/v1/',
+  {
+    'key': key,
+    'steamid': steamId,
+    'max_achievements': '1',
+    for (var i = 0; i < appids.length; i++) 'appids[$i]': '${appids[i]}',
+  },
+);
+
+Uri catalogStoreItemsUri(List<int> appids, {String country = 'DE'}) =>
+    Uri.https('api.steampowered.com', '/IStoreBrowseService/GetItems/v1/', {
+      'input_json': jsonEncode({
+        'ids': [
+          for (final a in appids) {'appid': a},
+        ],
+        'context': {'language': 'english', 'country_code': country},
+        'data_request': {'include_basic_info': false},
+      }),
+    });
 
 /// Brings the catalog up to date (new/changed apps, then their counts). Saves as it goes.
 Future<CatalogProgress> catalogUpdate(
@@ -251,13 +467,17 @@ Future<CatalogProgress> catalogUpdate(
   bool Function()? shouldStop,
   Future<void> Function(Duration)? sleep,
   Duration countDelay = kCatalogCountDelay,
+  Duration detailsDelay = kCatalogDetailsDelay,
   int? now,
 }) async {
   final stop = shouldStop ?? () => false;
   final wait = sleep ?? (d) => Future<void>.delayed(d);
   final key = apiKey.trim();
   final sid = steamId.trim();
-  final prog = CatalogProgress(apps: catalog.apps.length, withAchievements: catalog.achievementTotals().length);
+  final prog = CatalogProgress(
+    apps: catalog.apps.length,
+    withAchievements: catalog.achievementTotals().length,
+  );
   void report() {
     prog.apps = catalog.apps.length;
     onProgress?.call(prog);
@@ -272,25 +492,36 @@ Future<CatalogProgress> catalogUpdate(
   final started = now ?? _nowSec();
   prog.phase = kCatPhaseList;
   report();
-  final since = catalog.complete && catalog.syncedAt > 0 ? (catalog.syncedAt - kCatalogOverlapSec).toInt() : 0;
+  final since = catalog.complete && catalog.syncedAt > 0
+      ? (catalog.syncedAt - kCatalogOverlapSec).toInt()
+      : 0;
   var last = catalog.complete ? 0 : catalog.resumeAppid;
   try {
     while (!stop()) {
       final data = await get(catalogAppListUri(key, last, since));
       final resp = data['response'] is Map ? data['response'] as Map : const {};
-      final rows = resp['apps'] is List ? (resp['apps'] as List).whereType<Map>().toList() : <Map>[];
+      final rows = resp['apps'] is List
+          ? (resp['apps'] as List).whereType<Map>().toList()
+          : <Map>[];
       for (final r in rows) {
         final id = r['appid'];
         if (id is! num) continue;
-        if (catalog.mergeApp(id.toInt(), '${r['name'] ?? ''}',
-            r['last_modified'] is num ? (r['last_modified'] as num).toInt() : 0)) {
+        if (catalog.mergeApp(
+          id.toInt(),
+          '${r['name'] ?? ''}',
+          r['last_modified'] is num ? (r['last_modified'] as num).toInt() : 0,
+        )) {
           prog.newOrChanged++;
         }
         prog.done++;
       }
       final more = resp['have_more_results'] == true;
       final lastId = resp['last_appid'];
-      last = lastId is num ? lastId.toInt() : (rows.isNotEmpty && rows.last['appid'] is num ? (rows.last['appid'] as num).toInt() : last);
+      last = lastId is num
+          ? lastId.toInt()
+          : (rows.isNotEmpty && rows.last['appid'] is num
+                ? (rows.last['appid'] as num).toInt()
+                : last);
       if (!more || rows.isEmpty) {
         catalog.complete = true;
         catalog.syncedAt = started.toDouble();
@@ -315,6 +546,77 @@ Future<CatalogProgress> catalogUpdate(
     report();
     return prog;
   }
+  // store details: kind, price, base game, demos, achievements / cards (no key needed)
+  double clock() => (now ?? _nowSec()).toDouble();
+  final detailTodo = catalog.needsDetails(now: clock().toInt());
+  prog
+    ..phase = kCatPhaseDetails
+    ..done = 0
+    ..total = detailTodo.length;
+  report();
+  var dFailures = 0;
+  var pos = 0;
+  while (pos < detailTodo.length && !stop()) {
+    final end = pos + kCatalogDetailsBatch > detailTodo.length
+        ? detailTodo.length
+        : pos + kCatalogDetailsBatch;
+    final chunk = detailTodo.sublist(pos, end);
+    Map data;
+    try {
+      data = await get(catalogStoreItemsUri(chunk));
+    } on CatalogError catch (e) {
+      dFailures++;
+      if (dFailures >= 5) {
+        prog.error = kCatErrNetwork;
+        break;
+      }
+      await wait(
+        Duration(seconds: e.message.contains('429') ? 60 : 10 * dFailures),
+      );
+      continue;
+    }
+    dFailures = 0;
+    final answers = <int, Map>{
+      for (final a in chunk) a: const {'success': 0},
+    };
+    final items = data['response'] is Map
+        ? (data['response'] as Map)['store_items']
+        : null;
+    if (items is List) {
+      for (var k = 0; k < items.length; k++) {
+        final it = items[k];
+        if (it is! Map) continue;
+        final rawId = it['appid'] ?? it['id'];
+        final id = rawId is num && rawId > 0
+            ? rawId.toInt()
+            : (k < chunk.length ? chunk[k] : null);
+        if (id != null && answers.containsKey(id)) answers[id] = it;
+      }
+    }
+    final stamp = clock();
+    answers.forEach((appid, item) {
+      for (final demo in catalog.setDetails(appid, item, stamp)) {
+        if (catalog.addFound(demo)) {
+          detailTodo.add(demo);
+          prog
+            ..total += 1
+            ..newOrChanged += 1;
+        }
+      }
+    });
+    pos = end;
+    prog.done = pos;
+    if ((pos ~/ kCatalogDetailsBatch) % 25 == 0) catalog.save();
+    report();
+    await wait(detailsDelay);
+  }
+  catalog.save();
+  if (stop() || prog.error.isNotEmpty) {
+    prog.phase = kCatPhaseDone;
+    report();
+    return prog;
+  }
+
   final todo = catalog.needsCounts();
   prog
     ..phase = kCatPhaseCounts
@@ -325,7 +627,12 @@ Future<CatalogProgress> catalogUpdate(
   var batchNo = 0;
   for (var i = 0; i < todo.length; i += kCatalogCountBatch) {
     if (stop()) break;
-    final chunk = todo.sublist(i, i + kCatalogCountBatch > todo.length ? todo.length : i + kCatalogCountBatch);
+    final chunk = todo.sublist(
+      i,
+      i + kCatalogCountBatch > todo.length
+          ? todo.length
+          : i + kCatalogCountBatch,
+    );
     Map data;
     try {
       data = await get(catalogCountsUri(key, sid, chunk));
@@ -341,7 +648,9 @@ Future<CatalogProgress> catalogUpdate(
     }
     failures = 0;
     final counts = {for (final a in chunk) a: 0};
-    final games = data['response'] is Map ? (data['response'] as Map)['games'] : null;
+    final games = data['response'] is Map
+        ? (data['response'] as Map)['games']
+        : null;
     if (games is List) {
       for (final g in games.whereType<Map>()) {
         final id = g['appid'];
@@ -368,7 +677,10 @@ Future<CatalogProgress> catalogUpdate(
 }
 
 /// Copies known counts into the Free Packages cache map (only where it has none).
-int catalogMergeIntoFreeCache(Map<int, int> counts, Map<int, int> achievements) {
+int catalogMergeIntoFreeCache(
+  Map<int, int> counts,
+  Map<int, int> achievements,
+) {
   var added = 0;
   counts.forEach((a, c) {
     if (!achievements.containsKey(a)) {
@@ -381,9 +693,162 @@ int catalogMergeIntoFreeCache(Map<int, int> counts, Map<int, int> achievements) 
 
 /// Rough rest of the counting phase in seconds.
 double catalogSecondsLeft(CatalogProgress p) {
+  if (p.phase == kCatPhaseDetails) {
+    return (p.total - p.done).clamp(0, 1 << 30) /
+        kCatalogDetailsBatch *
+        (kCatalogDetailsDelay.inMilliseconds / 1000 + 0.8);
+  }
   if (p.phase == kCatPhaseCounts) {
     final batches = (p.total - p.done).clamp(0, 1 << 30) / kCatalogCountBatch;
     return batches * (kCatalogCountDelay.inMilliseconds / 1000 + 0.7);
   }
   return p.phase == kCatPhaseList ? 60 : 0;
+}
+
+/// Apps the catalog knows to cost nothing right now: (appid, package, name), sorted 0 to ∞.
+List<(int, int, String)> catalogFreeCandidates(
+  SteamCatalog catalog,
+  Set<int> kinds, {
+  bool onlyAchievements = false,
+  bool onlyCards = false,
+  String term = '',
+  int? now,
+}) {
+  final stamp = now ?? _nowSec();
+  final needle = term.trim().toLowerCase();
+  final out = <(int, int, String)>[];
+  for (final appid in catalog.apps.keys.toList()..sort()) {
+    final e = catalog.apps[appid]!;
+    if (!kinds.contains(e.kind) || !e.freeNow || e.detailsAt <= 0) continue;
+    if (stamp - e.detailsAt > kCatalogDetailsFreshForFreeSec) continue;
+    if (onlyAchievements && e.storeAch != true) continue;
+    if (onlyCards && !e.cards) continue;
+    if (needle.isNotEmpty && !e.name.toLowerCase().contains(needle)) continue;
+    out.add((appid, e.price == 0 ? e.package : 0, e.name));
+  }
+  return out;
+}
+
+class CatalogStats {
+  int apps = 0;
+  int withDetails = 0;
+  final Map<String, int> byKind = {};
+  int freeNow = 0;
+  int freeToPlay = 0;
+  int giveaways = 0;
+  int discounted = 0;
+  int withAchievements = 0;
+  int achievementsTotal = 0;
+  int withCards = 0;
+  int owned = 0;
+  int ownedWithAchievements = 0;
+  double syncedAt = 0;
+}
+
+/// Numbers for the catalog statistics (same as `stats` in catalog.py).
+CatalogStats catalogStats(SteamCatalog catalog, {Set<int> owned = const {}}) {
+  final st = CatalogStats()
+    ..apps = catalog.apps.length
+    ..syncedAt = catalog.syncedAt;
+  final kinds = <String, int>{};
+  catalog.apps.forEach((appid, e) {
+    kinds[e.kindName] = (kinds[e.kindName] ?? 0) + 1;
+    if (e.detailsAt > 0) st.withDetails++;
+    if (e.freeNow) st.freeNow++;
+    if (e.free && e.kind != null && e.kind! >= 0) st.freeToPlay++;
+    if (e.discount >= 100 && e.price == 0) {
+      st.giveaways++;
+    } else if (e.discount > 0) {
+      st.discounted++;
+    }
+    final a = e.achievements ?? 0;
+    if (a > 0) {
+      st.withAchievements++;
+      st.achievementsTotal += a;
+    }
+    if (e.cards) st.withCards++;
+    if (owned.contains(appid)) {
+      st.owned++;
+      if (a > 0) st.ownedWithAchievements++;
+    }
+  });
+  final sorted = kinds.entries.toList()
+    ..sort(
+      (x, y) => y.value != x.value
+          ? y.value.compareTo(x.value)
+          : x.key.compareTo(y.key),
+    );
+  for (final e in sorted) {
+    st.byKind[e.key] = e.value;
+  }
+  return st;
+}
+
+/// German names of the app kinds (English in l10n_en.dart).
+const Map<String, String> kCatKindNamesDe = {
+  'game': 'Spiele',
+  'demo': 'Demos',
+  'mod': 'Mods',
+  'movie': 'Filme',
+  'dlc': 'DLCs',
+  'guide': 'Anleitungen',
+  'software': 'Software',
+  'video': 'Videos',
+  'series': 'Serien',
+  'episode': 'Episoden',
+  'hardware': 'Hardware',
+  'music': 'Soundtracks',
+  'beta': 'Betas / Playtests',
+  'tool': 'Werkzeuge',
+  'advertising': 'Werbung',
+  'other': 'Sonstiges',
+  'no_store': 'Ohne Store-Seite (versteckt, entfernt, regional gesperrt)',
+  'unknown': 'Store-Details noch nicht gelesen',
+};
+
+/// The type words /api/appdetails uses (Free Packages' base-game check knows these).
+const Map<int, String> kCatAppDetailsTypes = {
+  0: 'game',
+  1: 'demo',
+  2: 'mod',
+  3: 'video',
+  4: 'dlc',
+  6: 'application',
+  7: 'video',
+  8: 'series',
+  9: 'episode',
+  10: 'hardware',
+  11: 'music',
+  12: 'beta',
+  13: 'tool',
+  14: 'advertising',
+};
+
+/// One app's store details as Free Packages' [StoreAppInfo] (null = unknown or too old).
+StoreAppInfo? catalogAppInfo(
+  SteamCatalog catalog,
+  int appid, {
+  int? now,
+  int maxAge = kCatalogDetailsFreshForFreeSec,
+}) {
+  final e = catalog.apps[appid];
+  final stamp = now ?? _nowSec();
+  if (e == null ||
+      e.kind == null ||
+      e.detailsAt <= 0 ||
+      stamp - e.detailsAt > maxAge) {
+    return null;
+  }
+  if (e.kind == kCatKindNoStore) return null;
+  return StoreAppInfo(
+    ok: true,
+    type: kCatAppDetailsTypes[e.kind] ?? 'other',
+    parent: e.parent,
+    parentName: catalog.apps[e.parent]?.name ?? '',
+    checkedAt: e.detailsAt.round(),
+    isFree: e.free,
+    discount: e.discount,
+    priceFinal: e.price,
+    priceText: e.price >= 0 ? (e.price / 100).toStringAsFixed(2) : '',
+  );
 }

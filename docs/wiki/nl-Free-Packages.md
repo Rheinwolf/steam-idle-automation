@@ -24,6 +24,8 @@ Het programma vraagt Steam wat je al bezit, wat op je verlang- en negeerlijst st
 
 **DLC, soundtracks en mods (3.3.5):** het basisspel komt uit Steams storegegevens of, bij communitymods, van de storepagina. Steam weigert zo'n pakket zonder basisspel met een lege HTTP 500; het programma controleert dan de store, slaat het pakket definitief over (*needs the base game …*) en telt het niet als cooldown-teken.
 
+**Uit de catalogus** (3.6.3): met *Hele Steam-catalogus cachen* komen basisgame en betaald/gratis-controle eerst uit de catalogus, en gratis apps uit de catalogus die je nog niet hebt (0 € met pakket, free to play) komen in de lijst.
+
 **Free Packages: gratis basisspellen, betaalde spellen, knop Opnieuw proberen (3.3.6):**
 
 - **Eerst het gratis basisspel:** als een DLC een basisspel nodig heeft dat zelf gratis is (free-to-play of een -100 %-actie), voegt het programma eerst het basisspel en dan de DLC toe, in plaats van de DLC voorgoed over te slaan. Sommige free-to-play-spellen (bijv. *Simutrans*) kun je alleen in de Steam-client toevoegen – dan meldt de DLC dat, en rechtsklik › *Basisspel in Steam toevoegen (client)* opent het installatievenster van Steam (gewoon sluiten, het spel blijft in je bibliotheek).

@@ -223,6 +223,7 @@ Program **MCP** (Model Context Protocol) konuşur; Claude, ChatGPT/Codex, Gemini
 | 3.6.0 | Her JSON dosyası okunabilir ve A–Z / 0–∞ sıralı, yeni girdiler yerine yerleşir | ✅ |
 | 3.6.1 | İki program için yerel Windows ARM64 indirmeleri (Steam worker'ı x64 kalır) | ✅ |
 | 3.6.2 | Tüm Steam kataloğunu önbelleğe alma (güncelle / yeniden oluştur) ve ayrı önbellek klasörü | ✅ |
+| 3.6.3 | Katalog her uygulamayı (demo, DLC, mod …) mağaza bilgileri ve istatistik penceresiyle dizinliyor | ✅ |
 
 ## Topluluk
 

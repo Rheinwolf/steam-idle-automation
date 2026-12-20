@@ -24,6 +24,8 @@ The program asks Steam what you already own, what's on your wishlist and ignore 
 
 **DLC, soundtracks and mods (3.3.5):** the base game comes from Steam's store data or, for community mods, from the store page. Steam refuses such a package without its base game with an empty HTTP 500; the program then checks the store, skips the package for good (*needs the base game …*) and does not count it as a cooldown sign.
 
+**From the catalog** (3.6.3): with *Cache the whole Steam catalog* on, the base game and the paid/free check come from the catalog first, and free apps from the catalog that you do not own yet (0 € with a package, free to play) are added to the list.
+
 **Free Packages: free base games, paid games, retry button (3.3.6):**
 
 - **Free base game first:** when a DLC needs a base game that is free itself (free to play or a -100 % giveaway), the program adds the base game first and then the DLC, instead of skipping the DLC for good. Some free-to-play games (e.g. *Simutrans*) can only be added in the Steam client – then the DLC says so, and right-click › *Add base game in Steam (client)* opens Steam's install window (just close it, the game stays in your library).

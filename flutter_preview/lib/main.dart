@@ -50,10 +50,11 @@ import 'models.dart';
 import 'remote_qr.dart';
 import 'theme.dart';
 import 'core/cache_dir.dart';
+import 'core/ach_potential.dart';
 import 'core/catalog.dart';
 
 /// The one place for the app version (window, sidebar, debug log).
-const String kAppVersion = '3.6.2';
+const String kAppVersion = '3.6.3';
 
 void main(List<String> args) {
   Autostart.launchArgs = args;
@@ -5192,7 +5193,7 @@ class _PreviewShellState extends State<PreviewShell>
   /// "Only giveaways" / "no demos" from the store details (#7); not saved as a skip.
   Future<String?> _freeCostFilter(PreviewFreePackage pkg) async {
     if (pkg.appid <= 0 || !(_freeOnlyPromos || (_freePrecheck && !_freeIncludeDemos))) return null;
-    _appDetailsCache ??= AppDetailsCache.load(CacheDir.file(_userConfig.dataDirPath, 'appdetails_cache.json'));
+    _appDetailsCache ??= _newAppDetailsCache();
     final cache = _appDetailsCache!;
     var info = cache.get(pkg.appid);
     if (info == null) {
@@ -5208,7 +5209,7 @@ class _PreviewShellState extends State<PreviewShell>
   /// Store pre-check right before a claim; a verdict is saved like a Steam answer.
   Future<String?> _freePrecheckVerdict(PreviewFreePackage pkg) async {
     if (!_freePrecheck || pkg.appid <= 0) return null;
-    _appDetailsCache ??= AppDetailsCache.load(CacheDir.file(_userConfig.dataDirPath, 'appdetails_cache.json'));
+    _appDetailsCache ??= _newAppDetailsCache();
     final cache = _appDetailsCache!;
     if (pkg.subid <= 0) {
       // Found by the "free" store search but it has a price (free weekend, trial): no free
@@ -5234,7 +5235,7 @@ class _PreviewShellState extends State<PreviewShell>
   /// Runs even with the pre-check off – it only explains an error Steam already gave.
   Future<String?> _freePostcheckVerdict(PreviewFreePackage pkg) async {
     if (pkg.appid <= 0) return null;
-    _appDetailsCache ??= AppDetailsCache.load(CacheDir.file(_userConfig.dataDirPath, 'appdetails_cache.json'));
+    _appDetailsCache ??= _newAppDetailsCache();
     final cache = _appDetailsCache!;
     final hit = await precheckReason(pkg.appid, _ownedAppsForFree, cache, fetchAppDetails,
         fetchParent: fetchStoreParent, after: true);
@@ -5248,7 +5249,7 @@ class _PreviewShellState extends State<PreviewShell>
   Future<PreviewFreePackage?> _freeBaseOf(String reason) async {
     final baseId = baseAppIdFromReason(reason);
     if (baseId == null) return null;
-    _appDetailsCache ??= AppDetailsCache.load(CacheDir.file(_userConfig.dataDirPath, 'appdetails_cache.json'));
+    _appDetailsCache ??= _newAppDetailsCache();
     final cache = _appDetailsCache!;
     var info = cache.get(baseId);
     if (info == null) {
@@ -7001,6 +7002,7 @@ class _PreviewShellState extends State<PreviewShell>
                     ),
                   ),
                 if (_achCountSteam) _steamProfileKpi(p),
+                _achPotentialKpi(p),
                 _miniKpi(
                   p,
                   p.playfulBadges ? 'Hunter-Level' : tr('Offene Spiele'),
@@ -8037,7 +8039,8 @@ class _PreviewShellState extends State<PreviewShell>
     if (totals.isEmpty) return;
     if (_catalogCache && _catalog != null) {
       // v3.6.2: the rest of Steam after the own games (map order = library first)
-      _catalog!.achievementTotals().forEach((a, c) => totals.putIfAbsent(a, () => c));
+      // v3.6.3: only apps that really have achievements (store details)
+      _catalog!.profileCandidates().forEach((a, c) => totals.putIfAbsent(a, () => c));
     }
     _profileScanAgain = false;
     unawaited(_maybeStartCatalog());
@@ -8139,9 +8142,63 @@ class _PreviewShellState extends State<PreviewShell>
 
   SteamCatalog _ensureCatalog() => _catalog ??= SteamCatalog.load(_catalogPath());
 
+  /// App-details cache; with the whole-Steam catalog on, the catalog answers first (v3.6.3).
+  AppDetailsCache _newAppDetailsCache() {
+    final cache = AppDetailsCache.load(CacheDir.file(_userConfig.dataDirPath, 'appdetails_cache.json'));
+    if (_catalogCache) {
+      cache.fallback = (appid) {
+        final cat = _catalog;
+        return cat == null ? null : catalogAppInfo(cat, appid);
+      };
+    }
+    return cache;
+  }
+
+  /// v3.6.3: free items the whole-Steam catalog knows but the store search did not list.
+  int _mergeCatalogFreeCandidates() {
+    final cat = _catalog;
+    if (!_catalogCache || cat == null || !_usingRealSteam) return 0;
+    final o = _currentFreeScanOptions();
+    final kinds = <int>{
+      if (o.includeGames) kCatFreeKinds['games']!,
+      if (o.includeDemos) kCatFreeKinds['demos']!,
+      if (o.includeDlc) kCatFreeKinds['dlc']!,
+      if (o.includeSoftware) kCatFreeKinds['software']!,
+      if (o.includeSoundtracks) kCatFreeKinds['soundtracks']!,
+      if (o.includeMods) kCatFreeKinds['mods']!,
+    };
+    final found = catalogFreeCandidates(cat, kinds,
+        onlyAchievements: o.onlyAchievements, onlyCards: o.onlyTradingCards, term: o.searchTerm);
+    if (found.isEmpty) return 0;
+    final owned = {for (final g in _games) g.appid};
+    final seen = {for (final x in _freePackages) x.appid};
+    const typeOf = {0: 'game', 1: 'demo', 2: 'mod', 4: 'dlc', 6: 'software', 11: 'soundtrack'};
+    final add = <PreviewFreePackage>[];
+    for (final (appid, package, name) in found) {
+      if (seen.contains(appid) || (o.skipOwned && owned.contains(appid))) continue;
+      final e = cat.apps[appid]!;
+      add.add(PreviewFreePackage(
+        appid: appid,
+        subid: package,
+        name: name.isEmpty ? 'App $appid' : name,
+        achievements: e.achievements ?? 0,
+        isDemo: e.kind == 1,
+        itemType: typeOf[e.kind] ?? 'unknown',
+        hasTradingCards: e.cards,
+      ));
+    }
+    if (add.isEmpty) return 0;
+    setState(() => _freePackages.addAll(add));
+    _addLog(tr('Katalog: {0} weitere kostenlose Einträge ergänzt, die die Store-Suche nicht gezeigt hat.', [_fmtNum(add.length)]),
+        tag: 'catalog');
+    return add.length;
+  }
+
   Future<void> _maybeStartCatalog() async {
     if (!_catalogCache || _catalogRunning || !_usingRealSteam) return;
+    final firstLoad = _catalog == null;
     final cat = _ensureCatalog();
+    if (firstLoad && mounted) _mergeCatalogFreeCandidates();
     if (cat.isDue() && _hasCatalogKey) unawaited(_startCatalogUpdate());
   }
 
@@ -8227,7 +8284,186 @@ class _PreviewShellState extends State<PreviewShell>
     }
     // Free Packages: every known count need not be asked again
     unawaited(FreePackagesService.saveAchievementCountsToCache(_cacheDataDir, cat.knownCounts(), onlyMissing: true));
+    _appDetailsCache = null; // picks up the catalog as its first source
+    _mergeCatalogFreeCandidates();
     if (_catalogCache) _restartProfileScanSoft();
+  }
+
+  /// v3.6.3: rows of the catalog statistics (also used by tests).
+  List<(String, String)> catalogStatsRows() {
+    final cat = _ensureCatalog();
+    final st = catalogStats(cat, owned: {for (final g in _games) g.appid});
+    final dec = L10n.language == 'de' ? ',' : '.';
+    String pct(int part, int whole) =>
+        whole == 0 ? _fmtNum(part) : '${_fmtNum(part)} (${(part * 100 / whole).toStringAsFixed(1).replaceAll('.', dec)} %)';
+    final rows = <(String, String)>[
+      (tr('Apps im Katalog'), _fmtNum(st.apps)),
+      (tr('… davon mit Store-Details'), pct(st.withDetails, st.apps)),
+      for (final e in st.byKind.entries) ('   ${tr(kCatKindNamesDe[e.key] ?? e.key)}', pct(e.value, st.apps)),
+      (tr('Gerade kostenlos (Free-to-Play + 0-€-Angebote)'), _fmtNum(st.freeNow)),
+      (tr('Free-to-Play / immer kostenlos'), _fmtNum(st.freeToPlay)),
+      (tr('Gerade -100 %-Aktionen'), _fmtNum(st.giveaways)),
+      (tr('Gerade im Angebot'), _fmtNum(st.discounted)),
+      (tr('Mit Achievements'), pct(st.withAchievements, st.apps)),
+      (tr('Achievements auf ganz Steam'), _fmtNum(st.achievementsTotal)),
+      (tr('Mit Sammelkarten'), pct(st.withCards, st.apps)),
+      (tr('Davon in deiner Bibliothek'), pct(st.owned, st.apps)),
+      (tr('Davon deine Spiele mit Achievements'), pct(st.ownedWithAchievements, st.withAchievements)),
+    ];
+    if (_achCountSteam) {
+      final sum = pfSummarize({for (final e in cat.profileCandidates().entries) e.key: e.value}, _profileStatuses);
+      rows.add((tr('Steam-Profil-Prüfung erledigt'), pct(sum.checked, sum.checked + sum.open)));
+      rows.add((tr('„Steam lernt dieses Spiel noch kennen“'), _fmtNum(sum.limited)));
+    }
+    final synced = st.syncedAt > 0
+        ? DateTime.fromMillisecondsSinceEpoch((st.syncedAt * 1000).round()).toString().substring(0, 16)
+        : '–';
+    rows.add((tr('Letzter Abgleich der App-Liste'), synced));
+    return rows;
+  }
+
+  /// v3.6.3: achievements with every free package redeemed (library + Free Packages + catalog).
+  AchievementPotential achievementPotentialNow({bool loadCatalog = false}) {
+    final owned = <int, (int, int)>{for (final g in _games) g.appid: (g.achUnlocked, g.achTotal)};
+    final free = <(int, String, int)>[for (final f in _freePackages) (f.appid, f.name, f.achievements)];
+    var cat = _catalog;
+    if (cat == null && loadCatalog && _catalogCache) cat = _ensureCatalog();
+    if (cat != null && cat.apps.isNotEmpty) {
+      for (final (appid, _, name) in catalogFreeCandidates(cat, kCatFreeKinds.values.toSet())) {
+        final e = cat.apps[appid]!;
+        free.add((appid, name, e.achievements ?? (e.storeAch == false ? 0 : -1)));
+      }
+    }
+    return achievementPotential(owned, free);
+  }
+
+  /// v3.6.3: rows of the achievement potential dialog (also used by tests).
+  List<(String, String)> achPotentialRows(AchievementPotential pot) {
+    final dec = L10n.language == 'de' ? ',' : '.';
+    return [
+      (tr('Deine Achievements (freigeschaltet / gesamt)'), '${_fmtNum(pot.ownedUnlocked)} / ${_fmtNum(pot.ownedTotal)}'),
+      (tr('Deine Spiele mit Achievements'), _fmtNum(pot.ownedGames)),
+      (tr('Free Packages, die du noch nicht besitzt'), _fmtNum(pot.freeApps)),
+      (tr('Davon mit Achievements'), _fmtNum(pot.freeWithAch)),
+      (tr('Deren Achievements'), '+${_fmtNum(pot.freeAchievements)}'),
+      if (pot.freeUnknown > 0) (tr('Davon Achievement-Zahl noch unbekannt'), _fmtNum(pot.freeUnknown)),
+      (tr('Insgesamt möglich (alles eingelöst)'), _fmtNum(pot.total)),
+      (tr('Noch freizuschalten'), _fmtNum(pot.open)),
+      (tr('Schon freigeschaltet vom Möglichen'), '${(pot.fraction * 100).toStringAsFixed(1).replaceAll('.', dec)} %'),
+    ];
+  }
+
+  Widget _achPotentialKpi(AppPalette p) {
+    final pot = achievementPotentialNow();
+    return Tooltip(
+      message: tr('Annahme: Jedes Free Package aus der Free-Packages-Liste (und mit ganzem Steam-Katalog jede kostenlose App im Katalog) wird eingelöst, und jedes Achievement darin lässt sich freischalten. Apps, die du schon besitzt, zählen nur einmal.'),
+      child: InkWell(
+        key: const ValueKey('ach_potential'),
+        onTap: () => unawaited(_showAchPotential()),
+        child: _miniKpi(p, tr('Möglich mit allen Free Packages'), _fmtNum(pot.total),
+            '+${_fmtNum(pot.freeAchievements)} ${tr('aus {0} Free Packages', [_fmtNum(pot.freeWithAch)])}', p.accent),
+      ),
+    );
+  }
+
+  Future<void> _showAchPotential() async {
+    final p = AppPalette.of(widget.preset);
+    await showDialog<void>(
+      context: context,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setD) {
+          final pot = achievementPotentialNow(loadCatalog: true);
+          TextStyle num() => TextStyle(color: p.text, fontSize: 13, fontFeatures: const [FontFeature.tabularFigures()]);
+          Widget line(String a, String b) => Padding(
+                padding: const EdgeInsets.symmetric(vertical: 3),
+                child: Row(children: [
+                  Expanded(child: Text(a, style: TextStyle(color: p.text, fontSize: 13))),
+                  Text(b, style: num()),
+                ]),
+              );
+          return AlertDialog(
+            backgroundColor: p.surface,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(p.cardRadius),
+              side: BorderSide(color: p.cardBorder),
+            ),
+            title: Text(tr('Achievement-Potenzial mit allen Free Packages'), style: TextStyle(color: p.text)),
+            content: SizedBox(
+              width: 560,
+              child: SingleChildScrollView(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    for (final (what, count) in achPotentialRows(pot)) line(what, count),
+                    if (pot.top.isNotEmpty) ...[
+                      const SizedBox(height: 10),
+                      Text(tr('Free Packages mit den meisten Achievements:'),
+                          style: TextStyle(color: p.muted, fontSize: 12, fontWeight: FontWeight.w600)),
+                      for (final (ach, _, name) in pot.top) line(name, _fmtNum(ach)),
+                    ],
+                    const SizedBox(height: 8),
+                    Text(tr('Annahme: Jedes Free Package aus der Free-Packages-Liste (und mit ganzem Steam-Katalog jede kostenlose App im Katalog) wird eingelöst, und jedes Achievement darin lässt sich freischalten. Apps, die du schon besitzt, zählen nur einmal.'),
+                        style: TextStyle(color: p.muted, fontSize: 11.5, height: 1.35)),
+                  ],
+                ),
+              ),
+            ),
+            actions: [
+              TextButton(onPressed: () => setD(() {}), child: Text(tr('Aktualisieren'))),
+              TextButton(onPressed: () => Navigator.of(ctx).pop(), child: Text(tr('Schließen'))),
+            ],
+          );
+        },
+      ),
+    );
+  }
+
+  Future<void> _showCatalogStats() async {
+    final p = AppPalette.of(widget.preset);
+    await showDialog<void>(
+      context: context,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setD) {
+          final rows = catalogStatsRows();
+          return AlertDialog(
+            backgroundColor: p.surface,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(p.cardRadius),
+              side: BorderSide(color: p.cardBorder),
+            ),
+            title: Text(tr('Steam-Katalog-Statistik'), style: TextStyle(color: p.text)),
+            content: SizedBox(
+              width: 560,
+              child: SingleChildScrollView(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    for (final (what, count) in rows)
+                      Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 3),
+                        child: Row(children: [
+                          Expanded(child: Text(what, style: TextStyle(color: p.text, fontSize: 13))),
+                          Text(count,
+                              style: TextStyle(color: p.text, fontSize: 13, fontFeatures: const [FontFeature.tabularFigures()])),
+                        ]),
+                      ),
+                    const SizedBox(height: 8),
+                    Text(tr('Alles stammt aus steam_catalog.json im Cache-Ordner. Preise und Rabatte sind die des deutschen Stores und werden einmal am Tag neu gelesen.'),
+                        style: TextStyle(color: p.muted, fontSize: 11.5, height: 1.35)),
+                  ],
+                ),
+              ),
+            ),
+            actions: [
+              TextButton(onPressed: () => setD(() {}), child: Text(tr('Aktualisieren'))),
+              TextButton(onPressed: () => Navigator.of(ctx).pop(), child: Text(tr('Schließen'))),
+            ],
+          );
+        },
+      ),
+    );
   }
 
   String _catalogStatusText() {
@@ -8239,6 +8475,11 @@ class _PreviewShellState extends State<PreviewShell>
     if (_catalogRunning && pr != null && pr.phase == kCatPhaseList) {
       return tr('Lade die App-Liste von Steam: bisher {0} Apps …', [_fmtNum(pr.done)]);
     }
+    if (_catalogRunning && pr != null && pr.phase == kCatPhaseDetails) {
+      final minutes = (catalogSecondsLeft(pr) / 60).round().clamp(1, 1 << 30);
+      return tr('Lese Store-Details: {0} von {1} Apps (noch etwa {2} Min.) …',
+          [_fmtNum(pr.done), _fmtNum(pr.total), _fmtNum(minutes)]);
+    }
     if (_catalogRunning && pr != null && pr.phase == kCatPhaseCounts) {
       final minutes = (catalogSecondsLeft(pr) / 60).round().clamp(1, 1 << 30);
       return tr('Zähle Achievements: {0} von {1} Apps (noch etwa {2} Min.) …',
@@ -8246,7 +8487,7 @@ class _PreviewShellState extends State<PreviewShell>
     }
     final cat = _catalog;
     if (cat == null || cat.apps.isEmpty) return tr('Noch nicht geladen – „Katalog aktualisieren“ drücken.');
-    final totals = cat.achievementTotals();
+    final totals = cat.profileCandidates();
     if (!_achCountSteam) {
       return tr('Katalog: {0} Apps, {1} mit Achievements · die Profil-Prüfung ist aus (oben „Steam-Profil“ einschalten).',
           [_fmtNum(cat.apps.length), _fmtNum(totals.length)]);
@@ -9767,6 +10008,11 @@ class _PreviewShellState extends State<PreviewShell>
                   onPressed: () => unawaited(_catalogUpdateClicked(rebuild: true)),
                   child: Text(tr('Katalog neu erstellen …'), style: TextStyle(color: p.accent, fontSize: 12)),
                 ),
+                TextButton(
+                  key: const ValueKey('catalog_stats'),
+                  onPressed: () => unawaited(_showCatalogStats()),
+                  child: Text(tr('Katalog-Statistik …'), style: TextStyle(color: p.accent, fontSize: 12)),
+                ),
               ],
             ),
             const SizedBox(height: 4),
@@ -10656,6 +10902,7 @@ class _PreviewShellState extends State<PreviewShell>
     if (!mounted) return;
     setState(() => _scanningFreeStore = false);
     _showToast(tr('🔍 Store-Scan beendet: {0} neue Pakete gecacht!', [added]));
+    _mergeCatalogFreeCandidates();
   }
 
   /// "Neu laden" asks what to wipe first; the choice is remembered (same keys as Python).

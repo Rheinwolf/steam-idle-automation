@@ -18,6 +18,13 @@ app on Steam once, in the background:
 Everything lands in ``steam_catalog.json`` next to the other files (``Documents\\Steam Idle
 Automation``), sorted 0 to infinity. A new game is then already known when it arrives.
 
+v3.6.3: the catalog indexes EVERYTHING – games, demos, DLC, software, videos, soundtracks,
+hardware – and knows the store details of every app from ``IStoreBrowseService/GetItems``
+(no key, 200 apps per request): its kind, free or not, price and discount with the package,
+the base game of a DLC / demo, the demos of a game, achievements and trading cards. Demos the
+app list leaves out are added through their game. Achievements, Free Packages and the catalog
+statistics read from it.
+
 Two ways to refresh it:
 
 * **Update** – only apps that are new or changed since the last run are asked again
@@ -40,18 +47,37 @@ from . import safe_store
 from .debug_log import dlog_debug
 
 FILE_NAME = "steam_catalog.json"
-CATALOG_VERSION = 1
+CATALOG_VERSION = 2
 APP_LIST_URL = "https://api.steampowered.com/IStoreService/GetAppList/v1/"
 TOP_ACHIEVEMENTS_URL = "https://api.steampowered.com/IPlayerService/GetTopAchievementsForGames/v1/"
+STORE_ITEMS_URL = "https://api.steampowered.com/IStoreBrowseService/GetItems/v1/"
 USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) SteamIdleAutomation"
 PAGE_SIZE = 50000
 COUNT_BATCH = 100
 COUNT_DELAY_SECONDS = 0.3       # ~3 requests a second: far below the Web API's daily limit
+DETAILS_BATCH = 200             # GetItems answers 200 apps in well under a second
+DETAILS_DELAY_SECONDS = 0.5
+DETAILS_TTL_SECONDS = 24 * 3600  # store details (price, discount …) are asked again once a day
+DETAILS_FRESH_FOR_FREE = 48 * 3600   # Free Packages trusts catalog prices this long
+STORE_COUNTRY = "DE"
+CATEGORY_ACHIEVEMENTS = 22
+CATEGORY_CARDS = 29
+
+# EStoreAppType as GetItems answers it ("type"); -1 = Steam has no store entry for the app
+KIND_NO_STORE = -1
+KINDS = {0: "game", 1: "demo", 2: "mod", 3: "movie", 4: "dlc", 5: "guide", 6: "software",
+         7: "video", 8: "series", 9: "episode", 10: "hardware", 11: "music", 12: "beta",
+         13: "tool", 14: "advertising"}
+# the type words /api/appdetails uses (Free Packages' base-game check knows these)
+APPDETAILS_TYPES = {0: "game", 1: "demo", 2: "mod", 3: "video", 4: "dlc", 6: "application",
+                    7: "video", 8: "series", 9: "episode", 10: "hardware", 11: "music",
+                    12: "beta", 13: "tool", 14: "advertising"}
 REFRESH_AFTER_SECONDS = 24 * 3600
 OVERLAP_SECONDS = 3600          # ask a little further back than the last run, nothing slips through
 
 PHASE_IDLE = "idle"
 PHASE_LIST = "list"
+PHASE_DETAILS = "details"
 PHASE_COUNTS = "counts"
 PHASE_DONE = "done"
 ERR_NO_KEY = "no_key"
@@ -67,6 +93,65 @@ class CatalogApp:
     name: str = ""
     modified: int = 0
     achievements: Optional[int] = None   # None = not asked yet, 0 = no achievements
+    # store details (v3.6.3) – details_at 0 = not asked yet
+    kind: Optional[int] = None           # EStoreAppType, KIND_NO_STORE = no store entry
+    free: bool = False                   # free to play / always free
+    price: int = -1                      # cheapest purchase option in cents (-1 = none shown)
+    discount: int = 0                    # its discount in percent (100 = giveaway)
+    package: int = 0                     # its package (SubID)
+    parent: int = 0                      # base game of a DLC / demo / soundtrack
+    store_ach: Optional[bool] = None     # the store page lists "Steam Achievements"
+    cards: bool = False                  # the store page lists "Steam Trading Cards"
+    details_at: float = 0.0
+
+    @property
+    def kind_name(self) -> str:
+        if self.kind is None:
+            return "unknown"
+        if self.kind == KIND_NO_STORE:
+            return "no_store"
+        return KINDS.get(self.kind, "other")
+
+    @property
+    def free_now(self) -> bool:
+        """Costs nothing right now: free to play or a purchase option at 0 (a -100 % giveaway)."""
+        return self.kind is not None and self.kind >= 0 and (self.free or (self.package > 0 and self.price == 0))
+
+
+def _app_to_json(e: CatalogApp) -> dict:
+    """Only what is known: an app without store details stays three keys long (the file is big)."""
+    out: dict[str, Any] = {"ach": e.achievements, "modified": e.modified, "name": e.name}
+    if e.details_at:
+        out["details_at"] = round(e.details_at)
+        out["kind"] = e.kind
+        if e.kind is not None and e.kind >= 0:
+            out["store_ach"] = e.store_ach
+            if e.free:
+                out["free"] = True
+            if e.cards:
+                out["cards"] = True
+            if e.price >= 0:
+                out["price"] = e.price
+            if e.discount:
+                out["discount"] = e.discount
+            if e.package:
+                out["package"] = e.package
+            if e.parent:
+                out["parent"] = e.parent
+    return out
+
+
+def _app_from_json(val: dict) -> CatalogApp:
+    ach = val.get("ach")
+    kind = val.get("kind")
+    store_ach = val.get("store_ach")
+    return CatalogApp(
+        str(val.get("name") or ""), int(val.get("modified") or 0), None if ach is None else max(0, int(ach)),
+        kind=None if kind is None else int(kind), free=val.get("free") is True,
+        price=int(val.get("price", -1) if val.get("price") is not None else -1),
+        discount=int(val.get("discount") or 0), package=int(val.get("package") or 0),
+        parent=int(val.get("parent") or 0), store_ach=store_ach if isinstance(store_ach, bool) else None,
+        cards=val.get("cards") is True, details_at=float(val.get("details_at") or 0.0))
 
 
 class SteamCatalog:
@@ -88,9 +173,7 @@ class SteamCatalog:
                 for key, val in (raw.get("apps") or {}).items():
                     if not isinstance(val, dict):
                         continue
-                    ach = val.get("ach")
-                    self.apps[int(key)] = CatalogApp(str(val.get("name") or ""), int(val.get("modified") or 0),
-                                                     None if ach is None else max(0, int(ach)))
+                    self.apps[int(key)] = _app_from_json(val)
             except (ValueError, TypeError, AttributeError):
                 self.apps, self.synced_at, self.complete, self.resume_appid = {}, 0.0, False, 0
 
@@ -104,12 +187,37 @@ class SteamCatalog:
         return {a: e.achievements for a, e in self.apps.items() if e.achievements is not None}
 
     def needs_counts(self) -> list[int]:
-        return sorted(a for a, e in self.apps.items() if e.achievements is None)
+        """Apps whose achievement count is still unknown – except those the store says have none."""
+        return sorted(a for a, e in self.apps.items() if e.achievements is None and e.store_ach is not False)
+
+    def needs_details(self, now: Optional[float] = None) -> list[int]:
+        stamp = time.time() if now is None else now
+        return sorted(a for a, e in self.apps.items() if not e.details_at or stamp - e.details_at > DETAILS_TTL_SECONDS)
+
+    def profile_candidates(self) -> dict[int, int]:
+        """Apps the Steam-profile check should visit: achievements counted, and not a store app without them."""
+        return {a: e.achievements for a, e in self.apps.items() if e.achievements and e.store_ach is not False}
+
+    def app_info(self, appid: int, now: Optional[float] = None, max_age: float = DETAILS_FRESH_FOR_FREE):
+        """The store details of one app as Free Packages' ``AppInfo`` (None = unknown or too old)."""
+        from .store_userdata import AppInfo   # late import: store_userdata does not import this module
+        entry = self.apps.get(appid)
+        stamp = time.time() if now is None else now
+        if entry is None or entry.kind is None or not entry.details_at or stamp - entry.details_at > max_age:
+            return None
+        if entry.kind == KIND_NO_STORE:
+            return None   # GetItems knows nothing: let the store page explain why
+        price_text = f"{entry.price / 100:.2f}" if entry.price >= 0 else ""
+        return AppInfo(ok=True, type=APPDETAILS_TYPES.get(entry.kind, "other"), parent=entry.parent,
+                       parent_name=self.apps[entry.parent].name if entry.parent in self.apps else "",
+                       checked_at=entry.details_at, is_free=True if entry.free else False,
+                       discount=entry.discount, price_final=entry.price, price_text=price_text)
 
     def is_due(self, now: Optional[float] = None) -> bool:
-        """True when the catalog was never finished or the last update is older than a day."""
+        """True when the catalog was never finished, something is still missing or the last update is a day old."""
         stamp = time.time() if now is None else now
-        return not self.complete or bool(self.needs_counts()) or stamp - self.synced_at > REFRESH_AFTER_SECONDS
+        return (not self.complete or bool(self.needs_counts()) or bool(self.needs_details(stamp))
+                or stamp - self.synced_at > REFRESH_AFTER_SECONDS)
 
     # -- writing ---------------------------------------------------------------------------
     def merge_app(self, appid: int, name: str, modified: int) -> bool:
@@ -117,8 +225,11 @@ class SteamCatalog:
         entry = self.apps.get(appid)
         if entry is not None and entry.modified == modified and entry.name == name:
             return False
-        if entry is None or entry.modified != modified:
-            self.apps[appid] = CatalogApp(name, modified, None)   # (new) changes: count again
+        if entry is None:
+            self.apps[appid] = CatalogApp(name, modified, None)
+        elif entry.modified != modified:
+            entry.name, entry.modified = name, modified        # changed: count and look again
+            entry.achievements, entry.details_at = None, 0.0
         else:
             entry.name = name
         self._dirty = True
@@ -128,6 +239,62 @@ class SteamCatalog:
         entry = self.apps.setdefault(appid, CatalogApp())
         entry.achievements = max(0, int(count))
         self._dirty = True
+
+    def set_details(self, appid: int, item: dict, now: float) -> list[int]:
+        """Store one GetItems answer. Returns the demo AppIDs it names (to add them to the catalog)."""
+        entry = self.apps.setdefault(appid, CatalogApp())
+        entry.details_at = now
+        self._dirty = True
+        if int(item.get("success") or 0) != 1:
+            entry.kind = KIND_NO_STORE
+            return []
+        try:
+            entry.kind = int(item.get("type") or 0)
+        except (TypeError, ValueError):
+            entry.kind = 0
+        if item.get("name") and not entry.name:
+            entry.name = str(item.get("name"))
+        entry.free = item.get("is_free") is True
+        best = item.get("best_purchase_option") if isinstance(item.get("best_purchase_option"), dict) else {}
+        try:
+            entry.price = int(best["final_price_in_cents"]) if "final_price_in_cents" in best else -1
+        except (TypeError, ValueError):
+            entry.price = -1
+        try:
+            entry.discount = int(best.get("discount_pct") or 0)
+        except (TypeError, ValueError):
+            entry.discount = 0
+        try:
+            entry.package = int(best.get("packageid") or 0)
+        except (TypeError, ValueError):
+            entry.package = 0
+        cats = item.get("categories") if isinstance(item.get("categories"), dict) else {}
+        feature = {int(c) for c in cats.get("feature_categoryids") or [] if str(c).isdigit()}
+        entry.store_ach = CATEGORY_ACHIEVEMENTS in feature
+        entry.cards = CATEGORY_CARDS in feature
+        if not entry.store_ach and entry.achievements is None:
+            entry.achievements = 0     # the store says: none – no need to count
+        related = item.get("related_items") if isinstance(item.get("related_items"), dict) else {}
+        try:
+            entry.parent = int(related.get("parent_appid") or 0)
+        except (TypeError, ValueError):
+            entry.parent = 0
+        demos: list[int] = []
+        for key in ("demo_appid", "standalone_demo_appid"):
+            for raw in related.get(key) or []:
+                try:
+                    demos.append(int(raw))
+                except (TypeError, ValueError):
+                    pass
+        return sorted(set(demos))
+
+    def add_found(self, appid: int) -> bool:
+        """An app found through another one (a game's demo). True when it is new to the catalog."""
+        if appid <= 0 or appid in self.apps:
+            return False
+        self.apps[appid] = CatalogApp()
+        self._dirty = True
+        return True
 
     def detach(self) -> None:
         """Never write this object to disk again ("rebuild" while an update still runs)."""
@@ -142,8 +309,7 @@ class SteamCatalog:
             "synced_at": round(self.synced_at, 1),
             "complete": self.complete,
             "resume_appid": self.resume_appid,
-            "apps": {str(a): {"ach": e.achievements, "modified": e.modified, "name": e.name}
-                     for a, e in self.apps.items()},
+            "apps": {str(a): _app_to_json(e) for a, e in self.apps.items()},
         }
         try:
             self.path.parent.mkdir(parents=True, exist_ok=True)
@@ -166,7 +332,7 @@ class CatalogProgress:
 
     @property
     def running(self) -> bool:
-        return self.phase in (PHASE_LIST, PHASE_COUNTS)
+        return self.phase in (PHASE_LIST, PHASE_DETAILS, PHASE_COUNTS)
 
 
 def _get_json(url: str, opener: Callable[..., Any], timeout: float = 60) -> dict:
@@ -184,6 +350,7 @@ def fetch_app_list_page(api_key: str, last_appid: int, if_modified_since: int,
                         opener: Callable[..., Any] = urllib.request.urlopen) -> tuple[list[dict], bool, int]:
     """One page of ``GetAppList``: ``(apps, have_more, last_appid)``."""
     params = {"key": api_key, "include_games": "true", "include_dlc": "true", "include_software": "true",
+              "include_videos": "true", "include_hardware": "true",
               "max_results": str(PAGE_SIZE), "last_appid": str(max(0, last_appid))}
     if if_modified_since > 0:
         params["if_modified_since"] = str(if_modified_since)
@@ -211,12 +378,36 @@ def fetch_counts(api_key: str, steam_id: str, appids: list[int],
     return out
 
 
+def fetch_store_items(appids: list[int], opener: Callable[..., Any] = urllib.request.urlopen,
+                      country: str = STORE_COUNTRY) -> dict[int, dict]:
+    """Store details of up to 200 apps (no key). Apps Steam leaves out come back as ``{"success": 0}``."""
+    req = {"ids": [{"appid": a} for a in appids],
+           "context": {"language": "english", "country_code": country},
+           "data_request": {"include_basic_info": False}}
+    url = STORE_ITEMS_URL + "?" + urllib.parse.urlencode({"input_json": json.dumps(req, separators=(",", ":"))})
+    data = _get_json(url, opener, timeout=60)
+    items = (data.get("response") or {}).get("store_items") or []
+    out: dict[int, dict] = {a: {"success": 0} for a in appids}
+    for pos, item in enumerate(items):
+        if not isinstance(item, dict):
+            continue
+        aid = item.get("appid") or item.get("id")
+        try:
+            aid = int(aid) if aid else appids[pos]   # unknown apps come back without an id, in order
+        except (TypeError, ValueError, IndexError):
+            continue
+        if aid in out:
+            out[aid] = item
+    return out
+
+
 def update(catalog: SteamCatalog, api_key: str, steam_id: str, *,
            opener: Callable[..., Any] = urllib.request.urlopen,
            on_progress: Optional[Callable[[CatalogProgress], None]] = None,
            should_stop: Callable[[], bool] = lambda: False,
            sleep: Callable[[float], None] = time.sleep,
            count_delay: float = COUNT_DELAY_SECONDS,
+           details_delay: float = DETAILS_DELAY_SECONDS,
            now: Optional[float] = None) -> CatalogProgress:
     """Bring the catalog up to date: new/changed apps from the app list, then their counts.
 
@@ -276,7 +467,46 @@ def update(catalog: SteamCatalog, api_key: str, steam_id: str, *,
         report()
         return prog
 
-    # 2. achievement counts of every app not counted yet
+    # 2. store details: kind, price, base game, demos, achievements / cards (no key needed)
+    clock = (lambda: now) if now is not None else time.time
+    todo = catalog.needs_details(clock())
+    prog.phase, prog.done, prog.total = PHASE_DETAILS, 0, len(todo)
+    report()
+    failures = 0
+    pos = 0
+    while pos < len(todo) and not should_stop():
+        chunk = todo[pos:pos + DETAILS_BATCH]
+        try:
+            answers = fetch_store_items(chunk, opener)
+        except CatalogError as exc:
+            dlog_debug("catalog", f"details: {exc}")
+            failures += 1
+            if failures >= 5:
+                prog.error = ERR_NETWORK
+                break
+            sleep(60.0 if "429" in str(exc) else 10.0 * failures)
+            continue
+        failures = 0
+        stamp = clock()
+        for appid, item in answers.items():
+            for demo in catalog.set_details(appid, item, stamp):
+                if catalog.add_found(demo):
+                    todo.append(demo)          # demos the app list leaves out
+                    prog.total += 1
+                    prog.new_or_changed += 1
+        pos += len(chunk)
+        prog.done = pos
+        if (pos // DETAILS_BATCH) % 25 == 0:
+            catalog.save()
+        report()
+        sleep(details_delay)
+    catalog.save()
+    if should_stop() or prog.error:
+        prog.phase = PHASE_DONE
+        report()
+        return prog
+
+    # 3. achievement counts of every app not counted yet
     todo = catalog.needs_counts()
     prog.phase, prog.done, prog.total = PHASE_COUNTS, 0, len(todo)
     report()
@@ -322,8 +552,87 @@ def merge_into_free_cache(counts: dict[int, int], achievements: dict[int, int]) 
 
 
 def list_seconds_left(prog: CatalogProgress) -> float:
-    """Rough rest of the counting phase (the app list itself takes about a minute)."""
+    """Rough rest of the running phase (the app list itself takes about a minute)."""
+    if prog.phase == PHASE_DETAILS:
+        return max(0, prog.total - prog.done) / DETAILS_BATCH * (DETAILS_DELAY_SECONDS + 0.8)
     if prog.phase == PHASE_COUNTS:
         batches = max(0, prog.total - prog.done) / COUNT_BATCH
         return batches * (COUNT_DELAY_SECONDS + 0.7)
     return 60.0 if prog.phase == PHASE_LIST else 0.0
+
+
+# -- other tabs reading from the catalog (v3.6.3) ------------------------------------------
+
+FREE_KINDS = {"games": 0, "demos": 1, "mods": 2, "dlc": 4, "software": 6, "soundtracks": 11}
+
+
+def free_candidates(catalog: SteamCatalog, kinds: set[int], *, only_achievements: bool = False,
+                    only_cards: bool = False, term: str = "", now: Optional[float] = None,
+                    max_age: float = DETAILS_FRESH_FOR_FREE) -> list[tuple[int, int, str]]:
+    """Apps the catalog knows to cost nothing right now: ``[(appid, package, name), …]`` sorted 0 to ∞.
+
+    Free Packages adds them to its list next to the store search (free DLC that the search
+    hides, -100 % giveaways …). Only fresh store details count – prices change.
+    """
+    stamp = time.time() if now is None else now
+    needle = (term or "").strip().lower()
+    out: list[tuple[int, int, str]] = []
+    for appid in sorted(catalog.apps):
+        e = catalog.apps[appid]
+        if e.kind not in kinds or not e.free_now or not e.details_at or stamp - e.details_at > max_age:
+            continue
+        if only_achievements and not e.store_ach:
+            continue
+        if only_cards and not e.cards:
+            continue
+        if needle and needle not in e.name.lower():
+            continue
+        out.append((appid, e.package if e.price == 0 else 0, e.name))
+    return out
+
+
+@dataclass
+class CatalogStats:
+    apps: int = 0
+    with_details: int = 0
+    by_kind: dict = None            # kind name -> number of apps
+    free_now: int = 0
+    free_to_play: int = 0
+    giveaways: int = 0              # -100 % right now
+    discounted: int = 0
+    with_achievements: int = 0
+    achievements_total: int = 0
+    with_cards: int = 0
+    owned: int = 0
+    owned_with_achievements: int = 0
+    synced_at: float = 0.0
+
+
+def stats(catalog: SteamCatalog, owned: Optional[set[int]] = None) -> CatalogStats:
+    """Numbers for the catalog statistics window."""
+    mine = owned or set()
+    st = CatalogStats(apps=len(catalog.apps), by_kind={}, synced_at=catalog.synced_at)
+    for appid, e in catalog.apps.items():
+        name = e.kind_name
+        st.by_kind[name] = st.by_kind.get(name, 0) + 1
+        if e.details_at:
+            st.with_details += 1
+        if e.free_now:
+            st.free_now += 1
+        if e.free and e.kind is not None and e.kind >= 0:
+            st.free_to_play += 1
+        if e.discount >= 100 and e.price == 0:
+            st.giveaways += 1
+        elif e.discount > 0:
+            st.discounted += 1
+        if e.achievements:
+            st.with_achievements += 1
+            st.achievements_total += e.achievements
+        if e.cards:
+            st.with_cards += 1
+        if appid in mine:
+            st.owned += 1
+            if e.achievements:
+                st.owned_with_achievements += 1
+    st.by_kind = dict(sorted(st.by_kind.items(), key=lambda kv: (-kv[1], kv[0])))
+    return st

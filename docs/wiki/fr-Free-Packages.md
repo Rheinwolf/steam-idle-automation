@@ -24,6 +24,8 @@ Le programme demande à Steam ce que vous possédez déjà, ce qui est dans votr
 
 **DLC, bandes-son et mods (3.3.5) :** le jeu de base vient des données de la boutique Steam ou, pour les mods communautaires, de la page de la boutique. Steam refuse un tel paquet sans son jeu de base avec un HTTP 500 vide ; le programme vérifie alors la boutique, ignore le paquet définitivement (*needs the base game …*) et ne le compte pas comme signe de cooldown.
 
+**Depuis le catalogue** (3.6.3) : avec *Mettre en cache tout le catalogue Steam*, le jeu de base et le test payant/gratuit viennent d'abord du catalogue, et les applications gratuites du catalogue que vous ne possédez pas encore (0 € avec un paquet, free to play) sont ajoutées à la liste.
+
 **Free Packages : jeux de base gratuits, jeux payants, bouton Réessayer (3.3.6):**
 
 - **Jeu de base gratuit d'abord :** quand un DLC exige un jeu de base lui-même gratuit (free-to-play ou offert à -100 %), le programme ajoute d'abord le jeu de base puis le DLC, au lieu d'ignorer le DLC pour toujours. Certains free-to-play (p. ex. *Simutrans*) ne s'ajoutent que dans le client Steam – le DLC l'indique alors, et clic droit › *Ajouter le jeu de base dans Steam (client)* ouvre la fenêtre d'installation de Steam (fermez-la, le jeu reste dans la bibliothèque).

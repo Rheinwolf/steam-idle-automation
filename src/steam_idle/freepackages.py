@@ -2783,3 +2783,64 @@ def probe_cooldown_ready(
         return "still_cooldown", item, detail
 
     return "exhausted", None, "no pending items"
+
+
+# ---------------------------------------------------------------------------
+# v3.6.3: achievement potential – what the library would hold with every free package redeemed
+# ---------------------------------------------------------------------------
+@dataclass
+class AchievementPotential:
+    owned_games: int = 0           # library games with achievements
+    owned_unlocked: int = 0
+    owned_total: int = 0
+    free_apps: int = 0             # free packages not in the library yet (one per app)
+    free_with_ach: int = 0         # … of them with achievements
+    free_achievements: int = 0     # their achievements together
+    free_unknown: int = 0          # … whose count is not known yet
+    top: list = field(default_factory=list)   # [(achievements, appid, name)], most first
+
+    @property
+    def total(self) -> int:
+        return self.owned_total + self.free_achievements
+
+    @property
+    def open(self) -> int:
+        return max(0, self.total - self.owned_unlocked)
+
+    @property
+    def fraction(self) -> float:
+        return self.owned_unlocked / self.total if self.total else 0.0
+
+
+def achievement_potential(owned: dict, free: Iterable, *, top_n: int = 25) -> AchievementPotential:
+    """Achievements you would have with every free package redeemed and every achievement unlocked.
+
+    ``owned``: ``{appid: (unlocked, total or None)}`` of the library. ``free``: ``(appid, name,
+    achievements or None)`` from the Free Packages list(s) and the catalog – apps already in the
+    library and repeats are left out, so nothing is counted twice.
+    """
+    pot = AchievementPotential()
+    for unlocked, total in owned.values():
+        if total:
+            pot.owned_games += 1
+            pot.owned_total += total
+            pot.owned_unlocked += min(max(0, unlocked or 0), total)
+    seen: dict = {}
+    for appid, name, ach in free:
+        if not appid or appid in owned:
+            continue
+        prev = seen.get(appid)
+        if prev is not None and (prev[1] is not None or ach is None):
+            continue
+        seen[appid] = (name or (prev[0] if prev else ""), ach)
+    for appid, (name, ach) in seen.items():
+        pot.free_apps += 1
+        if ach is None:
+            pot.free_unknown += 1
+        elif ach > 0:
+            pot.free_with_ach += 1
+            pot.free_achievements += ach
+            pot.top.append((ach, appid, name or f"App {appid}"))
+    pot.top.sort(key=lambda r: (-r[0], r[1]))
+    del pot.top[top_n:]
+    return pot

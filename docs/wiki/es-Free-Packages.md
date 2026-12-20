@@ -24,6 +24,8 @@ El programa pregunta a Steam qué tienes, qué está en tu lista de deseados e i
 
 **DLC, bandas sonoras y mods (3.3.5):** el juego base sale de los datos de la tienda de Steam o, en los mods de la comunidad, de la página de la tienda. Steam rechaza un paquete así sin su juego base con un HTTP 500 vacío; el programa comprueba entonces la tienda, omite el paquete para siempre (*needs the base game …*) y no lo cuenta como señal de cooldown.
 
+**Desde el catálogo** (3.6.3): con *Guardar en caché todo el catálogo de Steam*, el juego base y la comprobación de pago/gratis salen primero del catálogo, y las aplicaciones gratis del catálogo que aún no tienes (0 € con paquete, free to play) se añaden a la lista.
+
 **Free Packages: juegos base gratuitos, juegos de pago, botón Reintentar (3.3.6):**
 
 - **Primero el juego base gratuito:** cuando un DLC necesita un juego base que es gratuito (free-to-play o regalo al -100 %), el programa añade primero el juego base y luego el DLC, en vez de omitir el DLC para siempre. Algunos free-to-play (p. ej. *Simutrans*) solo se añaden desde el cliente de Steam – entonces el DLC lo indica, y clic derecho › *Añadir juego base en Steam (cliente)* abre la ventana de instalación de Steam (ciérrala, el juego queda en la biblioteca).
