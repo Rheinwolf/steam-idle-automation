@@ -10,7 +10,7 @@
 | `tests/` | Python 테스트(`unittest`), C로 만든 가짜 Steam 라이브러리 |
 | `packaging/` | PyInstaller/Inno Setup 스크립트, 빌드 도우미 |
 | `docs/` | `REMOTE_API.md`, `docs/i18n/<lang>/`의 번역, **이 위키는 `docs/wiki/`** |
-| `.github/workflows/` | `tests.yml`, `release.yml`, `wiki.yml` |
+| `.github/workflows/` | `tests.yml`, `release.yml`, `deploy.yml`, `wiki.yml` |
 
 ## 실행과 테스트
 

@@ -544,3 +544,21 @@ jobs:
         run: |
           tag="v${{ needs.release.outputs.version }}"
           gh release upload "$tag" "dist/SteamIdleAutomation-v${{ needs.release.outputs.version }}-iOS-unsigned.ipa" --clobber
+
+  # Every finished release is recorded as a GitHub deployment (environment
+  # "release", listed under "Deployments" on the repository page) that links to
+  # its release page. It runs only after every build job has uploaded its files,
+  # so a deployment always means "this version is complete and downloadable".
+  # Older versions can be recorded by hand with deploy.yml.
+  deploy:
+    needs: [release, build-windows, build-flutter-windows, build-combo-windows, build-macos-arm64, build-linux, build-mobile-android, build-mobile-ios]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      deployments: write
+    environment:
+      name: release
+      url: https://github.com/${{ github.repository }}/releases/tag/v${{ needs.release.outputs.version }}
+    steps:
+      - name: Release complete
+        run: echo "v${{ needs.release.outputs.version }} is complete – all files are on the release page."

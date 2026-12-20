@@ -10,7 +10,7 @@
 | `tests/` | Python testleri (`unittest`), C ile sahte Steam kütüphaneleri |
 | `packaging/` | PyInstaller/Inno Setup betikleri, derleme yardımcıları |
 | `docs/` | `REMOTE_API.md`, `docs/i18n/<lang>/` içinde çeviriler, **bu wiki `docs/wiki/` içinde** |
-| `.github/workflows/` | `tests.yml`, `release.yml`, `wiki.yml` |
+| `.github/workflows/` | `tests.yml`, `release.yml`, `deploy.yml`, `wiki.yml` |
 
 ## Çalıştırma ve test
 

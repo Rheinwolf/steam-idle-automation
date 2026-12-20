@@ -118,6 +118,7 @@ The program speaks **MCP** (Model Context Protocol), the open standard that Clau
 | Version | Content | Status |
 |---|---|---|
 | 0.0.2 | Project skeleton, license, documentation, translations | ✅ |
+| 0.0.3 | Fix: release workflow for the SHA-256 repository | ✅ |
 | 0.0.4 | Background worker (`steam_api64.dll` via `ctypes`, multiple SDK versions, optional achievements) | ✅ |
 | 0.0.5 | Tkinter GUI, library loading, filters, queue, progress file, `start.bat` | ✅ |
 | 0.0.6 | Modern dark interface with live overview: running games, time left, progress bars | ✅ |
@@ -125,8 +126,11 @@ The program speaks **MCP** (Model Context Protocol), the open standard that Clau
 | 0.0.8 | “Achievements only” mode: unlock achievements without idling playtime | ✅ |
 | 0.0.9 | Whole library: free licenses, installed apps/tools, own AppIDs, filters, library-wide progress | ✅ |
 | 0.1.0 | Complete local Steam library (`appinfo.vdf` / `packageinfo.vdf` / `localconfig.vdf`), auto `steam_api64.dll`, Portable & Installer `.exe` | ✅ |
+| 0.1.1 | Fix: Windows release smoke test in GitHub Actions | ✅ |
+| 0.1.2 | Fix: achievements with Steam SDK 1.35–1.49 DLLs (via ISteamClient) | ✅ |
 | 0.1.3 | Achievement pacing (max per game + delay in seconds) & selectable shared data folder (`Documents\Steam Idle Automation`) | ✅ |
 | 0.1.4 | Complete Achievements overview (`unlocked / total`, progress bars, open & finished games, live updates) | ✅ |
+| 0.1.5 | Start button that knows the current mode, preview of the achievement pacing | ✅ |
 | 0.1.6 | Separate Achievements concurrency (`Games at once`, default 1) independent from playtime idling | ✅ |
 | 0.1.7 | Optional API key (instant local Steam client mode + Pros/Cons comparison, hybrid API mode kept active) | ✅ |
 | 0.1.8 | Automatic Steam leftover cleanup (empty shader cache & orphaned registry for uninstalled games), UI tip & one-click Steam restart | ✅ |
@@ -151,6 +155,79 @@ The program speaks **MCP** (Model Context Protocol), the open standard that Clau
 | 0.3.7 | **1:1 Achievements Table ↔ Queue Sync & Right-Click Re-Queue:** Already-checked titles with server-protected achievements appear cleanly under `✔ checked (protected)` below genuine open games (zero jumping on Start/Stop), with right-click **↻ Re-check for achievements** | ✅ |
 | 0.3.8 | **Cross-Platform Stable Release (Windows x64, macOS Apple Silicon ARM64, Linux x86_64 & ARM64):** Full macOS/Linux Steamworks (`libsteam_api.dylib` Universal2/ARM64 & `libsteam_api.so` ELF64), Steam folders (incl. Flatpak/Snap), macOS/Linux UI polish, `.dmg` / `.tar.gz` / `.deb` packaging & 4-OS CI/Release pipeline | ✅ |
 | 0.3.9 | **Dark Unfocused Windows Titlebar, Clean Dropdowns & Right-Click Single-Item Start/Claim:** Native dark Windows 10/11 DWM caption bar that stays dark when unfocused, no sticky blue Combobox text highlight, and right-click single-game/package start & claim in all 3 modes (**⏱ Playtime**, **🏆 Achievements**, **🎁 Free Packages**) | ✅ |
+| 0.4.0 | Free Packages push new games live into Playtime and Achievements | ✅ |
+| 0.4.1 | Fix: closing a maximized window no longer clicks through to the window behind it | ✅ |
+| 0.4.2 | New edition: native Flutter/Dart desktop app | ✅ |
+| 0.4.3 | Flutter edition: all features of the Python app, plus regression tests | ✅ |
+| 0.4.4 | Flutter edition: all settings, cover cache, complete debug log and a Windows installer | ✅ |
+| 0.4.5 | Free Packages: live statistics, scan settings in place, 8 sort orders | ✅ |
+| 0.4.6 | Free Packages list fixed: achievements, sorting, pause reasons, names, AppID and selection | ✅ |
+| 0.4.7 | Flutter: settings that were only saved now really work, safety questions, "Show list" and "Test session" | ✅ |
+| 0.4.8 | Flutter: right-click menus, full skipped list, explanations, own data folder, store scan order | ✅ |
+| 0.4.9 | Flutter app in English and German with a language switch | ✅ |
+| 0.5.0 | Python app: Free Packages list order, status tabs and clickable tiles | ✅ |
+| 0.5.1 | Games Steam refuses are skipped during the Achievements run | ✅ |
+| 0.5.2 | Separate installers for Python and Flutter, correct version labels | ✅ |
+| 0.5.3 | Python/Tkinter and Flutter/Dart become two separate programs | ✅ |
+| 0.5.4 | The whole library is found again (Steam's new split appinfo cache) | ✅ |
+| 0.5.5 | Playtime order (least time left first) and a reliable stop at the target | ✅ |
+| 0.5.6 | One list in start order, Achievements tabs, Flutter Portable as a single EXE | ✅ |
+| 0.5.7 | 📱 Phone remote control for both programs | ✅ |
+| 0.5.8 | Combo Setup for both programs; every Setup is also the updater | ✅ |
+| 0.5.9 | A search box in every table column | ✅ |
+| 0.6.0 | Steam's real free-license limit, HTTP 403 fix, all 84 result codes | ✅ |
+| 0.6.1 | Portable versions for Linux (AppImage) and macOS (ZIP) | ✅ |
+| 0.6.2 | Owned games from the Steam account, check before claiming, ignore/wishlist filters | ✅ |
+| 0.6.3 | Protected achievements are skipped, refund protection | ✅ |
+| 0.6.4 | Steam login cookies kept in the Windows Credential Manager | ✅ |
+| 0.6.5 | 📱 Phone app for Android and iPhone | ✅ |
+| 0.6.6 | Free Packages: only giveaways, demos really off | ✅ |
+| 0.6.7 | Achievement view for each game: unlock or lock single achievements | ✅ |
+| 0.6.8 | Natural achievement unlocking: most common first, random pauses | ✅ |
+| 0.6.9 | Watcher mode: claims limited-time giveaways automatically | ✅ |
+| 0.7.0 | Clean up free licenses | ✅ |
+| 0.7.1 | Farm trading cards | ✅ |
+| 0.7.2 | Idling pauses while you play yourself | ✅ |
+| 0.7.3 | Uses Steam's own steamclient64.dll | ✅ |
+| 0.7.4 | Redeem many Steam keys at once | ✅ |
+| 0.7.5 | Wishlist and deal alarm | ✅ |
+| 0.7.6 | Disk space and installs | ✅ |
+| 0.7.7 | Encrypted phone remote (TLS with certificate pinning) | ✅ |
+| 0.7.8 | Savegame manager | ✅ |
+| 0.7.9 | Running games no longer show the current run twice | ✅ |
+| 0.8.0 | Optional library tidy-up, smarter free-license clean-up | ✅ |
+| 0.8.1 | Smarter multi-stage time-left estimate that learns your rhythm | ✅ |
+| 0.8.2 | Certificates from proven libraries (no own crypto) | ✅ |
+| 0.8.3 | Idle target "price per hour" | ✅ |
+| 0.8.4 | Verified updates, safer phone remote, code scan reviewed | ✅ |
+| 0.8.5 | Statistics dashboard with account value | ✅ |
+| 0.8.6 | Community standards, templates and a wiki in 17 languages | ✅ |
+| 0.8.9 | Free Packages keep going after an internet outage | ✅ |
+| 0.9.0 | Complete wiki: 12 pages in 17 languages | ✅ |
+| 0.9.1 | Autostart with the PC, resume after a restart, phone offline alarm | ✅ |
+| 0.9.2 | DLC and mods without their base game are recognised | ✅ |
+| 0.9.3 | Free base games first, paid games skipped, "Retry skipped" fixed | ✅ |
+| 0.9.4 | Retry protected achievements, Free Packages reload dialog | ✅ |
+| 0.9.5 | Free Packages cache saved readable (one entry per line) | ✅ |
+| 0.9.6 | Retry protected achievements from a menu on its own tab | ✅ |
+| 0.9.7 | Honest counters while searching, dialogs open over the app window | ✅ |
+| 0.9.8 | A clear reason for every store page without a free license | ✅ |
+| 0.9.9 | Setup closes the running program first, keeps the desktop shortcut, Design Alpha look | ✅ |
+| 1.0.0 | Early Access recognised, Steam decides about the activation limit | ✅ |
+| 1.0.1 | Design Alpha Setup shows a live list of copied files | ✅ |
+| 1.0.2 | Crash-safe saving in both apps, release gate | ✅ |
+| 1.0.3 | Packages are claimed in the order the list shows | ✅ |
+| 1.0.4 | Every release builds exactly the commit that started it | ✅ |
+| 1.0.5 | No false "session expired" at Steam's limit | ✅ |
+| 1.0.6 | Settings page in up to three columns on wide screens | ✅ |
+| 1.0.7 | Total time left for all three modes | ✅ |
+| 1.0.8 | Combined target, change the target live during a run | ✅ |
+| 1.0.9 | Achievement count like the Steam profile (switchable) | ✅ |
+| 1.1.0 | 🤖 AI assistants (MCP): Claude, ChatGPT/Codex, Gemini CLI, Cursor … can read and (optionally) control the program | ✅ |
+| 1.1.1 | "Connect Claude Desktop" finds the new Claude data folder | ✅ |
+| 1.1.2 | Keeps running next to the clock (tray icon with overview), remembers the window | ✅ |
+| 1.1.3 | Steam-profile check explained in the settings and can start over; profile number fixed | ✅ |
+| 1.1.4 | Complete roadmap again, every release becomes a GitHub deployment | ✅ |
 
 ## For developers
 

@@ -1,0 +1,64 @@
+"""The roadmap in the README (English + 16 translations) must stay complete.
+
+Tobias asked on 2026-12-20 that the roadmap is always up to date: every
+released version is listed, in every language, and the newest row is the
+version in VERSION. A pull request that bumps the version without adding the
+roadmap row fails here.
+"""
+import re
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+LANGS = "de fr es it pt-BR nl pl ru uk tr ja zh-CN zh-TW ko ar hi".split()
+ROW = re.compile(r"^\| (\d+\.\d+\.\d+) \| (.+) \| ✅ \|$", re.M)
+
+
+def key(version):
+    return tuple(int(x) for x in version.split("."))
+
+
+def roadmap(path):
+    return [m.group(1) for m in ROW.finditer(path.read_text(encoding="utf-8"))]
+
+
+def changelog_versions():
+    found = set()
+    for name in ("CHANGELOG-Python.md", "CHANGELOG-Flutter.md", "CHANGELOG-Mobile.md"):
+        text = (ROOT / name).read_text(encoding="utf-8")
+        found |= set(re.findall(r"^## \[(\d+\.\d+\.\d+)\]", text, re.M))
+    return found
+
+
+class RoadmapTest(unittest.TestCase):
+    def files(self):
+        return [ROOT / "README.md"] + [ROOT / "docs" / "i18n" / l / "README.md" for l in LANGS]
+
+    def test_newest_row_is_the_current_version(self):
+        version = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
+        for path in self.files():
+            with self.subTest(path=str(path.relative_to(ROOT))):
+                self.assertEqual(roadmap(path)[-1], version)
+
+    def test_rows_are_in_order_without_duplicates(self):
+        for path in self.files():
+            with self.subTest(path=str(path.relative_to(ROOT))):
+                rows = roadmap(path)
+                self.assertEqual(rows, sorted(set(rows), key=key))
+
+    def test_every_released_version_is_listed(self):
+        released = changelog_versions()
+        self.assertGreater(len(released), 100)
+        for path in self.files():
+            with self.subTest(path=str(path.relative_to(ROOT))):
+                self.assertEqual(sorted(released - set(roadmap(path)), key=key), [])
+
+    def test_translations_list_the_same_versions(self):
+        english = roadmap(ROOT / "README.md")
+        for lang in LANGS:
+            with self.subTest(lang=lang):
+                self.assertEqual(roadmap(ROOT / "docs" / "i18n" / lang / "README.md"), english)
+
+
+if __name__ == "__main__":
+    unittest.main()

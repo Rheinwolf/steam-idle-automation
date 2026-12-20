@@ -10,7 +10,7 @@
 | `tests/` | test Python (`unittest`), finte librerie Steam in C |
 | `packaging/` | script PyInstaller/Inno Setup, aiuti per la build |
 | `docs/` | `REMOTE_API.md`, traduzioni in `docs/i18n/<lang>/`, **questa wiki in `docs/wiki/`** |
-| `.github/workflows/` | `tests.yml`, `release.yml`, `wiki.yml` |
+| `.github/workflows/` | `tests.yml`, `release.yml`, `deploy.yml`, `wiki.yml` |
 
 ## Avviare e testare
 

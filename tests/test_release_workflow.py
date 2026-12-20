@@ -27,6 +27,28 @@ class ReleaseWorkflowTest(unittest.TestCase):
     def test_release_waits_for_tests(self):
         self.assertRegex(self.text, r"\n  release:\n(?:    .*\n)*?    needs: verify\n")
 
+    def test_finished_release_becomes_a_deployment(self):
+        m = re.search(r"\n  deploy:\n((?:    .*\n|\n)*)", self.text)
+        self.assertIsNotNone(m, "release.yml needs a deploy job")
+        job = m.group(1)
+        self.assertIn("name: release", job)
+        self.assertIn("releases/tag/v${{ needs.release.outputs.version }}", job)
+        self.assertIn("deployments: write", job)
+        builds = set(re.findall(r"\n  (build-[\w-]+):\n", self.text))
+        self.assertGreaterEqual(len(builds), 7)
+        needs = re.search(r"needs: \[([^\]]*)\]", job).group(1)
+        self.assertEqual(set(n.strip() for n in needs.split(",")), builds | {"release"})
+
+    def test_manual_deployment_workflow(self):
+        text = (WORKFLOW.parent / "deploy.yml").read_text(encoding="utf-8")
+        self.assertIn("workflow_dispatch:", text)
+        self.assertIn("name: release", text)
+        self.assertIn("deployments: write", text)
+        # The typed version reaches the shell only as an environment variable.
+        run = text.split("run: |", 1)[1]
+        self.assertNotIn("${{", run)
+        self.assertIn('VERSION: ${{ inputs.version }}', text)
+
 
 if __name__ == "__main__":
     unittest.main()

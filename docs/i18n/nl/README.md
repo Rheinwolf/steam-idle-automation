@@ -108,6 +108,7 @@ Het programma spreekt **MCP** (Model Context Protocol), de open standaard die Cl
 | Versie | Inhoud | Status |
 |---|---|---|
 | 0.0.2 | Projectgeraamte, licentie, documentatie, vertalingen | ✅ |
+| 0.0.3 | Fix: releaseworkflow voor de SHA-256-repository | ✅ |
 | 0.0.4 | Achtergrondproces (`steam_api64.dll` via `ctypes`, meerdere SDK-versies, optionele prestaties) | ✅ |
 | 0.0.5 | Tkinter-interface, bibliotheek laden, filters, wachtrij, voortgangsbestand, `start.bat` | ✅ |
 | 0.0.6 | Moderne donkere interface met live-overzicht: lopende games, resterende tijd, voortgangsbalken | ✅ |
@@ -115,8 +116,11 @@ Het programma spreekt **MCP** (Model Context Protocol), de open standaard die Cl
 | 0.0.8 | Modus ‘Alleen prestaties’: prestaties ontgrendelen zonder speeltijd te verzamelen | ✅ |
 | 0.0.9 | Hele bibliotheek: gratis licenties, geïnstalleerde apps/tools, eigen AppID's, filters, voortgang over alles | ✅ |
 | 0.1.0 | Volledige lokale Steam-bibliotheek (`appinfo.vdf` / `packageinfo.vdf` / `localconfig.vdf`), automatische `steam_api64.dll`, portable & installer `.exe` | ✅ |
+| 0.1.1 | Fix: snelle test van de Windows-release in GitHub Actions | ✅ |
+| 0.1.2 | Fix: prestaties met Steam SDK 1.35–1.49-DLL's (via ISteamClient) | ✅ |
 | 0.1.3 | Achievement-tempo (max. per game + pauze in sec.) en kiesbare gedeelde gegevensmap (`Documents\Steam Idle Automation`) | ✅ |
 | 0.1.4 | Compleet achievements-overzicht (`ontgrendeld / totaal`, voortgangsbalken, open & voltooide games, live updates) | ✅ |
+| 0.1.5 | Startknop die de huidige modus kent, voorbeeld van het prestatietempo | ✅ |
 | 0.1.6 | Aparte parallelle limiet voor achievements (standaard 1), los van speeltijd | ✅ |
 | 0.1.7 | Optionele API-key (directe lokale Steam-modus + voor-/nadelenvergelijking, hybride modus met key) | ✅ |
 | 0.1.8 | Automatisch opruimen van Steam-resten (lege `shadercache` & register voor niet-geïnstalleerde spellen), UI-tip & Steam-herstart met één klik | ✅ |
@@ -136,7 +140,84 @@ Het programma spreekt **MCP** (Model Context Protocol), de open standaard die Cl
 | 0.3.2 | **Altijd zichtbare, grotere scrollbalken:** 10 %-minimumhoogte (`virtual_table.py`) bij 25.000–100.000+ rijen, permanente ~19 px staalblauwe stijl met griplijnen, rechts vast verankerd en vaste scrollbalk in **📜 Logboek** | ✅ |
 | 0.3.3 | **Rechtermuisklik-menu voor handmatig overslaan:** Rechtsklik op een rij in **🎁 Free Packages** om over te slaan/ongedaan te maken, Steam te openen of ID te kopiëren — werkt direct tijdens cooldown en verschijnt als **👤 Handmatig overgeslagen** in **`X overgeslagen ↗`** | ✅ |
 | 0.3.4 | **Willekeurige catalogus-check tegen 3+ geblokkeerde pakketten op rij:** Test voor cooldown bij 3× `HTTP 500` tot 2 nieuwe willekeurige pakketten uit de hele lijst (geen vastlopen zelfs bij 10+ geblokkeerde spellen; ook willekeurige cooldown-probes) | ✅ |
-| 0.3.8 | Afwerking en volledige handleiding | ✅ |
+| 0.3.5 | Mislukte willekeurige tests gaan terug naar hun oude plek (geen vastzittende groene rijen), duidelijkere tabelkleuren | ✅ |
+| 0.3.6 | Te kiezen volgorde voor prestaties (7 modi + live opnieuw schudden) | ✅ |
+| 0.3.7 | Prestatietabel komt 1:1 overeen met de startwachtrij, rechtsklik „opnieuw controleren" | ✅ |
+| 0.3.8 | Stabiele versie voor alle platforms: Windows x64, macOS Apple Silicon, Linux x86_64 en ARM64 | ✅ |
+| 0.3.9 | Donkere Windows-titelbalk, nette keuzelijsten, losse items starten/toevoegen met rechtsklik | ✅ |
+| 0.4.0 | Free Packages sturen nieuwe games live door naar Speeltijd en Prestaties | ✅ |
+| 0.4.1 | Fix: een gemaximaliseerd venster sluiten klikt niet meer door naar het venster erachter | ✅ |
+| 0.4.2 | Nieuwe editie: native Flutter/Dart-desktopapp | ✅ |
+| 0.4.3 | Flutter-editie: alle functies van de Python-app, plus regressietests | ✅ |
+| 0.4.4 | Flutter-editie: alle instellingen, cover-cache, volledig debuglogboek en een Windows-installatieprogramma | ✅ |
+| 0.4.5 | Free Packages: live statistieken, scaninstellingen ter plekke, 8 sorteringen | ✅ |
+| 0.4.6 | Free Packages-lijst gerepareerd: prestaties, sortering, pauzeredenen, namen, AppID en selectie | ✅ |
+| 0.4.7 | Flutter: instellingen die alleen werden opgeslagen werken nu echt, veiligheidsvragen, „Lijst tonen" en „Sessie testen" | ✅ |
+| 0.4.8 | Flutter: rechtsklikmenu's, volledige lijst met overgeslagen items, uitleg, eigen gegevensmap, scanvolgorde van de winkel | ✅ |
+| 0.4.9 | Flutter-app in het Engels en Duits met taalkeuze | ✅ |
+| 0.5.0 | Python-app: volgorde van de Free Packages-lijst, statustabbladen en klikbare tegels | ✅ |
+| 0.5.1 | Games die Steam weigert worden overgeslagen tijdens de prestatieronde | ✅ |
+| 0.5.2 | Aparte installatieprogramma's voor Python en Flutter, juiste versienummers | ✅ |
+| 0.5.3 | Python/Tkinter en Flutter/Dart worden twee aparte programma's | ✅ |
+| 0.5.4 | De hele bibliotheek wordt weer gevonden (Steams nieuwe opgesplitste appinfo-cache) | ✅ |
+| 0.5.5 | Speeltijdvolgorde (minste resterende tijd eerst) en een betrouwbare stop bij het doel | ✅ |
+| 0.5.6 | Eén lijst in startvolgorde, prestatietabbladen, Flutter Portable als één EXE | ✅ |
+| 0.5.7 | 📱 Afstandsbediening via de telefoon voor beide programma's | ✅ |
+| 0.5.8 | Combo-Setup voor beide programma's; elke Setup is ook de updater | ✅ |
+| 0.5.9 | Een zoekveld in elke tabelkolom | ✅ |
+| 0.6.0 | Steams echte limiet voor gratis licenties, HTTP 403-fix, alle 84 resultaatcodes | ✅ |
+| 0.6.1 | Draagbare versies voor Linux (AppImage) en macOS (ZIP) | ✅ |
+| 0.6.2 | Eigen games uit het Steam-account, controle vóór het toevoegen, filters voor genegeerd/verlanglijst | ✅ |
+| 0.6.3 | Beschermde prestaties worden overgeslagen, bescherming van terugbetaling | ✅ |
+| 0.6.4 | Steam-inlogcookies in Windows Referentiebeheer | ✅ |
+| 0.6.5 | 📱 Telefoonapp voor Android en iPhone | ✅ |
+| 0.6.6 | Free Packages: alleen weggevers, demo's echt uit | ✅ |
+| 0.6.7 | Prestatieweergave per game: losse prestaties ontgrendelen of vergrendelen | ✅ |
+| 0.6.8 | Natuurlijk ontgrendelen: de meest voorkomende eerst, willekeurige pauzes | ✅ |
+| 0.6.9 | Wachtermodus: claimt tijdelijke weggevers automatisch | ✅ |
+| 0.7.0 | Gratis licenties opruimen | ✅ |
+| 0.7.1 | Ruilkaarten farmen | ✅ |
+| 0.7.2 | Idlen pauzeert terwijl je zelf speelt | ✅ |
+| 0.7.3 | Gebruikt Steams eigen steamclient64.dll | ✅ |
+| 0.7.4 | Veel Steam-sleutels tegelijk inwisselen | ✅ |
+| 0.7.5 | Verlanglijst en aanbiedingsalarm | ✅ |
+| 0.7.6 | Schijfruimte en installaties | ✅ |
+| 0.7.7 | Versleutelde afstandsbediening (TLS met certificaat-pinning) | ✅ |
+| 0.7.8 | Beheer van opgeslagen spellen | ✅ |
+| 0.7.9 | Lopende games tonen de huidige ronde niet meer dubbel | ✅ |
+| 0.8.0 | Optioneel opruimen van de bibliotheek, slimmer opruimen van gratis licenties | ✅ |
+| 0.8.1 | Slimmere meertraps schatting van de resterende tijd die je ritme leert | ✅ |
+| 0.8.2 | Certificaten uit beproefde bibliotheken (geen eigen cryptografie) | ✅ |
+| 0.8.3 | Idle-doel „prijs per uur" | ✅ |
+| 0.8.4 | Gecontroleerde updates, veiligere afstandsbediening, codescan nagekeken | ✅ |
+| 0.8.5 | Statistiekendashboard met accountwaarde | ✅ |
+| 0.8.6 | Communitynormen, sjablonen en een wiki in 17 talen | ✅ |
+| 0.8.9 | Free Packages gaan door na een internetstoring | ✅ |
+| 0.9.0 | Volledige wiki: 12 pagina's in 17 talen | ✅ |
+| 0.9.1 | Automatisch starten met de pc, hervatten na herstart, offline-alarm op de telefoon | ✅ |
+| 0.9.2 | DLC en mods zonder hun basisgame worden herkend | ✅ |
+| 0.9.3 | Gratis basisgames eerst, betaalde games overgeslagen, „Overgeslagen opnieuw proberen" gerepareerd | ✅ |
+| 0.9.4 | Beschermde prestaties opnieuw proberen, herlaaddialoog voor Free Packages | ✅ |
+| 0.9.5 | Free Packages-cache leesbaar opgeslagen (één regel per item) | ✅ |
+| 0.9.6 | Beschermde prestaties opnieuw proberen via een menu op een eigen tabblad | ✅ |
+| 0.9.7 | Eerlijke tellers tijdens het zoeken, dialogen openen boven het appvenster | ✅ |
+| 0.9.8 | Een duidelijke reden voor elke winkelpagina zonder gratis licentie | ✅ |
+| 0.9.9 | Setup sluit eerst het draaiende programma, behoudt de bureaubladsnelkoppeling, Design Alpha-uiterlijk | ✅ |
+| 1.0.0 | Early Access wordt herkend, Steam beslist over de activeringslimiet | ✅ |
+| 1.0.1 | Design Alpha-Setup toont een live lijst van gekopieerde bestanden | ✅ |
+| 1.0.2 | Crashbestendig opslaan in beide apps, releaseblokkade | ✅ |
+| 1.0.3 | Pakketten worden toegevoegd in de volgorde die de lijst toont | ✅ |
+| 1.0.4 | Elke release bouwt precies de commit die hem startte | ✅ |
+| 1.0.5 | Geen valse „sessie verlopen" meer bij Steams limiet | ✅ |
+| 1.0.6 | Instellingenpagina in maximaal drie kolommen op brede schermen | ✅ |
+| 1.0.7 | Totale resterende tijd voor alle drie de modi | ✅ |
+| 1.0.8 | Gecombineerd doel, het doel live wijzigen tijdens een ronde | ✅ |
+| 1.0.9 | Prestatietelling zoals op het Steam-profiel (uitschakelbaar) | ✅ |
+| 1.1.0 | 🤖 AI-assistenten (MCP): Claude, ChatGPT/Codex, Gemini CLI, Cursor … kunnen het programma lezen en (optioneel) bedienen | ✅ |
+| 1.1.1 | „Claude Desktop verbinden" vindt de nieuwe Claude-gegevensmap | ✅ |
+| 1.1.2 | Blijft naast de klok draaien (systeemvakpictogram met overzicht), onthoudt het venster | ✅ |
+| 1.1.3 | Steam-profielcontrole uitgelegd in de instellingen en opnieuw te starten; profielgetal gecorrigeerd | ✅ |
+| 1.1.4 | Roadmap weer volledig, elke release wordt een GitHub-deployment | ✅ |
 
 ## Community
 

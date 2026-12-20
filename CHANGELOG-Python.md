@@ -4,6 +4,13 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [1.1.4] – 2026-12-20
+
+### Added – Complete roadmap, every release becomes a deployment
+- **Roadmap complete again:** the roadmap in the README (English and all 16 translations) lists every released version again, from 0.0.2 to 1.1.4. A new test makes sure no version can be released without its roadmap row.
+- **Deployments:** every finished release is now recorded as a GitHub deployment (environment *release*) that links to its release page – only once all files are uploaded. Older versions can be recorded with the new *Record a deployment* workflow.
+- **Tests:** +6 (`tests/test_roadmap.py`, `tests/test_release_workflow.py`)
+
 ## [1.1.3] – 2026-12-20
 
 ### Added – Steam-profile check: explained in the settings + start over
