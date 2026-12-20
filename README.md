@@ -4,7 +4,7 @@
 
 An all-in-one desktop toolbox with a graphical interface for **your own** Steam library: it accumulates playtime, unlocks achievements at your chosen pace and order (optional, off by default), claims free Steam packages in the background and offers many more Steam helpers – without actually launching any game, without a terminal and without editing configuration files by hand. It comes as two independent programs – Python/Tkinter (Windows, macOS Apple Silicon & Linux) and Flutter/Dart (Windows) – plus an optional phone remote (Android/iOS).
 
-> ✅ **Current release ([GitHub Releases](https://github.com/Rheinwolf/steam-idle-automation/releases/latest)) — Flutter + Dart Native Desktop Edition (with Inline Free Packages Scan Settings, Live Overview Statistics & 8 Sort Options, Documents Cover Cache, Complete 3-Level Debug Log & Windows Installer) + Classic Python/Tkinter Edition (Windows x64, macOS ARM64, Linux x86_64 & ARM64).** Features 3 live-switchable themes (**Steam Neon**, **Arcade Trophy**, **Minimal Studio**), high-density 38 px tables with cached Steam game banners, **MSI Afterburner / RTSS OSD-Safe-Zone**, subtle **Ambient Animations**, a compiled pure-Dart FFI Steamworks worker (`steam_worker.exe`) sharing a 32-slot Steam pool, real Steam Web API + local `packageinfo.vdf` library & achievement progress, **real-time Free Packages → Playtime & Achievements live push**, built-in **Steam Mini-Browser login**, **cooldown-safe 3× auto-skip + manual skip**, Steam leftover cleanup, and shared `Documents/Steam Idle Automation` settings.
+> ✅ **Current release ([GitHub Releases](https://github.com/Rheinwolf/steam-idle-automation/releases/latest)) — Flutter + Dart Native Desktop Edition (with Inline Free Packages Scan Settings, Live Overview Statistics & 8 Sort Options, Documents Cover Cache, Complete 3-Level Debug Log & Windows Installer) + Classic Python/Tkinter Edition (Windows x64 & ARM64, macOS ARM64, Linux x86_64 & ARM64).** Features 3 live-switchable themes (**Steam Neon**, **Arcade Trophy**, **Minimal Studio**), high-density 38 px tables with cached Steam game banners, **MSI Afterburner / RTSS OSD-Safe-Zone**, subtle **Ambient Animations**, a compiled pure-Dart FFI Steamworks worker (`steam_worker.exe`) sharing a 32-slot Steam pool, real Steam Web API + local `packageinfo.vdf` library & achievement progress, **real-time Free Packages → Playtime & Achievements live push**, built-in **Steam Mini-Browser login**, **cooldown-safe 3× auto-skip + manual skip**, Steam leftover cleanup, and shared `Documents/Steam Idle Automation` settings.
 
 ## Two separate programs
 
@@ -14,6 +14,7 @@ Steam Idle Automation comes as **two independent programs** that you can install
 |---|---|---|
 | Name | Steam Idle Automation vX.X (Python/Tkinter) | Steam Idle Automation vX.X (Flutter/Dart) |
 | Windows | `…-Python-Tkinter-Setup.exe` / `…-Python-Tkinter-Portable.exe` | `…-Flutter-Dart-Setup.exe` / `…-Flutter-Dart-Portable.exe` / `…-Flutter-Dart-Portable.zip` |
+| Windows ARM64 | `…-Python-Tkinter-windows-arm64-Setup.exe` / `…-windows-arm64-Portable.exe` | `…-Flutter-Dart-windows-arm64-Setup.exe` / `…-windows-arm64-Portable.exe` / `…-windows-arm64-Portable.zip` |
 | macOS / Linux | `…-Python-Tkinter-macos-arm64.dmg` / `-Portable.zip`, `…-Python-Tkinter-linux-….tar.gz/.deb/-Portable.AppImage` | – |
 | Change log | [CHANGELOG-Python.md](CHANGELOG-Python.md) | [CHANGELOG-Flutter.md](CHANGELOG-Flutter.md) |
 
@@ -37,7 +38,7 @@ Every release contains both programs and uses one shared version number. Each pr
 
 ## Requirements
 
-- **Windows 10/11 (64-bit)**, **macOS 12+ (Apple Silicon ARM64)**, or **Linux (`x86_64` — incl. Steam Deck/SteamOS — or `arm64`)**
+- **Windows 10/11 (64-bit, x64 or ARM64)**, **macOS 12+ (Apple Silicon ARM64)**, or **Linux (`x86_64` — incl. Steam Deck/SteamOS — or `arm64`)**
 - The Steam client, running and logged in *(required for idling and unlocking achievements; Free Packages & Web API features also work without a local Steam client; your Steam password / Steam Guard code is never needed by the app)*
 - *(Optional, recommended for highest accuracy)* A Steam Web API key and your SteamID64 – see comparison below
 - *(Only if running from source instead of the packaged installers)* [Python 3.10 or newer](https://www.python.org/downloads/) with Tkinter (`python3-tk` on Debian/Ubuntu, `python-tk` via Homebrew on macOS)
@@ -62,6 +63,7 @@ Every release contains both programs and uses one shared version number. Each pr
 |---|---|---|
 | **Windows (x64) – Flutter app (recommended)** | `SteamIdleAutomation-v…-Flutter-Dart-Setup.exe` *(Installer)* or `…-Flutter-Dart-Portable.zip` *(extract, then start `steam_idle_preview.exe`)* | The modern app |
 | **Windows (x64) – classic Python app** | `SteamIdleAutomation-v…-Python-Tkinter-Setup.exe` *(Installer)* or `…-Python-Tkinter-Portable.exe` *(single file)* | Both apps can be installed side by side |
+| **Windows ARM64 (e.g. Snapdragon X)** | `…-Python-Tkinter-windows-arm64-Setup.exe` / `…-windows-arm64-Portable.exe`, `…-Flutter-Dart-windows-arm64-Setup.exe` / `…-windows-arm64-Portable.exe` | Native ARM64 window. The per-game Steam worker stays x64 (Valve ships `steam_api64.dll` for x64 only) and runs in Windows' x64 emulation, like Steam itself. |
 | **macOS Apple Silicon (ARM64)** | `SteamIdleAutomation-v…-Python-Tkinter-macos-arm64.dmg` | Drag `.app` to *Applications*. First launch (ad-hoc signed): right-click → **Open** or run `xattr -cr /Applications/SteamIdleAutomation.app`. Local idling needs a Universal2/ARM64 `libsteam_api.dylib` (Steamworks SDK 1.52+). |
 | **Linux (`x86_64` / Steam Deck)** | `SteamIdleAutomation-v…-Python-Tkinter-linux-amd64.deb` or `…-Python-Tkinter-linux-x86_64.tar.gz` *(incl. `install.sh`)* | Install `.deb` via `sudo apt install ./SteamIdleAutomation-…deb`, or extract `.tar.gz` and run `./install.sh` (no `sudo` needed). Supports native, Flatpak & Snap Steam. |
 | **Linux (`arm64`)** | `SteamIdleAutomation-v…-Python-Tkinter-linux-arm64.deb` or `…-Python-Tkinter-linux-arm64.tar.gz` *(incl. `install.sh`)* | Full GUI, Free Packages & Web API natively on ARM64 Linux |
@@ -231,6 +233,7 @@ The program speaks **MCP** (Model Context Protocol), the open standard that Clau
 | 3.5.8 | Windows .exe with its own bootloader and file details (publisher Rheinwolf), fewer Defender false alarms | ✅ |
 | 3.5.9 | Every release also gets its package; old releases recorded as deployments | ✅ |
 | 3.6.0 | Every JSON file readable and sorted A–Z / 0–∞, new entries filed in place | ✅ |
+| 3.6.1 | Native Windows ARM64 downloads for both programs (Steam worker stays x64) | ✅ |
 
 ## For developers
 

@@ -4,6 +4,14 @@
 
 两个程序共用一个版本号，并在同一个发布中提供。此处缺少的版本表示该程序在该版本中没有变化。
 
+## [3.6.1] – 2026-12-20
+
+### 新增 – 原生 Windows ARM64 下载
+- **Windows ARM64：** 面向 ARM 笔记本（如 Snapdragon X）的新下载：`…-Flutter-Dart-windows-arm64-Setup.exe` / `…-windows-arm64-Portable.exe` / `…-windows-arm64-Portable.zip`。窗口以原生 ARM64 代码运行，而不是在 Windows 的 x64 仿真中。
+- **Steam 部分仍为 x64：** Valve 只提供 x64 版的 Steam 库（`steam_api64.dll`），ARM64 程序无法加载它。因此每个游戏的小型工作进程仍是 x64，在 Windows 的仿真中运行，就像 ARM 笔记本上的 Steam 本身一样。窗口旁边的 `steam_worker.exe` 是 x64 版本。
+- **更新保持 ARM64：** ARM64 版只会更新为 ARM64 文件，x64 版永远不会选用它们。
+- **Tests:** +1 (`updater_test.dart`), CI builds the ARM64 window on a real Windows ARM64 machine
+
 ## [3.6.0] – 2026-12-20
 
 ### 变更 – 每个 JSON 文件都易读且已排序

@@ -221,6 +221,7 @@ El programa habla **MCP** (Model Context Protocol), el estándar abierto que ent
 | 3.5.8 | .exe de Windows con bootloader propio y detalles de archivo (editor Rheinwolf), menos falsas alarmas de Defender | ✅ |
 | 3.5.9 | Cada versión recibe también su paquete; versiones antiguas registradas como despliegues | ✅ |
 | 3.6.0 | Cada archivo JSON legible y ordenado A–Z / 0–∞, las nuevas entradas van a su sitio | ✅ |
+| 3.6.1 | Descargas nativas de Windows ARM64 para ambos programas (el worker de Steam sigue en x64) | ✅ |
 
 ## Comunidad
 

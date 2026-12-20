@@ -9,6 +9,7 @@
 | Windows – 두 프로그램 | `SteamIdleAutomation-vX.Y.Z-Combo-Setup.exe` | 둘을 위한 설치 프로그램 하나, 원하지 않는 것은 체크 해제 |
 | Windows – Flutter | `…-Flutter-Dart-Setup.exe` / `…-Flutter-Dart-Portable.exe` | 설치 프로그램 / 설치 없는 단일 파일 |
 | Windows – Python | `…-Python-Tkinter-Setup.exe` / `…-Python-Tkinter-Portable.exe` | 설치 프로그램 / 설치 없는 단일 파일 |
+| Windows ARM64(예: Snapdragon) | `…-windows-arm64-Setup.exe` / `…-windows-arm64-Portable.exe` | 창은 네이티브 ARM64, Steam 부분은 Windows의 x64 에뮬레이션에서 실행 |
 | macOS (Apple Silicon) | `…-Python-Tkinter-macos-arm64.dmg` / `…-macos-arm64-Portable.zip` | *응용 프로그램*으로 드래그 / 압축 해제 후 실행 |
 | Linux x86_64 / Steam Deck | `…-linux-amd64.deb`, `…-linux-x86_64.tar.gz`, `…-linux-x86_64-Portable.AppImage` | 패키지 / `install.sh`가 든 압축 파일 / 단일 파일 |
 | Linux arm64 | 같은 파일의 `arm64` 버전 | |

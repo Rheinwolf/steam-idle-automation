@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:ffi' show Abi;
 import 'dart:io';
 
 import 'package:crypto/crypto.dart' as crypto;
@@ -243,14 +244,23 @@ class UpdateInfo {
   final Map<String, String> digests;
 
   /// `(name, url)` of this edition's file; [kind] is `Setup` or `Portable`.
-  (String, String)? assetFor(String kind) {
+  /// The native Windows ARM64 build (`…-windows-arm64-…`) only updates to
+  /// ARM64 files, every other build never picks them (v3.6.1).
+  (String, String)? assetFor(String kind, {bool? arm64}) {
+    final wantArm = arm64 ?? isWindowsArm64Build;
     for (final e in assets.entries) {
       final n = e.key.toLowerCase();
       if (n.contains(AppUpdater.editionTag.toLowerCase()) && n.contains('-${kind.toLowerCase()}')) {
         if (kind == 'Setup' && !n.endsWith('.exe')) continue;
+        if (n.contains('-windows-arm64-') != wantArm) continue;
         return (e.key, e.value);
       }
     }
     return null;
   }
 }
+
+/// True when this program itself runs as native Windows ARM64 code
+/// (an x64 build in Windows' emulation reports x64 here).
+bool get isWindowsArm64Build => Abi.current() == Abi.windowsArm64;
+

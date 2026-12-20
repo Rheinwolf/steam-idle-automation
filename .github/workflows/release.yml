@@ -7,6 +7,8 @@ name: Release and package
 # - Windows x64: Portable .exe & Setup.exe per program, plus ONE combo
 #   Setup that installs/updates both programs (each in its own folder),
 #   plus a "Design Alpha" Setup per program (new look, same program)
+# - Windows ARM64 (native window; the per-game Steam worker stays x64 because
+#   Valve's Steam DLL is x64-only): Portable .exe & Setup.exe per program
 # - macOS Apple Silicon (ARM64): .dmg (.app bundle) & Portable .zip (same .app)
 # - Linux x86_64: Portable .AppImage, .tar.gz (+ install.sh) & amd64 .deb
 # - Linux ARM64:  Portable .AppImage, .tar.gz (+ install.sh) & arm64 .deb
@@ -112,13 +114,13 @@ jobs:
             echo
             echo "## 🐍 Python/Tkinter"
             echo
-            echo "**Downloads:** [Windows Setup](${dl}-Python-Tkinter-Setup.exe) · [Windows Portable](${dl}-Python-Tkinter-Portable.exe) · [macOS (Apple Silicon)](${dl}-Python-Tkinter-macos-arm64.dmg) · [macOS Portable](${dl}-Python-Tkinter-macos-arm64-Portable.zip) · [Linux x86_64](${dl}-Python-Tkinter-linux-x86_64.tar.gz) · [Linux x86_64 Portable](${dl}-Python-Tkinter-linux-x86_64-Portable.AppImage) · [Linux ARM64](${dl}-Python-Tkinter-linux-arm64.tar.gz) · [Linux ARM64 Portable](${dl}-Python-Tkinter-linux-arm64-Portable.AppImage)"
+            echo "**Downloads:** [Windows Setup](${dl}-Python-Tkinter-Setup.exe) · [Windows Portable](${dl}-Python-Tkinter-Portable.exe) · [Windows ARM64 Setup](${dl}-Python-Tkinter-windows-arm64-Setup.exe) · [Windows ARM64 Portable](${dl}-Python-Tkinter-windows-arm64-Portable.exe) · [macOS (Apple Silicon)](${dl}-Python-Tkinter-macos-arm64.dmg) · [macOS Portable](${dl}-Python-Tkinter-macos-arm64-Portable.zip) · [Linux x86_64](${dl}-Python-Tkinter-linux-x86_64.tar.gz) · [Linux x86_64 Portable](${dl}-Python-Tkinter-linux-x86_64-Portable.AppImage) · [Linux ARM64](${dl}-Python-Tkinter-linux-arm64.tar.gz) · [Linux ARM64 Portable](${dl}-Python-Tkinter-linux-arm64-Portable.AppImage)"
             echo
             if [ -n "$(echo "$py" | tr -d '[:space:]')" ]; then echo "$py"; else echo "No changes in this edition – rebuilt with the shared version number."; fi
             echo
             echo "## 🎯 Flutter/Dart"
             echo
-            echo "**Downloads:** [Windows Setup](${dl}-Flutter-Dart-Setup.exe) · [Windows Portable (single EXE)](${dl}-Flutter-Dart-Portable.exe) · [Portable ZIP](${dl}-Flutter-Dart-Portable.zip)"
+            echo "**Downloads:** [Windows Setup](${dl}-Flutter-Dart-Setup.exe) · [Windows Portable (single EXE)](${dl}-Flutter-Dart-Portable.exe) · [Portable ZIP](${dl}-Flutter-Dart-Portable.zip) · [Windows ARM64 Setup](${dl}-Flutter-Dart-windows-arm64-Setup.exe) · [Windows ARM64 Portable](${dl}-Flutter-Dart-windows-arm64-Portable.exe) · [ARM64 Portable ZIP](${dl}-Flutter-Dart-windows-arm64-Portable.zip)"
             echo
             if [ -n "$(echo "$fl" | tr -d '[:space:]')" ]; then echo "$fl"; else echo "No changes in this edition – rebuilt with the shared version number."; fi
             echo
@@ -216,6 +218,18 @@ jobs:
           Remove-Item dist\installed.flag
           if ($code) { throw "Design Alpha Setup failed" }
 
+      - name: x64 Steam helper for the Windows ARM64 build
+        # Valve ships the Steam DLL for x64 only and an ARM64 program cannot load it,
+        # so the ARM64 build (next job) carries this small x64 worker.
+        run: python packaging/build.py --x64-worker-only --smoke-test
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: python-x64-worker
+          path: dist/steam_worker_x64.exe
+          if-no-files-found: error
+          retention-days: 3
+
       - name: Upload Windows executables to release
         shell: bash
         env:
@@ -262,6 +276,13 @@ jobs:
           Set-Location flutter_preview
           flutter build windows --release --build-name ${{ needs.release.outputs.version }}
           dart compile exe bin\steam_worker.dart -o build\windows\x64\runner\Release\steam_worker.exe
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: flutter-x64-worker
+          path: flutter_preview/build/windows/x64/runner/Release/steam_worker.exe
+          if-no-files-found: error
+          retention-days: 3
 
       - name: Package Portable ZIP and Inno Setup Windows Installer
         shell: pwsh
@@ -328,6 +349,197 @@ jobs:
             "dist/SteamIdleAutomation-v${{ needs.release.outputs.version }}-Flutter-Dart-Portable.exe" \
             "dist/SteamIdleAutomation-v${{ needs.release.outputs.version }}-Flutter-Dart-Setup.exe" \
             "dist/SteamIdleAutomation-v${{ needs.release.outputs.version }}-Flutter-Dart-Setup-Design-Alpha.exe" \
+            --clobber
+
+  build-windows-arm64:
+    # Native Windows ARM64 (Snapdragon laptops): the window runs as ARM64 code,
+    # the per-game worker stays x64 (Valve's Steam DLL exists for x64 only) and
+    # runs in Windows' x64 emulation, just like Steam itself does there.
+    needs: [release, build-windows]
+    runs-on: windows-11-arm
+    permissions:
+      contents: write
+    steps:
+      - name: Check out (SHA-256 repository)
+        shell: bash
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth 1 origin "$GITHUB_SHA"
+          git checkout -q FETCH_HEAD
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          architecture: arm64
+
+      - name: Install PyInstaller with a self-built bootloader
+        # Same as the x64 jobs (fewer Defender false alarms), built here by MSVC for ARM64.
+        shell: pwsh
+        run: |
+          python -m pip install --upgrade pip wheel cryptography
+          $env:PYINSTALLER_COMPILE_BOOTLOADER = "1"
+          python -m pip install --no-binary pyinstaller --no-cache-dir pyinstaller
+          if ($LASTEXITCODE) { throw "PyInstaller (own bootloader) failed to install" }
+          python packaging/check_bootloader.py
+
+      - name: Ensure Inno Setup is available
+        shell: pwsh
+        run: |
+          if (-not (Get-Command iscc -ErrorAction SilentlyContinue) -and
+              -not (Test-Path "C:\Program Files (x86)\Inno Setup 6\ISCC.exe") -and
+              -not (Test-Path "C:\Program Files\Inno Setup 6\ISCC.exe")) {
+            choco install innosetup -y --no-progress
+          }
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: python-x64-worker
+          path: x64worker
+
+      - name: Build and smoke-test ARM64 Portable EXE and Setup
+        shell: pwsh
+        run: |
+          python -c "import platform, sys; m = platform.machine(); print('Python', sys.version, m); sys.exit(0 if m.upper() == 'ARM64' else 1)"
+          if ($LASTEXITCODE) { throw "Python is not native ARM64" }
+          python packaging/build.py --with-x64-worker --smoke-test
+
+      - name: Design Alpha Setup (Inno Setup 6.7.1)
+        shell: pwsh
+        run: |
+          choco install innosetup --version=6.7.1 -y --force --no-progress
+          Set-Content dist\installed.flag "installed"
+          & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" "/DAppVersion=${{ needs.release.outputs.version }}" /DArm64 /DDesignAlpha packaging\installer.iss
+          $code = $LASTEXITCODE
+          Remove-Item dist\installed.flag
+          if ($code) { throw "ARM64 Design Alpha Setup failed" }
+
+      - name: Upload Windows ARM64 executables to release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          v="${{ needs.release.outputs.version }}"
+          gh release upload "v$v" \
+            "dist/SteamIdleAutomation-v$v-Python-Tkinter-windows-arm64-Portable.exe" \
+            "dist/SteamIdleAutomation-v$v-Python-Tkinter-windows-arm64-Setup.exe" \
+            "dist/SteamIdleAutomation-v$v-Python-Tkinter-windows-arm64-Setup-Design-Alpha.exe" \
+            --clobber
+
+  build-flutter-windows-arm64:
+    # Native Windows ARM64 Flutter window; steam_worker.exe stays x64 (from the x64 job).
+    needs: [release, build-flutter-windows]
+    runs-on: windows-11-arm
+    permissions:
+      contents: write
+    steps:
+      - name: Check out (SHA-256 repository)
+        shell: bash
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth 1 origin "$GITHUB_SHA"
+          git checkout -q FETCH_HEAD
+
+      - name: Set up Flutter (stable)
+        id: flutter
+        # flutter-action only installs the x64 SDK (Flutter's release list has no
+        # Windows ARM64 entry), so the next step swaps in the ARM64 Dart SDK, which
+        # makes `flutter build windows` produce ARM64 (Flutter 3.44 or newer).
+        uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
+        with:
+          channel: stable
+          architecture: x64
+
+      - name: Switch Flutter to the native ARM64 Dart SDK + engine
+        shell: pwsh
+        run: |
+          $root = $env:FLUTTER_ROOT  # set by flutter-action (the folder that holds bin\flutter.bat)
+          if (-not $root) { $root = Split-Path (Split-Path (Get-Command flutter).Source) }
+          $root = (Resolve-Path $root).Path
+          Remove-Item -Force "$root\bin\cache\engine-dart-sdk.stamp" -ErrorAction SilentlyContinue
+          # the Flutter tool itself was compiled for the x64 Dart VM: let it rebuild for ARM64
+          Remove-Item -Force "$root\bin\cache\flutter_tools.snapshot", "$root\bin\cache\flutter_tools.stamp" -ErrorAction SilentlyContinue
+          & "$root\bin\internal\update_dart_sdk.ps1"
+          $dartVer = & "$root\bin\dart.bat" --version 2>&1 | Out-String
+          Write-Host $dartVer
+          if ($dartVer -notmatch "windows_arm64") { throw "Expected an ARM64 Dart SDK, got: $dartVer" }
+          & "$root\bin\flutter.bat" precache --windows
+          if (-not (Test-Path "$root\bin\cache\artifacts\engine\windows-arm64-release")) { throw "windows-arm64 engine missing" }
+
+      - name: Build Flutter Windows ARM64 Release
+        shell: pwsh
+        run: |
+          Set-Location flutter_preview
+          flutter build windows --release --build-name ${{ needs.release.outputs.version }}
+          if (-not (Test-Path build\windows\arm64\runner\Release\steam_idle_preview.exe)) { throw "ARM64 build missing" }
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: flutter-x64-worker
+          path: flutter_preview/build/windows/arm64/runner/Release
+
+      - name: Package Portable ZIP and Inno Setup ARM64 Installer
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path dist | Out-Null
+          $ver = "${{ needs.release.outputs.version }}"
+          $rel = "flutter_preview\build\windows\arm64\runner\Release"
+          if (-not (Test-Path "$rel\steam_worker.exe")) { throw "x64 steam_worker.exe missing" }
+          Compress-Archive -Path "$rel\*" -DestinationPath "dist\SteamIdleAutomation-v$ver-Flutter-Dart-windows-arm64-Portable.zip" -Force
+          choco install innosetup --version=6.7.1 -y --force --no-progress
+          $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
+          & $iscc "/DAppVersion=$ver" /DArm64 packaging\installer_flutter.iss
+          if ($LASTEXITCODE) { throw "Flutter ARM64 Setup failed" }
+          & $iscc "/DAppVersion=$ver" /DArm64 /DDesignAlpha packaging\installer_flutter.iss
+          if ($LASTEXITCODE) { throw "Flutter ARM64 Design Alpha Setup failed" }
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          architecture: arm64
+
+      - name: Install PyInstaller with a self-built bootloader
+        # Same as the x64 jobs (fewer Defender false alarms), built here by MSVC for ARM64.
+        shell: pwsh
+        run: |
+          python -m pip install --upgrade pip wheel cryptography
+          $env:PYINSTALLER_COMPILE_BOOTLOADER = "1"
+          python -m pip install --no-binary pyinstaller --no-cache-dir pyinstaller
+          if ($LASTEXITCODE) { throw "PyInstaller (own bootloader) failed to install" }
+          python packaging/check_bootloader.py
+
+      - name: Package Portable as ONE exe (ARM64 one-file launcher)
+        shell: pwsh
+        run: |
+          $ver = "${{ needs.release.outputs.version }}"
+          $name = "SteamIdleAutomation-v$ver-Flutter-Dart-windows-arm64-Portable"
+          python packaging\build.py --version-file "$name.exe" "Steam Idle Automation (Flutter, Windows ARM64, Portable)"
+          if ($LASTEXITCODE) { throw "version info failed" }
+          python -m PyInstaller --noconfirm --onefile --windowed `
+            --name "$name" `
+            --version-file "$PWD\build\version\$name.txt" `
+            --icon "$PWD\flutter_preview\windows\runner\resources\app_icon.ico" `
+            --add-data "$PWD\flutter_preview\build\windows\arm64\runner\Release;app" `
+            --distpath dist --workpath build\flutter_onefile --specpath build\flutter_onefile `
+            "$PWD\packaging\flutter_portable_launcher.py"
+          if (-not (Test-Path "dist\$name.exe")) { throw "one-file exe missing" }
+
+      - name: Upload Flutter Windows ARM64 packages to release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          v="${{ needs.release.outputs.version }}"
+          gh release upload "v$v" \
+            "dist/SteamIdleAutomation-v$v-Flutter-Dart-windows-arm64-Portable.zip" \
+            "dist/SteamIdleAutomation-v$v-Flutter-Dart-windows-arm64-Portable.exe" \
+            "dist/SteamIdleAutomation-v$v-Flutter-Dart-windows-arm64-Setup.exe" \
+            "dist/SteamIdleAutomation-v$v-Flutter-Dart-windows-arm64-Setup-Design-Alpha.exe" \
             --clobber
 
   build-combo-windows:
@@ -579,7 +791,7 @@ jobs:
   # so a deployment always means "this version is complete and downloadable".
   # Older versions can be recorded by hand with deploy.yml.
   deploy:
-    needs: [release, build-windows, build-flutter-windows, build-combo-windows, build-macos-arm64, build-linux, build-mobile-android, build-mobile-ios]
+    needs: [release, build-windows, build-flutter-windows, build-windows-arm64, build-flutter-windows-arm64, build-combo-windows, build-macos-arm64, build-linux, build-mobile-android, build-mobile-ios]
     runs-on: ubuntu-latest
     permissions:
       contents: read

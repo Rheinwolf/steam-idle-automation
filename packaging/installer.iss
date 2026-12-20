@@ -11,6 +11,15 @@
   #define DesignFileHook ""
 #endif
 
+; /DArm64 builds the native Windows ARM64 Setup (window ARM64, Steam helper x64).
+#ifdef Arm64
+  #define ArchTag "-windows-arm64"
+  #define ArchAllowed "arm64"
+#else
+  #define ArchTag ""
+  #define ArchAllowed "x64compatible"
+#endif
+
 #ifndef AppVersion
   #define AppVersion "0.8.0"
 #endif
@@ -22,7 +31,8 @@
 #define AppExeName "SteamIdleAutomation.exe"
 #define AppPublisher "Rheinwolf"
 ; Closed before an update when they run from the installed folder (close_running.isi).
-#define CloseExes "SteamIdleAutomation.exe"
+; steam_worker_x64.exe only exists in the Windows ARM64 build (x64 Steam helper).
+#define CloseExes "SteamIdleAutomation.exe,steam_worker_x64.exe"
 #define UninstallKey "{3B6F0C52-9D7E-4A61-B8F4-5C2E7A9D1E42}_is1"
 #define AppURL "https://github.com/Rheinwolf/steam-idle-automation"
 
@@ -44,14 +54,14 @@ UsePreviousGroup=no
 AllowNoIcons=yes
 LicenseFile=..\LICENSE
 OutputDir=..\dist
-OutputBaseFilename=SteamIdleAutomation-v{#AppVersion}-Python-Tkinter-Setup{#DesignSuffix}
+OutputBaseFilename=SteamIdleAutomation-v{#AppVersion}-Python-Tkinter{#ArchTag}-Setup{#DesignSuffix}
 SetupIconFile=..\assets\icon.ico
 UninstallDisplayIcon={app}\{#AppExeName}
 Compression=lzma2/ultra64
 SolidCompression=yes
 ; WizardStyle comes from design.isi (classic or "Design Alpha").
-ArchitecturesAllowed=x64compatible
-ArchitecturesInstallIn64BitMode=x64compatible
+ArchitecturesAllowed={#ArchAllowed}
+ArchitecturesInstallIn64BitMode={#ArchAllowed}
 PrivilegesRequired=lowest
 PrivilegesRequiredOverridesAllowed=dialog commandline
 CloseApplications=yes

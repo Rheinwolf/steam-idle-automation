@@ -4,6 +4,14 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [3.6.1] – 2026-12-20
+
+### Added – Native Windows ARM64 downloads
+- **Windows ARM64:** new downloads for ARM laptops (e.g. Snapdragon X): `…-Flutter-Dart-windows-arm64-Setup.exe` / `…-windows-arm64-Portable.exe` / `…-windows-arm64-Portable.zip`. The window runs as native ARM64 code instead of in Windows' x64 emulation.
+- **Steam part stays x64:** Valve ships the Steam library (`steam_api64.dll`) for x64 only, and an ARM64 program cannot load it. So the small per-game worker stays x64 and runs in Windows' emulation, just like Steam itself on ARM laptops. `steam_worker.exe` next to the window is the x64 one.
+- **Updates stay ARM64:** the ARM64 version only updates to ARM64 files, the x64 version never picks them.
+- **Tests:** +1 (`updater_test.dart`), CI builds the ARM64 window on a real Windows ARM64 machine
+
 ## [3.6.0] – 2026-12-20
 
 ### Changed – Every JSON file is readable and sorted

@@ -221,6 +221,7 @@ Het programma spreekt **MCP** (Model Context Protocol), de open standaard die Cl
 | 3.5.8 | Windows-.exe met eigen bootloader en bestandsdetails (uitgever Rheinwolf), minder vals alarm van Defender | ✅ |
 | 3.5.9 | Elke release krijgt ook zijn package; oude releases vastgelegd als deployments | ✅ |
 | 3.6.0 | Elk JSON-bestand leesbaar en gesorteerd A–Z / 0–∞, nieuwe items op hun plek | ✅ |
+| 3.6.1 | Native Windows ARM64-downloads voor beide programma's (Steam-worker blijft x64) | ✅ |
 
 ## Community
 

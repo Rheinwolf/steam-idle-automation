@@ -11,6 +11,17 @@
   #define DesignFileHook ""
 #endif
 
+; /DArm64 builds the native Windows ARM64 Setup (window ARM64, Steam helper x64).
+#ifdef Arm64
+  #define ArchTag "-windows-arm64"
+  #define ArchAllowed "arm64"
+  #define BuildArch "arm64"
+#else
+  #define ArchTag ""
+  #define ArchAllowed "x64compatible"
+  #define BuildArch "x64"
+#endif
+
 #ifndef AppVersion
   #define AppVersion "2.2.0"
 #endif
@@ -45,14 +56,14 @@ UsePreviousGroup=no
 AllowNoIcons=yes
 LicenseFile=..\LICENSE
 OutputDir=..\dist
-OutputBaseFilename=SteamIdleAutomation-v{#AppVersion}-Flutter-Dart-Setup{#DesignSuffix}
+OutputBaseFilename=SteamIdleAutomation-v{#AppVersion}-Flutter-Dart{#ArchTag}-Setup{#DesignSuffix}
 SetupIconFile=..\assets\icon.ico
 UninstallDisplayIcon={app}\{#AppExeName}
 Compression=lzma2/ultra64
 SolidCompression=yes
 ; WizardStyle comes from design.isi (classic or "Design Alpha").
-ArchitecturesAllowed=x64compatible
-ArchitecturesInstallIn64BitMode=x64compatible
+ArchitecturesAllowed={#ArchAllowed}
+ArchitecturesInstallIn64BitMode={#ArchAllowed}
 PrivilegesRequired=lowest
 PrivilegesRequiredOverridesAllowed=dialog commandline
 CloseApplications=yes
@@ -71,7 +82,7 @@ Name: "german"; MessagesFile: "compiler:Languages\German.isl"
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
 
 [Files]
-Source: "..\flutter_preview\build\windows\x64\runner\Release\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs{#DesignFileHook}
+Source: "..\flutter_preview\build\windows\{#BuildArch}\runner\Release\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs{#DesignFileHook}
 
 [InstallDelete]
 ; Shortcuts of v2.7.2 and older used the name "Steam Idle Automation (Flutter)".

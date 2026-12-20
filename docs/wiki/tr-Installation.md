@@ -9,6 +9,7 @@
 | Windows – iki program | `SteamIdleAutomation-vX.Y.Z-Combo-Setup.exe` | ikisi için tek kurulum, istemediğinizin işaretini kaldırın |
 | Windows – Flutter | `…-Flutter-Dart-Setup.exe` / `…-Flutter-Dart-Portable.exe` | kurulum / tek dosya, kurulumsuz |
 | Windows – Python | `…-Python-Tkinter-Setup.exe` / `…-Python-Tkinter-Portable.exe` | kurulum / tek dosya, kurulumsuz |
+| Windows ARM64 (ör. Snapdragon) | `…-windows-arm64-Setup.exe` / `…-windows-arm64-Portable.exe` | yerel ARM64 pencere; Steam kısmı Windows'un x64 öykünmesinde çalışır |
 | macOS (Apple Silicon) | `…-Python-Tkinter-macos-arm64.dmg` / `…-macos-arm64-Portable.zip` | *Uygulamalar*'a sürükleyin / açın ve başlatın |
 | Linux x86_64 / Steam Deck | `…-linux-amd64.deb`, `…-linux-x86_64.tar.gz`, `…-linux-x86_64-Portable.AppImage` | paket / `install.sh` içeren arşiv / tek dosya |
 | Linux arm64 | aynısı `arm64` ile | |

@@ -24,6 +24,15 @@ from pathlib import Path
 NAMES = ("run.exe", "runw.exe")
 
 
+def bootloader_target() -> tuple[str, str]:
+    """``(bootloader folder, wheel platform)`` of this machine: x64 or native ARM64 (v3.6.1)."""
+    import platform  # noqa: PLC0415
+
+    if platform.machine().strip().lower() in ("arm64", "aarch64"):
+        return "Windows-64bit-arm", "win_arm64"
+    return "Windows-64bit-intel", "win_amd64"
+
+
 def sha256(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
@@ -31,7 +40,7 @@ def sha256(data: bytes) -> str:
 def installed_bootloaders() -> tuple[str, dict[str, bytes]]:
     import PyInstaller  # noqa: PLC0415 - only needed here
 
-    folder = Path(PyInstaller.__file__).parent / "bootloader" / "Windows-64bit-intel"
+    folder = Path(PyInstaller.__file__).parent / "bootloader" / bootloader_target()[0]
     found = {n: (folder / n).read_bytes() for n in NAMES if (folder / n).is_file()}
     return PyInstaller.__version__, found
 
@@ -39,14 +48,14 @@ def installed_bootloaders() -> tuple[str, dict[str, bytes]]:
 def stock_bootloaders(version: str, workdir: Path) -> dict[str, bytes]:
     subprocess.run(
         [sys.executable, "-m", "pip", "download", "--quiet", "--no-deps", "--only-binary", ":all:",
-         "--platform", "win_amd64", "--dest", str(workdir), f"pyinstaller=={version}"],
+         "--platform", bootloader_target()[1], "--dest", str(workdir), f"pyinstaller=={version}"],
         check=True,
     )
     wheel = next(workdir.glob("pyinstaller-*.whl"))
     out: dict[str, bytes] = {}
     with zipfile.ZipFile(wheel) as zf:
         for n in NAMES:
-            member = f"PyInstaller/bootloader/Windows-64bit-intel/{n}"
+            member = f"PyInstaller/bootloader/{bootloader_target()[0]}/{n}"
             if member in zf.namelist():
                 out[n] = zf.read(member)
     return out

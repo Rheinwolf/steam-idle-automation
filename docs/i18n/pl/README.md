@@ -221,6 +221,7 @@ Program mówi **MCP** (Model Context Protocol) – otwartym standardem, który r
 | 3.5.8 | .exe dla Windows z własnym bootloaderem i szczegółami pliku (wydawca Rheinwolf), mniej fałszywych alarmów Defendera | ✅ |
 | 3.5.9 | Każde wydanie dostaje też swój pakiet; stare wydania zapisane jako wdrożenia | ✅ |
 | 3.6.0 | Każdy plik JSON czytelny i posortowany A–Z / 0–∞, nowe wpisy na swoim miejscu | ✅ |
+| 3.6.1 | Natywne pobrania Windows ARM64 dla obu programów (worker Steam zostaje x64) | ✅ |
 
 ## Społeczność
 

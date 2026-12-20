@@ -4,6 +4,14 @@
 
 يتشارك البرنامجان رقم إصدار واحدًا ويصدران معًا في الإصدار نفسه. الإصدار غير المذكور هنا لا يحتوي على تغييرات في هذا البرنامج.
 
+## [3.6.1] – 2026-12-20
+
+### أُضيف – تنزيلات أصلية لـ Windows ARM64
+- **Windows ARM64:** تنزيلات جديدة لأجهزة ARM المحمولة (مثل Snapdragon X): `…-Flutter-Dart-windows-arm64-Setup.exe` / `…-windows-arm64-Portable.exe` / `…-windows-arm64-Portable.zip`. تعمل النافذة كشيفرة ARM64 أصلية بدلًا من محاكاة x64 في Windows.
+- **جزء Steam يبقى x64:** توفّر Valve مكتبة Steam (`steam_api64.dll`) لمعمارية x64 فقط، ولا يستطيع برنامج ARM64 تحميلها. لذلك يبقى العامل الصغير لكل لعبة x64 ويعمل في محاكاة Windows، تمامًا مثل Steam نفسه على أجهزة ARM المحمولة. ملف `steam_worker.exe` بجانب النافذة هو نسخة x64.
+- **التحديثات تبقى ARM64:** نسخة ARM64 لا تُحدَّث إلا بملفات ARM64، ونسخة x64 لا تختارها أبدًا.
+- **Tests:** +1 (`updater_test.dart`), CI builds the ARM64 window on a real Windows ARM64 machine
+
 ## [3.6.0] – 2026-12-20
 
 ### مُضاف – كل ملف JSON مقروء ومرتّب
