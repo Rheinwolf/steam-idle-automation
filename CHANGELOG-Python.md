@@ -4,6 +4,13 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [3.5.6] – 2026-12-20
+
+### Added – Steam-profile check: explained in the settings + start over
+- **The settings show the check:** under *Like the Steam profile* a live line says how far it is (e.g. *1,514 of 2,600 games checked – running, at most about 45 min left*; when done: how many count, how many Steam leaves out, how many have no store page), plus a plain explanation why the number starts as an estimate and gets exact game by game.
+- **Start check over …** (asks first) deletes `profile_features_cache.json` completely, including its backup, and checks every game again – for when the number looks wrong or the check stopped with errors. A check that is still running stops and cannot write the old file back.
+- **Tests:** +5 (`tests/test_profile_features.py`)
+
 ## [3.5.5] – 2026-12-20
 
 ### Added – Keep running next to the clock + window memory

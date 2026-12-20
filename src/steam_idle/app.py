@@ -482,6 +482,8 @@ class App:
         self._profile_scan: Optional[profile_features.ScanProgress] = None
         self._profile_scan_running = False
         self._profile_scan_stop = False
+        self._profile_scan_gen = 0             # v3.5.6: bumped by "start over", old scans are ignored
+        self._profile_status_var: Optional[tk.StringVar] = None
         self._library_gen = 0
         self._pending_load_callbacks: list[tuple] = []
         self._next_auto_refresh_at = 0.0
@@ -1352,6 +1354,16 @@ class App:
         count_row.grid(row=17, column=0, columnspan=3, sticky="w", pady=(8, 2))
         ttk.Label(extras, text=t("ach_count_hint"), style="Muted.TLabel",
                   wraplength=820, justify="left").grid(row=18, column=0, columnspan=3, sticky="w", pady=(0, 2))
+        # v3.5.6: how far the Steam-profile check is + start it over (cache deleted)
+        scan_row = ttk.Frame(extras)
+        self._profile_status_var = tk.StringVar(value=self._profile_status_text())
+        ttk.Label(scan_row, textvariable=self._profile_status_var).pack(side="left")
+        self.btn_profile_rescan = ttk.Button(scan_row, text=t("ach_scan_restart_btn"),
+                                             command=self.on_restart_profile_scan)
+        self.btn_profile_rescan.pack(side="left", padx=(12, 0))
+        scan_row.grid(row=19, column=0, columnspan=3, sticky="w", pady=(6, 2))
+        ttk.Label(extras, text=t("ach_scan_hint"), style="Muted.TLabel",
+                  wraplength=820, justify="left").grid(row=20, column=0, columnspan=3, sticky="w", pady=(0, 2))
 
         # Group 4: Free Packages – Steam web session (Mini-Browser one-click login + optional manual fields)
         sess_grp = group(4, "free_group_session")
@@ -4966,6 +4978,7 @@ class App:
 
     def _start_profile_scan(self) -> None:
         """Find out in the background which games the Steam profile counts (cached, see profile_features)."""
+        self._refresh_profile_status()
         if not self.settings.ach_count_steam or not self.games or self._profile_scan_running:
             return
         if self._profile_cache is None:
@@ -4977,6 +4990,7 @@ class App:
         if not totals:
             return
         cache = self._profile_cache
+        gen = self._profile_scan_gen
         self._profile_scan_running = True
         self._profile_scan_stop = False
         last = [0.0]
@@ -4990,8 +5004,11 @@ class App:
             statuses = cache.statuses()
 
             def apply() -> None:
+                if gen != self._profile_scan_gen:
+                    return
                 self._profile_scan = snap
                 self._profile_statuses = statuses
+                self._refresh_profile_status()
                 if self.view_mode == "achievements":
                     self._render()
 
@@ -5005,17 +5022,22 @@ class App:
                         self.t("ach_count_scan_start", n=len(todo)), component="profile")))
                 prog = profile_features.scan(totals, cache, on_progress=on_progress,
                                              should_stop=lambda: self._profile_scan_stop
+                                             or gen != self._profile_scan_gen
                                              or not self.settings.ach_count_steam)
                 statuses = cache.statuses()
                 limited = sum(1 for a in totals if statuses.get(a) == profile_features.LIMITED)
 
                 def done() -> None:
                     self._profile_scan_running = False
+                    if gen != self._profile_scan_gen:
+                        self._start_profile_scan()  # "start over" was pressed while this one ran
+                        return
                     self._profile_scan = prog
                     self._profile_statuses = statuses
                     if todo:
                         self._append(self.t("ach_count_scan_done", limited=limited, total=len(totals)),
                                      component="profile")
+                    self._refresh_profile_status()
                     if self.view_mode == "achievements":
                         self._render()
 
@@ -5025,6 +5047,54 @@ class App:
                 self.events.put(("call", lambda: setattr(self, "_profile_scan_running", False)))
 
         threading.Thread(target=work, daemon=True).start()
+
+    def _profile_status_text(self) -> str:
+        """v3.5.6: one line for the settings – how far the Steam-profile check is."""
+        t = self.t
+        if not self.settings.ach_count_steam:
+            return t("ach_scan_status_off")
+        totals = {g.appid: g.achievements_total for g in (self.games or [])
+                  if g.achievements_total is not None and g.achievements_total > 0}
+        if not totals:
+            return t("ach_scan_status_wait")
+        summ = profile_features.summarize(totals, self._profile_statuses)
+        scan = self._profile_scan
+        if self._profile_scan_running:
+            done, total = (scan.checked, scan.total) if scan is not None and scan.total else (summ.checked, summ.total)
+            minutes = max(1, round(profile_features.remaining_seconds(max(0, total - done)) / 60))
+            return t("ach_scan_status_running", done=self._num(done), total=self._num(total),
+                     minutes=self._num(minutes))
+        if summ.open:
+            return t("ach_scan_status_partial", done=self._num(summ.checked), total=self._num(summ.total))
+        return t("ach_scan_status_done", total=self._num(summ.total), full=self._num(summ.full),
+                 limited=self._num(summ.limited), unknown=self._num(summ.unknown))
+
+    def _refresh_profile_status(self) -> None:
+        var = self._profile_status_var
+        if var is not None:
+            try:
+                var.set(self._profile_status_text())
+            except tk.TclError:
+                pass
+
+    def on_restart_profile_scan(self) -> None:
+        """v3.5.6: forget every answer (profile_features_cache.json) and check all games again."""
+        if not messagebox.askyesno(self.t("ach_scan_restart_title"), self.t("ach_scan_restart_confirm")):
+            return
+        self._profile_scan_gen += 1          # a scan still running stops and its answers are dropped
+        if self._profile_cache is not None:
+            self._profile_cache.detach()     # …and it may not write the old file back
+        self._profile_cache = None
+        removed = profile_features.delete_cache(cfg.DATA_DIR / "profile_features_cache.json")
+        self._profile_statuses = {}
+        self._profile_scan = None
+        dlog_info("profile", f"profile cache deleted by user ({removed} file(s))")
+        self._append(self.t("ach_scan_restart_log"), component="profile")
+        if not self._profile_scan_running:
+            self._start_profile_scan()       # else the old scan's done() starts the new one
+        self._refresh_profile_status()
+        if self.view_mode == "achievements":
+            self._render()
 
     def _explain_ach_counts(self) -> None:
         messagebox.showinfo(self.t("ach_count_explain_title"), self.t("ach_count_explain"))

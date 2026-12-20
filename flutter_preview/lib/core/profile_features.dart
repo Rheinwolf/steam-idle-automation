@@ -21,7 +21,15 @@ import 'safe_store.dart';
 
 /// German explanation shown behind "Warum zwei Zahlen?" (English in l10n_en.dart).
 const String kAchCountExplainDe =
-    'Keine der beiden Zahlen ist falsch – sie zählen verschiedene Dinge.\n\nGANZE BIBLIOTHEK\nDie App fragt Steam bei jedem Spiel, das du besitzt: Wie viele Achievements gibt es, wie viele hast du? Das wird alles addiert. Jedes Achievement zählt, aus jedem Spiel.\n\nWIE DAS STEAM-PROFIL\nDein Profil (Achievement-Vitrine, Achievement-Sammler, abgeschlossene Spiele) ist strenger. Spiele, auf deren Store-Seite „Steam is learning about this game“ steht (früher „Profile Features Limited“), werden weggelassen. Steams eigener Hinweis dazu: „does not contribute to global Achievement or game collector counts“ – zählt nicht zu den Achievement- und Sammler-Zahlen. Steam hebt die Sperre automatisch auf, sobald ein Spiel genug Verkäufe und echte Spieler hat. Billigspiele mit vielen Achievements fallen deshalb oft raus.\n\nSO FINDET DIE APP ES HERAUS\n1. Mehr als 100 Achievements: zählt (gesperrte Spiele dürfen nicht mehr haben).\n2. Steam-Sammelkarten: zählt (Karten gibt es nur mit vollen Profil-Funktionen).\n3. Sonst liest die App die Store-Seite, eine Seite alle 2 Sekunden, damit Steam nicht blockt.\nDie Antworten stehen in profile_features_cache.json: „zählt“ 60 Tage, „zählt nicht“ 7 Tage.\n\nWARUM ES TROTZDEM LEICHT ABWEICHEN KANN\n• Spiele ohne Store-Seite (entfernt, in Deutschland gesperrt) lassen sich nicht prüfen. Die App zählt sie mit.\n• Steam speichert die Profil-Zahl und aktualisiert sie verzögert. Ein neues Achievement löst oft eine Neuzählung aus.\n• Steam zählt alle Spiele deines Kontos, auch die, die die App überspringt (Ausschlussliste, Filter). Diese Zahl tut das auch.\n\nFun Fact: Valve hat die Sperre 2019 eingeführt – wegen Spielen, die nur gebaut wurden, um tausende Achievements zu verteilen.';
+    'Keine der beiden Zahlen ist falsch – sie zählen verschiedene Dinge.\n\nGANZE BIBLIOTHEK\nDie App fragt Steam bei jedem Spiel, das du besitzt: Wie viele Achievements gibt es, wie viele hast du? Das wird alles addiert. Jedes Achievement zählt, aus jedem Spiel.\n\nWIE DAS STEAM-PROFIL\nDein Profil (Achievement-Vitrine, Achievement-Sammler, abgeschlossene Spiele) ist strenger. Spiele, auf deren Store-Seite „Steam is learning about this game“ steht (früher „Profile Features Limited“), werden weggelassen. Steams eigener Hinweis dazu: „does not contribute to global Achievement or game collector counts“ – zählt nicht zu den Achievement- und Sammler-Zahlen. Steam hebt die Sperre automatisch auf, sobald ein Spiel genug Verkäufe und echte Spieler hat. Billigspiele mit vielen Achievements fallen deshalb oft raus.\n\nSO FINDET DIE APP ES HERAUS\n1. Mehr als 100 Achievements: zählt (gesperrte Spiele dürfen nicht mehr haben).\n2. Steam-Sammelkarten: zählt (Karten gibt es nur mit vollen Profil-Funktionen).\n3. Sonst liest die App die Store-Seite, eine Seite alle 2 Sekunden, damit Steam nicht blockt.\nDie Antworten stehen in profile_features_cache.json: „zählt“ 60 Tage, „zählt nicht“ 7 Tage, „keine Store-Seite“ 14 Tage. Unter Einstellungen siehst du, wie weit die Prüfung ist, und kannst sie neu starten.\n\nWARUM ES TROTZDEM LEICHT ABWEICHEN KANN\n• Spiele ohne Store-Seite (entfernt, in Deutschland gesperrt) lassen sich nicht prüfen. Die App zählt sie mit.\n• Steam speichert die Profil-Zahl und aktualisiert sie verzögert. Ein neues Achievement löst oft eine Neuzählung aus.\n• Steam zählt alle Spiele deines Kontos, auch die, die die App überspringt (Ausschlussliste, Filter). Diese Zahl tut das auch.\n\nFun Fact: Valve hat die Sperre 2019 eingeführt – wegen Spielen, die nur gebaut wurden, um tausende Achievements zu verteilen.';
+
+/// v3.5.6: what the check does, shown under the switches in the settings (English in l10n_en.dart).
+const String kPfScanHintDe =
+    'Was diese Prüfung macht: Steam hat keine Liste der Spiele, die es fürs Profil nicht mitzählt. Deshalb fragt die App den Steam-Store Spiel für Spiel – höflich langsam, eine Store-Seite alle 2 Sekunden, damit Steam sie nicht blockt. Darum ist die Profil-Zahl am Anfang eine Schätzung und wird mit jedem geprüften Spiel genauer, wie eine Hochrechnung am Wahlabend, aus der das Endergebnis wird. Die Antworten merkt sich die App in profile_features_cache.json („zählt“ 60 Tage, „zählt nicht“ 7 Tage, „keine Store-Seite“ 14 Tage). Beim nächsten Start ist die Zahl deshalb sofort genau, geprüft werden nur neue oder abgelaufene Spiele. „Prüfung neu starten“ löscht diese Datei komplett und prüft alle Spiele noch einmal – sinnvoll, wenn die Zahl komisch aussieht, die Prüfung mit Fehlern abgebrochen ist oder Steam viele Spiele geändert hat.';
+
+/// v3.5.6: question before "start over" (English in l10n_en.dart).
+const String kPfRestartConfirmDe =
+    'Damit wird profile_features_cache.json komplett gelöscht – alle gemerkten Antworten sind weg.\n\nDanach prüft die App alle Spiele mit Achievements neu, eine Store-Seite alle 2 Sekunden. Bei einer großen Bibliothek kann das eine Stunde oder länger dauern. Bis dahin ist die Zahl „Steam-Profil“ wieder eine Schätzung.\n\nNeu starten?';
 
 const kPfFull = 'full';
 const kPfLimited = 'limited';
@@ -51,7 +59,7 @@ class _PfEntry {
 
 class ProfileFeaturesCache {
   ProfileFeaturesCache(this.path);
-  final String? path;
+  String? path;
   final Map<int, _PfEntry> _items = {};
   bool _dirty = false;
 
@@ -90,6 +98,12 @@ class ProfileFeaturesCache {
   }
 
   Map<int, String> statuses() => {for (final e in _items.entries) e.key: e.value.status};
+
+  /// Never write this object to disk again (v3.5.6: a scan still running after "start over").
+  void detach() {
+    path = null;
+    _dirty = false;
+  }
 
   void save() {
     final p = path;
@@ -271,6 +285,68 @@ Future<PfScanProgress> pfScan(
   onProgress?.call(prog);
   return prog;
 }
+
+/// v3.5.6 "start over": deletes the cache file and every side file SafeStore may leave
+/// (`.bak`, `.corrupt`, `.lock`, `.tmp`). Returns how many files were removed.
+int pfDeleteCache(String path) {
+  var removed = 0;
+  final file = File(path);
+  final targets = <File>[file];
+  try {
+    final dir = file.parent;
+    final name = file.uri.pathSegments.isNotEmpty ? file.uri.pathSegments.last : path;
+    if (dir.existsSync()) {
+      for (final e in dir.listSync()) {
+        if (e is File && e.uri.pathSegments.last.startsWith('$name.')) targets.add(e);
+      }
+    }
+  } catch (_) {}
+  for (final t in targets) {
+    try {
+      if (t.existsSync()) {
+        t.deleteSync();
+        removed++;
+      }
+    } catch (_) {
+      try {
+        t.writeAsStringSync('{"apps": {}}');
+      } catch (_) {}
+    }
+  }
+  return removed;
+}
+
+/// How far the check is, for the settings (v3.5.6).
+class PfSummary {
+  int full = 0;
+  int limited = 0;
+  int unknown = 0;
+  int open = 0;
+  int get checked => full + limited + unknown;
+  int get total => checked + open;
+}
+
+PfSummary pfSummarize(Map<int, int?> totals, Map<int, String> statuses) {
+  final out = PfSummary();
+  totals.forEach((appid, total) {
+    if (total == null || total <= 0) return;
+    final status = statuses[appid] ?? pfStatusFromTotal(total);
+    if (status == kPfFull) {
+      out.full++;
+    } else if (status == kPfLimited) {
+      out.limited++;
+    } else if (status == kPfUnknown) {
+      out.unknown++;
+    } else {
+      out.open++;
+    }
+  });
+  return out;
+}
+
+/// Upper estimate in seconds: every open game needs its store page.
+double pfRemainingSeconds(int openGames, {Duration pageDelay = kPfPageDelay}) =>
+    (openGames < 0 ? 0 : openGames) * (pageDelay.inMilliseconds / 1000 + 0.5);
 
 class PfSteamCounts {
   int unlocked = 0;

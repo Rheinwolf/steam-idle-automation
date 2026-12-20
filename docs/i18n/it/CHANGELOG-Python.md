@@ -4,6 +4,13 @@
 
 Entrambi i programmi condividono lo stesso numero di versione e vengono pubblicati insieme. Una versione assente qui non contiene modifiche a questo programma.
 
+## [3.5.6] – 2026-12-20
+
+### Aggiunto – Controllo del profilo Steam: spiegato nelle impostazioni + ricomincia
+- **Le impostazioni mostrano il controllo:** sotto *Come il profilo Steam* una riga in tempo reale dice a che punto è (es. *1.514 di 2.600 giochi controllati – in corso, al massimo circa 45 min*; alla fine: quanti contano, quanti Steam esclude, quanti non hanno una pagina nello store), con una spiegazione semplice del perché il numero parte come stima e diventa esatto gioco dopo gioco.
+- **Ricomincia il controllo …** (chiede prima) cancella completamente `profile_features_cache.json`, copia di sicurezza compresa, e ricontrolla tutti i giochi – utile se il numero sembra sbagliato o il controllo si è fermato con errori. Un controllo ancora in corso si ferma e non può riscrivere il vecchio file.
+- **Test:** +5 (`tests/test_profile_features.py`)
+
 ## [3.5.5] – 2026-12-20
 
 ### Aggiunto – Continua accanto all'orologio + memoria della finestra

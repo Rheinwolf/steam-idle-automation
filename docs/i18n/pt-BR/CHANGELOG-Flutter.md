@@ -4,6 +4,13 @@
 
 Os dois programas compartilham um mesmo número de versão e saem no mesmo release. Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [3.5.6] – 2026-12-20
+
+### Adicionado – Verificação do perfil Steam: explicada nas configurações + recomeçar
+- **As configurações mostram a verificação:** abaixo de *Como o perfil Steam*, uma linha ao vivo diz o andamento (ex.: *1.514 de 2.600 jogos verificados – em andamento, no máximo cerca de 45 min*; ao terminar: quantos contam, quantos a Steam deixa de fora, quantos não têm página na loja), com uma explicação simples de por que o número começa como estimativa e fica exato jogo a jogo.
+- **Recomeçar verificação …** (pergunta antes) apaga totalmente `profile_features_cache.json`, inclusive o backup, e verifica todos os jogos de novo – para quando o número parecer errado ou a verificação tiver parado com erros. Uma verificação ainda em andamento para e não pode gravar o arquivo antigo de volta.
+- **Testes:** +2 (`profile_features_test.dart`)
+
 ## [3.5.5] – 2026-12-20
 
 ### Adicionado – Continuar ao lado do relógio + memória da janela

@@ -31,6 +31,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from dataclasses import dataclass
+from glob import escape as glob_escape
 from pathlib import Path
 from typing import Any, Callable, Iterable, Mapping, Optional
 
@@ -98,6 +99,11 @@ class ProfileFeaturesCache:
 
     def statuses(self) -> dict[int, str]:
         return {k: v.status for k, v in self._items.items()}
+
+    def detach(self) -> None:
+        """Never write this object to disk again (v3.5.6: a scan still running after "start over")."""
+        self.path = None
+        self._dirty = False
 
     def save(self) -> None:
         if not self._dirty or self.path is None:
@@ -275,6 +281,70 @@ def scan(totals: Mapping[int, Optional[int]], cache: ProfileFeaturesCache, *,
     if on_progress:
         on_progress(prog)
     return prog
+
+
+def delete_cache(path: Path) -> int:
+    """v3.5.6 "start over": remove the cache file and every side file safe_store may leave.
+
+    Returns how many files were removed. A file that cannot be removed is emptied instead.
+    """
+    removed = 0
+    targets = [path]
+    try:
+        targets += sorted(path.parent.glob(glob_escape(path.name) + ".*"))  # .bak, .corrupt, .lock, .tmp
+    except OSError:
+        pass
+    for target in targets:
+        try:
+            if target.is_file():
+                target.unlink()
+                removed += 1
+        except OSError:
+            try:
+                target.write_text('{"apps": {}}', encoding="utf-8")
+            except OSError:
+                pass
+    safe_store.forget(path)
+    return removed
+
+
+@dataclass
+class ScanSummary:
+    full: int = 0         # count on the profile
+    limited: int = 0      # left out by Steam
+    unknown: int = 0      # no store page, counted
+    open: int = 0         # not checked yet
+
+    @property
+    def total(self) -> int:
+        return self.full + self.limited + self.unknown + self.open
+
+    @property
+    def checked(self) -> int:
+        return self.full + self.limited + self.unknown
+
+
+def summarize(totals: Mapping[int, Optional[int]], statuses: Mapping[int, str]) -> ScanSummary:
+    """How far the check is for the games with achievements in ``totals`` (for the settings)."""
+    out = ScanSummary()
+    for appid, total in totals.items():
+        if not total or total <= 0:
+            continue
+        status = statuses.get(appid) or status_from_total(total)
+        if status == FULL:
+            out.full += 1
+        elif status == LIMITED:
+            out.limited += 1
+        elif status == UNKNOWN:
+            out.unknown += 1
+        else:
+            out.open += 1
+    return out
+
+
+def remaining_seconds(open_games: int, page_delay: float = PAGE_DELAY_SECONDS) -> float:
+    """Upper estimate: every open game needs its store page (about half are answered faster)."""
+    return max(0, open_games) * (page_delay + 0.5)
 
 
 @dataclass

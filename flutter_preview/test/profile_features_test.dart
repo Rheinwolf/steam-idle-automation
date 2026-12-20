@@ -67,4 +67,34 @@ void main() {
     expect(cache.peek(7), kPfLimited);
     expect(waits, contains(kPfThrottlePause));
   });
+
+  test('v3.5.6: start over deletes the cache and side files, detached cache stays quiet', () {
+    final dir = Directory.systemTemp.createTempSync('pf_restart');
+    try {
+      final path = '${dir.path}${Platform.pathSeparator}$kPfCacheFile';
+      final cache = ProfileFeaturesCache(path)..put(10, kPfLimited);
+      cache.save();
+      File('$path.bak').writeAsStringSync('{}');
+      File('$path.123.abcd.tmp').writeAsStringSync('{}');
+      File('${dir.path}${Platform.pathSeparator}config.json').writeAsStringSync('{}');
+      expect(pfDeleteCache(path), 3);
+      expect(File(path).existsSync(), isFalse);
+      expect(dir.listSync().map((e) => e.uri.pathSegments.last).toList(), ['config.json']);
+      expect(pfDeleteCache(path), 0);
+      cache.detach();
+      cache.put(11, kPfFull);
+      cache.save();
+      expect(File(path).existsSync(), isFalse);
+    } finally {
+      dir.deleteSync(recursive: true);
+    }
+  });
+
+  test('v3.5.6: summary and remaining time', () {
+    final s = pfSummarize({1: 500, 2: 20, 3: 20, 4: 20, 5: 0, 6: null}, {2: kPfLimited, 3: kPfUnknown});
+    expect([s.full, s.limited, s.unknown, s.open], [1, 1, 1, 1]);
+    expect([s.checked, s.total], [3, 4]);
+    expect(pfRemainingSeconds(0), 0);
+    expect(pfRemainingSeconds(120), closeTo(300, 0.001));
+  });
 }
