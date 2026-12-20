@@ -78,6 +78,7 @@ from .scheduler import (MODE_ACHIEVEMENTS, MODE_IDLE, SKIP_DONE, SKIP_EXCLUDED, 
 from .steam_login import capture_steam_login, clear_login_profile, refresh_steam_cookies_headless
 from .steamworks import SteamworksError, find_dll
 from .virtual_table import VirtualTable
+from . import handoff, self_update
 from . import ai_server, autostart, catalog, tray, tray_panel, window_memory, card_farming, profile_features, collections_tidy, dialog_place, free_watch, play_detect, key_redeem, license_cleanup, mcp_setup, price_target, purchase_result, qrcodegen, refund_guard, remote_server, remote_tls, savegames, stats_dashboard, storage, updater, wishlist
 
 # Emergency brake for silent session renewals inside the Free Packages pipeline
@@ -412,6 +413,9 @@ class _QuietMessages:
         return None
 
 
+UPDATE_RECHECK_MS = 6 * 60 * 60 * 1000  # v3.6.7: look for a new version every 6 hours
+
+
 class App:
     _pt_random_seed: Optional[int] = None
     _ach_protected_retry: frozenset[int] = frozenset()  # titles the user sent back via "Retry protected"
@@ -567,6 +571,7 @@ class App:
         self.root.after(200, self._poll)
         self.root.after(REFRESH_MS, self._tick)
         self.root.after(800, self._report_storage_recovery)
+        self._self_update_init()
         if self.settings.check_updates:
             self.root.after(4000, lambda: self.on_check_updates(manual=False))
         if self.settings.remote_enabled:
@@ -594,6 +599,9 @@ class App:
         ttk.Label(header, text=f"  v{__version__} ({updater.EDITION})", style="HeaderMuted.TLabel").pack(side="left", pady=(6, 0))
         self.pill = ttk.Label(header, text=t("pill_idle"), style="Pill.TLabel")
         self.pill.pack(side="right")
+        # v3.6.7: appears once a new version is downloaded and can be switched to with one click
+        self.btn_update_ready = ttk.Button(header, text="", style="Accent.TButton",
+                                           command=self._on_update_ready_click)
 
         self.tabs = ttk.Notebook(self.root)
         self.tabs.pack(fill="both", expand=True)
@@ -1310,8 +1318,13 @@ class App:
         ttk.Label(extras, text=t("steam_installed_hint"), style="Muted.TLabel",
                   wraplength=820, justify="left").grid(row=8, column=0, columnspan=3, sticky="w", pady=(0, 2))
         self.vars["check_updates"] = tk.BooleanVar(value=s.check_updates)
-        ttk.Checkbutton(extras, text=t("check_updates"), variable=self.vars["check_updates"]
-                        ).grid(row=9, column=0, columnspan=3, sticky="w", pady=(6, 2))
+        self.vars["update_auto_download"] = tk.BooleanVar(value=s.update_auto_download)
+        update_checks = ttk.Frame(extras)
+        ttk.Checkbutton(update_checks, text=t("check_updates"), variable=self.vars["check_updates"]
+                        ).pack(anchor="w")
+        ttk.Checkbutton(update_checks, text=t("update_auto_download"), variable=self.vars["update_auto_download"]
+                        ).pack(anchor="w", pady=(2, 0))
+        update_checks.grid(row=9, column=0, columnspan=3, sticky="w", pady=(6, 2))
         update_row = ttk.Frame(extras)
         self.btn_check_updates = ttk.Button(update_row, text=t("check_updates_now_btn"),
                                             command=lambda: self.on_check_updates(manual=True))
@@ -4317,6 +4330,7 @@ class App:
         s.unlock_achievements = False
         s.cleanup_steam_leftovers = bool(self.vars["cleanup_steam_leftovers"].get())
         s.check_updates = bool(self.vars["check_updates"].get())
+        s.update_auto_download = bool(self.vars["update_auto_download"].get())
         self._sync_autostart_vars_to_settings()
         self._sync_window_vars_to_settings()
         self._sync_refund_vars_to_settings()
@@ -6061,6 +6075,7 @@ class App:
             self._next_auto_refresh_at = time.monotonic() + self.settings.auto_refresh_minutes * 60.0
         self._update_controls()
         self.tabs.select(self.dashboard_tab)
+        self._adopt_into(scheduler)
         scheduler.start()
         self.playtime_snapshot = scheduler.snapshot()
         self._render()
@@ -6072,6 +6087,7 @@ class App:
             self._next_auto_refresh_at = time.monotonic() + self.settings.auto_refresh_minutes * 60.0
         self._update_controls()
         self.tabs.select(self.dashboard_tab)
+        self._adopt_into(scheduler)
         scheduler.start()
         self.ach_snapshot = scheduler.snapshot()
         self._render()
@@ -9468,6 +9484,8 @@ class App:
 
     def _on_update_result(self, info: Optional["updater.ReleaseInfo"], error: str, manual: bool) -> None:
         self._update_checking = False
+        if not manual:
+            self._schedule_next_update_check()
         if error:
             dlog_info("update", f"update check failed: {error}")
             if manual:
@@ -9479,61 +9497,368 @@ class App:
                 messagebox.showinfo(self.t("update_title"),
                                     self.t("update_none", version=__version__, edition=updater.EDITION))
             return
+        ready = getattr(self, "_update_ready", None)
+        if ready is not None and ready[0].version == info.version:
+            if manual:
+                self._show_update_dialog(info)
+            return
         self._append(self.t("update_available_log", version=info.version, edition=updater.EDITION))
+        if not manual and self.settings.update_auto_download and self._self_update_asset(info) is not None:
+            self._start_update_download(info)  # quietly in the background, then the button appears
+            return
         self._show_update_dialog(info)
+
+    def _schedule_next_update_check(self) -> None:
+        """v3.6.7: look again every few hours while the program runs (not only at start)."""
+        if getattr(self, "_update_recheck_id", None) is not None or getattr(self, "_closing", False):
+            return
+
+        def again() -> None:
+            self._update_recheck_id = None
+            if self.settings.check_updates and not getattr(self, "_update_applying", False):
+                self.on_check_updates(manual=False)
+
+        try:
+            self._update_recheck_id = self.root.after(UPDATE_RECHECK_MS, again)
+        except tk.TclError:
+            pass
+
+    # -- v3.6.7: update without a Setup, games keep running ------------------------
+    def _self_update_init(self) -> None:
+        """Start of every run: tidy up after an update and take over the games of the old version."""
+        self._update_ready: Optional[tuple["updater.ReleaseInfo", Path]] = None
+        self._update_downloading = False
+        self._update_applying = False
+        self._update_recheck_id = None
+        self._restart_cmd: Optional[list[str]] = None
+        self._handoff: Optional[handoff.Handoff] = None
+        copy = self_update.detect_copy()
+        if copy.kind == self_update.KIND_FOLDER and copy.folder is not None:
+            removed = self_update.sweep_leftovers(copy.folder)
+            if removed:
+                dlog_info("update", f"removed {removed} file(s) of the previous version")
+        self._sweep_old_onefiles()
+        old_pid, replaced = self_update.parse_after_update(sys.argv[1:])
+        if old_pid is None:
+            return
+        if replaced is not None and self_update.is_old_onefile(replaced):
+            self._remember_old_onefile(replaced)
+            self._sweep_old_onefiles()
+            if self.settings.autostart and autostart.is_enabled():
+                try:
+                    autostart.set_enabled(True)  # the sign-in entry now points at the program folder
+                except OSError as exc:
+                    dlog_warn("update", f"could not move the autostart entry: {exc}")
+        data = handoff.load_app_handoff(handoff.app_handoff_file(cfg.DATA_DIR, "python"), "python")
+        self._append(self.t("update_done_log", version=__version__,
+                            old=(data.version_from if data else "?") or "?"))
+        if data is None:
+            return
+        me = os.getpid()
+        claimed = [j for j in data.jobs if handoff.same_process(j.pid, j.created)
+                   and handoff.claim_worker(j.stop_file, me)]
+        self._handoff = data
+        dlog_info("update", f"after update: {len(claimed)}/{len(data.jobs)} worker(s) claimed, modes={data.modes}")
+        if claimed:
+            self._append(self.t("update_games_kept", count=len(claimed)))
+        modes = [m for m in data.modes if m in ("playtime", "achievements")]
+        if modes:
+            self.root.after(1500, lambda: self._autostart_resume(modes))
+
+    def _take_handoff(self, mode: str) -> list["handoff.HandoffJob"]:
+        data = getattr(self, "_handoff", None)
+        if data is None:
+            return []
+        jobs = data.jobs_for(mode)
+        data.jobs = [j for j in data.jobs if j.mode != mode]
+        return jobs
+
+    def _adopt_into(self, scheduler: Scheduler) -> None:
+        if scheduler.fixed_seconds is not None:
+            return
+        records = self._take_handoff(scheduler.mode)
+        if records:
+            games = scheduler.adopt(records)
+            if games:
+                self._append(self.t("update_adopted", count=len(games),
+                                    games=", ".join(g.name for g in games[:6]) + (" …" if len(games) > 6 else "")))
+
+    def _leftover_file(self) -> Path:
+        return cfg.DATA_DIR / self_update.LEFTOVER_FILE_NAME
+
+    def _remember_old_onefile(self, path: Path) -> None:
+        paths = set(safe_store.read_json(self._leftover_file(), default=[], expect=list) or [])
+        paths.add(str(path))
+        try:
+            safe_store.atomic_write_json(self._leftover_file(), sorted(paths), keep_backup=False)
+        except Exception as exc:  # noqa: BLE001
+            dlog_warn("update", f"could not remember {path}: {exc}")
+
+    def _sweep_old_onefiles(self) -> None:
+        """Deletes the old Portable .exe once no worker of the old version runs it any more."""
+        file = self._leftover_file()
+        paths = safe_store.read_json(file, default=None, expect=list)
+        if not paths:
+            return
+        left = []
+        for raw in paths:
+            path = Path(str(raw))
+            if not self_update.is_old_onefile(path) or not path.exists():
+                continue
+            try:
+                path.unlink()
+                dlog_info("update", f"deleted the old Portable {path}")
+            except OSError:
+                left.append(str(path))
+        try:
+            if left:
+                safe_store.atomic_write_json(file, sorted(left), keep_backup=False)
+                self.root.after(10 * 60 * 1000, self._sweep_old_onefiles)
+            else:
+                file.unlink(missing_ok=True)
+        except Exception:  # noqa: BLE001
+            pass
+
+    def _self_update_asset(self, info: "updater.ReleaseInfo") -> Optional[tuple[str, str]]:
+        """The ``…-Update.zip`` this copy can swap in by itself, or ``None`` (then: Setup / download page)."""
+        if sys.platform != "win32":
+            return None
+        copy = self_update.detect_copy()
+        if not copy.can_swap or copy.exe is None:
+            return None
+        if copy.kind == self_update.KIND_ONEFILE and self_update.data_next_to(cfg.DATA_DIR, copy.exe.parent):
+            return None  # data "next to the program": a new program folder would not find it
+        check = copy.folder if copy.kind == self_update.KIND_FOLDER else copy.exe.parent
+        if check is None or not self_update.folder_writable(check):
+            return None
+        return info.asset_for("Update")
+
+    def _start_update_download(self, info: "updater.ReleaseInfo",
+                               status: Optional[tk.StringVar] = None, then_apply: bool = False) -> None:
+        asset = self._self_update_asset(info)
+        if asset is None or self._update_downloading:
+            return
+        self._update_downloading = True
+        name, url = asset
+        t = self.t
+        dlog_info("update", f"downloading {name} in the background")
+        self._set_update_button(t("update_btn_downloading", version=info.version, pct=""), enabled=False)
+
+        def progress(done: int, total: int) -> None:
+            pct = f" {done * 100 // total} %" if total else ""
+            def show() -> None:
+                self._set_update_button(t("update_btn_downloading", version=info.version, pct=pct), enabled=False)
+                if status is not None:
+                    status.set(t("update_downloading_zip") + pct)
+            self.events.put(("call", show))
+
+        def work() -> None:
+            try:
+                path = updater.download(url, name, progress, sha256=info.digests.get(name, ""))
+            except Exception as exc:  # noqa: BLE001
+                err = str(exc)
+                self.events.put(("call", lambda: self._on_update_download_failed(info, err, status)))
+                return
+            self.events.put(("call", lambda: self._on_update_downloaded(info, path, then_apply)))
+
+        threading.Thread(target=work, name="update-download", daemon=True).start()
+
+    def _on_update_download_failed(self, info: "updater.ReleaseInfo", error: str,
+                                   status: Optional[tk.StringVar]) -> None:
+        self._update_downloading = False
+        dlog_warn("update", f"download failed: {error}")
+        self._set_update_button(None)
+        if status is not None:
+            status.set(self.t("update_failed", error=error))
+        else:
+            self._append(self.t("update_failed", error=error))
+
+    def _on_update_downloaded(self, info: "updater.ReleaseInfo", path: Path, then_apply: bool) -> None:
+        self._update_downloading = False
+        self._update_ready = (info, path)
+        self._append(self.t("update_ready_log", version=info.version))
+        self._set_update_button(self.t("update_btn_ready", version=info.version))
+        if then_apply:
+            self._apply_self_update()
+            return
+        if self._in_tray:
+            try:
+                self._tray_icon.notify(self.t("update_title"), self.t("update_ready_log", version=info.version))  # type: ignore[union-attr]
+            except Exception:  # noqa: BLE001
+                pass
+
+    def _set_update_button(self, text: Optional[str], enabled: bool = True) -> None:
+        btn = getattr(self, "btn_update_ready", None)
+        if btn is None:
+            return
+        try:
+            if text is None:
+                btn.pack_forget()
+                return
+            btn.configure(text=text)
+            btn.state(["!disabled"] if enabled else ["disabled"])
+            if not btn.winfo_ismapped():
+                btn.pack(side="right", padx=(0, 10))
+        except tk.TclError:
+            pass
+
+    def _on_update_ready_click(self) -> None:
+        ready = self._update_ready
+        if ready is not None:
+            self._show_update_dialog(ready[0])
 
     def _show_update_dialog(self, info: "updater.ReleaseInfo") -> None:
         t = self.t
+        old = getattr(self, "_update_win", None)
+        if old is not None:
+            try:
+                old.destroy()
+            except tk.TclError:
+                pass
         win = tk.Toplevel(self.root)
+        self._update_win = win
         win.title(t("update_title"))
-        win.geometry("640x460")
+        win.geometry("660x500")
         win.configure(bg=PANEL)
         win.transient(self.root)
         ttk.Label(win, text=t("update_available", version=info.version, current=__version__,
                               edition=updater.EDITION),
-                  padding=(14, 12, 14, 6), wraplength=600, justify="left").pack(fill="x")
+                  padding=(14, 12, 14, 6), wraplength=620, justify="left").pack(fill="x")
         notes = scrolledtext.ScrolledText(win, height=12, wrap="word", bg=FIELD, fg=TEXT,
                                           insertbackground=TEXT, relief="flat", font=("Segoe UI", 10))
         notes.insert("1.0", updater.plain_text(info.notes) or t("update_no_notes"))
         notes.configure(state="disabled")
         notes.pack(fill="both", expand=True, padx=14)
         status = tk.StringVar(value="")
-        ttk.Label(win, textvariable=status, style="Muted.TLabel", padding=(14, 6, 14, 0)).pack(fill="x")
+        ttk.Label(win, textvariable=status, style="Muted.TLabel", padding=(14, 6, 14, 0),
+                  wraplength=620, justify="left").pack(fill="x")
         bar = ttk.Frame(win, padding=(14, 8, 14, 14))
         bar.pack(fill="x")
-        setup = info.asset_for("Setup") if sys.platform == "win32" else None
-        installed = updater.is_installed_copy()
-        if setup is not None and installed:
-            btn_install = ttk.Button(bar, text=t("update_install_btn"), style="Accent.TButton")
+        self_asset = self._self_update_asset(info)
+        if self_asset is not None:
+            running = self._running_game_count()
+            copy = self_update.detect_copy()
+            hints = [t("update_self_hint_games", count=running) if running else t("update_self_hint")]
+            if copy.kind == self_update.KIND_ONEFILE and copy.folder is not None:
+                hints.append(t("update_onefile_hint", folder=str(copy.folder)))
+            status.set("\n".join(hints))
+            btn_now = ttk.Button(bar, text=t("update_now_btn"), style="Accent.TButton")
 
-            def install() -> None:
-                btn_install.state(["disabled"])
-                name, url = setup
+            def now() -> None:
+                btn_now.state(["disabled"])
+                ready = self._update_ready
+                if ready is not None and ready[0].version == info.version and ready[1].is_file():
+                    self._apply_self_update()
+                else:
+                    self._start_update_download(info, status=status, then_apply=True)
 
-                def progress(done: int, total: int) -> None:
-                    pct = f" {done * 100 // total} %" if total else ""
-                    self.events.put(("call", lambda: status.set(t("update_downloading") + pct)))
+            btn_now.configure(command=now)
+            btn_now.pack(side="left")
+        else:
+            setup = info.asset_for("Setup") if sys.platform == "win32" else None
+            installed = updater.is_installed_copy()
+            if setup is not None and installed:
+                btn_install = ttk.Button(bar, text=t("update_install_btn"), style="Accent.TButton")
 
-                def work() -> None:
-                    try:
-                        path = updater.download(url, name, progress, sha256=info.digests.get(name, ""))
-                    except Exception as exc:
-                        err = str(exc)  # "exc" is gone once the except block ends; the lambda runs later
-                        self.events.put(("call", lambda: (status.set(t("update_failed", error=err)),
-                                                          btn_install.state(["!disabled"]))))
-                        return
-                    self.events.put(("call", lambda: self._run_installer(path)))
+                def install() -> None:
+                    btn_install.state(["disabled"])
+                    name, url = setup
 
-                threading.Thread(target=work, name="update-download", daemon=True).start()
+                    def progress(done: int, total: int) -> None:
+                        pct = f" {done * 100 // total} %" if total else ""
+                        self.events.put(("call", lambda: status.set(t("update_downloading") + pct)))
 
-            btn_install.configure(command=install)
-            btn_install.pack(side="left")
+                    def work() -> None:
+                        try:
+                            path = updater.download(url, name, progress, sha256=info.digests.get(name, ""))
+                        except Exception as exc:
+                            err = str(exc)  # "exc" is gone once the except block ends; the lambda runs later
+                            self.events.put(("call", lambda: (status.set(t("update_failed", error=err)),
+                                                              btn_install.state(["!disabled"]))))
+                            return
+                        self.events.put(("call", lambda: self._run_installer(path)))
+
+                    threading.Thread(target=work, name="update-download", daemon=True).start()
+
+                btn_install.configure(command=install)
+                btn_install.pack(side="left")
+            if not installed:
+                ttk.Label(win, text=t("update_portable_hint"), style="Muted.TLabel", wraplength=620,
+                          padding=(14, 0, 14, 10)).pack(fill="x")
         ttk.Button(bar, text=t("update_open_page_btn"),
                    command=lambda: webbrowser.open(info.page_url)).pack(side="left", padx=(8, 0))
         ttk.Button(bar, text=t("update_later_btn"), command=win.destroy).pack(side="right")
-        if not installed:
-            ttk.Label(win, text=t("update_portable_hint"), style="Muted.TLabel", wraplength=600,
-                      padding=(14, 0, 14, 10)).pack(fill="x")
+
+    def _running_game_count(self) -> int:
+        total = 0
+        for sched, owned in ((self.playtime_scheduler, self._pipeline_owns_playtime),
+                             (self.ach_scheduler, self._pipeline_owns_ach)):
+            if sched is not None and not owned and sched.fixed_seconds is None:
+                total += len(sched.snapshot().running)
+        return total
+
+    def _apply_self_update(self) -> None:
+        """Swap the files, hand the running games over, restart into the new version."""
+        ready = self._update_ready
+        if ready is None or self._update_applying:
+            return
+        info, zip_path = ready
+        copy = self_update.detect_copy()
+        self._update_applying = True
+        self.status.set(self.t("update_applying", version=info.version))
+        self._set_update_button(self.t("update_applying", version=info.version), enabled=False)
+        try:
+            self.root.update_idletasks()
+        except tk.TclError:
+            pass
+        try:
+            new_exe = self_update.install(zip_path, copy)  # on failure nothing has changed
+        except (self_update.SelfUpdateError, OSError) as exc:
+            self._update_applying = False
+            dlog_error("update", f"update could not be applied: {exc}")
+            self._set_update_button(self.t("update_btn_ready", version=info.version))
+            messagebox.showerror(self.t("update_title"), self.t("update_apply_failed", error=str(exc)))
+            return
+        dlog_info("update", f"v{info.version} is in place ({copy.kind}), handing over and restarting")
+        records: list[handoff.HandoffJob] = []
+        modes: list[str] = []
+        for mode_name, attr, owned in (("playtime", "playtime_scheduler", self._pipeline_owns_playtime),
+                                       ("achievements", "ach_scheduler", self._pipeline_owns_ach)):
+            sched = getattr(self, attr)
+            if sched is None or owned or sched.fixed_seconds is not None:
+                continue  # test runs and the free-games pipeline stop as usual
+            try:
+                records += sched.detach_for_handoff()
+                modes.append(mode_name)
+                setattr(self, attr, None)
+            except Exception as exc:  # noqa: BLE001 - then this run just stops like on any close
+                dlog_warn("update", f"{mode_name}: hand-over failed: {exc}")
+        try:
+            handoff.save_app_handoff(handoff.app_handoff_file(cfg.DATA_DIR, "python"), handoff.Handoff(
+                edition="python", old_pid=os.getpid(), created=time.time(), version_from=__version__,
+                jobs=records, modes=modes))
+        except OSError as exc:
+            dlog_warn("update", f"hand-over file not written: {exc}")
+        self._restart_cmd = self_update.restart_command(
+            new_exe, os.getpid(), copy.exe if copy.kind == self_update.KIND_ONEFILE else None)
+        self._closing_for_update = True
+        self.on_close()
+
+    def _launch_new_version(self) -> None:
+        cmd = getattr(self, "_restart_cmd", None)
+        if not cmd:
+            return
+        self._restart_cmd = None
+        try:
+            self_update.launch(cmd)
+            dlog_info("update", f"started {cmd[0]}")
+        except OSError as exc:
+            dlog_error("update", f"could not start the new version: {exc}")
+            try:
+                messagebox.showerror(self.t("update_title"), self.t("update_restart_failed",
+                                                                    path=cmd[0], error=str(exc)))
+            except tk.TclError:
+                pass
 
     def _run_installer(self, path: Path) -> None:
         dlog_info("update", f"starting installer {path}")
@@ -9556,7 +9881,8 @@ class App:
         any_active = (self.playtime_scheduler is not None or self.ach_scheduler is not None
                       or self.pipeline_active or self._free_scan_active)
         if any_active:
-            if not messagebox.askyesno(self.t("title"), self.t("confirm_quit")):
+            if not getattr(self, "_closing_for_update", False) \
+                    and not messagebox.askyesno(self.t("title"), self.t("confirm_quit")):
                 return
             self._closing = True
             self.status.set(self.t("stopping"))
@@ -9595,8 +9921,10 @@ class App:
             self._remote_stop()
             self._ai_stop()
             self._dlog.remove_listener(self._on_dlog_entry)
-            self._dlog.end_session("clean shutdown")
+            self._dlog.end_session("clean shutdown" if not getattr(self, "_restart_cmd", None)
+                                   else "restart into the new version")
         finally:
+            self._launch_new_version()
             if defer_destroy_ms > 0:
                 try:
                     self.root.after(defer_destroy_ms, self._finish_destroy)
@@ -9954,7 +10282,18 @@ def _find_icon(filename: str = "icon.ico") -> Optional[Path]:
     return None
 
 
+def _wait_for_previous_version(timeout: float = 15.0) -> None:
+    """v3.6.7: right after an update, let the old window close completely first (ports, tray icon)."""
+    old_pid, _ = self_update.parse_after_update(sys.argv[1:])
+    if not old_pid:
+        return
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline and handoff.pid_alive(old_pid):
+        time.sleep(0.2)
+
+
 def main() -> None:
+    _wait_for_previous_version()
     enable_windows_dpi_awareness()
     root = tk.Tk()
     if sys.platform == "win32":

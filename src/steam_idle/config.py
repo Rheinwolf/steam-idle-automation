@@ -446,6 +446,7 @@ class Settings:
     auto_refresh_minutes: int = 3         # 0 = off; periodically refresh library while Playtime/Achievements is active
     watch_for_new_games: bool = True      # when finished, stay in Standby/Pause waiting for new games until Stop
     check_updates: bool = True            # look for a newer release of this edition on start
+    update_auto_download: bool = True     # v3.6.7: load a new version in the background, switch with one click (no Setup)
     autostart: bool = False               # L: start with the operating system (sign-in entry of this edition)
     autostart_resume: bool = True         # L: after an autostart, carry on with the modes that were running
     autostart_minimized: bool = True      # L: an autostart opens the window minimized

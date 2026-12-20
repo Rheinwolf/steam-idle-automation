@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:ffi';
 import 'dart:io';
@@ -20,8 +21,27 @@ typedef _HeapAllocDart = Pointer<Uint8> Function(Pointer<Void> heap, int flags, 
 typedef _HeapFreeNative = Int32 Function(Pointer<Void> heap, Uint32 flags, Pointer<Uint8> mem);
 typedef _HeapFreeDart = int Function(Pointer<Void> heap, int flags, Pointer<Uint8> mem);
 
+// v3.6.8: when the app hands this worker over to its next version, "<stop file>.handoff"
+// exists and every line is also appended to "<stop file>.out" (the pipe to the old
+// window is gone then). Same files as the Python edition (src/steam_idle/handoff.py).
+String? _handoffPath;
+String? _outPath;
+var _stdoutBroken = false;
+
 void _say(String line) {
-  stdout.writeln(line);
+  final h = _handoffPath;
+  final o = _outPath;
+  if (h != null && o != null && File(h).existsSync()) {
+    try {
+      File(o).writeAsStringSync('$line\n', mode: FileMode.append, flush: true);
+    } catch (_) {}
+  }
+  if (_stdoutBroken) return;
+  try {
+    stdout.writeln(line);
+  } catch (_) {
+    _stdoutBroken = true;
+  }
 }
 
 String _cString(Pointer<Uint8> p) {
@@ -305,6 +325,21 @@ List<String> splitNames(String text) {
 }
 
 Future<void> main(List<String> args) async {
+  // A closed pipe (the window closed for an update) must never end the run.
+  unawaited(stdout.done.catchError((Object _) {
+    _stdoutBroken = true;
+  }));
+  await runZonedGuarded(() => _main(args), (Object error, StackTrace _) {
+    if (error is StdoutException || error is SocketException || error is FileSystemException) {
+      _stdoutBroken = true;
+      return;
+    }
+    _stdoutBroken = true;
+    exitCode = 1;
+  });
+}
+
+Future<void> _main(List<String> args) async {
   int? appid;
   String? dllPath;
   var seconds = 43200.0;
@@ -377,6 +412,10 @@ Future<void> main(List<String> args) async {
 
   final stopF = stopFile != null ? File(stopFile) : null;
   var stopped = false;
+  if (stopFile != null) {
+    _handoffPath = '$stopFile.handoff';
+    _outPath = '$stopFile.out';
+  }
 
   try {
     if (listAll || unlockNames.isNotEmpty || lockNames.isNotEmpty) {

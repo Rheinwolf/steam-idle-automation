@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'debug_log.dart';
+import 'handoff.dart';
 
 /// Shared 32-slot Steam process pool enforcing Steam's 32 concurrent-app limit
 /// across independent Playtime (`idle`) and Achievements (`achievements`) runners.
@@ -37,13 +38,33 @@ class ActiveWorkerJob {
     required this.process,
     required this.stopFile,
     required this.startedAt,
-  });
+    this.seconds = 0,
+    int? pid,
+    this.created = '',
+  }) : pid = pid ?? process?.pid ?? 0;
 
   final int appid;
   final String owner; // 'idle' | 'achievements'
-  final Process process;
+  /// null for a worker taken over from the previous program version (v3.6.8).
+  final Process? process;
   final File stopFile;
   final DateTime startedAt;
+  final double seconds;
+  final int pid;
+  final String created;
+  String state = 'starting';
+  int unlockedNow = 0;
+
+  bool get adopted => process == null;
+
+  void kill() {
+    final p = process;
+    if (p != null) {
+      p.kill();
+    } else if (Handoff.sameProcess(pid, created)) {
+      Handoff.killPid(pid);
+    }
+  }
 }
 
 /// Manages real native `steam_worker.exe` OS processes (1 process per Steam AppID).
@@ -143,66 +164,23 @@ class NativeWorkerManager {
         process: proc,
         stopFile: stopFile,
         startedAt: DateTime.now(),
+        seconds: seconds,
+        created: Handoff.pidCreated(proc.pid),
       );
       _jobs[appid] = job;
-      var sawStopped = false;
+      final ctx = _LineContext(achievementsOnly, onAchProgress, onAchDone);
+      _ctx[appid] = ctx;
 
       // Use allowMalformed UTF-8 decoding so non-ASCII/Japanese/emoji game output never crashes!
       proc.stdout
           .transform(const Utf8Decoder(allowMalformed: true))
           .transform(const LineSplitter())
-          .listen((line) {
-        if (line.startsWith('STATUS stopped')) {
-          sawStopped = true;
-        } else if (line.startsWith('STATUS running')) {
-          onStatus(appid, owner, 'running', achievementsOnly ? 'Achievements aktiv' : 'Steamworks aktiv');
-        } else if (line.startsWith('ACH_PROGRESS ')) {
-          final parts = line.split(' ');
-          if (parts.length >= 2) {
-            final nums = parts[1].split('/');
-            if (nums.length == 2) {
-              onAchProgress?.call(appid, int.tryParse(nums[0]) ?? 0, int.tryParse(nums[1]) ?? 0);
-            }
-          }
-        } else if (line.startsWith('ACH_DONE ')) {
-          final parts = line.split(' ');
-          if (parts.length >= 2) {
-            final nums = parts[1].split('/');
-            if (nums.length == 3) {
-              final elapsed = DateTime.now().difference(job.startedAt).inMilliseconds / 1000.0;
-              onAchDone?.call(
-                appid,
-                int.tryParse(nums[0]) ?? 0,
-                int.tryParse(nums[1]) ?? 0,
-                int.tryParse(nums[2]) ?? 0,
-                elapsed,
-              );
-            }
-          }
-        } else if (line.startsWith('ERROR ')) {
-          onStatus(appid, owner, 'error', line.substring(6));
-        }
-      });
+          .listen((line) => _handleLine(job, ctx, line), onError: (Object _) {});
 
       unawaited(proc.exitCode.then((code) async {
         // Let the stdout listener see the last lines (STATUS stopped/done) first.
         await Future<void>.delayed(const Duration(milliseconds: 50));
-        final elapsed = DateTime.now().difference(job.startedAt).inMilliseconds / 1000.0;
-        final stopped = sawStopped || stopFile.existsSync();
-        DebugLogger.instance.debug(
-          'worker',
-          'exited appid=$appid owner=$owner code=$code stopped=$stopped elapsed=${elapsed.toStringAsFixed(0)}s',
-        );
-        _jobs.remove(appid);
-        pool.release(appid);
-        try {
-          if (stopFile.existsSync()) stopFile.deleteSync();
-        } catch (_) {}
-        try {
-          onRunEnded?.call(appid, owner, elapsed);
-        } catch (_) {}
-        final status = code != 0 ? 'error' : (stopped ? 'stopped' : 'finished');
-        onStatus(appid, owner, status, 'exit=$code');
+        _ended(job, ctx, code);
       }));
 
       return true;
@@ -213,6 +191,167 @@ class NativeWorkerManager {
     }
   }
 
+
+  final Map<int, _LineContext> _ctx = {};
+
+  void _handleLine(ActiveWorkerJob job, _LineContext ctx, String line) {
+    final appid = job.appid;
+    final owner = job.owner;
+    if (line.startsWith('STATUS stopped')) {
+      ctx.sawStopped = true;
+    } else if (line.startsWith('STATUS done')) {
+      ctx.sawDone = true;
+    } else if (line.startsWith('STATUS running')) {
+      job.state = 'running';
+      onStatus(appid, owner, 'running', ctx.achievementsOnly ? 'Achievements aktiv' : 'Steamworks aktiv');
+    } else if (line.startsWith('ACH_PROGRESS ')) {
+      final parts = line.split(' ');
+      if (parts.length >= 2) {
+        final nums = parts[1].split('/');
+        if (nums.length == 2) {
+          job.unlockedNow = int.tryParse(nums[0]) ?? job.unlockedNow;
+          ctx.onAchProgress?.call(appid, int.tryParse(nums[0]) ?? 0, int.tryParse(nums[1]) ?? 0);
+        }
+      }
+    } else if (line.startsWith('ACH_DONE ')) {
+      final parts = line.split(' ');
+      if (parts.length >= 2) {
+        final nums = parts[1].split('/');
+        if (nums.length == 3) {
+          final elapsed = DateTime.now().difference(job.startedAt).inMilliseconds / 1000.0;
+          ctx.onAchDone?.call(
+            appid,
+            int.tryParse(nums[0]) ?? 0,
+            int.tryParse(nums[1]) ?? 0,
+            int.tryParse(nums[2]) ?? 0,
+            elapsed,
+          );
+        }
+      }
+    } else if (line.startsWith('ERROR ')) {
+      onStatus(appid, owner, 'error', line.substring(6));
+    }
+  }
+
+  void _ended(ActiveWorkerJob job, _LineContext ctx, int code) {
+    if (_detached && !job.adopted && _jobs[job.appid] != job) return; // handed over, the next version reports it
+    final appid = job.appid;
+    final owner = job.owner;
+    final stopFile = job.stopFile;
+    final elapsed = DateTime.now().difference(job.startedAt).inMilliseconds / 1000.0;
+    final stopped = ctx.sawStopped || stopFile.existsSync();
+    DebugLogger.instance.debug(
+      'worker',
+      'exited appid=$appid owner=$owner code=$code stopped=$stopped adopted=${job.adopted} elapsed=${elapsed.toStringAsFixed(0)}s',
+    );
+    if (_jobs[appid] == job) _jobs.remove(appid);
+    _ctx.remove(appid);
+    pool.release(appid);
+    try {
+      if (stopFile.existsSync()) stopFile.deleteSync();
+    } catch (_) {}
+    if (job.adopted) Handoff.removeWorkerFiles(stopFile.path);
+    try {
+      onRunEnded?.call(appid, owner, elapsed);
+    } catch (_) {}
+    final status = code != 0 ? 'error' : (stopped ? 'stopped' : 'finished');
+    onStatus(appid, owner, status, 'exit=$code');
+  }
+
+  // -- v3.6.8: hand running workers over to the next program version ----------------
+
+  /// Every running worker of [owners] gets a `.handoff` file and is returned as
+  /// a record; the workers keep running, this manager forgets them.
+  List<HandoffJob> detachForHandoff({Set<String> owners = const {'idle', 'achievements'}, double grace = Handoff.workerGraceSeconds}) {
+    final deadline = Handoff.nowSeconds() + grace;
+    final out = <HandoffJob>[];
+    for (final job in _jobs.values.where((j) => owners.contains(j.owner)).toList()) {
+      try {
+        Handoff.writeWorkerHandoff(job.stopFile.path, deadline);
+      } catch (e) {
+        DebugLogger.instance.warn('update', 'could not hand over appid=${job.appid}: $e');
+        continue;
+      }
+      out.add(HandoffJob(
+        mode: job.owner,
+        appid: job.appid,
+        name: '',
+        pid: job.pid,
+        created: job.created,
+        stopFile: job.stopFile.path,
+        seconds: job.seconds,
+        startedWall: job.startedAt.millisecondsSinceEpoch / 1000.0,
+        state: job.state,
+        unlockedNow: job.unlockedNow,
+      ));
+      _jobs.remove(job.appid);
+      _ctx.remove(job.appid);
+      pool.release(job.appid);
+    }
+    _detached = true;
+    return out;
+  }
+
+  bool _detached = false;
+
+  /// True after [detachForHandoff]: exit events of the old pipes are ignored.
+  bool get detached => _detached;
+
+  /// Takes over a worker the previous version left running. Returns false when
+  /// it ended in the meantime (then [onStatus] already reported how).
+  bool adopt(
+    HandoffJob rec, {
+    void Function(int appid, int unlocked, int total)? onAchProgress,
+    void Function(int appid, int newlyUnlocked, int unlocked, int total, double elapsedSec)? onAchDone,
+  }) {
+    if (_jobs.containsKey(rec.appid)) return false;
+    if (!Handoff.sameProcess(rec.pid, rec.created)) {
+      final (lines, _) = Handoff.readOutLines(rec.stopFile);
+      Handoff.removeWorkerFiles(rec.stopFile);
+      if (Handoff.finalStatusIn(lines) == 'finished') onStatus(rec.appid, rec.mode, 'finished', 'update');
+      return false;
+    }
+    Handoff.claimWorker(rec.stopFile, pid);
+    pool.tryAcquire(rec.appid, rec.mode);
+    final job = ActiveWorkerJob(
+      appid: rec.appid,
+      owner: rec.mode,
+      process: null,
+      stopFile: File(rec.stopFile),
+      startedAt: DateTime.fromMillisecondsSinceEpoch((rec.startedWall * 1000).round()),
+      seconds: rec.seconds,
+      pid: rec.pid,
+      created: rec.created,
+    )
+      ..state = rec.state
+      ..unlockedNow = rec.unlockedNow;
+    _jobs[rec.appid] = job;
+    final ctx = _LineContext(rec.mode == 'achievements', onAchProgress, onAchDone);
+    _ctx[rec.appid] = ctx;
+    var offset = 0;
+    Timer.periodic(const Duration(seconds: 1), (t) {
+      final (lines, next) = Handoff.readOutLines(rec.stopFile, offset);
+      offset = next;
+      for (final l in lines) {
+        _handleLine(job, ctx, l);
+      }
+      if (_jobs[rec.appid] != job) {
+        t.cancel();
+        return;
+      }
+      if (!Handoff.sameProcess(rec.pid, rec.created)) {
+        t.cancel();
+        final (rest, _) = Handoff.readOutLines(rec.stopFile, offset);
+        for (final l in rest) {
+          _handleLine(job, ctx, l);
+        }
+        _ended(job, ctx, 0);
+      }
+    });
+    DebugLogger.instance.info('update', 'took over worker pid=${rec.pid} appid=${rec.appid} owner=${rec.mode}');
+    return true;
+  }
+
   Future<void> stopGame(int appid) async {
     final job = _jobs[appid];
     if (job == null) return;
@@ -220,8 +359,8 @@ class NativeWorkerManager {
       await job.stopFile.writeAsString('stop');
     } catch (_) {}
     Future<void>.delayed(const Duration(seconds: 3), () {
-      if (_jobs.containsKey(appid)) {
-        job.process.kill();
+      if (_jobs[appid] == job) {
+        job.kill();
       }
     });
   }
@@ -241,4 +380,14 @@ class NativeWorkerManager {
       await stopGame(id);
     }
   }
+}
+
+class _LineContext {
+  _LineContext(this.achievementsOnly, this.onAchProgress, this.onAchDone);
+
+  final bool achievementsOnly;
+  final void Function(int appid, int unlocked, int total)? onAchProgress;
+  final void Function(int appid, int newlyUnlocked, int unlocked, int total, double elapsedSec)? onAchDone;
+  bool sawStopped = false;
+  bool sawDone = false;
 }

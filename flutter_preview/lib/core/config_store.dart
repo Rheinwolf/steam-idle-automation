@@ -21,6 +21,7 @@ class AppConfig {
     this.testAppId = 480,
     this.language = '',
     this.checkUpdates = true,
+    this.updateAutoDownload = true,
     this.autostartResume = true,
     this.autostartMinimized = true,
     this.autostartDelay = 60,
@@ -150,6 +151,10 @@ class AppConfig {
 
   /// Look for a newer release of this edition on start (`check_updates`, shared with the Python app).
   final bool checkUpdates;
+
+  /// v3.6.8: download a found update in the background so it can be applied in seconds
+  /// (`update_auto_download`, shared with the Python app).
+  final bool updateAutoDownload;
 
   /// L: after an autostart carry on with the modes that ran (`autostart_resume`, shared with Python).
   final bool autostartResume;
@@ -573,6 +578,7 @@ class ConfigStore {
             testAppId: _toInt(raw['test_appid'], 480).clamp(1, 99999999),
             language: (raw['language'] ?? '').toString().trim(),
             checkUpdates: raw['check_updates'] != false,
+            updateAutoDownload: raw['update_auto_download'] != false,
             autostartResume: raw['autostart_resume'] != false,
             autostartMinimized: raw['autostart_minimized'] != false,
             autostartDelay: _toInt(raw['autostart_delay'], 60).clamp(0, 900),
