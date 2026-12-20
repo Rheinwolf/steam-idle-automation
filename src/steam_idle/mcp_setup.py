@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import shutil
 import sys
 import time
@@ -31,7 +32,8 @@ CLIENT_NAMES = {
 }
 # Where the snippet goes, shown under it (file names are the same in every language).
 CLIENT_PLACES = {
-    "claude_desktop": "%APPDATA%\\Claude\\claude_desktop_config.json",
+    "claude_desktop": "%LOCALAPPDATA%\\Claude-Data\\claude_…\\claude_desktop_config.json  "
+                      "(older versions: %APPDATA%\\Claude\\claude_desktop_config.json)",
     "claude_code": "Terminal / PowerShell",
     "cursor": "%USERPROFILE%\\.cursor\\mcp.json",
     "vscode": ".vscode\\mcp.json  (or: MCP: Add Server…)",
@@ -129,40 +131,109 @@ def _known_folder(folder_id: str) -> Optional[Path]:
         return None
 
 
+# Newer Claude Desktop versions (Store/MSIX and the normal installer alike) moved their data from
+# ...\Roaming\Claude (or the Store's ...\Packages\Claude_<id>\LocalCache\Roaming\Claude) to
+# %LOCALAPPDATA%\Claude-Data\claude_<id>\. The old folder then only holds a "moved" note.
+NEW_DATA_DIR = "Claude-Data"
+_PROFILE_RE = re.compile(r"claude_[a-z0-9]{1,64}", re.IGNORECASE)
+_HINT_RE = re.compile(r"Claude-Data[\\/]+(claude_[a-z0-9]{1,64})", re.IGNORECASE)
+_HINT_MAX_FILES = 20
+_HINT_MAX_BYTES = 64 * 1024
+
+
+def _moved_hints(folder: Path) -> list[str]:
+    """Profile folder names (``claude_<id>``) that a "data moved" note in an old Claude folder points
+    to. Only the validated folder *name* is taken from the note, never a path: the caller puts it under
+    the real %LOCALAPPDATA%\\Claude-Data, so a note can never send us anywhere else."""
+    names: list[str] = []
+    try:
+        entries = sorted(folder.iterdir())[:200]
+    except OSError:
+        return names
+    read = 0
+    for entry in entries:
+        if read >= _HINT_MAX_FILES:
+            break
+        try:
+            if not entry.is_file() or entry.stat().st_size > _HINT_MAX_BYTES:
+                continue
+            read += 1
+            text = entry.read_text(encoding="utf-8-sig", errors="replace")
+        except OSError:
+            continue
+        # JSON notes write two backslashes for one: the pattern accepts any number of them.
+        for m in _HINT_RE.finditer(text):
+            name = m.group(1)
+            if name.lower() not in (n.lower() for n in names):
+                names.append(name)
+    return names
+
+
 def claude_desktop_config_files(appdata: Optional[str] = None, localappdata: Optional[str] = None,
                                 home: Optional[Path] = None, platform: Optional[str] = None) -> list[Path]:
-    """Claude Desktop's config file(s): the normal install, plus the Microsoft Store install if present."""
+    """Claude Desktop's config file(s), the current location first: the new
+    ``%LOCALAPPDATA%\\Claude-Data\\claude_<id>`` folder(s) (found directly or through the "moved" note in an
+    old folder), then the normal install and the Microsoft Store install."""
     plat = platform or sys.platform
     home_dir = home or Path.home()
     if plat == "win32":
         roaming = Path(appdata) if appdata else (_known_folder(_FOLDERID_ROAMING)
                                                  or home_dir / "AppData" / "Roaming")
-        files = [roaming / "Claude" / CONFIG_NAME]
         local = Path(localappdata) if localappdata else (_known_folder(_FOLDERID_LOCAL)
                                                          or home_dir / "AppData" / "Local")
+        old = [roaming / "Claude" / CONFIG_NAME]
         try:
             for pkg in sorted((local / "Packages").glob("Claude_*")):
-                files.append(pkg / "LocalCache" / "Roaming" / "Claude" / CONFIG_NAME)
+                old.append(pkg / "LocalCache" / "Roaming" / "Claude" / CONFIG_NAME)
         except OSError:
             pass
-        return files
+        data_root = local / NEW_DATA_DIR
+        profiles: list[str] = []
+        try:
+            for d in sorted(data_root.iterdir()):
+                if d.is_dir() and _PROFILE_RE.fullmatch(d.name):
+                    profiles.append(d.name)
+        except OSError:
+            pass
+        for f in old:
+            for name in _moved_hints(f.parent):
+                if name.lower() not in (p.lower() for p in profiles):
+                    profiles.append(name)
+        return [data_root / name / CONFIG_NAME for name in profiles] + old
     if plat == "darwin":
         return [home_dir / "Library" / "Application Support" / "Claude" / CONFIG_NAME]
     return [home_dir / ".config" / "Claude" / CONFIG_NAME]
 
 
+def _is_new_location(path: Path) -> bool:
+    """True for a (checked) file in %LOCALAPPDATA%\\Claude-Data\\claude_<id>\\."""
+    return path.parent.parent.name.lower() == NEW_DATA_DIR.lower()
+
+
 def _checked_config(path: Path) -> Optional[Path]:
     """The real path of a Claude config file, or None if it is not one: it must be named
-    ``claude_desktop_config.json`` and sit directly in a folder called ``Claude``. We never read,
-    back up or write any other file, wherever a path came from."""
+    ``claude_desktop_config.json`` and sit directly in a folder called ``Claude`` (older versions) or in
+    a ``claude_<id>`` folder directly inside ``Claude-Data`` (newer versions). We never read, back up
+    or write any other file, wherever a path came from."""
     real = os.path.realpath(os.fspath(path))
     folder = os.path.dirname(real)
     expected = os.path.join(folder, CONFIG_NAME)
     if not real.startswith(folder + os.sep) or real != expected:
         return None
-    if os.path.basename(folder).lower() != "claude":
-        return None
-    return Path(real)
+    name = os.path.basename(folder)
+    if name.lower() == "claude":
+        return Path(real)
+    parent = os.path.basename(os.path.dirname(folder))
+    if _PROFILE_RE.fullmatch(name) and parent.lower() == NEW_DATA_DIR.lower():
+        return Path(real)
+    return None
+
+
+def _live_targets(targets: list[Path]) -> list[Path]:
+    """The files Claude Desktop really reads. Once it has moved to Claude-Data, only those: the old
+    folders are left behind and are no longer read, so an entry there would do nothing."""
+    moved = [f for f in targets if _is_new_location(f) and f.parent.is_dir()]
+    return moved or [f for f in targets if not _is_new_location(f)]
 
 
 class SetupError(Exception):
@@ -175,7 +246,7 @@ def install_claude_desktop(command: str, args: list[str], env: dict,
     the old file is kept as ``.bak``. Raises SetupError when a file is not valid JSON (we never
     overwrite what we cannot read). Returns the files written."""
     candidates = files if files is not None else claude_desktop_config_files()
-    targets = [c for c in (_checked_config(f) for f in candidates) if c is not None]
+    targets = _live_targets([c for c in (_checked_config(f) for f in candidates) if c is not None])
     if not targets:
         raise SetupError("no Claude Desktop config file")
     existing = [f for f in targets if f.is_file()]
@@ -212,10 +283,8 @@ def install_claude_desktop(command: str, args: list[str], env: dict,
 
 
 def claude_desktop_connected(files: Optional[list[Path]] = None) -> bool:
-    for given in files if files is not None else claude_desktop_config_files():
-        f = _checked_config(given)
-        if f is None:
-            continue
+    given = files if files is not None else claude_desktop_config_files()
+    for f in _live_targets([c for c in (_checked_config(g) for g in given) if c is not None]):
         try:
             data = json.loads(f.read_text(encoding="utf-8-sig"))
         except (OSError, ValueError):
