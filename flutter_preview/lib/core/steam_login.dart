@@ -22,6 +22,25 @@ class SteamLoginResult {
 /// - Supports deleting the saved isolated login profile cleanly.
 class SteamMiniBrowserLogin {
   static String? findBrowserExecutable() {
+    if (Platform.isMacOS) {
+      final home = Platform.environment['HOME'] ?? '';
+      return _firstExisting([
+        for (final base in ['/Applications', '$home/Applications']) ...[
+          '$base/Google Chrome.app/Contents/MacOS/Google Chrome',
+          '$base/Microsoft Edge.app/Contents/MacOS/Microsoft Edge',
+          '$base/Brave Browser.app/Contents/MacOS/Brave Browser',
+          '$base/Chromium.app/Contents/MacOS/Chromium',
+        ],
+      ]);
+    }
+    if (Platform.isLinux) {
+      return _firstExisting([
+        for (final dir in ['/usr/bin', '/usr/local/bin', '/snap/bin', '/var/lib/flatpak/exports/bin'])
+          for (final name in ['google-chrome', 'google-chrome-stable', 'chromium', 'chromium-browser',
+              'microsoft-edge', 'microsoft-edge-stable', 'brave-browser', 'brave'])
+            '$dir/$name',
+      ]);
+    }
     if (!Platform.isWindows) return null;
     final pf = Platform.environment['ProgramFiles'] ?? r'C:\Program Files';
     final pf86 = Platform.environment['ProgramFiles(x86)'] ?? r'C:\Program Files (x86)';
@@ -36,6 +55,10 @@ class SteamMiniBrowserLogin {
       '$pf\\BraveSoftware\\Brave-Browser\\Application\\brave.exe',
       '$local\\BraveSoftware\\Brave-Browser\\Application\\brave.exe',
     ];
+    return _firstExisting(candidates);
+  }
+
+  static String? _firstExisting(List<String> candidates) {
     for (final p in candidates) {
       if (File(p).existsSync()) return p;
     }

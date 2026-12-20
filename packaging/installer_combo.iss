@@ -344,6 +344,7 @@ begin
     FileCopy(ExpandConstant('{tmp}\') + SubSetupName('flutter'), ExpandConstant('{tmp}\flutter-setup.exe'), False);
     Test := SelfTestTarget();
     if Test <> '' then Params := Params + ' --selftest';
+    if (Test <> '') and (Pos('/SIAINSTALLTEST', Uppercase(GetCmdTail)) > 0) then Params := Params + ' --selftest-install';
     Log('Starting the Setup window: ' + Params);
     if not Exec(Exe, Params, ExtractFileDir(Exe), SW_SHOWNORMAL, ewWaitUntilTerminated, Code) then begin
       Log('Setup window could not be started: ' + SysErrorMessage(Code));

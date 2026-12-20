@@ -4,6 +4,11 @@
 
 Entrambi i programmi condividono lo stesso numero di versione e vengono pubblicati insieme. Una versione assente qui non contiene modifiche a questo programma.
 
+## [1.2.6] – 2026-12-20
+
+Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+- **Test:** +4 (`tests/test_desktop_setups.py`)
+
 ## [1.2.5] – 2026-12-20
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).

@@ -17,6 +17,7 @@ class Autostart {
   static const modes = ['playtime', 'achievements'];
   static const entryName = 'SteamIdleAutomation-Flutter';
   static const desktopFile = 'steam-idle-automation-flutter.desktop';
+  static const plistLabel = 'io.github.rheinwolf.steamidle.flutter'; // macOS
   static const runKey = r'HKCU\Software\Microsoft\Windows\CurrentVersion\Run';
   static const defaultDelay = 60;
   static const maxWait = Duration(minutes: 15);
@@ -57,6 +58,22 @@ class Autostart {
         'Terminal=false\n';
   }
 
+  /// macOS LaunchAgent (same layout as the Python edition, own label).
+  static String launchAgent(List<String> args, {String label = plistLabel}) {
+    String esc(String s) => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+    final items = args.map((a) => '        <string>${esc(a)}</string>').join('\n');
+    return '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">\n'
+        '<plist version="1.0">\n<dict>\n'
+        '    <key>Label</key>\n    <string>${esc(label)}</string>\n'
+        '    <key>ProgramArguments</key>\n    <array>\n$items\n    </array>\n'
+        '    <key>RunAtLoad</key>\n    <true/>\n'
+        '</dict>\n</plist>\n';
+  }
+
+  static File _plistPath([Map<String, String>? env]) =>
+      File('${(env ?? Platform.environment)['HOME'] ?? ''}/Library/LaunchAgents/$plistLabel.plist');
+
   static File _desktopPath([Map<String, String>? env]) {
     final e = env ?? Platform.environment;
     final base = (e['XDG_CONFIG_HOME'] ?? '').isNotEmpty ? e['XDG_CONFIG_HOME']! : '${e['HOME'] ?? ''}/.config';
@@ -70,6 +87,7 @@ class Autostart {
         return r.exitCode == 0;
       }
       if (Platform.isLinux) return _desktopPath(env).existsSync();
+      if (Platform.isMacOS) return _plistPath(env).existsSync();
     } catch (_) {}
     return false;
   }
@@ -85,11 +103,12 @@ class Autostart {
         if (r.exitCode != 0 && on) return '${r.stderr}'.trim();
         return null;
       }
-      if (Platform.isLinux) {
-        final f = _desktopPath(env);
+      if (Platform.isLinux || Platform.isMacOS) {
+        final mac = Platform.isMacOS;
+        final f = mac ? _plistPath(env) : _desktopPath(env);
         if (on) {
           await f.parent.create(recursive: true);
-          await f.writeAsString(desktopEntry(a));
+          await f.writeAsString(mac ? launchAgent(a) : desktopEntry(a));
         } else if (f.existsSync()) {
           await f.delete();
         }

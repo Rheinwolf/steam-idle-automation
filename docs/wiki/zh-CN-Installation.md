@@ -7,6 +7,8 @@
 | 系统 | 文件 | 说明 |
 |---|---|---|
 | Windows – 两个程序 | `SteamIdleAutomation-vX.Y.Z-Windows-Setup.exe` | 适用于两个程序和两种架构 (x64/ARM64) 的一个动画安装程序，勾选你想要的 |
+| Linux – 两个程序 | `…-Linux-x86_64-Setup.run` / `…-Linux-arm64-Setup.run` | 两个程序共用一个安装程序：`sh <文件>`，选择 Python、Flutter 或两者；显示全新安装或更新 |
+| macOS – 两个程序 | `…-macOS-Setup.dmg` | 两个应用放在一个磁盘映像中：把需要的拖到*应用程序* |
 | Windows – Flutter | `…-Flutter-Dart-Setup.exe` / `…-Flutter-Dart-Portable.exe` | 安装程序 / 单文件，免安装 |
 | Windows – Python | `…-Python-Tkinter-Setup.exe` / `…-Python-Tkinter-Portable.exe` | 安装程序 / 单文件，免安装 |
 | Windows ARM64（如 Snapdragon） | `…-windows-arm64-Setup.exe` / `…-windows-arm64-Portable.exe` | 窗口为原生 ARM64；Steam 部分在 Windows 的 x64 仿真中运行 |
@@ -23,6 +25,7 @@
 
 - **Windows 安装程序：** 双击，确认 Windows 的提问（UAC），一直点击 *下一步* 直到 *完成*。以后运行更新的安装程序会直接更新程序：跳过许可和文件夹页面，只显示 *保留桌面快捷方式*（如果快捷方式现在在桌面上则已勾选——取消勾选即删除）。如果程序正在运行，安装程序会先询问并将其关闭（先温和，6 秒后强制）。
 - **Windows 安装程序（动画）：** `…-Windows-Setup.exe` 为每个程序显示是全新安装还是更新，先关闭正在运行的程序，并在复制时实时显示文件列表。如果动画无法启动（或使用 `/VERYSILENT`），则运行经典向导。表中的所有其他文件——单独安装程序、便携版、macOS、Linux——都在发布页面的 `…-All-Files.zip` 中。
+- **Linux 安装程序（.run）：** `sh SteamIdleAutomation-vX.Y.Z-Linux-x86_64-Setup.run`（ARM64：`…-Linux-arm64-Setup.run`）。为每个程序显示全新安装或更新，询问要安装哪个（窗口或文本菜单），先关闭正在运行的程序，并安装到你的主目录（无需 `sudo`）。不提问：`--yes --all`（或 `--python` / `--flutter`）。
 - **Windows Portable：** 双击 `.exe`。SmartScreen 可能会警告（“未知发布者”）——*更多信息 → 仍要运行*。
 - **macOS：** 打开 `.dmg`，把应用拖进*应用程序*。首次启动：右键 → **打开**（应用未经 Apple 签名）。或在终端中：`xattr -cr /Applications/SteamIdleAutomation.app`。
 - **Linux .deb：** `sudo apt install ./SteamIdleAutomation-….deb`

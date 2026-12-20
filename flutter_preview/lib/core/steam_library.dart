@@ -7,6 +7,7 @@ import 'config_store.dart';
 import 'debug_log.dart';
 import 'price_target.dart';
 import 'run_control.dart';
+import 'steam_paths.dart';
 import 'vdf_reader.dart';
 import 'ach_schema.dart';
 
@@ -224,18 +225,7 @@ class SteamLibraryService {
   /// The Steam folder (custom path or the default locations), or `null`.
   static Future<Directory?> findSteamDir(String customSteamPath) => _findSteamDir(customSteamPath);
 
-  static Future<Directory?> _findSteamDir(String customSteamPath) async {
-    final candidates = <String>[
-      if (customSteamPath.isNotEmpty) customSteamPath,
-      r'C:\Program Files (x86)\Steam',
-      r'C:\Program Files\Steam',
-    ];
-    for (final path in candidates) {
-      final d = Directory(path);
-      if (await d.exists()) return d;
-    }
-    return null;
-  }
+  static Future<Directory?> _findSteamDir(String customSteamPath) => SteamPaths.findSteamDir(customSteamPath);
 
   static Future<List<PreviewGame>> _readLocalManifests(
     AppConfig cfg,
@@ -244,15 +234,15 @@ class SteamLibraryService {
     final steamDir = await _findSteamDir(cfg.steamPath);
     if (steamDir == null) return [];
 
-    final libraryDirs = <Directory>[Directory('${steamDir.path}\\steamapps')];
-    final libVdf = File('${steamDir.path}\\steamapps\\libraryfolders.vdf');
+    final libraryDirs = <Directory>[Directory(SteamPaths.join([steamDir.path, 'steamapps']))];
+    final libVdf = File(SteamPaths.join([steamDir.path, 'steamapps', 'libraryfolders.vdf']));
     if (await libVdf.exists()) {
       try {
         final text = await libVdf.readAsString();
         final pathRe = RegExp(r'"path"\s+"([^"]+)"');
         for (final m in pathRe.allMatches(text)) {
-          final raw = m.group(1)!.replaceAll(r'\\', r'\');
-          final sa = Directory('$raw\\steamapps');
+          final raw = SteamPaths.vdfPath(m.group(1)!);
+          final sa = Directory(SteamPaths.join([raw, 'steamapps']));
           if (await sa.exists()) libraryDirs.add(sa);
         }
       } catch (_) {}

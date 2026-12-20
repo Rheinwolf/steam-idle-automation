@@ -7,6 +7,8 @@
 | Sistem | Dosya | Nedir |
 |---|---|---|
 | Windows – iki program | `SteamIdleAutomation-vX.Y.Z-Windows-Setup.exe` | iki program ve iki mimari (x64/ARM64) için tek animasyonlu kurulum, istediğinizi işaretleyin |
+| Linux – iki program | `…-Linux-x86_64-Setup.run` / `…-Linux-arm64-Setup.run` | iki program için tek Setup: `sh <dosya>`, Python, Flutter veya ikisini seçin; yeni kurulum ya da güncellemeyi gösterir |
+| macOS – iki program | `…-macOS-Setup.dmg` | iki uygulama tek disk görüntüsünde: istediğinizi *Uygulamalar*'a sürükleyin |
 | Windows – Flutter | `…-Flutter-Dart-Setup.exe` / `…-Flutter-Dart-Portable.exe` | kurulum / tek dosya, kurulumsuz |
 | Windows – Python | `…-Python-Tkinter-Setup.exe` / `…-Python-Tkinter-Portable.exe` | kurulum / tek dosya, kurulumsuz |
 | Windows ARM64 (ör. Snapdragon) | `…-windows-arm64-Setup.exe` / `…-windows-arm64-Portable.exe` | yerel ARM64 pencere; Steam kısmı Windows'un x64 öykünmesinde çalışır |
@@ -23,6 +25,7 @@
 
 - **Windows Setup:** çift tıklayın, Windows sorusunu (UAC) onaylayın, *Son*'a kadar *İleri*'ye tıklayın. Daha yeni bir Setup sonradan programı basitçe günceller: lisans ve klasör sayfalarını atlar ve yalnızca *Masaüstü kısayolunu koru* seçeneğini gösterir (kısayol şu an masaüstündeyse işaretli – kaldırmak için işareti kaldırın). Program çalışıyorsa Setup önce sorar ve kapatır (nazikçe, 6 saniye sonra zorla).
 - **Windows kurulumu (animasyonlu):** `…-Windows-Setup.exe` her program için yeni mi kurulacağını yoksa güncelleneceğini mi gösterir, çalışan bir programı önce kapatır ve canlı bir dosya listesiyle kopyalar. Animasyon açılamazsa (ya da `/VERYSILENT` ile) klasik sihirbaz çalışır. Tablodaki diğer tüm dosyalar – ayrı kurulumlar, Portable'lar, macOS, Linux – sürüm sayfasındaki `…-All-Files.zip` içindedir.
+- **Linux Setup (.run):** `sh SteamIdleAutomation-vX.Y.Z-Linux-x86_64-Setup.run` (ARM64: `…-Linux-arm64-Setup.run`). Her program için yeni kurulum ya da güncellemeyi gösterir, hangisini istediğinizi sorar (pencere veya metin menüsü), çalışan programı önce kapatır ve ev klasörünüze kurar (`sudo` gerekmez). Sorusuz: `--yes --all` (veya `--python` / `--flutter`).
 - **Windows Portable:** `.exe`'ye çift tıklayın. SmartScreen uyarabilir ("bilinmeyen yayımcı") – *Daha fazla bilgi → Yine de çalıştır*.
 - **macOS:** `.dmg`'yi açın, uygulamayı *Uygulamalar*'a sürükleyin. İlk başlatma: sağ tık → **Aç** (uygulama Apple tarafından imzalı değil). Ya da Terminal'de: `xattr -cr /Applications/SteamIdleAutomation.app`.
 - **Linux .deb:** `sudo apt install ./SteamIdleAutomation-….deb`
