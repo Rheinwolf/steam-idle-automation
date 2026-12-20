@@ -428,6 +428,8 @@ jobs:
           if (-not $root) { $root = Split-Path (Split-Path (Get-Command flutter).Source) }
           $root = (Resolve-Path $root).Path
           Remove-Item -Force "$root\bin\cache\engine-dart-sdk.stamp" -ErrorAction SilentlyContinue
+          # the Flutter tool itself was compiled for the x64 Dart VM: let it rebuild for ARM64
+          Remove-Item -Force "$root\bin\cache\flutter_tools.snapshot", "$root\bin\cache\flutter_tools.stamp" -ErrorAction SilentlyContinue
           & "$root\bin\internal\update_dart_sdk.ps1"
           $dartVer = & "$root\bin\dart.bat" --version 2>&1 | Out-String
           Write-Host $dartVer
