@@ -9,6 +9,11 @@
 個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。
 - **テスト:** +11 (`test/self_update_test.dart`)
 
+## [3.6.7] – 2026-12-20
+
+個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。
+- **テスト:** +1 (`test/updater_test.dart`), +6 (`installer_ui/test/setup_test.dart`)
+
 ## [3.6.6] – 2026-12-20
 
 ### 修正 – Windows での古い設定の暗号化

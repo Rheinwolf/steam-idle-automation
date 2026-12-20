@@ -9,6 +9,11 @@ Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Releas
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
 - **Tests:** +11 (`test/self_update_test.dart`)
 
+## [3.6.7] – 2026-12-20
+
+Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
+- **Tests:** +1 (`test/updater_test.dart`), +6 (`installer_ui/test/setup_test.dart`)
+
 ## [3.6.6] – 2026-12-20
 
 ### Behoben – Verschlüsseln älterer Einstellungen unter Windows

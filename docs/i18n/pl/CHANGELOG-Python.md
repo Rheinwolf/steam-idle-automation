@@ -9,6 +9,11 @@ Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. We
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 - **Testy:** +18 (`tests/test_self_update.py`)
 
+## [3.6.7] – 2026-12-20
+
+Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+- **Testy:** +7 (`tests/test_combo_installer.py`, `tests/test_release_workflow.py`, `tests/test_updater.py`)
+
 ## [3.6.5] – 2026-12-20
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).

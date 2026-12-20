@@ -17,6 +17,14 @@ Steam Idle Automation bestaat uit twee zelfstandige programma's, elk met een eig
 - **Games blijven lopen:** lopende Speeltijd- en Prestatie-workers worden niet gestopt. Tijdens de wissel schrijven ze hun meldingen in een klein bestand; de nieuwe versie neemt ze over met hun tijd en tellers en gaat verder met de modi die liepen. Start de nieuwe versie niet, dan stoppen de workers na 5 minuten vanzelf.
 - **Portable kopieën** verhuizen bij hun eerste update naar een map `Steam Idle Automation (Python)` of `(Flutter)` naast de oude EXE; de oude EXE wordt verwijderd zodra hij niet meer draait en de Windows-autostart verhuist mee. Een kopie met de gegevens direct naast het programma, een voor alle gebruikers geïnstalleerde kopie en een kopie vanaf de broncode houden de oude weg (Setup of downloadpagina).
 
+## [3.6.7] – 2026-12-20
+
+### Toegevoegd – Eén geanimeerde Windows-Setup voor beide programma's
+- **Eén bestand in plaats van veel:** de releasepagina biedt nu één `…-Windows-Setup.exe` voor beide programma's. Die kiest zelf x64 of ARM64; je vinkt het Python-programma, het Flutter-programma of beide aan, en per programma toont hij of het nieuw wordt geïnstalleerd of bijgewerkt (versie ervoor → erna), de map, of het draait (het wordt eerst gesloten) en de snelkoppeling op het bureaublad.
+- **Geanimeerd:** een draaiend 3D-muntlogo, een noorderlichthemel met sterren boven een bewegend 3D-raster, glazen kaarten die naar de muis kantelen, oplichtende knoppen, een voortgangsring met live gekopieerde bestanden en confetti aan het eind. Kan het geanimeerde venster niet starten, dan opent de klassieke wizard; stille installaties (`/VERYSILENT`) gebruiken altijd de klassieke.
+- **Losse bestanden in één ZIP:** de losse Setups en Portable-versies van elk systeem zitten in `…-All-Files.zip` samen met `SHA256SUMS.txt`. Op de releasepagina blijven de Windows-Setup, de telefoon-apps, de ZIP en vier `…-Update.zip`-bestanden voor de ingebouwde updater.
+- **Oudere versies:** de updatecontrole van 3.6.6 en ouder zoekt de losse Setups, die nu in de ZIP zitten – installeer 3.6.7 één keer met de hand met de nieuwe Windows-Setup.
+
 ## [3.6.5] – 2026-12-20
 
 ### Beveiliging – Koppeling versleuteld opgeslagen, eenmalige codes, de pc wordt teruggevonden

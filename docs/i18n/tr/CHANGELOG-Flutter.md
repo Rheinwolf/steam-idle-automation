@@ -9,6 +9,11 @@
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 - **Testler:** +11 (`test/self_update_test.dart`)
 
+## [3.6.7] – 2026-12-20
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+- **Testler:** +1 (`test/updater_test.dart`), +6 (`installer_ui/test/setup_test.dart`)
+
 ## [3.6.6] – 2026-12-20
 
 ### Düzeltildi – Windows'ta eski ayarların şifrelenmesi

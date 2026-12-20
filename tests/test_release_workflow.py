@@ -37,7 +37,26 @@ class ReleaseWorkflowTest(unittest.TestCase):
         builds = set(re.findall(r"\n  (build-[\w-]+):\n", self.text))
         self.assertGreaterEqual(len(builds), 7)
         needs = re.search(r"needs: \[([^\]]*)\]", job).group(1)
+        self.assertEqual(set(n.strip() for n in needs.split(",")), builds | {"release", "pack-all-files"})
+
+    def test_all_files_zip_waits_for_every_build(self):
+        """v3.6.7: the single files are packed into ONE All-Files ZIP only when
+        every build job has uploaded its files, and only removed from the
+        release page after the ZIP is uploaded."""
+        m = re.search(r"\n  pack-all-files:\n((?:    .*\n|\n)*)", self.text)
+        self.assertIsNotNone(m, "release.yml needs a pack-all-files job")
+        job = m.group(1)
+        builds = set(re.findall(r"\n  (build-[\w-]+):\n", self.text))
+        needs = re.search(r"needs: \[([^\]]*)\]", job).group(1)
         self.assertEqual(set(n.strip() for n in needs.split(",")), builds | {"release"})
+        self.assertLess(job.index("-All-Files.zip\" --clobber"), job.index("-X DELETE"))
+        for kept in ("*-Windows-Setup.exe", "*-Android.apk", "*-iOS-unsigned.ipa", "*-Update.zip"):
+            self.assertIn(kept, job)
+
+    def test_update_zips_for_the_built_in_updater(self):
+        for name in ("-Python-Tkinter-windows-x64-Update.zip", "-Python-Tkinter-windows-arm64-Update.zip",
+                     "-Flutter-Dart-windows-x64-Update.zip", "-Flutter-Dart-windows-arm64-Update.zip"):
+            self.assertEqual(self.text.count(name), 2, name)  # built once, uploaded once
 
     def test_manual_deployment_workflow(self):
         text = (WORKFLOW.parent / "deploy.yml").read_text(encoding="utf-8")

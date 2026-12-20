@@ -9,6 +9,11 @@
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
 - **Tests:** +18 (`tests/test_self_update.py`)
 
+## [3.6.7] – 2026-12-20
+
+没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
+- **Tests:** +7 (`tests/test_combo_installer.py`, `tests/test_release_workflow.py`, `tests/test_updater.py`)
+
 ## [3.6.5] – 2026-12-20
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。

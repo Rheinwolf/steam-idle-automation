@@ -6,7 +6,7 @@ Abra [Releases](https://github.com/Rheinwolf/steam-idle-automation/releases) e b
 
 | Sistema | Arquivo | O que é |
 |---|---|---|
-| Windows – os dois programas | `SteamIdleAutomation-vX.Y.Z-Combo-Setup.exe` | um instalador para ambos, desmarque o que não quiser |
+| Windows – os dois programas | `SteamIdleAutomation-vX.Y.Z-Windows-Setup.exe` | um instalador animado para os dois programas e as duas arquiteturas (x64/ARM64), marque o que quiser |
 | Windows – Flutter | `…-Flutter-Dart-Setup.exe` / `…-Flutter-Dart-Portable.exe` | instalador / um arquivo, sem instalação |
 | Windows – Python | `…-Python-Tkinter-Setup.exe` / `…-Python-Tkinter-Portable.exe` | instalador / um arquivo, sem instalação |
 | Windows ARM64 (ex.: Snapdragon) | `…-windows-arm64-Setup.exe` / `…-windows-arm64-Portable.exe` | janela nativa ARM64; a parte do Steam roda na emulação x64 do Windows |
@@ -22,7 +22,7 @@ Abra [Releases](https://github.com/Rheinwolf/steam-idle-automation/releases) e b
 ## 2. Instalar
 
 - **Setup do Windows:** clique duas vezes, confirme a pergunta do Windows (UAC) e clique em *Avançar* até *Concluir*. Um Setup mais novo simplesmente atualiza o programa: pula as páginas de licença e pasta e mostra só *Manter o atalho da área de trabalho* (marcada se o atalho estiver na área de trabalho – desmarque para removê-lo). Se o programa estiver rodando, o Setup pergunta antes e o fecha (com suavidade, à força após 6 segundos).
-- **Design Alpha (teste):** `…-Setup-Design-Alpha.exe` é o mesmo Setup com um novo visual escuro (imagem de fundo, página de boas-vindas, lista ao vivo dos arquivos copiados). Ele instala exatamente o mesmo programa.
+- **Setup do Windows (animado):** `…-Windows-Setup.exe` mostra para cada programa se será instalado do zero ou atualizado, fecha antes um programa em execução e copia com uma lista de arquivos ao vivo. Se a animação não puder abrir (ou com `/VERYSILENT`), roda o assistente clássico. Todos os outros arquivos da tabela – Setups avulsos, Portables, macOS, Linux – estão em `…-All-Files.zip` na página da versão.
 - **Portable do Windows:** clique duas vezes no `.exe`. O SmartScreen pode avisar («editor desconhecido») – *Mais informações → Executar assim mesmo*.
 - **macOS:** abra o `.dmg`, arraste o app para *Aplicativos*. Primeira vez: clique direito → **Abrir** (o app não é assinado pela Apple). Ou no Terminal: `xattr -cr /Applications/SteamIdleAutomation.app`.
 - **Linux .deb:** `sudo apt install ./SteamIdleAutomation-….deb`

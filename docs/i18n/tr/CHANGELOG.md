@@ -17,6 +17,14 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - **Oyunlar devam eder:** çalışan Oyun süresi ve Başarım işçileri durdurulmaz. Geçiş anında mesajlarını küçük bir dosyaya yazarlar; yeni sürüm onları süreleri ve sayaçlarıyla devralır ve çalışan modlara devam eder. Yeni sürüm başlamazsa işçiler 5 dakika sonra kendiliğinden sona erer.
 - **Taşınabilir kopyalar** ilk güncellemede eski EXE'nin yanındaki `Steam Idle Automation (Python)` veya `(Flutter)` klasörüne taşınır; eski EXE artık çalışmadığında silinir ve Windows otomatik başlatma da yeni yere geçer. Verilerini programın hemen yanında tutan bir kopya, tüm kullanıcılar için kurulmuş bir kopya ve kaynak koddan çalışan bir kopya eski yolu kullanmaya devam eder (Setup veya indirme sayfası).
 
+## [3.6.7] – 2026-12-20
+
+### Eklendi – İki program için tek bir animasyonlu Windows kurulumu
+- **Çok dosya yerine tek dosya:** sürüm sayfası artık iki program için tek bir `…-Windows-Setup.exe` sunuyor. x64 ya da ARM64'ü kendisi seçer; Python programını, Flutter programını ya da ikisini işaretlersiniz ve her biri için yeni mi kurulacağını yoksa güncelleneceğini mi (önceki → sonraki sürüm), klasörü, çalışıp çalışmadığını (önce kapatılır) ve masaüstü kısayolunu gösterir.
+- **Animasyonlu:** dönen 3D para logosu, hareket eden bir 3D ızgaranın üzerinde yıldızlı kutup ışığı gökyüzü, fareye doğru eğilen cam kartlar, parlayan düğmeler, kopyalanan dosyaları canlı gösteren bir ilerleme halkası ve sonunda konfeti. Animasyonlu pencere açılamazsa klasik kurulum sihirbazı açılır; sessiz kurulumlar (`/VERYSILENT`) her zaman klasik olanı kullanır.
+- **Tek tek dosyalar tek ZIP'te:** her sistemin ayrı kurulumları ve Portable sürümleri `SHA256SUMS.txt` ile birlikte `…-All-Files.zip` içinde. Sürüm sayfasında Windows kurulumu, telefon uygulamaları, ZIP ve yerleşik güncelleyici için dört `…-Update.zip` dosyası kalır.
+- **Eski sürümler:** 3.6.6 ve öncesinin güncelleme denetimi artık ZIP içinde olan tek tek kurulumları arar – 3.6.7'yi yeni Windows kurulumuyla bir kez elle kurun.
+
 ## [3.6.5] – 2026-12-20
 
 ### Güvenlik – Eşleşme şifreli saklanıyor, tek kullanımlık kodlar, PC yeniden bulunuyor

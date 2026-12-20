@@ -9,6 +9,11 @@
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 - **Tests:** +11 (`test/self_update_test.dart`)
 
+## [3.6.7] – 2026-12-20
+
+沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
+- **Tests:** +1 (`test/updater_test.dart`), +6 (`installer_ui/test/setup_test.dart`)
+
 ## [3.6.6] – 2026-12-20
 
 ### 已修正 – Windows 上舊設定的加密

@@ -19,11 +19,11 @@ Steam Idle Automation existe sous forme de **deux programmes indépendants** que
 | macOS / Linux | `…-Python-Tkinter-macos-arm64.dmg` / `-Portable.zip`, `…-Python-Tkinter-linux-….tar.gz/.deb/-Portable.AppImage` | – |
 | Journal | [CHANGELOG-Python.md](CHANGELOG-Python.md) | [CHANGELOG-Flutter.md](CHANGELOG-Flutter.md) |
 
-**🧩 Les deux d'un coup (Windows) :** `…-Combo-Setup.exe` est UN seul Setup pour les deux programmes. Il installe ou met à jour chacun exactement comme son propre Setup – nom, dossier, raccourci, désinstalleur et vérification des mises à jour séparés. Décochez celui que vous ne voulez pas. Relancez-le plus tard pour mettre les deux à jour.
+**🧩 Un Setup pour tout (Windows) :** `…-Windows-Setup.exe` est UN Setup animé pour les deux programmes. Il choisit x64 ou ARM64 tout seul, vous cochez le ou les programmes voulus, et il indique pour chacun s'il est installé à neuf ou mis à jour. Chaque programme garde son nom, son dossier, son raccourci, son désinstalleur et sa vérification des mises à jour. Tous les fichiers séparés du tableau ci-dessus (Setups, Portables, macOS, Linux) sont dans `…-All-Files.zip` sur la page de release.
 
 **🎒 Portable sous Linux & Mac :** `…-Python-Tkinter-linux-x86_64-Portable.AppImage` (ou `-arm64-`) est UN seul fichier – rendez-le exécutable (`chmod +x`, ou *Propriétés → Autoriser l'exécution*) puis double-cliquez, rien à installer. Sur Mac, décompressez `…-Python-Tkinter-macos-arm64-Portable.zip` et lancez `SteamIdleAutomation.app` (la première fois : clic droit → **Ouvrir**, car elle n'est pas signée par Apple).
 
-Chaque version contient les deux programmes avec un numéro de version commun. Chaque programme cherche lui-même ses mises à jour, n'affiche que ses propres changements et ne télécharge que son propre Setup. Les paramètres et la progression (`Documents/Steam Idle Automation`) sont partagés.
+Chaque version contient les deux programmes avec un numéro de version commun. Chaque programme cherche lui-même ses mises à jour, n'affiche que ses propres changements et ne télécharge que son propre Setup. Les paramètres et la progression (`Documents/Steam Idle Automation`) sont partagés. Depuis 3.6.8, chaque programme se met à jour en quelques secondes sans Setup : il télécharge son propre `…-Update.zip` en arrière-plan et **⟳ Update now** l'installe pendant que les jeux continuent.
 
 ## Ce qu'il fait
 
@@ -227,6 +227,7 @@ Le programme parle **MCP** (Model Context Protocol), le standard ouvert que comp
 | 3.6.4 | Un seul journal commun : changements communs écrits une fois | ✅ |
 | 3.6.5 | Appairage chiffré avec Windows, codes à usage unique, PC retrouvé, mot de passe TOTP personnel, écran de démarrage de l'app | ✅ |
 | 3.6.6 | Correctif Flutter : le chiffrement des anciens réglages ne bloque plus config.json | ✅ |
+| 3.6.7 | Un seul Setup Windows animé pour les deux programmes (x64/ARM64), fichiers séparés dans un ZIP | ✅ |
 | 3.6.8 | Mise à jour en quelques secondes sans installateur : téléchargement en arrière-plan, un clic, les jeux continuent | ✅ |
 
 ## Communauté

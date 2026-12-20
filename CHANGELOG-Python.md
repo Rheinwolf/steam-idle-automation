@@ -9,6 +9,11 @@ Both programs share one version number and come in the same release. A version t
 No individual changes – see the [shared change log](CHANGELOG.md).
 - **Tests:** +18 (`tests/test_self_update.py`)
 
+## [3.6.7] – 2026-12-20
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+- **Tests:** +7 (`tests/test_combo_installer.py`, `tests/test_release_workflow.py`, `tests/test_updater.py`)
+
 ## [3.6.5] – 2026-12-20
 
 No individual changes – see the [shared change log](CHANGELOG.md).

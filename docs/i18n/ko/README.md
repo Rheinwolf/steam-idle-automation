@@ -19,11 +19,11 @@ Steam Idle Automation은 따로 또는 나란히 설치·사용·업데이트할
 | macOS / Linux | `…-Python-Tkinter-macos-arm64.dmg` / `-Portable.zip`, `…-Python-Tkinter-linux-….tar.gz/.deb/-Portable.AppImage` | – |
 | 변경 내역 | [CHANGELOG-Python.md](CHANGELOG-Python.md) | [CHANGELOG-Flutter.md](CHANGELOG-Flutter.md) |
 
-**🧩 둘 다 한 번에 (Windows):** `…-Combo-Setup.exe`는 두 프로그램을 위한 하나의 Setup입니다. 각 프로그램을 자체 Setup과 똑같이 설치하거나 업데이트합니다 – 이름, 폴더, 바로 가기, 제거 프로그램, 업데이트 확인이 각각 따로입니다. 원하지 않는 쪽은 체크를 해제하세요. 나중에 다시 실행하면 둘 다 업데이트됩니다.
+**🧩 모든 것을 하나의 설치 프로그램으로 (Windows):** `…-Windows-Setup.exe`는 두 프로그램을 위한 애니메이션 설치 프로그램 하나입니다. x64 또는 ARM64를 스스로 고르고, 원하는 프로그램을 체크하면 각각 새로 설치인지 업데이트인지 보여 줍니다. 각 프로그램은 여전히 자체 이름, 폴더, 바로 가기, 제거 프로그램, 업데이트 확인을 가집니다. 위 표의 모든 개별 파일(설치 프로그램, 포터블, macOS, Linux)은 릴리스 페이지의 `…-All-Files.zip`에 있습니다.
 
 **🎒 Linux와 Mac용 포터블:** `…-Python-Tkinter-linux-x86_64-Portable.AppImage`(또는 `-arm64-`)는 파일 하나입니다. 실행 가능하게 만들고(`chmod +x` 또는 *속성 → 실행 허용*) 더블클릭하면 끝, 설치가 필요 없습니다. Mac에서는 `…-Python-Tkinter-macos-arm64-Portable.zip`의 압축을 풀고 `SteamIdleAutomation.app`을 실행하세요(처음에는 Apple 서명이 없으므로 오른쪽 클릭 → **열기**).
 
-모든 릴리스에는 공통 버전 번호로 두 프로그램이 함께 들어 있습니다. 각 프로그램은 스스로 업데이트를 확인하고, 자신의 변경 사항만 보여 주며, 자신의 Setup만 내려받습니다. 설정과 진행 상황(`문서/Steam Idle Automation`)은 공유됩니다.
+모든 릴리스에는 공통 버전 번호로 두 프로그램이 함께 들어 있습니다. 각 프로그램은 스스로 업데이트를 확인하고, 자신의 변경 사항만 보여 주며, 자신의 Setup만 내려받습니다. 설정과 진행 상황(`문서/Steam Idle Automation`)은 공유됩니다. 3.6.8부터 각 프로그램은 Setup 없이 몇 초 만에 스스로 업데이트합니다. 자신의 `…-Update.zip`을 백그라운드에서 내려받고, **⟳ Update now**가 게임을 멈추지 않고 교체합니다.
 
 ## 주요 기능
 
@@ -227,6 +227,7 @@ Steam Idle Automation은 따로 또는 나란히 설치·사용·업데이트할
 | 3.6.4 | 하나의 공통 변경 기록: 공통 변경은 한 번만 | ✅ |
 | 3.6.5 | Windows로 암호화한 페어링, 일회용 코드, PC 다시 찾기, 직접 정한 TOTP 비밀번호, 앱 시작 화면 | ✅ |
 | 3.6.6 | Flutter 수정: 이전 설정 암호화가 더 이상 config.json을 막지 않음 | ✅ |
+| 3.6.7 | 두 프로그램을 위한 애니메이션 Windows 설치 프로그램 하나 (x64/ARM64), 개별 파일은 ZIP 하나에 | ✅ |
 | 3.6.8 | 설치 프로그램 없이 몇 초 만에 업데이트: 백그라운드 다운로드, 클릭 한 번, 게임은 계속 | ✅ |
 
 ## 커뮤니티

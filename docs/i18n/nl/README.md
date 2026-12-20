@@ -19,11 +19,11 @@ Steam Idle Automation bestaat uit **twee onafhankelijke programma's** die je apa
 | macOS / Linux | `…-Python-Tkinter-macos-arm64.dmg` / `-Portable.zip`, `…-Python-Tkinter-linux-….tar.gz/.deb/-Portable.AppImage` | – |
 | Wijzigingslog | [CHANGELOG-Python.md](CHANGELOG-Python.md) | [CHANGELOG-Flutter.md](CHANGELOG-Flutter.md) |
 
-**🧩 Beide tegelijk (Windows):** `…-Combo-Setup.exe` is ÉÉN Setup voor beide programma's. Het installeert of werkt elk programma bij precies zoals zijn eigen Setup – eigen naam, map, snelkoppeling, verwijderprogramma en updatecontrole. Vink uit wat je niet wilt. Later opnieuw starten werkt beide bij.
+**🧩 Eén Setup voor alles (Windows):** `…-Windows-Setup.exe` is ÉÉN geanimeerde Setup voor beide programma's. Hij kiest zelf x64 of ARM64, jij vinkt aan welk(e) programma('s) je wilt, en hij toont per programma of het nieuw wordt geïnstalleerd of bijgewerkt. Elk programma houdt eigen naam, map, snelkoppeling, verwijderprogramma en updatecontrole. Alle losse bestanden uit de tabel hierboven (Setups, Portables, macOS, Linux) staan in `…-All-Files.zip` op de releasepagina.
 
 **🎒 Portable op Linux & Mac:** `…-Python-Tkinter-linux-x86_64-Portable.AppImage` (of `-arm64-`) is ÉÉN bestand – maak het uitvoerbaar (`chmod +x`, of *Eigenschappen → Uitvoeren toestaan*) en dubbelklik, niets te installeren. Op een Mac pak je `…-Python-Tkinter-macos-arm64-Portable.zip` uit en start je `SteamIdleAutomation.app` (eerste keer: rechtsklik → **Open**, omdat de app niet door Apple ondertekend is).
 
-Elke release bevat beide programma's met één gedeeld versienummer. Elk programma zoekt zelf naar updates, toont alleen de eigen wijzigingen en downloadt alleen de eigen Setup. Instellingen en voortgang (`Documenten/Steam Idle Automation`) worden gedeeld.
+Elke release bevat beide programma's met één gedeeld versienummer. Elk programma zoekt zelf naar updates, toont alleen de eigen wijzigingen en downloadt alleen de eigen Setup. Instellingen en voortgang (`Documenten/Steam Idle Automation`) worden gedeeld. Sinds 3.6.8 werkt elk programma zichzelf in seconden bij zonder Setup: het downloadt zijn eigen `…-Update.zip` op de achtergrond en **⟳ Update now** zet hem over terwijl lopende games doorgaan.
 
 ## Wat het doet
 
@@ -227,6 +227,7 @@ Het programma spreekt **MCP** (Model Context Protocol), de open standaard die Cl
 | 3.6.4 | Eén gezamenlijk logboek: gedeelde wijzigingen één keer | ✅ |
 | 3.6.5 | Koppeling versleuteld met Windows, eenmalige codes, pc wordt teruggevonden, eigen TOTP-wachtwoord, startscherm van de app | ✅ |
 | 3.6.6 | Flutter-fix: versleutelen van oude instellingen blokkeert config.json niet meer | ✅ |
+| 3.6.7 | Eén geanimeerde Windows-Setup voor beide programma's (x64/ARM64), losse bestanden in één ZIP | ✅ |
 | 3.6.8 | Update in seconden zonder installer: download op de achtergrond, één klik, lopende games gaan door | ✅ |
 
 ## Community

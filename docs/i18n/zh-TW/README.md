@@ -19,11 +19,11 @@ Steam Idle Automation 以 **兩個獨立程式** 提供，你可以分別安裝�
 | macOS / Linux | `…-Python-Tkinter-macos-arm64.dmg` / `-Portable.zip`、`…-Python-Tkinter-linux-….tar.gz/.deb/-Portable.AppImage` | – |
 | 更新日誌 | [CHANGELOG-Python.md](CHANGELOG-Python.md) | [CHANGELOG-Flutter.md](CHANGELOG-Flutter.md) |
 
-**🧩 兩個一起裝 (Windows)：** `…-Combo-Setup.exe` 是適用於兩個程式的一個安裝程式。它對每個程式的安裝或更新與其單獨的安裝程式完全相同——各自的名稱、資料夾、捷徑、解除安裝程式和更新檢查。取消勾選不需要的那個。之後再次執行即可同時更新兩者。
+**🧩 一個安裝程式搞定一切 (Windows)：** `…-Windows-Setup.exe` 是兩個程式共用的一個動畫安裝程式。它會自動選擇 x64 或 ARM64，你勾選想要的程式，它會為每個程式顯示是全新安裝還是更新。每個程式仍有自己的名稱、資料夾、捷徑、解除安裝程式和更新檢查。上表中的所有個別檔案（安裝程式、可攜版、macOS、Linux）都在發行頁面的 `…-All-Files.zip` 中。
 
 **🎒 Linux 與 Mac 可攜版:** `…-Python-Tkinter-linux-x86_64-Portable.AppImage`(或 `-arm64-`)只有一個檔案——設為可執行(`chmod +x`,或 *內容 → 允許執行*)後按兩下即可,不需安裝。在 Mac 上解壓 `…-Python-Tkinter-macos-arm64-Portable.zip` 並啟動 `SteamIdleAutomation.app`(第一次:右鍵 → **打開**,因為它沒有 Apple 簽署)。
 
-每個發佈都以共同的版本號包含兩個程式。每個程式自行檢查更新，只顯示自己的變更，只下載自己的 Setup。設定與進度（`文件/Steam Idle Automation`）是共用的。
+每個發佈都以共同的版本號包含兩個程式。每個程式自行檢查更新，只顯示自己的變更，只下載自己的 Setup。設定與進度（`文件/Steam Idle Automation`）是共用的。 自 3.6.8 起，每個程式不需 Setup 即可在幾秒內自我更新：它在背景下載自己的 `…-Update.zip`，**⟳ Update now** 在遊戲繼續執行時完成替換。
 
 ## 功能
 
@@ -227,6 +227,7 @@ Steam Idle Automation 以 **兩個獨立程式** 提供，你可以分別安裝�
 | 3.6.4 | 一份共同的更新日誌：共同的變更只寫一次 | ✅ |
 | 3.6.5 | 用 Windows 加密的配對、一次性驗證碼、重新找到電腦、自訂 TOTP 密碼、App 啟動畫面 | ✅ |
 | 3.6.6 | Flutter 修正：加密舊設定不再佔用 config.json | ✅ |
+| 3.6.7 | 兩個程式共用一個動畫 Windows 安裝程式 (x64/ARM64)，個別檔案放在一個 ZIP 中 | ✅ |
 | 3.6.8 | 不需安裝程式幾秒內更新：背景下載、一鍵、遊戲不中斷 | ✅ |
 
 ## 社群

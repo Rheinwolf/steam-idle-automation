@@ -17,6 +17,14 @@ O Steam Idle Automation é formado por dois programas independentes, cada um com
 - **Os jogos continuam:** os workers de Tempo de jogo e Conquistas em andamento não são parados. No momento da troca eles escrevem suas mensagens num pequeno arquivo; a nova versão os assume com tempo e contadores e continua os modos que estavam rodando. Se a nova versão não iniciar, os workers terminam sozinhos após 5 minutos.
 - **Cópias portáteis** passam para uma pasta `Steam Idle Automation (Python)` ou `(Flutter)` ao lado do EXE antigo na primeira atualização; o EXE antigo é apagado assim que não estiver mais rodando e o início automático do Windows acompanha. Uma cópia que guarda os dados ao lado do programa, uma cópia instalada para todos os usuários e uma cópia rodando do código-fonte mantêm o caminho antigo (Setup ou página de download).
 
+## [3.6.7] – 2026-12-20
+
+### Adicionado – Um único Setup animado do Windows para os dois programas
+- **Um arquivo em vez de vários:** a página da versão agora oferece um único `…-Windows-Setup.exe` para os dois programas. Ele escolhe x64 ou ARM64 sozinho; você marca o programa Python, o programa Flutter ou os dois, e para cada um ele mostra se será instalado do zero ou atualizado (versão antes → depois), a pasta, se está em execução (é fechado antes) e o atalho da área de trabalho.
+- **Animado:** um logo de moeda 3D girando, um céu de aurora com estrelas sobre uma grade 3D em movimento, cartões de vidro que se inclinam para o mouse, botões brilhantes, um anel de progresso com os arquivos copiados ao vivo e confete no final. Se a janela animada não puder abrir, o assistente clássico abre no lugar; instalações silenciosas (`/VERYSILENT`) sempre usam o clássico.
+- **Arquivos avulsos em um ZIP:** os Setups e versões Portable de cada sistema ficam em `…-All-Files.zip` junto com `SHA256SUMS.txt`. A página da versão mantém o Setup do Windows, os apps de celular, o ZIP e quatro arquivos `…-Update.zip` para o atualizador embutido.
+- **Versões antigas:** a verificação de atualizações da 3.6.6 e anteriores procura os Setups avulsos, que agora estão no ZIP – instale a 3.6.7 uma vez à mão com o novo Setup do Windows.
+
 ## [3.6.5] – 2026-12-20
 
 ### Segurança – Pareamento salvo criptografado, códigos de uso único, o PC é encontrado de novo

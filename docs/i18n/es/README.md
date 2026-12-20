@@ -19,11 +19,11 @@ Steam Idle Automation se ofrece como **dos programas independientes** que puedes
 | macOS / Linux | `…-Python-Tkinter-macos-arm64.dmg` / `-Portable.zip`, `…-Python-Tkinter-linux-….tar.gz/.deb/-Portable.AppImage` | – |
 | Registro de cambios | [CHANGELOG-Python.md](CHANGELOG-Python.md) | [CHANGELOG-Flutter.md](CHANGELOG-Flutter.md) |
 
-**🧩 Los dos a la vez (Windows):** `…-Combo-Setup.exe` es UN solo Setup para ambos programas. Instala o actualiza cada uno exactamente como su propio Setup: nombre, carpeta, acceso directo, desinstalador y comprobación de actualizaciones propios. Desmarca el que no quieras. Vuelve a ejecutarlo más tarde para actualizar ambos.
+**🧩 Un Setup para todo (Windows):** `…-Windows-Setup.exe` es UN Setup animado para ambos programas. Elige x64 o ARM64 por sí solo, marcas qué programa(s) quieres y muestra para cada uno si se instala nuevo o se actualiza. Cada programa conserva su nombre, carpeta, acceso directo, desinstalador y comprobación de actualizaciones. Todos los archivos sueltos de la tabla de arriba (Setups, Portables, macOS, Linux) están en `…-All-Files.zip` en la página de la versión.
 
 **🎒 Portátil en Linux y Mac:** `…-Python-Tkinter-linux-x86_64-Portable.AppImage` (o `-arm64-`) es UN solo archivo: hazlo ejecutable (`chmod +x` o *Propiedades → Permitir ejecutar*) y haz doble clic, sin instalar nada. En Mac, descomprime `…-Python-Tkinter-macos-arm64-Portable.zip` y abre `SteamIdleAutomation.app` (la primera vez: clic derecho → **Abrir**, porque no está firmada por Apple).
 
-Cada versión incluye ambos programas con un número de versión común. Cada programa busca sus propias actualizaciones, muestra solo sus propios cambios y descarga solo su propio Setup. Los ajustes y el progreso (`Documentos/Steam Idle Automation`) se comparten.
+Cada versión incluye ambos programas con un número de versión común. Cada programa busca sus propias actualizaciones, muestra solo sus propios cambios y descarga solo su propio Setup. Los ajustes y el progreso (`Documentos/Steam Idle Automation`) se comparten. Desde 3.6.8 cada programa se actualiza en segundos sin Setup: descarga su propio `…-Update.zip` en segundo plano y **⟳ Update now** lo aplica mientras los juegos siguen.
 
 ## Qué hace
 
@@ -227,6 +227,7 @@ El programa habla **MCP** (Model Context Protocol), el estándar abierto que ent
 | 3.6.4 | Un único registro común: los cambios compartidos se escriben una vez | ✅ |
 | 3.6.5 | Emparejamiento cifrado con Windows, códigos de un solo uso, el PC se vuelve a encontrar, contraseña TOTP propia, pantalla de inicio de la app | ✅ |
 | 3.6.6 | Corrección Flutter: cifrar ajustes antiguos ya no bloquea config.json | ✅ |
+| 3.6.7 | Un solo Setup animado de Windows para ambos programas (x64/ARM64), archivos sueltos en un ZIP | ✅ |
 | 3.6.8 | Actualización en segundos sin instalador: descarga en segundo plano, un clic, los juegos siguen | ✅ |
 
 ## Comunidad

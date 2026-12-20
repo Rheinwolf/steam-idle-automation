@@ -6,7 +6,7 @@ Open [Releases](https://github.com/Rheinwolf/steam-idle-automation/releases) en 
 
 | Systeem | Bestand | Wat het is |
 |---|---|---|
-| Windows – beide programma's | `SteamIdleAutomation-vX.Y.Z-Combo-Setup.exe` | één installer voor beide, vink uit wat je niet wilt |
+| Windows – beide programma's | `SteamIdleAutomation-vX.Y.Z-Windows-Setup.exe` | één geanimeerde installer voor beide programma's en beide architecturen (x64/ARM64), vink aan wat je wilt |
 | Windows – Flutter | `…-Flutter-Dart-Setup.exe` / `…-Flutter-Dart-Portable.exe` | installer / één bestand, zonder installatie |
 | Windows – Python | `…-Python-Tkinter-Setup.exe` / `…-Python-Tkinter-Portable.exe` | installer / één bestand, zonder installatie |
 | Windows ARM64 (bijv. Snapdragon) | `…-windows-arm64-Setup.exe` / `…-windows-arm64-Portable.exe` | native ARM64-venster; het Steam-deel draait in de x64-emulatie van Windows |
@@ -22,7 +22,7 @@ Open [Releases](https://github.com/Rheinwolf/steam-idle-automation/releases) en 
 ## 2. Installeren
 
 - **Windows-Setup:** dubbelklik, bevestig de Windows-vraag (UAC), klik *Volgende* tot *Voltooien*. Een nieuwere Setup werkt het programma later gewoon bij: hij slaat de licentie- en mappagina over en toont alleen *Bureaubladsnelkoppeling behouden* (aangevinkt als de snelkoppeling nu op het bureaublad staat – uitvinken verwijdert hem). Draait het programma, dan vraagt de Setup eerst en sluit het (netjes, na 6 seconden geforceerd).
-- **Design Alpha (test):** `…-Setup-Design-Alpha.exe` is dezelfde Setup in een nieuwe donkere look (achtergrondafbeelding, welkomstpagina, live lijst van de gekopieerde bestanden). Hij installeert precies hetzelfde programma.
+- **Windows-Setup (geanimeerd):** `…-Windows-Setup.exe` toont per programma of het nieuw wordt geïnstalleerd of bijgewerkt, sluit eerst een draaiend programma en kopieert met een live bestandslijst. Kan de animatie niet starten (of met `/VERYSILENT`), dan draait de klassieke wizard. Alle andere bestanden uit de tabel – losse Setups, Portables, macOS, Linux – zitten in `…-All-Files.zip` op de releasepagina.
 - **Windows-portable:** dubbelklik op de `.exe`. SmartScreen kan waarschuwen („onbekende uitgever”) – *Meer informatie → Toch uitvoeren*.
 - **macOS:** open de `.dmg`, sleep de app naar *Programma's*. Eerste start: rechtsklik → **Open** (de app is niet door Apple ondertekend). Of in Terminal: `xattr -cr /Applications/SteamIdleAutomation.app`.
 - **Linux .deb:** `sudo apt install ./SteamIdleAutomation-….deb`

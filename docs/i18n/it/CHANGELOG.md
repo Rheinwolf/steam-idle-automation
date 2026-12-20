@@ -17,6 +17,14 @@ Steam Idle Automation è composto da due programmi indipendenti, ciascuno con il
 - **I giochi continuano:** i worker di Tempo di gioco e Obiettivi in corso non vengono fermati. Per il momento del passaggio scrivono i loro messaggi in un piccolo file; la nuova versione li riprende con tempo e contatori e prosegue con le modalità attive. Se la nuova versione non parte, i worker terminano da soli dopo 5 minuti.
 - **Le copie portable** passano in una cartella `Steam Idle Automation (Python)` o `(Flutter)` accanto al vecchio EXE al primo aggiornamento; il vecchio EXE viene eliminato appena non è più in esecuzione e l'avvio automatico di Windows lo segue. Una copia che tiene i dati accanto al programma, una copia installata per tutti gli utenti e una copia avviata dai sorgenti mantengono il metodo precedente (Setup o pagina di download).
 
+## [3.6.7] – 2026-12-20
+
+### Aggiunto – Un unico Setup Windows animato per entrambi i programmi
+- **Un file invece di tanti:** la pagina della release offre ora un solo `…-Windows-Setup.exe` per entrambi i programmi. Sceglie da solo x64 o ARM64; spunti il programma Python, il programma Flutter o entrambi, e per ciascuno mostra se viene installato da zero o aggiornato (versione prima → dopo), la cartella, se è in esecuzione (viene chiuso prima) e il collegamento sul desktop.
+- **Animato:** un logo a moneta 3D che ruota, un cielo con aurora e stelle sopra una griglia 3D in movimento, schede di vetro che si inclinano verso il mouse, pulsanti luminosi, un anello di avanzamento con i file copiati in diretta e coriandoli alla fine. Se la finestra animata non può avviarsi, si apre la procedura guidata classica; le installazioni silenziose (`/VERYSILENT`) usano sempre quella classica.
+- **File singoli in uno ZIP:** i Setup e le versioni Portable di ogni sistema sono raccolti in `…-All-Files.zip` insieme a `SHA256SUMS.txt`. La pagina della release mantiene il Setup Windows, le app per telefono, lo ZIP e quattro file `…-Update.zip` per l'aggiornamento integrato.
+- **Versioni precedenti:** il controllo aggiornamenti della 3.6.6 e precedenti cerca i Setup singoli, che ora sono nello ZIP – installa la 3.6.7 una volta a mano con il nuovo Setup Windows.
+
 ## [3.6.5] – 2026-12-20
 
 ### Sicurezza – Abbinamento salvato cifrato, codici monouso, il PC viene ritrovato

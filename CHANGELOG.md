@@ -17,6 +17,14 @@ Steam Idle Automation consists of two separate programs. Each one has its own ch
 - **Games keep running:** running Playtime and Achievement workers are not stopped. For the moment of the switch they write their messages to a small file, the new version takes them over with their time and counters and carries on with the modes that were running. Should the new version not start, the workers end on their own after 5 minutes.
 - **Portable copies** move into a folder `Steam Idle Automation (Python)` or `(Flutter)` next to the old EXE at their first update; the old EXE is deleted once it no longer runs and the Windows autostart follows. A copy that keeps its data right next to the program, a copy installed for all users and a copy run from source keep the old way (Setup or download page).
 
+## [3.6.7] – 2026-12-20
+
+### Added – One animated Windows Setup for both programs
+- **One file instead of many:** the release page now offers one `…-Windows-Setup.exe` for both programs. It picks x64 or ARM64 by itself; you tick the Python program, the Flutter program or both, and for each one it shows whether it is installed new or updated (version before → after), the folder, whether it is running (it is closed first) and the desktop shortcut.
+- **Animated:** a rotating 3D coin logo, an aurora sky with stars over a moving 3D grid, glass cards that tilt toward the mouse, glowing buttons, a progress ring with the files being copied live, and confetti at the end. If the animated window cannot start, the classic setup wizard opens instead; silent installs (`/VERYSILENT`) always use the classic one.
+- **Single files in one ZIP:** the separate Setups and Portable versions of every system are packed in `…-All-Files.zip` together with `SHA256SUMS.txt`. The release page keeps the Windows Setup, the phone apps, the ZIP and four `…-Update.zip` files for the built-in updater.
+- **Older versions:** the update check of 3.6.6 and older looks for the single Setups, which are now inside the ZIP – install 3.6.7 once by hand with the new Windows Setup.
+
 ## [3.6.5] – 2026-12-20
 
 ### Security – Pairing stored encrypted, one-time codes, the PC is found again

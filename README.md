@@ -18,11 +18,11 @@ Steam Idle Automation comes as **two independent programs** that you can install
 | macOS / Linux | `…-Python-Tkinter-macos-arm64.dmg` / `-Portable.zip`, `…-Python-Tkinter-linux-….tar.gz/.deb/-Portable.AppImage` | – |
 | Change log | [CHANGELOG-Python.md](CHANGELOG-Python.md) | [CHANGELOG-Flutter.md](CHANGELOG-Flutter.md) |
 
-**🧩 Both at once (Windows):** `…-Combo-Setup.exe` is ONE Setup for both programs. It installs or updates each one exactly like its own Setup – own name, own folder, own shortcut, own uninstaller, own update check. Untick the one you don't want. Run it again later to update both.
+**🧩 One Setup for everything (Windows):** `…-Windows-Setup.exe` is ONE animated Setup for both programs. It picks x64 or ARM64 by itself, you tick which program(s) you want, and it shows for each one whether it is installed new or updated. Each program still gets its own name, folder, shortcut, uninstaller and update check. All single files from the table above (Setups, Portables, macOS, Linux) are in `…-All-Files.zip` on the release page.
 
 **🎒 Portable on Linux & Mac:** `…-Python-Tkinter-linux-x86_64-Portable.AppImage` (or `-arm64-`) is ONE file – make it executable (`chmod +x`, or *Properties → Allow executing*) and double-click, nothing to install. On a Mac, unzip `…-Python-Tkinter-macos-arm64-Portable.zip` and start `SteamIdleAutomation.app` (first time: right-click → **Open**, because it isn't signed by Apple).
 
-Every release contains both programs and uses one shared version number. Each program checks for updates on its own, shows only its own changes and downloads only its own Setup. Settings and progress (`Documents/Steam Idle Automation`) are shared.
+Every release contains both programs and uses one shared version number. Each program checks for updates on its own, shows only its own changes and downloads only its own Setup. Settings and progress (`Documents/Steam Idle Automation`) are shared. Since 3.6.8 each program updates itself in seconds without a Setup: it downloads its own `…-Update.zip` in the background, and **⟳ Update now** swaps it in while running games keep going.
 
 ## What it does
 
@@ -239,6 +239,7 @@ The program speaks **MCP** (Model Context Protocol), the open standard that Clau
 | 3.6.4 | One shared change log: shared changes written once | ✅ |
 | 3.6.5 | Phone pairing encrypted with Windows, one-time codes, PC found again, own TOTP password, app start screen | ✅ |
 | 3.6.6 | Flutter fix: encrypting old settings no longer blocks config.json | ✅ |
+| 3.6.7 | One animated Windows Setup for both programs (x64/ARM64), single files in one ZIP | ✅ |
 | 3.6.8 | Update in seconds without an installer: background download, one click, running games keep going | ✅ |
 
 ## For developers
