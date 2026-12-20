@@ -40,7 +40,6 @@ from pathlib import Path
 from typing import Any, Callable, Iterable, Mapping, Optional
 
 from . import safe_store
-from .readable_json import dumps_readable
 from .debug_log import dlog_debug
 
 FULL = "full"          # counts on the profile
@@ -119,7 +118,7 @@ class ProfileFeaturesCache:
                          for k, v in sorted(self._items.items())}}
         try:
             self.path.parent.mkdir(parents=True, exist_ok=True)
-            safe_store.atomic_write_json(self.path, data, text=dumps_readable(data), keep_backup=False)
+            safe_store.atomic_write_json(self.path, data, keep_backup=False)
             self._dirty = False
         except OSError:
             pass  # cache only: written again with the next batch

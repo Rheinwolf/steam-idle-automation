@@ -35,6 +35,8 @@ import time
 from pathlib import Path
 from typing import Any, Callable, Iterable, Optional
 
+from .readable_json import dumps_readable
+
 LOCK_SUFFIX = ".lock"
 BACKUP_SUFFIX = ".bak"
 CORRUPT_SUFFIX = ".corrupt"
@@ -303,14 +305,13 @@ def atomic_write_text(path: Path, text: str, *, validate: Optional[Callable[[str
 
 
 def dumps(data: Any, indent: Optional[int] = 2) -> str:
-    return json.dumps(data, indent=indent, ensure_ascii=False) + "\n"
+    """Every JSON file of the app: readable, keys A to Z / 0 to infinity (v3.6.0, ``indent`` is ignored)."""
+    return dumps_readable(data)
 
 
-def atomic_write_json(path: Path, data: Any, *, indent: Optional[int] = 2, text: Optional[str] = None,
-                      keep_backup: bool = True) -> None:
-    """Write JSON crash-safely (``text`` may carry a pre-formatted rendering of ``data``)."""
-    atomic_write_text(path, dumps(data, indent) if text is None else text, validate=json.loads,
-                      keep_backup=keep_backup)
+def atomic_write_json(path: Path, data: Any, *, indent: Optional[int] = 2, keep_backup: bool = True) -> None:
+    """Write JSON crash-safely, always in the readable sorted layout of :func:`dumps_readable`."""
+    atomic_write_text(path, dumps(data, indent), validate=json.loads, keep_backup=keep_backup)
 
 
 # ----------------------------------------------------------------------------- read

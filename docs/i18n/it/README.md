@@ -220,6 +220,7 @@ Il programma parla **MCP** (Model Context Protocol), lo standard aperto che capi
 | 3.5.7 | Roadmap di nuovo completa, ogni rilascio diventa un deployment GitHub | ✅ |
 | 3.5.8 | .exe di Windows con bootloader proprio e dettagli del file (editore Rheinwolf), meno falsi allarmi di Defender | ✅ |
 | 3.5.9 | Ogni rilascio riceve anche il suo pacchetto; vecchi rilasci registrati come deployment | ✅ |
+| 3.6.0 | Ogni file JSON leggibile e ordinato A–Z / 0–∞, nuove voci inserite al loro posto | ✅ |
 
 ## Comunità
 

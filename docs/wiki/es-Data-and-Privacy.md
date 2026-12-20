@@ -23,6 +23,10 @@ Por defecto en **`Documentos/Steam Idle Automation`** – compartido por ambos p
 | `savegames/`, `collections_backup/` | copias de seguridad |
 | `location.json` (por usuario) | qué carpeta de datos está activa |
 
+## Archivos legibles y ordenados (3.6.0)
+
+Todos los archivos JSON se guardan legibles, una entrada por línea, ordenadas de la A a la Z y de 0 a infinito (AppID por valor: 9, 10, 100). Una entrada nueva, por ejemplo un juego recién comprobado, se coloca en su sitio en lugar de al final. Las listas cuyo orden importa (reglas de colecciones, resultados de búsqueda, historiales) conservan su orden. El archivo de registro no se modifica.
+
 ## Guardado seguro y recuperación (3.4.5)
 
 - Cada archivo se escribe primero en un archivo temporal con nombre único, se comprueba y solo entonces se reemplaza. Un cierre inesperado, un corte de luz o un disco lleno dejan intacta la versión anterior.

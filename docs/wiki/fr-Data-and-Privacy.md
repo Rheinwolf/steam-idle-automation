@@ -23,6 +23,10 @@ Par défaut dans **`Documents/Steam Idle Automation`** – partagé par les deux
 | `savegames/`, `collections_backup/` | sauvegardes |
 | `location.json` (par utilisateur) | dossier de données actif |
 
+## Fichiers lisibles et triés (3.6.0)
+
+Tous les fichiers JSON sont enregistrés lisibles, une entrée par ligne, triées de A à Z et de 0 à l'infini (AppID par valeur : 9, 10, 100). Une nouvelle entrée, par exemple un jeu nouvellement vérifié, est rangée à sa place au lieu d'aller à la fin. Les listes dont l'ordre compte (règles de collections, résultats de recherche, historiques) gardent leur ordre. Le fichier journal n'est pas modifié.
+
 ## Enregistrement sûr et récupération (3.4.5)
 
 - Chaque fichier est d'abord écrit dans un fichier temporaire au nom unique, vérifié, puis seulement remplacé. Un plantage, une coupure de courant ou un disque plein laissent la version précédente intacte.

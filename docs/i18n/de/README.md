@@ -225,6 +225,7 @@ Das Programm spricht **MCP** (Model Context Protocol), den offenen Standard, den
 | 3.5.7 | Fahrplan wieder vollständig, jedes Release wird ein GitHub-Deployment | ✅ |
 | 3.5.8 | Windows-.exe mit eigenem Bootloader und Datei-Infos (Hersteller Rheinwolf), weniger Defender-Fehlalarme | ✅ |
 | 3.5.9 | Jedes Release bekommt auch sein Package; alte Releases als Deployments nachgetragen | ✅ |
+| 3.6.0 | Jede JSON-Datei lesbar und sortiert A–Z / 0–∞, neue Einträge an ihrem Platz | ✅ |
 
 ## Community
 

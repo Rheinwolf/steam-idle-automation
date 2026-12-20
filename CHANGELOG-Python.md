@@ -4,6 +4,15 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [3.6.0] – 2026-12-20
+
+### Changed – Every JSON file is readable and sorted
+- **Sorted A to Z, 0 to infinity:** every data file the program writes (settings, finished-games lists, Steam-profile check, store caches, prices …) now lists its entries in reading order: names alphabetically, AppIDs by value (9 before 10 before 100). A newly checked game is filed in its place instead of being appended at the end.
+- **Readable everywhere:** all JSON files now use the readable layout with one entry per line, none is one endless line any more. The log file stays as it is.
+- **Order that means something stays:** lists whose order matters (collection rules, search order, timelines) keep it. AppID lists (exclusion list, extra AppIDs, pause exceptions) are saved sorted.
+- **Same in both apps:** Python and Flutter write the very same file. Existing files are sorted the next time they are saved.
+- **Tests:** +6 (`tests/test_readable_json.py`), `tests/test_autostart.py` extended
+
 ## [3.5.9] – 2026-12-20
 
 ### Added – Every release has a package
