@@ -52,6 +52,8 @@
 | `achievements_natural` | 꺼짐 | 흔한 것부터 |
 | `ach_count_library` | 켜짐 | 라이브러리의 모든 도전 과제 집계 |
 | `ach_count_steam` | 켜짐 | Steam 프로필처럼 집계 (3.5.2) |
+| `catalog_cache` | 꺼짐 | 라이브러리뿐 아니라 Steam의 모든 앱에 대한 결과를 캐시 (3.6.2) |
+| `cache_dir` | 비어 있음 | 모든 캐시용 전용 폴더. 비어 있음 = `<데이터 폴더>\cache` (3.6.2) |
 | `achievements_order` | `progress` | 순서 |
 
 ## Free Packages

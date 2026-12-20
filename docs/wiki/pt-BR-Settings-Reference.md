@@ -52,6 +52,8 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `achievements_natural` | não | comuns primeiro |
 | `ach_count_library` | ligado | contar todas as conquistas da biblioteca |
 | `ach_count_steam` | ligado | contar como o perfil Steam (3.5.2) |
+| `catalog_cache` | desligado | faz cache das respostas para todo app da Steam, não só da sua biblioteca (3.6.2) |
+| `cache_dir` | vazio | pasta própria para todos os caches; vazio = `<pasta de dados>\cache` (3.6.2) |
 | `achievements_order` | `progress` | ordem |
 
 ## Free Packages

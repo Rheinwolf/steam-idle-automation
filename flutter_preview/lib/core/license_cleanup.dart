@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'config_store.dart';
 import 'safe_store.dart';
+import 'cache_dir.dart';
 
 /// Clean up free licenses (#14 of the comparison checklist).
 ///
@@ -185,7 +186,7 @@ class LicenseCleanup {
   static Future<List<FreeLicense>> applyKinds(List<FreeLicense> list, String dataDir,
       {StoreJsonGet? get, Future<void> Function()? pause, double? now}) async {
     final t = now ?? DateTime.now().millisecondsSinceEpoch / 1000;
-    final file = File('$dataDir${Platform.pathSeparator}$kindCacheFile');
+    final file = File(CacheDir.file(dataDir, kindCacheFile));
     var cache = <String, dynamic>{};
     try {
       final raw = jsonDecode(await file.readAsString());

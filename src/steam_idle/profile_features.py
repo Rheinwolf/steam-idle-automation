@@ -244,6 +244,7 @@ def scan(totals: Mapping[int, Optional[int]], cache: ProfileFeaturesCache, *,
         cache.save()
         if on_progress:
             on_progress(prog)
+    save_every = 10 if len(pages) < 2000 else 50   # v3.6.2: whole catalog -> big file, write less often
     for appid in pages:
         if should_stop():
             break
@@ -260,7 +261,7 @@ def scan(totals: Mapping[int, Optional[int]], cache: ProfileFeaturesCache, *,
         if status:
             cache.put(appid, status)
             prog.checked += 1
-            if prog.checked % 10 == 0:
+            if prog.checked % save_every == 0:
                 cache.save()
         if on_progress:
             on_progress(prog)

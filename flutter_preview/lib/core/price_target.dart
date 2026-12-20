@@ -4,6 +4,7 @@ import 'dart:math' as math;
 
 import 'config_store.dart';
 import 'safe_store.dart';
+import 'cache_dir.dart';
 
 /// Fetches JSON: GET when [body] is null, otherwise POST with a JSON body.
 typedef PriceJsonFetch = Future<Object?> Function(Uri url, {String? body});
@@ -386,7 +387,7 @@ class PriceTarget {
       double? now,
       double maxAge = cacheMaxAge}) async {
     final t = now ?? DateTime.now().millisecondsSinceEpoch / 1000;
-    final file = _file(dataDir, cacheFile);
+    final file = File(CacheDir.file(dataDir, cacheFile));
     Map<int, StorePrice> cache;
     try {
       cache = decodeCache(await file.readAsString());

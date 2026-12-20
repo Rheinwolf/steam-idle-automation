@@ -12,6 +12,7 @@
 | `done.json` / `achievements_done.json` | завершені ігри (щоб можна було зупинити й продовжити) |
 | `claimed_free.json` | отримані й пропущені безкоштовні пакети, лічильник активацій |
 | `free_cache.json`, `appdetails_cache.json`, `license_kinds_cache.json`, `store_tags_cache.json`, `prices_cache.json` | кеші даних магазину Steam; `free_cache.json` і `appdetails_cache.json` зберігаються читабельно, по одному запису в рядку (3.3.8) |
+| `steam_catalog.json` (3.6.2) | усі кеші, в окремій теці (типово `<тека даних>\cache`, змінюється в налаштуваннях); нове в 3.6.2: `steam_catalog.json` = кожен застосунок Steam із кількістю досягнень |
 | `eta_stats.json` | чого навчилася оцінка часу |
 | `window_python.json`, `window_flutter.json` | де вікно було минулого разу (монітор, позиція, розмір, розгорнуте/повний екран) |
 | `first_seen.json` | коли гра вперше з'явилася (захист повернення) |

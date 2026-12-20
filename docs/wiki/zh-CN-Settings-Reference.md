@@ -52,6 +52,8 @@
 | `achievements_natural` | 关 | 常见的优先 |
 | `ach_count_library` | 开 | 统计库中所有成就 |
 | `ach_count_steam` | 开 | 按 Steam 个人资料统计 (3.5.2) |
+| `catalog_cache` | 关 | 为 Steam 上的每个应用缓存结果，而不仅是你的库 (3.6.2) |
+| `cache_dir` | 空 | 所有缓存的独立文件夹；空 = `<数据文件夹>\cache` (3.6.2) |
 | `achievements_order` | `progress` | 顺序 |
 
 ## Free Packages

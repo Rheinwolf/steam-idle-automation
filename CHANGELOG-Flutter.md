@@ -4,6 +4,15 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [3.6.2] – 2026-12-20
+
+### Added – Cache the whole Steam catalog, caches in a folder of their own
+- **Whole Steam catalog (optional, off by default):** *Settings → Cache the whole Steam catalog* loads the app list and the achievement counts of **every app on Steam** (Web API key + SteamID64) and runs the Steam-profile check ("Steam is learning about this game") for every game with achievements – your own games first. A new game is then already known when it arrives. Saved, sorted 0 to ∞, in `steam_catalog.json`.
+- **Update or rebuild:** *Update catalog* only asks for new and changed apps (also automatically once a day); *Rebuild catalog …* deletes `steam_catalog.json` and `profile_features_cache.json` after a question and starts from zero. The first full profile check takes about two days in the background (one store page every 2.5 seconds), after that only new games are added.
+- **Free Packages** reuses the catalog's achievement counts and no longer asks Steam for them.
+- **Cache folder:** every cache now lives in a folder of its own, apart from settings and progress – default `<data folder>\cache`, any other folder can be chosen in the settings. Existing caches move there once, nothing is overwritten or loaded again; app updates never touch them. Both programs use the same folder (`config.json` key `cache_dir`).
+- **Tests:** +6 Python (`tests/test_catalog.py`), +4 Flutter (`test/catalog_test.dart`)
+
 ## [3.6.1] – 2026-12-20
 
 ### Added – Native Windows ARM64 downloads

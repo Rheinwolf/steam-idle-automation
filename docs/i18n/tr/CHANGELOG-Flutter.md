@@ -4,6 +4,15 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [3.6.2] – 2026-12-20
+
+### Eklendi – Tüm Steam kataloğunu önbelleğe alma, önbellekler kendi klasöründe
+- **Tüm Steam kataloğu (isteğe bağlı, varsayılan olarak kapalı):** *Ayarlar → Tüm Steam kataloğunu önbelleğe al* **Steam'deki tüm uygulamaların** listesini ve başarım sayılarını yükler (Web API anahtarı + SteamID64) ve başarımı olan her oyun için Steam profil kontrolünü ("Steam is learning about this game") yapar – önce kendi oyunların. Yeni bir oyun böylece geldiği anda zaten bilinir. 0'dan ∞'a sıralı olarak `steam_catalog.json` dosyasına kaydedilir.
+- **Güncelle veya yeniden oluştur:** *Kataloğu güncelle* yalnızca yeni ve değişen uygulamaları sorar (günde bir kez otomatik olarak da); *Kataloğu yeniden oluştur …* onaydan sonra `steam_catalog.json` ve `profile_features_cache.json` dosyalarını siler ve sıfırdan başlar. İlk tam profil kontrolü arka planda yaklaşık iki gün sürer (her 2,5 saniyede bir mağaza sayfası), sonra yalnızca yeni oyunlar eklenir.
+- **Free Packages** kataloğun başarım sayılarını kullanır ve bunları artık Steam'e sormaz.
+- **Önbellek klasörü:** tüm önbellekler artık ayarlardan ve ilerlemeden ayrı, kendi klasöründe – varsayılan `<veri klasörü>\cache`, ayarlarda başka bir klasör seçilebilir. Mevcut önbellekler oraya bir kez taşınır, hiçbir şeyin üzerine yazılmaz ve yeniden yüklenmez; güncellemeler onlara asla dokunmaz. İki program da aynı klasörü kullanır (`config.json` anahtarı `cache_dir`).
+- **Testler:** +6 Python (`tests/test_catalog.py`), +4 Flutter (`test/catalog_test.dart`)
+
 ## [3.6.1] – 2026-12-20
 
 ### Eklendi – Yerel Windows ARM64 indirmeleri

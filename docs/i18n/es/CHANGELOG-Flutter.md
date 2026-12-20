@@ -4,6 +4,15 @@
 
 Ambos programas comparten un mismo número de versión y se publican juntos. Una versión que falta aquí no contiene cambios en este programa.
 
+## [3.6.2] – 2026-12-20
+
+### Añadido – Guardar en caché todo el catálogo de Steam, cachés en su propia carpeta
+- **Catálogo completo de Steam (opcional, desactivado por defecto):** *Ajustes → Guardar en caché todo el catálogo de Steam* carga la lista de aplicaciones y el número de logros de **todas las aplicaciones de Steam** (clave Web API + SteamID64) y hace la comprobación del perfil de Steam («Steam is learning about this game») para cada juego con logros – primero tus propios juegos. Así un juego nuevo ya es conocido cuando llega. Guardado, ordenado de 0 a ∞, en `steam_catalog.json`.
+- **Actualizar o reconstruir:** *Actualizar catálogo* solo pregunta por aplicaciones nuevas o modificadas (también automáticamente una vez al día); *Reconstruir catálogo …* borra, tras confirmar, `steam_catalog.json` y `profile_features_cache.json` y empieza de cero. La primera comprobación completa del perfil tarda unos dos días en segundo plano (una página de la tienda cada 2,5 segundos); después solo se añaden juegos nuevos.
+- **Free Packages** reutiliza el número de logros del catálogo y ya no se lo pide a Steam.
+- **Carpeta de caché:** todas las cachés están ahora en su propia carpeta, separadas de los ajustes y del progreso – por defecto `<carpeta de datos>\cache`, se puede elegir cualquier otra en los ajustes. Las cachés existentes se mueven allí una vez, nada se sobrescribe ni se vuelve a cargar; las actualizaciones nunca las tocan. Ambos programas usan la misma carpeta (clave `cache_dir` de `config.json`).
+- **Pruebas:** +6 Python (`tests/test_catalog.py`), +4 Flutter (`test/catalog_test.dart`)
+
 ## [3.6.1] – 2026-12-20
 
 ### Añadido – Descargas nativas de Windows ARM64

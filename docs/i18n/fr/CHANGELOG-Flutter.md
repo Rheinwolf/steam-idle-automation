@@ -4,6 +4,15 @@
 
 Les deux programmes partagent un même numéro de version et sont publiés ensemble. Une version absente ici ne contient aucune modification de ce programme.
 
+## [3.6.2] – 2026-12-20
+
+### Ajouté – Mettre en cache tout le catalogue Steam, caches dans leur propre dossier
+- **Catalogue Steam complet (facultatif, désactivé par défaut) :** *Paramètres → Mettre en cache tout le catalogue Steam* charge la liste des applications et le nombre de succès de **toutes les applications Steam** (clé Web API + SteamID64) et effectue la vérification du profil Steam (« Steam is learning about this game ») pour chaque jeu avec succès – vos propres jeux en premier. Un nouveau jeu est alors déjà connu à son arrivée. Enregistré, trié de 0 à ∞, dans `steam_catalog.json`.
+- **Mettre à jour ou reconstruire :** *Mettre à jour le catalogue* ne demande que les applications nouvelles ou modifiées (aussi automatiquement une fois par jour) ; *Reconstruire le catalogue …* supprime, après confirmation, `steam_catalog.json` et `profile_features_cache.json` et repart de zéro. La première vérification complète du profil dure environ deux jours en arrière-plan (une page du magasin toutes les 2,5 secondes), ensuite seuls les nouveaux jeux s'ajoutent.
+- **Free Packages** réutilise le nombre de succès du catalogue et ne le demande plus à Steam.
+- **Dossier de cache :** tous les caches se trouvent désormais dans leur propre dossier, séparés des paramètres et de la progression – par défaut `<dossier de données>\cache`, tout autre dossier peut être choisi dans les paramètres. Les caches existants y sont déplacés une fois, rien n'est écrasé ni rechargé ; les mises à jour ne les touchent jamais. Les deux programmes utilisent le même dossier (clé `cache_dir` de `config.json`).
+- **Tests :** +6 Python (`tests/test_catalog.py`), +4 Flutter (`test/catalog_test.dart`)
+
 ## [3.6.1] – 2026-12-20
 
 ### Ajouté – Téléchargements Windows ARM64 natifs

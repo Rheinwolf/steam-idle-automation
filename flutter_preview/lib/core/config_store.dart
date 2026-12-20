@@ -6,6 +6,7 @@ import 'credential_store.dart';
 import 'debug_log.dart';
 import 'price_target.dart';
 import 'safe_store.dart';
+import 'cache_dir.dart';
 
 /// Shared settings & progress store 100 % compatible with v1.x's
 /// `Documents/Steam Idle Automation/config.json` (+ all new Flutter/Dart v2.2 settings).
@@ -57,6 +58,8 @@ class AppConfig {
     this.achievementsOrder = 'progress',
     this.achCountLibrary = true,
     this.achCountSteam = true,
+    this.catalogCache = false,
+    this.cacheDir = '',
     this.playtimeOrder = 'least_left',
     // Free Packages Discovery & Pipeline
     this.freeIncludeGames = true,
@@ -208,6 +211,12 @@ class AppConfig {
 
   /// v3.5.2: show the count as the Steam profile does it ("learning about this game" left out).
   final bool achCountSteam;
+
+  /// v3.6.2: cache answers for EVERY app on Steam (steam_catalog.json), not only the library.
+  final bool catalogCache;
+
+  /// v3.6.2: own folder for all caches ('' = `<data folder>\cache`), shared with the Python app.
+  final String cacheDir;
 
   /// Playtime queue + table order: least_left | most_left | name_asc | name_desc | random.
   final String playtimeOrder;
@@ -590,6 +599,8 @@ class ConfigStore {
             achievementsOrder: (raw['achievements_order'] ?? 'progress').toString(),
             achCountLibrary: raw['ach_count_library'] != false,
             achCountSteam: raw['ach_count_steam'] != false,
+            catalogCache: raw['catalog_cache'] == true,
+            cacheDir: (raw['cache_dir'] ?? '').toString().trim(),
             playtimeOrder: (raw['playtime_order'] ?? 'least_left').toString(),
             freeIncludeGames: raw['free_include_games'] != false,
             freeIncludeDemos: raw['free_include_demos'] == true,
@@ -678,6 +689,7 @@ class ConfigStore {
       }
     }
 
+    if (overrideDir == null || overrideDir.isEmpty) applyCacheDir(config);
     final doneIds = await _readIdSet(doneFile, asBaseline: asBaseline);
     final achDoneIds = await _readIdSet(achDoneFile, asBaseline: asBaseline);
     return LoadedUserState(
@@ -685,6 +697,22 @@ class ConfigStore {
       doneAppIds: doneIds,
       achDoneAppIds: achDoneIds,
     );
+  }
+
+  static String _cacheApplied = '';
+
+  /// v3.6.2: point every cache at its own folder; old caches in the data folder move there
+  /// once (per folder pair and program run). Returns the moved names (empty when nothing moved).
+  static List<String> applyCacheDir(AppConfig config, {bool force = false}) {
+    if (config.dataDirPath.isEmpty) return const [];
+    final key = '${config.dataDirPath}|${config.cacheDir}';
+    final previous = CacheDir.of(config.dataDirPath);
+    CacheDir.setDataDir(config.dataDirPath);
+    CacheDir.custom = config.cacheDir;
+    if (_cacheApplied == key && !force) return const [];
+    _cacheApplied = key;
+    final target = CacheDir.of(config.dataDirPath);
+    return CacheDir.moveFiles(target, [config.dataDirPath, CacheDir.defaultFor(config.dataDirPath), previous]);
   }
 
   static String _normalizeCoverCacheMode(dynamic raw) {
