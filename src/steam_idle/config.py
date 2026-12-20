@@ -7,6 +7,7 @@ import json
 import os
 import shutil
 import sys
+import tempfile
 from dataclasses import asdict, dataclass, field
 from glob import escape as glob_escape
 from pathlib import Path
@@ -230,14 +231,54 @@ def default_cache_dir(data_dir: Optional[Path] = None) -> Path:
     return Path(data_dir or DATA_DIR) / CACHE_SUBDIR
 
 
+def cache_dir_roots() -> tuple[str, ...]:
+    """Places a cache folder of its own may live in (v3.6.2).
+
+    Your user folder, the app's own folder, the data folder, the temp folder, other drives
+    (Windows: every drive but the system drive; macOS/Linux: /Volumes, /media, /mnt, /run/media).
+    System folders such as ``C:\\Windows`` or ``/etc`` are never accepted.
+    """
+    roots: list[str] = []
+    for base in (Path.home(), app_dir(), DATA_DIR, Path(tempfile.gettempdir())):
+        try:
+            roots.append(os.path.realpath(str(base)))
+        except (OSError, RuntimeError, ValueError):
+            pass
+    if sys.platform == "win32":
+        system_drive = (os.environ.get("SystemDrive") or "C:").upper().rstrip("\\")
+        roots += [f"{letter}:\\" for letter in "ABCDEFGHIJKLMNOPQRSTUVWXYZ" if f"{letter}:" != system_drive]
+    else:
+        roots += ["/Volumes/", "/media/", "/mnt/", "/run/media/"]
+    return tuple(r if r.endswith(("/", "\\")) else r + os.sep for r in roots)
+
+
+def check_cache_dir(custom: str) -> Optional[Path]:
+    """The cleaned-up custom cache folder, or ``None`` when it is not a place we write caches to."""
+    raw = (custom or "").strip()
+    if not raw or "\x00" in raw:
+        return None
+    try:
+        expanded = os.path.expanduser(raw)
+        if not os.path.isabs(expanded):
+            return None
+        real = os.path.normcase(os.path.realpath(expanded))
+    except (OSError, RuntimeError, ValueError):
+        return None
+    roots = tuple(os.path.normcase(r) for r in cache_dir_roots())
+    if real.startswith(roots):
+        return Path(real)
+    return None
+
+
 def resolve_cache_dir(custom: str = "", data_dir: Optional[Path] = None) -> Path:
-    return Path(custom.strip()).expanduser() if custom and custom.strip() else default_cache_dir(data_dir)
+    checked = check_cache_dir(custom)
+    return checked if checked is not None else default_cache_dir(data_dir)
 
 
 def set_cache_dir(custom: str = "") -> Path:
     """Point every cache path at ``custom`` (``""`` = ``<data folder>\\cache``)."""
     global CACHE_DIR, FREE_CACHE_FILE, _custom_cache_dir
-    _custom_cache_dir = (custom or "").strip()
+    _custom_cache_dir = (custom or "").strip() if check_cache_dir(custom or "") is not None else ""
     CACHE_DIR = resolve_cache_dir(_custom_cache_dir)
     FREE_CACHE_FILE = CACHE_DIR / "free_cache.json"
     return CACHE_DIR

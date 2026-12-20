@@ -4062,6 +4062,11 @@ class App:
     def _set_cache_dir(self, custom: str) -> None:
         """v3.6.2: move every cache file to the new folder and read them from there from now on."""
         custom = (custom or "").strip()
+        if custom and cfg.check_cache_dir(custom) is None:
+            # system folders, relative paths and the like: keep the folder we have
+            self._append(self.t("cache_dir_refused", path=custom))
+            messagebox.showwarning(self.t("cache_dir"), self.t("cache_dir_refused", path=custom), parent=self.root)
+            return
         if cfg.resolve_cache_dir(custom) == cfg.CACHE_DIR and custom == self.settings.cache_dir:
             return
         old = cfg.CACHE_DIR

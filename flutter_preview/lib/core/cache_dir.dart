@@ -30,10 +30,56 @@ class CacheDir {
 
   static String defaultFor(String dataDir) => '$dataDir$_sep$subdir';
 
+  /// Places a cache folder of its own may live in (same rules as `cache_dir_roots` in Python):
+  /// the user folder, the program folder, the data folder, the temp folder and other drives.
+  /// System folders such as `C:\Windows` or `/etc` are never accepted.
+  static List<String> roots([String? dataDir]) {
+    final env = Platform.environment;
+    final out = <String>[];
+    void add(String? p) {
+      if (p == null || p.trim().isEmpty) return;
+      final n = _norm(p);
+      if (n.isNotEmpty) out.add('$n/');
+    }
+
+    add(env['USERPROFILE'] ?? env['HOME']);
+    try {
+      add(File(Platform.resolvedExecutable).parent.path);
+    } catch (_) {}
+    add((dataDir == null || dataDir.isEmpty) ? _dataDir : dataDir);
+    try {
+      add(Directory.systemTemp.path);
+    } catch (_) {}
+    if (Platform.isWindows) {
+      final sys = (env['SystemDrive'] ?? 'C:').toLowerCase().replaceAll('\\', '');
+      for (final c in 'abcdefghijklmnopqrstuvwxyz'.split('')) {
+        if ('$c:' != sys) out.add('$c:/');
+      }
+    } else {
+      out.addAll(['/volumes/', '/media/', '/mnt/', '/run/media/']);
+    }
+    return out;
+  }
+
+  /// [raw] when it may hold the caches (a full path inside [roots]), otherwise null.
+  static String? check(String raw, [String? dataDir]) {
+    var c = raw.trim();
+    if (c.isEmpty || c.contains('\u0000')) return null;
+    if (c == '~' || c.startsWith('~/') || c.startsWith('~\\')) {
+      final home = Platform.environment['USERPROFILE'] ?? Platform.environment['HOME'] ?? '';
+      if (home.isEmpty) return null;
+      c = home + c.substring(1);
+    }
+    final absolute = Platform.isWindows ? RegExp(r'^([a-zA-Z]:[\\/]|\\\\)').hasMatch(c) : c.startsWith('/');
+    if (!absolute || c.split(RegExp(r'[\\/]')).contains('..')) return null;
+    final probe = '${_norm(c)}/';
+    return roots(dataDir).any(probe.startsWith) ? c : null;
+  }
+
   /// The active cache folder for [dataDir] (or the remembered data folder).
   static String of([String? dataDir]) {
-    final c = custom.trim();
-    if (c.isNotEmpty) return c;
+    final c = check(custom, dataDir);
+    if (c != null) return c;
     final d = (dataDir == null || dataDir.isEmpty) ? _dataDir : dataDir;
     return defaultFor(d);
   }

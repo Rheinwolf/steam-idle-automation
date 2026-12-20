@@ -8263,6 +8263,13 @@ class _PreviewShellState extends State<PreviewShell>
   /// v3.6.2: move every cache to [custom] ('' = `<data folder>\cache`) and read them from there.
   Future<void> _applyCacheDir(String custom) async {
     custom = custom.trim();
+    if (custom.isNotEmpty && CacheDir.check(custom, _cacheDataDir) == null) {
+      // system folders, relative paths and the like: keep the folder we have
+      _addLog(tr('{0} geht nicht als Cache-Ordner (Systemordner oder kein vollständiger Pfad). Der Cache-Ordner bleibt, wie er war. Nimm einen Ordner in deinem Benutzerordner, im Programmordner oder auf einem anderen Laufwerk.', [custom]),
+          tag: 'catalog');
+      if (mounted) setState(() => _cacheDirCtrl.text = CacheDir.custom);
+      return;
+    }
     _catalogGen++;
     _catalog?.detach();
     _catalog = null;

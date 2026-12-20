@@ -1005,6 +1005,7 @@ const Map<String, String> enTexts = {
   '{0} Std.': '{0} h',
   'Katalog: {0} Apps, {1} mit Achievements · Profil-Prüfung {2} von {1} erledigt ({3} „Steam lernt dieses Spiel noch kennen“) · noch etwa {4}': 'Catalog: {0} apps, {1} with achievements · profile check {2} of {1} done ({3} "Steam is learning about this game") · about {4} left',
   'Cache-Ordner ist jetzt {0} ({1} Cache-Datei(en) verschoben).': 'Cache folder set to {0} ({1} cache file(s) moved).',
+  '{0} geht nicht als Cache-Ordner (Systemordner oder kein vollständiger Pfad). Der Cache-Ordner bleibt, wie er war. Nimm einen Ordner in deinem Benutzerordner, im Programmordner oder auf einem anderen Laufwerk.': '{0} cannot hold the caches (system folder or not a full path). The cache folder stays as it was. Pick a folder in your user folder, the program folder or on another drive.',
   'Cache-Ordner': 'Cache folder',
   'Standard': 'Default',
   'Öffnen': 'Open',

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import io
 import json
+import os
 import sys
 import tempfile
 import unittest
@@ -158,13 +159,27 @@ class CacheFolderTests(unittest.TestCase):
             cfg.set_data_dir(data)
             old = cfg.CACHE_DIR
             cfg.set_cache_dir(str(own))
-            self.assertEqual(cfg.CACHE_DIR, own)
+            self.assertEqual(cfg.CACHE_DIR, own.resolve())
             moved = cfg.move_cache_files(cfg.CACHE_DIR, [old])
             self.assertEqual(moved, ["prices_cache.json"])
             self.assertEqual(json.loads((own / "steam_catalog.json").read_text("utf-8")), {"new": 1})
             # a new data folder keeps the custom cache folder
             cfg.set_data_dir(Path(tmp) / "other")
-            self.assertEqual(cfg.CACHE_DIR, own)
+            self.assertEqual(cfg.CACHE_DIR, own.resolve())
+
+    def test_system_and_relative_folders_are_refused(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            data = Path(tmp) / "data"
+            cfg.set_data_dir(data)
+            system = os.path.join(os.environ.get("SystemRoot", "C:\\Windows"), "Temp") if sys.platform == "win32" else "/etc/caches"
+            for bad in ("relative/cache", system, "\x00bad"):
+                self.assertIsNone(cfg.check_cache_dir(bad), bad)
+                cfg.set_cache_dir(bad)
+                self.assertEqual(cfg.CACHE_DIR, data / "cache")
+                self.assertEqual(cfg._custom_cache_dir, "")
+            home_dir = Path.home() / "SteamIdleCacheTest"
+            self.assertEqual(cfg.check_cache_dir(str(home_dir)), Path(os.path.normcase(os.path.realpath(home_dir))))
+            self.assertEqual(cfg.check_cache_dir("~/SteamIdleCacheTest"), Path(os.path.normcase(os.path.realpath(home_dir))))
 
 
 if __name__ == "__main__":

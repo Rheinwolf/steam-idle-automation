@@ -97,4 +97,19 @@ void main() {
     expect(File('$target${sep}free_cache.json').readAsStringSync(), '{"a":1}');
     dir.deleteSync(recursive: true);
   });
+
+  test('system folders and relative paths are refused as cache folder', () {
+    final tmp = Directory.systemTemp.createTempSync('cachedir');
+    final sep = Platform.pathSeparator;
+    final bad = Platform.isWindows ? r'C:\Windows\Temp' : '/etc/caches';
+    expect(CacheDir.check(bad), isNull);
+    expect(CacheDir.check('relative${sep}cache'), isNull);
+    expect(CacheDir.check('${tmp.path}$sep..$sep..${sep}x'), isNull);
+    expect(CacheDir.check('${tmp.path}${sep}mine'), '${tmp.path}${sep}mine');
+    final old = CacheDir.custom;
+    CacheDir.custom = bad;
+    expect(CacheDir.of(tmp.path), '${tmp.path}${sep}cache');
+    CacheDir.custom = old;
+    tmp.deleteSync(recursive: true);
+  });
 }
