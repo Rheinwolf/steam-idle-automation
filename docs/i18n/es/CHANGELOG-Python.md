@@ -4,6 +4,12 @@
 
 Ambos programas comparten un mismo número de versión y se publican juntos. Una versión que falta aquí no contiene cambios en este programa.
 
+## [1.1.6] – 2026-12-20
+
+### Añadido – Cada versión tiene un paquete
+- **Paquetes para cada versión:** el flujo *Record a deployment* ahora también comprueba que la versión tenga su paquete en ghcr.io. Si falta, lo construye una vez desde la etiqueta de esa versión y lo publica. Solo faltaba el de 0.0.3; todas las demás versiones ya tenían uno.
+- **Despliegues para cada versión:** las 111 versiones, de 0.0.3 a 1.1.4, quedan registradas como despliegues de GitHub con enlace a su página de versión.
+- **Tests:** +1 (`tests/test_release_workflow.py`)
 ## [1.1.5] – 2026-12-20
 
 ### Cambiado – Los .exe de Windows ya no parecen malware para Microsoft Defender

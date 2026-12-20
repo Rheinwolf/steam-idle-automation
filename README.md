@@ -229,6 +229,7 @@ The program speaks **MCP** (Model Context Protocol), the open standard that Clau
 | 1.1.3 | Steam-profile check explained in the settings and can start over; profile number fixed | ✅ |
 | 1.1.4 | Complete roadmap again, every release becomes a GitHub deployment | ✅ |
 | 1.1.5 | Windows .exe with its own bootloader and file details (publisher Rheinwolf), fewer Defender false alarms | ✅ |
+| 1.1.6 | Every release also gets its package; old releases recorded as deployments | ✅ |
 
 ## For developers
 

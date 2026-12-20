@@ -219,6 +219,7 @@ Il programma parla **MCP** (Model Context Protocol), lo standard aperto che capi
 | 1.1.3 | Controllo del profilo Steam spiegato nelle impostazioni e riavviabile; numero del profilo corretto | ✅ |
 | 1.1.4 | Roadmap di nuovo completa, ogni rilascio diventa un deployment GitHub | ✅ |
 | 1.1.5 | .exe di Windows con bootloader proprio e dettagli del file (editore Rheinwolf), meno falsi allarmi di Defender | ✅ |
+| 1.1.6 | Ogni rilascio riceve anche il suo pacchetto; vecchi rilasci registrati come deployment | ✅ |
 
 ## Comunità
 

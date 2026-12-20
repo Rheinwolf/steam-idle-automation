@@ -4,6 +4,12 @@
 
 Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Release. Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [1.1.6] – 2026-12-20
+
+### Neu – Jedes Release hat ein Package
+- **Packages für jedes Release:** der Workflow *Record a deployment* prüft jetzt auch, ob die Version ihr Package auf ghcr.io hat. Fehlt es, baut er es einmal aus dem Tag dieser Version und veröffentlicht es. Gefehlt hat nur 0.0.3, alle anderen Releases hatten schon eins.
+- **Deployments für jedes Release:** alle 111 Releases von 0.0.3 bis 1.1.4 sind jetzt als GitHub-Deployments mit Link auf ihre Release-Seite eingetragen.
+- **Tests:** +1 (`tests/test_release_workflow.py`)
 ## [1.1.5] – 2026-12-20
 
 ### Geändert – Windows-.exe-Dateien sehen für Microsoft Defender nicht mehr wie Schadsoftware aus

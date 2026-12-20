@@ -219,6 +219,7 @@ Program **MCP** (Model Context Protocol) konuşur; Claude, ChatGPT/Codex, Gemini
 | 1.1.3 | Steam profili kontrolü ayarlarda açıklanır ve yeniden başlatılabilir; profil sayısı düzeltildi | ✅ |
 | 1.1.4 | Yol haritası yeniden tam, her sürüm bir GitHub dağıtımı olur | ✅ |
 | 1.1.5 | Kendi önyükleyicisi ve dosya ayrıntıları olan Windows .exe (yayıncı Rheinwolf), daha az Defender yanlış alarmı | ✅ |
+| 1.1.6 | Her sürüm kendi paketini de alır; eski sürümler dağıtım olarak kaydedildi | ✅ |
 
 ## Topluluk
 

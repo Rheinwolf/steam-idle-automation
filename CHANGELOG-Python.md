@@ -4,6 +4,12 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [1.1.6] – 2026-12-20
+
+### Added – Every release has a package
+- **Packages for every release:** the *Record a deployment* workflow now also checks that the version has its package on ghcr.io. If it is missing, it builds it once from that version's tag and publishes it. Only 0.0.3 was missing; every other release already had one.
+- **Deployments for every release:** all 111 releases, from 0.0.3 to 1.1.4, are now recorded as GitHub deployments that link to their release page.
+- **Tests:** +1 (`tests/test_release_workflow.py`)
 ## [1.1.5] – 2026-12-20
 
 ### Changed – Windows .exe files no longer look like malware to Microsoft Defender

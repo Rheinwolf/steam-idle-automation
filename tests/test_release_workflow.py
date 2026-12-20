@@ -45,9 +45,19 @@ class ReleaseWorkflowTest(unittest.TestCase):
         self.assertIn("name: release", text)
         self.assertIn("deployments: write", text)
         # The typed version reaches the shell only as an environment variable.
-        run = text.split("run: |", 1)[1]
-        self.assertNotIn("${{", run)
+        runs = re.findall(r"run: \|\n((?:          .*\n|\n)*)", text)
+        self.assertGreaterEqual(len(runs), 2)
+        for run in runs:
+            self.assertNotIn("${{", run)
         self.assertIn('VERSION: ${{ inputs.version }}', text)
+
+    def test_manual_deployment_adds_a_missing_package(self):
+        text = (WORKFLOW.parent / "deploy.yml").read_text(encoding="utf-8")
+        self.assertIn("packages: write", text)
+        self.assertIn("docker manifest inspect", text)
+        # Old tags are built from the tag itself, in the repo's SHA-256 format.
+        self.assertIn('refs/tags/v$VERSION', text)
+        self.assertIn("--object-format=sha256", text)
 
 
 if __name__ == "__main__":

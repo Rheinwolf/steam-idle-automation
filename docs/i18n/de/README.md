@@ -224,6 +224,7 @@ Das Programm spricht **MCP** (Model Context Protocol), den offenen Standard, den
 | 1.1.3 | Steam-Profil-Prüfung in den Einstellungen erklärt und neu startbar; Profil-Zahl korrigiert | ✅ |
 | 1.1.4 | Fahrplan wieder vollständig, jedes Release wird ein GitHub-Deployment | ✅ |
 | 1.1.5 | Windows-.exe mit eigenem Bootloader und Datei-Infos (Hersteller Rheinwolf), weniger Defender-Fehlalarme | ✅ |
+| 1.1.6 | Jedes Release bekommt auch sein Package; alte Releases als Deployments nachgetragen | ✅ |
 
 ## Community
 
