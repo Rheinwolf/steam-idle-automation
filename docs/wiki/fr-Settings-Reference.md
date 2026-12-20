@@ -59,7 +59,7 @@ Tous les réglages sont stockés dans `config.json` dans le dossier de données 
 | `free_max_item_rejections` | 3 | ignorer après N refus, 0 = jamais |
 | `free_request_delay` | 1,5 | secondes entre requêtes |
 | `free_watch_hours` / `free_watch_claim` | 0 / activé | veilleur |
-| `pipeline_claim` / `_reload` / `_achievements` / `_playtime` / `_loop` | activé | pipeline automatique |
+| `pipeline_loop` | activé | boucle continue : paquets suivants après l’attente (les autres étapes de la pipeline ont été supprimées en 3.4.8) |
 
 ## Outils
 | Clé | Défaut | Signification |

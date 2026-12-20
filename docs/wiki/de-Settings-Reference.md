@@ -59,7 +59,7 @@ Alle Einstellungen liegen in `config.json` im Datenordner und gelten für beide 
 | `free_max_item_rejections` | 3 | nach N Ablehnungen überspringen, 0 = nie |
 | `free_request_delay` | 1,5 | Sekunden zwischen Anfragen |
 | `free_watch_hours` / `free_watch_claim` | 0 / an | Wächter |
-| `pipeline_claim` / `_reload` / `_achievements` / `_playtime` / `_loop` | an | Auto-Pipeline |
+| `pipeline_loop` | an | Dauerlauf-Schleife: nach dem Cooldown die nächsten Pakete (die übrigen Pipeline-Schritte wurden in 3.4.8 entfernt) |
 
 ## Werkzeuge
 | Schlüssel | Standard | Bedeutung |

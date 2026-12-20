@@ -4,12 +4,20 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
-## [3.4.9] – 2026-12-20
+## [3.5.0] – 2026-12-20
 
 ### Added – Total ETA for all three modes
 - **One finish time for everything:** A new *Total ETA (all modes)* strip at the top of the Overview tells you how long it takes until Free Packages has claimed everything, every achievement is unlocked and every game has reached its target hours. The modes run side by side, so it is not the sum of the three ETAs but the moment the slowest mode is done – the *bottleneck*, named right next to the date.
 - **Parallel on purpose:** claimed games arrive at the measured Free Packages speed, a game with achievements is unlocked first and idled afterwards, Achievements and Playtime keep their own limits and share Steam's 32 places. Your daily rhythm turns the running time into a real date. With nothing running it previews the Free Packages steps you ticked. Hover it for the step-by-step calculation.
-- **Tests:** 13 new tests (`test_total_eta.py`, cases shared with the Flutter program), 554 in total.
+- **Tests:** 13 new tests (`test_total_eta.py`, cases shared with the Flutter program), 561 in total.
+## [3.4.8] – 2026-12-19
+
+### Fixed – "session expired" although you were logged in
+- **No more false "session expired":** after about 30 claims in a few minutes Steam answered the next ones by sending them to its login page – while the login itself was fine (the check said *logged in* every time). The app took that for an expired session, renewed it again and again and finally asked for new cookies. Now it checks the login: logged in, yet sent to the login page = Steam's activation limit, so the normal cooldown starts and the session is left alone.
+
+### Changed – Free Packages only claims packages
+- **No more automatic pipeline:** *Start* in Free Packages now only claims packages – with cooldown and, if switched on, the endless loop that fetches the next packages after the cooldown. The switches *Reload library*, *Unlock achievements* and *Idle playtime* are gone: Achievements and Playtime are started on their own tabs, and Free Packages no longer takes them over. Old settings are switched off automatically.
+- **Tests:** 7 new tests (`test_login_redirect_limit.py`, `test_claim_only.py`), 548 in total.
 
 ## [3.4.7] – 2026-12-19
 

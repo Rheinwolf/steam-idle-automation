@@ -4,12 +4,20 @@
 
 Os dois programas compartilham um mesmo número de versão e saem no mesmo release. Uma versão que não aparece aqui não traz mudanças para este programa.
 
-## [3.4.9] – 2026-12-20
+## [3.5.0] – 2026-12-20
 
 ### Adicionado – Tempo restante total para os três modos
 - **Um só horário de término para tudo:** Uma nova faixa *Tempo restante total (todos os modos)* no topo da visão geral diz quanto tempo falta até o Free Packages resgatar tudo, todas as conquistas serem desbloqueadas e cada jogo atingir suas horas-alvo. Os modos rodam lado a lado, então não é a soma dos três ETAs, e sim o momento em que o modo mais lento termina – o *gargalo*, mostrado ao lado da data.
 - **Calculado em paralelo:** os jogos resgatados chegam na velocidade medida do Free Packages, um jogo com conquistas é desbloqueado primeiro e depois idlado, Conquistas e Tempo de jogo mantêm seus próprios limites e dividem as 32 vagas da Steam. Seu ritmo diário transforma o tempo de execução numa data real. Sem nada rodando, mostra uma prévia das etapas do Free Packages marcadas. Passe o mouse por cima para ver o cálculo passo a passo.
-- **Testes:** 13 testes novos (`test_total_eta.py`, casos compartilhados com o programa Flutter), 554 no total.
+- **Testes:** 13 testes novos (`test_total_eta.py`, casos compartilhados com o programa Flutter), 561 no total.
+## [3.4.8] – 2026-12-19
+
+### Corrigido – “sessão expirada” mesmo com você logado
+- **Chega de falso “sessão expirada”:** depois de uns 30 pacotes em poucos minutos, a Steam passava a mandar os seguintes para a página de login, embora o login estivesse certo (a verificação dizia *logado* toda vez). O app achava que a sessão tinha expirado, renovava de novo e de novo e no fim pedia cookies novos. Agora ele confere o login: logado, mas mandado para a página de login = limite de ativações da Steam, então começa a espera normal e a sessão fica como está.
+
+### Alterado – Free Packages só adiciona pacotes
+- **Chega de pipeline automática:** *Iniciar* em Free Packages agora só adiciona pacotes – com a espera (cooldown) e, se ligado, o loop contínuo que busca os próximos pacotes depois da espera. Os botões *Recarregar biblioteca*, *Desbloquear conquistas* e *Acumular tempo de jogo* saíram: Conquistas e Tempo de jogo são iniciados nas próprias abas, e Free Packages não assume mais esse trabalho. Configurações antigas são desligadas automaticamente.
+- **Testes:** 7 testes novos (`test_login_redirect_limit.py`, `test_claim_only.py`), 548 no total.
 
 ## [3.4.7] – 2026-12-19
 

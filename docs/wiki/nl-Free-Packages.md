@@ -56,6 +56,10 @@ Het programma vraagt Steam wat je al bezit, wat op je verlang- en negeerlijst st
 
 - **De zichtbare top eerst:** met *Store-zoektocht: nieuwste* en de lijst gesorteerd op prestaties pakte de app de nieuwste titels (vaak zonder bekend aantal prestaties, dus ver onderaan) terwijl de top van de lijst niet bewoog. Nu pakt hij pakketten precies in de volgorde van de lijst: de bovenste titel wordt gecontroleerd, toegevoegd en verdwijnt uit *Open*, daarna schuift de volgende op.
 
+**Inlogpagina terwijl ingelogd = activatielimiet (3.4.8):**
+
+- **Geen valse ‘sessie verlopen’ meer:** na zo’n 30 pakketten in een paar minuten stuurde Steam de volgende naar zijn inlogpagina, terwijl de login gewoon in orde was (de controle zei elke keer *ingelogd*). De app zag dat als een verlopen sessie, vernieuwde die steeds opnieuw en vroeg uiteindelijk om nieuwe cookies. Nu controleert hij de login: ingelogd maar toch naar de inlogpagina gestuurd = activatielimiet van Steam, dus start de normale wachttijd en blijft de sessie ongemoeid.
+
 ## Steams limiet
 
 Steam staat ongeveer **30 activaties per 90 minuten** toe (glijdend venster). Het programma telt zelf mee (`free_window_limit` / `free_window_minutes`, instelbaar) en wacht tijdens de pauze (standaard 91 minuten) in plaats van Steam te bestoken.
@@ -66,9 +70,9 @@ Elk antwoord van Steam (alle 84 aankoopresultaatcodes) wordt in gewone taal geto
 
 **Geen internet (3.3.1):** is Steam helemaal niet bereikbaar, dan telt dat niet als weigering. Het programma toont *Geen internet*, wacht tot de verbinding terug is en probeert daarna hetzelfde pakket opnieuw. Een storing veroorzaakt dus nooit een pauze of automatisch overslaan.
 
-## Automatische pijplijn
+## Alleen pakketten toevoegen (sinds 3.4.8)
 
-Na het claimen optioneel: bibliotheek herladen → prestaties ontgrendelen → speeltijd idlen → opnieuw (`pipeline_*`). Alles op de achtergrond.
+*Start* voegt alleen pakketten toe. Met de doorlopende lus (`pipeline_loop`) aan worden na de wachttijd automatisch de volgende pakketten gehaald. Prestaties en Speeltijd start je apart op hun eigen tabbladen; de vroegere automatische keten (bibliotheek herladen → prestaties → speeltijd) is in 3.4.8 verwijderd.
 
 ## Wachter (3.1.2)
 

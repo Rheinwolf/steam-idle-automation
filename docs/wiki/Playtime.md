@@ -45,4 +45,4 @@ The queue contains your whole library – bought games, free licenses, installed
 
 The program learns how fast it really works and when your PC is usually on. The finish time is a real date. Hover the ETA card to see how it was calculated.
 
-**Total ETA (all modes)** (3.4.9): the strip at the top of the Overview (Flutter: the *Total* tile) combines Free Packages, Achievements and Playtime. They run side by side, so the total is the moment the slowest mode – the *bottleneck* – is done, not the sum. Claimed games are unlocked first and idled afterwards; Achievements and Playtime share Steam's 32 places. With nothing running it previews the Free Packages steps you ticked.
+**Total ETA (all modes)** (3.5.0): the strip at the top of the Overview (Flutter: the *Total* tile) combines Free Packages, Achievements and Playtime. They run side by side, so the total is the moment the slowest mode – the *bottleneck* – is done, not the sum. Claimed games are unlocked first and idled afterwards; Achievements and Playtime share Steam's 32 places. With nothing running it previews the Free Packages steps you ticked.

@@ -56,6 +56,10 @@ Il programma chiede a Steam cosa possiedi già, cosa c'è in lista desideri e ig
 
 - **Prima la parte visibile in alto:** con *ricerca Store: più recenti* e la lista ordinata per obiettivi, l’app prendeva i titoli più nuovi (spesso senza numero di obiettivi noto, quindi molto in basso) mentre la cima della lista restava ferma. Ora prende i pacchetti esattamente nell’ordine mostrato: il primo titolo viene controllato, aggiunto ed esce da *Aperti*, poi sale il successivo.
 
+**Pagina di accesso pur essendo connessi = limite di attivazioni (3.4.8):**
+
+- **Basta falsi «sessione scaduta»:** dopo circa 30 pacchetti in pochi minuti Steam rispondeva ai successivi mandandoli alla sua pagina di accesso, anche se l’accesso era valido (il controllo diceva *connesso* ogni volta). L’app lo prendeva per una sessione scaduta, la rinnovava di continuo e alla fine chiedeva nuovi cookie. Ora controlla l’accesso: connesso ma mandato alla pagina di accesso = limite di attivazioni di Steam, parte la normale attesa e la sessione resta com’è.
+
 ## Il limite di Steam
 
 Steam consente circa **30 attivazioni ogni 90 minuti** (finestra mobile). Il programma le conta da sé (`free_window_limit` / `free_window_minutes`, regolabili) e attende durante la pausa (91 minuti predefiniti) invece di bombardare Steam.
@@ -66,9 +70,9 @@ Ogni risposta di Steam (tutti gli 84 codici di risultato d'acquisto) è mostrata
 
 **Nessuna connessione (3.3.1):** se Steam non è raggiungibile, non conta come rifiuto. Il programma mostra *Nessuna connessione*, attende il ritorno della rete e poi riprova lo stesso pacchetto. Un'interruzione non provoca quindi mai una pausa né un salto automatico.
 
-## Pipeline automatica
+## Solo aggiunta di pacchetti (dalla 3.4.8)
 
-Dopo il riscatto, a scelta: ricarica la libreria → sblocca obiettivi → accumula ore → ricomincia (`pipeline_*`). Tutto in background.
+*Avvia* aggiunge solo pacchetti. Con il ciclo continuo (`pipeline_loop`) attivo, i pacchetti successivi vengono presi automaticamente dopo l’attesa. Obiettivi e Tempo di gioco si avviano separatamente nelle loro schede; la vecchia catena automatica (ricarica libreria → obiettivi → tempo di gioco) è stata rimossa nella 3.4.8.
 
 ## Sentinella (3.1.2)
 

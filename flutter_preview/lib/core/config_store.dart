@@ -111,9 +111,9 @@ class AppConfig {
     this.freeSessionId = '',
     this.freeSteamLoginSecure = '',
     this.pipelineClaim = true,
-    this.pipelineReload = true,
-    this.pipelineAchievements = true,
-    this.pipelinePlaytime = true,
+    this.pipelineReload = false,
+    this.pipelineAchievements = false,
+    this.pipelinePlaytime = false,
     this.pipelineLoop = true,
     // Cover Cache & Debug Log
     this.coverCacheMode = 'owned', // 'off' | 'owned' | 'all'
@@ -628,10 +628,11 @@ class ConfigStore {
             freeSaveCookies: raw['free_save_cookies'] == true,
             freeSessionId: (raw['free_sessionid'] ?? '').toString().trim(),
             freeSteamLoginSecure: (raw['free_steam_login_secure'] ?? '').toString().trim(),
-            pipelineClaim: raw['pipeline_claim'] != false,
-            pipelineReload: raw['pipeline_reload'] != false,
-            pipelineAchievements: raw['pipeline_achievements'] != false,
-            pipelinePlaytime: raw['pipeline_playtime'] != false,
+            // Since 3.4.8 Free Packages only claims: old pipeline steps are always claim=on, rest=off.
+            pipelineClaim: true,
+            pipelineReload: false,
+            pipelineAchievements: false,
+            pipelinePlaytime: false,
             pipelineLoop: raw['pipeline_loop'] != false,
             coverCacheMode: ccMode,
             debugLogLevel: (raw['debug_log_level'] ?? 'important').toString(),

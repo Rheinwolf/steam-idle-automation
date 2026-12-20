@@ -4,12 +4,20 @@
 
 Ambos programas comparten un mismo número de versión y se publican juntos. Una versión que falta aquí no contiene cambios en este programa.
 
-## [3.4.9] – 2026-12-20
+## [3.5.0] – 2026-12-20
 
 ### Añadido – Tiempo restante total para los tres modos
 - **Una sola hora de fin para todo:** Un nuevo mosaico *Total (todos los modos)* en las vistas Tiempo de juego, Logros y Free Packages te dice cuánto falta hasta que Free Packages lo haya reclamado todo, todos los logros estén desbloqueados y cada juego haya alcanzado sus horas objetivo. Los modos funcionan a la vez, así que no es la suma de los tres ETA, sino el momento en que termina el modo más lento: el *cuello de botella*, indicado junto a la fecha.
 - **Calculado en paralelo:** los juegos reclamados llegan a la velocidad medida de Free Packages, un juego con logros primero se desbloquea y luego se idlea, Logros y Tiempo de juego mantienen sus propios límites y comparten los 32 puestos de Steam. Tu ritmo diario convierte el tiempo de ejecución en una fecha real. Si no hay nada en marcha, muestra una vista previa de los pasos de Free Packages marcados. Pasa el ratón por encima para ver el cálculo paso a paso.
-- **Pruebas:** 12 pruebas nuevas (`total_eta_test.dart`, los mismos casos que el programa Python), 214 en total.
+- **Pruebas:** 12 pruebas nuevas (`total_eta_test.dart`, los mismos casos que el programa Python), 216 en total.
+## [3.4.8] – 2026-12-19
+
+### Corregido – «sesión caducada» aunque habías iniciado sesión
+- **Se acabó el falso «sesión caducada»:** tras unos 30 paquetes en pocos minutos, Steam respondía a los siguientes enviándolos a su página de inicio de sesión, aunque la sesión estaba bien (la comprobación decía *conectado* cada vez). La app lo tomaba por una sesión caducada, la renovaba una y otra vez y al final pedía cookies nuevas. Ahora comprueba la sesión: conectado pero enviado a la página de inicio = límite de activaciones de Steam, así que empieza la espera normal y la sesión no se toca.
+
+### Cambiado – Free Packages solo añade paquetes
+- **Se acabó la pipeline automática:** *Iniciar* en Free Packages ahora solo añade paquetes, con la espera (cooldown) y, si está activado, el bucle continuo que trae los siguientes paquetes tras la espera. Los interruptores *Recargar biblioteca*, *Desbloquear logros* y *Acumular tiempo de juego* desaparecen: Logros y Tiempo de juego se inician en sus propias pestañas y Free Packages ya no se encarga de ellos. Los ajustes antiguos se desactivan solos.
+- **Pruebas:** 204 en total.
 
 ## [3.4.7] – 2026-12-19
 

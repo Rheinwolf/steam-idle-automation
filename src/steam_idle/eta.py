@@ -583,10 +583,6 @@ def free_learned_rates(settings: Settings, stats: Optional[EtaStats],
     else:
         app_cap = FREE_STEAM_HOURLY_CAP
     prior_rate = min(app_cap, steam_rate) * 0.92
-    if settings.pipeline_playtime:
-        prior_rate = max(8.0, prior_rate * 0.55)
-    elif settings.pipeline_achievements:
-        prior_rate = max(10.0, prior_rate * 0.78)
 
     w_hours = w_claimed = w_proc = w_cap_hours = 0.0
     raw_hours = 0.0
@@ -714,7 +710,7 @@ def estimate_free_eta(
     )
 
 
-# -- total ETA: all three modes together (v3.4.9) ------------------------------
+# -- total ETA: all three modes together (v3.5.0) ------------------------------
 
 # Steam runs at most this many games at once; Playtime and Achievements share it.
 TOTAL_POOL_DEFAULT = 32

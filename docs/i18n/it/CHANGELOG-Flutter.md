@@ -4,12 +4,20 @@
 
 Entrambi i programmi condividono lo stesso numero di versione e vengono pubblicati insieme. Una versione assente qui non contiene modifiche a questo programma.
 
-## [3.4.9] – 2026-12-20
+## [3.5.0] – 2026-12-20
 
 ### Aggiunto – Tempo rimanente totale per tutte e tre le modalità
 - **Un solo orario di fine per tutto:** Un nuovo riquadro *Totale (tutte le modalità)* nelle viste Tempo di gioco, Obiettivi e Free Packages ti dice quanto manca finché Free Packages non ha preso tutto, tutti gli obiettivi sono sbloccati e ogni gioco ha raggiunto le sue ore obiettivo. Le modalità girano in parallelo, quindi non è la somma dei tre ETA ma il momento in cui finisce la modalità più lenta – il *collo di bottiglia*, indicato accanto alla data.
 - **Calcolato in parallelo:** i giochi presi arrivano alla velocità misurata di Free Packages, un gioco con obiettivi viene prima sbloccato e poi idlato, Obiettivi e Tempo di gioco mantengono i propri limiti e condividono i 32 posti di Steam. Il tuo ritmo quotidiano trasforma il tempo di esecuzione in una data reale. Se non gira nulla, mostra un'anteprima dei passi di Free Packages spuntati. Passaci sopra col mouse per il calcolo passo per passo.
-- **Test:** 12 nuovi test (`total_eta_test.dart`, gli stessi casi del programma Python), 214 in totale.
+- **Test:** 12 nuovi test (`total_eta_test.dart`, gli stessi casi del programma Python), 216 in totale.
+## [3.4.8] – 2026-12-19
+
+### Corretto – «sessione scaduta» anche se eri connesso
+- **Basta falsi «sessione scaduta»:** dopo circa 30 pacchetti in pochi minuti Steam rispondeva ai successivi mandandoli alla sua pagina di accesso, anche se l’accesso era valido (il controllo diceva *connesso* ogni volta). L’app lo prendeva per una sessione scaduta, la rinnovava di continuo e alla fine chiedeva nuovi cookie. Ora controlla l’accesso: connesso ma mandato alla pagina di accesso = limite di attivazioni di Steam, parte la normale attesa e la sessione resta com’è.
+
+### Modificato – Free Packages aggiunge solo pacchetti
+- **Niente più pipeline automatica:** *Avvia* in Free Packages ora aggiunge solo pacchetti, con l’attesa (cooldown) e, se attivo, il ciclo continuo che prende i pacchetti successivi dopo l’attesa. Gli interruttori *Ricarica libreria*, *Sblocca obiettivi* e *Accumula tempo di gioco* spariscono: Obiettivi e Tempo di gioco si avviano nelle loro schede e Free Packages non li gestisce più. Le vecchie impostazioni vengono disattivate da sole.
+- **Test:** 204 in totale.
 
 ## [3.4.7] – 2026-12-19
 

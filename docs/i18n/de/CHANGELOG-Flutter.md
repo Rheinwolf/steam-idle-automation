@@ -4,12 +4,20 @@
 
 Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Release. Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
-## [3.4.9] – 2026-12-20
+## [3.5.0] – 2026-12-20
 
 ### Neu – Gesamt-Restzeit für alle drei Modi
 - **Eine Fertig-Zeit für alles:** Eine neue Kachel *Gesamt (alle Modi)* in den Ansichten Spielzeit, Achievements und Free Packages sagt dir, wie lange es dauert, bis Free Packages alles geholt hat, alle Achievements freigeschaltet sind und jedes Spiel seine Ziel-Stunden erreicht hat. Die Modi laufen gleichzeitig, deshalb ist das nicht die Summe der drei ETAs, sondern der Moment, in dem der langsamste Modus fertig ist – der *Engpass*, der direkt neben dem Datum steht.
 - **Bewusst parallel gerechnet:** Geholte Spiele kommen im gemessenen Free-Packages-Tempo an, ein Spiel mit Achievements wird erst freigeschaltet und danach geidlet, Achievements und Playtime behalten ihre eigenen Grenzen und teilen sich Steams 32 Plätze. Dein Tagesrhythmus macht aus der Laufzeit ein echtes Datum. Läuft noch nichts, zeigt es eine Vorschau der angehakten Free-Packages-Schritte. Mit der Maus darüber siehst du die Rechnung Schritt für Schritt.
-- **Tests:** 12 neue Tests (`total_eta_test.dart`, dieselben Testfälle wie das Python-Programm), insgesamt 214.
+- **Tests:** 12 neue Tests (`total_eta_test.dart`, dieselben Testfälle wie das Python-Programm), insgesamt 216.
+## [3.4.8] – 2026-12-19
+
+### Behoben – „Session abgelaufen“, obwohl du eingeloggt warst
+- **Kein falsches „Session abgelaufen“ mehr:** Nach rund 30 Paketen in wenigen Minuten hat Steam die nächsten auf seine Login-Seite umgeleitet – obwohl der Login selbst in Ordnung war (die Prüfung sagte jedes Mal *eingeloggt*). Die App hielt das für eine abgelaufene Session, erneuerte sie immer wieder und verlangte am Ende neue Cookies. Jetzt prüft sie den Login: eingeloggt, aber trotzdem zur Login-Seite geschickt = Steams Aktivierungslimit, also startet der normale Cooldown und die Session bleibt unangetastet.
+
+### Geändert – Free Packages holt nur noch Pakete
+- **Keine Automatik-Pipeline mehr:** *Start* bei Free Packages holt jetzt nur noch Pakete – mit Cooldown und, wenn eingeschaltet, der Dauerlauf-Schleife, die nach dem Cooldown die nächsten Pakete holt. Die Schalter *Bibliothek aktualisieren*, *Achievements freischalten* und *Spielzeit idlen* sind weg: Achievements und Spielzeit startest du in ihren eigenen Tabs, und Free Packages übernimmt sie nicht mehr. Alte Einstellungen werden automatisch ausgeschaltet.
+- **Tests:** insgesamt 204.
 
 ## [3.4.7] – 2026-12-19
 
