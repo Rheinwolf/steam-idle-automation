@@ -224,6 +224,7 @@ O programa fala **MCP** (Model Context Protocol), o padrão aberto que Claude, C
 | 1.1.8 | Downloads nativos para Windows ARM64 nos dois programas (o worker do Steam continua x64) | ✅ |
 | 1.1.9 | Cache de todo o catálogo da Steam (atualizar / recriar) e pasta de cache própria | ✅ |
 | 1.2.0 | O catálogo indexa cada app (demos, DLC, mods …) com dados da loja e janela de estatísticas | ✅ |
+| 1.2.1 | Um registro comum: mudanças compartilhadas escritas uma vez | ✅ |
 
 ## Comunidade
 

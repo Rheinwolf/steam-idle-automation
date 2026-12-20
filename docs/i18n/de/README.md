@@ -229,6 +229,7 @@ Das Programm spricht **MCP** (Model Context Protocol), den offenen Standard, den
 | 1.1.8 | Native Windows-ARM64-Downloads für beide Programme (Steam-Worker bleibt x64) | ✅ |
 | 1.1.9 | Ganzen Steam-Katalog cachen (aktualisieren / neu erstellen) und eigener Cache-Ordner | ✅ |
 | 1.2.0 | Katalog erfasst jede App (Demos, DLC, Mods …) mit Store-Angaben und Statistik-Fenster | ✅ |
+| 1.2.1 | Ein gemeinsames Änderungsprotokoll: gemeinsame Änderungen nur einmal | ✅ |
 
 ## Community
 
