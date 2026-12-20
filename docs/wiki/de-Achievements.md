@@ -32,3 +32,5 @@ Manche Spiele halten Achievements auf ihren Servern. Das Programm liest Steams S
 ## Zahlen vorab
 
 Mit API-Key siehst du *freigeschaltet / gesamt* für jedes Spiel sofort, und Spiele mit 100 % werden automatisch übersprungen. Ohne Key zeigen nur Spiele Zahlen, die Steam schon zwischengespeichert hat.
+
+**Zwei Achievement-Zählungen** (3.5.2): *Ganze Bibliothek* zählt jedes Achievement jedes Spiels, das du besitzt. *Wie das Steam-Profil* lässt Spiele weg, die im Store mit "Steam is learning about this game" markiert sind – die zählt Steam in der Achievement-Vitrine und bei den abgeschlossenen Spielen nicht mit. Jede Zählung ist in den Einstellungen neben *Natürlich freischalten* einzeln an- und abschaltbar. Die erste Prüfung liest eine Store-Seite alle 2 Sekunden und wird dann gemerkt (`profile_features_cache.json`). Spiele ohne Store-Seite lassen sich nicht prüfen und werden mitgezählt.

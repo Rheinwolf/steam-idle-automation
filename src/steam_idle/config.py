@@ -312,6 +312,8 @@ class Settings:
     achievements_delay_max_seconds: float = 0.0  # > delay = random pause between the two (natural unlocking)
     achievements_natural: bool = False       # most common achievements first (worldwide unlock rate)
     achievements_order: str = ACH_ORDER_PROGRESS  # queue & overview ordering for Achievements mode
+    ach_count_library: bool = True           # v3.5.2: show the app's own count (every game in the library)
+    ach_count_steam: bool = True             # v3.5.2: show the count as the Steam profile does it
     playtime_order: str = PT_ORDER_LEAST_LEFT     # queue & overview ordering for Playtime mode
     language: str = ""  # "" = automatic
     test_appid: int = 480
@@ -553,6 +555,8 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     settings.achievements_delay_seconds = max(0.0, float(settings.achievements_delay_seconds))
     settings.achievements_delay_max_seconds = max(0.0, float(settings.achievements_delay_max_seconds))
     settings.achievements_natural = bool(settings.achievements_natural)
+    settings.ach_count_library = bool(settings.ach_count_library)
+    settings.ach_count_steam = bool(settings.ach_count_steam)
     settings.achievements_order = normalize_achievements_order(settings.achievements_order)
     settings.playtime_order = normalize_playtime_order(settings.playtime_order)
     settings.free_batch_size = max(0, min(int(settings.free_batch_size), 50))

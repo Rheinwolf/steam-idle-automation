@@ -4,6 +4,13 @@
 
 Les deux programmes partagent un même numéro de version et sont publiés ensemble. Une version absente ici ne contient aucune modification de ce programme.
 
+## [3.5.2] – 2026-12-20
+
+### Ajouté – Comptage des succès comme le profil Steam
+- **Deux comptages, chacun activable ou désactivable :** *Toute la bibliothèque* additionne chaque succès de chaque jeu que vous possédez (comme avant). *Comme le profil Steam* exclut les jeux dont la page du magasin indique « Steam is learning about this game » – Steam ne les compte pas dans les chiffres de succès et de jeux terminés du profil, c'est pourquoi le profil en affichait moins. Les deux interrupteurs se trouvent dans les Paramètres à côté de *Déblocage naturel* ; *Pourquoi deux chiffres ?* l'explique en détail.
+- **Comment l'application le détermine :** plus de 100 succès ou des cartes à échanger Steam comptent toujours ; sinon la page du magasin est lue une fois (une page toutes les 2 secondes, pour que Steam ne bloque jamais) et mémorisée dans `profile_features_cache.json` (partagé par les deux programmes).
+- **Tests :** 4 nouveaux tests (`profile_features_test.dart`), 222 au total.
+
 ## [3.5.0] – 2026-12-20
 
 ### Ajouté – Temps restant total pour les trois modes

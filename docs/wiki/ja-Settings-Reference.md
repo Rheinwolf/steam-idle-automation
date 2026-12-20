@@ -47,6 +47,8 @@
 | `achievements_max` | 0 | 1 ゲームあたり最大、0 = すべて |
 | `achievements_delay_seconds` / `achievements_delay_max_seconds` | 0 / 0 | 実績間の休止 |
 | `achievements_natural` | オフ | よくあるものから |
+| `ach_count_library` | オン | ライブラリの全実績を数える |
+| `ach_count_steam` | オン | Steam プロフィールと同じく数える (3.5.2) |
 | `achievements_order` | `progress` | 順序 |
 
 ## Free Packages

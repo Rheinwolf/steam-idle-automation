@@ -28,6 +28,7 @@ import 'core/remote_server.dart';
 import 'core/remote_tls.dart';
 import 'core/run_control.dart';
 import 'core/price_target.dart';
+import 'core/profile_features.dart';
 import 'core/refund_guard.dart';
 import 'core/collections_tidy.dart';
 import 'core/savegames.dart';
@@ -48,7 +49,7 @@ import 'remote_qr.dart';
 import 'theme.dart';
 
 /// The one place for the app version (window, sidebar, debug log).
-const String kAppVersion = '3.5.0';
+const String kAppVersion = '3.5.2';
 
 void main(List<String> args) {
   Autostart.launchArgs = args;
@@ -236,6 +237,13 @@ class _PreviewShellState extends State<PreviewShell>
   final TextEditingController _achDelayCtrl = TextEditingController(text: '1.0');
   final TextEditingController _achDelayMaxCtrl = TextEditingController(text: '0');
   bool _achNatural = false;
+  // v3.5.2: two achievement counts (library / Steam profile), each can be hidden
+  bool _achCountLibrary = true;
+  bool _achCountSteam = true;
+  ProfileFeaturesCache? _profileCache;
+  Map<int, String> _profileStatuses = {};
+  PfScanProgress? _profileScan;
+  bool _profileScanRunning = false;
   final TextEditingController _excludedCtrl = TextEditingController();
   final TextEditingController _steamPathCtrl = TextEditingController();
   final TextEditingController _testAppIdCtrl = TextEditingController(text: '480');
@@ -4071,6 +4079,8 @@ class _PreviewShellState extends State<PreviewShell>
           _achDelayCtrl.text = userState.config.achievementsDelaySeconds.toStringAsFixed(1);
           _achDelayMaxCtrl.text = userState.config.achievementsDelayMaxSeconds.toStringAsFixed(1);
           _achNatural = userState.config.achievementsNatural;
+          _achCountLibrary = userState.config.achCountLibrary;
+          _achCountSteam = userState.config.achCountSteam;
           _excludedCtrl.text = (userState.config.excluded.toList()..sort()).join(', ');
           _freeBatchCtrl.text = '${userState.config.freeBatchSize}';
           _freeCooldownCtrl.text = '${userState.config.freeCooldownMinutes}';
@@ -4125,9 +4135,12 @@ class _PreviewShellState extends State<PreviewShell>
                 if (mounted) {
                   setState(() => _loadingAchStats = false);
                   _addLog(tr('🏆 Echte Achievement-Zahlen für {0} Spiele geladen.', [_achLoadedCount]));
+                  unawaited(_startProfileScan());
                 }
               }),
             );
+          } else {
+            unawaited(_startProfileScan());
           }
         }
       } else {
@@ -6690,13 +6703,18 @@ class _PreviewShellState extends State<PreviewShell>
               runSpacing: 8,
               crossAxisAlignment: WrapCrossAlignment.center,
               children: [
-                _miniKpi(
-                  p,
-                  tr('Freigeschaltet'),
-                  '$unlocked / $knownTotal',
-                  _loadingAchStats ? tr('Lade {0}/{1}…', [_achLoadedCount, _achTotalToLoad]) : tr('Echte Steam-Daten'),
-                  p.accentSecondary,
-                ),
+                if (_achCountLibrary)
+                  Tooltip(
+                    message: tr('Ganze Bibliothek: jedes Achievement jedes Spiels, das du besitzt.'),
+                    child: _miniKpi(
+                      p,
+                      tr('Freigeschaltet (Bibliothek)'),
+                      '$unlocked / $knownTotal',
+                      _loadingAchStats ? tr('Lade {0}/{1}…', [_achLoadedCount, _achTotalToLoad]) : tr('Echte Steam-Daten'),
+                      p.accentSecondary,
+                    ),
+                  ),
+                if (_achCountSteam) _steamProfileKpi(p),
                 _miniKpi(
                   p,
                   p.playfulBadges ? 'Hunter-Level' : tr('Offene Spiele'),
@@ -7694,6 +7712,89 @@ class _PreviewShellState extends State<PreviewShell>
     );
   }
 
+  // -- v3.5.2: achievement counts like the Steam profile ---------------------------
+  String _fmtNum(int v) {
+    final sep = L10n.language == 'de' ? '.' : ',';
+    final s = '$v';
+    final b = StringBuffer();
+    for (var i = 0; i < s.length; i++) {
+      if (i > 0 && (s.length - i) % 3 == 0) b.write(sep);
+      b.write(s[i]);
+    }
+    return b.toString();
+  }
+
+  Widget _steamProfileKpi(AppPalette p) {
+    final c = pfSteamCounts(_games.map((g) => (g.appid, g.achUnlocked, g.achTotal)), _profileStatuses);
+    final scan = _profileScan;
+    final sub = (scan != null && scan.running && scan.total > 0)
+        ? tr('prüfe {0} / {1} Spiele …', [_fmtNum(scan.checked), _fmtNum(scan.total)])
+        : tr('{0} perfekt · {1} zählen nicht', [_fmtNum(c.perfect), _fmtNum(c.limited)]);
+    return Tooltip(
+      message: tr('Wie das Steam-Profil: Spiele mit „Steam is learning about this game“ zählt Steam nicht mit.'),
+      child: InkWell(
+        onTap: _explainAchCounts,
+        child: _miniKpi(p, tr('Steam-Profil'), '${_fmtNum(c.unlocked)} / ${_fmtNum(c.total)}', sub, p.accent),
+      ),
+    );
+  }
+
+  Future<void> _startProfileScan() async {
+    if (!_achCountSteam || _profileScanRunning || _games.isEmpty) return;
+    final dir = _userConfig.dataDirPath.isNotEmpty ? _userConfig.dataDirPath : ConfigStore.activeDataDir();
+    final cache = _profileCache ??= ProfileFeaturesCache.load('$dir${Platform.pathSeparator}$kPfCacheFile');
+    final totals = <int, int?>{for (final g in _games) if (g.achTotal > 0) g.appid: g.achTotal};
+    if (totals.isEmpty) return;
+    _profileScanRunning = true;
+    if (mounted) setState(() => _profileStatuses = cache.statuses());
+    final (todo, _) = pfPlan(totals, cache);
+    if (todo.isNotEmpty) {
+      _addLog(tr('Steam-Profil-Zählung: prüfe {0} Spiele im Steam-Store (einmalig, danach gemerkt) …', [todo.length]));
+    }
+    var last = DateTime.fromMillisecondsSinceEpoch(0);
+    try {
+      final prog = await pfScan(totals, cache,
+          shouldStop: () => _disposed || !_achCountSteam,
+          onProgress: (pr) {
+            final now = DateTime.now();
+            if (pr.running && now.difference(last).inSeconds < 3) return;
+            last = now;
+            if (!mounted) return;
+            setState(() {
+              _profileScan = PfScanProgress(checked: pr.checked, total: pr.total, running: pr.running);
+              _profileStatuses = cache.statuses();
+            });
+          });
+      if (!mounted) return;
+      final statuses = cache.statuses();
+      final limited = totals.keys.where((a) => statuses[a] == kPfLimited).length;
+      setState(() {
+        _profileScan = prog;
+        _profileStatuses = statuses;
+      });
+      if (todo.isNotEmpty) {
+        _addLog(tr('Steam-Profil-Zählung: fertig – {0} von {1} Spielen mit Achievements zählt Steam nicht („Steam is learning about this game“).',
+            [limited, totals.length]));
+      }
+    } finally {
+      _profileScanRunning = false;
+    }
+  }
+
+  void _explainAchCounts() {
+    showDialog<void>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(tr('Warum zeigt Steam weniger Achievements?')),
+        content: SizedBox(
+          width: 640,
+          child: SingleChildScrollView(child: Text(tr(kAchCountExplainDe))),
+        ),
+        actions: [TextButton(onPressed: () => Navigator.of(ctx).pop(), child: Text(tr('OK')))],
+      ),
+    );
+  }
+
   Future<void> _saveAllSettings() async {
     final targetH = double.tryParse(_targetHoursCtrl.text.replaceAll(',', '.')) ?? 100.0;
     final maxH = double.tryParse(_maxHoursCtrl.text.replaceAll(',', '.')) ?? 12.0;
@@ -7743,6 +7844,8 @@ class _PreviewShellState extends State<PreviewShell>
       'achievements_delay_seconds': achDelay < 0 ? 0.0 : achDelay,
       'achievements_delay_max_seconds': math.max(0.0, double.tryParse(_achDelayMaxCtrl.text.replaceAll(',', '.')) ?? 0.0),
       'achievements_natural': _achNatural,
+      'ach_count_library': _achCountLibrary,
+      'ach_count_steam': _achCountSteam,
       'achievements_order': _achOrder,
       'playtime_order': _ptOrder,
       'free_include_games': _freeIncludeGames,
@@ -9039,6 +9142,16 @@ class _PreviewShellState extends State<PreviewShell>
                   ),
                 ),
                 _miniToggleChip(p, tr('Natürlich freischalten (häufigste zuerst)'), _achNatural, (v) => setState(() => _achNatural = v)),
+                _miniToggleChip(p, tr('Achievements zählen: ganze Bibliothek'), _achCountLibrary,
+                    (v) => setState(() => _achCountLibrary = v)),
+                _miniToggleChip(p, tr('Achievements zählen: wie das Steam-Profil'), _achCountSteam, (v) {
+                  setState(() => _achCountSteam = v);
+                  if (v) unawaited(_startProfileScan());
+                }),
+                TextButton(
+                  onPressed: _explainAchCounts,
+                  child: Text(tr('Warum zwei Zahlen?'), style: TextStyle(color: p.accent, fontSize: 12)),
+                ),
                 _miniToggleChip(p, tr('Steam-Reste automatisch bereinigen'), _cleanupSteamLeftovers, (v) => setState(() => _cleanupSteamLeftovers = v)),
               ],
             ),

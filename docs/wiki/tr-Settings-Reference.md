@@ -47,6 +47,8 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `achievements_max` | 0 | oyun başına en fazla, 0 = hepsi |
 | `achievements_delay_seconds` / `achievements_delay_max_seconds` | 0 / 0 | başarımlar arası duraklama |
 | `achievements_natural` | kapalı | önce yaygın olanlar |
+| `ach_count_library` | açık | kütüphanedeki tüm başarımları say |
+| `ach_count_steam` | açık | Steam profili gibi say (3.5.2) |
 | `achievements_order` | `progress` | sıra |
 
 ## Free Packages

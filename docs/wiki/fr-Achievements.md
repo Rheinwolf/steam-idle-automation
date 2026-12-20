@@ -32,3 +32,5 @@ Certains jeux gardent les succès sur leurs serveurs. Le programme lit le schém
 ## Compteurs à l'avance
 
 Avec une clé API vous voyez *débloqués / total* pour chaque jeu immédiatement, et les jeux à 100 % sont ignorés automatiquement. Sans clé, seuls les jeux déjà en cache Steam affichent des compteurs.
+
+**Deux comptages de succès** (3.5.2) : *Toute la bibliothèque* compte chaque succès de chaque jeu possédé. *Comme le profil Steam* exclut les jeux marqués « Steam is learning about this game » dans le magasin – Steam ne les compte pas dans la vitrine de succès ni dans les jeux terminés. Chaque comptage s'active ou se désactive dans les Paramètres à côté de *Déblocage naturel*. La première vérification lit une page du magasin toutes les 2 secondes, puis est mémorisée (`profile_features_cache.json`). Les jeux sans page de magasin ne peuvent pas être vérifiés et sont comptés.

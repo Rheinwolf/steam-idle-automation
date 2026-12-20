@@ -32,3 +32,5 @@ Alcuni giochi tengono gli obiettivi sui propri server. Il programma legge lo sch
 ## Conteggi in anticipo
 
 Con una chiave API vedi *sbloccati / totali* per ogni gioco subito, e i giochi al 100 % vengono saltati in automatico. Senza chiave, mostrano i conteggi solo i giochi già in cache di Steam.
+
+**Due conteggi degli obiettivi** (3.5.2): *Intera libreria* conta ogni obiettivo di ogni gioco posseduto. *Come il profilo Steam* esclude i giochi segnati "Steam is learning about this game" nel negozio: Steam non li conta nella vetrina degli obiettivi né nei giochi completati. Ogni conteggio si attiva o disattiva nelle Impostazioni accanto a *Sblocco naturale*. Il primo controllo legge una pagina del negozio ogni 2 secondi e viene poi memorizzato (`profile_features_cache.json`). I giochi senza pagina del negozio non si possono controllare e vengono contati.

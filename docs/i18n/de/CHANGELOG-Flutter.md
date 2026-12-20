@@ -4,6 +4,13 @@
 
 Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Release. Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [3.5.2] – 2026-12-20
+
+### Neu – Achievement-Zählung wie das Steam-Profil
+- **Zwei Zählungen, jede einzeln an- und abschaltbar:** *Ganze Bibliothek* zählt jedes Achievement jedes Spiels, das du besitzt (wie bisher). *Wie das Steam-Profil* lässt die Spiele weg, auf deren Store-Seite "Steam is learning about this game" steht – Steam zählt sie in den Achievement- und Abgeschlossen-Zahlen des Profils nicht mit, deshalb zeigte das Profil weniger. Beide Schalter stehen in den Einstellungen neben *Natürlich freischalten*; *Warum zwei Zahlen?* erklärt es ausführlich.
+- **So findet die App es heraus:** Mehr als 100 Achievements oder Steam-Sammelkarten zählen immer; sonst wird die Store-Seite einmal gelesen (eine Seite alle 2 Sekunden, damit Steam nicht blockt) und in `profile_features_cache.json` gemerkt (von beiden Programmen gemeinsam genutzt).
+- **Tests:** 4 neue Tests (`profile_features_test.dart`), insgesamt 222.
+
 ## [3.5.0] – 2026-12-20
 
 ### Neu – Gesamt-Restzeit für alle drei Modi

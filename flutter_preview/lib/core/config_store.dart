@@ -52,6 +52,8 @@ class AppConfig {
     this.achievementsDelayMaxSeconds = 0.0,
     this.achievementsNatural = false,
     this.achievementsOrder = 'progress',
+    this.achCountLibrary = true,
+    this.achCountSteam = true,
     this.playtimeOrder = 'least_left',
     // Free Packages Discovery & Pipeline
     this.freeIncludeGames = true,
@@ -188,6 +190,12 @@ class AppConfig {
   /// Most common achievements first (worldwide unlock rate), like a real player (#12).
   final bool achievementsNatural;
   final String achievementsOrder;
+
+  /// v3.5.2: show the app's own achievement count (every game in the library).
+  final bool achCountLibrary;
+
+  /// v3.5.2: show the count as the Steam profile does it ("learning about this game" left out).
+  final bool achCountSteam;
 
   /// Playtime queue + table order: least_left | most_left | name_asc | name_desc | random.
   final String playtimeOrder;
@@ -565,6 +573,8 @@ class ConfigStore {
                 _toDouble(raw['achievements_delay_max_seconds'], 0.0).clamp(0.0, 86400.0),
             achievementsNatural: raw['achievements_natural'] == true,
             achievementsOrder: (raw['achievements_order'] ?? 'progress').toString(),
+            achCountLibrary: raw['ach_count_library'] != false,
+            achCountSteam: raw['ach_count_steam'] != false,
             playtimeOrder: (raw['playtime_order'] ?? 'least_left').toString(),
             freeIncludeGames: raw['free_include_games'] != false,
             freeIncludeDemos: raw['free_include_demos'] == true,

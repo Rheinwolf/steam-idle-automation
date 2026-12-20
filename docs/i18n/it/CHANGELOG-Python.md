@@ -4,6 +4,13 @@
 
 Entrambi i programmi condividono lo stesso numero di versione e vengono pubblicati insieme. Una versione assente qui non contiene modifiche a questo programma.
 
+## [3.5.2] – 2026-12-20
+
+### Aggiunto – Conteggio degli obiettivi come il profilo Steam
+- **Due conteggi, ognuno attivabile o disattivabile:** *Intera libreria* somma ogni obiettivo di ogni gioco che possiedi (come prima). *Come il profilo Steam* esclude i giochi la cui pagina del negozio riporta "Steam is learning about this game": Steam non li conta nei numeri di obiettivi e giochi completati del profilo, ecco perché il profilo ne mostrava meno. Entrambi gli interruttori sono nelle Impostazioni accanto a *Sblocco naturale*; *Perché due numeri?* lo spiega nel dettaglio.
+- **Come lo scopre l'app:** più di 100 obiettivi o le carte collezionabili di Steam contano sempre; altrimenti la pagina del negozio viene letta una volta (una pagina ogni 2 secondi, così Steam non blocca mai) e memorizzata in `profile_features_cache.json` (condiviso da entrambi i programmi).
+- **Test:** 9 nuovi test (`test_profile_features.py`), 573 in totale.
+
 ## [3.5.0] – 2026-12-20
 
 ### Aggiunto – Tempo rimanente totale per tutte e tre le modalità
