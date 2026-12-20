@@ -218,7 +218,7 @@ Il programma parla **MCP** (Model Context Protocol), lo standard aperto che capi
 | 3.5.5 | Continua a funzionare accanto all'orologio (icona con panoramica), ricorda la finestra | ✅ |
 | 3.5.6 | Controllo del profilo Steam spiegato nelle impostazioni e riavviabile; numero del profilo corretto | ✅ |
 | 3.5.7 | Roadmap di nuovo completa, ogni rilascio diventa un deployment GitHub | ✅ |
-| 3.5.8 | Ogni rilascio riceve anche il suo pacchetto; vecchi rilasci registrati come deployment | ✅ |
+| 3.5.9 | Ogni rilascio riceve anche il suo pacchetto; vecchi rilasci registrati come deployment | ✅ |
 
 ## Comunità
 

@@ -218,7 +218,7 @@ Het programma spreekt **MCP** (Model Context Protocol), de open standaard die Cl
 | 3.5.5 | Blijft naast de klok draaien (systeemvakpictogram met overzicht), onthoudt het venster | ✅ |
 | 3.5.6 | Steam-profielcontrole uitgelegd in de instellingen en opnieuw te starten; profielgetal gecorrigeerd | ✅ |
 | 3.5.7 | Roadmap weer volledig, elke release wordt een GitHub-deployment | ✅ |
-| 3.5.8 | Elke release krijgt ook zijn package; oude releases vastgelegd als deployments | ✅ |
+| 3.5.9 | Elke release krijgt ook zijn package; oude releases vastgelegd als deployments | ✅ |
 
 ## Community
 

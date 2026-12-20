@@ -4,7 +4,7 @@
 
 Ambos programas comparten un mismo número de versión y se publican juntos. Una versión que falta aquí no contiene cambios en este programa.
 
-## [3.5.8] – 2026-12-20
+## [3.5.9] – 2026-12-20
 
 ### Añadido – Cada versión tiene un paquete
 - **Paquetes para cada versión:** el flujo *Record a deployment* ahora también comprueba que la versión tenga su paquete en ghcr.io. Si falta, lo construye una vez desde la etiqueta de esa versión y lo publica. Solo faltaba el de 0.1.1; todas las demás versiones ya tenían uno.

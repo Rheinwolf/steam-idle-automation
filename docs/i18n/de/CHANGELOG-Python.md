@@ -4,7 +4,7 @@
 
 Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Release. Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
-## [3.5.8] – 2026-12-20
+## [3.5.9] – 2026-12-20
 
 ### Neu – Jedes Release hat ein Package
 - **Packages für jedes Release:** der Workflow *Record a deployment* prüft jetzt auch, ob die Version ihr Package auf ghcr.io hat. Fehlt es, baut er es einmal aus dem Tag dieser Version und veröffentlicht es. Gefehlt hat nur 0.1.1, alle anderen Releases hatten schon eins.

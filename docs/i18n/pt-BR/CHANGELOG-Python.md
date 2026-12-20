@@ -4,7 +4,7 @@
 
 Os dois programas compartilham um mesmo número de versão e saem no mesmo release. Uma versão que não aparece aqui não traz mudanças para este programa.
 
-## [3.5.8] – 2026-12-20
+## [3.5.9] – 2026-12-20
 
 ### Adicionado – Cada versão tem um pacote
 - **Pacotes para cada versão:** o workflow *Record a deployment* agora também verifica se a versão tem seu pacote no ghcr.io. Se faltar, ele o constrói uma vez a partir da tag dessa versão e o publica. Só faltava o da 0.1.1; todas as outras versões já tinham um.

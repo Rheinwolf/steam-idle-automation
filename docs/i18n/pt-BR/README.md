@@ -218,7 +218,7 @@ O programa fala **MCP** (Model Context Protocol), o padrão aberto que Claude, C
 | 3.5.5 | Continua rodando ao lado do relógio (ícone com visão geral), lembra a janela | ✅ |
 | 3.5.6 | Verificação do perfil Steam explicada nas configurações e reiniciável; número do perfil corrigido | ✅ |
 | 3.5.7 | Roadmap completo de novo, cada versão vira um deployment no GitHub | ✅ |
-| 3.5.8 | Cada versão também ganha seu pacote; versões antigas registradas como deployments | ✅ |
+| 3.5.9 | Cada versão também ganha seu pacote; versões antigas registradas como deployments | ✅ |
 
 ## Comunidade
 
