@@ -16,6 +16,7 @@ from __future__ import annotations
 import argparse
 import os
 import shutil
+import stat
 import subprocess
 import tempfile
 from pathlib import Path
@@ -56,7 +57,9 @@ def flutter_app(version: str, app: Path, worker: Path, out_dir: Path) -> Path:
     if not macos.is_dir():
         raise SystemExit(f"not an app bundle: {app}")
     shutil.copy2(worker, macos / "steam_worker")
-    os.chmod(macos / "steam_worker", 0o755)
+    target = macos / "steam_worker"
+    # copy2 keeps the build's mode; only make sure the owner may run it.
+    target.chmod(target.stat().st_mode | stat.S_IXUSR)
     run("codesign", "--force", "--deep", "--sign", "-", str(app))
     run("codesign", "--verify", "--deep", "--strict", str(app))
     name = f"SteamIdleAutomation-v{version}-Flutter-Dart-macos-arm64-Portable"
