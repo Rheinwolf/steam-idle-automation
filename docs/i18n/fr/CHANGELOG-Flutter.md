@@ -9,7 +9,8 @@ Les deux programmes partagent un même numéro de version et sont publiés ensem
 ### Ajouté – Vérification du profil Steam : expliquée dans les paramètres + recommencer
 - **Les paramètres montrent la vérification :** sous *Comme le profil Steam*, une ligne en direct indique où elle en est (p. ex. *1 514 jeux sur 2 600 vérifiés – en cours, environ 45 min au plus*; une fois finie : combien comptent, combien Steam exclut, combien n'ont pas de page de magasin), avec une explication simple de pourquoi le nombre commence par une estimation et devient exact jeu après jeu.
 - **Recommencer la vérification …** (demande d'abord) supprime entièrement `profile_features_cache.json`, sauvegarde comprise, et vérifie de nouveau tous les jeux – utile si le nombre semble faux ou si la vérification s'est arrêtée sur des erreurs. Une vérification en cours s'arrête et ne peut pas réécrire l'ancien fichier.
-- **Tests :** +2 (`profile_features_test.dart`)
+- **Corrigé – nombre du profil Steam trop élevé :** les raccourcis « plus de 100 succès » et « cartes à échanger Steam » valaient « compte pour le profil » – faux pour les anciens jeux (« 18+ » : 5 000 succès, « Deuterium Wars » : cartes, tous deux exclus par Steam). La page du magasin de chaque jeu est maintenant lue ; les anciens caches oublient une fois leurs réponses « compte » et les revérifient.
+- **Tests :** +2, 2 updated (`profile_features_test.dart`)
 
 ## [3.5.5] – 2026-12-20
 

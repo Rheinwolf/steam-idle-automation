@@ -9,7 +9,8 @@ Ambos programas comparten un mismo número de versión y se publican juntos. Una
 ### Añadido – Comprobación del perfil de Steam: explicada en los ajustes + empezar de nuevo
 - **Los ajustes muestran la comprobación:** bajo *Como el perfil de Steam*, una línea en vivo indica cuánto lleva (p. ej. *1.514 de 2.600 juegos comprobados – en marcha, como mucho unos 45 min*; al terminar: cuántos cuentan, cuántos deja fuera Steam y cuántos no tienen página en la tienda), con una explicación sencilla de por qué el número empieza como estimación y se vuelve exacto juego a juego.
 - **Empezar la comprobación de nuevo …** (pregunta antes) borra por completo `profile_features_cache.json`, con su copia de seguridad, y vuelve a comprobar todos los juegos – para cuando el número parece incorrecto o la comprobación se detuvo con errores. Una comprobación aún en marcha se detiene y no puede volver a escribir el archivo antiguo.
-- **Pruebas:** +6 (`tests/test_profile_features.py`)
+- **Corregido – número del perfil de Steam demasiado alto:** los atajos «más de 100 logros» y «cromos de Steam» se tomaban como «cuenta para el perfil», algo falso en juegos antiguos («18+»: 5.000 logros, «Deuterium Wars»: cromos, ambos excluidos por Steam). Ahora se lee la página de la tienda de cada juego; las cachés antiguas olvidan una vez sus respuestas «cuenta» y las vuelven a comprobar.
+- **Pruebas:** +8 (`tests/test_profile_features.py`)
 
 ## [3.5.5] – 2026-12-20
 

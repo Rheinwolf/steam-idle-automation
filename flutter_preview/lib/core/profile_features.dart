@@ -12,16 +12,17 @@ import 'safe_store.dart';
 /// Limited"); Steam's tooltip: "does not contribute to global Achievement or game
 /// collector counts". Steam has no API field for it, so, cheapest first:
 ///
-/// 1. more than 100 achievements -> counts (limited games may not have more),
-/// 2. `IStoreBrowseService/GetItems`: trading cards (category 29) -> counts,
-///    not on the store -> unknown,
-/// 3. otherwise the store page is read (one every 2 seconds).
+/// 1. `IStoreBrowseService/GetItems`: not on the store -> unknown,
+/// 2. every other store page is read (one every 2 seconds).
+///
+/// v3.5.6: the v3.5.2 shortcuts (>100 achievements or trading cards -> counts) were wrong:
+/// "18+" has 5,000 achievements and "Deuterium Wars" has cards, both are limited.
 ///
 /// Cached in `profile_features_cache.json`: counts 60 days, limited 7, unknown 14.
 
 /// German explanation shown behind "Warum zwei Zahlen?" (English in l10n_en.dart).
 const String kAchCountExplainDe =
-    'Keine der beiden Zahlen ist falsch – sie zählen verschiedene Dinge.\n\nGANZE BIBLIOTHEK\nDie App fragt Steam bei jedem Spiel, das du besitzt: Wie viele Achievements gibt es, wie viele hast du? Das wird alles addiert. Jedes Achievement zählt, aus jedem Spiel.\n\nWIE DAS STEAM-PROFIL\nDein Profil (Achievement-Vitrine, Achievement-Sammler, abgeschlossene Spiele) ist strenger. Spiele, auf deren Store-Seite „Steam is learning about this game“ steht (früher „Profile Features Limited“), werden weggelassen. Steams eigener Hinweis dazu: „does not contribute to global Achievement or game collector counts“ – zählt nicht zu den Achievement- und Sammler-Zahlen. Steam hebt die Sperre automatisch auf, sobald ein Spiel genug Verkäufe und echte Spieler hat. Billigspiele mit vielen Achievements fallen deshalb oft raus.\n\nSO FINDET DIE APP ES HERAUS\n1. Mehr als 100 Achievements: zählt (gesperrte Spiele dürfen nicht mehr haben).\n2. Steam-Sammelkarten: zählt (Karten gibt es nur mit vollen Profil-Funktionen).\n3. Sonst liest die App die Store-Seite, eine Seite alle 2 Sekunden, damit Steam nicht blockt.\nDie Antworten stehen in profile_features_cache.json: „zählt“ 60 Tage, „zählt nicht“ 7 Tage, „keine Store-Seite“ 14 Tage. Unter Einstellungen siehst du, wie weit die Prüfung ist, und kannst sie neu starten.\n\nWARUM ES TROTZDEM LEICHT ABWEICHEN KANN\n• Spiele ohne Store-Seite (entfernt, in Deutschland gesperrt) lassen sich nicht prüfen. Die App zählt sie mit.\n• Steam speichert die Profil-Zahl und aktualisiert sie verzögert. Ein neues Achievement löst oft eine Neuzählung aus.\n• Steam zählt alle Spiele deines Kontos, auch die, die die App überspringt (Ausschlussliste, Filter). Diese Zahl tut das auch.\n\nFun Fact: Valve hat die Sperre 2019 eingeführt – wegen Spielen, die nur gebaut wurden, um tausende Achievements zu verteilen.';
+    'Keine der beiden Zahlen ist falsch – sie zählen verschiedene Dinge.\n\nGANZE BIBLIOTHEK\nDie App fragt Steam bei jedem Spiel, das du besitzt: Wie viele Achievements gibt es, wie viele hast du? Das wird alles addiert. Jedes Achievement zählt, aus jedem Spiel.\n\nWIE DAS STEAM-PROFIL\nDein Profil (Achievement-Vitrine, Achievement-Sammler, abgeschlossene Spiele) ist strenger. Spiele, auf deren Store-Seite „Steam is learning about this game“ steht (früher „Profile Features Limited“), werden weggelassen. Steams eigener Hinweis dazu: „does not contribute to global Achievement or game collector counts“ – zählt nicht zu den Achievement- und Sammler-Zahlen. Steam hebt die Sperre automatisch auf, sobald ein Spiel genug Verkäufe und echte Spieler hat. Billigspiele mit vielen Achievements fallen deshalb oft raus.\n\nSO FINDET DIE APP ES HERAUS\nDie App liest die Store-Seite jedes Spiels, eine Seite alle 2 Sekunden, damit Steam nicht blockt. Abkürzungen gibt es nicht: Ältere Spiele behalten ihre tausenden Achievements und ihre Sammelkarten und können trotzdem gesperrt sein („18+“ hat 5.000 Achievements, „Deuterium Wars“ hat Karten – beide zählen nicht).\nDie Antworten stehen in profile_features_cache.json: „zählt“ 60 Tage, „zählt nicht“ 7 Tage, „keine Store-Seite“ 14 Tage. Unter Einstellungen siehst du, wie weit die Prüfung ist, und kannst sie neu starten.\n\nWARUM ES TROTZDEM LEICHT ABWEICHEN KANN\n• Spiele ohne Store-Seite (entfernt, in Deutschland gesperrt) lassen sich nicht prüfen. Die App zählt sie mit.\n• Steam speichert die Profil-Zahl und aktualisiert sie verzögert. Ein neues Achievement löst oft eine Neuzählung aus.\n• Steam zählt alle Spiele deines Kontos, auch die, die die App überspringt (Ausschlussliste, Filter). Diese Zahl tut das auch.\n\nFun Fact: Valve hat die Sperre 2019 eingeführt – wegen Spielen, die nur gebaut wurden, um tausende Achievements zu verteilen.';
 
 /// v3.5.6: what the check does, shown under the switches in the settings (English in l10n_en.dart).
 const String kPfScanHintDe =
@@ -40,8 +41,9 @@ const Map<String, int> kPfTtlSeconds = {
   kPfLimited: 7 * 24 * 3600,
   kPfUnknown: 14 * 24 * 3600,
 };
-const int kPfLimitedMaxAchievements = 100;
-const int kPfCardsCategory = 29;
+/// v3.5.6: "counts" answers of version 1 may come from the wrong shortcuts
+/// (>100 achievements, trading cards) and are forgotten once.
+const int kPfCacheVersion = 2;
 const Duration kPfPageDelay = Duration(seconds: 2);
 const Duration kPfThrottlePause = Duration(seconds: 60);
 const String kPfCacheFile = 'profile_features_cache.json';
@@ -71,11 +73,16 @@ class ProfileFeaturesCache {
       if (f.existsSync()) {
         final raw = jsonDecode(f.readAsStringSync());
         final apps = raw is Map && raw['apps'] is Map ? raw['apps'] as Map : const {};
+        final version = raw is Map && raw['version'] is num ? (raw['version'] as num).toInt() : 1;
         apps.forEach((k, v) {
           final id = int.tryParse('$k');
           if (id == null || v is! Map) return;
           final status = '${v['status'] ?? ''}';
           if (!kPfTtlSeconds.containsKey(status)) return;
+          if (version < kPfCacheVersion && status == kPfFull) {
+            c._dirty = true; // maybe guessed from >100 achievements or cards: ask again
+            return;
+          }
           final at = v['checked_at'] is num ? (v['checked_at'] as num).toInt() : 0;
           c._items[id] = _PfEntry(status, at);
         });
@@ -111,6 +118,7 @@ class ProfileFeaturesCache {
     try {
       final keys = _items.keys.toList()..sort();
       SafeStore.atomicWriteTextSync(p, readableJson({
+        'version': kPfCacheVersion,
         'apps': {
           for (final k in keys) '$k': {'status': _items[k]!.status, 'checked_at': _items[k]!.checkedAt}
         }
@@ -122,16 +130,12 @@ class ProfileFeaturesCache {
   }
 }
 
-String? pfStatusFromTotal(int? total) =>
-    (total != null && total > kPfLimitedMaxAchievements) ? kPfFull : null;
 
 String? pfStatusFromStoreItem(Map? item) {
   if (item == null || item.isEmpty) return kPfUnknown;
   final success = item['success'] is num ? (item['success'] as num).toInt() : 0;
   if (success != 1 || item['visible'] == false) return kPfUnknown;
-  final cats = item['categories'] is Map ? (item['categories'] as Map)['feature_categoryids'] : null;
-  if (cats is List && cats.any((c) => c is num && c.toInt() == kPfCardsCategory)) return kPfFull;
-  return null;
+  return null; // trading cards do NOT mean "counts" (v3.5.6)
 }
 
 String pfParseStorePage(String html, {String finalUrl = '', int appid = 0}) {
@@ -217,11 +221,6 @@ class PfScanProgress {
     if (total == null || total <= 0) return;
     needed++;
     if (cache.isFresh(appid, now: stamp)) return;
-    final quick = pfStatusFromTotal(total);
-    if (quick != null) {
-      cache.put(appid, quick, now: stamp);
-      return;
-    }
     todo.add(appid);
   });
   return (todo, needed);
@@ -330,7 +329,7 @@ PfSummary pfSummarize(Map<int, int?> totals, Map<int, String> statuses) {
   final out = PfSummary();
   totals.forEach((appid, total) {
     if (total == null || total <= 0) return;
-    final status = statuses[appid] ?? pfStatusFromTotal(total);
+    final status = statuses[appid];
     if (status == kPfFull) {
       out.full++;
     } else if (status == kPfLimited) {
@@ -363,7 +362,7 @@ PfSteamCounts pfSteamCounts(Iterable<(int, int, int)> rows, Map<int, String> sta
   final out = PfSteamCounts();
   for (final (appid, unlocked, total) in rows) {
     if (total <= 0) continue;
-    final status = statuses[appid] ?? pfStatusFromTotal(total);
+    final status = statuses[appid];
     if (status == kPfLimited) {
       out.limited++;
       continue;

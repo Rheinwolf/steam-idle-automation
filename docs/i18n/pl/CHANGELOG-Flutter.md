@@ -9,7 +9,8 @@ Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. We
 ### Dodano – Sprawdzanie profilu Steam: objaśnione w ustawieniach + od nowa
 - **Ustawienia pokazują sprawdzanie:** pod *Jak profil Steam* wiersz na żywo podaje postęp (np. *sprawdzono 1514 z 2600 gier – trwa, najwyżej ok. 45 min*; po zakończeniu: ile się liczy, ile Steam pomija, ile nie ma strony w sklepie), wraz z prostym wyjaśnieniem, dlaczego liczba zaczyna się jako szacunek i z każdą grą staje się dokładna.
 - **Sprawdź od nowa …** (najpierw pyta) całkowicie usuwa `profile_features_cache.json` razem z kopią zapasową i sprawdza wszystkie gry ponownie – gdy liczba wygląda dziwnie albo sprawdzanie przerwały błędy. Trwające sprawdzanie zatrzymuje się i nie może zapisać starego pliku z powrotem.
-- **Testy:** +2 (`profile_features_test.dart`)
+- **Naprawiono – za wysoka liczba profilu Steam:** skróty „ponad 100 osiągnięć” i „karty kolekcjonerskie Steam” oznaczały „liczy się do profilu” – błędnie dla starszych gier („18+”: 5000 osiągnięć, „Deuterium Wars”: karty, obie Steam pomija). Teraz czytana jest strona sklepu każdej gry; stare pamięci podręczne jednorazowo zapominają odpowiedzi „liczy się” i sprawdzają je ponownie.
+- **Testy:** +2, 2 updated (`profile_features_test.dart`)
 
 ## [3.5.5] – 2026-12-20
 

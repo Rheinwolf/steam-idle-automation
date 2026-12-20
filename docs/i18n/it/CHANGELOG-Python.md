@@ -9,7 +9,8 @@ Entrambi i programmi condividono lo stesso numero di versione e vengono pubblica
 ### Aggiunto – Controllo del profilo Steam: spiegato nelle impostazioni + ricomincia
 - **Le impostazioni mostrano il controllo:** sotto *Come il profilo Steam* una riga in tempo reale dice a che punto è (es. *1.514 di 2.600 giochi controllati – in corso, al massimo circa 45 min*; alla fine: quanti contano, quanti Steam esclude, quanti non hanno una pagina nello store), con una spiegazione semplice del perché il numero parte come stima e diventa esatto gioco dopo gioco.
 - **Ricomincia il controllo …** (chiede prima) cancella completamente `profile_features_cache.json`, copia di sicurezza compresa, e ricontrolla tutti i giochi – utile se il numero sembra sbagliato o il controllo si è fermato con errori. Un controllo ancora in corso si ferma e non può riscrivere il vecchio file.
-- **Test:** +6 (`tests/test_profile_features.py`)
+- **Corretto – numero del profilo Steam troppo alto:** le scorciatoie «più di 100 obiettivi» e «carte collezionabili Steam» valevano come «conta per il profilo», sbagliato per i giochi più vecchi («18+»: 5.000 obiettivi, «Deuterium Wars»: carte, entrambi esclusi da Steam). Ora si legge la pagina dello store di ogni gioco; le vecchie cache dimenticano una volta le risposte «conta» e le ricontrollano.
+- **Test:** +8 (`tests/test_profile_features.py`)
 
 ## [3.5.5] – 2026-12-20
 

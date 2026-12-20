@@ -8,14 +8,17 @@ Limited") are left out. Steam's own tooltip on that line reads:
     "This game is not currently eligible to appear in certain showcases on your Steam
     Profile, and does not contribute to global Achievement or game collector counts."
 
-Steam has no API field for it, so the status is found in three steps, cheapest first:
+Steam has no API field for it, so the status is found in two steps:
 
-1. More than 100 achievements -> counts. Limited games may not have more than 100.
-2. ``IStoreBrowseService/GetItems`` (100 apps per request, no key): Steam Trading Cards
-   (feature category 29) -> counts, cards need full profile features. An app that is not
-   on the store any more -> "unknown".
-3. Otherwise the store page itself is read and searched for the "learning about this game"
-   line. One page every two seconds, so Steam never throttles.
+1. ``IStoreBrowseService/GetItems`` (100 apps per request, no key): an app that is not on
+   the store any more -> "unknown".
+2. Every other game's store page is read and searched for the "learning about this game" /
+   "Profile Features Limited" line. One page every two seconds, so Steam never throttles.
+
+v3.5.6: the shortcuts of v3.5.2 ("more than 100 achievements" and "Steam Trading Cards"
+-> counts) were wrong. Older games keep their thousands of achievements and their cards
+and can still be limited ("18+": 5,000 achievements, "Deuterium Wars": cards). Caches
+written before v3.5.6 (no ``version``) therefore forget their "counts" answers once.
 
 Results go to ``profile_features_cache.json``. Steam only ever *lifts* the limit, so a
 "counts" answer is kept for 60 days, "limited" is asked again after 7 days and "unknown"
@@ -45,8 +48,7 @@ LIMITED = "limited"    # "Steam is learning about this game": does not count
 UNKNOWN = "unknown"    # no store page (removed, region-locked …): counted, but marked
 
 TTL_SECONDS = {FULL: 60 * 24 * 3600, LIMITED: 7 * 24 * 3600, UNKNOWN: 14 * 24 * 3600}
-LIMITED_MAX_ACHIEVEMENTS = 100
-CARDS_CATEGORY = 29
+CACHE_VERSION = 2      # v3.5.6: "counts" answers of version 1 may come from the wrong shortcuts
 PAGE_DELAY_SECONDS = 2.0
 THROTTLE_PAUSE_SECONDS = 60.0
 BATCH = 100
@@ -75,8 +77,12 @@ class ProfileFeaturesCache:
         if path is not None:
             try:
                 raw = safe_store.read_json(path, {}, expect=dict, recover=False) or {}
+                old = int(raw.get("version") or 1) < CACHE_VERSION
                 for key, val in (raw.get("apps") or {}).items():
                     status = str(val.get("status") or "")
+                    if old and status == FULL:
+                        self._dirty = True  # maybe guessed from >100 achievements or cards: ask again
+                        continue
                     if status in TTL_SECONDS:
                         self._items[int(key)] = Entry(status, float(val.get("checked_at") or 0.0))
             except (OSError, ValueError, AttributeError, TypeError):
@@ -109,7 +115,7 @@ class ProfileFeaturesCache:
     def save(self) -> None:
         if not self._dirty or self.path is None:
             return
-        data = {"apps": {str(k): {"status": v.status, "checked_at": v.checked_at}
+        data = {"version": CACHE_VERSION, "apps": {str(k): {"status": v.status, "checked_at": v.checked_at}
                          for k, v in sorted(self._items.items())}}
         try:
             self.path.parent.mkdir(parents=True, exist_ok=True)
@@ -119,23 +125,13 @@ class ProfileFeaturesCache:
             pass  # cache only: written again with the next batch
 
 
-def status_from_total(total: Optional[int]) -> Optional[str]:
-    """More than 100 achievements is only allowed with full profile features."""
-    if total is not None and total > LIMITED_MAX_ACHIEVEMENTS:
-        return FULL
-    return None
-
-
 def status_from_store_item(item: Mapping[str, Any]) -> Optional[str]:
-    """``FULL`` for trading cards, ``UNKNOWN`` without a store page, else ``None`` (read the page)."""
+    """``UNKNOWN`` without a store page, else ``None`` (read the page).
+
+    Trading cards do NOT mean "counts": "Deuterium Wars" has cards and is limited.
+    """
     if not item or int(item.get("success") or 0) != 1 or item.get("visible") is False:
         return UNKNOWN
-    cats = (item.get("categories") or {}).get("feature_categoryids") or []
-    try:
-        if CARDS_CATEGORY in {int(c) for c in cats}:
-            return FULL
-    except (TypeError, ValueError):
-        pass
     return None
 
 
@@ -203,10 +199,7 @@ class ScanProgress:
 
 def plan(totals: Mapping[int, Optional[int]], cache: ProfileFeaturesCache,
          now: Optional[float] = None) -> tuple[list[int], int]:
-    """Apps still to ask (oldest/never first) and how many need a status at all.
-
-    Free answers (more than 100 achievements) are written to the cache right here.
-    """
+    """Apps still to ask and how many need a status at all."""
     stamp = time.time() if now is None else now
     todo: list[int] = []
     needed = 0
@@ -215,10 +208,6 @@ def plan(totals: Mapping[int, Optional[int]], cache: ProfileFeaturesCache,
             continue
         needed += 1
         if cache.is_fresh(appid, stamp):
-            continue
-        quick = status_from_total(total)
-        if quick:
-            cache.put(appid, quick, stamp)
             continue
         todo.append(appid)
     return todo, needed
@@ -338,7 +327,7 @@ def summarize(totals: Mapping[int, Optional[int]], statuses: Mapping[int, str]) 
     for appid, total in totals.items():
         if not total or total <= 0:
             continue
-        status = statuses.get(appid) or status_from_total(total)
+        status = statuses.get(appid)
         if status == FULL:
             out.full += 1
         elif status == LIMITED:
@@ -351,7 +340,7 @@ def summarize(totals: Mapping[int, Optional[int]], statuses: Mapping[int, str]) 
 
 
 def remaining_seconds(open_games: int, page_delay: float = PAGE_DELAY_SECONDS) -> float:
-    """Upper estimate: every open game needs its store page (about half are answered faster)."""
+    """Upper estimate: every open game needs its store page."""
     return max(0, open_games) * (page_delay + 0.5)
 
 
@@ -376,8 +365,6 @@ def steam_counts(rows: Iterable[tuple[int, int, Optional[int]]], statuses: Mappi
         if not total or total <= 0:
             continue
         status = statuses.get(appid)
-        if status is None:
-            status = status_from_total(total)
         if status == LIMITED:
             out.limited += 1
             continue

@@ -32,18 +32,18 @@ FULL_PAGE = '<div class="apphub_AppName">X</div><div id="category_block">Single-
 
 
 class StatusRules(unittest.TestCase):
-    def test_more_than_100_counts(self):
-        self.assertEqual(pf.status_from_total(5000), pf.FULL)
-        self.assertIsNone(pf.status_from_total(100))
-        self.assertIsNone(pf.status_from_total(None))
-
     def test_store_item(self):
-        self.assertEqual(pf.status_from_store_item({"success": 1, "visible": True,
-                                                    "categories": {"feature_categoryids": [22, 29]}}), pf.FULL)
+        # v3.5.6: trading cards do not mean "counts" (Deuterium Wars has cards and is limited)
+        self.assertIsNone(pf.status_from_store_item({"success": 1, "visible": True,
+                                                     "categories": {"feature_categoryids": [22, 29]}}))
         self.assertIsNone(pf.status_from_store_item({"success": 1, "visible": True,
                                                      "categories": {"feature_categoryids": [22]}}))
         self.assertEqual(pf.status_from_store_item({"success": 2}), pf.UNKNOWN)
         self.assertEqual(pf.status_from_store_item({}), pf.UNKNOWN)
+
+    def test_store_page_old_label(self):
+        page = '<div class="label">Steam Trading Cards</div><div class="label">Profile Features Limited&nbsp;</div>'
+        self.assertEqual(pf.parse_store_page(page, "https://store.steampowered.com/app/5/x", 5), pf.LIMITED)
 
     def test_store_page(self):
         self.assertEqual(pf.parse_store_page(LIMITED_PAGE, "https://store.steampowered.com/app/5/x", 5), pf.LIMITED)
@@ -60,10 +60,13 @@ class Counting(unittest.TestCase):
         self.assertEqual((c.unlocked, c.total, c.perfect, c.games), (18, 33, 2, 3))
         self.assertEqual((c.limited, c.unknown, c.unchecked), (1, 1, 0))
 
-    def test_unchecked_counted_and_over_100_known(self):
+    def test_unchecked_counted_even_over_100(self):
+        # v3.5.6: "18+" has 5,000 achievements and is limited, so >100 decides nothing
         c = pf.steam_counts([(1, 4, 8), (2, 5000, 5000)], {})
-        self.assertEqual(c.unchecked, 1)
+        self.assertEqual(c.unchecked, 2)
         self.assertEqual((c.unlocked, c.perfect), (5004, 1))
+        c = pf.steam_counts([(1, 4, 8), (2, 5000, 5000)], {1: pf.FULL, 2: pf.LIMITED})
+        self.assertEqual((c.unlocked, c.limited, c.unchecked), (4, 1, 0))
 
 
 class Scan(unittest.TestCase):
@@ -83,7 +86,8 @@ class Scan(unittest.TestCase):
             pages.append(url)
             if "/app/11/" in url:
                 return _Resp(LIMITED_PAGE, "https://store.steampowered.com/app/11/a")
-            return _Resp(FULL_PAGE, "https://store.steampowered.com/app/12/b")
+            appid = url.split("/app/")[1].split("/")[0]
+            return _Resp(FULL_PAGE, f"https://store.steampowered.com/app/{appid}/b")
 
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "profile_features_cache.json"
@@ -91,8 +95,9 @@ class Scan(unittest.TestCase):
             totals = {9: 500, 10: 20, 11: 30, 12: 40, 13: None}
             prog = pf.scan(totals, cache, opener=opener, sleep=lambda s: None)
             self.assertEqual((prog.checked, prog.total, prog.running), (4, 4, False))
-            self.assertEqual(cache.statuses(), {9: pf.FULL, 10: pf.FULL, 11: pf.LIMITED, 12: pf.FULL})
-            self.assertEqual(len(pages), 2)  # only 11 and 12 needed their store page
+            # 9 is not in the GetItems answer (not on the store); cards (10) are no shortcut any more
+            self.assertEqual(cache.statuses(), {9: pf.UNKNOWN, 10: pf.FULL, 11: pf.LIMITED, 12: pf.FULL})
+            self.assertEqual(len(pages), 3)  # 10, 11 and 12 needed their store page
             again = pf.ProfileFeaturesCache(path)
             self.assertEqual(again.statuses(), cache.statuses())
             todo, needed = pf.plan(totals, again)
@@ -114,6 +119,20 @@ class Scan(unittest.TestCase):
         pf.scan({7: 12}, cache, opener=opener, sleep=waits.append)
         self.assertEqual(cache.peek(7), pf.LIMITED)
         self.assertIn(pf.THROTTLE_PAUSE_SECONDS, waits)
+
+    def test_old_cache_forgets_counts_answers_once(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "profile_features_cache.json"
+            path.write_text(json.dumps({"apps": {"1": {"status": "full", "checked_at": 1e12},
+                                                 "2": {"status": "limited", "checked_at": 1e12},
+                                                 "3": {"status": "unknown", "checked_at": 1e12}}}))
+            cache = pf.ProfileFeaturesCache(path)
+            self.assertEqual(cache.statuses(), {2: pf.LIMITED, 3: pf.UNKNOWN})
+            cache.save()
+            self.assertEqual(json.loads(path.read_text())["version"], pf.CACHE_VERSION)
+            cache.put(4, pf.FULL)
+            cache.save()
+            self.assertEqual(pf.ProfileFeaturesCache(path).peek(4), pf.FULL)  # new answers stay
 
     def test_expired_entries_asked_again(self):
         cache = pf.ProfileFeaturesCache(None)
@@ -185,7 +204,7 @@ class StartOver(unittest.TestCase):
 
     def test_summarize_and_eta(self):
         totals = {1: 500, 2: 20, 3: 20, 4: 20, 5: 0, 6: None}
-        summ = pf.summarize(totals, {2: pf.LIMITED, 3: pf.UNKNOWN})
+        summ = pf.summarize(totals, {1: pf.FULL, 2: pf.LIMITED, 3: pf.UNKNOWN})
         self.assertEqual((summ.full, summ.limited, summ.unknown, summ.open), (1, 1, 1, 1))
         self.assertEqual((summ.checked, summ.total), (3, 4))
         self.assertEqual(pf.remaining_seconds(0), 0)
@@ -223,6 +242,7 @@ class StartOver(unittest.TestCase):
                 save_settings(Settings(debug_log_level="off", steam_path="__nonexistent__"), cfg.CONFIG_FILE)
                 cache_file = Path(tmp) / "profile_features_cache.json"
                 old = pf.ProfileFeaturesCache(cache_file)
+                old.put(1, pf.FULL)
                 old.put(2, pf.LIMITED)
                 old.put(3, pf.FULL)
                 old.save()
@@ -255,7 +275,7 @@ class StartOver(unittest.TestCase):
                     detached.put(9, pf.FULL)
                     detached.save()  # an old scan still running may not bring the file back
                     self.assertFalse(cache_file.exists())
-                    self.assertIn("1 of 3", app._profile_status_text())  # only "more than 100" is known
+                    self.assertIn("0 of 3", app._profile_status_text())  # nothing known any more
                     app._profile_scan_running = True
                     self.assertIn("running", app._profile_status_text())
                     app._profile_scan_running = False
