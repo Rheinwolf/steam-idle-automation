@@ -16,6 +16,8 @@ Stell dir MCP wie eine Universal-Steckdose vor: Das Programm ist die Steckdose, 
 
 Lass das Programm laufen: Die KI redet mit ihm, solange es offen ist. Ist es zu, bekommt die KI eine klare Antwort „bitte das Programm starten“.
 
+Seit 3.5.4 findet der Knopf auch neuere Claude-Desktop-Versionen, die ihre Einstellungen in `%LOCALAPPDATA%\Claude-Data\claude_<id>\` statt in `%APPDATA%\Claude\` ablegen.
+
 ## Welche KI-App, welcher Weg?
 
 | KI-App | Wie | Wo |

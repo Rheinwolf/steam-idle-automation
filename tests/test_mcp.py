@@ -432,6 +432,107 @@ class SetupTests(unittest.TestCase):
         self.assertIn("Application Support", str(mac[0]))
 
 
+class ClaudeDataMoveTests(unittest.TestCase):
+    """Newer Claude Desktop versions live in %LOCALAPPDATA%\\Claude-Data\\claude_<id>\\ (v3.5.4 fix)."""
+
+    def _layout(self, tmp: str, note: str = "", new_config: bool = True):
+        roaming = Path(tmp) / "Roaming"
+        local = Path(tmp) / "Local"
+        old = local / "Packages" / "Claude_pzs8sxrjxfjjc" / "LocalCache" / "Roaming" / "Claude"
+        old.mkdir(parents=True)
+        if note:
+            (old / "MOVED.txt").write_text(note, encoding="utf-8")
+        new = local / "Claude-Data" / "claude_pzs8sxrjxfjjc"
+        new.mkdir(parents=True)
+        if new_config:
+            (new / "claude_desktop_config.json").write_text(json.dumps({"preferences": {"x": 1}}))
+        return roaming, local, old, new
+
+    def _files(self, roaming, local):
+        return mcp_setup.claude_desktop_config_files(appdata=str(roaming), localappdata=str(local), platform="win32")
+
+    def test_new_location_comes_first(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            roaming, local, old, new = self._layout(tmp)
+            files = self._files(roaming, local)
+            self.assertEqual(files[0], new / "claude_desktop_config.json")
+            self.assertIn(old / "claude_desktop_config.json", files)
+
+    def test_install_writes_only_the_new_file(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            roaming, local, old, new = self._layout(tmp)
+            (old / "claude_desktop_config.json").write_text(json.dumps({"mcpServers": {}}))
+            written = mcp_setup.install_claude_desktop("C:/sia.exe", ["--mcp"], {}, files=self._files(roaming, local))
+            target = new / "claude_desktop_config.json"
+            self.assertEqual(written, [Path(os.path.realpath(target))])
+            data = json.loads(target.read_text())
+            self.assertEqual(data["preferences"], {"x": 1})
+            self.assertIn("steam-idle", data["mcpServers"])
+            self.assertNotIn("steam-idle", json.loads((old / "claude_desktop_config.json").read_text())["mcpServers"])
+
+    def test_old_entry_does_not_count_as_connected_after_the_move(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            roaming, local, old, new = self._layout(tmp)
+            (old / "claude_desktop_config.json").write_text(json.dumps({"mcpServers": {"steam-idle": {}}}))
+            self.assertFalse(mcp_setup.claude_desktop_connected(self._files(roaming, local)))
+            mcp_setup.install_claude_desktop("a", [], {}, files=self._files(roaming, local))
+            self.assertTrue(mcp_setup.claude_desktop_connected(self._files(roaming, local)))
+
+    def test_creates_the_file_in_an_empty_profile_folder(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            roaming, local, old, new = self._layout(tmp, new_config=False)
+            mcp_setup.install_claude_desktop("a", [], {}, files=self._files(roaming, local))
+            self.assertTrue((new / "claude_desktop_config.json").is_file())
+            self.assertFalse((old / "claude_desktop_config.json").exists())
+
+    def test_moved_note_is_followed_by_folder_name_only(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            roaming, local, old, _ = self._layout(tmp)
+            (old / "MOVED.json").write_text(json.dumps(
+                {"movedTo": "C:\\Users\\t\\AppData\\Local\\Claude-Data\\claude_otherid1\\"}))
+            (old / "evil.txt").write_text("D:/Elsewhere/Claude-Data/claude_evil/../../x")
+            files = self._files(roaming, local)
+            names = [f.parent.name for f in files if f.parent.parent.name == "Claude-Data"]
+            self.assertIn("claude_otherid1", names)
+            self.assertIn("claude_evil", names)
+            for f in files:
+                if f.parent.parent.name == "Claude-Data":
+                    self.assertEqual(f.parent.parent, local / "Claude-Data")
+
+    def test_note_without_new_folder_on_disk_keeps_old_behaviour(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            roaming = Path(tmp) / "Roaming"
+            (roaming / "Claude").mkdir(parents=True)
+            (roaming / "Claude" / "note.txt").write_text("moved to %LOCALAPPDATA%\\Claude-Data\\claude_abc")
+            files = mcp_setup.claude_desktop_config_files(appdata=str(roaming), localappdata=str(Path(tmp) / "L"),
+                                                          platform="win32")
+            written = mcp_setup.install_claude_desktop("a", [], {}, files=files)
+            self.assertEqual(written, [Path(os.path.realpath(roaming / "Claude" / "claude_desktop_config.json"))])
+
+    def test_checked_config_accepts_only_profile_folders_in_claude_data(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            ok = Path(tmp) / "Claude-Data" / "claude_pzs8sxrjxfjjc" / "claude_desktop_config.json"
+            self.assertIsNotNone(mcp_setup._checked_config(ok))
+            for bad in (Path(tmp) / "Claude-Data" / "claude_a b" / "claude_desktop_config.json",
+                        Path(tmp) / "Claude-Data" / "other" / "claude_desktop_config.json",
+                        Path(tmp) / "NotClaude" / "claude_x" / "claude_desktop_config.json",
+                        Path(tmp) / "Claude-Data" / "claude_x" / "settings.json",
+                        Path(tmp) / "Claude-Data" / "claude_desktop_config.json"):
+                self.assertIsNone(mcp_setup._checked_config(bad), bad)
+
+    def test_profile_folder_that_links_out_is_refused(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            outside = Path(tmp) / "outside"
+            outside.mkdir()
+            data = Path(tmp) / "Claude-Data"
+            data.mkdir()
+            try:
+                os.symlink(outside, data / "claude_link", target_is_directory=True)
+            except (OSError, NotImplementedError):
+                self.skipTest("no symlinks here")
+            self.assertIsNone(mcp_setup._checked_config(data / "claude_link" / "claude_desktop_config.json"))
+
+
 class SettingsTests(unittest.TestCase):
     def test_ai_settings_are_off_by_default_and_clamped(self):
         from steam_idle import config as cfg

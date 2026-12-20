@@ -4,6 +4,14 @@
 
 Beide programma's delen één versienummer en verschijnen in dezelfde release. Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [3.5.4] – 2026-12-20
+
+### Opgelost – *Claude Desktop verbinden* met nieuwere Claude Desktop-versies
+- **Weer het juiste bestand:** nieuwere Claude Desktop-versies hebben hun gegevens verhuisd naar `%LOCALAPPDATA%\Claude-Data\claude_<id>\`. De knop schreef nog in de oude map, waar alleen een verhuisbriefje ligt, dus Claude zag het programma nooit. Nu vindt hij de nieuwe map (direct of via het briefje) en schrijft daar; na de verhuizing blijven de oude mappen ongemoeid.
+- **„Verbonden” klopt weer:** een oude vermelding in een map die Claude niet meer leest, telt niet meer als verbonden.
+- 🔒 Nog steeds alleen bestanden met de naam `claude_desktop_config.json`, in een map `Claude` of in een map `claude_<id>` direct in `Claude-Data`. Uit het briefje wordt alleen de mapnaam overgenomen, nooit een pad.
+- **Tests:** +8 (`tests/test_mcp.py`).
+
 ## [3.5.3] – 2026-12-20
 
 ### Toegevoegd – AI-assistenten (MCP)

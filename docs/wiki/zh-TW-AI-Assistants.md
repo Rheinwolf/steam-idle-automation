@@ -16,6 +16,8 @@
 
 請保持程式執行：程式開著時 AI 才能和它對話。如果程式關閉，AI 會收到明確的「請啟動程式」回覆。
 
+自 3.5.4 起，按鈕也能找到把設定放在 `%LOCALAPPDATA%\Claude-Data\claude_<id>\`（而不是 `%APPDATA%\Claude\`）的新版 Claude Desktop。
+
 ## 哪個應用程式，用哪種方式？
 
 | AI 應用程式 | 方式 | 位置 |

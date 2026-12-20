@@ -4,6 +4,14 @@
 
 Entrambi i programmi condividono lo stesso numero di versione e vengono pubblicati insieme. Una versione assente qui non contiene modifiche a questo programma.
 
+## [3.5.4] – 2026-12-20
+
+### Corretto – *Collega Claude Desktop* con le versioni recenti di Claude Desktop
+- **Di nuovo il file giusto:** le versioni recenti di Claude Desktop hanno spostato i dati in `%LOCALAPPDATA%\Claude-Data\claude_<id>\`. Il pulsante scriveva ancora nella vecchia cartella, dove resta solo una nota di «trasloco», quindi Claude non vedeva mai il programma. Ora trova la nuova cartella (direttamente o tramite la nota) e scrive lì; dopo il trasloco le vecchie cartelle non vengono toccate.
+- **«Collegato» dice il vero:** una vecchia voce in una cartella che Claude non legge più non conta più come collegata.
+- 🔒 Sempre e solo file chiamati `claude_desktop_config.json`, in una cartella `Claude` o in una cartella `claude_<id>` direttamente dentro `Claude-Data`. Dalla nota si prende solo il nome della cartella, mai un percorso.
+- **Test:** +8 (`tests/test_mcp.py`).
+
 ## [3.5.3] – 2026-12-20
 
 ### Aggiunto – Assistenti IA (MCP)
