@@ -38,8 +38,26 @@ Vue d'ensemble avec progression et temps restant ; démarrer/arrêter Temps de j
 - **Nouveau certificat :** jamais / à chaque démarrage (défaut) / tous les X jours ou semaines. Les téléphones appairés le reprennent tout seuls.
 - Un navigateur avertit une fois par certificat (auto-signé) – c'est normal.
 
+## Reste appairé (3.6.5)
+
+- Code d'appairage, mot de passe d'appairage, clé API Steam, clé IsThereAnyDeal et clé IA sont stockés **chiffrés** dans `config.json` (DPAPI de Windows : seul votre compte Windows sur ce PC peut les ouvrir). Les valeurs en clair des anciennes versions sont chiffrées au premier démarrage. Après un redémarrage de l'application ou du PC, le téléphone se reconnecte simplement.
+- L'application garde ses appairages dans le stockage sécurisé du téléphone (Keystore / Keychain).
+- **Nouvelle adresse IP ?** L'application demande son PC sur le réseau domestique (via un identifiant dérivé du mot de passe d'appairage) et reprend la nouvelle adresse toute seule. iPhone : les apps installées par sideloading ne peuvent peut-être pas envoyer cette recherche – saisissez la nouvelle adresse une fois.
+
+## Codes à usage unique (3.6.5)
+
+- L'application n'envoie plus le code fixe mais un **code à usage unique à 8 chiffres** (TOTP, RFC 6238, HMAC-SHA256) qui change toutes les 30 secondes et provient du mot de passe d'appairage. Un code intercepté ne vaut plus rien une demi-minute plus tard.
+- Un nouvel appairage reçoit un **mot de passe aléatoire de 128 caractères**. *🔑 Mot de passe des codes à usage unique …* en crée un nouveau ou prend le vôtre (16 à 128 caractères visibles). Le changer déconnecte tous les téléphones – rescannez le code QR.
+- Les horloges du téléphone et du PC peuvent un peu différer ; l'application corrige d'elle-même. La page du navigateur continue d'utiliser le code d'appairage.
+
+## Réglages de l'application (3.6.5)
+
+Roue dentée dans l'application : **Écran de démarrage** – automatique (directement au PC si un seul est affiché), toujours la vue d'ensemble, le dernier PC ouvert ou un PC fixe. **PC affichés** – masquez les PC que vous n'utilisez pas ; ils restent appairés.
+
 ## En déplacement
 
 Installez [Tailscale](https://tailscale.com/) sur le PC et le téléphone et utilisez l'adresse marquée *Tailscale* (100.x.x.x). N'ouvrez pas de port sur votre box.
+
+**Proton VPN & co. n'aident pas ici :** ils mènent le téléphone vers internet, pas vers vos propres appareils, et Android n'autorise qu'un VPN à la fois. Tailscale (gratuit pour un usage privé) relie vos appareils directement et de façon chiffrée.
 
 Développeurs : l'API est décrite dans [`docs/REMOTE_API.md`](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/REMOTE_API.md).

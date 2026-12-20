@@ -4,6 +4,13 @@
 
 L'app mobile partage le numéro de version des programmes PC et est reconstruite à chaque version. Une version absente ici ne contient aucun changement de l'app.
 
+## [3.6.5] – 2026-12-20
+
+### Ajouté – Écran de démarrage, PC masqués, codes à usage unique
+- **Réglages de l'app** (roue dentée) : choisir l'écran de démarrage – automatique (directement le PC s'il n'y en a qu'un d'affiché), toujours la liste, le dernier PC utilisé ou un PC fixe – et masquer des PC de la liste (ils restent appairés et continuent de notifier).
+- **Codes à usage unique** et **PC retrouvé à une nouvelle adresse** – voir le [journal commun](CHANGELOG.md). Sur iPhone, retrouver le PC nécessite l'autorisation multicast d'Apple, que les apps installées par sideloading n'obtiennent pas ; saisissez-y la nouvelle adresse.
+- **Tests :** +3 (`app_prefs_test.dart`), +2 avec le faux PC (`live_pc_test.dart`), 30 au total.
+
 ## [3.3.4] – 2026-12-19
 
 ### Ajouté – Alerte quand le PC se déconnecte

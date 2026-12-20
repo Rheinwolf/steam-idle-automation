@@ -8,6 +8,7 @@ import '../api/pairing.dart';
 import '../app_state.dart';
 import '../l10n/l10n.dart';
 import '../version.dart';
+import 'settings_page.dart';
 import 'theme.dart';
 import 'widgets.dart';
 
@@ -103,6 +104,14 @@ class _RemotePageState extends State<RemotePage> with WidgetsBindingObserver {
                   ]),
                 ),
               ]),
+              actions: [
+                IconButton(
+                  tooltip: t('settings_title'),
+                  icon: const Icon(Icons.settings_outlined),
+                  onPressed: () =>
+                      Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => SettingsPage(state: s))),
+                ),
+              ],
             ),
             bottomNavigationBar: NavigationBar(
               selectedIndex: tab.index,

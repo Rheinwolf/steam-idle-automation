@@ -4,6 +4,13 @@
 
 Aplikacja na telefon ma ten sam numer wersji co programy na PC i jest budowana od nowa przy każdym wydaniu. Jeśli jakiejś wersji tu brakuje, aplikacja się w niej nie zmieniła.
 
+## [3.6.5] – 2026-12-20
+
+### Dodano – Ekran startowy, ukryte komputery, kody jednorazowe
+- **Ustawienia aplikacji** (koło zębate): wybór ekranu startowego – automatycznie (od razu komputer, gdy widoczny jest tylko jeden), zawsze lista, ostatnio używany komputer lub stały komputer – oraz ukrywanie komputerów na liście (pozostają sparowane i nadal powiadamiają).
+- **Kody jednorazowe** i **odnajdywanie komputera pod nowym adresem** – zobacz [wspólny dziennik zmian](CHANGELOG.md). Na iPhonie wymaga to zgody Apple na multicast, której aplikacje instalowane przez sideloading nie dostają; tam wpisz nowy adres.
+- **Testy:** +3 (`app_prefs_test.dart`), +2 z testowym komputerem (`live_pc_test.dart`), razem 30.
+
 ## [3.3.4] – 2026-12-19
 
 ### Dodano – Alarm, gdy komputer przejdzie w tryb offline

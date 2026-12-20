@@ -38,8 +38,26 @@ Overzicht met voortgang en resterende tijd; Speeltijd, Prestaties en Free Packag
 - **Nieuw certificaat:** nooit / bij elke start (standaard) / elke X dagen of weken. Gekoppelde telefoons nemen het vanzelf over.
 - Een browser waarschuwt één keer per certificaat (zelfgemaakt) – dat is normaal.
 
+## Blijft gekoppeld (3.6.5)
+
+- Koppelcode, koppelwachtwoord, Steam-API-sleutel, IsThereAnyDeal-sleutel en AI-sleutel staan **versleuteld** in `config.json` (Windows-DPAPI – alleen jouw Windows-account op deze pc kan ze openen). Platte tekst van oudere versies wordt bij de eerste start versleuteld. Na een herstart van de app of de pc maakt de telefoon gewoon weer verbinding.
+- De telefoonapp bewaart de koppelingen in de beveiligde opslag van de telefoon (Keystore / Keychain).
+- **Nieuw IP-adres?** De app vraagt in het thuisnetwerk naar zijn pc (met een ID uit het koppelwachtwoord) en neemt het nieuwe adres zelf over. iPhone: via sideloading geïnstalleerde apps mogen deze zoekopdracht mogelijk niet versturen – typ het nieuwe adres dan één keer in.
+
+## Eenmalige codes (3.6.5)
+
+- De app stuurt niet meer de vaste code, maar een **eenmalige code van 8 cijfers** (TOTP, RFC 6238, HMAC-SHA256) die elke 30 seconden wisselt en uit het koppelwachtwoord ontstaat. Een onderschepte code is een halve minuut later waardeloos.
+- Een nieuwe koppeling krijgt een willekeurig **wachtwoord van 128 tekens**. *🔑 Wachtwoord voor eenmalige codes …* maakt een nieuw of neemt je eigen (16–128 zichtbare tekens). Wijzigen verbreekt alle telefoons – scan de QR-code opnieuw.
+- De klokken van telefoon en pc mogen iets verschillen; de app corrigeert dat zelf. De browserpagina blijft de koppelcode gebruiken.
+
+## App-instellingen (3.6.5)
+
+Tandwiel in de app: **Startscherm** – automatisch (direct naar de pc als er maar één wordt getoond), altijd het overzicht, de laatst geopende pc of een vaste pc. **Getoonde pc's** – verberg pc's die je niet gebruikt; ze blijven gekoppeld.
+
 ## Onderweg
 
 Installeer [Tailscale](https://tailscale.com/) op pc en telefoon en gebruik het adres met *Tailscale* (100.x.x.x). Open geen poort in je router.
+
+**Proton VPN en co. helpen hier niet:** ze leiden de telefoon naar internet, niet naar je eigen apparaten, en Android draait maar één VPN tegelijk. Tailscale (gratis voor privégebruik) verbindt je eigen apparaten direct en versleuteld.
 
 Ontwikkelaars: de API staat beschreven in [`docs/REMOTE_API.md`](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/REMOTE_API.md).

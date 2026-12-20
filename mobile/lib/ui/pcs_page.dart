@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../app_state.dart';
 import '../l10n/l10n.dart';
 import 'pair_page.dart';
+import 'settings_page.dart';
 import 'theme.dart';
 
 class PcsPage extends StatelessWidget {
@@ -11,15 +12,22 @@ class PcsPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final pcs = state.pcs;
+    final pcs = state.shownPcs;
+    final hiddenCount = state.pcs.length - state.pcs.where((p) => !state.prefs.hidden.contains(p.id)).length;
     return Scaffold(
-      appBar: AppBar(title: Text(t('pcs_title'))),
+      appBar: AppBar(title: Text(t('pcs_title')), actions: [
+        IconButton(
+          tooltip: t('settings_title'),
+          icon: const Icon(Icons.settings_outlined),
+          onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => SettingsPage(state: state))),
+        ),
+      ]),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => PairPage(state: state))),
         icon: const Icon(Icons.add),
         label: Text(t('add_pc')),
       ),
-      body: pcs.isEmpty
+      body: pcs.isEmpty && hiddenCount == 0
           ? Center(
               child: Padding(
                 padding: const EdgeInsets.all(32),
@@ -32,9 +40,17 @@ class PcsPage extends StatelessWidget {
             )
           : ListView.separated(
               padding: const EdgeInsets.fromLTRB(16, 16, 16, 96),
-              itemCount: pcs.length,
+              itemCount: pcs.length + (hiddenCount > 0 ? 1 : 0),
               separatorBuilder: (_, _) => const SizedBox(height: 10),
               itemBuilder: (_, i) {
+                if (i == pcs.length) {
+                  // v3.6.5: PCs hidden in the settings stay paired; one tap lists them again.
+                  return TextButton.icon(
+                    onPressed: state.toggleShowHidden,
+                    icon: Icon(state.showHidden ? Icons.visibility_off_outlined : Icons.visibility_outlined),
+                    label: Text(state.showHidden ? t('hidden_hide') : t('hidden_show', [hiddenCount])),
+                  );
+                }
                 final pc = pcs[i];
                 return Card(
                   margin: EdgeInsets.zero,

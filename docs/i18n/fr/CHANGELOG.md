@@ -9,6 +9,15 @@ Steam Idle Automation se compose de deux programmes indépendants, chacun avec s
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.6.5] – 2026-12-20
+
+### Sécurité – Appairage stocké chiffré, codes à usage unique, le PC est retrouvé
+- **Secrets chiffrés (Windows) :** la clé Steam Web API, le code et le secret d'appairage du téléphone, la clé IA et la clé IsThereAnyDeal sont stockés dans `config.json` sous la forme `dpapi1:…`, chiffrés avec votre session Windows (DPAPI, le coffre qu'Edge et Chrome utilisent pour les mots de passe). Les valeurs en clair des anciennes versions sont chiffrées au premier démarrage. Une copie sur un autre PC ou compte Windows ne peut pas être ouverte – appairez à nouveau. Linux et macOS gardent le texte clair.
+- **Codes à usage unique :** l'app envoie désormais un code qui change toutes les 30 secondes (TOTP selon la RFC 6238, HMAC-SHA256, 8 chiffres) au lieu du code d'appairage. Le PC accepte le code actuel ±30 secondes et indique son heure au téléphone si les horloges diffèrent. La page web et les anciennes versions de l'app utilisent toujours le code d'appairage.
+- **Mot de passe personnel :** *Télécommande → Mot de passe des codes à usage unique …* génère un nouveau mot de passe de 128 caractères ou prend le vôtre (16 à 128 caractères visibles). Les téléphones appairés scannent ensuite à nouveau le QR code. Un nouvel appairage (*Nouveau code*) reçoit automatiquement un tel mot de passe de 128 caractères.
+- **Le PC est retrouvé :** si le routeur donne une nouvelle adresse au PC, l'app interroge le réseau local (diffusion UDP sur le port de la télécommande). Le PC ne répond qu'avec un identifiant dérivé du secret, et l'app enregistre seule la nouvelle adresse.
+- L'appairage survivait déjà aux redémarrages (il était dans `config.json`) ; il est maintenant chiffré et survit aussi à une nouvelle adresse IP.
+
 ## [3.6.4] – 2026-12-20
 
 ### Modifié – Un seul journal commun

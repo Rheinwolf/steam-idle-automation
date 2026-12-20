@@ -109,14 +109,74 @@ def pretty_fingerprint(fp_hex: str, groups: int = 8) -> str:
     return " ".join(up[i:i + 4] for i in range(0, min(len(up), groups * 4), 4))
 
 
+# v3.6.5: the pairing secret is also the key of the one-time codes. Besides the generated
+# one, the user may set an own password (16 to 128 visible ASCII characters, no spaces).
+SECRET_MIN, SECRET_MAX = 16, 128
+PASSWORD_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789-_.~"  # URL-safe, no look-alikes
+
+
+def generate_password(length: int = SECRET_MAX) -> str:
+    """Random password for the one-time codes (default 128 characters, about 760 bits)."""
+    length = max(SECRET_MIN, min(int(length), SECRET_MAX))
+    return "".join(secrets.choice(PASSWORD_ALPHABET) for _ in range(length))
+
+
 def new_pair_secret() -> str:
-    return base64.urlsafe_b64encode(secrets.token_bytes(32)).decode().rstrip("=")
+    """Secret for a new pairing. Since v3.6.5 a 128-character password (it is also the
+    key of the one-time codes); older 43-character secrets stay valid."""
+    return generate_password()
+
+
+def secret_problem(text: str) -> str:
+    """'' when ``text`` can be the pairing secret, else 'short', 'long' or 'chars'."""
+    if len(text) < SECRET_MIN:
+        return "short"
+    if len(text) > SECRET_MAX:
+        return "long"
+    if any(not (33 <= ord(ch) <= 126) for ch in text):
+        return "chars"
+    return ""
 
 
 def cert_proof(secret: str, fp_hex: str) -> str:
     """HMAC-SHA256 that proves a new certificate comes from the PC the phone paired with."""
     return hmac.new(secret.encode("utf-8"), (PROOF_PREFIX + fp_hex.lower()).encode("ascii"),
                     hashlib.sha256).hexdigest()
+
+
+# -- one-time codes (v3.6.5) ------------------------------------------------
+# TOTP as in RFC 6238 (the standard of authenticator apps) with HMAC-SHA256,
+# 30-second steps and 8 digits. The key is the 256-bit pairing secret: the paired
+# app sends a fresh code with every request instead of the 8-character pairing code.
+OTP_STEP = 30
+OTP_DIGITS = 8
+PC_ID_LABEL = b"sia-pc-id-v1"
+
+
+def otp_code(secret: str, at: Optional[float] = None, *, step_offset: int = 0) -> str:
+    """The one-time code of the 30-second step at ``at`` (default: now)."""
+    counter = int((time.time() if at is None else at) // OTP_STEP) + step_offset
+    mac = hmac.new(secret.encode("utf-8"), counter.to_bytes(8, "big"), hashlib.sha256).digest()
+    offset = mac[-1] & 0x0F
+    value = int.from_bytes(mac[offset:offset + 4], "big") & 0x7FFFFFFF
+    return str(value % (10 ** OTP_DIGITS)).zfill(OTP_DIGITS)
+
+
+def otp_matches(given: str, secret: str, at: Optional[float] = None, *, window: int = 1) -> bool:
+    """True when ``given`` is the code of now or of ``window`` steps before/after (clock drift)."""
+    given = "".join(ch for ch in (given or "") if ch.isdigit())
+    if not secret or len(given) != OTP_DIGITS:
+        return False
+    ok = False
+    for off in range(-window, window + 1):  # no early exit: same time for every guess
+        ok |= hmac.compare_digest(given.encode(), otp_code(secret, at, step_offset=off).encode())
+    return ok
+
+
+def pc_id(secret: str) -> str:
+    """Stable, secret-derived ID the phone uses to find its PC again after an address change.
+    Reveals nothing about the secret (HMAC), and only phones that know the secret can compare."""
+    return hmac.new(secret.encode("utf-8"), PC_ID_LABEL, hashlib.sha256).hexdigest()[:16]
 
 
 def renew_due(mode: str, created: float, every: int, unit: str, *, starting: bool,

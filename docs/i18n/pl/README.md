@@ -225,6 +225,7 @@ Program mówi **MCP** (Model Context Protocol) – otwartym standardem, który r
 | 3.6.2 | Cache całego katalogu Steam (aktualizacja / odbudowa) i własny folder cache | ✅ |
 | 3.6.3 | Katalog indeksuje każdą aplikację (dema, DLC, mody …) z danymi sklepu i oknem statystyk | ✅ |
 | 3.6.4 | Jeden wspólny dziennik: wspólne zmiany zapisane raz | ✅ |
+| 3.6.5 | Parowanie szyfrowane przez Windows, kody jednorazowe, odnajdywanie komputera, własne hasło TOTP, ekran startowy aplikacji | ✅ |
 
 ## Społeczność
 

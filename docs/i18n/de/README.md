@@ -230,6 +230,7 @@ Das Programm spricht **MCP** (Model Context Protocol), den offenen Standard, den
 | 3.6.2 | Ganzen Steam-Katalog cachen (aktualisieren / neu erstellen) und eigener Cache-Ordner | ✅ |
 | 3.6.3 | Katalog erfasst jede App (Demos, DLC, Mods …) mit Store-Angaben und Statistik-Fenster | ✅ |
 | 3.6.4 | Ein gemeinsames Änderungsprotokoll: gemeinsame Änderungen nur einmal | ✅ |
+| 3.6.5 | Handy-Kopplung mit Windows verschlüsselt, Einmal-Codes, PC wird wiedergefunden, eigenes TOTP-Passwort, App-Startbildschirm | ✅ |
 
 ## Community
 

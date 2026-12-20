@@ -380,8 +380,9 @@ class SettingsCompatibilityTest(unittest.TestCase):
 
     def test_save_failure_raises_and_leaves_file(self) -> None:
         self.copy_fixture("config_python_written.json")
-        before = self.path.read_text("utf-8")
         s = cfg.load_settings(self.path)
+        # Read after loading: on Windows the first load seals plain secrets (v3.6.5).
+        before = self.path.read_text("utf-8")
         s.max_parallel = 3
         with mock.patch("steam_idle.safe_store.os.replace", side_effect=OSError("disk gone")):
             with self.assertRaises(OSError):

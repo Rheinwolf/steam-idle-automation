@@ -9,6 +9,15 @@ Steam Idle Automation consta de dos programas independientes, cada uno con su pr
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.6.5] – 2026-12-20
+
+### Seguridad – Emparejamiento guardado cifrado, códigos de un solo uso, el PC se vuelve a encontrar
+- **Secretos cifrados (Windows):** la clave Steam Web API, el código y el secreto de emparejamiento del móvil, la clave de IA y la de IsThereAnyDeal se guardan en `config.json` como `dpapi1:…`, cifrados con tu sesión de Windows (DPAPI, la bóveda que usan Edge y Chrome para las contraseñas). Los valores en texto plano de versiones anteriores se cifran en el primer inicio. Una copia en otro PC o cuenta de Windows no se puede abrir: vuelve a emparejar allí. Linux y macOS mantienen texto plano.
+- **Códigos de un solo uso:** la app envía ahora un código que cambia cada 30 segundos (TOTP según RFC 6238, HMAC-SHA256, 8 dígitos) en lugar del código de emparejamiento. El PC acepta el código actual ±30 segundos y le dice al móvil su hora si los relojes no coinciden. La página web y las versiones antiguas de la app siguen usando el código de emparejamiento.
+- **Contraseña propia:** *Control remoto → Contraseña de los códigos de un solo uso …* genera una contraseña nueva de 128 caracteres o usa la tuya (16 a 128 caracteres visibles). Los móviles emparejados vuelven a escanear el código QR. Un emparejamiento nuevo (*Nuevo código*) recibe automáticamente una contraseña así de 128 caracteres.
+- **El PC se vuelve a encontrar:** si el router da al PC una dirección nueva, la app pregunta en la red local (difusión UDP en el puerto del control remoto). El PC responde solo con un identificador derivado del secreto y la app guarda la nueva dirección sola.
+- El emparejamiento ya sobrevivía a los reinicios (estaba en `config.json`); ahora se guarda cifrado y también sobrevive a una nueva dirección IP.
+
 ## [3.6.4] – 2026-12-20
 
 ### Cambiado – Un único registro de cambios común

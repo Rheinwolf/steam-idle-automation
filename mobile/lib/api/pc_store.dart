@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
+import 'app_prefs.dart';
 import 'models.dart';
 
 /// The paired PCs (address, port, pairing code), kept in the phone's safe:
@@ -28,6 +29,22 @@ class PcStore {
   }
 
   Future<void> save(List<Pc> pcs) => _s.write(key: _key, value: jsonEncode(pcs.map((p) => p.toJson()).toList()));
+
+  static const _prefsKey = 'prefs_v1';
+
+  /// Settings of the app itself (start screen, hidden PCs), v3.6.5.
+  Future<AppPrefs> loadPrefs() async {
+    try {
+      final raw = await _s.read(key: _prefsKey);
+      if (raw == null || raw.isEmpty) return const AppPrefs();
+      final j = jsonDecode(raw);
+      return j is Map ? AppPrefs.fromJson(j.cast<String, dynamic>()) : const AppPrefs();
+    } catch (_) {
+      return const AppPrefs();
+    }
+  }
+
+  Future<void> savePrefs(AppPrefs prefs) => _s.write(key: _prefsKey, value: jsonEncode(prefs.toJson()));
 
   Future<void> update(String id, Pc Function(Pc) change) async {
     final list = await load();

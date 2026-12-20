@@ -38,8 +38,26 @@ Steuere das PC-Programm vom Handy aus – keine Cloud, kein Konto. Das Handy spr
 - **Neues Zertifikat:** nie / bei jedem Start (Standard) / alle X Tage oder Wochen. Gekoppelte Handys übernehmen es von selbst.
 - Ein Browser warnt einmal pro Zertifikat (selbst erstellt) – das ist normal.
 
+## Bleibt gekoppelt (3.6.5)
+
+- Kopplungscode, Kopplungspasswort, Steam-API-Key, IsThereAnyDeal-Key und KI-Key liegen **verschlüsselt** in `config.json` (Windows-DPAPI – nur dein Windows-Konto auf diesem PC kann sie öffnen). Klartext älterer Versionen wird beim ersten Start verschlüsselt. Nach einem Neustart von App oder PC verbindet sich das Handy einfach wieder.
+- Die Handy-App bewahrt ihre Kopplungen im sicheren Speicher des Handys auf (Keystore / Keychain).
+- **Neue IP-Adresse?** Die App fragt im Heimnetz nach ihrem PC (über eine ID aus dem Kopplungspasswort) und übernimmt die neue Adresse selbst. iPhone: Per Sideloading installierte Apps dürfen diese Suche evtl. nicht senden – dann die neue Adresse einmal eintippen.
+
+## Einmal-Codes (3.6.5)
+
+- Die App schickt nicht mehr den festen Code, sondern einen **8-stelligen Einmal-Code** (TOTP, RFC 6238, HMAC-SHA256), der alle 30 Sekunden wechselt und aus dem Kopplungspasswort entsteht. Ein abgefangener Code ist eine halbe Minute später wertlos.
+- Eine neue Kopplung bekommt ein zufälliges **128-stelliges Passwort**. *🔑 Passwort für Einmal-Codes …* erzeugt ein neues oder nimmt dein eigenes (16–128 sichtbare Zeichen). Eine Änderung trennt alle Handys – QR-Code neu scannen.
+- Die Uhren von Handy und PC dürfen etwas abweichen; die App gleicht das selbst aus. Die Browser-Seite nutzt weiter den Kopplungscode.
+
+## App-Einstellungen (3.6.5)
+
+Zahnrad in der App: **Startbildschirm** – automatisch (direkt zum PC, wenn nur einer angezeigt wird), immer die Übersicht, der zuletzt geöffnete PC oder ein fester PC. **Angezeigte PCs** – PCs, die du nicht nutzt, ausblenden; sie bleiben gekoppelt.
+
 ## Unterwegs
 
 [Tailscale](https://tailscale.com/) auf PC und Handy installieren und die mit *Tailscale* markierte Adresse (100.x.x.x) nehmen. Keinen Port im Router öffnen.
+
+**Proton VPN & Co. helfen hier nicht:** Sie führen das Handy ins Internet, nicht zu deinen eigenen Geräten, und Android erlaubt nur ein VPN gleichzeitig. Tailscale (privat kostenlos) verbindet deine eigenen Geräte direkt und verschlüsselt.
 
 Entwickler: Die API ist in [`docs/REMOTE_API.md`](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/REMOTE_API.md) beschrieben.

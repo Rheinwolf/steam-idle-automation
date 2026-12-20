@@ -9,6 +9,15 @@ Steam Idle Automation bestaat uit twee zelfstandige programma's, elk met een eig
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.6.5] – 2026-12-20
+
+### Beveiliging – Koppeling versleuteld opgeslagen, eenmalige codes, de pc wordt teruggevonden
+- **Versleutelde geheimen (Windows):** de Steam Web API-sleutel, de koppelcode en het koppelgeheim van de telefoon, de AI-sleutel en de IsThereAnyDeal-sleutel staan in `config.json` als `dpapi1:…`, versleuteld met je Windows-aanmelding (DPAPI, de kluis die Edge en Chrome voor wachtwoorden gebruiken). Platte tekst van oudere versies wordt bij de eerste start versleuteld. Een kopie op een andere pc of Windows-account is niet te openen – koppel daar opnieuw. Linux en macOS houden platte tekst.
+- **Eenmalige codes:** de app stuurt nu een code die elke 30 seconden verandert (TOTP volgens RFC 6238, HMAC-SHA256, 8 cijfers) in plaats van de koppelcode. De pc accepteert de code van nu ±30 seconden en geeft de telefoon zijn tijd als de klokken verschillen. De browserpagina en oudere app-versies blijven de koppelcode gebruiken.
+- **Eigen wachtwoord:** *Afstandsbediening → Wachtwoord voor eenmalige codes …* maakt een nieuw wachtwoord van 128 tekens of neemt je eigen (16 tot 128 zichtbare tekens). Gekoppelde telefoons scannen daarna de QR-code opnieuw. Een nieuwe koppeling (*Nieuwe code*) krijgt automatisch zo’n wachtwoord van 128 tekens.
+- **De pc wordt teruggevonden:** krijgt de pc van de router een nieuw adres, dan vraagt de app het thuisnetwerk (UDP-broadcast op de poort van de afstandsbediening). De pc antwoordt alleen met een ID uit het koppelgeheim en de app onthoudt het nieuwe adres zelf.
+- De koppeling overleefde herstarts al (ze stond in `config.json`); nu staat ze versleuteld en overleeft ze ook een nieuw IP-adres.
+
 ## [3.6.4] – 2026-12-20
 
 ### Gewijzigd – Eén gezamenlijk wijzigingslogboek

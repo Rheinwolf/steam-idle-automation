@@ -109,3 +109,14 @@ minutes_n	%1$d min
 n_offline	Al %1$d minuten onbereikbaar – staat de pc nog aan?
 n_back	Weer bereikbaar
 n_channel_offline	Pc-offline-alarm
+settings_title	App-instellingen
+start_title	Startscherm
+start_hint	Met welk scherm de app opent.
+start_auto	Automatisch – direct de pc als er maar één wordt getoond
+start_overview	Altijd het pc-overzicht
+start_last	De laatst gebruikte pc
+start_pc	%1$s direct openen
+shown_title	Pc's in het overzicht
+shown_hint	Verborgen pc's blijven gekoppeld en sturen nog meldingen.
+hidden_show	%1$d verborgen pc's tonen
+hidden_hide	Weer verbergen

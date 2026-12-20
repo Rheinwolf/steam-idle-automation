@@ -9,6 +9,15 @@ O Steam Idle Automation é formado por dois programas independentes, cada um com
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.6.5] – 2026-12-20
+
+### Segurança – Pareamento salvo criptografado, códigos de uso único, o PC é encontrado de novo
+- **Segredos criptografados (Windows):** a chave Steam Web API, o código e o segredo de pareamento do celular, a chave de IA e a do IsThereAnyDeal ficam em `config.json` como `dpapi1:…`, criptografados com o seu login do Windows (DPAPI, o cofre que o Edge e o Chrome usam para senhas). Valores em texto puro de versões antigas são criptografados no primeiro início. Uma cópia em outro PC ou conta do Windows não abre – pareie de novo lá. Linux e macOS mantêm texto puro.
+- **Códigos de uso único:** o app agora envia um código que muda a cada 30 segundos (TOTP conforme a RFC 6238, HMAC-SHA256, 8 dígitos) em vez do código de pareamento. O PC aceita o código atual ±30 segundos e informa ao celular a hora dele quando os relógios diferem. A página do navegador e versões antigas do app continuam usando o código de pareamento.
+- **Senha própria:** *Controle remoto → Senha dos códigos de uso único …* gera uma nova senha de 128 caracteres ou usa a sua (16 a 128 caracteres visíveis). Os celulares pareados escaneiam o QR code de novo. Um novo pareamento (*Novo código*) recebe automaticamente uma senha assim de 128 caracteres.
+- **O PC é encontrado de novo:** quando o roteador dá um novo endereço ao PC, o app pergunta na rede de casa (broadcast UDP na porta do controle remoto). O PC responde só com um ID derivado do segredo, e o app guarda o novo endereço sozinho.
+- O pareamento já sobrevivia a reinícios (ficava em `config.json`); agora fica criptografado e também sobrevive a um novo endereço IP.
+
 ## [3.6.4] – 2026-12-20
 
 ### Alterado – Um registro de mudanças comum

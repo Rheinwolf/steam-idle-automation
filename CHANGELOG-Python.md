@@ -4,6 +4,11 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [3.6.5] – 2026-12-20
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+- **Tests:** +19 (`tests/test_pairing_v365.py`)
+
 ## [3.6.4] – 2026-12-20
 
 No individual changes – see the [shared change log](CHANGELOG.md).

@@ -4,6 +4,13 @@
 
 Die Handy-App hat dieselbe Versionsnummer wie die PC-Programme und wird für jedes Release neu gebaut. Fehlt hier eine Version, hat sich an der App darin nichts geändert.
 
+## [3.6.5] – 2026-12-20
+
+### Neu – Startbildschirm, ausgeblendete PCs, Einmal-Codes
+- **App-Einstellungen** (Zahnrad): Startbildschirm wählen – automatisch (direkt der PC, wenn nur einer angezeigt wird), immer die Übersicht, der zuletzt benutzte PC oder ein fester PC – und PCs in der Übersicht ausblenden (sie bleiben gekoppelt und melden sich weiter).
+- **Einmal-Codes** und **PC unter neuer Adresse finden** – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md). Auf dem iPhone braucht das Wiederfinden Apples Multicast-Erlaubnis, die per Sideloading installierte Apps nicht bekommen; dort die neue Adresse eintippen.
+- **Tests:** +3 (`app_prefs_test.dart`), +2 mit dem Test-PC (`live_pc_test.dart`), insgesamt 30.
+
 ## [3.3.4] – 2026-12-19
 
 ### Neu – Alarm, wenn der PC offline geht

@@ -66,6 +66,32 @@ void main() {
     await expectLater(none.status(), throwsA(isA<CertError>()));
   }, skip: tlsSkip);
 
+  // v3.6.5: one-time codes and finding a PC that moved to another address (both fake PCs have the secret).
+  test('one-time codes replace the pairing code when the app knows the secret', () async {
+    final base = 'http://$addr';
+    expect((await Api(base, 'WRONGCOD', secret: secret).status()).host, isNotEmpty);
+    await expectLater(Api(base, 'WRONGCOD', secret: 'wrong-secret').status(), throwsA(isA<AuthError>()));
+    expect(Api(base, 'X', secret: secret).authHeader(), matches(RegExp(r'^SIA-OTP \d{8}$')));
+    expect(Api(base, 'TESTTEST').authHeader(), 'Bearer TESTTEST');
+  }, skip: skip);
+
+  test('a PC at a new address is found on the home network and remembered', () async {
+    final port = int.parse(addr!.split(':').last);
+    Api.discoverTarget = InternetAddress.loopbackIPv4;
+    try {
+      expect(await Api.discover(secret, port), '127.0.0.1');
+      expect(await Api.discover('wrong-secret', port, wait: const Duration(milliseconds: 500)), isNull);
+      String? moved;
+      // 192.0.2.1 = TEST-NET, nobody answers there: the old address of the PC.
+      final api = Api('http://192.0.2.1:$port', 'TESTTEST', secret: secret, pcPort: port, onHostChanged: (h) => moved = h);
+      expect((await api.status()).host, isNotEmpty);
+      expect(moved, '127.0.0.1');
+      expect(api.baseUrl, 'http://127.0.0.1:$port');
+    } finally {
+      Api.discoverTarget = null;
+    }
+  }, skip: skip, timeout: const Timeout(Duration(seconds: 60)));
+
   test('an address nobody answers on is "offline"', () async {
     await expectLater(Api('http://127.0.0.1:1', 'X').status(), throwsA(isA<OfflineError>()));
   });

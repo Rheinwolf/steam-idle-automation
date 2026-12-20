@@ -187,6 +187,19 @@ jobs:
           cd "$W"
           dart run tool/credstore_selftest.dart
 
+      - name: Secrets in config.json – DPAPI shared by Python and Dart (v3.6.5)
+        shell: bash
+        run: |
+          # The Python app seals, the Dart app opens and seals, the Python app opens.
+          W="$RUNNER_TEMP/secrettest"
+          mkdir -p "$W/tool" "$W/lib/core"
+          cp flutter_preview/tool/secret_box_selftest.dart "$W/tool/"
+          cp flutter_preview/lib/core/secret_box.dart "$W/lib/core/"
+          S="$PWD/packaging/secret_box_selftest.py"
+          (cd "$W" && python "$S" write)
+          (cd "$W" && dart run tool/secret_box_selftest.dart shared.json)
+          (cd "$W" && python "$S" check)
+
   combo-setup:
     name: Setups dry run – single + combo, install + update (windows-x64)
     runs-on: windows-latest

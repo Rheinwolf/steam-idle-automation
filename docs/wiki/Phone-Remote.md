@@ -38,8 +38,26 @@ Overview with progress and time left; start/stop Playtime, Achievements and Free
 - **New certificate:** never / at every start (default) / every X days or weeks. Paired phones take it over by themselves.
 - A browser warns once per certificate (self-made) – that is expected.
 
+## Stays paired (3.6.5)
+
+- Pairing code, pairing password, Steam API key, IsThereAnyDeal key and AI key are stored **encrypted** in `config.json` (Windows DPAPI – only your Windows account on this PC can open them). Plain values of older versions are encrypted at the first start. After a restart of the app or the PC the phone simply connects again.
+- The phone app keeps its pairings in the phone's secure storage (Keystore / Keychain).
+- **New IP address?** The app asks the home network for its PC (by an ID made from the pairing password) and takes the new address by itself. iPhone: sideloaded apps may not send this search – type the new address once.
+
+## One-time codes (3.6.5)
+
+- The app no longer sends the fixed code but an **8-digit one-time code** (TOTP, RFC 6238, HMAC-SHA256) that changes every 30 seconds and is made from the pairing password. A code someone catches is worthless half a minute later.
+- A new pairing gets a random **128-character password**. *🔑 Password for one-time codes …* makes a new one or takes your own (16–128 visible characters). Changing it disconnects every phone – scan the QR code again.
+- Phone and PC clocks may differ a little; the app corrects that by itself. The browser page keeps using the pairing code.
+
+## App settings (3.6.5)
+
+Gear icon in the app: **Start screen** – automatic (straight to the PC when only one is shown), always the overview, the PC opened last, or one fixed PC. **Shown PCs** – hide PCs you don't use; they stay paired.
+
 ## On the road
 
 Install [Tailscale](https://tailscale.com/) on PC and phone and use the address marked *Tailscale* (100.x.x.x). Don't open a port in your router.
+
+**Proton VPN & co. don't help here:** they lead your phone to the internet, not to your own devices, and Android runs only one VPN at a time. Tailscale (free for private use) connects your own devices directly and encrypted.
 
 Developers: the API is described in [`docs/REMOTE_API.md`](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/REMOTE_API.md).

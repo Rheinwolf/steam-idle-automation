@@ -38,8 +38,26 @@ Resumen con progreso y tiempo restante; iniciar/detener Tiempo de juego, Logros 
 - **Nuevo certificado:** nunca / en cada inicio (defecto) / cada X días o semanas. Los móviles emparejados lo adoptan solos.
 - Un navegador avisa una vez por certificado (autofirmado) – es lo esperado.
 
+## Sigue emparejado (3.6.5)
+
+- El código de emparejamiento, la contraseña de emparejamiento, la clave de la API de Steam, la clave de IsThereAnyDeal y la clave de IA se guardan **cifrados** en `config.json` (DPAPI de Windows: solo tu cuenta de Windows en este PC puede abrirlos). Los valores en texto plano de versiones anteriores se cifran en el primer inicio. Tras reiniciar la app o el PC, el teléfono simplemente vuelve a conectarse.
+- La app del teléfono guarda sus emparejamientos en el almacenamiento seguro del teléfono (Keystore / Keychain).
+- **¿Nueva dirección IP?** La app pregunta en la red de casa por su PC (con un ID derivado de la contraseña de emparejamiento) y adopta la nueva dirección sola. iPhone: las apps instaladas por sideloading quizá no puedan enviar esta búsqueda; escribe la nueva dirección una vez.
+
+## Códigos de un solo uso (3.6.5)
+
+- La app ya no envía el código fijo, sino un **código de un solo uso de 8 dígitos** (TOTP, RFC 6238, HMAC-SHA256) que cambia cada 30 segundos y se genera a partir de la contraseña de emparejamiento. Un código interceptado no vale nada medio minuto después.
+- Un emparejamiento nuevo recibe una **contraseña aleatoria de 128 caracteres**. *🔑 Contraseña para códigos de un solo uso …* crea una nueva o usa la tuya (16–128 caracteres visibles). Cambiarla desconecta todos los teléfonos: vuelve a escanear el código QR.
+- Los relojes del teléfono y del PC pueden diferir un poco; la app lo corrige sola. La página del navegador sigue usando el código de emparejamiento.
+
+## Ajustes de la app (3.6.5)
+
+Icono de engranaje en la app: **Pantalla de inicio**: automática (directo al PC si solo se muestra uno), siempre la vista general, el último PC abierto o un PC fijo. **PC mostrados**: oculta los PC que no usas; siguen emparejados.
+
 ## Fuera de casa
 
 Instala [Tailscale](https://tailscale.com/) en el PC y el móvil y usa la dirección marcada *Tailscale* (100.x.x.x). No abras puertos en el router.
+
+**Proton VPN y similares no sirven aquí:** llevan el teléfono a internet, no a tus propios dispositivos, y Android solo permite una VPN a la vez. Tailscale (gratis para uso privado) conecta tus dispositivos directamente y cifrado.
 
 Desarrolladores: la API está descrita en [`docs/REMOTE_API.md`](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/REMOTE_API.md).

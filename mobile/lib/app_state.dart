@@ -4,6 +4,7 @@ import 'dart:math';
 import 'package:flutter/foundation.dart';
 
 import 'api/api.dart';
+import 'api/app_prefs.dart';
 import 'api/models.dart';
 import 'api/pairing.dart';
 import 'api/pc_store.dart';
@@ -35,6 +36,26 @@ class AppState extends ChangeNotifier {
   List<Pc> pcs = [];
   bool loaded = false;
 
+  /// Start screen and hidden PCs (v3.6.5).
+  AppPrefs prefs = const AppPrefs();
+
+  /// The overview also lists the hidden PCs (tapped "show").
+  bool showHidden = false;
+
+  /// PCs listed in the overview.
+  List<Pc> get shownPcs => showHidden ? pcs : pcs.where((p) => !prefs.hidden.contains(p.id)).toList();
+
+  void toggleShowHidden() {
+    showHidden = !showHidden;
+    notifyListeners();
+  }
+
+  Future<void> setPrefs(AppPrefs p) async {
+    prefs = p;
+    await _store.savePrefs(p);
+    notifyListeners();
+  }
+
   // ---- the open PC ----
   String? openId;
   Status? status;
@@ -61,14 +82,18 @@ class AppState extends ChangeNotifier {
   /// API client that stores a renewed certificate pin of [pc] right away.
   Api _api(Pc pc) => Api.forPc(pc, onPinChanged: (fp) {
         unawaited(_saveAll([for (final p in pcs) p.id == pc.id ? p.copyWith(fp: fp) : p]));
+      }, onHostChanged: (host) {
+        // v3.6.5: the PC answered at a new address (router gave it another IP): remember it.
+        unawaited(_saveAll([for (final p in pcs) p.id == pc.id ? p.copyWith(host: host) : p]));
       });
 
   Pc? get current => pcs.where((p) => p.id == openId).firstOrNull;
 
   Future<void> init() async {
     pcs = await _store.load();
+    prefs = await _store.loadPrefs();
     loaded = true;
-    if (pcs.length == 1) openId = pcs.first.id;
+    openId = prefs.startPc([for (final p in pcs) p.id]);
     notifyListeners();
     if (pcs.any((p) => p.notify)) unawaited(Background.schedule());
     if (openId != null) unawaited(open(openId!));
@@ -77,6 +102,10 @@ class AppState extends ChangeNotifier {
   Future<void> open(String id) async {
     if (pcs.every((p) => p.id != id)) return;
     openId = id;
+    if (prefs.lastOpen != id) {
+      prefs = prefs.copyWith(lastOpen: id);
+      unawaited(_store.savePrefs(prefs));
+    }
     status = null;
     ping = null;
     log = [];
@@ -301,6 +330,9 @@ class AppState extends ChangeNotifier {
 
   Future<void> forget(String id) async {
     await _saveAll(pcs.where((p) => p.id != id).toList());
+    if (prefs.hidden.contains(id) || prefs.start == id) {
+      await setPrefs(prefs.copyWith(start: prefs.start == id ? 'auto' : null, hidden: {...prefs.hidden}..remove(id)));
+    }
     openId = null;
     notifyListeners();
   }

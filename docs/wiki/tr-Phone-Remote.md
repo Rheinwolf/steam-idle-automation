@@ -38,8 +38,26 @@ PC programını telefonunuzdan kontrol edin – bulut yok, hesap yok. Telefon do
 - **Yeni sertifika:** asla / her başlatmada (varsayılan) / her X günde veya haftada. Eşleşmiş telefonlar onu kendiliğinden devralır.
 - Tarayıcı her sertifika için bir kez uyarır (kendi yapımı) – bu beklenen bir durumdur.
 
+## Eşleşme kalır (3.6.5)
+
+- Eşleştirme kodu, eşleştirme parolası, Steam API anahtarı, IsThereAnyDeal anahtarı ve yapay zekâ anahtarı `config.json` içinde **şifreli** saklanır (Windows DPAPI – yalnızca bu bilgisayardaki Windows hesabınız açabilir). Eski sürümlerin düz metin değerleri ilk açılışta şifrelenir. Uygulama veya bilgisayar yeniden başlatıldıktan sonra telefon kendiliğinden yeniden bağlanır.
+- Telefon uygulaması eşleşmeleri telefonun güvenli deposunda tutar (Keystore / Keychain).
+- **Yeni IP adresi mi?** Uygulama ev ağında bilgisayarını arar (eşleştirme parolasından türetilen bir kimlikle) ve yeni adresi kendisi alır. iPhone: sideloading ile kurulan uygulamalar bu aramayı gönderemeyebilir – yeni adresi bir kez yazın.
+
+## Tek kullanımlık kodlar (3.6.5)
+
+- Uygulama artık sabit kodu değil, her 30 saniyede değişen ve eşleştirme parolasından üretilen **8 haneli tek kullanımlık bir kod** (TOTP, RFC 6238, HMAC-SHA256) gönderir. Yakalanan bir kod yarım dakika sonra işe yaramaz.
+- Yeni bir eşleştirme rastgele **128 karakterlik bir parola** alır. *🔑 Tek kullanımlık kod parolası …* yenisini üretir veya kendi parolanızı alır (16–128 görünür karakter). Değiştirmek tüm telefonların bağlantısını keser – QR kodunu yeniden tarayın.
+- Telefon ve bilgisayar saatleri biraz farklı olabilir; uygulama bunu kendisi düzeltir. Tarayıcı sayfası eşleştirme kodunu kullanmaya devam eder.
+
+## Uygulama ayarları (3.6.5)
+
+Uygulamadaki dişli simgesi: **Başlangıç ekranı** – otomatik (yalnızca biri gösteriliyorsa doğrudan o bilgisayara), her zaman genel bakış, son açılan bilgisayar veya sabit bir bilgisayar. **Gösterilen bilgisayarlar** – kullanmadığınız bilgisayarları gizleyin; eşleşmeleri kalır.
+
 ## Yolda
 
 PC ve telefona [Tailscale](https://tailscale.com/) kurun ve *Tailscale* işaretli adresi (100.x.x.x) kullanın. Modeminizde port açmayın.
+
+**Proton VPN ve benzerleri burada işe yaramaz:** telefonu kendi cihazlarınıza değil internete götürürler ve Android aynı anda yalnızca bir VPN çalıştırır. Tailscale (kişisel kullanım için ücretsiz) kendi cihazlarınızı doğrudan ve şifreli bağlar.
 
 Geliştiriciler: API [`docs/REMOTE_API.md`](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/REMOTE_API.md) içinde açıklanmıştır.

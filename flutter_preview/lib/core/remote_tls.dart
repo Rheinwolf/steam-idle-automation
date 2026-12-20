@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 import 'dart:math' as math;
+import 'dart:typed_data';
 import 'package:basic_utils/basic_utils.dart' show CryptoUtils;
 import 'package:pointycastle/export.dart' show ECPrivateKey, ECPublicKey;
 import 'package:pointycastle/asn1.dart';
@@ -110,14 +111,76 @@ class RemoteTls {
     return [for (var i = 0; i < end; i += 4) up.substring(i, math.min(i + 4, end))].join(' ');
   }
 
-  static String newPairSecret([math.Random? rng]) {
-    final r = rng ?? math.Random.secure();
-    return base64Url.encode(List.generate(32, (_) => r.nextInt(256))).replaceAll('=', '');
-  }
+  /// Secret for a new pairing. Since v3.6.5 a 128-character password (also the key of
+  /// the one-time codes); older 43-character secrets stay valid.
+  static String newPairSecret([math.Random? rng]) => generatePassword(secretMax, rng);
 
   /// HMAC-SHA256 that proves a new certificate comes from the PC the phone paired with.
   static String certProof(String secret, String fpHex) =>
       Hmac(sha256, utf8.encode(secret)).convert(ascii.encode('$proofPrefix${fpHex.toLowerCase()}')).toString();
+
+  // v3.6.5: own password for the one-time codes (16–128 visible ASCII characters).
+  static const secretMin = 16, secretMax = 128;
+  static const passwordAlphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789-_.~';
+
+  /// Random password for the one-time codes (default 128 characters).
+  static String generatePassword([int length = secretMax, math.Random? rng]) {
+    final r = rng ?? math.Random.secure();
+    final n = length.clamp(secretMin, secretMax);
+    return List.generate(n, (_) => passwordAlphabet[r.nextInt(passwordAlphabet.length)]).join();
+  }
+
+  /// '' when [text] can be the pairing secret, else 'short', 'long' or 'chars'.
+  static String secretProblem(String text) {
+    if (text.length < secretMin) return 'short';
+    if (text.length > secretMax) return 'long';
+    if (text.codeUnits.any((c) => c < 33 || c > 126)) return 'chars';
+    return '';
+  }
+
+  // -- one-time codes (v3.6.5), same as remote_tls.py -------------------------
+  // TOTP as in RFC 6238 with HMAC-SHA256, 30-second steps and 8 digits; the key is
+  // the 256-bit pairing secret. The paired phone app sends a fresh code with every
+  // request (`Authorization: SIA-OTP <code>`) instead of the 8-character code.
+  static const otpStep = 30;
+  static const otpDigits = 8;
+  static const _pcIdLabel = 'sia-pc-id-v1';
+
+  /// The one-time code of the 30-second step at [atSeconds] (Unix time, default: now).
+  static String otpCode(String secret, {int? atSeconds, int stepOffset = 0}) {
+    final t = atSeconds ?? DateTime.now().millisecondsSinceEpoch ~/ 1000;
+    final counter = t ~/ otpStep + stepOffset;
+    final msg = Uint8List(8);
+    ByteData.view(msg.buffer).setInt64(0, counter);
+    final mac = Hmac(sha256, utf8.encode(secret)).convert(msg).bytes;
+    final o = mac[mac.length - 1] & 0x0f;
+    final value = ((mac[o] & 0x7f) << 24) | (mac[o + 1] << 16) | (mac[o + 2] << 8) | mac[o + 3];
+    return (value % 100000000).toString().padLeft(otpDigits, '0');
+  }
+
+  /// True when [given] is the code of now or of [window] steps before/after (clock drift).
+  static bool otpMatches(String given, String secret, {int? atSeconds, int window = 1}) {
+    final digits = given.replaceAll(RegExp(r'[^0-9]'), '');
+    if (secret.isEmpty || digits.length != otpDigits) return false;
+    var ok = false;
+    for (var off = -window; off <= window; off++) {
+      ok |= _sameText(digits, otpCode(secret, atSeconds: atSeconds, stepOffset: off));
+    }
+    return ok;
+  }
+
+  /// Stable, secret-derived ID a phone uses to find its PC again at a new address.
+  static String pcId(String secret) =>
+      Hmac(sha256, utf8.encode(secret)).convert(ascii.encode(_pcIdLabel)).toString().substring(0, 16);
+
+  static bool _sameText(String a, String b) {
+    if (a.length != b.length) return false;
+    var diff = 0;
+    for (var i = 0; i < a.length; i++) {
+      diff |= a.codeUnitAt(i) ^ b.codeUnitAt(i);
+    }
+    return diff == 0;
+  }
 
   /// Whether a working certificate should be replaced now.
   static bool renewDue(String mode, DateTime created, int every, String unit, {required bool starting, DateTime? now}) {

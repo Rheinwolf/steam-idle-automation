@@ -109,3 +109,14 @@ minutes_n	%1$d 分鐘
 n_offline	已 %1$d 分鐘無法連線 – 電腦還在運作嗎?
 n_back	已恢復連線
 n_channel_offline	電腦離線提醒
+settings_title	App 設定
+start_title	啟動畫面
+start_hint	App 開啟時顯示的畫面。
+start_auto	自動 – 只顯示一台電腦時直接開啟它
+start_overview	一律顯示電腦清單
+start_last	上次使用的電腦
+start_pc	直接開啟 %1$s
+shown_title	清單中的電腦
+shown_hint	隱藏的電腦仍保持配對，並繼續傳送通知。
+hidden_show	顯示 %1$d 台隱藏的電腦
+hidden_hide	再次隱藏
