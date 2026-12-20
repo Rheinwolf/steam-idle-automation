@@ -218,10 +218,11 @@ Steam Idle Automation は **2つの独立したプログラム** として提供
 | 1.1.2 | 時計の横で動き続ける（概要つきのトレイアイコン）、ウィンドウを記憶 | ✅ |
 | 1.1.3 | Steam プロフィールの確認を設定で説明し、やり直し可能に。プロフィールの数を修正 | ✅ |
 | 1.1.4 | ロードマップを再び完全に、各リリースが GitHub のデプロイメントに | ✅ |
+| 1.1.5 | 独自ブートローダーとファイル情報（発行元 Rheinwolf）付きの Windows .exe、Defender の誤検知を削減 | ✅ |
 
 ## コミュニティ
 
-[行動規範](CODE_OF_CONDUCT.md) · [貢献ガイド](CONTRIBUTING.md) · [セキュリティポリシー](SECURITY.md) · [アクセシビリティ](ACCESSIBILITY.md) · [サポート](SUPPORT.md) · [Wiki](https://github.com/Rheinwolf/steam-idle-automation/wiki/ja-Home)
+[行動規範](CODE_OF_CONDUCT.md) · [貢献ガイド](CONTRIBUTING.md) · [セキュリティポリシー](SECURITY.md) · [コード署名](CODE_SIGNING.md) · [アクセシビリティ](ACCESSIBILITY.md) · [サポート](SUPPORT.md) · [Wiki](https://github.com/Rheinwolf/steam-idle-automation/wiki/ja-Home)
 
 ## 免責事項
 

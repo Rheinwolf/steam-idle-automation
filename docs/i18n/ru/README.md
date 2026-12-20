@@ -218,10 +218,11 @@ Steam Idle Automation выпускается как **две независим�
 | 1.1.2 | Продолжает работать рядом с часами (значок в трее с обзором), запоминает окно | ✅ |
 | 1.1.3 | Проверка профиля Steam объяснена в настройках и запускается заново; число в профиле исправлено | ✅ |
 | 1.1.4 | Дорожная карта снова полная, каждый релиз становится развёртыванием на GitHub | ✅ |
+| 1.1.5 | .exe для Windows с собственным загрузчиком и сведениями о файле (издатель Rheinwolf), меньше ложных тревог Defender | ✅ |
 
 ## Сообщество
 
-[Кодекс поведения](CODE_OF_CONDUCT.md) · [Как помочь](CONTRIBUTING.md) · [Политика безопасности](SECURITY.md) · [Доступность](ACCESSIBILITY.md) · [Поддержка](SUPPORT.md) · [Вики](https://github.com/Rheinwolf/steam-idle-automation/wiki/ru-Home)
+[Кодекс поведения](CODE_OF_CONDUCT.md) · [Как помочь](CONTRIBUTING.md) · [Политика безопасности](SECURITY.md) · [Подпись кода](CODE_SIGNING.md) · [Доступность](ACCESSIBILITY.md) · [Поддержка](SUPPORT.md) · [Вики](https://github.com/Rheinwolf/steam-idle-automation/wiki/ru-Home)
 
 ## Отказ от ответственности
 

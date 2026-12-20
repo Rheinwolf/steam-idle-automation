@@ -218,10 +218,11 @@ Program mówi **MCP** (Model Context Protocol) – otwartym standardem, który r
 | 1.1.2 | Działa dalej obok zegara (ikona w zasobniku z podglądem), zapamiętuje okno | ✅ |
 | 1.1.3 | Sprawdzanie profilu Steam objaśnione w ustawieniach i możliwe do ponowienia; poprawiona liczba w profilu | ✅ |
 | 1.1.4 | Mapa drogowa znowu kompletna, każde wydanie staje się wdrożeniem na GitHubie | ✅ |
+| 1.1.5 | .exe dla Windows z własnym bootloaderem i szczegółami pliku (wydawca Rheinwolf), mniej fałszywych alarmów Defendera | ✅ |
 
 ## Społeczność
 
-[Kodeks postępowania](CODE_OF_CONDUCT.md) · [Jak pomóc](CONTRIBUTING.md) · [Polityka bezpieczeństwa](SECURITY.md) · [Dostępność](ACCESSIBILITY.md) · [Pomoc](SUPPORT.md) · [Wiki](https://github.com/Rheinwolf/steam-idle-automation/wiki/pl-Home)
+[Kodeks postępowania](CODE_OF_CONDUCT.md) · [Jak pomóc](CONTRIBUTING.md) · [Polityka bezpieczeństwa](SECURITY.md) · [Podpisywanie kodu](CODE_SIGNING.md) · [Dostępność](ACCESSIBILITY.md) · [Pomoc](SUPPORT.md) · [Wiki](https://github.com/Rheinwolf/steam-idle-automation/wiki/pl-Home)
 
 ## Zastrzeżenie
 

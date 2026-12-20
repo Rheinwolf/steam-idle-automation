@@ -43,7 +43,7 @@ Steam はアカウントごとに同時 32 本まで。30 本ならあなたの�
 | ログインウィンドウがすぐ閉じる | Edge/Chrome の更新。もう一度試すか、別のブラウザーで。 |
 | スマホが接続できない | 同じ Wi-Fi？ファイアウォールは許可した？リモコンはオン？正しいアドレス（127.0.0.1 ではない）？外出先：Tailscale。 |
 | ブラウザーが証明書について警告する | 想定どおり（自作の証明書）。1 回続行してください。 |
-| SmartScreen / ウイルス対策が警告する | プログラムはコード署名されていません。公式の Releases ページからのみダウンロードしてください。 |
+| Defender / SmartScreen / ウイルス対策が警告する（「Trojan」「Wacatac」） | 誤検知です。プログラムはコード署名されておらず、PyInstaller でパックされています。公式の Releases ページからのみダウンロードし、表示された SHA-256 と照合してください。その後 Windows セキュリティで *許可* し、[microsoft.com/wdsi/filesubmission](https://www.microsoft.com/en-us/wdsi/filesubmission) で報告してください（*Incorrectly detected*）。 |
 | macOS：「アプリが壊れている」 | `xattr -cr /Applications/SteamIdleAutomation.app` |
 
 ## ログ

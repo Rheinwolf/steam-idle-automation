@@ -218,10 +218,11 @@ Steam Idle Automation 以 **兩個獨立程式** 提供，你可以分別安裝�
 | 1.1.2 | 在時鐘旁繼續執行（帶概覽的托盤圖示），記住視窗 | ✅ |
 | 1.1.3 | 在設定中說明 Steam 個人資料檢查並可重新開始；修正個人資料數字 | ✅ |
 | 1.1.4 | 路線圖重新完整，每次釋出都成為 GitHub 部署 | ✅ |
+| 1.1.5 | Windows .exe 使用自建開機載入程式並附檔案資訊（發行者 Rheinwolf），減少 Defender 誤報 | ✅ |
 
 ## 社群
 
-[行為準則](CODE_OF_CONDUCT.md) · [貢獻指南](CONTRIBUTING.md) · [安全政策](SECURITY.md) · [無障礙](ACCESSIBILITY.md) · [支援](SUPPORT.md) · [Wiki](https://github.com/Rheinwolf/steam-idle-automation/wiki/zh-TW-Home)
+[行為準則](CODE_OF_CONDUCT.md) · [貢獻指南](CONTRIBUTING.md) · [安全政策](SECURITY.md) · [程式碼簽章](CODE_SIGNING.md) · [無障礙](ACCESSIBILITY.md) · [支援](SUPPORT.md) · [Wiki](https://github.com/Rheinwolf/steam-idle-automation/wiki/zh-TW-Home)
 
 ## 免責聲明
 

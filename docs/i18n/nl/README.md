@@ -218,10 +218,11 @@ Het programma spreekt **MCP** (Model Context Protocol), de open standaard die Cl
 | 1.1.2 | Blijft naast de klok draaien (systeemvakpictogram met overzicht), onthoudt het venster | ✅ |
 | 1.1.3 | Steam-profielcontrole uitgelegd in de instellingen en opnieuw te starten; profielgetal gecorrigeerd | ✅ |
 | 1.1.4 | Roadmap weer volledig, elke release wordt een GitHub-deployment | ✅ |
+| 1.1.5 | Windows-.exe met eigen bootloader en bestandsdetails (uitgever Rheinwolf), minder vals alarm van Defender | ✅ |
 
 ## Community
 
-[Gedragscode](CODE_OF_CONDUCT.md) · [Bijdragen](CONTRIBUTING.md) · [Beveiligingsbeleid](SECURITY.md) · [Toegankelijkheid](ACCESSIBILITY.md) · [Ondersteuning](SUPPORT.md) · [Wiki](https://github.com/Rheinwolf/steam-idle-automation/wiki/nl-Home)
+[Gedragscode](CODE_OF_CONDUCT.md) · [Bijdragen](CONTRIBUTING.md) · [Beveiligingsbeleid](SECURITY.md) · [Codeondertekening](CODE_SIGNING.md) · [Toegankelijkheid](ACCESSIBILITY.md) · [Ondersteuning](SUPPORT.md) · [Wiki](https://github.com/Rheinwolf/steam-idle-automation/wiki/nl-Home)
 
 ## Disclaimer
 

@@ -43,7 +43,7 @@
 | نافذة تسجيل الدخول تُغلق فورًا | تحديث Edge/Chrome؛ حاول مجددًا، أو استخدم متصفحًا آخر. |
 | الهاتف لا يتصل | الشبكة نفسها؟ جدار الحماية مسموح؟ التحكم مفعّل؟ العنوان الصحيح (ليس 127.0.0.1)؟ خارج المنزل: Tailscale. |
 | المتصفح يحذّر من الشهادة | متوقع (شهادة ذاتية الصنع). تابع مرة واحدة. |
-| ‏SmartScreen / مضاد الفيروسات يحذّر | البرنامج غير موقّع رقميًا. نزّل فقط من صفحة Releases الرسمية. |
+| ‏Defender / SmartScreen / مضاد الفيروسات يحذّر («Trojan»، «Wacatac») | إنذار كاذب: البرنامج غير موقّع رقميًا ومحزوم بـ PyInstaller. نزّل فقط من صفحة Releases الرسمية وقارن قيمة SHA-256 المعروضة هناك. ثم اختر *سماح* في أمان Windows وأبلغ عنه في [microsoft.com/wdsi/filesubmission](https://www.microsoft.com/en-us/wdsi/filesubmission) (*Incorrectly detected*). |
 | macOS: «التطبيق تالف» | `xattr -cr /Applications/SteamIdleAutomation.app` |
 
 ## السجلات

@@ -4,6 +4,13 @@
 
 Beide programma's delen één versienummer en verschijnen in dezelfde release. Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [1.1.5] – 2026-12-20
+
+### Gewijzigd – Windows-.exe-bestanden lijken voor Microsoft Defender niet meer op malware
+- **Eigen bootloader:** de machine learning van Microsoft Defender zag de Portable van v1.1.4 aan voor een "Trojaans paard" – vals alarm. De oorzaak is de kant-en-klare PyInstaller-bootloader (de kleine uitpakker aan het begin van de .exe), die duizenden malwarebestanden byte voor byte delen. Elke release bouwt nu zijn eigen bootloader uit de broncode, en een controle stopt de release als de standaardversie terugkomt.
+- **Bestandsdetails:** elke Windows-.exe vermeldt nu uitgever (Rheinwolf), product, versie en copyright (rechtsklik → *Eigenschappen* → *Details*).
+- **FAQ:** wat te doen als Defender of een andere virusscanner het programma meldt.
+
 ## [1.1.3] – 2026-12-20
 
 ### Toegevoegd – Steam-profielcontrole: uitgelegd in de instellingen + opnieuw beginnen

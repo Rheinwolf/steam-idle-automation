@@ -220,10 +220,11 @@
 | 1.1.2 | يواصل العمل بجانب الساعة (أيقونة في شريط المهام مع نظرة عامة)، ويتذكر النافذة | ✅ |
 | 1.1.3 | شرح فحص ملف Steam الشخصي في الإعدادات وإمكانية إعادة بدئه؛ تصحيح رقم الملف الشخصي | ✅ |
 | 1.1.4 | خارطة الطريق كاملة من جديد، وكل إصدار يصبح عملية نشر على GitHub | ✅ |
+| 1.1.5 | ملفات ‎.exe‎ لنظام Windows بمُحمِّل إقلاع خاص وتفاصيل ملف (الناشر Rheinwolf)، إنذارات Defender الكاذبة أقل | ✅ |
 
 ## المجتمع
 
-[مدونة السلوك](CODE_OF_CONDUCT.md) · [المساهمة](CONTRIBUTING.md) · [سياسة الأمان](SECURITY.md) · [إمكانية الوصول](ACCESSIBILITY.md) · [الدعم](SUPPORT.md) · [الويكي](https://github.com/Rheinwolf/steam-idle-automation/wiki/ar-Home)
+[مدونة السلوك](CODE_OF_CONDUCT.md) · [المساهمة](CONTRIBUTING.md) · [سياسة الأمان](SECURITY.md) · [توقيع الشيفرة](CODE_SIGNING.md) · [إمكانية الوصول](ACCESSIBILITY.md) · [الدعم](SUPPORT.md) · [الويكي](https://github.com/Rheinwolf/steam-idle-automation/wiki/ar-Home)
 
 ## إخلاء المسؤولية
 

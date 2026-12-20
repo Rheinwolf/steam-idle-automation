@@ -43,7 +43,7 @@ Steam हर खाते में एक साथ 32 की अनुमत�
 | लॉगिन विंडो तुरंत बंद हो जाती है | Edge/Chrome अपडेट; फिर कोशिश करें, या दूसरा ब्राउज़र। |
 | फ़ोन कनेक्ट नहीं होता | एक ही Wi-Fi? फ़ायरवॉल की अनुमति दी? रिमोट चालू? सही पता (127.0.0.1 नहीं)? बाहर: Tailscale। |
 | ब्राउज़र सर्टिफ़िकेट की चेतावनी देता है | अपेक्षित (ख़ुद बनाया सर्टिफ़िकेट)। एक बार आगे बढ़ें। |
-| SmartScreen / एंटीवायरस चेतावनी देता है | प्रोग्राम कोड-साइन नहीं है। सिर्फ़ आधिकारिक Releases पेज से डाउनलोड करें। |
+| Defender / SmartScreen / एंटीवायरस चेतावनी देता है ("Trojan", "Wacatac") | झूठा अलार्म: प्रोग्राम कोड-साइन नहीं है और PyInstaller से पैक है। सिर्फ़ आधिकारिक Releases पेज से डाउनलोड करें और वहाँ दिखाया SHA-256 मिलाएँ। फिर Windows Security में *Allow* करें और [microsoft.com/wdsi/filesubmission](https://www.microsoft.com/en-us/wdsi/filesubmission) पर रिपोर्ट करें (*Incorrectly detected*)। |
 | macOS: "ऐप ख़राब है" | `xattr -cr /Applications/SteamIdleAutomation.app` |
 
 ## लॉग

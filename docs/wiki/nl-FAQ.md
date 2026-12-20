@@ -43,7 +43,7 @@ Ja: *Instellingen → AI-assistenten (MCP)*, zie [AI-assistenten](nl-AI-Assistan
 | Loginvenster sluit meteen | Edge/Chrome-update; opnieuw proberen of andere browser. |
 | Telefoon maakt geen verbinding | Zelfde wifi? Firewall toegestaan? Bediening aan? Juist adres (niet 127.0.0.1)? Onderweg: Tailscale. |
 | Browser waarschuwt over certificaat | Normaal (zelfgemaakt certificaat). Eén keer doorgaan. |
-| SmartScreen / virusscanner waarschuwt | Het programma is niet ondertekend. Download alleen van de officiële Releases-pagina. |
+| Defender / SmartScreen / virusscanner waarschuwt ("Trojan", "Wacatac") | Vals alarm: het programma is niet code-ondertekend en verpakt met PyInstaller. Download alleen van de officiële Releases-pagina en vergelijk de SHA-256 die daar staat. Daarna *Toestaan* in Windows-beveiliging en melden op [microsoft.com/wdsi/filesubmission](https://www.microsoft.com/en-us/wdsi/filesubmission) (*Incorrectly detected*). |
 | macOS: „app is beschadigd” | `xattr -cr /Applications/SteamIdleAutomation.app` |
 
 ## Logs

@@ -43,7 +43,7 @@ Ja: *Einstellungen → KI-Assistenten (MCP)*, siehe [KI-Assistenten](de-AI-Assis
 | Login-Fenster schließt sofort | Edge/Chrome-Update; nochmal versuchen oder anderen Browser. |
 | Handy verbindet nicht | Gleiches WLAN? Firewall erlaubt? Fernbedienung an? Richtige Adresse (nicht 127.0.0.1)? Unterwegs: Tailscale. |
 | Browser warnt wegen Zertifikat | Normal (selbst erstelltes Zertifikat). Einmal fortfahren. |
-| SmartScreen / Virenscanner warnt | Das Programm ist nicht code-signiert. Nur von der offiziellen Releases-Seite laden. |
+| Defender / SmartScreen / Virenscanner warnt („Trojaner“, „Wacatac“) | Ein Fehlalarm: das Programm ist nicht code-signiert und mit PyInstaller gepackt. Nur von der offiziellen Releases-Seite laden und die dort angezeigte SHA-256 vergleichen. Dann in der Windows-Sicherheit *Zulassen* und unter [microsoft.com/wdsi/filesubmission](https://www.microsoft.com/en-us/wdsi/filesubmission) melden (*Incorrectly detected*). |
 | macOS: „App ist beschädigt“ | `xattr -cr /Applications/SteamIdleAutomation.app` |
 
 ## Logs
