@@ -1,8 +1,9 @@
 name: Release and package
 
 # Every push to main becomes ONE GitHub release (tag v<VERSION>) that contains
-# both programs – Python/Tkinter and Flutter/Dart – with one notes section each
-# (from CHANGELOG-Python.md and CHANGELOG-Flutter.md):
+# both programs – Python/Tkinter and Flutter/Dart. Release notes: changes of both
+# programs ONCE at the top (from CHANGELOG.md, since v3.6.4), then one section per
+# program with only its own changes (CHANGELOG-Python.md / CHANGELOG-Flutter.md):
 # - Source ZIP + GHCR Docker package
 # - Windows x64: Portable .exe & Setup.exe per program, plus ONE combo
 #   Setup that installs/updates both programs (each in its own folder),
@@ -99,9 +100,10 @@ jobs:
               $0 ~ "^## \\[" v "\\]" {on=1; next}
               on && /^## \[/ {exit}
               on {print}
-            ' "$1" | sed 's/^### /#### /'
+            ' "$1" | sed -e 's/^### /#### /' -e "s#](CHANGELOG.md)#](https://github.com/${REPO}/blob/main/CHANGELOG.md)#g"
           }
           dl="https://github.com/${REPO}/releases/download/v${V}/SteamIdleAutomation-v${V}"
+          shared="$(section CHANGELOG.md)"
           py="$(section CHANGELOG-Python.md)"
           fl="$(section CHANGELOG-Flutter.md)"
           mo="$(section CHANGELOG-Mobile.md)"
@@ -112,17 +114,23 @@ jobs:
             echo
             echo "**✨ Design Alpha (Windows, test):** [Python Setup](${dl}-Python-Tkinter-Setup-Design-Alpha.exe) · [Flutter Setup](${dl}-Flutter-Dart-Setup-Design-Alpha.exe) – the same Setup in a new dark look (background picture, Welcome page, animation). Installs exactly the same program."
             echo
+            if [ -n "$(echo "$shared" | tr -d '[:space:]')" ]; then
+              echo "## ✨ What's new in both programs"
+              echo
+              echo "$shared"
+              echo
+            fi
             echo "## 🐍 Python/Tkinter"
             echo
             echo "**Downloads:** [Windows Setup](${dl}-Python-Tkinter-Setup.exe) · [Windows Portable](${dl}-Python-Tkinter-Portable.exe) · [Windows ARM64 Setup](${dl}-Python-Tkinter-windows-arm64-Setup.exe) · [Windows ARM64 Portable](${dl}-Python-Tkinter-windows-arm64-Portable.exe) · [macOS (Apple Silicon)](${dl}-Python-Tkinter-macos-arm64.dmg) · [macOS Portable](${dl}-Python-Tkinter-macos-arm64-Portable.zip) · [Linux x86_64](${dl}-Python-Tkinter-linux-x86_64.tar.gz) · [Linux x86_64 Portable](${dl}-Python-Tkinter-linux-x86_64-Portable.AppImage) · [Linux ARM64](${dl}-Python-Tkinter-linux-arm64.tar.gz) · [Linux ARM64 Portable](${dl}-Python-Tkinter-linux-arm64-Portable.AppImage)"
             echo
-            if [ -n "$(echo "$py" | tr -d '[:space:]')" ]; then echo "$py"; else echo "No changes in this edition – rebuilt with the shared version number."; fi
+            if [ -n "$(echo "$py" | tr -d '[:space:]')" ]; then echo "$py"; else echo "No individual changes – rebuilt with the shared version number."; fi
             echo
             echo "## 🎯 Flutter/Dart"
             echo
             echo "**Downloads:** [Windows Setup](${dl}-Flutter-Dart-Setup.exe) · [Windows Portable (single EXE)](${dl}-Flutter-Dart-Portable.exe) · [Portable ZIP](${dl}-Flutter-Dart-Portable.zip) · [Windows ARM64 Setup](${dl}-Flutter-Dart-windows-arm64-Setup.exe) · [Windows ARM64 Portable](${dl}-Flutter-Dart-windows-arm64-Portable.exe) · [ARM64 Portable ZIP](${dl}-Flutter-Dart-windows-arm64-Portable.zip)"
             echo
-            if [ -n "$(echo "$fl" | tr -d '[:space:]')" ]; then echo "$fl"; else echo "No changes in this edition – rebuilt with the shared version number."; fi
+            if [ -n "$(echo "$fl" | tr -d '[:space:]')" ]; then echo "$fl"; else echo "No individual changes – rebuilt with the shared version number."; fi
             echo
             echo "## 📱 Phone app (Android + iPhone)"
             echo
@@ -130,7 +138,7 @@ jobs:
             echo
             echo "**Downloads:** [Android (.apk)](${dl}-Android.apk) · [iPhone (.ipa, unsigned – install with Sideloadly)](${dl}-iOS-unsigned.ipa)"
             echo
-            if [ -n "$(echo "$mo" | tr -d '[:space:]')" ]; then echo "$mo"; else echo "No changes in this edition – rebuilt with the shared version number."; fi
+            if [ -n "$(echo "$mo" | tr -d '[:space:]')" ]; then echo "$mo"; else echo "No individual changes – rebuilt with the shared version number."; fi
           } > notes.md
           cat notes.md
 

@@ -1,0 +1,64 @@
+"""Shared changes are written once (Tobias, 2026-12-20).
+
+Since v3.6.4 a change that concerns both programs lives in CHANGELOG.md (and at the
+top of the release notes). The Python and Flutter change logs only list their own
+changes - the same bullet must never stand in both of them again.
+"""
+import re
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+LANGS = "de fr es it pt-BR nl pl ru uk tr ja zh-CN zh-TW ko ar hi".split()
+FIRST = (3, 6, 3)  # the first version written this way
+
+
+def sections(path):
+    text = path.read_text(encoding="utf-8")
+    parts = re.split(r"^## \[(\d+\.\d+\.\d+)\][^\n]*\n", text, flags=re.M)
+    return {parts[i]: parts[i + 1] for i in range(1, len(parts) - 1, 2)}
+
+
+def bullets(body):
+    return {line.strip() for line in body.splitlines() if line.strip().startswith("- ")}
+
+
+def key(v):
+    return tuple(int(x) for x in v.split("."))
+
+
+class SharedChangelogTest(unittest.TestCase):
+    def bases(self):
+        return [ROOT] + [ROOT / "docs" / "i18n" / l for l in LANGS]
+
+    def test_no_bullet_twice_in_python_and_flutter(self):
+        for base in self.bases():
+            py = sections(base / "CHANGELOG-Python.md")
+            fl = sections(base / "CHANGELOG-Flutter.md")
+            for version in py.keys() & fl.keys():
+                if key(version) < FIRST:
+                    continue
+                with self.subTest(base=str(base.relative_to(ROOT)), version=version):
+                    self.assertEqual(bullets(py[version]) & bullets(fl[version]), set())
+
+    def test_current_version_has_a_shared_section(self):
+        version = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
+        for base in self.bases():
+            with self.subTest(base=str(base.relative_to(ROOT))):
+                shared = sections(base / "CHANGELOG.md")
+                app = [sections(base / n).get(version, "") for n in ("CHANGELOG-Python.md", "CHANGELOG-Flutter.md")]
+                self.assertTrue(version in shared or any(bullets(a) for a in app),
+                                f"{version}: nothing in CHANGELOG.md and no own changes in the app change logs")
+
+    def test_shared_bullets_not_repeated_in_app_logs(self):
+        for base in self.bases():
+            shared = sections(base / "CHANGELOG.md")
+            for name in ("CHANGELOG-Python.md", "CHANGELOG-Flutter.md"):
+                app = sections(base / name)
+                for version, body in shared.items():
+                    with self.subTest(base=str(base.relative_to(ROOT)), log=name, version=version):
+                        self.assertEqual(bullets(body) & bullets(app.get(version, "")), set())
+
+
+if __name__ == "__main__":
+    unittest.main()
