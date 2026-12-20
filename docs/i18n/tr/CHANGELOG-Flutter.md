@@ -4,6 +4,11 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [1.2.5] – 2026-12-20
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+- **Testler:** +11 (`test/self_update_test.dart`)
+
 ## [1.2.4] – 2026-12-20
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.

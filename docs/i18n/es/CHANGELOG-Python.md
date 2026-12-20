@@ -4,6 +4,11 @@
 
 Ambos programas comparten un mismo número de versión y se publican juntos. Una versión que falta aquí no contiene cambios en este programa.
 
+## [1.2.5] – 2026-12-20
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+- **Pruebas:** +18 (`tests/test_self_update.py`)
+
 ## [1.2.4] – 2026-12-20
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).

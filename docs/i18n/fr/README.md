@@ -23,7 +23,7 @@ Steam Idle Automation existe sous forme de **deux programmes indépendants** que
 
 **🎒 Portable sous Linux & Mac :** `…-Python-Tkinter-linux-x86_64-Portable.AppImage` (ou `-arm64-`) est UN seul fichier – rendez-le exécutable (`chmod +x`, ou *Propriétés → Autoriser l'exécution*) puis double-cliquez, rien à installer. Sur Mac, décompressez `…-Python-Tkinter-macos-arm64-Portable.zip` et lancez `SteamIdleAutomation.app` (la première fois : clic droit → **Ouvrir**, car elle n'est pas signée par Apple).
 
-Chaque version contient les deux programmes avec un numéro de version commun. Chaque programme cherche lui-même ses mises à jour, n'affiche que ses propres changements et ne télécharge que son propre Setup. Les paramètres et la progression (`Documents/Steam Idle Automation`) sont partagés.
+Chaque version contient les deux programmes avec un numéro de version commun. Chaque programme cherche lui-même ses mises à jour, n'affiche que ses propres changements et ne télécharge que son propre Setup. Les paramètres et la progression (`Documents/Steam Idle Automation`) sont partagés. Depuis 1.2.5, chaque programme se met à jour en quelques secondes sans Setup : il télécharge son propre `…-Update.zip` en arrière-plan et **⟳ Update now** l'installe pendant que les jeux continuent.
 
 ## Ce qu'il fait
 
@@ -228,6 +228,7 @@ Le programme parle **MCP** (Model Context Protocol), le standard ouvert que comp
 | 1.2.2 | Appairage chiffré avec Windows, codes à usage unique, PC retrouvé, mot de passe TOTP personnel, écran de démarrage de l'app | ✅ |
 | 1.2.3 | Correctif Flutter : le chiffrement des anciens réglages ne bloque plus config.json | ✅ |
 | 1.2.4 | Un seul Setup Windows animé pour les deux programmes (x64/ARM64), fichiers séparés dans un ZIP | ✅ |
+| 1.2.5 | Mise à jour en quelques secondes sans installateur : téléchargement en arrière-plan, un clic, les jeux continuent | ✅ |
 
 ## Communauté
 
