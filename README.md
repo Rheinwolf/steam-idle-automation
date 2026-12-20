@@ -237,6 +237,7 @@ The program speaks **MCP** (Model Context Protocol), the open standard that Clau
 | 1.1.9 | Cache the whole Steam catalog (update / rebuild) and a cache folder of its own | ✅ |
 | 1.2.0 | The catalog indexes every app (demos, DLC, mods …) with store details and a statistics window | ✅ |
 | 1.2.1 | One shared change log: shared changes written once | ✅ |
+| 1.2.2 | Phone pairing encrypted with Windows, one-time codes, PC found again, own TOTP password, app start screen | ✅ |
 
 ## For developers
 

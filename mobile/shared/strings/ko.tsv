@@ -109,3 +109,14 @@ minutes_n	%1$d분
 n_offline	%1$d분째 연결할 수 없음 – PC가 아직 켜져 있나요?
 n_back	다시 연결됨
 n_channel_offline	PC 오프라인 알림
+settings_title	앱 설정
+start_title	시작 화면
+start_hint	앱을 열 때 보여 줄 화면.
+start_auto	자동 – PC가 하나만 표시되면 바로 그 PC
+start_overview	항상 PC 목록
+start_last	마지막으로 사용한 PC
+start_pc	%1$s 바로 열기
+shown_title	목록에 표시할 PC
+shown_hint	숨긴 PC도 페어링이 유지되고 알림도 계속 옵니다.
+hidden_show	숨긴 PC %1$d대 보기
+hidden_hide	다시 숨기기

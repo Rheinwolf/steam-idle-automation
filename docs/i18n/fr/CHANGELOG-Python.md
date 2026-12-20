@@ -4,6 +4,11 @@
 
 Les deux programmes partagent un même numéro de version et sont publiés ensemble. Une version absente ici ne contient aucune modification de ce programme.
 
+## [1.2.2] – 2026-12-20
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+- **Tests :** +19 (`tests/test_pairing_v365.py`)
+
 ## [1.2.1] – 2026-12-20
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).

@@ -4,6 +4,11 @@
 
 Beide programma's delen één versienummer en verschijnen in dezelfde release. Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [1.2.2] – 2026-12-20
+
+Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
+- **Tests:** +19 (`tests/test_pairing_v365.py`)
+
 ## [1.2.1] – 2026-12-20
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).

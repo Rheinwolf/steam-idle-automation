@@ -69,7 +69,9 @@ class Background {
     final store = PcStore();
     for (final pc in (await store.load()).where((p) => p.notify)) {
       try {
-        final ev = await Api.forPc(pc, onPinChanged: (fp) => unawaited(store.update(pc.id, (p) => p.copyWith(fp: fp))))
+        final ev = await Api.forPc(pc,
+                onPinChanged: (fp) => unawaited(store.update(pc.id, (p) => p.copyWith(fp: fp))),
+                onHostChanged: (host) => unawaited(store.update(pc.id, (p) => p.copyWith(host: host))))
             .events(pc.lastSeq);
         // First contact, or the PC program was restarted (lower seq): remember, don't report old news.
         if (pc.lastSeq < 0 || ev.seq < pc.lastSeq) {

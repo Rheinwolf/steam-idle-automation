@@ -109,3 +109,14 @@ minutes_n	%1$d 分
 n_offline	%1$d 分間応答がありません – PCはまだ動いていますか?
 n_back	再び接続できます
 n_channel_offline	PCオフライン通知
+settings_title	アプリの設定
+start_title	起動画面
+start_hint	アプリを開いたときに表示する画面。
+start_auto	自動 – 表示中のPCが1台だけならそのPCを直接
+start_overview	常にPC一覧
+start_last	最後に使ったPC
+start_pc	%1$s を直接開く
+shown_title	一覧に表示するPC
+shown_hint	非表示にしたPCもペアリングは保たれ、通知も届きます。
+hidden_show	非表示のPCを表示（%1$d台）
+hidden_hide	再び非表示にする

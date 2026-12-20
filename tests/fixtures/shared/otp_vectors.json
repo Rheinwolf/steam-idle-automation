@@ -1,0 +1,56 @@
+{
+  "_comment": "Shared one-time-code test values (artificial secret). Python, Flutter PC app and phone app must give the same results. RFC 6238 SHA-256 vectors included.",
+  "codes": [
+    {
+      "code": "66532899",
+      "time": 0
+    },
+    {
+      "code": "53659039",
+      "time": 59
+    },
+    {
+      "code": "71304271",
+      "time": 1111111109
+    },
+    {
+      "code": "16014933",
+      "time": 1800000000
+    },
+    {
+      "code": "34779597",
+      "time": 2000000000
+    }
+  ],
+  "pc_id": "f205b3c4f76edaba",
+  "rfc6238_sha256": {
+    "codes": [
+      {
+        "code": "46119246",
+        "time": 59
+      },
+      {
+        "code": "68084774",
+        "time": 1111111109
+      },
+      {
+        "code": "67062674",
+        "time": 1111111111
+      },
+      {
+        "code": "91819424",
+        "time": 1234567890
+      },
+      {
+        "code": "90698825",
+        "time": 2000000000
+      },
+      {
+        "code": "77737706",
+        "time": 20000000000
+      }
+    ],
+    "key": "12345678901234567890123456789012"
+  },
+  "secret": "Zm9vYmFyLXN0ZWFtLWlkbGUtdGVzdC1zZWNyZXQtMzI"
+}

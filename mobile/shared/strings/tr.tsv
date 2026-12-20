@@ -109,3 +109,14 @@ minutes_n	%1$d dk
 n_offline	%1$d dakikadır erişilemiyor – PC hâlâ açık mı?
 n_back	Yeniden erişilebilir
 n_channel_offline	PC çevrimdışı alarmı
+settings_title	Uygulama ayarları
+start_title	Açılış ekranı
+start_hint	Uygulamanın hangi ekranla açılacağı.
+start_auto	Otomatik – yalnızca bir PC gösteriliyorsa doğrudan o PC
+start_overview	Her zaman PC listesi
+start_last	En son kullanılan PC
+start_pc	%1$s doğrudan açılsın
+shown_title	Listedeki PC'ler
+shown_hint	Gizlenen PC'ler eşleşmiş kalır ve bildirim göndermeye devam eder.
+hidden_show	%1$d gizli PC'yi göster
+hidden_hide	Yeniden gizle

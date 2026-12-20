@@ -109,3 +109,14 @@ minutes_n	%1$d min
 n_offline	Nieosiągalny od %1$d minut – czy komputer nadal działa?
 n_back	Znów osiągalny
 n_channel_offline	Alarm: komputer offline
+settings_title	Ustawienia aplikacji
+start_title	Ekran startowy
+start_hint	Od którego ekranu aplikacja się otwiera.
+start_auto	Automatycznie – od razu komputer, gdy widoczny jest tylko jeden
+start_overview	Zawsze lista komputerów
+start_last	Ostatnio używany komputer
+start_pc	Otwieraj od razu %1$s
+shown_title	Komputery na liście
+shown_hint	Ukryte komputery pozostają sparowane i nadal wysyłają powiadomienia.
+hidden_show	Pokaż ukryte komputery: %1$d
+hidden_hide	Ukryj ponownie

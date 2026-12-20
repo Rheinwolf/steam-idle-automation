@@ -109,3 +109,14 @@ minutes_n	%1$d min
 n_offline	Sin conexión desde hace %1$d minutos: ¿sigue encendido el PC?
 n_back	Accesible de nuevo
 n_channel_offline	Alarma de PC sin conexión
+settings_title	Ajustes de la app
+start_title	Pantalla de inicio
+start_hint	Con qué pantalla se abre la app.
+start_auto	Automático: directamente el PC si solo se muestra uno
+start_overview	Siempre la lista de PC
+start_last	El último PC usado
+start_pc	Abrir %1$s directamente
+shown_title	PC en la lista
+shown_hint	Los PC ocultos siguen emparejados y siguen enviando avisos.
+hidden_show	Mostrar %1$d PC ocultos
+hidden_hide	Ocultarlos de nuevo

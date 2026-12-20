@@ -4,6 +4,11 @@
 
 Ambos programas comparten un mismo número de versión y se publican juntos. Una versión que falta aquí no contiene cambios en este programa.
 
+## [1.2.2] – 2026-12-20
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+- **Pruebas:** +12 (`test/pairing_v365_test.dart`)
+
 ## [1.2.1] – 2026-12-20
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).

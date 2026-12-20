@@ -109,3 +109,14 @@ minutes_n	%1$d मिनट
 n_offline	%1$d मिनट से पहुँच से बाहर – क्या पीसी अभी भी चालू है?
 n_back	फिर से उपलब्ध
 n_channel_offline	पीसी ऑफ़लाइन अलार्म
+settings_title	ऐप सेटिंग्स
+start_title	शुरुआती स्क्रीन
+start_hint	ऐप किस स्क्रीन से खुले।
+start_auto	अपने आप – केवल एक पीसी दिखे तो सीधे वही पीसी
+start_overview	हमेशा पीसी सूची
+start_last	आख़िरी बार इस्तेमाल किया गया पीसी
+start_pc	%1$s सीधे खोलें
+shown_title	सूची में पीसी
+shown_hint	छिपाए गए पीसी जुड़े रहते हैं और सूचनाएँ भेजते रहते हैं।
+hidden_show	%1$d छिपे पीसी दिखाएँ
+hidden_hide	फिर से छिपाएँ

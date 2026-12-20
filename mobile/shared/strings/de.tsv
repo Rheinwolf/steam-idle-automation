@@ -109,3 +109,14 @@ minutes_n	%1$d Min.
 n_offline	Seit %1$d Minuten nicht erreichbar – läuft der PC noch?
 n_back	Wieder erreichbar
 n_channel_offline	PC-Offline-Alarm
+settings_title	App-Einstellungen
+start_title	Startbildschirm
+start_hint	Mit welcher Seite die App startet.
+start_auto	Automatisch – direkt der PC, wenn nur einer angezeigt wird
+start_overview	Immer die PC-Übersicht
+start_last	Der zuletzt benutzte PC
+start_pc	%1$s direkt öffnen
+shown_title	PCs in der Übersicht
+shown_hint	Ausgeblendete PCs bleiben gekoppelt und melden sich weiter.
+hidden_show	%1$d ausgeblendete PCs zeigen
+hidden_hide	Wieder ausblenden

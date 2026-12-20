@@ -58,10 +58,10 @@ class Pc {
   String get baseUrl => '${encrypted ? 'https' : 'http'}://${host.contains(':') ? '[$host]' : host}:$port';
   String get programLabel => switch (app) { 'python' => 'Python/Tkinter', 'flutter' => 'Flutter/Dart', _ => app };
 
-  Pc copyWith({String? token, String? name, String? app, String? version, bool? notify, int? lastSeq, String? fp, String? secret,
+  Pc copyWith({String? host, String? token, String? name, String? app, String? version, bool? notify, int? lastSeq, String? fp, String? secret,
           bool? offlineAlarm, int? offlineMinutes, int? lastOkMs, bool? offlineAlerted}) =>
       Pc(
-        id: id, host: host, port: port, token: token ?? this.token, name: name ?? this.name,
+        id: id, host: host ?? this.host, port: port, token: token ?? this.token, name: name ?? this.name,
         app: app ?? this.app, version: version ?? this.version, notify: notify ?? this.notify,
         lastSeq: lastSeq ?? this.lastSeq, fp: fp ?? this.fp, secret: secret ?? this.secret,
         offlineAlarm: offlineAlarm ?? this.offlineAlarm, offlineMinutes: offlineMinutes ?? this.offlineMinutes,
