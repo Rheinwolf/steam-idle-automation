@@ -243,7 +243,8 @@ class UpdateInfo {
   /// File name → SHA-256 (hex) as GitHub reports it for the release file.
   final Map<String, String> digests;
 
-  /// `(name, url)` of this edition's file; [kind] is `Setup` or `Portable`.
+  /// `(name, url)` of this edition's file; [kind] is `Setup`, `Portable` or `Update`
+  /// (`…-windows-x64-Update.zip`: the program folder for the built-in updater, v3.6.8).
   /// The native Windows ARM64 build (`…-windows-arm64-…`) only updates to
   /// ARM64 files, every other build never picks them (v3.6.1).
   (String, String)? assetFor(String kind, {bool? arm64}) {
@@ -259,6 +260,7 @@ class UpdateInfo {
       final n = e.key.toLowerCase();
       if (n.contains(AppUpdater.editionTag.toLowerCase()) && n.contains('-${kind.toLowerCase()}')) {
         if (kind == 'Setup' && !n.endsWith('.exe')) continue;
+        if (kind == 'Update' && !n.endsWith('.zip')) continue;
         if (n.contains('-windows-arm64-') != wantArm) continue;
         return (e.key, e.value);
       }

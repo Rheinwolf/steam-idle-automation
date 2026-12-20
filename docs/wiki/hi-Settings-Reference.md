@@ -13,6 +13,7 @@
 | `steam_path` | ऑटो | Steam फ़ोल्डर |
 | `steam_library` | `auto` | `auto` = किसी गेम की `steam_api64.dll`, नहीं तो Steam की `steamclient64.dll`; `steamclient` = हमेशा Steam की अपनी |
 | `check_updates` | चालू | शुरू होने पर नई रिलीज़ देखें |
+| `update_auto_download` | चालू | मिला अपडेट बैकग्राउंड में डाउनलोड करें; ⟳ Update now उसे कुछ सेकंड में लगाता है (3.6.8) |
 | `autostart` | बंद | PC के साथ शुरू करें (हर संस्करण के लिए एक साइन-इन प्रविष्टि) |
 | `autostart_resume` | चालू | रीस्टार्ट के बाद चल रहे मोड जारी रखें |
 | `autostart_minimized` | चालू | PC के साथ शुरू होने पर मिनिमाइज़ करके शुरू करें |

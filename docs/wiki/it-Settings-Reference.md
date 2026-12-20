@@ -13,6 +13,7 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `steam_path` | auto | cartella di Steam |
 | `steam_library` | `auto` | `auto` = `steam_api64.dll` di un gioco, altrimenti `steamclient64.dll` di Steam; `steamclient` = sempre quella di Steam |
 | `check_updates` | sì | cerca una nuova release all'avvio |
+| `update_auto_download` | sì | scaricare l'aggiornamento in background; ⟳ Update now lo applica in pochi secondi (3.6.8) |
 | `autostart` | no | avvia con il PC (una voce di accesso per edizione) |
 | `autostart_resume` | sì | dopo un riavvio, riprendi le modalità in corso |
 | `autostart_minimized` | sì | avvia ridotto a icona all'avvio con il PC |

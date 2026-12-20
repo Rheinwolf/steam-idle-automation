@@ -13,6 +13,7 @@
 | `steam_path` | تلقائي | مجلد Steam |
 | `steam_library` | `auto` | ‏`auto` = ملف `steam_api64.dll` من إحدى الألعاب، وإلا `steamclient64.dll` من Steam؛ `steamclient` = دائمًا مكتبة Steam نفسها |
 | `check_updates` | مفعّل | البحث عن إصدار جديد عند التشغيل |
+| `update_auto_download` | مفعّل | تنزيل التحديث في الخلفية؛ ثم يبدّله ⟳ Update now خلال ثوانٍ (3.6.8) |
 | `autostart` | معطّل | التشغيل مع الحاسوب (إدخال تسجيل دخول واحد لكل إصدار) |
 | `autostart_resume` | مفعّل | بعد إعادة التشغيل، متابعة الأوضاع التي كانت تعمل |
 | `autostart_minimized` | مفعّل | التشغيل مصغّرًا عند التشغيل مع الحاسوب |

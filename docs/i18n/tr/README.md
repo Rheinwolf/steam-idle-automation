@@ -23,7 +23,7 @@ Steam Idle Automation, ayrı ayrı ya da yan yana kurup kullanabileceğin ve gü
 
 **🎒 Linux ve Mac'te taşınabilir:** `…-Python-Tkinter-linux-x86_64-Portable.AppImage` (veya `-arm64-`) TEK bir dosyadır – çalıştırılabilir yapın (`chmod +x` ya da *Özellikler → Çalıştırmaya izin ver*) ve çift tıklayın, kurulum yok. Mac'te `…-Python-Tkinter-macos-arm64-Portable.zip` dosyasını açın ve `SteamIdleAutomation.app`'i başlatın (ilk sefer: sağ tık → **Aç**, çünkü Apple tarafından imzalı değil).
 
-Her sürüm iki programı ortak bir sürüm numarasıyla içerir. Her program güncellemeleri kendisi denetler, yalnızca kendi değişikliklerini gösterir ve yalnızca kendi Setup dosyasını indirir. Ayarlar ve ilerleme (`Belgeler/Steam Idle Automation`) ortaktır.
+Her sürüm iki programı ortak bir sürüm numarasıyla içerir. Her program güncellemeleri kendisi denetler, yalnızca kendi değişikliklerini gösterir ve yalnızca kendi Setup dosyasını indirir. Ayarlar ve ilerleme (`Belgeler/Steam Idle Automation`) ortaktır. 3.6.8'den beri her program Setup olmadan saniyeler içinde kendini günceller: kendi `…-Update.zip` dosyasını arka planda indirir ve **⟳ Update now** oyunlar devam ederken onu uygular.
 
 ## Neler yapar
 
@@ -228,6 +228,7 @@ Program **MCP** (Model Context Protocol) konuşur; Claude, ChatGPT/Codex, Gemini
 | 3.6.5 | Windows ile şifrelenen eşleşme, tek kullanımlık kodlar, PC yeniden bulunuyor, kendi TOTP parolan, uygulama açılış ekranı | ✅ |
 | 3.6.6 | Flutter düzeltmesi: eski ayarların şifrelenmesi artık config.json dosyasını kilitlemiyor | ✅ |
 | 3.6.7 | İki program için tek animasyonlu Windows kurulumu (x64/ARM64), tek tek dosyalar tek ZIP'te | ✅ |
+| 3.6.8 | Yükleyici olmadan saniyeler içinde güncelleme: arka planda indirme, tek tık, oyunlar devam eder | ✅ |
 
 ## Topluluk
 

@@ -39,6 +39,8 @@ Open [Releases](https://github.com/Rheinwolf/steam-idle-automation/releases) and
 
 Each program checks for a newer release on start (can be turned off: `check_updates`). It only shows its own changes and downloads only its own Setup.
 
+**Since 3.6.8 – update in seconds, no installer:** a found update is downloaded in the background (`…-Update.zip`, setting `update_auto_download`). Then **⟳ Update now** appears; one click swaps the program files and restarts the app in a few seconds. Running Playtime and Achievement games keep running and are taken over by the new version. A portable copy moves into a folder `Steam Idle Automation (Python)` / `(Flutter)` next to it at its first update. A copy installed for all users (Program Files), a copy with its data right next to the program and a copy run from source keep using the Setup or the download page.
+
 ## Uninstall
 
 Windows: *Settings → Apps → Steam Idle Automation (…) → Uninstall*. Your settings and progress in `Documents/Steam Idle Automation` stay; delete that folder by hand if you want everything gone.

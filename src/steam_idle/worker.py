@@ -35,9 +35,11 @@ if __package__ in (None, ""):  # allow "python worker.py" as well
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
     from steam_idle.steamworks import Steamworks, SteamworksError, environment_for, find_dll  # noqa: E402
     from steam_idle.steamclient import SteamClientSession, is_steamclient  # noqa: E402
+    from steam_idle import handoff as _handoff  # noqa: E402
 else:
     from .steamworks import Steamworks, SteamworksError, environment_for, find_dll
     from .steamclient import SteamClientSession, is_steamclient
+    from . import handoff as _handoff
 
 EXIT_OK = 0
 EXIT_DLL = 2
@@ -48,6 +50,13 @@ EXIT_INIT = 3
 ACHIEVEMENT_FLUSH_SECONDS = 5.0
 
 _stop_requested = False
+
+# v3.6.8: set from --stop-file. Once the window hands this worker over to the
+# next program version, "<stop file>.handoff" exists and every line is also
+# appended to "<stop file>.out" (the pipe to the old window is gone then).
+_handoff_file: Optional[str] = None
+_out_file: Optional[str] = None
+_stdout_broken = False
 
 
 def _request_stop(*_args) -> None:
@@ -130,19 +139,40 @@ def _configure_utf8_stdio() -> None:
                 pass
 
 
-def say(appid: int, message: str) -> None:
-    if sys.stdout is None:
+def _write_out_file(line: str) -> None:
+    if not _handoff_file or not _out_file or not os.path.exists(_handoff_file):
         return
-    line = f"[{appid}] {message}"
     try:
-        print(line, flush=True)
-    except UnicodeEncodeError:
-        buf = getattr(sys.stdout, "buffer", None)
-        if buf is not None:
-            buf.write((line + "\n").encode("utf-8", "replace"))
-            buf.flush()
-        else:
-            print(line.encode("ascii", "replace").decode("ascii"), flush=True)
+        with open(_out_file, "a", encoding="utf-8", newline="\n") as fh:
+            fh.write(line + "\n")
+    except OSError:
+        pass
+
+
+def say(appid: int, message: str) -> None:
+    global _stdout_broken
+    line = f"[{appid}] {message}"
+    _write_out_file(line)
+    if sys.stdout is None or _stdout_broken:
+        return
+    try:
+        try:
+            print(line, flush=True)
+        except UnicodeEncodeError:
+            buf = getattr(sys.stdout, "buffer", None)
+            if buf is not None:
+                buf.write((line + "\n").encode("utf-8", "replace"))
+                buf.flush()
+            else:
+                print(line.encode("ascii", "replace").decode("ascii"), flush=True)
+    except (OSError, ValueError):
+        # The window that read our output is gone (closed for an update). Keep
+        # running; the output now only goes to the .out file.
+        _stdout_broken = True
+        try:
+            sys.stdout = open(os.devnull, "w", encoding="utf-8")
+        except OSError:
+            pass
 
 
 def status(appid: int, state: str, detail: str = "") -> None:
@@ -231,7 +261,14 @@ def _global_rates(appid: int) -> dict[str, float]:
 
 
 def run(args: argparse.Namespace) -> int:
+    global _handoff_file, _out_file
     appid = args.appid
+    if args.stop_file:
+        try:
+            _handoff_file = str(_handoff.handoff_path(args.stop_file))
+            _out_file = str(_handoff.out_path(args.stop_file))
+        except OSError:  # not a stop file of ours: no hand-over for this worker
+            _handoff_file = _out_file = None
     debug = bool(getattr(args, "debug", False))
     endless = args.seconds == 0 and not args.achievements_only and not getattr(args, "manage", False)
     if debug:
@@ -270,7 +307,7 @@ def run(args: argparse.Namespace) -> int:
                 say(appid, "Stop file found")
                 stop_logged = True
             return True
-        if args.parent_pid and not parent_alive(args.parent_pid):
+        if args.parent_pid and not _handoff.owner_alive(args.parent_pid, _handoff_file, alive=parent_alive):
             if not stop_logged:
                 say(appid, "Parent process is gone")
                 stop_logged = True

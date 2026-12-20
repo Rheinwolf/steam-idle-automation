@@ -425,7 +425,8 @@ jobs:
         run: |
           $ver = "${{ needs.release.outputs.version }}"
           if (Test-Path dist\SteamIdleAutomation\installed.flag) { Remove-Item dist\SteamIdleAutomation\installed.flag }
-          if (-not (Test-Path dist\SteamIdleAutomation\steam_worker_x64.exe)) { throw "x64 Steam helper missing in the ARM64 program folder" }
+          # PyInstaller puts the bundled helper into the _internal sub folder of the program folder.
+          if (-not (Get-ChildItem dist\SteamIdleAutomation -Recurse -Filter steam_worker_x64.exe)) { throw "x64 Steam helper missing in the ARM64 program folder" }
           Compress-Archive -Path "dist\SteamIdleAutomation\*" -DestinationPath "dist\SteamIdleAutomation-v$ver-Python-Tkinter-windows-arm64-Update.zip" -Force
 
       - name: Upload Windows ARM64 executables to release

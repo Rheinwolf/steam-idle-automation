@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 import 'dart:math' as math;
 import 'dart:ui' show AppExitResponse;
@@ -39,6 +40,8 @@ import 'core/autostart.dart';
 import 'core/storage.dart';
 import 'core/store_userdata.dart';
 import 'core/scheduler.dart';
+import 'core/handoff.dart';
+import 'core/self_update.dart';
 import 'core/settings_layout.dart';
 import 'core/steam_library.dart';
 import 'core/steam_login.dart';
@@ -54,16 +57,29 @@ import 'core/ach_potential.dart';
 import 'core/catalog.dart';
 
 /// The one place for the app version (window, sidebar, debug log).
-const String kAppVersion = '3.6.7';
+const String kAppVersion = '3.6.8';
 
 void main(List<String> args) {
   Autostart.launchArgs = args;
+  _waitForPreviousVersion(args);
   WidgetsFlutterBinding.ensureInitialized();
   DebugLogger.instance.installGlobalErrorHooks();
   // Keep decoded image memory bounded when rapidly scrolling 500+ games / 60,000+ Free Packages
   PaintingBinding.instance.imageCache.maximumSize = 250;
   PaintingBinding.instance.imageCache.maximumSizeBytes = 64 << 20;
   runApp(const SteamIdlePreviewApp());
+}
+
+/// v3.6.8: after a built-in update the new version is started while the old one
+/// is still closing – wait (at most 20 s) until it is gone, so the window, the
+/// phone port and the files are free again.
+void _waitForPreviousVersion(List<String> args) {
+  final (oldPid, _) = SelfUpdate.parseAfterUpdate(args);
+  if (oldPid == null || oldPid <= 0 || oldPid == pid) return;
+  final until = DateTime.now().add(const Duration(seconds: 20));
+  while (Handoff.pidAlive(oldPid) && DateTime.now().isBefore(until)) {
+    sleep(const Duration(milliseconds: 200));
+  }
 }
 
 enum ViewDensity { compactTable, mediumCards, largeCovers }
@@ -362,6 +378,15 @@ class _PreviewShellState extends State<PreviewShell>
   final TextEditingController _customDataDirCtrl = TextEditingController();
   String _language = '';
   bool _checkUpdates = true;
+  // v3.6.8: built-in updater (download in the background, swap, restart in seconds)
+  bool _updateAutoDownload = true;
+  UpdateInfo? _updateInfo;
+  String? _updateZipPath;
+  bool _updateDownloading = false;
+  int _updatePercent = -1;
+  bool _closingForUpdate = false;
+  Timer? _updateRecheckTimer;
+  static const Duration _updateRecheckEvery = Duration(hours: 6);
   bool _autostartOn = false;
   bool _autostartResume = true;
   bool _autostartMinimized = true;
@@ -511,6 +536,7 @@ class _PreviewShellState extends State<PreviewShell>
 
     if (widget.autoLoadRealLibrary) {
       unawaited(_loadRealSteamLibrary(silentIfEmpty: true));
+      unawaited(_selfUpdateInit());
       unawaited(_initRemoteFromConfig());
       unawaited(_autostartBegin());
       // Own update check of the Flutter/Dart edition (can be turned off in Settings).
@@ -520,6 +546,7 @@ class _PreviewShellState extends State<PreviewShell>
           final st = await ConfigStore.loadReadOnly();
           if (st.config.checkUpdates && mounted) await _checkForUpdates(manual: false);
         } catch (_) {}
+        _scheduleNextUpdateCheck();
       });
     }
   }
@@ -1126,14 +1153,292 @@ class _PreviewShellState extends State<PreviewShell>
       if (manual) _showToast(tr('✅ Du hast die neueste Version: v{0} ({1}).', [kAppVersion, AppUpdater.edition]));
       return;
     }
-    _addLog(tr('⬆ Update verfügbar: Steam Idle Automation v{0} ({1}).', [info.version, AppUpdater.edition]));
+    final known = _updateInfo?.version == info.version;
+    _updateInfo = info;
+    if (!known) _addLog(tr('⬆ Update verfügbar: Steam Idle Automation v{0} ({1}).', [info.version, AppUpdater.edition]));
+    // v3.6.8: download quietly, then show "Jetzt aktualisieren" – no dialog in your face.
+    final asset = _selfUpdateAsset(info);
+    if (asset != null && _updateAutoDownload && !manual) {
+      if (_updateZipPath == null && !_updateDownloading) unawaited(_startUpdateDownload(info, asset));
+      return;
+    }
+    if (known && !manual) return;
     await _showUpdateDialog(info);
+  }
+
+  void _scheduleNextUpdateCheck() {
+    _updateRecheckTimer?.cancel();
+    _updateRecheckTimer = Timer.periodic(_updateRecheckEvery, (_) async {
+      if (!mounted || _disposed || !_checkUpdates || _updateZipPath != null) return;
+      await _checkForUpdates(manual: false);
+    });
+  }
+
+  // -- v3.6.8: built-in updater ------------------------------------------------
+
+  /// The `…-Update.zip` this copy can install itself, or null (then the old
+  /// way: Setup or download page).
+  (String, String)? _selfUpdateAsset(UpdateInfo info) {
+    if (!Platform.isWindows) return null;
+    final copy = SelfUpdate.detectCopy();
+    final folder = copy.folder;
+    if (!copy.canSwap || folder == null) return null;
+    if (copy.kind == SelfUpdateCopy.kindOnefile && SelfUpdate.dataNextTo(_dataDir, folder)) return null;
+    if (copy.kind == SelfUpdateCopy.kindFolder && !SelfUpdate.folderWritable(folder)) return null;
+    return info.assetFor('Update');
+  }
+
+  Future<void> _startUpdateDownload(UpdateInfo info, (String, String) asset) async {
+    if (_updateDownloading) return;
+    setState(() {
+      _updateDownloading = true;
+      _updatePercent = 0;
+    });
+    _addLog(tr('⬇ Lade das Update v{0} im Hintergrund …', [info.version]));
+    try {
+      final path = await AppUpdater.download(asset.$2, asset.$1, sha256: info.digests[asset.$1] ?? '', onProgress: (done, total) {
+        if (total <= 0 || !mounted) return;
+        final pc = done * 100 ~/ total;
+        if (pc != _updatePercent) setState(() => _updatePercent = pc);
+      });
+      if (!mounted) return;
+      setState(() {
+        _updateZipPath = path;
+        _updateDownloading = false;
+      });
+      DebugLogger.instance.info('update', 'update ${info.version} downloaded to $path');
+      _addLog(tr('✅ Update v{0} ist bereit – links auf „Jetzt aktualisieren“ klicken (dauert nur Sekunden, laufende Spiele laufen weiter).', [info.version]));
+      _showToast(tr('⬆ Update v{0} bereit – „Jetzt aktualisieren“ startet es in Sekunden.', [info.version]));
+    } catch (e) {
+      DebugLogger.instance.warn('update', 'background download failed: $e');
+      if (mounted) {
+        setState(() {
+          _updateDownloading = false;
+          _updatePercent = -1;
+        });
+      }
+      _addLog(tr('⚠ Update konnte nicht geladen werden: {0}', [e.toString()]));
+    }
+  }
+
+  int get _runningGameCount =>
+      _workerMgr.activeCountForOwner('idle') + _workerMgr.activeCountForOwner('achievements');
+
+  /// Swaps the program files, hands the running workers over, starts the new
+  /// version and closes this one – the games keep running.
+  Future<void> _applySelfUpdate(UpdateInfo info) async {
+    final zip = _updateZipPath;
+    if (zip == null || _closingForUpdate) return;
+    final copy = SelfUpdate.detectCopy();
+    _addLog(tr('⟳ Aktualisiere auf v{0} …', [info.version]));
+    String newExe;
+    try {
+      newExe = SelfUpdate.install(zip, copy);
+    } catch (e) {
+      final msg = e is SelfUpdateError ? e.message : e.toString();
+      DebugLogger.instance.warn('update', 'install failed: $msg');
+      _addLog(tr('⚠ Update fehlgeschlagen, alles bleibt wie es war: {0}', [msg]));
+      _showToast(tr('⚠ Update fehlgeschlagen, alles bleibt wie es war: {0}', [msg]));
+      return;
+    }
+    final modes = <String>[
+      if (_playtimeRunning) 'playtime',
+      if (_achRunning) 'achievements',
+    ];
+    // Stop the loops first (they would refill the slots), then let go of the workers.
+    _playtimeRunning = false;
+    _achRunning = false;
+    final jobs = <HandoffJob>[];
+    for (final j in _workerMgr.detachForHandoff()) {
+      final g = _games.where((x) => x.appid == j.appid).firstOrNull;
+      jobs.add(j.withInfo(name: g?.name, playtimeMinutes: _ptStartMinutes[j.appid] ?? g?.playtimeMinutes));
+    }
+    try {
+      Handoff.saveApp(
+        Handoff.appFile(_dataDir),
+        HandoffData(
+          edition: 'flutter',
+          oldPid: pid,
+          created: Handoff.nowSeconds(),
+          versionFrom: kAppVersion,
+          jobs: jobs,
+          modes: modes,
+        ),
+      );
+    } catch (e) {
+      DebugLogger.instance.warn('update', 'could not save the hand-over: $e');
+    }
+    final replaced = copy.kind == SelfUpdateCopy.kindOnefile ? copy.exe : null;
+    try {
+      await SelfUpdate.launch(newExe, SelfUpdate.restartArgs(pid, replacedOnefile: replaced));
+    } catch (e) {
+      DebugLogger.instance.warn('update', 'could not start the new version: $e');
+      _addLog(tr('⚠ Die neue Version konnte nicht gestartet werden ({0}). Bitte die App von Hand neu öffnen – deine Spiele laufen noch {1} Minuten weiter.',
+          [e.toString(), (Handoff.workerGraceSeconds / 60).round()]));
+      _showToast(tr('⚠ Die neue Version konnte nicht gestartet werden ({0}). Bitte die App von Hand neu öffnen – deine Spiele laufen noch {1} Minuten weiter.',
+          [e.toString(), (Handoff.workerGraceSeconds / 60).round()]));
+      return;
+    }
+    DebugLogger.instance.info('update', 'handing ${jobs.length} worker(s) and $modes to v${info.version}');
+    _closingForUpdate = true;
+    try {
+      await _remote?.stop().timeout(const Duration(seconds: 2));
+    } catch (_) {}
+    if (DesktopShell.supported) {
+      try {
+        await _desktop.quit();
+      } catch (_) {}
+    }
+    exit(0);
+  }
+
+  /// Start of the new version after an update: clean up, take over the workers
+  /// the old version left running and carry on with its modes.
+  Future<void> _selfUpdateInit() async {
+    if (!Platform.isWindows && !Platform.isLinux) return;
+    final copy = SelfUpdate.detectCopy();
+    final folder = copy.folder;
+    if (folder != null) {
+      try {
+        SelfUpdate.sweepLeftovers(folder);
+      } catch (_) {}
+    }
+    _sweepOldOnefiles();
+    final (oldPid, replaced) = SelfUpdate.parseAfterUpdate(Autostart.launchArgs);
+    if (replaced != null && replaced.isNotEmpty && SelfUpdate.isOldOnefile(replaced)) _rememberOldOnefile(replaced);
+    if (oldPid == null || oldPid <= 0) return;
+    // The portable copy moved into a folder: point the Windows autostart at it.
+    try {
+      if (await Autostart.isEnabled()) await Autostart.setEnabled(true);
+    } catch (_) {}
+    final data = Handoff.loadApp(Handoff.appFile(_dataDir));
+    _addLog(tr('✅ Aktualisiert auf v{0} – ohne Installer, in Sekunden.', [kAppVersion]));
+    if (data == null) return;
+    // Wait for the Steam library (game names, playtimes) before taking over.
+    await Future<void>.delayed(const Duration(milliseconds: 300));
+    final until = DateTime.now().add(const Duration(seconds: 90));
+    while (mounted && _loadingSteam && DateTime.now().isBefore(until)) {
+      await Future<void>.delayed(const Duration(milliseconds: 250));
+    }
+    if (!mounted || _disposed) return;
+    var adopted = 0;
+    for (final rec in data.jobs) {
+      final g = _games.where((x) => x.appid == rec.appid).firstOrNull;
+      bool ok;
+      if (rec.mode == 'achievements') {
+        ok = _workerMgr.adopt(rec, onAchProgress: _onAchProgress, onAchDone: _onAchDone);
+      } else {
+        if (rec.seconds <= 0) continue;
+        _ptStartMinutes[rec.appid] = rec.playtimeMinutes > 0 ? rec.playtimeMinutes : (g?.playtimeMinutes ?? 0);
+        _ptStartedAt[rec.appid] = DateTime.fromMillisecondsSinceEpoch((rec.startedWall * 1000).round());
+        _ptRunSeconds[rec.appid] = rec.seconds;
+        ok = _workerMgr.adopt(rec);
+        if (!ok) {
+          _ptStartMinutes.remove(rec.appid);
+          _ptStartedAt.remove(rec.appid);
+          _ptRunSeconds.remove(rec.appid);
+        } else if (g != null) {
+          g.state = GameRunState.running;
+        }
+      }
+      if (ok) adopted++;
+    }
+    if (mounted) setState(() {});
+    if (adopted > 0) {
+      _addLog(tr('🎮 {0} laufende Spiele aus v{1} übernommen – sie liefen beim Update einfach weiter.', [adopted, data.versionFrom]));
+    }
+    if (data.modes.contains('playtime') && !_playtimeRunning) await _togglePlaytimeBatch();
+    if (data.modes.contains('achievements') && !_achRunning) await _toggleAchBatch(confirmed: true);
+  }
+
+  String get _leftoverFile => '$_dataDir${Platform.pathSeparator}${SelfUpdate.leftoverFileName}';
+
+  void _rememberOldOnefile(String path) {
+    final list = _readLeftovers()..add(path);
+    _writeLeftovers(list.toSet().toList()..sort());
+    _sweepOldOnefiles();
+  }
+
+  List<String> _readLeftovers() {
+    try {
+      final raw = jsonDecode(File(_leftoverFile).readAsStringSync());
+      if (raw is List) return [for (final x in raw) '$x'];
+    } catch (_) {}
+    return [];
+  }
+
+  void _writeLeftovers(List<String> list) {
+    try {
+      if (list.isEmpty) {
+        final f = File(_leftoverFile);
+        if (f.existsSync()) f.deleteSync();
+        return;
+      }
+      File(_leftoverFile).writeAsStringSync('${const JsonEncoder.withIndent('  ').convert(list)}\n');
+    } catch (_) {}
+  }
+
+  /// The old portable EXE can only be deleted once it is no longer running.
+  void _sweepOldOnefiles() {
+    final list = _readLeftovers();
+    if (list.isEmpty) return;
+    final left = <String>[];
+    for (final path in list) {
+      if (!SelfUpdate.isOldOnefile(path)) continue;
+      try {
+        File(path).deleteSync();
+        DebugLogger.instance.info('update', 'removed the old portable file $path');
+      } catch (_) {
+        left.add(path);
+      }
+    }
+    _writeLeftovers(left);
+    if (left.isNotEmpty) Timer(const Duration(minutes: 10), _sweepOldOnefiles);
+  }
+
+  void _onAchProgress(int aid, int u, int t) {
+    if (!mounted) return;
+    setState(() {
+      for (final item in _games) {
+        if (item.appid == aid) {
+          item.achUnlocked = u;
+          if (t > 0) item.achTotal = t;
+        }
+      }
+    });
+  }
+
+  void _onAchDone(int aid, int newly, int u, int t, double elapsedSec) {
+    _eta.recordAchGame(elapsedSec, unlocked: newly, delaySeconds: _userConfig.achievementsDelaySeconds);
+    unawaited(_eta.save(_userConfig.dataDirPath));
+    if (!mounted) return;
+    var name = 'App $aid';
+    setState(() {
+      for (final item in _games) {
+        if (item.appid == aid) {
+          name = item.name;
+          item.achUnlocked = u;
+          if (t > 0) item.achTotal = t;
+          final capped = _userConfig.achievementsMax > 0 && newly >= _userConfig.achievementsMax;
+          if (!capped) {
+            item.achCheckedProtected = true;
+            _achDoneIds.add(aid);
+            if (_usingRealSteam) {
+              unawaited(ConfigStore.saveIdSet('achievements_done.json', _achDoneIds));
+            }
+          }
+        }
+      }
+    });
+    _showToast(tr('🏆 {0}: +{1} neu ({2}/{3})', [name, newly, u, t]));
   }
 
   Future<void> _showUpdateDialog(UpdateInfo info) async {
     final p = AppPalette.of(widget.preset);
-    final setup = Platform.isWindows ? info.assetFor('Setup') : null;
+    final selfAsset = _selfUpdateAsset(info);
+    final setup = Platform.isWindows && selfAsset == null ? info.assetFor('Setup') : null;
     final installed = AppUpdater.isInstalledCopy();
+    final running = _runningGameCount;
     final notes = AppUpdater.plainText(info.notes);
     final status = ValueNotifier<String>('');
     final busy = ValueNotifier<bool>(false);
@@ -1167,7 +1472,16 @@ class _PreviewShellState extends State<PreviewShell>
                   ),
                 ),
               ),
-              if (!installed) ...[
+              if (selfAsset != null) ...[
+                const SizedBox(height: 10),
+                Text(
+                  running > 0
+                      ? tr('„Jetzt aktualisieren“ tauscht die Programmdateien aus und startet die App in wenigen Sekunden neu – ohne Installer. Deine {0} laufenden Spiele laufen dabei einfach weiter und werden von der neuen Version übernommen.', [running])
+                      : tr('„Jetzt aktualisieren“ tauscht die Programmdateien aus und startet die App in wenigen Sekunden neu – ohne Installer.'),
+                  style: TextStyle(color: p.muted, fontSize: 11.5),
+                ),
+              ],
+              if (selfAsset == null && !installed) ...[
                 const SizedBox(height: 10),
                 Text(
                   tr('Diese Kopie wurde nicht mit dem Setup installiert (Portable). Lade die neue Version auf der Download-Seite herunter.'),
@@ -1195,6 +1509,38 @@ class _PreviewShellState extends State<PreviewShell>
             onPressed: () => _openSteamUrl(info.pageUrl),
             child: Text(tr('Download-Seite öffnen'), style: TextStyle(color: p.accent)),
           ),
+          if (selfAsset != null)
+            ValueListenableBuilder<bool>(
+              valueListenable: busy,
+              builder: (_, isBusy, _) => ElevatedButton(
+                key: const ValueKey('update_self'),
+                style: ElevatedButton.styleFrom(backgroundColor: p.accent, foregroundColor: p.bg),
+                onPressed: isBusy
+                    ? null
+                    : () async {
+                        busy.value = true;
+                        if (_updateZipPath == null) {
+                          status.value = tr('Update wird geladen…');
+                          if (!_updateDownloading) await _startUpdateDownload(info, selfAsset);
+                          while (_updateDownloading && mounted) {
+                            await Future<void>.delayed(const Duration(milliseconds: 300));
+                            if (_updatePercent >= 0) status.value = tr('Update wird geladen… {0} %', [_updatePercent]);
+                          }
+                          if (_updateZipPath == null) {
+                            status.value = tr('⚠ Update konnte nicht geladen werden: {0}', [tr('siehe Protokoll')]);
+                            busy.value = false;
+                            return;
+                          }
+                        }
+                        status.value = tr('⟳ Aktualisiere auf v{0} …', [info.version]);
+                        await _applySelfUpdate(info);
+                        // Only reached when something went wrong (otherwise the app restarts).
+                        busy.value = false;
+                        status.value = tr('⚠ Update fehlgeschlagen, alles bleibt wie es war: {0}', [tr('siehe Protokoll')]);
+                      },
+                child: Text(tr('⟳ Jetzt aktualisieren'), style: const TextStyle(fontWeight: FontWeight.w800)),
+              ),
+            ),
           if (setup != null && installed)
             ValueListenableBuilder<bool>(
               valueListenable: busy,
@@ -1796,6 +2142,22 @@ class _PreviewShellState extends State<PreviewShell>
             Text(tr('Beim Start nach Updates suchen'), style: TextStyle(color: p.muted, fontSize: 12)),
           ],
         ),
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Switch(
+              key: const ValueKey('update_auto_download_switch'),
+              value: _updateAutoDownload,
+              onChanged: (v) {
+                setState(() => _updateAutoDownload = v);
+                unawaited(ConfigStore.savePatch({'update_auto_download': v}));
+              },
+            ),
+            Flexible(
+              child: Text(tr('Updates im Hintergrund laden (Ein-Klick-Update ohne Installer)'), style: TextStyle(color: p.muted, fontSize: 12)),
+            ),
+          ],
+        ),
         OutlinedButton.icon(
           key: const ValueKey('check_updates_now'),
           onPressed: _updateChecking ? null : () => _checkForUpdates(manual: true),
@@ -1829,6 +2191,7 @@ class _PreviewShellState extends State<PreviewShell>
 
   @override
   Future<bool> confirmQuit() async {
+    if (_closingForUpdate) return true;
     final busy = _playtimeRunning || _achRunning || _freeRunning || _workerMgr.activeCountForOwner('idle') > 0 ||
         _workerMgr.activeCountForOwner('achievements') > 0;
     if (!busy || !mounted) return true;
@@ -1842,6 +2205,7 @@ class _PreviewShellState extends State<PreviewShell>
 
   @override
   Future<void> beforeQuit() async {
+    if (_closingForUpdate) return; // the workers were handed over to the new version
     await _workerMgr.stopAll();
   }
 
@@ -1977,6 +2341,7 @@ class _PreviewShellState extends State<PreviewShell>
   /// during a run (same as the Python app).
   @override
   Future<AppExitResponse> didRequestAppExit() async {
+    if (_closingForUpdate) return AppExitResponse.exit;
     final busy = _playtimeRunning || _achRunning || _freeRunning || _workerMgr.activeCountForOwner('idle') > 0 ||
         _workerMgr.activeCountForOwner('achievements') > 0;
     if (!busy || !mounted) return AppExitResponse.exit;
@@ -2054,6 +2419,7 @@ class _PreviewShellState extends State<PreviewShell>
   @override
   void dispose() {
     _disposed = true;
+    _updateRecheckTimer?.cancel();
     _desktop.dispose();
     _freeWatchTimer?.cancel();
     _cardFarmer?.stop();
@@ -4349,6 +4715,7 @@ class _PreviewShellState extends State<PreviewShell>
           _language = userState.config.language;
           L10n.setLanguage(_language);
           _checkUpdates = userState.config.checkUpdates;
+          _updateAutoDownload = userState.config.updateAutoDownload;
           _autostartResume = userState.config.autostartResume;
           _autostartMinimized = userState.config.autostartMinimized;
           _autostartDelay = userState.config.autostartDelay;
@@ -5702,39 +6069,8 @@ class _PreviewShellState extends State<PreviewShell>
         achievementsDelay: _userConfig.achievementsDelaySeconds,
         achievementsDelayMax: _userConfig.achievementsDelayMaxSeconds,
         achievementsNatural: _userConfig.achievementsNatural,
-        onAchProgress: (aid, u, t) {
-          if (!mounted) return;
-          setState(() {
-            for (final item in _games) {
-              if (item.appid == aid) {
-                item.achUnlocked = u;
-                if (t > 0) item.achTotal = t;
-              }
-            }
-          });
-        },
-        onAchDone: (aid, newly, u, t, elapsedSec) {
-          _eta.recordAchGame(elapsedSec, unlocked: newly, delaySeconds: _userConfig.achievementsDelaySeconds);
-          unawaited(_eta.save(_userConfig.dataDirPath));
-          if (!mounted) return;
-          setState(() {
-            for (final item in _games) {
-              if (item.appid == aid) {
-                item.achUnlocked = u;
-                if (t > 0) item.achTotal = t;
-                final capped = _userConfig.achievementsMax > 0 && newly >= _userConfig.achievementsMax;
-                if (!capped) {
-                  item.achCheckedProtected = true;
-                  _achDoneIds.add(aid);
-                  if (_usingRealSteam) {
-                    unawaited(ConfigStore.saveIdSet('achievements_done.json', _achDoneIds));
-                  }
-                }
-              }
-            }
-          });
-          _showToast(tr('🏆 {0}: +{1} neu ({2}/{3})', [g.name, newly, u, t]));
-        },
+        onAchProgress: _onAchProgress,
+        onAchDone: _onAchDone,
       );
       if (ok) {
         _addLog(tr('🏆 Dart-FFI Achievements gestartet für {0} (App {1})', [g.name, g.appid]), tag: 'ach');
@@ -6165,6 +6501,29 @@ class _PreviewShellState extends State<PreviewShell>
               ),
             ],
           ),
+          if (_updateInfo != null && (_updateZipPath != null || _updateDownloading)) ...[
+            const SizedBox(height: 12),
+            SizedBox(
+              width: double.infinity,
+              child: ElevatedButton.icon(
+                key: const ValueKey('update_ready_button'),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: p.accent,
+                  foregroundColor: p.bg,
+                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+                ),
+                onPressed: _updateZipPath == null ? null : () => _showUpdateDialog(_updateInfo!),
+                icon: const Icon(Icons.system_update_alt_rounded, size: 16),
+                label: Text(
+                  _updateZipPath == null
+                      ? tr('⬇ Update lädt … {0} %', [_updatePercent < 0 ? 0 : _updatePercent])
+                      : tr('⟳ v{0} – Jetzt aktualisieren', [_updateInfo!.version]),
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 12),
+                ),
+              ),
+            ),
+          ],
           const SizedBox(height: 18),
           _navItem(p, NavTab.playtime, Icons.timer_rounded, tr('Spielzeit'), _games.length, _playtimeRunning),
           _navItem(

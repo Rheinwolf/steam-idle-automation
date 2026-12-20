@@ -39,6 +39,8 @@
 
 Jedes Programm sucht beim Start nach einem neueren Release (abschaltbar: `check_updates`). Es zeigt nur seine eigenen Änderungen und lädt nur sein eigenes Setup.
 
+**Seit 3.6.8 – Update in Sekunden, ohne Installer:** Ein gefundenes Update wird im Hintergrund geladen (`…-Update.zip`, Einstellung `update_auto_download`). Dann erscheint **⟳ Jetzt aktualisieren**; ein Klick tauscht die Programmdateien aus und startet die App in wenigen Sekunden neu. Laufende Spielzeit- und Achievement-Spiele laufen weiter und werden von der neuen Version übernommen. Eine Portable-Kopie zieht beim ersten Update in einen Ordner `Steam Idle Automation (Python)` / `(Flutter)` daneben. Eine für alle Benutzer installierte Kopie (Programme), eine Kopie mit den Daten direkt neben dem Programm und eine Kopie aus dem Quellcode nutzen weiter das Setup bzw. die Download-Seite.
+
 ## Deinstallieren
 
 Windows: *Einstellungen → Apps → Steam Idle Automation (…) → Deinstallieren*. Einstellungen und Fortschritt in `Dokumente/Steam Idle Automation` bleiben; lösche den Ordner von Hand, wenn alles weg soll.

@@ -9,6 +9,14 @@ Steam Idle Automation besteht aus zwei eigenständigen Programmen. Jedes hat sei
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.6.8] – 2026-12-20
+
+### Hinzugefügt – Update in Sekunden ohne Installer, laufende Spiele laufen weiter
+- **Lädt im Hintergrund:** Ist eine neue Version da, lädt die App leise die kleine `…-Update.zip` für ihre Ausgabe und ihren Prozessor (x64 oder ARM64), prüft die SHA-256-Prüfsumme und zeigt dann **⟳ Jetzt aktualisieren** (Python: obere Leiste, Flutter: Seitenleiste). Sie schaut beim Start und alle 6 Stunden nach; *Einstellungen → Updates im Hintergrund laden* schaltet das ab.
+- **Ein Klick, wenige Sekunden:** Die Programmdateien werden an Ort und Stelle getauscht – Windows erlaubt das Umbenennen einer laufenden EXE, also kommen die alten Dateien als `.sia-old` beiseite und werden beim nächsten Start entfernt – und die neue Version startet von selbst. Lässt sich auch nur eine Datei nicht ersetzen, kommt jede Datei zurück und nichts ändert sich.
+- **Spiele laufen weiter:** Laufende Spielzeit- und Achievement-Worker werden nicht gestoppt. Für den Moment des Wechsels schreiben sie ihre Meldungen in eine kleine Datei, die neue Version übernimmt sie mit Zeit und Zählern und macht mit den Modi weiter, die liefen. Startet die neue Version nicht, beenden sich die Worker nach 5 Minuten von selbst.
+- **Portable-Kopien** ziehen beim ersten Update in einen Ordner `Steam Idle Automation (Python)` bzw. `(Flutter)` neben der alten EXE; die alte EXE wird gelöscht, sobald sie nicht mehr läuft, und der Windows-Autostart zieht mit. Eine Kopie mit den Daten direkt neben dem Programm, eine für alle Benutzer installierte Kopie und eine Kopie aus dem Quellcode behalten den bisherigen Weg (Setup oder Download-Seite).
+
 ## [3.6.7] – 2026-12-20
 
 ### Neu – Ein animiertes Windows-Setup für beide Programme

@@ -36,7 +36,7 @@ from .config import (
     save_done,
 )
 from .debug_log import LVL_DEBUG, LVL_INFO, LVL_WARN, dlog_debug, dlog_error, dlog_info, dlog_warn, get_logger, is_debug_all
-from . import price_target, refund_guard
+from . import handoff, price_target, refund_guard
 from .library import Game
 from .steamworks import environment_for
 
@@ -518,29 +518,45 @@ class Job:
 
     def _read(self, on_line) -> None:
         assert self.process.stdout is not None
-        for raw in self.process.stdout:
-            line = raw.decode("utf-8", "replace").rstrip()
-            single = SINGLE_ACHIEVEMENT_LINE.search(line)
-            if single:
-                self.unlocked_now = max(self.unlocked_now, int(single.group(1)))
-            found = ACHIEVEMENT_LINE.search(line)
-            if found:
-                self.achievements = (int(found.group(1)), int(found.group(2)))
-                self.unlocked_now = max(self.unlocked_now, int(found.group(1)))
-                self.achievements_total = int(found.group(2))
-                self.achievements_remaining = int(found.group(3)) if found.group(3) is not None else 0
-                if found.group(4) is not None:
-                    self.achievements_protected = int(found.group(4))
-            if " STATUS " in f" {line} ":
-                parts = line.split("STATUS ", 1)[1].split()
-                if parts:
-                    if parts[0] == "running" and self.state != "running":
-                        # the clock starts when Steam has accepted the game
-                        self.started = time.monotonic()
-                    self.state = parts[0]
-                if parts and parts[0] in ("finished", "stopped", "error"):
-                    self.final_status = parts[0]
-            on_line(self, line)
+        try:
+            for raw in self.process.stdout:
+                self._handle_line(raw.decode("utf-8", "replace").rstrip(), on_line)
+        except (OSError, ValueError):
+            pass  # pipe closed
+
+    def _handle_line(self, line: str, on_line) -> None:
+        single = SINGLE_ACHIEVEMENT_LINE.search(line)
+        if single:
+            self.unlocked_now = max(self.unlocked_now, int(single.group(1)))
+        found = ACHIEVEMENT_LINE.search(line)
+        if found:
+            self.achievements = (int(found.group(1)), int(found.group(2)))
+            self.unlocked_now = max(self.unlocked_now, int(found.group(1)))
+            self.achievements_total = int(found.group(2))
+            self.achievements_remaining = int(found.group(3)) if found.group(3) is not None else 0
+            if found.group(4) is not None:
+                self.achievements_protected = int(found.group(4))
+        if " STATUS " in f" {line} ":
+            parts = line.split("STATUS ", 1)[1].split()
+            if parts:
+                if parts[0] == "running" and self.state != "running":
+                    # the clock starts when Steam has accepted the game
+                    self.started = time.monotonic()
+                self.state = parts[0]
+            if parts and parts[0] in ("finished", "stopped", "error"):
+                self.final_status = parts[0]
+        on_line(self, line)
+
+    def handoff_record(self, mode: str) -> "handoff.HandoffJob":
+        """What the next program version needs to take this worker over (v3.6.8)."""
+        pid = int(self.process.pid)
+        return handoff.HandoffJob(
+            mode=mode, appid=self.game.appid, name=self.game.name, pid=pid,
+            created=handoff.pid_created(pid), stop_file=str(self.stop_file), seconds=float(self.seconds),
+            started_wall=time.time() - max(0.0, time.monotonic() - self.started), state=self.state,
+            unlocked_now=self.unlocked_now, achievements_total=self.achievements_total,
+            playtime_minutes=self.game.playtime_minutes, achievements_unlocked=self.game.achievements_unlocked,
+        )
 
     def running(self) -> bool:
         return self.process.poll() is None
@@ -564,6 +580,73 @@ class Job:
 
     def finish(self) -> None:
         self._reader.join(timeout=5)
+
+
+class AdoptedProcess:
+    """Stands in for ``subprocess.Popen`` for a worker another window started (v3.6.8)."""
+
+    def __init__(self, pid: int, created: str) -> None:
+        self.pid = pid
+        self.created = created
+        self.returncode: Optional[int] = None
+
+    def poll(self) -> Optional[int]:
+        if self.returncode is None and not handoff.same_process(self.pid, self.created):
+            self.returncode = 0
+        return self.returncode
+
+    def kill(self) -> None:
+        if self.poll() is None:
+            handoff.kill_pid(self.pid)
+
+    def wait(self, timeout: Optional[float] = None) -> int:
+        deadline = None if timeout is None else time.monotonic() + timeout
+        while self.poll() is None:
+            if deadline is not None and time.monotonic() >= deadline:
+                raise subprocess.TimeoutExpired("worker", timeout or 0.0)
+            time.sleep(0.2)
+        return self.returncode or 0
+
+
+class AdoptedJob(Job):
+    """A worker that kept running through an update; its output comes from the ``.out`` file."""
+
+    def __init__(self, game: Game, record: "handoff.HandoffJob", on_line: Callable[["Job", str], None]) -> None:  # noqa: D107
+        self.game = game
+        self.seconds = record.seconds
+        self.started = time.monotonic() - max(0.0, time.time() - record.started_wall)
+        self.state = record.state or "running"
+        self.stop_file = Path(record.stop_file)
+        self.final_status = None
+        self.achievements = None
+        self.achievements_remaining = None
+        self.achievements_protected = None
+        self.unlocked_now = record.unlocked_now
+        self.achievements_total = record.achievements_total if record.achievements_total is not None \
+            else game.achievements_total
+        self.adopted = True
+        self.process = AdoptedProcess(record.pid, record.created)  # type: ignore[assignment]
+        self._offset = 0
+        self._reader = threading.Thread(target=self._follow, args=(on_line,), daemon=True)
+        self._reader.start()
+
+    def _drain(self, on_line) -> None:
+        lines, self._offset = handoff.read_out_lines(self.stop_file, self._offset)
+        for line in lines:
+            self._handle_line(line, on_line)
+
+    def _follow(self, on_line) -> None:
+        while self.process.poll() is None:
+            self._drain(on_line)
+            time.sleep(1.0)
+        time.sleep(0.3)  # the last lines are written right before the process ends
+        self._drain(on_line)
+        if self.final_status is None and self.seconds > 0 and self.remaining() <= 1.0:
+            self.final_status = "finished"  # ran its full time, the last line was lost
+
+    def finish(self) -> None:
+        super().finish()
+        handoff.remove_worker_files(self.stop_file)
 
 
 class Scheduler:
@@ -648,6 +731,78 @@ class Scheduler:
         self._reap()
         self._flush_cleanup(force=True)
         self._notify()
+
+    # -- v3.6.8: hand running workers over to the next program version ------------
+    def detach_for_handoff(self, grace: float = handoff.WORKER_GRACE_SECONDS) -> list["handoff.HandoffJob"]:
+        """Stop managing the run WITHOUT stopping the running games.
+
+        Every running worker gets a ``.handoff`` file (it now waits up to
+        ``grace`` seconds for a new owner instead of stopping with this window)
+        and is described in the returned list. Nothing new is started.
+        """
+        self._stop.set()
+        self._wake.set()
+        if self._thread.is_alive():
+            self._thread.join(timeout=5)
+        records: list[handoff.HandoffJob] = []
+        deadline = time.time() + max(1.0, grace)
+        with self._lock:
+            jobs = [j for j in self.jobs if j.running()]
+        for job in jobs:
+            try:
+                handoff.write_worker_handoff(job.stop_file, deadline)
+            except OSError as exc:
+                dlog_warn("update", f"[{job.game.appid}] could not hand the worker over: {exc}")
+                continue
+            records.append(job.handoff_record(self.mode))
+        dlog_info("update", f"handed over {len(records)} worker(s) mode={self.mode}")
+        return records
+
+    def adopt(self, records: Iterable["handoff.HandoffJob"]) -> list[Game]:
+        """Take over workers the previous program version left running (call before :meth:`start`).
+
+        A game that is in the queue leaves the queue; a game that is not is
+        added to the run. A worker that ended during the update is put back at
+        the front of the queue unless it reported that it finished. Returns
+        the games that are now followed.
+        """
+        adopted: list[Game] = []
+        me = os.getpid()
+        with self._lock:
+            for rec in records:
+                if rec.mode != self.mode or any(j.game.appid == rec.appid for j in self.jobs):
+                    continue
+                try:  # only our own stop files in the temp folder, never a path from elsewhere
+                    rec = replace(rec, stop_file=handoff.safe_stop_file(rec.stop_file))
+                except OSError:
+                    dlog_info("update", f"[{rec.appid}] hand-over ignored: unexpected stop file")
+                    continue
+                idx = next((i for i, g in enumerate(self.pending) if g.appid == rec.appid), None)
+                if idx is not None:
+                    game = self.pending.pop(idx)
+                else:
+                    game = Game(rec.appid, rec.name or f"App {rec.appid}", playtime_minutes=rec.playtime_minutes,
+                                achievements_unlocked=rec.achievements_unlocked,
+                                achievements_total=rec.achievements_total)
+                    self.total += 1
+                    self._seen_appids.add(rec.appid)
+                if not handoff.same_process(rec.pid, rec.created):
+                    lines, _ = handoff.read_out_lines(rec.stop_file)
+                    if handoff.final_status_in(lines) == "finished":
+                        self.history.append((game.name, "finished", "update"))
+                        self.finished += 1
+                    else:
+                        self.pending.insert(0, game)
+                    handoff.remove_worker_files(rec.stop_file)
+                    continue
+                handoff.claim_worker(rec.stop_file, me)
+                if self.slot_pool is not None:
+                    self.slot_pool.try_acquire(rec.appid, self.mode)
+                self.jobs.append(AdoptedJob(game, rec, self._on_line))
+                adopted.append(game)
+                dlog_info("update", f"[{rec.appid}] {game.name}: worker pid={rec.pid} taken over "
+                                    f"({max(0.0, time.time() - rec.started_wall):.0f}s run so far)")
+        return adopted
 
     # -- pause while you play yourself (#16) ---------------------------------
     @property

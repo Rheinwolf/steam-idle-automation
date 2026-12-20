@@ -9,6 +9,14 @@ Steam Idle Automation se compose de deux programmes indépendants, chacun avec s
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.6.8] – 2026-12-20
+
+### Ajouté – Mise à jour en quelques secondes sans installateur, les jeux en cours continuent
+- **Téléchargement en arrière-plan :** quand une nouvelle version sort, l'application télécharge discrètement le petit `…-Update.zip` de son édition et de son processeur (x64 ou ARM64), vérifie sa somme SHA-256 puis affiche **⟳ Update now** (Python : barre du haut, Flutter : barre latérale). Elle vérifie au démarrage et toutes les 6 heures ; *Paramètres → Télécharger les mises à jour en arrière-plan* désactive cela.
+- **Un clic, quelques secondes :** les fichiers du programme sont remplacés sur place – Windows permet de renommer un EXE en cours d'exécution, les anciens fichiers sont donc mis de côté en `.sia-old` et supprimés au démarrage suivant – et la nouvelle version démarre toute seule. Si un seul fichier ne peut pas être remplacé, tous les fichiers sont remis en place et rien ne change.
+- **Les jeux continuent :** les workers Temps de jeu et Succès en cours ne sont pas arrêtés. Le temps du changement, ils écrivent leurs messages dans un petit fichier ; la nouvelle version les reprend avec leur temps et leurs compteurs et poursuit les modes qui tournaient. Si la nouvelle version ne démarre pas, les workers s'arrêtent d'eux-mêmes après 5 minutes.
+- **Les copies portables** passent dans un dossier `Steam Idle Automation (Python)` ou `(Flutter)` à côté de l'ancien EXE lors de leur première mise à jour ; l'ancien EXE est supprimé dès qu'il ne tourne plus et le démarrage automatique de Windows suit. Une copie qui garde ses données juste à côté du programme, une copie installée pour tous les utilisateurs et une copie lancée depuis les sources gardent l'ancienne méthode (Setup ou page de téléchargement).
+
 ## [3.6.7] – 2026-12-20
 
 ### Ajouté – Un seul Setup Windows animé pour les deux programmes

@@ -23,7 +23,7 @@ Steam Idle Automation bestaat uit **twee onafhankelijke programma's** die je apa
 
 **🎒 Portable op Linux & Mac:** `…-Python-Tkinter-linux-x86_64-Portable.AppImage` (of `-arm64-`) is ÉÉN bestand – maak het uitvoerbaar (`chmod +x`, of *Eigenschappen → Uitvoeren toestaan*) en dubbelklik, niets te installeren. Op een Mac pak je `…-Python-Tkinter-macos-arm64-Portable.zip` uit en start je `SteamIdleAutomation.app` (eerste keer: rechtsklik → **Open**, omdat de app niet door Apple ondertekend is).
 
-Elke release bevat beide programma's met één gedeeld versienummer. Elk programma zoekt zelf naar updates, toont alleen de eigen wijzigingen en downloadt alleen de eigen Setup. Instellingen en voortgang (`Documenten/Steam Idle Automation`) worden gedeeld.
+Elke release bevat beide programma's met één gedeeld versienummer. Elk programma zoekt zelf naar updates, toont alleen de eigen wijzigingen en downloadt alleen de eigen Setup. Instellingen en voortgang (`Documenten/Steam Idle Automation`) worden gedeeld. Sinds 3.6.8 werkt elk programma zichzelf in seconden bij zonder Setup: het downloadt zijn eigen `…-Update.zip` op de achtergrond en **⟳ Update now** zet hem over terwijl lopende games doorgaan.
 
 ## Wat het doet
 
@@ -228,6 +228,7 @@ Het programma spreekt **MCP** (Model Context Protocol), de open standaard die Cl
 | 3.6.5 | Koppeling versleuteld met Windows, eenmalige codes, pc wordt teruggevonden, eigen TOTP-wachtwoord, startscherm van de app | ✅ |
 | 3.6.6 | Flutter-fix: versleutelen van oude instellingen blokkeert config.json niet meer | ✅ |
 | 3.6.7 | Eén geanimeerde Windows-Setup voor beide programma's (x64/ARM64), losse bestanden in één ZIP | ✅ |
+| 3.6.8 | Update in seconden zonder installer: download op de achtergrond, één klik, lopende games gaan door | ✅ |
 
 ## Community
 

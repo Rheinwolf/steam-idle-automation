@@ -13,6 +13,7 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `steam_path` | auto | Steam folder |
 | `steam_library` | `auto` | `auto` = a game's `steam_api64.dll`, else Steam's `steamclient64.dll`; `steamclient` = always Steam's own |
 | `check_updates` | on | look for a new release on start |
+| `update_auto_download` | on | download a found update in the background; ⟳ Update now then swaps it in seconds (3.6.8) |
 | `autostart` | off | start with the PC (one sign-in entry per edition) |
 | `autostart_resume` | on | after a restart, continue the modes that were running |
 | `autostart_minimized` | on | start minimized when started with the PC |

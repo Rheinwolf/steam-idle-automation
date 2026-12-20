@@ -39,6 +39,8 @@ Open [Releases](https://github.com/Rheinwolf/steam-idle-automation/releases) en 
 
 Elk programma zoekt bij het starten naar een nieuwere release (uit te zetten: `check_updates`). Het toont alleen zijn eigen wijzigingen en downloadt alleen zijn eigen setup.
 
+**Sinds 3.6.8 – update in seconden, zonder installer:** een gevonden update wordt op de achtergrond gedownload (`…-Update.zip`, instelling `update_auto_download`). Daarna verschijnt **⟳ Update now**; één klik vervangt de programmabestanden en start de app in een paar seconden opnieuw. Lopende Speeltijd- en Prestatie-games blijven lopen en worden door de nieuwe versie overgenomen. Een portable kopie verhuist bij de eerste update naar een map `Steam Idle Automation (Python)` / `(Flutter)` ernaast. Een voor alle gebruikers geïnstalleerde kopie (Program Files), een kopie met de gegevens direct naast het programma en een kopie vanaf de broncode gebruiken nog steeds de Setup of de downloadpagina.
+
 ## Verwijderen
 
 Windows: *Instellingen → Apps → Steam Idle Automation (…) → Verwijderen*. Instellingen en voortgang in `Documenten/Steam Idle Automation` blijven; verwijder die map handmatig als je alles weg wilt.
