@@ -1,7 +1,9 @@
 """Windows-only self test of the DPAPI code, shared with the Flutter app (run by CI).
 
-    python packaging/secret_box_selftest.py write <file>   # seal a value for Dart
-    python packaging/secret_box_selftest.py check <file>   # open the value Dart sealed
+    python packaging/secret_box_selftest.py write   # seal a value for Dart
+    python packaging/secret_box_selftest.py check   # open the value Dart sealed
+
+The exchange file is always ``shared.json`` in the current folder (no path from outside).
 """
 from __future__ import annotations
 
@@ -13,6 +15,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
 from steam_idle import secret_box  # noqa: E402
 
+SHARED = Path.cwd() / "shared.json"
+
 
 def main(argv: list[str]) -> int:
     if sys.platform != "win32":
@@ -20,12 +24,14 @@ def main(argv: list[str]) -> int:
         return 0
     if not secret_box.available():
         raise SystemExit("DPAPI not available")
-    mode, path = argv[0], Path(argv[1])
+    mode = argv[0] if argv else ""
+    if mode not in ("write", "check"):
+        raise SystemExit("usage: secret_box_selftest.py write|check")
     if mode == "write":
-        path.write_text(json.dumps({"python": secret_box.seal("sealed-by-python"), "expect": "sealed-by-python"}),
+        SHARED.write_text(json.dumps({"python": secret_box.seal("sealed-by-python"), "expect": "sealed-by-python"}),
                         encoding="utf-8")
     else:
-        data = json.loads(path.read_text(encoding="utf-8"))
+        data = json.loads(SHARED.read_text(encoding="utf-8"))
         plain, ok = secret_box.open_value(data.get("dart"))
         if not ok or plain != "sealed-by-dart":
             raise SystemExit("cannot open the value Dart sealed")

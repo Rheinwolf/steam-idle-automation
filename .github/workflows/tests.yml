@@ -195,9 +195,10 @@ jobs:
           mkdir -p "$W/tool" "$W/lib/core"
           cp flutter_preview/tool/secret_box_selftest.dart "$W/tool/"
           cp flutter_preview/lib/core/secret_box.dart "$W/lib/core/"
-          python packaging/secret_box_selftest.py write "$W/shared.json"
+          S="$PWD/packaging/secret_box_selftest.py"
+          (cd "$W" && python "$S" write)
           (cd "$W" && dart run tool/secret_box_selftest.dart shared.json)
-          python packaging/secret_box_selftest.py check "$W/shared.json"
+          (cd "$W" && python "$S" check)
 
   combo-setup:
     name: Setups dry run – single + combo, install + update (windows-x64)
