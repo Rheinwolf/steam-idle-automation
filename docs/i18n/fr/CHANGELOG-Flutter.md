@@ -4,6 +4,13 @@
 
 Les deux programmes partagent un même numéro de version et sont publiés ensemble. Une version absente ici ne contient aucune modification de ce programme.
 
+## [3.4.9] – 2026-12-20
+
+### Modifié – la page Paramètres exploite la largeur des grands écrans
+- **Jusqu'à trois colonnes :** à partir d'environ 1900 px de largeur de page (p. ex. un écran 32" en plein écran), les cartes de paramètres se placent sur trois colonnes, à partir d'environ 1150 px sur deux, en dessous sur une seule comme avant. Sur les écrans hauts, la page reste désormais en haut au lieu de flotter au milieu.
+- **Objectif de prix :** les deux menus déroulants ont une largeur fixe, une longue entrée n'élargit plus la carte au-delà de sa colonne.
+- **Tests :** 2 nouveaux tests (`settings_layout_test.dart`), 204 au total.
+
 ## [3.4.7] – 2026-12-19
 
 ### Corrigé – Chaque release contient exactement sa propre version

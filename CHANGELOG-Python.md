@@ -4,6 +4,13 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [3.4.9] – 2026-12-20
+
+### Changed – the Settings page uses the width of big screens
+- **Up to three columns:** in a wide window (from about 2100 px, e.g. a 32" screen in full screen) the Settings tab shows its groups in three columns, from about 1300 px in two, below that in one as before. Which group sits in which column is fixed, so nothing jumps around.
+- **Rows wrap instead of being cut off:** rows of buttons and fields that no longer fit into a narrower column continue on the next line, and long hint texts wrap to the column width.
+- **Tests:** 3 new tests (`test_settings_layout.py`), 544 in total.
+
 ## [3.4.7] – 2026-12-19
 
 ### Fixed – Each release contains exactly its own version

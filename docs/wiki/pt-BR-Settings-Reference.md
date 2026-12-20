@@ -2,6 +2,8 @@
 
 Todas as configurações ficam em `config.json` na pasta de dados e são compartilhadas pelos dois programas. O nome em `code` é a chave no arquivo.
 
+Em uma tela larga a página de Configurações mostra seus grupos em até três colunas: Python/Tkinter a partir de cerca de 2100 px de largura de janela (duas a partir de 1300 px), Flutter/Dart a partir de cerca de 1900 px de largura de página (duas a partir de 1150 px). Janelas mais estreitas mantêm uma coluna.
+
 ## Geral
 | Chave | Padrão | Significado |
 |---|---|---|

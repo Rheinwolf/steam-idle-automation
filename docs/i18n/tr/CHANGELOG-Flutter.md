@@ -4,6 +4,13 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [3.4.9] – 2026-12-20
+
+### Değiştirildi – Ayarlar sayfası büyük ekranların genişliğini kullanıyor
+- **Üç sütuna kadar:** yaklaşık 1900 px sayfa genişliğinden itibaren (örn. tam ekran 32" bir monitör) ayar kartları üç sütunda, yaklaşık 1150 px'ten itibaren iki sütunda, altında ise eskisi gibi tek sütunda durur. Yüksek ekranlarda sayfa artık ortada yüzmek yerine üstte kalır.
+- **Fiyat hedefi:** iki açılır menünün de sabit bir genişliği var, böylece uzun bir seçenek kartı artık sütunundan daha geniş yapmıyor.
+- **Testler:** 2 yeni test (`settings_layout_test.dart`), toplam 204.
+
 ## [3.4.7] – 2026-12-19
 
 ### Düzeltildi – Her sürüm tam olarak kendi versiyonunu içerir

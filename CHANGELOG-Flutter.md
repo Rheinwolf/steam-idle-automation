@@ -4,6 +4,13 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [3.4.9] – 2026-12-20
+
+### Changed – the Settings page uses the width of big screens
+- **Up to three columns:** from about 1900 px page width (e.g. a 32" screen in full screen) the settings cards sit in three columns, from about 1150 px in two, below that in one as before. On tall screens the page now stays at the top instead of floating in the middle.
+- **Price target:** both drop-down menus have a fixed width, so a long entry no longer pushes the card wider than its column.
+- **Tests:** 2 new tests (`settings_layout_test.dart`), 204 in total.
+
 ## [3.4.7] – 2026-12-19
 
 ### Fixed – Each release contains exactly its own version

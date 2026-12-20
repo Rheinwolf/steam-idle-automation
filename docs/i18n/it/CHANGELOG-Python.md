@@ -4,6 +4,13 @@
 
 Entrambi i programmi condividono lo stesso numero di versione e vengono pubblicati insieme. Una versione assente qui non contiene modifiche a questo programma.
 
+## [3.4.9] – 2026-12-20
+
+### Modificato – la pagina Impostazioni sfrutta la larghezza degli schermi grandi
+- **Fino a tre colonne:** in una finestra larga (da circa 2100 px, ad es. uno schermo da 32" a schermo intero) la scheda Impostazioni mostra i gruppi su tre colonne, da circa 1300 px su due, sotto su una come prima. La colonna di ogni gruppo è fissa, così nulla salta da una parte all'altra.
+- **Le righe vanno a capo invece di essere tagliate:** le file di pulsanti e campi che non entrano più in una colonna più stretta continuano sulla riga successiva, e i testi di aiuto lunghi si adattano alla larghezza della colonna.
+- **Test:** 3 nuovi test (`test_settings_layout.py`), 544 in totale.
+
 ## [3.4.7] – 2026-12-19
 
 ### Corretto – Ogni release contiene esattamente la propria versione

@@ -4,6 +4,13 @@
 
 Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Release. Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [3.4.9] – 2026-12-20
+
+### Geändert – Die Einstellungsseite nutzt die Breite großer Bildschirme
+- **Bis zu drei Spalten:** In einem breiten Fenster (ab etwa 2100 px, z. B. ein 32-Zoll-Bildschirm im Vollbild) zeigt der Reiter Einstellungen seine Gruppen in drei Spalten, ab etwa 1300 px in zwei, darunter wie bisher in einer. Welche Gruppe in welcher Spalte steht, ist fest, damit nichts herumspringt.
+- **Zeilen brechen um statt abgeschnitten zu werden:** Reihen aus Knöpfen und Feldern, die nicht mehr in eine schmalere Spalte passen, gehen in der nächsten Zeile weiter, und lange Hinweistexte brechen an der Spaltenbreite um.
+- **Tests:** 3 neue Tests (`test_settings_layout.py`), insgesamt 544.
+
 ## [3.4.7] – 2026-12-19
 
 ### Behoben – Jedes Release enthält genau seine eigene Version

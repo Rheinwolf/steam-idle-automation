@@ -4,6 +4,13 @@
 
 Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Release. Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [3.4.9] – 2026-12-20
+
+### Geändert – Die Einstellungsseite nutzt die Breite großer Bildschirme
+- **Bis zu drei Spalten:** Ab etwa 1900 px Seitenbreite (z. B. ein 32-Zoll-Bildschirm im Vollbild) stehen die Einstellungskarten in drei Spalten, ab etwa 1150 px in zwei, darunter wie bisher in einer. Auf hohen Bildschirmen bleibt die Seite jetzt oben, statt in der Mitte zu schweben.
+- **Preis-Ziel:** Beide Auswahlmenüs haben eine feste Breite, damit ein langer Eintrag die Karte nicht mehr breiter als ihre Spalte macht.
+- **Tests:** 2 neue Tests (`settings_layout_test.dart`), insgesamt 204.
+
 ## [3.4.7] – 2026-12-19
 
 ### Behoben – Jedes Release enthält genau seine eigene Version

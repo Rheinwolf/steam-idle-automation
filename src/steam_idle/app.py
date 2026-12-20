@@ -362,6 +362,28 @@ def apply_theme(root: tk.Tk) -> ttk.Style:
     return style
 
 
+# v3.4.8: which settings group goes into which column, for 1, 2 and 3 columns.
+# Fixed on purpose: a group never jumps to another column when something opens or closes.
+SETTINGS_COLUMNS = {
+    1: [["group_account", "group_run", "group_library", "group_extras",
+         "remote_group", "free_group_session", "free_group_pipeline"]],
+    2: [["group_account", "group_run", "group_library", "remote_group"],
+        ["group_extras", "free_group_session", "free_group_pipeline"]],
+    3: [["group_account", "group_run"],
+        ["group_library", "group_extras"],
+        ["remote_group", "free_group_session", "free_group_pipeline"]],
+}
+
+
+def settings_columns_for(width: float) -> int:
+    """Columns for the Settings tab at ``width`` pixels (measured at 96 dpi)."""
+    if width >= 2100:
+        return 3
+    if width >= 1300:
+        return 2
+    return 1
+
+
 class _QuietMessages:
     """Stands in for ``tkinter.messagebox`` while a phone command runs: nothing
     waits for a click on the PC, questions are answered "no" and the texts go
@@ -1022,7 +1044,11 @@ class App:
         win_id = canvas.create_window((0, 0), window=inner, anchor="nw")
         canvas.configure(yscrollcommand=vscroll.set)
         inner.bind("<Configure>", lambda *_: canvas.configure(scrollregion=canvas.bbox("all")))
-        canvas.bind("<Configure>", lambda e: canvas.itemconfigure(win_id, width=e.width))
+        def _on_canvas_configure(e):
+            canvas.itemconfigure(win_id, width=e.width)
+            self._schedule_settings_layout(e.width)
+
+        canvas.bind("<Configure>", _on_canvas_configure)
         vscroll.pack(side="right", fill="y")
         canvas.pack(side="left", fill="both", expand=True)
 
@@ -1048,13 +1074,18 @@ class App:
         canvas.bind_all("<MouseWheel>", _on_wheel, add="+")
         canvas.bind_all("<Button-4>", _on_x11_up, add="+")
         canvas.bind_all("<Button-5>", _on_x11_down, add="+")
-        inner.columnconfigure(0, weight=1)
         self._settings_inner = inner
+        # v3.4.8: the groups sit in 1, 2 or 3 columns, depending on how wide the window is.
+        # The column frames are created before the groups so that they stay below them.
+        self._settings_cols = [ttk.Frame(inner) for _ in range(3)]
+        self._settings_groups: dict[str, ttk.Labelframe] = {}
+        self._settings_ncols = 0
+        self._settings_layout_job = None
 
         def group(row: int, key: str) -> ttk.Labelframe:
             frame = ttk.Labelframe(inner, text=t(key), padding=(10, 6))
-            frame.grid(row=row, column=0, sticky="we", pady=(0, 7))
             frame.columnconfigure(1, weight=1)
+            self._settings_groups[key] = frame
             return frame
 
         def field(frame: ttk.Labelframe, r: int, key: str, widget: tk.Widget, hint: str = "") -> None:
@@ -1375,10 +1406,153 @@ class App:
         self._build_remote_group(inner, 6)
 
         actions = ttk.Frame(inner)
-        actions.grid(row=7, column=0, sticky="w", pady=(2, 6))
+        actions.grid(row=1, column=0, columnspan=3, sticky="w", pady=(2, 6))
         ttk.Button(actions, text=t("save_button"), style="Accent.TButton", command=self.on_save).pack(side="left")
         self.btn_reset = ttk.Button(actions, text=t("reset"), command=self.on_reset)
         self.btn_reset.pack(side="left", padx=(8, 0))
+
+        # Remember the wrap width every long text was written for, so narrower columns can shrink it.
+        self._settings_wraps: list[tuple[ttk.Label, int]] = []
+        stack = list(inner.winfo_children())
+        while stack:
+            w = stack.pop()
+            stack.extend(w.winfo_children())
+            if isinstance(w, ttk.Label):
+                try:
+                    wrap = int(float(str(w.cget("wraplength")) or 0))
+                except (tk.TclError, ValueError):
+                    wrap = 0
+                if wrap > 0:
+                    self._settings_wraps.append((w, wrap))
+        self._layout_settings(max(inner.winfo_width(), self.root.winfo_width(), 1))
+
+    def _schedule_settings_layout(self, width: int) -> None:
+        if not getattr(self, "_settings_groups", None):
+            return
+        if self._settings_layout_job is not None:
+            try:
+                self.root.after_cancel(self._settings_layout_job)
+            except tk.TclError:
+                pass
+        self._settings_layout_job = self.root.after(60, lambda: self._layout_settings(width))
+
+    def _settings_columns_for(self, width: int) -> int:
+        """How many columns of settings groups fit into ``width`` pixels."""
+        try:
+            scale = max(1.0, self.root.winfo_fpixels("1i") / 96.0)
+        except tk.TclError:
+            scale = 1.0
+        return settings_columns_for(width / scale)
+
+    def _layout_settings(self, width: int) -> None:
+        self._settings_layout_job = None
+        groups = getattr(self, "_settings_groups", None)
+        if not groups:
+            return
+        n = self._settings_columns_for(width)
+        col_width = max(300, int(width / n) - 16)
+        for label, wrap in getattr(self, "_settings_wraps", []):
+            try:
+                label.configure(wraplength=max(200, min(wrap, int((col_width - 50) * wrap / 820))))
+            except tk.TclError:
+                pass
+        if n != self._settings_ncols:
+            self._settings_ncols = n
+            self._place_settings_groups(n)
+        # Wait until Tk has given the groups their new width, then wrap the rows that no longer fit.
+        self.root.after(80, self._reflow_settings_rows)
+
+    def _place_settings_groups(self, n: int) -> None:
+        groups = self._settings_groups
+        inner = self._settings_inner
+        for i, col in enumerate(self._settings_cols):
+            if i < n:
+                col.grid(row=0, column=i, sticky="nwe", padx=(0 if i == 0 else 7, 0))
+                inner.columnconfigure(i, weight=1, uniform="settings_col")
+            else:
+                col.grid_remove()
+                inner.columnconfigure(i, weight=0, uniform="")
+        for frame in groups.values():
+            frame.pack_forget()
+        for i, keys in enumerate(SETTINGS_COLUMNS[n]):
+            for key in keys:
+                frame = groups.get(key)
+                if frame is not None:
+                    frame.pack(in_=self._settings_cols[i], fill="x", pady=(0, 7))
+                    frame.lift()
+
+    def _settings_flow_rows(self) -> list:
+        """Rows of buttons/fields laid out side by side that may wrap onto a second line."""
+        rows = getattr(self, "_settings_flow", None)
+        if rows is not None:
+            return rows
+        rows = []
+        stack = list(self._settings_groups.values())
+        while stack:
+            w = stack.pop()
+            stack.extend(w.winfo_children())
+            if not isinstance(w, ttk.Frame) or isinstance(w, ttk.Labelframe):
+                continue
+            slaves = w.pack_slaves()
+            if len(slaves) < 2:
+                continue
+            infos = [sl.pack_info() for sl in slaves]
+            if any(i.get("side") != "left" or str(i.get("expand")) in ("1", "true", "True") for i in infos):
+                continue
+            items = []
+            for sl, info in zip(slaves, infos):
+                padx = info.get("padx", 0)
+                if not isinstance(padx, (tuple, list)):
+                    padx = (padx, padx)
+                left, right = (int(float(str(v or 0))) for v in (list(padx) + [0])[:2])
+                items.append((sl, left, right))
+            rows.append((w, items))
+        self._settings_flow = rows
+        self._settings_flow_lines = {}
+        return rows
+
+    def _reflow_settings_rows(self) -> None:
+        """Wrap side-by-side rows that no longer fit into their (narrower) column."""
+        try:
+            self.root.update_idletasks()
+            rows = self._settings_flow_rows()
+        except tk.TclError:
+            return
+        for frame, items in rows:
+            try:
+                parent = frame.master
+                avail = parent.winfo_width() - frame.winfo_x() - 16
+                if avail < 50:
+                    continue
+                lines = self._settings_flow_lines.setdefault(str(frame), [])
+                r = c = x = 0
+                plan = []
+                for idx, (widget, left, right) in enumerate(items):
+                    need = left + widget.winfo_reqwidth()
+                    # A label stays on the same line as the field it names ("Delay (s): [1.5]").
+                    if isinstance(widget, ttk.Label) and idx + 1 < len(items):
+                        nxt = items[idx + 1][0]
+                        if not isinstance(nxt, ttk.Label):
+                            need += right + items[idx + 1][1] + nxt.winfo_reqwidth()
+                    if c > 0 and x + need > avail:
+                        r, c, x = r + 1, 0, 0
+                    pad = (left if c > 0 else 0, right)
+                    plan.append((widget, r, pad))
+                    x += pad[0] + widget.winfo_reqwidth() + right
+                    c += 1
+                while len(lines) <= r:
+                    lines.append(ttk.Frame(frame))
+                for widget, _r, _pad in plan:
+                    widget.pack_forget()
+                for i, line in enumerate(lines):
+                    line.pack_forget()
+                    if i <= r:
+                        line.pack(side="top", anchor="w", pady=(0 if i == 0 else 3, 0))
+                for widget, line_no, pad in plan:
+                    widget.pack(in_=lines[line_no], side="left", padx=pad)
+                    widget.lift()
+            except tk.TclError:
+                continue
 
     def _build_log(self, tab: ttk.Frame) -> None:
         t = self.t
@@ -2480,7 +2654,7 @@ class App:
     def _build_remote_group(self, inner: ttk.Frame, row: int) -> None:
         t, s = self.t, self.settings
         grp = ttk.Labelframe(inner, text=t("remote_group"), padding=(10, 6))
-        grp.grid(row=row, column=0, sticky="we", pady=(0, 7))
+        self._settings_groups["remote_group"] = grp
         grp.columnconfigure(1, weight=1)
         ttk.Label(grp, text=t("remote_intro"), style="Muted.TLabel", wraplength=820, justify="left"
                   ).grid(row=0, column=0, columnspan=3, sticky="w", pady=(0, 4))

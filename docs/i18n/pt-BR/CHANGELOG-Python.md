@@ -4,6 +4,13 @@
 
 Os dois programas compartilham um mesmo número de versão e saem no mesmo release. Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [3.4.9] – 2026-12-20
+
+### Alterado – a página de Configurações aproveita a largura de telas grandes
+- **Até três colunas:** em uma janela larga (a partir de cerca de 2100 px, por ex. um monitor de 32" em tela cheia) a aba Configurações mostra seus grupos em três colunas, a partir de cerca de 1300 px em duas e abaixo disso em uma, como antes. A coluna de cada grupo é fixa, então nada pula de lugar.
+- **Linhas quebram em vez de serem cortadas:** fileiras de botões e campos que não cabem mais em uma coluna mais estreita continuam na linha seguinte, e textos de ajuda longos se ajustam à largura da coluna.
+- **Testes:** 3 testes novos (`test_settings_layout.py`), 544 no total.
+
 ## [3.4.7] – 2026-12-19
 
 ### Corrigido – Cada release contém exatamente a sua própria versão

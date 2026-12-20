@@ -1,0 +1,30 @@
+/// v3.4.8: how the Settings page spreads its cards over 1, 2 or 3 columns.
+///
+/// Card numbers follow the one-column order of the page:
+/// 0 phone remote, 1 themes, 2 caches, 3 Steam account, 4 library,
+/// 5 playtime/achievements, 6 Free Packages, 7 debug log.
+library;
+
+/// Columns for a Settings page that is [width] logical pixels wide.
+int settingsColumnsFor(double width) {
+  if (width >= 1900) return 3;
+  if (width >= 1150) return 2;
+  return 1;
+}
+
+/// Which cards go into which column. Fixed on purpose, so a card never jumps
+/// to another column when something inside it opens or closes.
+const Map<int, List<List<int>>> kSettingsColumns = {
+  1: [
+    [0, 1, 2, 3, 4, 5, 6, 7],
+  ],
+  2: [
+    [3, 4, 5, 7],
+    [0, 6, 1, 2],
+  ],
+  3: [
+    [3, 4, 2, 7],
+    [5, 0],
+    [6, 1],
+  ],
+};
