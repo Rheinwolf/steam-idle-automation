@@ -241,6 +241,7 @@ The program speaks **MCP** (Model Context Protocol), the open standard that Clau
 | 3.6.6 | Flutter fix: encrypting old settings no longer blocks config.json | ✅ |
 | 3.6.7 | One animated Windows Setup for both programs (x64/ARM64), single files in one ZIP | ✅ |
 | 3.6.8 | Update in seconds without an installer: background download, one click, running games keep going | ✅ |
+| 3.7.0 | Steam login survives updates, closing the login window no longer jams the button | ✅ |
 
 ## For developers
 

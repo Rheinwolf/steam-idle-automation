@@ -9,6 +9,7 @@ Pour récupérer, il faut une connexion au magasin Steam (cookies `sessionid` + 
 1. Onglet 🎁 → **🌐 Connexion Steam**. Une petite fenêtre de navigateur (Edge/Chrome/Brave) s'ouvre.
 2. Connectez-vous normalement (Steam Guard inclus). La fenêtre se ferme toute seule.
 3. Sous Windows, les cookies sont stockés dans le **Gestionnaire d'identification Windows** (entrée `SteamIdleAutomation/FreePackagesCookies`), pas en clair. *Se souvenir de moi* les renouvelle toutes les 24 heures en arrière-plan.
+4. **Depuis 3.7.0**, la connexion survit aussi aux mises à jour et redémarrages : si le programme démarre sans cookies, il les lit en arrière-plan dans le mini-navigateur (qui garde sa propre connexion Steam). Fermer la fenêtre de connexion compte comme *annulé*.
 
 ## Recherche et filtres
 

@@ -9,6 +9,7 @@ Per riscattare serve l'accesso al negozio Steam (cookie `sessionid` + `steamLogi
 1. Scheda 🎁 → **🌐 Accesso Steam**. Si apre una piccola finestra del browser (Edge/Chrome/Brave).
 2. Accedi come al solito (Steam Guard incluso). La finestra si chiude da sola.
 3. Su Windows i cookie sono salvati in **Gestione credenziali di Windows** (voce `SteamIdleAutomation/FreePackagesCookies`), non in chiaro. *Ricordami* li rinnova ogni 24 ore in background.
+4. **Dalla 3.7.0** l'accesso sopravvive anche ad aggiornamenti e riavvii: se il programma parte senza cookie, li legge in background dal mini-browser (che mantiene il proprio accesso a Steam). Chiudere la finestra conta come *annullato*.
 
 ## Ricerca e filtri
 

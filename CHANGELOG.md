@@ -9,6 +9,14 @@ Steam Idle Automation consists of two separate programs. Each one has its own ch
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.7.0] – 2026-12-21
+
+### Fixed – The Steam login survives updates and restarts
+- **The login comes back by itself:** when the program starts without Steam cookies but the Mini-Browser still holds your Steam login ("Remember me"), the cookies are read from it silently in the background. An update or a restart no longer sends you back to the Steam login page.
+- **Closing the login window no longer jams the button:** closing the Mini-Browser in the middle of the login crashed the background task, and the button stayed on *Cancel login*. Now it simply counts as cancelled.
+- **Clearer wording:** the box is now called *Remember the Steam login*. On Windows the cookies are encrypted in the Credential Manager and never in `config.json` – the old text still named config.json.
+- **Log:** the AI key and the IsThereAnyDeal key no longer appear in plain text in the settings line of `steam_idle.log`.
+
 ## [3.6.8] – 2026-12-20
 
 ### Added – Update in seconds without an installer, running games keep going

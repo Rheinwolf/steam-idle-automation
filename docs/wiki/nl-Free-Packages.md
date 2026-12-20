@@ -9,6 +9,7 @@ Voor claimen is een Steam-winkellogin nodig (cookies `sessionid` + `steamLoginSe
 1. Tabblad 🎁 → **🌐 Steam-login**. Er opent een klein browservenster (Edge/Chrome/Brave).
 2. Log gewoon in (met Steam Guard). Het venster sluit vanzelf.
 3. Op Windows worden de cookies opgeslagen in **Windows Referentiebeheer** (item `SteamIdleAutomation/FreePackagesCookies`), niet als platte tekst. *Onthoud mij* vernieuwt ze elke 24 uur op de achtergrond.
+4. **Sinds 3.7.0** overleeft de aanmelding ook updates en herstarts: start het programma zonder cookies, dan leest het ze op de achtergrond uit de mini-browser (die zijn eigen Steam-aanmelding houdt). Het venster sluiten telt als *geannuleerd*.
 
 ## Zoeken en filters
 

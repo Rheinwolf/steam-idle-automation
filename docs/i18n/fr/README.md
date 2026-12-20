@@ -229,6 +229,7 @@ Le programme parle **MCP** (Model Context Protocol), le standard ouvert que comp
 | 3.6.6 | Correctif Flutter : le chiffrement des anciens réglages ne bloque plus config.json | ✅ |
 | 3.6.7 | Un seul Setup Windows animé pour les deux programmes (x64/ARM64), fichiers séparés dans un ZIP | ✅ |
 | 3.6.8 | Mise à jour en quelques secondes sans installateur : téléchargement en arrière-plan, un clic, les jeux continuent | ✅ |
+| 3.7.0 | La connexion Steam survit aux mises à jour, fermer la fenêtre de connexion ne bloque plus le bouton | ✅ |
 
 ## Communauté
 

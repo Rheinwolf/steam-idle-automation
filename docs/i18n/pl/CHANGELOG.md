@@ -9,6 +9,14 @@ Steam Idle Automation składa się z dwóch niezależnych programów, każdy z w
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.7.0] – 2026-12-21
+
+### Naprawiono – Logowanie do Steam przetrwa aktualizacje i ponowne uruchomienia
+- **Logowanie wraca samo:** jeśli program startuje bez ciasteczek Steam, a mini-przeglądarka jest wciąż zalogowana („Zapamiętaj mnie”), ciasteczka są z niej po cichu odczytywane w tle. Aktualizacja ani ponowne uruchomienie nie odsyła już na stronę logowania Steam.
+- **Zamknięcie okna logowania nie blokuje już przycisku:** zamknięcie mini-przeglądarki w trakcie logowania wywracało zadanie w tle, a przycisk zostawał na *Anuluj logowanie*. Teraz liczy się to po prostu jako anulowanie.
+- **Jaśniejszy opis:** pole nazywa się teraz *Zapamiętaj logowanie do Steam*. W Windows ciasteczka są zaszyfrowane w Menedżerze poświadczeń, nigdy w `config.json` – stary tekst wciąż wymieniał config.json.
+- **Dziennik:** klucz AI i klucz IsThereAnyDeal nie pojawiają się już jawnym tekstem w wierszu ustawień `steam_idle.log`.
+
 ## [3.6.8] – 2026-12-20
 
 ### Dodano – Aktualizacja w kilka sekund bez instalatora, uruchomione gry działają dalej

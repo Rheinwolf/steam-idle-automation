@@ -9,6 +9,14 @@ O Steam Idle Automation é formado por dois programas independentes, cada um com
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.7.0] – 2026-12-21
+
+### Corrigido – O login da Steam sobrevive a atualizações e reinícios
+- **O login volta sozinho:** se o programa iniciar sem cookies da Steam mas o mininavegador ainda estiver conectado ("Lembrar de mim"), os cookies são lidos dele em silêncio em segundo plano. Uma atualização ou um reinício não manda mais você de volta à página de login da Steam.
+- **Fechar a janela de login não trava mais o botão:** fechar o mininavegador no meio do login derrubava a tarefa em segundo plano, e o botão ficava em *Cancelar login*. Agora isso conta simplesmente como cancelado.
+- **Texto mais claro:** a caixa agora se chama *Lembrar o login da Steam*. No Windows os cookies ficam criptografados no Gerenciador de Credenciais, nunca em `config.json` – o texto antigo ainda citava config.json.
+- **Log:** a chave de IA e a chave do IsThereAnyDeal não aparecem mais em texto puro na linha de configurações do `steam_idle.log`.
+
 ## [3.6.8] – 2026-12-20
 
 ### Adicionado – Atualização em segundos sem instalador, os jogos em andamento continuam

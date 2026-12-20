@@ -78,6 +78,13 @@ class TestDebugLogger(unittest.TestCase):
             self.assertNotIn("SECRETTOKEN", summary)
             self.assertIn("api_key=<set len=32>", summary)
             self.assertIn("free_sessionid=<set len=18>", summary)
+            # v3.7.0: every secret of config.json stays out of the log
+            s2 = Settings(ai_key="sia_SECRETAIKEY", itad_key="ITADSECRET",
+                          remote_token="TOKENSECRET", remote_pair_secret="PAIRSECRET")
+            summary2 = format_settings_summary(s2)
+            for secret in ("sia_SECRETAIKEY", "ITADSECRET", "TOKENSECRET", "PAIRSECRET"):
+                self.assertNotIn(secret, summary2)
+            self.assertIn("ai_key=<set len=15>", summary2)
 
             logger = DebugLogger(path=log_path, level=LOG_ALL)
             logger.configure(app_version="0.24.0", start_session=True, header_lines=[f"Settings: {summary}"])

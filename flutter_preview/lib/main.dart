@@ -57,7 +57,7 @@ import 'core/ach_potential.dart';
 import 'core/catalog.dart';
 
 /// The one place for the app version (window, sidebar, debug log).
-const String kAppVersion = '3.6.8';
+const String kAppVersion = '3.7.0';
 
 void main(List<String> args) {
   Autostart.launchArgs = args;
@@ -4830,6 +4830,7 @@ class _PreviewShellState extends State<PreviewShell>
         _syncAmbientController();
         unawaited(_updateRefundGuard(announce: true));
         unawaited(_refreshPriceTargets());
+        unawaited(_restoreLoginFromProfile());
         _showToast(
           freeRes.packages.isNotEmpty
               ? tr('📂 {0} + {1} Free Packages geladen!', [res.sourceLabel, freeRes.packages.length])
@@ -5340,18 +5341,71 @@ class _PreviewShellState extends State<PreviewShell>
     }
   }
 
+  bool _loginRestoreTried = false;
+
+  /// v3.7.0: no Steam cookies at start (after an update, other PC …) but the Mini-Browser
+  /// profile still holds a Steam login -> read the cookies from it silently, same path as the
+  /// overnight renewal. Runs once per start.
+  Future<void> _restoreLoginFromProfile() async {
+    if (_loginRestoreTried || _loginActive || !_usingRealSteam) return;
+    _loginRestoreTried = true;
+    if (_userConfig.freeSessionId.isNotEmpty && _userConfig.freeSteamLoginSecure.isNotEmpty) return;
+    final profileDir = '$_dataDir${Platform.pathSeparator}steam_login_profile';
+    if (!await Directory(profileDir).exists()) return;
+    setState(() => _loginActive = true);
+    SteamLoginResult res;
+    try {
+      res = await SteamMiniBrowserLogin.refreshCookiesHeadless(profileDir: profileDir);
+    } catch (e) {
+      res = SteamLoginResult(ok: false, message: '$e');
+    }
+    if (!mounted) return;
+    setState(() => _loginActive = false);
+    if (!res.ok) {
+      DebugLogger.instance.info('login', 'restore from profile: not signed in there (${res.message})');
+      return;
+    }
+    if (_userConfig.freeSessionId.isNotEmpty && _userConfig.freeSteamLoginSecure.isNotEmpty) return;
+    await ConfigStore.savePatch({
+      'free_sessionid': res.sessionId,
+      'free_steam_login_secure': res.steamLoginSecure,
+    });
+    final fresh = await ConfigStore.loadReadOnly();
+    if (!mounted) return;
+    setState(() {
+      _userConfig = fresh.config;
+      _freeSessionIdCtrl.text = fresh.config.freeSessionId;
+      _freeLoginSecureCtrl.text = fresh.config.freeSteamLoginSecure;
+    });
+    DebugLogger.instance.setSecrets([
+      _userConfig.apiKey,
+      _userConfig.freeSessionId,
+      _userConfig.freeSteamLoginSecure,
+      _userConfig.remoteToken,
+      _userConfig.remotePairSecret,
+      _userConfig.itadKey,
+    ]);
+    _addLog(tr('🔑 Steam-Anmeldung aus dem Mini-Browser wiederhergestellt.'), tag: 'login');
+  }
+
   Future<void> _runSteamMiniBrowserLogin() async {
     if (_loginActive) return;
     setState(() => _loginActive = true);
     final profileDir =
         '$_dataDir${Platform.pathSeparator}steam_login_profile';
     _showToast(tr('🔑 Öffne Steam Mini-Browser – bitte dort einloggen …'));
-    final res = await SteamMiniBrowserLogin.runLogin(
-      profileDir: profileDir,
-      oldSteamLoginSecure: _userConfig.freeSteamLoginSecure,
-      isCancelled: () => _disposed,
-      onStatus: (m) => _addLog('Login: ${trDyn(m)}', tag: 'login'),
-    );
+    SteamLoginResult res;
+    try {
+      res = await SteamMiniBrowserLogin.runLogin(
+        profileDir: profileDir,
+        oldSteamLoginSecure: _userConfig.freeSteamLoginSecure,
+        isCancelled: () => _disposed,
+        onStatus: (m) => _addLog('Login: ${trDyn(m)}', tag: 'login'),
+      );
+    } catch (e) {
+      // v3.7.0: a closed window must never leave the login button stuck.
+      res = SteamLoginResult(ok: false, message: tr('Mini-Browser geschlossen ({0}).', [e]));
+    }
     if (!mounted) return;
     setState(() => _loginActive = false);
     if (res.ok) {
@@ -10647,7 +10701,7 @@ class _PreviewShellState extends State<PreviewShell>
               children: [
                 _miniToggleChip(p, tr('Cooldown-Früh-Probe aktiv'), _cooldownProbeEnabled, (v) => setState(() => _cooldownProbeEnabled = v)),
                 _miniToggleChip(p, tr('Endlos-Schleife (nach Cooldown nächste Pakete holen)'), _pipelineLoop, (v) => setState(() => _pipelineLoop = v)),
-                _miniToggleChip(p, CredentialStore.available ? tr('Cookies speichern (Windows-Anmeldeinformationsverwaltung)') : tr('Cookies in config.json speichern'), _freeSaveCookies, (v) => setState(() => _freeSaveCookies = v)),
+                _miniToggleChip(p, CredentialStore.available ? tr('Steam-Anmeldung merken (verschlüsselt in der Windows-Anmeldeinformationsverwaltung)') : tr('Steam-Anmeldung in config.json merken'), _freeSaveCookies, (v) => setState(() => _freeSaveCookies = v)),
               ],
             ),
             const SizedBox(height: 10),

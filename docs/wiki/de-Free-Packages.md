@@ -9,6 +9,7 @@ Zum Holen braucht es eine Steam-Store-Anmeldung (Cookies `sessionid` + `steamLog
 1. Reiter 🎁 → **🌐 Steam-Login**. Ein kleines Browserfenster (Edge/Chrome/Brave) öffnet sich.
 2. Ganz normal anmelden (mit Steam Guard). Das Fenster schließt sich von selbst.
 3. Unter Windows liegen die Cookies in der **Windows-Anmeldeinformationsverwaltung** (Eintrag `SteamIdleAutomation/FreePackagesCookies`), nicht im Klartext. *Angemeldet bleiben* erneuert sie alle 24 Stunden im Hintergrund.
+4. **Seit 3.7.0** übersteht die Anmeldung auch Updates und Neustarts: Startet das Programm ohne Cookies, liest es sie im Hintergrund aus dem Mini-Browser (der behält seine eigene Steam-Anmeldung). Das Login-Fenster schließen zählt als *abgebrochen*.
 
 ## Suche und Filter
 

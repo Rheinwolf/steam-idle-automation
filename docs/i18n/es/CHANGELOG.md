@@ -9,6 +9,14 @@ Steam Idle Automation consta de dos programas independientes, cada uno con su pr
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.7.0] – 2026-12-21
+
+### Corregido – El inicio de sesión de Steam sobrevive a actualizaciones y reinicios
+- **La sesión vuelve sola:** si el programa arranca sin cookies de Steam pero el mininavegador sigue con la sesión iniciada ("Recordarme"), las cookies se leen de él en silencio en segundo plano. Una actualización o un reinicio ya no te devuelve a la página de inicio de sesión de Steam.
+- **Cerrar la ventana de inicio de sesión ya no bloquea el botón:** cerrar el mininavegador a mitad del inicio de sesión hacía fallar la tarea en segundo plano y el botón se quedaba en *Cancelar inicio de sesión*. Ahora cuenta simplemente como cancelado.
+- **Texto más claro:** la casilla se llama ahora *Recordar el inicio de sesión de Steam*. En Windows las cookies se guardan cifradas en el Administrador de credenciales, nunca en `config.json` – el texto antiguo aún mencionaba config.json.
+- **Registro:** la clave de IA y la clave de IsThereAnyDeal ya no aparecen en texto plano en la línea de ajustes de `steam_idle.log`.
+
 ## [3.6.8] – 2026-12-20
 
 ### Añadido – Actualización en segundos sin instalador, los juegos en curso siguen

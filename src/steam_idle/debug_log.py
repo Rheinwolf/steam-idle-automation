@@ -54,7 +54,9 @@ _SECRET_PATTERNS: tuple[tuple[re.Pattern[str], str], ...] = (
     (re.compile(r"\b7656\d{13}(?:%7C%7C|\|\|)[^\s\"'&;,<>]+"), "<REDACTED_STEAM_TOKEN>"),
 )
 
-_SENSITIVE_SETTINGS = frozenset({"api_key", "free_sessionid", "free_steam_login_secure"})
+# v3.7.0: every secret of config.json (ai_key and itad_key were missing and showed up in the log).
+_SENSITIVE_SETTINGS = frozenset({"api_key", "free_sessionid", "free_steam_login_secure",
+                                 "itad_key", "ai_key", "remote_token", "remote_pair_secret"})
 
 
 def normalize_log_level(value: Any) -> str:

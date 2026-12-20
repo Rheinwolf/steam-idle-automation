@@ -9,6 +9,14 @@ Steam Idle Automation è composto da due programmi indipendenti, ciascuno con il
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.7.0] – 2026-12-21
+
+### Corretto – L'accesso a Steam sopravvive ad aggiornamenti e riavvii
+- **L'accesso torna da solo:** se il programma parte senza cookie di Steam ma il mini-browser è ancora connesso a Steam ("Ricordami"), i cookie vengono letti da lì in silenzio in background. Un aggiornamento o un riavvio non ti riporta più alla pagina di accesso di Steam.
+- **Chiudere la finestra di accesso non blocca più il pulsante:** chiudere il mini-browser a metà accesso faceva andare in crash l'attività in background e il pulsante restava su *Annulla accesso*. Ora conta semplicemente come annullato.
+- **Testo più chiaro:** la casella ora si chiama *Ricorda l'accesso a Steam*. Su Windows i cookie sono cifrati in Gestione credenziali, mai in `config.json` – il vecchio testo citava ancora config.json.
+- **Registro:** la chiave IA e la chiave IsThereAnyDeal non compaiono più in chiaro nella riga delle impostazioni di `steam_idle.log`.
+
 ## [3.6.8] – 2026-12-20
 
 ### Aggiunto – Aggiornamento in pochi secondi senza installer, i giochi in corso continuano

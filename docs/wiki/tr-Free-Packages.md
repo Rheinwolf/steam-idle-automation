@@ -9,6 +9,7 @@ Almak için Steam mağazası oturumu gerekir (çerezler `sessionid` + `steamLogi
 1. Sekme 🎁 → **🌐 Steam Girişi**. Küçük bir tarayıcı penceresi (Edge/Chrome/Brave) açılır.
 2. Her zamanki gibi giriş yapın (Steam Guard dahil). Pencere kendiliğinden kapanır.
 3. Windows'ta çerezler düz metin olarak değil, **Windows Kimlik Bilgileri Yöneticisi**'nde saklanır (kayıt `SteamIdleAutomation/FreePackagesCookies`). *Beni hatırla* onları arka planda her 24 saatte yeniler.
+4. **3.7.0'dan beri** giriş güncellemelerden ve yeniden başlatmalardan sonra da kalır: program çerezsiz başlarsa onları arka planda mini tarayıcıdan okur (kendi Steam girişini saklar). Pencereyi kapatmak *iptal* sayılır.
 
 ## Arama ve filtreler
 

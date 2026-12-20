@@ -9,6 +9,14 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.7.0] – 2026-12-21
+
+### Düzeltildi – Steam girişi güncellemelerden ve yeniden başlatmalardan sonra da kalır
+- **Giriş kendiliğinden geri gelir:** program Steam çerezleri olmadan başlarsa ama mini tarayıcı hâlâ Steam'de oturum açıksa ("Beni hatırla"), çerezler arka planda sessizce oradan okunur. Bir güncelleme veya yeniden başlatma sizi artık Steam giriş sayfasına geri göndermez.
+- **Giriş penceresini kapatmak artık düğmeyi kilitlemez:** girişin ortasında mini tarayıcıyı kapatmak arka plan görevini çökertiyordu ve düğme *Girişi iptal et* durumunda kalıyordu. Artık bu basitçe iptal sayılır.
+- **Daha açık metin:** kutunun adı artık *Steam girişini hatırla*. Windows'ta çerezler Kimlik Bilgisi Yöneticisi'nde şifreli durur, asla `config.json` içinde değil – eski metin hâlâ config.json diyordu.
+- **Günlük:** yapay zekâ anahtarı ve IsThereAnyDeal anahtarı artık `steam_idle.log` ayar satırında düz metin olarak görünmez.
+
 ## [3.6.8] – 2026-12-20
 
 ### Eklendi – Yükleyici olmadan saniyeler içinde güncelleme, çalışan oyunlar devam eder

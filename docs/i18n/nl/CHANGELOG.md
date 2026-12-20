@@ -9,6 +9,14 @@ Steam Idle Automation bestaat uit twee zelfstandige programma's, elk met een eig
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.7.0] – 2026-12-21
+
+### Opgelost – De Steam-aanmelding overleeft updates en herstarts
+- **De aanmelding komt vanzelf terug:** start het programma zonder Steam-cookies terwijl de mini-browser nog bij Steam is aangemeld ("Onthoud mij"), dan worden de cookies daar stil op de achtergrond uitgelezen. Een update of herstart stuurt je niet meer terug naar de Steam-aanmeldpagina.
+- **Het aanmeldvenster sluiten laat de knop niet meer hangen:** wie de mini-browser midden in de aanmelding sloot, liet de achtergrondtaak crashen en de knop bleef op *Aanmelden annuleren* staan. Nu telt dat gewoon als geannuleerd.
+- **Duidelijkere tekst:** het vakje heet nu *Steam-aanmelding onthouden*. Op Windows staan de cookies versleuteld in Referentiebeheer, nooit in `config.json` – de oude tekst noemde nog config.json.
+- **Logboek:** de AI-sleutel en de IsThereAnyDeal-sleutel staan niet meer leesbaar in de instellingenregel van `steam_idle.log`.
+
 ## [3.6.8] – 2026-12-20
 
 ### Toegevoegd – Update in seconden zonder installer, lopende games gaan door

@@ -75,7 +75,7 @@ from .progress import (ACH_TAB_ALL, ACH_TAB_CHECKED, ACH_TAB_OPEN, ACH_TABS, ach
 from .scheduler import (MODE_ACHIEVEMENTS, MODE_IDLE, SKIP_DONE, SKIP_EXCLUDED, SKIP_NO_STATS, SKIP_PLAYTIME,
                         Job, Scheduler, Snapshot, SteamSlotPool, is_endless_mode, run_seconds,
                         select_achievement_games, select_games)
-from .steam_login import capture_steam_login, clear_login_profile, refresh_steam_cookies_headless
+from .steam_login import LoginCaptureResult, capture_steam_login, clear_login_profile, refresh_steam_cookies_headless
 from .steamworks import SteamworksError, find_dll
 from .virtual_table import VirtualTable
 from . import handoff, self_update
@@ -572,6 +572,7 @@ class App:
         self.root.after(REFRESH_MS, self._tick)
         self.root.after(800, self._report_storage_recovery)
         self._self_update_init()
+        self.root.after(4000, self._restore_login_from_profile)  # v3.7.0
         if self.settings.check_updates:
             self.root.after(4000, lambda: self.on_check_updates(manual=False))
         if self.settings.remote_enabled:
@@ -6371,14 +6372,18 @@ class App:
                 )))
 
         def work() -> None:
-            res = capture_steam_login(
-                profile_dir,
-                headless=False,
-                timeout_seconds=300.0,
-                ignore_expired_token=prev_token,
-                stop_event=self._login_stop,
-                on_status=on_st,
-            )
+            try:
+                res = capture_steam_login(
+                    profile_dir,
+                    headless=False,
+                    timeout_seconds=300.0,
+                    ignore_expired_token=prev_token,
+                    stop_event=self._login_stop,
+                    on_status=on_st,
+                )
+            except Exception as exc:  # noqa: BLE001 - v3.7.0: the button must never stay stuck
+                dlog_warn("login", f"Mini-Browser login ended unexpectedly: {exc.__class__.__name__}: {exc}")
+                res = LoginCaptureResult(ok=False, cancelled=True, reason="window_closed")
 
             def finish() -> None:
                 self._login_active = False
@@ -6418,6 +6423,56 @@ class App:
 
         self._login_thread = threading.Thread(target=work, daemon=True)
         self._login_thread.start()
+
+    def _restore_login_from_profile(self) -> None:
+        """v3.7.0: get the Steam login back after a restart or update without any clicks.
+
+        The Mini-Browser keeps its own Steam login ("Remember me") in ``steam_login_profile``.
+        When the app starts without cookies (box "save" off, Credential Manager entry gone, other
+        PC …) but that profile exists, the cookies are read from it silently in the background.
+        Nothing is written to disk unless the user chose to save the cookies.
+        """
+        s = self.settings
+        if self._login_active or (s.free_sessionid and s.free_steam_login_secure):
+            return
+        profile_dir = cfg.LOGIN_PROFILE_DIR
+        if not profile_dir.is_dir():
+            return
+        self._login_active = True
+        self._login_stop.clear()
+        self._update_controls()
+        dlog_info("login", "no Steam cookies at start – restoring the login from the Mini-Browser profile")
+
+        def work() -> None:
+            try:
+                res = refresh_steam_cookies_headless(profile_dir, stop_event=self._login_stop, timeout_seconds=20.0)
+            except Exception as exc:  # noqa: BLE001 - a failed restore just means "please sign in"
+                dlog_warn("login", f"restore from profile failed: {exc.__class__.__name__}: {exc}")
+                res = LoginCaptureResult(ok=False, reason=str(exc))
+
+            def finish() -> None:
+                self._login_active = False
+                self._update_controls()
+                if not res.ok:
+                    dlog_info("login", f"restore from profile: not signed in there ({res.reason or 'no login'})")
+                    return
+                if self.settings.free_sessionid and self.settings.free_steam_login_secure:
+                    return  # the user signed in by hand meanwhile
+                self.settings.free_sessionid = res.sessionid
+                self.settings.free_steam_login_secure = res.steam_login_secure
+                self._sync_log_secrets()
+                self.vars["free_sessionid"].set(res.sessionid)
+                self.vars["free_steam_login_secure"].set(res.steam_login_secure)
+                if self.settings.free_save_cookies:
+                    self._save_settings(self.settings)
+                badge = self.t("free_verify_ok", user=res.account_name)
+                self.free_session_status.set(badge)
+                self._refresh_free_session_badge(badge)
+                self._append(self.t("free_login_restored", user=res.account_name))
+
+            self.events.put(("call", finish))
+
+        threading.Thread(target=work, name="login-restore", daemon=True).start()
 
     def on_clear_login_profile(self) -> None:
         if self._login_active:

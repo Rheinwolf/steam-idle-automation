@@ -9,6 +9,7 @@ Odbieranie wymaga logowania do sklepu Steam (ciasteczka `sessionid` + `steamLogi
 1. Zakładka 🎁 → **🌐 Logowanie Steam**. Otworzy się małe okno przeglądarki (Edge/Chrome/Brave).
 2. Zaloguj się normalnie (ze Steam Guard). Okno zamknie się samo.
 3. W Windows ciasteczka są zapisywane w **Menedżerze poświadczeń Windows** (wpis `SteamIdleAutomation/FreePackagesCookies`), nie jawnym tekstem. *Zapamiętaj mnie* odnawia je co 24 godziny w tle.
+4. **Od 3.7.0** logowanie przetrwa też aktualizacje i ponowne uruchomienia: gdy program startuje bez ciasteczek, odczytuje je w tle z mini-przeglądarki (która trzyma własne logowanie Steam). Zamknięcie okna liczy się jako *anulowanie*.
 
 ## Wyszukiwanie i filtry
 

@@ -9,6 +9,14 @@ Steam Idle Automation se compose de deux programmes indépendants, chacun avec s
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.7.0] – 2026-12-21
+
+### Corrigé – La connexion Steam survit aux mises à jour et aux redémarrages
+- **La connexion revient toute seule :** si le programme démarre sans cookies Steam alors que le mini-navigateur est encore connecté à Steam (« Se souvenir de moi »), les cookies y sont lus discrètement en arrière-plan. Une mise à jour ou un redémarrage ne vous renvoie plus à la page de connexion Steam.
+- **Fermer la fenêtre de connexion ne bloque plus le bouton :** fermer le mini-navigateur en pleine connexion faisait planter la tâche d'arrière-plan et le bouton restait sur *Annuler la connexion*. Cela compte maintenant simplement comme une annulation.
+- **Libellé plus clair :** la case s'appelle désormais *Se souvenir de la connexion Steam*. Sous Windows, les cookies sont chiffrés dans le Gestionnaire d'identification, jamais dans `config.json` – l'ancien texte citait encore config.json.
+- **Journal :** la clé IA et la clé IsThereAnyDeal n'apparaissent plus en clair dans la ligne des paramètres de `steam_idle.log`.
+
 ## [3.6.8] – 2026-12-20
 
 ### Ajouté – Mise à jour en quelques secondes sans installateur, les jeux en cours continuent
