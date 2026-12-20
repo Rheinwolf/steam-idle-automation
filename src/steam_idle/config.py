@@ -272,6 +272,8 @@ def check_cache_dir(custom: str) -> Optional[Path]:
 
 def resolve_cache_dir(custom: str = "", data_dir: Optional[Path] = None) -> Path:
     checked = check_cache_dir(custom)
+    if checked is None:
+        checked = check_cache_dir(str(default_cache_dir(data_dir)))
     return checked if checked is not None else default_cache_dir(data_dir)
 
 
@@ -292,12 +294,19 @@ def move_cache_files(target: Path, sources: Iterable[Path]) -> list[str]:
     the cache is simply loaded again from Steam).
     """
     moved: list[str] = []
+    checked_target = check_cache_dir(str(target))      # only folders inside the known roots
+    if checked_target is None:
+        return moved
+    target = checked_target
     try:
         target.mkdir(parents=True, exist_ok=True)
         target_real = target.resolve()
     except OSError:
         return moved
-    for src in sources:
+    for raw_src in sources:
+        src = check_cache_dir(str(raw_src))
+        if src is None:
+            continue
         try:
             if not src.is_dir() or src.resolve() == target_real:
                 continue

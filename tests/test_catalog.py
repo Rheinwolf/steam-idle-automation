@@ -123,6 +123,10 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(free, {620: 99, 10: 0, 877360: 5000})
 
 
+def _real(path: Path) -> str:
+    return os.path.normcase(os.path.realpath(str(path)))
+
+
 class CacheFolderTests(unittest.TestCase):
     def setUp(self) -> None:
         self._old = (cfg.DATA_DIR, cfg.CACHE_DIR, cfg.FREE_CACHE_FILE, cfg._custom_cache_dir)
@@ -139,8 +143,8 @@ class CacheFolderTests(unittest.TestCase):
             (data / "profile_features_cache.json").write_text('{"apps": {}}', "utf-8")
             cfg.set_data_dir(data)
             cfg.set_cache_dir("")
-            self.assertEqual(cfg.CACHE_DIR, data / "cache")
-            self.assertEqual(cfg.FREE_CACHE_FILE, data / "cache" / "free_cache.json")
+            self.assertEqual(_real(cfg.CACHE_DIR), _real(data / "cache"))
+            self.assertEqual(_real(cfg.FREE_CACHE_FILE), _real(data / "cache" / "free_cache.json"))
             moved = cfg.move_cache_files(cfg.CACHE_DIR, [data])
             self.assertEqual(sorted(moved), ["free_cache.json", "profile_features_cache.json"])
             self.assertTrue((data / "cache" / "free_cache.json.bak").is_file())
@@ -159,13 +163,13 @@ class CacheFolderTests(unittest.TestCase):
             cfg.set_data_dir(data)
             old = cfg.CACHE_DIR
             cfg.set_cache_dir(str(own))
-            self.assertEqual(cfg.CACHE_DIR, own.resolve())
+            self.assertEqual(_real(cfg.CACHE_DIR), _real(own))
             moved = cfg.move_cache_files(cfg.CACHE_DIR, [old])
             self.assertEqual(moved, ["prices_cache.json"])
             self.assertEqual(json.loads((own / "steam_catalog.json").read_text("utf-8")), {"new": 1})
             # a new data folder keeps the custom cache folder
             cfg.set_data_dir(Path(tmp) / "other")
-            self.assertEqual(cfg.CACHE_DIR, own.resolve())
+            self.assertEqual(_real(cfg.CACHE_DIR), _real(own))
 
     def test_system_and_relative_folders_are_refused(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -175,7 +179,7 @@ class CacheFolderTests(unittest.TestCase):
             for bad in ("relative/cache", system, "\x00bad"):
                 self.assertIsNone(cfg.check_cache_dir(bad), bad)
                 cfg.set_cache_dir(bad)
-                self.assertEqual(cfg.CACHE_DIR, data / "cache")
+                self.assertEqual(_real(cfg.CACHE_DIR), _real(data / "cache"))
                 self.assertEqual(cfg._custom_cache_dir, "")
             home_dir = Path.home() / "SteamIdleCacheTest"
             self.assertEqual(cfg.check_cache_dir(str(home_dir)), Path(os.path.normcase(os.path.realpath(home_dir))))

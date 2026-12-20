@@ -4047,7 +4047,9 @@ class App:
             self._set_cache_dir(chosen)
 
     def on_open_cache_dir(self) -> None:
-        target = cfg.CACHE_DIR
+        target = cfg.check_cache_dir(str(cfg.CACHE_DIR))
+        if target is None:
+            return
         try:
             target.mkdir(parents=True, exist_ok=True)
             if sys.platform == "win32":
