@@ -10,7 +10,7 @@
 - **自建引导程序：** Microsoft Defender 的机器学习把 v3.5.7 便携版当成了“木马”——这是误报。原因是现成的 PyInstaller 引导程序（.exe 开头的小型解包器），成千上万的恶意软件与它逐字节相同。现在每个版本都从源码编译自己的引导程序，如果现成的又混进来，检查会阻止发布。
 - **文件信息：** 每个 Windows .exe 现在都写明发布者（Rheinwolf）、产品、版本和版权（右键 → *属性* → *详细信息*）。
 - **常见问题：** Defender 或其他杀毒软件报警时该怎么办。
-- **Tests:** +10 (`tests/test_defender_build.py`)
+- **Tests:** +11 (`tests/test_defender_build.py`)
 
 ## [3.5.7] – 2026-12-20
 

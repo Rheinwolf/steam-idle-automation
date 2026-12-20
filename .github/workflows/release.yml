@@ -306,10 +306,11 @@ jobs:
         run: |
           $ver = "${{ needs.release.outputs.version }}"
           $name = "SteamIdleAutomation-v$ver-Flutter-Dart-Portable"
-          python packaging\build.py --version-file "build\flutter_onefile\version.txt" "$name.exe" "Steam Idle Automation (Flutter, Portable)"
+          python packaging\build.py --version-file "$name.exe" "Steam Idle Automation (Flutter, Portable)"
+          if ($LASTEXITCODE) { throw "version info failed" }
           python -m PyInstaller --noconfirm --onefile --windowed `
             --name "$name" `
-            --version-file "$PWD\build\flutter_onefile\version.txt" `
+            --version-file "$PWD\build\version\$name.txt" `
             --icon "$PWD\flutter_preview\windows\runner\resources\app_icon.ico" `
             --add-data "$PWD\flutter_preview\build\windows\x64\runner\Release;app" `
             --distpath dist --workpath build\flutter_onefile --specpath build\flutter_onefile `

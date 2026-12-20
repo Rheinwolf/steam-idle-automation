@@ -61,6 +61,14 @@ class VersionInfoTests(unittest.TestCase):
         self.assertEqual(src.count("*_version_file_args("), 2)  # portable + onedir (Setup)
 
 
+class VersionFilePathTests(unittest.TestCase):
+    def test_stays_inside_build_version(self):
+        target = build.version_file_path("..\\..\\evil.exe" if sys.platform == "win32" else "../../evil.exe")
+        self.assertEqual(target.parent, Path(build.VERSION_DIR))
+        self.assertEqual(target.name, "evil.txt")
+        self.assertEqual(build.version_file_path("A-Portable.exe").name, "A-Portable.txt")
+
+
 class BootloaderCheckTests(unittest.TestCase):
     def test_stock_bootloader_is_refused(self):
         stock = {"run.exe": b"A", "runw.exe": b"B"}
@@ -92,7 +100,7 @@ class WorkflowTests(unittest.TestCase):
     def test_flutter_portable_gets_version_info(self):
         text = self._yml("release.yml")
         self.assertIn("build.py --version-file", text)
-        self.assertIn('--version-file "$PWD\\build\\flutter_onefile\\version.txt"', text)
+        self.assertIn('--version-file "$PWD\\build\\version\\$name.txt"', text)
 
 
 if __name__ == "__main__":

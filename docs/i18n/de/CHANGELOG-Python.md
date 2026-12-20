@@ -10,7 +10,7 @@ Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Releas
 - **Eigener Bootloader:** Die KI-Erkennung von Microsoft Defender hielt die Portable von v3.5.7 für einen „Trojaner“ – ein Fehlalarm. Ursache ist der fertige PyInstaller-Bootloader (der kleine Entpacker am Anfang der .exe), den tausende Schadprogramme Byte für Byte teilen. Jedes Release baut seinen Bootloader jetzt selbst aus dem Quellcode, und eine Prüfung stoppt das Release, falls doch wieder der fertige drin ist.
 - **Datei-Infos:** jede Windows-.exe nennt jetzt Hersteller (Rheinwolf), Produkt, Version und Copyright (Rechtsklick → *Eigenschaften* → *Details*).
 - **FAQ:** was zu tun ist, wenn Defender oder ein anderer Virenscanner das Programm meldet.
-- **Tests:** +10 (`tests/test_defender_build.py`)
+- **Tests:** +11 (`tests/test_defender_build.py`)
 
 ## [3.5.7] – 2026-12-20
 

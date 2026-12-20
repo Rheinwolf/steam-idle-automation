@@ -10,7 +10,7 @@ Beide programma's delen één versienummer en verschijnen in dezelfde release. E
 - **Eigen bootloader:** de machine learning van Microsoft Defender zag de Portable van v3.5.7 aan voor een "Trojaans paard" – vals alarm. De oorzaak is de kant-en-klare PyInstaller-bootloader (de kleine uitpakker aan het begin van de .exe), die duizenden malwarebestanden byte voor byte delen. Elke release bouwt nu zijn eigen bootloader uit de broncode, en een controle stopt de release als de standaardversie terugkomt.
 - **Bestandsdetails:** elke Windows-.exe vermeldt nu uitgever (Rheinwolf), product, versie en copyright (rechtsklik → *Eigenschappen* → *Details*).
 - **FAQ:** wat te doen als Defender of een andere virusscanner het programma meldt.
-- **Tests:** +10 (`tests/test_defender_build.py`)
+- **Tests:** +11 (`tests/test_defender_build.py`)
 
 ## [3.5.7] – 2026-12-20
 

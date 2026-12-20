@@ -10,7 +10,7 @@ Les deux programmes partagent un même numéro de version et sont publiés ensem
 - **Bootloader maison :** l'apprentissage automatique de Microsoft Defender a pris la version Portable de v3.5.7 pour un « cheval de Troie » – une fausse alerte. La cause est le bootloader PyInstaller tout fait (le petit décompresseur au début du .exe), partagé octet pour octet par des milliers de logiciels malveillants. Chaque version compile désormais son propre bootloader depuis le code source, et un contrôle arrête la publication si celui d'origine revient.
 - **Détails du fichier :** chaque .exe Windows indique maintenant l'éditeur (Rheinwolf), le produit, la version et le copyright (clic droit → *Propriétés* → *Détails*).
 - **FAQ :** que faire quand Defender ou un autre antivirus signale le programme.
-- **Tests:** +10 (`tests/test_defender_build.py`)
+- **Tests:** +11 (`tests/test_defender_build.py`)
 
 ## [3.5.7] – 2026-12-20
 

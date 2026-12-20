@@ -10,7 +10,7 @@
 - **자체 부트로더:** Microsoft Defender의 머신 러닝이 v3.5.7 Portable을 "트로이 목마"로 판단했습니다(오탐). 원인은 수천 개의 악성 코드와 바이트 단위로 똑같은 기성 PyInstaller 부트로더(.exe 맨 앞의 작은 압축 해제기)입니다. 이제 모든 릴리스가 부트로더를 소스에서 직접 빌드하며, 기성 부트로더가 다시 들어오면 검사가 릴리스를 멈춥니다.
 - **파일 정보:** 모든 Windows .exe에 게시자(Rheinwolf), 제품, 버전, 저작권이 표시됩니다(마우스 오른쪽 → *속성* → *자세히*).
 - **FAQ:** Defender나 다른 백신이 프로그램을 경고할 때 할 일.
-- **Tests:** +10 (`tests/test_defender_build.py`)
+- **Tests:** +11 (`tests/test_defender_build.py`)
 
 ## [3.5.7] – 2026-12-20
 

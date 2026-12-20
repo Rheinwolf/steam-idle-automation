@@ -163,6 +163,18 @@ def version_info_text(version: str, *, description: str, original_filename: str)
     )
 
 
+VERSION_DIR = BUILD / "version"
+
+
+def version_file_path(exe_name: str) -> Path:
+    """``build/version/<exe stem>.txt`` – always inside ``build/version``."""
+    base = os.path.normpath(str(VERSION_DIR))
+    target = os.path.normpath(os.path.join(base, os.path.basename(exe_name).removesuffix(".exe") + ".txt"))
+    if not target.startswith(base + os.sep):
+        raise ValueError(f"bad exe name: {exe_name!r}")
+    return Path(target)
+
+
 def write_version_file(version: str, path: Path, *, description: str, original_filename: str) -> Path:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(version_info_text(version, description=description,
@@ -173,7 +185,7 @@ def write_version_file(version: str, path: Path, *, description: str, original_f
 def _version_file_args(version: str, name: str, description: str) -> list[str]:
     if sys.platform != "win32":
         return []
-    target = write_version_file(version, BUILD / "version" / f"{name}.txt",
+    target = write_version_file(version, version_file_path(f"{name}.exe"),
                                 description=description, original_filename=f"{name}.exe")
     return ["--version-file", str(target)]
 
@@ -649,13 +661,15 @@ def main() -> int:
     parser.add_argument("--portable", action="store_true", help="Windows: portable .exe / macOS: .zip / Linux: .AppImage + .tar.gz")
     parser.add_argument("--installer", action="store_true", help="Windows: setup.exe / macOS: .dmg / Linux: .deb")
     parser.add_argument("--smoke-test", action="store_true", help="Smoke-test built executables after building")
-    parser.add_argument("--version-file", nargs=3, metavar=("PATH", "EXE_NAME", "DESCRIPTION"),
-                        help="Only write a Windows version-info file for PyInstaller --version-file and exit")
+    parser.add_argument("--version-file", nargs=2, metavar=("EXE_NAME", "DESCRIPTION"),
+                        help="Only write build/version/<EXE_NAME>.txt (Windows version info for "
+                             "PyInstaller --version-file), print its path and exit")
     args = parser.parse_args()
     if args.version_file:
-        target, exe_name, description = args.version_file
-        write_version_file(read_version(), Path(target), description=description,
-                           original_filename=exe_name)
+        exe_name, description = args.version_file
+        target = write_version_file(read_version(), version_file_path(exe_name),
+                                    description=description, original_filename=os.path.basename(exe_name))
+        print(target)
         return 0
     do_portable = args.portable or not args.installer
     do_installer = args.installer or not args.portable

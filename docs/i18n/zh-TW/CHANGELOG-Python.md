@@ -10,7 +10,7 @@
 - **自建開機載入程式：** Microsoft Defender 的機器學習把 v3.5.7 可攜版當成了「木馬」——這是誤報。原因是現成的 PyInstaller 開機載入程式（.exe 開頭的小型解包器），成千上萬的惡意軟體與它逐位元組相同。現在每個版本都從原始碼編譯自己的開機載入程式，若現成的又混進來，檢查會阻止發布。
 - **檔案資訊：** 每個 Windows .exe 現在都寫明發行者（Rheinwolf）、產品、版本與著作權（按右鍵 → *內容* → *詳細資料*）。
 - **常見問題：** Defender 或其他防毒軟體警告時該怎麼辦。
-- **Tests:** +10 (`tests/test_defender_build.py`)
+- **Tests:** +11 (`tests/test_defender_build.py`)
 
 ## [3.5.7] – 2026-12-20
 
