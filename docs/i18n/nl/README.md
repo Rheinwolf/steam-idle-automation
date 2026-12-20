@@ -223,6 +223,7 @@ Het programma spreekt **MCP** (Model Context Protocol), de open standaard die Cl
 | 3.6.0 | Elk JSON-bestand leesbaar en gesorteerd A–Z / 0–∞, nieuwe items op hun plek | ✅ |
 | 3.6.1 | Native Windows ARM64-downloads voor beide programma's (Steam-worker blijft x64) | ✅ |
 | 3.6.2 | De hele Steam-catalogus cachen (bijwerken / opnieuw opbouwen) en een eigen cachemap | ✅ |
+| 3.6.3 | Catalogus indexeert elke app (demo's, DLC, mods …) met winkelgegevens en statistiekvenster | ✅ |
 
 ## Community
 

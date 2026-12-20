@@ -16,9 +16,21 @@ void main() {
     {'appid': 877360, 'name': '18+', 'last_modified': 300},
   ];
 
-  CatalogGet fake(List<Map<String, Object>> list, Map<int, int> counts, List<Uri> calls) => (uri) async {
+  CatalogGet fake(List<Map<String, Object>> list, Map<int, int> counts, List<Uri> calls,
+          {Map<int, Map<String, Object>> items = const {}}) =>
+      (uri) async {
         calls.add(uri);
         final q = uri.queryParameters;
+        if (uri.path.contains('GetItems')) {
+          final ids = [for (final i in (jsonDecode(q['input_json']!)['ids'] as List)) (i as Map)['appid'] as int];
+          return {
+            'response': {
+              'store_items': [
+                for (final a in ids) items.containsKey(a) ? {...items[a]!, 'appid': a, 'success': 1} : {'success': 15}
+              ]
+            }
+          };
+        }
         if (uri.path.contains('GetAppList')) {
           final last = int.parse(q['last_appid'] ?? '0');
           final since = int.parse(q['if_modified_since'] ?? '0');
@@ -111,5 +123,54 @@ void main() {
     expect(CacheDir.of(tmp.path), '${tmp.path}${sep}cache');
     CacheDir.custom = old;
     tmp.deleteSync(recursive: true);
+  });
+
+  test('v3.6.3: store details, demos, fewer counts, free candidates, stats', () async {
+    final items = <int, Map<String, Object>>{
+      10: {'type': 0, 'best_purchase_option': {'packageid': 7, 'final_price_in_cents': '819', 'discount_pct': 0}},
+      20: {'type': 0, 'is_free': true, 'related_items': {'demo_appid': [21]}},
+      21: {'type': 1, 'is_free': true, 'name': 'TFC Demo', 'related_items': {'parent_appid': 20}},
+      620: {
+        'type': 0,
+        'categories': {'feature_categoryids': [22, 29]},
+        'best_purchase_option': {'packageid': 7877, 'final_price_in_cents': '0', 'discount_pct': 100}
+      },
+      877360: {
+        'type': 4,
+        'categories': {'feature_categoryids': [22]},
+        'related_items': {'parent_appid': 620},
+        'best_purchase_option': {'packageid': 9, 'final_price_in_cents': '0', 'discount_pct': 0}
+      },
+    };
+    final dir = Directory.systemTemp.createTempSync('cat3');
+    final path = '${dir.path}/$kCatalogFile';
+    final cat = SteamCatalog.load(path);
+    final calls = <Uri>[];
+    final prog = await catalogUpdate(cat, key, sid,
+        get: fake(apps, {620: 51, 877360: 5000}, calls, items: items), sleep: (_) async {}, now: 10000);
+    expect(prog.error, '');
+    expect(cat.apps[21]?.kindName, 'demo');
+    expect(cat.apps[21]?.parent, 20);
+    expect(cat.apps[620]?.cards, isTrue);
+    final countCalls = calls.where((u) => u.path.contains('GetTopAchievements')).toList();
+    expect(countCalls.length, 1);
+    expect(countCalls.first.queryParameters.values.contains('10'), isFalse);
+    expect(cat.profileCandidates(), {620: 51, 877360: 5000});
+    final again = SteamCatalog.load(path);
+    expect(again.apps[620]?.package, 7877);
+    expect(again.needsDetails(now: 10000 + 3600), isEmpty);
+    final info = catalogAppInfo(again, 877360, now: 10000)!;
+    expect([info.type, info.parent, info.parentName, info.priceFinal], ['dlc', 620, 'Portal 2', 0]);
+    final found = catalogFreeCandidates(again, {0, 4}, now: 10000);
+    expect([for (final f in found) f.$1], [20, 620, 877360]);
+    expect(found[1].$2, 7877);
+    final st = catalogStats(again, owned: {10, 620});
+    expect(st.apps, 5);
+    expect(st.byKind['game'], 3);
+    expect(st.giveaways, 1);
+    expect(st.freeNow, 4);
+    expect(st.achievementsTotal, 5051);
+    expect(st.ownedWithAchievements, 1);
+    dir.deleteSync(recursive: true);
   });
 }

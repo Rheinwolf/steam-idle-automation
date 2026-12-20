@@ -24,6 +24,8 @@ Program pyta Steam, co już posiadasz, co jest na liście życzeń i ignorowanyc
 
 **DLC, ścieżki dźwiękowe i mody (3.3.5):** gra podstawowa pochodzi z danych sklepu Steam lub, dla modów społeczności, ze strony sklepu. Steam odrzuca taki pakiet bez gry podstawowej pustym HTTP 500; program sprawdza wtedy sklep, trwale pomija pakiet (*needs the base game …*) i nie traktuje tego jako oznaki cooldownu.
 
+**Z katalogu** (3.6.3): przy włączonym *Zapisuj w cache cały katalog Steam* gra podstawowa i test płatna/darmowa pochodzą najpierw z katalogu, a darmowe aplikacje z katalogu, których jeszcze nie masz (0 € z pakietem, free to play), trafiają na listę.
+
 **Free Packages: darmowe gry podstawowe, płatne gry, przycisk Ponów (3.3.6):**
 
 - **Najpierw darmowa gra podstawowa:** gdy DLC wymaga gry podstawowej, która sama jest darmowa (free-to-play lub rozdawana za -100 %), program najpierw dodaje grę podstawową, a potem DLC, zamiast pomijać DLC na zawsze. Niektóre gry free-to-play (np. *Simutrans*) da się dodać tylko w kliencie Steam – wtedy DLC to pokazuje, a prawy klik › *Dodaj grę podstawową w Steam (klient)* otwiera okno instalacji Steam (wystarczy je zamknąć, gra zostaje w bibliotece).

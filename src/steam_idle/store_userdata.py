@@ -203,6 +203,8 @@ class AppDetailsCache:
         self.path = path
         self._items: dict[int, AppInfo] = {}
         self._dirty = False
+        # v3.6.3: the whole-Steam catalog answers apps this cache does not know (no gated request)
+        self.fallback: Optional[Callable[[int], Optional[AppInfo]]] = None
         if path is not None:
             try:
                 raw = json.loads(path.read_text(encoding="utf-8"))
@@ -222,8 +224,17 @@ class AppDetailsCache:
     def get(self, appid: int, now: Optional[float] = None) -> Optional[AppInfo]:
         info = self._items.get(appid)
         stamp = time.time() if now is None else now
-        if info is None or stamp - info.checked_at > APPDETAILS_TTL_SECONDS:
-            return None
+        if info is not None and stamp - info.checked_at > APPDETAILS_TTL_SECONDS:
+            info = None
+        if self.fallback is not None:
+            try:
+                fresh = self.fallback(appid)
+            except Exception:   # a catalog problem never blocks a claim
+                fresh = None
+            if fresh is not None and (info is None or fresh.checked_at >= info.checked_at):
+                if fresh.parent == 0 and info is not None and info.parent:
+                    fresh.parent, fresh.parent_name = info.parent, info.parent_name   # read from the store page
+                return fresh
         return info
 
     def put(self, appid: int, info: AppInfo) -> None:

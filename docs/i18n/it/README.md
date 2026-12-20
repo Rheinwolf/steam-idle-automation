@@ -223,6 +223,7 @@ Il programma parla **MCP** (Model Context Protocol), lo standard aperto che capi
 | 3.6.0 | Ogni file JSON leggibile e ordinato A–Z / 0–∞, nuove voci inserite al loro posto | ✅ |
 | 3.6.1 | Download nativi Windows ARM64 per entrambi i programmi (il worker Steam resta x64) | ✅ |
 | 3.6.2 | Mettere in cache l'intero catalogo Steam (aggiorna / ricostruisci) e cartella cache propria | ✅ |
+| 3.6.3 | Il catalogo indicizza ogni app (demo, DLC, mod …) con dati del negozio e finestra di statistiche | ✅ |
 
 ## Comunità
 

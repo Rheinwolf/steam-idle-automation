@@ -24,6 +24,8 @@ Das Programm fragt Steam, was du schon besitzt, was auf Wunsch- und Ignorierlist
 
 **DLC, Soundtracks und Mods (3.3.5):** Das Hauptspiel kommt aus Steams Store-Daten oder, bei Community-Mods, von der Store-Seite. Steam lehnt so ein Paket ohne Hauptspiel mit einem leeren HTTP 500 ab; das Programm prüft dann den Store, überspringt das Paket dauerhaft (*needs the base game …*) und wertet es nicht als Cooldown-Zeichen.
 
+**Aus dem Katalog** (3.6.3): mit *Ganzen Steam-Katalog cachen* kommen Basisspiel und Kostenpflichtig/Kostenlos-Prüfung zuerst aus dem Katalog, und kostenlose Apps aus dem Katalog, die du noch nicht besitzt (0 € mit Paket, Free to Play), landen mit in der Liste.
+
 **Free Packages: kostenlose Basisspiele, Spiele mit Preis, Erneut-versuchen-Knopf (3.3.6):**
 
 - **Kostenloses Basisspiel zuerst:** Braucht ein DLC ein Basisspiel, das selbst kostenlos ist (Free-to-Play oder -100-%-Aktion), holt das Programm zuerst das Basisspiel und dann den DLC, statt den DLC für immer zu überspringen. Manche Free-to-Play-Spiele (z. B. *Simutrans*) lassen sich nur im Steam-Client hinzufügen – dann steht das beim DLC, und Rechtsklick › *Basisspiel in Steam hinzufügen (Client)* öffnet Steams Installationsfenster (einfach schließen, das Spiel bleibt in der Bibliothek).

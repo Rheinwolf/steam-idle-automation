@@ -228,6 +228,7 @@ Das Programm spricht **MCP** (Model Context Protocol), den offenen Standard, den
 | 3.6.0 | Jede JSON-Datei lesbar und sortiert A–Z / 0–∞, neue Einträge an ihrem Platz | ✅ |
 | 3.6.1 | Native Windows-ARM64-Downloads für beide Programme (Steam-Worker bleibt x64) | ✅ |
 | 3.6.2 | Ganzen Steam-Katalog cachen (aktualisieren / neu erstellen) und eigener Cache-Ordner | ✅ |
+| 3.6.3 | Katalog erfasst jede App (Demos, DLC, Mods …) mit Store-Angaben und Statistik-Fenster | ✅ |
 
 ## Community
 

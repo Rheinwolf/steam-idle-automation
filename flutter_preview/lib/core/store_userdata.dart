@@ -199,6 +199,9 @@ class AppDetailsCache {
   bool _dirty = false;
   static const int ttlSeconds = 7 * 24 * 3600;
 
+  /// v3.6.3: the whole-Steam catalog answers first when its details are newer.
+  StoreAppInfo? Function(int appid)? fallback;
+
   static AppDetailsCache load(String? path) {
     final c = AppDetailsCache(path);
     if (path == null) return c;
@@ -217,8 +220,32 @@ class AppDetailsCache {
   }
 
   StoreAppInfo? get(int appid, {int? now}) {
-    final info = _items[appid];
-    if (info == null || (now ?? _nowSec()) - info.checkedAt > ttlSeconds) return null;
+    var info = _items[appid];
+    if (info != null && (now ?? _nowSec()) - info.checkedAt > ttlSeconds) info = null;
+    final fb = fallback;
+    if (fb != null) {
+      StoreAppInfo? fresh;
+      try {
+        fresh = fb(appid);
+      } catch (_) {
+        fresh = null; // a catalog problem never blocks a claim
+      }
+      if (fresh != null && (info == null || fresh.checkedAt >= info.checkedAt)) {
+        if (fresh.parent == 0 && info != null && info.parent != 0) {
+          return StoreAppInfo(
+              ok: fresh.ok,
+              type: fresh.type,
+              parent: info.parent, // read from the store page
+              parentName: info.parentName,
+              checkedAt: fresh.checkedAt,
+              isFree: fresh.isFree,
+              discount: fresh.discount,
+              priceFinal: fresh.priceFinal,
+              priceText: fresh.priceText);
+        }
+        return fresh;
+      }
+    }
     return info;
   }
 

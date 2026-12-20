@@ -59,13 +59,13 @@ from .freepackages import (CLAIM_AUTH_ERROR, CLAIM_CHECKING, CLAIM_CLAIMING, CLA
                            normalize_store_sort, normalize_view_sort, scan_sort_for, sort_view_entries, sort_view_items,
                            STEAM_FREE_HOURLY_LIMIT, BatchClaimStats, ClaimedHistory, FreeItem, FreePackageCache,
                            FreePackagesError, FreeSearchFilter, SkippedEntry, SteamWebSession,
-                           apply_cached_achievements, base_not_added_reason, claim_free_batch, claim_free_license,
+                           achievement_potential, apply_cached_achievements, base_not_added_reason, claim_free_batch, claim_free_license,
                            collect_store_candidates, filter_cache_key, load_claimed, load_free_cache,
                            parse_subid_import, preset_filter, probe_cooldown_ready, resolve_free_subid, no_free_sub_detail, store_page_reason,
                            save_claimed, save_free_cache, search_free_store_page, sort_free_items,
                            stream_all_store_packages, verify_session, internet_available,
                            wait_for_internet)
-from .i18n import LANGUAGE_NAMES, Translator
+from .i18n import LANGUAGE_NAMES, TEXTS, Translator
 from .library import (KIND_FREE, Game, LibraryError, apply_achievement_progress, fetch_achievement_progress,
                       fetch_library, find_steam_folder, read_owned_package_ids, read_packageinfo)
 from .progress import (ACH_TAB_ALL, ACH_TAB_CHECKED, ACH_TAB_OPEN, ACH_TABS, achievement_tab_of, checked_appids,
@@ -751,6 +751,10 @@ class App:
         # a menu that sends "Checked – protected" titles back to Open. Shown only on that tab.
         self.btn_ach_retry_protected = ttk.Button(self.ach_order_bar, text=t("ach_retry_protected_btn"),
                                                   style="Compact.TButton", command=self._open_ach_retry_menu)
+        # v3.6.3: achievements possible with every free package redeemed
+        self.btn_ach_potential = ttk.Button(self.ach_order_bar, text=t("ach_pot_btn"), style="Compact.TButton",
+                                            command=self.on_ach_potential)
+        self.btn_ach_potential.pack(side="right")
         self.ach_order_label = ttk.Label(self.ach_order_bar, text=t("achievements_order") + ":",
                                          style="Muted.TLabel")
         self.ach_order_label.pack(side="left", padx=(10, 0))
@@ -1399,6 +1403,7 @@ class App:
         self.btn_catalog_rebuild = ttk.Button(cat_row, text=t("catalog_rebuild_btn"),
                                               command=lambda: self.on_catalog_update(rebuild=True))
         self.btn_catalog_rebuild.pack(side="left", padx=(8, 0))
+        ttk.Button(cat_row, text=t("catalog_stats_btn"), command=self.on_catalog_stats).pack(side="left", padx=(8, 0))
         cat_row.grid(row=21, column=0, columnspan=3, sticky="w", pady=(8, 2))
         self._catalog_status_var = tk.StringVar(value=self._catalog_status_text())
         ttk.Label(extras, textvariable=self._catalog_status_var, wraplength=820, justify="left"
@@ -5081,6 +5086,10 @@ class App:
             elif counts.unchecked:
                 text += " " + t("overall_ach_steam_approx")
             parts.append(text)
+        pot = self._cached_achievement_potential(view.rows)
+        if pot.free_achievements:
+            parts.append(t("overall_ach_potential", total=self._num(pot.total),
+                           free=self._num(pot.free_achievements)))
         parts.append(t("overall_ach_all", all=self._num(len(view.rows))))
         return "  ·  ".join(parts)
 
@@ -5099,7 +5108,8 @@ class App:
             return
         if self.settings.catalog_cache and self._catalog is not None:
             # v3.6.2: the rest of Steam after the own games (dict order = library first)
-            for appid, count in self._catalog.achievement_totals().items():
+            # v3.6.3: only apps that really have achievements (store details), no store-less ghosts twice
+            for appid, count in self._catalog.profile_candidates().items():
                 totals.setdefault(appid, count)
         self._profile_scan_again = False
         self._maybe_start_catalog()
@@ -5329,6 +5339,156 @@ class App:
 
         threading.Thread(target=work, daemon=True).start()
 
+    def catalog_stats_rows(self) -> list[tuple[str, str]]:
+        """v3.6.3: the rows of the catalog statistics window (also used by tests)."""
+        t, n = self.t, self._num
+        cat = self._ensure_catalog()
+        owned = {g.appid for g in (self.games or [])}
+        st = catalog.stats(cat, owned)
+        dec = "," if self.t.language == "de" else "."
+        def pct(part: int, whole: int) -> str:
+            if not whole:
+                return n(part)
+            return f"{n(part)} ({f'{part * 100 / whole:.1f}'.replace('.', dec)} %)"
+        rows = [(t("catalog_stats_apps"), n(st.apps)),
+                (t("catalog_stats_details"), pct(st.with_details, st.apps))]
+        for kind, count in st.by_kind.items():
+            label = t("catalog_kind_" + kind) if ("catalog_kind_" + kind) in TEXTS["en"] else kind
+            rows.append(("   " + label, pct(count, st.apps)))
+        rows += [
+            (t("catalog_stats_free_now"), n(st.free_now)),
+            (t("catalog_stats_f2p"), n(st.free_to_play)),
+            (t("catalog_stats_giveaways"), n(st.giveaways)),
+            (t("catalog_stats_discounted"), n(st.discounted)),
+            (t("catalog_stats_with_ach"), pct(st.with_achievements, st.apps)),
+            (t("catalog_stats_ach_total"), n(st.achievements_total)),
+            (t("catalog_stats_cards"), pct(st.with_cards, st.apps)),
+            (t("catalog_stats_owned"), pct(st.owned, st.apps)),
+            (t("catalog_stats_owned_ach"), pct(st.owned_with_achievements, st.with_achievements)),
+        ]
+        if self.settings.ach_count_steam:
+            summ = profile_features.summarize(cat.profile_candidates(), self._profile_statuses)
+            rows += [(t("catalog_stats_profile_checked"), pct(summ.checked, summ.checked + summ.open)),
+                     (t("catalog_stats_profile_limited"), n(summ.limited))]
+        stamp = time.strftime("%Y-%m-%d %H:%M", time.localtime(st.synced_at)) if st.synced_at else "–"
+        rows.append((t("catalog_stats_synced"), stamp))
+        return rows
+
+    def achievement_potential(self, rows=None, *, load_catalog: bool = False):
+        """v3.6.3: achievements with every free package redeemed (library + Free Packages + catalog)."""
+        if rows is None:
+            rows = build_achievement_view(self.games or [], self.settings, self.ach_done, None,
+                                          self.session_unlocked, False, self.session_ach_totals,
+                                          random_seed=self._ach_random_seed).rows
+        owned: dict[int, tuple[int, Optional[int]]] = {g.appid: (0, None) for g in (self.games or [])}
+        for r in rows:
+            owned[r.appid] = (r.unlocked or 0, r.total_achievements)
+        known = self._free_cache.achievements
+        free: list[tuple[int, str, Optional[int]]] = []
+        for entry in self._free_cache.searches.values():
+            for it in entry.items:
+                if it.appid:
+                    ach = it.achievements if it.achievements is not None else known.get(it.appid)
+                    free.append((it.appid, it.name, ach))
+        cat = self._catalog
+        if cat is None and load_catalog and self.settings.catalog_cache:
+            cat = self._ensure_catalog()
+        if cat is not None and cat.apps:
+            for appid, _pkg, name in catalog.free_candidates(cat, set(catalog.FREE_KINDS.values())):
+                e = cat.apps[appid]
+                ach = e.achievements if e.achievements is not None else (0 if e.store_ach is False else None)
+                free.append((appid, name, ach))
+        return achievement_potential(owned, free)
+
+    def _cached_achievement_potential(self, rows):
+        """The overview line refreshes every second – work the sum out at most every 30 seconds."""
+        now = time.monotonic()
+        hit = getattr(self, "_ach_pot_cache", None)
+        if hit is not None and now - hit[0] < 30 and hit[1] == len(rows):
+            return hit[2]
+        pot = self.achievement_potential(rows)
+        self._ach_pot_cache = (now, len(rows), pot)
+        return pot
+
+    def ach_potential_rows(self) -> list[tuple[str, str]]:
+        """v3.6.3: rows of the achievement potential window (also used by tests)."""
+        t, n = self.t, self._num
+        pot = self.achievement_potential(load_catalog=True)
+        self._ach_pot_cache = None
+        dec = "," if self.t.language == "de" else "."
+        share = f"{pot.fraction * 100:.1f}".replace(".", dec)
+        rows = [(t("ach_pot_owned"), f"{n(pot.owned_unlocked)} / {n(pot.owned_total)}"),
+                (t("ach_pot_owned_games"), n(pot.owned_games)),
+                (t("ach_pot_free_apps"), n(pot.free_apps)),
+                (t("ach_pot_free_with_ach"), n(pot.free_with_ach)),
+                (t("ach_pot_free_ach"), "+" + n(pot.free_achievements))]
+        if pot.free_unknown:
+            rows.append((t("ach_pot_free_unknown"), n(pot.free_unknown)))
+        rows += [(t("ach_pot_total"), n(pot.total)),
+                 (t("ach_pot_open"), n(pot.open)),
+                 (t("ach_pot_share"), f"{share} %")]
+        return rows
+
+    def on_ach_potential(self) -> None:
+        """v3.6.3: window – how many achievements are possible with every free package redeemed."""
+        win = tk.Toplevel(self.root)
+        win.title(self.t("ach_pot_title"))
+        win.transient(self.root)
+        tree = ttk.Treeview(win, columns=("what", "count"), show="headings", height=10)
+        tree.heading("what", text=self.t("catalog_stats_col_what"))
+        tree.heading("count", text=self.t("catalog_stats_col_count"))
+        tree.column("what", width=430, anchor="w")
+        tree.column("count", width=170, anchor="e")
+        tree.pack(fill="x", padx=10, pady=(10, 4))
+        ttk.Label(win, text=self.t("ach_pot_top"), style="Muted.TLabel").pack(fill="x", padx=10)
+        top = ttk.Treeview(win, columns=("name", "ach"), show="headings", height=12)
+        top.heading("name", text=self.t("ach_pot_col_game"))
+        top.heading("ach", text=self.t("ach_pot_col_ach"))
+        top.column("name", width=430, anchor="w")
+        top.column("ach", width=170, anchor="e")
+        top.pack(fill="both", expand=True, padx=10, pady=(0, 4))
+        ttk.Label(win, text=self.t("ach_pot_hint"), style="Muted.TLabel", wraplength=560,
+                  justify="left").pack(fill="x", padx=10, pady=(0, 4))
+        bar = ttk.Frame(win)
+        bar.pack(fill="x", padx=10, pady=(0, 10))
+
+        def fill() -> None:
+            tree.delete(*tree.get_children())
+            for what, count in self.ach_potential_rows():
+                tree.insert("", "end", values=(what, count))
+            top.delete(*top.get_children())
+            for ach, _appid, name in self.achievement_potential().top:
+                top.insert("", "end", values=(name, self._num(ach)))
+
+        ttk.Button(bar, text=self.t("catalog_stats_refresh"), command=fill).pack(side="left")
+        ttk.Button(bar, text=self.t("coll_close"), command=win.destroy).pack(side="right")
+        fill()
+
+    def on_catalog_stats(self) -> None:
+        """v3.6.3: a window with what the whole-Steam catalog knows."""
+        win = tk.Toplevel(self.root)
+        win.title(self.t("catalog_stats_title"))
+        win.transient(self.root)
+        tree = ttk.Treeview(win, columns=("what", "count"), show="headings", height=24)
+        tree.heading("what", text=self.t("catalog_stats_col_what"))
+        tree.heading("count", text=self.t("catalog_stats_col_count"))
+        tree.column("what", width=430, anchor="w")
+        tree.column("count", width=170, anchor="e")
+        tree.pack(fill="both", expand=True, padx=10, pady=(10, 4))
+        ttk.Label(win, text=self.t("catalog_stats_hint"), style="Muted.TLabel", wraplength=560,
+                  justify="left").pack(fill="x", padx=10, pady=(0, 4))
+        bar = ttk.Frame(win)
+        bar.pack(fill="x", padx=10, pady=(0, 10))
+
+        def fill() -> None:
+            tree.delete(*tree.get_children())
+            for what, count in self.catalog_stats_rows():
+                tree.insert("", "end", values=(what, count))
+
+        ttk.Button(bar, text=self.t("catalog_stats_refresh"), command=fill).pack(side="left")
+        ttk.Button(bar, text=self.t("coll_close"), command=win.destroy).pack(side="right")
+        fill()
+
     def _catalog_status_text(self) -> str:
         t = self.t
         if not self.settings.catalog_cache:
@@ -5338,6 +5498,10 @@ class App:
         prog = self._catalog_prog
         if self._catalog_running and prog is not None and prog.phase == catalog.PHASE_LIST:
             return t("catalog_status_list", n=self._num(prog.done))
+        if self._catalog_running and prog is not None and prog.phase == catalog.PHASE_DETAILS:
+            minutes = max(1, round(catalog.list_seconds_left(prog) / 60))
+            return t("catalog_status_details", done=self._num(prog.done), total=self._num(prog.total),
+                     minutes=self._num(minutes))
         if self._catalog_running and prog is not None and prog.phase == catalog.PHASE_COUNTS:
             minutes = max(1, round(catalog.list_seconds_left(prog) / 60))
             return t("catalog_status_counts", done=self._num(prog.done), total=self._num(prog.total),
@@ -5345,7 +5509,7 @@ class App:
         cat = self._catalog
         if cat is None or not cat.apps:
             return t("catalog_status_empty")
-        totals = cat.achievement_totals()
+        totals = cat.profile_candidates()
         summ = profile_features.summarize(totals, self._profile_statuses)
         if not self.settings.ach_count_steam:
             return t("catalog_status_ready_noscan", apps=self._num(len(cat.apps)), ach=self._num(len(totals)))
@@ -7850,13 +8014,24 @@ class App:
             pass
         return strict
 
+    def _new_appdetails_cache(self) -> AppDetailsCache:
+        """App-details cache; with the whole-Steam catalog on, the catalog answers first (v3.6.3)."""
+        cache = AppDetailsCache(cfg.CACHE_DIR / "appdetails_cache.json")
+        if self.settings.catalog_cache:
+            cache.fallback = self._catalog_app_info
+        return cache
+
+    def _catalog_app_info(self, appid: int):
+        cat = self._catalog
+        return cat.app_info(appid) if cat is not None else None
+
     def _base_game_verdict(self, session: SteamWebSession, item: FreeItem, owned_apps: set[int],
                            *, when: str) -> Optional[tuple[str, str, bool]]:
         """Store check (missing base game, no store page) as ``(category, reason, persist)``."""
         if item.appid is None:
             return None
         if self._appdetails_cache is None:
-            self._appdetails_cache = AppDetailsCache(cfg.CACHE_DIR / "appdetails_cache.json")
+            self._appdetails_cache = self._new_appdetails_cache()
         cache = self._appdetails_cache
         hit = precheck_reason(item.appid, self._base_game_owned_set(owned_apps), cache,
                               lambda aid: fetch_appdetails(aid, session.open),
@@ -7937,7 +8112,7 @@ class App:
     def _make_free_precheck(self, session: SteamWebSession, owned_apps: set[int]):
         """Pre-check for claim_free_batch: user filters first (not saved), then the store check (saved)."""
         if self._appdetails_cache is None:
-            self._appdetails_cache = AppDetailsCache(cfg.CACHE_DIR / "appdetails_cache.json")
+            self._appdetails_cache = self._new_appdetails_cache()
         cache = self._appdetails_cache
         s = self.settings
 
@@ -8271,6 +8446,9 @@ class App:
                         self.free_status_var.set(err_msg)
                         self._append(f"Free Packages scan error: {err_msg}")
                     elif entry is not None:
+                        added = self._merge_catalog_free_candidates(flt, entry) if entry.complete else 0
+                        if added:
+                            self._append(self.t("free_catalog_added", n=self._num(added)), component="catalog")
                         with self._free_lock:
                             self._free_catalog_items = list(entry.items)
                             self._free_total_matches = max(entry.total, len(entry.items))
@@ -8299,6 +8477,36 @@ class App:
 
         self._free_scan_thread = threading.Thread(target=work, daemon=True)
         self._free_scan_thread.start()
+
+    def _merge_catalog_free_candidates(self, flt: FreeSearchFilter, entry) -> int:
+        """v3.6.3: free items the whole-Steam catalog knows but the store search did not list."""
+        if not self.settings.catalog_cache or self._catalog is None:
+            return 0
+        wanted = {catalog.FREE_KINDS[k] for k, on in (
+            ("games", flt.include_games), ("demos", flt.include_demos), ("dlc", flt.include_dlc),
+            ("software", flt.include_software), ("soundtracks", flt.include_soundtracks),
+            ("mods", flt.include_mods)) if on}
+        found = catalog.free_candidates(self._catalog, wanted, only_achievements=flt.only_achievements,
+                                        only_cards=flt.only_trading_cards, term=flt.term)
+        if not found:
+            return 0
+        owned_apps, _owned_subs, hist = self._owned_sets_fast()
+        seen = {it.appid for it in entry.items if it.appid is not None}
+        counts = self._catalog.known_counts()
+        added = 0
+        for appid, package, name in found:
+            if appid in seen or (flt.skip_owned and (appid in owned_apps or appid in hist.appids)):
+                continue
+            entry.items.append(FreeItem(appid=appid, subid=package or None, name=name, source="catalog",
+                                        achievements=counts.get(appid)))
+            added += 1
+        if added:
+            entry.items[:] = sort_free_items(entry.items, flt.sort_by)
+            try:
+                save_free_cache(self._free_cache, cfg.FREE_CACHE_FILE)
+            except OSError:
+                pass
+        return added
 
     def on_free_preview(self) -> None:
         if self._free_scan_active:

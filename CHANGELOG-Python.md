@@ -4,6 +4,16 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [3.6.3] – 2026-12-20
+
+### Added – The catalog indexes everything on Steam, with a statistics window
+- **Every app, every kind:** the Steam catalog now lists games, demos, DLC, mods, software, soundtracks, videos and hardware and keeps the store details of each one – kind, free or not, price, discount, package, base game, demo, achievements and trading cards (`IStoreBrowseService/GetItems`, no key needed, 200 apps per request). Details older than a day are fetched again; demos found on a game page are added to the catalog.
+- **Achievements:** counts and the Steam-profile check are only asked for apps that really have achievements, so the full run gets much shorter.
+- **Free Packages** reads the base game and the paid/free check from the catalog first, and adds free candidates from the catalog that you do not own yet (0 € with a package, free to play) to its list.
+- **Catalog statistics …:** a new window shows how many apps of each kind Steam has, how many are free right now, free to play, given away (100 % off) or discounted, how many have achievements and trading cards, how many of them you own and how far the profile check got.
+- **Achievement potential:** the Achievements tab now also shows how many achievements you could have with every free package redeemed and every achievement in it unlocked (*Potential …*: your achievements, the free packages you do not own yet, their achievements, the total, what is still open and the free packages with the most achievements). Apps you already own are counted once.
+- **Tests:** +6 Python (`tests/test_catalog.py`, `tests/test_ach_potential.py`), +2 Flutter (`test/catalog_test.dart`, `test/ach_potential_test.dart`)
+
 ## [3.6.2] – 2026-12-20
 
 ### Added – Cache the whole Steam catalog, caches in a folder of their own

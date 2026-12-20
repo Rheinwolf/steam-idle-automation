@@ -7,9 +7,11 @@ import json
 import os
 import sys
 import tempfile
+import time
 import unittest
 import urllib.parse
 from pathlib import Path
+from typing import Optional
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
@@ -22,14 +24,20 @@ SID = "76561198000000000"
 class FakeSteam:
     """Answers GetAppList (two pages) and GetTopAchievementsForGames from dicts."""
 
-    def __init__(self, apps: list[dict], counts: dict[int, int], page: int = 2) -> None:
+    def __init__(self, apps: list[dict], counts: dict[int, int], page: int = 2,
+                 items: Optional[dict[int, dict]] = None) -> None:
         self.apps, self.counts, self.page = apps, counts, page
+        self.items = items or {}
         self.calls: list[str] = []
 
     def __call__(self, req, timeout=0):
         url = req.full_url
         self.calls.append(url)
         query = dict(urllib.parse.parse_qsl(urllib.parse.urlsplit(url).query))
+        if url.startswith(catalog.STORE_ITEMS_URL):
+            ids = [i["appid"] for i in json.loads(query["input_json"])["ids"]]
+            rows = [dict(self.items[a], appid=a, success=1) if a in self.items else {"success": 15} for a in ids]
+            return _Resp(json.dumps({"response": {"store_items": rows}}).encode())
         if url.startswith(catalog.APP_LIST_URL):
             last = int(query.get("last_appid") or 0)
             since = int(query.get("if_modified_since") or 0)
@@ -125,6 +133,84 @@ class CatalogTests(unittest.TestCase):
 
 def _real(path: Path) -> str:
     return os.path.normcase(os.path.realpath(str(path)))
+
+
+ITEMS = {
+    10: {"type": 0, "best_purchase_option": {"packageid": 7, "final_price_in_cents": "819", "discount_pct": 0}},
+    20: {"type": 0, "is_free": True, "related_items": {"demo_appid": [21]}},
+    21: {"type": 1, "is_free": True, "name": "TFC Demo", "related_items": {"parent_appid": 20}},
+    620: {"type": 0, "categories": {"feature_categoryids": [22, 29]},
+          "best_purchase_option": {"packageid": 7877, "final_price_in_cents": "0", "discount_pct": 100}},
+    877360: {"type": 4, "categories": {"feature_categoryids": [22]}, "related_items": {"parent_appid": 620},
+             "best_purchase_option": {"packageid": 9, "final_price_in_cents": "0", "discount_pct": 0}},
+}
+
+
+class StoreDetailsTests(unittest.TestCase):
+    """v3.6.3: kind, price, base game, demos, achievements / cards from GetItems."""
+
+    def _run(self, tmp: str):
+        path = Path(tmp) / catalog.FILE_NAME
+        cat = catalog.SteamCatalog(path)
+        steam = FakeSteam(APPS, COUNTS, items=ITEMS)
+        prog = catalog.update(cat, KEY, SID, opener=steam, sleep=lambda s: None, now=10000.0)
+        return path, cat, steam, prog
+
+    def test_details_demos_and_fewer_counts(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            path, cat, steam, prog = self._run(tmp)
+            self.assertEqual(prog.error, "")
+            self.assertIn(21, cat.apps)                        # demo found through its game
+            self.assertEqual(cat.apps[21].kind_name, "demo")
+            self.assertEqual(cat.apps[21].parent, 20)
+            self.assertEqual(cat.apps[877360].kind_name, "dlc")
+            self.assertTrue(cat.apps[620].cards)
+            # only apps with achievements in the store are counted (10, 20, 21 are not asked)
+            count_calls = [u for u in steam.calls if u.startswith(catalog.TOP_ACHIEVEMENTS_URL)]
+            self.assertEqual(len(count_calls), 1)
+            self.assertNotIn("appids%5B0%5D=10&", count_calls[0] + "&")
+            self.assertEqual(cat.achievement_totals(), {620: 51, 877360: 5000})
+            self.assertEqual(cat.profile_candidates(), {620: 51, 877360: 5000})
+            again = catalog.SteamCatalog(path)
+            self.assertEqual(again.apps[620].package, 7877)
+            self.assertEqual(again.apps[21].kind, 1)
+            self.assertNotIn("price", json.loads(path.read_text("utf-8"))["apps"]["20"])
+            self.assertFalse(again.needs_details(now=10000.0 + 3600))
+            self.assertEqual(len(again.needs_details(now=10000.0 + catalog.DETAILS_TTL_SECONDS + 1)), 5)
+
+    def test_app_info_free_candidates_and_stats(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            _path, cat, _steam, _prog = self._run(tmp)
+            info = cat.app_info(877360, now=10000.0)
+            self.assertEqual((info.type, info.parent, info.parent_name, info.price_final), ("dlc", 620, "Portal 2", 0))
+            self.assertIsNone(cat.app_info(877360, now=10000.0 + catalog.DETAILS_FRESH_FOR_FREE + 1))
+            self.assertEqual(cat.app_info(10, now=10000.0).price_final, 819)
+            games_dlc = {catalog.FREE_KINDS["games"], catalog.FREE_KINDS["dlc"]}
+            found = catalog.free_candidates(cat, games_dlc, now=10000.0)
+            self.assertEqual([a for a, _p, _n in found], [20, 620, 877360])
+            self.assertEqual(found[1][1], 7877)                # package of the 0 € offer
+            self.assertEqual([a for a, _p, _n in catalog.free_candidates(
+                cat, games_dlc, only_cards=True, now=10000.0)], [620])
+            st = catalog.stats(cat, owned={10, 620})
+            self.assertEqual(st.apps, 5)
+            self.assertEqual(st.by_kind["game"], 3)
+            self.assertEqual(st.giveaways, 1)
+            self.assertEqual(st.free_now, 4)
+            self.assertEqual(st.achievements_total, 5051)
+            self.assertEqual((st.owned, st.owned_with_achievements), (2, 1))
+
+    def test_appdetails_cache_asks_the_catalog(self) -> None:
+        from steam_idle.store_userdata import AppDetailsCache, AppInfo
+        with tempfile.TemporaryDirectory() as tmp:
+            _path, cat, _steam, _prog = self._run(tmp)
+            cache = AppDetailsCache(None)
+            cache.put(877360, AppInfo(ok=True, type="dlc", parent=0, checked_at=5000.0, price_final=999))
+            cache.put(55, AppInfo(ok=True, type="game", checked_at=time.time()))
+            cache.fallback = lambda aid: cat.app_info(aid, now=10000.0)
+            self.assertEqual(cache.get(877360, now=10000.0).price_final, 0)   # catalog is newer
+            self.assertEqual(cache.get(55).type, "game")                      # unknown to the catalog
+            cache.fallback = lambda aid: 1 / 0                                  # broken catalog: own answer
+            self.assertEqual(cache.get(55).type, "game")
 
 
 class CacheFolderTests(unittest.TestCase):
