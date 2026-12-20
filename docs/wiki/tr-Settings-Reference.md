@@ -17,6 +17,9 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `autostart_resume` | açık | yeniden başlatmadan sonra çalışan modlara devam et |
 | `autostart_minimized` | açık | bilgisayarla başlarken simge durumunda başlat |
 | `autostart_delay` | 60 | devam etmeden önce oturum açtıktan sonra beklenecek saniye (0–900); Steam'i de bekler |
+| `close_action` | sor | pencerenin X'i ne yapar: `ask` (sor), `tray` (saatin yanında çalışmaya devam) veya `quit` (çık) |
+| `minimize_to_tray` | kapalı | Simge durumuna küçült düğmesi de pencereyi saatin yanına gizler |
+| `remember_window` | açık | son seferki gibi aynı monitörde, aynı yerde ve boyutta, büyütülmüş/tam ekran açılır |
 | `test_appid` | 480 | test düğmesi için oyun |
 
 ## Kütüphane

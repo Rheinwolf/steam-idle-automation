@@ -4,6 +4,15 @@
 
 Entrambi i programmi condividono lo stesso numero di versione e vengono pubblicati insieme. Una versione assente qui non contiene modifiche a questo programma.
 
+## [3.5.5] – 2026-12-20
+
+### Aggiunto – Continua accanto all'orologio + memoria della finestra
+- **Cosa fa la X:** *Impostazioni → Extra → Pulsante X della finestra*: chiedi ogni volta, continua accanto all'orologio o esci. La domanda ha *Ricorda la scelta*.
+- **Icona accanto all'orologio (area di notifica):** un clic apre un menu con una piccola panoramica (Tempo di gioco, Obiettivi, Free Packages con stato, percentuale, numeri e tempo rimanente), *Apri finestra*, avvia/ferma Tempo di gioco e Obiettivi, *Esci*. Opzionale: anche il pulsante Riduci la nasconde lì.
+- **Memoria della finestra:** monitor, posizione, dimensione e ingrandita/schermo intero (**F11**) tornano al prossimo avvio; se manca il monitor si usa quello principale.
+- Nuovi plugin: `window_manager`, `tray_manager`, `screen_retriever`.
+- **Test:** +6 (`window_memory_test.dart`)
+
 ## [3.5.2] – 2026-12-20
 
 ### Aggiunto – Conteggio degli obiettivi come il profilo Steam

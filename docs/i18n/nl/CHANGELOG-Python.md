@@ -4,6 +4,15 @@
 
 Beide programma's delen één versienummer en verschijnen in dezelfde release. Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [3.5.5] – 2026-12-20
+
+### Toegevoegd – Naast de klok doorlopen + venstergeheugen
+- **Wat de X doet:** *Instellingen → Extra's → X-knop van het venster*: elke keer vragen, naast de klok doorlopen of afsluiten. De vraag heeft *Keuze onthouden*.
+- **Pictogram naast de klok (meldingsgebied):** linksklik = klein overzicht in de kleuren van de app (Speeltijd, Prestaties, Free Packages met status, voortgangsbalk, aantallen en resterende tijd), dubbelklik = venster openen, rechtsklik = menu met status, *Venster openen*, Speeltijd en Prestaties starten/stoppen en *Afsluiten*. De tooltip toont een samenvatting. Optioneel verbergt ook de minimaliseerknop het venster daar. Praat rechtstreeks met Windows, zonder extra pakketten.
+- **Venstergeheugen:** monitor, positie, grootte en gemaximaliseerd/volledig scherm (**F11**) komen bij de volgende start terug. Is die monitor weg, dan opent het venster op de hoofdmonitor in plaats van buiten beeld.
+- **Autostart *geminimaliseerd*** gaat naast de klok als het pictogram in gebruik is.
+- **Tests:** +19 (`tests/test_window_tray.py`)
+
 ## [3.5.4] – 2026-12-20
 
 ### Opgelost – *Claude Desktop verbinden* met nieuwere Claude Desktop-versies

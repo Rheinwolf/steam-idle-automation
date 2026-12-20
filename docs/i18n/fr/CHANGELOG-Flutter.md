@@ -4,6 +4,15 @@
 
 Les deux programmes partagent un même numéro de version et sont publiés ensemble. Une version absente ici ne contient aucune modification de ce programme.
 
+## [3.5.5] – 2026-12-20
+
+### Ajouté – Continuer près de l'horloge + mémoire de la fenêtre
+- **Ce que fait le X :** *Paramètres → Extras → Bouton X de la fenêtre* : toujours demander, continuer près de l'horloge ou quitter. La question propose *Mémoriser mon choix*.
+- **Icône près de l'horloge (zone de notification) :** un clic ouvre un menu avec un petit aperçu (Temps de jeu, Succès, Free Packages avec état, pourcentage, chiffres et temps restant), *Ouvrir la fenêtre*, démarrer/arrêter Temps de jeu et Succès, *Quitter*. En option, le bouton Réduire y cache aussi la fenêtre.
+- **Mémoire de la fenêtre :** écran, position, taille et agrandie/plein écran (**F11**) reviennent au prochain démarrage ; un écran manquant renvoie à l'écran principal.
+- Nouveaux plugins : `window_manager`, `tray_manager`, `screen_retriever`.
+- **Tests :** +6 (`window_memory_test.dart`)
+
 ## [3.5.2] – 2026-12-20
 
 ### Ajouté – Comptage des succès comme le profil Steam

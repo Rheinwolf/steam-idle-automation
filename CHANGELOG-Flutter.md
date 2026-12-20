@@ -4,6 +4,15 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [3.5.5] – 2026-12-20
+
+### Added – Keep running next to the clock + window memory
+- **What the X does:** *Settings → Extras → Window X button*: ask every time, keep running next to the clock, or quit. The question has *Remember my choice*.
+- **Icon next to the clock (notification area):** a click opens a menu with a small overview (Playtime, Achievements, Free Packages with status, percent, numbers and time left), *Open window*, start/stop Playtime and Achievements and *Quit*. Optional: the minimize button hides there too.
+- **Window memory:** monitor, position, size and maximized/fullscreen (**F11**) come back at the next start; a missing monitor falls back to the main monitor.
+- New plugins: `window_manager`, `tray_manager`, `screen_retriever`.
+- **Tests:** +6 (`window_memory_test.dart`)
+
 ## [3.5.2] – 2026-12-20
 
 ### Added – Achievement count like the Steam profile

@@ -4,6 +4,15 @@
 
 Entrambi i programmi condividono lo stesso numero di versione e vengono pubblicati insieme. Una versione assente qui non contiene modifiche a questo programma.
 
+## [3.5.5] – 2026-12-20
+
+### Aggiunto – Continua accanto all'orologio + memoria della finestra
+- **Cosa fa la X:** *Impostazioni → Extra → Pulsante X della finestra*: chiedi ogni volta, continua accanto all'orologio o esci. La domanda ha *Ricorda la scelta*.
+- **Icona accanto all'orologio (area di notifica):** clic sinistro = piccola panoramica nei colori dell'app (Tempo di gioco, Obiettivi, Free Packages con stato, barra di avanzamento, numeri e tempo rimanente), doppio clic = apri finestra, clic destro = menu con lo stato, *Apri finestra*, avvia/ferma Tempo di gioco e Obiettivi, *Esci*. Il tooltip mostra un riepilogo. Opzionale: anche il pulsante Riduci la nasconde lì. Parla direttamente con Windows, senza pacchetti aggiuntivi.
+- **Memoria della finestra:** monitor, posizione, dimensione e ingrandita/schermo intero (**F11**) tornano al prossimo avvio. Se quel monitor non c'è più, la finestra si apre sul monitor principale invece che fuori schermo.
+- **Avvio automatico *ridotto*** va accanto all'orologio quando l'icona è in uso.
+- **Test:** +19 (`tests/test_window_tray.py`)
+
 ## [3.5.4] – 2026-12-20
 
 ### Corretto – *Collega Claude Desktop* con le versioni recenti di Claude Desktop

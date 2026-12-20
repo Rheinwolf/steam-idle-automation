@@ -13,6 +13,7 @@ By default in **`Documents/Steam Idle Automation`** – shared by both programs 
 | `claimed_free.json` | claimed and skipped free packages, activation counter |
 | `free_cache.json`, `appdetails_cache.json`, `license_kinds_cache.json`, `store_tags_cache.json`, `prices_cache.json` | caches of Steam store data; `free_cache.json` and `appdetails_cache.json` are saved readable, one entry per line (3.3.8) |
 | `eta_stats.json` | what the time estimate has learned |
+| `window_python.json`, `window_flutter.json` | where the window was last time (monitor, position, size, maximized/fullscreen) |
 | `first_seen.json` | when a game first appeared (refund protection) |
 | `own_prices.json` | your own prices (price-per-hour target) |
 | `free_watch.json`, `wishlist_alerts.json` | watcher and deal alarm memory |

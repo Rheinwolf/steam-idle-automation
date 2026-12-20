@@ -17,6 +17,9 @@
 | `autostart_resume` | 開 | 重新啟動後繼續先前執行的模式 |
 | `autostart_minimized` | 開 | 隨電腦啟動時最小化 |
 | `autostart_delay` | 60 | 登入後繼續前等待的秒數（0–900）；也會等待 Steam |
+| `close_action` | 詢問 | 視窗 X 的作用：`ask`（詢問）、`tray`（在時鐘旁繼續執行）或 `quit`（結束） |
+| `minimize_to_tray` | 關 | 最小化按鈕也會把視窗隱藏到時鐘旁 |
+| `remember_window` | 開 | 像上次一樣在同一螢幕、同一位置和大小開啟，最大化/全螢幕 |
 | `test_appid` | 480 | 測試按鈕使用的遊戲 |
 
 ## 收藏庫

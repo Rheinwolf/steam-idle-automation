@@ -20,6 +20,9 @@ Steam はアカウントごとに同時 32 本まで。30 本ならあなたの�
 **Python と Flutter どっち？**
 機能は同じです。Flutter の方がモダンな見た目（Windows のみ）、Python は macOS と Linux でも動きます。設定は共有なので切り替えられます。
 
+**閉じたらプログラムはどこへ行ったの？**
+*ウィンドウの X ボタン：時計の横で動作を続ける* の場合、アイドルを続け、タスクバー右下の通知領域に小さなアイコンとして残ります（^ 矢印の中かもしれません）。クリックで概要、メニューからウィンドウを開くか *終了*。*設定 → その他* で変更できます。
+
 **バグ / セキュリティ問題を見つけた。**
 バグ：[issue](https://github.com/Rheinwolf/steam-idle-automation/issues/new/choose) を作ってください。セキュリティ問題は非公開で報告してください。[セキュリティポリシー](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/i18n/ja/SECURITY.md)を参照。
 

@@ -20,6 +20,9 @@ Ja, Spielzeit zählt nur, solange das Programm läuft. Jederzeit stoppen und wei
 **Python oder Flutter?**
 Gleiche Funktionen. Flutter sieht moderner aus (nur Windows); Python läuft auch auf macOS und Linux. Die Einstellungen sind gemeinsam, du kannst also wechseln.
 
+**Wo ist das Programm hin, als ich es geschlossen habe?**
+Mit *X-Knopf des Fensters: Neben der Uhr weiterlaufen* idlet es weiter und sitzt als kleines Symbol im Infobereich unten rechts in der Taskleiste (evtl. hinter dem ^-Pfeil). Klick darauf zeigt die Übersicht, im Menü öffnest du das Fenster wieder oder *Beenden*. Umstellen unter *Einstellungen → Extras*.
+
 **Ich habe einen Fehler / ein Sicherheitsproblem gefunden.**
 Fehler: öffne ein [Issue](https://github.com/Rheinwolf/steam-idle-automation/issues/new/choose). Sicherheitsprobleme bitte vertraulich melden, siehe [Sicherheitsrichtlinie](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/i18n/de/SECURITY.md).
 

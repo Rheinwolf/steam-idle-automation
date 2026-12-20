@@ -4,6 +4,15 @@
 
 Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [3.5.5] – 2026-12-20
+
+### Dodano – Działanie dalej przy zegarze + pamięć okna
+- **Co robi X:** *Ustawienia → Dodatki → Przycisk X okna*: pytaj za każdym razem, działaj dalej przy zegarze lub zakończ. Pytanie ma *Zapamiętaj wybór*.
+- **Ikona przy zegarze (obszar powiadomień):** kliknięcie otwiera menu z małym przeglądem (Czas gry, Osiągnięcia, Free Packages ze stanem, procentem, liczbami i pozostałym czasem), *Otwórz okno*, start/stop Czasu gry i Osiągnięć oraz *Zakończ*. Opcjonalnie przycisk Minimalizuj też chowa okno tam.
+- **Pamięć okna:** monitor, pozycja, rozmiar i zmaksymalizowanie/pełny ekran (**F11**) wracają; brakujący monitor → monitor główny.
+- Nowe wtyczki: `window_manager`, `tray_manager`, `screen_retriever`.
+- **Testy:** +6 (`window_memory_test.dart`)
+
 ## [3.5.2] – 2026-12-20
 
 ### Dodano – Liczenie osiągnięć jak w profilu Steam

@@ -17,6 +17,9 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `autostart_resume` | wł. | po restarcie kontynuuj tryby, które działały |
 | `autostart_minimized` | wł. | uruchamiaj zminimalizowany przy starcie z komputerem |
 | `autostart_delay` | 60 | sekundy oczekiwania po zalogowaniu przed wznowieniem (0–900); czeka też na Steam |
+| `close_action` | pytaj | co robi X okna: `ask` (pytaj), `tray` (działaj dalej przy zegarze) lub `quit` (zakończ) |
+| `minimize_to_tray` | wył. | przycisk Minimalizuj także chowa okno przy zegarze |
+| `remember_window` | wł. | otwieraj na tym samym monitorze, w tym samym miejscu i rozmiarze, zmaksymalizowane/pełny ekran jak ostatnio |
 | `test_appid` | 480 | gra dla przycisku testu |
 
 ## Biblioteka

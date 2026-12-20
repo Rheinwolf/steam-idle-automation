@@ -211,11 +211,13 @@ FREE_WATCH_FILE = DATA_DIR / "free_watch.json"
 ETA_STATS_FILE = DATA_DIR / "eta_stats.json"
 LOGIN_PROFILE_DIR = DATA_DIR / "steam_login_profile"
 LOG_FILE = DATA_DIR / "steam_idle.log"
+WINDOW_FILE = DATA_DIR / "window_python.json"   # v3.5.5: where the main window was (monitor, spot, size)
+CLOSE_ACTIONS = ("ask", "tray", "quit")
 
 
 def set_data_dir(path: Path) -> Path:
     """Update the active data paths in place (used when switching storage in Settings)."""
-    global DATA_DIR, CONFIG_FILE, DONE_FILE, ACHIEVEMENTS_DONE_FILE, CLAIMED_FREE_FILE, FREE_CACHE_FILE, FREE_WATCH_FILE, ETA_STATS_FILE, LOGIN_PROFILE_DIR, LOG_FILE
+    global DATA_DIR, CONFIG_FILE, DONE_FILE, ACHIEVEMENTS_DONE_FILE, CLAIMED_FREE_FILE, FREE_CACHE_FILE, FREE_WATCH_FILE, ETA_STATS_FILE, LOGIN_PROFILE_DIR, LOG_FILE, WINDOW_FILE
     DATA_DIR = Path(path)
     CONFIG_FILE = DATA_DIR / "config.json"
     DONE_FILE = DATA_DIR / "done.json"
@@ -226,6 +228,7 @@ def set_data_dir(path: Path) -> Path:
     ETA_STATS_FILE = DATA_DIR / "eta_stats.json"
     LOGIN_PROFILE_DIR = DATA_DIR / "steam_login_profile"
     LOG_FILE = DATA_DIR / "steam_idle.log"
+    WINDOW_FILE = DATA_DIR / "window_python.json"
     return DATA_DIR
 
 
@@ -333,6 +336,10 @@ class Settings:
     autostart_resume: bool = True         # L: after an autostart, carry on with the modes that were running
     autostart_minimized: bool = True      # L: an autostart opens the window minimized
     autostart_delay: int = 60             # L: seconds to wait after Steam is seen before resuming (0–900)
+    close_action: str = "ask"             # v3.5.5: the window's X: "ask" | "tray" (keep running next to the clock) | "quit"
+    minimize_to_tray: bool = False        # v3.5.5: the minimize button also hides into the notification area
+    remember_window: bool = True          # v3.5.5: reopen on the same monitor, spot, size and maximized/fullscreen
+    tray_hint_shown: bool = False         # v3.5.5: the "still running next to the clock" bubble was shown once
     refund_guard: bool = True             # do not idle games that may still be refunded
     refund_guard_days: int = 14           # Steam's refund window: bought less than X days ago …
     refund_guard_hours: float = 2.0       # … and played less than Y hours
@@ -580,6 +587,11 @@ def load_settings(path: Optional[Path] = None) -> Settings:
         settings.autostart_delay = max(0, min(int(settings.autostart_delay), 900))
     except (TypeError, ValueError):
         settings.autostart_delay = 60
+    if settings.close_action not in CLOSE_ACTIONS:
+        settings.close_action = "ask"
+    settings.minimize_to_tray = settings.minimize_to_tray is True
+    settings.remember_window = settings.remember_window is not False
+    settings.tray_hint_shown = settings.tray_hint_shown is True
     try:
         settings.remote_port = max(1024, min(int(settings.remote_port), 65535))
     except (TypeError, ValueError):

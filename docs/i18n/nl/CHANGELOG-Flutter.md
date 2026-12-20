@@ -4,6 +4,15 @@
 
 Beide programma's delen één versienummer en verschijnen in dezelfde release. Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [3.5.5] – 2026-12-20
+
+### Toegevoegd – Naast de klok doorlopen + venstergeheugen
+- **Wat de X doet:** *Instellingen → Extra's → X-knop van het venster*: elke keer vragen, naast de klok doorlopen of afsluiten. De vraag heeft *Keuze onthouden*.
+- **Pictogram naast de klok (meldingsgebied):** een klik opent een menu met een klein overzicht (Speeltijd, Prestaties, Free Packages met status, procent, aantallen en resterende tijd), *Venster openen*, Speeltijd en Prestaties starten/stoppen en *Afsluiten*. Optioneel verbergt ook de minimaliseerknop het venster daar.
+- **Venstergeheugen:** monitor, positie, grootte en gemaximaliseerd/volledig scherm (**F11**) komen terug; ontbreekt de monitor, dan de hoofdmonitor.
+- Nieuwe plugins: `window_manager`, `tray_manager`, `screen_retriever`.
+- **Tests:** +6 (`window_memory_test.dart`)
+
 ## [3.5.2] – 2026-12-20
 
 ### Toegevoegd – Prestaties tellen zoals het Steam-profiel

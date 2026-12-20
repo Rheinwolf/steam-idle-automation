@@ -4,6 +4,15 @@
 
 Os dois programas compartilham um mesmo número de versão e saem no mesmo release. Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [3.5.5] – 2026-12-20
+
+### Adicionado – Continuar ao lado do relógio + memória da janela
+- **O que o X faz:** *Configurações → Extras → Botão X da janela*: perguntar sempre, continuar ao lado do relógio ou sair. A pergunta tem *Lembrar minha escolha*.
+- **Ícone ao lado do relógio (área de notificação):** um clique abre um menu com um pequeno resumo (Tempo de jogo, Conquistas, Free Packages com estado, porcentagem, números e tempo restante), *Abrir janela*, iniciar/parar Tempo de jogo e Conquistas, *Sair*. Opcional: o botão Minimizar também esconde ali.
+- **Memória da janela:** monitor, posição, tamanho e maximizada/tela cheia (**F11**) voltam no próximo início; sem o monitor, usa o principal.
+- Novos plugins: `window_manager`, `tray_manager`, `screen_retriever`.
+- **Testes:** +6 (`window_memory_test.dart`)
+
 ## [3.5.2] – 2026-12-20
 
 ### Adicionado – Contagem de conquistas como o perfil Steam

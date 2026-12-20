@@ -17,6 +17,9 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `autostart_resume` | on | after a restart, continue the modes that were running |
 | `autostart_minimized` | on | start minimized when started with the PC |
 | `autostart_delay` | 60 | seconds to wait after sign-in before continuing (0–900); also waits for Steam |
+| `close_action` | ask | what the window's X does: `ask`, `tray` (keep running next to the clock) or `quit` |
+| `minimize_to_tray` | off | the minimize button also hides the window next to the clock |
+| `remember_window` | on | reopen on the same monitor, spot and size, maximized/fullscreen like last time |
 | `test_appid` | 480 | game for the test button |
 
 ## Library

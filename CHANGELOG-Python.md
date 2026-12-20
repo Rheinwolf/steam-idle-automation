@@ -4,6 +4,15 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [3.5.5] – 2026-12-20
+
+### Added – Keep running next to the clock + window memory
+- **What the X does:** *Settings → Extras → Window X button*: ask every time, keep running next to the clock, or quit. The question has *Remember my choice*.
+- **Icon next to the clock (notification area):** left click = small overview in the app's colours (Playtime, Achievements, Free Packages with status, progress bar, numbers and time left), double click = open window, right click = menu with the status, *Open window*, start/stop Playtime and Achievements and *Quit*. The tooltip shows a one-line summary. Optional: the minimize button hides there too. Talks to Windows directly, no extra packages.
+- **Window memory:** monitor, position, size and maximized/fullscreen (**F11**) come back at the next start. If that monitor is gone, the window opens on the main monitor instead of off-screen.
+- **Autostart *minimized*** goes next to the clock when the icon is in use.
+- **Tests:** +19 (`tests/test_window_tray.py`)
+
 ## [3.5.4] – 2026-12-20
 
 ### Fixed – *Connect Claude Desktop* with newer Claude Desktop versions

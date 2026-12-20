@@ -4,6 +4,15 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [3.5.5] – 2026-12-20
+
+### Eklendi – Saatin yanında çalışmaya devam + pencere hafızası
+- **X ne yapar:** *Ayarlar → Ekstralar → Pencere X düğmesi*: her seferinde sor, saatin yanında çalışmaya devam et veya çık. Soruda *Seçimimi hatırla* var.
+- **Saatin yanındaki simge (bildirim alanı):** tıklamak küçük bir genel bakışlı menü açar (Oyun süresi, Başarımlar, Free Packages; durum, yüzde, sayılar ve kalan süre), *Pencereyi aç*, Oyun süresi ve Başarımlar başlat/durdur ve *Çık*. İsteğe bağlı: küçült düğmesi de oraya gizler.
+- **Pencere hafızası:** monitör, konum, boyut ve büyütülmüş/tam ekran (**F11**) geri gelir; monitör yoksa ana monitör.
+- Yeni eklentiler: `window_manager`, `tray_manager`, `screen_retriever`.
+- **Testler:** +6 (`window_memory_test.dart`)
+
 ## [3.5.2] – 2026-12-20
 
 ### Eklendi – Başarımları Steam profili gibi sayma
