@@ -4,6 +4,13 @@
 
 Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [3.4.9] – 2026-12-20
+
+### Zmieniono – strona Ustawień wykorzystuje szerokość dużych ekranów
+- **Do trzech kolumn:** od ok. 1900 px szerokości strony (np. ekran 32" na pełnym ekranie) karty ustawień układają się w trzech kolumnach, od ok. 1150 px w dwóch, poniżej jak dotąd w jednej. Na wysokich ekranach strona zostaje teraz na górze zamiast unosić się pośrodku.
+- **Cel cenowy:** oba menu rozwijane mają stałą szerokość, więc długa pozycja nie poszerza już karty ponad jej kolumnę.
+- **Testy:** 2 nowe testy (`settings_layout_test.dart`), łącznie 206.
+
 ## [3.4.8] – 2026-12-19
 
 ### Naprawiono – „sesja wygasła”, choć byłeś zalogowany

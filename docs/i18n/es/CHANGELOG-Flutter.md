@@ -4,6 +4,13 @@
 
 Ambos programas comparten un mismo número de versión y se publican juntos. Una versión que falta aquí no contiene cambios en este programa.
 
+## [3.4.9] – 2026-12-20
+
+### Cambiado – la página de Ajustes aprovecha el ancho de las pantallas grandes
+- **Hasta tres columnas:** desde unos 1900 px de ancho de página (p. ej. una pantalla de 32" a pantalla completa) las tarjetas de ajustes se colocan en tres columnas, desde unos 1150 px en dos y por debajo en una, como antes. En pantallas altas la página ahora se queda arriba en lugar de flotar en el centro.
+- **Objetivo de precio:** los dos menús desplegables tienen un ancho fijo, así una entrada larga ya no ensancha la tarjeta más que su columna.
+- **Tests:** 2 tests nuevos (`settings_layout_test.dart`), 206 en total.
+
 ## [3.4.8] – 2026-12-19
 
 ### Corregido – «sesión caducada» aunque habías iniciado sesión

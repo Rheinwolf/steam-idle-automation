@@ -4,6 +4,13 @@
 
 Beide programma's delen één versienummer en verschijnen in dezelfde release. Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [3.4.9] – 2026-12-20
+
+### Gewijzigd – de instellingenpagina benut de breedte van grote schermen
+- **Tot drie kolommen:** in een breed venster (vanaf ongeveer 2100 px, bijv. een 32"-scherm op volledig scherm) toont het tabblad Instellingen zijn groepen in drie kolommen, vanaf ongeveer 1300 px in twee, daaronder zoals voorheen in één. Welke groep in welke kolom staat ligt vast, zodat niets verspringt.
+- **Rijen lopen door in plaats van afgekapt te worden:** rijen met knoppen en velden die niet meer in een smallere kolom passen gaan verder op de volgende regel, en lange hinttekst past zich aan de kolombreedte aan.
+- **Tests:** 3 nieuwe tests (`test_settings_layout.py`), 551 in totaal.
+
 ## [3.4.8] – 2026-12-19
 
 ### Opgelost – ‘sessie verlopen’ terwijl je ingelogd was

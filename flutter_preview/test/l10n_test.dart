@@ -84,6 +84,9 @@ void main() {
     await tester.tap(find.text('Themes & Settings').first);
     await tester.pump(const Duration(milliseconds: 300));
     expect(find.text('🌐 Language:'), findsOneWidget);
+    // Since v3.4.9 the settings cards sit in columns; the language card may be further down.
+    await tester.ensureVisible(find.byKey(const ValueKey('lang_de')));
+    await tester.pump(const Duration(milliseconds: 100));
     await tester.tap(find.byKey(const ValueKey('lang_de')));
     await tester.pump(const Duration(milliseconds: 300));
     expect(L10n.language, 'de');

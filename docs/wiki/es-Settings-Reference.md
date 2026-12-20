@@ -2,6 +2,8 @@
 
 Todos los ajustes se guardan en `config.json` en la carpeta de datos y los comparten ambos programas. El nombre en `code` es la clave del archivo.
 
+En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres columnas: Python/Tkinter desde unos 2100 px de ancho de ventana (dos desde 1300 px), Flutter/Dart desde unos 1900 px de ancho de página (dos desde 1150 px). Las ventanas más estrechas mantienen una columna.
+
 ## General
 | Clave | Defecto | Significado |
 |---|---|---|
