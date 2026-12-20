@@ -113,6 +113,7 @@ Das Programm spricht **MCP** (Model Context Protocol), den offenen Standard, den
 | Version | Inhalt | Status |
 |---|---|---|
 | 0.1.0 | Projektgerüst, Lizenz, Dokumentation, Übersetzungen | ✅ |
+| 0.1.1 | Fix: Release-Workflow für das SHA-256-Repository | ✅ |
 | 0.2.0 | Hintergrund-Worker (`steam_api64.dll` per `ctypes`, mehrere SDK-Versionen, optionale Achievements) | ✅ |
 | 0.3.0 | Tkinter-Oberfläche, Bibliothek laden, Filter, Warteschlange, Fortschrittsdatei, `start.bat` | ✅ |
 | 0.4.0 | Modernes dunkles Design mit Live-Übersicht: laufende Spiele, Restzeit, Fortschrittsbalken | ✅ |
@@ -120,8 +121,11 @@ Das Programm spricht **MCP** (Model Context Protocol), den offenen Standard, den
 | 0.6.0 | Modus „Nur Achievements“: Achievements freischalten ohne Spielzeit zu sammeln | ✅ |
 | 0.7.0 | Ganze Bibliothek: kostenlose Lizenzen, installierte Apps/Werkzeuge, eigene AppIDs, Filter, Fortschritt über die ganze Bibliothek | ✅ |
 | 0.8.0 | Vollständige lokale Steam-Bibliothek (`appinfo.vdf` / `packageinfo.vdf` / `localconfig.vdf`), automatische `steam_api64.dll`-Suche, Portable- & Installer-`.exe` | ✅ |
+| 0.8.1 | Fix: Windows-Release-Kurztest in GitHub Actions | ✅ |
+| 0.8.2 | Fix: Achievements mit Steam-SDK-1.35–1.49-DLLs (über ISteamClient) | ✅ |
 | 0.9.0 | Achievement-Tempo (Max. pro Spiel & Abstand in Sek.) und auswählbarer gemeinsamer Speicherort (`Dokumente\Steam Idle Automation`) | ✅ |
 | 0.10.0 | Vollständige Achievements-Übersicht (`freigeschaltet / gesamt`, Fortschrittsbalken, offene & fertige Spiele, Live-Updates) | ✅ |
+| 0.10.1 | Start-Knopf kennt den aktuellen Modus, Vorschau des Achievement-Tempos | ✅ |
 | 0.11.0 | Eigenes `Spiele gleichzeitig` für Achievements (Standard 1), unabhängig von Spielzeit | ✅ |
 | 0.12.0 | Optionaler API-Key (sofortiger Lokal-Modus + Vor-/Nachteile-Vergleich, Hybrid-Modus bleibt bei Key aktiv) | ✅ |
 | 0.13.0 | Automatisches Aufräumen von Steam-Resten (leerer Shader-Cache & Registry bei nicht installierten Spielen), UI-Hinweis & Steam-Neustart per Klick | ✅ |
@@ -141,7 +145,84 @@ Das Programm spricht **MCP** (Model Context Protocol), den offenen Standard, den
 | 0.25.1 | **Dauerhaft sichtbare, größere & kontrastreiche Scrollbalken:** 10-%-Mindesthöhe (`virtual_table.py`) auch bei 25.000–100.000+ Zeilen (nie wieder 1-px-Strich), breiter (~19 px) stahlblauer Steam-Stil mit Griff-Linien, vorrangige Rechts-Verankerung und dauerhafter Scrollbalken im **📜 Protokoll**-Tab | ✅ |
 | 0.26.0 | **Rechtsklick-Kontextmenü zum manuellen Überspringen:** Rechtsklick auf jedes Paket in **🎁 Free Packages** bietet **⏭ Paket überspringen** (bzw. rückgängig), Steam-Link & ID-Kopie – wirkt sofort auch im laufenden Cooldown und steht als **👤 Manuell übersprungen** in **`X übersprungen ↗`** | ✅ |
 | 0.26.1 | **Zufälliger Gesamtlisten-Kontrolltest gegen 3+ gesperrte Pakete in Folge:** Prüft vor einem Cooldown bei 3× `HTTP 500` bis zu 2 frische Zufallspakete aus dem gesamten Katalog (auch bei 10+ gesperrten Spielen ganz oben kein Hängenbleiben; Cooldown-Probes ebenfalls zufällig) | ✅ |
-| 1.0.0 | Feinschliff und vollständige Anleitung | ✅ |
+| 0.26.2 | Fehlgeschlagene Zufallstests springen an ihren alten Platz zurück (keine hängenden grünen Zeilen), klarere Tabellenfarben | ✅ |
+| 0.27.0 | Wählbare Achievements-Reihenfolge (7 Modi + Live-Neumischen) | ✅ |
+| 0.27.1 | Achievements-Tabelle entspricht 1:1 der Start-Warteschlange, Rechtsklick „erneut prüfen“ | ✅ |
+| 1.0.0 | Plattformübergreifende stabile Version: Windows x64, macOS Apple Silicon, Linux x86_64 und ARM64 | ✅ |
+| 1.1.0 | Dunkle Windows-Titelleiste, saubere Auswahllisten, Rechtsklick-Start/-Hinzufügen einzelner Einträge | ✅ |
+| 1.2.0 | Free Packages schieben neue Spiele live in Spielzeit und Achievements | ✅ |
+| 1.2.1 | Fix: Schließen eines maximierten Fensters klickt nicht mehr ins Fenster dahinter | ✅ |
+| 2.0.0 | Neue Ausgabe: native Flutter/Dart-Desktop-App | ✅ |
+| 2.1.0 | Flutter-Ausgabe: alle Funktionen der Python-App, dazu Regressionstests | ✅ |
+| 2.2.0 | Flutter-Ausgabe: alle Einstellungen, Cover-Cache, vollständiges Debug-Protokoll und Windows-Installer | ✅ |
+| 2.3.0 | Free Packages: Live-Statistik, Scan-Einstellungen direkt vor Ort, 8 Sortierungen | ✅ |
+| 2.3.1 | Free-Packages-Liste repariert: Achievements, Sortierung, Pausengründe, Namen, AppID und Auswahl | ✅ |
+| 2.4.0 | Flutter: Einstellungen, die nur gespeichert wurden, wirken jetzt wirklich, Sicherheitsfragen, „Liste zeigen“ und „Sitzung testen“ | ✅ |
+| 2.5.0 | Flutter: Rechtsklick-Menüs, komplette Übersprungen-Liste, Erklärtexte, eigener Datenordner, Store-Scan-Reihenfolge | ✅ |
+| 2.6.0 | Flutter-App auf Englisch und Deutsch mit Sprachumschalter | ✅ |
+| 2.7.0 | Python-App: Reihenfolge der Free-Packages-Liste, Status-Reiter und klickbare Kacheln | ✅ |
+| 2.7.1 | Spiele, die Steam ablehnt, werden im Achievements-Lauf übersprungen | ✅ |
+| 2.7.2 | Getrennte Installer für Python und Flutter, richtige Versionsangaben | ✅ |
+| 2.8.0 | Python/Tkinter und Flutter/Dart werden zwei eigenständige Programme | ✅ |
+| 2.8.1 | Die ganze Bibliothek wird wieder gefunden (Steams neuer aufgeteilter appinfo-Cache) | ✅ |
+| 2.9.0 | Spielzeit-Reihenfolge (wenigste Restzeit zuerst) und zuverlässiger Stopp am Ziel | ✅ |
+| 2.9.1 | Eine Liste in Startreihenfolge, Achievements-Reiter, Flutter Portable als eine EXE | ✅ |
+| 3.0.0 | 📱 Handy-Fernbedienung für beide Programme | ✅ |
+| 3.0.1 | Kombi-Setup für beide Programme; jedes Setup ist auch der Updater | ✅ |
+| 3.0.2 | Ein Suchfeld in jeder Tabellenspalte | ✅ |
+| 3.0.3 | Steams echtes Limit für Gratis-Lizenzen, HTTP-403-Fix, alle 84 Ergebniscodes | ✅ |
+| 3.0.4 | Portable-Versionen für Linux (AppImage) und macOS (ZIP) | ✅ |
+| 3.0.5 | Eigene Spiele aus dem Steam-Konto, Vorabprüfung vor dem Hinzufügen, Ignorieren-/Wunschlisten-Filter | ✅ |
+| 3.0.6 | Geschützte Achievements werden übersprungen, Rückerstattungsschutz | ✅ |
+| 3.0.7 | Steam-Login-Cookies in der Windows-Anmeldeinformationsverwaltung | ✅ |
+| 3.0.8 | 📱 Handy-App für Android und iPhone | ✅ |
+| 3.0.9 | Free Packages: nur Gratis-Aktionen, Demos wirklich aus | ✅ |
+| 3.1.0 | Achievement-Ansicht pro Spiel: einzelne Achievements freischalten oder sperren | ✅ |
+| 3.1.1 | Natürliches Freischalten: häufigste zuerst, zufällige Pausen | ✅ |
+| 3.1.2 | Wächter-Modus: holt zeitlich begrenzte Gratis-Aktionen automatisch | ✅ |
+| 3.1.3 | Gratis-Lizenzen aufräumen | ✅ |
+| 3.1.5 | Sammelkarten farmen | ✅ |
+| 3.1.6 | Idlen pausiert, während du selbst spielst | ✅ |
+| 3.1.7 | Nutzt Steams eigene steamclient64.dll | ✅ |
+| 3.1.8 | Viele Steam-Keys auf einmal einlösen | ✅ |
+| 3.1.9 | Wunschliste und Angebots-Alarm | ✅ |
+| 3.2.0 | Speicherplatz und Installationen | ✅ |
+| 3.2.1 | Verschlüsselte Handy-Fernbedienung (TLS mit Zertifikats-Pinning) | ✅ |
+| 3.2.2 | Spielstand-Verwaltung | ✅ |
+| 3.2.3 | Laufende Spiele zeigen den aktuellen Lauf nicht mehr doppelt | ✅ |
+| 3.2.4 | Optionales Aufräumen der Bibliothek, klügeres Aufräumen der Gratis-Lizenzen | ✅ |
+| 3.2.5 | Klügere mehrstufige Restzeit-Schätzung, die deinen Rhythmus lernt | ✅ |
+| 3.2.6 | Zertifikate aus bewährten Bibliotheken (keine eigene Kryptografie) | ✅ |
+| 3.2.7 | Idle-Ziel „Preis pro Stunde“ | ✅ |
+| 3.2.8 | Geprüfte Updates, sicherere Handy-Fernbedienung, Code-Scan geprüft | ✅ |
+| 3.2.9 | Statistik-Dashboard mit Kontowert | ✅ |
+| 3.3.0 | Community-Standards, Vorlagen und ein Wiki in 17 Sprachen | ✅ |
+| 3.3.1 | Free Packages laufen nach einem Internetausfall weiter | ✅ |
+| 3.3.3 | Vollständiges Wiki: 12 Seiten in 17 Sprachen | ✅ |
+| 3.3.4 | Autostart mit dem PC, Fortsetzen nach Neustart, Offline-Alarm am Handy | ✅ |
+| 3.3.5 | DLC und Mods ohne ihr Basisspiel werden erkannt | ✅ |
+| 3.3.6 | Kostenlose Basisspiele zuerst, kostenpflichtige übersprungen, „Übersprungene erneut versuchen“ repariert | ✅ |
+| 3.3.7 | Geschützte Achievements erneut versuchen, Neu-laden-Dialog für Free Packages | ✅ |
+| 3.3.8 | Free-Packages-Cache lesbar gespeichert (ein Eintrag pro Zeile) | ✅ |
+| 3.3.9 | Geschützte Achievements erneut versuchen per Menü im eigenen Reiter | ✅ |
+| 3.4.0 | Ehrliche Zähler beim Suchen, Dialoge öffnen sich über dem App-Fenster | ✅ |
+| 3.4.1 | Ein klarer Grund für jede Store-Seite ohne Gratis-Lizenz | ✅ |
+| 3.4.2 | Setup schließt das laufende Programm zuerst, behält die Desktop-Verknüpfung, Design-Alpha-Look | ✅ |
+| 3.4.3 | Early Access wird erkannt, Steam entscheidet über das Aktivierungslimit | ✅ |
+| 3.4.4 | Design-Alpha-Setup zeigt eine Live-Liste der kopierten Dateien | ✅ |
+| 3.4.5 | Absturzsicheres Speichern in beiden Apps, Release-Sperre | ✅ |
+| 3.4.6 | Pakete werden in der Reihenfolge der Liste hinzugefügt | ✅ |
+| 3.4.7 | Jedes Release baut genau den Commit, der es gestartet hat | ✅ |
+| 3.4.8 | Kein falsches „Sitzung abgelaufen“ an Steams Limit | ✅ |
+| 3.4.9 | Einstellungsseite in bis zu drei Spalten auf breiten Bildschirmen | ✅ |
+| 3.5.0 | Gesamt-Restzeit für alle drei Modi | ✅ |
+| 3.5.1 | Kombiniertes Ziel, Ziel während des Laufs live ändern | ✅ |
+| 3.5.2 | Achievement-Zählung wie im Steam-Profil (abschaltbar) | ✅ |
+| 3.5.3 | 🤖 KI-Assistenten (MCP): Claude, ChatGPT/Codex, Gemini CLI, Cursor … können das Programm lesen und (optional) steuern | ✅ |
+| 3.5.4 | „Claude Desktop verbinden“ findet den neuen Claude-Datenordner | ✅ |
+| 3.5.5 | Läuft neben der Uhr weiter (Tray-Symbol mit Übersicht), merkt sich das Fenster | ✅ |
+| 3.5.6 | Steam-Profil-Prüfung in den Einstellungen erklärt und neu startbar; Profil-Zahl korrigiert | ✅ |
+| 3.5.7 | Fahrplan wieder vollständig, jedes Release wird ein GitHub-Deployment | ✅ |
 
 ## Community
 

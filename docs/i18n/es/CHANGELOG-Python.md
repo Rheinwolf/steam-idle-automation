@@ -4,6 +4,13 @@
 
 Ambos programas comparten un mismo número de versión y se publican juntos. Una versión que falta aquí no contiene cambios en este programa.
 
+## [3.5.7] – 2026-12-20
+
+### Añadido – Hoja de ruta completa, cada versión se convierte en un despliegue
+- **Hoja de ruta completa otra vez:** la hoja de ruta del README (inglés y las 16 traducciones) vuelve a listar cada versión publicada, de 0.1.0 a 3.5.7. Una prueba nueva asegura que ninguna versión salga sin su fila.
+- **Despliegues:** cada versión terminada se registra ahora como despliegue de GitHub (entorno *release*) con enlace a su página de versión, solo cuando todos los archivos están subidos. Las versiones antiguas se pueden registrar con el nuevo flujo *Record a deployment*.
+- **Tests:** +6 (`tests/test_roadmap.py`, `tests/test_release_workflow.py`)
+
 ## [3.5.6] – 2026-12-20
 
 ### Añadido – Comprobación del perfil de Steam: explicada en los ajustes + empezar de nuevo

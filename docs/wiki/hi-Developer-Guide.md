@@ -10,7 +10,7 @@
 | `tests/` | Python टेस्ट (`unittest`), C में बनी नकली Steam लाइब्रेरी |
 | `packaging/` | PyInstaller/Inno Setup स्क्रिप्ट, बिल्ड सहायक |
 | `docs/` | `REMOTE_API.md`, `docs/i18n/<lang>/` में अनुवाद, **यह विकी `docs/wiki/` में** |
-| `.github/workflows/` | `tests.yml`, `release.yml`, `wiki.yml` |
+| `.github/workflows/` | `tests.yml`, `release.yml`, `deploy.yml`, `wiki.yml` |
 
 ## चलाना और टेस्ट
 

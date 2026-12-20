@@ -10,7 +10,7 @@
 | `tests/` | Python 测试（`unittest`），用 C 写的假 Steam 库 |
 | `packaging/` | PyInstaller/Inno Setup 脚本、构建辅助工具 |
 | `docs/` | `REMOTE_API.md`、`docs/i18n/<lang>/` 中的翻译、**本 Wiki 位于 `docs/wiki/`** |
-| `.github/workflows/` | `tests.yml`、`release.yml`、`wiki.yml` |
+| `.github/workflows/` | `tests.yml`、`release.yml`、`deploy.yml`、`wiki.yml` |
 
 ## 运行与测试
 

@@ -4,6 +4,13 @@
 
 Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Release. Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [3.5.7] – 2026-12-20
+
+### Neu – Vollständiger Fahrplan, jedes Release wird ein Deployment
+- **Fahrplan wieder vollständig:** der Fahrplan im README (Englisch und alle 16 Übersetzungen) listet wieder jede veröffentlichte Version, von 0.1.0 bis 3.5.7. Ein neuer Test sorgt dafür, dass keine Version ohne ihre Fahrplan-Zeile erscheinen kann.
+- **Deployments:** jedes fertige Release wird jetzt als GitHub-Deployment (Umgebung *release*) mit Link auf seine Release-Seite eingetragen – erst wenn alle Dateien hochgeladen sind. Ältere Versionen lassen sich mit dem neuen Workflow *Record a deployment* nachtragen.
+- **Tests:** +6 (`tests/test_roadmap.py`, `tests/test_release_workflow.py`)
+
 ## [3.5.6] – 2026-12-20
 
 ### Neu – Steam-Profil-Prüfung: in den Einstellungen erklärt + neu starten

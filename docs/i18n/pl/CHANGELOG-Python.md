@@ -4,6 +4,13 @@
 
 Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [3.5.7] – 2026-12-20
+
+### Dodano – Pełna mapa drogowa, każde wydanie staje się wdrożeniem
+- **Mapa drogowa znowu kompletna:** mapa drogowa w README (angielski i wszystkie 16 tłumaczeń) znowu wymienia każde wydanie, od 0.1.0 do 3.5.7. Nowy test pilnuje, żeby żadna wersja nie wyszła bez swojego wiersza.
+- **Wdrożenia:** każde ukończone wydanie jest teraz zapisywane jako wdrożenie GitHub (środowisko *release*) z linkiem do strony wydania – dopiero gdy wszystkie pliki są wysłane. Starsze wersje można dopisać nowym workflow *Record a deployment*.
+- **Tests:** +6 (`tests/test_roadmap.py`, `tests/test_release_workflow.py`)
+
 ## [3.5.6] – 2026-12-20
 
 ### Dodano – Sprawdzanie profilu Steam: objaśnione w ustawieniach + od nowa
