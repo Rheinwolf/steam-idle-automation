@@ -218,10 +218,11 @@ Steam Idle Automation은 따로 또는 나란히 설치·사용·업데이트할
 | 3.5.5 | 시계 옆에서 계속 실행(개요가 있는 트레이 아이콘), 창 위치 기억 | ✅ |
 | 3.5.6 | Steam 프로필 확인을 설정에서 설명하고 다시 시작 가능, 프로필 숫자 수정 | ✅ |
 | 3.5.7 | 로드맵이 다시 완전해짐, 모든 릴리스가 GitHub 배포가 됨 | ✅ |
+| 3.5.8 | 자체 부트로더와 파일 정보(게시자 Rheinwolf)를 갖춘 Windows .exe, Defender 오탐 감소 | ✅ |
 
 ## 커뮤니티
 
-[행동 강령](CODE_OF_CONDUCT.md) · [기여 안내](CONTRIBUTING.md) · [보안 정책](SECURITY.md) · [접근성](ACCESSIBILITY.md) · [지원](SUPPORT.md) · [위키](https://github.com/Rheinwolf/steam-idle-automation/wiki/ko-Home)
+[행동 강령](CODE_OF_CONDUCT.md) · [기여 안내](CONTRIBUTING.md) · [보안 정책](SECURITY.md) · [코드 서명](CODE_SIGNING.md) · [접근성](ACCESSIBILITY.md) · [지원](SUPPORT.md) · [위키](https://github.com/Rheinwolf/steam-idle-automation/wiki/ko-Home)
 
 ## 면책 조항
 

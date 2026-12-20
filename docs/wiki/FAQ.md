@@ -43,7 +43,7 @@ Yes: *Settings → AI assistants (MCP)*, see [AI assistants](AI-Assistants).
 | Login window closes at once | Edge/Chrome update; try again, or another browser. |
 | Phone can't connect | Same Wi-Fi? Firewall allowed? Remote turned on? Right address (not 127.0.0.1)? On the road: Tailscale. |
 | Browser warns about certificate | Expected (self-made certificate). Continue once. |
-| SmartScreen / antivirus warns | The program is not code-signed. Download only from the official Releases page. |
+| Defender / SmartScreen / antivirus warns ("Trojan", "Wacatac") | A false alarm: the program is not code-signed and packed with PyInstaller. Download only from the official Releases page and compare the SHA-256 shown there. Then *Allow* it in Windows Security and report it at [microsoft.com/wdsi/filesubmission](https://www.microsoft.com/en-us/wdsi/filesubmission) (*Incorrectly detected*). |
 | macOS: "app is damaged" | `xattr -cr /Applications/SteamIdleAutomation.app` |
 
 ## Logs

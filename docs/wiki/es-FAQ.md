@@ -43,7 +43,7 @@ Sí: *Ajustes → Asistentes de IA (MCP)*, ver [Asistentes de IA](es-AI-Assistan
 | La ventana de inicio de sesión se cierra al instante | Actualización de Edge/Chrome; reintenta o usa otro navegador. |
 | El móvil no conecta | ¿Misma Wi-Fi? ¿Cortafuegos permitido? ¿Mando activado? ¿Dirección correcta (no 127.0.0.1)? Fuera de casa: Tailscale. |
 | El navegador avisa del certificado | Normal (certificado autofirmado). Continúa una vez. |
-| SmartScreen / antivirus avisa | El programa no está firmado. Descarga solo desde la página oficial de Releases. |
+| Defender / SmartScreen / el antivirus avisa («Trojan», «Wacatac») | Falsa alarma: el programa no está firmado y está empaquetado con PyInstaller. Descárgalo solo de la página oficial de Releases y compara el SHA-256 que muestra. Luego *Permitir* en Seguridad de Windows y notifícalo en [microsoft.com/wdsi/filesubmission](https://www.microsoft.com/en-us/wdsi/filesubmission) (*Incorrectly detected*). |
 | macOS: «la app está dañada» | `xattr -cr /Applications/SteamIdleAutomation.app` |
 
 ## Registros

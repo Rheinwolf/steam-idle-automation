@@ -43,7 +43,7 @@ Oui : *Paramètres → Assistants IA (MCP)*, voir [Assistants IA](fr-AI-Assistan
 | La fenêtre de connexion se ferme aussitôt | Mise à jour d'Edge/Chrome ; réessayez ou changez de navigateur. |
 | Le téléphone ne se connecte pas | Même Wi-Fi ? Pare-feu autorisé ? Télécommande activée ? Bonne adresse (pas 127.0.0.1) ? En déplacement : Tailscale. |
 | Le navigateur avertit du certificat | Normal (certificat auto-signé). Continuez une fois. |
-| SmartScreen / antivirus avertit | Le programme n'est pas signé. Téléchargez uniquement depuis la page Releases officielle. |
+| Defender / SmartScreen / l'antivirus avertit (« Trojan », « Wacatac ») | Fausse alerte : le programme n'est pas signé et est empaqueté avec PyInstaller. Téléchargez uniquement depuis la page Releases officielle et comparez le SHA-256 affiché. Puis *Autoriser* dans Sécurité Windows et signalez-le sur [microsoft.com/wdsi/filesubmission](https://www.microsoft.com/en-us/wdsi/filesubmission) (*Incorrectly detected*). |
 | macOS : « l'app est endommagée » | `xattr -cr /Applications/SteamIdleAutomation.app` |
 
 ## Journaux

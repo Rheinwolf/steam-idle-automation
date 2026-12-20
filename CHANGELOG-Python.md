@@ -4,6 +4,14 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [3.5.8] – 2026-12-20
+
+### Changed – Windows .exe files no longer look like malware to Microsoft Defender
+- **Own bootloader:** Microsoft Defender's machine learning called the v3.5.7 Portable a "Trojan" – a false alarm. The cause is the ready-made PyInstaller bootloader (the small unpacker at the start of the .exe), which thousands of malware samples share byte for byte. Every release now compiles its own bootloader from source, and a check stops the release if the stock one slips back in.
+- **File details:** every Windows .exe now names its publisher (Rheinwolf), product, version and copyright (right-click → *Properties* → *Details*).
+- **FAQ:** what to do when Defender or another virus scanner reports the program.
+- **Tests:** +10 (`tests/test_defender_build.py`)
+
 ## [3.5.7] – 2026-12-20
 
 ### Added – Complete roadmap, every release becomes a deployment

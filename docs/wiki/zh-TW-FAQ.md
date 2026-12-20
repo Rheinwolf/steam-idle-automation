@@ -43,7 +43,7 @@ Steam 每個賬戶最多同時 32 款。30 款給你留出餘地。
 | 登入視窗立刻關閉 | Edge/Chrome 更新；再試一次，或換個瀏覽器。 |
 | 手機連不上 | 同一 Wi-Fi？防火牆已允許？遙控已開啟？地址正確（不是 127.0.0.1）？在外面：Tailscale。 |
 | 瀏覽器警告證書 | 正常（自簽名證書）。繼續一次即可。 |
-| SmartScreen / 防毒軟體警告 | 程式沒有程式碼簽名。只從官方 Releases 頁面下載。 |
+| Defender / SmartScreen / 防毒軟體警告（「Trojan」「Wacatac」） | 誤報：程式沒有程式碼簽章，並以 PyInstaller 打包。只從官方 Releases 頁面下載，並核對頁面顯示的 SHA-256。然後在 Windows 安全性中按 *允許*，並到 [microsoft.com/wdsi/filesubmission](https://www.microsoft.com/en-us/wdsi/filesubmission) 回報（*Incorrectly detected*）。 |
 | macOS：「應用已損壞」 | `xattr -cr /Applications/SteamIdleAutomation.app` |
 
 ## 日誌

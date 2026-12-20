@@ -4,6 +4,13 @@
 
 Ambos programas comparten un mismo número de versión y se publican juntos. Una versión que falta aquí no contiene cambios en este programa.
 
+## [3.5.8] – 2026-12-20
+
+### Cambiado – Los .exe de Windows ya no parecen malware para Microsoft Defender
+- **Bootloader propio:** el aprendizaje automático de Microsoft Defender tomó el Portable de v3.5.7 por un «troyano», una falsa alarma. La causa es el bootloader de PyInstaller ya hecho (el pequeño desempaquetador al inicio del .exe), que miles de programas maliciosos comparten byte a byte. Cada versión compila ahora su propio bootloader desde el código fuente, y una comprobación detiene la publicación si vuelve el original.
+- **Detalles del archivo:** cada .exe de Windows indica ahora editor (Rheinwolf), producto, versión y copyright (clic derecho → *Propiedades* → *Detalles*).
+- **FAQ:** qué hacer cuando Defender u otro antivirus avisa del programa.
+
 ## [3.5.6] – 2026-12-20
 
 ### Añadido – Comprobación del perfil de Steam: explicada en los ajustes + empezar de nuevo

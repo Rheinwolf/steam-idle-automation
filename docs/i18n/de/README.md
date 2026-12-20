@@ -223,10 +223,11 @@ Das Programm spricht **MCP** (Model Context Protocol), den offenen Standard, den
 | 3.5.5 | Läuft neben der Uhr weiter (Tray-Symbol mit Übersicht), merkt sich das Fenster | ✅ |
 | 3.5.6 | Steam-Profil-Prüfung in den Einstellungen erklärt und neu startbar; Profil-Zahl korrigiert | ✅ |
 | 3.5.7 | Fahrplan wieder vollständig, jedes Release wird ein GitHub-Deployment | ✅ |
+| 3.5.8 | Windows-.exe mit eigenem Bootloader und Datei-Infos (Hersteller Rheinwolf), weniger Defender-Fehlalarme | ✅ |
 
 ## Community
 
-[Verhaltenskodex](CODE_OF_CONDUCT.md) · [Mitmachen](CONTRIBUTING.md) · [Sicherheitsrichtlinie](SECURITY.md) · [Barrierefreiheit](ACCESSIBILITY.md) · [Hilfe](SUPPORT.md) · [Wiki](https://github.com/Rheinwolf/steam-idle-automation/wiki/de-Home)
+[Verhaltenskodex](CODE_OF_CONDUCT.md) · [Mitmachen](CONTRIBUTING.md) · [Sicherheitsrichtlinie](SECURITY.md) · [Code-Signatur](CODE_SIGNING.md) · [Barrierefreiheit](ACCESSIBILITY.md) · [Hilfe](SUPPORT.md) · [Wiki](https://github.com/Rheinwolf/steam-idle-automation/wiki/de-Home)
 
 ## Haftungsausschluss
 

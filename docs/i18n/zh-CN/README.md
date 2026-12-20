@@ -218,10 +218,11 @@ Steam Idle Automation 以 **两个独立程序** 提供，你可以分别安装�
 | 3.5.5 | 在时钟旁继续运行（带概览的托盘图标），记住窗口 | ✅ |
 | 3.5.6 | 在设置中说明 Steam 个人资料检查并可重新开始；修正个人资料数字 | ✅ |
 | 3.5.7 | 路线图重新完整，每次发布都成为 GitHub 部署 | ✅ |
+| 3.5.8 | Windows .exe 使用自建引导程序并带文件信息（发布者 Rheinwolf），减少 Defender 误报 | ✅ |
 
 ## 社区
 
-[行为准则](CODE_OF_CONDUCT.md) · [贡献指南](CONTRIBUTING.md) · [安全策略](SECURITY.md) · [无障碍](ACCESSIBILITY.md) · [支持](SUPPORT.md) · [Wiki](https://github.com/Rheinwolf/steam-idle-automation/wiki/zh-CN-Home)
+[行为准则](CODE_OF_CONDUCT.md) · [贡献指南](CONTRIBUTING.md) · [安全策略](SECURITY.md) · [代码签名](CODE_SIGNING.md) · [无障碍](ACCESSIBILITY.md) · [支持](SUPPORT.md) · [Wiki](https://github.com/Rheinwolf/steam-idle-automation/wiki/zh-CN-Home)
 
 ## 免责声明
 
