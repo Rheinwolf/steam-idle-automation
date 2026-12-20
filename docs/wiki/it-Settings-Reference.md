@@ -2,6 +2,8 @@
 
 Tutte le impostazioni sono salvate in `config.json` nella cartella dati e condivise dai due programmi. Il nome in `code` è la chiave nel file.
 
+Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre colonne: Python/Tkinter da circa 2100 px di larghezza della finestra (due da 1300 px), Flutter/Dart da circa 1900 px di larghezza della pagina (due da 1150 px). Le finestre più strette mantengono una colonna.
+
 ## Generale
 | Chiave | Predefinito | Significato |
 |---|---|---|

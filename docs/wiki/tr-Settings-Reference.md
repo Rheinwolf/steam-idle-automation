@@ -2,6 +2,8 @@
 
 Tüm ayarlar veri klasöründeki `config.json` içinde saklanır ve iki program tarafından paylaşılır. `code` içindeki ad dosyadaki anahtardır.
 
+Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösterir: Python/Tkinter yaklaşık 2100 px pencere genişliğinden itibaren (1300 px'ten itibaren iki), Flutter/Dart yaklaşık 1900 px sayfa genişliğinden itibaren (1150 px'ten itibaren iki). Daha dar pencereler tek sütunda kalır.
+
 ## Genel
 | Anahtar | Varsayılan | Anlamı |
 |---|---|---|

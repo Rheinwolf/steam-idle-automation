@@ -2,6 +2,8 @@
 
 All settings are stored in `config.json` in the data folder and are shared by both programs. The name in `code` is the key in the file.
 
+On a wide screen the Settings page shows its groups in up to three columns: Python/Tkinter from about 2100 px window width (two from 1300 px), Flutter/Dart from about 1900 px page width (two from 1150 px). Narrower windows keep one column.
+
 ## General
 | Key | Default | Meaning |
 |---|---|---|

@@ -4,6 +4,13 @@
 
 Beide programma's delen één versienummer en verschijnen in dezelfde release. Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [1.0.6] – 2026-12-20
+
+### Gewijzigd – de instellingenpagina benut de breedte van grote schermen
+- **Tot drie kolommen:** vanaf ongeveer 1900 px paginabreedte (bijv. een 32"-scherm op volledig scherm) staan de instellingenkaarten in drie kolommen, vanaf ongeveer 1150 px in twee, daaronder zoals voorheen in één. Op hoge schermen blijft de pagina nu bovenaan in plaats van in het midden te zweven.
+- **Prijsdoel:** beide keuzemenu's hebben een vaste breedte, zodat een lange optie de kaart niet meer breder maakt dan haar kolom.
+- **Tests:** 2 nieuwe tests (`settings_layout_test.dart`), 206 in totaal.
+
 ## [1.0.5] – 2026-12-19
 
 ### Opgelost – ‘sessie verlopen’ terwijl je ingelogd was
