@@ -9,7 +9,14 @@ Entrambi i programmi condividono lo stesso numero di versione e vengono pubblica
 ### Aggiunto – Tempo rimanente totale per tutte e tre le modalità
 - **Un solo orario di fine per tutto:** Un nuovo riquadro *Totale (tutte le modalità)* nelle viste Tempo di gioco, Obiettivi e Free Packages ti dice quanto manca finché Free Packages non ha preso tutto, tutti gli obiettivi sono sbloccati e ogni gioco ha raggiunto le sue ore obiettivo. Le modalità girano in parallelo, quindi non è la somma dei tre ETA ma il momento in cui finisce la modalità più lenta – il *collo di bottiglia*, indicato accanto alla data.
 - **Calcolato in parallelo:** i giochi presi arrivano alla velocità misurata di Free Packages, un gioco con obiettivi viene prima sbloccato e poi idlato, Obiettivi e Tempo di gioco mantengono i propri limiti e condividono i 32 posti di Steam. Il tuo ritmo quotidiano trasforma il tempo di esecuzione in una data reale. Se non gira nulla, mostra un'anteprima dei passi di Free Packages spuntati. Passaci sopra col mouse per il calcolo passo per passo.
-- **Test:** 12 nuovi test (`total_eta_test.dart`, gli stessi casi del programma Python), 216 in totale.
+- **Test:** 12 nuovi test (`total_eta_test.dart`, gli stessi casi del programma Python), 218 in totale.
+## [3.4.9] – 2026-12-20
+
+### Modificato – la pagina Impostazioni sfrutta la larghezza degli schermi grandi
+- **Fino a tre colonne:** da circa 1900 px di larghezza della pagina (ad es. uno schermo da 32" a schermo intero) le schede delle impostazioni stanno su tre colonne, da circa 1150 px su due, sotto su una come prima. Sugli schermi alti la pagina ora resta in alto invece di fluttuare al centro.
+- **Obiettivo di prezzo:** i due menu a tendina hanno una larghezza fissa, così una voce lunga non allarga più la scheda oltre la sua colonna.
+- **Test:** 2 nuovi test (`settings_layout_test.dart`), 206 in totale.
+
 ## [3.4.8] – 2026-12-19
 
 ### Corretto – «sessione scaduta» anche se eri connesso

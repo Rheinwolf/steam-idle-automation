@@ -9,7 +9,14 @@ Beide programma's delen één versienummer en verschijnen in dezelfde release. E
 ### Toegevoegd – Totale resterende tijd voor alle drie modi
 - **Eén eindtijd voor alles:** Een nieuwe tegel *Totaal (alle modi)* in de weergaven Speeltijd, Prestaties en Free Packages vertelt hoe lang het duurt tot Free Packages alles heeft opgehaald, alle prestaties ontgrendeld zijn en elk spel zijn doeluren heeft bereikt. De modi draaien naast elkaar, dus het is niet de som van de drie ETA's maar het moment waarop de traagste modus klaar is – de *bottleneck*, direct naast de datum vermeld.
 - **Bewust parallel berekend:** opgehaalde spellen komen binnen in het gemeten Free Packages-tempo, een spel met prestaties wordt eerst ontgrendeld en daarna geïdled, Prestaties en Speeltijd houden hun eigen limieten en delen de 32 plaatsen van Steam. Je dagritme maakt van de looptijd een echte datum. Draait er nog niets, dan toont het een voorbeeld van de aangevinkte Free Packages-stappen. Beweeg de muis erover voor de berekening stap voor stap.
-- **Tests:** 12 nieuwe tests (`total_eta_test.dart`, dezelfde gevallen als het Python-programma), 216 in totaal.
+- **Tests:** 12 nieuwe tests (`total_eta_test.dart`, dezelfde gevallen als het Python-programma), 218 in totaal.
+## [3.4.9] – 2026-12-20
+
+### Gewijzigd – de instellingenpagina benut de breedte van grote schermen
+- **Tot drie kolommen:** vanaf ongeveer 1900 px paginabreedte (bijv. een 32"-scherm op volledig scherm) staan de instellingenkaarten in drie kolommen, vanaf ongeveer 1150 px in twee, daaronder zoals voorheen in één. Op hoge schermen blijft de pagina nu bovenaan in plaats van in het midden te zweven.
+- **Prijsdoel:** beide keuzemenu's hebben een vaste breedte, zodat een lange optie de kaart niet meer breder maakt dan haar kolom.
+- **Tests:** 2 nieuwe tests (`settings_layout_test.dart`), 206 in totaal.
+
 ## [3.4.8] – 2026-12-19
 
 ### Opgelost – ‘sessie verlopen’ terwijl je ingelogd was

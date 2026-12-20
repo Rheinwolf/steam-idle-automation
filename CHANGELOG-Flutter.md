@@ -9,7 +9,14 @@ Both programs share one version number and come in the same release. A version t
 ### Added – Total ETA for all three modes
 - **One finish time for everything:** A new *Total (all modes)* tile in the Playtime, Achievements and Free Packages views tells you how long it takes until Free Packages has claimed everything, every achievement is unlocked and every game has reached its target hours. The modes run side by side, so it is not the sum of the three ETAs but the moment the slowest mode is done – the *bottleneck*, named right next to the date.
 - **Parallel on purpose:** claimed games arrive at the measured Free Packages speed, a game with achievements is unlocked first and idled afterwards, Achievements and Playtime keep their own limits and share Steam's 32 places. Your daily rhythm turns the running time into a real date. With nothing running it previews the Free Packages steps you ticked. Hover it for the step-by-step calculation.
-- **Tests:** 12 new tests (`total_eta_test.dart`, the same cases as the Python program), 216 in total.
+- **Tests:** 12 new tests (`total_eta_test.dart`, the same cases as the Python program), 218 in total.
+## [3.4.9] – 2026-12-20
+
+### Changed – the Settings page uses the width of big screens
+- **Up to three columns:** from about 1900 px page width (e.g. a 32" screen in full screen) the settings cards sit in three columns, from about 1150 px in two, below that in one as before. On tall screens the page now stays at the top instead of floating in the middle.
+- **Price target:** both drop-down menus have a fixed width, so a long entry no longer pushes the card wider than its column.
+- **Tests:** 2 new tests (`settings_layout_test.dart`), 206 in total.
+
 ## [3.4.8] – 2026-12-19
 
 ### Fixed – "session expired" although you were logged in

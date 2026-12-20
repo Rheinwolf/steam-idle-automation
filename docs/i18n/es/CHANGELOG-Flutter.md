@@ -9,7 +9,14 @@ Ambos programas comparten un mismo número de versión y se publican juntos. Una
 ### Añadido – Tiempo restante total para los tres modos
 - **Una sola hora de fin para todo:** Un nuevo mosaico *Total (todos los modos)* en las vistas Tiempo de juego, Logros y Free Packages te dice cuánto falta hasta que Free Packages lo haya reclamado todo, todos los logros estén desbloqueados y cada juego haya alcanzado sus horas objetivo. Los modos funcionan a la vez, así que no es la suma de los tres ETA, sino el momento en que termina el modo más lento: el *cuello de botella*, indicado junto a la fecha.
 - **Calculado en paralelo:** los juegos reclamados llegan a la velocidad medida de Free Packages, un juego con logros primero se desbloquea y luego se idlea, Logros y Tiempo de juego mantienen sus propios límites y comparten los 32 puestos de Steam. Tu ritmo diario convierte el tiempo de ejecución en una fecha real. Si no hay nada en marcha, muestra una vista previa de los pasos de Free Packages marcados. Pasa el ratón por encima para ver el cálculo paso a paso.
-- **Pruebas:** 12 pruebas nuevas (`total_eta_test.dart`, los mismos casos que el programa Python), 216 en total.
+- **Pruebas:** 12 pruebas nuevas (`total_eta_test.dart`, los mismos casos que el programa Python), 218 en total.
+## [3.4.9] – 2026-12-20
+
+### Cambiado – la página de Ajustes aprovecha el ancho de las pantallas grandes
+- **Hasta tres columnas:** desde unos 1900 px de ancho de página (p. ej. una pantalla de 32" a pantalla completa) las tarjetas de ajustes se colocan en tres columnas, desde unos 1150 px en dos y por debajo en una, como antes. En pantallas altas la página ahora se queda arriba en lugar de flotar en el centro.
+- **Objetivo de precio:** los dos menús desplegables tienen un ancho fijo, así una entrada larga ya no ensancha la tarjeta más que su columna.
+- **Tests:** 2 tests nuevos (`settings_layout_test.dart`), 206 en total.
+
 ## [3.4.8] – 2026-12-19
 
 ### Corregido – «sesión caducada» aunque habías iniciado sesión

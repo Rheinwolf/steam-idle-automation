@@ -9,7 +9,14 @@ Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. We
 ### Dodano – Łączny pozostały czas dla wszystkich trzech trybów
 - **Jeden czas zakończenia dla wszystkiego:** Nowy pasek *Łączny pozostały czas (wszystkie tryby)* u góry przeglądu mówi, ile potrwa, aż Free Packages odbierze wszystko, wszystkie osiągnięcia zostaną odblokowane, a każda gra osiągnie docelowe godziny. Tryby działają równolegle, więc to nie suma trzech ETA, lecz moment, w którym kończy najwolniejszy tryb – *wąskie gardło*, podane obok daty.
 - **Celowo liczone równolegle:** odebrane gry przychodzą w zmierzonym tempie Free Packages, gra z osiągnięciami jest najpierw odblokowywana, a potem idlowana, Osiągnięcia i Czas gry zachowują własne limity i dzielą 32 miejsca Steama. Twój rytm dnia zamienia czas działania w prawdziwą datę. Gdy nic nie działa, pokazuje podgląd zaznaczonych kroków Free Packages. Najedź myszą, aby zobaczyć obliczenie krok po kroku.
-- **Testy:** 13 nowych testów (`test_total_eta.py`, przypadki wspólne z programem Flutter), łącznie 561.
+- **Testy:** 13 nowych testów (`test_total_eta.py`, przypadki wspólne z programem Flutter), łącznie 564.
+## [3.4.9] – 2026-12-20
+
+### Zmieniono – strona Ustawień wykorzystuje szerokość dużych ekranów
+- **Do trzech kolumn:** w szerokim oknie (od ok. 2100 px, np. ekran 32" na pełnym ekranie) karta Ustawienia pokazuje grupy w trzech kolumnach, od ok. 1300 px w dwóch, poniżej jak dotąd w jednej. Przypisanie grup do kolumn jest stałe, więc nic nie przeskakuje.
+- **Wiersze się zawijają zamiast być ucinane:** rzędy przycisków i pól, które nie mieszczą się w węższej kolumnie, przechodzą do następnej linii, a długie podpowiedzi zawijają się do szerokości kolumny.
+- **Testy:** 3 nowe testy (`test_settings_layout.py`), łącznie 551.
+
 ## [3.4.8] – 2026-12-19
 
 ### Naprawiono – „sesja wygasła”, choć byłeś zalogowany

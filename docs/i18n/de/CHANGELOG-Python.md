@@ -9,7 +9,14 @@ Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Releas
 ### Neu – Gesamt-Restzeit für alle drei Modi
 - **Eine Fertig-Zeit für alles:** Ein neuer Streifen *Gesamt-Restzeit (alle Modi)* oben in der Übersicht sagt dir, wie lange es dauert, bis Free Packages alles geholt hat, alle Achievements freigeschaltet sind und jedes Spiel seine Ziel-Stunden erreicht hat. Die Modi laufen gleichzeitig, deshalb ist das nicht die Summe der drei ETAs, sondern der Moment, in dem der langsamste Modus fertig ist – der *Engpass*, der direkt neben dem Datum steht.
 - **Bewusst parallel gerechnet:** Geholte Spiele kommen im gemessenen Free-Packages-Tempo an, ein Spiel mit Achievements wird erst freigeschaltet und danach geidlet, Achievements und Playtime behalten ihre eigenen Grenzen und teilen sich Steams 32 Plätze. Dein Tagesrhythmus macht aus der Laufzeit ein echtes Datum. Läuft noch nichts, zeigt es eine Vorschau der angehakten Free-Packages-Schritte. Mit der Maus darüber siehst du die Rechnung Schritt für Schritt.
-- **Tests:** 13 neue Tests (`test_total_eta.py`, Testfälle gemeinsam mit dem Flutter-Programm), insgesamt 561.
+- **Tests:** 13 neue Tests (`test_total_eta.py`, Testfälle gemeinsam mit dem Flutter-Programm), insgesamt 564.
+## [3.4.9] – 2026-12-20
+
+### Geändert – Die Einstellungsseite nutzt die Breite großer Bildschirme
+- **Bis zu drei Spalten:** In einem breiten Fenster (ab etwa 2100 px, z. B. ein 32-Zoll-Bildschirm im Vollbild) zeigt der Reiter Einstellungen seine Gruppen in drei Spalten, ab etwa 1300 px in zwei, darunter wie bisher in einer. Welche Gruppe in welcher Spalte steht, ist fest, damit nichts herumspringt.
+- **Zeilen brechen um statt abgeschnitten zu werden:** Reihen aus Knöpfen und Feldern, die nicht mehr in eine schmalere Spalte passen, gehen in der nächsten Zeile weiter, und lange Hinweistexte brechen an der Spaltenbreite um.
+- **Tests:** 3 neue Tests (`test_settings_layout.py`), insgesamt 551.
+
 ## [3.4.8] – 2026-12-19
 
 ### Behoben – „Session abgelaufen“, obwohl du eingeloggt warst

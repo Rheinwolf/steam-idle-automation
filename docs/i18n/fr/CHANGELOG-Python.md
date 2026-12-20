@@ -9,7 +9,14 @@ Les deux programmes partagent un même numéro de version et sont publiés ensem
 ### Ajouté – Temps restant total pour les trois modes
 - **Une seule heure de fin pour tout :** Un nouveau bandeau *Temps restant total (tous les modes)* en haut de la vue d'ensemble indique combien de temps il faut pour que Free Packages ait tout récupéré, que tous les succès soient débloqués et que chaque jeu ait atteint ses heures cibles. Les modes tournent en parallèle : ce n'est donc pas la somme des trois ETA, mais le moment où le mode le plus lent a fini – le *goulot d'étranglement*, indiqué juste à côté de la date.
 - **Calculé en parallèle :** les jeux récupérés arrivent à la vitesse mesurée de Free Packages, un jeu avec succès est d'abord débloqué puis idlé, Succès et Temps de jeu gardent leurs propres limites et se partagent les 32 places de Steam. Ton rythme quotidien transforme le temps de fonctionnement en vraie date. Si rien ne tourne, il montre un aperçu des étapes Free Packages cochées. Survole-le pour voir le calcul étape par étape.
-- **Tests :** 13 nouveaux tests (`test_total_eta.py`, cas partagés avec le programme Flutter), 561 au total.
+- **Tests :** 13 nouveaux tests (`test_total_eta.py`, cas partagés avec le programme Flutter), 564 au total.
+## [3.4.9] – 2026-12-20
+
+### Modifié – la page Paramètres exploite la largeur des grands écrans
+- **Jusqu'à trois colonnes :** dans une fenêtre large (à partir d'environ 2100 px, p. ex. un écran 32" en plein écran), l'onglet Paramètres affiche ses groupes sur trois colonnes, à partir d'environ 1300 px sur deux, en dessous sur une seule comme avant. La colonne de chaque groupe est fixe, rien ne saute d'un endroit à l'autre.
+- **Les lignes passent à la ligne au lieu d'être coupées :** les rangées de boutons et de champs qui ne tiennent plus dans une colonne plus étroite continuent sur la ligne suivante, et les longs textes d'aide s'adaptent à la largeur de la colonne.
+- **Tests :** 3 nouveaux tests (`test_settings_layout.py`), 551 au total.
+
 ## [3.4.8] – 2026-12-19
 
 ### Corrigé – « session expirée » alors que tu étais connecté

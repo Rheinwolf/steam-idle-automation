@@ -9,7 +9,14 @@ Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. We
 ### Dodano – Łączny pozostały czas dla wszystkich trzech trybów
 - **Jeden czas zakończenia dla wszystkiego:** Nowy kafelek *Łącznie (wszystkie tryby)* w widokach Czas gry, Osiągnięcia i Free Packages mówi, ile potrwa, aż Free Packages odbierze wszystko, wszystkie osiągnięcia zostaną odblokowane, a każda gra osiągnie docelowe godziny. Tryby działają równolegle, więc to nie suma trzech ETA, lecz moment, w którym kończy najwolniejszy tryb – *wąskie gardło*, podane obok daty.
 - **Celowo liczone równolegle:** odebrane gry przychodzą w zmierzonym tempie Free Packages, gra z osiągnięciami jest najpierw odblokowywana, a potem idlowana, Osiągnięcia i Czas gry zachowują własne limity i dzielą 32 miejsca Steama. Twój rytm dnia zamienia czas działania w prawdziwą datę. Gdy nic nie działa, pokazuje podgląd zaznaczonych kroków Free Packages. Najedź myszą, aby zobaczyć obliczenie krok po kroku.
-- **Testy:** 12 nowych testów (`total_eta_test.dart`, te same przypadki co w programie Python), łącznie 216.
+- **Testy:** 12 nowych testów (`total_eta_test.dart`, te same przypadki co w programie Python), łącznie 218.
+## [3.4.9] – 2026-12-20
+
+### Zmieniono – strona Ustawień wykorzystuje szerokość dużych ekranów
+- **Do trzech kolumn:** od ok. 1900 px szerokości strony (np. ekran 32" na pełnym ekranie) karty ustawień układają się w trzech kolumnach, od ok. 1150 px w dwóch, poniżej jak dotąd w jednej. Na wysokich ekranach strona zostaje teraz na górze zamiast unosić się pośrodku.
+- **Cel cenowy:** oba menu rozwijane mają stałą szerokość, więc długa pozycja nie poszerza już karty ponad jej kolumnę.
+- **Testy:** 2 nowe testy (`settings_layout_test.dart`), łącznie 206.
+
 ## [3.4.8] – 2026-12-19
 
 ### Naprawiono – „sesja wygasła”, choć byłeś zalogowany

@@ -9,7 +9,14 @@ Ambos programas comparten un mismo número de versión y se publican juntos. Una
 ### Añadido – Tiempo restante total para los tres modos
 - **Una sola hora de fin para todo:** Una nueva franja *Tiempo restante total (todos los modos)* arriba en el resumen te dice cuánto falta hasta que Free Packages lo haya reclamado todo, todos los logros estén desbloqueados y cada juego haya alcanzado sus horas objetivo. Los modos funcionan a la vez, así que no es la suma de los tres ETA, sino el momento en que termina el modo más lento: el *cuello de botella*, indicado junto a la fecha.
 - **Calculado en paralelo:** los juegos reclamados llegan a la velocidad medida de Free Packages, un juego con logros primero se desbloquea y luego se idlea, Logros y Tiempo de juego mantienen sus propios límites y comparten los 32 puestos de Steam. Tu ritmo diario convierte el tiempo de ejecución en una fecha real. Si no hay nada en marcha, muestra una vista previa de los pasos de Free Packages marcados. Pasa el ratón por encima para ver el cálculo paso a paso.
-- **Pruebas:** 13 pruebas nuevas (`test_total_eta.py`, casos compartidos con el programa Flutter), 561 en total.
+- **Pruebas:** 13 pruebas nuevas (`test_total_eta.py`, casos compartidos con el programa Flutter), 564 en total.
+## [3.4.9] – 2026-12-20
+
+### Cambiado – la página de Ajustes aprovecha el ancho de las pantallas grandes
+- **Hasta tres columnas:** en una ventana ancha (desde unos 2100 px, p. ej. una pantalla de 32" a pantalla completa) la pestaña Ajustes muestra sus grupos en tres columnas, desde unos 1300 px en dos y por debajo en una, como antes. La columna de cada grupo es fija, así nada salta de sitio.
+- **Las filas se parten en vez de cortarse:** las filas de botones y campos que ya no caben en una columna más estrecha continúan en la línea siguiente, y los textos de ayuda largos se ajustan al ancho de la columna.
+- **Tests:** 3 tests nuevos (`test_settings_layout.py`), 551 en total.
+
 ## [3.4.8] – 2026-12-19
 
 ### Corregido – «sesión caducada» aunque habías iniciado sesión

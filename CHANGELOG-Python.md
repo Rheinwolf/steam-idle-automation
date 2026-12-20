@@ -9,7 +9,14 @@ Both programs share one version number and come in the same release. A version t
 ### Added – Total ETA for all three modes
 - **One finish time for everything:** A new *Total ETA (all modes)* strip at the top of the Overview tells you how long it takes until Free Packages has claimed everything, every achievement is unlocked and every game has reached its target hours. The modes run side by side, so it is not the sum of the three ETAs but the moment the slowest mode is done – the *bottleneck*, named right next to the date.
 - **Parallel on purpose:** claimed games arrive at the measured Free Packages speed, a game with achievements is unlocked first and idled afterwards, Achievements and Playtime keep their own limits and share Steam's 32 places. Your daily rhythm turns the running time into a real date. With nothing running it previews the Free Packages steps you ticked. Hover it for the step-by-step calculation.
-- **Tests:** 13 new tests (`test_total_eta.py`, cases shared with the Flutter program), 561 in total.
+- **Tests:** 13 new tests (`test_total_eta.py`, cases shared with the Flutter program), 564 in total.
+## [3.4.9] – 2026-12-20
+
+### Changed – the Settings page uses the width of big screens
+- **Up to three columns:** in a wide window (from about 2100 px, e.g. a 32" screen in full screen) the Settings tab shows its groups in three columns, from about 1300 px in two, below that in one as before. Which group sits in which column is fixed, so nothing jumps around.
+- **Rows wrap instead of being cut off:** rows of buttons and fields that no longer fit into a narrower column continue on the next line, and long hint texts wrap to the column width.
+- **Tests:** 3 new tests (`test_settings_layout.py`), 551 in total.
+
 ## [3.4.8] – 2026-12-19
 
 ### Fixed – "session expired" although you were logged in

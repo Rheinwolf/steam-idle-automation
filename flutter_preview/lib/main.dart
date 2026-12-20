@@ -36,6 +36,7 @@ import 'core/autostart.dart';
 import 'core/storage.dart';
 import 'core/store_userdata.dart';
 import 'core/scheduler.dart';
+import 'core/settings_layout.dart';
 import 'core/steam_library.dart';
 import 'core/steam_login.dart';
 import 'core/steamworks_finder.dart';
@@ -1303,29 +1304,39 @@ class _PreviewShellState extends State<PreviewShell>
             runSpacing: 8,
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
-              DropdownButton<String>(
-                key: const ValueKey('price_target_mode'),
-                value: _ptTargetMode,
-                style: style,
-                dropdownColor: p.card,
-                items: [for (final e in modeLabels.entries) DropdownMenuItem(value: e.key, child: Text(e.value))],
-                onChanged: (v) {
-                  if (v == null) return;
-                  setState(() => _ptTargetMode = v);
-                  _savePriceSettings();
-                },
+              // Narrower settings columns (v3.4.9): the longest label must not push the card wider.
+              SizedBox(
+                width: 300,
+                child: DropdownButton<String>(
+                  isExpanded: true,
+                  key: const ValueKey('price_target_mode'),
+                  value: _ptTargetMode,
+                  style: style,
+                  dropdownColor: p.card,
+                  items: [for (final e in modeLabels.entries) DropdownMenuItem(value: e.key, child: Text(e.value, overflow: TextOverflow.ellipsis))],
+                  onChanged: (v) {
+                    if (v == null) return;
+                    setState(() => _ptTargetMode = v);
+                    _savePriceSettings();
+                  },
+                ),
               ),
-              DropdownButton<String>(
-                key: const ValueKey('price_source'),
-                value: _ptPriceSource,
-                style: style,
-                dropdownColor: p.card,
-                items: [for (final e in sourceLabels.entries) DropdownMenuItem(value: e.key, child: Text(e.value))],
-                onChanged: (v) {
-                  if (v == null) return;
-                  setState(() => _ptPriceSource = v);
-                  _savePriceSettings();
-                },
+              // Narrower settings columns (v3.4.9): the longest label must not push the card wider.
+              SizedBox(
+                width: 300,
+                child: DropdownButton<String>(
+                  isExpanded: true,
+                  key: const ValueKey('price_source'),
+                  value: _ptPriceSource,
+                  style: style,
+                  dropdownColor: p.card,
+                  items: [for (final e in sourceLabels.entries) DropdownMenuItem(value: e.key, child: Text(e.value, overflow: TextOverflow.ellipsis))],
+                  onChanged: (v) {
+                    if (v == null) return;
+                    setState(() => _ptPriceSource = v);
+                    _savePriceSettings();
+                  },
+                ),
               ),
               field(const ValueKey('price_goal'), _priceGoalCtrl, tr('Ziel (€ pro Stunde)')),
               field(const ValueKey('price_max_hours'), _priceMaxCtrl, tr('Obergrenze (Stunden, 0 = keine)'), width: 190),
@@ -7827,6 +7838,31 @@ class _PreviewShellState extends State<PreviewShell>
     await _loadRealSteamLibrary();
   }
 
+  /// Puts the settings cards side by side. The cards come in their one-column order
+  /// (remote, themes, cache, account, library, playtime, free packages, log); which card
+  /// goes into which column is fixed in [kSettingsColumns], so nothing jumps around when a
+  /// card opens or closes.
+  Widget _settingsMasonry(List<Widget> cards) {
+    return LayoutBuilder(builder: (context, constraints) {
+      final n = settingsColumnsFor(constraints.maxWidth);
+      if (n == 1) {
+        return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: cards);
+      }
+      final plan = kSettingsColumns[n]!;
+      final columns = <Widget>[];
+      for (var i = 0; i < plan.length; i++) {
+        if (i > 0) columns.add(const SizedBox(width: 14));
+        columns.add(Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [for (final idx in plan[i]) if (idx < cards.length) cards[idx]],
+          ),
+        ));
+      }
+      return Row(crossAxisAlignment: CrossAxisAlignment.start, children: columns);
+    });
+  }
+
   Widget _settingsCard(AppPalette p, String title, List<Widget> children) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 14),
@@ -7874,12 +7910,15 @@ class _PreviewShellState extends State<PreviewShell>
               color: value ? p.accent : p.muted,
             ),
             const SizedBox(width: 6),
-            Text(
-              label,
-              style: TextStyle(
-                color: value ? p.text : p.muted,
-                fontSize: 12,
-                fontWeight: value ? FontWeight.w700 : FontWeight.w500,
+            // Flexible: in a narrow settings column (v3.4.9) a long label wraps instead of overflowing.
+            Flexible(
+              child: Text(
+                label,
+                style: TextStyle(
+                  color: value ? p.text : p.muted,
+                  fontSize: 12,
+                  fontWeight: value ? FontWeight.w700 : FontWeight.w500,
+                ),
               ),
             ),
           ],
@@ -8426,7 +8465,11 @@ class _PreviewShellState extends State<PreviewShell>
         : (totalSlots == 32 ? p.warning : p.success);
     final dataDir = _dataDir;
 
-    return SingleChildScrollView(
+    // Align keeps the page at the top: the tab switcher centres children that are shorter
+    // than the window, which left a gap above the page on tall screens with 3 columns.
+    return Align(
+      alignment: Alignment.topCenter,
+      child: SingleChildScrollView(
       padding: const EdgeInsets.all(18),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -8453,6 +8496,8 @@ class _PreviewShellState extends State<PreviewShell>
           ),
           const SizedBox(height: 12),
 
+          // v3.4.8: 1, 2 or 3 columns depending on the window width (see settingsColumnsFor).
+          _settingsMasonry([
           // Phone remote first: it is what people look for when they come here for it.
           _remoteSettingsCard(p),
 
@@ -9247,7 +9292,9 @@ class _PreviewShellState extends State<PreviewShell>
               style: TextStyle(color: p.muted, fontSize: 11.5),
             ),
           ]),
+          ]),
         ],
+      ),
       ),
     );
   }

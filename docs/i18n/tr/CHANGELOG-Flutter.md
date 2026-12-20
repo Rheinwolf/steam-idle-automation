@@ -9,7 +9,14 @@
 ### Eklendi – Üç mod için toplam kalan süre
 - **Her şey için tek bir bitiş zamanı:** Oynama süresi, Başarımlar ve Free Packages görünümlerinde yeni bir *Toplam (tüm modlar)* kutucuğu, Free Packages her şeyi alana, tüm başarımlar açılana ve her oyun hedef saatine ulaşana kadar ne kadar süre kaldığını gösterir. Modlar yan yana çalışır; bu yüzden üç ETA'nın toplamı değil, en yavaş modun bittiği andır – tarihin hemen yanında yazan *darboğaz*.
 - **Bilerek paralel hesaplanır:** alınan oyunlar ölçülen Free Packages hızında gelir, başarımı olan bir oyun önce açılır, sonra idle edilir, Başarımlar ve Oynama süresi kendi sınırlarını korur ve Steam'in 32 yerini paylaşır. Günlük ritmin çalışma süresini gerçek bir tarihe çevirir. Hiçbir şey çalışmıyorsa işaretli Free Packages adımlarının önizlemesini gösterir. Adım adım hesap için fareyle üzerine gel.
-- **Testler:** 12 yeni test (`total_eta_test.dart`, Python programıyla aynı durumlar), toplam 216.
+- **Testler:** 12 yeni test (`total_eta_test.dart`, Python programıyla aynı durumlar), toplam 218.
+## [3.4.9] – 2026-12-20
+
+### Değiştirildi – Ayarlar sayfası büyük ekranların genişliğini kullanıyor
+- **Üç sütuna kadar:** yaklaşık 1900 px sayfa genişliğinden itibaren (örn. tam ekran 32" bir monitör) ayar kartları üç sütunda, yaklaşık 1150 px'ten itibaren iki sütunda, altında ise eskisi gibi tek sütunda durur. Yüksek ekranlarda sayfa artık ortada yüzmek yerine üstte kalır.
+- **Fiyat hedefi:** iki açılır menünün de sabit bir genişliği var, böylece uzun bir seçenek kartı artık sütunundan daha geniş yapmıyor.
+- **Testler:** 2 yeni test (`settings_layout_test.dart`), toplam 206.
+
 ## [3.4.8] – 2026-12-19
 
 ### Düzeltildi – giriş yapmış olmana rağmen “oturum süresi doldu”

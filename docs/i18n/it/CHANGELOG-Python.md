@@ -9,7 +9,14 @@ Entrambi i programmi condividono lo stesso numero di versione e vengono pubblica
 ### Aggiunto – Tempo rimanente totale per tutte e tre le modalità
 - **Un solo orario di fine per tutto:** Una nuova striscia *Tempo rimanente totale (tutte le modalità)* in cima alla panoramica ti dice quanto manca finché Free Packages non ha preso tutto, tutti gli obiettivi sono sbloccati e ogni gioco ha raggiunto le sue ore obiettivo. Le modalità girano in parallelo, quindi non è la somma dei tre ETA ma il momento in cui finisce la modalità più lenta – il *collo di bottiglia*, indicato accanto alla data.
 - **Calcolato in parallelo:** i giochi presi arrivano alla velocità misurata di Free Packages, un gioco con obiettivi viene prima sbloccato e poi idlato, Obiettivi e Tempo di gioco mantengono i propri limiti e condividono i 32 posti di Steam. Il tuo ritmo quotidiano trasforma il tempo di esecuzione in una data reale. Se non gira nulla, mostra un'anteprima dei passi di Free Packages spuntati. Passaci sopra col mouse per il calcolo passo per passo.
-- **Test:** 13 nuovi test (`test_total_eta.py`, casi condivisi con il programma Flutter), 561 in totale.
+- **Test:** 13 nuovi test (`test_total_eta.py`, casi condivisi con il programma Flutter), 564 in totale.
+## [3.4.9] – 2026-12-20
+
+### Modificato – la pagina Impostazioni sfrutta la larghezza degli schermi grandi
+- **Fino a tre colonne:** in una finestra larga (da circa 2100 px, ad es. uno schermo da 32" a schermo intero) la scheda Impostazioni mostra i gruppi su tre colonne, da circa 1300 px su due, sotto su una come prima. La colonna di ogni gruppo è fissa, così nulla salta da una parte all'altra.
+- **Le righe vanno a capo invece di essere tagliate:** le file di pulsanti e campi che non entrano più in una colonna più stretta continuano sulla riga successiva, e i testi di aiuto lunghi si adattano alla larghezza della colonna.
+- **Test:** 3 nuovi test (`test_settings_layout.py`), 551 in totale.
+
 ## [3.4.8] – 2026-12-19
 
 ### Corretto – «sessione scaduta» anche se eri connesso

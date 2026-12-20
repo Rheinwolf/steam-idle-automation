@@ -2,6 +2,8 @@
 
 Alle instellingen staan in `config.json` in de gegevensmap en gelden voor beide programma's. De naam in `code` is de sleutel in het bestand.
 
+Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie kolommen: Python/Tkinter vanaf ongeveer 2100 px vensterbreedte (twee vanaf 1300 px), Flutter/Dart vanaf ongeveer 1900 px paginabreedte (twee vanaf 1150 px). Smallere vensters houden één kolom.
+
 ## Algemeen
 | Sleutel | Standaard | Betekenis |
 |---|---|---|

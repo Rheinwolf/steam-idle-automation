@@ -2,6 +2,8 @@
 
 Wszystkie ustawienia są zapisane w `config.json` w folderze danych i wspólne dla obu programów. Nazwa w `code` to klucz w pliku.
 
+Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumnach: Python/Tkinter od ok. 2100 px szerokości okna (dwie od 1300 px), Flutter/Dart od ok. 1900 px szerokości strony (dwie od 1150 px). Węższe okna zachowują jedną kolumnę.
+
 ## Ogólne
 | Klucz | Domyślnie | Znaczenie |
 |---|---|---|
