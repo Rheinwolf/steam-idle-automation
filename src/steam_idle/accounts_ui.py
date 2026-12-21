@@ -62,7 +62,7 @@ class AccountsMixin:
         cols = ("name", "login", "id", "last", "state")
         tree = ttk.Treeview(grp, columns=cols, show="headings", height=3, selectmode="browse")
         for col, key, width in (("name", "acc_col_name", 130), ("login", "acc_col_login", 110),
-                                ("id", "steam_id", 140), ("last", "acc_col_last", 120), ("state", "acc_col_state", 170)):
+                                ("id", "steam_id", 165), ("last", "acc_col_last", 150), ("state", "acc_col_state", 170)):
             tree.heading(col, text=t(key), anchor="w")
             tree.column(col, width=width, minwidth=60, anchor="w", stretch=col in ("name", "state"))
         tree.grid(row=1, column=0, sticky="we")

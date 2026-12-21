@@ -7,6 +7,7 @@ import tempfile
 import time
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
 from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
@@ -275,6 +276,16 @@ class ProfileTests(Base):
         self.store.swap(A, B)
         self.assertEqual((profile / "cookie").read_text(), "b")
 
+    def test_other_accounts_move_with_the_data_folder(self):
+        self.store.swap(A, B)
+        (self.store.folder(A) / acc.LOGIN_PROFILE).mkdir()
+        target = self.data.parent / "new"
+        cfg.migrate_data_files(target, [self.data])
+        moved = acc.ProfileStore(target)
+        self.assertEqual((moved.active(), moved.known(A)), (B, True))
+        moved.swap(B, A)
+        self.assertEqual(safe_store.read_json(target / "done.json", default=None), [1, 2])
+
     def test_every_part_key_is_a_setting(self):
         names = set(Settings.__dataclass_fields__)
         for keys in (acc.LOGIN_KEYS, *acc.PART_KEYS.values()):
@@ -368,6 +379,25 @@ class SwitchTests(Base):
         self.assertEqual((len(kept), last.name in kept, "my notes" in kept), (3, True, True))
         acc.save_backup(folder, self.users, login, keep=0, now=1800000000)
         self.assertEqual(len(list(folder.iterdir())), 4)
+
+
+class SharedTests(unittest.TestCase):
+    """tests/fixtures/shared/account_switch.json: both apps change the same bytes and share the same keys."""
+
+    def test_same_rules_in_both_apps(self):
+        data = json.loads((Path(__file__).parent / "fixtures" / "shared" / "account_switch.json").read_text("utf-8"))
+        for case in data["select"]:
+            with self.subTest(case["name"]):
+                self.assertEqual(acc.select_account(case["text"], case["steam_id"], case["go_online"]), case["result"])
+        self.assertEqual([[a.steam_id, a.login, a.persona, a.saved, a.most_recent, a.timestamp]
+                          for a in acc.parse_accounts(data["select"][0]["text"])], data["accounts"])
+        self.assertEqual({p: list(k) for p, k in acc.PART_KEYS.items()}, data["part_keys"])
+        self.assertEqual({p: list(k) for p, k in acc.PART_FILES.items()}, data["part_files"])
+        self.assertEqual(list(acc.LOGIN_KEYS), data["login_keys"])
+        self.assertEqual({k: list(v) for k, v in acc.LIMITS.items()}, data["limits"])
+        self.assertEqual(acc.options_from(Settings()), data["defaults"])
+        for case in data["options"]:
+            self.assertEqual(acc.options_from(SimpleNamespace(**case["raw"])), case["clean"])
 
 
 class ServerTests(Base):

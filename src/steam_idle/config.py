@@ -203,9 +203,22 @@ def migrate_data_files(target_dir: Path, sources: Iterable[Path], overwrite: boo
                     found_any = True
                 except OSError:
                     pass
+        _copy_accounts(src / "accounts", target_dir / "accounts", overwrite)
         if found_any:
             break
     return copied
+
+
+def _copy_accounts(source: Path, target: Path, overwrite: bool) -> None:
+    """v4.0.2: the lists of the other Steam accounts (not the Mini-Browser logins, like above)."""
+    try:
+        for src_file in [*source.glob("*.json"), *source.glob("*/*.json")]:
+            dst_file = target / src_file.relative_to(source)
+            if overwrite or not dst_file.is_file():
+                dst_file.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(src_file, dst_file)
+    except OSError:
+        pass
 
 
 DATA_DIR = resolve_data_dir()
