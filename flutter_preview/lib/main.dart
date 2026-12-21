@@ -38,6 +38,7 @@ import 'core/live_target.dart';
 import 'core/refund_guard.dart';
 import 'core/collections_tidy.dart';
 import 'core/ludusavi.dart';
+import 'core/save_editor.dart';
 import 'core/savegames.dart';
 import 'core/stats_dashboard.dart';
 import 'core/autostart.dart';
@@ -64,7 +65,7 @@ import 'core/ach_potential.dart';
 import 'core/catalog.dart';
 
 /// The one place for the app version (window, sidebar, debug log).
-const String kAppVersion = '3.8.3';
+const String kAppVersion = '3.8.4';
 
 void main(List<String> args) {
   Autostart.launchArgs = args;
@@ -353,6 +354,7 @@ class _PreviewShellState extends State<PreviewShell>
   String _saveDir = '';
   int _saveKeep = Savegames.defaultKeep;
   LudOptions _ludOpts = LudOptions(); // v3.8.2: Ludusavi savegame places
+  SedOptions _sedOpts = SedOptions(); // v3.8.4: savegame editor
   LudManifest? _ludManifest;
   bool _ludBusy = false;
   List<String> _collRules = const ['tag', 'playtime'];
@@ -4800,12 +4802,23 @@ class _PreviewShellState extends State<PreviewShell>
                             subtitle: Text(
                                 '${{'cloud': tr('Steam Cloud'), 'ludusavi': 'Ludusavi', 'both': tr('Cloud + Ludusavi')}[s.source]} · ${s.files} ${tr('Dateien')} · ${StorageScan.humanSize(s.size)} · ${tr('Letzte Änderung')}: ${_saveWhen(s.modified)}',
                                 style: cell(p.muted)),
-                            secondary: IconButton(
-                              key: ValueKey('save_places_$i'),
-                              tooltip: tr('Orte anzeigen'),
-                              icon: Icon(Icons.folder_open, size: 18, color: p.muted),
-                              onPressed: () => unawaited(_showSavePlaces(s)),
-                            ),
+                            secondary: Row(mainAxisSize: MainAxisSize.min, children: [
+                              IconButton(
+                                key: ValueKey('save_edit_$i'),
+                                tooltip: tr('✏ Spielstand bearbeiten…'),
+                                icon: Icon(Icons.edit_note, size: 20, color: p.accent),
+                                onPressed: () async {
+                                  await applyOptions();
+                                  await _openSaveEditor(s);
+                                },
+                              ),
+                              IconButton(
+                                key: ValueKey('save_places_$i'),
+                                tooltip: tr('Orte anzeigen'),
+                                icon: Icon(Icons.folder_open, size: 18, color: p.muted),
+                                onPressed: () => unawaited(_showSavePlaces(s)),
+                              ),
+                            ]),
                           );
                         })
                     : ListView.builder(
@@ -4873,6 +4886,607 @@ class _PreviewShellState extends State<PreviewShell>
     ludRootsCtrl.dispose();
     ludUrlCtrl.dispose();
     ludFileCtrl.dispose();
+  }
+
+  // -- Savegame editor (v3.8.4) --------------------------------------------------
+
+  String get _saveEditorRoot => '$_saveDirPath${Platform.pathSeparator}editor';
+
+  Future<String?> _sedAsk(String title, String label, String initial, {bool multi = false, String? hint}) async {
+    final p = AppPalette.of(widget.preset);
+    final ctrl = TextEditingController(text: initial);
+    final res = await showDialog<String>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        backgroundColor: p.surface,
+        title: Text(title, style: TextStyle(color: p.text)),
+        content: SizedBox(
+          width: 620,
+          child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(label, style: TextStyle(color: p.muted, fontSize: 12)),
+            const SizedBox(height: 6),
+            TextField(
+              key: const ValueKey('sed_value'),
+              controller: ctrl,
+              autofocus: true,
+              maxLines: multi ? 8 : 1,
+              style: TextStyle(color: p.text, fontSize: 13),
+              onSubmitted: multi ? null : (v) => Navigator.of(ctx).pop(v),
+            ),
+            if (hint != null) ...[
+              const SizedBox(height: 6),
+              Text(hint, style: TextStyle(color: p.muted, fontSize: 11.5)),
+            ],
+          ]),
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.of(ctx).pop(), child: Text(tr('Abbrechen'))),
+          ElevatedButton(
+              key: const ValueKey('sed_value_ok'),
+              onPressed: () => Navigator.of(ctx).pop(ctrl.text),
+              child: const Text('OK')),
+        ],
+      ),
+    );
+    ctrl.dispose();
+    return res;
+  }
+
+  Future<void> _openSaveEditor(SaveSet? save, {String? file}) async {
+    final p = AppPalette.of(widget.preset);
+    final appid = save?.appid ?? 0;
+    final title = save?.name ?? (file ?? '').split(RegExp(r'[\\/]')).last;
+    var o = _sedOpts.copy();
+    final keepCtrl = TextEditingController(text: '${o.backupKeep}');
+    final maxMbCtrl = TextEditingController(text: '${o.maxMb}');
+    final rowsCtrl = TextEditingController(text: '${o.sqliteRows}');
+    final widthCtrl = TextEditingController(text: '${o.hexWidth}');
+    final mapCtrl = TextEditingController(text: o.formatMap);
+    final queryCtrl = TextEditingController();
+    final replCtrl = TextEditingController();
+    final otherCtrl = TextEditingController(text: file ?? '');
+    var files = <SedFile>[];
+    final regKeys = <String>[];
+    SedDocument? doc;
+    var shown = <SedEntry>[];
+    List<(int, String, Uint8List)>? hits;
+    var hexType = 'auto';
+    var status = '';
+    var started = false;
+    var fullDone = false;
+    const showMax = 20000;
+
+    SedOptions read() {
+      final cfg = o.toConfig()
+        ..['save_editor_backup_keep'] = keepCtrl.text
+        ..['save_editor_max_mb'] = maxMbCtrl.text
+        ..['save_editor_sqlite_rows'] = rowsCtrl.text
+        ..['save_editor_hex_width'] = widthCtrl.text
+        ..['save_editor_format_map'] = mapCtrl.text;
+      return SedOptions.fromConfig(cfg);
+    }
+
+    Future<void> apply() async {
+      o = read();
+      _sedOpts = o.copy();
+      await ConfigStore.savePatch(o.toConfig());
+    }
+
+    String fmtName(String f) => {
+          'json': 'JSON',
+          'ini': 'INI/CFG',
+          'xml': 'XML',
+          'plist': tr('Property-List'),
+          'sqlite': tr('SQLite-Datenbank'),
+          'registry': 'Registry',
+          'text': tr('Text'),
+          'hex': tr('Hex-Ansicht (rohe Bytes)'),
+        }[f] ??
+        f;
+
+    await showDialog<void>(
+      context: context,
+      builder: (ctx) => StatefulBuilder(builder: (ctx, setD) {
+        void refresh() {
+          final d = doc;
+          if (d == null) {
+            shown = [];
+            return;
+          }
+          if (hits != null) return;
+          var entries = d.entries();
+          if (queryCtrl.text.isNotEmpty && d.fmt != 'hex') {
+            try {
+              entries = [for (final (e, _) in SaveEditor.search(entries, queryCtrl.text, o)) e];
+            } on SedError catch (e) {
+              status = tr('Suche nicht möglich: {0}', ['$e']);
+              return;
+            }
+          }
+          shown = entries.length > showMax ? entries.sublist(0, showMax) : entries;
+          status = tr('{0} Werte.', ['${entries.length}']) +
+              (entries.length > showMax ? ' ${tr('Es werden die ersten {0} gezeigt – mit Suchen eingrenzen.', ['$showMax'])}' : '');
+        }
+
+        Future<void> loadFiles() async {
+          await apply();
+          final places = <(String, String, String)>[
+            for (final l in save?.locations ?? const <LudLocation>[]) (l.portable.isNotEmpty ? l.portable : l.path, l.path, l.kind),
+          ];
+          final list = save == null ? <SedFile>[] : SaveEditor.listFiles(cloud: save.path, places: places, options: o);
+          final other = otherCtrl.text.trim();
+          if (other.isNotEmpty && File(other).existsSync()) {
+            final st = File(other).statSync();
+            list.add(SedFile(other, tr('Andere Datei'), other, st.size, st.modified, SaveEditor.guessFormat(other, o)));
+          }
+          regKeys
+            ..clear()
+            ..addAll([if (o.registry && Platform.isWindows) for (final r in save?.registry ?? const <LudRegistryKey>[]) r.key]);
+          setD(() {
+            files = list;
+            status = list.isEmpty && regKeys.isEmpty
+                ? tr('Für dieses Spiel wurden keine Spielstand-Dateien gefunden. „Andere Datei öffnen…“ bearbeitet jede beliebige Datei.')
+                : tr('{0} Dateien gefunden.', ['${list.length}']);
+          });
+        }
+
+        Future<bool> discardOk() async {
+          final d = doc;
+          if (d == null || !d.dirty) return true;
+          return _confirm(
+              title: tr('Savegame-Editor – {0}', [title]),
+              message: tr('{0} Änderungen sind noch nicht gespeichert. Verwerfen?', ['${d.changes.length}']),
+              danger: true);
+        }
+
+        Future<void> openItem(String kind, String target, [String fmt = '']) async {
+          if (!await discardOk()) return;
+          await apply();
+          try {
+            final d = kind == 'registry' ? SaveEditor.openRegistry(target, o) : SaveEditor.openFile(target, o, fmt);
+            setD(() {
+              doc = d;
+              hits = null;
+              refresh();
+            });
+          } catch (e) {
+            setD(() => status = tr('Die Datei ließ sich nicht öffnen:\n{0}', ['$e']));
+          }
+        }
+
+        Future<void> editEntry(SedEntry e) async {
+          final d = doc;
+          if (d == null) return;
+          if (d.readonly || !e.editable) {
+            setD(() => status = tr('Dieser Wert lässt sich hier nicht ändern.'));
+            return;
+          }
+          final b64 = e.kind == 'str' ? SaveEditor.b64View(e.text()) : null;
+          final multi = (e.kind == 'str' || e.kind == 'bytes') && (e.text().length > 60 || e.text().contains('\n'));
+          final v = await _sedAsk(tr('Wert ändern'), '${e.path} (${e.kind})\n${tr('Jetzt: {0}', [e.text()])}', e.text(),
+              multi: multi, hint: b64 == null ? null : tr('Sieht nach Base64 aus, entschlüsselt: {0}', [b64]));
+          if (v == null) return;
+          try {
+            String? kind;
+            if (!o.keepTypes && v.trim().isNotEmpty) {
+              final (_, k) = SaveEditor.parseValue(v, e.kind, keepTypes: false);
+              if (k != e.kind) kind = k;
+            }
+            d.set(e, v, kind);
+          } on SedError catch (err) {
+            setD(() => status = tr('Geht nicht: {0}', ['$err']));
+            return;
+          }
+          setD(refresh);
+        }
+
+        Future<void> editHit((int, String, Uint8List) h) async {
+          final d = doc;
+          if (d is! HexDoc) return;
+          final off = h.$1.toRadixString(16).toUpperCase().padLeft(8, '0');
+          final isText = ['utf8', 'utf16', 'hex'].contains(h.$2);
+          final v = await _sedAsk(
+              tr('Wert ändern'),
+              isText ? tr('Neuer Text bei {0} (gleiche Länge):', [off]) : tr('Neuer Wert bei {0} ({1}):', [off, h.$2]),
+              '');
+          if (v == null) return;
+          try {
+            if (isText) {
+              final enc = {for (final (l, b) in SaveEditor.encodeNeedle(v, h.$2, o.endian)) l: b}[h.$2]!;
+              if (enc.length != h.$3.length) {
+                setD(() => status = tr('Der neue Text muss genau {0} Bytes haben.', ['${h.$3.length}']));
+                return;
+              }
+              d.patch(h.$1, enc);
+            } else {
+              SaveEditor.hexReplace(d, h.$1, h.$2, v);
+            }
+          } catch (err) {
+            setD(() => status = tr('Geht nicht: {0}', ['$err']));
+            return;
+          }
+          setD(() => status = tr('Bei {0} geändert – Speichern drücken, um es zu schreiben.', [off]));
+        }
+
+        Future<void> doSearch() async {
+          final d = doc;
+          if (d == null) return;
+          await apply();
+          setD(() {
+            if (d is HexDoc && queryCtrl.text.trim().isNotEmpty) {
+              try {
+                hits = SaveEditor.hexSearch(d, queryCtrl.text, hexType);
+                status = tr('{0} Stellen gefunden – eine doppelt anklicken, um sie zu ändern.', ['${hits!.length}']);
+              } catch (e) {
+                status = tr('Suche nicht möglich: {0}', ['$e']);
+              }
+              return;
+            }
+            hits = null;
+            refresh();
+          });
+        }
+
+        Future<void> replaceAll() async {
+          final d = doc;
+          if (d == null || d.fmt == 'hex' || queryCtrl.text.isEmpty) return;
+          await apply();
+          final (n, errors) = SaveEditor.replaceAll(d, queryCtrl.text, replCtrl.text, o);
+          setD(() {
+            refresh();
+            status = tr('{0} Werte ersetzt (noch nicht gespeichert).', ['$n']) +
+                (errors.isEmpty ? '' : ' ${tr('Übersprungen: {0}', [errors.take(5).join('; ')])}');
+          });
+        }
+
+        Future<void> doSave() async {
+          final d = doc;
+          if (d == null || !d.dirty) {
+            setD(() => status = tr('Noch nichts geändert.'));
+            return;
+          }
+          await apply();
+          if (o.confirm &&
+              !await _confirm(
+                  title: tr('Savegame-Editor – {0}', [title]),
+                  message: tr('{0} Änderungen schreiben?\n\n{1}', ['${d.changes.length}', SaveEditor.describeChanges(d, 25)]),
+                  okLabel: tr('💾 Speichern'))) {
+            return;
+          }
+          if (o.fullBackup && save != null && !fullDone) {
+            try {
+              await Savegames.backup(save, _saveDirPath, tag: 'before-edit', keep: _saveKeep);
+              fullDone = true;
+            } catch (e) {
+              _addLog(tr('Spielstände: Sicherung von {0} ({1}) fehlgeschlagen: {2}', [title, '$appid', '$e']),
+                  tag: 'savegames', severity: 'warn');
+            }
+          }
+          final n = d.changes.length;
+          try {
+            final made = d.save(backupRoot: _saveEditorRoot, appid: appid);
+            final msg = tr('Savegame-Editor: {0} Änderungen in {1} geschrieben (Sicherung: {2}).',
+                ['$n', d.label.isNotEmpty ? d.label : d.path!.split(RegExp(r'[\\/]')).last, made ?? '–']);
+            _addLog(msg, tag: 'savegames');
+            setD(() {
+              refresh();
+              status = msg;
+            });
+          } on SedChangedOnDisk {
+            setD(() => status = tr(
+                'Die Datei hat sich seit dem Öffnen geändert (läuft das Spiel noch?). Es wurde nichts geschrieben – Neu laden drücken und noch einmal ändern.'));
+          } catch (e) {
+            setD(() => status = tr('Speichern fehlgeschlagen, die alte Datei ist unverändert:\n{0}', ['$e']));
+          }
+        }
+
+        Future<void> undoLast() async {
+          final d = doc;
+          if (d == null || d.path == null) return;
+          if (!await _confirm(
+              title: tr('Savegame-Editor – {0}', [title]),
+              message: tr('Die Datei wiederherstellen, wie sie vor dem letzten Speichern war?'))) {
+            return;
+          }
+          final done = await SaveEditor.restoreLast(_saveEditorRoot, d.path!, appid);
+          if (done == null) {
+            setD(() => status = tr('Von dieser Datei gibt es noch keine Sicherung.'));
+            return;
+          }
+          d.changes.clear();
+          final name = d.path!.split(RegExp(r'[\\/]')).last;
+          _addLog(tr('Savegame-Editor: {0} aus der letzten Sicherung wiederhergestellt.', [name]), tag: 'savegames');
+          await openItem('file', d.path!, d.fmt == 'hex' ? 'hex' : '');
+          setD(() => status = tr('Savegame-Editor: {0} aus der letzten Sicherung wiederhergestellt.', [name]));
+        }
+
+        if (!started) {
+          started = true;
+          Future.microtask(() async {
+            await loadFiles();
+            if (save == null && file != null) await openItem('file', file);
+          });
+        }
+        TextStyle cell([Color? c]) => TextStyle(color: c ?? p.text, fontSize: 12);
+        Widget check(String label, bool value, void Function(bool) set, {Key? key}) => Row(mainAxisSize: MainAxisSize.min, children: [
+              Checkbox(key: key, value: value, onChanged: (v) => setD(() => set(v == true))),
+              Text(label, style: cell()),
+              const SizedBox(width: 8),
+            ]);
+        Widget num(String label, TextEditingController c) => SizedBox(
+            width: 190,
+            child: TextField(
+                controller: c,
+                style: cell(),
+                keyboardType: TextInputType.number,
+                decoration: InputDecoration(labelText: label, isDense: true)));
+        Widget pick(String label, String value, List<String> values, void Function(String) set) =>
+            Row(mainAxisSize: MainAxisSize.min, children: [
+              Text(label, style: cell()),
+              const SizedBox(width: 4),
+              DropdownButton<String>(
+                value: value,
+                dropdownColor: p.surface,
+                style: cell(),
+                items: [for (final v in values) DropdownMenuItem(value: v, child: Text(v))],
+                onChanged: (v) => setD(() => set(v ?? value)),
+              ),
+              const SizedBox(width: 12),
+            ]);
+        final d = doc;
+        final docInfo = d == null
+            ? tr('Links eine Datei wählen.')
+            : '${d.label.isNotEmpty ? d.label : d.path}\n${[
+                fmtName(d.fmt),
+                if (d.wrap.isNotEmpty) tr('gepackt mit {0}', [d.wrap]),
+                if (d.readonly) tr('nur lesen (zu groß)'),
+                if (d.dirty) tr('{0} ungespeicherte Änderungen', ['${d.changes.length}']),
+              ].join(' · ')}';
+        final groups = <String, List<SedFile>>{};
+        for (final f in files) {
+          groups.putIfAbsent(f.root, () => []).add(f);
+        }
+        return AlertDialog(
+          backgroundColor: p.surface,
+          title: Text(tr('Savegame-Editor – {0}', [title]), style: TextStyle(color: p.text)),
+          content: SizedBox(
+            width: 1180,
+            height: 740,
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(
+                  tr('Links eine Datei wählen, einen Wert doppelt anklicken und ändern, dann Speichern drücken. Jede Datei wird vor dem Schreiben kopiert (Rückgängig holt sie zurück). Spiel vorher schließen – ein laufendes Spiel überschreibt deine Änderungen oder bemerkt sie. JSON, INI/CFG, XML, plist, SQLite, die Registry (Unity-PlayerPrefs) und gzip/zlib-gepackte Spielstände werden in ihrem eigenen Format bearbeitet, alles andere öffnet die Hex-Ansicht.'),
+                  style: TextStyle(color: p.muted, fontSize: 12, height: 1.35)),
+              Wrap(crossAxisAlignment: WrapCrossAlignment.center, children: [
+                check(tr('Datei vor jedem Speichern sichern (empfohlen)'), o.backup, (v) => o.backup = v, key: const ValueKey('sed_backup')),
+                check(tr('Änderungen zeigen und vor dem Speichern fragen'), o.confirm, (v) => o.confirm = v),
+                check(tr('Werttypen beibehalten (eine Zahl bleibt eine Zahl)'), o.keepTypes, (v) => o.keepTypes = v),
+              ]),
+              Theme(
+                data: Theme.of(ctx).copyWith(dividerColor: Colors.transparent),
+                child: ExpansionTile(
+                  key: const ValueKey('sed_advanced'),
+                  dense: true,
+                  tilePadding: EdgeInsets.zero,
+                  title: Text(tr('Erweitert'), style: cell(p.accent)),
+                  onExpansionChanged: (_) => unawaited(apply()),
+                  children: [
+                    Wrap(crossAxisAlignment: WrapCrossAlignment.center, children: [
+                      check(tr('Komplette ZIP-Sicherung des Spiels vor dem ersten Speichern'), o.fullBackup, (v) => o.fullBackup = v),
+                      check(tr('Abbrechen, wenn das Spiel die Datei inzwischen geändert hat'), o.checkChanged, (v) => o.checkChanged = v),
+                      check(tr('gzip/zlib-Spielstände entpacken'), o.decompress, (v) => o.decompress = v),
+                      check(tr('Unbekannte Dateien in der Hex-Ansicht öffnen'), o.hexFallback, (v) => o.hexFallback = v),
+                      check(tr('Registry-Schlüssel bearbeiten (Windows)'), o.registry, (v) => o.registry = v),
+                      check(tr('Alle Dateien auflisten'), o.listAll, (v) => o.listAll = v),
+                    ]),
+                    Wrap(spacing: 12, children: [
+                      num(tr('Sicherungen pro Spiel (0 = alle):'), keepCtrl),
+                      num(tr('Nur lesen ab (MB):'), maxMbCtrl),
+                      num(tr('SQLite-Zeilen pro Tabelle:'), rowsCtrl),
+                      num(tr('Hex-Bytes pro Zeile:'), widthCtrl),
+                    ]),
+                    Wrap(crossAxisAlignment: WrapCrossAlignment.center, children: [
+                      pick(tr('JSON-Einrückung:'), o.jsonIndent, kSedIndents, (v) => o.jsonIndent = v),
+                      pick(tr('Text-Kodierung:'), o.encoding, kSedEncodings, (v) => o.encoding = v),
+                      pick(tr('Byte-Reihenfolge:'), o.endian, kSedEndians, (v) => o.endian = v),
+                    ]),
+                    TextField(
+                        controller: mapCtrl,
+                        style: cell(),
+                        decoration: InputDecoration(labelText: tr('Eigene Regeln:'), isDense: true)),
+                    const SizedBox(height: 4),
+                    Text(
+                        tr('Eigene Regeln ordnen einer Dateiendung ein Format zu, z. B. „sav=json; dat=hex“. JSON-Einrückung „auto“ ändert nur die bearbeiteten Werte und lässt den Rest der Datei Byte für Byte, wie er war. Little Endian benutzt fast jedes PC-Spiel.'),
+                        style: TextStyle(color: p.muted, fontSize: 11)),
+                  ],
+                ),
+              ),
+              Expanded(
+                child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  SizedBox(
+                    width: 320,
+                    child: Column(children: [
+                      Expanded(
+                        child: ListView(key: const ValueKey('sed_files'), children: [
+                          for (final MapEntry(key: root, value: list) in groups.entries) ...[
+                            Padding(
+                                padding: const EdgeInsets.only(top: 6, bottom: 2),
+                                child: Text(root, style: cell(p.accent))),
+                            for (final f in list)
+                              ListTile(
+                                key: ValueKey('sed_file_${f.rel}'),
+                                dense: true,
+                                selected: d?.path == f.path,
+                                title: Text(f.rel, style: cell()),
+                                trailing: Text('${f.fmt.isEmpty ? '?' : f.fmt} · ${StorageScan.humanSize(f.size)}', style: cell(p.muted)),
+                                onTap: () => unawaited(openItem('file', f.path)),
+                              ),
+                          ],
+                          if (regKeys.isNotEmpty) ...[
+                            Padding(padding: const EdgeInsets.only(top: 6, bottom: 2), child: Text(tr('Registry'), style: cell(p.accent))),
+                            for (final k in regKeys)
+                              ListTile(dense: true, title: Text(k, style: cell()), onTap: () => unawaited(openItem('registry', k))),
+                          ],
+                        ]),
+                      ),
+                      Row(children: [
+                        Expanded(
+                            child: TextField(
+                                controller: otherCtrl,
+                                style: cell(),
+                                decoration: InputDecoration(labelText: tr('Datei (kompletter Pfad)'), isDense: true))),
+                        TextButton(
+                            onPressed: () async {
+                              final path = otherCtrl.text.trim();
+                              if (path.isEmpty) return;
+                              await loadFiles();
+                              await openItem('file', path);
+                            },
+                            child: Text(tr('Andere Datei öffnen…'))),
+                      ]),
+                    ]),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      Text(docInfo, key: const ValueKey('sed_doc'), style: cell()),
+                      Row(children: [
+                        Expanded(
+                            child: TextField(
+                                key: const ValueKey('sed_query'),
+                                controller: queryCtrl,
+                                style: cell(),
+                                decoration: InputDecoration(labelText: tr('Suchen:'), isDense: true),
+                                onSubmitted: (_) => unawaited(doSearch()))),
+                        if (d is HexDoc) ...[
+                          const SizedBox(width: 8),
+                          DropdownButton<String>(
+                            value: hexType,
+                            dropdownColor: p.surface,
+                            style: cell(),
+                            items: [for (final v in kSedHexTypes) DropdownMenuItem(value: v, child: Text(v))],
+                            onChanged: (v) => setD(() => hexType = v ?? 'auto'),
+                          ),
+                        ],
+                        TextButton(onPressed: () => unawaited(doSearch()), child: Text(tr('Suchen'))),
+                      ]),
+                      Wrap(crossAxisAlignment: WrapCrossAlignment.center, children: [
+                        check(tr('Groß/klein beachten'), o.matchCase, (v) {
+                          o.matchCase = v;
+                          refresh();
+                        }),
+                        check(tr('Regulärer Ausdruck'), o.regex, (v) {
+                          o.regex = v;
+                          refresh();
+                        }),
+                        check(tr('In Namen suchen'), o.keys, (v) {
+                          o.keys = v;
+                          refresh();
+                        }),
+                        check(tr('In Werten suchen'), o.values, (v) {
+                          o.values = v;
+                          refresh();
+                        }),
+                        check(tr('Ganzer Wert'), o.whole, (v) {
+                          o.whole = v;
+                          refresh();
+                        }),
+                      ]),
+                      Row(children: [
+                        Expanded(
+                            child: TextField(
+                                key: const ValueKey('sed_repl'),
+                                controller: replCtrl,
+                                style: cell(),
+                                decoration: InputDecoration(labelText: tr('Ersetzen durch:'), isDense: true))),
+                        TextButton(
+                            key: const ValueKey('sed_replace_all'),
+                            onPressed: () => unawaited(replaceAll()),
+                            child: Text(tr('Alle ersetzen'))),
+                      ]),
+                      const SizedBox(height: 4),
+                      Expanded(
+                        child: hits != null
+                            ? ListView.builder(
+                                itemCount: hits!.length > showMax ? showMax : hits!.length,
+                                itemBuilder: (_, i) {
+                                  final h = hits![i];
+                                  return ListTile(
+                                    dense: true,
+                                    title: Text('${h.$1.toRadixString(16).toUpperCase().padLeft(8, '0')} · ${h.$2}', style: cell()),
+                                    subtitle: Text(h.$3.map((b) => b.toRadixString(16).padLeft(2, '0')).join(' '), style: cell(p.muted)),
+                                    onTap: () => unawaited(editHit(h)),
+                                  );
+                                })
+                            : ListView.builder(
+                                key: const ValueKey('sed_entries'),
+                                itemCount: shown.length,
+                                itemBuilder: (_, i) {
+                                  final e = shown[i];
+                                  var text = e.text();
+                                  if (d is HexDoc) text = '$text   ${HexDoc.ascii(e.value as List<int>)}';
+                                  if (text.length > 300) text = '${text.substring(0, 300)}…';
+                                  return InkWell(
+                                    key: ValueKey('sed_entry_$i'),
+                                    onDoubleTap: () => unawaited(editEntry(e)),
+                                    onTap: () => unawaited(editEntry(e)),
+                                    child: Padding(
+                                      padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 4),
+                                      child: Row(children: [
+                                        Expanded(flex: 4, child: Text(e.path, style: cell(), overflow: TextOverflow.ellipsis)),
+                                        SizedBox(width: 60, child: Text(e.kind, style: cell(p.muted))),
+                                        Expanded(
+                                            flex: 5,
+                                            child: Text(text.replaceAll('\n', '⏎'),
+                                                style: cell(e.editable ? p.text : p.muted), overflow: TextOverflow.ellipsis)),
+                                      ]),
+                                    ),
+                                  );
+                                }),
+                      ),
+                    ]),
+                  ),
+                ]),
+              ),
+              const SizedBox(height: 6),
+              Text(status, key: const ValueKey('sed_status'), style: TextStyle(color: p.muted, fontSize: 11.5)),
+            ]),
+          ),
+          actions: [
+            TextButton(
+                onPressed: () async {
+                  final dir = '$_saveEditorRoot${Platform.pathSeparator}${appid > 0 ? appid : 'files'}';
+                  await Directory(dir).create(recursive: true);
+                  _openFolder(dir);
+                },
+                child: Text(tr('Sicherungsordner'))),
+            TextButton(
+                onPressed: d == null
+                    ? null
+                    : () => unawaited(d.path != null ? openItem('file', d.path!, d.fmt == 'hex' ? 'hex' : '') : openItem('registry', d.label)),
+                child: Text(tr('Neu laden'))),
+            TextButton(
+                onPressed: d?.path == null ? null : () => unawaited(openItem('file', d!.path!, 'hex')),
+                child: Text(tr('Als Hex öffnen'))),
+            TextButton(
+                onPressed: d?.path == null ? null : () => unawaited(undoLast()), child: Text(tr('↶ Letztes Speichern rückgängig'))),
+            ElevatedButton(
+                key: const ValueKey('sed_save'),
+                onPressed: () => unawaited(doSave()),
+                child: Text(tr('💾 Speichern'), style: const TextStyle(fontWeight: FontWeight.w800))),
+            TextButton(
+                onPressed: () async {
+                  if (!await discardOk()) return;
+                  await apply();
+                  if (ctx.mounted) Navigator.of(ctx).pop();
+                },
+                child: Text(tr('Schließen'))),
+          ],
+        );
+      }),
+    );
+    for (final c in [keepCtrl, maxMbCtrl, rowsCtrl, widthCtrl, mapCtrl, queryCtrl, replCtrl, otherCtrl]) {
+      c.dispose();
+    }
   }
 
   // -- Library tidy-up: Steam collections (D) -----------------------------------
@@ -6335,6 +6949,7 @@ class _PreviewShellState extends State<PreviewShell>
           _saveDir = userState.config.savegameDir;
           _saveKeep = userState.config.savegameKeep;
           _ludOpts = LudOptions.fromConfig(userState.config.savegameLudusavi);
+          _sedOpts = SedOptions.fromConfig(userState.config.saveEditor);
           _collRules = userState.config.collectionsRules;
           _collPrefix = userState.config.collectionsPrefix;
           _wishHours = userState.config.wishlistCheckHours;

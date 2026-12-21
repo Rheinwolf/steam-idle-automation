@@ -9,6 +9,13 @@ Steam Idle Automation 由兩個獨立程式組成，每個程式都有自己的�
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.8.4] – 2026-12-21
+
+### 新增 – 存檔編輯器
+- **修改存檔裡的數值:** 在存檔視窗中選擇一個遊戲 → *✏ 編輯存檔…*。編輯器列出該遊戲的存檔檔案（Steam 雲端與 Ludusavi 位置，Windows 上還有登錄檔機碼），並依各自格式開啟 JSON、INI/CFG、XML、plist（XML 與二進位）、SQLite、登錄檔中的 Unity PlayerPrefs 以及 gzip/zlib 壓縮的存檔；其他檔案以十六進位檢視開啟，可搜尋數字（8–64 位元、float、double）和文字。只改動被修改的值 – 檔案其餘部分逐位元組保持原樣。
+- **預設安全:** 每個檔案寫入前都會先複製（*復原* 還原最後一份副本），若遊戲在此期間修改了檔案則停止，寫入是原子操作，儲存前會列出所有變更。尋找與取代作用於名稱和數值（區分大小寫、規則運算式、整個值）。
+- **22 個選項，建議預設值:** 每個遊戲的備份數、完整 ZIP 備份、型別檢查、大小上限、十六進位寬度、位元組順序、JSON 縮排、文字編碼、登錄檔、自訂格式規則（`sav=json; dat=hex`）– 基本檢視加「進階」，全部儲存在 `config.json`。
+
 ## [3.8.2] – 2026-12-21
 
 ### 新增 – Steam Cloud 之外的存檔(Ludusavi 資料庫)
