@@ -239,6 +239,7 @@ Le programme parle **MCP** (Model Context Protocol), le standard ouvert que comp
 | 1.3.3 | Toujours le SQLite le plus récent dans les deux programmes, version dans la gestion des caches | ✅ |
 | 1.3.4 | Gestion des caches en direct et juste, cache Free Packages avec tous les types | ✅ |
 | 1.3.5 | Installateur Windows d'aperçu pour chaque pull request (essayer avant la publication) | ✅ |
+| 1.3.6 | Chiffrement AES-256 de tous les secrets sur chaque système + paquet de transfert (Argon2id) | ✅ |
 
 ## Communauté
 

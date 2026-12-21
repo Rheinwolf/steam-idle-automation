@@ -244,6 +244,7 @@ Das Programm spricht **MCP** (Model Context Protocol), den offenen Standard, den
 | 1.3.3 | Immer die neueste SQLite in beiden Programmen, Version in der Cache-Verwaltung | ✅ |
 | 1.3.4 | Cache-Verwaltung live und korrekt, Free-Packages-Cache mit allen Arten | ✅ |
 | 1.3.5 | Vorab-Windows-Setup für jeden Pull Request (vor dem Release testen) | ✅ |
+| 1.3.6 | AES-256-Verschlüsselung aller Geheimnisse auf jedem System + Umzugspaket (Argon2id) | ✅ |
 
 ## Community
 

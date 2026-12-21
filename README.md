@@ -251,6 +251,7 @@ The program speaks **MCP** (Model Context Protocol), the open standard that Clau
 | 1.3.3 | Always the newest SQLite in both programs, version shown in the cache management | ✅ |
 | 1.3.4 | Cache management live and correct, Free Packages cache with every kind | ✅ |
 | 1.3.5 | Preview Windows Setup for every pull request (try before release) | ✅ |
+| 1.3.6 | AES-256 encryption of all secrets on every system + transfer package (Argon2id) | ✅ |
 
 ## For developers
 
