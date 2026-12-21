@@ -109,3 +109,22 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `debug_log_level` | `important` | `off` / `important` / `all` |
 | `log_rotate_mb` | 10 | günlüğü bu boyutta böl, 0 = asla |
 | `log_keep_files` | 3 | saklanan eski parça sayısı, 0 = hepsi |
+
+## İstatistik ve başarım düzenleyici (3.8.0)
+| Anahtar | Varsayılan | Anlamı |
+|---|---|---|
+| `stats_editor_enabled` | `true` | istatistik düzenleyiciyi sun (sağ tık → *İstatistikleri düzenle*) |
+| `stats_confirm` | `always` | kaydetmeden önce sor: `always` / `warnings` / `never` |
+| `stats_respect_limits` | `true` | oyunun min./maks. değerlerine uy |
+| `stats_respect_increment_only` | `true` | “yalnızca artabilir”e uy (`false` = yalnızca uyar) |
+| `stats_respect_max_change` | `true` | oyunun kayıt başına izin verdiğinden büyük sıçramalarda uyar |
+| `stats_edit_protected` | `false` | korumalı istatistikleri yine de değiştir |
+| `stats_show_protected` / `stats_show_avgrate` | `true` / `true` | korumalı istatistikleri / ortalamaları göster |
+| `stats_warn_percent` / `stats_warn_absolute` | 1000 / 1000000 | bu kadar yüzdelik / bu miktarlık değişiklikten itibaren uyar, 0 = asla |
+| `stats_backup` / `stats_backup_keep` | `true` / 20 | kaydetmeden önce yedekle / oyun başına tutulan yedek, 0 = hepsi |
+| `stats_reset_enabled` / `stats_reset_achievements_too` | `false` / `false` | *Her şeyi sıfırla*'yı göster / başarımları da sıfırla |
+| `stats_save_wait_seconds` | 5 | Steam kaydedene kadar beklenecek saniye |
+| `stats_float_decimals` | 2 | gösterilen ondalık basamak |
+| `achv_confirm` / `achv_fetch_percent` | `true` / `true` | açmadan/kilitlemeden önce sor / küresel yüzdeleri yükle |
+| `achv_default_filter` | `all` | açılışta filtre: `all` / `unlocked` / `locked` |
+| `achv_allow_protected` | `false` | korumalı başarımları yine de değiştir |

@@ -109,3 +109,22 @@
 | `debug_log_level` | `important` | `off` / `important` / `all` |
 | `log_rotate_mb` | 10 | 日誌達到此大小時分割，0 = 從不 |
 | `log_keep_files` | 3 | 保留的舊分段數，0 = 全部 |
+
+## 統計與成就編輯器 (3.8.0)
+| 鍵 | 預設值 | 含義 |
+|---|---|---|
+| `stats_editor_enabled` | `true` | 提供統計編輯器（右鍵 → *編輯統計*） |
+| `stats_confirm` | `always` | 儲存前詢問：`always` / `warnings` / `never` |
+| `stats_respect_limits` | `true` | 遵守遊戲的最小/最大值 |
+| `stats_respect_increment_only` | `true` | 遵守「只能增加」（`false` = 只警告） |
+| `stats_respect_max_change` | `true` | 對超過遊戲每次儲存允許的變化發出警告 |
+| `stats_edit_protected` | `false` | 仍然修改受保護的統計 |
+| `stats_show_protected` / `stats_show_avgrate` | `true` / `true` | 顯示受保護的統計 / 平均值 |
+| `stats_warn_percent` / `stats_warn_absolute` | 1000 / 1000000 | 變化達到此百分比 / 此數值時警告，0 = 永不 |
+| `stats_backup` / `stats_backup_keep` | `true` / 20 | 儲存前備份 / 每個遊戲保留的備份數，0 = 全部 |
+| `stats_reset_enabled` / `stats_reset_achievements_too` | `false` / `false` | 顯示 *全部重設* / 同時重設成就 |
+| `stats_save_wait_seconds` | 5 | 等待 Steam 儲存完成的秒數 |
+| `stats_float_decimals` | 2 | 顯示的小數位數 |
+| `achv_confirm` / `achv_fetch_percent` | `true` / `true` | 解鎖/鎖定前詢問 / 載入全球百分比 |
+| `achv_default_filter` | `all` | 開啟時的篩選：`all` / `unlocked` / `locked` |
+| `achv_allow_protected` | `false` | 仍然修改受保護的成就 |

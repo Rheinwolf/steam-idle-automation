@@ -109,3 +109,22 @@
 | `debug_log_level` | `important` | ‏`off` / `important` / `all` |
 | `log_rotate_mb` | 10 | تقسيم السجل عند هذا الحجم، 0 = أبدًا |
 | `log_keep_files` | 3 | عدد الأجزاء القديمة المحفوظة، 0 = الكل |
+
+## محرر الإحصاءات والإنجازات (3.8.0)
+| المفتاح | الافتراضي | المعنى |
+|---|---|---|
+| `stats_editor_enabled` | `true` | عرض محرر الإحصاءات (نقر أيمن ← *تعديل الإحصاءات*) |
+| `stats_confirm` | `always` | السؤال قبل الحفظ: `always` / `warnings` / `never` |
+| `stats_respect_limits` | `true` | الالتزام بالحد الأدنى/الأقصى للعبة |
+| `stats_respect_increment_only` | `true` | الالتزام بـ«تزداد فقط» (`false` = تحذير فقط) |
+| `stats_respect_max_change` | `true` | التحذير من قفزات أكبر مما تسمح به اللعبة في كل حفظ |
+| `stats_edit_protected` | `false` | تغيير الإحصاءات المحمية رغم ذلك |
+| `stats_show_protected` / `stats_show_avgrate` | `true` / `true` | عرض الإحصاءات المحمية / المتوسطات |
+| `stats_warn_percent` / `stats_warn_absolute` | 1000 / 1000000 | التحذير من تغيير بهذه النسبة / بهذا المقدار، 0 = أبدًا |
+| `stats_backup` / `stats_backup_keep` | `true` / 20 | نسخ احتياطي قبل الحفظ / عدد النسخ لكل لعبة، 0 = الكل |
+| `stats_reset_enabled` / `stats_reset_achievements_too` | `false` / `false` | عرض *إعادة تعيين الكل* / إعادة تعيين الإنجازات أيضًا |
+| `stats_save_wait_seconds` | 5 | ثوانٍ للانتظار حتى يحفظ Steam |
+| `stats_float_decimals` | 2 | عدد المنازل العشرية المعروضة |
+| `achv_confirm` / `achv_fetch_percent` | `true` / `true` | السؤال قبل الفتح/القفل / تحميل النسب العالمية |
+| `achv_default_filter` | `all` | عامل التصفية عند الفتح: `all` / `unlocked` / `locked` |
+| `achv_allow_protected` | `false` | تغيير الإنجازات المحمية رغم ذلك |

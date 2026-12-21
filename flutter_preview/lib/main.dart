@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import 'core/achievement_view.dart';
+import 'core/stats_editor.dart';
 import 'core/safe_store.dart';
 import 'core/claim_window.dart';
 import 'core/cleanup.dart';
@@ -61,7 +62,7 @@ import 'core/ach_potential.dart';
 import 'core/catalog.dart';
 
 /// The one place for the app version (window, sidebar, debug log).
-const String kAppVersion = '3.7.9';
+const String kAppVersion = '3.8.0';
 
 void main(List<String> args) {
   Autostart.launchArgs = args;
@@ -265,6 +266,9 @@ class _PreviewShellState extends State<PreviewShell>
   // v3.5.2: two achievement counts (library / Steam profile), each can be hidden
   bool _achCountLibrary = true;
   bool _achCountSteam = true;
+  // v3.8.0: stats & achievement editor options (config.json keys, see kStatsEditorDefaults)
+  Map<String, Object> _editorOpts = Map.of(kStatsEditorDefaults);
+  bool _editorAdvanced = false;
   ProfileFeaturesCache? _profileCache;
   Map<int, String> _profileStatuses = {};
   bool _profileScanRunning = false;
@@ -2887,6 +2891,9 @@ class _PreviewShellState extends State<PreviewShell>
       const PopupMenuDivider(),
       _ctxItem('ach_view', Icons.military_tech_rounded, tr('Achievements anzeigen (einzeln freischalten / sperren) …'),
           enabled: _usingRealSteam),
+      if (_editorOpts['stats_editor_enabled'] != false)
+        _ctxItem('stats_edit', Icons.query_stats_rounded, tr('📊 Statistiken bearbeiten (Werte ändern) …'),
+            enabled: _usingRealSteam),
       _ctxItem('store', Icons.public_rounded, tr('Steam-Seite öffnen')),
       _ctxItem('copy', Icons.copy_rounded, tr('AppID {0} kopieren', [g.appid])),
     ];
@@ -2895,6 +2902,8 @@ class _PreviewShellState extends State<PreviewShell>
     switch (choice) {
       case 'ach_view':
         await _openAchievementView(g);
+      case 'stats_edit':
+        await _openStatsEditor(g);
       case 'idle':
         await _toggleSingleGameIdle(g);
       case 'own_price':
@@ -4600,6 +4609,416 @@ class _PreviewShellState extends State<PreviewShell>
     input.dispose();
   }
 
+  /// v3.8.0: why a planned stat change is held back or flagged, in words.
+  String _statReasonText(String code) => switch (code) {
+        'unknown' => tr('unbekannte Statistik'),
+        'avgrate' => tr('Durchschnittswert (nur lesbar)'),
+        'protected' => tr('geschützt (nur der Spiel-Server darf sie ändern)'),
+        'below_min' => tr('unter dem Minimum'),
+        'above_max' => tr('über dem Maximum'),
+        'increment_only' => tr('darf nur steigen'),
+        'max_change' => tr('größerer Sprung als das Spiel pro Speichern erlaubt'),
+        'big_percent' => tr('sehr große Änderung (Prozent)'),
+        'big_absolute' => tr('sehr große Änderung (absolut)'),
+        'unchanged' => tr('unverändert'),
+        _ => code,
+      };
+
+  String _statKindText(String kind) => switch (kind) {
+        kStatFloat => tr('Kommazahl'),
+        kStatAvgRate => tr('Durchschnitt'),
+        _ => tr('Ganzzahl'),
+      };
+
+  /// v3.8.0: the stats editor ("Statistiken bearbeiten"), like SAM / SGI: read every stat of a
+  /// game, type new values, check them against the game's own limits, back up, save.
+  Future<void> _openStatsEditor(PreviewGame g) async {
+    final opts = Map<String, Object>.of(_editorOpts);
+    if (opts['stats_editor_enabled'] == false) {
+      _showToast(tr('Der Statistik-Editor ist in den Einstellungen ausgeschaltet.'));
+      return;
+    }
+    final worker = NativeWorkerManager.findWorkerExe();
+    final dll = _steamDllPath;
+    if (worker == null || dll == null) {
+      _showToast(tr('⚠ Steamworks-DLL oder steam_worker.exe nicht gefunden.'));
+      return;
+    }
+    final steamDir = await SteamLibraryService.findSteamDir(_userConfig.steamPath);
+    if (!mounted) return;
+    final steamPath = steamDir?.path ?? '';
+    final p = AppPalette.of(widget.preset);
+    final decimals = (opts['stats_float_decimals'] as num?)?.toInt() ?? 2;
+    final saveWait = (opts['stats_save_wait_seconds'] as num?)?.toInt() ?? 5;
+    var rows = <StatRow>[];
+    final pending = <String, double>{};
+    var busy = true;
+    var status = tr('Lese die Statistiken von {0} aus Steam …', [g.name]);
+    var needle = '';
+    var show = 'all';
+    var started = false;
+
+    String fmt(double? v, String kind) => StatsEditor.formatValue(v, kind, decimals);
+
+    await showDialog<void>(
+      context: context,
+      builder: (ctx) => StatefulBuilder(builder: (ctx, setD) {
+        Future<void> load() async {
+          setD(() {
+            busy = true;
+            status = tr('Lese die Statistiken von {0} aus Steam …', [g.name]);
+          });
+          final res = await StatsEditor.runWorker(
+              workerExe: worker, appid: g.appid, dllPath: dll, listAll: true, steamPath: steamPath);
+          if (!ctx.mounted) return;
+          setD(() {
+            busy = false;
+            rows = res.rows;
+            pending.removeWhere((n, _) => !rows.any((r) => r.name == n));
+            if (res.error.isNotEmpty && rows.isEmpty) {
+              status = tr('Steam hat nicht geantwortet: {0}', [res.error]);
+            } else if (rows.isEmpty) {
+              status = tr('{0} hat keine Statistiken (oder Steam hat keine geschickt).', [g.name]);
+            } else {
+              status = tr('{0}: {1} Statistiken', [g.name, rows.length]);
+            }
+          });
+        }
+
+        Future<void> editRow(StatRow r) async {
+          final why = StatsEditor.readonlyReason(r, opts);
+          if (why.isNotEmpty) {
+            _showToast(tr('{0} kann nicht geändert werden: {1}', [r.display, _statReasonText(why)]));
+            return;
+          }
+          final ctrl = TextEditingController(text: fmt(pending[r.name] ?? r.value, r.kind));
+          final range = [
+            if (r.min != null) tr('min. {0}', [fmt(r.min, r.kind)]),
+            if (r.max != null) tr('max. {0}', [fmt(r.max, r.kind)]),
+            if (r.incrementOnly) tr('darf nur steigen'),
+            if (r.maxChange > 0) tr('max. Sprung {0}', [fmt(r.maxChange, r.kind)]),
+          ].join(' · ');
+          final result = await showDialog<String>(
+            context: ctx,
+            builder: (c2) => AlertDialog(
+              backgroundColor: p.surface,
+              title: Text(r.display, style: TextStyle(color: p.text)),
+              content: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    tr('{0} · jetzt: {1} · Standard: {2}', [_statKindText(r.kind), fmt(r.value, r.kind), fmt(r.defaultValue, r.kind)]),
+                    style: TextStyle(color: p.muted, fontSize: 12),
+                  ),
+                  if (range.isNotEmpty) Text(range, style: TextStyle(color: p.muted, fontSize: 12)),
+                  const SizedBox(height: 8),
+                  TextField(
+                    key: const ValueKey('stats_value_input'),
+                    controller: ctrl,
+                    autofocus: true,
+                    style: TextStyle(color: p.text),
+                    decoration: InputDecoration(labelText: tr('Neuer Wert')),
+                    onSubmitted: (v) => Navigator.of(c2).pop(v),
+                  ),
+                ],
+              ),
+              actions: [
+                TextButton(
+                  onPressed: () => Navigator.of(c2).pop('\u0000default'),
+                  child: Text(tr('Standardwert'), style: TextStyle(color: p.accent)),
+                ),
+                TextButton(onPressed: () => Navigator.of(c2).pop(), child: Text(tr('Abbrechen'))),
+                ElevatedButton(
+                  key: const ValueKey('stats_value_ok'),
+                  onPressed: () => Navigator.of(c2).pop(ctrl.text),
+                  child: Text(tr('Übernehmen')),
+                ),
+              ],
+            ),
+          );
+          ctrl.dispose();
+          if (result == null || !ctx.mounted) return;
+          final double? v = result == '\u0000default' ? r.defaultValue : StatsEditor.parseValue(result, r.kind);
+          if (v == null) {
+            _showToast(r.kind == kStatInt
+                ? tr('"{0}" ist keine gültige Ganzzahl.', [result])
+                : tr('"{0}" ist keine gültige Zahl.', [result]));
+            return;
+          }
+          setD(() {
+            if (v == r.value) {
+              pending.remove(r.name);
+            } else {
+              pending[r.name] = v;
+            }
+          });
+        }
+
+        Future<void> save() async {
+          final plan = StatsEditor.plan(rows, pending, opts);
+          final good = StatsEditor.sendable(plan);
+          final blocked = plan.where((c) => c.verdict == 'block').toList();
+          if (good.isEmpty) {
+            _showToast(blocked.isEmpty
+                ? tr('Nichts zu speichern: tippe zuerst neue Werte ein.')
+                : tr('Nichts zu speichern: alle Änderungen sind gesperrt ({0}).',
+                    [blocked.map((c) => '${c.display}: ${c.reasons.map(_statReasonText).join(', ')}').join('; ')]));
+            return;
+          }
+          if (StatsEditor.needsConfirm(plan, opts)) {
+            final lines = [
+              for (final c in good)
+                '${c.verdict == 'warn' ? '⚠ ' : ''}${c.display}: ${fmt(c.oldValue, c.kind)} → ${fmt(c.newValue, c.kind)}'
+                    '${c.reasons.isEmpty ? '' : ' (${c.reasons.map(_statReasonText).join(', ')})'}',
+              if (blocked.isNotEmpty) '',
+              for (final c in blocked) '⛔ ${c.display}: ${c.reasons.map(_statReasonText).join(', ')}',
+            ];
+            final ok = await _confirm(
+              title: tr('Statistiken speichern?'),
+              message: tr('{0} Wert(e) von {1} bei Steam speichern? Steam übernimmt das sofort in dein Profil.\n\n{2}',
+                  [good.length, g.name, lines.join('\n')]),
+              okLabel: tr('Ja, speichern'),
+              danger: good.any((c) => c.verdict == 'warn'),
+            );
+            if (!ok || !ctx.mounted) return;
+          }
+          setD(() {
+            busy = true;
+            status = tr('Speichere die Statistiken bei Steam …');
+          });
+          if (opts['stats_backup'] != false) {
+            await StatsEditor.saveBackup(_dataDir, g.appid, g.name, rows,
+                keep: (opts['stats_backup_keep'] as num?)?.toInt() ?? 20, reason: 'edit');
+          }
+          final res = await StatsEditor.runWorker(
+              workerExe: worker, appid: g.appid, dllPath: dll, plan: good, saveWait: saveWait, steamPath: steamPath);
+          final done = res.changes.where((c) => c.$2 == 'set').length;
+          final msg = res.error.isNotEmpty && done == 0
+              ? tr('Steam hat nicht geantwortet: {0}', [res.error])
+              : tr('{0}: {1} von {2} Statistik(en) gespeichert.', [g.name, done, good.length]);
+          DebugLogger.instance.info('stats', msg);
+          _showToast(msg);
+          if (!ctx.mounted) return;
+          setD(() {
+            for (final c in res.changes) {
+              if (c.$2 == 'set' || c.$2 == 'unchanged') pending.remove(c.$1);
+            }
+            for (final r in res.rows) {
+              final i = rows.indexWhere((x) => x.name == r.name);
+              if (i >= 0) rows[i] = r;
+            }
+          });
+          await load();
+        }
+
+        Future<void> restoreBackup() async {
+          final backups = await StatsEditor.listBackups(_dataDir, g.appid);
+          if (!ctx.mounted) return;
+          if (backups.isEmpty) {
+            _showToast(tr('Für {0} gibt es noch keine Sicherung.', [g.name]));
+            return;
+          }
+          final pick = await showDialog<StatsBackup>(
+            context: ctx,
+            builder: (c2) => SimpleDialog(
+              backgroundColor: p.surface,
+              title: Text(tr('Sicherung wählen'), style: TextStyle(color: p.text)),
+              children: [
+                for (final b in backups)
+                  SimpleDialogOption(
+                    onPressed: () => Navigator.of(c2).pop(b),
+                    child: Text(
+                      tr('{0} · {1} Werte · {2}', [
+                        DateTime.fromMillisecondsSinceEpoch(b.time * 1000).toString().substring(0, 19),
+                        b.values.length,
+                        b.reason,
+                      ]),
+                      style: TextStyle(color: p.text, fontSize: 13),
+                    ),
+                  ),
+              ],
+            ),
+          );
+          if (pick == null || !ctx.mounted) return;
+          final back = StatsEditor.pendingFromBackup(rows, pick);
+          setD(() => pending.addAll(back));
+          _showToast(tr('{0} Wert(e) aus der Sicherung vorgemerkt. Mit "Speichern" zu Steam schicken.', [back.length]));
+        }
+
+        Future<void> resetAll() async {
+          final withAch = opts['stats_reset_achievements_too'] == true;
+          final ok = await _confirm(
+            title: tr('ALLE Statistiken zurücksetzen?'),
+            message: withAch
+                ? tr('Setzt ALLE Statistiken UND ALLE Achievements von {0} auf Anfang. Das kann Steam nicht rückgängig machen (die Sicherung enthält nur die Statistiken).', [g.name])
+                : tr('Setzt ALLE Statistiken von {0} auf ihren Standardwert. Achievements bleiben. Eine Sicherung wird vorher angelegt, falls eingeschaltet.', [g.name]),
+            okLabel: tr('Ja, zurücksetzen'),
+            danger: true,
+          );
+          if (!ok || !ctx.mounted) return;
+          setD(() {
+            busy = true;
+            status = tr('Setze die Statistiken zurück …');
+          });
+          if (opts['stats_backup'] != false) {
+            await StatsEditor.saveBackup(_dataDir, g.appid, g.name, rows,
+                keep: (opts['stats_backup_keep'] as num?)?.toInt() ?? 20, reason: 'reset');
+          }
+          final res = await StatsEditor.runWorker(
+              workerExe: worker,
+              appid: g.appid,
+              dllPath: dll,
+              reset: true,
+              resetAchievements: withAch,
+              saveWait: saveWait,
+              steamPath: steamPath);
+          final msg = res.reset == 'ok'
+              ? tr('{0}: Statistiken zurückgesetzt.', [g.name])
+              : tr('Zurücksetzen fehlgeschlagen: {0}', [res.error.isNotEmpty ? res.error : res.reset]);
+          DebugLogger.instance.info('stats', msg);
+          _showToast(msg);
+          pending.clear();
+          if (ctx.mounted) await load();
+        }
+
+        if (!started) {
+          started = true;
+          unawaited(Future<void>.microtask(load));
+        }
+        final visible = StatsEditor.visibleRows(rows, opts, needle: needle, show: show, pending: pending);
+        Widget filterChip(String key, String label) => Padding(
+              padding: const EdgeInsets.only(left: 6),
+              child: ChoiceChip(
+                label: Text(label, style: TextStyle(fontSize: 12, color: show == key ? p.bg : p.text)),
+                selected: show == key,
+                selectedColor: p.accent,
+                backgroundColor: p.card,
+                onSelected: (_) => setD(() => show = key),
+              ),
+            );
+        return AlertDialog(
+          backgroundColor: p.surface,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(p.cardRadius),
+            side: BorderSide(color: p.cardBorder),
+          ),
+          title: Text(tr('Statistiken – {0}', [g.name]), style: TextStyle(color: p.text)),
+          content: SizedBox(
+            width: 900,
+            height: 540,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  pending.isEmpty ? status : tr('{0} · {1} Änderung(en) vorgemerkt', [status, pending.length]),
+                  key: const ValueKey('stats_status'),
+                  style: TextStyle(color: p.text, fontSize: 13, fontWeight: FontWeight.w600),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  tr('Zeile antippen und neuen Wert eintragen; erst "Speichern" schickt alles zu Steam. 🔒 = geschützt (nur der Spiel-Server darf sie ändern), ⌀ = Durchschnittswert (nur lesbar), ↑ = darf nur steigen. Vor jedem Speichern wird eine Sicherung angelegt (abschaltbar).'),
+                  style: TextStyle(color: p.muted, fontSize: 12, height: 1.35),
+                ),
+                const SizedBox(height: 8),
+                Row(
+                  children: [
+                    SizedBox(
+                      width: 240,
+                      child: TextField(
+                        style: TextStyle(color: p.text, fontSize: 13),
+                        decoration: InputDecoration(
+                          isDense: true,
+                          prefixIcon: Icon(Icons.search_rounded, size: 18, color: p.muted),
+                          hintText: tr('Suche …'),
+                          hintStyle: TextStyle(color: p.muted),
+                        ),
+                        onChanged: (v) => setD(() => needle = v),
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    filterChip('all', tr('Alle')),
+                    filterChip('changed', tr('Vorgemerkt')),
+                    filterChip('nondefault', tr('Nicht Standard')),
+                  ],
+                ),
+                const SizedBox(height: 6),
+                if (busy) LinearProgressIndicator(color: p.accent, backgroundColor: p.card, minHeight: 2),
+                Expanded(
+                  child: ListView.builder(
+                    itemCount: visible.length,
+                    itemBuilder: (_, i) {
+                      final r = visible[i];
+                      final hasNew = pending.containsKey(r.name);
+                      final flags = [
+                        if (r.protectedStat) '🔒',
+                        if (r.kind == kStatAvgRate) '⌀',
+                        if (r.incrementOnly) '↑',
+                      ].join();
+                      final range = [
+                        if (r.min != null || r.max != null) '${fmt(r.min, r.kind)} … ${fmt(r.max, r.kind)}',
+                        tr('Standard {0}', [fmt(r.defaultValue, r.kind)]),
+                      ].join(' · ');
+                      return Material(
+                        color: hasNew ? p.accent.withValues(alpha: 0.14) : Colors.transparent,
+                        child: ListTile(
+                          key: ValueKey('stat_${r.name}'),
+                          dense: true,
+                          enabled: !busy,
+                          onTap: () => editRow(r),
+                          leading: SizedBox(width: 34, child: Text(flags, style: const TextStyle(fontSize: 14))),
+                          title: Text(r.display, style: TextStyle(color: p.text, fontSize: 13, fontWeight: FontWeight.w600)),
+                          subtitle: Text('${r.name} · ${_statKindText(r.kind)} · $range',
+                              style: TextStyle(color: p.muted, fontSize: 11.5)),
+                          trailing: Text(
+                            hasNew ? '${fmt(r.value, r.kind)} → ${fmt(pending[r.name], r.kind)}' : fmt(r.value, r.kind),
+                            style: TextStyle(
+                                color: hasNew ? p.accent : p.text, fontSize: 13, fontWeight: FontWeight.w700),
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+                ),
+              ],
+            ),
+          ),
+          actions: [
+            ElevatedButton.icon(
+              key: const ValueKey('stats_save'),
+              style: ElevatedButton.styleFrom(backgroundColor: p.accent, foregroundColor: p.bg),
+              onPressed: busy || pending.isEmpty ? null : save,
+              icon: const Icon(Icons.save_rounded, size: 16),
+              label: Text(tr('Speichern')),
+            ),
+            TextButton(
+              onPressed: busy || pending.isEmpty ? null : () => setD(pending.clear),
+              child: Text(tr('Verwerfen'), style: TextStyle(color: p.muted)),
+            ),
+            TextButton(
+              onPressed: busy ? null : restoreBackup,
+              child: Text(tr('Sicherung …'), style: TextStyle(color: p.accent)),
+            ),
+            if (opts['stats_reset_enabled'] == true)
+              TextButton(
+                key: const ValueKey('stats_reset'),
+                onPressed: busy ? null : resetAll,
+                child: Text(tr('Alles zurücksetzen …'), style: TextStyle(color: p.danger)),
+              ),
+            TextButton(
+              onPressed: busy ? null : load,
+              child: Text(tr('↻ Neu laden'), style: TextStyle(color: p.accent)),
+            ),
+            TextButton(
+              onPressed: () => Navigator.of(ctx).pop(),
+              child: Text(tr('Schließen'), style: TextStyle(color: p.muted)),
+            ),
+          ],
+        );
+      }),
+    );
+  }
+
   Future<void> _openAchievementView(PreviewGame g) async {
     final worker = NativeWorkerManager.findWorkerExe();
     final dll = _steamDllPath;
@@ -4616,7 +5035,9 @@ class _PreviewShellState extends State<PreviewShell>
     var busy = true;
     var status = tr('Lese die Achievements von {0} aus Steam … (Steam zeigt das Spiel ein paar Sekunden als laufend)', [g.name]);
     var needle = '';
-    var show = 'all';
+    final opts = Map<String, Object>.of(_editorOpts);
+    final allowProtected = opts['achv_allow_protected'] == true;
+    var show = '${opts['achv_default_filter'] ?? 'all'}';
     var started = false;
 
     String summaryText() {
@@ -4634,7 +5055,7 @@ class _PreviewShellState extends State<PreviewShell>
           });
           final res = await AchievementView.runWorker(
               workerExe: worker, appid: g.appid, dllPath: dll, listAll: true, steamPath: steamPath);
-          if (res.rows.isNotEmpty) {
+          if (res.rows.isNotEmpty && opts['achv_fetch_percent'] != false) {
             AchievementView.applyPercentages(res.rows, await AchievementView.fetchGlobalPercentages(g.appid));
           }
           if (!ctx.mounted) return;
@@ -4653,12 +5074,12 @@ class _PreviewShellState extends State<PreviewShell>
         }
 
         Future<void> change(bool unlock) async {
-          final names = AchievementView.planChanges(rows, selected, unlock: unlock);
+          final names = AchievementView.planChanges(rows, selected, unlock: unlock, allowProtected: allowProtected);
           if (names.isEmpty) {
             _showToast(tr('Nichts zu ändern: markiere Achievements, die noch nicht in diesem Zustand sind (geschützte werden ausgelassen).'));
             return;
           }
-          final ok = await _confirm(
+          final ok = opts['achv_confirm'] == false || await _confirm(
             title: unlock ? tr('Achievements freischalten?') : tr('Achievements wieder sperren?'),
             message: unlock
                 ? tr('{0} Achievement(s) von {1} freischalten? Steam speichert das sofort in deinem Profil.', [names.length, g.name])
@@ -4678,6 +5099,7 @@ class _PreviewShellState extends State<PreviewShell>
             unlock: unlock ? names : const [],
             lock: unlock ? const [] : names,
             steamPath: steamPath,
+            allowProtected: allowProtected,
           );
           final msg = res.error.isNotEmpty
               ? tr('Steam hat nicht geantwortet: {0}', [res.error])
@@ -4747,6 +5169,16 @@ class _PreviewShellState extends State<PreviewShell>
                       child: Text(tr('Alle sichtbaren markieren'), style: TextStyle(color: p.accent, fontSize: 12)),
                     ),
                     TextButton(
+                      onPressed: busy
+                          ? null
+                          : () => setD(() {
+                                for (final r in visible) {
+                                  if (!selected.remove(r.name)) selected.add(r.name);
+                                }
+                              }),
+                      child: Text(tr('Umkehren'), style: TextStyle(color: p.accent, fontSize: 12)),
+                    ),
+                    TextButton(
                       onPressed: busy ? null : () => setD(selected.clear),
                       child: Text(tr('Markierung aufheben'), style: TextStyle(color: p.muted, fontSize: 12)),
                     ),
@@ -4806,6 +5238,17 @@ class _PreviewShellState extends State<PreviewShell>
               icon: const Icon(Icons.lock_rounded, size: 16),
               label: Text(tr('Markierte wieder sperren')),
             ),
+            if (opts['stats_editor_enabled'] != false)
+              TextButton(
+                key: const ValueKey('achview_stats'),
+                onPressed: busy
+                    ? null
+                    : () {
+                        Navigator.of(ctx).pop();
+                        unawaited(_openStatsEditor(g));
+                      },
+                child: Text(tr('📊 Statistiken …'), style: TextStyle(color: p.accent)),
+              ),
             TextButton(
               onPressed: busy ? null : load,
               child: Text(tr('↻ Neu laden'), style: TextStyle(color: p.accent)),
@@ -5037,6 +5480,7 @@ class _PreviewShellState extends State<PreviewShell>
           _achNatural = userState.config.achievementsNatural;
           _achCountLibrary = userState.config.achCountLibrary;
           _achCountSteam = userState.config.achCountSteam;
+          _editorOpts = Map.of(userState.config.editorOptions);
           _catalogCache = userState.config.catalogCache;
           _cacheDirCtrl.text = userState.config.cacheDir;
           _cacheStorage = userState.config.cacheStorage;
@@ -9914,6 +10358,7 @@ class _PreviewShellState extends State<PreviewShell>
       'achievements_natural': _achNatural,
       'ach_count_library': _achCountLibrary,
       'ach_count_steam': _achCountSteam,
+      ...StatsEditor.normalizeOptions(_editorOpts),
       'catalog_cache': _catalogCache,
       'achievements_order': _achOrder,
       'playtime_order': _ptOrder,
@@ -10025,7 +10470,7 @@ class _PreviewShellState extends State<PreviewShell>
   }
 
   /// Puts the settings cards side by side. The cards come in their one-column order
-  /// (remote, themes, cache, account, library, playtime, free packages, log); which card
+  /// (remote, themes, cache, account, library, playtime, free packages, log, editor); which card
   /// goes into which column is fixed in [kSettingsColumns], so nothing jumps around when a
   /// card opens or closes.
   Widget _settingsMasonry(List<Widget> cards) {
@@ -10074,6 +10519,142 @@ class _PreviewShellState extends State<PreviewShell>
         ),
       ),
     );
+  }
+
+  /// v3.8.0: one on/off option of the stats & achievement editor, with the recommended value.
+  Widget _editorToggle(AppPalette p, String key, String label) {
+    final rec = kStatsEditorDefaults[key] == true ? tr('an') : tr('aus');
+    return _miniToggleChip(p, tr('{0} (empfohlen: {1})', [label, rec]), _editorOpts[key] == true,
+        (v) => setState(() => _editorOpts[key] = v));
+  }
+
+  /// v3.8.0: one number option of the editor; bad input keeps the last good value.
+  Widget _editorNumber(AppPalette p, String key, String label, {bool decimal = false}) {
+    final def = kStatsEditorDefaults[key] as num;
+    String show(Object? v) {
+      final n = (v as num?) ?? def;
+      return decimal ? (n == n.roundToDouble() ? n.toInt().toString() : n.toString()) : n.toInt().toString();
+    }
+
+    return SizedBox(
+      width: 250,
+      child: TextFormField(
+        key: ValueKey('editor_$key'),
+        initialValue: show(_editorOpts[key]),
+        keyboardType: TextInputType.numberWithOptions(decimal: decimal),
+        style: TextStyle(color: p.text, fontSize: 12),
+        decoration: InputDecoration(isDense: true, labelText: tr('{0} (empfohlen: {1})', [label, show(def)])),
+        onChanged: (v) {
+          final n = StatsEditor.toNum(v.replaceAll(' ', '').replaceAll(',', '.'));
+          if (n == null) return;
+          _editorOpts[key] = decimal ? n.toDouble() : n.round();
+          _editorOpts = StatsEditor.normalizeOptions(_editorOpts);
+        },
+      ),
+    );
+  }
+
+  Widget _editorChoice(AppPalette p, String key, String label, Map<String, String> choices) {
+    final rec = choices[kStatsEditorDefaults[key]] ?? '';
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Flexible(child: Text(tr('{0} (empfohlen: {1})', [label, rec]), style: TextStyle(color: p.text, fontSize: 12))),
+        const SizedBox(width: 8),
+        DropdownButton<String>(
+          key: ValueKey('editor_$key'),
+          value: choices.containsKey(_editorOpts[key]) ? '${_editorOpts[key]}' : '${kStatsEditorDefaults[key]}',
+          dropdownColor: p.surface,
+          style: TextStyle(color: p.text, fontSize: 12),
+          items: [
+            for (final e in choices.entries) DropdownMenuItem(value: e.key, child: Text(e.value)),
+          ],
+          onChanged: (v) => setState(() => _editorOpts[key] = v ?? '${kStatsEditorDefaults[key]}'),
+        ),
+      ],
+    );
+  }
+
+  /// v3.8.0, settings card 8: every option of the stats & achievement editor. The base view holds
+  /// the everyday switches; "Erweitert" opens the rest. Nothing is forced: the defaults are only
+  /// marked as recommended.
+  Widget _editorSettingsCard(AppPalette p) {
+    final confirmChoices = {
+      'always': tr('immer'),
+      'warnings': tr('nur bei Warnungen'),
+      'never': tr('nie'),
+    };
+    final filterChoices = {
+      'all': tr('Alle'),
+      'unlocked': tr('Freigeschaltet'),
+      'locked': tr('Gesperrt'),
+    };
+    return _settingsCard(p, tr('📊 Statistik- & Achievement-Editor'), [
+      Text(
+        tr('Werte wie bei SAM / SGI: Statistiken eines Spiels lesen, ändern und speichern, Achievements einzeln freischalten oder sperren. Öffnen über Rechtsklick auf ein Spiel. Alle Einstellungen landen in config.json; "empfohlen" ist nur ein Vorschlag.'),
+        style: TextStyle(color: p.muted, fontSize: 11.5, height: 1.35),
+      ),
+      const SizedBox(height: 8),
+      Text(tr('Statistiken'), style: TextStyle(color: p.text, fontSize: 12.5, fontWeight: FontWeight.w700)),
+      const SizedBox(height: 6),
+      Wrap(spacing: 8, runSpacing: 8, crossAxisAlignment: WrapCrossAlignment.center, children: [
+        _editorToggle(p, 'stats_editor_enabled', tr('Statistik-Editor anbieten')),
+        _editorToggle(p, 'stats_backup', tr('Vor dem Speichern sichern')),
+        _editorChoice(p, 'stats_confirm', tr('Vor dem Speichern nachfragen'), confirmChoices),
+      ]),
+      const SizedBox(height: 10),
+      Text(tr('Achievements'), style: TextStyle(color: p.text, fontSize: 12.5, fontWeight: FontWeight.w700)),
+      const SizedBox(height: 6),
+      Wrap(spacing: 8, runSpacing: 8, crossAxisAlignment: WrapCrossAlignment.center, children: [
+        _editorToggle(p, 'achv_confirm', tr('Vor Freischalten/Sperren nachfragen')),
+        _editorToggle(p, 'achv_fetch_percent', tr('Globale Prozente laden')),
+        _editorChoice(p, 'achv_default_filter', tr('Filter beim Öffnen'), filterChoices),
+      ]),
+      const SizedBox(height: 6),
+      TextButton.icon(
+        key: const ValueKey('editor_advanced'),
+        onPressed: () => setState(() => _editorAdvanced = !_editorAdvanced),
+        icon: Icon(_editorAdvanced ? Icons.expand_less_rounded : Icons.expand_more_rounded, color: p.accent, size: 18),
+        label: Text(_editorAdvanced ? tr('Erweitert ausblenden') : tr('Erweitert …'),
+            style: TextStyle(color: p.accent, fontSize: 12)),
+      ),
+      if (_editorAdvanced) ...[
+        Text(tr('Grenzen & Schutz'), style: TextStyle(color: p.text, fontSize: 12, fontWeight: FontWeight.w700)),
+        const SizedBox(height: 6),
+        Wrap(spacing: 8, runSpacing: 8, children: [
+          _editorToggle(p, 'stats_respect_limits', tr('Min./Max. des Spiels einhalten')),
+          _editorToggle(p, 'stats_respect_increment_only', tr('"Darf nur steigen" einhalten')),
+          _editorToggle(p, 'stats_respect_max_change', tr('Vor zu großen Sprüngen warnen')),
+          _editorToggle(p, 'stats_edit_protected', tr('Geschützte Statistiken trotzdem ändern')),
+          _editorToggle(p, 'achv_allow_protected', tr('Geschützte Achievements trotzdem ändern')),
+        ]),
+        const SizedBox(height: 10),
+        Text(tr('Anzeige'), style: TextStyle(color: p.text, fontSize: 12, fontWeight: FontWeight.w700)),
+        const SizedBox(height: 6),
+        Wrap(spacing: 8, runSpacing: 8, children: [
+          _editorToggle(p, 'stats_show_protected', tr('Geschützte Statistiken anzeigen')),
+          _editorToggle(p, 'stats_show_avgrate', tr('Durchschnittswerte anzeigen')),
+          _editorNumber(p, 'stats_float_decimals', tr('Nachkommastellen')),
+        ]),
+        const SizedBox(height: 10),
+        Text(tr('Warnungen, Sicherungen & Speichern'),
+            style: TextStyle(color: p.text, fontSize: 12, fontWeight: FontWeight.w700)),
+        const SizedBox(height: 6),
+        Wrap(spacing: 8, runSpacing: 8, children: [
+          _editorNumber(p, 'stats_warn_percent', tr('Warnen ab Änderung in % (0 = nie)'), decimal: true),
+          _editorNumber(p, 'stats_warn_absolute', tr('Warnen ab Änderung um (0 = nie)'), decimal: true),
+          _editorNumber(p, 'stats_backup_keep', tr('Sicherungen je Spiel behalten (0 = alle)')),
+          _editorNumber(p, 'stats_save_wait_seconds', tr('Sekunden warten, bis Steam gespeichert hat')),
+        ]),
+        const SizedBox(height: 10),
+        Text(tr('Zurücksetzen'), style: TextStyle(color: p.text, fontSize: 12, fontWeight: FontWeight.w700)),
+        const SizedBox(height: 6),
+        Wrap(spacing: 8, runSpacing: 8, children: [
+          _editorToggle(p, 'stats_reset_enabled', tr('Knopf "Alles zurücksetzen" zeigen')),
+          _editorToggle(p, 'stats_reset_achievements_too', tr('Beim Zurücksetzen auch Achievements')),
+        ]),
+      ],
+    ]);
   }
 
   Widget _miniToggleChip(AppPalette p, String label, bool value, ValueChanged<bool> onChanged) {
@@ -11585,6 +12166,9 @@ class _PreviewShellState extends State<PreviewShell>
               style: TextStyle(color: p.muted, fontSize: 11.5),
             ),
           ]),
+
+          // Card 8 (v3.8.0): stats & achievement editor
+          _editorSettingsCard(p),
           ]),
         ],
       ),

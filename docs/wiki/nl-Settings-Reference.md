@@ -109,3 +109,22 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `debug_log_level` | `important` | `off` / `important` / `all` |
 | `log_rotate_mb` | 10 | log splitsen bij deze grootte, 0 = nooit |
 | `log_keep_files` | 3 | oude delen bewaren, 0 = alle |
+
+## Statistieken- & prestatie-editor (3.8.0)
+| Sleutel | Standaard | Betekenis |
+|---|---|---|
+| `stats_editor_enabled` | `true` | statistieken-editor aanbieden (rechtsklik → *Statistieken bewerken*) |
+| `stats_confirm` | `always` | vragen voor opslaan: `always` / `warnings` / `never` |
+| `stats_respect_limits` | `true` | min./max. van de game respecteren |
+| `stats_respect_increment_only` | `true` | „mag alleen stijgen” respecteren (`false` = alleen waarschuwen) |
+| `stats_respect_max_change` | `true` | waarschuwen bij grotere sprongen dan de game per opslag toestaat |
+| `stats_edit_protected` | `false` | beschermde statistieken toch wijzigen |
+| `stats_show_protected` / `stats_show_avgrate` | `true` / `true` | beschermde statistieken / gemiddelden tonen |
+| `stats_warn_percent` / `stats_warn_absolute` | 1000 / 1000000 | waarschuwen vanaf een wijziging van zoveel procent / dit bedrag, 0 = nooit |
+| `stats_backup` / `stats_backup_keep` | `true` / 20 | back-up voor opslaan / back-ups per game bewaard, 0 = alle |
+| `stats_reset_enabled` / `stats_reset_achievements_too` | `false` / `false` | *Alles resetten* tonen / ook prestaties resetten |
+| `stats_save_wait_seconds` | 5 | seconden wachten tot Steam heeft opgeslagen |
+| `stats_float_decimals` | 2 | getoonde decimalen |
+| `achv_confirm` / `achv_fetch_percent` | `true` / `true` | vragen voor ontgrendelen/vergrendelen / globale percentages laden |
+| `achv_default_filter` | `all` | filter bij openen: `all` / `unlocked` / `locked` |
+| `achv_allow_protected` | `false` | beschermde prestaties toch wijzigen |

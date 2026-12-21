@@ -9,6 +9,13 @@ Steam Idle Automation bestaat uit twee zelfstandige programma's, elk met een eig
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.8.0] – 2026-12-21
+
+### Toegevoegd – Statistieken- & prestatie-editor
+- **Statistieken bewerken zoals met SAM / SGI:** rechtsklik op een game → *Statistieken bewerken*. Elke statistiek van de game (gehele getallen, decimalen, gemiddelden) staat in de lijst met waarde, standaardwaarde en grenzen. Nieuwe waarden worden getoetst aan de regels van de game (min./max., „mag alleen stijgen”, grootste sprong per opslag) en zeer grote wijzigingen worden gemarkeerd voordat er iets wordt opgeslagen. Elke opslag maakt een back-up die terug te zetten is; een optionele knop *Alles resetten* (standaard uit) zet alle statistieken terug, desgewenst ook de prestaties.
+- **Prestatievenster uitgebreid:** alles selecteren / omkeren / niets, een knop naar de statistieken en nieuwe opties: vragen voor ontgrendelen of vergrendelen, globale percentages laden, filter bij openen, beschermde prestaties toch wijzigen.
+- **Alles tot in detail instelbaar:** 20 instellingen in de nieuwe kaart *Statistieken- & prestatie-editor* (dagelijkse schakelaars plus *Geavanceerd*), allemaal opgeslagen in `config.json`. Niets is verplicht – de standaardwaarden zijn alleen als aanbevolen gemarkeerd.
+
 ## [3.7.9] – 2026-12-21
 
 ### Toegevoegd – AES-256-versleuteling op elk systeem + verhuispakket

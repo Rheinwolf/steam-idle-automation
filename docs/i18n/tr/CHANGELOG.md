@@ -9,6 +9,13 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.8.0] – 2026-12-21
+
+### Eklendi – İstatistik ve başarım düzenleyici
+- **İstatistikleri SAM / SGI gibi düzenleme:** bir oyuna sağ tık → *İstatistikleri düzenle*. Oyunun her istatistiği (tam sayılar, ondalıklar, ortalamalar) değeri, varsayılanı ve sınırlarıyla listelenir. Yeni değerler oyunun kendi kurallarına göre denetlenir (min./maks., “yalnızca artabilir”, kayıt başına en büyük sıçrama) ve çok büyük değişiklikler kaydetmeden önce işaretlenir. Her kayıt geri yüklenebilen bir yedek oluşturur; isteğe bağlı *Her şeyi sıfırla* düğmesi (varsayılan olarak kapalı) tüm istatistikleri, istenirse başarımları da sıfırlar.
+- **Başarım penceresi genişletildi:** tümünü seç / tersine çevir / hiçbiri, istatistiklere giden bir düğme ve yeni seçenekler: açmadan veya kilitlemeden önce sor, küresel yüzdeleri yükle, açılışta filtre, korumalı başarımları yine de değiştir.
+- **Her ayrıntı ayarlanabilir:** yeni *İstatistik ve başarım düzenleyici* kartında 20 ayar (günlük anahtarlar artı *Gelişmiş*), hepsi `config.json` içinde saklanır. Hiçbir şey zorunlu değil – varsayılanlar yalnızca önerilen olarak işaretlidir.
+
 ## [3.7.9] – 2026-12-21
 
 ### Eklendi – Her sistemde AES-256 şifreleme + taşıma paketi

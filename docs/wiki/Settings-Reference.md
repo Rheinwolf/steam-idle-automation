@@ -109,3 +109,22 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `debug_log_level` | `important` | `off` / `important` / `all` |
 | `log_rotate_mb` | 10 | split log at this size, 0 = never |
 | `log_keep_files` | 3 | old parts kept, 0 = all |
+
+## Stats & achievement editor (3.8.0)
+| Key | Default | Meaning |
+|---|---|---|
+| `stats_editor_enabled` | `true` | offer the stats editor (right-click → *Edit stats*) |
+| `stats_confirm` | `always` | ask before saving: `always` / `warnings` / `never` |
+| `stats_respect_limits` | `true` | keep the game's min./max. |
+| `stats_respect_increment_only` | `true` | keep “may only increase” (`false` = only warn) |
+| `stats_respect_max_change` | `true` | warn about bigger jumps than the game allows per save |
+| `stats_edit_protected` | `false` | change protected stats anyway |
+| `stats_show_protected` / `stats_show_avgrate` | `true` / `true` | show protected stats / average rates |
+| `stats_warn_percent` / `stats_warn_absolute` | 1000 / 1000000 | warn from a change of this many percent / this amount, 0 = never |
+| `stats_backup` / `stats_backup_keep` | `true` / 20 | back up before saving / backups kept per game, 0 = all |
+| `stats_reset_enabled` / `stats_reset_achievements_too` | `false` / `false` | show *Reset everything* / reset achievements too |
+| `stats_save_wait_seconds` | 5 | seconds to wait until Steam has saved |
+| `stats_float_decimals` | 2 | decimal places shown |
+| `achv_confirm` / `achv_fetch_percent` | `true` / `true` | ask before unlocking/locking / load global percentages |
+| `achv_default_filter` | `all` | filter when opening: `all` / `unlocked` / `locked` |
+| `achv_allow_protected` | `false` | change protected achievements anyway |

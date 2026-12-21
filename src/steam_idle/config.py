@@ -528,6 +528,27 @@ class Settings:
     cards_check_minutes: int = 20          # card farming: look at the badges page every N minutes
     pause_when_playing: bool = True        # #16: stop idling while you play a game yourself
     pause_ignore: list[int] = field(default_factory=list)  # extra AppIDs that do not count as "playing"
+    # v3.8.0 stats & achievement editor (B): every safety rule is an option, defaults = recommended
+    stats_editor_enabled: bool = True
+    stats_confirm: str = "always"            # always | warnings | never
+    stats_respect_limits: bool = True
+    stats_respect_increment_only: bool = True
+    stats_respect_max_change: bool = True
+    stats_edit_protected: bool = False
+    stats_show_protected: bool = True
+    stats_show_avgrate: bool = True
+    stats_warn_percent: float = 1000.0
+    stats_warn_absolute: float = 1_000_000.0
+    stats_backup: bool = True
+    stats_backup_keep: int = 20
+    stats_reset_enabled: bool = False
+    stats_reset_achievements_too: bool = False
+    stats_save_wait_seconds: int = 5
+    stats_float_decimals: int = 2
+    achv_confirm: bool = True
+    achv_fetch_percent: bool = True
+    achv_default_filter: str = "all"
+    achv_allow_protected: bool = False
     steam_library: str = "steamclient"  # "steamclient" = Steam's own steamclient64.dll (default); "game" = debug: a game's steam_api64.dll
     free_batch_size: int = 0        # 0 = run continuously until Steam's activation limit; 1–50 = pause/pipeline checkpoint
     free_cooldown_minutes: int = 91
@@ -694,6 +715,9 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     settings.pause_when_playing = bool(settings.pause_when_playing)
     # "auto" (old default, game DLL first) and anything unknown become the new default "steamclient".
     settings.steam_library = settings.steam_library if settings.steam_library in ("steamclient", "game") else "steamclient"
+    from .stats_editor import options_from
+    for key, value in options_from(settings).items():
+        setattr(settings, key, value)
     try:
         settings.pause_ignore = sorted({int(x) for x in settings.pause_ignore if int(x) > 0})
     except (TypeError, ValueError):
