@@ -120,3 +120,55 @@ shown_title	الحواسيب في القائمة
 shown_hint	تبقى الحواسيب المخفية مقترنة وتواصل إرسال الإشعارات.
 hidden_show	إظهار %1$d من الحواسيب المخفية
 hidden_hide	إخفاؤها مجددًا
+ios_recommended	(موصى به)
+ios_stop_confirm	هل تريد فعلًا إيقاف %1$s؟
+ios_design	التصميم
+ios_design_hint	مظهر التطبيق. لا شيء إلزامي: القيم الموصى بها مُعلَّمة فقط.
+ios_advanced	متقدم
+ios_look	النمط
+ios_look_auto	تلقائي
+ios_look_glass	Liquid Glass
+ios_look_material	زجاج مصنفر
+ios_look_solid	بطاقات مصمتة
+ios_look_glass_note	يتطلب Liquid Glass نظام iOS 26. هذا الـ iPhone يعمل بـ iOS %1$s، لذا يُستخدم الزجاج المصنفر.
+ios_glass_variant	الزجاج
+ios_glass_regular	عادي
+ios_glass_clear	شفاف
+ios_tint	تلوين الزجاج بلون الحالة
+ios_accent	لون التمييز
+ios_acc_steam	أزرق Steam
+ios_acc_purple	بنفسجي
+ios_acc_green	أخضر
+ios_acc_orange	برتقالي
+ios_acc_pink	وردي
+ios_acc_teal	فيروزي
+ios_background	الخلفية
+ios_bg_aurora	شفق متحرك
+ios_bg_gradient	تدرج ثابت
+ios_bg_art	غلاف لعبة قيد التشغيل
+ios_bg_plain	سادة
+ios_scheme	المظهر
+ios_scheme_dark	داكن
+ios_scheme_light	فاتح
+ios_scheme_system	مثل الـ iPhone
+ios_haptics	اهتزاز عند اللمس
+ios_interactive	الزجاج يتفاعل مع اللمس
+ios_morph	حركات اندماج الزجاج
+ios_radius	نصف قطر الزوايا
+ios_spacing	المسافة بين البطاقات
+ios_bg_speed	سرعة حركة الخلفية
+ios_tab_minimize	تصغير شريط التبويبات عند التمرير (iOS 26)
+ios_accessory	شريط الحالة فوق التبويبات (iOS 26)
+ios_covers	عرض أغلفة الألعاب
+ios_progress	عرض التقدم
+ios_progress_ring	حلقة
+ios_progress_bar	شريط
+ios_refresh	التحديث كل
+ios_seconds_n	%1$d ث
+ios_log_lines	أسطر السجل
+ios_log_size	حجم نص السجل
+ios_confirm_stop	السؤال قبل الإيقاف
+ios_reset_design	إعادة التصميم إلى الموصى به
+ios_notify_kinds	ما الذي يتم الإشعار به
+ios_preview	معاينة
+ios_done	تم

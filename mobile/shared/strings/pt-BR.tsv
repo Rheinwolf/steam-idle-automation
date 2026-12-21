@@ -120,3 +120,55 @@ shown_title	PCs na lista
 shown_hint	PCs ocultos continuam pareados e enviando notificações.
 hidden_show	Mostrar %1$d PCs ocultos
 hidden_hide	Ocultar de novo
+ios_recommended	(recomendado)
+ios_stop_confirm	Parar mesmo %1$s?
+ios_design	Visual
+ios_design_hint	Como o app aparece. Nada é obrigatório: os valores recomendados só estão marcados.
+ios_advanced	Avançado
+ios_look	Estilo
+ios_look_auto	Automático
+ios_look_glass	Liquid Glass
+ios_look_material	Vidro fosco
+ios_look_solid	Cartões sólidos
+ios_look_glass_note	Liquid Glass precisa do iOS 26. Este iPhone tem iOS %1$s, então é usado vidro fosco.
+ios_glass_variant	Vidro
+ios_glass_regular	Normal
+ios_glass_clear	Transparente
+ios_tint	Colorir o vidro com a cor do estado
+ios_accent	Cor de destaque
+ios_acc_steam	Azul Steam
+ios_acc_purple	Roxo
+ios_acc_green	Verde
+ios_acc_orange	Laranja
+ios_acc_pink	Rosa
+ios_acc_teal	Turquesa
+ios_background	Fundo
+ios_bg_aurora	Aurora animada
+ios_bg_gradient	Degradê fixo
+ios_bg_art	Capa de um jogo em execução
+ios_bg_plain	Liso
+ios_scheme	Aparência
+ios_scheme_dark	Escuro
+ios_scheme_light	Claro
+ios_scheme_system	Como o iPhone
+ios_haptics	Vibrar ao tocar
+ios_interactive	O vidro reage ao toque
+ios_morph	Animações de vidro que se fundem
+ios_radius	Raio dos cantos
+ios_spacing	Espaço entre cartões
+ios_bg_speed	Velocidade da animação do fundo
+ios_tab_minimize	Reduzir a barra de abas ao rolar (iOS 26)
+ios_accessory	Barra de status acima das abas (iOS 26)
+ios_covers	Mostrar capas dos jogos
+ios_progress	Indicador de progresso
+ios_progress_ring	Anel
+ios_progress_bar	Barra
+ios_refresh	Atualizar a cada
+ios_seconds_n	%1$d s
+ios_log_lines	Linhas do registro
+ios_log_size	Tamanho do texto do registro
+ios_confirm_stop	Perguntar antes de parar
+ios_reset_design	Restaurar o visual recomendado
+ios_notify_kinds	Sobre o que avisar
+ios_preview	Pré-visualização
+ios_done	OK

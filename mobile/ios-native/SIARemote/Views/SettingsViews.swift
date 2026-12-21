@@ -1,0 +1,240 @@
+import SwiftUI
+
+/// "Name (recommended)" for the default choice – nothing is forced, the default is only marked.
+func rec(_ label: String, _ isDefault: Bool) -> String { isDefault ? "\(label) \(t("ios_recommended"))" : label }
+
+/// Settings of the open PC: parallel games, notifications, offline alarm, about, forget.
+struct PCSettingsView: View {
+    @Environment(AppModel.self) private var model
+    @Environment(\.design) private var d
+    @State private var slots: Double?
+    @State private var askForget = false
+    @State private var appSettings = false
+
+    var body: some View {
+        if let pc = model.current {
+            Form {
+                if let st = model.status, model.can("set_playtime_slots") {
+                    Section(t("slots")) {
+                        let v = slots ?? Double(min(32, max(1, st.playtime.slots)))
+                        HStack {
+                            Slider(value: Binding(get: { v }, set: { slots = $0 }), in: 1...32, step: 1) { editing in
+                                if !editing, let s = slots {
+                                    Task { await model.action("set_playtime_slots", ["value": Int(s)]); slots = nil }
+                                }
+                            }
+                            Text("\(Int(v))").monospacedDigit().frame(width: 32)
+                        }
+                    }
+                    .listRowBackground(rowBackground)
+                }
+                Section {
+                    Toggle(t("notifications_text"), isOn: Binding(get: { pc.notify }, set: { on in Task { await model.setNotify(pc.id, on) } }))
+                    if pc.notify {
+                        Toggle(t("offline_alarm_text"), isOn: Binding(get: { pc.offlineAlarm }, set: { model.setOfflineAlarm(pc.id, on: $0) }))
+                        if pc.offlineAlarm {
+                            Picker(t("offline_after"), selection: Binding(get: { [15, 30, 60, 120, 240].contains(pc.offlineMinutes) ? pc.offlineMinutes : 30 },
+                                                                         set: { model.setOfflineAlarm(pc.id, minutes: $0) })) {
+                                ForEach([15, 30, 60, 120, 240], id: \.self) { Text(rec(t("minutes_n", $0), $0 == 30)).tag($0) }
+                            }
+                        }
+                    }
+                } header: { Text(t("notifications")) }
+                .listRowBackground(rowBackground)
+
+                Section(t("about")) {
+                    LabeledContent(t("pc_program"), value: "\(pc.programLabel) v\(model.status?.version ?? pc.version)")
+                    LabeledContent(t("pair_host"), value: "\(pc.host):\(pc.port)")
+                    Label(pc.encrypted ? "\(t("enc_on")) · \(Pairing.prettyFingerprint(pc.fp, groups: 4))" : t("enc_off"),
+                          systemImage: pc.encrypted ? "lock.fill" : "lock.open.trianglebadge.exclamationmark")
+                        .foregroundStyle(pc.encrypted ? Sia.ok : Sia.warn)
+                    Text(t("app_version", AppInfo.version)).foregroundStyle(.secondary)
+                }
+                .listRowBackground(rowBackground)
+
+                Section {
+                    Button { appSettings = true } label: { Label(t("settings_title"), systemImage: "paintpalette") }
+                    Button(role: .destructive) { askForget = true } label: { Label(t("forget_pc"), systemImage: "trash") }
+                }
+                .listRowBackground(rowBackground)
+            }
+            .confirmationDialog(t("forget_confirm", pc.name), isPresented: $askForget, titleVisibility: .visible) {
+                Button(t("remove"), role: .destructive) { model.forget(pc.id) }
+                Button(t("cancel"), role: .cancel) {}
+            }
+            .sheet(isPresented: $appSettings) { AppSettingsView() }
+        }
+    }
+
+    private var rowBackground: some View { RowBackground() }
+}
+
+/// Row background of the settings lists: glass-like on every look.
+struct RowBackground: View {
+    @Environment(\.design) private var d
+    var body: some View {
+        Rectangle().fill(d.mode == .solid ? AnyShapeStyle(Sia.card) : AnyShapeStyle(.ultraThinMaterial))
+    }
+}
+
+enum AppInfo {
+    static var version: String { Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "?" }
+}
+
+/// Settings of the app itself: start screen, shown PCs, design (basic + Advanced), behaviour, notifications.
+struct AppSettingsView: View {
+    @Environment(AppModel.self) private var model
+    @Environment(\.dismiss) private var dismiss
+    @State private var advanced = false
+
+    var body: some View {
+        let r = AppPrefs.recommended
+        NavigationStack {
+            Form {
+                Section {
+                    DesignPreview()
+                        .listRowInsets(EdgeInsets())
+                        .listRowBackground(Color.clear)
+                }
+
+                Section {
+                    picker(t("ios_look"), \.look, [("auto", t("ios_look_auto")), ("glass", t("ios_look_glass")),
+                                                   ("material", t("ios_look_material")), ("solid", t("ios_look_solid"))], r.look)
+                    if !Design.liquidAvailable && (model.prefs.look == "auto" || model.prefs.look == "glass") {
+                        Text(t("ios_look_glass_note", UIDevice.current.systemVersion)).font(.footnote).foregroundStyle(.secondary)
+                    }
+                    picker(t("ios_glass_variant"), \.glassVariant, [("regular", t("ios_glass_regular")), ("clear", t("ios_glass_clear"))], r.glassVariant)
+                    toggle(t("ios_tint"), \.tintByStatus)
+                    picker(t("ios_accent"), \.accent, Sia.accents.map { ($0.0, t("ios_acc_\($0.0)")) }, r.accent)
+                    picker(t("ios_background"), \.background, [("aurora", t("ios_bg_aurora")), ("gradient", t("ios_bg_gradient")),
+                                                               ("art", t("ios_bg_art")), ("plain", t("ios_bg_plain"))], r.background)
+                    picker(t("ios_scheme"), \.scheme, [("dark", t("ios_scheme_dark")), ("light", t("ios_scheme_light")),
+                                                       ("system", t("ios_scheme_system"))], r.scheme)
+                    toggle(t("ios_haptics"), \.haptics)
+                } header: { Text(t("ios_design")) } footer: { Text(t("ios_design_hint")) }
+                .listRowBackground(RowBackground())
+
+                Section {
+                    DisclosureGroup(t("ios_advanced"), isExpanded: $advanced) {
+                        toggle(t("ios_interactive"), \.interactiveGlass)
+                        toggle(t("ios_morph"), \.morphing)
+                        slider(t("ios_radius"), \.cornerRadius, 8...32, 1, r.cornerRadius, "%.0f pt")
+                        slider(t("ios_spacing"), \.cardSpacing, 6...28, 1, r.cardSpacing, "%.0f pt")
+                        slider(t("ios_bg_speed"), \.backgroundSpeed, 0.25...3, 0.25, r.backgroundSpeed, "%.2f×")
+                        toggle(t("ios_tab_minimize"), \.tabBarMinimize)
+                        toggle(t("ios_accessory"), \.statusAccessory)
+                        toggle(t("ios_covers"), \.showCovers)
+                        picker(t("ios_progress"), \.progressStyle, [("ring", t("ios_progress_ring")), ("bar", t("ios_progress_bar"))], r.progressStyle)
+                        stepper(t("ios_refresh"), \.refreshSeconds, 1...60, r.refreshSeconds) { t("ios_seconds_n", $0) }
+                        stepper(t("ios_log_lines"), \.logLines, 20...1000, r.logLines, step: 20) { "\($0)" }
+                        slider(t("ios_log_size"), \.logFontSize, 8...18, 0.5, r.logFontSize, "%.1f pt")
+                        toggle(t("ios_confirm_stop"), \.confirmStop)
+                        Button(t("ios_reset_design"), role: .destructive) {
+                            var p = model.prefs; p.resetDesign(); model.setPrefs(p)
+                        }
+                    }
+                }
+                .listRowBackground(RowBackground())
+
+                Section(t("ios_notify_kinds")) {
+                    toggle(t("n_game_finished", "…"), \.notifyGameFinished)
+                    toggle(t("n_finished", "…"), \.notifyModuleFinished)
+                    toggle(t("n_stopped", "…"), \.notifyStopped)
+                    toggle(t("n_standby", "…"), \.notifyStandby)
+                    toggle(t("n_free_claimed", "…"), \.notifyFreeClaimed)
+                    toggle(t("n_started", "…"), \.notifyStarted)
+                }
+                .listRowBackground(RowBackground())
+
+                Section {
+                    picker(t("start_title"), \.start, [("auto", t("start_auto")), ("overview", t("start_overview")), ("last", t("start_last"))]
+                           + model.pcs.map { ($0.id, t("start_pc", $0.name)) }, r.start)
+                } header: { Text(t("start_title")) } footer: { Text(t("start_hint")) }
+                .listRowBackground(RowBackground())
+
+                if model.pcs.count > 1 {
+                    Section {
+                        ForEach(model.pcs) { pc in
+                            Toggle(isOn: Binding(get: { !model.prefs.hidden.contains(pc.id) }, set: { model.setHidden(pc.id, !$0) })) {
+                                VStack(alignment: .leading) {
+                                    Text(pc.name)
+                                    Text("\(pc.host):\(pc.port)").font(.caption).foregroundStyle(.secondary)
+                                }
+                            }
+                        }
+                    } header: { Text(t("shown_title")) } footer: { Text(t("shown_hint")) }
+                    .listRowBackground(RowBackground())
+                }
+
+                Section { Text(t("app_version", AppInfo.version)).foregroundStyle(.secondary) }
+                    .listRowBackground(RowBackground())
+            }
+            .scrollContentBackground(.hidden)
+            .navigationTitle(t("settings_title"))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar { ToolbarItem(placement: .confirmationAction) { Button(t("ios_done")) { dismiss() } } }
+        }
+        .presentationBackground(.ultraThinMaterial)
+    }
+
+    // MARK: - small builders bound to one key of the preferences
+
+    private func binding<T>(_ key: WritableKeyPath<AppPrefs, T>) -> Binding<T> {
+        Binding(get: { model.prefs[keyPath: key] }, set: { v in var p = model.prefs; p[keyPath: key] = v; model.setPrefs(p) })
+    }
+
+    private func toggle(_ title: String, _ key: WritableKeyPath<AppPrefs, Bool>) -> some View {
+        Toggle(rec(title, AppPrefs.recommended[keyPath: key]), isOn: binding(key))
+    }
+
+    private func picker(_ title: String, _ key: WritableKeyPath<AppPrefs, String>, _ options: [(String, String)], _ def: String) -> some View {
+        Picker(title, selection: binding(key)) {
+            ForEach(options, id: \.0) { Text(rec($0.1, $0.0 == def)).tag($0.0) }
+        }
+    }
+
+    private func slider(_ title: String, _ key: WritableKeyPath<AppPrefs, Double>, _ range: ClosedRange<Double>, _ step: Double,
+                        _ def: Double, _ fmt: String) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            HStack {
+                Text(title)
+                Spacer()
+                Text(String(format: fmt, model.prefs[keyPath: key])).monospacedDigit().foregroundStyle(.secondary)
+            }
+            Slider(value: binding(key), in: range, step: step)
+            Text(rec(String(format: fmt, def), true)).font(.caption2).foregroundStyle(.secondary)
+        }
+    }
+
+    private func stepper(_ title: String, _ key: WritableKeyPath<AppPrefs, Int>, _ range: ClosedRange<Int>, _ def: Int,
+                         step: Int = 1, _ label: @escaping (Int) -> String) -> some View {
+        Stepper(value: binding(key), in: range, step: step) {
+            HStack {
+                Text(title)
+                Spacer()
+                Text(rec(label(model.prefs[keyPath: key]), model.prefs[keyPath: key] == def)).monospacedDigit().foregroundStyle(.secondary)
+            }
+        }
+    }
+}
+
+/// A live sample of the chosen look at the top of the settings.
+private struct DesignPreview: View {
+    @Environment(\.design) private var d
+    var body: some View {
+        GlassGroup {
+            HStack(spacing: d.spacing) {
+                VStack(alignment: .leading, spacing: 8) {
+                    Label(t("ios_preview"), systemImage: "sparkles").font(.headline)
+                    ProgressView2(value: 0.72, caption: t("progress_done", 72, 1100, 1510))
+                }
+                .padding(14)
+                .siaCard(d, tint: Sia.ok)
+                Image(systemName: "play.fill").font(.title2).foregroundStyle(Sia.ok)
+                    .frame(width: 58, height: 58)
+                    .siaCapsule(d, tint: Sia.ok)
+            }
+        }
+        .padding(.vertical, 8)
+    }
+}
