@@ -26,7 +26,7 @@ User guide: [wiki → AI assistants](https://github.com/Rheinwolf/steam-idle-aut
 
 Python uses only the standard library here, Flutter only `dart:io`, the bridge only Node's own modules.
 
-**One source:** tools, texts and prompts live in `mcp_core.py`. `python packaging/gen_mcp_files.py` makes the rest from it: `mcp_tools.dart`, the bridge's `offline.json` and the extension `steam-idle.mcpb` for both programs. `--check` compares (tests), `--mcpb <file>` writes only the extension.
+**One source:** tools, texts and prompts live in `mcp_core.py`. `python packaging/gen_mcp_files.py` makes the rest from it: `mcp_tools.dart`, the bridge's `offline.json` and the extension `steam-idle.mcpb` for both programs. `--check` compares (tests), `--mcpb` writes only the extension, named like on the release page.
 
 ## Claude extension and plugin
 

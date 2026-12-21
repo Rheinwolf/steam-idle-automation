@@ -693,7 +693,9 @@ class StoreSearchTabMixin:
                 self._ss_tags_busy = False
                 if error:
                     self.log(self.t("ss_tags_failed", error=error))
-                elif self._ss_vtable is not None:
+                    return
+                self._ff_tags_loaded()   # v3.9.4: the Free Packages fine filter shows the same names
+                if self._ss_vtable is not None:
                     self._ss_vtable.set_data(self._ss_hits, self._ss_format, key_fn=lambda h: str(h.appid))
             self.events.put(("call", done))
 

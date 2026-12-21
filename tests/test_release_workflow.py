@@ -69,8 +69,7 @@ class ReleaseWorkflowTest(unittest.TestCase):
 
     def test_claude_extension_in_every_release(self):
         """v3.9.9: the newest AI plugin file is attached by itself, with its own link near the top."""
-        self.assertIn('gen_mcp_files.py --mcpb "SteamIdleAutomation-v${{ steps.v.outputs.version }}-Claude-Extension.mcpb"',
-                      self.text)
+        self.assertIn("run: python3 packaging/gen_mcp_files.py --mcpb\n", self.text)
         self.assertEqual(self.text.count("SteamIdleAutomation-*-Claude-Extension.mcpb"), 2)  # create + upload again
         link = self.text.index("](${dl}-Claude-Extension.mcpb)")
         self.assertLess(self.text.index("## ⬇️ Downloads"), link)

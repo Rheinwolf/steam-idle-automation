@@ -3302,6 +3302,12 @@ from .i18n_store_search import TEXTS as _STORE_SEARCH_TEXTS  # noqa: E402
 for _lang, _texts in _STORE_SEARCH_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
+# v3.9.4: Free Packages fine filter, also in its own file (all 17 languages)
+from .i18n_free_filter import TEXTS as _FREE_FILTER_TEXTS  # noqa: E402
+
+for _lang, _texts in _FREE_FILTER_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
 # v3.9.5: playing on another device, also in their own file (all 17 languages)
 from .i18n_other_device import TEXTS as _OTHER_DEVICE_TEXTS  # noqa: E402
 
