@@ -259,6 +259,7 @@ Het programma spreekt **MCP** (Model Context Protocol), de open standaard die Cl
 | 3.9.6 | Collecties vullen zichzelf met regels (demo's, 100 %, genre, tags, beoordeling …), met voorbeeld en back-up | ✅ |
 | 3.9.7 | Ontgrendeltempo als bij echt spelen: volgorde en pauzes uit wereldwijde percentages of het openbare profiel van een vriend | ✅ |
 | 3.9.9 | AI-assistenten ook in het Flutter-programma; echte Claude-plugin in elke release; verbindvenster met lampjes | ✅ |
+| 4.0.2 | Zonder wachtwoord wisselen tussen je eigen Steam-accounts; elk account met eigen lijsten en instellingen | ✅ |
 
 ## Community
 

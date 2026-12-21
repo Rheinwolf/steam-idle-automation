@@ -26,6 +26,11 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `minimize_to_tray` | wył. | przycisk Minimalizuj także chowa okno przy zegarze |
 | `remember_window` | wł. | otwieraj na tym samym monitorze, w tym samym miejscu i rozmiarze, zmaksymalizowane/pełny ekran jak ostatnio |
 | `test_appid` | 480 | gra dla przycisku testu |
+| `account_confirm` / `account_show_login` / `account_allow_unsaved` | wł. / wył. / wył. | Pytaj przed przełączeniem / Pokazuj nazwy logowania / Zezwalaj też na konta bez zapamiętanego logowania (Steam zapyta o hasło) |
+| `account_after` | `none` (`same`, `last`) | Konta Steam – Po przełączeniu: `none` = Niczego nie uruchamiaj, `same` = Kontynuuj to, co działało wcześniej, `last` = Uruchom to, co ostatnio działało na tym koncie |
+| `account_parts` | `lists, free, targets, library` | Osobno dla każdego konta: `lists` = Ukończone gry, `free` = Historia Free Packages, `targets` = Ustawienia czasu gry i osiągnięć, `library` = Wykluczenia i filtry biblioteki |
+| `account_start_steam` / `account_silent` / `account_go_online` | wł. / wł. / wł. | Potem ponownie uruchom Steam / Uruchamiaj Steam zminimalizowany / Wyłącz tryb offline Steam dla konta |
+| `account_force_close` / `account_shutdown_seconds` / `account_login_seconds` / `account_backup_keep` | wył. / 60 / 120 / 10 | Wymuś zakończenie Steam, jeśli się nie zamknie (zapisy w chmurze mogą być niepełne) / Ile sekund czekać na zamknięcie Steam / Ile sekund czekać na zalogowanie / Ile kopii zachować (0 = wszystkie) |
 
 ## Biblioteka
 | Klucz | Domyślnie | Znaczenie |

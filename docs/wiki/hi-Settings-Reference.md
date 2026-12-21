@@ -26,6 +26,11 @@
 | `minimize_to_tray` | बंद | मिनिमाइज़ बटन भी विंडो को घड़ी के पास छिपाता है |
 | `remember_window` | चालू | पिछली बार की तरह उसी मॉनिटर, उसी जगह और आकार में, मैक्सिमाइज़/फ़ुलस्क्रीन खोलें |
 | `test_appid` | 480 | टेस्ट बटन का गेम |
+| `account_confirm` / `account_show_login` / `account_allow_unsaved` | चालू / बंद / बंद | बदलने से पहले पूछें / लॉगिन नाम दिखाएँ / बिना याद रखे लॉगिन वाले खाते भी चलने दें (Steam तब पासवर्ड पूछेगा) |
+| `account_after` | `none` (`same`, `last`) | Steam खाते – बदलने के बाद: `none` = कुछ शुरू न करें, `same` = जो चल रहा था उसे जारी रखें, `last` = उस खाते पर जो आख़िर में चला था उसे शुरू करें |
+| `account_parts` | `lists, free, targets, library` | हर खाते के लिए अलग: `lists` = पूरे हुए गेम, `free` = Free Packages का इतिहास, `targets` = खेल-समय और उपलब्धि सेटिंग्स, `library` = अपवाद और लाइब्रेरी फ़िल्टर |
+| `account_start_steam` / `account_silent` / `account_go_online` | चालू / चालू / चालू | बाद में Steam फिर शुरू करें / Steam को छोटा करके शुरू करें / खाते के लिए Steam का ऑफ़लाइन मोड बंद करें |
+| `account_force_close` / `account_shutdown_seconds` / `account_login_seconds` / `account_backup_keep` | बंद / 60 / 120 / 10 | Steam बंद न हो तो ज़बरदस्ती समाप्त करें (क्लाउड सेव अधूरे रह सकते हैं) / Steam के बंद होने तक प्रतीक्षा के सेकंड / साइन-इन की प्रतीक्षा के सेकंड / कितने बैकअप रखें (0 = सभी) |
 
 ## लाइब्रेरी
 | कुंजी | डिफ़ॉल्ट | अर्थ |

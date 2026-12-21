@@ -4,6 +4,11 @@
 
 Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [4.0.2] – 2026-12-21
+
+Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+- **Testy:** +9 (`flutter_preview/test/account_switch_test.dart`)
+
 ## [3.9.9] – 2026-12-21
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).

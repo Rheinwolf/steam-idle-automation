@@ -264,6 +264,7 @@ Das Programm spricht **MCP** (Model Context Protocol), den offenen Standard, den
 | 3.9.6 | Sammlungen füllen sich nach Regeln von selbst (Demos, 100 %, Genre, Tags, Bewertung …), mit Vorschau und Backup | ✅ |
 | 3.9.7 | Freischalt-Tempo wie durchgespielt: Reihenfolge und Pausen aus weltweiten Quoten oder dem öffentlichen Profil eines Freundes | ✅ |
 | 3.9.9 | KI-Assistenten auch im Flutter-Programm; echtes Claude-Plugin in jedem Release; Verbinden-Fenster mit Lampen | ✅ |
+| 4.0.2 | Zwischen eigenen Steam-Konten ohne Passwort wechseln; jedes Konto mit eigenen Listen und Einstellungen | ✅ |
 
 ## Community
 

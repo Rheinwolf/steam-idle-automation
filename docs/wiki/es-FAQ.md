@@ -11,6 +11,9 @@ No. Solo es útil *un* juego instalado, porque se toma prestado su `steam_api64.
 **¿Puedo jugar normalmente mientras tanto?**
 Sí. Desde 3.1.6 el idle se pausa mientras juegas. Tus amigos pueden ver el juego en idle como «jugando». Desde 3.9.5 también cuando juegas en otro dispositivo, p. ej. una Steam Deck.
 
+**¿Puedo usar varias cuentas de Steam?**
+Sí, desde la 4.0.2: *Ajustes → Cuentas de Steam* cambia sin contraseña entre las cuentas que Steam ya recuerda. Solo hay una cuenta conectada a la vez, así que solo una hace idle a la vez.
+
 **¿Por qué 30 juegos y no más?**
 Steam permite 32 a la vez por cuenta. 30 te deja margen.
 

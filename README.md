@@ -271,6 +271,7 @@ The program speaks **MCP** (Model Context Protocol), the open standard that Clau
 | 3.9.6 | Collections fill themselves by rules (demos, 100 %, genre, tags, rating …), with preview and backup | ✅ |
 | 3.9.7 | Unlock pace like a playthrough: order and pauses from the worldwide rates or a friend's public profile | ✅ |
 | 3.9.9 | AI assistants in the Flutter program too; real Claude plugin in every release; connect window with lamps | ✅ |
+| 4.0.2 | Switch between your own Steam accounts without a password; every account with its own lists and settings | ✅ |
 
 ## For developers
 

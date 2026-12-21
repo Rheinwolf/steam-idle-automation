@@ -26,6 +26,11 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `minimize_to_tray` | désactivé | le bouton Réduire cache aussi la fenêtre près de l'horloge |
 | `remember_window` | activé | rouvrir sur le même écran, au même endroit et à la même taille, agrandie/plein écran comme la dernière fois |
 | `test_appid` | 480 | jeu du bouton de test |
+| `account_confirm` / `account_show_login` / `account_allow_unsaved` | activé / désactivé / désactivé | Demander avant de changer / Afficher les noms de connexion / Autoriser aussi les comptes sans connexion mémorisée (Steam demande alors le mot de passe) |
+| `account_after` | `none` (`same`, `last`) | Comptes Steam – Après le changement: `none` = Ne rien démarrer, `same` = Continuer ce qui tournait avant, `last` = Démarrer ce qui tournait en dernier sur ce compte |
+| `account_parts` | `lists, free, targets, library` | Séparé pour chaque compte: `lists` = Jeux terminés, `free` = Historique des Free Packages, `targets` = Réglages du temps de jeu et des succès, `library` = Exclusions et filtres de la bibliothèque |
+| `account_start_steam` / `account_silent` / `account_go_online` | activé / activé / activé | Redémarrer Steam ensuite / Démarrer Steam réduit / Désactiver le mode hors ligne de Steam pour le compte |
+| `account_force_close` / `account_shutdown_seconds` / `account_login_seconds` / `account_backup_keep` | désactivé / 60 / 120 / 10 | Forcer l'arrêt de Steam s'il ne se ferme pas (les sauvegardes cloud peuvent être incomplètes) / Secondes d'attente jusqu'à la fermeture de Steam / Secondes d'attente de la connexion / Sauvegardes à conserver (0 = toutes) |
 
 ## Bibliothèque
 | Clé | Défaut | Signification |

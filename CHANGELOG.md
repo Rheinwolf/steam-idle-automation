@@ -9,6 +9,14 @@ Steam Idle Automation consists of two separate programs. Each one has its own ch
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.0.2] – 2026-12-21
+
+### Added – Switch between your own Steam accounts without a password
+- **One click instead of signing in:** *Settings → Steam accounts* lists the accounts Steam on this PC already remembers. The program stops what is running, closes Steam, sets the other account and starts Steam again. Passwords are never read, asked for or stored.
+- **Every account keeps its own things:** finished games, Free Packages history, playtime and achievement settings, exclusions, Web API key and store login belong to one account and come back when you return. You choose what is kept apart. If one program switches, the other one follows.
+- **Nothing gets lost:** the two Steam settings are backed up before every switch and put back if something fails, a switch interrupted by a crash is finished on the next start, and afterwards the program checks who really signed in.
+- **After the switch** nothing starts by default; if you like, what was running before or what ran last on that account. Under *Advanced*: waiting times, number of backups, offline mode, start Steam minimized, show login names (`account_*` in `config.json`).
+
 ## [3.9.9] – 2026-12-21
 
 ### New – AI assistants in both programs, with a real Claude plugin

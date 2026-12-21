@@ -26,6 +26,11 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `minimize_to_tray` | off | anche il pulsante Riduci nasconde la finestra accanto all'orologio |
 | `remember_window` | on | riapri sullo stesso monitor, nello stesso punto e della stessa dimensione, ingrandita/a schermo intero come l'ultima volta |
 | `test_appid` | 480 | gioco del pulsante di prova |
+| `account_confirm` / `account_show_login` / `account_allow_unsaved` | sì / no / no | Chiedere prima di cambiare / Mostrare i nomi di accesso / Consentire anche account senza accesso memorizzato (Steam chiederà la password) |
+| `account_after` | `none` (`same`, `last`) | Account Steam – Dopo il cambio: `none` = Non avviare nulla, `same` = Continuare ciò che era in esecuzione, `last` = Avviare ciò che girava per ultimo su quell'account |
+| `account_parts` | `lists, free, targets, library` | Separato per ogni account: `lists` = Giochi completati, `free` = Cronologia dei Free Packages, `targets` = Impostazioni di tempo di gioco e achievement, `library` = Esclusioni e filtri della libreria |
+| `account_start_steam` / `account_silent` / `account_go_online` | sì / sì / sì | Riavviare Steam dopo / Avviare Steam ridotto a icona / Disattivare la modalità offline di Steam per l'account |
+| `account_force_close` / `account_shutdown_seconds` / `account_login_seconds` / `account_backup_keep` | no / 60 / 120 / 10 | Terminare Steam forzatamente se non si chiude (i salvataggi cloud possono essere incompleti) / Secondi di attesa per la chiusura di Steam / Secondi di attesa per l'accesso / Copie da conservare (0 = tutte) |
 
 ## Libreria
 | Chiave | Predefinito | Significato |

@@ -22,6 +22,7 @@
 | `keys_redeemed.json` | 登録したキー、**マスク済み** |
 | `remote_tls_cert.pem`、`remote_tls_key.pem`、`remote_tls.json` | スマホリモコンの証明書 |
 | `steam_idle.log`（＋分割ファイル） | ログファイル |
+| `accounts/` (4.0.2) | 使用していないアカウントのリストと設定。アカウントごとに 1 フォルダー、秘密情報は暗号化。`steam_backup/` には Steam の設定のバックアップが入ります。移行パッケージに含まれるログイン情報は使用中のアカウントの分だけです |
 | `savegames/`、`collections_backup/` | バックアップ |
 | `location.json`（ユーザーごと） | どのデータフォルダーが有効か |
 

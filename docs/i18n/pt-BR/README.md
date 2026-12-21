@@ -259,6 +259,7 @@ O programa fala **MCP** (Model Context Protocol), o padrão aberto que Claude, C
 | 3.9.6 | As coleções se enchem sozinhas por regras (demos, 100 %, gênero, tags, avaliação …), com prévia e backup | ✅ |
 | 3.9.7 | Ritmo de desbloqueio como uma jogatina real: ordem e pausas pelas taxas mundiais ou pelo perfil público de um amigo | ✅ |
 | 3.9.9 | Assistentes de IA também no programa Flutter; plugin de verdade para o Claude em cada versão; janela de conexão com luzes | ✅ |
+| 4.0.2 | Trocar entre suas próprias contas Steam sem senha; cada conta com suas listas e configurações | ✅ |
 
 ## Comunidade
 

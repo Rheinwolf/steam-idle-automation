@@ -26,6 +26,11 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `minimize_to_tray` | off | the minimize button also hides the window next to the clock |
 | `remember_window` | on | reopen on the same monitor, spot and size, maximized/fullscreen like last time |
 | `test_appid` | 480 | game for the test button |
+| `account_confirm` / `account_show_login` / `account_allow_unsaved` | on / off / off | Ask before switching / Show login names / Also allow accounts without a remembered login (Steam then asks for the password) |
+| `account_after` | `none` (`same`, `last`) | Steam accounts – After the switch: `none` = Start nothing, `same` = Continue what was running before, `last` = Start what ran last on that account |
+| `account_parts` | `lists, free, targets, library` | Separate for each account: `lists` = Finished games, `free` = Free Packages history, `targets` = Playtime and achievement settings, `library` = Exclusions and library filters |
+| `account_start_steam` / `account_silent` / `account_go_online` | on / on / on | Start Steam again afterwards / Start Steam minimized / Turn off Steam's offline mode for the account |
+| `account_force_close` / `account_shutdown_seconds` / `account_login_seconds` / `account_backup_keep` | off / 60 / 120 / 10 | End Steam by force if it does not close (cloud saves may be incomplete) / Seconds to wait until Steam has closed / Seconds to wait for the sign-in / Backups to keep (0 = all) |
 
 ## Library
 | Key | Default | Meaning |
