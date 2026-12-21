@@ -13,6 +13,7 @@ Steam Idle Automation consta de dos programas independientes, cada uno con su pr
 
 ### Corregido – Las descargas para Windows de 3.7.4 vuelven a estar completas
 - **Versión de Windows completa:** 3.7.4 salió sin el instalador de Windows ni la app Flutter para Windows, porque las pruebas de Flutter en Windows no podían borrar sus carpetas temporales mientras `steam_cache.db` seguía abierto (Windows bloquea los archivos abiertos). Ahora las pruebas cierran antes la base de datos y cada pull request ejecuta también las pruebas de Flutter en Windows, para detectarlo antes de una versión. Los programas no cambian: 3.7.5 es 3.7.4 con todas las descargas.
+- **La app Python vuelve a arrancar:** la app Python empaquetada de 3.7.4 se detenía enseguida con «No module named 'sqlite3'», porque la compilación aún dejaba fuera SQLite, de antes de `steam_cache.db`. SQLite vuelve a incluirse y cada compilación arranca ahora el programa terminado con `--self-check` (todos los módulos y una pasada por `steam_cache.db`) antes de publicar nada.
 
 ## [3.7.4] – 2026-12-21
 

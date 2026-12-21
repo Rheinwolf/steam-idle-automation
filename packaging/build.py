@@ -49,7 +49,8 @@ MACOS_BUNDLE_ID = "io.github.rheinwolf.steam-idle-automation"
 EXCLUDES = [
     "doctest", "unittest", "pydoc", "pydoc_data", "pdb", "test", "idlelib",
     "turtledemo", "turtle", "xmlrpc", "ftplib", "imaplib", "poplib", "smtplib",
-    "ensurepip", "venv", "pip", "setuptools", "wheel", "sqlite3",
+    "ensurepip", "venv", "pip", "setuptools", "wheel",
+    # v3.7.5: NOT sqlite3 – the caches live in steam_cache.db since 3.7.4
 ]
 
 
@@ -619,7 +620,18 @@ def _smoke_worker_binary(label: str, exe: Path, extra_env: dict[str, str] | None
             )
         print(f"Smoke test OK: {label} ({mode})")
     if mcp:
+        _smoke_self_check(label, exe, extra_env)
         _smoke_mcp(label, exe, extra_env)
+
+
+def _smoke_self_check(label: str, exe: Path, extra_env: dict[str, str] | None = None) -> None:
+    """v3.7.5: the packaged window's imports + one steam_cache.db round trip (3.7.4 lacked sqlite3)."""
+    env = dict(os.environ, PYTHONIOENCODING="utf-8", PYTHONUNBUFFERED="1", **(extra_env or {}))
+    proc = subprocess.run([str(exe), "--self-check"], env=env, capture_output=True, text=True, timeout=120)
+    if proc.returncode != 0 or "SELF-CHECK OK" not in proc.stdout:
+        raise RuntimeError(f"Self-check failed for {label}: exit={proc.returncode}, "
+                           f"stdout={proc.stdout!r}, stderr={proc.stderr!r}")
+    print(f"Smoke test OK: {label} (self-check: {proc.stdout.strip()})")
 
 
 def _smoke_mcp(label: str, exe: Path, extra_env: dict[str, str] | None = None) -> None:

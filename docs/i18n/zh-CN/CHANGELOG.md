@@ -13,6 +13,7 @@ Steam Idle Automation 由两个独立程序组成，每个程序都有自己的�
 
 ### 修复 – 3.7.4 的 Windows 下载重新齐全
 - **完整的 Windows 版本:** 3.7.4 发布时缺少 Windows 安装程序和 Windows 版 Flutter 应用,因为 Windows 上的 Flutter 测试在 `steam_cache.db` 仍打开时无法删除临时文件夹(Windows 会锁定已打开的文件)。现在测试会先关闭数据库,并且每个拉取请求也会在 Windows 上运行 Flutter 测试,在发布前就能发现。程序本身没有变化:3.7.5 就是下载齐全的 3.7.4。
+- **Python 应用可以重新启动:** 打包后的 3.7.4 Python 应用会立即以“No module named 'sqlite3'”退出,因为构建仍沿用 `steam_cache.db` 之前的设置,把 SQLite 排除在外。现在 SQLite 重新包含在内,并且每次构建在发布前都会用 `--self-check` 启动成品程序(检查所有模块并对 `steam_cache.db` 读写一次)。
 
 ## [3.7.4] – 2026-12-21
 
