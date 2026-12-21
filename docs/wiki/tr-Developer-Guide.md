@@ -47,6 +47,10 @@ Bir sürüm ancak `verify` işi (tüm Python ve Flutter testleri ile `flutter an
 
 Mağaza araması her içerik türü için bir kez çalışır (`stream_all_kinds` / `FreeScanOptions.onlyKind`), gösterilen türler önce; filtre gösterirken uygulanır (`cached_kinds_view` / `filterAndSort`). `cache_store` her kayıttan sonra pasif bir `wal_checkpoint` ve kapanışta `TRUNCATE` yapar; `info()` `items` bölümünü girdi, her satırı boyut olarak sayar.
 
+## Pull request başına ön izleme kurulumu (3.7.8)
+
+`.github/workflows/preview-setup.yml` Python ve Flutter x64 kurulumlarını paralel derler, ardından `installer_combo.iss` ile birleşik `…-Windows-Setup.exe` dosyasını oluşturur (ARM64 programları yoktur; betik onları yalnızca varsa ekler), kurulum penceresinin kendi testini çalıştırır ve `preview-windows-setup` yapıtı olarak yükler (7 gün saklanır). Aynı pull request'e gelen daha yeni bir push eski derlemeyi iptal eder.
+
 ## Bu wiki'yi güncel tutmak
 
 Wiki depoda **`docs/wiki/`** içinde yaşar. `wiki.yml` iş akışı, `docs/wiki/`'ye dokunan her `main` push'unda onu GitHub wiki'sine kopyalar. **Wiki web sitesinde sayfa düzenlemeyin** – üzerine yazılır.

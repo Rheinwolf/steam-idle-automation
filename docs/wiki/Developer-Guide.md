@@ -47,6 +47,10 @@ Both programs use the SQLite pinned in `third_party/sqlite` (`VERSION.json` hold
 
 The Store search runs once per content kind (`stream_all_kinds` / `FreeScanOptions.onlyKind`), shown kinds first; the filter is applied when showing (`cached_kinds_view` / `filterAndSort`). `cache_store` runs a passive `wal_checkpoint` after each save and `TRUNCATE` on close; `info()` counts the `items` part as entries and every row as size.
 
+## Preview Setup per pull request (3.7.8)
+
+`.github/workflows/preview-setup.yml` builds the Python and Flutter x64 Setups in parallel, then the combined `…-Windows-Setup.exe` with `installer_combo.iss` (the ARM64 programs are left out, the script only adds them when present), runs the Setup window self-test and uploads it as the artifact `preview-windows-setup` (kept 7 days). A newer push to the same pull request cancels the older build.
+
 ## Keeping this wiki current
 
 The wiki lives in **`docs/wiki/`** in the repository. The workflow `wiki.yml` copies it to the GitHub wiki on every push to `main` that touches `docs/wiki/`. **Don't edit pages on the wiki website** – they are overwritten.

@@ -47,6 +47,10 @@ cd flutter_preview && flutter test
 
 상점 검색은 콘텐츠 종류마다 한 번 실행되며(`stream_all_kinds` / `FreeScanOptions.onlyKind`) 표시 중인 종류가 먼저입니다. 필터는 표시할 때 적용됩니다(`cached_kinds_view` / `filterAndSort`). `cache_store`는 저장할 때마다 패시브 `wal_checkpoint`, 닫을 때 `TRUNCATE`를 실행하며, `info()`는 `items` 부분을 항목으로, 모든 행을 크기로 셉니다.
 
+## 풀 리퀘스트별 미리보기 설치 프로그램 (3.7.8)
+
+`.github/workflows/preview-setup.yml`는 Python과 Flutter의 x64 설치 프로그램을 병렬로 빌드한 뒤 `installer_combo.iss`로 통합 `…-Windows-Setup.exe`를 만듭니다(ARM64 프로그램 제외, 스크립트는 있을 때만 넣습니다). 설치 창 자체 테스트를 실행하고 `preview-windows-setup` 아티팩트(7일 보관)로 업로드합니다. 같은 풀 리퀘스트에 더 새로운 푸시가 오면 이전 빌드는 취소됩니다.
+
 ## 이 위키를 최신으로 유지하기
 
 위키는 저장소의 **`docs/wiki/`**에 있습니다. 워크플로 `wiki.yml`은 `docs/wiki/`를 건드리는 `main` push마다 이를 GitHub 위키로 복사합니다. **위키 웹사이트에서 페이지를 편집하지 마세요** – 덮어써집니다.

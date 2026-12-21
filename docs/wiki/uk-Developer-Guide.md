@@ -47,6 +47,10 @@ cd flutter_preview && flutter test
 
 Пошук у крамниці виконується один раз для кожного виду вмісту (`stream_all_kinds` / `FreeScanOptions.onlyKind`), спершу показувані; фільтр застосовується під час показу (`cached_kinds_view` / `filterAndSort`). `cache_store` робить пасивний `wal_checkpoint` після кожного збереження і `TRUNCATE` під час закриття; `info()` рахує частину `items` записами, а всі рядки – розміром.
 
+## Попередній інсталятор для pull request (3.7.8)
+
+`.github/workflows/preview-setup.yml` паралельно збирає x64-інсталятори Python і Flutter, потім спільний `…-Windows-Setup.exe` через `installer_combo.iss` (без програм ARM64; скрипт додає їх, лише якщо вони є), запускає самоперевірку вікна інсталятора й завантажує його як артефакт `preview-windows-setup` (зберігається 7 днів). Новіший push у той самий pull request скасовує старішу збірку.
+
 ## Як підтримувати цю вікі актуальною
 
 Вікі живе в **`docs/wiki/`** у репозиторії. Workflow `wiki.yml` копіює її у вікі GitHub при кожному push у `main`, що зачіпає `docs/wiki/`. **Не редагуйте сторінки на сайті вікі** – вони перезаписуються.

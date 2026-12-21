@@ -238,6 +238,7 @@ Il programma parla **MCP** (Model Context Protocol), lo standard aperto che capi
 | 3.7.5 | Versione Windows completa della 3.7.4 (test Flutter anche su Windows) | ✅ |
 | 3.7.6 | Sempre lo SQLite più recente in entrambi i programmi, versione nella gestione cache | ✅ |
 | 3.7.7 | Gestione cache in tempo reale e corretta, cache Free Packages con tutti i tipi | ✅ |
+| 3.7.8 | Setup di Windows di anteprima per ogni pull request (provare prima del rilascio) | ✅ |
 
 ## Comunità
 

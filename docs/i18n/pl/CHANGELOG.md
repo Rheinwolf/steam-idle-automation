@@ -9,6 +9,11 @@ Steam Idle Automation składa się z dwóch niezależnych programów, każdy z w
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.7.8] – 2026-12-21
+
+### Dodano – Wypróbowanie nowej wersji przed wydaniem
+- **Instalator podglądowy dla każdego pull requesta:** nowy workflow buduje instalator Windows z oboma programami (x64), gdy tylko pull request zostanie otwarty lub zaktualizowany, równolegle z testami. Około 15 minut później można go zainstalować i wypróbować, zamiast dopiero po testach, scaleniu i całym wydaniu. Instalator samego wydania nadal zawiera obie architektury (x64 i ARM64).
+
 ## [3.7.7] – 2026-12-21
 
 ### Naprawiono – Zarządzanie pamięcią podręczną pokazuje na żywo poprawne liczby
