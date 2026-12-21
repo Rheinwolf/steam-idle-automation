@@ -19,7 +19,7 @@ Steam Idle Automation è disponibile come **due programmi indipendenti** che puo
 | macOS / Linux | `…-Python-Tkinter-macos-arm64.dmg` / `-Portable.zip`, `…-Python-Tkinter-linux-….tar.gz/.deb/-Portable.AppImage` | – |
 | Registro | [CHANGELOG-Python.md](CHANGELOG-Python.md) | [CHANGELOG-Flutter.md](CHANGELOG-Flutter.md) |
 
-**🧩 Un Setup per sistema:** Windows `…-Windows-Setup.exe` (animato, sceglie da solo x64 o ARM64), Linux `…-Linux-x86_64-Setup.run` / `…-Linux-arm64-Setup.run` (avvio con `sh <file>`) e macOS `…-macOS-Setup.dmg` – ognuno contiene entrambi i programmi. Scegli quale/i programma/i vuoi, e i Setup per Windows e Linux mostrano per ognuno se viene installato da zero o aggiornato. Ogni programma mantiene nome, cartella, collegamento, disinstallazione e controllo aggiornamenti propri. Tutti i file singoli della tabella sopra (Setup, Portable, pacchetti) sono in `…-All-Files.zip` nella pagina della release.
+**🧩 Un Setup per sistema:** Windows `…-Windows-Setup.exe` (animato, sceglie da solo x64 o ARM64), Linux `…-Linux-Setup.run` (animato, sceglie da solo x86_64 o ARM64, avvio con `sh <file>`) e macOS `…-macOS-Setup.dmg` – ognuno contiene entrambi i programmi. Scegli quale/i programma/i vuoi, e i Setup per Windows e Linux mostrano per ognuno se viene installato da zero o aggiornato. Ogni programma mantiene nome, cartella, collegamento, disinstallazione e controllo aggiornamenti propri. Tutti i file singoli della tabella sopra (Setup, Portable, pacchetti) sono in `…-All-Files.zip` nella pagina della release.
 
 **🎒 Portable su Linux e Mac:** `…-Python-Tkinter-linux-x86_64-Portable.AppImage` (o `-arm64-`) è UN solo file: rendilo eseguibile (`chmod +x` o *Proprietà → Consenti l'esecuzione*) e fai doppio clic, niente da installare. Su Mac, estrai `…-Python-Tkinter-macos-arm64-Portable.zip` e avvia `SteamIdleAutomation.app` (la prima volta: clic destro → **Apri**, perché non è firmata da Apple).
 
@@ -272,6 +272,7 @@ steam-idle serve playtime
 | 3.9.7 | Ritmo di sblocco come una vera partita: ordine e pause dalle percentuali mondiali o dal profilo pubblico di un amico | ✅ |
 | 3.9.8 | Riga di comando e modalità server senza finestra, più un'immagine Docker con Steam | ✅ |
 | 3.9.9 | Assistenti IA anche nel programma Flutter; vero plugin per Claude in ogni versione; finestra di connessione con spie | ✅ |
+| 4.0.3 | Un Setup animato per Linux: entrambi i programmi, x86_64 e ARM64 in un solo file | ✅ |
 
 ## Comunità
 

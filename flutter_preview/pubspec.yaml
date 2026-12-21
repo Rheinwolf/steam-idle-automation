@@ -16,7 +16,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
-version: 3.9.9+1
+version: 4.0.3+1
 
 environment:
   sdk: ^3.14.0
@@ -69,7 +69,7 @@ flutter:
   # v3.5.5: icon for the notification area next to the clock (tray_manager loads it from flutter_assets)
   assets:
     - assets/tray_icon.ico
-    # v3.9.9: the Claude extension, made by packaging/gen_mcp_files.py
+    # v4.0.3: the Claude extension, made by packaging/gen_mcp_files.py
     - assets/steam-idle.mcpb
 
   # To add assets to your application, add an assets section, like this:

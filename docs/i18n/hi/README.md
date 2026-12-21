@@ -19,7 +19,7 @@ Steam Idle Automation **दो स्वतंत्र प्रोग्रा
 | macOS / Linux | `…-Python-Tkinter-macos-arm64.dmg` / `-Portable.zip`, `…-Python-Tkinter-linux-….tar.gz/.deb/-Portable.AppImage` | – |
 | बदलाव सूची | [CHANGELOG-Python.md](CHANGELOG-Python.md) | [CHANGELOG-Flutter.md](CHANGELOG-Flutter.md) |
 
-**🧩 हर सिस्टम के लिए एक Setup:** Windows `…-Windows-Setup.exe` (एनिमेटेड, x64 या ARM64 खुद चुनता है), Linux `…-Linux-x86_64-Setup.run` / `…-Linux-arm64-Setup.run` (`sh <फ़ाइल>` से चलाएँ) और macOS `…-macOS-Setup.dmg` – हर एक में दोनों प्रोग्राम हैं। आप चुनते हैं कि कौन-सा प्रोग्राम चाहिए, और Windows व Linux के Setup हर प्रोग्राम के लिए दिखाते हैं कि नया इंस्टॉल होगा या अपडेट। हर प्रोग्राम का अपना नाम, फ़ोल्डर, शॉर्टकट, अनइंस्टॉलर और अपडेट जाँच बनी रहती है। ऊपर की तालिका की सभी अलग फ़ाइलें (Setups, Portables, पैकेज) रिलीज़ पेज पर `…-All-Files.zip` में हैं।
+**🧩 हर सिस्टम के लिए एक Setup:** Windows `…-Windows-Setup.exe` (एनिमेटेड, x64 या ARM64 खुद चुनता है), Linux `…-Linux-Setup.run` (एनिमेटेड, x86_64 या ARM64 खुद चुनता है, `sh <फ़ाइल>` से चलाएँ) और macOS `…-macOS-Setup.dmg` – हर एक में दोनों प्रोग्राम हैं। आप चुनते हैं कि कौन-सा प्रोग्राम चाहिए, और Windows व Linux के Setup हर प्रोग्राम के लिए दिखाते हैं कि नया इंस्टॉल होगा या अपडेट। हर प्रोग्राम का अपना नाम, फ़ोल्डर, शॉर्टकट, अनइंस्टॉलर और अपडेट जाँच बनी रहती है। ऊपर की तालिका की सभी अलग फ़ाइलें (Setups, Portables, पैकेज) रिलीज़ पेज पर `…-All-Files.zip` में हैं।
 
 **🎒 Linux और Mac पर पोर्टेबल:** `…-Python-Tkinter-linux-x86_64-Portable.AppImage` (या `-arm64-`) सिर्फ़ एक फ़ाइल है – इसे चलाने योग्य बनाएँ (`chmod +x`, या *Properties → Allow executing*) और डबल-क्लिक करें, कुछ भी इंस्टॉल नहीं करना। Mac पर `…-Python-Tkinter-macos-arm64-Portable.zip` खोलें और `SteamIdleAutomation.app` चलाएँ (पहली बार: राइट-क्लिक → **Open**, क्योंकि यह Apple से साइन नहीं है)।
 
@@ -272,6 +272,7 @@ steam-idle serve playtime
 | 3.9.7 | असली प्लेथ्रू जैसी अनलॉक गति: क्रम और विराम दुनिया भर की दरों या दोस्त की सार्वजनिक प्रोफ़ाइल से | ✅ |
 | 3.9.8 | कमांड लाइन और बिना विंडो का सर्वर मोड, साथ में Steam वाली Docker इमेज | ✅ |
 | 3.9.9 | Flutter प्रोग्राम में भी AI सहायक; हर रिलीज़ में असली Claude प्लगइन; लैंप वाली कनेक्ट विंडो | ✅ |
+| 4.0.3 | Linux के लिए एक एनिमेटेड Setup: दोनों प्रोग्राम, x86_64 और ARM64 एक ही फ़ाइल में | ✅ |
 
 ## समुदाय
 

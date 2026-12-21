@@ -19,7 +19,7 @@ Steam Idle Automation to **dwa niezależne programy**, które możesz instalowa�
 | macOS / Linux | `…-Python-Tkinter-macos-arm64.dmg` / `-Portable.zip`, `…-Python-Tkinter-linux-….tar.gz/.deb/-Portable.AppImage` | – |
 | Dziennik zmian | [CHANGELOG-Python.md](CHANGELOG-Python.md) | [CHANGELOG-Flutter.md](CHANGELOG-Flutter.md) |
 
-**🧩 Jeden Setup na system:** Windows `…-Windows-Setup.exe` (animowany, sam wybiera x64 lub ARM64), Linux `…-Linux-x86_64-Setup.run` / `…-Linux-arm64-Setup.run` (uruchom przez `sh <plik>`) i macOS `…-macOS-Setup.dmg` – każdy zawiera oba programy. Wybierasz, który program(y) chcesz, a Setupy dla Windows i Linuksa pokazują dla każdego, czy będzie nowa instalacja, czy aktualizacja. Każdy program zachowuje własną nazwę, folder, skrót, deinstalator i sprawdzanie aktualizacji. Wszystkie pojedyncze pliki z tabeli powyżej (Setupy, Portable, pakiety) są w `…-All-Files.zip` na stronie wydania.
+**🧩 Jeden Setup na system:** Windows `…-Windows-Setup.exe` (animowany, sam wybiera x64 lub ARM64), Linux `…-Linux-Setup.run` (animowany, sam wybiera x86_64 lub ARM64, uruchom przez `sh <plik>`) i macOS `…-macOS-Setup.dmg` – każdy zawiera oba programy. Wybierasz, który program(y) chcesz, a Setupy dla Windows i Linuksa pokazują dla każdego, czy będzie nowa instalacja, czy aktualizacja. Każdy program zachowuje własną nazwę, folder, skrót, deinstalator i sprawdzanie aktualizacji. Wszystkie pojedyncze pliki z tabeli powyżej (Setupy, Portable, pakiety) są w `…-All-Files.zip` na stronie wydania.
 
 **🎒 Wersja przenośna na Linux i Maca:** `…-Python-Tkinter-linux-x86_64-Portable.AppImage` (lub `-arm64-`) to JEDEN plik – nadaj mu prawo wykonywania (`chmod +x` albo *Właściwości → Zezwól na uruchamianie*) i kliknij dwukrotnie, bez instalacji. Na Macu rozpakuj `…-Python-Tkinter-macos-arm64-Portable.zip` i uruchom `SteamIdleAutomation.app` (za pierwszym razem: prawy klik → **Otwórz**, bo aplikacja nie jest podpisana przez Apple).
 
@@ -272,6 +272,7 @@ steam-idle serve playtime
 | 3.9.7 | Tempo odblokowywania jak przy prawdziwej grze: kolejność i przerwy ze wskaźników światowych lub publicznego profilu znajomego | ✅ |
 | 3.9.8 | Wiersz poleceń i tryb serwera bez okna, do tego obraz Dockera ze Steam | ✅ |
 | 3.9.9 | Asystenci AI także w programie Flutter; prawdziwa wtyczka Claude w każdym wydaniu; okno połączenia z lampkami | ✅ |
+| 4.0.3 | Jeden animowany Setup dla Linuksa: oba programy, x86_64 i ARM64 w jednym pliku | ✅ |
 
 ## Społeczność
 

@@ -19,7 +19,7 @@ Steam Idle Automation existe sous forme de **deux programmes indépendants** que
 | macOS / Linux | `…-Python-Tkinter-macos-arm64.dmg` / `-Portable.zip`, `…-Python-Tkinter-linux-….tar.gz/.deb/-Portable.AppImage` | – |
 | Journal | [CHANGELOG-Python.md](CHANGELOG-Python.md) | [CHANGELOG-Flutter.md](CHANGELOG-Flutter.md) |
 
-**🧩 Un Setup par système :** Windows `…-Windows-Setup.exe` (animé, choisit x64 ou ARM64 tout seul), Linux `…-Linux-x86_64-Setup.run` / `…-Linux-arm64-Setup.run` (lancer avec `sh <fichier>`) et macOS `…-macOS-Setup.dmg` – chacun contient les deux programmes. Vous choisissez le(s) programme(s) voulu(s), et les Setups Windows et Linux indiquent pour chacun s'il est installé ou mis à jour. Chaque programme garde son nom, son dossier, son raccourci, son désinstalleur et sa vérification de mise à jour. Tous les fichiers séparés du tableau ci-dessus (Setups, Portables, paquets) sont dans `…-All-Files.zip` sur la page de version.
+**🧩 Un Setup par système :** Windows `…-Windows-Setup.exe` (animé, choisit x64 ou ARM64 tout seul), Linux `…-Linux-Setup.run` (animé, choisit x86_64 ou ARM64 tout seul, lancer avec `sh <fichier>`) et macOS `…-macOS-Setup.dmg` – chacun contient les deux programmes. Vous choisissez le(s) programme(s) voulu(s), et les Setups Windows et Linux indiquent pour chacun s'il est installé ou mis à jour. Chaque programme garde son nom, son dossier, son raccourci, son désinstalleur et sa vérification de mise à jour. Tous les fichiers séparés du tableau ci-dessus (Setups, Portables, paquets) sont dans `…-All-Files.zip` sur la page de version.
 
 **🎒 Portable sous Linux & Mac :** `…-Python-Tkinter-linux-x86_64-Portable.AppImage` (ou `-arm64-`) est UN seul fichier – rendez-le exécutable (`chmod +x`, ou *Propriétés → Autoriser l'exécution*) puis double-cliquez, rien à installer. Sur Mac, décompressez `…-Python-Tkinter-macos-arm64-Portable.zip` et lancez `SteamIdleAutomation.app` (la première fois : clic droit → **Ouvrir**, car elle n'est pas signée par Apple).
 
@@ -272,6 +272,7 @@ steam-idle serve playtime
 | 3.9.7 | Rythme de déblocage comme une vraie partie : ordre et pauses d'après les taux mondiaux ou le profil public d'un ami | ✅ |
 | 3.9.8 | Ligne de commande et mode serveur sans fenêtre, plus une image Docker avec Steam | ✅ |
 | 3.9.9 | Assistants IA aussi dans le programme Flutter ; vrai plugin Claude dans chaque version ; fenêtre de connexion avec voyants | ✅ |
+| 4.0.3 | Un Setup animé pour Linux : les deux programmes, x86_64 et ARM64 dans un seul fichier | ✅ |
 
 ## Communauté
 

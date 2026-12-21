@@ -4,6 +4,11 @@
 
 Les deux programmes partagent un même numéro de version et sont publiés ensemble. Une version absente ici ne contient aucune modification de ce programme.
 
+## [4.0.3] – 2026-12-22
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+- **Tests :** +3 (`installer_ui/test/linux_test.dart`)
+
 ## [3.9.9] – 2026-12-21
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).

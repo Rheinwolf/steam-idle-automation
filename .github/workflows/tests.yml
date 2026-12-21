@@ -468,7 +468,7 @@ jobs:
 
   flutter-desktop:
     # v3.6.9: the Flutter edition also for Linux, plus the combo Setup there (one
-    # self-extracting .run). macOS (one .dmg with both apps): mac-files.yml.
+    # self-extracting .run with the animated window, v4.0.3; here with this processor only). macOS (one .dmg with both apps): mac-files.yml.
     name: Flutter desktop + Setup (${{ matrix.label }})
     runs-on: ${{ matrix.os }}
     strategy:
@@ -526,7 +526,15 @@ jobs:
           (cd worker && dart pub get && dart compile exe bin/steam_worker.dart -o ../build/linux/${{ matrix.bundle }}/release/bundle/steam_worker)
           file build/linux/${{ matrix.bundle }}/release/bundle/steam_idle_preview build/linux/${{ matrix.bundle }}/release/bundle/steam_worker
 
-      - name: Linux – Flutter package, Setup .run, install twice, start the app
+      - name: Animated Setup window for Linux (v4.0.3) – test and build
+        shell: bash
+        working-directory: installer_ui
+        run: |
+          flutter pub get
+          flutter test test/linux_test.dart
+          flutter build linux --release
+
+      - name: Linux – Flutter package, Setup .run, install as text and in its window, start the app
         if: runner.os == 'Linux'
         shell: bash
         run: |
@@ -545,24 +553,12 @@ jobs:
           print(build.build_linux_tarball("0.0.1", Path("fake/SteamIdleAutomation")))
           PY
           python3 packaging/linux_setup.py flutter-tar --version 0.0.1 --arch $a --bundle flutter_preview/build/linux/${{ matrix.bundle }}/release/bundle
-          python3 packaging/linux_setup.py setup --version 0.0.1 --arch $a \
-            --python-tar dist/SteamIdleAutomation-v0.0.1-Python-Tkinter-linux-$a.tar.gz \
-            --flutter-tar dist/SteamIdleAutomation-v0.0.1-Flutter-Dart-linux-$a.tar.gz
+          python3 packaging/linux_setup.py setup --version 0.0.1 --part $a \
+            dist/SteamIdleAutomation-v0.0.1-Python-Tkinter-linux-$a.tar.gz \
+            dist/SteamIdleAutomation-v0.0.1-Flutter-Dart-linux-$a.tar.gz \
+            installer_ui/build/linux/${{ matrix.bundle }}/release/bundle
           ls -l dist
-          run=dist/SteamIdleAutomation-v0.0.1-Linux-$a-Setup.run
-          H="$(mktemp -d)"
-          echo 2 | HOME="$H" sh "$run" | tee first.txt
-          grep -q "Flutter-Dart: new install (0.0.1)" first.txt
-          test ! -e "$H/.local/share/steam-idle-automation"
-          echo 0.0.0 > "$H/.local/share/steam-idle-automation-flutter/.sia-version"
-          HOME="$H" sh "$run" --yes --all | tee second.txt
-          grep -q "Flutter-Dart: update 0.0.0 → 0.0.1" second.txt
-          grep -q "Python-Tkinter: new install (0.0.1)" second.txt
-          test -x "$H/.local/share/steam-idle-automation-flutter/steam_worker"
-          test -f "$H/.local/share/applications/steam-idle-automation-flutter.desktop"
-          rc=0; HOME="$H" xvfb-run -a timeout 20 "$H/.local/bin/steam-idle-automation-flutter" || rc=$?
-          [ "$rc" = 124 ] || { echo "::error::the installed Flutter app ended early (exit $rc)"; exit 1; }
-          echo "OK: Setup installed both programs, updated Flutter, the app runs."
+          bash packaging/check_linux_setup.sh dist/SteamIdleAutomation-v0.0.1-Linux-Setup.run 0.0.1
 
   windows-arm64-python:
     # Native Windows ARM64 build (v3.6.1) on a real ARM64 machine: x64 Steam helper

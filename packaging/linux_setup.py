@@ -3,19 +3,20 @@
 * ``flutter-tar``: the Flutter Linux bundle (``flutter build linux`` plus the
   ``steam_worker`` helper) as ``…-Flutter-Dart-linux-<arch>.tar.gz`` with its own
   ``install.sh`` / ``uninstall.sh`` – the same layout as the Python tarball.
-* ``setup``: ONE self-extracting ``…-Linux-<arch>-Setup.run`` that carries both
-  programs. It shows for each one whether it is installed new or updated (and
-  from which version), asks which one(s) to install – zenity checkboxes on a
-  desktop, a text menu in a terminal – closes a running copy first and then runs
-  that program's own ``install.sh``. ``--yes --all`` / ``--python`` / ``--flutter``
-  install without questions (used by CI).
+* ``setup``: ONE self-extracting ``…-Linux-Setup.run`` (v4.0.3, before: one file per
+  processor) that carries both programs for x86_64 and ARM64 and unpacks only what
+  this computer needs. On a desktop it opens the animated Setup window
+  (``installer_ui/``, the same one as on Windows). If that cannot start – no screen,
+  no GTK 3, no graphics – it asks with zenity checkboxes or a text menu as before.
+  ``--yes --all`` / ``--python`` / ``--flutter`` install without questions (used by CI).
+  All work is done by ``setup.sh``; the window calls it with ``--status`` and
+  ``--engine <program>``.
 
 Both only touch the current user's home folder (no root needed).
 """
 from __future__ import annotations
 
 import argparse
-import io
 import os
 import shutil
 import stat
@@ -28,6 +29,8 @@ ICON_PNG = ROOT / "assets" / "icon.png"
 FLUTTER_BIN = "steam_idle_preview"
 FLUTTER_SLUG = "steam-idle-automation-flutter"
 PYTHON_SLUG = "steam-idle-automation"
+UI_BIN = "sia_setup"
+ARCHES = ("x86_64", "arm64")
 
 
 def _write_exec(path: Path, text: str) -> None:
@@ -58,7 +61,7 @@ ICON_DIR="$DATA/icons/hicolor/256x256/apps"
 
 rm -rf "$APP_DIR"
 mkdir -p "$APP_DIR" "$BIN_DIR" "$APPS_DIR" "$ICON_DIR"
-cp -a "$SRC/." "$APP_DIR/"
+cp -a ${{SIA_COPY_VERBOSE:+-v}} "$SRC/." "$APP_DIR/"
 chmod +x "$APP_DIR/{FLUTTER_BIN}" "$APP_DIR/steam_worker"
 cat > "$BIN_DIR/{FLUTTER_SLUG}" <<'EOF'
 #!/usr/bin/env bash
@@ -78,6 +81,8 @@ DATA="${{XDG_DATA_HOME:-$HOME/.local/share}}"
 rm -rf "$DATA/{FLUTTER_SLUG}"
 rm -f "$HOME/.local/bin/{FLUTTER_SLUG}" "$DATA/applications/{FLUTTER_SLUG}.desktop"
 rm -f "$DATA/icons/hicolor/256x256/apps/{FLUTTER_SLUG}.png"
+DESK="$(xdg-user-dir DESKTOP 2>/dev/null || true)"
+rm -f "${{DESK:-$HOME/Desktop}}/{FLUTTER_SLUG}.desktop" "$HOME/Desktop/{FLUTTER_SLUG}.desktop"
 echo "Uninstalled Steam Idle Automation (Flutter-Dart) (settings in ~/Documents/Steam Idle Automation were kept)."
 """
 
@@ -104,63 +109,171 @@ def build_flutter_tar(version: str, arch: str, bundle: Path, out_dir: Path) -> P
 
 SETUP_SH = r"""#!/usr/bin/env bash
 # Steam Idle Automation – Linux Setup for both programs (unpacked by the .run file).
-set -euo pipefail
+# Next to it: VERSION, ARCH, ui/ (Setup window), python/ and flutter/ for this computer.
+set -uo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 VERSION="$(cat "$HERE/VERSION")"
 ARCH="$(cat "$HERE/ARCH")"
 DATA="${XDG_DATA_HOME:-$HOME/.local/share}"
-YES=0; WANT_PY=0; WANT_FL=0
-for a in "$@"; do
-  case "$a" in
+YES=0; WANT_PY=0; WANT_FL=0; CLASSIC=0; AUTOPILOT=0; STATUS=0; ENGINE=""; DESKTOP=keep
+while [ $# -gt 0 ]; do
+  case "$1" in
     --yes|-y) YES=1 ;;
     --all) WANT_PY=1; WANT_FL=1 ;;
     --python) WANT_PY=1 ;;
     --flutter) WANT_FL=1 ;;
+    --desktop) DESKTOP=yes ;;
+    --no-desktop) DESKTOP=no ;;
+    --classic) CLASSIC=1 ;;
+    --autopilot) AUTOPILOT=1 ;;
+    --status) STATUS=1 ;;
+    --engine) ENGINE="${2:-}"; [ $# -gt 1 ] && shift ;;
     -h|--help)
-      echo "Steam Idle Automation $VERSION Setup ($ARCH)"
+      echo "Steam Idle Automation $VERSION Setup (this computer: Linux $ARCH)"
+      echo "  (no option)                    opens the Setup window, or asks here without a desktop"
       echo "  --python / --flutter / --all   which program(s) to install"
       echo "  --yes                          no questions (closes running copies)"
+      echo "  --desktop / --no-desktop       create / remove the desktop shortcut (default: as it is now)"
+      echo "  --classic                      simple menu instead of the Setup window"
       exit 0 ;;
+    *) echo "Unknown option: $1 (see --help)"; exit 2 ;;
   esac
+  shift
 done
 
-machine="$(uname -m)"
-case "$machine" in aarch64|arm64) machine=arm64 ;; esac
-if [ "$machine" != "$ARCH" ]; then
-  echo "This Setup is for Linux $ARCH, but this computer is $machine."
-  echo "Please download the $machine Setup instead."
-  exit 2
-fi
-
+SCREEN=0
+if [ -n "${DISPLAY:-}${WAYLAND_DISPLAY:-}" ]; then SCREEN=1; fi
 GUI=0
-if [ "$YES" = 0 ] && [ -n "${DISPLAY:-}${WAYLAND_DISPLAY:-}" ] && command -v zenity >/dev/null 2>&1; then GUI=1; fi
+if [ "$YES" = 0 ] && [ "$SCREEN" = 1 ] && command -v zenity >/dev/null 2>&1; then GUI=1; fi
 
-app_dir() { if [ "$1" = python ]; then echo "$DATA/steam-idle-automation"; else echo "$DATA/steam-idle-automation-flutter"; fi; }
+slug_of() { if [ "$1" = python ]; then echo "steam-idle-automation"; else echo "steam-idle-automation-flutter"; fi; }
+app_dir() { echo "$DATA/$(slug_of "$1")"; }
 exe_of() { if [ "$1" = python ]; then echo "SteamIdleAutomation"; else echo "steam_idle_preview"; fi; }
 label() { if [ "$1" = python ]; then echo "Python-Tkinter"; else echo "Flutter-Dart"; fi; }
 
-status_of() {  # new | update <old> | same | older-unknown
+installed_version() {  # empty = not installed, ? = installed, version unknown
   local d; d="$(app_dir "$1")"
-  if [ ! -x "$d/$(exe_of "$1")" ]; then echo "new"; return; fi
-  if [ -f "$d/.sia-version" ]; then
-    local old; old="$(cat "$d/.sia-version")"
-    if [ "$old" = "$VERSION" ]; then echo "same"; else echo "update $old"; fi
-  else
-    echo "update ?"
-  fi
+  [ -x "$d/$(exe_of "$1")" ] || return 0
+  if [ -s "$d/.sia-version" ]; then head -n 1 "$d/.sia-version"; else echo "?"; fi
 }
 
 describe() {
-  local s; s="$(status_of "$1")"
-  case "$s" in
-    new) echo "new install ($VERSION)" ;;
-    same) echo "installed $VERSION – reinstall" ;;
-    "update ?") echo "update (older version) → $VERSION" ;;
-    update*) echo "update ${s#update } → $VERSION" ;;
+  local old; old="$(installed_version "$1")"
+  case "$old" in
+    "") echo "new install ($VERSION)" ;;
+    "$VERSION") echo "installed $VERSION – reinstall" ;;
+    "?") echo "update (older version) → $VERSION" ;;
+    *) echo "update $old → $VERSION" ;;
   esac
 }
 
-running() { pgrep -f "$(app_dir "$1")/$(exe_of "$1")" >/dev/null 2>&1; }
+# Processes of an installed program. The bridge an AI app keeps open (--mcp) does
+# not count and is left alone, like in the Windows Setup.
+pids_of() {
+  local path pid args
+  path="$(app_dir "$1")/$(exe_of "$1")"
+  for pid in $(pgrep -f "$(exe_of "$1")" 2>/dev/null); do
+    args="$(tr '\0' ' ' < "/proc/$pid/cmdline" 2>/dev/null)" || continue
+    case "$args" in *"$path"*) ;; *) continue ;; esac
+    case " $args" in *" --mcp "*) continue ;; esac
+    echo "$pid"
+  done
+}
+running() { [ -n "$(pids_of "$1")" ]; }
+
+close_running() {
+  local pids; pids="$(pids_of "$1")"
+  [ -n "$pids" ] || return 0
+  kill $pids 2>/dev/null
+  for _ in 1 2 3 4 5 6; do running "$1" || return 0; sleep 1; done
+  pids="$(pids_of "$1")"
+  if [ -n "$pids" ]; then kill -9 $pids 2>/dev/null; sleep 1; fi
+}
+
+desktop_file() {
+  local d; d="$(xdg-user-dir DESKTOP 2>/dev/null)"
+  # xdg-user-dir answers with the home folder itself when there is no desktop folder
+  if [ -z "$d" ] || [ "${d%/}" = "${HOME%/}" ]; then d="$HOME/Desktop"; fi
+  echo "$d/$(slug_of "$1").desktop"
+}
+
+set_desktop() {  # <program> yes|no|keep
+  local file src; file="$(desktop_file "$1")"; src="$DATA/applications/$(slug_of "$1").desktop"
+  if [ "$2" = no ]; then rm -f "${file:?}"; return 0; fi
+  if [ "$2" = keep ] && [ ! -e "$file" ]; then return 0; fi
+  if [ ! -f "$src" ]; then return 0; fi
+  mkdir -p "$(dirname "$file")" && cp "$src" "$file" && chmod u+x "$file" || return 0
+  # GNOME only starts a desktop file that is marked as trusted
+  if command -v gio >/dev/null 2>&1; then gio set "$file" metadata::trusted true >/dev/null 2>&1; fi
+  return 0
+}
+
+# ---- used by the Setup window (installer_ui/lib/backend_linux.dart) ----
+if [ "$STATUS" = 1 ]; then
+  for k in python flutter; do
+    r=0; running "$k" && r=1
+    s=0; [ -e "$(desktop_file "$k")" ] && s=1
+    bytes=$(( $(du -sk "$HERE/$k" | cut -f1) * 1024 ))
+    echo "$k|$(installed_version "$k")|$(app_dir "$k")|$r|$s|$bytes|$(find "$HERE/$k" ! -type d | wc -l)"
+  done
+  exit 0
+fi
+if [ -n "$ENGINE" ]; then
+  case "$ENGINE" in python|flutter) ;; *) echo "Unknown program: $ENGINE"; exit 2 ;; esac
+  if running "$ENGINE"; then echo "@phase close"; close_running "$ENGINE"; fi
+  echo "@phase copy"
+  SIA_COPY_VERBOSE=1 bash "$HERE/$ENGINE/install.sh" || exit 1
+  echo "@phase register"
+  echo "$VERSION" > "$(app_dir "$ENGINE")/.sia-version" || exit 1
+  set_desktop "$ENGINE" "$DESKTOP"
+  exit 0
+fi
+
+# ---- the animated Setup window ----
+UI="$HERE/ui/sia_setup"
+ui_problems() {  # a missing library (GTK 3) or a too old system shows up as "not found"
+  ldd "$UI" "$HERE"/ui/lib/*.so 2>&1 | grep "not found"
+}
+
+run_ui() {  # 0 = finished, 10 = cancelled, anything else: the window did not work
+  local pid ready="$HERE/ui.ready" a=x64
+  [ "$ARCH" = arm64 ] && a=arm64
+  set -- --payload "$HERE" --version "$VERSION" --arch "$a" --ready "$ready"
+  [ "$AUTOPILOT" = 1 ] && set -- "$@" --autopilot
+  "$UI" "$@" > "$HERE/ui.log" 2>&1 &
+  pid=$!
+  for _ in $(seq 1 100); do  # up to 20 s for the first picture
+    [ -e "$ready" ] && break
+    kill -0 "$pid" 2>/dev/null || break
+    sleep 0.2
+  done
+  if [ ! -e "$ready" ] && kill -0 "$pid" 2>/dev/null; then
+    kill -9 "$pid" 2>/dev/null
+    wait "$pid" 2>/dev/null
+    return 99
+  fi
+  wait "$pid"
+}
+
+if [ "$AUTOPILOT" = 1 ]; then  # CI: the window installs by itself, no way around it
+  if [ "$SCREEN" = 0 ] || [ ! -x "$UI" ] || [ -n "$(ui_problems)" ]; then
+    echo "The Setup window cannot start here."; ui_problems; exit 1
+  fi
+  run_ui; rc=$?
+  cat "$HERE/ui.log"
+  exit "$rc"
+fi
+if [ "$YES$CLASSIC$WANT_PY$WANT_FL" = 0000 ] && [ "$SCREEN" = 1 ] && [ -x "$UI" ] && [ -z "$(ui_problems)" ]; then
+  echo "Steam Idle Automation $VERSION – opening the Setup window …"
+  run_ui; rc=$?
+  case "$rc" in
+    0) exit 0 ;;
+    10) echo "Cancelled."; exit 1 ;;
+  esac
+  echo "The Setup window could not be shown, here is the simple menu instead."
+fi
+
+# ---- simple menu (zenity or text) and --yes ----
 
 say() {
   local msg; msg="$(printf '%b' "$1")"
@@ -201,40 +314,51 @@ ask_close() {
   return 0
 }
 
+FAILED=0
 install_one() {
-  local kind="$1" d; d="$(app_dir "$kind")"
+  local kind="$1"
   if running "$kind"; then
     if ask_close "$kind"; then
-      pkill -f "$d/$(exe_of "$kind")" || true
-      for _ in 1 2 3 4 5 6; do running "$kind" || break; sleep 1; done
-      if running "$kind"; then pkill -9 -f "$d/$(exe_of "$kind")" || true; fi
+      close_running "$kind"
     else
       echo "Skipped $(label "$kind") (still running)."; return 0
     fi
   fi
   echo "→ $(label "$kind"): $(describe "$kind")"
-  bash "$HERE/$kind/install.sh"
-  echo "$VERSION" > "$d/.sia-version"
+  if ! bash "$HERE/$kind/install.sh" || ! echo "$VERSION" > "$(app_dir "$kind")/.sia-version"; then
+    DONE="$DONE\n  ✗ $(label "$kind"): failed"; FAILED=1; return 0
+  fi
+  set_desktop "$kind" "$DESKTOP"
   DONE="$DONE\n  ✓ $(label "$kind") $VERSION"
 }
 
 DONE=""
 [ "$WANT_PY" = 1 ] && install_one python
 [ "$WANT_FL" = 1 ] && install_one flutter
+if [ "$FAILED" = 1 ]; then say "Not everything worked:$DONE"; exit 1; fi
 say "Steam Idle Automation $VERSION is ready:$DONE\n\nStart it from your application menu.\nSettings stay in ~/Documents/Steam Idle Automation."
 """
 
 RUN_HEADER = """#!/bin/sh
-# Steam Idle Automation {version} – Setup for Linux {arch} (both programs).
+# Steam Idle Automation {version} – Setup for Linux (both programs, {arches}).
 # Start:  sh {name}   (or chmod +x it and double-click / ./{name})
-# Options: --python | --flutter | --all, --yes (no questions). Nothing needs root.
+# Opens a Setup window; without a desktop it asks in the terminal.
+# Options: --python | --flutter | --all, --yes (no questions), --help. Nothing needs root.
 set -e
+M="$(uname -m)"
+case "$M" in amd64) M=x86_64 ;; aarch64) M=arm64 ;; esac
+case " {arches} " in
+  *" $M "*) ;;
+  *) echo "This Setup is for Linux {arches}, but this computer is $M."; exit 2 ;;
+esac
 TMP="$(mktemp -d "${{TMPDIR:-/tmp}}/sia-setup.XXXXXX")"
 trap 'rm -rf "$TMP"' EXIT INT TERM
 LINE=$(awk '/^__SIA_PAYLOAD_BELOW__$/ {{ print NR + 1; exit 0 }}' "$0")
-tail -n +"$LINE" "$0" | tar -xz -C "$TMP"
-bash "$TMP/setup/setup.sh" "$@"
-exit $?
+# only the part for this computer's processor
+tail -n +"$LINE" "$0" | tar -xOf - "$M.tar.gz" | tar -xzf - -C "$TMP"
+rc=0
+bash "$TMP/setup/setup.sh" "$@" || rc=$?
+exit "$rc"
 __SIA_PAYLOAD_BELOW__
 """
 
@@ -249,29 +373,49 @@ def _unpack_single_dir(tar_gz: Path, dest: Path) -> Path:
     return dest / tops.pop()
 
 
-def build_setup(version: str, arch: str, python_tar: Path, flutter_tar: Path, out_dir: Path) -> Path:
-    """``…-Linux-<arch>-Setup.run`` with both programs inside."""
-    name = f"SteamIdleAutomation-v{version}-Linux-{arch}-Setup.run"
+def _arch_payload(version: str, arch: str, python_tar: Path, flutter_tar: Path, ui: Path | None, tmp: Path) -> Path:
+    """``<arch>.tar.gz``: setup.sh, both programs and the Setup window for one processor."""
+    work = tmp / arch
+    stage = work / "setup"
+    stage.mkdir(parents=True)
+    for kind, tar in (("python", python_tar), ("flutter", flutter_tar)):
+        unpacked = _unpack_single_dir(tar, work / f"u_{kind}")
+        if not (unpacked / "install.sh").is_file():
+            raise SystemExit(f"{tar.name} has no install.sh")
+        shutil.move(str(unpacked), stage / kind)
+    if ui is not None:
+        # the folder from "flutter build linux", or that folder as .tar.gz from another machine
+        src = ui if ui.is_dir() else _unpack_single_dir(ui, work / "u_ui")
+        for need in (UI_BIN, "lib", "data"):
+            if not (src / need).exists():
+                raise SystemExit(f"Setup window is missing {need}: {ui}")
+        shutil.copytree(src, stage / "ui", symlinks=True)
+    (stage / "VERSION").write_text(version + "\n", encoding="utf-8")
+    (stage / "ARCH").write_text(arch + "\n", encoding="utf-8")
+    _write_exec(stage / "setup.sh", SETUP_SH)
+    out = tmp / f"{arch}.tar.gz"
+    with tarfile.open(out, mode="w:gz", compresslevel=9) as tf:
+        tf.add(stage, arcname="setup")
+    return out
+
+
+def build_setup(version: str, parts: dict[str, tuple[Path, Path, Path | None]], out_dir: Path) -> Path:
+    """``…-Linux-Setup.run``; ``parts``: processor → (Python tarball, Flutter tarball, Setup window)."""
+    name = f"SteamIdleAutomation-v{version}-Linux-Setup.run"
+    arches = [a for a in ARCHES if a in parts]
+    if not arches or len(arches) != len(parts):
+        raise SystemExit(f"unknown processor in {sorted(parts)}")
+    out_dir.mkdir(parents=True, exist_ok=True)
+    out = out_dir / name
     with tempfile.TemporaryDirectory() as tmp:
-        stage = Path(tmp) / "setup"
-        stage.mkdir()
-        for kind, tar in (("python", python_tar), ("flutter", flutter_tar)):
-            unpacked = _unpack_single_dir(tar, Path(tmp) / f"u_{kind}")
-            if not (unpacked / "install.sh").is_file():
-                raise SystemExit(f"{tar.name} has no install.sh")
-            shutil.move(str(unpacked), stage / kind)
-        (stage / "VERSION").write_text(version + "\n", encoding="utf-8")
-        (stage / "ARCH").write_text(arch + "\n", encoding="utf-8")
-        _write_exec(stage / "setup.sh", SETUP_SH)
-        buf = io.BytesIO()
-        with tarfile.open(fileobj=buf, mode="w:gz", compresslevel=9) as tf:
-            tf.add(stage, arcname="setup")
-        out_dir.mkdir(parents=True, exist_ok=True)
-        out = out_dir / name
+        payloads = [_arch_payload(version, a, *parts[a], Path(tmp)) for a in arches]
         with out.open("wb") as fh:
-            fh.write(RUN_HEADER.format(version=version, arch=arch, name=name).encode("utf-8"))
-            fh.write(buf.getvalue())
-        out.chmod(out.stat().st_mode | stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH)
+            fh.write(RUN_HEADER.format(version=version, arches=" ".join(arches), name=name).encode("utf-8"))
+            # the parts are compressed already, so the outer archive is a plain tar
+            with tarfile.open(fileobj=fh, mode="w|") as tf:
+                for payload in payloads:
+                    tf.add(payload, arcname=payload.name)
+    out.chmod(out.stat().st_mode | stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH)
     return out
 
 
@@ -280,20 +424,21 @@ def main(argv: list[str] | None = None) -> None:
     sub = p.add_subparsers(dest="cmd", required=True)
     f = sub.add_parser("flutter-tar")
     f.add_argument("--version", required=True)
-    f.add_argument("--arch", required=True, choices=["x86_64", "arm64"])
+    f.add_argument("--arch", required=True, choices=ARCHES)
     f.add_argument("--bundle", required=True, type=Path)
     f.add_argument("--out", default=ROOT / "dist", type=Path)
     s = sub.add_parser("setup")
     s.add_argument("--version", required=True)
-    s.add_argument("--arch", required=True, choices=["x86_64", "arm64"])
-    s.add_argument("--python-tar", required=True, type=Path)
-    s.add_argument("--flutter-tar", required=True, type=Path)
+    s.add_argument("--part", required=True, nargs=4, action="append",
+                   metavar=("ARCH", "PYTHON_TAR", "FLUTTER_TAR", "UI"),
+                   help="once per processor; UI = the built Setup window, folder or .tar.gz")
     s.add_argument("--out", default=ROOT / "dist", type=Path)
     a = p.parse_args(argv)
     if a.cmd == "flutter-tar":
         print(build_flutter_tar(a.version, a.arch, a.bundle, a.out))
     else:
-        print(build_setup(a.version, a.arch, a.python_tar, a.flutter_tar, a.out))
+        parts = {arch: (Path(py), Path(fl), Path(ui)) for arch, py, fl, ui in a.part}
+        print(build_setup(a.version, parts, a.out))
 
 
 if __name__ == "__main__":

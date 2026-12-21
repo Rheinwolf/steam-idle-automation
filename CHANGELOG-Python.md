@@ -4,6 +4,11 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [4.0.3] – 2026-12-22
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+- **Tests:** +4 (`tests/test_desktop_setups.py`)
+
 ## [3.9.9] – 2026-12-21
 
 No individual changes – see the [shared change log](CHANGELOG.md).

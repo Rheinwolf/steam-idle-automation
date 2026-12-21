@@ -9,6 +9,14 @@ Steam Idle Automation은 두 개의 독립 프로그램으로 구성되며, 각�
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.0.3] – 2026-12-22
+
+### 새 기능 – Linux용 애니메이션 Setup 하나로
+- **두 개 대신 파일 하나:** `…-Linux-Setup.run`에 x86_64와 ARM64용 두 프로그램이 모두 들어 있고 맞는 것을 스스로 고릅니다. 전에는 프로세서마다 따로 내려받아야 했습니다.
+- **Windows의 애니메이션 창:** 3D 로고가 있는 같은 다섯 단계, 프로그램별 새로 설치/업데이트 표시(어떤 버전에서 어떤 버전으로), 실시간 파일 목록, 프로그램별 바탕 화면 바로 가기, 마지막에 시작 버튼.
+- **창 없이도 작동:** 데스크톱이나 GTK 3가 없거나 창이 열리지 않으면 간단한 메뉴가 대신합니다. `--yes`, `--all`, `--python`, `--flutter`는 그대로이고 `--classic`은 간단한 메뉴를 사용합니다.
+- **더 깔끔하게:** Linux에서 제거할 때 이제 바탕 화면 바로 가기도 삭제되고, Setup이 AI 도우미의 연결을 더 이상 끊지 않습니다.
+
 ## [3.9.9] – 2026-12-21
 
 ### 새 기능 – 두 프로그램 모두 AI 도우미, 진짜 Claude 플러그인 포함

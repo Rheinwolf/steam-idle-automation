@@ -18,7 +18,7 @@ Steam Idle Automation comes as **two independent programs** that you can install
 | macOS / Linux | `…-Python-Tkinter-macos-arm64.dmg` / `-Portable.zip`, `…-Python-Tkinter-linux-….tar.gz/.deb/-Portable.AppImage` | – |
 | Change log | [CHANGELOG-Python.md](CHANGELOG-Python.md) | [CHANGELOG-Flutter.md](CHANGELOG-Flutter.md) |
 
-**🧩 One Setup per system:** Windows `…-Windows-Setup.exe` (animated, picks x64 or ARM64 by itself), Linux `…-Linux-x86_64-Setup.run` / `…-Linux-arm64-Setup.run` (start with `sh <file>`) and macOS `…-macOS-Setup.dmg` – each holds both programs. You pick which program(s) you want, and the Windows and Linux Setups show for each one whether it is installed new or updated. Each program still gets its own name, folder, shortcut, uninstaller and update check. All single files from the table above (Setups, Portables, packages) are in `…-All-Files.zip` on the release page.
+**🧩 One Setup per system:** Windows `…-Windows-Setup.exe` (animated, picks x64 or ARM64 by itself), Linux `…-Linux-Setup.run` (animated, picks x86_64 or ARM64 by itself, start with `sh <file>`) and macOS `…-macOS-Setup.dmg` – each holds both programs. You pick which program(s) you want, and the Windows and Linux Setups show for each one whether it is installed new or updated. Each program still gets its own name, folder, shortcut, uninstaller and update check. All single files from the table above (Setups, Portables, packages) are in `…-All-Files.zip` on the release page.
 
 **🎒 Portable on Linux & Mac:** `…-Python-Tkinter-linux-x86_64-Portable.AppImage` (or `-arm64-`) is ONE file – make it executable (`chmod +x`, or *Properties → Allow executing*) and double-click, nothing to install. On a Mac, unzip `…-Python-Tkinter-macos-arm64-Portable.zip` and start `SteamIdleAutomation.app` (first time: right-click → **Open**, because it isn't signed by Apple).
 
@@ -284,6 +284,7 @@ steam-idle serve playtime
 | 3.9.7 | Unlock pace like a playthrough: order and pauses from the worldwide rates or a friend's public profile | ✅ |
 | 3.9.8 | Command line and server mode without a window, plus a Docker image with Steam | ✅ |
 | 3.9.9 | AI assistants in the Flutter program too; real Claude plugin in every release; connect window with lamps | ✅ |
+| 4.0.3 | One animated Setup for Linux: both programs, x86_64 and ARM64 in a single file | ✅ |
 
 ## For developers
 

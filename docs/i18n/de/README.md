@@ -19,7 +19,7 @@ Steam Idle Automation gibt es als **zwei unabhängige Programme**, die du getren
 | macOS / Linux | `…-Python-Tkinter-macos-arm64.dmg` / `-Portable.zip`, `…-Python-Tkinter-linux-….tar.gz/.deb/-Portable.AppImage` | – |
 | Änderungsprotokoll | [CHANGELOG-Python.md](CHANGELOG-Python.md) | [CHANGELOG-Flutter.md](CHANGELOG-Flutter.md) |
 
-**🧩 Ein Setup pro System:** Windows `…-Windows-Setup.exe` (animiert, wählt x64 oder ARM64 selbst), Linux `…-Linux-x86_64-Setup.run` / `…-Linux-arm64-Setup.run` (Start mit `sh <Datei>`) und macOS `…-macOS-Setup.dmg` – jedes enthält beide Programme. Du wählst, welche(s) Programm(e) du willst, und die Setups für Windows und Linux zeigen für jedes, ob neu installiert oder aktualisiert wird. Jedes Programm behält eigenen Namen, Ordner, Verknüpfung, Deinstallation und Update-Prüfung. Alle Einzeldateien aus der Tabelle oben (Setups, Portables, Pakete) liegen in `…-All-Files.zip` auf der Release-Seite.
+**🧩 Ein Setup pro System:** Windows `…-Windows-Setup.exe` (animiert, wählt x64 oder ARM64 selbst), Linux `…-Linux-Setup.run` (animiert, wählt x86_64 oder ARM64 selbst, Start mit `sh <Datei>`) und macOS `…-macOS-Setup.dmg` – jedes enthält beide Programme. Du wählst, welche(s) Programm(e) du willst, und die Setups für Windows und Linux zeigen für jedes, ob neu installiert oder aktualisiert wird. Jedes Programm behält eigenen Namen, Ordner, Verknüpfung, Deinstallation und Update-Prüfung. Alle Einzeldateien aus der Tabelle oben (Setups, Portables, Pakete) liegen in `…-All-Files.zip` auf der Release-Seite.
 
 **🎒 Portable für Linux & Mac:** `…-Python-Tkinter-linux-x86_64-Portable.AppImage` (oder `-arm64-`) ist EINE Datei – ausführbar machen (`chmod +x` oder *Eigenschaften → Ausführen erlauben*) und doppelklicken, keine Installation. Auf dem Mac `…-Python-Tkinter-macos-arm64-Portable.zip` entpacken und `SteamIdleAutomation.app` starten (beim ersten Mal: Rechtsklick → **Öffnen**, weil sie nicht von Apple signiert ist).
 
@@ -277,6 +277,7 @@ steam-idle serve playtime
 | 3.9.7 | Freischalt-Tempo wie durchgespielt: Reihenfolge und Pausen aus weltweiten Quoten oder dem öffentlichen Profil eines Freundes | ✅ |
 | 3.9.8 | Kommandozeile und Server-Modus ohne Fenster, dazu ein Docker-Image mit Steam | ✅ |
 | 3.9.9 | KI-Assistenten auch im Flutter-Programm; echtes Claude-Plugin in jedem Release; Verbinden-Fenster mit Lampen | ✅ |
+| 4.0.3 | Ein animiertes Setup für Linux: beide Programme, x86_64 und ARM64 in einer Datei | ✅ |
 
 ## Community
 

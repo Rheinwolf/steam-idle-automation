@@ -9,6 +9,14 @@ Steam Idle Automation se compose de deux programmes indépendants, chacun avec s
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [4.0.3] – 2026-12-22
+
+### Nouveau – Un Setup animé pour Linux
+- **Un fichier au lieu de deux :** `…-Linux-Setup.run` contient les deux programmes pour x86_64 et ARM64 et choisit tout seul les bons. Avant, il y avait un téléchargement par processeur.
+- **La fenêtre animée de Windows :** les mêmes cinq étapes avec le logo 3D, installation ou mise à jour par programme (de quelle version à laquelle), liste des fichiers en direct, raccourci sur le bureau par programme et bouton de démarrage à la fin.
+- **Fonctionne aussi sans elle :** sans bureau, sans GTK 3 ou si la fenêtre ne s'ouvre pas, le menu simple prend le relais. `--yes`, `--all`, `--python` et `--flutter` fonctionnent comme avant, `--classic` demande le menu simple.
+- **Plus propre :** la désinstallation sous Linux supprime aussi le raccourci du bureau, et un Setup ne coupe plus la connexion d'un assistant IA.
+
 ## [3.9.9] – 2026-12-21
 
 ### Nouveau – Assistants IA dans les deux programmes, avec un vrai plugin Claude

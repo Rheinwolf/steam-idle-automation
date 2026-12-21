@@ -19,7 +19,7 @@ Steam Idle Automation 以 **兩個獨立程式** 提供，你可以分別安裝�
 | macOS / Linux | `…-Python-Tkinter-macos-arm64.dmg` / `-Portable.zip`、`…-Python-Tkinter-linux-….tar.gz/.deb/-Portable.AppImage` | – |
 | 更新日誌 | [CHANGELOG-Python.md](CHANGELOG-Python.md) | [CHANGELOG-Flutter.md](CHANGELOG-Flutter.md) |
 
-**🧩 每個系統一個安裝程式：** Windows `…-Windows-Setup.exe`（有動畫，自動選擇 x64 或 ARM64）、Linux `…-Linux-x86_64-Setup.run` / `…-Linux-arm64-Setup.run`（用 `sh <檔案>` 啟動）與 macOS `…-macOS-Setup.dmg`——每個都包含兩個程式。你選擇需要的程式，Windows 與 Linux 的安裝程式會為每個程式顯示是全新安裝還是更新。每個程式仍保有各自的名稱、資料夾、捷徑、解除安裝程式與更新檢查。上表中的所有個別檔案（安裝程式、可攜版、套件）都在發行頁面的 `…-All-Files.zip` 中。
+**🧩 每個系統一個安裝程式：** Windows `…-Windows-Setup.exe`（有動畫，自動選擇 x64 或 ARM64）、Linux `…-Linux-Setup.run`（有動畫，自動選擇 x86_64 或 ARM64，用 `sh <檔案>` 啟動）與 macOS `…-macOS-Setup.dmg`——每個都包含兩個程式。你選擇需要的程式，Windows 與 Linux 的安裝程式會為每個程式顯示是全新安裝還是更新。每個程式仍保有各自的名稱、資料夾、捷徑、解除安裝程式與更新檢查。上表中的所有個別檔案（安裝程式、可攜版、套件）都在發行頁面的 `…-All-Files.zip` 中。
 
 **🎒 Linux 與 Mac 可攜版:** `…-Python-Tkinter-linux-x86_64-Portable.AppImage`(或 `-arm64-`)只有一個檔案——設為可執行(`chmod +x`,或 *內容 → 允許執行*)後按兩下即可,不需安裝。在 Mac 上解壓 `…-Python-Tkinter-macos-arm64-Portable.zip` 並啟動 `SteamIdleAutomation.app`(第一次:右鍵 → **打開**,因為它沒有 Apple 簽署)。
 
@@ -272,6 +272,7 @@ steam-idle serve playtime
 | 3.9.7 | 像真實通關一樣的解鎖節奏：順序和間隔來自全球解鎖率或好友的公開個人檔案 | ✅ |
 | 3.9.8 | 命令列與無視窗伺服器模式，另有內含 Steam 的 Docker 映像檔 | ✅ |
 | 3.9.9 | Flutter 程式也有 AI 助理；每個版本附真正的 Claude 外掛；帶指示燈的連線視窗 | ✅ |
+| 4.0.3 | Linux 只需一個有動畫的安裝程式：兩個程式、x86_64 與 ARM64 都在一個檔案裡 | ✅ |
 
 ## 社群
 

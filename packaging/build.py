@@ -463,7 +463,7 @@ ICON_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/icons/hicolor/256x256/apps"
 
 rm -rf "$APP_DIR"
 mkdir -p "$APP_DIR" "$BIN_DIR" "$APPS_DIR" "$ICON_DIR"
-cp -a "$SRC/." "$APP_DIR/"
+cp -a ${SIA_COPY_VERBOSE:+-v} "$SRC/." "$APP_DIR/"
 chmod +x "$APP_DIR/SteamIdleAutomation"
 cat > "$BIN_DIR/steam-idle-automation" <<'EOF'
 #!/usr/bin/env bash
@@ -488,6 +488,8 @@ rm -rf "$APP_DIR"
 rm -f "$HOME/.local/bin/steam-idle-automation" "$HOME/.local/bin/steam-idle"
 rm -f "${XDG_DATA_HOME:-$HOME/.local/share}/applications/steam-idle-automation.desktop"
 rm -f "${XDG_DATA_HOME:-$HOME/.local/share}/icons/hicolor/256x256/apps/steam-idle-automation.png"
+DESK="$(xdg-user-dir DESKTOP 2>/dev/null || true)"
+rm -f "${DESK:-$HOME/Desktop}/steam-idle-automation.desktop" "$HOME/Desktop/steam-idle-automation.desktop"
 echo "Uninstalled Steam Idle Automation (settings in ~/Documents/Steam Idle Automation were kept)."
 """
     for script_name, content in (("install.sh", install_sh), ("uninstall.sh", uninstall_sh)):

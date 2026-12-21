@@ -19,7 +19,7 @@ O Steam Idle Automation vem como **dois programas independentes** que você pode
 | macOS / Linux | `…-Python-Tkinter-macos-arm64.dmg` / `-Portable.zip`, `…-Python-Tkinter-linux-….tar.gz/.deb/-Portable.AppImage` | – |
 | Registro | [CHANGELOG-Python.md](CHANGELOG-Python.md) | [CHANGELOG-Flutter.md](CHANGELOG-Flutter.md) |
 
-**🧩 Um Setup por sistema:** Windows `…-Windows-Setup.exe` (animado, escolhe x64 ou ARM64 sozinho), Linux `…-Linux-x86_64-Setup.run` / `…-Linux-arm64-Setup.run` (abra com `sh <arquivo>`) e macOS `…-macOS-Setup.dmg` – cada um traz os dois programas. Você escolhe qual(is) programa(s) quer, e os Setups do Windows e do Linux mostram para cada um se será instalado do zero ou atualizado. Cada programa mantém nome, pasta, atalho, desinstalador e verificação de atualização próprios. Todos os arquivos avulsos da tabela acima (Setups, Portables, pacotes) estão no `…-All-Files.zip` na página da versão.
+**🧩 Um Setup por sistema:** Windows `…-Windows-Setup.exe` (animado, escolhe x64 ou ARM64 sozinho), Linux `…-Linux-Setup.run` (animado, escolhe x86_64 ou ARM64 sozinho, abra com `sh <arquivo>`) e macOS `…-macOS-Setup.dmg` – cada um traz os dois programas. Você escolhe qual(is) programa(s) quer, e os Setups do Windows e do Linux mostram para cada um se será instalado do zero ou atualizado. Cada programa mantém nome, pasta, atalho, desinstalador e verificação de atualização próprios. Todos os arquivos avulsos da tabela acima (Setups, Portables, pacotes) estão no `…-All-Files.zip` na página da versão.
 
 **🎒 Portátil no Linux e Mac:** `…-Python-Tkinter-linux-x86_64-Portable.AppImage` (ou `-arm64-`) é UM arquivo só – torne-o executável (`chmod +x` ou *Propriedades → Permitir execução*) e dê um duplo clique, nada para instalar. No Mac, descompacte `…-Python-Tkinter-macos-arm64-Portable.zip` e abra `SteamIdleAutomation.app` (na primeira vez: clique direito → **Abrir**, pois não é assinado pela Apple).
 
@@ -272,6 +272,7 @@ steam-idle serve playtime
 | 3.9.7 | Ritmo de desbloqueio como uma jogatina real: ordem e pausas pelas taxas mundiais ou pelo perfil público de um amigo | ✅ |
 | 3.9.8 | Linha de comando e modo servidor sem janela, além de uma imagem Docker com Steam | ✅ |
 | 3.9.9 | Assistentes de IA também no programa Flutter; plugin de verdade para o Claude em cada versão; janela de conexão com luzes | ✅ |
+| 4.0.3 | Um Setup animado para Linux: os dois programas, x86_64 e ARM64 em um único arquivo | ✅ |
 
 ## Comunidade
 
