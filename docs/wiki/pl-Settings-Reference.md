@@ -9,7 +9,11 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 |---|---|---|
 | `api_key` | puste | klucz Steam Web API (opcjonalny, 32 znaki) |
 | `steam_id` | auto | twój 17-cyfrowy SteamID64 |
-| `language` | auto | język programu: puste = język systemu (inaczej angielski) lub jeden z `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi`; Flutter zna `en` i `de`; działa po ponownym uruchomieniu (1.4.0) |
+| `language` | auto | język programu: puste = język systemu (inaczej angielski) lub jeden z `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi`; od 1.4.3 Flutter też zna wszystkie 17 i przełącza od razu; działa po ponownym uruchomieniu (1.4.0, Flutter 1.4.3) |
+| `language_fallback` | `en` | Flutter (1.4.3): jeszcze nieprzetłumaczone teksty pojawiają się po `en` (zalecane) lub `de` (niemiecki oryginał) |
+| `text_direction` | `auto` | Flutter (1.4.3): `auto` = arabski od prawej do lewej (zalecane), `ltr` = zawsze od lewej do prawej, `rtl` = zawsze od prawej do lewej |
+| `number_format` | `auto` | Flutter (1.4.3): `auto` = jak język (zalecane), `comma` = 1.234,5, `point` = 1,234.5 |
+| `store_language` | `auto` | Flutter (1.4.3): dane sklepu Steam (gatunki, nazwy) w języku aplikacji (`auto`, zalecane) lub zawsze `english`; hindi zawsze dostaje angielski |
 | `steam_path` | auto | folder Steam |
 | `steam_library` | `steamclient` | `steamclient` = własna `steamclient64.dll` Steam (zalecane); `game` = debug: `steam_api64.dll` z gry, inaczej ta od Steam. Stare `auto` zmienia się na `steamclient` |
 | `check_updates` | wł. | szukaj nowego wydania przy starcie |

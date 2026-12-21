@@ -7,7 +7,6 @@ import '../models.dart';
 import 'claim_window.dart';
 import 'config_store.dart';
 import 'debug_log.dart';
-import 'l10n.dart';
 import 'purchase_result.dart';
 import 'cache_store.dart';
 import 'safe_store.dart';
@@ -694,13 +693,12 @@ class FreePackagesService {
     }
   }
 
-  static String loginRedirectLimitDetail() => L10n.language == 'de'
-      ? 'Steam leitet das Hinzufügen zur Login-Seite um, obwohl du eingeloggt bist – Steam nimmt gerade keine weiteren Aktivierungen an (Aktivierungslimit)'
-      : 'Steam sends the claim to its login page although you are logged in – Steam refuses more activations for now (activation limit)';
+  /// Stored in German (like the other details) and shown translated with trDyn().
+  static String loginRedirectLimitDetail() => (
+      'Steam leitet das Hinzufügen zur Login-Seite um, obwohl du eingeloggt bist – Steam nimmt gerade keine weiteren Aktivierungen an (Aktivierungslimit)');
 
-  static String forbiddenDetail() => L10n.language == 'de'
-      ? 'HTTP 403 – Steam verweigert dieses Paket für deinen Account (Regionssperre oder eingestellt)'
-      : 'HTTP 403 – Steam refuses this package for your account (region lock or retired package)';
+  static String forbiddenDetail() =>
+      ('HTTP 403 – Steam verweigert dieses Paket für deinen Account (Regionssperre oder eingestellt)');
 
   static const Map<String, String> _groupStatus = {
     kGroupOwned: 'owned',

@@ -258,6 +258,7 @@ The program speaks **MCP** (Model Context Protocol), the open standard that Clau
 | 1.4.0 | Python interface in 17 languages, follows the system language | ✅ |
 | 1.4.1 | Savegame editor (JSON/INI/XML/plist/SQLite/registry/hex, backup before every change, 22 options) | ✅ |
 | 1.4.2 | Native iPhone app with Liquid Glass (iOS 26), new app icons, 26 design options | ✅ |
+| 1.4.3 | Flutter interface in 17 languages, follows the system language | ✅ |
 
 ## For developers
 
