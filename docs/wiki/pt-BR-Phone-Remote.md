@@ -54,6 +54,12 @@ Visão geral com progresso e tempo restante; iniciar/parar Tempo de jogo, Conqui
 
 Ícone de engrenagem no app: **Tela inicial** – automática (direto ao PC quando só um é mostrado), sempre a visão geral, o último PC aberto ou um PC fixo. **PCs mostrados** – oculte PCs que você não usa; eles continuam pareados.
 
+## App de iPhone com Liquid Glass (3.8.5)
+
+- Desde a 3.8.5 o app de iPhone é nativo (SwiftUI). No **iOS 26** ele aparece no *Liquid Glass* da Apple; no iOS 17–18, em vidro fosco. Instale `…-iOS-unsigned.ipa` com o Sideloadly como antes – seus PCs pareados continuam.
+- **Ajustes → Visual** escolhe o estilo (automático, Liquid Glass, vidro fosco, cartões sólidos), vidro transparente ou normal, cor de destaque, fundo (aurora, degradê, capa de jogo, liso), escuro/claro e vibração. **Avançado** abre raio, espaçamento, fusão, barra de abas e de status (iOS 26), capas, anel ou barra, atualização, tamanho do registro e *perguntar antes de parar*. Os valores recomendados estão marcados.
+- O ícone segue a tela de início: claro, escuro, colorido e, no iOS 26, vidro transparente ou colorido. iPhones abaixo do iOS 17 podem usar a versão Flutter clássica (`…-iOS-Flutter-classic.ipa` no ZIP All-Files).
+
 ## Fora de casa
 
 Instale o [Tailscale](https://tailscale.com/) no PC e no celular e use o endereço marcado *Tailscale* (100.x.x.x). Não abra portas no roteador.

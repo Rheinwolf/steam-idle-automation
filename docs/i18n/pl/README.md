@@ -245,6 +245,7 @@ Program mówi **MCP** (Model Context Protocol) – otwartym standardem, który r
 | 3.8.2 | Miejsca zapisów poza Steam Cloud z bazy Ludusavi | ✅ |
 | 3.8.3 | Interfejs Pythona w 17 językach, podąża za językiem systemu | ✅ |
 | 3.8.4 | Edytor zapisów (JSON/INI/XML/plist/SQLite/rejestr/hex, kopia przed każdą zmianą, 22 opcje) | ✅ |
+| 3.8.5 | Natywna aplikacja na iPhone'a z Liquid Glass (iOS 26), nowe ikony, 26 opcji wyglądu | ✅ |
 | 3.8.6 | Interfejs Flutter w 17 językach, podąża za językiem systemu | ✅ |
 
 ## Społeczność

@@ -9,6 +9,13 @@ Steam Idle Automation दो स्वतंत्र प्रोग्रा�
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.8.5] – 2026-12-21
+
+### जोड़ा गया – Liquid Glass के साथ नया नेटिव iPhone ऐप
+- **नेटिव iPhone ऐप:** iPhone रिमोट अब Flutter बिल्ड की जगह एक असली SwiftUI ऐप है। iOS 26 पर यह Apple का Liquid Glass इस्तेमाल करता है (आपस में घुलते कांच के कार्ड, कांच के बटन, स्क्रॉल करने पर छोटा होता टैब बार, टैब के ऊपर स्थिति पट्टी); iOS 17 और 18 पर धुंधला कांच दिखता है। पुराने ऐप के ऊपर इंस्टॉल करने पर जोड़े गए PC बने रहते हैं। विवरण: [मोबाइल ऐप परिवर्तन लॉग](CHANGELOG-Mobile.md)।
+- **हर रूप के लिए नया ऐप आइकन:** लाइट, डार्क, टिंटेड और iOS 26 के कांच आइकन (पारदर्शी और टिंटेड), Apple के Icon Composer फ़ॉर्मेट में।
+- PC प्रोग्राम नहीं बदले। पुराना Flutter iPhone बिल्ड All-Files ZIP में रहता है (`-iOS-Flutter-classic.ipa`), Android पर Flutter ऐप ही रहता है।
+
 ## [3.8.4] – 2026-12-21
 
 ### जोड़ा गया – सेवगेम एडिटर

@@ -12,6 +12,10 @@
 - **Gelişmiş:** henüz çevrilmemiş metinler için yedek dil (İngilizce, önerilen, ya da Almanca özgün metin), metin yönü (otomatik: Arapça sağdan sola), sayı biçimi (dile göre, 1.234,5 ya da 1,234.5) ve Steam mağaza verilerinin dili (uygulama dili, önerilen, ya da her zaman İngilizce). Hepsi `config.json` içinde durur.
 - **Testler:** +19 (`flutter_preview/test/l10n_test.dart`, her dil her sekmeyi taşma olmadan açar)
 
+## [3.8.5] – 2026-12-21
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
 ## [3.8.4] – 2026-12-21
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.

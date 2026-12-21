@@ -9,6 +9,13 @@
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.8.5] – 2026-12-21
+
+### أُضيف – تطبيق iPhone أصلي جديد مع Liquid Glass
+- **تطبيق iPhone أصلي:** أصبح جهاز التحكم على الـ iPhone تطبيق SwiftUI حقيقيًا بدلًا من نسخة Flutter. على iOS 26 يستخدم Liquid Glass من Apple (بطاقات زجاجية تندمج معًا، أزرار زجاجية، شريط تبويبات يصغر عند التمرير، شريط حالة فوق التبويبات)؛ وعلى iOS 17 و18 يظهر زجاج مصنفر. تثبيته فوق التطبيق القديم يحتفظ بأجهزة الكمبيوتر المقترنة. التفاصيل: [سجل تغييرات تطبيق الهاتف](CHANGELOG-Mobile.md).
+- **أيقونة جديدة بكل الأشكال:** فاتحة وداكنة وملوّنة وأيقونات الزجاج في iOS 26 (شفافة وملوّنة)، بتنسيق Icon Composer من Apple.
+- برامج الكمبيوتر لم تتغير. تبقى نسخة Flutter الكلاسيكية للـ iPhone في ملف All-Files المضغوط (`-iOS-Flutter-classic.ipa`)، ويحتفظ Android بتطبيق Flutter.
+
 ## [3.8.4] – 2026-12-21
 
 ### أُضيف – محرّر ملفات الحفظ

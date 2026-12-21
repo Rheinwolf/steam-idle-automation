@@ -1,0 +1,202 @@
+import Foundation
+import Security
+
+/// Why a call failed, so the screen can say it in the user's words.
+enum ApiError: Error, Equatable {
+    case offline(String)
+    /// [serverTime]: Unix time the PC sent with the refusal; [otp] false = the PC takes no one-time codes.
+    case auth(serverTime: Int?, otp: Bool)
+    case locked
+    case tooNew(Int)
+    /// The PC showed another certificate than the pinned one and could not prove it.
+    case cert(seen: String)
+    case server(code: Int, text: String)
+}
+
+/// Remembers per PC address how far the PC's clock is ahead and which PCs take no one-time codes.
+final class ApiMemory: @unchecked Sendable {
+    static let shared = ApiMemory()
+    private let lock = NSLock()
+    private var clockOffset: [String: Int] = [:]
+    private var noOtp: Set<String> = []
+
+    func offset(_ url: String) -> Int { lock.lock(); defer { lock.unlock() }; return clockOffset[url] ?? 0 }
+    func setOffset(_ url: String, _ v: Int) { lock.lock(); clockOffset[url] = v; lock.unlock() }
+    func isNoOtp(_ url: String) -> Bool { lock.lock(); defer { lock.unlock() }; return noOtp.contains(url) }
+    func markNoOtp(_ url: String) { lock.lock(); noOtp.insert(url); lock.unlock() }
+}
+
+/// Checks the PC's self-made certificate: accepted only when its SHA-256 is the pinned fingerprint.
+private final class PinDelegate: NSObject, URLSessionDelegate, @unchecked Sendable {
+    let expected: String
+    let trustAny: Bool
+    private(set) var seen = ""
+
+    init(expected: String, trustAny: Bool) { self.expected = expected.lowercased(); self.trustAny = trustAny }
+
+    func urlSession(_ session: URLSession, didReceive challenge: URLAuthenticationChallenge,
+                    completionHandler: @escaping (URLSession.AuthChallengeDisposition, URLCredential?) -> Void) {
+        guard challenge.protectionSpace.authenticationMethod == NSURLAuthenticationMethodServerTrust,
+              let trust = challenge.protectionSpace.serverTrust else {
+            completionHandler(.performDefaultHandling, nil); return
+        }
+        var leaf: SecCertificate?
+        if let chain = SecTrustCopyCertificateChain(trust) as? [SecCertificate] { leaf = chain.first }
+        if let leaf { seen = SiaCrypto.sha256Hex(SecCertificateCopyData(leaf) as Data) }
+        if trustAny || (!expected.isEmpty && SiaCrypto.sameText(seen, expected)) {
+            completionHandler(.useCredential, URLCredential(trust: trust))
+        } else {
+            completionHandler(.cancelAuthenticationChallenge, nil)
+        }
+    }
+}
+
+/// Client for the remote API v1 of one PC (docs/REMOTE_API.md), the same rules as the Flutter app:
+/// certificate pinning, renewal by proof, one-time codes with clock correction, pairing-code fallback.
+final class API: @unchecked Sendable {
+    static let supportedApi = 1
+
+    var baseURL: String
+    let token: String
+    var fp: String
+    let secret: String
+    var onPinChanged: ((String) -> Void)?
+
+    init(baseURL: String, token: String, fp: String = "", secret: String = "", onPinChanged: ((String) -> Void)? = nil) {
+        self.baseURL = baseURL; self.token = token; self.fp = fp; self.secret = secret; self.onPinChanged = onPinChanged
+    }
+
+    convenience init(pc: PC, onPinChanged: ((String) -> Void)? = nil) {
+        self.init(baseURL: pc.baseURL, token: pc.token, fp: pc.fp, secret: pc.secret, onPinChanged: onPinChanged)
+    }
+
+    convenience init(target: PairTarget) {
+        var pc = PC(id: "", host: target.host, port: target.port, token: target.token)
+        pc.fp = target.fp
+        self.init(baseURL: pc.baseURL, token: target.token, fp: target.fp, secret: target.secret)
+    }
+
+    private var useOtp: Bool { !secret.isEmpty && !ApiMemory.shared.isNoOtp(baseURL) }
+
+    /// The `Authorization` header of the next call.
+    func authHeader(now: Int64 = Int64(Date().timeIntervalSince1970)) -> String {
+        guard useOtp else { return "Bearer \(token)" }
+        return "SIA-OTP \(SiaCrypto.otpCode(secret: secret, at: now + Int64(ApiMemory.shared.offset(baseURL))))"
+    }
+
+    /// Connects without a pin and reports the certificate fingerprint – only to show it before pairing.
+    static func probe(host: String, port: Int) async throws -> (Ping, String) {
+        var pc = PC(id: "", host: host, port: port, token: ""); pc.fp = "x"
+        let api = API(baseURL: pc.baseURL, token: "")
+        let (json, seen) = try await api.once("GET", "ping", auth: false, trustAny: true)
+        let p = Ping(json)
+        if p.api > supportedApi { throw ApiError.tooNew(p.api) }
+        return (p, seen)
+    }
+
+    func ping() async throws -> Ping {
+        let p = Ping(try await call("GET", "ping", auth: false))
+        if p.api > API.supportedApi { throw ApiError.tooNew(p.api) }
+        return p
+    }
+
+    func pairingSecret() async throws -> String { J.s(try await call("GET", "pairing")["secret"]) }
+    func status() async throws -> Status { Status(try await call("GET", "status")) }
+
+    func games(_ list: GameList, filter: String, query: String, offset: Int, limit: Int = 50) async throws -> GamePage {
+        var c = URLComponents()
+        c.queryItems = [.init(name: "list", value: list.rawValue), .init(name: "filter", value: filter),
+                        .init(name: "q", value: query), .init(name: "offset", value: "\(offset)"), .init(name: "limit", value: "\(limit)")]
+        let j = try await call("GET", "games?" + (c.percentEncodedQuery ?? ""))
+        return GamePage(total: J.i(j["total"]), offset: J.i(j["offset"]), items: J.ml(j["items"]).map(Game.init))
+    }
+
+    func log(_ n: Int = 150) async throws -> [String] {
+        ((try await call("GET", "log?n=\(n)"))["lines"] as? [Any] ?? []).map { "\($0)" }
+    }
+
+    func events(since: Int) async throws -> EventPage {
+        let j = try await call("GET", "events?since=\(max(0, since))")
+        return EventPage(seq: J.i(j["seq"]), events: J.ml(j["events"]).map(RemoteEvent.init))
+    }
+
+    /// Runs a command; returns the PC's (translated) message. A refusal throws `.server`.
+    @discardableResult
+    func action(_ name: String, _ extra: JSON = [:]) async throws -> String {
+        var body = extra; body["action"] = name
+        return J.s(try await call("POST", "action", body: body)["message"])
+    }
+
+    // MARK: - plumbing
+
+    private func call(_ method: String, _ path: String, body: JSON? = nil, auth: Bool = true) async throws -> JSON {
+        do {
+            return try await callPinned(method, path, body: body, auth: auth)
+        } catch ApiError.auth(let serverTime, let otp) {
+            guard auth, useOtp else { throw ApiError.auth(serverTime: serverTime, otp: otp) }
+            if let t = serverTime, otp {
+                let offset = t - Int(Date().timeIntervalSince1970)
+                if abs(offset - ApiMemory.shared.offset(baseURL)) < 20 { throw ApiError.auth(serverTime: serverTime, otp: otp) }
+                ApiMemory.shared.setOffset(baseURL, offset)
+            } else {
+                ApiMemory.shared.markNoOtp(baseURL) // PC before v3.6.5 or without encryption
+            }
+            return try await callPinned(method, path, body: body, auth: auth)
+        }
+    }
+
+    private func callPinned(_ method: String, _ path: String, body: JSON?, auth: Bool) async throws -> JSON {
+        do {
+            return try await once(method, path, body: body, auth: auth).0
+        } catch ApiError.cert(let seen) {
+            guard !secret.isEmpty, baseURL.hasPrefix("https") else { throw ApiError.cert(seen: seen) }
+            fp = try await renewPin(seen)
+            onPinChanged?(fp)
+            return try await once(method, path, body: body, auth: auth).0
+        }
+    }
+
+    /// The PC has a new certificate: accept it only with a valid proof made with the pairing secret.
+    private func renewPin(_ seen: String) async throws -> String {
+        let (json, got) = try await once("GET", "cert", auth: false, trustAny: true)
+        let claimed = J.s(json["fingerprint"]).lowercased()
+        let proof = J.s(json["proof"]).lowercased()
+        let expected = SiaCrypto.certProof(secret: secret, fingerprintHex: got)
+        if got.isEmpty || claimed != got || !SiaCrypto.sameText(proof, expected) { throw ApiError.cert(seen: got.isEmpty ? seen : got) }
+        return got
+    }
+
+    func once(_ method: String, _ path: String, body: JSON? = nil, auth: Bool = true, trustAny: Bool = false) async throws -> (JSON, String) {
+        guard let url = URL(string: "\(baseURL)/api/v1/\(path)") else { throw ApiError.offline("bad address") }
+        let delegate = PinDelegate(expected: fp, trustAny: trustAny)
+        let cfg = URLSessionConfiguration.ephemeral
+        cfg.timeoutIntervalForRequest = 12
+        cfg.timeoutIntervalForResource = 20
+        cfg.waitsForConnectivity = false
+        let session = URLSession(configuration: cfg, delegate: delegate, delegateQueue: nil)
+        defer { session.finishTasksAndInvalidate() }
+        var req = URLRequest(url: url, timeoutInterval: 12)
+        req.httpMethod = method
+        req.setValue("application/json", forHTTPHeaderField: "Accept")
+        if auth { req.setValue(authHeader(), forHTTPHeaderField: "Authorization") }
+        if let body {
+            req.httpBody = try JSONSerialization.data(withJSONObject: body)
+            req.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        }
+        let data: Data, resp: URLResponse
+        do {
+            (data, resp) = try await session.data(for: req)
+        } catch {
+            if !trustAny && !delegate.seen.isEmpty && delegate.seen != fp.lowercased() { throw ApiError.cert(seen: delegate.seen) }
+            throw ApiError.offline(error.localizedDescription)
+        }
+        let json = ((try? JSONSerialization.jsonObject(with: data)) as? JSON) ?? [:]
+        let code = (resp as? HTTPURLResponse)?.statusCode ?? 0
+        if code == 401 { throw ApiError.auth(serverTime: json["time"].map { J.i($0) }, otp: J.b(json["otp"], true)) }
+        if code == 429 { throw ApiError.locked }
+        let err = J.s(json["error"])
+        if code >= 400 { throw ApiError.server(code: code, text: err.isEmpty ? "HTTP \(code)" : err) }
+        if json["ok"] != nil && !J.b(json["ok"], true) { throw ApiError.server(code: code, text: err) }
+        return (json, delegate.seen)
+    }
+}

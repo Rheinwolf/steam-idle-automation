@@ -250,6 +250,7 @@ Das Programm spricht **MCP** (Model Context Protocol), den offenen Standard, den
 | 3.8.2 | Spielstände außerhalb der Steam Cloud aus der Ludusavi-Datenbank | ✅ |
 | 3.8.3 | Python-Oberfläche in 17 Sprachen, folgt der Systemsprache | ✅ |
 | 3.8.4 | Savegame-Editor (JSON/INI/XML/plist/SQLite/Registry/Hex, Sicherung vor jeder Änderung, 22 Optionen) | ✅ |
+| 3.8.5 | Native iPhone-App mit Liquid Glass (iOS 26), neue App-Symbole, 26 Design-Optionen | ✅ |
 | 3.8.6 | Flutter-Oberfläche in 17 Sprachen, folgt der Systemsprache | ✅ |
 
 ## Community

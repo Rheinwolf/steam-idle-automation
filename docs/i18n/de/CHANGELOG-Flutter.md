@@ -12,6 +12,10 @@ Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Releas
 - **Erweitert:** Ersatzsprache für noch nicht übersetzte Texte (Englisch, empfohlen, oder der deutsche Originaltext), Schreibrichtung (automatisch: Arabisch von rechts nach links), Zahlenformat (wie die Sprache, 1.234,5 oder 1,234.5) und Sprache der Steam-Store-Daten (App-Sprache, empfohlen, oder immer Englisch). Alles steht in `config.json`.
 - **Tests:** +19 (`flutter_preview/test/l10n_test.dart`, jede Sprache öffnet jeden Reiter ohne Überlauf)
 
+## [3.8.5] – 2026-12-21
+
+Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
+
 ## [3.8.4] – 2026-12-21
 
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).

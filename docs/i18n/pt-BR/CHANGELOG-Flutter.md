@@ -12,6 +12,10 @@ Os dois programas compartilham um mesmo número de versão e saem no mesmo relea
 - **Avançado:** o idioma reserva dos textos ainda não traduzidos (inglês, recomendado, ou o original em alemão), a direção do texto (automática: árabe da direita para a esquerda), o formato de números (como o idioma, 1.234,5 ou 1,234.5) e o idioma dos dados da loja Steam (idioma do app, recomendado, ou sempre inglês). Tudo fica em `config.json`.
 - **Testes:** +19 (`flutter_preview/test/l10n_test.dart`, cada idioma abre cada aba sem estouro)
 
+## [3.8.5] – 2026-12-21
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+
 ## [3.8.4] – 2026-12-21
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).

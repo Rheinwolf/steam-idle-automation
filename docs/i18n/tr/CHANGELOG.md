@@ -9,6 +9,13 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.8.5] – 2026-12-21
+
+### Eklendi – Liquid Glass'lı yeni yerel iPhone uygulaması
+- **Yerel iPhone uygulaması:** iPhone kumandası artık Flutter sürümü yerine gerçek bir SwiftUI uygulaması. iOS 26'da Apple'ın Liquid Glass'ını kullanır (birbirine karışan cam kartlar, cam düğmeler, kaydırırken küçülen sekme çubuğu, sekmelerin üstünde durum çubuğu); iOS 17 ve 18 buzlu cam görür. Eski uygulamanın üzerine kurulduğunda eşleşmiş PC'ler korunur. Ayrıntılar: [mobil uygulama değişiklik günlüğü](CHANGELOG-Mobile.md).
+- **Her görünümde yeni uygulama simgesi:** açık, koyu, renklendirilmiş ve iOS 26 cam simgeleri (şeffaf ve renklendirilmiş), Apple'ın Icon Composer biçiminde.
+- PC programları değişmedi. Klasik Flutter iPhone sürümü All-Files ZIP'inde kalır (`-iOS-Flutter-classic.ipa`); Android, Flutter uygulamasını kullanmaya devam eder.
+
 ## [3.8.4] – 2026-12-21
 
 ### Eklendi – Kayıt dosyası düzenleyici

@@ -4,6 +4,15 @@
 
 The phone app shares the version number of the PC programs and is rebuilt for every release. A version that is missing here contains no changes to the app.
 
+## [3.8.5] – 2026-12-21
+
+### Added – Native iPhone app with Liquid Glass
+- **Same functions, rebuilt natively:** overview, lists with search and filters, log, start/stop, games at the same time, pairing by QR code or typing, certificate pinning, one-time codes, background notifications and the offline alarm – the same remote API as before.
+- **Liquid Glass (iOS 26):** cards, filter chips, buttons and messages are real glass that reacts to touch and melts together, over an animated aurora (or a running game's cover, a still gradient, plain). iOS 17–18: frosted glass.
+- **26 new settings** in *Settings → Design* (look, regular/clear glass, status tint, accent colour, background, dark/light, vibration) and *Advanced* (corner radius, spacing, morphing, tab bar, status bar, covers, ring or bar, refresh interval, log lines and size, ask before stopping, reset), plus which events become a notification. Recommended values are marked, nothing is forced.
+- **App icon** for light, dark, tinted and the iOS 26 clear/tinted glass looks.
+- **Tests:** +12 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
+
 ## [3.6.5] – 2026-12-20
 
 ### Added – Start screen, hidden PCs, one-time codes

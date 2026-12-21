@@ -1,0 +1,276 @@
+import Foundation
+import Observation
+import SwiftUI
+
+enum Conn { case connecting, online, offline, auth, locked, tooNew, cert }
+
+/// Everything the screens show, in one place (the "brain" behind the buttons).
+@MainActor @Observable
+final class AppModel {
+    var pcs: [PC] = []
+    var prefs = AppPrefs()
+    var loaded = false
+    var showHidden = false
+
+    // the open PC
+    var openId: String?
+    var status: Status?
+    var ping: Ping?
+    var conn: Conn = .connecting
+    var log: [String] = []
+    private var fails = 0
+
+    // lists
+    var list: GameList = .playtime
+    var filter = "all"
+    var query = ""
+    var items: [Game] = []
+    var total = 0
+    var listLoading = false
+    private var listToken = 0
+    private var queryTask: Task<Void, Never>?
+
+    /// Short message for a toast at the bottom (nil = none).
+    var toast: String?
+    private var toastTask: Task<Void, Never>?
+
+    // pairing
+    var pairBusy = false
+    var pairError = ""
+    var pairConfirmFp = ""
+    var pairConfirmTarget: PairTarget?
+
+    private let store = Store.shared
+
+    var current: PC? { pcs.first { $0.id == openId } }
+    var shownPCs: [PC] { showHidden ? pcs : pcs.filter { !prefs.hidden.contains($0.id) } }
+    var hiddenCount: Int { pcs.filter { prefs.hidden.contains($0.id) }.count }
+
+    func start() {
+        guard !loaded else { return }
+        pcs = store.loadPCs()
+        prefs = store.loadPrefs()
+        loaded = true
+        if pcs.contains(where: { $0.notify }) { Background.schedule() }
+        if let id = prefs.startPC(pcs.map(\.id)) { Task { await open(id) } }
+    }
+
+    func setPrefs(_ p: AppPrefs) {
+        prefs = p
+        store.savePrefs(p)
+    }
+
+    private func api(_ pc: PC) -> API {
+        API(pc: pc) { [weak self] fp in
+            Task { @MainActor in self?.savePC(pc.id) { $0.fp = fp } }
+        }
+    }
+
+    // MARK: - open PC
+
+    func open(_ id: String) async {
+        guard pcs.contains(where: { $0.id == id }) else { return }
+        openId = id
+        if prefs.lastOpen != id { var p = prefs; p.lastOpen = id; setPrefs(p) }
+        status = nil; ping = nil; log = []; conn = .connecting; fails = 0
+        list = .playtime; filter = "all"; query = ""; items = []; total = 0
+        await refresh()
+        await loadPing()
+    }
+
+    func close() { openId = nil }
+
+    private func loadPing() async {
+        guard let pc = current else { return }
+        do { ping = try await api(pc).ping() } catch ApiError.tooNew { conn = .tooNew } catch {}
+    }
+
+    /// One poll of `GET /status` (every few seconds while the PC is on screen).
+    func refresh() async {
+        guard let pc = current else { return }
+        do {
+            let s = try await api(pc).status()
+            guard openId == pc.id else { return }
+            status = s; conn = .online; fails = 0
+            if ping == nil { Task { await loadPing() } }
+            if !s.host.isEmpty && (s.host != pc.name || s.version != pc.version || s.app != pc.app) {
+                savePC(pc.id) { $0.name = s.host; $0.version = s.version; $0.app = s.app }
+            }
+        } catch let e as ApiError {
+            switch e {
+            case .auth: conn = .auth
+            case .locked: conn = .locked
+            case .cert: conn = .cert
+            case .tooNew: conn = .tooNew
+            default:
+                fails += 1
+                if fails >= 2 || status == nil { conn = .offline }
+            }
+        } catch {}
+    }
+
+    func can(_ action: String) -> Bool { ping?.can(action) ?? true }
+
+    func action(_ name: String, _ extra: JSON = [:]) async {
+        guard let pc = current else { return }
+        do {
+            let msg = try await api(pc).action(name, extra)
+            show(msg.isEmpty ? t("sent") : msg)
+            Haptics.success(prefs)
+        } catch let e as ApiError {
+            switch e {
+            case .server(_, let text): show(text); Haptics.error(prefs)
+            case .auth: conn = .auth
+            case .cert: conn = .cert
+            default: show(t("err_offline")); Haptics.error(prefs)
+            }
+        } catch {}
+        try? await Task.sleep(for: .milliseconds(600))
+        await refresh()
+        if !items.isEmpty { reloadList() }
+    }
+
+    func show(_ text: String) {
+        toastTask?.cancel()
+        withAnimation(.spring(duration: 0.35)) { toast = text }
+        toastTask = Task {
+            try? await Task.sleep(for: .seconds(3))
+            if !Task.isCancelled { withAnimation(.spring(duration: 0.35)) { toast = nil } }
+        }
+    }
+
+    // MARK: - lists
+
+    func setList(_ l: GameList) { list = l; filter = "all"; query = ""; items = []; reloadList() }
+    func setFilter(_ f: String) { filter = f; reloadList() }
+    func setQuery(_ q: String) {
+        query = q
+        queryTask?.cancel()
+        queryTask = Task { try? await Task.sleep(for: .milliseconds(350)); if !Task.isCancelled { reloadList() } }
+    }
+    func reloadList() { Task { await loadPage(0) } }
+    func loadMore() { Task { await loadPage(items.count) } }
+
+    private func loadPage(_ offset: Int) async {
+        guard let pc = current else { return }
+        listToken += 1
+        let token = listToken
+        let (l, f, q) = (list, filter, query)
+        listLoading = true
+        do {
+            let page = try await api(pc).games(l, filter: f, query: q.trimmingCharacters(in: .whitespaces), offset: offset)
+            guard token == listToken else { return }
+            items = offset == 0 ? page.items : items + page.items
+            total = page.total
+        } catch {}
+        if token == listToken { listLoading = false }
+    }
+
+    func loadLog() async {
+        guard let pc = current else { return }
+        if let lines = try? await api(pc).log(prefs.logLines) { log = lines }
+    }
+
+    // MARK: - pairing and PC management
+
+    @discardableResult
+    func pair(_ target: PairTarget?) async -> Bool {
+        guard var target else { pairError = t("err_link"); return false }
+        pairBusy = true; pairError = ""; pairConfirmFp = ""; pairConfirmTarget = nil
+        defer { pairBusy = false }
+        do {
+            if target.fp.isEmpty && target.https != false {
+                // typed address: show the PC's certificate to compare with the PC's screen first
+                do {
+                    let (_, seen) = try await API.probe(host: target.host, port: target.port)
+                    if !seen.isEmpty {
+                        pairConfirmFp = seen
+                        pairConfirmTarget = target.withFp(seen)
+                        return false
+                    }
+                } catch {
+                    if target.https == true { throw error }
+                }
+                target = target.plain()
+            }
+            let api = API(target: target)
+            let p = try await api.ping()
+            let s = try await api.status() // proves the code
+            var secret = target.secret
+            if !target.fp.isEmpty && secret.isEmpty { secret = (try? await api.pairingSecret()) ?? "" }
+            var pc = pcs.first { $0.host == target.host && $0.port == target.port } ?? PC(id: Self.newId(), host: target.host, port: target.port, token: target.token)
+            pc.token = target.token
+            pc.name = !s.host.isEmpty ? s.host : (!p.name.isEmpty ? p.name : target.host)
+            pc.app = p.app; pc.version = p.version; pc.lastSeq = -1; pc.fp = target.fp; pc.secret = secret
+            saveAll(pcs.filter { $0.id != pc.id } + [pc])
+            Background.schedule()
+            Haptics.success(prefs)
+            await open(pc.id)
+            return true
+        } catch let e as ApiError {
+            switch e {
+            case .auth: pairError = t("err_auth")
+            case .locked: pairError = t("err_locked")
+            case .tooNew: pairError = t("err_api")
+            case .cert: pairError = t("err_cert")
+            case .server(_, let text): pairError = text
+            case .offline: pairError = t("err_offline")
+            }
+        } catch {
+            pairError = t("err_offline")
+        }
+        Haptics.error(prefs)
+        return false
+    }
+
+    func setNotify(_ id: String, _ on: Bool) async {
+        savePC(id) { $0.notify = on }
+        if on { await Background.requestPermission(); Background.schedule() }
+    }
+
+    func setOfflineAlarm(_ id: String, on: Bool? = nil, minutes: Int? = nil) {
+        savePC(id) { pc in
+            if let on { pc.offlineAlarm = on }
+            if let minutes { pc.offlineMinutes = minutes }
+        }
+    }
+
+    func forget(_ id: String) {
+        saveAll(pcs.filter { $0.id != id })
+        var p = prefs
+        p.hidden.removeAll { $0 == id }
+        if p.start == id { p.start = "auto" }
+        setPrefs(p)
+        openId = nil
+    }
+
+    func setHidden(_ id: String, _ hidden: Bool) {
+        var p = prefs
+        p.hidden.removeAll { $0 == id }
+        if hidden { p.hidden.append(id); p.hidden.sort() }
+        setPrefs(p)
+    }
+
+    private func savePC(_ id: String, _ change: (inout PC) -> Void) {
+        var list = pcs
+        for i in list.indices where list[i].id == id { change(&list[i]) }
+        saveAll(list)
+    }
+
+    private func saveAll(_ list: [PC]) {
+        // the background check may have advanced lastSeq in the meantime: keep the newer value
+        let stored = Dictionary(store.loadPCs().map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
+        let merged = list.map { pc -> PC in
+            var c = pc
+            if let s = stored[pc.id] { c.lastSeq = max(pc.lastSeq, s.lastSeq) }
+            return c
+        }
+        store.savePCs(merged)
+        pcs = merged
+    }
+
+    static func newId() -> String {
+        var g = SystemRandomNumberGenerator()
+        return (0..<16).map { _ in String(format: "%02x", UInt8.random(in: 0...255, using: &g)) }.joined()
+    }
+}

@@ -12,6 +12,10 @@ Beide programma's delen één versienummer en verschijnen in dezelfde release. E
 - **Geavanceerd:** de reservetaal voor nog niet vertaalde teksten (Engels, aanbevolen, of het Duitse origineel), de tekstrichting (automatisch: Arabisch van rechts naar links), de getalnotatie (zoals de taal, 1.234,5 of 1,234.5) en de taal van Steam Store-gegevens (app-taal, aanbevolen, of altijd Engels). Alles staat in `config.json`.
 - **Tests:** +19 (`flutter_preview/test/l10n_test.dart`, elke taal opent elk tabblad zonder overloop)
 
+## [3.8.5] – 2026-12-21
+
+Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
+
 ## [3.8.4] – 2026-12-21
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
