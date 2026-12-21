@@ -4,6 +4,14 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+
+## [3.8.7] – 2026-12-21
+
+### Fixed – Window froze on "Check for updates"
+- **No more freeze:** when Windows does not let the program write into its own folder (typically an installation for all users in Program Files), *Check for updates* – and the automatic check every 6 hours – froze the whole window as soon as a new version was found. The idling games went on in the background until the program was closed. The cause was the write test of the built-in updater: Windows answers "access denied", and Python's temporary-file function reads that as "this name is taken" and tries the next name – up to about two billion times. The test now writes one plain probe file and answers at once.
+- **Important for 3.8.1–3.8.6:** install 3.8.7 once with the `…-Windows-Setup.exe` from the release page; the update window of the old version would freeze again.
+- **Tests:** +4 (`tests/test_self_update.py`)
+
 ## [3.8.5] – 2026-12-21
 
 No individual changes – see the [shared change log](CHANGELOG.md).

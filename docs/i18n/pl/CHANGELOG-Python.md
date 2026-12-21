@@ -4,6 +4,14 @@
 
 Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+
+## [3.8.7] – 2026-12-21
+
+### Naprawione – Okno zawieszało się przy „Sprawdź aktualizacje”
+- **Koniec z zawieszaniem:** gdy Windows nie pozwala programowi pisać we własnym folderze (zwykle instalacja dla wszystkich użytkowników w Program Files), *Sprawdź aktualizacje* – oraz automatyczne sprawdzanie co 6 godzin – zawieszało całe okno, gdy tylko znaleziono nową wersję. Gry działały dalej w tle, aż do zamknięcia programu. Przyczyną był test zapisu wbudowanego aktualizatora: Windows odpowiada „odmowa dostępu”, a funkcja plików tymczasowych Pythona uznaje to za „nazwa zajęta” i próbuje kolejnej nazwy – nawet około dwóch miliardów razy. Test zapisuje teraz jeden plik próbny i odpowiada od razu.
+- **Ważne dla 3.8.1–3.8.6:** zainstaluj 3.8.7 raz za pomocą `…-Windows-Setup.exe` ze strony wydań; okno aktualizacji starej wersji znów by się zawiesiło.
+- **Testy:** +4 (`tests/test_self_update.py`)
+
 ## [3.8.5] – 2026-12-21
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).

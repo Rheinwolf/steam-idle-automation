@@ -4,6 +4,14 @@
 
 Ambos programas comparten un mismo número de versión y se publican juntos. Una versión que falta aquí no contiene cambios en este programa.
 
+
+## [3.8.7] – 2026-12-21
+
+### Corregido – La ventana se congelaba en «Buscar actualización»
+- **Ya no se congela:** cuando Windows no deja al programa escribir en su propia carpeta (normalmente una instalación para todos los usuarios en Archivos de programa), *Buscar actualización* – y la comprobación automática cada 6 horas – congelaba toda la ventana en cuanto encontraba una versión nueva. Los juegos seguían en segundo plano hasta cerrar el programa. La causa era la prueba de escritura del actualizador integrado: Windows responde «acceso denegado» y la función de archivos temporales de Python lo entiende como «nombre ocupado» y prueba el siguiente nombre, hasta unos dos mil millones de veces. Ahora la prueba escribe un único archivo de prueba y responde al instante.
+- **Importante para 3.8.1–3.8.6:** instala 3.8.7 una vez con el `…-Windows-Setup.exe` de la página de versiones; la ventana de actualización de la versión antigua se volvería a congelar.
+- **Pruebas:** +4 (`tests/test_self_update.py`)
+
 ## [3.8.5] – 2026-12-21
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).

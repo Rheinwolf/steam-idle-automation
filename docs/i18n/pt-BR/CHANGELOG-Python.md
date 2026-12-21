@@ -4,6 +4,14 @@
 
 Os dois programas compartilham um mesmo número de versão e saem no mesmo release. Uma versão que não aparece aqui não traz mudanças para este programa.
 
+
+## [3.8.7] – 2026-12-21
+
+### Corrigido – A janela travava em "Procurar atualização"
+- **Sem travamentos:** quando o Windows não deixa o programa gravar na própria pasta (geralmente uma instalação para todos os usuários em Arquivos de Programas), *Procurar atualização* – e a verificação automática a cada 6 horas – travava a janela inteira assim que encontrava uma versão nova. Os jogos continuavam em segundo plano até o programa ser fechado. A causa era o teste de gravação do atualizador embutido: o Windows responde "acesso negado" e a função de arquivos temporários do Python entende isso como "nome já usado" e tenta o próximo nome – até cerca de dois bilhões de vezes. Agora o teste grava um único arquivo de teste e responde na hora.
+- **Importante para 3.8.1–3.8.6:** instale a 3.8.7 uma vez com o `…-Windows-Setup.exe` da página de versões; a janela de atualização da versão antiga travaria de novo.
+- **Testes:** +4 (`tests/test_self_update.py`)
+
 ## [3.8.5] – 2026-12-21
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).

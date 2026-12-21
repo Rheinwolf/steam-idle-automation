@@ -4,6 +4,14 @@
 
 Les deux programmes partagent un même numéro de version et sont publiés ensemble. Une version absente ici ne contient aucune modification de ce programme.
 
+
+## [3.8.7] – 2026-12-21
+
+### Corrigé – La fenêtre se figeait sur « Rechercher une mise à jour »
+- **Plus de blocage :** quand Windows interdit au programme d'écrire dans son propre dossier (en général une installation pour tous les utilisateurs dans Program Files), *Rechercher une mise à jour* – et la vérification automatique toutes les 6 heures – figeait toute la fenêtre dès qu'une nouvelle version était trouvée. Les jeux continuaient en arrière-plan jusqu'à la fermeture du programme. La cause : le test d'écriture du programme de mise à jour intégré. Windows répond « accès refusé », et la fonction de fichiers temporaires de Python le comprend comme « nom déjà pris » et essaie le nom suivant – jusqu'à environ deux milliards de fois. Le test écrit désormais un seul fichier d'essai et répond aussitôt.
+- **Important pour 3.8.1–3.8.6 :** installez 3.8.7 une fois avec le `…-Windows-Setup.exe` de la page des versions ; la fenêtre de mise à jour de l'ancienne version se figerait encore.
+- **Tests:** +4 (`tests/test_self_update.py`)
+
 ## [3.8.5] – 2026-12-21
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).

@@ -44,6 +44,7 @@ Le programme Python en parle 17 : anglais, allemand, français, espagnol, italie
 | Free Packages : « rate limited » | Limite de Steam (≈30 par 90 min). Le programme attend tout seul. |
 | Free Packages : HTTP 403 | Paquet bloqué pour votre compte/région ; il est ignoré. Si *tous* échouent : reconnectez-vous. |
 | La fenêtre de connexion se ferme aussitôt | Mise à jour d'Edge/Chrome ; réessayez ou changez de navigateur. |
+| La fenêtre se fige sur *Rechercher une mise à jour* (Python, 3.6.8–3.8.6) | Corrigé en 3.8.7. Installez 3.8.7 une fois avec le Setup Windows de la page des versions (pas via la fenêtre de mise à jour). |
 | Le téléphone ne se connecte pas | Même Wi-Fi ? Pare-feu autorisé ? Télécommande activée ? Bonne adresse (pas 127.0.0.1) ? En déplacement : Tailscale. |
 | Le navigateur avertit du certificat | Normal (certificat auto-signé). Continuez une fois. |
 | Defender / SmartScreen / l'antivirus avertit (« Trojan », « Wacatac ») | Fausse alerte : le programme n'est pas signé et est empaqueté avec PyInstaller. Téléchargez uniquement depuis la page Releases officielle et comparez le SHA-256 affiché. Puis *Autoriser* dans Sécurité Windows et signalez-le sur [microsoft.com/wdsi/filesubmission](https://www.microsoft.com/en-us/wdsi/filesubmission) (*Incorrectly detected*). |

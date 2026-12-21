@@ -44,6 +44,7 @@ Python 程式支援 17 種：英語、德語、法語、西班牙語、義大利
 | Free Packages：「rate limited」 | Steam 的限制（約 90 分鐘 30 次）。程式會自動等待。 |
 | Free Packages：HTTP 403 | 該包對你的賬戶/地區被封鎖；會被跳過。如果*全部*失敗：重新登入。 |
 | 登入視窗立刻關閉 | Edge/Chrome 更新；再試一次，或換個瀏覽器。 |
+| 按下 *檢查更新* 時視窗凍結（Python，3.6.8–3.8.6） | 已在 3.8.7 修正。請用發布頁面上的 Windows Setup 安裝一次 3.8.7（不要透過更新視窗）。 |
 | 手機連不上 | 同一 Wi-Fi？防火牆已允許？遙控已開啟？地址正確（不是 127.0.0.1）？在外面：Tailscale。 |
 | 瀏覽器警告證書 | 正常（自簽名證書）。繼續一次即可。 |
 | Defender / SmartScreen / 防毒軟體警告（「Trojan」「Wacatac」） | 誤報：程式沒有程式碼簽章，並以 PyInstaller 打包。只從官方 Releases 頁面下載，並核對頁面顯示的 SHA-256。然後在 Windows 安全性中按 *允許*，並到 [microsoft.com/wdsi/filesubmission](https://www.microsoft.com/en-us/wdsi/filesubmission) 回報（*Incorrectly detected*）。 |
