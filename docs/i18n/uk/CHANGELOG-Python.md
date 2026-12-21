@@ -7,7 +7,7 @@
 ## [4.0.0] – 2026-12-21
 
 Власних змін немає – див. [спільний журнал змін](CHANGELOG.md).
-- **Тести:** +26 (`tests/test_game_cheats.py`)
+- **Тести:** +27 (`tests/test_game_cheats.py`, `tests/test_macos_workflows.py`)
 
 ## [3.9.9] – 2026-12-21
 

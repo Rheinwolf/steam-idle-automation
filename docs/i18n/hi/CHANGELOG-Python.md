@@ -7,7 +7,7 @@
 ## [4.0.0] – 2026-12-21
 
 कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
-- **टेस्ट:** +26 (`tests/test_game_cheats.py`)
+- **टेस्ट:** +27 (`tests/test_game_cheats.py`, `tests/test_macos_workflows.py`)
 
 ## [3.9.9] – 2026-12-21
 

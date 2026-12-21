@@ -7,7 +7,7 @@ Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. We
 ## [4.0.0] – 2026-12-21
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
-- **Testy:** +26 (`tests/test_game_cheats.py`)
+- **Testy:** +27 (`tests/test_game_cheats.py`, `tests/test_macos_workflows.py`)
 
 ## [3.9.9] – 2026-12-21
 
