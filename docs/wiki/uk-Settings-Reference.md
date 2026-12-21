@@ -83,6 +83,7 @@
 | `savegame_dir` / `savegame_keep` | папка даних / 10 | збереження |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
 | `save_editor_backup` / `_backup_keep` / `_full_backup`, `_confirm`, `_keep_types`, `_check_changed`, `_decompress`, `_hex_fallback`, `_max_mb`, `_sqlite_rows`, `_case` / `_regex` / `_keys` / `_values` / `_whole`, `_hex_width`, `_endian`, `_json_indent`, `_encoding`, `_registry`, `_list_all`, `_format_map` | true / 20 / false, true, true, true, true, true, 64, 5000, false/false/true/true/false, 16, little, auto, auto, true, false, "" | редактор збережень (3.8.4) |
+| `savetab_show`, `_autoscan`, `_extra`, `_backups`, `_sort`, `_double` | all, true, true, true, name, edit | 💾 Збереження (3.9.0) |
 | `collections_rules` / `collections_prefix` | `tag`, `playtime` / `SIA · ` | порядок у колекціях |
 | `cleanup_steam_leftovers` | увімк. | залишки Steam |
 
@@ -108,6 +109,8 @@
 | `cache_storage` | `file` | `file` = `steam_cache.db`, `memory` = лише пам'ять, заново після кожного запуску (3.7.4) |
 | `cache_refresh` | `{}` | правило оновлення для кожного кешу: `auto`, `never` або кожні N `minutes`/`hours`/`days`, коли готовий; нижня межа 60 хв (каталог, перевірка профілю, Free Packages) або 15 хв (3.7.4) |
 | `catalog_prices` | `false` | зберігати поточну й історично найнижчу ціну кожного платного застосунку каталогу, не частіше разу на день (3.7.4) |
+| `profile_scan_scope` | `catalog` | які ігри охоплює перевірка профілю Steam: `library` = лише твоя бібліотека, `catalog` = спершу бібліотека, потім решта каталогу Steam (рекомендовано); відповіді лишаються свіжими щонайменше 7 днів, хай що каже `cache_refresh` (3.8.9) |
+| `profile_page_delay` | `2.0` | секунди між двома сторінками крамниці під час перевірки профілю Steam, 1–60 (3.8.9) |
 
 ## Розклади айдлу
 | Ключ | Типово | Значення |

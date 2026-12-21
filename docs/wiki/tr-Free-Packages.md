@@ -84,3 +84,5 @@ Her N saatte yeni çekilişleri kontrol eder (`free_watch_hours`, 0 = kapalı) v
 ## Ücretsiz lisansları temizleme (3.1.3)
 
 Hesabınızdaki ücretsiz lisansları tür (oyun, demo, DLC, yazılım) ve başarımlarla listeler. İstemediklerinizi kaldırın (ör. tüm demolar). **Başarımlı oyunlar** varsayılan olarak **korunur**.
+
+**Free Packages neden birden ~24.700 yerine ~29.000 kayıt gösterdi?** 3.8.7'ye kadar tüm Steam kataloğu, Steam'in ücretsiz dediği yaklaşık 4.600 duyurulmuş ama çıkmamış (*Çok yakında*) oyunu ekliyordu. Demo yoktu. 3.8.8'den beri önbellekte kalırlar ve ancak çıktıklarında görünürler.

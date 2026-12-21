@@ -4,6 +4,16 @@
 
 두 프로그램은 하나의 버전 번호를 공유하며 같은 릴리스로 배포됩니다. 여기에 없는 버전에는 이 프로그램의 변경 사항이 없습니다.
 
+## [3.9.0] – 2026-12-21
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+- **테스트:** +4 (`flutter_preview/test/save_browser_test.dart`)
+
+## [3.8.9] – 2026-12-21
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+- **Tests:** +3 (`flutter_preview/test/cache_central_v389_test.dart`)
+
 ## [3.8.6] – 2026-12-21
 
 ### 추가 – Flutter 프로그램이 17개 언어 지원

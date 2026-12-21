@@ -83,6 +83,7 @@
 | `savegame_dir` / `savegame_keep` | 資料資料夾 / 10 | 存檔 |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
 | `save_editor_backup` / `_backup_keep` / `_full_backup`, `_confirm`, `_keep_types`, `_check_changed`, `_decompress`, `_hex_fallback`, `_max_mb`, `_sqlite_rows`, `_case` / `_regex` / `_keys` / `_values` / `_whole`, `_hex_width`, `_endian`, `_json_indent`, `_encoding`, `_registry`, `_list_all`, `_format_map` | true / 20 / false, true, true, true, true, true, 64, 5000, false/false/true/true/false, 16, little, auto, auto, true, false, "" | 存檔編輯器 (3.8.4) |
+| `savetab_show`, `_autoscan`, `_extra`, `_backups`, `_sort`, `_double` | all, true, true, true, name, edit | 💾 存檔 (3.9.0) |
 | `collections_rules` / `collections_prefix` | `tag`, `playtime` / `SIA · ` | 整理收藏夾 |
 | `cleanup_steam_leftovers` | 開 | Steam 殘留 |
 
@@ -108,6 +109,8 @@
 | `cache_storage` | `file` | `file` = `steam_cache.db`，`memory` = 僅記憶體，每次啟動重新建立 (3.7.4) |
 | `cache_refresh` | `{}` | 每個快取的更新規則：`auto`、`never` 或完成後每 N `minutes`/`hours`/`days`；下限 60 分鐘（目錄、個人檔案檢查、Free Packages）或 15 分鐘 (3.7.4) |
 | `catalog_prices` | `false` | 儲存目錄中每個付費應用程式的目前價格與歷史最低價，每天最多一次 (3.7.4) |
+| `profile_scan_scope` | `catalog` | Steam 個人檔案檢查涵蓋哪些遊戲: `library` = 僅你的收藏庫，`catalog` = 先你的收藏庫，再 Steam 目錄其餘部分（建議）；無論 `cache_refresh` 如何，答案至少 7 天內保持新鮮 (3.8.9) |
+| `profile_page_delay` | `2.0` | Steam 個人檔案檢查中兩個商店頁面之間的秒數，1–60 (3.8.9) |
 
 ## 掛機排程
 | 鍵 | 預設值 | 含義 |

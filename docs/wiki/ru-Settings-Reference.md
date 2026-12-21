@@ -83,6 +83,7 @@
 | `savegame_dir` / `savegame_keep` | папка данных / 10 | сохранения |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
 | `save_editor_backup` / `_backup_keep` / `_full_backup`, `_confirm`, `_keep_types`, `_check_changed`, `_decompress`, `_hex_fallback`, `_max_mb`, `_sqlite_rows`, `_case` / `_regex` / `_keys` / `_values` / `_whole`, `_hex_width`, `_endian`, `_json_indent`, `_encoding`, `_registry`, `_list_all`, `_format_map` | true / 20 / false, true, true, true, true, true, 64, 5000, false/false/true/true/false, 16, little, auto, auto, true, false, "" | редактор сохранений (3.8.4) |
+| `savetab_show`, `_autoscan`, `_extra`, `_backups`, `_sort`, `_double` | all, true, true, true, name, edit | 💾 Сохранения (3.9.0) |
 | `collections_rules` / `collections_prefix` | `tag`, `playtime` / `SIA · ` | порядок в коллекциях |
 | `cleanup_steam_leftovers` | вкл | остатки Steam |
 
@@ -108,6 +109,8 @@
 | `cache_storage` | `file` | `file` = `steam_cache.db`, `memory` = только память, заново после каждого запуска (3.7.4) |
 | `cache_refresh` | `{}` | правило обновления для каждого кэша: `auto`, `never` или каждые N `minutes`/`hours`/`days`, когда готов; нижняя граница 60 мин (каталог, проверка профиля, Free Packages) или 15 мин (3.7.4) |
 | `catalog_prices` | `false` | хранить текущую и исторически минимальную цену каждого платного приложения каталога, не чаще раза в день (3.7.4) |
+| `profile_scan_scope` | `catalog` | какие игры охватывает проверка профиля Steam: `library` = только твоя библиотека, `catalog` = сначала библиотека, затем остальной каталог Steam (рекомендуется); ответы остаются свежими не меньше 7 дней, что бы ни говорил `cache_refresh` (3.8.9) |
+| `profile_page_delay` | `2.0` | секунды между двумя страницами магазина при проверке профиля Steam, 1–60 (3.8.9) |
 
 ## Расписания айдла
 | Ключ | По умолчанию | Значение |

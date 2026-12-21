@@ -9,6 +9,30 @@ Steam Idle Automation besteht aus zwei eigenständigen Programmen. Jedes hat sei
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.9.0] – 2026-12-21
+
+### Neu – Spielstände bekommen einen eigenen Reiter
+- **Neuer Hauptreiter *💾 Spielstände*:** jedes Spiel deiner Bibliothek in einer Liste, daneben die auf diesem PC gefundenen Spielstände (Steam-Cloud-Ordner und Ludusavi-Orte): Quelle, Dateien, Größe, letzte Änderung und die bisherigen Sicherungen. Suche nach Name oder AppID, zeige alle Spiele, nur die mit oder nur die ohne Spielstand, und sortiere nach Name, letzter Änderung, Größe oder AppID – egal, was gerade idlet.
+- **Ein Klick zum Editor:** *✏ Spielstand bearbeiten…*, *💾 Jetzt sichern*, *📂 Ordner öffnen* und *Orte anzeigen* gelten für das gewählte Spiel; *📄 Beliebige Datei öffnen…* öffnet einen Spielstand, den die Suche nicht gefunden hat. Vorher lag der Editor vier Klicks tief unter *Einstellungen → Extras → Savegames*.
+- **Rechtsklick in der Spieleliste:** *✏ Spielstand bearbeiten…* öffnet den Editor direkt für dieses Spiel, *🗂 Savegames …* öffnet das Sicherungsfenster mit dem Spiel schon ausgewählt.
+- **Optionen unter „Erweitert“, empfohlene Standardwerte:** beim Öffnen des Reiters automatisch suchen, auch Spielstände von Spielen außerhalb der Bibliothek zeigen, Sicherungen anzeigen und was ein Doppelklick macht (bearbeiten, Orte zeigen, Ordner öffnen, sichern; im Flutter-Programm langes Drücken). Gespeichert in `config.json` (`savetab_*`).
+
+## [3.8.9] – 2026-12-21
+
+### Geändert – Cache und Steam-Katalog an einem Platz
+- **Alles in einer Gruppe:** *Themes & Einstellungen → Cache & Steam-Katalog* enthält jetzt Cache-Ordner und Speicherort, den Steam-Katalog (aktualisieren, neu aufbauen, Preise), die Steam-Profil-Prüfung, die Katalog-Statistik (aufklappbar, kein eigenes Fenster mehr) und die Liste aller Caches – nummeriert ① bis ⑤, jeweils mit kurzer Erklärung. Ein Klick auf einen Cache in der Liste zeigt, was er enthält und wann er sich füllt. Aktualisierungsregeln, einzelne Caches und das Tempo liegen unter *Erweitert*.
+- **Steam-Profil-Prüfung repariert:** Sie ist EINE Prüfung in zwei Etappen – erst deine Bibliothek, dann die übrigen Steam-Spiele mit Achievements. Mit einer Aktualisierungsregel kürzer als ein ganzer Durchlauf (z. B. alle 6 Stunden) wurden die Antworten alt, bevor die zweite Etappe erreicht war, und die Prüfung fing immer wieder bei der Bibliothek an. Antworten gelten jetzt mindestens 7 Tage als frisch, egal was die Regel sagt.
+- **Neue Optionen:** was geprüft wird (*nur meine Bibliothek* oder *erst meine Bibliothek, dann den Rest des Katalogs* – empfohlen) und die Pause zwischen zwei Store-Seiten (1–60 s, empfohlen 2). Beides steht in `config.json` (`profile_scan_scope`, `profile_page_delay`).
+- **Wenige Einträge bei „App-Details“ sind normal:** Dieser Cache füllt sich nur bei Bedarf beim Einlösen von Free Packages, und nur für Apps, die der Katalog nicht beantworten kann (z. B. das Basisspiel einer Mod). Die Erklärung sagt das jetzt.
+
+## [3.8.8] – 2026-12-21
+
+### Behoben – Free Packages listete unveröffentlichte Spiele
+- **Rund 4.600 tote Einträge weniger:** Der Gesamt-Steam-Katalog hat jede App, die Steam „kostenlos“ nennt, in die Free-Packages-Liste übernommen – auch Tausende Spiele, die nur als *Demnächst verfügbar* angekündigt und nie erschienen sind. Für sie gibt es nichts, was man einem Konto hinzufügen könnte; deshalb wuchs die Liste von etwa 24.700 auf etwa 29.400, obwohl der Demo-Filter aus war (Demos waren keine dabei). Der Katalog merkt sich jetzt auch den Erscheinungsstatus; unveröffentlichte Apps bleiben im Cache und tauchen am Tag ihres Erscheinens von selbst in Free Packages auf – ohne neuen Scan.
+- **Statuszeile zählt nur, was angezeigt wird:** Während der versteckte Demo-Scan lief (er hält Demos für den Demo-Schalter bereit), zeigte eine Rate-Limit-Meldung die Demo-Zahlen („35.425 / 35.425“). Jetzt stehen dort die Zahlen der sichtbaren Liste.
+- **Nach dem Update:** Der Katalog fragt Steam einmal nach dem Erscheinungsstatus seiner kostenlosen Apps (ein paar Minuten, im Hintergrund); bis dahin bleiben diese Katalog-Zusätze weg.
+- **Tests:** +3 Python (`tests/test_catalog.py`, `tests/test_free_all_kinds.py`), +1 Flutter (`test/catalog_test.dart`)
+
 ## [3.8.5] – 2026-12-21
 
 ### Neu – Neue native iPhone-App mit Liquid Glass

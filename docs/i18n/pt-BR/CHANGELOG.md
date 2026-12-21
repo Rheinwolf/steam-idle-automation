@@ -9,6 +9,30 @@ O Steam Idle Automation é formado por dois programas independentes, cada um com
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.9.0] – 2026-12-21
+
+### Adicionado – Saves ganham uma aba própria
+- **Nova aba principal *💾 Saves*:** cada jogo da biblioteca em uma lista, ao lado dos saves encontrados neste PC (pastas do Steam Cloud e locais do Ludusavi): origem, arquivos, tamanho, última alteração e backups já feitos. Busque por nome ou AppID, mostre todos os jogos, só os com save ou só os sem, e ordene por nome, última alteração, tamanho ou AppID – independente do que estiver em idle.
+- **Um clique até o editor:** *✏ Editar save…*, *💾 Fazer backup agora*, *📂 Abrir pasta* e *Mostrar locais* valem para o jogo escolhido; *📄 Abrir qualquer arquivo…* abre um save que a busca não encontrou. Antes o editor ficava a quatro cliques em *Configurações → Extras → Saves*.
+- **Clique direito na lista de jogos:** *✏ Editar save…* abre o editor desse jogo na hora, *🗂 Saves …* abre a janela de backup com o jogo já selecionado.
+- **Opções em “Avançado”, padrões recomendados:** procurar automaticamente ao abrir a aba, listar também saves de jogos fora da biblioteca, mostrar backups e o que o clique duplo faz (editar, locais, pasta, backup; no programa Flutter, toque longo). Salvas em `config.json` (`savetab_*`).
+
+## [3.8.9] – 2026-12-21
+
+### Alterado – Cache e catálogo da Steam em um só lugar
+- **Tudo em um grupo:** *Temas e configurações → Cache e catálogo da Steam* agora reúne a pasta e o armazenamento do cache, o catálogo da Steam (atualizar, reconstruir, preços), a verificação do perfil da Steam, as estatísticas do catálogo (expansíveis, sem janela separada) e a lista de todos os caches – numerados de ① a ⑤, cada um com uma breve explicação. Um clique em um cache da lista mostra o que ele contém e quando se enche. Regras de atualização, caches individuais e velocidade ficam em *Avançado*.
+- **Verificação do perfil da Steam corrigida:** é UMA verificação em duas etapas – primeiro sua biblioteca, depois o resto dos jogos da Steam com conquistas. Com uma regra de atualização mais curta que uma passada completa (por ex. a cada 6 horas), as respostas venciam antes de chegar à segunda etapa e a verificação recomeçava na biblioteca sem parar. Agora as respostas valem por pelo menos 7 dias, seja qual for a regra.
+- **Novas opções:** o que é verificado (*só minha biblioteca* ou *minha biblioteca, depois o resto do catálogo* – recomendado) e a pausa entre duas páginas da loja (1–60 s, recomendado 2). Ambas ficam em `config.json` (`profile_scan_scope`, `profile_page_delay`).
+- **Poucas entradas em "Detalhes de apps" é normal:** esse cache só se enche quando necessário ao resgatar pacotes gratuitos, e só para apps que o catálogo não consegue responder (por ex. o jogo base de um mod). A explicação agora diz isso.
+
+## [3.8.8] – 2026-12-21
+
+### Corrigido – Free Packages listava jogos não lançados
+- **Cerca de 4.600 entradas mortas a menos:** o catálogo completo da Steam adicionava à lista do Free Packages todo app que a Steam chama de "grátis" – inclusive milhares de jogos anunciados como *Em breve* e nunca lançados. Não há nada a adicionar a uma conta para eles, por isso a lista cresceu de cerca de 24.700 para cerca de 29.400 mesmo com o filtro de demos desligado (não havia demos). O catálogo agora guarda também o estado de lançamento; apps não lançados ficam no cache e aparecem sozinhos no Free Packages no dia do lançamento – sem nova varredura.
+- **A linha de status conta só o que é exibido:** enquanto a varredura oculta de demos rodava (ela deixa as demos prontas para o botão de demos), uma mensagem de limite de requisições mostrava os números das demos ("35.425 / 35.425"). Agora mostra os da lista visível.
+- **Depois de atualizar:** o catálogo pergunta uma vez à Steam o estado de lançamento dos seus apps grátis (alguns minutos, em segundo plano); até lá esses extras do catálogo ficam de fora.
+- **Testes:** +3 Python (`tests/test_catalog.py`, `tests/test_free_all_kinds.py`), +1 Flutter (`test/catalog_test.dart`)
+
 ## [3.8.5] – 2026-12-21
 
 ### Adicionado – Novo app nativo para iPhone com Liquid Glass

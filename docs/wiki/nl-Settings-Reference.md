@@ -83,6 +83,7 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `savegame_dir` / `savegame_keep` | gegevensmap / 10 | savegames |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
 | `save_editor_backup` / `_backup_keep` / `_full_backup`, `_confirm`, `_keep_types`, `_check_changed`, `_decompress`, `_hex_fallback`, `_max_mb`, `_sqlite_rows`, `_case` / `_regex` / `_keys` / `_values` / `_whole`, `_hex_width`, `_endian`, `_json_indent`, `_encoding`, `_registry`, `_list_all`, `_format_map` | true / 20 / false, true, true, true, true, true, 64, 5000, false/false/true/true/false, 16, little, auto, auto, true, false, "" | savegame-editor (3.8.4) |
+| `savetab_show`, `_autoscan`, `_extra`, `_backups`, `_sort`, `_double` | all, true, true, true, name, edit | 💾 Savegames (3.9.0) |
 | `collections_rules` / `collections_prefix` | `tag`, `playtime` / `SIA · ` | collecties opruimen |
 | `cleanup_steam_leftovers` | aan | Steam-restanten |
 
@@ -108,6 +109,8 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `cache_storage` | `file` | `file` = `steam_cache.db`, `memory` = alleen geheugen, na elke start opnieuw opgebouwd (3.7.4) |
 | `cache_refresh` | `{}` | vernieuwingsregel per cache: `auto`, `never` of elke N `minutes`/`hours`/`days` zodra compleet; ondergrens 60 min (catalogus, profielcontrole, Free Packages) of 15 min (3.7.4) |
 | `catalog_prices` | `false` | de huidige en historisch laagste prijs van elke betaalde app in de catalogus bewaren, hoogstens één keer per dag (3.7.4) |
+| `profile_scan_scope` | `catalog` | welke games de Steam-profielcontrole dekt: `library` = alleen je bibliotheek, `catalog` = eerst je bibliotheek, dan de rest van de Steam-catalogus (aanbevolen); de antwoorden blijven minstens 7 dagen vers, wat `cache_refresh` ook zegt (3.8.9) |
+| `profile_page_delay` | `2.0` | seconden tussen twee winkelpagina's van de Steam-profielcontrole, 1–60 (3.8.9) |
 
 ## Idle-schema's
 | Sleutel | Standaard | Betekenis |

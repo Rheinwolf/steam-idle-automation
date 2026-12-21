@@ -9,6 +9,30 @@ Steam Idle Automation se compose de deux programmes indépendants, chacun avec s
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.9.0] – 2026-12-21
+
+### Ajouté – Les sauvegardes ont leur propre onglet
+- **Nouvel onglet principal *💾 Sauvegardes* :** chaque jeu de votre bibliothèque dans une liste, avec à côté les sauvegardes trouvées sur ce PC (dossiers Steam Cloud et emplacements Ludusavi) : source, fichiers, taille, dernière modification et copies déjà faites. Cherchez par nom ou AppID, affichez tous les jeux, seulement ceux avec ou sans sauvegarde, et triez par nom, dernière modification, taille ou AppID – quoi qu'il tourne en ce moment.
+- **Un clic vers l'éditeur :** *✏ Modifier la sauvegarde…*, *💾 Sauvegarder maintenant*, *📂 Ouvrir le dossier* et *Afficher les emplacements* agissent sur le jeu choisi ; *📄 Ouvrir un fichier…* ouvre une sauvegarde que la recherche n'a pas trouvée. Avant, l'éditeur était caché à quatre clics sous *Paramètres → Extras → Sauvegardes*.
+- **Clic droit dans la liste des jeux :** *✏ Modifier la sauvegarde…* ouvre directement l'éditeur pour ce jeu, *🗂 Sauvegardes …* ouvre la fenêtre de sauvegarde avec le jeu déjà sélectionné.
+- **Options sous « Avancé », valeurs recommandées par défaut :** chercher automatiquement à l'ouverture de l'onglet, lister aussi les sauvegardes de jeux hors bibliothèque, afficher les copies, et l'action du double-clic (modifier, emplacements, dossier, sauvegarder ; appui long dans le programme Flutter). Enregistré dans `config.json` (`savetab_*`).
+
+## [3.8.9] – 2026-12-21
+
+### Modifié – Cache et catalogue Steam au même endroit
+- **Tout dans un seul groupe :** *Thèmes & Paramètres → Cache & catalogue Steam* regroupe désormais le dossier et le stockage du cache, le catalogue Steam (mettre à jour, reconstruire, prix), la vérification du profil Steam, les statistiques du catalogue (dépliables, plus de fenêtre séparée) et la liste de tous les caches – numérotés de ① à ⑤, chacun avec une courte explication. Un clic sur un cache de la liste montre ce qu'il contient et quand il se remplit. Règles d'actualisation, caches individuels et vitesse se trouvent sous *Avancé*.
+- **Vérification du profil Steam corrigée :** c'est UNE vérification en deux étapes – d'abord ta bibliothèque, puis le reste des jeux Steam avec succès. Avec une règle d'actualisation plus courte qu'un passage complet (par ex. toutes les 6 heures), les réponses vieillissaient avant d'atteindre la deuxième étape, et la vérification recommençait sans cesse à la bibliothèque. Les réponses restent désormais fraîches au moins 7 jours, quelle que soit la règle.
+- **Nouvelles options :** ce qui est vérifié (*seulement ma bibliothèque* ou *ma bibliothèque, puis le reste du catalogue* – recommandé) et la pause entre deux pages du Store (1–60 s, recommandé 2). Les deux sont enregistrées dans `config.json` (`profile_scan_scope`, `profile_page_delay`).
+- **Peu d'entrées dans « Détails des apps », c'est normal :** ce cache ne se remplit qu'au besoin lors de la récupération de packages gratuits, et seulement pour les apps auxquelles le catalogue ne peut pas répondre (par ex. le jeu de base d'un mod). L'explication le dit maintenant.
+
+## [3.8.8] – 2026-12-21
+
+### Corrigé – Free Packages listait des jeux non sortis
+- **Environ 4 600 entrées mortes en moins :** le catalogue Steam complet ajoutait à la liste Free Packages toute app que Steam dit « gratuite » – y compris des milliers de jeux annoncés *Bientôt disponible* et jamais sortis. Il n'y a rien à ajouter à un compte pour eux ; la liste est donc passée d'environ 24 700 à environ 29 400 alors que le filtre démos était désactivé (aucune démo n'y figurait). Le catalogue enregistre désormais l'état de sortie ; les apps non sorties restent dans le cache et apparaissent d'elles-mêmes dans Free Packages le jour de leur sortie – sans nouveau scan.
+- **La ligne d'état ne compte que ce qui est affiché :** pendant le scan masqué des démos (il garde les démos prêtes pour l'interrupteur), un message de limite de requêtes affichait les chiffres des démos (« 35 425 / 35 425 »). Il affiche maintenant ceux de la liste visible.
+- **Après la mise à jour :** le catalogue demande une fois à Steam l'état de sortie de ses apps gratuites (quelques minutes, en arrière-plan) ; d'ici là, ces ajouts du catalogue sont laissés de côté.
+- **Tests :** +3 Python (`tests/test_catalog.py`, `tests/test_free_all_kinds.py`), +1 Flutter (`test/catalog_test.dart`)
+
 ## [3.8.5] – 2026-12-21
 
 ### Ajouté – Nouvelle app iPhone native avec Liquid Glass

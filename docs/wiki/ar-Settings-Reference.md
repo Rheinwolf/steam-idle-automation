@@ -83,6 +83,7 @@
 | `savegame_dir` / `savegame_keep` | مجلد البيانات / 10 | حفظ الألعاب |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
 | `save_editor_backup` / `_backup_keep` / `_full_backup`, `_confirm`, `_keep_types`, `_check_changed`, `_decompress`, `_hex_fallback`, `_max_mb`, `_sqlite_rows`, `_case` / `_regex` / `_keys` / `_values` / `_whole`, `_hex_width`, `_endian`, `_json_indent`, `_encoding`, `_registry`, `_list_all`, `_format_map` | true / 20 / false, true, true, true, true, true, 64, 5000, false/false/true/true/false, 16, little, auto, auto, true, false, "" | محرّر ملفات الحفظ (3.8.4) |
+| `savetab_show`, `_autoscan`, `_extra`, `_backups`, `_sort`, `_double` | all, true, true, true, name, edit | 💾 ملفات الحفظ (3.9.0) |
 | `collections_rules` / `collections_prefix` | ‏`tag`, `playtime` / `SIA · ` | ترتيب المجموعات |
 | `cleanup_steam_leftovers` | مفعّل | بقايا Steam |
 
@@ -108,6 +109,8 @@
 | `cache_storage` | `file` | `file` = `steam_cache.db`، `memory` = الذاكرة فقط، يُعاد بناؤها عند كل تشغيل (3.7.4) |
 | `cache_refresh` | `{}` | قاعدة تحديث لكل ذاكرة: `auto` أو `never` أو كل N `minutes`/`hours`/`days` بعد الاكتمال؛ حد أدنى 60 دقيقة (الكتالوج، فحص الملف الشخصي، Free Packages) أو 15 دقيقة (3.7.4) |
 | `catalog_prices` | `false` | حفظ السعر الحالي وأدنى سعر تاريخي لكل تطبيق مدفوع في الكتالوج، مرة يوميًا على الأكثر (3.7.4) |
+| `profile_scan_scope` | `catalog` | الألعاب التي يشملها فحص ملف Steam الشخصي: `library` = مكتبتك فقط، `catalog` = مكتبتك أولًا ثم بقية كتالوج Steam (موصى به)؛ تبقى الإجابات حديثة 7 أيام على الأقل مهما قال `cache_refresh` (3.8.9) |
+| `profile_page_delay` | `2.0` | الثواني بين صفحتين من المتجر في فحص ملف Steam الشخصي، 1–60 (3.8.9) |
 
 ## جداول التشغيل
 | المفتاح | الافتراضي | المعنى |

@@ -76,6 +76,8 @@ class AppConfig {
     this.cacheStorage = 'file',
     this.cacheRefresh = const {},
     this.catalogPrices = false,
+    this.profileScanScope = 'catalog',
+    this.profilePageDelay = 2.0,
     this.playtimeOrder = 'least_left',
     // Free Packages Discovery & Pipeline
     this.freeIncludeGames = true,
@@ -112,6 +114,7 @@ class AppConfig {
     this.savegameKeep = 10,
     this.savegameLudusavi = const {},
     this.saveEditor = const {},
+    this.saveTab = const {},
     this.collectionsRules = const ['tag', 'playtime'],
     this.collectionsPrefix = 'SIA · ',
     this.wishlistCheckHours = 0,
@@ -266,6 +269,12 @@ class AppConfig {
   /// v3.7.4: keep prices (current + lowest ever) for the whole catalog (`catalog_prices`).
   final bool catalogPrices;
 
+  /// v3.8.9: Steam-profile check: `library` only, or library first and then the `catalog`.
+  final String profileScanScope;
+
+  /// v3.8.9: seconds between two store pages of the profile check (1–60, default 2).
+  final double profilePageDelay;
+
   /// Playtime queue + table order: least_left | most_left | name_asc | name_desc | random.
   final String playtimeOrder;
 
@@ -335,6 +344,7 @@ class AppConfig {
 
   /// v3.8.4: the `save_editor_*` keys as stored (read through `SedOptions.fromConfig`).
   final Map<String, dynamic> saveEditor;
+  final Map<String, dynamic> saveTab; // v3.9.0: savegame tab options (savetab_*)
 
   /// D: rules and name prefix for the optional app-made Steam collections.
   final List<String> collectionsRules;
@@ -694,6 +704,8 @@ class ConfigStore {
             cacheStorage: normalizeCacheStorage(raw['cache_storage']),
             cacheRefresh: normalizeCacheRules(raw['cache_refresh']),
             catalogPrices: raw['catalog_prices'] == true,
+            profileScanScope: normalizeProfileScope(raw['profile_scan_scope']),
+            profilePageDelay: normalizeProfilePageDelay(raw['profile_page_delay']),
             playtimeOrder: (raw['playtime_order'] ?? 'least_left').toString(),
             freeIncludeGames: raw['free_include_games'] != false,
             freeIncludeDemos: raw['free_include_demos'] == true,
@@ -734,6 +746,10 @@ class ConfigStore {
             saveEditor: {
               for (final MapEntry(:key, :value) in raw.entries)
                 if (key.startsWith('save_editor_')) key: value
+            },
+            saveTab: {
+              for (final MapEntry(:key, :value) in raw.entries)
+                if (key.startsWith('savetab_')) key: value
             },
             collectionsRules: raw.containsKey('collections_rules')
                 ? CollectionsTidy.normalizeRules(raw['collections_rules'])

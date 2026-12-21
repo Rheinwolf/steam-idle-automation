@@ -220,6 +220,10 @@ LOGIN_PROFILE_DIR = DATA_DIR / "steam_login_profile"
 LOG_FILE = DATA_DIR / "steam_idle.log"
 WINDOW_FILE = DATA_DIR / "window_python.json"   # v3.5.5: where the main window was (monitor, spot, size)
 CLOSE_ACTIONS = ("ask", "tray", "quit")
+# v3.8.9: how far the Steam-profile check reaches and how fast it reads store pages
+PROFILE_SCAN_SCOPES = ("library", "catalog")
+PROFILE_PAGE_DELAY_MIN = 1.0
+PROFILE_PAGE_DELAY_MAX = 60.0
 
 
 CACHE_SUBDIR = "cache"
@@ -443,6 +447,8 @@ class Settings:
     cache_storage: str = "file"              # v3.7.4: "file" = steam_cache.db · "memory" = RAM only, gone at exit
     cache_refresh: dict = field(default_factory=dict)  # v3.7.4: {cache: {"unit": never|minutes|hours|days, "every": N}}
     catalog_prices: bool = False             # v3.7.4: keep prices (current + lowest ever) for the whole catalog
+    profile_scan_scope: str = "catalog"      # v3.8.9: Steam-profile check: "library" only or library + "catalog"
+    profile_page_delay: float = 2.0          # v3.8.9: seconds between two store pages of the profile check
     playtime_order: str = PT_ORDER_LEAST_LEFT     # queue & overview ordering for Playtime mode
     language: str = ""  # "" = automatic
     test_appid: int = 480
@@ -542,6 +548,13 @@ class Settings:
     cards_check_minutes: int = 20          # card farming: look at the badges page every N minutes
     pause_when_playing: bool = True        # #16: stop idling while you play a game yourself
     pause_ignore: list[int] = field(default_factory=list)  # extra AppIDs that do not count as "playing"
+    # v3.9.0 savegame tab: the whole library next to the saves found (see save_browser.py)
+    savetab_show: str = "all"              # all | with | without (saves on this PC)
+    savetab_autoscan: bool = True          # look for saves the first time the tab is opened
+    savetab_extra: bool = True             # also list saves of games that are not in the library
+    savetab_backups: bool = True           # show backup count + date of the last backup
+    savetab_sort: str = "name"             # name | modified | size | appid
+    savetab_double: str = "edit"           # double-click: edit | places | folder | backup
     # v3.8.4 savegame editor: defaults = recommended (see save_editor.Options)
     save_editor_backup: bool = True        # copy every file before it is changed
     save_editor_backup_keep: int = 20      # copies per game (0 = keep all)
@@ -760,6 +773,12 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     except Exception:  # noqa: BLE001
         pass
     try:
+        from . import save_browser as _sb
+        for key, value in _sb.options_from(settings).items():
+            setattr(settings, key, value)
+    except Exception:  # noqa: BLE001
+        pass
+    try:
         from . import save_editor as _se
         o = _se.options_from(settings)
         for name, value in o.__dict__.items():
@@ -813,6 +832,16 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     settings.cache_storage = cache_manager.normalize_storage(settings.cache_storage)
     settings.cache_refresh = cache_manager.normalize_rules(settings.cache_refresh)
     settings.catalog_prices = bool(settings.catalog_prices)
+    scope = str(settings.profile_scan_scope or "").strip().lower()
+    settings.profile_scan_scope = scope if scope in PROFILE_SCAN_SCOPES else "catalog"
+    try:
+        raw_delay = settings.profile_page_delay
+        delay = float(raw_delay.replace(",", ".") if isinstance(raw_delay, str) else raw_delay)
+    except (TypeError, ValueError):
+        delay = 2.0
+    if delay != delay:  # NaN
+        delay = 2.0
+    settings.profile_page_delay = min(PROFILE_PAGE_DELAY_MAX, max(PROFILE_PAGE_DELAY_MIN, delay))
     settings.achievements_order = normalize_achievements_order(settings.achievements_order)
     settings.playtime_order = normalize_playtime_order(settings.playtime_order)
     settings.free_batch_size = max(0, min(int(settings.free_batch_size), 50))

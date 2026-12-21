@@ -83,6 +83,7 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `savegame_dir` / `savegame_keep` | dossier de données / 10 | sauvegardes de jeu |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
 | `save_editor_backup` / `_backup_keep` / `_full_backup`, `_confirm`, `_keep_types`, `_check_changed`, `_decompress`, `_hex_fallback`, `_max_mb`, `_sqlite_rows`, `_case` / `_regex` / `_keys` / `_values` / `_whole`, `_hex_width`, `_endian`, `_json_indent`, `_encoding`, `_registry`, `_list_all`, `_format_map` | true / 20 / false, true, true, true, true, true, 64, 5000, false/false/true/true/false, 16, little, auto, auto, true, false, "" | éditeur de sauvegardes (3.8.4) |
+| `savetab_show`, `_autoscan`, `_extra`, `_backups`, `_sort`, `_double` | all, true, true, true, name, edit | 💾 Sauvegardes (3.9.0) |
 | `collections_rules` / `collections_prefix` | `tag`, `playtime` / `SIA · ` | ranger les collections |
 | `cleanup_steam_leftovers` | activé | restes de Steam |
 
@@ -108,6 +109,8 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `cache_storage` | `file` | `file` = `steam_cache.db`, `memory` = mémoire uniquement, reconstruit à chaque démarrage (3.7.4) |
 | `cache_refresh` | `{}` | règle d'actualisation par cache : `auto`, `never` ou toutes les N `minutes`/`hours`/`days` une fois complet ; minimum 60 min (catalogue, vérification du profil, Free Packages) ou 15 min (3.7.4) |
 | `catalog_prices` | `false` | conserver le prix actuel et le plus bas historique de chaque application payante du catalogue, au plus une fois par jour (3.7.4) |
+| `profile_scan_scope` | `catalog` | jeux couverts par la vérification du profil Steam : `library` = seulement ta bibliothèque, `catalog` = ta bibliothèque, puis le reste du catalogue Steam (recommandé) ; ses réponses restent fraîches au moins 7 jours, quoi que dise `cache_refresh` (3.8.9) |
+| `profile_page_delay` | `2.0` | secondes entre deux pages du Store pour la vérification du profil Steam, 1–60 (3.8.9) |
 
 ## Plannings d'idle
 | Clé | Défaut | Signification |

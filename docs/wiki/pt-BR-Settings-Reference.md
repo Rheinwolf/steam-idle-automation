@@ -83,6 +83,7 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `savegame_dir` / `savegame_keep` | pasta de dados / 10 | saves |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
 | `save_editor_backup` / `_backup_keep` / `_full_backup`, `_confirm`, `_keep_types`, `_check_changed`, `_decompress`, `_hex_fallback`, `_max_mb`, `_sqlite_rows`, `_case` / `_regex` / `_keys` / `_values` / `_whole`, `_hex_width`, `_endian`, `_json_indent`, `_encoding`, `_registry`, `_list_all`, `_format_map` | true / 20 / false, true, true, true, true, true, 64, 5000, false/false/true/true/false, 16, little, auto, auto, true, false, "" | editor de saves (3.8.4) |
+| `savetab_show`, `_autoscan`, `_extra`, `_backups`, `_sort`, `_double` | all, true, true, true, name, edit | 💾 Saves (3.9.0) |
 | `collections_rules` / `collections_prefix` | `tag`, `playtime` / `SIA · ` | organizar coleções |
 | `cleanup_steam_leftovers` | sim | sobras da Steam |
 
@@ -108,6 +109,8 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `cache_storage` | `file` | `file` = `steam_cache.db`, `memory` = só memória, reconstruído a cada início (3.7.4) |
 | `cache_refresh` | `{}` | regra de atualização por cache: `auto`, `never` ou a cada N `minutes`/`hours`/`days` quando completo; mínimo 60 min (catálogo, verificação do perfil, Free Packages) ou 15 min (3.7.4) |
 | `catalog_prices` | `false` | guardar o preço atual e o menor histórico de cada app pago do catálogo, no máximo uma vez por dia (3.7.4) |
+| `profile_scan_scope` | `catalog` | quais jogos a verificação do perfil da Steam cobre: `library` = só sua biblioteca, `catalog` = sua biblioteca, depois o resto do catálogo da Steam (recomendado); as respostas valem pelo menos 7 dias, seja o que for que `cache_refresh` diga (3.8.9) |
+| `profile_page_delay` | `2.0` | segundos entre duas páginas da loja na verificação do perfil da Steam, 1–60 (3.8.9) |
 
 ## Agendas de idle
 | Chave | Padrão | Significado |

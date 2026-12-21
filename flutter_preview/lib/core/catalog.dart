@@ -94,6 +94,7 @@ class CatalogApp {
     this.storeAch,
     this.cards = false,
     this.detailsAt = 0,
+    this.comingSoon,
   });
   String name;
   int modified;
@@ -108,6 +109,9 @@ class CatalogApp {
   bool? storeAch;
   bool cards;
   double detailsAt;
+  // v3.8.8: "Coming soon" (null = details from before v3.8.8, not asked yet). Steam calls
+  // thousands of never-released games "free" – there is nothing to add to an account yet.
+  bool? comingSoon;
 
   String get kindName {
     final k = kind;
@@ -137,6 +141,7 @@ class CatalogApp {
         if (discount != 0) out['discount'] = discount;
         if (package != 0) out['package'] = package;
         if (parent != 0) out['parent'] = parent;
+        if (comingSoon != null) out['soon'] = comingSoon;
       }
     }
     return out;
@@ -160,6 +165,7 @@ class CatalogApp {
       detailsAt: v['details_at'] is num
           ? (v['details_at'] as num).toDouble()
           : 0,
+      comingSoon: v['soon'] is bool ? v['soon'] as bool : null,
     );
   }
 }
@@ -233,13 +239,17 @@ class SteamCatalog {
     final stamp = now ?? _nowSec();
     final never = [
       for (final e in apps.entries)
-        if (e.value.detailsAt <= 0) e.key,
+        // v3.8.8: free apps whose release state is unknown count as never asked
+        if (e.value.detailsAt <= 0 ||
+            (e.value.freeNow && e.value.comingSoon == null))
+          e.key,
     ]..sort();
     final old =
         [
           for (final e in apps.entries)
             if (e.value.detailsAt > 0 &&
-                stamp - e.value.detailsAt > kCatalogDetailsTtlSec)
+                stamp - e.value.detailsAt > kCatalogDetailsTtlSec &&
+                !(e.value.freeNow && e.value.comingSoon == null))
               e,
         ]..sort((x, y) {
           final c = x.value.detailsAt.compareTo(y.value.detailsAt);
@@ -274,6 +284,7 @@ class SteamCatalog {
     _dirty = true;
     if ((item['success'] is num ? (item['success'] as num).toInt() : 0) != 1) {
       e.kind = kCatKindNoStore;
+      e.comingSoon = null;
       return const [];
     }
     int i(Object? x, [int d = 0]) =>
@@ -281,6 +292,8 @@ class SteamCatalog {
     e.kind = i(item['type']);
     if (e.name.isEmpty && item['name'] != null) e.name = '${item['name']}';
     e.free = item['is_free'] == true;
+    final release = item['release'] is Map ? item['release'] as Map : const {};
+    e.comingSoon = release['is_coming_soon'] == true;
     final best = item['best_purchase_option'] is Map
         ? item['best_purchase_option'] as Map
         : const {};
@@ -463,7 +476,7 @@ Uri catalogStoreItemsUri(List<int> appids, {String country = 'DE'}) =>
           for (final a in appids) {'appid': a},
         ],
         'context': {'language': 'english', 'country_code': country},
-        'data_request': {'include_basic_info': false},
+        'data_request': {'include_basic_info': false, 'include_release': true},
       }),
     });
 
@@ -758,6 +771,8 @@ List<(int, int, String)> catalogFreeCandidates(
   for (final appid in catalog.apps.keys.toList()..sort()) {
     final e = catalog.apps[appid]!;
     if (!kinds.contains(e.kind) || !e.freeNow || e.detailsAt <= 0) continue;
+    // v3.8.8: unreleased ("Coming soon") or release not known yet: nothing to add
+    if (e.comingSoon != false) continue;
     if (stamp - e.detailsAt > kCatalogDetailsFreshForFreeSec) continue;
     if (onlyAchievements && e.storeAch != true) continue;
     if (onlyCards && !e.cards) continue;
@@ -792,7 +807,7 @@ CatalogStats catalogStats(SteamCatalog catalog, {Set<int> owned = const {}}) {
   catalog.apps.forEach((appid, e) {
     kinds[e.kindName] = (kinds[e.kindName] ?? 0) + 1;
     if (e.detailsAt > 0) st.withDetails++;
-    if (e.freeNow) st.freeNow++;
+    if (e.freeNow && e.comingSoon != true) st.freeNow++;
     if (e.free && e.kind != null && e.kind! >= 0) st.freeToPlay++;
     if (e.discount >= 100 && e.price == 0) {
       st.giveaways++;

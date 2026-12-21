@@ -9,6 +9,30 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.9.0] – 2026-12-21
+
+### Eklendi – Kayıtların kendi sekmesi var
+- **Yeni ana sekme *💾 Kayıtlar*:** kitaplığındaki her oyun tek listede, yanında bu bilgisayarda bulunan kayıtlar (Steam Cloud klasörleri ve Ludusavi konumları): kaynak, dosyalar, boyut, son değişiklik ve şimdiye kadarki yedekler. Ada veya AppID'ye göre ara, tüm oyunları, yalnızca kayıtlı ya da yalnızca kayıtsız olanları göster ve ada, son değişikliğe, boyuta veya AppID'ye göre sırala – o an ne idle'da olursa olsun.
+- **Düzenleyiciye tek tık:** *✏ Kaydı düzenle…*, *💾 Şimdi yedekle*, *📂 Klasörü aç* ve *Konumları göster* seçili oyun için çalışır; *📄 Herhangi bir dosya aç…* aramanın bulamadığı bir kaydı açar. Önceden düzenleyici dört tık derinde, *Ayarlar → Ekstralar → Kayıtlar* altındaydı.
+- **Oyun listesinde sağ tık:** *✏ Kaydı düzenle…* o oyunun düzenleyicisini hemen açar, *🗂 Kayıtlar …* yedek penceresini oyun seçili olarak açar.
+- **„Gelişmiş“ altında seçenekler, önerilen varsayılanlar:** sekme açılınca otomatik ara, kitaplıkta olmayan oyunların kayıtlarını da listele, yedekleri göster ve çift tıkın ne yapacağı (düzenle, konumlar, klasör, yedek; Flutter programında uzun basma). `config.json` içinde saklanır (`savetab_*`).
+
+## [3.8.9] – 2026-12-21
+
+### Değişti – Önbellek ve Steam kataloğu tek yerde
+- **Her şey tek grupta:** *Temalar ve Ayarlar → Önbellek ve Steam kataloğu* artık önbellek klasörünü ve depolamayı, Steam kataloğunu (güncelle, yeniden oluştur, fiyatlar), Steam profil kontrolünü, katalog istatistiklerini (açılır, ayrı pencere yok) ve tüm önbelleklerin listesini içeriyor – ① ile ⑤ arasında numaralı, her biri kısa bir açıklamayla. Listede bir önbelleğe tıklamak neyi tuttuğunu ve ne zaman dolduğunu gösterir. Yenileme kuralları, tek tek önbellekler ve hız *Gelişmiş* altında.
+- **Steam profil kontrolü düzeltildi:** bu iki aşamalı TEK bir kontroldür – önce kütüphanen, sonra başarımları olan diğer Steam oyunları. Tam bir turdan kısa bir yenileme kuralıyla (ör. 6 saatte bir) yanıtlar ikinci aşamaya varılmadan eskiyordu ve kontrol tekrar tekrar kütüphaneden başlıyordu. Yanıtlar artık kural ne derse desin en az 7 gün taze sayılır.
+- **Yeni seçenekler:** neyin kontrol edileceği (*yalnızca kütüphanem* veya *önce kütüphanem, sonra kataloğun geri kalanı* – önerilen) ve iki mağaza sayfası arasındaki bekleme (1–60 sn, önerilen 2). İkisi de `config.json` içinde tutulur (`profile_scan_scope`, `profile_page_delay`).
+- **"Uygulama ayrıntıları"nda az kayıt olması normal:** bu önbellek yalnızca ücretsiz paket alırken gerektiğinde ve yalnızca kataloğun yanıtlayamadığı uygulamalar için dolar (ör. bir modun ana oyunu). Açıklama artık bunu söylüyor.
+
+## [3.8.8] – 2026-12-21
+
+### Düzeltildi – Free Packages çıkmamış oyunları listeliyordu
+- **Yaklaşık 4.600 ölü kayıt daha az:** tüm Steam kataloğu, Steam'in "ücretsiz" dediği her uygulamayı Free Packages listesine ekliyordu – *Çok yakında* olarak duyurulup hiç çıkmamış binlerce oyun dahil. Bunlar için hesaba eklenecek bir şey yok; bu yüzden demo filtresi kapalı olduğu halde liste yaklaşık 24.700'den 29.400'e çıktı (demo yoktu). Katalog artık çıkış durumunu da saklıyor; çıkmamış uygulamalar önbellekte kalır ve Steam onları yayımladığı gün kendiliğinden Free Packages'ta görünür – yeni tarama olmadan.
+- **Durum satırı yalnızca gösterileni sayar:** gizli demo taraması çalışırken (demoları demo anahtarı için hazır tutar) bir istek sınırı mesajı demo sayılarını gösteriyordu ("35.425 / 35.425"). Artık görünen listenin sayılarını gösterir.
+- **Güncellemeden sonra:** katalog ücretsiz uygulamalarının çıkış durumunu Steam'e bir kez sorar (arka planda birkaç dakika); o zamana kadar bu katalog eklemeleri dışarıda kalır.
+- **Testler:** +3 Python (`tests/test_catalog.py`, `tests/test_free_all_kinds.py`), +1 Flutter (`test/catalog_test.dart`)
+
 ## [3.8.5] – 2026-12-21
 
 ### Eklendi – Liquid Glass'lı yeni yerel iPhone uygulaması

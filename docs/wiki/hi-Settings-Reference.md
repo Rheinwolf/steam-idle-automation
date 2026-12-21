@@ -83,6 +83,7 @@
 | `savegame_dir` / `savegame_keep` | डेटा फ़ोल्डर / 10 | सेवगेम |
 | `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
 | `save_editor_backup` / `_backup_keep` / `_full_backup`, `_confirm`, `_keep_types`, `_check_changed`, `_decompress`, `_hex_fallback`, `_max_mb`, `_sqlite_rows`, `_case` / `_regex` / `_keys` / `_values` / `_whole`, `_hex_width`, `_endian`, `_json_indent`, `_encoding`, `_registry`, `_list_all`, `_format_map` | true / 20 / false, true, true, true, true, true, 64, 5000, false/false/true/true/false, 16, little, auto, auto, true, false, "" | सेवगेम एडिटर (3.8.4) |
+| `savetab_show`, `_autoscan`, `_extra`, `_backups`, `_sort`, `_double` | all, true, true, true, name, edit | 💾 सेव गेम (3.9.0) |
 | `collections_rules` / `collections_prefix` | `tag`, `playtime` / `SIA · ` | कलेक्शन व्यवस्थित करें |
 | `cleanup_steam_leftovers` | चालू | Steam के बचे-खुचे |
 
@@ -108,6 +109,8 @@
 | `cache_storage` | `file` | `file` = `steam_cache.db`, `memory` = सिर्फ़ मेमोरी, हर शुरुआत में दोबारा बनता है (3.7.4) |
 | `cache_refresh` | `{}` | हर कैश का रीफ़्रेश नियम: `auto`, `never` या पूरा होने के बाद हर N `minutes`/`hours`/`days`; न्यूनतम 60 मिनट (कैटलॉग, प्रोफ़ाइल जाँच, Free Packages) या 15 मिनट (3.7.4) |
 | `catalog_prices` | `false` | कैटलॉग के हर सशुल्क ऐप की मौजूदा और ऐतिहासिक न्यूनतम कीमत सहेजना, दिन में अधिकतम एक बार (3.7.4) |
+| `profile_scan_scope` | `catalog` | Steam प्रोफ़ाइल जाँच किन गेम को कवर करती है: `library` = सिर्फ़ आपकी लाइब्रेरी, `catalog` = पहले आपकी लाइब्रेरी, फिर बाकी Steam कैटलॉग (अनुशंसित); `cache_refresh` चाहे जो कहे, जवाब कम से कम 7 दिन ताज़ा रहते हैं (3.8.9) |
+| `profile_page_delay` | `2.0` | Steam प्रोफ़ाइल जाँच में दो स्टोर पेजों के बीच सेकंड, 1–60 (3.8.9) |
 
 ## आइडल शेड्यूल
 | कुंजी | डिफ़ॉल्ट | अर्थ |

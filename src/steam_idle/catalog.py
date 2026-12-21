@@ -104,6 +104,9 @@ class CatalogApp:
     store_ach: Optional[bool] = None     # the store page lists "Steam Achievements"
     cards: bool = False                  # the store page lists "Steam Trading Cards"
     details_at: float = 0.0
+    # v3.8.8: "Coming soon" (None = details from before v3.8.8, not asked yet). Steam calls
+    # thousands of never-released games "free" – there is nothing to add to an account yet.
+    coming_soon: Optional[bool] = None
 
     @property
     def kind_name(self) -> str:
@@ -139,6 +142,8 @@ def _app_to_json(e: CatalogApp) -> dict:
                 out["package"] = e.package
             if e.parent:
                 out["parent"] = e.parent
+            if e.coming_soon is not None:
+                out["soon"] = e.coming_soon
     return out
 
 
@@ -146,13 +151,15 @@ def _app_from_json(val: dict) -> CatalogApp:
     ach = val.get("ach")
     kind = val.get("kind")
     store_ach = val.get("store_ach")
+    soon = val.get("soon")
     return CatalogApp(
         str(val.get("name") or ""), int(val.get("modified") or 0), None if ach is None else max(0, int(ach)),
         kind=None if kind is None else int(kind), free=val.get("free") is True,
         price=int(val.get("price", -1) if val.get("price") is not None else -1),
         discount=int(val.get("discount") or 0), package=int(val.get("package") or 0),
         parent=int(val.get("parent") or 0), store_ach=store_ach if isinstance(store_ach, bool) else None,
-        cards=val.get("cards") is True, details_at=float(val.get("details_at") or 0.0))
+        cards=val.get("cards") is True, details_at=float(val.get("details_at") or 0.0),
+        coming_soon=soon if isinstance(soon, bool) else None)
 
 
 class SteamCatalog:
@@ -194,9 +201,13 @@ class SteamCatalog:
     def needs_details(self, now: Optional[float] = None) -> list[int]:
         """Apps whose store details are missing (first) or older than a day (after them, oldest first)."""
         stamp = time.time() if now is None else now
-        never = sorted(a for a, e in self.apps.items() if not e.details_at)
+        # v3.8.8: free apps whose release state is unknown (details from before v3.8.8) count
+        # as never asked – Free Packages leaves them out until it is known.
+        never = sorted(a for a, e in self.apps.items()
+                       if not e.details_at or (e.free_now and e.coming_soon is None))
         old = sorted((e.details_at, a) for a, e in self.apps.items()
-                     if e.details_at and stamp - e.details_at > DETAILS_TTL_SECONDS)
+                     if e.details_at and stamp - e.details_at > DETAILS_TTL_SECONDS
+                     and not (e.free_now and e.coming_soon is None))
         return never + [a for _, a in old]
 
     def profile_candidates(self) -> dict[int, int]:
@@ -270,6 +281,7 @@ class SteamCatalog:
         self._dirty = True
         if int(item.get("success") or 0) != 1:
             entry.kind = KIND_NO_STORE
+            entry.coming_soon = None
             return []
         try:
             entry.kind = int(item.get("type") or 0)
@@ -278,6 +290,8 @@ class SteamCatalog:
         if item.get("name") and not entry.name:
             entry.name = str(item.get("name"))
         entry.free = item.get("is_free") is True
+        release = item.get("release") if isinstance(item.get("release"), dict) else {}
+        entry.coming_soon = release.get("is_coming_soon") is True
         best = item.get("best_purchase_option") if isinstance(item.get("best_purchase_option"), dict) else {}
         try:
             entry.price = int(best["final_price_in_cents"]) if "final_price_in_cents" in best else -1
@@ -405,7 +419,7 @@ def fetch_store_items(appids: list[int], opener: Callable[..., Any] = urllib.req
     """Store details of up to 200 apps (no key). Apps Steam leaves out come back as ``{"success": 0}``."""
     req = {"ids": [{"appid": a} for a in appids],
            "context": {"language": "english", "country_code": country},
-           "data_request": {"include_basic_info": False}}
+           "data_request": {"include_basic_info": False, "include_release": True}}
     url = STORE_ITEMS_URL + "?" + urllib.parse.urlencode({"input_json": json.dumps(req, separators=(",", ":"))})
     data = _get_json(url, opener, timeout=60)
     items = (data.get("response") or {}).get("store_items") or []
@@ -617,6 +631,8 @@ def free_candidates(catalog: SteamCatalog, kinds: set[int], *, only_achievements
 
     Free Packages adds them to its list next to the store search (free DLC that the search
     hides, -100 % giveaways …). Only fresh store details count – prices change.
+    v3.8.8: unreleased apps ("Coming soon") and apps whose release state is not known yet are
+    left out – Steam calls them free, but there is no licence to add (4,600+ in Tobias' catalog).
     """
     stamp = time.time() if now is None else now
     needle = (term or "").strip().lower()
@@ -624,6 +640,8 @@ def free_candidates(catalog: SteamCatalog, kinds: set[int], *, only_achievements
     for appid in sorted(catalog.apps):
         e = catalog.apps[appid]
         if e.kind not in kinds or not e.free_now or not e.details_at or stamp - e.details_at > max_age:
+            continue
+        if e.coming_soon is not False:
             continue
         if only_achievements and not e.store_ach:
             continue
@@ -661,7 +679,7 @@ def stats(catalog: SteamCatalog, owned: Optional[set[int]] = None) -> CatalogSta
         st.by_kind[name] = st.by_kind.get(name, 0) + 1
         if e.details_at:
             st.with_details += 1
-        if e.free_now:
+        if e.free_now and e.coming_soon is not True:   # v3.8.8: unreleased apps are not "free now"
             st.free_now += 1
         if e.free and e.kind is not None and e.kind >= 0:
             st.free_to_play += 1

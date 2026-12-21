@@ -9,6 +9,30 @@ Steam Idle Automation consists of two separate programs. Each one has its own ch
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.9.0] – 2026-12-21
+
+### Added – Savegames get their own tab
+- **New main tab *💾 Savegames*:** every game of your library in one list, with the saves found on this PC next to it (Steam Cloud folders and the Ludusavi places): source, files, size, last change and the backups made so far. Search by name or AppID, show all games, only those with saves or only those without, and sort by name, last change, size or AppID – no matter what is idling.
+- **One click to the editor:** *✏ Edit save…*, *💾 Back up now*, *📂 Open folder* and *Show places* work on the selected game; *📄 Open any file…* opens a save the search did not find. Before, the savegame editor was four clicks deep under *Settings → Extras → Savegames*.
+- **Right-click in the game list:** *✏ Edit save…* opens the editor for that game right away, *🗂 Savegames …* opens the backup window with the game already selected.
+- **Options under Advanced, recommended defaults:** search automatically when the tab opens, also list saves of games that are not in the library, show backups, and what a double-click does (edit, show places, open folder, back up; in the Flutter program a long press). Stored in `config.json` (`savetab_*`).
+
+## [3.8.9] – 2026-12-21
+
+### Changed – Cache and Steam catalog in one place
+- **Everything in one group:** *Themes & Settings → Cache & Steam catalog* now holds the cache folder and storage, the Steam catalog (update, rebuild, prices), the Steam-profile check, the catalog statistics (folded in, no extra window) and the list of all caches – numbered ① to ⑤, each with a short explanation. Click a cache in the list to see what it holds and when it fills. Refresh rules, single caches and the scan speed sit under *Advanced*.
+- **Steam-profile check fixed:** it is one check in two stages – first your library, then the rest of Steam's games with achievements. With a refresh rule shorter than a full pass (for example every 6 hours) the answers went stale before the second stage was reached, so the check started over at the library again and again. Answers now count as fresh for at least 7 days, whatever the rule says.
+- **New options:** what the check covers (*only my library* or *my library, then the rest of the catalog* – recommended) and the pause between two store pages (1–60 s, recommended 2). Both are kept in `config.json` (`profile_scan_scope`, `profile_page_delay`).
+- **Few entries in "App details" are normal:** that cache only fills on demand when claiming free packages, and only for apps the catalog cannot answer (for example the base game of a mod). The explanation now says so.
+
+## [3.8.8] – 2026-12-21
+
+### Fixed – Free Packages listed unreleased games
+- **About 4,600 fewer dead entries:** the whole-Steam catalog added every app Steam calls "free" to the Free Packages list – including thousands of games that are announced as *Coming soon* and were never released. There is nothing to add to an account for them, so the list grew from about 24,700 to about 29,400 although the demo filter was off (no demos were in it). The catalog now also stores the release state; unreleased apps stay in the cache and appear in Free Packages by themselves on the day Steam releases them – no new scan.
+- **Status line counts only what is shown:** while the hidden demo scan ran (it keeps demos ready for the demo switch), a rate-limit message showed the demo numbers ("35,425 / 35,425"). It now shows the numbers of the visible list.
+- **After updating:** the catalog asks Steam once for the release state of its free apps (a few minutes, in the background); until then those catalog extras are left out.
+- **Tests:** +3 Python (`tests/test_catalog.py`, `tests/test_free_all_kinds.py`), +1 Flutter (`test/catalog_test.dart`)
+
 ## [3.8.5] – 2026-12-21
 
 ### Added – New native iPhone app with Liquid Glass
