@@ -9,7 +9,6 @@ name: Preview Windows Setup
 # missing); the real Setup of the release still has both architectures.
 on:
   pull_request:
-  workflow_dispatch:
 
 permissions:
   contents: read
@@ -23,15 +22,16 @@ jobs:
   python-x64:
     runs-on: windows-latest
     steps:
-      - name: Check out the pull request head (SHA-256 repository)
+      - name: Check out (SHA-256 repository)
+        # GITHUB_REF is the pull request merged onto main (exactly what a merge would
+        # release); like installer-check.yml, no token with write access is involved
         shell: bash
         env:
           TOKEN: ${{ github.token }}
-          SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
           git init -q --object-format=sha256 .
           git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
-          git fetch -q --depth 1 origin "$SHA"
+          git fetch -q --depth 1 origin "$GITHUB_REF"
           git checkout -q FETCH_HEAD
 
       - uses: actions/setup-python@v5
@@ -79,22 +79,24 @@ jobs:
   flutter-x64:
     runs-on: windows-latest
     steps:
-      - name: Check out the pull request head (SHA-256 repository)
+      - name: Check out (SHA-256 repository)
+        # GITHUB_REF is the pull request merged onto main (exactly what a merge would
+        # release); like installer-check.yml, no token with write access is involved
         shell: bash
         env:
           TOKEN: ${{ github.token }}
-          SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
           git init -q --object-format=sha256 .
           git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
-          git fetch -q --depth 1 origin "$SHA"
+          git fetch -q --depth 1 origin "$GITHUB_REF"
           git checkout -q FETCH_HEAD
 
       - name: Set up Flutter (stable)
         uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
         with:
           channel: stable
-          cache: true
+          # no cache: code from a pull request must never fill a cache main reads
+          cache: false
 
       - name: Fetch the pinned SQLite amalgamation (v3.7.6, compiled into the Flutter app)
         shell: bash
@@ -140,15 +142,16 @@ jobs:
     needs: [python-x64, flutter-x64]
     runs-on: windows-latest
     steps:
-      - name: Check out the pull request head (SHA-256 repository)
+      - name: Check out (SHA-256 repository)
+        # GITHUB_REF is the pull request merged onto main (exactly what a merge would
+        # release); like installer-check.yml, no token with write access is involved
         shell: bash
         env:
           TOKEN: ${{ github.token }}
-          SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
           git init -q --object-format=sha256 .
           git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
-          git fetch -q --depth 1 origin "$SHA"
+          git fetch -q --depth 1 origin "$GITHUB_REF"
           git checkout -q FETCH_HEAD
 
       - uses: actions/download-artifact@v4
@@ -161,7 +164,8 @@ jobs:
         uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
         with:
           channel: stable
-          cache: true
+          # no cache: code from a pull request must never fill a cache main reads
+          cache: false
 
       - name: Build the animated Setup window
         shell: pwsh

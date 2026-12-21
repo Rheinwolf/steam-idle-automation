@@ -14,8 +14,10 @@ class PreviewSetupWorkflowTest(unittest.TestCase):
 
     def test_runs_for_pull_requests_and_builds_the_combo_setup(self):
         self.assertRegex(self.text, r"(?m)^on:\n  pull_request:")
-        # builds the PR head itself, not GitHub's temporary merge commit
-        self.assertIn("github.event.pull_request.head.sha", self.text)
+        # builds the pull request merged onto main; never the raw head, never a shared cache
+        self.assertNotIn("pull_request.head", self.text)
+        self.assertNotIn("cache: true", self.text)
+        self.assertNotIn("workflow_dispatch", self.text)
         self.assertIn("packaging\\installer_combo.iss", self.text)
         self.assertIn("packaging/build.py --installer --smoke-test", self.text)
         self.assertIn("packaging\\installer_flutter.iss", self.text)
