@@ -29,7 +29,7 @@ AAD = b"SteamIdleAutomation/sia1"
 NONCE_BYTES = 12
 ENTROPY = b"SteamIdleAutomation/config-secrets/v1"  # DPAPI extra entropy (dpapi1: values, master key)
 # Keys of config.json that hold secrets (v3.7.9: the Steam login cookies too).
-SECRET_KEYS = ("api_key", "itad_key", "remote_token", "remote_pair_secret", "ai_key",
+SECRET_KEYS = ("api_key", "itad_key", "igdb_client_secret", "remote_token", "remote_pair_secret", "ai_key",
                "free_sessionid", "free_steam_login_secure")
 
 CRYPTPROTECT_UI_FORBIDDEN = 0x1

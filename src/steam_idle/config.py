@@ -30,7 +30,7 @@ DATA_FILES = ("config.json", "done.json", "achievements_done.json", "claimed_fre
 # whole Steam catalog takes days, so a folder change must not throw it away.
 CACHE_FILES = ("free_cache.json", "profile_features_cache.json", "steam_catalog.json",
                "appdetails_cache.json", "store_tags_cache.json", "license_kinds_cache.json", "prices_cache.json",
-               "steam_tags.json", "steam_cache.db")   # v3.7.4: all caches in one SQLite file (the .json names: left-overs)
+               "beat_times.json", "steam_tags.json", "steam_cache.db")   # v3.7.4: all caches in one SQLite file (the .json names: left-overs)
 
 
 def is_frozen() -> bool:
@@ -608,6 +608,19 @@ class Settings:
     price_max_hours: float = 0.0           # 0 = no upper limit for the per-game target
     price_country: str = "DE"              # store country for prices (currency)
     itad_key: str = ""                     # own IsThereAnyDeal API key (only for the lowest price)
+    # v4.0.7 playthrough times as the target (beat_times.DEFAULTS, target_mode "beat")
+    beat_kind: str = "main"                # main (story) | extra (story + extras) | full (100 %)
+    beat_next_best: bool = True            # wanted time unknown: take the closest other one
+    beat_factor: int = 100                 # percent of that time
+    beat_extra_hours: float = 0.0          # added on top
+    beat_min_hours: float = 0.0            # lower limit
+    beat_max_hours: float = 0.0            # upper limit, 0 = none
+    beat_min_reports: int = 1              # ignore times that fewer players reported
+    beat_missing: str = "skip"             # games without a time: skip | fixed (skip_above_hours)
+    beat_column: bool = True               # show the times in the library
+    beat_cache_days: int = 30              # ask IGDB again after this many days
+    igdb_client_id: str = ""               # own Twitch application (free), for IGDB
+    igdb_client_secret: str = ""
     cards_parallel: int = 4                # card farming (#15): games idled at the same time
     cards_check_minutes: int = 20          # card farming: look at the badges page every N minutes
     pause_when_playing: bool = True        # #16: stop idling while you play a game yourself
@@ -960,6 +973,11 @@ def load_settings(path: Optional[Path] = None) -> Settings:
         country = str(settings.price_country or "DE").strip().upper()
         settings.price_country = country if len(country) == 2 and country.isalpha() else "DE"
         settings.itad_key = str(settings.itad_key or "").strip()
+        from . import beat_times as _bt
+        for key, value in _bt.options_from(settings).items():
+            setattr(settings, key, value)
+        settings.igdb_client_id = str(settings.igdb_client_id or "").strip()
+        settings.igdb_client_secret = str(settings.igdb_client_secret or "").strip()
     except Exception:  # noqa: BLE001
         pass
     try:
