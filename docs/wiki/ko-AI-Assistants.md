@@ -20,6 +20,12 @@ MCP를 만능 콘센트라고 생각하세요: 프로그램이 콘센트이고, 
 
 **다른 방법: 플러그인으로(Claude Code, Code 탭):** Claude에서 + → Plugins → Add marketplace, `Rheinwolf/steam-idle-automation` 붙여넣기, 그다음 Install. 또는 터미널에서: `claude plugin install steam-idle --marketplace Rheinwolf/steam-idle-automation`
 
+### 상태 줄과 `/sia-reload`
+
+- **상태 줄**(Claude Code와 Claude 앱의 *Code* 탭): 입력란 위에 프로그램의 언어로 *Steam Idle Automation 로드됨, 실행 중* 과 간단한 개요가 표시됩니다. `/sia-bar` 는 모든 옵션을 보여 줍니다: 간단히 또는 전체, 표시할 숫자, 확인 주기, 언어. Claude의 일반 채팅 창에는 이런 줄을 표시할 수 없습니다.
+- **`/sia-reload`** 는 프로그램을 호출하고, Claude가 무엇이 되고 무엇이 안 되는지 실시간으로 사용자의 언어로 알려 줍니다. 일반 채팅에서는 이렇게 요청하면 됩니다: *“Steam Idle Automation 연결을 확인해 줘.”*
+- **업데이트:** 프로그램이 닫혀 있거나 업데이트되는 동안에도 플러그인과 확장 프로그램은 계속 실행되고, 이후 스스로 프로그램을 다시 찾습니다. 프로그램을 전혀 모르는 Claude도 프로그램이 닫혀 있을 때조차 짧은 소개를 받습니다.
+
 ## 어떤 앱, 어떤 방법?
 
 | AI 앱 | 방법 | 위치 |

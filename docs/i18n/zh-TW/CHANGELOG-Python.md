@@ -12,7 +12,16 @@
 ## [3.9.9] – 2026-12-21
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
-- **Tests:** +20 (`tests/test_mcp_plugin.py`, `tests/test_release_workflow.py`)
+- **Tests:** +25 (`tests/test_mcp_plugin.py`, `tests/test_release_workflow.py`)
+
+## [3.9.8] – 2026-12-21
+
+### 新增 – 命令列與伺服器模式
+- **輸入代替點選：** `steam-idle status`、`start`、`stop`、`list`、`log`、`config` 等命令可控制正在執行的程式，並為指令碼提供 `--json` 和結束代碼。
+- **伺服器模式：** `steam-idle serve` 完全無視窗執行，設定、排程、暫停、手機遙控和 AI 存取都相同。它會等待 Steam，Steam 不在時暫停，並能乾淨地結束。
+- **Docker 映像檔：** `ghcr.io/rheinwolf/steam-idle-automation:server` 含 Steam 和用於登入的瀏覽器視窗。登入由你自己完成。容器內的登入和掛機尚未用真實帳戶測試。
+- **可調整：** 新設定群組 *命令列與伺服器模式*（`config.json` 中的 `cli_*`、`server_*`）。成就每次都需要 `--yes`。
+- **Tests:** +24 (`tests/test_server_mode.py`)
 
 ## [3.9.7] – 2026-12-21
 

@@ -12,7 +12,16 @@
 ## [3.9.9] – 2026-12-21
 
 개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
-- **테스트:** +20 (`tests/test_mcp_plugin.py`, `tests/test_release_workflow.py`)
+- **테스트:** +25 (`tests/test_mcp_plugin.py`, `tests/test_release_workflow.py`)
+
+## [3.9.8] – 2026-12-21
+
+### 추가 – 명령줄 및 서버 모드
+- **클릭 대신 입력:** `steam-idle status`, `start`, `stop`, `list`, `log`, `config` 등으로 실행 중인 프로그램을 제어하며, 스크립트용 `--json`과 종료 코드가 있습니다.
+- **서버 모드:** `steam-idle serve`는 창 없이 같은 설정, 일정, 일시 정지, 휴대폰 리모컨, AI 접근으로 실행됩니다. Steam을 기다리고, Steam이 없으면 일시 정지하며, 깔끔하게 종료됩니다.
+- **Docker 이미지:** `ghcr.io/rheinwolf/steam-idle-automation:server`에는 Steam과 로그인용 브라우저 창이 들어 있습니다. 로그인은 직접 합니다. 컨테이너 안에서의 로그인과 방치는 아직 실제 계정으로 테스트하지 않았습니다.
+- **조정 가능:** 새 설정 그룹 *명령줄 및 서버 모드*(`config.json`의 `cli_*`, `server_*`). 도전 과제에는 매번 `--yes`가 필요합니다.
+- **테스트:** +24 (`tests/test_server_mode.py`)
 
 ## [3.9.7] – 2026-12-21
 

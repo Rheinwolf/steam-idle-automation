@@ -16,7 +16,7 @@ const _json = r'''
  "modernVersions": [
   "2026-07-28"
  ],
- "instructions": "You are connected to Steam Idle Automation, a Windows program that idles the user's own Steam games (playtime), can unlock achievements and claims free Steam packages. Use get_status first. search_games and library_stats read the big lists (thousands of games) with filters, so you never need to page through everything yourself. get_help explains how the program works (wiki pages, 17 languages). Commands (start_mode, stop_mode, reload_library, set_playtime_slots, toggle_game) only work when the user allowed control in the program (Settings -> AI assistants). Never start achievements without asking the user in this conversation first: unlocked achievements cannot be undone easily. Answer in the user's language.",
+ "instructions": "You are connected to Steam Idle Automation, a desktop program on the user's PC that idles the user's own Steam games (Steam counts playtime without the game being opened), can unlock achievements and claims free Steam packages. SIA is its short name; use the full name when you talk about it. Use get_status first. search_games and library_stats read the big lists (thousands of games) with filters, so you never need to page through everything yourself. get_help explains how the program works (wiki pages, 17 languages). Commands (start_mode, stop_mode, reload_library, set_playtime_slots, toggle_game) only work when the user allowed control in the program (Settings -> AI assistants). Never start achievements without asking the user in this conversation first: unlocked achievements cannot be undone easily. Answer in the user's language.",
  "tools": [
   {
    "name": "get_status",
@@ -425,6 +425,7 @@ const _json = r'''
  "wikiPages": [
   "AI-Assistants",
   "Achievements",
+  "Command-Line-and-Server",
   "Data-and-Privacy",
   "Developer-Guide",
   "Extra-Tools",

@@ -12,7 +12,16 @@ Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md
 ## [3.9.9] – 2026-12-21
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
-- **Tests:** +20 (`tests/test_mcp_plugin.py`, `tests/test_release_workflow.py`)
+- **Tests:** +25 (`tests/test_mcp_plugin.py`, `tests/test_release_workflow.py`)
+
+## [3.9.8] – 2026-12-21
+
+### Toegevoegd – Opdrachtregel en servermodus
+- **Typen in plaats van klikken:** `steam-idle status`, `start`, `stop`, `list`, `log`, `config` en meer besturen het draaiende programma, met `--json` en afsluitcodes voor scripts.
+- **Servermodus:** `steam-idle serve` draait zonder venster, met dezelfde instellingen, schema's, pauzes, telefoonbediening en AI-toegang. Hij wacht op Steam, pauzeert als Steam weg is en stopt netjes.
+- **Docker-image:** `ghcr.io/rheinwolf/steam-idle-automation:server` met Steam en een browservenster om je aan te melden. Aanmelden doe je zelf. Aanmelden en idlen in de container zijn nog niet met een echt account getest.
+- **Instelbaar:** nieuwe groep *Opdrachtregel en servermodus* (`cli_*`, `server_*` in `config.json`). Prestaties vragen elke keer `--yes`.
+- **Tests:** +24 (`tests/test_server_mode.py`)
 
 ## [3.9.7] – 2026-12-21
 

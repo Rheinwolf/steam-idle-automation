@@ -83,6 +83,7 @@ class AiServer {
     required bool Function() controlAllowed,
     List<String> Function()? blocked,
     int Function()? maxPage,
+    String Function()? language,
     Future<String?> Function(String file)? page,
   }) : _bridge = bridge {
     core = McpCore(bridge,
@@ -91,6 +92,7 @@ class AiServer {
         events: feed.since,
         blocked: blocked,
         maxPage: maxPage,
+        language: language,
         page: page);
   }
 

@@ -12,7 +12,16 @@ Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 ## [3.9.9] – 2026-12-21
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
-- **Testy:** +20 (`tests/test_mcp_plugin.py`, `tests/test_release_workflow.py`)
+- **Testy:** +25 (`tests/test_mcp_plugin.py`, `tests/test_release_workflow.py`)
+
+## [3.9.8] – 2026-12-21
+
+### Dodano – Wiersz poleceń i tryb serwera
+- **Pisanie zamiast klikania:** `steam-idle status`, `start`, `stop`, `list`, `log`, `config` i inne sterują działającym programem, z `--json` i kodami wyjścia dla skryptów.
+- **Tryb serwera:** `steam-idle serve` działa bez żadnego okna, z tymi samymi ustawieniami, harmonogramami, pauzami, pilotem w telefonie i dostępem AI. Czeka na Steam, robi pauzę, gdy go nie ma, i kończy się porządnie.
+- **Obraz Dockera:** `ghcr.io/rheinwolf/steam-idle-automation:server` ze Steam i oknem w przeglądarce do logowania. Logujesz się samodzielnie. Logowanie i nabijanie czasu w kontenerze nie były jeszcze testowane z prawdziwym kontem.
+- **Regulowane:** nowa grupa *Wiersz poleceń i tryb serwera* (`cli_*`, `server_*` w `config.json`). Osiągnięcia za każdym razem wymagają `--yes`.
+- **Testy:** +24 (`tests/test_server_mode.py`)
 
 ## [3.9.7] – 2026-12-21
 

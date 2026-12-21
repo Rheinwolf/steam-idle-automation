@@ -13,7 +13,6 @@
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
 - **Tests:** +13 (`flutter_preview/test/mcp_test.dart`)
-
 ## [3.9.7] – 2026-12-21
 
 ### 修复

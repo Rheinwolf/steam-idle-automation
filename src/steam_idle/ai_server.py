@@ -89,12 +89,14 @@ class AiServer:
     def __init__(self, bridge: Any, *, version: str, control_allowed: Callable[[], bool],
                  max_failures: int = 10, lockout_seconds: float = 60.0,
                  blocked: Callable[[], Any] = lambda: (),
-                 max_page: Callable[[], int] = lambda: mcp_core.MAX_PAGE) -> None:
+                 max_page: Callable[[], int] = lambda: mcp_core.MAX_PAGE,
+                 language: Callable[[], str] = lambda: "en") -> None:
         self.bridge = bridge
         self.version = version
         self.feed = remote_server.EventFeed()
         self.core = mcp_core.McpCore(bridge, version=version, control_allowed=control_allowed,
-                                     events=self.feed.since, blocked=blocked, max_page=max_page)
+                                     events=self.feed.since, blocked=blocked, max_page=max_page,
+                                     language=language)
         self.key = ""
         self.max_failures = max_failures
         self.lockout_seconds = lockout_seconds

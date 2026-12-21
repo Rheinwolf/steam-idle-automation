@@ -136,6 +136,19 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `ai_lock_seconds` | 60 | Durata del blocco in secondi (10–3600) |
 | `ai_plugin_link` | no | L'estensione/il plugin di Claude trova da solo indirizzo e chiave (un file solo per il tuo account utente) |
 
+## Riga di comando e modalità server (3.9.8)
+| Chiave | Predefinito | Significato |
+|---|---|---|
+| `cli_enabled` | sì | Questa finestra risponde alla riga di comando (consigliato) |
+| `cli_achievements` | sì | I comandi possono avviare lo sblocco degli obiettivi (ogni volta solo con --yes) |
+| `server_start` | `playtime` | La modalità server avvia `playtime` / `achievements` / `both` / `resume` / `none` |
+| `server_wait_minutes` | 10 | Minuti di attesa di Steam e dell'accesso all'avvio (0 = senza limite) |
+| `server_check_seconds` | 60 | Secondi tra due controlli che Steam sia ancora attivo (0 = mai) |
+| `server_status_minutes` | 30 | Minuti tra due righe di stato nel registro (0 = mai) |
+| `server_exit_when_done` | no | Termina la modalità server quando non resta nulla da fare |
+| `server_remote` | sì | La modalità server gestisce anche il telecomando dal telefono (se attivo) |
+| `server_ai` | sì | La modalità server gestisce anche gli assistenti IA (se attivi) |
+
 ## Cache
 | Chiave | Predefinito | Significato |
 |---|---|---|

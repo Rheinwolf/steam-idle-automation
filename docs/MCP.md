@@ -74,7 +74,7 @@ Protocol versions: `2026-07-28` (stateless: version and client in `_meta` of eve
 
 | Tool | Read-only | Arguments | Returns |
 |---|---|---|---|
-| `get_status` | ✔ | – | the overview (same as `GET /api/v1/status` of the phone API) + `ai_control_allowed`, `program_version` |
+| `get_status` | ✔ | – | the overview (same as `GET /api/v1/status` of the phone API) + `ai_control_allowed`, `program_version`, `language` (of the program) |
 | `search_games` | ✔ | `list` (`playtime`/`achievements`/`free`), `query`, `state`, `min_progress`, `max_progress`, `min_hours`, `max_hours`, `min_open_achievements`, `sort_by`, `offset`, `limit` ≤ 200 | `total`, `next_offset`, `items` |
 | `find_game` | ✔ | `query`, `limit` | hits in all three lists |
 | `library_stats` | ✔ | `list`, `top` | counts per state/tab, hours, achievements, `closest_to_done` |
@@ -86,6 +86,15 @@ Protocol versions: `2026-07-28` (stateless: version and client in `_meta` of eve
 | `reload_library` | – | – | `{ok, message}` |
 | `set_playtime_slots` | – | `value` 1–32 | `{ok, message}` |
 | `toggle_game` | – | `appid` | `{ok, message}` |
+
+Only in the plugin and the extension (answered by the bridge `server/index.js` itself, so they work while the program is closed):
+
+| Tool | Arguments | Returns |
+|---|---|---|
+| `about_program` | – | what the program is, can do and must not do (`mcp_core.ABOUT`) |
+| `check_connection` | `wait_seconds` 0–45 | `result` (`connected`, `not_found`, `not_connected`, `wrong_key`, `busy`, `foreign`), `steps` with `ok`, `what_to_do`, `overview` |
+
+The prompt `sia-reload` (extension) and the skill `/sia-reload` (plugin) make Claude call `check_connection` and comment on every step in the user's language. The status line (`hooks/register.tsx`, options with `/sia-bar`) runs `server/index.js --status` every 15 seconds; it draws in Claude Code and the Code tab only.
 
 Results come as one `text` content item with JSON (help pages: Markdown). A refused or failed call is a normal result with `isError: true` and a sentence the AI can repeat to the user (e.g. how to allow control).
 
@@ -111,4 +120,4 @@ echo '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' | PYTHONPATH=src python -m
 npx @modelcontextprotocol/inspector node integrations/claude-plugin/server/index.js
 ```
 
-Tests: `tests/test_mcp.py`, `tests/test_mcp_plugin.py` (bridge, extension, generated files), `flutter_preview/test/mcp_test.dart`. The release build runs `--mcp` once per executable (`packaging/build.py`, smoke test).
+Tests: `tests/test_mcp.py`, `tests/test_mcp_plugin.py` (bridge, extension, generated files), `claude plugin test integrations/claude-plugin` (status line), `flutter_preview/test/mcp_test.dart`. The release build runs `--mcp` once per executable (`packaging/build.py`, smoke test).

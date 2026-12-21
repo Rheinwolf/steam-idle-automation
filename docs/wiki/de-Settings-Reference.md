@@ -136,6 +136,19 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `ai_lock_seconds` | 60 | Sperrzeit in Sekunden (10–3600) |
 | `ai_plugin_link` | aus | Claude-Erweiterung/-Plugin findet Adresse und Schlüssel selbst (Datei nur für dein Benutzerkonto) |
 
+## Kommandozeile & Server-Modus (3.9.8)
+| Schlüssel | Standard | Bedeutung |
+|---|---|---|
+| `cli_enabled` | an | Dieses Fenster antwortet der Kommandozeile (empfohlen) |
+| `cli_achievements` | an | Befehle dürfen das Freischalten von Achievements starten (jedes Mal nur mit --yes) |
+| `server_start` | `playtime` | Der Server-Modus startet `playtime` / `achievements` / `both` / `resume` / `none` |
+| `server_wait_minutes` | 10 | Minuten, die beim Start auf Steam und die Anmeldung gewartet wird (0 = endlos) |
+| `server_check_seconds` | 60 | Sekunden zwischen zwei Blicken, ob Steam noch da ist (0 = nie) |
+| `server_status_minutes` | 30 | Minuten zwischen zwei Statuszeilen im Protokoll (0 = nie) |
+| `server_exit_when_done` | aus | Server-Modus beenden, wenn nichts mehr zu tun ist |
+| `server_remote` | an | Der Server-Modus bedient auch die Handy-Fernbedienung (wenn sie eingeschaltet ist) |
+| `server_ai` | an | Der Server-Modus bedient auch KI-Assistenten (wenn sie eingeschaltet sind) |
+
 ## Caches
 | Schlüssel | Standard | Bedeutung |
 |---|---|---|

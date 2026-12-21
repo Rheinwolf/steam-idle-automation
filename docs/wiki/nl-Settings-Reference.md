@@ -136,6 +136,19 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `ai_lock_seconds` | 60 | Vergrendeltijd in seconden (10–3600) |
 | `ai_plugin_link` | uit | Claude-extensie/-plugin vindt adres en sleutel zelf (een bestand alleen voor jouw gebruikersaccount) |
 
+## Opdrachtregel en servermodus (3.9.8)
+| Sleutel | Standaard | Betekenis |
+|---|---|---|
+| `cli_enabled` | aan | Dit venster antwoordt op de opdrachtregel (aanbevolen) |
+| `cli_achievements` | aan | Opdrachten mogen het ontgrendelen van prestaties starten (telkens alleen met --yes) |
+| `server_start` | `playtime` | De servermodus start `playtime` / `achievements` / `both` / `resume` / `none` |
+| `server_wait_minutes` | 10 | Minuten wachten op Steam en de login bij de start (0 = eindeloos) |
+| `server_check_seconds` | 60 | Seconden tussen twee controles of Steam er nog is (0 = nooit) |
+| `server_status_minutes` | 30 | Minuten tussen twee statusregels in het logboek (0 = nooit) |
+| `server_exit_when_done` | uit | Servermodus beëindigen als er niets meer te doen is |
+| `server_remote` | aan | De servermodus bedient ook de telefoonbediening (als die aan staat) |
+| `server_ai` | aan | De servermodus bedient ook AI-assistenten (als die aan staan) |
+
 ## Caches
 | Sleutel | Standaard | Betekenis |
 |---|---|---|

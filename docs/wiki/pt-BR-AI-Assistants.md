@@ -20,6 +20,12 @@ Desde 3.9.9 o Claude se conecta por uma pequena extensão própria. Ela nunca in
 
 **Outro jeito: como plugin (Claude Code, aba Code):** No Claude: + → Plugins → Adicionar marketplace, cole `Rheinwolf/steam-idle-automation` e depois Instalar. Ou no terminal: `claude plugin install steam-idle --marketplace Rheinwolf/steam-idle-automation`
 
+### Linha de status e `/sia-reload`
+
+- **Linha de status** (Claude Code e a aba *Code* do app do Claude): acima da entrada você lê *Steam Idle Automation carregado e em execução* e um pequeno resumo, no idioma do programa. `/sia-bar` mostra todas as opções: compacta ou completa, quais números, com que frequência ela verifica, idioma. A janela de chat normal do Claude não consegue mostrar essa linha.
+- **`/sia-reload`** chama o programa, e o Claude diz ao vivo, no seu idioma, o que funciona e o que não funciona. No chat normal, basta pedir: *“Verifique a conexão com o Steam Idle Automation.”*
+- **Atualizações:** o plugin e a extensão continuam rodando enquanto o programa está fechado ou sendo atualizado e depois o encontram sozinhos. Um Claude que nunca ouviu falar do programa recebe uma breve apresentação, mesmo com ele fechado.
+
 ## Qual app, qual caminho?
 
 | App de IA | Como | Onde |

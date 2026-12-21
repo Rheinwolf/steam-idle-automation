@@ -263,6 +263,9 @@ def find_steam_folder(configured: str = "", *, platform: Optional[str] = None,
     for path in candidates:
         if (path / "steamapps").is_dir():
             return path
+    for path in candidates:  # v3.9.8: a server where no game was ever installed has no steamapps yet
+        if (path / "linux64" / "steamclient.so").is_file() and (path / "config").is_dir():
+            return path
     return None
 
 

@@ -13,7 +13,6 @@ No individual changes – see the [shared change log](CHANGELOG.md).
 
 No individual changes – see the [shared change log](CHANGELOG.md).
 - **Tests:** +13 (`flutter_preview/test/mcp_test.dart`)
-
 ## [3.9.7] – 2026-12-21
 
 ### Fixed

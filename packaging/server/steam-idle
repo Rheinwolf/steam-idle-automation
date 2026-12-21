@@ -1,0 +1,4 @@
+#!/bin/sh
+# The command line inside the container: docker exec CONTAINER steam-idle status
+export PYTHONPATH=/opt/steam-idle-automation/src PYTHONDONTWRITEBYTECODE=1
+exec python3 -m steam_idle.cli "$@"

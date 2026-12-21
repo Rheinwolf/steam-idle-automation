@@ -20,6 +20,12 @@ Programı açık bırakın: yapay zekâ, program açıkken onunla konuşur. Kapa
 
 **Başka bir yol: eklenti olarak (Claude Code, Code sekmesi):** Claude'da: + → Plugins → Add marketplace, `Rheinwolf/steam-idle-automation` yapıştırın, sonra Install. Ya da terminalde: `claude plugin install steam-idle --marketplace Rheinwolf/steam-idle-automation`
 
+### Durum satırı ve `/sia-reload`
+
+- **Durum satırı** (Claude Code ve Claude uygulamasının *Code* sekmesi): giriş alanının üstünde programın dilinde *Steam Idle Automation yüklendi ve çalışıyor* ve küçük bir özet görürsün. `/sia-bar` tüm seçenekleri gösterir: kısa ya da tam, hangi sayılar, ne sıklıkla baktığı, dil. Claude'un normal sohbet penceresi böyle bir satır gösteremez.
+- **`/sia-reload`** programa seslenir ve Claude neyin çalışıp neyin çalışmadığını canlı olarak senin dilinde söyler. Normal sohbette şunu istemen yeterli: *“Steam Idle Automation bağlantısını kontrol et.”*
+- **Güncellemeler:** eklenti ve uzantı, program kapalıyken veya güncellenirken çalışmaya devam eder ve sonra onu kendiliğinden bulur. Programı hiç duymamış bir Claude, program kapalıyken bile kısa bir tanıtım alır.
+
 ## Hangi uygulama, hangi yol?
 
 | YZ uygulaması | Nasıl | Nerede |

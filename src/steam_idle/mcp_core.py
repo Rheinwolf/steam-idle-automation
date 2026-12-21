@@ -46,9 +46,32 @@ MAX_PAGE_LIMIT = 1000     # highest value the user may set
 MAX_DOC_CHARS = 40_000    # a help page longer than this is cut
 WIKI_LANGS = ("de", "fr", "es", "it", "pt-BR", "nl", "pl", "ru", "uk", "tr", "ja", "zh-CN", "zh-TW", "ko", "ar", "hi")
 
+# For a Claude (or any other AI) that has never heard of the program: what it is, can do and must not do.
+ABOUT = """# Steam Idle Automation
+
+Steam Idle Automation (short: SIA, as in the commands /sia-reload and /sia-bar) is a free, open-source desktop program (Windows, macOS, Linux) for the user's OWN Steam account. It runs on the user's PC next to the Steam client. "Idling" means: Steam counts a game as running, so its playtime grows, without the game being installed or opened.
+
+## The three modes
+- Playtime: idles several games at the same time until each one reaches its goal (for example a number of hours), then takes the next one from the list.
+- Achievements: unlocks achievements one after another with pauses in between. Off by default; an unlocked achievement cannot be undone easily.
+- Free Packages: finds free Steam packages by filters and adds them to the account slowly, because Steam limits how many are allowed per hour.
+
+## What else it has
+Time-left estimates, schedules, filters and rules for large libraries, savegame backups, a remote for the phone, an optional start with the PC, an interface in 17 languages.
+
+## What an AI can do here
+- Always, read-only: see the status with time left, search the lists (thousands of games), statistics, find a game, read the log, read the manual (get_help).
+- Only if the user allowed control in the program: start and stop modes, start or stop one game, reload the library, change how many games run at once. Starting achievements also needs a clear yes from the user in the conversation.
+- Never: Steam password, cookies or keys (the program does not hand them out), buying, trading, playing, other people's accounts.
+
+## How the connection works
+The program must be running on the same PC with Settings -> AI assistants -> "Allow AI assistants" on; "Connect Claude" there does the rest. Closing or updating the program only interrupts the connection: it comes back by itself, without restarting Claude.
+"""
+
 INSTRUCTIONS = (
-    "You are connected to Steam Idle Automation, a Windows program that idles the user's own Steam games "
-    "(playtime), can unlock achievements and claims free Steam packages. Use get_status first. "
+    "You are connected to Steam Idle Automation, a desktop program on the user's PC that idles the user's own Steam "
+    "games (Steam counts playtime without the game being opened), can unlock achievements and claims free Steam "
+    "packages. SIA is its short name; use the full name when you talk about it. Use get_status first. "
     "search_games and library_stats read the big lists (thousands of games) with filters, so you never "
     "need to page through everything yourself. get_help explains how the program works (wiki pages, "
     "17 languages). Commands (start_mode, stop_mode, reload_library, set_playtime_slots, toggle_game) only "
@@ -106,7 +129,7 @@ def _wiki_pages(folder: Optional[Path]) -> list[str]:
     if folder is None:
         return []
     names = []
-    for f in sorted(folder.glob("*.md")):
+    for f in sorted(folder.glob("*.md"), key=lambda p: p.name):  # same order on every system (Windows paths ignore case)
         stem = f.stem
         if stem.startswith("_") or any(stem.startswith(lang + "-") for lang in WIKI_LANGS):
             continue
@@ -320,7 +343,8 @@ class McpCore:
                  events: Optional[Callable[[int], dict]] = None,
                  docs: Optional[Path] = None, offline_message: str = APP_OFFLINE,
                  blocked: Callable[[], Iterable[str]] = lambda: (),
-                 max_page: Callable[[], int] = lambda: MAX_PAGE) -> None:
+                 max_page: Callable[[], int] = lambda: MAX_PAGE,
+                 language: Callable[[], str] = lambda: "en") -> None:
         self.bridge = bridge
         self.version = version
         self.control_allowed = control_allowed
@@ -329,6 +353,7 @@ class McpCore:
         self.offline_message = offline_message
         self.blocked = blocked
         self.max_page = max_page
+        self.language = language
 
     def _page_limit(self) -> int:
         return max(10, min(int(self.max_page()), MAX_PAGE_LIMIT))
@@ -457,6 +482,7 @@ class McpCore:
         status = dict(self._need_bridge().remote_status())
         status["ai_control_allowed"] = bool(self.control_allowed())
         status["program_version"] = self.version
+        status["language"] = self.language()
         return status
 
     def _tool_search_games(self, args: dict) -> dict:
