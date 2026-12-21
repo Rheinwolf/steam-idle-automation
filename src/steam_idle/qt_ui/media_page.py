@@ -157,6 +157,11 @@ class GalleryModel(QAbstractListModel):
 class GalleryDelegate(QStyledItemDelegate):
     PAD, TEXT = 6, 22
 
+    # QFluentWidgets' list tells its delegate about the mouse; here Qt's own state is enough
+    def setHoverRow(self, _row: int) -> None: ...  # noqa: N802
+    def setPressedRow(self, _row: int) -> None: ...  # noqa: N802
+    def setSelectedRows(self, _rows) -> None: ...  # noqa: N802
+
     def sizeHint(self, _option, index) -> QSize:  # noqa: N802
         width = index.model().width
         return QSize(width + 2 * self.PAD, width * 9 // 16 + 2 * self.PAD + self.TEXT)
@@ -476,7 +481,7 @@ class MediaPage(QWidget):
         return menu
 
     def delegates(self) -> tuple:
-        return (self.games.table.scrollDelagate, self.gallery.scrollDelagate, self.workshop.table.scrollDelagate,
+        return (self.games.table.scrollDelagate, self.gallery.scrollDelegate, self.workshop.table.scrollDelagate,
                 self.panel.scrollDelagate)
 
     @property
@@ -487,7 +492,7 @@ class MediaPage(QWidget):
         s = self.win.settings
         self.games.apply_look(s)
         self.workshop.apply_look(s)
-        apply_scrolling(s, self.gallery.scrollDelagate, self.gallery)
+        apply_scrolling(s, self.gallery.scrollDelegate, self.gallery)
         self.gallery.pictures.set_width(s.shots_thumb_size)
         self.panel.apply_look()
 

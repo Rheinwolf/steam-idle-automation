@@ -13,7 +13,7 @@ from typing import Any, Callable, Iterable, Optional
 
 from . import cache_manager, cache_store, config as cfg, media_library as ml, savegames, storage
 from .cleanup import steam_is_running
-from .library import find_steam_folder, installed_apps
+from .library import find_steam_folder, installed_apps, library_folders
 from .save_tools import NoSteam, SaveTools
 
 CACHE = "workshop_details"
@@ -157,12 +157,13 @@ class MediaTools:
     def clean(self, items: Iterable[ml.WorkshopItem]) -> ml.Outcome:
         """Files of games that are not installed go to the recycle bin, one folder per game."""
         out, folders = ml.Outcome(), {}
+        libraries = library_folders(self.steam())
         for item in items:
             if item.state == ml.W_ORPHAN:
                 size, _lib = folders.get(item.folder.parent, (0, item.library))
                 folders[item.folder.parent] = (size + item.size, item.library)
         for folder, (size, library) in folders.items():
-            if (library / "steamapps" / f"appmanifest_{folder.name}.acf").exists():
+            if any((lib / "steamapps" / f"appmanifest_{folder.name}.acf").exists() for lib in libraries):
                 continue                    # installed since the list was made
             if not storage.is_safe_leftover(folder, library):
                 out.problems.append(str(folder))

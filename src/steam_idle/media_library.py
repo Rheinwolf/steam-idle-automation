@@ -577,21 +577,21 @@ def add_pictures(pictures: Iterable[Path], steam: Path, account: int, game: str,
     side = min(max_side, STEAM_MAX_SIDE) if max_side > 0 else STEAM_MAX_SIDE
     entries, made = [], []
     for picture in pictures:
+        files: tuple[Path, ...] = ()
         try:
             stamp = int(picture.stat().st_mtime if date == "file" else now)
             i = 1
             while (target / (name := f"{time.strftime('%Y%m%d%H%M%S', time.localtime(stamp))}_{i}.jpg")).exists():
                 i += 1
             files = (target / name, target / "thumbnails" / name)
-            made += files
             width, height = encode(picture, *files, quality, side, STEAM_MAX_PIXELS)
             os.utime(files[0], (stamp, stamp))
         except (OSError, ValueError) as exc:
-            for file in made[-2:] if made else ():
-                if file.name == name:
-                    file.unlink(missing_ok=True)
+            for file in files:          # only what this picture left behind
+                file.unlink(missing_ok=True)
             out.problems.append(f"{picture.name}: {exc}")
             continue
+        made += files
         rel = f"{game}/screenshots/{name}"
         entries.append([("type", "1"), ("filename", rel), ("thumbnail", f"{game}/screenshots/thumbnails/{name}"),
                         ("vrfilename", ""), ("imported", "0"), ("width", str(width)), ("height", str(height)),
@@ -723,9 +723,11 @@ def own_items_url(appid: int = 0) -> str:
 def scan_workshop(steam: Optional[Path], size_of: Callable[[Path], int] = storage.folder_size) -> list[WorkshopItem]:
     """Every Workshop item on the disk or in Steam's lists."""
     items: list[WorkshopItem] = []
-    for library in library_folders(steam) if steam is not None else []:
+    libraries = library_folders(steam) if steam is not None else []
+    installed = {int(m[1]) for lib in libraries for f in (lib / "steamapps").glob("appmanifest_*.acf")
+                 if (m := re.search(r"_(\d+)\.acf$", f.name))}       # in any library, the files may lie in another one
+    for library in libraries:
         steamapps = library / "steamapps"
-        installed = {int(m[1]) for f in steamapps.glob("appmanifest_*.acf") if (m := re.search(r"_(\d+)\.acf$", f.name))}
         listed: dict[int, dict[str, Pairs]] = {}
         for file in (steamapps / "workshop").glob("appworkshop_*.acf"):
             m = re.search(r"_(\d+)\.acf$", file.name)
