@@ -270,7 +270,7 @@ class Engine:
             return
         self._next_account = now + 10
         store = account_switch.ProfileStore(cfg.DATA_DIR)
-        if (store.root / account_switch.JOURNAL_FILE).exists():
+        if store.busy():
             return
         active = store.active()
         if active == self._account or self.loading:

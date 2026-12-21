@@ -111,7 +111,7 @@ class VdfTests(unittest.TestCase):
         self.assertEqual(acc.parse_accounts(acc.select_account(text, A))[0].steam_id, A)
 
     def test_broken_files_raise_and_read_as_empty(self):
-        for bad in ("", '"users"', '"users" {', '"users" { } }', '{ }', '"other" { }'):
+        for bad in ("", '"users"', '"users" {', '"users" { } }', '{ }', '"other" { }', '"users" { } "', '"users" { } "a\\'):
             with self.subTest(bad), self.assertRaises(ValueError):
                 acc.parse_accounts(bad)
         with self.assertRaises(ValueError):

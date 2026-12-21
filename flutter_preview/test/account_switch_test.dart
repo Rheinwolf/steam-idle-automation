@@ -131,7 +131,7 @@ void main() {
     // the second case holds types only a hand-edited file has; Python checks those on its own
     expect(AccOptions.fromConfig(shared['options'][0]['raw']).toConfig(), shared['options'][0]['clean']);
     expect(AccOptions.fromConfig(shared['options'][1]['raw']).number('account_shutdown_seconds'), 10);
-    for (final bad in ['', '"users"', '"users" {', '"users" { } }', '{ }', '"other" { }']) {
+    for (final bad in ['', '"users"', '"users" {', '"users" { } }', '{ }', '"other" { }', '"users" { } "', '"users" { } "a\\']) {
       expect(() => parseAccounts(bad), throwsFormatException, reason: bad);
     }
     expect(readAccounts('${tmp.path}/nowhere'), isEmpty);

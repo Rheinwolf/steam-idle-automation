@@ -98,7 +98,7 @@ class AccException implements Exception {
 // -- text VDF, edited in place ---------------------------------------------------
 // Files are handled as latin-1 text, one character per byte: whatever we do not
 // understand is written back unchanged. Values are decoded as UTF-8 when read.
-final RegExp _token = RegExp(r'"((?:[^"\\]|\\[\s\S])*)"|([{}])|//[^\n]*|([^\s"{}]+)');
+final RegExp _token = RegExp(r'"((?:[^"\\]|\\[\s\S])*)("|\\?$)|([{}])|//[^\n]*|([^\s"{}]+)');
 
 class VdfNode {
   VdfNode(this.key, {this.value = '', this.valueStart = 0, this.valueEnd = 0, this.children});
@@ -136,17 +136,18 @@ VdfNode parseVdf(String text) {
   String? pending;
   for (final m in _token.allMatches(text)) {
     if (m[0]!.startsWith('//')) continue;
-    if (m[2] == '{') {
+    if (m[1] != null && m[2] != '"') throw const FormatException('unclosed quote');
+    if (m[3] == '{') {
       if (pending == null) throw const FormatException('block without a name');
       final node = VdfNode(pending, children: []);
       stack.last.children!.add(node);
       stack.add(node);
       pending = null;
-    } else if (m[2] == '}') {
+    } else if (m[3] == '}') {
       if (pending != null || stack.length == 1) throw const FormatException('unexpected }');
       stack.removeLast().close = m.start;
     } else {
-      final word = _word(m[1] ?? m[3]!);
+      final word = _word(m[1] ?? m[4]!);
       if (pending == null) {
         pending = word;
       } else {

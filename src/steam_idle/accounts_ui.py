@@ -387,7 +387,7 @@ class AccountsMixin:
             return
         self._account_next_check = now + CHECK_SECONDS
         store = self._accounts_store()
-        if (store.root / acc.JOURNAL_FILE).exists():
+        if store.busy():
             return      # the other app is in the middle of it
         active = store.active()
         if not active or active == self._account_active or self.loading:

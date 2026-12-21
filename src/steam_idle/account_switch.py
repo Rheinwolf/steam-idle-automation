@@ -123,7 +123,27 @@ def options_from(settings: Any) -> dict[str, Any]:
 
 
 # -- text VDF, edited in place -----------------------------------------------------------
-_TOKEN = re.compile(r'"((?:[^"\\]|\\.)*)"|([{}])|//[^\n]*|([^\s"{}]+)', re.S)
+_TOKEN = re.compile(r'["{}]|//[^\n]*|[^\s"{}]+')
+_IN_QUOTES = re.compile(r'["\\]')
+
+
+def _tokens(text: str) -> Iterable[tuple[str, str, int, int]]:
+    """``(kind, word, start, end)`` with kind ``{``, ``}`` or ``word``. One pass, also over a damaged file."""
+    at = 0
+    while (m := _TOKEN.search(text, at)) is not None:
+        start, at, found = m.start(), m.end(), m.group()
+        if found == '"':
+            stop = _IN_QUOTES.search(text, at)
+            while stop is not None and stop.group() == "\\":
+                stop = _IN_QUOTES.search(text, stop.end() + 1)
+            if stop is None:
+                raise ValueError("unclosed quote")
+            word, at = _unescape(text[at:stop.start()]), stop.end()
+            yield "word", word, start, at
+        elif found in "{}":
+            yield found, found, start, at
+        elif not found.startswith("//"):
+            yield "word", found, start, at
 
 
 @dataclass
@@ -159,28 +179,23 @@ def parse_vdf(text: str) -> VdfNode:
     """Parse text VDF. Raises ``ValueError`` when braces or pairs do not match up."""
     root = VdfNode("", children=[], close=len(text))
     stack, pending = [root], None
-    for m in _TOKEN.finditer(text):
-        if m.group(0).startswith("//"):
-            continue
-        brace = m.group(2)
-        if brace == "{":
+    for kind, word, start, end in _tokens(text):
+        if kind == "{":
             if pending is None:
                 raise ValueError("block without a name")
-            node = VdfNode(pending[0], start=pending[1], open_end=m.end(), children=[])
+            node = VdfNode(pending[0], start=pending[1], open_end=end, children=[])
             stack[-1].children.append(node)
             stack.append(node)
             pending = None
-        elif brace == "}":
+        elif kind == "}":
             if pending is not None or len(stack) == 1:
                 raise ValueError("unexpected }")
-            stack.pop().close = m.start()
+            stack.pop().close = start
+        elif pending is None:
+            pending = (word, start)
         else:
-            word = _unescape(m.group(1)) if m.group(1) is not None else m.group(3)
-            if pending is None:
-                pending = (word, m.start())
-            else:
-                stack[-1].children.append(VdfNode(pending[0], word, pending[1], m.start(), m.end()))
-                pending = None
+            stack[-1].children.append(VdfNode(pending[0], word, pending[1], start, end))
+            pending = None
     if pending is not None or len(stack) != 1:
         raise ValueError("file ends too early")
     return root
@@ -498,6 +513,15 @@ def restore_backup(backup: Path, loginusers: Path, auto_login) -> None:
 
 
 # -- lists and settings per account ------------------------------------------------------
+def inside(base: Path, *names: str) -> Path:
+    """``base/names`` as an absolute path that provably stays inside ``base``."""
+    top = os.path.abspath(str(base))
+    full = os.path.abspath(os.path.join(top, *names))
+    if not full.startswith(top.rstrip(os.sep) + os.sep):
+        raise ValueError("path outside its folder")
+    return Path(full)
+
+
 class ProfileStore:
     """``<data folder>/accounts``: one folder per account plus ``index.json`` (whose lists are laid out now).
 
@@ -513,24 +537,39 @@ class ProfileStore:
     def folder(self, steam_id: str) -> Path:
         if not valid_steam_id(steam_id):
             raise ValueError("not a SteamID64")
-        return self.root / steam_id
+        return inside(self.root, steam_id)
+
+    def file(self, steam_id: str, name: str) -> Path:
+        self.folder(steam_id)
+        return inside(self.root, steam_id, name)
+
+    def busy(self) -> bool:
+        """A switch is under way (or was interrupted by a crash)."""
+        return os.path.isfile(inside(self.root, JOURNAL_FILE))
+
+    def _drop_journal(self) -> None:
+        inside(self.root, JOURNAL_FILE).unlink(missing_ok=True)
+
+    def _make_folder(self, steam_id: str) -> None:
+        self.folder(steam_id)
+        os.makedirs(inside(self.root, steam_id), exist_ok=True)
 
     def active(self) -> str:
-        data = safe_store.read_json(self.root / INDEX_FILE, default={}, expect=dict)
+        data = safe_store.read_json(inside(self.root, INDEX_FILE), default={}, expect=dict)
         value = str(data.get("active", ""))
         return value if valid_steam_id(value) else ""
 
     def set_active(self, steam_id: str) -> None:
         self.folder(steam_id)
-        safe_store.atomic_write_json(self.root / INDEX_FILE, {"active": steam_id}, keep_backup=False)
+        safe_store.atomic_write_json(inside(self.root, INDEX_FILE), {"active": steam_id}, keep_backup=False)
 
     def known(self, steam_id: str) -> bool:
-        return valid_steam_id(steam_id) and (self.folder(steam_id) / "settings.json").is_file()
+        return valid_steam_id(steam_id) and self.file(steam_id, "settings.json").is_file()
 
     def last_modes(self, steam_id: str) -> list[str]:
         if not self.known(steam_id):
             return []
-        data = safe_store.read_json(self.folder(steam_id) / "settings.json", default={}, expect=dict)
+        data = safe_store.read_json(self.file(steam_id, "settings.json"), default={}, expect=dict)
         modes = data.get("modes")
         return [str(m) for m in modes] if isinstance(modes, list) else []
 
@@ -554,27 +593,27 @@ class ProfileStore:
         parts = [p for p in PARTS if p in set(parts)]
         self.folder(new)
         journal = {"old": old, "new": new, "parts": parts, "stored": False}
-        self.root.mkdir(parents=True, exist_ok=True)
-        safe_store.atomic_write_json(self.root / JOURNAL_FILE, journal, keep_backup=False)
+        os.makedirs(inside(self.data, ACCOUNTS_DIR), exist_ok=True)
+        safe_store.atomic_write_json(inside(self.root, JOURNAL_FILE), journal, keep_backup=False)
         try:
             self._store(old, parts, list(modes))
         except (OSError, ValueError):
-            (self.root / JOURNAL_FILE).unlink(missing_ok=True)      # nothing in use was changed yet
+            self._drop_journal()      # nothing in use was changed yet
             raise
         journal["stored"] = True
-        safe_store.atomic_write_json(self.root / JOURNAL_FILE, journal, keep_backup=False)
+        safe_store.atomic_write_json(inside(self.root, JOURNAL_FILE), journal, keep_backup=False)
         try:
             self._finish(journal)
         except (OSError, ValueError):
             # Lay the old account out again from the copies just made. Should that fail as
             # well, the note stays and :meth:`recover` does it on the next start.
             journal["old"], journal["new"] = new, old
-            safe_store.atomic_write_json(self.root / JOURNAL_FILE, journal, keep_backup=False)
+            safe_store.atomic_write_json(inside(self.root, JOURNAL_FILE), journal, keep_backup=False)
             self._finish(journal)
             raise
 
     def _set_steam_id(self, steam_id: str) -> None:
-        path = self.data / "config.json"
+        path = inside(self.data, "config.json")
         with safe_store.FileLock(path):
             config = self._config()
             if config.get("steam_id") != steam_id:
@@ -583,47 +622,44 @@ class ProfileStore:
 
     def recover(self) -> bool:
         """Finish a switch that a crash interrupted. ``True`` when something was done."""
-        path = self.root / JOURNAL_FILE
-        if not path.is_file():
+        if not self.busy():
             return False
-        journal = safe_store.read_json(path, default={}, expect=dict)
+        journal = safe_store.read_json(inside(self.root, JOURNAL_FILE), default={}, expect=dict)
         if journal.get("stored") is not True or not valid_steam_id(str(journal.get("new", ""))):
-            path.unlink(missing_ok=True)
+            self._drop_journal()
             return False
         self._finish(journal)
         return True
 
     def _config(self) -> dict:
-        return safe_store.read_json(self.data / "config.json", default={}, expect=dict)
+        return safe_store.read_json(inside(self.data, "config.json"), default={}, expect=dict)
 
     def _store(self, old: str, parts: list[str], modes: list[str]) -> None:
-        folder = self.folder(old)
-        folder.mkdir(parents=True, exist_ok=True)
+        self._make_folder(old)
         for name in self._files(parts):
-            data = safe_store.read_json(self.data / name, default=EMPTY[name], expect=type(EMPTY[name]))
-            safe_store.atomic_write_json(folder / name, data)
+            data = safe_store.read_json(inside(self.data, name), default=EMPTY[name], expect=type(EMPTY[name]))
+            safe_store.atomic_write_json(self.file(old, name), data)
         config = self._config()
-        safe_store.atomic_write_json(folder / "settings.json", {
+        safe_store.atomic_write_json(self.file(old, "settings.json"), {
             "modes": modes, "settings": {k: config[k] for k in self._keys(parts) if k in config}})
 
     def _finish(self, journal: dict) -> None:
         old, new = str(journal.get("old", "")), str(journal["new"])
         parts = [p for p in PARTS if p in (journal.get("parts") or ())]
         self._move_login_profile(old, new)
-        folder = self.folder(new)
-        folder.mkdir(parents=True, exist_ok=True)
+        self._make_folder(new)
         for name in self._files(parts):
-            source = folder / name
+            source = self.file(new, name)
             data = (safe_store.read_json(source, default=EMPTY[name], expect=type(EMPTY[name]))
                     if source.exists() else EMPTY[name])
-            target = self.data / name
+            target = inside(self.data, name)
             with safe_store.FileLock(target):
                 safe_store.atomic_write_json(target, data, keep_backup=False)
                 # the rolling backup still holds the other account's list
-                target.with_name(target.name + safe_store.BACKUP_SUFFIX).unlink(missing_ok=True)
-        saved = safe_store.read_json(folder / "settings.json", default={}, expect=dict)
+                inside(self.data, name + safe_store.BACKUP_SUFFIX).unlink(missing_ok=True)
+        saved = safe_store.read_json(self.file(new, "settings.json"), default={}, expect=dict)
         values = saved.get("settings") if isinstance(saved.get("settings"), dict) else {}
-        config_file = self.data / "config.json"
+        config_file = inside(self.data, "config.json")
         with safe_store.FileLock(config_file):
             config = self._config()
             for key in LOGIN_KEYS:
@@ -634,23 +670,22 @@ class ProfileStore:
             config["steam_id"] = new
             safe_store.atomic_write_json(config_file, config)
         self.set_active(new)
-        (self.root / JOURNAL_FILE).unlink(missing_ok=True)
+        self._drop_journal()
 
     def _move_login_profile(self, old: str, new: str) -> None:
         """The Mini-Browser's own Steam login belongs to one account as well."""
-        current, stored = self.data / LOGIN_PROFILE, self.folder(new) / LOGIN_PROFILE
-        marker = self.root / "login_profile.json"
+        current, stored = inside(self.data, LOGIN_PROFILE), self.file(new, LOGIN_PROFILE)
+        marker = inside(self.root, "login_profile.json")
         note = safe_store.read_json(marker, default={}, expect=dict)
         if note.get("owner") == new:
             return      # already moved before a crash
         if note.get("away_for") != new:
             if current.exists():
-                home = self.folder(old)
-                away = home / LOGIN_PROFILE
-                home.mkdir(parents=True, exist_ok=True)
+                self._make_folder(old)
+                away = self.file(old, LOGIN_PROFILE)
                 n = 2
                 while away.exists():        # never overwrite, never delete
-                    away, n = home / f"{LOGIN_PROFILE}_{n}", n + 1
+                    away, n = self.file(old, f"{LOGIN_PROFILE}_{n}"), n + 1
                 _rename(current, away)
             safe_store.atomic_write_json(marker, {"away_for": new}, keep_backup=False)
         if stored.exists() and not current.exists():
