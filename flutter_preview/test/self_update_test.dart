@@ -87,6 +87,13 @@ void main() {
     String program() => File(copy.exe!).readAsStringSync();
     int helper(List<String> args) => ElevatedUpdate.helperMain(args, copy: copy);
 
+    test('the helper only opens files of the temp and user folders', () {
+      final other = Directory.systemTemp.createTempSync('sia-other-');
+      addTearDown(() => other.deleteSync(recursive: true));
+      expect(() => ElevatedUpdate.downloadedZip(zip, roots: [other.path]), throwsA(isA<SelfUpdateError>()));
+      expect(ElevatedUpdate.downloadedZip(zip, roots: [other.path, File(zip).parent.path]), isNotEmpty);
+    });
+
     test('the helper swaps the files of its own folder', () {
       expect(helper([ElevatedUpdate.applyFlag, zip, sha, '3.9.4']), ElevatedUpdate.ok);
       expect(program(), 'new');
