@@ -387,7 +387,7 @@ def helper_main(argv: list[str], info: Optional[CopyInfo] = None) -> int:
     if len(argv) != 3 or info.kind != KIND_FOLDER or info.folder is None:
         return HELPER_BAD_CALL
     source, expected, version = Path(argv[0]), argv[1].strip().lower(), argv[2]
-    if not re.fullmatch(r"[0-9a-f]{64}", expected) or not re.fullmatch(r"\d+\.\d+\.\d+", version):
+    if not re.fullmatch(r"[0-9a-f]{64}", expected) or not re.fullmatch(r"\d{1,4}\.\d{1,4}\.\d{1,4}", version):
         return HELPER_BAD_CALL
     if sys.platform == "win32":  # load everything now: after the swap this .exe is no longer the running one
         import ctypes  # noqa: F401

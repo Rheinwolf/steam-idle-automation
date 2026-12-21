@@ -76,7 +76,7 @@ class ElevatedUpdate {
     if (args.length != 4 || me.kind != SelfUpdateCopy.kindFolder || folder == null) return badCall;
     final expected = args[2].trim().toLowerCase();
     final version = args[3];
-    if (!RegExp(r'^[0-9a-f]{64}$').hasMatch(expected) || !RegExp(r'^\d+\.\d+\.\d+$').hasMatch(version)) return badCall;
+    if (!RegExp(r'^[0-9a-f]{64}$').hasMatch(expected) || !RegExp(r'^\d{1,4}\.\d{1,4}\.\d{1,4}$').hasMatch(version)) return badCall;
     final staged = File('$folder${Platform.pathSeparator}$stageZipName');
     try {
       SelfUpdate.sweepLeftovers(folder); // the normal program may not delete here
