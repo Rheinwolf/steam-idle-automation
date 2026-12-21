@@ -218,6 +218,27 @@ def _win_monitors() -> list[Monitor]:  # pragma: no cover - Windows only
     return result
 
 
+def on_other_monitor(root: Any, rect: tuple[int, int, int, int]) -> bool:
+    """Windows: is the window of ``root`` on another monitor than most of ``rect``?"""
+    if sys.platform != "win32":
+        return False
+    try:  # pragma: no cover - Windows only
+        import ctypes
+        from ctypes import wintypes
+
+        user32 = ctypes.windll.user32
+        user32.MonitorFromWindow.argtypes = [wintypes.HWND, wintypes.DWORD]
+        user32.MonitorFromWindow.restype = wintypes.HMONITOR
+        user32.MonitorFromRect.argtypes = [ctypes.POINTER(wintypes.RECT), wintypes.DWORD]
+        user32.MonitorFromRect.restype = wintypes.HMONITOR
+        x, y, w, h = rect
+        want = user32.MonitorFromRect(ctypes.byref(wintypes.RECT(x, y, x + w, y + h)), 2)
+        have = user32.MonitorFromWindow(int(root.wm_frame(), 16), 2)
+        return bool(want and have and want != have)
+    except Exception:  # noqa: BLE001 - only a check, the window stays usable
+        return False
+
+
 # -- file --------------------------------------------------------------------
 def load(path: Path) -> Optional[WindowState]:
     try:

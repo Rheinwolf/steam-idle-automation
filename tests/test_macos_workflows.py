@@ -76,10 +76,10 @@ class MacWorkflowTest(unittest.TestCase):
     def test_later_boxes_become_links_when_the_file_is_there(self) -> None:
         body = release_notes.downloads("1.5.1", "o/r")
         for name in release_notes.LATER:
-            self.assertNotIn(f"-{name})", body)
+            self.assertNotIn(f"-{name}\"", body)
         self.assertEqual(body.count("(later)"), 3)
         some = release_notes.add_links(body, "1.5.1", "o/r", names("1.5.1", "iOS-unsigned.ipa"))
-        self.assertIn("/v1.5.1/SteamIdleAutomation-v1.5.1-iOS-unsigned.ipa)", some)
+        self.assertIn("/v1.5.1/SteamIdleAutomation-v1.5.1-iOS-unsigned.ipa\">", some)
         self.assertEqual(some.count("(later)"), 2)
         full = release_notes.add_links(some, "1.5.1", "o/r", names("1.5.1", *release_notes.LATER))
         self.assertNotIn("later)", full)

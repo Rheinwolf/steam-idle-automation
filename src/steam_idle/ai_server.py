@@ -21,6 +21,8 @@ import socket
 import sys
 import threading
 import time
+import urllib.error
+import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Any, Callable, Optional
 
@@ -63,16 +65,38 @@ def origin_allowed(origin: str) -> bool:
     return bool(m) and m.group(2) in LOCAL_HOSTS
 
 
+SELF_TEST = "self-test"
+
+
+def self_test(port: int, key: str, timeout: float = 5.0) -> tuple[bool, str]:
+    """Knocks at the own door like an AI app would. (ok, number of tools or the reason)."""
+    body = json.dumps({"jsonrpc": "2.0", "id": 1, "method": "tools/list"}).encode()
+    req = urllib.request.Request(endpoint_url(port), data=body, method="POST", headers={
+        "Content-Type": "application/json", "Authorization": f"Bearer {key}", "X-Sia-Client": SELF_TEST})
+    try:
+        opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+        with opener.open(req, timeout=timeout) as res:
+            return True, str(len(json.loads(res.read().decode("utf-8"))["result"]["tools"]))
+    except urllib.error.HTTPError as err:
+        return False, f"HTTP {err.code}"
+    except (OSError, ValueError, KeyError) as exc:
+        return False, exc.__class__.__name__
+
+
 class AiServer:
     """Background HTTP server for MCP. ``bridge`` methods run on the UI thread (``UiThreadBridge``)."""
 
     def __init__(self, bridge: Any, *, version: str, control_allowed: Callable[[], bool],
-                 max_failures: int = 10, lockout_seconds: float = 60.0) -> None:
+                 max_failures: int = 10, lockout_seconds: float = 60.0,
+                 blocked: Callable[[], Any] = lambda: (),
+                 max_page: Callable[[], int] = lambda: mcp_core.MAX_PAGE,
+                 language: Callable[[], str] = lambda: "en") -> None:
         self.bridge = bridge
         self.version = version
         self.feed = remote_server.EventFeed()
         self.core = mcp_core.McpCore(bridge, version=version, control_allowed=control_allowed,
-                                     events=self.feed.since)
+                                     events=self.feed.since, blocked=blocked, max_page=max_page,
+                                     language=language)
         self.key = ""
         self.max_failures = max_failures
         self.lockout_seconds = lockout_seconds
@@ -83,6 +107,8 @@ class AiServer:
         self._watch_stop = threading.Event()
         self.last_client = ""     # "Claude Desktop 1.2" – shown in the settings
         self.last_seen = 0.0
+        self.last_bridge = ""     # "claude-plugin/1.0.0" when the Claude plugin/extension was here
+        self.bridge_seen = 0.0
 
     @property
     def running(self) -> bool:
@@ -224,12 +250,16 @@ def _make_handler(server: AiServer) -> type[BaseHTTPRequestHandler]:
                     self._json(400, {"jsonrpc": "2.0", "id": None,
                                      "error": {"code": -32700, "message": "parse error"}})
                     return
-                _remember_client(server, payload)
+                wrong = mcp_core.header_problem(payload, self.headers.get)
+                if wrong is not None:
+                    self._json(400, wrong)
+                    return
+                _remember_client(server, payload, self.headers.get("X-Sia-Client", ""))
                 answer = server.core.handle_payload(payload)
                 if answer is None:
                     self._send(202)
                 else:
-                    self._json(200, answer)
+                    self._json(mcp_core.http_status(payload, answer), answer)
             except Exception:  # noqa: BLE001 - never kill the thread, never leak details
                 try:
                     self._json(500, {"error": "internal error"})
@@ -239,10 +269,22 @@ def _make_handler(server: AiServer) -> type[BaseHTTPRequestHandler]:
     return Handler
 
 
-def _remember_client(server: AiServer, payload: Any) -> None:
+def _remember_client(server: AiServer, payload: Any, bridge: str = "") -> None:
+    if bridge == SELF_TEST:
+        return  # the program asking itself is no AI app
     server.last_seen = time.time()
-    if isinstance(payload, dict) and payload.get("method") == "initialize":
-        info = (payload.get("params") or {}).get("clientInfo") or {}
+    if re.fullmatch(r"claude-plugin/[0-9.]{1,20}", bridge):
+        server.last_bridge = bridge
+        server.bridge_seen = server.last_seen
+    params = payload.get("params") if isinstance(payload, dict) else None
+    if not isinstance(params, dict):
+        return
+    info = None
+    if payload.get("method") == "initialize":
+        info = params.get("clientInfo")
+    elif mcp_core.modern_version(payload) is not None:  # 2026-07-28: every request says who it is
+        info = params["_meta"].get(mcp_core.META_CLIENT)
+    if isinstance(info, dict):
         name = str(info.get("title") or info.get("name") or "")[:60]
         ver = str(info.get("version") or "")[:20]
         server.last_client = (name + (" " + ver if ver else "")).strip()

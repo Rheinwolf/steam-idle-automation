@@ -152,6 +152,9 @@ jobs:
       - name: Fetch the pinned SQLite amalgamation (v1.3.3, compiled into the Flutter app)
         shell: bash
         run: python3 packaging/sqlite_latest.py --fetch || python packaging/sqlite_latest.py --fetch
+      - name: Claude extension with this version (v1.5.6, bundled in the app)
+        shell: bash
+        run: "[ ! -f packaging/gen_mcp_files.py ] || python3 packaging/gen_mcp_files.py"
       - name: Build the Flutter app (macOS ARM64), its Portable ZIP and the macOS Setup
         run: |
           v="$VERSION"

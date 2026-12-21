@@ -16,7 +16,7 @@ void main() {
       expect(entry.value.length, entry.key);
       final all = [for (final col in entry.value) ...col];
       expect(all.toSet().length, all.length, reason: 'duplicate card in ${entry.key} columns');
-      expect(all.toSet(), {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11}, reason: '${entry.key} columns');
+      expect(all.toSet(), {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12}, reason: '${entry.key} columns');
     }
   });
 }

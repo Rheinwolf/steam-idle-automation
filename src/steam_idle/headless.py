@@ -772,7 +772,11 @@ class Engine:
                 self._store(ai_key=ai_server.generate_key())
                 self._sync_secrets()
             ai = ai_server.AiServer(bridge, version=__version__,
-                                    control_allowed=lambda: bool(self.settings.ai_enabled and self.settings.ai_control))
+                                    control_allowed=lambda: bool(self.settings.ai_enabled and self.settings.ai_control),
+                                    blocked=lambda: self.settings.ai_blocked_tools,
+                                    max_page=lambda: self.settings.ai_max_page,
+                                    language=lambda: self.t.language)
+            ai.max_failures, ai.lockout_seconds = int(s.ai_lock_tries), float(s.ai_lock_seconds)
             try:
                 ai.start(int(s.ai_port), s.ai_key)
                 self._ai = ai
