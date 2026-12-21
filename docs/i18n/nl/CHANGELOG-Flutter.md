@@ -4,6 +4,10 @@
 
 Beide programma's delen één versienummer en verschijnen in dezelfde release. Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [3.7.0] – 2026-12-21
+
+Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
+
 ## [3.6.9] – 2026-12-20
 
 ### Toegevoegd – Draait op Linux en macOS

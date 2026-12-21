@@ -9,6 +9,14 @@ Steam Idle Automation 由兩個獨立程式組成，每個程式都有自己的�
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.7.0] – 2026-12-21
+
+### 修正 – Steam 登入在更新和重新啟動後依然保留
+- **登入會自動回來：**程式啟動時若沒有 Steam Cookie，但迷你瀏覽器仍保持 Steam 登入（「記住我」），就會在背景悄悄從中讀取 Cookie。更新或重新啟動不再把你送回 Steam 登入頁面。
+- **關閉登入視窗不再卡住按鈕：**登入途中關閉迷你瀏覽器會讓背景工作當掉，按鈕一直停在*取消登入*。現在這只會算作取消。
+- **說明更清楚：**核取方塊現在叫*記住 Steam 登入*。在 Windows 上 Cookie 加密存放在認證管理員中，絕不寫入 `config.json`——舊文字還寫著 config.json。
+- **記錄：**AI 金鑰和 IsThereAnyDeal 金鑰不再以明文出現在 `steam_idle.log` 的設定行中。
+
 ## [3.6.9] – 2026-12-20
 
 ### 新增 – 每個系統一個安裝程式：Linux 和 macOS 也有了

@@ -4,6 +4,10 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [3.7.0] – 2026-12-21
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+
 ## [3.6.9] – 2026-12-20
 
 ### Eklendi – Linux ve macOS'ta çalışır

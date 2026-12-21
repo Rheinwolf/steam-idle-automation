@@ -238,5 +238,52 @@ class SteamLoginTests(unittest.TestCase):
             self.assertEqual(res_closed.reason, "window_closed")
 
 
+    def test_cdp_command_returns_none_when_browser_is_gone(self) -> None:
+        """v3.7.0: a closed Mini-Browser (connection refused / timeout) must not raise."""
+        from steam_idle import steam_login
+        # A port nobody listens on -> connection refused.
+        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+            s.bind(("127.0.0.1", 0))
+            port = s.getsockname()[1]
+        url = f"ws://127.0.0.1:{port}/devtools/browser/x"
+        self.assertIsNone(steam_login._cdp_fetch_cookies(url, timeout=0.5))
+        steam_login._cdp_browser_close(url)  # must not raise either
+        with mock.patch("steam_idle.steam_login.socket.create_connection", side_effect=TimeoutError("timed out")):
+            self.assertIsNone(steam_login._cdp_command(url, "Browser.close", timeout=0.2))
+
+    def test_capture_closed_window_mid_login_is_a_clean_cancel(self) -> None:
+        """The real crash of 21.12.: window closed while the app polled cookies."""
+        with tempfile.TemporaryDirectory() as tmp:
+            prof = Path(tmp) / "steam_login_profile"
+            fake_exe = Path(tmp) / "msedge.exe"
+            fake_exe.write_text("x")
+
+            class Proc:
+                pid = 1
+                returncode = None
+
+                def poll(self):
+                    return None
+
+                def terminate(self):
+                    pass
+
+                def wait(self, timeout=None):
+                    return 0
+
+                def kill(self):
+                    pass
+
+            with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+                s.bind(("127.0.0.1", 0))
+                port = s.getsockname()[1]
+            with mock.patch("steam_idle.steam_login.subprocess.Popen", return_value=Proc()), \
+                 mock.patch("steam_idle.steam_login._cdp_websocket_url",
+                            return_value=f"ws://127.0.0.1:{port}/devtools/browser/x"):
+                res = capture_steam_login(prof, headless=False, timeout_seconds=10.0, browser_path=fake_exe)
+            self.assertFalse(res.ok)
+            self.assertTrue(res.cancelled)
+
+
 if __name__ == "__main__":
     unittest.main()

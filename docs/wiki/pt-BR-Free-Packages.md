@@ -9,6 +9,7 @@ Para resgatar é preciso login na loja Steam (cookies `sessionid` + `steamLoginS
 1. Aba 🎁 → **🌐 Login Steam**. Abre uma pequena janela de navegador (Edge/Chrome/Brave).
 2. Faça login normalmente (com Steam Guard). A janela fecha sozinha.
 3. No Windows os cookies ficam no **Gerenciador de Credenciais do Windows** (item `SteamIdleAutomation/FreePackagesCookies`), não em texto puro. *Lembrar de mim* os renova a cada 24 horas em segundo plano.
+4. **Desde a 3.7.0** o login também sobrevive a atualizações e reinícios: se o programa iniciar sem cookies, ele os lê em segundo plano do mininavegador (que mantém seu próprio login da Steam). Fechar a janela conta como *cancelado*.
 
 ## Busca e filtros
 

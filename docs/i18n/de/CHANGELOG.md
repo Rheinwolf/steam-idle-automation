@@ -9,6 +9,14 @@ Steam Idle Automation besteht aus zwei eigenständigen Programmen. Jedes hat sei
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.7.0] – 2026-12-21
+
+### Behoben – Die Steam-Anmeldung übersteht Updates und Neustarts
+- **Die Anmeldung kommt von selbst zurück:** Startet das Programm ohne Steam-Cookies, der Mini-Browser ist aber noch bei Steam angemeldet („Angemeldet bleiben“), werden die Cookies still im Hintergrund daraus gelesen. Ein Update oder Neustart schickt dich nicht mehr zurück auf die Steam-Anmeldeseite.
+- **Login-Fenster schließen klemmt den Knopf nicht mehr:** Wer den Mini-Browser mitten in der Anmeldung schloss, brachte die Hintergrundaufgabe zum Absturz, und der Knopf blieb auf *Login abbrechen* stehen. Jetzt zählt das einfach als abgebrochen.
+- **Klarere Beschriftung:** Das Häkchen heißt jetzt *Steam-Anmeldung merken*. Unter Windows liegen die Cookies verschlüsselt in der Anmeldeinformationsverwaltung und nie in `config.json` – der alte Text nannte noch config.json.
+- **Protokoll:** Der KI-Schlüssel und der IsThereAnyDeal-Schlüssel stehen nicht mehr im Klartext in der Einstellungszeile von `steam_idle.log`.
+
 ## [3.6.9] – 2026-12-20
 
 ### Neu – Ein Setup pro System: jetzt auch Linux und macOS

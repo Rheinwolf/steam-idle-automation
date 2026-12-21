@@ -212,7 +212,13 @@ def _cdp_command(ws_url: str, method: str, params: Optional[dict] = None,
     if parsed.query:
         path += "?" + parsed.query
 
-    sock = socket.create_connection((host, port), timeout=timeout)
+    try:
+        # v3.7.0: connecting can fail too (window closed by the user -> "connection refused",
+        # dying browser -> timeout). Both count as "unreachable" like every other socket error,
+        # otherwise the exception escaped and left the login button stuck on "Cancel login".
+        sock = socket.create_connection((host, port), timeout=timeout)
+    except OSError:
+        return None
     sock.settimeout(timeout)
     try:
         key = base64.b64encode(os.urandom(16)).decode("ascii")

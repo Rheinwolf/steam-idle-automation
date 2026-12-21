@@ -230,6 +230,7 @@ Program mówi **MCP** (Model Context Protocol) – otwartym standardem, który r
 | 3.6.7 | Jeden animowany instalator Windows dla obu programów (x64/ARM64), pojedyncze pliki w jednym ZIP | ✅ |
 | 3.6.8 | Aktualizacja w kilka sekund bez instalatora: pobieranie w tle, jedno kliknięcie, gry działają dalej | ✅ |
 | 3.6.9 | Program Flutter na Linuksie i macOS, osobny Setup dla Linuksa (.run) i macOS (.dmg) | ✅ |
+| 3.7.0 | Logowanie do Steam przetrwa aktualizacje, zamknięcie okna nie blokuje już przycisku | ✅ |
 
 ## Społeczność
 

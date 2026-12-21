@@ -9,6 +9,7 @@ Steam 經常免費贈送遊戲、DLC 和工具（「免費許可」）。程式�
 1. 選項卡 🎁 → **🌐 Steam 登入**。會開啟一個小瀏覽器視窗（Edge/Chrome/Brave）。
 2. 像平常一樣登入（包括 Steam 令牌）。視窗會自動關閉。
 3. 在 Windows 上，Cookie 儲存在 **Windows 憑據管理器**中（條目 `SteamIdleAutomation/FreePackagesCookies`），而不是明文。*記住我* 會每 24 小時在後臺續期。
+4. **自 3.7.0 起**登入在更新和重新啟動後也會保留：程式在沒有 Cookie 的情況下啟動時，會在背景從迷你瀏覽器讀取（它保存著自己的 Steam 登入）。關閉登入視窗算作*取消*。
 
 ## 搜尋與篩選
 

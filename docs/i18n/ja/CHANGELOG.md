@@ -9,6 +9,14 @@ Steam Idle Automation は2つの独立したプログラムで構成され、そ
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.7.0] – 2026-12-21
+
+### 修正 – Steam のログインが更新や再起動の後も残ります
+- **ログインが自動で戻ります:** Steam の Cookie なしで起動しても、ミニブラウザーがまだ Steam にログインしている（「ログイン状態を保持」）場合は、バックグラウンドで静かにそこから Cookie を読み取ります。更新や再起動で Steam のログインページに戻されることはもうありません。
+- **ログイン画面を閉じてもボタンが固まりません:** ログイン途中でミニブラウザーを閉じるとバックグラウンド処理が落ち、ボタンが *ログインをキャンセル* のまま残っていました。今は単にキャンセル扱いになります。
+- **わかりやすい表記:** チェックボックス名は *Steam のログインを記憶* になりました。Windows では Cookie は資格情報マネージャーに暗号化して保存され、`config.json` には書かれません（旧表記はまだ config.json と書いていました）。
+- **ログ:** AI キーと IsThereAnyDeal キーが `steam_idle.log` の設定行に平文で出なくなりました。
+
 ## [3.6.9] – 2026-12-20
 
 ### 追加 – システムごとに 1 つの Setup：Linux と macOS も

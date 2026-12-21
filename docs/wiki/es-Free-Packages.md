@@ -9,6 +9,7 @@ Para reclamar hace falta sesión en la tienda de Steam (cookies `sessionid` + `s
 1. Pestaña 🎁 → **🌐 Iniciar sesión en Steam**. Se abre una pequeña ventana de navegador (Edge/Chrome/Brave).
 2. Inicia sesión como siempre (Steam Guard incluido). La ventana se cierra sola.
 3. En Windows, las cookies se guardan en el **Administrador de credenciales de Windows** (entrada `SteamIdleAutomation/FreePackagesCookies`), no en texto plano. *Recordarme* las renueva cada 24 horas en segundo plano.
+4. **Desde 3.7.0** la sesión también sobrevive a actualizaciones y reinicios: si el programa arranca sin cookies, las lee en segundo plano del mininavegador (que conserva su propia sesión de Steam). Cerrar la ventana cuenta como *cancelado*.
 
 ## Búsqueda y filtros
 
