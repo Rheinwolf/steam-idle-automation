@@ -22,7 +22,8 @@ from .. import __version__
 from ..config import Settings, save_settings
 from ..library import Game
 from . import designs, scrolling
-from .common import IntBox, apply_scrolling, clamp, guard_wheel, plain
+from .common import IntBox, apply_scrolling, clamp, guard_wheel, plain, tell
+from .free_page import FreePage
 from .glow import GlowOverlay
 from .live import Live
 from .log_page import LogPage
@@ -290,13 +291,19 @@ class MainWindow(FluentWindow):
         self._changed: set[str] = set()
         self.live = Live(settings, self)
         self.steam_login = SteamLogin(self)
+        self.last_wishlist = None    # answer of the last check, for the wishlist window
+        self.live.wishlist.connect(self._wishlist_checked)
+        self.live.free_notice.connect(lambda text, error: tell(self, text, error=error))
+        self.live.free_login.connect(self._login_renewed)
 
         self.overview = OverviewPage(self)
+        self.free = FreePage(self)
         self.stats = StatsPage(self)
         self.log = LogPage(self)
         self.look = LookSettingsPage(self)
         self.settings_page = SettingsPage(self, self.look)
         self.addSubInterface(self.overview, FIF.HOME, plain(tr("tab_dashboard")))
+        self.addSubInterface(self.free, FIF.TAG, plain(tr("view_free")))
         self.addSubInterface(self.stats, FIF.PIE_SINGLE, plain(tr("tab_stats")))
         self.addSubInterface(self.log, FIF.DOCUMENT, plain(tr("tab_log")))
         self.addSubInterface(self.settings_page, FIF.SETTING, plain(tr("tab_settings")), NavigationItemPosition.BOTTOM)
@@ -316,6 +323,21 @@ class MainWindow(FluentWindow):
         self.overview.refresh()
         self.overview.load()
         QTimer.singleShot(3000, self.steam_login.restore)
+
+    def _login_renewed(self, sessionid: str, secure: str) -> None:
+        self.set_option("free_sessionid", sessionid)
+        self.set_option("free_steam_login_secure", secure)
+
+    def _wishlist_checked(self, res) -> None:
+        if not res.error:
+            self.last_wishlist = res
+        for deal in res.deals[:3]:
+            tell(self, self.t("wish_deal", name=deal.display_name, pct=deal.discount_pct, price=deal.price_text,
+                              was=deal.original_text or "–"), title=self.t("wish_title"))
+
+    def open_settings(self, group: str) -> None:
+        self.switchTo(self.settings_page)
+        self.settings_page.open(group)
 
     def games(self) -> list[Game]:
         engine = self.live.engine
@@ -361,8 +383,8 @@ class MainWindow(FluentWindow):
         if where in ("window", "all"):
             rounded = sys.platform in ("win32", "darwin") and not (self.isMaximized() or self.isFullScreen())
             out.append((self.rect(), 8.0 if rounded else 0.0, True))
-        page = self.overview
-        if page.isVisible():
+        page = self.stackedWidget.currentWidget()
+        if page in (self.overview, self.free) and page.isVisible():
             widgets = []
             if where in ("cards", "all"):
                 widgets += [(c, 3.0) for c in page.cards]
@@ -373,7 +395,8 @@ class MainWindow(FluentWindow):
 
     def _scrolling(self) -> bool:
         return any(d.verticalSmoothScroll.fixedStepScrollEngine.stepsLeftQueue
-                   for d in (self.overview.table.scrollDelagate, self.stats.scrollDelagate, *self.settings_page.delegates()))
+                   for d in (self.overview.table.scrollDelagate, self.free.table.scrollDelagate,
+                             self.free.panel.scrollDelagate, self.stats.scrollDelagate, *self.settings_page.delegates()))
 
     def set_option(self, attr: str, value) -> None:
         setattr(self.settings, attr, value)
@@ -395,6 +418,7 @@ class MainWindow(FluentWindow):
         if attr in ("qt_font_scale", "qt_row_height", "qt_alt_rows", "qt_smooth_scroll", "qt_scroll_ms", "qt_scroll_fps",
                     "qt_scroll_accel", "qt_scroll_snap", "qt_scroll_rows"):
             self.overview.apply_look()
+            self.free.apply_look()
             self.stats.apply_look()
             apply_scrolling(self.settings, self.look.scrollDelagate, self.look)
             self.settings_page.apply_look()

@@ -20,6 +20,7 @@ from PySide6.QtCore import QObject, Signal
 from .. import card_farming, config as cfg, other_device, price_target, remote_server, steam_state
 from ..config import Settings
 from ..debug_log import get_logger
+from ..engine_extras import ExtrasMixin
 from ..eta import load_eta_stats
 from ..free_engine import FreeEngine
 from ..freepackages import FreeItem
@@ -71,7 +72,7 @@ class Snapshot:
     cost: float = 0.0         # seconds it took: huge libraries are counted less often
 
 
-class QtEngine(Engine):
+class QtEngine(ExtrasMixin, Engine):
     def __init__(self, settings: Settings, emit: Callable[[str, Any], None]) -> None:
         super().__init__(Options(modes=(), wait_minutes=0, check_seconds=settings.server_check_seconds,
                                  status_minutes=0), echo=lambda _line: None)
@@ -92,6 +93,7 @@ class QtEngine(Engine):
             claimed=lambda item: self.post(lambda: self._free_claimed(item)),
             new_login=lambda *login: self._emit("free_login", login), eta_stats=lambda: self.eta_stats,
             catalog_source=lambda: self.catalog)
+        self._extras_init()
 
     # The window has already opened the log file, so this is Engine.run() without that part.
     def run(self) -> int:
@@ -128,6 +130,8 @@ class QtEngine(Engine):
 
     def _tick(self, now: float) -> None:
         super()._tick(now)
+        self._reap_cards()
+        self._extras_tick(now)
         self.free.tick(now)
         if self.runners or self.free.claiming:     # the daily rhythm behind "done by …"
             if self._active_since is not None:
@@ -192,6 +196,10 @@ class QtEngine(Engine):
             return {"ok": True, "message": self.t("remote_msg_free_stopped")}
         return super().remote_action(action, body)
 
+    def _check_schedule(self, now: float) -> None:
+        super()._check_schedule(now)
+        self._extras_schedule()
+
     def _check_steam(self, now: float) -> None:
         """Asking Steam starts a small helper process: only do it when a run needs the answer."""
         if self._want or self.runners:
@@ -226,6 +234,7 @@ class QtEngine(Engine):
             return
         self._sync_secrets()
         self.free.options_changed(keys)
+        self._extras_options(keys)
         if any(k.startswith("schedule_") for k in keys):
             self._next_schedule = 0.0
         if any(k.startswith("refund_") for k in keys) and self.games:
@@ -431,6 +440,9 @@ class Live(QObject):
     free_status = Signal(object)      # free_engine.FreeStatus
     free_notice = Signal(str, bool)   # text, is it an error?
     free_login = Signal(str, str)     # renewed cookies: session id, login token
+    cards = Signal(object)            # engine_extras.CardStatus
+    wishlist = Signal(object)         # engine_extras.WishResult
+    tags = Signal(object)             # Steam's tag names have arrived
 
     def __init__(self, settings: Settings, parent: Optional[QObject] = None) -> None:
         super().__init__(parent)
@@ -445,7 +457,8 @@ class Live(QObject):
                  }[kind].emit(*data)
             else:
                 {"log": self.line, "loading": self.loading, "library": self.library, "failed": self.failed,
-                 "steam": self.steam, "free_view": self.free_view, "free_status": self.free_status}[kind].emit(data)
+                 "steam": self.steam, "cards": self.cards, "wishlist": self.wishlist, "tags": self.tags,
+                 "free_view": self.free_view, "free_status": self.free_status}[kind].emit(data)
         except RuntimeError:   # the window is already gone
             pass
 

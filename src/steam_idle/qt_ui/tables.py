@@ -152,6 +152,7 @@ class ColumnSearch(QWidget):
         header, table = self.table.horizontalHeader(), self.table
         shift = header.mapTo(table, QPoint(0, 0)).x() + table.x() - self.x()
         for col, box in zip(self.columns, self.boxes):
+            box.setVisible(not header.isSectionHidden(col))
             box.setGeometry(shift + header.sectionViewportPosition(col) + 2, 2, max(20, header.sectionSize(col) - 4), 28)
 
     def resizeEvent(self, e) -> None:  # noqa: N802
@@ -170,6 +171,7 @@ class Column:
     key: Optional[Callable[[Any], Any]] = None          # what to sort by, otherwise the text
     right: bool = False
     color: Optional[Callable[[Any], str]] = None
+    number: bool = False                                # shows the place in the list
 
 
 class ListModel(QAbstractTableModel):
@@ -241,6 +243,9 @@ class ListModel(QAbstractTableModel):
         if not index.isValid():
             return None
         row, col = self._rows[index.row()], self.columns[index.column()]
+        if col.number and role in (CELL_ROLE, Qt.ItemDataRole.DisplayRole):
+            text = f"{index.row() + 1:,}"
+            return (text, True, "#8a8a8a", 0.0) if role == CELL_ROLE else text
         if role == CELL_ROLE:
             return col.text(row), col.right, col.color(row) if col.color else "", 0.0
         if role in (Qt.ItemDataRole.DisplayRole, Qt.ItemDataRole.ToolTipRole):
@@ -288,7 +293,8 @@ class ListTable(QWidget):
         lay.setSpacing(4)
         self.search: Optional[ColumnSearch] = None
         if search:
-            self.search = ColumnSearch(self, self.table, range(len(self.model.columns)), tr)
+            self.search = ColumnSearch(self, self.table, (i for i, c in enumerate(self.model.columns) if not c.number),
+                                       tr)
             self.search.changed.connect(self._searched)
             lay.addWidget(self.search)
         lay.addWidget(self.table, 1)
