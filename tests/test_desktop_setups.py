@@ -99,9 +99,11 @@ class MacSetupNamesTest(unittest.TestCase):
         self.assertIn("PRODUCT_BUNDLE_IDENTIFIER = io.github.rheinwolf.steamidle.flutter", cfg)
 
     def test_release_ships_desktop_setups(self):
-        wf = (ROOT / ".github/workflows/release.yml").read_text(encoding="utf-8")
-        for needle in ("macos_setup.py setup", "linux_setup.py setup", "-macOS-Setup.dmg",
-                       "-Linux-x86_64-Setup.run", "-Linux-arm64-Setup.run"):
+        wf = ((ROOT / ".github/workflows/release.yml").read_text(encoding="utf-8")
+              + (ROOT / ".github/workflows/mac-files.yml").read_text(encoding="utf-8")  # v3.9.4: Macs come later
+              + (ROOT / "packaging/release_notes.py").read_text(encoding="utf-8"))  # v3.9.4: the links
+        for needle in ("macos_setup.py setup", "linux_setup.py setup", "macOS-Setup.dmg",
+                       "Linux-x86_64-Setup.run", "Linux-arm64-Setup.run"):
             with self.subTest(needle=needle):
                 self.assertIn(needle, wf)
 

@@ -4,6 +4,11 @@
 
 两个程序共用一个版本号，并在同一个发布中提供。此处缺少的版本表示该程序在该版本中没有变化。
 
+## [3.9.4] – 2026-12-21
+
+没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
+- **Tests:** +37 (`tests/test_changelog_shared.py`, `tests/test_free_filter.py`, `tests/test_macos_workflows.py`, `tests/test_release_workflow.py`)
+
 ## [3.9.3] – 2026-12-21
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。

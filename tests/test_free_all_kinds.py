@@ -73,7 +73,7 @@ class FreeAllKindsTests(unittest.TestCase):
         cache = fp.FreePackageCache()
         fp.stream_all_kinds(self.flt, cache, stream_fn=self.fake_stream)
         before = {k: len(e.items) for k, e in cache.searches.items()}
-        self.assertEqual(fp.rewalk_free_searches(cache), 6)
+        self.assertEqual(fp.rewalk_free_searches(cache), len(fp.FREE_KIND_FLAGS))
         self.assertEqual({k: len(e.items) for k, e in cache.searches.items()}, before)
         self.assertTrue(all(not e.complete and e.next_offset == 0 for e in cache.searches.values()))
 

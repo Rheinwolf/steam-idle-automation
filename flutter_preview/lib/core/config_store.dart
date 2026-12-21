@@ -5,6 +5,7 @@ import 'dart:io';
 import 'collections_tidy.dart';
 import 'credential_store.dart';
 import 'debug_log.dart';
+import 'free_filter.dart';
 import 'price_target.dart';
 import 'safe_store.dart';
 import 'master_key.dart';
@@ -116,6 +117,7 @@ class AppConfig {
     this.saveEditor = const {},
     this.saveTab = const {},
     this.storeSearch = const {},
+    this.freeFilter = const {},
     this.collectionsRules = const ['tag', 'playtime'],
     this.collectionsPrefix = 'SIA · ',
     this.wishlistCheckHours = 0,
@@ -349,6 +351,8 @@ class AppConfig {
 
   /// v3.9.2: the `store_search_*` keys as stored (read through `SsOptions.fromConfig`).
   final Map<String, dynamic> storeSearch;
+  /// v3.9.4: fine filter, playtests and pause of Free Packages (see free_filter.dart).
+  final Map<String, dynamic> freeFilter;
 
   /// D: rules and name prefix for the optional app-made Steam collections.
   final List<String> collectionsRules;
@@ -759,6 +763,7 @@ class ConfigStore {
               for (final MapEntry(:key, :value) in raw.entries)
                 if (key.startsWith('store_search_')) key: value
             },
+            freeFilter: ffNormalize(raw),
             collectionsRules: raw.containsKey('collections_rules')
                 ? CollectionsTidy.normalizeRules(raw['collections_rules'])
                 : const ['tag', 'playtime'],

@@ -72,6 +72,11 @@
 | `free_window_limit` / `free_window_minutes` / `free_cooldown_minutes` | 30 / 90 / 91 | лимит активаций Steam |
 | `free_max_item_rejections` | 3 | автопропуск после N отказов, 0 = никогда |
 | `free_request_delay` | 1.5 | секунд между запросами |
+| `free_include_playtests` / `free_playtest_request` | выкл / выкл | плейтесты как тип; запрашивать доступ к закрытым |
+| `free_min_rating` / `free_min_reviews` / `free_keep_unrated` / `free_rating_from_base` | 0 / 0 / выкл / вкл | минимальная оценка в %, минимальное число обзоров, оставлять игры без обзоров, учитывать оценку основной игры |
+| `free_tags_include` / `free_tags_exclude` / `free_tags_mode` | – / – / any | ID меток Steam: нужные / ненужные; `any` (одна) или `all` (все) |
+| `free_languages` / `free_languages_mode` / `free_language_audio` / `free_keep_unknown` | – / any / выкл / вкл | номера языков Steam; `any` или `all`, только с полной озвучкой, оставлять игры без данных |
+| `free_pause_when_playing` / `free_pause_resume_minutes` | вкл / 0 | пауза получения, пока вы играете; дополнительные минуты после закрытия игры |
 | `free_watch_hours` / `free_watch_claim` | 0 / вкл | наблюдатель |
 | `pipeline_loop` | вкл | непрерывный цикл: следующие пакеты после ожидания (остальные шаги конвейера удалены в 3.4.8) |
 

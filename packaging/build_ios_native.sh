@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Builds the native iPhone app (SwiftUI, Liquid Glass on iOS 26) as an UNSIGNED .ipa
-# for Sideloadly/AltStore (v3.8.5). Used by release.yml and ios-native.yml (pull requests).
+# for Sideloadly/AltStore (v3.8.5). Used by mac-files.yml (after a release).
 #   packaging/build_ios_native.sh <version> <out.ipa> [--test]
 # Needs macOS with Xcode 26 or newer (the iOS 26 SDK has the Liquid Glass API; the app
 # itself runs from iOS 17 and draws frosted glass there).

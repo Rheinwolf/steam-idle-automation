@@ -10,7 +10,7 @@
 | `tests/` | Python テスト（`unittest`）、C で書いた偽の Steam ライブラリ |
 | `packaging/` | PyInstaller/Inno Setup スクリプト、ビルド補助 |
 | `docs/` | `REMOTE_API.md`、`docs/i18n/<lang>/` の翻訳、**この Wiki は `docs/wiki/`** |
-| `.github/workflows/` | `tests.yml`、`release.yml`、`deploy.yml`、`wiki.yml` |
+| `.github/workflows/` | `tests.yml`、`mac-files.yml`、`retry-macs.yml`、`release.yml`、`deploy.yml`、`wiki.yml` |
 
 ## 実行とテスト
 
@@ -35,7 +35,7 @@ cd flutter_preview && flutter test
 
 ## リリース
 
-`main` への push ごとに 1 つのリリース `v<VERSION>` をビルド：両プログラムの Windows Setup/Portable + Combo Setup、macOS `.dmg`/Portable、Linux `.AppImage`/`.tar.gz`/`.deb`（x86_64 + arm64）、Android `.apk`、署名なし iOS `.ipa`、ソース ZIP、GHCR の Docker パッケージ。
+`main` への push ごとに 1 つのリリース `v<VERSION>` をビルド：両プログラムの Windows Setup/Portable + Combo Setup、macOS `.dmg`/Portable、Linux `.AppImage`/`.tar.gz`/`.deb`（x86_64 + arm64）、Android `.apk`、署名なし iOS `.ipa`、ソース ZIP、GHCR の Docker パッケージ。Mac と iPhone のファイルはリリース後に追加されます (`mac-files.yml`)。
 
 リリースは、ジョブ `verify`（Python と Flutter の全テストおよび `flutter analyze`）が成功した後にのみビルドされます。
 

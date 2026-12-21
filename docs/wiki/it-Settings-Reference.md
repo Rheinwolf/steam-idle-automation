@@ -72,6 +72,11 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `free_window_limit` / `free_window_minutes` / `free_cooldown_minutes` | 30 / 90 / 91 | limite di attivazioni di Steam |
 | `free_max_item_rejections` | 3 | salta dopo N rifiuti, 0 = mai |
 | `free_request_delay` | 1,5 | secondi tra le richieste |
+| `free_include_playtests` / `free_playtest_request` | no / no | playtest come tipo; chiedere l'accesso a quelli chiusi |
+| `free_min_rating` / `free_min_reviews` / `free_keep_unrated` / `free_rating_from_base` | 0 / 0 / no / sì | valutazione minima in %, numero minimo di recensioni, tenere i titoli senza recensioni, usare la valutazione del gioco base |
+| `free_tags_include` / `free_tags_exclude` / `free_tags_mode` | – / – / any | ID dei tag Steam desiderati / indesiderati; `any` (uno) o `all` (tutti) |
+| `free_languages` / `free_languages_mode` / `free_language_audio` / `free_keep_unknown` | – / any / no / sì | numeri di lingua Steam; `any` o `all`, solo con doppiaggio completo, tenere i titoli senza dati |
+| `free_pause_when_playing` / `free_pause_resume_minutes` | sì / 0 | pausa del riscatto mentre giochi; minuti extra dopo la chiusura del gioco |
 | `free_watch_hours` / `free_watch_claim` | 0 / sì | sentinella |
 | `pipeline_loop` | sì | ciclo continuo: pacchetti successivi dopo l’attesa (gli altri passi della pipeline sono stati rimossi nella 3.4.8) |
 

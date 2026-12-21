@@ -72,6 +72,11 @@
 | `free_window_limit` / `free_window_minutes` / `free_cooldown_minutes` | 30 / 90 / 91 | Steam 的啟用限制 |
 | `free_max_item_rejections` | 3 | 被拒 N 次後自動跳過，0 = 從不 |
 | `free_request_delay` | 1.5 | 請求之間的秒數 |
+| `free_include_playtests` / `free_playtest_request` | 關 / 關 | Playtest 作為類型；申請封閉 Playtest 的存取 |
+| `free_min_rating` / `free_min_reviews` / `free_keep_unrated` / `free_rating_from_base` | 0 / 0 / 關 / 開 | 最低評價（%）、最少評論數、保留沒有評論的項目、使用主程式遊戲的評價 |
+| `free_tags_include` / `free_tags_exclude` / `free_tags_mode` | – / – / any | 想要 / 不想要的 Steam 標籤 ID；`any`（任一）或 `all`（全部） |
+| `free_languages` / `free_languages_mode` / `free_language_audio` / `free_keep_unknown` | – / any / 關 / 開 | Steam 語言編號；`any` 或 `all`、僅完整語音、保留沒有資訊的項目 |
+| `free_pause_when_playing` / `free_pause_resume_minutes` | 開 / 0 | 你玩遊戲時暫停領取；關閉遊戲後額外等待的分鐘數 |
 | `free_watch_hours` / `free_watch_claim` | 0 / 開 | 監視器 |
 | `pipeline_loop` | 開 | 連續循環:冷卻後領取下一批(其餘流程步驟已在 3.4.8 中移除) |
 

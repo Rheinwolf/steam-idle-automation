@@ -72,6 +72,11 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `free_window_limit` / `free_window_minutes` / `free_cooldown_minutes` | 30 / 90 / 91 | Steams Aktivierungsgrenze |
 | `free_max_item_rejections` | 3 | nach N Ablehnungen überspringen, 0 = nie |
 | `free_request_delay` | 1,5 | Sekunden zwischen Anfragen |
+| `free_include_playtests` / `free_playtest_request` | aus / aus | Playtests als eigene Art; Zugang zu geschlossenen anfragen |
+| `free_min_rating` / `free_min_reviews` / `free_keep_unrated` / `free_rating_from_base` | 0 / 0 / aus / an | Mindestbewertung in %, Mindestanzahl an Bewertungen, Titel ohne Bewertungen behalten, Bewertung des Basisspiels nutzen |
+| `free_tags_include` / `free_tags_exclude` / `free_tags_mode` | – / – / any | Steam-Tag-IDs gewünscht / unerwünscht; `any` (einer) oder `all` (alle) |
+| `free_languages` / `free_languages_mode` / `free_language_audio` / `free_keep_unknown` | – / any / aus / an | Steam-Sprachnummern; `any` oder `all`, nur mit voller Sprachausgabe, Titel ohne Angaben behalten |
+| `free_pause_when_playing` / `free_pause_resume_minutes` | an / 0 | Einlösen pausieren, während du spielst; Extraminuten nach dem Schließen |
 | `free_watch_hours` / `free_watch_claim` | 0 / an | Wächter |
 | `pipeline_loop` | an | Dauerlauf-Schleife: nach dem Cooldown die nächsten Pakete (die übrigen Pipeline-Schritte wurden in 3.4.8 entfernt) |
 

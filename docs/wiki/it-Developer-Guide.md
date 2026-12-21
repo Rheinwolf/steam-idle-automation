@@ -10,7 +10,7 @@
 | `tests/` | test Python (`unittest`), finte librerie Steam in C |
 | `packaging/` | script PyInstaller/Inno Setup, aiuti per la build |
 | `docs/` | `REMOTE_API.md`, traduzioni in `docs/i18n/<lang>/`, **questa wiki in `docs/wiki/`** |
-| `.github/workflows/` | `tests.yml`, `release.yml`, `deploy.yml`, `wiki.yml` |
+| `.github/workflows/` | `tests.yml`, `mac-files.yml`, `retry-macs.yml`, `release.yml`, `deploy.yml`, `wiki.yml` |
 
 ## Avviare e testare
 
@@ -35,7 +35,7 @@ Il worker stampa `STATUS starting|achievements|running|finished|stopped|error`; 
 
 ## Release
 
-Ogni push su `main` crea una release `v<VERSION>`: Setup/Portable Windows per entrambi i programmi + Combo Setup, macOS `.dmg`/Portable, Linux `.AppImage`/`.tar.gz`/`.deb` (x86_64 + arm64), `.apk` Android, `.ipa` iOS non firmato, ZIP dei sorgenti e un pacchetto Docker GHCR.
+Ogni push su `main` crea una release `v<VERSION>`: Setup/Portable Windows per entrambi i programmi + Combo Setup, macOS `.dmg`/Portable, Linux `.AppImage`/`.tar.gz`/`.deb` (x86_64 + arm64), `.apk` Android, `.ipa` iOS non firmato, ZIP dei sorgenti e un pacchetto Docker GHCR. I file per Mac e iPhone seguono dopo il rilascio (`mac-files.yml`).
 
 Una release viene costruita solo dopo che il job `verify` (tutti i test Python e Flutter più `flutter analyze`) è stato superato.
 

@@ -254,6 +254,7 @@ O programa fala **MCP** (Model Context Protocol), o padrão aberto que Claude, C
 | 3.9.1 | Correção: a roda do mouse também rolava a janela atrás de um diálogo | ✅ |
 | 3.9.2 | Aba Busca na loja: todo o catálogo Steam, filtros, predefinições, ocultar jogos que você já tem | ✅ |
 | 3.9.3 | Janela de atualização mostra mudanças comuns; atualização com um clique em instalações para todos os usuários | ✅ |
+| 3.9.4 | Free Packages: filtro fino por avaliação, tags e idioma, playtests, pausa enquanto você joga | ✅ |
 
 ## Comunidade
 

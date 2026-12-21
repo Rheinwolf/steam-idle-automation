@@ -10,7 +10,7 @@
 | `tests/` | Python tests (`unittest`), fake Steam libraries in C |
 | `packaging/` | PyInstaller/Inno Setup scripts, build helpers |
 | `docs/` | `REMOTE_API.md`, translations in `docs/i18n/<lang>/`, **this wiki in `docs/wiki/`** |
-| `.github/workflows/` | `tests.yml`, `release.yml`, `deploy.yml`, `wiki.yml` |
+| `.github/workflows/` | `tests.yml`, `mac-files.yml`, `retry-macs.yml`, `release.yml`, `deploy.yml`, `wiki.yml` |
 
 ## Run and test
 
@@ -35,7 +35,7 @@ The worker prints `STATUS starting|achievements|running|finished|stopped|error`;
 
 ## Release
 
-Every push to `main` builds one release `v<VERSION>`: Windows Setup/Portable for both programs + Combo Setup, macOS `.dmg`/Portable, Linux `.AppImage`/`.tar.gz`/`.deb` (x86_64 + arm64), Android `.apk`, unsigned iOS `.ipa`, source ZIP and a GHCR Docker package.
+Every push to `main` builds one release `v<VERSION>`: Windows Setup/Portable for both programs + Combo Setup, macOS `.dmg`/Portable, Linux `.AppImage`/`.tar.gz`/`.deb` (x86_64 + arm64), Android `.apk`, unsigned iOS `.ipa`, source ZIP and a GHCR Docker package. Mac and iPhone files follow after the release (`mac-files.yml`).
 
 A release is built only after the job `verify` (all Python and Flutter tests plus `flutter analyze`) has passed.
 

@@ -10,7 +10,7 @@
 | `tests/` | testy Pythona (`unittest`), fałszywe biblioteki Steam w C |
 | `packaging/` | skrypty PyInstaller/Inno Setup, pomocniki budowania |
 | `docs/` | `REMOTE_API.md`, tłumaczenia w `docs/i18n/<lang>/`, **to wiki w `docs/wiki/`** |
-| `.github/workflows/` | `tests.yml`, `release.yml`, `deploy.yml`, `wiki.yml` |
+| `.github/workflows/` | `tests.yml`, `mac-files.yml`, `retry-macs.yml`, `release.yml`, `deploy.yml`, `wiki.yml` |
 
 ## Uruchamianie i testy
 
@@ -35,7 +35,7 @@ Worker wypisuje `STATUS starting|achievements|running|finished|stopped|error`; k
 
 ## Wydanie
 
-Każdy push do `main` buduje wydanie `v<VERSION>`: Setup/Portable Windows dla obu programów + Combo Setup, macOS `.dmg`/Portable, Linux `.AppImage`/`.tar.gz`/`.deb` (x86_64 + arm64), `.apk` Android, niepodpisane `.ipa` iOS, ZIP źródeł i pakiet Docker w GHCR.
+Każdy push do `main` buduje wydanie `v<VERSION>`: Setup/Portable Windows dla obu programów + Combo Setup, macOS `.dmg`/Portable, Linux `.AppImage`/`.tar.gz`/`.deb` (x86_64 + arm64), `.apk` Android, niepodpisane `.ipa` iOS, ZIP źródeł i pakiet Docker w GHCR. Pliki dla Maca i iPhone'a pojawiają się po wydaniu (`mac-files.yml`).
 
 Wydanie powstaje dopiero wtedy, gdy zadanie `verify` (wszystkie testy Pythona i Fluttera oraz `flutter analyze`) zakończy się sukcesem.
 
