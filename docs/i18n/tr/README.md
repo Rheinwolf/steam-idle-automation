@@ -237,6 +237,7 @@ Program **MCP** (Model Context Protocol) konuşur; Claude, ChatGPT/Codex, Gemini
 | 3.7.4 | Tüm önbellekler tek SQLite dosyasında (steam_cache.db), ayarlarda önbellek yönetimi | ✅ |
 | 3.7.5 | 3.7.4'ün eksiksiz Windows sürümü (Flutter testleri Windows'ta da) | ✅ |
 | 3.7.6 | İki programda da her zaman en yeni SQLite, sürüm önbellek yönetiminde | ✅ |
+| 3.7.7 | Önbellek yönetimi canlı ve doğru, her türü içeren Free Packages önbelleği | ✅ |
 
 ## Topluluk
 

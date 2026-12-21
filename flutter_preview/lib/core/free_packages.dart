@@ -122,6 +122,41 @@ class FreeScanOptions {
     return params;
   }
 
+  /// v3.7.7: every kind, the ones this filter shows first. The Free Packages cache scans
+  /// each kind on its own (so every item knows its kind) and the filter only picks what is
+  /// shown – switching demos on shows them at once, no new Store scan.
+  static const kinds = ['games', 'dlc', 'software', 'mods', 'soundtracks', 'demos'];
+
+  bool includesKind(String kind) => switch (kind) {
+        'games' => includeGames,
+        'dlc' => includeDlc,
+        'software' => includeSoftware,
+        'mods' => includeMods,
+        'soundtracks' => includeSoundtracks,
+        _ => includeDemos,
+      };
+
+  List<String> kindScanOrder() => [
+        for (final k in kinds) if (includesKind(k)) k,
+        for (final k in kinds) if (!includesKind(k)) k,
+      ];
+
+  /// This filter with exactly one content kind switched on.
+  FreeScanOptions onlyKind(String kind) => FreeScanOptions(
+        includeGames: kind == 'games',
+        includeDemos: kind == 'demos',
+        includeDlc: kind == 'dlc',
+        includeSoftware: kind == 'software',
+        includeSoundtracks: kind == 'soundtracks',
+        includeMods: kind == 'mods',
+        onlyAchievements: onlyAchievements,
+        onlyTradingCards: onlyTradingCards,
+        skipOwned: skipOwned,
+        sortBy: sortBy,
+        searchTerm: searchTerm,
+        storeSortBy: storeSortBy,
+      );
+
   /// Infers a default `itemType` for items returned by a single-type Store scan.
   String inferredScanItemType(String name) {
     final lower = name.toLowerCase();

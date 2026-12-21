@@ -4,6 +4,11 @@
 
 Os dois programas compartilham um mesmo número de versão e saem no mesmo release. Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [3.7.7] – 2026-12-21
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+- **Testes:** +3 (`flutter_preview/test/free_all_kinds_test.dart`, `flutter_preview/test/cache_store_test.dart`)
+
 ## [3.7.6] – 2026-12-21
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).

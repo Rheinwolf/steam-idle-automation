@@ -43,6 +43,10 @@ cd flutter_preview && flutter test
 
 Обе программы используют SQLite, закреплённый в `third_party/sqlite` (`VERSION.json` хранит версию и SHA3-256 каждого файла с sqlite.org). Приложение Flutter компилирует `sqlite3.c` через раздел `hooks` в `flutter_preview/pubspec.yaml`; сборка приложения Python для Windows берёт официальную `sqlite3.dll` этой версии. Задание CI *SQLite is the newest release* становится красным, когда на sqlite.org выходит новая версия: выполните `python packaging/sqlite_latest.py --update` и закоммитьте `third_party/sqlite`. `sqlite3.c` и `sqlite3.h` не хранятся в git (сканеры кода сочли бы код SQLite нашим): `python packaging/sqlite_latest.py --fetch` скачивает их с проверкой закреплённого SHA3-256 перед каждой сборкой Flutter – локально тоже выполните его один раз.
 
+## Кэш Free Packages по видам (3.7.7)
+
+Поиск в магазине выполняется один раз для каждого вида содержимого (`stream_all_kinds` / `FreeScanOptions.onlyKind`), сначала показываемые; фильтр применяется при показе (`cached_kinds_view` / `filterAndSort`). `cache_store` делает пассивный `wal_checkpoint` после каждого сохранения и `TRUNCATE` при закрытии; `info()` считает часть `items` записями, а все строки – размером.
+
 ## Поддержка этой вики в актуальном состоянии
 
 Вики живёт в **`docs/wiki/`** в репозитории. Workflow `wiki.yml` копирует её в вики GitHub при каждом push в `main`, который затрагивает `docs/wiki/`. **Не редактируйте страницы на сайте вики** – они перезаписываются.

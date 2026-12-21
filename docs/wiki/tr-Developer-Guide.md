@@ -43,6 +43,10 @@ Bir sürüm ancak `verify` işi (tüm Python ve Flutter testleri ile `flutter an
 
 İki program da `third_party/sqlite` içinde sabitlenen SQLite'ı kullanır (`VERSION.json`, sürümü ve sqlite.org'daki her dosyanın SHA3-256 değerini tutar). Flutter uygulaması `sqlite3.c` dosyasını `flutter_preview/pubspec.yaml` içindeki `hooks` bölümüyle derler; Python uygulamasının Windows derlemesi o sürümün resmî `sqlite3.dll` dosyasını alır. sqlite.org'da daha yenisi çıkınca *SQLite is the newest release* CI işi kırmızı olur: `python packaging/sqlite_latest.py --update` çalıştırıp `third_party/sqlite` değişikliğini commit edin. `sqlite3.c` ve `sqlite3.h` git'te tutulmaz (kod tarayıcıları SQLite kodunu bizimki sanırdı): `python packaging/sqlite_latest.py --fetch` bunları her Flutter derlemesinden önce sabitlenmiş SHA3-256 ile doğrulayarak indirir – yerelde de bir kez çalıştırın.
 
+## Türe göre Free Packages önbelleği (3.7.7)
+
+Mağaza araması her içerik türü için bir kez çalışır (`stream_all_kinds` / `FreeScanOptions.onlyKind`), gösterilen türler önce; filtre gösterirken uygulanır (`cached_kinds_view` / `filterAndSort`). `cache_store` her kayıttan sonra pasif bir `wal_checkpoint` ve kapanışta `TRUNCATE` yapar; `info()` `items` bölümünü girdi, her satırı boyut olarak sayar.
+
 ## Bu wiki'yi güncel tutmak
 
 Wiki depoda **`docs/wiki/`** içinde yaşar. `wiki.yml` iş akışı, `docs/wiki/`'ye dokunan her `main` push'unda onu GitHub wiki'sine kopyalar. **Wiki web sitesinde sayfa düzenlemeyin** – üzerine yazılır.

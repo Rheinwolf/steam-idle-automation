@@ -9,6 +9,12 @@ Steam Idle Automation składa się z dwóch niezależnych programów, każdy z w
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.7.7] – 2026-12-21
+
+### Naprawiono – Zarządzanie pamięcią podręczną pokazuje na żywo poprawne liczby
+- **Tabela pamięci podręcznych na żywo:** *Ustawienia → Zarządzanie pamięcią podręczną* odświeża się co 2 sekundy, dopóki jest widoczne (wpisy, rozmiar, „w toku …”), zamiast tylko przy otwarciu. *Wpisy* liczy pakiety wyszukiwania Free Packages (nie zapisane obok liczby osiągnięć), a *Rozmiar* liczy każdy wiersz. Wybrana opcja *Zapisuj pamięci podręczne* jest wyraźnie oznaczona w ciemnym motywie, a wpisana reguła odświeżania zostaje przy pamięci, dla której ją wpisano, nawet po natychmiastowym kliknięciu innej.
+- **Pamięć Free Packages ze wszystkimi rodzajami, DB Browser widzi wszystko:** wyszukiwanie w Sklepie działa raz na rodzaj (gry, DLC, oprogramowanie, mody, ścieżki dźwiękowe, dema – najpierw wyświetlane), więc pamięć zna rodzaj każdego elementu, a filtr wybiera tylko to, co jest pokazane: włączenie dem pokazuje je od razu, bez nowego skanu. Wyszukiwania zapisane przez starsze wersje (rodzaje wymieszane) są raz skanowane ponownie. Oba programy przenoszą dziennik WAL SQLite do `steam_cache.db` po każdym zapisie i przy wyjściu, aby DB Browser for SQLite znalazł dane w samym pliku.
+
 ## [3.7.6] – 2026-12-21
 
 ### Zmieniono – Oba programy zawsze dostarczają najnowszy SQLite

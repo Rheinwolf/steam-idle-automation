@@ -43,6 +43,10 @@ Wydanie powstaje dopiero wtedy, gdy zadanie `verify` (wszystkie testy Pythona i 
 
 Oba programy używają SQLite przypiętego w `third_party/sqlite` (`VERSION.json` zawiera wersję i SHA3-256 każdego pliku z sqlite.org). Aplikacja Flutter kompiluje `sqlite3.c` przez sekcję `hooks` w `flutter_preview/pubspec.yaml`; kompilacja aplikacji Python dla Windows bierze oficjalny `sqlite3.dll` tej wersji. Zadanie CI *SQLite is the newest release* robi się czerwone, gdy sqlite.org ma nowszą wersję: uruchom `python packaging/sqlite_latest.py --update` i zatwierdź `third_party/sqlite`. `sqlite3.c` i `sqlite3.h` nie są w git (skanery kodu zgłaszałyby kod SQLite jako nasz): `python packaging/sqlite_latest.py --fetch` pobiera je, sprawdzone względem przypiętego SHA3-256, przed każdą kompilacją Fluttera – uruchom to też raz lokalnie.
 
+## Pamięć Free Packages według rodzaju (3.7.7)
+
+Wyszukiwanie w Sklepie działa raz na rodzaj treści (`stream_all_kinds` / `FreeScanOptions.onlyKind`), najpierw wyświetlane rodzaje; filtr działa przy wyświetlaniu (`cached_kinds_view` / `filterAndSort`). `cache_store` wykonuje pasywny `wal_checkpoint` po każdym zapisie i `TRUNCATE` przy zamknięciu; `info()` liczy część `items` jako wpisy, a każdy wiersz jako rozmiar.
+
 ## Aktualizowanie tego wiki
 
 Wiki jest w **`docs/wiki/`** w repozytorium. Workflow `wiki.yml` kopiuje je do wiki GitHub przy każdym pushu do `main`, który zmienia `docs/wiki/`. **Nie edytuj stron na stronie wiki** – zostaną nadpisane.

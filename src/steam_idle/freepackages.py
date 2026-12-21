@@ -25,7 +25,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Callable, Iterable, Optional
 
@@ -948,6 +948,111 @@ def stream_all_store_packages(
     persist_cache()
     return entry
 
+
+# -- v3.7.7: the Free Packages cache holds every kind, the filter only picks what is shown ----
+
+# (filter flag, Store category1) – one Store scan per kind, so every cached item knows its kind
+# and switching a kind (e.g. demos) on shows its items at once instead of starting a new scan.
+FREE_KIND_FLAGS: tuple[tuple[str, int], ...] = (
+    ("include_games", CAT_GAMES), ("include_dlc", CAT_DLC), ("include_software", CAT_SOFTWARE),
+    ("include_mods", CAT_MODS), ("include_soundtracks", CAT_SOUNDTRACKS), ("include_demos", CAT_DEMOS),
+)
+
+
+def single_kind_filter(flt: FreeSearchFilter, flag: str) -> FreeSearchFilter:
+    """``flt`` with exactly one content kind switched on."""
+    kinds = {name: name == flag for name, _cat in FREE_KIND_FLAGS}
+    return replace(flt, **kinds)
+
+
+def kind_scan_order(flt: FreeSearchFilter) -> list[str]:
+    """Every kind; the ones the filter shows first so the visible list fills first."""
+    flags = [name for name, _cat in FREE_KIND_FLAGS]
+    return sorted(flags, key=lambda name: not getattr(flt, name))
+
+
+def selected_kind_flags(flt: FreeSearchFilter) -> list[str]:
+    on = [name for name, _cat in FREE_KIND_FLAGS if getattr(flt, name)]
+    return on or [name for name, _cat in FREE_KIND_FLAGS]
+
+
+def cached_kinds_view(flt: FreeSearchFilter, cache: FreePackageCache) -> CachedSearch:
+    """What the cache holds for the kinds ``flt`` shows (one merged, sorted search)."""
+    view = CachedSearch(deterministic=True)
+    seen: set[str] = set()
+    complete = True
+    found = False
+    for flag in selected_kind_flags(flt):
+        entry = cache.searches.get(filter_cache_key(single_kind_filter(flt, flag)))
+        if entry is None:
+            complete = False
+            continue
+        found = True
+        complete = complete and entry.complete
+        view.total += max(entry.total, len(entry.items))
+        view.updated_at = max(view.updated_at, entry.updated_at)
+        for it in entry.items:
+            if it.key not in seen:
+                seen.add(it.key)
+                view.items.append(it)
+    view.complete = found and complete
+    apply_cached_achievements(view.items, cache)
+    view.items = sort_free_items(view.items, flt.sort_by)
+    view.next_offset = len(view.items)
+    return view
+
+
+def drop_mixed_kind_searches(cache: FreePackageCache) -> int:
+    """Searches cached before v3.7.7 mixed several kinds (no kind per item): forget them."""
+    old = [k for k in cache.searches if k.startswith("c1=") and "," in k.split("|", 1)[0]]
+    for k in old:
+        del cache.searches[k]
+    return len(old)
+
+
+def stream_all_kinds(
+    flt: FreeSearchFilter,
+    cache: FreePackageCache,
+    *,
+    on_page: Optional[Callable[[int, int, list[FreeItem], list[FreeItem], bool], None]] = None,
+    stop_event: Optional[threading.Event] = None,
+    stream_fn: Callable[..., CachedSearch] = None,  # type: ignore[assignment]
+    **kwargs,
+) -> CachedSearch:
+    """Scan every content kind into ``cache`` (one Store search each) and report the shown ones.
+
+    ``on_page`` always gets the merged view of the kinds ``flt`` shows; kinds that are not
+    shown are scanned afterwards so a later filter change needs no new scan.
+    """
+    stream = stream_fn or stream_all_store_packages
+    stop = stop_event or threading.Event()
+    dropped = drop_mixed_kind_searches(cache)
+    if dropped:
+        dlog_info("free", f"v3.7.7: {dropped} mixed-kind search cache(s) replaced by one scan per kind")
+    shown = set(selected_kind_flags(flt))
+
+    def report(new_items: list[FreeItem]) -> None:
+        if on_page is None:
+            return
+        view = cached_kinds_view(flt, cache)
+        on_page(len(view.items), max(view.total, len(view.items)), new_items, view.items, view.complete)
+
+    for flag in kind_scan_order(flt):
+        if stop.is_set():
+            break
+        sub = single_kind_filter(flt, flag)
+
+        def page(_loaded: int, _total: int, new_items: list[FreeItem], _all: list[FreeItem],
+                 _complete: bool, _shown: bool = flag in shown) -> None:
+            if _shown:
+                report(new_items)
+
+        stream(sub, cache, on_page=page, stop_event=stop, **kwargs)
+        if flag in shown:
+            report([])
+    view = cached_kinds_view(flt, cache)
+    report([])
+    return view
 
 def fetch_free_achievement_counts(
     appids: Iterable[int],

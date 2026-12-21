@@ -53,6 +53,7 @@ class CacheStore {
 
   static void closeAll() {
     for (final db in _conns.values) {
+      _checkpoint(db, 'TRUNCATE');
       try {
         db.close();
       } catch (_) {}
@@ -268,7 +269,19 @@ class CacheStore {
       rethrow;
     }
     _rows[key] = fresh;
+    _checkpoint(db, 'PASSIVE');
     return gone.length + changed.length;
+  }
+
+  /// v3.7.7: move the write-ahead log into steam_cache.db right away, so other programs
+  /// (DB Browser for SQLite …) see the data in the file itself, not only in steam_cache.db-wal.
+  static void _checkpoint(Database db, String mode) {
+    if (_memoryOnly) return;
+    try {
+      db.execute('PRAGMA wal_checkpoint($mode)');
+    } catch (_) {
+      // busy (a reader): the next save or the close does it
+    }
   }
 
   /// Stores [payload] as the document of the cache file [path]. Returns how many rows changed.
@@ -333,12 +346,25 @@ class CacheStore {
     for (final r in db.select('SELECT doc, updated_at FROM doc_info')) {
       out[r['doc'] as String] = {'rows': 0, 'bytes': 0, 'updated_at': (r['updated_at'] as num).toDouble()};
     }
+    // v3.7.7: size = every row of the document; entries = the rows of its main list
+    // ("items" where there is one, e.g. the Free Packages: not their achievement counts).
     for (final r in db.select(
-        "SELECT doc, COUNT(*) AS n, SUM(LENGTH(value)) AS b FROM docs WHERE part<>'' GROUP BY doc")) {
+        "SELECT doc, part, COUNT(*) AS n, SUM(LENGTH(value)) AS b FROM docs GROUP BY doc, part")) {
       final m = out[r['doc'] as String];
       if (m == null) continue;
-      m['rows'] = r['n'] as int;
-      m['bytes'] = (r['b'] as int?) ?? 0;
+      final part = r['part'] as String;
+      final n = r['n'] as int;
+      m['bytes'] = (m['bytes'] ?? 0) + ((r['b'] as int?) ?? 0);
+      if (part.isEmpty) continue;
+      if (part == 'items') {
+        m['rows'] = n;
+        m['main'] = 1;
+      } else if (m['main'] != 1) {
+        m['rows'] = (m['rows'] ?? 0) + n;
+      }
+    }
+    for (final m in out.values) {
+      m.remove('main');
     }
     return out;
   }

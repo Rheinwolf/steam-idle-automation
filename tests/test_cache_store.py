@@ -181,6 +181,28 @@ class CacheStoreTests(unittest.TestCase):
         self.assertEqual(cache_store.load(self.path), {"a": 1})
         self.assertEqual(cache_store.load(sub / "steam_catalog.json"), {"a": 2})
 
+    def test_info_counts_the_main_list_and_every_byte(self) -> None:
+        """v3.7.7: entries = the "items" list (not the counts beside it), size = all rows."""
+        free = self.dir / "free_cache.json"
+        cache_store.save(free, {"version": 1, "searches": {"k": {"items": [[1, 2, "x"]] * 40}},
+                                "achievements": {str(i): i for i in range(100)},
+                                "items": {f"app:{i}": {"appid": i} for i in range(60)}})
+        info = cache_store.info(self.dir)["free_cache"]
+        self.assertEqual(info["rows"], 60)
+        self.assertGreater(info["bytes"], 40 * len('[1, 2, "x"]'))
+
+    def test_data_reaches_the_db_file_without_the_wal(self) -> None:
+        """v3.7.7: other programs (DB Browser) that only see steam_cache.db find the data."""
+        cache_store.save(self.path, {"apps": {str(i): i for i in range(50)}})
+        copy = self.dir / "copy"
+        copy.mkdir()
+        (copy / cache_store.DB_NAME).write_bytes((self.dir / cache_store.DB_NAME).read_bytes())
+        conn = sqlite3.connect(str(copy / cache_store.DB_NAME))
+        try:
+            self.assertEqual(conn.execute("SELECT COUNT(*) FROM docs WHERE part='apps'").fetchone()[0], 50)
+        finally:
+            conn.close()
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -60,10 +60,10 @@ from .freepackages import (CLAIM_AUTH_ERROR, CLAIM_CHECKING, CLAIM_CLAIMING, CLA
                            STEAM_FREE_HOURLY_LIMIT, BatchClaimStats, ClaimedHistory, FreeItem, FreePackageCache,
                            FreePackagesError, FreeSearchFilter, SkippedEntry, SteamWebSession,
                            achievement_potential, apply_cached_achievements, base_not_added_reason, claim_free_batch, claim_free_license,
-                           collect_store_candidates, filter_cache_key, load_claimed, load_free_cache,
+                           collect_store_candidates, load_claimed, load_free_cache,
                            parse_subid_import, preset_filter, probe_cooldown_ready, resolve_free_subid, no_free_sub_detail, store_page_reason,
                            save_claimed, save_free_cache, search_free_store_page, sort_free_items,
-                           stream_all_store_packages, verify_session, internet_available,
+                           stream_all_kinds, cached_kinds_view, verify_session, internet_available,
                            wait_for_internet)
 from .i18n import LANGUAGE_NAMES, TEXTS, Translator
 from .library import (KIND_FREE, Game, LibraryError, apply_achievement_progress, fetch_achievement_progress,
@@ -261,6 +261,14 @@ def apply_theme(root: tk.Tk) -> ttk.Style:
     style.configure("TLabelframe.Label", background=PANEL, foreground=ACCENT, font=(family, 10, "bold"))
     style.configure("TCheckbutton", background=PANEL, foreground=TEXT)
     style.map("TCheckbutton", background=[("active", PANEL)], indicatorcolor=[("selected", ACCENT), ("!selected", FIELD)])
+    # v3.7.7: clam draws the chosen radio button as a dark ring and the others as white discs, so
+    # "in einer Datei" looked unchosen. Chosen = accent disc with a dark dot, the rest = dark disc.
+    style.configure("TRadiobutton", background=PANEL, foreground=TEXT, indicatorbackground=FIELD,
+                    indicatorforeground=FIELD, upperbordercolor=MUTED, lowerbordercolor=MUTED)
+    style.map("TRadiobutton", background=[("active", PANEL)],
+              indicatorbackground=[("selected", ACCENT), ("!selected", FIELD)],
+              indicatorforeground=[("selected", BG), ("!selected", FIELD)],
+              upperbordercolor=[("selected", ACCENT)], lowerbordercolor=[("selected", ACCENT)])
     style.configure("TEntry", fieldbackground=FIELD, foreground=TEXT, insertcolor=TEXT, bordercolor=CARD)
     # Search box above each table column (VirtualTable column filters)
     style.configure("ColumnFilter.TEntry", fieldbackground=CARD, foreground=TEXT, insertcolor=TEXT,
@@ -5400,6 +5408,22 @@ class App:
                   ).grid(row=10, column=0, columnspan=3, sticky="w", pady=(0, 2))
         tree.selection_set("steam_catalog")
         self._refresh_cache_overview()
+        self.root.after(self.CACHE_OVERVIEW_TICK_MS, self._cache_overview_tick)
+
+    CACHE_OVERVIEW_TICK_MS = 2000   # v3.7.7: the cache table updates itself while it is on screen
+
+    def _cache_overview_tick(self) -> None:
+        tree = getattr(self, "_cache_tree", None)
+        if tree is None or getattr(self, "_closing", False):
+            return
+        try:
+            if tree.winfo_ismapped():
+                self._refresh_cache_overview(live=True)
+        except tk.TclError:
+            return
+        except Exception as exc:  # noqa: BLE001
+            dlog_warn("cache", f"live overview: {exc}")
+        self.root.after(self.CACHE_OVERVIEW_TICK_MS, self._cache_overview_tick)
 
     def _selected_cache(self) -> str:
         tree = getattr(self, "_cache_tree", None)
@@ -5416,7 +5440,7 @@ class App:
             text += self.t("cache_rule_floor_suffix", dur=format_eta_duration(self.t, span))
         return text
 
-    def _refresh_cache_overview(self) -> None:
+    def _refresh_cache_overview(self, live: bool = False) -> None:
         tree = getattr(self, "_cache_tree", None)
         if tree is None:
             return
@@ -5427,6 +5451,8 @@ class App:
             dlog_warn("cache", f"overview failed: {exc}")
             info, size = {}, 0
         busy = self._cache_busy()
+        if info.get("free_cache"):   # v3.7.7: packages, not their achievement counts
+            info["free_cache"]["rows"] = self._free_cache_package_count()
         for doc in cache_manager.CACHES:
             row = info.get(doc) or {}
             changed = cache_manager.age_text(float(row.get("updated_at") or 0.0))
@@ -5446,12 +5472,21 @@ class App:
             where += " " + self.t("cache_summary_legacy", n=len(legacy))
         where += " " + self.t("cache_summary_versions", **cache_store.versions())   # v3.7.6
         self._cache_summary_var.set(self.t("cache_summary", n=len(info), where=where))
-        self._on_cache_select()
+        if not live or getattr(self, "_cache_rule_doc", None) != self._selected_cache():
+            self._on_cache_select()   # v3.7.7: the live tick never overwrites what is being typed
+
+    def _free_cache_package_count(self) -> int:
+        seen: set[str] = set()
+        for entry in list(self._free_cache.searches.values()):
+            seen.update(it.key for it in list(entry.items))
+        return len(seen)
 
     def _on_cache_select(self) -> None:
         if "cache_rule_unit" not in self.vars:
             return
-        rule = cache_manager.rule_for(self.settings.cache_refresh, self._selected_cache())
+        doc = self._selected_cache()
+        self._cache_rule_doc = doc   # v3.7.7: an edit belongs to the cache shown, not to a newer selection
+        rule = cache_manager.rule_for(self.settings.cache_refresh, doc)
         self._cache_rule_loading = True
         try:
             self.vars["cache_rule_unit"].set(self._cache_unit_labels[rule.unit])
@@ -5463,7 +5498,7 @@ class App:
     def _on_cache_rule_change(self) -> None:
         if getattr(self, "_cache_rule_loading", False):
             return
-        doc = self._selected_cache()
+        doc = getattr(self, "_cache_rule_doc", None) or self._selected_cache()
         label = self.vars["cache_rule_unit"].get()
         unit = next((u for u, lbl in self._cache_unit_labels.items() if lbl == label), cache_manager.UNIT_AUTO)
         try:
@@ -8744,9 +8779,8 @@ class App:
     def _load_free_cache_for_current_filter(self) -> None:
         """Instantly hydrate the live overview from Documents\\Steam Idle Automation\\free_cache.json."""
         flt = self._current_free_filter()
-        ckey = filter_cache_key(flt)
-        entry = self._free_cache.searches.get(ckey)
-        if entry is None or not entry.items:
+        entry = cached_kinds_view(flt, self._free_cache)   # v3.7.7: one cached scan per kind
+        if not entry.items:
             self._update_free_matches_card()
             self._clear_free_table()
             self.free_bar["value"] = 0
@@ -8996,7 +9030,7 @@ class App:
             err_msg: Optional[str] = None
             entry = None
             try:
-                entry = stream_all_store_packages(
+                entry = stream_all_kinds(   # v3.7.7: every kind is cached, the filter picks
                     flt,
                     self._free_cache,
                     cache_path=cfg.FREE_CACHE_FILE,

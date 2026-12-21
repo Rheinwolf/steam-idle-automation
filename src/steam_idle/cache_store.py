@@ -103,6 +103,7 @@ def memory_only() -> bool:
 def close_all() -> None:
     with _lock:
         for conn in _conns.values():
+            _checkpoint(conn, "TRUNCATE")
             try:
                 conn.close()
             except sqlite3.Error:
@@ -304,7 +305,19 @@ def _write(conn: sqlite3.Connection, folder: Path, doc: str, payload: dict) -> i
         _rows.pop(key, None)
         raise
     _rows[key] = new
+    _checkpoint(conn, "PASSIVE")
     return len(gone) + len(changed)
+
+
+def _checkpoint(conn: sqlite3.Connection, mode: str) -> None:
+    """v3.7.7: move the write-ahead log into steam_cache.db right away, so other programs
+    (DB Browser for SQLite …) see the data in the file itself, not only in steam_cache.db-wal."""
+    if _memory_only:
+        return
+    try:
+        conn.execute(f"PRAGMA wal_checkpoint({mode})")
+    except sqlite3.Error:
+        pass   # busy (a reader): the next save or the close does it
 
 
 def save(path: Path, payload: dict) -> int:
@@ -379,11 +392,21 @@ def info(folder: Path) -> dict[str, dict]:
         out: dict[str, dict] = {}
         for doc, updated in conn.execute("SELECT doc, updated_at FROM doc_info").fetchall():
             out[doc] = {"rows": 0, "bytes": 0, "updated_at": float(updated)}
-        for doc, rows, size in conn.execute(
-                "SELECT doc, COUNT(*), SUM(LENGTH(value)) FROM docs WHERE part<>'' GROUP BY doc").fetchall():
-            if doc in out:
+        # v3.7.7: size = every row of the document; entries = the rows of its main list
+        # ("items" where there is one), not e.g. the achievement counts next to it.
+        main: set[str] = set()
+        for doc, part, rows, size in conn.execute(
+                "SELECT doc, part, COUNT(*), SUM(LENGTH(value)) FROM docs GROUP BY doc, part").fetchall():
+            if doc not in out:
+                continue
+            out[doc]["bytes"] += int(size or 0)
+            if not part:
+                continue
+            if part == "items":
                 out[doc]["rows"] = int(rows)
-                out[doc]["bytes"] = int(size or 0)
+                main.add(doc)
+            elif doc not in main:
+                out[doc]["rows"] += int(rows)
         return out
 
 

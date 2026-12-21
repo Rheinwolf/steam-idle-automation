@@ -43,6 +43,10 @@ cd flutter_preview && flutter test
 
 두 프로그램은 `third_party/sqlite`에 고정된 SQLite를 사용합니다(`VERSION.json`에 버전과 sqlite.org 각 파일의 SHA3-256이 있습니다). Flutter 앱은 `flutter_preview/pubspec.yaml`의 `hooks` 섹션으로 `sqlite3.c`를 컴파일하고, Python 앱의 Windows 빌드는 그 버전의 공식 `sqlite3.dll`을 사용합니다. sqlite.org에 더 새 버전이 나오면 CI 작업 *SQLite is the newest release*가 빨간색이 됩니다. `python packaging/sqlite_latest.py --update`를 실행하고 `third_party/sqlite`를 커밋하세요. `sqlite3.c`와 `sqlite3.h`는 git에 두지 않습니다(코드 스캐너가 SQLite 코드를 우리 코드로 보고하기 때문). `python packaging/sqlite_latest.py --fetch`가 Flutter 빌드 전마다 고정된 SHA3-256으로 확인하며 내려받습니다. 로컬에서도 한 번 실행하세요.
 
+## 종류별 Free Packages 캐시 (3.7.7)
+
+상점 검색은 콘텐츠 종류마다 한 번 실행되며(`stream_all_kinds` / `FreeScanOptions.onlyKind`) 표시 중인 종류가 먼저입니다. 필터는 표시할 때 적용됩니다(`cached_kinds_view` / `filterAndSort`). `cache_store`는 저장할 때마다 패시브 `wal_checkpoint`, 닫을 때 `TRUNCATE`를 실행하며, `info()`는 `items` 부분을 항목으로, 모든 행을 크기로 셉니다.
+
 ## 이 위키를 최신으로 유지하기
 
 위키는 저장소의 **`docs/wiki/`**에 있습니다. 워크플로 `wiki.yml`은 `docs/wiki/`를 건드리는 `main` push마다 이를 GitHub 위키로 복사합니다. **위키 웹사이트에서 페이지를 편집하지 마세요** – 덮어써집니다.
