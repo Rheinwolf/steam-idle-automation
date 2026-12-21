@@ -102,6 +102,18 @@ El programa habla **MCP** (Model Context Protocol), el estándar abierto que ent
 - Nunca entrega la clave de la Steam Web API, las cookies de sesión, el código del móvil ni su secreto. Las líneas del registro se filtran.
 - 📖 [Wiki: Asistentes de IA (MCP)](https://github.com/Rheinwolf/steam-idle-automation/wiki/es-AI-Assistants) · [docs/MCP.md](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/MCP.md) · [Claude Skill](https://github.com/Rheinwolf/steam-idle-automation/tree/main/integrations/claude-skill)
 
+## ⌨️ Línea de comandos y modo servidor (nuevo en 3.9.8)
+
+Inicia, detén y vigila todo con comandos de texto, o deja el programa funcionando sin ventana, por ejemplo en un servidor doméstico. Steam debe estar abierto allí y con la sesión iniciada. Solo este ordenador y tu cuenta de usuario pueden usarlo.
+
+```bash
+steam-idle status
+steam-idle start playtime
+steam-idle serve playtime
+```
+
+- **Imagen de Docker:** `ghcr.io/rheinwolf/steam-idle-automation:server` con Steam y una ventana de navegador para iniciar sesión. La sesión la inicias tú. Iniciar sesión y acumular tiempo en el contenedor aún no se ha probado con una cuenta real.
+- 📖 [Wiki: Línea de comandos y modo servidor](https://github.com/Rheinwolf/steam-idle-automation/wiki/es-Command-Line-and-Server)
 
 ## Hoja de ruta
 
@@ -257,6 +269,7 @@ El programa habla **MCP** (Model Context Protocol), el estándar abierto que ent
 | 3.9.5 | El idle se pausa mientras juegas en otro dispositivo (p. ej. Steam Deck) | ✅ |
 | 3.9.6 | Las colecciones se llenan solas según reglas (demos, 100 %, género, etiquetas, valoración …), con vista previa y copia de seguridad | ✅ |
 | 3.9.7 | Ritmo de desbloqueo como una partida real: orden y pausas según los porcentajes mundiales o el perfil público de un amigo | ✅ |
+| 3.9.8 | Línea de comandos y modo servidor sin ventana, además de una imagen de Docker con Steam | ✅ |
 
 ## Comunidad
 

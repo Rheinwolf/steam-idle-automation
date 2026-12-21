@@ -102,6 +102,18 @@ Steam Idle Automation は **2つの独立したプログラム** として提供
 - Steam Web APIキー、ログインCookie、スマホのコードやその秘密は決して渡しません。ログ行はフィルタされます。
 - 📖 [Wiki: AIアシスタント（MCP）](https://github.com/Rheinwolf/steam-idle-automation/wiki/ja-AI-Assistants) · [docs/MCP.md](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/MCP.md) · [Claude Skill](https://github.com/Rheinwolf/steam-idle-automation/tree/main/integrations/claude-skill)
 
+## ⌨️ コマンドラインとサーバーモード （3.9.8 の新機能）
+
+テキストコマンドで開始・停止・確認ができ、自宅サーバーなどではウィンドウなしで動かすこともできます。その環境で Steam が起動し、ログインしている必要があります。使えるのはこのコンピューターのあなたのユーザーアカウントだけです。
+
+```bash
+steam-idle status
+steam-idle start playtime
+steam-idle serve playtime
+```
+
+- **Dockerイメージ：** `ghcr.io/rheinwolf/steam-idle-automation:server` にはSteamとログイン用のブラウザーウィンドウが入っています。ログインは自分で行います。コンテナー内でのログインと放置は、実際のアカウントではまだ検証していません。
+- 📖 [Wiki: コマンドラインとサーバーモード](https://github.com/Rheinwolf/steam-idle-automation/wiki/ja-Command-Line-and-Server)
 
 ## ロードマップ
 
@@ -257,6 +269,7 @@ Steam Idle Automation は **2つの独立したプログラム** として提供
 | 3.9.5 | 別のデバイス（Steam Deck など）でプレイ中はアイドルを一時停止 | ✅ |
 | 3.9.6 | ルールで自動的に埋まるコレクション(体験版、100 %、ジャンル、タグ、評価など)、プレビューとバックアップ付き | ✅ |
 | 3.9.7 | 実際のプレイのような解除ペース：世界の解除率またはフレンドの公開プロフィールから順番と間隔を決定 | ✅ |
+| 3.9.8 | コマンドラインとウィンドウなしのサーバーモード、さらにSteam入りDockerイメージ | ✅ |
 
 ## コミュニティ
 

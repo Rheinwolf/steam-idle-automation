@@ -22,6 +22,7 @@ Domyślnie w **`Dokumenty/Steam Idle Automation`** – wspólnie dla obu program
 | `keys_redeemed.json` | aktywowane klucze, **zamaskowane** |
 | `remote_tls_cert.pem`, `remote_tls_key.pem`, `remote_tls.json` | certyfikat pilota w telefonie |
 | `steam_idle.log` (+ części) | plik dziennika |
+| `control_….json` (3.9.8) | jak wiersz poleceń znajduje działający program (port i jednorazowy klucz, czytelny tylko dla ciebie, usuwany przy zamknięciu) |
 | `savegames/`, `collections_backup/` | kopie zapasowe |
 | `location.json` (na użytkownika) | który folder danych jest aktywny |
 

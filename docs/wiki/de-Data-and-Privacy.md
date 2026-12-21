@@ -22,6 +22,7 @@ Standardmäßig in **`Dokumente/Steam Idle Automation`** – gemeinsam für beid
 | `keys_redeemed.json` | eingelöste Keys, **maskiert** |
 | `remote_tls_cert.pem`, `remote_tls_key.pem`, `remote_tls.json` | Zertifikat der Handy-Fernbedienung |
 | `steam_idle.log` (+ Teile) | Log-Datei |
+| `control_….json` (3.9.8) | wie die Kommandozeile das laufende Programm findet (Port und Einmal-Schlüssel, nur für dich lesbar, wird beim Beenden gelöscht) |
 | `savegames/`, `collections_backup/` | Sicherungen |
 | `location.json` (pro Benutzer) | welcher Datenordner aktiv ist |
 

@@ -102,6 +102,18 @@ Steam Idle Automation은 따로 또는 나란히 설치·사용·업데이트할
 - Steam Web API 키, 로그인 쿠키, 휴대폰 코드나 그 비밀 값은 절대 넘기지 않습니다. 로그 줄은 필터링됩니다.
 - 📖 [Wiki: AI 어시스턴트 (MCP)](https://github.com/Rheinwolf/steam-idle-automation/wiki/ko-AI-Assistants) · [docs/MCP.md](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/MCP.md) · [Claude Skill](https://github.com/Rheinwolf/steam-idle-automation/tree/main/integrations/claude-skill)
 
+## ⌨️ 명령줄 및 서버 모드 (3.9.8 신규)
+
+텍스트 명령으로 모든 것을 시작, 중지, 확인하거나 홈 서버 등에서 창 없이 프로그램을 실행할 수 있습니다. 그곳에서 Steam이 실행 중이고 로그인되어 있어야 합니다. 이 컴퓨터의 내 사용자 계정만 사용할 수 있습니다.
+
+```bash
+steam-idle status
+steam-idle start playtime
+steam-idle serve playtime
+```
+
+- **Docker 이미지:** `ghcr.io/rheinwolf/steam-idle-automation:server`에는 Steam과 로그인용 브라우저 창이 들어 있습니다. 로그인은 직접 합니다. 컨테이너 안에서의 로그인과 방치는 아직 실제 계정으로 테스트하지 않았습니다.
+- 📖 [Wiki: 명령줄 및 서버 모드](https://github.com/Rheinwolf/steam-idle-automation/wiki/ko-Command-Line-and-Server)
 
 ## 로드맵
 
@@ -257,6 +269,7 @@ Steam Idle Automation은 따로 또는 나란히 설치·사용·업데이트할
 | 3.9.5 | 다른 기기(예: Steam Deck)에서 플레이하는 동안 아이들 일시 정지 | ✅ |
 | 3.9.6 | 규칙에 따라 저절로 채워지는 컬렉션(데모, 100 %, 장르, 태그, 평가 등), 미리보기와 백업 포함 | ✅ |
 | 3.9.7 | 실제 플레이 같은 해제 속도: 전 세계 해제율 또는 친구의 공개 프로필에서 가져온 순서와 간격 | ✅ |
+| 3.9.8 | 명령줄과 창 없는 서버 모드, 그리고 Steam이 포함된 Docker 이미지 | ✅ |
 
 ## 커뮤니티
 

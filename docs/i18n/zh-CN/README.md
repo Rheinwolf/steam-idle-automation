@@ -102,6 +102,18 @@ Steam Idle Automation 以 **两个独立程序** 提供，你可以分别安装�
 - 绝不泄露 Steam Web API 密钥、登录 Cookie、手机配对码或其密钥。日志行会被过滤。
 - 📖 [Wiki: AI 助手（MCP）](https://github.com/Rheinwolf/steam-idle-automation/wiki/zh-CN-AI-Assistants) · [docs/MCP.md](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/MCP.md) · [Claude Skill](https://github.com/Rheinwolf/steam-idle-automation/tree/main/integrations/claude-skill)
 
+## ⌨️ 命令行与服务器模式 （3.9.8 新增）
+
+可以用文字命令启动、停止和查看一切，也可以让程序不开窗口运行，例如在家用服务器上。那里的 Steam 必须正在运行并已登录。只有这台电脑上你的用户账户可以使用。
+
+```bash
+steam-idle status
+steam-idle start playtime
+steam-idle serve playtime
+```
+
+- **Docker 镜像：** `ghcr.io/rheinwolf/steam-idle-automation:server` 含 Steam 和用于登录的浏览器窗口。登录由你自己完成。容器内的登录和挂机尚未用真实账户测试。
+- 📖 [Wiki: 命令行与服务器模式](https://github.com/Rheinwolf/steam-idle-automation/wiki/zh-CN-Command-Line-and-Server)
 
 ## 路线图
 
@@ -257,6 +269,7 @@ Steam Idle Automation 以 **两个独立程序** 提供，你可以分别安装�
 | 3.9.5 | 在其他设备（如 Steam Deck）上玩游戏时暂停挂机 | ✅ |
 | 3.9.6 | 收藏夹按规则自动填充（试用版、100 %、类型、标签、评价……），带预览和备份 | ✅ |
 | 3.9.7 | 像真实通关一样的解锁节奏：顺序和间隔来自全球解锁率或好友的公开资料 | ✅ |
+| 3.9.8 | 命令行与无窗口服务器模式，另有内置 Steam 的 Docker 镜像 | ✅ |
 
 ## 社区
 

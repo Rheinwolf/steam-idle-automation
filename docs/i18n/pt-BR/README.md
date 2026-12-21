@@ -102,6 +102,18 @@ O programa fala **MCP** (Model Context Protocol), o padrão aberto que Claude, C
 - Nunca entrega a chave da Steam Web API, cookies de login, o código do celular nem seu segredo. Linhas do log são filtradas.
 - 📖 [Wiki: Assistentes de IA (MCP)](https://github.com/Rheinwolf/steam-idle-automation/wiki/pt-BR-AI-Assistants) · [docs/MCP.md](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/MCP.md) · [Claude Skill](https://github.com/Rheinwolf/steam-idle-automation/tree/main/integrations/claude-skill)
 
+## ⌨️ Linha de comando e modo servidor (novo na 3.9.8)
+
+Inicie, pare e acompanhe tudo com comandos de texto, ou deixe o programa rodando sem janela, por exemplo num servidor doméstico. O Steam precisa estar aberto e conectado lá. Só este computador e a sua conta de usuário podem usar isso.
+
+```bash
+steam-idle status
+steam-idle start playtime
+steam-idle serve playtime
+```
+
+- **Imagem Docker:** `ghcr.io/rheinwolf/steam-idle-automation:server` com Steam e uma janela de navegador para o login. O login é você quem faz. Login e acúmulo de tempo no contêiner ainda não foram testados com uma conta real.
+- 📖 [Wiki: Linha de comando e modo servidor](https://github.com/Rheinwolf/steam-idle-automation/wiki/pt-BR-Command-Line-and-Server)
 
 ## Roteiro
 
@@ -257,6 +269,7 @@ O programa fala **MCP** (Model Context Protocol), o padrão aberto que Claude, C
 | 3.9.5 | O idle pausa enquanto você joga em outro dispositivo (ex.: Steam Deck) | ✅ |
 | 3.9.6 | As coleções se enchem sozinhas por regras (demos, 100 %, gênero, tags, avaliação …), com prévia e backup | ✅ |
 | 3.9.7 | Ritmo de desbloqueio como uma jogatina real: ordem e pausas pelas taxas mundiais ou pelo perfil público de um amigo | ✅ |
+| 3.9.8 | Linha de comando e modo servidor sem janela, além de uma imagem Docker com Steam | ✅ |
 
 ## Comunidade
 
