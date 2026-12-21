@@ -84,8 +84,17 @@ def key_dir() -> Path:
     return default_dir()
 
 
+def _inside(folder: Path, name: str) -> str:
+    """``folder/name`` as a real path, refused when ``name`` would lead out of the folder."""
+    base = os.path.realpath(os.fspath(folder))
+    full = os.path.realpath(os.path.join(base, name))
+    if not full.startswith(base + os.sep):
+        raise ValueError(f"not a key file name: {name!r}")
+    return full
+
+
 def key_file() -> Path:
-    return key_dir() / FILE_NAME
+    return Path(_inside(key_dir(), FILE_NAME))
 
 
 def set_key_dir(path: Optional[Path]) -> None:
@@ -180,7 +189,8 @@ def _dpapi():
 def _read_file(path: Path) -> Optional[dict]:
     """The parsed file; {} while another process is still writing it; None when missing."""
     try:
-        text = path.read_text(encoding="utf-8")
+        with open(_inside(path.parent, path.name), encoding="utf-8") as fh:
+            text = fh.read()
     except FileNotFoundError:
         return None
     except OSError:
@@ -226,9 +236,9 @@ def _open_entry(data: dict) -> tuple[Optional[bytes], str]:
 
 def _create(path: Path) -> tuple[Optional[bytes], str, str]:
     """Makes a new key. Returns (key, vault, error); (None, "", "") = someone else was faster."""
-    path.parent.mkdir(parents=True, exist_ok=True)
+    os.makedirs(os.path.dirname(_inside(path.parent, path.name)), exist_ok=True)
     try:
-        fd = os.open(str(path), os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+        fd = os.open(_inside(path.parent, path.name), os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
     except FileExistsError:
         return None, "", ""
     key = os.urandom(KEY_BYTES)
@@ -282,7 +292,7 @@ def master_key() -> Optional[bytes]:
             if _stale(path):
                 # Empty/broken for a long time: nothing was ever sealed with it -> start over.
                 try:
-                    path.replace(path.with_name(FILE_NAME + ".broken"))
+                    os.replace(_inside(path.parent, FILE_NAME), _inside(path.parent, FILE_NAME + ".broken"))
                 except OSError:
                     break
                 continue
@@ -293,7 +303,7 @@ def master_key() -> Optional[bytes]:
 
 def _stale(path: Path) -> bool:
     try:
-        return time.time() - path.stat().st_mtime > 30
+        return time.time() - os.stat(_inside(path.parent, path.name)).st_mtime > 30
     except OSError:
         return False
 

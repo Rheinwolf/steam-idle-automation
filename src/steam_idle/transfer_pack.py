@@ -121,6 +121,15 @@ def open_pack(pack: object, password: str) -> dict:
     return content
 
 
+def _inside(folder: Path, name: str) -> str:
+    """``folder/name`` as a real path, refused when ``name`` would lead out of the folder."""
+    base = os.path.realpath(os.fspath(folder))
+    full = os.path.realpath(os.path.join(base, name))
+    if not full.startswith(base + os.sep):
+        raise ValueError(f"not a data file name: {name!r}")
+    return full
+
+
 def build_content(secrets: dict, data_dir: Optional[Path], app: str) -> dict:
     """Only non-empty secrets; the remote's certificate files from the data folder when present."""
     from . import secret_box
@@ -129,11 +138,11 @@ def build_content(secrets: dict, data_dir: Optional[Path], app: str) -> dict:
     files = {}
     if data_dir is not None:
         for name in FILE_NAMES:
-            path = Path(data_dir) / name
             try:
+                path = Path(_inside(Path(data_dir), name))
                 if path.is_file() and not path.is_symlink() and path.stat().st_size <= MAX_FILE:
                     files[name] = path.read_text(encoding="utf-8")
-            except (OSError, UnicodeDecodeError):
+            except (OSError, UnicodeDecodeError, ValueError):
                 pass
     return {"secrets": clean, "files": files, "app": app,
             "created": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}

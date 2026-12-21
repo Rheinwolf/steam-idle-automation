@@ -18,7 +18,7 @@ from steam_idle import key_vault  # noqa: E402
 
 # A plain key file, so tests that swap the Windows DPAPI for a fake one still open it.
 _key = os.urandom(key_vault.KEY_BYTES)
-(Path(os.environ["SIA_KEY_DIR"]) / key_vault.FILE_NAME).write_text(json.dumps({
+key_vault.key_file().write_text(json.dumps({
     "format": key_vault.FORMAT, "version": 1, "vault": "file", "kid": key_vault.kid_of(_key),
     "key": base64.b64encode(_key).decode("ascii")}), encoding="utf-8")
 key_vault.reset()
