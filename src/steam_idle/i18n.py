@@ -2689,7 +2689,7 @@ TEXTS = {
     },
 }
 
-# v3.8.3: 14 more languages, one module per language in steam_idle/locales/.
+# v3.8.3: 15 more languages, one module per language in steam_idle/locales/.
 # Imported explicitly (not by name at runtime) so PyInstaller bundles them.
 from .locales import (  # noqa: E402
     ar, es, fr, hi, it, ja, ko, nl, pl, pt_BR, ru, tr, uk, zh_CN, zh_TW,
