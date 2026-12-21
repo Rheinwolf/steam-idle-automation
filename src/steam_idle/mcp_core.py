@@ -129,7 +129,7 @@ def _wiki_pages(folder: Optional[Path]) -> list[str]:
     if folder is None:
         return []
     names = []
-    for f in sorted(folder.glob("*.md")):
+    for f in sorted(folder.glob("*.md"), key=lambda p: p.name):  # same order on every system (Windows paths ignore case)
         stem = f.stem
         if stem.startswith("_") or any(stem.startswith(lang + "-") for lang in WIKI_LANGS):
             continue
