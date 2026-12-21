@@ -145,7 +145,11 @@ class OverviewPage(QWidget):
         root.addWidget(self.overall)
         self.overall_text = CaptionLabel("", self)
         self.overall_text.setWordWrap(True)
-        root.addWidget(self.overall_text)
+        self.total_text = CaptionLabel("", self)     # all modes side by side
+        below = QHBoxLayout()
+        below.addWidget(self.overall_text, 1)
+        below.addWidget(self.total_text)
+        root.addLayout(below)
 
         # what belongs to the run
         flt = QHBoxLayout()
@@ -309,6 +313,8 @@ class OverviewPage(QWidget):
             return t("qt_starting")
         if snap.own_play:
             return t("play_paused_status", games=", ".join(snap.own_play))
+        if snap.other_play:
+            return t("od_paused_status", games=snap.other_play)
         if self.mode in snap.schedule_paused:
             return t("qt_paused_schedule")
         return t("standby_card_value") if state.standby else ""
@@ -336,7 +342,8 @@ class OverviewPage(QWidget):
             self.card_running.set(t("standby_card_value") if state.standby else f"{state.active} / {state.slots}")
             self.card_queue.set(number(waiting))
             self.card_done.set(f"{number(view.done)} / {number(view.counted)}", f"{view.fraction * 100:.1f} %")
-            self.card_eta.set(*snap.eta)
+            self.card_eta.set(snap.eta.value, snap.eta.sub)
+            self.card_eta.setToolTip(snap.eta.why)
             self.overall.setValue(int(view.fraction * 1000))
             if achievements and snap.ach_line:
                 text = snap.ach_line
@@ -354,6 +361,11 @@ class OverviewPage(QWidget):
             self.retry_btn.setVisible(self.model.tab == ACH_TAB_CHECKED and counts[ACH_TAB_CHECKED] > 0)
         self.count_label.setText(t("qt_rows_shown", shown=number(self.model.rowCount()),
                                    total=number(len(self.model.all_rows()))))
+        total = snap.total if snap else None
+        self.total_text.setVisible(bool(total and total.why))
+        if total and total.why:
+            self.total_text.setText(f"{t('total_eta_title')}: {total.value}" + (f" · {total.sub}" if total.sub else ""))
+            self.total_text.setToolTip(total.why)
         gpu = gpu_guard.gpu_render_modules()
         self.render_label.setText(t("qt_gpu_warn", dlls=", ".join(gpu)) if gpu
                                   else t("qt_render_info", backend=gpu_guard.qt_render_backend()))

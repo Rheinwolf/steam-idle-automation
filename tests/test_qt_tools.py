@@ -373,6 +373,24 @@ class QtToolsTest(unittest.TestCase):
         self.cd.open_collections(self.win)
         self.assertEqual(self.said, [self.t("coll_no_steam"), self.t("coll_need_games")])
 
+    # -- overview --------------------------------------------------------------------------------
+    def test_repaired_file_is_reported(self):
+        with mock.patch("steam_idle.safe_store.last_status",
+                        lambda p: "recovered" if p == cfg.DONE_FILE else "ok"):
+            self.engine._report_repairs()
+        self.assertEqual(self.log, [self.t("store_recovered", file=cfg.DONE_FILE.name)])
+
+    def test_other_device_and_waiting(self):
+        import dataclasses
+        page, snap = self.win.overview, self.engine.snapshot("playtime")
+        self.assertIn(self.t("eta_tip_title_pt"), snap.eta.why)
+        busy = dataclasses.replace(snap.playtime, on=True)
+        page.on_snapshot(dataclasses.replace(snap, playtime=busy, other_play="Portal 2 on Steam Deck"))
+        self.assertEqual(page.state_label.text(), self.t("od_paused_status", games="Portal 2 on Steam Deck"))
+        waiting = SimpleNamespace(waiting_for_games=True)
+        self.s.auto_refresh_minutes = 0
+        self.assertEqual(self.engine._eta_text("playtime", waiting).sub, self.t("standby_manual_hint"))
+
     # -- Claude ----------------------------------------------------------------------------------
     def test_connect_claude(self):
         s, opened = self.s, []
