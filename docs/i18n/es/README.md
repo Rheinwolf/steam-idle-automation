@@ -238,6 +238,7 @@ El programa habla **MCP** (Model Context Protocol), el estándar abierto que ent
 | 1.3.2 | Versión de Windows completa de 1.3.1 (pruebas de Flutter también en Windows) | ✅ |
 | 1.3.3 | Siempre el SQLite más reciente en ambos programas, versión en la gestión de cachés | ✅ |
 | 1.3.4 | Gestión de cachés en directo y correcta, caché de Free Packages con todos los tipos | ✅ |
+| 1.3.5 | Instalador de Windows de prueba para cada pull request (probar antes de publicar) | ✅ |
 
 ## Comunidad
 

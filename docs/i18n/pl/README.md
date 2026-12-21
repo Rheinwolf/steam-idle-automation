@@ -238,6 +238,7 @@ Program mówi **MCP** (Model Context Protocol) – otwartym standardem, który r
 | 1.3.2 | Pełne wydanie 1.3.1 dla Windows (testy Flutter także w Windows) | ✅ |
 | 1.3.3 | Zawsze najnowszy SQLite w obu programach, wersja w zarządzaniu pamięcią podręczną | ✅ |
 | 1.3.4 | Zarządzanie pamięcią podręczną na żywo i poprawne, pamięć Free Packages ze wszystkimi rodzajami | ✅ |
+| 1.3.5 | Podglądowy instalator Windows dla każdego pull requesta (test przed wydaniem) | ✅ |
 
 ## Społeczność
 

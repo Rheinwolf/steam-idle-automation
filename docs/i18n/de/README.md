@@ -243,6 +243,7 @@ Das Programm spricht **MCP** (Model Context Protocol), den offenen Standard, den
 | 1.3.2 | Vollständiges Windows-Release von 1.3.1 (Flutter-Tests auch unter Windows) | ✅ |
 | 1.3.3 | Immer die neueste SQLite in beiden Programmen, Version in der Cache-Verwaltung | ✅ |
 | 1.3.4 | Cache-Verwaltung live und korrekt, Free-Packages-Cache mit allen Arten | ✅ |
+| 1.3.5 | Vorab-Windows-Setup für jeden Pull Request (vor dem Release testen) | ✅ |
 
 ## Community
 

@@ -9,6 +9,11 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [1.3.5] – 2026-12-21
+
+### Eklendi – Yeni bir sürümü yayımlanmadan önce deneme
+- **Her pull request için ön izleme kurulumu:** yeni bir workflow, bir pull request açılır ya da güncellenir güncellenmez iki programı da (x64) içeren Windows kurulumunu testlerle aynı anda derler. Yaklaşık 15 dakika sonra kurulup denenebilir; testler, birleştirme ve tüm yayın sürecinin bitmesi beklenmez. Yayının kendi kurulumu yine iki mimariyi de (x64 ve ARM64) içerir.
+
 ## [1.3.4] – 2026-12-21
 
 ### Düzeltildi – Önbellek yönetimi doğru sayıları canlı gösteriyor
