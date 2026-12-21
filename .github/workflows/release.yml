@@ -4,7 +4,8 @@ name: Release and package
 # both programs – Python/Tkinter and Flutter/Dart. Release notes: changes of both
 # programs ONCE at the top (from CHANGELOG.md, since v3.6.4), then one section per
 # program with only its own changes (CHANGELOG-Python.md / CHANGELOG-Flutter.md):
-# - Source ZIP + GHCR Docker package
+# - Source ZIP + GHCR Docker package (:X.Y.Z, :latest) and, since v3.9.8, the
+#   server image with a Steam client (:X.Y.Z-server, :server)
 # - Windows: ONE animated Windows Setup (v3.6.7) for both programs and both
 #   architectures (x64/ARM64, picked by itself); each program still gets its
 #   own folder, uninstaller and update check
@@ -188,6 +189,47 @@ jobs:
           docker build -t "$image:${{ steps.v.outputs.version }}" -t "$image:latest" .
           docker push "$image:${{ steps.v.outputs.version }}"
           docker push "$image:latest"
+
+  server-image:
+    # v3.9.8: second package tag with a Steam client and the server mode (Linux x86-64).
+    # Steam itself is downloaded from Valve at the first start, it is not in the image.
+    needs: release
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      # SHA-256 repository: actions/checkout is not supported, use plain git.
+      - name: Check out (SHA-256 repository)
+        shell: bash
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth 1 origin "$GITHUB_SHA"
+          git checkout -q FETCH_HEAD
+
+      - name: Build and test
+        run: |
+          docker build -q -f packaging/server/Dockerfile -t steam-idle-server .
+          packaging/server/smoke.sh steam-idle-server
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3.7.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
+
+      - name: Publish the server image
+        run: |
+          image="ghcr.io/${GITHUB_REPOSITORY,,}"
+          for tag in "$(cat VERSION)-server" server; do
+            docker tag steam-idle-server "$image:$tag"
+            docker push "$image:$tag"
+          done
 
   build-windows:
     needs: release

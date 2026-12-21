@@ -206,6 +206,16 @@ class CommandLineTests(unittest.TestCase):
 
 
 class SteamStateTests(unittest.TestCase):
+    def test_steam_without_any_installed_game_is_found(self):
+        from steam_idle.library import find_steam_folder
+        with tempfile.TemporaryDirectory() as tmp:
+            steam = Path(tmp) / ".steam" / "steam"
+            (steam / "linux64").mkdir(parents=True)
+            (steam / "linux64" / "steamclient.so").write_bytes(b"")
+            self.assertIsNone(find_steam_folder(platform="linux", home=Path(tmp)))
+            (steam / "config").mkdir()
+            self.assertEqual(find_steam_folder(platform="linux", home=Path(tmp)), steam)
+
     def test_answers(self):
         self.assertEqual(steam_state.classify(0, "STATUS probe ok"), steam_state.OK)
         self.assertEqual(steam_state.classify(3, "ConnectToGlobalUser failed"), steam_state.LOGGED_OUT)
