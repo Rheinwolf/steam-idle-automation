@@ -79,7 +79,7 @@ from .steam_login import LoginCaptureResult, capture_steam_login, clear_login_pr
 from .steamworks import SteamworksError, find_dll
 from .virtual_table import VirtualTable
 from . import handoff, self_update
-from . import ai_server, autostart, catalog, tray, tray_panel, window_memory, card_farming, profile_features, collections_tidy, dialog_place, free_watch, play_detect, key_redeem, license_cleanup, mcp_setup, price_target, purchase_result, qrcodegen, refund_guard, remote_server, remote_tls, savegames, stats_dashboard, storage, updater, wishlist
+from . import ai_server, autostart, catalog, stats_editor, tray, tray_panel, window_memory, card_farming, profile_features, collections_tidy, dialog_place, free_watch, play_detect, key_redeem, license_cleanup, mcp_setup, price_target, purchase_result, qrcodegen, refund_guard, remote_server, remote_tls, savegames, schedule, stats_dashboard, storage, updater, wishlist
 
 # Emergency brake for silent session renewals inside the Free Packages pipeline
 RENEW_BRAKE_MAX = 3
@@ -376,12 +376,12 @@ def apply_theme(root: tk.Tk) -> ttk.Style:
 # v3.4.8: which settings group goes into which column, for 1, 2 and 3 columns.
 # Fixed on purpose: a group never jumps to another column when something opens or closes.
 SETTINGS_COLUMNS = {
-    1: [["group_account", "group_run", "group_library", "group_extras", "cache_group",
-         "remote_group", "ai_group", "free_group_session", "free_group_pipeline"]],
-    2: [["group_account", "group_run", "group_library", "remote_group", "ai_group"],
-        ["group_extras", "cache_group", "free_group_session", "free_group_pipeline"]],
-    3: [["group_account", "group_run"],
-        ["group_library", "group_extras"],
+    1: [["group_account", "security_group", "group_run", "schedule_group", "group_library", "group_extras", "editor_group",
+         "cache_group", "remote_group", "ai_group", "free_group_session", "free_group_pipeline"]],
+    2: [["group_account", "security_group", "group_run", "schedule_group", "group_library", "remote_group", "ai_group"],
+        ["group_extras", "editor_group", "cache_group", "free_group_session", "free_group_pipeline"]],
+    3: [["group_account", "security_group", "group_run", "schedule_group"],
+        ["group_library", "group_extras", "editor_group"],
         ["cache_group", "remote_group", "ai_group", "free_group_session", "free_group_pipeline"]],
 }
 
@@ -479,6 +479,11 @@ class App:
         self._card_ui_hook = None
         self._play_detector = play_detect.PlayDetector()
         self._play_next_check = 0.0
+        # v3.8.1: idle schedules
+        self._schedule_watcher = schedule.ScheduleWatcher()
+        self._schedule_paused: set[str] = set()
+        self._schedule_next_check = time.monotonic() + 20.0  # let an autostart resume first
+        self._schedule_first = True
         self.playtime_scheduler: Optional[Scheduler] = None
         self.playtime_snapshot: Optional[Snapshot] = None
         self.ach_scheduler: Optional[Scheduler] = None
@@ -1537,7 +1542,10 @@ class App:
 
         self._build_remote_group(inner, 6)
         self._build_ai_group(inner)
+        self._build_editor_group(inner)
         self._build_cache_group(inner)
+        self._build_security_group(inner)
+        self._build_schedule_group(inner)
 
         actions = ttk.Frame(inner)
         actions.grid(row=1, column=0, columnspan=3, sticky="w", pady=(2, 6))
@@ -2895,6 +2903,7 @@ class App:
         else:
             self._free_eta_last_tick = None
         self._check_own_play(now)
+        self._check_schedule(now)
         self._tray_tick(now)
         self._update_controls()
         self._update_total_eta()
@@ -3236,6 +3245,261 @@ class App:
         entry.focus_set()
 
     # -- AI assistants (MCP, v3.5.3) ------------------------------------------
+    # v3.8.0 stats & achievement editor (B): every option of the editor window, defaults = recommended
+    _EDITOR_BOOLS = ("stats_editor_enabled", "stats_show_protected", "stats_show_avgrate", "stats_respect_limits",
+                     "stats_respect_increment_only", "stats_respect_max_change", "stats_edit_protected",
+                     "stats_backup", "stats_reset_enabled", "stats_reset_achievements_too", "achv_confirm",
+                     "achv_fetch_percent", "achv_allow_protected")
+    _EDITOR_NUMBERS = ("stats_float_decimals", "stats_warn_percent", "stats_warn_absolute", "stats_backup_keep",
+                       "stats_save_wait_seconds")
+
+    def _build_editor_group(self, inner: ttk.Frame) -> None:
+        t, s = self.t, self.settings
+        grp = ttk.Labelframe(inner, text="📊 " + t("editor_group"), padding=(10, 6))
+        self._settings_groups["editor_group"] = grp
+        ttk.Label(grp, text=t("editor_intro"), style="Muted.TLabel", wraplength=820, justify="left"
+                  ).pack(anchor="w", pady=(0, 4))
+        for key in self._EDITOR_BOOLS:
+            self.vars[key] = tk.BooleanVar(value=bool(getattr(s, key)))
+        for key in self._EDITOR_NUMBERS:
+            self.vars[key] = tk.StringVar(value=f"{getattr(s, key):g}" if isinstance(getattr(s, key), float)
+                                          else str(getattr(s, key)))
+
+        def section(key: str) -> None:
+            ttk.Label(grp, text=t(key), style="Hint.TLabel").pack(anchor="w", pady=(6, 1))
+
+        def check(key: str) -> None:
+            ttk.Checkbutton(grp, text=t(key), variable=self.vars[key]).pack(anchor="w")
+
+        def number(key: str, lo: float, hi: float, step: float, width: int = 8) -> None:
+            row = ttk.Frame(grp)
+            row.pack(anchor="w", pady=1)
+            ttk.Label(row, text=t(key)).pack(side="left")
+            ttk.Spinbox(row, from_=lo, to=hi, increment=step, width=width,
+                        textvariable=self.vars[key]).pack(side="left", padx=(6, 0))
+
+        section("editor_section_stats")
+        check("stats_editor_enabled")
+        check("stats_show_protected")
+        check("stats_show_avgrate")
+        number("stats_float_decimals", 0, 6, 1, 4)
+        section("editor_section_safety")
+        check("stats_respect_limits")
+        check("stats_respect_increment_only")
+        check("stats_respect_max_change")
+        check("stats_edit_protected")
+        section("editor_section_warn")
+        self._stats_confirm_labels = {m: t("stats_confirm_" + m) for m in stats_editor.CONFIRM_MODES}
+        self.vars["stats_confirm"] = tk.StringVar(value=self._stats_confirm_labels.get(
+            s.stats_confirm, self._stats_confirm_labels["always"]))
+        row = ttk.Frame(grp)
+        row.pack(anchor="w", pady=1)
+        ttk.Label(row, text=t("stats_confirm_label")).pack(side="left")
+        ttk.Combobox(row, values=list(self._stats_confirm_labels.values()), width=30, state="readonly",
+                     textvariable=self.vars["stats_confirm"]).pack(side="left", padx=(6, 0))
+        number("stats_warn_percent", 0, 1_000_000, 100, 10)
+        number("stats_warn_absolute", 0, 2_000_000_000, 1000, 12)
+        ttk.Label(grp, text=t("stats_warn_hint"), style="Muted.TLabel", wraplength=820, justify="left"
+                  ).pack(anchor="w")
+        section("editor_section_backup")
+        check("stats_backup")
+        number("stats_backup_keep", 0, 1000, 1, 6)
+        number("stats_save_wait_seconds", 1, 120, 1, 5)
+        check("stats_reset_enabled")
+        check("stats_reset_achievements_too")
+        section("editor_section_ach")
+        check("achv_confirm")
+        check("achv_fetch_percent")
+        check("achv_allow_protected")
+        self._achv_filter_labels = {m: t("achv_show_" + m) for m in stats_editor.ACHV_FILTERS}
+        self.vars["achv_default_filter"] = tk.StringVar(value=self._achv_filter_labels.get(
+            s.achv_default_filter, self._achv_filter_labels["all"]))
+        row = ttk.Frame(grp)
+        row.pack(anchor="w", pady=1)
+        ttk.Label(row, text=t("achv_default_filter")).pack(side="left")
+        ttk.Combobox(row, values=list(self._achv_filter_labels.values()), width=18, state="readonly",
+                     textvariable=self.vars["achv_default_filter"]).pack(side="left", padx=(6, 0))
+
+    def _editor_apply(self) -> None:
+        """Copy the editor options from the form into the settings (invalid numbers keep the old value)."""
+        if "stats_editor_enabled" not in self.vars:
+            return
+        s = self.settings
+        values: dict = {k: getattr(s, k) for k in stats_editor.DEFAULTS}
+        for key in self._EDITOR_BOOLS:
+            values[key] = bool(self.vars[key].get())
+        for key in self._EDITOR_NUMBERS:
+            text = str(self.vars[key].get()).strip().replace(",", ".")
+            try:
+                float(text)
+                values[key] = text
+            except ValueError:
+                pass
+        chosen = self.vars["stats_confirm"].get()
+        values["stats_confirm"] = next((m for m, lbl in self._stats_confirm_labels.items() if lbl == chosen),
+                                       s.stats_confirm)
+        chosen = self.vars["achv_default_filter"].get()
+        values["achv_default_filter"] = next((m for m, lbl in self._achv_filter_labels.items() if lbl == chosen),
+                                             s.achv_default_filter)
+        for key, value in stats_editor.normalize_options(values).items():
+            setattr(s, key, value)
+    # ---- v3.7.9: encryption (AES-256-GCM, master key in the system vault) + transfer package ----
+
+    def _build_security_group(self, inner: ttk.Frame) -> None:
+        t = self.t
+        grp = ttk.Labelframe(inner, text=t("security_group"), padding=(10, 6))
+        self._settings_groups["security_group"] = grp
+        ttk.Label(grp, text=t("security_intro"), style="Muted.TLabel", wraplength=820, justify="left"
+                  ).pack(anchor="w", pady=(0, 4))
+        self.security_state_var = tk.StringVar(value="")
+        ttk.Label(grp, textvariable=self.security_state_var, style="Hint.TLabel", wraplength=820, justify="left"
+                  ).pack(anchor="w", pady=(0, 4))
+        row = ttk.Frame(grp)
+        row.pack(anchor="w")
+        ttk.Button(row, text="📦 " + t("transfer_export"), command=self._transfer_export).pack(side="left")
+        ttk.Button(row, text="📥 " + t("transfer_import"), command=self._transfer_import).pack(side="left", padx=(8, 0))
+        ttk.Label(grp, text=t("transfer_hint"), style="Muted.TLabel", wraplength=820, justify="left"
+                  ).pack(anchor="w", pady=(4, 0))
+        self._security_refresh()
+
+    def _security_refresh(self) -> None:
+        from . import key_vault
+        key = key_vault.master_key()
+        vault = key_vault.vault_name()
+        if key is None:
+            text = self.t("security_state_locked", vault=self.t("vault_" + (vault or "file").replace("-", "_")),
+                          error=key_vault.last_error() or "?")
+        else:
+            text = self.t("security_state_ok", vault=self.t("vault_" + vault.replace("-", "_")))
+            if vault == "file":
+                text += " " + self.t("vault_file_warning", path=str(key_vault.key_file()))
+        if getattr(self, "security_state_var", None) is not None:
+            self.security_state_var.set(text)
+
+    def _ask_transfer_password(self, confirm: bool) -> Optional[str]:
+        """Small modal dialog: password (twice when ``confirm``). None = cancelled."""
+        from . import transfer_pack
+        t = self.t
+        win = tk.Toplevel(self.root)
+        win.title(t("transfer_password_title"))
+        win.transient(self.root)
+        win.resizable(False, False)
+        frame = ttk.Frame(win, padding=12)
+        frame.pack(fill="both", expand=True)
+        ttk.Label(frame, text=t("transfer_password_export" if confirm else "transfer_password_import",
+                                n=transfer_pack.MIN_PASSWORD), wraplength=420, justify="left"
+                  ).grid(row=0, column=0, columnspan=2, sticky="w", pady=(0, 8))
+        first, second = tk.StringVar(), tk.StringVar()
+        ttk.Label(frame, text=t("transfer_password")).grid(row=1, column=0, sticky="w")
+        entry = ttk.Entry(frame, textvariable=first, show="•", width=36)
+        entry.grid(row=1, column=1, sticky="we", padx=(8, 0))
+        if confirm:
+            ttk.Label(frame, text=t("transfer_password_again")).grid(row=2, column=0, sticky="w", pady=(4, 0))
+            ttk.Entry(frame, textvariable=second, show="•", width=36).grid(row=2, column=1, sticky="we",
+                                                                         padx=(8, 0), pady=(4, 0))
+        problem = tk.StringVar(value="")
+        ttk.Label(frame, textvariable=problem, foreground="#c0392b").grid(row=3, column=0, columnspan=2, sticky="w")
+        result: list[Optional[str]] = [None]
+
+        def ok(*_a) -> None:
+            pw = first.get()
+            if confirm and len(pw) < transfer_pack.MIN_PASSWORD:
+                problem.set(t("transfer_password_short", n=transfer_pack.MIN_PASSWORD))
+                return
+            if confirm and pw != second.get():
+                problem.set(t("transfer_password_mismatch"))
+                return
+            if not pw:
+                return
+            result[0] = pw
+            win.destroy()
+
+        buttons = ttk.Frame(frame)
+        buttons.grid(row=4, column=0, columnspan=2, sticky="e", pady=(10, 0))
+        ttk.Button(buttons, text="OK", style="Accent.TButton", command=ok).pack(side="left")
+        ttk.Button(buttons, text=t("transfer_cancel"),
+                   command=win.destroy).pack(side="left", padx=(8, 0))
+        win.bind("<Return>", ok)
+        win.bind("<Escape>", lambda _e: win.destroy())
+        entry.focus_set()
+        try:
+            win.grab_set()
+        except tk.TclError:
+            pass
+        self.root.wait_window(win)
+        return result[0]
+
+    def _transfer_secrets(self) -> dict:
+        """The secrets as they are now (form fields win over the stored settings)."""
+        from . import secret_box
+        s = self.settings
+        values = {k: str(getattr(s, k, "") or "") for k in secret_box.SECRET_KEYS}
+        for k in ("api_key", "itad_key", "free_sessionid", "free_steam_login_secure"):
+            if k in self.vars:
+                values[k] = str(self.vars[k].get() or "")
+        return values
+
+    def _transfer_export(self) -> None:
+        from . import transfer_pack
+        t = self.t
+        secrets_now = transfer_pack.build_content(self._transfer_secrets(), cfg.DATA_DIR, f"python {__version__}")
+        if not secrets_now["secrets"]:
+            messagebox.showinfo(t("security_group"), t("transfer_nothing"), parent=self.root)
+            return
+        password = self._ask_transfer_password(confirm=True)
+        if not password:
+            return
+        target = filedialog.asksaveasfilename(parent=self.root, title=t("transfer_export"),
+                                              initialfile=transfer_pack.default_name(),
+                                              defaultextension=transfer_pack.SUFFIX,
+                                              filetypes=[(t("transfer_filetype"), "*" + transfer_pack.SUFFIX)])
+        if not target:
+            return
+        try:
+            transfer_pack.write_file(Path(target), secrets_now, password)
+        except (OSError, safe_store.StoreError, transfer_pack.TransferError) as exc:
+            messagebox.showerror(t("security_group"), str(exc), parent=self.root)
+            return
+        self._append(t("transfer_exported", file=Path(target).name, n=len(secrets_now["secrets"])), component="security")
+        messagebox.showinfo(t("security_group"), t("transfer_exported", file=Path(target).name,
+                                                    n=len(secrets_now["secrets"])), parent=self.root)
+
+    def _transfer_import(self) -> None:
+        from . import transfer_pack
+        t = self.t
+        source = filedialog.askopenfilename(parent=self.root, title=t("transfer_import"),
+                                            filetypes=[(t("transfer_filetype"), "*" + transfer_pack.SUFFIX),
+                                                       ("*", "*")])
+        if not source:
+            return
+        password = self._ask_transfer_password(confirm=False)
+        if not password:
+            return
+        try:
+            content = transfer_pack.read_file(Path(source), password)
+        except transfer_pack.TransferError as exc:
+            key = "transfer_wrong_password" if exc.code == "password" else "transfer_bad_file"
+            messagebox.showerror(t("security_group"), t(key), parent=self.root)
+            return
+        secrets_in = transfer_pack.secrets_of(content)
+        s = self.settings
+        for k, v in secrets_in.items():
+            setattr(s, k, v)
+            if k in self.vars:
+                self.vars[k].set(v)
+        if secrets_in.get("free_sessionid") or secrets_in.get("free_steam_login_secure"):
+            s.free_save_cookies = True
+            if "free_save_cookies" in self.vars:
+                self.vars["free_save_cookies"].set(True)
+        files = transfer_pack.restore_files(content, cfg.DATA_DIR)
+        ok = self._save_settings()
+        msg = t("transfer_imported", n=len(secrets_in))
+        if files:
+            msg += " " + t("transfer_imported_remote")
+        self._append(msg, component="security")
+        if ok:
+            messagebox.showinfo(t("security_group"), msg, parent=self.root)
+
     def _build_ai_group(self, inner: ttk.Frame) -> None:
         t, s = self.t, self.settings
         grp = ttk.Labelframe(inner, text=t("ai_group"), padding=(10, 6))
@@ -4339,6 +4603,7 @@ class App:
         s.pause_when_playing = bool(self.vars["pause_when_playing"].get())
         s.pause_ignore = play_detect.parse_ignore_list(self.vars["pause_ignore"].get())
         s.steam_library = self._steam_library_mode()
+        self._editor_apply()
         s.extra_appids = parse_excluded(self.vars["extra_appids"].get())
         s.steam_path = self.vars["steam_path"].get().strip()
         s.unlock_achievements = False
@@ -6246,29 +6511,34 @@ class App:
 
     # -- achievement view (one game) ----------------------------------------
     def _open_achievement_view(self, appid: int, name: str) -> None:
-        """Window with every achievement of one game; unlock or lock single ones."""
+        """Window with every achievement (unlock/lock single ones) and every stat (edit values) of one game."""
         dll = self._dll()
         if dll is None:
             return
         t = self.t
+        opts = stats_editor.options_from(self.settings)
         win = tk.Toplevel(self.root)
         win.title(t("achv_title", name=name))
-        win.geometry("920x600")
+        win.geometry("980x640")
         win.configure(bg=PANEL)
-        head = ttk.Label(win, text=t("achv_loading", name=name), padding=(12, 10, 12, 4), justify="left")
+        book = ttk.Notebook(win)
+        book.pack(fill="both", expand=True, padx=6, pady=6)
+        ach_tab = ttk.Frame(book)
+        book.add(ach_tab, text=t("achv_tab_ach"))
+        head = ttk.Label(ach_tab, text=t("achv_loading", name=name), padding=(12, 10, 12, 4), justify="left")
         head.pack(fill="x")
-        ttk.Label(win, text=t("achv_hint"), padding=(12, 0, 12, 6), justify="left",
-                  foreground=MUTED, wraplength=880).pack(fill="x")
-        bar = ttk.Frame(win, padding=(12, 0, 12, 6))
+        ttk.Label(ach_tab, text=t("achv_hint"), padding=(12, 0, 12, 6), justify="left",
+                  foreground=MUTED, wraplength=900).pack(fill="x")
+        bar = ttk.Frame(ach_tab, padding=(12, 0, 12, 6))
         bar.pack(fill="x")
         search_var = tk.StringVar()
-        show_var = tk.StringVar(value="all")
+        show_var = tk.StringVar(value=opts["achv_default_filter"])
         ttk.Label(bar, text=t("achv_search")).pack(side="left")
         search = ttk.Entry(bar, textvariable=search_var, width=28)
         search.pack(side="left", padx=(4, 12))
         for key in ("all", "unlocked", "locked"):
             ttk.Radiobutton(bar, text=t(f"achv_show_{key}"), value=key, variable=show_var).pack(side="left", padx=3)
-        frame = ttk.Frame(win)
+        frame = ttk.Frame(ach_tab)
         frame.pack(fill="both", expand=True, padx=12)
         cols = ("state", "display", "desc", "when", "percent")
         tree = ttk.Treeview(frame, columns=cols, show="headings", selectmode="extended")
@@ -6280,7 +6550,16 @@ class App:
         tree.configure(yscrollcommand=scroll.set)
         scroll.pack(side="right", fill="y")
         tree.pack(side="left", fill="both", expand=True)
-        buttons = ttk.Frame(win, padding=12)
+        sel_bar = ttk.Frame(ach_tab, padding=(12, 6, 12, 0))
+        sel_bar.pack(fill="x")
+        ttk.Button(sel_bar, text=t("achv_select_all"), style="Compact.TButton",
+                   command=lambda: tree.selection_set(tree.get_children())).pack(side="left")
+        ttk.Button(sel_bar, text=t("achv_select_invert"), style="Compact.TButton",
+                   command=lambda: tree.selection_set([i for i in tree.get_children()
+                                                       if i not in set(tree.selection())])).pack(side="left", padx=6)
+        ttk.Button(sel_bar, text=t("achv_select_none"), style="Compact.TButton",
+                   command=lambda: tree.selection_set(())).pack(side="left")
+        buttons = ttk.Frame(ach_tab, padding=12)
         buttons.pack(fill="x")
         state: dict = {"rows": [], "busy": False}
 
@@ -6318,7 +6597,7 @@ class App:
 
             def work() -> None:
                 result = run_worker(appid, list_all=True, dll=dll, steam_path=self.settings.steam_path)
-                percents = fetch_global_percentages(appid) if result.rows else {}
+                percents = fetch_global_percentages(appid) if (result.rows and opts["achv_fetch_percent"]) else {}
                 apply_percentages(result.rows, percents)
 
                 def done() -> None:
@@ -6339,18 +6618,20 @@ class App:
         def change(unlock: bool) -> None:
             if state["busy"]:
                 return
-            names = plan_changes(state["rows"], tree.selection(), unlock)
+            allow = bool(opts["achv_allow_protected"])
+            names = plan_changes(state["rows"], tree.selection(), unlock, allow_protected=allow)
             if not names:
                 messagebox.showinfo(t("title"), t("achv_nothing_selected"), parent=win)
                 return
             key = "achv_confirm_unlock" if unlock else "achv_confirm_lock"
-            if not messagebox.askyesno(t("title"), t(key, n=len(names), name=name), parent=win):
+            if opts["achv_confirm"] and not messagebox.askyesno(t("title"), t(key, n=len(names), name=name),
+                                                                parent=win):
                 return
             set_busy(True, t("achv_saving"))
 
             def work() -> None:
                 result = run_worker(appid, unlock=names if unlock else (), lock=() if unlock else names,
-                                    dll=dll, steam_path=self.settings.steam_path)
+                                    dll=dll, steam_path=self.settings.steam_path, allow_protected=allow)
                 ok = sum(1 for _, r in result.changes if r in RESULTS_OK)
                 msg = (t("achv_error", error=result.error) if result.error
                        else t("achv_changed", ok=ok, n=len(names), name=name))
@@ -6371,6 +6652,327 @@ class App:
         b_reload = ttk.Button(buttons, text=t("achv_reload"), command=load)
         b_reload.pack(side="left")
         ttk.Button(buttons, text=t("free_skipped_close"), command=win.destroy).pack(side="right")
+        load()
+        if opts["stats_editor_enabled"]:
+            stats_tab = ttk.Frame(book)
+            book.add(stats_tab, text=t("achv_tab_stats"))
+            self._build_stats_tab(win, stats_tab, appid, name, dll, opts)
+
+    def _build_stats_tab(self, win: tk.Toplevel, tab: ttk.Frame, appid: int, name: str, dll: str,
+                         opts: dict) -> None:
+        """Stats editor (B): numeric stats of one game, pending changes, save with safety nets, backups, reset."""
+        t = self.t
+        se = stats_editor
+        dec = int(opts["stats_float_decimals"])
+        head = ttk.Label(tab, text=t("stats_loading", name=name), padding=(12, 10, 12, 4), justify="left")
+        head.pack(fill="x")
+        ttk.Label(tab, text=t("stats_hint"), padding=(12, 0, 12, 6), justify="left",
+                  foreground=MUTED, wraplength=900).pack(fill="x")
+        bar = ttk.Frame(tab, padding=(12, 0, 12, 6))
+        bar.pack(fill="x")
+        search_var = tk.StringVar()
+        show_var = tk.StringVar(value="all")
+        ttk.Label(bar, text=t("achv_search")).pack(side="left")
+        ttk.Entry(bar, textvariable=search_var, width=28).pack(side="left", padx=(4, 12))
+        for key in ("all", "changed", "nondefault"):
+            ttk.Radiobutton(bar, text=t(f"stats_show_{key}"), value=key, variable=show_var).pack(side="left", padx=3)
+        frame = ttk.Frame(tab)
+        frame.pack(fill="both", expand=True, padx=12)
+        cols = ("flags", "display", "name", "value", "new", "default", "range")
+        tree = ttk.Treeview(frame, columns=cols, show="headings", selectmode="extended")
+        for col, width, anchor in (("flags", 50, "center"), ("display", 220, "w"), ("name", 170, "w"),
+                                   ("value", 100, "e"), ("new", 100, "e"), ("default", 80, "e"),
+                                   ("range", 150, "w")):
+            tree.heading(col, text=t(f"stats_col_{col}"), anchor=anchor)
+            tree.column(col, width=width, anchor=anchor, stretch=col in ("display", "name"))
+        tree.tag_configure("pending", foreground=ACCENT)
+        tree.tag_configure("readonly", foreground=MUTED)
+        scroll = ttk.Scrollbar(frame, orient="vertical", command=tree.yview)
+        tree.configure(yscrollcommand=scroll.set)
+        scroll.pack(side="right", fill="y")
+        tree.pack(side="left", fill="both", expand=True)
+        row1 = ttk.Frame(tab, padding=(12, 6, 12, 0))
+        row1.pack(fill="x")
+        row2 = ttk.Frame(tab, padding=12)
+        row2.pack(fill="x")
+        state: dict = {"rows": [], "pending": {}, "busy": False}
+
+        def by_name() -> dict:
+            return {r.name: r for r in state["rows"]}
+
+        def range_text(row) -> str:
+            if row.min is None and row.max is None:
+                return t("stats_range_any")
+            lo = "−∞" if row.min is None else se.format_value(row.min, row.kind, dec)
+            hi = "∞" if row.max is None else se.format_value(row.max, row.kind, dec)
+            return f"{lo} … {hi}"
+
+        def readonly_reason(row) -> str:
+            if row.kind == se.KIND_AVGRATE:
+                return t("stats_reason_avgrate")
+            if row.protected and not opts["stats_edit_protected"]:
+                return t("stats_reason_protected")
+            return ""
+
+        def render() -> None:
+            rows = se.visible_rows(state["rows"], opts, search_var.get(), show_var.get(), state["pending"])
+            tree.delete(*tree.get_children())
+            for row in rows:
+                flags = ("🔒" if row.protected else "") + ("⤒" if row.increment_only else "") + \
+                        ("⌀" if row.kind == se.KIND_AVGRATE else "")
+                new = state["pending"].get(row.name)
+                tags = ("pending",) if new is not None else (("readonly",) if readonly_reason(row) else ())
+                tree.insert("", "end", iid=row.name, tags=tags, values=(
+                    flags, row.display, row.name, se.format_value(row.value, row.kind, dec),
+                    "" if new is None else se.format_value(new, row.kind, dec),
+                    se.format_value(row.default, row.kind, dec), range_text(row)))
+            head.configure(text=t("stats_summary", name=name, total=len(state["rows"]),
+                                  changed=len(state["pending"])))
+
+        search_var.trace_add("write", lambda *_: render())
+        show_var.trace_add("write", lambda *_: render())
+
+        def set_busy(busy: bool, text: str = "") -> None:
+            state["busy"] = busy
+            for btn in buttons:
+                btn.state(["disabled"] if busy else ["!disabled"])
+            if text:
+                head.configure(text=text)
+
+        def load() -> None:
+            set_busy(True, t("stats_loading", name=name))
+
+            def work() -> None:
+                result = se.run_worker(appid, list_all=True, dll=dll, steam_path=self.settings.steam_path)
+
+                def done() -> None:
+                    if not win.winfo_exists():
+                        return
+                    state["rows"] = result.rows
+                    state["pending"] = {}
+                    set_busy(False)
+                    if result.error and not result.rows:
+                        head.configure(text=t("achv_error", error=result.error))
+                    elif not result.rows:
+                        head.configure(text=t("stats_none", name=name))
+                    else:
+                        render()
+                self.events.put(("call", done))
+
+            threading.Thread(target=work, daemon=True).start()
+
+        def edit(_event=None) -> None:
+            if state["busy"]:
+                return
+            sel = tree.focus() or (tree.selection()[0] if tree.selection() else "")
+            row = by_name().get(sel)
+            if row is None:
+                return
+            reason = readonly_reason(row)
+            if reason:
+                messagebox.showinfo(t("title"), t("stats_readonly", display=row.display, reason=reason), parent=win)
+                return
+            current = state["pending"].get(row.name, row.value)
+            kind_text = t(f"stats_kind_{row.kind}")
+            answer = simpledialog.askstring(
+                t("stats_edit_title"),
+                t("stats_edit_prompt", display=row.display, name=row.name,
+                  value=se.format_value(row.value, row.kind, dec), kind=kind_text, range=range_text(row)),
+                initialvalue="" if current is None else se.format_value(current, row.kind, max(dec, 6)
+                                                                        if row.kind != se.KIND_INT else 0),
+                parent=win)
+            if answer is None:
+                return
+            value = se.parse_value(answer, row.kind)
+            if value is None:
+                messagebox.showerror(t("title"), t("stats_bad_value", text=answer, kind=kind_text), parent=win)
+                return
+            if row.value is not None and value == row.value:
+                state["pending"].pop(row.name, None)
+            else:
+                state["pending"][row.name] = value
+            render()
+
+        tree.bind("<Double-1>", edit)
+        tree.bind("<Return>", edit)
+        tree.stats_edit = edit  # type: ignore[attr-defined]  # for the smoke test (Xvfb has no keyboard focus)
+
+        def selected_rows() -> list:
+            rows = by_name()
+            return [rows[i] for i in tree.selection() if i in rows and not readonly_reason(rows[i])]
+
+        def to_default() -> None:
+            for row in selected_rows():
+                if row.value != row.default:
+                    state["pending"][row.name] = float(int(row.default)) if row.kind == se.KIND_INT else row.default
+            render()
+
+        def add_amount() -> None:
+            rows = selected_rows()
+            if not rows:
+                return
+            answer = simpledialog.askstring(t("stats_edit_title"), t("stats_add_prompt"), parent=win)
+            if answer is None:
+                return
+            amount = se.parse_value(answer, se.KIND_FLOAT)
+            if amount is None:
+                messagebox.showerror(t("title"), t("stats_bad_value", text=answer, kind=t("stats_kind_float")),
+                                     parent=win)
+                return
+            for row in rows:
+                base = state["pending"].get(row.name, row.value) or 0.0
+                new = base + amount
+                state["pending"][row.name] = float(int(round(new))) if row.kind == se.KIND_INT else new
+            render()
+
+        def discard() -> None:
+            state["pending"] = {}
+            render()
+
+        def reason_lines(plan) -> str:
+            lines = []
+            for p in plan[:25]:
+                why = ", ".join(t(f"stats_reason_{r}") for r in p.reasons)
+                old = se.format_value(p.old, p.kind, dec)
+                lines.append(f"• {p.display}: {old} → {se.format_value(p.new, p.kind, dec)}" + (f"  ({why})" if why else ""))
+            if len(plan) > 25:
+                lines.append(f"… +{len(plan) - 25}")
+            return "\n".join(lines)
+
+        def backup(reason: str) -> None:
+            if not opts["stats_backup"]:
+                return
+            try:
+                path = se.save_backup(cfg.DATA_DIR, appid, name, state["rows"], keep=int(opts["stats_backup_keep"]),
+                                      reason=reason)
+            except OSError as exc:
+                self._append(t("achv_error", error=exc))
+                return
+            if path is not None:
+                self._append(t("stats_backup_saved", path=path))
+
+        def save() -> None:
+            if state["busy"]:
+                return
+            if not state["pending"]:
+                messagebox.showinfo(t("title"), t("stats_nothing"), parent=win)
+                return
+            plan = se.plan_stat_changes(state["rows"], state["pending"], opts)
+            good = se.sendable(plan)
+            blocked = [p for p in plan if p.verdict == se.BLOCK]
+            if not good:
+                messagebox.showwarning(t("title"), t("stats_blocked_only", lines=reason_lines(blocked)), parent=win)
+                return
+            if se.needs_confirm(plan, opts):
+                text = t("stats_confirm", n=len(good), name=name, lines=reason_lines(good))
+                if blocked:
+                    text += t("stats_confirm_blocked", m=len(blocked), lines=reason_lines(blocked))
+                if not messagebox.askyesno(t("title"), text, parent=win):
+                    return
+            backup("edit")
+            set_busy(True, t("stats_saving"))
+
+            def work() -> None:
+                result = se.run_worker(appid, plan=good, save_wait=int(opts["stats_save_wait_seconds"]),
+                                       dll=dll, steam_path=self.settings.steam_path)
+                ok = sum(1 for _, r in result.changes if r == "set")
+                msg = (t("achv_error", error=result.error) if result.error
+                       else t("stats_changed", ok=ok, n=len(good), name=name))
+
+                def done() -> None:
+                    self._append(msg)
+                    self.status.set(msg)
+                    if win.winfo_exists():
+                        load()
+                self.events.put(("call", done))
+
+            threading.Thread(target=work, daemon=True).start()
+
+        def restore() -> None:
+            if state["busy"]:
+                return
+            backups = se.list_backups(cfg.DATA_DIR, appid)
+            if not backups:
+                messagebox.showinfo(t("title"), t("stats_no_backups"), parent=win)
+                return
+            dlg = tk.Toplevel(win)
+            dlg.title(t("stats_restore"))
+            dlg.configure(bg=PANEL)
+            dlg.transient(win)
+            ttk.Label(dlg, text=t("stats_backup_pick"), wraplength=520, justify="left", padding=10).pack(fill="x")
+            box = tk.Listbox(dlg, height=min(12, len(backups)), width=70, bg=BG, fg=TEXT,
+                             selectbackground=ACCENT, highlightthickness=0)
+            for b in backups:
+                when = time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(b.time)) if b.time else b.path.stem
+                box.insert("end", t("stats_backup_row", when=when, count=len(b.values), reason=b.reason))
+            box.selection_set(0)
+            box.pack(fill="both", expand=True, padx=10)
+
+            def take() -> None:
+                pick = box.curselection()
+                dlg.destroy()
+                if not pick:
+                    return
+                pending = se.pending_from_backup(state["rows"], backups[pick[0]])
+                if not pending:
+                    messagebox.showinfo(t("title"), t("stats_backup_none_differ"), parent=win)
+                    return
+                state["pending"] = pending
+                show_var.set("changed")
+                render()
+
+            row = ttk.Frame(dlg, padding=10)
+            row.pack(fill="x")
+            ttk.Button(row, text="OK", style="Accent.TButton", command=take).pack(side="left")
+            ttk.Button(row, text=t("stats_open_backups"),
+                       command=lambda: self._open_path(se.backup_dir(cfg.DATA_DIR, appid))).pack(side="left", padx=8)
+            ttk.Button(row, text=t("free_skipped_close"), command=dlg.destroy).pack(side="right")
+            box.bind("<Double-1>", lambda _e: take())
+
+        def reset_all() -> None:
+            if state["busy"]:
+                return
+            ach = bool(opts["stats_reset_achievements_too"])
+            text = t("stats_reset_confirm", name=name, ach=t("stats_reset_confirm_ach") if ach else "")
+            if not messagebox.askyesno(t("title"), text, icon="warning", parent=win):
+                return
+            backup("reset")
+            set_busy(True, t("stats_saving"))
+
+            def work() -> None:
+                result = se.run_worker(appid, reset=True, reset_achievements=ach,
+                                       save_wait=int(opts["stats_save_wait_seconds"]),
+                                       dll=dll, steam_path=self.settings.steam_path)
+                msg = (t("achv_error", error=result.error) if result.error
+                       else t("stats_reset_done" if result.reset == "ok" else "stats_reset_failed", name=name))
+
+                def done() -> None:
+                    self._append(msg)
+                    self.status.set(msg)
+                    if win.winfo_exists():
+                        load()
+                self.events.put(("call", done))
+
+            threading.Thread(target=work, daemon=True).start()
+
+        buttons = [
+            ttk.Button(row1, text=t("stats_set_default"), style="Compact.TButton", command=to_default),
+            ttk.Button(row1, text=t("stats_add"), style="Compact.TButton", command=add_amount),
+            ttk.Button(row1, text=t("stats_discard"), style="Compact.TButton", command=discard),
+            ttk.Button(row1, text=t("stats_restore"), style="Compact.TButton", command=restore),
+        ]
+        for i, btn in enumerate(buttons):
+            btn.pack(side="left", padx=(0 if i == 0 else 6, 0))
+        b_save = ttk.Button(row2, text=t("stats_save"), style="Accent.TButton", command=save)
+        b_save.pack(side="left")
+        b_reload = ttk.Button(row2, text=t("achv_reload"), command=load)
+        b_reload.pack(side="left", padx=8)
+        buttons += [b_save, b_reload]
+        if opts["stats_reset_enabled"]:
+            b_reset = ttk.Button(row2, text=t("stats_reset_all"), command=reset_all)
+            b_reset.pack(side="left", padx=(16, 0))
+            buttons.append(b_reset)
+        ttk.Button(row2, text=t("free_skipped_close"), command=win.destroy).pack(side="right")
         load()
 
     def _show_list(self, games: list[Game]) -> None:
@@ -7220,11 +7822,7 @@ class App:
             self._set_own_play_pause(False, set())
         elif det.paused:
             # a run started while you play waits too
-            for runner in self._idle_runners():
-                if not runner.is_paused:
-                    runner.pause()
-            if self.card_farmer is not None and not self.card_farmer.paused:
-                self.card_farmer.set_paused(True)
+            self._apply_pauses()
 
     def _game_name(self, appid: int) -> str:
         for g in self.games or []:
@@ -7232,14 +7830,27 @@ class App:
                 return g.name
         return f"App {appid}"
 
-    def _set_own_play_pause(self, paused: bool, playing: set[int]) -> None:
-        for runner in self._idle_runners():
-            if paused:
+    def _apply_pauses(self) -> None:
+        """Pause or resume each runner: paused while you play yourself (#16) or while an
+        idle schedule (v3.8.1) keeps its function outside the allowed time."""
+        own = self._play_detector.paused
+        sched = getattr(self, "_schedule_paused", set())
+        for mode, runner in (("playtime", self.playtime_scheduler), ("achievements", self.ach_scheduler)):
+            if runner is None:
+                continue
+            want = own or mode in sched
+            if want and not runner.is_paused:
                 runner.pause()
-            else:
+            elif not want and runner.is_paused:
                 runner.resume()
-        if self.card_farmer is not None:
-            self.card_farmer.set_paused(paused)
+        farmer = getattr(self, "card_farmer", None)
+        if farmer is not None:
+            want = own or "cards" in sched
+            if want != farmer.paused:
+                farmer.set_paused(want)
+
+    def _set_own_play_pause(self, paused: bool, playing: set[int]) -> None:
+        self._apply_pauses()
         if paused:
             names = ", ".join(f"{self._game_name(a)} ({a})" for a in sorted(playing))
             self._append(self.t("play_paused", games=names))
@@ -7247,6 +7858,483 @@ class App:
         else:
             self._append(self.t("play_resumed"))
             self.status.set(self.t("play_resumed"))
+
+    # -- Idle schedules (v3.8.1) ----------------------------------------------
+    def _schedule_running(self, mode: str) -> bool:
+        if mode == "playtime":
+            return self.playtime_scheduler is not None
+        if mode == "achievements":
+            return self.ach_scheduler is not None
+        if mode == "cards":
+            return getattr(self, "card_farmer", None) is not None
+        return bool(getattr(self, "pipeline_active", False))
+
+    def _schedule_quiet(self, fn) -> None:
+        """Run ``fn`` with message boxes answered silently (nobody sits at the PC at 3 a.m.)."""
+        quiet = _QuietMessages()
+        global messagebox
+        real_box, messagebox = messagebox, quiet
+        try:
+            fn()
+        except Exception as exc:  # noqa: BLE001 - a schedule must never break the timer
+            quiet.messages.append(f"{exc.__class__.__name__}: {exc}")
+        finally:
+            messagebox = real_box
+        for msg in quiet.messages:
+            self._append(self.t("schedule_problem", text=msg))
+
+    def _schedule_start(self, mode: str) -> None:
+        if self._schedule_running(mode) or self.loading:
+            return
+        if mode == "playtime":
+            self._schedule_quiet(lambda: self._remote_do("playtime_start", {}))
+        elif mode == "achievements":
+            self._schedule_quiet(lambda: self._remote_do("achievements_start", {"confirm": True}))
+        elif mode == "cards":
+            self._schedule_quiet(self._start_card_farming)
+        else:
+            self._schedule_quiet(self.on_start_pipeline)
+
+    def _schedule_stop(self, mode: str) -> None:
+        if not self._schedule_running(mode):
+            return
+        if mode == "playtime":
+            self._schedule_quiet(lambda: self._remote_do("playtime_stop", {}))
+        elif mode == "achievements":
+            self._schedule_quiet(lambda: self._remote_do("achievements_stop", {}))
+        elif mode == "cards":
+            self._schedule_quiet(self._stop_card_farming)
+        else:
+            self._schedule_quiet(self.on_stop_free)
+
+    def _schedule_when(self, moment) -> str:
+        import datetime as _dt
+        if moment is None:
+            return self.t("schedule_no_change")
+        today = _dt.datetime.now().date()
+        if moment.date() == today:
+            return self.t("schedule_today", time=moment.strftime("%H:%M"))
+        if moment.date() == today + _dt.timedelta(days=1):
+            return self.t("schedule_tomorrow", time=moment.strftime("%H:%M"))
+        day = self.t("schedule_days_short").split(",")[moment.weekday()]
+        return f"{day} {moment.strftime('%d.%m. %H:%M')}"
+
+    def _check_schedule(self, now: float, force: bool = False) -> None:
+        s = self.settings
+        rules = schedule.normalize_rules(s.schedule_rules)
+        if not s.schedule_enabled or not rules:
+            if self._schedule_paused:
+                self._schedule_paused = set()
+                self._apply_pauses()
+                self._append(self.t("schedule_off_resumed"))
+            for runner in (self.playtime_scheduler, self.ach_scheduler):
+                if runner is not None:
+                    runner.set_schedule_cap(0)
+            self._schedule_watcher.reset()
+            if force:
+                self._schedule_status_refresh()
+            return
+        if not force and now < self._schedule_next_check:
+            return
+        self._schedule_next_check = now + schedule.CHECK_SECONDS
+        import datetime as _dt
+        wall = _dt.datetime.now()
+        opts = schedule.normalize_mode_options(s.schedule_modes)
+        first = self._schedule_first
+        self._schedule_first = False
+        for mode, state in self._schedule_watcher.check(rules, wall, report_start=first):
+            o = opts[mode]
+            name = self.t("schedule_mode_" + mode)
+            if state == "allowed":
+                if not first and s.schedule_log:
+                    self._append(self.t("schedule_log_allowed", mode=name,
+                                        until=self._schedule_when(schedule.next_change(rules, mode, wall))))
+                if o["auto_start"]:
+                    if not self._schedule_running(mode):
+                        self._append(self.t("schedule_log_autostart", mode=name))
+                        self._schedule_start(mode)
+            elif not first:
+                if s.schedule_log:
+                    self._append(self.t("schedule_log_blocked", mode=name,
+                                        until=self._schedule_when(schedule.next_change(rules, mode, wall))))
+                if o["outside"] == "stop" and self._schedule_running(mode):
+                    self._append(self.t("schedule_log_stopped", mode=name))
+                    self._schedule_stop(mode)
+        paused = {m for m in schedule.PAUSABLE
+                  if opts[m]["outside"] == "pause" and not schedule.is_allowed(rules, m, wall)}
+        if paused != self._schedule_paused:
+            newly = paused - self._schedule_paused
+            self._schedule_paused = paused
+            for m in sorted(newly):
+                if self._schedule_running(m):
+                    self.status.set(self.t("schedule_status_paused", mode=self.t("schedule_mode_" + m),
+                                           until=self._schedule_when(schedule.next_change(rules, m, wall))))
+        self._apply_pauses()
+        for mode, runner in (("playtime", self.playtime_scheduler), ("achievements", self.ach_scheduler)):
+            if runner is not None:
+                cap = schedule.parallel_limit(rules, mode, wall) if s.schedule_apply_parallel else 0
+                runner.set_schedule_cap(cap)
+        self._schedule_status_refresh(rules, wall)
+
+    def _schedule_status_lines(self, rules: Optional[list] = None, wall=None) -> list[str]:
+        import datetime as _dt
+        s = self.settings
+        rules = schedule.normalize_rules(s.schedule_rules) if rules is None else rules
+        wall = wall or _dt.datetime.now()
+        if not s.schedule_enabled:
+            return [self.t("schedule_state_off")]
+        if not rules:
+            return [self.t("schedule_state_norules")]
+        lines = []
+        for mode in schedule.MODES:
+            name = self.t("schedule_mode_" + mode)
+            if not schedule.has_rules(rules, mode):
+                lines.append(self.t("schedule_state_free", mode=name))
+                continue
+            allowed = schedule.is_allowed(rules, mode, wall)
+            when = self._schedule_when(schedule.next_change(rules, mode, wall))
+            key = "schedule_state_allowed" if allowed else "schedule_state_blocked"
+            line = self.t(key, mode=name, when=when)
+            cap = schedule.parallel_limit(rules, mode, wall) if mode in ("playtime", "achievements") else 0
+            if allowed and cap and s.schedule_apply_parallel:
+                line += " · " + self.t("schedule_rule_parallel", n=cap)
+            lines.append(line)
+        return lines
+
+    def _schedule_status_refresh(self, rules: Optional[list] = None, wall=None) -> None:
+        var = getattr(self, "schedule_state_var", None)
+        if var is None:
+            return
+        try:
+            var.set("\n".join(self._schedule_status_lines(rules, wall)))
+        except tk.TclError:
+            pass
+
+    def _schedule_texts(self) -> dict:
+        t = self.t
+        return {"every_day": t("schedule_every_day"), "no_days": t("schedule_no_days"),
+                "whole_day": t("schedule_whole_day"), "no_modes": t("schedule_no_modes"),
+                "parallel": t("schedule_rule_parallel", n="{n}")}
+
+    def _schedule_mode_names(self) -> dict:
+        return {m: self.t("schedule_mode_" + m) for m in schedule.MODES}
+
+    def _schedule_describe(self, rule: dict) -> str:
+        return schedule.describe_rule(rule, self.t("schedule_days_short").split(","),
+                                      self._schedule_mode_names(), self._schedule_texts())
+
+    def _build_schedule_group(self, inner: ttk.Frame) -> None:
+        t, s = self.t, self.settings
+        s.schedule_rules = schedule.normalize_rules(s.schedule_rules)
+        s.schedule_modes = schedule.normalize_mode_options(s.schedule_modes)
+        grp = ttk.Labelframe(inner, text=t("schedule_group"), padding=(10, 6))
+        self._settings_groups["schedule_group"] = grp
+        grp.columnconfigure(0, weight=1)
+        ttk.Label(grp, text=t("schedule_intro"), style="Muted.TLabel", wraplength=820, justify="left"
+                  ).grid(row=0, column=0, sticky="w", pady=(0, 4))
+        self.vars["schedule_enabled"] = tk.BooleanVar(value=s.schedule_enabled)
+        ttk.Checkbutton(grp, text=t("schedule_enable"), variable=self.vars["schedule_enabled"],
+                        command=self._schedule_save).grid(row=1, column=0, sticky="w")
+        self.schedule_state_var = tk.StringVar(value="")
+        ttk.Label(grp, textvariable=self.schedule_state_var, style="Hint.TLabel", wraplength=820,
+                  justify="left").grid(row=2, column=0, sticky="w", pady=(4, 6))
+
+        # rule list
+        ttk.Label(grp, text=t("schedule_rules")).grid(row=3, column=0, sticky="w")
+        box = ttk.Frame(grp)
+        box.grid(row=4, column=0, sticky="we")
+        box.columnconfigure(0, weight=1)
+        cols = ("on", "name", "action", "when")
+        tree = ttk.Treeview(box, columns=cols, show="headings", height=5, selectmode="browse")
+        for col, width, stretch in (("on", 40, False), ("name", 140, False), ("action", 90, False), ("when", 380, True)):
+            tree.heading(col, text=t("schedule_col_" + col))
+            tree.column(col, width=width, stretch=stretch, anchor="w")
+        tree.grid(row=0, column=0, sticky="we")
+        tree.bind("<Double-1>", lambda _e: self._schedule_edit_selected())
+        self._schedule_tree = tree
+        bar = ttk.Frame(grp)
+        bar.grid(row=5, column=0, sticky="w", pady=(4, 4))
+        ttk.Button(bar, text=t("schedule_add"), style="Compact.TButton",
+                   command=lambda: self._schedule_edit(None)).pack(side="left", padx=(0, 4))
+        presets = ttk.Menubutton(bar, text=t("schedule_presets"), style="Compact.TButton")
+        menu = tk.Menu(presets, tearoff=False)
+        for key in schedule.PRESETS:
+            menu.add_command(label=t("schedule_preset_" + key), command=lambda k=key: self._schedule_add_preset(k))
+        presets["menu"] = menu
+        presets.pack(side="left", padx=(0, 4))
+        for key, fn in (("schedule_edit", self._schedule_edit_selected),
+                        ("schedule_duplicate", lambda: self._schedule_modify("dup")),
+                        ("schedule_toggle", lambda: self._schedule_modify("toggle")),
+                        ("schedule_up", lambda: self._schedule_modify("up")),
+                        ("schedule_down", lambda: self._schedule_modify("down")),
+                        ("schedule_delete", lambda: self._schedule_modify("delete"))):
+            ttk.Button(bar, text=t(key), style="Compact.TButton", command=fn).pack(side="left", padx=(0, 4))
+
+        # per function
+        per = ttk.Labelframe(grp, text=t("schedule_per_mode"), padding=(8, 4))
+        per.grid(row=6, column=0, sticky="we", pady=(4, 4))
+        ttk.Label(per, text=t("schedule_outside"), style="Muted.TLabel").grid(row=0, column=1, sticky="w", padx=(8, 0))
+        ttk.Label(per, text=t("schedule_auto_start"), style="Muted.TLabel").grid(row=0, column=2, sticky="w", padx=(8, 0))
+        self._schedule_outside_labels = {o: t("schedule_outside_" + o) for o in schedule.OUTSIDE}
+        for i, mode in enumerate(schedule.MODES, start=1):
+            ttk.Label(per, text=t("schedule_mode_" + mode)).grid(row=i, column=0, sticky="w", pady=1)
+            choices = [o for o in schedule.OUTSIDE if mode in schedule.PAUSABLE or o != "pause"]
+            var = tk.StringVar(value=self._schedule_outside_labels[s.schedule_modes[mode]["outside"]])
+            self.vars["schedule_outside_" + mode] = var
+            combo = ttk.Combobox(per, textvariable=var, state="readonly", width=34,
+                                 values=[self._schedule_outside_labels[o] for o in choices])
+            combo.grid(row=i, column=1, sticky="w", padx=(8, 0), pady=1)
+            combo.bind("<<ComboboxSelected>>", lambda _e: self._schedule_save())
+            av = tk.BooleanVar(value=s.schedule_modes[mode]["auto_start"])
+            self.vars["schedule_auto_" + mode] = av
+            ttk.Checkbutton(per, variable=av, command=self._schedule_save).grid(row=i, column=2, sticky="w", padx=(8, 0))
+        ttk.Label(per, text=t("schedule_per_mode_hint"), style="Muted.TLabel", wraplength=780, justify="left"
+                  ).grid(row=len(schedule.MODES) + 1, column=0, columnspan=3, sticky="w", pady=(4, 0))
+
+        # advanced (folded)
+        adv_btn = ttk.Button(grp, text=t("schedule_advanced") + " ▸", style="Compact.TButton")
+        adv_btn.grid(row=7, column=0, sticky="w", pady=(2, 0))
+        adv = ttk.Frame(grp)
+        self.vars["schedule_log"] = tk.BooleanVar(value=s.schedule_log)
+        ttk.Checkbutton(adv, text=t("schedule_log"), variable=self.vars["schedule_log"],
+                        command=self._schedule_save).pack(anchor="w")
+        self.vars["schedule_apply_parallel"] = tk.BooleanVar(value=s.schedule_apply_parallel)
+        ttk.Checkbutton(adv, text=t("schedule_apply_parallel"), variable=self.vars["schedule_apply_parallel"],
+                        command=self._schedule_save).pack(anchor="w")
+        ttk.Label(adv, text=t("schedule_rules_hint"), style="Muted.TLabel", wraplength=780, justify="left"
+                  ).pack(anchor="w", pady=(4, 0))
+
+        def toggle_adv() -> None:
+            if adv.winfo_ismapped():
+                adv.grid_remove()
+                adv_btn.configure(text=t("schedule_advanced") + " ▸")
+            else:
+                adv.grid(row=8, column=0, sticky="w", pady=(2, 0))
+                adv_btn.configure(text=t("schedule_advanced") + " ▾")
+        adv_btn.configure(command=toggle_adv)
+        self._schedule_fill_tree()
+        self._schedule_status_refresh()
+
+    def _schedule_fill_tree(self, select: Optional[int] = None) -> None:
+        tree = getattr(self, "_schedule_tree", None)
+        if tree is None:
+            return
+        tree.delete(*tree.get_children())
+        for i, rule in enumerate(self.settings.schedule_rules):
+            tree.insert("", "end", iid=str(i), values=(
+                "✔" if rule["enabled"] else "–",
+                rule["name"] or self.t("schedule_unnamed", n=i + 1),
+                self.t("schedule_action_" + rule["action"]),
+                self._schedule_describe(rule)))
+        if select is not None and 0 <= select < len(self.settings.schedule_rules):
+            tree.selection_set(str(select))
+            tree.see(str(select))
+
+    def _schedule_selected(self) -> Optional[int]:
+        tree = getattr(self, "_schedule_tree", None)
+        sel = tree.selection() if tree is not None else ()
+        return int(sel[0]) if sel else None
+
+    def _schedule_save(self) -> None:
+        s = self.settings
+        if "schedule_enabled" in self.vars:
+            s.schedule_enabled = bool(self.vars["schedule_enabled"].get())
+            s.schedule_log = bool(self.vars["schedule_log"].get())
+            s.schedule_apply_parallel = bool(self.vars["schedule_apply_parallel"].get())
+            reverse = {v: k for k, v in self._schedule_outside_labels.items()}
+            modes = {}
+            for mode in schedule.MODES:
+                modes[mode] = {"outside": reverse.get(self.vars["schedule_outside_" + mode].get(), "pause"),
+                               "auto_start": bool(self.vars["schedule_auto_" + mode].get())}
+            s.schedule_modes = schedule.normalize_mode_options(modes)
+        s.schedule_rules = schedule.normalize_rules(s.schedule_rules)
+        self._save_settings(s)
+        self._schedule_watcher.reset()
+        self._schedule_first = False
+        self._schedule_watcher.check(s.schedule_rules, __import__("datetime").datetime.now())
+        self._check_schedule(time.monotonic(), force=True)
+
+    def _schedule_modify(self, what: str) -> None:
+        idx = self._schedule_selected()
+        rules = self.settings.schedule_rules
+        if idx is None or idx >= len(rules):
+            return
+        if what == "dup" and len(rules) < schedule.MAX_RULES:
+            copy = dict(rules[idx])
+            copy["name"] = (copy["name"] + " " + self.t("schedule_copy")).strip()
+            rules.insert(idx + 1, copy)
+            idx += 1
+        elif what == "toggle":
+            rules[idx]["enabled"] = not rules[idx]["enabled"]
+        elif what == "up" and idx > 0:
+            rules[idx - 1], rules[idx] = rules[idx], rules[idx - 1]
+            idx -= 1
+        elif what == "down" and idx < len(rules) - 1:
+            rules[idx + 1], rules[idx] = rules[idx], rules[idx + 1]
+            idx += 1
+        elif what == "delete":
+            if not messagebox.askyesno(self.t("title"), self.t("schedule_delete_ask",
+                                                                name=rules[idx]["name"] or str(idx + 1))):
+                return
+            rules.pop(idx)
+            idx = min(idx, len(rules) - 1)
+        self._schedule_save()
+        self._schedule_fill_tree(idx)
+
+    def _schedule_add_preset(self, key: str) -> None:
+        if len(self.settings.schedule_rules) >= schedule.MAX_RULES:
+            return
+        rule = dict(schedule.PRESETS[key], name=self.t("schedule_preset_" + key), modes=list(schedule.MODES))
+        self._schedule_edit(None, template=schedule.normalize_rule(rule))
+
+    def _schedule_edit_selected(self) -> None:
+        idx = self._schedule_selected()
+        if idx is not None:
+            self._schedule_edit(idx)
+
+    def _schedule_edit(self, idx: Optional[int], template: Optional[dict] = None) -> None:
+        """Dialog for one rule (new when ``idx`` is None)."""
+        import datetime as _dt
+        t = self.t
+        rules = self.settings.schedule_rules
+        if idx is None and len(rules) >= schedule.MAX_RULES:
+            messagebox.showinfo(t("title"), t("schedule_too_many", n=schedule.MAX_RULES))
+            return
+        rule = dict(rules[idx]) if idx is not None else (template or schedule.normalize_rule(
+            {"name": "", "action": "allow", "days": list(schedule.WEEKDAYS), "start": "22:00", "end": "08:00",
+             "modes": ["playtime"]}))
+        win = tk.Toplevel(self.root)
+        win.title(t("schedule_dialog_title"))
+        win.configure(bg=BG)
+        win.transient(self.root)
+        body = ttk.Frame(win, padding=12)
+        body.pack(fill="both", expand=True)
+        body.columnconfigure(1, weight=1)
+        r = 0
+        name = tk.StringVar(value=rule["name"])
+        ttk.Label(body, text=t("schedule_f_name")).grid(row=r, column=0, sticky="w", pady=2)
+        ttk.Entry(body, textvariable=name, width=30).grid(row=r, column=1, sticky="we", pady=2)
+        r += 1
+        enabled = tk.BooleanVar(value=rule["enabled"])
+        ttk.Checkbutton(body, text=t("schedule_f_enabled"), variable=enabled).grid(row=r, column=1, sticky="w")
+        r += 1
+        action = tk.StringVar(value=rule["action"])
+        ttk.Label(body, text=t("schedule_f_action")).grid(row=r, column=0, sticky="nw", pady=2)
+        af = ttk.Frame(body)
+        af.grid(row=r, column=1, sticky="w")
+        for a in schedule.ACTIONS:
+            ttk.Radiobutton(af, text=t("schedule_action_long_" + a), value=a, variable=action).pack(anchor="w")
+        r += 1
+        ttk.Label(body, text=t("schedule_f_days")).grid(row=r, column=0, sticky="nw", pady=2)
+        df = ttk.Frame(body)
+        df.grid(row=r, column=1, sticky="w")
+        day_names = t("schedule_days_short").split(",")
+        day_vars = [tk.BooleanVar(value=d in rule["days"]) for d in schedule.WEEKDAYS]
+        for d in schedule.WEEKDAYS:
+            ttk.Checkbutton(df, text=day_names[d], variable=day_vars[d]).grid(row=0, column=d, padx=(0, 4))
+        quick = ttk.Frame(df)
+        quick.grid(row=1, column=0, columnspan=7, sticky="w", pady=(2, 0))
+
+        def set_days(days) -> None:
+            for d in schedule.WEEKDAYS:
+                day_vars[d].set(d in days)
+        for key, days in (("schedule_days_all", schedule.WEEKDAYS), ("schedule_days_work", (0, 1, 2, 3, 4)),
+                          ("schedule_days_weekend", (5, 6)), ("schedule_days_none", ())):
+            ttk.Button(quick, text=t(key), style="Compact.TButton",
+                       command=lambda ds=days: set_days(ds)).pack(side="left", padx=(0, 4))
+        r += 1
+        times = [f"{h:02d}:{m:02d}" for h in range(24) for m in (0, 15, 30, 45)]
+        start = tk.StringVar(value=rule["start"])
+        end = tk.StringVar(value=rule["end"])
+        ttk.Label(body, text=t("schedule_f_time")).grid(row=r, column=0, sticky="w", pady=2)
+        tf = ttk.Frame(body)
+        tf.grid(row=r, column=1, sticky="w")
+        ttk.Combobox(tf, textvariable=start, values=times, width=7).pack(side="left")
+        ttk.Label(tf, text=" – ").pack(side="left")
+        ttk.Combobox(tf, textvariable=end, values=times, width=7).pack(side="left")
+        whole = tk.BooleanVar(value=rule["start"] == rule["end"])
+        ttk.Checkbutton(tf, text=t("schedule_whole_day"), variable=whole).pack(side="left", padx=(10, 0))
+        r += 1
+        ttk.Label(body, text=t("schedule_f_time_hint"), style="Muted.TLabel", wraplength=460, justify="left"
+                  ).grid(row=r, column=1, sticky="w")
+        r += 1
+        ttk.Label(body, text=t("schedule_f_modes")).grid(row=r, column=0, sticky="nw", pady=2)
+        mf = ttk.Frame(body)
+        mf.grid(row=r, column=1, sticky="w")
+        mode_vars = {m: tk.BooleanVar(value=m in rule["modes"]) for m in schedule.MODES}
+        for m in schedule.MODES:
+            ttk.Checkbutton(mf, text=t("schedule_mode_" + m), variable=mode_vars[m]).pack(anchor="w")
+        r += 1
+        dfrom = tk.StringVar(value=rule["date_from"])
+        duntil = tk.StringVar(value=rule["date_until"])
+        ttk.Label(body, text=t("schedule_f_dates")).grid(row=r, column=0, sticky="w", pady=2)
+        dtf = ttk.Frame(body)
+        dtf.grid(row=r, column=1, sticky="w")
+        ttk.Entry(dtf, textvariable=dfrom, width=17).pack(side="left")
+        ttk.Label(dtf, text=" → ").pack(side="left")
+        ttk.Entry(dtf, textvariable=duntil, width=17).pack(side="left")
+        r += 1
+        ttk.Label(body, text=t("schedule_f_dates_hint"), style="Muted.TLabel", wraplength=460, justify="left"
+                  ).grid(row=r, column=1, sticky="w")
+        r += 1
+        par = tk.StringVar(value=str(rule["max_parallel"]))
+        ttk.Label(body, text=t("schedule_f_parallel")).grid(row=r, column=0, sticky="w", pady=2)
+        pf = ttk.Frame(body)
+        pf.grid(row=r, column=1, sticky="w")
+        ttk.Spinbox(pf, from_=0, to=32, width=5, textvariable=par).pack(side="left")
+        ttk.Label(pf, text=t("schedule_f_parallel_hint"), style="Muted.TLabel").pack(side="left", padx=(8, 0))
+        r += 1
+        preview = tk.StringVar(value="")
+        ttk.Label(body, textvariable=preview, style="Hint.TLabel", wraplength=460, justify="left"
+                  ).grid(row=r, column=0, columnspan=2, sticky="w", pady=(8, 4))
+        r += 1
+
+        def collect() -> dict:
+            st = schedule.parse_time(start.get(), rule["start"])
+            en = st if whole.get() else schedule.parse_time(end.get(), rule["end"])
+            try:
+                p = int(par.get() or 0)
+            except ValueError:
+                p = 0
+            return schedule.normalize_rule({
+                "name": name.get(), "enabled": enabled.get(), "action": action.get(),
+                "days": [d for d in schedule.WEEKDAYS if day_vars[d].get()], "start": st, "end": en,
+                "modes": [m for m in schedule.MODES if mode_vars[m].get()],
+                "date_from": dfrom.get(), "date_until": duntil.get(), "max_parallel": p})
+
+        def update(*_a) -> None:
+            new = collect()
+            now = _dt.datetime.now()
+            covers = schedule.window_covers(new, now) and schedule._date_ok(new, now)
+            bad = [x for x, v in (("date_from", dfrom.get()), ("date_until", duntil.get()))
+                   if v.strip() and not new[x]]
+            text = self._schedule_describe(new) + "\n" + t("schedule_preview_now_" + ("in" if covers else "out"))
+            if bad:
+                text += "\n" + t("schedule_bad_date")
+            if not new["days"] or not new["modes"]:
+                text += "\n" + t("schedule_warn_empty")
+            preview.set(text)
+        for v in [name, enabled, action, start, end, whole, dfrom, duntil, par, *day_vars, *mode_vars.values()]:
+            v.trace_add("write", update)
+        update()
+
+        def ok() -> None:
+            new = collect()
+            if idx is None:
+                rules.append(new)
+                pos = len(rules) - 1
+            else:
+                rules[idx] = new
+                pos = idx
+            win.destroy()
+            self._schedule_save()
+            self._schedule_fill_tree(pos)
+        btns = ttk.Frame(body)
+        btns.grid(row=r, column=0, columnspan=2, sticky="e", pady=(6, 0))
+        ttk.Button(btns, text=t("schedule_ok"), style="Accent.TButton", command=ok).pack(side="right")
+        ttk.Button(btns, text=t("schedule_cancel"), command=win.destroy).pack(side="right", padx=(0, 6))
+        win.bind("<Escape>", lambda _e: win.destroy())
+        win.grab_set()
 
     # -- Trading card farming (#15) -------------------------------------------
     def _card_session(self) -> tuple[Optional["card_farming.CommunitySession"], Optional[int]]:
@@ -10780,6 +11868,7 @@ class App:
         s.pause_when_playing = bool(self.vars["pause_when_playing"].get())
         s.pause_ignore = play_detect.parse_ignore_list(self.vars["pause_ignore"].get())
         s.steam_library = self._steam_library_mode()
+        self._editor_apply()
         try:
             s.auto_refresh_minutes = max(0, min(int(str(self.vars["auto_refresh_minutes"].get()).strip()), 1440))
         except (KeyError, ValueError):

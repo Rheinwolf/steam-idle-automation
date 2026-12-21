@@ -103,9 +103,37 @@
 | `cache_refresh` | `{}` | हर कैश का रीफ़्रेश नियम: `auto`, `never` या पूरा होने के बाद हर N `minutes`/`hours`/`days`; न्यूनतम 60 मिनट (कैटलॉग, प्रोफ़ाइल जाँच, Free Packages) या 15 मिनट (3.7.4) |
 | `catalog_prices` | `false` | कैटलॉग के हर सशुल्क ऐप की मौजूदा और ऐतिहासिक न्यूनतम कीमत सहेजना, दिन में अधिकतम एक बार (3.7.4) |
 
+## आइडल शेड्यूल
+| कुंजी | डिफ़ॉल्ट | अर्थ |
+|---|---|---|
+| `schedule_enabled` | `false` | शेड्यूल चालू/बंद (3.8.1) |
+| `schedule_rules` | `[]` | 50 तक नियम: `name`, `enabled`, `action` (`allow`/`block`), `days` (0 = सोमवार), `start`/`end` (`HH:MM`, अंत शुरुआत से पहले = आधी रात के पार, बराबर = पूरा दिन), `modes` (`playtime`, `achievements`, `cards`, `free`), `date_from`/`date_until` (`YYYY-MM-DD[ HH:MM]`), `max_parallel` (0 = बिना बदलाव) |
+| `schedule_modes` | `{}` | हर फ़ंक्शन: `outside` (`pause`, `stop`, `ignore`) और `auto_start` |
+| `schedule_log` | `true` | हर बदलाव लॉग में लिखें |
+| `schedule_apply_parallel` | `true` | नियम एक साथ चलने वाले गेम घटा सकते हैं |
+
 ## लॉग
 | कुंजी | डिफ़ॉल्ट | अर्थ |
 |---|---|---|
 | `debug_log_level` | `important` | `off` / `important` / `all` |
 | `log_rotate_mb` | 10 | इस आकार पर लॉग बाँटें, 0 = कभी नहीं |
 | `log_keep_files` | 3 | रखे जाने वाले पुराने हिस्से, 0 = सभी |
+
+## आँकड़े और अचीवमेंट संपादक (3.8.0)
+| कुंजी | डिफ़ॉल्ट | अर्थ |
+|---|---|---|
+| `stats_editor_enabled` | `true` | आँकड़े संपादक दिखाएँ (राइट-क्लिक → *आँकड़े संपादित करें*) |
+| `stats_confirm` | `always` | सहेजने से पहले पूछें: `always` / `warnings` / `never` |
+| `stats_respect_limits` | `true` | गेम की न्यूनतम/अधिकतम सीमा मानें |
+| `stats_respect_increment_only` | `true` | “केवल बढ़ सकता है” मानें (`false` = केवल चेतावनी) |
+| `stats_respect_max_change` | `true` | गेम द्वारा हर सेव में अनुमत से बड़ी छलांग पर चेतावनी |
+| `stats_edit_protected` | `false` | संरक्षित आँकड़े फिर भी बदलें |
+| `stats_show_protected` / `stats_show_avgrate` | `true` / `true` | संरक्षित आँकड़े / औसत दिखाएँ |
+| `stats_warn_percent` / `stats_warn_absolute` | 1000 / 1000000 | इतने प्रतिशत / इतनी मात्रा के बदलाव से चेतावनी, 0 = कभी नहीं |
+| `stats_backup` / `stats_backup_keep` | `true` / 20 | सहेजने से पहले बैकअप / हर गेम के बैकअप, 0 = सभी |
+| `stats_reset_enabled` / `stats_reset_achievements_too` | `false` / `false` | *सब रीसेट करें* दिखाएँ / अचीवमेंट भी रीसेट करें |
+| `stats_save_wait_seconds` | 5 | Steam के सहेजने तक प्रतीक्षा के सेकंड |
+| `stats_float_decimals` | 2 | दिखाए जाने वाले दशमलव अंक |
+| `achv_confirm` / `achv_fetch_percent` | `true` / `true` | अनलॉक/लॉक से पहले पूछें / वैश्विक प्रतिशत लोड करें |
+| `achv_default_filter` | `all` | खोलते समय फ़िल्टर: `all` / `unlocked` / `locked` |
+| `achv_allow_protected` | `false` | संरक्षित अचीवमेंट फिर भी बदलें |

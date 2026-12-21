@@ -7,7 +7,10 @@ import 'credential_store.dart';
 import 'debug_log.dart';
 import 'price_target.dart';
 import 'safe_store.dart';
+import 'master_key.dart';
+import 'schedule.dart';
 import 'secret_box.dart';
+import 'stats_editor.dart';
 import 'cache_dir.dart';
 import 'cache_manager.dart';
 import 'cache_store.dart';
@@ -63,6 +66,7 @@ class AppConfig {
     this.achievementsOrder = 'progress',
     this.achCountLibrary = true,
     this.achCountSteam = true,
+    this.editorOptions = kStatsEditorDefaults,
     this.catalogCache = false,
     this.cacheDir = '',
     this.cacheStorage = 'file',
@@ -94,6 +98,11 @@ class AppConfig {
     this.cardsCheckMinutes = 20,
     this.pauseWhenPlaying = true,
     this.pauseIgnore = const {},
+    this.scheduleEnabled = false,
+    this.scheduleRules = const [],
+    this.scheduleModes = const {},
+    this.scheduleLog = true,
+    this.scheduleApplyParallel = true,
     this.steamLibrary = 'steamclient',
     this.savegameDir = '',
     this.savegameKeep = 10,
@@ -221,6 +230,10 @@ class AppConfig {
   /// v3.5.2: show the app's own achievement count (every game in the library).
   final bool achCountLibrary;
 
+  /// v3.8.0 stats & achievement editor (B): every option under its config.json name
+  /// (stats_* / achv_*), normalized; defaults = recommended values.
+  final Map<String, Object> editorOptions;
+
   /// v3.5.2: show the count as the Steam profile does it ("learning about this game" left out).
   final bool achCountSteam;
 
@@ -285,6 +298,13 @@ class AppConfig {
   /// #16: stop idling while you play a game yourself; extra AppIDs that do not count.
   final bool pauseWhenPlaying;
   final Set<int> pauseIgnore;
+
+  /// v3.8.1: idle schedules – when each function may run (see schedule.dart; same keys as Python).
+  final bool scheduleEnabled;
+  final List<ScheduleRule> scheduleRules;
+  final Map<String, ScheduleModeOption> scheduleModes;
+  final bool scheduleLog;
+  final bool scheduleApplyParallel;
 
   /// #17: `steamclient` (default) = Steam's own steamclient64.dll; `game` = debug option: a game's
   /// steam_api64.dll, else Steam's own. The old default `auto` is read as `steamclient`.
@@ -559,26 +579,24 @@ class ConfigStore {
         final raw = await SafeStore.readJson(cfgFile.path, expect: (v) => v is Map);
         if (raw is Map<String, dynamic>) {
           if (asBaseline) SafeStore.remember(cfgFile.path, raw);
-          // Windows: cookies live in the Credential Manager (v3.0.7); move
-          // plain-text cookies of an older config.json there.
-          if (CredentialStore.applyOnLoad(raw)) {
-            final blanked = Map<String, dynamic>.from(raw)
-              ..['free_sessionid'] = ''
-              ..['free_steam_login_secure'] = '';
-            try {
-              await SafeStore.withLock(cfgFile.path, () => SafeStore.atomicWriteJson(cfgFile.path, blanked));
-            } catch (e) {
-              // Cookies stay in the file until the next successful save; logged, not hidden.
-              DebugLogger.instance.warn('config', 'Could not blank cookies in config.json: ${e.runtimeType}');
-            }
-          }
-          // v3.6.5: secrets are sealed with the Windows login (SecretBox); open them for the
-          // settings form, seal plain text of an older version once.
+          // v3.7.9: secrets (and the remembered Steam login) are sealed as sia1: (AES-256-GCM,
+          // master key in the system vault); open them for the settings form, seal plain
+          // text and old dpapi1: values once.
           final needsSeal = SecretBox.hasPlain(raw);
           final unreadable = SecretBox.openMap(raw);
           if (unreadable.isNotEmpty) {
-            DebugLogger.instance.warn(
-                'config', 'Encrypted settings could not be opened (other PC or Windows account?): ${unreadable.join(', ')}');
+            final why = MasterKey.lastError;
+            DebugLogger.instance.warn('config',
+                'Encrypted settings could not be opened (other PC or account? import a transfer package): ${unreadable.join(', ')}${why.isEmpty ? '' : ' – $why'}');
+          }
+          // Up to v3.7.8 Windows kept the Steam login cookies in the Credential Manager:
+          // move them into config.json (sealed), only with "remember" on, then drop the entry.
+          final (credSid, credSec) = CredentialStore.loadCookies();
+          final hasCred = credSid.isNotEmpty || credSec.isNotEmpty;
+          final fileHasCookies = '${raw['free_sessionid'] ?? ''}'.isNotEmpty || '${raw['free_steam_login_secure'] ?? ''}'.isNotEmpty;
+          if (hasCred && raw['free_save_cookies'] == true && !fileHasCookies) {
+            raw['free_sessionid'] = credSid;
+            raw['free_steam_login_secure'] = credSec;
           }
           if (needsSeal && asBaseline) {
             // Awaited (not fire-and-forget): a write still running would hold the file open,
@@ -588,6 +606,13 @@ class ConfigStore {
             } catch (e) {
               DebugLogger.instance.warn('config', 'Could not encrypt settings in config.json: ${e.runtimeType}');
             }
+          }
+          if (hasCred && asBaseline) {
+            var moved = raw['free_save_cookies'] != true || fileHasCookies;
+            if (!moved && SecretBox.available) {
+              moved = await savePatch({'free_sessionid': credSid, 'free_steam_login_secure': credSec}, customDir: dirPath);
+            }
+            if (moved) CredentialStore.saveCookies('', '');
           }
           final excl = _parseIntList(raw['excluded']).toSet();
           final extra = _parseIntList(raw['extra_appids']);
@@ -639,6 +664,7 @@ class ConfigStore {
             achievementsOrder: (raw['achievements_order'] ?? 'progress').toString(),
             achCountLibrary: raw['ach_count_library'] != false,
             achCountSteam: raw['ach_count_steam'] != false,
+            editorOptions: StatsEditor.normalizeOptions(raw),
             catalogCache: raw['catalog_cache'] == true,
             cacheDir: (raw['cache_dir'] ?? '').toString().trim(),
             cacheStorage: normalizeCacheStorage(raw['cache_storage']),
@@ -669,6 +695,11 @@ class ConfigStore {
             cardsCheckMinutes: _toInt(raw['cards_check_minutes'], 20).clamp(5, 120),
             pauseWhenPlaying: raw['pause_when_playing'] != false,
             pauseIgnore: _parseIntList(raw['pause_ignore']).toSet(),
+            scheduleEnabled: raw['schedule_enabled'] == true,
+            scheduleRules: scheduleRulesFromJson(raw['schedule_rules']),
+            scheduleModes: scheduleModeOptionsFromJson(raw['schedule_modes']),
+            scheduleLog: raw['schedule_log'] != false,
+            scheduleApplyParallel: raw['schedule_apply_parallel'] != false,
             steamLibrary: raw['steam_library'] == 'game' ? 'game' : 'steamclient',
             savegameDir: '${raw['savegame_dir'] ?? ''}'.trim(),
             savegameKeep: _toInt(raw['savegame_keep'], 10).clamp(0, 999),
@@ -768,6 +799,24 @@ class ConfigStore {
     return 'owned';
   }
 
+  /// v3.7.9: the opened secrets of `config.json` (for the transfer package; also keys
+  /// only the Python app uses, like the AI key). Second value: keys that could not be opened.
+  static (Map<String, String>, List<String>) readSecretsSync(String dirPath) {
+    final out = <String, String>{};
+    try {
+      final raw = jsonDecode(File('$dirPath${Platform.pathSeparator}config.json').readAsStringSync());
+      if (raw is! Map<String, dynamic>) return (out, const []);
+      final failed = SecretBox.openMap(raw);
+      for (final k in SecretBox.keys) {
+        final v = '${raw[k] ?? ''}'.trim();
+        if (v.isNotEmpty) out[k] = v;
+      }
+      return (out, failed);
+    } catch (_) {
+      return (out, const []);
+    }
+  }
+
   /// Merge-safe update of `config.json` (lock + re-read + three-way merge + atomic
   /// write, shared with the Python app). Preserves every key this app does not know.
   /// Returns `false` (and reports via [onSaveError]) when the file could not be written;
@@ -780,9 +829,8 @@ class ConfigStore {
     final cfgPath = '$dirPath${Platform.pathSeparator}config.json';
     try {
       final safePatch = Map<String, dynamic>.from(patch);
-      CredentialStore.applyOnSave(safePatch);
-      // v3.6.5: secrets as dpapi1:… (stable text per value, so unchanged ones merge as unchanged);
-      // the transform also seals plain text an older app left on disk.
+      // v3.7.9: secrets as sia1:… (stable text per value, so unchanged ones merge as unchanged);
+      // the transform also seals plain text / dpapi1: an older app left on disk.
       SecretBox.sealMap(safePatch);
       await SafeStore.saveJsonMerged(cfgPath, safePatch, transform: SecretBox.sealMap);
       lastSaveError = null;

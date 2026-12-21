@@ -239,6 +239,9 @@ Het programma spreekt **MCP** (Model Context Protocol), de open standaard die Cl
 | 3.7.6 | Altijd de nieuwste SQLite in beide programma’s, versie in het cachebeheer | ✅ |
 | 3.7.7 | Cachebeheer live en correct, Free Packages-cache met alle soorten | ✅ |
 | 3.7.8 | Voorbeeld-Windows-setup voor elke pull request (testen vóór de release) | ✅ |
+| 3.7.9 | AES-256-versleuteling van alle geheimen op elk systeem + verhuispakket (Argon2id) | ✅ |
+| 3.8.0 | Statistieken- & prestatie-editor (waarden wijzigen zoals SAM/SGI, back-ups, 20 opties) | ✅ |
+| 3.8.1 | Idle-schema's: wanneer elke functie mag draaien (regels, per functie, periode) | ✅ |
 
 ## Community
 

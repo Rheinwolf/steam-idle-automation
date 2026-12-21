@@ -528,6 +528,33 @@ class Settings:
     cards_check_minutes: int = 20          # card farming: look at the badges page every N minutes
     pause_when_playing: bool = True        # #16: stop idling while you play a game yourself
     pause_ignore: list[int] = field(default_factory=list)  # extra AppIDs that do not count as "playing"
+    # v3.8.1: idle schedules – when each function (playtime, achievements, cards, free) may run
+    schedule_enabled: bool = False
+    schedule_rules: list = field(default_factory=list)      # see schedule.normalize_rule
+    schedule_modes: dict = field(default_factory=dict)      # {mode: {"outside": pause|stop|ignore, "auto_start": bool}}
+    schedule_log: bool = True                               # write every change into the log
+    schedule_apply_parallel: bool = True                    # rules may lower "games at the same time"
+    # v3.8.0 stats & achievement editor (B): every safety rule is an option, defaults = recommended
+    stats_editor_enabled: bool = True
+    stats_confirm: str = "always"            # always | warnings | never
+    stats_respect_limits: bool = True
+    stats_respect_increment_only: bool = True
+    stats_respect_max_change: bool = True
+    stats_edit_protected: bool = False
+    stats_show_protected: bool = True
+    stats_show_avgrate: bool = True
+    stats_warn_percent: float = 1000.0
+    stats_warn_absolute: float = 1_000_000.0
+    stats_backup: bool = True
+    stats_backup_keep: int = 20
+    stats_reset_enabled: bool = False
+    stats_reset_achievements_too: bool = False
+    stats_save_wait_seconds: int = 5
+    stats_float_decimals: int = 2
+    achv_confirm: bool = True
+    achv_fetch_percent: bool = True
+    achv_default_filter: str = "all"
+    achv_allow_protected: bool = False
     steam_library: str = "steamclient"  # "steamclient" = Steam's own steamclient64.dll (default); "game" = debug: a game's steam_api64.dll
     free_batch_size: int = 0        # 0 = run continuously until Steam's activation limit; 1–50 = pause/pipeline checkpoint
     free_cooldown_minutes: int = 91
@@ -639,15 +666,16 @@ def load_settings(path: Optional[Path] = None) -> Settings:
         safe_store.remember(target, asdict(settings))
         return settings
     plain = dict(data)
-    unreadable = secret_box.open_dict(plain)  # v3.6.5: secrets are sealed with the Windows login
+    unreadable = secret_box.open_dict(plain)  # v3.7.9: secrets are sealed as sia1: (AES-256-GCM)
     for key, value in plain.items():
         if hasattr(settings, key):
             setattr(settings, key, value)
     if unreadable:
         from .debug_log import dlog_warn
-        dlog_warn("config", "Encrypted settings could not be opened (other PC or Windows account?): "
-                            + ", ".join(unreadable))
-    _apply_credential_store(settings, data, target)
+        from . import key_vault
+        dlog_warn("config", "Encrypted settings could not be opened (other PC or account? import a transfer "
+                            "package): " + ", ".join(unreadable) + (f" – {key_vault.last_error()}"
+                                                                   if key_vault.last_error() else ""))
     _migrate_free_sort(settings, data)
     _migrate_free_window(settings, data)
     settings.pipeline_claim = True
@@ -693,6 +721,9 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     settings.pause_when_playing = bool(settings.pause_when_playing)
     # "auto" (old default, game DLL first) and anything unknown become the new default "steamclient".
     settings.steam_library = settings.steam_library if settings.steam_library in ("steamclient", "game") else "steamclient"
+    from .stats_editor import options_from
+    for key, value in options_from(settings).items():
+        setattr(settings, key, value)
     try:
         settings.pause_ignore = sorted({int(x) for x in settings.pause_ignore if int(x) > 0})
     except (TypeError, ValueError):
@@ -725,6 +756,12 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     settings.auto_refresh_minutes = max(0, min(int(settings.auto_refresh_minutes), 1440))
     settings.remote_enabled = settings.remote_enabled is True
     settings.autostart = settings.autostart is True
+    from . import schedule as _schedule
+    settings.schedule_enabled = settings.schedule_enabled is True
+    settings.schedule_rules = _schedule.normalize_rules(settings.schedule_rules)
+    settings.schedule_modes = _schedule.normalize_mode_options(settings.schedule_modes)
+    settings.schedule_log = settings.schedule_log is not False
+    settings.schedule_apply_parallel = settings.schedule_apply_parallel is not False
     settings.autostart_resume = settings.autostart_resume is not False
     settings.autostart_minimized = settings.autostart_minimized is not False
     try:
@@ -774,6 +811,7 @@ def load_settings(path: Optional[Path] = None) -> Settings:
         except (OSError, safe_store.StoreError) as exc:
             from .debug_log import dlog_warn
             dlog_warn("config", f"Could not encrypt the secrets in {target.name}: {exc.__class__.__name__}")
+    _apply_credential_store(settings, data, target)
     return settings
 
 
@@ -813,53 +851,51 @@ def save_settings(settings: Settings, path: Optional[Path] = None) -> None:
     for key in ID_SET_KEYS:  # v3.6.0: AppID lists are sets – stored 0 to infinity
         if isinstance(ours.get(key), list):
             ours[key] = sorted({int(x) for x in ours[key]})
-    blank_cookies = False
-    if not settings.free_save_cookies:
-        # Keep Steam web cookies strictly in RAM unless the user explicitly opted into disk storage.
-        blank_cookies = True
-        if credstore.available() and credstore.load_cookies() != ("", ""):
-            credstore.clear_cookies()
-    elif credstore.save_cookies(settings.free_sessionid, settings.free_steam_login_secure):
-        # Windows: the cookies live in the Credential Manager, never in the file.
-        blank_cookies = True
+    # v3.7.9: remembered Steam login cookies are sealed as sia1: in the file like every other
+    # secret (no longer in the Windows Credential Manager); box off = strictly in RAM.
+    blank_cookies = not settings.free_save_cookies
     if blank_cookies:
+        if credstore.available() and credstore.load_cookies() != ("", ""):
+            credstore.clear_cookies()  # an entry left by v3.0.7–v3.7.8
         ours["free_sessionid"] = ""
         ours["free_steam_login_secure"] = ""
 
-    # v3.6.5: secrets as dpapi1:… (stable ciphertext per value, so unchanged ones merge as unchanged).
+    # Secrets as sia1:… (stable ciphertext per value, so unchanged ones merge as unchanged).
     secret_box.seal_dict(ours)
 
     def _never_cookies(merged: dict) -> dict:
-        secret_box.seal_dict(merged)  # also seals plain text another (older) app left on disk
         if blank_cookies:
             merged["free_sessionid"] = ""
             merged["free_steam_login_secure"] = ""
+        secret_box.seal_dict(merged)  # also seals plain text / dpapi1: another (older) app left on disk
         return merged
 
     safe_store.save_json_merged(target, ours, transform=_never_cookies)
 
 
 def _apply_credential_store(settings: Settings, data: dict, target: Path) -> None:
-    """Windows: fill the cookies from the Credential Manager; move plain-text
-    cookies left in an older ``config.json`` there and blank them in the file."""
+    """Up to v3.7.8 Windows kept the cookies in the Credential Manager. v3.7.9 moves them
+    into ``config.json`` (sealed as ``sia1:``, only with the box "remember" on) and
+    removes the old entry once the file holds them."""
     if not credstore.available():
         return
-    file_sid = str(data.get("free_sessionid") or "").strip()
-    file_sec = str(data.get("free_steam_login_secure") or "").strip()
-    if file_sid or file_sec:
-        if credstore.save_cookies(file_sid, file_sec):
-            data["free_sessionid"] = ""
-            data["free_steam_login_secure"] = ""
-            try:
-                _write_json(target, data)
-            except OSError as exc:  # cookies stay in the file until the next successful save
-                from .debug_log import dlog_warn
-                dlog_warn("config", f"Could not blank cookies in {target.name}: {exc.__class__.__name__}")
-        return
     sid, sec = credstore.load_cookies()
-    if sid or sec:
-        settings.free_sessionid = sid
-        settings.free_steam_login_secure = sec
+    if not sid and not sec:
+        return
+    if not settings.free_save_cookies:
+        credstore.clear_cookies()
+        return
+    if not (settings.free_sessionid or settings.free_steam_login_secure):
+        settings.free_sessionid, settings.free_steam_login_secure = sid, sec
+    if not secret_box.available():
+        return  # keep the old entry until the cookies can be sealed
+    try:
+        save_settings(settings, target)
+    except (OSError, safe_store.StoreError) as exc:
+        from .debug_log import dlog_warn
+        dlog_warn("config", f"Could not move the Steam login into {target.name}: {exc.__class__.__name__}")
+        return
+    credstore.clear_cookies()
 
 
 def load_done(path: Optional[Path] = None) -> set[int]:

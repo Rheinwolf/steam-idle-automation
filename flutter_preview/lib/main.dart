@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'dart:isolate';
 import 'dart:math' as math;
 import 'dart:ui' show AppExitResponse;
 
@@ -8,12 +9,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import 'core/achievement_view.dart';
+import 'core/stats_editor.dart';
 import 'core/safe_store.dart';
 import 'core/claim_window.dart';
 import 'core/cleanup.dart';
 import 'core/column_filter.dart';
 import 'core/config_store.dart';
-import 'core/credential_store.dart';
+import 'core/master_key.dart';
+import 'core/transfer_pack.dart';
 import 'core/cover_cache.dart';
 import 'core/debug_log.dart';
 import 'core/desktop_shell.dart';
@@ -42,6 +45,7 @@ import 'core/store_userdata.dart';
 import 'core/scheduler.dart';
 import 'core/handoff.dart';
 import 'core/self_update.dart';
+import 'core/schedule.dart';
 import 'core/settings_layout.dart';
 import 'core/steam_library.dart';
 import 'core/steam_login.dart';
@@ -59,7 +63,7 @@ import 'core/ach_potential.dart';
 import 'core/catalog.dart';
 
 /// The one place for the app version (window, sidebar, debug log).
-const String kAppVersion = '3.7.8';
+const String kAppVersion = '3.8.1';
 
 void main(List<String> args) {
   Autostart.launchArgs = args;
@@ -263,6 +267,9 @@ class _PreviewShellState extends State<PreviewShell>
   // v3.5.2: two achievement counts (library / Steam profile), each can be hidden
   bool _achCountLibrary = true;
   bool _achCountSteam = true;
+  // v3.8.0: stats & achievement editor options (config.json keys, see kStatsEditorDefaults)
+  Map<String, Object> _editorOpts = Map.of(kStatsEditorDefaults);
+  bool _editorAdvanced = false;
   ProfileFeaturesCache? _profileCache;
   Map<int, String> _profileStatuses = {};
   bool _profileScanRunning = false;
@@ -362,6 +369,19 @@ class _PreviewShellState extends State<PreviewShell>
   bool _gameDllDebug = false; // #17 debug option: a game's steam_api64.dll instead of Steam's own steamclient64.dll (default)
   final PlayDetector _playDetector = PlayDetector();
   bool _ownPlayPaused = false;
+  // v3.8.1: idle schedules
+  bool _schedEnabled = false;
+  List<ScheduleRule> _schedRules = const [];
+  Map<String, ScheduleModeOption> _schedModes = scheduleDefaultModeOptions();
+  bool _schedLog = true;
+  bool _schedApplyParallel = true;
+  bool _schedAdvanced = false;
+  Set<String> _schedPaused = {};
+  int _schedPtCap = 0;
+  int _schedAchCap = 0;
+  bool _schedFirst = true;
+  final ScheduleWatcher _schedWatcher = ScheduleWatcher();
+  Timer? _schedTimer;
   Timer? _playTimer;
   final TextEditingController _freeWatchHoursCtrl = TextEditingController(text: '0');
   bool _refundGuard = true;
@@ -548,6 +568,11 @@ class _PreviewShellState extends State<PreviewShell>
       _maybeRunWishlistCheck();
     });
     _playTimer = Timer.periodic(PlayDetect.checkEvery, (_) => unawaited(_checkOwnPlay()));
+    // v3.8.1: the first schedule check waits a little, so an autostart can resume first.
+    _schedTimer = Timer(const Duration(seconds: 20), () {
+      unawaited(_checkSchedule());
+      _schedTimer = Timer.periodic(kScheduleCheckEvery, (_) => unawaited(_checkSchedule()));
+    });
     _cacheTimer = Timer.periodic(const Duration(seconds: kCacheTickSeconds), (_) => _cacheTick());
     // v3.7.7: the cache table updates itself while Settings are on screen
     _cacheLiveTimer = Timer.periodic(const Duration(seconds: 2), (_) {
@@ -2448,6 +2473,7 @@ class _PreviewShellState extends State<PreviewShell>
     _cacheEveryCtrl.dispose();
     _cardFarmer?.stop();
     _playTimer?.cancel();
+    _schedTimer?.cancel();
     _pauseIgnoreCtrl.dispose();
     _freeWatchHoursCtrl.dispose();
     WidgetsBinding.instance.removeObserver(this);
@@ -2520,6 +2546,204 @@ class _PreviewShellState extends State<PreviewShell>
     _logs
       ..clear()
       ..addAll(DebugLogger.instance.visibleLines);
+  }
+
+  // ---- v3.7.9: encryption (AES-256-GCM, master key in the system vault) + transfer package ----
+
+  String _vaultLabel(String vault) => switch (vault) {
+        'dpapi' => tr('Windows-Anmeldung (DPAPI)'),
+        'keychain' => tr('macOS-Schlüsselbund'),
+        'secret-service' => tr('Secret Service (GNOME-Schlüsselbund / KWallet)'),
+        _ => tr('Schlüsseldatei'),
+      };
+
+  String get _transferDir => '$_dataDir${Platform.pathSeparator}transfer';
+
+  List<Widget> _securityWidgets(AppPalette p) {
+    final key = MasterKey.key();
+    final vault = MasterKey.vaultName;
+    var state = key != null
+        ? tr('🔒 Aktiv · Hauptschlüssel liegt in: {0}.', [_vaultLabel(vault)])
+        : tr('⚠ Der Hauptschlüssel lässt sich gerade nicht öffnen ({0}: {1}). Verschlüsselte Werte bleiben unangetastet; auf einem neuen PC ein Umzugspaket importieren.',
+            [_vaultLabel(vault), MasterKey.lastError]);
+    if (key != null && vault == 'file') {
+      state += ' ${tr('Kein System-Tresor gefunden: die Schlüsseldatei {0} ist nur für dein Benutzerkonto lesbar – sie ist nur so sicher wie dieses Konto.', [MasterKey.keyFile()])}';
+    }
+    final muted = TextStyle(color: p.muted, fontSize: 11.5, height: 1.35);
+    return [
+      const SizedBox(height: 12),
+      Text(tr('🔐 Verschlüsselung & Umzug'), style: TextStyle(color: p.text, fontSize: 13, fontWeight: FontWeight.w700)),
+      const SizedBox(height: 4),
+      Text(tr('Alle Geheimnisse (API-Keys, Handy-Kopplung, KI-Schlüssel, Steam-Anmeldung) liegen mit AES-256-GCM verschlüsselt. Nur der Hauptschlüssel liegt im Tresor deines Systems – im Alltag tippst du nie ein Passwort.'),
+          style: muted),
+      const SizedBox(height: 4),
+      Text(state, key: const ValueKey('security_state'), style: TextStyle(color: key != null ? p.success : p.warning, fontSize: 11.5)),
+      const SizedBox(height: 6),
+      Wrap(spacing: 8, runSpacing: 6, children: [
+        OutlinedButton.icon(
+          key: const ValueKey('transfer_export'),
+          onPressed: () => unawaited(_transferExport()),
+          style: OutlinedButton.styleFrom(foregroundColor: p.accent, side: BorderSide(color: p.cardBorder)),
+          icon: const Icon(Icons.inventory_2_rounded, size: 15),
+          label: Text(tr('Umzugspaket erstellen…'), style: const TextStyle(fontSize: 12)),
+        ),
+        OutlinedButton.icon(
+          key: const ValueKey('transfer_import'),
+          onPressed: () => unawaited(_transferImport()),
+          style: OutlinedButton.styleFrom(foregroundColor: p.accentSecondary, side: BorderSide(color: p.cardBorder)),
+          icon: const Icon(Icons.move_to_inbox_rounded, size: 15),
+          label: Text(tr('Umzugspaket importieren…'), style: const TextStyle(fontSize: 12)),
+        ),
+      ]),
+      const SizedBox(height: 4),
+      Text(tr('Für einen neuen PC oder ein anderes Windows-Konto: Das Paket enthält alle Geheimnisse (und das Zertifikat der Handy-Fernbedienung), geschützt mit einem Passwort deiner Wahl (Argon2id + AES-256-GCM). Datenordner wie gewohnt kopieren, dann dort das Paket importieren.'),
+          style: muted),
+    ];
+  }
+
+  /// Password dialog (twice for a new package); for an import also the file path.
+  Future<(String, String)?> _askTransferPassword({required bool confirm, String path = ''}) async {
+    final pw1 = TextEditingController(), pw2 = TextEditingController(), file = TextEditingController(text: path);
+    String problem = '';
+    final result = await showDialog<(String, String)>(
+      context: context,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setD) => AlertDialog(
+          title: Text(tr('Passwort des Umzugspakets')),
+          content: SizedBox(
+            width: 480,
+            child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(confirm
+                  ? tr('Wähle ein Passwort für das Paket (mindestens {0} Zeichen). Ohne dieses Passwort lässt sich das Paket nicht öffnen – niemand kann es wiederherstellen.',
+                      [TransferPack.minPassword])
+                  : tr('Passwort des Umzugspakets:')),
+              if (!confirm)
+                TextField(
+                  key: const ValueKey('transfer_file_field'),
+                  controller: file,
+                  decoration: InputDecoration(labelText: tr('Datei (kompletter Pfad)'), isDense: true),
+                ),
+              TextField(
+                key: const ValueKey('transfer_pw1'),
+                controller: pw1,
+                obscureText: true,
+                autofocus: true,
+                decoration: InputDecoration(labelText: tr('Passwort'), isDense: true),
+              ),
+              if (confirm)
+                TextField(
+                  key: const ValueKey('transfer_pw2'),
+                  controller: pw2,
+                  obscureText: true,
+                  decoration: InputDecoration(labelText: tr('Wiederholen'), isDense: true),
+                ),
+              if (problem.isNotEmpty)
+                Padding(padding: const EdgeInsets.only(top: 6), child: Text(problem, style: const TextStyle(color: Colors.redAccent))),
+            ]),
+          ),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(ctx), child: Text(tr('Abbrechen'))),
+            FilledButton(
+              key: const ValueKey('transfer_ok'),
+              onPressed: () {
+                if (confirm && pw1.text.length < TransferPack.minPassword) {
+                  setD(() => problem = tr('Bitte mindestens {0} Zeichen.', [TransferPack.minPassword]));
+                  return;
+                }
+                if (confirm && pw1.text != pw2.text) {
+                  setD(() => problem = tr('Die beiden Passwörter sind verschieden.'));
+                  return;
+                }
+                if (pw1.text.isEmpty || (!confirm && file.text.trim().isEmpty)) return;
+                Navigator.pop(ctx, (pw1.text, file.text.trim()));
+              },
+              child: const Text('OK'),
+            ),
+          ],
+        ),
+      ),
+    );
+    pw1.dispose();
+    pw2.dispose();
+    file.dispose();
+    return result;
+  }
+
+  Map<String, String> _transferSecretsNow() {
+    final (fileSecrets, _) = ConfigStore.readSecretsSync(_dataDir);
+    return {
+      ...fileSecrets,
+      'api_key': _apiKeyCtrl.text.trim(),
+      'itad_key': _itadKeyCtrl.text.trim(),
+      'remote_token': _remoteToken,
+      'remote_pair_secret': _remotePairSecret,
+      if (_freeSaveCookies) 'free_sessionid': _freeSessionIdCtrl.text.trim(),
+      if (_freeSaveCookies) 'free_steam_login_secure': _freeLoginSecureCtrl.text.trim(),
+    };
+  }
+
+  Future<void> _transferExport() async {
+    final content = TransferPack.buildContent(_transferSecretsNow(), _dataDir, 'flutter $kAppVersion');
+    if ((content['secrets'] as Map).isEmpty) {
+      _showToast(tr('Es gibt noch keine Geheimnisse zum Exportieren.'));
+      return;
+    }
+    final answer = await _askTransferPassword(confirm: true);
+    if (answer == null) return;
+    try {
+      final pack = await Isolate.run(() => TransferPack.seal(content, answer.$1));
+      final dir = Directory(_transferDir)..createSync(recursive: true);
+      final target = File('${dir.path}${Platform.pathSeparator}${TransferPack.defaultName()}');
+      await target.writeAsString(TransferPack.encodeFile(pack), flush: true);
+      final msg = tr('Umzugspaket gespeichert: {0} ({1} Geheimnisse).', [target.path, (content['secrets'] as Map).length]);
+      _addLog('📦 $msg');
+      _showToast(msg);
+      _openFolder(dir.path);
+    } catch (e) {
+      _showToast('$e');
+    }
+  }
+
+  Future<void> _transferImport() async {
+    var suggestion = '';
+    try {
+      final files = Directory(_transferDir).listSync().whereType<File>().where((f) => f.path.endsWith(TransferPack.suffix)).toList()
+        ..sort((a, b) => b.lastModifiedSync().compareTo(a.lastModifiedSync()));
+      if (files.isNotEmpty) suggestion = files.first.path;
+    } catch (_) {}
+    final answer = await _askTransferPassword(confirm: false, path: suggestion);
+    if (answer == null) return;
+    Map<String, dynamic> content;
+    try {
+      final raw = await File(answer.$2).readAsString();
+      final password = answer.$1;
+      content = await Isolate.run(() => TransferPack.open(jsonDecode(raw), password));
+    } on TransferError catch (e) {
+      _showToast(e.code == 'password' ? tr('Falsches Passwort (oder die Datei ist beschädigt).') : tr('Das ist kein lesbares Umzugspaket.'));
+      return;
+    } catch (_) {
+      _showToast(tr('Das ist kein lesbares Umzugspaket.'));
+      return;
+    }
+    final secrets = TransferPack.secretsOf(content);
+    final cookies = secrets.containsKey('free_sessionid') || secrets.containsKey('free_steam_login_secure');
+    setState(() {
+      if (secrets['api_key'] != null) _apiKeyCtrl.text = secrets['api_key']!;
+      if (secrets['itad_key'] != null) _itadKeyCtrl.text = secrets['itad_key']!;
+      if (secrets['remote_token'] != null) _remoteToken = secrets['remote_token']!;
+      if (secrets['remote_pair_secret'] != null) _remotePairSecret = secrets['remote_pair_secret']!;
+      if (secrets['free_sessionid'] != null) _freeSessionIdCtrl.text = secrets['free_sessionid']!;
+      if (secrets['free_steam_login_secure'] != null) _freeLoginSecureCtrl.text = secrets['free_steam_login_secure']!;
+      if (cookies) _freeSaveCookies = true;
+    });
+    final files = TransferPack.restoreFiles(content, _dataDir);
+    final ok = await ConfigStore.savePatch({...secrets, if (cookies) 'free_save_cookies': true});
+    var msg = tr('{0} Geheimnisse importiert und mit dem Hauptschlüssel dieses PCs verschlüsselt.', [secrets.length]);
+    if (files.isNotEmpty) {
+      msg += ' ${tr('Das Zertifikat der Handy-Fernbedienung wurde wiederhergestellt – Programm neu starten, damit sich das gekoppelte Handy wieder verbindet.')}';
+    }
+    _addLog('📥 $msg');
+    if (ok) _showToast(msg);
   }
 
   void _openFolder(String dirPath) {
@@ -2687,6 +2911,9 @@ class _PreviewShellState extends State<PreviewShell>
       const PopupMenuDivider(),
       _ctxItem('ach_view', Icons.military_tech_rounded, tr('Achievements anzeigen (einzeln freischalten / sperren) …'),
           enabled: _usingRealSteam),
+      if (_editorOpts['stats_editor_enabled'] != false)
+        _ctxItem('stats_edit', Icons.query_stats_rounded, tr('📊 Statistiken bearbeiten (Werte ändern) …'),
+            enabled: _usingRealSteam),
       _ctxItem('store', Icons.public_rounded, tr('Steam-Seite öffnen')),
       _ctxItem('copy', Icons.copy_rounded, tr('AppID {0} kopieren', [g.appid])),
     ];
@@ -2695,6 +2922,8 @@ class _PreviewShellState extends State<PreviewShell>
     switch (choice) {
       case 'ach_view':
         await _openAchievementView(g);
+      case 'stats_edit':
+        await _openStatsEditor(g);
       case 'idle':
         await _toggleSingleGameIdle(g);
       case 'own_price':
@@ -2816,7 +3045,7 @@ class _PreviewShellState extends State<PreviewShell>
   void _setOwnPlayPause(bool paused, Set<int> playing) {
     if (!mounted || _disposed) return;
     setState(() => _ownPlayPaused = paused);
-    _cardFarmer?.setPaused(paused);
+    _cardFarmer?.setPaused(paused || _schedPaused.contains('cards'));
     if (paused) {
       unawaited(_workerMgr.stopOwner('idle'));
       unawaited(_workerMgr.stopOwner('achievements'));
@@ -2828,6 +3057,547 @@ class _PreviewShellState extends State<PreviewShell>
       _showToast(tr('▶ Dein Spiel ist zu – Idlen läuft weiter.'));
       if (_playtimeRunning) unawaited(_pumpPlaytimeSlots());
     }
+  }
+
+  // -- Idle schedules (v3.8.1) -------------------------------------------------
+  bool get _ptPaused => _ownPlayPaused || _schedPaused.contains('playtime');
+  bool get _achPaused => _ownPlayPaused || _schedPaused.contains('achievements');
+  int get _ptSlotsNow => _schedPtCap > 0 ? math.min(_playtimeSlots, _schedPtCap) : _playtimeSlots;
+  int get _achSlotsNow => _schedAchCap > 0 ? math.min(_achSlots, _schedAchCap) : _achSlots;
+
+  String _schedModeName(String mode) => switch (mode) {
+        'playtime' => tr('Spielzeit'),
+        'achievements' => tr('Achievements'),
+        'cards' => tr('Sammelkarten'),
+        _ => tr('Free Packages'),
+      };
+
+  List<String> get _schedDayNames => tr('Mo,Di,Mi,Do,Fr,Sa,So').split(',');
+
+  String _schedDescribe(ScheduleRule r) => scheduleDescribe(
+        r,
+        dayNames: _schedDayNames,
+        modeNames: {for (final m in kScheduleModes) m: _schedModeName(m)},
+        everyDay: tr('jeden Tag'),
+        noDays: tr('kein Tag'),
+        wholeDay: tr('ganztags'),
+        noModes: tr('keine Funktion'),
+        parallel: (n) => tr('max. {0} gleichzeitig', [n]),
+      );
+
+  String _schedWhen(DateTime? t) {
+    if (t == null) return tr('nie (kein Wechsel in den nächsten 8 Tagen)');
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    final day = DateTime(t.year, t.month, t.day);
+    final hm = '${t.hour.toString().padLeft(2, '0')}:${t.minute.toString().padLeft(2, '0')}';
+    if (day == today) return tr('heute {0}', [hm]);
+    if (day == today.add(const Duration(days: 1))) return tr('morgen {0}', [hm]);
+    return '${_schedDayNames[t.weekday - 1]} ${t.day.toString().padLeft(2, '0')}.${t.month.toString().padLeft(2, '0')}. $hm';
+  }
+
+  bool _schedRunning(String mode) => switch (mode) {
+        'playtime' => _playtimeRunning,
+        'achievements' => _achRunning,
+        'cards' => _cardFarmer != null,
+        _ => _freeRunning,
+      };
+
+  Future<void> _schedStart(String mode) async {
+    if (_schedRunning(mode) || _loadingSteam) return;
+    try {
+      switch (mode) {
+        case 'playtime':
+          await _togglePlaytimeBatch();
+        case 'achievements':
+          await _toggleAchBatch(confirmed: true);
+        case 'cards':
+          await _startCardFarming();
+        default:
+          await _toggleFreeAutoClaim();
+      }
+    } catch (e) {
+      _addLog(tr('🕒 Zeitplan: {0}', ['$e']), tag: 'schedule', severity: 'warn');
+    }
+  }
+
+  Future<void> _schedStop(String mode) async {
+    if (!_schedRunning(mode)) return;
+    try {
+      switch (mode) {
+        case 'playtime':
+          await _togglePlaytimeBatch();
+        case 'achievements':
+          await _toggleAchBatch();
+        case 'cards':
+          _cardFarmer?.stop();
+        default:
+          await _toggleFreeAutoClaim();
+      }
+    } catch (e) {
+      _addLog(tr('🕒 Zeitplan: {0}', ['$e']), tag: 'schedule', severity: 'warn');
+    }
+  }
+
+  /// Every 15 seconds: which function may run now? Pauses, stops, starts and caps them.
+  Future<void> _checkSchedule() async {
+    if (_disposed || !mounted) return;
+    final now = DateTime.now();
+    if (!_schedEnabled || _schedRules.isEmpty) {
+      _schedWatcher.reset();
+      if (_schedPaused.isNotEmpty || _schedPtCap != 0 || _schedAchCap != 0) {
+        final hadPause = _schedPaused.isNotEmpty;
+        setState(() {
+          _schedPaused = {};
+          _schedPtCap = 0;
+          _schedAchCap = 0;
+        });
+        _cardFarmer?.setPaused(_ownPlayPaused);
+        if (_playtimeRunning) unawaited(_pumpPlaytimeSlots());
+        if (hadPause) _addLog(tr('🕒 Zeitpläne ausgeschaltet – pausierte Funktionen laufen weiter.'), tag: 'schedule');
+      }
+      return;
+    }
+    final first = _schedFirst;
+    _schedFirst = false;
+    for (final (mode, allowed) in _schedWatcher.check(_schedRules, now, reportStart: first)) {
+      final o = _schedModes[mode] ?? scheduleDefaultModeOptions()[mode]!;
+      final name = _schedModeName(mode);
+      final when = _schedWhen(scheduleNextChange(_schedRules, mode, now));
+      if (allowed) {
+        if (!first && _schedLog) {
+          _addLog(tr('🕒 Zeitplan: {0} darf jetzt laufen (bis {1}).', [name, when]), tag: 'schedule');
+        }
+        if (o.autoStart && !_schedRunning(mode)) {
+          _addLog(tr('🕒 Zeitplan: starte {0}.', [name]), tag: 'schedule');
+          await _schedStart(mode);
+        }
+      } else if (!first) {
+        if (_schedLog) {
+          _addLog(tr('🕒 Zeitplan: {0} ist jetzt außerhalb seiner Zeit (wieder erlaubt {1}).', [name, when]), tag: 'schedule');
+        }
+        if (o.outside == 'stop' && _schedRunning(mode)) {
+          _addLog(tr('🕒 Zeitplan: stoppe {0}.', [name]), tag: 'schedule');
+          await _schedStop(mode);
+        }
+      }
+    }
+    if (_disposed || !mounted) return;
+    final paused = <String>{
+      for (final m in kSchedulePausable)
+        if ((_schedModes[m]?.outside ?? 'pause') == 'pause' && !scheduleIsAllowed(_schedRules, m, now)) m,
+    };
+    final ptCap = _schedApplyParallel ? scheduleParallelLimit(_schedRules, 'playtime', now) : 0;
+    final achCap = _schedApplyParallel ? scheduleParallelLimit(_schedRules, 'achievements', now) : 0;
+    final newly = paused.difference(_schedPaused);
+    final released = _schedPaused.difference(paused);
+    setState(() {
+      _schedPaused = paused;
+      _schedPtCap = ptCap;
+      _schedAchCap = achCap;
+    });
+    if (newly.contains('playtime')) unawaited(_workerMgr.stopOwner('idle'));
+    if (newly.contains('achievements')) unawaited(_workerMgr.stopOwner('achievements'));
+    _cardFarmer?.setPaused(_ownPlayPaused || paused.contains('cards'));
+    for (final m in newly) {
+      if (_schedRunning(m)) {
+        _showToast(tr('⏸ Zeitplan: {0} pausiert bis {1}', [_schedModeName(m), _schedWhen(scheduleNextChange(_schedRules, m, now))]));
+      }
+    }
+    if (released.contains('playtime') && _playtimeRunning) unawaited(_pumpPlaytimeSlots());
+  }
+
+  void _schedSave() {
+    _saveUiPref({
+      'schedule_enabled': _schedEnabled,
+      'schedule_rules': [for (final r in _schedRules) r.toJson()],
+      'schedule_modes': scheduleModeOptionsToJson(_schedModes),
+      'schedule_log': _schedLog,
+      'schedule_apply_parallel': _schedApplyParallel,
+    });
+    // A change in the settings is not a switch in time: take the new state as the baseline.
+    _schedWatcher.reset();
+    _schedWatcher.check(_schedRules, DateTime.now());
+    _schedFirst = false;
+    unawaited(_checkSchedule());
+  }
+
+  List<String> _schedStatusLines() {
+    if (!_schedEnabled) return [tr('Zeitpläne sind aus – alles läuft, wann immer du es startest.')];
+    if (_schedRules.isEmpty) return [tr('Noch keine Regeln – lege eine an oder nimm eine Vorlage.')];
+    final now = DateTime.now();
+    return [
+      for (final m in kScheduleModes)
+        if (!scheduleHasRules(_schedRules, m))
+          tr('{0}: keine Regeln, immer erlaubt', [_schedModeName(m)])
+        else if (scheduleIsAllowed(_schedRules, m, now))
+          tr('✅ {0}: jetzt erlaubt · wechselt {1}', [_schedModeName(m), _schedWhen(scheduleNextChange(_schedRules, m, now))]) +
+              ((m == 'playtime' || m == 'achievements') && _schedApplyParallel && scheduleParallelLimit(_schedRules, m, now) > 0
+                  ? ' · ${tr('max. {0} gleichzeitig', [scheduleParallelLimit(_schedRules, m, now)])}'
+                  : '')
+        else
+          tr('⏸ {0}: jetzt nicht erlaubt · wieder erlaubt {1}', [_schedModeName(m), _schedWhen(scheduleNextChange(_schedRules, m, now))]),
+    ];
+  }
+
+  String _schedOutsideLabel(String o) => switch (o) {
+        'pause' => tr('pausieren, später weiter (empfohlen)'),
+        'stop' => tr('ganz stoppen'),
+        _ => tr('weiterlaufen (Plan nur anzeigen)'),
+      };
+
+  String _schedPresetLabel(String key) => switch (key) {
+        'nights' => tr('Nachts 22:00–08:00 (empfohlen)'),
+        'workdays_daytime' => tr('Werktags 08:00–17:00 (während der Arbeit)'),
+        'weekend' => tr('Wochenende ganztags'),
+        _ => tr('Abends 18:00–23:00 sperren (du spielst selbst)'),
+      };
+
+  Widget _scheduleSettingsCard(AppPalette p) {
+    final small = TextStyle(color: p.muted, fontSize: 11.5);
+    final text = TextStyle(color: p.text, fontSize: 12.5);
+    return _settingsCard(p, tr('🕒 Idle-Zeitpläne'), [
+      Text(
+        tr('Lege selbst fest, wann welche Funktion laufen darf – z. B. Spielzeit nur nachts, Karten nur am Wochenende, abends nichts, wenn du zu Hause bist. Nichts ist vorgegeben: beliebig viele Regeln. Die Vorlagen sind nur Vorschläge.'),
+        style: small,
+      ),
+      const SizedBox(height: 6),
+      Row(children: [
+        Switch(
+          key: const ValueKey('schedule_enabled'),
+          value: _schedEnabled,
+          onChanged: (v) {
+            setState(() => _schedEnabled = v);
+            _schedSave();
+          },
+        ),
+        Text(tr('Idle-Zeitpläne verwenden'), style: text),
+      ]),
+      const SizedBox(height: 4),
+      for (final line in _schedStatusLines()) Text(line, style: TextStyle(color: p.accent, fontSize: 12)),
+      const SizedBox(height: 10),
+      Text(tr('Regeln (von oben nach unten; eine „Sperren“-Regel gewinnt immer gegen „Erlauben“):'), style: small),
+      const SizedBox(height: 4),
+      for (var i = 0; i < _schedRules.length; i++) _schedRuleTile(p, i),
+      Wrap(spacing: 8, runSpacing: 6, children: [
+        OutlinedButton.icon(
+          key: const ValueKey('schedule_add'),
+          onPressed: _schedRules.length >= kScheduleMaxRules ? null : () => unawaited(_schedEdit(null)),
+          icon: const Icon(Icons.add_rounded, size: 16),
+          label: Text(tr('Neue Regel')),
+        ),
+        PopupMenuButton<String>(
+          tooltip: tr('Vorlage'),
+          onSelected: (k) {
+            final tmpl = ScheduleRule.fromJson({...kSchedulePresets[k]!, 'name': _schedPresetLabel(k), 'modes': kScheduleModes})!;
+            unawaited(_schedEdit(null, template: tmpl));
+          },
+          itemBuilder: (_) => [
+            for (final k in kSchedulePresets.keys) PopupMenuItem(value: k, child: Text(_schedPresetLabel(k))),
+          ],
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+            child: Text('📋 ${tr('Vorlage')}', style: TextStyle(color: p.accent, fontWeight: FontWeight.w700, fontSize: 12.5)),
+          ),
+        ),
+      ]),
+      const SizedBox(height: 12),
+      Text(tr('Pro Funktion'), style: TextStyle(color: p.text, fontSize: 13, fontWeight: FontWeight.w800)),
+      const SizedBox(height: 4),
+      for (final m in kScheduleModes)
+        Wrap(crossAxisAlignment: WrapCrossAlignment.center, spacing: 10, runSpacing: 2, children: [
+          SizedBox(width: 120, child: Text(_schedModeName(m), style: text)),
+          Text(tr('Außerhalb der erlaubten Zeit …'), style: small),
+          DropdownButton<String>(
+            value: _schedModes[m]?.outside ?? 'pause',
+            dropdownColor: p.surface,
+            style: text,
+            items: [
+              for (final o in kScheduleOutside)
+                if (o != 'pause' || kSchedulePausable.contains(m))
+                  DropdownMenuItem(value: o, child: Text(_schedOutsideLabel(o))),
+            ],
+            onChanged: (v) {
+              if (v == null) return;
+              setState(() => _schedModes = {..._schedModes, m: ScheduleModeOption(outside: v, autoStart: _schedModes[m]?.autoStart ?? false)});
+              _schedSave();
+            },
+          ),
+          Row(mainAxisSize: MainAxisSize.min, children: [
+            Checkbox(
+              value: _schedModes[m]?.autoStart ?? false,
+              onChanged: (v) {
+                setState(() => _schedModes = {
+                      ..._schedModes,
+                      m: ScheduleModeOption(outside: _schedModes[m]?.outside ?? 'pause', autoStart: v ?? false),
+                    });
+                _schedSave();
+              },
+            ),
+            Text(tr('Zu Beginn der Zeit selbst starten'), style: small),
+          ]),
+        ]),
+      Text(
+        tr('Eine Funktion ohne eigene Regeln darf immer laufen. Free Packages lässt sich mitten im Einlösen nicht pausieren, deshalb wird es dann gestoppt.'),
+        style: small,
+      ),
+      const SizedBox(height: 6),
+      InkWell(
+        onTap: () => setState(() => _schedAdvanced = !_schedAdvanced),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 4),
+          child: Text('${tr('Erweitert')} ${_schedAdvanced ? '▾' : '▸'}',
+              style: TextStyle(color: p.accent, fontWeight: FontWeight.w700, fontSize: 12.5)),
+        ),
+      ),
+      if (_schedAdvanced) ...[
+        Row(children: [
+          Checkbox(
+            value: _schedLog,
+            onChanged: (v) {
+              setState(() => _schedLog = v ?? true);
+              _schedSave();
+            },
+          ),
+          Flexible(child: Text(tr('Jeden Wechsel ins Protokoll schreiben (empfohlen)'), style: text)),
+        ]),
+        Row(children: [
+          Checkbox(
+            value: _schedApplyParallel,
+            onChanged: (v) {
+              setState(() => _schedApplyParallel = v ?? true);
+              _schedSave();
+            },
+          ),
+          Flexible(child: Text(tr('Regeln dürfen „gleichzeitig“ verringern (empfohlen)'), style: text)),
+        ]),
+        Text(
+          tr('So wird entschieden: Es zählen nur Regeln, die an sind, die Funktion nennen und innerhalb ihrer Daten liegen. In einer „Sperren“-Regel läuft die Funktion nie. Gibt es mindestens eine „Erlauben“-Regel, läuft sie nur in einer davon. Ein Fenster über Mitternacht (22:00–06:00) gehört zu dem Tag, an dem es beginnt. Geprüft wird alle 15 Sekunden.'),
+          style: small,
+        ),
+      ],
+    ]);
+  }
+
+  Widget _schedRuleTile(AppPalette p, int i) {
+    final r = _schedRules[i];
+    return Container(
+      margin: const EdgeInsets.only(bottom: 6),
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+      decoration: BoxDecoration(
+        color: p.surface,
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(color: r.action == 'block' ? Colors.redAccent.withValues(alpha: 0.6) : p.cardBorder),
+      ),
+      child: Row(children: [
+        Switch(
+          value: r.enabled,
+          onChanged: (v) {
+            setState(() => _schedRules = [..._schedRules]..[i] = r.copyWith(enabled: v));
+            _schedSave();
+          },
+        ),
+        const SizedBox(width: 6),
+        Expanded(
+          child: InkWell(
+            onTap: () => unawaited(_schedEdit(i)),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(
+                '${r.name.isEmpty ? tr('Regel {0}', [i + 1]) : r.name} · ${r.action == 'block' ? tr('sperren') : tr('erlauben')}',
+                style: TextStyle(color: p.text, fontWeight: FontWeight.w700, fontSize: 12.5),
+              ),
+              Text(_schedDescribe(r), style: TextStyle(color: p.muted, fontSize: 11.5)),
+            ]),
+          ),
+        ),
+        PopupMenuButton<String>(
+          tooltip: tr('Mehr'),
+          onSelected: (a) {
+            final list = [..._schedRules];
+            switch (a) {
+              case 'edit':
+                unawaited(_schedEdit(i));
+                return;
+              case 'dup':
+                if (list.length >= kScheduleMaxRules) return;
+                list.insert(i + 1, r.copyWith(name: '${r.name} ${tr('(Kopie)')}'.trim()));
+              case 'up':
+                if (i == 0) return;
+                list[i] = list[i - 1];
+                list[i - 1] = r;
+              case 'down':
+                if (i >= list.length - 1) return;
+                list[i] = list[i + 1];
+                list[i + 1] = r;
+              case 'delete':
+                list.removeAt(i);
+            }
+            setState(() => _schedRules = list);
+            _schedSave();
+          },
+          itemBuilder: (_) => [
+            PopupMenuItem(value: 'edit', child: Text(tr('✏ Bearbeiten'))),
+            PopupMenuItem(value: 'dup', child: Text(tr('⧉ Duplizieren'))),
+            PopupMenuItem(value: 'up', child: Text(tr('▲ Nach oben'))),
+            PopupMenuItem(value: 'down', child: Text(tr('▼ Nach unten'))),
+            PopupMenuItem(value: 'delete', child: Text(tr('🗑 Löschen'))),
+          ],
+        ),
+      ]),
+    );
+  }
+
+  Future<void> _schedEdit(int? index, {ScheduleRule? template}) async {
+    final p = AppPalette.of(widget.preset);
+    var r = index != null ? _schedRules[index] : (template ?? const ScheduleRule());
+    final nameCtrl = TextEditingController(text: r.name);
+    final startCtrl = TextEditingController(text: r.start);
+    final endCtrl = TextEditingController(text: r.end);
+    final fromCtrl = TextEditingController(text: r.dateFrom);
+    final untilCtrl = TextEditingController(text: r.dateUntil);
+    final parCtrl = TextEditingController(text: '${r.maxParallel}');
+    var whole = r.wholeDay;
+    ScheduleRule collect() {
+      final start = scheduleParseTime(startCtrl.text, r.start);
+      return ScheduleRule.fromJson({
+        ...r.toJson(),
+        'name': nameCtrl.text,
+        'start': start,
+        'end': whole ? start : scheduleParseTime(endCtrl.text, r.end),
+        'date_from': fromCtrl.text,
+        'date_until': untilCtrl.text,
+        'max_parallel': int.tryParse(parCtrl.text.trim()) ?? 0,
+      })!;
+    }
+
+    final saved = await showDialog<ScheduleRule>(
+      context: context,
+      builder: (ctx) => StatefulBuilder(builder: (ctx, setD) {
+        final small = TextStyle(color: p.muted, fontSize: 11.5);
+        final cur = collect();
+        final now = DateTime.now();
+        final badDate = (fromCtrl.text.trim().isNotEmpty && cur.dateFrom.isEmpty) ||
+            (untilCtrl.text.trim().isNotEmpty && cur.dateUntil.isEmpty);
+        Widget label(String s) => Padding(
+              padding: const EdgeInsets.only(top: 10, bottom: 2),
+              child: Text(s, style: TextStyle(color: p.text, fontWeight: FontWeight.w700, fontSize: 12.5)),
+            );
+        return AlertDialog(
+          key: const ValueKey('schedule_dialog'),
+          backgroundColor: p.surface,
+          title: Text(tr('Zeitplan-Regel'), style: TextStyle(color: p.text, fontSize: 16)),
+          content: SizedBox(
+            width: 520,
+            child: SingleChildScrollView(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
+                TextField(controller: nameCtrl, decoration: InputDecoration(labelText: tr('Name')), onChanged: (_) => setD(() {})),
+                Row(children: [
+                  Checkbox(value: r.enabled, onChanged: (v) => setD(() => r = r.copyWith(enabled: v ?? true))),
+                  Text(tr('Regel ist an'), style: TextStyle(color: p.text)),
+                ]),
+                label(tr('Art')),
+                Wrap(spacing: 6, runSpacing: 4, children: [
+                  for (final a in kScheduleActions)
+                    ChoiceChip(
+                      key: ValueKey('schedule_action_$a'),
+                      selected: r.action == a,
+                      onSelected: (_) => setD(() => r = r.copyWith(action: a)),
+                      label: Text(a == 'allow' ? tr('Erlauben – darf nur in dieser Zeit laufen') : tr('Sperren – darf in dieser Zeit nicht laufen'),
+                          style: const TextStyle(fontSize: 12.5)),
+                    ),
+                ]),
+                label(tr('Wochentage')),
+                Wrap(spacing: 4, runSpacing: 4, children: [
+                  for (final d in kWeekdays)
+                    FilterChip(
+                      label: Text(_schedDayNames[d]),
+                      selected: r.days.contains(d),
+                      onSelected: (on) => setD(() {
+                        final days = {...r.days};
+                        on ? days.add(d) : days.remove(d);
+                        r = r.copyWith(days: days.toList()..sort());
+                      }),
+                    ),
+                ]),
+                Wrap(spacing: 4, children: [
+                  for (final (lbl, days) in [
+                    (tr('Alle'), kWeekdays),
+                    (tr('Mo–Fr'), const [0, 1, 2, 3, 4]),
+                    (tr('Sa+So'), const [5, 6]),
+                    (tr('Keine'), const <int>[]),
+                  ])
+                    TextButton(onPressed: () => setD(() => r = r.copyWith(days: List.of(days))), child: Text(lbl)),
+                ]),
+                label(tr('Uhrzeit')),
+                Row(children: [
+                  SizedBox(width: 80, child: TextField(controller: startCtrl, onChanged: (_) => setD(() {}))),
+                  const Text('  –  '),
+                  SizedBox(width: 80, child: TextField(controller: endCtrl, enabled: !whole, onChanged: (_) => setD(() {}))),
+                  const SizedBox(width: 10),
+                  Checkbox(value: whole, onChanged: (v) => setD(() => whole = v ?? false)),
+                  Text(tr('ganztags'), style: TextStyle(color: p.text)),
+                ]),
+                Text(tr('Von – bis, jede Minute möglich (z. B. 21:45). Ende früher als Beginn = über Mitternacht. Gleiche Zeit oder „ganztags“ = alle 24 Stunden.'), style: small),
+                label(tr('Für')),
+                Wrap(spacing: 4, runSpacing: 4, children: [
+                  for (final m in kScheduleModes)
+                    FilterChip(
+                      label: Text(_schedModeName(m)),
+                      selected: r.modes.contains(m),
+                      onSelected: (on) => setD(() {
+                        final modes = {...r.modes};
+                        on ? modes.add(m) : modes.remove(m);
+                        r = r.copyWith(modes: kScheduleModes.where(modes.contains).toList());
+                      }),
+                    ),
+                ]),
+                label(tr('Gültig von → bis')),
+                Row(children: [
+                  Expanded(child: TextField(controller: fromCtrl, decoration: const InputDecoration(hintText: '2026-12-21'), onChanged: (_) => setD(() {}))),
+                  const Text('  →  '),
+                  Expanded(child: TextField(controller: untilCtrl, decoration: const InputDecoration(hintText: '2026-12-22 20:00'), onChanged: (_) => setD(() {}))),
+                ]),
+                Text(tr('Optional: JJJJ-MM-TT oder JJJJ-MM-TT HH:MM, z. B. 2026-12-22 20:00. Leer = immer. Nach dem Ende zählt die Regel einfach nicht mehr.'), style: small),
+                label(tr('Spiele gleichzeitig')),
+                Row(children: [
+                  SizedBox(width: 60, child: TextField(controller: parCtrl, keyboardType: TextInputType.number, onChanged: (_) => setD(() {}))),
+                  const SizedBox(width: 8),
+                  Flexible(child: Text(tr('0 = wie in den Einstellungen (nur Spielzeit/Achievements, nur bei „Erlauben“)'), style: small)),
+                ]),
+                const SizedBox(height: 12),
+                Text(_schedDescribe(cur), style: TextStyle(color: p.accent, fontSize: 12)),
+                Text(
+                  scheduleRuleActiveNow(cur, now) ? tr('Gerade ist diese Regel aktiv.') : tr('Gerade ist diese Regel nicht aktiv.'),
+                  style: TextStyle(color: p.accent, fontSize: 12),
+                ),
+                if (badDate) Text(tr('⚠ Ein Datum wird nicht verstanden und ignoriert.'), style: const TextStyle(color: Colors.orangeAccent, fontSize: 12)),
+                if (cur.days.isEmpty || cur.modes.isEmpty)
+                  Text(tr('⚠ Kein Wochentag oder keine Funktion gewählt – die Regel bewirkt nichts.'),
+                      style: const TextStyle(color: Colors.orangeAccent, fontSize: 12)),
+              ]),
+            ),
+          ),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(ctx), child: Text(tr('Abbrechen'))),
+            FilledButton(onPressed: () => Navigator.pop(ctx, collect()), child: Text(tr('Speichern'))),
+          ],
+        );
+      }),
+    );
+    for (final c in [nameCtrl, startCtrl, endCtrl, fromCtrl, untilCtrl, parCtrl]) {
+      c.dispose();
+    }
+    if (saved == null || !mounted) return;
+    setState(() {
+      final list = [..._schedRules];
+      if (index == null) {
+        list.add(saved);
+      } else {
+        list[index] = saved;
+      }
+      _schedRules = list;
+    });
+    _schedSave();
   }
 
   // -- Trading card farming (#15) ---------------------------------------------
@@ -4400,6 +5170,416 @@ class _PreviewShellState extends State<PreviewShell>
     input.dispose();
   }
 
+  /// v3.8.0: why a planned stat change is held back or flagged, in words.
+  String _statReasonText(String code) => switch (code) {
+        'unknown' => tr('unbekannte Statistik'),
+        'avgrate' => tr('Durchschnittswert (nur lesbar)'),
+        'protected' => tr('geschützt (nur der Spiel-Server darf sie ändern)'),
+        'below_min' => tr('unter dem Minimum'),
+        'above_max' => tr('über dem Maximum'),
+        'increment_only' => tr('darf nur steigen'),
+        'max_change' => tr('größerer Sprung als das Spiel pro Speichern erlaubt'),
+        'big_percent' => tr('sehr große Änderung (Prozent)'),
+        'big_absolute' => tr('sehr große Änderung (absolut)'),
+        'unchanged' => tr('unverändert'),
+        _ => code,
+      };
+
+  String _statKindText(String kind) => switch (kind) {
+        kStatFloat => tr('Kommazahl'),
+        kStatAvgRate => tr('Durchschnitt'),
+        _ => tr('Ganzzahl'),
+      };
+
+  /// v3.8.0: the stats editor ("Statistiken bearbeiten"), like SAM / SGI: read every stat of a
+  /// game, type new values, check them against the game's own limits, back up, save.
+  Future<void> _openStatsEditor(PreviewGame g) async {
+    final opts = Map<String, Object>.of(_editorOpts);
+    if (opts['stats_editor_enabled'] == false) {
+      _showToast(tr('Der Statistik-Editor ist in den Einstellungen ausgeschaltet.'));
+      return;
+    }
+    final worker = NativeWorkerManager.findWorkerExe();
+    final dll = _steamDllPath;
+    if (worker == null || dll == null) {
+      _showToast(tr('⚠ Steamworks-DLL oder steam_worker.exe nicht gefunden.'));
+      return;
+    }
+    final steamDir = await SteamLibraryService.findSteamDir(_userConfig.steamPath);
+    if (!mounted) return;
+    final steamPath = steamDir?.path ?? '';
+    final p = AppPalette.of(widget.preset);
+    final decimals = (opts['stats_float_decimals'] as num?)?.toInt() ?? 2;
+    final saveWait = (opts['stats_save_wait_seconds'] as num?)?.toInt() ?? 5;
+    var rows = <StatRow>[];
+    final pending = <String, double>{};
+    var busy = true;
+    var status = tr('Lese die Statistiken von {0} aus Steam …', [g.name]);
+    var needle = '';
+    var show = 'all';
+    var started = false;
+
+    String fmt(double? v, String kind) => StatsEditor.formatValue(v, kind, decimals);
+
+    await showDialog<void>(
+      context: context,
+      builder: (ctx) => StatefulBuilder(builder: (ctx, setD) {
+        Future<void> load() async {
+          setD(() {
+            busy = true;
+            status = tr('Lese die Statistiken von {0} aus Steam …', [g.name]);
+          });
+          final res = await StatsEditor.runWorker(
+              workerExe: worker, appid: g.appid, dllPath: dll, listAll: true, steamPath: steamPath);
+          if (!ctx.mounted) return;
+          setD(() {
+            busy = false;
+            rows = res.rows;
+            pending.removeWhere((n, _) => !rows.any((r) => r.name == n));
+            if (res.error.isNotEmpty && rows.isEmpty) {
+              status = tr('Steam hat nicht geantwortet: {0}', [res.error]);
+            } else if (rows.isEmpty) {
+              status = tr('{0} hat keine Statistiken (oder Steam hat keine geschickt).', [g.name]);
+            } else {
+              status = tr('{0}: {1} Statistiken', [g.name, rows.length]);
+            }
+          });
+        }
+
+        Future<void> editRow(StatRow r) async {
+          final why = StatsEditor.readonlyReason(r, opts);
+          if (why.isNotEmpty) {
+            _showToast(tr('{0} kann nicht geändert werden: {1}', [r.display, _statReasonText(why)]));
+            return;
+          }
+          final ctrl = TextEditingController(text: fmt(pending[r.name] ?? r.value, r.kind));
+          final range = [
+            if (r.min != null) tr('min. {0}', [fmt(r.min, r.kind)]),
+            if (r.max != null) tr('max. {0}', [fmt(r.max, r.kind)]),
+            if (r.incrementOnly) tr('darf nur steigen'),
+            if (r.maxChange > 0) tr('max. Sprung {0}', [fmt(r.maxChange, r.kind)]),
+          ].join(' · ');
+          final result = await showDialog<String>(
+            context: ctx,
+            builder: (c2) => AlertDialog(
+              backgroundColor: p.surface,
+              title: Text(r.display, style: TextStyle(color: p.text)),
+              content: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    tr('{0} · jetzt: {1} · Standard: {2}', [_statKindText(r.kind), fmt(r.value, r.kind), fmt(r.defaultValue, r.kind)]),
+                    style: TextStyle(color: p.muted, fontSize: 12),
+                  ),
+                  if (range.isNotEmpty) Text(range, style: TextStyle(color: p.muted, fontSize: 12)),
+                  const SizedBox(height: 8),
+                  TextField(
+                    key: const ValueKey('stats_value_input'),
+                    controller: ctrl,
+                    autofocus: true,
+                    style: TextStyle(color: p.text),
+                    decoration: InputDecoration(labelText: tr('Neuer Wert')),
+                    onSubmitted: (v) => Navigator.of(c2).pop(v),
+                  ),
+                ],
+              ),
+              actions: [
+                TextButton(
+                  onPressed: () => Navigator.of(c2).pop('\u0000default'),
+                  child: Text(tr('Standardwert'), style: TextStyle(color: p.accent)),
+                ),
+                TextButton(onPressed: () => Navigator.of(c2).pop(), child: Text(tr('Abbrechen'))),
+                ElevatedButton(
+                  key: const ValueKey('stats_value_ok'),
+                  onPressed: () => Navigator.of(c2).pop(ctrl.text),
+                  child: Text(tr('Übernehmen')),
+                ),
+              ],
+            ),
+          );
+          ctrl.dispose();
+          if (result == null || !ctx.mounted) return;
+          final double? v = result == '\u0000default' ? r.defaultValue : StatsEditor.parseValue(result, r.kind);
+          if (v == null) {
+            _showToast(r.kind == kStatInt
+                ? tr('"{0}" ist keine gültige Ganzzahl.', [result])
+                : tr('"{0}" ist keine gültige Zahl.', [result]));
+            return;
+          }
+          setD(() {
+            if (v == r.value) {
+              pending.remove(r.name);
+            } else {
+              pending[r.name] = v;
+            }
+          });
+        }
+
+        Future<void> save() async {
+          final plan = StatsEditor.plan(rows, pending, opts);
+          final good = StatsEditor.sendable(plan);
+          final blocked = plan.where((c) => c.verdict == 'block').toList();
+          if (good.isEmpty) {
+            _showToast(blocked.isEmpty
+                ? tr('Nichts zu speichern: tippe zuerst neue Werte ein.')
+                : tr('Nichts zu speichern: alle Änderungen sind gesperrt ({0}).',
+                    [blocked.map((c) => '${c.display}: ${c.reasons.map(_statReasonText).join(', ')}').join('; ')]));
+            return;
+          }
+          if (StatsEditor.needsConfirm(plan, opts)) {
+            final lines = [
+              for (final c in good)
+                '${c.verdict == 'warn' ? '⚠ ' : ''}${c.display}: ${fmt(c.oldValue, c.kind)} → ${fmt(c.newValue, c.kind)}'
+                    '${c.reasons.isEmpty ? '' : ' (${c.reasons.map(_statReasonText).join(', ')})'}',
+              if (blocked.isNotEmpty) '',
+              for (final c in blocked) '⛔ ${c.display}: ${c.reasons.map(_statReasonText).join(', ')}',
+            ];
+            final ok = await _confirm(
+              title: tr('Statistiken speichern?'),
+              message: tr('{0} Wert(e) von {1} bei Steam speichern? Steam übernimmt das sofort in dein Profil.\n\n{2}',
+                  [good.length, g.name, lines.join('\n')]),
+              okLabel: tr('Ja, speichern'),
+              danger: good.any((c) => c.verdict == 'warn'),
+            );
+            if (!ok || !ctx.mounted) return;
+          }
+          setD(() {
+            busy = true;
+            status = tr('Speichere die Statistiken bei Steam …');
+          });
+          if (opts['stats_backup'] != false) {
+            await StatsEditor.saveBackup(_dataDir, g.appid, g.name, rows,
+                keep: (opts['stats_backup_keep'] as num?)?.toInt() ?? 20, reason: 'edit');
+          }
+          final res = await StatsEditor.runWorker(
+              workerExe: worker, appid: g.appid, dllPath: dll, plan: good, saveWait: saveWait, steamPath: steamPath);
+          final done = res.changes.where((c) => c.$2 == 'set').length;
+          final msg = res.error.isNotEmpty && done == 0
+              ? tr('Steam hat nicht geantwortet: {0}', [res.error])
+              : tr('{0}: {1} von {2} Statistik(en) gespeichert.', [g.name, done, good.length]);
+          DebugLogger.instance.info('stats', msg);
+          _showToast(msg);
+          if (!ctx.mounted) return;
+          setD(() {
+            for (final c in res.changes) {
+              if (c.$2 == 'set' || c.$2 == 'unchanged') pending.remove(c.$1);
+            }
+            for (final r in res.rows) {
+              final i = rows.indexWhere((x) => x.name == r.name);
+              if (i >= 0) rows[i] = r;
+            }
+          });
+          await load();
+        }
+
+        Future<void> restoreBackup() async {
+          final backups = await StatsEditor.listBackups(_dataDir, g.appid);
+          if (!ctx.mounted) return;
+          if (backups.isEmpty) {
+            _showToast(tr('Für {0} gibt es noch keine Sicherung.', [g.name]));
+            return;
+          }
+          final pick = await showDialog<StatsBackup>(
+            context: ctx,
+            builder: (c2) => SimpleDialog(
+              backgroundColor: p.surface,
+              title: Text(tr('Sicherung wählen'), style: TextStyle(color: p.text)),
+              children: [
+                for (final b in backups)
+                  SimpleDialogOption(
+                    onPressed: () => Navigator.of(c2).pop(b),
+                    child: Text(
+                      tr('{0} · {1} Werte · {2}', [
+                        DateTime.fromMillisecondsSinceEpoch(b.time * 1000).toString().substring(0, 19),
+                        b.values.length,
+                        b.reason,
+                      ]),
+                      style: TextStyle(color: p.text, fontSize: 13),
+                    ),
+                  ),
+              ],
+            ),
+          );
+          if (pick == null || !ctx.mounted) return;
+          final back = StatsEditor.pendingFromBackup(rows, pick);
+          setD(() => pending.addAll(back));
+          _showToast(tr('{0} Wert(e) aus der Sicherung vorgemerkt. Mit "Speichern" zu Steam schicken.', [back.length]));
+        }
+
+        Future<void> resetAll() async {
+          final withAch = opts['stats_reset_achievements_too'] == true;
+          final ok = await _confirm(
+            title: tr('ALLE Statistiken zurücksetzen?'),
+            message: withAch
+                ? tr('Setzt ALLE Statistiken UND ALLE Achievements von {0} auf Anfang. Das kann Steam nicht rückgängig machen (die Sicherung enthält nur die Statistiken).', [g.name])
+                : tr('Setzt ALLE Statistiken von {0} auf ihren Standardwert. Achievements bleiben. Eine Sicherung wird vorher angelegt, falls eingeschaltet.', [g.name]),
+            okLabel: tr('Ja, zurücksetzen'),
+            danger: true,
+          );
+          if (!ok || !ctx.mounted) return;
+          setD(() {
+            busy = true;
+            status = tr('Setze die Statistiken zurück …');
+          });
+          if (opts['stats_backup'] != false) {
+            await StatsEditor.saveBackup(_dataDir, g.appid, g.name, rows,
+                keep: (opts['stats_backup_keep'] as num?)?.toInt() ?? 20, reason: 'reset');
+          }
+          final res = await StatsEditor.runWorker(
+              workerExe: worker,
+              appid: g.appid,
+              dllPath: dll,
+              reset: true,
+              resetAchievements: withAch,
+              saveWait: saveWait,
+              steamPath: steamPath);
+          final msg = res.reset == 'ok'
+              ? tr('{0}: Statistiken zurückgesetzt.', [g.name])
+              : tr('Zurücksetzen fehlgeschlagen: {0}', [res.error.isNotEmpty ? res.error : res.reset]);
+          DebugLogger.instance.info('stats', msg);
+          _showToast(msg);
+          pending.clear();
+          if (ctx.mounted) await load();
+        }
+
+        if (!started) {
+          started = true;
+          unawaited(Future<void>.microtask(load));
+        }
+        final visible = StatsEditor.visibleRows(rows, opts, needle: needle, show: show, pending: pending);
+        Widget filterChip(String key, String label) => Padding(
+              padding: const EdgeInsets.only(left: 6),
+              child: ChoiceChip(
+                label: Text(label, style: TextStyle(fontSize: 12, color: show == key ? p.bg : p.text)),
+                selected: show == key,
+                selectedColor: p.accent,
+                backgroundColor: p.card,
+                onSelected: (_) => setD(() => show = key),
+              ),
+            );
+        return AlertDialog(
+          backgroundColor: p.surface,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(p.cardRadius),
+            side: BorderSide(color: p.cardBorder),
+          ),
+          title: Text(tr('Statistiken – {0}', [g.name]), style: TextStyle(color: p.text)),
+          content: SizedBox(
+            width: 900,
+            height: 540,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  pending.isEmpty ? status : tr('{0} · {1} Änderung(en) vorgemerkt', [status, pending.length]),
+                  key: const ValueKey('stats_status'),
+                  style: TextStyle(color: p.text, fontSize: 13, fontWeight: FontWeight.w600),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  tr('Zeile antippen und neuen Wert eintragen; erst "Speichern" schickt alles zu Steam. 🔒 = geschützt (nur der Spiel-Server darf sie ändern), ⌀ = Durchschnittswert (nur lesbar), ↑ = darf nur steigen. Vor jedem Speichern wird eine Sicherung angelegt (abschaltbar).'),
+                  style: TextStyle(color: p.muted, fontSize: 12, height: 1.35),
+                ),
+                const SizedBox(height: 8),
+                Row(
+                  children: [
+                    SizedBox(
+                      width: 240,
+                      child: TextField(
+                        style: TextStyle(color: p.text, fontSize: 13),
+                        decoration: InputDecoration(
+                          isDense: true,
+                          prefixIcon: Icon(Icons.search_rounded, size: 18, color: p.muted),
+                          hintText: tr('Suche …'),
+                          hintStyle: TextStyle(color: p.muted),
+                        ),
+                        onChanged: (v) => setD(() => needle = v),
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    filterChip('all', tr('Alle')),
+                    filterChip('changed', tr('Vorgemerkt')),
+                    filterChip('nondefault', tr('Nicht Standard')),
+                  ],
+                ),
+                const SizedBox(height: 6),
+                if (busy) LinearProgressIndicator(color: p.accent, backgroundColor: p.card, minHeight: 2),
+                Expanded(
+                  child: ListView.builder(
+                    itemCount: visible.length,
+                    itemBuilder: (_, i) {
+                      final r = visible[i];
+                      final hasNew = pending.containsKey(r.name);
+                      final flags = [
+                        if (r.protectedStat) '🔒',
+                        if (r.kind == kStatAvgRate) '⌀',
+                        if (r.incrementOnly) '↑',
+                      ].join();
+                      final range = [
+                        if (r.min != null || r.max != null) '${fmt(r.min, r.kind)} … ${fmt(r.max, r.kind)}',
+                        tr('Standard {0}', [fmt(r.defaultValue, r.kind)]),
+                      ].join(' · ');
+                      return Material(
+                        color: hasNew ? p.accent.withValues(alpha: 0.14) : Colors.transparent,
+                        child: ListTile(
+                          key: ValueKey('stat_${r.name}'),
+                          dense: true,
+                          enabled: !busy,
+                          onTap: () => editRow(r),
+                          leading: SizedBox(width: 34, child: Text(flags, style: const TextStyle(fontSize: 14))),
+                          title: Text(r.display, style: TextStyle(color: p.text, fontSize: 13, fontWeight: FontWeight.w600)),
+                          subtitle: Text('${r.name} · ${_statKindText(r.kind)} · $range',
+                              style: TextStyle(color: p.muted, fontSize: 11.5)),
+                          trailing: Text(
+                            hasNew ? '${fmt(r.value, r.kind)} → ${fmt(pending[r.name], r.kind)}' : fmt(r.value, r.kind),
+                            style: TextStyle(
+                                color: hasNew ? p.accent : p.text, fontSize: 13, fontWeight: FontWeight.w700),
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+                ),
+              ],
+            ),
+          ),
+          actions: [
+            ElevatedButton.icon(
+              key: const ValueKey('stats_save'),
+              style: ElevatedButton.styleFrom(backgroundColor: p.accent, foregroundColor: p.bg),
+              onPressed: busy || pending.isEmpty ? null : save,
+              icon: const Icon(Icons.save_rounded, size: 16),
+              label: Text(tr('Speichern')),
+            ),
+            TextButton(
+              onPressed: busy || pending.isEmpty ? null : () => setD(pending.clear),
+              child: Text(tr('Verwerfen'), style: TextStyle(color: p.muted)),
+            ),
+            TextButton(
+              onPressed: busy ? null : restoreBackup,
+              child: Text(tr('Sicherung …'), style: TextStyle(color: p.accent)),
+            ),
+            if (opts['stats_reset_enabled'] == true)
+              TextButton(
+                key: const ValueKey('stats_reset'),
+                onPressed: busy ? null : resetAll,
+                child: Text(tr('Alles zurücksetzen …'), style: TextStyle(color: p.danger)),
+              ),
+            TextButton(
+              onPressed: busy ? null : load,
+              child: Text(tr('↻ Neu laden'), style: TextStyle(color: p.accent)),
+            ),
+            TextButton(
+              onPressed: () => Navigator.of(ctx).pop(),
+              child: Text(tr('Schließen'), style: TextStyle(color: p.muted)),
+            ),
+          ],
+        );
+      }),
+    );
+  }
+
   Future<void> _openAchievementView(PreviewGame g) async {
     final worker = NativeWorkerManager.findWorkerExe();
     final dll = _steamDllPath;
@@ -4416,7 +5596,9 @@ class _PreviewShellState extends State<PreviewShell>
     var busy = true;
     var status = tr('Lese die Achievements von {0} aus Steam … (Steam zeigt das Spiel ein paar Sekunden als laufend)', [g.name]);
     var needle = '';
-    var show = 'all';
+    final opts = Map<String, Object>.of(_editorOpts);
+    final allowProtected = opts['achv_allow_protected'] == true;
+    var show = '${opts['achv_default_filter'] ?? 'all'}';
     var started = false;
 
     String summaryText() {
@@ -4434,7 +5616,7 @@ class _PreviewShellState extends State<PreviewShell>
           });
           final res = await AchievementView.runWorker(
               workerExe: worker, appid: g.appid, dllPath: dll, listAll: true, steamPath: steamPath);
-          if (res.rows.isNotEmpty) {
+          if (res.rows.isNotEmpty && opts['achv_fetch_percent'] != false) {
             AchievementView.applyPercentages(res.rows, await AchievementView.fetchGlobalPercentages(g.appid));
           }
           if (!ctx.mounted) return;
@@ -4453,12 +5635,12 @@ class _PreviewShellState extends State<PreviewShell>
         }
 
         Future<void> change(bool unlock) async {
-          final names = AchievementView.planChanges(rows, selected, unlock: unlock);
+          final names = AchievementView.planChanges(rows, selected, unlock: unlock, allowProtected: allowProtected);
           if (names.isEmpty) {
             _showToast(tr('Nichts zu ändern: markiere Achievements, die noch nicht in diesem Zustand sind (geschützte werden ausgelassen).'));
             return;
           }
-          final ok = await _confirm(
+          final ok = opts['achv_confirm'] == false || await _confirm(
             title: unlock ? tr('Achievements freischalten?') : tr('Achievements wieder sperren?'),
             message: unlock
                 ? tr('{0} Achievement(s) von {1} freischalten? Steam speichert das sofort in deinem Profil.', [names.length, g.name])
@@ -4478,6 +5660,7 @@ class _PreviewShellState extends State<PreviewShell>
             unlock: unlock ? names : const [],
             lock: unlock ? const [] : names,
             steamPath: steamPath,
+            allowProtected: allowProtected,
           );
           final msg = res.error.isNotEmpty
               ? tr('Steam hat nicht geantwortet: {0}', [res.error])
@@ -4547,6 +5730,16 @@ class _PreviewShellState extends State<PreviewShell>
                       child: Text(tr('Alle sichtbaren markieren'), style: TextStyle(color: p.accent, fontSize: 12)),
                     ),
                     TextButton(
+                      onPressed: busy
+                          ? null
+                          : () => setD(() {
+                                for (final r in visible) {
+                                  if (!selected.remove(r.name)) selected.add(r.name);
+                                }
+                              }),
+                      child: Text(tr('Umkehren'), style: TextStyle(color: p.accent, fontSize: 12)),
+                    ),
+                    TextButton(
                       onPressed: busy ? null : () => setD(selected.clear),
                       child: Text(tr('Markierung aufheben'), style: TextStyle(color: p.muted, fontSize: 12)),
                     ),
@@ -4606,6 +5799,17 @@ class _PreviewShellState extends State<PreviewShell>
               icon: const Icon(Icons.lock_rounded, size: 16),
               label: Text(tr('Markierte wieder sperren')),
             ),
+            if (opts['stats_editor_enabled'] != false)
+              TextButton(
+                key: const ValueKey('achview_stats'),
+                onPressed: busy
+                    ? null
+                    : () {
+                        Navigator.of(ctx).pop();
+                        unawaited(_openStatsEditor(g));
+                      },
+                child: Text(tr('📊 Statistiken …'), style: TextStyle(color: p.accent)),
+              ),
             TextButton(
               onPressed: busy ? null : load,
               child: Text(tr('↻ Neu laden'), style: TextStyle(color: p.accent)),
@@ -4792,6 +5996,12 @@ class _PreviewShellState extends State<PreviewShell>
           _cardsParallel = userState.config.cardsParallel;
           _cardsCheckMinutes = userState.config.cardsCheckMinutes;
           _pauseWhenPlaying = userState.config.pauseWhenPlaying;
+          _schedEnabled = userState.config.scheduleEnabled;
+          _schedRules = userState.config.scheduleRules;
+          _schedModes = scheduleModeOptionsFromJson(
+              scheduleModeOptionsToJson(userState.config.scheduleModes)); // fills missing functions
+          _schedLog = userState.config.scheduleLog;
+          _schedApplyParallel = userState.config.scheduleApplyParallel;
           _pauseIgnoreCtrl.text = (userState.config.pauseIgnore.toList()..sort()).join(', ');
           _gameDllDebug = userState.config.steamLibrary == 'game';
           _freeWatchHoursCtrl.text = '$_freeWatchHours';
@@ -4837,6 +6047,7 @@ class _PreviewShellState extends State<PreviewShell>
           _achNatural = userState.config.achievementsNatural;
           _achCountLibrary = userState.config.achCountLibrary;
           _achCountSteam = userState.config.achCountSteam;
+          _editorOpts = Map.of(userState.config.editorOptions);
           _catalogCache = userState.config.catalogCache;
           _cacheDirCtrl.text = userState.config.cacheDir;
           _cacheStorage = userState.config.cacheStorage;
@@ -5235,10 +6446,10 @@ class _PreviewShellState extends State<PreviewShell>
   }
 
   Future<void> _pumpPlaytimeSlots() async {
-    if (!_playtimeRunning || !_canRunNativeSteamworks || _disposed || _playtimePumpBusy || _ownPlayPaused) return;
+    if (!_playtimeRunning || !_canRunNativeSteamworks || _disposed || _playtimePumpBusy || _ptPaused) return;
     _playtimePumpBusy = true;
     try {
-      final room = _playtimeSlots - _workerMgr.activeCountForOwner('idle');
+      final room = _ptSlotsNow - _workerMgr.activeCountForOwner('idle');
       final todo = RunControl.nextPlaytimeGames(
         _games,
         room,
@@ -5501,8 +6712,8 @@ class _PreviewShellState extends State<PreviewShell>
   Future<void> _runRealAchLoop() async {
     while (_achRunning && !_disposed) {
       final activeAch = _workerMgr.activeCountForOwner('achievements');
-      final room = _ownPlayPaused ? 0 : _achSlots - activeAch;
-      if (_ownPlayPaused) {
+      final room = _achPaused ? 0 : _achSlotsNow - activeAch;
+      if (_achPaused) {
         await Future<void>.delayed(const Duration(seconds: 2));
         continue;
       }
@@ -9714,6 +10925,7 @@ class _PreviewShellState extends State<PreviewShell>
       'achievements_natural': _achNatural,
       'ach_count_library': _achCountLibrary,
       'ach_count_steam': _achCountSteam,
+      ...StatsEditor.normalizeOptions(_editorOpts),
       'catalog_cache': _catalogCache,
       'achievements_order': _achOrder,
       'playtime_order': _ptOrder,
@@ -9825,7 +11037,7 @@ class _PreviewShellState extends State<PreviewShell>
   }
 
   /// Puts the settings cards side by side. The cards come in their one-column order
-  /// (remote, themes, cache, account, library, playtime, free packages, log); which card
+  /// (remote, themes, cache, account, library, playtime, free packages, log, editor); which card
   /// goes into which column is fixed in [kSettingsColumns], so nothing jumps around when a
   /// card opens or closes.
   Widget _settingsMasonry(List<Widget> cards) {
@@ -9874,6 +11086,142 @@ class _PreviewShellState extends State<PreviewShell>
         ),
       ),
     );
+  }
+
+  /// v3.8.0: one on/off option of the stats & achievement editor, with the recommended value.
+  Widget _editorToggle(AppPalette p, String key, String label) {
+    final rec = kStatsEditorDefaults[key] == true ? tr('an') : tr('aus');
+    return _miniToggleChip(p, tr('{0} (empfohlen: {1})', [label, rec]), _editorOpts[key] == true,
+        (v) => setState(() => _editorOpts[key] = v));
+  }
+
+  /// v3.8.0: one number option of the editor; bad input keeps the last good value.
+  Widget _editorNumber(AppPalette p, String key, String label, {bool decimal = false}) {
+    final def = kStatsEditorDefaults[key] as num;
+    String show(Object? v) {
+      final n = (v as num?) ?? def;
+      return decimal ? (n == n.roundToDouble() ? n.toInt().toString() : n.toString()) : n.toInt().toString();
+    }
+
+    return SizedBox(
+      width: 250,
+      child: TextFormField(
+        key: ValueKey('editor_$key'),
+        initialValue: show(_editorOpts[key]),
+        keyboardType: TextInputType.numberWithOptions(decimal: decimal),
+        style: TextStyle(color: p.text, fontSize: 12),
+        decoration: InputDecoration(isDense: true, labelText: tr('{0} (empfohlen: {1})', [label, show(def)])),
+        onChanged: (v) {
+          final n = StatsEditor.toNum(v.replaceAll(' ', '').replaceAll(',', '.'));
+          if (n == null) return;
+          _editorOpts[key] = decimal ? n.toDouble() : n.round();
+          _editorOpts = StatsEditor.normalizeOptions(_editorOpts);
+        },
+      ),
+    );
+  }
+
+  Widget _editorChoice(AppPalette p, String key, String label, Map<String, String> choices) {
+    final rec = choices[kStatsEditorDefaults[key]] ?? '';
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Flexible(child: Text(tr('{0} (empfohlen: {1})', [label, rec]), style: TextStyle(color: p.text, fontSize: 12))),
+        const SizedBox(width: 8),
+        DropdownButton<String>(
+          key: ValueKey('editor_$key'),
+          value: choices.containsKey(_editorOpts[key]) ? '${_editorOpts[key]}' : '${kStatsEditorDefaults[key]}',
+          dropdownColor: p.surface,
+          style: TextStyle(color: p.text, fontSize: 12),
+          items: [
+            for (final e in choices.entries) DropdownMenuItem(value: e.key, child: Text(e.value)),
+          ],
+          onChanged: (v) => setState(() => _editorOpts[key] = v ?? '${kStatsEditorDefaults[key]}'),
+        ),
+      ],
+    );
+  }
+
+  /// v3.8.0, settings card 8: every option of the stats & achievement editor. The base view holds
+  /// the everyday switches; "Erweitert" opens the rest. Nothing is forced: the defaults are only
+  /// marked as recommended.
+  Widget _editorSettingsCard(AppPalette p) {
+    final confirmChoices = {
+      'always': tr('immer'),
+      'warnings': tr('nur bei Warnungen'),
+      'never': tr('nie'),
+    };
+    final filterChoices = {
+      'all': tr('Alle'),
+      'unlocked': tr('Freigeschaltet'),
+      'locked': tr('Gesperrt'),
+    };
+    return _settingsCard(p, tr('📊 Statistik- & Achievement-Editor'), [
+      Text(
+        tr('Werte wie bei SAM / SGI: Statistiken eines Spiels lesen, ändern und speichern, Achievements einzeln freischalten oder sperren. Öffnen über Rechtsklick auf ein Spiel. Alle Einstellungen landen in config.json; "empfohlen" ist nur ein Vorschlag.'),
+        style: TextStyle(color: p.muted, fontSize: 11.5, height: 1.35),
+      ),
+      const SizedBox(height: 8),
+      Text(tr('Statistiken'), style: TextStyle(color: p.text, fontSize: 12.5, fontWeight: FontWeight.w700)),
+      const SizedBox(height: 6),
+      Wrap(spacing: 8, runSpacing: 8, crossAxisAlignment: WrapCrossAlignment.center, children: [
+        _editorToggle(p, 'stats_editor_enabled', tr('Statistik-Editor anbieten')),
+        _editorToggle(p, 'stats_backup', tr('Vor dem Speichern sichern')),
+        _editorChoice(p, 'stats_confirm', tr('Vor dem Speichern nachfragen'), confirmChoices),
+      ]),
+      const SizedBox(height: 10),
+      Text(tr('Achievements'), style: TextStyle(color: p.text, fontSize: 12.5, fontWeight: FontWeight.w700)),
+      const SizedBox(height: 6),
+      Wrap(spacing: 8, runSpacing: 8, crossAxisAlignment: WrapCrossAlignment.center, children: [
+        _editorToggle(p, 'achv_confirm', tr('Vor Freischalten/Sperren nachfragen')),
+        _editorToggle(p, 'achv_fetch_percent', tr('Globale Prozente laden')),
+        _editorChoice(p, 'achv_default_filter', tr('Filter beim Öffnen'), filterChoices),
+      ]),
+      const SizedBox(height: 6),
+      TextButton.icon(
+        key: const ValueKey('editor_advanced'),
+        onPressed: () => setState(() => _editorAdvanced = !_editorAdvanced),
+        icon: Icon(_editorAdvanced ? Icons.expand_less_rounded : Icons.expand_more_rounded, color: p.accent, size: 18),
+        label: Text(_editorAdvanced ? tr('Erweitert ausblenden') : tr('Erweitert …'),
+            style: TextStyle(color: p.accent, fontSize: 12)),
+      ),
+      if (_editorAdvanced) ...[
+        Text(tr('Grenzen & Schutz'), style: TextStyle(color: p.text, fontSize: 12, fontWeight: FontWeight.w700)),
+        const SizedBox(height: 6),
+        Wrap(spacing: 8, runSpacing: 8, children: [
+          _editorToggle(p, 'stats_respect_limits', tr('Min./Max. des Spiels einhalten')),
+          _editorToggle(p, 'stats_respect_increment_only', tr('"Darf nur steigen" einhalten')),
+          _editorToggle(p, 'stats_respect_max_change', tr('Vor zu großen Sprüngen warnen')),
+          _editorToggle(p, 'stats_edit_protected', tr('Geschützte Statistiken trotzdem ändern')),
+          _editorToggle(p, 'achv_allow_protected', tr('Geschützte Achievements trotzdem ändern')),
+        ]),
+        const SizedBox(height: 10),
+        Text(tr('Anzeige'), style: TextStyle(color: p.text, fontSize: 12, fontWeight: FontWeight.w700)),
+        const SizedBox(height: 6),
+        Wrap(spacing: 8, runSpacing: 8, children: [
+          _editorToggle(p, 'stats_show_protected', tr('Geschützte Statistiken anzeigen')),
+          _editorToggle(p, 'stats_show_avgrate', tr('Durchschnittswerte anzeigen')),
+          _editorNumber(p, 'stats_float_decimals', tr('Nachkommastellen')),
+        ]),
+        const SizedBox(height: 10),
+        Text(tr('Warnungen, Sicherungen & Speichern'),
+            style: TextStyle(color: p.text, fontSize: 12, fontWeight: FontWeight.w700)),
+        const SizedBox(height: 6),
+        Wrap(spacing: 8, runSpacing: 8, children: [
+          _editorNumber(p, 'stats_warn_percent', tr('Warnen ab Änderung in % (0 = nie)'), decimal: true),
+          _editorNumber(p, 'stats_warn_absolute', tr('Warnen ab Änderung um (0 = nie)'), decimal: true),
+          _editorNumber(p, 'stats_backup_keep', tr('Sicherungen je Spiel behalten (0 = alle)')),
+          _editorNumber(p, 'stats_save_wait_seconds', tr('Sekunden warten, bis Steam gespeichert hat')),
+        ]),
+        const SizedBox(height: 10),
+        Text(tr('Zurücksetzen'), style: TextStyle(color: p.text, fontSize: 12, fontWeight: FontWeight.w700)),
+        const SizedBox(height: 6),
+        Wrap(spacing: 8, runSpacing: 8, children: [
+          _editorToggle(p, 'stats_reset_enabled', tr('Knopf "Alles zurücksetzen" zeigen')),
+          _editorToggle(p, 'stats_reset_achievements_too', tr('Beim Zurücksetzen auch Achievements')),
+        ]),
+      ],
+    ]);
   }
 
   Widget _miniToggleChip(AppPalette p, String label, bool value, ValueChanged<bool> onChanged) {
@@ -10884,6 +12232,7 @@ class _PreviewShellState extends State<PreviewShell>
               tr('Aktueller Datenordner: {0}\nBeim Speichern mit anderem Speicherort werden config.json, Fortschritt, Free-Packages-Verlauf und Cache dorthin kopiert (die Originale bleiben erhalten). Gilt auch für die Python-App.', [dataDir]),
               style: TextStyle(color: p.muted, fontSize: 11.5, height: 1.35),
             ),
+            ..._securityWidgets(p),
           ]),
 
           // Card 4: Library & Filters
@@ -11318,7 +12667,7 @@ class _PreviewShellState extends State<PreviewShell>
               children: [
                 _miniToggleChip(p, tr('Cooldown-Früh-Probe aktiv'), _cooldownProbeEnabled, (v) => setState(() => _cooldownProbeEnabled = v)),
                 _miniToggleChip(p, tr('Endlos-Schleife (nach Cooldown nächste Pakete holen)'), _pipelineLoop, (v) => setState(() => _pipelineLoop = v)),
-                _miniToggleChip(p, CredentialStore.available ? tr('Steam-Anmeldung merken (verschlüsselt in der Windows-Anmeldeinformationsverwaltung)') : tr('Steam-Anmeldung in config.json merken'), _freeSaveCookies, (v) => setState(() => _freeSaveCookies = v)),
+                _miniToggleChip(p, tr('Steam-Anmeldung merken (wie alle Geheimnisse mit AES-256 verschlüsselt)'), _freeSaveCookies, (v) => setState(() => _freeSaveCookies = v)),
               ],
             ),
             const SizedBox(height: 10),
@@ -11384,6 +12733,11 @@ class _PreviewShellState extends State<PreviewShell>
               style: TextStyle(color: p.muted, fontSize: 11.5),
             ),
           ]),
+
+          // Card 8 (v3.8.0): stats & achievement editor
+          _editorSettingsCard(p),
+          // Card 9 (v3.8.1): idle schedules
+          _scheduleSettingsCard(p),
           ]),
         ],
       ),

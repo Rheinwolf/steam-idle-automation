@@ -44,14 +44,14 @@
 
 ## 비밀 정보
 
-- **Steam 비밀번호:** 필요 없고, 저장하지도 않습니다.
-- **상점 쿠키:** Windows에서는 자격 증명 관리자에, 다른 곳에서는 *로그인 유지*가 켜져 있을 때만 `config.json`에.
-- **API 키:** `config.json`에. 로그는 키, 쿠키, 코드를 자동으로 숨깁니다.
+- **Steam 비밀번호:** 전혀 필요 없고 저장되지도 않습니다.
+- **그 밖의 모든 비밀 정보**(API 키, 휴대폰 페어링, AI 키, IsThereAnyDeal 키, 기억된 Steam 로그인): `config.json`에 AES-256-GCM으로 암호화(`sia1:…`). 마스터 키는 시스템 금고(Windows DPAPI, macOS 키체인, Linux Secret Service)에, 금고가 없으면 나만 읽을 수 있는 키 파일(`master_key.json`)에 있습니다. 로그는 키, 쿠키, 코드를 자동으로 숨깁니다.
+- **새 PC 또는 계정(3.7.9):** *설정 → 암호화 및 이사 → 이사 패키지 만들기*에서 비밀번호를 고르고, 데이터 폴더와 패키지를 복사한 뒤 새 PC에서 *이사 패키지 가져오기*를 누르세요.
 - `config.json`이나 설정 화면 스크린샷을 공유하지 마세요.
 
 ## 모두 삭제
 
-프로그램을 제거한 다음 `문서/Steam Idle Automation`을 삭제하세요. Windows에서는 자격 증명 관리자의 `SteamIdleAutomation/FreePackagesCookies` 항목도 지우세요.
+프로그램을 제거한 뒤 `Documents/Steam Idle Automation`과 마스터 키 폴더를 삭제하세요: Windows `%LOCALAPPDATA%\SteamIdleAutomation`, macOS `~/Library/Application Support/SteamIdleAutomation`(및 키체인 항목 `SteamIdleAutomation`), Linux `~/.config/SteamIdleAutomation`.
 
 ## steam_cache.db 들여다보기 (3.7.4)
 

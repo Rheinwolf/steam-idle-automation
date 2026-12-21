@@ -42,30 +42,50 @@ void main() {
     expect(CredentialStore.decode(Uint8List.fromList([1, 2, 3])), ('', ''));
   });
 
-  test('savePatch keeps cookies out of config.json, load brings them back', () async {
-    await ConfigStore.savePatch({'free_sessionid': 'sid1', 'free_steam_login_secure': 'sec1'}, customDir: tmp.path);
-    final raw = jsonDecode(File('${tmp.path}/config.json').readAsStringSync());
-    expect(raw['free_sessionid'], '');
-    expect(raw['free_steam_login_secure'], '');
+  test('v3.7.9: savePatch seals the cookies in config.json, load brings them back', () async {
+    await ConfigStore.savePatch({'free_save_cookies': true, 'free_sessionid': 'sid1', 'free_steam_login_secure': 'sec1'},
+        customDir: tmp.path);
+    final text = File('${tmp.path}/config.json').readAsStringSync();
+    final raw = jsonDecode(text);
+    expect(raw['free_sessionid'], startsWith('sia1:'));
+    expect(raw['free_steam_login_secure'], startsWith('sia1:'));
+    expect(text.contains('sec1'), isFalse);
+    expect(fake.items, isEmpty);
     final st = await ConfigStore.loadReadOnly(overrideDir: tmp.path);
     expect(st.config.freeSessionId, 'sid1');
     expect(st.config.freeSteamLoginSecure, 'sec1');
   });
 
-  test('plain-text cookies of an older config.json are moved', () async {
-    File('${tmp.path}/config.json')
-        .writeAsStringSync(jsonEncode({'free_sessionid': 'old', 'free_steam_login_secure': 'oldsec'}));
-    final st = await ConfigStore.loadReadOnly(overrideDir: tmp.path);
-    expect(st.config.freeSessionId, 'old');
+  test('v3.7.9: a Credential Manager entry moves into config.json (sealed)', () async {
+    CredentialStore.saveCookies('credsid', 'credsec');
+    File('${tmp.path}/config.json').writeAsStringSync(jsonEncode({'free_save_cookies': true}));
+    final st = await ConfigStore.loadReadOnly(overrideDir: tmp.path, asBaseline: true);
+    expect(st.config.freeSessionId, 'credsid');
+    expect(st.config.freeSteamLoginSecure, 'credsec');
+    expect(fake.items, isEmpty);
     final raw = jsonDecode(File('${tmp.path}/config.json').readAsStringSync());
-    expect(raw['free_sessionid'], '');
-    expect(CredentialStore.loadCookies(), ('old', 'oldsec'));
+    expect(raw['free_steam_login_secure'], startsWith('sia1:'));
+    final again = await ConfigStore.loadReadOnly(overrideDir: tmp.path);
+    expect(again.config.freeSteamLoginSecure, 'credsec');
   });
 
-  test('empty cookies delete the entry, oversized ones are refused', () async {
-    CredentialStore.saveCookies('a', 'b');
-    await ConfigStore.savePatch({'free_sessionid': '', 'free_steam_login_secure': ''}, customDir: tmp.path);
+  test('v3.7.9: the old entry is dropped when the login is not remembered', () async {
+    CredentialStore.saveCookies('credsid', 'credsec');
+    File('${tmp.path}/config.json').writeAsStringSync(jsonEncode({'free_save_cookies': false}));
+    await ConfigStore.loadReadOnly(overrideDir: tmp.path, asBaseline: true);
     expect(fake.items, isEmpty);
+  });
+
+  test('plain-text cookies of an older config.json are sealed', () async {
+    File('${tmp.path}/config.json').writeAsStringSync(
+        jsonEncode({'free_save_cookies': true, 'free_sessionid': 'old', 'free_steam_login_secure': 'oldsec'}));
+    final st = await ConfigStore.loadReadOnly(overrideDir: tmp.path, asBaseline: true);
+    expect(st.config.freeSessionId, 'old');
+    final raw = jsonDecode(File('${tmp.path}/config.json').readAsStringSync());
+    expect(raw['free_sessionid'], startsWith('sia1:'));
+  });
+
+  test('oversized entries are refused (old store, read only for the move)', () async {
     expect(CredentialStore.saveCookies('s', 'x' * 3000), isFalse);
   });
 }

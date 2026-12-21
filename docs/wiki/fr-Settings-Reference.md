@@ -103,9 +103,37 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `cache_refresh` | `{}` | règle d'actualisation par cache : `auto`, `never` ou toutes les N `minutes`/`hours`/`days` une fois complet ; minimum 60 min (catalogue, vérification du profil, Free Packages) ou 15 min (3.7.4) |
 | `catalog_prices` | `false` | conserver le prix actuel et le plus bas historique de chaque application payante du catalogue, au plus une fois par jour (3.7.4) |
 
+## Plannings d'idle
+| Clé | Défaut | Signification |
+|---|---|---|
+| `schedule_enabled` | `false` | plannings activés/désactivés (3.8.1) |
+| `schedule_rules` | `[]` | jusqu'à 50 règles : `name`, `enabled`, `action` (`allow`/`block`), `days` (0 = lundi), `start`/`end` (`HH:MM`, fin avant début = après minuit, égal = toute la journée), `modes` (`playtime`, `achievements`, `cards`, `free`), `date_from`/`date_until` (`AAAA-MM-JJ[ HH:MM]`), `max_parallel` (0 = inchangé) |
+| `schedule_modes` | `{}` | par fonction : `outside` (`pause`, `stop`, `ignore`) et `auto_start` |
+| `schedule_log` | `true` | écrire chaque changement dans le journal |
+| `schedule_apply_parallel` | `true` | les règles peuvent réduire le nombre de jeux simultanés |
+
 ## Journal
 | Clé | Défaut | Signification |
 |---|---|---|
 | `debug_log_level` | `important` | `off` / `important` / `all` |
 | `log_rotate_mb` | 10 | découper le journal à cette taille, 0 = jamais |
 | `log_keep_files` | 3 | anciennes parties gardées, 0 = toutes |
+
+## Éditeur de statistiques et de succès (3.8.0)
+| Clé | Défaut | Signification |
+|---|---|---|
+| `stats_editor_enabled` | `true` | proposer l'éditeur de statistiques (clic droit → *Modifier les statistiques*) |
+| `stats_confirm` | `always` | demander avant d'enregistrer : `always` / `warnings` / `never` |
+| `stats_respect_limits` | `true` | respecter le min./max. du jeu |
+| `stats_respect_increment_only` | `true` | respecter « ne peut qu'augmenter » (`false` = seulement avertir) |
+| `stats_respect_max_change` | `true` | avertir des sauts plus grands que ce que le jeu autorise par sauvegarde |
+| `stats_edit_protected` | `false` | modifier quand même les statistiques protégées |
+| `stats_show_protected` / `stats_show_avgrate` | `true` / `true` | afficher les statistiques protégées / les moyennes |
+| `stats_warn_percent` / `stats_warn_absolute` | 1000 / 1000000 | avertir à partir d'un changement de ce pourcentage / de ce montant, 0 = jamais |
+| `stats_backup` / `stats_backup_keep` | `true` / 20 | sauvegarder avant d'enregistrer / sauvegardes gardées par jeu, 0 = toutes |
+| `stats_reset_enabled` / `stats_reset_achievements_too` | `false` / `false` | afficher *Tout réinitialiser* / réinitialiser aussi les succès |
+| `stats_save_wait_seconds` | 5 | secondes d'attente jusqu'à l'enregistrement par Steam |
+| `stats_float_decimals` | 2 | décimales affichées |
+| `achv_confirm` / `achv_fetch_percent` | `true` / `true` | demander avant de débloquer/verrouiller / charger les pourcentages globaux |
+| `achv_default_filter` | `all` | filtre à l'ouverture : `all` / `unlocked` / `locked` |
+| `achv_allow_protected` | `false` | modifier quand même les succès protégés |

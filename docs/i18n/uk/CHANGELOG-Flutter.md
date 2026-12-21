@@ -4,6 +4,21 @@
 
 Обидві програми мають спільний номер версії та виходять в одному релізі. Якщо версії тут немає, у цій програмі нічого не змінилося.
 
+## [3.8.1] – 2026-12-21
+
+Власних змін немає – див. [спільний журнал змін](CHANGELOG.md).
+- **Тести:** +11 (`test/schedule_test.dart`)
+
+## [3.8.0] – 2026-12-21
+
+Власних змін немає – див. [спільний журнал змін](CHANGELOG.md).
+- **Тести:** +8 (`flutter_preview/test/stats_editor_test.dart`)
+
+## [3.7.9] – 2026-12-21
+
+Власних змін немає – див. [спільний журнал змін](CHANGELOG.md).
+- **Тести:** +10 (`flutter_preview/test/transfer_pack_test.dart`, `flutter_preview/test/pairing_v365_test.dart`, `flutter_preview/test/credential_store_test.dart`)
+
 ## [3.7.8] – 2026-12-21
 
 Власних змін немає – див. [спільний журнал змін](CHANGELOG.md).

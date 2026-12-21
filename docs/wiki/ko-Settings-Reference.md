@@ -103,9 +103,37 @@
 | `cache_refresh` | `{}` | 캐시별 새로 고침 규칙: `auto`, `never` 또는 완성 후 N `minutes`/`hours`/`days`마다; 하한 60분(카탈로그, 프로필 확인, Free Packages) 또는 15분 (3.7.4) |
 | `catalog_prices` | `false` | 카탈로그의 모든 유료 앱의 현재 가격과 역대 최저가 저장, 하루 최대 한 번 (3.7.4) |
 
+## 아이들 일정
+| 키 | 기본값 | 의미 |
+|---|---|---|
+| `schedule_enabled` | `false` | 일정 켜기/끄기 (3.8.1) |
+| `schedule_rules` | `[]` | 최대 50개 규칙: `name`, `enabled`, `action`(`allow`/`block`), `days`(0 = 월요일), `start`/`end`(`HH:MM`, 끝이 시작보다 이르면 자정을 넘김, 같으면 하루 종일), `modes`(`playtime`, `achievements`, `cards`, `free`), `date_from`/`date_until`(`YYYY-MM-DD[ HH:MM]`), `max_parallel`(0 = 그대로) |
+| `schedule_modes` | `{}` | 기능별: `outside`(`pause`, `stop`, `ignore`)와 `auto_start` |
+| `schedule_log` | `true` | 모든 전환을 로그에 기록 |
+| `schedule_apply_parallel` | `true` | 규칙이 동시 게임 수를 줄일 수 있음 |
+
 ## 로그
 | 키 | 기본값 | 의미 |
 |---|---|---|
 | `debug_log_level` | `important` | `off` / `important` / `all` |
 | `log_rotate_mb` | 10 | 이 크기에서 로그 분할, 0 = 안 함 |
 | `log_keep_files` | 3 | 보관할 이전 조각 수, 0 = 전부 |
+
+## 통계 및 도전 과제 편집기 (3.8.0)
+| 키 | 기본값 | 의미 |
+|---|---|---|
+| `stats_editor_enabled` | `true` | 통계 편집기 제공 (우클릭 → *통계 편집*) |
+| `stats_confirm` | `always` | 저장 전 확인: `always` / `warnings` / `never` |
+| `stats_respect_limits` | `true` | 게임의 최소/최대 지키기 |
+| `stats_respect_increment_only` | `true` | "증가만 가능" 지키기 (`false` = 경고만) |
+| `stats_respect_max_change` | `true` | 게임이 저장당 허용하는 것보다 큰 변화 경고 |
+| `stats_edit_protected` | `false` | 보호된 통계도 변경 |
+| `stats_show_protected` / `stats_show_avgrate` | `true` / `true` | 보호된 통계 / 평균값 표시 |
+| `stats_warn_percent` / `stats_warn_absolute` | 1000 / 1000000 | 이 비율 / 이 양 이상의 변경 시 경고, 0 = 안 함 |
+| `stats_backup` / `stats_backup_keep` | `true` / 20 | 저장 전 백업 / 게임당 보관할 백업 수, 0 = 모두 |
+| `stats_reset_enabled` / `stats_reset_achievements_too` | `false` / `false` | *모두 초기화* 표시 / 도전 과제도 초기화 |
+| `stats_save_wait_seconds` | 5 | Steam이 저장할 때까지 기다릴 초 |
+| `stats_float_decimals` | 2 | 표시할 소수점 자릿수 |
+| `achv_confirm` / `achv_fetch_percent` | `true` / `true` | 해제·잠금 전 확인 / 전체 달성률 불러오기 |
+| `achv_default_filter` | `all` | 열 때 필터: `all` / `unlocked` / `locked` |
+| `achv_allow_protected` | `false` | 보호된 도전 과제도 변경 |

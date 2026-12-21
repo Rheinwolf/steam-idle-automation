@@ -9,6 +9,27 @@ Steam Idle Automation bestaat uit twee zelfstandige programma's, elk met een eig
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.8.1] – 2026-12-21
+
+### Toegevoegd – Idle-schema's: bepaal zelf wanneer elke functie mag draaien
+- **Regels voor elke functie:** *Instellingen → Idle-schema's* neemt zoveel regels als je wilt (tot 50). Elke regel heeft weekdagen, een tijdvak op de minuut (ook over middernacht of de hele dag), de functies waarvoor hij geldt (speeltijd, achievements, ruilkaarten, Free Packages), *toestaan* of *blokkeren*, een optionele periode (bijv. tot `2026-12-22 20:00`) en eventueel minder spellen tegelijk. Een blokkeerregel wint altijd. De sjablonen (nachten, werkdagen, weekend, avonden blokkeren) zijn alleen voorstellen – niets ligt vast.
+- **Per functie:** wat er buiten de toegestane tijd gebeurt – pauzeren en later verder (aanbevolen), helemaal stoppen of doorlopen en alleen het plan tonen – en of de functie vanzelf start als haar tijd begint. Een live-status toont per functie of ze nu mag draaien en wanneer dat verandert; elke wissel komt in het logboek.
+- Beide programma's lezen dezelfde sleutels in `config.json` (`schedule_enabled`, `schedule_rules`, `schedule_modes`, `schedule_log`, `schedule_apply_parallel`): een schema uit het ene programma geldt ook in het andere.
+
+## [3.8.0] – 2026-12-21
+
+### Toegevoegd – Statistieken- & prestatie-editor
+- **Statistieken bewerken zoals met SAM / SGI:** rechtsklik op een game → *Statistieken bewerken*. Elke statistiek van de game (gehele getallen, decimalen, gemiddelden) staat in de lijst met waarde, standaardwaarde en grenzen. Nieuwe waarden worden getoetst aan de regels van de game (min./max., „mag alleen stijgen”, grootste sprong per opslag) en zeer grote wijzigingen worden gemarkeerd voordat er iets wordt opgeslagen. Elke opslag maakt een back-up die terug te zetten is; een optionele knop *Alles resetten* (standaard uit) zet alle statistieken terug, desgewenst ook de prestaties.
+- **Prestatievenster uitgebreid:** alles selecteren / omkeren / niets, een knop naar de statistieken en nieuwe opties: vragen voor ontgrendelen of vergrendelen, globale percentages laden, filter bij openen, beschermde prestaties toch wijzigen.
+- **Alles tot in detail instelbaar:** 20 instellingen in de nieuwe kaart *Statistieken- & prestatie-editor* (dagelijkse schakelaars plus *Geavanceerd*), allemaal opgeslagen in `config.json`. Niets is verplicht – de standaardwaarden zijn alleen als aanbevolen gemarkeerd.
+
+## [3.7.9] – 2026-12-21
+
+### Toegevoegd – AES-256-versleuteling op elk systeem + verhuispakket
+- **Alle geheimen als AES-256-GCM op Windows, macOS en Linux:** de Steam Web API-sleutel, telefoonkoppeling, AI-sleutel, IsThereAnyDeal-sleutel en de onthouden Steam-aanmelding worden opgeslagen als `sia1:`-waarden (AES-256-GCM met één willekeurige hoofdsleutel). Alleen de hoofdsleutel gaat naar de kluis van het systeem: Windows DPAPI, macOS-sleutelhanger, Linux Secret Service (GNOME-sleutelbos/KWallet); zonder kluis een sleutelbestand dat alleen jouw gebruiker kan lezen (de instellingen zeggen dat). In het dagelijks gebruik typt niemand een wachtwoord. Oude `dpapi1:`-waarden worden stil omgezet.
+- **Steam-aanmelding verhuist versleuteld naar config.json:** de cookies die tot nu toe in Windows Referentiebeheer stonden, gaan eenmalig als `sia1:`-waarden naar `config.json` en de oude vermelding wordt verwijderd – op elk systeem hetzelfde.
+- **Verhuispakket:** *Instellingen → Versleuteling & verhuizing* maakt een `.siapack`-bestand met alle geheimen (en het certificaat van de telefoonafstandsbediening), beschermd met een wachtwoord naar keuze (Argon2id 64 MiB + AES-256-GCM, alleen beproefde bibliotheken). Importeer het op de nieuwe pc of het Windows-account; een pakket van het ene programma opent ook in het andere.
+
 ## [3.7.8] – 2026-12-21
 
 ### Toegevoegd – Een nieuwe versie proberen vóór de release

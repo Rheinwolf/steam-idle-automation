@@ -9,6 +9,27 @@ Steam Idle Automation consta de dos programas independientes, cada uno con su pr
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.8.1] – 2026-12-21
+
+### Añadido – Horarios de idle: decide cuándo puede funcionar cada función
+- **Reglas para cada función:** *Ajustes → Horarios de idle* admite tantas reglas como quieras (hasta 50). Cada una tiene días de la semana, una franja horaria al minuto (también pasando la medianoche o todo el día), las funciones a las que se aplica (tiempo de juego, logros, cromos, Free Packages), *permitir* o *bloquear*, un periodo opcional (p. ej. hasta `2026-12-22 20:00`) y, si quieres, menos juegos a la vez. Una regla de bloqueo siempre gana. Las plantillas (noches, días laborables, fin de semana, bloquear tardes) son solo sugerencias: nada es fijo.
+- **Por función:** qué pasa fuera del tiempo permitido – pausar y seguir más tarde (recomendado), detener del todo o seguir y solo mostrar el plan – y si la función arranca sola al empezar su franja. Un estado en vivo muestra para cada función si puede funcionar ahora y cuándo cambia; cada cambio queda en el registro.
+- Ambos programas leen las mismas claves en `config.json` (`schedule_enabled`, `schedule_rules`, `schedule_modes`, `schedule_log`, `schedule_apply_parallel`): un horario hecho en uno vale también en el otro.
+
+## [3.8.0] – 2026-12-21
+
+### Añadido – Editor de estadísticas y logros
+- **Editar estadísticas como con SAM / SGI:** clic derecho en un juego → *Editar estadísticas*. Cada estadística del juego (enteros, decimales, promedios) aparece con su valor, valor predeterminado y límites. Los valores nuevos se comprueban con las reglas del propio juego (mín./máx., «solo puede subir», salto máximo por guardado) y los cambios muy grandes se señalan antes de guardar. Cada guardado crea una copia de seguridad restaurable; un botón opcional *Restablecer todo* (desactivado por defecto) restablece todas las estadísticas y, si se quiere, también los logros.
+- **Ventana de logros ampliada:** marcar todo / invertir / nada, un botón hacia las estadísticas y nuevas opciones: preguntar antes de desbloquear o bloquear, cargar porcentajes globales, filtro al abrir, cambiar igualmente los logros protegidos.
+- **Todo ajustable al detalle:** 20 ajustes en la nueva tarjeta *Editor de estadísticas y logros* (interruptores habituales más *Avanzado*), todos guardados en `config.json`. Nada es obligatorio: los valores predeterminados solo se marcan como recomendados.
+
+## [3.7.9] – 2026-12-21
+
+### Añadido – Cifrado AES-256 en cada sistema + paquete de traslado
+- **Todos los secretos en AES-256-GCM en Windows, macOS y Linux:** la clave de Steam Web API, el emparejamiento del móvil, la clave de IA, la clave de IsThereAnyDeal y el inicio de sesión de Steam recordado se guardan como valores `sia1:` (AES-256-GCM con una clave maestra aleatoria). Solo la clave maestra va a la bóveda del sistema: Windows DPAPI, llavero de macOS, Secret Service de Linux (llavero de GNOME/KWallet); sin ella, un archivo de clave que solo tu usuario puede leer (los ajustes lo indican). En el día a día nadie escribe una contraseña. Los valores antiguos `dpapi1:` se convierten sin avisar.
+- **El inicio de sesión de Steam pasa a config.json (cifrado):** las cookies guardadas hasta ahora en el Administrador de credenciales de Windows pasan una vez a `config.json` como valores `sia1:` y la entrada antigua se elimina – igual en cada sistema.
+- **Paquete de traslado:** *Ajustes → Cifrado y traslado* crea un archivo `.siapack` con todos los secretos (y el certificado del mando del móvil), protegido con una contraseña que eliges (Argon2id 64 MiB + AES-256-GCM, solo bibliotecas probadas). Impórtalo en el nuevo PC o cuenta de Windows; un paquete de un programa se abre en el otro.
+
 ## [3.7.8] – 2026-12-21
 
 ### Añadido – Probar una versión nueva antes de publicarla

@@ -103,9 +103,37 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `cache_refresh` | `{}` | regra de atualização por cache: `auto`, `never` ou a cada N `minutes`/`hours`/`days` quando completo; mínimo 60 min (catálogo, verificação do perfil, Free Packages) ou 15 min (3.7.4) |
 | `catalog_prices` | `false` | guardar o preço atual e o menor histórico de cada app pago do catálogo, no máximo uma vez por dia (3.7.4) |
 
+## Agendas de idle
+| Chave | Padrão | Significado |
+|---|---|---|
+| `schedule_enabled` | `false` | agendas ligadas/desligadas (3.8.1) |
+| `schedule_rules` | `[]` | até 50 regras: `name`, `enabled`, `action` (`allow`/`block`), `days` (0 = segunda), `start`/`end` (`HH:MM`, fim antes do início = passa da meia-noite, igual = dia todo), `modes` (`playtime`, `achievements`, `cards`, `free`), `date_from`/`date_until` (`AAAA-MM-DD[ HH:MM]`), `max_parallel` (0 = sem mudança) |
+| `schedule_modes` | `{}` | por função: `outside` (`pause`, `stop`, `ignore`) e `auto_start` |
+| `schedule_log` | `true` | registrar cada troca no log |
+| `schedule_apply_parallel` | `true` | regras podem reduzir o número de jogos ao mesmo tempo |
+
 ## Registro
 | Chave | Padrão | Significado |
 |---|---|---|
 | `debug_log_level` | `important` | `off` / `important` / `all` |
 | `log_rotate_mb` | 10 | dividir o log neste tamanho, 0 = nunca |
 | `log_keep_files` | 3 | partes antigas mantidas, 0 = todas |
+
+## Editor de estatísticas e conquistas (3.8.0)
+| Chave | Padrão | Significado |
+|---|---|---|
+| `stats_editor_enabled` | `true` | oferecer o editor de estatísticas (clique direito → *Editar estatísticas*) |
+| `stats_confirm` | `always` | perguntar antes de salvar: `always` / `warnings` / `never` |
+| `stats_respect_limits` | `true` | respeitar mín./máx. do jogo |
+| `stats_respect_increment_only` | `true` | respeitar “só pode aumentar” (`false` = só avisar) |
+| `stats_respect_max_change` | `true` | avisar sobre saltos maiores do que o jogo permite por salvamento |
+| `stats_edit_protected` | `false` | alterar mesmo assim estatísticas protegidas |
+| `stats_show_protected` / `stats_show_avgrate` | `true` / `true` | mostrar estatísticas protegidas / médias |
+| `stats_warn_percent` / `stats_warn_absolute` | 1000 / 1000000 | avisar a partir de uma mudança desta porcentagem / deste valor, 0 = nunca |
+| `stats_backup` / `stats_backup_keep` | `true` / 20 | backup antes de salvar / backups mantidos por jogo, 0 = todos |
+| `stats_reset_enabled` / `stats_reset_achievements_too` | `false` / `false` | mostrar *Redefinir tudo* / redefinir também as conquistas |
+| `stats_save_wait_seconds` | 5 | segundos de espera até a Steam salvar |
+| `stats_float_decimals` | 2 | casas decimais exibidas |
+| `achv_confirm` / `achv_fetch_percent` | `true` / `true` | perguntar antes de desbloquear/bloquear / carregar porcentagens globais |
+| `achv_default_filter` | `all` | filtro ao abrir: `all` / `unlocked` / `locked` |
+| `achv_allow_protected` | `false` | alterar mesmo assim conquistas protegidas |

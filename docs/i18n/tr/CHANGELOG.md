@@ -9,6 +9,27 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.8.1] – 2026-12-21
+
+### Eklendi – Idle zamanlamaları: her işlevin ne zaman çalışacağına sen karar ver
+- **Her işlev için kurallar:** *Ayarlar → Idle zamanlamaları* istediğin kadar kural alır (en fazla 50). Her kuralın haftanın günleri, dakikası dakikasına bir zaman aralığı (gece yarısını aşan ya da tüm gün de olabilir), geçerli olduğu işlevler (oyun süresi, başarımlar, koleksiyon kartları, Free Packages), *izin ver* veya *engelle*, isteğe bağlı bir tarih aralığı (ör. `2026-12-22 20:00`'ye kadar) ve isteğe bağlı olarak aynı anda daha az oyun ayarı vardır. Engelleme kuralı her zaman kazanır. Şablonlar (geceler, iş günleri, hafta sonu, akşamları engelle) yalnızca öneridir – hiçbir şey sabit değildir.
+- **İşlev başına:** izin verilen zamanın dışında ne olacağı – duraklat ve sonra devam et (önerilen), tamamen durdur ya da çalışmaya devam et ve yalnızca planı göster – ve işlevin zamanı başladığında kendiliğinden başlayıp başlamayacağı. Canlı durum, her işlev için şu an çalışıp çalışamayacağını ve bunun ne zaman değişeceğini gösterir; her geçiş günlüğe yazılır.
+- İki program da `config.json` içinde aynı anahtarları okur (`schedule_enabled`, `schedule_rules`, `schedule_modes`, `schedule_log`, `schedule_apply_parallel`): bir programda yapılan plan diğerinde de geçerlidir.
+
+## [3.8.0] – 2026-12-21
+
+### Eklendi – İstatistik ve başarım düzenleyici
+- **İstatistikleri SAM / SGI gibi düzenleme:** bir oyuna sağ tık → *İstatistikleri düzenle*. Oyunun her istatistiği (tam sayılar, ondalıklar, ortalamalar) değeri, varsayılanı ve sınırlarıyla listelenir. Yeni değerler oyunun kendi kurallarına göre denetlenir (min./maks., “yalnızca artabilir”, kayıt başına en büyük sıçrama) ve çok büyük değişiklikler kaydetmeden önce işaretlenir. Her kayıt geri yüklenebilen bir yedek oluşturur; isteğe bağlı *Her şeyi sıfırla* düğmesi (varsayılan olarak kapalı) tüm istatistikleri, istenirse başarımları da sıfırlar.
+- **Başarım penceresi genişletildi:** tümünü seç / tersine çevir / hiçbiri, istatistiklere giden bir düğme ve yeni seçenekler: açmadan veya kilitlemeden önce sor, küresel yüzdeleri yükle, açılışta filtre, korumalı başarımları yine de değiştir.
+- **Her ayrıntı ayarlanabilir:** yeni *İstatistik ve başarım düzenleyici* kartında 20 ayar (günlük anahtarlar artı *Gelişmiş*), hepsi `config.json` içinde saklanır. Hiçbir şey zorunlu değil – varsayılanlar yalnızca önerilen olarak işaretlidir.
+
+## [3.7.9] – 2026-12-21
+
+### Eklendi – Her sistemde AES-256 şifreleme + taşıma paketi
+- **Windows, macOS ve Linux'ta tüm gizli bilgiler AES-256-GCM:** Steam Web API anahtarı, telefon eşleştirmesi, YZ anahtarı, IsThereAnyDeal anahtarı ve hatırlanan Steam girişi `sia1:` değerleri olarak saklanır (tek bir rastgele ana anahtarla AES-256-GCM). Sistemin kasasına yalnızca ana anahtar gider: Windows DPAPI, macOS anahtar zinciri, Linux Secret Service (GNOME anahtarlığı/KWallet); kasa yoksa yalnızca senin kullanıcının okuyabildiği bir anahtar dosyası (ayarlar bunu söyler). Günlük kullanımda kimse parola yazmaz. Eski `dpapi1:` değerleri sessizce dönüştürülür.
+- **Steam girişi şifreli olarak config.json'a taşınır:** Şimdiye kadar Windows Kimlik Bilgisi Yöneticisi'nde duran çerezler bir kez `sia1:` değerleri olarak `config.json`'a taşınır ve eski kayıt silinir – her sistemde aynı.
+- **Taşıma paketi:** *Ayarlar → Şifreleme ve taşıma*, tüm gizli bilgileri (ve telefon kumandasının sertifikasını) içeren, seçtiğin bir parolayla korunan bir `.siapack` dosyası oluşturur (Argon2id 64 MiB + AES-256-GCM, yalnızca kanıtlanmış kütüphaneler). Yeni PC'de veya Windows hesabında içe aktar; bir programın paketi diğerinde de açılır.
+
 ## [3.7.8] – 2026-12-21
 
 ### Eklendi – Yeni bir sürümü yayımlanmadan önce deneme

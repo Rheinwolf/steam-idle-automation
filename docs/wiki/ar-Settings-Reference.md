@@ -103,9 +103,37 @@
 | `cache_refresh` | `{}` | قاعدة تحديث لكل ذاكرة: `auto` أو `never` أو كل N `minutes`/`hours`/`days` بعد الاكتمال؛ حد أدنى 60 دقيقة (الكتالوج، فحص الملف الشخصي، Free Packages) أو 15 دقيقة (3.7.4) |
 | `catalog_prices` | `false` | حفظ السعر الحالي وأدنى سعر تاريخي لكل تطبيق مدفوع في الكتالوج، مرة يوميًا على الأكثر (3.7.4) |
 
+## جداول التشغيل
+| المفتاح | الافتراضي | المعنى |
+|---|---|---|
+| `schedule_enabled` | `false` | تشغيل/إيقاف الجداول (3.8.1) |
+| `schedule_rules` | `[]` | حتى 50 قاعدة: `name`، `enabled`، `action` (`allow`/`block`)، `days` (0 = الاثنين)، `start`/`end` (`HH:MM`، النهاية قبل البداية = بعد منتصف الليل، متساويان = طوال اليوم)، `modes` (`playtime`، `achievements`، `cards`، `free`)، `date_from`/`date_until` (`YYYY-MM-DD[ HH:MM]`)، `max_parallel` (0 = دون تغيير) |
+| `schedule_modes` | `{}` | لكل وظيفة: `outside` (`pause`، `stop`، `ignore`) و`auto_start` |
+| `schedule_log` | `true` | كتابة كل تبديل في السجل |
+| `schedule_apply_parallel` | `true` | يمكن للقواعد خفض عدد الألعاب في الوقت نفسه |
+
 ## السجل
 | المفتاح | الافتراضي | المعنى |
 |---|---|---|
 | `debug_log_level` | `important` | ‏`off` / `important` / `all` |
 | `log_rotate_mb` | 10 | تقسيم السجل عند هذا الحجم، 0 = أبدًا |
 | `log_keep_files` | 3 | عدد الأجزاء القديمة المحفوظة، 0 = الكل |
+
+## محرر الإحصاءات والإنجازات (3.8.0)
+| المفتاح | الافتراضي | المعنى |
+|---|---|---|
+| `stats_editor_enabled` | `true` | عرض محرر الإحصاءات (نقر أيمن ← *تعديل الإحصاءات*) |
+| `stats_confirm` | `always` | السؤال قبل الحفظ: `always` / `warnings` / `never` |
+| `stats_respect_limits` | `true` | الالتزام بالحد الأدنى/الأقصى للعبة |
+| `stats_respect_increment_only` | `true` | الالتزام بـ«تزداد فقط» (`false` = تحذير فقط) |
+| `stats_respect_max_change` | `true` | التحذير من قفزات أكبر مما تسمح به اللعبة في كل حفظ |
+| `stats_edit_protected` | `false` | تغيير الإحصاءات المحمية رغم ذلك |
+| `stats_show_protected` / `stats_show_avgrate` | `true` / `true` | عرض الإحصاءات المحمية / المتوسطات |
+| `stats_warn_percent` / `stats_warn_absolute` | 1000 / 1000000 | التحذير من تغيير بهذه النسبة / بهذا المقدار، 0 = أبدًا |
+| `stats_backup` / `stats_backup_keep` | `true` / 20 | نسخ احتياطي قبل الحفظ / عدد النسخ لكل لعبة، 0 = الكل |
+| `stats_reset_enabled` / `stats_reset_achievements_too` | `false` / `false` | عرض *إعادة تعيين الكل* / إعادة تعيين الإنجازات أيضًا |
+| `stats_save_wait_seconds` | 5 | ثوانٍ للانتظار حتى يحفظ Steam |
+| `stats_float_decimals` | 2 | عدد المنازل العشرية المعروضة |
+| `achv_confirm` / `achv_fetch_percent` | `true` / `true` | السؤال قبل الفتح/القفل / تحميل النسب العالمية |
+| `achv_default_filter` | `all` | عامل التصفية عند الفتح: `all` / `unlocked` / `locked` |
+| `achv_allow_protected` | `false` | تغيير الإنجازات المحمية رغم ذلك |

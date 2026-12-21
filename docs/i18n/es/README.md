@@ -239,6 +239,9 @@ El programa habla **MCP** (Model Context Protocol), el estándar abierto que ent
 | 3.7.6 | Siempre el SQLite más reciente en ambos programas, versión en la gestión de cachés | ✅ |
 | 3.7.7 | Gestión de cachés en directo y correcta, caché de Free Packages con todos los tipos | ✅ |
 | 3.7.8 | Instalador de Windows de prueba para cada pull request (probar antes de publicar) | ✅ |
+| 3.7.9 | Cifrado AES-256 de todos los secretos en cada sistema + paquete de traslado (Argon2id) | ✅ |
+| 3.8.0 | Editor de estadísticas y logros (cambiar valores como SAM/SGI, copias de seguridad, 20 opciones) | ✅ |
+| 3.8.1 | Horarios de idle: cuándo puede funcionar cada función (reglas, por función, periodo) | ✅ |
 
 ## Comunidad
 

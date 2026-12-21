@@ -46,7 +46,7 @@ jobs:
         if: runner.os == 'Linux'
         run: |
           sudo apt-get update
-          sudo apt-get install -y python3 python3-tk gcc
+          sudo apt-get install -y python3 python3-tk python3-pip gcc
           echo "PYTHON_BIN=$(command -v python3)" >> "$GITHUB_ENV"
 
       - name: Set up Python + Tkinter (macOS ARM64)
@@ -55,15 +55,16 @@ jobs:
           brew install python@3.12 python-tk@3.12
           echo "PYTHON_BIN=$(brew --prefix python@3.12)/libexec/bin/python3" >> "$GITHUB_ENV"
 
-      - name: Install cryptography (certificates for the phone remote)
+      - name: Install cryptography (phone remote certificates, AES-256-GCM, Argon2id >= 44)
         shell: bash
         run: |
           if [ "$RUNNER_OS" = "Linux" ]; then
-            sudo apt-get install -y python3-cryptography
+            # apt ships 41 (no Argon2id); the transfer package needs >= 44.
+            "$PYTHON_BIN" -m pip install --break-system-packages --user "cryptography>=44"
           elif [ "$RUNNER_OS" = "macOS" ]; then
-            "$PYTHON_BIN" -m pip install --break-system-packages cryptography
+            "$PYTHON_BIN" -m pip install --break-system-packages "cryptography>=44"
           else
-            python -m pip install cryptography
+            python -m pip install "cryptography>=44"
           fi
 
       - name: Compile & verify Tkinter
@@ -224,14 +225,25 @@ jobs:
           cd "$W"
           dart run tool/credstore_selftest.dart
 
-      - name: Secrets in config.json – DPAPI shared by Python and Dart (v3.6.5)
+      - name: Set up Python (sia1 secrets need cryptography >= 44)
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Secrets as sia1 (AES-256-GCM, master key under DPAPI) + transfer package, Python <-> Dart (v3.7.9)
         shell: bash
         run: |
+          python -m pip install "cryptography>=44"
           # The Python app seals, the Dart app opens and seals, the Python app opens.
           W="$RUNNER_TEMP/secrettest"
           mkdir -p "$W/tool" "$W/lib/core"
           cp flutter_preview/tool/secret_box_selftest.dart "$W/tool/"
-          cp flutter_preview/lib/core/secret_box.dart "$W/lib/core/"
+          cp flutter_preview/lib/core/secret_box.dart flutter_preview/lib/core/master_key.dart \
+             flutter_preview/lib/core/transfer_pack.dart "$W/lib/core/"
+          printf 'name: sia_crypto_selftest\npublish_to: none\nenvironment:\n  sdk: ^3.6.0\ndependencies:\n  pointycastle: ^4.0.0\n  crypto: ^3.0.6\n' > "$W/pubspec.yaml"
+          (cd "$W" && dart pub get)
+          # SIA_KEY_DIR only counts inside the system temp folder (never the real key).
+          export SIA_KEY_DIR="$(python -c "import os, tempfile; d = os.path.join(tempfile.gettempdir(), 'siakey'); os.makedirs(d, exist_ok=True); print(d)")"
           S="$PWD/packaging/secret_box_selftest.py"
           (cd "$W" && python "$S" write)
           (cd "$W" && dart run tool/secret_box_selftest.dart shared.json)

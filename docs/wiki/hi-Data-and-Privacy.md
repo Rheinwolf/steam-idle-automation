@@ -44,14 +44,14 @@
 
 ## गोपनीय जानकारी
 
-- **Steam पासवर्ड:** कभी ज़रूरत नहीं, कभी नहीं रखा जाता।
-- **स्टोर कुकीज़:** Windows पर क्रेडेंशियल मैनेजर में; बाकी जगह `config.json` में सिर्फ़ तब जब *मुझे याद रखें* चालू हो।
-- **API कुंजी:** `config.json` में। लॉग कुंजियाँ, कुकीज़ और कोड अपने-आप छिपाता है।
+- **Steam पासवर्ड:** कभी ज़रूरी नहीं, कभी सहेजा नहीं जाता।
+- **बाकी सभी गुप्त जानकारियाँ** (API कुंजी, फ़ोन पेयरिंग, AI कुंजी, IsThereAnyDeal कुंजी, याद रखा गया Steam लॉगिन): `config.json` में, AES-256-GCM से एन्क्रिप्टेड (`sia1:…`)। मुख्य कुंजी सिस्टम की तिजोरी में रहती है (Windows DPAPI, macOS कीचेन, Linux Secret Service) या, तिजोरी न हो तो, ऐसी कुंजी फ़ाइल में जिसे केवल आप पढ़ सकते हैं (`master_key.json`)। लॉग कुंजियाँ, कुकीज़ और कोड अपने आप छिपाता है।
+- **नया PC या खाता (3.7.9):** *सेटिंग्स → एन्क्रिप्शन और स्थानांतरण → स्थानांतरण पैकेज बनाएँ*, पासवर्ड चुनें, डेटा फ़ोल्डर और पैकेज कॉपी करें, फिर नए PC पर *स्थानांतरण पैकेज आयात करें*।
 - `config.json` या सेटिंग्स के स्क्रीनशॉट साझा न करें।
 
 ## सब कुछ मिटाएँ
 
-प्रोग्राम अनइंस्टॉल करें, फिर `Documents/Steam Idle Automation` मिटाएँ। Windows पर क्रेडेंशियल मैनेजर से एंट्री `SteamIdleAutomation/FreePackagesCookies` हटाएँ।
+प्रोग्राम अनइंस्टॉल करें, फिर `Documents/Steam Idle Automation` और मुख्य कुंजी का फ़ोल्डर हटाएँ: Windows `%LOCALAPPDATA%\SteamIdleAutomation`, macOS `~/Library/Application Support/SteamIdleAutomation` (साथ में कीचेन प्रविष्टि `SteamIdleAutomation`), Linux `~/.config/SteamIdleAutomation`।
 
 ## steam_cache.db के अंदर देखना (3.7.4)
 

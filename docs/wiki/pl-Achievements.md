@@ -42,3 +42,9 @@ Z kluczem API widzisz *odblokowane / wszystkie* dla każdej gry od razu, a gry z
 **Sprawdzanie profilu Steam znów obejmuje cały katalog (najpierw liczby, 429 zwalnia)** (3.7.1): gry oznaczone w sklepie jako *Osiągnięcia Steam* są sprawdzane, nawet gdy ich dokładna liczba jest jeszcze nieznana, a sprawdzanie obejmuje cały katalog, gdy tylko liczby dotrą, bez czekania na szczegóły sklepu.
 
 **Potencjał osiągnięć** (3.6.3): karta Osiągnięcia pokazuje też, ile osiągnięć miałbyś po aktywowaniu wszystkich free packages i odblokowaniu każdego osiągnięcia w nich (*Potencjał …*: twoje osiągnięcia, free packages, których jeszcze nie masz, ich osiągnięcia, suma, co zostało i free packages z największą liczbą osiągnięć). Aplikacje, które już masz, liczą się raz.
+
+## Edytor statystyk i osiągnięć (3.8.0)
+
+Prawy klik na grze → *Edytuj statystyki (zmień wartości) …* otwiera wszystkie statystyki gry: nazwę, bieżącą wartość, wartość domyślną i limity ustalone przez grę. Stuknij wiersz, wpisz nową wartość (`1 000`, `1,5` i `1.5` działają) i naciśnij *Zapisz*. Zanim cokolwiek trafi do Steam, program sprawdza zasady gry: poniżej minimum, powyżej maksimum lub mniej niż wcześniej przy statystyce, która może tylko rosnąć, jest blokowane; skok większy, niż gra pozwala na zapis, albo bardzo duża zmiana wyświetla ostrzeżenie. 🔒 oznacza chronione statystyki (zmienić je może tylko serwer gry), ⌀ średnie (tylko do odczytu).
+
+Przed każdym zapisem stare wartości trafiają do `stats_backups/<AppID>/` w folderze danych; *Kopia zapasowa …* je przywraca. *Zresetuj wszystko …* (najpierw włącz w ustawieniach) resetuje każdą statystykę, na życzenie także każde osiągnięcie – Steam nie może tego cofnąć. Wszystkie opcje są w *Ustawienia → Edytor statystyk i osiągnięć*; zobacz [opis ustawień](pl-Settings-Reference).
