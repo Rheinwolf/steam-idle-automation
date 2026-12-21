@@ -223,7 +223,7 @@ class LocateTests(unittest.TestCase):
         slot = self.steam / "steamapps" / "common" / "PlainGame" / "saves" / "slot1.sav"
         slot.write_text("changed")
         res = sg.restore(item, sg.target_for(self.steam, 42, 222), dest, account=42, now=1_700_000_100,
-                         resolve=lud.resolver(222, None, steam_roots=[self.steam], account=42, platform="linux",
+                         resolve=lud.resolver(222, _Stub(self.games), steam_roots=[self.steam], account=42, platform="linux",
                                               env={}, home=str(self.home)))
         self.assertTrue(res.ok, res.detail)
         self.assertEqual(slot.read_text(), "one")
@@ -245,6 +245,18 @@ class LocateTests(unittest.TestCase):
             zf.writestr("files/0/../../escape.txt", "x")
         res = sg.restore(sg.read_backup(bad), None, self.root / "dest")
         self.assertFalse(res.ok)
+
+
+class _Stub:
+    """A manifest stand-in: the resolver needs the game's folder names for <base>
+    (with None it falls back to the original path, which on Windows CI is a C:\\ path
+    the forced "linux" context rightly refuses)."""
+
+    def __init__(self, games):
+        self.games = games
+
+    def get(self, appid):
+        return self.games.get(appid)
 
 
 class ManifestCacheTests(unittest.TestCase):
