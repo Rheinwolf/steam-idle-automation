@@ -109,3 +109,22 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `debug_log_level` | `important` | `off` / `important` / `all` |
 | `log_rotate_mb` | 10 | dividi il log a questa dimensione, 0 = mai |
 | `log_keep_files` | 3 | parti vecchie conservate, 0 = tutte |
+
+## Editor di statistiche e obiettivi (3.8.0)
+| Chiave | Predefinito | Significato |
+|---|---|---|
+| `stats_editor_enabled` | `true` | offri l'editor delle statistiche (clic destro → *Modifica statistiche*) |
+| `stats_confirm` | `always` | chiedi prima di salvare: `always` / `warnings` / `never` |
+| `stats_respect_limits` | `true` | rispetta min./max. del gioco |
+| `stats_respect_increment_only` | `true` | rispetta «può solo aumentare» (`false` = solo avviso) |
+| `stats_respect_max_change` | `true` | avvisa di salti più grandi di quanto il gioco consente per salvataggio |
+| `stats_edit_protected` | `false` | modifica comunque le statistiche protette |
+| `stats_show_protected` / `stats_show_avgrate` | `true` / `true` | mostra statistiche protette / medie |
+| `stats_warn_percent` / `stats_warn_absolute` | 1000 / 1000000 | avvisa da una modifica di questa percentuale / di questo valore, 0 = mai |
+| `stats_backup` / `stats_backup_keep` | `true` / 20 | backup prima di salvare / backup tenuti per gioco, 0 = tutti |
+| `stats_reset_enabled` / `stats_reset_achievements_too` | `false` / `false` | mostra *Azzera tutto* / azzera anche gli obiettivi |
+| `stats_save_wait_seconds` | 5 | secondi di attesa finché Steam ha salvato |
+| `stats_float_decimals` | 2 | cifre decimali mostrate |
+| `achv_confirm` / `achv_fetch_percent` | `true` / `true` | chiedi prima di sbloccare/bloccare / carica le percentuali globali |
+| `achv_default_filter` | `all` | filtro all'apertura: `all` / `unlocked` / `locked` |
+| `achv_allow_protected` | `false` | modifica comunque gli obiettivi protetti |

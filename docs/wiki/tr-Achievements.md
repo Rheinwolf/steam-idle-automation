@@ -42,3 +42,9 @@ API anahtarıyla her oyun için *açılan / toplam* hemen görünür ve %100'dek
 **Steam profil denetimi yine tüm kataloğu kapsıyor (önce sayılar, 429 yavaşlatır)** (3.7.1): mağazada *Steam Başarımları* işareti olan oyunlar, tam sayıları henüz bilinmese de denetlenir; denetim sayılar gelir gelmez mağaza ayrıntılarını beklemeden tüm kataloğu alır.
 
 **Başarım potansiyeli** (3.6.3): Başarımlar sekmesi artık tüm free package'lar etkinleştirilip içlerindeki her başarım açılsa kaç başarımın olacağını da gösteriyor (*Potansiyel …*: başarımların, henüz sahip olmadığın free package'lar, onların başarımları, toplam, kalanlar ve en çok başarımı olan free package'lar). Zaten sahip olduğun uygulamalar bir kez sayılır.
+
+## İstatistik ve başarım düzenleyici (3.8.0)
+
+Bir oyuna sağ tık → *İstatistikleri düzenle (değerleri değiştir) …* oyunun tüm istatistiklerini açar: ad, mevcut değer, varsayılan ve oyunun koyduğu sınırlar. Bir satıra dokunun, yeni değeri yazın (`1 000`, `1,5` ve `1.5` çalışır) ve *Kaydet*'e basın. Steam'e bir şey gitmeden önce program oyunun kurallarını denetler: minimumun altı, maksimumun üstü ya da yalnızca artabilen bir istatistikte öncekinden düşük değer engellenir; oyunun kayıt başına izin verdiğinden büyük bir sıçrama veya çok büyük bir değişiklik uyarı gösterir. 🔒 korumalı istatistikleri (yalnızca oyunun sunucusu değiştirebilir), ⌀ ortalamaları (salt okunur) işaretler.
+
+Her kayıttan önce eski değerler veri klasöründeki `stats_backups/<AppID>/` içine gider; *Yedek …* onları geri getirir. *Her şeyi sıfırla …* (önce ayarlardan açın) her istatistiği, istenirse her başarımı da sıfırlar – Steam bunu geri alamaz. Tüm seçenekler *Ayarlar → İstatistik ve başarım düzenleyici* altındadır; [ayarlar başvurusuna](tr-Settings-Reference) bakın.

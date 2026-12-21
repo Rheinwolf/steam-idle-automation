@@ -251,6 +251,7 @@ The program speaks **MCP** (Model Context Protocol), the open standard that Clau
 | 3.7.6 | Always the newest SQLite in both programs, version shown in the cache management | ✅ |
 | 3.7.7 | Cache management live and correct, Free Packages cache with every kind | ✅ |
 | 3.7.8 | Preview Windows Setup for every pull request (try before release) | ✅ |
+| 3.8.0 | Stats & achievement editor (edit values like SAM/SGI, backups, 20 options) | ✅ |
 
 ## For developers
 

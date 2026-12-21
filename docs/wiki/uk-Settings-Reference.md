@@ -109,3 +109,22 @@
 | `debug_log_level` | `important` | `off` / `important` / `all` |
 | `log_rotate_mb` | 10 | ділити журнал при цьому розмірі, 0 = ніколи |
 | `log_keep_files` | 3 | зберігати старих частин, 0 = усі |
+
+## Редактор статистики й досягнень (3.8.0)
+| Ключ | Типово | Значення |
+|---|---|---|
+| `stats_editor_enabled` | `true` | пропонувати редактор статистики (правий клік → *Редагувати статистику*) |
+| `stats_confirm` | `always` | питати перед збереженням: `always` / `warnings` / `never` |
+| `stats_respect_limits` | `true` | дотримуватися мін./макс. гри |
+| `stats_respect_increment_only` | `true` | дотримуватися «може лише зростати» (`false` = лише попереджати) |
+| `stats_respect_max_change` | `true` | попереджати про стрибки, більші, ніж гра дозволяє за збереження |
+| `stats_edit_protected` | `false` | однаково змінювати захищену статистику |
+| `stats_show_protected` / `stats_show_avgrate` | `true` / `true` | показувати захищену статистику / середні |
+| `stats_warn_percent` / `stats_warn_absolute` | 1000 / 1000000 | попереджати від зміни на стільки відсотків / на цю величину, 0 = ніколи |
+| `stats_backup` / `stats_backup_keep` | `true` / 20 | копія перед збереженням / копій на гру, 0 = усі |
+| `stats_reset_enabled` / `stats_reset_achievements_too` | `false` / `false` | показувати *Скинути все* / скидати й досягнення |
+| `stats_save_wait_seconds` | 5 | секунди очікування, доки Steam збереже |
+| `stats_float_decimals` | 2 | показані знаки після коми |
+| `achv_confirm` / `achv_fetch_percent` | `true` / `true` | питати перед розблокуванням/блокуванням / завантажувати глобальні відсотки |
+| `achv_default_filter` | `all` | фільтр при відкритті: `all` / `unlocked` / `locked` |
+| `achv_allow_protected` | `false` | однаково змінювати захищені досягнення |

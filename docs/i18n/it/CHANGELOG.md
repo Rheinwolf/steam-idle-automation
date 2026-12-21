@@ -9,6 +9,13 @@ Steam Idle Automation è composto da due programmi indipendenti, ciascuno con il
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.8.0] – 2026-12-21
+
+### Aggiunto – Editor di statistiche e obiettivi
+- **Modificare le statistiche come con SAM / SGI:** clic destro su un gioco → *Modifica statistiche*. Ogni statistica del gioco (numeri interi, decimali, medie) è elencata con valore, valore predefinito e limiti. I nuovi valori vengono controllati secondo le regole del gioco (min./max., «può solo aumentare», salto massimo per salvataggio) e le modifiche molto grandi vengono segnalate prima del salvataggio. Ogni salvataggio crea un backup ripristinabile; un pulsante facoltativo *Azzera tutto* (spento di default) azzera tutte le statistiche e, se si vuole, anche gli obiettivi.
+- **Finestra degli obiettivi ampliata:** seleziona tutto / inverti / nessuno, un pulsante verso le statistiche e nuove opzioni: chiedi prima di sbloccare o bloccare, carica le percentuali globali, filtro all'apertura, modifica comunque gli obiettivi protetti.
+- **Tutto regolabile nel dettaglio:** 20 impostazioni nella nuova scheda *Editor di statistiche e obiettivi* (interruttori di tutti i giorni più *Avanzate*), tutte salvate in `config.json`. Niente è imposto: i valori predefiniti sono solo indicati come consigliati.
+
 ## [3.7.8] – 2026-12-21
 
 ### Aggiunto – Provare una nuova versione prima del rilascio

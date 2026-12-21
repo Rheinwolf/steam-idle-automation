@@ -42,3 +42,9 @@ Con clave API ves *desbloqueados / total* de cada juego al instante, y los juego
 **La comprobación del perfil de Steam vuelve a cubrir todo el catálogo (números primero, 429 frena)** (3.7.1): los juegos marcados con *Logros de Steam* en la tienda se comprueban aunque aún falte su número exacto, y la comprobación incluye todo el catálogo en cuanto llegan los números, sin esperar a los detalles de la tienda.
 
 **Potencial de logros** (3.6.3): la pestaña Logros muestra también cuántos logros tendrías con todos los free packages canjeados y cada logro desbloqueado (*Potencial …*: tus logros, los free packages que aún no tienes, sus logros, el total, lo que queda pendiente y los free packages con más logros). Las aplicaciones que ya tienes cuentan una sola vez.
+
+## Editor de estadísticas y logros (3.8.0)
+
+Clic derecho en un juego → *Editar estadísticas (cambiar valores) …* abre todas las estadísticas del juego: nombre, valor actual, valor predeterminado y los límites que fija el juego. Toca una fila, escribe un valor nuevo (`1 000`, `1,5` y `1.5` funcionan) y pulsa *Guardar*. Antes de enviar nada a Steam, el programa comprueba las reglas del juego: por debajo del mínimo, por encima del máximo o menor que antes en una estadística que solo puede subir queda bloqueado; un salto mayor del que el juego permite o un cambio muy grande muestra un aviso. 🔒 marca las estadísticas protegidas (solo el servidor del juego puede cambiarlas), ⌀ los promedios (solo lectura).
+
+Antes de cada guardado, los valores antiguos van a `stats_backups/<AppID>/` en la carpeta de datos; *Copia de seguridad …* los recupera. *Restablecer todo …* (actívalo antes en los ajustes) restablece cada estadística y, si se quiere, cada logro: Steam no puede deshacerlo. Todas las opciones están en *Ajustes → Editor de estadísticas y logros*; consulta la [referencia de ajustes](es-Settings-Reference).

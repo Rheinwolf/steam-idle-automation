@@ -4,6 +4,11 @@
 
 Les deux programmes partagent un même numéro de version et sont publiés ensemble. Une version absente ici ne contient aucune modification de ce programme.
 
+## [3.8.0] – 2026-12-21
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+- **Tests :** +18 (`tests/test_stats_editor.py`)
+
 ## [3.7.8] – 2026-12-21
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).

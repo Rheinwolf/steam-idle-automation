@@ -109,3 +109,22 @@
 | `debug_log_level` | `important` | `off` / `important` / `all` |
 | `log_rotate_mb` | 10 | このサイズでログを分割、0 = しない |
 | `log_keep_files` | 3 | 残す古い分割数、0 = すべて |
+
+## 統計と実績のエディター (3.8.0)
+| キー | 初期値 | 意味 |
+|---|---|---|
+| `stats_editor_enabled` | `true` | 統計エディターを表示する（右クリック → *統計を編集*） |
+| `stats_confirm` | `always` | 保存前に確認: `always` / `warnings` / `never` |
+| `stats_respect_limits` | `true` | ゲームの最小/最大を守る |
+| `stats_respect_increment_only` | `true` | 「増加のみ」を守る（`false` = 警告のみ） |
+| `stats_respect_max_change` | `true` | ゲームが 1 回の保存で許すより大きな変化を警告 |
+| `stats_edit_protected` | `false` | 保護された統計も変更する |
+| `stats_show_protected` / `stats_show_avgrate` | `true` / `true` | 保護された統計 / 平均値を表示 |
+| `stats_warn_percent` / `stats_warn_absolute` | 1000 / 1000000 | この割合 / この量以上の変更で警告、0 = しない |
+| `stats_backup` / `stats_backup_keep` | `true` / 20 | 保存前にバックアップ / ゲームごとに残す数、0 = すべて |
+| `stats_reset_enabled` / `stats_reset_achievements_too` | `false` / `false` | *すべてリセット* を表示 / 実績もリセット |
+| `stats_save_wait_seconds` | 5 | Steam が保存するまで待つ秒数 |
+| `stats_float_decimals` | 2 | 表示する小数点以下の桁数 |
+| `achv_confirm` / `achv_fetch_percent` | `true` / `true` | 解除・ロック前に確認 / 全体の取得率を読み込む |
+| `achv_default_filter` | `all` | 開いたときのフィルター: `all` / `unlocked` / `locked` |
+| `achv_allow_protected` | `false` | 保護された実績も変更する |

@@ -109,3 +109,22 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `debug_log_level` | `important` | `off` / `important` / `all` |
 | `log_rotate_mb` | 10 | Log ab dieser Größe teilen, 0 = nie |
 | `log_keep_files` | 3 | alte Teile behalten, 0 = alle |
+
+## Statistik- & Achievement-Editor (3.8.0)
+| Schlüssel | Standard | Bedeutung |
+|---|---|---|
+| `stats_editor_enabled` | `true` | Statistik-Editor anbieten (Rechtsklick → *Statistiken bearbeiten*) |
+| `stats_confirm` | `always` | vor dem Speichern nachfragen: `always` / `warnings` / `never` |
+| `stats_respect_limits` | `true` | Min./Max. des Spiels einhalten |
+| `stats_respect_increment_only` | `true` | „darf nur steigen“ einhalten (`false` = nur warnen) |
+| `stats_respect_max_change` | `true` | vor größeren Sprüngen warnen, als das Spiel pro Speichern erlaubt |
+| `stats_edit_protected` | `false` | geschützte Statistiken trotzdem ändern |
+| `stats_show_protected` / `stats_show_avgrate` | `true` / `true` | geschützte Statistiken / Durchschnittswerte anzeigen |
+| `stats_warn_percent` / `stats_warn_absolute` | 1000 / 1000000 | warnen ab einer Änderung um so viel Prozent / um diesen Betrag, 0 = nie |
+| `stats_backup` / `stats_backup_keep` | `true` / 20 | vor dem Speichern sichern / Sicherungen je Spiel, 0 = alle |
+| `stats_reset_enabled` / `stats_reset_achievements_too` | `false` / `false` | *Alles zurücksetzen* zeigen / auch Achievements zurücksetzen |
+| `stats_save_wait_seconds` | 5 | Sekunden warten, bis Steam gespeichert hat |
+| `stats_float_decimals` | 2 | angezeigte Nachkommastellen |
+| `achv_confirm` / `achv_fetch_percent` | `true` / `true` | vor Freischalten/Sperren nachfragen / globale Prozente laden |
+| `achv_default_filter` | `all` | Filter beim Öffnen: `all` / `unlocked` / `locked` |
+| `achv_allow_protected` | `false` | geschützte Achievements trotzdem ändern |

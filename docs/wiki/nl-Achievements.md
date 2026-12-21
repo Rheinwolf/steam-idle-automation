@@ -42,3 +42,9 @@ Met een API-key zie je *ontgrendeld / totaal* voor elke game direct, en games op
 **Steam-profielcontrole omvat weer de hele catalogus (aantallen eerst, 429 remt af)** (3.7.1): games met *Steam-prestaties* in de winkel worden ook gecontroleerd zolang hun precieze aantal nog ontbreekt, en de controle neemt de hele catalogus op zodra de aantallen er zijn, zonder op de winkeldetails te wachten.
 
 **Prestatiepotentieel** (3.6.3): het tabblad Prestaties toont nu ook hoeveel prestaties je zou hebben als elk free package ingewisseld en elke prestatie ontgrendeld is (*Potentieel …*: jouw prestaties, de free packages die je nog niet hebt, hun prestaties, het totaal, wat nog openstaat en de free packages met de meeste prestaties). Apps die je al hebt tellen één keer.
+
+## Statistieken- & prestatie-editor (3.8.0)
+
+Rechtsklik op een game → *Statistieken bewerken (waarden wijzigen) …* opent alle statistieken van de game: naam, huidige waarde, standaardwaarde en de grenzen die de game stelt. Tik op een rij, typ een nieuwe waarde (`1 000`, `1,5` en `1.5` werken) en druk op *Opslaan*. Voordat er iets naar Steam gaat, controleert het programma de regels van de game: onder het minimum, boven het maximum of lager dan voorheen bij een statistiek die alleen mag stijgen wordt geblokkeerd; een grotere sprong dan de game per opslag toestaat of een zeer grote wijziging geeft een waarschuwing. 🔒 markeert beschermde statistieken (alleen de server van de game mag ze wijzigen), ⌀ gemiddelden (alleen-lezen).
+
+Voor elke opslag gaan de oude waarden naar `stats_backups/<AppID>/` in de gegevensmap; *Back-up …* zet ze terug. *Alles resetten …* (eerst inschakelen in de instellingen) zet elke statistiek terug, desgewenst ook elke prestatie – Steam kan dat niet ongedaan maken. Alle opties staan onder *Instellingen → Statistieken- & prestatie-editor*; zie de [instellingenreferentie](nl-Settings-Reference).
