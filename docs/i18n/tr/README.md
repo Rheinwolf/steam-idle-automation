@@ -248,6 +248,7 @@ Program **MCP** (Model Context Protocol) konuşur; Claude, ChatGPT/Codex, Gemini
 | 1.4.2 | Liquid Glass'lı yerel iPhone uygulaması (iOS 26), yeni simgeler, 26 tasarım seçeneği | ✅ |
 | 1.4.3 | 17 dilde Flutter arayüzü, sistem dilini izler | ✅ |
 | 1.4.4 | Düzeltme: Python penceresi "Güncellemeleri denetle"de donuyordu | ✅ |
+| 1.4.5 | Düzeltme: Free Packages artık çıkmamış ("Çok yakında") oyunları listelemiyor | ✅ |
 
 ## Topluluk
 

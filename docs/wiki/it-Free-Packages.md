@@ -84,3 +84,5 @@ Controlla ogni N ore se ci sono nuovi omaggi (`free_watch_hours`, 0 = disattivat
 ## Pulire le licenze gratuite (0.7.0)
 
 Elenca le licenze gratuite del tuo account con tipo (gioco, demo, DLC, software) e obiettivi. Rimuovi quelle che non vuoi (es. tutte le demo). **I giochi con obiettivi sono protetti** per impostazione predefinita.
+
+**Perché Free Packages mostrava all'improvviso ~29.000 voci invece di ~24.700?** Fino alla 1.4.4 il catalogo completo di Steam aggiungeva circa 4.600 giochi annunciati ma non usciti (*Prossimamente*) che Steam definisce gratuiti. Nessuna demo. Dalla 1.4.5 restano nella cache e compaiono solo all'uscita.

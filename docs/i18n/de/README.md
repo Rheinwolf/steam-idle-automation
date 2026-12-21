@@ -253,6 +253,7 @@ Das Programm spricht **MCP** (Model Context Protocol), den offenen Standard, den
 | 1.4.2 | Native iPhone-App mit Liquid Glass (iOS 26), neue App-Symbole, 26 Design-Optionen | ✅ |
 | 1.4.3 | Flutter-Oberfläche in 17 Sprachen, folgt der Systemsprache | ✅ |
 | 1.4.4 | Fix: Python-Fenster fror bei „Update suchen“ ein | ✅ |
+| 1.4.5 | Fix: Free Packages zeigt keine unveröffentlichten („Demnächst“) Spiele mehr | ✅ |
 
 ## Community
 
