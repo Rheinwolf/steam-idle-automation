@@ -17,6 +17,14 @@ Steam Idle Automation składa się z dwóch niezależnych programów, każdy z w
 - **Nic nie ginie:** oba ustawienia Steam są zapisywane w kopii przed każdą zmianą i przywracane w razie błędu, zmiana przerwana awarią zostanie dokończona przy następnym uruchomieniu, a potem program sprawdza, kto naprawdę jest zalogowany.
 - **Po zmianie** domyślnie nic się nie uruchamia; na życzenie to, co działało wcześniej, albo to, co ostatnio działało na tym koncie. W *Zaawansowane*: czasy oczekiwania, liczba kopii, tryb offline, uruchamianie Steam zminimalizowanego, nazwy logowania (`account_*` w `config.json`).
 
+## [4.0.0] – 2026-12-21
+
+### Nowość – Zapisy gry zwykłym językiem, menu kodów i mody
+- **Pieniądze zamiast krzaczków:** pieniądze, doświadczenie, ciastka czy orby są zwykłymi wartościami z szybkimi przyciskami (+1 000 000, ×10, Maks.) i gotowymi kodami, np. „napraw wszystko” albo „wszystkie umiejętności”. Pierwsze gry: Euro Truck Simulator 2, American Truck Simulator, Cookie Clicker, Geometry Dash, Buckshot Roulette, Farming Simulator 17.
+- **🎮 Kody i czytelne zapisy:** ten nowy przycisk na karcie zapisów pokazuje też kody, polecenia konsoli i opcje uruchamiania samych gier (GTA IV, Skyrim, Fallout 4, Half-Life 2 …, razem 20 gier) i wstawia ukończony zapis (Tomb Raider 2013, Just Cause 2).
+- **Mody z ich własnego repozytorium GitHub:** instalowane, aktualizowane i usuwane jednym kliknięciem, jako pierwszy Buckshot Mod Menu. Instalator rusza tylko wtedy, gdy jego suma kontrolna zgadza się z podaną przez GitHub.
+- **Tylko offline:** gry sieciowe i gry z anti-cheatem pozostają zablokowane. Każdy zapis jest kopiowany przed zmianą i ponownie czytany po niej. Wartości z gier o ciężarówkach sprawdzono na prawdziwych zapisach, ale jeszcze nie w uruchomionej grze. Opcje: `cheats_*` w `config.json`, także własne opisy gier.
+
 ## [3.9.9] – 2026-12-21
 
 ### Nowość – Asystenci AI w obu programach, z prawdziwą wtyczką Claude
@@ -25,7 +33,6 @@ Steam Idle Automation składa się z dwóch niezależnych programów, każdy z w
 - **Prawdziwa wtyczka:** rozszerzenie dla aplikacji Claude (`.mcpb`, jedno kliknięcie) i wtyczka dla Claude Code (marketplace `Rheinwolf/steam-idle-automation`). Nigdy nie trzyma programu otwartego, więc nie przeszkadza już w aktualizacjach. Najnowszy plik jest dołączony do każdego wydania, z własnym linkiem.
 - **Więcej opcji** w sekcji *Zaawansowane*: z jakich narzędzi może korzystać AI, wpisy na odpowiedź, błędne klucze do blokady, czas blokady, przycisk testu. Najnowsza wersja MCP (2026-07-28) działa obok starszych.
 - **Wiersz stanu, `/sia-reload`, odporność na aktualizacje:** Claude Code pokazuje *Steam Idle Automation wczytany i działa* z małym przeglądem (17 języków, opcje przez `/sia-bar`). `/sia-reload` odzywa się do programu, a Claude na żywo, w Twoim języku, komentuje, co działa. Wtyczka i rozszerzenie przetrwają aktualizację, same łączą się ponownie i objaśniają program Claude'owi, który go nie zna.
-- **Czytelniejsza strona wydania:** obok każdej platformy tabela pobierania ma pole dla Setupu i pole dla wersji Portable, z linkami i krótkim opisem. Każdy program i aplikacja na telefon znów mają własną sekcję; jeśli nie ma tam nic nowego, mówi o tym jedno zdanie.
 
 ## [3.9.7] – 2026-12-21
 
@@ -55,7 +62,6 @@ Steam Idle Automation składa się z dwóch niezależnych programów, każdy z w
 - **Playtesty są osobnym rodzajem:** domyślnie wyłączonym. Do otwartych playtestów program dołącza od razu, o dostęp do zamkniętych prosi tylko za twoją zgodą. Nie wliczają się do limitu aktywacji Steam.
 - **Odbieranie pauzuje, gdy grasz:** gdy działa gra, której program nie uruchomił, odbieranie czeka i rusza dalej po jej zamknięciu, w razie potrzeby dopiero po kilku dodatkowych minutach. Domyślnie włączone.
 - **Po aktualizacji:** katalog jednorazowo pyta Steam o języki wszystkich tytułów (około 25 minut w tle). Wszystkie opcje są w `config.json` (`free_*`).
-- **Przejrzystsza strona wydania:** każda platforma ma jeden wiersz z polem Setup i polem Portable. Nowość: jeden plik `…-Portable.zip` na platformę z oboma programami. Pliki dla Maca i iPhone'a pojawiają się po wydaniu.
 
 ## [3.9.3] – 2026-12-21
 

@@ -44,6 +44,7 @@ ICON_PNG = ROOT / "assets" / "icon.png"
 REMOTE_WEB = ROOT / "src" / "steam_idle" / "remote_web" / "index.html"
 ICON_ICNS = ROOT / "assets" / "icon.icns"
 WIKI = ROOT / "docs" / "wiki"
+GAME_CHEATS = ROOT / "src" / "steam_idle" / "game_cheats.json"
 ISS = ROOT / "packaging" / "installer.iss"
 MACOS_BUNDLE_ID = "io.github.rheinwolf.steam-idle-automation"
 
@@ -121,6 +122,8 @@ def _pyinstaller_common(version: str, *, windowed: bool = True) -> list[str]:
         cmd += ["--add-data", f"{ICON_PNG}{os.pathsep}assets"]
     # Phone remote control page (served by steam_idle.remote_server)
     cmd += ["--add-data", f"{REMOTE_WEB}{os.pathsep}steam_idle/remote_web"]
+    # Savegame values, cheats and mods per game (read by steam_idle.game_cheats)
+    cmd += ["--add-data", f"{GAME_CHEATS}{os.pathsep}steam_idle"]
     # The manual (wiki, 17 languages): AI assistants read it through MCP (get_help, sia://help/…)
     cmd += ["--add-data", f"{WIKI}{os.pathsep}docs/wiki"]
     cmd += ["--hidden-import", "steam_idle.mcp_stdio"]
@@ -272,6 +275,47 @@ def build_portable(version: str) -> Path:
     ]
     subprocess.run(cmd, cwd=ROOT, check=True)
     return DIST / f"{name}.exe"
+
+
+# Qt preview (PySide6 + QFluentWidgets): own portable EXE, not part of the release yet.
+QT_PREVIEW_ENTRY = ROOT / "packaging" / "qt_preview_entry.py"
+# Qt parts that draw through the GPU (would wake MSI Afterburner) or are not used at all
+QT_EXCLUDES = [
+    "PySide6.QtQuick", "PySide6.QtQml", "PySide6.QtQuickWidgets", "PySide6.QtQuickControls2",
+    "PySide6.QtOpenGL", "PySide6.QtOpenGLWidgets", "PySide6.QtWebEngineCore", "PySide6.QtWebEngineWidgets",
+    "PySide6.QtWebEngineQuick", "PySide6.Qt3DCore", "PySide6.QtCharts", "PySide6.QtGraphs",
+    "PySide6.QtMultimedia", "PySide6.QtPdf", "PySide6.QtDataVisualization", "PySide6.QtBluetooth",
+]
+
+
+def build_qt_preview(version: str) -> Path:
+    name = f"SteamIdleAutomation-v{version}-Python-Qt-Preview{windows_tag()}-Portable"
+    cmd = [
+        *_pyinstaller_common(version, windowed=True),
+        *_version_file_args(version, name, f"{PRODUCT} (Qt preview)"),
+        "--collect-data", "qfluentwidgets",
+        "--collect-submodules", "steam_idle",
+        "--hidden-import", "steam_idle.qt_ui.main",
+        "--onefile",
+        "--name", name,
+        "--workpath", str(BUILD / "qt_preview"),
+        "--specpath", str(BUILD / "spec"),
+        "--distpath", str(DIST),
+    ]
+    for mod in QT_EXCLUDES:
+        cmd += ["--exclude-module", mod]
+    cmd.append(str(QT_PREVIEW_ENTRY))
+    subprocess.run(cmd, cwd=ROOT, check=True)
+    return DIST / (name + (".exe" if sys.platform == "win32" else ""))
+
+
+def smoke_test_qt_preview(path: Path) -> None:
+    """Open the preview window for a few seconds; fails when a GPU rendering DLL got loaded."""
+    proc = subprocess.run([str(path), "--qt-smoke-test"], capture_output=True, text=True, timeout=180)
+    out = (proc.stdout or "") + (proc.stderr or "")
+    print(out.strip())
+    if proc.returncode != 0 or "QT-SMOKE gpu=none" not in out:
+        raise SystemExit(f"Qt preview smoke test failed (exit {proc.returncode})")
 
 
 # v3.9.8: the command line next to the program. The .exe is a window program; inside a
@@ -789,6 +833,8 @@ def main() -> int:
     parser.add_argument("--portable", action="store_true", help="Windows: portable .exe / macOS: .zip / Linux: .AppImage + .tar.gz")
     parser.add_argument("--installer", action="store_true", help="Windows: setup.exe / macOS: .dmg / Linux: .deb")
     parser.add_argument("--smoke-test", action="store_true", help="Smoke-test built executables after building")
+    parser.add_argument("--qt-preview", action="store_true",
+                        help="Build only the portable Qt preview (PySide6 + QFluentWidgets must be installed)")
     parser.add_argument("--version-file", nargs=2, metavar=("EXE_NAME", "DESCRIPTION"),
                         help="Only write build/version/<EXE_NAME>.txt (Windows version info for "
                              "PyInstaller --version-file), print its path and exit")
@@ -816,6 +862,12 @@ def main() -> int:
     ensure_icons()
     version = read_version()
     DIST.mkdir(parents=True, exist_ok=True)
+    if args.qt_preview:
+        exe = build_qt_preview(version)
+        if args.smoke_test:
+            smoke_test_qt_preview(exe)
+        print(f"\nBuilt: {exe}  ({exe.stat().st_size / (1024 * 1024):.1f} MB)")
+        return 0
     if args.x64_worker_only:
         helper = build_x64_worker(version)
         if args.smoke_test:

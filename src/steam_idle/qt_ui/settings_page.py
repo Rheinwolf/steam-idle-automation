@@ -1,0 +1,487 @@
+"""Settings: groups on the left, their options on the right, a search over everything.
+
+The options themselves are listed in :mod:`settings_fields`; blocks that need their own code
+(QR code, schedule rules, cache table …) live in :mod:`settings_parts`. Every change is saved
+at once, there is no "Save" button any more.
+"""
+from __future__ import annotations
+
+import contextlib
+import io
+from typing import Any, Callable, Optional
+
+from PySide6.QtCore import QSize, Qt, QTimer
+from PySide6.QtGui import QIcon
+from PySide6.QtWidgets import (QFrame, QHBoxLayout, QListWidgetItem, QSizePolicy, QStackedWidget, QVBoxLayout,
+                               QWidget)
+
+with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an advert on import
+    from qfluentwidgets import (BodyLabel, CaptionLabel, CheckBox, ComboBox, FluentIcon as FIF, LineEdit, ListWidget,
+                                PasswordLineEdit, ScrollArea, SearchLineEdit, SimpleCardWidget, StrongBodyLabel,
+                                SwitchButton, TitleLabel, TransparentPushButton, TransparentToolButton, qconfig)
+
+from ..i18n import Translator
+from . import settings_fields as sf, settings_parts
+from .common import DecimalBox, IntBox, apply_scrolling, ask, mnemonic_safe, plain, tell
+from .part_base import Part
+
+
+def muted(text: str, parent) -> CaptionLabel:
+    label = CaptionLabel(text, parent)
+    label.setWordWrap(True)
+    label.setTextColor("#606060", "#a5a5a5")
+    return label
+
+
+class Row(QWidget):
+    """One option: name and explanation on the left, its control on the right."""
+
+    def __init__(self, page: "SettingsPage", f: sf.Field, parent=None) -> None:
+        super().__init__(parent)
+        self.page, self.field = page, f
+        t = page.t
+        lay = QHBoxLayout(self)
+        lay.setContentsMargins(18, 10, 14, 10)
+        lay.setSpacing(12)
+        words = QVBoxLayout()
+        words.setSpacing(1)
+        self.name = plain(t(f.text)).rstrip(":")
+        self.name = self.name[:1].upper() + self.name[1:]
+        self.title = BodyLabel(self.name, self)
+        self.title.setWordWrap(True)
+        words.addWidget(self.title)
+        if f.hint:
+            words.addWidget(muted(plain(t(f.hint)), self))
+        lay.addLayout(words, 1)
+        self.back = TransparentToolButton(FIF.RETURN, self)
+        self.back.setFixedSize(28, 28)
+        self.back.setIconSize(QSize(12, 12))
+        keep = self.back.sizePolicy()
+        keep.setRetainSizeWhenHidden(True)
+        self.back.setSizePolicy(keep)
+        hint = t("qt_set_back", value=plain(sf.value_text(t, f, f.default)))
+        self.back.setToolTip(hint)
+        self.back.setAccessibleName(hint)
+        self.back.clicked.connect(lambda: self.commit(f.default))
+        lay.addWidget(self.back, 0, Qt.AlignmentFlag.AlignVCenter)
+        self.control = getattr(self, "_make_" + f.kind)()
+        self.control.setAccessibleName(self.name)
+        lay.addWidget(self.control, 0, Qt.AlignmentFlag.AlignVCenter)
+        self.sync()
+
+    # -- one maker per kind; each sets self._show = "value -> control" ---------------------
+    def _make_switch(self) -> QWidget:
+        sw = SwitchButton(self)
+        sw.setOnText(self.page.t("qt_on"))
+        sw.setOffText(self.page.t("qt_off"))
+        self._show: Callable[[Any], None] = lambda v: sw.setChecked(bool(v))
+        sw.checkedChanged.connect(lambda v: self.commit(bool(v)))
+        return sw
+
+    def _make_number(self) -> QWidget:
+        f = self.field
+        box: Any = DecimalBox(self, f.digits, trim=f.digits < 2) if f.digits else IntBox(self)
+        cast = float if f.digits else int
+        box.setRange(cast(f.low), cast(f.high))
+        box.setSingleStep(cast(f.step))
+        box.setFixedWidth(170)
+        self._show = lambda v: box.setValue(cast(v))
+        box.valueChanged.connect(lambda v: self.commit(cast(v)))
+        return box
+
+    def _make_choice(self) -> QWidget:
+        box = ComboBox(self)
+        values = [v for v, _k in self.field.choices]
+        box.addItems([plain(sf.choice_text(self.page.t, k)) for _v, k in self.field.choices])
+        box.setMaximumWidth(330)
+        box.setMinimumWidth(170)
+        self._show = lambda v: box.setCurrentIndex(values.index(v) if v in values else 0)
+        box.currentIndexChanged.connect(lambda i: self.commit(values[i]) if i >= 0 else None)
+        return box
+
+    def _line(self, edit: LineEdit) -> LineEdit:
+        edit.setFixedWidth(280)
+
+        def show(v: Any) -> None:
+            edit.setText(", ".join(map(str, v)) if isinstance(v, (list, tuple)) else str(v or ""))
+            edit.setError(False)
+
+        def finished() -> None:
+            f, text = self.field, edit.text().strip()
+            bad = f.check is not None and not f.check(text)
+            edit.setError(bad)
+            if bad:
+                self.page.complain(self.name)
+            else:
+                self.commit(f.clean(text) if f.clean else text)
+
+        self._show = show
+        edit.editingFinished.connect(finished)
+        return edit
+
+    def _make_text(self) -> QWidget:
+        return self._line(LineEdit(self))
+
+    _make_ids = _make_words = _make_text
+
+    def _make_secret(self) -> QWidget:
+        return self._line(PasswordLineEdit(self))
+
+    def _make_multi(self) -> QWidget:
+        frame = QWidget(self)
+        lay = QVBoxLayout(frame)
+        lay.setContentsMargins(0, 0, 0, 0)
+        boxes = {}
+        for value, key in self.field.choices:
+            boxes[value] = CheckBox(plain(self.page.t(key)), frame)
+            lay.addWidget(boxes[value])
+            boxes[value].stateChanged.connect(
+                lambda _s: self.commit([v for v, b in boxes.items() if b.isChecked()]))
+
+        def show(chosen: Any) -> None:
+            for value, box in boxes.items():
+                box.blockSignals(True)
+                box.setChecked(value in chosen)
+                box.blockSignals(False)
+
+        self._show = show
+        return frame
+
+    # -- values ----------------------------------------------------------------------------
+    def commit(self, value: Any) -> None:
+        if value != getattr(self.page.win.settings, self.field.key):
+            self.page.change(self.field.key, value)
+
+    def sync(self) -> None:
+        """Show what the settings say; also used when a value was changed elsewhere."""
+        s, f = self.page.win.settings, self.field
+        value = getattr(s, f.key)
+        editing = isinstance(self.control, LineEdit) and self.control.hasFocus()
+        if not editing:
+            self.control.blockSignals(True)
+            self._show(value)
+            self.control.blockSignals(False)
+        self.back.setVisible(f.kind in (sf.SWITCH, sf.NUMBER, sf.CHOICE, sf.MULTI) and value != f.default)
+        usable = f.needs is None or f.needs(s)
+        for w in (self.title, self.control, self.back):
+            w.setEnabled(usable)
+
+
+class NoteLabel(CaptionLabel):
+    def __init__(self, page: "SettingsPage", note: sf.Note, parent=None) -> None:
+        super().__init__(parent)
+        self.page, self.note = page, note
+        self.setWordWrap(True)
+        self.setContentsMargins(18, 4, 18, 10)
+        self.sync()
+
+    def sync(self) -> None:
+        s = self.page.win.settings
+        warn = self.note.warn is not None and self.note.warn(s)
+        self.setTextColor("#b3261e" if warn else "#0b6a3c", "#ff9c94" if warn else "#7fd8a6")
+        self.setText(self.note.text(self.page.t, s))
+
+
+class Line(QFrame):
+    def __init__(self, parent=None) -> None:
+        super().__init__(parent)
+        self.setFixedHeight(1)
+        self.setStyleSheet("background:rgba(128,128,128,45);border:none")
+
+
+class Card(SimpleCardWidget):
+    """The options of one section, with thin lines between them."""
+
+    def __init__(self, page: "SettingsPage", items, parent=None) -> None:
+        super().__init__(parent)
+        self.entries: list[tuple[QWidget, Optional[QWidget], Any]] = []
+        lay = QVBoxLayout(self)
+        lay.setContentsMargins(0, 2, 0, 2)
+        lay.setSpacing(0)
+        for item in items:
+            line = None
+            if self.entries and not isinstance(item, sf.Note):
+                line = Line(self)
+                lay.addWidget(line)
+            if isinstance(item, sf.Field):
+                w: QWidget = Row(page, item, self)
+            elif isinstance(item, sf.Note):
+                w = NoteLabel(page, item, self)
+            else:
+                w = settings_parts.PARTS[item.name](page, self)
+            lay.addWidget(w)
+            self.entries.append((w, line, item))
+        self.page = page
+        self.sync()
+
+    def sync(self) -> None:
+        s, first = self.page.win.settings, True
+        for w, line, item in self.entries:
+            w.sync()
+            shown = getattr(item, "when", None) is None or item.when(s)
+            if isinstance(w, NoteLabel):
+                shown = bool(w.text())
+            elif isinstance(w, Part):
+                shown = w.shown()
+            w.setVisible(shown)
+            if line is not None:
+                line.setVisible(shown and not first)
+            first = first and not shown
+
+
+class GroupPage(ScrollArea):
+    """All options of one group; the rare ones are folded under "Advanced"."""
+
+    def __init__(self, page: "SettingsPage", title: str, blocks, parent=None) -> None:
+        """``blocks`` = list of (heading, hint, items, advanced, on_click for the heading)."""
+        super().__init__(parent)
+        self.page = page
+        t = page.t
+        self.setWidgetResizable(True)
+        self.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        self.setStyleSheet("QScrollArea{border:none;background:transparent}")
+        body = QWidget(self)
+        body.setObjectName("settingsBody")
+        body.setStyleSheet("#settingsBody{background:transparent}")
+        self.setWidget(body)
+        lay = QVBoxLayout(body)
+        lay.setContentsMargins(4, 0, 22, 20)
+        lay.setSpacing(8)
+        self.cards: list[Card] = []
+        if title:
+            head = StrongBodyLabel(title, body)
+            head.setWordWrap(True)
+            lay.addWidget(head)
+        self.more: Optional[TransparentPushButton] = None
+        self.fold: Optional[QWidget] = None
+        target, last = lay, ""
+        for heading, hint, items, advanced, jump in blocks:
+            if advanced and self.fold is None:
+                self.more = TransparentPushButton(FIF.CHEVRON_RIGHT, plain(t("pace_advanced")), body)
+                self.more.setSizePolicy(QSizePolicy.Policy.Maximum, QSizePolicy.Policy.Fixed)
+                self.more.clicked.connect(lambda: self.set_open(not self.is_open()))
+                lay.addWidget(self.more)
+                self.fold = QWidget(body)
+                target = QVBoxLayout(self.fold)
+                target.setContentsMargins(0, 0, 0, 0)
+                target.setSpacing(8)
+                lay.addWidget(self.fold)
+                self.fold.hide()
+                last = ""
+            home = self.fold if advanced and self.fold is not None else body
+            if heading and heading != last:
+                if jump is not None:
+                    link = TransparentPushButton(FIF.CHEVRON_RIGHT, mnemonic_safe(heading), home)
+                    link.setSizePolicy(QSizePolicy.Policy.Maximum, QSizePolicy.Policy.Fixed)
+                    link.clicked.connect(jump)
+                    target.addWidget(link)
+                else:
+                    label = StrongBodyLabel(heading, home)
+                    label.setWordWrap(True)
+                    label.setContentsMargins(0, 8, 0, 0)
+                    target.addWidget(label)
+            last = heading
+            if hint:
+                target.addWidget(muted(hint, home))
+            card = Card(page, items, home)
+            target.addWidget(card)
+            self.cards.append(card)
+        lay.addStretch(1)
+        apply_scrolling(page.win.settings, self.scrollDelagate, self)
+
+    def is_open(self) -> bool:
+        return self.fold is not None and not self.fold.isHidden()
+
+    def set_open(self, on: bool) -> None:
+        if self.fold is not None and self.more is not None:
+            self.fold.setVisible(on)
+            self.more.setIcon(FIF.CHEVRON_DOWN_MED if on else FIF.CHEVRON_RIGHT)
+
+    def sync(self) -> None:
+        for card in self.cards:
+            card.sync()
+
+    def rows(self) -> dict[str, Row]:
+        return {w.field.key: w for c in self.cards for w, _l, _i in c.entries if isinstance(w, Row)}
+
+    def parts(self) -> dict[str, Part]:
+        return {i.name: w for c in self.cards for w, _l, i in c.entries if isinstance(w, Part)}
+
+
+class SettingsPage(QWidget):
+    LOOK = "look"
+
+    def __init__(self, win, look: ScrollArea) -> None:
+        super().__init__(win)
+        self.setObjectName("settings")
+        self.win, self.t = win, win.t
+        t = self.t
+        outer = QVBoxLayout(self)
+        outer.setContentsMargins(24, 16, 8, 0)
+        outer.setSpacing(10)
+        top = QHBoxLayout()
+        top.addWidget(TitleLabel(plain(t("tab_settings")), self))
+        top.addStretch(1)
+        self.search = SearchLineEdit(self)
+        self.search.setPlaceholderText(t("qt_set_search"))
+        self.search.setFixedWidth(300)
+        top.addWidget(self.search)
+        top.addSpacing(14)
+        outer.addLayout(top)
+        body = QHBoxLayout()
+        body.setSpacing(14)
+        outer.addLayout(body, 1)
+        self.menu = ListWidget(self)
+        self.menu.setFixedWidth(224)
+        self.menu.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        self.menu.setTextElideMode(Qt.TextElideMode.ElideRight)
+        body.addWidget(self.menu)
+        self.stack = QStackedWidget(self)
+        body.addWidget(self.stack, 1)
+        self.look = look
+        self.stack.addWidget(look)
+        self.pages: dict[str, GroupPage] = {}
+        self.results: Optional[GroupPage] = None
+        self.keys: list[str] = []
+        for group in sf.GROUPS:
+            self._entry(group.key, sf.short_title(plain(t(group.title))), getattr(FIF, group.icon))
+            if group.key == "library":
+                self._entry(self.LOOK, t("qt_settings_title"), FIF.PALETTE)
+        self._paint_icons()
+        qconfig.themeChanged.connect(self._paint_icons)
+        self.current = ""
+        self.menu.currentRowChanged.connect(lambda i: self.open(self.keys[i]) if i >= 0 else None)
+        self._wait = QTimer(self, singleShot=True, interval=200)
+        self._wait.timeout.connect(self._show_results)
+        self.search.textChanged.connect(lambda _x: self._wait.start())
+        self.search.clearSignal.connect(self._show_results)
+        self._tick = QTimer(self, interval=1000)
+        self._tick.timeout.connect(self._refresh_parts)
+
+    def _entry(self, key: str, text: str, icon) -> None:
+        item = QListWidgetItem(text)
+        item.setData(Qt.ItemDataRole.UserRole, icon)
+        item.setToolTip(text)
+        item.setSizeHint(QSize(0, 38))
+        self.menu.addItem(item)
+        self.keys.append(key)
+
+    def _paint_icons(self, *_a) -> None:
+        """List icons do not follow the theme by themselves, and Qt would tint the selected one."""
+        for i in range(self.menu.count()):
+            item = self.menu.item(i)
+            pix = item.data(Qt.ItemDataRole.UserRole).icon().pixmap(QSize(18, 18), self.devicePixelRatioF())
+            icon = QIcon(pix)
+            icon.addPixmap(pix, QIcon.Mode.Selected)
+            item.setIcon(icon)
+
+    # -- pages -----------------------------------------------------------------------------
+    def showEvent(self, e) -> None:  # noqa: N802
+        super().showEvent(e)
+        if not self.current:
+            self.menu.setCurrentRow(0)
+        self.sync()
+        self._tick.start()
+
+    def hideEvent(self, e) -> None:  # noqa: N802
+        super().hideEvent(e)
+        self._tick.stop()
+
+    def open(self, key: str) -> None:
+        """Show one group; it is built the first time it is needed."""
+        self.current = key
+        if self.search.text():
+            self.search.blockSignals(True)
+            self.search.clear()
+            self.search.blockSignals(False)
+        if self.menu.currentRow() != self.keys.index(key):
+            self.menu.blockSignals(True)
+            self.menu.setCurrentRow(self.keys.index(key))
+            self.menu.blockSignals(False)
+        if key == self.LOOK:
+            self.stack.setCurrentWidget(self.look)
+            return
+        self.stack.setCurrentWidget(self.group_page(key))
+        self.pages[key].sync()
+
+    def group_page(self, key: str) -> GroupPage:
+        if key not in self.pages:
+            t, group = self.t, next(g for g in sf.GROUPS if g.key == key)
+            title = plain(t(group.title))
+            blocks = [(plain(t(s.title)).rstrip(":") if s.title else "", plain(t(s.hint)) if s.hint else "", s.items,
+                       s.advanced, None) for s in group.sections]
+            page = self.pages[key] = GroupPage(self, title, blocks, self.stack)
+            self.stack.addWidget(page)
+        return self.pages[key]
+
+    def _show_results(self) -> None:
+        words = self.search.text().lower().split()
+        if self.results is not None:
+            self.stack.removeWidget(self.results)
+            self.results.deleteLater()
+            self.results = None
+        if not words:
+            self.open(self.current or self.keys[0])
+            return
+        t, blocks = self.t, []
+        for group in sf.GROUPS:
+            name = plain(t(group.title))
+            hits = [i for _s, i in group.items()
+                    if isinstance(i, sf.Field) and all(w in sf.search_words(t, group, i) for w in words)]
+            by_part = any(all(w in sf.search_words(t, group, i) for w in words)
+                          for _s, i in group.items() if isinstance(i, sf.Part))
+            if hits or by_part or all(w in name.lower() for w in words):
+                blocks.append((name, "", hits, False, lambda _c=False, k=group.key: self.open(k)))
+        self.results = GroupPage(self, "" if blocks else t("qt_set_none"), blocks, self.stack)
+        for card in self.results.cards:
+            card.setVisible(bool(card.entries))
+        self.stack.addWidget(self.results)
+        self.stack.setCurrentWidget(self.results)
+
+    def visible_page(self) -> Optional[GroupPage]:
+        page = self.stack.currentWidget()
+        return page if isinstance(page, GroupPage) else None
+
+    def sync(self) -> None:
+        page = self.visible_page()
+        if page is not None:
+            page.sync()
+
+    def _refresh_parts(self) -> None:
+        page = self.visible_page()
+        if page is not None:
+            for part in page.parts().values():
+                part.tick()
+
+    def apply_look(self) -> None:
+        for page in (*self.pages.values(), *([self.results] if self.results else [])):
+            apply_scrolling(self.win.settings, page.scrollDelagate, page)
+
+    def delegates(self) -> list:
+        page = self.visible_page()
+        return [page.scrollDelagate] if page is not None else [self.look.scrollDelagate]
+
+    # -- changes ---------------------------------------------------------------------------
+    def complain(self, name: str) -> None:
+        tell(self.win, self.t("invalid", fields=name), error=True)
+
+    def change(self, key: str, value: Any) -> None:
+        """A control was used: ask where it matters, then save."""
+        win, s, t = self.win, self.win.settings, self.t
+        old = getattr(s, key)
+        if key == "ai_control" and value and not ask(win, t("ai_control_confirm")):
+            self.sync()
+            return
+        if key in sf.TARGET_KEYS and win.live.playtime_running():
+            before = sf.target_signature(s)
+            after = {**before, key: value}
+            was, will = sf.target_summary(t, before), sf.target_summary(t, after)
+            if not ask(win, t("retarget_confirm", old=was, new=will if will != was else will + " *")):
+                win.live.engine.log(t("retarget_cancelled"))
+                self.sync()
+                return
+            win.live.engine.log(t("retarget_accepted", new=will))
+        win.set_option(key, value)
+        if key == "language" and value != old and Translator(value).language != t.language:
+            tell(win, Translator(value)("language_restart"))
+        self.sync()

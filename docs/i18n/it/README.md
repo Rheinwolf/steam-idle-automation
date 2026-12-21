@@ -272,6 +272,7 @@ steam-idle serve playtime
 | 3.9.7 | Ritmo di sblocco come una vera partita: ordine e pause dalle percentuali mondiali o dal profilo pubblico di un amico | ✅ |
 | 3.9.8 | Riga di comando e modalità server senza finestra, più un'immagine Docker con Steam | ✅ |
 | 3.9.9 | Assistenti IA anche nel programma Flutter; vero plugin per Claude in ogni versione; finestra di connessione con spie | ✅ |
+| 4.0.0 | Salvataggi in chiaro, menu trucchi per 20 giochi, mod dal proprio repository GitHub (solo giochi offline) | ✅ |
 | 4.0.2 | Passare da un proprio account Steam all'altro senza password; ogni account con le sue liste e impostazioni | ✅ |
 
 ## Comunità

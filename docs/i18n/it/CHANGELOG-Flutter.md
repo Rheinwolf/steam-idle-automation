@@ -9,6 +9,11 @@ Entrambi i programmi condividono lo stesso numero di versione e vengono pubblica
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
 - **Test:** +9 (`flutter_preview/test/account_switch_test.dart`)
 
+## [4.0.0] – 2026-12-21
+
+Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+- **Test:** +12 (`flutter_preview/test/game_cheats_test.dart`)
+
 ## [3.9.9] – 2026-12-21
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
@@ -38,7 +43,7 @@ Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
 ## [3.9.3] – 2026-12-21
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
-- **Test:** +6 (`flutter_preview/test/self_update_test.dart`, `flutter_preview/test/updater_test.dart`)
+- **Test:** +5 (`flutter_preview/test/self_update_test.dart`, `flutter_preview/test/updater_test.dart`)
 
 ## [3.9.0] – 2026-12-21
 

@@ -258,7 +258,7 @@ class SteamCatalog:
 
     def known_counts(self) -> dict[int, int]:
         """Every app whose achievement count is known (also 0) – for the Free Packages cache."""
-        return {a: e.achievements for a, e in self.apps.items() if e.achievements is not None}
+        return {a: e.achievements for a, e in list(self.apps.items()) if e.achievements is not None}
 
     def needs_counts(self) -> list[int]:
         """Apps whose achievement count is still unknown – except those the store says have none."""
@@ -817,7 +817,7 @@ def stats(catalog: SteamCatalog, owned: Optional[set[int]] = None) -> CatalogSta
     """Numbers for the catalog statistics window."""
     mine = owned or set()
     st = CatalogStats(apps=len(catalog.apps), by_kind={}, synced_at=catalog.synced_at)
-    for appid, e in catalog.apps.items():
+    for appid, e in list(catalog.apps.items()):
         name = e.kind_name
         st.by_kind[name] = st.by_kind.get(name, 0) + 1
         if e.details_at:

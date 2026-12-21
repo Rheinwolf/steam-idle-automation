@@ -17,6 +17,14 @@ Steam Idle Automation se compose de deux programmes indépendants, chacun avec s
 - **Rien ne se perd :** les deux réglages de Steam sont sauvegardés avant chaque changement et remis en place en cas d'erreur, un changement interrompu par un plantage est terminé au démarrage suivant, puis le programme vérifie qui est vraiment connecté.
 - **Après le changement**, rien ne démarre par défaut ; au choix, ce qui tournait avant ou ce qui tournait en dernier sur ce compte. Sous *Avancé* : temps d'attente, nombre de sauvegardes, mode hors ligne, Steam réduit au démarrage, noms de connexion (`account_*` dans `config.json`).
 
+## [4.0.0] – 2026-12-21
+
+### Ajouté – Sauvegardes en clair, menu de triche et mods
+- **De l'argent, pas du charabia :** argent, expérience, cookies ou orbes s'affichent comme des valeurs simples, avec des boutons rapides (+1 000 000, ×10, Max) et des triches prêtes comme « tout réparer » ou « toutes les compétences ». Premiers jeux : Euro Truck Simulator 2, American Truck Simulator, Cookie Clicker, Geometry Dash, Buckshot Roulette, Farming Simulator 17.
+- **🎮 Triches & texte clair :** ce nouveau bouton de l'onglet Sauvegardes montre aussi les codes, commandes de console et options de lancement propres aux jeux (GTA IV, Skyrim, Fallout 4, Half-Life 2 …, 20 jeux en tout) et met en place une sauvegarde terminée (Tomb Raider 2013, Just Cause 2).
+- **Mods depuis leur propre dépôt GitHub :** installés, mis à jour et supprimés en un clic, d'abord le Buckshot Mod Menu. Un programme d'installation n'est lancé que si sa somme de contrôle correspond à celle de GitHub.
+- **Hors ligne uniquement :** les jeux en ligne ou avec anti-triche restent verrouillés. Chaque sauvegarde est copiée avant une modification et relue ensuite. Les valeurs des camions ont été vérifiées avec de vraies sauvegardes, mais pas encore dans le jeu lancé. Options : `cheats_*` dans `config.json`, y compris vos propres descriptions de jeux.
+
 ## [3.9.9] – 2026-12-21
 
 ### Nouveau – Assistants IA dans les deux programmes, avec un vrai plugin Claude
@@ -25,7 +33,6 @@ Steam Idle Automation se compose de deux programmes indépendants, chacun avec s
 - **Un vrai plugin :** une extension pour l'app Claude (`.mcpb`, un clic) et un plugin pour Claude Code (marketplace `Rheinwolf/steam-idle-automation`). Il ne garde jamais le programme ouvert et ne gêne donc plus les mises à jour. Le fichier le plus récent est joint à chaque version, avec son propre lien.
 - **Plus d'options** sous *Avancé* : outils autorisés pour une IA, entrées par réponse, clés fausses avant blocage, durée du blocage, bouton de test. La dernière version de MCP (2026-07-28) est prise en charge à côté des anciennes.
 - **Ligne d'état, `/sia-reload`, résiste aux mises à jour :** Claude Code affiche *Steam Idle Automation chargé et actif* avec un petit aperçu (17 langues, options avec `/sia-bar`). `/sia-reload` contacte le programme et Claude commente en direct, dans ta langue, ce qui marche. Le plugin et l'extension survivent à une mise à jour, se reconnectent tout seuls et expliquent le programme à un Claude qui ne le connaît pas.
-- **Page de version plus claire :** à côté de chaque plateforme, le tableau des téléchargements a une case pour le Setup et une pour la version portable, avec liens et courte description. Chaque programme et l’application mobile ont de nouveau leur propre section ; s’il n’y a rien de neuf, une phrase le dit.
 
 ## [3.9.7] – 2026-12-21
 
@@ -55,7 +62,6 @@ Steam Idle Automation se compose de deux programmes indépendants, chacun avec s
 - **Les playtests sont un type à part :** désactivé par défaut. Le programme rejoint directement les playtests ouverts ; pour les fermés, il ne demande l'accès que si vous l'autorisez. Ils ne comptent pas dans la limite d'activation de Steam.
 - **La récupération fait une pause pendant que vous jouez :** quand un jeu que le programme n'a pas lancé est en cours, la récupération attend et reprend dès que vous le fermez, au choix après quelques minutes de plus. Activé par défaut.
 - **Après la mise à jour :** le catalogue demande une fois à Steam les langues de tous les titres (environ 25 minutes en arrière-plan). Toutes les options sont dans `config.json` (`free_*`).
-- **Page de version plus claire :** chaque plateforme a une ligne avec une case Setup et une case Portable. Nouveau : un `…-Portable.zip` par plateforme avec les deux programmes. Les fichiers Mac et iPhone suivent après la publication.
 
 ## [3.9.3] – 2026-12-21
 

@@ -17,6 +17,14 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - **Hiçbir şey kaybolmaz:** iki Steam ayarı her geçişten önce yedeklenir ve hata olursa geri konur, çökme yüzünden yarım kalan geçiş sonraki başlatmada tamamlanır, ardından program gerçekte kimin giriş yaptığını denetler.
 - **Geçişten sonra** varsayılan olarak hiçbir şey başlamaz; istersen önceden çalışanlar ya da o hesapta en son çalışanlar başlar. *Gelişmiş* altında: bekleme süreleri, yedek sayısı, çevrimdışı mod, Steam'i küçültülmüş başlatma, giriş adlarını gösterme (`config.json` içinde `account_*`).
 
+## [4.0.0] – 2026-12-21
+
+### Yeni – Anlaşılır oyun kayıtları, hile menüsü ve modlar
+- **Anlamsız karakterler yerine para:** para, deneyim, kurabiye veya küreler sade değerler olarak görünür; hızlı düğmeler (+1.000.000, ×10, Maks.) ve “her şeyi onar” ya da “tüm beceriler” gibi hazır hileler vardır. İlk oyunlar: Euro Truck Simulator 2, American Truck Simulator, Cookie Clicker, Geometry Dash, Buckshot Roulette, Farming Simulator 17.
+- **🎮 Hileler ve düz metin:** kayıtlar sekmesindeki bu yeni düğme, oyunların kendi kodlarını, konsol komutlarını ve başlatma seçeneklerini de gösterir (GTA IV, Skyrim, Fallout 4, Half-Life 2 …, toplam 20 oyun) ve tamamlanmış bir kaydı yerine koyar (Tomb Raider 2013, Just Cause 2).
+- **Kendi GitHub deposundan modlar:** tek tıkla kurulur, güncellenir ve kaldırılır, ilki Buckshot Mod Menu. Bir kurulum yalnızca sağlama toplamı GitHub'ın bildirdiğiyle aynıysa başlatılır.
+- **Yalnızca çevrimdışı:** çevrimiçi oyunlar ve hile korumalı oyunlar kilitli kalır. Her kayıt değişiklikten önce yedeklenir, sonra yeniden okunur. Kamyon değerleri gerçek kayıtlarla denendi, ama henüz çalışan oyunda denenmedi. Seçenekler: `config.json` içinde `cheats_*`, kendi oyun açıklamalarınız dahil.
+
 ## [3.9.9] – 2026-12-21
 
 ### Yeni – Her iki programda yapay zekâ asistanları ve gerçek bir Claude eklentisi
@@ -25,7 +33,6 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - **Gerçek bir eklenti:** Claude uygulaması için bir uzantı (`.mcpb`, tek tık) ve Claude Code için bir eklenti (marketplace `Rheinwolf/steam-idle-automation`). Programı asla açık tutmaz, bu yüzden güncellemelere artık engel olmaz. En yeni dosya kendi bağlantısıyla her sürüme eklenir.
 - *Gelişmiş* altında **daha fazla seçenek**: bir yapay zekânın kullanabileceği araçlar, yanıt başına kayıt, kilide kadar yanlış anahtar, kilit süresi, sınama düğmesi. En yeni MCP sürümü (2026-07-28) eskilerin yanında desteklenir.
 - **Durum satırı, `/sia-reload`, güncellemelere dayanıklı:** Claude Code küçük bir özetle *Steam Idle Automation yüklendi ve çalışıyor* gösterir (17 dil, seçenekler `/sia-bar` ile). `/sia-reload` programa seslenir ve Claude neyin çalıştığını canlı olarak senin dilinde anlatır. Eklenti ve uzantı güncellemeyi atlatır, kendiliğinden yeniden bağlanır ve programı tanımayan bir Claude'a onu açıklar.
-- **Daha anlaşılır sürüm sayfası:** indirme tablosunda her platformun yanında Setup ve Portable için birer kutu var; bağlantılar ve kısa açıklamayla. Her programın ve telefon uygulamasının yine kendi bölümü var; orada yeni bir şey yoksa bunu kısa bir cümle söylüyor.
 
 ## [3.9.7] – 2026-12-21
 
@@ -55,7 +62,6 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - **Playtestler ayrı bir tür:** varsayılan olarak kapalı. Program açık playtestlere doğrudan katılır, kapalı olanlara yalnızca izin verirseniz erişim ister. Steam'in etkinleştirme sınırına sayılmazlar.
 - **Siz oynarken alma duraklar:** programın başlatmadığı bir oyun çalışıyorsa alma bekler ve oyunu kapattığınızda sürer, istenirse birkaç ek dakika sonra. Varsayılan olarak açık.
 - **Güncellemeden sonra:** katalog tüm oyunların dillerini Steam'e bir kez sorar (arka planda yaklaşık 25 dakika). Tüm seçenekler `config.json` içindedir (`free_*`).
-- **Daha düzenli sürüm sayfası:** her platformun bir Setup ve bir Portable kutusu olan tek bir satırı var. Yeni: her platform için iki programı da içeren bir `…-Portable.zip`. Mac ve iPhone dosyaları sürümden sonra eklenir.
 
 ## [3.9.3] – 2026-12-21
 

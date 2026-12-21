@@ -82,6 +82,16 @@ def main() -> None:
             pass
         sys.exit(code)
     _configure_utf8_stdio()
+    if len(sys.argv) > 1 and sys.argv[1] == "--qt-preview":
+        # Preview of the new Qt interface (PySide6). Only in builds that bundle PySide6.
+        try:
+            from steam_idle.qt_ui.main import main as qt_main
+        except ImportError as exc:
+            print(f"Qt preview not available in this build: {exc}", flush=True)
+            sys.exit(2)
+        sys.exit(qt_main())
+    if len(sys.argv) > 1 and sys.argv[1] == "--classic":
+        del sys.argv[1]   # the Qt preview opens the classic window this way
     if len(sys.argv) > 1 and sys.argv[1] == "--worker":
         from steam_idle.worker import main as worker_main
 

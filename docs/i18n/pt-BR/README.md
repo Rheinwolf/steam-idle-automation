@@ -272,6 +272,7 @@ steam-idle serve playtime
 | 3.9.7 | Ritmo de desbloqueio como uma jogatina real: ordem e pausas pelas taxas mundiais ou pelo perfil público de um amigo | ✅ |
 | 3.9.8 | Linha de comando e modo servidor sem janela, além de uma imagem Docker com Steam | ✅ |
 | 3.9.9 | Assistentes de IA também no programa Flutter; plugin de verdade para o Claude em cada versão; janela de conexão com luzes | ✅ |
+| 4.0.0 | Jogos salvos em texto claro, menu de trapaças para 20 jogos, mods do próprio repositório no GitHub (somente jogos offline) | ✅ |
 | 4.0.2 | Trocar entre suas próprias contas Steam sem senha; cada conta com suas listas e configurações | ✅ |
 
 ## Comunidade

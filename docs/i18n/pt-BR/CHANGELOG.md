@@ -17,6 +17,14 @@ O Steam Idle Automation é formado por dois programas independentes, cada um com
 - **Nada se perde:** as duas configurações da Steam são salvas antes de cada troca e restauradas se algo falhar, uma troca interrompida por uma falha é concluída no próximo início, e depois o programa verifica quem realmente entrou.
 - **Depois da troca**, nada começa por padrão; se quiser, o que rodava antes ou o que rodou por último nessa conta. Em *Avançado*: tempos de espera, número de backups, modo offline, abrir a Steam minimizada, mostrar nomes de login (`account_*` no `config.json`).
 
+## [4.0.0] – 2026-12-21
+
+### Novo – Jogos salvos em texto claro, menu de trapaças e mods
+- **Dinheiro em vez de códigos estranhos:** dinheiro, experiência, cookies ou orbes aparecem como valores simples, com botões rápidos (+1.000.000, ×10, Máx.) e trapaças prontas como “consertar tudo” ou “todas as habilidades”. Primeiros jogos: Euro Truck Simulator 2, American Truck Simulator, Cookie Clicker, Geometry Dash, Buckshot Roulette, Farming Simulator 17.
+- **🎮 Trapaças e texto claro:** este novo botão na aba de jogos salvos também mostra os códigos, comandos de console e opções de inicialização dos próprios jogos (GTA IV, Skyrim, Fallout 4, Half-Life 2 …, 20 jogos ao todo) e coloca um jogo salvo concluído no lugar (Tomb Raider 2013, Just Cause 2).
+- **Mods do próprio repositório no GitHub:** instalados, atualizados e removidos com um clique, primeiro o Buckshot Mod Menu. Um instalador só é iniciado se a soma de verificação for igual à do GitHub.
+- **Somente offline:** jogos online ou com anti-cheat continuam bloqueados. Cada jogo salvo é copiado antes de uma mudança e lido de novo depois. Os valores dos caminhões foram conferidos com jogos salvos reais, mas ainda não com o jogo em execução. Opções: `cheats_*` em `config.json`, inclusive descrições de jogos próprias.
+
 ## [3.9.9] – 2026-12-21
 
 ### Novo – Assistentes de IA nos dois programas, com um plugin de verdade para o Claude
@@ -25,7 +33,6 @@ O Steam Idle Automation é formado por dois programas independentes, cada um com
 - **Um plugin de verdade:** uma extensão para o app Claude (`.mcpb`, um clique) e um plugin para o Claude Code (marketplace `Rheinwolf/steam-idle-automation`). Ele nunca mantém o programa aberto, então não atrapalha mais as atualizações. O arquivo mais novo vai em cada versão, com link próprio.
 - **Mais opções** em *Avançado*: quais ferramentas uma IA pode usar, entradas por resposta, chaves erradas até o bloqueio, tempo de bloqueio, botão de teste. A versão mais nova do MCP (2026-07-28) é aceita ao lado das antigas.
 - **Linha de status, `/sia-reload`, resiste a atualizações:** o Claude Code mostra *Steam Idle Automation carregado e em execução* com um pequeno resumo (17 idiomas, opções com `/sia-bar`). `/sia-reload` chama o programa, e o Claude comenta ao vivo, no seu idioma, o que funciona. O plugin e a extensão sobrevivem a uma atualização, reconectam sozinhos e explicam o programa a um Claude que não o conhece.
-- **Página de versão mais clara:** ao lado de cada plataforma, a tabela de downloads tem um campo para o Setup e outro para a versão portátil, com links e uma breve descrição. Cada programa e o app de celular voltam a ter sua própria seção; se não houver nada novo, uma frase avisa.
 
 ## [3.9.7] – 2026-12-21
 
@@ -55,7 +62,6 @@ O Steam Idle Automation é formado por dois programas independentes, cada um com
 - **Playtests são um tipo próprio:** desligado por padrão. O programa entra direto nos playtests abertos; nos fechados só pede acesso se você permitir. Eles não contam para o limite de ativações da Steam.
 - **O resgate pausa enquanto você joga:** quando roda um jogo que o programa não iniciou, o resgate espera e continua assim que você o fecha, se quiser só depois de alguns minutos extras. Ligado por padrão.
 - **Depois de atualizar:** o catálogo pergunta uma vez à Steam os idiomas de todos os títulos (cerca de 25 minutos em segundo plano). Todas as opções ficam em `config.json` (`free_*`).
-- **Página de versão mais organizada:** cada plataforma tem uma linha com uma caixa Setup e outra Portable. Novo: um `…-Portable.zip` por plataforma com os dois programas. Os arquivos para Mac e iPhone vêm depois do lançamento.
 
 ## [3.9.3] – 2026-12-21
 

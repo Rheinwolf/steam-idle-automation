@@ -17,6 +17,14 @@ Steam Idle Automation consta de dos programas independientes, cada uno con su pr
 - **No se pierde nada:** los dos ajustes de Steam se guardan antes de cada cambio y se restauran si algo falla, un cambio interrumpido por un cierre inesperado se termina en el siguiente inicio, y después el programa comprueba quién ha iniciado sesión de verdad.
 - **Después del cambio** no se inicia nada por defecto; si quieres, lo que estaba en marcha antes o lo último que funcionó en esa cuenta. En *Avanzado*: tiempos de espera, número de copias, modo sin conexión, abrir Steam minimizado, mostrar nombres de usuario (`account_*` en `config.json`).
 
+## [4.0.0] – 2026-12-21
+
+### Nuevo – Partidas guardadas en texto claro, menú de trucos y mods
+- **Dinero en vez de jeroglíficos:** dinero, experiencia, galletas u orbes aparecen como valores sencillos, con botones rápidos (+1.000.000, ×10, Máx.) y trucos listos como «reparar todo» o «todas las habilidades». Primeros juegos: Euro Truck Simulator 2, American Truck Simulator, Cookie Clicker, Geometry Dash, Buckshot Roulette, Farming Simulator 17.
+- **🎮 Trucos y texto claro:** este botón nuevo de la pestaña de partidas guardadas muestra también los códigos, comandos de consola y opciones de lanzamiento de los propios juegos (GTA IV, Skyrim, Fallout 4, Half-Life 2 …, 20 juegos en total) y coloca una partida terminada (Tomb Raider 2013, Just Cause 2).
+- **Mods desde su propio repositorio de GitHub:** se instalan, actualizan y quitan con un clic, primero el Buckshot Mod Menu. Un instalador solo se inicia si su suma de verificación coincide con la de GitHub.
+- **Solo sin conexión:** los juegos en línea o con antitrampas quedan bloqueados. Cada partida se copia antes de un cambio y se vuelve a leer después. Los valores de los camiones se comprobaron con partidas reales, pero todavía no dentro del juego en marcha. Opciones: `cheats_*` en `config.json`, incluidas descripciones de juegos propias.
+
 ## [3.9.9] – 2026-12-21
 
 ### Nuevo – Asistentes de IA en ambos programas, con un plugin real de Claude
@@ -25,7 +33,6 @@ Steam Idle Automation consta de dos programas independientes, cada uno con su pr
 - **Un plugin real:** una extensión para la app de Claude (`.mcpb`, un clic) y un plugin para Claude Code (marketplace `Rheinwolf/steam-idle-automation`). Nunca mantiene abierto el programa, así que ya no estorba a las actualizaciones. El archivo más reciente va en cada versión, con su propio enlace.
 - **Más opciones** en *Avanzado*: qué herramientas puede usar una IA, entradas por respuesta, claves erróneas hasta el bloqueo, duración del bloqueo, botón de prueba. La versión más nueva de MCP (2026-07-28) es compatible junto a las anteriores.
 - **Línea de estado, `/sia-reload`, a prueba de actualizaciones:** Claude Code muestra *Steam Idle Automation cargado y en marcha* con un pequeño resumen (17 idiomas, opciones con `/sia-bar`). `/sia-reload` contacta con el programa y Claude comenta en directo, en tu idioma, qué funciona. El plugin y la extensión sobreviven a una actualización, se reconectan solos y explican el programa a un Claude que no lo conoce.
-- **Página de versión más clara:** junto a cada plataforma, la tabla de descargas tiene una casilla para el Setup y otra para la versión portable, con enlaces y una breve descripción. Cada programa y la app móvil vuelven a tener su propia sección; si no hay nada nuevo, una frase lo dice.
 
 ## [3.9.7] – 2026-12-21
 
@@ -55,7 +62,6 @@ Steam Idle Automation consta de dos programas independientes, cada uno con su pr
 - **Los playtests son un tipo propio:** desactivado por defecto. El programa se une directamente a los playtests abiertos; en los cerrados solo solicita acceso si lo permites. No cuentan para el límite de activaciones de Steam.
 - **El canje se pausa mientras juegas:** si se ejecuta un juego que el programa no ha iniciado, el canje espera y sigue en cuanto lo cierras, si quieres tras unos minutos más. Activado por defecto.
 - **Después de actualizar:** el catálogo pregunta una vez a Steam por los idiomas de todos los títulos (unos 25 minutos en segundo plano). Todas las opciones están en `config.json` (`free_*`).
-- **Página de versión más ordenada:** cada plataforma tiene una fila con una casilla Setup y otra Portable. Nuevo: un `…-Portable.zip` por plataforma con los dos programas. Los archivos para Mac y iPhone llegan después de la publicación.
 
 ## [3.9.3] – 2026-12-21
 

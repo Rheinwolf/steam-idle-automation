@@ -438,7 +438,8 @@ class StoreSearchTabMixin:
             try:
                 result = ss.search(cat, query, owned, tags, should_stop=lambda: gen != self._ss_gen)
             except Exception as exc:  # noqa: BLE001 – never let a search take the app down
-                self.events.put(("call", lambda: self._ss_status.set(t("ss_failed", error=str(exc)))))
+                text = t("ss_failed", error=str(exc))
+                self.events.put(("call", lambda: self._ss_status.set(text)))
                 return
 
             def done() -> None:

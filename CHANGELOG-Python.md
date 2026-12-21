@@ -9,10 +9,15 @@ Both programs share one version number and come in the same release. A version t
 No individual changes – see the [shared change log](CHANGELOG.md).
 - **Tests:** +31 (`tests/test_account_switch.py`)
 
+## [4.0.0] – 2026-12-21
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+- **Tests:** +26 (`tests/test_game_cheats.py`)
+
 ## [3.9.9] – 2026-12-21
 
 No individual changes – see the [shared change log](CHANGELOG.md).
-- **Tests:** +27 (`tests/test_mcp_plugin.py`, `tests/test_release_workflow.py`)
+- **Tests:** +25 (`tests/test_mcp_plugin.py`, `tests/test_release_workflow.py`)
 
 ## [3.9.8] – 2026-12-21
 
@@ -41,12 +46,12 @@ No individual changes – see the [shared change log](CHANGELOG.md).
 ## [3.9.4] – 2026-12-21
 
 No individual changes – see the [shared change log](CHANGELOG.md).
-- **Tests:** +37 (`tests/test_changelog_shared.py`, `tests/test_free_filter.py`, `tests/test_macos_workflows.py`, `tests/test_release_workflow.py`)
+- **Tests:** +26 (`tests/test_free_filter.py`, `tests/test_macos_workflows.py`)
 
 ## [3.9.3] – 2026-12-21
 
 No individual changes – see the [shared change log](CHANGELOG.md).
-- **Tests:** +12 (`tests/test_mcp.py`, `tests/test_self_update.py`, `tests/test_updater.py`)
+- **Tests:** +11 (`tests/test_mcp.py`, `tests/test_self_update.py`, `tests/test_updater.py`)
 
 ## [3.9.1] – 2026-12-21
 
