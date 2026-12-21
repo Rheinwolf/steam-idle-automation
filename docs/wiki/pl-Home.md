@@ -18,6 +18,7 @@ Wyobraź sobie uprzejmego zastępcę: zajmuje miejsce gry, żeby zegar tykał da
 | używać kart, listy życzeń, kluczy, zapisów gier, miejsca na dysku … | [Dodatkowe narzędzia](pl-Extra-Tools) |
 | sterować komputerem z telefonu | [Pilot w telefonie](pl-Phone-Remote) |
 | pytać lub sterować programem z aplikacji AI (Claude, ChatGPT …) | [Asystenci AI (MCP)](pl-AI-Assistants) |
+| używać poleceń albo uruchomić program bez okna na serwerze | [Wiersz poleceń i tryb serwera](pl-Command-Line-and-Server) |
 | sprawdzić jedno ustawienie | [Spis ustawień](pl-Settings-Reference) |
 | wiedzieć, jakie pliki zapisuje program | [Dane i prywatność](pl-Data-and-Privacy) |
 | rozwiązać problem | [FAQ i rozwiązywanie problemów](pl-FAQ) |

@@ -102,6 +102,18 @@ Program mówi **MCP** (Model Context Protocol) – otwartym standardem, który r
 - Nigdy nie wydaje klucza Steam Web API, ciasteczek logowania, kodu telefonu ani jego sekretu. Linie dziennika są filtrowane.
 - 📖 [Wiki: Asystenci AI (MCP)](https://github.com/Rheinwolf/steam-idle-automation/wiki/pl-AI-Assistants) · [docs/MCP.md](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/MCP.md) · [Claude Skill](https://github.com/Rheinwolf/steam-idle-automation/tree/main/integrations/claude-skill)
 
+## ⌨️ Wiersz poleceń i tryb serwera (nowość w 1.5.5)
+
+Uruchamiaj, zatrzymuj i obserwuj wszystko poleceniami tekstowymi albo pozwól programowi działać bez okna, na przykład na domowym serwerze. Steam musi tam działać i być zalogowany. Może z tego korzystać tylko ten komputer i twoje konto użytkownika.
+
+```bash
+steam-idle status
+steam-idle start playtime
+steam-idle serve playtime
+```
+
+- **Obraz Dockera:** `ghcr.io/rheinwolf/steam-idle-automation:server` ze Steam i oknem w przeglądarce do logowania. Logujesz się samodzielnie. Logowanie i nabijanie czasu w kontenerze nie były jeszcze testowane z prawdziwym kontem.
+- 📖 [Wiki: Wiersz poleceń i tryb serwera](https://github.com/Rheinwolf/steam-idle-automation/wiki/pl-Command-Line-and-Server)
 
 ## Plan rozwoju
 
@@ -258,6 +270,7 @@ Program mówi **MCP** (Model Context Protocol) – otwartym standardem, który r
 | 1.5.2 | Idle wstrzymuje się, gdy grasz na innym urządzeniu (np. Steam Deck) | ✅ |
 | 1.5.3 | Kolekcje same się wypełniają według reguł (dema, 100 %, gatunek, tagi, ocena …), z podglądem i kopią zapasową | ✅ |
 | 1.5.4 | Tempo odblokowywania jak przy prawdziwej grze: kolejność i przerwy ze wskaźników światowych lub publicznego profilu znajomego | ✅ |
+| 1.5.5 | Wiersz poleceń i tryb serwera bez okna, do tego obraz Dockera ze Steam | ✅ |
 
 ## Społeczność
 

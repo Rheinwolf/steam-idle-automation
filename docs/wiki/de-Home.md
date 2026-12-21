@@ -18,6 +18,7 @@ Stell es dir wie einen höflichen Platzhalter vor: Er sitzt auf dem Platz des Sp
 | Karten, Wunschliste, Keys, Spielstände, Speicherplatz … nutzen | [Zusatz-Werkzeuge](de-Extra-Tools) |
 | den PC vom Handy aus steuern | [Handy-Fernbedienung](de-Phone-Remote) |
 | das Programm von einer KI-App aus fragen oder steuern (Claude, ChatGPT …) | [KI-Assistenten (MCP)](de-AI-Assistants) |
+| Textbefehle benutzen oder das Programm ohne Fenster auf einem Server laufen lassen | [Kommandozeile & Server-Modus](de-Command-Line-and-Server) |
 | eine Einstellung nachschlagen | [Einstellungen](de-Settings-Reference) |
 | wissen, welche Dateien das Programm schreibt | [Daten und Datenschutz](de-Data-and-Privacy) |
 | ein Problem lösen | [FAQ und Fehlerhilfe](de-FAQ) |

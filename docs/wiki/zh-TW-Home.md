@@ -18,6 +18,7 @@ Steam Idle Automation 會遍歷**你自己的** Steam 收藏庫：累積遊戲�
 | 使用卡牌、願望單、金鑰、存檔、磁碟空間 … | [附加工具](zh-TW-Extra-Tools) |
 | 用手機控制電腦 | [手機遙控](zh-TW-Phone-Remote) |
 | 從 AI 應用程式（Claude、ChatGPT …）詢問或控制程式 | [AI 助理（MCP）](zh-TW-AI-Assistants) |
+| 使用命令，或在伺服器上無視窗執行 | [命令列與伺服器模式](zh-TW-Command-Line-and-Server) |
 | 查某一個設定 | [設定參考](zh-TW-Settings-Reference) |
 | 瞭解程式會寫哪些檔案 | [資料與隱私](zh-TW-Data-and-Privacy) |
 | 解決問題 | [常見問題與故障排除](zh-TW-FAQ) |

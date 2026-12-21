@@ -18,6 +18,7 @@ Kibar bir dublör gibi düşünün: saat işlesin diye oyunun koltuğunda oturur
 | kartlar, istek listesi, anahtarlar, kayıtlar, disk alanı … kullanmak | [Ek araçlar](tr-Extra-Tools) |
 | PC'yi telefondan kontrol etmek | [Telefon kumandası](tr-Phone-Remote) |
 | programı bir yapay zekâ uygulamasından sorgulamak veya yönetmek (Claude, ChatGPT …) | [Yapay zekâ asistanları (MCP)](tr-AI-Assistants) |
+| komut yazmak veya programı bir sunucuda penceresiz çalıştırmak | [Komut satırı ve sunucu modu](tr-Command-Line-and-Server) |
 | tek bir ayara bakmak | [Ayarlar başvurusu](tr-Settings-Reference) |
 | programın hangi dosyaları yazdığını öğrenmek | [Veri ve gizlilik](tr-Data-and-Privacy) |
 | bir sorunu çözmek | [SSS ve sorun giderme](tr-FAQ) |

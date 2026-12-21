@@ -1,0 +1,34 @@
+# Steam Idle Automation on a home server: docker compose up -d
+#
+# 1. docker compose logs        -> shows the password of the browser window
+# 2. http://localhost:6080/vnc.html -> agree to Steam's installation, sign in, tick "Remember me"
+# 3. docker compose exec steam-idle steam-idle status
+#
+# From another computer use an SSH tunnel: ssh -L 6080:localhost:6080 user@server
+# Do not open port 6080 to the internet: whoever gets in sits in front of your Steam account.
+services:
+  steam-idle:
+    image: ghcr.io/rheinwolf/steam-idle-automation:server
+    # build: { context: ../.., dockerfile: packaging/server/Dockerfile }
+    platform: linux/amd64
+    container_name: steam-idle
+    command: ["playtime"]             # what "steam-idle serve" gets, e.g. ["playtime", "--slots", "10"]
+    ports:
+      - "127.0.0.1:6080:6080"         # browser window with Steam (this computer only)
+      # - "8765:8765"                 # phone remote (after: steam-idle remote on)
+    environment:
+      TZ: Europe/Berlin
+      # VNC_PASSWORD: choose-one      # 6 to 8 characters; made up and logged if left out
+    volumes:
+      - steam-home:/home/steam        # Steam, its sign-in, and this program's settings
+    security_opt:
+      - seccomp=unconfined            # Steam builds its own sandbox and needs user namespaces for it
+      # - apparmor=unconfined         # needed as well on Ubuntu 24.04 and similar hosts
+      - no-new-privileges
+    cap_drop: [ALL]
+    shm_size: 1g
+    stop_grace_period: 45s            # time to close the running games cleanly
+    restart: unless-stopped
+
+volumes:
+  steam-home:

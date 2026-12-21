@@ -18,6 +18,7 @@ Zie het als een beleefde plaatsvervanger: hij bezet de stoel van de game zodat d
 | kaarten, verlanglijst, keys, savegames, schijfruimte … gebruiken | [Extra hulpmiddelen](nl-Extra-Tools) |
 | de pc vanaf mijn telefoon bedienen | [Telefoonbediening](nl-Phone-Remote) |
 | het programma vanuit een AI-app bevragen of besturen (Claude, ChatGPT …) | [AI-assistenten (MCP)](nl-AI-Assistants) |
+| opdrachten typen of het zonder venster op een server draaien | [Opdrachtregel en servermodus](nl-Command-Line-and-Server) |
 | een instelling opzoeken | [Instellingen-overzicht](nl-Settings-Reference) |
 | weten welke bestanden het programma schrijft | [Gegevens en privacy](nl-Data-and-Privacy) |
 | een probleem oplossen | [FAQ en probleemoplossing](nl-FAQ) |
