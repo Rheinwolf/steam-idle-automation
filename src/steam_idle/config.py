@@ -552,6 +552,19 @@ class Settings:
     cards_check_minutes: int = 20          # card farming: look at the badges page every N minutes
     pause_when_playing: bool = True        # #16: stop idling while you play a game yourself
     pause_ignore: list[int] = field(default_factory=list)  # extra AppIDs that do not count as "playing"
+    # v4.0.2 switching between your own Steam accounts (see account_switch.py)
+    account_confirm: bool = True           # ask before switching
+    account_after: str = "none"            # none | same (what was running) | last (what ran last on that account)
+    account_parts: list[str] = field(default_factory=lambda: ["lists", "free", "targets", "library"])  # separate per account
+    account_start_steam: bool = True       # start Steam again afterwards
+    account_silent: bool = True            # … minimized
+    account_go_online: bool = True         # turn off Steam's offline mode for the chosen account
+    account_show_login: bool = False       # show the login names in the list
+    account_allow_unsaved: bool = False    # also accounts whose login Steam does not remember
+    account_force_close: bool = False      # end Steam by force when it does not close in time
+    account_shutdown_seconds: int = 60     # 10-600
+    account_login_seconds: int = 120       # wait for the sign-in, 10-900
+    account_backup_keep: int = 10          # backups of the Steam settings, 0 = all
     # v3.9.0 savegame tab: the whole library next to the saves found (see save_browser.py)
     savetab_show: str = "all"              # all | with | without (saves on this PC)
     savetab_autoscan: bool = True          # look for saves the first time the tab is opened
@@ -816,6 +829,9 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     settings.cards_parallel = max(1, min(int(settings.cards_parallel), 32))
     settings.cards_check_minutes = max(5, min(int(settings.cards_check_minutes), 120))
     settings.pause_when_playing = bool(settings.pause_when_playing)
+    from . import account_switch
+    for key, value in account_switch.options_from(settings).items():
+        setattr(settings, key, value)
     # "auto" (old default, game DLL first) and anything unknown become the new default "steamclient".
     settings.steam_library = settings.steam_library if settings.steam_library in ("steamclient", "game") else "steamclient"
     from .stats_editor import options_from
