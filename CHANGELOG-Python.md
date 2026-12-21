@@ -6,8 +6,11 @@ Both programs share one version number and come in the same release. A version t
 
 ## [3.9.9] – 2026-12-21
 
-No individual changes – see the [shared change log](CHANGELOG.md).
-- **Tests:** +27 (`tests/test_mcp_plugin.py`, `tests/test_release_workflow.py`)
+### Fixed – Restart after an update
+- **The window can be used at once:** the store catalog and the price list are read in the background. Before, the program could show “not responding” for about ten seconds after the start.
+- **Running games are no longer shown as stopped:** until the new version has taken them over, it says “being taken over”. *Start* stays locked that long, so no game runs twice.
+- **Right monitor:** a maximized window opens on the monitor it was on, not on the main one.
+- **Tests:** +36 (`tests/test_mcp_plugin.py`, `tests/test_release_workflow.py`, `tests/test_restart_responsive.py`)
 
 ## [3.9.8] – 2026-12-21
 

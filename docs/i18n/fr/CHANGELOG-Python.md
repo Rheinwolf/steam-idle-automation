@@ -6,8 +6,11 @@ Les deux programmes partagent un même numéro de version et sont publiés ensem
 
 ## [3.9.9] – 2026-12-21
 
-Aucun changement propre – voir le [journal commun](CHANGELOG.md).
-- **Tests :** +27 (`tests/test_mcp_plugin.py`, `tests/test_release_workflow.py`)
+### Corrigé – Redémarrage après une mise à jour
+- **La fenêtre est utilisable tout de suite :** le catalogue du magasin et la liste des prix sont lus en arrière-plan. Avant, le programme pouvait afficher « ne répond pas » pendant une dizaine de secondes après le démarrage.
+- **Les jeux en cours n'apparaissent plus comme arrêtés :** tant que la nouvelle version ne les a pas repris, le programme l'indique. *Démarrer* reste bloqué pendant ce temps, pour qu'aucun jeu ne tourne deux fois.
+- **Bon écran :** une fenêtre agrandie s'ouvre sur l'écran où elle était, pas sur l'écran principal.
+- **Tests :** +36 (`tests/test_mcp_plugin.py`, `tests/test_release_workflow.py`, `tests/test_restart_responsive.py`)
 
 ## [3.9.8] – 2026-12-21
 

@@ -6,8 +6,11 @@
 
 ## [3.9.9] – 2026-12-21
 
-Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
-- **Testler:** +27 (`tests/test_mcp_plugin.py`, `tests/test_release_workflow.py`)
+### Düzeltildi – Güncellemeden sonra yeniden başlatma
+- **Pencere hemen kullanılabilir:** mağaza kataloğu ve fiyat listesi arka planda okunur. Önceden program açıldıktan sonra yaklaşık on saniye “yanıt vermiyor” gösterebiliyordu.
+- **Çalışan oyunlar artık durmuş görünmüyor:** yeni sürüm onları devralana kadar program bunu belirtir. Hiçbir oyun iki kez çalışmasın diye *Başlat* bu sürede kilitlidir.
+- **Doğru monitör:** ekranı kaplayan pencere ana monitörde değil, bulunduğu monitörde açılır.
+- **Testler:** +36 (`tests/test_mcp_plugin.py`, `tests/test_release_workflow.py`, `tests/test_restart_responsive.py`)
 
 ## [3.9.8] – 2026-12-21
 
