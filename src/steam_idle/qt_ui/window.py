@@ -27,31 +27,14 @@ from .. import config as cfg
 from ..config import Settings, save_settings
 from ..library import KIND_APP, KIND_EXTRA, KIND_FREE, KIND_GAME, Game
 from . import designs, gpu_guard, scrolling
+from .common import apply_scrolling, clamp, mnemonic_safe, plain
 from .glow import GlowOverlay
+from .log_page import LogPage
 from .models import (CELL_ROLE, COL_APPID, COL_KIND, COL_NAME, COL_PLAYED, COL_PROGRESS, COL_STATE,
                      LibraryFilter, LibraryModel)
 from .rows import STATE_DONE, STATE_OPEN, build_rows, demo_games
 
 THEMES = {"auto": Theme.AUTO, "light": Theme.LIGHT, "dark": Theme.DARK}
-
-
-def plain(text: str) -> str:
-    """Label without the leading emoji the Tk version uses (Fluent shows real icons)."""
-    text = (text or "").strip()
-    while text and not (text[0].isalnum() or text[0] in "([\"'"):
-        text = text[1:].lstrip()
-    return text
-
-
-def mnemonic_safe(text: str) -> str:
-    return text.replace("&", "&&")   # Qt would turn "&" into a keyboard shortcut
-
-
-def clamp(value, low, high, default):
-    try:
-        return max(low, min(high, int(value)))
-    except (TypeError, ValueError):
-        return default
 
 
 class LibraryDelegate(TableItemDelegate):
@@ -363,14 +346,6 @@ class OverviewPage(QWidget):
             webbrowser.open(f"https://store.steampowered.com/app/{appid}/")
 
 
-def apply_scrolling(s: Settings, delegate, widget, row_px: int = 0) -> None:
-    snap = row_px if (row_px and s.qt_scroll_snap != "pixel") else 0
-    scrolling.apply(delegate, widget, enabled=bool(s.qt_smooth_scroll),
-                    duration_ms=clamp(s.qt_scroll_ms, 0, 600, scrolling.DEFAULT_MS),
-                    fps=clamp(s.qt_scroll_fps, 0, 360, 0), acceleration=bool(s.qt_scroll_accel),
-                    snap_px=snap, rows_per_notch=clamp(s.qt_scroll_rows, 1, 10, 3))
-
-
 class PlaceholderPage(QWidget):
     def __init__(self, name: str, title: str, win: "MainWindow") -> None:
         super().__init__(win)
@@ -643,7 +618,7 @@ class MainWindow(FluentWindow):
 
         self.overview = OverviewPage(self)
         self.stats = PlaceholderPage("stats", tr("tab_stats"), self)
-        self.log = PlaceholderPage("log", tr("tab_log"), self)
+        self.log = LogPage(self)
         self.look = LookSettingsPage(self)
         self.addSubInterface(self.overview, FIF.HOME, plain(tr("tab_dashboard")))
         self.addSubInterface(self.stats, FIF.PIE_SINGLE, plain(tr("tab_stats")))

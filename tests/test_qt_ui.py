@@ -256,6 +256,42 @@ class QtWindowTest(unittest.TestCase):
         self.assertEqual((color.red(), color.green(), color.blue()), (255, 0, 0))
         win.close()
 
+    def test_log_page(self):
+        from steam_idle.debug_log import LOG_ALL, LOG_OFF, get_logger
+        logger = get_logger()
+        old = logger.level
+        logger.set_level(LOG_ALL)
+        try:
+            win = self._window(0)
+            page = win.log
+            page.clear_view()
+            logger.info("app", "Hello log")
+            logger.warn("net", "careful")
+            logger.debug("net", "tiny detail")
+            text = page.box.toPlainText()
+            self.assertIn("Hello log", text)
+            self.assertIn("[WARN/net] careful", text)
+            self.assertNotIn("tiny detail", text)
+            page.show_debug.setChecked(True)
+            self.assertIn("tiny detail", page.box.toPlainText())
+            page.search.setText("CAREFUL")
+            page.render_lines()
+            self.assertEqual(len(page.box.toPlainText().splitlines()), 1)
+            page.search.setText("")
+            page.render_lines()
+            # lines of the engine: only needed when the file log is off, otherwise they would show up twice
+            page.ui_line("from the engine")
+            self.assertNotIn("from the engine", page.box.toPlainText())
+            logger.set_level(LOG_OFF)
+            page.ui_line("from the engine")
+            self.assertIn("from the engine", page.box.toPlainText())
+            page.split_on.setChecked(False)
+            self.assertEqual(win.settings.log_rotate_mb, 0)
+            self.assertFalse(page.keep.isEnabled())
+            win.close()
+        finally:
+            logger.set_level(old)
+
     def test_running_light_only_repaints_its_frame(self):
         from PySide6.QtCore import QPoint
         win = self._window(3000)

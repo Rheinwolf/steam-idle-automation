@@ -29,6 +29,7 @@ def main(argv: list[str] | None = None) -> int:
     except Exception:  # noqa: BLE001 – the preview only reads
         pass
     tr = Translator(settings.language)
+    _start_log(settings)
 
     QApplication.setHighDpiScaleFactorRoundingPolicy(Qt.HighDpiScaleFactorRoundingPolicy.PassThrough)
     app = QApplication.instance() or QApplication(sys.argv if argv is None else argv)
@@ -54,7 +55,26 @@ def main(argv: list[str] | None = None) -> int:
             app.exit(1 if gpu else 0)
 
         QTimer.singleShot(4000, report)
-    return app.exec()
+    code = app.exec()
+    from ..debug_log import get_logger
+    get_logger().end_session()
+    return code
+
+
+def _start_log(settings) -> None:
+    """Same log file, level and limits as the classic window."""
+    from .. import __version__
+    from .. import config as cfg
+    from ..debug_log import LOG_ALL, format_settings_summary, get_logger
+
+    logger = get_logger()
+    logger.set_secrets((settings.api_key, settings.free_sessionid, settings.free_steam_login_secure,
+                        settings.remote_token, settings.remote_pair_secret, settings.itad_key, settings.ai_key))
+    logger.install_exception_hooks()
+    level = settings.debug_log_level
+    logger.configure(path=cfg.LOG_FILE, level=level, start_session=True, app_version=__version__,
+                     header_lines=[f"Settings: {format_settings_summary(settings)}"] if level == LOG_ALL else [])
+    logger.set_rotation(settings.log_rotate_mb, settings.log_keep_files)
 
 
 def _find_icon() -> str:
