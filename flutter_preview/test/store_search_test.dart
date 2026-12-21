@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:steam_idle_preview/core/cache_store.dart';
 import 'package:steam_idle_preview/core/catalog.dart';
 import 'package:steam_idle_preview/core/l10n_en.dart';
 import 'package:steam_idle_preview/core/store_search.dart';
@@ -224,6 +225,7 @@ void main() {
     expect(again.findCats('co-op'), {9});
     expect(again.findCats('Einzelspieler'), {2});
     await expectLater(SsTagNames(null).refresh('english', get: (_) async => {'response': {}}), throwsFormatException);
+    CacheStore.closeAll(); // Windows keeps an open steam_cache.db
     dir.deleteSync(recursive: true);
   });
 
