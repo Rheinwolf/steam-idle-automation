@@ -21,11 +21,13 @@ from ..config import ACH_ORDER_MODES, ACH_ORDER_RANDOM, PT_ORDER_MODES, PT_ORDER
 from ..library import KIND_APP, KIND_EXTRA, KIND_FREE, KIND_GAME
 from ..progress import ACH_TAB_ALL, ACH_TAB_CHECKED, ACH_TAB_OPEN, ACH_TABS, Row, count_achievement_tabs
 from . import gpu_guard
+from .achievements_dialog import ask_own_price
 from .common import apply_scrolling, clamp, mnemonic_safe, plain
 from .live import ACHIEVEMENTS, PLAYTIME, RunState, Snapshot
 from .models import (COL_APPID, COL_KIND, COL_NAME, COL_PLAYED, COL_PROGRESS, COL_STATE, COLUMNS, NO_SORT,
                      ROW_ROLE, LibraryModel)
 from .rows import FIRST_DEMO_APPID
+from .storage_dialog import open_preview
 from .tables import ColumnSearch, ListDelegate, StatCard
 
 KIND_OPTIONS = ((KIND_GAME, "include_games"), (KIND_FREE, "include_free"), (KIND_APP, "include_apps"),
@@ -110,6 +112,9 @@ class OverviewPage(QWidget):
         self.test_btn = PushButton(FIF.SPEED_HIGH, plain(t("test")), self)
         self.test_btn.clicked.connect(lambda: win.live.start_test())
         run.addWidget(self.test_btn)
+        self.show_btn = PushButton(FIF.VIEW, plain(t("show")), self)
+        self.show_btn.clicked.connect(lambda: open_preview(win))
+        run.addWidget(self.show_btn)
         run.addSpacing(10)
         self.slots_label = CaptionLabel("", self)
         self.slots = SpinBox(self)
@@ -468,7 +473,11 @@ class OverviewPage(QWidget):
                 add(FIF.UPDATE, "lib_ctx_retry_protected", lambda: live.requeue([row.appid], protected=True))
         else:
             add(FIF.PLAY, "lib_ctx_start_playtime", lambda: live.start_single(PLAYTIME, row.appid))
+            if row.appid < FIRST_DEMO_APPID:
+                add(FIF.TAG, "price_ctx_own", lambda: ask_own_price(self.win, row.appid, row.name))
         menu.addSeparator()
+        if row.appid < FIRST_DEMO_APPID:
+            add(FIF.CERTIFICATE, "lib_ctx_ach_view", lambda: self.win.open_achievements(row.appid, row.name))
         add(FIF.GLOBE, "free_ctx_open_steam", lambda: self._open_store(row))
         if row.appid < FIRST_DEMO_APPID:
             add(FIF.EDIT, "sed_open_btn", lambda: self.win.open_saves(row.appid, True))

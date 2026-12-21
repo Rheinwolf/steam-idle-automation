@@ -5,7 +5,6 @@ import contextlib
 import io
 import subprocess
 import sys
-import webbrowser
 from typing import Optional
 
 from PySide6.QtCore import QPoint, QRect, QRectF, Qt, QTimer, Signal
@@ -22,7 +21,7 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
 from .. import __version__, autostart, control
 from ..config import Settings, save_settings
 from ..library import Game
-from . import designs, scrolling
+from . import achievements_dialog, designs, scrolling
 from .background import Background
 from .cheat_dialog import CheatDialog
 from .common import IntBox, apply_scrolling, ask, clamp, guard_wheel, in_background, plain, tell
@@ -302,6 +301,7 @@ class MainWindow(FluentWindow):
         self.background = Background(self)
         self.updates = Updates(self)
         self._leaving = False        # no more questions while closing
+        self.store_facts: dict = {}  # facts of the store the collection rules asked for, kept until the program ends
         self.last_wishlist = None    # answer of the last check, for the wishlist window
         self.live.wishlist.connect(self._wishlist_checked)
         self.live.free_notice.connect(lambda text, error: tell(self, text, error=error))
@@ -394,9 +394,8 @@ class MainWindow(FluentWindow):
     def open_cheats(self, appid: int = 0) -> None:
         CheatDialog(self, appid).exec()
 
-    def open_achievements(self, appid: int, _name: str) -> None:
-        """The achievements of the own account on Steam's site."""
-        webbrowser.open(f"https://steamcommunity.com/my/stats/{appid}/achievements/")
+    def open_achievements(self, appid: int, name: str) -> None:
+        achievements_dialog.open_achievements(self, appid, name)
 
     def games(self) -> list[Game]:
         engine = self.live.engine

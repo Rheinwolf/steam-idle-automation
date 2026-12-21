@@ -17,7 +17,7 @@ from typing import Any, Callable, Iterable, Optional
 
 from PySide6.QtCore import QObject, Signal
 
-from .. import card_farming, config as cfg, other_device, price_target, remote_server, steam_state
+from .. import card_farming, config as cfg, mcp_setup, other_device, price_target, remote_server, steam_state
 from ..config import Settings
 from ..debug_log import get_logger
 from ..engine_catalog import CatalogMixin
@@ -37,7 +37,8 @@ from .rows import demo_games
 __all__ = ["ACHIEVEMENTS", "PLAYTIME", "Live", "QtEngine", "RunState", "Snapshot"]
 
 SERVER_KEYS = ("remote_", "ai_")   # settings that restart phone remote / AI access
-QUIET_KEYS = {"ai_control"}        # … except this one: it counts at once without a restart
+# … except these: they count at once without a restart
+QUIET_KEYS = {"ai_control", "ai_plugin_link", "ai_blocked_tools", "ai_max_page", "ai_lock_tries", "ai_lock_seconds"}
 # These rebuild the queue of a running run. The kind boxes and the search only count at the next start.
 TARGET_KEYS = {"hours_per_game", "skip_above_hours", "excluded", "target_mode", "price_goal",
                "price_max_hours"}
@@ -262,6 +263,26 @@ class QtEngine(LifecycleMixin, CatalogMixin, ExtrasMixin, Engine):
             self._control_sync()
         if any(k.startswith(SERVER_KEYS) and k not in QUIET_KEYS for k in keys):
             self._sync_servers()
+        elif "ai_plugin_link" in keys:
+            self._sync_plugin_link()
+        if self._ai is not None and keys & {"ai_lock_tries", "ai_lock_seconds"}:
+            self._ai.max_failures = int(self.settings.ai_lock_tries)
+            self._ai.lockout_seconds = float(self.settings.ai_lock_seconds)
+
+    def _sync_servers(self) -> None:
+        super()._sync_servers()
+        self._sync_plugin_link()
+
+    def _sync_plugin_link(self) -> None:
+        """The file in which Claude's extension or plugin finds port and key."""
+        s = self.settings
+        try:
+            if s.ai_enabled and s.ai_plugin_link and s.ai_key:
+                mcp_setup.write_connection(s.ai_port, s.ai_key)
+            else:
+                mcp_setup.remove_connection()
+        except (OSError, ValueError) as exc:
+            self._show(self.t("ai_wiz_failed", error=exc))
 
     def _certificate(self, starting: bool):
         """"Renew at every start" means the start of the program, not every restart of the remote."""
