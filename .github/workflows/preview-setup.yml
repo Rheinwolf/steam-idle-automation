@@ -1,0 +1,211 @@
+name: Preview Windows Setup
+
+# v3.7.8: builds the Windows Setup (both programs, x64) for every pull request,
+# BEFORE it is merged, so a new version can be installed and tried out right
+# away instead of after tests + merge + the whole release run. It runs next to
+# tests.yml and is ready after about 15 minutes. The Setup is uploaded as the
+# artifact "preview-windows-setup" (kept 7 days). It carries only the x64
+# programs (installer_combo.iss leaves out the ARM64 programs when they are
+# missing); the real Setup of the release still has both architectures.
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  # a newer push to the same pull request replaces the older preview build
+  group: preview-setup-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python-x64:
+    runs-on: windows-latest
+    steps:
+      - name: Check out the pull request head (SHA-256 repository)
+        shell: bash
+        env:
+          TOKEN: ${{ github.token }}
+          SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth 1 origin "$SHA"
+          git checkout -q FETCH_HEAD
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install PyInstaller with a self-built bootloader
+        # same as release.yml: our own bootloader keeps Defender's machine learning calm (v3.5.8)
+        shell: pwsh
+        run: |
+          python -m pip install --upgrade pip wheel cryptography
+          $env:PYINSTALLER_COMPILE_BOOTLOADER = "1"
+          python -m pip install --no-binary pyinstaller --no-cache-dir pyinstaller
+          if ($LASTEXITCODE) { throw "PyInstaller (own bootloader) failed to install" }
+          python packaging/check_bootloader.py
+
+      - name: Ensure Inno Setup is available
+        shell: pwsh
+        run: |
+          if (-not (Get-Command iscc -ErrorAction SilentlyContinue) -and
+              -not (Test-Path "C:\Program Files (x86)\Inno Setup 6\ISCC.exe") -and
+              -not (Test-Path "C:\Program Files\Inno Setup 6\ISCC.exe")) {
+            choco install innosetup -y --no-progress
+          }
+
+      - name: Build and smoke-test the Python Setup
+        run: python packaging/build.py --installer --smoke-test
+
+      - name: Update ZIP (only to count the program files for the Setup window)
+        shell: pwsh
+        run: |
+          $ver = (Get-Content VERSION -Raw).Trim()
+          if (Test-Path dist\SteamIdleAutomation\installed.flag) { Remove-Item dist\SteamIdleAutomation\installed.flag }
+          Compress-Archive -Path "dist\SteamIdleAutomation\*" -DestinationPath "dist\SteamIdleAutomation-v$ver-Python-Tkinter-windows-x64-Update.zip" -Force
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: preview-python-x64
+          path: |
+            dist/*-Python-Tkinter-Setup.exe
+            dist/*-Python-Tkinter-windows-x64-Update.zip
+          if-no-files-found: error
+          retention-days: 1
+
+  flutter-x64:
+    runs-on: windows-latest
+    steps:
+      - name: Check out the pull request head (SHA-256 repository)
+        shell: bash
+        env:
+          TOKEN: ${{ github.token }}
+          SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth 1 origin "$SHA"
+          git checkout -q FETCH_HEAD
+
+      - name: Set up Flutter (stable)
+        uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
+        with:
+          channel: stable
+          cache: true
+
+      - name: Fetch the pinned SQLite amalgamation (v3.7.6, compiled into the Flutter app)
+        shell: bash
+        run: python3 packaging/sqlite_latest.py --fetch || python packaging/sqlite_latest.py --fetch
+
+      - name: Build Flutter Windows x64 Release + native Dart FFI worker
+        # the Flutter tests run in tests.yml at the same time; this job only builds
+        shell: pwsh
+        run: |
+          $ver = (Get-Content VERSION -Raw).Trim()
+          Set-Location flutter_preview
+          flutter build windows --release --build-name $ver
+          Push-Location worker; dart pub get; dart compile exe bin\steam_worker.dart -o ..\build\windows\x64\runner\Release\steam_worker.exe; Pop-Location
+          if (-not (Test-Path build\windows\x64\runner\Release\steam_worker.exe)) { throw "steam_worker.exe was not built" }
+
+      - name: Flutter Setup + Update ZIP
+        shell: pwsh
+        run: |
+          $ver = (Get-Content VERSION -Raw).Trim()
+          New-Item -ItemType Directory -Force -Path dist | Out-Null
+          Compress-Archive -Path "flutter_preview\build\windows\x64\runner\Release\*" `
+            -DestinationPath "dist\SteamIdleAutomation-v$ver-Flutter-Dart-windows-x64-Update.zip" -Force
+          $iscc = (Get-Command iscc -ErrorAction SilentlyContinue)?.Source
+          if (-not $iscc) {
+            foreach ($p in @("C:\Program Files (x86)\Inno Setup 6\ISCC.exe", "C:\Program Files\Inno Setup 6\ISCC.exe")) {
+              if (Test-Path $p) { $iscc = $p; break }
+            }
+          }
+          if (-not $iscc) { choco install innosetup -y --no-progress; $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" }
+          & $iscc "/DAppVersion=$ver" packaging\installer_flutter.iss
+          if ($LASTEXITCODE) { throw "Flutter Setup failed" }
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: preview-flutter-x64
+          path: |
+            dist/*-Flutter-Dart-Setup.exe
+            dist/*-Flutter-Dart-windows-x64-Update.zip
+          if-no-files-found: error
+          retention-days: 1
+
+  windows-setup:
+    needs: [python-x64, flutter-x64]
+    runs-on: windows-latest
+    steps:
+      - name: Check out the pull request head (SHA-256 repository)
+        shell: bash
+        env:
+          TOKEN: ${{ github.token }}
+          SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth 1 origin "$SHA"
+          git checkout -q FETCH_HEAD
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: preview-*-x64
+          path: dist
+          merge-multiple: true
+
+      - name: Set up Flutter (stable)
+        uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
+        with:
+          channel: stable
+          cache: true
+
+      - name: Build the animated Setup window
+        shell: pwsh
+        run: |
+          $ver = (Get-Content VERSION -Raw).Trim()
+          Set-Location installer_ui
+          flutter pub get
+          flutter build windows --release --build-name $ver
+          if (-not (Test-Path build\windows\x64\runner\Release\sia_setup.exe)) { throw "Setup window missing" }
+
+      - name: Build the Windows Setup (x64 programs)
+        shell: pwsh
+        run: |
+          $ver = (Get-Content VERSION -Raw).Trim()
+          Add-Type -AssemblyName System.IO.Compression.FileSystem
+          function Count($name) {
+            $z = [IO.Compression.ZipFile]::OpenRead((Resolve-Path "dist\SteamIdleAutomation-v$ver-$name-Update.zip"))
+            try { ($z.Entries | Where-Object { $_.Name }).Count + 1 } finally { $z.Dispose() }
+          }
+          $counts = @("/DPyFilesX64=$(Count 'Python-Tkinter-windows-x64')", "/DFlFilesX64=$(Count 'Flutter-Dart-windows-x64')")
+          $iscc = (Get-Command iscc -ErrorAction SilentlyContinue)?.Source
+          if (-not $iscc) {
+            foreach ($p in @("C:\Program Files (x86)\Inno Setup 6\ISCC.exe", "C:\Program Files\Inno Setup 6\ISCC.exe")) {
+              if (Test-Path $p) { $iscc = $p; break }
+            }
+          }
+          if (-not $iscc) { choco install innosetup -y --no-progress; $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" }
+          & $iscc "/DAppVersion=$ver" @counts packaging\installer_combo.iss
+          if ($LASTEXITCODE) { throw "Windows Setup failed" }
+          $exe = "dist\SteamIdleAutomation-v$ver-Windows-Setup.exe"
+          "{0}  {1:N1} MB" -f $exe, ((Get-Item $exe).Length / 1MB)
+
+      - name: Self-test – the Setup window starts from the finished Setup
+        shell: pwsh
+        run: |
+          $ver = (Get-Content VERSION -Raw).Trim()
+          $out = "$env:RUNNER_TEMP\selftest.json"
+          Start-Process "dist\SteamIdleAutomation-v$ver-Windows-Setup.exe" -Wait -ArgumentList "/SIASELFTEST=$out", "/LOG=$env:RUNNER_TEMP\ui.log"
+          if (-not (Test-Path $out)) { throw "the Setup window did not start" }
+          Get-Content $out -Raw
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: preview-windows-setup
+          path: dist/*-Windows-Setup.exe
+          if-no-files-found: error
+          retention-days: 7

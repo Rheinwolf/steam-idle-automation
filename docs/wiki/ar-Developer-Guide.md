@@ -47,6 +47,10 @@ cd flutter_preview && flutter test
 
 يجري بحث المتجر مرة لكل نوع محتوى (`stream_all_kinds` / `FreeScanOptions.onlyKind`)، والأنواع المعروضة أولًا؛ ويُطبَّق الفلتر عند العرض (`cached_kinds_view` / `filterAndSort`). ينفّذ `cache_store` عملية `wal_checkpoint` سلبية بعد كل حفظ و`TRUNCATE` عند الإغلاق؛ ويعدّ `info()` جزء `items` إدخالات وكل الصفوف حجمًا.
 
+## مثبّت المعاينة لكل طلب سحب (3.7.8)
+
+يبني `.github/workflows/preview-setup.yml` مثبّتي Python وFlutter لمعمارية x64 بالتوازي، ثم الملف المشترك `…-Windows-Setup.exe` عبر `installer_combo.iss` (من دون برامج ARM64، إذ لا يضيفها السكربت إلا إن وُجدت)، ويشغّل الاختبار الذاتي لنافذة المثبّت ويرفعه كأثر باسم `preview-windows-setup` (يُحفظ 7 أيام). ويلغي أي دفع أحدث إلى طلب السحب نفسه البناء الأقدم.
+
 ## إبقاء هذا الويكي محدّثًا
 
 يعيش الويكي في **`docs/wiki/`** داخل المستودع. ينسخه سير العمل `wiki.yml` إلى ويكي GitHub مع كل دفع إلى `main` يمسّ `docs/wiki/`. **لا تحرّر الصفحات على موقع الويكي** – فهي تُستبدل.

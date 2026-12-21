@@ -47,6 +47,10 @@ Beide Programme nutzen die in `third_party/sqlite` festgelegte SQLite (`VERSION.
 
 Die Store-Suche läuft einmal pro Inhaltsart (`stream_all_kinds` / `FreeScanOptions.onlyKind`), angezeigte Arten zuerst; gefiltert wird beim Anzeigen (`cached_kinds_view` / `filterAndSort`). `cache_store` macht nach jedem Speichern einen passiven `wal_checkpoint` und beim Schließen `TRUNCATE`; `info()` zählt den Teil `items` als Einträge und jede Zeile als Größe.
 
+## Vorab-Setup pro Pull Request (3.7.8)
+
+`.github/workflows/preview-setup.yml` baut die x64-Setups von Python und Flutter parallel, danach mit `installer_combo.iss` das gemeinsame `…-Windows-Setup.exe` (die ARM64-Programme fehlen, das Skript nimmt sie nur auf, wenn sie da sind), führt den Selbsttest des Setup-Fensters aus und lädt es als Artefakt `preview-windows-setup` hoch (7 Tage aufbewahrt). Ein neuerer Push auf denselben Pull Request bricht den älteren Bau ab.
+
 ## Dieses Wiki aktuell halten
 
 Das Wiki liegt in **`docs/wiki/`** im Repository. Der Workflow `wiki.yml` kopiert es bei jedem Push auf `main`, der `docs/wiki/` ändert, ins GitHub-Wiki. **Seiten nicht auf der Wiki-Website bearbeiten** – sie werden überschrieben.

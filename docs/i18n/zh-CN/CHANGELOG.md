@@ -9,6 +9,11 @@ Steam Idle Automation 由两个独立程序组成，每个程序都有自己的�
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.7.8] – 2026-12-21
+
+### 新增 – 在发布前试用新版本
+- **每个拉取请求都有预览安装程序：** 新的工作流会在拉取请求创建或更新后立即与测试并行构建包含两个程序（x64）的 Windows 安装程序。大约 15 分钟后即可安装试用，无需等测试、合并和整个发布流程结束。正式发布的安装程序仍然包含两种架构（x64 和 ARM64）。
+
 ## [3.7.7] – 2026-12-21
 
 ### 修复 – 缓存管理实时显示正确的数字
