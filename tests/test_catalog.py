@@ -328,6 +328,39 @@ class CountsFirstTests(unittest.TestCase):
         cat.apps[5] = catalog.CatalogApp("none", 1, 0)
         self.assertEqual(cat.profile_candidates(), {1: 12, 2: 1})
 
+    def test_unreleased_free_apps_stay_out_of_free_packages(self) -> None:
+        """v3.8.8: Steam calls thousands of "Coming soon" games free – nothing to add yet.
+
+        Tobias' list grew from ~24,700 to ~29,400: 4,648 catalog apps, all free to play,
+        no package, unreleased. Free apps from before v3.8.8 (release unknown) wait too.
+        """
+        cat = catalog.SteamCatalog(None)
+        cat.set_details(1, {"success": 1, "type": 0, "is_free": True,
+                            "release": {"is_coming_soon": True}}, 1000.0)
+        cat.set_details(2, {"success": 1, "type": 0, "is_free": True,
+                            "release": {"is_coming_soon": False, "steam_release_date": 1}}, 1000.0)
+        cat.apps[3] = catalog.CatalogApp("pre-3.8.8", kind=0, free=True, details_at=1000.0)
+        self.assertTrue(cat.apps[1].coming_soon)
+        self.assertFalse(cat.apps[2].coming_soon)
+        self.assertIsNone(cat.apps[3].coming_soon)
+        found = catalog.free_candidates(cat, {0}, now=1000.0)
+        self.assertEqual([a for a, _p, _n in found], [2])
+        self.assertEqual(catalog.stats(cat).free_now, 2)       # unreleased is not "free now"
+        self.assertEqual(cat.needs_details(now=1000.0), [3])    # unknown release is asked again
+        row = catalog._app_to_json(cat.apps[1])
+        self.assertIs(row["soon"], True)
+        self.assertTrue(catalog._app_from_json(row).coming_soon)
+        self.assertNotIn("soon", catalog._app_to_json(cat.apps[3]))
+        cat.set_details(1, {"success": 1, "type": 0, "is_free": True,
+                            "release": {"is_coming_soon": False}}, 2000.0)   # it came out
+        self.assertEqual([a for a, _p, _n in catalog.free_candidates(cat, {0}, now=2000.0)], [1, 2])
+
+    def test_store_details_ask_for_the_release(self) -> None:
+        steam = FakeSteam([], {}, items={5: {"type": 0}})
+        catalog.fetch_store_items([5], steam)
+        query = dict(urllib.parse.parse_qsl(urllib.parse.urlsplit(steam.calls[0]).query))
+        self.assertTrue(json.loads(query["input_json"])["data_request"]["include_release"])
+
     def test_needs_details_never_asked_first_then_oldest(self) -> None:
         cat = catalog.SteamCatalog(None)
         cat.apps[9] = catalog.CatalogApp("old", details_at=100.0)

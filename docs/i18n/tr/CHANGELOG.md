@@ -9,6 +9,14 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.8.8] – 2026-12-21
+
+### Düzeltildi – Free Packages çıkmamış oyunları listeliyordu
+- **Yaklaşık 4.600 ölü kayıt daha az:** tüm Steam kataloğu, Steam'in "ücretsiz" dediği her uygulamayı Free Packages listesine ekliyordu – *Çok yakında* olarak duyurulup hiç çıkmamış binlerce oyun dahil. Bunlar için hesaba eklenecek bir şey yok; bu yüzden demo filtresi kapalı olduğu halde liste yaklaşık 24.700'den 29.400'e çıktı (demo yoktu). Katalog artık çıkış durumunu da saklıyor; çıkmamış uygulamalar önbellekte kalır ve Steam onları yayımladığı gün kendiliğinden Free Packages'ta görünür – yeni tarama olmadan.
+- **Durum satırı yalnızca gösterileni sayar:** gizli demo taraması çalışırken (demoları demo anahtarı için hazır tutar) bir istek sınırı mesajı demo sayılarını gösteriyordu ("35.425 / 35.425"). Artık görünen listenin sayılarını gösterir.
+- **Güncellemeden sonra:** katalog ücretsiz uygulamalarının çıkış durumunu Steam'e bir kez sorar (arka planda birkaç dakika); o zamana kadar bu katalog eklemeleri dışarıda kalır.
+- **Testler:** +3 Python (`tests/test_catalog.py`, `tests/test_free_all_kinds.py`), +1 Flutter (`test/catalog_test.dart`)
+
 ## [3.8.5] – 2026-12-21
 
 ### Eklendi – Liquid Glass'lı yeni yerel iPhone uygulaması

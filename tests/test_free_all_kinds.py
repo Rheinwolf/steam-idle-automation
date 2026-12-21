@@ -40,6 +40,22 @@ class FreeAllKindsTests(unittest.TestCase):
         self.assertNotIn("c1=21,998|c2=|q=|s=Released_DESC", cache.searches)   # mixed kinds dropped
         self.assertTrue(all(301 not in p for p in pages))
 
+    def test_waits_of_the_hidden_demo_scan_report_the_shown_list(self) -> None:
+        """v3.8.8: "Rate limit at 35,425 / 35,425" with demos off – those were the demos."""
+        waits: list[tuple[str, int, int]] = []
+
+        def stream(sub, cache, *, on_page=None, stop_event=None, on_wait=None, **_kw):
+            entry = self.fake_stream(sub, cache, on_page=on_page, stop_event=stop_event)
+            if on_wait is not None:
+                on_wait("rate_limit", 15.0, 1, 35425, 35425)
+            return entry
+
+        fp.stream_all_kinds(self.flt, fp.FreePackageCache(), stream_fn=stream,
+                            on_wait=lambda kind, _r, _a, loaded, total: waits.append((kind, loaded, total)))
+        self.assertEqual(waits[:2], [("rate_limit", 35425, 35425)] * 2)   # shown kinds: their own scan
+        self.assertTrue(all(w == ("rate_limit", 4, 4) for w in waits[2:]))  # hidden: the shown list
+        self.assertEqual(len(waits), len(fp.FREE_KIND_FLAGS))
+
     def test_switching_demos_on_shows_them_without_a_scan(self) -> None:
         cache = fp.FreePackageCache()
         fp.stream_all_kinds(self.flt, cache, stream_fn=self.fake_stream)

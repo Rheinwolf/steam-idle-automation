@@ -84,3 +84,5 @@ Vérifie toutes les N heures les nouvelles offres (`free_watch_hours`, 0 = désa
 ## Nettoyer les licences gratuites (3.1.3)
 
 Liste les licences gratuites de votre compte avec type (jeu, démo, DLC, logiciel) et succès. Retirez celles dont vous ne voulez pas (ex. toutes les démos). **Les jeux avec succès sont protégés** par défaut.
+
+**Pourquoi Free Packages affichait soudain ~29 000 entrées au lieu de ~24 700 ?** Jusqu'à 3.8.7, le catalogue Steam complet ajoutait environ 4 600 jeux annoncés mais non sortis (*Bientôt disponible*) que Steam dit gratuits. Aucune démo. Depuis 3.8.8 ils restent dans le cache et n'apparaissent qu'à leur sortie.

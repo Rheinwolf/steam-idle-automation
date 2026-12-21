@@ -84,3 +84,5 @@ Co N godzin sprawdza nowe rozdawnictwa (`free_watch_hours`, 0 = wył.) i je odbi
 ## Porządkowanie darmowych licencji (3.1.3)
 
 Pokazuje darmowe licencje konta z rodzajem (gra, demo, DLC, oprogramowanie) i osiągnięciami. Usuń, czego nie chcesz (np. wszystkie dema). **Gry z osiągnięciami są domyślnie chronione.**
+
+**Dlaczego Free Packages nagle pokazywało ~29 000 pozycji zamiast ~24 700?** Do 3.8.7 pełny katalog Steam dodawał około 4600 zapowiedzianych, ale niewydanych (*Wkrótce*) gier, które Steam nazywa darmowymi. Dem nie było. Od 3.8.8 zostają w pamięci podręcznej i pojawiają się dopiero po wydaniu.
