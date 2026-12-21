@@ -124,6 +124,8 @@ def _pyinstaller_common(version: str, *, windowed: bool = True) -> list[str]:
     # The manual (wiki, 17 languages): AI assistants read it through MCP (get_help, sia://help/…)
     cmd += ["--add-data", f"{WIKI}{os.pathsep}docs/wiki"]
     cmd += ["--hidden-import", "steam_idle.mcp_stdio"]
+    # Claude Desktop extension, opened by "Connect Claude" (packaging/gen_mcp_files.py)
+    cmd += ["--add-data", f"{ROOT / 'assets' / 'steam-idle.mcpb'}{os.pathsep}assets"]
     if _X64_WORKER is not None:
         # Windows ARM64: Valve's Steam DLL is x64-only, so workers run in this bundled x64 helper
         cmd += ["--add-binary", f"{_X64_WORKER}{os.pathsep}."]

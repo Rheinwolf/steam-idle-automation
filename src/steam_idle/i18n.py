@@ -1525,7 +1525,6 @@ TEXTS = {
         "ai_control_hint": "Off = read-only. Even with control on, an AI must ask you before it unlocks achievements. Keys, cookies and the phone code are never handed out.",
         "ai_connect_claude": "Connect Claude Desktop",
         "ai_other_apps": "Other AI apps…",
-        "ai_connect_hint": "One click: the entry is written into Claude Desktop's settings. Then quit Claude Desktop completely (tray icon → Quit) and start it again.",
         "ai_address": "Address",
         "ai_copy": "Copy",
         "ai_key": "Key",
@@ -3162,7 +3161,6 @@ TEXTS = {
         "ai_control_hint": "Aus = nur lesen. Auch mit Steuern muss eine KI dich fragen, bevor sie Achievements freischaltet. Schlüssel, Cookies und der Handy-Code werden nie herausgegeben.",
         "ai_connect_claude": "Claude Desktop verbinden",
         "ai_other_apps": "Andere KI-Apps…",
-        "ai_connect_hint": "Ein Klick: Der Eintrag wird in die Einstellungen von Claude Desktop geschrieben. Danach Claude Desktop ganz beenden (Symbol unten rechts → Beenden) und neu starten.",
         "ai_address": "Adresse",
         "ai_copy": "Kopieren",
         "ai_key": "Schlüssel",
@@ -3302,6 +3300,12 @@ for _lang, _texts in _SAVE_EDITOR_TEXTS.items():
 from .i18n_store_search import TEXTS as _STORE_SEARCH_TEXTS  # noqa: E402
 
 for _lang, _texts in _STORE_SEARCH_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
+# v3.9.9: Claude assistant and advanced AI options, also in their own file (all 17 languages)
+from .i18n_ai import TEXTS as _AI_TEXTS  # noqa: E402
+
+for _lang, _texts in _AI_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
 # Shown in Settings in this order, each in its own language.
