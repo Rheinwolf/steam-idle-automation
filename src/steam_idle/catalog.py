@@ -64,7 +64,8 @@ STORE_COUNTRY = "DE"
 # v3.9.2: store details carry everything the Store search filters on (reviews, release date,
 # platforms, tags, categories, developer/publisher). Apps answered before have version 0/1 and
 # are asked once more – about 25 minutes for the whole catalog.
-DETAILS_VERSION = 2
+# v3.9.4: version 3 adds the supported languages (Free Packages fine filter).
+DETAILS_VERSION = 3
 TAGS_KEPT = 20                  # the store page shows 20 tags per app, ordered by votes
 PLATFORM_WINDOWS, PLATFORM_MAC, PLATFORM_LINUX, PLATFORM_VR = 1, 2, 4, 8
 CATEGORY_ACHIEVEMENTS = 22
@@ -124,6 +125,8 @@ class CatalogApp:
     cats: tuple = ()                     # store category IDs (players, features, controller)
     dev: str = ""                        # developers, comma separated
     pub: str = ""                        # publishers, comma separated
+    langs: tuple = ()                    # v3.9.4: ELanguage numbers the app supports at all
+    audio: tuple = ()                    # … and those with full audio
     dv: int = 0
 
     @property
@@ -183,6 +186,10 @@ def _app_to_json(e: CatalogApp) -> dict:
                 out["dev"] = e.dev
             if e.pub:
                 out["pub"] = e.pub
+            if e.langs:
+                out["langs"] = list(e.langs)
+            if e.audio:
+                out["audio"] = list(e.audio)
     return out
 
 
@@ -217,6 +224,7 @@ def _app_from_json(val: dict) -> CatalogApp:
         deck=int(val.get("deck") or 0) if isinstance(val.get("deck"), int) else 0,
         tags=_ints(val.get("tags")), cats=_ints(val.get("cats")),
         dev=str(val.get("dev") or ""), pub=str(val.get("pub") or ""),
+        langs=_ints(val.get("langs")), audio=_ints(val.get("audio")),
         dv=int(val.get("dv") or 0) if isinstance(val.get("dv"), int) else 0)
 
 
@@ -263,7 +271,7 @@ class SteamCatalog:
         # as never asked – Free Packages leaves them out until it is known.
         never = sorted(a for a, e in self.apps.items()
                        if not e.details_at or (e.free_now and e.coming_soon is None))
-        # v3.9.2: store apps answered before the Store search existed lack its fields
+        # v3.9.2 / v3.9.4: store apps answered by an older version lack some fields
         upgrade = sorted(a for a, e in self.apps.items()
                          if e.details_at and e.kind is not None and e.kind >= 0 and e.dv < DETAILS_VERSION
                          and not (e.free_now and e.coming_soon is None)
@@ -446,6 +454,17 @@ class SteamCatalog:
             return ", ".join(seen)
 
         entry.dev, entry.pub = names("developers"), names("publishers")
+        # v3.9.4: interface, full audio or subtitles in a language count as "supported"
+        langs: set[int] = set()
+        audio: set[int] = set()
+        for row in item.get("supported_languages") or []:
+            if not isinstance(row, dict) or not isinstance(row.get("elanguage"), int) or row["elanguage"] < 0:
+                continue
+            if row.get("supported") or row.get("full_audio") or row.get("subtitles"):
+                langs.add(row["elanguage"])
+            if row.get("full_audio"):
+                audio.add(row["elanguage"])
+        entry.langs, entry.audio = tuple(sorted(langs)), tuple(sorted(audio))
 
     def add_found(self, appid: int) -> bool:
         """An app found through another one (a game's demo). True when it is new to the catalog."""
@@ -542,7 +561,8 @@ def fetch_store_items(appids: list[int], opener: Callable[..., Any] = urllib.req
     req = {"ids": [{"appid": a} for a in appids],
            "context": {"language": "english", "country_code": country},
            "data_request": {"include_basic_info": True, "include_release": True, "include_reviews": True,
-                            "include_platforms": True, "include_tag_count": TAGS_KEPT}}
+                            "include_platforms": True, "include_tag_count": TAGS_KEPT,
+                            "include_supported_languages": True}}
     url = STORE_ITEMS_URL + "?" + urllib.parse.urlencode({"input_json": json.dumps(req, separators=(",", ":"))})
     data = _get_json(url, opener, timeout=60)
     items = (data.get("response") or {}).get("store_items") or []

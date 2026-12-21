@@ -254,6 +254,7 @@ Het programma spreekt **MCP** (Model Context Protocol), de open standaard die Cl
 | 3.9.1 | Fix: muiswiel scrolde ook het venster achter een dialoog | ✅ |
 | 3.9.2 | Tabblad Store zoeken: hele Steam-catalogus, filters, voorinstellingen, eigen games verbergen | ✅ |
 | 3.9.3 | Updatevenster toont gezamenlijke wijzigingen; update met één klik bij installatie voor alle gebruikers | ✅ |
+| 3.9.4 | Free Packages: fijnfilter op beoordeling, tags en taal, playtests, pauze terwijl je speelt | ✅ |
 | 3.9.5 | Idlen pauzeert terwijl je op een ander apparaat speelt (bijv. Steam Deck) | ✅ |
 | 3.9.6 | Collecties vullen zichzelf met regels (demo's, 100 %, genre, tags, beoordeling …), met voorbeeld en back-up | ✅ |
 
