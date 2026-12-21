@@ -4,6 +4,11 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [3.9.0] – 2026-12-21
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+- **Tests:** +4 (`flutter_preview/test/save_browser_test.dart`)
+
 ## [3.8.6] – 2026-12-21
 
 ### Added – The Flutter program speaks 17 languages

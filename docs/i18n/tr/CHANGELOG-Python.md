@@ -5,6 +5,11 @@
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
 
+## [3.9.0] – 2026-12-21
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+- **Testler:** +10 (`tests/test_save_browser.py`, `tests/test_savegames.py`)
+
 ## [3.8.7] – 2026-12-21
 
 ### Düzeltildi – Pencere "Güncellemeleri denetle"de donuyordu

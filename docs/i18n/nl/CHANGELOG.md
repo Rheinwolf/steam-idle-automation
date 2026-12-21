@@ -9,6 +9,14 @@ Steam Idle Automation bestaat uit twee zelfstandige programma's, elk met een eig
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.9.0] – 2026-12-21
+
+### Toegevoegd – Savegames krijgen een eigen tabblad
+- **Nieuw hoofdtabblad *💾 Savegames*:** elk spel uit je bibliotheek in één lijst, met daarnaast de savegames die op deze pc gevonden zijn (Steam Cloud-mappen en Ludusavi-locaties): bron, bestanden, grootte, laatste wijziging en de back-ups tot nu toe. Zoek op naam of AppID, toon alle spellen, alleen met of alleen zonder savegame, en sorteer op naam, laatste wijziging, grootte of AppID – wat er ook idlet.
+- **Eén klik naar de editor:** *✏ Savegame bewerken…*, *💾 Nu back-uppen*, *📂 Map openen* en *Locaties tonen* werken op het gekozen spel; *📄 Willekeurig bestand openen…* opent een savegame die de zoekfunctie niet vond. Voorheen zat de editor vier klikken diep onder *Instellingen → Extra's → Savegames*.
+- **Rechtsklik in de spellenlijst:** *✏ Savegame bewerken…* opent de editor direct voor dat spel, *🗂 Savegames …* opent het back-upvenster met het spel al geselecteerd.
+- **Opties onder ‘Geavanceerd’, aanbevolen standaarden:** automatisch zoeken bij het openen van het tabblad, ook savegames van spellen buiten de bibliotheek tonen, back-ups tonen en wat een dubbelklik doet (bewerken, locaties, map, back-up; in het Flutter-programma lang drukken). Opgeslagen in `config.json` (`savetab_*`).
+
 ## [3.8.5] – 2026-12-21
 
 ### Toegevoegd – Nieuwe native iPhone-app met Liquid Glass

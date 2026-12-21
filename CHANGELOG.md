@@ -9,6 +9,14 @@ Steam Idle Automation consists of two separate programs. Each one has its own ch
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.9.0] – 2026-12-21
+
+### Added – Savegames get their own tab
+- **New main tab *💾 Savegames*:** every game of your library in one list, with the saves found on this PC next to it (Steam Cloud folders and the Ludusavi places): source, files, size, last change and the backups made so far. Search by name or AppID, show all games, only those with saves or only those without, and sort by name, last change, size or AppID – no matter what is idling.
+- **One click to the editor:** *✏ Edit save…*, *💾 Back up now*, *📂 Open folder* and *Show places* work on the selected game; *📄 Open any file…* opens a save the search did not find. Before, the savegame editor was four clicks deep under *Settings → Extras → Savegames*.
+- **Right-click in the game list:** *✏ Edit save…* opens the editor for that game right away, *🗂 Savegames …* opens the backup window with the game already selected.
+- **Options under Advanced, recommended defaults:** search automatically when the tab opens, also list saves of games that are not in the library, show backups, and what a double-click does (edit, show places, open folder, back up; in the Flutter program a long press). Stored in `config.json` (`savetab_*`).
+
 ## [3.8.5] – 2026-12-21
 
 ### Added – New native iPhone app with Liquid Glass

@@ -144,6 +144,14 @@ class SavegameTests(unittest.TestCase):
                 dupes = sorted({k for k in keys if keys.count(k) > 1})
                 self.assertEqual(dupes, [], f"duplicate i18n keys: {dupes}")
 
+    def test_find_index_picks_game_with_most_files(self):
+        saves = [sg.SaveSet(1, 10, None, files=1), sg.SaveSet(1, 20, None, files=2),
+                 sg.SaveSet(2, 20, None, files=5)]
+        self.assertEqual(sg.find_index(saves, 20), 2)
+        self.assertEqual(sg.find_index(saves, 10), 0)
+        self.assertIsNone(sg.find_index(saves, 30))
+        self.assertIsNone(sg.find_index([], 10))
+
     def test_normalize_keep(self):
         self.assertEqual(sg.normalize_keep("3"), 3)
         self.assertEqual(sg.normalize_keep("-1"), 0)
@@ -206,6 +214,20 @@ class SavegameWindowTests(unittest.TestCase):
                         self.assertEqual(len(trees[1].get_children()), 1)
                         self.assertEqual(len(sg.list_backups(cfg.DATA_DIR / "savegames")), 1)
                         win.destroy()
+                        # v3.9.0: right-click "Edit save…" in the game list selects the game and opens the editor
+                        opened = []
+                        with mock.patch.object(app, "_open_save_editor", lambda parent, save=None, **k: opened.append(save)):
+                            app._open_savegames(focus_appid=620, edit=True)
+                            pump(lambda: opened)
+                            self.assertEqual([s.appid for s in opened], [620])
+                            app._open_savegames(focus_appid=999999, edit=True)
+                            root.update()
+                            time.sleep(0.3)
+                            pump(lambda: False)
+                            self.assertEqual(len(opened), 1)
+                        for w in root.winfo_children():
+                            if isinstance(w, tk.Toplevel):
+                                w.destroy()
                 finally:
                     app._dlog.remove_listener(app._on_dlog_entry)
                     root.destroy()

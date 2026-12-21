@@ -248,6 +248,7 @@ Le programme parle **MCP** (Model Context Protocol), le standard ouvert que comp
 | 3.8.5 | App iPhone native avec Liquid Glass (iOS 26), nouvelles icônes, 26 options d'apparence | ✅ |
 | 3.8.6 | Interface Flutter en 17 langues, suit la langue du système | ✅ |
 | 3.8.7 | Correctif : la fenêtre Python se figeait sur « Rechercher une mise à jour » | ✅ |
+| 3.9.0 | Onglet Sauvegardes : chercher dans toute la bibliothèque, modifier, sauvegarder ou ouvrir en un clic ; clic droit → Modifier la sauvegarde | ✅ |
 
 ## Communauté
 

@@ -38,6 +38,7 @@ import 'core/live_target.dart';
 import 'core/refund_guard.dart';
 import 'core/collections_tidy.dart';
 import 'core/ludusavi.dart';
+import 'core/save_browser.dart';
 import 'core/save_editor.dart';
 import 'core/savegames.dart';
 import 'core/stats_dashboard.dart';
@@ -65,7 +66,7 @@ import 'core/ach_potential.dart';
 import 'core/catalog.dart';
 
 /// The one place for the app version (window, sidebar, debug log).
-const String kAppVersion = '3.8.7';
+const String kAppVersion = '3.9.0';
 
 void main(List<String> args) {
   Autostart.launchArgs = args;
@@ -2997,6 +2998,8 @@ class _PreviewShellState extends State<PreviewShell>
         _ctxItem('stats_edit', Icons.query_stats_rounded, tr('📊 Statistiken bearbeiten (Werte ändern) …'),
             enabled: _usingRealSteam),
       _ctxItem('store', Icons.public_rounded, tr('Steam-Seite öffnen')),
+      _ctxItem('save_edit', Icons.edit_note_rounded, tr('✏ Spielstand bearbeiten…'), enabled: _usingRealSteam),
+      _ctxItem('savegames', Icons.save_alt_rounded, tr('Spielstände …'), enabled: _usingRealSteam),
       _ctxItem('copy', Icons.copy_rounded, tr('AppID {0} kopieren', [g.appid])),
     ];
     final choice = await _showCtxMenu(pos, items);
@@ -3034,6 +3037,10 @@ class _PreviewShellState extends State<PreviewShell>
         _showToast(tr('↻ {0} wieder in der Achievement-Liste.', [g.name]));
       case 'store':
         _openSteamStore(g.appid);
+      case 'save_edit':
+        await _openSavegames(focusAppid: g.appid, edit: true);
+      case 'savegames':
+        await _openSavegames(focusAppid: g.appid);
       case 'copy':
         await _copyToClipboard('${g.appid}', 'AppID');
     }
@@ -4453,7 +4460,9 @@ class _PreviewShellState extends State<PreviewShell>
     );
   }
 
-  Future<void> _openSavegames() async {
+  /// [focusAppid] marks that game once the list is loaded; [edit] then opens the
+  /// savegame editor for it (v3.9.0: right-click in the game list).
+  Future<void> _openSavegames({int focusAppid = 0, bool edit = false}) async {
     final steamDir = await SteamLibraryService.findSteamDir(_userConfig.steamPath);
     if (!mounted) return;
     if (steamDir == null) {
@@ -4545,6 +4554,21 @@ class _PreviewShellState extends State<PreviewShell>
             busy = false;
             status = summary();
           });
+          if (focusAppid > 0) {
+            final idx = Savegames.findIndex(s, focusAppid);
+            final wanted = focusAppid;
+            focusAppid = 0;
+            if (idx == null) {
+              setD(() => status = tr('Für {0} wurden keine Spielstände gefunden – weder in der Steam Cloud noch an den Ludusavi-Speicherorten. Wähle ein anderes Spiel in der Liste oder trage unter „Erweitert“ einen Ordner ein.',
+                  [_gameName(wanted)]));
+            } else {
+              setD(() => picked.add(idx));
+              if (edit) {
+                await applyOptions();
+                await _openSaveEditor(s[idx]);
+              }
+            }
+          }
         }
 
         Future<void> runBackups(List<SaveSet> items) async {
@@ -7037,6 +7061,7 @@ class _PreviewShellState extends State<PreviewShell>
           _saveKeep = userState.config.savegameKeep;
           _ludOpts = LudOptions.fromConfig(userState.config.savegameLudusavi);
           _sedOpts = SedOptions.fromConfig(userState.config.saveEditor);
+          _svtOpts = SaveTabOptions.fromConfig(userState.config.saveTab);
           _collRules = userState.config.collectionsRules;
           _collPrefix = userState.config.collectionsPrefix;
           _wishHours = userState.config.wishlistCheckHours;
@@ -8739,6 +8764,7 @@ class _PreviewShellState extends State<PreviewShell>
                               NavTab.achievements => _buildAchievementsView(p),
                               NavTab.freePackages => _buildFreePackagesView(p),
                               NavTab.stats => _buildStatsView(p),
+                              NavTab.saves => _buildSavesView(p),
                               NavTab.logs => _buildLogView(p),
                               NavTab.settings => _buildSettingsView(p),
                             },
@@ -8886,6 +8912,7 @@ class _PreviewShellState extends State<PreviewShell>
             _freeRunning,
           ),
           _navItem(p, NavTab.stats, Icons.insights_rounded, tr('Statistik'), null, false),
+          _navItem(p, NavTab.saves, Icons.save_rounded, tr('Spielstände'), null, false),
           const SizedBox(height: 6),
           Divider(color: p.cardBorder),
           const SizedBox(height: 6),
@@ -8996,6 +9023,7 @@ class _PreviewShellState extends State<PreviewShell>
           onTap: () {
             setState(() => _tab = tab);
             if (tab == NavTab.stats) _loadStatsCache();
+            if (tab == NavTab.saves && _svtOpts.autoscan) unawaited(_svtScan());
           },
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 180),
@@ -12519,6 +12547,311 @@ class _PreviewShellState extends State<PreviewShell>
             ),
         ],
       ),
+    );
+  }
+
+  // -- v3.9.0: savegame tab – the whole library next to the saves on this PC ----------------
+  SaveTabOptions _svtOpts = SaveTabOptions();
+  List<SaveSet> _svtSaves = [];
+  List<SaveBackup> _svtBackups = [];
+  bool _svtScanned = false;
+  bool _svtBusy = false;
+  bool _svtAdv = false;
+  int? _svtSel;
+  String _svtStatus = '';
+  final TextEditingController _svtSearchCtrl = TextEditingController();
+
+  List<SaveTabRow> _svtRows() => SaveBrowser.buildRows(
+        [for (final g in _games) (g.appid, g.name)],
+        _svtSaves,
+        backups: _svtOpts.backups ? _svtBackups : const [],
+        query: _svtSearchCtrl.text,
+        show: _svtScanned ? _svtOpts.show : 'all',
+        extra: _svtOpts.extra,
+        sort: _svtOpts.sort,
+        names: _gameName,
+      );
+
+  Future<void> _svtSaveOptions() async {
+    await ConfigStore.savePatch(_svtOpts.toConfig());
+  }
+
+  /// Looks for the saves of the whole library (first visit of the tab, or the button).
+  Future<void> _svtScan({bool force = false}) async {
+    if (_svtBusy || (_svtScanned && !force)) return;
+    final steamDir = await SteamLibraryService.findSteamDir(_userConfig.steamPath);
+    if (!mounted) return;
+    if (steamDir == null) {
+      setState(() => _svtStatus = tr('Steam-Ordner nicht gefunden – bitte in den Einstellungen angeben.'));
+      return;
+    }
+    setState(() {
+      _svtBusy = true;
+      _svtStatus = tr('Lese Spielstände …');
+    });
+    final account = Savegames.accountId(await _wishSteamId());
+    var s = <SaveSet>[];
+    var b = <SaveBackup>[];
+    try {
+      s = await Savegames.scan(steamDir.path, account: account, names: _gameName);
+      final o = _ludOpts;
+      if (o.enabled && o.scope != kLudScopeOff) {
+        if (mounted) setState(() => _svtStatus = tr('Suche Spielstand-Orte …'));
+        try {
+          final found = await _ludFind(steamDir.path, account, o);
+          s = Savegames.merge(o.includeCloud ? s : [], found, account: account);
+        } catch (e) {
+          _addLog(tr('Ludusavi-Datenbank konnte nicht geladen werden: {0}', ['$e']), tag: 'savegames', severity: 'warn');
+        }
+      }
+      b = await Savegames.listBackups(_saveDirPath);
+    } catch (e) {
+      _addLog(tr('Ludusavi-Datenbank konnte nicht geladen werden: {0}', ['$e']), tag: 'savegames', severity: 'warn');
+    }
+    if (!mounted) return;
+    setState(() {
+      _svtSaves = s;
+      _svtBackups = b;
+      _svtScanned = true;
+      _svtBusy = false;
+      _svtStatus = '';
+    });
+  }
+
+  Future<void> _svtAction(String action, SaveTabRow? r) async {
+    if (r == null) {
+      setState(() => _svtStatus = tr('Erst ein Spiel (oder eine Sicherung) auswählen.'));
+      return;
+    }
+    if (!_svtScanned) {
+      await _openSavegames(focusAppid: r.appid, edit: action == 'edit');
+      return;
+    }
+    final s = r.save;
+    if (s == null) {
+      setState(() => _svtStatus = tr('Für {0} wurden keine Spielstände gefunden – weder in der Steam Cloud noch an den Ludusavi-Speicherorten. Wähle ein anderes Spiel in der Liste oder trage unter „Erweitert“ einen Ordner ein.', [r.name]));
+      return;
+    }
+    switch (action) {
+      case 'edit':
+        await _openSaveEditor(s);
+      case 'places':
+        await _showSavePlaces(s);
+      case 'folder':
+        var dir = s.path;
+        if (dir == null) {
+          for (final loc in s.locations) {
+            final p = loc.path;
+            if (Directory(p).existsSync()) {
+              dir = p;
+              break;
+            }
+            if (File(p).existsSync()) {
+              dir = File(p).parent.path;
+              break;
+            }
+          }
+        }
+        if (dir == null || !Directory(dir).existsSync()) {
+          setState(() => _svtStatus = tr('Für {0} wurde kein Spielstand-Ordner gefunden.', [r.name]));
+        } else {
+          _openFolder(dir);
+        }
+      case 'backup':
+        setState(() => _svtStatus = tr('Sichere …'));
+        final lud = _ludOpts;
+        String msg;
+        try {
+          final b = await Savegames.backup(s, _saveDirPath,
+              keep: _saveKeep, maxFiles: lud.maxFiles, maxBytes: lud.maxMb * 1024 * 1024, registry: lud.registry);
+          _addLog(tr('Spielstände: Sicherung von {0} ({1}) -> {2}', [s.name, '${s.appid}', b.path]), tag: 'savegames');
+          msg = '💾 ${s.name} · ${StorageScan.humanSize(b.size)}';
+        } on SaveTooBig catch (e) {
+          msg = tr('Nicht gesichert: {0} ({1}) ist größer als die Sicherheitsbremse erlaubt ({2}). Stimmt das, unter „Erweitert“ hochsetzen.',
+              [s.name, '${s.appid}', e.detail]);
+          _addLog(msg, tag: 'savegames', severity: 'warn');
+        } on FileSystemException catch (e) {
+          msg = tr('Spielstände: Sicherung von {0} ({1}) fehlgeschlagen: {2}', [s.name, '${s.appid}', e.message]);
+          _addLog(msg, tag: 'savegames', severity: 'warn');
+        }
+        final all = await Savegames.listBackups(_saveDirPath);
+        if (!mounted) return;
+        setState(() {
+          _svtBackups = all;
+          _svtStatus = msg;
+        });
+    }
+  }
+
+  Future<void> _svtOpenFile() async {
+    final path = await _sedAsk(tr('📄 Beliebige Datei öffnen…'), tr('Datei'), '');
+    if (path == null || path.trim().isEmpty) return;
+    await _openSaveEditor(null, file: path.trim());
+  }
+
+  Widget _buildSavesView(AppPalette p) {
+    final rows = _svtRows();
+    final sel = rows.where((r) => r.appid == _svtSel).firstOrNull ?? rows.firstOrNull;
+    final (n, w, size) = SaveBrowser.summary(rows);
+    final status = _svtStatus.isNotEmpty
+        ? _svtStatus
+        : (_svtScanned
+            ? tr('{0} Spiele angezeigt · {1} mit Spielstand ({2})', ['$n', '$w', StorageScan.humanSize(size)])
+            : tr('Drücke „Spielstände suchen“ – dann zeigt die Liste, welche Spiele auf diesem PC Spielstände haben.'));
+    String when(double s) => s > 0 ? _saveWhen(s) : '';
+    final showLabels = {'all': tr('Alle Spiele'), 'with': tr('Nur mit Spielstand'), 'without': tr('Nur ohne Spielstand')};
+    final sortLabels = {'name': tr('Name'), 'modified': tr('Letzte Änderung'), 'size': tr('Größe'), 'appid': 'AppID'};
+    final dblLabels = {
+      'edit': tr('Spielstand bearbeiten'),
+      'places': tr('Speicherorte anzeigen'),
+      'folder': tr('Ordner öffnen'),
+      'backup': tr('jetzt sichern'),
+    };
+    final srcLabels = {'cloud': tr('Steam Cloud'), 'ludusavi': 'Ludusavi', 'both': tr('Cloud + Ludusavi')};
+    Widget drop(String key, String value, Map<String, String> labels, void Function(String) set) => DropdownButton<String>(
+          key: ValueKey(key),
+          value: value,
+          isDense: true,
+          dropdownColor: p.surface,
+          style: TextStyle(color: p.text, fontSize: 12.5),
+          items: [for (final e in labels.entries) DropdownMenuItem(value: e.key, child: Text(e.value))],
+          onChanged: (v) {
+            if (v == null) return;
+            setState(() => set(v));
+            unawaited(_svtSaveOptions());
+          },
+        );
+    Widget flag(String key, String label, bool value, void Function(bool) set) => Row(mainAxisSize: MainAxisSize.min, children: [
+          Checkbox(
+              key: ValueKey(key),
+              value: value,
+              onChanged: (v) {
+                setState(() => set(v == true));
+                unawaited(_svtSaveOptions());
+              }),
+          Text(label, style: TextStyle(color: p.text, fontSize: 12.5)),
+        ]);
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Wrap(spacing: 8, runSpacing: 8, crossAxisAlignment: WrapCrossAlignment.center, children: [
+          Text(tr('💾 Spielstände'), style: TextStyle(color: p.text, fontSize: 15, fontWeight: FontWeight.w800)),
+          FilledButton.icon(
+            key: const ValueKey('svt_scan'),
+            onPressed: _svtBusy ? null : () => unawaited(_svtScan(force: true)),
+            icon: const Icon(Icons.search_rounded, size: 15),
+            label: Text(tr('🔍 Spielstände suchen')),
+          ),
+          OutlinedButton.icon(
+            key: const ValueKey('svt_manage'),
+            onPressed: () => unawaited(_openSavegames()),
+            icon: const Icon(Icons.save_alt_rounded, size: 15),
+            label: Text(tr('Spielstände …')),
+          ),
+        ]),
+        const SizedBox(height: 6),
+        Text(tr('Jedes Spiel deiner Bibliothek mit den Spielständen, die auf diesem PC gefunden wurden (Steam-Cloud-Ordner und die Orte aus der Ludusavi-Datenbank). Suche nach Name oder AppID, dann bearbeiten, sichern oder den Ordner öffnen – egal, ob gerade etwas idlet.'), style: TextStyle(color: p.muted, fontSize: 12)),
+        const SizedBox(height: 8),
+        Wrap(spacing: 12, runSpacing: 6, crossAxisAlignment: WrapCrossAlignment.center, children: [
+          SizedBox(
+            width: 280,
+            child: TextField(
+              key: const ValueKey('svt_search'),
+              controller: _svtSearchCtrl,
+              onChanged: (_) => setState(() => _svtSel = null),
+              style: TextStyle(color: p.text, fontSize: 13),
+              decoration: InputDecoration(
+                isDense: true,
+                prefixIcon: const Icon(Icons.search_rounded, size: 18),
+                hintText: tr('Suchen:'),
+              ),
+            ),
+          ),
+          Text(tr('Anzeigen:'), style: TextStyle(color: p.muted, fontSize: 12.5)),
+          drop('svt_show', _svtOpts.show, showLabels, (v) => _svtOpts.show = v),
+          Text(tr('Sortieren:'), style: TextStyle(color: p.muted, fontSize: 12.5)),
+          drop('svt_sort', _svtOpts.sort, sortLabels, (v) => _svtOpts.sort = v),
+          TextButton(
+            key: const ValueKey('svt_adv'),
+            onPressed: () => setState(() => _svtAdv = !_svtAdv),
+            child: Text('${tr('Erweitert')} ${_svtAdv ? '▾' : '▸'}'),
+          ),
+        ]),
+        if (_svtAdv)
+          Wrap(spacing: 12, runSpacing: 4, crossAxisAlignment: WrapCrossAlignment.center, children: [
+            flag('svt_autoscan', tr('Beim Öffnen des Reiters automatisch suchen'), _svtOpts.autoscan, (v) => _svtOpts.autoscan = v),
+            flag('svt_extra', tr('Auch Spielstände von Spielen auflisten, die nicht in der Bibliothek sind'), _svtOpts.extra, (v) => _svtOpts.extra = v),
+            flag('svt_backups', tr('Sicherungen anzeigen (Anzahl und Datum der letzten)'), _svtOpts.backups, (v) => _svtOpts.backups = v),
+            Text(tr('Doppelklick:'), style: TextStyle(color: p.muted, fontSize: 12.5)),
+            drop('svt_double', _svtOpts.doubleClick, dblLabels, (v) => _svtOpts.doubleClick = v),
+          ]),
+        const SizedBox(height: 8),
+        Expanded(
+          child: Container(
+            decoration: BoxDecoration(
+              color: p.card,
+              borderRadius: BorderRadius.circular(p.cardRadius * 0.75),
+              border: Border.all(color: p.cardBorder),
+            ),
+            child: ListView.builder(
+              key: const ValueKey('svt_list'),
+              itemCount: rows.length,
+              itemBuilder: (ctx, i) {
+                final r = rows[i];
+                final picked = sel?.appid == r.appid;
+                final info = r.hasSave
+                    ? '${srcLabels[r.source] ?? r.source} · ${r.files} ${tr('Dateien')} · ${StorageScan.humanSize(r.size)} · ${tr('Letzte Änderung')}: ${when(r.modified)}'
+                    : (_svtScanned ? tr('– keine gefunden –') : '');
+                final bk = _svtOpts.backups && r.backups > 0 ? '  ·  💾 ${r.backups} (${when(r.lastBackup)})' : '';
+                return ListTile(
+                  key: ValueKey('svt_row_${r.appid}'),
+                  dense: true,
+                  selected: picked,
+                  selectedTileColor: p.accent.withValues(alpha: 0.14),
+                  title: Text(r.inLibrary ? r.name : '${r.name}  ${tr('(nicht in der Bibliothek)')}',
+                      style: TextStyle(
+                          color: r.hasSave || !_svtScanned ? p.text : p.muted, fontSize: 13, fontWeight: FontWeight.w600)),
+                  subtitle: Text('AppID ${r.appid}${info.isEmpty ? '' : ' · $info'}$bk',
+                      style: TextStyle(color: p.muted, fontSize: 11.5)),
+                  onTap: () => setState(() => _svtSel = r.appid),
+                  onLongPress: () => unawaited(_svtAction(_svtOpts.doubleClick, r)),
+                  trailing: IconButton(
+                    key: ValueKey('svt_edit_${r.appid}'),
+                    tooltip: tr('✏ Spielstand bearbeiten…'),
+                    icon: Icon(Icons.edit_note_rounded, size: 20, color: r.hasSave || !_svtScanned ? p.accent : p.muted),
+                    onPressed: () => unawaited(_svtAction('edit', r)),
+                  ),
+                );
+              },
+            ),
+          ),
+        ),
+        const SizedBox(height: 8),
+        Wrap(spacing: 8, runSpacing: 6, children: [
+          FilledButton.icon(
+            key: const ValueKey('svt_btn_edit'),
+            onPressed: () => unawaited(_svtAction('edit', sel)),
+            icon: const Icon(Icons.edit_note_rounded, size: 16),
+            label: Text(tr('✏ Spielstand bearbeiten…')),
+          ),
+          OutlinedButton(
+              key: const ValueKey('svt_btn_backup'),
+              onPressed: () => unawaited(_svtAction('backup', sel)),
+              child: Text(tr('💾 Jetzt sichern'))),
+          OutlinedButton(
+              key: const ValueKey('svt_btn_folder'),
+              onPressed: () => unawaited(_svtAction('folder', sel)),
+              child: Text(tr('📂 Ordner öffnen'))),
+          OutlinedButton(
+              key: const ValueKey('svt_btn_places'),
+              onPressed: () => unawaited(_svtAction('places', sel)),
+              child: Text(tr('Orte anzeigen'))),
+          OutlinedButton(
+              key: const ValueKey('svt_btn_file'), onPressed: () => unawaited(_svtOpenFile()), child: Text(tr('📄 Beliebige Datei öffnen…'))),
+        ]),
+        const SizedBox(height: 6),
+        Text(status, key: const ValueKey('svt_status'), style: TextStyle(color: p.muted, fontSize: 12)),
+      ]),
     );
   }
 
