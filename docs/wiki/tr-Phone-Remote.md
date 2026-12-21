@@ -54,6 +54,12 @@ PC programını telefonunuzdan kontrol edin – bulut yok, hesap yok. Telefon do
 
 Uygulamadaki dişli simgesi: **Başlangıç ekranı** – otomatik (yalnızca biri gösteriliyorsa doğrudan o bilgisayara), her zaman genel bakış, son açılan bilgisayar veya sabit bir bilgisayar. **Gösterilen bilgisayarlar** – kullanmadığınız bilgisayarları gizleyin; eşleşmeleri kalır.
 
+## Liquid Glass'lı iPhone uygulaması (3.8.5)
+
+- 3.8.5'ten beri iPhone uygulaması yerel (SwiftUI). **iOS 26**'da Apple'ın *Liquid Glass*'ı ile, iOS 17–18'de buzlu camla görünür. `…-iOS-unsigned.ipa` dosyasını önceki gibi Sideloadly ile kurun – eşleşmiş PC'leriniz kalır.
+- **Ayarlar → Tasarım** görünümü (otomatik, Liquid Glass, buzlu cam, düz kartlar), şeffaf ya da normal camı, vurgu rengini, arka planı (kutup ışığı, geçiş, oyun kapağı, düz), koyu/açık modu ve titreşimi seçer. **Gelişmiş** köşe yarıçapını, boşluğu, birleşmeyi, sekme ve durum çubuğunu (iOS 26), kapakları, halka ya da çubuğu, yenilemeyi, günlük boyutunu ve *durdurmadan önce sor*u açar. Önerilen değerler işaretlidir.
+- Simge ana ekrana uyar: açık, koyu, renklendirilmiş ve iOS 26'da şeffaf ya da renkli cam. iOS 17'den eski iPhone'lar klasik Flutter sürümünü kullanabilir (All-Files ZIP'indeki `…-iOS-Flutter-classic.ipa`).
+
 ## Yolda
 
 PC ve telefona [Tailscale](https://tailscale.com/) kurun ve *Tailscale* işaretli adresi (100.x.x.x) kullanın. Modeminizde port açmayın.

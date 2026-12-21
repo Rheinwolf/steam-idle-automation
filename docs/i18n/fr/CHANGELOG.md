@@ -9,6 +9,13 @@ Steam Idle Automation se compose de deux programmes indépendants, chacun avec s
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.8.5] – 2026-12-21
+
+### Ajouté – Nouvelle app iPhone native avec Liquid Glass
+- **App iPhone native :** la télécommande iPhone est désormais une vraie app SwiftUI au lieu de la version Flutter. Sur iOS 26 elle utilise le Liquid Glass d'Apple (cartes en verre qui fusionnent, boutons en verre, barre d'onglets qui rétrécit au défilement, barre d'état au-dessus des onglets) ; iOS 17 et 18 ont du verre dépoli. L'installer par-dessus l'ancienne app garde les PC appairés. Détails : [journal de l'app mobile](CHANGELOG-Mobile.md).
+- **Nouvelle icône dans tous les styles :** claire, sombre, teintée et les icônes en verre d'iOS 26 (transparente et teintée), au format Icon Composer d'Apple.
+- Les programmes PC ne changent pas. La version Flutter classique pour iPhone reste dans le ZIP All-Files (`-iOS-Flutter-classic.ipa`), Android garde l'app Flutter.
+
 ## [3.8.1] – 2026-12-21
 
 ### Ajouté – Plannings d'idle : décider quand chaque fonction peut tourner

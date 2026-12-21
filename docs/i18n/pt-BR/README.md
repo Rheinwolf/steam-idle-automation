@@ -242,6 +242,7 @@ O programa fala **MCP** (Model Context Protocol), o padrão aberto que Claude, C
 | 3.7.9 | Criptografia AES-256 de todos os segredos em todo sistema + pacote de mudança (Argon2id) | ✅ |
 | 3.8.0 | Editor de estatísticas e conquistas (alterar valores como SAM/SGI, backups, 20 opções) | ✅ |
 | 3.8.1 | Agendas de idle: quando cada função pode rodar (regras, por função, período) | ✅ |
+| 3.8.5 | App nativo para iPhone com Liquid Glass (iOS 26), novos ícones, 26 opções de visual | ✅ |
 
 ## Comunidade
 

@@ -54,6 +54,12 @@ Panoramica con avanzamento e tempo rimanente; avvia/ferma Ore di gioco, Obiettiv
 
 Ingranaggio nell'app: **Schermata iniziale** – automatica (direttamente al PC se ne è mostrato uno solo), sempre la panoramica, l'ultimo PC aperto o un PC fisso. **PC mostrati** – nascondi i PC che non usi; restano abbinati.
 
+## App iPhone con Liquid Glass (3.8.5)
+
+- Dalla 3.8.5 l'app per iPhone è nativa (SwiftUI). Su **iOS 26** appare nel *Liquid Glass* di Apple, su iOS 17–18 in vetro smerigliato. Installa `…-iOS-unsigned.ipa` con Sideloadly come prima: i PC associati restano.
+- **Impostazioni → Aspetto** sceglie lo stile (automatico, Liquid Glass, vetro smerigliato, schede piene), vetro trasparente o normale, colore di accento, sfondo (aurora, sfumatura, copertina, tinta unita), scuro/chiaro e vibrazione. **Avanzate** apre raggio, spazio, fusione, barra delle schede e di stato (iOS 26), copertine, anello o barra, aggiornamento, dimensione del registro e *chiedi prima di fermare*. I valori consigliati sono indicati.
+- L'icona segue la schermata Home: chiara, scura, colorata e su iOS 26 vetro trasparente o colorato. Gli iPhone sotto iOS 17 possono usare la build Flutter classica (`…-iOS-Flutter-classic.ipa` nello ZIP All-Files).
+
 ## Fuori casa
 
 Installa [Tailscale](https://tailscale.com/) su PC e telefono e usa l'indirizzo segnato *Tailscale* (100.x.x.x). Non aprire porte sul router.

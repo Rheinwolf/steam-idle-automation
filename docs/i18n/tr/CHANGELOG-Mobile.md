@@ -4,6 +4,15 @@
 
 Telefon uygulaması PC programlarıyla aynı sürüm numarasını taşır ve her sürüm için yeniden derlenir. Burada olmayan bir sürüm uygulamada değişiklik içermez.
 
+## [3.8.5] – 2026-12-21
+
+### Eklendi – Liquid Glass'lı yerel iPhone uygulaması
+- **Aynı işlevler, yerel olarak yeniden:** genel bakış, arama ve filtreli listeler, günlük, başlat/durdur, aynı anda oyunlar, QR kod ya da yazarak eşleştirme, sertifika sabitleme, tek kullanımlık kodlar, arka plan bildirimleri ve çevrimdışı alarmı – öncekiyle aynı API.
+- **Liquid Glass (iOS 26):** kartlar, filtreler, düğmeler ve mesajlar dokunmaya tepki veren ve birbirine karışan gerçek cam; arkada hareketli kutup ışığı (ya da çalışan bir oyunun kapağı, sabit geçiş, düz renk). iOS 17–18: buzlu cam.
+- *Ayarlar → Tasarım* altında **26 yeni ayar** (görünüm, normal/şeffaf cam, durum rengi, vurgu rengi, arka plan, koyu/açık, titreşim) ve *Gelişmiş* (köşe yarıçapı, boşluk, birleşme, sekme çubuğu, durum çubuğu, kapaklar, halka veya çubuk, yenileme, günlük satırları ve boyutu, durdurmadan önce sor, sıfırla), ayrıca hangi olayların bildirim olacağı. Önerilen değerler işaretli, hiçbir şey zorunlu değil.
+- Açık, koyu, renklendirilmiş ve iOS 26 şeffaf/renkli cam görünümleri için **uygulama simgesi**.
+- **Testler:** +12 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
+
 ## [3.6.5] – 2026-12-20
 
 ### Eklendi – Açılış ekranı, gizli PC'ler, tek kullanımlık kodlar

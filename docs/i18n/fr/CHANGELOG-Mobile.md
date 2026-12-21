@@ -4,6 +4,15 @@
 
 L'app mobile partage le numéro de version des programmes PC et est reconstruite à chaque version. Une version absente ici ne contient aucun changement de l'app.
 
+## [3.8.5] – 2026-12-21
+
+### Ajouté – App iPhone native avec Liquid Glass
+- **Mêmes fonctions, refaites en natif :** vue d'ensemble, listes avec recherche et filtres, journal, démarrer/arrêter, jeux simultanés, appairage par QR code ou saisie, épinglage du certificat, codes à usage unique, notifications en arrière-plan et alarme hors ligne – la même API qu'avant.
+- **Liquid Glass (iOS 26) :** cartes, filtres, boutons et messages sont du vrai verre qui réagit au toucher et fusionne, sur une aurore animée (ou l'image d'un jeu en cours, un dégradé fixe, uni). iOS 17–18 : verre dépoli.
+- **26 nouveaux réglages** dans *Réglages → Apparence* (style, verre normal/transparent, teinte d'état, couleur d'accent, fond, sombre/clair, vibration) et *Avancé* (arrondi, espacement, fusion, barre d'onglets, barre d'état, images, anneau ou barre, actualisation, lignes et taille du journal, confirmer l'arrêt, réinitialiser), plus les événements à notifier. Les valeurs recommandées sont signalées, rien n'est imposé.
+- **Icône** pour les styles clair, sombre, teinté et les verres transparent/teinté d'iOS 26.
+- **Tests :** +12 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
+
 ## [3.6.5] – 2026-12-20
 
 ### Ajouté – Écran de démarrage, PC masqués, codes à usage unique

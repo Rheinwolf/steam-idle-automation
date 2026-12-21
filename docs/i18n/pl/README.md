@@ -242,6 +242,7 @@ Program mówi **MCP** (Model Context Protocol) – otwartym standardem, który r
 | 3.7.9 | Szyfrowanie AES-256 wszystkich sekretów w każdym systemie + paczka przeprowadzki (Argon2id) | ✅ |
 | 3.8.0 | Edytor statystyk i osiągnięć (zmiana wartości jak SAM/SGI, kopie zapasowe, 20 opcji) | ✅ |
 | 3.8.1 | Harmonogramy idlowania: kiedy działa każda funkcja (reguły, na funkcję, okres) | ✅ |
+| 3.8.5 | Natywna aplikacja na iPhone'a z Liquid Glass (iOS 26), nowe ikony, 26 opcji wyglądu | ✅ |
 
 ## Społeczność
 

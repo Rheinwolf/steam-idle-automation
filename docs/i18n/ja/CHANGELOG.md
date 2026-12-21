@@ -9,6 +9,13 @@ Steam Idle Automation は2つの独立したプログラムで構成され、そ
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.8.5] – 2026-12-21
+
+### 追加 – Liquid Glass 対応の新しいネイティブ iPhone アプリ
+- **ネイティブ iPhone アプリ:** iPhone 用リモコンが Flutter 版から本物の SwiftUI アプリになりました。iOS 26 では Apple の Liquid Glass を使います（溶け合うガラスのカード、ガラスのボタン、スクロールで縮むタブバー、タブの上のステータスバー）。iOS 17・18 ではすりガラスです。古いアプリの上にインストールすれば、ペアリング済みの PC はそのまま残ります。詳細: [モバイルアプリの変更履歴](CHANGELOG-Mobile.md)。
+- **すべての見た目に対応した新アイコン:** ライト、ダーク、着色、そして iOS 26 のガラスアイコン（クリアと着色）。Apple の Icon Composer 形式です。
+- PC 用プログラムは変わりません。従来の Flutter 版 iPhone ビルドは All-Files ZIP に残ります（`-iOS-Flutter-classic.ipa`）。Android は Flutter アプリのままです。
+
 ## [3.8.1] – 2026-12-21
 
 ### 追加 – アイドルのスケジュール：各機能がいつ動くかを自分で決める

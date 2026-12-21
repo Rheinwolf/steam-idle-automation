@@ -4,6 +4,15 @@
 
 De telefoon-app heeft hetzelfde versienummer als de pc-programma's en wordt voor elke release opnieuw gebouwd. Ontbreekt een versie hier, dan is er aan de app niets veranderd.
 
+## [3.8.5] – 2026-12-21
+
+### Toegevoegd – Native iPhone-app met Liquid Glass
+- **Dezelfde functies, native herbouwd:** overzicht, lijsten met zoeken en filters, log, starten/stoppen, spellen tegelijk, koppelen via QR-code of typen, certificaat-pinning, eenmalige codes, meldingen op de achtergrond en het offline-alarm – dezelfde API als voorheen.
+- **Liquid Glass (iOS 26):** kaarten, filters, knoppen en meldingen zijn echt glas dat op aanraking reageert en samensmelt, boven een bewegend noorderlicht (of de afbeelding van een lopend spel, een vast verloop, effen). iOS 17–18: matglas.
+- **26 nieuwe instellingen** onder *Instellingen → Uiterlijk* (stijl, normaal/helder glas, statuskleur, accentkleur, achtergrond, donker/licht, trillen) en *Geavanceerd* (hoekradius, ruimte, samensmelten, tabbalk, statusbalk, afbeeldingen, ring of balk, verversen, logregels en -grootte, vragen voor stoppen, terugzetten), plus welke gebeurtenissen een melding geven. Aanbevolen waarden zijn gemarkeerd, niets is verplicht.
+- **App-icoon** voor licht, donker, getint en de heldere/getinte glasstijlen van iOS 26.
+- **Tests:** +12 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
+
 ## [3.6.5] – 2026-12-20
 
 ### Toegevoegd – Startscherm, verborgen pc's, eenmalige codes
