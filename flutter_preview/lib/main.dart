@@ -59,7 +59,7 @@ import 'core/ach_potential.dart';
 import 'core/catalog.dart';
 
 /// The one place for the app version (window, sidebar, debug log).
-const String kAppVersion = '3.7.5';
+const String kAppVersion = '3.7.6';
 
 void main(List<String> args) {
   Autostart.launchArgs = args;
@@ -9418,6 +9418,8 @@ class _PreviewShellState extends State<PreviewShell>
         ? tr('nur im Arbeitsspeicher')
         : tr('{0} in {1}', [describeBytes(_cacheDbSize), dbFile]);
     if (_cacheLegacy > 0) where += tr(' • {0} alte JSON-Datei(en) werden beim nächsten Gebrauch übernommen', [_cacheLegacy]);
+    // v3.7.6: the SQLite inside the app (compiled from third_party/sqlite, always the newest)
+    where += tr(' • SQLite {0} · Datenbank-Format {1}', [CacheStore.sqliteVersion, CacheStore.schemaVersion]);
     final small = TextStyle(color: p.muted, fontSize: 11.5, height: 1.35);
     final head = TextStyle(color: p.muted, fontSize: 11, fontWeight: FontWeight.w700);
     Widget cell(String t, {int flex = 2, TextAlign align = TextAlign.left, Color? color, FontWeight? w}) => Expanded(

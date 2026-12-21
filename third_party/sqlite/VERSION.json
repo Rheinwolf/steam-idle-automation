@@ -1,0 +1,17 @@
+{
+  "files": {
+    "amalgamation": {
+      "sha3": "d1ae05ff834bde94ce8d795034d3727ea12fae09711b96703539ba580b824214",
+      "url": "2026/sqlite-amalgamation-3550000.zip"
+    },
+    "dll-arm64": {
+      "sha3": "510a8a4756e5978b0b62d45f82518fc2d7400ad360f9c0ccadc4a9fb7029c68f",
+      "url": "2026/sqlite-dll-win-arm64-3550000.zip"
+    },
+    "dll-x64": {
+      "sha3": "5f7a30b2c16df8173222e9f2d32713ee894c0b8bc71e378d5880043ed3820a14",
+      "url": "2026/sqlite-dll-win-x64-3550000.zip"
+    }
+  },
+  "version": "3.55.0"
+}

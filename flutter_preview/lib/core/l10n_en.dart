@@ -1097,6 +1097,7 @@ const Map<String, String> enTexts = {
   // v3.7.4: cache management (steam_cache.db)
   ' (mindestens {0} Min.)': ' (at least {0} min)',
   ' • {0} alte JSON-Datei(en) werden beim nächsten Gebrauch übernommen': ' • {0} old JSON file(s) will be taken over on next use',
+  ' • SQLite {0} · Datenbank-Format {1}': ' • SQLite {0} · database format {1}',
   'Ab jetzt schreibt die App keinen Cache mehr auf die Platte; bei jedem Start baut sich alles neu auf (auch der Fortschritt der Steam-Profil-Prüfung). Soll die vorhandene steam_cache.db gelöscht werden, um Platz zu sparen?': 'From now on the app writes no cache to disk; everything is rebuilt at every start (including the progress of the Steam-profile check). Delete the existing steam_cache.db to save space?',
   'Alle Caches aktualisieren?': 'Refresh all caches?',
   'Alle Caches gelöscht ({0} Einträge).': 'All caches deleted ({0} entries).',

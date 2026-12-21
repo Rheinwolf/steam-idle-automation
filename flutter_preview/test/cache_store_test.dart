@@ -36,6 +36,17 @@ void main() {
     }
   }
 
+  test('v3.7.6: a new SQLite version checks and optimizes the file once', () {
+    CacheStore.save(path, {'a': 1});
+    expect(CacheStore.getMeta(dir.path, 'sqlite_version'), CacheStore.sqliteVersion);
+    CacheStore.setMeta(dir.path, 'sqlite_version', '3.0.0');
+    CacheStore.setMeta(dir.path, 'sqlite_check', '');
+    CacheStore.closeAll();
+    expect(CacheStore.load(path), {'a': 1});
+    expect(CacheStore.getMeta(dir.path, 'sqlite_version'), CacheStore.sqliteVersion);
+    expect(CacheStore.getMeta(dir.path, 'sqlite_check'), 'ok');
+  });
+
   test('roundtrip, missing document', () {
     expect(CacheStore.load(path), isNull);
     expect(CacheStore.exists(path), isFalse);

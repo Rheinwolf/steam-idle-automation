@@ -19,6 +19,7 @@ Usage::
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import platform
 import plistlib
@@ -233,6 +234,26 @@ def build_x64_worker(version: str) -> Path:
     return DIST / X64_WORKER_NAME
 
 
+def _pinned_sqlite() -> str:
+    return json.loads((ROOT / "third_party" / "sqlite" / "VERSION.json").read_text(encoding="utf-8"))["version"]
+
+
+def _use_newest_sqlite_dll() -> None:
+    """v3.7.6 (Windows, CI only): swap the sqlite3.dll of the Python used for the build
+    for the official DLL of the pinned newest SQLite (third_party/sqlite/VERSION.json),
+    so PyInstaller packs that one. Local builds leave the developer's Python alone."""
+    if not os.environ.get("CI"):
+        print("SQLite: local build keeps Python's own sqlite3.dll")
+        return
+    sys.path.insert(0, str(ROOT / "packaging"))
+    import sqlite_latest  # noqa: E402  (packaging helper)
+
+    arch = "arm64" if host_arch()[0] == "arm64" else "x64"
+    target = Path(sys.base_prefix) / "DLLs"
+    dll = sqlite_latest.windows_dll(arch, target)
+    print(f"SQLite: {dll} replaced by the official {arch} DLL of SQLite {_pinned_sqlite()}")
+
+
 def build_portable(version: str) -> Path:
     name = f"SteamIdleAutomation-v{version}-Python-Tkinter{windows_tag()}-Portable"
     cmd = [
@@ -343,17 +364,11 @@ def build_macos_dmg(version: str, app_bundle: Path) -> Path:
 
     if dmg_path.exists():
         dmg_path.unlink()
-    subprocess.run(
-        [
-            "hdiutil", "create",
-            "-volname", f"Steam Idle Automation {version}",
-            "-srcfolder", str(staging),
-            "-ov",
-            "-format", "UDZO",
-            str(dmg_path),
-        ],
-        check=True,
-    )
+    sys.path.insert(0, str(ROOT / "packaging"))
+    from macos_setup import hdiutil_create  # noqa: E402  (v3.7.6: retries "Resource busy")
+
+    hdiutil_create("-volname", f"Steam Idle Automation {version}", "-srcfolder", str(staging),
+                   "-ov", "-format", "UDZO", str(dmg_path))
     return dmg_path
 
 
@@ -631,6 +646,10 @@ def _smoke_self_check(label: str, exe: Path, extra_env: dict[str, str] | None = 
     if proc.returncode != 0 or "SELF-CHECK OK" not in proc.stdout:
         raise RuntimeError(f"Self-check failed for {label}: exit={proc.returncode}, "
                            f"stdout={proc.stdout!r}, stderr={proc.stderr!r}")
+    if sys.platform == "win32" and os.environ.get("CI"):
+        want = _pinned_sqlite()
+        if f"sqlite {want}" not in proc.stdout:
+            raise RuntimeError(f"{label} does not use SQLite {want}: {proc.stdout.strip()!r}")
     print(f"Smoke test OK: {label} (self-check: {proc.stdout.strip()})")
 
 
@@ -757,6 +776,7 @@ def main() -> int:
     outputs: list[Path] = []
 
     if sys.platform == "win32":
+        _use_newest_sqlite_dll()
         if do_portable:
             outputs.append(build_portable(version))
         if do_installer:

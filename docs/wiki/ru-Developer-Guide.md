@@ -39,6 +39,10 @@ cd flutter_preview && flutter test
 
 Релиз собирается только после успешного задания `verify` (все тесты Python и Flutter плюс `flutter analyze`).
 
+## SQLite (3.7.6)
+
+Обе программы используют SQLite, закреплённый в `third_party/sqlite` (`VERSION.json` хранит версию и SHA3-256 каждого файла с sqlite.org). Приложение Flutter компилирует `sqlite3.c` через раздел `hooks` в `flutter_preview/pubspec.yaml`; сборка приложения Python для Windows берёт официальную `sqlite3.dll` этой версии. Задание CI *SQLite is the newest release* становится красным, когда на sqlite.org выходит новая версия: выполните `python packaging/sqlite_latest.py --update` и закоммитьте `third_party/sqlite`.
+
 ## Поддержка этой вики в актуальном состоянии
 
 Вики живёт в **`docs/wiki/`** в репозитории. Workflow `wiki.yml` копирует её в вики GitHub при каждом push в `main`, который затрагивает `docs/wiki/`. **Не редактируйте страницы на сайте вики** – они перезаписываются.

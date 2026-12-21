@@ -39,6 +39,10 @@ worker 會輸出 `STATUS starting|achievements|running|finished|stopped|error`�
 
 只有在 `verify` 工作（全部 Python 與 Flutter 測試以及 `flutter analyze`）通過後才會建置發行版本。
 
+## SQLite (3.7.6)
+
+兩個程式都使用固定在 `third_party/sqlite` 中的 SQLite(`VERSION.json` 記錄版本以及來自 sqlite.org 的每個檔案的 SHA3-256)。Flutter 應用程式透過 `flutter_preview/pubspec.yaml` 的 `hooks` 區段編譯 `sqlite3.c`;Python 應用程式的 Windows 建置使用該版本的官方 `sqlite3.dll`。當 sqlite.org 有較新版本時,CI 工作 *SQLite is the newest release* 會變紅:執行 `python packaging/sqlite_latest.py --update` 並提交 `third_party/sqlite`。
+
 ## 保持本 Wiki 最新
 
 Wiki 位於倉庫的 **`docs/wiki/`** 中。每次推送到 `main` 且涉及 `docs/wiki/` 時，工作流 `wiki.yml` 會把它複製到 GitHub Wiki。**不要在 Wiki 網站上編輯頁面**——它們會被覆蓋。

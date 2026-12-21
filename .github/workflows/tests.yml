@@ -116,6 +116,25 @@ jobs:
           flutter analyze --no-fatal-infos
           flutter test
 
+  # v3.7.6 (Tobias): both apps always ship the newest SQLite. Red here = sqlite.org has a
+  # newer release – run `python packaging/sqlite_latest.py --update` and commit third_party/sqlite.
+  sqlite-newest:
+    name: SQLite is the newest release
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out (SHA-256 repository)
+        shell: bash
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth 1 origin "$GITHUB_REF"
+          git checkout -q FETCH_HEAD
+
+      - name: Compare third_party/sqlite with sqlite.org
+        run: python3 packaging/sqlite_latest.py --check
+
   mobile-test:
     # Phone app (mobile/): analyzer, unit tests, and tests against the REAL Python
     # remote server (mobile/tool/fake_pc.py), then a debug APK as a build check.

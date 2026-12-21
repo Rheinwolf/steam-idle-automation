@@ -72,7 +72,25 @@ class CacheStore {
       db.execute('PRAGMA synchronous=NORMAL');
     }
     _prepare(db);
+    if (!memory) _maintain(db);
     return db;
+  }
+
+  /// The SQLite library in use (v3.7.6: compiled from third_party/sqlite, always the newest).
+  static String get sqliteVersion => sqlite3.version.libVersion;
+
+  /// v3.7.6: once per SQLite version (an app update brings a newer one): check the file
+  /// (`quick_check`), let SQLite tune it (`optimize`) and remember the version. The file
+  /// format itself never needs converting. Same as the Python edition.
+  static void _maintain(Database db) {
+    try {
+      final row = db.select("SELECT value FROM meta WHERE key='sqlite_version'");
+      if (row.isNotEmpty && row.first['value'] == sqliteVersion) return;
+      final check = '${db.select('PRAGMA quick_check').first.values.first}';
+      db.execute('PRAGMA optimize');
+      db.execute("INSERT OR REPLACE INTO meta (key, value) VALUES ('sqlite_version', ?)", [sqliteVersion]);
+      db.execute("INSERT OR REPLACE INTO meta (key, value) VALUES ('sqlite_check', ?)", [check]);
+    } catch (_) {}
   }
 
   static void _prepare(Database db) {

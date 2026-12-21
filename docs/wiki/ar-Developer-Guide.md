@@ -39,6 +39,10 @@ cd flutter_preview && flutter test
 
 لا يُبنى الإصدار إلا بعد نجاح مهمة `verify` (جميع اختبارات Python وFlutter بالإضافة إلى `flutter analyze`).
 
+## SQLite (3.7.6)
+
+يستخدم البرنامجان إصدار SQLite المثبّت في `third_party/sqlite` (يحفظ `VERSION.json` الإصدار وقيمة SHA3-256 لكل ملف من sqlite.org). يبني تطبيق Flutter الملف `sqlite3.c` عبر قسم `hooks` في `flutter_preview/pubspec.yaml`، ويأخذ بناء Windows لتطبيق Python ملف `sqlite3.dll` الرسمي من ذلك الإصدار. تصبح مهمة CI *SQLite is the newest release* حمراء عند صدور نسخة أحدث على sqlite.org: شغّل `python packaging/sqlite_latest.py --update` ثم أرسل `third_party/sqlite`.
+
 ## إبقاء هذا الويكي محدّثًا
 
 يعيش الويكي في **`docs/wiki/`** داخل المستودع. ينسخه سير العمل `wiki.yml` إلى ويكي GitHub مع كل دفع إلى `main` يمسّ `docs/wiki/`. **لا تحرّر الصفحات على موقع الويكي** – فهي تُستبدل.

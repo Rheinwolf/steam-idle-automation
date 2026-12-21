@@ -126,7 +126,30 @@ def _open(folder: Path, memory: bool) -> sqlite3.Connection:
                  "key TEXT NOT NULL, value TEXT NOT NULL, PRIMARY KEY (doc, part, key)) WITHOUT ROWID")
     conn.execute("CREATE TABLE IF NOT EXISTS doc_info (doc TEXT PRIMARY KEY, updated_at REAL NOT NULL)")
     conn.execute("INSERT OR IGNORE INTO meta (key, value) VALUES ('schema', ?)", (str(SCHEMA_VERSION),))
+    if not memory:
+        _maintain(conn)
     return conn
+
+
+def _maintain(conn: sqlite3.Connection) -> None:
+    """v3.7.6: once per SQLite version (an app update brings a newer one): check the file
+    (``quick_check``), let SQLite tune it (``optimize``) and remember the version. The file
+    format itself never needs converting – SQLite stays compatible with files from 2004 on."""
+    try:
+        row = conn.execute("SELECT value FROM meta WHERE key='sqlite_version'").fetchone()
+        if row and row[0] == sqlite3.sqlite_version:
+            return
+        check = str(conn.execute("PRAGMA quick_check").fetchone()[0])
+        conn.execute("PRAGMA optimize")
+        conn.execute("INSERT OR REPLACE INTO meta (key, value) VALUES ('sqlite_version', ?)", (sqlite3.sqlite_version,))
+        conn.execute("INSERT OR REPLACE INTO meta (key, value) VALUES ('sqlite_check', ?)", (check,))
+    except sqlite3.Error:
+        pass
+
+
+def versions() -> dict[str, str]:
+    """The SQLite library in use and the format version of steam_cache.db (settings, v3.7.6)."""
+    return {"sqlite": sqlite3.sqlite_version, "schema": str(SCHEMA_VERSION)}
 
 
 def _connect(folder: Path) -> sqlite3.Connection:
