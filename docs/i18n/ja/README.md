@@ -92,15 +92,15 @@ Steam Idle Automation は **2つの独立したプログラム** として提供
 本プログラムは **MCP**（Model Context Protocol）を話します。Claude、ChatGPT/Codex、Gemini CLI、Cursor、VS Code、Windsurf、LM Studio など多くのアプリが理解するオープン標準です。すべてのAIに1つのインターフェース――個別の仕組みは不要です。
 
 1. *設定 → AIアシスタント（MCP） → AIアシスタントを許可。*
-2. **Claude Desktopに接続** をクリック――または **ほかのAIアプリ…** でアプリを選び、表示されたテキストをコピー。
-3. AIアプリを完全に終了して再起動。こう聞きます：*「Steam Idle Automationの進み具合は？」*
+2. **Claude を接続** → **拡張機能を Claude で開く** をクリックし、Claudeで *インストール* を確認。ほかのAIアプリは **その他の AI アプリ…** で選び、表示されたテキストをコピー。
+3. ウィンドウには3つのランプがあり、Claudeが接続すると3つ目が緑になります。Claudeに聞きます：*「私の Steam ライブラリはどこまで進んだ？」*
 
 - **常に（読み取りのみ）：** 3つのモードの状態と残り時間 · 大きなリスト（数千本のゲーム）を名前・状態・進捗・時間・未解除の実績で検索 · リストの統計 · ゲームを全リストから検索 · ログ（秘密情報は除去） · イベント（完了、目標到達、パッケージ追加） · 17言語のこのマニュアル。
 - **「操作を許可」のときだけ：** プレイ時間・実績・Free Packagesの開始/停止 · ライブラリ再読み込み · 同時ゲーム数 · 1本のゲームの開始/停止。実績にはさらにチャットでのあなたの *はい* が必要です：AIは必ず先に確認します。
 - **初期設定はオフ。** 操作は別の2つ目のスイッチです（一度確認します）。
 - **127.0.0.1のみ** で待ち受け――ネットワークやインターネットからは届きません。
 - Steam Web APIキー、ログインCookie、スマホのコードやその秘密は決して渡しません。ログ行はフィルタされます。
-- 📖 [Wiki: AIアシスタント（MCP）](https://github.com/Rheinwolf/steam-idle-automation/wiki/ja-AI-Assistants) · [docs/MCP.md](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/MCP.md) · [Claude Skill](https://github.com/Rheinwolf/steam-idle-automation/tree/main/integrations/claude-skill)
+- 📖 [Wiki: AIアシスタント（MCP）](https://github.com/Rheinwolf/steam-idle-automation/wiki/ja-AI-Assistants) · [docs/MCP.md](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/MCP.md) · [Claude plugin](https://github.com/Rheinwolf/steam-idle-automation/tree/main/integrations/claude-plugin)
 
 ## ⌨️ コマンドラインとサーバーモード （3.9.8 の新機能）
 
@@ -271,6 +271,7 @@ steam-idle serve playtime
 | 3.9.6 | ルールで自動的に埋まるコレクション(体験版、100 %、ジャンル、タグ、評価など)、プレビューとバックアップ付き | ✅ |
 | 3.9.7 | 実際のプレイのような解除ペース：世界の解除率またはフレンドの公開プロフィールから順番と間隔を決定 | ✅ |
 | 3.9.8 | コマンドラインとウィンドウなしのサーバーモード、さらにSteam入りDockerイメージ | ✅ |
+| 3.9.9 | Flutter版にもAIアシスタント、毎回のリリースに本物のClaudeプラグイン、ランプ付き接続ウィンドウ | ✅ |
 
 ## コミュニティ
 

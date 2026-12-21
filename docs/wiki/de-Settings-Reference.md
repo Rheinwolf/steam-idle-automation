@@ -125,6 +125,11 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `ai_control` | aus | Steuern erlauben (aus = nur lesen) |
 | `ai_port` | 8766 | Port (nur 127.0.0.1) |
 | `ai_key` | – | Schlüssel der Schnittstelle |
+| `ai_blocked_tools` | `[]` | Was eine KI nutzen darf: Haken weg, und keine KI-App sieht es mehr. Alle an = empfohlen. |
+| `ai_max_page` | 200 | Höchstens Einträge je Antwort (10–1000) |
+| `ai_lock_tries` | 10 | Falsche Schlüssel bis zur Sperre (3–100) |
+| `ai_lock_seconds` | 60 | Sperrzeit in Sekunden (10–3600) |
+| `ai_plugin_link` | aus | Claude-Erweiterung/-Plugin findet Adresse und Schlüssel selbst (Datei nur für dein Benutzerkonto) |
 
 ## Kommandozeile & Server-Modus (3.9.8)
 | Schlüssel | Standard | Bedeutung |

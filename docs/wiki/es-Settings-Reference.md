@@ -125,6 +125,11 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `ai_control` | no | permitir control (no = solo lectura) |
 | `ai_port` | 8766 | puerto (solo 127.0.0.1) |
 | `ai_key` | – | clave de la interfaz |
+| `ai_blocked_tools` | `[]` | Qué puede usar una IA: Quita una marca y ninguna app de IA lo verá. Todo marcado = recomendado. |
+| `ai_max_page` | 200 | Máximo de entradas por respuesta (10–1000) |
+| `ai_lock_tries` | 10 | Claves erróneas hasta el bloqueo (3–100) |
+| `ai_lock_seconds` | 60 | Tiempo de bloqueo en segundos (10–3600) |
+| `ai_plugin_link` | no | La extensión/el plugin de Claude encuentra solo la dirección y la clave (un archivo solo para tu cuenta de usuario) |
 
 ## Línea de comandos y modo servidor (3.9.8)
 | Clave | Defecto | Significado |

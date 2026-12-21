@@ -18,9 +18,12 @@ import os
 import re
 import shutil
 import sys
+import tempfile
 import time
 from pathlib import Path
 from typing import Optional
+
+from . import key_vault
 
 SERVER_KEY = "steam-idle"
 CLIENTS = ("claude_desktop", "claude_code", "cursor", "vscode", "windsurf", "lm_studio", "gemini_cli", "codex",
@@ -37,7 +40,7 @@ CLIENT_PLACES = {
     "claude_code": "Terminal / PowerShell",
     "cursor": "%USERPROFILE%\\.cursor\\mcp.json",
     "vscode": ".vscode\\mcp.json  (or: MCP: Add Server…)",
-    "windsurf": "%USERPROFILE%\\.codeium\\windsurf\\mcp_config.json",
+    "windsurf": "MCP → Open MCP config file  (%APPDATA%\\devin\\mcp_config.json)",
     "lm_studio": "LM Studio → Program → Install → Edit mcp.json",
     "gemini_cli": "%USERPROFILE%\\.gemini\\settings.json",
     "codex": "%USERPROFILE%\\.codex\\config.toml",
@@ -292,3 +295,88 @@ def claude_desktop_connected(files: Optional[list[Path]] = None) -> bool:
         if isinstance(data, dict) and isinstance(data.get("mcpServers"), dict) and SERVER_KEY in data["mcpServers"]:
             return True
     return False
+
+
+# -- the Claude plugin / Claude Desktop extension (v3.9.9) ----------------------------------------
+# Both are the same small Node script (integrations/claude-plugin/server/index.js). It runs inside
+# Claude, never starts this program and finds port and key in ``ai-connection.json``.
+EXTENSION_NAME = "steam-idle.mcpb"
+MARKETPLACE = "Rheinwolf/steam-idle-automation"
+PLUGIN_COMMAND = f"claude plugin install steam-idle --marketplace {MARKETPLACE}"
+CONNECTION_NAME = "ai-connection.json"
+CONNECTION_FORMAT = "sia-ai-connection"
+
+
+def connection_file() -> Path:
+    """Next to ``master_key.json``, in the user's own app folder (not in the synced data folder)."""
+    return Path(key_vault._inside(key_vault.key_dir(), CONNECTION_NAME))
+
+
+def write_connection(port: int, key: str) -> Path:
+    """Lets the plugin in: port and key for programs of this Windows/macOS/Linux user."""
+    target = connection_file()
+    target.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp = tempfile.mkstemp(prefix=".ai-connection.", dir=target.parent)  # 0600 from the start
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as fh:
+            json.dump({"format": CONNECTION_FORMAT, "key": key, "port": int(port)}, fh, indent=2)
+        os.replace(tmp, target)
+    except OSError:
+        try:
+            os.unlink(tmp)
+        except OSError:
+            pass
+        raise
+    return target
+
+
+def remove_connection() -> None:
+    try:
+        connection_file().unlink()
+    except OSError:
+        pass
+
+
+def bundled_extension() -> Optional[Path]:
+    base = getattr(sys, "_MEIPASS", None)
+    roots = [Path(base)] if base else []
+    roots.append(Path(__file__).resolve().parent.parent.parent)
+    return next((r / "assets" / EXTENSION_NAME for r in roots if (r / "assets" / EXTENSION_NAME).is_file()), None)
+
+
+def export_extension() -> Path:
+    """A copy of the extension the user can open: the program's own copy may vanish with a portable .exe."""
+    src = bundled_extension()
+    if src is None:
+        raise SetupError(f"{EXTENSION_NAME} is missing")
+    target = Path(key_vault._inside(key_vault.key_dir(), EXTENSION_NAME))
+    target.parent.mkdir(parents=True, exist_ok=True)
+    raw = src.read_bytes()
+    if not target.is_file() or target.read_bytes() != raw:
+        target.write_bytes(raw)
+    return target
+
+
+def remove_direct_entry(files: Optional[list[Path]] = None) -> list[Path]:
+    """Takes the old direct entry (``… --mcp``) out of Claude Desktop's config once the extension works:
+    two connections would show every tool twice, and the old one keeps the program's .exe open, which
+    blocks updates. Everything else in the file stays, the old file is kept as ``.bak``."""
+    changed = []
+    for f in (files if files is not None else claude_desktop_config_files()):
+        path = _checked_config(f)
+        if path is None or not path.is_file():
+            continue
+        try:
+            data = json.loads(path.read_text(encoding="utf-8-sig"))
+        except (OSError, ValueError):
+            continue
+        servers = data.get("mcpServers") if isinstance(data, dict) else None
+        if not isinstance(servers, dict) or SERVER_KEY not in servers:
+            continue
+        shutil.copy2(path, path.with_name(path.name + ".bak"))
+        del servers[SERVER_KEY]
+        tmp = path.with_name(f".{path.name}.{os.getpid()}.tmp")
+        tmp.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        os.replace(tmp, path)
+        changed.append(path)
+    return changed

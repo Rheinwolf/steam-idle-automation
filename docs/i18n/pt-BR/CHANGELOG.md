@@ -9,6 +9,16 @@ O Steam Idle Automation é formado por dois programas independentes, cada um com
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.9.9] – 2026-12-21
+
+### Novo – Assistentes de IA nos dois programas, com um plugin de verdade para o Claude
+- **No Flutter também:** o programa Flutter agora tem a mesma interface de IA do programa Python, com as mesmas regras: só este PC, chave própria, controle desligado por padrão, conquistas só depois do seu *sim*.
+- **O botão de conectar mostra o que acontece:** uma pequena janela com três luzes testa o programa, entrega a extensão ao Claude e fica verde assim que o Claude realmente apareceu. Antes o botão trabalhava em silêncio e parecia quebrado.
+- **Um plugin de verdade:** uma extensão para o app Claude (`.mcpb`, um clique) e um plugin para o Claude Code (marketplace `Rheinwolf/steam-idle-automation`). Ele nunca mantém o programa aberto, então não atrapalha mais as atualizações. O arquivo mais novo vai em cada versão, com link próprio.
+- **Mais opções** em *Avançado*: quais ferramentas uma IA pode usar, entradas por resposta, chaves erradas até o bloqueio, tempo de bloqueio, botão de teste. A versão mais nova do MCP (2026-07-28) é aceita ao lado das antigas.
+- **Linha de status, `/sia-reload`, resiste a atualizações:** o Claude Code mostra *Steam Idle Automation carregado e em execução* com um pequeno resumo (17 idiomas, opções com `/sia-bar`). `/sia-reload` chama o programa, e o Claude comenta ao vivo, no seu idioma, o que funciona. O plugin e a extensão sobrevivem a uma atualização, reconectam sozinhos e explicam o programa a um Claude que não o conhece.
+- **Página de versão mais clara:** ao lado de cada plataforma, a tabela de downloads tem um campo para o Setup e outro para a versão portátil, com links e uma breve descrição. Cada programa e o app de celular voltam a ter sua própria seção; se não houver nada novo, uma frase avisa.
+
 ## [3.9.7] – 2026-12-21
 
 ### Adicionado – Ritmo de desbloqueio como uma jogatina real

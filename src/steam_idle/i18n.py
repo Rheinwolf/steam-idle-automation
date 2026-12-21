@@ -877,6 +877,8 @@ TEXTS = {
         "update_done_log": "Updated: v{old} → v{version}.",
         "update_games_kept": "{count} game(s) kept running through the update.",
         "update_adopted": "Taken over from the previous version: {count} running game(s) ({games}).",
+        "pill_takeover": "↻  {count} running – being taken over",
+        "takeover_row": "{count} game(s) keep running and are being taken over from the previous version …",
         "cleanup_steam_leftovers": "Automatically clean Steam leftovers for uninstalled games (empty shader cache & registry)",
         "cleanup_now_btn": "🧹 Clean Steam leftovers now",
         "restart_steam_btn": "🔄 Restart Steam",
@@ -1525,7 +1527,6 @@ TEXTS = {
         "ai_control_hint": "Off = read-only. Even with control on, an AI must ask you before it unlocks achievements. Keys, cookies and the phone code are never handed out.",
         "ai_connect_claude": "Connect Claude Desktop",
         "ai_other_apps": "Other AI apps…",
-        "ai_connect_hint": "One click: the entry is written into Claude Desktop's settings. Then quit Claude Desktop completely (tray icon → Quit) and start it again.",
         "ai_address": "Address",
         "ai_copy": "Copy",
         "ai_key": "Key",
@@ -2514,6 +2515,8 @@ TEXTS = {
         "update_done_log": "Aktualisiert: v{old} → v{version}.",
         "update_games_kept": "{count} Spiel(e) sind während des Updates weitergelaufen.",
         "update_adopted": "Von der vorigen Version übernommen: {count} laufende(s) Spiel(e) ({games}).",
+        "pill_takeover": "↻  {count} laufen – wird übernommen",
+        "takeover_row": "{count} Spiel(e) laufen weiter und werden gerade von der vorigen Version übernommen …",
         "cleanup_steam_leftovers": "Steam-Reste bei nicht installierten Spielen automatisch aufräumen (leerer Shader-Cache & Registry)",
         "cleanup_now_btn": "🧹 Steam-Reste jetzt aufräumen",
         "restart_steam_btn": "🔄 Steam neu starten",
@@ -3162,7 +3165,6 @@ TEXTS = {
         "ai_control_hint": "Aus = nur lesen. Auch mit Steuern muss eine KI dich fragen, bevor sie Achievements freischaltet. Schlüssel, Cookies und der Handy-Code werden nie herausgegeben.",
         "ai_connect_claude": "Claude Desktop verbinden",
         "ai_other_apps": "Andere KI-Apps…",
-        "ai_connect_hint": "Ein Klick: Der Eintrag wird in die Einstellungen von Claude Desktop geschrieben. Danach Claude Desktop ganz beenden (Symbol unten rechts → Beenden) und neu starten.",
         "ai_address": "Adresse",
         "ai_copy": "Kopieren",
         "ai_key": "Schlüssel",
@@ -3332,6 +3334,12 @@ for _lang, _texts in _UNLOCK_PACING_TEXTS.items():
 from .i18n_server_mode import TEXTS as _SERVER_MODE_TEXTS  # noqa: E402
 
 for _lang, _texts in _SERVER_MODE_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
+# v3.9.9: Claude assistant and advanced AI options, also in their own file (all 17 languages)
+from .i18n_ai import TEXTS as _AI_TEXTS  # noqa: E402
+
+for _lang, _texts in _AI_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
 # Shown in Settings in this order, each in its own language.

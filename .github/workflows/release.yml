@@ -3,7 +3,7 @@ name: Release and package
 # Every push to main becomes ONE GitHub release (tag v<VERSION>) that contains
 # both programs – Python/Tkinter and Flutter/Dart. Release notes: changes of both
 # programs ONCE at the top (from CHANGELOG.md, since v3.6.4), then one section per
-# program that has changes of its own (packaging/release_notes.py, v3.9.4):
+# program and the phone app, "No individual changes" if there are none (packaging/release_notes.py, v3.9.9):
 # - Source ZIP + GHCR Docker package (:X.Y.Z, :latest) and, since v3.9.8, the
 #   server image with a Steam client (:X.Y.Z-server, :server)
 # - Windows: ONE animated Windows Setup (v3.6.7) for both programs and both
@@ -19,13 +19,14 @@ name: Release and package
 # - Phone app (Flutter, mobile/): Android .apk and an unsigned iPhone .ipa
 #   (install with Sideloadly/AltStore). Rebuilt for EVERY release, so the
 #   phone app always carries the same version number as the PC programs.
+# - Claude extension (.mcpb, v3.9.9): the AI plugin file, its own row in the downloads
 # - Flutter edition also for Linux x86_64/ARM64 (.tar.gz) and macOS (Portable .zip), v3.6.9
 # - ONE Setup per platform with both programs: Windows Setup.exe, Linux
 #   x86_64/arm64 Setup.run (self-extracting), macOS Setup.dmg (v3.6.9)
 # - ONE Portable ZIP per platform with both programs (packaging/pack_portables.sh, v3.9.4)
 # Everything that needs a Mac (macOS and iPhone files) is NOT built here since v3.9.4: GitHub has too
 # few Macs. mac-files.yml adds those files to the finished release later.
-# On the release page itself stay only: the Setups, Portable ZIPs, phone apps, Update ZIPs
+# On the release page itself stay only: the Setups, Portable ZIPs, phone apps, Claude extension, Update ZIPs
 # and source. Every other single file is packed into ONE "All-Files" ZIP by
 # the last job (pack-all-files, v3.6.7: shorter, clearer release page).
 on:
@@ -107,6 +108,10 @@ jobs:
           git archive --format=zip --prefix="steam-idle-automation-${{ steps.v.outputs.version }}/" \
             -o "steam-idle-automation-${{ steps.v.outputs.version }}.zip" HEAD
 
+      - name: Claude extension (.mcpb, v3.9.9)
+        # The newest plugin file goes into every release by itself, with its own link in the notes.
+        run: python3 packaging/gen_mcp_files.py --mcpb
+
       - name: Build release notes (packaging/release_notes.py)
         env:
           V: ${{ steps.v.outputs.version }}
@@ -122,9 +127,9 @@ jobs:
           tag="v${{ steps.v.outputs.version }}"
           if gh release view "$tag" >/dev/null 2>&1; then
             echo "Release $tag already exists – uploading the ZIP again."
-            gh release upload "$tag" steam-idle-automation-*.zip --clobber
+            gh release upload "$tag" steam-idle-automation-*.zip SteamIdleAutomation-*-Claude-Extension.mcpb --clobber
           else
-            gh release create "$tag" steam-idle-automation-*.zip \
+            gh release create "$tag" steam-idle-automation-*.zip SteamIdleAutomation-*-Claude-Extension.mcpb \
               --title "Steam Idle Automation $tag (Python/Tkinter + Flutter/Dart)" --notes-file notes.md --target "$GITHUB_SHA"
           fi
 
@@ -308,6 +313,9 @@ jobs:
       - name: Fetch the pinned SQLite amalgamation (v3.7.6, compiled into the Flutter app)
         shell: bash
         run: python3 packaging/sqlite_latest.py --fetch || python packaging/sqlite_latest.py --fetch
+      - name: Claude extension with this version (v3.9.9, bundled in the app)
+        shell: bash
+        run: python3 packaging/gen_mcp_files.py || python packaging/gen_mcp_files.py
       - name: Run Flutter & Dart regression tests
         shell: pwsh
         run: |
@@ -517,6 +525,9 @@ jobs:
       - name: Fetch the pinned SQLite amalgamation (v3.7.6, compiled into the Flutter app)
         shell: bash
         run: python3 packaging/sqlite_latest.py --fetch || python packaging/sqlite_latest.py --fetch
+      - name: Claude extension with this version (v3.9.9, bundled in the app)
+        shell: bash
+        run: python3 packaging/gen_mcp_files.py || python packaging/gen_mcp_files.py
       - name: Build Flutter Windows ARM64 Release
         shell: pwsh
         run: |
@@ -756,6 +767,9 @@ jobs:
       - name: Fetch the pinned SQLite amalgamation (v3.7.6, compiled into the Flutter app)
         shell: bash
         run: python3 packaging/sqlite_latest.py --fetch || python packaging/sqlite_latest.py --fetch
+      - name: Claude extension with this version (v3.9.9, bundled in the app)
+        shell: bash
+        run: python3 packaging/gen_mcp_files.py || python packaging/gen_mcp_files.py
       - name: Build the Flutter app (Linux), its package and the Linux Setup
         run: |
           set -euo pipefail

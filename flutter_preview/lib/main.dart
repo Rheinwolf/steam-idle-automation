@@ -8,6 +8,7 @@ import 'dart:ui' show AppExitResponse;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import 'ai_panel.dart';
 import 'core/achievement_view.dart';
 import 'core/stats_editor.dart';
 import 'core/safe_store.dart';
@@ -77,7 +78,7 @@ import 'core/unlock_pacing.dart';
 import 'unlock_pacing_card.dart';
 
 /// The one place for the app version (window, sidebar, debug log).
-const String kAppVersion = '3.9.8';
+const String kAppVersion = '3.9.9';
 
 void main(List<String> args) {
   // v3.9.3: the updater's helper with admin rights – swaps the files and ends, no window.
@@ -668,6 +669,7 @@ class _PreviewShellState extends State<PreviewShell>
       unawaited(_loadRealSteamLibrary(silentIfEmpty: true));
       unawaited(_selfUpdateInit());
       unawaited(_initRemoteFromConfig());
+      unawaited(_ai.load());
       unawaited(_autostartBegin());
       // Own update check of the Flutter/Dart edition (can be turned off in Settings).
       Future.delayed(const Duration(seconds: 5), () async {
@@ -1037,7 +1039,7 @@ class _PreviewShellState extends State<PreviewShell>
   @override
   Future<Map<String, dynamic>> remoteAction(String action, Map<String, dynamic> body) async {
     if (_disposed) return {'ok': false, 'error': 'closing'};
-    _addLog('Fernbedienung: $action', tag: 'remote');
+    _addLog('${body['source'] == 'ai' ? 'KI-Assistent' : 'Fernbedienung'}: $action', tag: 'remote');
     switch (action) {
       case 'playtime_start':
         if (!_playtimeRunning) await _togglePlaytimeBatch();
@@ -1083,6 +1085,13 @@ class _PreviewShellState extends State<PreviewShell>
     }
     return {'ok': false, 'error': 'unknown action'};
   }
+
+  // -- AI assistants (v3.9.9) --------------------------------------------------
+  late final AiController _ai = AiController(
+    bridge: this,
+    version: kAppVersion,
+    log: (text, {warn = false}) => _addLog(text, tag: 'remote', severity: warn ? 'warn' : 'info'),
+  );
 
   Widget _remoteSettingsCard(AppPalette p) {
     final running = _remote?.running == true;
@@ -1434,6 +1443,7 @@ class _PreviewShellState extends State<PreviewShell>
     _closingForUpdate = true;
     try {
       await _remote?.stop().timeout(const Duration(seconds: 2));
+      await _ai.stop().timeout(const Duration(seconds: 2));
     } catch (_) {}
     if (DesktopShell.supported) {
       try {
@@ -2611,6 +2621,7 @@ class _PreviewShellState extends State<PreviewShell>
     WidgetsBinding.instance.removeObserver(this);
     _remoteCertTimer?.cancel();
     unawaited(_remote?.stop());
+    _ai.dispose();
     CoverCache.instance.close();
     unawaited(_workerMgr.stopAll());
     _ambientCtrl.dispose();
@@ -15560,6 +15571,10 @@ class _PreviewShellState extends State<PreviewShell>
               apiKey: () => _apiKeyCtrl.text.trim(),
               maxCount: int.tryParse(_achMaxCtrl.text.trim()) ?? 0,
             ),
+          ]),
+          // Card 12 (v3.9.9): AI assistants (MCP)
+          _settingsCard(p, '🤖 ${tr('KI-Assistenten (MCP)')}', [
+            AiPanel(ai: _ai, p: p, confirm: _confirm),
           ]),
           ]),
         ],

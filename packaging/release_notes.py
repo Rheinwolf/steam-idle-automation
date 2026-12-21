@@ -3,10 +3,11 @@
     python3 packaging/release_notes.py <version> <owner/name>
     python3 packaging/release_notes.py --links <version> <owner/name> < release.json
 
-On top one row per platform with two boxes, "Setup" and "Portable". Below it the
-changes both programs share, then a section per program – only if it has changes
-of its own. "No individual changes" and lists of new tests are left out; they stay
-in the change logs.
+On top a table: the platform on the left, on the right one box for the Setup and
+one for the Portable, each with links and a short description (v3.9.9; GitHub
+needs HTML for the tall platform cell). Below it the changes both programs share,
+then a section per program and for the phone app. New tests count as
+changes of that program; one without any just says "No individual changes".
 
 Mac and iPhone files are built after the release (mac-files.yml). Until then their
 boxes say "later"; ``--links`` turns them into links once the files are there.
@@ -27,15 +28,36 @@ SHARED = ("## ✨ What's new in both programs", "CHANGELOG.md")
 OWN = (("## 🐍 Python/Tkinter", "CHANGELOG-Python.md"),
        ("## 🎯 Flutter/Dart", "CHANGELOG-Flutter.md"),
        ("## 📱 Phone app (Android + iPhone)", "CHANGELOG-Mobile.md"))
-# platform, [(label, file)] for Setup, the same for Portable; packaging/pack_portables.sh makes the ZIPs
+NOTHING_NEW = "No individual changes."
+_UNZIP = "both programs in one ZIP: unzip it anywhere and start the one you want, nothing is installed"
+# platform, [(box, [(label, file)], description)]; packaging/pack_portables.sh makes the Portable ZIPs
 DOWNLOADS = (
-    ("🪟 **Windows**", [("Setup", "Windows-Setup.exe")],
-     [("x64", "Windows-x64-Portable.zip"), ("ARM64", "Windows-arm64-Portable.zip")]),
-    ("🐧 **Linux**", [("x86_64", "Linux-x86_64-Setup.run"), ("ARM64", "Linux-arm64-Setup.run")],
-     [("x86_64", "Linux-x86_64-Portable.zip"), ("ARM64", "Linux-arm64-Portable.zip")]),
-    ("🍏 **macOS** (Apple Silicon)", [("Setup", "macOS-Setup.dmg")], [("Portable", "macOS-Portable.zip")]),
-    ("📱 **Android** (remote control)", [("App", "Android.apk")], []),
-    ("📲 **iPhone** (remote control)", [("App", "iOS-unsigned.ipa")], []),
+    ("🪟&nbsp;<b>Windows</b><br>(x64&nbsp;+&nbsp;ARM64)", [
+        ("📦 Setup", [("Windows Setup (.exe)", "Windows-Setup.exe")],
+         "one animated Setup for both programs: choose Python, Flutter or both; it picks x64 or ARM64 by itself and "
+         "shows what is new and what gets updated (from which version to which)"),
+        ("🎒 Portable", [("x64 (.zip)", "Windows-x64-Portable.zip"), ("ARM64 (.zip)", "Windows-arm64-Portable.zip")],
+         _UNZIP)]),
+    ("🐧&nbsp;<b>Linux</b>", [
+        ("📦 Setup", [("x86_64 (.run)", "Linux-x86_64-Setup.run"), ("ARM64 (.run)", "Linux-arm64-Setup.run")],
+         "one Setup for both programs: start it with <code>sh file.run</code> (or make it executable and "
+         "double-click), pick Python, Flutter or both; it shows new install or update"),
+        ("🎒 Portable", [("x86_64 (.zip)", "Linux-x86_64-Portable.zip"), ("ARM64 (.zip)", "Linux-arm64-Portable.zip")],
+         _UNZIP)]),
+    ("🍏&nbsp;<b>macOS</b><br>(Apple&nbsp;Silicon)", [
+        ("📦 Setup", [("macOS Setup (.dmg)", "macOS-Setup.dmg")],
+         "both programs in one disk image: drag the one(s) you want into <i>Applications</i>"),
+        ("🎒 Portable", [("macOS Portable (.zip)", "macOS-Portable.zip")], _UNZIP)]),
+    ("📱&nbsp;<b>Android</b><br>(phone&nbsp;app)", [
+        ("📱 App", [("Android app (.apk)", "Android.apk")], "remote control for the PC programs")]),
+    ("📲&nbsp;<b>iPhone</b><br>(phone&nbsp;app)", [
+        ("📲 App", [("iPhone app (.ipa)", "iOS-unsigned.ipa")],
+         "remote control for the PC programs: native, Liquid Glass on iOS 26 (runs from iOS 17); unsigned, "
+         "install it with Sideloadly")]),
+    ("🤖&nbsp;<b>Claude</b>", [
+        ("🧩 Extension", [("Claude extension (.mcpb)", "Claude-Extension.mcpb")],
+         "connects the Claude app with the programs: open the file, click <i>Install</i>, then press "
+         "<i>Connect Claude</i> under <i>Settings → AI assistants</i>")]),
 )
 # built after the release by mac-files.yml
 LATER = ("macOS-Setup.dmg", "macOS-Portable.zip", "iOS-unsigned.ipa")
@@ -50,15 +72,15 @@ def section(log: str, version: str) -> str:
 
 
 def own_changes(text: str) -> str:
-    """Without the "No individual changes" line and the test list; empty if nothing is left."""
-    lines = [line for line in text.splitlines()
-             if not line.startswith("No individual changes") and not re.match(r"[-*] \*\*Tests:\*\*", line)]
+    """Without the "No individual changes" line; new tests count as changes. Empty if nothing is left."""
+    lines = [line for line in text.splitlines() if not line.startswith("No individual changes")]
     return "\n".join(lines).strip()
 
 
 def box(version: str, repo: str, label: str, name: str) -> str:
-    return (f"[<kbd>⬇️ {label}</kbd>](https://github.com/{repo}/releases/download/"
-            f"v{version}/SteamIdleAutomation-v{version}-{name})")
+    """A link as HTML: Markdown links do not work inside an HTML table."""
+    return (f'<a href="https://github.com/{repo}/releases/download/'
+            f'v{version}/SteamIdleAutomation-v{version}-{name}">{label}</a>')
 
 
 def add_links(body: str, version: str, repo: str, assets: set[str]) -> str:
@@ -72,16 +94,16 @@ def add_links(body: str, version: str, repo: str, assets: set[str]) -> str:
 
 
 def downloads(version: str, repo: str) -> str:
-    def boxes(files: list[tuple[str, str]]) -> str:
-        return " ".join(LATER_BOX.format(label=label, name=name) if name in LATER else box(version, repo, label, name)
-                        for label, name in files) or "–"
-
-    rows = ["| Platform | 📦 Setup | 🎒 Portable |", "|---|---|---|"]
-    rows += [f"| {platform} | {boxes(setup)} | {boxes(portable)} |" for platform, setup, portable in DOWNLOADS]
-    rows += ["", "<sub>**Windows Setup** picks x64 or ARM64 by itself. **Portable:** unzip and start, nothing is installed. "
-             "**Linux Setup:** start it with <code>sh file.run</code>. **iPhone:** unsigned, install with Sideloadly. "
-             "Mac and iPhone files follow after the release. You don't need the <code>…-Update.zip</code> files, "
-             "the built-in updater uses them.</sub>"]
+    rows = ["<table>", "<tr><th>Platform</th><th>File</th></tr>"]
+    for platform, boxes in DOWNLOADS:
+        for i, (title, files, text) in enumerate(boxes):
+            tall = f' rowspan="{len(boxes)}"' if len(boxes) > 1 else ""
+            left = f"<td{tall}>{platform}</td>" if i == 0 else ""
+            links = " · ".join(LATER_BOX.format(label=label, name=name) if name in LATER
+                               else box(version, repo, label, name) for label, name in files)
+            rows.append(f"<tr>{left}<td><b>{title}:</b> {links} – {text}</td></tr>")
+    rows += ["</table>", "", "<sub>Mac and iPhone files follow after the release. You don't need the "
+             "<code>…-Update.zip</code> files, the built-in updater uses them.</sub>"]
     return "\n".join(rows)
 
 
@@ -92,9 +114,11 @@ def build(version: str, repo: str, root: Path = ROOT) -> str:
         return text.replace("](CHANGELOG.md)", f"](https://github.com/{repo}/blob/main/CHANGELOG.md)")
 
     parts = [INTRO, "## ⬇️ Downloads", downloads(version, repo)]
-    for (heading, name), text in [(SHARED, read(SHARED[1]))] + [(own, own_changes(read(own[1]))) for own in OWN]:
-        if text:
-            parts += [heading, text]
+    shared = read(SHARED[1])
+    if shared:
+        parts += [SHARED[0], shared]
+    for heading, name in OWN:
+        parts += [heading, own_changes(read(name)) or NOTHING_NEW]
     return "\n\n".join(parts) + "\n"
 
 

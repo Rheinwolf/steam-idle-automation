@@ -9,6 +9,16 @@ Steam Idle Automation składa się z dwóch niezależnych programów, każdy z w
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.9.9] – 2026-12-21
+
+### Nowość – Asystenci AI w obu programach, z prawdziwą wtyczką Claude
+- **Także we Flutterze:** program Flutter ma teraz ten sam interfejs AI co program Python, z tymi samymi zasadami: tylko ten komputer, własny klucz, sterowanie domyślnie wyłączone, osiągnięcia dopiero po Twoim *tak*.
+- **Przycisk połączenia pokazuje, co się dzieje:** małe okno z trzema lampkami testuje program, przekazuje rozszerzenie do Claude i robi się zielone, gdy Claude naprawdę się zgłosi. Wcześniej przycisk działał po cichu i wyglądał na zepsuty.
+- **Prawdziwa wtyczka:** rozszerzenie dla aplikacji Claude (`.mcpb`, jedno kliknięcie) i wtyczka dla Claude Code (marketplace `Rheinwolf/steam-idle-automation`). Nigdy nie trzyma programu otwartego, więc nie przeszkadza już w aktualizacjach. Najnowszy plik jest dołączony do każdego wydania, z własnym linkiem.
+- **Więcej opcji** w sekcji *Zaawansowane*: z jakich narzędzi może korzystać AI, wpisy na odpowiedź, błędne klucze do blokady, czas blokady, przycisk testu. Najnowsza wersja MCP (2026-07-28) działa obok starszych.
+- **Wiersz stanu, `/sia-reload`, odporność na aktualizacje:** Claude Code pokazuje *Steam Idle Automation wczytany i działa* z małym przeglądem (17 języków, opcje przez `/sia-bar`). `/sia-reload` odzywa się do programu, a Claude na żywo, w Twoim języku, komentuje, co działa. Wtyczka i rozszerzenie przetrwają aktualizację, same łączą się ponownie i objaśniają program Claude'owi, który go nie zna.
+- **Czytelniejsza strona wydania:** obok każdej platformy tabela pobierania ma pole dla Setupu i pole dla wersji Portable, z linkami i krótkim opisem. Każdy program i aplikacja na telefon znów mają własną sekcję; jeśli nie ma tam nic nowego, mówi o tym jedno zdanie.
+
 ## [3.9.7] – 2026-12-21
 
 ### Dodano – Tempo odblokowywania jak przy prawdziwej grze

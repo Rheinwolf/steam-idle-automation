@@ -1,0 +1,32 @@
+{
+  "$schema": "https://raw.githubusercontent.com/anthropics/mcpb/main/schemas/mcpb-manifest-v0.4.schema.json",
+  "manifest_version": "0.4",
+  "name": "steam-idle",
+  "display_name": "Steam Idle Automation",
+  "version": "1.0.0",
+  "description": "Ask Claude about your Steam idling: progress, almost finished games, the manual – and, if you allow it, start and stop modes.",
+  "long_description": "Connects Claude to the **Steam Idle Automation** program on this PC.\n\n1. Start the program and turn on *Settings → AI assistants (MCP) → Allow AI assistants*.\n2. Click *Connect Claude* there.\n3. Ask Claude: *How far is my Steam library?*\n\nNothing to type in: port and key come from the program by themselves. The extension talks only to 127.0.0.1 and never sees your Steam key, cookies or password. Read-only until you allow control in the program.",
+  "author": { "name": "Rheinwolf", "url": "https://github.com/Rheinwolf" },
+  "repository": { "type": "git", "url": "https://github.com/Rheinwolf/steam-idle-automation" },
+  "homepage": "https://github.com/Rheinwolf/steam-idle-automation",
+  "documentation": "https://github.com/Rheinwolf/steam-idle-automation/wiki/AI-Assistants",
+  "support": "https://github.com/Rheinwolf/steam-idle-automation/issues",
+  "icon": "icon.png",
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/server/index.js"],
+      "env": {}
+    }
+  },
+  "tools_generated": true,
+  "prompts_generated": true,
+  "keywords": ["steam", "idle", "achievements"],
+  "license": "MIT",
+  "compatibility": {
+    "platforms": ["win32", "darwin", "linux"],
+    "runtimes": { "node": ">=18.0.0" }
+  }
+}

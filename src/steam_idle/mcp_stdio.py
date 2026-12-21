@@ -93,7 +93,7 @@ class Proxy:
             req = urllib.request.Request(
                 f"http://127.0.0.1:{port}/mcp", data=json.dumps(payload).encode("utf-8"), method="POST",
                 headers={"Content-Type": "application/json", "Accept": "application/json, text/event-stream",
-                         "Authorization": f"Bearer {key}"})
+                         "Authorization": f"Bearer {key}", **mcp_core.request_headers(payload)})
             opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))  # never via a proxy
             try:
                 with opener.open(req, timeout=TIMEOUT) as res:
@@ -106,6 +106,13 @@ class Proxy:
                     return self._fallback(payload, "Steam Idle Automation refused the AI key (it changed, or "
                                                    "too many wrong tries). Restart this AI app; if it keeps "
                                                    "happening, use 'Connect' in Settings -> AI assistants again.")
+                if err.code in (400, 404):  # 2026-07-28: protocol errors come with their own status
+                    try:
+                        answer = json.loads(err.read().decode("utf-8"))
+                    except (OSError, ValueError):
+                        answer = None
+                    if isinstance(answer, dict) and answer.get("jsonrpc") == "2.0":
+                        return answer
             except (OSError, ValueError):
                 pass
         return self._fallback(payload, mcp_core.APP_OFFLINE)

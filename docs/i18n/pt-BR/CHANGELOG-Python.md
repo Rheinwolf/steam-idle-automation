@@ -4,6 +4,14 @@
 
 Os dois programas compartilham um mesmo número de versão e saem no mesmo release. Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [3.9.9] – 2026-12-21
+
+### Corrigido – Reinício após uma atualização
+- **A janela pode ser usada na hora:** o catálogo da loja e a lista de preços são lidos em segundo plano. Antes, o programa podia mostrar “não está respondendo” por cerca de dez segundos após o início.
+- **Jogos em execução não aparecem mais como parados:** até a nova versão assumi-los, o programa avisa isso. *Iniciar* fica bloqueado enquanto isso, para nenhum jogo rodar duas vezes.
+- **Monitor certo:** uma janela maximizada abre no monitor em que estava, não no principal.
+- **Testes:** +36 (`tests/test_mcp_plugin.py`, `tests/test_release_workflow.py`, `tests/test_restart_responsive.py`)
+
 ## [3.9.8] – 2026-12-21
 
 ### Adicionado – Linha de comando e modo servidor

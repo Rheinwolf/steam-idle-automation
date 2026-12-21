@@ -9,6 +9,16 @@ Steam Idle Automation bestaat uit twee zelfstandige programma's, elk met een eig
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.9.9] – 2026-12-21
+
+### Nieuw – AI-assistenten in beide programma's, met een echte Claude-plugin
+- **Ook in Flutter:** het Flutter-programma heeft nu dezelfde AI-interface als het Python-programma, met dezelfde regels: alleen deze pc, eigen sleutel, besturen standaard uit, achievements pas na jouw *ja*.
+- **De verbindknop laat zien wat er gebeurt:** een klein venster met drie lampjes test het programma, geeft de extensie aan Claude en wordt groen zodra Claude er echt was. Vroeger werkte de knop stil en leek hij kapot.
+- **Een echte plugin:** een extensie voor de Claude-app (`.mcpb`, één klik) en een plugin voor Claude Code (marketplace `Rheinwolf/steam-idle-automation`). Hij houdt het programma nooit open en zit updates dus niet meer in de weg. Het nieuwste bestand hangt aan elke release, met een eigen link.
+- **Meer opties** onder *Geavanceerd*: welke hulpmiddelen een AI mag gebruiken, items per antwoord, foute sleutels tot de blokkade, duur van de blokkade, testknop. De nieuwste MCP-versie (2026-07-28) werkt naast de oudere.
+- **Statusregel, `/sia-reload`, bestand tegen updates:** Claude Code toont *Steam Idle Automation geladen en actief* met een klein overzicht (17 talen, opties met `/sia-bar`). `/sia-reload` pingt het programma en Claude vertelt live in je eigen taal wat werkt. Plugin en extensie overleven een update, verbinden vanzelf opnieuw en leggen het programma uit aan een Claude die het niet kent.
+- **Duidelijkere releasepagina:** naast elk platform heeft de downloadtabel een vak voor de Setup en een voor de Portable, met links en een korte beschrijving. Elk programma en de telefoon-app hebben weer een eigen sectie; is daar niets nieuws, dan zegt één zin dat.
+
 ## [3.9.7] – 2026-12-21
 
 ### Toegevoegd – Ontgrendeltempo als bij echt spelen

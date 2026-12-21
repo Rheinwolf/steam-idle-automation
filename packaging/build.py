@@ -124,6 +124,8 @@ def _pyinstaller_common(version: str, *, windowed: bool = True) -> list[str]:
     # The manual (wiki, 17 languages): AI assistants read it through MCP (get_help, sia://help/…)
     cmd += ["--add-data", f"{WIKI}{os.pathsep}docs/wiki"]
     cmd += ["--hidden-import", "steam_idle.mcp_stdio"]
+    # Claude Desktop extension, opened by "Connect Claude" (packaging/gen_mcp_files.py)
+    cmd += ["--add-data", f"{ROOT / 'assets' / 'steam-idle.mcpb'}{os.pathsep}assets"]
     cmd += ["--hidden-import", "steam_idle.cli"]  # v3.9.8: command line + server mode (pulls in headless)
     cmd += ["--hidden-import", "steam_idle.headless"]
     if _X64_WORKER is not None:
@@ -806,6 +808,8 @@ def main() -> int:
                                     description=description, original_filename=os.path.basename(exe_name))
         print(target)
         return 0
+    # v3.9.9: the bundled Claude extension carries the version it is built with
+    subprocess.run([sys.executable, str(ROOT / "packaging" / "gen_mcp_files.py")], check=True)
     do_portable = args.portable or not args.installer
     do_installer = args.installer or not args.portable
 

@@ -9,6 +9,16 @@ Steam Idle Automation se compose de deux programmes indépendants, chacun avec s
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.9.9] – 2026-12-21
+
+### Nouveau – Assistants IA dans les deux programmes, avec un vrai plugin Claude
+- **Flutter aussi :** le programme Flutter a maintenant la même interface IA que le programme Python, avec les mêmes règles : ce PC seulement, clé propre, contrôle désactivé par défaut, succès seulement après ton *oui*.
+- **Le bouton de connexion montre ce qui se passe :** une petite fenêtre à trois voyants teste le programme, transmet l'extension à Claude et passe au vert dès que Claude est vraiment venu. Avant, le bouton travaillait en silence et semblait cassé.
+- **Un vrai plugin :** une extension pour l'app Claude (`.mcpb`, un clic) et un plugin pour Claude Code (marketplace `Rheinwolf/steam-idle-automation`). Il ne garde jamais le programme ouvert et ne gêne donc plus les mises à jour. Le fichier le plus récent est joint à chaque version, avec son propre lien.
+- **Plus d'options** sous *Avancé* : outils autorisés pour une IA, entrées par réponse, clés fausses avant blocage, durée du blocage, bouton de test. La dernière version de MCP (2026-07-28) est prise en charge à côté des anciennes.
+- **Ligne d'état, `/sia-reload`, résiste aux mises à jour :** Claude Code affiche *Steam Idle Automation chargé et actif* avec un petit aperçu (17 langues, options avec `/sia-bar`). `/sia-reload` contacte le programme et Claude commente en direct, dans ta langue, ce qui marche. Le plugin et l'extension survivent à une mise à jour, se reconnectent tout seuls et expliquent le programme à un Claude qui ne le connaît pas.
+- **Page de version plus claire :** à côté de chaque plateforme, le tableau des téléchargements a une case pour le Setup et une pour la version portable, avec liens et courte description. Chaque programme et l’application mobile ont de nouveau leur propre section ; s’il n’y a rien de neuf, une phrase le dit.
+
 ## [3.9.7] – 2026-12-21
 
 ### Ajouté – Rythme de déblocage comme une vraie partie

@@ -4,6 +4,14 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [3.9.9] – 2026-12-21
+
+### Düzeltildi – Güncellemeden sonra yeniden başlatma
+- **Pencere hemen kullanılabilir:** mağaza kataloğu ve fiyat listesi arka planda okunur. Önceden program açıldıktan sonra yaklaşık on saniye “yanıt vermiyor” gösterebiliyordu.
+- **Çalışan oyunlar artık durmuş görünmüyor:** yeni sürüm onları devralana kadar program bunu belirtir. Hiçbir oyun iki kez çalışmasın diye *Başlat* bu sürede kilitlidir.
+- **Doğru monitör:** ekranı kaplayan pencere ana monitörde değil, bulunduğu monitörde açılır.
+- **Testler:** +36 (`tests/test_mcp_plugin.py`, `tests/test_release_workflow.py`, `tests/test_restart_responsive.py`)
+
 ## [3.9.8] – 2026-12-21
 
 ### Eklendi – Komut satırı ve sunucu modu

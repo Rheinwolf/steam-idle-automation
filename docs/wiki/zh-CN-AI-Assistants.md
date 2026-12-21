@@ -6,23 +6,31 @@
 
 把 MCP 想象成一个万能插座：程序是插座，每个 AI 应用都带着同一种插头。
 
-> Python 版（自 3.5.3 起）。Flutter 版随后跟进。
+> 两个程序均支持：Python 版自 3.5.3 起，Flutter 版自 3.9.9 起。
 
 ## 开启（2 次点击）
 
 1. *设置 → AI 助手（MCP）→ 允许 AI 助手。*
-2. 点击 **连接 Claude Desktop**——或点 **其他 AI 应用…**，选择你的应用并复制显示的文本。
-3. 完全退出 AI 应用并重新启动。问它：*“Steam Idle Automation 进度如何？”*
+2. 点击 **连接 Claude** → **在 Claude 中打开扩展**，并在 Claude 中确认 *安装*。其他 AI 应用：**其他 AI 应用…**，选择应用并复制显示的文本。
+3. 窗口显示三盏灯；Claude 连接后第三盏灯变绿。问 Claude：*“我的 Steam 库进展如何？”*
 
 请保持程序运行：程序打开时 AI 才能和它对话。如果程序关闭，AI 会收到明确的“请启动程序”答复。
 
-自 3.5.4 起，按钮也能找到把设置放在 `%LOCALAPPDATA%\Claude-Data\claude_<id>\`（而不是 `%APPDATA%\Claude\`）的新版 Claude Desktop。
+自 3.9.9 起，Claude 通过自己的小扩展连接。它从不启动或锁定本程序，因此不会妨碍更新。每个版本都附带最新文件（*Claude extension*，`.mcpb`）。
+
+**另一种方式：作为插件（Claude Code、Code 标签页）:** 在 Claude 中：+ → Plugins → Add marketplace，粘贴 `Rheinwolf/steam-idle-automation`，然后 Install。或在终端中：`claude plugin install steam-idle --marketplace Rheinwolf/steam-idle-automation`
+
+### 状态行和 `/sia-reload`
+
+- **状态行**（Claude Code 和 Claude 应用的 *Code* 标签页）：输入框上方会以程序的语言显示 *Steam Idle Automation 已加载并正在运行* 和一个小概览。`/sia-bar` 列出所有选项：精简或完整、显示哪些数字、多久查看一次、语言。Claude 的普通聊天窗口无法显示这样的状态行。
+- **`/sia-reload`** 会呼叫程序，Claude 会用你的语言实时告诉你哪些正常、哪些不正常。在普通聊天中直接说：*“检查与 Steam Idle Automation 的连接。”*
+- **更新：** 程序关闭或更新期间，插件和扩展会继续运行，之后自动重新找到程序。从未听说过本程序的 Claude 也会得到一份简介，即使程序已关闭。
 
 ## 哪个应用，用哪种方式？
 
 | AI 应用 | 方式 | 位置 |
 |---|---|---|
-| Claude Desktop | *连接 Claude Desktop* 按钮 | 自动写入 |
+| Claude Desktop | 按钮 *连接 Claude* | 扩展，无需输入 |
 | Claude Code | 终端中一行命令（`claude mcp add …`） | *其他 AI 应用…* |
 | Cursor · Windsurf · LM Studio · Gemini CLI | 把 JSON 粘贴到它们的 `mcp.json`/`settings.json` | *其他 AI 应用…* |
 | VS Code (Copilot) | `.vscode/mcp.json` | *其他 AI 应用…* |
@@ -54,6 +62,6 @@
 | Tools | `get_status`, `search_games`, `find_game`, `library_stats`, `get_log`, `get_events`, `get_help` · `start_mode`, `stop_mode`, `reload_library`, `set_playtime_slots`, `toggle_game` |
 | Resources | `sia://status`, `sia://help/<lang>/<page>` |
 | Prompts | `status_report`, `what_next` |
-| Claude skill | `integrations/claude-skill/` |
+| Claude plugin | [`integrations/claude-plugin/`](https://github.com/Rheinwolf/steam-idle-automation/tree/main/integrations/claude-plugin) |
 
 开发者详情: [docs/MCP.md](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/MCP.md).

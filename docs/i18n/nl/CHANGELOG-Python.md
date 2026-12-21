@@ -4,6 +4,14 @@
 
 Beide programma's delen één versienummer en verschijnen in dezelfde release. Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [3.9.9] – 2026-12-21
+
+### Opgelost – Herstart na een update
+- **Het venster is meteen bruikbaar:** de winkelcatalogus en de prijslijst worden op de achtergrond gelezen. Voorheen kon het programma na de start zo'n tien seconden “reageert niet” tonen.
+- **Lopende games lijken niet meer gestopt:** tot de nieuwe versie ze heeft overgenomen, staat dat erbij. *Start* blijft zo lang geblokkeerd, zodat geen game dubbel draait.
+- **Juiste monitor:** een gemaximaliseerd venster opent op de monitor waar het stond, niet op de hoofdmonitor.
+- **Tests:** +36 (`tests/test_mcp_plugin.py`, `tests/test_release_workflow.py`, `tests/test_restart_responsive.py`)
+
 ## [3.9.8] – 2026-12-21
 
 ### Toegevoegd – Opdrachtregel en servermodus

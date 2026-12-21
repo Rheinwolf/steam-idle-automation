@@ -125,6 +125,11 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `ai_control` | wył. | zezwól na sterowanie (wył. = tylko odczyt) |
 | `ai_port` | 8766 | port (tylko 127.0.0.1) |
 | `ai_key` | – | klucz interfejsu |
+| `ai_blocked_tools` | `[]` | Czego może używać AI: Odznacz coś, a żadna aplikacja AI już tego nie zobaczy. Wszystko zaznaczone = zalecane. |
+| `ai_max_page` | 200 | Najwięcej pozycji w odpowiedzi (10–1000) |
+| `ai_lock_tries` | 10 | Błędne klucze do blokady (3–100) |
+| `ai_lock_seconds` | 60 | Czas blokady w sekundach (10–3600) |
+| `ai_plugin_link` | wył. | Rozszerzenie/wtyczka Claude samo znajduje adres i klucz (plik tylko dla twojego konta użytkownika) |
 
 ## Wiersz poleceń i tryb serwera (3.9.8)
 | Klucz | Domyślnie | Znaczenie |

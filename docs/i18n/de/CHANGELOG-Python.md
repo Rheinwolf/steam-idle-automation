@@ -4,6 +4,14 @@
 
 Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Release. Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [3.9.9] – 2026-12-21
+
+### Behoben – Neustart nach einem Update
+- **Das Fenster ist sofort bedienbar:** Store-Katalog und Preisliste werden im Hintergrund gelesen. Vorher konnte das Programm nach dem Start rund zehn Sekunden „reagiert nicht“ zeigen.
+- **Laufende Spiele erscheinen nicht mehr als gestoppt:** bis die neue Version sie übernommen hat, steht dort „wird übernommen“. *Start* bleibt so lange gesperrt, damit kein Spiel doppelt läuft.
+- **Richtiger Monitor:** ein maximiertes Fenster öffnet sich auf dem Monitor, auf dem es war, nicht auf dem Hauptmonitor.
+- **Tests:** +36 (`tests/test_mcp_plugin.py`, `tests/test_release_workflow.py`, `tests/test_restart_responsive.py`)
+
 ## [3.9.8] – 2026-12-21
 
 ### Neu – Kommandozeile & Server-Modus

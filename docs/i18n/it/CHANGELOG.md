@@ -9,6 +9,16 @@ Steam Idle Automation è composto da due programmi indipendenti, ciascuno con il
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.9.9] – 2026-12-21
+
+### Novità – Assistenti IA in entrambi i programmi, con un vero plugin per Claude
+- **Anche in Flutter:** il programma Flutter ha ora la stessa interfaccia IA del programma Python, con le stesse regole: solo questo PC, chiave propria, controllo disattivato per impostazione predefinita, obiettivi solo dopo il tuo *sì*.
+- **Il pulsante di connessione mostra cosa succede:** una piccola finestra con tre spie prova il programma, passa l'estensione a Claude e diventa verde appena Claude è davvero arrivato. Prima il pulsante lavorava in silenzio e sembrava rotto.
+- **Un vero plugin:** un'estensione per l'app Claude (`.mcpb`, un clic) e un plugin per Claude Code (marketplace `Rheinwolf/steam-idle-automation`). Non tiene mai aperto il programma, quindi non disturba più gli aggiornamenti. Il file più recente è allegato a ogni versione, con un proprio link.
+- **Più opzioni** in *Avanzate*: quali strumenti può usare un'IA, voci per risposta, chiavi errate fino al blocco, durata del blocco, pulsante di prova. La versione più recente di MCP (2026-07-28) è supportata accanto alle precedenti.
+- **Riga di stato, `/sia-reload`, a prova di aggiornamento:** Claude Code mostra *Steam Idle Automation caricato e attivo* con un piccolo riepilogo (17 lingue, opzioni con `/sia-bar`). `/sia-reload` contatta il programma e Claude commenta in diretta, nella tua lingua, che cosa funziona. Plugin ed estensione superano un aggiornamento, si riconnettono da soli e spiegano il programma a un Claude che non lo conosce.
+- **Pagina di rilascio più chiara:** accanto a ogni piattaforma la tabella dei download ha una casella per il Setup e una per la versione portable, con link e breve descrizione. Ogni programma e l’app mobile hanno di nuovo una propria sezione; se non c’è nulla di nuovo, lo dice una frase.
+
 ## [3.9.7] – 2026-12-21
 
 ### Aggiunto – Ritmo di sblocco come una vera partita

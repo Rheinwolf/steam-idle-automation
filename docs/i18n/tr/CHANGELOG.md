@@ -9,6 +9,16 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.9.9] – 2026-12-21
+
+### Yeni – Her iki programda yapay zekâ asistanları ve gerçek bir Claude eklentisi
+- **Flutter'da da:** Flutter programı artık Python programıyla aynı yapay zekâ arayüzüne ve aynı kurallara sahip: yalnızca bu bilgisayar, kendi anahtarı, denetim varsayılan olarak kapalı, başarımlar yalnızca siz *evet* dedikten sonra.
+- **Bağlan düğmesi ne olduğunu gösterir:** üç lambalı küçük bir pencere programı sınar, uzantıyı Claude'a verir ve Claude gerçekten bağlandığında yeşil olur. Önceden düğme sessizce çalışıyor ve bozuk görünüyordu.
+- **Gerçek bir eklenti:** Claude uygulaması için bir uzantı (`.mcpb`, tek tık) ve Claude Code için bir eklenti (marketplace `Rheinwolf/steam-idle-automation`). Programı asla açık tutmaz, bu yüzden güncellemelere artık engel olmaz. En yeni dosya kendi bağlantısıyla her sürüme eklenir.
+- *Gelişmiş* altında **daha fazla seçenek**: bir yapay zekânın kullanabileceği araçlar, yanıt başına kayıt, kilide kadar yanlış anahtar, kilit süresi, sınama düğmesi. En yeni MCP sürümü (2026-07-28) eskilerin yanında desteklenir.
+- **Durum satırı, `/sia-reload`, güncellemelere dayanıklı:** Claude Code küçük bir özetle *Steam Idle Automation yüklendi ve çalışıyor* gösterir (17 dil, seçenekler `/sia-bar` ile). `/sia-reload` programa seslenir ve Claude neyin çalıştığını canlı olarak senin dilinde anlatır. Eklenti ve uzantı güncellemeyi atlatır, kendiliğinden yeniden bağlanır ve programı tanımayan bir Claude'a onu açıklar.
+- **Daha anlaşılır sürüm sayfası:** indirme tablosunda her platformun yanında Setup ve Portable için birer kutu var; bağlantılar ve kısa açıklamayla. Her programın ve telefon uygulamasının yine kendi bölümü var; orada yeni bir şey yoksa bunu kısa bir cümle söylüyor.
+
 ## [3.9.7] – 2026-12-21
 
 ### Eklendi – Gerçek bir oynanış gibi açma temposu

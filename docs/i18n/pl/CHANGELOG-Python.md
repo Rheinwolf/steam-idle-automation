@@ -4,6 +4,14 @@
 
 Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [3.9.9] – 2026-12-21
+
+### Naprawiono – Ponowny start po aktualizacji
+- **Okna można używać od razu:** katalog sklepu i lista cen są wczytywane w tle. Wcześniej program po starcie mógł przez około dziesięć sekund pokazywać „nie odpowiada”.
+- **Działające gry nie wyglądają już na zatrzymane:** dopóki nowa wersja ich nie przejmie, program o tym informuje. *Start* jest wtedy zablokowany, więc żadna gra nie działa podwójnie.
+- **Właściwy monitor:** zmaksymalizowane okno otwiera się na monitorze, na którym było, a nie na głównym.
+- **Testy:** +36 (`tests/test_mcp_plugin.py`, `tests/test_release_workflow.py`, `tests/test_restart_responsive.py`)
+
 ## [3.9.8] – 2026-12-21
 
 ### Dodano – Wiersz poleceń i tryb serwera

@@ -6,23 +6,31 @@
 
 MCPは万能コンセントのようなもの：プログラムがコンセントで、どのAIアプリも同じプラグを持ってきます。
 
-> Python版（3.5.3以降）。Flutter版は後日対応予定。
+> 両方のプログラムで利用可能：Python版は3.5.3以降、Flutter版は3.9.9以降。
 
 ## 有効にする（2クリック）
 
 1. *設定 → AIアシスタント（MCP） → AIアシスタントを許可。*
-2. **Claude Desktopに接続** をクリック――または **ほかのAIアプリ…** でアプリを選び、表示されたテキストをコピー。
-3. AIアプリを完全に終了して再起動。こう聞きます：*「Steam Idle Automationの進み具合は？」*
+2. **Claude を接続** → **拡張機能を Claude で開く** をクリックし、Claudeで *インストール* を確認。ほかのAIアプリは **その他の AI アプリ…** で選び、表示されたテキストをコピー。
+3. ウィンドウには3つのランプがあり、Claudeが接続すると3つ目が緑になります。Claudeに聞きます：*「私の Steam ライブラリはどこまで進んだ？」*
 
 プログラムは起動したままにしてください：AIは起動中のプログラムと話します。閉じていると、AIには「プログラムを起動してください」という明確な返事が返ります。
 
-3.5.4 以降、ボタンは設定を `%APPDATA%\Claude\` ではなく `%LOCALAPPDATA%\Claude-Data\claude_<id>\` に置く新しい Claude Desktop も見つけます。
+3.9.9以降、Claudeは専用の小さな拡張機能で接続します。プログラムを起動したりロックしたりしないため、更新の妨げになりません。最新ファイルは毎回のリリースに含まれます（*Claude extension*、`.mcpb`）。
+
+**別の方法：プラグインとして（Claude Code、Code タブ）:** Claude で + → Plugins → Add marketplace を選び、`Rheinwolf/steam-idle-automation` を貼り付けて Install。またはターミナルで：`claude plugin install steam-idle --marketplace Rheinwolf/steam-idle-automation`
+
+### ステータス行と `/sia-reload`
+
+- **ステータス行**（Claude Code と Claude アプリの *Code* タブ）：入力欄の上に、プログラムの言語で *Steam Idle Automation 読み込み済み・実行中* と小さな概要が表示されます。`/sia-bar` ですべてのオプションを表示できます：簡潔／詳細、表示する数値、確認の間隔、言語。Claude の通常のチャット画面にはこの行を表示できません。
+- **`/sia-reload`** はプログラムに呼びかけ、何が動いていて何が動いていないかを Claude があなたの言語でその場で伝えます。通常のチャットでは *「Steam Idle Automation との接続を確認して」* と頼むだけです。
+- **更新：** プラグインと拡張機能は、プログラムの終了中や更新中も動き続け、その後自動で見つけ直します。プログラムを知らない Claude には、終了中でも短い紹介が渡されます。
 
 ## どのアプリを、どの方法で？
 
 | AIアプリ | 方法 | 場所 |
 |---|---|---|
-| Claude Desktop | *Claude Desktopに接続* ボタン | 自動で書き込み |
+| Claude Desktop | *Claude を接続* ボタン | 拡張機能、入力は不要 |
 | Claude Code | ターミナルで1行（`claude mcp add …`） | *ほかのAIアプリ…* |
 | Cursor · Windsurf · LM Studio · Gemini CLI | JSONを各アプリの `mcp.json`/`settings.json` に貼り付け | *ほかのAIアプリ…* |
 | VS Code (Copilot) | `.vscode/mcp.json` | *ほかのAIアプリ…* |
@@ -54,6 +62,6 @@ MCPは万能コンセントのようなもの：プログラムがコンセン�
 | Tools | `get_status`, `search_games`, `find_game`, `library_stats`, `get_log`, `get_events`, `get_help` · `start_mode`, `stop_mode`, `reload_library`, `set_playtime_slots`, `toggle_game` |
 | Resources | `sia://status`, `sia://help/<lang>/<page>` |
 | Prompts | `status_report`, `what_next` |
-| Claude skill | `integrations/claude-skill/` |
+| Claude plugin | [`integrations/claude-plugin/`](https://github.com/Rheinwolf/steam-idle-automation/tree/main/integrations/claude-plugin) |
 
 開発者向けの詳細: [docs/MCP.md](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/MCP.md).

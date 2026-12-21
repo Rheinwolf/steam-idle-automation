@@ -125,6 +125,11 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `ai_control` | désactivé | autoriser le contrôle (désactivé = lecture seule) |
 | `ai_port` | 8766 | port (127.0.0.1 uniquement) |
 | `ai_key` | – | clé de l'interface |
+| `ai_blocked_tools` | `[]` | Ce qu'une IA peut utiliser: Décoche une ligne et aucune app IA ne la voit plus. Tout coché = recommandé. |
+| `ai_max_page` | 200 | Entrées maximum par réponse (10–1000) |
+| `ai_lock_tries` | 10 | Clés erronées avant blocage (3–100) |
+| `ai_lock_seconds` | 60 | Durée du blocage en secondes (10–3600) |
+| `ai_plugin_link` | désactivé | L'extension/le plugin Claude trouve seul l'adresse et la clé (un fichier réservé à ton compte utilisateur) |
 
 ## Ligne de commande et mode serveur (3.9.8)
 | Clé | Défaut | Signification |

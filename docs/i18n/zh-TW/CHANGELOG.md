@@ -9,6 +9,16 @@ Steam Idle Automation 由兩個獨立程式組成，每個程式都有自己的�
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.9.9] – 2026-12-21
+
+### 新增 – 兩個程式都有 AI 助理，並附真正的 Claude 外掛
+- **Flutter 版也有了：** Flutter 程式現在擁有與 Python 程式相同的 AI 介面和相同的規則：僅限本機、獨立金鑰、控制預設關閉、成就只有在您說*是*之後才會解鎖。
+- **連線按鈕會顯示進展：** 一個帶三盞燈的小視窗會測試程式、把擴充功能交給 Claude，並在 Claude 真正連線後變綠。以前按鈕默默運作，看起來像壞了。
+- **真正的外掛：** Claude 應用的擴充功能（`.mcpb`，一鍵安裝）和 Claude Code 的外掛（市集 `Rheinwolf/steam-idle-automation`）。它從不讓程式保持開啟，因此不再妨礙更新。每個版本都附上最新檔案，並有單獨的下載連結。
+- *進階* 中有**更多選項：** AI 可以使用哪些工具、每次回答的項目數、鎖定前的錯誤金鑰次數、鎖定時長、測試按鈕。除舊版本外，還支援最新的 MCP 版本（2026-07-28）。
+- **狀態列、`/sia-reload`、不怕更新：** Claude Code 顯示 *Steam Idle Automation 已載入並正在執行* 和一個小總覽（17 種語言，選項用 `/sia-bar`）。`/sia-reload` 會呼叫程式，Claude 用你的語言即時說明哪些正常。外掛和擴充功能在更新期間繼續執行，自動重新連線，並向不認識本程式的 Claude 介紹它。
+- **更清楚的發行頁面：** 下載表格中，每個平台旁邊各有一個 Setup 欄和一個 Portable 欄，附上連結與簡短說明。每個程式和手機應用程式重新擁有自己的部分；如果沒有新內容，會用一句話說明。
+
 ## [3.9.7] – 2026-12-21
 
 ### 新增 – 像真實通關一樣的解鎖節奏

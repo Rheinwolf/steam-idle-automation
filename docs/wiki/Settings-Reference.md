@@ -125,6 +125,11 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `ai_control` | off | allow control (off = read-only) |
 | `ai_port` | 8766 | port (127.0.0.1 only) |
 | `ai_key` | – | key of the endpoint |
+| `ai_blocked_tools` | `[]` | What an AI may use: Untick something and no AI app sees it any more. All ticked = recommended. |
+| `ai_max_page` | 200 | Most entries per answer (10–1000) |
+| `ai_lock_tries` | 10 | Wrong keys until it locks (3–100) |
+| `ai_lock_seconds` | 60 | Lock time in seconds (10–3600) |
+| `ai_plugin_link` | off | Let the Claude extension/plugin find address and key by itself (a file only for your user account) |
 
 ## Command line & server mode (3.9.8)
 | Key | Default | Meaning |

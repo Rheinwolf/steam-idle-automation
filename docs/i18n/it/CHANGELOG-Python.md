@@ -4,6 +4,14 @@
 
 Entrambi i programmi condividono lo stesso numero di versione e vengono pubblicati insieme. Una versione assente qui non contiene modifiche a questo programma.
 
+## [3.9.9] – 2026-12-21
+
+### Corretto – Riavvio dopo un aggiornamento
+- **La finestra è subito utilizzabile:** il catalogo del negozio e il listino prezzi vengono letti in background. Prima il programma poteva mostrare «non risponde» per circa dieci secondi dopo l'avvio.
+- **I giochi in esecuzione non appaiono più come fermati:** finché la nuova versione non li ha presi in carico, il programma lo indica. *Avvia* resta bloccato nel frattempo, così nessun gioco parte due volte.
+- **Monitor giusto:** una finestra ingrandita si apre sul monitor in cui si trovava, non su quello principale.
+- **Test:** +36 (`tests/test_mcp_plugin.py`, `tests/test_release_workflow.py`, `tests/test_restart_responsive.py`)
+
 ## [3.9.8] – 2026-12-21
 
 ### Aggiunto – Riga di comando e modalità server

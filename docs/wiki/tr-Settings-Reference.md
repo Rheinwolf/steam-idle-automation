@@ -125,6 +125,11 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `ai_control` | kapalı | kontrole izin ver (kapalı = salt okunur) |
 | `ai_port` | 8766 | port (yalnızca 127.0.0.1) |
 | `ai_key` | – | arayüz anahtarı |
+| `ai_blocked_tools` | `[]` | Bir yapay zekâ neleri kullanabilir: İşareti kaldırın, hiçbir yapay zekâ uygulaması onu artık görmez. Hepsi işaretli = önerilen. |
+| `ai_max_page` | 200 | Yanıt başına en çok kayıt (10–1000) |
+| `ai_lock_tries` | 10 | Kilitlenene kadar yanlış anahtar (3–100) |
+| `ai_lock_seconds` | 60 | Kilit süresi, saniye (10–3600) |
+| `ai_plugin_link` | kapalı | Claude uzantısı/eklentisi adresi ve anahtarı kendisi bulsun (yalnızca kullanıcı hesabınıza ait bir dosya) |
 
 ## Komut satırı ve sunucu modu (3.9.8)
 | Anahtar | Varsayılan | Anlamı |

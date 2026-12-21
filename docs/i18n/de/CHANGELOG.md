@@ -9,6 +9,16 @@ Steam Idle Automation besteht aus zwei eigenständigen Programmen. Jedes hat sei
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.9.9] – 2026-12-21
+
+### Neu – KI-Assistenten in beiden Programmen, mit echtem Claude-Plugin
+- **Auch in Flutter:** Das Flutter-Programm hat jetzt dieselbe KI-Schnittstelle wie das Python-Programm, mit denselben Regeln: nur dieser PC, eigener Schlüssel, Steuern standardmäßig aus, Achievements nur nach deinem *Ja*.
+- **Der Verbinden-Knopf zeigt, was passiert:** Ein kleines Fenster mit drei Lampen testet das Programm, übergibt Claude die Erweiterung und wird grün, sobald Claude wirklich da war. Vorher arbeitete der Knopf stumm und wirkte kaputt.
+- **Ein echtes Plugin:** eine Erweiterung für die Claude-App (`.mcpb`, ein Klick) und ein Plugin für Claude Code (Marketplace `Rheinwolf/steam-idle-automation`). Es hält das Programm nie offen und stört deshalb keine Updates mehr. Die neueste Datei hängt an jedem Release, mit eigenem Download-Link.
+- **Mehr Optionen** unter *Erweitert*: welche Werkzeuge eine KI nutzen darf, Einträge je Antwort, falsche Schlüssel bis zur Sperre, Sperrzeit, Test-Knopf. Die neueste MCP-Version (2026-07-28) wird neben den älteren unterstützt.
+- **Statuszeile, `/sia-reload`, updatefest:** Claude Code zeigt *Steam Idle Automation geladen und läuft* mit kleiner Übersicht (17 Sprachen, Optionen mit `/sia-bar`). `/sia-reload` pingt das Programm an, und Claude kommentiert live in deiner Sprache, was klappt. Plugin und Erweiterung überstehen ein Update, verbinden sich selbst wieder und erklären das Programm auch einem Claude, der es nicht kennt.
+- **Übersichtlichere Release-Seite:** Die Download-Tabelle hat neben jeder Plattform je ein Feld für Setup und Portable, mit Links und kurzer Beschreibung. Jedes Programm und die Handy-App haben wieder einen eigenen Abschnitt; gibt es dort nichts Neues, sagt das ein kurzer Satz.
+
 ## [3.9.7] – 2026-12-21
 
 ### Neu – Freischalt-Tempo wie durchgespielt

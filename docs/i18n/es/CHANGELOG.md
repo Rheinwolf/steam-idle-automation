@@ -9,6 +9,16 @@ Steam Idle Automation consta de dos programas independientes, cada uno con su pr
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.9.9] – 2026-12-21
+
+### Nuevo – Asistentes de IA en ambos programas, con un plugin real de Claude
+- **También en Flutter:** el programa Flutter tiene ahora la misma interfaz de IA que el programa Python, con las mismas reglas: solo este PC, clave propia, control desactivado por defecto, logros solo tras tu *sí*.
+- **El botón de conexión muestra lo que pasa:** una pequeña ventana con tres luces prueba el programa, entrega la extensión a Claude y se pone verde en cuanto Claude ha estado de verdad. Antes el botón trabajaba en silencio y parecía roto.
+- **Un plugin real:** una extensión para la app de Claude (`.mcpb`, un clic) y un plugin para Claude Code (marketplace `Rheinwolf/steam-idle-automation`). Nunca mantiene abierto el programa, así que ya no estorba a las actualizaciones. El archivo más reciente va en cada versión, con su propio enlace.
+- **Más opciones** en *Avanzado*: qué herramientas puede usar una IA, entradas por respuesta, claves erróneas hasta el bloqueo, duración del bloqueo, botón de prueba. La versión más nueva de MCP (2026-07-28) es compatible junto a las anteriores.
+- **Línea de estado, `/sia-reload`, a prueba de actualizaciones:** Claude Code muestra *Steam Idle Automation cargado y en marcha* con un pequeño resumen (17 idiomas, opciones con `/sia-bar`). `/sia-reload` contacta con el programa y Claude comenta en directo, en tu idioma, qué funciona. El plugin y la extensión sobreviven a una actualización, se reconectan solos y explican el programa a un Claude que no lo conoce.
+- **Página de versión más clara:** junto a cada plataforma, la tabla de descargas tiene una casilla para el Setup y otra para la versión portable, con enlaces y una breve descripción. Cada programa y la app móvil vuelven a tener su propia sección; si no hay nada nuevo, una frase lo dice.
+
 ## [3.9.7] – 2026-12-21
 
 ### Añadido – Ritmo de desbloqueo como una partida real

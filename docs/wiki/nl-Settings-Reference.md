@@ -125,6 +125,11 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `ai_control` | uit | besturen toestaan (uit = alleen lezen) |
 | `ai_port` | 8766 | poort (alleen 127.0.0.1) |
 | `ai_key` | – | sleutel van de koppeling |
+| `ai_blocked_tools` | `[]` | Wat een AI mag gebruiken: Haal een vinkje weg en geen enkele AI-app ziet het nog. Alles aan = aanbevolen. |
+| `ai_max_page` | 200 | Hoogstens items per antwoord (10–1000) |
+| `ai_lock_tries` | 10 | Foute sleutels tot vergrendeling (3–100) |
+| `ai_lock_seconds` | 60 | Vergrendeltijd in seconden (10–3600) |
+| `ai_plugin_link` | uit | Claude-extensie/-plugin vindt adres en sleutel zelf (een bestand alleen voor jouw gebruikersaccount) |
 
 ## Opdrachtregel en servermodus (3.9.8)
 | Sleutel | Standaard | Betekenis |
