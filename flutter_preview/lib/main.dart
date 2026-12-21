@@ -344,7 +344,7 @@ class _PreviewShellState extends State<PreviewShell>
   VoidCallback? _cardDialogRefresh;
   bool _pauseWhenPlaying = true;
   final TextEditingController _pauseIgnoreCtrl = TextEditingController();
-  bool _steamClientOnly = false; // #17 always use Steam's own steamclient64.dll
+  bool _gameDllDebug = false; // #17 debug option: a game's steam_api64.dll instead of Steam's own steamclient64.dll (default)
   final PlayDetector _playDetector = PlayDetector();
   bool _ownPlayPaused = false;
   Timer? _playTimer;
@@ -4769,7 +4769,7 @@ class _PreviewShellState extends State<PreviewShell>
           _cardsCheckMinutes = userState.config.cardsCheckMinutes;
           _pauseWhenPlaying = userState.config.pauseWhenPlaying;
           _pauseIgnoreCtrl.text = (userState.config.pauseIgnore.toList()..sort()).join(', ');
-          _steamClientOnly = userState.config.steamLibrary == 'steamclient';
+          _gameDllDebug = userState.config.steamLibrary == 'game';
           _freeWatchHoursCtrl.text = '$_freeWatchHours';
           unawaited(FreeWatchState.load(userState.config.dataDirPath).then((st) {
             if (mounted) setState(() => _freeWatchState = st);
@@ -9088,7 +9088,7 @@ class _PreviewShellState extends State<PreviewShell>
       'watch_for_new_games': _watchForNewGames,
       'pause_when_playing': _pauseWhenPlaying,
       'pause_ignore': (PlayDetect.parseIgnoreList(_pauseIgnoreCtrl.text).toList()..sort()),
-      'steam_library': _steamClientOnly ? 'steamclient' : 'auto',
+      'steam_library': _gameDllDebug ? 'game' : 'steamclient',
       'auto_refresh_minutes': autoRef.clamp(0, 1440),
       'cleanup_steam_leftovers': _cleanupSteamLeftovers,
       'achievements_max_parallel': _achSlots,
@@ -10208,10 +10208,11 @@ class _PreviewShellState extends State<PreviewShell>
               runSpacing: 6,
               crossAxisAlignment: WrapCrossAlignment.center,
               children: [
-                _miniToggleChip(p, tr('Immer Steams eigene steamclient64.dll verwenden'), _steamClientOnly, (v) async {
-                  setState(() => _steamClientOnly = v);
+                _miniToggleChip(p, tr('Debug: steam_api64.dll eines Spiels statt Steams eigener steamclient64.dll'),
+                    _gameDllDebug, (v) async {
+                  setState(() => _gameDllDebug = v);
                   final dll = await SteamworksFinder.findDll(
-                      customSteamPath: _steamPathCtrl.text.trim(), mode: v ? 'steamclient' : 'auto');
+                      customSteamPath: _steamPathCtrl.text.trim(), mode: v ? 'game' : 'steamclient');
                   if (!mounted) return;
                   setState(() => _steamDllPath = dll);
                 }),

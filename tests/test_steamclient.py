@@ -6,6 +6,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -80,8 +81,12 @@ class SteamClientDiscoveryTests(unittest.TestCase):
 
     def test_normalize_mode(self):
         self.assertEqual(steamclient.normalize_mode("SteamClient"), "steamclient")
-        self.assertEqual(steamclient.normalize_mode("weird"), "auto")
-        self.assertEqual(steamclient.normalize_mode(None), "auto")
+        self.assertEqual(steamclient.normalize_mode("Game"), "game")
+        # Steam's own library is the default; the old default "auto" now means it too.
+        self.assertEqual(steamclient.DEFAULT_MODE, "steamclient")
+        self.assertEqual(steamclient.normalize_mode("auto"), "steamclient")
+        self.assertEqual(steamclient.normalize_mode("weird"), "steamclient")
+        self.assertEqual(steamclient.normalize_mode(None), "steamclient")
 
     def test_finds_windows_and_linux_locations(self):
         with tempfile.TemporaryDirectory() as raw:
@@ -106,11 +111,32 @@ class SteamClientDiscoveryTests(unittest.TestCase):
             try:
                 steamclient.find_steamclient = lambda *a, **k: fake
                 self.assertEqual(find_dll(mode="steamclient", platform="linux"), fake)
+                # Default (no mode) = Steam's own library.
+                self.assertEqual(find_dll(platform="linux"), fake)
+                # Debug option "game": no game ships libsteam_api here, so Steam's own is used.
+                with mock.patch("steam_idle.steamworks.find_steam_dll", return_value=None), \
+                        mock.patch("steam_idle.library.find_steam_folder", return_value=None):
+                    self.assertEqual(find_dll(mode="game", platform="linux"), fake)
                 steamclient.find_steamclient = lambda *a, **k: None
                 with self.assertRaises(SteamworksError):
                     find_dll(mode="steamclient", platform="linux")
             finally:
                 steamclient.find_steamclient = orig
+
+
+class SteamLibrarySettingTest(unittest.TestCase):
+    """v3.7.x: Steam's own steamclient64.dll is the default everywhere; the game DLL is a debug option."""
+
+    def test_default_and_migration(self):
+        import json
+        from steam_idle import config
+        self.assertEqual(config.Settings().steam_library, "steamclient")
+        with tempfile.TemporaryDirectory() as raw:
+            target = Path(raw) / "config.json"
+            for stored, expected in (("auto", "steamclient"), ("steamclient", "steamclient"),
+                                     ("game", "game"), ("nonsense", "steamclient")):
+                target.write_text(json.dumps({"steam_library": stored}), encoding="utf-8")
+                self.assertEqual(config.load_settings(target).steam_library, expected, stored)
 
 
 if __name__ == "__main__":
