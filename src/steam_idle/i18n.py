@@ -3294,6 +3294,12 @@ from .i18n_save_editor import TEXTS as _SAVE_EDITOR_TEXTS  # noqa: E402
 for _lang, _texts in _SAVE_EDITOR_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
+# v3.9.2: Store search texts, also in their own file (all 17 languages)
+from .i18n_store_search import TEXTS as _STORE_SEARCH_TEXTS  # noqa: E402
+
+for _lang, _texts in _STORE_SEARCH_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
 # Shown in Settings in this order, each in its own language.
 LANGUAGE_NAMES = {
     "en": "English",

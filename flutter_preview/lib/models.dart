@@ -1,5 +1,5 @@
 
-enum NavTab { playtime, achievements, freePackages, stats, saves, logs, settings }
+enum NavTab { playtime, achievements, freePackages, stats, saves, storeSearch, logs, settings }
 
 enum GameRunState { running, queued, done, excluded }
 

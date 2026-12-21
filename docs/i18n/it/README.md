@@ -252,6 +252,7 @@ Il programma parla **MCP** (Model Context Protocol), lo standard aperto che capi
 | 3.8.9 | Cache e catalogo Steam in un unico posto, il controllo del profilo non riparte più dalla libreria | ✅ |
 | 3.9.0 | Scheda Salvataggi: cerca in tutta la libreria, modifica, fai il backup o apri i salvataggi con un clic; clic destro → Modifica salvataggio | ✅ |
 | 3.9.1 | Correzione: la rotella scorreva anche la finestra dietro una finestra di dialogo | ✅ |
+| 3.9.2 | Scheda Ricerca nello Store: tutto il catalogo Steam, filtri, preset, nascondi giochi posseduti | ✅ |
 
 ## Comunità
 

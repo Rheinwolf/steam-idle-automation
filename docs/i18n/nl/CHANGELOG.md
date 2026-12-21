@@ -9,6 +9,15 @@ Steam Idle Automation bestaat uit twee zelfstandige programma's, elk met een eig
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.9.2] – 2026-12-21
+
+### Toegevoegd – Tabblad Store zoeken
+- **De hele Steam-catalogus doorzoeken:** een nieuw hoofdtabblad doorzoekt offline alle gecachte Store-apps – filters voor soort, prijs, korting, aantal achievements, recensiescore en -aantal, releasedatum, platforms, Steam Deck, tags, categorieën, ontwikkelaar en uitgever, plus een zoekregel (`trofeeën>=5000 prijs<=2`).
+- **Games uit de bibliotheek verbergen** (standaard aan) en een voorinstelling voor de **goedkoopste echte games** die de Steam-game-telling verhogen (geen free-to-play, op prijs gesorteerd, prijsgrens instelbaar) – anders dan Free Packages zijn dat volwaardige betaalde games.
+- **Voorinstellingen, eigen voorinstellingen, CSV-export**, kiesbare kolommen met prijs per achievement, dubbelklik opent de Store-pagina; alle opties in `config.json` (`store_search_*`).
+- **Na de update:** de catalogus vraagt Steam eenmalig om de nieuwe velden (recensies, releasedatum, platforms, tags; ongeveer 25 minuten op de achtergrond). Tagnamen komen van Steam en blijven 7 dagen in de cache.
+- **Tests:** +33 Python (`tests/test_store_search.py`), +13 Flutter (`test/store_search_test.dart`, `test/l10n_test.dart`)
+
 ## [3.9.0] – 2026-12-21
 
 ### Toegevoegd – Savegames krijgen een eigen tabblad

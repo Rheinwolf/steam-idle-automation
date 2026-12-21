@@ -9,6 +9,15 @@ Steam Idle Automation は2つの独立したプログラムで構成され、そ
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.9.2] – 2026-12-21
+
+### 追加 – ストア検索タブ
+- **Steam カタログ全体を検索:** 新しいメインタブが、キャッシュ済みのストアアプリをすべてオフラインで検索します。種類、価格、割引、実績数、レビュー評価と件数、発売日、プラットフォーム、Steam Deck、タグ、カテゴリー、開発元、パブリッシャーのフィルターと検索行（`トロフィー>=5000 価格<=2`）。
+- **ライブラリのゲームを隠す**（既定でオン）と、Steam のゲーム数を増やす **最安の本物のゲーム** のプリセット（free-to-play なし、価格順、上限価格は変更可）。Free Packages と違い、完全な有料ゲームです。
+- **プリセット、自作プリセット、CSV 書き出し**、実績あたりの価格を含む選べる列、ダブルクリックでストアページ。すべてのオプションは `config.json`（`store_search_*`）。
+- **アップデート後:** カタログが新しい項目（レビュー、発売日、プラットフォーム、タグ）を Steam に一度だけ問い合わせます（バックグラウンドで約 25 分）。タグ名は Steam から取得し、7 日間キャッシュします。
+- **テスト:** +33 Python (`tests/test_store_search.py`), +13 Flutter (`test/store_search_test.dart`, `test/l10n_test.dart`)
+
 ## [3.9.0] – 2026-12-21
 
 ### 追加 – セーブデータ専用のタブ

@@ -9,6 +9,15 @@ Steam Idle Automation 由兩個獨立程式組成，每個程式都有自己的�
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.9.2] – 2026-12-21
+
+### 新增 – 商店搜尋分頁
+- **搜尋整個 Steam 目錄：** 新的主分頁離線搜尋所有已快取的商店應用程式——可依類型、價格、折扣、成就數、評論分數與數量、發行日期、平台、Steam Deck、標籤、類別、開發商與發行商篩選，另有搜尋列（`獎盃>=5000 價格<=2`）。
+- **隱藏收藏庫中的遊戲**（預設開啟）以及 **最便宜的真正遊戲** 預設組合，可增加 Steam 遊戲數量（無免費遊戲，依價格排序，價格上限可調）——與 Free Packages 不同，這些是完整的付費遊戲。
+- **預設組合、自訂組合、CSV 匯出**，可選欄位（含每個成就的價格），按兩下開啟商店頁面；所有選項存於 `config.json`（`store_search_*`）。
+- **更新後：** 目錄會向 Steam 一次性請求新欄位（評論、發行日期、平台、標籤；背景約 25 分鐘）。標籤名稱來自 Steam，快取 7 天。
+- **測試：** +33 Python (`tests/test_store_search.py`), +13 Flutter (`test/store_search_test.dart`, `test/l10n_test.dart`)
+
 ## [3.9.0] – 2026-12-21
 
 ### 新增 – 存檔有了自己的分頁

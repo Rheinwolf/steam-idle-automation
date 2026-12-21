@@ -79,6 +79,7 @@ from .scheduler import (MODE_ACHIEVEMENTS, MODE_IDLE, SKIP_DONE, SKIP_EXCLUDED, 
 from .steam_login import LoginCaptureResult, capture_steam_login, clear_login_profile, refresh_steam_cookies_headless
 from .steamworks import SteamworksError, find_dll
 from .virtual_table import VirtualTable
+from .store_search_tab import StoreSearchTabMixin
 from . import handoff, self_update
 from . import ai_server, autostart, catalog, ludusavi, save_browser, save_editor, stats_editor, tray, tray_panel, window_memory, card_farming, profile_features, collections_tidy, dialog_place, free_watch, play_detect, key_redeem, license_cleanup, mcp_setup, price_target, purchase_result, qrcodegen, refund_guard, remote_server, remote_tls, savegames, schedule, stats_dashboard, storage, updater, wheel_scope, wishlist
 
@@ -425,7 +426,7 @@ class _QuietMessages:
 UPDATE_RECHECK_MS = 6 * 60 * 60 * 1000  # v3.6.8: look for a new version every 6 hours
 
 
-class App:
+class App(StoreSearchTabMixin):
     _pt_random_seed: Optional[int] = None
     _ach_protected_retry: frozenset[int] = frozenset()  # titles the user sent back via "Retry protected"
 
@@ -628,14 +629,17 @@ class App:
         self.log_tab = ttk.Frame(self.tabs, padding=14)
         self.stats_tab = ttk.Frame(self.tabs, padding=14)
         self.savetab_tab = ttk.Frame(self.tabs, padding=14)
+        self.store_search_tab = ttk.Frame(self.tabs, padding=14)   # v3.9.2
         self.tabs.add(self.dashboard_tab, text=t("tab_dashboard"))
         self.tabs.add(self.stats_tab, text=t("tab_stats"))
         self.tabs.add(self.savetab_tab, text=t("svt_tab"))
+        self.tabs.add(self.store_search_tab, text=t("ss_tab"))
         self.tabs.add(self.settings_tab, text=t("tab_settings"))
         self.tabs.add(self.log_tab, text=t("tab_log"))
         self._build_dashboard(self.dashboard_tab)
         self._build_stats(self.stats_tab)
         self._build_savetab(self.savetab_tab)
+        self._build_store_search(self.store_search_tab)
         self._build_settings(self.settings_tab)
         self._build_log(self.log_tab)
         self.tabs.bind("<<NotebookTabChanged>>", lambda _e: self._on_tab_changed(), add="+")
@@ -5143,6 +5147,8 @@ class App:
                 self._savetab_render()
                 if self.settings.savetab_autoscan:
                     self._savetab_scan()
+            elif self.tabs.select() == str(self.store_search_tab):
+                self._ss_on_tab_shown()
         except tk.TclError:
             pass
 
