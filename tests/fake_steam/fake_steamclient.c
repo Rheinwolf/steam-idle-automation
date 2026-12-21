@@ -53,17 +53,20 @@ static void *stats_vtable[22] = {
 };
 static object_t stats_obj = {stats_vtable};
 
-/* What "Steam" is doing right now (v3.9.8): first word of the file $FAKE_STEAM_STATE, read at every
- * call, so a test can log out or close a fake Steam while the program runs. */
+/* What "Steam" is doing right now (v3.9.8): first word of the file FAKE_STEAM_STATE (fixed when the
+ * test compiles this library: -DFAKE_STEAM_STATE="path"), read at every call, so a test can log out or close a fake Steam while the program runs. */
+#ifdef FAKE_STEAM_STATE
 static bool state_is(const char *want) {
-    const char *path = getenv("FAKE_STEAM_STATE");
     char word[16] = "";
-    FILE *f = path ? fopen(path, "r") : NULL;
+    FILE *f = fopen(FAKE_STEAM_STATE, "r");
     if (!f) return false;
     if (fscanf(f, "%15s", word) != 1) word[0] = 0;
     fclose(f);
     return strcmp(word, want) == 0;
 }
+#else
+static bool state_is(const char *want) { return false; }
+#endif
 
 /* ISteamUser: 0 GetHSteamUser, 1 BLoggedOn */
 static int32_t u_get(object_t *self) { return 1; }
