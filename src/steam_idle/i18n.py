@@ -1093,8 +1093,9 @@ TEXTS = {
         "free_session_missing_badge": "⚠ Not signed in (click Steam Login)",
         "free_session_ready_badge": "✔ Session configured",
         "free_cookie_help_btn": "❓ How to get cookies",
-        "free_save_cookies": "Save cookies (Windows: in the Credential Manager, elsewhere in config.json; otherwise kept in RAM for this session only)",
-        "free_cookie_note": "Never written to logs and only sent directly to store.steampowered.com.",
+        "free_save_cookies": "Remember the Steam login (Windows: encrypted in the Credential Manager, not in config.json)",
+        "free_login_restored": "🔑 Steam login restored from the Mini-Browser: {user}",
+        "free_cookie_note": "Never written to logs and only sent directly to store.steampowered.com. A Mini-Browser login is restored automatically at the next start.",
         "free_cookie_help_title": "How to get sessionid & steamLoginSecure",
         "free_cookie_help_body": (
             "Steam requires an active web session to add new free licenses to your account "
@@ -2378,8 +2379,9 @@ TEXTS = {
         "free_session_missing_badge": "⚠ Nicht angemeldet (Steam-Login klicken)",
         "free_session_ready_badge": "✔ Session hinterlegt",
         "free_cookie_help_btn": "❓ Anleitung (Cookies)",
-        "free_save_cookies": "Cookies speichern (Windows: in der Anmeldeinformationsverwaltung, sonst in config.json; aus = nur im RAM bis zum Schließen)",
-        "free_cookie_note": "Werden niemals ins Protokoll geschrieben und nur direkt an store.steampowered.com gesendet.",
+        "free_save_cookies": "Steam-Anmeldung merken (Windows: verschlüsselt in der Anmeldeinformationsverwaltung, nicht in config.json)",
+        "free_login_restored": "🔑 Steam-Anmeldung aus dem Mini-Browser wiederhergestellt: {user}",
+        "free_cookie_note": "Werden niemals ins Protokoll geschrieben und nur direkt an store.steampowered.com gesendet. Eine Mini-Browser-Anmeldung kommt beim nächsten Start von selbst zurück.",
         "free_cookie_help_title": "So findest du sessionid & steamLoginSecure",
         "free_cookie_help_body": (
             "Um neue kostenlose Lizenzen zum Konto hinzuzufügen, verlangt Steam eine aktive Web-Session "

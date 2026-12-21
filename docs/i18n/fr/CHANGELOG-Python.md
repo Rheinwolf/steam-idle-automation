@@ -4,6 +4,11 @@
 
 Les deux programmes partagent un même numéro de version et sont publiés ensemble. Une version absente ici ne contient aucune modification de ce programme.
 
+## [1.2.7] – 2026-12-21
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+- **Tests :** +2 (`tests/test_steam_login.py`)
+
 ## [1.2.6] – 2026-12-20
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).

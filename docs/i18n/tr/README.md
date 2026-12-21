@@ -230,6 +230,7 @@ Program **MCP** (Model Context Protocol) konuşur; Claude, ChatGPT/Codex, Gemini
 | 1.2.4 | İki program için tek animasyonlu Windows kurulumu (x64/ARM64), tek tek dosyalar tek ZIP'te | ✅ |
 | 1.2.5 | Yükleyici olmadan saniyeler içinde güncelleme: arka planda indirme, tek tık, oyunlar devam eder | ✅ |
 | 1.2.6 | Flutter programı Linux ve macOS'ta, Linux (.run) ve macOS (.dmg) için birer Setup | ✅ |
+| 1.2.7 | Steam girişi güncellemelerden sonra kalır, giriş penceresini kapatmak düğmeyi kilitlemez | ✅ |
 
 ## Topluluk
 

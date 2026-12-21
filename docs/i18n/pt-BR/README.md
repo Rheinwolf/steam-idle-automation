@@ -230,6 +230,7 @@ O programa fala **MCP** (Model Context Protocol), o padrão aberto que Claude, C
 | 1.2.4 | Um único Setup animado do Windows para os dois programas (x64/ARM64), arquivos avulsos em um ZIP | ✅ |
 | 1.2.5 | Atualização em segundos sem instalador: download em segundo plano, um clique, os jogos continuam | ✅ |
 | 1.2.6 | Programa Flutter no Linux e macOS, um Setup para Linux (.run) e outro para macOS (.dmg) | ✅ |
+| 1.2.7 | Login da Steam sobrevive a atualizações, fechar a janela de login não trava mais o botão | ✅ |
 
 ## Comunidade
 
