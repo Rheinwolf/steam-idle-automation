@@ -104,6 +104,18 @@
 - لا يسلّم أبدًا مفتاح Steam Web API ولا ملفات تعريف الدخول ولا رمز الهاتف أو سرّه. تُرشَّح أسطر السجل.
 - 📖 [Wiki: مساعدو الذكاء الاصطناعي (MCP)](https://github.com/Rheinwolf/steam-idle-automation/wiki/ar-AI-Assistants) · [docs/MCP.md](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/MCP.md) · [Claude Skill](https://github.com/Rheinwolf/steam-idle-automation/tree/main/integrations/claude-skill)
 
+## ⌨️ سطر الأوامر ووضع الخادم (جديد في 3.9.8)
+
+ابدأ كل شيء وأوقفه وراقبه بأوامر نصية، أو دع البرنامج يعمل دون نافذة، مثلًا على خادم منزلي. يجب أن يكون Steam قيد التشغيل هناك ومسجَّل الدخول. لا يستطيع استخدام ذلك إلا هذا الكمبيوتر وحساب المستخدم الخاص بك.
+
+```bash
+steam-idle status
+steam-idle start playtime
+steam-idle serve playtime
+```
+
+- **صورة Docker:** ‏`ghcr.io/rheinwolf/steam-idle-automation:server` مع Steam ونافذة متصفح لتسجيل الدخول. أنت من يسجّل الدخول. لم يُختبر تسجيل الدخول وجمع الوقت في الحاوية بحساب حقيقي بعد.
+- 📖 [Wiki: سطر الأوامر ووضع الخادم](https://github.com/Rheinwolf/steam-idle-automation/wiki/ar-Command-Line-and-Server)
 
 ## خارطة الطريق
 
@@ -259,6 +271,7 @@
 | 3.9.5 | إيقاف التشغيل الخامل مؤقتًا أثناء لعبك على جهاز آخر (مثل Steam Deck) | ✅ |
 | 3.9.6 | مجموعات تمتلئ تلقائيًا حسب قواعد (نسخ تجريبية، 100 %، تصنيف، وسوم، تقييم …) مع معاينة ونسخة احتياطية | ✅ |
 | 3.9.7 | وتيرة فتح كاللعب الحقيقي: الترتيب والفواصل من النسب العالمية أو من الملف العام لصديق | ✅ |
+| 3.9.8 | سطر أوامر ووضع خادم بلا نافذة، إضافةً إلى صورة Docker تحتوي على Steam | ✅ |
 
 ## المجتمع
 

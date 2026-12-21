@@ -102,6 +102,18 @@ Program **MCP** (Model Context Protocol) konuşur; Claude, ChatGPT/Codex, Gemini
 - Steam Web API anahtarını, oturum çerezlerini, telefon kodunu veya sırrını asla vermez. Günlük satırları filtrelenir.
 - 📖 [Wiki: Yapay zekâ asistanları (MCP)](https://github.com/Rheinwolf/steam-idle-automation/wiki/tr-AI-Assistants) · [docs/MCP.md](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/MCP.md) · [Claude Skill](https://github.com/Rheinwolf/steam-idle-automation/tree/main/integrations/claude-skill)
 
+## ⌨️ Komut satırı ve sunucu modu (3.9.8'te yeni)
+
+Her şeyi metin komutlarıyla başlatın, durdurun ve izleyin ya da programı penceresiz çalıştırın, örneğin bir ev sunucusunda. Steam orada çalışıyor ve oturum açık olmalıdır. Bunu yalnızca bu bilgisayar ve kullanıcı hesabınız kullanabilir.
+
+```bash
+steam-idle status
+steam-idle start playtime
+steam-idle serve playtime
+```
+
+- **Docker imajı:** `ghcr.io/rheinwolf/steam-idle-automation:server`, Steam ve oturum açmak için bir tarayıcı penceresiyle gelir. Oturumu siz açarsınız. Kapsayıcıda oturum açma ve süre biriktirme henüz gerçek bir hesapla denenmedi.
+- 📖 [Wiki: Komut satırı ve sunucu modu](https://github.com/Rheinwolf/steam-idle-automation/wiki/tr-Command-Line-and-Server)
 
 ## Yol Haritası
 
@@ -257,6 +269,7 @@ Program **MCP** (Model Context Protocol) konuşur; Claude, ChatGPT/Codex, Gemini
 | 3.9.5 | Başka bir cihazda (ör. Steam Deck) oynarken idle duraklar | ✅ |
 | 3.9.6 | Koleksiyonlar kurallara göre kendiliğinden dolar (demolar, %100, tür, etiketler, değerlendirme …), önizleme ve yedekle | ✅ |
 | 3.9.7 | Gerçek bir oynanış gibi açma temposu: sıra ve aralar dünya oranlarından veya bir arkadaşın herkese açık profilinden | ✅ |
+| 3.9.8 | Komut satırı ve penceresiz sunucu modu, ayrıca Steam içeren bir Docker imajı | ✅ |
 
 ## Topluluk
 

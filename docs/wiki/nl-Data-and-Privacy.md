@@ -22,6 +22,7 @@ Standaard in **`Documenten/Steam Idle Automation`** – gedeeld door beide progr
 | `keys_redeemed.json` | geactiveerde keys, **gemaskeerd** |
 | `remote_tls_cert.pem`, `remote_tls_key.pem`, `remote_tls.json` | certificaat van de telefoonbediening |
 | `steam_idle.log` (+ delen) | logbestand |
+| `control_….json` (3.9.8) | hoe de opdrachtregel het draaiende programma vindt (poort en eenmalige sleutel, alleen voor jou leesbaar, wordt bij afsluiten verwijderd) |
 | `savegames/`, `collections_backup/` | back-ups |
 | `location.json` (per gebruiker) | welke gegevensmap actief is |
 

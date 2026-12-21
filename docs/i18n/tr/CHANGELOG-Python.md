@@ -4,6 +4,15 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [3.9.8] – 2026-12-21
+
+### Eklendi – Komut satırı ve sunucu modu
+- **Tıklamak yerine yazın:** `steam-idle status`, `start`, `stop`, `list`, `log`, `config` ve diğerleri çalışan programı yönetir; betikler için `--json` ve çıkış kodları vardır.
+- **Sunucu modu:** `steam-idle serve` hiç pencere olmadan, aynı ayarlar, zamanlamalar, duraklamalar, telefon kumandası ve yapay zekâ erişimiyle çalışır. Steam'i bekler, Steam yokken duraklar ve düzgünce kapanır.
+- **Docker imajı:** `ghcr.io/rheinwolf/steam-idle-automation:server`, Steam ve oturum açmak için bir tarayıcı penceresiyle gelir. Oturumu siz açarsınız. Kapsayıcıda oturum açma ve süre biriktirme henüz gerçek bir hesapla denenmedi.
+- **Ayarlanabilir:** yeni ayar grubu *Komut satırı ve sunucu modu* (`config.json` içinde `cli_*`, `server_*`). Başarımlar her seferinde `--yes` ister.
+- **Testler:** +24 (`tests/test_server_mode.py`)
+
 ## [3.9.7] – 2026-12-21
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.

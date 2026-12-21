@@ -18,6 +18,7 @@ Steam Idle Automation은 **본인의** Steam 라이브러리를 순회하며 플
 | 카드, 찜 목록, 키, 세이브, 디스크 공간 … 사용 | [추가 도구](ko-Extra-Tools) |
 | 휴대폰으로 PC 제어 | [휴대폰 리모컨](ko-Phone-Remote) |
 | AI 앱(Claude, ChatGPT …)에서 프로그램에 묻거나 제어하기 | [AI 어시스턴트 (MCP)](ko-AI-Assistants) |
+| 명령을 입력하거나 서버에서 창 없이 실행하기 | [명령줄 및 서버 모드](ko-Command-Line-and-Server) |
 | 설정 하나 찾아보기 | [설정 참조](ko-Settings-Reference) |
 | 프로그램이 쓰는 파일 알아보기 | [데이터와 개인정보](ko-Data-and-Privacy) |
 | 문제 해결 | [FAQ 및 문제 해결](ko-FAQ) |

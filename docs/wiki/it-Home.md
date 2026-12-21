@@ -18,6 +18,7 @@ Pensalo come un sostituto educato: occupa il posto del gioco perché l'orologio 
 | usare carte, lista desideri, chiavi, salvataggi, spazio su disco … | [Strumenti extra](it-Extra-Tools) |
 | controllare il PC dal telefono | [Telecomando dal telefono](it-Phone-Remote) |
 | interrogare o controllare il programma da un'app di IA (Claude, ChatGPT …) | [Assistenti IA (MCP)](it-AI-Assistants) |
+| usare comandi o eseguirlo senza finestra su un server | [Riga di comando e modalità server](it-Command-Line-and-Server) |
 | cercare un'impostazione | [Riferimento impostazioni](it-Settings-Reference) |
 | sapere quali file scrive il programma | [Dati e privacy](it-Data-and-Privacy) |
 | risolvere un problema | [FAQ e risoluzione problemi](it-FAQ) |

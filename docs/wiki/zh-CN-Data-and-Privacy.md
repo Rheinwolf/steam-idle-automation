@@ -22,6 +22,7 @@
 | `keys_redeemed.json` | 已激活的密钥，**已打码** |
 | `remote_tls_cert.pem`、`remote_tls_key.pem`、`remote_tls.json` | 手机遥控证书 |
 | `steam_idle.log`（+ 分段） | 日志文件 |
+| `control_….json` (3.9.8) | 命令行如何找到正在运行的程序（端口和一次性密钥，只有你能读取，程序结束时删除） |
 | `savegames/`、`collections_backup/` | 备份 |
 | `location.json`（每个用户） | 当前使用哪个数据文件夹 |
 
