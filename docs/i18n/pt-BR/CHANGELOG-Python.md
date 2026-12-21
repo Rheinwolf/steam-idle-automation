@@ -9,10 +9,20 @@ Os dois programas compartilham um mesmo número de versão e saem no mesmo relea
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 - **Testes:** +31 (`tests/test_account_switch.py`)
 
+## [4.0.1] – 2026-12-22
+
+### Alterado – Nova janela (Qt)
+- **Fluida e moderna:** o programa abre com uma nova janela. As listas rolam suavemente e param em linhas inteiras, e o visual é igual no Windows, macOS e Linux. Todas as páginas e opções foram transferidas.
+- **Designs e luz em movimento:** designs prontos ou suas próprias cores, e uma luz colorida que percorre a janela, os cartões ou a tabela. Tudo é ajustável e pode ser desligado.
+- **Sem overlay gráfico:** a janela é desenhada sem Direct3D nem OpenGL, então o MSI Afterburner e o RivaTuner ficam de fora.
+- **A janela clássica fica por enquanto:** *Janela clássica*, embaixo à esquerda, reinicia o programa com ela; *Nova janela (Qt)* nas configurações dela leva de volta. Os jogos em execução continuam.
+- **Bom saber:** o download é maior porque inclui o Qt. Onde a nova janela não consegue abrir (por exemplo, macOS anterior ao 14), a clássica abre sozinha.
+- **Testes:** +151 (`tests/test_qt_*.py`, `tests/test_window_choice.py`, `tests/test_engine_*.py`, `tests/test_free_engine.py`, `tests/test_eta_text.py`)
+
 ## [4.0.0] – 2026-12-21
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
-- **Testes:** +27 (`tests/test_game_cheats.py`, `tests/test_macos_workflows.py`)
+- **Testes:** +26 (`tests/test_game_cheats.py`)
 
 ## [3.9.9] – 2026-12-21
 

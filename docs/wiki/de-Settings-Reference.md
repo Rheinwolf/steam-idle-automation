@@ -25,6 +25,9 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `close_action` | fragen | was das X des Fensters tut: `ask` (fragen), `tray` (neben der Uhr weiterlaufen) oder `quit` (beenden) |
 | `minimize_to_tray` | aus | der Minimieren-Knopf versteckt das Fenster ebenfalls neben der Uhr |
 | `remember_window` | an | auf demselben Monitor, an derselben Stelle und in derselben Größe öffnen, maximiert/Vollbild wie zuletzt |
+| `ui_window` | `qt` | Python (4.0.1): welches Fenster aufgeht, `qt` (neu, empfohlen) oder `classic` |
+| `qt_design`, `qt_theme`, `qt_accent`, `qt_glow*` | `fluent`, `auto`, `#66c0f4`, `window` | Python (4.0.1): Design, eigene Farben und das umlaufende Licht (Ort, Art, Farben, Tempo, Breite …) |
+| `qt_smooth_scroll`, `qt_scroll_*`, `qt_row_height`, `qt_font_scale` | true, `row`, 30, 100 | Python (4.0.1): flüssiges Scrollen, Halt auf ganzen Zeilen, Zeilen pro Mausrad-Raste, Zeilenhöhe, Textgröße |
 | `test_appid` | 480 | Spiel für den Test-Knopf |
 | `account_confirm` / `account_show_login` / `account_allow_unsaved` | an / aus / aus | Vor dem Wechsel fragen / Anmeldenamen anzeigen / Auch Konten ohne gemerkten Login erlauben (Steam fragt dann nach dem Passwort) |
 | `account_after` | `none` (`same`, `last`) | Steam-Konten – Nach dem Wechsel: `none` = Nichts starten, `same` = Weitermachen, was vorher lief, `last` = Starten, was auf diesem Konto zuletzt lief |

@@ -9,10 +9,20 @@
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
 - **Tests:** +31 (`tests/test_account_switch.py`)
 
+## [4.0.1] – 2026-12-22
+
+### 更改 – 新窗口 (Qt)
+- **流畅且现代：** 程序现在以新窗口打开。列表滚动流畅并停在整行上，在 Windows、macOS 和 Linux 上外观一致。所有页面和所有选项都已迁移。
+- **设计与环绕光：** 可选现成设计或自定义颜色，还有彩色光环绕窗口、卡片或表格。一切均可调节，也可关闭。
+- **无图形叠加层：** 窗口绘制不使用 Direct3D 和 OpenGL，因此 MSI Afterburner 和 RivaTuner 不会出现在其中。
+- **经典窗口暂时保留：** 左下角的“经典窗口”会以该窗口重新启动程序，其设置中的“新窗口 (Qt)”可切换回来。正在运行的游戏会继续运行。
+- **须知：** 由于附带 Qt，下载文件更大。在新窗口无法打开的系统上（例如 14 之前的 macOS），会自动打开经典窗口。
+- **Tests:** +151 (`tests/test_qt_*.py`, `tests/test_window_choice.py`, `tests/test_engine_*.py`, `tests/test_free_engine.py`, `tests/test_eta_text.py`)
+
 ## [4.0.0] – 2026-12-21
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
-- **Tests:** +27 (`tests/test_game_cheats.py`, `tests/test_macos_workflows.py`)
+- **Tests:** +26 (`tests/test_game_cheats.py`)
 
 ## [3.9.9] – 2026-12-21
 

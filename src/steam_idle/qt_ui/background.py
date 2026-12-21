@@ -11,7 +11,7 @@ import time
 from pathlib import Path
 from typing import Any, Optional
 
-from PySide6.QtCore import QEvent, QObject, QPoint, QRectF, Qt, QTimer
+from PySide6.QtCore import QEvent, QObject, QPoint, QRect, QRectF, Qt, QTimer
 from PySide6.QtGui import QAction, QColor, QCursor, QGuiApplication, QKeySequence, QPainter, QPen, QShortcut
 from PySide6.QtWidgets import QHBoxLayout, QMenu, QSystemTrayIcon, QVBoxLayout, QWidget
 
@@ -175,6 +175,7 @@ class Background(QObject):
         self.status: dict = {}
         self._asked = False
         self._menu_spec: list = []
+        self._wanted: Optional[tuple] = None    # place and state a maximized window was left with
         self._menu = QMenu(win)
         self._timer = QTimer(self, interval=STATUS_MS)
         self._timer.timeout.connect(self.ask_status)
@@ -195,6 +196,21 @@ class Background(QObject):
         flag = {"zoomed": Qt.WindowState.WindowMaximized, "fullscreen": Qt.WindowState.WindowFullScreen}
         if saved.state in flag:
             self.win.setWindowState(flag[saved.state])
+            self._wanted = (QRect(x, y, w, h), flag[saved.state])
+
+    def check_monitor(self) -> None:
+        """Shown for the first time: a maximized window must be on the monitor it was left on."""
+        wanted, self._wanted = self._wanted, None
+        if wanted is None:
+            return
+        rect, state = wanted
+        want = QGuiApplication.screenAt(rect.center())
+        if want is None or self.win.windowState() != state or want.geometry().contains(self.win.geometry().center()):
+            return
+        dlog_info("window", f"opened on the wrong monitor, moving it to {want.name()}")
+        self.win.showNormal()
+        self.win.setGeometry(rect)
+        self.win.setWindowState(state)
 
     def save_window(self) -> None:
         win = self.win
@@ -352,6 +368,7 @@ class Background(QObject):
         win.raise_()
         win.activateWindow()
         self.sync()
+        QTimer.singleShot(100, self.check_monitor)
 
     def start_quietly(self) -> None:
         """After an autostart: next to the clock if that is in use, else the taskbar."""

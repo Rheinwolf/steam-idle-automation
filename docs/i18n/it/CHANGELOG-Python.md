@@ -9,10 +9,20 @@ Entrambi i programmi condividono lo stesso numero di versione e vengono pubblica
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
 - **Test:** +31 (`tests/test_account_switch.py`)
 
+## [4.0.1] – 2026-12-22
+
+### Modificato – Nuova finestra (Qt)
+- **Fluida e moderna:** il programma si apre con una nuova finestra. Gli elenchi scorrono in modo fluido e si fermano su righe intere, e l'aspetto è lo stesso su Windows, macOS e Linux. Tutte le pagine e tutte le opzioni sono state trasferite.
+- **Design e luce in movimento:** design pronti o colori personali, e una luce colorata che gira intorno alla finestra, alle schede o alla tabella. Tutto è regolabile e disattivabile.
+- **Nessun overlay grafico:** la finestra viene disegnata senza Direct3D e OpenGL, quindi MSI Afterburner e RivaTuner restano fuori.
+- **La finestra classica per ora resta:** *Finestra classica* in basso a sinistra riavvia il programma con essa, *Nuova finestra (Qt)* nelle sue impostazioni riporta indietro. I giochi in corso continuano.
+- **Buono a sapersi:** il download è più grande perché include Qt. Dove la nuova finestra non può aprirsi (per esempio su macOS prima della 14), si apre da sola quella classica.
+- **Test:** +151 (`tests/test_qt_*.py`, `tests/test_window_choice.py`, `tests/test_engine_*.py`, `tests/test_free_engine.py`, `tests/test_eta_text.py`)
+
 ## [4.0.0] – 2026-12-21
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
-- **Test:** +27 (`tests/test_game_cheats.py`, `tests/test_macos_workflows.py`)
+- **Test:** +26 (`tests/test_game_cheats.py`)
 
 ## [3.9.9] – 2026-12-21
 

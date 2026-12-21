@@ -9,10 +9,20 @@ Both programs share one version number and come in the same release. A version t
 No individual changes – see the [shared change log](CHANGELOG.md).
 - **Tests:** +31 (`tests/test_account_switch.py`)
 
+## [4.0.1] – 2026-12-22
+
+### Changed – New window (Qt)
+- **Smooth and modern:** the program opens with a new window. Lists scroll smoothly and stop on whole rows, and it looks the same on Windows, macOS and Linux. Every page and every option has moved over.
+- **Designs and running light:** ready-made designs or your own colours, and a coloured light that runs around the window, the cards or the table. All of it is adjustable and can be switched off.
+- **No graphics overlay:** the window draws without Direct3D and OpenGL, so MSI Afterburner and RivaTuner stay out of it.
+- **The classic window stays for now:** *Classic window* at the bottom left restarts the program with it, *New window (Qt)* in its settings leads back. Running games keep running.
+- **Good to know:** the download is larger because Qt comes with it. Where the new window cannot open (for example on macOS before 14), the classic one opens by itself.
+- **Tests:** +151 (`tests/test_qt_*.py`, `tests/test_window_choice.py`, `tests/test_engine_*.py`, `tests/test_free_engine.py`, `tests/test_eta_text.py`)
+
 ## [4.0.0] – 2026-12-21
 
 No individual changes – see the [shared change log](CHANGELOG.md).
-- **Tests:** +27 (`tests/test_game_cheats.py`, `tests/test_macos_workflows.py`)
+- **Tests:** +26 (`tests/test_game_cheats.py`)
 
 ## [3.9.9] – 2026-12-21
 
