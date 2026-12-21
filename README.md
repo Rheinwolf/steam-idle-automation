@@ -266,6 +266,7 @@ The program speaks **MCP** (Model Context Protocol), the open standard that Clau
 | 1.4.8 | Fix: mouse wheel scrolled the window behind a dialog as well | ✅ |
 | 1.4.9 | Store search tab: whole Steam catalog, filters, presets, hide owned games | ✅ |
 | 1.5.0 | Update window shows shared changes; one-click update for all-users installations | ✅ |
+| 1.5.1 | Free Packages: fine filter by rating, tags and language, playtests, pause while you play | ✅ |
 
 ## For developers
 

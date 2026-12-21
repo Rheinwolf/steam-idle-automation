@@ -10,7 +10,7 @@
 | `tests/` | Python testleri (`unittest`), C ile sahte Steam kütüphaneleri |
 | `packaging/` | PyInstaller/Inno Setup betikleri, derleme yardımcıları |
 | `docs/` | `REMOTE_API.md`, `docs/i18n/<lang>/` içinde çeviriler, **bu wiki `docs/wiki/` içinde** |
-| `.github/workflows/` | `tests.yml`, `release.yml`, `deploy.yml`, `wiki.yml` |
+| `.github/workflows/` | `tests.yml`, `mac-files.yml`, `retry-macs.yml`, `release.yml`, `deploy.yml`, `wiki.yml` |
 
 ## Çalıştırma ve test
 
@@ -35,7 +35,7 @@ Worker `STATUS starting|achievements|running|finished|stopped|error` yazdırır;
 
 ## Sürüm
 
-`main`'e her push tek bir `v<VERSION>` sürümü derler: iki program için Windows Setup/Portable + Combo Setup, macOS `.dmg`/Portable, Linux `.AppImage`/`.tar.gz`/`.deb` (x86_64 + arm64), Android `.apk`, imzasız iOS `.ipa`, kaynak ZIP ve bir GHCR Docker paketi.
+`main`'e her push tek bir `v<VERSION>` sürümü derler: iki program için Windows Setup/Portable + Combo Setup, macOS `.dmg`/Portable, Linux `.AppImage`/`.tar.gz`/`.deb` (x86_64 + arm64), Android `.apk`, imzasız iOS `.ipa`, kaynak ZIP ve bir GHCR Docker paketi. Mac ve iPhone dosyaları sürümden sonra eklenir (`mac-files.yml`).
 
 Bir sürüm ancak `verify` işi (tüm Python ve Flutter testleri ile `flutter analyze`) başarılı olduktan sonra derlenir.
 

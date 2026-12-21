@@ -60,7 +60,7 @@ class FreeWatch {
     return out;
   }
 
-  static String keyOf(PreviewFreePackage p) => p.appid > 0 ? 'app:${p.appid}' : 'sub:${p.subid}';
+  static String keyOf(PreviewFreePackage p) => p.key;
 
   /// Asks the Steam Store which giveaways run right now (usually a handful).
   static Future<List<PreviewFreePackage>> findGiveaways({

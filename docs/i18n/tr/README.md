@@ -254,6 +254,7 @@ Program **MCP** (Model Context Protocol) konuşur; Claude, ChatGPT/Codex, Gemini
 | 1.4.8 | Düzeltme: fare tekerleği bir iletişim kutusunun arkasındaki pencereyi de kaydırıyordu | ✅ |
 | 1.4.9 | Mağaza araması sekmesi: tüm Steam kataloğu, filtreler, hazır ayarlar, sahip olunan oyunları gizleme | ✅ |
 | 1.5.0 | Güncelleme penceresi ortak değişiklikleri gösterir; tüm kullanıcılar kurulumunda tek tıkla güncelleme | ✅ |
+| 1.5.1 | Free Packages: puan, etiket ve dile göre ince filtre, playtestler, oynarken duraklatma | ✅ |
 
 ## Topluluk
 

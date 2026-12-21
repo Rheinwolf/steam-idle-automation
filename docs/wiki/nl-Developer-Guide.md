@@ -10,7 +10,7 @@
 | `tests/` | Python-tests (`unittest`), nep-Steam-bibliotheken in C |
 | `packaging/` | PyInstaller/Inno Setup-scripts, bouwhulpen |
 | `docs/` | `REMOTE_API.md`, vertalingen in `docs/i18n/<lang>/`, **deze wiki in `docs/wiki/`** |
-| `.github/workflows/` | `tests.yml`, `release.yml`, `deploy.yml`, `wiki.yml` |
+| `.github/workflows/` | `tests.yml`, `mac-files.yml`, `retry-macs.yml`, `release.yml`, `deploy.yml`, `wiki.yml` |
 
 ## Starten en testen
 
@@ -35,7 +35,7 @@ De worker geeft `STATUS starting|achievements|running|finished|stopped|error`; e
 
 ## Release
 
-Elke push naar `main` bouwt één release `v<VERSION>`: Windows-setup/portable voor beide programma's + Combo-setup, macOS `.dmg`/portable, Linux `.AppImage`/`.tar.gz`/`.deb` (x86_64 + arm64), Android-`.apk`, niet-ondertekende iOS-`.ipa`, broncode-ZIP en een GHCR-Docker-pakket.
+Elke push naar `main` bouwt één release `v<VERSION>`: Windows-setup/portable voor beide programma's + Combo-setup, macOS `.dmg`/portable, Linux `.AppImage`/`.tar.gz`/`.deb` (x86_64 + arm64), Android-`.apk`, niet-ondertekende iOS-`.ipa`, broncode-ZIP en een GHCR-Docker-pakket. Bestanden voor Mac en iPhone volgen na de release (`mac-files.yml`).
 
 Een release wordt pas gebouwd als de job `verify` (alle Python- en Flutter-tests plus `flutter analyze`) geslaagd is.
 

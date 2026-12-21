@@ -254,6 +254,7 @@ Il programma parla **MCP** (Model Context Protocol), lo standard aperto che capi
 | 1.4.8 | Correzione: la rotella scorreva anche la finestra dietro una finestra di dialogo | ✅ |
 | 1.4.9 | Scheda Ricerca nello Store: tutto il catalogo Steam, filtri, preset, nascondi giochi posseduti | ✅ |
 | 1.5.0 | La finestra di aggiornamento mostra le modifiche comuni; aggiornamento con un clic per le installazioni per tutti gli utenti | ✅ |
+| 1.5.1 | Free Packages: filtro fine per valutazione, tag e lingua, playtest, pausa mentre giochi | ✅ |
 
 ## Comunità
 

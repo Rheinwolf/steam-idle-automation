@@ -4,6 +4,11 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [1.5.1] – 2026-12-21
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+- **Tests:** +16 (`flutter_preview/test/free_filter_test.dart`)
+
 ## [1.5.0] – 2026-12-21
 
 No individual changes – see the [shared change log](CHANGELOG.md).

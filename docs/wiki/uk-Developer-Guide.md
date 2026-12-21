@@ -10,7 +10,7 @@
 | `tests/` | тести Python (`unittest`), фальшиві бібліотеки Steam на C |
 | `packaging/` | скрипти PyInstaller/Inno Setup, помічники збірки |
 | `docs/` | `REMOTE_API.md`, переклади в `docs/i18n/<lang>/`, **ця вікі в `docs/wiki/`** |
-| `.github/workflows/` | `tests.yml`, `release.yml`, `deploy.yml`, `wiki.yml` |
+| `.github/workflows/` | `tests.yml`, `mac-files.yml`, `retry-macs.yml`, `release.yml`, `deploy.yml`, `wiki.yml` |
 
 ## Запуск і тести
 
@@ -35,7 +35,7 @@ cd flutter_preview && flutter test
 
 ## Реліз
 
-Кожен push у `main` збирає один реліз `v<VERSION>`: Windows Setup/Portable для обох програм + комбінований інсталятор, macOS `.dmg`/Portable, Linux `.AppImage`/`.tar.gz`/`.deb` (x86_64 + arm64), Android `.apk`, непідписаний iOS `.ipa`, ZIP з вихідним кодом і Docker-пакет у GHCR.
+Кожен push у `main` збирає один реліз `v<VERSION>`: Windows Setup/Portable для обох програм + комбінований інсталятор, macOS `.dmg`/Portable, Linux `.AppImage`/`.tar.gz`/`.deb` (x86_64 + arm64), Android `.apk`, непідписаний iOS `.ipa`, ZIP з вихідним кодом і Docker-пакет у GHCR. Файли для Mac та iPhone з'являються після випуску (`mac-files.yml`).
 
 Реліз збирається лише після успішного завдання `verify` (усі тести Python і Flutter плюс `flutter analyze`).
 

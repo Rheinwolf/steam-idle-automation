@@ -259,6 +259,7 @@ Das Programm spricht **MCP** (Model Context Protocol), den offenen Standard, den
 | 1.4.8 | Fix: Mausrad scrollte das Fenster hinter einem Dialog mit | ✅ |
 | 1.4.9 | Reiter Store-Suche: ganzer Steam-Katalog, Filter, Vorlagen, Bibliotheksspiele ausblenden | ✅ |
 | 1.5.0 | Update-Fenster zeigt gemeinsame Änderungen; Ein-Klick-Update auch bei Installation für alle Benutzer | ✅ |
+| 1.5.1 | Free Packages: Feinfilter nach Bewertung, Tags und Sprache, Playtests, Pause beim Spielen | ✅ |
 
 ## Community
 

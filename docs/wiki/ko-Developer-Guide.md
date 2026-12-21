@@ -10,7 +10,7 @@
 | `tests/` | Python 테스트(`unittest`), C로 만든 가짜 Steam 라이브러리 |
 | `packaging/` | PyInstaller/Inno Setup 스크립트, 빌드 도우미 |
 | `docs/` | `REMOTE_API.md`, `docs/i18n/<lang>/`의 번역, **이 위키는 `docs/wiki/`** |
-| `.github/workflows/` | `tests.yml`, `release.yml`, `deploy.yml`, `wiki.yml` |
+| `.github/workflows/` | `tests.yml`, `mac-files.yml`, `retry-macs.yml`, `release.yml`, `deploy.yml`, `wiki.yml` |
 
 ## 실행과 테스트
 
@@ -35,7 +35,7 @@ cd flutter_preview && flutter test
 
 ## 릴리스
 
-`main`에 push할 때마다 릴리스 `v<VERSION>` 하나를 빌드합니다: 두 프로그램의 Windows Setup/Portable + Combo Setup, macOS `.dmg`/Portable, Linux `.AppImage`/`.tar.gz`/`.deb`(x86_64 + arm64), Android `.apk`, 서명 없는 iOS `.ipa`, 소스 ZIP, GHCR Docker 패키지.
+`main`에 push할 때마다 릴리스 `v<VERSION>` 하나를 빌드합니다: 두 프로그램의 Windows Setup/Portable + Combo Setup, macOS `.dmg`/Portable, Linux `.AppImage`/`.tar.gz`/`.deb`(x86_64 + arm64), Android `.apk`, 서명 없는 iOS `.ipa`, 소스 ZIP, GHCR Docker 패키지. Mac 및 iPhone 파일은 릴리스 후에 추가됩니다 (`mac-files.yml`).
 
 릴리스는 `verify` 작업(모든 Python·Flutter 테스트와 `flutter analyze`)이 통과한 뒤에만 빌드됩니다.
 

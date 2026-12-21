@@ -10,7 +10,7 @@
 | `tests/` | Python टेस्ट (`unittest`), C में बनी नकली Steam लाइब्रेरी |
 | `packaging/` | PyInstaller/Inno Setup स्क्रिप्ट, बिल्ड सहायक |
 | `docs/` | `REMOTE_API.md`, `docs/i18n/<lang>/` में अनुवाद, **यह विकी `docs/wiki/` में** |
-| `.github/workflows/` | `tests.yml`, `release.yml`, `deploy.yml`, `wiki.yml` |
+| `.github/workflows/` | `tests.yml`, `mac-files.yml`, `retry-macs.yml`, `release.yml`, `deploy.yml`, `wiki.yml` |
 
 ## चलाना और टेस्ट
 
@@ -35,7 +35,7 @@ cd flutter_preview && flutter test
 
 ## रिलीज़
 
-`main` पर हर push एक रिलीज़ `v<VERSION>` बनाता है: दोनों प्रोग्राम के Windows Setup/Portable + Combo Setup, macOS `.dmg`/Portable, Linux `.AppImage`/`.tar.gz`/`.deb` (x86_64 + arm64), Android `.apk`, बिना साइन iOS `.ipa`, सोर्स ZIP और एक GHCR Docker पैकेज।
+`main` पर हर push एक रिलीज़ `v<VERSION>` बनाता है: दोनों प्रोग्राम के Windows Setup/Portable + Combo Setup, macOS `.dmg`/Portable, Linux `.AppImage`/`.tar.gz`/`.deb` (x86_64 + arm64), Android `.apk`, बिना साइन iOS `.ipa`, सोर्स ZIP और एक GHCR Docker पैकेज। Mac और iPhone की फ़ाइलें रिलीज़ के बाद जोड़ी जाती हैं (`mac-files.yml`)।
 
 रिलीज़ तभी बनती है जब `verify` जॉब (सभी Python और Flutter टेस्ट और `flutter analyze`) पास हो जाए।
 

@@ -10,7 +10,7 @@
 | `tests/` | اختبارات Python ‏(`unittest`)، مكتبات Steam وهمية بلغة C |
 | `packaging/` | سكربتات PyInstaller/Inno Setup، أدوات مساعدة للبناء |
 | `docs/` | ‏`REMOTE_API.md`، الترجمات في `docs/i18n/<lang>/`، **هذا الويكي في `docs/wiki/`** |
-| `.github/workflows/` | ‏`tests.yml`، `release.yml`، `deploy.yml`، `wiki.yml` |
+| `.github/workflows/` | ‏`tests.yml`، `mac-files.yml`، `retry-macs.yml`، `release.yml`، `deploy.yml`، `wiki.yml` |
 
 ## التشغيل والاختبار
 
@@ -35,7 +35,7 @@ cd flutter_preview && flutter test
 
 ## الإصدار
 
-كل دفع إلى `main` يبني إصدارًا واحدًا `v<VERSION>`: ‏Windows Setup/Portable للبرنامجين + Combo Setup، وmacOS ‏`.dmg`/Portable، وLinux ‏`.AppImage`/`.tar.gz`/`.deb` ‏(x86_64 + arm64)، وAndroid ‏`.apk`، وiOS ‏`.ipa` غير موقّع، وZIP للمصدر وحزمة Docker على GHCR.
+كل دفع إلى `main` يبني إصدارًا واحدًا `v<VERSION>`: ‏Windows Setup/Portable للبرنامجين + Combo Setup، وmacOS ‏`.dmg`/Portable، وLinux ‏`.AppImage`/`.tar.gz`/`.deb` ‏(x86_64 + arm64)، وAndroid ‏`.apk`، وiOS ‏`.ipa` غير موقّع، وZIP للمصدر وحزمة Docker على GHCR. تُضاف ملفات Mac وiPhone بعد الإصدار (`mac-files.yml`).
 
 لا يُبنى الإصدار إلا بعد نجاح مهمة `verify` (جميع اختبارات Python وFlutter بالإضافة إلى `flutter analyze`).
 

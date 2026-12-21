@@ -10,7 +10,7 @@
 | `tests/` | Python 測試（`unittest`），用 C 寫的假 Steam 函式庫 |
 | `packaging/` | PyInstaller/Inno Setup 指令碼、構建輔助工具 |
 | `docs/` | `REMOTE_API.md`、`docs/i18n/<lang>/` 中的翻譯、**本 Wiki 位於 `docs/wiki/`** |
-| `.github/workflows/` | `tests.yml`、`release.yml`、`deploy.yml`、`wiki.yml` |
+| `.github/workflows/` | `tests.yml`、`mac-files.yml`、`retry-macs.yml`、`release.yml`、`deploy.yml`、`wiki.yml` |
 
 ## 執行與測試
 
@@ -35,7 +35,7 @@ worker 會輸出 `STATUS starting|achievements|running|finished|stopped|error`�
 
 ## 釋出
 
-每次推送到 `main` 都會構建一個版本 `v<VERSION>`：兩個程式的 Windows Setup/Portable + Combo Setup、macOS `.dmg`/Portable、Linux `.AppImage`/`.tar.gz`/`.deb`（x86_64 + arm64）、Android `.apk`、未簽名的 iOS `.ipa`、原始碼 ZIP 和一個 GHCR Docker 包。
+每次推送到 `main` 都會構建一個版本 `v<VERSION>`：兩個程式的 Windows Setup/Portable + Combo Setup、macOS `.dmg`/Portable、Linux `.AppImage`/`.tar.gz`/`.deb`（x86_64 + arm64）、Android `.apk`、未簽名的 iOS `.ipa`、原始碼 ZIP 和一個 GHCR Docker 包。Mac 和 iPhone 檔案會在發行後補上 (`mac-files.yml`)。
 
 只有在 `verify` 工作（全部 Python 與 Flutter 測試以及 `flutter analyze`）通過後才會建置發行版本。
 
