@@ -251,6 +251,7 @@ El programa habla **MCP** (Model Context Protocol), el estándar abierto que ent
 | 1.4.5 | Corrección: Free Packages ya no muestra juegos no publicados («Próximamente») | ✅ |
 | 1.4.6 | Caché y catálogo de Steam en un solo lugar, la comprobación del perfil ya no reinicia en la biblioteca | ✅ |
 | 1.4.7 | Pestaña Partidas propia: buscar en toda la biblioteca, editar, copiar o abrir partidas con un clic; clic derecho → Editar partida | ✅ |
+| 1.4.8 | Corrección: la rueda del ratón también desplazaba la ventana detrás de un diálogo | ✅ |
 
 ## Comunidad
 

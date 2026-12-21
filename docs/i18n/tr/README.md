@@ -251,6 +251,7 @@ Program **MCP** (Model Context Protocol) konuşur; Claude, ChatGPT/Codex, Gemini
 | 1.4.5 | Düzeltme: Free Packages artık çıkmamış ("Çok yakında") oyunları listelemiyor | ✅ |
 | 1.4.6 | Önbellek ve Steam kataloğu tek yerde, profil kontrolü artık kütüphaneden yeniden başlamıyor | ✅ |
 | 1.4.7 | Kendi Kayıtlar sekmesi: tüm kitaplıkta arama, kayıtları tek tıkla düzenleme, yedekleme veya açma; sağ tık → Kaydı düzenle | ✅ |
+| 1.4.8 | Düzeltme: fare tekerleği bir iletişim kutusunun arkasındaki pencereyi de kaydırıyordu | ✅ |
 
 ## Topluluk
 
