@@ -1128,7 +1128,7 @@ const Map<String, String> enTexts = {
   'Geändert': 'Changed',
   'Größe': 'Size',
   'Holt langsam (200 Apps, dann 2 Sekunden Pause) für jede kostenpflichtige App des Katalogs den Preis, höchstens einmal am Tag. Den historisch tiefsten Preis gibt es nur mit IsThereAnyDeal-Key. Braucht den fertigen Steam-Katalog.': 'Slowly fetches the price of every paid app in the catalog (200 apps, then a 2-second pause), at most once a day. The historical lowest price needs an IsThereAnyDeal key. Needs the finished Steam catalog.',
-  'Jeder Cache wird so erneuert, wie es zu ihm passt: der Katalog holt Neues, die Profil-Prüfung und die Free-Packages-Suche laufen neu, die übrigen Caches werden geleert und füllen sich beim nächsten Gebrauch. Das kann eine Weile dauern.': 'Each cache is renewed the way that fits it: the catalog fetches what is new, the profile check and the Free Packages search run again, the other caches are emptied and refill on next use. This can take a while.',
+  'Jeder Cache wird so erneuert, wie es zu ihm passt: der Katalog holt Neues, die Profil-Prüfung läuft neu, die Free-Packages-Suche geht den Store erneut durch und ergänzt Neues (die Liste bleibt), die übrigen Caches behalten ihre Einträge, gelten aber als alt. Gelöscht wird nichts. Das kann eine Weile dauern.': 'Each cache is renewed the way that fits it: the catalog fetches what is new, the profile check runs again, the Free Packages search goes over the Store again and adds what is new (the list stays), the other caches keep their entries but count as old. Nothing is deleted. This can take a while.',
   'Katalog löschen': 'Delete catalog',
   'Katalog löschen?': 'Delete catalog?',
   'Lizenzarten': 'License kinds',

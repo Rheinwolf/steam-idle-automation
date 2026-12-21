@@ -294,6 +294,32 @@ class CacheStore {
     }
   }
 
+  // v3.7.7: "refresh" keeps a cache and only makes every entry old, so its next use asks Steam
+  // again entry by entry (Tobias: refresh goes over what is there, only "delete" empties).
+  static const stampKeys = {'t', 'checked_at', 'fetched', 'fetched_at', 'details_at', 'names_time'};
+
+  static Object? _expired(Object? node) {
+    if (node is Map) {
+      return {
+        for (final e in node.entries)
+          e.key: (stampKeys.contains(e.key) && e.value is num) ? 0 : _expired(e.value),
+      };
+    }
+    if (node is List && node.length == 2 && node[1] is num && (node[1] as num) > 1e9) {
+      return [_expired(node[0]), 0]; // [value, unix time] pairs (store tags)
+    }
+    if (node is List) return [for (final v in node) _expired(v)];
+    return node;
+  }
+
+  /// Keeps every entry of a self-filling cache but marks it old. True when there was one.
+  static bool expire(String path) {
+    final payload = load(path);
+    if (payload == null || payload.isEmpty) return false;
+    save(path, _expired(payload) as Map);
+    return true;
+  }
+
   /// Forget one cache (the old JSON file counts too).
   static bool delete(String path) {
     final (folder, doc) = _split(path);

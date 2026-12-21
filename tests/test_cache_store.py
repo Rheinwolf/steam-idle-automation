@@ -203,6 +203,16 @@ class CacheStoreTests(unittest.TestCase):
         finally:
             conn.close()
 
+    def test_expire_keeps_entries_but_makes_them_old(self) -> None:
+        """v3.7.7: "Refresh" never deletes – self-filling caches only count as old."""
+        prices = self.dir / "prices_cache.json"
+        cache_store.save(prices, {"10": {"final": 999, "t": 1797823000.5}, "names_time": 1797823000,
+                                  "apps": {"20": [7, 1797823000.0]}})
+        self.assertTrue(cache_store.expire(prices))
+        self.assertEqual(cache_store.load(prices), {"10": {"final": 999, "t": 0}, "names_time": 0,
+                                                    "apps": {"20": [7, 0]}})
+        self.assertFalse(cache_store.expire(self.dir / "appdetails_cache.json"))
+
 
 if __name__ == "__main__":
     unittest.main()

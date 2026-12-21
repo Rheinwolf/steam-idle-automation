@@ -7,7 +7,7 @@
 ## [3.7.7] – 2026-12-21
 
 個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。
-- **テスト:** +5 (`tests/test_free_all_kinds.py`, `tests/test_cache_store.py`)
+- **テスト:** +7 (`tests/test_free_all_kinds.py`, `tests/test_cache_store.py`)
 
 ## [3.7.6] – 2026-12-21
 

@@ -1010,6 +1010,14 @@ def drop_mixed_kind_searches(cache: FreePackageCache) -> int:
     return len(old)
 
 
+def rewalk_free_searches(cache: FreePackageCache) -> int:
+    """v3.7.7 "Refresh": keep every cached item, walk the Store again from the start, add the new."""
+    for entry in cache.searches.values():
+        entry.complete = False
+        entry.next_offset = 0
+    return len(cache.searches)
+
+
 def stream_all_kinds(
     flt: FreeSearchFilter,
     cache: FreePackageCache,

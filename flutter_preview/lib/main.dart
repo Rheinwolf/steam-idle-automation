@@ -9188,13 +9188,14 @@ class _PreviewShellState extends State<PreviewShell>
         return true;
       case kCacheActionFree:
         if (_scanningFreeStore || _freeRunning) return false;
-        CacheStore.delete(CacheDir.file(_cacheDataDir, 'free_cache.json'));
+        // v3.7.7: keep the list, walk the Store again and add what is new
         unawaited(_startFreeStoreScan(tr('Cache-Regel')));
         return true;
     }
-    // caches that fill themselves on demand: empty them, the next use asks Steam again
+    // caches that fill themselves on demand: keep them, mark every entry old (v3.7.7) –
+    // the next use asks Steam again; only "Löschen" empties a cache
     _forgetCacheObjects(doc);
-    CacheStore.delete('$dir${Platform.pathSeparator}$doc.json');
+    CacheStore.expire('$dir${Platform.pathSeparator}$doc.json');
     return true;
   }
 
@@ -9206,7 +9207,7 @@ class _PreviewShellState extends State<PreviewShell>
   Future<void> _onCacheRefreshAll() async {
     final ok = await _confirm(
       title: tr('Alle Caches aktualisieren?'),
-      message: tr('Jeder Cache wird so erneuert, wie es zu ihm passt: der Katalog holt Neues, die Profil-Prüfung und die Free-Packages-Suche laufen neu, die übrigen Caches werden geleert und füllen sich beim nächsten Gebrauch. Das kann eine Weile dauern.'),
+      message: tr('Jeder Cache wird so erneuert, wie es zu ihm passt: der Katalog holt Neues, die Profil-Prüfung läuft neu, die Free-Packages-Suche geht den Store erneut durch und ergänzt Neues (die Liste bleibt), die übrigen Caches behalten ihre Einträge, gelten aber als alt. Gelöscht wird nichts. Das kann eine Weile dauern.'),
       okLabel: tr('Aktualisieren'),
     );
     if (!ok || !mounted) return;

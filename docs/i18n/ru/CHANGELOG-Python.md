@@ -7,7 +7,7 @@
 ## [3.7.7] – 2026-12-21
 
 Собственных изменений нет – см. [общий журнал изменений](CHANGELOG.md).
-- **Тесты:** +5 (`tests/test_free_all_kinds.py`, `tests/test_cache_store.py`)
+- **Тесты:** +7 (`tests/test_free_all_kinds.py`, `tests/test_cache_store.py`)
 
 ## [3.7.6] – 2026-12-21
 

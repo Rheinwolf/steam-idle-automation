@@ -7,7 +7,7 @@ Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. We
 ## [3.7.7] – 2026-12-21
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
-- **Testy:** +5 (`tests/test_free_all_kinds.py`, `tests/test_cache_store.py`)
+- **Testy:** +7 (`tests/test_free_all_kinds.py`, `tests/test_cache_store.py`)
 
 ## [3.7.6] – 2026-12-21
 

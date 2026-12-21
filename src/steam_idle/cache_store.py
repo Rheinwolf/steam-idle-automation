@@ -330,6 +330,32 @@ def save(path: Path, payload: dict) -> int:
         raise OSError(f"cache database: {exc}") from exc
 
 
+# v3.7.7: "refresh" keeps a cache and only makes every entry old, so its next use asks Steam
+# again entry by entry (Tobias: refresh goes over what is there, only "delete" empties).
+STAMP_KEYS = ("t", "checked_at", "fetched", "fetched_at", "details_at", "names_time")
+
+
+def _expired(node):
+    if isinstance(node, dict):
+        return {k: (0 if k in STAMP_KEYS and isinstance(v, (int, float)) and not isinstance(v, bool)
+                    else _expired(v)) for k, v in node.items()}
+    if (isinstance(node, list) and len(node) == 2 and isinstance(node[1], (int, float))
+            and not isinstance(node[1], bool) and node[1] > 1e9):
+        return [_expired(node[0]), 0]   # [value, unix time] pairs (store tags)
+    if isinstance(node, list):
+        return [_expired(v) for v in node]
+    return node
+
+
+def expire(path: Path) -> bool:
+    """Keep every entry of a self-filling cache but mark it old. True when there was one."""
+    payload = load(path)
+    if not isinstance(payload, dict) or not payload:
+        return False
+    save(path, _expired(payload))
+    return True
+
+
 def delete(path: Path) -> bool:
     """Forget one cache. True when there was something to forget (the old JSON file counts too)."""
     folder, doc = _split(path)

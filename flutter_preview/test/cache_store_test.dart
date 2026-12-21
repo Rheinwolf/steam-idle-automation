@@ -153,4 +153,17 @@ void main() {
       db.close();
     }
   });
+
+  test('v3.7.7: refresh keeps a self-filling cache and only makes it old', () {
+    final prices = '${dir.path}${Platform.pathSeparator}prices_cache.json';
+    CacheStore.save(prices, {
+      '10': {'final': 999, 't': 1797823000.5},
+      'apps': {'20': [7, 1797823000.0]},
+    });
+    expect(CacheStore.expire(prices), isTrue);
+    expect(CacheStore.load(prices), {
+      '10': {'final': 999, 't': 0},
+      'apps': {'20': [7, 0]},
+    });
+  });
 }

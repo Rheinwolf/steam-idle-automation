@@ -7,7 +7,7 @@
 ## [3.7.7] – 2026-12-21
 
 لا توجد تغييرات خاصة – راجع [سجل التغييرات المشترك](CHANGELOG.md).
-- **الاختبارات:** +3 (`flutter_preview/test/free_all_kinds_test.dart`, `flutter_preview/test/cache_store_test.dart`)
+- **الاختبارات:** +4 (`flutter_preview/test/free_all_kinds_test.dart`, `flutter_preview/test/cache_store_test.dart`)
 
 ## [3.7.6] – 2026-12-21
 

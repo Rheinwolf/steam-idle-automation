@@ -63,7 +63,7 @@ from .freepackages import (CLAIM_AUTH_ERROR, CLAIM_CHECKING, CLAIM_CLAIMING, CLA
                            collect_store_candidates, load_claimed, load_free_cache,
                            parse_subid_import, preset_filter, probe_cooldown_ready, resolve_free_subid, no_free_sub_detail, store_page_reason,
                            save_claimed, save_free_cache, search_free_store_page, sort_free_items,
-                           stream_all_kinds, cached_kinds_view, verify_session, internet_available,
+                           stream_all_kinds, cached_kinds_view, rewalk_free_searches, verify_session, internet_available,
                            wait_for_internet)
 from .i18n import LANGUAGE_NAMES, TEXTS, Translator
 from .library import (KIND_FREE, Game, LibraryError, apply_achievement_progress, fetch_achievement_progress,
@@ -5587,12 +5587,14 @@ class App:
         if action == cache_manager.ACTION_FREE:
             if self._free_scan_active or self.pipeline_active:
                 return False
-            self._wipe_free_caches(search=True, details=False, auto_skips=False, manual_skips=False)
-            self._start_free_scan(force_refresh=True)
+            # v3.7.7: keep the list, walk the Store again and add what is new
+            rewalk_free_searches(self._free_cache)
+            self._start_free_scan(force_refresh=False)
             return True
-        # caches that fill themselves on demand: empty them, the next use asks Steam again
+        # caches that fill themselves on demand: keep them, mark every entry old (v3.7.7) –
+        # the next use asks Steam again; only "Delete" empties a cache
         self._forget_cache_objects(doc)
-        cache_store.delete(cfg.CACHE_DIR / f"{doc}.json")
+        cache_store.expire(cfg.CACHE_DIR / f"{doc}.json")
         return True
 
     def _forget_cache_objects(self, doc: str) -> None:

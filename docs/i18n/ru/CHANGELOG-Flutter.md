@@ -7,7 +7,7 @@
 ## [3.7.7] – 2026-12-21
 
 Собственных изменений нет – см. [общий журнал изменений](CHANGELOG.md).
-- **Тесты:** +3 (`flutter_preview/test/free_all_kinds_test.dart`, `flutter_preview/test/cache_store_test.dart`)
+- **Тесты:** +4 (`flutter_preview/test/free_all_kinds_test.dart`, `flutter_preview/test/cache_store_test.dart`)
 
 ## [3.7.6] – 2026-12-21
 
