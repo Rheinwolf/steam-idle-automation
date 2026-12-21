@@ -108,6 +108,8 @@
 | `cache_storage` | `file` | `file` = `steam_cache.db`, `memory` = 메모리만, 시작할 때마다 새로 만듦 (3.7.4) |
 | `cache_refresh` | `{}` | 캐시별 새로 고침 규칙: `auto`, `never` 또는 완성 후 N `minutes`/`hours`/`days`마다; 하한 60분(카탈로그, 프로필 확인, Free Packages) 또는 15분 (3.7.4) |
 | `catalog_prices` | `false` | 카탈로그의 모든 유료 앱의 현재 가격과 역대 최저가 저장, 하루 최대 한 번 (3.7.4) |
+| `profile_scan_scope` | `catalog` | Steam 프로필 확인 범위: `library` = 내 라이브러리만, `catalog` = 내 라이브러리 다음 Steam 카탈로그 나머지(권장). 답은 `cache_refresh` 와 관계없이 최소 7일 동안 유효 (3.8.9) |
+| `profile_page_delay` | `2.0` | Steam 프로필 확인에서 두 상점 페이지 사이의 초, 1–60 (3.8.9) |
 
 ## 아이들 일정
 | 키 | 기본값 | 의미 |

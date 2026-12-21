@@ -108,6 +108,8 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `cache_storage` | `file` | `file` = `steam_cache.db`, `memory` = memory only, rebuilt after each start (3.7.4) |
 | `cache_refresh` | `{}` | refresh rule per cache: `auto`, `never` or every N `minutes`/`hours`/`days` once complete; floor 60 min (catalog, profile check, Free Packages) or 15 min (3.7.4) |
 | `catalog_prices` | `false` | keep the current and historical lowest price of every paid app in the catalog, at most once a day (3.7.4) |
+| `profile_scan_scope` | `catalog` | which games the Steam-profile check covers: `library` = only your library, `catalog` = your library, then the rest of the Steam catalog (recommended); its answers stay fresh at least 7 days whatever `cache_refresh` says (3.8.9) |
+| `profile_page_delay` | `2.0` | seconds between two store pages of the Steam-profile check, 1–60 (3.8.9) |
 
 ## Idle schedules
 | Key | Default | Meaning |

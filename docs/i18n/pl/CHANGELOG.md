@@ -9,6 +9,14 @@ Steam Idle Automation składa się z dwóch niezależnych programów, każdy z w
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.8.9] – 2026-12-21
+
+### Zmienione – Pamięć podręczna i katalog Steam w jednym miejscu
+- **Wszystko w jednej grupie:** *Motywy i ustawienia → Pamięć podręczna i katalog Steam* zawiera teraz folder i miejsce przechowywania pamięci podręcznej, katalog Steam (aktualizuj, odbuduj, ceny), sprawdzanie profilu Steam, statystyki katalogu (rozwijane, bez osobnego okna) i listę wszystkich pamięci podręcznych – ponumerowane od ① do ⑤, każde z krótkim wyjaśnieniem. Kliknięcie pamięci na liście pokazuje, co zawiera i kiedy się zapełnia. Reguły odświeżania, pojedyncze pamięci i tempo są w sekcji *Zaawansowane*.
+- **Naprawione sprawdzanie profilu Steam:** to JEDNO sprawdzanie w dwóch etapach – najpierw twoja biblioteka, potem reszta gier Steam z osiągnięciami. Przy regule odświeżania krótszej niż pełny przebieg (np. co 6 godzin) odpowiedzi starzały się przed dotarciem do drugiego etapu i sprawdzanie wciąż zaczynało od biblioteki. Teraz odpowiedzi są aktualne co najmniej 7 dni, niezależnie od reguły.
+- **Nowe opcje:** co jest sprawdzane (*tylko moja biblioteka* albo *najpierw moja biblioteka, potem reszta katalogu* – zalecane) oraz przerwa między dwiema stronami sklepu (1–60 s, zalecane 2). Obie zapisywane w `config.json` (`profile_scan_scope`, `profile_page_delay`).
+- **Mało wpisów w „Szczegółach aplikacji” to norma:** ta pamięć zapełnia się tylko w razie potrzeby przy odbieraniu darmowych pakietów i tylko dla aplikacji, na które katalog nie zna odpowiedzi (np. gra bazowa moda). Wyjaśnienie teraz to mówi.
+
 ## [3.8.5] – 2026-12-21
 
 ### Dodano – Nowa natywna aplikacja na iPhone'a z Liquid Glass

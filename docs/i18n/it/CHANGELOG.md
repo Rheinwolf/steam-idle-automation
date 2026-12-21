@@ -9,6 +9,14 @@ Steam Idle Automation è composto da due programmi indipendenti, ciascuno con il
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.8.9] – 2026-12-21
+
+### Modificato – Cache e catalogo Steam in un unico posto
+- **Tutto in un gruppo:** *Temi e impostazioni → Cache e catalogo Steam* ora contiene cartella e archiviazione della cache, il catalogo Steam (aggiorna, ricostruisci, prezzi), il controllo del profilo Steam, le statistiche del catalogo (espandibili, niente più finestra separata) e l'elenco di tutte le cache – numerati da ① a ⑤, ognuno con una breve spiegazione. Un clic su una cache nell'elenco mostra cosa contiene e quando si riempie. Regole di aggiornamento, singole cache e velocità sono sotto *Avanzate*.
+- **Controllo del profilo Steam corretto:** è UN controllo in due fasi – prima la tua libreria, poi il resto dei giochi Steam con obiettivi. Con una regola di aggiornamento più breve di un passaggio completo (ad es. ogni 6 ore) le risposte scadevano prima di arrivare alla seconda fase e il controllo ricominciava sempre dalla libreria. Ora le risposte restano valide almeno 7 giorni, qualunque sia la regola.
+- **Nuove opzioni:** cosa viene controllato (*solo la mia libreria* oppure *la mia libreria, poi il resto del catalogo* – consigliato) e la pausa tra due pagine dello store (1–60 s, consigliato 2). Entrambe sono salvate in `config.json` (`profile_scan_scope`, `profile_page_delay`).
+- **Poche voci in «Dettagli app» sono normali:** questa cache si riempie solo al bisogno quando si riscattano pacchetti gratuiti, e solo per le app a cui il catalogo non sa rispondere (ad es. il gioco base di una mod). Ora la spiegazione lo dice.
+
 ## [3.8.5] – 2026-12-21
 
 ### Aggiunto – Nuova app iPhone nativa con Liquid Glass
