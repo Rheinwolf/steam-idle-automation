@@ -9,6 +9,13 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.9.7] – 2026-12-21
+
+### Eklendi – Gerçek bir oynanış gibi açma temposu
+- **Dünya geneli açılma oranlarına göre sıra ve aralar:** önce yaygın başarımlar gelir, sıradaki ne kadar nadirse ara o kadar uzun olur. Oyun başına saati veya başarım başına ortalama dakikayı sen belirlersin.
+- **Ya da bir arkadaşın herkese açık profili gibi:** arkadaşın açma zamanlarındaki sıra ve aralar aynen, istersen daha hızlı. Arkadaşta olmayan başarımlar ve profilin göstermediği oyunlar dünya oranlarını izler veya kilitli kalır – seçim senin.
+- **Varsayılan olarak kapalı, her değer ayarlanabilir:** ayarlarda rastgele sapma, en kısa ve en uzun ara ile canlı önizleme sunan yeni *Açma temposu (gerçek oynanış gibi)* grubu (`config.json` içinde `ach_pace_*`). Hariç tutma listesi geçerli kalır, durdurulan çalışma sonra devam eder ve Steam her zamanki gibi gerçek açılma tarihini gösterir.
+
 ## [3.9.6] – 2026-12-21
 
 ### Eklendi – Kurallara göre kendiliğinden dolan koleksiyonlar

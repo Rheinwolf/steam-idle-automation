@@ -58,6 +58,19 @@
 | `achievements_max` | 0 | हर गेम अधिकतम, 0 = सभी |
 | `achievements_delay_seconds` / `achievements_delay_max_seconds` | 0 / 0 | उपलब्धियों के बीच विराम |
 | `achievements_natural` | बंद | आम वाली पहले |
+| `ach_pace_mode` | `manual` | क्रम और विराम: `manual` = मैनुअल (सेकंड में अपना विराम) / `global` = विश्वव्यापी अनलॉक दरों से / `friend` = किसी मित्र की सार्वजनिक प्रोफ़ाइल जैसा |
+| `ach_pace_basis` | `game` | समय इस रूप में `game` = प्रति गेम घंटे / `achievement` = प्रति उपलब्धि औसत मिनट |
+| `ach_pace_hours` | 10 | एक गेम की सभी उपलब्धियों के घंटे |
+| `ach_pace_minutes` | 15 | प्रति उपलब्धि मिनट (औसत) |
+| `ach_pace_even_share` | 25 | समय का बराबर बँटा हिस्सा (%) |
+| `ach_pace_jitter` | 30 | हर विराम में यादृच्छिक बदलाव (± %) |
+| `ach_pace_min_gap_seconds` | 20 | सबसे छोटा विराम (सेकंड) |
+| `ach_pace_max_gap_minutes` | 180 | सबसे लंबा विराम (मिनट, 0 = कोई सीमा नहीं) |
+| `ach_pace_first_delay_minutes` | 5 | पहली उपलब्धि से पहले प्रतीक्षा (मिनट) |
+| `ach_pace_friend` | – | मित्र (SteamID64, प्रोफ़ाइल लिंक या कस्टम नाम) |
+| `ach_pace_friend_speed` | 1 | गति (2 = मित्र से दोगुनी तेज़) |
+| `ach_pace_missing` | `global` | मित्र के पास न होने वाली उपलब्धियाँ: `global` = बाद में विश्वव्यापी दर से अनलॉक करें / `skip` = लॉक ही रहने दें |
+| `ach_pace_fallback` | `global` | जब प्रोफ़ाइल किसी गेम का कुछ न दिखाए: `global` = विश्वव्यापी दरें इस्तेमाल करें / `skip` = गेम को न छेड़ें |
 | `ach_count_library` | चालू | लाइब्रेरी की हर उपलब्धि गिनें |
 | `ach_count_steam` | चालू | Steam प्रोफ़ाइल की तरह गिनें (3.5.2) |
 | `catalog_cache` | बंद | केवल आपकी लाइब्रेरी नहीं, Steam के हर ऐप के उत्तर कैश करें (3.6.2) |

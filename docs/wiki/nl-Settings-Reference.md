@@ -58,6 +58,19 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `achievements_max` | 0 | maximaal per game, 0 = alle |
 | `achievements_delay_seconds` / `achievements_delay_max_seconds` | 0 / 0 | pauze tussen prestaties |
 | `achievements_natural` | uit | veelvoorkomende eerst |
+| `ach_pace_mode` | `manual` | Volgorde en pauzes: `manual` = Handmatig (eigen pauze in seconden) / `global` = Op basis van de wereldwijde ontgrendelpercentages / `friend` = Zoals het openbare profiel van een vriend |
+| `ach_pace_basis` | `game` | Tijd opgeven als `game` = uren per spel / `achievement` = gemiddelde minuten per achievement |
+| `ach_pace_hours` | 10 | Uren voor alle achievements van een spel |
+| `ach_pace_minutes` | 15 | Minuten per achievement (gemiddeld) |
+| `ach_pace_even_share` | 25 | Deel van de tijd dat gelijk wordt verdeeld (%) |
+| `ach_pace_jitter` | 30 | Willekeurige afwijking per pauze (± %) |
+| `ach_pace_min_gap_seconds` | 20 | Kortste pauze (seconden) |
+| `ach_pace_max_gap_minutes` | 180 | Langste pauze (minuten, 0 = geen limiet) |
+| `ach_pace_first_delay_minutes` | 5 | Wachttijd voor de eerste achievement (minuten) |
+| `ach_pace_friend` | – | Vriend (SteamID64, profiellink of eigen naam) |
+| `ach_pace_friend_speed` | 1 | Snelheid (2 = twee keer zo snel als de vriend) |
+| `ach_pace_missing` | `global` | Achievements die de vriend niet heeft: `global` = daarna ontgrendelen op wereldwijd percentage / `skip` = vergrendeld laten |
+| `ach_pace_fallback` | `global` | Als het profiel niets toont voor een spel: `global` = de wereldwijde percentages gebruiken / `skip` = het spel met rust laten |
 | `ach_count_library` | aan | elke prestatie van de bibliotheek tellen |
 | `ach_count_steam` | aan | tellen zoals het Steam-profiel (3.5.2) |
 | `catalog_cache` | uit | antwoorden cachen voor elke app op Steam, niet alleen je bibliotheek (3.6.2) |

@@ -58,6 +58,19 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `achievements_max` | 0 | máximo por jogo, 0 = todas |
 | `achievements_delay_seconds` / `achievements_delay_max_seconds` | 0 / 0 | pausa entre conquistas |
 | `achievements_natural` | não | comuns primeiro |
+| `ach_pace_mode` | `manual` | Ordem e pausas: `manual` = Manual (pausa própria em segundos) / `global` = Pelas taxas mundiais de desbloqueio / `friend` = Como o perfil público de um amigo |
+| `ach_pace_basis` | `game` | Tempo definido como `game` = horas por jogo / `achievement` = minutos médios por conquista |
+| `ach_pace_hours` | 10 | Horas para todas as conquistas de um jogo |
+| `ach_pace_minutes` | 15 | Minutos por conquista (média) |
+| `ach_pace_even_share` | 25 | Parte do tempo distribuída por igual (%) |
+| `ach_pace_jitter` | 30 | Variação aleatória de cada pausa (± %) |
+| `ach_pace_min_gap_seconds` | 20 | Pausa mais curta (segundos) |
+| `ach_pace_max_gap_minutes` | 180 | Pausa mais longa (minutos, 0 = sem limite) |
+| `ach_pace_first_delay_minutes` | 5 | Espera antes da primeira conquista (minutos) |
+| `ach_pace_friend` | – | Amigo (SteamID64, link do perfil ou nome personalizado) |
+| `ach_pace_friend_speed` | 1 | Velocidade (2 = duas vezes mais rápido que o amigo) |
+| `ach_pace_missing` | `global` | Conquistas que o amigo não tem: `global` = desbloquear depois pela taxa mundial / `skip` = deixar bloqueadas |
+| `ach_pace_fallback` | `global` | Quando o perfil não mostra nada de um jogo: `global` = usar as taxas mundiais / `skip` = não mexer no jogo |
 | `ach_count_library` | ligado | contar todas as conquistas da biblioteca |
 | `ach_count_steam` | ligado | contar como o perfil Steam (3.5.2) |
 | `catalog_cache` | desligado | faz cache das respostas para todo app da Steam, não só da sua biblioteca (3.6.2) |

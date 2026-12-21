@@ -9,6 +9,13 @@ O Steam Idle Automation é formado por dois programas independentes, cada um com
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.9.7] – 2026-12-21
+
+### Adicionado – Ritmo de desbloqueio como uma jogatina real
+- **Ordem e pausas pelas taxas mundiais de desbloqueio:** primeiro as conquistas comuns, e quanto mais rara a próxima, maior a pausa. Você define as horas por jogo ou a média de minutos por conquista.
+- **Ou como o perfil público de um amigo:** a mesma ordem e as mesmas pausas das datas de desbloqueio dele, mais rápido se quiser. Conquistas que o amigo não tem e jogos que o perfil não mostra seguem as taxas mundiais ou continuam bloqueados – você escolhe.
+- **Desligado por padrão, cada valor ajustável:** novo grupo *Ritmo de desbloqueio (como uma jogatina)* nas configurações com variação aleatória, menor e maior pausa e prévia ao vivo (`ach_pace_*` em `config.json`). A lista de exclusão continua valendo, uma execução parada continua depois e a Steam mostra como sempre a data real de desbloqueio.
+
 ## [3.9.6] – 2026-12-21
 
 ### Adicionado – Coleções que se enchem sozinhas por regras

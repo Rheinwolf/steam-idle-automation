@@ -83,8 +83,9 @@ from .virtual_table import VirtualTable
 from .collections_window import CollectionsWindowMixin
 from .free_filter_tab import FreeFilterMixin
 from .store_search_tab import StoreSearchTabMixin
+from .unlock_pacing_ui import UnlockPacingMixin
 from . import handoff, self_update
-from . import ai_server, autostart, catalog, ludusavi, save_browser, save_editor, stats_editor, tray, tray_panel, window_memory, card_farming, profile_features, dialog_place, free_watch, other_device, play_detect, key_redeem, license_cleanup, mcp_setup, price_target, purchase_result, qrcodegen, refund_guard, remote_server, remote_tls, savegames, schedule, stats_dashboard, storage, updater, wheel_scope, wishlist
+from . import ai_server, autostart, catalog, ludusavi, save_browser, save_editor, stats_editor, unlock_pacing, tray, tray_panel, window_memory, card_farming, profile_features, collections_tidy, dialog_place, free_watch, other_device, play_detect, key_redeem, license_cleanup, mcp_setup, price_target, purchase_result, qrcodegen, refund_guard, remote_server, remote_tls, savegames, schedule, stats_dashboard, storage, updater, wheel_scope, wishlist
 
 # Emergency brake for silent session renewals inside the Free Packages pipeline
 RENEW_BRAKE_MAX = 3
@@ -381,12 +382,12 @@ def apply_theme(root: tk.Tk) -> ttk.Style:
 # v3.4.8: which settings group goes into which column, for 1, 2 and 3 columns.
 # Fixed on purpose: a group never jumps to another column when something opens or closes.
 SETTINGS_COLUMNS = {
-    1: [["group_account", "security_group", "group_run", "other_device_group", "schedule_group", "group_library", "group_extras", "editor_group",
+    1: [["group_account", "security_group", "group_run", "other_device_group", "schedule_group", "group_library", "group_extras", "pace_group", "editor_group",
          "cache_group", "remote_group", "ai_group", "free_group_session", "free_group_pipeline"]],
     2: [["group_account", "security_group", "group_run", "other_device_group", "schedule_group", "group_library", "remote_group", "ai_group"],
-        ["group_extras", "editor_group", "cache_group", "free_group_session", "free_group_pipeline"]],
+        ["group_extras", "pace_group", "editor_group", "cache_group", "free_group_session", "free_group_pipeline"]],
     3: [["group_account", "security_group", "group_run", "other_device_group", "schedule_group"],
-        ["group_library", "group_extras", "editor_group"],
+        ["group_library", "group_extras", "pace_group", "editor_group"],
         ["cache_group", "remote_group", "ai_group", "free_group_session", "free_group_pipeline"]],
 }
 
@@ -430,7 +431,7 @@ UPDATE_RECHECK_MS = 6 * 60 * 60 * 1000  # v3.6.8: look for a new version every 6
 UPDATE_PENDING_MS = 15 * 60 * 1000  # v3.9.3: new release, its update file is still being uploaded
 
 
-class App(StoreSearchTabMixin, FreeFilterMixin, CollectionsWindowMixin):
+class App(StoreSearchTabMixin, FreeFilterMixin, CollectionsWindowMixin, UnlockPacingMixin):
     _pt_random_seed: Optional[int] = None
     _ach_protected_retry: frozenset[int] = frozenset()  # titles the user sent back via "Retry protected"
 
@@ -1529,6 +1530,7 @@ class App(StoreSearchTabMixin, FreeFilterMixin, CollectionsWindowMixin):
         self._build_remote_group(inner, 6)
         self._build_ai_group(inner)
         self._build_editor_group(inner)
+        self._build_pace_group(inner)
         self._build_cache_group(inner)
         self._build_security_group(inner)
         self._build_other_device_group(inner)
@@ -1945,6 +1947,8 @@ class App(StoreSearchTabMixin, FreeFilterMixin, CollectionsWindowMixin):
     def _on_job_done(self, _appid: int, mode: str, planned_sec: float, actual_sec: float, unlocked: int) -> None:
         with self._eta_lock:
             if mode == MODE_ACHIEVEMENTS:
+                if unlock_pacing.is_active(unlock_pacing.options_from(self.settings)):
+                    return  # wanted pauses are no measurement for the manual mode
                 self.eta_stats.record_achievement_game(actual_sec, unlocked, self.settings.achievements_delay_seconds)
             else:
                 self.eta_stats.record_playtime_sample(planned_sec, actual_sec)
@@ -4629,6 +4633,7 @@ class App(StoreSearchTabMixin, FreeFilterMixin, CollectionsWindowMixin):
         self._other_device_apply()
         s.steam_library = self._steam_library_mode()
         self._editor_apply()
+        self._pace_apply()
         s.extra_appids = parse_excluded(self.vars["extra_appids"].get())
         s.steam_path = self.vars["steam_path"].get().strip()
         s.unlock_achievements = False
@@ -7288,6 +7293,9 @@ class App(StoreSearchTabMixin, FreeFilterMixin, CollectionsWindowMixin):
 
     def _pacing_summary(self) -> str:
         s = self.settings
+        pace = self._pace_summary()
+        if pace:
+            return pace
         par_label = self._par_text(s.achievements_max_parallel)
         if s.achievements_max <= 0 and s.achievements_delay_seconds <= 0:
             return self.t("pacing_summary_all_instant", par=par_label)
@@ -13378,6 +13386,7 @@ class App(StoreSearchTabMixin, FreeFilterMixin, CollectionsWindowMixin):
         self._other_device_apply()
         s.steam_library = self._steam_library_mode()
         self._editor_apply()
+        self._pace_apply()
         try:
             s.auto_refresh_minutes = max(0, min(int(str(self.vars["auto_refresh_minutes"].get()).strip()), 1440))
         except (KeyError, ValueError):

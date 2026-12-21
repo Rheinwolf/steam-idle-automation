@@ -9,6 +9,13 @@ Steam Idle Automation składa się z dwóch niezależnych programów, każdy z w
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.9.7] – 2026-12-21
+
+### Dodano – Tempo odblokowywania jak przy prawdziwej grze
+- **Kolejność i przerwy według światowych wskaźników odblokowań:** najpierw częste osiągnięcia, a im rzadsze następne, tym dłuższa przerwa. Ustawiasz godziny na grę albo średnią liczbę minut na osiągnięcie.
+- **Albo jak w publicznym profilu znajomego:** ta sama kolejność i te same przerwy co w jego czasach odblokowań, w razie chęci szybciej. Osiągnięcia, których znajomy nie ma, i gry, których profil nie pokazuje, idą według wskaźników światowych albo pozostają zablokowane – wybór należy do ciebie.
+- **Domyślnie wyłączone, każda wartość do ustawienia:** nowa grupa *Tempo odblokowywania (jak przy graniu)* w ustawieniach z losowym odchyleniem, najkrótszą i najdłuższą przerwą oraz podglądem na żywo (`ach_pace_*` w `config.json`). Lista wykluczeń nadal obowiązuje, zatrzymany przebieg rusza później dalej, a Steam jak zawsze pokazuje prawdziwą datę odblokowania.
+
 ## [3.9.6] – 2026-12-21
 
 ### Dodano – Kolekcje, które same się wypełniają według reguł

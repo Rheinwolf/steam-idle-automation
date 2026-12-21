@@ -58,6 +58,19 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `achievements_max` | 0 | oyun başına en fazla, 0 = hepsi |
 | `achievements_delay_seconds` / `achievements_delay_max_seconds` | 0 / 0 | başarımlar arası duraklama |
 | `achievements_natural` | kapalı | önce yaygın olanlar |
+| `ach_pace_mode` | `manual` | Sıra ve aralar: `manual` = Elle (saniye olarak kendi aran) / `global` = Dünya geneli açılma oranlarına göre / `friend` = Bir arkadaşın herkese açık profili gibi |
+| `ach_pace_basis` | `game` | Süre şu şekilde verilir `game` = oyun başına saat / `achievement` = başarım başına ortalama dakika |
+| `ach_pace_hours` | 10 | Bir oyunun tüm başarımları için saat |
+| `ach_pace_minutes` | 15 | Başarım başına dakika (ortalama) |
+| `ach_pace_even_share` | 25 | Eşit dağıtılan süre payı (%) |
+| `ach_pace_jitter` | 30 | Her aranın rastgele sapması (± %) |
+| `ach_pace_min_gap_seconds` | 20 | En kısa ara (saniye) |
+| `ach_pace_max_gap_minutes` | 180 | En uzun ara (dakika, 0 = sınırsız) |
+| `ach_pace_first_delay_minutes` | 5 | İlk başarımdan önce bekleme (dakika) |
+| `ach_pace_friend` | – | Arkadaş (SteamID64, profil bağlantısı veya özel ad) |
+| `ach_pace_friend_speed` | 1 | Hız (2 = arkadaştan iki kat hızlı) |
+| `ach_pace_missing` | `global` | Arkadaşta olmayan başarımlar: `global` = sonra dünya oranına göre aç / `skip` = kilitli bırak |
+| `ach_pace_fallback` | `global` | Profil bir oyun için bir şey göstermiyorsa: `global` = dünya oranlarını kullan / `skip` = oyuna dokunma |
 | `ach_count_library` | açık | kütüphanedeki tüm başarımları say |
 | `ach_count_steam` | açık | Steam profili gibi say (3.5.2) |
 | `catalog_cache` | kapalı | yalnızca kütüphanen için değil, Steam'deki her uygulama için yanıtları önbelleğe alır (3.6.2) |

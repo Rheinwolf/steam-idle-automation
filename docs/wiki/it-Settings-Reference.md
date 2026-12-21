@@ -58,6 +58,19 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `achievements_max` | 0 | massimo per gioco, 0 = tutti |
 | `achievements_delay_seconds` / `achievements_delay_max_seconds` | 0 / 0 | pausa tra obiettivi |
 | `achievements_natural` | no | i comuni prima |
+| `ach_pace_mode` | `manual` | Ordine e pause: `manual` = Manuale (pausa in secondi) / `global` = Dalle percentuali di sblocco mondiali / `friend` = Come il profilo pubblico di un amico |
+| `ach_pace_basis` | `game` | Tempo indicato come `game` = ore per gioco / `achievement` = minuti medi per achievement |
+| `ach_pace_hours` | 10 | Ore per tutti gli achievement di un gioco |
+| `ach_pace_minutes` | 15 | Minuti per achievement (media) |
+| `ach_pace_even_share` | 25 | Quota di tempo distribuita in modo uniforme (%) |
+| `ach_pace_jitter` | 30 | Variazione casuale di ogni pausa (± %) |
+| `ach_pace_min_gap_seconds` | 20 | Pausa più breve (secondi) |
+| `ach_pace_max_gap_minutes` | 180 | Pausa più lunga (minuti, 0 = senza limite) |
+| `ach_pace_first_delay_minutes` | 5 | Attesa prima del primo achievement (minuti) |
+| `ach_pace_friend` | – | Amico (SteamID64, link del profilo o nome personalizzato) |
+| `ach_pace_friend_speed` | 1 | Velocità (2 = il doppio dell'amico) |
+| `ach_pace_missing` | `global` | Achievement che l'amico non ha: `global` = sbloccare dopo in base alla percentuale mondiale / `skip` = lasciarli bloccati |
+| `ach_pace_fallback` | `global` | Se il profilo non mostra nulla per un gioco: `global` = usare le percentuali mondiali / `skip` = non toccare il gioco |
 | `ach_count_library` | attivo | contare tutti gli obiettivi della libreria |
 | `ach_count_steam` | attivo | contare come il profilo Steam (3.5.2) |
 | `catalog_cache` | disattivato | mette in cache le risposte per ogni app di Steam, non solo la tua libreria (3.6.2) |

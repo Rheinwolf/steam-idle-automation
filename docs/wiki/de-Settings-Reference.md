@@ -58,6 +58,19 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `achievements_max` | 0 | maximal pro Spiel, 0 = alle |
 | `achievements_delay_seconds` / `achievements_delay_max_seconds` | 0 / 0 | Pause zwischen Achievements |
 | `achievements_natural` | aus | häufige zuerst |
+| `ach_pace_mode` | `manual` | Reihenfolge und Pausen: `manual` = Manuell (eigene Pause in Sekunden) / `global` = Aus den weltweiten Freischalt-Quoten / `friend` = Wie im öffentlichen Profil eines Freundes |
+| `ach_pace_basis` | `game` | Zeit angeben als `game` = Stunden pro Spiel / `achievement` = Durchschnittsminuten pro Achievement |
+| `ach_pace_hours` | 10 | Stunden für alle Achievements eines Spiels |
+| `ach_pace_minutes` | 15 | Minuten pro Achievement (Durchschnitt) |
+| `ach_pace_even_share` | 25 | Anteil der Zeit, der gleichmäßig verteilt wird (%) |
+| `ach_pace_jitter` | 30 | Zufällige Abweichung jeder Pause (± %) |
+| `ach_pace_min_gap_seconds` | 20 | Kürzeste Pause (Sekunden) |
+| `ach_pace_max_gap_minutes` | 180 | Längste Pause (Minuten, 0 = ohne Grenze) |
+| `ach_pace_first_delay_minutes` | 5 | Wartezeit vor dem ersten Achievement (Minuten) |
+| `ach_pace_friend` | – | Freund (SteamID64, Profil-Link oder eigener Name) |
+| `ach_pace_friend_speed` | 1 | Tempo (2 = doppelt so schnell wie der Freund) |
+| `ach_pace_missing` | `global` | Achievements, die dem Freund fehlen: `global` = danach nach weltweiter Quote freischalten / `skip` = gesperrt lassen |
+| `ach_pace_fallback` | `global` | Wenn das Profil zu einem Spiel nichts zeigt: `global` = die weltweiten Quoten nehmen / `skip` = das Spiel in Ruhe lassen |
 | `ach_count_library` | an | jedes Achievement der Bibliothek zählen |
 | `ach_count_steam` | an | zählen wie das Steam-Profil (3.5.2) |
 | `catalog_cache` | aus | Antworten für jede App auf Steam cachen, nicht nur für deine Bibliothek (3.6.2) |

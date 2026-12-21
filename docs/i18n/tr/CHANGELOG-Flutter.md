@@ -4,6 +4,12 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [3.9.7] – 2026-12-21
+
+### Düzeltildi
+- **Durdurulan başarım çalışması artık bitmiş sayılmıyor:** yarıda durdurulan oyunlar açık kalır ve sonraki başlatmada devam eder.
+- **Testler:** +6 (`flutter_preview/test/unlock_pacing_test.dart`)
+
 ## [3.9.6] – 2026-12-21
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.

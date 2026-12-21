@@ -19,6 +19,14 @@
 | Naturalna kolejność (`achievements_natural`) | częste najpierw |
 | Kolejność (`achievements_order`) | postęp, najwięcej/najmniej osiągnięć, najwięcej otwartych, nazwa, losowo |
 
+## Tempo odblokowywania jak przy prawdziwej grze (3.9.7)
+
+Dla trybu Osiągnięcia: kolejność i przerwy odpowiadają prawdziwemu przejściu gry zamiast stałej liczby sekund. Każda gra pozostaje cały czas otwarta i zajmuje swoje miejsce. Przeznaczone dla osiągnięć jednoosobowych na własnym koncie; lista wykluczeń (gry wieloosobowe i z anti-cheatem) nadal obowiązuje.
+
+- **Kolejność i przerwy według światowych wskaźników odblokowań:** najpierw częste osiągnięcia, a im rzadsze następne, tym dłuższa przerwa. Ustawiasz godziny na grę albo średnią liczbę minut na osiągnięcie.
+- **Albo jak w publicznym profilu znajomego:** ta sama kolejność i te same przerwy co w jego czasach odblokowań, w razie chęci szybciej. Osiągnięcia, których znajomy nie ma, i gry, których profil nie pokazuje, idą według wskaźników światowych albo pozostają zablokowane – wybór należy do ciebie.
+- **Domyślnie wyłączone, każda wartość do ustawienia:** nowa grupa *Tempo odblokowywania (jak przy graniu)* w ustawieniach z losowym odchyleniem, najkrótszą i najdłuższą przerwą oraz podglądem na żywo (`ach_pace_*` w `config.json`). Lista wykluczeń nadal obowiązuje, zatrzymany przebieg rusza później dalej, a Steam jak zawsze pokazuje prawdziwą datę odblokowania.
+
 ## Listy
 
 Zakładki **Wszystkie / Otwarte / Ukończone / Sprawdzone / Pominięte**. *Sprawdzone* to gry, w których nic nie dało się odblokować (np. osiągnięcia chronione przez serwer).

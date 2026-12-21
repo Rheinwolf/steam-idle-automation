@@ -257,6 +257,7 @@ Het programma spreekt **MCP** (Model Context Protocol), de open standaard die Cl
 | 3.9.4 | Free Packages: fijnfilter op beoordeling, tags en taal, playtests, pauze terwijl je speelt | ✅ |
 | 3.9.5 | Idlen pauzeert terwijl je op een ander apparaat speelt (bijv. Steam Deck) | ✅ |
 | 3.9.6 | Collecties vullen zichzelf met regels (demo's, 100 %, genre, tags, beoordeling …), met voorbeeld en back-up | ✅ |
+| 3.9.7 | Ontgrendeltempo als bij echt spelen: volgorde en pauzes uit wereldwijde percentages of het openbare profiel van een vriend | ✅ |
 
 ## Community
 

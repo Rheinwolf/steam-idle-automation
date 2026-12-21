@@ -257,6 +257,7 @@ El programa habla **MCP** (Model Context Protocol), el estándar abierto que ent
 | 3.9.4 | Free Packages: filtro fino por valoración, etiquetas e idioma, playtests, pausa mientras juegas | ✅ |
 | 3.9.5 | El idle se pausa mientras juegas en otro dispositivo (p. ej. Steam Deck) | ✅ |
 | 3.9.6 | Las colecciones se llenan solas según reglas (demos, 100 %, género, etiquetas, valoración …), con vista previa y copia de seguridad | ✅ |
+| 3.9.7 | Ritmo de desbloqueo como una partida real: orden y pausas según los porcentajes mundiales o el perfil público de un amigo | ✅ |
 
 ## Comunidad
 

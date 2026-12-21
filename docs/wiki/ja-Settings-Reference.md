@@ -58,6 +58,19 @@
 | `achievements_max` | 0 | 1 ゲームあたり最大、0 = すべて |
 | `achievements_delay_seconds` / `achievements_delay_max_seconds` | 0 / 0 | 実績間の休止 |
 | `achievements_natural` | オフ | よくあるものから |
+| `ach_pace_mode` | `manual` | 順番と間隔: `manual` = 手動（秒数を自分で指定） / `global` = 世界の解除率から / `friend` = フレンドの公開プロフィールと同じように |
+| `ach_pace_basis` | `game` | 時間の指定方法 `game` = ゲームごとの時間数 / `achievement` = 実績ごとの平均分数 |
+| `ach_pace_hours` | 10 | 1ゲームの全実績にかける時間 |
+| `ach_pace_minutes` | 15 | 実績1つあたりの分数（平均） |
+| `ach_pace_even_share` | 25 | 均等に配分する時間の割合（%） |
+| `ach_pace_jitter` | 30 | 各間隔のランダムな変動（± %） |
+| `ach_pace_min_gap_seconds` | 20 | 最短の間隔（秒） |
+| `ach_pace_max_gap_minutes` | 180 | 最長の間隔（分、0 = 無制限） |
+| `ach_pace_first_delay_minutes` | 5 | 最初の実績までの待ち時間（分） |
+| `ach_pace_friend` | – | フレンド（SteamID64、プロフィールのリンク、カスタム名） |
+| `ach_pace_friend_speed` | 1 | 速さ（2 = フレンドの2倍） |
+| `ach_pace_missing` | `global` | フレンドが持っていない実績: `global` = その後に世界の解除率順で解除 / `skip` = ロックしたままにする |
+| `ach_pace_fallback` | `global` | プロフィールにそのゲームの情報がない場合: `global` = 世界の解除率を使う / `skip` = そのゲームには触れない |
 | `ach_count_library` | オン | ライブラリの全実績を数える |
 | `ach_count_steam` | オン | Steam プロフィールと同じく数える (3.5.2) |
 | `catalog_cache` | オフ | ライブラリだけでなく Steam の全アプリの結果をキャッシュ (3.6.2) |

@@ -262,6 +262,7 @@ Das Programm spricht **MCP** (Model Context Protocol), den offenen Standard, den
 | 3.9.4 | Free Packages: Feinfilter nach Bewertung, Tags und Sprache, Playtests, Pause beim Spielen | ✅ |
 | 3.9.5 | Idlen pausiert, während du auf einem anderen Gerät spielst (z. B. Steam Deck) | ✅ |
 | 3.9.6 | Sammlungen füllen sich nach Regeln von selbst (Demos, 100 %, Genre, Tags, Bewertung …), mit Vorschau und Backup | ✅ |
+| 3.9.7 | Freischalt-Tempo wie durchgespielt: Reihenfolge und Pausen aus weltweiten Quoten oder dem öffentlichen Profil eines Freundes | ✅ |
 
 ## Community
 

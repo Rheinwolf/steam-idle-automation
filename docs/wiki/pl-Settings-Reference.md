@@ -58,6 +58,19 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `achievements_max` | 0 | maksymalnie na grę, 0 = wszystkie |
 | `achievements_delay_seconds` / `achievements_delay_max_seconds` | 0 / 0 | przerwa między osiągnięciami |
 | `achievements_natural` | wył. | częste najpierw |
+| `ach_pace_mode` | `manual` | Kolejność i przerwy: `manual` = Ręcznie (własna przerwa w sekundach) / `global` = Według światowych wskaźników odblokowania / `friend` = Jak w publicznym profilu znajomego |
+| `ach_pace_basis` | `game` | Czas podawany jako `game` = godziny na grę / `achievement` = średnio minut na osiągnięcie |
+| `ach_pace_hours` | 10 | Godziny na wszystkie osiągnięcia gry |
+| `ach_pace_minutes` | 15 | Minuty na osiągnięcie (średnio) |
+| `ach_pace_even_share` | 25 | Część czasu rozłożona równo (%) |
+| `ach_pace_jitter` | 30 | Losowe odchylenie każdej przerwy (± %) |
+| `ach_pace_min_gap_seconds` | 20 | Najkrótsza przerwa (sekundy) |
+| `ach_pace_max_gap_minutes` | 180 | Najdłuższa przerwa (minuty, 0 = bez limitu) |
+| `ach_pace_first_delay_minutes` | 5 | Czekanie przed pierwszym osiągnięciem (minuty) |
+| `ach_pace_friend` | – | Znajomy (SteamID64, link do profilu lub własna nazwa) |
+| `ach_pace_friend_speed` | 1 | Szybkość (2 = dwa razy szybciej niż znajomy) |
+| `ach_pace_missing` | `global` | Osiągnięcia, których znajomy nie ma: `global` = odblokuj potem według wskaźnika światowego / `skip` = zostaw zablokowane |
+| `ach_pace_fallback` | `global` | Gdy profil nic nie pokazuje dla gry: `global` = użyj wskaźników światowych / `skip` = zostaw grę w spokoju |
 | `ach_count_library` | wł. | liczyć wszystkie osiągnięcia biblioteki |
 | `ach_count_steam` | wł. | liczyć jak profil Steam (3.5.2) |
 | `catalog_cache` | wył. | zapisuje odpowiedzi dla każdej aplikacji na Steam, nie tylko z twojej biblioteki (3.6.2) |

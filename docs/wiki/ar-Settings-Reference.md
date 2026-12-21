@@ -58,6 +58,19 @@
 | `achievements_max` | 0 | الحد الأقصى لكل لعبة، 0 = الكل |
 | `achievements_delay_seconds` / `achievements_delay_max_seconds` | 0 / 0 | التوقف بين الإنجازات |
 | `achievements_natural` | معطّل | الشائعة أولًا |
+| `ach_pace_mode` | `manual` | الترتيب والفواصل: `manual` = يدوي (فاصل بالثواني) / `global` = حسب نسب الفتح العالمية / `friend` = مثل ملف عام لصديق |
+| `ach_pace_basis` | `game` | يُحدَّد الوقت كـ `game` = ساعات لكل لعبة / `achievement` = متوسط الدقائق لكل إنجاز |
+| `ach_pace_hours` | 10 | الساعات لكل إنجازات اللعبة |
+| `ach_pace_minutes` | 15 | الدقائق لكل إنجاز (متوسط) |
+| `ach_pace_even_share` | 25 | نسبة الوقت الموزعة بالتساوي (%) |
+| `ach_pace_jitter` | 30 | تغيّر عشوائي لكل فاصل (± %) |
+| `ach_pace_min_gap_seconds` | 20 | أقصر فاصل (ثوانٍ) |
+| `ach_pace_max_gap_minutes` | 180 | أطول فاصل (دقائق، 0 = بلا حد) |
+| `ach_pace_first_delay_minutes` | 5 | الانتظار قبل أول إنجاز (دقائق) |
+| `ach_pace_friend` | – | الصديق (SteamID64 أو رابط الملف أو الاسم المخصص) |
+| `ach_pace_friend_speed` | 1 | السرعة (2 = ضعف سرعة الصديق) |
+| `ach_pace_missing` | `global` | إنجازات لا يملكها الصديق: `global` = افتحها لاحقًا حسب النسبة العالمية / `skip` = اتركها مقفلة |
+| `ach_pace_fallback` | `global` | عندما لا يعرض الملف شيئًا عن لعبة: `global` = استخدم النسب العالمية / `skip` = اترك اللعبة كما هي |
 | `ach_count_library` | مفعّل | عدّ كل إنجازات المكتبة |
 | `ach_count_steam` | مفعّل | العدّ كما في ملف Steam (3.5.2) |
 | `catalog_cache` | معطّل | تخزين النتائج مؤقتًا لكل تطبيق على Steam، لا لمكتبتك فقط (3.6.2) |

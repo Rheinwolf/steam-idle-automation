@@ -58,6 +58,19 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `achievements_max` | 0 | max par jeu, 0 = tous |
 | `achievements_delay_seconds` / `achievements_delay_max_seconds` | 0 / 0 | pause entre succès |
 | `achievements_natural` | désactivé | les courants d'abord |
+| `ach_pace_mode` | `manual` | Ordre et pauses: `manual` = Manuel (pause en secondes) / `global` = D'après les taux de déblocage mondiaux / `friend` = Comme le profil public d'un ami |
+| `ach_pace_basis` | `game` | Durée définie en `game` = heures par jeu / `achievement` = minutes moyennes par succès |
+| `ach_pace_hours` | 10 | Heures pour tous les succès d'un jeu |
+| `ach_pace_minutes` | 15 | Minutes par succès (moyenne) |
+| `ach_pace_even_share` | 25 | Part du temps répartie également (%) |
+| `ach_pace_jitter` | 30 | Variation aléatoire de chaque pause (± %) |
+| `ach_pace_min_gap_seconds` | 20 | Pause la plus courte (secondes) |
+| `ach_pace_max_gap_minutes` | 180 | Pause la plus longue (minutes, 0 = sans limite) |
+| `ach_pace_first_delay_minutes` | 5 | Attente avant le premier succès (minutes) |
+| `ach_pace_friend` | – | Ami (SteamID64, lien du profil ou nom personnalisé) |
+| `ach_pace_friend_speed` | 1 | Vitesse (2 = deux fois plus vite que l'ami) |
+| `ach_pace_missing` | `global` | Succès que l'ami n'a pas: `global` = débloquer ensuite selon le taux mondial / `skip` = les laisser verrouillés |
+| `ach_pace_fallback` | `global` | Si le profil ne montre rien pour un jeu: `global` = utiliser les taux mondiaux / `skip` = ne pas toucher au jeu |
 | `ach_count_library` | activé | compter tous les succès de la bibliothèque |
 | `ach_count_steam` | activé | compter comme le profil Steam (3.5.2) |
 | `catalog_cache` | désactivé | mettre en cache les réponses pour chaque application Steam, pas seulement votre bibliothèque (3.6.2) |

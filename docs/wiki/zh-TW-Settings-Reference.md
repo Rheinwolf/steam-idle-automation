@@ -58,6 +58,19 @@
 | `achievements_max` | 0 | 每款遊戲最多，0 = 全部 |
 | `achievements_delay_seconds` / `achievements_delay_max_seconds` | 0 / 0 | 成就之間的停頓 |
 | `achievements_natural` | 關 | 常見的優先 |
+| `ach_pace_mode` | `manual` | 順序和間隔: `manual` = 手動（自訂秒數） / `global` = 依全球解鎖率 / `friend` = 參照好友的公開個人檔案 |
+| `ach_pace_basis` | `game` | 時間設定方式 `game` = 每個遊戲的小時數 / `achievement` = 每個成就的平均分鐘數 |
+| `ach_pace_hours` | 10 | 一個遊戲全部成就的小時數 |
+| `ach_pace_minutes` | 15 | 每個成就的分鐘數（平均） |
+| `ach_pace_even_share` | 25 | 平均分配的時間比例（%） |
+| `ach_pace_jitter` | 30 | 每次間隔的隨機浮動（± %） |
+| `ach_pace_min_gap_seconds` | 20 | 最短間隔（秒） |
+| `ach_pace_max_gap_minutes` | 180 | 最長間隔（分鐘，0 = 不限） |
+| `ach_pace_first_delay_minutes` | 5 | 第一個成就之前的等待時間（分鐘） |
+| `ach_pace_friend` | – | 好友（SteamID64、個人檔案連結或自訂名稱） |
+| `ach_pace_friend_speed` | 1 | 速度（2 = 比好友快一倍） |
+| `ach_pace_missing` | `global` | 好友沒有的成就: `global` = 之後依全球解鎖率解鎖 / `skip` = 保持鎖定 |
+| `ach_pace_fallback` | `global` | 個人檔案中沒有某個遊戲的資料時: `global` = 使用全球解鎖率 / `skip` = 不處理該遊戲 |
 | `ach_count_library` | 開 | 統計收藏庫中所有成就 |
 | `ach_count_steam` | 開 | 依 Steam 個人檔案統計 (3.5.2) |
 | `catalog_cache` | 關 | 為 Steam 上的每個應用程式快取結果，而不只你的收藏庫 (3.6.2) |
