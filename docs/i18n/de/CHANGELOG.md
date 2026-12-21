@@ -9,6 +9,12 @@ Steam Idle Automation besteht aus zwei eigenständigen Programmen. Jedes hat sei
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [1.3.2] – 2026-12-21
+
+### Behoben – Die Windows-Downloads von 1.3.1 sind wieder vollständig
+- **Vollständiges Windows-Release:** 1.3.1 kam ohne Windows-Setup und ohne Flutter-App für Windows heraus, weil die Flutter-Tests unter Windows ihre Testordner nicht löschen konnten, solange `steam_cache.db` noch offen war (Windows sperrt geöffnete Dateien). Die Tests schließen die Datenbank jetzt vorher, und jeder Pull Request lässt die Flutter-Tests auch unter Windows laufen, damit so etwas vor einem Release auffällt. An den Programmen selbst ändert sich nichts: 1.3.2 ist 1.3.1 mit allen Downloads.
+- **Die Python-App startet wieder:** Die gepackte Python-App 1.3.1 brach sofort mit „No module named 'sqlite3'“ ab, weil der Build SQLite noch aus der Zeit vor `steam_cache.db` weggelassen hat. SQLite ist wieder dabei, und jeder Build startet das fertige Programm jetzt mit `--self-check` (alle Module plus ein Durchgang durch `steam_cache.db`), bevor etwas veröffentlicht wird.
+
 ## [1.3.1] – 2026-12-21
 
 ### Neu – Alle Caches in einer SQLite-Datei, verwaltet in den Einstellungen

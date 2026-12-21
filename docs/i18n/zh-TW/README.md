@@ -235,6 +235,7 @@ Steam Idle Automation 以 **兩個獨立程式** 提供，你可以分別安裝�
 | 1.2.9 | 各處預設使用 Steam 自己的 steamclient64.dll（遊戲 DLL = 除錯選項） | ✅ |
 | 1.3.0 | 每個部署都顯示自己的版本，不再缺漏 | ✅ |
 | 1.3.1 | 所有快取合併為一個 SQLite 檔案 (steam_cache.db)，設定中的快取管理 | ✅ |
+| 1.3.2 | 1.3.1 的完整 Windows 版本(Flutter 測試也在 Windows 上執行) | ✅ |
 
 ## 社群
 

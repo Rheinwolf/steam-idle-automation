@@ -240,6 +240,7 @@ Das Programm spricht **MCP** (Model Context Protocol), den offenen Standard, den
 | 1.2.9 | Steams eigene steamclient64.dll ist überall Standard (Spiel-DLL = Debug-Option) | ✅ |
 | 1.3.0 | Jedes Deployment nennt seine Version, keine Lücken mehr | ✅ |
 | 1.3.1 | Alle Caches in einer SQLite-Datei (steam_cache.db), Cache-Verwaltung in den Einstellungen | ✅ |
+| 1.3.2 | Vollständiges Windows-Release von 1.3.1 (Flutter-Tests auch unter Windows) | ✅ |
 
 ## Community
 
