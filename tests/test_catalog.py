@@ -253,7 +253,7 @@ class CacheFolderTests(unittest.TestCase):
             cfg.set_cache_dir(str(own))
             moved = cfg.move_cache_files(cfg.CACHE_DIR, [old])
             self.assertEqual(moved, ["steam_cache.db"])
-            self.assertFalse((old / "steam_cache.db").exists())
+            self.assertFalse(cache_store.db_path(old).exists())
             self.assertEqual(cache_store.load(own / "steam_catalog.json"), {"apps": {"10": {"n": "CS"}}})
             cache_store.close_all()
 

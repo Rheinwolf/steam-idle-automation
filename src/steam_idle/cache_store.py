@@ -51,15 +51,39 @@ def _dumps(value: Any) -> str:
     return json.dumps(value, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
 
 
+def _inside(folder: Path, name: str) -> str:
+    """``folder/name`` as a real path, refused when ``name`` would lead out of the folder."""
+    base = os.path.realpath(os.fspath(folder))
+    full = os.path.realpath(os.path.join(base, name))
+    if not full.startswith(base + os.sep):
+        raise ValueError(f"not a cache file name: {name!r}")
+    return full
+
+
+def _folder_of(folder: Path) -> str:
+    """The cache folder itself, reached through a checked file path."""
+    return os.path.dirname(_inside(folder, DB_NAME))
+
+
 def db_path(folder: Path) -> Path:
-    return Path(folder) / DB_NAME
+    return Path(_inside(folder, DB_NAME))
 
 
 def _folder_key(folder: Path) -> str:
+    return os.path.realpath(os.fspath(folder))
+
+
+def _side_files(folder: Path, doc: str) -> list[str]:
+    """``<doc>.json`` and its .bak/.corrupt/.tmp neighbours lying in ``folder``."""
+    out = []
     try:
-        return str(Path(folder).resolve())
+        names = sorted(os.listdir(_folder_of(folder)))
     except OSError:
-        return str(Path(folder).absolute())
+        return out
+    for name in names:
+        if name == f"{doc}.json" or name.startswith(f"{doc}.json."):
+            out.append(_inside(folder, name))
+    return out
 
 
 def set_memory_only(on: bool) -> None:
@@ -91,8 +115,8 @@ def _open(folder: Path, memory: bool) -> sqlite3.Connection:
     if memory:
         conn = sqlite3.connect(":memory:", check_same_thread=False, isolation_level=None)
     else:
-        Path(folder).mkdir(parents=True, exist_ok=True)
-        conn = sqlite3.connect(str(db_path(folder)), timeout=BUSY_TIMEOUT_MS / 1000,
+        os.makedirs(_folder_of(folder), exist_ok=True)
+        conn = sqlite3.connect(_inside(folder, DB_NAME), timeout=BUSY_TIMEOUT_MS / 1000,
                                check_same_thread=False, isolation_level=None)
         conn.execute("PRAGMA journal_mode=WAL")
         conn.execute("PRAGMA synchronous=NORMAL")
@@ -137,7 +161,7 @@ def switch_storage(folder: Path, memory: bool, delete_file: bool = False) -> Non
         if memory and delete_file:
             for suffix in ("", "-wal", "-shm"):
                 try:
-                    os.remove(str(db_path(folder)) + suffix)
+                    os.remove(_inside(folder, DB_NAME + suffix))
                 except OSError:
                     pass
 
@@ -203,8 +227,8 @@ def load(path: Path, default: Any = None) -> Any:
         conn = _connect(folder)
         known = conn.execute("SELECT 1 FROM doc_info WHERE doc=?", (doc,)).fetchone() is not None
         if not known:
-            legacy = folder / f"{doc}.json"
-            if legacy.is_file() and _import_legacy(conn, folder, doc, legacy):
+            legacy = _inside(folder, f"{doc}.json")
+            if os.path.isfile(legacy) and _import_legacy(conn, folder, doc, legacy):
                 known = True
         if not known:
             return default
@@ -216,9 +240,10 @@ def load(path: Path, default: Any = None) -> Any:
             return default
 
 
-def _import_legacy(conn: sqlite3.Connection, folder: Path, doc: str, legacy: Path) -> bool:
+def _import_legacy(conn: sqlite3.Connection, folder: Path, doc: str, legacy: str) -> bool:
     try:
-        raw = json.loads(legacy.read_text(encoding="utf-8"))
+        with open(legacy, encoding="utf-8") as fh:
+            raw = json.load(fh)
     except (OSError, ValueError):
         return False
     if not isinstance(raw, dict):
@@ -226,9 +251,9 @@ def _import_legacy(conn: sqlite3.Connection, folder: Path, doc: str, legacy: Pat
     _write(conn, folder, doc, raw)
     if _memory_only:
         return True   # RAM only: never touch the files on disk
-    for extra in [legacy] + sorted(folder.glob(f"{doc}.json.*")):   # .bak, .corrupt, stray .tmp
+    for extra in _side_files(folder, doc):   # the file itself, .bak, .corrupt, stray .tmp
         try:
-            extra.unlink()
+            os.remove(extra)
         except OSError:
             pass
     return True
@@ -280,10 +305,9 @@ def delete(path: Path) -> bool:
         removed = bool(cur.rowcount or info.rowcount)
         _rows.pop((_folder_key(folder), doc), None)
     if not _memory_only:
-        legacy = folder / f"{doc}.json"
-        for extra in [legacy] + sorted(folder.glob(f"{doc}.json.*")):
+        for extra in _side_files(folder, doc):
             try:
-                extra.unlink()
+                os.remove(extra)
                 removed = True
             except OSError:
                 pass
@@ -347,7 +371,7 @@ def file_size(folder: Path) -> int:
     total = 0
     for suffix in ("", "-wal", "-shm"):
         try:
-            total += os.path.getsize(str(db_path(folder)) + suffix)
+            total += os.path.getsize(_inside(folder, DB_NAME + suffix))
         except OSError:
             pass
     return total
@@ -355,7 +379,14 @@ def file_size(folder: Path) -> int:
 
 def legacy_json_files(folder: Path, names: Iterable[str]) -> list[str]:
     """Old JSON caches still lying in ``folder`` (taken over at their first use)."""
-    return [n for n in names if (Path(folder) / n).is_file()]
+    out = []
+    for n in names:
+        try:
+            if os.path.isfile(_inside(folder, n)):
+                out.append(n)
+        except ValueError:
+            pass
+    return out
 
 
 def get_meta(folder: Path, key: str, default: str = "") -> str:

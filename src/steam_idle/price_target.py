@@ -204,8 +204,7 @@ def save_cache(path: Path, cache: Mapping[int, StorePrice]) -> None:
     for appid, p in sorted(cache.items()):
         apps[str(appid)] = {"final": p.final, "regular": p.regular, "free": p.free,
                             "lowest": p.lowest, "currency": p.currency, "t": round(p.fetched, 1)}
-    path.parent.mkdir(parents=True, exist_ok=True)
-    cache_store.save(path, {"version": 1, "apps": apps})   # v3.7.4: steam_cache.db
+    cache_store.save(path, {"version": 1, "apps": apps})   # v3.7.4: steam_cache.db (creates the folder)
 
 
 def load_own(path: Path) -> dict[int, float]:
