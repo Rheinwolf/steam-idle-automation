@@ -1,20 +1,15 @@
-name: Qt preview (PySide6)
+name: Qt window
 
-# Builds the portable preview of the new Python interface (PySide6 + QFluentWidgets,
-# Qt Widgets only) for every pull request that touches it, runs its tests on real
-# Windows and checks that no Direct3D/OpenGL/Vulkan rendering library gets loaded
-# (that is what MSI Afterburner / RivaTuner hook). Not part of the release yet;
-# the EXE is uploaded as the artifact "qt-preview-windows-x64" (kept 7 days).
+# Runs every test of the Qt window (PySide6 + QFluentWidgets, Qt Widgets only) on real Windows
+# and Linux, builds the portable .exe and checks that no Direct3D/OpenGL/Vulkan rendering library
+# gets loaded (that is what MSI Afterburner / RivaTuner hook).
+# The .exe is uploaded as the artifact "qt-preview-windows-x64" (kept 7 days).
 on:
   pull_request:
     paths:
-      - "src/steam_idle/qt_ui/**"
-      - "src/steam_idle/i18n_qt.py"
-      - "src/steam_idle/entry.py"
-      - "src/steam_idle/config.py"
+      - "src/steam_idle/**"
       - "packaging/build.py"
-      - "packaging/qt_preview_entry.py"
-      - "tests/test_qt_ui.py"
+      - "tests/test_qt_*.py"
       - "requirements-qt.txt"
       - ".github/workflows/qt-preview.yml"
   workflow_dispatch:
@@ -58,15 +53,42 @@ jobs:
       - name: Qt tests on real Windows (incl. no GPU rendering DLL)
         shell: bash
         env:
-          PYTHONPATH: src
-        run: python -m unittest tests.test_qt_ui -v
+          PYTHONPATH: src:tests
+        run: python -m unittest discover -s tests -p "test_qt_*.py" -v
 
-      - name: Build the portable Qt preview + smoke test (window opens, no GPU DLL)
-        run: python packaging/build.py --qt-preview --smoke-test
+      - name: Build the portable .exe + smoke test (window opens, no GPU DLL)
+        run: python packaging/build.py --portable --smoke-test
 
       - uses: actions/upload-artifact@v4
         with:
           name: qt-preview-windows-x64
-          path: dist/*-Python-Qt-Preview-Portable.exe
+          path: dist/*-Portable.exe
           if-no-files-found: error
           retention-days: 7
+
+  linux-x64:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out (SHA-256 repository)
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth 1 origin "$GITHUB_REF"
+          git checkout -q FETCH_HEAD
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install PySide6 and what Qt needs from the system
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q xvfb libxcb-cursor0 libegl1 libxkbcommon-x11-0 libxcb-icccm4 libxcb-keysyms1 libxcb-shape0 libxcb-xinerama0
+          python -m pip install -r requirements-qt.txt
+
+      - name: Qt tests
+        env:
+          PYTHONPATH: src:tests
+        run: xvfb-run -a python -m unittest discover -s tests -p "test_qt_*.py" -v

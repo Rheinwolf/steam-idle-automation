@@ -1,4 +1,4 @@
-"""Start the Qt preview window: ``python -m steam_idle.qt_ui`` or ``SteamIdleAutomation.exe --qt-preview``."""
+"""Start the Qt window: ``python -m steam_idle.qt_ui`` or ``SteamIdleAutomation.exe`` (see window_choice.py)."""
 from __future__ import annotations
 
 import os
@@ -34,7 +34,7 @@ def main(argv: list[str] | None = None) -> int:
 
     QApplication.setHighDpiScaleFactorRoundingPolicy(Qt.HighDpiScaleFactorRoundingPolicy.PassThrough)
     app = QApplication.instance() or QApplication(sys.argv if argv is None else argv)
-    app.setApplicationName("Steam Idle Automation (Qt preview)")
+    app.setApplicationName("Steam Idle Automation")
     if tr.language == "ar":
         app.setLayoutDirection(Qt.LayoutDirection.RightToLeft)   # Qt can do RTL, Tk could not
     icon = _find_icon()

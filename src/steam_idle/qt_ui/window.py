@@ -3,7 +3,6 @@ from __future__ import annotations
 
 import contextlib
 import io
-import subprocess
 import sys
 from typing import Optional
 
@@ -18,7 +17,7 @@ with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an adve
                                 StrongBodyLabel, SwitchButton, Theme, TitleLabel, isDarkTheme, setTheme,
                                 setThemeColor, themeColor)
 
-from .. import __version__, autostart, control
+from .. import __version__, autostart, control, window_choice
 from ..config import Settings, save_settings
 from ..library import Game
 from . import achievements_dialog, designs, scrolling
@@ -290,7 +289,7 @@ class MainWindow(FluentWindow):
         super().__init__()
         self.settings = settings
         self.t = tr
-        self.setWindowTitle(f"{tr('title')} v{__version__} – Qt {tr('qt_preview_tag')}")
+        self.setWindowTitle(f"{tr('title')} v{__version__}")
         self.resize(1180, 780)
         self.setMinimumSize(900, 600)
         self._save_timer = QTimer(self, singleShot=True, interval=500)
@@ -359,7 +358,7 @@ class MainWindow(FluentWindow):
         live = self.live
         updated, baton = update_tools.after_update(argv, self.settings)
         self.background.restore_window()
-        if updated:
+        if updated and not (baton and baton.version_from == __version__):   # the same version: only another window
             old = (baton.version_from if baton else "") or "?"
             live.post(lambda: live.engine.log(self.t("update_done_log", version=__version__, old=old)))
         if baton is not None:
@@ -509,20 +508,13 @@ class MainWindow(FluentWindow):
             self._save()
 
     def open_classic(self) -> None:
-        """Start the classic Tk window (same program, without --qt-preview)."""
-        import os
-        from pathlib import Path
-        env = dict(os.environ)
-        if getattr(sys, "frozen", False):
-            cmd = [sys.executable, "--classic"]
-        else:
-            src = str(Path(__file__).resolve().parents[2])
-            env["PYTHONPATH"] = src + os.pathsep + env.get("PYTHONPATH", "")
-            cmd = [sys.executable, "-c", "from steam_idle.app import main; main()"]
-        try:
-            subprocess.Popen(cmd, close_fds=True, env=env)
-        except OSError as exc:
-            InfoBar.error(self.t("qt_btn_open_classic"), str(exc), duration=6000, parent=self)
+        """Restart with the classic (Tk) window; it takes over the running games like a new version does."""
+        why = window_choice.problem(window_choice.CLASSIC)
+        if why:
+            tell(self, why, error=True, title=self.t("qt_btn_open_classic"))
+        elif ask(self, self.t("qt_switch_ask"), self.t("qt_btn_open_classic")):
+            self.set_option("ui_window", window_choice.CLASSIC)
+            self.updates.restart(window_choice.restart_command())
 
     def closeEvent(self, e) -> None:  # noqa: N802
         app = QApplication.instance()

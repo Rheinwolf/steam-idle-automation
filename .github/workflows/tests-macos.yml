@@ -74,7 +74,7 @@ jobs:
         run: |
           brew install python@3.12 python-tk@3.12
           "$(brew --prefix python@3.12)/libexec/bin/python3" -m venv .venv
-          .venv/bin/python -m pip install --upgrade pip pyinstaller cryptography
+          .venv/bin/python -m pip install --upgrade pip pyinstaller cryptography -r requirements-qt.txt
 
       - name: Build + smoke-test the portable files
         run: |
