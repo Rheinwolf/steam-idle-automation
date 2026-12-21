@@ -9,6 +9,13 @@ Steam Idle Automation consists of two separate programs. Each one has its own ch
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.9.7] – 2026-12-21
+
+### Added – Unlock pace like a playthrough
+- **Order and pauses from the worldwide unlock rates:** common achievements first, and the rarer the next one is, the longer the pause. You set the hours per game or the average minutes per achievement.
+- **Or like a friend's public profile:** the same order and pauses as in the friend's unlock times, faster if you like. Achievements the friend does not have and games the profile does not show follow the worldwide rates or stay locked – your choice.
+- **Off by default, every value adjustable:** new settings group *Unlock pace (like a playthrough)* with random variation, shortest and longest pause and a live preview (`ach_pace_*` in `config.json`). The exclusion list still applies, a stopped run continues later, and Steam shows the real unlock date as always.
+
 ## [3.9.3] – 2026-12-21
 
 ### Fixed – Update window and one-click update

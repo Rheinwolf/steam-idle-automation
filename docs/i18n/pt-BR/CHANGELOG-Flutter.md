@@ -4,6 +4,12 @@
 
 Os dois programas compartilham um mesmo número de versão e saem no mesmo release. Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [3.9.7] – 2026-12-21
+
+### Corrigido
+- **Uma execução de conquistas parada não conta mais como concluída:** jogos parados no meio continuam abertos e seguem no próximo início.
+- **Testes:** +6 (`flutter_preview/test/unlock_pacing_test.dart`)
+
 ## [3.9.3] – 2026-12-21
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).

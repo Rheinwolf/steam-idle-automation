@@ -19,6 +19,14 @@
 | Ordem natural (`achievements_natural`) | comuns primeiro |
 | Ordem (`achievements_order`) | progresso, mais/menos conquistas, mais abertas, nome, aleatória |
 
+## Ritmo de desbloqueio como uma jogatina real (3.9.7)
+
+Para o modo Conquistas: a ordem e as pausas seguem uma jogatina real em vez de um número fixo de segundos. Cada jogo fica aberto o tempo todo e ocupa sua vaga. Feito para conquistas de um jogador na sua própria conta; a lista de exclusão (jogos multijogador e com anti-cheat) continua valendo.
+
+- **Ordem e pausas pelas taxas mundiais de desbloqueio:** primeiro as conquistas comuns, e quanto mais rara a próxima, maior a pausa. Você define as horas por jogo ou a média de minutos por conquista.
+- **Ou como o perfil público de um amigo:** a mesma ordem e as mesmas pausas das datas de desbloqueio dele, mais rápido se quiser. Conquistas que o amigo não tem e jogos que o perfil não mostra seguem as taxas mundiais ou continuam bloqueados – você escolhe.
+- **Desligado por padrão, cada valor ajustável:** novo grupo *Ritmo de desbloqueio (como uma jogatina)* nas configurações com variação aleatória, menor e maior pausa e prévia ao vivo (`ach_pace_*` em `config.json`). A lista de exclusão continua valendo, uma execução parada continua depois e a Steam mostra como sempre a data real de desbloqueio.
+
 ## Listas
 
 Abas **Todas / Abertas / Concluídas / Verificadas / Puladas**. *Verificadas* são jogos em que nada pôde ser desbloqueado (ex.: conquistas protegidas pelo servidor).
