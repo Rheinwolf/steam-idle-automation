@@ -7,6 +7,7 @@ another device, schedule, Steam gone – and the clean shutdown apply to it with
 
 from __future__ import annotations
 
+import random
 import shutil
 import tempfile
 import threading
@@ -50,8 +51,9 @@ class CardRun:
     """A :class:`card_farming.CardFarmer` that behaves like a run of the scheduler."""
     jobs = (None,)      # never empty: ExtrasMixin takes the finished run away, not the engine
 
-    def __init__(self, farmer: cf.CardFarmer, stop_dir: Path, wanted: int) -> None:
+    def __init__(self, farmer: cf.CardFarmer, stop_dir: Path, wanted: int, warmup: int = 1) -> None:
         self.farmer, self._stop_dir, self.wanted = farmer, stop_dir, max(1, wanted)
+        self.warmup = max(1, warmup)
         self.playtime_seed = 0
         self.unlocked = 0
         self._ended = threading.Event()
@@ -83,6 +85,7 @@ class CardRun:
 
     def set_schedule_cap(self, cap: int) -> None:
         self.farmer.max_parallel = max(1, min(cap or self.wanted, self.wanted))
+        self.farmer.warmup_parallel = max(1, min(cap or self.warmup, self.warmup))
 
     def enqueue_games(self, *_args: Any, **_kw: Any) -> int:
         return 0     # the badges page decides which games run
@@ -128,11 +131,14 @@ class ExtrasMixin:
 
     def _extras_options(self, keys: Iterable[str]) -> None:
         run = self.runners.get(CARDS)
-        if run is not None and {"cards_parallel", "cards_check_minutes", "excluded"} & set(keys):
-            run.wanted = self.settings.cards_parallel
+        if run is not None and {"cards_parallel", "cards_check_minutes", "cards_order", "cards_warmup_hours", "cards_warmup_parallel",
+                                 "excluded"} & set(keys):
+            run.wanted, run.warmup = self.settings.cards_parallel, self.settings.cards_warmup_parallel
             run.set_schedule_cap(0)
             run.farmer.check_seconds = cf.normalize_check_minutes(self.settings.cards_check_minutes) * 60
             run.farmer.excluded = set(self.settings.excluded)
+            run.farmer.order = self.settings.cards_order
+            run.farmer.warmup_hours = self.settings.cards_warmup_hours
 
     # -- trading cards ---------------------------------------------------------------------------
     def _card_login(self) -> tuple[Optional[cf.CommunitySession], Optional[int]]:
@@ -145,7 +151,8 @@ class ExtrasMixin:
         run = self.runners.get(CARDS)
         farmer = run.farmer if run is not None else None
         games = tuple(farmer.todo) if farmer is not None and farmer.rounds else self._card_games
-        return CardStatus(tuple(cf.with_drops(games, self.settings.excluded)),
+        return CardStatus(tuple(cf.with_drops(games, self.settings.excluded, self.settings.cards_order,
+                                              farmer.seed if farmer is not None else 0)),
                           frozenset(farmer.running_appids()) if farmer is not None else frozenset(),
                           farmer is not None, farmer is not None and farmer.stopping,
                           farmer is not None and farmer.paused, self._card_loading, self._card_error)
@@ -225,8 +232,10 @@ class ExtrasMixin:
 
         farmer = cf.CardFarmer(lambda: cf.fetch_card_games(session, steamid), start,
                                lambda game: self.slot_pool.release(game.appid), on_event,
-                               max_parallel=s.cards_parallel, check_minutes=s.cards_check_minutes, excluded=s.excluded)
-        run = CardRun(farmer, stop_dir, s.cards_parallel)
+                               max_parallel=s.cards_parallel, check_minutes=s.cards_check_minutes, excluded=s.excluded,
+                               order=s.cards_order, warmup_hours=s.cards_warmup_hours,
+                               warmup_parallel=s.cards_warmup_parallel, seed=random.randrange(1, 1 << 31))
+        run = CardRun(farmer, stop_dir, s.cards_parallel, s.cards_warmup_parallel)
         self.runners[CARDS] = run
         self._apply_pauses()          # started outside a schedule window: begins paused
         run.start()

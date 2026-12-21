@@ -1,0 +1,382 @@
+"""The Market window without a window (v4.0.4): what is loaded, what runs, what may be sent.
+
+Both Python windows (Qt and the classic one) show a :class:`MarketDesk`. Slow work runs on one
+background thread at a time and can be stopped; ``changed`` is called from that thread after every
+step. Selling, turning into gems, crafting and taking listings back need ``confirmed=True``, which
+the windows only pass after the person has said yes to the exact list.
+"""
+
+from __future__ import annotations
+
+import threading
+import time
+from pathlib import Path
+from typing import Any, Callable, Iterable, Optional
+
+from . import market as mk
+from .debug_log import dlog_info, dlog_warn
+
+SELL_PRICE_HOURS = 1.0      # before a sale older prices are asked for again
+
+
+class NotAllowed(Exception):
+    """Something would be sent although it is switched off or was not confirmed."""
+
+
+class Stopped(Exception):
+    pass
+
+
+class MarketDesk:
+    def __init__(self, options: Callable[[], Any], client: mk.MarketClient, t: Callable[..., str], *,
+                 prices: Path, log: Path, changed: Callable[[], None] = lambda: None,
+                 allowed: Callable[[], bool] = lambda: True, sleep: Optional[Callable[[float], None]] = None) -> None:
+        self._options, self.client, self.t, self.changed, self.allowed = options, client, t, changed, allowed
+        self.book, self.log = mk.PriceBook(prices), mk.SalesLog(log)
+        self.items: list[mk.Item] = []
+        self.badges: list[mk.Badge] = []
+        self.listings: list[mk.Listing] = []
+        self.sets: dict[str, list[mk.SetCard]] = {}
+        self.gems: dict[tuple[int, int, int], int] = {}
+        self.wallet = mk.Wallet()
+        self.ready: Optional[mk.Plan] = None        # made by prepare(), waits for the preview
+        self.status = ""
+        self.problem = False
+        self.busy = ""              # name of the running work
+        self.done, self.total = 0, 0
+        self._stop = threading.Event()
+        self._start = threading.Lock()
+        self._sleep = sleep or self._stop.wait
+        self._thread: Optional[threading.Thread] = None
+
+    # -- helpers ---------------------------------------------------------------------------------
+    @property
+    def options(self) -> dict[str, Any]:
+        return mk.options_from(self._options())
+
+    @property
+    def currency(self) -> int:
+        return self.wallet.currency if self.wallet.known else self.options["market_currency"]
+
+    def money(self, cents: Optional[int]) -> str:
+        return "–" if cents is None else mk.money_text(cents, self.currency, self.t("mk_comma") == ",")
+
+    def _say(self, text: str, problem: bool = False) -> None:
+        self.status, self.problem = text, problem
+        self.changed()
+
+    def pause(self, seconds: float) -> None:
+        self._sleep(seconds)
+        if self._stop.is_set():
+            raise Stopped
+
+    def error_text(self, exc: Exception) -> str:
+        if isinstance(exc, mk.MarketError):
+            text = self.t("mk_err_" + exc.code)
+            return f"{text} ({exc.detail})" if exc.detail else text
+        return str(exc) or exc.__class__.__name__
+
+    def run(self, name: str, work: Callable[[], Optional[str]]) -> bool:
+        """Start ``work`` on the background thread; its answer becomes the status line."""
+        with self._start:
+            if self.busy:
+                return False
+            self.busy, self.done, self.total = name, 0, 0
+            self._stop.clear()
+
+        def body() -> None:
+            text, problem = "", False
+            try:
+                text = work() or ""
+            except Stopped:
+                text = self.t("mk_stopped")
+            except Exception as exc:  # noqa: BLE001 - shown in the window
+                dlog_warn("market", f"{name}: {exc.__class__.__name__}: {exc}")
+                text, problem = self.error_text(exc), True
+            self.busy = ""
+            self._say(text, problem)
+
+        self._thread = threading.Thread(target=body, name="market", daemon=True)
+        self._thread.start()
+        self.changed()
+        return True
+
+    def stop(self) -> None:
+        self._stop.set()
+
+    def join(self, seconds: float = 30.0) -> None:
+        if self._thread is not None:
+            self._thread.join(seconds)
+
+    def _patient(self, ask: Callable[[], Any], tries: int = 3) -> Any:
+        """``ask`` again after a long wait when Steam says "too many requests"."""
+        for attempt in range(tries):
+            try:
+                return ask()
+            except mk.MarketError as exc:
+                if exc.code != "limit" or attempt == tries - 1:
+                    raise
+            minutes = self.options["market_backoff_minutes"] * (attempt + 1)
+            self._say(self.t("mk_waiting", minutes=minutes))
+            self.pause(minutes * 60)
+
+    # -- reading ---------------------------------------------------------------------------------
+    def load(self) -> bool:
+        def work() -> str:
+            self._say(self.t("mk_loading"))
+            self.wallet = self._patient(self.client.wallet)
+            self.items = self._patient(lambda: self.client.inventory(pause=lambda: self.pause(2)))
+            return self.summary()
+        return self.run("load", work)
+
+    def summary(self) -> str:
+        value = sum((self.net_of(i) or 0) * i.count for i in self.items if i.marketable)
+        text = self.t("mk_summary", lines=len(self.items), pieces=sum(i.count for i in self.items),
+                      value=self.money(value))
+        return text if self.wallet.known else text + " " + self.t("mk_no_wallet")
+
+    def price_of(self, item: mk.Item) -> Optional[mk.Price]:
+        return self.book.get(item.hash_name, self.currency, self.options["market_price_hours"])
+
+    def net_of(self, item: mk.Item) -> Optional[int]:
+        """What one piece brings by the chosen rule, after the fees."""
+        price = mk.asking_price(self.price_of(item), self.options)
+        return mk.seller_gets(price, self.wallet, item.game_fee) if price else None
+
+    def gems_of(self, item: mk.Item) -> Optional[int]:
+        return self.gems.get(item.gem_type) if item.gem_type[0] else None
+
+    def gem_money(self, gems: Optional[int]) -> Optional[int]:
+        """What that many gems bring when a full sack is sold."""
+        sack = self.book.get(mk.SACK_OF_GEMS, self.currency, self.options["market_price_hours"])
+        price = mk.asking_price(sack, self.options)
+        return None if gems is None or not price else gems * mk.seller_gets(price, self.wallet) // mk.GEMS_PER_SACK
+
+    def better(self, item: mk.Item) -> str:
+        """"sell", "gems" or "" when one of the two is not known."""
+        net, gems = self.net_of(item) if item.marketable else 0, self.gem_money(self.gems_of(item))
+        return "" if net is None or gems is None else "gems" if gems > net else "sell"
+
+    def _ask_prices(self, names: Iterable[str], hours: Optional[float] = None) -> int:
+        currency, hours = self.currency, hours or self.options["market_price_hours"]
+        wanted = [n for n in dict.fromkeys(names) if self.book.get(n, currency, hours) is None]
+        self.done, self.total = 0, len(wanted)
+        try:
+            for number, name in enumerate(wanted):
+                if number:
+                    self.pause(self.options["market_price_pause"])
+                self.book.put(name, currency, self._patient(lambda n=name: self.client.price(n, currency)))
+                self.done = number + 1
+                self._say(self.t("mk_pricing", n=self.done, total=self.total))
+        finally:
+            if self.done:
+                self.book.save()
+        return len(wanted)
+
+    def load_prices(self, items: Iterable[mk.Item]) -> bool:
+        names = [i.hash_name for i in items if i.marketable]
+
+        def work() -> str:
+            self._ask_prices(names)
+            return self.summary()
+        return self.run("prices", work)
+
+    def load_gems(self, items: Iterable[mk.Item]) -> bool:
+        kinds = {i.gem_type: i for i in items if i.gem_type[0]}
+
+        def work() -> str:
+            self._ask_prices([mk.SACK_OF_GEMS])
+            wanted = [k for k in kinds if k not in self.gems]
+            self.done, self.total = 0, len(wanted)
+            for number, kind in enumerate(wanted):
+                if number:
+                    self.pause(1.5)
+                self.gems[kind] = self._patient(lambda k=kind: self.client.gem_value(kinds[k]))
+                self.done = number + 1
+                self._say(self.t("mk_gemming", n=self.done, total=self.total))
+            return self.summary()
+        return self.run("gems", work)
+
+    def load_badges(self) -> bool:
+        def work() -> str:
+            self._say(self.t("mk_loading"))
+            self.badges = self._patient(lambda: self.client.badges(pause=lambda: self.pause(1.5)))
+            return self.badge_summary()
+        return self.run("badges", work)
+
+    def badge_summary(self) -> str:
+        return self.t("mk_badge_summary", n=len(self.badges), ready=sum(b.ready for b in self.badges),
+                      almost=sum(b.missing == 1 for b in self.badges))
+
+    def load_set(self, badge: mk.Badge) -> bool:
+        """Which cards are missing and what they cost now."""
+        def work() -> str:
+            self._say(self.t("mk_loading"))
+            cards = self._patient(lambda: self.client.card_set(badge))
+            self.sets[badge.key] = cards
+            missing = [c for c in cards if not c.owned]
+            first = [mk.card_hash_names(badge.appid, c.name, badge.foil)[0] for c in missing]
+            self._ask_prices(first)
+            unknown = [c for c in missing if self.card_price(badge, c) is None]
+            if unknown:
+                self._ask_prices([mk.card_hash_names(badge.appid, c.name, badge.foil)[1] for c in unknown])
+            return self.set_summary(badge)
+        return self.run("set", work)
+
+    def card_offer(self, badge: mk.Badge, card: mk.SetCard) -> tuple[str, Optional[int]]:
+        """Market name and cheapest offer of one card of the set."""
+        names = mk.card_hash_names(badge.appid, card.name, badge.foil)
+        for name in names:
+            price = self.book.get(name, self.currency, self.options["market_price_hours"])
+            if price is not None and price.known:
+                return name, price.lowest if price.lowest is not None else price.median
+        return names[0], None
+
+    def card_price(self, badge: mk.Badge, card: mk.SetCard) -> Optional[int]:
+        return self.card_offer(badge, card)[1]
+
+    def set_summary(self, badge: mk.Badge) -> str:
+        missing = [c for c in self.sets.get(badge.key, []) if not c.owned]
+        costs = [self.card_price(badge, c) for c in missing]
+        return self.t("mk_set_summary", name=badge.name, missing=len(missing),
+                      cost=self.money(sum(c for c in costs if c is not None)), unknown=sum(c is None for c in costs))
+
+    def load_listings(self) -> bool:
+        def work() -> str:
+            self._say(self.t("mk_loading"))
+            return self._read_listings()
+        return self.run("listings", work)
+
+    def _read_listings(self) -> str:
+        self.listings = self._patient(lambda: self.client.listings(pause=lambda: self.pause(1.5)))
+        return self.t("mk_listing_summary", n=len(self.listings), waiting=sum(x.waiting for x in self.listings),
+                      value=self.money(sum(x.net for x in self.listings)))
+
+    # -- sending ---------------------------------------------------------------------------------
+    def plan(self, items: Iterable[mk.Item]) -> mk.Plan:
+        sold, value = self.log.today(self.client.steamid)
+        prices = {i.hash_name: p for i in (chosen := list(items)) if (p := self.price_of(i)) is not None}
+        return mk.make_plan(chosen, prices, self.wallet, self.options, sold, value)
+
+    def prepare(self, items: Iterable[mk.Item]) -> bool:
+        """Fresh prices for the chosen items, then :attr:`ready` holds the plan to show."""
+        chosen = list(items)
+
+        def work() -> str:
+            self._ask_prices([i.hash_name for i in chosen if i.marketable], hours=SELL_PRICE_HOURS)
+            self.ready = self.plan(chosen)
+            return self.summary()
+        return self.run("prepare", work)
+
+    def take_plan(self) -> Optional[mk.Plan]:
+        plan, self.ready = self.ready, None
+        return plan
+
+    def suggested(self) -> list[mk.Item]:
+        return mk.suggested(self.items, self.options)
+
+    def _permit(self, key: str, confirmed: bool) -> None:
+        if confirmed is not True or key and not self.options[key]:
+            raise NotAllowed(key or "confirmation")
+        if not self.allowed():
+            raise NotAllowed("busy")
+
+    def sell(self, plan: mk.Plan, confirmed: bool = False) -> bool:
+        """List exactly what ``plan`` says, piece by piece."""
+        self._permit("market_sell_enabled", confirmed)
+        if not self.wallet.known or plan.currency != self.wallet.currency:
+            raise NotAllowed("wallet")
+        queue = [(line, asset) for line in plan.lines for asset in line.assets]
+
+        def work() -> str:
+            self.total, listed, confirm, refused = len(queue), 0, 0, ""
+            for number, (line, asset) in enumerate(queue):
+                if number:
+                    try:
+                        self.pause(self.options["market_sell_pause"])
+                    except Stopped:
+                        break
+                try:
+                    answer = self._patient(lambda: self.client.sell(asset, line.net))
+                except Stopped:
+                    break
+                except mk.MarketError as exc:
+                    dlog_warn("market", f"sell {line.item.hash_name}: {exc.code} {exc.detail}")
+                    if exc.code != "refused":     # lost answer, login or limit: never send it twice
+                        return self.t("mk_sell_broke", n=listed, total=len(queue), name=line.item.name,
+                                      error=self.error_text(exc))
+                    refused = self.error_text(exc)
+                    if number - listed >= 2:      # three refusals: something is wrong in general
+                        break
+                    continue
+                listed += 1
+                confirm += bool(answer.confirm)
+                self.log.add(self.client.steamid, line, plan.currency)
+                dlog_info("market", f"listed {line.item.hash_name} for {line.price} (net {line.net})")
+                self._gone(line.item, asset)
+                self.done = number + 1
+                self._say(self.t("mk_selling", n=listed, total=len(queue), name=line.item.name))
+            text = self.t("mk_sold", n=listed, total=len(queue))
+            if confirm:
+                text += " " + self.t("mk_confirm_app", n=confirm)
+            return f"{text} {refused}".strip()
+        return self.run("sell", work)
+
+    def _gone(self, item: mk.Item, asset: str) -> None:
+        """Take one piece out of the shown inventory."""
+        for i, other in enumerate(self.items):
+            if other.key == item.key and asset in other.assets:
+                rest = tuple(a for a in other.assets if a != asset)
+                self.items[i:i + 1] = [mk.replace(other, assets=rest, count=other.count - 1)] if rest else []
+                return
+
+    def cancel(self, listings: Iterable[mk.Listing], confirmed: bool = False) -> bool:
+        self._permit("", confirmed)
+        queue = list(listings)
+
+        def work() -> str:
+            self.total = len(queue)
+            for number, listing in enumerate(queue):
+                if number:
+                    self.pause(1.5)
+                self._patient(lambda x=listing: self.client.cancel(x.listing_id))
+                self.done = number + 1
+                self._say(self.t("mk_cancelling", n=self.done, total=self.total))
+            return self._read_listings()
+        return self.run("cancel", work)
+
+    def gem_plan(self, items: Iterable[mk.Item]) -> list[tuple[mk.Item, tuple[str, ...], int]]:
+        """Item, pieces and gems per piece – with the same protection as a sale."""
+        opts, out = self.options, []
+        for item in items:
+            gems, spare = self.gems_of(item), min(item.count, len(item.assets)) - opts["market_keep_copies"]
+            if gems and spare > 0 and not item.stacked and item.game_appid not in mk.app_ids(opts["market_exclude"]) \
+                    and not (item.is_foil and opts["market_keep_foil"]):
+                out.append((item, item.assets[:spare], gems))
+        return out
+
+    def to_gems(self, plan: list[tuple[mk.Item, tuple[str, ...], int]], confirmed: bool = False) -> bool:
+        self._permit("market_destroy_enabled", confirmed)
+        queue = [(item, asset, gems) for item, assets, gems in plan for asset in assets]
+
+        def work() -> str:
+            self.total, got = len(queue), 0
+            for number, (item, asset, gems) in enumerate(queue):
+                if number:
+                    self.pause(2)
+                got += self._patient(lambda: self.client.to_gems(item, asset, gems))
+                self._gone(item, asset)
+                self.done = number + 1
+                self._say(self.t("mk_grinding", n=self.done, total=self.total))
+            return self.t("mk_ground", n=self.done, gems=got)
+        return self.run("grind", work)
+
+    def craft(self, badge: mk.Badge, confirmed: bool = False) -> bool:
+        self._permit("market_destroy_enabled", confirmed)
+
+        def work() -> str:
+            self._patient(lambda: self.client.craft(badge))
+            self.sets.pop(badge.key, None)
+            self.badges = self._patient(lambda: self.client.badges(pause=lambda: self.pause(1.5)))
+            return self.t("mk_crafted", name=badge.name)
+        return self.run("craft", work)

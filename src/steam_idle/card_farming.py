@@ -100,12 +100,42 @@ def looks_logged_out(page: str, final_url: str = "") -> bool:
     return "/login" in (final_url or "") or bool(_LOGIN_RE.search(page or ""))
 
 
-def with_drops(games: Iterable[CardGame], excluded: Iterable[int] = ()) -> list[CardGame]:
-    """Games with drops left, fewest drops first so badges finish early."""
+# v4.0.4: which game is farmed first
+ORDERS = ("fewest_drops", "most_drops", "least_played", "most_played", "name", "appid", "random")
+WARMUP_MAX_HOURS = 10.0
+
+
+def normalize_order(value: object) -> str:
+    return value if isinstance(value, str) and value in ORDERS else ORDERS[0]
+
+
+def _mix(appid: int, seed: int) -> int:
+    """The same shuffle in both programs, and the same one in every round of a run."""
+    return ((appid ^ seed) * 2654435761) % 4294967296
+
+
+def with_drops(games: Iterable[CardGame], excluded: Iterable[int] = (), order: str = ORDERS[0],
+               seed: int = 0) -> list[CardGame]:
+    """Games with drops left in the chosen order (fewest drops first finishes badges early)."""
     skip = set(excluded)
     left = [g for g in games if g.drops > 0 and g.appid not in skip]
-    left.sort(key=lambda g: (g.drops, g.name.lower(), g.appid))
+    first: dict[str, Callable[[CardGame], float]] = {
+        "fewest_drops": lambda g: g.drops, "most_drops": lambda g: -g.drops, "least_played": lambda g: g.hours,
+        "most_played": lambda g: -g.hours, "appid": lambda g: g.appid, "random": lambda g: _mix(g.appid, seed)}
+    rank = first.get(order, lambda _g: 0)
+    left.sort(key=lambda g: (rank(g), g.name.lower(), g.appid))
     return left
+
+
+def pick_round(todo: list[CardGame], parallel: int, warmup_hours: float = 0.0,
+               warmup_parallel: int = 1) -> list[CardGame]:
+    """The games that should run now.
+
+    Many games only drop cards after some hours. While any game is below ``warmup_hours``, those run
+    first and side by side; afterwards farming goes on with the usual number of games.
+    """
+    cold = [g for g in todo if g.hours < warmup_hours]
+    return cold[:max(1, warmup_parallel)] if cold else todo[:max(1, parallel)]
 
 
 def normalize_check_minutes(value: object) -> int:
@@ -178,7 +208,8 @@ class CardFarmer:
                  release: Callable[[CardGame], None],
                  on_event: Callable[..., None],
                  max_parallel: int = 1, check_minutes: int = DEFAULT_CHECK_MINUTES,
-                 excluded: Iterable[int] = (),
+                 excluded: Iterable[int] = (), order: str = ORDERS[0], warmup_hours: float = 0.0,
+                 warmup_parallel: int = 1, seed: int = 0,
                  sleep: Callable[[float], None] = time.sleep,
                  clock: Callable[[], float] = time.monotonic) -> None:
         self.fetch = fetch
@@ -188,6 +219,8 @@ class CardFarmer:
         self.max_parallel = max(1, int(max_parallel))
         self.check_seconds = normalize_check_minutes(check_minutes) * 60
         self.excluded = set(excluded)
+        self.order, self.seed = normalize_order(order), seed
+        self.warmup_hours, self.warmup_parallel = max(0.0, warmup_hours), max(1, int(warmup_parallel))
         self.sleep = sleep
         self.clock = clock
         self.jobs: dict[int, tuple[CardGame, FarmJob]] = {}
@@ -258,12 +291,16 @@ class CardFarmer:
                 self.on_event(EV_FINISHED, game)
             elif not job.running():
                 self._stop_job(appid)  # crashed or closed: may be started again below
-        self.todo = with_drops(cards, self.excluded)
+        self.todo = with_drops(cards, self.excluded, self.order, self.seed)
         self.on_event(EV_ROUND, list(self.todo))
         if not self.todo:
             return False
-        for game in self.todo:
-            if len(self.jobs) >= self.max_parallel:
+        wanted = pick_round(self.todo, self.max_parallel, self.warmup_hours, self.warmup_parallel)
+        if self.warmup_hours > 0:       # the warm-up is over for a game, or it has just begun
+            for appid in set(self.jobs) - {g.appid for g in wanted}:
+                self._stop_job(appid)
+        for game in wanted + [g for g in self.todo if g not in wanted]:
+            if len(self.jobs) >= len(wanted):
                 break
             if game.appid in self.jobs:
                 continue
