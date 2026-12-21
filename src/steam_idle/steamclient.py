@@ -29,8 +29,11 @@ from typing import Callable, Optional
 
 from .steamworks import Steamworks, SteamworksError
 
-MODES = ("auto", "steamclient")
-DEFAULT_MODE = "auto"
+# "steamclient" (default) = Steam's own steamclient64.dll; "game" = debug option: a game's
+# steam_api64.dll (falls back to Steam's own when no game ships one). The old value "auto"
+# (default until v3.7.x) is read as "steamclient".
+MODES = ("steamclient", "game")
+DEFAULT_MODE = "steamclient"
 
 CLIENT_VERSION = b"SteamClient017"
 USER_STATS_VERSION = b"STEAMUSERSTATS_INTERFACE_VERSION012"

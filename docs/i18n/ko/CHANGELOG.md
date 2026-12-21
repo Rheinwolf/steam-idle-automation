@@ -9,6 +9,19 @@ Steam Idle Automation은 두 개의 독립 프로그램으로 구성되며, 각�
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.7.3] – 2026-12-21
+
+### 변경 – 모든 배포가 자신의 버전을 표시
+- **구분 가능:** GitHub 페이지의 *Deployments* 아래 각 항목에 이제 릴리스 태그(예: `v3.7.3`)와 설명 "Steam Idle Automation v3.7.3"이 표시됩니다. 이전에는 모두 "main"의 "release"로만 보였습니다.
+- **빠짐 없음:** 다운로드 하나를 빌드하지 못해도 해당 버전은 (실패로 표시되어) 기록되며 빠지지 않습니다. 배포가 없던 v3.6.5와 v3.6.7은 나중에 추가했습니다.
+
+## [3.7.2] – 2026-12-21
+
+### 변경 – 이제 어디서나 Steam 자체 steamclient64.dll이 기본값
+- **기본값:** 두 프로그램 모두 이제 Steam 자체 `steamclient64.dll`(`steamclient.so` / `steamclient.dylib`)을 사용합니다. 설치된 게임이 필요 없고 모든 게임에서 동일합니다. 게임의 `steam_api64.dll`은 Steam 자체 라이브러리를 찾을 수 없을 때만 사용됩니다.
+- **이전 설정도 따라옵니다:** 이전 설정 "자동"(게임 DLL 먼저)은 첫 실행 때 저절로 새 기본값으로 바뀝니다.
+- **디버그 옵션:** 문제 해결용으로 게임의 `steam_api64.dll`을 계속 선택할 수 있습니다 – Python: 설정 → *Steam 라이브러리* → "Debug: 게임의 steam_api64.dll"; Flutter: 테스트 옆의 칩 "Debug: 게임의 steam_api64.dll …".
+
 ## [3.7.1] – 2026-12-21
 
 ### 수정 – Steam 프로필 확인이 다시 전체 카탈로그를 대상으로 합니다

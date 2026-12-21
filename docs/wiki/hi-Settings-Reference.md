@@ -11,7 +11,7 @@
 | `steam_id` | ऑटो | आपका 17 अंकों का SteamID64 |
 | `language` | ऑटो | प्रोग्राम की भाषा |
 | `steam_path` | ऑटो | Steam फ़ोल्डर |
-| `steam_library` | `auto` | `auto` = किसी गेम की `steam_api64.dll`, नहीं तो Steam की `steamclient64.dll`; `steamclient` = हमेशा Steam की अपनी |
+| `steam_library` | `steamclient` | `steamclient` = Steam की अपनी `steamclient64.dll` (सुझाया गया); `game` = डिबग: किसी गेम की `steam_api64.dll`, नहीं तो Steam की अपनी। पुराना `auto` अब `steamclient` बन जाता है |
 | `check_updates` | चालू | शुरू होने पर नई रिलीज़ देखें |
 | `update_auto_download` | चालू | मिला अपडेट बैकग्राउंड में डाउनलोड करें; ⟳ Update now उसे कुछ सेकंड में लगाता है (3.6.8) |
 | `autostart` | बंद | PC के साथ शुरू करें (हर संस्करण के लिए एक साइन-इन प्रविष्टि) |

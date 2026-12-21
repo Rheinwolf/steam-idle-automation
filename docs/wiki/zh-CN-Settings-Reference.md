@@ -11,7 +11,7 @@
 | `steam_id` | 自动 | 你的 17 位 SteamID64 |
 | `language` | 自动 | 程序语言 |
 | `steam_path` | 自动 | Steam 文件夹 |
-| `steam_library` | `auto` | `auto` = 某款游戏的 `steam_api64.dll`，否则用 Steam 的 `steamclient64.dll`；`steamclient` = 始终用 Steam 自己的 |
+| `steam_library` | `steamclient` | `steamclient` = Steam 自己的 `steamclient64.dll`（推荐）；`game` = 调试：某款游戏的 `steam_api64.dll`，否则用 Steam 自己的。旧值 `auto` 会变为 `steamclient` |
 | `check_updates` | 开 | 启动时检查新版本 |
 | `update_auto_download` | 开 | 在后台下载更新；⟳ Update now 几秒内完成替换 (3.6.8) |
 | `autostart` | 关 | 随电脑启动（每个版本一个登录启动项） |

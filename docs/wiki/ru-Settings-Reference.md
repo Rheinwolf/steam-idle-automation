@@ -11,7 +11,7 @@
 | `steam_id` | авто | ваш 17-значный SteamID64 |
 | `language` | авто | язык программы |
 | `steam_path` | авто | папка Steam |
-| `steam_library` | `auto` | `auto` = `steam_api64.dll` какой-нибудь игры, иначе `steamclient64.dll` от Steam; `steamclient` = всегда собственная библиотека Steam |
+| `steam_library` | `steamclient` | `steamclient` = собственная `steamclient64.dll` от Steam (рекомендуется); `game` = отладка: `steam_api64.dll` какой-нибудь игры, иначе библиотека Steam. Старое `auto` становится `steamclient` |
 | `check_updates` | вкл | искать новый релиз при запуске |
 | `update_auto_download` | вкл | скачивать обновление в фоне; ⟳ Update now ставит его за секунды (3.6.8) |
 | `autostart` | выкл | запускать вместе с ПК (одна запись автозагрузки на версию) |

@@ -35,7 +35,7 @@ Sim: *Configurações → Assistentes de IA (MCP)*, veja [Assistentes de IA](pt-
 |---|---|
 | O teste não mostra nada na Steam | A Steam está aberta e logada? Mesmo usuário do Windows? Veja a aba 📜 Registro. |
 | «Steam init failed» (código 3) | A Steam não está aberta, ou este jogo recusa (alguns jogos). Ele é pulado. |
-| «Problema de DLL» (código 2) | Nenhum `steam_api64.dll` encontrado → coloque `steam_library` em `steamclient` ou instale algum jogo pequeno da Steam. |
+| «Problema de DLL» (código 2) | `steamclient64.dll` da Steam não encontrado → confira a pasta da Steam nas configurações, ou coloque `steam_library` em `game` e instale algum jogo pequeno da Steam. |
 | Só ~600 jogos em vez de todos | Atualize para 2.8.1+ (novos fragmentos appinfo da Steam). Adicione uma chave de API para precisão total. |
 | Tempos de jogo altos demais | Só na exibição – corrigido na 3.2.3. O número da Steam está certo. |
 | Free Packages: «rate limited» | Limite da Steam (≈30 a cada 90 min). O programa espera sozinho. |

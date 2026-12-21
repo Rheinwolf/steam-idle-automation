@@ -11,7 +11,7 @@
 | `steam_id` | 자동 | 17자리 SteamID64 |
 | `language` | 자동 | 프로그램 언어 |
 | `steam_path` | 자동 | Steam 폴더 |
-| `steam_library` | `auto` | `auto` = 어떤 게임의 `steam_api64.dll`, 없으면 Steam의 `steamclient64.dll`; `steamclient` = 항상 Steam 자체 것 |
+| `steam_library` | `steamclient` | `steamclient` = Steam 자체 `steamclient64.dll`(권장); `game` = 디버그: 어떤 게임의 `steam_api64.dll`, 없으면 Steam 자체 것. 이전 `auto`는 `steamclient`가 됩니다 |
 | `check_updates` | 켜짐 | 시작 시 새 릴리스 확인 |
 | `update_auto_download` | 켜짐 | 업데이트를 백그라운드에서 다운로드, ⟳ Update now로 몇 초 만에 교체 (3.6.8) |
 | `autostart` | 꺼짐 | PC와 함께 시작 (에디션마다 로그인 항목 1개) |

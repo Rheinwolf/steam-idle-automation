@@ -9,6 +9,19 @@ Steam Idle Automation 由兩個獨立程式組成，每個程式都有自己的�
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.7.3] – 2026-12-21
+
+### 變更 – 每個部署都顯示自己的版本
+- **可區分：** GitHub 頁面 *Deployments* 下的每一筆現在都顯示其發行標籤（例如 `v3.7.3`）以及描述「Steam Idle Automation v3.7.3」，而不再全部顯示為「main」上的「release」。
+- **不再缺漏：** 即使某個下載檔建置失敗，該版本也會被記錄（標記為失敗），而不是缺失。原本沒有部署的 v3.6.5 和 v3.6.7 已補上。
+
+## [3.7.2] – 2026-12-21
+
+### 變更 – 現在各處預設使用 Steam 自己的 steamclient64.dll
+- **預設：** 兩個程式現在都使用 Steam 自己的 `steamclient64.dll`（`steamclient.so` / `steamclient.dylib`）。它不需要安裝任何遊戲，對所有遊戲都相同。只有找不到 Steam 自己的函式庫時，才會使用某款遊戲的 `steam_api64.dll`。
+- **舊設定自動移轉：** 舊設定「自動」（先用遊戲的 DLL）會在首次啟動時自動變為新的預設值。
+- **除錯選項：** 仍可選擇某款遊戲的 `steam_api64.dll` 用於排查問題 – Python：設定 → *Steam 函式庫* → 「Debug: 某款遊戲的 steam_api64.dll」；Flutter：測試旁邊的開關「Debug: 某款遊戲的 steam_api64.dll …」。
+
 ## [3.7.1] – 2026-12-21
 
 ### 修正 – Steam 個人檔案檢查再次涵蓋整個目錄

@@ -232,6 +232,8 @@ O programa fala **MCP** (Model Context Protocol), o padrão aberto que Claude, C
 | 3.6.9 | Programa Flutter no Linux e macOS, um Setup para Linux (.run) e outro para macOS (.dmg) | ✅ |
 | 3.7.0 | Login da Steam sobrevive a atualizações, fechar a janela de login não trava mais o botão | ✅ |
 | 3.7.1 | Verificação do perfil Steam volta a cobrir todo o catálogo (números primeiro, 429 desacelera) | ✅ |
+| 3.7.2 | O steamclient64.dll da própria Steam é o padrão em todo lugar (DLL do jogo = opção de depuração) | ✅ |
+| 3.7.3 | Cada implantação mostra sua versão, sem lacunas | ✅ |
 
 ## Comunidade
 

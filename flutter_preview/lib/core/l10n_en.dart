@@ -651,7 +651,8 @@ const Map<String, String> enTexts = {
   'Farmen stoppen': 'Stop farming',
   'Pausieren, während ich selbst spiele': 'Pause while I play a game myself',
   'Zählt nicht als Spielen (AppIDs)': 'Not counted as playing (AppIDs)',
-  'Immer Steams eigene steamclient64.dll verwenden': "Always use Steam's own steamclient64.dll",
+  'Debug: steam_api64.dll eines Spiels statt Steams eigener steamclient64.dll':
+      "Debug: a game's steam_api64.dll instead of Steam's own steamclient64.dll",
   'Steam-Bibliothek: nicht gefunden': 'Steam library: not found',
   'Steam-Bibliothek: {0}': 'Steam library: {0}',
   'Du spielst {0} – Idlen ist pausiert und läuft weiter, sobald du das Spiel schließt.': 'You are playing {0} – idling is paused and goes on when you close the game.',

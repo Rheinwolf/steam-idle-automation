@@ -9,6 +9,19 @@ Steam Idle Automation は2つの独立したプログラムで構成され、そ
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.7.3] – 2026-12-21
+
+### 変更 – すべてのデプロイがバージョンを表示
+- **見分けられる：** GitHub ページの *Deployments* の各エントリーに、リリースタグ（例：`v3.7.3`）と説明「Steam Idle Automation v3.7.3」が表示されるようになりました。以前はすべて「main」上の「release」としか表示されませんでした。
+- **抜けなし：** ダウンロードの一つがビルドできなくても、そのバージョンは（失敗として）記録され、抜け落ちません。デプロイがなかった v3.6.5 と v3.6.7 は後から追加しました。
+
+## [3.7.2] – 2026-12-21
+
+### 変更 – Steam 自身の steamclient64.dll がすべてで既定に
+- **既定：** 両方のプログラムが Steam 自身の `steamclient64.dll`（`steamclient.so` / `steamclient.dylib`）を使うようになりました。インストール済みのゲームは不要で、どのゲームでも同じです。ゲームの `steam_api64.dll` は、Steam 自身のライブラリが見つからない場合にだけ使われます。
+- **古い設定も自動で移行：** 以前の設定「自動」（まずゲームの DLL）は、初回起動時にひとりでに新しい既定になります。
+- **デバッグ用オプション：** トラブルシューティング用に、ゲームの `steam_api64.dll` を引き続き選べます – Python：設定 → *Steam ライブラリ* →「Debug: ゲームの steam_api64.dll」、Flutter：テストの横のチップ「Debug: ゲームの steam_api64.dll …」。
+
 ## [3.7.1] – 2026-12-21
 
 ### 修正 – Steam プロフィール確認が再びカタログ全体を対象にします

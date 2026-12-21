@@ -35,7 +35,7 @@ Yes: *Settings → AI assistants (MCP)*, see [AI assistants](AI-Assistants).
 |---|---|
 | Test shows nothing in Steam | Is Steam running and logged in? Same Windows user? Look in the 📜 Log tab. |
 | "Steam init failed" (exit code 3) | Steam not running, or this game refuses it (some games). It is skipped. |
-| "DLL problem" (exit code 2) | No `steam_api64.dll` found → set `steam_library` to `steamclient` or install any small Steam game. |
+| "DLL problem" (exit code 2) | Steam's `steamclient64.dll` not found → check the Steam folder in Settings, or switch `steam_library` to `game` and install any small Steam game. |
 | Only ~600 games instead of all | Update to 2.8.1+ (Steam's new appinfo shards). Add an API key for full accuracy. |
 | Playtimes look too high | Display only – fixed in 3.2.3. Steam's own number is right. |
 | Free Packages: "rate limited" | Steam's limit (≈30 per 90 min). The program waits by itself. |

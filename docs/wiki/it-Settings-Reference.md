@@ -11,7 +11,7 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `steam_id` | auto | il tuo SteamID64 di 17 cifre |
 | `language` | auto | lingua del programma |
 | `steam_path` | auto | cartella di Steam |
-| `steam_library` | `auto` | `auto` = `steam_api64.dll` di un gioco, altrimenti `steamclient64.dll` di Steam; `steamclient` = sempre quella di Steam |
+| `steam_library` | `steamclient` | `steamclient` = lo `steamclient64.dll` di Steam (consigliato); `game` = debug: lo `steam_api64.dll` di un gioco, altrimenti quello di Steam. Il vecchio `auto` diventa `steamclient` |
 | `check_updates` | sì | cerca una nuova release all'avvio |
 | `update_auto_download` | sì | scaricare l'aggiornamento in background; ⟳ Update now lo applica in pochi secondi (3.6.8) |
 | `autostart` | no | avvia con il PC (una voce di accesso per edizione) |

@@ -11,7 +11,7 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `steam_id` | otomatik | 17 haneli SteamID64'ünüz |
 | `language` | otomatik | program dili |
 | `steam_path` | otomatik | Steam klasörü |
-| `steam_library` | `auto` | `auto` = bir oyunun `steam_api64.dll` dosyası, yoksa Steam'in `steamclient64.dll` dosyası; `steamclient` = her zaman Steam'in kendisi |
+| `steam_library` | `steamclient` | `steamclient` = Steam'in kendi `steamclient64.dll` dosyası (önerilen); `game` = hata ayıklama: bir oyunun `steam_api64.dll` dosyası, yoksa Steam'inki. Eski `auto` değeri `steamclient` olur |
 | `check_updates` | açık | başlarken yeni sürüm ara |
 | `update_auto_download` | açık | güncellemeyi arka planda indir; ⟳ Update now saniyeler içinde uygular (3.6.8) |
 | `autostart` | kapalı | bilgisayarla birlikte başlat (sürüm başına bir oturum açma kaydı) |
