@@ -256,6 +256,7 @@ Het programma spreekt **MCP** (Model Context Protocol), de open standaard die Cl
 | 1.5.0 | Updatevenster toont gezamenlijke wijzigingen; update met één klik bij installatie voor alle gebruikers | ✅ |
 | 1.5.1 | Free Packages: fijnfilter op beoordeling, tags en taal, playtests, pauze terwijl je speelt | ✅ |
 | 1.5.2 | Idlen pauzeert terwijl je op een ander apparaat speelt (bijv. Steam Deck) | ✅ |
+| 1.5.3 | Collecties vullen zichzelf met regels (demo's, 100 %, genre, tags, beoordeling …), met voorbeeld en back-up | ✅ |
 
 ## Community
 

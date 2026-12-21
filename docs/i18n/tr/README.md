@@ -256,6 +256,7 @@ Program **MCP** (Model Context Protocol) konuşur; Claude, ChatGPT/Codex, Gemini
 | 1.5.0 | Güncelleme penceresi ortak değişiklikleri gösterir; tüm kullanıcılar kurulumunda tek tıkla güncelleme | ✅ |
 | 1.5.1 | Free Packages: puan, etiket ve dile göre ince filtre, playtestler, oynarken duraklatma | ✅ |
 | 1.5.2 | Başka bir cihazda (ör. Steam Deck) oynarken idle duraklar | ✅ |
+| 1.5.3 | Koleksiyonlar kurallara göre kendiliğinden dolar (demolar, %100, tür, etiketler, değerlendirme …), önizleme ve yedekle | ✅ |
 
 ## Topluluk
 

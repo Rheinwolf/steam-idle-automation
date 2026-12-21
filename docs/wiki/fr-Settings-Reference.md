@@ -93,6 +93,8 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `save_editor_backup` / `_backup_keep` / `_full_backup`, `_confirm`, `_keep_types`, `_check_changed`, `_decompress`, `_hex_fallback`, `_max_mb`, `_sqlite_rows`, `_case` / `_regex` / `_keys` / `_values` / `_whole`, `_hex_width`, `_endian`, `_json_indent`, `_encoding`, `_registry`, `_list_all`, `_format_map` | true / 20 / false, true, true, true, true, true, 64, 5000, false/false/true/true/false, 16, little, auto, auto, true, false, "" | éditeur de sauvegardes (1.4.1) |
 | `savetab_show`, `_autoscan`, `_extra`, `_backups`, `_sort`, `_double` | all, true, true, true, name, edit | 💾 Sauvegardes (1.4.7) |
 | `collections_rules` / `collections_prefix` | `tag`, `playtime` / `SIA · ` | ranger les collections |
+| `collections_auto_rules` | [] | règles automatiques personnelles pour les collections (1.5.3) |
+| `collections_min_size` | 2 | plus petite collection des règles intégrées (1.5.3) |
 | `cleanup_steam_leftovers` | activé | restes de Steam |
 
 ## Télécommande mobile

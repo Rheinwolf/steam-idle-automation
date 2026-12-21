@@ -268,6 +268,7 @@ The program speaks **MCP** (Model Context Protocol), the open standard that Clau
 | 1.5.0 | Update window shows shared changes; one-click update for all-users installations | ✅ |
 | 1.5.1 | Free Packages: fine filter by rating, tags and language, playtests, pause while you play | ✅ |
 | 1.5.2 | Idling pauses while you play on another device (e.g. Steam Deck) | ✅ |
+| 1.5.3 | Collections fill themselves by rules (demos, 100 %, genre, tags, rating …), with preview and backup | ✅ |
 
 ## For developers
 

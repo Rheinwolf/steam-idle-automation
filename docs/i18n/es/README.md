@@ -256,6 +256,7 @@ El programa habla **MCP** (Model Context Protocol), el estándar abierto que ent
 | 1.5.0 | La ventana de actualización muestra los cambios comunes; actualización con un clic en instalaciones para todos los usuarios | ✅ |
 | 1.5.1 | Free Packages: filtro fino por valoración, etiquetas e idioma, playtests, pausa mientras juegas | ✅ |
 | 1.5.2 | El idle se pausa mientras juegas en otro dispositivo (p. ej. Steam Deck) | ✅ |
+| 1.5.3 | Las colecciones se llenan solas según reglas (demos, 100 %, género, etiquetas, valoración …), con vista previa y copia de seguridad | ✅ |
 
 ## Comunidad
 

@@ -1,0 +1,1369 @@
+{
+ "games": [
+  {
+   "appid": 1,
+   "name": "Alpha Quest",
+   "minutes": 700,
+   "ach_total": 10,
+   "ach_done": 10
+  },
+  {
+   "appid": 2,
+   "name": "Beta Demo",
+   "stats": false
+  },
+  {
+   "appid": 3,
+   "name": "Gamma",
+   "minutes": 30,
+   "ach_total": 10,
+   "ach_done": 8
+  },
+  {
+   "appid": 4,
+   "name": "Delta",
+   "ach_total": 20,
+   "ach_done": 0
+  },
+  {
+   "appid": 5,
+   "name": "Epsilon Soundtrack",
+   "stats": false
+  },
+  {
+   "appid": 6,
+   "name": "Zeta",
+   "minutes": 120
+  },
+  {
+   "appid": 7,
+   "name": "Eta Quest",
+   "minutes": 90,
+   "ach_total": 5,
+   "ach_done": 3,
+   "ach_protected": 2,
+   "kind": "free"
+  },
+  {
+   "appid": 8,
+   "name": "Theta Tool",
+   "stats": false,
+   "kind": "app"
+  }
+ ],
+ "store": {
+  "1": {
+   "details_at": 1,
+   "dv": 3,
+   "modified": 0,
+   "name": "",
+   "ach": null,
+   "kind": 0,
+   "tags": [
+    122,
+    21,
+    1695
+   ],
+   "cats": [
+    1,
+    9
+   ],
+   "rvp": 96,
+   "rvn": 1000,
+   "price": 1999,
+   "rel": 1433116800,
+   "deck": 3,
+   "plat": 7,
+   "dev": "Studio A, Studio B",
+   "pub": "Pub X",
+   "cards": true
+  },
+  "2": {
+   "details_at": 1,
+   "dv": 3,
+   "modified": 0,
+   "name": "",
+   "ach": null,
+   "kind": 1,
+   "tags": [
+    19
+   ],
+   "free": true,
+   "price": 0,
+   "rel": 1685577600,
+   "plat": 1,
+   "dev": "Studio A",
+   "pub": "Pub X"
+  },
+  "3": {
+   "details_at": 1,
+   "dv": 3,
+   "modified": 0,
+   "name": "",
+   "ach": null,
+   "kind": 0,
+   "tags": [
+    19,
+    492
+   ],
+   "cats": [
+    2
+   ],
+   "rvp": 85,
+   "rvn": 40,
+   "price": 499,
+   "rel": 1622505600,
+   "deck": 2,
+   "plat": 1,
+   "dev": "Studio B",
+   "pub": "Pub Y"
+  },
+  "4": {
+   "details_at": 1,
+   "dv": 3,
+   "modified": 0,
+   "name": "",
+   "ach": null,
+   "kind": 0,
+   "tags": [
+    9
+   ],
+   "cats": [
+    2,
+    9
+   ],
+   "rvp": 92,
+   "rvn": 600,
+   "price": 999,
+   "rel": 928195200,
+   "deck": 1,
+   "plat": 9,
+   "dev": "Solo",
+   "pub": "Solo"
+  },
+  "5": {
+   "details_at": 1,
+   "dv": 3,
+   "modified": 0,
+   "name": "",
+   "ach": null,
+   "kind": 11,
+   "price": 299,
+   "rel": 1609459200,
+   "plat": 1,
+   "dev": "Composer",
+   "pub": "Pub Y"
+  },
+  "7": {
+   "details_at": 1,
+   "dv": 3,
+   "modified": 0,
+   "name": "",
+   "ach": null,
+   "kind": 0,
+   "tags": [
+    113,
+    122
+   ],
+   "cats": [
+    1,
+    38
+   ],
+   "rvp": 35,
+   "rvn": 2000,
+   "free": true,
+   "price": 0,
+   "rel": 1356912000,
+   "plat": 3,
+   "dev": "Big Corp",
+   "pub": "Big Corp"
+  },
+  "8": {
+   "details_at": 1,
+   "kind": -1,
+   "ach": null,
+   "modified": 0,
+   "name": ""
+  }
+ },
+ "installed": [
+  1,
+  6,
+  7
+ ],
+ "mine": {
+  "Favorites": [
+   1,
+   3
+  ],
+  "Tools": [
+   8
+  ]
+ },
+ "tags": {
+  "9": "Strategie",
+  "19": "Action",
+  "21": "Abenteuer",
+  "113": "Kostenlos",
+  "122": "RPG",
+  "492": "Indie",
+  "1695": "Open World"
+ },
+ "cases": [
+  {
+   "what": "all demos",
+   "rules": [
+    {
+     "name": "Demos",
+     "conds": [
+      {
+       "f": "kind",
+       "op": "is",
+       "v": [
+        "demo"
+       ]
+      }
+     ]
+    }
+   ],
+   "want": {
+    "Demos": [
+     2
+    ]
+   }
+  },
+  {
+   "what": "100 % achievements, protected ones count as done",
+   "rules": [
+    {
+     "name": "R",
+     "conds": [
+      {
+       "f": "ach_pct",
+       "op": ">=",
+       "v": 100
+      }
+     ]
+    }
+   ],
+   "want": {
+    "R": [
+     1,
+     7
+    ]
+   }
+  },
+  {
+   "what": "unknown store facts never match, not even negated",
+   "rules": [
+    {
+     "name": "R",
+     "conds": [
+      {
+       "f": "kind",
+       "op": "not",
+       "v": [
+        "demo"
+       ]
+      }
+     ]
+    }
+   ],
+   "want": {
+    "R": [
+     1,
+     3,
+     4,
+     5,
+     7,
+     8
+    ]
+   }
+  },
+  {
+   "what": "unknown achievements never match",
+   "rules": [
+    {
+     "name": "R",
+     "conds": [
+      {
+       "f": "ach_pct",
+       "op": "<=",
+       "v": 50
+      }
+     ]
+    }
+   ],
+   "want": {
+    "R": [
+     4
+    ]
+   }
+  },
+  {
+   "what": "genre",
+   "rules": [
+    {
+     "name": "R",
+     "conds": [
+      {
+       "f": "genre",
+       "op": "is",
+       "v": [
+        122
+       ]
+      }
+     ]
+    }
+   ],
+   "want": {
+    "R": [
+     1,
+     7
+    ]
+   }
+  },
+  {
+   "what": "tag and store feature",
+   "rules": [
+    {
+     "name": "R",
+     "conds": [
+      {
+       "f": "tag",
+       "op": "is",
+       "v": [
+        122,
+        19
+       ]
+      },
+      {
+       "f": "cat",
+       "op": "is",
+       "v": [
+        1
+       ]
+      }
+     ]
+    }
+   ],
+   "want": {
+    "R": [
+     1,
+     7
+    ]
+   }
+  },
+  {
+   "what": "any condition is enough",
+   "rules": [
+    {
+     "name": "R",
+     "conds": [
+      {
+       "f": "tag",
+       "op": "is",
+       "v": [
+        9
+       ]
+      },
+      {
+       "f": "name",
+       "op": "has",
+       "v": "quest"
+      }
+     ],
+     "match": "any"
+    }
+   ],
+   "want": {
+    "R": [
+     1,
+     4,
+     7
+    ]
+   }
+  },
+  {
+   "what": "platform",
+   "rules": [
+    {
+     "name": "R",
+     "conds": [
+      {
+       "f": "platform",
+       "op": "is",
+       "v": [
+        "linux",
+        "mac"
+       ]
+      }
+     ]
+    }
+   ],
+   "want": {
+    "R": [
+     1,
+     7
+    ]
+   }
+  },
+  {
+   "what": "steam deck",
+   "rules": [
+    {
+     "name": "R",
+     "conds": [
+      {
+       "f": "deck",
+       "op": "is",
+       "v": [
+        "verified",
+        "playable"
+       ]
+      }
+     ]
+    }
+   ],
+   "want": {
+    "R": [
+     1,
+     3
+    ]
+   }
+  },
+  {
+   "what": "reviews and votes",
+   "rules": [
+    {
+     "name": "R",
+     "conds": [
+      {
+       "f": "reviews",
+       "op": ">=",
+       "v": 90
+      },
+      {
+       "f": "votes",
+       "op": ">=",
+       "v": 601
+      }
+     ]
+    }
+   ],
+   "want": {
+    "R": [
+     1
+    ]
+   }
+  },
+  {
+   "what": "no reviews is not zero percent",
+   "rules": [
+    {
+     "name": "R",
+     "conds": [
+      {
+       "f": "reviews",
+       "op": "<=",
+       "v": 40
+      }
+     ]
+    }
+   ],
+   "want": {
+    "R": [
+     7
+    ]
+   }
+  },
+  {
+   "what": "achievements in total and still missing",
+   "rules": [
+    {
+     "name": "R",
+     "conds": [
+      {
+       "f": "ach_total",
+       "op": ">=",
+       "v": 10
+      },
+      {
+       "f": "ach_left",
+       "op": ">=",
+       "v": 1
+      },
+      {
+       "f": "ach_left",
+       "op": "<=",
+       "v": 2
+      }
+     ]
+    }
+   ],
+   "want": {
+    "R": [
+     3
+    ]
+   }
+  },
+  {
+   "what": "playtime in hours",
+   "rules": [
+    {
+     "name": "R",
+     "conds": [
+      {
+       "f": "hours",
+       "op": ">=",
+       "v": 1.5
+      },
+      {
+       "f": "hours",
+       "op": "<=",
+       "v": 2
+      }
+     ]
+    }
+   ],
+   "want": {
+    "R": [
+     6,
+     7
+    ]
+   }
+  },
+  {
+   "what": "never played",
+   "rules": [
+    {
+     "name": "R",
+     "conds": [
+      {
+       "f": "hours",
+       "op": "=",
+       "v": 0
+      }
+     ]
+    }
+   ],
+   "want": {
+    "R": [
+     2,
+     4,
+     5,
+     8
+    ]
+   }
+  },
+  {
+   "what": "release year",
+   "rules": [
+    {
+     "name": "R",
+     "conds": [
+      {
+       "f": "year",
+       "op": "=",
+       "v": 2021
+      }
+     ]
+    }
+   ],
+   "want": {
+    "R": [
+     3,
+     5
+    ]
+   }
+  },
+  {
+   "what": "price; free to play costs 0",
+   "rules": [
+    {
+     "name": "R",
+     "conds": [
+      {
+       "f": "price",
+       "op": "<=",
+       "v": 4.99
+      }
+     ]
+    }
+   ],
+   "want": {
+    "R": [
+     2,
+     3,
+     5,
+     7
+    ]
+   }
+  },
+  {
+   "what": "installed / free license",
+   "rules": [
+    {
+     "name": "R",
+     "conds": [
+      {
+       "f": "installed",
+       "op": "yes",
+       "v": null
+      },
+      {
+       "f": "free_license",
+       "op": "no",
+       "v": null
+      }
+     ]
+    }
+   ],
+   "want": {
+    "R": [
+     1,
+     6
+    ]
+   }
+  },
+  {
+   "what": "free to play",
+   "rules": [
+    {
+     "name": "R",
+     "conds": [
+      {
+       "f": "f2p",
+       "op": "yes",
+       "v": null
+      }
+     ]
+    }
+   ],
+   "want": {
+    "R": [
+     2,
+     7
+    ]
+   }
+  },
+  {
+   "what": "cards no",
+   "rules": [
+    {
+     "name": "R",
+     "conds": [
+      {
+       "f": "cards",
+       "op": "no",
+       "v": null
+      },
+      {
+       "f": "vr",
+       "op": "no",
+       "v": null
+      },
+      {
+       "f": "kind",
+       "op": "is",
+       "v": [
+        "game"
+       ]
+      }
+     ]
+    }
+   ],
+   "want": {
+    "R": [
+     3,
+     7
+    ]
+   }
+  },
+  {
+   "what": "vr",
+   "rules": [
+    {
+     "name": "R",
+     "conds": [
+      {
+       "f": "vr",
+       "op": "yes",
+       "v": null
+      }
+     ]
+    }
+   ],
+   "want": {
+    "R": [
+     4
+    ]
+   }
+  },
+  {
+   "what": "developer and publisher, upper and lower case",
+   "rules": [
+    {
+     "name": "R",
+     "conds": [
+      {
+       "f": "dev",
+       "op": "has",
+       "v": "STUDIO b"
+      },
+      {
+       "f": "pub",
+       "op": "hasnot",
+       "v": "x"
+      }
+     ]
+    }
+   ],
+   "want": {
+    "R": [
+     3
+    ]
+   }
+  },
+  {
+   "what": "in one of the user's own collections",
+   "rules": [
+    {
+     "name": "R",
+     "conds": [
+      {
+       "f": "mine",
+       "op": "has",
+       "v": ""
+      }
+     ]
+    }
+   ],
+   "want": {
+    "R": [
+     1,
+     3,
+     8
+    ]
+   }
+  },
+  {
+   "what": "in the user's collection with that word",
+   "rules": [
+    {
+     "name": "R",
+     "conds": [
+      {
+       "f": "mine",
+       "op": "has",
+       "v": "fav"
+      }
+     ]
+    }
+   ],
+   "want": {
+    "R": [
+     1,
+     3
+    ]
+   }
+  },
+  {
+   "what": "not sorted yet",
+   "rules": [
+    {
+     "name": "R",
+     "conds": [
+      {
+       "f": "mine",
+       "op": "hasnot",
+       "v": ""
+      }
+     ]
+    }
+   ],
+   "want": {
+    "R": [
+     2,
+     4,
+     5,
+     6,
+     7
+    ]
+   }
+  },
+  {
+   "what": "skip and add",
+   "rules": [
+    {
+     "name": "R",
+     "conds": [
+      {
+       "f": "kind",
+       "op": "is",
+       "v": [
+        "demo"
+       ]
+      }
+     ],
+     "skip": [
+      2
+     ],
+     "add": [
+      6
+     ]
+    }
+   ],
+   "want": {
+    "R": [
+     6
+    ]
+   }
+  },
+  {
+   "what": "no condition takes every game",
+   "rules": [
+    {
+     "name": "R",
+     "conds": []
+    }
+   ],
+   "want": {
+    "R": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ]
+   }
+  },
+  {
+   "what": "smallest size",
+   "rules": [
+    {
+     "name": "A",
+     "conds": [
+      {
+       "f": "kind",
+       "op": "is",
+       "v": [
+        "demo"
+       ]
+      }
+     ],
+     "min": 2
+    },
+    {
+     "name": "B",
+     "conds": [
+      {
+       "f": "kind",
+       "op": "is",
+       "v": [
+        "game"
+       ]
+      }
+     ],
+     "min": 2
+    }
+   ],
+   "want": {
+    "B": [
+     1,
+     3,
+     4,
+     7
+    ]
+   }
+  },
+  {
+   "what": "switched off or broken rules do nothing",
+   "rules": [
+    {
+     "name": "A",
+     "conds": [],
+     "on": false
+    },
+    {
+     "name": "B",
+     "conds": [
+      {
+       "f": "nope",
+       "op": "is",
+       "v": 1
+      }
+     ]
+    },
+    {
+     "conds": []
+    },
+    "x"
+   ],
+   "want": {}
+  },
+  {
+   "what": "equal names are joined",
+   "rules": [
+    {
+     "name": "R",
+     "conds": [
+      {
+       "f": "name",
+       "op": "has",
+       "v": "alpha"
+      }
+     ]
+    },
+    {
+     "name": "R",
+     "conds": [
+      {
+       "f": "name",
+       "op": "has",
+       "v": "zeta"
+      }
+     ]
+    }
+   ],
+   "want": {
+    "R": [
+     1,
+     6
+    ]
+   }
+  },
+  {
+   "what": "one per genre, a game can be in several",
+   "rules": [
+    {
+     "name": "G",
+     "conds": [],
+     "split": "genre"
+    }
+   ],
+   "want": {
+    "G – RPG": [
+     1,
+     7
+    ],
+    "G – Abenteuer": [
+     1
+    ],
+    "G – Action": [
+     2,
+     3
+    ],
+    "G – Indie": [
+     3
+    ],
+    "G – Strategie": [
+     4
+    ],
+    "G – Kostenlos": [
+     7
+    ]
+   }
+  },
+  {
+   "what": "one per main tag",
+   "rules": [
+    {
+     "name": "T",
+     "conds": [
+      {
+       "f": "kind",
+       "op": "is",
+       "v": [
+        "game"
+       ]
+      }
+     ],
+     "split": "tag"
+    }
+   ],
+   "want": {
+    "T – RPG": [
+     1
+    ],
+    "T – Action": [
+     3
+    ],
+    "T – Strategie": [
+     4
+    ],
+    "T – Kostenlos": [
+     7
+    ]
+   }
+  },
+  {
+   "what": "one per rating",
+   "rules": [
+    {
+     "name": "B",
+     "conds": [],
+     "split": "reviews"
+    }
+   ],
+   "want": {
+    "B – lvl_overwhelming": [
+     1
+    ],
+    "B – lvl_positive": [
+     3
+    ],
+    "B – lvl_very": [
+     4
+    ],
+    "B – lvl_negative": [
+     7
+    ]
+   }
+  },
+  {
+   "what": "one per achievement progress",
+   "rules": [
+    {
+     "name": "E",
+     "conds": [],
+     "split": "ach"
+    }
+   ],
+   "want": {
+    "E – ach_100": [
+     1,
+     7
+    ],
+    "E – ach_50": [
+     3
+    ],
+    "E – ach_0": [
+     4
+    ]
+   }
+  },
+  {
+   "what": "one per playtime",
+   "rules": [
+    {
+     "name": "Z",
+     "conds": [],
+     "split": "hours"
+    }
+   ],
+   "want": {
+    "Z – pt_over10": [
+     1
+    ],
+    "Z – pt_never": [
+     2,
+     4,
+     5,
+     8
+    ],
+    "Z – pt_under1": [
+     3
+    ],
+    "Z – pt_1to10": [
+     6,
+     7
+    ]
+   }
+  },
+  {
+   "what": "one per type",
+   "rules": [
+    {
+     "name": "K",
+     "conds": [],
+     "split": "kind"
+    }
+   ],
+   "want": {
+    "K – kind_game": [
+     1,
+     3,
+     4,
+     7
+    ],
+    "K – kind_demo": [
+     2
+    ],
+    "K – kind_music": [
+     5
+    ],
+    "K – kind_no_store": [
+     8
+    ]
+   }
+  },
+  {
+   "what": "one per year, small ones left out",
+   "rules": [
+    {
+     "name": "J",
+     "conds": [],
+     "split": "year",
+     "min": 2
+    }
+   ],
+   "want": {
+    "J – 2021": [
+     3,
+     5
+    ]
+   }
+  },
+  {
+   "what": "one per decade",
+   "rules": [
+    {
+     "name": "J",
+     "conds": [],
+     "split": "decade"
+    }
+   ],
+   "want": {
+    "J – 2010–2019": [
+     1,
+     7
+    ],
+    "J – 2020–2029": [
+     2,
+     3,
+     5
+    ],
+    "J – 1990–1999": [
+     4
+    ]
+   }
+  },
+  {
+   "what": "one per steam deck state",
+   "rules": [
+    {
+     "name": "D",
+     "conds": [
+      {
+       "f": "kind",
+       "op": "is",
+       "v": [
+        "game"
+       ]
+      }
+     ],
+     "split": "deck"
+    }
+   ],
+   "want": {
+    "D – deck_verified": [
+     1
+    ],
+    "D – deck_playable": [
+     3
+    ],
+    "D – deck_unsupported": [
+     4
+    ],
+    "D – deck_unknown": [
+     7
+    ]
+   }
+  },
+  {
+   "what": "one per developer (the first one)",
+   "rules": [
+    {
+     "name": "D",
+     "conds": [],
+     "split": "dev"
+    }
+   ],
+   "want": {
+    "D – Studio A": [
+     1,
+     2
+    ],
+    "D – Studio B": [
+     3
+    ],
+    "D – Solo": [
+     4
+    ],
+    "D – Composer": [
+     5
+    ],
+    "D – Big Corp": [
+     7
+    ]
+   }
+  },
+  {
+   "what": "first by name",
+   "rules": [
+    {
+     "name": "R",
+     "conds": [],
+     "limit": 2
+    }
+   ],
+   "want": {
+    "R": [
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "what": "first two by reviews",
+   "rules": [
+    {
+     "name": "R",
+     "conds": [],
+     "limit": 2,
+     "by": "reviews"
+    }
+   ],
+   "want": {
+    "R": [
+     1,
+     4
+    ]
+   }
+  },
+  {
+   "what": "first two by votes",
+   "rules": [
+    {
+     "name": "R",
+     "conds": [],
+     "limit": 2,
+     "by": "votes"
+    }
+   ],
+   "want": {
+    "R": [
+     1,
+     7
+    ]
+   }
+  },
+  {
+   "what": "first two by hours_most",
+   "rules": [
+    {
+     "name": "R",
+     "conds": [],
+     "limit": 2,
+     "by": "hours_most"
+    }
+   ],
+   "want": {
+    "R": [
+     1,
+     6
+    ]
+   }
+  },
+  {
+   "what": "first two by ach_pct",
+   "rules": [
+    {
+     "name": "R",
+     "conds": [],
+     "limit": 2,
+     "by": "ach_pct"
+    }
+   ],
+   "want": {
+    "R": [
+     1,
+     7
+    ]
+   }
+  },
+  {
+   "what": "first two by newest",
+   "rules": [
+    {
+     "name": "R",
+     "conds": [],
+     "limit": 2,
+     "by": "newest"
+    }
+   ],
+   "want": {
+    "R": [
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "what": "first two by oldest",
+   "rules": [
+    {
+     "name": "R",
+     "conds": [],
+     "limit": 2,
+     "by": "oldest"
+    }
+   ],
+   "want": {
+    "R": [
+     4,
+     7
+    ]
+   }
+  },
+  {
+   "what": "first four by hours_least, name breaks ties",
+   "rules": [
+    {
+     "name": "R",
+     "conds": [],
+     "limit": 4,
+     "by": "hours_least"
+    }
+   ],
+   "want": {
+    "R": [
+     2,
+     4,
+     5,
+     8
+    ]
+   }
+  },
+  {
+   "what": "the limit counts per part",
+   "rules": [
+    {
+     "name": "K",
+     "conds": [],
+     "split": "kind",
+     "limit": 1,
+     "by": "hours_most"
+    }
+   ],
+   "want": {
+    "K – kind_game": [
+     1
+    ],
+    "K – kind_demo": [
+     2
+    ],
+    "K – kind_music": [
+     5
+    ],
+    "K – kind_no_store": [
+     8
+    ]
+   }
+  }
+ ]
+}
