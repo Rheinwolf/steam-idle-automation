@@ -103,6 +103,15 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `cache_refresh` | `{}` | règle d'actualisation par cache : `auto`, `never` ou toutes les N `minutes`/`hours`/`days` une fois complet ; minimum 60 min (catalogue, vérification du profil, Free Packages) ou 15 min (3.7.4) |
 | `catalog_prices` | `false` | conserver le prix actuel et le plus bas historique de chaque application payante du catalogue, au plus une fois par jour (3.7.4) |
 
+## Plannings d'idle
+| Clé | Défaut | Signification |
+|---|---|---|
+| `schedule_enabled` | `false` | plannings activés/désactivés (3.8.1) |
+| `schedule_rules` | `[]` | jusqu'à 50 règles : `name`, `enabled`, `action` (`allow`/`block`), `days` (0 = lundi), `start`/`end` (`HH:MM`, fin avant début = après minuit, égal = toute la journée), `modes` (`playtime`, `achievements`, `cards`, `free`), `date_from`/`date_until` (`AAAA-MM-JJ[ HH:MM]`), `max_parallel` (0 = inchangé) |
+| `schedule_modes` | `{}` | par fonction : `outside` (`pause`, `stop`, `ignore`) et `auto_start` |
+| `schedule_log` | `true` | écrire chaque changement dans le journal |
+| `schedule_apply_parallel` | `true` | les règles peuvent réduire le nombre de jeux simultanés |
+
 ## Journal
 | Clé | Défaut | Signification |
 |---|---|---|

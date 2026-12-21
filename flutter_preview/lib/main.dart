@@ -42,6 +42,7 @@ import 'core/store_userdata.dart';
 import 'core/scheduler.dart';
 import 'core/handoff.dart';
 import 'core/self_update.dart';
+import 'core/schedule.dart';
 import 'core/settings_layout.dart';
 import 'core/steam_library.dart';
 import 'core/steam_login.dart';
@@ -59,7 +60,7 @@ import 'core/ach_potential.dart';
 import 'core/catalog.dart';
 
 /// The one place for the app version (window, sidebar, debug log).
-const String kAppVersion = '3.7.7';
+const String kAppVersion = '3.8.1';
 
 void main(List<String> args) {
   Autostart.launchArgs = args;
@@ -362,6 +363,19 @@ class _PreviewShellState extends State<PreviewShell>
   bool _gameDllDebug = false; // #17 debug option: a game's steam_api64.dll instead of Steam's own steamclient64.dll (default)
   final PlayDetector _playDetector = PlayDetector();
   bool _ownPlayPaused = false;
+  // v3.8.1: idle schedules
+  bool _schedEnabled = false;
+  List<ScheduleRule> _schedRules = const [];
+  Map<String, ScheduleModeOption> _schedModes = scheduleDefaultModeOptions();
+  bool _schedLog = true;
+  bool _schedApplyParallel = true;
+  bool _schedAdvanced = false;
+  Set<String> _schedPaused = {};
+  int _schedPtCap = 0;
+  int _schedAchCap = 0;
+  bool _schedFirst = true;
+  final ScheduleWatcher _schedWatcher = ScheduleWatcher();
+  Timer? _schedTimer;
   Timer? _playTimer;
   final TextEditingController _freeWatchHoursCtrl = TextEditingController(text: '0');
   bool _refundGuard = true;
@@ -548,6 +562,11 @@ class _PreviewShellState extends State<PreviewShell>
       _maybeRunWishlistCheck();
     });
     _playTimer = Timer.periodic(PlayDetect.checkEvery, (_) => unawaited(_checkOwnPlay()));
+    // v3.8.1: the first schedule check waits a little, so an autostart can resume first.
+    _schedTimer = Timer(const Duration(seconds: 20), () {
+      unawaited(_checkSchedule());
+      _schedTimer = Timer.periodic(kScheduleCheckEvery, (_) => unawaited(_checkSchedule()));
+    });
     _cacheTimer = Timer.periodic(const Duration(seconds: kCacheTickSeconds), (_) => _cacheTick());
     // v3.7.7: the cache table updates itself while Settings are on screen
     _cacheLiveTimer = Timer.periodic(const Duration(seconds: 2), (_) {
@@ -2448,6 +2467,7 @@ class _PreviewShellState extends State<PreviewShell>
     _cacheEveryCtrl.dispose();
     _cardFarmer?.stop();
     _playTimer?.cancel();
+    _schedTimer?.cancel();
     _pauseIgnoreCtrl.dispose();
     _freeWatchHoursCtrl.dispose();
     WidgetsBinding.instance.removeObserver(this);
@@ -2816,7 +2836,7 @@ class _PreviewShellState extends State<PreviewShell>
   void _setOwnPlayPause(bool paused, Set<int> playing) {
     if (!mounted || _disposed) return;
     setState(() => _ownPlayPaused = paused);
-    _cardFarmer?.setPaused(paused);
+    _cardFarmer?.setPaused(paused || _schedPaused.contains('cards'));
     if (paused) {
       unawaited(_workerMgr.stopOwner('idle'));
       unawaited(_workerMgr.stopOwner('achievements'));
@@ -2828,6 +2848,547 @@ class _PreviewShellState extends State<PreviewShell>
       _showToast(tr('▶ Dein Spiel ist zu – Idlen läuft weiter.'));
       if (_playtimeRunning) unawaited(_pumpPlaytimeSlots());
     }
+  }
+
+  // -- Idle schedules (v3.8.1) -------------------------------------------------
+  bool get _ptPaused => _ownPlayPaused || _schedPaused.contains('playtime');
+  bool get _achPaused => _ownPlayPaused || _schedPaused.contains('achievements');
+  int get _ptSlotsNow => _schedPtCap > 0 ? math.min(_playtimeSlots, _schedPtCap) : _playtimeSlots;
+  int get _achSlotsNow => _schedAchCap > 0 ? math.min(_achSlots, _schedAchCap) : _achSlots;
+
+  String _schedModeName(String mode) => switch (mode) {
+        'playtime' => tr('Spielzeit'),
+        'achievements' => tr('Achievements'),
+        'cards' => tr('Sammelkarten'),
+        _ => tr('Free Packages'),
+      };
+
+  List<String> get _schedDayNames => tr('Mo,Di,Mi,Do,Fr,Sa,So').split(',');
+
+  String _schedDescribe(ScheduleRule r) => scheduleDescribe(
+        r,
+        dayNames: _schedDayNames,
+        modeNames: {for (final m in kScheduleModes) m: _schedModeName(m)},
+        everyDay: tr('jeden Tag'),
+        noDays: tr('kein Tag'),
+        wholeDay: tr('ganztags'),
+        noModes: tr('keine Funktion'),
+        parallel: (n) => tr('max. {0} gleichzeitig', [n]),
+      );
+
+  String _schedWhen(DateTime? t) {
+    if (t == null) return tr('nie (kein Wechsel in den nächsten 8 Tagen)');
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    final day = DateTime(t.year, t.month, t.day);
+    final hm = '${t.hour.toString().padLeft(2, '0')}:${t.minute.toString().padLeft(2, '0')}';
+    if (day == today) return tr('heute {0}', [hm]);
+    if (day == today.add(const Duration(days: 1))) return tr('morgen {0}', [hm]);
+    return '${_schedDayNames[t.weekday - 1]} ${t.day.toString().padLeft(2, '0')}.${t.month.toString().padLeft(2, '0')}. $hm';
+  }
+
+  bool _schedRunning(String mode) => switch (mode) {
+        'playtime' => _playtimeRunning,
+        'achievements' => _achRunning,
+        'cards' => _cardFarmer != null,
+        _ => _freeRunning,
+      };
+
+  Future<void> _schedStart(String mode) async {
+    if (_schedRunning(mode) || _loadingSteam) return;
+    try {
+      switch (mode) {
+        case 'playtime':
+          await _togglePlaytimeBatch();
+        case 'achievements':
+          await _toggleAchBatch(confirmed: true);
+        case 'cards':
+          await _startCardFarming();
+        default:
+          await _toggleFreeAutoClaim();
+      }
+    } catch (e) {
+      _addLog(tr('🕒 Zeitplan: {0}', ['$e']), tag: 'schedule', severity: 'warn');
+    }
+  }
+
+  Future<void> _schedStop(String mode) async {
+    if (!_schedRunning(mode)) return;
+    try {
+      switch (mode) {
+        case 'playtime':
+          await _togglePlaytimeBatch();
+        case 'achievements':
+          await _toggleAchBatch();
+        case 'cards':
+          _cardFarmer?.stop();
+        default:
+          await _toggleFreeAutoClaim();
+      }
+    } catch (e) {
+      _addLog(tr('🕒 Zeitplan: {0}', ['$e']), tag: 'schedule', severity: 'warn');
+    }
+  }
+
+  /// Every 15 seconds: which function may run now? Pauses, stops, starts and caps them.
+  Future<void> _checkSchedule() async {
+    if (_disposed || !mounted) return;
+    final now = DateTime.now();
+    if (!_schedEnabled || _schedRules.isEmpty) {
+      _schedWatcher.reset();
+      if (_schedPaused.isNotEmpty || _schedPtCap != 0 || _schedAchCap != 0) {
+        final hadPause = _schedPaused.isNotEmpty;
+        setState(() {
+          _schedPaused = {};
+          _schedPtCap = 0;
+          _schedAchCap = 0;
+        });
+        _cardFarmer?.setPaused(_ownPlayPaused);
+        if (_playtimeRunning) unawaited(_pumpPlaytimeSlots());
+        if (hadPause) _addLog(tr('🕒 Zeitpläne ausgeschaltet – pausierte Funktionen laufen weiter.'), tag: 'schedule');
+      }
+      return;
+    }
+    final first = _schedFirst;
+    _schedFirst = false;
+    for (final (mode, allowed) in _schedWatcher.check(_schedRules, now, reportStart: first)) {
+      final o = _schedModes[mode] ?? scheduleDefaultModeOptions()[mode]!;
+      final name = _schedModeName(mode);
+      final when = _schedWhen(scheduleNextChange(_schedRules, mode, now));
+      if (allowed) {
+        if (!first && _schedLog) {
+          _addLog(tr('🕒 Zeitplan: {0} darf jetzt laufen (bis {1}).', [name, when]), tag: 'schedule');
+        }
+        if (o.autoStart && !_schedRunning(mode)) {
+          _addLog(tr('🕒 Zeitplan: starte {0}.', [name]), tag: 'schedule');
+          await _schedStart(mode);
+        }
+      } else if (!first) {
+        if (_schedLog) {
+          _addLog(tr('🕒 Zeitplan: {0} ist jetzt außerhalb seiner Zeit (wieder erlaubt {1}).', [name, when]), tag: 'schedule');
+        }
+        if (o.outside == 'stop' && _schedRunning(mode)) {
+          _addLog(tr('🕒 Zeitplan: stoppe {0}.', [name]), tag: 'schedule');
+          await _schedStop(mode);
+        }
+      }
+    }
+    if (_disposed || !mounted) return;
+    final paused = <String>{
+      for (final m in kSchedulePausable)
+        if ((_schedModes[m]?.outside ?? 'pause') == 'pause' && !scheduleIsAllowed(_schedRules, m, now)) m,
+    };
+    final ptCap = _schedApplyParallel ? scheduleParallelLimit(_schedRules, 'playtime', now) : 0;
+    final achCap = _schedApplyParallel ? scheduleParallelLimit(_schedRules, 'achievements', now) : 0;
+    final newly = paused.difference(_schedPaused);
+    final released = _schedPaused.difference(paused);
+    setState(() {
+      _schedPaused = paused;
+      _schedPtCap = ptCap;
+      _schedAchCap = achCap;
+    });
+    if (newly.contains('playtime')) unawaited(_workerMgr.stopOwner('idle'));
+    if (newly.contains('achievements')) unawaited(_workerMgr.stopOwner('achievements'));
+    _cardFarmer?.setPaused(_ownPlayPaused || paused.contains('cards'));
+    for (final m in newly) {
+      if (_schedRunning(m)) {
+        _showToast(tr('⏸ Zeitplan: {0} pausiert bis {1}', [_schedModeName(m), _schedWhen(scheduleNextChange(_schedRules, m, now))]));
+      }
+    }
+    if (released.contains('playtime') && _playtimeRunning) unawaited(_pumpPlaytimeSlots());
+  }
+
+  void _schedSave() {
+    _saveUiPref({
+      'schedule_enabled': _schedEnabled,
+      'schedule_rules': [for (final r in _schedRules) r.toJson()],
+      'schedule_modes': scheduleModeOptionsToJson(_schedModes),
+      'schedule_log': _schedLog,
+      'schedule_apply_parallel': _schedApplyParallel,
+    });
+    // A change in the settings is not a switch in time: take the new state as the baseline.
+    _schedWatcher.reset();
+    _schedWatcher.check(_schedRules, DateTime.now());
+    _schedFirst = false;
+    unawaited(_checkSchedule());
+  }
+
+  List<String> _schedStatusLines() {
+    if (!_schedEnabled) return [tr('Zeitpläne sind aus – alles läuft, wann immer du es startest.')];
+    if (_schedRules.isEmpty) return [tr('Noch keine Regeln – lege eine an oder nimm eine Vorlage.')];
+    final now = DateTime.now();
+    return [
+      for (final m in kScheduleModes)
+        if (!scheduleHasRules(_schedRules, m))
+          tr('{0}: keine Regeln, immer erlaubt', [_schedModeName(m)])
+        else if (scheduleIsAllowed(_schedRules, m, now))
+          tr('✅ {0}: jetzt erlaubt · wechselt {1}', [_schedModeName(m), _schedWhen(scheduleNextChange(_schedRules, m, now))]) +
+              ((m == 'playtime' || m == 'achievements') && _schedApplyParallel && scheduleParallelLimit(_schedRules, m, now) > 0
+                  ? ' · ${tr('max. {0} gleichzeitig', [scheduleParallelLimit(_schedRules, m, now)])}'
+                  : '')
+        else
+          tr('⏸ {0}: jetzt nicht erlaubt · wieder erlaubt {1}', [_schedModeName(m), _schedWhen(scheduleNextChange(_schedRules, m, now))]),
+    ];
+  }
+
+  String _schedOutsideLabel(String o) => switch (o) {
+        'pause' => tr('pausieren, später weiter (empfohlen)'),
+        'stop' => tr('ganz stoppen'),
+        _ => tr('weiterlaufen (Plan nur anzeigen)'),
+      };
+
+  String _schedPresetLabel(String key) => switch (key) {
+        'nights' => tr('Nachts 22:00–08:00 (empfohlen)'),
+        'workdays_daytime' => tr('Werktags 08:00–17:00 (während der Arbeit)'),
+        'weekend' => tr('Wochenende ganztags'),
+        _ => tr('Abends 18:00–23:00 sperren (du spielst selbst)'),
+      };
+
+  Widget _scheduleSettingsCard(AppPalette p) {
+    final small = TextStyle(color: p.muted, fontSize: 11.5);
+    final text = TextStyle(color: p.text, fontSize: 12.5);
+    return _settingsCard(p, tr('🕒 Idle-Zeitpläne'), [
+      Text(
+        tr('Lege selbst fest, wann welche Funktion laufen darf – z. B. Spielzeit nur nachts, Karten nur am Wochenende, abends nichts, wenn du zu Hause bist. Nichts ist vorgegeben: beliebig viele Regeln. Die Vorlagen sind nur Vorschläge.'),
+        style: small,
+      ),
+      const SizedBox(height: 6),
+      Row(children: [
+        Switch(
+          key: const ValueKey('schedule_enabled'),
+          value: _schedEnabled,
+          onChanged: (v) {
+            setState(() => _schedEnabled = v);
+            _schedSave();
+          },
+        ),
+        Text(tr('Idle-Zeitpläne verwenden'), style: text),
+      ]),
+      const SizedBox(height: 4),
+      for (final line in _schedStatusLines()) Text(line, style: TextStyle(color: p.accent, fontSize: 12)),
+      const SizedBox(height: 10),
+      Text(tr('Regeln (von oben nach unten; eine „Sperren“-Regel gewinnt immer gegen „Erlauben“):'), style: small),
+      const SizedBox(height: 4),
+      for (var i = 0; i < _schedRules.length; i++) _schedRuleTile(p, i),
+      Wrap(spacing: 8, runSpacing: 6, children: [
+        OutlinedButton.icon(
+          key: const ValueKey('schedule_add'),
+          onPressed: _schedRules.length >= kScheduleMaxRules ? null : () => unawaited(_schedEdit(null)),
+          icon: const Icon(Icons.add_rounded, size: 16),
+          label: Text(tr('Neue Regel')),
+        ),
+        PopupMenuButton<String>(
+          tooltip: tr('Vorlage'),
+          onSelected: (k) {
+            final tmpl = ScheduleRule.fromJson({...kSchedulePresets[k]!, 'name': _schedPresetLabel(k), 'modes': kScheduleModes})!;
+            unawaited(_schedEdit(null, template: tmpl));
+          },
+          itemBuilder: (_) => [
+            for (final k in kSchedulePresets.keys) PopupMenuItem(value: k, child: Text(_schedPresetLabel(k))),
+          ],
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+            child: Text('📋 ${tr('Vorlage')}', style: TextStyle(color: p.accent, fontWeight: FontWeight.w700, fontSize: 12.5)),
+          ),
+        ),
+      ]),
+      const SizedBox(height: 12),
+      Text(tr('Pro Funktion'), style: TextStyle(color: p.text, fontSize: 13, fontWeight: FontWeight.w800)),
+      const SizedBox(height: 4),
+      for (final m in kScheduleModes)
+        Wrap(crossAxisAlignment: WrapCrossAlignment.center, spacing: 10, runSpacing: 2, children: [
+          SizedBox(width: 120, child: Text(_schedModeName(m), style: text)),
+          Text(tr('Außerhalb der erlaubten Zeit …'), style: small),
+          DropdownButton<String>(
+            value: _schedModes[m]?.outside ?? 'pause',
+            dropdownColor: p.surface,
+            style: text,
+            items: [
+              for (final o in kScheduleOutside)
+                if (o != 'pause' || kSchedulePausable.contains(m))
+                  DropdownMenuItem(value: o, child: Text(_schedOutsideLabel(o))),
+            ],
+            onChanged: (v) {
+              if (v == null) return;
+              setState(() => _schedModes = {..._schedModes, m: ScheduleModeOption(outside: v, autoStart: _schedModes[m]?.autoStart ?? false)});
+              _schedSave();
+            },
+          ),
+          Row(mainAxisSize: MainAxisSize.min, children: [
+            Checkbox(
+              value: _schedModes[m]?.autoStart ?? false,
+              onChanged: (v) {
+                setState(() => _schedModes = {
+                      ..._schedModes,
+                      m: ScheduleModeOption(outside: _schedModes[m]?.outside ?? 'pause', autoStart: v ?? false),
+                    });
+                _schedSave();
+              },
+            ),
+            Text(tr('Zu Beginn der Zeit selbst starten'), style: small),
+          ]),
+        ]),
+      Text(
+        tr('Eine Funktion ohne eigene Regeln darf immer laufen. Free Packages lässt sich mitten im Einlösen nicht pausieren, deshalb wird es dann gestoppt.'),
+        style: small,
+      ),
+      const SizedBox(height: 6),
+      InkWell(
+        onTap: () => setState(() => _schedAdvanced = !_schedAdvanced),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 4),
+          child: Text('${tr('Erweitert')} ${_schedAdvanced ? '▾' : '▸'}',
+              style: TextStyle(color: p.accent, fontWeight: FontWeight.w700, fontSize: 12.5)),
+        ),
+      ),
+      if (_schedAdvanced) ...[
+        Row(children: [
+          Checkbox(
+            value: _schedLog,
+            onChanged: (v) {
+              setState(() => _schedLog = v ?? true);
+              _schedSave();
+            },
+          ),
+          Flexible(child: Text(tr('Jeden Wechsel ins Protokoll schreiben (empfohlen)'), style: text)),
+        ]),
+        Row(children: [
+          Checkbox(
+            value: _schedApplyParallel,
+            onChanged: (v) {
+              setState(() => _schedApplyParallel = v ?? true);
+              _schedSave();
+            },
+          ),
+          Flexible(child: Text(tr('Regeln dürfen „gleichzeitig“ verringern (empfohlen)'), style: text)),
+        ]),
+        Text(
+          tr('So wird entschieden: Es zählen nur Regeln, die an sind, die Funktion nennen und innerhalb ihrer Daten liegen. In einer „Sperren“-Regel läuft die Funktion nie. Gibt es mindestens eine „Erlauben“-Regel, läuft sie nur in einer davon. Ein Fenster über Mitternacht (22:00–06:00) gehört zu dem Tag, an dem es beginnt. Geprüft wird alle 15 Sekunden.'),
+          style: small,
+        ),
+      ],
+    ]);
+  }
+
+  Widget _schedRuleTile(AppPalette p, int i) {
+    final r = _schedRules[i];
+    return Container(
+      margin: const EdgeInsets.only(bottom: 6),
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+      decoration: BoxDecoration(
+        color: p.surface,
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(color: r.action == 'block' ? Colors.redAccent.withValues(alpha: 0.6) : p.cardBorder),
+      ),
+      child: Row(children: [
+        Switch(
+          value: r.enabled,
+          onChanged: (v) {
+            setState(() => _schedRules = [..._schedRules]..[i] = r.copyWith(enabled: v));
+            _schedSave();
+          },
+        ),
+        const SizedBox(width: 6),
+        Expanded(
+          child: InkWell(
+            onTap: () => unawaited(_schedEdit(i)),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(
+                '${r.name.isEmpty ? tr('Regel {0}', [i + 1]) : r.name} · ${r.action == 'block' ? tr('sperren') : tr('erlauben')}',
+                style: TextStyle(color: p.text, fontWeight: FontWeight.w700, fontSize: 12.5),
+              ),
+              Text(_schedDescribe(r), style: TextStyle(color: p.muted, fontSize: 11.5)),
+            ]),
+          ),
+        ),
+        PopupMenuButton<String>(
+          tooltip: tr('Mehr'),
+          onSelected: (a) {
+            final list = [..._schedRules];
+            switch (a) {
+              case 'edit':
+                unawaited(_schedEdit(i));
+                return;
+              case 'dup':
+                if (list.length >= kScheduleMaxRules) return;
+                list.insert(i + 1, r.copyWith(name: '${r.name} ${tr('(Kopie)')}'.trim()));
+              case 'up':
+                if (i == 0) return;
+                list[i] = list[i - 1];
+                list[i - 1] = r;
+              case 'down':
+                if (i >= list.length - 1) return;
+                list[i] = list[i + 1];
+                list[i + 1] = r;
+              case 'delete':
+                list.removeAt(i);
+            }
+            setState(() => _schedRules = list);
+            _schedSave();
+          },
+          itemBuilder: (_) => [
+            PopupMenuItem(value: 'edit', child: Text(tr('✏ Bearbeiten'))),
+            PopupMenuItem(value: 'dup', child: Text(tr('⧉ Duplizieren'))),
+            PopupMenuItem(value: 'up', child: Text(tr('▲ Nach oben'))),
+            PopupMenuItem(value: 'down', child: Text(tr('▼ Nach unten'))),
+            PopupMenuItem(value: 'delete', child: Text(tr('🗑 Löschen'))),
+          ],
+        ),
+      ]),
+    );
+  }
+
+  Future<void> _schedEdit(int? index, {ScheduleRule? template}) async {
+    final p = AppPalette.of(widget.preset);
+    var r = index != null ? _schedRules[index] : (template ?? const ScheduleRule());
+    final nameCtrl = TextEditingController(text: r.name);
+    final startCtrl = TextEditingController(text: r.start);
+    final endCtrl = TextEditingController(text: r.end);
+    final fromCtrl = TextEditingController(text: r.dateFrom);
+    final untilCtrl = TextEditingController(text: r.dateUntil);
+    final parCtrl = TextEditingController(text: '${r.maxParallel}');
+    var whole = r.wholeDay;
+    ScheduleRule collect() {
+      final start = scheduleParseTime(startCtrl.text, r.start);
+      return ScheduleRule.fromJson({
+        ...r.toJson(),
+        'name': nameCtrl.text,
+        'start': start,
+        'end': whole ? start : scheduleParseTime(endCtrl.text, r.end),
+        'date_from': fromCtrl.text,
+        'date_until': untilCtrl.text,
+        'max_parallel': int.tryParse(parCtrl.text.trim()) ?? 0,
+      })!;
+    }
+
+    final saved = await showDialog<ScheduleRule>(
+      context: context,
+      builder: (ctx) => StatefulBuilder(builder: (ctx, setD) {
+        final small = TextStyle(color: p.muted, fontSize: 11.5);
+        final cur = collect();
+        final now = DateTime.now();
+        final badDate = (fromCtrl.text.trim().isNotEmpty && cur.dateFrom.isEmpty) ||
+            (untilCtrl.text.trim().isNotEmpty && cur.dateUntil.isEmpty);
+        Widget label(String s) => Padding(
+              padding: const EdgeInsets.only(top: 10, bottom: 2),
+              child: Text(s, style: TextStyle(color: p.text, fontWeight: FontWeight.w700, fontSize: 12.5)),
+            );
+        return AlertDialog(
+          key: const ValueKey('schedule_dialog'),
+          backgroundColor: p.surface,
+          title: Text(tr('Zeitplan-Regel'), style: TextStyle(color: p.text, fontSize: 16)),
+          content: SizedBox(
+            width: 520,
+            child: SingleChildScrollView(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
+                TextField(controller: nameCtrl, decoration: InputDecoration(labelText: tr('Name')), onChanged: (_) => setD(() {})),
+                Row(children: [
+                  Checkbox(value: r.enabled, onChanged: (v) => setD(() => r = r.copyWith(enabled: v ?? true))),
+                  Text(tr('Regel ist an'), style: TextStyle(color: p.text)),
+                ]),
+                label(tr('Art')),
+                Wrap(spacing: 6, runSpacing: 4, children: [
+                  for (final a in kScheduleActions)
+                    ChoiceChip(
+                      key: ValueKey('schedule_action_$a'),
+                      selected: r.action == a,
+                      onSelected: (_) => setD(() => r = r.copyWith(action: a)),
+                      label: Text(a == 'allow' ? tr('Erlauben – darf nur in dieser Zeit laufen') : tr('Sperren – darf in dieser Zeit nicht laufen'),
+                          style: const TextStyle(fontSize: 12.5)),
+                    ),
+                ]),
+                label(tr('Wochentage')),
+                Wrap(spacing: 4, runSpacing: 4, children: [
+                  for (final d in kWeekdays)
+                    FilterChip(
+                      label: Text(_schedDayNames[d]),
+                      selected: r.days.contains(d),
+                      onSelected: (on) => setD(() {
+                        final days = {...r.days};
+                        on ? days.add(d) : days.remove(d);
+                        r = r.copyWith(days: days.toList()..sort());
+                      }),
+                    ),
+                ]),
+                Wrap(spacing: 4, children: [
+                  for (final (lbl, days) in [
+                    (tr('Alle'), kWeekdays),
+                    (tr('Mo–Fr'), const [0, 1, 2, 3, 4]),
+                    (tr('Sa+So'), const [5, 6]),
+                    (tr('Keine'), const <int>[]),
+                  ])
+                    TextButton(onPressed: () => setD(() => r = r.copyWith(days: List.of(days))), child: Text(lbl)),
+                ]),
+                label(tr('Uhrzeit')),
+                Row(children: [
+                  SizedBox(width: 80, child: TextField(controller: startCtrl, onChanged: (_) => setD(() {}))),
+                  const Text('  –  '),
+                  SizedBox(width: 80, child: TextField(controller: endCtrl, enabled: !whole, onChanged: (_) => setD(() {}))),
+                  const SizedBox(width: 10),
+                  Checkbox(value: whole, onChanged: (v) => setD(() => whole = v ?? false)),
+                  Text(tr('ganztags'), style: TextStyle(color: p.text)),
+                ]),
+                Text(tr('Von – bis, jede Minute möglich (z. B. 21:45). Ende früher als Beginn = über Mitternacht. Gleiche Zeit oder „ganztags“ = alle 24 Stunden.'), style: small),
+                label(tr('Für')),
+                Wrap(spacing: 4, runSpacing: 4, children: [
+                  for (final m in kScheduleModes)
+                    FilterChip(
+                      label: Text(_schedModeName(m)),
+                      selected: r.modes.contains(m),
+                      onSelected: (on) => setD(() {
+                        final modes = {...r.modes};
+                        on ? modes.add(m) : modes.remove(m);
+                        r = r.copyWith(modes: kScheduleModes.where(modes.contains).toList());
+                      }),
+                    ),
+                ]),
+                label(tr('Gültig von → bis')),
+                Row(children: [
+                  Expanded(child: TextField(controller: fromCtrl, decoration: const InputDecoration(hintText: '2026-12-21'), onChanged: (_) => setD(() {}))),
+                  const Text('  →  '),
+                  Expanded(child: TextField(controller: untilCtrl, decoration: const InputDecoration(hintText: '2026-12-22 20:00'), onChanged: (_) => setD(() {}))),
+                ]),
+                Text(tr('Optional: JJJJ-MM-TT oder JJJJ-MM-TT HH:MM, z. B. 2026-12-22 20:00. Leer = immer. Nach dem Ende zählt die Regel einfach nicht mehr.'), style: small),
+                label(tr('Spiele gleichzeitig')),
+                Row(children: [
+                  SizedBox(width: 60, child: TextField(controller: parCtrl, keyboardType: TextInputType.number, onChanged: (_) => setD(() {}))),
+                  const SizedBox(width: 8),
+                  Flexible(child: Text(tr('0 = wie in den Einstellungen (nur Spielzeit/Achievements, nur bei „Erlauben“)'), style: small)),
+                ]),
+                const SizedBox(height: 12),
+                Text(_schedDescribe(cur), style: TextStyle(color: p.accent, fontSize: 12)),
+                Text(
+                  scheduleRuleActiveNow(cur, now) ? tr('Gerade ist diese Regel aktiv.') : tr('Gerade ist diese Regel nicht aktiv.'),
+                  style: TextStyle(color: p.accent, fontSize: 12),
+                ),
+                if (badDate) Text(tr('⚠ Ein Datum wird nicht verstanden und ignoriert.'), style: const TextStyle(color: Colors.orangeAccent, fontSize: 12)),
+                if (cur.days.isEmpty || cur.modes.isEmpty)
+                  Text(tr('⚠ Kein Wochentag oder keine Funktion gewählt – die Regel bewirkt nichts.'),
+                      style: const TextStyle(color: Colors.orangeAccent, fontSize: 12)),
+              ]),
+            ),
+          ),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(ctx), child: Text(tr('Abbrechen'))),
+            FilledButton(onPressed: () => Navigator.pop(ctx, collect()), child: Text(tr('Speichern'))),
+          ],
+        );
+      }),
+    );
+    for (final c in [nameCtrl, startCtrl, endCtrl, fromCtrl, untilCtrl, parCtrl]) {
+      c.dispose();
+    }
+    if (saved == null || !mounted) return;
+    setState(() {
+      final list = [..._schedRules];
+      if (index == null) {
+        list.add(saved);
+      } else {
+        list[index] = saved;
+      }
+      _schedRules = list;
+    });
+    _schedSave();
   }
 
   // -- Trading card farming (#15) ---------------------------------------------
@@ -4792,6 +5353,12 @@ class _PreviewShellState extends State<PreviewShell>
           _cardsParallel = userState.config.cardsParallel;
           _cardsCheckMinutes = userState.config.cardsCheckMinutes;
           _pauseWhenPlaying = userState.config.pauseWhenPlaying;
+          _schedEnabled = userState.config.scheduleEnabled;
+          _schedRules = userState.config.scheduleRules;
+          _schedModes = scheduleModeOptionsFromJson(
+              scheduleModeOptionsToJson(userState.config.scheduleModes)); // fills missing functions
+          _schedLog = userState.config.scheduleLog;
+          _schedApplyParallel = userState.config.scheduleApplyParallel;
           _pauseIgnoreCtrl.text = (userState.config.pauseIgnore.toList()..sort()).join(', ');
           _gameDllDebug = userState.config.steamLibrary == 'game';
           _freeWatchHoursCtrl.text = '$_freeWatchHours';
@@ -5235,10 +5802,10 @@ class _PreviewShellState extends State<PreviewShell>
   }
 
   Future<void> _pumpPlaytimeSlots() async {
-    if (!_playtimeRunning || !_canRunNativeSteamworks || _disposed || _playtimePumpBusy || _ownPlayPaused) return;
+    if (!_playtimeRunning || !_canRunNativeSteamworks || _disposed || _playtimePumpBusy || _ptPaused) return;
     _playtimePumpBusy = true;
     try {
-      final room = _playtimeSlots - _workerMgr.activeCountForOwner('idle');
+      final room = _ptSlotsNow - _workerMgr.activeCountForOwner('idle');
       final todo = RunControl.nextPlaytimeGames(
         _games,
         room,
@@ -5501,8 +6068,8 @@ class _PreviewShellState extends State<PreviewShell>
   Future<void> _runRealAchLoop() async {
     while (_achRunning && !_disposed) {
       final activeAch = _workerMgr.activeCountForOwner('achievements');
-      final room = _ownPlayPaused ? 0 : _achSlots - activeAch;
-      if (_ownPlayPaused) {
+      final room = _achPaused ? 0 : _achSlotsNow - activeAch;
+      if (_achPaused) {
         await Future<void>.delayed(const Duration(seconds: 2));
         continue;
       }
@@ -11384,6 +11951,9 @@ class _PreviewShellState extends State<PreviewShell>
               style: TextStyle(color: p.muted, fontSize: 11.5),
             ),
           ]),
+
+          // Card 8 (v3.8.1): idle schedules
+          _scheduleSettingsCard(p),
           ]),
         ],
       ),

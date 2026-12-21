@@ -9,6 +9,13 @@ Steam Idle Automation besteht aus zwei eigenständigen Programmen. Jedes hat sei
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.8.1] – 2026-12-21
+
+### Neu – Idle-Zeitpläne: selbst bestimmen, wann jede Funktion laufen darf
+- **Regeln für jede Funktion:** *Einstellungen → Idle-Zeitpläne* nimmt beliebig viele Regeln (bis 50). Jede hat Wochentage, ein minutengenaues Zeitfenster (auch über Mitternacht oder ganztags), die Funktionen, für die sie gilt (Spielzeit, Achievements, Sammelkarten, Free Packages), *Erlauben* oder *Sperren*, einen optionalen Zeitraum (z. B. bis `2026-12-22 20:00`) und optional weniger Spiele gleichzeitig. Eine Sperren-Regel gewinnt immer. Die Vorlagen (nachts, werktags, Wochenende, abends sperren) sind nur Vorschläge – nichts ist vorgegeben.
+- **Pro Funktion:** was außerhalb der erlaubten Zeit passiert – pausieren und später weiter (empfohlen), ganz stoppen oder weiterlaufen und nur den Plan zeigen – und ob die Funktion zu Beginn ihrer Zeit selbst startet. Ein Live-Status zeigt für jede Funktion, ob sie gerade darf und wann sich das ändert; jeder Wechsel steht im Protokoll.
+- Beide Programme lesen dieselben Schlüssel in `config.json` (`schedule_enabled`, `schedule_rules`, `schedule_modes`, `schedule_log`, `schedule_apply_parallel`) – ein Plan aus dem einen Programm gilt auch im anderen.
+
 ## [3.7.7] – 2026-12-21
 
 ### Behoben – Cache-Verwaltung zeigt live die richtigen Zahlen

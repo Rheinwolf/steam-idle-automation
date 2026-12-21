@@ -103,6 +103,15 @@
 | `cache_refresh` | `{}` | キャッシュごとの更新ルール: `auto`、`never`、または完成後に N `minutes`/`hours`/`days` ごと。下限 60 分（カタログ、プロフィール確認、Free Packages）または 15 分 (3.7.4) |
 | `catalog_prices` | `false` | カタログ内の全有料アプリの現在価格と過去最安値を保存、最大 1 日 1 回 (3.7.4) |
 
+## アイドルのスケジュール
+| キー | 初期値 | 意味 |
+|---|---|---|
+| `schedule_enabled` | `false` | スケジュールのオン/オフ（3.8.1） |
+| `schedule_rules` | `[]` | 最大 50 ルール：`name`、`enabled`、`action`（`allow`/`block`）、`days`（0 = 月曜）、`start`/`end`（`HH:MM`、終了が開始より前 = 日付をまたぐ、同じ = 終日）、`modes`（`playtime`、`achievements`、`cards`、`free`）、`date_from`/`date_until`（`YYYY-MM-DD[ HH:MM]`）、`max_parallel`（0 = 変更なし） |
+| `schedule_modes` | `{}` | 機能ごと：`outside`（`pause`、`stop`、`ignore`）と `auto_start` |
+| `schedule_log` | `true` | 切り替えをすべてログに書く |
+| `schedule_apply_parallel` | `true` | ルールで同時ゲーム数を減らせる |
+
 ## ログ
 | キー | 初期値 | 意味 |
 |---|---|---|

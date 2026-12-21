@@ -103,6 +103,15 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `cache_refresh` | `{}` | regola di aggiornamento per cache: `auto`, `never` o ogni N `minutes`/`hours`/`days` quando completa; minimo 60 min (catalogo, controllo del profilo, Free Packages) o 15 min (3.7.4) |
 | `catalog_prices` | `false` | conservare il prezzo attuale e il minimo storico di ogni app a pagamento del catalogo, al massimo una volta al giorno (3.7.4) |
 
+## Pianificazioni di idle
+| Chiave | Predefinito | Significato |
+|---|---|---|
+| `schedule_enabled` | `false` | pianificazioni sì/no (3.8.1) |
+| `schedule_rules` | `[]` | fino a 50 regole: `name`, `enabled`, `action` (`allow`/`block`), `days` (0 = lunedì), `start`/`end` (`HH:MM`, fine prima dell'inizio = oltre la mezzanotte, uguale = tutto il giorno), `modes` (`playtime`, `achievements`, `cards`, `free`), `date_from`/`date_until` (`AAAA-MM-GG[ HH:MM]`), `max_parallel` (0 = invariato) |
+| `schedule_modes` | `{}` | per funzione: `outside` (`pause`, `stop`, `ignore`) e `auto_start` |
+| `schedule_log` | `true` | scrivere ogni cambio nel registro |
+| `schedule_apply_parallel` | `true` | le regole possono ridurre i giochi contemporanei |
+
 ## Registro
 | Chiave | Predefinito | Significato |
 |---|---|---|

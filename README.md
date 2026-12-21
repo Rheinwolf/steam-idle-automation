@@ -250,6 +250,7 @@ The program speaks **MCP** (Model Context Protocol), the open standard that Clau
 | 3.7.5 | Complete Windows release of 3.7.4 (Flutter tests also on Windows) | ✅ |
 | 3.7.6 | Always the newest SQLite in both programs, version shown in the cache management | ✅ |
 | 3.7.7 | Cache management live and correct, Free Packages cache with every kind | ✅ |
+| 3.8.1 | Idle schedules: when each function may run (rules, per function, date range) | ✅ |
 
 ## For developers
 

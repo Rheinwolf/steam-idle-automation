@@ -9,6 +9,13 @@ Steam Idle Automation 由两个独立程序组成，每个程序都有自己的�
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.8.1] – 2026-12-21
+
+### 新增 – 挂机计划：自己决定每个功能何时运行
+- **每个功能的规则：** *设置 → 挂机计划* 可以添加任意多条规则（最多 50 条）。每条规则包含星期几、精确到分钟的时间段（也可跨午夜或全天）、适用的功能（游戏时长、成就、集换式卡牌、Free Packages）、*允许* 或 *禁止*、可选的日期范围（例如到 `2026-12-22 20:00`），以及可选的更少同时运行游戏数。禁止规则总是优先。模板（夜间、工作日、周末、晚上禁止）只是建议——没有任何固定要求。
+- **按功能：** 在允许时间之外怎么做——暂停并稍后继续（推荐）、完全停止，或继续运行只显示计划——以及到了时间是否自动开始。实时状态显示每个功能现在能否运行、何时改变；每次切换都会写入日志。
+- 两个程序读取 `config.json` 中相同的键（`schedule_enabled`、`schedule_rules`、`schedule_modes`、`schedule_log`、`schedule_apply_parallel`），在一个程序中做的计划在另一个程序中同样有效。
+
 ## [3.7.7] – 2026-12-21
 
 ### 修复 – 缓存管理实时显示正确的数字

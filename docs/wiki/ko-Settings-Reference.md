@@ -103,6 +103,15 @@
 | `cache_refresh` | `{}` | 캐시별 새로 고침 규칙: `auto`, `never` 또는 완성 후 N `minutes`/`hours`/`days`마다; 하한 60분(카탈로그, 프로필 확인, Free Packages) 또는 15분 (3.7.4) |
 | `catalog_prices` | `false` | 카탈로그의 모든 유료 앱의 현재 가격과 역대 최저가 저장, 하루 최대 한 번 (3.7.4) |
 
+## 아이들 일정
+| 키 | 기본값 | 의미 |
+|---|---|---|
+| `schedule_enabled` | `false` | 일정 켜기/끄기 (3.8.1) |
+| `schedule_rules` | `[]` | 최대 50개 규칙: `name`, `enabled`, `action`(`allow`/`block`), `days`(0 = 월요일), `start`/`end`(`HH:MM`, 끝이 시작보다 이르면 자정을 넘김, 같으면 하루 종일), `modes`(`playtime`, `achievements`, `cards`, `free`), `date_from`/`date_until`(`YYYY-MM-DD[ HH:MM]`), `max_parallel`(0 = 그대로) |
+| `schedule_modes` | `{}` | 기능별: `outside`(`pause`, `stop`, `ignore`)와 `auto_start` |
+| `schedule_log` | `true` | 모든 전환을 로그에 기록 |
+| `schedule_apply_parallel` | `true` | 규칙이 동시 게임 수를 줄일 수 있음 |
+
 ## 로그
 | 키 | 기본값 | 의미 |
 |---|---|---|

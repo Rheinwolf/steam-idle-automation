@@ -103,6 +103,15 @@
 | `cache_refresh` | `{}` | قاعدة تحديث لكل ذاكرة: `auto` أو `never` أو كل N `minutes`/`hours`/`days` بعد الاكتمال؛ حد أدنى 60 دقيقة (الكتالوج، فحص الملف الشخصي، Free Packages) أو 15 دقيقة (3.7.4) |
 | `catalog_prices` | `false` | حفظ السعر الحالي وأدنى سعر تاريخي لكل تطبيق مدفوع في الكتالوج، مرة يوميًا على الأكثر (3.7.4) |
 
+## جداول التشغيل
+| المفتاح | الافتراضي | المعنى |
+|---|---|---|
+| `schedule_enabled` | `false` | تشغيل/إيقاف الجداول (3.8.1) |
+| `schedule_rules` | `[]` | حتى 50 قاعدة: `name`، `enabled`، `action` (`allow`/`block`)، `days` (0 = الاثنين)، `start`/`end` (`HH:MM`، النهاية قبل البداية = بعد منتصف الليل، متساويان = طوال اليوم)، `modes` (`playtime`، `achievements`، `cards`، `free`)، `date_from`/`date_until` (`YYYY-MM-DD[ HH:MM]`)، `max_parallel` (0 = دون تغيير) |
+| `schedule_modes` | `{}` | لكل وظيفة: `outside` (`pause`، `stop`، `ignore`) و`auto_start` |
+| `schedule_log` | `true` | كتابة كل تبديل في السجل |
+| `schedule_apply_parallel` | `true` | يمكن للقواعد خفض عدد الألعاب في الوقت نفسه |
+
 ## السجل
 | المفتاح | الافتراضي | المعنى |
 |---|---|---|

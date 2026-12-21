@@ -103,6 +103,15 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `cache_refresh` | `{}` | regla de actualización por caché: `auto`, `never` o cada N `minutes`/`hours`/`days` al estar completa; mínimo 60 min (catálogo, comprobación del perfil, Free Packages) o 15 min (3.7.4) |
 | `catalog_prices` | `false` | guardar el precio actual y el mínimo histórico de cada app de pago del catálogo, como mucho una vez al día (3.7.4) |
 
+## Horarios de idle
+| Clave | Defecto | Significado |
+|---|---|---|
+| `schedule_enabled` | `false` | horarios sí/no (3.8.1) |
+| `schedule_rules` | `[]` | hasta 50 reglas: `name`, `enabled`, `action` (`allow`/`block`), `days` (0 = lunes), `start`/`end` (`HH:MM`, fin antes del inicio = pasada la medianoche, igual = todo el día), `modes` (`playtime`, `achievements`, `cards`, `free`), `date_from`/`date_until` (`AAAA-MM-DD[ HH:MM]`), `max_parallel` (0 = sin cambio) |
+| `schedule_modes` | `{}` | por función: `outside` (`pause`, `stop`, `ignore`) y `auto_start` |
+| `schedule_log` | `true` | escribir cada cambio en el registro |
+| `schedule_apply_parallel` | `true` | las reglas pueden bajar el número de juegos a la vez |
+
 ## Registro
 | Clave | Defecto | Significado |
 |---|---|---|

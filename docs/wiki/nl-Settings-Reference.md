@@ -103,6 +103,15 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `cache_refresh` | `{}` | vernieuwingsregel per cache: `auto`, `never` of elke N `minutes`/`hours`/`days` zodra compleet; ondergrens 60 min (catalogus, profielcontrole, Free Packages) of 15 min (3.7.4) |
 | `catalog_prices` | `false` | de huidige en historisch laagste prijs van elke betaalde app in de catalogus bewaren, hoogstens één keer per dag (3.7.4) |
 
+## Idle-schema's
+| Sleutel | Standaard | Betekenis |
+|---|---|---|
+| `schedule_enabled` | `false` | schema's aan/uit (3.8.1) |
+| `schedule_rules` | `[]` | tot 50 regels: `name`, `enabled`, `action` (`allow`/`block`), `days` (0 = maandag), `start`/`end` (`HH:MM`, einde vóór begin = over middernacht, gelijk = hele dag), `modes` (`playtime`, `achievements`, `cards`, `free`), `date_from`/`date_until` (`JJJJ-MM-DD[ HH:MM]`), `max_parallel` (0 = ongewijzigd) |
+| `schedule_modes` | `{}` | per functie: `outside` (`pause`, `stop`, `ignore`) en `auto_start` |
+| `schedule_log` | `true` | elke wissel in het logboek schrijven |
+| `schedule_apply_parallel` | `true` | regels mogen het aantal spellen tegelijk verlagen |
+
 ## Logboek
 | Sleutel | Standaard | Betekenis |
 |---|---|---|

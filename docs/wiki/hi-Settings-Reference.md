@@ -103,6 +103,15 @@
 | `cache_refresh` | `{}` | हर कैश का रीफ़्रेश नियम: `auto`, `never` या पूरा होने के बाद हर N `minutes`/`hours`/`days`; न्यूनतम 60 मिनट (कैटलॉग, प्रोफ़ाइल जाँच, Free Packages) या 15 मिनट (3.7.4) |
 | `catalog_prices` | `false` | कैटलॉग के हर सशुल्क ऐप की मौजूदा और ऐतिहासिक न्यूनतम कीमत सहेजना, दिन में अधिकतम एक बार (3.7.4) |
 
+## आइडल शेड्यूल
+| कुंजी | डिफ़ॉल्ट | अर्थ |
+|---|---|---|
+| `schedule_enabled` | `false` | शेड्यूल चालू/बंद (3.8.1) |
+| `schedule_rules` | `[]` | 50 तक नियम: `name`, `enabled`, `action` (`allow`/`block`), `days` (0 = सोमवार), `start`/`end` (`HH:MM`, अंत शुरुआत से पहले = आधी रात के पार, बराबर = पूरा दिन), `modes` (`playtime`, `achievements`, `cards`, `free`), `date_from`/`date_until` (`YYYY-MM-DD[ HH:MM]`), `max_parallel` (0 = बिना बदलाव) |
+| `schedule_modes` | `{}` | हर फ़ंक्शन: `outside` (`pause`, `stop`, `ignore`) और `auto_start` |
+| `schedule_log` | `true` | हर बदलाव लॉग में लिखें |
+| `schedule_apply_parallel` | `true` | नियम एक साथ चलने वाले गेम घटा सकते हैं |
+
 ## लॉग
 | कुंजी | डिफ़ॉल्ट | अर्थ |
 |---|---|---|
