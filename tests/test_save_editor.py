@@ -145,7 +145,11 @@ class BinaryFormatTests(Base):
         doc.set(cell, "99")
         made = doc.save(self.bk, appid=10)
         self.assertTrue(made.is_file())
-        rows = sqlite3.connect(p).execute("select item, n from inv order by rowid").fetchall()
+        con = sqlite3.connect(p)
+        try:  # close it: Windows cannot delete the temp folder while the file is open
+            rows = con.execute("select item, n from inv order by rowid").fetchall()
+        finally:
+            con.close()
         self.assertEqual(rows, [("sword", 1), ("potion", 99)])
 
     def test_gzip_and_zlib_repacked(self) -> None:
