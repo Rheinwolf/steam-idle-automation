@@ -84,3 +84,5 @@ Checks every N hours for new giveaways (`free_watch_hours`, 0 = off) and claims 
 ## Clean up free licenses (3.1.3)
 
 Lists free licenses on your account with type (game, demo, DLC, software) and achievements. Remove the ones you don't want (e.g. all demos). **Games with achievements are protected** by default.
+
+**Why did Free Packages suddenly show ~29,000 entries instead of ~24,700?** Up to 3.8.7 the whole-Steam catalog added about 4,600 announced but unreleased (*Coming soon*) games that Steam calls free. No demos were added. Since 3.8.8 they stay in the cache and only show up once released.

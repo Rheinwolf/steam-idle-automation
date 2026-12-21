@@ -16,6 +16,13 @@ Steam Idle Automation bestaat uit twee zelfstandige programma's, elk met een eig
 - **Eén klik naar de editor:** *✏ Savegame bewerken…*, *💾 Nu back-uppen*, *📂 Map openen* en *Locaties tonen* werken op het gekozen spel; *📄 Willekeurig bestand openen…* opent een savegame die de zoekfunctie niet vond. Voorheen zat de editor vier klikken diep onder *Instellingen → Extra's → Savegames*.
 - **Rechtsklik in de spellenlijst:** *✏ Savegame bewerken…* opent de editor direct voor dat spel, *🗂 Savegames …* opent het back-upvenster met het spel al geselecteerd.
 - **Opties onder ‘Geavanceerd’, aanbevolen standaarden:** automatisch zoeken bij het openen van het tabblad, ook savegames van spellen buiten de bibliotheek tonen, back-ups tonen en wat een dubbelklik doet (bewerken, locaties, map, back-up; in het Flutter-programma lang drukken). Opgeslagen in `config.json` (`savetab_*`).
+## [3.8.8] – 2026-12-21
+
+### Opgelost – Free Packages toonde nog niet uitgebrachte games
+- **Ongeveer 4.600 dode regels minder:** de complete Steam-catalogus zette elke app die Steam "gratis" noemt in de Free Packages-lijst – ook duizenden games die als *Binnenkort beschikbaar* zijn aangekondigd en nooit uitkwamen. Daarvoor valt niets aan een account toe te voegen; daarom groeide de lijst van ongeveer 24.700 naar ongeveer 29.400, hoewel het demofilter uit stond (er zaten geen demo's in). De catalogus onthoudt nu ook de releasestatus; niet uitgebrachte apps blijven in de cache en verschijnen vanzelf in Free Packages op de dag dat Steam ze uitbrengt – zonder nieuwe scan.
+- **Statusregel telt alleen wat getoond wordt:** terwijl de verborgen demoscan liep (die houdt demo's klaar voor de demoschakelaar), toonde een rate-limitmelding de demoaantallen ("35.425 / 35.425"). Nu staan daar de aantallen van de zichtbare lijst.
+- **Na het bijwerken:** de catalogus vraagt Steam één keer de releasestatus van zijn gratis apps (een paar minuten, op de achtergrond); tot dan blijven die catalogus-aanvullingen weg.
+- **Tests:** +3 Python (`tests/test_catalog.py`, `tests/test_free_all_kinds.py`), +1 Flutter (`test/catalog_test.dart`)
 
 ## [3.8.5] – 2026-12-21
 

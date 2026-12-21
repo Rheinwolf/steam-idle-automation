@@ -248,6 +248,7 @@ Het programma spreekt **MCP** (Model Context Protocol), de open standaard die Cl
 | 3.8.5 | Native iPhone-app met Liquid Glass (iOS 26), nieuwe app-iconen, 26 ontwerpopties | ✅ |
 | 3.8.6 | Flutter-interface in 17 talen, volgt de systeemtaal | ✅ |
 | 3.8.7 | Fix: Python-venster bevroor bij "Naar updates zoeken" | ✅ |
+| 3.8.8 | Fix: Free Packages toont geen niet-uitgebrachte ("Binnenkort") games meer | ✅ |
 | 3.9.0 | Eigen tabblad Savegames: hele bibliotheek doorzoeken, savegames met één klik bewerken, back-uppen of openen; rechtsklik → Savegame bewerken | ✅ |
 
 ## Community

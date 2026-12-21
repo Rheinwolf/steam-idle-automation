@@ -16,6 +16,13 @@ Steam Idle Automation consists of two separate programs. Each one has its own ch
 - **One click to the editor:** *✏ Edit save…*, *💾 Back up now*, *📂 Open folder* and *Show places* work on the selected game; *📄 Open any file…* opens a save the search did not find. Before, the savegame editor was four clicks deep under *Settings → Extras → Savegames*.
 - **Right-click in the game list:** *✏ Edit save…* opens the editor for that game right away, *🗂 Savegames …* opens the backup window with the game already selected.
 - **Options under Advanced, recommended defaults:** search automatically when the tab opens, also list saves of games that are not in the library, show backups, and what a double-click does (edit, show places, open folder, back up; in the Flutter program a long press). Stored in `config.json` (`savetab_*`).
+## [3.8.8] – 2026-12-21
+
+### Fixed – Free Packages listed unreleased games
+- **About 4,600 fewer dead entries:** the whole-Steam catalog added every app Steam calls "free" to the Free Packages list – including thousands of games that are announced as *Coming soon* and were never released. There is nothing to add to an account for them, so the list grew from about 24,700 to about 29,400 although the demo filter was off (no demos were in it). The catalog now also stores the release state; unreleased apps stay in the cache and appear in Free Packages by themselves on the day Steam releases them – no new scan.
+- **Status line counts only what is shown:** while the hidden demo scan ran (it keeps demos ready for the demo switch), a rate-limit message showed the demo numbers ("35,425 / 35,425"). It now shows the numbers of the visible list.
+- **After updating:** the catalog asks Steam once for the release state of its free apps (a few minutes, in the background); until then those catalog extras are left out.
+- **Tests:** +3 Python (`tests/test_catalog.py`, `tests/test_free_all_kinds.py`), +1 Flutter (`test/catalog_test.dart`)
 
 ## [3.8.5] – 2026-12-21
 
