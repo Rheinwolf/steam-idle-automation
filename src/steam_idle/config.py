@@ -542,6 +542,29 @@ class Settings:
     cards_check_minutes: int = 20          # card farming: look at the badges page every N minutes
     pause_when_playing: bool = True        # #16: stop idling while you play a game yourself
     pause_ignore: list[int] = field(default_factory=list)  # extra AppIDs that do not count as "playing"
+    # v3.8.4 savegame editor: defaults = recommended (see save_editor.Options)
+    save_editor_backup: bool = True        # copy every file before it is changed
+    save_editor_backup_keep: int = 20      # copies per game (0 = keep all)
+    save_editor_full_backup: bool = False  # also a full ZIP of the game's saves before the first change
+    save_editor_confirm: bool = True       # list the changes and ask before writing
+    save_editor_keep_types: bool = True    # numbers stay numbers, true/false stays true/false
+    save_editor_check_changed: bool = True  # stop when the game changed the file meanwhile
+    save_editor_decompress: bool = True    # unpack gzip/zlib saves (and pack them again)
+    save_editor_hex_fallback: bool = True  # unknown formats open in the hex view
+    save_editor_max_mb: int = 64           # bigger files open read-only
+    save_editor_sqlite_rows: int = 5000    # rows per table
+    save_editor_case: bool = False         # search: match case
+    save_editor_regex: bool = False        # search: regular expressions
+    save_editor_keys: bool = True          # search in names/paths
+    save_editor_values: bool = True        # search in values
+    save_editor_whole: bool = False        # search: whole value only
+    save_editor_hex_width: int = 16        # bytes per hex row
+    save_editor_endian: str = "little"     # little | big (hex number search)
+    save_editor_json_indent: str = "auto"  # auto (keep layout) | 0 | 2 | 4 | tab
+    save_editor_encoding: str = "auto"     # auto | utf-8 | utf-16 | cp1252 | latin-1
+    save_editor_registry: bool = True      # Windows: edit the game's registry keys (Unity PlayerPrefs)
+    save_editor_list_all: bool = False     # list every file of the save places, not only known formats
+    save_editor_format_map: str = ""       # own rules, e.g. "sav=json; dat=hex"
     # v3.8.0 stats & achievement editor (B): every safety rule is an option, defaults = recommended
     stats_editor_enabled: bool = True
     stats_confirm: str = "always"            # always | warnings | never
@@ -714,6 +737,13 @@ def load_settings(path: Optional[Path] = None) -> Settings:
         settings.savegame_ludusavi_extra_roots = _lud.normalize_roots(settings.savegame_ludusavi_extra_roots)
         url = str(settings.savegame_ludusavi_url or "").strip()
         settings.savegame_ludusavi_url = url if url.startswith("https://") and url != _lud.MANIFEST_URL else ""
+    except Exception:  # noqa: BLE001
+        pass
+    try:
+        from . import save_editor as _se
+        o = _se.options_from(settings)
+        for name, value in o.__dict__.items():
+            setattr(settings, "save_editor_" + name, value)
     except Exception:  # noqa: BLE001
         pass
     try:

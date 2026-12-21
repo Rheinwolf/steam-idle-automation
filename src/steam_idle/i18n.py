@@ -3043,6 +3043,12 @@ TEXTS = {
     },
 }
 
+# v3.8.4: savegame editor texts live in their own file
+from .i18n_save_editor import TEXTS as _SAVE_EDITOR_TEXTS  # noqa: E402
+
+for _lang, _texts in _SAVE_EDITOR_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
 LANGUAGE_NAMES = {"en": "English", "de": "Deutsch"}
 
 

@@ -9,6 +9,7 @@ import queue
 import random
 import re
 import ssl
+import sqlite3
 import subprocess
 import tempfile
 import sys
@@ -79,7 +80,7 @@ from .steam_login import LoginCaptureResult, capture_steam_login, clear_login_pr
 from .steamworks import SteamworksError, find_dll
 from .virtual_table import VirtualTable
 from . import handoff, self_update
-from . import ai_server, autostart, catalog, ludusavi, stats_editor, tray, tray_panel, window_memory, card_farming, profile_features, collections_tidy, dialog_place, free_watch, play_detect, key_redeem, license_cleanup, mcp_setup, price_target, purchase_result, qrcodegen, refund_guard, remote_server, remote_tls, savegames, stats_dashboard, storage, updater, wishlist
+from . import ai_server, autostart, catalog, ludusavi, save_editor, stats_editor, tray, tray_panel, window_memory, card_farming, profile_features, collections_tidy, dialog_place, free_watch, play_detect, key_redeem, license_cleanup, mcp_setup, price_target, purchase_result, qrcodegen, refund_guard, remote_server, remote_tls, savegames, stats_dashboard, storage, updater, wishlist
 
 # Emergency brake for silent session renewals inside the Free Packages pipeline
 RENEW_BRAKE_MAX = 3
@@ -8608,6 +8609,16 @@ class App:
         games_tree.bind("<Double-1>", show_places)
         ttk.Button(buttons, text=t("lud_places_btn"), command=show_places).pack(side="left", padx=(6, 0))
 
+        def edit_selected() -> None:
+            sel = games_tree.selection()
+            if not sel:
+                nb.select(games_tab)
+                status.set(t("save_pick_first"))
+                return
+            apply_options()
+            self._open_save_editor(win, state["saves"][int(sel[0])])
+        ttk.Button(buttons, text=t("sed_open_btn"), command=edit_selected).pack(side="left", padx=(6, 0))
+
         def lud_refresh(force: bool = False) -> None:
             apply_options()
             lud_status.set(t("lud_downloading"))
@@ -8652,6 +8663,525 @@ class App:
         ttk.Button(buttons, text=t("free_skipped_close"), command=close).pack(side="right")
         win.protocol("WM_DELETE_WINDOW", close)
         load()
+
+    # -- Savegame editor (v3.8.4) ---------------------------------------------
+    def _save_editor_root(self) -> Path:
+        return self._savegame_dir() / "editor"
+
+    def _open_save_editor(self, parent: tk.Misc, save: Optional["savegames.SaveSet"] = None,
+                          file: Optional[Path] = None) -> None:
+        """Window: change values inside a game's save files (JSON, INI, XML, plist, SQLite, registry, hex)."""
+        t = self.t
+        st = self.settings
+        appid = int(getattr(save, "appid", 0) or 0)
+        title = save.name if save is not None else (file.name if file else "")
+        win = tk.Toplevel(parent)
+        win.title(t("sed_title", name=title))
+        win.geometry("1280x860")
+        win.transient(parent)
+        frame = ttk.Frame(win, padding=10)
+        frame.pack(fill="both", expand=True)
+        ttk.Label(frame, text=t("sed_hint"), style="Muted.TLabel", wraplength=1220,
+                  justify="left").pack(anchor="w", pady=(0, 6))
+
+        # ---- options: basic row + "Advanced" fold-out (all saved in config.json)
+        bools = ("backup", "full_backup", "confirm", "keep_types", "check_changed", "decompress", "hex_fallback",
+                 "registry", "list_all", "case", "regex", "keys", "values", "whole")
+        v_bool = {n: tk.BooleanVar(value=bool(getattr(st, "save_editor_" + n))) for n in bools}
+        v_keep = tk.StringVar(value=str(st.save_editor_backup_keep))
+        v_max_mb = tk.StringVar(value=str(st.save_editor_max_mb))
+        v_rows = tk.StringVar(value=str(st.save_editor_sqlite_rows))
+        v_width = tk.StringVar(value=str(st.save_editor_hex_width))
+        v_endian = tk.StringVar(value=st.save_editor_endian)
+        v_indent = tk.StringVar(value=st.save_editor_json_indent)
+        v_enc = tk.StringVar(value=st.save_editor_encoding)
+        v_map = tk.StringVar(value=st.save_editor_format_map)
+
+        def apply_options() -> "save_editor.Options":
+            for n, var in v_bool.items():
+                setattr(st, "save_editor_" + n, bool(var.get()))
+            st.save_editor_backup_keep = v_keep.get()
+            st.save_editor_max_mb = v_max_mb.get()
+            st.save_editor_sqlite_rows = v_rows.get()
+            st.save_editor_hex_width = v_width.get()
+            st.save_editor_endian = v_endian.get()
+            st.save_editor_json_indent = v_indent.get()
+            st.save_editor_encoding = v_enc.get()
+            st.save_editor_format_map = v_map.get()
+            o = save_editor.options_from(st)
+            for name, value in o.__dict__.items():
+                setattr(st, "save_editor_" + name, value)
+            try:
+                self._save_settings(st)
+            except OSError:
+                pass
+            return o
+
+        top = ttk.Frame(frame)
+        top.pack(fill="x")
+        ttk.Checkbutton(top, text=t("sed_opt_backup"), variable=v_bool["backup"]).pack(side="left")
+        ttk.Checkbutton(top, text=t("sed_opt_confirm"), variable=v_bool["confirm"]).pack(side="left", padx=(12, 0))
+        ttk.Checkbutton(top, text=t("sed_opt_keep_types"), variable=v_bool["keep_types"]).pack(side="left",
+                                                                                            padx=(12, 0))
+        adv = ttk.LabelFrame(frame, text=t("lud_advanced"), padding=6)
+        adv_btn = ttk.Button(top, text=t("lud_advanced") + " ▸")
+        adv_btn.pack(side="right")
+        grid = ttk.Frame(adv)
+        grid.pack(fill="x")
+        for i, n in enumerate(("full_backup", "check_changed", "decompress", "hex_fallback", "registry", "list_all")):
+            ttk.Checkbutton(grid, text=t("sed_opt_" + n), variable=v_bool[n]).grid(
+                row=i // 3, column=i % 3, sticky="w", padx=(0, 18), pady=1)
+        nums = ttk.Frame(adv)
+        nums.pack(fill="x", pady=(4, 0))
+        for label, var, lo, hi in (("sed_opt_backup_keep", v_keep, 0, 999), ("sed_opt_max_mb", v_max_mb, 1, 4096),
+                                   ("sed_opt_sqlite_rows", v_rows, 10, 1_000_000), ("sed_opt_hex_width", v_width, 4, 64)):
+            ttk.Label(nums, text=t(label)).pack(side="left")
+            ttk.Spinbox(nums, from_=lo, to=hi, textvariable=var, width=8).pack(side="left", padx=(4, 14))
+        combos = ttk.Frame(adv)
+        combos.pack(fill="x", pady=(4, 0))
+        for label, var, values in (("sed_opt_json_indent", v_indent, save_editor.INDENTS),
+                                   ("sed_opt_encoding", v_enc, save_editor.ENCODINGS),
+                                   ("sed_opt_endian", v_endian, save_editor.ENDIANS)):
+            ttk.Label(combos, text=t(label)).pack(side="left")
+            ttk.Combobox(combos, textvariable=var, values=list(values), state="readonly",
+                         width=9).pack(side="left", padx=(4, 14))
+        maprow = ttk.Frame(adv)
+        maprow.pack(fill="x", pady=(4, 0))
+        ttk.Label(maprow, text=t("sed_opt_format_map")).pack(side="left")
+        ttk.Entry(maprow, textvariable=v_map).pack(side="left", fill="x", expand=True, padx=(4, 0))
+        ttk.Label(adv, text=t("sed_adv_hint"), style="Muted.TLabel", wraplength=1200,
+                  justify="left").pack(anchor="w", pady=(4, 0))
+        adv_open = tk.BooleanVar(value=False)
+
+        def toggle_adv() -> None:
+            adv_open.set(not adv_open.get())
+            if adv_open.get():
+                adv.pack(fill="x", pady=(4, 0), after=top)
+                adv_btn.configure(text=t("lud_advanced") + " ▾")
+            else:
+                adv.pack_forget()
+                adv_btn.configure(text=t("lud_advanced") + " ▸")
+                apply_options()
+        adv_btn.configure(command=toggle_adv)
+
+        # ---- left: files of the game, right: entries of the open file
+        panes = ttk.PanedWindow(frame, orient="horizontal")
+        panes.pack(fill="both", expand=True, pady=(6, 0))
+        left = ttk.Frame(panes, padding=(0, 0, 6, 0))
+        right = ttk.Frame(panes)
+        panes.add(left, weight=2)
+        panes.add(right, weight=5)
+        f_cols = ("file", "fmt", "size")
+        files_tree = ttk.Treeview(left, columns=f_cols, show="tree headings", selectmode="browse")
+        files_tree.heading("#0", text=t("sed_col_place"))
+        files_tree.column("#0", width=110)
+        for col, width in zip(f_cols, (180, 60, 70)):
+            files_tree.heading(col, text=t("sed_col_" + col))
+            files_tree.column(col, width=width, anchor="w" if col == "file" else "center")
+        files_tree.pack(fill="both", expand=True)
+        lbtn = ttk.Frame(left)
+        lbtn.pack(fill="x", pady=(4, 0))
+        doc_label = tk.StringVar(value=t("sed_pick_file"))
+        ttk.Label(right, textvariable=doc_label, wraplength=880, justify="left").pack(anchor="w")
+        bar = ttk.Frame(right)
+        bar.pack(fill="x", pady=(4, 0))
+        ttk.Label(bar, text=t("sed_find")).pack(side="left")
+        v_query = tk.StringVar()
+        q_entry = ttk.Entry(bar, textvariable=v_query, width=22)
+        q_entry.pack(side="left", padx=(4, 6), fill="x", expand=True)
+        v_repl = tk.StringVar()
+        v_htype = tk.StringVar(value="auto")
+        htype_box = ttk.Combobox(bar, textvariable=v_htype, values=list(save_editor.HEX_TYPES), state="readonly",
+                                 width=7)
+        bar2 = ttk.Frame(right)
+        bar2.pack(fill="x", pady=(2, 0))
+        bar3 = ttk.Frame(right)
+        bar3.pack(fill="x", pady=(2, 0))
+        ttk.Label(bar3, text=t("sed_replace_with")).pack(side="left")
+        ttk.Entry(bar3, textvariable=v_repl).pack(side="left", padx=(4, 6), fill="x", expand=True)
+        for n in ("case", "regex", "keys", "values", "whole"):
+            ttk.Checkbutton(bar2, text=t("sed_opt_" + n), variable=v_bool[n],
+                            command=lambda: refresh()).pack(side="left", padx=(0, 10))
+        e_cols = ("path", "kind", "value")
+        entries_tree = ttk.Treeview(right, columns=e_cols, show="headings", selectmode="extended")
+        for col, width in zip(e_cols, (360, 70, 440)):
+            entries_tree.heading(col, text=t("sed_col_" + col))
+            entries_tree.column(col, width=width, anchor="center" if col == "kind" else "w")
+        ysb = ttk.Scrollbar(right, orient="vertical", command=entries_tree.yview)
+        entries_tree.configure(yscrollcommand=ysb.set)
+        ysb.pack(side="right", fill="y", pady=(4, 0))
+        entries_tree.pack(fill="both", expand=True, pady=(4, 0))
+        status = tk.StringVar(value="")
+        ttk.Label(frame, textvariable=status, style="Muted.TLabel", wraplength=1220,
+                  justify="left").pack(anchor="w", pady=(6, 0))
+        buttons = ttk.Frame(frame)
+        buttons.pack(fill="x", pady=(6, 0))
+        SHOW_MAX = 20000
+        state: dict = {"files": {}, "doc": None, "shown": [], "hits": None, "full_done": False}
+
+        def when(stamp: float) -> str:
+            return time.strftime("%d.%m.%Y %H:%M", time.localtime(stamp)) if stamp else "–"
+
+        # ---- files
+        def load_files() -> None:
+            opts = apply_options()
+            files_tree.delete(*files_tree.get_children())
+            state["files"] = {}
+            items = save_editor.list_files(save, opts) if save is not None else []
+            groups: dict[str, str] = {}
+            for i, f in enumerate(items):
+                g = groups.get(f.root)
+                if g is None:
+                    g = files_tree.insert("", "end", text=f.root, open=True)
+                    groups[f.root] = g
+                iid = files_tree.insert(g, "end", text="", values=(f.rel, f.fmt or "?", storage.human_size(f.size)))
+                state["files"][iid] = ("file", f.path)
+            if save is not None and opts.registry and getattr(save, "registry", None):
+                if save_editor.registry_backend() is not None:
+                    g = files_tree.insert("", "end", text=t("lud_kind_registry"), open=True)
+                    for key in save.registry:
+                        iid = files_tree.insert(g, "end", text="", values=(key.key, "registry", ""))
+                        state["files"][iid] = ("registry", key.key)
+            if file is not None:
+                g = files_tree.insert("", "end", text=t("sed_other_file"), open=True)
+                iid = files_tree.insert(g, "end", text="", values=(str(file), save_editor.guess_format(file, opts),
+                                                                  storage.human_size(file.stat().st_size)
+                                                                  if file.exists() else ""))
+                state["files"][iid] = ("file", file)
+            if not state["files"]:
+                status.set(t("sed_no_files"))
+            else:
+                status.set(t("sed_files", n=len(items)))
+
+        def confirm_discard() -> bool:
+            doc = state["doc"]
+            if doc is None or not doc.dirty:
+                return True
+            return messagebox.askyesno(t("sed_title", name=title), t("sed_discard", n=len(doc.changes)), parent=win)
+
+        def open_item(kind: str, target, fmt: str = "") -> None:
+            if not confirm_discard():
+                return
+            opts = apply_options()
+            try:
+                if kind == "registry":
+                    doc = save_editor.open_registry(target, opts)
+                else:
+                    doc = save_editor.open_file(Path(target), opts, fmt=fmt)
+            except (OSError, save_editor.EditorError) as exc:
+                messagebox.showwarning(t("sed_title", name=title), t("sed_open_failed", detail=str(exc)), parent=win)
+                return
+            state["doc"] = doc
+            state["hits"] = None
+            if doc.fmt == "hex":
+                htype_box.pack(side="left", padx=(0, 6), before=search_btn)
+            else:
+                htype_box.pack_forget()
+            refresh()
+            describe()
+
+        def describe() -> None:
+            doc = state["doc"]
+            if doc is None:
+                doc_label.set(t("sed_pick_file"))
+                return
+            name = doc.label or str(doc.path)
+            bits = [t("sed_fmt_" + doc.fmt)]
+            if doc.wrap:
+                bits.append(t("sed_packed", how=doc.wrap))
+            if doc.readonly:
+                bits.append(t("sed_readonly"))
+            if doc.dirty:
+                bits.append(t("sed_unsaved", n=len(doc.changes)))
+            doc_label.set(f"{name}\n" + " · ".join(bits))
+
+        def on_file(_event=None) -> None:
+            sel = files_tree.selection()
+            if sel and sel[0] in state["files"]:
+                kind, target = state["files"][sel[0]]
+                open_item(kind, target)
+        files_tree.bind("<<TreeviewSelect>>", on_file)
+
+        # ---- entries
+        def refresh() -> None:
+            doc = state["doc"]
+            entries_tree.delete(*entries_tree.get_children())
+            state["shown"] = []
+            if doc is None:
+                return
+            if state["hits"] is not None:
+                for i, (off, label, raw) in enumerate(state["hits"][:SHOW_MAX]):
+                    entries_tree.insert("", "end", iid=f"h{i}", values=(f"{off:08X}", label, raw.hex(" ")))
+                return
+            opts = apply_options()
+            entries = doc.entries()
+            query = v_query.get()
+            if query and doc.fmt != "hex":
+                try:
+                    entries = [m.entry for m in save_editor.search(entries, query, opts)]
+                except save_editor.EditorError as exc:
+                    status.set(t("sed_bad_query", detail=str(exc)))
+                    return
+            state["shown"] = entries[:SHOW_MAX]
+            for i, e in enumerate(state["shown"]):
+                if doc.fmt == "hex":
+                    ascii_ = "".join(chr(b) if 32 <= b < 127 else "." for b in e.value)
+                    shown = f"{e.text()}   {ascii_}"
+                else:
+                    shown = e.text()
+                    if len(shown) > 300:
+                        shown = shown[:300] + "…"
+                entries_tree.insert("", "end", iid=str(i), values=(e.path, e.kind, shown.replace("\n", "⏎")))
+            extra = t("sed_shown_max", n=SHOW_MAX) if len(entries) > SHOW_MAX else ""
+            status.set(t("sed_entries", n=len(entries)) + (" " + extra if extra else ""))
+
+        def edit_dialog(entry: "save_editor.Entry") -> None:
+            doc = state["doc"]
+            if doc is None:
+                return
+            if doc.readonly or not entry.editable:
+                status.set(t("sed_not_editable"))
+                return
+            dlg = tk.Toplevel(win)
+            dlg.title(t("sed_edit_title"))
+            dlg.transient(win)
+            body = ttk.Frame(dlg, padding=10)
+            body.pack(fill="both", expand=True)
+            ttk.Label(body, text=entry.path, wraplength=640).pack(anchor="w")
+            ttk.Label(body, text=t("sed_old_value", value=entry.text()[:500]), style="Muted.TLabel",
+                      wraplength=640).pack(anchor="w", pady=(2, 6))
+            multi = entry.kind in ("str", "bytes") and (len(entry.text()) > 60 or "\n" in entry.text())
+            if multi:
+                txt = tk.Text(body, width=80, height=10, wrap="word")
+                txt.insert("1.0", entry.text())
+                txt.pack(fill="both", expand=True)
+                get_text = lambda: txt.get("1.0", "end-1c")  # noqa: E731
+            else:
+                v_new = tk.StringVar(value=entry.text())
+                ent = ttk.Entry(body, textvariable=v_new, width=70)
+                ent.pack(fill="x")
+                ent.focus_set()
+                ent.select_range(0, "end")
+                get_text = v_new.get
+            row = ttk.Frame(body)
+            row.pack(fill="x", pady=(6, 0))
+            ttk.Label(row, text=t("sed_col_kind")).pack(side="left")
+            v_kind = tk.StringVar(value=entry.kind)
+            ttk.Combobox(row, textvariable=v_kind, values=list(save_editor.KINDS), width=8,
+                         state="readonly" if not doc.options.keep_types else "disabled").pack(side="left", padx=(4, 0))
+            decoded = save_editor.b64_view(entry.text()) if entry.kind == "str" else None
+            if decoded:
+                ttk.Label(body, text=t("sed_base64", text=decoded[:400]), style="Muted.TLabel",
+                          wraplength=640, justify="left").pack(anchor="w", pady=(6, 0))
+            err = tk.StringVar(value="")
+            ttk.Label(body, textvariable=err, foreground="#ff7b72").pack(anchor="w")
+
+            def ok(_e=None) -> None:
+                try:
+                    kind = v_kind.get() if v_kind.get() != entry.kind else None
+                    doc.set(entry, get_text(), kind)
+                except save_editor.EditorError as exc:
+                    err.set(t("sed_bad_value", detail=str(exc)))
+                    return
+                dlg.destroy()
+                refresh()
+                describe()
+            btns = ttk.Frame(body)
+            btns.pack(fill="x", pady=(8, 0))
+            ttk.Button(btns, text="OK", style="Accent.TButton", command=ok).pack(side="right")
+            ttk.Button(btns, text=t("sed_cancel"), command=dlg.destroy).pack(side="right", padx=(0, 6))
+            if not multi:
+                dlg.bind("<Return>", ok)
+            dlg.bind("<Escape>", lambda _e: dlg.destroy())
+
+        def hex_hit_dialog(hit: tuple) -> None:
+            doc = state["doc"]
+            off, label, raw = hit
+            if label in ("utf8", "utf16", "hex"):
+                new = simpledialog.askstring(t("sed_edit_title"), t("sed_hex_new_text", off=f"{off:08X}"),
+                                             parent=win)
+                if new is None:
+                    return
+                enc = dict(save_editor.encode_needle(new, label, doc.options.endian))[label]
+                if len(enc) != len(raw):
+                    status.set(t("sed_same_length", n=len(raw)))
+                    return
+                doc.patch(off, enc)
+            else:
+                new = simpledialog.askstring(t("sed_edit_title"), t("sed_hex_new_value", off=f"{off:08X}", kind=label),
+                                             parent=win)
+                if new is None:
+                    return
+                try:
+                    save_editor.hex_replace(doc, off, label, new)
+                except (save_editor.EditorError, ValueError) as exc:
+                    status.set(t("sed_bad_value", detail=str(exc)))
+                    return
+            status.set(t("sed_hex_patched", off=f"{off:08X}"))
+            describe()
+
+        def on_entry(_event=None) -> None:
+            sel = entries_tree.selection()
+            if not sel:
+                return
+            if sel[0].startswith("h"):
+                hex_hit_dialog(state["hits"][int(sel[0][1:])])
+                return
+            edit_dialog(state["shown"][int(sel[0])])
+        entries_tree.bind("<Double-1>", on_entry)
+        entries_tree.bind("<Return>", on_entry)
+        entries_tree.sed_edit = on_entry  # type: ignore[attr-defined]  # (tests)
+
+        def do_search() -> None:
+            doc = state["doc"]
+            if doc is None:
+                return
+            if doc.fmt == "hex" and v_query.get().strip():
+                try:
+                    state["hits"] = save_editor.hex_search(doc, v_query.get(), v_htype.get())
+                except (save_editor.EditorError, ValueError) as exc:
+                    status.set(t("sed_bad_query", detail=str(exc)))
+                    return
+                refresh()
+                status.set(t("sed_hex_hits", n=len(state["hits"])))
+                return
+            state["hits"] = None
+            refresh()
+
+        def replace_selected() -> None:
+            doc = state["doc"]
+            if doc is None or doc.fmt == "hex":
+                return
+            opts = apply_options()
+            n, errors = 0, []
+            for iid in entries_tree.selection():
+                if iid.startswith("h"):
+                    continue
+                e = state["shown"][int(iid)]
+                text = save_editor.replace_text(e.text(), v_query.get(), v_repl.get(), opts) if v_query.get() \
+                    else v_repl.get()
+                try:
+                    doc.set(e, text)
+                    n += 1
+                except save_editor.EditorError as exc:
+                    errors.append(f"{e.path}: {exc}")
+            refresh()
+            describe()
+            status.set(t("sed_replaced", n=n) + (" " + t("sed_errors", detail="; ".join(errors[:5])) if errors else ""))
+
+        def replace_all() -> None:
+            doc = state["doc"]
+            if doc is None or doc.fmt == "hex" or not v_query.get():
+                return
+            opts = apply_options()
+            n, errors = save_editor.replace_all(doc, v_query.get(), v_repl.get(), opts)
+            refresh()
+            describe()
+            status.set(t("sed_replaced", n=n) + (" " + t("sed_errors", detail="; ".join(errors[:5])) if errors else ""))
+
+        search_btn = ttk.Button(bar, text=t("sed_find_btn"), command=do_search)
+        search_btn.pack(side="left")
+        ttk.Button(bar3, text=t("sed_replace_sel"), command=replace_selected).pack(side="left")
+        ttk.Button(bar3, text=t("sed_replace_all"), command=replace_all).pack(side="left", padx=(6, 0))
+        q_entry.bind("<Return>", lambda _e: do_search())
+
+        # ---- saving
+        def do_save() -> None:
+            doc = state["doc"]
+            if doc is None or not doc.dirty:
+                status.set(t("sed_nothing"))
+                return
+            opts = apply_options()
+            if opts.confirm and not messagebox.askyesno(
+                    t("sed_title", name=title),
+                    t("sed_confirm", n=len(doc.changes), changes=save_editor.describe_changes(doc, 25)), parent=win):
+                return
+            if opts.full_backup and save is not None and not state["full_done"]:
+                try:
+                    savegames.backup(save, self._savegame_dir(), tag="before-edit", keep=st.savegame_keep)
+                    state["full_done"] = True
+                except (OSError, savegames.TooBigError) as exc:
+                    self.log(t("save_backup_failed", name=title, appid=appid, detail=str(exc)))
+            n = len(doc.changes)
+            try:
+                made = doc.save(self._save_editor_root(), appid=appid)
+            except save_editor.ChangedOnDisk:
+                messagebox.showwarning(t("sed_title", name=title), t("sed_changed_on_disk"), parent=win)
+                return
+            except (OSError, sqlite3.Error, save_editor.EditorError) as exc:
+                messagebox.showerror(t("sed_title", name=title), t("sed_save_failed", detail=str(exc)), parent=win)
+                return
+            msg = t("sed_saved", n=n, name=doc.label or doc.path.name, backup=str(made or "–"))
+            self.log(msg)
+            status.set(msg)
+            refresh()
+            describe()
+
+        def undo_last() -> None:
+            doc = state["doc"]
+            if doc is None or doc.path is None:
+                status.set(t("sed_pick_file"))
+                return
+            if not messagebox.askyesno(t("sed_title", name=title), t("sed_undo_confirm"), parent=win):
+                return
+            try:
+                done = save_editor.restore_last(self._save_editor_root(), doc.path, appid)
+            except (OSError, save_editor.EditorError) as exc:
+                status.set(t("sed_save_failed", detail=str(exc)))
+                return
+            if done is None:
+                status.set(t("sed_no_backup"))
+                return
+            doc.changes.clear()
+            self.log(t("sed_undone", name=doc.path.name))
+            open_item("file", doc.path, doc.fmt if doc.fmt == "hex" else "")
+            status.set(t("sed_undone", name=doc.path.name))
+
+        def open_hex() -> None:
+            doc = state["doc"]
+            if doc is not None and doc.path is not None:
+                open_item("file", doc.path, "hex")
+
+        def open_other() -> None:
+            path = filedialog.askopenfilename(parent=win, title=t("sed_open_other"))
+            if path:
+                nonlocal file
+                file = Path(path)
+                load_files()
+                open_item("file", file)
+
+        def open_backups() -> None:
+            folder = self._save_editor_root() / (str(appid) if appid else "files")
+            folder.mkdir(parents=True, exist_ok=True)
+            self._open_path(folder)
+
+        def reload_doc() -> None:
+            doc = state["doc"]
+            if doc is None:
+                return
+            if doc.path is not None:
+                open_item("file", doc.path, doc.fmt if doc.fmt == "hex" else "")
+            else:
+                open_item("registry", doc.key)
+
+        ttk.Button(lbtn, text=t("sed_open_other"), command=open_other).pack(side="left")
+        ttk.Button(lbtn, text=t("save_reload"), command=load_files).pack(side="left", padx=(6, 0))
+        ttk.Button(buttons, text=t("sed_save_btn"), style="Accent.TButton", command=do_save).pack(side="left")
+        ttk.Button(buttons, text=t("sed_undo_btn"), command=undo_last).pack(side="left", padx=(6, 0))
+        ttk.Button(buttons, text=t("sed_hex_btn"), command=open_hex).pack(side="left", padx=(6, 0))
+        ttk.Button(buttons, text=t("sed_reload_btn"), command=reload_doc).pack(side="left", padx=(6, 0))
+        ttk.Button(buttons, text=t("sed_backups_btn"), command=open_backups).pack(side="left", padx=(6, 0))
+
+        def close() -> None:
+            if not confirm_discard():
+                return
+            apply_options()
+            win.destroy()
+        ttk.Button(buttons, text=t("free_skipped_close"), command=close).pack(side="right")
+        win.protocol("WM_DELETE_WINDOW", close)
+        load_files()
+        if file is not None and save is None:
+            open_item("file", file)
 
     # -- Library tidy-up: Steam collections (D) -------------------------------
     def _collections_folder(self) -> tuple[Optional[Path], int, Optional[Path]]:
