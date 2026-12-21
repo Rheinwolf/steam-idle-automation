@@ -250,6 +250,7 @@ Program mówi **MCP** (Model Context Protocol) – otwartym standardem, który r
 | 1.4.4 | Poprawka: okno Pythona zawieszało się przy „Sprawdź aktualizacje” | ✅ |
 | 1.4.5 | Poprawka: Free Packages nie pokazuje już niewydanych gier („Wkrótce”) | ✅ |
 | 1.4.6 | Pamięć podręczna i katalog Steam w jednym miejscu, sprawdzanie profilu nie zaczyna już od nowa od biblioteki | ✅ |
+| 1.4.7 | Własna karta Zapisy gier: przeszukiwanie całej biblioteki, edycja, kopia lub otwarcie zapisu jednym kliknięciem; prawy przycisk → Edytuj zapis | ✅ |
 
 ## Społeczność
 

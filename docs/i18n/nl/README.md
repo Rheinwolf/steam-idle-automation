@@ -250,6 +250,7 @@ Het programma spreekt **MCP** (Model Context Protocol), de open standaard die Cl
 | 1.4.4 | Fix: Python-venster bevroor bij "Naar updates zoeken" | ✅ |
 | 1.4.5 | Fix: Free Packages toont geen niet-uitgebrachte ("Binnenkort") games meer | ✅ |
 | 1.4.6 | Cache & Steam-catalogus op één plek, profielcontrole begint niet meer opnieuw bij de bibliotheek | ✅ |
+| 1.4.7 | Eigen tabblad Savegames: hele bibliotheek doorzoeken, savegames met één klik bewerken, back-uppen of openen; rechtsklik → Savegame bewerken | ✅ |
 
 ## Community
 

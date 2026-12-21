@@ -250,6 +250,7 @@ Le programme parle **MCP** (Model Context Protocol), le standard ouvert que comp
 | 1.4.4 | Correctif : la fenêtre Python se figeait sur « Rechercher une mise à jour » | ✅ |
 | 1.4.5 | Correctif : Free Packages ne liste plus les jeux non sortis (« Bientôt disponible ») | ✅ |
 | 1.4.6 | Cache & catalogue Steam au même endroit, la vérification du profil ne recommence plus à la bibliothèque | ✅ |
+| 1.4.7 | Onglet Sauvegardes : chercher dans toute la bibliothèque, modifier, sauvegarder ou ouvrir en un clic ; clic droit → Modifier la sauvegarde | ✅ |
 
 ## Communauté
 

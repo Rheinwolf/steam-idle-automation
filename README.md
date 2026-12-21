@@ -262,6 +262,7 @@ The program speaks **MCP** (Model Context Protocol), the open standard that Clau
 | 1.4.4 | Fix: Python window froze on "Check for updates" | ✅ |
 | 1.4.5 | Fix: Free Packages no longer lists unreleased ("Coming soon") games | ✅ |
 | 1.4.6 | Cache & Steam catalog in one place, profile check no longer restarts at the library | ✅ |
+| 1.4.7 | Own Savegames tab: search the whole library, edit, back up or open saves in one click; right-click → Edit save | ✅ |
 
 ## For developers
 

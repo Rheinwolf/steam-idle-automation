@@ -206,6 +206,17 @@ class Savegames {
   }
 
   /// Adds the Ludusavi finds to the cloud folders, one row per game.
+  /// Index of the save set of [appid] in [saves] (the one with the most files when
+  /// there are several, e.g. one per Steam account), or null.
+  static int? findIndex(List<SaveSet> saves, int appid) {
+    int? best;
+    for (var i = 0; i < saves.length; i++) {
+      if (saves[i].appid != appid) continue;
+      if (best == null || saves[i].files > saves[best].files) best = i;
+    }
+    return best;
+  }
+
   static List<SaveSet> merge(List<SaveSet> saves, Iterable<LudFound> found, {int account = 0}) {
     final out = [...saves];
     final byApp = <int, SaveSet>{};
