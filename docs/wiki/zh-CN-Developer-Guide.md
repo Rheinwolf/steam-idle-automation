@@ -47,6 +47,10 @@ worker 会输出 `STATUS starting|achievements|running|finished|stopped|error`�
 
 商店搜索按内容类型各运行一次（`stream_all_kinds` / `FreeScanOptions.onlyKind`），先运行显示中的类型；筛选在显示时生效（`cached_kinds_view` / `filterAndSort`）。`cache_store` 每次保存后执行被动 `wal_checkpoint`，关闭时执行 `TRUNCATE`；`info()` 将 `items` 部分计为条目，将所有行计为大小。
 
+## 按拉取请求的预览安装程序 (3.7.8)
+
+`.github/workflows/preview-setup.yml` 并行构建 Python 和 Flutter 的 x64 安装程序，再用 `installer_combo.iss` 生成合并的 `…-Windows-Setup.exe`（不含 ARM64 程序；脚本仅在其存在时加入），运行安装窗口自检，并作为构件 `preview-windows-setup` 上传（保留 7 天）。同一拉取请求的新推送会取消旧的构建。
+
 ## 保持本 Wiki 最新
 
 Wiki 位于仓库的 **`docs/wiki/`** 中。每次推送到 `main` 且涉及 `docs/wiki/` 时，工作流 `wiki.yml` 会把它复制到 GitHub Wiki。**不要在 Wiki 网站上编辑页面**——它们会被覆盖。

@@ -47,6 +47,10 @@ cd flutter_preview && flutter test
 
 Store खोज हर सामग्री-प्रकार के लिए एक बार चलती है (`stream_all_kinds` / `FreeScanOptions.onlyKind`), दिखाए गए प्रकार पहले; फ़िल्टर दिखाते समय लगता है (`cached_kinds_view` / `filterAndSort`)। `cache_store` हर सेव के बाद passive `wal_checkpoint` और बंद करते समय `TRUNCATE` करता है; `info()` `items` हिस्से को एंट्री और हर पंक्ति को आकार में गिनता है।
 
+## हर पुल रिक्वेस्ट का प्रीव्यू सेटअप (3.7.8)
+
+`.github/workflows/preview-setup.yml` Python और Flutter के x64 सेटअप समानांतर बनाता है, फिर `installer_combo.iss` से साझा `…-Windows-Setup.exe` (ARM64 प्रोग्राम छोड़कर; स्क्रिप्ट उन्हें तभी जोड़ती है जब वे मौजूद हों), सेटअप विंडो का सेल्फ़-टेस्ट चलाता है और उसे `preview-windows-setup` आर्टिफ़ैक्ट के रूप में अपलोड करता है (7 दिन तक)। उसी पुल रिक्वेस्ट पर नया पुश पुराना बिल्ड रद्द कर देता है।
+
 ## इस विकी को अद्यतन रखना
 
 विकी रिपॉज़िटरी में **`docs/wiki/`** में रहती है। वर्कफ़्लो `wiki.yml` उसे `main` पर हर उस push पर GitHub विकी में कॉपी करता है जो `docs/wiki/` को छूता है। **विकी वेबसाइट पर पेज संपादित न करें** – वे ओवरराइट हो जाते हैं।

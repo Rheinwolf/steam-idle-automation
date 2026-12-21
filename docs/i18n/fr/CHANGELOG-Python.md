@@ -4,6 +4,11 @@
 
 Les deux programmes partagent un même numéro de version et sont publiés ensemble. Une version absente ici ne contient aucune modification de ce programme.
 
+## [3.7.8] – 2026-12-21
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+- **Tests :** +2 (`tests/test_preview_setup.py`)
+
 ## [3.7.7] – 2026-12-21
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
