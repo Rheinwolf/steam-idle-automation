@@ -107,6 +107,18 @@ Das Programm spricht **MCP** (Model Context Protocol), den offenen Standard, den
 - Gibt nie den Steam-Web-API-Schlüssel, Login-Cookies, den Handy-Code oder dessen Geheimnis heraus. Protokollzeilen werden gefiltert.
 - 📖 [Wiki: KI-Assistenten (MCP)](https://github.com/Rheinwolf/steam-idle-automation/wiki/de-AI-Assistants) · [docs/MCP.md](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/MCP.md) · [Claude Skill](https://github.com/Rheinwolf/steam-idle-automation/tree/main/integrations/claude-skill)
 
+## ⌨️ Kommandozeile & Server-Modus (neu in 3.9.8)
+
+Starte, stoppe und beobachte alles per Textbefehl, oder lass das Programm ganz ohne Fenster laufen, zum Beispiel auf einem Heimserver. Steam muss dort laufen und angemeldet sein. Benutzen kann das nur dieser Computer mit deinem Benutzerkonto.
+
+```bash
+steam-idle status
+steam-idle start playtime
+steam-idle serve playtime
+```
+
+- **Docker-Image:** `ghcr.io/rheinwolf/steam-idle-automation:server` mit Steam und einem Browserfenster zum Anmelden. Anmelden musst du dich selbst. Anmeldung und Idlen im Container sind noch nicht mit einem echten Konto getestet.
+- 📖 [Wiki: Kommandozeile & Server-Modus](https://github.com/Rheinwolf/steam-idle-automation/wiki/de-Command-Line-and-Server)
 
 ## Fahrplan
 
@@ -263,6 +275,7 @@ Das Programm spricht **MCP** (Model Context Protocol), den offenen Standard, den
 | 3.9.5 | Idlen pausiert, während du auf einem anderen Gerät spielst (z. B. Steam Deck) | ✅ |
 | 3.9.6 | Sammlungen füllen sich nach Regeln von selbst (Demos, 100 %, Genre, Tags, Bewertung …), mit Vorschau und Backup | ✅ |
 | 3.9.7 | Freischalt-Tempo wie durchgespielt: Reihenfolge und Pausen aus weltweiten Quoten oder dem öffentlichen Profil eines Freundes | ✅ |
+| 3.9.8 | Kommandozeile und Server-Modus ohne Fenster, dazu ein Docker-Image mit Steam | ✅ |
 
 ## Community
 

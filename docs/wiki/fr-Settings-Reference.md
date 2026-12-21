@@ -126,6 +126,19 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `ai_port` | 8766 | port (127.0.0.1 uniquement) |
 | `ai_key` | – | clé de l'interface |
 
+## Ligne de commande et mode serveur (3.9.8)
+| Clé | Défaut | Signification |
+|---|---|---|
+| `cli_enabled` | activé | Cette fenêtre répond à la ligne de commande (recommandé) |
+| `cli_achievements` | activé | Les commandes peuvent lancer le déblocage de succès (à chaque fois seulement avec --yes) |
+| `server_start` | `playtime` | Le mode serveur démarre `playtime` / `achievements` / `both` / `resume` / `none` |
+| `server_wait_minutes` | 10 | Minutes d'attente de Steam et de sa connexion au démarrage (0 = sans fin) |
+| `server_check_seconds` | 60 | Secondes entre deux vérifications de la présence de Steam (0 = jamais) |
+| `server_status_minutes` | 30 | Minutes entre deux lignes d'état dans le journal (0 = jamais) |
+| `server_exit_when_done` | désactivé | Terminer le mode serveur quand il n'y a plus rien à faire |
+| `server_remote` | activé | Le mode serveur gère aussi la télécommande mobile (si elle est activée) |
+| `server_ai` | activé | Le mode serveur gère aussi les assistants IA (s'ils sont activés) |
+
 ## Caches
 | Clé | Défaut | Signification |
 |---|---|---|

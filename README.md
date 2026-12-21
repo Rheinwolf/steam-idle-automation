@@ -114,6 +114,18 @@ The program speaks **MCP** (Model Context Protocol), the open standard that Clau
 - Never hands out the Steam Web API key, login cookies, the phone code or its secret. Log lines are filtered.
 - 📖 [Wiki: AI assistants (MCP)](https://github.com/Rheinwolf/steam-idle-automation/wiki/AI-Assistants) · [docs/MCP.md](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/MCP.md) · [Claude Skill](https://github.com/Rheinwolf/steam-idle-automation/tree/main/integrations/claude-skill)
 
+## ⌨️ Command line & server mode (new in 3.9.8)
+
+Start, stop and watch everything by typing commands, or let the program run without a window, for example on a home server. Steam must run there and be logged in. Only this computer and your user account can use it.
+
+```bash
+steam-idle status
+steam-idle start playtime
+steam-idle serve playtime
+```
+
+- **Docker image:** `ghcr.io/rheinwolf/steam-idle-automation:server` with Steam and a browser window for signing in. You sign in yourself. Signing in and idling in the container are not tested with a real account yet.
+- 📖 [Wiki: Command line & server mode](https://github.com/Rheinwolf/steam-idle-automation/wiki/Command-Line-and-Server)
 
 ## Roadmap
 
@@ -270,6 +282,7 @@ The program speaks **MCP** (Model Context Protocol), the open standard that Clau
 | 3.9.5 | Idling pauses while you play on another device (e.g. Steam Deck) | ✅ |
 | 3.9.6 | Collections fill themselves by rules (demos, 100 %, genre, tags, rating …), with preview and backup | ✅ |
 | 3.9.7 | Unlock pace like a playthrough: order and pauses from the worldwide rates or a friend's public profile | ✅ |
+| 3.9.8 | Command line and server mode without a window, plus a Docker image with Steam | ✅ |
 
 ## For developers
 

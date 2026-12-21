@@ -219,6 +219,7 @@ ETA_STATS_FILE = DATA_DIR / "eta_stats.json"
 LOGIN_PROFILE_DIR = DATA_DIR / "steam_login_profile"
 LOG_FILE = DATA_DIR / "steam_idle.log"
 WINDOW_FILE = DATA_DIR / "window_python.json"   # v3.5.5: where the main window was (monitor, spot, size)
+SERVER_STARTS = ("playtime", "achievements", "both", "resume", "none")   # v3.9.8 "steam-idle serve"
 CLOSE_ACTIONS = ("ask", "tray", "quit")
 # v3.8.9: how far the Steam-profile check reaches and how fast it reads store pages
 PROFILE_SCAN_SCOPES = ("library", "catalog")
@@ -644,6 +645,16 @@ class Settings:
     schedule_modes: dict = field(default_factory=dict)      # {mode: {"outside": pause|stop|ignore, "auto_start": bool}}
     schedule_log: bool = True                               # write every change into the log
     schedule_apply_parallel: bool = True                    # rules may lower "games at the same time"
+    # v3.9.8 command line and server mode (see cli.py, headless.py)
+    cli_enabled: bool = True                # the window answers "steam-idle status/start/stop" of this user
+    cli_achievements: bool = True           # … and may start unlocking achievements (always needs --yes)
+    server_start: str = "playtime"          # what "serve" starts: playtime | achievements | both | resume | none
+    server_wait_minutes: float = 10.0       # wait so long for Steam and its login, 0 = forever
+    server_check_seconds: float = 60.0      # ask again whether Steam is still there, 0 = never
+    server_status_minutes: float = 30.0     # one status line every N minutes, 0 = never
+    server_exit_when_done: bool = False     # end the server when nothing is left to do
+    server_remote: bool = True              # serve the phone remote (when it is switched on)
+    server_ai: bool = True                  # serve the AI endpoint (when it is switched on)
     # v3.8.0 stats & achievement editor (B): every safety rule is an option, defaults = recommended
     stats_editor_enabled: bool = True
     stats_confirm: str = "always"            # always | warnings | never
@@ -924,6 +935,14 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     settings.autostart = settings.autostart is True
     from . import schedule as _schedule
     settings.schedule_enabled = settings.schedule_enabled is True
+    if settings.server_start not in SERVER_STARTS:
+        settings.server_start = "playtime"
+    for key, top in (("server_wait_minutes", 1440.0), ("server_check_seconds", 3600.0),
+                     ("server_status_minutes", 1440.0)):
+        try:
+            setattr(settings, key, max(0.0, min(float(getattr(settings, key)), top)))
+        except (TypeError, ValueError):
+            setattr(settings, key, getattr(Settings, key))
     settings.schedule_rules = _schedule.normalize_rules(settings.schedule_rules)
     settings.schedule_modes = _schedule.normalize_mode_options(settings.schedule_modes)
     settings.schedule_log = settings.schedule_log is not False

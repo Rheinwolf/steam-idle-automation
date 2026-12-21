@@ -102,6 +102,18 @@ Het programma spreekt **MCP** (Model Context Protocol), de open standaard die Cl
 - Geeft nooit de Steam Web API-sleutel, inlogcookies, de telefooncode of het geheim ervan prijs. Logregels worden gefilterd.
 - 📖 [Wiki: AI-assistenten (MCP)](https://github.com/Rheinwolf/steam-idle-automation/wiki/nl-AI-Assistants) · [docs/MCP.md](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/MCP.md) · [Claude Skill](https://github.com/Rheinwolf/steam-idle-automation/tree/main/integrations/claude-skill)
 
+## ⌨️ Opdrachtregel en servermodus (nieuw in 3.9.8)
+
+Start, stop en volg alles met tekstopdrachten, of laat het programma zonder venster draaien, bijvoorbeeld op een thuisserver. Steam moet daar draaien en ingelogd zijn. Alleen deze computer en jouw gebruikersaccount kunnen dit gebruiken.
+
+```bash
+steam-idle status
+steam-idle start playtime
+steam-idle serve playtime
+```
+
+- **Docker-image:** `ghcr.io/rheinwolf/steam-idle-automation:server` met Steam en een browservenster om je aan te melden. Aanmelden doe je zelf. Aanmelden en idlen in de container zijn nog niet met een echt account getest.
+- 📖 [Wiki: Opdrachtregel en servermodus](https://github.com/Rheinwolf/steam-idle-automation/wiki/nl-Command-Line-and-Server)
 
 ## Roadmap
 
@@ -258,6 +270,7 @@ Het programma spreekt **MCP** (Model Context Protocol), de open standaard die Cl
 | 3.9.5 | Idlen pauzeert terwijl je op een ander apparaat speelt (bijv. Steam Deck) | ✅ |
 | 3.9.6 | Collecties vullen zichzelf met regels (demo's, 100 %, genre, tags, beoordeling …), met voorbeeld en back-up | ✅ |
 | 3.9.7 | Ontgrendeltempo als bij echt spelen: volgorde en pauzes uit wereldwijde percentages of het openbare profiel van een vriend | ✅ |
+| 3.9.8 | Opdrachtregel en servermodus zonder venster, plus een Docker-image met Steam | ✅ |
 
 ## Community
 

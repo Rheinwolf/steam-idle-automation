@@ -126,6 +126,19 @@
 | `ai_port` | 8766 | ポート（127.0.0.1のみ） |
 | `ai_key` | – | インターフェースのキー |
 
+## コマンドラインとサーバーモード (3.9.8)
+| キー | 初期値 | 意味 |
+|---|---|---|
+| `cli_enabled` | オン | このウィンドウはコマンドラインに応答する（推奨） |
+| `cli_achievements` | オン | コマンドで実績解除を開始できる（毎回 --yes が必要） |
+| `server_start` | `playtime` | サーバーモードで開始するもの `playtime` / `achievements` / `both` / `resume` / `none` |
+| `server_wait_minutes` | 10 | 開始時に Steam とログインを待つ分数（0 = 無制限） |
+| `server_check_seconds` | 60 | Steam がまだ動いているか確認する間隔（秒、0 = しない） |
+| `server_status_minutes` | 30 | ログに状態を書く間隔（分、0 = しない） |
+| `server_exit_when_done` | オフ | やることがなくなったらサーバーモードを終了 |
+| `server_remote` | オン | サーバーモードでもスマホのリモコンを使う（オンの場合） |
+| `server_ai` | オン | サーバーモードでも AI アシスタントを使う（オンの場合） |
+
 ## キャッシュ
 | キー | 初期値 | 意味 |
 |---|---|---|

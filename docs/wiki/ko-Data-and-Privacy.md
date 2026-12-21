@@ -22,6 +22,7 @@
 | `keys_redeemed.json` | 등록한 키, **가려짐** |
 | `remote_tls_cert.pem`, `remote_tls_key.pem`, `remote_tls.json` | 휴대폰 리모컨 인증서 |
 | `steam_idle.log` (+ 조각) | 로그 파일 |
+| `control_….json` (3.9.8) | 명령줄이 실행 중인 프로그램을 찾는 방법(포트와 일회용 키, 본인만 읽을 수 있으며 종료 시 삭제) |
 | `savegames/`, `collections_backup/` | 백업 |
 | `location.json` (사용자별) | 어떤 데이터 폴더가 활성인지 |
 

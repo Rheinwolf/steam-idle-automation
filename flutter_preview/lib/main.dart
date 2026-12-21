@@ -77,7 +77,7 @@ import 'core/unlock_pacing.dart';
 import 'unlock_pacing_card.dart';
 
 /// The one place for the app version (window, sidebar, debug log).
-const String kAppVersion = '3.9.7';
+const String kAppVersion = '3.9.8';
 
 void main(List<String> args) {
   // v3.9.3: the updater's helper with admin rights – swaps the files and ends, no window.

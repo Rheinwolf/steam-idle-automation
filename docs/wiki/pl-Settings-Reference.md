@@ -126,6 +126,19 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `ai_port` | 8766 | port (tylko 127.0.0.1) |
 | `ai_key` | – | klucz interfejsu |
 
+## Wiersz poleceń i tryb serwera (3.9.8)
+| Klucz | Domyślnie | Znaczenie |
+|---|---|---|
+| `cli_enabled` | wł. | To okno odpowiada na wiersz poleceń (zalecane) |
+| `cli_achievements` | wł. | Polecenia mogą uruchamiać odblokowywanie osiągnięć (za każdym razem tylko z --yes) |
+| `server_start` | `playtime` | Tryb serwera uruchamia `playtime` / `achievements` / `both` / `resume` / `none` |
+| `server_wait_minutes` | 10 | Minuty czekania na Steam i logowanie przy starcie (0 = bez końca) |
+| `server_check_seconds` | 60 | Sekundy między sprawdzeniami, czy Steam nadal działa (0 = nigdy) |
+| `server_status_minutes` | 30 | Minuty między wierszami stanu w dzienniku (0 = nigdy) |
+| `server_exit_when_done` | wył. | Zakończ tryb serwera, gdy nie ma już nic do zrobienia |
+| `server_remote` | wł. | Tryb serwera obsługuje też pilota w telefonie (gdy jest włączony) |
+| `server_ai` | wł. | Tryb serwera obsługuje też asystentów AI (gdy są włączeni) |
+
 ## Pamięci podręczne
 | Klucz | Domyślnie | Znaczenie |
 |---|---|---|

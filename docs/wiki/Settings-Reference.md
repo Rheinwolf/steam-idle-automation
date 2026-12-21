@@ -126,6 +126,19 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `ai_port` | 8766 | port (127.0.0.1 only) |
 | `ai_key` | – | key of the endpoint |
 
+## Command line & server mode (3.9.8)
+| Key | Default | Meaning |
+|---|---|---|
+| `cli_enabled` | on | This window answers the command line (recommended) |
+| `cli_achievements` | on | Commands may start unlocking achievements (each time only with --yes) |
+| `server_start` | `playtime` | Server mode starts `playtime` / `achievements` / `both` / `resume` / `none` |
+| `server_wait_minutes` | 10 | Minutes to wait for Steam and its login at the start (0 = forever) |
+| `server_check_seconds` | 60 | Seconds between two looks whether Steam is still there (0 = never) |
+| `server_status_minutes` | 30 | Minutes between two status lines in the log (0 = never) |
+| `server_exit_when_done` | off | End the server mode when nothing is left to do |
+| `server_remote` | on | Server mode also serves the phone remote (when it is switched on) |
+| `server_ai` | on | Server mode also serves AI assistants (when they are switched on) |
+
 ## Caches
 | Key | Default | Meaning |
 |---|---|---|

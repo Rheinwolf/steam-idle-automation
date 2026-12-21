@@ -4,6 +4,15 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [3.9.8] – 2026-12-21
+
+### Added – Command line & server mode
+- **Type instead of click:** `steam-idle status`, `start`, `stop`, `list`, `log`, `config` and more control the running program, with `--json` and exit codes for scripts.
+- **Server mode:** `steam-idle serve` runs without any window, with the same settings, schedules, pauses, phone remote and AI access. It waits for Steam, pauses when Steam is gone and stops cleanly.
+- **Docker image:** `ghcr.io/rheinwolf/steam-idle-automation:server` with Steam and a browser window for signing in. You sign in yourself. Signing in and idling in the container are not tested with a real account yet.
+- **Adjustable:** new settings group *Command line & server mode* (`cli_*`, `server_*` in `config.json`). Achievements need `--yes` every time.
+- **Tests:** +24 (`tests/test_server_mode.py`)
+
 ## [3.9.7] – 2026-12-21
 
 No individual changes – see the [shared change log](CHANGELOG.md).

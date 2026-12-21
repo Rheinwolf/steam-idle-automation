@@ -126,6 +126,19 @@
 | `ai_port` | 8766 | 端口（仅 127.0.0.1） |
 | `ai_key` | – | 接口密钥 |
 
+## 命令行与服务器模式 (3.9.8)
+| 键 | 默认值 | 含义 |
+|---|---|---|
+| `cli_enabled` | 开 | 此窗口响应命令行（推荐） |
+| `cli_achievements` | 开 | 命令可以启动成就解锁（每次都必须加 --yes） |
+| `server_start` | `playtime` | 服务器模式启动 `playtime` / `achievements` / `both` / `resume` / `none` |
+| `server_wait_minutes` | 10 | 启动时等待 Steam 及其登录的分钟数（0 = 一直等） |
+| `server_check_seconds` | 60 | 检查 Steam 是否仍在运行的间隔秒数（0 = 从不） |
+| `server_status_minutes` | 30 | 日志中两条状态行之间的分钟数（0 = 从不） |
+| `server_exit_when_done` | 关 | 没有可做的事时结束服务器模式 |
+| `server_remote` | 开 | 服务器模式也提供手机遥控（如已开启） |
+| `server_ai` | 开 | 服务器模式也提供 AI 助手（如已开启） |
+
 ## 缓存
 | 键 | 默认值 | 含义 |
 |---|---|---|

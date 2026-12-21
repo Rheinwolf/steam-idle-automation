@@ -11,6 +11,7 @@
 - [🧰 Extra tools](Extra-Tools)
 - [📱 Phone remote](Phone-Remote)
 - [🤖 AI assistants](AI-Assistants)
+- [⌨️ Command line & server](Command-Line-and-Server)
 
 **Reference**
 - [⚙ Settings](Settings-Reference)

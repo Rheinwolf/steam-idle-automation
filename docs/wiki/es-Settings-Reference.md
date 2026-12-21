@@ -126,6 +126,19 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `ai_port` | 8766 | puerto (solo 127.0.0.1) |
 | `ai_key` | – | clave de la interfaz |
 
+## Línea de comandos y modo servidor (3.9.8)
+| Clave | Defecto | Significado |
+|---|---|---|
+| `cli_enabled` | sí | Esta ventana responde a la línea de comandos (recomendado) |
+| `cli_achievements` | sí | Los comandos pueden iniciar el desbloqueo de logros (cada vez solo con --yes) |
+| `server_start` | `playtime` | El modo servidor inicia `playtime` / `achievements` / `both` / `resume` / `none` |
+| `server_wait_minutes` | 10 | Minutos de espera a Steam y su inicio de sesión al arrancar (0 = sin límite) |
+| `server_check_seconds` | 60 | Segundos entre dos comprobaciones de que Steam sigue ahí (0 = nunca) |
+| `server_status_minutes` | 30 | Minutos entre dos líneas de estado en el registro (0 = nunca) |
+| `server_exit_when_done` | no | Terminar el modo servidor cuando no quede nada por hacer |
+| `server_remote` | sí | El modo servidor atiende también el mando móvil (si está activado) |
+| `server_ai` | sí | El modo servidor atiende también a los asistentes de IA (si están activados) |
+
 ## Cachés
 | Clave | Defecto | Significado |
 |---|---|---|
