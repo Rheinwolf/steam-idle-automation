@@ -17,6 +17,14 @@ Steam Idle Automation składa się z dwóch niezależnych programów, każdy z w
 - **Nowe opcje:** co jest sprawdzane (*tylko moja biblioteka* albo *najpierw moja biblioteka, potem reszta katalogu* – zalecane) oraz przerwa między dwiema stronami sklepu (1–60 s, zalecane 2). Obie zapisywane w `config.json` (`profile_scan_scope`, `profile_page_delay`).
 - **Mało wpisów w „Szczegółach aplikacji” to norma:** ta pamięć zapełnia się tylko w razie potrzeby przy odbieraniu darmowych pakietów i tylko dla aplikacji, na które katalog nie zna odpowiedzi (np. gra bazowa moda). Wyjaśnienie teraz to mówi.
 
+## [3.8.8] – 2026-12-21
+
+### Naprawiono – Free Packages pokazywało niewydane gry
+- **Około 4600 martwych pozycji mniej:** pełny katalog Steam dodawał do listy Free Packages każdą aplikację, którą Steam nazywa „darmową” – także tysiące gier zapowiedzianych jako *Wkrótce* i nigdy niewydanych. Nie ma dla nich nic do dodania do konta, dlatego lista urosła z około 24 700 do około 29 400, choć filtr dem był wyłączony (dem nie było). Katalog zapisuje teraz także stan wydania; niewydane aplikacje zostają w pamięci podręcznej i same pojawiają się w Free Packages w dniu wydania – bez nowego skanu.
+- **Pasek stanu liczy tylko to, co widać:** gdy działał ukryty skan dem (trzyma dema gotowe dla przełącznika dem), komunikat o limicie zapytań pokazywał liczby dem („35 425 / 35 425”). Teraz pokazuje liczby widocznej listy.
+- **Po aktualizacji:** katalog raz pyta Steam o stan wydania swoich darmowych aplikacji (kilka minut, w tle); do tego czasu te dodatki z katalogu są pomijane.
+- **Testy:** +3 Python (`tests/test_catalog.py`, `tests/test_free_all_kinds.py`), +1 Flutter (`test/catalog_test.dart`)
+
 ## [3.8.5] – 2026-12-21
 
 ### Dodano – Nowa natywna aplikacja na iPhone'a z Liquid Glass

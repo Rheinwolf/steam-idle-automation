@@ -17,6 +17,14 @@ Steam Idle Automation consists of two separate programs. Each one has its own ch
 - **New options:** what the check covers (*only my library* or *my library, then the rest of the catalog* – recommended) and the pause between two store pages (1–60 s, recommended 2). Both are kept in `config.json` (`profile_scan_scope`, `profile_page_delay`).
 - **Few entries in "App details" are normal:** that cache only fills on demand when claiming free packages, and only for apps the catalog cannot answer (for example the base game of a mod). The explanation now says so.
 
+## [3.8.8] – 2026-12-21
+
+### Fixed – Free Packages listed unreleased games
+- **About 4,600 fewer dead entries:** the whole-Steam catalog added every app Steam calls "free" to the Free Packages list – including thousands of games that are announced as *Coming soon* and were never released. There is nothing to add to an account for them, so the list grew from about 24,700 to about 29,400 although the demo filter was off (no demos were in it). The catalog now also stores the release state; unreleased apps stay in the cache and appear in Free Packages by themselves on the day Steam releases them – no new scan.
+- **Status line counts only what is shown:** while the hidden demo scan ran (it keeps demos ready for the demo switch), a rate-limit message showed the demo numbers ("35,425 / 35,425"). It now shows the numbers of the visible list.
+- **After updating:** the catalog asks Steam once for the release state of its free apps (a few minutes, in the background); until then those catalog extras are left out.
+- **Tests:** +3 Python (`tests/test_catalog.py`, `tests/test_free_all_kinds.py`), +1 Flutter (`test/catalog_test.dart`)
+
 ## [3.8.5] – 2026-12-21
 
 ### Added – New native iPhone app with Liquid Glass

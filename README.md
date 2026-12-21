@@ -260,6 +260,7 @@ The program speaks **MCP** (Model Context Protocol), the open standard that Clau
 | 3.8.5 | Native iPhone app with Liquid Glass (iOS 26), new app icons, 26 design options | ✅ |
 | 3.8.6 | Flutter interface in 17 languages, follows the system language | ✅ |
 | 3.8.7 | Fix: Python window froze on "Check for updates" | ✅ |
+| 3.8.8 | Fix: Free Packages no longer lists unreleased ("Coming soon") games | ✅ |
 | 3.8.9 | Cache & Steam catalog in one place, profile check no longer restarts at the library | ✅ |
 
 ## For developers

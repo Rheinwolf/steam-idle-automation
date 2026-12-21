@@ -17,6 +17,14 @@ Steam Idle Automation besteht aus zwei eigenständigen Programmen. Jedes hat sei
 - **Neue Optionen:** was geprüft wird (*nur meine Bibliothek* oder *erst meine Bibliothek, dann den Rest des Katalogs* – empfohlen) und die Pause zwischen zwei Store-Seiten (1–60 s, empfohlen 2). Beides steht in `config.json` (`profile_scan_scope`, `profile_page_delay`).
 - **Wenige Einträge bei „App-Details“ sind normal:** Dieser Cache füllt sich nur bei Bedarf beim Einlösen von Free Packages, und nur für Apps, die der Katalog nicht beantworten kann (z. B. das Basisspiel einer Mod). Die Erklärung sagt das jetzt.
 
+## [3.8.8] – 2026-12-21
+
+### Behoben – Free Packages listete unveröffentlichte Spiele
+- **Rund 4.600 tote Einträge weniger:** Der Gesamt-Steam-Katalog hat jede App, die Steam „kostenlos“ nennt, in die Free-Packages-Liste übernommen – auch Tausende Spiele, die nur als *Demnächst verfügbar* angekündigt und nie erschienen sind. Für sie gibt es nichts, was man einem Konto hinzufügen könnte; deshalb wuchs die Liste von etwa 24.700 auf etwa 29.400, obwohl der Demo-Filter aus war (Demos waren keine dabei). Der Katalog merkt sich jetzt auch den Erscheinungsstatus; unveröffentlichte Apps bleiben im Cache und tauchen am Tag ihres Erscheinens von selbst in Free Packages auf – ohne neuen Scan.
+- **Statuszeile zählt nur, was angezeigt wird:** Während der versteckte Demo-Scan lief (er hält Demos für den Demo-Schalter bereit), zeigte eine Rate-Limit-Meldung die Demo-Zahlen („35.425 / 35.425“). Jetzt stehen dort die Zahlen der sichtbaren Liste.
+- **Nach dem Update:** Der Katalog fragt Steam einmal nach dem Erscheinungsstatus seiner kostenlosen Apps (ein paar Minuten, im Hintergrund); bis dahin bleiben diese Katalog-Zusätze weg.
+- **Tests:** +3 Python (`tests/test_catalog.py`, `tests/test_free_all_kinds.py`), +1 Flutter (`test/catalog_test.dart`)
+
 ## [3.8.5] – 2026-12-21
 
 ### Neu – Neue native iPhone-App mit Liquid Glass

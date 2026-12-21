@@ -1038,12 +1038,26 @@ def stream_all_kinds(
     if dropped:
         dlog_info("free", f"v3.7.7: {dropped} mixed-kind search cache(s) replaced by one scan per kind")
     shown = set(selected_kind_flags(flt))
+    outer_wait = kwargs.pop("on_wait", None)
 
     def report(new_items: list[FreeItem]) -> None:
         if on_page is None:
             return
         view = cached_kinds_view(flt, cache)
         on_page(len(view.items), max(view.total, len(view.items)), new_items, view.items, view.complete)
+
+    def wait_for(flag: str) -> Optional[Callable[..., None]]:
+        """v3.8.8: waits (HTTP 429, offline) report the numbers of the SHOWN list. Before, a
+        wait while the hidden demo scan ran said "35,425 / 35,425" with demos switched off."""
+        if outer_wait is None:
+            return None
+        if flag in shown:
+            return outer_wait
+
+        def hidden(kind: str, remaining: float, attempt: int, _loaded: int, _total: int) -> None:
+            view = cached_kinds_view(flt, cache)
+            outer_wait(kind, remaining, attempt, len(view.items), max(view.total, len(view.items)))
+        return hidden
 
     for flag in kind_scan_order(flt):
         if stop.is_set():
@@ -1055,7 +1069,9 @@ def stream_all_kinds(
             if _shown:
                 report(new_items)
 
-        stream(sub, cache, on_page=page, stop_event=stop, **kwargs)
+        waiter = wait_for(flag)
+        extra = {"on_wait": waiter} if waiter is not None else {}
+        stream(sub, cache, on_page=page, stop_event=stop, **extra, **kwargs)
         if flag in shown:
             report([])
     view = cached_kinds_view(flt, cache)

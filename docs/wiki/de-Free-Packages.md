@@ -84,3 +84,5 @@ Prüft alle N Stunden auf neue Verschenk-Aktionen (`free_watch_hours`, 0 = aus) 
 ## Gratis-Lizenzen aufräumen (3.1.3)
 
 Listet die Gratis-Lizenzen deines Kontos mit Art (Spiel, Demo, DLC, Software) und Achievements. Entferne, was du nicht willst (z. B. alle Demos). **Spiele mit Achievements sind standardmäßig geschützt.**
+
+**Warum zeigte Free Packages plötzlich ~29.000 statt ~24.700 Einträge?** Bis 3.8.7 übernahm der Gesamt-Steam-Katalog rund 4.600 angekündigte, aber unveröffentlichte (*Demnächst verfügbar*) Spiele, die Steam kostenlos nennt. Demos waren nicht dabei. Seit 3.8.8 bleiben sie im Cache und erscheinen erst, wenn sie veröffentlicht sind.

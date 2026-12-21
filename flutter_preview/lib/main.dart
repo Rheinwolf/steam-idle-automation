@@ -14546,6 +14546,9 @@ class _PreviewShellState extends State<PreviewShell>
     var added = 0;
     for (final kind in scanOpts.kindScanOrder()) {
       if (_disposed || !_scanningFreeStore) break;
+      // v3.8.8: kinds the filter hides (demos) are cached quietly – their numbers (35,000+
+      // demos) must not show up in the status line as if they were in the list.
+      final shown = scanOpts.includesKind(kind);
       added += await FreePackagesService.scanAllStorePackages(
         dataDir: _userConfig.dataDirPath,
         existingAppIds: _freePackages.map((x) => x.appid).toSet(),
@@ -14566,7 +14569,7 @@ class _PreviewShellState extends State<PreviewShell>
           unawaited(_ensureFreeAchEnrichment());
         },
         onProgress: (page, scannedTotal, addedTotal, storeTotal) {
-          if (!mounted) return;
+          if (!mounted || !shown) return;
           setState(() {
             _freeScanPage = page;
             _freeScanAddedSession = addedTotal;
@@ -14578,7 +14581,7 @@ class _PreviewShellState extends State<PreviewShell>
           setState(() {
             _freeScanStatusReason = trDyn(reason);
             _freeScanPaused = isPaused;
-            if (storeTotal != null && storeTotal > 0) {
+            if (shown && storeTotal != null && storeTotal > 0) {
               _freeScanStoreTotal = storeTotal;
             }
           });

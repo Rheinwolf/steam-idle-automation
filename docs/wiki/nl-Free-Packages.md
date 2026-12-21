@@ -84,3 +84,5 @@ Kijkt elke N uur naar nieuwe weggeefacties (`free_watch_hours`, 0 = uit) en clai
 ## Gratis licenties opruimen (3.1.3)
 
 Toont de gratis licenties op je account met soort (game, demo, DLC, software) en prestaties. Verwijder wat je niet wilt (bijv. alle demo's). **Games met prestaties zijn standaard beschermd.**
+
+**Waarom toonde Free Packages ineens ~29.000 regels in plaats van ~24.700?** Tot 3.8.7 voegde de complete Steam-catalogus zo'n 4.600 aangekondigde maar niet uitgebrachte (*Binnenkort beschikbaar*) games toe die Steam gratis noemt. Geen demo's. Sinds 3.8.8 blijven ze in de cache en verschijnen pas als ze uit zijn.
