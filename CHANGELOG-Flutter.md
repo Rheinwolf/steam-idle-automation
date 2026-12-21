@@ -9,6 +9,10 @@ Both programs share one version number and come in the same release. A version t
 No individual changes – see the [shared change log](CHANGELOG.md).
 - **Tests:** +11 (`test/schedule_test.dart`)
 
+## [3.7.8] – 2026-12-21
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+
 ## [3.7.7] – 2026-12-21
 
 No individual changes – see the [shared change log](CHANGELOG.md).

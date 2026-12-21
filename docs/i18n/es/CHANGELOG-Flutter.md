@@ -9,6 +9,10 @@ Ambos programas comparten un mismo número de versión y se publican juntos. Una
 Sin cambios propios – ver el [registro común](CHANGELOG.md).
 - **Pruebas:** +11 (`test/schedule_test.dart`)
 
+## [3.7.8] – 2026-12-21
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+
 ## [3.7.7] – 2026-12-21
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).

@@ -9,6 +9,11 @@ Os dois programas compartilham um mesmo número de versão e saem no mesmo relea
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 - **Testes:** +18 (`tests/test_schedule.py`)
 
+## [3.7.8] – 2026-12-21
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+- **Testes:** +2 (`tests/test_preview_setup.py`)
+
 ## [3.7.7] – 2026-12-21
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).

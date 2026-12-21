@@ -16,6 +16,11 @@ Steam Idle Automation consta de dos programas independientes, cada uno con su pr
 - **Por función:** qué pasa fuera del tiempo permitido – pausar y seguir más tarde (recomendado), detener del todo o seguir y solo mostrar el plan – y si la función arranca sola al empezar su franja. Un estado en vivo muestra para cada función si puede funcionar ahora y cuándo cambia; cada cambio queda en el registro.
 - Ambos programas leen las mismas claves en `config.json` (`schedule_enabled`, `schedule_rules`, `schedule_modes`, `schedule_log`, `schedule_apply_parallel`): un horario hecho en uno vale también en el otro.
 
+## [3.7.8] – 2026-12-21
+
+### Añadido – Probar una versión nueva antes de publicarla
+- **Instalador de prueba para cada pull request:** un nuevo workflow compila el instalador de Windows con ambos programas (x64) en cuanto se abre o actualiza un pull request, a la vez que las pruebas. Unos 15 minutos después se puede instalar y probar, en lugar de solo tras las pruebas, la fusión y toda la publicación. El instalador de la versión publicada sigue incluyendo ambas arquitecturas (x64 y ARM64).
+
 ## [3.7.7] – 2026-12-21
 
 ### Corregido – La gestión de cachés muestra cifras correctas en directo

@@ -16,6 +16,11 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - **İşlev başına:** izin verilen zamanın dışında ne olacağı – duraklat ve sonra devam et (önerilen), tamamen durdur ya da çalışmaya devam et ve yalnızca planı göster – ve işlevin zamanı başladığında kendiliğinden başlayıp başlamayacağı. Canlı durum, her işlev için şu an çalışıp çalışamayacağını ve bunun ne zaman değişeceğini gösterir; her geçiş günlüğe yazılır.
 - İki program da `config.json` içinde aynı anahtarları okur (`schedule_enabled`, `schedule_rules`, `schedule_modes`, `schedule_log`, `schedule_apply_parallel`): bir programda yapılan plan diğerinde de geçerlidir.
 
+## [3.7.8] – 2026-12-21
+
+### Eklendi – Yeni bir sürümü yayımlanmadan önce deneme
+- **Her pull request için ön izleme kurulumu:** yeni bir workflow, bir pull request açılır ya da güncellenir güncellenmez iki programı da (x64) içeren Windows kurulumunu testlerle aynı anda derler. Yaklaşık 15 dakika sonra kurulup denenebilir; testler, birleştirme ve tüm yayın sürecinin bitmesi beklenmez. Yayının kendi kurulumu yine iki mimariyi de (x64 ve ARM64) içerir.
+
 ## [3.7.7] – 2026-12-21
 
 ### Düzeltildi – Önbellek yönetimi doğru sayıları canlı gösteriyor

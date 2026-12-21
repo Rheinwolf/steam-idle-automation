@@ -47,6 +47,10 @@ Os dois programas usam o SQLite fixado em `third_party/sqlite` (`VERSION.json` g
 
 A busca na Loja roda uma vez por tipo de conteúdo (`stream_all_kinds` / `FreeScanOptions.onlyKind`), primeiro os tipos exibidos; o filtro é aplicado ao exibir (`cached_kinds_view` / `filterAndSort`). `cache_store` faz um `wal_checkpoint` passivo após cada gravação e `TRUNCATE` ao fechar; `info()` conta a parte `items` como entradas e todas as linhas como tamanho.
 
+## Instalador de prévia por pull request (3.7.8)
+
+`.github/workflows/preview-setup.yml` gera em paralelo os instaladores x64 de Python e Flutter, depois o `…-Windows-Setup.exe` combinado com `installer_combo.iss` (sem os programas ARM64; o script só os inclui quando existem), roda o autoteste da janela do instalador e o envia como artefato `preview-windows-setup` (guardado 7 dias). Um push mais novo no mesmo pull request cancela a geração anterior.
+
 ## Manter esta wiki atualizada
 
 A wiki fica em **`docs/wiki/`** no repositório. O workflow `wiki.yml` a copia para a wiki do GitHub a cada push em `main` que mude `docs/wiki/`. **Não edite páginas no site da wiki** – elas são sobrescritas.
