@@ -43,13 +43,47 @@ SHOWS = (SHOW_ALL, SHOW_LOCAL, SHOW_UPLOADED, SHOW_UNLISTED)
 SORTS = ("newest", "oldest", "largest", "smallest")
 SHOT_DOUBLE = ("open", "folder", "steam")
 EXPORT_KINDS = ("zip", "folder")
-EXPORT_NAMES = ("readable", "original")
 IMPORT_DATES = ("file", "now")
 
 W_OK, W_OUTDATED, W_GONE, W_MISSING, W_UNLISTED, W_ORPHAN = (
     "ok", "outdated", "gone", "missing", "unlisted", "orphan")
 W_SHOWS = ("all", "outdated", "problems", "orphan")
 W_DOUBLE = ("web", "steam", "folder")
+
+DEFAULTS: dict[str, Any] = {
+    "shots_show": SHOW_ALL, "shots_sort": "newest", "shots_double": "open", "shots_thumb_size": 160,
+    "shots_autoscan": True, "shots_all_accounts": False,
+    "shots_export_kind": "zip", "shots_export_readable": True, "shots_export_folders": True,
+    "shots_add_date": "file", "shots_add_quality": 90, "shots_add_max_side": 0,
+    "shots_backup_dir": "", "shots_backup_keep": 20,
+    "workshop_show": "all", "workshop_double": "web", "workshop_titles": True,
+}
+CHOICES = {"shots_show": SHOWS, "shots_sort": SORTS, "shots_double": SHOT_DOUBLE, "shots_export_kind": EXPORT_KINDS,
+           "shots_add_date": IMPORT_DATES, "workshop_show": W_SHOWS, "workshop_double": W_DOUBLE}
+LIMITS = {"shots_thumb_size": (80, 400), "shots_add_quality": (50, 100), "shots_add_max_side": (0, STEAM_MAX_SIDE),
+          "shots_backup_keep": (0, 999)}
+
+
+def options_from(source: Any) -> dict[str, Any]:
+    """The options of this page from settings or a plain dict; whatever makes no sense becomes the default."""
+    out: dict[str, Any] = {}
+    for key, default in DEFAULTS.items():
+        value = source.get(key, default) if isinstance(source, dict) else getattr(source, key, default)
+        if key in CHOICES:
+            value = value if value in CHOICES[key] else default
+        elif key in LIMITS:
+            low, high = LIMITS[key]
+            try:
+                value = max(low, min(high, int(value)))
+            except (TypeError, ValueError, OverflowError):
+                value = default
+        elif isinstance(default, bool):
+            value = value if isinstance(value, bool) else default
+        else:
+            value = str(value or "").strip()
+        out[key] = value
+    return out
+
 
 DETAILS_URL = "https://api.steampowered.com/ISteamRemoteStorage/GetPublishedFileDetails/v1/"
 DETAILS_BATCH = 100
