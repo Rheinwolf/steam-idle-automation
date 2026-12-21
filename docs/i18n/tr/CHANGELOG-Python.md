@@ -7,7 +7,7 @@
 ## [3.9.4] – 2026-12-21
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
-- **Testler:** +26 (`tests/test_free_filter.py`, `tests/test_macos_workflows.py`)
+- **Testler:** +29 (`tests/test_free_filter.py`, `tests/test_macos_workflows.py`)
 
 ## [3.9.3] – 2026-12-21
 

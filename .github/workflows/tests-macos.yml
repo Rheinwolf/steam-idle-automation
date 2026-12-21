@@ -137,8 +137,9 @@ jobs:
           [ "$rc" = 142 ] || { echo "::error::the Flutter app ended early (exit $rc)"; exit 1; }
           echo "OK: Portable ZIP and Setup .dmg built, the app runs."
 
-  # Whoever merges looks for "macOS passed (both programs)" on the newest commit. GitHub counts a skipped job
-  # as success, so this one always runs and says plainly when no Mac has checked the commit.
+  # GitHub counts a skipped job as success, so this one always runs and says plainly when no Mac has
+  # checked the commit. A merge does not wait for "macOS passed (both programs)": after every release the Macs
+  # check main instead, and retry-macs.yml starts them again if none was free.
   macos-gate:
     name: ${{ github.event.pull_request.draft && 'macOS NOT CHECKED yet, draft (both programs)' || 'macOS passed (both programs)' }}
     needs: [test-macos, portable-macos, flutter-macos]

@@ -7,7 +7,7 @@
 ## [3.9.4] – 2026-12-21
 
 Власних змін немає – див. [спільний журнал змін](CHANGELOG.md).
-- **Тести:** +26 (`tests/test_free_filter.py`, `tests/test_macos_workflows.py`)
+- **Тести:** +29 (`tests/test_free_filter.py`, `tests/test_macos_workflows.py`)
 
 ## [3.9.3] – 2026-12-21
 
