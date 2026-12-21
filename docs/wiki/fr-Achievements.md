@@ -39,4 +39,6 @@ Avec une clé API vous voyez *débloqués / total* pour chaque jeu immédiatemen
 
 **Tout dans le catalogue** (3.6.3) : le catalogue conserve aussi les données du magasin de chaque application – type (jeu, démo, DLC, mod, logiciel, bande-son …), prix, réduction et présence de succès ou de cartes à échanger. Le nombre de succès et la vérification du profil ne sont demandés que pour les applications avec succès. *Statistiques du catalogue …* affiche les totaux.
 
+**La vérification du profil Steam couvre de nouveau tout le catalogue (nombres d'abord, 429 ralentit)** (3.7.1): les jeux marqués *Succès Steam* dans la boutique sont vérifiés même si leur nombre exact est encore inconnu, et la vérification intègre tout le catalogue dès que les nombres sont là, sans attendre les détails de la boutique.
+
 **Potentiel de succès** (3.6.3) : l'onglet Succès indique aussi combien de succès vous auriez si chaque free package était activé et chaque succès débloqué (*Potentiel …* : vos succès, les free packages que vous n'avez pas encore, leurs succès, le total, ce qui reste ouvert et les free packages avec le plus de succès). Les applications déjà possédées ne comptent qu'une fois.

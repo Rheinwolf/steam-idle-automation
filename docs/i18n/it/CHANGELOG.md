@@ -9,6 +9,13 @@ Steam Idle Automation è composto da due programmi indipendenti, ciascuno con il
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.7.1] – 2026-12-21
+
+### Corretto – Il controllo del profilo Steam copre di nuovo tutto il catalogo
+- **Prima il numero di obiettivi:** il catalogo ora chiede il numero di obiettivi subito dopo l'elenco delle app, prima dei dettagli dello store. Prima arrivavano per ultimi, e qualche risposta *HTTP 429* dello store o l'aggiornamento giornaliero di circa 300.000 dettagli impediva che arrivassero. Il controllo del profilo restava sulla propria libreria.
+- **Controllo senza numero noto:** i giochi con *Obiettivi di Steam* nello store vengono controllati anche se il numero esatto manca ancora, e il controllo include tutto il catalogo appena arrivano i numeri, senza aspettare i dettagli dello store.
+- **HTTP 429 rallenta invece di fermarsi:** la fase dei dettagli attende 1, 2, 3 … fino a 5 minuti e chiede solo una volta al secondo invece di arrendersi dopo cinque rifiuti; le app mai chieste vengono prima di quelle con dettagli vecchi di un giorno.
+
 ## [3.7.0] – 2026-12-21
 
 ### Corretto – L'accesso a Steam sopravvive ad aggiornamenti e riavvii

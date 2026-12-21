@@ -26,7 +26,10 @@ const int kCatalogRefreshAfterSec = 24 * 3600;
 const int kCatalogOverlapSec = 3600;
 // v3.6.3: store details from IStoreBrowseService/GetItems (no key, 200 apps per request)
 const int kCatalogDetailsBatch = 200;
-const Duration kCatalogDetailsDelay = Duration(milliseconds: 500);
+// v3.7.1: 500 ms drew an HTTP 429 every two minutes
+const Duration kCatalogDetailsDelay = Duration(milliseconds: 1000);
+// failed requests in a row before the details phase gives up
+const int kCatalogDetailsMaxFailures = 8;
 const int kCatalogDetailsTtlSec = 24 * 3600;
 const int kCatalogDetailsFreshForFreeSec = 48 * 3600;
 const int kCatCategoryAchievements = 22;
@@ -228,21 +231,35 @@ class SteamCatalog {
       if (e.value.achievements == null && e.value.storeAch != false) e.key,
   ]..sort();
 
+  /// Apps whose store details are missing (first) or older than a day (after them, oldest first).
   List<int> needsDetails({int? now}) {
     final stamp = now ?? _nowSec();
-    return [
+    final never = [
       for (final e in apps.entries)
-        if (e.value.detailsAt <= 0 ||
-            stamp - e.value.detailsAt > kCatalogDetailsTtlSec)
-          e.key,
+        if (e.value.detailsAt <= 0) e.key,
     ]..sort();
+    final old =
+        [
+          for (final e in apps.entries)
+            if (e.value.detailsAt > 0 &&
+                stamp - e.value.detailsAt > kCatalogDetailsTtlSec)
+              e,
+        ]..sort((x, y) {
+          final c = x.value.detailsAt.compareTo(y.value.detailsAt);
+          return c != 0 ? c : x.key.compareTo(y.key);
+        });
+    return [...never, for (final e in old) e.key];
   }
 
-  /// Apps the Steam-profile check should visit.
+  /// Apps the Steam-profile check should visit -> their achievement count.
+  /// v3.7.1: also apps the store says have achievements whose count is not
+  /// known yet (value 1 = "some"). Store apps without achievements stay out.
   Map<int, int> profileCandidates() => {
-    for (final e in apps.entries)
-      if ((e.value.achievements ?? 0) > 0 && e.value.storeAch != false)
-        e.key: e.value.achievements!,
+    for (final e in apps.entries.toList())
+      if (e.value.storeAch != false &&
+          ((e.value.achievements ?? 0) > 0 ||
+              (e.value.achievements == null && e.value.storeAch == true)))
+        e.key: (e.value.achievements ?? 0) > 0 ? e.value.achievements! : 1,
   };
 
   bool isDue({int? now}) {
@@ -546,8 +563,78 @@ Future<CatalogProgress> catalogUpdate(
     report();
     return prog;
   }
-  // store details: kind, price, base game, demos, achievements / cards (no key needed)
   double clock() => (now ?? _nowSec()).toDouble();
+
+  /// Achievement counts of every app not counted yet.
+  Future<void> runCounts() async {
+    final todo = catalog.needsCounts();
+    if (todo.isEmpty) return;
+    prog
+      ..phase = kCatPhaseCounts
+      ..done = 0
+      ..total = todo.length;
+    report();
+    var failures = 0;
+    var i = 0;
+    while (i < todo.length && !stop()) {
+      final end = i + kCatalogCountBatch > todo.length
+          ? todo.length
+          : i + kCatalogCountBatch;
+      final chunk = todo.sublist(i, end);
+      Map data;
+      try {
+        data = await get(catalogCountsUri(key, sid, chunk));
+      } on CatalogError catch (e) {
+        failures++;
+        if (failures >= 5) {
+          prog.error = kCatErrNetwork;
+          break;
+        }
+        await wait(
+          Duration(seconds: e.message.contains('429') ? 60 : 10 * failures),
+        );
+        continue; // same batch again
+      }
+      failures = 0;
+      final counts = {for (final a in chunk) a: 0};
+      final games = data['response'] is Map
+          ? (data['response'] as Map)['games']
+          : null;
+      if (games is List) {
+        for (final g in games.whereType<Map>()) {
+          final id = g['appid'];
+          if (id is num && counts.containsKey(id.toInt())) {
+            final t = g['total_achievements'];
+            counts[id.toInt()] = t is num && t > 0 ? t.toInt() : 0;
+          }
+        }
+      }
+      counts.forEach(catalog.setCount);
+      i = end;
+      prog.done = i;
+      if ((i ~/ kCatalogCountBatch) % 20 == 0) catalog.save();
+      prog.withAchievements = catalog.achievementTotals().length;
+      report();
+      await wait(countDelay);
+    }
+    catalog.save();
+    prog.withAchievements = catalog.achievementTotals().length;
+  }
+
+  // v3.7.1: achievement counts FIRST – the Steam-profile check waits for them. Before they
+  // came after the store details of all ~300,000 apps, which HTTP 429 (or the daily refresh
+  // of those details) kept from ever finishing.
+  await runCounts();
+  if (stop()) {
+    prog.phase = kCatPhaseDone;
+    report();
+    return prog;
+  }
+  final countError = prog.error;
+  prog.error = '';
+
+  // store details: kind, price, base game, demos, achievements / cards (no key needed).
+  // Apps never asked come before apps whose details are only old.
   final detailTodo = catalog.needsDetails(now: clock().toInt());
   prog
     ..phase = kCatPhaseDetails
@@ -566,12 +653,17 @@ Future<CatalogProgress> catalogUpdate(
       data = await get(catalogStoreItemsUri(chunk));
     } on CatalogError catch (e) {
       dFailures++;
-      if (dFailures >= 5) {
+      if (dFailures >= kCatalogDetailsMaxFailures) {
         prog.error = kCatErrNetwork;
         break;
       }
+      // v3.7.1: a 429 slows down (1, 2, 3 … minutes) instead of ending the run after five
       await wait(
-        Duration(seconds: e.message.contains('429') ? 60 : 10 * dFailures),
+        Duration(
+          seconds: e.message.contains('429')
+              ? (60 * dFailures > 300 ? 300 : 60 * dFailures)
+              : 10 * dFailures,
+        ),
       );
       continue;
     }
@@ -611,67 +703,20 @@ Future<CatalogProgress> catalogUpdate(
     await wait(detailsDelay);
   }
   catalog.save();
-  if (stop() || prog.error.isNotEmpty) {
+  final detailsError = prog.error;
+  if (stop()) {
     prog.phase = kCatPhaseDone;
     report();
     return prog;
   }
 
-  final todo = catalog.needsCounts();
-  prog
-    ..phase = kCatPhaseCounts
-    ..done = 0
-    ..total = todo.length;
-  report();
-  var failures = 0;
-  var batchNo = 0;
-  for (var i = 0; i < todo.length; i += kCatalogCountBatch) {
-    if (stop()) break;
-    final chunk = todo.sublist(
-      i,
-      i + kCatalogCountBatch > todo.length
-          ? todo.length
-          : i + kCatalogCountBatch,
-    );
-    Map data;
-    try {
-      data = await get(catalogCountsUri(key, sid, chunk));
-    } on CatalogError {
-      failures++;
-      if (failures >= 5) {
-        prog.error = kCatErrNetwork;
-        break;
-      }
-      await wait(Duration(seconds: 10 * failures));
-      i -= kCatalogCountBatch; // same batch again
-      continue;
-    }
-    failures = 0;
-    final counts = {for (final a in chunk) a: 0};
-    final games = data['response'] is Map
-        ? (data['response'] as Map)['games']
-        : null;
-    if (games is List) {
-      for (final g in games.whereType<Map>()) {
-        final id = g['appid'];
-        if (id is num && counts.containsKey(id.toInt())) {
-          final t = g['total_achievements'];
-          counts[id.toInt()] = t is num && t > 0 ? t.toInt() : 0;
-        }
-      }
-    }
-    counts.forEach(catalog.setCount);
-    prog.done += chunk.length;
-    batchNo++;
-    if (batchNo % 20 == 0) catalog.save();
-    prog.withAchievements = catalog.achievementTotals().length;
-    report();
-    await wait(countDelay);
+  // counts of the apps the details found (demos, store apps that changed)
+  prog.error = '';
+  await runCounts();
+  if (prog.error.isEmpty) {
+    prog.error = detailsError.isNotEmpty ? detailsError : countError;
   }
-  catalog.save();
-  prog
-    ..withAchievements = catalog.achievementTotals().length
-    ..phase = kCatPhaseDone;
+  prog.phase = kCatPhaseDone;
   report();
   return prog;
 }

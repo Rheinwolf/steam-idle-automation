@@ -39,4 +39,6 @@ Mit API-Key siehst du *freigeschaltet / gesamt* für jedes Spiel sofort, und Spi
 
 **Alles im Katalog** (3.6.3): der Katalog merkt sich auch die Store-Angaben jeder App – Art (Spiel, Demo, DLC, Mod, Software, Soundtrack …), Preis, Rabatt und ob sie Achievements oder Sammelkarten hat. Achievement-Zahlen und Steam-Profil-Prüfung werden nur für Apps mit Achievements abgefragt. *Katalog-Statistik …* zeigt die Summen.
 
+**Steam-Profil-Prüfung umfasst wieder den ganzen Katalog (Zahlen zuerst, 429 bremst)** (3.7.1): Spiele, die im Store *Steam-Errungenschaften* haben, werden auch geprüft, solange ihre genaue Anzahl noch fehlt, und die Prüfung nimmt den ganzen Katalog auf, sobald die Zahlen da sind, statt auf die Store-Details zu warten.
+
 **Achievement-Potenzial** (3.6.3): der Achievements-Tab zeigt jetzt auch, wie viele Achievements du hättest, wenn alle Free Packages eingelöst und jedes Achievement darin freigeschaltet wäre (*Potenzial …*: deine Achievements, die Free Packages, die du noch nicht besitzt, deren Achievements, die Summe, was noch offen ist und die Free Packages mit den meisten Achievements). Apps, die du schon besitzt, zählen nur einmal.

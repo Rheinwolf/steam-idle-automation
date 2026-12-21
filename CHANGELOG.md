@@ -9,6 +9,13 @@ Steam Idle Automation consists of two separate programs. Each one has its own ch
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.7.1] – 2026-12-21
+
+### Fixed – The Steam-profile check covers the whole catalog again
+- **Achievement counts first:** the catalog now asks for the achievement counts right after the app list, before the store details. Before, the counts came last – and a few *HTTP 429* answers from the store, or the daily refresh of ~300,000 store details, kept them from ever arriving. The Steam-profile check then stayed on the own library.
+- **Profile check without a count:** games the store marks with *Steam Achievements* are checked even while their exact count is still unknown, and the check takes the whole catalog in as soon as the counts are in instead of waiting for the store details.
+- **HTTP 429 slows down instead of stopping:** the store-details phase waits 1, 2, 3 … up to 5 minutes and asks only every second instead of giving up after five refusals; apps never asked come before apps whose details are only a day old.
+
 ## [3.7.0] – 2026-12-21
 
 ### Fixed – The Steam login survives updates and restarts

@@ -39,4 +39,6 @@ Z kluczem API widzisz *odblokowane / wszystkie* dla każdej gry od razu, a gry z
 
 **Wszystko w katalogu** (3.6.3): katalog zapamiętuje też dane sklepu każdej aplikacji – rodzaj (gra, demo, DLC, mod, oprogramowanie, ścieżka dźwiękowa …), cenę, rabat i czy ma osiągnięcia lub karty kolekcjonerskie. Liczby osiągnięć i sprawdzanie profilu dotyczą tylko aplikacji z osiągnięciami. *Statystyki katalogu …* pokazują sumy.
 
+**Sprawdzanie profilu Steam znów obejmuje cały katalog (najpierw liczby, 429 zwalnia)** (3.7.1): gry oznaczone w sklepie jako *Osiągnięcia Steam* są sprawdzane, nawet gdy ich dokładna liczba jest jeszcze nieznana, a sprawdzanie obejmuje cały katalog, gdy tylko liczby dotrą, bez czekania na szczegóły sklepu.
+
 **Potencjał osiągnięć** (3.6.3): karta Osiągnięcia pokazuje też, ile osiągnięć miałbyś po aktywowaniu wszystkich free packages i odblokowaniu każdego osiągnięcia w nich (*Potencjał …*: twoje osiągnięcia, free packages, których jeszcze nie masz, ich osiągnięcia, suma, co zostało i free packages z największą liczbą osiągnięć). Aplikacje, które już masz, liczą się raz.

@@ -231,6 +231,7 @@ Il programma parla **MCP** (Model Context Protocol), lo standard aperto che capi
 | 3.6.8 | Aggiornamento in pochi secondi senza installer: download in background, un clic, i giochi continuano | ✅ |
 | 3.6.9 | Programma Flutter su Linux e macOS, un Setup per Linux (.run) e uno per macOS (.dmg) | ✅ |
 | 3.7.0 | L'accesso a Steam sopravvive agli aggiornamenti, chiudere la finestra non blocca più il pulsante | ✅ |
+| 3.7.1 | Il controllo del profilo Steam copre di nuovo tutto il catalogo (prima i numeri, 429 rallenta) | ✅ |
 
 ## Comunità
 
