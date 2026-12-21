@@ -1,0 +1,17 @@
+{
+  "name": "steam-idle",
+  "displayName": "Steam Idle Automation",
+  "description": "Ask Claude about your Steam idling: progress, almost finished games, the manual – and, if you allow it, start and stop modes. Talks only to the Steam Idle Automation program on this PC.",
+  "author": {
+    "name": "Rheinwolf"
+  },
+  "homepage": "https://github.com/Rheinwolf/steam-idle-automation",
+  "repository": "https://github.com/Rheinwolf/steam-idle-automation",
+  "license": "MIT",
+  "keywords": [
+    "steam",
+    "idle",
+    "achievements",
+    "mcp"
+  ]
+}

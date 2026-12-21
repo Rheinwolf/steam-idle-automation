@@ -4,6 +4,27 @@
 
 兩個程式共用一個版本號，並在同一個發佈中提供。此處缺少的版本表示該程式在該版本中沒有變更。
 
+## [3.9.9] – 2026-12-21
+
+沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
+- **Tests:** +13 (`flutter_preview/test/mcp_test.dart`)
+
+## [3.9.7] – 2026-12-21
+
+### 修正
+- **停止的成就執行不再算作已完成：** 中途停止的遊戲保持未完成狀態，下次啟動時繼續。
+- **Tests:** +6 (`flutter_preview/test/unlock_pacing_test.dart`)
+
+## [3.9.6] – 2026-12-21
+
+沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
+- **Tests:** +23 (`flutter_preview/test/collection_rules_test.dart`, `flutter_preview/test/collections_dialog_test.dart`)
+
+## [3.9.5] – 2026-12-21
+
+沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
+- **Tests:** +17 (`flutter_preview/test/other_device_test.dart`)
+
 ## [3.9.3] – 2026-12-21
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。

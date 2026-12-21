@@ -1450,7 +1450,6 @@ TEXTS = {
     "ai_control_hint": "Disattivato = sola lettura. Anche con il controllo attivo, un'IA deve chiederti prima di sbloccare obiettivi. Chiavi, cookie e codice del telefono non vengono mai consegnati.",
     "ai_connect_claude": "Connetti Claude Desktop",
     "ai_other_apps": "Altre app di IA…",
-    "ai_connect_hint": "Un clic: la voce viene scritta nelle impostazioni di Claude Desktop. Poi chiudi completamente Claude Desktop (icona nella barra → Esci) e riavvialo.",
     "ai_address": "Indirizzo",
     "ai_copy": "Copia",
     "ai_key": "Chiave",

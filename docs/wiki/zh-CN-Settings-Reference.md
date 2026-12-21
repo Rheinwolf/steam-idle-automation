@@ -47,6 +47,9 @@
 | `price_source` / `price_goal` / `price_max_hours` / `price_country` / `itad_key` | `regular` / 0.00 / 0 / `DE` / 空 | 每小时价格目标 |
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | 开 / 14 / 2.0 | 退款保护 |
 | `pause_when_playing` / `pause_ignore` | 开 / 空 | 你玩时暂停 |
+| `other_device_enabled` / `other_device_action` / `other_device_modes` | 开 / `pause` (`notify`) / `playtime, achievements, cards` | 在其他设备上玩游戏 |
+| `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | 两次检查的间隔（秒） / 游戏结束后的等待时间（分钟） / 无响应多少分钟后继续（0 = 一直等待） |
+| `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | 开 / 开 / 关 / 空 | 查询我已登录的 Steam 设备（Steam 登录） / 查询 Steam 个人资料（Web API 密钥） / 也计入非 Steam 游戏（仅设备列表） / 不计入的设备 |
 
 ## 成就
 | 键 | 默认值 | 含义 |
@@ -55,6 +58,19 @@
 | `achievements_max` | 0 | 每款游戏最多，0 = 全部 |
 | `achievements_delay_seconds` / `achievements_delay_max_seconds` | 0 / 0 | 成就之间的停顿 |
 | `achievements_natural` | 关 | 常见的优先 |
+| `ach_pace_mode` | `manual` | 顺序和间隔: `manual` = 手动（自定义秒数） / `global` = 根据全球解锁率 / `friend` = 参照好友的公开个人资料 |
+| `ach_pace_basis` | `game` | 时间设定方式 `game` = 每个游戏的小时数 / `achievement` = 每个成就的平均分钟数 |
+| `ach_pace_hours` | 10 | 一个游戏全部成就的小时数 |
+| `ach_pace_minutes` | 15 | 每个成就的分钟数（平均） |
+| `ach_pace_even_share` | 25 | 平均分配的时间比例（%） |
+| `ach_pace_jitter` | 30 | 每次间隔的随机浮动（± %） |
+| `ach_pace_min_gap_seconds` | 20 | 最短间隔（秒） |
+| `ach_pace_max_gap_minutes` | 180 | 最长间隔（分钟，0 = 不限） |
+| `ach_pace_first_delay_minutes` | 5 | 第一个成就之前的等待时间（分钟） |
+| `ach_pace_friend` | – | 好友（SteamID64、个人资料链接或自定义名称） |
+| `ach_pace_friend_speed` | 1 | 速度（2 = 比好友快一倍） |
+| `ach_pace_missing` | `global` | 好友没有的成就: `global` = 之后按全球解锁率解锁 / `skip` = 保持锁定 |
+| `ach_pace_fallback` | `global` | 个人资料中没有某个游戏的数据时: `global` = 使用全球解锁率 / `skip` = 不处理该游戏 |
 | `ach_count_library` | 开 | 统计库中所有成就 |
 | `ach_count_steam` | 开 | 按 Steam 个人资料统计 (3.5.2) |
 | `catalog_cache` | 关 | 为 Steam 上的每个应用缓存结果，而不仅是你的库 (3.6.2) |
@@ -85,6 +101,8 @@
 | `save_editor_backup` / `_backup_keep` / `_full_backup`, `_confirm`, `_keep_types`, `_check_changed`, `_decompress`, `_hex_fallback`, `_max_mb`, `_sqlite_rows`, `_case` / `_regex` / `_keys` / `_values` / `_whole`, `_hex_width`, `_endian`, `_json_indent`, `_encoding`, `_registry`, `_list_all`, `_format_map` | true / 20 / false, true, true, true, true, true, 64, 5000, false/false/true/true/false, 16, little, auto, auto, true, false, "" | 存档编辑器 (3.8.4) |
 | `savetab_show`, `_autoscan`, `_extra`, `_backups`, `_sort`, `_double` | all, true, true, true, name, edit | 💾 存档 (3.9.0) |
 | `collections_rules` / `collections_prefix` | `tag`, `playtime` / `SIA · ` | 整理收藏夹 |
+| `collections_auto_rules` | [] | 收藏夹的自定义自动规则（3.9.6） |
+| `collections_min_size` | 2 | 内置规则的最小收藏夹（3.9.6） |
 | `cleanup_steam_leftovers` | 开 | Steam 残留 |
 
 ## 手机遥控
@@ -102,6 +120,11 @@
 | `ai_control` | 关 | 允许控制（关 = 只读） |
 | `ai_port` | 8766 | 端口（仅 127.0.0.1） |
 | `ai_key` | – | 接口密钥 |
+| `ai_blocked_tools` | `[]` | AI 可以使用什么: 取消勾选后，任何 AI 应用都不再看到它。全部勾选 = 推荐。 |
+| `ai_max_page` | 200 | 每次回答的最多条目 (10–1000) |
+| `ai_lock_tries` | 10 | 锁定前允许的错误密钥次数 (3–100) |
+| `ai_lock_seconds` | 60 | 锁定时间，秒 (10–3600) |
+| `ai_plugin_link` | 关 | 让 Claude 扩展/插件自动找到地址和密钥（仅限你的用户账户的文件） |
 
 ## 缓存
 | 键 | 默认值 | 含义 |

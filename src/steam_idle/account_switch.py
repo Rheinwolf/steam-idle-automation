@@ -37,7 +37,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable, Iterable, Optional
 
-from . import cleanup, safe_store
+from . import cleanup, safe_store, unlock_pacing
 from .debug_log import dlog_info, dlog_warn
 
 STEAMID64_BASE = 76561197960265728
@@ -68,9 +68,10 @@ PART_KEYS = {
     PART_TARGETS: ("hours_per_game", "max_parallel", "skip_above_hours", "playtime_order", "target_mode",
                    "price_source", "price_goal", "price_max_hours", "unlock_achievements",
                    "achievements_max_parallel", "achievements_max", "achievements_delay_seconds",
-                   "achievements_delay_max_seconds", "achievements_natural", "achievements_order"),
+                   "achievements_delay_max_seconds", "achievements_natural", "achievements_order",
+                   *unlock_pacing.DEFAULTS),
     PART_LIBRARY: ("excluded", "extra_appids", "name_filter", "include_games", "include_free",
-                   "include_apps", "include_extra"),
+                   "include_apps", "include_extra", "collections_auto_rules"),
 }
 LOGIN_PROFILE = "steam_login_profile"
 ACCOUNTS_DIR = "accounts"

@@ -2,6 +2,7 @@
  * Slot numbers follow SteamClient017 and STEAMUSERSTATS_INTERFACE_VERSION012. */
 #include <stdbool.h>
 #include <stdint.h>
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
@@ -52,10 +53,35 @@ static void *stats_vtable[22] = {
 };
 static object_t stats_obj = {stats_vtable};
 
+/* What "Steam" is doing right now (v3.9.8): first word of the file $FAKE_STEAM_STATE, read at every
+ * call, so a test can log out or close a fake Steam while the program runs. */
+static bool state_is(const char *want) {
+    const char *path = getenv("FAKE_STEAM_STATE");
+    char word[16] = "";
+    FILE *f = path ? fopen(path, "r") : NULL;
+    if (!f) return false;
+    if (fscanf(f, "%15s", word) != 1) word[0] = 0;
+    fclose(f);
+    return strcmp(word, want) == 0;
+}
+
+/* ISteamUser: 0 GetHSteamUser, 1 BLoggedOn */
+static int32_t u_get(object_t *self) { return 1; }
+static bool u_logged_on(object_t *self) { return !state_is("out") && !state_is("offline"); }
+static void *user_vtable[2] = {(void *)u_get, (void *)u_logged_on};
+static object_t user_obj = {user_vtable};
+static void *c_user(object_t *self, int32_t user, int32_t pipe, const char *ver) {
+    return strncmp(ver, "SteamUser0", 10) == 0 ? &user_obj : NULL;
+}
+
 /* ISteamClient017 */
-static int32_t c_create_pipe(object_t *self) { return ++pipes; }
+static int32_t c_create_pipe(object_t *self) { return state_is("gone") ? 0 : ++pipes; }
 static bool c_release_pipe(object_t *self, int32_t pipe) { released_pipes++; return true; }
-static int32_t c_connect(object_t *self, int32_t pipe) { if (getenv("FAKE_NOT_LOGGED_IN")) return 0; return ++users; }
+static int32_t c_connect(object_t *self, int32_t pipe) {
+    /* like the real one: without an AppID it connects although nobody is signed in */
+    if (getenv("FAKE_NOT_LOGGED_IN") || (state_is("out") && getenv("SteamAppId"))) return 0;
+    return ++users;
+}
 static void c_release_user(object_t *self, int32_t pipe, int32_t user) { released_users++; }
 static void *c_user_stats(object_t *self, int32_t user, int32_t pipe, const char *ver) {
     strncpy(last_version, ver, sizeof last_version - 1);
@@ -63,7 +89,7 @@ static void *c_user_stats(object_t *self, int32_t user, int32_t pipe, const char
 }
 static void *client_vtable[14] = {
     (void *)c_create_pipe, (void *)c_release_pipe, (void *)c_connect, 0, (void *)c_release_user,
-    0, 0, 0, 0, 0, 0, 0, 0, (void *)c_user_stats,
+    (void *)c_user, 0, 0, 0, 0, 0, 0, 0, (void *)c_user_stats,
 };
 static object_t client_obj = {client_vtable};
 

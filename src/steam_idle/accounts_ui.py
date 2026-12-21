@@ -228,12 +228,7 @@ class AccountsMixin:
               ("cards", self.card_farmer is not None), ("free", self.pipeline_active))
         return [mode for mode, active in on if active]
 
-    def _account_switch(self, a: acc.Account, lists_only: bool) -> None:
-        """Runs on the UI thread; the slow part goes to a worker thread."""
-        self._account_busy = True
-        self._accounts_buttons()
-        old = self._accounts_owner(self._acc_list)
-        modes = self._account_running()
+    def _account_stop_all(self) -> None:
         for sched, mode in ((self.playtime_scheduler, "playtime"), (self.ach_scheduler, "achievements")):
             if sched is not None:
                 autostart.mark_stopped(mode)
@@ -242,6 +237,14 @@ class AccountsMixin:
             self._stop_card_farming()
         if self.pipeline_active:
             self.pipeline_stop.set()
+
+    def _account_switch(self, a: acc.Account, lists_only: bool) -> None:
+        """Runs on the UI thread; the slow part goes to a worker thread."""
+        self._account_busy = True
+        self._accounts_buttons()
+        old = self._accounts_owner(self._acc_list)
+        modes = self._account_running()
+        self._account_stop_all()
         self._free_scan_stop.set()
         self._login_stop.set()
         self._account_say(self.t("acc_stopping") if modes else self.t("acc_busy"))
@@ -358,6 +361,7 @@ class AccountsMixin:
             if key in v:
                 v[key].set(value)
         self._restore_target_form(self._target_signature())
+        self._pace_reload()
         if "name_filter" in v:      # last: its trace reads the other filters
             v["name_filter"].set(name_filter)
         price_target.clear()
@@ -386,7 +390,10 @@ class AccountsMixin:
         if (store.root / acc.JOURNAL_FILE).exists():
             return      # the other app is in the middle of it
         active = store.active()
-        if not active or active == self._account_active or self._account_running() or self.loading:
+        if not active or active == self._account_active or self.loading:
+            return
+        if self._account_running():
+            self._account_stop_all()    # what runs belongs to the other account; load once it ended
             return
         for path in (cfg.CONFIG_FILE, cfg.DONE_FILE, cfg.ACHIEVEMENTS_DONE_FILE):
             safe_store.forget(path)

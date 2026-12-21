@@ -9,7 +9,7 @@ Para a Steam, idle é o mesmo que um jogo rodando em segundo plano. O VAC da Val
 Não. Só *um* jogo instalado é útil, porque o `steam_api64.dll` dele é emprestado – e desde a 3.1.7 nem isso é necessário (`steamclient64.dll` da Steam).
 
 **Posso jogar normalmente enquanto isso?**
-Sim. Desde a 3.1.6 o idle pausa enquanto você joga. Amigos podem ver o jogo em idle como «jogando».
+Sim. Desde a 3.1.6 o idle pausa enquanto você joga. Amigos podem ver o jogo em idle como «jogando». Desde a 3.9.5 também quando você joga em outro dispositivo, por exemplo um Steam Deck.
 
 **Por que 30 jogos e não mais?**
 A Steam permite 32 ao mesmo tempo por conta. 30 deixa folga para você.

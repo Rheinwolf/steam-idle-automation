@@ -5,6 +5,7 @@ import 'dart:io';
 import 'debug_log.dart';
 import 'handoff.dart';
 import 'steam_paths.dart';
+import 'unlock_pacing.dart';
 
 /// Shared 32-slot Steam process pool enforcing Steam's 32 concurrent-app limit
 /// across independent Playtime (`idle`) and Achievements (`achievements`) runners.
@@ -112,6 +113,8 @@ class NativeWorkerManager {
     double achievementsDelayMax = 0.0,
     bool achievementsNatural = false,
     String steamPath = '',
+    String pacing = '',
+    String pacingKey = '',
     void Function(int appid, int unlocked, int total)? onAchProgress,
     void Function(int appid, int newlyUnlocked, int unlocked, int total, double elapsedSec)? onAchDone,
   }) async {
@@ -127,6 +130,8 @@ class NativeWorkerManager {
 
     final env = Map<String, String>.from(Platform.environment);
     env['SteamAppId'] = '$appid';
+    env.remove(UnlockPacing.keyEnv);
+    if (pacingKey.isNotEmpty) env[UnlockPacing.keyEnv] = pacingKey;
     env.remove('SteamOverlayGameId'); // prevent Steam from creating fake "installed" leftovers
 
     final args = <String>[
@@ -144,6 +149,7 @@ class NativeWorkerManager {
       if (achievementsOnly && achievementsDelayMax > achievementsDelay)
         ...['--achievements-delay-max', achievementsDelayMax.toStringAsFixed(2)],
       if (achievementsOnly && achievementsNatural) '--achievements-natural',
+      if (achievementsOnly && pacing.isNotEmpty) ...['--achievements-pacing', pacing],
       if (achievementsOnly && steamPath.isNotEmpty) ...['--steam-path', steamPath],
     ];
 
@@ -219,6 +225,11 @@ class NativeWorkerManager {
       if (parts.length >= 2) {
         final nums = parts[1].split('/');
         if (nums.length == 3) {
+          if (job.stopFile.existsSync()) {
+            // Stopped half-way: only the numbers count, the game is not finished.
+            ctx.onAchProgress?.call(appid, int.tryParse(nums[1]) ?? 0, int.tryParse(nums[2]) ?? 0);
+            return;
+          }
           final elapsed = DateTime.now().difference(job.startedAt).inMilliseconds / 1000.0;
           ctx.onAchDone?.call(
             appid,

@@ -26,6 +26,11 @@ Boş alanıyla her Steam kütüphane klasörü, boyuta ve son oynanmaya göre he
 ## 🗂 Koleksiyonları düzenleme (3.2.4, isteğe bağlı)
 İşaretlenen kurallara göre ek Steam koleksiyonları oluşturur: tür, oyun süresi grupları, kurulu, ücretsiz lisanslar, %100 başarım. **Varsayılan olarak hiçbir şey olmaz.** Kendi koleksiyonlarınıza asla dokunulmaz – program yalnızca kendi önekiyle (`SIA · `) koleksiyon yazar. Steam kapalı olmalıdır; önce bir yedek oluşturulur, *Yedeği geri yükle* değişiklikleri geri alır.
 
+### Kurallara göre kendiliğinden dolan koleksiyonlar (3.9.6)
+- **“Tüm demolar”, “başarımları %100 olan tüm oyunlar”, “%90 ve üzeri puanlı her şey”:** *🏷 Koleksiyonları düzenle* bölümünde her kural bir Steam koleksiyonunu dolu tutar – ya da tür, ana etiket, değerlendirme, içerik türü, çıkış yılı veya geliştirici başına bir tane.
+- **Şablonlar ve kural düzenleyici:** *Şablondan* altında 11 hazır kural ya da 23 koşuldan kendi kuralların (içerik türü, tür, etiketler, değerlendirme, başarımlar, oynama süresi, fiyat, Steam Deck, kendi koleksiyonların …); “hepsi” veya “en az biri” ile birleştirilir. En küçük boyut, “yalnızca en iyi 20” ve istisnalar *Gelişmiş* altındadır; uyan oyun sayısı anında görünür.
+- **Önizleme ve yedek olmadan hiçbir şey yazılmaz:** önizleme giren (＋) ve çıkan (−) her oyunu gösterir, yalnızca değişen koleksiyonlar yazılır ve yedek önce aslıyla karşılaştırılır. Mağaza verileri eksik olduğu sürece yazma kilitlidir. Kendi koleksiyonlarına asla dokunulmaz.
+
 ## 🧹 Steam artıkları
 Boş `shadercache` klasörlerini ve kaldırılan oyunların sahipsiz kayıt defteri anahtarlarını siler (varsayılan açık, `cleanup_steam_leftovers`). *Steam artıklarını temizle* ve *Steam'i yeniden başlat* düğmeleri.
 

@@ -47,6 +47,9 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `price_source` / `price_goal` / `price_max_hours` / `price_country` / `itad_key` | `regular` / 0,00 / 0 / `DE` / leer | Ziel Preis pro Stunde |
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | an / 14 / 2,0 | Rückerstattungs-Schutz |
 | `pause_when_playing` / `pause_ignore` | an / leer | Pause beim Selberspielen |
+| `other_device_enabled` / `other_device_action` / `other_device_modes` | an / `pause` (`notify`) / `playtime, achievements, cards` | Spielen auf einem anderen Gerät |
+| `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | Sekunden zwischen zwei Prüfungen / Wartezeit nach Spielende in Minuten / Nach so vielen Minuten ohne Antwort weiterlaufen (0 = weiter warten) |
+| `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | an / an / aus / leer | Meine angemeldeten Steam-Geräte fragen (Steam-Login) / Steam-Profil fragen (Web-API-Key) / Auch Nicht-Steam-Spiele zählen (nur Geräteliste) / Geräte, die nicht zählen |
 
 ## Achievements
 | Schlüssel | Standard | Bedeutung |
@@ -55,6 +58,19 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `achievements_max` | 0 | maximal pro Spiel, 0 = alle |
 | `achievements_delay_seconds` / `achievements_delay_max_seconds` | 0 / 0 | Pause zwischen Achievements |
 | `achievements_natural` | aus | häufige zuerst |
+| `ach_pace_mode` | `manual` | Reihenfolge und Pausen: `manual` = Manuell (eigene Pause in Sekunden) / `global` = Aus den weltweiten Freischalt-Quoten / `friend` = Wie im öffentlichen Profil eines Freundes |
+| `ach_pace_basis` | `game` | Zeit angeben als `game` = Stunden pro Spiel / `achievement` = Durchschnittsminuten pro Achievement |
+| `ach_pace_hours` | 10 | Stunden für alle Achievements eines Spiels |
+| `ach_pace_minutes` | 15 | Minuten pro Achievement (Durchschnitt) |
+| `ach_pace_even_share` | 25 | Anteil der Zeit, der gleichmäßig verteilt wird (%) |
+| `ach_pace_jitter` | 30 | Zufällige Abweichung jeder Pause (± %) |
+| `ach_pace_min_gap_seconds` | 20 | Kürzeste Pause (Sekunden) |
+| `ach_pace_max_gap_minutes` | 180 | Längste Pause (Minuten, 0 = ohne Grenze) |
+| `ach_pace_first_delay_minutes` | 5 | Wartezeit vor dem ersten Achievement (Minuten) |
+| `ach_pace_friend` | – | Freund (SteamID64, Profil-Link oder eigener Name) |
+| `ach_pace_friend_speed` | 1 | Tempo (2 = doppelt so schnell wie der Freund) |
+| `ach_pace_missing` | `global` | Achievements, die dem Freund fehlen: `global` = danach nach weltweiter Quote freischalten / `skip` = gesperrt lassen |
+| `ach_pace_fallback` | `global` | Wenn das Profil zu einem Spiel nichts zeigt: `global` = die weltweiten Quoten nehmen / `skip` = das Spiel in Ruhe lassen |
 | `ach_count_library` | an | jedes Achievement der Bibliothek zählen |
 | `ach_count_steam` | an | zählen wie das Steam-Profil (3.5.2) |
 | `catalog_cache` | aus | Antworten für jede App auf Steam cachen, nicht nur für deine Bibliothek (3.6.2) |
@@ -85,6 +101,8 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `save_editor_backup` / `_backup_keep` / `_full_backup`, `_confirm`, `_keep_types`, `_check_changed`, `_decompress`, `_hex_fallback`, `_max_mb`, `_sqlite_rows`, `_case` / `_regex` / `_keys` / `_values` / `_whole`, `_hex_width`, `_endian`, `_json_indent`, `_encoding`, `_registry`, `_list_all`, `_format_map` | true / 20 / false, true, true, true, true, true, 64, 5000, false/false/true/true/false, 16, little, auto, auto, true, false, "" | Savegame-Editor (3.8.4) |
 | `savetab_show`, `_autoscan`, `_extra`, `_backups`, `_sort`, `_double` | all, true, true, true, name, edit | 💾 Spielstände (3.9.0) |
 | `collections_rules` / `collections_prefix` | `tag`, `playtime` / `SIA · ` | Sammlungen aufräumen |
+| `collections_auto_rules` | [] | eigene Auto-Regeln für Sammlungen (3.9.6) |
+| `collections_min_size` | 2 | kleinste Sammlung der eingebauten Regeln (3.9.6) |
 | `cleanup_steam_leftovers` | an | Steam-Reste |
 
 ## Handy-Fernbedienung
@@ -102,6 +120,11 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `ai_control` | aus | Steuern erlauben (aus = nur lesen) |
 | `ai_port` | 8766 | Port (nur 127.0.0.1) |
 | `ai_key` | – | Schlüssel der Schnittstelle |
+| `ai_blocked_tools` | `[]` | Was eine KI nutzen darf: Haken weg, und keine KI-App sieht es mehr. Alle an = empfohlen. |
+| `ai_max_page` | 200 | Höchstens Einträge je Antwort (10–1000) |
+| `ai_lock_tries` | 10 | Falsche Schlüssel bis zur Sperre (3–100) |
+| `ai_lock_seconds` | 60 | Sperrzeit in Sekunden (10–3600) |
+| `ai_plugin_link` | aus | Claude-Erweiterung/-Plugin findet Adresse und Schlüssel selbst (Datei nur für dein Benutzerkonto) |
 
 ## Caches
 | Schlüssel | Standard | Bedeutung |

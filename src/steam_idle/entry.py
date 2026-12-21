@@ -71,6 +71,16 @@ def main() -> None:
         from steam_idle.mcp_stdio import main as mcp_main
 
         sys.exit(mcp_main())
+    if len(sys.argv) > 1 and sys.argv[1] == "--cli":
+        # v3.9.8: command line and server mode, no window and no Tk
+        from steam_idle.cli import main as cli_main
+
+        code = cli_main(sys.argv[2:])
+        try:
+            sys.stdout and sys.stdout.flush()
+        except (OSError, ValueError):
+            pass
+        sys.exit(code)
     _configure_utf8_stdio()
     if len(sys.argv) > 1 and sys.argv[1] == "--worker":
         from steam_idle.worker import main as worker_main

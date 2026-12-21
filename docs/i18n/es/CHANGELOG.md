@@ -9,6 +9,35 @@ Steam Idle Automation consta de dos programas independientes, cada uno con su pr
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.9.9] – 2026-12-21
+
+### Nuevo – Asistentes de IA en ambos programas, con un plugin real de Claude
+- **También en Flutter:** el programa Flutter tiene ahora la misma interfaz de IA que el programa Python, con las mismas reglas: solo este PC, clave propia, control desactivado por defecto, logros solo tras tu *sí*.
+- **El botón de conexión muestra lo que pasa:** una pequeña ventana con tres luces prueba el programa, entrega la extensión a Claude y se pone verde en cuanto Claude ha estado de verdad. Antes el botón trabajaba en silencio y parecía roto.
+- **Un plugin real:** una extensión para la app de Claude (`.mcpb`, un clic) y un plugin para Claude Code (marketplace `Rheinwolf/steam-idle-automation`). Nunca mantiene abierto el programa, así que ya no estorba a las actualizaciones. El archivo más reciente va en cada versión, con su propio enlace.
+- **Más opciones** en *Avanzado*: qué herramientas puede usar una IA, entradas por respuesta, claves erróneas hasta el bloqueo, duración del bloqueo, botón de prueba. La versión más nueva de MCP (2026-07-28) es compatible junto a las anteriores.
+
+## [3.9.7] – 2026-12-21
+
+### Añadido – Ritmo de desbloqueo como una partida real
+- **Orden y pausas según los porcentajes mundiales de desbloqueo:** primero los logros comunes, y cuanto más raro es el siguiente, más larga es la pausa. Tú eliges las horas por juego o los minutos medios por logro.
+- **O como el perfil público de un amigo:** el mismo orden y las mismas pausas que sus fechas de desbloqueo, más rápido si quieres. Los logros que el amigo no tiene y los juegos que el perfil no muestra siguen los porcentajes mundiales o quedan bloqueados: tú decides.
+- **Desactivado por defecto, cada valor ajustable:** nuevo grupo *Ritmo de desbloqueo (como una partida)* en los ajustes con variación aleatoria, pausa mínima y máxima y vista previa en vivo (`ach_pace_*` en `config.json`). La lista de exclusión sigue vigente, una ejecución detenida continúa más tarde y Steam muestra como siempre la fecha real de desbloqueo.
+
+## [3.9.6] – 2026-12-21
+
+### Añadido – Colecciones que se llenan solas según reglas
+- **«Todas las demos», «todos con el 100 % de logros», «todo con un 90 % o más de reseñas positivas»:** en *🏷 Ordenar colecciones* cada regla mantiene llena una colección de Steam, o una por género, etiqueta principal, valoración, tipo, año de lanzamiento o desarrollador.
+- **Plantillas y editor de reglas:** 11 reglas listas en *Desde plantilla* o las tuyas con 23 condiciones (tipo, género, etiquetas, valoración, logros, tiempo de juego, precio, Steam Deck, colecciones propias …), unidas con «todas» o «al menos una». El tamaño mínimo, «solo los 20 mejores» y las excepciones están en *Avanzado*; el número de juegos que encajan se muestra en directo.
+- **Nada sin vista previa ni copia de seguridad:** la vista previa nombra cada juego que entra (＋) o sale (−), solo se escriben las colecciones que cambian y la copia se compara antes con el original. Mientras falten datos de la tienda, la escritura está bloqueada. Tus propias colecciones nunca se tocan.
+
+## [3.9.5] – 2026-12-21
+
+### Añadido – Pausa mientras juegas en otro dispositivo
+- **El idle se pausa cuando un juego se ejecuta en tu Steam Deck, portátil o segundo PC** y continúa dos minutos después de cerrarlo. Los juegos que este programa mantiene en idle nunca cuentan, aunque Steam también los muestre como «jugando».
+- **Dos fuentes:** tus dispositivos Steam conectados (inicio de sesión de Steam; indica el dispositivo e incluso funciona si la Deck ejecuta justo el juego en idle aquí) y tu perfil de Steam (clave Web API, perfil público). La falta de respuesta nunca se toma como «no juega».
+- **Configurable** en *Ajustes → Jugar en otro dispositivo*: pausar o solo registrar, por función (tiempo de juego, logros, cromos), intervalo, tiempo de espera, qué hacer si Steam no responde, juegos que no son de Steam, dispositivos que no cuentan. *Comprobar ahora* muestra lo que indica Steam. Todas las opciones en `config.json` (`other_device_*`).
+
 ## [3.9.3] – 2026-12-21
 
 ### Corregido – Ventana de actualización y actualización con un clic

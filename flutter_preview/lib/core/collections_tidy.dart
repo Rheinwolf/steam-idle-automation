@@ -26,15 +26,24 @@ class SteamCollection {
 }
 
 class CollectionPlan {
-  CollectionPlan(this.write, this.delete);
+  CollectionPlan(this.write, this.delete, [this.same = const []]);
   final List<SteamCollection> write;
   final List<String> delete;
+  final List<SteamCollection> same; // already in Steam exactly like this (v3.9.6)
 }
 
 /// The facts about one game the rules need.
 class TidyGame {
-  TidyGame(this.appid, {this.playtimeMinutes = 0, this.isFree = false, this.isApp = false, this.achDone = false});
+  TidyGame(this.appid,
+      {this.name = '', this.playtimeMinutes = 0, this.isFree = false, this.isApp = false, bool? achDone,
+      this.achTotal, this.achUnlocked = 0, this.achProtected = 0, this.hasStats = true})
+      : achDone = achDone ?? (achTotal != null && achTotal > 0 && achUnlocked + achProtected >= achTotal);
   final int appid;
+  final String name;
+  final int? achTotal; // null = not loaded yet, 0 = none
+  final int achUnlocked;
+  final int achProtected; // server-only achievements a client cannot unlock
+  final bool hasStats;
   final double playtimeMinutes;
   final bool isFree;
   final bool isApp;
@@ -142,9 +151,25 @@ class CollectionsTidy {
     ];
   }
 
+  /// Only what really changes is written, so Steam has little to sync.
   static CollectionPlan plan(List<SteamCollection> existing, List<SteamCollection> wanted) {
     final keep = {for (final c in wanted) c.cid};
-    return CollectionPlan(wanted, [for (final c in existing) if (c.own && !keep.contains(c.cid)) c.cid]..sort());
+    final now = {for (final c in existing) if (c.own) c.cid: c};
+    bool same(SteamCollection c) {
+      final old = now[c.cid];
+      return old != null && old.name == c.name && change(old, c) == (0, 0);
+    }
+
+    return CollectionPlan(
+        [for (final c in wanted) if (!same(c)) c],
+        [for (final c in existing) if (c.own && !keep.contains(c.cid)) c.cid]..sort(),
+        [for (final c in wanted) if (same(c)) c]);
+  }
+
+  /// (games that come in, games that go out) between the collection in Steam and the wanted one.
+  static (int, int) change(SteamCollection? old, SteamCollection? next) {
+    final a = {...?old?.added}, b = {...?next?.added};
+    return (b.difference(a).length, a.difference(b).length);
   }
 
   static String _stamp(DateTime d) {
@@ -164,6 +189,11 @@ class CollectionsTidy {
     for (final name in [nsFile, modifiedFile, namespacesFile]) {
       final f = File('$folder$_sep$name');
       if (await f.exists()) await f.copy('$target$_sep$name');
+    }
+    final before = await File('$folder$_sep$nsFile').readAsBytes();
+    final copy = await File('$target$_sep$nsFile').readAsBytes();
+    if (base64Encode(before) != base64Encode(copy)) {
+      throw FileSystemException('backup is not identical to the original', target); // callers then write nothing
     }
     return target;
   }

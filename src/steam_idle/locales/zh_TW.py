@@ -1450,7 +1450,6 @@ TEXTS = {
     "ai_control_hint": "關閉 = 只讀。即使允許控制，AI 在解鎖成就前也必須先問您。金鑰、Cookie 和手機程式碼永遠不會提供。",
     "ai_connect_claude": "連線 Claude Desktop",
     "ai_other_apps": "其他 AI 應用…",
-    "ai_connect_hint": "一鍵：在 Claude Desktop 的設定中新增一項。然後完全退出 Claude Desktop（托盤圖示 → 退出）並重新啟動。",
     "ai_address": "地址",
     "ai_copy": "複製",
     "ai_key": "金鑰",

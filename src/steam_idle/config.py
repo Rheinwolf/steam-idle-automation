@@ -219,6 +219,7 @@ ETA_STATS_FILE = DATA_DIR / "eta_stats.json"
 LOGIN_PROFILE_DIR = DATA_DIR / "steam_login_profile"
 LOG_FILE = DATA_DIR / "steam_idle.log"
 WINDOW_FILE = DATA_DIR / "window_python.json"   # v3.5.5: where the main window was (monitor, spot, size)
+SERVER_STARTS = ("playtime", "achievements", "both", "resume", "none")   # v3.9.8 "steam-idle serve"
 CLOSE_ACTIONS = ("ask", "tray", "quit")
 # v3.8.9: how far the Steam-profile check reaches and how fast it reads store pages
 PROFILE_SCAN_SCOPES = ("library", "catalog")
@@ -429,6 +430,10 @@ _STORE_SEARCH_COLUMNS = ("appid", "name", "kind", "ach", "price", "discount", "p
                          "tags", "owned")
 
 
+# AI interface: key, lowest, highest, recommended value (also in lib/core/config_store.dart)
+AI_LIMITS = (("ai_max_page", 10, 1000, 200), ("ai_lock_tries", 3, 100, 10), ("ai_lock_seconds", 10, 3600, 60))
+
+
 @dataclass
 class Settings:
     api_key: str = ""
@@ -443,6 +448,20 @@ class Settings:
     achievements_delay_seconds: float = 0.0  # 0 = instant; >0 = wait N seconds between achievements
     achievements_delay_max_seconds: float = 0.0  # > delay = random pause between the two (natural unlocking)
     achievements_natural: bool = False       # most common achievements first (worldwide unlock rate)
+    # v3.9.7 playthrough pace (unlock_pacing.DEFAULTS): order and pauses like a real playthrough
+    ach_pace_mode: str = "manual"            # manual (the options above) | global | friend
+    ach_pace_basis: str = "game"             # game | achievement
+    ach_pace_hours: float = 10.0
+    ach_pace_minutes: float = 15.0
+    ach_pace_even_share: int = 25
+    ach_pace_jitter: int = 30
+    ach_pace_min_gap_seconds: float = 20.0
+    ach_pace_max_gap_minutes: float = 180.0
+    ach_pace_first_delay_minutes: float = 5.0
+    ach_pace_friend: str = ""
+    ach_pace_friend_speed: float = 1.0
+    ach_pace_missing: str = "global"
+    ach_pace_fallback: str = "global"
     achievements_order: str = ACH_ORDER_PROGRESS  # queue & overview ordering for Achievements mode
     ach_count_library: bool = True           # v3.5.2: show the app's own count (every game in the library)
     ach_count_steam: bool = True             # v3.5.2: show the count as the Steam profile does it
@@ -492,6 +511,11 @@ class Settings:
     ai_control: bool = False              # … and may start/stop modes (off = read-only)
     ai_port: int = 8766
     ai_key: str = ""                      # Bearer key of the MCP endpoint, made when first turned on
+    ai_blocked_tools: list[str] = field(default_factory=list)  # v3.9.9: MCP tools the AI may not use
+    ai_max_page: int = 200                # most rows one search answer may hold (10–1000)
+    ai_lock_tries: int = 10               # wrong keys until the endpoint locks (3–100) …
+    ai_lock_seconds: int = 60             # … for this long (10–3600)
+    ai_plugin_link: bool = False          # ai-connection.json for the Claude plugin/extension ("Connect Claude")
     debug_log_level: str = LOG_IMPORTANT  # "off" | "important" | "all" – continuous file logging level
     log_rotate_mb: int = 10               # split the log file at this size; 0 = never split
     log_keep_files: int = 3               # old parts kept after a split; 0 = keep all of them
@@ -542,6 +566,8 @@ class Settings:
     savegame_ludusavi_url: str = ""        # "" = the official manifest (only https:// accepted)
     collections_rules: list[str] = field(default_factory=lambda: ["tag", "playtime"])  # D: rules for app collections
     collections_prefix: str = "SIA · "     # D: name prefix of the collections the app writes
+    collections_auto_rules: list = field(default_factory=list)   # v3.9.6: own rules (see collection_rules.py)
+    collections_min_size: int = 2          # v3.9.6: built-in rules leave out smaller collections
     target_mode: str = "hours"             # "hours" = fixed target playtime, "price" = per game until price per hour
     price_source: str = "regular"          # regular | current | lowest (IsThereAnyDeal) | own
     price_goal: float = 0.0                # price per hour to reach, rounded to cents (0.00 = below 0.005)
@@ -552,6 +578,17 @@ class Settings:
     cards_check_minutes: int = 20          # card farming: look at the badges page every N minutes
     pause_when_playing: bool = True        # #16: stop idling while you play a game yourself
     pause_ignore: list[int] = field(default_factory=list)  # extra AppIDs that do not count as "playing"
+    # v3.9.5 playing on another device (see other_device.py)
+    other_device_enabled: bool = True
+    other_device_action: str = "pause"     # pause | notify (log only)
+    other_device_modes: list[str] = field(default_factory=lambda: ["playtime", "achievements", "cards"])
+    other_device_profile: bool = True      # ask the Steam profile (Web API key)
+    other_device_devices: bool = True      # ask the signed-in Steam clients (Steam login)
+    other_device_check_seconds: int = 60   # 30-1800
+    other_device_resume_minutes: int = 2   # wait after the game ends, 0-240
+    other_device_error_minutes: int = 15   # go on after N minutes without an answer, 0 = keep waiting
+    other_device_nonsteam: bool = False    # count non-Steam games too (device list only)
+    other_device_skip_devices: list[str] = field(default_factory=list)  # device names that do not count
     # v4.0.2 switching between your own Steam accounts (see account_switch.py)
     account_confirm: bool = True           # ask before switching
     account_after: str = "none"            # none | same (what was running) | last (what ran last on that account)
@@ -613,6 +650,16 @@ class Settings:
     schedule_modes: dict = field(default_factory=dict)      # {mode: {"outside": pause|stop|ignore, "auto_start": bool}}
     schedule_log: bool = True                               # write every change into the log
     schedule_apply_parallel: bool = True                    # rules may lower "games at the same time"
+    # v3.9.8 command line and server mode (see cli.py, headless.py)
+    cli_enabled: bool = True                # the window answers "steam-idle status/start/stop" of this user
+    cli_achievements: bool = True           # … and may start unlocking achievements (always needs --yes)
+    server_start: str = "playtime"          # what "serve" starts: playtime | achievements | both | resume | none
+    server_wait_minutes: float = 10.0       # wait so long for Steam and its login, 0 = forever
+    server_check_seconds: float = 60.0      # ask again whether Steam is still there, 0 = never
+    server_status_minutes: float = 30.0     # one status line every N minutes, 0 = never
+    server_exit_when_done: bool = False     # end the server when nothing is left to do
+    server_remote: bool = True              # serve the phone remote (when it is switched on)
+    server_ai: bool = True                  # serve the AI endpoint (when it is switched on)
     # v3.8.0 stats & achievement editor (B): every safety rule is an option, defaults = recommended
     stats_editor_enabled: bool = True
     stats_confirm: str = "always"            # always | warnings | never
@@ -804,6 +851,9 @@ def load_settings(path: Optional[Path] = None) -> Settings:
         from . import collections_tidy as _ct
         settings.collections_rules = _ct.normalize_rules(settings.collections_rules)
         settings.collections_prefix = _ct.normalize_prefix(settings.collections_prefix)
+        from . import collection_rules as _cr
+        settings.collections_auto_rules = _cr.normalize_auto_rules(settings.collections_auto_rules)
+        settings.collections_min_size = _cr._whole(settings.collections_min_size, 1, 9999, 2)
         from . import price_target as _pt
         settings.target_mode = _pt.normalize_mode(settings.target_mode)
         settings.price_source = _pt.normalize_source(settings.price_source)
@@ -829,8 +879,8 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     settings.cards_parallel = max(1, min(int(settings.cards_parallel), 32))
     settings.cards_check_minutes = max(5, min(int(settings.cards_check_minutes), 120))
     settings.pause_when_playing = bool(settings.pause_when_playing)
-    from . import account_switch
-    for key, value in account_switch.options_from(settings).items():
+    from . import other_device
+    for key, value in other_device.options_from(settings).items():
         setattr(settings, key, value)
     # "auto" (old default, game DLL first) and anything unknown become the new default "steamclient".
     settings.steam_library = settings.steam_library if settings.steam_library in ("steamclient", "game") else "steamclient"
@@ -848,6 +898,9 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     settings.achievements_delay_seconds = max(0.0, float(settings.achievements_delay_seconds))
     settings.achievements_delay_max_seconds = max(0.0, float(settings.achievements_delay_max_seconds))
     settings.achievements_natural = bool(settings.achievements_natural)
+    from . import unlock_pacing
+    for key, value in unlock_pacing.options_from(settings).items():
+        setattr(settings, key, value)
     settings.ach_count_library = bool(settings.ach_count_library)
     settings.ach_count_steam = bool(settings.ach_count_steam)
     settings.catalog_cache = bool(settings.catalog_cache)
@@ -881,6 +934,14 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     settings.autostart = settings.autostart is True
     from . import schedule as _schedule
     settings.schedule_enabled = settings.schedule_enabled is True
+    if settings.server_start not in SERVER_STARTS:
+        settings.server_start = "playtime"
+    for key, top in (("server_wait_minutes", 1440.0), ("server_check_seconds", 3600.0),
+                     ("server_status_minutes", 1440.0)):
+        try:
+            setattr(settings, key, max(0.0, min(float(getattr(settings, key)), top)))
+        except (TypeError, ValueError):
+            setattr(settings, key, getattr(Settings, key))
     settings.schedule_rules = _schedule.normalize_rules(settings.schedule_rules)
     settings.schedule_modes = _schedule.normalize_mode_options(settings.schedule_modes)
     settings.schedule_log = settings.schedule_log is not False
@@ -913,11 +974,19 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     settings.remote_pair_secret = str(settings.remote_pair_secret or "").strip()
     settings.ai_enabled = settings.ai_enabled is True
     settings.ai_control = settings.ai_control is True
+    settings.ai_plugin_link = settings.ai_plugin_link is True
     try:
         settings.ai_port = max(1024, min(int(settings.ai_port), 65535))
     except (TypeError, ValueError):
         settings.ai_port = 8766
     settings.ai_key = str(settings.ai_key or "").strip()
+    raw_blocked = settings.ai_blocked_tools
+    settings.ai_blocked_tools = sorted({str(x) for x in raw_blocked}) if isinstance(raw_blocked, list) else []
+    for key, low, high, default in AI_LIMITS:
+        try:
+            setattr(settings, key, max(low, min(int(getattr(settings, key)), high)))
+        except (TypeError, ValueError):
+            setattr(settings, key, default)
     settings.watch_for_new_games = bool(settings.watch_for_new_games)
     settings.debug_log_level = normalize_log_level(settings.debug_log_level)
     settings.log_rotate_mb = clamp_rotate_mb(settings.log_rotate_mb)

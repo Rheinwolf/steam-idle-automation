@@ -19,6 +19,14 @@
 | Natürliche Reihenfolge (`achievements_natural`) | häufige zuerst |
 | Reihenfolge (`achievements_order`) | Fortschritt, meiste/wenigste Achievements, meiste offen, Name, zufällig |
 
+## Freischalt-Tempo wie durchgespielt (3.9.7)
+
+Für den Achievements-Modus: Reihenfolge und Pausen folgen einem echten Durchspielen statt einer festen Sekundenzahl. Jedes Spiel bleibt die ganze Zeit offen und belegt seinen Platz. Gedacht für Einzelspieler-Achievements auf deinem eigenen Konto; die Ausschlussliste (Multiplayer- und Anti-Cheat-Spiele) gilt weiterhin.
+
+- **Reihenfolge und Pausen aus den weltweiten Freischaltquoten:** häufige Achievements zuerst, und je seltener das nächste ist, desto länger die Pause. Du gibst die Stunden pro Spiel oder die durchschnittlichen Minuten pro Achievement vor.
+- **Oder wie im öffentlichen Profil eines Freundes:** dieselbe Reihenfolge und dieselben Pausen wie bei seinen Freischaltzeiten, auf Wunsch schneller. Achievements, die dem Freund fehlen, und Spiele, die das Profil nicht zeigt, folgen den weltweiten Quoten oder bleiben gesperrt – deine Wahl.
+- **Standardmäßig aus, jeder Wert einstellbar:** neue Gruppe *Freischalt-Tempo (wie durchgespielt)* in den Einstellungen mit zufälliger Abweichung, kürzester und längster Pause und Live-Vorschau (`ach_pace_*` in `config.json`). Die Ausschlussliste gilt weiterhin, ein gestoppter Lauf geht später weiter, und Steam zeigt wie immer das echte Freischaltdatum.
+
 ## Listen
 
 Reiter **Alle / Offen / Fertig / Geprüft / Übersprungen**. *Geprüft* sind Spiele, bei denen nichts freigeschaltet werden konnte (z. B. servergeschützte Achievements).

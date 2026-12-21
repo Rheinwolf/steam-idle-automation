@@ -1450,7 +1450,6 @@ TEXTS = {
     "ai_control_hint": "Uit = alleen lezen. Ook met bediening aan moet een AI het jou vragen voordat hij achievements ontgrendelt. Sleutels, cookies en de telefooncode worden nooit uitgegeven.",
     "ai_connect_claude": "Claude Desktop verbinden",
     "ai_other_apps": "Andere AI-apps…",
-    "ai_connect_hint": "Eén klik: de vermelding wordt in de instellingen van Claude Desktop geschreven. Sluit daarna Claude Desktop volledig af (systeemvakpictogram → Afsluiten) en start het opnieuw.",
     "ai_address": "Adres",
     "ai_copy": "Kopiëren",
     "ai_key": "Sleutel",

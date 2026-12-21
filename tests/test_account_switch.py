@@ -370,6 +370,30 @@ class SwitchTests(Base):
         self.assertEqual(len(list(folder.iterdir())), 4)
 
 
+class ServerTests(Base):
+    def test_a_running_server_stops_and_loads_the_other_lists(self):
+        from steam_idle.headless import Engine
+        orig = cfg.DATA_DIR
+        self.addCleanup(cfg.set_data_dir, orig)
+        cfg.set_data_dir(self.data)
+        self.store.set_active(A)
+        engine = Engine(echo=lambda *_a: None, probe=lambda *_a: "ready")
+        runner = mock.Mock()
+        engine.runners["playtime"] = runner
+        with mock.patch.object(Engine, "_load_library") as load, mock.patch.object(Engine, "_sync_servers"):
+            engine._check_account(100.0)
+            self.assertFalse(runner.stop.called)            # nothing changed
+            self.store.swap(A, B)
+            engine._check_account(105.0)                    # looks every ten seconds only
+            self.assertFalse(runner.stop.called)
+            engine._check_account(111.0)
+            self.assertEqual((load.called, engine.done), (False, {1, 2}))
+            engine.runners.clear()
+            engine._check_account(122.0)
+        self.assertEqual((load.called, engine.done, engine.settings.steam_id, engine._want), (True, set(), B, []))
+        self.assertTrue(runner.stop.called)
+
+
 class OptionTests(unittest.TestCase):
     def test_nonsense_becomes_defaults(self):
         s = Settings(account_after="x", account_parts=["free", "nope"], account_shutdown_seconds="abc",
@@ -441,14 +465,17 @@ class WindowTests(unittest.TestCase):
                         self.assertTrue(load.called)
                         app.done.add(730)
                         app.settings.max_parallel = 3
+                        app.vars["ach_pace_hours"].set("77")
                         run(A, lists_only=True)
                         self.assertEqual(client.calls, ["close", "start silent"])      # Steam left alone
                         self.assertEqual((app.done, app.settings.api_key, app.settings.max_parallel),
                                          ({440}, "A" * 32, 7))
+                        self.assertEqual(app.vars["ach_pace_hours"].get(), "10")
                         # the other app switches back: this window follows
                         acc.ProfileStore(cfg.DATA_DIR).swap(A, B)
                         app._check_accounts(time.monotonic() + 1000)
                         self.assertEqual((app.done, app.settings.steam_id, app.settings.max_parallel), ({730}, B, 3))
+                        self.assertEqual(app.settings.ach_pace_hours, 77)
                         app._accounts_save()
                         self.assertEqual(cfg.load_done(), {730})
                     finally:

@@ -1450,7 +1450,6 @@ TEXTS = {
     "ai_control_hint": "끔 = 읽기 전용. 조작이 켜져 있어도 AI는 도전 과제를 해제하기 전에 반드시 물어봐야 합니다. 키, 쿠키, 휴대폰 코드는 절대 넘겨주지 않습니다.",
     "ai_connect_claude": "Claude Desktop 연결",
     "ai_other_apps": "다른 AI 앱…",
-    "ai_connect_hint": "클릭 한 번: 항목이 Claude Desktop 설정에 기록됩니다. 그런 다음 Claude Desktop을 완전히 종료하고(트레이 아이콘 → 종료) 다시 시작하세요.",
     "ai_address": "주소",
     "ai_copy": "복사",
     "ai_key": "키",

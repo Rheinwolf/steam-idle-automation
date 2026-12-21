@@ -37,6 +37,7 @@ The queue contains your whole library – bought games, free licenses, installed
 - **Auto refresh** (default every 3 minutes) reloads the library, so newly claimed games join automatically.
 - **Standby:** when everything is done, the runner waits for new games instead of ending (`watch_for_new_games`).
 - **Pause while you play** (3.1.6): if you start a real game yourself, idling pauses and continues afterwards.
+- **Playing on another device** (3.9.5): Idling pauses when a game runs on your Steam Deck, laptop or second PC and continues two minutes after you close it. Games this program idles itself never count, although Steam shows them as “playing” too.
 - **Right-click** a game: start only this one, skip, open the store page, copy the AppID, set an own price.
 
 ## Protection

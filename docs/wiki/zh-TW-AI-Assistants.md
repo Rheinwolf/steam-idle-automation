@@ -6,23 +6,25 @@
 
 把 MCP 想像成萬用插座：程式是插座，每個 AI 應用程式都帶著同一種插頭。
 
-> Python 版（自 3.5.3 起）。Flutter 版隨後跟進。
+> 兩個程式均支援：Python 版自 3.5.3 起，Flutter 版自 3.9.9 起。
 
 ## 開啟（2 次點擊）
 
 1. *設定 → AI 助理（MCP）→ 允許 AI 助理。*
-2. 點擊 **連接 Claude Desktop**——或點 **其他 AI 應用程式…**，選擇你的應用程式並複製顯示的文字。
-3. 完全結束 AI 應用程式並重新啟動。問它：「Steam Idle Automation 進度如何？」
+2. 點選 **連線 Claude** → **在 Claude 中開啟擴充功能**，並在 Claude 中確認 *安裝*。其他 AI 應用：**其他 AI 應用…**，選擇應用並複製顯示的文字。
+3. 視窗顯示三盞燈；Claude 連線後第三盞燈變綠。問 Claude：*「我的 Steam 收藏庫進展如何？」*
 
 請保持程式執行：程式開著時 AI 才能和它對話。如果程式關閉，AI 會收到明確的「請啟動程式」回覆。
 
-自 3.5.4 起，按鈕也能找到把設定放在 `%LOCALAPPDATA%\Claude-Data\claude_<id>\`（而不是 `%APPDATA%\Claude\`）的新版 Claude Desktop。
+自 3.9.9 起，Claude 透過自己的小擴充功能連線。它從不啟動或鎖定本程式，因此不會妨礙更新。每個版本都附上最新檔案（*Claude extension*，`.mcpb`）。
+
+**另一種方式：作為外掛（Claude Code、Code 分頁）:** 在 Claude 中：+ → Plugins → Add marketplace，貼上 `Rheinwolf/steam-idle-automation`，然後 Install。或在終端機中：`claude plugin install steam-idle --marketplace Rheinwolf/steam-idle-automation`
 
 ## 哪個應用程式，用哪種方式？
 
 | AI 應用程式 | 方式 | 位置 |
 |---|---|---|
-| Claude Desktop | *連接 Claude Desktop* 按鈕 | 自動寫入 |
+| Claude Desktop | 按鈕 *連線 Claude* | 擴充功能，無需輸入 |
 | Claude Code | 終端機中一行指令（`claude mcp add …`） | *其他 AI 應用程式…* |
 | Cursor · Windsurf · LM Studio · Gemini CLI | 把 JSON 貼到它們的 `mcp.json`/`settings.json` | *其他 AI 應用程式…* |
 | VS Code (Copilot) | `.vscode/mcp.json` | *其他 AI 應用程式…* |
@@ -54,6 +56,6 @@
 | Tools | `get_status`, `search_games`, `find_game`, `library_stats`, `get_log`, `get_events`, `get_help` · `start_mode`, `stop_mode`, `reload_library`, `set_playtime_slots`, `toggle_game` |
 | Resources | `sia://status`, `sia://help/<lang>/<page>` |
 | Prompts | `status_report`, `what_next` |
-| Claude skill | `integrations/claude-skill/` |
+| Claude plugin | [`integrations/claude-plugin/`](https://github.com/Rheinwolf/steam-idle-automation/tree/main/integrations/claude-plugin) |
 
 開發者詳情: [docs/MCP.md](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/MCP.md).

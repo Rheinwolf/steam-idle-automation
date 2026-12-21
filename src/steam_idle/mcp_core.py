@@ -18,6 +18,8 @@ Safety rules, also stated in the answers so the AI can explain them:
 """
 from __future__ import annotations
 
+import base64
+import copy
 import json
 import re
 import sys
@@ -27,9 +29,20 @@ from typing import Any, Callable, Iterable, Optional, Protocol
 SERVER_NAME = "steam-idle-automation"
 # Newest first. The answer to ``initialize`` repeats the client's version when we know it.
 PROTOCOL_VERSIONS = ("2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05")
+# v3.9.9: since 2026-07-28 there is no ``initialize`` any more; every request names its version in ``_meta``.
+MODERN_VERSIONS = ("2026-07-28",)
+META_VERSION = "io.modelcontextprotocol/protocolVersion"
+META_CLIENT = "io.modelcontextprotocol/clientInfo"
+META_SERVER = "io.modelcontextprotocol/serverInfo"
+HEADER_MISMATCH = -32020
+UNSUPPORTED_VERSION = -32022
+# Results a client may keep for a while (only for this one key holder, never shared).
+CACHE_MS = {"server/discover": 60_000, "tools/list": 0, "prompts/list": 3_600_000, "resources/list": 60_000,
+            "resources/templates/list": 3_600_000, "resources/read": 0}
 LISTS = ("playtime", "achievements", "free")
 MAX_ROWS = 50_000         # rows read from one list for searching/statistics
-MAX_PAGE = 200            # rows returned by one search call
+MAX_PAGE = 200            # rows returned by one search call (default of ``ai_max_page``)
+MAX_PAGE_LIMIT = 1000     # highest value the user may set
 MAX_DOC_CHARS = 40_000    # a help page longer than this is cut
 WIKI_LANGS = ("de", "fr", "es", "it", "pt-BR", "nl", "pl", "ru", "uk", "tr", "ja", "zh-CN", "zh-TW", "ko", "ar", "hi")
 
@@ -264,6 +277,25 @@ APP_OFFLINE = ("Steam Idle Automation is not reachable. Start the program and tu
                "AI assistants -> 'Allow AI assistants'.")
 
 
+TOOL_BLOCKED = ("The user has turned off the tool '{name}'. It can be allowed again in Steam Idle Automation: "
+                "Settings -> AI assistants -> Advanced.")
+
+
+def modern_version(msg: Any) -> Optional[str]:
+    """The protocol version a request names in ``_meta`` (2026-07-28 and later), None for older clients."""
+    params = msg.get("params") if isinstance(msg, dict) else None
+    meta = params.get("_meta") if isinstance(params, dict) else None
+    if isinstance(meta, dict) and META_VERSION in meta:
+        return str(meta[META_VERSION])
+    return None
+
+
+def clean_blocked(value: Any) -> list[str]:
+    """Known tool names of the ``ai_blocked_tools`` setting, in the order of ``TOOLS``."""
+    given = {str(x) for x in value} if isinstance(value, (list, tuple, set)) else set()
+    return [t["name"] for t in TOOLS if t["name"] in given]
+
+
 def _num(value: Any, default: float = 0.0) -> float:
     try:
         return float(value)
@@ -286,13 +318,31 @@ class McpCore:
     def __init__(self, bridge: Optional[McpBridge], *, version: str,
                  control_allowed: Callable[[], bool] = lambda: False,
                  events: Optional[Callable[[int], dict]] = None,
-                 docs: Optional[Path] = None, offline_message: str = APP_OFFLINE) -> None:
+                 docs: Optional[Path] = None, offline_message: str = APP_OFFLINE,
+                 blocked: Callable[[], Iterable[str]] = lambda: (),
+                 max_page: Callable[[], int] = lambda: MAX_PAGE) -> None:
         self.bridge = bridge
         self.version = version
         self.control_allowed = control_allowed
         self.events = events
         self.docs = docs if docs is not None else docs_dir()
         self.offline_message = offline_message
+        self.blocked = blocked
+        self.max_page = max_page
+
+    def _page_limit(self) -> int:
+        return max(10, min(int(self.max_page()), MAX_PAGE_LIMIT))
+
+    def _tools(self) -> list[dict]:
+        """The tools the user has not turned off, with the user's page size."""
+        off = set(self.blocked())
+        out = [copy.deepcopy(t) for t in TOOLS if t["name"] not in off]
+        for t in out:
+            if t["name"] == "search_games":
+                limit = t["inputSchema"]["properties"]["limit"]
+                limit["maximum"] = self._page_limit()
+                limit["default"] = min(limit["default"], self._page_limit())
+        return out
 
     # -- JSON-RPC --------------------------------------------------------------------
     def handle(self, msg: Any) -> Optional[dict]:
@@ -305,14 +355,26 @@ class McpCore:
         is_note = "id" not in msg
         method = str(msg.get("method") or "")
         params = msg.get("params") if isinstance(msg.get("params"), dict) else {}
+        modern = modern_version(msg)
+        if modern is not None and modern not in MODERN_VERSIONS:
+            return None if is_note else _error(mid, UNSUPPORTED_VERSION, "Unsupported protocol version", {
+                "supported": [*MODERN_VERSIONS, *PROTOCOL_VERSIONS], "requested": modern})
         try:
+            if modern is not None and method in ("initialize", "ping", "logging/setLevel"):
+                raise _RpcError(-32601, f"method not found: {method}")
             result = self._dispatch(method, params)
         except _RpcError as exc:
-            return None if is_note else _error(mid, exc.code, exc.message)
+            code = -32602 if modern is not None and exc.code == -32002 else exc.code
+            return None if is_note else _error(mid, code, exc.message)
         except Exception:  # noqa: BLE001 - never leak details (paths) to the client
             return None if is_note else _error(mid, -32603, "internal error")
         if is_note:
             return None
+        if modern is not None or method == "server/discover":
+            result = {**result, "resultType": "complete", "_meta": {META_SERVER: self._server_info()}}
+            if method in CACHE_MS:
+                result["ttlMs"] = CACHE_MS[method]
+                result["cacheScope"] = "private"
         return {"jsonrpc": "2.0", "id": mid, "result": result}
 
     def handle_payload(self, payload: Any) -> Any:
@@ -322,20 +384,26 @@ class McpCore:
             return out or None
         return self.handle(payload)
 
+    def _server_info(self) -> dict:
+        return {"name": SERVER_NAME, "title": "Steam Idle Automation", "version": self.version}
+
     def _dispatch(self, method: str, params: dict) -> Any:
+        if method == "server/discover":
+            return {"supportedVersions": list(MODERN_VERSIONS),
+                    "capabilities": {"tools": {}, "resources": {}, "prompts": {}}, "instructions": INSTRUCTIONS}
         if method == "initialize":
             asked = str(params.get("protocolVersion") or "")
             return {
                 "protocolVersion": asked if asked in PROTOCOL_VERSIONS else PROTOCOL_VERSIONS[0],
                 "capabilities": {"tools": {"listChanged": False}, "resources": {"listChanged": False},
                                  "prompts": {"listChanged": False}},
-                "serverInfo": {"name": SERVER_NAME, "title": "Steam Idle Automation", "version": self.version},
+                "serverInfo": self._server_info(),
                 "instructions": INSTRUCTIONS,
             }
         if method in ("notifications/initialized", "notifications/cancelled", "ping"):
             return {}
         if method == "tools/list":
-            return {"tools": TOOLS}
+            return {"tools": self._tools()}
         if method == "tools/call":
             name = str(params.get("name") or "")
             args = params.get("arguments") if isinstance(params.get("arguments"), dict) else {}
@@ -378,6 +446,8 @@ class McpCore:
         return list(res.get("items") or [])
 
     def call_tool(self, name: str, args: dict) -> Any:
+        if name in set(self.blocked()):
+            raise ToolError(TOOL_BLOCKED.format(name=name))
         if name in CONTROL_TOOLS and not self.control_allowed():
             raise ToolError(CONTROL_OFF)
         fn = getattr(self, "_tool_" + name)
@@ -422,7 +492,7 @@ class McpCore:
             key, rev = keys[sort_by]
             rows.sort(key=key, reverse=rev)
         offset = max(0, int(_num(args.get("offset"), 0)))
-        limit = max(1, min(int(_num(args.get("limit"), 50)), MAX_PAGE))
+        limit = max(1, min(int(_num(args.get("limit"), 50)), self._page_limit()))
         items = rows[offset:offset + limit]
         nxt = offset + limit if offset + limit < len(rows) else None
         return {"list": list_name, "total": len(rows), "offset": offset, "count": len(items),
@@ -556,9 +626,11 @@ class McpCore:
 
     # -- resources & prompts --------------------------------------------------------
     def _resources(self) -> list[dict]:
-        out = [{"uri": "sia://status", "name": "status", "title": "Live status",
-                "description": "The current overview as JSON.", "mimeType": "application/json"}]
-        if self.docs is not None:
+        off = set(self.blocked())
+        out = [] if "get_status" in off else [
+            {"uri": "sia://status", "name": "status", "title": "Live status",
+             "description": "The current overview as JSON.", "mimeType": "application/json"}]
+        if self.docs is not None and "get_help" not in off:
             for p in _wiki_pages(self.docs):
                 out.append({"uri": f"sia://help/en/{p}", "name": p, "title": _title_of(self.docs / f"{p}.md"),
                             "description": "Manual page (English; other languages: sia://help/<lang>/<page>).",
@@ -567,15 +639,15 @@ class McpCore:
 
     def _read_resource(self, uri: str) -> dict:
         if uri == "sia://status":
-            try:
-                text = json.dumps(self._tool_get_status({}), ensure_ascii=False, indent=1)
+            try:  # through call_tool: a turned-off tool is not readable this way either
+                text = json.dumps(self.call_tool("get_status", {}), ensure_ascii=False, indent=1)
             except ToolError as exc:
                 text = json.dumps({"error": str(exc)})
             except (ConnectionError, TimeoutError, OSError):
                 text = json.dumps({"error": self.offline_message})
             return {"contents": [{"uri": uri, "mimeType": "application/json", "text": text}]}
         m = re.fullmatch(r"sia://help/([A-Za-z\-]+)/([A-Za-z0-9\-]+)", uri)
-        if m and self.docs is not None and m.group(2) in _wiki_pages(self.docs):
+        if m and self.docs is not None and "get_help" not in set(self.blocked()) and m.group(2) in _wiki_pages(self.docs):
             return {"contents": [{"uri": uri, "mimeType": "text/markdown",
                                   "text": self._page_text(m.group(2), m.group(1))}]}
         raise _RpcError(-32002, f"resource not found: {uri}")
@@ -610,8 +682,70 @@ class _RpcError(Exception):
         self.message = message
 
 
-def _error(mid: Any, code: int, message: str) -> dict:
-    return {"jsonrpc": "2.0", "id": mid, "error": {"code": code, "message": message}}
+def _error(mid: Any, code: int, message: str, data: Any = None) -> dict:
+    err: dict = {"code": code, "message": message}
+    if data is not None:
+        err["data"] = data
+    return {"jsonrpc": "2.0", "id": mid, "error": err}
+
+
+# -- HTTP headers of the 2026-07-28 protocol (they repeat parts of the body) -------------
+_NAMED = {"tools/call": "name", "prompts/get": "name", "resources/read": "uri"}
+
+
+def _header_text(value: str) -> str:
+    """Plain ASCII as it is, everything else as the protocol's ``=?base64?…?=``."""
+    plain = all(0x20 <= ord(c) <= 0x7E for c in value) and value == value.strip()
+    if plain and not (value.startswith("=?base64?") and value.endswith("?=")):
+        return value
+    return "=?base64?" + base64.b64encode(value.encode("utf-8")).decode("ascii") + "?="
+
+
+def _header_value(value: str) -> Optional[str]:
+    if value.startswith("=?base64?") and value.endswith("?="):
+        try:
+            return base64.b64decode(value[9:-2], validate=True).decode("utf-8")
+        except (ValueError, UnicodeDecodeError):
+            return None
+    return value
+
+
+def request_headers(msg: Any) -> dict[str, str]:
+    """The headers a 2026-07-28 request needs over HTTP; empty for older messages."""
+    version = modern_version(msg)
+    if version is None:
+        return {}
+    method = str(msg.get("method") or "")
+    out = {"MCP-Protocol-Version": _header_text(version), "Mcp-Method": _header_text(method)}
+    if method in _NAMED:
+        out["Mcp-Name"] = _header_text(str(msg["params"].get(_NAMED[method]) or ""))
+    return out
+
+
+def header_problem(msg: Any, get: Callable[[str], Optional[str]]) -> Optional[dict]:
+    """JSON-RPC error when the headers of a 2026-07-28 request do not repeat its body, else None.
+    ``get`` returns a request header or None."""
+    version = modern_version(msg)
+    if version is None:
+        return None
+    method = str(msg.get("method") or "")
+    want = {"MCP-Protocol-Version": version, "Mcp-Method": method}
+    if method in _NAMED:
+        want["Mcp-Name"] = str(msg["params"].get(_NAMED[method]) or "")
+    for name, body in want.items():
+        given = get(name)
+        if given is None or _header_value(given.strip()) != body:
+            return _error(msg.get("id"), HEADER_MISMATCH,
+                          f"Header mismatch: {name} is missing or does not match the body")
+    return None
+
+
+def http_status(msg: Any, answer: Any) -> int:
+    """HTTP status of an answer: 2026-07-28 wants 400/404 for some errors, older clients always 200."""
+    if modern_version(msg) is None or not isinstance(answer, dict):
+        return 200
+    code = (answer.get("error") or {}).get("code")
+    return {UNSUPPORTED_VERSION: 400, HEADER_MISMATCH: 400, -32601: 404}.get(code, 200)
 
 
 def tool_names(read_only: Optional[bool] = None) -> Iterable[str]:

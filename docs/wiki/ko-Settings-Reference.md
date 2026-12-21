@@ -47,6 +47,9 @@
 | `price_source` / `price_goal` / `price_max_hours` / `price_country` / `itad_key` | `regular` / 0.00 / 0 / `DE` / 비어 있음 | 시간당 가격 목표 |
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | 켜짐 / 14 / 2.0 | 환불 보호 |
 | `pause_when_playing` / `pause_ignore` | 켜짐 / 비어 있음 | 직접 플레이할 때 일시 정지 |
+| `other_device_enabled` / `other_device_action` / `other_device_modes` | 켜짐 / `pause` (`notify`) / `playtime, achievements, cards` | 다른 기기에서 플레이 |
+| `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | 확인 간격(초) / 게임이 끝난 뒤 기다리는 시간(분) / 응답이 없을 때 계속하기까지의 시간(분, 0 = 계속 대기) |
+| `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | 켜짐 / 켜짐 / 꺼짐 / 비어 있음 | 로그인된 내 Steam 기기 조회(Steam 로그인) / Steam 프로필 조회(Web API 키) / Steam 외 게임도 포함(기기 목록만) / 포함하지 않을 기기 |
 
 ## 도전 과제
 | 키 | 기본값 | 의미 |
@@ -55,6 +58,19 @@
 | `achievements_max` | 0 | 게임당 최대, 0 = 전부 |
 | `achievements_delay_seconds` / `achievements_delay_max_seconds` | 0 / 0 | 도전 과제 사이 쉬는 시간 |
 | `achievements_natural` | 꺼짐 | 흔한 것부터 |
+| `ach_pace_mode` | `manual` | 순서와 간격: `manual` = 수동 (직접 정한 초) / `global` = 전 세계 해제율 기준 / `friend` = 친구의 공개 프로필처럼 |
+| `ach_pace_basis` | `game` | 시간 지정 방식 `game` = 게임당 시간 / `achievement` = 도전 과제당 평균 분 |
+| `ach_pace_hours` | 10 | 게임의 모든 도전 과제에 걸리는 시간 |
+| `ach_pace_minutes` | 15 | 도전 과제당 분 (평균) |
+| `ach_pace_even_share` | 25 | 균등하게 나누는 시간 비율 (%) |
+| `ach_pace_jitter` | 30 | 각 간격의 무작위 변화 (± %) |
+| `ach_pace_min_gap_seconds` | 20 | 가장 짧은 간격 (초) |
+| `ach_pace_max_gap_minutes` | 180 | 가장 긴 간격 (분, 0 = 제한 없음) |
+| `ach_pace_first_delay_minutes` | 5 | 첫 도전 과제 전 대기 시간 (분) |
+| `ach_pace_friend` | – | 친구 (SteamID64, 프로필 링크 또는 사용자 지정 이름) |
+| `ach_pace_friend_speed` | 1 | 속도 (2 = 친구보다 두 배 빠름) |
+| `ach_pace_missing` | `global` | 친구에게 없는 도전 과제: `global` = 이후 전 세계 해제율순으로 해제 / `skip` = 잠긴 상태로 두기 |
+| `ach_pace_fallback` | `global` | 프로필에 게임 정보가 없을 때: `global` = 전 세계 해제율 사용 / `skip` = 그 게임은 건드리지 않기 |
 | `ach_count_library` | 켜짐 | 라이브러리의 모든 도전 과제 집계 |
 | `ach_count_steam` | 켜짐 | Steam 프로필처럼 집계 (3.5.2) |
 | `catalog_cache` | 꺼짐 | 라이브러리뿐 아니라 Steam의 모든 앱에 대한 결과를 캐시 (3.6.2) |
@@ -85,6 +101,8 @@
 | `save_editor_backup` / `_backup_keep` / `_full_backup`, `_confirm`, `_keep_types`, `_check_changed`, `_decompress`, `_hex_fallback`, `_max_mb`, `_sqlite_rows`, `_case` / `_regex` / `_keys` / `_values` / `_whole`, `_hex_width`, `_endian`, `_json_indent`, `_encoding`, `_registry`, `_list_all`, `_format_map` | true / 20 / false, true, true, true, true, true, 64, 5000, false/false/true/true/false, 16, little, auto, auto, true, false, "" | 세이브 편집기 (3.8.4) |
 | `savetab_show`, `_autoscan`, `_extra`, `_backups`, `_sort`, `_double` | all, true, true, true, name, edit | 💾 세이브 (3.9.0) |
 | `collections_rules` / `collections_prefix` | `tag`, `playtime` / `SIA · ` | 컬렉션 정리 |
+| `collections_auto_rules` | [] | 컬렉션용 내 자동 규칙 (3.9.6) |
+| `collections_min_size` | 2 | 기본 규칙의 최소 컬렉션 크기 (3.9.6) |
 | `cleanup_steam_leftovers` | 켜짐 | Steam 잔여물 |
 
 ## 휴대폰 리모컨
@@ -102,6 +120,11 @@
 | `ai_control` | 꺼짐 | 제어 허용 (끄면 읽기 전용) |
 | `ai_port` | 8766 | 포트 (127.0.0.1만) |
 | `ai_key` | – | 인터페이스 키 |
+| `ai_blocked_tools` | `[]` | AI가 사용할 수 있는 것: 체크를 해제하면 어떤 AI 앱에도 더 이상 보이지 않습니다. 모두 체크 = 권장. |
+| `ai_max_page` | 200 | 답변당 최대 항목 수 (10–1000) |
+| `ai_lock_tries` | 10 | 잠길 때까지 잘못된 키 횟수 (3–100) |
+| `ai_lock_seconds` | 60 | 잠금 시간 (10–3600) |
+| `ai_plugin_link` | 꺼짐 | Claude 확장 프로그램/플러그인이 주소와 키를 스스로 찾기(내 사용자 계정 전용 파일) |
 
 ## 캐시
 | 키 | 기본값 | 의미 |
