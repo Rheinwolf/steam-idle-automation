@@ -822,6 +822,8 @@ TEXTS = {
     "update_done_log": "Обновлено: v{old} → v{version}.",
     "update_games_kept": "Игр, продолживших работать во время обновления: {count}.",
     "update_adopted": "Перенято из предыдущей версии: работающих игр {count} ({games}).",
+    "pill_takeover": "↻  Работает: {count} – передача",
+    "takeover_row": "Игры продолжают работать и передаются из предыдущей версии: {count} …",
     "cleanup_steam_leftovers": "Автоматически чистить остатки Steam от удалённых игр (пустой кэш шейдеров и реестр)",
     "cleanup_now_btn": "🧹 Очистить остатки Steam сейчас",
     "restart_steam_btn": "🔄 Перезапустить Steam",
