@@ -254,6 +254,9 @@ Program mówi **MCP** (Model Context Protocol) – otwartym standardem, który r
 | 3.9.1 | Poprawka: kółko myszy przewijało też okno za oknem dialogowym | ✅ |
 | 3.9.2 | Karta Wyszukiwarka sklepu: cały katalog Steam, filtry, szablony, ukrywanie posiadanych gier | ✅ |
 | 3.9.3 | Okno aktualizacji pokazuje wspólne zmiany; aktualizacja jednym kliknięciem przy instalacji dla wszystkich użytkowników | ✅ |
+| 3.9.5 | Idle wstrzymuje się, gdy grasz na innym urządzeniu (np. Steam Deck) | ✅ |
+| 3.9.6 | Kolekcje same się wypełniają według reguł (dema, 100 %, gatunek, tagi, ocena …), z podglądem i kopią zapasową | ✅ |
+| 3.9.7 | Tempo odblokowywania jak przy prawdziwej grze: kolejność i przerwy ze wskaźników światowych lub publicznego profilu znajomego | ✅ |
 
 ## Społeczność
 

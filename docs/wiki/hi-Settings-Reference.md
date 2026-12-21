@@ -47,6 +47,9 @@
 | `price_source` / `price_goal` / `price_max_hours` / `price_country` / `itad_key` | `regular` / 0.00 / 0 / `DE` / ख़ाली | प्रति घंटा कीमत लक्ष्य |
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | चालू / 14 / 2.0 | रिफ़ंड सुरक्षा |
 | `pause_when_playing` / `pause_ignore` | चालू / ख़ाली | आप खेलें तो रुकें |
+| `other_device_enabled` / `other_device_action` / `other_device_modes` | चालू / `pause` (`notify`) / `playtime, achievements, cards` | दूसरे डिवाइस पर खेलना |
+| `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | दो जाँचों के बीच सेकंड / गेम ख़त्म होने के बाद प्रतीक्षा के मिनट / बिना उत्तर इतने मिनट बाद जारी रखें (0 = प्रतीक्षा करते रहें) |
+| `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | चालू / चालू / बंद / ख़ाली | मेरे साइन-इन Steam डिवाइस से पूछें (Steam लॉगिन) / Steam प्रोफ़ाइल से पूछें (Web API कुंजी) / Steam के बाहर के गेम भी गिनें (केवल डिवाइस सूची) / डिवाइस जो नहीं गिने जाते |
 
 ## उपलब्धियाँ
 | कुंजी | डिफ़ॉल्ट | अर्थ |
@@ -55,6 +58,19 @@
 | `achievements_max` | 0 | हर गेम अधिकतम, 0 = सभी |
 | `achievements_delay_seconds` / `achievements_delay_max_seconds` | 0 / 0 | उपलब्धियों के बीच विराम |
 | `achievements_natural` | बंद | आम वाली पहले |
+| `ach_pace_mode` | `manual` | क्रम और विराम: `manual` = मैनुअल (सेकंड में अपना विराम) / `global` = विश्वव्यापी अनलॉक दरों से / `friend` = किसी मित्र की सार्वजनिक प्रोफ़ाइल जैसा |
+| `ach_pace_basis` | `game` | समय इस रूप में `game` = प्रति गेम घंटे / `achievement` = प्रति उपलब्धि औसत मिनट |
+| `ach_pace_hours` | 10 | एक गेम की सभी उपलब्धियों के घंटे |
+| `ach_pace_minutes` | 15 | प्रति उपलब्धि मिनट (औसत) |
+| `ach_pace_even_share` | 25 | समय का बराबर बँटा हिस्सा (%) |
+| `ach_pace_jitter` | 30 | हर विराम में यादृच्छिक बदलाव (± %) |
+| `ach_pace_min_gap_seconds` | 20 | सबसे छोटा विराम (सेकंड) |
+| `ach_pace_max_gap_minutes` | 180 | सबसे लंबा विराम (मिनट, 0 = कोई सीमा नहीं) |
+| `ach_pace_first_delay_minutes` | 5 | पहली उपलब्धि से पहले प्रतीक्षा (मिनट) |
+| `ach_pace_friend` | – | मित्र (SteamID64, प्रोफ़ाइल लिंक या कस्टम नाम) |
+| `ach_pace_friend_speed` | 1 | गति (2 = मित्र से दोगुनी तेज़) |
+| `ach_pace_missing` | `global` | मित्र के पास न होने वाली उपलब्धियाँ: `global` = बाद में विश्वव्यापी दर से अनलॉक करें / `skip` = लॉक ही रहने दें |
+| `ach_pace_fallback` | `global` | जब प्रोफ़ाइल किसी गेम का कुछ न दिखाए: `global` = विश्वव्यापी दरें इस्तेमाल करें / `skip` = गेम को न छेड़ें |
 | `ach_count_library` | चालू | लाइब्रेरी की हर उपलब्धि गिनें |
 | `ach_count_steam` | चालू | Steam प्रोफ़ाइल की तरह गिनें (3.5.2) |
 | `catalog_cache` | बंद | केवल आपकी लाइब्रेरी नहीं, Steam के हर ऐप के उत्तर कैश करें (3.6.2) |
@@ -85,6 +101,8 @@
 | `save_editor_backup` / `_backup_keep` / `_full_backup`, `_confirm`, `_keep_types`, `_check_changed`, `_decompress`, `_hex_fallback`, `_max_mb`, `_sqlite_rows`, `_case` / `_regex` / `_keys` / `_values` / `_whole`, `_hex_width`, `_endian`, `_json_indent`, `_encoding`, `_registry`, `_list_all`, `_format_map` | true / 20 / false, true, true, true, true, true, 64, 5000, false/false/true/true/false, 16, little, auto, auto, true, false, "" | सेवगेम एडिटर (3.8.4) |
 | `savetab_show`, `_autoscan`, `_extra`, `_backups`, `_sort`, `_double` | all, true, true, true, name, edit | 💾 सेव गेम (3.9.0) |
 | `collections_rules` / `collections_prefix` | `tag`, `playtime` / `SIA · ` | कलेक्शन व्यवस्थित करें |
+| `collections_auto_rules` | [] | संग्रहों के लिए अपने ऑटो नियम (3.9.6) |
+| `collections_min_size` | 2 | अंतर्निहित नियमों का सबसे छोटा संग्रह (3.9.6) |
 | `cleanup_steam_leftovers` | चालू | Steam के बचे-खुचे |
 
 ## फ़ोन रिमोट

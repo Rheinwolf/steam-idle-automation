@@ -9,6 +9,27 @@ Steam Idle Automation consists of two separate programs. Each one has its own ch
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.9.7] – 2026-12-21
+
+### Added – Unlock pace like a playthrough
+- **Order and pauses from the worldwide unlock rates:** common achievements first, and the rarer the next one is, the longer the pause. You set the hours per game or the average minutes per achievement.
+- **Or like a friend's public profile:** the same order and pauses as in the friend's unlock times, faster if you like. Achievements the friend does not have and games the profile does not show follow the worldwide rates or stay locked – your choice.
+- **Off by default, every value adjustable:** new settings group *Unlock pace (like a playthrough)* with random variation, shortest and longest pause and a live preview (`ach_pace_*` in `config.json`). The exclusion list still applies, a stopped run continues later, and Steam shows the real unlock date as always.
+
+## [3.9.6] – 2026-12-21
+
+### Added – Collections that fill themselves by rules
+- **“All demos”, “all with 100 % achievements”, “everything rated 90 % or better”:** in *🏷 Tidy collections* each rule keeps one Steam collection filled – or one per genre, main tag, rating, type, release year or developer.
+- **Templates and rule editor:** 11 ready-made rules under *From template*, or your own from 23 conditions (type, genre, tags, rating, achievements, playtime, price, Steam Deck, own collections …), combined with “all” or “at least one”. Smallest size, “only the best 20” and exceptions are under *Advanced*; the number of matching games is shown live.
+- **Nothing without preview and backup:** the preview names every game that comes in (＋) or goes out (−), only changed collections are written, and the backup is compared with the original first. While store data is missing, writing is locked. Your own collections are never touched.
+
+## [3.9.5] – 2026-12-21
+
+### Added – Pause while you play on another device
+- **Idling pauses when a game runs on your Steam Deck, laptop or second PC** and continues two minutes after you close it. Games this program idles itself never count, although Steam shows them as “playing” too.
+- **Two sources:** your signed-in Steam devices (Steam login; names the device and works even when the Deck runs the very game that is idled here) and your Steam profile (Web API key, public profile). No answer is never read as “not playing”.
+- **Adjustable** under *Settings → Playing on another device*: pause or only log, per function (playtime, achievements, cards), check interval, waiting time, what happens while Steam is silent, non-Steam games, devices that do not count. *Check now* shows what Steam reports. All options in `config.json` (`other_device_*`).
+
 ## [3.9.3] – 2026-12-21
 
 ### Fixed – Update window and one-click update

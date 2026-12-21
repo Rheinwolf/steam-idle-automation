@@ -47,6 +47,9 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `price_source` / `price_goal` / `price_max_hours` / `price_country` / `itad_key` | `regular` / 0,00 / 0 / `DE` / vazio | alvo preço por hora |
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | sim / 14 / 2,0 | proteção de reembolso |
 | `pause_when_playing` / `pause_ignore` | sim / vazio | pausa enquanto você joga |
+| `other_device_enabled` / `other_device_action` / `other_device_modes` | sim / `pause` (`notify`) / `playtime, achievements, cards` | Jogando em outro dispositivo |
+| `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | Segundos entre duas verificações / Minutos de espera depois que o jogo termina / Continuar após estes minutos sem resposta (0 = continuar esperando) |
+| `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | sim / sim / não / vazio | Consultar meus dispositivos Steam conectados (login na Steam) / Consultar o perfil Steam (chave Web API) / Contar também jogos de fora da Steam (só lista de dispositivos) / Dispositivos que não contam |
 
 ## Conquistas
 | Chave | Padrão | Significado |
@@ -55,6 +58,19 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `achievements_max` | 0 | máximo por jogo, 0 = todas |
 | `achievements_delay_seconds` / `achievements_delay_max_seconds` | 0 / 0 | pausa entre conquistas |
 | `achievements_natural` | não | comuns primeiro |
+| `ach_pace_mode` | `manual` | Ordem e pausas: `manual` = Manual (pausa própria em segundos) / `global` = Pelas taxas mundiais de desbloqueio / `friend` = Como o perfil público de um amigo |
+| `ach_pace_basis` | `game` | Tempo definido como `game` = horas por jogo / `achievement` = minutos médios por conquista |
+| `ach_pace_hours` | 10 | Horas para todas as conquistas de um jogo |
+| `ach_pace_minutes` | 15 | Minutos por conquista (média) |
+| `ach_pace_even_share` | 25 | Parte do tempo distribuída por igual (%) |
+| `ach_pace_jitter` | 30 | Variação aleatória de cada pausa (± %) |
+| `ach_pace_min_gap_seconds` | 20 | Pausa mais curta (segundos) |
+| `ach_pace_max_gap_minutes` | 180 | Pausa mais longa (minutos, 0 = sem limite) |
+| `ach_pace_first_delay_minutes` | 5 | Espera antes da primeira conquista (minutos) |
+| `ach_pace_friend` | – | Amigo (SteamID64, link do perfil ou nome personalizado) |
+| `ach_pace_friend_speed` | 1 | Velocidade (2 = duas vezes mais rápido que o amigo) |
+| `ach_pace_missing` | `global` | Conquistas que o amigo não tem: `global` = desbloquear depois pela taxa mundial / `skip` = deixar bloqueadas |
+| `ach_pace_fallback` | `global` | Quando o perfil não mostra nada de um jogo: `global` = usar as taxas mundiais / `skip` = não mexer no jogo |
 | `ach_count_library` | ligado | contar todas as conquistas da biblioteca |
 | `ach_count_steam` | ligado | contar como o perfil Steam (3.5.2) |
 | `catalog_cache` | desligado | faz cache das respostas para todo app da Steam, não só da sua biblioteca (3.6.2) |
@@ -85,6 +101,8 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `save_editor_backup` / `_backup_keep` / `_full_backup`, `_confirm`, `_keep_types`, `_check_changed`, `_decompress`, `_hex_fallback`, `_max_mb`, `_sqlite_rows`, `_case` / `_regex` / `_keys` / `_values` / `_whole`, `_hex_width`, `_endian`, `_json_indent`, `_encoding`, `_registry`, `_list_all`, `_format_map` | true / 20 / false, true, true, true, true, true, 64, 5000, false/false/true/true/false, 16, little, auto, auto, true, false, "" | editor de saves (3.8.4) |
 | `savetab_show`, `_autoscan`, `_extra`, `_backups`, `_sort`, `_double` | all, true, true, true, name, edit | 💾 Saves (3.9.0) |
 | `collections_rules` / `collections_prefix` | `tag`, `playtime` / `SIA · ` | organizar coleções |
+| `collections_auto_rules` | [] | regras automáticas próprias para coleções (3.9.6) |
+| `collections_min_size` | 2 | menor coleção das regras embutidas (3.9.6) |
 | `cleanup_steam_leftovers` | sim | sobras da Steam |
 
 ## Controle pelo celular

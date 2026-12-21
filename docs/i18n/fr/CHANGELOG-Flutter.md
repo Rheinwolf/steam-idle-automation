@@ -4,6 +4,22 @@
 
 Les deux programmes partagent un même numéro de version et sont publiés ensemble. Une version absente ici ne contient aucune modification de ce programme.
 
+## [3.9.7] – 2026-12-21
+
+### Corrigé
+- **Une exécution de succès arrêtée ne compte plus comme terminée :** les jeux arrêtés en cours de route restent ouverts et continuent au prochain démarrage.
+- **Tests :** +6 (`flutter_preview/test/unlock_pacing_test.dart`)
+
+## [3.9.6] – 2026-12-21
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+- **Tests :** +23 (`flutter_preview/test/collection_rules_test.dart`, `flutter_preview/test/collections_dialog_test.dart`)
+
+## [3.9.5] – 2026-12-21
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+- **Tests :** +17 (`flutter_preview/test/other_device_test.dart`)
+
 ## [3.9.3] – 2026-12-21
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).

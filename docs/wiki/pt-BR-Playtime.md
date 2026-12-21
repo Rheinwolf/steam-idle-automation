@@ -37,6 +37,7 @@ A fila contém toda a sua biblioteca – jogos comprados, licenças grátis, app
 - **Atualização automática** (a cada 3 minutos por padrão): recarrega a biblioteca, jogos novos entram sozinhos.
 - **Espera:** quando tudo termina, o programa espera jogos novos em vez de encerrar (`watch_for_new_games`).
 - **Pausa enquanto você joga** (3.1.6): se você abrir um jogo de verdade, o idle pausa e depois continua.
+- **Jogando em outro dispositivo** (3.9.5): O idle pausa quando um jogo roda no seu Steam Deck, notebook ou segundo PC e continua dois minutos depois de você fechá-lo. Jogos em idle neste programa nunca contam, embora a Steam também os mostre como «jogando».
 - **Clique direito** num jogo: iniciar só este, pular, abrir a loja, copiar o AppID, definir um preço próprio.
 
 ## Proteção

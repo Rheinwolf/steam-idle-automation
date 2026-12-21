@@ -19,6 +19,14 @@
 | Natuurlijke volgorde (`achievements_natural`) | veelvoorkomende eerst |
 | Volgorde (`achievements_order`) | voortgang, meeste/minste prestaties, meeste open, naam, willekeurig |
 
+## Ontgrendeltempo als bij echt spelen (3.9.7)
+
+Voor de Achievements-modus: volgorde en pauzes volgen een echte speelbeurt in plaats van een vast aantal seconden. Elk spel blijft al die tijd open en houdt zijn plek bezet. Bedoeld voor singleplayer-achievements op je eigen account; de uitsluitlijst (multiplayer- en anti-cheatspellen) blijft gelden.
+
+- **Volgorde en pauzes uit de wereldwijde ontgrendelpercentages:** eerst de gewone achievements, en hoe zeldzamer de volgende, hoe langer de pauze. Jij kiest de uren per game of de gemiddelde minuten per achievement.
+- **Of zoals het openbare profiel van een vriend:** dezelfde volgorde en pauzes als bij diens ontgrendeltijden, sneller als je wilt. Achievements die de vriend niet heeft en games die het profiel niet toont, volgen de wereldwijde percentages of blijven vergrendeld – jouw keuze.
+- **Standaard uit, elke waarde instelbaar:** nieuwe groep *Ontgrendeltempo (als een speelbeurt)* in de instellingen met willekeurige afwijking, kortste en langste pauze en live voorbeeld (`ach_pace_*` in `config.json`). De uitsluitingslijst blijft gelden, een gestopte run gaat later verder en Steam toont zoals altijd de echte ontgrendeldatum.
+
 ## Lijsten
 
 Tabbladen **Alle / Open / Klaar / Gecontroleerd / Overgeslagen**. *Gecontroleerd* zijn games waar niets ontgrendeld kon worden (bijv. door de server beschermde prestaties).

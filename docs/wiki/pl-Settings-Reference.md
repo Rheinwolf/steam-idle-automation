@@ -47,6 +47,9 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `price_source` / `price_goal` / `price_max_hours` / `price_country` / `itad_key` | `regular` / 0,00 / 0 / `DE` / puste | cel ceny za godzinę |
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | wł. / 14 / 2,0 | ochrona zwrotu |
 | `pause_when_playing` / `pause_ignore` | wł. / puste | pauza, gdy grasz |
+| `other_device_enabled` / `other_device_action` / `other_device_modes` | wł. / `pause` (`notify`) / `playtime, achievements, cards` | Granie na innym urządzeniu |
+| `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | Sekundy między sprawdzeniami / Minuty oczekiwania po zakończeniu gry / Kontynuuj po tylu minutach bez odpowiedzi (0 = czekaj dalej) |
+| `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | wł. / wł. / wył. / puste | Pytaj moje zalogowane urządzenia Steam (logowanie do Steam) / Pytaj profil Steam (klucz Web API) / Licz też gry spoza Steam (tylko lista urządzeń) / Urządzenia, które się nie liczą |
 
 ## Osiągnięcia
 | Klucz | Domyślnie | Znaczenie |
@@ -55,6 +58,19 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `achievements_max` | 0 | maksymalnie na grę, 0 = wszystkie |
 | `achievements_delay_seconds` / `achievements_delay_max_seconds` | 0 / 0 | przerwa między osiągnięciami |
 | `achievements_natural` | wył. | częste najpierw |
+| `ach_pace_mode` | `manual` | Kolejność i przerwy: `manual` = Ręcznie (własna przerwa w sekundach) / `global` = Według światowych wskaźników odblokowania / `friend` = Jak w publicznym profilu znajomego |
+| `ach_pace_basis` | `game` | Czas podawany jako `game` = godziny na grę / `achievement` = średnio minut na osiągnięcie |
+| `ach_pace_hours` | 10 | Godziny na wszystkie osiągnięcia gry |
+| `ach_pace_minutes` | 15 | Minuty na osiągnięcie (średnio) |
+| `ach_pace_even_share` | 25 | Część czasu rozłożona równo (%) |
+| `ach_pace_jitter` | 30 | Losowe odchylenie każdej przerwy (± %) |
+| `ach_pace_min_gap_seconds` | 20 | Najkrótsza przerwa (sekundy) |
+| `ach_pace_max_gap_minutes` | 180 | Najdłuższa przerwa (minuty, 0 = bez limitu) |
+| `ach_pace_first_delay_minutes` | 5 | Czekanie przed pierwszym osiągnięciem (minuty) |
+| `ach_pace_friend` | – | Znajomy (SteamID64, link do profilu lub własna nazwa) |
+| `ach_pace_friend_speed` | 1 | Szybkość (2 = dwa razy szybciej niż znajomy) |
+| `ach_pace_missing` | `global` | Osiągnięcia, których znajomy nie ma: `global` = odblokuj potem według wskaźnika światowego / `skip` = zostaw zablokowane |
+| `ach_pace_fallback` | `global` | Gdy profil nic nie pokazuje dla gry: `global` = użyj wskaźników światowych / `skip` = zostaw grę w spokoju |
 | `ach_count_library` | wł. | liczyć wszystkie osiągnięcia biblioteki |
 | `ach_count_steam` | wł. | liczyć jak profil Steam (3.5.2) |
 | `catalog_cache` | wył. | zapisuje odpowiedzi dla każdej aplikacji na Steam, nie tylko z twojej biblioteki (3.6.2) |
@@ -85,6 +101,8 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `save_editor_backup` / `_backup_keep` / `_full_backup`, `_confirm`, `_keep_types`, `_check_changed`, `_decompress`, `_hex_fallback`, `_max_mb`, `_sqlite_rows`, `_case` / `_regex` / `_keys` / `_values` / `_whole`, `_hex_width`, `_endian`, `_json_indent`, `_encoding`, `_registry`, `_list_all`, `_format_map` | true / 20 / false, true, true, true, true, true, 64, 5000, false/false/true/true/false, 16, little, auto, auto, true, false, "" | edytor zapisów (3.8.4) |
 | `savetab_show`, `_autoscan`, `_extra`, `_backups`, `_sort`, `_double` | all, true, true, true, name, edit | 💾 Zapisy gier (3.9.0) |
 | `collections_rules` / `collections_prefix` | `tag`, `playtime` / `SIA · ` | porządkowanie kolekcji |
+| `collections_auto_rules` | [] | własne reguły automatyczne dla kolekcji (3.9.6) |
+| `collections_min_size` | 2 | najmniejsza kolekcja reguł wbudowanych (3.9.6) |
 | `cleanup_steam_leftovers` | wł. | resztki Steam |
 
 ## Pilot w telefonie

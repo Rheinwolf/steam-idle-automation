@@ -79,9 +79,11 @@ from .scheduler import (MODE_ACHIEVEMENTS, MODE_IDLE, SKIP_DONE, SKIP_EXCLUDED, 
 from .steam_login import LoginCaptureResult, capture_steam_login, clear_login_profile, refresh_steam_cookies_headless
 from .steamworks import SteamworksError, find_dll
 from .virtual_table import VirtualTable
+from .collections_window import CollectionsWindowMixin
 from .store_search_tab import StoreSearchTabMixin
+from .unlock_pacing_ui import UnlockPacingMixin
 from . import handoff, self_update
-from . import ai_server, autostart, catalog, ludusavi, save_browser, save_editor, stats_editor, tray, tray_panel, window_memory, card_farming, profile_features, collections_tidy, dialog_place, free_watch, play_detect, key_redeem, license_cleanup, mcp_setup, price_target, purchase_result, qrcodegen, refund_guard, remote_server, remote_tls, savegames, schedule, stats_dashboard, storage, updater, wheel_scope, wishlist
+from . import ai_server, autostart, catalog, ludusavi, save_browser, save_editor, stats_editor, unlock_pacing, tray, tray_panel, window_memory, card_farming, profile_features, collections_tidy, dialog_place, free_watch, other_device, play_detect, key_redeem, license_cleanup, mcp_setup, price_target, purchase_result, qrcodegen, refund_guard, remote_server, remote_tls, savegames, schedule, stats_dashboard, storage, updater, wheel_scope, wishlist
 
 # Emergency brake for silent session renewals inside the Free Packages pipeline
 RENEW_BRAKE_MAX = 3
@@ -378,12 +380,12 @@ def apply_theme(root: tk.Tk) -> ttk.Style:
 # v3.4.8: which settings group goes into which column, for 1, 2 and 3 columns.
 # Fixed on purpose: a group never jumps to another column when something opens or closes.
 SETTINGS_COLUMNS = {
-    1: [["group_account", "security_group", "group_run", "schedule_group", "group_library", "group_extras", "editor_group",
+    1: [["group_account", "security_group", "group_run", "other_device_group", "schedule_group", "group_library", "group_extras", "pace_group", "editor_group",
          "cache_group", "remote_group", "ai_group", "free_group_session", "free_group_pipeline"]],
-    2: [["group_account", "security_group", "group_run", "schedule_group", "group_library", "remote_group", "ai_group"],
-        ["group_extras", "editor_group", "cache_group", "free_group_session", "free_group_pipeline"]],
-    3: [["group_account", "security_group", "group_run", "schedule_group"],
-        ["group_library", "group_extras", "editor_group"],
+    2: [["group_account", "security_group", "group_run", "other_device_group", "schedule_group", "group_library", "remote_group", "ai_group"],
+        ["group_extras", "pace_group", "editor_group", "cache_group", "free_group_session", "free_group_pipeline"]],
+    3: [["group_account", "security_group", "group_run", "other_device_group", "schedule_group"],
+        ["group_library", "group_extras", "pace_group", "editor_group"],
         ["cache_group", "remote_group", "ai_group", "free_group_session", "free_group_pipeline"]],
 }
 
@@ -427,7 +429,7 @@ UPDATE_RECHECK_MS = 6 * 60 * 60 * 1000  # v3.6.8: look for a new version every 6
 UPDATE_PENDING_MS = 15 * 60 * 1000  # v3.9.3: new release, its update file is still being uploaded
 
 
-class App(StoreSearchTabMixin):
+class App(StoreSearchTabMixin, CollectionsWindowMixin, UnlockPacingMixin):
     _pt_random_seed: Optional[int] = None
     _ach_protected_retry: frozenset[int] = frozenset()  # titles the user sent back via "Retry protected"
 
@@ -482,6 +484,12 @@ class App(StoreSearchTabMixin):
         self._card_ui_hook = None
         self._play_detector = play_detect.PlayDetector()
         self._play_next_check = 0.0
+        self._other_watch = other_device.Watcher()
+        self._other_prober = other_device.Prober(community=self._community_opener)
+        self._other_next_check = 0.0
+        self._other_busy = False
+        self._other_blind = ""          # last "cannot detect" reason written into the log
+        self._other_renew_at = 0.0
         # v3.8.1: idle schedules
         self._schedule_watcher = schedule.ScheduleWatcher()
         self._schedule_paused: set[str] = set()
@@ -511,6 +519,7 @@ class App(StoreSearchTabMixin):
         self._profile_status_var: Optional[tk.StringVar] = None
         self._profile_scan_again = False       # v3.6.2: the catalog grew while a scan ran
         self._catalog: Optional[catalog.SteamCatalog] = None   # v3.6.2: whole Steam catalog
+        self._coll_store: dict[int, catalog.CatalogApp] = {}   # v3.9.6: store facts for the collection rules
         self._catalog_prog: Optional[catalog.CatalogProgress] = None
         self._catalog_running = False
         self._catalog_stop = False
@@ -1516,8 +1525,10 @@ class App(StoreSearchTabMixin):
         self._build_remote_group(inner, 6)
         self._build_ai_group(inner)
         self._build_editor_group(inner)
+        self._build_pace_group(inner)
         self._build_cache_group(inner)
         self._build_security_group(inner)
+        self._build_other_device_group(inner)
         self._build_schedule_group(inner)
 
         actions = ttk.Frame(inner)
@@ -1931,6 +1942,8 @@ class App(StoreSearchTabMixin):
     def _on_job_done(self, _appid: int, mode: str, planned_sec: float, actual_sec: float, unlocked: int) -> None:
         with self._eta_lock:
             if mode == MODE_ACHIEVEMENTS:
+                if unlock_pacing.is_active(unlock_pacing.options_from(self.settings)):
+                    return  # wanted pauses are no measurement for the manual mode
                 self.eta_stats.record_achievement_game(actual_sec, unlocked, self.settings.achievements_delay_seconds)
             else:
                 self.eta_stats.record_playtime_sample(planned_sec, actual_sec)
@@ -2881,6 +2894,7 @@ class App(StoreSearchTabMixin):
         else:
             self._free_eta_last_tick = None
         self._check_own_play(now)
+        self._check_other_device(now)
         self._check_schedule(now)
         self._tray_tick(now)
         self._update_controls()
@@ -4580,8 +4594,10 @@ class App(StoreSearchTabMixin):
         s.watch_for_new_games = bool(self.vars["watch_for_new_games"].get())
         s.pause_when_playing = bool(self.vars["pause_when_playing"].get())
         s.pause_ignore = play_detect.parse_ignore_list(self.vars["pause_ignore"].get())
+        self._other_device_apply()
         s.steam_library = self._steam_library_mode()
         self._editor_apply()
+        self._pace_apply()
         s.extra_appids = parse_excluded(self.vars["extra_appids"].get())
         s.steam_path = self.vars["steam_path"].get().strip()
         s.unlock_achievements = False
@@ -7241,6 +7257,9 @@ class App(StoreSearchTabMixin):
 
     def _pacing_summary(self) -> str:
         s = self.settings
+        pace = self._pace_summary()
+        if pace:
+            return pace
         par_label = self._par_text(s.achievements_max_parallel)
         if s.achievements_max <= 0 and s.achievements_delay_seconds <= 0:
             return self.t("pacing_summary_all_instant", par=par_label)
@@ -7695,17 +7714,19 @@ class App(StoreSearchTabMixin):
         self._login_thread = threading.Thread(target=work, daemon=True)
         self._login_thread.start()
 
-    def _restore_login_from_profile(self) -> None:
+    def _restore_login_from_profile(self, renew: bool = False) -> None:
         """v3.7.0: get the Steam login back after a restart or update without any clicks.
 
         The Mini-Browser keeps its own Steam login ("Remember me") in ``steam_login_profile``.
         When the app starts without cookies (box "save" off, Credential Manager entry gone, other
         PC …) but that profile exists, the cookies are read from it silently in the background.
         Nothing is written to disk unless the user chose to save the cookies.
+        ``renew`` replaces an expired login the same way (v3.9.5, for the device list).
         """
         s = self.settings
-        if self._login_active or (s.free_sessionid and s.free_steam_login_secure):
+        if self._login_active or (not renew and s.free_sessionid and s.free_steam_login_secure):
             return
+        expired = s.free_steam_login_secure
         # refresh_steam_cookies_headless() itself answers "no_profile" when the folder is missing.
         profile_dir = cfg.LOGIN_PROFILE_DIR
         self._login_active = True
@@ -7715,7 +7736,8 @@ class App(StoreSearchTabMixin):
 
         def work() -> None:
             try:
-                res = refresh_steam_cookies_headless(profile_dir, stop_event=self._login_stop, timeout_seconds=20.0)
+                res = refresh_steam_cookies_headless(profile_dir, stop_event=self._login_stop, timeout_seconds=20.0,
+                                                     ignore_expired_token=expired if renew else "")
             except Exception as exc:  # noqa: BLE001 - a failed restore just means "please sign in"
                 dlog_warn("login", f"restore from profile failed: {exc.__class__.__name__}: {exc}")
                 res = LoginCaptureResult(ok=False, reason=str(exc))
@@ -7726,7 +7748,8 @@ class App(StoreSearchTabMixin):
                 if not res.ok:
                     dlog_info("login", f"restore from profile: not signed in there ({res.reason or 'no login'})")
                     return
-                if self.settings.free_sessionid and self.settings.free_steam_login_secure:
+                if (self.settings.free_sessionid and self.settings.free_steam_login_secure
+                        and self.settings.free_steam_login_secure != expired):
                     return  # the user signed in by hand meanwhile
                 self.settings.free_sessionid = res.sessionid
                 self.settings.free_steam_login_secure = res.steam_login_secure
@@ -8029,21 +8052,23 @@ class App(StoreSearchTabMixin):
         return f"App {appid}"
 
     def _apply_pauses(self) -> None:
-        """Pause or resume each runner: paused while you play yourself (#16) or while an
-        idle schedule (v3.8.1) keeps its function outside the allowed time."""
+        """Pause or resume each runner: paused while you play yourself (#16), while you play
+        on another device (v3.9.5) or while an idle schedule (v3.8.1) keeps its function
+        outside the allowed time."""
         own = self._play_detector.paused
+        other = self._other_device_paused()
         sched = getattr(self, "_schedule_paused", set())
         for mode, runner in (("playtime", self.playtime_scheduler), ("achievements", self.ach_scheduler)):
             if runner is None:
                 continue
-            want = own or mode in sched
+            want = own or mode in other or mode in sched
             if want and not runner.is_paused:
                 runner.pause()
             elif not want and runner.is_paused:
                 runner.resume()
         farmer = getattr(self, "card_farmer", None)
         if farmer is not None:
-            want = own or "cards" in sched
+            want = own or "cards" in other or "cards" in sched
             if want != farmer.paused:
                 farmer.set_paused(want)
 
@@ -8056,6 +8081,233 @@ class App(StoreSearchTabMixin):
         else:
             self._append(self.t("play_resumed"))
             self.status.set(self.t("play_resumed"))
+
+    # -- Playing on another device (v3.9.5) -------------------------------------
+    @staticmethod
+    def _community_opener(sessionid: str, login_secure: str):
+        return card_farming.CommunitySession(sessionid, login_secure).open
+
+    def _other_device_paused(self) -> set[str]:
+        """The functions that wait because a game runs on another device."""
+        s = self.settings
+        watch = getattr(self, "_other_watch", None)
+        if watch is None or not watch.active or not s.other_device_enabled or s.other_device_action != "pause":
+            return set()
+        return set(s.other_device_modes)
+
+    def _check_other_device(self, now: float) -> None:
+        active = bool(self._idle_runners()) or self.card_farmer is not None
+        if not self.settings.other_device_enabled or play_detect.env_disabled() or not active:
+            self._other_next_check = 0.0  # look right away when the next run starts
+            self._other_blind = ""
+            if self._other_watch.active:
+                self._other_watch.reset()
+                self._apply_pauses()
+            return
+        if self._other_watch.active:
+            self._apply_pauses()  # a run started meanwhile waits too
+        if self._other_busy or now < self._other_next_check:
+            return
+        self._other_next_check = now + self.settings.other_device_check_seconds
+        self._other_probe(self._other_device_result)
+
+    def _other_probe(self, done) -> None:
+        """Ask Steam on a worker thread; ``done(result)`` runs on the UI thread."""
+        s = self.settings
+        self._other_busy = True
+        opts = other_device.options_from(s)
+        ours = set(self.slot_pool.active_appids())
+        ignored = set(s.pause_ignore)
+        key, sid = s.api_key, s.steam_id.strip()
+        session, secure = s.free_sessionid, s.free_steam_login_secure
+
+        def work() -> None:
+            steam_id = sid or str(card_farming.steamid_from_login_secure(secure) or "") or self._wishlist_steam_id()
+            try:
+                res = self._other_prober.probe(opts, api_key=key, steam_id=steam_id, sessionid=session,
+                                               login_secure=secure, ours=ours, ignored=ignored)
+            except Exception as exc:  # noqa: BLE001 - a failed look must not stop later ones
+                dlog_warn("app", f"other device check failed: {exc.__class__.__name__}")
+                res = other_device.Result(states={src: other_device.ERROR for src in other_device.SOURCES})
+
+            def finish() -> None:
+                self._other_busy = False
+                if not getattr(self, "_closing", False):
+                    done(res)
+
+            self.events.put(("call", finish))
+
+        threading.Thread(target=work, name="other-device", daemon=True).start()
+
+    def _other_device_games(self, hits) -> str:
+        names = []
+        for hit in hits:
+            name = hit.name or (self._game_name(hit.appid) if hit.appid else self.t("od_nonsteam_game"))
+            names.append(self.t("od_on", game=name, device=hit.device or self.t("od_elsewhere")))
+        return ", ".join(names)
+
+    def _other_device_result(self, res) -> None:
+        s = self.settings
+        self._other_device_show(res)
+        self._other_device_renew(res)
+        if not s.other_device_enabled or not (self._idle_runners() or self.card_farmer is not None):
+            return
+        blind = "" if res.answered or other_device.ERROR in res.states.values() else self._other_device_states(res)
+        if blind and blind != self._other_blind:
+            self._append(self.t("od_blind", reason=blind))
+        self._other_blind = blind
+        action = self._other_watch.update(res, s.other_device_resume_minutes, s.other_device_error_minutes)
+        if not action:
+            return
+        self._apply_pauses()
+        pausing = s.other_device_action == "pause"
+        if action == "pause":
+            games = self._other_device_games(self._other_watch.hits)
+            self._append(self.t("od_paused" if pausing else "od_noticed", games=games))
+            if pausing:
+                self.status.set(self.t("od_paused_status", games=games))
+        elif pausing:
+            text = (self.t("od_resumed") if action == "resume"
+                    else self.t("od_gave_up", minutes=s.other_device_error_minutes))
+            self._append(text)
+            self.status.set(text)
+
+    def _other_device_renew(self, res) -> None:
+        """An expired login is renewed from the Mini-Browser profile, at most every six hours."""
+        now = time.monotonic()
+        if (res.states.get("devices") != other_device.DENIED or self.pipeline_active or self._login_active
+                or now < self._other_renew_at or not cfg.LOGIN_PROFILE_DIR.is_dir()):
+            return
+        self._other_renew_at = now + 6 * 3600
+        self._restore_login_from_profile(renew=True)
+
+    def _other_device_states(self, res) -> str:
+        return " · ".join(f"{self.t('od_src_' + src)}: {self.t('od_state_' + res.states[src])}"
+                          for src in other_device.SOURCES if src in res.states)
+
+    def _other_device_show(self, res) -> None:
+        var = getattr(self, "other_device_state_var", None)
+        if var is None:
+            return
+        lines = [self.t("od_found", games=self._other_device_games(res.hits)) if res.hits
+                 else self.t("od_none") if res.answered else "", self._other_device_states(res)]
+        for dev in res.devices:
+            name = f"{dev.name} ({self.t('od_this_pc')})" if dev.here else dev.name
+            if dev.reachable:
+                games = ", ".join(n or (self._game_name(a) if a else self.t("od_nonsteam_game"))
+                                  for a, n in dev.games[:5])
+                extra = f" … +{len(dev.games) - 5}" if len(dev.games) > 5 else ""
+                lines.append(f"• {name}: {(games + extra) or self.t('od_idle')}")
+            else:
+                lines.append(f"• {name}: {self.t('od_state_error')}")
+        try:
+            var.set("\n".join(line for line in lines if line))
+        except tk.TclError:
+            pass
+
+    def _other_device_test(self) -> None:
+        self._other_device_save()
+        if self._other_busy:
+            return
+        self.other_device_state_var.set(self.t("od_testing"))
+        self._other_probe(self._other_device_result)
+
+    def _build_other_device_group(self, inner: ttk.Frame) -> None:
+        t, s = self.t, self.settings
+        grp = ttk.Labelframe(inner, text=t("od_title"), padding=(10, 6))
+        self._settings_groups["other_device_group"] = grp
+        grp.columnconfigure(0, weight=1)
+        save = self._other_device_save
+
+        def check(parent, key: str, text: str, value: bool) -> ttk.Checkbutton:
+            self.vars[key] = tk.BooleanVar(value=value)
+            return ttk.Checkbutton(parent, text=text, variable=self.vars[key], command=save)
+
+        check(grp, "other_device_enabled", t("od_enable"), s.other_device_enabled).grid(row=0, column=0, sticky="w")
+        ttk.Label(grp, text=t("od_hint"), style="Muted.TLabel", wraplength=780, justify="left"
+                  ).grid(row=1, column=0, sticky="w", pady=(2, 4))
+        row = ttk.Frame(grp)
+        row.grid(row=2, column=0, sticky="w")
+        ttk.Label(row, text=t("od_action")).pack(side="left", padx=(0, 6))
+        self._other_action_labels = {a: t("od_action_" + a) for a in other_device.ACTIONS}
+        self.vars["other_device_action"] = tk.StringVar(value=self._other_action_labels[s.other_device_action])
+        combo = ttk.Combobox(row, textvariable=self.vars["other_device_action"], state="readonly", width=44,
+                             values=list(self._other_action_labels.values()))
+        combo.pack(side="left")
+        combo.bind("<<ComboboxSelected>>", lambda _e: save())
+        row = ttk.Frame(grp)
+        row.grid(row=3, column=0, sticky="w", pady=(4, 0))
+        ttk.Button(row, text=t("od_test"), style="Compact.TButton", command=self._other_device_test).pack(side="left")
+        adv_btn = ttk.Button(row, text=t("schedule_advanced") + " ▸", style="Compact.TButton")
+        adv_btn.pack(side="left", padx=(6, 0))
+        self.other_device_state_var = tk.StringVar(value="")
+        ttk.Label(grp, textvariable=self.other_device_state_var, style="Hint.TLabel", wraplength=780, justify="left"
+                  ).grid(row=4, column=0, sticky="w", pady=(4, 0))
+
+        adv = ttk.Frame(grp)
+        adv.columnconfigure(1, weight=1)
+        check(adv, "other_device_devices", t("od_devices"), s.other_device_devices
+              ).grid(row=0, column=0, columnspan=2, sticky="w")
+        check(adv, "other_device_profile", t("od_profile"), s.other_device_profile
+              ).grid(row=1, column=0, columnspan=2, sticky="w")
+        check(adv, "other_device_nonsteam", t("od_nonsteam"), s.other_device_nonsteam
+              ).grid(row=2, column=0, columnspan=2, sticky="w")
+        ttk.Label(adv, text=t("od_modes")).grid(row=3, column=0, sticky="w", pady=(4, 0))
+        modes = ttk.Frame(adv)
+        modes.grid(row=3, column=1, sticky="w", padx=(8, 0), pady=(4, 0))
+        for mode in other_device.MODES:
+            check(modes, "other_device_mode_" + mode, t("schedule_mode_" + mode), mode in s.other_device_modes
+                  ).pack(side="left", padx=(0, 8))
+        for i, (key, low, high) in enumerate((("check_seconds", other_device.CHECK_MIN, other_device.CHECK_MAX),
+                                              ("resume_minutes", 0, 240), ("error_minutes", 0, 1440)), start=4):
+            ttk.Label(adv, text=t("od_" + key), wraplength=420, justify="left").grid(row=i, column=0, sticky="w", pady=2)
+            self.vars["other_device_" + key] = tk.StringVar(value=str(getattr(s, "other_device_" + key)))
+            box = ttk.Spinbox(adv, from_=low, to=high, increment=1, width=8, command=save,
+                              textvariable=self.vars["other_device_" + key])
+            box.grid(row=i, column=1, sticky="w", padx=(8, 0), pady=2)
+            box.bind("<FocusOut>", lambda _e: save())
+            box.bind("<Return>", lambda _e: save())
+        ttk.Label(adv, text=t("od_skip_devices")).grid(row=7, column=0, sticky="w", pady=2)
+        self.vars["other_device_skip_devices"] = tk.StringVar(value=", ".join(s.other_device_skip_devices))
+        entry = ttk.Entry(adv, textvariable=self.vars["other_device_skip_devices"])
+        entry.grid(row=7, column=1, sticky="we", padx=(8, 0), pady=2)
+        entry.bind("<FocusOut>", lambda _e: save())
+        entry.bind("<Return>", lambda _e: save())
+        ttk.Label(adv, text=t("od_skip_hint"), style="Muted.TLabel", wraplength=780, justify="left"
+                  ).grid(row=8, column=0, columnspan=2, sticky="w")
+
+        def toggle_adv() -> None:
+            if adv.winfo_manager():
+                adv.grid_remove()
+                adv_btn.configure(text=t("schedule_advanced") + " ▸")
+            else:
+                adv.grid(row=5, column=0, sticky="we", pady=(4, 0))
+                adv_btn.configure(text=t("schedule_advanced") + " ▾")
+        adv_btn.configure(command=toggle_adv)
+
+    def _other_device_apply(self) -> None:
+        """Form -> settings (numbers are clamped, the fields show the stored value)."""
+        s, v = self.settings, self.vars
+        if "other_device_enabled" not in v:
+            return
+        for key in ("enabled", "profile", "devices", "nonsteam"):
+            setattr(s, "other_device_" + key, bool(v["other_device_" + key].get()))
+        reverse = {label: a for a, label in self._other_action_labels.items()}
+        s.other_device_action = reverse.get(v["other_device_action"].get(), "pause")
+        s.other_device_modes = [m for m in other_device.MODES if v["other_device_mode_" + m].get()]
+        for key in ("check_seconds", "resume_minutes", "error_minutes", "skip_devices"):
+            setattr(s, "other_device_" + key, v["other_device_" + key].get())
+        for key, value in other_device.options_from(s).items():
+            setattr(s, key, value)
+        for key in ("check_seconds", "resume_minutes", "error_minutes"):
+            v["other_device_" + key].set(str(getattr(s, "other_device_" + key)))
+
+    def _other_device_save(self) -> None:
+        self._other_device_apply()
+        self._save_settings(self.settings)
+        self._other_next_check = min(self._other_next_check,
+                                     time.monotonic() + self.settings.other_device_check_seconds)
+        self._apply_pauses()
 
     # -- Idle schedules (v3.8.1) ----------------------------------------------
     def _schedule_running(self, mode: str) -> bool:
@@ -10196,194 +10448,6 @@ class App(StoreSearchTabMixin):
         load_files()
         if file is not None and save is None:
             open_item("file", file)
-
-    # -- Library tidy-up: Steam collections (D) -------------------------------
-    def _collections_folder(self) -> tuple[Optional[Path], int, Optional[Path]]:
-        """(Steam folder, account id, cloudstorage folder) – folder is None when missing."""
-        from .library import find_steam_folder
-        steam = find_steam_folder(self.settings.steam_path)
-        if steam is None:
-            return None, 0, None
-        account = savegames.account_id(self._wishlist_steam_id())
-        if not account:
-            found = savegames.accounts(steam)
-            account = found[0] if len(found) == 1 else 0
-        folder = collections_tidy.cloud_dir(steam, account) if account else None
-        if folder is not None and not (folder / collections_tidy.NS_FILE).is_file():
-            folder = None
-        return steam, account, folder
-
-    def _open_collections(self) -> None:
-        """Optional window: extra Steam collections from rules; the user's own ones are never touched."""
-        from .cleanup import installed_appids, steam_is_running
-        t = self.t
-        steam, account, folder = self._collections_folder()
-        if steam is None or not account:
-            messagebox.showwarning(t("title"), t("coll_no_steam"))
-            return
-        if folder is None:
-            messagebox.showwarning(t("title"), t("coll_no_folder", acc=account))
-            return
-        if not self.games:
-            messagebox.showinfo(t("title"), t("coll_need_games"))
-            return
-        win = tk.Toplevel(self.root)
-        win.title(t("coll_title"))
-        win.geometry("820x640")
-        win.transient(self.root)
-        frame = ttk.Frame(win, padding=10)
-        frame.pack(fill="both", expand=True)
-        ttk.Label(frame, text=t("coll_hint"), style="Muted.TLabel", wraplength=790,
-                  justify="left").pack(anchor="w", pady=(0, 6))
-        rules_box = ttk.LabelFrame(frame, text=t("coll_rules"), padding=6)
-        rules_box.pack(fill="x")
-        chosen = set(self.settings.collections_rules)
-        v_rules = {r: tk.BooleanVar(value=r in chosen) for r in collections_tidy.RULES}
-        for i, r in enumerate(collections_tidy.RULES):
-            ttk.Checkbutton(rules_box, text=t(f"coll_rule_{r}"), variable=v_rules[r],
-                            command=lambda: preview()).grid(row=i // 2, column=i % 2, sticky="w", padx=(0, 20))
-        opts = ttk.Frame(frame)
-        opts.pack(fill="x", pady=(6, 6))
-        ttk.Label(opts, text=t("coll_prefix")).pack(side="left")
-        v_prefix = tk.StringVar(value=self.settings.collections_prefix)
-        ttk.Entry(opts, textvariable=v_prefix, width=16).pack(side="left", padx=(6, 0))
-        ttk.Button(opts, text=t("coll_preview"), command=lambda: preview()).pack(side="left", padx=(8, 0))
-        cols = ("name", "count", "state")
-        tree = ttk.Treeview(frame, columns=cols, show="headings", selectmode="browse")
-        for col, width in zip(cols, (420, 90, 160)):
-            tree.heading(col, text=t(f"coll_col_{col}"))
-            tree.column(col, width=width, anchor="w" if col == "name" else "center")
-        tree.pack(fill="both", expand=True)
-        status = tk.StringVar(value="")
-        ttk.Label(frame, textvariable=status, style="Muted.TLabel").pack(anchor="w", pady=(4, 0))
-        state: dict = {"plan": None, "existing": [], "tags": None, "busy": False}
-        installed = installed_appids(steam)
-        language = steam_language(t.language)
-
-        def rules_now() -> list[str]:
-            return [r for r in collections_tidy.RULES if v_rules[r].get()]
-
-        def save_choice() -> None:
-            self.settings.collections_rules = rules_now()
-            self.settings.collections_prefix = collections_tidy.normalize_prefix(v_prefix.get())
-            self._save_settings(self.settings)
-
-        def show() -> None:
-            if not win.winfo_exists():
-                return
-            existing = collections_tidy.read_collections(folder)
-            wanted = collections_tidy.build(
-                self.games or [], rules_now(), prefix=v_prefix.get(), installed=installed,
-                tags=state["tags"] or {}, labels=lambda k: t(f"coll_{k}"))
-            p = collections_tidy.plan(existing, wanted)
-            state.update(plan=p, existing=existing)
-            old = {c.cid for c in existing if c.own}
-            tree.delete(*tree.get_children())
-            for c in wanted:
-                tree.insert("", "end", values=(c.name, len(c.added),
-                                               t("coll_state_update") if c.cid in old else t("coll_state_new")))
-            names = {c.cid: c for c in existing}
-            for cid in p.delete:
-                c = names[cid]
-                tree.insert("", "end", values=(c.name, len(c.added), t("coll_state_delete")))
-            mine = [c for c in existing if not c.own]
-            for c in mine:
-                tree.insert("", "end", values=(c.name, len(c.added), t("coll_state_user")))
-            status.set(t("coll_summary", w=len(wanted), g=sum(len(c.added) for c in wanted),
-                         d=len(p.delete), u=len(mine)))
-
-        def preview() -> None:
-            if collections_tidy.RULE_TAG in rules_now() and state["tags"] is None and not state["busy"]:
-                state["busy"] = True
-                status.set(t("coll_loading"))
-                ids = [g.appid for g in self.games or []]
-
-                def work() -> None:
-                    tags = collections_tidy.main_tags(ids, cfg.CACHE_DIR, language)
-
-                    def done() -> None:
-                        state.update(tags=tags, busy=False)
-                        show()
-                    self.events.put(("call", done))
-                threading.Thread(target=work, daemon=True).start()
-                return
-            if not state["busy"]:
-                show()
-
-        def steam_closed() -> bool:
-            if steam_is_running():
-                messagebox.showwarning(t("title"), t("coll_steam_running"), parent=win)
-                return False
-            return True
-
-        def write() -> None:
-            p = state["plan"]
-            if p is None or state["busy"] or not steam_closed():
-                return
-            if not messagebox.askyesno(t("title"), t("coll_confirm_write", w=len(p.write), d=len(p.delete)),
-                                       parent=win):
-                return
-            save_choice()
-            try:
-                bak = collections_tidy.backup(folder, cfg.DATA_DIR)
-                w, d = collections_tidy.apply(folder, p)
-            except (OSError, ValueError) as exc:
-                messagebox.showerror(t("title"), t("coll_err", err=exc), parent=win)
-                return
-            self.log(f"Collections: {w} written, {d} removed (backup {bak})")
-            messagebox.showinfo(t("title"), t("coll_done_write", w=w, d=d, path=bak), parent=win)
-            show()
-
-        def remove_all() -> None:
-            own = [c.cid for c in collections_tidy.read_collections(folder) if c.own]
-            if not own:
-                messagebox.showinfo(t("title"), t("coll_nothing"), parent=win)
-                return
-            if not steam_closed() or not messagebox.askyesno(
-                    t("title"), t("coll_confirm_remove", n=len(own)), parent=win):
-                return
-            try:
-                bak = collections_tidy.backup(folder, cfg.DATA_DIR)
-                w, d = collections_tidy.apply(folder, collections_tidy.Plan([], own))
-            except (OSError, ValueError) as exc:
-                messagebox.showerror(t("title"), t("coll_err", err=exc), parent=win)
-                return
-            self.log(f"Collections: {d} app collections removed (backup {bak})")
-            messagebox.showinfo(t("title"), t("coll_done_write", w=w, d=d, path=bak), parent=win)
-            show()
-
-        def restore() -> None:
-            backups = collections_tidy.list_backups(cfg.DATA_DIR)
-            if not backups:
-                messagebox.showinfo(t("title"), t("coll_no_backup"), parent=win)
-                return
-            path = filedialog.askdirectory(parent=win, initialdir=str(backups[0].parent),
-                                           title=t("coll_restore"))
-            if not path:
-                return
-            chosen_dir = Path(path)
-            if not (chosen_dir / collections_tidy.NS_FILE).is_file() or not steam_closed():
-                return
-            if not messagebox.askyesno(t("title"), t("coll_confirm_restore", when=chosen_dir.name), parent=win):
-                return
-            try:
-                n = collections_tidy.restore(chosen_dir, folder)
-            except OSError as exc:
-                messagebox.showerror(t("title"), t("coll_err", err=exc), parent=win)
-                return
-            self.log(f"Collections: backup {chosen_dir} restored")
-            messagebox.showinfo(t("title"), t("coll_done_restore", n=n), parent=win)
-            show()
-
-        buttons = ttk.Frame(frame)
-        buttons.pack(fill="x", pady=(8, 0))
-        ttk.Button(buttons, text=t("coll_write"), command=write, style="Accent.TButton").pack(side="left")
-        ttk.Button(buttons, text=t("coll_remove"), command=remove_all).pack(side="left", padx=(6, 0))
-        ttk.Button(buttons, text=t("coll_restore"), command=restore).pack(side="left", padx=(6, 0))
-        ttk.Button(buttons, text=t("coll_close"), command=win.destroy).pack(side="right")
-        win._sia = {"preview": preview, "show": show, "state": state, "rules": v_rules,  # type: ignore[attr-defined]
-                    "tree": tree, "write": write, "remove": remove_all, "status": status}
-        preview()
 
     # -- Wishlist and deal alarm (E) -------------------------------------------
     def _wishlist_steam_id(self) -> str:
@@ -13247,8 +13311,10 @@ class App(StoreSearchTabMixin):
         s.watch_for_new_games = bool(self.vars["watch_for_new_games"].get())
         s.pause_when_playing = bool(self.vars["pause_when_playing"].get())
         s.pause_ignore = play_detect.parse_ignore_list(self.vars["pause_ignore"].get())
+        self._other_device_apply()
         s.steam_library = self._steam_library_mode()
         self._editor_apply()
+        self._pace_apply()
         try:
             s.auto_refresh_minutes = max(0, min(int(str(self.vars["auto_refresh_minutes"].get()).strip()), 1440))
         except (KeyError, ValueError):

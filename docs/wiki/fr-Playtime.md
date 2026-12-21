@@ -37,6 +37,7 @@ La file contient toute votre bibliothèque – jeux achetés, licences gratuites
 - **Actualisation automatique** (toutes les 3 minutes par défaut) : la bibliothèque est rechargée, les jeux récupérés rejoignent la file.
 - **Veille :** quand tout est fini, le programme attend de nouveaux jeux au lieu de s'arrêter (`watch_for_new_games`).
 - **Pause quand vous jouez** (3.1.6) : si vous lancez vous-même un vrai jeu, l'idle se met en pause puis reprend.
+- **Jeu sur un autre appareil** (3.9.5): L'idle se met en pause quand un jeu tourne sur votre Steam Deck, portable ou second PC et reprend deux minutes après sa fermeture. Les jeux idlés par ce programme ne comptent jamais, même si Steam les affiche aussi « en jeu ».
 - **Clic droit** sur un jeu : lancer seulement celui-ci, ignorer, ouvrir la page du magasin, copier l'AppID, définir un prix.
 
 ## Protection

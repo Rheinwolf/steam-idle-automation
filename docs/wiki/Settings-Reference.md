@@ -47,6 +47,9 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `price_source` / `price_goal` / `price_max_hours` / `price_country` / `itad_key` | `regular` / 0.00 / 0 / `DE` / empty | price-per-hour target |
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | on / 14 / 2.0 | refund protection |
 | `pause_when_playing` / `pause_ignore` | on / empty | pause while you play |
+| `other_device_enabled` / `other_device_action` / `other_device_modes` | on / `pause` (`notify`) / `playtime, achievements, cards` | Playing on another device |
+| `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | Seconds between two checks / Minutes to wait after the game ends / Continue after this many minutes without an answer (0 = keep waiting) |
+| `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | on / on / off / empty | Ask my signed-in Steam devices (Steam login) / Ask the Steam profile (Web API key) / Also count non-Steam games (device list only) / Devices that do not count |
 
 ## Achievements
 | Key | Default | Meaning |
@@ -55,6 +58,19 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `achievements_max` | 0 | max per game, 0 = all |
 | `achievements_delay_seconds` / `achievements_delay_max_seconds` | 0 / 0 | pause between achievements |
 | `achievements_natural` | off | common ones first |
+| `ach_pace_mode` | `manual` | Order and pauses: `manual` = Manual (own pause in seconds) / `global` = From the worldwide unlock rates / `friend` = Like a friend's public profile |
+| `ach_pace_basis` | `game` | Time is set as `game` = hours per game / `achievement` = average minutes per achievement |
+| `ach_pace_hours` | 10 | Hours for all achievements of a game |
+| `ach_pace_minutes` | 15 | Minutes per achievement (average) |
+| `ach_pace_even_share` | 25 | Share of the time spread evenly (%) |
+| `ach_pace_jitter` | 30 | Random variation of every pause (± %) |
+| `ach_pace_min_gap_seconds` | 20 | Shortest pause (seconds) |
+| `ach_pace_max_gap_minutes` | 180 | Longest pause (minutes, 0 = no limit) |
+| `ach_pace_first_delay_minutes` | 5 | Wait before the first achievement (minutes) |
+| `ach_pace_friend` | – | Friend (SteamID64, profile link or custom name) |
+| `ach_pace_friend_speed` | 1 | Speed (2 = twice as fast as the friend) |
+| `ach_pace_missing` | `global` | Achievements the friend does not have: `global` = unlock afterwards by worldwide rate / `skip` = leave them locked |
+| `ach_pace_fallback` | `global` | When the profile shows nothing for a game: `global` = use the worldwide unlock rates / `skip` = leave the game alone |
 | `ach_count_library` | on | count every achievement of the library |
 | `ach_count_steam` | on | count like the Steam profile (3.5.2) |
 | `catalog_cache` | off | cache answers for every app on Steam, not only your library (3.6.2) |
@@ -85,6 +101,8 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `save_editor_backup` / `_backup_keep` / `_full_backup`, `_confirm`, `_keep_types`, `_check_changed`, `_decompress`, `_hex_fallback`, `_max_mb`, `_sqlite_rows`, `_case` / `_regex` / `_keys` / `_values` / `_whole`, `_hex_width`, `_endian`, `_json_indent`, `_encoding`, `_registry`, `_list_all`, `_format_map` | true / 20 / false, true, true, true, true, true, 64, 5000, false/false/true/true/false, 16, little, auto, auto, true, false, "" | savegame editor (3.8.4) |
 | `savetab_show`, `_autoscan`, `_extra`, `_backups`, `_sort`, `_double` | all, true, true, true, name, edit | 💾 Savegames (3.9.0) |
 | `collections_rules` / `collections_prefix` | `tag`, `playtime` / `SIA · ` | tidy collections |
+| `collections_auto_rules` | [] | own auto rules for collections (3.9.6) |
+| `collections_min_size` | 2 | smallest collection of the built-in rules (3.9.6) |
 | `cleanup_steam_leftovers` | on | Steam leftovers |
 
 ## Phone remote
