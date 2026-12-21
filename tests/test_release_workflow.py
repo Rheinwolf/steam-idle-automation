@@ -6,10 +6,75 @@ building, the jobs then build the newer code under the older version number,
 or skip a version entirely (this happened to v3.4.3).
 """
 import re
+import shutil
+import subprocess
+import sys
+import tempfile
 import unittest
 from pathlib import Path
 
 WORKFLOW = Path(__file__).resolve().parent.parent / ".github" / "workflows" / "release.yml"
+PORTABLES = {"pack-portables-windows", "pack-portables-linux"}
+sys.path.insert(0, str(WORKFLOW.parents[2] / "packaging"))
+sys.path.insert(0, str(WORKFLOW.parents[2] / "src"))
+import release_notes  # noqa: E402
+from steam_idle import updater  # noqa: E402
+
+
+class ReleaseNotesTest(unittest.TestCase):
+    """v3.9.4: a grid with Setup and Portable per platform, no filler lines."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root = Path(self.tmp.name)
+        self.write("CHANGELOG.md", "### Added – X\n- **New:** thing")
+        self.write("CHANGELOG-Python.md", "No individual changes – see the [shared change log](CHANGELOG.md).\n- **Tests:** +3")
+        self.write("CHANGELOG-Flutter.md", "### Fixed – Y\n- **Own:** see [log](CHANGELOG.md)\n- **Tests:** +1")
+        (self.root / "CHANGELOG-Mobile.md").write_text("# C\n\n## [1.0.0]\n\nold\n", encoding="utf-8")
+
+    def write(self, name, text):
+        (self.root / name).write_text(f"# C\n\n## [1.2.3] – x\n\n{text}\n\n## [1.2.2] – x\n\nolder\n", encoding="utf-8")
+
+    def test_sections_without_own_changes_are_left_out(self):
+        text = release_notes.build("1.2.3", "o/r", self.root)
+        self.assertNotIn("No individual changes", text)
+        self.assertNotIn("Single files", text)
+        self.assertNotIn("Tests:", text)
+        self.assertNotIn("older", text)
+        self.assertNotIn("## 🐍", text)
+        self.assertNotIn("## 📱", text)
+        self.assertIn("## 🎯 Flutter/Dart\n\n#### Fixed – Y", text)
+        self.assertIn("](https://github.com/o/r/blob/main/CHANGELOG.md)", text)
+
+    def test_the_update_window_understands_the_notes(self):
+        text = release_notes.build("1.2.3", "o/r", self.root)
+        self.assertIn("**New:** thing", updater.release_notes(text))
+        self.assertNotIn("Downloads", updater.release_notes(text))
+        self.assertIn("**Own:**", updater.release_notes(text, "flutter"))
+
+    def test_every_link_is_a_file_that_stays_on_the_page(self):
+        text = release_notes.build("1.2.3", "o/r", self.root)
+        text = release_notes.add_links(text, "1.2.3", "o/r", {f"SteamIdleAutomation-v1.2.3-{n}" for n in release_notes.LATER})
+        files = re.findall(r"/v1\.2\.3/([^)]+)\)", text)
+        self.assertEqual(len(files), 11)
+        script = (WORKFLOW.parents[2] / "packaging" / "pack_all_files.sh").read_text(encoding="utf-8")
+        keep = script[script.index("keep() {"):script.index("\n}\n") + 3]
+        gone = ["Python-Tkinter-Portable.exe", "Flutter-Dart-Portable.zip", "Flutter-Dart-windows-arm64-Portable.zip",
+                "Python-Tkinter-macos-arm64-Portable.zip"]
+        for name, stays in [(f, True) for f in files] + [(f"SteamIdleAutomation-v1.2.3-{g}", False) for g in gone]:
+            if shutil.which("bash") and sys.platform != "win32":
+                code = subprocess.run(["bash", "-c", keep + 'v=1.2.3; keep "$1"', "_", name]).returncode
+                self.assertEqual(code == 0, stays, name)
+
+    def test_portable_names_match_the_packing_script(self):
+        script = (WORKFLOW.parents[2] / "packaging" / "pack_portables.sh").read_text(encoding="utf-8")
+        self.assertIn('"$out/$p-$1-Portable.zip"', script)
+        for _, _, portable in release_notes.DOWNLOADS:
+            for _, name in portable:
+                system, _, arch = name.removesuffix("-Portable.zip").partition("-")
+                self.assertIn(f'pack "{system}-$a"' if arch else f"pack {system}", script)
+                self.assertIn(arch, script)
 
 
 class ReleaseWorkflowTest(unittest.TestCase):
@@ -39,9 +104,9 @@ class ReleaseWorkflowTest(unittest.TestCase):
         # the job key `environment:` would add a second, unnamed deployment on "main"
         self.assertNotIn("environment:", job)
         builds = set(re.findall(r"\n  (build-[\w-]+):\n", self.text))
-        self.assertGreaterEqual(len(builds), 7)
+        self.assertGreaterEqual(len(builds), 6)
         needs = re.search(r"needs: \[([^\]]*)\]", job).group(1)
-        self.assertEqual(set(n.strip() for n in needs.split(",")), builds | {"release", "pack-all-files"})
+        self.assertEqual(set(n.strip() for n in needs.split(",")), builds | {"release", "pack-all-files"} | PORTABLES)
 
     def test_all_files_zip_waits_for_every_build(self):
         """v3.6.7: the single files are packed into ONE All-Files ZIP only when
@@ -52,7 +117,7 @@ class ReleaseWorkflowTest(unittest.TestCase):
         job = m.group(1)
         builds = set(re.findall(r"\n  (build-[\w-]+):\n", self.text))
         needs = re.search(r"needs: \[([^\]]*)\]", job).group(1)
-        self.assertEqual(set(n.strip() for n in needs.split(",")), builds | {"release"})
+        self.assertEqual(set(n.strip() for n in needs.split(",")), builds | {"release"} | PORTABLES)
         # v3.6.9: the packing lives in packaging/pack_all_files.sh (also used by
         # repack-release.yml); gh needs GH_REPO because there is no git remote of
         # its own (v3.6.8's upload failed with "not a git repository").
