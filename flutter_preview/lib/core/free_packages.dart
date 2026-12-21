@@ -7,6 +7,7 @@ import '../models.dart';
 import 'claim_window.dart';
 import 'config_store.dart';
 import 'debug_log.dart';
+import 'free_filter.dart';
 import 'purchase_result.dart';
 import 'cache_store.dart';
 import 'safe_store.dart';
@@ -43,6 +44,7 @@ class FreeScanOptions {
     this.includeSoftware = true,
     this.includeSoundtracks = false,
     this.includeMods = false,
+    this.includePlaytests = false,
     this.onlyAchievements = true,
     this.onlyTradingCards = false,
     this.skipOwned = true,
@@ -57,6 +59,8 @@ class FreeScanOptions {
   final bool includeSoftware;
   final bool includeSoundtracks;
   final bool includeMods;
+  /// v3.9.4: a kind of its own; never part of "all types", because joining is no licence claim.
+  final bool includePlaytests;
   final bool onlyAchievements;
   final bool onlyTradingCards;
   final bool skipOwned;
@@ -81,6 +85,7 @@ class FreeScanOptions {
     if (includeSoftware) cats.add(994);
     if (includeSoundtracks) cats.add(990);
     if (includeMods) cats.add(997);
+    if (includePlaytests) cats.add(989);
     return cats;
   }
 
@@ -108,7 +113,9 @@ class FreeScanOptions {
     } else if (s == 'Reviews_DESC') {
       params['sort_by'] = 'Reviews_DESC';
     }
-    if (!allTypesSelected) {
+    // Playtests hang on their base game, and most of those cost money: 4,180 instead of 479.
+    if (includePlaytests) params.remove('maxprice');
+    if (includePlaytests || !allTypesSelected) {
       final cats = selectedCategory1();
       if (cats.isNotEmpty) {
         params['category1'] = cats.join(',');
@@ -124,7 +131,7 @@ class FreeScanOptions {
   /// v3.7.7: every kind, the ones this filter shows first. The Free Packages cache scans
   /// each kind on its own (so every item knows its kind) and the filter only picks what is
   /// shown – switching demos on shows them at once, no new Store scan.
-  static const kinds = ['games', 'dlc', 'software', 'mods', 'soundtracks', 'demos'];
+  static const kinds = ['games', 'dlc', 'software', 'mods', 'soundtracks', 'demos', 'playtests'];
 
   bool includesKind(String kind) => switch (kind) {
         'games' => includeGames,
@@ -132,6 +139,7 @@ class FreeScanOptions {
         'software' => includeSoftware,
         'mods' => includeMods,
         'soundtracks' => includeSoundtracks,
+        'playtests' => includePlaytests,
         _ => includeDemos,
       };
 
@@ -148,6 +156,7 @@ class FreeScanOptions {
         includeSoftware: kind == 'software',
         includeSoundtracks: kind == 'soundtracks',
         includeMods: kind == 'mods',
+        includePlaytests: kind == 'playtests',
         onlyAchievements: onlyAchievements,
         onlyTradingCards: onlyTradingCards,
         skipOwned: skipOwned,
@@ -156,8 +165,12 @@ class FreeScanOptions {
         storeSortBy: storeSortBy,
       );
 
+  /// This scan lists playtests: the store rows name their base games.
+  bool get playtestsOnly => includePlaytests && selectedCategory1().length == 1;
+
   /// Infers a default `itemType` for items returned by a single-type Store scan.
   String inferredScanItemType(String name) {
+    if (playtestsOnly) return 'playtest';
     final lower = name.toLowerCase();
     if (lower.contains(' demo')) return 'demo';
     if (lower.contains(' soundtrack') || lower.contains(' ost')) return 'soundtrack';
@@ -258,13 +271,14 @@ class FreePackagesService {
         options.includeDlc ||
         options.includeSoftware ||
         options.includeSoundtracks ||
-        options.includeMods;
+        options.includeMods ||
+        options.includePlaytests;
 
     final filtered = <PreviewFreePackage>[];
     for (final p in catalog) {
       if (q.isNotEmpty &&
           !p.name.toLowerCase().contains(q) &&
-          !p.appid.toString().contains(q) &&
+          !p.filterAppid.toString().contains(q) &&
           !p.subid.toString().contains(q)) {
         continue;
       }
@@ -282,6 +296,9 @@ class FreePackagesService {
         continue;
       }
 
+      // Playtests are never part of "all types": only their own switch shows them.
+      if (p.isPlaytest && !options.includePlaytests) continue;
+
       // Type filters (apply when at least one type toggle is active)
       if (anyTypeEnabled && !options.allTypesSelected) {
         final t = p.normalizedType;
@@ -291,13 +308,15 @@ class FreePackagesService {
           'software' => options.includeSoftware,
           'soundtrack' => options.includeSoundtracks,
           'mod' => options.includeMods,
+          'playtest' => options.includePlaytests,
           _ => options.includeGames,
         };
         if (!allowed) continue;
       }
 
-      if (options.onlyAchievements && p.achievements <= 0) continue;
-      if (options.onlyTradingCards && !p.hasTradingCards) continue;
+      // (the store search already applied both to a playtest's base game)
+      if (options.onlyAchievements && p.achievements <= 0 && !p.isPlaytest) continue;
+      if (options.onlyTradingCards && !p.hasTradingCards && !p.isPlaytest) continue;
 
       filtered.add(p);
     }
@@ -318,7 +337,7 @@ class FreePackagesService {
     };
     int byName(PreviewFreePackage a, PreviewFreePackage b) {
       final c = nameKeys[a]!.compareTo(nameKeys[b]!);
-      return c != 0 ? c : a.appid.compareTo(b.appid);
+      return c != 0 ? c : a.filterAppid.compareTo(b.filterAppid);
     }
 
     // Unknown achievement counts (-1, still loading) always sort below known ones.
@@ -342,15 +361,15 @@ class FreePackagesService {
           return byName(b, a);
         case 'appid_desc':
         case 'Released_DESC':
-          return b.appid.compareTo(a.appid);
+          return b.filterAppid.compareTo(a.filterAppid);
         case 'appid_asc':
-          return a.appid.compareTo(b.appid);
+          return a.filterAppid.compareTo(b.filterAppid);
         case 'status':
           final sr = stateRank(a.state).compareTo(stateRank(b.state));
           return sr != 0 ? sr : achDesc(a, b);
         case 'random':
-          final r = hashId(a.appid != 0 ? a.appid : a.subid)
-              .compareTo(hashId(b.appid != 0 ? b.appid : b.subid));
+          final r = hashId(a.filterAppid != 0 ? a.filterAppid : a.subid)
+              .compareTo(hashId(b.filterAppid != 0 ? b.filterAppid : b.subid));
           return r != 0 ? r : a.subid.compareTo(b.subid);
         default: // 'achievements_desc', '', 'Reviews_DESC'
           return achDesc(a, b);
@@ -369,6 +388,7 @@ class FreePackagesService {
     final claimedAppIds = <int>{};
     final claimedSubIds = <int>{};
     final skippedReasons = <String, String>{};
+    final playtests = <int, String>{};
 
     if (await claimedFile.exists()) {
       try {
@@ -381,6 +401,13 @@ class FreePackagesService {
           for (final s in (raw['subids'] as List? ?? const [])) {
             final id = int.tryParse(s.toString());
             if (id != null) claimedSubIds.add(id);
+          }
+          final pt = raw['playtests'];
+          if (pt is Map) {
+            for (final e in pt.entries) {
+              final id = int.tryParse('${e.key}');
+              if (id != null && e.value is Map) playtests[id] = '${(e.value as Map)['state']}';
+            }
           }
           final sk = raw['skipped'];
           if (sk is Map) {
@@ -428,15 +455,17 @@ class FreePackagesService {
           if (v is! Map) continue;
           final appid = int.tryParse((v['appid'] ?? '').toString()) ?? 0;
           final subid = int.tryParse((v['subid'] ?? '').toString()) ?? 0;
-          if (appid <= 0 && subid <= 0) continue;
+          final playtestOf = int.tryParse('${v['playtest_of'] ?? ''}') ?? 0;
+          if (appid <= 0 && subid <= 0 && playtestOf <= 0) continue;
 
-          final rawName = (v['name'] ?? 'App $appid').toString();
+          final shownId = appid > 0 ? appid : playtestOf;
+          final rawName = (v['name'] ?? 'App $shownId').toString();
           final name = cleanHtmlName(rawName);
           if (name.isNotEmpty && name != rawName) {
             v['name'] = name;
             repairedCacheNames = true;
           }
-          final finalName = name.isNotEmpty ? name : 'App $appid';
+          final finalName = name.isNotEmpty ? name : 'App $shownId';
 
           // Distinguish known count (>= 0) from unchecked (-1)
           var ach = -1;
@@ -456,7 +485,7 @@ class FreePackagesService {
               : (isDemo ? 'demo' : 'game');
           final hasCards = v['has_trading_cards'] == true || v['trading_cards'] == true;
 
-          final key = appid > 0 ? 'app:$appid' : 'sub:$subid';
+          final key = appid > 0 ? 'app:$appid' : (playtestOf > 0 ? 'pt:$playtestOf' : 'sub:$subid');
           var state = FreePkgState.waiting;
           var detail = ach > 0
               ? '$ach Achievements • Steam Store'
@@ -465,6 +494,9 @@ class FreePackagesService {
           if (skippedReasons.containsKey(key)) {
             state = FreePkgState.skipped;
             detail = skippedReasons[key]!;
+          } else if (playtestOf > 0 && playtests.containsKey(playtestOf)) {
+            state = FreePkgState.claimed;
+            detail = playtests[playtestOf] == 'granted' ? playtestGrantedText : playtestRequestedText;
           } else if ((appid > 0 && (ownedAppIds.contains(appid) || claimedAppIds.contains(appid))) ||
               (subid > 0 && claimedSubIds.contains(subid))) {
             state = FreePkgState.claimed;
@@ -479,6 +511,7 @@ class FreePackagesService {
             isDemo: isDemo,
             itemType: itemType,
             hasTradingCards: hasCards,
+            playtestOf: appid > 0 ? 0 : playtestOf,
             state: state,
             detail: detail,
           ));
@@ -693,6 +726,142 @@ class FreePackagesService {
     }
   }
 
+  // -- playtests (v3.9.4) --------------------------------------------------------
+  static const String playtestGrantedText = 'Playtest beigetreten – er liegt in deiner Bibliothek';
+  static const String playtestRequestedText = 'Zugang angefragt – der Entwickler lässt Spieler rein';
+  static const String playtestDoneText = 'Auf der Store-Seite schon beigetreten oder angefragt';
+  static const String playtestClosedText = 'Gerade kein offener Playtest – in einer Woche wird wieder nachgesehen';
+  static const String playtestRequestOnlyText =
+      'Geschlossener Playtest – nur eine Anfrage möglich; im Feinfilter „Zugang anfragen“ einschalten, um sie zu senden';
+
+  /// Joins the playtest of [baseAppid] the way the button on its store page does.
+  /// The second value is 'granted', 'requested' or ''.
+  static Future<(ClaimOutcome, String)> joinPlaytest(
+    int baseAppid, {
+    required String sessionId,
+    required String steamLoginSecure,
+    bool requestAccess = false,
+    Uri? storeBase, // tests
+  }) async {
+    if (sessionId.trim().isEmpty || steamLoginSecure.trim().isEmpty) {
+      return (const ClaimOutcome('auth_error', 'Keine Steam-Web-Session konfiguriert'), '');
+    }
+    final base = storeBase ?? Uri.parse('https://store.steampowered.com');
+    final pageUri = base.replace(path: '/app/$baseAppid/');
+    final cookies = 'sessionid=${sessionId.trim()}; steamLoginSecure=${steamLoginSecure.trim()}; '
+        'birthtime=631152001; lastagecheckage=1-0-1990; wants_mature_content=1';
+    final client = HttpClient()..connectionTimeout = const Duration(seconds: 10);
+    ClaimOutcome? badStatus(int code) => switch (code) {
+          429 => const ClaimOutcome('rate_limited', 'HTTP 429 (Store-Rate-Limit)'),
+          401 => const ClaimOutcome('auth_error', 'Steam-Web-Session abgelaufen'),
+          >= 400 => ClaimOutcome('error', 'HTTP $code beim Playtest'),
+          _ => null,
+        };
+    try {
+      final get = await client.getUrl(pageUri);
+      get.headers.set(HttpHeaders.cookieHeader, cookies);
+      get.headers.set(HttpHeaders.userAgentHeader, 'Mozilla/5.0');
+      final page = await get.close().timeout(const Duration(seconds: 20));
+      final html = await page.transform(const Utf8Decoder(allowMalformed: true)).join();
+      final bad = badStatus(page.statusCode);
+      if (bad != null) return (bad, '');
+      if (!html.contains('account_pulldown') && html.toLowerCase().contains('login_btn_signin')) {
+        return (const ClaimOutcome('auth_error', 'Steam-Web-Session abgelaufen'), '');
+      }
+      switch (playtestOffer(html)) {
+        case PlaytestOffer.done:
+          return (const ClaimOutcome('owned', playtestDoneText), 'requested');
+        case PlaytestOffer.none:
+          return (const ClaimOutcome('skipped', playtestClosedText), '');
+        case PlaytestOffer.request when !requestAccess:
+          return (const ClaimOutcome('skipped', playtestRequestOnlyText), '');
+        case PlaytestOffer.request || PlaytestOffer.open:
+          break;
+      }
+      final post = await client.postUrl(base.replace(path: '/ajaxrequestplaytestaccess/$baseAppid'));
+      post.followRedirects = false;
+      post.headers.set(HttpHeaders.cookieHeader, cookies);
+      post.headers.set(HttpHeaders.contentTypeHeader, 'application/x-www-form-urlencoded; charset=UTF-8');
+      post.headers.set(HttpHeaders.userAgentHeader, 'Mozilla/5.0');
+      post.headers.set(HttpHeaders.refererHeader, '$pageUri');
+      post.headers.set('Origin', 'https://store.steampowered.com');
+      post.headers.set('X-Requested-With', 'XMLHttpRequest');
+      post.write('sessionid=${Uri.encodeQueryComponent(sessionId.trim())}');
+      final resp = await post.close().timeout(const Duration(seconds: 20));
+      final body = await resp.transform(const Utf8Decoder(allowMalformed: true)).join();
+      if ((resp.headers.value(HttpHeaders.locationHeader) ?? '').toLowerCase().contains('/login')) {
+        return (const ClaimOutcome('auth_error', 'Steam-Web-Session abgelaufen'), '');
+      }
+      final refused = badStatus(resp.statusCode);
+      if (refused != null) return (refused, '');
+      final Object? answer;
+      try {
+        answer = jsonDecode(body);
+      } on FormatException {
+        return (const ClaimOutcome('error', 'Steams Antwort zum Playtest war unlesbar'), '');
+      }
+      final success = answer is Map ? (answer['success'] ?? 1) : 0;
+      if (success != 1 && success != true) {
+        return (const ClaimOutcome('error', 'Steam hat die Playtest-Anfrage nicht angenommen'), '');
+      }
+      final granted = (answer as Map)['granted'];
+      return granted == true || granted == 1
+          ? (const ClaimOutcome('ok', playtestGrantedText), 'granted')
+          : (const ClaimOutcome('ok', playtestRequestedText), 'requested');
+    } catch (e) {
+      return (ClaimOutcome(isNetworkError(e) ? 'offline' : 'error', 'Netzwerkfehler: $e'), '');
+    } finally {
+      client.close(force: true);
+    }
+  }
+
+  /// Remembers a joined / requested playtest. It is no licence and never counts as an activation.
+  static Future<void> recordPlaytest(String dataDir, PreviewFreePackage pkg, String state) async {
+    if (dataDir.isEmpty || !pkg.isPlaytest) return;
+    final file = File('$dataDir${Platform.pathSeparator}claimed_free.json');
+    try {
+      final map = <String, dynamic>{'appids': <int>[], 'subids': <int>[], 'skipped': <String, dynamic>{}};
+      if (await file.exists()) {
+        final raw = jsonDecode(await file.readAsString());
+        if (raw is Map<String, dynamic>) map.addAll(raw);
+      }
+      final pt = map['playtests'] is Map ? Map<String, dynamic>.from(map['playtests'] as Map) : <String, dynamic>{};
+      pt['${pkg.playtestOf}'] = {'state': state, 'time': DateTime.now().millisecondsSinceEpoch / 1000};
+      map['playtests'] = pt;
+      if (map['skipped'] is Map) (map['skipped'] as Map).remove(pkg.key);
+      await SafeStore.atomicWriteJson(file.path, map);
+    } catch (e) {
+      DebugLogger.instance.warn('free', 'claimed_free.json (playtest) not saved: ${e.runtimeType}');
+    }
+  }
+
+  /// Skipped playtests worth another look: closed ones after a week, "only a request is possible"
+  /// at once when requests are allowed now. [skipped] is that section of claimed_free.json.
+  static Set<String> revivablePlaytests(Map skipped, {bool requestAccess = false, double? now}) {
+    final stamp = now ?? DateTime.now().millisecondsSinceEpoch / 1000;
+    final out = <String>{};
+    skipped.forEach((k, v) {
+      if (v is! Map || !'$k'.startsWith('pt:') || v['category'] != 'no_free_sub') return;
+      final at = v['timestamp'] ?? v['ts'];
+      final reason = '${v['reason']}'.toLowerCase();
+      final onlyRequest = reason.startsWith('geschlossener playtest') || reason.startsWith('closed playtest');
+      if (stamp - (at is num ? at.toDouble() : 0) > 7 * 86400 || (requestAccess && onlyRequest)) out.add('$k');
+    });
+    return out;
+  }
+
+  static Future<Set<String>> loadRevivablePlaytests(String dataDir, {bool requestAccess = false}) async {
+    try {
+      final raw = jsonDecode(await File('$dataDir${Platform.pathSeparator}claimed_free.json').readAsString());
+      if (raw is Map && raw['skipped'] is Map) {
+        return revivablePlaytests(raw['skipped'] as Map, requestAccess: requestAccess);
+      }
+    } catch (_) {
+      // no history yet
+    }
+    return const {};
+  }
+
   /// Stored in German (like the other details) and shown translated with trDyn().
   static String loginRedirectLimitDetail() => (
       'Steam leitet das Hinzufügen zur Login-Seite um, obwohl du eingeloggt bist – Steam nimmt gerade keine weiteren Aktivierungen an (Aktivierungslimit)');
@@ -844,7 +1013,7 @@ class FreePackagesService {
           map.addAll(raw);
         }
       }
-      final key = pkg.appid > 0 ? 'app:${pkg.appid}' : 'sub:${pkg.subid}';
+      final key = pkg.key;
       if (claimed) {
         final appids = (map['appids'] as List? ?? []).map((e) => int.tryParse(e.toString())).whereType<int>().toSet();
         final subids = (map['subids'] as List? ?? []).map((e) => int.tryParse(e.toString())).whereType<int>().toSet();
@@ -869,6 +1038,7 @@ class FreePackagesService {
           'subid': pkg.subid > 0 ? pkg.subid : null,
           'reason': reason,
           'category': category,
+          'timestamp': DateTime.now().millisecondsSinceEpoch ~/ 1000, // read by the Python app
           'ts': DateTime.now().millisecondsSinceEpoch ~/ 1000,
         };
         map['skipped'] = skipped;
@@ -887,7 +1057,7 @@ class FreePackagesService {
     try {
       final raw = jsonDecode(await file.readAsString());
       if (raw is! Map<String, dynamic>) return;
-      final key = pkg.appid > 0 ? 'app:${pkg.appid}' : 'sub:${pkg.subid}';
+      final key = pkg.key;
       if (raw['skipped'] is Map) {
         (raw['skipped'] as Map).remove(key);
         await SafeStore.atomicWriteJson(file.path, raw);
@@ -970,6 +1140,9 @@ class FreePackagesService {
       if (res.group == kGroupUnavailable) return 'rejected';
     }
     final d = detail.toLowerCase();
+    if (d.contains('playtest') && (d.contains('geschlossen') || d.contains('closed') || d.contains('offen') || d.contains('open'))) {
+      return 'no_free_sub';
+    }
     if (d.contains('kostet geld') || d.contains('costs money')) return 'paid';
     if (d.contains('http 403')) return 'rejected';
     if (d.contains('manuell') || d.contains('manual')) return 'manual';
@@ -1015,14 +1188,15 @@ class FreePackagesService {
   }) {
     final pool = <PreviewFreePackage>[];
     for (final p in catalog) {
-      if (p.state != FreePkgState.waiting) continue;
-      final key = p.appid > 0 ? 'app:${p.appid}' : 'sub:${p.subid}';
+      // a playtest says nothing about the activation limit
+      if (p.state != FreePkgState.waiting || p.isPlaytest) continue;
+      final key = p.key;
       if (excludeKeys.contains(key)) continue;
       pool.add(p);
     }
     if (pool.isEmpty) return null;
     final fresh = pool.where((p) {
-      final key = p.appid > 0 ? 'app:${p.appid}' : 'sub:${p.subid}';
+      final key = p.key;
       return (failCounts[key] ?? 0) == 0;
     }).toList();
     final src = fresh.isNotEmpty ? fresh : pool;
@@ -1042,7 +1216,7 @@ class FreePackagesService {
     required Map<String, int> failCounts,
     int maxItemRejections = 3,
   }) {
-    final origKey = original.appid > 0 ? 'app:${original.appid}' : 'sub:${original.subid}';
+    final origKey = original.key;
 
     // If random probe succeeded (or was owned), we are NOT rate-limited -> original is broken/geo-locked!
     if (probeOutcome != null && (probeOutcome.status == 'ok' || probeOutcome.status == 'owned')) {
@@ -1415,9 +1589,10 @@ class FreePackagesService {
           final name = cleaned.isNotEmpty ? cleaned : 'App $firstId';
           final inferredType = opts.inferredScanItemType(name);
           batch.add(PreviewFreePackage(
-            appid: firstId,
-            subid: subid,
-            name: name,
+            appid: opts.playtestsOnly ? 0 : firstId,
+            subid: opts.playtestsOnly ? 0 : subid,
+            playtestOf: opts.playtestsOnly ? firstId : 0,
+            name: opts.playtestsOnly ? playtestName(name) : name,
             achievements: -1,
             isDemo: inferredType == 'demo',
             itemType: inferredType,
@@ -1491,16 +1666,17 @@ class FreePackagesService {
           ? Map<String, dynamic>.from(root['achievements'] as Map)
           : <String, dynamic>{};
       for (final p in batch) {
-        final k = 'app:${p.appid}';
+        final k = p.key;
         items.putIfAbsent(k, () => {
-              'appid': p.appid,
+              'appid': p.appid > 0 ? p.appid : null,
+              if (p.isPlaytest) 'playtest_of': p.playtestOf,
               'subid': p.subid > 0 ? p.subid : null,
               'name': cleanHtmlName(p.name),
               'achievements': p.achievements >= 0 ? p.achievements : null,
               'item_type': p.normalizedType,
               'has_trading_cards': p.hasTradingCards,
             });
-        if (p.achievements >= 0) {
+        if (p.achievements >= 0 && p.appid > 0) {
           achMap['${p.appid}'] = p.achievements;
         }
       }

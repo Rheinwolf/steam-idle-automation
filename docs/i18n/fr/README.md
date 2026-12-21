@@ -266,6 +266,7 @@ steam-idle serve playtime
 | 3.9.1 | Correctif : la molette faisait aussi défiler la fenêtre derrière une boîte de dialogue | ✅ |
 | 3.9.2 | Onglet Recherche dans le Store : tout le catalogue Steam, filtres, préréglages, masquer les jeux possédés | ✅ |
 | 3.9.3 | La fenêtre de mise à jour montre les changements communs ; mise à jour en un clic pour les installations tous utilisateurs | ✅ |
+| 3.9.4 | Free Packages : filtre fin par évaluation, tags et langue, playtests, pause pendant que vous jouez | ✅ |
 | 3.9.5 | L'idle se met en pause quand vous jouez sur un autre appareil (p. ex. Steam Deck) | ✅ |
 | 3.9.6 | Les collections se remplissent selon des règles (démos, 100 %, genre, tags, évaluation …), avec aperçu et sauvegarde | ✅ |
 | 3.9.7 | Rythme de déblocage comme une vraie partie : ordre et pauses d'après les taux mondiaux ou le profil public d'un ami | ✅ |

@@ -30,6 +30,14 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - **İki kaynak:** oturum açık Steam cihazlarınız (Steam girişi; cihazın adını verir ve Deck'te tam da burada idle edilen oyun çalışsa bile işler) ve Steam profiliniz (Web API anahtarı, herkese açık profil). Yanıt gelmemesi asla "oynamıyor" sayılmaz.
 - **Ayarlanabilir:** *Ayarlar → Başka bir cihazda oynama* altında duraklatma veya yalnızca günlüğe yazma, işlev başına (oynama süresi, başarımlar, kartlar), kontrol aralığı, bekleme süresi, Steam yanıt vermezse ne olacağı, Steam dışı oyunlar, sayılmayacak cihazlar. *Şimdi denetle* Steam'in ne bildirdiğini gösterir. Tüm seçenekler `config.json` içinde (`other_device_*`).
 
+## [3.9.4] – 2026-12-21
+
+### Eklendi – Free Packages için ince filtre
+- **Puana, etiketlere ve dile göre filtreleme:** Free Packages en düşük puana (olumlu inceleme oranı, en az inceleme sayısı), istenen ve istenmeyen etiketlere ve dillere göre daraltılabilir, istenirse yalnızca tam seslendirmeli olanlar. Kendi incelemesi olmayan DLC ve demolarda ana oyunun puanı geçerlidir. Hiçbir şey atılmaz: filtreyi gevşetin, oyunlar hemen geri gelir.
+- **Playtestler ayrı bir tür:** varsayılan olarak kapalı. Program açık playtestlere doğrudan katılır, kapalı olanlara yalnızca izin verirseniz erişim ister. Steam'in etkinleştirme sınırına sayılmazlar.
+- **Siz oynarken alma duraklar:** programın başlatmadığı bir oyun çalışıyorsa alma bekler ve oyunu kapattığınızda sürer, istenirse birkaç ek dakika sonra. Varsayılan olarak açık.
+- **Güncellemeden sonra:** katalog tüm oyunların dillerini Steam'e bir kez sorar (arka planda yaklaşık 25 dakika). Tüm seçenekler `config.json` içindedir (`free_*`).
+
 ## [3.9.3] – 2026-12-21
 
 ### Düzeltildi – Güncelleme penceresi ve tek tıkla güncelleme

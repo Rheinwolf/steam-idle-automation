@@ -28,6 +28,11 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 - **Testler:** +28 (`tests/test_other_device.py`)
 
+## [3.9.4] – 2026-12-21
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+- **Testler:** +26 (`tests/test_free_filter.py`, `tests/test_macos_workflows.py`)
+
 ## [3.9.3] – 2026-12-21
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
@@ -39,6 +44,11 @@ Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md
 - **Yalnızca farenin altındaki pencere kayar:** *Ayarlar* sekmesi açıkken ikinci bir pencerede (kayıtlar, başarımlar, listeler, herhangi bir iletişim kutusu) tekerleği çevirmek arkadaki ayarlar sayfasını da kaydırıyordu. Sayfa tüm programın her tekerlek olayını dinliyordu. Artık yalnızca fare sayfanın üzerindeyken kayar; sayfadaki hâlâ kayabilen bir metin kutusu veya liste tekerleği kendine alır, açılır liste veya sayı kutusu değeri değişirken artık sayfayı kaydırmaz.
 - **Tests:** +11 (`tests/test_wheel_scope.py`)
 
+## [3.9.1] – 2026-12-21
+
+### Düzeltildi – Fare tekerleği iki pencereyi birden kaydırıyordu
+- **Yalnızca farenin altındaki pencere kayar:** *Ayarlar* sekmesi açıkken ikinci bir pencerede (kayıtlar, başarımlar, listeler, herhangi bir iletişim kutusu) tekerleği çevirmek arkadaki ayarlar sayfasını da kaydırıyordu. Sayfa tüm programın her tekerlek olayını dinliyordu. Artık yalnızca fare sayfanın üzerindeyken kayar; sayfadaki hâlâ kayabilen bir metin kutusu veya liste tekerleği kendine alır, açılır liste veya sayı kutusu değeri değişirken artık sayfayı kaydırmaz.
+- **Tests:** +11 (`tests/test_wheel_scope.py`)
 ## [3.9.0] – 2026-12-21
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.

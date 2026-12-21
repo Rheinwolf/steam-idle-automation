@@ -28,6 +28,11 @@ Sin cambios propios – ver el [registro común](CHANGELOG.md).
 Sin cambios propios – ver el [registro común](CHANGELOG.md).
 - **Pruebas:** +28 (`tests/test_other_device.py`)
 
+## [3.9.4] – 2026-12-21
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+- **Pruebas:** +26 (`tests/test_free_filter.py`, `tests/test_macos_workflows.py`)
+
 ## [3.9.3] – 2026-12-21
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).
@@ -39,6 +44,11 @@ Sin cambios propios – ver el [registro común](CHANGELOG.md).
 - **Solo se desplaza la ventana bajo el ratón:** con la pestaña *Ajustes* abierta, girar la rueda en una segunda ventana (partidas guardadas, logros, listas, cualquier diálogo) también desplazaba la página de ajustes de detrás. La página escuchaba cada evento de rueda de todo el programa. Ahora solo se desplaza cuando el ratón está sobre ella; un cuadro de texto o una lista de la página que aún puede desplazarse se queda con la rueda, y una lista desplegable o un campo numérico ya no mueven la página al cambiar su valor.
 - **Tests:** +11 (`tests/test_wheel_scope.py`)
 
+## [3.9.1] – 2026-12-21
+
+### Corregido – La rueda del ratón desplazaba dos ventanas a la vez
+- **Solo se desplaza la ventana bajo el ratón:** con la pestaña *Ajustes* abierta, girar la rueda en una segunda ventana (partidas guardadas, logros, listas, cualquier diálogo) también desplazaba la página de ajustes de detrás. La página escuchaba cada evento de rueda de todo el programa. Ahora solo se desplaza cuando el ratón está sobre ella; un cuadro de texto o una lista de la página que aún puede desplazarse se queda con la rueda, y una lista desplegable o un campo numérico ya no mueven la página al cambiar su valor.
+- **Tests:** +11 (`tests/test_wheel_scope.py`)
 ## [3.9.0] – 2026-12-21
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).

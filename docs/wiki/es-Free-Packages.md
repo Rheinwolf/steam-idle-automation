@@ -19,6 +19,13 @@ Para reclamar hace falta sesión en la tienda de Steam (cookies `sessionid` + `s
 - **Solo lista de deseados**, omitir ignorados, omitir lo que ya tienes.
 - Pegar una lista de SubIDs de **SteamDB**.
 
+### Filtro fino para Free Packages (3.9.4)
+
+- **Filtrar por valoración, etiquetas e idioma:** Free Packages se puede acotar por valoración mínima (porcentaje de reseñas positivas, número mínimo de reseñas), etiquetas deseadas y no deseadas, e idiomas, si quieres solo con voces completas. En DLC y demos sin reseñas propias cuenta la valoración del juego base. No se descarta nada: relaja el filtro y los títulos vuelven al instante.
+- **Los playtests son un tipo propio:** desactivado por defecto. El programa se une directamente a los playtests abiertos; en los cerrados solo solicita acceso si lo permites. No cuentan para el límite de activaciones de Steam.
+- **El canje se pausa mientras juegas:** si se ejecuta un juego que el programa no ha iniciado, el canje espera y sigue en cuanto lo cierras, si quieres tras unos minutos más. Activado por defecto.
+- **Después de actualizar:** el catálogo pregunta una vez a Steam por los idiomas de todos los títulos (unos 25 minutos en segundo plano). Todas las opciones están en `config.json` (`free_*`).
+
 ## Comprobaciones antes de reclamar (3.0.5)
 
 El programa pregunta a Steam qué tienes, qué está en tu lista de deseados e ignorados, y omite paquetes que Steam rechazaría igualmente (DLC sin juego base, sin página de tienda). Ahorra tiempo y activaciones.

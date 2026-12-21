@@ -239,7 +239,9 @@ class ServeTests(unittest.TestCase):
     def setUpClass(cls):
         cls.build = Path(tempfile.mkdtemp())
         cls.addClassCleanup(shutil.rmtree, cls.build, True)
-        subprocess.run([CC, "-shared", "-fPIC", "-o", str(cls.build / "steamclient.so"),
+        cls.state = cls.build / "state"  # what the fake Steam is doing, read at every call
+        subprocess.run([CC, "-shared", "-fPIC", f'-DFAKE_STEAM_STATE="{cls.state}"',
+                        "-o", str(cls.build / "steamclient.so"),
                         str(ROOT / "tests" / "fake_steam" / "fake_steamclient.c")], check=True)
 
     def setUp(self):
@@ -249,11 +251,10 @@ class ServeTests(unittest.TestCase):
         (self.steam / "linux64").mkdir(parents=True)
         (self.steam / "steamapps").mkdir()
         shutil.copy(self.build / "steamclient.so", self.steam / "linux64")
-        self.state = self.home / "state"
         self.state.write_text("in")
         keep = {k: v for k, v in os.environ.items() if not k.startswith(("XDG_", "Steam", "SIA_"))}
         self.env = {**keep, "HOME": str(self.home), "XDG_CONFIG_HOME": str(self.home / ".config"),
-                    "FAKE_STEAM_STATE": str(self.state), "PYTHONPATH": str(ROOT / "src"), "LANG": "C.UTF-8",
+                    "PYTHONPATH": str(ROOT / "src"), "LANG": "C.UTF-8",
                     "STEAM_IDLE_NO_PLAY_DETECT": "1"}
         self.proc = None
         self.addCleanup(self._kill)

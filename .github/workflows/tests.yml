@@ -1,5 +1,6 @@
 name: Tests
 
+# Linux and Windows, on every push. Everything that needs a Mac: tests-macos.yml.
 on:
   pull_request:
   push:
@@ -20,8 +21,6 @@ jobs:
             os: ubuntu-latest
           - label: linux-arm64
             os: ubuntu-24.04-arm
-          - label: macos-arm64
-            os: macos-latest
           - label: windows-x64
             os: windows-latest
     steps:
@@ -49,20 +48,12 @@ jobs:
           sudo apt-get install -y python3 python3-tk python3-pip gcc
           echo "PYTHON_BIN=$(command -v python3)" >> "$GITHUB_ENV"
 
-      - name: Set up Python + Tkinter (macOS ARM64)
-        if: runner.os == 'macOS'
-        run: |
-          brew install python@3.12 python-tk@3.12
-          echo "PYTHON_BIN=$(brew --prefix python@3.12)/libexec/bin/python3" >> "$GITHUB_ENV"
-
       - name: Install cryptography (phone remote certificates, AES-256-GCM, Argon2id >= 44)
         shell: bash
         run: |
           if [ "$RUNNER_OS" = "Linux" ]; then
             # apt ships 41 (no Argon2id); the transfer package needs >= 44.
             "$PYTHON_BIN" -m pip install --break-system-packages --user "cryptography>=44"
-          elif [ "$RUNNER_OS" = "macOS" ]; then
-            "$PYTHON_BIN" -m pip install --break-system-packages "cryptography>=44"
           else
             python -m pip install "cryptography>=44"
           fi
@@ -444,8 +435,6 @@ jobs:
             os: ubuntu-latest
           - label: linux-arm64 AppImage
             os: ubuntu-24.04-arm
-          - label: macos-arm64 ZIP
-            os: macos-latest
     steps:
       - name: Check out (SHA-256 repository)
         shell: bash
@@ -469,19 +458,12 @@ jobs:
           chmod +x "$RUNNER_TEMP/appimagetool"
           echo "APPIMAGETOOL=$RUNNER_TEMP/appimagetool" >> "$GITHUB_ENV"
 
-      - name: Python + Tkinter + PyInstaller (macOS)
-        if: runner.os == 'macOS'
-        run: |
-          brew install python@3.12 python-tk@3.12
-          "$(brew --prefix python@3.12)/libexec/bin/python3" -m venv .venv
-          .venv/bin/python -m pip install --upgrade pip pyinstaller cryptography
-
       - name: Build + smoke-test the portable files
         run: .venv/bin/python packaging/build.py --portable --smoke-test
 
   flutter-desktop:
-    # v3.6.9: the Flutter edition also for Linux and macOS, plus the combo Setups
-    # there (Linux: one self-extracting .run, macOS: one .dmg with both apps).
+    # v3.6.9: the Flutter edition also for Linux, plus the combo Setup there (one
+    # self-extracting .run). macOS (one .dmg with both apps): tests-macos.yml.
     name: Flutter desktop + Setup (${{ matrix.label }})
     runs-on: ${{ matrix.os }}
     strategy:
@@ -496,9 +478,6 @@ jobs:
             os: ubuntu-24.04-arm
             arch: arm64
             bundle: arm64
-          - label: macos-arm64
-            os: macos-latest
-            arch: arm64
     steps:
       - name: Check out (SHA-256 repository)
         shell: bash
@@ -538,15 +517,9 @@ jobs:
         run: |
           flutter --version
           flutter pub get
-          if [ "$RUNNER_OS" = Linux ]; then
-            flutter build linux --release --build-name 0.0.1
-            (cd worker && dart pub get && dart compile exe bin/steam_worker.dart -o ../build/linux/${{ matrix.bundle }}/release/bundle/steam_worker)
-            file build/linux/${{ matrix.bundle }}/release/bundle/steam_idle_preview build/linux/${{ matrix.bundle }}/release/bundle/steam_worker
-          else
-            flutter build macos --release --build-name 0.0.1
-            (cd worker && dart pub get && dart compile exe bin/steam_worker.dart -o ../build/steam_worker)
-            ls build/macos/Build/Products/Release
-          fi
+          flutter build linux --release --build-name 0.0.1
+          (cd worker && dart pub get && dart compile exe bin/steam_worker.dart -o ../build/linux/${{ matrix.bundle }}/release/bundle/steam_worker)
+          file build/linux/${{ matrix.bundle }}/release/bundle/steam_idle_preview build/linux/${{ matrix.bundle }}/release/bundle/steam_worker
 
       - name: Linux – Flutter package, Setup .run, install twice, start the app
         if: runner.os == 'Linux'
@@ -585,28 +558,6 @@ jobs:
           rc=0; HOME="$H" xvfb-run -a timeout 20 "$H/.local/bin/steam-idle-automation-flutter" || rc=$?
           [ "$rc" = 124 ] || { echo "::error::the installed Flutter app ended early (exit $rc)"; exit 1; }
           echo "OK: Setup installed both programs, updated Flutter, the app runs."
-
-      - name: macOS – Portable ZIP, Setup .dmg, start the app
-        if: runner.os == 'macOS'
-        shell: bash
-        run: |
-          set -euo pipefail
-          app=flutter_preview/build/macos/Build/Products/Release/SteamIdleAutomation-Flutter.app
-          python3 packaging/macos_setup.py flutter-app --version 0.0.1 --app "$app" --worker flutter_preview/build/steam_worker
-          test -x "$app/Contents/MacOS/steam_worker"
-          # stand-in for the Python app (the real one comes from build.py in the release)
-          ditto "$app" fake/SteamIdleAutomation.app
-          python3 packaging/macos_setup.py setup --version 0.0.1 --python-app fake/SteamIdleAutomation.app --flutter-app "$app"
-          ls -l dist
-          hdiutil attach -nobrowse -mountpoint /tmp/siadmg dist/SteamIdleAutomation-v0.0.1-macOS-Setup.dmg
-          ls -la /tmp/siadmg
-          test -d /tmp/siadmg/SteamIdleAutomation-Flutter.app
-          test -L /tmp/siadmg/Applications
-          hdiutil detach /tmp/siadmg
-          # no GNU timeout on macOS: perl's alarm ends it with SIGALRM (exit 142) if it is still running
-          rc=0; perl -e 'alarm shift; exec @ARGV' 20 "$app/Contents/MacOS/SteamIdleAutomation-Flutter" || rc=$?
-          [ "$rc" = 142 ] || { echo "::error::the Flutter app ended early (exit $rc)"; exit 1; }
-          echo "OK: Portable ZIP and Setup .dmg built, the app runs."
 
   windows-arm64-python:
     # Native Windows ARM64 build (v3.6.1) on a real ARM64 machine: x64 Steam helper
@@ -716,4 +667,3 @@ jobs:
           flutter build windows --release
           Get-ChildItem build\windows\arm64\runner\Release
           if (-not (Test-Path build\windows\arm64\runner\Release\steam_idle_preview.exe)) { throw "ARM64 build missing" }
-
