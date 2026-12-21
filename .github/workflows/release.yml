@@ -197,9 +197,15 @@ jobs:
           password: ${{ github.token }}
 
       - name: Publish the server image
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
         run: |
           image="ghcr.io/${GITHUB_REPOSITORY,,}"
-          for tag in "$(cat VERSION)-server" server; do
+          tags="$(cat VERSION)-server"
+          # releases may be built at the same time: "server" stays on the highest version
+          if [ "$(bash packaging/newest_release.sh)" = "v$(cat VERSION)" ]; then tags="$tags server"; fi
+          for tag in $tags; do
             docker tag steam-idle-server "$image:$tag"
             docker push "$image:$tag"
           done

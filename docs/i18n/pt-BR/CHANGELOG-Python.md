@@ -11,8 +11,11 @@ Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 
 ## [3.9.9] – 2026-12-21
 
-Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
-- **Testes:** +27 (`tests/test_mcp_plugin.py`, `tests/test_release_workflow.py`)
+### Corrigido – Reinício após uma atualização
+- **A janela pode ser usada na hora:** o catálogo da loja e a lista de preços são lidos em segundo plano. Antes, o programa podia mostrar “não está respondendo” por cerca de dez segundos após o início.
+- **Jogos em execução não aparecem mais como parados:** até a nova versão assumi-los, o programa avisa isso. *Iniciar* fica bloqueado enquanto isso, para nenhum jogo rodar duas vezes.
+- **Monitor certo:** uma janela maximizada abre no monitor em que estava, não no principal.
+- **Testes:** +36 (`tests/test_mcp_plugin.py`, `tests/test_release_workflow.py`, `tests/test_restart_responsive.py`)
 
 ## [3.9.8] – 2026-12-21
 
@@ -215,7 +218,6 @@ Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 - **Pacotes para cada versão:** o workflow *Record a deployment* agora também verifica se a versão tem seu pacote no ghcr.io. Se faltar, ele o constrói uma vez a partir da tag dessa versão e o publica. Só faltava o da 0.1.1; todas as outras versões já tinham um.
 - **Deployments para cada versão:** todas as 111 versões, de 0.1.1 a 3.5.7, agora estão registradas como deployments no GitHub com link para a página da versão.
 - **Tests:** +1 (`tests/test_release_workflow.py`)
-
 ## [3.5.8] – 2026-12-20
 
 ### Alterado – Os .exe do Windows não parecem mais malware para o Microsoft Defender
@@ -272,7 +274,6 @@ Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 - **Duas contagens, cada uma pode ser ligada ou desligada:** *Biblioteca inteira* soma cada conquista de cada jogo que você possui (como antes). *Como o perfil Steam* deixa de fora os jogos cuja página na loja diz "Steam is learning about this game" – a Steam não os conta nos números de conquistas e jogos concluídos do perfil, por isso o perfil mostrava menos. Os dois interruptores ficam nas Configurações ao lado de *Desbloqueio natural*; *Por que dois números?* explica em detalhes.
 - **Como o app descobre:** mais de 100 conquistas ou cartas colecionáveis Steam sempre contam; caso contrário, a página da loja é lida uma vez (uma página a cada 2 segundos, para a Steam nunca bloquear) e guardada em `profile_features_cache.json` (compartilhado pelos dois programas).
 - **Testes:** 9 testes novos (`test_profile_features.py`), 579 no total.
-
 ## [3.5.1] – 2026-12-20
 
 ### Adicionado – Alvo combinado: jogos pagos pelo preço, o resto pelo tempo de jogo
@@ -287,7 +288,6 @@ Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 - **Um só horário de término para tudo:** Uma nova faixa *Tempo restante total (todos os modos)* no topo da visão geral diz quanto tempo falta até o Free Packages resgatar tudo, todas as conquistas serem desbloqueadas e cada jogo atingir suas horas-alvo. Os modos rodam lado a lado, então não é a soma dos três ETAs, e sim o momento em que o modo mais lento termina – o *gargalo*, mostrado ao lado da data.
 - **Calculado em paralelo:** os jogos resgatados chegam na velocidade medida do Free Packages, um jogo com conquistas é desbloqueado primeiro e depois idlado, Conquistas e Tempo de jogo mantêm seus próprios limites e dividem as 32 vagas da Steam. Seu ritmo diário transforma o tempo de execução numa data real. Sem nada rodando, mostra uma prévia das etapas do Free Packages marcadas. Passe o mouse por cima para ver o cálculo passo a passo.
 - **Testes:** 13 testes novos (`test_total_eta.py`, casos compartilhados com o programa Flutter), 564 no total.
-
 ## [3.4.9] – 2026-12-20
 
 ### Alterado – a página de Configurações aproveita a largura de telas grandes
@@ -436,7 +436,6 @@ Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 - **Nova página Estatísticas:** títulos, jogados vs. nunca iniciados, tempo total, média e mediana por jogo jogado, um gráfico da distribuição do tempo de jogo e seus jogos mais jogados. Conquistas: desbloqueadas do total, jogos perfeitos, jogos iniciados e progresso médio.
 - **Valor da conta como no SteamDB:** valor da biblioteca pelo preço normal, preço atual e menor preço de todos os tempos (chave IsThereAnyDeal), valor dos jogos nunca jogados, seu preço por hora geral, quantos jogos já arredondam para 0,00 €/h e duas listas: horas mais caras e jogos quase em 0,00 €/h. *Carregar preços* busca preços da loja sem chave de API; preços próprios sempre vencem.
 - **Testes:** 6 testes novos (`test_stats_dashboard.py`), 396 no total.
-
 ## [3.2.8] – 2026-12-19
 
 ### Segurança – Atualizações e controle pelo celular mais seguros
@@ -609,7 +608,6 @@ Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 - **ZIP portátil para macOS:** `…-Python-Tkinter-macos-arm64-Portable.zip` contém o mesmo `SteamIdleAutomation.app` com assinatura ad hoc do `.dmg`, mais uma nota curta *First Launch*. Descompacte, guarde onde quiser e abra (na primeira vez: clique direito → *Abrir*).
 - **Pasta de dados ao lado do AppImage:** um AppImage roda a partir de uma pasta temporária que muda a cada início. O programa agora usa a pasta onde está o arquivo `.AppImage` como pasta própria, então *Pasta de dados → Ao lado do programa* e uma `libsteam_api.so` colocada ao lado funcionam.
 - **Verificado em todo pull request:** uma nova verificação compila e testa o AppImage (x86_64 + ARM64) e o ZIP do macOS. 4 testes novos (`test_portable_builds.py`).
-
 ## [3.0.3] – 2026-12-19
 
 ### Corrigido – Free Packages: o limite real da Steam e mensagens de erro claras

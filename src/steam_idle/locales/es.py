@@ -822,6 +822,8 @@ TEXTS = {
     "update_done_log": "Actualizado: v{old} → v{version}.",
     "update_games_kept": "{count} juego(s) siguieron en marcha durante la actualización.",
     "update_adopted": "Adoptados de la versión anterior: {count} juego(s) en marcha ({games}).",
+    "pill_takeover": "↻  {count} en marcha – adoptando",
+    "takeover_row": "{count} juego(s) siguen en marcha y se están adoptando de la versión anterior …",
     "cleanup_steam_leftovers": "Limpiar automáticamente los restos de Steam de juegos desinstalados (caché de shaders vacía y registro)",
     "cleanup_now_btn": "🧹 Limpiar restos de Steam ahora",
     "restart_steam_btn": "🔄 Reiniciar Steam",

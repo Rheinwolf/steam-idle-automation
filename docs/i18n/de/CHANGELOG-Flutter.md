@@ -220,7 +220,6 @@ Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGEL
 - **Zwei Zählungen, jede einzeln an- und abschaltbar:** *Ganze Bibliothek* zählt jedes Achievement jedes Spiels, das du besitzt (wie bisher). *Wie das Steam-Profil* lässt die Spiele weg, auf deren Store-Seite "Steam is learning about this game" steht – Steam zählt sie in den Achievement- und Abgeschlossen-Zahlen des Profils nicht mit, deshalb zeigte das Profil weniger. Beide Schalter stehen in den Einstellungen neben *Natürlich freischalten*; *Warum zwei Zahlen?* erklärt es ausführlich.
 - **So findet die App es heraus:** Mehr als 100 Achievements oder Steam-Sammelkarten zählen immer; sonst wird die Store-Seite einmal gelesen (eine Seite alle 2 Sekunden, damit Steam nicht blockt) und in `profile_features_cache.json` gemerkt (von beiden Programmen gemeinsam genutzt).
 - **Tests:** 4 neue Tests (`profile_features_test.dart`), insgesamt 226.
-
 ## [3.5.1] – 2026-12-20
 
 ### Neu – Kombiniertes Ziel: Kaufspiele nach Preis, alles andere nach Spielzeit
@@ -235,7 +234,6 @@ Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGEL
 - **Eine Fertig-Zeit für alles:** Eine neue Kachel *Gesamt (alle Modi)* in den Ansichten Spielzeit, Achievements und Free Packages sagt dir, wie lange es dauert, bis Free Packages alles geholt hat, alle Achievements freigeschaltet sind und jedes Spiel seine Ziel-Stunden erreicht hat. Die Modi laufen gleichzeitig, deshalb ist das nicht die Summe der drei ETAs, sondern der Moment, in dem der langsamste Modus fertig ist – der *Engpass*, der direkt neben dem Datum steht.
 - **Bewusst parallel gerechnet:** Geholte Spiele kommen im gemessenen Free-Packages-Tempo an, ein Spiel mit Achievements wird erst freigeschaltet und danach geidlet, Achievements und Playtime behalten ihre eigenen Grenzen und teilen sich Steams 32 Plätze. Dein Tagesrhythmus macht aus der Laufzeit ein echtes Datum. Läuft noch nichts, zeigt es eine Vorschau der angehakten Free-Packages-Schritte. Mit der Maus darüber siehst du die Rechnung Schritt für Schritt.
 - **Tests:** 12 neue Tests (`total_eta_test.dart`, dieselben Testfälle wie das Python-Programm), insgesamt 218.
-
 ## [3.4.9] – 2026-12-20
 
 ### Geändert – Die Einstellungsseite nutzt die Breite großer Bildschirme
@@ -367,7 +365,6 @@ Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGEL
 - **Neue Seite „Statistik“:** Titel, gespielt vs. nie gestartet, Gesamtspielzeit, Durchschnitt und Median pro gespieltem Spiel, ein Diagramm zur Verteilung der Spielzeit und deine meistgespielten Spiele. Achievements: freigeschaltet von gesamt, perfekte Spiele, angefangene Spiele und durchschnittlicher Fortschritt.
 - **Kontowert wie bei SteamDB:** Wert deiner Bibliothek zum Normalpreis, aktuellen Preis und Tiefstpreis aller Zeiten (IsThereAnyDeal-Schlüssel), Wert der nie gespielten Spiele, dein Gesamt-Preis pro Stunde, wie viele Spiele schon auf 0,00 €/h runden und zwei Listen: teuerste Stunden und Spiele fast bei 0,00 €/h. *Preise laden* holt Store-Preise ohne API-Key; eigene Preise gewinnen immer.
 - **Tests:** 5 neue Tests (`stats_dashboard_test.dart`), insgesamt 164.
-
 ## [3.2.8] – 2026-12-19
 
 ### Sicherheit – Sicherere Updates und Handy-Fernbedienung
@@ -414,7 +411,6 @@ Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGEL
 - **Spielstände:** Ein neuer Knopf in den Einstellungen listet jedes Spiel mit Steam-Cloud-Spielständen auf diesem PC (Dateien, Größe, letzte Änderung). Einzelne oder alle Spiele lassen sich als ZIP-Dateien in einen frei wählbaren Sicherungsordner sichern, die neuesten N pro Spiel bleiben, und jede Sicherung lässt sich zurückspielen. Zum Umzug auf einen anderen PC den Sicherungsordner kopieren, dort auswählen und zurückspielen. Beide Apps nutzen dasselbe ZIP-Format.
 - **Sicheres Zurückspielen:** Vor jedem Zurückspielen wird der aktuelle Stand zuerst gesichert (diese Sicherheitskopien werden nie aufgeräumt), Dateien, die nicht in der Sicherung sind, bleiben liegen, unsichere Pfade in einer ZIP werden abgelehnt, und die App warnt, wenn Steam noch läuft.
 - **Tests:** 5 neue Tests (`savegames_test.dart`), insgesamt 134.
-
 ## [3.2.1] – 2026-12-19
 
 ### Sicherheit – Verschlüsselte Handy-Fernbedienung
