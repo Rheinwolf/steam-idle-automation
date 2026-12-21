@@ -5,6 +5,7 @@ import 'dart:typed_data';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:steam_idle_preview/core/config_store.dart';
 import 'package:steam_idle_preview/core/credential_store.dart';
+import 'package:steam_idle_preview/core/cache_store.dart';
 
 class _FakeStore implements CredentialBackend {
   final items = <String, Uint8List>{};
@@ -30,6 +31,7 @@ void main() {
   });
   tearDown(() {
     CredentialStore.setBackend(null);
+    CacheStore.closeAll(); // v3.7.5: Windows keeps an open steam_cache.db
     tmp.deleteSync(recursive: true);
   });
 

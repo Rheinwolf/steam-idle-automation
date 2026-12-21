@@ -235,6 +235,7 @@ Steam Idle Automation 以 **两个独立程序** 提供，你可以分别安装�
 | 3.7.2 | 各处默认使用 Steam 自己的 steamclient64.dll（游戏 DLL = 调试选项） | ✅ |
 | 3.7.3 | 每个部署都显示自己的版本，不再缺漏 | ✅ |
 | 3.7.4 | 所有缓存合并为一个 SQLite 文件 (steam_cache.db)，设置中的缓存管理 | ✅ |
+| 3.7.5 | 3.7.4 的完整 Windows 版本(Flutter 测试也在 Windows 上运行) | ✅ |
 
 ## 社区
 

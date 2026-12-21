@@ -16,8 +16,44 @@ def _configure_utf8_stdio() -> None:
                 pass
 
 
+def _self_check() -> int:
+    """v3.7.5: build smoke test – import every module the window needs and use
+    steam_cache.db once, without opening a window. 3.7.4 shipped an EXE that
+    could not import sqlite3 (PyInstaller excluded it); this catches that."""
+    import importlib
+    import pkgutil
+    import sqlite3
+    import tempfile
+    from pathlib import Path
+
+    import steam_idle
+    from steam_idle import app as _app  # noqa: F401  (the window's own imports)
+    from steam_idle import cache_store
+
+    failed = []
+    for mod in pkgutil.iter_modules(steam_idle.__path__):
+        if mod.name in ("entry",):
+            continue
+        try:
+            importlib.import_module(f"steam_idle.{mod.name}")
+        except Exception as exc:  # report every broken module, not only the first
+            failed.append(f"{mod.name}: {exc!r}")
+    with tempfile.TemporaryDirectory() as tmp:
+        cache_store.save(Path(tmp) / "free_cache.json", {"self_check": 1})
+        ok = cache_store.load(Path(tmp) / "free_cache.json") == {"self_check": 1}
+        cache_store.close_all()
+    if failed or not ok:
+        print("SELF-CHECK FAILED " + "; ".join(failed or ["steam_cache.db round trip"]), flush=True)
+        return 1
+    print(f"SELF-CHECK OK sqlite {sqlite3.sqlite_version}", flush=True)
+    return 0
+
+
 def main() -> None:
     multiprocessing.freeze_support()
+    if len(sys.argv) > 1 and sys.argv[1] == "--self-check":
+        _configure_utf8_stdio()
+        sys.exit(_self_check())
     if len(sys.argv) > 1 and sys.argv[1] == "--mcp":
         # AI assistants (MCP over stdin/stdout): no window, nothing else printed.
         from steam_idle.mcp_stdio import main as mcp_main

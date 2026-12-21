@@ -197,6 +197,7 @@ void main() {
         expect(content, contains('visible debug trace'));
         expect(content, contains('\n\n\n================ Steam Idle Automation'));
       } finally {
+        CacheStore.closeAll(); // v3.7.5: Windows keeps an open steam_cache.db
         await tmp.delete(recursive: true);
       }
     });
@@ -264,6 +265,7 @@ void main() {
         expect(pkg.subIds, contains(555));
         expect(pkg.appIds, contains(777));
       } finally {
+        CacheStore.closeAll(); // v3.7.5: Windows keeps an open steam_cache.db
         await tmp.delete(recursive: true);
       }
     });
@@ -291,6 +293,7 @@ void main() {
         expect(await sc200.exists(), isFalse);
         expect(await sc300.exists(), isTrue);
       } finally {
+        CacheStore.closeAll(); // v3.7.5: Windows keeps an open steam_cache.db
         await tmp.delete(recursive: true);
       }
     });
@@ -325,6 +328,7 @@ void main() {
         cc.configure(dataDir: tmp.path, mode: CoverCache.modeOff);
         expect(cc.mode, CoverCache.modeOff);
       } finally {
+        CacheStore.closeAll(); // v3.7.5: Windows keeps an open steam_cache.db
         await tmp.delete(recursive: true);
       }
     });
@@ -357,6 +361,7 @@ void main() {
         expect(txt, contains('Settings:'));
         expect(txt, isNot(contains('AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA')));
       } finally {
+        CacheStore.closeAll(); // v3.7.5: Windows keeps an open steam_cache.db
         await tmp.delete(recursive: true);
       }
     });
@@ -630,6 +635,7 @@ void main() {
         expect(updatedTxt, isNot(contains('&amp;')));
         expect(updatedTxt, isNot(contains('&quot;')));
       } finally {
+        CacheStore.closeAll(); // v3.7.5: Windows keeps an open steam_cache.db
         await tmp.delete(recursive: true);
       }
     });

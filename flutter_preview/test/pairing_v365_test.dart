@@ -10,6 +10,7 @@ import 'package:steam_idle_preview/core/remote_server.dart';
 import 'package:steam_idle_preview/core/remote_tls.dart';
 import 'package:steam_idle_preview/core/safe_store.dart';
 import 'package:steam_idle_preview/core/secret_box.dart';
+import 'package:steam_idle_preview/core/cache_store.dart';
 
 /// Reversible stand-in for DPAPI, bound to one "account" (same idea as the Python test).
 class _FakeVault implements SecretVault {
@@ -85,6 +86,7 @@ void main() {
     tearDown(() {
       SecretBox.setVault(null);
       SafeStore.forget('${tmp.path}${Platform.pathSeparator}config.json');
+      CacheStore.closeAll(); // v3.7.5: Windows keeps an open steam_cache.db
       tmp.deleteSync(recursive: true);
     });
 

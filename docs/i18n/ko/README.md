@@ -235,6 +235,7 @@ Steam Idle Automation은 따로 또는 나란히 설치·사용·업데이트할
 | 3.7.2 | 어디서나 Steam 자체 steamclient64.dll이 기본값(게임 DLL = 디버그 옵션) | ✅ |
 | 3.7.3 | 모든 배포가 자신의 버전을 표시, 빠짐 없음 | ✅ |
 | 3.7.4 | 모든 캐시를 하나의 SQLite 파일로 (steam_cache.db), 설정에서 캐시 관리 | ✅ |
+| 3.7.5 | 3.7.4의 완전한 Windows 릴리스(Flutter 테스트를 Windows에서도 실행) | ✅ |
 
 ## 커뮤니티
 

@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:steam_idle_preview/core/free_watch.dart';
 import 'package:steam_idle_preview/models.dart';
+import 'package:steam_idle_preview/core/cache_store.dart';
 
 String _row(int appid, String name) =>
     '<a href="https://store.steampowered.com/app/$appid/" class="search_result_row ds_collapse_flag" '
@@ -68,6 +69,7 @@ void main() {
       expect(c.subs, {8});
       expect(c.skipped, {'app:9'});
     } finally {
+      CacheStore.closeAll(); // v3.7.5: Windows keeps an open steam_cache.db
       await dir.delete(recursive: true);
     }
   });

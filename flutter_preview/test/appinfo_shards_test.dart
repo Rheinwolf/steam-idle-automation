@@ -4,6 +4,7 @@ import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:steam_idle_preview/core/vdf_reader.dart';
+import 'package:steam_idle_preview/core/cache_store.dart';
 
 /// Builds one Steam appinfo shard (format 0x0756442A) like `appcache/appinfo/appinfo_XX.vdf`.
 Uint8List buildShard(Map<int, Map<String, String>> apps) {
@@ -74,6 +75,7 @@ void main() {
       final only = await SteamVdfReader.readAppInfo(tmp, onlyAppIds: {300});
       expect(only.keys.toSet(), {300});
     } finally {
+      CacheStore.closeAll(); // v3.7.5: Windows keeps an open steam_cache.db
       tmp.deleteSync(recursive: true);
     }
   });

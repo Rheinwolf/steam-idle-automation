@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:steam_idle_preview/core/free_packages.dart';
 import 'package:steam_idle_preview/core/store_userdata.dart';
+import 'package:steam_idle_preview/core/cache_store.dart';
 
 void main() {
   const userdata = {
@@ -73,6 +74,7 @@ void main() {
       c.save();
       expect(AppDetailsCache.load(path).get(70)!.type, 'game');
     } finally {
+      CacheStore.closeAll(); // v3.7.5: Windows keeps an open steam_cache.db
       await tmp.delete(recursive: true);
     }
   });

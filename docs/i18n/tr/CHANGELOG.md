@@ -9,6 +9,12 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.7.5] – 2026-12-21
+
+### Düzeltildi – 3.7.4'ün Windows indirmeleri yeniden eksiksiz
+- **Eksiksiz Windows sürümü:** 3.7.4, Windows kurulumu ve Windows için Flutter uygulaması olmadan yayımlandı; çünkü Windows'taki Flutter testleri, `steam_cache.db` açıkken geçici klasörlerini silemiyordu (Windows açık dosyaları kilitler). Testler artık önce veritabanını kapatıyor ve her pull request Flutter testlerini Windows'ta da çalıştırıyor; böylece bu bir sürümden önce fark ediliyor. Programların kendisi değişmedi: 3.7.5, tüm indirmeleriyle 3.7.4'tür.
+- **Python uygulaması yeniden açılıyor:** Paketlenmiş 3.7.4 Python uygulaması “No module named 'sqlite3'” hatasıyla hemen kapanıyordu; çünkü derleme, `steam_cache.db` öncesinden kalma şekilde SQLite'ı dışarıda bırakıyordu. SQLite yeniden dahil ve her derleme artık bir şey yayımlanmadan önce bitmiş programı `--self-check` ile (tüm modüller ve `steam_cache.db` üzerinden bir okuma/yazma) başlatıyor.
+
 ## [3.7.4] – 2026-12-21
 
 ### Eklendi – Tüm önbellekler tek bir SQLite dosyasında, ayarlardan yönetiliyor

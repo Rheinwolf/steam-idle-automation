@@ -81,8 +81,15 @@ jobs:
           "$PY" -m unittest discover -s tests -v
 
   flutter-test:
-    name: flutter test (linux-x86_64)
-    runs-on: ubuntu-latest
+    name: flutter test (${{ matrix.label }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-latest, label: linux-x86_64 }
+          # v3.7.5: Windows cannot delete an open steam_cache.db – the release found it, now PRs do
+          - { os: windows-latest, label: windows-x64 }
     steps:
       # SHA-256 repository: actions/checkout is not supported, use plain git.
       - name: Check out (SHA-256 repository)
@@ -103,6 +110,7 @@ jobs:
 
       - name: Analyze & run Flutter/Dart tests
         working-directory: flutter_preview
+        shell: bash
         run: |
           flutter pub get
           flutter analyze --no-fatal-infos

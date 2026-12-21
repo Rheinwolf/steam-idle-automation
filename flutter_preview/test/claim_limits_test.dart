@@ -8,6 +8,7 @@ import 'package:steam_idle_preview/core/debug_log.dart';
 import 'package:steam_idle_preview/core/free_packages.dart';
 import 'package:steam_idle_preview/core/l10n.dart';
 import 'package:steam_idle_preview/core/purchase_result.dart';
+import 'package:steam_idle_preview/core/cache_store.dart';
 
 void main() {
   tearDown(() {
@@ -79,6 +80,7 @@ void main() {
       expect(st2.config.freeWindowLimit, 12);
       expect(st2.config.freeWindowMinutes, 45);
     } finally {
+      CacheStore.closeAll(); // v3.7.5: Windows keeps an open steam_cache.db
       await tmp.delete(recursive: true);
     }
   });
@@ -90,6 +92,7 @@ void main() {
       await FreePackagesService.saveActivations(tmp.path, [now - 10, now - 5]);
       expect((await FreePackagesService.loadActivations(tmp.path)).length, 2);
     } finally {
+      CacheStore.closeAll(); // v3.7.5: Windows keeps an open steam_cache.db
       await tmp.delete(recursive: true);
     }
   });
@@ -108,6 +111,7 @@ void main() {
     } finally {
       DebugLogger.rotateBytes = old;
       await DebugLogger.instance.configure(level: 'off', logFilePath: '', appVersion: 'test');
+      CacheStore.closeAll(); // v3.7.5: Windows keeps an open steam_cache.db
       await tmp.delete(recursive: true);
     }
   });
@@ -140,6 +144,7 @@ void main() {
     } finally {
       DebugLogger.instance.setRotation(10, 3);
       await DebugLogger.instance.configure(level: 'off', logFilePath: '', appVersion: 'test');
+      CacheStore.closeAll(); // v3.7.5: Windows keeps an open steam_cache.db
       await tmp.delete(recursive: true);
     }
   });

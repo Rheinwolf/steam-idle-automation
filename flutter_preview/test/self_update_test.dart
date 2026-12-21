@@ -5,6 +5,7 @@ import 'package:archive/archive.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:steam_idle_preview/core/handoff.dart';
 import 'package:steam_idle_preview/core/self_update.dart';
+import 'package:steam_idle_preview/core/cache_store.dart';
 
 /// v3.6.8: built-in updater (swap the program files, restart, take the running workers over).
 void main() {
@@ -14,6 +15,7 @@ void main() {
   setUp(() => tmp = Directory.systemTemp.createTempSync('sia_selfupdate_'));
   tearDown(() {
     try {
+      CacheStore.closeAll(); // v3.7.5: Windows keeps an open steam_cache.db
       tmp.deleteSync(recursive: true);
     } catch (_) {}
   });

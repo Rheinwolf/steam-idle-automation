@@ -5,6 +5,7 @@ import 'package:steam_idle_preview/core/config_store.dart';
 import 'package:steam_idle_preview/core/free_packages.dart';
 import 'package:steam_idle_preview/core/run_control.dart';
 import 'package:steam_idle_preview/core/l10n.dart';
+import 'package:steam_idle_preview/core/cache_store.dart';
 
 void main() {
   // The UI is tested in German (source language); see l10n_test.dart for English.
@@ -64,6 +65,7 @@ void main() {
     });
     tearDown(() async {
       ConfigStore.pointerFileOverride = null;
+      CacheStore.closeAll(); // v3.7.5: Windows keeps an open steam_cache.db
       await tmp.delete(recursive: true);
     });
 

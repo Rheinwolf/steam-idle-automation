@@ -77,6 +77,7 @@ void main() {
     final countCalls = calls2.where((u) => u.path.contains('GetTopAchievements')).toList();
     expect(countCalls.length, 1);
     expect(countCalls.first.queryParameters.values.contains('877360'), isFalse);
+    CacheStore.closeAll(); // v3.7.5: Windows keeps an open steam_cache.db
     dir.deleteSync(recursive: true);
   });
 
@@ -108,6 +109,7 @@ void main() {
     File('${dir.path}${sep}free_cache.json').writeAsStringSync('{"old":1}');
     expect(CacheDir.moveFiles(target, [dir.path]), isEmpty);
     expect(File('$target${sep}free_cache.json').readAsStringSync(), '{"a":1}');
+    CacheStore.closeAll(); // v3.7.5: Windows keeps an open steam_cache.db
     dir.deleteSync(recursive: true);
   });
 
@@ -123,6 +125,7 @@ void main() {
     CacheDir.custom = bad;
     expect(CacheDir.of(tmp.path), '${tmp.path}${sep}cache');
     CacheDir.custom = old;
+    CacheStore.closeAll(); // v3.7.5: Windows keeps an open steam_cache.db
     tmp.deleteSync(recursive: true);
   });
 
@@ -174,6 +177,7 @@ void main() {
     expect(st.freeNow, 4);
     expect(st.achievementsTotal, 5051);
     expect(st.ownedWithAchievements, 1);
+    CacheStore.closeAll(); // v3.7.5: Windows keeps an open steam_cache.db
     dir.deleteSync(recursive: true);
   });
 
