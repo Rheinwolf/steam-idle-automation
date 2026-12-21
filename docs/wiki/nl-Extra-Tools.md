@@ -16,6 +16,8 @@ Toont elke game met Steam Cloud-saves op deze pc. Maak een back-up van gekozen o
 
 **Savegames buiten Steam Cloud (1.3.9):** met de Ludusavi-database (open manifest, op verzoek gedownload, in de cache, wekelijks via ETag bijgewerkt) vindt het venster ook saves in AppData, Documenten, de spelmap en het register. Elke locatie wordt overdraagbaar opgeslagen (`<winAppData>/…`). Opties: games, locaties, andere systemen, Proton, register, veiligheidsremmen – basisweergave plus „Geavanceerd”. Licentie: Ludusavi Manifest MIT, gegevens PCGamingWiki CC BY-NC-SA 3.0.
 
+**Savegame-editor (1.4.1):** *✏ Savegame bewerken…* opent de savebestanden van het gekozen spel en wijzigt losse waarden: JSON, INI/CFG, XML, plist, SQLite, Unity-PlayerPrefs in het register en gzip/zlib-saves in hun eigen formaat, de rest als hex (zoeken naar getallen en tekst, bytes wijzigen). Alleen gewijzigde waarden worden geschreven, de rest blijft byte voor byte. Vóór elke keer opslaan wordt het bestand gekopieerd naar `savegames/editor/<AppID>/` (*Ongedaan maken* zet het terug); heeft het spel het bestand intussen gewijzigd, dan wordt er niets geschreven. Sluit eerst het spel. 22 opties (`save_editor_*`).
+
 ## 💽 Schijfruimte en installaties (0.7.6)
 Elke Steam-bibliotheekmap met vrije ruimte, elke geïnstalleerde game op grootte en laatst gespeeld, *Map openen*, *Verwijderen in Steam*. **Restanten** (shader-cache, workshopbestanden, afgebroken downloads van verdwenen games) gaan alleen naar de **prullenbak** – nooit definitief verwijderd, nooit een gamemap.
 

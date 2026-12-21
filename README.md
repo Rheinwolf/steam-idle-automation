@@ -256,6 +256,7 @@ The program speaks **MCP** (Model Context Protocol), the open standard that Clau
 | 1.3.8 | Idle schedules: when each function may run (rules, per function, date range) | ✅ |
 | 1.3.9 | Save places beyond Steam Cloud from the Ludusavi database | ✅ |
 | 1.4.0 | Python interface in 17 languages, follows the system language | ✅ |
+| 1.4.1 | Savegame editor (JSON/INI/XML/plist/SQLite/registry/hex, backup before every change, 22 options) | ✅ |
 
 ## For developers
 

@@ -244,6 +244,7 @@ El programa habla **MCP** (Model Context Protocol), el estándar abierto que ent
 | 1.3.8 | Horarios de idle: cuándo puede funcionar cada función (reglas, por función, periodo) | ✅ |
 | 1.3.9 | Ubicaciones de partidas fuera de Steam Cloud desde la base Ludusavi | ✅ |
 | 1.4.0 | Interfaz de Python en 17 idiomas, sigue el idioma del sistema | ✅ |
+| 1.4.1 | Editor de partidas (JSON/INI/XML/plist/SQLite/registro/hex, copia antes de cada cambio, 22 opciones) | ✅ |
 
 ## Comunidad
 

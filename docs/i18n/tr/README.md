@@ -244,6 +244,7 @@ Program **MCP** (Model Context Protocol) konuşur; Claude, ChatGPT/Codex, Gemini
 | 1.3.8 | Idle zamanlamaları: her işlevin ne zaman çalışacağı (kurallar, işlev başına, tarih aralığı) | ✅ |
 | 1.3.9 | Ludusavi veritabanından Steam Cloud dışı kayıt konumları | ✅ |
 | 1.4.0 | 17 dilde Python arayüzü, sistem dilini izler | ✅ |
+| 1.4.1 | Kayıt dosyası düzenleyici (JSON/INI/XML/plist/SQLite/kayıt defteri/hex, her değişiklikten önce yedek, 22 seçenek) | ✅ |
 
 ## Topluluk
 

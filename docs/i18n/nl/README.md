@@ -244,6 +244,7 @@ Het programma spreekt **MCP** (Model Context Protocol), de open standaard die Cl
 | 1.3.8 | Idle-schema's: wanneer elke functie mag draaien (regels, per functie, periode) | ✅ |
 | 1.3.9 | Savegame-locaties buiten Steam Cloud uit de Ludusavi-database | ✅ |
 | 1.4.0 | Python-interface in 17 talen, volgt de systeemtaal | ✅ |
+| 1.4.1 | Savegame-editor (JSON/INI/XML/plist/SQLite/register/hex, back-up vóór elke wijziging, 22 opties) | ✅ |
 
 ## Community
 

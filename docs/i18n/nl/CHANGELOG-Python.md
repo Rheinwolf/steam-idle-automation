@@ -4,6 +4,11 @@
 
 Beide programma's delen één versienummer en verschijnen in dezelfde release. Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [1.4.1] – 2026-12-21
+
+Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
+- **Tests:** +22 (`tests/test_save_editor.py`)
+
 ## [1.4.0] – 2026-12-21
 
 ### Toegevoegd – Het programma spreekt 17 talen

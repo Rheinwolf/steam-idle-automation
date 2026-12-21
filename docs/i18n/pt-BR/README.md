@@ -244,6 +244,7 @@ O programa fala **MCP** (Model Context Protocol), o padrão aberto que Claude, C
 | 1.3.8 | Agendas de idle: quando cada função pode rodar (regras, por função, período) | ✅ |
 | 1.3.9 | Locais de saves fora do Steam Cloud pelo banco Ludusavi | ✅ |
 | 1.4.0 | Interface Python em 17 idiomas, segue o idioma do sistema | ✅ |
+| 1.4.1 | Editor de saves (JSON/INI/XML/plist/SQLite/registro/hex, cópia antes de cada mudança, 22 opções) | ✅ |
 
 ## Comunidade
 

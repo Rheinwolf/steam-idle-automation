@@ -244,6 +244,7 @@ Il programma parla **MCP** (Model Context Protocol), lo standard aperto che capi
 | 1.3.8 | Pianificazioni di idle: quando può girare ogni funzione (regole, per funzione, periodo) | ✅ |
 | 1.3.9 | Percorsi dei salvataggi fuori da Steam Cloud dal database Ludusavi | ✅ |
 | 1.4.0 | Interfaccia Python in 17 lingue, segue la lingua di sistema | ✅ |
+| 1.4.1 | Editor dei salvataggi (JSON/INI/XML/plist/SQLite/registro/hex, copia prima di ogni modifica, 22 opzioni) | ✅ |
 
 ## Comunità
 
