@@ -81,7 +81,7 @@ from .steamworks import SteamworksError, find_dll
 from .virtual_table import VirtualTable
 from .store_search_tab import StoreSearchTabMixin
 from . import handoff, self_update
-from . import ai_server, autostart, catalog, ludusavi, save_browser, save_editor, stats_editor, tray, tray_panel, window_memory, card_farming, profile_features, collections_tidy, dialog_place, free_watch, play_detect, key_redeem, license_cleanup, mcp_setup, price_target, purchase_result, qrcodegen, refund_guard, remote_server, remote_tls, savegames, schedule, stats_dashboard, storage, updater, wheel_scope, wishlist
+from . import ai_server, autostart, catalog, ludusavi, save_browser, save_editor, stats_editor, tray, tray_panel, window_memory, card_farming, profile_features, collections_tidy, dialog_place, free_watch, other_device, play_detect, key_redeem, license_cleanup, mcp_setup, price_target, purchase_result, qrcodegen, refund_guard, remote_server, remote_tls, savegames, schedule, stats_dashboard, storage, updater, wheel_scope, wishlist
 
 # Emergency brake for silent session renewals inside the Free Packages pipeline
 RENEW_BRAKE_MAX = 3
@@ -378,11 +378,11 @@ def apply_theme(root: tk.Tk) -> ttk.Style:
 # v3.4.8: which settings group goes into which column, for 1, 2 and 3 columns.
 # Fixed on purpose: a group never jumps to another column when something opens or closes.
 SETTINGS_COLUMNS = {
-    1: [["group_account", "security_group", "group_run", "schedule_group", "group_library", "group_extras", "editor_group",
+    1: [["group_account", "security_group", "group_run", "other_device_group", "schedule_group", "group_library", "group_extras", "editor_group",
          "cache_group", "remote_group", "ai_group", "free_group_session", "free_group_pipeline"]],
-    2: [["group_account", "security_group", "group_run", "schedule_group", "group_library", "remote_group", "ai_group"],
+    2: [["group_account", "security_group", "group_run", "other_device_group", "schedule_group", "group_library", "remote_group", "ai_group"],
         ["group_extras", "editor_group", "cache_group", "free_group_session", "free_group_pipeline"]],
-    3: [["group_account", "security_group", "group_run", "schedule_group"],
+    3: [["group_account", "security_group", "group_run", "other_device_group", "schedule_group"],
         ["group_library", "group_extras", "editor_group"],
         ["cache_group", "remote_group", "ai_group", "free_group_session", "free_group_pipeline"]],
 }
@@ -482,6 +482,12 @@ class App(StoreSearchTabMixin):
         self._card_ui_hook = None
         self._play_detector = play_detect.PlayDetector()
         self._play_next_check = 0.0
+        self._other_watch = other_device.Watcher()
+        self._other_prober = other_device.Prober(community=self._community_opener)
+        self._other_next_check = 0.0
+        self._other_busy = False
+        self._other_blind = ""          # last "cannot detect" reason written into the log
+        self._other_renew_at = 0.0
         # v3.8.1: idle schedules
         self._schedule_watcher = schedule.ScheduleWatcher()
         self._schedule_paused: set[str] = set()
@@ -1518,6 +1524,7 @@ class App(StoreSearchTabMixin):
         self._build_editor_group(inner)
         self._build_cache_group(inner)
         self._build_security_group(inner)
+        self._build_other_device_group(inner)
         self._build_schedule_group(inner)
 
         actions = ttk.Frame(inner)
@@ -2881,6 +2888,7 @@ class App(StoreSearchTabMixin):
         else:
             self._free_eta_last_tick = None
         self._check_own_play(now)
+        self._check_other_device(now)
         self._check_schedule(now)
         self._tray_tick(now)
         self._update_controls()
@@ -4580,6 +4588,7 @@ class App(StoreSearchTabMixin):
         s.watch_for_new_games = bool(self.vars["watch_for_new_games"].get())
         s.pause_when_playing = bool(self.vars["pause_when_playing"].get())
         s.pause_ignore = play_detect.parse_ignore_list(self.vars["pause_ignore"].get())
+        self._other_device_apply()
         s.steam_library = self._steam_library_mode()
         self._editor_apply()
         s.extra_appids = parse_excluded(self.vars["extra_appids"].get())
@@ -7695,17 +7704,19 @@ class App(StoreSearchTabMixin):
         self._login_thread = threading.Thread(target=work, daemon=True)
         self._login_thread.start()
 
-    def _restore_login_from_profile(self) -> None:
+    def _restore_login_from_profile(self, renew: bool = False) -> None:
         """v3.7.0: get the Steam login back after a restart or update without any clicks.
 
         The Mini-Browser keeps its own Steam login ("Remember me") in ``steam_login_profile``.
         When the app starts without cookies (box "save" off, Credential Manager entry gone, other
         PC …) but that profile exists, the cookies are read from it silently in the background.
         Nothing is written to disk unless the user chose to save the cookies.
+        ``renew`` replaces an expired login the same way (v3.9.5, for the device list).
         """
         s = self.settings
-        if self._login_active or (s.free_sessionid and s.free_steam_login_secure):
+        if self._login_active or (not renew and s.free_sessionid and s.free_steam_login_secure):
             return
+        expired = s.free_steam_login_secure
         # refresh_steam_cookies_headless() itself answers "no_profile" when the folder is missing.
         profile_dir = cfg.LOGIN_PROFILE_DIR
         self._login_active = True
@@ -7715,7 +7726,8 @@ class App(StoreSearchTabMixin):
 
         def work() -> None:
             try:
-                res = refresh_steam_cookies_headless(profile_dir, stop_event=self._login_stop, timeout_seconds=20.0)
+                res = refresh_steam_cookies_headless(profile_dir, stop_event=self._login_stop, timeout_seconds=20.0,
+                                                     ignore_expired_token=expired if renew else "")
             except Exception as exc:  # noqa: BLE001 - a failed restore just means "please sign in"
                 dlog_warn("login", f"restore from profile failed: {exc.__class__.__name__}: {exc}")
                 res = LoginCaptureResult(ok=False, reason=str(exc))
@@ -7726,7 +7738,8 @@ class App(StoreSearchTabMixin):
                 if not res.ok:
                     dlog_info("login", f"restore from profile: not signed in there ({res.reason or 'no login'})")
                     return
-                if self.settings.free_sessionid and self.settings.free_steam_login_secure:
+                if (self.settings.free_sessionid and self.settings.free_steam_login_secure
+                        and self.settings.free_steam_login_secure != expired):
                     return  # the user signed in by hand meanwhile
                 self.settings.free_sessionid = res.sessionid
                 self.settings.free_steam_login_secure = res.steam_login_secure
@@ -8029,21 +8042,23 @@ class App(StoreSearchTabMixin):
         return f"App {appid}"
 
     def _apply_pauses(self) -> None:
-        """Pause or resume each runner: paused while you play yourself (#16) or while an
-        idle schedule (v3.8.1) keeps its function outside the allowed time."""
+        """Pause or resume each runner: paused while you play yourself (#16), while you play
+        on another device (v3.9.5) or while an idle schedule (v3.8.1) keeps its function
+        outside the allowed time."""
         own = self._play_detector.paused
+        other = self._other_device_paused()
         sched = getattr(self, "_schedule_paused", set())
         for mode, runner in (("playtime", self.playtime_scheduler), ("achievements", self.ach_scheduler)):
             if runner is None:
                 continue
-            want = own or mode in sched
+            want = own or mode in other or mode in sched
             if want and not runner.is_paused:
                 runner.pause()
             elif not want and runner.is_paused:
                 runner.resume()
         farmer = getattr(self, "card_farmer", None)
         if farmer is not None:
-            want = own or "cards" in sched
+            want = own or "cards" in other or "cards" in sched
             if want != farmer.paused:
                 farmer.set_paused(want)
 
@@ -8056,6 +8071,233 @@ class App(StoreSearchTabMixin):
         else:
             self._append(self.t("play_resumed"))
             self.status.set(self.t("play_resumed"))
+
+    # -- Playing on another device (v3.9.5) -------------------------------------
+    @staticmethod
+    def _community_opener(sessionid: str, login_secure: str):
+        return card_farming.CommunitySession(sessionid, login_secure).open
+
+    def _other_device_paused(self) -> set[str]:
+        """The functions that wait because a game runs on another device."""
+        s = self.settings
+        watch = getattr(self, "_other_watch", None)
+        if watch is None or not watch.active or not s.other_device_enabled or s.other_device_action != "pause":
+            return set()
+        return set(s.other_device_modes)
+
+    def _check_other_device(self, now: float) -> None:
+        active = bool(self._idle_runners()) or self.card_farmer is not None
+        if not self.settings.other_device_enabled or play_detect.env_disabled() or not active:
+            self._other_next_check = 0.0  # look right away when the next run starts
+            self._other_blind = ""
+            if self._other_watch.active:
+                self._other_watch.reset()
+                self._apply_pauses()
+            return
+        if self._other_watch.active:
+            self._apply_pauses()  # a run started meanwhile waits too
+        if self._other_busy or now < self._other_next_check:
+            return
+        self._other_next_check = now + self.settings.other_device_check_seconds
+        self._other_probe(self._other_device_result)
+
+    def _other_probe(self, done) -> None:
+        """Ask Steam on a worker thread; ``done(result)`` runs on the UI thread."""
+        s = self.settings
+        self._other_busy = True
+        opts = other_device.options_from(s)
+        ours = set(self.slot_pool.active_appids())
+        ignored = set(s.pause_ignore)
+        key, sid = s.api_key, s.steam_id.strip()
+        session, secure = s.free_sessionid, s.free_steam_login_secure
+
+        def work() -> None:
+            steam_id = sid or str(card_farming.steamid_from_login_secure(secure) or "") or self._wishlist_steam_id()
+            try:
+                res = self._other_prober.probe(opts, api_key=key, steam_id=steam_id, sessionid=session,
+                                               login_secure=secure, ours=ours, ignored=ignored)
+            except Exception as exc:  # noqa: BLE001 - a failed look must not stop later ones
+                dlog_warn("app", f"other device check failed: {exc.__class__.__name__}")
+                res = other_device.Result(states={src: other_device.ERROR for src in other_device.SOURCES})
+
+            def finish() -> None:
+                self._other_busy = False
+                if not getattr(self, "_closing", False):
+                    done(res)
+
+            self.events.put(("call", finish))
+
+        threading.Thread(target=work, name="other-device", daemon=True).start()
+
+    def _other_device_games(self, hits) -> str:
+        names = []
+        for hit in hits:
+            name = hit.name or (self._game_name(hit.appid) if hit.appid else self.t("od_nonsteam_game"))
+            names.append(self.t("od_on", game=name, device=hit.device or self.t("od_elsewhere")))
+        return ", ".join(names)
+
+    def _other_device_result(self, res) -> None:
+        s = self.settings
+        self._other_device_show(res)
+        self._other_device_renew(res)
+        if not s.other_device_enabled or not (self._idle_runners() or self.card_farmer is not None):
+            return
+        blind = "" if res.answered or other_device.ERROR in res.states.values() else self._other_device_states(res)
+        if blind and blind != self._other_blind:
+            self._append(self.t("od_blind", reason=blind))
+        self._other_blind = blind
+        action = self._other_watch.update(res, s.other_device_resume_minutes, s.other_device_error_minutes)
+        if not action:
+            return
+        self._apply_pauses()
+        pausing = s.other_device_action == "pause"
+        if action == "pause":
+            games = self._other_device_games(self._other_watch.hits)
+            self._append(self.t("od_paused" if pausing else "od_noticed", games=games))
+            if pausing:
+                self.status.set(self.t("od_paused_status", games=games))
+        elif pausing:
+            text = (self.t("od_resumed") if action == "resume"
+                    else self.t("od_gave_up", minutes=s.other_device_error_minutes))
+            self._append(text)
+            self.status.set(text)
+
+    def _other_device_renew(self, res) -> None:
+        """An expired login is renewed from the Mini-Browser profile, at most every six hours."""
+        now = time.monotonic()
+        if (res.states.get("devices") != other_device.DENIED or self.pipeline_active or self._login_active
+                or now < self._other_renew_at or not cfg.LOGIN_PROFILE_DIR.is_dir()):
+            return
+        self._other_renew_at = now + 6 * 3600
+        self._restore_login_from_profile(renew=True)
+
+    def _other_device_states(self, res) -> str:
+        return " · ".join(f"{self.t('od_src_' + src)}: {self.t('od_state_' + res.states[src])}"
+                          for src in other_device.SOURCES if src in res.states)
+
+    def _other_device_show(self, res) -> None:
+        var = getattr(self, "other_device_state_var", None)
+        if var is None:
+            return
+        lines = [self.t("od_found", games=self._other_device_games(res.hits)) if res.hits
+                 else self.t("od_none") if res.answered else "", self._other_device_states(res)]
+        for dev in res.devices:
+            name = f"{dev.name} ({self.t('od_this_pc')})" if dev.here else dev.name
+            if dev.reachable:
+                games = ", ".join(n or (self._game_name(a) if a else self.t("od_nonsteam_game"))
+                                  for a, n in dev.games[:5])
+                extra = f" … +{len(dev.games) - 5}" if len(dev.games) > 5 else ""
+                lines.append(f"• {name}: {(games + extra) or self.t('od_idle')}")
+            else:
+                lines.append(f"• {name}: {self.t('od_state_error')}")
+        try:
+            var.set("\n".join(line for line in lines if line))
+        except tk.TclError:
+            pass
+
+    def _other_device_test(self) -> None:
+        self._other_device_save()
+        if self._other_busy:
+            return
+        self.other_device_state_var.set(self.t("od_testing"))
+        self._other_probe(self._other_device_result)
+
+    def _build_other_device_group(self, inner: ttk.Frame) -> None:
+        t, s = self.t, self.settings
+        grp = ttk.Labelframe(inner, text=t("od_title"), padding=(10, 6))
+        self._settings_groups["other_device_group"] = grp
+        grp.columnconfigure(0, weight=1)
+        save = self._other_device_save
+
+        def check(parent, key: str, text: str, value: bool) -> ttk.Checkbutton:
+            self.vars[key] = tk.BooleanVar(value=value)
+            return ttk.Checkbutton(parent, text=text, variable=self.vars[key], command=save)
+
+        check(grp, "other_device_enabled", t("od_enable"), s.other_device_enabled).grid(row=0, column=0, sticky="w")
+        ttk.Label(grp, text=t("od_hint"), style="Muted.TLabel", wraplength=780, justify="left"
+                  ).grid(row=1, column=0, sticky="w", pady=(2, 4))
+        row = ttk.Frame(grp)
+        row.grid(row=2, column=0, sticky="w")
+        ttk.Label(row, text=t("od_action")).pack(side="left", padx=(0, 6))
+        self._other_action_labels = {a: t("od_action_" + a) for a in other_device.ACTIONS}
+        self.vars["other_device_action"] = tk.StringVar(value=self._other_action_labels[s.other_device_action])
+        combo = ttk.Combobox(row, textvariable=self.vars["other_device_action"], state="readonly", width=44,
+                             values=list(self._other_action_labels.values()))
+        combo.pack(side="left")
+        combo.bind("<<ComboboxSelected>>", lambda _e: save())
+        row = ttk.Frame(grp)
+        row.grid(row=3, column=0, sticky="w", pady=(4, 0))
+        ttk.Button(row, text=t("od_test"), style="Compact.TButton", command=self._other_device_test).pack(side="left")
+        adv_btn = ttk.Button(row, text=t("schedule_advanced") + " ▸", style="Compact.TButton")
+        adv_btn.pack(side="left", padx=(6, 0))
+        self.other_device_state_var = tk.StringVar(value="")
+        ttk.Label(grp, textvariable=self.other_device_state_var, style="Hint.TLabel", wraplength=780, justify="left"
+                  ).grid(row=4, column=0, sticky="w", pady=(4, 0))
+
+        adv = ttk.Frame(grp)
+        adv.columnconfigure(1, weight=1)
+        check(adv, "other_device_devices", t("od_devices"), s.other_device_devices
+              ).grid(row=0, column=0, columnspan=2, sticky="w")
+        check(adv, "other_device_profile", t("od_profile"), s.other_device_profile
+              ).grid(row=1, column=0, columnspan=2, sticky="w")
+        check(adv, "other_device_nonsteam", t("od_nonsteam"), s.other_device_nonsteam
+              ).grid(row=2, column=0, columnspan=2, sticky="w")
+        ttk.Label(adv, text=t("od_modes")).grid(row=3, column=0, sticky="w", pady=(4, 0))
+        modes = ttk.Frame(adv)
+        modes.grid(row=3, column=1, sticky="w", padx=(8, 0), pady=(4, 0))
+        for mode in other_device.MODES:
+            check(modes, "other_device_mode_" + mode, t("schedule_mode_" + mode), mode in s.other_device_modes
+                  ).pack(side="left", padx=(0, 8))
+        for i, (key, low, high) in enumerate((("check_seconds", other_device.CHECK_MIN, other_device.CHECK_MAX),
+                                              ("resume_minutes", 0, 240), ("error_minutes", 0, 1440)), start=4):
+            ttk.Label(adv, text=t("od_" + key), wraplength=420, justify="left").grid(row=i, column=0, sticky="w", pady=2)
+            self.vars["other_device_" + key] = tk.StringVar(value=str(getattr(s, "other_device_" + key)))
+            box = ttk.Spinbox(adv, from_=low, to=high, increment=1, width=8, command=save,
+                              textvariable=self.vars["other_device_" + key])
+            box.grid(row=i, column=1, sticky="w", padx=(8, 0), pady=2)
+            box.bind("<FocusOut>", lambda _e: save())
+            box.bind("<Return>", lambda _e: save())
+        ttk.Label(adv, text=t("od_skip_devices")).grid(row=7, column=0, sticky="w", pady=2)
+        self.vars["other_device_skip_devices"] = tk.StringVar(value=", ".join(s.other_device_skip_devices))
+        entry = ttk.Entry(adv, textvariable=self.vars["other_device_skip_devices"])
+        entry.grid(row=7, column=1, sticky="we", padx=(8, 0), pady=2)
+        entry.bind("<FocusOut>", lambda _e: save())
+        entry.bind("<Return>", lambda _e: save())
+        ttk.Label(adv, text=t("od_skip_hint"), style="Muted.TLabel", wraplength=780, justify="left"
+                  ).grid(row=8, column=0, columnspan=2, sticky="w")
+
+        def toggle_adv() -> None:
+            if adv.winfo_manager():
+                adv.grid_remove()
+                adv_btn.configure(text=t("schedule_advanced") + " ▸")
+            else:
+                adv.grid(row=5, column=0, sticky="we", pady=(4, 0))
+                adv_btn.configure(text=t("schedule_advanced") + " ▾")
+        adv_btn.configure(command=toggle_adv)
+
+    def _other_device_apply(self) -> None:
+        """Form -> settings (numbers are clamped, the fields show the stored value)."""
+        s, v = self.settings, self.vars
+        if "other_device_enabled" not in v:
+            return
+        for key in ("enabled", "profile", "devices", "nonsteam"):
+            setattr(s, "other_device_" + key, bool(v["other_device_" + key].get()))
+        reverse = {label: a for a, label in self._other_action_labels.items()}
+        s.other_device_action = reverse.get(v["other_device_action"].get(), "pause")
+        s.other_device_modes = [m for m in other_device.MODES if v["other_device_mode_" + m].get()]
+        for key in ("check_seconds", "resume_minutes", "error_minutes", "skip_devices"):
+            setattr(s, "other_device_" + key, v["other_device_" + key].get())
+        for key, value in other_device.options_from(s).items():
+            setattr(s, key, value)
+        for key in ("check_seconds", "resume_minutes", "error_minutes"):
+            v["other_device_" + key].set(str(getattr(s, "other_device_" + key)))
+
+    def _other_device_save(self) -> None:
+        self._other_device_apply()
+        self._save_settings(self.settings)
+        self._other_next_check = min(self._other_next_check,
+                                     time.monotonic() + self.settings.other_device_check_seconds)
+        self._apply_pauses()
 
     # -- Idle schedules (v3.8.1) ----------------------------------------------
     def _schedule_running(self, mode: str) -> bool:
@@ -13247,6 +13489,7 @@ class App(StoreSearchTabMixin):
         s.watch_for_new_games = bool(self.vars["watch_for_new_games"].get())
         s.pause_when_playing = bool(self.vars["pause_when_playing"].get())
         s.pause_ignore = play_detect.parse_ignore_list(self.vars["pause_ignore"].get())
+        self._other_device_apply()
         s.steam_library = self._steam_library_mode()
         self._editor_apply()
         try:

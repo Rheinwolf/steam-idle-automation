@@ -3304,6 +3304,12 @@ from .i18n_store_search import TEXTS as _STORE_SEARCH_TEXTS  # noqa: E402
 for _lang, _texts in _STORE_SEARCH_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
+# v3.9.5: playing on another device, also in their own file (all 17 languages)
+from .i18n_other_device import TEXTS as _OTHER_DEVICE_TEXTS  # noqa: E402
+
+for _lang, _texts in _OTHER_DEVICE_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
 # Shown in Settings in this order, each in its own language.
 LANGUAGE_NAMES = {
     "en": "English",
