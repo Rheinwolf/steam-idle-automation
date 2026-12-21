@@ -703,6 +703,7 @@ TEXTS = {
         "ach_nothing": "Nothing to do – every game with achievements is already handled or excluded.",
         "ach_summary": "Achievements unlocked in this run: {count}",
         "language": "Language",
+        "language_restart": "The new language is used after the program is restarted.",
         "show": "Show list",
         "test": "Test (2 min)",
         "stop": "Stop",
@@ -2306,6 +2307,7 @@ TEXTS = {
         "ach_nothing": "Nichts zu tun – jedes Spiel mit Achievements ist schon erledigt oder ausgeschlossen.",
         "ach_summary": "In diesem Durchgang freigeschaltete Achievements: {count}",
         "language": "Sprache",
+        "language_restart": "Die neue Sprache gilt nach einem Neustart des Programms.",
         "show": "Liste anzeigen",
         "test": "Test (2 Min.)",
         "start": "▶ Start (Spielzeit)",
@@ -3215,23 +3217,132 @@ TEXTS = {
     },
 }
 
-# v3.8.4: savegame editor texts live in their own file
+# v3.8.3: 15 more languages, one module per language in steam_idle/locales/.
+# Imported explicitly (not by name at runtime) so PyInstaller bundles them.
+from .locales import (  # noqa: E402
+    ar, es, fr, hi, it, ja, ko, nl, pl, pt_BR, ru, tr, uk, zh_CN, zh_TW,
+)
+
+for _code, _mod in (
+    ("fr", fr), ("es", es), ("it", it), ("pt-BR", pt_BR), ("nl", nl), ("pl", pl),
+    ("ru", ru), ("uk", uk), ("tr", tr), ("ja", ja), ("zh-CN", zh_CN), ("zh-TW", zh_TW),
+    ("ko", ko), ("ar", ar), ("hi", hi),
+):
+    TEXTS[_code] = _mod.TEXTS
+
+# v3.8.4: savegame editor texts live in their own file (all 17 languages)
 from .i18n_save_editor import TEXTS as _SAVE_EDITOR_TEXTS  # noqa: E402
 
 for _lang, _texts in _SAVE_EDITOR_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
-LANGUAGE_NAMES = {"en": "English", "de": "Deutsch"}
+# Shown in Settings in this order, each in its own language.
+LANGUAGE_NAMES = {
+    "en": "English",
+    "de": "Deutsch",
+    "fr": "Français",
+    "es": "Español",
+    "it": "Italiano",
+    "pt-BR": "Português (Brasil)",
+    "nl": "Nederlands",
+    "pl": "Polski",
+    "ru": "Русский",
+    "uk": "Українська",
+    "tr": "Türkçe",
+    "ja": "日本語",
+    "zh-CN": "简体中文",
+    "zh-TW": "繁體中文",
+    "ko": "한국어",
+    "ar": "العربية",
+    "hi": "हिन्दी",
+}
+
+# Settings entry for "follow the system language" (config value "").
+AUTO_LANGUAGE_LABEL = "Auto / System"
+
+# Windows reports names such as "French_France" or "Chinese (Simplified)_China";
+# POSIX reports "fr_FR". Both are matched here.
+_LOCALE_PREFIXES = (
+    (("zh_tw", "zh-tw", "zh_hk", "zh-hk", "zh_mo", "zh-hant", "chinese (traditional)",
+      "chinese_taiwan", "chinese_hong kong", "chinese (simplified)_hong kong"), "zh-TW"),
+    (("zh", "chinese"), "zh-CN"),
+    (("pt", "portuguese"), "pt-BR"),
+    (("de", "german"), "de"),
+    (("fr", "french"), "fr"),
+    (("es", "spanish"), "es"),
+    (("it", "italian"), "it"),
+    (("nl", "dutch"), "nl"),
+    (("pl", "polish"), "pl"),
+    (("ru", "russian"), "ru"),
+    (("uk", "ukrainian"), "uk"),
+    (("tr", "turkish"), "tr"),
+    (("ja", "japanese"), "ja"),
+    (("ko", "korean"), "ko"),
+    (("ar", "arabic"), "ar"),
+    (("hi", "hindi"), "hi"),
+    (("en", "english"), "en"),
+)
+
+
+def language_from_locale(name: str) -> str:
+    """Maps a locale name ("fr_FR", "French_France", "zh-Hant-TW" …) to a UI language; "" if none fits."""
+    code = (name or "").strip().lower().replace("-", "_")
+    if not code:
+        return ""
+    for prefixes, lang in _LOCALE_PREFIXES:
+        for prefix in prefixes:
+            p = prefix.replace("-", "_")
+            if code.startswith(p) and (len(code) == len(p) or not code[len(p)].isalpha()):
+                return lang
+    return ""
+
+
+def _windows_ui_locale() -> str:
+    try:
+        import ctypes  # noqa: PLC0415
+
+        lang_id = ctypes.windll.kernel32.GetUserDefaultUILanguage()  # type: ignore[attr-defined]
+        return locale.windows_locale.get(lang_id, "")
+    except Exception:  # noqa: BLE001 - not Windows or no access
+        return ""
 
 
 def detect_language() -> str:
+    """System language if the app has it, otherwise English."""
+    candidates = [_windows_ui_locale()]
     try:
-        code = (locale.getlocale()[0] or "").lower()
+        candidates.append(locale.getlocale()[0] or "")
     except ValueError:
-        code = ""
-    if code.startswith(("de", "german")):
-        return "de"
+        pass
+    import os  # noqa: PLC0415
+
+    candidates += [os.environ.get(k, "") for k in ("LC_ALL", "LC_MESSAGES", "LANG")]
+    for name in candidates:
+        lang = language_from_locale(name)
+        if lang:
+            return lang
     return "en"
+
+
+# Languages that write 1,5 instead of 1.5 (and 1.000 instead of 1,000).
+_DECIMAL_COMMA = {"de", "fr", "es", "it", "pt-BR", "nl", "pl", "ru", "uk", "tr"}
+
+
+def decimal_comma(lang: str) -> bool:
+    return lang in _DECIMAL_COMMA
+
+
+# Steam's own language names for ?l= / store requests. Steam has no Hindi.
+_STEAM_LANGUAGE = {
+    "en": "english", "de": "german", "fr": "french", "es": "spanish", "it": "italian",
+    "pt-BR": "brazilian", "nl": "dutch", "pl": "polish", "ru": "russian", "uk": "ukrainian",
+    "tr": "turkish", "ja": "japanese", "zh-CN": "schinese", "zh-TW": "tchinese",
+    "ko": "koreana", "ar": "arabic", "hi": "english",
+}
+
+
+def steam_language(lang: str) -> str:
+    return _STEAM_LANGUAGE.get(lang, "english")
 
 
 class Translator:

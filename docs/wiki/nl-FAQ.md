@@ -29,6 +29,9 @@ Fouten: open een [issue](https://github.com/Rheinwolf/steam-idle-automation/issu
 **Kan ik Claude, ChatGPT of een andere AI naar de stand vragen?**
 Ja: *Instellingen → AI-assistenten (MCP)*, zie [AI-assistenten](nl-AI-Assistants).
 
+**Welke talen spreekt het programma?**
+Het Python-programma spreekt er 17: Engels, Duits, Frans, Spaans, Italiaans, Portugees (Brazilië), Nederlands, Pools, Russisch, Oekraïens, Turks, Japans, Chinees (vereenvoudigd en traditioneel), Koreaans, Arabisch en Hindi (3.8.3). Met *Instellingen → Taal: Auto / System* volgt het de weergavetaal van Windows en gebruikt het Engels als die taal ontbreekt. Een wijziging geldt na een herstart. Het Flutter-programma spreekt Engels en Duits.
+
 ## Problemen
 
 | Probleem | Oplossing |

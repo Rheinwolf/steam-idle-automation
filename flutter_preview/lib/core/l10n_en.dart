@@ -1180,7 +1180,6 @@ const Map<String, String> enTexts = {
   'Suche nach einer neuen Ludusavi-Datenbank …': 'Looking for a new Ludusavi database …',
   'Die Datenbank wird gerade schon aktualisiert.': 'An update of the database is already running.',
   'Datenbank aktualisieren': 'Update database',
-  'Erweitert': 'Advanced',
   'Orte mit Kennzeichen „save“ (empfohlen)': 'Places tagged "save" (recommended)',
   'Orte mit Kennzeichen „config“ – Einstellungen, Tastenbelegung (empfohlen)': 'Places tagged "config" – settings, key bindings (recommended)',
   'Orte ohne Kennzeichen (empfohlen)': 'Places without a tag (recommended)',
