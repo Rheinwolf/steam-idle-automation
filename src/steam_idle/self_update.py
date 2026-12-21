@@ -28,10 +28,10 @@ Three kinds of copies:
 from __future__ import annotations
 
 import os
+import secrets
 import shutil
 import subprocess
 import sys
-import tempfile
 import zipfile
 from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
@@ -65,6 +65,9 @@ class CopyInfo:
         return self.kind in (KIND_FOLDER, KIND_ONEFILE) and self.folder is not None
 
 
+WRITE_PROBE_TRIES = 5  # folder_writable: a few random names, never thousands
+
+
 def detect_copy(frozen: Optional[bool] = None, executable: Optional[str] = None,
                 meipass: Optional[str] = None) -> CopyInfo:
     """Which kind of copy is running (see the module text)."""
@@ -93,15 +96,36 @@ def data_next_to(data_dir: Path, folder: Path) -> bool:
 
 
 def folder_writable(folder: Path) -> bool:
-    """Can this program write into ``folder``? (an all-users Setup in Program Files: no)"""
+    """Can this program write into ``folder``? (an all-users Setup in Program Files: no)
+
+    v3.8.7: one plain probe file instead of ``tempfile.mkstemp``. On Windows
+    ``mkstemp`` reads "access denied" as "that name is probably a folder" and
+    simply tries the next random name – up to 2,147,483,647 times, because
+    ``os.access`` only looks at the read-only flag and says "writable" for
+    Program Files. Like a key that does not fit and someone who tries the
+    same door two billion times: the window froze for hours on "Check for
+    updates" with an all-users installation.
+    """
     try:
         folder.mkdir(parents=True, exist_ok=True)
-        fd, name = tempfile.mkstemp(prefix=".sia-write-test-", dir=str(folder))
-        os.close(fd)
-        os.unlink(name)
-        return True
     except OSError:
         return False
+    flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, "O_BINARY", 0)
+    for _ in range(WRITE_PROBE_TRIES):
+        probe = folder / f".sia-write-test-{os.getpid()}-{secrets.token_hex(4)}"
+        try:
+            fd = os.open(probe, flags, 0o600)
+        except FileExistsError:
+            continue  # a leftover with the same random name: try another one
+        except OSError:
+            return False  # access denied (or anything else): not writable, answer at once
+        os.close(fd)
+        try:
+            os.unlink(probe)
+        except OSError:
+            pass
+        return True
+    return False
 
 
 # -- unpacking -------------------------------------------------------------------

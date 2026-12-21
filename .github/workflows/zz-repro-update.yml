@@ -10,7 +10,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        variant: [plain, folder, installed]
+        variant: [proof]
     steps:
       - name: Check out (SHA-256 repository)
         shell: bash
