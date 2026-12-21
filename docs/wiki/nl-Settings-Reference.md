@@ -72,6 +72,11 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `free_window_limit` / `free_window_minutes` / `free_cooldown_minutes` | 30 / 90 / 91 | Steams activatielimiet |
 | `free_max_item_rejections` | 3 | overslaan na N weigeringen, 0 = nooit |
 | `free_request_delay` | 1,5 | seconden tussen verzoeken |
+| `free_include_playtests` / `free_playtest_request` | uit / uit | playtests als soort; toegang tot gesloten playtests aanvragen |
+| `free_min_rating` / `free_min_reviews` / `free_keep_unrated` / `free_rating_from_base` | 0 / 0 / uit / aan | minimale beoordeling in %, minimaal aantal recensies, titels zonder recensies houden, beoordeling van het basisspel gebruiken |
+| `free_tags_include` / `free_tags_exclude` / `free_tags_mode` | – / – / any | Steam-tag-ID's gewenst / ongewenst; `any` (één) of `all` (allemaal) |
+| `free_languages` / `free_languages_mode` / `free_language_audio` / `free_keep_unknown` | – / any / uit / aan | Steam-taalnummers; `any` of `all`, alleen met volledige spraak, titels zonder gegevens houden |
+| `free_pause_when_playing` / `free_pause_resume_minutes` | aan / 0 | claimen pauzeren terwijl je speelt; extra minuten na het sluiten van het spel |
 | `free_watch_hours` / `free_watch_claim` | 0 / aan | wachter |
 | `pipeline_loop` | aan | doorlopende lus: volgende pakketten na de wachttijd (de andere pipelinestappen zijn in 3.4.8 verwijderd) |
 

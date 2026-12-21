@@ -4,6 +4,11 @@
 
 Beide programma's delen één versienummer en verschijnen in dezelfde release. Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [3.9.4] – 2026-12-21
+
+Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
+- **Tests:** +16 (`flutter_preview/test/free_filter_test.dart`)
+
 ## [3.9.3] – 2026-12-21
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).

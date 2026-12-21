@@ -72,6 +72,11 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `free_window_limit` / `free_window_minutes` / `free_cooldown_minutes` | 30 / 90 / 91 | limit aktywacji Steam |
 | `free_max_item_rejections` | 3 | pomiń po N odmowach, 0 = nigdy |
 | `free_request_delay` | 1,5 | sekundy między żądaniami |
+| `free_include_playtests` / `free_playtest_request` | wył. / wył. | playtesty jako rodzaj; prośba o dostęp do zamkniętych |
+| `free_min_rating` / `free_min_reviews` / `free_keep_unrated` / `free_rating_from_base` | 0 / 0 / wył. / wł. | minimalna ocena w %, minimalna liczba recenzji, zachowaj tytuły bez recenzji, użyj oceny gry podstawowej |
+| `free_tags_include` / `free_tags_exclude` / `free_tags_mode` | – / – / any | ID tagów Steam chcianych / niechcianych; `any` (jeden) lub `all` (wszystkie) |
+| `free_languages` / `free_languages_mode` / `free_language_audio` / `free_keep_unknown` | – / any / wył. / wł. | numery języków Steam; `any` lub `all`, tylko z pełnym dubbingiem, zachowaj tytuły bez danych |
+| `free_pause_when_playing` / `free_pause_resume_minutes` | wł. / 0 | pauza odbierania, gdy grasz; dodatkowe minuty po zamknięciu gry |
 | `free_watch_hours` / `free_watch_claim` | 0 / wł. | strażnik |
 | `pipeline_loop` | wł. | pętla ciągła: kolejne pakiety po odczekaniu (pozostałe kroki pipeline usunięto w 3.4.8) |
 

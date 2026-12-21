@@ -72,6 +72,11 @@ Sur un écran large, la page Paramètres affiche ses groupes sur jusqu'à trois 
 | `free_window_limit` / `free_window_minutes` / `free_cooldown_minutes` | 30 / 90 / 91 | limite d'activations de Steam |
 | `free_max_item_rejections` | 3 | ignorer après N refus, 0 = jamais |
 | `free_request_delay` | 1,5 | secondes entre requêtes |
+| `free_include_playtests` / `free_playtest_request` | désactivé / désactivé | playtests comme type ; demander l'accès aux fermés |
+| `free_min_rating` / `free_min_reviews` / `free_keep_unrated` / `free_rating_from_base` | 0 / 0 / désactivé / activé | évaluation minimale en %, nombre minimal d'avis, garder les titres sans avis, utiliser l'évaluation du jeu de base |
+| `free_tags_include` / `free_tags_exclude` / `free_tags_mode` | – / – / any | ID de tags Steam voulus / non voulus ; `any` (un) ou `all` (tous) |
+| `free_languages` / `free_languages_mode` / `free_language_audio` / `free_keep_unknown` | – / any / désactivé / activé | numéros de langue Steam ; `any` ou `all`, seulement avec doublage complet, garder les titres sans données |
+| `free_pause_when_playing` / `free_pause_resume_minutes` | activé / 0 | pause pendant que vous jouez ; minutes supplémentaires après la fermeture du jeu |
 | `free_watch_hours` / `free_watch_claim` | 0 / activé | veilleur |
 | `pipeline_loop` | activé | boucle continue : paquets suivants après l’attente (les autres étapes de la pipeline ont été supprimées en 3.4.8) |
 

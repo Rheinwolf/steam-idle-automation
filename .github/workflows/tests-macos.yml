@@ -1,0 +1,158 @@
+name: Tests (macOS)
+
+# v3.9.4: everything that needs a Mac (the iPhone app has ios-native.yml), apart from tests.yml,
+# so that a queue for Macs can be cancelled or restarted without the Linux and Windows checks.
+on:
+  pull_request:
+    # Macs are scarce: drafts skip them, "Ready for review" starts them, back to draft cancels them
+    types: [opened, synchronize, reopened, ready_for_review, converted_to_draft]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-macos-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
+jobs:
+  test-macos:
+    name: test (macos-arm64)
+    if: ${{ !github.event.pull_request.draft }}
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      # SHA-256 repository: actions/checkout is not supported, use plain git.
+      - name: Check out (SHA-256 repository)
+        shell: bash
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth 1 origin "$GITHUB_REF"
+          git checkout -q FETCH_HEAD
+
+      - name: Set up Python + Tkinter (macOS ARM64)
+        run: |
+          brew install python@3.12 python-tk@3.12
+          echo "PYTHON_BIN=$(brew --prefix python@3.12)/libexec/bin/python3" >> "$GITHUB_ENV"
+
+      - name: Install cryptography (phone remote certificates, AES-256-GCM, Argon2id >= 44)
+        run: |
+          "$PYTHON_BIN" -m pip install --break-system-packages "cryptography>=44"
+
+      - name: Compile & verify Tkinter
+        run: |
+          "$PYTHON_BIN" --version
+          "$PYTHON_BIN" -c "import platform, tkinter; print(platform.system(), platform.machine(), 'Tk', tkinter.TkVersion)"
+          "$PYTHON_BIN" -m compileall -q src tests packaging
+
+      - name: Unit tests
+        run: |
+          "$PYTHON_BIN" -m unittest discover -s tests -v
+
+  portable-macos:
+    name: portable build (macos-arm64)
+    if: ${{ !github.event.pull_request.draft }}
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      # SHA-256 repository: actions/checkout is not supported, use plain git.
+      - name: Check out (SHA-256 repository)
+        shell: bash
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth 1 origin "$GITHUB_REF"
+          git checkout -q FETCH_HEAD
+
+      - name: Python + Tkinter + PyInstaller (macOS)
+        run: |
+          brew install python@3.12 python-tk@3.12
+          "$(brew --prefix python@3.12)/libexec/bin/python3" -m venv .venv
+          .venv/bin/python -m pip install --upgrade pip pyinstaller cryptography
+
+      - name: Build + smoke-test the portable files
+        run: |
+          .venv/bin/python packaging/build.py --portable --smoke-test
+
+  flutter-macos:
+    name: Flutter desktop + Setup (macos-arm64)
+    if: ${{ !github.event.pull_request.draft }}
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      # SHA-256 repository: actions/checkout is not supported, use plain git.
+      - name: Check out (SHA-256 repository)
+        shell: bash
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth 1 origin "$GITHUB_REF"
+          git checkout -q FETCH_HEAD
+
+      - name: Set up Flutter (stable)
+        uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
+        with:
+          channel: stable
+          cache: true
+
+      - name: Fetch the pinned SQLite amalgamation (v3.7.6, compiled into the Flutter app)
+        run: |
+          python3 packaging/sqlite_latest.py --fetch
+
+      - name: Build the Flutter app and its Steam helper
+        working-directory: flutter_preview
+        run: |
+          flutter --version
+          flutter pub get
+          flutter build macos --release --build-name 0.0.1
+          (cd worker && dart pub get && dart compile exe bin/steam_worker.dart -o ../build/steam_worker)
+          ls build/macos/Build/Products/Release
+
+      - name: macOS – Portable ZIP, Setup .dmg, start the app
+        shell: bash
+        run: |
+          set -euo pipefail
+          app=flutter_preview/build/macos/Build/Products/Release/SteamIdleAutomation-Flutter.app
+          python3 packaging/macos_setup.py flutter-app --version 0.0.1 --app "$app" --worker flutter_preview/build/steam_worker
+          test -x "$app/Contents/MacOS/steam_worker"
+          # stand-in for the Python app (the real one comes from build.py in the release)
+          ditto "$app" fake/SteamIdleAutomation.app
+          python3 packaging/macos_setup.py setup --version 0.0.1 --python-app fake/SteamIdleAutomation.app --flutter-app "$app"
+          ls -l dist
+          hdiutil attach -nobrowse -mountpoint /tmp/siadmg dist/SteamIdleAutomation-v0.0.1-macOS-Setup.dmg
+          ls -la /tmp/siadmg
+          test -d /tmp/siadmg/SteamIdleAutomation-Flutter.app
+          test -L /tmp/siadmg/Applications
+          hdiutil detach /tmp/siadmg
+          # no GNU timeout on macOS: perl's alarm ends it with SIGALRM (exit 142) if it is still running
+          rc=0; perl -e 'alarm shift; exec @ARGV' 20 "$app/Contents/MacOS/SteamIdleAutomation-Flutter" || rc=$?
+          [ "$rc" = 142 ] || { echo "::error::the Flutter app ended early (exit $rc)"; exit 1; }
+          echo "OK: Portable ZIP and Setup .dmg built, the app runs."
+
+  # Whoever merges looks for "macOS passed (both programs)" on the newest commit. GitHub counts a skipped job
+  # as success, so this one always runs and says plainly when no Mac has checked the commit.
+  macos-gate:
+    name: ${{ github.event.pull_request.draft && 'macOS NOT CHECKED yet, draft (both programs)' || 'macOS passed (both programs)' }}
+    needs: [test-macos, portable-macos, flutter-macos]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Result of the Mac jobs
+        env:
+          DRAFT: ${{ github.event.pull_request.draft || false }}
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          if [ "$DRAFT" = true ]; then
+            echo "::notice::Draft: no Mac has checked this commit. The Mac jobs start with 'Ready for review'."
+            exit 0
+          fi
+          echo "Mac jobs: $RESULTS"
+          for r in $RESULTS; do [ "$r" = success ] || exit 1; done

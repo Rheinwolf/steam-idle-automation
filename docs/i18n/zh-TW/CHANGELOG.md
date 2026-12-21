@@ -9,6 +9,14 @@ Steam Idle Automation 由兩個獨立程式組成，每個程式都有自己的�
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.9.4] – 2026-12-21
+
+### 新增 – Free Packages 精細篩選
+- **依評價、標籤和語言篩選：** Free Packages 可依最低評價（好評率、最少評論數）、想要和不想要的標籤以及語言縮小範圍，也可只保留完整語音的語言。沒有自己評論的 DLC 和試玩版以主程式遊戲的評價計算。不會丟掉任何內容：放寬篩選，項目立即回來。
+- **Playtest 是獨立的類型：** 預設關閉。開放的 Playtest 會直接加入，封閉的只有在你允許時才申請存取。它們不計入 Steam 的啟用上限。
+- **你玩遊戲時暫停領取：** 當執行著不是由本程式啟動的遊戲時，領取會等待，關閉遊戲後繼續，也可設定再多等幾分鐘。預設開啟。
+- **更新之後：** 目錄會向 Steam 查詢一次所有項目的語言（背景約 25 分鐘）。所有選項都在 `config.json`（`free_*`）中。
+
 ## [3.9.3] – 2026-12-21
 
 ### 修正 – 更新視窗與一鍵更新

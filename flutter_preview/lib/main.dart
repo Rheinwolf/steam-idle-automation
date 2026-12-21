@@ -71,7 +71,7 @@ import 'core/store_search.dart';
 import 'core/store_search_texts.dart';
 
 /// The one place for the app version (window, sidebar, debug log).
-const String kAppVersion = '3.9.3';
+const String kAppVersion = '3.9.4';
 
 void main(List<String> args) {
   // v3.9.3: the updater's helper with admin rights – swaps the files and ends, no window.

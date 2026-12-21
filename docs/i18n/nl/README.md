@@ -254,6 +254,7 @@ Het programma spreekt **MCP** (Model Context Protocol), de open standaard die Cl
 | 3.9.1 | Fix: muiswiel scrolde ook het venster achter een dialoog | ✅ |
 | 3.9.2 | Tabblad Store zoeken: hele Steam-catalogus, filters, voorinstellingen, eigen games verbergen | ✅ |
 | 3.9.3 | Updatevenster toont gezamenlijke wijzigingen; update met één klik bij installatie voor alle gebruikers | ✅ |
+| 3.9.4 | Free Packages: fijnfilter op beoordeling, tags en taal, playtests, pauze terwijl je speelt | ✅ |
 
 ## Community
 

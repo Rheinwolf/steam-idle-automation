@@ -72,6 +72,11 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `free_window_limit` / `free_window_minutes` / `free_cooldown_minutes` | 30 / 90 / 91 | Steam's activation limit |
 | `free_max_item_rejections` | 3 | auto-skip after N refusals, 0 = never |
 | `free_request_delay` | 1.5 | seconds between requests |
+| `free_include_playtests` / `free_playtest_request` | off / off | playtests as a type; request access to closed ones |
+| `free_min_rating` / `free_min_reviews` / `free_keep_unrated` / `free_rating_from_base` | 0 / 0 / off / on | minimum rating in %, minimum number of reviews, keep titles without reviews, use the base game's rating |
+| `free_tags_include` / `free_tags_exclude` / `free_tags_mode` | – / – / any | Steam tag IDs wanted / unwanted; `any` or `all` of them |
+| `free_languages` / `free_languages_mode` / `free_language_audio` / `free_keep_unknown` | – / any / off / on | Steam language numbers; `any` or `all`, only with full audio, keep titles without details |
+| `free_pause_when_playing` / `free_pause_resume_minutes` | on / 0 | pause claiming while you play; extra minutes after the game was closed |
 | `free_watch_hours` / `free_watch_claim` | 0 / on | watcher |
 | `pipeline_loop` | on | endless loop: next packages after the cooldown (the other pipeline steps were removed in 3.4.8) |
 

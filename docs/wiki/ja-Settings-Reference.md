@@ -72,6 +72,11 @@
 | `free_window_limit` / `free_window_minutes` / `free_cooldown_minutes` | 30 / 90 / 91 | Steam のアクティベーション上限 |
 | `free_max_item_rejections` | 3 | N 回拒否で自動スキップ、0 = しない |
 | `free_request_delay` | 1.5 | リクエスト間の秒数 |
+| `free_include_playtests` / `free_playtest_request` | オフ / オフ | 種類としてのプレイテスト、非公開のものにアクセスを申請 |
+| `free_min_rating` / `free_min_reviews` / `free_keep_unrated` / `free_rating_from_base` | 0 / 0 / オフ / オン | 最低評価 (%)、最低レビュー数、レビューのないタイトルを残す、本編の評価を使う |
+| `free_tags_include` / `free_tags_exclude` / `free_tags_mode` | – / – / any | 欲しい / 不要な Steam タグ ID、`any`（どれか）または `all`（すべて） |
+| `free_languages` / `free_languages_mode` / `free_language_audio` / `free_keep_unknown` | – / any / オフ / オン | Steam の言語番号、`any` または `all`、フル音声のみ、情報のないタイトルを残す |
+| `free_pause_when_playing` / `free_pause_resume_minutes` | オン / 0 | プレイ中は受け取りを一時停止、ゲームを閉じた後の追加の分数 |
 | `free_watch_hours` / `free_watch_claim` | 0 / オン | ウォッチャー |
 | `pipeline_loop` | オン | 連続ループ:クールダウン後に次のパッケージ(ほかのパイプライン手順は 3.4.8 で削除) |
 

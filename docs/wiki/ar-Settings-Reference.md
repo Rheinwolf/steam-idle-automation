@@ -72,6 +72,11 @@
 | `free_window_limit` / `free_window_minutes` / `free_cooldown_minutes` | 30 / 90 / 91 | حد التفعيل في Steam |
 | `free_max_item_rejections` | 3 | تخطٍّ تلقائي بعد N رفضات، 0 = أبدًا |
 | `free_request_delay` | 1.5 | ثوانٍ بين الطلبات |
+| `free_include_playtests` / `free_playtest_request` | معطّل / معطّل | اختبارات اللعب كنوع؛ طلب الوصول إلى المغلقة |
+| `free_min_rating` / `free_min_reviews` / `free_keep_unrated` / `free_rating_from_base` | 0 / 0 / معطّل / مفعّل | الحد الأدنى للتقييم بالنسبة المئوية، أقل عدد من المراجعات، إبقاء العناوين بلا مراجعات، استخدام تقييم اللعبة الأساسية |
+| `free_tags_include` / `free_tags_exclude` / `free_tags_mode` | – / – / any | معرّفات وسوم Steam المرغوبة / غير المرغوبة؛ `any` (أحدها) أو `all` (كلها) |
+| `free_languages` / `free_languages_mode` / `free_language_audio` / `free_keep_unknown` | – / any / معطّل / مفعّل | أرقام لغات Steam؛ `any` أو `all`، مع الصوت الكامل فقط، إبقاء العناوين بلا بيانات |
+| `free_pause_when_playing` / `free_pause_resume_minutes` | مفعّل / 0 | إيقاف الاسترداد أثناء لعبك؛ دقائق إضافية بعد إغلاق اللعبة |
 | `free_watch_hours` / `free_watch_claim` | 0 / مفعّل | المراقب |
 | `pipeline_loop` | مفعّل | الحلقة المستمرة: الحزم التالية بعد الانتظار (أُزيلت خطوات السلسلة الأخرى في 3.4.8) |
 

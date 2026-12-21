@@ -9,6 +9,14 @@ Steam Idle Automation składa się z dwóch niezależnych programów, każdy z w
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.9.4] – 2026-12-21
+
+### Dodano – Filtr dokładny dla Free Packages
+- **Filtrowanie według ocen, tagów i języka:** Free Packages można zawęzić według minimalnej oceny (udział pozytywnych recenzji, minimalna liczba recenzji), tagów chcianych i niechcianych oraz języków, w razie potrzeby tylko z pełnym dubbingiem. W DLC i demach bez własnych recenzji liczy się ocena gry podstawowej. Nic nie przepada: poluzuj filtr, a tytuły wrócą od razu.
+- **Playtesty są osobnym rodzajem:** domyślnie wyłączonym. Do otwartych playtestów program dołącza od razu, o dostęp do zamkniętych prosi tylko za twoją zgodą. Nie wliczają się do limitu aktywacji Steam.
+- **Odbieranie pauzuje, gdy grasz:** gdy działa gra, której program nie uruchomił, odbieranie czeka i rusza dalej po jej zamknięciu, w razie potrzeby dopiero po kilku dodatkowych minutach. Domyślnie włączone.
+- **Po aktualizacji:** katalog jednorazowo pyta Steam o języki wszystkich tytułów (około 25 minut w tle). Wszystkie opcje są w `config.json` (`free_*`).
+
 ## [3.9.3] – 2026-12-21
 
 ### Naprawiono – Okno aktualizacji i aktualizacja jednym kliknięciem

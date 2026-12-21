@@ -72,6 +72,11 @@
 | `free_window_limit` / `free_window_minutes` / `free_cooldown_minutes` | 30 / 90 / 91 | Steam 활성화 한도 |
 | `free_max_item_rejections` | 3 | N번 거부되면 자동 건너뛰기, 0 = 안 함 |
 | `free_request_delay` | 1.5 | 요청 사이 초 |
+| `free_include_playtests` / `free_playtest_request` | 꺼짐 / 꺼짐 | 종류로서의 플레이테스트, 비공개 플레이테스트 접근 요청 |
+| `free_min_rating` / `free_min_reviews` / `free_keep_unrated` / `free_rating_from_base` | 0 / 0 / 꺼짐 / 켜짐 | 최소 평가(%), 최소 평가 수, 평가 없는 타이틀 유지, 본편의 평가 사용 |
+| `free_tags_include` / `free_tags_exclude` / `free_tags_mode` | – / – / any | 원하는 / 원하지 않는 Steam 태그 ID, `any`(하나라도) 또는 `all`(모두) |
+| `free_languages` / `free_languages_mode` / `free_language_audio` / `free_keep_unknown` | – / any / 꺼짐 / 켜짐 | Steam 언어 번호, `any` 또는 `all`, 전체 음성만, 정보 없는 타이틀 유지 |
+| `free_pause_when_playing` / `free_pause_resume_minutes` | 켜짐 / 0 | 플레이하는 동안 받기 일시 정지, 게임을 닫은 뒤 추가로 기다릴 분 |
 | `free_watch_hours` / `free_watch_claim` | 0 / 켜짐 | 감시자 |
 | `pipeline_loop` | 켜짐 | 연속 루프: 쿨다운 후 다음 패키지 (나머지 파이프라인 단계는 3.4.8에서 제거) |
 

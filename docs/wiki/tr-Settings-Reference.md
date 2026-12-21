@@ -72,6 +72,11 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `free_window_limit` / `free_window_minutes` / `free_cooldown_minutes` | 30 / 90 / 91 | Steam'in aktivasyon sınırı |
 | `free_max_item_rejections` | 3 | N retten sonra otomatik atla, 0 = asla |
 | `free_request_delay` | 1.5 | istekler arası saniye |
+| `free_include_playtests` / `free_playtest_request` | kapalı / kapalı | tür olarak playtestler; kapalı olanlara erişim iste |
+| `free_min_rating` / `free_min_reviews` / `free_keep_unrated` / `free_rating_from_base` | 0 / 0 / kapalı / açık | % olarak en düşük puan, en az inceleme sayısı, incelemesiz oyunları tut, ana oyunun puanını kullan |
+| `free_tags_include` / `free_tags_exclude` / `free_tags_mode` | – / – / any | istenen / istenmeyen Steam etiket kimlikleri; `any` (biri) veya `all` (hepsi) |
+| `free_languages` / `free_languages_mode` / `free_language_audio` / `free_keep_unknown` | – / any / kapalı / açık | Steam dil numaraları; `any` veya `all`, yalnızca tam seslendirmeli, bilgisi olmayanları tut |
+| `free_pause_when_playing` / `free_pause_resume_minutes` | açık / 0 | siz oynarken almayı duraklat; oyun kapandıktan sonraki ek dakikalar |
 | `free_watch_hours` / `free_watch_claim` | 0 / açık | gözcü |
 | `pipeline_loop` | açık | sürekli döngü: beklemeden sonra sıradaki paketler (diğer ardışık düzen adımları 3.4.8’de kaldırıldı) |
 

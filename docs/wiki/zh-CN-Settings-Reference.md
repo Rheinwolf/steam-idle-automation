@@ -72,6 +72,11 @@
 | `free_window_limit` / `free_window_minutes` / `free_cooldown_minutes` | 30 / 90 / 91 | Steam 的激活限制 |
 | `free_max_item_rejections` | 3 | 被拒 N 次后自动跳过，0 = 从不 |
 | `free_request_delay` | 1.5 | 请求之间的秒数 |
+| `free_include_playtests` / `free_playtest_request` | 关 / 关 | Playtest 作为类型；申请封闭 Playtest 的访问 |
+| `free_min_rating` / `free_min_reviews` / `free_keep_unrated` / `free_rating_from_base` | 0 / 0 / 关 / 开 | 最低评价（%）、最少评测数、保留没有评测的条目、使用本体游戏的评价 |
+| `free_tags_include` / `free_tags_exclude` / `free_tags_mode` | – / – / any | 想要 / 不想要的 Steam 标签 ID；`any`（任一）或 `all`（全部） |
+| `free_languages` / `free_languages_mode` / `free_language_audio` / `free_keep_unknown` | – / any / 关 / 开 | Steam 语言编号；`any` 或 `all`、仅完整配音、保留没有信息的条目 |
+| `free_pause_when_playing` / `free_pause_resume_minutes` | 开 / 0 | 你玩游戏时暂停领取；关闭游戏后额外等待的分钟数 |
 | `free_watch_hours` / `free_watch_claim` | 0 / 开 | 监视器 |
 | `pipeline_loop` | 开 | 连续循环:冷却后领取下一批(其余流水线步骤已在 3.4.8 中移除) |
 
