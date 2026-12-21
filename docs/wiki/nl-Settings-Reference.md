@@ -9,7 +9,7 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 |---|---|---|
 | `api_key` | leeg | Steam Web API-key (optioneel, 32 tekens) |
 | `steam_id` | auto | je 17-cijferige SteamID64 |
-| `language` | auto | taal van het programma |
+| `language` | auto | programmataal: leeg = systeemtaal (anders Engels), of een van `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi`; Flutter kent `en` en `de`; geldt na een herstart (3.8.3) |
 | `steam_path` | auto | Steam-map |
 | `steam_library` | `steamclient` | `steamclient` = Steams eigen `steamclient64.dll` (aanbevolen); `game` = debug: de `steam_api64.dll` van een game, anders die van Steam. Het oude `auto` wordt `steamclient` |
 | `check_updates` | aan | bij het starten naar een nieuwe release zoeken |

@@ -9,7 +9,7 @@
 |---|---|---|
 | `api_key` | ख़ाली | Steam Web API कुंजी (वैकल्पिक, 32 अक्षर) |
 | `steam_id` | ऑटो | आपका 17 अंकों का SteamID64 |
-| `language` | ऑटो | प्रोग्राम की भाषा |
+| `language` | ऑटो | प्रोग्राम की भाषा: खाली = सिस्टम भाषा (वरना अंग्रेज़ी), या `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi` में से एक; Flutter केवल `en` और `de` जानता है; पुनः आरंभ के बाद लागू (3.8.3) |
 | `steam_path` | ऑटो | Steam फ़ोल्डर |
 | `steam_library` | `steamclient` | `steamclient` = Steam की अपनी `steamclient64.dll` (सुझाया गया); `game` = डिबग: किसी गेम की `steam_api64.dll`, नहीं तो Steam की अपनी। पुराना `auto` अब `steamclient` बन जाता है |
 | `check_updates` | चालू | शुरू होने पर नई रिलीज़ देखें |

@@ -4,6 +4,15 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [3.8.3] – 2026-12-21
+
+### Eklendi – Program 17 dil konuşuyor
+- **15 yeni dil:** Fransızca, İspanyolca, İtalyanca, Portekizce (Brezilya), Felemenkçe, Lehçe, Rusça, Ukraynaca, Türkçe, Japonca, Çince (Basitleştirilmiş), Çince (Geleneksel), Korece, Arapça ve Hintçe, İngilizce ve Almancaya katıldı – programın yaklaşık 1.480 metninin tamamı, aynı yer tutucularla (bir test her birini denetler).
+- **Sistem dilini izler:** *Ayarlar → Dil* başta *Auto / System* (önerilen) üzerindedir. Program Windows'un görüntüleme dilini (macOS/Linux'ta sistem yerel ayarını) kullanır; bu dil 17 dil arasında değilse İngilizceye döner. Her dil elle de seçilebilir; `config.json` bunu `language` olarak saklar (boş = otomatik). Değişiklik yeniden başlatmadan sonra geçerli olur ve program bunu söyler.
+- **Sayılar ve Steam metinleri uyumlu:** 1,5 yazan diller ondalık virgül kullanır; Steam sayfaları ve başarım adları seçilen dilde istenir (Steam'de Hintçe olmadığı için Hintçe İngilizce kullanır).
+- Tkinter'da sağdan sola düzen olmadığı için Arapça soldan sağa gösterilir. Flutter programı hâlâ İngilizce ve Almanca konuşur.
+- **Testler:** +11 (`tests/test_i18n_detect.py`)
+
 ## [3.8.1] – 2026-12-21
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.

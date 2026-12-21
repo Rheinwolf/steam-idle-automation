@@ -653,6 +653,7 @@ TEXTS = {
     "ach_nothing": "无事可做 – 每个有成就的游戏都已处理或被排除。",
     "ach_summary": "本轮解锁的成就：{count}",
     "language": "语言",
+    "language_restart": "新语言将在程序重新启动后生效。",
     "show": "显示列表",
     "test": "测试（2 分钟）",
     "stop": "停止",

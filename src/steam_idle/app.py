@@ -4617,6 +4617,7 @@ class App:
         self._sync_free_vars_to_settings()
         self._sync_log_secrets()
         chosen = self.vars["language"].get()
+        language_before = s.language
         s.language = next((code for code, name in LANGUAGE_NAMES.items() if name == chosen), "")
         problems += s.validate()
         self._save_settings(s)
@@ -4625,6 +4626,8 @@ class App:
         self._dlog.set_level(s.debug_log_level, header_lines=header_extra)
         self._update_log_file_info()
         dlog_debug("config", f"Settings saved: {format_settings_summary(s)}")
+        if s.language != language_before and Translator(s.language).language != self.t.language:
+            messagebox.showinfo(self.t("title"), Translator(s.language)("language_restart"))
         if problems:
             self.tabs.select(self.settings_tab)
             messagebox.showwarning(self.t("title"), self.t("invalid", fields=", ".join(self.t(p) for p in dict.fromkeys(problems))))

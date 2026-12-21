@@ -653,6 +653,7 @@ TEXTS = {
     "ach_nothing": "Rien à faire – chaque jeu à succès est déjà traité ou exclu.",
     "ach_summary": "Succès débloqués lors de cette session : {count}",
     "language": "Langue",
+    "language_restart": "La nouvelle langue s'applique après le redémarrage du programme.",
     "show": "Afficher la liste",
     "test": "Test (2 min)",
     "stop": "Arrêter",

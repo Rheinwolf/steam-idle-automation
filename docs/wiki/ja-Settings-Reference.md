@@ -9,7 +9,7 @@
 |---|---|---|
 | `api_key` | 空 | Steam Web API キー（任意、32 文字） |
 | `steam_id` | 自動 | 17 桁の SteamID64 |
-| `language` | 自動 | プログラムの言語 |
+| `language` | 自動 | プログラムの言語: 空 = システムの言語（なければ英語）、または `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi` のいずれか。Flutter は `en` と `de` のみ。再起動後に反映 (3.8.3) |
 | `steam_path` | 自動 | Steam フォルダー |
 | `steam_library` | `steamclient` | `steamclient` = Steam 自身の `steamclient64.dll`（推奨）。`game` = デバッグ：いずれかのゲームの `steam_api64.dll`、なければ Steam 自身のもの。以前の `auto` は `steamclient` になります |
 | `check_updates` | オン | 起動時に新しいリリースを確認 |

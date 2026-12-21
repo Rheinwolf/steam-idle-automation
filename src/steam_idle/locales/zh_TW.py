@@ -653,6 +653,7 @@ TEXTS = {
     "ach_nothing": "無事可做 – 每個有成就的遊戲都已處理或被排除。",
     "ach_summary": "本輪解鎖的成就：{count}",
     "language": "語言",
+    "language_restart": "新語言將在程式重新啟動後生效。",
     "show": "顯示列表",
     "test": "測試（2 分鐘）",
     "stop": "停止",

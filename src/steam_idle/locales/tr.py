@@ -653,6 +653,7 @@ TEXTS = {
     "ach_nothing": "Yapılacak bir şey yok – başarımlı her oyun zaten işlendi veya hariç tutuldu.",
     "ach_summary": "Bu turda açılan başarımlar: {count}",
     "language": "Dil",
+    "language_restart": "Yeni dil, program yeniden başlatıldıktan sonra kullanılır.",
     "show": "Listeyi göster",
     "test": "Test (2 dk)",
     "stop": "Durdur",

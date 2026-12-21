@@ -653,6 +653,7 @@ TEXTS = {
     "ach_nothing": "Niente da fare – ogni gioco con obiettivi è già gestito o escluso.",
     "ach_summary": "Obiettivi sbloccati in questa sessione: {count}",
     "language": "Lingua",
+    "language_restart": "La nuova lingua viene usata dopo il riavvio del programma.",
     "show": "Mostra elenco",
     "test": "Test (2 min)",
     "stop": "Ferma",

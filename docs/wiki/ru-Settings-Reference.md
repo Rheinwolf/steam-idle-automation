@@ -9,7 +9,7 @@
 |---|---|---|
 | `api_key` | пусто | ключ Steam Web API (необязательно, 32 символа) |
 | `steam_id` | авто | ваш 17-значный SteamID64 |
-| `language` | авто | язык программы |
+| `language` | авто | язык программы: пусто = язык системы (иначе английский) или один из `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi`; Flutter знает `en` и `de`; действует после перезапуска (3.8.3) |
 | `steam_path` | авто | папка Steam |
 | `steam_library` | `steamclient` | `steamclient` = собственная `steamclient64.dll` от Steam (рекомендуется); `game` = отладка: `steam_api64.dll` какой-нибудь игры, иначе библиотека Steam. Старое `auto` становится `steamclient` |
 | `check_updates` | вкл | искать новый релиз при запуске |

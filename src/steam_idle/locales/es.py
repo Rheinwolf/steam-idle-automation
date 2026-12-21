@@ -653,6 +653,7 @@ TEXTS = {
     "ach_nothing": "Nada que hacer: cada juego con logros ya está tratado o excluido.",
     "ach_summary": "Logros desbloqueados en esta sesión: {count}",
     "language": "Idioma",
+    "language_restart": "El nuevo idioma se usa después de reiniciar el programa.",
     "show": "Mostrar lista",
     "test": "Prueba (2 min)",
     "stop": "Detener",

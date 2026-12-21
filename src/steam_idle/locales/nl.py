@@ -653,6 +653,7 @@ TEXTS = {
     "ach_nothing": "Niets te doen – elke game met achievements is al afgehandeld of uitgesloten.",
     "ach_summary": "Achievements ontgrendeld in deze ronde: {count}",
     "language": "Taal",
+    "language_restart": "De nieuwe taal wordt gebruikt nadat het programma opnieuw is gestart.",
     "show": "Lijst tonen",
     "test": "Test (2 min)",
     "stop": "Stop",

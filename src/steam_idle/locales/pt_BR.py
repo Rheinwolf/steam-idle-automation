@@ -653,6 +653,7 @@ TEXTS = {
     "ach_nothing": "Nada a fazer – todo jogo com conquistas já foi tratado ou está excluído.",
     "ach_summary": "Conquistas desbloqueadas nesta execução: {count}",
     "language": "Idioma",
+    "language_restart": "O novo idioma é usado depois que o programa for reiniciado.",
     "show": "Mostrar lista",
     "test": "Teste (2 min)",
     "stop": "Parar",

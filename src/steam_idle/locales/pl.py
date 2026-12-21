@@ -653,6 +653,7 @@ TEXTS = {
     "ach_nothing": "Nic do zrobienia – każda gra z osiągnięciami jest już obsłużona lub wykluczona.",
     "ach_summary": "Osiągnięcia odblokowane w tym przebiegu: {count}",
     "language": "Język",
+    "language_restart": "Nowy język zostanie użyty po ponownym uruchomieniu programu.",
     "show": "Pokaż listę",
     "test": "Test (2 min)",
     "stop": "Stop",

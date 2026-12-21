@@ -4,6 +4,15 @@
 
 Entrambi i programmi condividono lo stesso numero di versione e vengono pubblicati insieme. Una versione assente qui non contiene modifiche a questo programma.
 
+## [3.8.3] – 2026-12-21
+
+### Aggiunto – Il programma parla 17 lingue
+- **15 nuove lingue:** francese, spagnolo, italiano, portoghese (Brasile), olandese, polacco, russo, ucraino, turco, giapponese, cinese (semplificato), cinese (tradizionale), coreano, arabo e hindi si aggiungono a inglese e tedesco – tutti i circa 1.480 testi del programma, con gli stessi segnaposto (un test li controlla uno per uno).
+- **Segue la lingua di sistema:** *Impostazioni → Lingua* parte da *Auto / System* (consigliato). Il programma usa allora la lingua di visualizzazione di Windows (su macOS/Linux la localizzazione di sistema) e torna all'inglese se quella lingua non è tra le 17. Ogni lingua si può anche scegliere a mano; `config.json` la salva come `language` (vuoto = automatico). Un cambio vale dopo un riavvio, e il programma lo dice.
+- **Numeri e testi di Steam coerenti:** le lingue che scrivono 1,5 usano la virgola decimale, e le pagine di Steam e i nomi degli obiettivi sono richiesti nella lingua scelta (l'hindi usa l'inglese, perché Steam non ha l'hindi).
+- L'arabo è mostrato da sinistra a destra, perché Tkinter non ha un layout da destra a sinistra. Il programma Flutter parla ancora inglese e tedesco.
+- **Test:** +11 (`tests/test_i18n_detect.py`)
+
 ## [3.8.1] – 2026-12-21
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).

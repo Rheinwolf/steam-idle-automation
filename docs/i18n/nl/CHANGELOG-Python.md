@@ -4,6 +4,15 @@
 
 Beide programma's delen één versienummer en verschijnen in dezelfde release. Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [3.8.3] – 2026-12-21
+
+### Toegevoegd – Het programma spreekt 17 talen
+- **15 nieuwe talen:** Frans, Spaans, Italiaans, Portugees (Brazilië), Nederlands, Pools, Russisch, Oekraïens, Turks, Japans, Chinees (vereenvoudigd), Chinees (traditioneel), Koreaans, Arabisch en Hindi komen bij Engels en Duits – alle ongeveer 1.480 teksten van het programma, met dezelfde plaatsaanduidingen (een test controleert ze allemaal).
+- **Volgt de systeemtaal:** *Instellingen → Taal* begint op *Auto / System* (aanbevolen). Het programma gebruikt dan de weergavetaal van Windows (op macOS/Linux de systeemlocale) en valt terug op Engels als die taal niet bij de 17 hoort. Elke taal kan ook met de hand worden gekozen; `config.json` bewaart ze als `language` (leeg = automatisch). Een wijziging geldt na een herstart, en het programma meldt dat.
+- **Getallen en Steam-teksten passen erbij:** talen die 1,5 schrijven krijgen een decimale komma, en Steam-pagina's en prestatienamen worden in de gekozen taal opgevraagd (Hindi gebruikt Engels, omdat Steam geen Hindi heeft).
+- Arabisch wordt van links naar rechts getoond, omdat Tkinter geen rechts-naar-links-opmaak kent. Het Flutter-programma spreekt nog steeds Engels en Duits.
+- **Tests:** +11 (`tests/test_i18n_detect.py`)
+
 ## [3.8.1] – 2026-12-21
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
