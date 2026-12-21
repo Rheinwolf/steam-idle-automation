@@ -19,6 +19,13 @@ Odbieranie wymaga logowania do sklepu Steam (ciasteczka `sessionid` + `steamLogi
 - **Tylko lista życzeń**, pomijaj ignorowane, pomijaj posiadane.
 - Wklej listę SubID z **SteamDB**.
 
+### Filtr dokładny dla Free Packages (3.9.4)
+
+- **Filtrowanie według ocen, tagów i języka:** Free Packages można zawęzić według minimalnej oceny (udział pozytywnych recenzji, minimalna liczba recenzji), tagów chcianych i niechcianych oraz języków, w razie potrzeby tylko z pełnym dubbingiem. W DLC i demach bez własnych recenzji liczy się ocena gry podstawowej. Nic nie przepada: poluzuj filtr, a tytuły wrócą od razu.
+- **Playtesty są osobnym rodzajem:** domyślnie wyłączonym. Do otwartych playtestów program dołącza od razu, o dostęp do zamkniętych prosi tylko za twoją zgodą. Nie wliczają się do limitu aktywacji Steam.
+- **Odbieranie pauzuje, gdy grasz:** gdy działa gra, której program nie uruchomił, odbieranie czeka i rusza dalej po jej zamknięciu, w razie potrzeby dopiero po kilku dodatkowych minutach. Domyślnie włączone.
+- **Po aktualizacji:** katalog jednorazowo pyta Steam o języki wszystkich tytułów (około 25 minut w tle). Wszystkie opcje są w `config.json` (`free_*`).
+
 ## Sprawdzenia przed odebraniem (3.0.5)
 
 Program pyta Steam, co już posiadasz, co jest na liście życzeń i ignorowanych, i pomija pakiety, które Steam i tak by odrzucił (DLC bez gry podstawowej, brak strony w sklepie). Oszczędza czas i aktywacje.

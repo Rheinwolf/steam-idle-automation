@@ -19,6 +19,13 @@ Para resgatar é preciso login na loja Steam (cookies `sessionid` + `steamLoginS
 - **Só lista de desejos**, pular ignorados, pular o que você já tem.
 - Colar uma lista de SubIDs do **SteamDB**.
 
+### Filtro fino para Free Packages (3.9.4)
+
+- **Filtrar por avaliação, tags e idioma:** O Free Packages pode ser refinado por avaliação mínima (parcela de análises positivas, número mínimo de análises), tags desejadas e indesejadas e idiomas, se quiser só com dublagem completa. Em DLC e demos sem análises próprias vale a avaliação do jogo base. Nada é jogado fora: afrouxe o filtro e os títulos voltam na hora.
+- **Playtests são um tipo próprio:** desligado por padrão. O programa entra direto nos playtests abertos; nos fechados só pede acesso se você permitir. Eles não contam para o limite de ativações da Steam.
+- **O resgate pausa enquanto você joga:** quando roda um jogo que o programa não iniciou, o resgate espera e continua assim que você o fecha, se quiser só depois de alguns minutos extras. Ligado por padrão.
+- **Depois de atualizar:** o catálogo pergunta uma vez à Steam os idiomas de todos os títulos (cerca de 25 minutos em segundo plano). Todas as opções ficam em `config.json` (`free_*`).
+
 ## Verificações antes de resgatar (3.0.5)
 
 O programa pergunta à Steam o que você já tem, o que está na lista de desejos e de ignorados, e pula pacotes que a Steam recusaria de qualquer jeito (DLC sem jogo base, sem página na loja). Economiza tempo e ativações.

@@ -19,6 +19,13 @@ Pour récupérer, il faut une connexion au magasin Steam (cookies `sessionid` + 
 - **Seulement la liste de souhaits**, ignorer les apps ignorées, ignorer ce que vous possédez.
 - Coller une liste de SubID depuis **SteamDB**.
 
+### Filtre fin pour Free Packages (3.9.4)
+
+- **Filtrer par évaluation, tags et langue :** Free Packages peut être affiné par évaluation minimale (part d'avis positifs, nombre minimal d'avis), tags voulus et non voulus, et langues, au choix seulement avec doublage complet. Pour les DLC et démos sans avis propres, l'évaluation du jeu de base compte. Rien n'est jeté : assouplissez le filtre et les titres reviennent aussitôt.
+- **Les playtests sont un type à part :** désactivé par défaut. Le programme rejoint directement les playtests ouverts ; pour les fermés, il ne demande l'accès que si vous l'autorisez. Ils ne comptent pas dans la limite d'activation de Steam.
+- **La récupération fait une pause pendant que vous jouez :** quand un jeu que le programme n'a pas lancé est en cours, la récupération attend et reprend dès que vous le fermez, au choix après quelques minutes de plus. Activé par défaut.
+- **Après la mise à jour :** le catalogue demande une fois à Steam les langues de tous les titres (environ 25 minutes en arrière-plan). Toutes les options sont dans `config.json` (`free_*`).
+
 ## Vérifications avant récupération (3.0.5)
 
 Le programme demande à Steam ce que vous possédez déjà, ce qui est dans votre liste de souhaits et d'ignorés, et saute les paquets que Steam refuserait de toute façon (DLC sans jeu de base, pas de page magasin). Économise du temps et des activations.

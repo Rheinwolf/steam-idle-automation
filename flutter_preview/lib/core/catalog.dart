@@ -36,7 +36,8 @@ const int kCatCategoryCards = 29;
 const int kCatKindNoStore = -1;
 // v3.9.2: the Store search fields (reviews, release date, platforms, tags …). Entries
 // answered before (dv < kCatDetailsVersion) are asked again once, after the never-asked ones.
-const int kCatDetailsVersion = 2;
+// v3.9.4: 3 = with the supported languages
+const int kCatDetailsVersion = 3;
 const int kCatTagsKept = 20; // the store page shows 20 tags per app, ordered by votes
 const int kCatPlatformWindows = 1;
 const int kCatPlatformMac = 2;
@@ -114,6 +115,8 @@ class CatalogApp {
     this.dev = '',
     this.pub = '',
     this.dv = 0,
+    this.langs = const [],
+    this.audio = const [],
   });
   String name;
   int modified;
@@ -143,6 +146,8 @@ class CatalogApp {
   String dev; // developers, comma separated
   String pub; // publishers, comma separated
   int dv;
+  List<int> langs; // v3.9.4: ELanguage numbers the app supports at all
+  List<int> audio; // … and those with full audio
 
   String get kindName {
     final k = kind;
@@ -186,6 +191,8 @@ class CatalogApp {
         if (cats.isNotEmpty) out['cats'] = cats;
         if (dev.isNotEmpty) out['dev'] = dev;
         if (pub.isNotEmpty) out['pub'] = pub;
+        if (langs.isNotEmpty) out['langs'] = langs;
+        if (audio.isNotEmpty) out['audio'] = audio;
       }
     }
     return out;
@@ -221,6 +228,8 @@ class CatalogApp {
       dev: v['dev'] is String ? v['dev'] as String : '',
       pub: v['pub'] is String ? v['pub'] as String : '',
       dv: v['dv'] is int ? v['dv'] as int : 0,
+      langs: _ints(v['langs']),
+      audio: _ints(v['audio']),
     );
   }
 }
@@ -414,6 +423,16 @@ class SteamCatalog {
     int i(Object? x, [int d = 0]) =>
         x is num ? x.toInt() : (int.tryParse('${x ?? ''}') ?? d);
     e.dv = kCatDetailsVersion;
+    // v3.9.4: interface, full audio or subtitles in a language count as "supported"
+    final langs = <int>{}, audio = <int>{};
+    for (final row in item['supported_languages'] is List ? item['supported_languages'] as List : const []) {
+      if (row is! Map || row['elanguage'] is! num) continue;
+      final id = (row['elanguage'] as num).toInt();
+      if (row['supported'] == true || row['full_audio'] == true || row['subtitles'] == true) langs.add(id);
+      if (row['full_audio'] == true) audio.add(id);
+    }
+    e.langs = langs.toList()..sort();
+    e.audio = audio.toList()..sort();
     e.released = i(release['steam_release_date'] ?? release['original_release_date']);
     final reviews = item['reviews'] is Map ? item['reviews'] as Map : const {};
     final summary = reviews['summary_filtered'] is Map
@@ -620,6 +639,7 @@ Uri catalogStoreItemsUri(List<int> appids, {String country = 'DE'}) =>
           'include_reviews': true,
           'include_platforms': true,
           'include_tag_count': kCatTagsKept,
+          'include_supported_languages': true, // v3.9.4: fine filter
         },
       }),
     });

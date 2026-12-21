@@ -278,6 +278,7 @@ steam-idle serve playtime
 | 3.9.1 | Fix: mouse wheel scrolled the window behind a dialog as well | ✅ |
 | 3.9.2 | Store search tab: whole Steam catalog, filters, presets, hide owned games | ✅ |
 | 3.9.3 | Update window shows shared changes; one-click update for all-users installations | ✅ |
+| 3.9.4 | Free Packages: fine filter by rating, tags and language, playtests, pause while you play | ✅ |
 | 3.9.5 | Idling pauses while you play on another device (e.g. Steam Deck) | ✅ |
 | 3.9.6 | Collections fill themselves by rules (demos, 100 %, genre, tags, rating …), with preview and backup | ✅ |
 | 3.9.7 | Unlock pace like a playthrough: order and pauses from the worldwide rates or a friend's public profile | ✅ |

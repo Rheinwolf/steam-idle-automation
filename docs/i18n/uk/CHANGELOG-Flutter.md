@@ -20,6 +20,11 @@
 Власних змін немає – див. [спільний журнал змін](CHANGELOG.md).
 - **Тести:** +17 (`flutter_preview/test/other_device_test.dart`)
 
+## [3.9.4] – 2026-12-21
+
+Власних змін немає – див. [спільний журнал змін](CHANGELOG.md).
+- **Тести:** +16 (`flutter_preview/test/free_filter_test.dart`)
+
 ## [3.9.3] – 2026-12-21
 
 Власних змін немає – див. [спільний журнал змін](CHANGELOG.md).

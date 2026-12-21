@@ -30,6 +30,14 @@ Steam Idle Automation bestaat uit twee zelfstandige programma's, elk met een eig
 - **Twee bronnen:** je aangemelde Steam-apparaten (Steam-login; noemt het apparaat en werkt zelfs als op de Deck precies de game draait die hier geïdled wordt) en je Steam-profiel (Web-API-sleutel, openbaar profiel). Geen antwoord geldt nooit als „speelt niet”.
 - **Instelbaar** onder *Instellingen → Spelen op een ander apparaat*: pauzeren of alleen loggen, per functie (speeltijd, prestaties, kaarten), controle-interval, wachttijd, wat er gebeurt als Steam zwijgt, niet-Steam-games, apparaten die niet meetellen. *Nu controleren* laat zien wat Steam meldt. Alle opties in `config.json` (`other_device_*`).
 
+## [3.9.4] – 2026-12-21
+
+### Toegevoegd – Fijnfilter voor Free Packages
+- **Filteren op beoordeling, tags en taal:** Free Packages kun je verfijnen op minimale beoordeling (aandeel positieve recensies, minimaal aantal recensies), gewenste en ongewenste tags en talen, desgewenst alleen met volledige spraak. Bij DLC en demo's zonder eigen recensies telt de beoordeling van het basisspel. Er wordt niets weggegooid: versoepel het filter en de titels zijn meteen terug.
+- **Playtests zijn een eigen soort:** standaard uit. Aan open playtests doet het programma direct mee, bij gesloten vraagt het alleen toegang aan als je dat toestaat. Ze tellen niet mee voor Steams activeringslimiet.
+- **Claimen pauzeert terwijl je speelt:** draait er een spel dat het programma niet heeft gestart, dan wacht het claimen en gaat het verder zodra je het sluit, desgewenst pas na een paar extra minuten. Standaard aan.
+- **Na de update:** de catalogus vraagt Steam één keer naar de talen van alle titels (ongeveer 25 minuten op de achtergrond). Alle opties staan in `config.json` (`free_*`).
+
 ## [3.9.3] – 2026-12-21
 
 ### Opgelost – Updatevenster en update met één klik

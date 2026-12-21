@@ -60,7 +60,8 @@ from .freepackages import (CLAIM_AUTH_ERROR, CLAIM_CHECKING, CLAIM_CLAIMING, CLA
                            normalize_store_sort, normalize_view_sort, scan_sort_for, sort_view_entries, sort_view_items,
                            STEAM_FREE_HOURLY_LIMIT, BatchClaimStats, ClaimedHistory, FreeItem, FreePackageCache,
                            FreePackagesError, FreeSearchFilter, SkippedEntry, SteamWebSession,
-                           achievement_potential, apply_cached_achievements, base_not_added_reason, claim_free_batch, claim_free_license,
+                           achievement_potential, apply_cached_achievements, base_not_added_reason, claim_free_batch, claim_free_license, join_playtest,
+                           PLAYTEST_GRANTED, PLAYTEST_GRANTED_TEXT, PLAYTEST_REQUESTED_TEXT,
                            collect_store_candidates, load_claimed, load_free_cache,
                            parse_subid_import, preset_filter, probe_cooldown_ready, resolve_free_subid, no_free_sub_detail, store_page_reason,
                            save_claimed, save_free_cache, search_free_store_page, sort_free_items,
@@ -80,6 +81,7 @@ from .steam_login import LoginCaptureResult, capture_steam_login, clear_login_pr
 from .steamworks import SteamworksError, find_dll
 from .virtual_table import VirtualTable
 from .collections_window import CollectionsWindowMixin
+from .free_filter_tab import FreeFilterMixin
 from .store_search_tab import StoreSearchTabMixin
 from .server_mode_ui import ServerModeMixin
 from .unlock_pacing_ui import UnlockPacingMixin
@@ -430,7 +432,7 @@ UPDATE_RECHECK_MS = 6 * 60 * 60 * 1000  # v3.6.8: look for a new version every 6
 UPDATE_PENDING_MS = 15 * 60 * 1000  # v3.9.3: new release, its update file is still being uploaded
 
 
-class App(StoreSearchTabMixin, CollectionsWindowMixin, UnlockPacingMixin, ServerModeMixin):
+class App(StoreSearchTabMixin, FreeFilterMixin, CollectionsWindowMixin, UnlockPacingMixin, ServerModeMixin):
     _pt_random_seed: Optional[int] = None
     _ach_protected_retry: frozenset[int] = frozenset()  # titles the user sent back via "Retry protected"
 
@@ -485,6 +487,7 @@ class App(StoreSearchTabMixin, CollectionsWindowMixin, UnlockPacingMixin, Server
         self._card_ui_hook = None
         self._play_detector = play_detect.PlayDetector()
         self._play_next_check = 0.0
+        self._ff_init()   # v3.9.4: Free Packages fine filter + pause while playing
         self._other_watch = other_device.Watcher()
         self._other_prober = other_device.Prober(community=self._community_opener)
         self._other_next_check = 0.0
@@ -989,6 +992,7 @@ class App(StoreSearchTabMixin, CollectionsWindowMixin, UnlockPacingMixin, Server
             ("free_include_software", "free_type_software"),
             ("free_include_soundtracks", "free_type_soundtracks"),
             ("free_include_mods", "free_type_mods"),
+            ("free_include_playtests", "free_type_playtests"),
         ):
             self.vars[attr] = tk.BooleanVar(value=getattr(s, attr))
             ttk.Checkbutton(types_row, text=t(label_key), variable=self.vars[attr],
@@ -1062,6 +1066,7 @@ class App(StoreSearchTabMixin, CollectionsWindowMixin, UnlockPacingMixin, Server
         ttk.Label(watch_row, textvariable=self.vars["free_watch_status"], style="Muted.TLabel").pack(side="left")
         watch_row.grid(row=6, column=1, sticky="w", pady=1)
         self._update_free_watch_status()
+        self._ff_build(flt_grp, 7)   # v3.9.4: rating, tags, languages, playtests, pause while playing
 
         self.vars["free_filter_summary"] = tk.StringVar(value="")
         ttk.Label(flt_grp, textvariable=self.vars["free_filter_summary"], style="Muted.TLabel",
@@ -2464,6 +2469,9 @@ class App(StoreSearchTabMixin, CollectionsWindowMixin, UnlockPacingMixin, Server
                 return True
 
             try:
+                if item.playtest_of is not None:
+                    self._join_single_playtest(item, session, ui)
+                    return
                 if self.settings.free_precheck and skip_for_base_game("before"):
                     return
                 subid = item.subid
@@ -2644,12 +2652,39 @@ class App(StoreSearchTabMixin, CollectionsWindowMixin, UnlockPacingMixin, Server
         finally:
             menu.grab_release()
 
+    def _join_single_playtest(self, item: FreeItem, session: SteamWebSession, ui) -> None:
+        """Right-click → claim on a playtest: you chose it yourself, so a closed one is requested."""
+        name = item.display_name
+        status, detail, state = join_playtest(int(item.playtest_of or 0), session, request_access=True)
+        ok = status in (CLAIM_OK, CLAIM_OWNED)
+        if ok or status == CLAIM_SKIPPED:
+            with self._claimed_lock:
+                hist = load_claimed(cfg.CLAIMED_FREE_FILE)
+                if ok:
+                    hist.record_playtest(item, state)
+                else:
+                    hist.record_skipped(item, detail, category=SKIP_CAT_NO_FREE_SUB)
+                save_claimed(hist, cfg.CLAIMED_FREE_FILE)
+                self._manual_skip_overlay[item.key] = None
+        msg = f"🧪 {name}: {detail}" if ok else self.t("free_single_failed", name=name, detail=detail)
+
+        def show() -> None:
+            self._upsert_free_row(item, status, detail)
+            self._invalidate_owned_cache(include_steam=False)
+            self._refresh_skipped_card_count()
+            self._render_free_table(force=True)
+            self._append(msg)
+            self.status.set(msg)
+        ui(show)
+
     def _on_free_row_activate(self, _index: int, entry: tuple[FreeItem, str, str]) -> None:
         item = entry[0]
         if item.appid:
             url = f"https://store.steampowered.com/app/{item.appid}/"
         elif item.subid:
             url = f"https://store.steampowered.com/sub/{item.subid}/"
+        elif item.playtest_of:
+            url = f"https://store.steampowered.com/app/{item.playtest_of}/"
         else:
             return
         dlog_debug("ui", f"Opening Free Package Steam URL: {url}")
@@ -2761,10 +2796,10 @@ class App(StoreSearchTabMixin, CollectionsWindowMixin, UnlockPacingMixin, Server
         else:
             menu.add_command(label=t("free_ctx_skip"), command=lambda it=item: self._manual_skip_free_item(it))
         menu.add_separator()
-        if item.appid or item.subid:
+        if item.filter_appid or item.subid:
             menu.add_command(label=t("free_ctx_open_steam"), command=lambda e=entry: self._on_free_row_activate(0, e))
-            id_text = str(item.appid) if item.appid else str(item.subid)
-            id_label = f"App {item.appid}" if item.appid else f"Sub {item.subid}"
+            id_text = str(item.filter_appid or item.subid)
+            id_label = f"App {item.filter_appid}" if item.filter_appid else f"Sub {item.subid}"
 
             def _copy_id(val: str = id_text, lbl: str = id_label) -> None:
                 try:
@@ -2897,6 +2932,7 @@ class App(StoreSearchTabMixin, CollectionsWindowMixin, UnlockPacingMixin, Server
         else:
             self._free_eta_last_tick = None
         self._check_own_play(now)
+        self._ff_check_play(now)
         self._check_other_device(now)
         self._check_schedule(now)
         self._tray_tick(now)
@@ -7426,7 +7462,7 @@ class App(StoreSearchTabMixin, CollectionsWindowMixin, UnlockPacingMixin, Server
         s = self.settings
         for attr in (
             "free_include_games", "free_include_demos", "free_include_dlc",
-            "free_include_software", "free_include_soundtracks", "free_include_mods",
+            "free_include_software", "free_include_soundtracks", "free_include_mods", "free_include_playtests",
             "free_only_achievements", "free_only_trading_cards", "free_skip_owned",
             "free_owned_from_steam", "free_precheck", "free_skip_ignored", "free_only_wishlist", "free_only_promos",
             "free_save_cookies", "free_cooldown_probe_enabled", "pipeline_loop",
@@ -7493,6 +7529,7 @@ class App(StoreSearchTabMixin, CollectionsWindowMixin, UnlockPacingMixin, Server
             include_software=s.free_include_software,
             include_soundtracks=s.free_include_soundtracks,
             include_mods=s.free_include_mods,
+            include_playtests=s.free_include_playtests,
             only_achievements=s.free_only_achievements,
             only_trading_cards=s.free_only_trading_cards,
             term=s.free_search_term,
@@ -7503,7 +7540,7 @@ class App(StoreSearchTabMixin, CollectionsWindowMixin, UnlockPacingMixin, Server
     def _free_filter_signature(self, flt: FreeSearchFilter) -> tuple:
         return (
             flt.include_games, flt.include_demos, flt.include_dlc,
-            flt.include_software, flt.include_soundtracks, flt.include_mods,
+            flt.include_software, flt.include_soundtracks, flt.include_mods, flt.include_playtests,
             flt.only_achievements, flt.only_trading_cards,
             flt.term.strip().lower(), flt.sort_by, flt.skip_owned,
         )
@@ -7526,6 +7563,7 @@ class App(StoreSearchTabMixin, CollectionsWindowMixin, UnlockPacingMixin, Server
         self.vars["free_include_software"].set(flt.include_software)
         self.vars["free_include_soundtracks"].set(flt.include_soundtracks)
         self.vars["free_include_mods"].set(flt.include_mods)
+        self.vars["free_include_playtests"].set(flt.include_playtests)
         self.vars["free_only_achievements"].set(flt.only_achievements)
         self.vars["free_only_trading_cards"].set(flt.only_trading_cards)
         # Presets scan in the Store's relevance order; achievement presets list the most achievements first.
@@ -7547,8 +7585,11 @@ class App(StoreSearchTabMixin, CollectionsWindowMixin, UnlockPacingMixin, Server
             ("free_include_mods", "free_type_mods"),
         )
         enabled = [t(lbl) for attr, lbl in type_map if self.vars[attr].get()]
+        playtests = bool(self.vars["free_include_playtests"].get())
         if len(enabled) == len(type_map):
-            parts.append(t("free_preset_all"))
+            parts.append(t("free_preset_all") + (" + " + t("free_type_playtests") if playtests else ""))
+        elif playtests:
+            parts.append(", ".join(enabled + [t("free_type_playtests")]))
         elif enabled:
             parts.append(", ".join(enabled))
         else:
@@ -7875,6 +7916,8 @@ class App(StoreSearchTabMixin, CollectionsWindowMixin, UnlockPacingMixin, Server
             id_str = f"App {item.appid} · Sub {item.subid}"
         elif item.appid:
             id_str = f"App {item.appid}"
+        elif item.playtest_of:
+            id_str = f"🧪 App {item.playtest_of}"
         else:
             id_str = f"Sub {item.subid}"
         ach_str = f"🏆 {item.achievements:,}" if item.achievements is not None else "–"
@@ -7922,8 +7965,10 @@ class App(StoreSearchTabMixin, CollectionsWindowMixin, UnlockPacingMixin, Server
 
     def _free_list_filter(self, item: FreeItem) -> Optional[tuple[str, str]]:
         s = self.settings
-        return list_filter_reason(item.appid, item.subid, self._store_userdata,
-                                  skip_ignored=s.free_skip_ignored, only_wishlist=s.free_only_wishlist)
+        hit = list_filter_reason(item.filter_appid, item.subid, self._store_userdata,
+                                 skip_ignored=s.free_skip_ignored, only_wishlist=s.free_only_wishlist)
+        # v3.9.4: rating, tags, languages. Unknown details filter nothing here – the claimer asks first.
+        return hit if hit is not None else self._ff.reason(item.filter_appid)
 
     def _on_free_checks_changed(self) -> None:
         self._sync_free_vars_to_settings()
@@ -8180,7 +8225,7 @@ class App(StoreSearchTabMixin, CollectionsWindowMixin, UnlockPacingMixin, Server
         """An expired login is renewed from the Mini-Browser profile, at most every six hours."""
         now = time.monotonic()
         if (res.states.get("devices") != other_device.DENIED or self.pipeline_active or self._login_active
-                or now < self._other_renew_at or not cfg.LOGIN_PROFILE_DIR.is_dir()):
+                or now < self._other_renew_at):
             return
         self._other_renew_at = now + 6 * 3600
         self._restore_login_from_profile(renew=True)
@@ -10941,6 +10986,13 @@ class App(StoreSearchTabMixin, CollectionsWindowMixin, UnlockPacingMixin, Server
         if hours <= 0 or self._free_watch_busy or self.pipeline_active:
             return
         if self._free_watch_state.is_due(hours):
+            # v3.9.4: you are playing – look again in a minute instead of claiming now
+            now = time.monotonic()
+            if now < self._ff_watch_after:
+                return
+            if self.settings.free_watch_claim and self._ff_playing_now():
+                self._ff_watch_after = now + 60.0
+                return
             self._run_free_watch(manual=False)
 
     def _run_free_watch(self, manual: bool = False) -> None:
@@ -11174,8 +11226,12 @@ class App(StoreSearchTabMixin, CollectionsWindowMixin, UnlockPacingMixin, Server
 
         def check(item: FreeItem) -> Optional[tuple[str, str, bool]]:
             flt_hit = self._free_list_filter(item)
+            if flt_hit is None:
+                flt_hit = self._ff_verdict_now(item.filter_appid)
             if flt_hit is not None:
                 return SKIP_CAT_OTHER, flt_hit[1], False
+            if item.playtest_of is not None:
+                return None   # no price, no SubID, no base game to check: the join button decides
             if item.appid is not None and (s.free_only_promos or (s.free_precheck and not s.free_include_demos)):
                 info = cache.get(item.appid)
                 if info is None:
@@ -11255,6 +11311,7 @@ class App(StoreSearchTabMixin, CollectionsWindowMixin, UnlockPacingMixin, Server
             self._free_scan_complete = entry.complete
         self._update_free_matches_card()
         self._render_free_table(force=True, reset_scroll=True)
+        self._ff_load_missing()
         state_txt = self.t("free_cache_complete") if entry.complete else self.t("free_cache_partial")
         self.free_status_var.set(self.t(
             "free_cache_loaded",
@@ -11324,9 +11381,13 @@ class App(StoreSearchTabMixin, CollectionsWindowMixin, UnlockPacingMixin, Server
                     aid, sid = item.appid, item.subid
                     already = ((aid is not None and (aid in owned_apps or aid in hist_apps))
                                or (sid is not None and (sid in owned_subs or sid in hist_subs)))
+                    joined = hist.playtests.get(item.playtest_of) if item.playtest_of is not None else None
                     filtered = self._free_list_filter(item)
                     if already:
                         st_code, detail = CLAIM_OWNED, "already in library"
+                    elif joined is not None:
+                        st_code = CLAIM_OWNED
+                        detail = PLAYTEST_GRANTED_TEXT if joined[0] == PLAYTEST_GRANTED else PLAYTEST_REQUESTED_TEXT
                     elif filtered is not None:
                         st_code, detail = CLAIM_SKIPPED, filtered[1]
                     else:
@@ -11523,6 +11584,7 @@ class App(StoreSearchTabMixin, CollectionsWindowMixin, UnlockPacingMixin, Server
                             self._free_catalog_items = list(entry.items)
                             self._free_total_matches = max(entry.total, len(entry.items))
                             self._free_scan_complete = entry.complete
+                        self._ff_load_missing()
                         self._render_free_table(force=True)
                         owned_apps, owned_subs, hist = self._owned_sets_fast()
                         owned_cnt = sum(
@@ -11846,6 +11908,7 @@ class App(StoreSearchTabMixin, CollectionsWindowMixin, UnlockPacingMixin, Server
 
         self.pipeline_active = True
         self.pipeline_stop.clear()
+        self._ff_check_play(time.monotonic(), force=True)   # already playing? then wait from the start
         self._free_eta_last_tick = time.monotonic()
         self._free_session_claimed = 0
         self._free_session_skipped = 0
@@ -11917,7 +11980,7 @@ class App(StoreSearchTabMixin, CollectionsWindowMixin, UnlockPacingMixin, Server
                                        self.settings.free_sort_by, self._free_random_seed)
             pending: list[FreeItem] = []
             for it in catalog:
-                if it.key in history.skipped:
+                if it.key in history.skipped or (it.playtest_of is not None and it.playtest_of in history.playtests):
                     continue
                 if self._free_list_filter(it) is not None:
                     continue
@@ -12060,7 +12123,8 @@ class App(StoreSearchTabMixin, CollectionsWindowMixin, UnlockPacingMixin, Server
                         owned_apps |= self._store_userdata.owned_apps
                         owned_subs |= self._store_userdata.owned_subs
                     history = load_claimed(cfg.CLAIMED_FREE_FILE)
-                    revived = history.revive_skips(self._base_game_owned_set(owned_apps))
+                    revived = history.revive_skips(self._base_game_owned_set(owned_apps),
+                                                   request_access=self.settings.free_playtest_request)
                     if revived:
                         self._save_claimed_safe(history)
                         with self._free_lock:
@@ -12134,7 +12198,7 @@ class App(StoreSearchTabMixin, CollectionsWindowMixin, UnlockPacingMixin, Server
                         pool: list[FreeItem] = []
                         if use_store:
                             for cand in pending_store_snapshot(owned_apps, owned_subs, history):
-                                if cand.key not in exclude_keys:
+                                if cand.key not in exclude_keys and cand.playtest_of is None:
                                     pool.append(cand)
                         if not pool and imported_subids:
                             self._apply_manual_skip_overlay(history)
@@ -12170,6 +12234,11 @@ class App(StoreSearchTabMixin, CollectionsWindowMixin, UnlockPacingMixin, Server
                             precheck=self._make_free_precheck(session, owned_apps),
                             postcheck=self._make_free_postcheck(session, owned_apps),
                             on_offline=on_offline,
+                            playtest_fn=lambda aid, sess: join_playtest(
+                                aid, sess, request_access=self.settings.free_playtest_request),
+                            pause_gate=lambda: self._ff_wait_while_playing(
+                                stop, set_phase,
+                                lambda: set_phase(t("free_phase_claim", done=self._free_session_claimed))),
                         )
                     else:
                         stats = BatchClaimStats()
@@ -12237,7 +12306,7 @@ class App(StoreSearchTabMixin, CollectionsWindowMixin, UnlockPacingMixin, Server
                 probe_keys: set[str] = set()
                 # Prefer items without prior individual failures first so a broken/region-locked item
                 # (like a 1x-failed package) never blocks cooldown detection!
-                ordered_rejected = sorted(last_rejected, key=lambda it: history.fail_counts.get(it.key, 0))
+                ordered_rejected = sorted((it for it in last_rejected if it.playtest_of is None), key=lambda it: history.fail_counts.get(it.key, 0))
                 top_rejected_keys = {it.key for it in ordered_rejected}
                 for it in ordered_rejected:
                     if it.key not in probe_keys:
@@ -12249,7 +12318,8 @@ class App(StoreSearchTabMixin, CollectionsWindowMixin, UnlockPacingMixin, Server
                         probe_candidates.append(imp_item)
                         probe_keys.add(imp_item.key)
                 all_pending_for_probe = pending_store_snapshot(owned_apps, owned_subs, history)
-                sample_pool = [it for it in all_pending_for_probe if it.key not in probe_keys]
+                sample_pool = [it for it in all_pending_for_probe
+                               if it.key not in probe_keys and it.playtest_of is None]
                 if len(sample_pool) > 50:
                     sample_pool = random.sample(sample_pool, 50)
                 else:
@@ -12269,7 +12339,9 @@ class App(StoreSearchTabMixin, CollectionsWindowMixin, UnlockPacingMixin, Server
                     left = next_claim_at - now
                     if left <= 0:
                         break
-                    probe_enabled = bool(s.free_cooldown_probe_enabled) and not window_wait
+                    # v3.9.4: no trial claim while you play yourself (the countdown goes on)
+                    probe_enabled = (bool(s.free_cooldown_probe_enabled) and not window_wait
+                                     and not self._ff_gate.blocked)
                     probe_interval = max(15, int(s.free_cooldown_probe_seconds))
 
                     if probe_enabled and probe_candidates and now >= next_probe_at:

@@ -19,6 +19,13 @@ Per riscattare serve l'accesso al negozio Steam (cookie `sessionid` + `steamLogi
 - **Solo lista desideri**, salta gli ignorati, salta ciò che possiedi.
 - Incolla un elenco di SubID da **SteamDB**.
 
+### Filtro fine per Free Packages (3.9.4)
+
+- **Filtra per valutazione, tag e lingua:** Free Packages si può restringere per valutazione minima (quota di recensioni positive, numero minimo di recensioni), tag desiderati e indesiderati e lingue, volendo solo con doppiaggio completo. Per DLC e demo senza recensioni proprie conta la valutazione del gioco base. Nulla viene buttato: allenta il filtro e i titoli tornano subito.
+- **I playtest sono un tipo a sé:** disattivato per impostazione predefinita. Il programma entra direttamente nei playtest aperti; per quelli chiusi chiede l'accesso solo se lo permetti. Non contano per il limite di attivazioni di Steam.
+- **Il riscatto va in pausa mentre giochi:** se è in esecuzione un gioco non avviato dal programma, il riscatto aspetta e riprende appena lo chiudi, volendo dopo qualche minuto in più. Attivo per impostazione predefinita.
+- **Dopo l'aggiornamento:** il catalogo chiede una volta a Steam le lingue di tutti i titoli (circa 25 minuti in background). Tutte le opzioni sono in `config.json` (`free_*`).
+
 ## Controlli prima del riscatto (3.0.5)
 
 Il programma chiede a Steam cosa possiedi già, cosa c'è in lista desideri e ignorati, e salta i pacchetti che Steam rifiuterebbe comunque (DLC senza gioco base, senza pagina del negozio). Risparmia tempo e attivazioni.

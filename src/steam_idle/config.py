@@ -519,6 +519,23 @@ class Settings:
     free_include_mods: bool = False
     free_only_achievements: bool = True
     free_only_trading_cards: bool = False
+    # v3.9.4 fine filter (see free_filter.py) – defaults = recommended, 0 / [] = filter off
+    free_include_playtests: bool = False      # a kind of its own: join playtests
+    free_playtest_request: bool = False       # closed ones too: send the "Request access" click
+    free_min_rating: int = 0                  # at least this many percent positive reviews
+    free_min_reviews: int = 0                 # … out of at least this many reviews
+    free_keep_unrated: bool = False           # keep titles nobody reviewed yet
+    free_rating_from_base: bool = True        # DLC / demo without reviews: the base game's rating counts
+    free_tags_include: list[int] = field(default_factory=list)   # wanted tag IDs
+    free_tags_mode: str = "any"               # any | all of them
+    free_tags_exclude: list[int] = field(default_factory=list)   # unwanted tag IDs
+    free_languages: list[int] = field(default_factory=list)      # wanted languages (Steam's ELanguage)
+    free_languages_mode: str = "any"          # any | all of them
+    free_language_audio: bool = False         # full audio instead of just interface / subtitles
+    free_keep_unknown: bool = True            # keep titles Steam gives no store details for
+    free_refine_open: bool = False            # the fine filter box is unfolded
+    free_pause_when_playing: bool = True      # hold claiming back while you play a game yourself
+    free_pause_resume_minutes: int = 0        # minutes to wait after the game was closed
     free_search_term: str = ""
     free_sort_by: str = "achievements_desc"   # list order, same values as the Flutter app
     free_store_sort_by: str = ""              # Store scan order: "" | "Released_DESC" | "Reviews_DESC"
@@ -851,6 +868,12 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     try:
         from . import store_search as _ss
         for key, value in _ss.options_from(settings).items():
+            setattr(settings, key, value)
+    except Exception:  # noqa: BLE001
+        pass
+    try:
+        from . import free_filter as _ff
+        for key, value in _ff.options_from(settings).items():
             setattr(settings, key, value)
     except Exception:  # noqa: BLE001
         pass

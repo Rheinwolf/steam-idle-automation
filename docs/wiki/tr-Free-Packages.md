@@ -19,6 +19,13 @@ Almak için Steam mağazası oturumu gerekir (çerezler `sessionid` + `steamLogi
 - **Yalnızca istek listesi**, yok sayılan uygulamaları atla, sahip olduklarını atla.
 - **SteamDB**'den bir SubID listesi yapıştırın.
 
+### Free Packages için ince filtre (3.9.4)
+
+- **Puana, etiketlere ve dile göre filtreleme:** Free Packages en düşük puana (olumlu inceleme oranı, en az inceleme sayısı), istenen ve istenmeyen etiketlere ve dillere göre daraltılabilir, istenirse yalnızca tam seslendirmeli olanlar. Kendi incelemesi olmayan DLC ve demolarda ana oyunun puanı geçerlidir. Hiçbir şey atılmaz: filtreyi gevşetin, oyunlar hemen geri gelir.
+- **Playtestler ayrı bir tür:** varsayılan olarak kapalı. Program açık playtestlere doğrudan katılır, kapalı olanlara yalnızca izin verirseniz erişim ister. Steam'in etkinleştirme sınırına sayılmazlar.
+- **Siz oynarken alma duraklar:** programın başlatmadığı bir oyun çalışıyorsa alma bekler ve oyunu kapattığınızda sürer, istenirse birkaç ek dakika sonra. Varsayılan olarak açık.
+- **Güncellemeden sonra:** katalog tüm oyunların dillerini Steam'e bir kez sorar (arka planda yaklaşık 25 dakika). Tüm seçenekler `config.json` içindedir (`free_*`).
+
 ## Almadan önce kontroller (3.0.5)
 
 Program Steam'e neye zaten sahip olduğunuzu, istek ve yok sayma listenizde ne olduğunu sorar ve Steam'in zaten reddedeceği paketleri atlar (temel oyunsuz DLC, mağaza sayfası olmayanlar). Zaman ve aktivasyon kazandırır.
