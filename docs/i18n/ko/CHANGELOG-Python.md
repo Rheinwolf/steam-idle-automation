@@ -7,7 +7,7 @@
 ## [3.9.9] – 2026-12-21
 
 개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
-- **테스트:** +20 (`tests/test_mcp_plugin.py`, `tests/test_release_workflow.py`)
+- **테스트:** +25 (`tests/test_mcp_plugin.py`, `tests/test_release_workflow.py`)
 
 ## [3.9.7] – 2026-12-21
 

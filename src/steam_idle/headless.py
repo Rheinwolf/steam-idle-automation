@@ -705,7 +705,8 @@ class Engine:
                 self._store(ai_key=ai_server.generate_key())
                 self._sync_secrets()
             ai = ai_server.AiServer(bridge, version=__version__,
-                                    control_allowed=lambda: bool(self.settings.ai_enabled and self.settings.ai_control))
+                                    control_allowed=lambda: bool(self.settings.ai_enabled and self.settings.ai_control),
+                                    language=lambda: self.t.language)
             try:
                 ai.start(int(s.ai_port), s.ai_key)
                 self._ai = ai

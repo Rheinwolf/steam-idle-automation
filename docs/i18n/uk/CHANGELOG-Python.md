@@ -7,7 +7,7 @@
 ## [3.9.9] – 2026-12-21
 
 Власних змін немає – див. [спільний журнал змін](CHANGELOG.md).
-- **Тести:** +20 (`tests/test_mcp_plugin.py`, `tests/test_release_workflow.py`)
+- **Тести:** +25 (`tests/test_mcp_plugin.py`, `tests/test_release_workflow.py`)
 
 ## [3.9.7] – 2026-12-21
 

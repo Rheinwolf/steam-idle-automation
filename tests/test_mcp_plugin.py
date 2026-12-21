@@ -4,6 +4,7 @@ import gc
 import io
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -20,7 +21,7 @@ sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "packaging"))
 
 import gen_mcp_files  # noqa: E402
-from steam_idle import ai_connect, ai_server, config as cfg, key_vault, mcp_core, mcp_setup  # noqa: E402
+from steam_idle import ai_connect, ai_server, config as cfg, i18n, key_vault, mcp_core, mcp_setup  # noqa: E402
 
 PLUGIN = ROOT / "integrations" / "claude-plugin"
 MODERN = {mcp_core.META_VERSION: "2026-07-28", mcp_core.META_CLIENT: {"name": "Claude", "version": "2"}}
@@ -121,6 +122,20 @@ class PluginFilesTest(unittest.TestCase):
             self.assertEqual(sorted(z.namelist()), sorted(gen_mcp_files.MCPB_FILES))
             self.assertEqual(json.loads(z.read("manifest.json"))["version"], "4.5.6")
 
+    def test_status_line_speaks_every_language_and_uses_the_buttons_name(self):
+        text = (PLUGIN / "hooks" / "texts.ts").read_text(encoding="utf-8")
+        rows = dict(re.findall(r"^  '?([\w-]+)'?: row\(`(.*)`\),$", text, re.M))
+        self.assertEqual(set(rows), set(i18n.TEXTS))
+        for lang, row in rows.items():
+            self.assertEqual(len(row.split("|")), 15, lang)
+            self.assertEqual(row.count(i18n.TEXTS[lang]["ai_wiz_title"]), 2, lang)
+
+    def test_the_short_name_is_explained(self):
+        for text in (mcp_core.ABOUT, mcp_core.INSTRUCTIONS,
+                     *(f.read_text(encoding="utf-8") for f in PLUGIN.glob("skills/*/SKILL.md"))):
+            self.assertIn("Steam Idle Automation", text)
+            self.assertIn("SIA", text)
+
     def test_marketplace_points_to_the_plugin(self):
         market = json.loads((ROOT / ".claude-plugin" / "marketplace.json").read_text(encoding="utf-8"))
         entry = market["plugins"][0]
@@ -208,7 +223,8 @@ class NodeBridgeTest(WithServer):
                                           "params": {"name": "get_status"}},
                {"jsonrpc": "2.0", "id": 3, "method": "initialize", "params": {}}]
         got = self.talk(*ask)  # no connection file
-        self.assertEqual(len(got[1]["result"]["tools"]), len(mcp_core.TOOLS))
+        names = [t["name"] for t in got[1]["result"]["tools"]]
+        self.assertEqual(names, [t["name"] for t in mcp_core.TOOLS] + ["about_program", "check_connection"])
         self.assertIn("Connect Claude", got[2]["result"]["content"][0]["text"])
         self.assertIn("protocolVersion", got[3]["result"])
         mcp_setup.write_connection(self.server.port, "sia_wrong_key")
@@ -217,6 +233,75 @@ class NodeBridgeTest(WithServer):
         self.server.stop()
         mcp_setup.write_connection(port, self.key)
         self.assertIn("not reachable", self.talk(ask[1])[2]["result"]["content"][0]["text"])
+
+    def check(self, **args):
+        got = self.talk({"jsonrpc": "2.0", "id": 1, "method": "tools/call",
+                         "params": {"name": "check_connection", "arguments": args}})
+        return json.loads(got[1]["result"]["content"][0]["text"])
+
+    def status_line(self, **env):
+        proc = subprocess.run(["node", str(PLUGIN / "server" / "index.js"), "--status"], capture_output=True, timeout=60,
+                              env={**{k: v for k, v in os.environ.items() if k != "CLAUDE_CODE_REMOTE"},
+                                   "SIA_KEY_DIR": self.tmp.name, **env})
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        return json.loads(proc.stdout)
+
+    def test_says_what_works_and_what_does_not(self):
+        self.assertEqual((self.check()["result"], self.status_line()["state"]), ("not_connected", "off"))
+        mcp_setup.write_connection(self.server.port, "sia_wrong_key")
+        self.assertEqual((self.check()["result"], self.status_line()["state"]), ("wrong_key", "key"))
+        mcp_setup.write_connection(self.server.port, self.key)
+        good = self.check()
+        self.assertEqual(good["result"], "connected")
+        self.assertTrue(all(s["ok"] for s in good["steps"]))
+        self.assertEqual(good["overview"]["language"], "en")
+        line = self.status_line()
+        self.assertEqual((line["state"], line["language"], line["playtime"]), ("running", "en", {"running": True}))
+        self.assertEqual(self.status_line(CLAUDE_CODE_REMOTE="true")["state"], "cloud")
+        self.server.stop()
+        self.assertEqual((self.check(wait_seconds=2)["tries"] > 1, self.status_line()["state"]), (True, "closed"))
+
+    def test_a_stranger_learns_what_the_program_is_while_it_is_closed(self):
+        got = self.talk({"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"name": "about_program"}},
+                        msg("prompts/get", {"name": "sia-reload"}, 2), msg("prompts/list", mid=3))
+        self.assertEqual(got[1]["result"]["content"][0]["text"], mcp_core.ABOUT)
+        self.assertIn("check_connection", got[2]["result"]["messages"][0]["content"]["text"])
+        self.assertEqual(got[2]["result"]["resultType"], "complete")
+        self.assertIn("sia-reload", [p["name"] for p in got[3]["result"]["prompts"]])
+
+    def test_one_bridge_survives_closing_updating_and_a_new_key(self):
+        """The same process all the time, as Claude keeps it: the program goes, comes back on another port with another key."""
+        proc = subprocess.Popen(["node", str(PLUGIN / "server" / "index.js")], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                                env=dict(os.environ, SIA_KEY_DIR=self.tmp.name))
+
+        def ask(name, mid, **args):
+            proc.stdin.write((json.dumps({"jsonrpc": "2.0", "id": mid, "method": "tools/call",
+                                          "params": {"name": name, "arguments": args}}) + "\n").encode())
+            proc.stdin.flush()
+
+        def answer(mid):
+            got = json.loads(proc.stdout.readline())
+            self.assertEqual(got["id"], mid)
+            return got["result"]
+        try:
+            mcp_setup.write_connection(self.server.port, self.key)
+            ask("get_status", 1)
+            self.assertFalse(answer(1).get("isError"))
+            self.server.stop()
+            ask("get_status", 2)
+            self.assertIn("not reachable", answer(2)["content"][0]["text"])
+            ask("check_connection", 3, wait_seconds=30)
+            time.sleep(1)
+            self.server.start(0, ai_server.generate_key())
+            mcp_setup.write_connection(self.server.port, self.server.key)
+            self.assertEqual(json.loads(answer(3)["content"][0]["text"])["result"], "connected")
+            ask("get_status", 4)
+            self.assertFalse(answer(4).get("isError"))
+            self.assertIsNone(proc.poll())
+        finally:
+            proc.stdin.close()
+            self.assertEqual(proc.wait(10), 0)
+            proc.stdout.close()
 
 
 class SetupTest(WithServer):

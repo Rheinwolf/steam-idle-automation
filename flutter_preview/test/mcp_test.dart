@@ -133,6 +133,7 @@ void main() {
     test('reading works without control, sorting and filters like Python', () async {
       final c = core();
       expect((await tool(c, 'get_status')).$1, containsPair('ai_control_allowed', false));
+      expect((await tool(c, 'get_status')).$1, containsPair('language', 'en'));
       List names(Object? r) => [for (final i in (r as Map)['items'] as List) (i as Map)['name']];
       expect(names((await tool(c, 'search_games', {'sort_by': 'hours_desc'})).$1), ['Beta', 'Alpha', 'Gamma']);
       expect(names((await tool(c, 'search_games', {'list': 'achievements', 'state': 'open'})).$1), ['Alpha', 'Gamma']);

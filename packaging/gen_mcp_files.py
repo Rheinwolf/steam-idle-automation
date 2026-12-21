@@ -47,6 +47,7 @@ def offline_json(version: str) -> bytes:
         "protocolVersions": list(mcp_core.PROTOCOL_VERSIONS),
         "modernVersions": list(mcp_core.MODERN_VERSIONS),
         "instructions": mcp_core.INSTRUCTIONS,
+        "about": mcp_core.ABOUT,
         "appOffline": mcp_core.APP_OFFLINE,
         "notConnected": NOT_CONNECTED,
         "wrongKey": WRONG_KEY,

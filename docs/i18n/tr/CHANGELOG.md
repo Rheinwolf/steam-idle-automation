@@ -16,6 +16,7 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - **Bağlan düğmesi ne olduğunu gösterir:** üç lambalı küçük bir pencere programı sınar, uzantıyı Claude'a verir ve Claude gerçekten bağlandığında yeşil olur. Önceden düğme sessizce çalışıyor ve bozuk görünüyordu.
 - **Gerçek bir eklenti:** Claude uygulaması için bir uzantı (`.mcpb`, tek tık) ve Claude Code için bir eklenti (marketplace `Rheinwolf/steam-idle-automation`). Programı asla açık tutmaz, bu yüzden güncellemelere artık engel olmaz. En yeni dosya kendi bağlantısıyla her sürüme eklenir.
 - *Gelişmiş* altında **daha fazla seçenek**: bir yapay zekânın kullanabileceği araçlar, yanıt başına kayıt, kilide kadar yanlış anahtar, kilit süresi, sınama düğmesi. En yeni MCP sürümü (2026-07-28) eskilerin yanında desteklenir.
+- **Durum satırı, `/sia-reload`, güncellemelere dayanıklı:** Claude Code küçük bir özetle *Steam Idle Automation yüklendi ve çalışıyor* gösterir (17 dil, seçenekler `/sia-bar` ile). `/sia-reload` programa seslenir ve Claude neyin çalıştığını canlı olarak senin dilinde anlatır. Eklenti ve uzantı güncellemeyi atlatır, kendiliğinden yeniden bağlanır ve programı tanımayan bir Claude'a onu açıklar.
 
 ## [3.9.7] – 2026-12-21
 

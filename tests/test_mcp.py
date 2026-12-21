@@ -105,6 +105,7 @@ class CoreTests(unittest.TestCase):
         err, data = tool(self.core, "get_status")
         self.assertFalse(err)
         self.assertFalse(data["ai_control_allowed"])
+        self.assertEqual(data["language"], "en")
         self.assertEqual(data["playtime"]["slots"], 29)
 
     def test_search_filters_sorts_and_pages_the_whole_list(self):

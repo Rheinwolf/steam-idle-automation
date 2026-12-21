@@ -136,8 +136,10 @@ class McpCore {
     required this.events,
     List<String> Function()? blocked,
     int Function()? maxPage,
+    String Function()? language,
     Future<String?> Function(String file)? page,
-  })  : blocked = blocked ?? (() => const []),
+  })  : language = language ?? (() => 'en'),
+        blocked = blocked ?? (() => const []),
         maxPage = maxPage ?? (() => kAiLimits['ai_max_page']!.$3),
         _page = page ?? ((file) => fetchWikiPage(file, version));
 
@@ -147,6 +149,7 @@ class McpCore {
   final Map<String, dynamic> Function(int since) events;
   final List<String> Function() blocked;
   final int Function() maxPage;
+  final String Function() language;
   final Future<String?> Function(String file) _page;
   final Map<String, String> _pageCache = {};
 
@@ -304,6 +307,7 @@ class McpCore {
           ...bridge.remoteStatus(),
           'ai_control_allowed': controlAllowed(),
           'program_version': version,
+          'language': language(),
         },
       'search_games' => _searchGames(args),
       'find_game' => _findGame(args),

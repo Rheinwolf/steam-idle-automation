@@ -5,9 +5,19 @@ description: Answer questions about and control the user's Steam Idle Automation
 
 # Steam Idle Automation
 
-The user runs **Steam Idle Automation**, a desktop program that idles their own Steam games for playtime, can unlock achievements and claims free Steam packages. It is connected as the MCP server `steam-idle` (tools `get_status`, `search_games`, `find_game`, `library_stats`, `get_log`, `get_events`, `get_help`, and – only if the user allowed control – `start_mode`, `stop_mode`, `reload_library`, `set_playtime_slots`, `toggle_game`).
+**Steam Idle Automation** is a free desktop program for the user's own Steam account. "Idling" means that Steam counts a game as running, so its playtime grows, without the game being installed or opened. SIA is its short name (as in `/sia-reload`); use the full name when you talk about it.
 
-If these tools are missing, tell the user to turn on *Settings → AI assistants (MCP) → Allow AI assistants* in the program and click *Connect Claude* there (or follow the wiki page *AI assistants*).
+| Mode | What it does |
+| --- | --- |
+| `playtime` | idles several games at once until each has reached its goal, then takes the next ones |
+| `achievements` | unlocks achievements one after another with pauses; off by default |
+| `free` | finds free Steam packages by filters and adds them to the account slowly |
+
+Around that it has time-left estimates, schedules, rules and filters for large libraries, savegame backups, a phone remote and 17 languages. For anything more, call `about_program` (works even while the program is closed) or read the manual with `get_help`.
+
+It is connected as the MCP server `steam-idle`: `get_status`, `search_games`, `find_game`, `library_stats`, `get_log`, `get_events`, `get_help`, and – only if the user allowed control – `start_mode`, `stop_mode`, `reload_library`, `set_playtime_slots`, `toggle_game`. The plugin itself adds `about_program` and `check_connection`.
+
+If a tool says that the program is not reachable, do not repeat the English message. Tell the user in their own language what is wrong and what to do, and use the skill `sia-reload`.
 
 ## How to answer
 

@@ -20,6 +20,12 @@
 
 **另一種方式：作為外掛（Claude Code、Code 分頁）:** 在 Claude 中：+ → Plugins → Add marketplace，貼上 `Rheinwolf/steam-idle-automation`，然後 Install。或在終端機中：`claude plugin install steam-idle --marketplace Rheinwolf/steam-idle-automation`
 
+### 狀態列和 `/sia-reload`
+
+- **狀態列**（Claude Code 和 Claude 應用程式的 *Code* 分頁）：輸入框上方會以程式的語言顯示 *Steam Idle Automation 已載入並正在執行* 和一個小總覽。`/sia-bar` 列出所有選項：精簡或完整、顯示哪些數字、多久檢視一次、語言。Claude 的一般聊天視窗無法顯示這樣的狀態列。
+- **`/sia-reload`** 會呼叫程式，Claude 會用你的語言即時告訴你哪些正常、哪些不正常。在一般聊天中直接說：*「檢查與 Steam Idle Automation 的連線。」*
+- **更新：** 程式關閉或更新期間，外掛和擴充功能會繼續執行，之後自動重新找到程式。從未聽過本程式的 Claude 也會得到一份簡介，即使程式已關閉。
+
 ## 哪個應用程式，用哪種方式？
 
 | AI 應用程式 | 方式 | 位置 |

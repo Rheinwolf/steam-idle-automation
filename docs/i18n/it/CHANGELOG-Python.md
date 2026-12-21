@@ -7,7 +7,7 @@ Entrambi i programmi condividono lo stesso numero di versione e vengono pubblica
 ## [3.9.9] – 2026-12-21
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
-- **Test:** +20 (`tests/test_mcp_plugin.py`, `tests/test_release_workflow.py`)
+- **Test:** +25 (`tests/test_mcp_plugin.py`, `tests/test_release_workflow.py`)
 
 ## [3.9.7] – 2026-12-21
 

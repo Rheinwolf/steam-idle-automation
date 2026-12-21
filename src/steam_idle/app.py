@@ -3745,7 +3745,8 @@ class App(StoreSearchTabMixin, CollectionsWindowMixin, UnlockPacingMixin, FreeFi
                                                  control_allowed=lambda: bool(self.settings.ai_enabled
                                                                               and self.settings.ai_control),
                                                  blocked=lambda: self.settings.ai_blocked_tools,
-                                                 max_page=lambda: self.settings.ai_max_page)
+                                                 max_page=lambda: self.settings.ai_max_page,
+                                                 language=lambda: self.t.language)
         self._ai_push_limits()
         try:
             self._ai_server.start(int(s.ai_port), s.ai_key)

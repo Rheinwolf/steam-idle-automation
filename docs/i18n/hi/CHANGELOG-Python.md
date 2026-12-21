@@ -7,7 +7,7 @@
 ## [3.9.9] – 2026-12-21
 
 कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
-- **टेस्ट:** +20 (`tests/test_mcp_plugin.py`, `tests/test_release_workflow.py`)
+- **टेस्ट:** +25 (`tests/test_mcp_plugin.py`, `tests/test_release_workflow.py`)
 
 ## [3.9.7] – 2026-12-21
 

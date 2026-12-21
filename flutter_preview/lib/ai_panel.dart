@@ -22,6 +22,7 @@ class AiController extends ChangeNotifier {
       controlAllowed: () => enabled && control,
       blocked: () => blocked,
       maxPage: () => limits['ai_max_page']!,
+      language: () => L10n.language,
     );
   }
 
