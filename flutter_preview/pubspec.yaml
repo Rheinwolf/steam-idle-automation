@@ -16,7 +16,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
-version: 3.7.5+1
+version: 3.7.6+1
 
 environment:
   sdk: ^3.14.0
@@ -100,3 +100,12 @@ flutter:
   #
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/to/font-from-package
+
+# v3.7.6: SQLite is compiled from the official amalgamation in ../third_party/sqlite
+# (always the newest release, see packaging/sqlite_latest.py) instead of the
+# prebuilt library the sqlite3 package would download.
+hooks:
+  user_defines:
+    sqlite3:
+      source: source
+      path: ../third_party/sqlite/sqlite3.c

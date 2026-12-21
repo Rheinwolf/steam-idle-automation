@@ -4,6 +4,11 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [3.7.6] – 2026-12-21
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+- **Testler:** +1 (`flutter_preview/test/cache_store_test.dart`)
+
 ## [3.7.5] – 2026-12-21
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.

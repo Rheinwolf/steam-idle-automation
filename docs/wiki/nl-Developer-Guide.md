@@ -39,6 +39,10 @@ Elke push naar `main` bouwt één release `v<VERSION>`: Windows-setup/portable v
 
 Een release wordt pas gebouwd als de job `verify` (alle Python- en Flutter-tests plus `flutter analyze`) geslaagd is.
 
+## SQLite (3.7.6)
+
+Beide programma’s gebruiken de SQLite die in `third_party/sqlite` is vastgelegd (`VERSION.json` bevat de versie en de SHA3-256 van elk bestand van sqlite.org). De Flutter-app compileert `sqlite3.c` via de sectie `hooks` in `flutter_preview/pubspec.yaml`; de Windows-build van de Python-app neemt de officiële `sqlite3.dll` van die versie. De CI-job *SQLite is the newest release* wordt rood zodra sqlite.org een nieuwere heeft: voer `python packaging/sqlite_latest.py --update` uit en commit `third_party/sqlite`. `sqlite3.c` en `sqlite3.h` staan niet in git (codescanners zouden SQLite-code als de onze melden): `python packaging/sqlite_latest.py --fetch` downloadt ze, gecontroleerd met de vastgelegde SHA3-256, vóór elke Flutter-build – voer het lokaal ook één keer uit.
+
 ## Deze wiki actueel houden
 
 De wiki staat in **`docs/wiki/`** in de repository. De workflow `wiki.yml` kopieert hem naar de GitHub-wiki bij elke push naar `main` die `docs/wiki/` wijzigt. **Bewerk geen pagina's op de wikiwebsite** – ze worden overschreven.

@@ -5444,6 +5444,7 @@ class App:
         legacy = cache_store.legacy_json_files(cfg.CACHE_DIR, [d + ".json" for d in cache_manager.CACHES])
         if legacy:
             where += " " + self.t("cache_summary_legacy", n=len(legacy))
+        where += " " + self.t("cache_summary_versions", **cache_store.versions())   # v3.7.6
         self._cache_summary_var.set(self.t("cache_summary", n=len(info), where=where))
         self._on_cache_select()
 

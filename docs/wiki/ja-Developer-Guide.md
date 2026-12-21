@@ -39,6 +39,10 @@ cd flutter_preview && flutter test
 
 リリースは、ジョブ `verify`（Python と Flutter の全テストおよび `flutter analyze`）が成功した後にのみビルドされます。
 
+## SQLite (3.7.6)
+
+両プログラムは `third_party/sqlite` に固定された SQLite を使います(`VERSION.json` にバージョンと sqlite.org の各ファイルの SHA3-256 があります)。Flutter アプリは `flutter_preview/pubspec.yaml` の `hooks` セクションで `sqlite3.c` をコンパイルし、Python アプリの Windows ビルドはそのバージョンの公式 `sqlite3.dll` を使います。sqlite.org に新しい版が出ると CI ジョブ *SQLite is the newest release* が赤くなります。`python packaging/sqlite_latest.py --update` を実行して `third_party/sqlite` をコミットしてください。 `sqlite3.c` と `sqlite3.h` は git に含めません（コードスキャナーが SQLite のコードを自前のものとして報告するため）。`python packaging/sqlite_latest.py --fetch` が Flutter のビルド前に固定された SHA3-256 で検証してダウンロードします。ローカルでも一度実行してください。
+
 ## この Wiki を最新に保つ
 
 Wiki はリポジトリの **`docs/wiki/`** にあります。ワークフロー `wiki.yml` は、`docs/wiki/` に触れる `main` への push ごとにそれを GitHub Wiki にコピーします。**Wiki のウェブサイトでページを編集しないでください**――上書きされます。

@@ -39,6 +39,10 @@ Cada push em `main` gera uma versão `v<VERSION>`: Setup/Portable do Windows par
 
 Uma release só é gerada depois que o job `verify` (todos os testes Python e Flutter mais `flutter analyze`) passou.
 
+## SQLite (3.7.6)
+
+Os dois programas usam o SQLite fixado em `third_party/sqlite` (`VERSION.json` guarda a versão e o SHA3-256 de cada arquivo do sqlite.org). O app Flutter compila `sqlite3.c` pela seção `hooks` de `flutter_preview/pubspec.yaml`; a compilação do app Python para Windows usa o `sqlite3.dll` oficial dessa versão. O job de CI *SQLite is the newest release* fica vermelho quando o sqlite.org tem um mais novo: rode `python packaging/sqlite_latest.py --update` e faça commit de `third_party/sqlite`. `sqlite3.c` e `sqlite3.h` não ficam no git (os scanners de código relatariam o código do SQLite como nosso): `python packaging/sqlite_latest.py --fetch` os baixa, conferidos com o SHA3-256 fixado, antes de cada build do Flutter – execute-o uma vez localmente também.
+
 ## Manter esta wiki atualizada
 
 A wiki fica em **`docs/wiki/`** no repositório. O workflow `wiki.yml` a copia para a wiki do GitHub a cada push em `main` que mude `docs/wiki/`. **Não edite páginas no site da wiki** – elas são sobrescritas.

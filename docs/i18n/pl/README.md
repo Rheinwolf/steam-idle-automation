@@ -236,6 +236,7 @@ Program mówi **MCP** (Model Context Protocol) – otwartym standardem, który r
 | 3.7.3 | Każde wdrożenie podaje swoją wersję, koniec z lukami | ✅ |
 | 3.7.4 | Wszystkie pamięci podręczne w jednym pliku SQLite (steam_cache.db), zarządzanie w ustawieniach | ✅ |
 | 3.7.5 | Pełne wydanie 3.7.4 dla Windows (testy Flutter także w Windows) | ✅ |
+| 3.7.6 | Zawsze najnowszy SQLite w obu programach, wersja w zarządzaniu pamięcią podręczną | ✅ |
 
 ## Społeczność
 

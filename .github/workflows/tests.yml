@@ -108,6 +108,9 @@ jobs:
           channel: stable
           cache: true
 
+      - name: Fetch the pinned SQLite amalgamation (v3.7.6, compiled into the Flutter app)
+        shell: bash
+        run: python3 packaging/sqlite_latest.py --fetch || python packaging/sqlite_latest.py --fetch
       - name: Analyze & run Flutter/Dart tests
         working-directory: flutter_preview
         shell: bash
@@ -115,6 +118,25 @@ jobs:
           flutter pub get
           flutter analyze --no-fatal-infos
           flutter test
+
+  # v3.7.6 (Tobias): both apps always ship the newest SQLite. Red here = sqlite.org has a
+  # newer release – run `python packaging/sqlite_latest.py --update` and commit third_party/sqlite.
+  sqlite-newest:
+    name: SQLite is the newest release
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out (SHA-256 repository)
+        shell: bash
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth 1 origin "$GITHUB_REF"
+          git checkout -q FETCH_HEAD
+
+      - name: Compare third_party/sqlite with sqlite.org
+        run: python3 packaging/sqlite_latest.py --check
 
   mobile-test:
     # Phone app (mobile/): analyzer, unit tests, and tests against the REAL Python
@@ -461,6 +483,9 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev libayatana-appindicator3-dev xvfb
 
+      - name: Fetch the pinned SQLite amalgamation (v3.7.6, compiled into the Flutter app)
+        shell: bash
+        run: python3 packaging/sqlite_latest.py --fetch || python packaging/sqlite_latest.py --fetch
       - name: Build the Flutter app and its Steam helper
         shell: bash
         working-directory: flutter_preview
@@ -635,6 +660,9 @@ jobs:
           if ($dartVer -notmatch "windows_arm64") { throw "Expected an ARM64 Dart SDK, got: $dartVer" }
           & "$root\bin\flutter.bat" precache --windows
 
+      - name: Fetch the pinned SQLite amalgamation (v3.7.6, compiled into the Flutter app)
+        shell: bash
+        run: python3 packaging/sqlite_latest.py --fetch || python packaging/sqlite_latest.py --fetch
       - name: Build Flutter Windows ARM64
         shell: pwsh
         run: |

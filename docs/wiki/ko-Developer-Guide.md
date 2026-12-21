@@ -39,6 +39,10 @@ cd flutter_preview && flutter test
 
 릴리스는 `verify` 작업(모든 Python·Flutter 테스트와 `flutter analyze`)이 통과한 뒤에만 빌드됩니다.
 
+## SQLite (3.7.6)
+
+두 프로그램은 `third_party/sqlite`에 고정된 SQLite를 사용합니다(`VERSION.json`에 버전과 sqlite.org 각 파일의 SHA3-256이 있습니다). Flutter 앱은 `flutter_preview/pubspec.yaml`의 `hooks` 섹션으로 `sqlite3.c`를 컴파일하고, Python 앱의 Windows 빌드는 그 버전의 공식 `sqlite3.dll`을 사용합니다. sqlite.org에 더 새 버전이 나오면 CI 작업 *SQLite is the newest release*가 빨간색이 됩니다. `python packaging/sqlite_latest.py --update`를 실행하고 `third_party/sqlite`를 커밋하세요. `sqlite3.c`와 `sqlite3.h`는 git에 두지 않습니다(코드 스캐너가 SQLite 코드를 우리 코드로 보고하기 때문). `python packaging/sqlite_latest.py --fetch`가 Flutter 빌드 전마다 고정된 SHA3-256으로 확인하며 내려받습니다. 로컬에서도 한 번 실행하세요.
+
 ## 이 위키를 최신으로 유지하기
 
 위키는 저장소의 **`docs/wiki/`**에 있습니다. 워크플로 `wiki.yml`은 `docs/wiki/`를 건드리는 `main` push마다 이를 GitHub 위키로 복사합니다. **위키 웹사이트에서 페이지를 편집하지 마세요** – 덮어써집니다.

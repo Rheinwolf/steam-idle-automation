@@ -4,6 +4,11 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [3.7.6] – 2026-12-21
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+- **Tests:** +4 (`tests/test_sqlite_vendor.py`, `tests/test_cache_store.py`)
+
 ## [3.7.5] – 2026-12-21
 
 No individual changes – see the [shared change log](CHANGELOG.md).

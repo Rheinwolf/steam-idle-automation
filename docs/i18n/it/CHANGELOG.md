@@ -9,6 +9,12 @@ Steam Idle Automation è composto da due programmi indipendenti, ciascuno con il
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.7.6] – 2026-12-21
+
+### Modificato – Entrambi i programmi includono sempre lo SQLite più recente
+- **Lo SQLite più recente ovunque:** l’app Flutter compila ora SQLite dai sorgenti ufficiali (`third_party/sqlite`, SQLite 3.55.0) invece di una libreria precompilata, e l’app Python per Windows include il `sqlite3.dll` ufficiale della stessa versione invece di quello di Python (3.49.1). Un nuovo controllo lo confronta con sqlite.org a ogni pull request, e la build rifiuta un programma Windows con uno SQLite più vecchio.
+- **Versione visibile, database in forma:** *Impostazioni → Gestione cache* mostra la versione di SQLite e il formato del database. Quando un aggiornamento porta uno SQLite più recente, entrambi i programmi controllano `steam_cache.db` una volta (`quick_check`) e lasciano che SQLite lo ottimizzi (`optimize`); il file non va mai convertito. La build del Setup macOS riprova quando il Mac risponde «Resource busy».
+
 ## [3.7.5] – 2026-12-21
 
 ### Corretto – I download per Windows della 3.7.4 sono di nuovo completi

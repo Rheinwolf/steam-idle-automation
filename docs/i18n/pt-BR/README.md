@@ -236,6 +236,7 @@ O programa fala **MCP** (Model Context Protocol), o padrão aberto que Claude, C
 | 3.7.3 | Cada implantação mostra sua versão, sem lacunas | ✅ |
 | 3.7.4 | Todos os caches em um único arquivo SQLite (steam_cache.db), gerenciamento de caches nas configurações | ✅ |
 | 3.7.5 | Versão completa da 3.7.4 para Windows (testes do Flutter também no Windows) | ✅ |
+| 3.7.6 | Sempre o SQLite mais recente nos dois programas, versão no gerenciamento de caches | ✅ |
 
 ## Comunidade
 

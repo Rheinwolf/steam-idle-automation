@@ -31,6 +31,18 @@ class CacheStoreTests(unittest.TestCase):
         finally:
             conn.close()
 
+    def test_sqlite_version_change_checks_and_optimizes_once(self) -> None:
+        """v3.7.6: an app update with a newer SQLite checks the file once and remembers it."""
+        cache_store.save(self.path, {"a": 1})
+        self.assertEqual(cache_store.get_meta(self.dir, "sqlite_version"), sqlite3.sqlite_version)
+        self.assertEqual(cache_store.versions(), {"sqlite": sqlite3.sqlite_version, "schema": "1"})
+        cache_store.set_meta(self.dir, "sqlite_version", "3.0.0")
+        cache_store.set_meta(self.dir, "sqlite_check", "")
+        cache_store.close_all()
+        self.assertEqual(cache_store.load(self.path), {"a": 1})
+        self.assertEqual(cache_store.get_meta(self.dir, "sqlite_version"), sqlite3.sqlite_version)
+        self.assertEqual(cache_store.get_meta(self.dir, "sqlite_check"), "ok")
+
     def test_roundtrip_and_missing(self) -> None:
         self.assertIsNone(cache_store.load(self.path))
         self.assertEqual(cache_store.load(self.path, {"x": 1}), {"x": 1})

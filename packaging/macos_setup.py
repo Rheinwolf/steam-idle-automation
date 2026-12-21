@@ -45,6 +45,19 @@ def run(*cmd: str) -> None:
     subprocess.run(list(cmd), check=True)
 
 
+def hdiutil_create(*args: str) -> None:
+    """``hdiutil create`` with retries: GitHub's Mac runners sometimes answer
+    "Resource busy" while Spotlight or XProtect still read the fresh files (v3.7.6)."""
+    import time
+
+    for attempt in range(1, 5):
+        print("+ hdiutil create", " ".join(args), f"(attempt {attempt})")
+        if subprocess.run(["hdiutil", "create", *args]).returncode == 0:
+            return
+        time.sleep(10 * attempt)
+    raise subprocess.CalledProcessError(1, ["hdiutil", "create", *args])
+
+
 def ditto_zip(src: Path, out: Path) -> None:
     if out.exists():
         out.unlink()
@@ -92,7 +105,7 @@ def setup_dmg(version: str, python_app: Path, flutter_app_path: Path, out_dir: P
             README.format(version=version, python_app=PYTHON_APP, flutter_app=FLUTTER_APP), encoding="utf-8")
         if out.exists():
             out.unlink()
-        run("hdiutil", "create", "-volname", f"Steam Idle Automation {version}", "-srcfolder", str(stage),
+        hdiutil_create("-volname", f"Steam Idle Automation {version}", "-srcfolder", str(stage),
             "-ov", "-format", "UDZO", str(out))
     run("hdiutil", "verify", str(out))
     return out
