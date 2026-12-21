@@ -440,7 +440,7 @@ class App:
         # v3.6.2: caches in a folder of their own; old ones in the data folder move there once
         cfg.set_cache_dir(self.settings.cache_dir)
         moved_caches = cfg.move_cache_files(cfg.CACHE_DIR, [cfg.DATA_DIR, cfg.default_cache_dir()])
-        # v3.7.3: all caches in steam_cache.db – or only in RAM ("nothing on the disk")
+        # v3.7.4: all caches in steam_cache.db – or only in RAM ("nothing on the disk")
         cache_store.set_memory_only(self.settings.cache_storage == cache_manager.STORAGE_MEMORY)
         self._dlog = get_logger()
         self._show_debug_in_window_flag = False
@@ -563,7 +563,7 @@ class App:
         if moved_caches:
             self._append(self.t("cache_dir_moved", path=str(cfg.CACHE_DIR), files=", ".join(moved_caches)))
         self.root.after(5000, self._maybe_start_catalog)   # v3.6.2: also without a loaded library
-        self.root.after(cache_manager.TICK_SECONDS * 1000, self._cache_tick)   # v3.7.3: cache rules
+        self.root.after(cache_manager.TICK_SECONDS * 1000, self._cache_tick)   # v3.7.4: cache rules
         self.root.protocol("WM_DELETE_WINDOW", self.on_window_close)
         self._window_init()
         self._tray_sync()
@@ -5178,7 +5178,7 @@ class App:
             self._profile_cache = profile_features.ProfileFeaturesCache(
                 cfg.CACHE_DIR / "profile_features_cache.json")
             self._profile_statuses = self._profile_cache.statuses()
-        self._apply_cache_rules()   # v3.7.3: "refresh every N days" = the answers' age limit
+        self._apply_cache_rules()   # v3.7.4: "refresh every N days" = the answers' age limit
         totals = {g.appid: g.achievements_total for g in self.games
                   if g.achievements_total is not None and g.achievements_total > 0}
         if not totals:
@@ -5329,7 +5329,7 @@ class App:
         else:
             self._start_profile_scan()
 
-    # -- v3.7.3: every cache in one place (steam_cache.db) ----------------------------------
+    # -- v3.7.4: every cache in one place (steam_cache.db) ----------------------------------
     def _build_cache_group(self, inner: ttk.Frame) -> None:
         t, s = self.t, self.settings
         grp = ttk.Labelframe(inner, text=t("cache_group"), padding=(10, 6))
@@ -5687,7 +5687,7 @@ class App:
         self._append(self.t("cache_storage_changed_" + value), component="cache")
         self._refresh_cache_overview()
 
-    # -- v3.7.3: prices for the whole catalog (optional) ------------------------------------
+    # -- v3.7.4: prices for the whole catalog (optional) ------------------------------------
     def _on_catalog_prices_toggle(self) -> None:
         on = bool(self.vars["catalog_prices"].get())
         if on != self.settings.catalog_prices:
@@ -8934,7 +8934,7 @@ class App:
         api_key, steam_id = s.api_key, s.steam_id
         self.free_status_var.set(self.t("free_searching_ach") if flt.sort_by == SORT_MOST_ACHIEVEMENTS
                                  else self.t("free_searching"))
-        # v3.7.3: what the catalog already knows shows up at once (a demo filter switched on is
+        # v3.7.4: what the catalog already knows shows up at once (a demo filter switched on is
         # there instantly); the Store search adds the rest while it runs.
         try:
             catalog_items = self._catalog_free_items(flt)
@@ -9053,7 +9053,7 @@ class App:
         self._free_scan_thread.start()
 
     def _catalog_free_items(self, flt: FreeSearchFilter) -> list[FreeItem]:
-        """v3.6.3/v3.7.3: free items of the whole-Steam catalog that fit the filter (no Store request)."""
+        """v3.6.3/v3.7.4: free items of the whole-Steam catalog that fit the filter (no Store request)."""
         if not self.settings.catalog_cache or self._catalog is None:
             return []
         wanted = {catalog.FREE_KINDS[k] for k, on in (
@@ -9173,7 +9173,7 @@ class App:
             paths.append(cfg.CACHE_DIR / "appdetails_cache.json")
         for path in paths:
             try:
-                if cache_store.delete(path):   # v3.7.3: the caches live in steam_cache.db
+                if cache_store.delete(path):   # v3.7.4: the caches live in steam_cache.db
                     removed += 1
             except Exception as exc:  # noqa: BLE001
                 dlog_warn("free", f"Could not delete cache {path.name}: {exc}")

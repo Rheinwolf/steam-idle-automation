@@ -30,7 +30,7 @@ DATA_FILES = ("config.json", "done.json", "achievements_done.json", "claimed_fre
 # whole Steam catalog takes days, so a folder change must not throw it away.
 CACHE_FILES = ("free_cache.json", "profile_features_cache.json", "steam_catalog.json",
                "appdetails_cache.json", "store_tags_cache.json", "license_kinds_cache.json", "prices_cache.json",
-               "steam_cache.db")   # v3.7.3: all caches in one SQLite file (the .json names: left-overs)
+               "steam_cache.db")   # v3.7.4: all caches in one SQLite file (the .json names: left-overs)
 
 
 def is_frozen() -> bool:
@@ -295,7 +295,7 @@ def move_cache_files(target: Path, sources: Iterable[Path]) -> list[str]:
     the cache is simply loaded again from Steam).
     """
     moved: list[str] = []
-    try:   # v3.7.3: the database must be closed before it can move
+    try:   # v3.7.4: the database must be closed before it can move
         from . import cache_store
         cache_store.close_all()
     except Exception:  # noqa: BLE001
@@ -440,9 +440,9 @@ class Settings:
     ach_count_steam: bool = True             # v3.5.2: show the count as the Steam profile does it
     catalog_cache: bool = False              # v3.6.2: cache answers for EVERY app on Steam, not only the library
     cache_dir: str = ""                      # v3.6.2: own folder for all caches ("" = <data folder>\\cache)
-    cache_storage: str = "file"              # v3.7.3: "file" = steam_cache.db · "memory" = RAM only, gone at exit
-    cache_refresh: dict = field(default_factory=dict)  # v3.7.3: {cache: {"unit": never|minutes|hours|days, "every": N}}
-    catalog_prices: bool = False             # v3.7.3: keep prices (current + lowest ever) for the whole catalog
+    cache_storage: str = "file"              # v3.7.4: "file" = steam_cache.db · "memory" = RAM only, gone at exit
+    cache_refresh: dict = field(default_factory=dict)  # v3.7.4: {cache: {"unit": never|minutes|hours|days, "every": N}}
+    catalog_prices: bool = False             # v3.7.4: keep prices (current + lowest ever) for the whole catalog
     playtime_order: str = PT_ORDER_LEAST_LEFT     # queue & overview ordering for Playtime mode
     language: str = ""  # "" = automatic
     test_appid: int = 480

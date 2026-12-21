@@ -234,6 +234,7 @@ Program **MCP** (Model Context Protocol) konuşur; Claude, ChatGPT/Codex, Gemini
 | 3.7.1 | Steam profil denetimi yine tüm kataloğu kapsıyor (önce sayılar, 429 yavaşlatır) | ✅ |
 | 3.7.2 | Steam'in kendi steamclient64.dll dosyası her yerde varsayılan (oyun DLL'si = hata ayıklama seçeneği) | ✅ |
 | 3.7.3 | Her dağıtım kendi sürümünü gösterir, boşluk yok | ✅ |
+| 3.7.4 | Tüm önbellekler tek SQLite dosyasında (steam_cache.db), ayarlarda önbellek yönetimi | ✅ |
 
 ## Topluluk
 

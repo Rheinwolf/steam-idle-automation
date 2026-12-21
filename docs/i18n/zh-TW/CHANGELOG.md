@@ -9,6 +9,14 @@ Steam Idle Automation 由兩個獨立程式組成，每個程式都有自己的�
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.7.4] – 2026-12-21
+
+### 新增 – 所有快取合併為一個 SQLite 檔案，並在設定中管理
+- **一個檔案：** 所有快取（Steam 目錄、Steam 個人檔案檢查、Free Packages 搜尋、商店詳細資料、價格、標籤、授權類型）現在都存放在快取資料夾中的 `steam_cache.db`（SQLite），兩個程式格式相同。儲存時只寫入有變動的列，不再整個重寫 30 MB 的 JSON 檔案。舊的 JSON 快取會被接手一次，然後刪除。
+- **設定中的快取管理：** 列出每個快取的項目數、大小和最後修改時間；可逐一或一次全部重新整理、刪除或匯出為 JSON，另有 *刪除目錄*。儲存位置：*檔案* 或 *僅記憶體*（不寫入磁碟，每次啟動都重新建立）。
+- **每個快取的更新間隔：** 自動（與以前相同）、從不（僅手動），或在快取完成後每 N 分鐘、小時或天更新一次——為避免對 Steam 造成負擔，下限為 60 分鐘（目錄、個人檔案檢查、Free Packages）或 15 分鐘。
+- **目錄篩選立即生效，價格選項：** Free Packages 掃描會立即顯示目錄中符合條件的項目（例如試玩版），商店搜尋再補上其餘部分。新選項（預設關閉）：儲存目錄中每個付費應用程式的目前價格與歷史最低價。Wiki 說明了如何用 DB Browser for SQLite 瀏覽 `steam_cache.db`。
+
 ## [3.7.3] – 2026-12-21
 
 ### 變更 – 每個部署都顯示自己的版本

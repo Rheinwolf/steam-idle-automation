@@ -73,7 +73,7 @@ class ProfileFeaturesCache:
         self.path = path
         self._items: dict[int, Entry] = {}
         self._dirty = False
-        self.max_age: Optional[float] = None   # v3.7.3: rule from the settings (None = the TTLs below)
+        self.max_age: Optional[float] = None   # v3.7.4: rule from the settings (None = the TTLs below)
         if path is not None:
             try:
                 raw = cache_store.load(path, {}) or {}
@@ -104,7 +104,7 @@ class ProfileFeaturesCache:
         return stamp - entry.checked_at <= ttl
 
     def expire_all(self) -> int:
-        """v3.7.3 "Refresh": every answer is asked again, but stays known until the new one arrives."""
+        """v3.7.4 "Refresh": every answer is asked again, but stays known until the new one arrives."""
         for entry in self._items.values():
             entry.checked_at = 0.0
         self._dirty = bool(self._items)
@@ -314,7 +314,7 @@ def delete_cache(path: Path) -> int:
                 pass
     safe_store.forget(path)
     try:
-        if cache_store.delete(path):   # v3.7.3: the rows in steam_cache.db
+        if cache_store.delete(path):   # v3.7.4: the rows in steam_cache.db
             removed += 1
     except Exception:  # noqa: BLE001 - deleting a cache never breaks the app
         pass

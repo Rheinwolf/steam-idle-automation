@@ -4,6 +4,11 @@
 
 Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [3.7.4] – 2026-12-21
+
+Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+- **Testy:** +21 (`tests/test_cache_store.py`, `tests/test_cache_manager.py`, `tests/test_catalog.py`)
+
 ## [3.7.3] – 2026-12-21
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).

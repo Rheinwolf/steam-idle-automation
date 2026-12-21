@@ -9,6 +9,14 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.7.4] – 2026-12-21
+
+### Eklendi – Tüm önbellekler tek bir SQLite dosyasında, ayarlardan yönetiliyor
+- **Tek dosya:** her önbellek (Steam kataloğu, Steam profil denetimi, Free Packages araması, mağaza ayrıntıları, fiyatlar, etiketler, lisans türleri) artık önbellek klasöründeki `steam_cache.db` (SQLite) dosyasında, iki program için de aynı biçimde. Kaydederken 30 MB'lık bir JSON dosyasını baştan yazmak yerine yalnızca değişen satırlar yazılır. Eski JSON önbellekleri bir kez devralınır ve sonra silinir.
+- **Ayarlarda önbellek yönetimi:** her önbelleğin kayıt sayısı, boyutu ve son değişikliğiyle bir liste; tek tek ya da hepsini birden yenileme, silme veya JSON olarak dışa aktarma, ayrıca *Kataloğu sil*. Depolama: *Dosya* ya da *Yalnızca bellek* (diske hiçbir şey yazılmaz, her başlangıçta her şey yeniden kurulur).
+- **Önbellek başına yenileme aralığı:** otomatik (eskisi gibi), asla (yalnızca elle) ya da önbellek tamamlandıktan sonra her N dakika, saat veya gün – Steam'i hiç yormamak için en az 60 dakika (katalog, profil denetimi, Free Packages) veya 15 dakika sınırıyla.
+- **Katalog filtreleri anında, fiyat seçeneği:** bir Free Packages taraması uyan katalog kayıtlarını (örneğin demolar) hemen gösterir, mağaza araması gerisini ekler. Yeni seçenek, varsayılan olarak kapalı: katalogdaki her ücretli uygulamanın güncel ve tarihsel en düşük fiyatını saklamak. Wiki, `steam_cache.db` dosyasına DB Browser for SQLite ile nasıl bakılacağını anlatıyor.
+
 ## [3.7.3] – 2026-12-21
 
 ### Değişti – Her dağıtım kendi sürümünü gösterir

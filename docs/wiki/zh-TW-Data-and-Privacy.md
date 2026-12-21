@@ -13,6 +13,7 @@
 | `claimed_free.json` | 已領取和已跳過的免費包、啟用計數器 |
 | `free_cache.json`、`appdetails_cache.json`、`license_kinds_cache.json`、`store_tags_cache.json`、`prices_cache.json` | Steam 商店資料快取;`free_cache.json` 和 `appdetails_cache.json` 以易讀格式儲存,每行一筆(3.3.8) |
 | `steam_catalog.json` (3.6.2) | 所有快取，放在獨立資料夾（預設 `<資料資料夾>\cache`，可在設定中變更）；3.6.2 新增：`steam_catalog.json` = Steam 上每個應用程式及其成就數量 |
+| `steam_cache.db` (3.7.4) | 快取資料夾中的一個 SQLite 檔案包含所有快取（目錄、個人檔案檢查、Free Packages 搜尋、商店詳細資料、價格、標籤、授權類型）；上面的 JSON 快取會被接手一次，然後刪除。*設定 → 快取管理*：重新整理、刪除、匯出為 JSON、僅記憶體 |
 | `eta_stats.json` | 時間估算學到的內容 |
 | `window_python.json`、`window_flutter.json` | 視窗上次的位置（螢幕、位置、大小、最大化/全螢幕） |
 | `first_seen.json` | 遊戲首次出現的時間（退款保護） |
@@ -51,3 +52,13 @@
 ## 刪除一切
 
 解除安裝程式，然後刪除 `文件/Steam Idle Automation`。在 Windows 上，刪除憑據管理器中的條目 `SteamIdleAutomation/FreePackagesCookies`。
+
+## 查看 steam_cache.db 的內容 (3.7.4)
+
+`steam_cache.db` 是一般的 SQLite 檔案，任何 SQLite 檢視器都能開啟。推薦免費的 [DB Browser for SQLite](https://sqlitebrowser.org)：
+
+1. 安裝 DB Browser for SQLite，選擇 *檔案 → 以唯讀方式開啟資料庫…*，然後選取快取資料夾裡的 `steam_cache.db`（*設定 → 快取資料夾 → 開啟*）。唯讀方式在程式執行時也很安全。
+2. *瀏覽資料* 分頁，資料表 `docs`：`doc` 是快取（例如 `steam_catalog`），`key` 是項目（通常是 AppID），`value` 是 JSON 格式的項目。在欄位上方的篩選列輸入即可搜尋，例如在 `doc` 下輸入 `steam_catalog`，在 `key` 下輸入 `620`。
+3. 資料表 `doc_info` 顯示每個快取最後修改的時間，資料表 `meta` 顯示格式版本與每個快取最後一次更新的時間。
+4. *執行 SQL* 分頁可以回答問題，例如 `SELECT key, value FROM docs WHERE doc='prices_cache' LIMIT 50;`。
+5. 比較喜歡一般檔案？*設定 → 快取管理 → 匯出為 JSON* 會把選取的快取寫入 `<快取資料夾>\export\<快取>.json`。程式執行時請不要編輯資料庫。

@@ -9,6 +9,14 @@ Steam Idle Automation 由两个独立程序组成，每个程序都有自己的�
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.7.4] – 2026-12-21
+
+### 新增 – 所有缓存合并为一个 SQLite 文件，并在设置中管理
+- **一个文件：** 所有缓存（Steam 目录、Steam 个人资料检查、Free Packages 搜索、商店详情、价格、标签、许可类型）现在都存放在缓存文件夹中的 `steam_cache.db`（SQLite），两个程序格式相同。保存时只写入有变化的行，不再整个重写 30 MB 的 JSON 文件。旧的 JSON 缓存会被接管一次，然后删除。
+- **设置中的缓存管理：** 列出每个缓存的条目数、大小和最后修改时间；可逐个或一次性全部刷新、删除或导出为 JSON，另有 *删除目录*。存储位置：*文件* 或 *仅内存*（不写入磁盘，每次启动都重新构建）。
+- **每个缓存的刷新间隔：** 自动（与以前相同）、从不（仅手动），或在缓存完成后每 N 分钟、小时或天刷新一次——为避免给 Steam 造成压力，下限为 60 分钟（目录、个人资料检查、Free Packages）或 15 分钟。
+- **目录筛选立即生效，价格选项：** Free Packages 扫描会立即显示目录中符合条件的条目（例如试玩版），商店搜索再补充其余部分。新选项（默认关闭）：保存目录中每个付费应用的当前价格和史低价格。Wiki 介绍了如何用 DB Browser for SQLite 浏览 `steam_cache.db`。
+
 ## [3.7.3] – 2026-12-21
 
 ### 变更 – 每个部署都显示自己的版本

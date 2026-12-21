@@ -13,6 +13,7 @@
 | `claimed_free.json` | लिए और छोड़े गए मुफ़्त पैकेज, एक्टिवेशन काउंटर |
 | `free_cache.json`, `appdetails_cache.json`, `license_kinds_cache.json`, `store_tags_cache.json`, `prices_cache.json` | Steam स्टोर डेटा के कैश; `free_cache.json` और `appdetails_cache.json` पढ़ने योग्य रूप में, हर पंक्ति में एक प्रविष्टि सहेजी जाती हैं (3.3.8) |
 | `steam_catalog.json` (3.6.2) | सभी कैश, अपने फ़ोल्डर में (डिफ़ॉल्ट `<डेटा फ़ोल्डर>\cache`, सेटिंग्स में बदला जा सकता है); 3.6.2 में नया: `steam_catalog.json` = Steam का हर ऐप उसकी उपलब्धि संख्या के साथ |
+| `steam_cache.db` (3.7.4) | कैश फ़ोल्डर की एक SQLite फ़ाइल में सभी कैश (कैटलॉग, प्रोफ़ाइल जाँच, Free Packages खोज, स्टोर विवरण, कीमतें, टैग, लाइसेंस प्रकार); ऊपर के JSON कैश एक बार ले लिए जाते हैं और फिर हटा दिए जाते हैं। *सेटिंग्स → कैश प्रबंधन*: रीफ़्रेश, हटाएँ, JSON में निर्यात, सिर्फ़ मेमोरी |
 | `eta_stats.json` | समय अनुमान ने क्या सीखा |
 | `window_python.json`, `window_flutter.json` | पिछली बार विंडो कहाँ थी (मॉनिटर, स्थिति, आकार, मैक्सिमाइज़/फ़ुलस्क्रीन) |
 | `first_seen.json` | गेम पहली बार कब दिखा (रिफ़ंड सुरक्षा) |
@@ -51,3 +52,13 @@
 ## सब कुछ मिटाएँ
 
 प्रोग्राम अनइंस्टॉल करें, फिर `Documents/Steam Idle Automation` मिटाएँ। Windows पर क्रेडेंशियल मैनेजर से एंट्री `SteamIdleAutomation/FreePackagesCookies` हटाएँ।
+
+## steam_cache.db के अंदर देखना (3.7.4)
+
+`steam_cache.db` एक सामान्य SQLite फ़ाइल है, जिसे कोई भी SQLite व्यूअर खोल सकता है। मुफ़्त [DB Browser for SQLite](https://sqlitebrowser.org) अच्छा काम करता है:
+
+1. DB Browser for SQLite इंस्टॉल करें और *File → Open Database Read Only…* चुनें, फिर अपने कैश फ़ोल्डर में `steam_cache.db` चुनें (*सेटिंग्स → कैश फ़ोल्डर → खोलें*)। सिर्फ़-पढ़ने का मोड ऐप चलते समय भी सुरक्षित है।
+2. *Browse Data* टैब, तालिका `docs`: `doc` कैश है (जैसे `steam_catalog`), `key` प्रविष्टि है (अक्सर एक AppID), `value` JSON में प्रविष्टि है। खोजने के लिए किसी कॉलम के ऊपर की फ़िल्टर पंक्ति में लिखें, जैसे `doc` के नीचे `steam_catalog` और `key` के नीचे `620`।
+3. तालिका `doc_info` बताती है कि हर कैश आख़िरी बार कब बदला, तालिका `meta` फ़ॉर्मेट संस्करण और हर कैश के आख़िरी रीफ़्रेश का समय।
+4. *Execute SQL* टैब सवालों के जवाब देता है, जैसे `SELECT key, value FROM docs WHERE doc='prices_cache' LIMIT 50;`।
+5. सादी फ़ाइल चाहिए? *सेटिंग्स → कैश प्रबंधन → JSON में निर्यात* चुना हुआ कैश `<कैश फ़ोल्डर>\export\<कैश>.json` में लिखता है। ऐप चलते समय डेटाबेस संपादित न करें।

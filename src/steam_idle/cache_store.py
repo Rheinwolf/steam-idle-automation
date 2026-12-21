@@ -1,4 +1,4 @@
-"""v3.7.3: every cache in ONE SQLite file, the same format for all (shared with Flutter).
+"""v3.7.4: every cache in ONE SQLite file, the same format for all (shared with Flutter).
 
 Before, each cache was a JSON file of its own (``steam_catalog.json`` alone ~50 MB, rewritten
 completely at every save). Now they all live in ``steam_cache.db`` next to where the JSON files
@@ -196,7 +196,7 @@ def exists(path: Path) -> bool:
 def load(path: Path, default: Any = None) -> Any:
     """The document for the cache file ``path`` (``…/steam_catalog.json``), or ``default``.
 
-    A JSON file left from before v3.7.3 is taken over once and then deleted.
+    A JSON file left from before v3.7.4 is taken over once and then deleted.
     """
     folder, doc = _split(path)
     with _lock:

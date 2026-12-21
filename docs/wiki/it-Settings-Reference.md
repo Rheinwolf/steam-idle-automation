@@ -96,6 +96,13 @@ Su uno schermo largo la pagina Impostazioni mostra i gruppi su un massimo di tre
 | `ai_port` | 8766 | porta (solo 127.0.0.1) |
 | `ai_key` | – | chiave dell'interfaccia |
 
+## Cache
+| Chiave | Predefinito | Significato |
+|---|---|---|
+| `cache_storage` | `file` | `file` = `steam_cache.db`, `memory` = solo memoria, ricostruita a ogni avvio (3.7.4) |
+| `cache_refresh` | `{}` | regola di aggiornamento per cache: `auto`, `never` o ogni N `minutes`/`hours`/`days` quando completa; minimo 60 min (catalogo, controllo del profilo, Free Packages) o 15 min (3.7.4) |
+| `catalog_prices` | `false` | conservare il prezzo attuale e il minimo storico di ogni app a pagamento del catalogo, al massimo una volta al giorno (3.7.4) |
+
 ## Registro
 | Chiave | Predefinito | Significato |
 |---|---|---|

@@ -96,6 +96,13 @@ Op een breed scherm toont de instellingenpagina haar groepen in maximaal drie ko
 | `ai_port` | 8766 | poort (alleen 127.0.0.1) |
 | `ai_key` | – | sleutel van de koppeling |
 
+## Caches
+| Sleutel | Standaard | Betekenis |
+|---|---|---|
+| `cache_storage` | `file` | `file` = `steam_cache.db`, `memory` = alleen geheugen, na elke start opnieuw opgebouwd (3.7.4) |
+| `cache_refresh` | `{}` | vernieuwingsregel per cache: `auto`, `never` of elke N `minutes`/`hours`/`days` zodra compleet; ondergrens 60 min (catalogus, profielcontrole, Free Packages) of 15 min (3.7.4) |
+| `catalog_prices` | `false` | de huidige en historisch laagste prijs van elke betaalde app in de catalogus bewaren, hoogstens één keer per dag (3.7.4) |
+
 ## Logboek
 | Sleutel | Standaard | Betekenis |
 |---|---|---|

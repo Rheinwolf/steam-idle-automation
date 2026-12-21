@@ -1,4 +1,4 @@
-"""v3.7.3: every cache lives in one SQLite file (steam_cache.db) – the schema both apps share."""
+"""v3.7.4: every cache lives in one SQLite file (steam_cache.db) – the schema both apps share."""
 
 import json
 import sqlite3

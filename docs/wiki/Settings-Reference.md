@@ -96,6 +96,13 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `ai_port` | 8766 | port (127.0.0.1 only) |
 | `ai_key` | – | key of the endpoint |
 
+## Caches
+| Key | Default | Meaning |
+|---|---|---|
+| `cache_storage` | `file` | `file` = `steam_cache.db`, `memory` = memory only, rebuilt after each start (3.7.4) |
+| `cache_refresh` | `{}` | refresh rule per cache: `auto`, `never` or every N `minutes`/`hours`/`days` once complete; floor 60 min (catalog, profile check, Free Packages) or 15 min (3.7.4) |
+| `catalog_prices` | `false` | keep the current and historical lowest price of every paid app in the catalog, at most once a day (3.7.4) |
+
 ## Log
 | Key | Default | Meaning |
 |---|---|---|

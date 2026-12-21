@@ -13,6 +13,7 @@ Domyślnie w **`Dokumenty/Steam Idle Automation`** – wspólnie dla obu program
 | `claimed_free.json` | odebrane i pominięte darmowe pakiety, licznik aktywacji |
 | `free_cache.json`, `appdetails_cache.json`, `license_kinds_cache.json`, `store_tags_cache.json`, `prices_cache.json` | pamięć podręczna danych ze sklepu Steam; `free_cache.json` i `appdetails_cache.json` są zapisywane czytelnie, jeden wpis w wierszu (3.3.8) |
 | `steam_catalog.json` (3.6.2) | wszystkie pamięci podręczne, we własnym folderze (domyślnie `<folder danych>\cache`, do zmiany w ustawieniach); nowość w 3.6.2: `steam_catalog.json` = każda aplikacja Steam z liczbą osiągnięć |
+| `steam_cache.db` (3.7.4) | każda pamięć podręczna w jednym pliku SQLite w folderze cache (katalog, sprawdzanie profilu, wyszukiwanie Free Packages, szczegóły sklepu, ceny, tagi, rodzaje licencji); powyższe pliki JSON są przejmowane raz i potem usuwane. *Ustawienia → Zarządzanie cache*: odśwież, usuń, eksportuj do JSON, tylko RAM |
 | `eta_stats.json` | czego nauczyło się szacowanie czasu |
 | `window_python.json`, `window_flutter.json` | gdzie okno było ostatnio (monitor, pozycja, rozmiar, zmaksymalizowane/pełny ekran) |
 | `first_seen.json` | kiedy gra pojawiła się pierwszy raz (ochrona zwrotu) |
@@ -51,3 +52,13 @@ Wszystkie pliki JSON są zapisywane czytelnie, jeden wpis w wierszu, posortowane
 ## Usunięcie wszystkiego
 
 Odinstaluj program, potem usuń `Dokumenty/Steam Idle Automation`. W Windows usuń wpis `SteamIdleAutomation/FreePackagesCookies` z Menedżera poświadczeń.
+
+## Zaglądanie do steam_cache.db (3.7.4)
+
+`steam_cache.db` to zwykły plik SQLite, który otworzy każda przeglądarka SQLite. Dobrze sprawdza się darmowy [DB Browser for SQLite](https://sqlitebrowser.org):
+
+1. Zainstaluj DB Browser for SQLite i wybierz *Plik → Otwórz bazę danych tylko do odczytu…*, potem `steam_cache.db` w folderze cache (*Ustawienia → Folder cache → Otwórz*). Tryb tylko do odczytu jest bezpieczny także przy działającej aplikacji.
+2. Karta *Przeglądaj dane*, tabela `docs`: `doc` to pamięć (np. `steam_catalog`), `key` to wpis (często AppID), `value` to wpis w JSON. Wpisz tekst w wierszu filtra nad kolumną, aby szukać, np. `steam_catalog` pod `doc` i `620` pod `key`.
+3. Tabela `doc_info` pokazuje, kiedy każda pamięć zmieniła się ostatnio, tabela `meta` wersję formatu i czas ostatniego odświeżenia każdej pamięci.
+4. Karta *Wykonaj SQL* odpowiada na pytania, np. `SELECT key, value FROM docs WHERE doc='prices_cache' LIMIT 50;`.
+5. Wolisz zwykły plik? *Ustawienia → Zarządzanie cache → Eksportuj do JSON* zapisuje wybraną pamięć do `<folder cache>\export\<pamięć>.json`. Nie edytuj bazy, gdy aplikacja działa.

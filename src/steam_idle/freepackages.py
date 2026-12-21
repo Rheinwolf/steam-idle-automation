@@ -549,7 +549,7 @@ def save_free_cache(cache: FreePackageCache, path: Path) -> None:
         "achievements": {str(k): v for k, v in cache.achievements.items()},
         "searches": searches_payload,
     }
-    # v3.7.3: steam_cache.db – one search / count per row, only changed rows are written
+    # v3.7.4: steam_cache.db – one search / count per row, only changed rows are written
     cache_store.save(path, payload)
 
 

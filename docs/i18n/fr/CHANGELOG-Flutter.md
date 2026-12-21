@@ -4,6 +4,11 @@
 
 Les deux programmes partagent un même numéro de version et sont publiés ensemble. Une version absente ici ne contient aucune modification de ce programme.
 
+## [3.7.4] – 2026-12-21
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+- **Tests :** +10 (`flutter_preview/test/cache_store_test.dart`, `flutter_preview/test/cache_manager_test.dart`)
+
 ## [3.7.3] – 2026-12-21
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).

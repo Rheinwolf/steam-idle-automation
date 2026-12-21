@@ -38,7 +38,7 @@ class ReadableJsonTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "free_cache.json"
             save_free_cache(cache, path)
-            # v3.7.3: the cache lives in steam_cache.db; its JSON export stays readable
+            # v3.7.4: the cache lives in steam_cache.db; its JSON export stays readable
             self.assertTrue(cache_store.export_json(path, Path(tmp) / "export.json"))
             text = (Path(tmp) / "export.json").read_text(encoding="utf-8")
             back = load_free_cache(path)

@@ -1,4 +1,4 @@
-"""v3.7.3: the cache overview's rules (refresh never / every N minutes, hours, days)."""
+"""v3.7.4: the cache overview's rules (refresh never / every N minutes, hours, days)."""
 
 import math
 import unittest

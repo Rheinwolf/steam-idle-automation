@@ -13,6 +13,7 @@ Standardmäßig in **`Dokumente/Steam Idle Automation`** – gemeinsam für beid
 | `claimed_free.json` | geholte und übersprungene Gratis-Pakete, Aktivierungszähler |
 | `free_cache.json`, `appdetails_cache.json`, `license_kinds_cache.json`, `store_tags_cache.json`, `prices_cache.json` | Zwischenspeicher von Steam-Store-Daten; `free_cache.json` und `appdetails_cache.json` werden lesbar gespeichert, ein Eintrag pro Zeile (3.3.8) |
 | `steam_catalog.json` (3.6.2) | alle Caches, in einem eigenen Ordner (Standard `<Datenordner>\cache`, in den Einstellungen änderbar); neu in 3.6.2: `steam_catalog.json` = jede App auf Steam mit ihrer Achievement-Zahl |
+| `steam_cache.db` (3.7.4) | jeder Cache in einer SQLite-Datei im Cache-Ordner (Katalog, Profil-Prüfung, Free-Packages-Suche, Store-Details, Preise, Tags, Lizenzarten); die JSON-Caches oben werden einmal übernommen und danach gelöscht. *Einstellungen → Cache-Verwaltung*: aktualisieren, löschen, als JSON exportieren, nur Arbeitsspeicher |
 | `eta_stats.json` | was die Zeitschätzung gelernt hat |
 | `window_python.json`, `window_flutter.json` | wo das Fenster zuletzt war (Monitor, Position, Größe, maximiert/Vollbild) |
 | `first_seen.json` | wann ein Spiel zuerst auftauchte (Rückerstattungs-Schutz) |
@@ -51,3 +52,13 @@ Alle JSON-Dateien werden lesbar gespeichert, ein Eintrag pro Zeile, die Einträg
 ## Alles löschen
 
 Programm deinstallieren, dann `Dokumente/Steam Idle Automation` löschen. Unter Windows in der Anmeldeinformationsverwaltung den Eintrag `SteamIdleAutomation/FreePackagesCookies` entfernen.
+
+## In steam_cache.db hineinschauen (3.7.4)
+
+`steam_cache.db` ist eine ganz normale SQLite-Datei, jedes SQLite-Programm kann sie öffnen. Gut geeignet ist der kostenlose [DB Browser for SQLite](https://sqlitebrowser.org):
+
+1. DB Browser for SQLite installieren und *Datei → Datenbank schreibgeschützt öffnen…* wählen, dann `steam_cache.db` im Cache-Ordner auswählen (*Einstellungen → Cache-Ordner → Öffnen*). Schreibgeschützt ist auch bei laufender App sicher.
+2. Reiter *Daten durchsuchen*, Tabelle `docs`: `doc` ist der Cache (zum Beispiel `steam_catalog`), `key` der Eintrag (oft eine AppID), `value` der Eintrag als JSON. In die Filterzeile über einer Spalte tippen, um zu suchen, zum Beispiel `steam_catalog` unter `doc` und `620` unter `key`.
+3. Tabelle `doc_info` zeigt, wann jeder Cache zuletzt geändert wurde, Tabelle `meta` die Formatversion und den Zeitpunkt der letzten Aktualisierung jedes Caches.
+4. Reiter *SQL ausführen* beantwortet Fragen, zum Beispiel `SELECT key, value FROM docs WHERE doc='prices_cache' LIMIT 50;`.
+5. Lieber eine einfache Datei? *Einstellungen → Cache-Verwaltung → Als JSON exportieren* schreibt den gewählten Cache nach `<Cache-Ordner>\export\<Cache>.json`. Die Datenbank nicht bearbeiten, während die App läuft.

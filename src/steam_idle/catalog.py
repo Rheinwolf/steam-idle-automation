@@ -234,7 +234,7 @@ class SteamCatalog:
     def is_due(self, now: Optional[float] = None, refresh_after: Optional[float] = REFRESH_AFTER_SECONDS) -> bool:
         """True when the catalog was never finished, something is still missing or the last update is a day old.
 
-        v3.7.3: ``refresh_after`` comes from the cache rule in the settings (``None`` = "never": a
+        v3.7.4: ``refresh_after`` comes from the cache rule in the settings (``None`` = "never": a
         finished catalog is only updated by hand, an unfinished one is still completed).
         """
         stamp = time.time() if now is None else now
@@ -336,7 +336,7 @@ class SteamCatalog:
         }
         try:
             self.path.parent.mkdir(parents=True, exist_ok=True)
-            cache_store.save(self.path, data)   # v3.7.3: only the changed rows of steam_cache.db
+            cache_store.save(self.path, data)   # v3.7.4: only the changed rows of steam_cache.db
             self._dirty = False
         except OSError as exc:
             dlog_debug("catalog", f"save failed: {exc}")

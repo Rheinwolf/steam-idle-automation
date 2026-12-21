@@ -1,4 +1,4 @@
-"""v3.7.3: the cache overview in the settings – one list for every cache in ``steam_cache.db``.
+"""v3.7.4: the cache overview in the settings – one list for every cache in ``steam_cache.db``.
 
 Every cache gets the same buttons (refresh, delete, export as JSON) and its own refresh rule:
 
@@ -185,7 +185,7 @@ def due_caches(rules: Mapping[str, Any], refreshed: Mapping[str, float], *, comp
     return out
 
 
-# -- v3.7.3: prices for the whole catalog (optional, off by default) ------------------------
+# -- v3.7.4: prices for the whole catalog (optional, off by default) ------------------------
 
 CATALOG_PRICE_CHUNK = 200                 # IsThereAnyDeal takes 200 ids per request
 CATALOG_PRICE_PAUSE_SECONDS = 2.0         # between two chunks: ~100 apps a second at most

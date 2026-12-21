@@ -13,6 +13,7 @@ Por padrão em **`Documentos/Steam Idle Automation`** – compartilhado pelos do
 | `claimed_free.json` | pacotes grátis resgatados e pulados, contador de ativações |
 | `free_cache.json`, `appdetails_cache.json`, `license_kinds_cache.json`, `store_tags_cache.json`, `prices_cache.json` | caches de dados da loja Steam; `free_cache.json` e `appdetails_cache.json` são salvos legíveis, um item por linha (3.3.8) |
 | `steam_catalog.json` (3.6.2) | todos os caches, em pasta própria (padrão `<pasta de dados>\cache`, alterável nas configurações); novo na 3.6.2: `steam_catalog.json` = todo app da Steam com sua contagem de conquistas |
+| `steam_cache.db` (3.7.4) | todos os caches em um arquivo SQLite na pasta de cache (catálogo, verificação do perfil, busca de Free Packages, detalhes da loja, preços, tags, tipos de licença); os caches JSON acima são assumidos uma vez e depois apagados. *Configurações → Gerenciamento de caches*: atualizar, apagar, exportar como JSON, só memória |
 | `eta_stats.json` | o que a estimativa de tempo aprendeu |
 | `window_python.json`, `window_flutter.json` | onde a janela estava da última vez (monitor, posição, tamanho, maximizada/tela cheia) |
 | `first_seen.json` | quando um jogo apareceu pela primeira vez (proteção de reembolso) |
@@ -51,3 +52,13 @@ Todos os arquivos JSON são salvos legíveis, uma entrada por linha, ordenadas d
 ## Apagar tudo
 
 Desinstale o programa e apague `Documentos/Steam Idle Automation`. No Windows, remova o item `SteamIdleAutomation/FreePackagesCookies` do Gerenciador de Credenciais.
+
+## Olhando dentro de steam_cache.db (3.7.4)
+
+`steam_cache.db` é um arquivo SQLite comum que qualquer visualizador SQLite abre. O gratuito [DB Browser for SQLite](https://sqlitebrowser.org) funciona bem:
+
+1. Instale o DB Browser for SQLite e escolha *Arquivo → Abrir banco de dados somente leitura…*, depois `steam_cache.db` na sua pasta de cache (*Configurações → Pasta de cache → Abrir*). Somente leitura é seguro com o app aberto.
+2. Aba *Navegar dados*, tabela `docs`: `doc` é o cache (por exemplo `steam_catalog`), `key` a entrada (muitas vezes um AppID), `value` a entrada em JSON. Digite na linha de filtro acima de uma coluna para buscar, por exemplo `steam_catalog` em `doc` e `620` em `key`.
+3. A tabela `doc_info` mostra quando cada cache mudou pela última vez, a tabela `meta` a versão do formato e a hora da última atualização de cada cache.
+4. A aba *Executar SQL* responde perguntas, por exemplo `SELECT key, value FROM docs WHERE doc='prices_cache' LIMIT 50;`.
+5. Prefere um arquivo simples? *Configurações → Gerenciamento de caches → Exportar como JSON* grava o cache escolhido em `<pasta de cache>\export\<cache>.json`. Não edite o banco com o app aberto.

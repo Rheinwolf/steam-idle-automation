@@ -13,6 +13,7 @@ Par défaut dans **`Documents/Steam Idle Automation`** – partagé par les deux
 | `claimed_free.json` | paquets gratuits récupérés et ignorés, compteur d'activations |
 | `free_cache.json`, `appdetails_cache.json`, `license_kinds_cache.json`, `store_tags_cache.json`, `prices_cache.json` | caches des données du magasin Steam ; `free_cache.json` et `appdetails_cache.json` sont enregistrés lisibles, une entrée par ligne (3.3.8) |
 | `steam_catalog.json` (3.6.2) | tous les caches, dans leur propre dossier (par défaut `<dossier de données>\cache`, modifiable dans les paramètres) ; nouveau en 3.6.2 : `steam_catalog.json` = chaque application Steam avec son nombre de succès |
+| `steam_cache.db` (3.7.4) | tous les caches dans un fichier SQLite du dossier de cache (catalogue, vérification du profil, recherche Free Packages, détails boutique, prix, tags, types de licence) ; les caches JSON ci-dessus sont repris une fois puis supprimés. *Paramètres → Gestion des caches* : actualiser, supprimer, exporter en JSON, mémoire uniquement |
 | `eta_stats.json` | ce que l'estimation du temps a appris |
 | `window_python.json`, `window_flutter.json` | où se trouvait la fenêtre la dernière fois (écran, position, taille, agrandie/plein écran) |
 | `first_seen.json` | première apparition d'un jeu (protection remboursement) |
@@ -51,3 +52,13 @@ Tous les fichiers JSON sont enregistrés lisibles, une entrée par ligne, triée
 ## Tout supprimer
 
 Désinstallez le programme, puis supprimez `Documents/Steam Idle Automation`. Sous Windows, retirez l'entrée `SteamIdleAutomation/FreePackagesCookies` du Gestionnaire d'identification.
+
+## Regarder dans steam_cache.db (3.7.4)
+
+`steam_cache.db` est un fichier SQLite ordinaire que tout visualiseur SQLite peut ouvrir. Le logiciel gratuit [DB Browser for SQLite](https://sqlitebrowser.org) convient bien :
+
+1. Installez DB Browser for SQLite et choisissez *Fichier → Ouvrir une base de données en lecture seule…*, puis `steam_cache.db` dans votre dossier de cache (*Paramètres → Dossier de cache → Ouvrir*). La lecture seule est sans risque pendant que l'application tourne.
+2. Onglet *Parcourir les données*, table `docs` : `doc` est le cache (par exemple `steam_catalog`), `key` l'entrée (souvent un AppID), `value` l'entrée en JSON. Tapez dans la ligne de filtre au-dessus d'une colonne pour chercher, par exemple `steam_catalog` sous `doc` et `620` sous `key`.
+3. La table `doc_info` indique quand chaque cache a changé pour la dernière fois, la table `meta` la version du format et l'heure de la dernière actualisation de chaque cache.
+4. L'onglet *Exécuter le SQL* répond aux questions, par exemple `SELECT key, value FROM docs WHERE doc='prices_cache' LIMIT 50;`.
+5. Vous préférez un simple fichier ? *Paramètres → Gestion des caches → Exporter en JSON* écrit le cache choisi dans `<dossier de cache>\export\<cache>.json`. Ne modifiez pas la base pendant que l'application tourne.

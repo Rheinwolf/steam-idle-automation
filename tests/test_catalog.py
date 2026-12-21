@@ -242,7 +242,7 @@ class CacheFolderTests(unittest.TestCase):
             self.assertEqual(cfg.move_cache_files(cfg.CACHE_DIR, [data]), [])
 
     def test_cache_database_moves_with_its_log(self) -> None:
-        """v3.7.3: steam_cache.db moves with -wal/-shm; data written before is still there."""
+        """v3.7.4: steam_cache.db moves with -wal/-shm; data written before is still there."""
         with tempfile.TemporaryDirectory() as tmp:
             data, own = Path(tmp) / "data", Path(tmp) / "elsewhere"
             (data / "cache").mkdir(parents=True)
