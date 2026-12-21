@@ -7,7 +7,7 @@
 ## [3.9.3] – 2026-12-21
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
-- **Testler:** +10 (`tests/test_self_update.py`, `tests/test_updater.py`)
+- **Testler:** +11 (`tests/test_mcp.py`, `tests/test_self_update.py`, `tests/test_updater.py`)
 
 ## [3.9.1] – 2026-12-21
 

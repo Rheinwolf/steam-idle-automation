@@ -82,7 +82,7 @@ jobs:
           $ver = (Get-Content VERSION -Raw).Trim()
           ./packaging/ci_all_users_update.ps1 -Setup "dist\SteamIdleAutomation-v$ver-Python-Tkinter-Setup.exe" `
             -Zip "dist\SteamIdleAutomation-v$ver-Python-Tkinter-windows-x64-Update.zip" -Exe "SteamIdleAutomation.exe" `
-            -AppId "{3B6F0C52-9D7E-4A61-B8F4-5C2E7A9D1E42}"
+            -AppId "{3B6F0C52-9D7E-4A61-B8F4-5C2E7A9D1E42}" -AiBridge
 
   flutter-x64:
     runs-on: windows-latest
