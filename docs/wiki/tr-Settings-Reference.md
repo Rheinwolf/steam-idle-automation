@@ -108,6 +108,8 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `cache_storage` | `file` | `file` = `steam_cache.db`, `memory` = yalnızca bellek, her başlangıçta yeniden kurulur (1.3.1) |
 | `cache_refresh` | `{}` | önbellek başına yenileme kuralı: `auto`, `never` ya da tamamlanınca her N `minutes`/`hours`/`days`; alt sınır 60 dk (katalog, profil denetimi, Free Packages) veya 15 dk (1.3.1) |
 | `catalog_prices` | `false` | katalogdaki her ücretli uygulamanın güncel ve tarihsel en düşük fiyatını saklamak, günde en fazla bir kez (1.3.1) |
+| `profile_scan_scope` | `catalog` | Steam profil kontrolünün kapsadığı oyunlar: `library` = yalnızca kütüphanen, `catalog` = önce kütüphanen, sonra Steam kataloğunun geri kalanı (önerilen); yanıtlar `cache_refresh` ne derse desin en az 7 gün taze kalır (1.4.6) |
+| `profile_page_delay` | `2.0` | Steam profil kontrolünde iki mağaza sayfası arasındaki saniye, 1–60 (1.4.6) |
 
 ## Idle zamanlamaları
 | Anahtar | Varsayılan | Anlamı |

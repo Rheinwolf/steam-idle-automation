@@ -5,6 +5,11 @@
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
 
+## [1.4.6] – 2026-12-21
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+- **Tests:** +8 (`tests/test_cache_central_v389.py`)
+
 ## [1.4.4] – 2026-12-21
 
 ### Düzeltildi – Pencere "Güncellemeleri denetle"de donuyordu

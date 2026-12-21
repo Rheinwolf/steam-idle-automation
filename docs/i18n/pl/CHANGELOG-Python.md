@@ -5,6 +5,11 @@
 Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
 
+## [1.4.6] – 2026-12-21
+
+Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+- **Tests:** +8 (`tests/test_cache_central_v389.py`)
+
 ## [1.4.4] – 2026-12-21
 
 ### Naprawione – Okno zawieszało się przy „Sprawdź aktualizacje”

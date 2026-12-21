@@ -45,6 +45,8 @@ Program w Pythonie zna 17: angielski, niemiecki, francuski, hiszpański, włoski
 | Free Packages: HTTP 403 | Pakiet zablokowany dla twojego konta/regionu; zostaje pominięty. Jeśli zawodzą *wszystkie*: zaloguj się ponownie. |
 | Okno logowania od razu się zamyka | Aktualizacja Edge/Chrome; spróbuj ponownie lub użyj innej przeglądarki. |
 | Okno zawiesza się przy *Sprawdź aktualizacje* (Python, 1.2.5–1.4.3) | Naprawione w 1.4.4. Zainstaluj 1.4.4 raz za pomocą instalatora Windows ze strony wydań (nie przez okno aktualizacji). |
+| Sprawdzanie profilu Steam wciąż zaczyna od mojej biblioteki | Naprawione w 1.4.6: odpowiedzi są aktualne co najmniej 7 dni. *Motywy i ustawienia → Pamięć podręczna i katalog Steam* ③ pokazuje oba etapy. |
+| Pamięć „Szczegóły aplikacji” ma tylko kilkadziesiąt wpisów | Normalne: zapełnia się tylko w razie potrzeby przy odbieraniu darmowych pakietów, dla aplikacji, na które katalog Steam nie zna odpowiedzi. |
 | Telefon się nie łączy | Ta sama sieć Wi-Fi? Zapora zezwala? Pilot włączony? Właściwy adres (nie 127.0.0.1)? W drodze: Tailscale. |
 | Przeglądarka ostrzega o certyfikacie | Normalne (certyfikat własny). Kontynuuj raz. |
 | Defender / SmartScreen / antywirus ostrzega („Trojan”, „Wacatac”) | Fałszywy alarm: program nie ma podpisu cyfrowego i jest spakowany PyInstallerem. Pobieraj tylko z oficjalnej strony Releases i porównaj podany tam SHA-256. Potem *Zezwól* w Zabezpieczeniach Windows i zgłoś plik na [microsoft.com/wdsi/filesubmission](https://www.microsoft.com/en-us/wdsi/filesubmission) (*Incorrectly detected*). |

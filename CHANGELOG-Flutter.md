@@ -4,6 +4,11 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [1.4.6] – 2026-12-21
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+- **Tests:** +3 (`flutter_preview/test/cache_central_v389_test.dart`)
+
 ## [1.4.3] – 2026-12-21
 
 ### Added – The Flutter program speaks 17 languages

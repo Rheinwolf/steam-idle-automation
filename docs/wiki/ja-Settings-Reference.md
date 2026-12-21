@@ -108,6 +108,8 @@
 | `cache_storage` | `file` | `file` = `steam_cache.db`、`memory` = メモリのみ（起動のたびに作り直し）(1.3.1) |
 | `cache_refresh` | `{}` | キャッシュごとの更新ルール: `auto`、`never`、または完成後に N `minutes`/`hours`/`days` ごと。下限 60 分（カタログ、プロフィール確認、Free Packages）または 15 分 (1.3.1) |
 | `catalog_prices` | `false` | カタログ内の全有料アプリの現在価格と過去最安値を保存、最大 1 日 1 回 (1.3.1) |
+| `profile_scan_scope` | `catalog` | Steam プロフィールチェックの範囲: `library` = ライブラリのみ、`catalog` = ライブラリの後に Steam カタログの残り（推奨）。回答は `cache_refresh` に関係なく最低7日間有効 (1.4.6) |
+| `profile_page_delay` | `2.0` | Steam プロフィールチェックでストアページ間に待つ秒数、1〜60 (1.4.6) |
 
 ## アイドルのスケジュール
 | キー | 初期値 | 意味 |

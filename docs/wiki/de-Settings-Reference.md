@@ -108,6 +108,8 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `cache_storage` | `file` | `file` = `steam_cache.db`, `memory` = nur Arbeitsspeicher, nach jedem Start neu aufgebaut (1.3.1) |
 | `cache_refresh` | `{}` | Aktualisierungs-Regel pro Cache: `auto`, `never` oder alle N `minutes`/`hours`/`days`, sobald fertig; Untergrenze 60 Min. (Katalog, Profil-Prüfung, Free Packages) bzw. 15 Min. (1.3.1) |
 | `catalog_prices` | `false` | aktuellen und historisch tiefsten Preis jeder kostenpflichtigen App im Katalog speichern, höchstens einmal am Tag (1.3.1) |
+| `profile_scan_scope` | `catalog` | welche Spiele die Steam-Profil-Prüfung abdeckt: `library` = nur deine Bibliothek, `catalog` = erst deine Bibliothek, dann der Rest des Steam-Katalogs (empfohlen); ihre Antworten bleiben mindestens 7 Tage frisch, egal was `cache_refresh` sagt (1.4.6) |
+| `profile_page_delay` | `2.0` | Sekunden zwischen zwei Store-Seiten der Steam-Profil-Prüfung, 1–60 (1.4.6) |
 
 ## Idle-Zeitpläne
 | Schlüssel | Standard | Bedeutung |

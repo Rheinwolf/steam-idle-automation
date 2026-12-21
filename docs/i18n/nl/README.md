@@ -249,6 +249,7 @@ Het programma spreekt **MCP** (Model Context Protocol), de open standaard die Cl
 | 1.4.3 | Flutter-interface in 17 talen, volgt de systeemtaal | ✅ |
 | 1.4.4 | Fix: Python-venster bevroor bij "Naar updates zoeken" | ✅ |
 | 1.4.5 | Fix: Free Packages toont geen niet-uitgebrachte ("Binnenkort") games meer | ✅ |
+| 1.4.6 | Cache & Steam-catalogus op één plek, profielcontrole begint niet meer opnieuw bij de bibliotheek | ✅ |
 
 ## Community
 

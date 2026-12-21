@@ -5,6 +5,11 @@
 Beide programma's delen één versienummer en verschijnen in dezelfde release. Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
 
+## [1.4.6] – 2026-12-21
+
+Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
+- **Tests:** +8 (`tests/test_cache_central_v389.py`)
+
 ## [1.4.4] – 2026-12-21
 
 ### Opgelost – Venster bevroor bij "Naar updates zoeken"

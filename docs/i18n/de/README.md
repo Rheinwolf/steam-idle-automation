@@ -254,6 +254,7 @@ Das Programm spricht **MCP** (Model Context Protocol), den offenen Standard, den
 | 1.4.3 | Flutter-Oberfläche in 17 Sprachen, folgt der Systemsprache | ✅ |
 | 1.4.4 | Fix: Python-Fenster fror bei „Update suchen“ ein | ✅ |
 | 1.4.5 | Fix: Free Packages zeigt keine unveröffentlichten („Demnächst“) Spiele mehr | ✅ |
+| 1.4.6 | Cache & Steam-Katalog an einem Platz, Profil-Prüfung fängt nicht mehr bei der Bibliothek neu an | ✅ |
 
 ## Community
 
