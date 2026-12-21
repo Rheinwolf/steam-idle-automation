@@ -21,6 +21,7 @@ import 'core/cover_cache.dart';
 import 'core/debug_log.dart';
 import 'core/desktop_shell.dart';
 import 'core/eta.dart';
+import 'core/free_filter.dart';
 import 'core/free_packages.dart';
 import 'core/card_farming.dart';
 import 'core/free_watch.dart';
@@ -57,6 +58,7 @@ import 'core/steamworks_finder.dart';
 import 'core/updater.dart';
 import 'core/vdf_reader.dart';
 import 'core/wishlist.dart';
+import 'free_filter_box.dart';
 import 'models.dart';
 import 'remote_qr.dart';
 import 'theme.dart';
@@ -360,6 +362,18 @@ class _PreviewShellState extends State<PreviewShell>
   bool _freeReloadManualSkips = false;
   bool _freeOnlyWishlist = false;
   bool _freeOnlyPromos = false;
+  // v3.9.4: fine filter (rating, tags, languages), playtests, pause while playing
+  Map<String, Object> _ffOpts = ffNormalize(const {});
+  late final RefineFilter _ff = RefineFilter(() => _catalogCache ? _catalog : null);
+  final PlayGate _ffGate = PlayGate();
+  final PlayDetector _ffDetector = PlayDetector();
+  DateTime _ffLastCheck = DateTime.fromMillisecondsSinceEpoch(0);
+  DateTime _ffWatchAfter = DateTime.fromMillisecondsSinceEpoch(0);
+  final Set<String> _freeCostHits = {}; // skipped by the promo / demo filter, not by the lists
+  Timer? _ffTimer;
+  bool _ffLoading = false;
+  String _ffStatus = '';
+  bool _ffMarked = false;
   // Watcher mode for giveaways (#13)
   int _freeWatchHours = 0;
   bool _freeWatchClaim = true;
@@ -2555,6 +2569,7 @@ class _PreviewShellState extends State<PreviewShell>
     _playTimer?.cancel();
     _schedTimer?.cancel();
     _pauseIgnoreCtrl.dispose();
+    _ffTimer?.cancel();
     _freeWatchHoursCtrl.dispose();
     WidgetsBinding.instance.removeObserver(this);
     _remoteCertTimer?.cancel();
@@ -3113,8 +3128,8 @@ class _PreviewShellState extends State<PreviewShell>
   /// open store page, copy AppID/SubID.
   Future<void> _showFreeContextMenu(Offset pos, PreviewFreePackage pkg) async {
     final skipped = pkg.state == FreePkgState.skipped;
-    final idText = pkg.appid > 0 ? '${pkg.appid}' : '${pkg.subid}';
-    final idLabel = pkg.appid > 0 ? 'AppID' : 'SubID';
+    final idText = pkg.filterAppid > 0 ? '${pkg.filterAppid}' : '${pkg.subid}';
+    final idLabel = pkg.filterAppid > 0 ? 'AppID' : 'SubID';
     // Free-to-play games without a web licence (Simutrans …) only the Steam client can add (3.3.6).
     final cat = skipped ? FreePackagesService.skipCategory(pkg.detail) : '';
     int? clientAppId;
@@ -3148,8 +3163,8 @@ class _PreviewShellState extends State<PreviewShell>
         _openSteamUrl('steam://install/$clientAppId');
         _showToast(tr('Steam-Client geöffnet: Installationsfenster einfach schließen, das Spiel bleibt in deiner Bibliothek. Wartende DLCs kommen beim nächsten Lauf zurück.'));
       case 'store':
-        pkg.appid > 0
-            ? _openSteamStore(pkg.appid)
+        pkg.filterAppid > 0
+            ? _openSteamStore(pkg.filterAppid)
             : _openSteamUrl('https://store.steampowered.com/sub/${pkg.subid}/');
       case 'copy':
         await _copyToClipboard(idText, idLabel);
@@ -3170,14 +3185,8 @@ class _PreviewShellState extends State<PreviewShell>
       }
       return;
     }
-    _playDetector.ignored = {...PlayDetect.defaultIgnored, ...PlayDetect.parseIgnoreList(_pauseIgnoreCtrl.text)};
-    final ours = {
-      ..._workerMgr.runningAppIdsForOwner('idle'),
-      ..._workerMgr.runningAppIdsForOwner('achievements'),
-      ..._workerMgr.runningAppIdsForOwner('cards'),
-      ..._workerMgr.runningAppIdsForOwner('test'),
-    };
-    final (action, playing) = await _playDetector.check(ours);
+    _playDetector.ignored = _playIgnored;
+    final (action, playing) = await _playDetector.check(_ownWorkerApps);
     if (action == PlayAction.pause) {
       _setOwnPlayPause(true, playing);
     } else if (action == PlayAction.resume) {
@@ -7118,6 +7127,8 @@ class _PreviewShellState extends State<PreviewShell>
           _freeReloadManualSkips = userState.config.freeReloadManualSkips;
           _freeOnlyWishlist = userState.config.freeOnlyWishlist;
           _freeOnlyPromos = userState.config.freeOnlyPromos;
+          _ffOpts = ffNormalize(userState.config.freeFilter);
+          _ff.setOptions(RefineOptions(_ffOpts));
           _freeWatchHours = userState.config.freeWatchHours;
           _freeWatchClaim = userState.config.freeWatchClaim;
           _saveDir = userState.config.savegameDir;
@@ -7210,6 +7221,7 @@ class _PreviewShellState extends State<PreviewShell>
           _freeLoginSecureCtrl.text = userState.config.freeSteamLoginSecure;
           _loadingSteam = false;
         });
+        _ffSoon();
         _syncAmbientController();
         unawaited(_updateRefundGuard(announce: true));
         unawaited(_refreshPriceTargets());
@@ -7324,6 +7336,7 @@ class _PreviewShellState extends State<PreviewShell>
       includeSoftware: _freeIncludeSoftware,
       includeSoundtracks: _freeIncludeSoundtracks,
       includeMods: _freeIncludeMods,
+      includePlaytests: _ffOpts['free_include_playtests'] == true,
       onlyAchievements: _freeOnlyAchievements,
       onlyTradingCards: _freeOnlyTradingCards,
       skipOwned: _freeSkipOwned,
@@ -7972,7 +7985,10 @@ class _PreviewShellState extends State<PreviewShell>
     _freeActivations = await FreePackagesService.loadActivations(_userConfig.dataDirPath);
     await _refreshStoreUserdata();
     _freeBaseTried.clear();
+    _freeCostHits.clear();
     await _reviveFreeBaseGameSkips();
+    await _revivePlaytests();
+    _applyFreeListFilters();
     while (_freeRunning && !_disposed) {
       if (_pipelineClaim) {
         final next = _filteredFreePackages(overrideStatusFilter: 'waiting')
@@ -8048,34 +8064,200 @@ class _PreviewShellState extends State<PreviewShell>
         );
       }
     }
-    _applyStoreUserdataToList();
+    _applyFreeListFilters();
   }
 
-  void _applyStoreUserdataToList() {
+  /// Marks what the filters leave out: owned / ignored / wishlist from the Steam account and the
+  /// fine filter. Nothing of this is saved – relax a filter and the title waits again.
+  void _applyFreeListFilters() {
+    if (!mounted) return;
     final ud = _storeUserdata;
-    if (ud == null || !mounted) return;
+    if (ud == null && !_ff.options.active && !_ffMarked) return;
     setState(() {
       for (final pkg in _freePackages) {
         if (pkg.state != FreePkgState.waiting && !(pkg.state == FreePkgState.skipped && pkg.detail.startsWith('⚑ '))) {
           continue;
         }
-        if (_freeOwnedFromSteam && _freeSkipOwned &&
+        if (_freeCostHits.contains(pkg.key)) continue;
+        if (ud != null && _freeOwnedFromSteam && _freeSkipOwned &&
             ((pkg.appid > 0 && ud.ownedApps.contains(pkg.appid)) || (pkg.subid > 0 && ud.ownedSubs.contains(pkg.subid)))) {
           pkg.state = FreePkgState.claimed;
           pkg.detail = tr('Bereits im Besitz (laut Steam-Konto)');
           continue;
         }
-        final hit = listFilterReason(pkg.appid, pkg.subid, ud,
-            skipIgnored: _freeSkipIgnored, onlyWishlist: _freeOnlyWishlist);
+        final hit = ud == null
+            ? null
+            : listFilterReason(pkg.filterAppid, pkg.subid, ud,
+                skipIgnored: _freeSkipIgnored, onlyWishlist: _freeOnlyWishlist);
+        final fine = hit == null ? _ff.reason(pkg.filterAppid) : null;
         if (hit != null) {
           pkg.state = FreePkgState.skipped;
           pkg.detail = '⚑ ${tr(hit.$2)}';
+        } else if (fine != null) {
+          pkg.state = FreePkgState.skipped;
+          pkg.detail = '⚑ ${tr(fine.$1, fine.$2)}';
         } else if (pkg.state == FreePkgState.skipped) {
           pkg.state = FreePkgState.waiting; // filter switched off again
           pkg.detail = '';
         }
       }
     });
+    _ffMarked = _ff.options.active;
+  }
+
+  // -- Fine filter, playtests and the pause while you play (v3.9.4) ----------------
+  void _ffChanged(Map<String, Object> next) {
+    final o = ffNormalize(next);
+    final patch = {
+      for (final e in o.entries)
+        if ('${e.value}' != '${_ffOpts[e.key]}') e.key: e.value
+    };
+    if (patch.isEmpty) return;
+    final filterChanged = _ff.setOptions(RefineOptions(o));
+    setState(() => _ffOpts = o);
+    _saveUiPref(patch);
+    if (!filterChanged) return;
+    _applyFreeListFilters();
+    unawaited(_ffLoadMissing());
+  }
+
+  /// New titles in the list: filter them in a moment (a scan delivers them in many small batches).
+  void _ffSoon() {
+    if (!_ff.options.active || (_ffTimer?.isActive ?? false)) return;
+    _ffTimer = Timer(const Duration(milliseconds: 600), () {
+      if (!mounted) return;
+      _applyFreeListFilters();
+      unawaited(_ffLoadMissing());
+    });
+  }
+
+  /// Asks Steam in the background about listed titles the catalog cannot answer yet.
+  Future<void> _ffLoadMissing() async {
+    if (_ffLoading || !_usingRealSteam || !mounted) return;
+    _ffLoading = true;
+    if (_catalogCache) _ensureCatalog(); // what it knows need not be asked again
+    var ok = true;
+    try {
+      while (ok && mounted && _ff.options.active) {
+        final signature = _ff.options.signature;
+        final ids = _freePackages.map((x) => x.filterAppid).toList();
+        if (_ff.missing(ids).isEmpty) break;
+        ok = await _ff.load(ids, shouldStop: () => !mounted || _ff.options.signature != signature,
+            onBatch: (done, total) {
+          if (!mounted) return;
+          _ffStatus = ffT('ff_loading', {'done': _fmtNum(done), 'total': _fmtNum(total)});
+          _applyFreeListFilters();
+        });
+      }
+    } finally {
+      _ffLoading = false;
+      if (mounted) {
+        setState(() => _ffStatus = ok ? '' : ffT('ff_load_failed'));
+        _applyFreeListFilters();
+      }
+    }
+  }
+
+  /// Right before a claim: the fine filter's verdict, asked from Steam when it is not known yet.
+  Future<String?> _ffVerdictNow(PreviewFreePackage pkg) async {
+    final app = pkg.filterAppid;
+    if (app <= 0 || !_ff.options.active) return null;
+    if (!_ff.known(app) && !await _ff.load([app], delay: Duration.zero)) {
+      return tr('Bewertung, Tags und Sprachen ließen sich nicht lesen – beim nächsten Lauf noch einmal');
+    }
+    final hit = _ff.reason(app);
+    return hit == null ? null : tr(hit.$1, hit.$2);
+  }
+
+  Set<int> get _ownWorkerApps => {
+        for (final owner in const ['idle', 'achievements', 'cards', 'test']) ..._workerMgr.runningAppIdsForOwner(owner),
+      };
+
+  Set<int> get _playIgnored =>
+      {...PlayDetect.defaultIgnored, ...PlayDetect.parseIgnoreList(_pauseIgnoreCtrl.text)};
+
+  /// Looks at most every ten seconds whether a game runs that this app did not start.
+  Future<void> _ffCheckPlay() async {
+    if (_ffOpts['free_pause_when_playing'] != true) {
+      _ffDetector.reset();
+      _ffGate.open();
+      return;
+    }
+    final now = DateTime.now();
+    if (now.difference(_ffLastCheck) < PlayDetect.checkEvery) return;
+    _ffLastCheck = now;
+    _ffDetector.ignored = _playIgnored;
+    final (action, playing) = await _ffDetector.check(_ownWorkerApps);
+    if (playing.isNotEmpty) {
+      if (_ffGate.playing(playing)) _addLog(_ffPauseText(), tag: 'free');
+    } else if (action == PlayAction.resume) {
+      _ffGate.quiet(_ffOpts['free_pause_resume_minutes']! as int);
+    }
+  }
+
+  String _ffPauseText() {
+    final left = _ffGate.left;
+    if (left > Duration.zero) {
+      final clock = '${left.inMinutes}:${(left.inSeconds % 60).toString().padLeft(2, '0')}';
+      return '⏸ ${ffT('ff_pause_buffer', {'clock': clock})}';
+    }
+    final names = (_ffGate.games.toList()..sort()).map(_gameName).join(', ');
+    return '⏸ ${ffT('ff_pause_status', {'games': names})}';
+  }
+
+  /// Holds the claim run back while you play. False = the run was stopped meanwhile.
+  Future<bool> _ffWaitWhilePlaying() async {
+    await _ffCheckPlay();
+    if (!_ffGate.blocked) return _freeRunning && !_disposed;
+    while (_freeRunning && !_disposed && _ffGate.blocked) {
+      if (mounted) {
+        setState(() {
+          _freeClaimPauseReason = _ffPauseText();
+          _freeClaimPauseUntil = null;
+        });
+      }
+      await Future<void>.delayed(const Duration(seconds: 1));
+      await _ffCheckPlay();
+    }
+    if (mounted) setState(() => _freeClaimPauseReason = '');
+    if (!_freeRunning || _disposed) return false;
+    _addLog(ffT('ff_pause_done'), tag: 'free');
+    return true;
+  }
+
+  /// Joins a playtest: no licence, so it neither counts as an activation nor enters the library list.
+  Future<String> _claimPlaytest(PreviewFreePackage pkg, {required bool fromAuto}) async {
+    setState(() {
+      pkg.state = FreePkgState.claiming;
+      pkg.detail = tr('Trete dem Playtest bei …');
+    });
+    final (outcome, state) = await FreePackagesService.joinPlaytest(
+      pkg.playtestOf,
+      sessionId: _userConfig.freeSessionId,
+      steamLoginSecure: _userConfig.freeSteamLoginSecure,
+      requestAccess: !fromAuto || _ffOpts['free_playtest_request'] == true,
+    );
+    final dataDir = _userConfig.dataDirPath;
+    if (state.isNotEmpty) {
+      await FreePackagesService.recordPlaytest(dataDir, pkg, state);
+    } else if (outcome.status == 'skipped') {
+      await FreePackagesService.recordHistory(
+          dataDir: dataDir, pkg: pkg, claimed: false, reason: outcome.detail, category: 'no_free_sub');
+    }
+    if (!mounted) return outcome.status;
+    setState(() {
+      pkg.detail = tr(outcome.detail);
+      pkg.state = switch (outcome.status) {
+        'ok' || 'owned' => FreePkgState.claimed,
+        'rate_limited' => FreePkgState.cooldown,
+        'auth_error' || 'offline' => FreePkgState.waiting,
+        _ => FreePkgState.skipped,
+      };
+    });
+    if (outcome.status == 'ok') _eta.recordFreeProgress(claimed: 1);
+    if (outcome.status == 'skipped' || outcome.status == 'error') _eta.recordFreeProgress(processed: 1);
+    _addLog('Free Packages: 🧪 ${pkg.name} – ${tr(outcome.detail)}', tag: 'free');
+    return outcome.status;
   }
 
   /// "Only giveaways" / "no demos" from the store details (#7); not saved as a skip.
@@ -8198,6 +8380,15 @@ class _PreviewShellState extends State<PreviewShell>
     }
   }
 
+  /// Playtests that were closed a week ago (or only took requests, which are allowed now) wait again.
+  Future<void> _revivePlaytests() async {
+    final keys = await FreePackagesService.loadRevivablePlaytests(_userConfig.dataDirPath,
+        requestAccess: _ffOpts['free_playtest_request'] == true);
+    for (final x in _freePackages) {
+      if (x.state == FreePkgState.skipped && keys.contains(x.key)) await _unskipFreePackage(x, quiet: true);
+    }
+  }
+
   /// Rides out an internet outage: shows "no internet for mm:ss" in the info line, checks
   /// every 10–60 s and returns as soon as Steam answers again (or the pipeline is stopped).
   Future<void> _freeWaitForInternet(PreviewFreePackage pkg) async {
@@ -8241,9 +8432,11 @@ class _PreviewShellState extends State<PreviewShell>
   }
 
   Future<String> _freeClaimStep(PreviewFreePackage pkg) async {
+    if (!await _ffWaitWhilePlaying()) return 'stop';
+    if (pkg.state != FreePkgState.waiting) return 'next'; // filtered or claimed by hand meanwhile
     final outcome = await _claimFreePackage(pkg, fromAuto: true);
     if (!_freeRunning || _disposed) return 'stop';
-    final pkgKey = pkg.appid > 0 ? 'app:${pkg.appid}' : 'sub:${pkg.subid}';
+    final pkgKey = pkg.key;
 
     if (outcome == 'offline') {
       if (!await FreePackagesService.internetAvailable()) {
@@ -8315,7 +8508,7 @@ class _PreviewShellState extends State<PreviewShell>
     }
 
     if (outcome == 'rate_limited') {
-      final origKey = pkg.appid > 0 ? 'app:${pkg.appid}' : 'sub:${pkg.subid}';
+      final origKey = pkg.key;
       final probeItem = FreePackagesService.pickRandomDeepProbe(
         _freePackages,
         excludeKeys: {origKey},
@@ -8523,8 +8716,22 @@ class _PreviewShellState extends State<PreviewShell>
 
   Future<String> _claimFreePackage(PreviewFreePackage pkg, {bool fromAuto = false}) async {
     if (_usingRealSteam && _userConfig.hasFreeSession && pkg.state == FreePkgState.waiting) {
+      final fine = fromAuto ? await _ffVerdictNow(pkg) : null;
+      if (fine != null) {
+        if (mounted) {
+          setState(() {
+            pkg.state = FreePkgState.skipped;
+            pkg.detail = '⚑ $fine';
+          });
+        }
+        _eta.recordFreeProgress(processed: 1);
+        _addLog(tr('Free Packages: ⏭ {0} – {1}', [pkg.name, fine]), tag: 'free');
+        return 'skipped';
+      }
+      if (pkg.isPlaytest) return _claimPlaytest(pkg, fromAuto: fromAuto);
       final filtered = await _freeCostFilter(pkg);
       if (filtered != null) {
+        _freeCostHits.add(pkg.key);
         if (mounted) {
           setState(() {
             pkg.state = FreePkgState.skipped;
@@ -10229,6 +10436,7 @@ class _PreviewShellState extends State<PreviewShell>
       activeTypes.length == 6
           ? tr('Alle Typen')
           : (activeTypes.isEmpty ? tr('Alle Typen') : activeTypes.join(', ')),
+      if (_ffOpts['free_include_playtests'] == true) ffT('free_type_playtests'),
       if (_freeOnlyAchievements) tr('Nur Achievements'),
       if (_freeOnlyTradingCards) tr('Nur Sammelkarten'),
       if (_freeSkipOwned) tr('Besessene aus'),
@@ -10588,6 +10796,8 @@ class _PreviewShellState extends State<PreviewShell>
                               setState(() => _freeIncludeMods = v);
                               _saveUiPref({'free_include_mods': v});
                             }),
+                            _tinyScanChip(p, ffT('free_type_playtests'), _ffOpts['free_include_playtests'] == true,
+                                (v) => _ffChanged({..._ffOpts, 'free_include_playtests': v})),
                             Text('•', style: TextStyle(color: p.muted)),
                             _tinyScanChip(p, tr('🏆 Nur Achievements'), _freeOnlyAchievements, (v) {
                               setState(() => _freeOnlyAchievements = v);
@@ -10625,6 +10835,7 @@ class _PreviewShellState extends State<PreviewShell>
                               setState(() {
                                 _freeOnlyPromos = v;
                                 if (!v) {
+                                  _freeCostHits.clear();
                                   for (final pkg in _freePackages) {
                                     if (pkg.state == FreePkgState.skipped && pkg.detail.startsWith('⚑ ')) {
                                       pkg.state = FreePkgState.waiting;
@@ -10635,6 +10846,7 @@ class _PreviewShellState extends State<PreviewShell>
                               });
                               _saveUiPref({'free_only_promos': v});
                               if (!v) unawaited(_refreshStoreUserdata());
+                              if (!v) _applyFreeListFilters();
                             }),
                             Text('•', style: TextStyle(color: p.muted)),
                             Tooltip(
@@ -10672,6 +10884,15 @@ class _PreviewShellState extends State<PreviewShell>
                               ),
                             ),
                           ],
+                        ),
+                        const SizedBox(height: 4),
+                        FreeFilterBox(
+                          palette: p,
+                          options: _ffOpts,
+                          tags: _ssTagNames(),
+                          status: _ffStatus,
+                          onChanged: _ffChanged,
+                          onOpened: () => unawaited(_ssRefreshTags()),
                         ),
                         const SizedBox(height: 4),
                         _freeWatchRow(p),
@@ -10733,12 +10954,14 @@ class _PreviewShellState extends State<PreviewShell>
                         itemExtent: 38,
                         itemBuilder: (ctx, i) {
                           final pkg = pkgs[i];
-                          final rowKey = pkg.appid > 0 ? 'app:${pkg.appid}' : 'sub:${pkg.subid}';
+                          final rowKey = pkg.key;
                           final selected = _selectedFreeKey == rowKey;
-                          final idLabel = pkg.appid > 0 ? '${pkg.appid}' : tr('Sub {0}', [pkg.subid]);
+                          final idLabel = pkg.isPlaytest
+                              ? '🧪 ${pkg.playtestOf}'
+                              : (pkg.appid > 0 ? '${pkg.appid}' : tr('Sub {0}', [pkg.subid]));
                           final idTooltip = pkg.appid > 0 && pkg.subid > 0
                               ? tr('AppID: {0} • SubID: {1}', [pkg.appid, pkg.subid])
-                              : (pkg.appid > 0 ? 'AppID: ${pkg.appid}' : 'SubID: ${pkg.subid}');
+                              : (pkg.filterAppid > 0 ? 'AppID: ${pkg.filterAppid}' : 'SubID: ${pkg.subid}');
                           final achText = pkg.achievements > 0
                               ? '🏆 ${pkg.achievements}'
                               : (pkg.achievements < 0 ? '…' : '—');
@@ -10763,8 +10986,8 @@ class _PreviewShellState extends State<PreviewShell>
                               setState(() => _selectedFreeKey = rowKey);
                               unawaited(_showFreeContextMenu(d.globalPosition, pkg));
                             },
-                            onDoubleTap: () => pkg.appid > 0
-                                ? _openSteamStore(pkg.appid)
+                            onDoubleTap: () => pkg.filterAppid > 0
+                                ? _openSteamStore(pkg.filterAppid)
                                 : _openSteamUrl('https://store.steampowered.com/sub/${pkg.subid}/'),
                             child: Container(
                               decoration: BoxDecoration(
@@ -10780,7 +11003,7 @@ class _PreviewShellState extends State<PreviewShell>
                                 children: [
                                   SizedBox(width: 44, child: Text('${i + 1}', style: TextStyle(color: p.muted, fontSize: 11.5))),
                                   SteamCoverImage(
-                                    appid: pkg.appid,
+                                    appid: pkg.filterAppid,
                                     width: 52,
                                     height: 24,
                                     isOwned: false,
@@ -11079,6 +11302,7 @@ class _PreviewShellState extends State<PreviewShell>
     }
     if (add.isEmpty) return 0;
     setState(() => _freePackages.addAll(add));
+    _ffSoon();
     _addLog(tr('Katalog: {0} weitere kostenlose Einträge ergänzt, die die Store-Suche nicht gezeigt hat.', [_fmtNum(add.length)]),
         tag: 'catalog');
     return add.length;
@@ -12295,6 +12519,7 @@ class _PreviewShellState extends State<PreviewShell>
       'free_skip_ignored': _freeSkipIgnored,
       'free_only_wishlist': _freeOnlyWishlist,
       'free_only_promos': _freeOnlyPromos,
+      ..._ffOpts,
       'free_watch_hours': _freeWatchHours,
       'free_watch_claim': _freeWatchClaim,
       'wishlist_check_hours': _wishHours,
@@ -15444,7 +15669,7 @@ class _PreviewShellState extends State<PreviewShell>
     _freeBaseTried.clear();
     for (final x in rejected) {
       await _unskipFreePackage(x, quiet: true);
-      _freeFailCounts.remove(x.appid > 0 ? 'app:${x.appid}' : 'sub:${x.subid}');
+      _freeFailCounts.remove(x.key);
     }
     if (mounted) setState(() {});
     _showToast(tr('↻ {0} übersprungene Pakete werden erneut versucht.', [rejected.length]));
@@ -15754,7 +15979,7 @@ class _PreviewShellState extends State<PreviewShell>
   /// and the list starts empty, so the counters grow again from zero. The
   /// history (claimed_free.json) stays: added/skipped titles keep their state.
   Future<void> _startFreeStoreScan(String filterSummary, {bool wipe = false}) async {
-    final keep = <int, PreviewFreePackage>{};
+    final keep = <String, PreviewFreePackage>{};
     if (wipe) {
       final choice = await _askFreeReloadOptions();
       if (choice == null) return;
@@ -15767,12 +15992,12 @@ class _PreviewShellState extends State<PreviewShell>
           final reset = cat == 'manual' ? choice['manual_skips']! : (cat != 'owned' && choice['auto_skips']!);
           if (reset) {
             await _unskipFreePackage(pkg, quiet: true);
-            _freeFailCounts.remove(pkg.appid > 0 ? 'app:${pkg.appid}' : 'sub:${pkg.subid}');
+            _freeFailCounts.remove(pkg.key);
             dropped++;
             continue;
           }
         }
-        if (pkg.state == FreePkgState.claimed || pkg.state == FreePkgState.skipped) keep[pkg.appid] = pkg;
+        if (pkg.state == FreePkgState.claimed || pkg.state == FreePkgState.skipped) keep[pkg.key] = pkg;
       }
       _freeBaseTried.clear();
       var removed = 0;
@@ -15813,7 +16038,7 @@ class _PreviewShellState extends State<PreviewShell>
       final shown = scanOpts.includesKind(kind);
       added += await FreePackagesService.scanAllStorePackages(
         dataDir: _userConfig.dataDirPath,
-        existingAppIds: _freePackages.map((x) => x.appid).toSet(),
+        existingAppIds: _freePackages.map((x) => kind == 'playtests' ? x.playtestOf : x.appid).toSet(),
         options: scanOpts.onlyKind(kind),
         apiKey: _userConfig.apiKey,
         steamId: _userConfig.steamId,
@@ -15821,13 +16046,14 @@ class _PreviewShellState extends State<PreviewShell>
         onBatch: (batch, total) {
           if (!mounted) return;
           for (final item in batch) {
-            final old = keep[item.appid];
+            final old = keep[item.key];
             if (old != null) {
               item.state = old.state;
               item.detail = old.detail;
             }
           }
           setState(() => _freePackages.insertAll(0, batch));
+          _ffSoon();
           unawaited(_ensureFreeAchEnrichment());
         },
         onProgress: (page, scannedTotal, addedTotal, storeTotal) {
@@ -16149,7 +16375,21 @@ class _PreviewShellState extends State<PreviewShell>
 
   void _maybeRunFreeWatch() {
     if (!mounted || _freeWatchBusy || _freeRunning || !_usingRealSteam) return;
-    if (_freeWatchState.isDue(_freeWatchHours)) unawaited(_runFreeWatch());
+    if (_freeWatchState.isDue(_freeWatchHours)) unawaited(_runFreeWatchWhenQuiet());
+  }
+
+  /// The watcher claims on its own: it waits until your game is closed.
+  Future<void> _runFreeWatchWhenQuiet() async {
+    if (DateTime.now().isBefore(_ffWatchAfter)) return;
+    if (_freeWatchClaim && _ffOpts['free_pause_when_playing'] == true) {
+      final look = PlayDetector(ignored: _playIgnored);
+      if ((await look.foreign(_ownWorkerApps)).isNotEmpty) {
+        _ffWatchAfter = DateTime.now().add(const Duration(minutes: 1));
+        return;
+      }
+      if (!mounted || _freeWatchBusy || _freeRunning) return;
+    }
+    await _runFreeWatch();
   }
 
   /// Asks Steam for current giveaways and claims the new ones (same rules as the Python app).

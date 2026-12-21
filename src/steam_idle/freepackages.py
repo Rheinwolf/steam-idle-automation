@@ -2044,7 +2044,8 @@ class ClaimedHistory:
                 keys.append(key)
             elif (key.startswith("pt:") and entry.category == SKIP_CAT_NO_FREE_SUB
                   and (stamp - entry.timestamp > PAID_SKIP_RECHECK_SECONDS
-                       or (request_access and entry.reason == PLAYTEST_REQUEST_ONLY_TEXT))):
+                       or (request_access and entry.reason.lower().startswith(
+                           ("closed playtest", "geschlossener playtest"))))):   # Flutter saves it in German
                 keys.append(key)   # playtests open and close all the time
         return keys
 
