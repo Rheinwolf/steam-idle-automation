@@ -47,6 +47,9 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `price_source` / `price_goal` / `price_max_hours` / `price_country` / `itad_key` | `regular` / 0,00 / 0 / `DE` / puste | cel ceny za godzinę |
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | wł. / 14 / 2,0 | ochrona zwrotu |
 | `pause_when_playing` / `pause_ignore` | wł. / puste | pauza, gdy grasz |
+| `other_device_enabled` / `other_device_action` / `other_device_modes` | wł. / `pause` (`notify`) / `playtime, achievements, cards` | Granie na innym urządzeniu |
+| `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | Sekundy między sprawdzeniami / Minuty oczekiwania po zakończeniu gry / Kontynuuj po tylu minutach bez odpowiedzi (0 = czekaj dalej) |
+| `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | wł. / wł. / wył. / puste | Pytaj moje zalogowane urządzenia Steam (logowanie do Steam) / Pytaj profil Steam (klucz Web API) / Licz też gry spoza Steam (tylko lista urządzeń) / Urządzenia, które się nie liczą |
 
 ## Osiągnięcia
 | Klucz | Domyślnie | Znaczenie |

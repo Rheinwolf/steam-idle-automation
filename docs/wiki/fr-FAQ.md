@@ -9,7 +9,7 @@ L'idle, pour Steam, est la même chose qu'un jeu tournant en arrière-plan. Le V
 Non. Un *seul* jeu installé est utile, car son `steam_api64.dll` est emprunté – et même cela n'est plus nécessaire depuis 0.7.3 (le `steamclient64.dll` de Steam).
 
 **Puis-je jouer normalement en même temps ?**
-Oui. Depuis 0.7.2, l'idle se met en pause pendant que vous jouez. Vos amis peuvent voir le jeu idlé comme « en jeu ».
+Oui. Depuis 0.7.2, l'idle se met en pause pendant que vous jouez. Vos amis peuvent voir le jeu idlé comme « en jeu ». Depuis 1.5.2, aussi quand vous jouez sur un autre appareil, par exemple un Steam Deck.
 
 **Pourquoi 30 jeux et pas plus ?**
 Steam en autorise 32 simultanés par compte. 30 vous laisse de la marge.

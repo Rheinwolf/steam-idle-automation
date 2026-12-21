@@ -255,6 +255,7 @@ El programa habla **MCP** (Model Context Protocol), el estándar abierto que ent
 | 1.4.9 | Pestaña Búsqueda en la tienda: todo el catálogo de Steam, filtros, plantillas, ocultar juegos propios | ✅ |
 | 1.5.0 | La ventana de actualización muestra los cambios comunes; actualización con un clic en instalaciones para todos los usuarios | ✅ |
 | 1.5.1 | Free Packages: filtro fino por valoración, etiquetas e idioma, playtests, pausa mientras juegas | ✅ |
+| 1.5.2 | El idle se pausa mientras juegas en otro dispositivo (p. ej. Steam Deck) | ✅ |
 
 ## Comunidad
 

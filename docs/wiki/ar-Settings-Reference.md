@@ -47,6 +47,9 @@
 | `price_source` / `price_goal` / `price_max_hours` / `price_country` / `itad_key` | ‏`regular` / 0.00 / 0 / `DE` / فارغ | هدف سعر الساعة |
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | مفعّل / 14 / 2.0 | حماية الاسترداد |
 | `pause_when_playing` / `pause_ignore` | مفعّل / فارغ | إيقاف مؤقت أثناء لعبك |
+| `other_device_enabled` / `other_device_action` / `other_device_modes` | مفعّل / `pause` (`notify`) / `playtime, achievements, cards` | اللعب على جهاز آخر |
+| `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | الثواني بين كل فحصين / دقائق الانتظار بعد انتهاء اللعبة / المتابعة بعد هذا العدد من الدقائق دون رد (0 = مواصلة الانتظار) |
+| `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | مفعّل / مفعّل / معطّل / فارغ | سؤال أجهزة Steam المسجّلة لدي (تسجيل دخول Steam) / سؤال ملف Steam الشخصي (مفتاح Web API) / احتساب الألعاب من خارج Steam أيضًا (قائمة الأجهزة فقط) / أجهزة لا تُحسب |
 
 ## الإنجازات
 | المفتاح | الافتراضي | المعنى |

@@ -47,6 +47,9 @@ Em uma tela larga a página de Configurações mostra seus grupos em até três 
 | `price_source` / `price_goal` / `price_max_hours` / `price_country` / `itad_key` | `regular` / 0,00 / 0 / `DE` / vazio | alvo preço por hora |
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | sim / 14 / 2,0 | proteção de reembolso |
 | `pause_when_playing` / `pause_ignore` | sim / vazio | pausa enquanto você joga |
+| `other_device_enabled` / `other_device_action` / `other_device_modes` | sim / `pause` (`notify`) / `playtime, achievements, cards` | Jogando em outro dispositivo |
+| `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | Segundos entre duas verificações / Minutos de espera depois que o jogo termina / Continuar após estes minutos sem resposta (0 = continuar esperando) |
+| `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | sim / sim / não / vazio | Consultar meus dispositivos Steam conectados (login na Steam) / Consultar o perfil Steam (chave Web API) / Contar também jogos de fora da Steam (só lista de dispositivos) / Dispositivos que não contam |
 
 ## Conquistas
 | Chave | Padrão | Significado |

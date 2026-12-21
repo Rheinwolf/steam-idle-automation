@@ -255,6 +255,7 @@ Program mówi **MCP** (Model Context Protocol) – otwartym standardem, który r
 | 1.4.9 | Karta Wyszukiwarka sklepu: cały katalog Steam, filtry, szablony, ukrywanie posiadanych gier | ✅ |
 | 1.5.0 | Okno aktualizacji pokazuje wspólne zmiany; aktualizacja jednym kliknięciem przy instalacji dla wszystkich użytkowników | ✅ |
 | 1.5.1 | Free Packages: filtr dokładny według ocen, tagów i języka, playtesty, pauza podczas gry | ✅ |
+| 1.5.2 | Idle wstrzymuje się, gdy grasz na innym urządzeniu (np. Steam Deck) | ✅ |
 
 ## Społeczność
 

@@ -255,6 +255,7 @@ Le programme parle **MCP** (Model Context Protocol), le standard ouvert que comp
 | 1.4.9 | Onglet Recherche dans le Store : tout le catalogue Steam, filtres, préréglages, masquer les jeux possédés | ✅ |
 | 1.5.0 | La fenêtre de mise à jour montre les changements communs ; mise à jour en un clic pour les installations tous utilisateurs | ✅ |
 | 1.5.1 | Free Packages : filtre fin par évaluation, tags et langue, playtests, pause pendant que vous jouez | ✅ |
+| 1.5.2 | L'idle se met en pause quand vous jouez sur un autre appareil (p. ex. Steam Deck) | ✅ |
 
 ## Communauté
 

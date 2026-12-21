@@ -9,7 +9,7 @@ Idle, Steam için arka planda çalışan bir oyunla aynı şeydir. Valve'ın VAC
 Hayır. Yalnızca *bir* kurulu oyun işe yarar, çünkü onun `steam_api64.dll` dosyası ödünç alınır – 0.7.3'den beri bu bile gerekmez (Steam'in kendi `steamclient64.dll` dosyası).
 
 **Bu arada normal oynayabilir miyim?**
-Evet. 0.7.2'dan beri siz oynarken idle duraklar. Steam idle edilen oyunu arkadaşlarınıza "oynuyor" gösterebilir.
+Evet. 0.7.2'dan beri siz oynarken idle duraklar. Steam idle edilen oyunu arkadaşlarınıza "oynuyor" gösterebilir. 1.5.2'ten beri başka bir cihazda, örneğin Steam Deck'te oynarken de duraklar.
 
 **Neden 30 oyun, daha fazla değil?**
 Steam hesap başına aynı anda 32'ye izin verir. 30 size yer bırakır.
