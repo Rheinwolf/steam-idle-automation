@@ -26,6 +26,11 @@ Każdy folder biblioteki Steam z wolnym miejscem, każda zainstalowana gra wg ro
 ## 🗂 Porządkowanie kolekcji (3.2.4, opcjonalne)
 Tworzy dodatkowe kolekcje Steam według zaznaczonych reguł: gatunek, grupy czasu gry, zainstalowane, darmowe licencje, 100 % osiągnięć. **Domyślnie nic się nie dzieje.** Twoje kolekcje nigdy nie są ruszane – program zapisuje tylko kolekcje z własnym prefiksem (`SIA · `). Steam musi być zamknięty; najpierw powstaje kopia, *Przywróć kopię* cofa zmiany.
 
+### Kolekcje, które same się wypełniają według reguł (3.9.6)
+- **„Wszystkie dema”, „wszystkie ze 100 % osiągnięć”, „wszystko z oceną od 90 %”:** w *🏷 Uporządkuj kolekcje* każda reguła utrzymuje jedną kolekcję Steam – albo po jednej na gatunek, główny tag, ocenę, rodzaj, rok wydania lub twórcę.
+- **Szablony i edytor reguł:** 11 gotowych reguł w *Z szablonu* albo własne z 23 warunków (rodzaj, gatunek, tagi, ocena, osiągnięcia, czas gry, cena, Steam Deck, własne kolekcje …), łączonych przez „wszystkie” lub „co najmniej jeden”. Najmniejszy rozmiar, „tylko 20 najlepszych” i wyjątki są w *Zaawansowane*; liczba pasujących gier widoczna jest na żywo.
+- **Nic bez podglądu i kopii zapasowej:** podgląd wymienia każdą grę, która dochodzi (＋) lub odpada (−), zapisywane są tylko zmienione kolekcje, a kopia jest najpierw porównywana z oryginałem. Dopóki brakuje danych ze sklepu, zapis jest zablokowany. Twoje własne kolekcje nigdy nie są ruszane.
+
 ## 🧹 Resztki Steam
 Usuwa puste foldery `shadercache` i osierocone klucze rejestru odinstalowanych gier (domyślnie włączone, `cleanup_steam_leftovers`). Przyciski *Wyczyść resztki Steam* i *Uruchom ponownie Steam*.
 

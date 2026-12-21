@@ -9,7 +9,7 @@ Dla Steam idle to to samo, co gra działająca w tle. VAC od Valve dotyczy oszuk
 Nie. Przydaje się tylko *jedna* zainstalowana gra, bo pożyczany jest jej `steam_api64.dll` – a od 3.1.7 nawet to nie jest potrzebne (`steamclient64.dll` od Steam).
 
 **Czy mogę w tym czasie normalnie grać?**
-Tak. Od 3.1.6 idle wstrzymuje się, gdy sam grasz. Znajomi mogą widzieć idlowaną grę jako „w grze”.
+Tak. Od 3.1.6 idle wstrzymuje się, gdy sam grasz. Znajomi mogą widzieć idlowaną grę jako „w grze”. Od 3.9.5 także wtedy, gdy grasz na innym urządzeniu, np. na Steam Decku.
 
 **Dlaczego 30 gier, a nie więcej?**
 Steam pozwala na 32 jednocześnie na konto. 30 zostawia ci zapas.

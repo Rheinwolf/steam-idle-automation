@@ -19,6 +19,14 @@
 | Doğal sıra (`achievements_natural`) | önce yaygın olanlar |
 | Sıra (`achievements_order`) | ilerleme, en çok/en az başarım, en çok açık, ad, rastgele |
 
+## Gerçek bir oynanış gibi açma temposu (3.9.7)
+
+Başarımlar modu için: sıra ve aralar sabit bir saniye sayısı yerine gerçek bir oynanışı izler. Her oyun bu süre boyunca açık kalır ve yerini tutar. Kendi hesabındaki tek oyunculu başarımlar içindir; hariç tutma listesi (çok oyunculu ve hile korumalı oyunlar) geçerliliğini korur.
+
+- **Dünya geneli açılma oranlarına göre sıra ve aralar:** önce yaygın başarımlar gelir, sıradaki ne kadar nadirse ara o kadar uzun olur. Oyun başına saati veya başarım başına ortalama dakikayı sen belirlersin.
+- **Ya da bir arkadaşın herkese açık profili gibi:** arkadaşın açma zamanlarındaki sıra ve aralar aynen, istersen daha hızlı. Arkadaşta olmayan başarımlar ve profilin göstermediği oyunlar dünya oranlarını izler veya kilitli kalır – seçim senin.
+- **Varsayılan olarak kapalı, her değer ayarlanabilir:** ayarlarda rastgele sapma, en kısa ve en uzun ara ile canlı önizleme sunan yeni *Açma temposu (gerçek oynanış gibi)* grubu (`config.json` içinde `ach_pace_*`). Hariç tutma listesi geçerli kalır, durdurulan çalışma sonra devam eder ve Steam her zamanki gibi gerçek açılma tarihini gösterir.
+
 ## Listeler
 
 **Tümü / Açık / Biten / Kontrol edilen / Atlanan** sekmeleri. *Kontrol edilen*, hiçbir şeyin açılamadığı oyunlardır (ör. sunucu korumalı başarımlar).

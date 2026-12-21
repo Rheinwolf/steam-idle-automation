@@ -9,6 +9,35 @@ O Steam Idle Automation é formado por dois programas independentes, cada um com
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.9.9] – 2026-12-21
+
+### Novo – Assistentes de IA nos dois programas, com um plugin de verdade para o Claude
+- **No Flutter também:** o programa Flutter agora tem a mesma interface de IA do programa Python, com as mesmas regras: só este PC, chave própria, controle desligado por padrão, conquistas só depois do seu *sim*.
+- **O botão de conectar mostra o que acontece:** uma pequena janela com três luzes testa o programa, entrega a extensão ao Claude e fica verde assim que o Claude realmente apareceu. Antes o botão trabalhava em silêncio e parecia quebrado.
+- **Um plugin de verdade:** uma extensão para o app Claude (`.mcpb`, um clique) e um plugin para o Claude Code (marketplace `Rheinwolf/steam-idle-automation`). Ele nunca mantém o programa aberto, então não atrapalha mais as atualizações. O arquivo mais novo vai em cada versão, com link próprio.
+- **Mais opções** em *Avançado*: quais ferramentas uma IA pode usar, entradas por resposta, chaves erradas até o bloqueio, tempo de bloqueio, botão de teste. A versão mais nova do MCP (2026-07-28) é aceita ao lado das antigas.
+
+## [3.9.7] – 2026-12-21
+
+### Adicionado – Ritmo de desbloqueio como uma jogatina real
+- **Ordem e pausas pelas taxas mundiais de desbloqueio:** primeiro as conquistas comuns, e quanto mais rara a próxima, maior a pausa. Você define as horas por jogo ou a média de minutos por conquista.
+- **Ou como o perfil público de um amigo:** a mesma ordem e as mesmas pausas das datas de desbloqueio dele, mais rápido se quiser. Conquistas que o amigo não tem e jogos que o perfil não mostra seguem as taxas mundiais ou continuam bloqueados – você escolhe.
+- **Desligado por padrão, cada valor ajustável:** novo grupo *Ritmo de desbloqueio (como uma jogatina)* nas configurações com variação aleatória, menor e maior pausa e prévia ao vivo (`ach_pace_*` em `config.json`). A lista de exclusão continua valendo, uma execução parada continua depois e a Steam mostra como sempre a data real de desbloqueio.
+
+## [3.9.6] – 2026-12-21
+
+### Adicionado – Coleções que se enchem sozinhas por regras
+- **“Todas as demos”, “todos com 100 % das conquistas”, “tudo com 90 % ou mais de aprovação”:** em *🏷 Organizar coleções*, cada regra mantém uma coleção da Steam cheia – ou uma por gênero, tag principal, avaliação, tipo, ano de lançamento ou desenvolvedora.
+- **Modelos e editor de regras:** 11 regras prontas em *De um modelo* ou as suas próprias com 23 condições (tipo, gênero, tags, avaliação, conquistas, tempo de jogo, preço, Steam Deck, coleções próprias …), ligadas por “todas” ou “pelo menos uma”. Tamanho mínimo, “só os 20 melhores” e exceções ficam em *Avançado*; o número de jogos que combinam aparece ao vivo.
+- **Nada sem prévia e backup:** a prévia mostra cada jogo que entra (＋) ou sai (−), só as coleções alteradas são gravadas e o backup é comparado antes com o original. Enquanto faltarem dados da loja, a gravação fica bloqueada. Suas próprias coleções nunca são tocadas.
+
+## [3.9.5] – 2026-12-21
+
+### Adicionado – Pausa enquanto você joga em outro dispositivo
+- **O idle pausa quando um jogo roda no seu Steam Deck, notebook ou segundo PC** e continua dois minutos depois de você fechá-lo. Jogos em idle neste programa nunca contam, embora a Steam também os mostre como «jogando».
+- **Duas fontes:** seus dispositivos Steam conectados (login da Steam; mostra o dispositivo e funciona até quando o Deck roda justamente o jogo em idle aqui) e seu perfil Steam (chave Web API, perfil público). Falta de resposta nunca vale como «não está jogando».
+- **Ajustável** em *Configurações → Jogando em outro dispositivo*: pausar ou só registrar, por função (tempo de jogo, conquistas, cartas), intervalo, tempo de espera, o que fazer se a Steam não responder, jogos fora da Steam, dispositivos que não contam. *Verificar agora* mostra o que a Steam informa. Todas as opções em `config.json` (`other_device_*`).
+
 ## [3.9.3] – 2026-12-21
 
 ### Corrigido – Janela de atualização e atualização com um clique

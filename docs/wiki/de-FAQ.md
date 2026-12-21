@@ -9,7 +9,7 @@ Idlen ist für Steam dasselbe wie ein Spiel, das im Hintergrund läuft. Valves V
 Nein. Nur *ein* installiertes Spiel ist nützlich, weil dessen `steam_api64.dll` ausgeliehen wird – und selbst das ist seit 3.1.7 nicht mehr nötig (Steams eigene `steamclient64.dll`).
 
 **Kann ich nebenbei normal spielen?**
-Ja. Seit 3.1.6 pausiert das Idlen, während du selbst spielst. Freunde sehen das geidlete Spiel evtl. als „spielt gerade“.
+Ja. Seit 3.1.6 pausiert das Idlen, während du selbst spielst. Freunde sehen das geidlete Spiel evtl. als „spielt gerade“. Seit 3.9.5 auch, wenn du auf einem anderen Gerät spielst, z. B. auf dem Steam Deck.
 
 **Warum 30 Spiele und nicht mehr?**
 Steam erlaubt 32 gleichzeitig pro Konto. 30 lässt dir Luft.

@@ -259,6 +259,10 @@ Das Programm spricht **MCP** (Model Context Protocol), den offenen Standard, den
 | 3.9.1 | Fix: Mausrad scrollte das Fenster hinter einem Dialog mit | ✅ |
 | 3.9.2 | Reiter Store-Suche: ganzer Steam-Katalog, Filter, Vorlagen, Bibliotheksspiele ausblenden | ✅ |
 | 3.9.3 | Update-Fenster zeigt gemeinsame Änderungen; Ein-Klick-Update auch bei Installation für alle Benutzer | ✅ |
+| 3.9.5 | Idlen pausiert, während du auf einem anderen Gerät spielst (z. B. Steam Deck) | ✅ |
+| 3.9.6 | Sammlungen füllen sich nach Regeln von selbst (Demos, 100 %, Genre, Tags, Bewertung …), mit Vorschau und Backup | ✅ |
+| 3.9.7 | Freischalt-Tempo wie durchgespielt: Reihenfolge und Pausen aus weltweiten Quoten oder dem öffentlichen Profil eines Freundes | ✅ |
+| 3.9.9 | KI-Assistenten auch im Flutter-Programm; echtes Claude-Plugin in jedem Release; Verbinden-Fenster mit Lampen | ✅ |
 
 ## Community
 

@@ -19,6 +19,14 @@
 | Ordine naturale (`achievements_natural`) | i comuni prima |
 | Ordine (`achievements_order`) | avanzamento, più/meno obiettivi, più aperti, nome, casuale |
 
+## Ritmo di sblocco come una vera partita (3.9.7)
+
+Per la modalità Achievement: ordine e pause seguono una vera partita invece di un numero fisso di secondi. Ogni gioco resta aperto per tutto il tempo e occupa il suo posto. Pensato per achievement in single player sul tuo account; la lista di esclusione (giochi multiplayer e con anti-cheat) resta valida.
+
+- **Ordine e pause in base alle percentuali di sblocco mondiali:** prima gli achievement comuni, e più raro è il successivo, più lunga è la pausa. Scegli tu le ore per gioco o i minuti medi per achievement.
+- **Oppure come il profilo pubblico di un amico:** lo stesso ordine e le stesse pause delle sue date di sblocco, più veloce se vuoi. Gli achievement che l'amico non ha e i giochi che il profilo non mostra seguono le percentuali mondiali o restano bloccati: decidi tu.
+- **Disattivato di default, ogni valore regolabile:** nuovo gruppo *Ritmo di sblocco (come una partita)* nelle impostazioni con variazione casuale, pausa minima e massima e anteprima dal vivo (`ach_pace_*` in `config.json`). L'elenco delle esclusioni resta valido, un'esecuzione fermata continua più tardi e Steam mostra come sempre la vera data di sblocco.
+
 ## Liste
 
 Schede **Tutti / Aperti / Finiti / Controllati / Saltati**. *Controllati* sono giochi in cui non si è potuto sbloccare nulla (es. obiettivi protetti dal server).

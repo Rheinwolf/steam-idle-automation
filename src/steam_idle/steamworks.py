@@ -464,7 +464,9 @@ class Steamworks:
                             on_unlock: Optional[Callable[[int, int, str], None]] = None,
                             skip: Optional[set[str]] = None, order: Optional[dict[str, float]] = None,
                             delay_max_seconds: float = 0.0,
-                            rng: Optional[Callable[[float, float], float]] = None) -> tuple[int, int, int]:
+                            rng: Optional[Callable[[float, float], float]] = None,
+                            planner: Optional[Callable[[list[str], list[str]], list[tuple[str, float]]]] = None,
+                            on_wait: Optional[Callable[[int, int, float], None]] = None) -> tuple[int, int, int]:
         """Unlock achievements, optionally capped at ``max_count`` and spaced by ``delay_seconds``.
 
         ``skip`` holds API names that must not be touched (protected, server-only
@@ -478,6 +480,10 @@ class Steamworks:
         so the most common achievements come first (unknown ones last, schema order
         kept), and with ``delay_max_seconds`` > ``delay_seconds`` every pause is a
         random length in between.
+
+        Playthrough pace (v3.9.7): ``planner(locked, all_unprotected)`` returns the order and
+        the seconds to wait before each achievement (see :mod:`unlock_pacing`); the delay
+        arguments are not used then. ``on_wait(number, planned, seconds)`` runs before each wait.
         """
         total = self.load_stats()
         if total == 0:
@@ -493,10 +499,13 @@ class Steamworks:
         skip_names = {n.encode("utf-8") for n in (skip or ())}
         self.last_protected = 0
         locked: list[bytes] = []
+        possible: list[str] = []  # everything a client may unlock, done or not
         for index in range(total):
             name = get_name(stats, index)
             if not name:
                 continue
+            if name not in skip_names:
+                possible.append(name.decode("utf-8", "replace"))
             if get_state is not None:
                 achieved = c_bool(False)
                 if get_state(stats, name, ctypes.byref(achieved)) and achieved.value:
@@ -509,6 +518,9 @@ class Steamworks:
         if not locked:
             return 0, total, 0
 
+        if planner is not None:
+            return self._unlock_planned(stats, set_ach, store, locked, total, max_count, should_stop, on_unlock,
+                                        planner([n.decode("utf-8", "replace") for n in locked], possible), on_wait)
         if order:
             locked = natural_order(locked, order)
         batch = locked[:max_count] if max_count > 0 else locked
@@ -544,6 +556,32 @@ class Steamworks:
                         time.sleep(min(0.25, max(0.0, wait_until - time.monotonic())))
                     if should_stop():
                         break
+        self.run_callbacks()
+        return unlocked, total, max(0, len(locked) - attempted)
+
+    def _unlock_planned(self, stats, set_ach, store, locked: list[bytes], total: int, max_count: int,
+                        should_stop, on_unlock, plan: list[tuple[str, float]], on_wait) -> tuple[int, int, int]:
+        """Unlock one by one, waiting before each as planned; every unlock is stored at once."""
+        by_name = {n.decode("utf-8", "replace"): n for n in locked}
+        batch = [(by_name[name], wait) for name, wait in plan if name in by_name]
+        if max_count > 0:
+            batch = batch[:max_count]
+        unlocked = attempted = 0
+        for number, (name, wait) in enumerate(batch, 1):
+            if wait > 0 and on_wait is not None:
+                on_wait(number, len(batch), wait)
+            wait_until = time.monotonic() + wait
+            while not should_stop() and time.monotonic() < wait_until:
+                self.run_callbacks()
+                time.sleep(min(0.25, max(0.0, wait_until - time.monotonic())))
+            if should_stop():
+                break
+            attempted += 1
+            if set_ach(stats, name):
+                unlocked += 1
+                self._store_stats(stats, store)
+                if on_unlock is not None:
+                    on_unlock(unlocked, len(batch), name.decode("utf-8", "replace"))
         self.run_callbacks()
         return unlocked, total, max(0, len(locked) - attempted)
 

@@ -4,6 +4,27 @@
 
 두 프로그램은 하나의 버전 번호를 공유하며 같은 릴리스로 배포됩니다. 여기에 없는 버전에는 이 프로그램의 변경 사항이 없습니다.
 
+## [3.9.9] – 2026-12-21
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+- **테스트:** +13 (`flutter_preview/test/mcp_test.dart`)
+
+## [3.9.7] – 2026-12-21
+
+### 수정
+- **중지한 도전 과제 실행이 더 이상 완료로 처리되지 않음:** 도중에 멈춘 게임은 미완료로 남아 다음 시작 때 이어집니다.
+- **테스트:** +6 (`flutter_preview/test/unlock_pacing_test.dart`)
+
+## [3.9.6] – 2026-12-21
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+- **테스트:** +23 (`flutter_preview/test/collection_rules_test.dart`, `flutter_preview/test/collections_dialog_test.dart`)
+
+## [3.9.5] – 2026-12-21
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+- **테스트:** +17 (`flutter_preview/test/other_device_test.dart`)
+
 ## [3.9.3] – 2026-12-21
 
 개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.

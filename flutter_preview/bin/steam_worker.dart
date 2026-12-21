@@ -11,6 +11,7 @@ import '../lib/core/ach_schema.dart';
 import '../lib/core/achievement_view.dart';
 import '../lib/core/stats_editor.dart';
 import '../lib/core/steam_ffi.dart';
+import '../lib/core/unlock_pacing.dart';
 
 /// Standalone pure-Dart FFI Steamworks worker (`dart compile exe bin/steam_worker.dart -o steam_worker.exe`).
 ///
@@ -58,6 +59,7 @@ Future<void> _unlockAchievements(
   double delayMaxSec = 0,
   Map<String, double> naturalRates = const {},
   Set<String> protectedNames = const {},
+  Future<List<PaceStep>> Function(List<String> locked, List<String> names)? planner,
 }) async {
   if (api == null) {
     _say('ACH_DONE 0/0/0');
@@ -96,9 +98,14 @@ Future<void> _unlockAchievements(
 
   try {
     final lockedPtrs = <Pointer<Uint8>>[];
+    final possible = <String>[]; // everything a client may unlock, done or not
     for (var i = 0; i < total; i++) {
       final namePtr = getName(stats, i);
       if (namePtr == nullptr) continue;
+      if (planner != null) {
+        final name = _cString(namePtr);
+        if (!protectedNames.contains(name)) possible.add(name);
+      }
       outFlag[0] = 0;
       final ok = getAch(stats, namePtr, outFlag);
       if (ok != 0 && outFlag[0] != 0) {
@@ -121,6 +128,36 @@ Future<void> _unlockAchievements(
     final rnd = math.Random();
 
     _say('ACH_PROGRESS $alreadyUnlocked/$total');
+
+    // v3.9.7 playthrough pace: wait first, then unlock and store each one on its own.
+    if (planner != null) {
+      final byName = {for (final p in lockedPtrs) _cString(p): p};
+      var plan = await planner(byName.keys.toList(), possible);
+      if (maxCount > 0) plan = plan.take(maxCount).toList();
+      _say('LOG playthrough pace: ${plan.length} achievement(s), '
+          'about ${(plan.fold<double>(0, (a, s) => a + s.$2) / 60).round()} min');
+      final watch = Stopwatch();
+      for (final (name, wait) in plan) {
+        final ptr = byName[name];
+        if (ptr == null) continue;
+        watch
+          ..reset()
+          ..start();
+        while (watch.elapsedMilliseconds < wait * 1000) {
+          if (stopFile != null && stopFile.existsSync()) break;
+          await Future<void>.delayed(const Duration(milliseconds: 200));
+          runCallbacks();
+        }
+        if (stopFile != null && stopFile.existsSync()) break;
+        if (setAch(stats, ptr) != 0) {
+          newlyUnlocked++;
+          storeStats(stats);
+          runCallbacks();
+          _say('ACH_PROGRESS ${alreadyUnlocked + newlyUnlocked}/$total');
+        }
+      }
+      lockedPtrs.clear();
+    }
 
     for (final namePtr in lockedPtrs) {
       if (stopFile != null && stopFile.existsSync()) break;
@@ -160,6 +197,26 @@ Future<void> _unlockAchievements(
   }
 
   _say('ACH_DONE $newlyUnlocked/${alreadyUnlocked + newlyUnlocked}/$total');
+}
+
+/// The planner for a pace mode (`--achievements-pacing`), or null for the manual pause.
+Future<List<PaceStep>> Function(List<String>, List<String>)? _pacingPlanner(String text, int appid) {
+  final options = UnlockPacing.decode(text);
+  if (text.isEmpty || !UnlockPacing.isActive(options)) return null;
+  return (locked, names) async {
+    Map<String, int>? times;
+    if (UnlockPacing.isFriend(options)) {
+      try {
+        times = await UnlockPacing.fetchFriendTimes(
+            Platform.environment[UnlockPacing.keyEnv] ?? '', '${options['ach_pace_friend']}', appid);
+        _say('LOG playthrough pace: ${times.length} unlock time(s) read from the profile');
+      } on FriendError catch (e) {
+        _say('LOG playthrough pace: profile not usable for this game (${e.code})');
+      }
+    }
+    final rates = await AchievementView.fetchGlobalPercentages(appid);
+    return UnlockPacing.buildPlan(locked, names, rates, options, friendTimes: times);
+  };
 }
 
 /// Achievement view (#11): list every achievement (`ACH_ITEM <json>`) and/or
@@ -466,6 +523,7 @@ Future<void> _main(List<String> args) async {
   var achDelay = 1.0;
   var achDelayMax = 0.0;
   var achNatural = false;
+  var achPacing = '';
   var steamPath = '';
   var listAll = false;
   var unlockNames = <String>[];
@@ -497,6 +555,8 @@ Future<void> _main(List<String> args) async {
       steamPath = args[++i];
     } else if (a == '--achievements-delay-max' && i + 1 < args.length) {
       achDelayMax = double.tryParse(args[++i]) ?? 0.0;
+    } else if (a == '--achievements-pacing' && i + 1 < args.length) {
+      achPacing = args[++i];
     } else if (a == '--achievements-natural') {
       achNatural = true;
     } else if (a == '--list-achievements') {
@@ -582,6 +642,7 @@ Future<void> _main(List<String> args) async {
             : AchSchema.readProtectedSync(Directory(steamPath), appid),
       );
     } else if (achievementsOnly) {
+      final planner = _pacingPlanner(achPacing, appid);
       await _unlockAchievements(
         session.stats(),
         runCallbacks,
@@ -589,7 +650,8 @@ Future<void> _main(List<String> args) async {
         maxCount: achMax,
         delaySec: achDelay,
         delayMaxSec: achDelayMax,
-        naturalRates: achNatural ? await AchievementView.fetchGlobalPercentages(appid) : const {},
+        planner: planner,
+        naturalRates: achNatural && planner == null ? await AchievementView.fetchGlobalPercentages(appid) : const {},
         protectedNames: steamPath.isEmpty ? const {} : AchSchema.readProtectedSync(Directory(steamPath), appid),
       );
       if (stopF != null && stopF.existsSync()) stopped = true;

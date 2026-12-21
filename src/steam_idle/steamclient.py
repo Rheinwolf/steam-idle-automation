@@ -36,10 +36,12 @@ MODES = ("steamclient", "game")
 DEFAULT_MODE = "steamclient"
 
 CLIENT_VERSION = b"SteamClient017"
+USER_VERSIONS = (b"SteamUser023", b"SteamUser021", b"SteamUser020")
 USER_STATS_VERSION = b"STEAMUSERSTATS_INTERFACE_VERSION012"
 
 # ISteamClient (SteamClient017 … 020 share these first slots)
 CLIENT_SLOTS = {
+    "GetISteamUser": 5,
     "CreateSteamPipe": 0,
     "BReleaseSteamPipe": 1,
     "ConnectToGlobalUser": 2,
@@ -225,6 +227,20 @@ class SteamClientSession(Steamworks):
             if self._dll_dir is not None:
                 self._dll_dir.close()
                 self._dll_dir = None
+
+    def logged_on(self) -> bool:
+        """v3.9.8: True when a user is signed in *and* connected (``ISteamUser::BLoggedOn``).
+
+        Without an AppID ``ConnectToGlobalUser`` also works while nobody is signed in,
+        so the plain connection proves nothing."""
+        if not self.initialized or not self._client:
+            return False
+        get_user = self._client_fn("GetISteamUser", c_void_p, [c_int32, c_int32, c_char_p])
+        for version in USER_VERSIONS:
+            ptr = get_user(self._client, self._user, self._pipe, version)
+            if ptr:
+                return bool(_vtable_fn(ptr, 1, c_bool)(ptr))  # 0 GetHSteamUser, 1 BLoggedOn
+        raise SteamworksError("Steam refused every known ISteamUser version.")
 
     # -- achievements ------------------------------------------------------
     def _user_stats(self) -> int:

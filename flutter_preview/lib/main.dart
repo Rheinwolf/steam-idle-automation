@@ -25,6 +25,8 @@ import 'core/eta.dart';
 import 'core/free_packages.dart';
 import 'core/card_farming.dart';
 import 'core/free_watch.dart';
+import 'core/other_device.dart';
+import 'core/other_device_texts.dart';
 import 'core/play_detect.dart';
 import 'core/license_cleanup.dart';
 import 'core/key_redeem.dart';
@@ -37,6 +39,8 @@ import 'core/price_target.dart';
 import 'core/profile_features.dart';
 import 'core/live_target.dart';
 import 'core/refund_guard.dart';
+import 'collections_dialog.dart';
+import 'core/collection_rules.dart';
 import 'core/collections_tidy.dart';
 import 'core/ludusavi.dart';
 import 'core/save_browser.dart';
@@ -68,9 +72,11 @@ import 'core/ach_potential.dart';
 import 'core/catalog.dart';
 import 'core/store_search.dart';
 import 'core/store_search_texts.dart';
+import 'core/unlock_pacing.dart';
+import 'unlock_pacing_card.dart';
 
 /// The one place for the app version (window, sidebar, debug log).
-const String kAppVersion = '3.9.3';
+const String kAppVersion = '3.9.9';
 
 void main(List<String> args) {
   // v3.9.3: the updater's helper with admin rights – swaps the files and ends, no window.
@@ -283,6 +289,7 @@ class _PreviewShellState extends State<PreviewShell>
   bool _achCountSteam = true;
   // v3.8.0: stats & achievement editor options (config.json keys, see kStatsEditorDefaults)
   Map<String, Object> _editorOpts = Map.of(kStatsEditorDefaults);
+  Map<String, Object> _paceOpts = Map.of(kPaceDefaults);
   bool _editorAdvanced = false;
   ProfileFeaturesCache? _profileCache;
   Map<int, String> _profileStatuses = {};
@@ -391,6 +398,9 @@ class _PreviewShellState extends State<PreviewShell>
   bool _ludBusy = false;
   List<String> _collRules = const ['tag', 'playtime'];
   String _collPrefix = CollectionsTidy.defaultPrefix;
+  List<CollRule> _collAutoRules = const []; // v3.9.6: own rules
+  int _collMinSize = 2;
+  final Map<int, CatalogApp> _collStore = {}; // store facts for the rules, kept until the app closes
   int _wishHours = 0;
   int _wishMinDiscount = 50;
   double _wishMaxPrice = 0;
@@ -407,6 +417,21 @@ class _PreviewShellState extends State<PreviewShell>
   bool _gameDllDebug = false; // #17 debug option: a game's steam_api64.dll instead of Steam's own steamclient64.dll (default)
   final PlayDetector _playDetector = PlayDetector();
   bool _ownPlayPaused = false;
+  // v3.9.5: playing on another device
+  OdOptions _odOpts = const OdOptions();
+  final OdProber _odProber = OdProber();
+  final OdWatcher _odWatcher = OdWatcher();
+  DateTime? _odNextCheck;
+  DateTime? _odRenewAt;
+  bool _odBusy = false;
+  bool _odAdvanced = false;
+  String _odBlind = ''; // last "cannot detect" reason written into the log
+  List<String> _odLines = const [];
+  final TextEditingController _odSkipCtrl = TextEditingController();
+  final Map<String, TextEditingController> _odNumCtrl = {
+    for (final k in const ['other_device_check_seconds', 'other_device_resume_minutes', 'other_device_error_minutes'])
+      k: TextEditingController(text: '${const OdOptions().toConfig()[k]}'),
+  };
   // v3.8.1: idle schedules
   bool _schedEnabled = false;
   List<ScheduleRule> _schedRules = const [];
@@ -611,7 +636,10 @@ class _PreviewShellState extends State<PreviewShell>
       _maybeRunFreeWatch();
       _maybeRunWishlistCheck();
     });
-    _playTimer = Timer.periodic(PlayDetect.checkEvery, (_) => unawaited(_checkOwnPlay()));
+    _playTimer = Timer.periodic(PlayDetect.checkEvery, (_) {
+      unawaited(_checkOwnPlay());
+      unawaited(_checkOtherDevice());
+    });
     // v3.8.1: the first schedule check waits a little, so an autostart can resume first.
     _schedTimer = Timer(const Duration(seconds: 20), () {
       unawaited(_checkSchedule());
@@ -1528,8 +1556,11 @@ class _PreviewShellState extends State<PreviewShell>
   }
 
   void _onAchDone(int aid, int newly, int u, int t, double elapsedSec) {
-    _eta.recordAchGame(elapsedSec, unlocked: newly, delaySeconds: _userConfig.achievementsDelaySeconds);
-    unawaited(_eta.save(_userConfig.dataDirPath));
+    // Wanted pauses are no measurement for the manual mode.
+    if (!UnlockPacing.isActive(_userConfig.paceOptions)) {
+      _eta.recordAchGame(elapsedSec, unlocked: newly, delaySeconds: _userConfig.achievementsDelaySeconds);
+      unawaited(_eta.save(_userConfig.dataDirPath));
+    }
     if (!mounted) return;
     var name = 'App $aid';
     setState(() {
@@ -1539,7 +1570,9 @@ class _PreviewShellState extends State<PreviewShell>
           item.achUnlocked = u;
           if (t > 0) item.achTotal = t;
           final capped = _userConfig.achievementsMax > 0 && newly >= _userConfig.achievementsMax;
-          if (!capped) {
+          if (u < t && UnlockPacing.mayLeaveLocked(_userConfig.paceOptions)) {
+            _achFailedIds.add(aid); // left locked on purpose: enough for this run, but not finished
+          } else if (!capped) {
             item.achCheckedProtected = true;
             _achDoneIds.add(aid);
             if (_usingRealSteam) {
@@ -2565,6 +2598,10 @@ class _PreviewShellState extends State<PreviewShell>
     _playTimer?.cancel();
     _schedTimer?.cancel();
     _pauseIgnoreCtrl.dispose();
+    _odSkipCtrl.dispose();
+    for (final c in _odNumCtrl.values) {
+      c.dispose();
+    }
     _freeWatchHoursCtrl.dispose();
     WidgetsBinding.instance.removeObserver(this);
     _remoteCertTimer?.cancel();
@@ -3208,7 +3245,7 @@ class _PreviewShellState extends State<PreviewShell>
   void _setOwnPlayPause(bool paused, Set<int> playing) {
     if (!mounted || _disposed) return;
     setState(() => _ownPlayPaused = paused);
-    _cardFarmer?.setPaused(paused || _schedPaused.contains('cards'));
+    _cardFarmer?.setPaused(_cardsPaused);
     if (paused) {
       unawaited(_workerMgr.stopOwner('idle'));
       unawaited(_workerMgr.stopOwner('achievements'));
@@ -3222,9 +3259,266 @@ class _PreviewShellState extends State<PreviewShell>
     }
   }
 
+  // -- Playing on another device (v3.9.5) --------------------------------------
+  /// Text of this feature (same texts as the Python app); fills named placeholders.
+  String odT(String key, [Map<String, Object?> args = const {}]) {
+    var s = tr(kOdDe[key] ?? key);
+    args.forEach((k, v) => s = s.replaceAll('{$k}', '$v'));
+    return s;
+  }
+
+  /// The functions that wait because a game runs on another device.
+  Set<String> get _odPaused =>
+      _odWatcher.active && _odOpts.enabled && _odOpts.action == 'pause' ? _odOpts.modes.toSet() : const {};
+
+  /// Brings all runners in line with [_odPaused]; [before] is its value before the change.
+  void _odApply(Set<String> before) {
+    if (!mounted || _disposed) return;
+    final now = _odPaused;
+    setState(() {});
+    if (now.contains('playtime') && !before.contains('playtime')) unawaited(_workerMgr.stopOwner('idle'));
+    if (now.contains('achievements') && !before.contains('achievements')) unawaited(_workerMgr.stopOwner('achievements'));
+    _cardFarmer?.setPaused(_cardsPaused);
+    if (before.contains('playtime') && !now.contains('playtime') && _playtimeRunning) unawaited(_pumpPlaytimeSlots());
+  }
+
+  Future<void> _checkOtherDevice() async {
+    if (_disposed || !mounted || !_usingRealSteam) return;
+    if (!_odOpts.enabled || !(_playtimeRunning || _achRunning || _cardFarmer != null)) {
+      _odNextCheck = null; // look right away when the next run starts
+      _odBlind = '';
+      if (_odWatcher.active) {
+        final before = _odPaused;
+        _odWatcher.reset();
+        _odApply(before);
+      }
+      return;
+    }
+    if (_cardFarmer != null && _cardFarmer!.paused != _cardsPaused) _cardFarmer!.setPaused(_cardsPaused);
+    final now = DateTime.now();
+    if (_odBusy || (_odNextCheck != null && now.isBefore(_odNextCheck!))) return;
+    _odNextCheck = now.add(Duration(seconds: _odOpts.checkSeconds));
+    await _odProbe();
+  }
+
+  Future<void> _odProbe() async {
+    if (_odBusy) return;
+    _odBusy = true;
+    OdResult res;
+    try {
+      final cfg = _userConfig;
+      final ours = {
+        for (final owner in const ['idle', 'achievements', 'cards', 'test']) ..._workerMgr.runningAppIdsForOwner(owner),
+      };
+      res = await _odProber.probe(
+        _odOpts,
+        apiKey: cfg.apiKey,
+        steamId: await _wishSteamId(),
+        sessionId: cfg.freeSessionId,
+        loginSecure: cfg.freeSteamLoginSecure,
+        ours: ours,
+        ignored: PlayDetect.parseIgnoreList(_pauseIgnoreCtrl.text),
+      );
+    } catch (e) {
+      DebugLogger.instance.warn('app', 'other device check failed: ${e.runtimeType}');
+      res = OdResult(states: {for (final s in kOdSources) s: OdState.error});
+    } finally {
+      _odBusy = false;
+    }
+    if (mounted && !_disposed) _odResult(res);
+  }
+
+  String _odGame(int appid, String name) =>
+      name.isNotEmpty ? name : (appid == 0 ? odT('od_nonsteam_game') : _gameName(appid));
+
+  String _odGames(List<OdHit> hits) => hits
+      .map((h) => odT('od_on', {'game': _odGame(h.appid, h.name), 'device': h.device.isEmpty ? odT('od_elsewhere') : h.device}))
+      .join(', ');
+
+  String _odStates(OdResult res) => [
+        for (final s in kOdSources)
+          if (res.states[s] != null) '${odT('od_src_$s')}: ${odT(kOdStateKey[res.states[s]]!)}',
+      ].join(' · ');
+
+  void _odResult(OdResult res) {
+    setState(() {
+      _odLines = [
+        if (res.hits.isNotEmpty) odT('od_found', {'games': _odGames(res.hits)}) else if (res.answered.isNotEmpty) odT('od_none'),
+        _odStates(res),
+        for (final d in res.devices)
+          '• ${d.name}${d.here ? ' (${odT('od_this_pc')})' : ''}: '
+              '${!d.reachable ? odT('od_state_error') : d.games.isEmpty ? odT('od_idle') : d.games.take(5).map((g) => _odGame(g.appid, g.name)).join(', ') + (d.games.length > 5 ? ' … +${d.games.length - 5}' : '')}',
+      ];
+    });
+    _odRenew(res);
+    if (!_odOpts.enabled || !(_playtimeRunning || _achRunning || _cardFarmer != null)) return;
+    final blind = res.answered.isNotEmpty || res.states.containsValue(OdState.error) ? '' : _odStates(res);
+    if (blind.isNotEmpty && blind != _odBlind) _addLog(odT('od_blind', {'reason': blind}), tag: 'app');
+    _odBlind = blind;
+    final before = _odPaused;
+    final action = _odWatcher.update(res, resumeMinutes: _odOpts.resumeMinutes, errorMinutes: _odOpts.errorMinutes);
+    if (action == OdAction.none) return;
+    _odApply(before);
+    final pausing = _odOpts.action == 'pause';
+    if (action == OdAction.pause) {
+      final games = _odGames(_odWatcher.hits);
+      _addLog(odT(pausing ? 'od_paused' : 'od_noticed', {'games': games}), tag: 'app');
+      if (pausing) _showToast('⏸ ${odT('od_paused_status', {'games': games})}');
+    } else if (pausing) {
+      final text = action == OdAction.resume ? odT('od_resumed') : odT('od_gave_up', {'minutes': _odOpts.errorMinutes});
+      _addLog(text, tag: 'app');
+      _showToast('▶ $text');
+    }
+  }
+
+  /// An expired login is renewed from the Mini-Browser profile, at most every six hours.
+  void _odRenew(OdResult res) {
+    final now = DateTime.now();
+    if (res.states['devices'] != OdState.denied || _loginActive || (_odRenewAt != null && now.isBefore(_odRenewAt!))) return;
+    _odRenewAt = now.add(const Duration(hours: 6));
+    unawaited(_restoreLoginFromProfile(renew: true));
+  }
+
+  void _odSet(Map<String, dynamic> patch) {
+    final before = _odPaused;
+    _odOpts = _odOpts.patched(patch);
+    _saveUiPref(_odOpts.toConfig());
+    final soon = DateTime.now().add(Duration(seconds: _odOpts.checkSeconds));
+    if (_odNextCheck != null && _odNextCheck!.isAfter(soon)) _odNextCheck = soon;
+    _odApply(before);
+  }
+
+  void _odShowNumbers() {
+    final cfg = _odOpts.toConfig();
+    _odNumCtrl.forEach((k, c) => c.text = '${cfg[k]}');
+  }
+
+  /// Takes over the number fields; they show the stored (clamped) value afterwards.
+  void _odSaveNumbers() {
+    FocusManager.instance.primaryFocus?.unfocus();
+    final cfg = _odOpts.toConfig();
+    if (_odNumCtrl.entries.any((e) => '${cfg[e.key]}' != e.value.text)) {
+      _odSet({for (final e in _odNumCtrl.entries) e.key: e.value.text});
+      _odShowNumbers();
+    }
+  }
+
+  Future<void> _odTest() async {
+    if (_odBusy) return;
+    setState(() => _odLines = [odT('od_testing')]);
+    await _odProbe();
+  }
+
+  Widget _otherDeviceSettingsCard(AppPalette p) {
+    final small = TextStyle(color: p.muted, fontSize: 11.5);
+    final text = TextStyle(color: p.text, fontSize: 12.5);
+    Widget check(String key, String label, bool value, void Function(bool) onChanged) => Row(children: [
+          Checkbox(key: ValueKey(key), value: value, onChanged: (v) => onChanged(v ?? false)),
+          Flexible(child: Text(label, style: text)),
+        ]);
+    Widget number(String key, String label) => Padding(
+          padding: const EdgeInsets.symmetric(vertical: 3),
+          child: Row(children: [
+            SizedBox(
+              width: 76,
+              child: TextField(
+                key: ValueKey(key),
+                controller: _odNumCtrl[key],
+                keyboardType: TextInputType.number,
+                style: text,
+                decoration: const InputDecoration(isDense: true),
+                onSubmitted: (_) => _odSaveNumbers(),
+                onTapOutside: (_) => _odSaveNumbers(),
+              ),
+            ),
+            const SizedBox(width: 10),
+            Flexible(child: Text(label, style: text)),
+          ]),
+        );
+    return _settingsCard(p, '🎮 ${odT('od_title')}', [
+      Row(children: [
+        Switch(
+          key: const ValueKey('other_device_enabled'),
+          value: _odOpts.enabled,
+          onChanged: (v) => _odSet({'other_device_enabled': v}),
+        ),
+        const SizedBox(width: 6),
+        Flexible(child: Text(odT('od_enable'), style: text)),
+      ]),
+      const SizedBox(height: 4),
+      Text(odT('od_hint'), style: small),
+      const SizedBox(height: 6),
+      Wrap(crossAxisAlignment: WrapCrossAlignment.center, spacing: 10, runSpacing: 4, children: [
+        Text(odT('od_action'), style: text),
+        ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 340),
+          child: DropdownButton<String>(
+            isExpanded: true,
+            value: _odOpts.action,
+            dropdownColor: p.surface,
+            style: text,
+            items: [
+              for (final a in kOdActions)
+                DropdownMenuItem(value: a, child: Text(odT('od_action_$a'), overflow: TextOverflow.ellipsis)),
+            ],
+            onChanged: (v) => _odSet({'other_device_action': v}),
+          ),
+        ),
+        OutlinedButton.icon(
+          key: const ValueKey('other_device_test'),
+          onPressed: () => unawaited(_odTest()),
+          icon: const Icon(Icons.search_rounded, size: 16),
+          label: Text(odT('od_test')),
+        ),
+      ]),
+      for (final line in _odLines) Text(line, style: TextStyle(color: p.accent, fontSize: 12)),
+      const SizedBox(height: 6),
+      InkWell(
+        key: const ValueKey('other_device_advanced'),
+        onTap: () => setState(() => _odAdvanced = !_odAdvanced),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 4),
+          child: Text('${tr('Erweitert')} ${_odAdvanced ? '▾' : '▸'}',
+              style: TextStyle(color: p.accent, fontWeight: FontWeight.w700, fontSize: 12.5)),
+        ),
+      ),
+      if (_odAdvanced) ...[
+        check('other_device_devices', odT('od_devices'), _odOpts.devices, (v) => _odSet({'other_device_devices': v})),
+        check('other_device_profile', odT('od_profile'), _odOpts.profile, (v) => _odSet({'other_device_profile': v})),
+        check('other_device_nonsteam', odT('od_nonsteam'), _odOpts.nonsteam, (v) => _odSet({'other_device_nonsteam': v})),
+        const SizedBox(height: 4),
+        Text(odT('od_modes'), style: small),
+        for (final m in kOdModes)
+          check('other_device_mode_$m', _schedModeName(m), _odOpts.modes.contains(m), (v) {
+            _odSet({
+              'other_device_modes': [
+                for (final x in kOdModes)
+                  if (x == m ? v : _odOpts.modes.contains(x)) x,
+              ],
+            });
+          }),
+        number('other_device_check_seconds', odT('od_check_seconds')),
+        number('other_device_resume_minutes', odT('od_resume_minutes')),
+        number('other_device_error_minutes', odT('od_error_minutes')),
+        const SizedBox(height: 4),
+        TextField(
+          key: const ValueKey('other_device_skip_devices'),
+          controller: _odSkipCtrl,
+          style: text,
+          decoration: InputDecoration(isDense: true, labelText: odT('od_skip_devices')),
+          onChanged: (v) => _odSet({'other_device_skip_devices': v}),
+        ),
+        const SizedBox(height: 4),
+        Text(odT('od_skip_hint'), style: small),
+      ],
+    ]);
+  }
+
   // -- Idle schedules (v3.8.1) -------------------------------------------------
-  bool get _ptPaused => _ownPlayPaused || _schedPaused.contains('playtime');
-  bool get _achPaused => _ownPlayPaused || _schedPaused.contains('achievements');
+  bool _modePaused(String mode) => _ownPlayPaused || _odPaused.contains(mode) || _schedPaused.contains(mode);
+  bool get _ptPaused => _modePaused('playtime');
+  bool get _achPaused => _modePaused('achievements');
+  bool get _cardsPaused => _modePaused('cards');
   int get _ptSlotsNow => _schedPtCap > 0 ? math.min(_playtimeSlots, _schedPtCap) : _playtimeSlots;
   int get _achSlotsNow => _schedAchCap > 0 ? math.min(_achSlots, _schedAchCap) : _achSlots;
 
@@ -3315,7 +3609,7 @@ class _PreviewShellState extends State<PreviewShell>
           _schedPtCap = 0;
           _schedAchCap = 0;
         });
-        _cardFarmer?.setPaused(_ownPlayPaused);
+        _cardFarmer?.setPaused(_cardsPaused);
         if (_playtimeRunning) unawaited(_pumpPlaytimeSlots());
         if (hadPause) _addLog(tr('🕒 Zeitpläne ausgeschaltet – pausierte Funktionen laufen weiter.'), tag: 'schedule');
       }
@@ -3361,7 +3655,7 @@ class _PreviewShellState extends State<PreviewShell>
     });
     if (newly.contains('playtime')) unawaited(_workerMgr.stopOwner('idle'));
     if (newly.contains('achievements')) unawaited(_workerMgr.stopOwner('achievements'));
-    _cardFarmer?.setPaused(_ownPlayPaused || paused.contains('cards'));
+    _cardFarmer?.setPaused(_cardsPaused);
     for (final m in newly) {
       if (_schedRunning(m)) {
         _showToast(tr('⏸ Zeitplan: {0} pausiert bis {1}', [_schedModeName(m), _schedWhen(scheduleNextChange(_schedRules, m, now))]));
@@ -5701,254 +5995,49 @@ class _PreviewShellState extends State<PreviewShell>
     }
     final installed = await CollectionsTidy.installedAppIds(steamDir.path);
     if (!mounted) return;
-    final p = AppPalette.of(widget.preset);
-    final chosen = _collRules.toSet();
-    final prefixCtrl = TextEditingController(text: _collPrefix);
-    Map<int, String>? tags;
-    var existing = <SteamCollection>[];
-    CollectionPlan? plan;
-    var busy = false;
-    var status = '';
-    var started = false;
-    final labels = <String, String>{
-      'pt_never': tr('Nie gespielt'),
-      'pt_under1': tr('Unter 1 Stunde'),
-      'pt_1to10': tr('1–10 Stunden'),
-      'pt_over10': tr('Über 10 Stunden'),
-      'installed': tr('Installiert'),
-      'kind_free': tr('Gratis-Lizenzen'),
-      'kind_app': tr('Apps & Tools'),
-      'done': tr('100 % Achievements'),
-    };
-    final ruleNames = <String, String>{
-      CollectionsTidy.ruleTag: tr('Haupt-Genre im Store (Action, Strategie …)'),
-      CollectionsTidy.rulePlaytime: tr('Spielzeit (nie / < 1 h / 1–10 h / > 10 h)'),
-      CollectionsTidy.ruleInstalled: tr('Auf diesem PC installiert'),
-      CollectionsTidy.ruleKind: tr('Gratis-Lizenzen / Apps & Tools'),
-      CollectionsTidy.ruleDone: tr('Alle Achievements freigeschaltet'),
-    };
-    List<String> rulesNow() => [for (final r in CollectionsTidy.rules) if (chosen.contains(r)) r];
-    Future<void> saveChoice() async {
-      _collRules = rulesNow();
-      _collPrefix = CollectionsTidy.normalizePrefix(prefixCtrl.text);
-      await ConfigStore.savePatch({'collections_rules': _collRules, 'collections_prefix': _collPrefix});
-    }
-
-    Future<bool> steamClosed() async {
-      if (await Savegames.steamRunning()) {
-        _showToast(tr('Steam läuft noch. Bitte Steam erst ganz beenden – sonst überschreibt es die Sammlungen.'));
-        return false;
-      }
-      return true;
-    }
-
     await showDialog<void>(
       context: context,
-      builder: (ctx) => StatefulBuilder(builder: (ctx, setD) {
-        Future<void> show() async {
-          final ex = await CollectionsTidy.read(folder);
-          final games = [
+      builder: (_) => CollectionsDialog(
+        palette: AppPalette.of(widget.preset),
+        rules: _collRules,
+        autoRules: _collAutoRules,
+        prefix: _collPrefix,
+        minSize: _collMinSize,
+        host: CollectionsHost(
+          folder: folder,
+          dataDir: _dataDir,
+          installed: installed,
+          games: [
             for (final g in _games)
               TidyGame(g.appid,
+                  name: g.name,
                   playtimeMinutes: g.playtimeMinutes,
                   isFree: g.isFree,
-                  achDone: g.achTotal > 0 && g.achUnlocked + g.achProtected >= g.achTotal)
-          ];
-          final wanted = CollectionsTidy.build(games, rulesNow(),
-              prefix: prefixCtrl.text, installed: installed, tags: tags ?? const {}, labels: (k) => labels[k] ?? k);
-          if (!ctx.mounted) return;
-          final pl = CollectionsTidy.plan(ex, wanted);
-          setD(() {
-            existing = ex;
-            plan = pl;
-            status = tr('{0} App-Sammlungen ({1} Einträge), {2} zu entfernen · {3} eigene bleiben unberührt', [
-              '${wanted.length}',
-              '${wanted.fold<int>(0, (a, c) => a + c.added.length)}',
-              '${pl.delete.length}',
-              '${ex.where((c) => !c.own).length}',
-            ]);
-          });
-        }
-
-        Future<void> preview() async {
-          if (chosen.contains(CollectionsTidy.ruleTag) && tags == null && !busy) {
-            setD(() {
-              busy = true;
-              status = tr('Lade Genres aus dem Steam-Store …');
-            });
-            final got = await CollectionsTidy.mainTags([for (final g in _games) g.appid], _dataDir,
-                L10n.steamLanguage);
-            if (!ctx.mounted) return;
-            tags = got;
-            setD(() => busy = false);
-          }
-          if (!busy) await show();
-        }
-
-        Future<void> write() async {
-          final pl = plan;
-          if (pl == null || busy || !await steamClosed()) return;
-          final ok = await _confirm(
-            title: tr('Bibliothek aufräumen (Steam-Sammlungen)'),
-            message: tr('{0} App-Sammlungen schreiben und {1} alte entfernen?\nDeine eigenen Sammlungen bleiben unberührt. Vorher wird ein Backup angelegt.',
-                ['${pl.write.length}', '${pl.delete.length}']),
-            okLabel: tr('In Steam schreiben'),
-          );
-          if (!ok) return;
-          await saveChoice();
-          try {
-            final bak = await CollectionsTidy.backup(folder, _dataDir);
-            final (w, d) = await CollectionsTidy.apply(folder, pl);
-            final msg = tr('Fertig: {0} geschrieben, {1} entfernt. Backup: {2}', ['$w', '$d', bak]);
-            _addLog(msg, tag: 'collections');
-            if (ctx.mounted) setD(() => status = msg);
-          } catch (e) {
-            if (ctx.mounted) setD(() => status = tr('Schreiben fehlgeschlagen: {0}', ['$e']));
-            return;
-          }
-          await show();
-        }
-
-        Future<void> removeAll() async {
-          final own = [for (final c in await CollectionsTidy.read(folder)) if (c.own) c.cid];
-          if (own.isEmpty) {
-            setD(() => status = tr('Nichts zu entfernen.'));
-            return;
-          }
-          if (!await steamClosed()) return;
-          final ok = await _confirm(
-            title: tr('Bibliothek aufräumen (Steam-Sammlungen)'),
-            message: tr('Alle {0} von der App angelegten Sammlungen entfernen?\nDie Spiele bleiben in der Bibliothek, deine eigenen Sammlungen bleiben unberührt.', ['${own.length}']),
-            okLabel: tr('App-Sammlungen entfernen'),
-            danger: true,
-          );
-          if (!ok) return;
-          try {
-            final bak = await CollectionsTidy.backup(folder, _dataDir);
-            final (w, d) = await CollectionsTidy.apply(folder, CollectionPlan(const [], own));
-            final msg = tr('Fertig: {0} geschrieben, {1} entfernt. Backup: {2}', ['$w', '$d', bak]);
-            _addLog(msg, tag: 'collections');
-            if (ctx.mounted) setD(() => status = msg);
-          } catch (e) {
-            if (ctx.mounted) setD(() => status = tr('Schreiben fehlgeschlagen: {0}', ['$e']));
-            return;
-          }
-          await show();
-        }
-
-        Future<void> restoreLatest() async {
-          final list = await CollectionsTidy.listBackups(_dataDir);
-          if (list.isEmpty) {
-            setD(() => status = tr('Noch kein Backup vorhanden.'));
-            return;
-          }
-          if (!await steamClosed()) return;
-          final name = list.first.split(RegExp(r'[\\/]')).last;
-          final ok = await _confirm(
-            title: tr('Bibliothek aufräumen (Steam-Sammlungen)'),
-            message: tr('Backup vom {0} wiederherstellen?\nDas ersetzt die aktuelle Sammlungsdatei (auch seitdem gemachte Änderungen).', [name]),
-            okLabel: tr('Backup wiederherstellen …'),
-            danger: true,
-          );
-          if (!ok) return;
-          final n = await CollectionsTidy.restore(list.first, folder);
-          _addLog(tr('Backup wiederhergestellt ({0} Dateien).', ['$n']), tag: 'collections');
-          await show();
-        }
-
-        if (!started) {
-          started = true;
-          Future.microtask(preview);
-        }
-        TextStyle cell([Color? c]) => TextStyle(color: c ?? p.text, fontSize: 12);
-        final pl = plan;
-        final oldOwn = {for (final c in existing) if (c.own) c.cid};
-        final byId = {for (final c in existing) c.cid: c};
-        final rows = <(String, int, String, Color)>[
-          if (pl != null)
-            for (final c in pl.write)
-              (c.name, c.added.length, oldOwn.contains(c.cid) ? tr('aktualisieren') : tr('neu'), p.accent),
-          if (pl != null)
-            for (final cid in pl.delete)
-              (byId[cid]?.name ?? cid, byId[cid]?.added.length ?? 0, tr('entfernen'), p.warning),
-          for (final c in existing.where((c) => !c.own)) (c.name, c.added.length, tr('deine (unberührt)'), p.muted),
-        ];
-        return AlertDialog(
-          backgroundColor: p.surface,
-          title: Text(tr('Bibliothek aufräumen (Steam-Sammlungen)'), style: TextStyle(color: p.text)),
-          content: SizedBox(
-            width: 780,
-            height: 560,
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(
-                  tr('Optional: legt zusätzliche Steam-Sammlungen nach Regeln an, die du auswählst. Deine eigenen Sammlungen und Sortierungen werden nie angefasst – die App schreibt und entfernt nur Sammlungen, die sie selbst angelegt hat (sie beginnen mit dem Präfix unten). Steam muss beim Schreiben geschlossen sein; vor jedem Schreiben wird ein Backup angelegt.'),
-                  style: TextStyle(color: p.muted, fontSize: 12, height: 1.35)),
-              const SizedBox(height: 8),
-              Wrap(spacing: 8, runSpacing: 4, children: [
-                for (final r in CollectionsTidy.rules)
-                  FilterChip(
-                    key: ValueKey('coll_rule_$r'),
-                    label: Text(ruleNames[r]!, style: const TextStyle(fontSize: 12)),
-                    selected: chosen.contains(r),
-                    onSelected: busy
-                        ? null
-                        : (v) {
-                            setD(() => v ? chosen.add(r) : chosen.remove(r));
-                            unawaited(preview());
-                          },
-                  ),
-              ]),
-              const SizedBox(height: 6),
-              Row(children: [
-                SizedBox(
-                  width: 180,
-                  child: TextField(
-                    key: const ValueKey('coll_prefix'),
-                    controller: prefixCtrl,
-                    style: cell(),
-                    decoration: InputDecoration(labelText: tr('Namens-Präfix:'), isDense: true),
-                    onSubmitted: (_) => unawaited(preview()),
-                  ),
-                ),
-                const SizedBox(width: 10),
-                OutlinedButton(onPressed: busy ? null : () => unawaited(preview()), child: Text(tr('Vorschau'))),
-              ]),
-              const SizedBox(height: 6),
-              Expanded(
-                child: ListView.builder(
-                  itemCount: rows.length,
-                  itemBuilder: (_, i) {
-                    final (name, count, state, color) = rows[i];
-                    return ListTile(
-                      key: ValueKey('coll_row_$i'),
-                      dense: true,
-                      title: Text(name, style: cell()),
-                      subtitle: Text('$count ${tr('Spiele')}', style: cell(p.muted)),
-                      trailing: Text(state, style: TextStyle(color: color, fontSize: 12)),
-                    );
-                  },
-                ),
-              ),
-              const SizedBox(height: 6),
-              Text(status, key: const ValueKey('coll_status'), style: TextStyle(color: p.muted, fontSize: 11.5)),
-            ]),
-          ),
-          actions: [
-            TextButton(onPressed: busy ? null : () => unawaited(restoreLatest()), child: Text(tr('Backup wiederherstellen …'))),
-            TextButton(
-              key: const ValueKey('coll_remove'),
-              onPressed: busy ? null : () => unawaited(removeAll()),
-              child: Text(tr('App-Sammlungen entfernen'), style: TextStyle(color: p.warning)),
-            ),
-            TextButton(
-              key: const ValueKey('coll_write'),
-              onPressed: busy || plan == null ? null : () => unawaited(write()),
-              child: Text(tr('In Steam schreiben')),
-            ),
-            TextButton(onPressed: () => Navigator.of(ctx).pop(), child: Text(tr('Schließen'))),
+                  achTotal: g.achTotal < 0 ? null : g.achTotal,
+                  achUnlocked: g.achUnlocked,
+                  achProtected: g.achProtected)
           ],
-        );
-      }),
+          tagNames: _ssTagNames(),
+          tagLanguage: _ssTagLanguage(),
+          knownStore: {...?_catalog?.apps, ..._collStore},
+          loadStore: (ids, {known = const {}, shouldStop, onProgress}) async {
+            final got = await collLoadStore(ids, known: known, shouldStop: shouldStop, onProgress: onProgress);
+            _collStore.addAll(got);
+            return got;
+          },
+          save: (patch) {
+            _collRules = (patch['collections_rules'] as List<String>?) ?? _collRules;
+            _collPrefix = (patch['collections_prefix'] as String?) ?? _collPrefix;
+            _collMinSize = (patch['collections_min_size'] as int?) ?? _collMinSize;
+            _collAutoRules = (patch['collections_auto_rules'] as List<CollRule>?) ?? _collAutoRules;
+            unawaited(ConfigStore.savePatch(patch));
+          },
+          confirm: _confirm,
+          toast: _showToast,
+          log: (msg) => _addLog(msg, tag: 'collections'),
+          steamRunning: Savegames.steamRunning,
+        ),
+      ),
     );
   }
 
@@ -7142,6 +7231,8 @@ class _PreviewShellState extends State<PreviewShell>
           _ssFormGen++;
           _collRules = userState.config.collectionsRules;
           _collPrefix = userState.config.collectionsPrefix;
+          _collAutoRules = userState.config.collectionsAutoRules;
+          _collMinSize = userState.config.collectionsMinSize;
           _wishHours = userState.config.wishlistCheckHours;
           _wishMinDiscount = userState.config.wishlistMinDiscount;
           _wishMaxPrice = userState.config.wishlistMaxPrice;
@@ -7149,6 +7240,9 @@ class _PreviewShellState extends State<PreviewShell>
           _cardsParallel = userState.config.cardsParallel;
           _cardsCheckMinutes = userState.config.cardsCheckMinutes;
           _pauseWhenPlaying = userState.config.pauseWhenPlaying;
+          _odOpts = userState.config.otherDevice;
+          _odSkipCtrl.text = _odOpts.skipDevices.join(', ');
+          _odShowNumbers();
           _schedEnabled = userState.config.scheduleEnabled;
           _schedRules = userState.config.scheduleRules;
           _schedModes = scheduleModeOptionsFromJson(
@@ -7201,6 +7295,7 @@ class _PreviewShellState extends State<PreviewShell>
           _achCountLibrary = userState.config.achCountLibrary;
           _achCountSteam = userState.config.achCountSteam;
           _editorOpts = Map.of(userState.config.editorOptions);
+          _paceOpts = Map.of(userState.config.paceOptions);
           _catalogCache = userState.config.catalogCache;
           _cacheDirCtrl.text = userState.config.cacheDir;
           _cacheStorage = userState.config.cacheStorage;
@@ -7741,16 +7836,22 @@ class _PreviewShellState extends State<PreviewShell>
   /// v3.7.0: no Steam cookies at start (after an update, other PC …) but the Mini-Browser
   /// profile still holds a Steam login -> read the cookies from it silently, same path as the
   /// overnight renewal. Runs once per start.
-  Future<void> _restoreLoginFromProfile() async {
-    if (_loginRestoreTried || _loginActive || !_usingRealSteam) return;
+  /// [renew] replaces an expired login the same way (v3.9.5, for the device list).
+  Future<void> _restoreLoginFromProfile({bool renew = false}) async {
+    if ((_loginRestoreTried && !renew) || _loginActive || !_usingRealSteam) return;
     _loginRestoreTried = true;
-    if (_userConfig.freeSessionId.isNotEmpty && _userConfig.freeSteamLoginSecure.isNotEmpty) return;
+    final expired = renew ? _userConfig.freeSteamLoginSecure : '';
+    bool hasLogin() =>
+        _userConfig.freeSessionId.isNotEmpty &&
+        _userConfig.freeSteamLoginSecure.isNotEmpty &&
+        _userConfig.freeSteamLoginSecure != expired;
+    if (hasLogin()) return;
     final profileDir = '$_dataDir${Platform.pathSeparator}steam_login_profile';
     if (!await Directory(profileDir).exists()) return;
     setState(() => _loginActive = true);
     SteamLoginResult res;
     try {
-      res = await SteamMiniBrowserLogin.refreshCookiesHeadless(profileDir: profileDir);
+      res = await SteamMiniBrowserLogin.refreshCookiesHeadless(profileDir: profileDir, oldSteamLoginSecure: expired);
     } catch (e) {
       res = SteamLoginResult(ok: false, message: '$e');
     }
@@ -7760,7 +7861,7 @@ class _PreviewShellState extends State<PreviewShell>
       DebugLogger.instance.info('login', 'restore from profile: not signed in there (${res.message})');
       return;
     }
-    if (_userConfig.freeSessionId.isNotEmpty && _userConfig.freeSteamLoginSecure.isNotEmpty) return;
+    if (hasLogin()) return;
     await ConfigStore.savePatch({
       'free_sessionid': res.sessionId,
       'free_steam_login_secure': res.steamLoginSecure,
@@ -7841,9 +7942,14 @@ class _PreviewShellState extends State<PreviewShell>
     }
     if (_canRunNativeSteamworks && !_freeRunning && !confirmed) {
       final maxTxt = _userConfig.achievementsMax > 0 ? tr('max. {0} pro Spiel', [_userConfig.achievementsMax]) : tr('alle pro Spiel');
+      final pace = _userConfig.paceOptions;
+      final paceNote = UnlockPacing.isActive(pace)
+          ? '${paceT('pace_mode')} ${paceT('pace_mode_${pace['ach_pace_mode']}')}\n'
+              '${pacePreview(pace, maxCount: _userConfig.achievementsMax)}\n\n'
+          : '';
       final ok = await _confirm(
         title: tr('Achievements freischalten?'),
-        message: tr('Für jedes Spiel mit offenen Achievements werden diese freigeschaltet ({0} parallel, {1}, {2} s Pause).\n\nDas sieht man auf deinem Steam-Profil und es ist kaum rückgängig zu machen. Fortfahren?', [_achSlots, maxTxt, _userConfig.achievementsDelaySeconds.toStringAsFixed(1)]),
+        message: paceNote + tr('Für jedes Spiel mit offenen Achievements werden diese freigeschaltet ({0} parallel, {1}, {2} s Pause).\n\nDas sieht man auf deinem Steam-Profil und es ist kaum rückgängig zu machen. Fortfahren?', [_achSlots, maxTxt, _userConfig.achievementsDelaySeconds.toStringAsFixed(1)]),
         okLabel: tr('Ja, freischalten'),
         danger: true,
       );
@@ -8518,6 +8624,8 @@ class _PreviewShellState extends State<PreviewShell>
         achievementsDelay: _userConfig.achievementsDelaySeconds,
         achievementsDelayMax: _userConfig.achievementsDelayMaxSeconds,
         achievementsNatural: _userConfig.achievementsNatural,
+        pacing: UnlockPacing.isActive(_userConfig.paceOptions) ? UnlockPacing.encode(_userConfig.paceOptions) : '',
+        pacingKey: UnlockPacing.isFriend(_userConfig.paceOptions) ? _userConfig.apiKey : '',
         onAchProgress: _onAchProgress,
         onAchDone: _onAchDone,
       );
@@ -12289,6 +12397,7 @@ class _PreviewShellState extends State<PreviewShell>
       'ach_count_library': _achCountLibrary,
       'ach_count_steam': _achCountSteam,
       ...StatsEditor.normalizeOptions(_editorOpts),
+      ...UnlockPacing.normalize(_paceOpts),
       'catalog_cache': _catalogCache,
       'achievements_order': _achOrder,
       'playtime_order': _ptOrder,
@@ -12317,6 +12426,8 @@ class _PreviewShellState extends State<PreviewShell>
       ..._ludOpts.toConfig(),
       'collections_rules': _collRules,
       'collections_prefix': _collPrefix,
+      'collections_auto_rules': _collAutoRules,
+      'collections_min_size': _collMinSize,
       'cards_parallel': _cardsParallel,
       'cards_check_minutes': _cardsCheckMinutes,
       'refund_guard': _refundGuard,
@@ -15224,7 +15335,19 @@ class _PreviewShellState extends State<PreviewShell>
           _editorSettingsCard(p),
           // Card 9 (v3.8.1): idle schedules
           _scheduleSettingsCard(p),
-          // Card 10 (v3.9.9): AI assistants (MCP)
+          // Card 10 (v3.9.5): playing on another device
+          _otherDeviceSettingsCard(p),
+          // Card 11 (v3.9.7): unlock pace like a real playthrough
+          _settingsCard(p, '🎯 ${paceT('pace_group')}', [
+            UnlockPacingCard(
+              palette: p,
+              options: _paceOpts,
+              onChanged: (o) => setState(() => _paceOpts = o),
+              apiKey: () => _apiKeyCtrl.text.trim(),
+              maxCount: int.tryParse(_achMaxCtrl.text.trim()) ?? 0,
+            ),
+          ]),
+          // Card 12 (v3.9.9): AI assistants (MCP)
           _settingsCard(p, '🤖 ${tr('KI-Assistenten (MCP)')}', [
             AiPanel(ai: _ai, p: p, confirm: _confirm),
           ]),

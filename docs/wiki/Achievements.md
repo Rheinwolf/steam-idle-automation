@@ -19,6 +19,14 @@
 | Natural order (`achievements_natural`) | common ones first |
 | Order (`achievements_order`) | progress, most/fewest achievements, most open, name, random |
 
+## Unlock pace like a playthrough (3.9.7)
+
+For the Achievements mode: order and pauses follow a real playthrough instead of a fixed number of seconds. Each game stays open for its whole time and keeps its slot. Meant for single-player achievements on your own account; the exclusion list (multiplayer and anti-cheat games) still applies.
+
+- **Order and pauses from the worldwide unlock rates:** common achievements first, and the rarer the next one is, the longer the pause. You set the hours per game or the average minutes per achievement.
+- **Or like a friend's public profile:** the same order and pauses as in the friend's unlock times, faster if you like. Achievements the friend does not have and games the profile does not show follow the worldwide rates or stay locked – your choice.
+- **Off by default, every value adjustable:** new settings group *Unlock pace (like a playthrough)* with random variation, shortest and longest pause and a live preview (`ach_pace_*` in `config.json`). The exclusion list still applies, a stopped run continues later, and Steam shows the real unlock date as always.
+
 ## Lists
 
 Tabs **All / Open / Finished / Checked / Skipped**. *Checked* are games where nothing could be unlocked (e.g. server-protected achievements).
