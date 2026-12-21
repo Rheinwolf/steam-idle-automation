@@ -555,6 +555,16 @@ class Settings:
     savetab_backups: bool = True           # show backup count + date of the last backup
     savetab_sort: str = "name"             # name | modified | size | appid
     savetab_double: str = "edit"           # double-click: edit | places | folder | backup
+    # v4.0.1 plain-text savegames + cheat menu (see game_cheats.DEFAULTS)
+    cheats_prefer: bool = True             # "Edit save" opens the plain view first when the game supports it
+    cheats_only_library: bool = False      # list only games of the own library
+    cheats_confirm: bool = True            # list the changes and ask before writing
+    cheats_verify: bool = True             # read the file again after writing and compare
+    cheats_clamp: bool = True              # keep values inside the range the game can handle
+    cheats_check_running: bool = True      # refuse to write while the game is running
+    cheats_group_digits: bool = True       # 1.000.000 instead of 1000000
+    cheats_mod_updates: bool = True        # ask GitHub for the newest mod version when a game is opened
+    cheats_own_file: str = ""              # own game descriptions (JSON, same layout as game_cheats.json)
     # v3.8.4 savegame editor: defaults = recommended (see save_editor.Options)
     save_editor_backup: bool = True        # copy every file before it is changed
     save_editor_backup_keep: int = 20      # copies per game (0 = keep all)
@@ -761,6 +771,12 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     try:
         from . import save_browser as _sb
         for key, value in _sb.options_from(settings).items():
+            setattr(settings, key, value)
+    except Exception:  # noqa: BLE001
+        pass
+    try:
+        from . import game_cheats as _gc
+        for key, value in _gc.options_from(settings).items():
             setattr(settings, key, value)
     except Exception:  # noqa: BLE001
         pass

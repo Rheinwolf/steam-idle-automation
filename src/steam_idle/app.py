@@ -80,7 +80,7 @@ from .steam_login import LoginCaptureResult, capture_steam_login, clear_login_pr
 from .steamworks import SteamworksError, find_dll
 from .virtual_table import VirtualTable
 from . import handoff, self_update
-from . import ai_server, autostart, catalog, ludusavi, save_browser, save_editor, stats_editor, tray, tray_panel, window_memory, card_farming, profile_features, collections_tidy, dialog_place, free_watch, play_detect, key_redeem, license_cleanup, mcp_setup, price_target, purchase_result, qrcodegen, refund_guard, remote_server, remote_tls, savegames, schedule, stats_dashboard, storage, updater, wishlist
+from . import ai_server, autostart, catalog, ludusavi, save_browser, save_editor, stats_editor, tray, tray_panel, window_memory, card_farming, cheat_window, game_cheats, profile_features, collections_tidy, dialog_place, free_watch, play_detect, key_redeem, license_cleanup, mcp_setup, price_target, purchase_result, qrcodegen, refund_guard, remote_server, remote_tls, savegames, schedule, stats_dashboard, storage, updater, wishlist
 
 # Emergency brake for silent session renewals inside the Free Packages pipeline
 RENEW_BRAKE_MAX = 3
@@ -2605,6 +2605,8 @@ class App:
         # v3.9.0: savegame editor straight from the game list
         menu.add_command(label=t("sed_open_btn"),
                          command=lambda aid=appid: self._open_savegames(focus_appid=aid, edit=True))
+        if game_cheats.Definitions.load().game(int(appid)) is not None:
+            menu.add_command(label=game_cheats.menu_label(t.language), command=lambda aid=int(appid): self._open_cheats(aid))
         menu.add_command(label=t("save_open"),
                          command=lambda aid=appid: self._open_savegames(focus_appid=aid))
 
@@ -8968,6 +8970,8 @@ class App:
         btns.pack(fill="x", pady=(8, 0))
         ttk.Button(btns, text=t("sed_open_btn"), style="Accent.TButton",
                    command=lambda: self._savetab_action("edit")).pack(side="left")
+        ttk.Button(btns, text=game_cheats.menu_label(t.language), command=self._savetab_cheats).pack(side="left",
+                                                                                                    padx=(6, 0))
         ttk.Button(btns, text=t("svt_btn_backup"),
                    command=lambda: self._savetab_action("backup")).pack(side="left", padx=(6, 0))
         ttk.Button(btns, text=t("svt_btn_folder"),
@@ -9152,6 +9156,14 @@ class App:
                 self._open_path(Path(folder))
         elif action == "backup":
             self._savetab_backup(save)
+
+    def _savetab_cheats(self) -> None:
+        row = self._savetab_selected()
+        self._open_cheats(row.appid if row is not None else 0)
+
+    def _open_cheats(self, appid: int = 0, save=None, parent: Optional[tk.Misc] = None) -> "cheat_window.CheatWindow":
+        """v4.0.1: values in plain words, ready-made cheats, the game's own codes and mods."""
+        return cheat_window.CheatWindow(self, parent or self.root, appid, save)
 
     def _savetab_backup(self, save) -> None:
         t = self.t
@@ -9675,11 +9687,21 @@ class App:
         return self._savegame_dir() / "editor"
 
     def _open_save_editor(self, parent: tk.Misc, save: Optional["savegames.SaveSet"] = None,
-                          file: Optional[Path] = None) -> None:
-        """Window: change values inside a game's save files (JSON, INI, XML, plist, SQLite, registry, hex)."""
+                          file: Optional[Path] = None, *, plain: bool = True) -> None:
+        """Window: change values inside a game's save files (JSON, INI, XML, plist, SQLite, registry, hex).
+
+        Games described in game_cheats.json open in the plain view first (``plain``), online games read-only."""
         t = self.t
         st = self.settings
         appid = int(getattr(save, "appid", 0) or 0)
+        defs = game_cheats.Definitions.load()
+        if plain and save is not None and st.cheats_prefer and (defs.game(appid) or {}).get("fields"):
+            self._open_cheats(appid, save, parent)
+            return
+        locked = defs.lock_reason(appid)
+        if appid and not locked:
+            from .library import find_steam_folder
+            locked = defs.lock_reason(appid, cheat_window.install_folder(find_steam_folder(st.steam_path), appid))
         title = save.name if save is not None else (file.name if file else "")
         win = tk.Toplevel(parent)
         win.title(t("sed_title", name=title))
@@ -9687,7 +9709,8 @@ class App:
         win.transient(parent)
         frame = ttk.Frame(win, padding=10)
         frame.pack(fill="both", expand=True)
-        ttk.Label(frame, text=t("sed_hint"), style="Muted.TLabel", wraplength=1220,
+        ttk.Label(frame, text=("🔒 " + defs.text("locked_" + locked, t.language)) if locked else t("sed_hint"),
+                  style="Muted.TLabel", wraplength=1220,
                   justify="left").pack(anchor="w", pady=(0, 6))
 
         # ---- options: basic row + "Advanced" fold-out (all saved in config.json)
@@ -9877,6 +9900,8 @@ class App:
             except (OSError, save_editor.EditorError) as exc:
                 messagebox.showwarning(t("sed_title", name=title), t("sed_open_failed", detail=str(exc)), parent=win)
                 return
+            if locked:
+                doc.readonly = True
             state["doc"] = doc
             state["hits"] = None
             if doc.fmt == "hex":
