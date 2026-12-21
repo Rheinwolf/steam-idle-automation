@@ -9,6 +9,14 @@ Steam Idle Automation besteht aus zwei eigenständigen Programmen. Jedes hat sei
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.8.9] – 2026-12-21
+
+### Geändert – Cache und Steam-Katalog an einem Platz
+- **Alles in einer Gruppe:** *Themes & Einstellungen → Cache & Steam-Katalog* enthält jetzt Cache-Ordner und Speicherort, den Steam-Katalog (aktualisieren, neu aufbauen, Preise), die Steam-Profil-Prüfung, die Katalog-Statistik (aufklappbar, kein eigenes Fenster mehr) und die Liste aller Caches – nummeriert ① bis ⑤, jeweils mit kurzer Erklärung. Ein Klick auf einen Cache in der Liste zeigt, was er enthält und wann er sich füllt. Aktualisierungsregeln, einzelne Caches und das Tempo liegen unter *Erweitert*.
+- **Steam-Profil-Prüfung repariert:** Sie ist EINE Prüfung in zwei Etappen – erst deine Bibliothek, dann die übrigen Steam-Spiele mit Achievements. Mit einer Aktualisierungsregel kürzer als ein ganzer Durchlauf (z. B. alle 6 Stunden) wurden die Antworten alt, bevor die zweite Etappe erreicht war, und die Prüfung fing immer wieder bei der Bibliothek an. Antworten gelten jetzt mindestens 7 Tage als frisch, egal was die Regel sagt.
+- **Neue Optionen:** was geprüft wird (*nur meine Bibliothek* oder *erst meine Bibliothek, dann den Rest des Katalogs* – empfohlen) und die Pause zwischen zwei Store-Seiten (1–60 s, empfohlen 2). Beides steht in `config.json` (`profile_scan_scope`, `profile_page_delay`).
+- **Wenige Einträge bei „App-Details“ sind normal:** Dieser Cache füllt sich nur bei Bedarf beim Einlösen von Free Packages, und nur für Apps, die der Katalog nicht beantworten kann (z. B. das Basisspiel einer Mod). Die Erklärung sagt das jetzt.
+
 ## [3.8.8] – 2026-12-21
 
 ### Behoben – Free Packages listete unveröffentlichte Spiele

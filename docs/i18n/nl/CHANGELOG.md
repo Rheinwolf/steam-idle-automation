@@ -9,6 +9,14 @@ Steam Idle Automation bestaat uit twee zelfstandige programma's, elk met een eig
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.8.9] – 2026-12-21
+
+### Gewijzigd – Cache en Steam-catalogus op één plek
+- **Alles in één groep:** *Thema's & instellingen → Cache & Steam-catalogus* bevat nu de cachemap en opslag, de Steam-catalogus (bijwerken, opnieuw opbouwen, prijzen), de Steam-profielcontrole, de catalogusstatistieken (uitklapbaar, geen apart venster meer) en de lijst van alle caches – genummerd ① tot ⑤, elk met een korte uitleg. Klik op een cache in de lijst om te zien wat erin staat en wanneer hij gevuld wordt. Vernieuwingsregels, losse caches en het tempo staan onder *Geavanceerd*.
+- **Steam-profielcontrole hersteld:** het is ÉÉN controle in twee etappes – eerst je bibliotheek, dan de rest van de Steam-games met prestaties. Met een vernieuwingsregel korter dan een volledige ronde (bijv. elke 6 uur) werden de antwoorden oud voordat de tweede etappe bereikt was, en begon de controle steeds opnieuw bij de bibliotheek. Antwoorden blijven nu minstens 7 dagen vers, wat de regel ook zegt.
+- **Nieuwe opties:** wat gecontroleerd wordt (*alleen mijn bibliotheek* of *eerst mijn bibliotheek, dan de rest van de catalogus* – aanbevolen) en de pauze tussen twee winkelpagina's (1–60 s, aanbevolen 2). Beide staan in `config.json` (`profile_scan_scope`, `profile_page_delay`).
+- **Weinig items in 'App-details' is normaal:** die cache vult zich alleen wanneer nodig bij het claimen van gratis pakketten, en alleen voor apps waarop de catalogus geen antwoord heeft (bijv. de basisgame van een mod). De uitleg zegt dat nu.
+
 ## [3.8.8] – 2026-12-21
 
 ### Opgelost – Free Packages toonde nog niet uitgebrachte games

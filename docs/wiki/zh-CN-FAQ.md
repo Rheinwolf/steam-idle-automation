@@ -45,6 +45,8 @@ Python 程序支持 17 种：英语、德语、法语、西班牙语、意大利
 | Free Packages：HTTP 403 | 该包对你的账户/地区被封锁；会被跳过。如果*全部*失败：重新登录。 |
 | 登录窗口立刻关闭 | Edge/Chrome 更新；再试一次，或换个浏览器。 |
 | 点击 *检查更新* 时窗口卡死（Python，3.6.8–3.8.6） | 已在 3.8.7 修复。请用发布页面上的 Windows Setup 安装一次 3.8.7（不要通过更新窗口）。 |
+| Steam 个人资料检查一次又一次从我的库重新开始 | 已在 3.8.9 修复: 答案至少 7 天内保持新鲜。*主题与设置 → 缓存和 Steam 目录* ③ 显示两个阶段。 |
+| 「应用详情」缓存只有几十个条目 | 正常: 它只在领取免费包时按需填充，针对 Steam 目录无法回答的应用。 |
 | 手机连不上 | 同一 Wi-Fi？防火墙已允许？遥控已开启？地址正确（不是 127.0.0.1）？在外面：Tailscale。 |
 | 浏览器警告证书 | 正常（自签名证书）。继续一次即可。 |
 | Defender / SmartScreen / 杀毒软件报警（“Trojan”“Wacatac”） | 误报：程序没有代码签名，并用 PyInstaller 打包。只从官方 Releases 页面下载，并核对页面上显示的 SHA-256。然后在 Windows 安全中心点 *允许*，并在 [microsoft.com/wdsi/filesubmission](https://www.microsoft.com/en-us/wdsi/filesubmission) 报告（*Incorrectly detected*）。 |
