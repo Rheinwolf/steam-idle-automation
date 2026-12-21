@@ -9,6 +9,7 @@ import 'debug_log.dart';
 import 'price_target.dart';
 import 'safe_store.dart';
 import 'master_key.dart';
+import 'other_device.dart';
 import 'schedule.dart';
 import 'secret_box.dart';
 import 'stats_editor.dart';
@@ -110,6 +111,7 @@ class AppConfig {
     this.scheduleModes = const {},
     this.scheduleLog = true,
     this.scheduleApplyParallel = true,
+    this.otherDevice = const OdOptions(),
     this.steamLibrary = 'steamclient',
     this.savegameDir = '',
     this.savegameKeep = 10,
@@ -332,6 +334,9 @@ class AppConfig {
   final Map<String, ScheduleModeOption> scheduleModes;
   final bool scheduleLog;
   final bool scheduleApplyParallel;
+
+  /// v3.9.5: pause while playing on another device (see other_device.dart; same keys as Python).
+  final OdOptions otherDevice;
 
   /// #17: `steamclient` (default) = Steam's own steamclient64.dll; `game` = debug option: a game's
   /// steam_api64.dll, else Steam's own. The old default `auto` is read as `steamclient`.
@@ -745,6 +750,7 @@ class ConfigStore {
             scheduleModes: scheduleModeOptionsFromJson(raw['schedule_modes']),
             scheduleLog: raw['schedule_log'] != false,
             scheduleApplyParallel: raw['schedule_apply_parallel'] != false,
+            otherDevice: OdOptions.fromConfig(raw),
             steamLibrary: raw['steam_library'] == 'game' ? 'game' : 'steamclient',
             savegameDir: '${raw['savegame_dir'] ?? ''}'.trim(),
             savegameKeep: _toInt(raw['savegame_keep'], 10).clamp(0, 999),

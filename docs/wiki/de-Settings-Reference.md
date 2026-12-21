@@ -47,6 +47,9 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `price_source` / `price_goal` / `price_max_hours` / `price_country` / `itad_key` | `regular` / 0,00 / 0 / `DE` / leer | Ziel Preis pro Stunde |
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | an / 14 / 2,0 | Rückerstattungs-Schutz |
 | `pause_when_playing` / `pause_ignore` | an / leer | Pause beim Selberspielen |
+| `other_device_enabled` / `other_device_action` / `other_device_modes` | an / `pause` (`notify`) / `playtime, achievements, cards` | Spielen auf einem anderen Gerät |
+| `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | Sekunden zwischen zwei Prüfungen / Wartezeit nach Spielende in Minuten / Nach so vielen Minuten ohne Antwort weiterlaufen (0 = weiter warten) |
+| `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | an / an / aus / leer | Meine angemeldeten Steam-Geräte fragen (Steam-Login) / Steam-Profil fragen (Web-API-Key) / Auch Nicht-Steam-Spiele zählen (nur Geräteliste) / Geräte, die nicht zählen |
 
 ## Achievements
 | Schlüssel | Standard | Bedeutung |

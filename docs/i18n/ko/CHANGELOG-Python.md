@@ -9,6 +9,11 @@
 개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
 - **테스트:** +13 (`tests/test_collection_rules.py`)
 
+## [3.9.5] – 2026-12-21
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+- **테스트:** +28 (`tests/test_other_device.py`)
+
 ## [3.9.3] – 2026-12-21
 
 개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.

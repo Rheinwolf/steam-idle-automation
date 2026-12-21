@@ -16,6 +16,13 @@ Steam Idle Automation besteht aus zwei eigenständigen Programmen. Jedes hat sei
 - **Vorlagen und Regel-Editor:** 11 fertige Regeln unter *Aus Vorlage* oder eigene aus 23 Bedingungen (Art, Genre, Tags, Bewertung, Achievements, Spielzeit, Preis, Steam Deck, eigene Sammlungen …), verknüpft mit „alle“ oder „mindestens eine“. Mindestgröße, „nur die besten 20“ und Ausnahmen stehen unter *Erweitert*; wie viele Spiele passen, steht live daneben.
 - **Nichts ohne Vorschau und Backup:** Die Vorschau nennt jedes Spiel, das dazukommt (＋) oder rausfliegt (−), geschrieben werden nur geänderte Sammlungen, und das Backup wird vorher mit dem Original verglichen. Solange Store-Daten fehlen, ist das Schreiben gesperrt. Deine eigenen Sammlungen bleiben unberührt.
 
+## [3.9.5] – 2026-12-21
+
+### Neu – Pause, wenn du auf einem anderen Gerät spielst
+- **Das Idlen pausiert, wenn ein Spiel auf deinem Steam Deck, Laptop oder Zweit-PC läuft,** und geht zwei Minuten nach dem Schließen weiter. Spiele, die dieses Programm selbst idlet, zählen nie, obwohl Steam sie auch als „spielt gerade“ anzeigt.
+- **Zwei Quellen:** deine angemeldeten Steam-Geräte (Steam-Login; nennt das Gerät und klappt sogar, wenn auf dem Deck genau das Spiel läuft, das hier geidlet wird) und dein Steam-Profil (Web-API-Key, öffentliches Profil). Bleibt die Antwort aus, gilt das nie als „spielt nicht“.
+- **Einstellbar** unter *Einstellungen → Spielen auf einem anderen Gerät*: pausieren oder nur protokollieren, je Funktion (Spielzeit, Achievements, Karten), Prüfabstand, Wartezeit, Verhalten bei Funkstille von Steam, Nicht-Steam-Spiele, Geräte, die nicht zählen. *Jetzt prüfen* zeigt, was Steam meldet. Alle Optionen in `config.json` (`other_device_*`).
+
 ## [3.9.3] – 2026-12-21
 
 ### Behoben – Update-Fenster und Ein-Klick-Update

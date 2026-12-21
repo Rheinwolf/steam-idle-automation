@@ -24,6 +24,8 @@ import 'core/eta.dart';
 import 'core/free_packages.dart';
 import 'core/card_farming.dart';
 import 'core/free_watch.dart';
+import 'core/other_device.dart';
+import 'core/other_device_texts.dart';
 import 'core/play_detect.dart';
 import 'core/license_cleanup.dart';
 import 'core/key_redeem.dart';
@@ -411,6 +413,21 @@ class _PreviewShellState extends State<PreviewShell>
   bool _gameDllDebug = false; // #17 debug option: a game's steam_api64.dll instead of Steam's own steamclient64.dll (default)
   final PlayDetector _playDetector = PlayDetector();
   bool _ownPlayPaused = false;
+  // v3.9.5: playing on another device
+  OdOptions _odOpts = const OdOptions();
+  final OdProber _odProber = OdProber();
+  final OdWatcher _odWatcher = OdWatcher();
+  DateTime? _odNextCheck;
+  DateTime? _odRenewAt;
+  bool _odBusy = false;
+  bool _odAdvanced = false;
+  String _odBlind = ''; // last "cannot detect" reason written into the log
+  List<String> _odLines = const [];
+  final TextEditingController _odSkipCtrl = TextEditingController();
+  final Map<String, TextEditingController> _odNumCtrl = {
+    for (final k in const ['other_device_check_seconds', 'other_device_resume_minutes', 'other_device_error_minutes'])
+      k: TextEditingController(text: '${const OdOptions().toConfig()[k]}'),
+  };
   // v3.8.1: idle schedules
   bool _schedEnabled = false;
   List<ScheduleRule> _schedRules = const [];
@@ -615,7 +632,10 @@ class _PreviewShellState extends State<PreviewShell>
       _maybeRunFreeWatch();
       _maybeRunWishlistCheck();
     });
-    _playTimer = Timer.periodic(PlayDetect.checkEvery, (_) => unawaited(_checkOwnPlay()));
+    _playTimer = Timer.periodic(PlayDetect.checkEvery, (_) {
+      unawaited(_checkOwnPlay());
+      unawaited(_checkOtherDevice());
+    });
     // v3.8.1: the first schedule check waits a little, so an autostart can resume first.
     _schedTimer = Timer(const Duration(seconds: 20), () {
       unawaited(_checkSchedule());
@@ -2560,6 +2580,10 @@ class _PreviewShellState extends State<PreviewShell>
     _playTimer?.cancel();
     _schedTimer?.cancel();
     _pauseIgnoreCtrl.dispose();
+    _odSkipCtrl.dispose();
+    for (final c in _odNumCtrl.values) {
+      c.dispose();
+    }
     _freeWatchHoursCtrl.dispose();
     WidgetsBinding.instance.removeObserver(this);
     _remoteCertTimer?.cancel();
@@ -3202,7 +3226,7 @@ class _PreviewShellState extends State<PreviewShell>
   void _setOwnPlayPause(bool paused, Set<int> playing) {
     if (!mounted || _disposed) return;
     setState(() => _ownPlayPaused = paused);
-    _cardFarmer?.setPaused(paused || _schedPaused.contains('cards'));
+    _cardFarmer?.setPaused(_cardsPaused);
     if (paused) {
       unawaited(_workerMgr.stopOwner('idle'));
       unawaited(_workerMgr.stopOwner('achievements'));
@@ -3216,9 +3240,266 @@ class _PreviewShellState extends State<PreviewShell>
     }
   }
 
+  // -- Playing on another device (v3.9.5) --------------------------------------
+  /// Text of this feature (same texts as the Python app); fills named placeholders.
+  String odT(String key, [Map<String, Object?> args = const {}]) {
+    var s = tr(kOdDe[key] ?? key);
+    args.forEach((k, v) => s = s.replaceAll('{$k}', '$v'));
+    return s;
+  }
+
+  /// The functions that wait because a game runs on another device.
+  Set<String> get _odPaused =>
+      _odWatcher.active && _odOpts.enabled && _odOpts.action == 'pause' ? _odOpts.modes.toSet() : const {};
+
+  /// Brings all runners in line with [_odPaused]; [before] is its value before the change.
+  void _odApply(Set<String> before) {
+    if (!mounted || _disposed) return;
+    final now = _odPaused;
+    setState(() {});
+    if (now.contains('playtime') && !before.contains('playtime')) unawaited(_workerMgr.stopOwner('idle'));
+    if (now.contains('achievements') && !before.contains('achievements')) unawaited(_workerMgr.stopOwner('achievements'));
+    _cardFarmer?.setPaused(_cardsPaused);
+    if (before.contains('playtime') && !now.contains('playtime') && _playtimeRunning) unawaited(_pumpPlaytimeSlots());
+  }
+
+  Future<void> _checkOtherDevice() async {
+    if (_disposed || !mounted || !_usingRealSteam) return;
+    if (!_odOpts.enabled || !(_playtimeRunning || _achRunning || _cardFarmer != null)) {
+      _odNextCheck = null; // look right away when the next run starts
+      _odBlind = '';
+      if (_odWatcher.active) {
+        final before = _odPaused;
+        _odWatcher.reset();
+        _odApply(before);
+      }
+      return;
+    }
+    if (_cardFarmer != null && _cardFarmer!.paused != _cardsPaused) _cardFarmer!.setPaused(_cardsPaused);
+    final now = DateTime.now();
+    if (_odBusy || (_odNextCheck != null && now.isBefore(_odNextCheck!))) return;
+    _odNextCheck = now.add(Duration(seconds: _odOpts.checkSeconds));
+    await _odProbe();
+  }
+
+  Future<void> _odProbe() async {
+    if (_odBusy) return;
+    _odBusy = true;
+    OdResult res;
+    try {
+      final cfg = _userConfig;
+      final ours = {
+        for (final owner in const ['idle', 'achievements', 'cards', 'test']) ..._workerMgr.runningAppIdsForOwner(owner),
+      };
+      res = await _odProber.probe(
+        _odOpts,
+        apiKey: cfg.apiKey,
+        steamId: await _wishSteamId(),
+        sessionId: cfg.freeSessionId,
+        loginSecure: cfg.freeSteamLoginSecure,
+        ours: ours,
+        ignored: PlayDetect.parseIgnoreList(_pauseIgnoreCtrl.text),
+      );
+    } catch (e) {
+      DebugLogger.instance.warn('app', 'other device check failed: ${e.runtimeType}');
+      res = OdResult(states: {for (final s in kOdSources) s: OdState.error});
+    } finally {
+      _odBusy = false;
+    }
+    if (mounted && !_disposed) _odResult(res);
+  }
+
+  String _odGame(int appid, String name) =>
+      name.isNotEmpty ? name : (appid == 0 ? odT('od_nonsteam_game') : _gameName(appid));
+
+  String _odGames(List<OdHit> hits) => hits
+      .map((h) => odT('od_on', {'game': _odGame(h.appid, h.name), 'device': h.device.isEmpty ? odT('od_elsewhere') : h.device}))
+      .join(', ');
+
+  String _odStates(OdResult res) => [
+        for (final s in kOdSources)
+          if (res.states[s] != null) '${odT('od_src_$s')}: ${odT(kOdStateKey[res.states[s]]!)}',
+      ].join(' · ');
+
+  void _odResult(OdResult res) {
+    setState(() {
+      _odLines = [
+        if (res.hits.isNotEmpty) odT('od_found', {'games': _odGames(res.hits)}) else if (res.answered.isNotEmpty) odT('od_none'),
+        _odStates(res),
+        for (final d in res.devices)
+          '• ${d.name}${d.here ? ' (${odT('od_this_pc')})' : ''}: '
+              '${!d.reachable ? odT('od_state_error') : d.games.isEmpty ? odT('od_idle') : d.games.take(5).map((g) => _odGame(g.appid, g.name)).join(', ') + (d.games.length > 5 ? ' … +${d.games.length - 5}' : '')}',
+      ];
+    });
+    _odRenew(res);
+    if (!_odOpts.enabled || !(_playtimeRunning || _achRunning || _cardFarmer != null)) return;
+    final blind = res.answered.isNotEmpty || res.states.containsValue(OdState.error) ? '' : _odStates(res);
+    if (blind.isNotEmpty && blind != _odBlind) _addLog(odT('od_blind', {'reason': blind}), tag: 'app');
+    _odBlind = blind;
+    final before = _odPaused;
+    final action = _odWatcher.update(res, resumeMinutes: _odOpts.resumeMinutes, errorMinutes: _odOpts.errorMinutes);
+    if (action == OdAction.none) return;
+    _odApply(before);
+    final pausing = _odOpts.action == 'pause';
+    if (action == OdAction.pause) {
+      final games = _odGames(_odWatcher.hits);
+      _addLog(odT(pausing ? 'od_paused' : 'od_noticed', {'games': games}), tag: 'app');
+      if (pausing) _showToast('⏸ ${odT('od_paused_status', {'games': games})}');
+    } else if (pausing) {
+      final text = action == OdAction.resume ? odT('od_resumed') : odT('od_gave_up', {'minutes': _odOpts.errorMinutes});
+      _addLog(text, tag: 'app');
+      _showToast('▶ $text');
+    }
+  }
+
+  /// An expired login is renewed from the Mini-Browser profile, at most every six hours.
+  void _odRenew(OdResult res) {
+    final now = DateTime.now();
+    if (res.states['devices'] != OdState.denied || _loginActive || (_odRenewAt != null && now.isBefore(_odRenewAt!))) return;
+    _odRenewAt = now.add(const Duration(hours: 6));
+    unawaited(_restoreLoginFromProfile(renew: true));
+  }
+
+  void _odSet(Map<String, dynamic> patch) {
+    final before = _odPaused;
+    _odOpts = _odOpts.patched(patch);
+    _saveUiPref(_odOpts.toConfig());
+    final soon = DateTime.now().add(Duration(seconds: _odOpts.checkSeconds));
+    if (_odNextCheck != null && _odNextCheck!.isAfter(soon)) _odNextCheck = soon;
+    _odApply(before);
+  }
+
+  void _odShowNumbers() {
+    final cfg = _odOpts.toConfig();
+    _odNumCtrl.forEach((k, c) => c.text = '${cfg[k]}');
+  }
+
+  /// Takes over the number fields; they show the stored (clamped) value afterwards.
+  void _odSaveNumbers() {
+    FocusManager.instance.primaryFocus?.unfocus();
+    final cfg = _odOpts.toConfig();
+    if (_odNumCtrl.entries.any((e) => '${cfg[e.key]}' != e.value.text)) {
+      _odSet({for (final e in _odNumCtrl.entries) e.key: e.value.text});
+      _odShowNumbers();
+    }
+  }
+
+  Future<void> _odTest() async {
+    if (_odBusy) return;
+    setState(() => _odLines = [odT('od_testing')]);
+    await _odProbe();
+  }
+
+  Widget _otherDeviceSettingsCard(AppPalette p) {
+    final small = TextStyle(color: p.muted, fontSize: 11.5);
+    final text = TextStyle(color: p.text, fontSize: 12.5);
+    Widget check(String key, String label, bool value, void Function(bool) onChanged) => Row(children: [
+          Checkbox(key: ValueKey(key), value: value, onChanged: (v) => onChanged(v ?? false)),
+          Flexible(child: Text(label, style: text)),
+        ]);
+    Widget number(String key, String label) => Padding(
+          padding: const EdgeInsets.symmetric(vertical: 3),
+          child: Row(children: [
+            SizedBox(
+              width: 76,
+              child: TextField(
+                key: ValueKey(key),
+                controller: _odNumCtrl[key],
+                keyboardType: TextInputType.number,
+                style: text,
+                decoration: const InputDecoration(isDense: true),
+                onSubmitted: (_) => _odSaveNumbers(),
+                onTapOutside: (_) => _odSaveNumbers(),
+              ),
+            ),
+            const SizedBox(width: 10),
+            Flexible(child: Text(label, style: text)),
+          ]),
+        );
+    return _settingsCard(p, '🎮 ${odT('od_title')}', [
+      Row(children: [
+        Switch(
+          key: const ValueKey('other_device_enabled'),
+          value: _odOpts.enabled,
+          onChanged: (v) => _odSet({'other_device_enabled': v}),
+        ),
+        const SizedBox(width: 6),
+        Flexible(child: Text(odT('od_enable'), style: text)),
+      ]),
+      const SizedBox(height: 4),
+      Text(odT('od_hint'), style: small),
+      const SizedBox(height: 6),
+      Wrap(crossAxisAlignment: WrapCrossAlignment.center, spacing: 10, runSpacing: 4, children: [
+        Text(odT('od_action'), style: text),
+        ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 340),
+          child: DropdownButton<String>(
+            isExpanded: true,
+            value: _odOpts.action,
+            dropdownColor: p.surface,
+            style: text,
+            items: [
+              for (final a in kOdActions)
+                DropdownMenuItem(value: a, child: Text(odT('od_action_$a'), overflow: TextOverflow.ellipsis)),
+            ],
+            onChanged: (v) => _odSet({'other_device_action': v}),
+          ),
+        ),
+        OutlinedButton.icon(
+          key: const ValueKey('other_device_test'),
+          onPressed: () => unawaited(_odTest()),
+          icon: const Icon(Icons.search_rounded, size: 16),
+          label: Text(odT('od_test')),
+        ),
+      ]),
+      for (final line in _odLines) Text(line, style: TextStyle(color: p.accent, fontSize: 12)),
+      const SizedBox(height: 6),
+      InkWell(
+        key: const ValueKey('other_device_advanced'),
+        onTap: () => setState(() => _odAdvanced = !_odAdvanced),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 4),
+          child: Text('${tr('Erweitert')} ${_odAdvanced ? '▾' : '▸'}',
+              style: TextStyle(color: p.accent, fontWeight: FontWeight.w700, fontSize: 12.5)),
+        ),
+      ),
+      if (_odAdvanced) ...[
+        check('other_device_devices', odT('od_devices'), _odOpts.devices, (v) => _odSet({'other_device_devices': v})),
+        check('other_device_profile', odT('od_profile'), _odOpts.profile, (v) => _odSet({'other_device_profile': v})),
+        check('other_device_nonsteam', odT('od_nonsteam'), _odOpts.nonsteam, (v) => _odSet({'other_device_nonsteam': v})),
+        const SizedBox(height: 4),
+        Text(odT('od_modes'), style: small),
+        for (final m in kOdModes)
+          check('other_device_mode_$m', _schedModeName(m), _odOpts.modes.contains(m), (v) {
+            _odSet({
+              'other_device_modes': [
+                for (final x in kOdModes)
+                  if (x == m ? v : _odOpts.modes.contains(x)) x,
+              ],
+            });
+          }),
+        number('other_device_check_seconds', odT('od_check_seconds')),
+        number('other_device_resume_minutes', odT('od_resume_minutes')),
+        number('other_device_error_minutes', odT('od_error_minutes')),
+        const SizedBox(height: 4),
+        TextField(
+          key: const ValueKey('other_device_skip_devices'),
+          controller: _odSkipCtrl,
+          style: text,
+          decoration: InputDecoration(isDense: true, labelText: odT('od_skip_devices')),
+          onChanged: (v) => _odSet({'other_device_skip_devices': v}),
+        ),
+        const SizedBox(height: 4),
+        Text(odT('od_skip_hint'), style: small),
+      ],
+    ]);
+  }
+
   // -- Idle schedules (v3.8.1) -------------------------------------------------
-  bool get _ptPaused => _ownPlayPaused || _schedPaused.contains('playtime');
-  bool get _achPaused => _ownPlayPaused || _schedPaused.contains('achievements');
+  bool _modePaused(String mode) => _ownPlayPaused || _odPaused.contains(mode) || _schedPaused.contains(mode);
+  bool get _ptPaused => _modePaused('playtime');
+  bool get _achPaused => _modePaused('achievements');
+  bool get _cardsPaused => _modePaused('cards');
   int get _ptSlotsNow => _schedPtCap > 0 ? math.min(_playtimeSlots, _schedPtCap) : _playtimeSlots;
   int get _achSlotsNow => _schedAchCap > 0 ? math.min(_achSlots, _schedAchCap) : _achSlots;
 
@@ -3309,7 +3590,7 @@ class _PreviewShellState extends State<PreviewShell>
           _schedPtCap = 0;
           _schedAchCap = 0;
         });
-        _cardFarmer?.setPaused(_ownPlayPaused);
+        _cardFarmer?.setPaused(_cardsPaused);
         if (_playtimeRunning) unawaited(_pumpPlaytimeSlots());
         if (hadPause) _addLog(tr('🕒 Zeitpläne ausgeschaltet – pausierte Funktionen laufen weiter.'), tag: 'schedule');
       }
@@ -3355,7 +3636,7 @@ class _PreviewShellState extends State<PreviewShell>
     });
     if (newly.contains('playtime')) unawaited(_workerMgr.stopOwner('idle'));
     if (newly.contains('achievements')) unawaited(_workerMgr.stopOwner('achievements'));
-    _cardFarmer?.setPaused(_ownPlayPaused || paused.contains('cards'));
+    _cardFarmer?.setPaused(_cardsPaused);
     for (final m in newly) {
       if (_schedRunning(m)) {
         _showToast(tr('⏸ Zeitplan: {0} pausiert bis {1}', [_schedModeName(m), _schedWhen(scheduleNextChange(_schedRules, m, now))]));
@@ -6940,6 +7221,9 @@ class _PreviewShellState extends State<PreviewShell>
           _cardsParallel = userState.config.cardsParallel;
           _cardsCheckMinutes = userState.config.cardsCheckMinutes;
           _pauseWhenPlaying = userState.config.pauseWhenPlaying;
+          _odOpts = userState.config.otherDevice;
+          _odSkipCtrl.text = _odOpts.skipDevices.join(', ');
+          _odShowNumbers();
           _schedEnabled = userState.config.scheduleEnabled;
           _schedRules = userState.config.scheduleRules;
           _schedModes = scheduleModeOptionsFromJson(
@@ -7532,16 +7816,22 @@ class _PreviewShellState extends State<PreviewShell>
   /// v3.7.0: no Steam cookies at start (after an update, other PC …) but the Mini-Browser
   /// profile still holds a Steam login -> read the cookies from it silently, same path as the
   /// overnight renewal. Runs once per start.
-  Future<void> _restoreLoginFromProfile() async {
-    if (_loginRestoreTried || _loginActive || !_usingRealSteam) return;
+  /// [renew] replaces an expired login the same way (v3.9.5, for the device list).
+  Future<void> _restoreLoginFromProfile({bool renew = false}) async {
+    if ((_loginRestoreTried && !renew) || _loginActive || !_usingRealSteam) return;
     _loginRestoreTried = true;
-    if (_userConfig.freeSessionId.isNotEmpty && _userConfig.freeSteamLoginSecure.isNotEmpty) return;
+    final expired = renew ? _userConfig.freeSteamLoginSecure : '';
+    bool hasLogin() =>
+        _userConfig.freeSessionId.isNotEmpty &&
+        _userConfig.freeSteamLoginSecure.isNotEmpty &&
+        _userConfig.freeSteamLoginSecure != expired;
+    if (hasLogin()) return;
     final profileDir = '$_dataDir${Platform.pathSeparator}steam_login_profile';
     if (!await Directory(profileDir).exists()) return;
     setState(() => _loginActive = true);
     SteamLoginResult res;
     try {
-      res = await SteamMiniBrowserLogin.refreshCookiesHeadless(profileDir: profileDir);
+      res = await SteamMiniBrowserLogin.refreshCookiesHeadless(profileDir: profileDir, oldSteamLoginSecure: expired);
     } catch (e) {
       res = SteamLoginResult(ok: false, message: '$e');
     }
@@ -7551,7 +7841,7 @@ class _PreviewShellState extends State<PreviewShell>
       DebugLogger.instance.info('login', 'restore from profile: not signed in there (${res.message})');
       return;
     }
-    if (_userConfig.freeSessionId.isNotEmpty && _userConfig.freeSteamLoginSecure.isNotEmpty) return;
+    if (hasLogin()) return;
     await ConfigStore.savePatch({
       'free_sessionid': res.sessionId,
       'free_steam_login_secure': res.steamLoginSecure,
@@ -15017,6 +15307,8 @@ class _PreviewShellState extends State<PreviewShell>
           _editorSettingsCard(p),
           // Card 9 (v3.8.1): idle schedules
           _scheduleSettingsCard(p),
+          // Card 10 (v3.9.5): playing on another device
+          _otherDeviceSettingsCard(p),
           ]),
         ],
       ),

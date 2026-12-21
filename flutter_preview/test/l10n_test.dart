@@ -104,6 +104,14 @@ void main() {
       for (final tab in ['Achievements', 'Free Packages', 'Statistik', 'Themes & Settings', 'Spielzeit']) {
         await tester.tap(find.text(tr(tab)).first);
         await tester.pump(const Duration(milliseconds: 300));
+        // v3.9.5: "playing on another device" with its fold-out open
+        if (tab != 'Themes & Settings') continue;
+        final advanced = find.byKey(const ValueKey('other_device_advanced'));
+        await tester.ensureVisible(advanced);
+        await tester.pump();
+        await tester.tap(advanced);
+        await tester.pump(const Duration(milliseconds: 100));
+        expect(find.byKey(const ValueKey('other_device_skip_devices')), findsOneWidget);
       }
       expect(find.text(tr('🌐 Sprache:')), findsOneWidget);
       if (lang == 'ar') {

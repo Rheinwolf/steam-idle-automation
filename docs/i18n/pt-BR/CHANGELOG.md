@@ -16,6 +16,13 @@ O Steam Idle Automation é formado por dois programas independentes, cada um com
 - **Modelos e editor de regras:** 11 regras prontas em *De um modelo* ou as suas próprias com 23 condições (tipo, gênero, tags, avaliação, conquistas, tempo de jogo, preço, Steam Deck, coleções próprias …), ligadas por “todas” ou “pelo menos uma”. Tamanho mínimo, “só os 20 melhores” e exceções ficam em *Avançado*; o número de jogos que combinam aparece ao vivo.
 - **Nada sem prévia e backup:** a prévia mostra cada jogo que entra (＋) ou sai (−), só as coleções alteradas são gravadas e o backup é comparado antes com o original. Enquanto faltarem dados da loja, a gravação fica bloqueada. Suas próprias coleções nunca são tocadas.
 
+## [3.9.5] – 2026-12-21
+
+### Adicionado – Pausa enquanto você joga em outro dispositivo
+- **O idle pausa quando um jogo roda no seu Steam Deck, notebook ou segundo PC** e continua dois minutos depois de você fechá-lo. Jogos em idle neste programa nunca contam, embora a Steam também os mostre como «jogando».
+- **Duas fontes:** seus dispositivos Steam conectados (login da Steam; mostra o dispositivo e funciona até quando o Deck roda justamente o jogo em idle aqui) e seu perfil Steam (chave Web API, perfil público). Falta de resposta nunca vale como «não está jogando».
+- **Ajustável** em *Configurações → Jogando em outro dispositivo*: pausar ou só registrar, por função (tempo de jogo, conquistas, cartas), intervalo, tempo de espera, o que fazer se a Steam não responder, jogos fora da Steam, dispositivos que não contam. *Verificar agora* mostra o que a Steam informa. Todas as opções em `config.json` (`other_device_*`).
+
 ## [3.9.3] – 2026-12-21
 
 ### Corrigido – Janela de atualização e atualização com um clique

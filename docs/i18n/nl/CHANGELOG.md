@@ -16,6 +16,13 @@ Steam Idle Automation bestaat uit twee zelfstandige programma's, elk met een eig
 - **Sjablonen en regeleditor:** 11 kant-en-klare regels onder *Uit sjabloon*, of eigen regels uit 23 voorwaarden (soort, genre, tags, beoordeling, achievements, speeltijd, prijs, Steam Deck, eigen collecties …), gekoppeld met “alle” of “minstens één”. Minimale grootte, “alleen de beste 20” en uitzonderingen staan onder *Geavanceerd*; hoeveel games passen, zie je live.
 - **Niets zonder voorbeeld en back-up:** het voorbeeld noemt elke game die erbij komt (＋) of eruit gaat (−), alleen gewijzigde collecties worden geschreven en de back-up wordt eerst met het origineel vergeleken. Zolang storegegevens ontbreken, is schrijven geblokkeerd. Je eigen collecties worden nooit aangeraakt.
 
+## [3.9.5] – 2026-12-21
+
+### Toegevoegd – Pauze terwijl je op een ander apparaat speelt
+- **Het idlen pauzeert als er een game draait op je Steam Deck, laptop of tweede pc** en gaat twee minuten na het afsluiten verder. Games die dit programma zelf idlet tellen nooit mee, ook al toont Steam ze als „speelt nu”.
+- **Twee bronnen:** je aangemelde Steam-apparaten (Steam-login; noemt het apparaat en werkt zelfs als op de Deck precies de game draait die hier geïdled wordt) en je Steam-profiel (Web-API-sleutel, openbaar profiel). Geen antwoord geldt nooit als „speelt niet”.
+- **Instelbaar** onder *Instellingen → Spelen op een ander apparaat*: pauzeren of alleen loggen, per functie (speeltijd, prestaties, kaarten), controle-interval, wachttijd, wat er gebeurt als Steam zwijgt, niet-Steam-games, apparaten die niet meetellen. *Nu controleren* laat zien wat Steam meldt. Alle opties in `config.json` (`other_device_*`).
+
 ## [3.9.3] – 2026-12-21
 
 ### Opgelost – Updatevenster en update met één klik

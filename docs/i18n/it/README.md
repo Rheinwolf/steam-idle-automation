@@ -254,6 +254,7 @@ Il programma parla **MCP** (Model Context Protocol), lo standard aperto che capi
 | 3.9.1 | Correzione: la rotella scorreva anche la finestra dietro una finestra di dialogo | ✅ |
 | 3.9.2 | Scheda Ricerca nello Store: tutto il catalogo Steam, filtri, preset, nascondi giochi posseduti | ✅ |
 | 3.9.3 | La finestra di aggiornamento mostra le modifiche comuni; aggiornamento con un clic per le installazioni per tutti gli utenti | ✅ |
+| 3.9.5 | L'idle va in pausa mentre giochi su un altro dispositivo (es. Steam Deck) | ✅ |
 | 3.9.6 | Le raccolte si riempiono da sole in base a regole (demo, 100 %, genere, tag, valutazione …), con anteprima e backup | ✅ |
 
 ## Comunità

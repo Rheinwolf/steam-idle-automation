@@ -37,6 +37,7 @@ De wachtrij bevat je hele bibliotheek – gekochte games, gratis licenties, geï
 - **Automatisch vernieuwen** (standaard elke 3 minuten) laadt de bibliotheek opnieuw; nieuw geclaimde games komen er vanzelf bij.
 - **Stand-by:** als alles klaar is, wacht het programma op nieuwe games in plaats van te stoppen (`watch_for_new_games`).
 - **Pauze als je zelf speelt** (3.1.6): start je zelf een echte game, dan pauzeert het idlen en gaat daarna verder.
+- **Spelen op een ander apparaat** (3.9.5): Het idlen pauzeert als er een game draait op je Steam Deck, laptop of tweede pc en gaat twee minuten na het afsluiten verder. Games die dit programma zelf idlet tellen nooit mee, ook al toont Steam ze als „speelt nu”.
 - **Rechtsklik** op een game: alleen deze starten, overslaan, winkelpagina openen, AppID kopiëren, eigen prijs instellen.
 
 ## Bescherming

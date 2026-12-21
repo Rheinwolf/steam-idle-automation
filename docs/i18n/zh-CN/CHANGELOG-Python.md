@@ -9,6 +9,11 @@
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
 - **Tests:** +13 (`tests/test_collection_rules.py`)
 
+## [3.9.5] – 2026-12-21
+
+没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
+- **Tests:** +28 (`tests/test_other_device.py`)
+
 ## [3.9.3] – 2026-12-21
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
