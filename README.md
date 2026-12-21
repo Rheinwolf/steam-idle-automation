@@ -253,6 +253,7 @@ The program speaks **MCP** (Model Context Protocol), the open standard that Clau
 | 1.3.5 | Preview Windows Setup for every pull request (try before release) | ✅ |
 | 1.3.6 | AES-256 encryption of all secrets on every system + transfer package (Argon2id) | ✅ |
 | 1.3.7 | Stats & achievement editor (edit values like SAM/SGI, backups, 20 options) | ✅ |
+| 1.3.8 | Idle schedules: when each function may run (rules, per function, date range) | ✅ |
 
 ## For developers
 

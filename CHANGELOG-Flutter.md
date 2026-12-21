@@ -4,6 +4,11 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [1.3.8] – 2026-12-21
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+- **Tests:** +11 (`test/schedule_test.dart`)
+
 ## [1.3.7] – 2026-12-21
 
 No individual changes – see the [shared change log](CHANGELOG.md).

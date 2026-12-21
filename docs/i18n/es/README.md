@@ -241,6 +241,7 @@ El programa habla **MCP** (Model Context Protocol), el estándar abierto que ent
 | 1.3.5 | Instalador de Windows de prueba para cada pull request (probar antes de publicar) | ✅ |
 | 1.3.6 | Cifrado AES-256 de todos los secretos en cada sistema + paquete de traslado (Argon2id) | ✅ |
 | 1.3.7 | Editor de estadísticas y logros (cambiar valores como SAM/SGI, copias de seguridad, 20 opciones) | ✅ |
+| 1.3.8 | Horarios de idle: cuándo puede funcionar cada función (reglas, por función, periodo) | ✅ |
 
 ## Comunidad
 
