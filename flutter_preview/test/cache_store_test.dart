@@ -128,4 +128,42 @@ void main() {
     expect(CacheStore.deleteAll(dir.path), 1);
     expect(CacheStore.info(dir.path), isEmpty);
   });
+
+  test('v3.7.7: entries count the main list, size counts every row', () {
+    final free = '${dir.path}${Platform.pathSeparator}free_cache.json';
+    CacheStore.save(free, {
+      'achievements': {for (var i = 0; i < 100; i++) '$i': i},
+      'items': {for (var i = 0; i < 60; i++) 'app:$i': {'appid': i}},
+      'note': 'x' * 500,
+    });
+    final info = CacheStore.info(dir.path)['free_cache']!;
+    expect(info['rows'], 60);
+    expect(info['bytes']! > 500, isTrue);
+  });
+
+  test('v3.7.7: the data reaches steam_cache.db itself (DB Browser without the -wal)', () {
+    CacheStore.save(path, {'apps': {for (var i = 0; i < 50; i++) '$i': i}});
+    final copy = Directory('${dir.path}${Platform.pathSeparator}copy')..createSync();
+    final dbCopy = '${copy.path}${Platform.pathSeparator}steam_cache.db';
+    File(CacheStore.dbPath(dir.path)).copySync(dbCopy);
+    final db = sqlite3.open(dbCopy);
+    try {
+      expect(db.select("SELECT COUNT(*) AS n FROM docs WHERE part='apps'").first['n'], 50);
+    } finally {
+      db.close();
+    }
+  });
+
+  test('v3.7.7: refresh keeps a self-filling cache and only makes it old', () {
+    final prices = '${dir.path}${Platform.pathSeparator}prices_cache.json';
+    CacheStore.save(prices, {
+      '10': {'final': 999, 't': 1797823000.5},
+      'apps': {'20': [7, 1797823000.0]},
+    });
+    expect(CacheStore.expire(prices), isTrue);
+    expect(CacheStore.load(prices), {
+      '10': {'final': 999, 't': 0},
+      'apps': {'20': [7, 0]},
+    });
+  });
 }

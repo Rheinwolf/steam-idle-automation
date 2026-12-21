@@ -53,6 +53,7 @@ class CacheStore {
 
   static void closeAll() {
     for (final db in _conns.values) {
+      _checkpoint(db, 'TRUNCATE');
       try {
         db.close();
       } catch (_) {}
@@ -268,7 +269,19 @@ class CacheStore {
       rethrow;
     }
     _rows[key] = fresh;
+    _checkpoint(db, 'PASSIVE');
     return gone.length + changed.length;
+  }
+
+  /// v3.7.7: move the write-ahead log into steam_cache.db right away, so other programs
+  /// (DB Browser for SQLite …) see the data in the file itself, not only in steam_cache.db-wal.
+  static void _checkpoint(Database db, String mode) {
+    if (_memoryOnly) return;
+    try {
+      db.execute('PRAGMA wal_checkpoint($mode)');
+    } catch (_) {
+      // busy (a reader): the next save or the close does it
+    }
   }
 
   /// Stores [payload] as the document of the cache file [path]. Returns how many rows changed.
@@ -279,6 +292,32 @@ class CacheStore {
     } on SqliteException catch (e) {
       throw FileSystemException('cache database: ${e.message}', dbPath(folder));
     }
+  }
+
+  // v3.7.7: "refresh" keeps a cache and only makes every entry old, so its next use asks Steam
+  // again entry by entry (Tobias: refresh goes over what is there, only "delete" empties).
+  static const stampKeys = {'t', 'checked_at', 'fetched', 'fetched_at', 'details_at', 'names_time'};
+
+  static Object? _expired(Object? node) {
+    if (node is Map) {
+      return {
+        for (final e in node.entries)
+          e.key: (stampKeys.contains(e.key) && e.value is num) ? 0 : _expired(e.value),
+      };
+    }
+    if (node is List && node.length == 2 && node[1] is num && (node[1] as num) > 1e9) {
+      return [_expired(node[0]), 0]; // [value, unix time] pairs (store tags)
+    }
+    if (node is List) return [for (final v in node) _expired(v)];
+    return node;
+  }
+
+  /// Keeps every entry of a self-filling cache but marks it old. True when there was one.
+  static bool expire(String path) {
+    final payload = load(path);
+    if (payload == null || payload.isEmpty) return false;
+    save(path, _expired(payload) as Map);
+    return true;
   }
 
   /// Forget one cache (the old JSON file counts too).
@@ -333,12 +372,25 @@ class CacheStore {
     for (final r in db.select('SELECT doc, updated_at FROM doc_info')) {
       out[r['doc'] as String] = {'rows': 0, 'bytes': 0, 'updated_at': (r['updated_at'] as num).toDouble()};
     }
+    // v3.7.7: size = every row of the document; entries = the rows of its main list
+    // ("items" where there is one, e.g. the Free Packages: not their achievement counts).
     for (final r in db.select(
-        "SELECT doc, COUNT(*) AS n, SUM(LENGTH(value)) AS b FROM docs WHERE part<>'' GROUP BY doc")) {
+        "SELECT doc, part, COUNT(*) AS n, SUM(LENGTH(value)) AS b FROM docs GROUP BY doc, part")) {
       final m = out[r['doc'] as String];
       if (m == null) continue;
-      m['rows'] = r['n'] as int;
-      m['bytes'] = (r['b'] as int?) ?? 0;
+      final part = r['part'] as String;
+      final n = r['n'] as int;
+      m['bytes'] = (m['bytes'] ?? 0) + ((r['b'] as int?) ?? 0);
+      if (part.isEmpty) continue;
+      if (part == 'items') {
+        m['rows'] = n;
+        m['main'] = 1;
+      } else if (m['main'] != 1) {
+        m['rows'] = (m['rows'] ?? 0) + n;
+      }
+    }
+    for (final m in out.values) {
+      m.remove('main');
     }
     return out;
   }

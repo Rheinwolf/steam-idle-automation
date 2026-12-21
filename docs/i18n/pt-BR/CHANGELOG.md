@@ -9,6 +9,13 @@ O Steam Idle Automation é formado por dois programas independentes, cada um com
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.7.7] – 2026-12-21
+
+### Corrigido – O gerenciamento de caches mostra números corretos ao vivo
+- **Tabela de caches ao vivo:** *Configurações → Gerenciamento de caches* agora se atualiza sozinha a cada 2 segundos enquanto está na tela (entradas, tamanho, “em andamento …”), em vez de só ao abrir. *Entradas* conta os pacotes da busca de Free Packages (não as contagens de conquistas guardadas ao lado) e *Tamanho* conta todas as linhas. A opção escolhida em *Guardar caches* fica claramente marcada no tema escuro, e uma regra de atualização digitada fica com o cache para o qual foi digitada, mesmo clicando logo em outro.
+- **Cache de Free Packages com todos os tipos, DB Browser vê tudo:** a busca na Loja agora roda uma vez por tipo (jogos, DLC, software, mods, trilhas sonoras, demos – os exibidos primeiro), então o cache sabe o tipo de cada item e o filtro só escolhe o que aparece: ativar as demos mostra-as na hora, sem nova varredura. Buscas salvas por versões antigas (tipos misturados) são varridas de novo uma vez. Os dois programas passam o log WAL do SQLite para `steam_cache.db` após cada gravação e ao sair, para que o DB Browser for SQLite encontre os dados no próprio arquivo.
+- **Atualizar nunca apaga:** *Atualizar* / *Atualizar tudo* mantêm cada cache – a lista de Free Packages fica e a Loja é percorrida de novo para acrescentar o que é novo; os caches que se preenchem sozinhos (detalhes de apps, preços, tags, tipos de licença) mantêm suas entradas e só passam a contar como antigos. Só *Excluir* esvazia um cache, um a um ou todos.
+
 ## [3.7.6] – 2026-12-21
 
 ### Alterado – Os dois programas trazem sempre o SQLite mais recente

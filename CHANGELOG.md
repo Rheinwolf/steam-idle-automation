@@ -9,6 +9,13 @@ Steam Idle Automation consists of two separate programs. Each one has its own ch
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.7.7] – 2026-12-21
+
+### Fixed – Cache management shows live, correct numbers
+- **Live cache table:** *Settings → Cache management* now updates itself every 2 seconds while it is on screen (entries, size, “running …”), instead of only when it was opened. *Entries* counts the packages of the Free Packages search (not the achievement counts stored next to them), and *Size* counts every row. The chosen *Store caches* option is clearly marked in the dark theme, and a refresh rule typed in and then left by clicking another cache stays with the cache it was typed for.
+- **Free Packages cache holds every kind, DB Browser sees everything:** the Store search now runs once per kind (games, DLC, software, mods, soundtracks, demos – the shown ones first), so the cache knows every item's kind and the filter only picks what is shown: switching demos on shows them at once, without a new scan. Searches cached by older versions (several kinds mixed) are scanned again once. Both programs move SQLite's write-ahead log into `steam_cache.db` after every save and on exit, so DB Browser for SQLite finds the data in the file itself.
+- **Refresh never deletes:** *Refresh* / *Refresh all* keep every cache – the Free Packages list stays and the Store is walked again to add what is new, the self-filling caches (App details, prices, tags, license kinds) keep their entries and only count as old. Only *Delete* empties a cache, per cache or for all of them.
+
 ## [3.7.6] – 2026-12-21
 
 ### Changed – Both programs always ship the newest SQLite

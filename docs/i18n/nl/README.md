@@ -237,6 +237,7 @@ Het programma spreekt **MCP** (Model Context Protocol), de open standaard die Cl
 | 3.7.4 | Alle caches in één SQLite-bestand (steam_cache.db), cachebeheer in de instellingen | ✅ |
 | 3.7.5 | Volledige Windows-release van 3.7.4 (Flutter-tests ook op Windows) | ✅ |
 | 3.7.6 | Altijd de nieuwste SQLite in beide programma’s, versie in het cachebeheer | ✅ |
+| 3.7.7 | Cachebeheer live en correct, Free Packages-cache met alle soorten | ✅ |
 
 ## Community
 

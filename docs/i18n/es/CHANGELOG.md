@@ -9,6 +9,13 @@ Steam Idle Automation consta de dos programas independientes, cada uno con su pr
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.7.7] – 2026-12-21
+
+### Corregido – La gestión de cachés muestra cifras correctas en directo
+- **Tabla de cachés en directo:** *Ajustes → Gestión de cachés* se actualiza sola cada 2 segundos mientras está visible (entradas, tamaño, «en curso …»), en vez de solo al abrirla. *Entradas* cuenta los paquetes de la búsqueda de Free Packages (no los recuentos de logros guardados al lado) y *Tamaño* cuenta todas las filas. La opción elegida en *Guardar cachés* se distingue claramente en el tema oscuro, y una regla de actualización escrita se queda con la caché para la que se escribió aunque se pulse otra enseguida.
+- **La caché de Free Packages guarda todos los tipos y DB Browser lo ve todo:** la búsqueda en la Store se hace una vez por tipo (juegos, DLC, software, mods, bandas sonoras, demos; primero los visibles), así la caché conoce el tipo de cada elemento y el filtro solo elige qué se muestra: activar las demos las muestra al instante, sin nuevo escaneo. Las búsquedas guardadas por versiones anteriores (tipos mezclados) se escanean una vez de nuevo. Ambos programas pasan el registro WAL de SQLite a `steam_cache.db` tras cada guardado y al salir, para que DB Browser for SQLite encuentre los datos en el propio archivo.
+- **Actualizar nunca borra:** *Actualizar* / *Actualizar todo* conservan cada caché: la lista de Free Packages se queda y la Store se recorre de nuevo para añadir lo nuevo; las cachés que se llenan solas (detalles de apps, precios, etiquetas, tipos de licencia) conservan sus entradas y solo cuentan como antiguas. Solo *Borrar* vacía una caché, una a una o todas.
+
 ## [3.7.6] – 2026-12-21
 
 ### Cambiado – Ambos programas incluyen siempre el SQLite más reciente

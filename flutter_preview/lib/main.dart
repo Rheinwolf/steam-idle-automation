@@ -59,7 +59,7 @@ import 'core/ach_potential.dart';
 import 'core/catalog.dart';
 
 /// The one place for the app version (window, sidebar, debug log).
-const String kAppVersion = '3.7.6';
+const String kAppVersion = '3.7.7';
 
 void main(List<String> args) {
   Autostart.launchArgs = args;
@@ -284,6 +284,7 @@ class _PreviewShellState extends State<PreviewShell>
   int _cacheDbSize = 0;
   int _cacheLegacy = 0;
   Timer? _cacheTimer;
+  Timer? _cacheLiveTimer;
   bool _catalogPricesRunning = false;
   bool _catalogPricesStop = false;
   final TextEditingController _cacheEveryCtrl = TextEditingController(text: '1');
@@ -548,6 +549,10 @@ class _PreviewShellState extends State<PreviewShell>
     });
     _playTimer = Timer.periodic(PlayDetect.checkEvery, (_) => unawaited(_checkOwnPlay()));
     _cacheTimer = Timer.periodic(const Duration(seconds: kCacheTickSeconds), (_) => _cacheTick());
+    // v3.7.7: the cache table updates itself while Settings are on screen
+    _cacheLiveTimer = Timer.periodic(const Duration(seconds: 2), (_) {
+      if (!_disposed && _tab == NavTab.settings) _refreshCacheOverview();
+    });
 
     if (widget.autoLoadRealLibrary) {
       unawaited(_loadRealSteamLibrary(silentIfEmpty: true));
@@ -2438,6 +2443,7 @@ class _PreviewShellState extends State<PreviewShell>
     _desktop.dispose();
     _freeWatchTimer?.cancel();
     _cacheTimer?.cancel();
+    _cacheLiveTimer?.cancel();
     _catalogPricesStop = true;
     _cacheEveryCtrl.dispose();
     _cardFarmer?.stop();
@@ -9182,13 +9188,14 @@ class _PreviewShellState extends State<PreviewShell>
         return true;
       case kCacheActionFree:
         if (_scanningFreeStore || _freeRunning) return false;
-        CacheStore.delete(CacheDir.file(_cacheDataDir, 'free_cache.json'));
+        // v3.7.7: keep the list, walk the Store again and add what is new
         unawaited(_startFreeStoreScan(tr('Cache-Regel')));
         return true;
     }
-    // caches that fill themselves on demand: empty them, the next use asks Steam again
+    // caches that fill themselves on demand: keep them, mark every entry old (v3.7.7) –
+    // the next use asks Steam again; only "Löschen" empties a cache
     _forgetCacheObjects(doc);
-    CacheStore.delete('$dir${Platform.pathSeparator}$doc.json');
+    CacheStore.expire('$dir${Platform.pathSeparator}$doc.json');
     return true;
   }
 
@@ -9200,7 +9207,7 @@ class _PreviewShellState extends State<PreviewShell>
   Future<void> _onCacheRefreshAll() async {
     final ok = await _confirm(
       title: tr('Alle Caches aktualisieren?'),
-      message: tr('Jeder Cache wird so erneuert, wie es zu ihm passt: der Katalog holt Neues, die Profil-Prüfung und die Free-Packages-Suche laufen neu, die übrigen Caches werden geleert und füllen sich beim nächsten Gebrauch. Das kann eine Weile dauern.'),
+      message: tr('Jeder Cache wird so erneuert, wie es zu ihm passt: der Katalog holt Neues, die Profil-Prüfung läuft neu, die Free-Packages-Suche geht den Store erneut durch und ergänzt Neues (die Liste bleibt), die übrigen Caches behalten ihre Einträge, gelten aber als alt. Gelöscht wird nichts. Das kann eine Weile dauern.'),
       okLabel: tr('Aktualisieren'),
     );
     if (!ok || !mounted) return;
@@ -11967,45 +11974,50 @@ class _PreviewShellState extends State<PreviewShell>
     if (instant > 0) {
       setState(() => _freeScanStatusReason = tr('📚 {0} Einträge sofort aus dem Steam-Katalog übernommen – die Store-Suche ergänzt den Rest …', [_fmtNum(instant)]));
     }
-    final existing = _freePackages.map((x) => x.appid).toSet();
-    final added = await FreePackagesService.scanAllStorePackages(
-      dataDir: _userConfig.dataDirPath,
-      existingAppIds: existing,
-      options: scanOpts,
-      apiKey: _userConfig.apiKey,
-      steamId: _userConfig.steamId,
-      isCancelled: () => _disposed || !_scanningFreeStore,
-      onBatch: (batch, total) {
-        if (!mounted) return;
-        for (final item in batch) {
-          final old = keep[item.appid];
-          if (old != null) {
-            item.state = old.state;
-            item.detail = old.detail;
+    // v3.7.7: one Store scan per kind (shown kinds first), so the cache holds every kind and
+    // the filter only picks what is shown – demos switched on later are there at once.
+    var added = 0;
+    for (final kind in scanOpts.kindScanOrder()) {
+      if (_disposed || !_scanningFreeStore) break;
+      added += await FreePackagesService.scanAllStorePackages(
+        dataDir: _userConfig.dataDirPath,
+        existingAppIds: _freePackages.map((x) => x.appid).toSet(),
+        options: scanOpts.onlyKind(kind),
+        apiKey: _userConfig.apiKey,
+        steamId: _userConfig.steamId,
+        isCancelled: () => _disposed || !_scanningFreeStore,
+        onBatch: (batch, total) {
+          if (!mounted) return;
+          for (final item in batch) {
+            final old = keep[item.appid];
+            if (old != null) {
+              item.state = old.state;
+              item.detail = old.detail;
+            }
           }
-        }
-        setState(() => _freePackages.insertAll(0, batch));
-        unawaited(_ensureFreeAchEnrichment());
-      },
-      onProgress: (page, scannedTotal, addedTotal, storeTotal) {
-        if (!mounted) return;
-        setState(() {
-          _freeScanPage = page;
-          _freeScanAddedSession = addedTotal;
-          if (storeTotal > 0) _freeScanStoreTotal = storeTotal;
-        });
-      },
-      onStatus: (reason, {isPaused = false, retrySeconds, storeTotal}) {
-        if (!mounted) return;
-        setState(() {
-          _freeScanStatusReason = trDyn(reason);
-          _freeScanPaused = isPaused;
-          if (storeTotal != null && storeTotal > 0) {
-            _freeScanStoreTotal = storeTotal;
-          }
-        });
-      },
-    );
+          setState(() => _freePackages.insertAll(0, batch));
+          unawaited(_ensureFreeAchEnrichment());
+        },
+        onProgress: (page, scannedTotal, addedTotal, storeTotal) {
+          if (!mounted) return;
+          setState(() {
+            _freeScanPage = page;
+            _freeScanAddedSession = addedTotal;
+            if (storeTotal > 0) _freeScanStoreTotal = storeTotal;
+          });
+        },
+        onStatus: (reason, {isPaused = false, retrySeconds, storeTotal}) {
+          if (!mounted) return;
+          setState(() {
+            _freeScanStatusReason = trDyn(reason);
+            _freeScanPaused = isPaused;
+            if (storeTotal != null && storeTotal > 0) {
+              _freeScanStoreTotal = storeTotal;
+            }
+          });
+        },
+      );
+    }
     if (!mounted) return;
     setState(() => _scanningFreeStore = false);
     _showToast(tr('🔍 Store-Scan beendet: {0} neue Pakete gecacht!', [added]));

@@ -9,6 +9,13 @@ Steam Idle Automation bestaat uit twee zelfstandige programma's, elk met een eig
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.7.7] – 2026-12-21
+
+### Opgelost – Cachebeheer toont live de juiste aantallen
+- **Cachetabel live:** *Instellingen → Cachebeheer* werkt zichzelf nu elke 2 seconden bij zolang het zichtbaar is (items, grootte, „bezig …”), in plaats van alleen bij openen. *Items* telt bij de Free Packages-zoekopdracht de pakketten (niet de prestatie-aantallen ernaast) en *Grootte* telt elke rij. De gekozen optie bij *Caches opslaan* is duidelijk gemarkeerd in het donkere thema, en een ingetypte vernieuwingsregel blijft bij de cache waarvoor hij is ingetypt, ook als je meteen een andere aanklikt.
+- **Free Packages-cache met alle soorten, DB Browser ziet alles:** de Store-zoekopdracht draait nu één keer per soort (games, DLC, software, mods, soundtracks, demo's – de getoonde eerst), zodat de cache de soort van elk item kent en het filter alleen kiest wat getoond wordt: demo's aanzetten toont ze meteen, zonder nieuwe scan. Zoekopdrachten van oudere versies (soorten gemengd) worden één keer opnieuw gescand. Beide programma's zetten het WAL-logboek van SQLite na elke opslag en bij afsluiten over naar `steam_cache.db`, zodat DB Browser for SQLite de gegevens in het bestand zelf vindt.
+- **Vernieuwen wist nooit:** *Vernieuwen* / *Alles vernieuwen* houden elke cache – de Free Packages-lijst blijft en de Store wordt opnieuw doorlopen om nieuwe items toe te voegen; de zelfvullende caches (app-details, prijzen, tags, licentiesoorten) houden hun items en gelden alleen als oud. Alleen *Verwijderen* leegt een cache, per stuk of allemaal.
+
 ## [3.7.6] – 2026-12-21
 
 ### Gewijzigd – Beide programma’s leveren altijd de nieuwste SQLite mee

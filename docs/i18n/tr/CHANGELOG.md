@@ -9,6 +9,13 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.7.7] – 2026-12-21
+
+### Düzeltildi – Önbellek yönetimi doğru sayıları canlı gösteriyor
+- **Canlı önbellek tablosu:** *Ayarlar → Önbellek yönetimi* artık ekrandayken her 2 saniyede kendini günceller (girdiler, boyut, “çalışıyor …”); yalnızca açılırken değil. *Girdiler* Free Packages aramasında paketleri sayar (yanında saklanan başarım sayılarını değil), *Boyut* her satırı sayar. *Önbellekleri sakla* için seçilen seçenek koyu temada açıkça işaretlidir ve yazılan bir yenileme kuralı, hemen başka bir önbelleğe tıklansa bile yazıldığı önbellekte kalır.
+- **Free Packages önbelleği her türü tutar, DB Browser her şeyi görür:** Mağaza araması artık her tür için bir kez çalışır (oyunlar, DLC, yazılım, modlar, müzikler, demolar – gösterilenler önce); böylece önbellek her öğenin türünü bilir ve filtre yalnızca neyin gösterileceğini seçer: demoları açmak onları yeni tarama olmadan hemen gösterir. Eski sürümlerin kaydettiği (türleri karışık) aramalar bir kez yeniden taranır. İki program da SQLite'ın WAL günlüğünü her kayıttan sonra ve çıkışta `steam_cache.db` içine aktarır; böylece DB Browser for SQLite verileri dosyanın kendisinde bulur.
+- **Yenile asla silmez:** *Yenile* / *Tümünü yenile* her önbelleği korur – Free Packages listesi kalır ve yenileri eklemek için Mağaza yeniden taranır; kendini dolduran önbellekler (uygulama ayrıntıları, fiyatlar, etiketler, lisans türleri) girdilerini korur ve yalnızca eski sayılır. Bir önbelleği yalnızca *Sil* boşaltır, tek tek veya hepsini.
+
 ## [3.7.6] – 2026-12-21
 
 ### Değiştirildi – İki program da her zaman en yeni SQLite ile geliyor
