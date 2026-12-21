@@ -446,11 +446,12 @@ def command_text(*args: str) -> str:
     """The command a person types, with the path of this installation."""
     if not getattr(sys, "frozen", False):
         return " ".join(["steam-idle" if shutil.which("steam-idle") else "python -m steam_idle.cli", *args])
-    exe = os.environ.get("APPIMAGE") or sys.executable
-    if sys.platform != "win32" and shutil.which("steam-idle"):
+    if sys.platform == "win32":
+        short = os.path.join(os.path.dirname(sys.executable), "steam-idle.cmd")
+        return " ".join([f'"{short}"' if os.path.isfile(short) else f'"{sys.executable}" --cli', *args])
+    if shutil.which("steam-idle"):
         return " ".join(["steam-idle", *args])
-    short = os.path.join(os.path.dirname(exe), "steam-idle.cmd")
-    return " ".join([f'"{short}"' if os.path.isfile(short) else f'"{exe}" --cli', *args])
+    return " ".join([f'"{os.environ.get("APPIMAGE") or sys.executable}" --cli', *args])
 
 
 def _serve_background(argv: list[str]) -> int:
