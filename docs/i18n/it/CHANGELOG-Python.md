@@ -210,7 +210,6 @@ Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
 - **Pacchetti per ogni rilascio:** il workflow *Record a deployment* ora controlla anche che la versione abbia il suo pacchetto su ghcr.io. Se manca, lo crea una volta dal tag di quella versione e lo pubblica. Mancava solo quello della 0.1.1; tutti gli altri rilasci ne avevano già uno.
 - **Deployment per ogni rilascio:** tutti i 111 rilasci, da 0.1.1 a 3.5.7, sono ora registrati come deployment GitHub con un link alla loro pagina di rilascio.
 - **Tests:** +1 (`tests/test_release_workflow.py`)
-
 ## [3.5.8] – 2026-12-20
 
 ### Modificato – I file .exe di Windows non sembrano più malware a Microsoft Defender
@@ -267,7 +266,6 @@ Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
 - **Due conteggi, ognuno attivabile o disattivabile:** *Intera libreria* somma ogni obiettivo di ogni gioco che possiedi (come prima). *Come il profilo Steam* esclude i giochi la cui pagina del negozio riporta "Steam is learning about this game": Steam non li conta nei numeri di obiettivi e giochi completati del profilo, ecco perché il profilo ne mostrava meno. Entrambi gli interruttori sono nelle Impostazioni accanto a *Sblocco naturale*; *Perché due numeri?* lo spiega nel dettaglio.
 - **Come lo scopre l'app:** più di 100 obiettivi o le carte collezionabili di Steam contano sempre; altrimenti la pagina del negozio viene letta una volta (una pagina ogni 2 secondi, così Steam non blocca mai) e memorizzata in `profile_features_cache.json` (condiviso da entrambi i programmi).
 - **Test:** 9 nuovi test (`test_profile_features.py`), 579 in totale.
-
 ## [3.5.1] – 2026-12-20
 
 ### Aggiunto – Obiettivo combinato: giochi a pagamento per prezzo, il resto per tempo di gioco
@@ -282,7 +280,6 @@ Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
 - **Un solo orario di fine per tutto:** Una nuova striscia *Tempo rimanente totale (tutte le modalità)* in cima alla panoramica ti dice quanto manca finché Free Packages non ha preso tutto, tutti gli obiettivi sono sbloccati e ogni gioco ha raggiunto le sue ore obiettivo. Le modalità girano in parallelo, quindi non è la somma dei tre ETA ma il momento in cui finisce la modalità più lenta – il *collo di bottiglia*, indicato accanto alla data.
 - **Calcolato in parallelo:** i giochi presi arrivano alla velocità misurata di Free Packages, un gioco con obiettivi viene prima sbloccato e poi idlato, Obiettivi e Tempo di gioco mantengono i propri limiti e condividono i 32 posti di Steam. Il tuo ritmo quotidiano trasforma il tempo di esecuzione in una data reale. Se non gira nulla, mostra un'anteprima dei passi di Free Packages spuntati. Passaci sopra col mouse per il calcolo passo per passo.
 - **Test:** 13 nuovi test (`test_total_eta.py`, casi condivisi con il programma Flutter), 564 in totale.
-
 ## [3.4.9] – 2026-12-20
 
 ### Modificato – la pagina Impostazioni sfrutta la larghezza degli schermi grandi
@@ -431,7 +428,6 @@ Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
 - **Nuova pagina Statistiche:** titoli, giocati vs. mai avviati, tempo di gioco totale, media e mediana per gioco giocato, un grafico della distribuzione del tempo di gioco e i giochi più giocati. Obiettivi: sbloccati sul totale, giochi perfetti, giochi iniziati e completamento medio.
 - **Valore dell'account come SteamDB:** valore della libreria a prezzo normale, prezzo attuale e prezzo più basso di sempre (chiave IsThereAnyDeal), valore dei giochi mai giocati, il tuo prezzo all'ora complessivo, quanti giochi arrotondano già a 0,00 €/h e due elenchi: ore più care e giochi quasi a 0,00 €/h. *Carica prezzi* scarica i prezzi dello store senza chiave API; i prezzi personali vincono sempre.
 - **Test:** 6 nuovi test (`test_stats_dashboard.py`), 396 in totale.
-
 ## [3.2.8] – 2026-12-19
 
 ### Sicurezza – Aggiornamenti e telecomando più sicuri
@@ -604,7 +600,6 @@ Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
 - **ZIP portable macOS:** `…-Python-Tkinter-macos-arm64-Portable.zip` contiene la stessa `SteamIdleAutomation.app` con firma ad hoc del `.dmg`, più una breve nota *First Launch*. Estrai, tienila dove vuoi, avviala (la prima volta: clic destro → *Apri*).
 - **Cartella dati accanto all'AppImage:** un'AppImage gira da una cartella temporanea che cambia a ogni avvio. Il programma ora usa come propria la cartella che contiene il file `.AppImage`, quindi *Cartella dati → Accanto al programma* e una `libsteam_api.so` messa lì accanto funzionano.
 - **Verificato in ogni pull request:** un nuovo controllo compila e testa l'AppImage (x86_64 + ARM64) e lo ZIP macOS. 4 nuovi test (`test_portable_builds.py`).
-
 ## [3.0.3] – 2026-12-19
 
 ### Corretto – Free Packages: il vero limite di Steam e messaggi di errore chiari

@@ -215,7 +215,6 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Deux comptages, chacun activable ou désactivable :** *Toute la bibliothèque* additionne chaque succès de chaque jeu que vous possédez (comme avant). *Comme le profil Steam* exclut les jeux dont la page du magasin indique « Steam is learning about this game » – Steam ne les compte pas dans les chiffres de succès et de jeux terminés du profil, c'est pourquoi le profil en affichait moins. Les deux interrupteurs se trouvent dans les Paramètres à côté de *Déblocage naturel* ; *Pourquoi deux chiffres ?* l'explique en détail.
 - **Comment l'application le détermine :** plus de 100 succès ou des cartes à échanger Steam comptent toujours ; sinon la page du magasin est lue une fois (une page toutes les 2 secondes, pour que Steam ne bloque jamais) et mémorisée dans `profile_features_cache.json` (partagé par les deux programmes).
 - **Tests :** 4 nouveaux tests (`profile_features_test.dart`), 226 au total.
-
 ## [3.5.1] – 2026-12-20
 
 ### Ajouté – Cible combinée : jeux payants selon le prix, le reste selon le temps de jeu
@@ -230,7 +229,6 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Une seule heure de fin pour tout :** Une nouvelle tuile *Total (tous les modes)* dans les vues Temps de jeu, Succès et Free Packages indique combien de temps il faut pour que Free Packages ait tout récupéré, que tous les succès soient débloqués et que chaque jeu ait atteint ses heures cibles. Les modes tournent en parallèle : ce n'est donc pas la somme des trois ETA, mais le moment où le mode le plus lent a fini – le *goulot d'étranglement*, indiqué juste à côté de la date.
 - **Calculé en parallèle :** les jeux récupérés arrivent à la vitesse mesurée de Free Packages, un jeu avec succès est d'abord débloqué puis idlé, Succès et Temps de jeu gardent leurs propres limites et se partagent les 32 places de Steam. Ton rythme quotidien transforme le temps de fonctionnement en vraie date. Si rien ne tourne, il montre un aperçu des étapes Free Packages cochées. Survole-le pour voir le calcul étape par étape.
 - **Tests :** 12 nouveaux tests (`total_eta_test.dart`, les mêmes cas que le programme Python), 218 au total.
-
 ## [3.4.9] – 2026-12-20
 
 ### Modifié – la page Paramètres exploite la largeur des grands écrans
@@ -362,7 +360,6 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Nouvelle page Statistiques :** titres, joués vs. jamais lancés, temps de jeu total, moyenne et médiane par jeu joué, un graphique de répartition du temps de jeu et vos jeux les plus joués. Succès : débloqués sur le total, jeux parfaits, jeux commencés et progression moyenne.
 - **Valeur du compte comme SteamDB :** valeur de votre bibliothèque au prix normal, au prix actuel et au prix le plus bas de tous les temps (clé IsThereAnyDeal), valeur des jeux jamais joués, votre prix par heure global, le nombre de jeux déjà arrondis à 0,00 €/h et deux listes : heures les plus chères et jeux presque à 0,00 €/h. *Charger les prix* récupère les prix du magasin sans clé API ; les prix personnels l'emportent toujours.
 - **Tests :** 5 nouveaux tests (`stats_dashboard_test.dart`), 164 au total.
-
 ## [3.2.8] – 2026-12-19
 
 ### Sécurité – Mises à jour et télécommande plus sûres
@@ -409,7 +406,6 @@ Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 - **Sauvegardes de jeu :** un nouveau bouton dans les Paramètres liste chaque jeu ayant des sauvegardes Steam Cloud sur ce PC (fichiers, taille, dernière modification). Sauvegardez les jeux choisis ou tous en fichiers ZIP dans le dossier de votre choix, gardez les N plus récentes par jeu et restaurez n'importe quelle sauvegarde. Pour changer de PC, copiez le dossier, choisissez-le là-bas et restaurez. Les deux applications utilisent le même format ZIP.
 - **Restauration sûre :** avant chaque restauration, les fichiers actuels sont d'abord sauvegardés (ces copies de sécurité ne sont jamais supprimées), les fichiers absents de la sauvegarde restent en place, les chemins dangereux d'un ZIP sont refusés, et l'application avertit si Steam tourne encore.
 - **Tests :** 5 nouveaux tests (`savegames_test.dart`), 134 au total.
-
 ## [3.2.1] – 2026-12-19
 
 ### Sécurité – Télécommande mobile chiffrée
