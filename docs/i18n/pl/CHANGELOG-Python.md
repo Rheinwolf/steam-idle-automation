@@ -7,7 +7,7 @@ Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. We
 ## [3.9.4] – 2026-12-21
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
-- **Testy:** +29 (`tests/test_free_filter.py`, `tests/test_macos_workflows.py`)
+- **Testy:** +34 (`tests/test_changelog_shared.py`, `tests/test_free_filter.py`, `tests/test_macos_workflows.py`, `tests/test_release_workflow.py`)
 
 ## [3.9.3] – 2026-12-21
 

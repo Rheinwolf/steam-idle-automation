@@ -9,6 +9,11 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  # a newer push to the same pull request replaces the older run; on main every version is tested
+  group: tests-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   test:
     name: test (${{ matrix.label }})
