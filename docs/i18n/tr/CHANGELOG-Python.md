@@ -12,7 +12,7 @@
 - **Grafik katmanı yok:** pencere Direct3D ve OpenGL olmadan çizilir, bu yüzden MSI Afterburner ve RivaTuner görünmez.
 - **Klasik pencere şimdilik kalıyor:** sol alttaki *Klasik pencere* programı onunla yeniden başlatır, oradaki ayarlardaki *Yeni pencere (Qt)* geri getirir. Çalışan oyunlar devam eder.
 - **Bilmekte fayda var:** Qt birlikte geldiği için indirme daha büyük. Yeni pencerenin açılamadığı yerde (örneğin 14'ten eski macOS) klasik pencere kendiliğinden açılır.
-- **Testler:** +147 (`tests/test_qt_*.py`, `tests/test_window_choice.py`, `tests/test_engine_*.py`, `tests/test_free_engine.py`, `tests/test_eta_text.py`)
+- **Testler:** +151 (`tests/test_qt_*.py`, `tests/test_window_choice.py`, `tests/test_engine_*.py`, `tests/test_free_engine.py`, `tests/test_eta_text.py`)
 
 ## [4.0.0] – 2026-12-21
 

@@ -34,6 +34,7 @@ Two ways to refresh it:
 
 from __future__ import annotations
 
+import gc
 import json
 import time
 import urllib.error
@@ -226,6 +227,19 @@ def _app_from_json(val: dict) -> CatalogApp:
         dev=str(val.get("dev") or ""), pub=str(val.get("pub") or ""),
         langs=_ints(val.get("langs")), audio=_ints(val.get("audio")),
         dv=int(val.get("dv") or 0) if isinstance(val.get("dv"), int) else 0)
+
+
+def load_gently(path: Path) -> "SteamCatalog":
+    """Read the catalog on a background thread while the window stays usable."""
+    collecting = gc.isenabled()
+    gc.disable()   # a million new objects: every full pass would stop all threads
+    try:
+        cat = SteamCatalog(path, gentle=True)
+        gc.freeze()   # they stay for the whole run: later passes need not look at them again
+        return cat
+    finally:
+        if collecting:
+            gc.enable()
 
 
 class SteamCatalog:

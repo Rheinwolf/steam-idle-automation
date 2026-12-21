@@ -12,7 +12,7 @@ Both programs share one version number and come in the same release. A version t
 - **No graphics overlay:** the window draws without Direct3D and OpenGL, so MSI Afterburner and RivaTuner stay out of it.
 - **The classic window stays for now:** *Classic window* at the bottom left restarts the program with it, *New window (Qt)* in its settings leads back. Running games keep running.
 - **Good to know:** the download is larger because Qt comes with it. Where the new window cannot open (for example on macOS before 14), the classic one opens by itself.
-- **Tests:** +147 (`tests/test_qt_*.py`, `tests/test_window_choice.py`, `tests/test_engine_*.py`, `tests/test_free_engine.py`, `tests/test_eta_text.py`)
+- **Tests:** +151 (`tests/test_qt_*.py`, `tests/test_window_choice.py`, `tests/test_engine_*.py`, `tests/test_free_engine.py`, `tests/test_eta_text.py`)
 
 ## [4.0.0] – 2026-12-21
 

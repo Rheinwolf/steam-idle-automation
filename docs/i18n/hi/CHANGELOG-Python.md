@@ -12,7 +12,7 @@
 - **कोई ग्राफ़िक ओवरले नहीं:** विंडो Direct3D और OpenGL के बिना बनती है, इसलिए MSI Afterburner और RivaTuner उसमें नहीं दिखते।
 - **क्लासिक विंडो फ़िलहाल बनी रहेगी:** नीचे बाईं ओर *क्लासिक विंडो* प्रोग्राम को उसके साथ फिर शुरू करता है, उसकी सेटिंग्स में *नई विंडो (Qt)* वापस लाता है। चल रहे गेम चलते रहते हैं।
 - **जानने लायक:** Qt साथ आने से डाउनलोड बड़ा है। जहाँ नई विंडो नहीं खुल सकती (जैसे macOS 14 से पुराना), वहाँ क्लासिक विंडो अपने आप खुलती है।
-- **टेस्ट:** +147 (`tests/test_qt_*.py`, `tests/test_window_choice.py`, `tests/test_engine_*.py`, `tests/test_free_engine.py`, `tests/test_eta_text.py`)
+- **टेस्ट:** +151 (`tests/test_qt_*.py`, `tests/test_window_choice.py`, `tests/test_engine_*.py`, `tests/test_free_engine.py`, `tests/test_eta_text.py`)
 
 ## [4.0.0] – 2026-12-21
 

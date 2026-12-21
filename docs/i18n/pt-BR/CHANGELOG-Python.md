@@ -12,7 +12,7 @@ Os dois programas compartilham um mesmo número de versão e saem no mesmo relea
 - **Sem overlay gráfico:** a janela é desenhada sem Direct3D nem OpenGL, então o MSI Afterburner e o RivaTuner ficam de fora.
 - **A janela clássica fica por enquanto:** *Janela clássica*, embaixo à esquerda, reinicia o programa com ela; *Nova janela (Qt)* nas configurações dela leva de volta. Os jogos em execução continuam.
 - **Bom saber:** o download é maior porque inclui o Qt. Onde a nova janela não consegue abrir (por exemplo, macOS anterior ao 14), a clássica abre sozinha.
-- **Testes:** +147 (`tests/test_qt_*.py`, `tests/test_window_choice.py`, `tests/test_engine_*.py`, `tests/test_free_engine.py`, `tests/test_eta_text.py`)
+- **Testes:** +151 (`tests/test_qt_*.py`, `tests/test_window_choice.py`, `tests/test_engine_*.py`, `tests/test_free_engine.py`, `tests/test_eta_text.py`)
 
 ## [4.0.0] – 2026-12-21
 

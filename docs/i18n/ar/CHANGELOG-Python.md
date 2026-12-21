@@ -12,7 +12,7 @@
 - **بلا طبقة رسومية:** تُرسم النافذة دون Direct3D أو OpenGL، لذا لا يظهر فيها MSI Afterburner وRivaTuner.
 - **النافذة الكلاسيكية باقية حاليًا:** زر *النافذة الكلاسيكية* في الأسفل يعيد تشغيل البرنامج بها، وزر *النافذة الجديدة (Qt)* في إعداداتها يعيدك. تستمر الألعاب الجارية في العمل.
 - **من المفيد معرفته:** حجم التنزيل أكبر لأن Qt مرفق به. حيث لا يمكن فتح النافذة الجديدة (مثل macOS قبل 14) تُفتح النافذة الكلاسيكية تلقائيًا.
-- **الاختبارات:** +147 (`tests/test_qt_*.py`, `tests/test_window_choice.py`, `tests/test_engine_*.py`, `tests/test_free_engine.py`, `tests/test_eta_text.py`)
+- **الاختبارات:** +151 (`tests/test_qt_*.py`, `tests/test_window_choice.py`, `tests/test_engine_*.py`, `tests/test_free_engine.py`, `tests/test_eta_text.py`)
 
 ## [4.0.0] – 2026-12-21
 

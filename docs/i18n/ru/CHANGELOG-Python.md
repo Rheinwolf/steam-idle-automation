@@ -12,7 +12,7 @@
 - **Без графического оверлея:** окно рисуется без Direct3D и OpenGL, поэтому MSI Afterburner и RivaTuner в нём не появляются.
 - **Классическое окно пока остаётся:** *Классическое окно* внизу слева перезапускает программу с ним, *Новое окно (Qt)* в его настройках возвращает обратно. Запущенные игры продолжают работать.
 - **Полезно знать:** загрузка стала больше, потому что в неё входит Qt. Там, где новое окно не открывается (например, macOS старше 14), само открывается классическое.
-- **Тесты:** +147 (`tests/test_qt_*.py`, `tests/test_window_choice.py`, `tests/test_engine_*.py`, `tests/test_free_engine.py`, `tests/test_eta_text.py`)
+- **Тесты:** +151 (`tests/test_qt_*.py`, `tests/test_window_choice.py`, `tests/test_engine_*.py`, `tests/test_free_engine.py`, `tests/test_eta_text.py`)
 
 ## [4.0.0] – 2026-12-21
 

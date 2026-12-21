@@ -12,7 +12,7 @@
 - **グラフィックのオーバーレイなし：** Direct3D も OpenGL も使わずに描画するため、MSI Afterburner や RivaTuner は表示されません。
 - **従来のウィンドウも当面残ります：** 左下の「従来のウィンドウ」で切り替えて再起動し、その設定の「新しいウィンドウ (Qt)」で戻れます。実行中のゲームは続きます。
 - **補足：** Qt を同梱するためダウンロードが大きくなりました。新しいウィンドウを開けない環境（macOS 14 より前など）では、自動で従来のウィンドウが開きます。
-- **テスト:** +147 (`tests/test_qt_*.py`, `tests/test_window_choice.py`, `tests/test_engine_*.py`, `tests/test_free_engine.py`, `tests/test_eta_text.py`)
+- **テスト:** +151 (`tests/test_qt_*.py`, `tests/test_window_choice.py`, `tests/test_engine_*.py`, `tests/test_free_engine.py`, `tests/test_eta_text.py`)
 
 ## [4.0.0] – 2026-12-21
 

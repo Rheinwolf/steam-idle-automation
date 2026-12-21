@@ -12,7 +12,7 @@ Les deux programmes partagent un même numéro de version et sont publiés ensem
 - **Pas d'overlay graphique :** la fenêtre est dessinée sans Direct3D ni OpenGL, MSI Afterburner et RivaTuner n'y apparaissent donc pas.
 - **La fenêtre classique reste pour l'instant :** *Fenêtre classique* en bas à gauche redémarre le programme avec elle, *Nouvelle fenêtre (Qt)* dans ses paramètres permet de revenir. Les jeux lancés continuent.
 - **Bon à savoir :** le téléchargement est plus gros car Qt est fourni. Là où la nouvelle fenêtre ne peut pas s'ouvrir (par exemple macOS avant 14), la classique s'ouvre d'elle-même.
-- **Tests :** +147 (`tests/test_qt_*.py`, `tests/test_window_choice.py`, `tests/test_engine_*.py`, `tests/test_free_engine.py`, `tests/test_eta_text.py`)
+- **Tests :** +151 (`tests/test_qt_*.py`, `tests/test_window_choice.py`, `tests/test_engine_*.py`, `tests/test_free_engine.py`, `tests/test_eta_text.py`)
 
 ## [4.0.0] – 2026-12-21
 
