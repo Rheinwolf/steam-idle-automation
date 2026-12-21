@@ -7,7 +7,7 @@ Os dois programas compartilham um mesmo número de versão e saem no mesmo relea
 ## [3.9.3] – 2026-12-21
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
-- **Testes:** +10 (`tests/test_self_update.py`, `tests/test_updater.py`)
+- **Testes:** +11 (`tests/test_mcp.py`, `tests/test_self_update.py`, `tests/test_updater.py`)
 
 ## [3.9.1] – 2026-12-21
 

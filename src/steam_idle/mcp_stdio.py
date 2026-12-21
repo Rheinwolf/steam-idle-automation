@@ -152,12 +152,37 @@ def serve(inp: BinaryIO, out: BinaryIO, proxy: Optional[Proxy] = None) -> None:
             out.flush()
 
 
+def _load_everything(proxy: Proxy) -> None:
+    """v3.9.3: import everything this bridge will ever need right at the start.
+
+    The AI app keeps it running for days, so an update may swap the program
+    files underneath it. A packaged program reads its modules from its own
+    .exe: one imported only after the swap would come from the wrong file.
+    """
+    import encodings.idna  # noqa: F401  (urllib)
+    import importlib
+    for name in ("steam_idle.config", "steam_idle.ai_server", "steam_idle.key_vault",
+                 "cryptography.exceptions", "cryptography.hazmat.primitives.ciphers.aead"):
+        try:
+            importlib.import_module(name)
+        except ImportError:  # source start without "cryptography"
+            pass
+    try:
+        read_connection(proxy.folder)
+        for method in ("tools/list", "resources/list", "prompts/list"):
+            proxy.offline.handle_payload({"jsonrpc": "2.0", "id": 0, "method": method})
+    except Exception:  # noqa: BLE001 - only a warm-up, the real answer reports its own problems
+        pass
+
+
 def main() -> int:
     inp, out = _binary_stdio()
     # Anything else that prints must not end up in the protocol stream.
     sys.stdout = sys.stderr if sys.stderr is not None else io.StringIO()
+    proxy = Proxy()
+    _load_everything(proxy)
     try:
-        serve(inp, out)
+        serve(inp, out, proxy)
     except (KeyboardInterrupt, BrokenPipeError):
         pass
     return 0

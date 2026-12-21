@@ -43,6 +43,12 @@ void main() {
       expect(flutterAppId, '{7E84A2F3-4C19-4C87-A923-9E2E5F3D7A01}');
     });
 
+    test('the bridge of an AI app is not a running program (v3.9.3)', () {
+      expect(WindowsBackend.onlyBridges('> "C:\\P\\SteamIdleAutomation.exe" --mcp\r\n'), isTrue);
+      expect(WindowsBackend.onlyBridges('> "C:\\P\\SteamIdleAutomation.exe" --mcp\n> "C:\\P\\SteamIdleAutomation.exe"'), isFalse);
+      expect(WindowsBackend.onlyBridges(''), isFalse);
+    });
+
     test('silent command line keeps the install mode and the shortcut choice', () {
       final b = WindowsBackend(const SetupInfo(version: '1.0.0', arch: 'x64', osName: 'W', german: false));
       final user = b.subParams(AppState(kind: AppKind.python), desktopIcon: true);
