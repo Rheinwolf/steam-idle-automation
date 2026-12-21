@@ -822,6 +822,8 @@ TEXTS = {
     "update_done_log": "अपडेट हुआ: v{old} → v{version}।",
     "update_games_kept": "{count} गेम अपडेट के दौरान चलते रहे।",
     "update_adopted": "पिछले संस्करण से लिया गया: {count} चल रहे गेम ({games})।",
+    "pill_takeover": "↻  {count} चल रहे हैं – लिए जा रहे हैं",
+    "takeover_row": "{count} गेम चलते रहे हैं और पिछले संस्करण से लिए जा रहे हैं…",
     "cleanup_steam_leftovers": "अनइंस्टॉल किए गए गेम के Steam अवशेष अपने-आप साफ़ करें (खाली शेडर कैश और रजिस्ट्री)",
     "cleanup_now_btn": "🧹 अभी Steam अवशेष साफ़ करें",
     "restart_steam_btn": "🔄 Steam पुनः आरंभ करें",

@@ -822,6 +822,8 @@ TEXTS = {
     "update_done_log": "Mis à jour : v{old} → v{version}.",
     "update_games_kept": "{count} jeu(x) ont continué pendant la mise à jour.",
     "update_adopted": "Repris de la version précédente : {count} jeu(x) en cours ({games}).",
+    "pill_takeover": "↻  {count} en cours – reprise",
+    "takeover_row": "{count} jeu(x) continuent et sont en train d'être repris de la version précédente …",
     "cleanup_steam_leftovers": "Nettoyer automatiquement les restes Steam des jeux désinstallés (cache de shaders vide et registre)",
     "cleanup_now_btn": "🧹 Nettoyer les restes Steam maintenant",
     "restart_steam_btn": "🔄 Redémarrer Steam",

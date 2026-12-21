@@ -11,8 +11,11 @@ Sin cambios propios – ver el [registro común](CHANGELOG.md).
 
 ## [3.9.9] – 2026-12-21
 
-Sin cambios propios – ver el [registro común](CHANGELOG.md).
-- **Pruebas:** +27 (`tests/test_mcp_plugin.py`, `tests/test_release_workflow.py`)
+### Corregido – Reinicio tras una actualización
+- **La ventana se puede usar enseguida:** el catálogo de la tienda y la lista de precios se leen en segundo plano. Antes, el programa podía mostrar «no responde» unos diez segundos tras el inicio.
+- **Los juegos en marcha ya no aparecen como detenidos:** hasta que la nueva versión los asume, el programa lo indica. *Iniciar* queda bloqueado mientras tanto, para que ningún juego se ejecute dos veces.
+- **Monitor correcto:** una ventana maximizada se abre en el monitor donde estaba, no en el principal.
+- **Pruebas:** +36 (`tests/test_mcp_plugin.py`, `tests/test_release_workflow.py`, `tests/test_restart_responsive.py`)
 
 ## [3.9.8] – 2026-12-21
 

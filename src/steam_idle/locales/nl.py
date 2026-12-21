@@ -822,6 +822,8 @@ TEXTS = {
     "update_done_log": "Bijgewerkt: v{old} → v{version}.",
     "update_games_kept": "{count} game(s) bleven draaien tijdens de update.",
     "update_adopted": "Overgenomen van de vorige versie: {count} draaiende game(s) ({games}).",
+    "pill_takeover": "↻  {count} draaien – wordt overgenomen",
+    "takeover_row": "{count} game(s) draaien door en worden nu overgenomen van de vorige versie …",
     "cleanup_steam_leftovers": "Steam-restanten van verwijderde games automatisch opruimen (lege shadercache en register)",
     "cleanup_now_btn": "🧹 Steam-restanten nu opruimen",
     "restart_steam_btn": "🔄 Steam herstarten",
