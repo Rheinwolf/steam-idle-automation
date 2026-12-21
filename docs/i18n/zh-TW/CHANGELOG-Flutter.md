@@ -8,6 +8,11 @@
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
 
+## [3.8.2] – 2026-12-21
+
+沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。
+- **Tests:** +10 (`flutter_preview/test/ludusavi_test.dart`)
+
 ## [3.8.1] – 2026-12-21
 
 沒有個別的變更 – 請看[共同更新日誌](CHANGELOG.md)。

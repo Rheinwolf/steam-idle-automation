@@ -16,6 +16,13 @@ Steam Idle Automation は2つの独立したプログラムで構成され、そ
 - **すべての見た目に対応した新アイコン:** ライト、ダーク、着色、そして iOS 26 のガラスアイコン（クリアと着色）。Apple の Icon Composer 形式です。
 - PC 用プログラムは変わりません。従来の Flutter 版 iPhone ビルドは All-Files ZIP に残ります（`-iOS-Flutter-classic.ipa`）。Android は Flutter アプリのままです。
 
+## [3.8.2] – 2026-12-21
+
+### 追加 – Steam Cloud 以外のセーブデータ(Ludusavi データベース)
+- **オープンな Ludusavi マニフェストからセーブデータ:** セーブデータ画面は Steam Cloud にないセーブも見つけます – AppData、ドキュメント、ゲームフォルダー、設定ファイル、(Windows では)レジストリキー。パスは [Ludusavi Manifest](https://github.com/mtkennerly/ludusavi-manifest)(MIT、Matthew T. Kennerly、データは PCGamingWiki、CC BY-NC-SA 3.0)から取得します。必要なときにダウンロード(約 18 MB、約 34,000 本の Steam ゲーム)、キャッシュDBに保存し、週に一度、更新がある場合のみ取り直します(ETag)。
+- **バックアップを別の PC へ:** 見つかった場所は持ち運べる形のパス(`<winAppData>/Game`、`<base>/saves` …)で保存されるため、別の PC・ユーザー名・ドライブでも正しい場所に復元されます。復元の前には従来どおり現在の状態を先にバックアップし、その PC に存在しない場所はスキップして数えます。
+- **多数のオプションと推奨値:** 対象ゲーム、save/config の場所、他の OS、Linux の Proton プレフィックス、レジストリ、Steam 自身のクラウドフォルダー、安全ブレーキ、追加のゲームフォルダー、独自のマニフェスト URL、オフラインでのファイル読み込み。基本表示と「詳細設定」。
+
 ## [3.8.1] – 2026-12-21
 
 ### 追加 – アイドルのスケジュール：各機能がいつ動くかを自分で決める

@@ -9,7 +9,7 @@
 |---|---|---|
 | `api_key` | пусто | ключ Steam Web API (необязательно, 32 символа) |
 | `steam_id` | авто | ваш 17-значный SteamID64 |
-| `language` | авто | язык программы |
+| `language` | авто | язык программы: пусто = язык системы (иначе английский) или один из `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi`; Flutter знает `en` и `de`; действует после перезапуска (3.8.3) |
 | `steam_path` | авто | папка Steam |
 | `steam_library` | `steamclient` | `steamclient` = собственная `steamclient64.dll` от Steam (рекомендуется); `game` = отладка: `steam_api64.dll` какой-нибудь игры, иначе библиотека Steam. Старое `auto` становится `steamclient` |
 | `check_updates` | вкл | искать новый релиз при запуске |
@@ -77,6 +77,7 @@
 | `cards_parallel` / `cards_check_minutes` | 4 / 20 | коллекционные карточки |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / авто | сигнал скидки |
 | `savegame_dir` / `savegame_keep` | папка данных / 10 | сохранения |
+| `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
 | `collections_rules` / `collections_prefix` | `tag`, `playtime` / `SIA · ` | порядок в коллекциях |
 | `cleanup_steam_leftovers` | вкл | остатки Steam |
 

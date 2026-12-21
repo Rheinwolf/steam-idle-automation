@@ -9,7 +9,7 @@
 |---|---|---|
 | `api_key` | فارغ | مفتاح Steam Web API (اختياري، 32 حرفًا) |
 | `steam_id` | تلقائي | ‏SteamID64 الخاص بك المكوّن من 17 رقمًا |
-| `language` | تلقائي | لغة البرنامج |
+| `language` | تلقائي | لغة البرنامج: فارغ = لغة النظام (وإلا الإنجليزية)، أو إحدى `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi`؛ يعرف Flutter ‏`en` و`de` فقط؛ يسري بعد إعادة التشغيل (3.8.3) |
 | `steam_path` | تلقائي | مجلد Steam |
 | `steam_library` | `steamclient` | ‏`steamclient` = ملف `steamclient64.dll` الخاص بـ Steam (موصى به)؛ `game` = تصحيح: ملف `steam_api64.dll` من إحدى الألعاب، وإلا مكتبة Steam. القيمة القديمة `auto` تصبح `steamclient` |
 | `check_updates` | مفعّل | البحث عن إصدار جديد عند التشغيل |
@@ -77,6 +77,7 @@
 | `cards_parallel` / `cards_check_minutes` | 4 / 20 | بطاقات التداول |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / تلقائي | تنبيه التخفيضات |
 | `savegame_dir` / `savegame_keep` | مجلد البيانات / 10 | حفظ الألعاب |
+| `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
 | `collections_rules` / `collections_prefix` | ‏`tag`, `playtime` / `SIA · ` | ترتيب المجموعات |
 | `cleanup_steam_leftovers` | مفعّل | بقايا Steam |
 

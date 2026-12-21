@@ -9,7 +9,7 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 |---|---|---|
 | `api_key` | puste | klucz Steam Web API (opcjonalny, 32 znaki) |
 | `steam_id` | auto | twój 17-cyfrowy SteamID64 |
-| `language` | auto | język programu |
+| `language` | auto | język programu: puste = język systemu (inaczej angielski) lub jeden z `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi`; Flutter zna `en` i `de`; działa po ponownym uruchomieniu (3.8.3) |
 | `steam_path` | auto | folder Steam |
 | `steam_library` | `steamclient` | `steamclient` = własna `steamclient64.dll` Steam (zalecane); `game` = debug: `steam_api64.dll` z gry, inaczej ta od Steam. Stare `auto` zmienia się na `steamclient` |
 | `check_updates` | wł. | szukaj nowego wydania przy starcie |
@@ -77,6 +77,7 @@ Na szerokim ekranie strona Ustawień pokazuje grupy w maksymalnie trzech kolumna
 | `cards_parallel` / `cards_check_minutes` | 4 / 20 | karty kolekcjonerskie |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / auto | alarm promocji |
 | `savegame_dir` / `savegame_keep` | folder danych / 10 | zapisy gier |
+| `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
 | `collections_rules` / `collections_prefix` | `tag`, `playtime` / `SIA · ` | porządkowanie kolekcji |
 | `cleanup_steam_leftovers` | wł. | resztki Steam |
 

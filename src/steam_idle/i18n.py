@@ -703,6 +703,7 @@ TEXTS = {
         "ach_nothing": "Nothing to do – every game with achievements is already handled or excluded.",
         "ach_summary": "Achievements unlocked in this run: {count}",
         "language": "Language",
+        "language_restart": "The new language is used after the program is restarted.",
         "show": "Show list",
         "test": "Test (2 min)",
         "stop": "Stop",
@@ -1020,7 +1021,59 @@ TEXTS = {
         "coll_kind_app": "Apps & tools",
         "coll_done": "100 % achievements",
         "save_title": "Savegames (Steam Cloud)",
-        "save_hint": "Steam keeps a local copy of every game's cloud saves. Back them up here as ZIP files, restore an older state or take them to another PC (copy the backup folder, choose it there, restore). Before every restore the current files are backed up first. Close the game, and best close Steam too, before restoring; if Steam then asks about a cloud conflict, choose the files on this computer.",
+        "save_hint": "Steam keeps a local copy of every game's cloud saves. Back them up here as ZIP files, restore an older state or take them to another PC (copy the backup folder, choose it there, restore). With the Ludusavi database the backup also covers saves outside Steam Cloud (AppData, Documents, the game folder, registry). Before every restore the current files are backed up first. Close the game, and best close Steam too, before restoring; if Steam then asks about a cloud conflict, choose the files on this computer.",
+        "save_col_source": "Source",
+        "cache_name_ludusavi_manifest": "Ludusavi savegame paths",
+        "lud_group": "Save places beyond Steam Cloud (Ludusavi database)",
+        "lud_enable": "Use the Ludusavi database (save folders, settings, registry keys)",
+        "lud_scope": "Check:",
+        "lud_scope_library": "every game of the library (recommended)",
+        "lud_scope_installed": "only installed games",
+        "lud_scope_cloud": "only Steam Cloud folders",
+        "lud_status_none": "Database not downloaded yet – it is loaded the first time the list is filled (about 18 MB).",
+        "lud_status": "Database: {n} Steam games with known save places · as of {date}",
+        "lud_advanced": "Advanced",
+        "lud_opt_save": "Places tagged \"save\" (recommended)",
+        "lud_opt_config": "Places tagged \"config\" – settings, key bindings (recommended)",
+        "lud_opt_untagged": "Places without a tag (recommended)",
+        "lud_opt_other_os": "Also check places listed for another operating system",
+        "lud_opt_proton": "Linux: look inside Proton prefixes (recommended)",
+        "lud_opt_registry": "Windows: back up and restore registry keys (recommended)",
+        "lud_opt_cloud": "Also back up Steam's own cloud folder (recommended)",
+        "lud_opt_max_files": "Safety brake – at most files per game:",
+        "lud_opt_max_mb": "at most MB per game:",
+        "lud_opt_roots": "More game folders (<root>, separated by ;):",
+        "lud_opt_url": "Manifest address (https only):",
+        "lud_license": "Save paths: {text}. The database is downloaded from GitHub and kept in the cache; it is not part of this app.",
+        "lud_update_btn": "Update database",
+        "lud_force_btn": "Download completely again",
+        "lud_import_btn": "Load manifest file…",
+        "lud_project_btn": "Ludusavi Manifest (GitHub)",
+        "lud_source_btn": "PCGamingWiki",
+        "lud_downloading": "Looking for a new Ludusavi database …",
+        "lud_busy": "An update of the database is already running.",
+        "lud_updated": "Ludusavi database updated: {n} Steam games with known save places.",
+        "lud_unchanged": "Ludusavi database is up to date ({n} Steam games).",
+        "lud_update_failed": "Ludusavi database could not be loaded: {detail}",
+        "lud_imported": "Manifest file loaded: {n} Steam games.",
+        "lud_searching": "Looking for save places … {done}/{total} games",
+        "lud_source_cloud": "Steam Cloud",
+        "lud_source_ludusavi": "Ludusavi",
+        "lud_source_both": "Cloud + Ludusavi",
+        "lud_places_btn": "Show places",
+        "lud_places_title": "Save places – {name}",
+        "lud_col_kind": "Kind",
+        "lud_col_path": "Path on this PC",
+        "lud_col_portable": "Portable form",
+        "lud_col_files": "Files",
+        "lud_col_size": "Size",
+        "lud_kind_cloud": "Cloud folder",
+        "lud_kind_file": "File",
+        "lud_kind_dir": "Folder",
+        "lud_kind_registry": "Registry",
+        "lud_too_big": "Not backed up: {name} ({appid}) is larger than the safety brake allows ({detail}). Raise it under Advanced if this is right.",
+        "lud_restore_skipped": "{n} files skipped (their place does not exist on this PC).",
+        "lud_restore_registry": "{n} registry files imported.",
         "save_dir": "Backup folder",
         "save_dir_pick": "Choose …",
         "save_keep": "Keep per game",
@@ -2254,6 +2307,7 @@ TEXTS = {
         "ach_nothing": "Nichts zu tun – jedes Spiel mit Achievements ist schon erledigt oder ausgeschlossen.",
         "ach_summary": "In diesem Durchgang freigeschaltete Achievements: {count}",
         "language": "Sprache",
+        "language_restart": "Die neue Sprache gilt nach einem Neustart des Programms.",
         "show": "Liste anzeigen",
         "test": "Test (2 Min.)",
         "start": "▶ Start (Spielzeit)",
@@ -2573,7 +2627,59 @@ TEXTS = {
         "coll_kind_app": "Apps & Tools",
         "coll_done": "100 % Achievements",
         "save_title": "Spielstände (Steam Cloud)",
-        "save_hint": "Steam hält von jedem Spiel eine lokale Kopie der Cloud-Spielstände. Hier sicherst du sie als ZIP-Dateien, spielst einen älteren Stand zurück oder nimmst sie auf einen anderen PC mit (Sicherungsordner kopieren, dort auswählen, zurückspielen). Vor jedem Zurückspielen wird der aktuelle Stand zuerst gesichert. Schließe vorher das Spiel, am besten auch Steam; fragt Steam danach nach einem Cloud-Konflikt, wähle die Dateien auf diesem Computer.",
+        "save_hint": "Steam hält von jedem Spiel eine lokale Kopie der Cloud-Spielstände. Hier sicherst du sie als ZIP-Dateien, spielst einen älteren Stand zurück oder nimmst sie auf einen anderen PC mit (Sicherungsordner kopieren, dort auswählen, zurückspielen). Mit der Ludusavi-Datenbank umfasst die Sicherung auch Spielstände außerhalb der Steam Cloud (AppData, Dokumente, Spielordner, Registry). Vor jedem Zurückspielen wird der aktuelle Stand zuerst gesichert. Schließe vorher das Spiel, am besten auch Steam; fragt Steam danach nach einem Cloud-Konflikt, wähle die Dateien auf diesem Computer.",
+        "save_col_source": "Quelle",
+        "cache_name_ludusavi_manifest": "Ludusavi-Spielstandpfade",
+        "lud_group": "Spielstände außerhalb der Steam Cloud (Ludusavi-Datenbank)",
+        "lud_enable": "Ludusavi-Datenbank nutzen (Spielstand-Ordner, Einstellungen, Registry-Schlüssel)",
+        "lud_scope": "Prüfen:",
+        "lud_scope_library": "alle Spiele der Bibliothek (empfohlen)",
+        "lud_scope_installed": "nur installierte Spiele",
+        "lud_scope_cloud": "nur Steam-Cloud-Ordner",
+        "lud_status_none": "Datenbank noch nicht geladen – sie wird beim ersten Füllen der Liste geholt (etwa 18 MB).",
+        "lud_status": "Datenbank: {n} Steam-Spiele mit bekannten Spielstand-Orten · Stand {date}",
+        "lud_advanced": "Erweitert",
+        "lud_opt_save": "Orte mit Kennzeichen „save“ (empfohlen)",
+        "lud_opt_config": "Orte mit Kennzeichen „config“ – Einstellungen, Tastenbelegung (empfohlen)",
+        "lud_opt_untagged": "Orte ohne Kennzeichen (empfohlen)",
+        "lud_opt_other_os": "Auch Orte prüfen, die für ein anderes Betriebssystem eingetragen sind",
+        "lud_opt_proton": "Linux: in Proton-Präfixen suchen (empfohlen)",
+        "lud_opt_registry": "Windows: Registry-Schlüssel sichern und zurückspielen (empfohlen)",
+        "lud_opt_cloud": "Steams eigenen Cloud-Ordner weiter mitsichern (empfohlen)",
+        "lud_opt_max_files": "Sicherheitsbremse – höchstens Dateien pro Spiel:",
+        "lud_opt_max_mb": "höchstens MB pro Spiel:",
+        "lud_opt_roots": "Weitere Spieleordner (<root>, mit ; getrennt):",
+        "lud_opt_url": "Manifest-Adresse (nur https):",
+        "lud_license": "Spielstand-Pfade: {text}. Die Datenbank wird von GitHub geladen und im Cache abgelegt; sie gehört nicht zur App.",
+        "lud_update_btn": "Datenbank aktualisieren",
+        "lud_force_btn": "Komplett neu laden",
+        "lud_import_btn": "Manifest-Datei laden …",
+        "lud_project_btn": "Ludusavi Manifest (GitHub)",
+        "lud_source_btn": "PCGamingWiki",
+        "lud_downloading": "Suche nach einer neuen Ludusavi-Datenbank …",
+        "lud_busy": "Die Datenbank wird gerade schon aktualisiert.",
+        "lud_updated": "Ludusavi-Datenbank aktualisiert: {n} Steam-Spiele mit bekannten Spielstand-Orten.",
+        "lud_unchanged": "Ludusavi-Datenbank ist aktuell ({n} Steam-Spiele).",
+        "lud_update_failed": "Ludusavi-Datenbank konnte nicht geladen werden: {detail}",
+        "lud_imported": "Manifest-Datei geladen: {n} Steam-Spiele.",
+        "lud_searching": "Suche Spielstand-Orte … {done}/{total} Spiele",
+        "lud_source_cloud": "Steam Cloud",
+        "lud_source_ludusavi": "Ludusavi",
+        "lud_source_both": "Cloud + Ludusavi",
+        "lud_places_btn": "Orte anzeigen",
+        "lud_places_title": "Spielstand-Orte – {name}",
+        "lud_col_kind": "Art",
+        "lud_col_path": "Pfad auf diesem PC",
+        "lud_col_portable": "Übertragbare Form",
+        "lud_col_files": "Dateien",
+        "lud_col_size": "Größe",
+        "lud_kind_cloud": "Cloud-Ordner",
+        "lud_kind_file": "Datei",
+        "lud_kind_dir": "Ordner",
+        "lud_kind_registry": "Registry",
+        "lud_too_big": "Nicht gesichert: {name} ({appid}) ist größer als die Sicherheitsbremse erlaubt ({detail}). Stimmt das, unter „Erweitert“ hochsetzen.",
+        "lud_restore_skipped": "{n} Dateien übersprungen (ihr Ort existiert auf diesem PC nicht).",
+        "lud_restore_registry": "{n} Registry-Dateien importiert.",
         "save_dir": "Sicherungsordner",
         "save_dir_pick": "Auswählen …",
         "save_keep": "Pro Spiel behalten",
@@ -3111,17 +3217,126 @@ TEXTS = {
     },
 }
 
-LANGUAGE_NAMES = {"en": "English", "de": "Deutsch"}
+# v3.8.3: 15 more languages, one module per language in steam_idle/locales/.
+# Imported explicitly (not by name at runtime) so PyInstaller bundles them.
+from .locales import (  # noqa: E402
+    ar, es, fr, hi, it, ja, ko, nl, pl, pt_BR, ru, tr, uk, zh_CN, zh_TW,
+)
+
+for _code, _mod in (
+    ("fr", fr), ("es", es), ("it", it), ("pt-BR", pt_BR), ("nl", nl), ("pl", pl),
+    ("ru", ru), ("uk", uk), ("tr", tr), ("ja", ja), ("zh-CN", zh_CN), ("zh-TW", zh_TW),
+    ("ko", ko), ("ar", ar), ("hi", hi),
+):
+    TEXTS[_code] = _mod.TEXTS
+
+# Shown in Settings in this order, each in its own language.
+LANGUAGE_NAMES = {
+    "en": "English",
+    "de": "Deutsch",
+    "fr": "Français",
+    "es": "Español",
+    "it": "Italiano",
+    "pt-BR": "Português (Brasil)",
+    "nl": "Nederlands",
+    "pl": "Polski",
+    "ru": "Русский",
+    "uk": "Українська",
+    "tr": "Türkçe",
+    "ja": "日本語",
+    "zh-CN": "简体中文",
+    "zh-TW": "繁體中文",
+    "ko": "한국어",
+    "ar": "العربية",
+    "hi": "हिन्दी",
+}
+
+# Settings entry for "follow the system language" (config value "").
+AUTO_LANGUAGE_LABEL = "Auto / System"
+
+# Windows reports names such as "French_France" or "Chinese (Simplified)_China";
+# POSIX reports "fr_FR". Both are matched here.
+_LOCALE_PREFIXES = (
+    (("zh_tw", "zh-tw", "zh_hk", "zh-hk", "zh_mo", "zh-hant", "chinese (traditional)",
+      "chinese_taiwan", "chinese_hong kong", "chinese (simplified)_hong kong"), "zh-TW"),
+    (("zh", "chinese"), "zh-CN"),
+    (("pt", "portuguese"), "pt-BR"),
+    (("de", "german"), "de"),
+    (("fr", "french"), "fr"),
+    (("es", "spanish"), "es"),
+    (("it", "italian"), "it"),
+    (("nl", "dutch"), "nl"),
+    (("pl", "polish"), "pl"),
+    (("ru", "russian"), "ru"),
+    (("uk", "ukrainian"), "uk"),
+    (("tr", "turkish"), "tr"),
+    (("ja", "japanese"), "ja"),
+    (("ko", "korean"), "ko"),
+    (("ar", "arabic"), "ar"),
+    (("hi", "hindi"), "hi"),
+    (("en", "english"), "en"),
+)
+
+
+def language_from_locale(name: str) -> str:
+    """Maps a locale name ("fr_FR", "French_France", "zh-Hant-TW" …) to a UI language; "" if none fits."""
+    code = (name or "").strip().lower().replace("-", "_")
+    if not code:
+        return ""
+    for prefixes, lang in _LOCALE_PREFIXES:
+        for prefix in prefixes:
+            p = prefix.replace("-", "_")
+            if code.startswith(p) and (len(code) == len(p) or not code[len(p)].isalpha()):
+                return lang
+    return ""
+
+
+def _windows_ui_locale() -> str:
+    try:
+        import ctypes  # noqa: PLC0415
+
+        lang_id = ctypes.windll.kernel32.GetUserDefaultUILanguage()  # type: ignore[attr-defined]
+        return locale.windows_locale.get(lang_id, "")
+    except Exception:  # noqa: BLE001 - not Windows or no access
+        return ""
 
 
 def detect_language() -> str:
+    """System language if the app has it, otherwise English."""
+    candidates = [_windows_ui_locale()]
     try:
-        code = (locale.getlocale()[0] or "").lower()
+        candidates.append(locale.getlocale()[0] or "")
     except ValueError:
-        code = ""
-    if code.startswith(("de", "german")):
-        return "de"
+        pass
+    import os  # noqa: PLC0415
+
+    candidates += [os.environ.get(k, "") for k in ("LC_ALL", "LC_MESSAGES", "LANG")]
+    for name in candidates:
+        lang = language_from_locale(name)
+        if lang:
+            return lang
     return "en"
+
+
+# Languages that write 1,5 instead of 1.5 (and 1.000 instead of 1,000).
+_DECIMAL_COMMA = {"de", "fr", "es", "it", "pt-BR", "nl", "pl", "ru", "uk", "tr"}
+
+
+def decimal_comma(lang: str) -> bool:
+    return lang in _DECIMAL_COMMA
+
+
+# Steam's own language names for ?l= / store requests. Steam has no Hindi.
+_STEAM_LANGUAGE = {
+    "en": "english", "de": "german", "fr": "french", "es": "spanish", "it": "italian",
+    "pt-BR": "brazilian", "nl": "dutch", "pl": "polish", "ru": "russian", "uk": "ukrainian",
+    "tr": "turkish", "ja": "japanese", "zh-CN": "schinese", "zh-TW": "tchinese",
+    "ko": "koreana", "ar": "arabic", "hi": "english",
+}
+
+
+def steam_language(lang: str) -> str:
+    return _STEAM_LANGUAGE.get(lang, "english")
 
 
 class Translator:

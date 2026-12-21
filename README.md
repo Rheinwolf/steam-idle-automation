@@ -254,6 +254,8 @@ The program speaks **MCP** (Model Context Protocol), the open standard that Clau
 | 3.7.9 | AES-256 encryption of all secrets on every system + transfer package (Argon2id) | ✅ |
 | 3.8.0 | Stats & achievement editor (edit values like SAM/SGI, backups, 20 options) | ✅ |
 | 3.8.1 | Idle schedules: when each function may run (rules, per function, date range) | ✅ |
+| 3.8.2 | Save places beyond Steam Cloud from the Ludusavi database | ✅ |
+| 3.8.3 | Python interface in 17 languages, follows the system language | ✅ |
 | 3.8.5 | Native iPhone app with Liquid Glass (iOS 26), new app icons, 26 design options | ✅ |
 
 ## For developers

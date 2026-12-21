@@ -16,6 +16,13 @@ Steam Idle Automation은 두 개의 독립 프로그램으로 구성되며, 각�
 - **모든 모양에 맞춘 새 앱 아이콘:** 라이트, 다크, 색조, 그리고 iOS 26 유리 아이콘(투명 및 색조)을 Apple Icon Composer 형식으로 제공합니다.
 - PC 프로그램은 바뀌지 않았습니다. 기존 Flutter iPhone 빌드는 All-Files ZIP에 남아 있고(`-iOS-Flutter-classic.ipa`), Android는 Flutter 앱을 계속 사용합니다.
 
+## [3.8.2] – 2026-12-21
+
+### 추가 – Steam Cloud 밖의 세이브 (Ludusavi 데이터베이스)
+- **공개 Ludusavi 매니페스트의 세이브:** 세이브 창이 이제 Steam Cloud에 없는 세이브도 찾습니다 – AppData, 문서, 게임 폴더, 설정 파일, (Windows에서는) 레지스트리 키. 경로는 [Ludusavi Manifest](https://github.com/mtkennerly/ludusavi-manifest)(MIT, Matthew T. Kennerly; 데이터 PCGamingWiki, CC BY-NC-SA 3.0)에서 가져오며, 필요할 때 내려받고(약 18 MB, 약 34,000개 Steam 게임) 캐시 데이터베이스에 보관하며 일주일에 한 번 변경이 있을 때만 다시 받습니다(ETag).
+- **백업을 다른 PC로:** 찾은 위치마다 이식 가능한 경로(`<winAppData>/Game`, `<base>/saves` …)로 저장되므로 다른 PC, 다른 사용자 이름, 다른 드라이브에서도 올바른 곳에 복원됩니다. 복원 전에는 예전처럼 현재 상태를 먼저 백업하고, 그 PC에 없는 위치는 건너뛰고 셉니다.
+- **많은 옵션, 권장 기본값:** 어떤 게임, save/config 위치, 다른 운영체제, Linux의 Proton 접두사, 레지스트리, Steam 자체 클라우드 폴더, 안전 제한, 추가 게임 폴더, 사용자 매니페스트 주소, 오프라인 파일 불러오기. 기본 보기와 „고급”.
+
 ## [3.8.1] – 2026-12-21
 
 ### 추가 – 아이들 일정: 각 기능이 언제 돌아갈지 직접 정하기

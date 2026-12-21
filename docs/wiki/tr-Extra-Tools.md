@@ -14,6 +14,8 @@ Birçok Steam anahtarını aynı anda yapıştırın; program Steam'in sınırı
 ## 💾 Oyun kayıtları (3.2.2)
 Bu PC'de Steam Cloud kaydı olan her oyunu gösterir. Seçili veya tüm oyunları ZIP olarak yedekleyin, oyun başına en yeni N tanesini tutun (`savegame_keep`), herhangi bir yedeği geri yükleyin. Her geri yüklemeden önce mevcut dosyalar önce yedeklenir. Başka bir PC'ye: yedek klasörünü kopyalayın, orada seçin ve geri yükleyin.
 
+**Steam Cloud dışındaki kayıtlar (3.8.2):** Ludusavi veritabanı (açık manifest, gerektiğinde indirilir, önbellekte, ETag ile haftalık güncellenir) sayesinde pencere AppData, Belgeler, oyun klasörü ve kayıt defterindeki kayıtları da bulur. Her konum taşınabilir saklanır (`<winAppData>/…`). Seçenekler: oyunlar, konumlar, diğer sistemler, Proton, kayıt defteri, güvenlik frenleri – temel görünüm artı „Gelişmiş”. Lisans: Ludusavi Manifest MIT, veriler PCGamingWiki CC BY-NC-SA 3.0.
+
 ## 💽 Disk alanı ve kurulumlar (3.2.0)
 Boş alanıyla her Steam kütüphane klasörü, boyuta ve son oynanmaya göre her kurulu oyun, *Klasörü aç*, *Steam'de kaldır*. **Artıklar** (gölgelendirici önbelleği, atölye dosyaları, artık olmayan oyunların yarım indirmeleri) yalnızca **çöp kutusuna** gider – asla kalıcı silinmez, oyun klasörüne asla dokunulmaz.
 

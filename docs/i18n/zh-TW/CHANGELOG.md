@@ -16,6 +16,13 @@ Steam Idle Automation 由兩個獨立程式組成，每個程式都有自己的�
 - **全新 App 圖示，適配所有外觀：** 淺色、深色、著色以及 iOS 26 的玻璃圖示（透明與著色），採用 Apple 的 Icon Composer 格式。
 - 電腦程式沒有變化。經典的 Flutter 版 iPhone 建置保留在 All-Files ZIP 中（`-iOS-Flutter-classic.ipa`），Android 繼續使用 Flutter App。
 
+## [3.8.2] – 2026-12-21
+
+### 新增 – Steam Cloud 之外的存檔(Ludusavi 資料庫)
+- **來自開放 Ludusavi 清單的存檔:** 存檔視窗現在也能找到不在 Steam Cloud 中的存檔 – AppData、文件、遊戲資料夾、設定檔以及(Windows 上的)登錄檔機碼。路徑來自 [Ludusavi Manifest](https://github.com/mtkennerly/ludusavi-manifest)(MIT,Matthew T. Kennerly;資料來自 PCGamingWiki,CC BY-NC-SA 3.0),依需求下載(約 18 MB,約 34,000 款 Steam 遊戲),存放在快取資料庫中,每週僅在有更新時重新取得(ETag)。
+- **備份可在電腦之間搬移:** 每個找到的位置都以可攜路徑保存(`<winAppData>/Game`、`<base>/saves` …),在另一台電腦、另一個使用者名稱或另一個磁碟上還原也會落在正確位置。每次還原前仍會先備份目前狀態;本機不存在的位置會被略過並計數。
+- **大量選項,建議預設值:** 檢查哪些遊戲、save/config 位置、其他作業系統、Linux 上的 Proton 前綴、登錄檔、Steam 自己的雲端資料夾、安全限制、額外的遊戲資料夾、自訂清單網址、離線載入清單檔案。基本檢視加「進階」。
+
 ## [3.8.1] – 2026-12-21
 
 ### 新增 – 掛機排程：自己決定每個功能何時執行

@@ -9,7 +9,7 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 |---|---|---|
 | `api_key` | boş | Steam Web API anahtarı (isteğe bağlı, 32 karakter) |
 | `steam_id` | otomatik | 17 haneli SteamID64'ünüz |
-| `language` | otomatik | program dili |
+| `language` | otomatik | program dili: boş = sistem dili (değilse İngilizce) ya da şunlardan biri: `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi`; Flutter `en` ve `de` bilir; yeniden başlatmadan sonra geçerli (3.8.3) |
 | `steam_path` | otomatik | Steam klasörü |
 | `steam_library` | `steamclient` | `steamclient` = Steam'in kendi `steamclient64.dll` dosyası (önerilen); `game` = hata ayıklama: bir oyunun `steam_api64.dll` dosyası, yoksa Steam'inki. Eski `auto` değeri `steamclient` olur |
 | `check_updates` | açık | başlarken yeni sürüm ara |
@@ -77,6 +77,7 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `cards_parallel` / `cards_check_minutes` | 4 / 20 | koleksiyon kartları |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / otomatik | indirim alarmı |
 | `savegame_dir` / `savegame_keep` | veri klasörü / 10 | oyun kayıtları |
+| `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
 | `collections_rules` / `collections_prefix` | `tag`, `playtime` / `SIA · ` | koleksiyonları düzenleme |
 | `cleanup_steam_leftovers` | açık | Steam artıkları |
 

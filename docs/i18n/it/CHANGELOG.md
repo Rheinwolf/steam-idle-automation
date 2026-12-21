@@ -16,6 +16,13 @@ Steam Idle Automation è composto da due programmi indipendenti, ciascuno con il
 - **Nuova icona in ogni stile:** chiara, scura, colorata e le icone di vetro di iOS 26 (trasparente e colorata), nel formato Icon Composer di Apple.
 - I programmi per PC non cambiano. La build Flutter classica per iPhone resta nello ZIP All-Files (`-iOS-Flutter-classic.ipa`), Android mantiene l'app Flutter.
 
+## [3.8.2] – 2026-12-21
+
+### Aggiunto – Salvataggi fuori da Steam Cloud (database Ludusavi)
+- **Salvataggi dal manifesto aperto Ludusavi:** la finestra dei salvataggi trova anche quelli fuori da Steam Cloud – AppData, Documenti, cartella del gioco, file di impostazioni e (su Windows) chiavi di registro. I percorsi vengono dal [Ludusavi Manifest](https://github.com/mtkennerly/ludusavi-manifest) (MIT, Matthew T. Kennerly; dati da PCGamingWiki, CC BY-NC-SA 3.0), scaricato su richiesta (circa 18 MB, ~34.000 giochi Steam), tenuto nel database della cache e aggiornato una volta a settimana solo se cambiato (ETag).
+- **I backup passano tra PC:** ogni posizione è salvata con un percorso portabile (`<winAppData>/Gioco`, `<base>/saves` …), quindi il ripristino su un altro PC, utente o disco va al posto giusto. Prima di ogni ripristino lo stato attuale viene salvato; le posizioni inesistenti vengono saltate e contate.
+- **Molte opzioni, valori consigliati:** quali giochi, posizioni save/config, altri sistemi, prefissi Proton, registro, cartella cloud di Steam, freni di sicurezza, cartelle di giochi extra, indirizzo del manifesto, caricamento offline di un file. Vista base più «Avanzate».
+
 ## [3.8.1] – 2026-12-21
 
 ### Aggiunto – Pianificazioni di idle: decidi quando può girare ogni funzione

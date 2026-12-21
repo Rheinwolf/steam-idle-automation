@@ -16,12 +16,14 @@ const List<String> kCaches = [
   'prices_cache',
   'store_tags_cache',
   'license_kinds_cache',
+  'ludusavi_manifest',
 ];
 
 const String kCacheActionCatalog = 'catalog';
 const String kCacheActionProfile = 'profile';
 const String kCacheActionFree = 'free';
 const String kCacheActionEmpty = 'empty';
+const String kCacheActionLudusavi = 'ludusavi'; // v3.8.2: new Ludusavi manifest? (ETag)
 const Map<String, String> kCacheAction = {
   'steam_catalog': kCacheActionCatalog,
   'profile_features_cache': kCacheActionProfile,
@@ -30,6 +32,7 @@ const Map<String, String> kCacheAction = {
   'prices_cache': kCacheActionEmpty,
   'store_tags_cache': kCacheActionEmpty,
   'license_kinds_cache': kCacheActionEmpty,
+  'ludusavi_manifest': kCacheActionLudusavi,
 };
 
 const String kCacheUnitAuto = 'auto';
@@ -37,7 +40,12 @@ const String kCacheUnitNever = 'never';
 const List<String> kCacheUnits = [kCacheUnitAuto, kCacheUnitNever, 'minutes', 'hours', 'days'];
 const Map<String, int> kCacheUnitSeconds = {'minutes': 60, 'hours': 3600, 'days': 86400};
 const int kCacheEveryMax = 999;
-const Map<String, int> kCacheFloorMinutes = {'steam_catalog': 60, 'profile_features_cache': 60, 'free_cache': 60};
+const Map<String, int> kCacheFloorMinutes = {
+  'steam_catalog': 60,
+  'profile_features_cache': 60,
+  'free_cache': 60,
+  'ludusavi_manifest': 60,
+};
 const int kCacheDefaultFloorMinutes = 15;
 const int kCacheTickSeconds = 60;
 

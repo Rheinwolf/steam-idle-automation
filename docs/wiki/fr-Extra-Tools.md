@@ -14,6 +14,8 @@ Collez de nombreuses clés Steam d'un coup ; le programme les active une par une
 ## 💾 Sauvegardes de jeu (3.2.2)
 Liste chaque jeu avec sauvegardes Steam Cloud sur ce PC. Sauvegardez certains ou tous les jeux en ZIP, gardez les N plus récentes par jeu (`savegame_keep`), restaurez n'importe quelle sauvegarde. Avant chaque restauration, les fichiers actuels sont d'abord sauvegardés. Vers un autre PC : copiez le dossier de sauvegarde, choisissez-le là-bas, restaurez.
 
+**Sauvegardes hors de Steam Cloud (3.8.2) :** avec la base Ludusavi (manifeste ouvert, téléchargé à la demande, en cache, mis à jour chaque semaine par ETag), la fenêtre trouve aussi les sauvegardes dans AppData, Documents, le dossier du jeu et le registre. Chaque emplacement est stocké de façon portable (`<winAppData>/…`). Options : jeux, emplacements, autres systèmes, Proton, registre, freins de sécurité – vue de base plus « Avancé ». Licence : Ludusavi Manifest MIT, données PCGamingWiki CC BY-NC-SA 3.0.
+
 ## 💽 Espace disque et installations (3.2.0)
 Chaque dossier de bibliothèque Steam avec espace libre, chaque jeu installé par taille et date de dernier jeu, *Ouvrir le dossier*, *Désinstaller dans Steam*. Les **restes** (cache de shaders, fichiers workshop, téléchargements abandonnés de jeux disparus) vont uniquement à la **corbeille** – jamais supprimés définitivement, jamais un dossier de jeu.
 

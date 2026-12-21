@@ -9,7 +9,7 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 |---|---|---|
 | `api_key` | empty | Steam Web API key (optional, 32 characters) |
 | `steam_id` | auto | your 17-digit SteamID64 |
-| `language` | auto | program language |
+| `language` | auto | program language: empty = system language (else English), or one of `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi`; Flutter knows `en` and `de`; applies after a restart (3.8.3) |
 | `steam_path` | auto | Steam folder |
 | `steam_library` | `steamclient` | `steamclient` = Steam's own `steamclient64.dll` (recommended); `game` = debug: a game's `steam_api64.dll`, else Steam's own. The old `auto` becomes `steamclient` |
 | `check_updates` | on | look for a new release on start |
@@ -77,6 +77,7 @@ On a wide screen the Settings page shows its groups in up to three columns: Pyth
 | `cards_parallel` / `cards_check_minutes` | 4 / 20 | trading cards |
 | `wishlist_check_hours` / `wishlist_min_discount` / `wishlist_max_price` / `wishlist_country` | 0 / 50 / 0 / auto | deal alarm |
 | `savegame_dir` / `savegame_keep` | data folder / 10 | savegames |
+| `savegame_ludusavi`, `savegame_ludusavi_scope`, `_save` / `_config` / `_untagged` / `_other_os` / `_proton` / `_registry` / `_cloud`, `_max_files` / `_max_mb`, `_extra_roots`, `_url` | true, library, true/true/true/false/true/true/true, 20000/4096, [], "" | savegames (Ludusavi, 3.8.2) |
 | `collections_rules` / `collections_prefix` | `tag`, `playtime` / `SIA · ` | tidy collections |
 | `cleanup_steam_leftovers` | on | Steam leftovers |
 

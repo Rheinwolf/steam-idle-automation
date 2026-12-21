@@ -29,6 +29,9 @@ Bugs: abra uma [issue](https://github.com/Rheinwolf/steam-idle-automation/issues
 **Posso perguntar o estado ao Claude, ChatGPT ou outra IA?**
 Sim: *Configurações → Assistentes de IA (MCP)*, veja [Assistentes de IA](pt-BR-AI-Assistants).
 
+**Quais idiomas o programa fala?**
+O programa Python fala 17: inglês, alemão, francês, espanhol, italiano, português (Brasil), holandês, polonês, russo, ucraniano, turco, japonês, chinês (simplificado e tradicional), coreano, árabe e hindi (3.8.3). Com *Configurações → Idioma: Auto / System* ele segue o idioma de exibição do Windows e usa inglês se esse idioma faltar. Uma troca vale depois de reiniciar. O programa Flutter fala inglês e alemão.
+
 ## Problemas
 
 | Problema | Solução |

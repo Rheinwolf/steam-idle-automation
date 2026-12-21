@@ -16,6 +16,13 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - **Her görünümde yeni uygulama simgesi:** açık, koyu, renklendirilmiş ve iOS 26 cam simgeleri (şeffaf ve renklendirilmiş), Apple'ın Icon Composer biçiminde.
 - PC programları değişmedi. Klasik Flutter iPhone sürümü All-Files ZIP'inde kalır (`-iOS-Flutter-classic.ipa`); Android, Flutter uygulamasını kullanmaya devam eder.
 
+## [3.8.2] – 2026-12-21
+
+### Eklendi – Steam Cloud dışındaki kayıtlar (Ludusavi veritabanı)
+- **Açık Ludusavi manifestinden kayıtlar:** kayıt penceresi artık Steam Cloud dışındaki kayıtları da bulur – AppData, Belgeler, oyun klasörü, ayar dosyaları ve (Windows'ta) kayıt defteri anahtarları. Yollar [Ludusavi Manifest](https://github.com/mtkennerly/ludusavi-manifest) dosyasından gelir (MIT, Matthew T. Kennerly; veriler PCGamingWiki, CC BY-NC-SA 3.0); gerektiğinde indirilir (yaklaşık 18 MB, ~34.000 Steam oyunu), önbellek veritabanında tutulur ve haftada bir yalnızca değiştiyse yenilenir (ETag).
+- **Yedekler PC'ler arasında taşınır:** bulunan her konum taşınabilir bir yolla kaydedilir (`<winAppData>/Oyun`, `<base>/saves` …); böylece başka bir PC'de, kullanıcı adında veya sürücüde geri yükleme doğru yere gider. Her geri yüklemeden önce mevcut durum yedeklenir; bulunmayan konumlar atlanır ve sayılır.
+- **Çok sayıda seçenek, önerilen varsayılanlar:** hangi oyunlar, save/config konumları, diğer sistemler, Proton önekleri, kayıt defteri, Steam'in kendi bulut klasörü, güvenlik frenleri, ek oyun klasörleri, kendi manifest adresi, çevrimdışı dosya yükleme. Temel görünüm artı „Gelişmiş”.
+
 ## [3.8.1] – 2026-12-21
 
 ### Eklendi – Idle zamanlamaları: her işlevin ne zaman çalışacağına sen karar ver

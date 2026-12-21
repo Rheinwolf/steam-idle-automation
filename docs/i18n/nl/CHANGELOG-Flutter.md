@@ -8,6 +8,11 @@ Beide programma's delen één versienummer en verschijnen in dezelfde release. E
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
 
+## [3.8.2] – 2026-12-21
+
+Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
+- **Tests:** +10 (`flutter_preview/test/ludusavi_test.dart`)
+
 ## [3.8.1] – 2026-12-21
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).

@@ -29,6 +29,9 @@ Hatalar: bir [issue](https://github.com/Rheinwolf/steam-idle-automation/issues/n
 **Durumu Claude'a, ChatGPT'ye veya başka bir yapay zekâya sorabilir miyim?**
 Evet: *Ayarlar → Yapay zekâ asistanları (MCP)*, bkz. [Yapay zekâ asistanları](tr-AI-Assistants).
 
+**Program hangi dilleri konuşuyor?**
+Python programı 17 dil konuşur: İngilizce, Almanca, Fransızca, İspanyolca, İtalyanca, Portekizce (Brezilya), Felemenkçe, Lehçe, Rusça, Ukraynaca, Türkçe, Japonca, Çince (Basitleştirilmiş ve Geleneksel), Korece, Arapça ve Hintçe (3.8.3). *Ayarlar → Dil: Auto / System* ile Windows'un görüntüleme dilini izler, o dil yoksa İngilizce kullanır. Değişiklik yeniden başlatmadan sonra geçerli olur. Flutter programı İngilizce ve Almanca konuşur.
+
 ## Sorunlar
 
 | Sorun | Çözüm |

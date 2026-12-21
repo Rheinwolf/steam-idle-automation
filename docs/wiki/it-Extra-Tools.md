@@ -14,6 +14,8 @@ Incolla molte chiavi Steam in una volta; il programma le riscatta una alla volta
 ## 💾 Salvataggi (3.2.2)
 Elenca ogni gioco con salvataggi Steam Cloud su questo PC. Fai il backup dei giochi scelti o di tutti come ZIP, conserva i N più recenti per gioco (`savegame_keep`), ripristina qualsiasi backup. Prima di ogni ripristino i file attuali vengono salvati. Per spostarli su un altro PC: copia la cartella dei backup, sceglila lì e ripristina.
 
+**Salvataggi fuori da Steam Cloud (3.8.2):** con il database Ludusavi (manifesto aperto, scaricato su richiesta, in cache, aggiornato ogni settimana via ETag) la finestra trova anche salvataggi in AppData, Documenti, cartella del gioco e registro. Ogni posizione è salvata in forma portabile (`<winAppData>/…`). Opzioni: giochi, posizioni, altri sistemi, Proton, registro, freni di sicurezza – vista base più «Avanzate». Licenza: Ludusavi Manifest MIT, dati PCGamingWiki CC BY-NC-SA 3.0.
+
 ## 💽 Spazio su disco e installazioni (3.2.0)
 Ogni cartella di libreria Steam con spazio libero, ogni gioco installato per dimensione e ultima partita, *Apri cartella*, *Disinstalla in Steam*. Gli **avanzi** (cache degli shader, file workshop, download abbandonati di giochi non più presenti) finiscono solo nel **cestino** – mai cancellati definitivamente, mai una cartella di gioco.
 
