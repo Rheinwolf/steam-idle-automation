@@ -239,6 +239,7 @@ Das Programm spricht **MCP** (Model Context Protocol), den offenen Standard, den
 | 3.7.1 | Steam-Profil-Prüfung umfasst wieder den ganzen Katalog (Zahlen zuerst, 429 bremst) | ✅ |
 | 3.7.2 | Steams eigene steamclient64.dll ist überall Standard (Spiel-DLL = Debug-Option) | ✅ |
 | 3.7.3 | Jedes Deployment nennt seine Version, keine Lücken mehr | ✅ |
+| 3.7.4 | Alle Caches in einer SQLite-Datei (steam_cache.db), Cache-Verwaltung in den Einstellungen | ✅ |
 
 ## Community
 

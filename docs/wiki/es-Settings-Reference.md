@@ -96,6 +96,13 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `ai_port` | 8766 | puerto (solo 127.0.0.1) |
 | `ai_key` | – | clave de la interfaz |
 
+## Cachés
+| Clave | Defecto | Significado |
+|---|---|---|
+| `cache_storage` | `file` | `file` = `steam_cache.db`, `memory` = solo memoria, se reconstruye tras cada inicio (3.7.4) |
+| `cache_refresh` | `{}` | regla de actualización por caché: `auto`, `never` o cada N `minutes`/`hours`/`days` al estar completa; mínimo 60 min (catálogo, comprobación del perfil, Free Packages) o 15 min (3.7.4) |
+| `catalog_prices` | `false` | guardar el precio actual y el mínimo histórico de cada app de pago del catálogo, como mucho una vez al día (3.7.4) |
+
 ## Registro
 | Clave | Defecto | Significado |
 |---|---|---|

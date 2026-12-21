@@ -13,6 +13,7 @@ Standaard in **`Documenten/Steam Idle Automation`** – gedeeld door beide progr
 | `claimed_free.json` | geclaimde en overgeslagen gratis pakketten, activatieteller |
 | `free_cache.json`, `appdetails_cache.json`, `license_kinds_cache.json`, `store_tags_cache.json`, `prices_cache.json` | caches van Steam-winkelgegevens; `free_cache.json` en `appdetails_cache.json` worden leesbaar opgeslagen, één item per regel (3.3.8) |
 | `steam_catalog.json` (3.6.2) | alle caches, in een eigen map (standaard `<gegevensmap>\cache`, te wijzigen in de instellingen); nieuw in 3.6.2: `steam_catalog.json` = elke app op Steam met zijn aantal prestaties |
+| `steam_cache.db` (3.7.4) | elke cache in één SQLite-bestand in de cachemap (catalogus, profielcontrole, Free Packages-zoektocht, winkeldetails, prijzen, tags, licentiesoorten); de JSON-caches hierboven worden één keer overgenomen en daarna verwijderd. *Instellingen → Cachebeheer*: vernieuwen, verwijderen, als JSON exporteren, alleen geheugen |
 | `eta_stats.json` | wat de tijdschatting heeft geleerd |
 | `window_python.json`, `window_flutter.json` | waar het venster de vorige keer stond (monitor, positie, grootte, gemaximaliseerd/volledig scherm) |
 | `first_seen.json` | wanneer een game voor het eerst verscheen (terugbetalingsbescherming) |
@@ -51,3 +52,13 @@ Alle JSON-bestanden worden leesbaar opgeslagen, één item per regel, gesorteerd
 ## Alles verwijderen
 
 Verwijder het programma en daarna `Documenten/Steam Idle Automation`. Verwijder op Windows het item `SteamIdleAutomation/FreePackagesCookies` in Referentiebeheer.
+
+## In steam_cache.db kijken (3.7.4)
+
+`steam_cache.db` is een gewoon SQLite-bestand dat elke SQLite-viewer kan openen. De gratis [DB Browser for SQLite](https://sqlitebrowser.org) werkt goed:
+
+1. Installeer DB Browser for SQLite en kies *Bestand → Database alleen-lezen openen…*, daarna `steam_cache.db` in je cachemap (*Instellingen → Cachemap → Openen*). Alleen-lezen is veilig terwijl de app draait.
+2. Tabblad *Data bekijken*, tabel `docs`: `doc` is de cache (bijvoorbeeld `steam_catalog`), `key` het item (vaak een AppID), `value` het item als JSON. Typ in de filterregel boven een kolom om te zoeken, bijvoorbeeld `steam_catalog` onder `doc` en `620` onder `key`.
+3. Tabel `doc_info` toont wanneer elke cache voor het laatst wijzigde, tabel `meta` de formaatversie en het tijdstip van de laatste vernieuwing van elke cache.
+4. Tabblad *SQL uitvoeren* beantwoordt vragen, bijvoorbeeld `SELECT key, value FROM docs WHERE doc='prices_cache' LIMIT 50;`.
+5. Liever één gewoon bestand? *Instellingen → Cachebeheer → Als JSON exporteren* schrijft de gekozen cache naar `<cachemap>\export\<cache>.json`. Bewerk de database niet terwijl de app draait.

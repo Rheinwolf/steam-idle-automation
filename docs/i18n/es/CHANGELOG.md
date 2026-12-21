@@ -9,6 +9,14 @@ Steam Idle Automation consta de dos programas independientes, cada uno con su pr
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.7.4] – 2026-12-21
+
+### Añadido – Todas las cachés en un solo archivo SQLite, gestionadas en los ajustes
+- **Un solo archivo:** cada caché (catálogo de Steam, comprobación del perfil de Steam, búsqueda de Free Packages, detalles de la tienda, precios, etiquetas, tipos de licencia) está ahora en `steam_cache.db` (SQLite) en la carpeta de caché, con el mismo formato para ambos programas. Al guardar solo se escriben las filas cambiadas en lugar de reescribir un archivo JSON de 30 MB. Las cachés JSON antiguas se adoptan una vez y luego se borran.
+- **Gestión de cachés en los ajustes:** una lista con entradas, tamaño y último cambio de cada caché; actualizar, borrar o exportar como JSON una a una o todas a la vez, además de *Borrar catálogo*. Almacenamiento: *Archivo* o *Solo memoria* (nada en el disco, todo se reconstruye tras cada inicio).
+- **Intervalo de actualización por caché:** automático (como antes), nunca (solo a mano) o cada N minutos, horas o días cuando la caché está completa, con un mínimo de 60 minutos (catálogo, comprobación del perfil, Free Packages) o 15 minutos para no saturar nunca Steam.
+- **Filtros del catálogo al instante, opción de precios:** un escaneo de Free Packages muestra al instante las entradas del catálogo que encajan (por ejemplo demos) y la búsqueda en la tienda añade el resto. Nueva opción, desactivada por defecto: guardar el precio actual y el mínimo histórico de cada app de pago del catálogo. La wiki explica cómo explorar `steam_cache.db` con DB Browser for SQLite.
+
 ## [3.7.3] – 2026-12-21
 
 ### Cambiado – Cada despliegue indica su versión

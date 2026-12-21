@@ -96,6 +96,13 @@
 | `ai_port` | 8766 | 端口（仅 127.0.0.1） |
 | `ai_key` | – | 接口密钥 |
 
+## 缓存
+| 键 | 默认值 | 含义 |
+|---|---|---|
+| `cache_storage` | `file` | `file` = `steam_cache.db`，`memory` = 仅内存，每次启动重新构建 (3.7.4) |
+| `cache_refresh` | `{}` | 每个缓存的刷新规则：`auto`、`never` 或完成后每 N `minutes`/`hours`/`days`；下限 60 分钟（目录、个人资料检查、Free Packages）或 15 分钟 (3.7.4) |
+| `catalog_prices` | `false` | 保存目录中每个付费应用的当前价格和史低价格，每天最多一次 (3.7.4) |
+
 ## 日志
 | 键 | 默认值 | 含义 |
 |---|---|---|

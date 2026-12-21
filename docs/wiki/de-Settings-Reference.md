@@ -96,6 +96,13 @@ Auf einem breiten Bildschirm zeigt die Einstellungsseite ihre Gruppen in bis zu 
 | `ai_port` | 8766 | Port (nur 127.0.0.1) |
 | `ai_key` | – | Schlüssel der Schnittstelle |
 
+## Caches
+| Schlüssel | Standard | Bedeutung |
+|---|---|---|
+| `cache_storage` | `file` | `file` = `steam_cache.db`, `memory` = nur Arbeitsspeicher, nach jedem Start neu aufgebaut (3.7.4) |
+| `cache_refresh` | `{}` | Aktualisierungs-Regel pro Cache: `auto`, `never` oder alle N `minutes`/`hours`/`days`, sobald fertig; Untergrenze 60 Min. (Katalog, Profil-Prüfung, Free Packages) bzw. 15 Min. (3.7.4) |
+| `catalog_prices` | `false` | aktuellen und historisch tiefsten Preis jeder kostenpflichtigen App im Katalog speichern, höchstens einmal am Tag (3.7.4) |
+
 ## Protokoll
 | Schlüssel | Standard | Bedeutung |
 |---|---|---|

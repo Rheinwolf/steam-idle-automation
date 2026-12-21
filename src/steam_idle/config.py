@@ -29,7 +29,8 @@ DATA_FILES = ("config.json", "done.json", "achievements_done.json", "claimed_fre
 # v3.6.2: caches move along to a new data folder too (never overwritten there) – rebuilding the
 # whole Steam catalog takes days, so a folder change must not throw it away.
 CACHE_FILES = ("free_cache.json", "profile_features_cache.json", "steam_catalog.json",
-               "appdetails_cache.json", "store_tags_cache.json", "license_kinds_cache.json", "prices_cache.json")
+               "appdetails_cache.json", "store_tags_cache.json", "license_kinds_cache.json", "prices_cache.json",
+               "steam_cache.db")   # v3.7.4: all caches in one SQLite file (the .json names: left-overs)
 
 
 def is_frozen() -> bool:
@@ -294,6 +295,11 @@ def move_cache_files(target: Path, sources: Iterable[Path]) -> list[str]:
     the cache is simply loaded again from Steam).
     """
     moved: list[str] = []
+    try:   # v3.7.4: the database must be closed before it can move
+        from . import cache_store
+        cache_store.close_all()
+    except Exception:  # noqa: BLE001
+        pass
     checked_target = check_cache_dir(str(target))      # only folders inside the known roots
     if checked_target is None:
         return moved
@@ -313,7 +319,10 @@ def move_cache_files(target: Path, sources: Iterable[Path]) -> list[str]:
         except OSError:
             continue
         for name in CACHE_FILES:
-            for src_file in [src / name] + sorted(src.glob(glob_escape(name) + ".*")):
+            sides = sorted(src.glob(glob_escape(name) + ".*")) + sorted(src.glob(glob_escape(name) + "-*"))
+            if name.endswith(".db") and (target / name).exists():
+                continue   # never mix the write-ahead log of one database with another one
+            for src_file in [src / name] + sides:
                 dst_file = target / src_file.name
                 if not src_file.is_file() or src_file.is_symlink() or dst_file.exists():
                     continue
@@ -431,6 +440,9 @@ class Settings:
     ach_count_steam: bool = True             # v3.5.2: show the count as the Steam profile does it
     catalog_cache: bool = False              # v3.6.2: cache answers for EVERY app on Steam, not only the library
     cache_dir: str = ""                      # v3.6.2: own folder for all caches ("" = <data folder>\\cache)
+    cache_storage: str = "file"              # v3.7.4: "file" = steam_cache.db · "memory" = RAM only, gone at exit
+    cache_refresh: dict = field(default_factory=dict)  # v3.7.4: {cache: {"unit": never|minutes|hours|days, "every": N}}
+    catalog_prices: bool = False             # v3.7.4: keep prices (current + lowest ever) for the whole catalog
     playtime_order: str = PT_ORDER_LEAST_LEFT     # queue & overview ordering for Playtime mode
     language: str = ""  # "" = automatic
     test_appid: int = 480
@@ -696,6 +708,10 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     settings.ach_count_steam = bool(settings.ach_count_steam)
     settings.catalog_cache = bool(settings.catalog_cache)
     settings.cache_dir = str(settings.cache_dir or "").strip()
+    from . import cache_manager
+    settings.cache_storage = cache_manager.normalize_storage(settings.cache_storage)
+    settings.cache_refresh = cache_manager.normalize_rules(settings.cache_refresh)
+    settings.catalog_prices = bool(settings.catalog_prices)
     settings.achievements_order = normalize_achievements_order(settings.achievements_order)
     settings.playtime_order = normalize_playtime_order(settings.playtime_order)
     settings.free_batch_size = max(0, min(int(settings.free_batch_size), 50))

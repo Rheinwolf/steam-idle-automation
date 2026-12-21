@@ -1,8 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'readable_json.dart';
-import 'safe_store.dart';
+import 'cache_store.dart';
 import 'store_userdata.dart';
 
 /// v3.6.2: the whole Steam catalog, cached ahead of time. Same file, same format and same
@@ -185,10 +184,8 @@ class SteamCatalog {
     final c = SteamCatalog(path);
     if (path == null) return c;
     try {
-      final f = File(path);
-      if (!f.existsSync()) return c;
-      final raw = jsonDecode(f.readAsStringSync());
-      if (raw is! Map) return c;
+      final raw = CacheStore.load(path); // v3.7.4: steam_cache.db
+      if (raw == null) return c;
       c.syncedAt = raw['synced_at'] is num
           ? (raw['synced_at'] as num).toDouble()
           : 0;
@@ -262,12 +259,12 @@ class SteamCatalog {
         e.key: (e.value.achievements ?? 0) > 0 ? e.value.achievements! : 1,
   };
 
-  bool isDue({int? now}) {
+  /// v3.7.4: [refreshAfter] comes from the cache rule in the settings (null = "never":
+  /// a finished catalog is only updated by hand, an unfinished one is still completed).
+  bool isDue({int? now, double? refreshAfter = kCatalogRefreshAfterSec * 1.0}) {
     final stamp = now ?? _nowSec();
-    return !complete ||
-        needsCounts().isNotEmpty ||
-        needsDetails(now: stamp).isNotEmpty ||
-        stamp - syncedAt > kCatalogRefreshAfterSec;
+    if (!complete || needsCounts().isNotEmpty || needsDetails(now: stamp).isNotEmpty) return true;
+    return refreshAfter != null && stamp - syncedAt > refreshAfter;
   }
 
   /// Store one GetItems answer. Returns the demo AppIDs it names.
@@ -361,18 +358,14 @@ class SteamCatalog {
     final p = path;
     if ((!_dirty && !force) || p == null) return;
     try {
-      Directory(File(p).parent.path).createSync(recursive: true);
       final keys = apps.keys.toList()..sort();
-      SafeStore.atomicWriteTextSync(
-        p,
-        readableJson({
-          'version': kCatalogVersion,
-          'synced_at': (syncedAt * 10).round() / 10,
-          'complete': complete,
-          'resume_appid': resumeAppid,
-          'apps': {for (final k in keys) '$k': apps[k]!.toJson()},
-        }),
-      );
+      CacheStore.save(p, { // v3.7.4: only the changed rows of steam_cache.db
+        'version': kCatalogVersion,
+        'synced_at': (syncedAt * 10).round() / 10,
+        'complete': complete,
+        'resume_appid': resumeAppid,
+        'apps': {for (final k in keys) '$k': apps[k]!.toJson()},
+      });
       _dirty = false;
     } catch (_) {
       // cache only: written again with the next batch

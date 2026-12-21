@@ -13,6 +13,7 @@
 | `claimed_free.json` | 받은/건너뛴 무료 패키지, 활성화 카운터 |
 | `free_cache.json`, `appdetails_cache.json`, `license_kinds_cache.json`, `store_tags_cache.json`, `prices_cache.json` | Steam 상점 데이터 캐시; `free_cache.json`과 `appdetails_cache.json`은 한 줄에 한 항목씩 읽기 쉽게 저장 (3.3.8) |
 | `steam_catalog.json` (3.6.2) | 모든 캐시, 전용 폴더에 저장(기본값 `<데이터 폴더>\cache`, 설정에서 변경 가능). 3.6.2 신규: `steam_catalog.json` = Steam의 모든 앱과 도전 과제 수 |
+| `steam_cache.db` (3.7.4) | 캐시 폴더의 SQLite 파일 하나에 모든 캐시(카탈로그, 프로필 확인, Free Packages 검색, 상점 세부 정보, 가격, 태그, 라이선스 종류); 위의 JSON 캐시는 한 번 가져온 뒤 삭제됩니다. *설정 → 캐시 관리*: 새로 고침, 삭제, JSON 내보내기, 메모리만 |
 | `eta_stats.json` | 시간 예측이 학습한 내용 |
 | `window_python.json`, `window_flutter.json` | 창이 지난번에 있던 곳(모니터, 위치, 크기, 최대화/전체 화면) |
 | `first_seen.json` | 게임이 처음 나타난 시점(환불 보호) |
@@ -51,3 +52,13 @@
 ## 모두 삭제
 
 프로그램을 제거한 다음 `문서/Steam Idle Automation`을 삭제하세요. Windows에서는 자격 증명 관리자의 `SteamIdleAutomation/FreePackagesCookies` 항목도 지우세요.
+
+## steam_cache.db 들여다보기 (3.7.4)
+
+`steam_cache.db`는 평범한 SQLite 파일이라 어떤 SQLite 뷰어로도 열 수 있습니다. 무료 [DB Browser for SQLite](https://sqlitebrowser.org)가 잘 맞습니다:
+
+1. DB Browser for SQLite를 설치하고 *파일 → 읽기 전용으로 데이터베이스 열기…*를 선택한 뒤 캐시 폴더의 `steam_cache.db`를 고릅니다(*설정 → 캐시 폴더 → 열기*). 읽기 전용은 앱이 실행 중이어도 안전합니다.
+2. *데이터 보기* 탭의 `docs` 테이블: `doc`은 캐시(예: `steam_catalog`), `key`는 항목(대개 AppID), `value`는 JSON 형식의 항목입니다. 열 위의 필터 줄에 입력해 검색합니다. 예: `doc` 아래에 `steam_catalog`, `key` 아래에 `620`.
+3. `doc_info` 테이블은 각 캐시가 마지막으로 바뀐 시각을, `meta` 테이블은 형식 버전과 각 캐시의 마지막 새로 고침 시각을 보여 줍니다.
+4. *SQL 실행* 탭으로 질문할 수 있습니다. 예: `SELECT key, value FROM docs WHERE doc='prices_cache' LIMIT 50;`
+5. 평범한 파일이 좋다면 *설정 → 캐시 관리 → JSON으로 내보내기*가 선택한 캐시를 `<캐시 폴더>\export\<캐시>.json`에 씁니다. 앱이 실행 중일 때는 데이터베이스를 편집하지 마세요.

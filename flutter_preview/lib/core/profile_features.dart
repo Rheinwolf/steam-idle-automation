@@ -1,8 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'readable_json.dart';
-import 'safe_store.dart';
+import 'cache_store.dart';
 
 /// Which games count towards the achievement numbers on the Steam profile (v3.5.2).
 /// Same logic, same cache file as `profile_features.py` in the Python app.
@@ -64,16 +63,17 @@ class ProfileFeaturesCache {
   String? path;
   final Map<int, _PfEntry> _items = {};
   bool _dirty = false;
+  /// v3.7.4: the user's refresh rule (seconds); null = each answer's own age limit.
+  double? maxAge;
 
   static ProfileFeaturesCache load(String? path) {
     final c = ProfileFeaturesCache(path);
     if (path == null) return c;
     try {
-      final f = File(path);
-      if (f.existsSync()) {
-        final raw = jsonDecode(f.readAsStringSync());
-        final apps = raw is Map && raw['apps'] is Map ? raw['apps'] as Map : const {};
-        final version = raw is Map && raw['version'] is num ? (raw['version'] as num).toInt() : 1;
+      final raw = CacheStore.load(path); // v3.7.4: steam_cache.db
+      if (raw != null) {
+        final apps = raw['apps'] is Map ? raw['apps'] as Map : const {};
+        final version = raw['version'] is num ? (raw['version'] as num).toInt() : 1;
         apps.forEach((k, v) {
           final id = int.tryParse('$k');
           if (id == null || v is! Map) return;
@@ -96,7 +96,17 @@ class ProfileFeaturesCache {
   bool isFresh(int appid, {int? now}) {
     final e = _items[appid];
     if (e == null) return false;
-    return (now ?? _nowSec()) - e.checkedAt <= (kPfTtlSeconds[e.status] ?? 0);
+    final ttl = maxAge ?? (kPfTtlSeconds[e.status] ?? 0).toDouble();
+    return (now ?? _nowSec()) - e.checkedAt <= ttl;
+  }
+
+  /// v3.7.4 "Refresh": every answer is asked again, but stays known until the new one arrives.
+  int expireAll() {
+    for (final k in _items.keys.toList()) {
+      _items[k] = _PfEntry(_items[k]!.status, 0);
+    }
+    _dirty = _items.isNotEmpty;
+    return _items.length;
   }
 
   void put(int appid, String status, {int? now}) {
@@ -117,12 +127,12 @@ class ProfileFeaturesCache {
     if (!_dirty || p == null) return;
     try {
       final keys = _items.keys.toList()..sort();
-      SafeStore.atomicWriteTextSync(p, readableJson({
+      CacheStore.save(p, {
         'version': kPfCacheVersion,
         'apps': {
           for (final k in keys) '$k': {'status': _items[k]!.status, 'checked_at': _items[k]!.checkedAt}
         }
-      }));
+      });
       _dirty = false;
     } catch (_) {
       // cache only
@@ -290,6 +300,9 @@ Future<PfScanProgress> pfScan(
 /// (`.bak`, `.corrupt`, `.lock`, `.tmp`). Returns how many files were removed.
 int pfDeleteCache(String path) {
   var removed = 0;
+  try {
+    if (CacheStore.delete(path)) removed++; // v3.7.4: the cache lives in steam_cache.db
+  } catch (_) {}
   final file = File(path);
   final targets = <File>[file];
   try {

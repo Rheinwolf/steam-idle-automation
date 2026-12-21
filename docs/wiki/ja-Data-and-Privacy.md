@@ -13,6 +13,7 @@
 | `claimed_free.json` | 受け取った/飛ばした無料パッケージ、アクティベーションカウンター |
 | `free_cache.json`、`appdetails_cache.json`、`license_kinds_cache.json`、`store_tags_cache.json`、`prices_cache.json` | Steam ストアデータのキャッシュ。`free_cache.json` と `appdetails_cache.json` は 1 行に 1 件の読みやすい形式で保存(3.3.8) |
 | `steam_catalog.json` (3.6.2) | すべてのキャッシュ（専用フォルダー、既定 `<データフォルダー>\cache`、設定で変更可）。3.6.2 で追加: `steam_catalog.json` = Steam の全アプリとその実績数 |
+| `steam_cache.db` (3.7.4) | キャッシュフォルダー内の 1 つの SQLite ファイルにすべてのキャッシュ（カタログ、プロフィール確認、Free Packages 検索、ストア詳細、価格、タグ、ライセンス種別）。上の JSON キャッシュは一度だけ取り込まれ、その後削除されます。*設定 → キャッシュ管理*: 更新、削除、JSON 書き出し、メモリのみ |
 | `eta_stats.json` | 時間推定が学習した内容 |
 | `window_python.json`, `window_flutter.json` | 前回のウィンドウの場所（モニター、位置、サイズ、最大化/全画面） |
 | `first_seen.json` | ゲームが初めて現れた日時（返金保護） |
@@ -51,3 +52,13 @@
 ## すべて削除する
 
 プログラムをアンインストールし、`ドキュメント/Steam Idle Automation` を削除します。Windows では資格情報マネージャーの項目 `SteamIdleAutomation/FreePackagesCookies` も削除してください。
+
+## steam_cache.db の中を見る (3.7.4)
+
+`steam_cache.db` は普通の SQLite ファイルなので、どの SQLite ビューアーでも開けます。無料の [DB Browser for SQLite](https://sqlitebrowser.org) がおすすめです:
+
+1. DB Browser for SQLite をインストールし、*ファイル → 読み取り専用でデータベースを開く…* を選び、キャッシュフォルダーの `steam_cache.db` を開きます（*設定 → キャッシュフォルダー → 開く*）。読み取り専用ならアプリ実行中でも安全です。
+2. *データ閲覧* タブの `docs` テーブル: `doc` はキャッシュ名（例: `steam_catalog`）、`key` は項目（多くは AppID）、`value` は JSON の中身です。列の上のフィルター行に入力して検索します（例: `doc` に `steam_catalog`、`key` に `620`）。
+3. `doc_info` テーブルは各キャッシュの最終更新時刻、`meta` テーブルは形式のバージョンと各キャッシュの最終更新時刻を示します。
+4. *SQL 実行* タブで質問できます。例: `SELECT key, value FROM docs WHERE doc='prices_cache' LIMIT 50;`
+5. 普通のファイルがよければ、*設定 → キャッシュ管理 → JSON で書き出し* が選んだキャッシュを `<キャッシュフォルダー>\export\<キャッシュ>.json` に書き出します。アプリ実行中はデータベースを編集しないでください。

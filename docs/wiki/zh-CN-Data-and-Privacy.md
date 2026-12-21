@@ -13,6 +13,7 @@
 | `claimed_free.json` | 已领取和已跳过的免费包、激活计数器 |
 | `free_cache.json`、`appdetails_cache.json`、`license_kinds_cache.json`、`store_tags_cache.json`、`prices_cache.json` | Steam 商店数据缓存;`free_cache.json` 和 `appdetails_cache.json` 以易读格式保存,每行一条(3.3.8) |
 | `steam_catalog.json` (3.6.2) | 所有缓存，放在独立文件夹（默认 `<数据文件夹>\cache`，可在设置中更改）；3.6.2 新增：`steam_catalog.json` = Steam 上每个应用及其成就数量 |
+| `steam_cache.db` (3.7.4) | 缓存文件夹中的一个 SQLite 文件包含所有缓存（目录、个人资料检查、Free Packages 搜索、商店详情、价格、标签、许可类型）；上面的 JSON 缓存会被接管一次，然后删除。*设置 → 缓存管理*：刷新、删除、导出为 JSON、仅内存 |
 | `eta_stats.json` | 时间估算学到的内容 |
 | `window_python.json`、`window_flutter.json` | 窗口上次的位置（显示器、位置、大小、最大化/全屏） |
 | `first_seen.json` | 游戏首次出现的时间（退款保护） |
@@ -51,3 +52,13 @@
 ## 删除一切
 
 卸载程序，然后删除 `文档/Steam Idle Automation`。在 Windows 上，删除凭据管理器中的条目 `SteamIdleAutomation/FreePackagesCookies`。
+
+## 查看 steam_cache.db 的内容 (3.7.4)
+
+`steam_cache.db` 是普通的 SQLite 文件，任何 SQLite 查看器都能打开。推荐免费的 [DB Browser for SQLite](https://sqlitebrowser.org)：
+
+1. 安装 DB Browser for SQLite，选择 *文件 → 以只读方式打开数据库…*，然后选中缓存文件夹里的 `steam_cache.db`（*设置 → 缓存文件夹 → 打开*）。只读方式在程序运行时也很安全。
+2. *浏览数据* 选项卡，表 `docs`：`doc` 是缓存（例如 `steam_catalog`），`key` 是条目（通常是 AppID），`value` 是 JSON 格式的条目。在列上方的筛选行中输入即可搜索，例如在 `doc` 下输入 `steam_catalog`，在 `key` 下输入 `620`。
+3. 表 `doc_info` 显示每个缓存最后修改的时间，表 `meta` 显示格式版本和每个缓存最后一次刷新的时间。
+4. *执行 SQL* 选项卡可以回答问题，例如 `SELECT key, value FROM docs WHERE doc='prices_cache' LIMIT 50;`。
+5. 更喜欢普通文件？*设置 → 缓存管理 → 导出为 JSON* 会把所选缓存写入 `<缓存文件夹>\export\<缓存>.json`。程序运行时请不要编辑数据库。

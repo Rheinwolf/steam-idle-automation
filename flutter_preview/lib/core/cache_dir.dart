@@ -1,5 +1,7 @@
 import 'dart:io';
 
+import 'cache_store.dart';
+
 /// v3.6.2: every cache lives in a folder of its own, apart from settings and progress.
 /// Same rules and file names as `config.py` (`CACHE_DIR`, `move_cache_files`) in the Python app.
 ///
@@ -15,6 +17,7 @@ class CacheDir {
     'store_tags_cache.json',
     'license_kinds_cache.json',
     'prices_cache.json',
+    'steam_cache.db', // v3.7.4: all caches in one SQLite file (the .json names: left-overs)
   ];
 
   /// Folders that move along as a whole (Flutter's cover pictures).
@@ -103,6 +106,7 @@ class CacheDir {
   /// [target] when [target] does not have it yet. Returns the names of the moved caches.
   static List<String> moveFiles(String target, List<String> sources) {
     final moved = <String>[];
+    CacheStore.closeAll(); // v3.7.4: the database must be closed before it can move
     try {
       Directory(target).createSync(recursive: true);
     } catch (_) {
@@ -123,7 +127,7 @@ class CacheDir {
         final name = _base(e.path);
         if (e is File) {
           final main = files.contains(name);
-          final side = files.any((f) => name.startsWith('$f.'));
+          final side = files.any((f) => name.startsWith('$f.') || name.startsWith('$f-'));
           if (!main && !side) continue;
           final dst = File('$target$_sep$name');
           if (dst.existsSync()) continue;

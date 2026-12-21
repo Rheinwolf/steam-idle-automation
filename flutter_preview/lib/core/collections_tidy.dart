@@ -12,7 +12,7 @@ import 'dart:io';
 import 'package:crypto/crypto.dart' as crypto;
 
 import 'storage.dart';
-import 'safe_store.dart';
+import 'cache_store.dart';
 import 'cache_dir.dart';
 
 typedef JsonGet = Future<Object?> Function(Uri url);
@@ -327,8 +327,8 @@ class CollectionsTidy {
       {JsonGet? get, Future<void> Function()? pause, double? now}) async {
     final t = now ?? DateTime.now().millisecondsSinceEpoch / 1000;
     final path = CacheDir.file(dataDir, tagsCache);
-    final raw = await _readJson(path);
-    final cache = raw is Map ? Map<String, dynamic>.from(raw) : <String, dynamic>{};
+    final raw = CacheStore.load(path); // v3.7.4: steam_cache.db
+    final cache = raw == null ? <String, dynamic>{} : Map<String, dynamic>.from(raw);
     final apps = cache['apps'] is Map ? cache['apps'] as Map : const {};
     final fresh = <int, List<num>>{};
     apps.forEach((k, v) {
@@ -361,7 +361,7 @@ class CollectionsTidy {
     cache['names'] = names;
     cache['lang'] = language;
     try {
-      await SafeStore.atomicWriteJson(path, cache, indent: null, keepBackup: false);
+      CacheStore.save(path, cache);
     } catch (_) {
       // Tag cache only (logged by SafeStore).
     }

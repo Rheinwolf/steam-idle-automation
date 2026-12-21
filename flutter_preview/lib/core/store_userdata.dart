@@ -1,7 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
-import 'readable_json.dart';
-import 'safe_store.dart';
+import 'cache_store.dart';
 
 /// What the logged-in Steam account owns, wishes for and ignores, plus a cheap
 /// pre-check per package. Same logic as `store_userdata.py` in the Python app.
@@ -206,10 +205,9 @@ class AppDetailsCache {
     final c = AppDetailsCache(path);
     if (path == null) return c;
     try {
-      final f = File(path);
-      if (f.existsSync()) {
-        final raw = jsonDecode(f.readAsStringSync());
-        final apps = raw is Map && raw['apps'] is Map ? raw['apps'] as Map : const {};
+      final raw = CacheStore.load(path); // v3.7.4: steam_cache.db
+      if (raw != null) {
+        final apps = raw['apps'] is Map ? raw['apps'] as Map : const {};
         apps.forEach((k, v) {
           final id = int.tryParse('$k');
           if (id != null && v is Map) c._items[id] = StoreAppInfo.fromJson(v);
@@ -258,9 +256,9 @@ class AppDetailsCache {
     final p = path;
     if (!_dirty || p == null) return;
     try {
-      SafeStore.atomicWriteTextSync(p, readableJson({
+      CacheStore.save(p, {
         'apps': {for (final e in _items.entries) '${e.key}': e.value.toJson()}
-      }));
+      });
       _dirty = false;
     } catch (_) {
       // Cache only: stays dirty and is written again next time (logged by SafeStore).

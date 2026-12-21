@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 import 'dart:math' as math;
 import 'dart:typed_data';
@@ -18,6 +19,7 @@ import 'package:steam_idle_preview/main.dart';
 import 'package:steam_idle_preview/models.dart';
 import 'package:steam_idle_preview/core/l10n.dart';
 import 'package:steam_idle_preview/core/cache_dir.dart';
+import 'package:steam_idle_preview/core/cache_store.dart';
 
 void main() {
   // The UI is tested in German (source language); see l10n_test.dart for English.
@@ -623,8 +625,8 @@ void main() {
         expect(byId[570]?.name, '"Dota 2"');
         expect(byId[999999]?.achievements, -1); // unchecked, ready for background enrichment
 
-        // Repaired HTML names were written back cleanly to free_cache.json
-        final updatedTxt = await cacheFile.readAsString();
+        // Repaired HTML names were written back cleanly (v3.7.4: into steam_cache.db)
+        final updatedTxt = jsonEncode(CacheStore.load(cacheFile.path));
         expect(updatedTxt, isNot(contains('&amp;')));
         expect(updatedTxt, isNot(contains('&quot;')));
       } finally {

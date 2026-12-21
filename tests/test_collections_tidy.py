@@ -12,6 +12,7 @@ from unittest import mock
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
+from steam_idle import cache_store  # noqa: E402
 from steam_idle import collections_tidy as ct  # noqa: E402
 from steam_idle.library import KIND_APP, KIND_FREE, Game  # noqa: E402
 
@@ -183,7 +184,7 @@ class TagTests(unittest.TestCase):
 
         with tempfile.TemporaryDirectory() as tmp:
             self.assertEqual(ct.main_tags([10], Path(tmp), "english", opener=broken, sleep=lambda s: None), {})
-            cache = json.loads((Path(tmp) / ct.TAGS_CACHE).read_text())
+            cache = cache_store.load(Path(tmp) / ct.TAGS_CACHE)
             self.assertEqual(cache["apps"], {})
 
 

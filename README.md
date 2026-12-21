@@ -246,6 +246,7 @@ The program speaks **MCP** (Model Context Protocol), the open standard that Clau
 | 3.7.1 | Steam-profile check covers the whole catalog again (counts first, 429 slows down) | ✅ |
 | 3.7.2 | Steam's own steamclient64.dll is the default everywhere (game DLL = debug option) | ✅ |
 | 3.7.3 | Every deployment names its version, no more gaps | ✅ |
+| 3.7.4 | All caches in one SQLite file (steam_cache.db), cache management in the settings | ✅ |
 
 ## For developers
 

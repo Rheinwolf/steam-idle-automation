@@ -3,6 +3,7 @@
 import base64
 import json
 import socket
+import time
 import sys
 import tempfile
 import unittest
@@ -207,10 +208,18 @@ class ServerOtpAndDiscoveryTests(unittest.TestCase):
 
     def test_discovery_answers_padded_request_with_id_only(self):
         req = rs.DISCOVER_MAGIC + b" " * (rs.DISCOVER_MIN_BYTES - len(rs.DISCOVER_MAGIC))
-        with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as s:
-            s.settimeout(3)
-            s.sendto(req, ("127.0.0.1", self.port))
-            data, _ = s.recvfrom(512)
+        data = b""
+        # The UDP listener can start a moment after the HTTP server: Windows then answers
+        # the early packet with a reset (WinError 10054). Ask again a few times.
+        for _ in range(10):
+            with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as s:
+                s.settimeout(1)
+                try:
+                    s.sendto(req, ("127.0.0.1", self.port))
+                    data, _ = s.recvfrom(512)
+                    break
+                except (ConnectionResetError, socket.timeout):
+                    time.sleep(0.2)
         answer = json.loads(data)
         self.assertEqual(answer, {"sia": 1, "port": self.port, "id": remote_tls.pc_id(self.secret), "tls": False})
         self.assertLessEqual(len(data), len(req))

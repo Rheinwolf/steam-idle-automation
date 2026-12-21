@@ -4,9 +4,12 @@ import 'dart:ffi';
 import 'dart:io';
 import 'dart:math' as math;
 
-import 'package:steam_idle_preview/core/ach_schema.dart';
-import 'package:steam_idle_preview/core/achievement_view.dart';
-import 'package:steam_idle_preview/core/steam_ffi.dart';
+// v3.7.4: relative imports on purpose, so flutter_preview/worker can build this file
+// without the app's packages (sqlite3 build hooks block `dart compile exe`).
+// ignore_for_file: avoid_relative_lib_imports
+import '../lib/core/ach_schema.dart';
+import '../lib/core/achievement_view.dart';
+import '../lib/core/steam_ffi.dart';
 
 /// Standalone pure-Dart FFI Steamworks worker (`dart compile exe bin/steam_worker.dart -o steam_worker.exe`).
 ///

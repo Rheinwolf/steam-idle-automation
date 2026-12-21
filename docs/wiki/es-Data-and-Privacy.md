@@ -13,6 +13,7 @@ Por defecto en **`Documentos/Steam Idle Automation`** – compartido por ambos p
 | `claimed_free.json` | paquetes gratis reclamados y omitidos, contador de activaciones |
 | `free_cache.json`, `appdetails_cache.json`, `license_kinds_cache.json`, `store_tags_cache.json`, `prices_cache.json` | cachés de datos de la tienda de Steam; `free_cache.json` y `appdetails_cache.json` se guardan legibles, una entrada por línea (3.3.8) |
 | `steam_catalog.json` (3.6.2) | todas las cachés, en su propia carpeta (por defecto `<carpeta de datos>\cache`, se puede cambiar en los ajustes); nuevo en 3.6.2: `steam_catalog.json` = cada aplicación de Steam con su número de logros |
+| `steam_cache.db` (3.7.4) | todas las cachés en un archivo SQLite en la carpeta de caché (catálogo, comprobación del perfil, búsqueda de Free Packages, detalles de la tienda, precios, etiquetas, tipos de licencia); las cachés JSON de arriba se adoptan una vez y luego se borran. *Ajustes → Gestión de cachés*: actualizar, borrar, exportar como JSON, solo memoria |
 | `eta_stats.json` | lo que ha aprendido la estimación de tiempo |
 | `window_python.json`, `window_flutter.json` | dónde estaba la ventana la última vez (monitor, posición, tamaño, maximizada/pantalla completa) |
 | `first_seen.json` | cuándo apareció un juego por primera vez (protección de reembolso) |
@@ -51,3 +52,13 @@ Todos los archivos JSON se guardan legibles, una entrada por línea, ordenadas d
 ## Borrarlo todo
 
 Desinstala el programa y borra `Documentos/Steam Idle Automation`. En Windows, elimina la entrada `SteamIdleAutomation/FreePackagesCookies` del Administrador de credenciales.
+
+## Mirar dentro de steam_cache.db (3.7.4)
+
+`steam_cache.db` es un archivo SQLite normal que cualquier visor de SQLite puede abrir. El gratuito [DB Browser for SQLite](https://sqlitebrowser.org) funciona bien:
+
+1. Instala DB Browser for SQLite y elige *Archivo → Abrir base de datos de solo lectura…*, luego `steam_cache.db` en tu carpeta de caché (*Ajustes → Carpeta de caché → Abrir*). Solo lectura es seguro mientras la app funciona.
+2. Pestaña *Hoja de datos*, tabla `docs`: `doc` es la caché (por ejemplo `steam_catalog`), `key` la entrada (a menudo un AppID), `value` la entrada en JSON. Escribe en la fila de filtro sobre una columna para buscar, por ejemplo `steam_catalog` bajo `doc` y `620` bajo `key`.
+3. La tabla `doc_info` muestra cuándo cambió por última vez cada caché, la tabla `meta` la versión del formato y la hora de la última actualización de cada caché.
+4. La pestaña *Ejecutar SQL* responde preguntas, por ejemplo `SELECT key, value FROM docs WHERE doc='prices_cache' LIMIT 50;`.
+5. ¿Prefieres un archivo sencillo? *Ajustes → Gestión de cachés → Exportar como JSON* escribe la caché elegida en `<carpeta de caché>\export\<caché>.json`. No edites la base de datos mientras la app funciona.

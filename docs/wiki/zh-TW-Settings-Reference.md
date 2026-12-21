@@ -96,6 +96,13 @@
 | `ai_port` | 8766 | 連接埠（僅 127.0.0.1） |
 | `ai_key` | – | 介面金鑰 |
 
+## 快取
+| 鍵 | 預設值 | 含義 |
+|---|---|---|
+| `cache_storage` | `file` | `file` = `steam_cache.db`，`memory` = 僅記憶體，每次啟動重新建立 (3.7.4) |
+| `cache_refresh` | `{}` | 每個快取的更新規則：`auto`、`never` 或完成後每 N `minutes`/`hours`/`days`；下限 60 分鐘（目錄、個人檔案檢查、Free Packages）或 15 分鐘 (3.7.4) |
+| `catalog_prices` | `false` | 儲存目錄中每個付費應用程式的目前價格與歷史最低價，每天最多一次 (3.7.4) |
+
 ## 日誌
 | 鍵 | 預設值 | 含義 |
 |---|---|---|

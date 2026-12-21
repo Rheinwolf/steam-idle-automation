@@ -39,7 +39,7 @@ from glob import escape as glob_escape
 from pathlib import Path
 from typing import Any, Callable, Iterable, Mapping, Optional
 
-from . import safe_store
+from . import cache_store, safe_store
 from .debug_log import dlog_debug
 
 FULL = "full"          # counts on the profile
@@ -73,9 +73,10 @@ class ProfileFeaturesCache:
         self.path = path
         self._items: dict[int, Entry] = {}
         self._dirty = False
+        self.max_age: Optional[float] = None   # v3.7.4: rule from the settings (None = the TTLs below)
         if path is not None:
             try:
-                raw = safe_store.read_json(path, {}, expect=dict, recover=False) or {}
+                raw = cache_store.load(path, {}) or {}
                 old = int(raw.get("version") or 1) < CACHE_VERSION
                 for key, val in (raw.get("apps") or {}).items():
                     status = str(val.get("status") or "")
@@ -97,7 +98,17 @@ class ProfileFeaturesCache:
         if entry is None:
             return False
         stamp = time.time() if now is None else now
-        return stamp - entry.checked_at <= TTL_SECONDS.get(entry.status, 0)
+        ttl = TTL_SECONDS.get(entry.status, 0)
+        if self.max_age is not None:
+            ttl = self.max_age
+        return stamp - entry.checked_at <= ttl
+
+    def expire_all(self) -> int:
+        """v3.7.4 "Refresh": every answer is asked again, but stays known until the new one arrives."""
+        for entry in self._items.values():
+            entry.checked_at = 0.0
+        self._dirty = bool(self._items)
+        return len(self._items)
 
     def put(self, appid: int, status: str, now: Optional[float] = None) -> None:
         self._items[appid] = Entry(status, time.time() if now is None else now)
@@ -118,7 +129,7 @@ class ProfileFeaturesCache:
                          for k, v in sorted(self._items.items())}}
         try:
             self.path.parent.mkdir(parents=True, exist_ok=True)
-            safe_store.atomic_write_json(self.path, data, keep_backup=False)
+            cache_store.save(self.path, data)
             self._dirty = False
         except OSError:
             pass  # cache only: written again with the next batch
@@ -302,6 +313,11 @@ def delete_cache(path: Path) -> int:
             except OSError:
                 pass
     safe_store.forget(path)
+    try:
+        if cache_store.delete(path):   # v3.7.4: the rows in steam_cache.db
+            removed += 1
+    except Exception:  # noqa: BLE001 - deleting a cache never breaks the app
+        pass
     return removed
 
 

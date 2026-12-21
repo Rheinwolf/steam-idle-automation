@@ -234,6 +234,7 @@ Program mówi **MCP** (Model Context Protocol) – otwartym standardem, który r
 | 3.7.1 | Sprawdzanie profilu Steam znów obejmuje cały katalog (najpierw liczby, 429 zwalnia) | ✅ |
 | 3.7.2 | Własna steamclient64.dll Steam jest wszędzie domyślna (DLL z gry = opcja debugowania) | ✅ |
 | 3.7.3 | Każde wdrożenie podaje swoją wersję, koniec z lukami | ✅ |
+| 3.7.4 | Wszystkie pamięci podręczne w jednym pliku SQLite (steam_cache.db), zarządzanie w ustawieniach | ✅ |
 
 ## Społeczność
 
