@@ -2,15 +2,20 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'collection_rules.dart';
+import 'mcp_core.dart' show cleanBlockedTools, kAiLimits;
 import 'collections_tidy.dart';
 import 'credential_store.dart';
 import 'debug_log.dart';
+import 'free_filter.dart';
 import 'price_target.dart';
 import 'safe_store.dart';
 import 'master_key.dart';
+import 'other_device.dart';
 import 'schedule.dart';
 import 'secret_box.dart';
 import 'stats_editor.dart';
+import 'unlock_pacing.dart';
 import 'cache_dir.dart';
 import 'cache_manager.dart';
 import 'cache_store.dart';
@@ -46,6 +51,16 @@ class AppConfig {
     this.remoteCertEvery = 30,
     this.remoteCertUnit = 'days',
     this.remotePairSecret = '',
+    // AI assistants (MCP)
+    this.aiEnabled = false,
+    this.aiControl = false,
+    this.aiPort = 8766,
+    this.aiKey = '',
+    this.aiBlockedTools = const [],
+    this.aiMaxPage = 200,
+    this.aiLockTries = 10,
+    this.aiLockSeconds = 60,
+    this.aiPluginLink = false,
     // Library & Filters
     this.includeGames = true,
     this.includeFree = true,
@@ -71,6 +86,7 @@ class AppConfig {
     this.achCountLibrary = true,
     this.achCountSteam = true,
     this.editorOptions = kStatsEditorDefaults,
+    this.paceOptions = kPaceDefaults,
     this.catalogCache = false,
     this.cacheDir = '',
     this.cacheStorage = 'file',
@@ -109,6 +125,7 @@ class AppConfig {
     this.scheduleModes = const {},
     this.scheduleLog = true,
     this.scheduleApplyParallel = true,
+    this.otherDevice = const OdOptions(),
     this.steamLibrary = 'steamclient',
     this.savegameDir = '',
     this.savegameKeep = 10,
@@ -116,8 +133,12 @@ class AppConfig {
     this.saveEditor = const {},
     this.saveTab = const {},
     this.cheats = const {},
+    this.storeSearch = const {},
+    this.freeFilter = const {},
     this.collectionsRules = const ['tag', 'playtime'],
     this.collectionsPrefix = 'SIA · ',
+    this.collectionsAutoRules = const [],
+    this.collectionsMinSize = 2,
     this.wishlistCheckHours = 0,
     this.wishlistMinDiscount = 50,
     this.wishlistMaxPrice = 0.0,
@@ -219,6 +240,18 @@ class AppConfig {
   final String remoteCertUnit;
   final String remotePairSecret;
 
+  /// AI assistants (`ai_enabled`, `ai_control`, `ai_port`, `ai_key`, `ai_blocked_tools`, `ai_max_page`,
+  /// `ai_lock_tries`, `ai_lock_seconds`, `ai_plugin_link`), shared with the Python app (v3.9.9).
+  final bool aiEnabled;
+  final bool aiControl;
+  final int aiPort;
+  final String aiKey;
+  final List<String> aiBlockedTools;
+  final int aiMaxPage;
+  final int aiLockTries;
+  final int aiLockSeconds;
+  final bool aiPluginLink;
+
   final bool includeGames;
   final bool includeFree;
   final bool includeApps;
@@ -251,6 +284,9 @@ class AppConfig {
   /// v3.8.0 stats & achievement editor (B): every option under its config.json name
   /// (stats_* / achv_*), normalized; defaults = recommended values.
   final Map<String, Object> editorOptions;
+
+  /// v3.9.7: unlock pace (`ach_pace_*` keys, see unlock_pacing.dart).
+  final Map<String, Object> paceOptions;
 
   /// v3.5.2: show the count as the Steam profile does it ("learning about this game" left out).
   final bool achCountSteam;
@@ -330,6 +366,9 @@ class AppConfig {
   final bool scheduleLog;
   final bool scheduleApplyParallel;
 
+  /// v3.9.5: pause while playing on another device (see other_device.dart; same keys as Python).
+  final OdOptions otherDevice;
+
   /// #17: `steamclient` (default) = Steam's own steamclient64.dll; `game` = debug option: a game's
   /// steam_api64.dll, else Steam's own. The old default `auto` is read as `steamclient`.
   final String steamLibrary;
@@ -346,11 +385,18 @@ class AppConfig {
   /// v3.8.4: the `save_editor_*` keys as stored (read through `SedOptions.fromConfig`).
   final Map<String, dynamic> saveEditor;
   final Map<String, dynamic> saveTab; // v3.9.0: savegame tab options (savetab_*)
-  final Map<String, dynamic> cheats; // v4.0.1: plain-text values and cheats (cheats_*)
+  final Map<String, dynamic> cheats; // v4.0.0: plain-text values and cheats (cheats_*)
+
+  /// v3.9.2: the `store_search_*` keys as stored (read through `SsOptions.fromConfig`).
+  final Map<String, dynamic> storeSearch;
+  /// v3.9.4: fine filter, playtests and pause of Free Packages (see free_filter.dart).
+  final Map<String, dynamic> freeFilter;
 
   /// D: rules and name prefix for the optional app-made Steam collections.
   final List<String> collectionsRules;
   final String collectionsPrefix;
+  final List<CollRule> collectionsAutoRules; // v3.9.6: own rules (core/collection_rules.dart)
+  final int collectionsMinSize; // v3.9.6: built-in rules leave out smaller collections
   final int wishlistMinDiscount;
   final double wishlistMaxPrice;
   final String wishlistCountry;
@@ -677,6 +723,15 @@ class ConfigStore {
             remoteCertEvery: _toInt(raw['remote_cert_every'], 30).clamp(1, 999),
             remoteCertUnit: raw['remote_cert_unit'] == 'weeks' ? 'weeks' : 'days',
             remotePairSecret: (raw['remote_pair_secret'] ?? '').toString().trim(),
+            aiEnabled: raw['ai_enabled'] == true,
+            aiControl: raw['ai_control'] == true,
+            aiPort: _toInt(raw['ai_port'], 8766).clamp(1024, 65535),
+            aiKey: (raw['ai_key'] ?? '').toString().trim(),
+            aiBlockedTools: cleanBlockedTools(raw['ai_blocked_tools']),
+            aiMaxPage: _aiLimit(raw, 'ai_max_page'),
+            aiLockTries: _aiLimit(raw, 'ai_lock_tries'),
+            aiLockSeconds: _aiLimit(raw, 'ai_lock_seconds'),
+            aiPluginLink: raw['ai_plugin_link'] == true,
             includeGames: raw['include_games'] != false,
             includeFree: raw['include_free'] != false,
             includeApps: raw['include_apps'] != false,
@@ -701,6 +756,7 @@ class ConfigStore {
             achCountLibrary: raw['ach_count_library'] != false,
             achCountSteam: raw['ach_count_steam'] != false,
             editorOptions: StatsEditor.normalizeOptions(raw),
+            paceOptions: UnlockPacing.normalize(raw),
             catalogCache: raw['catalog_cache'] == true,
             cacheDir: (raw['cache_dir'] ?? '').toString().trim(),
             cacheStorage: normalizeCacheStorage(raw['cache_storage']),
@@ -738,6 +794,7 @@ class ConfigStore {
             scheduleModes: scheduleModeOptionsFromJson(raw['schedule_modes']),
             scheduleLog: raw['schedule_log'] != false,
             scheduleApplyParallel: raw['schedule_apply_parallel'] != false,
+            otherDevice: OdOptions.fromConfig(raw),
             steamLibrary: raw['steam_library'] == 'game' ? 'game' : 'steamclient',
             savegameDir: '${raw['savegame_dir'] ?? ''}'.trim(),
             savegameKeep: _toInt(raw['savegame_keep'], 10).clamp(0, 999),
@@ -757,10 +814,17 @@ class ConfigStore {
               for (final MapEntry(:key, :value) in raw.entries)
                 if (key.startsWith('cheats_')) key: value
             },
+            storeSearch: {
+              for (final MapEntry(:key, :value) in raw.entries)
+                if (key.startsWith('store_search_')) key: value
+            },
+            freeFilter: ffNormalize(raw),
             collectionsRules: raw.containsKey('collections_rules')
                 ? CollectionsTidy.normalizeRules(raw['collections_rules'])
                 : const ['tag', 'playtime'],
             collectionsPrefix: CollectionsTidy.normalizePrefix(raw['collections_prefix'] ?? CollectionsTidy.defaultPrefix),
+            collectionsAutoRules: normalizeAutoRules(raw['collections_auto_rules']),
+            collectionsMinSize: collWhole(raw['collections_min_size'], 1, 9999, 2),
             wishlistCheckHours: _toInt(raw['wishlist_check_hours'], 0).clamp(0, 168),
             wishlistMinDiscount: _toInt(raw['wishlist_min_discount'], 50).clamp(0, 100),
             wishlistMaxPrice: _toDouble(raw['wishlist_max_price'], 0.0).clamp(0.0, 100000.0),
@@ -958,6 +1022,11 @@ class ConfigStore {
   static String _choice(Object? v, List<String> allowed, String fallback) {
     final t = (v ?? '').toString().trim();
     return allowed.contains(t) ? t : fallback;
+  }
+
+  static int _aiLimit(Map raw, String key) {
+    final (low, high, best) = kAiLimits[key]!;
+    return _toInt(raw[key], best).clamp(low, high);
   }
 
   static int _toInt(dynamic v, int fallback) {

@@ -3,7 +3,7 @@ import 'dart:io';
 
 import 'updater.dart';
 
-/// Mods that live in their own GitHub repository (v4.0.1), mirrors `src/steam_idle/game_mods.py`.
+/// Mods that live in their own GitHub repository (v4.0.0), mirrors `src/steam_idle/game_mods.py`.
 ///
 /// Every mod is developed, versioned and released on its own; this app only connects them. Only repositories
 /// of [GameMods.owner] are accepted, the file must come from GitHub over HTTPS and match the SHA-256 checksum

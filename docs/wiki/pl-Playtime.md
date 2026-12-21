@@ -37,6 +37,7 @@ Kolejka zawiera całą bibliotekę – kupione gry, darmowe licencje, zainstalow
 - **Automatyczne odświeżanie** (domyślnie co 3 minuty) przeładowuje bibliotekę – nowo odebrane gry dołączają same.
 - **Czuwanie:** gdy wszystko jest gotowe, program czeka na nowe gry zamiast kończyć (`watch_for_new_games`).
 - **Pauza, gdy grasz** (3.1.6): jeśli sam uruchomisz prawdziwą grę, idle się wstrzyma i potem wznowi.
+- **Granie na innym urządzeniu** (3.9.5): Idle wstrzymuje się, gdy gra działa na Twoim Steam Decku, laptopie lub drugim komputerze, i rusza dalej dwie minuty po jej zamknięciu. Gry idlowane przez ten program nigdy się nie liczą, choć Steam też pokazuje je jako „w grze”.
 - **Prawy klik** na grze: uruchom tylko tę, pomiń, otwórz stronę sklepu, skopiuj AppID, ustaw własną cenę.
 
 ## Ochrona

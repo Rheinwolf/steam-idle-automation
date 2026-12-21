@@ -19,6 +19,14 @@
 | Orden natural (`achievements_natural`) | los comunes primero |
 | Orden (`achievements_order`) | progreso, más/menos logros, más abiertos, nombre, aleatorio |
 
+## Ritmo de desbloqueo como una partida real (3.9.7)
+
+Para el modo Logros: el orden y las pausas siguen una partida real en vez de un número fijo de segundos. Cada juego queda abierto todo ese tiempo y ocupa su plaza. Pensado para logros de un jugador en tu propia cuenta; la lista de exclusión (juegos multijugador y con antitrampas) sigue vigente.
+
+- **Orden y pausas según los porcentajes mundiales de desbloqueo:** primero los logros comunes, y cuanto más raro es el siguiente, más larga es la pausa. Tú eliges las horas por juego o los minutos medios por logro.
+- **O como el perfil público de un amigo:** el mismo orden y las mismas pausas que sus fechas de desbloqueo, más rápido si quieres. Los logros que el amigo no tiene y los juegos que el perfil no muestra siguen los porcentajes mundiales o quedan bloqueados: tú decides.
+- **Desactivado por defecto, cada valor ajustable:** nuevo grupo *Ritmo de desbloqueo (como una partida)* en los ajustes con variación aleatoria, pausa mínima y máxima y vista previa en vivo (`ach_pace_*` en `config.json`). La lista de exclusión sigue vigente, una ejecución detenida continúa más tarde y Steam muestra como siempre la fecha real de desbloqueo.
+
 ## Listas
 
 Pestañas **Todos / Abiertos / Terminados / Revisados / Omitidos**. *Revisados* son juegos donde no se pudo desbloquear nada (p. ej. logros protegidos por servidor).

@@ -1,4 +1,4 @@
-"""Plain-text savegame values and cheat menu (v4.0.1).
+"""Plain-text savegame values and cheat menu (v4.0.0).
 
 Pure logic without any window code, so the Tk window, a later Qt window and the Flutter app
 (``flutter_preview/lib/core/game_cheats.dart`` mirrors this file) all use the same rules.

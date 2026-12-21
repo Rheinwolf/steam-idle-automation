@@ -78,6 +78,20 @@ void main() {
     expect(info.assetFor('Portable', arm64: false), isNull);
   });
 
+  test('the update window shows the shared changes, then the own ones (v3.9.3)', () {
+    final notes = AppUpdater.parseRelease({
+      'tag_name': 'v3.9.3',
+      'body': "## ✨ What's new in both programs\n\n### Fixed\n- Shared change\n\n## 🐍 Python/Tkinter\n\n- Python change\n\n"
+          '## 🎯 Flutter/Dart\n\n**Single files**: in the ZIP\n\n- Own change\n',
+    }).notes;
+    expect(notes.indexOf('Shared change'), lessThan(notes.indexOf('Own change')));
+    expect(notes, contains('Shared change'));
+    expect(notes, isNot(contains('Python change')));
+    expect(notes, isNot(contains('Single files')));
+    expect(AppUpdater.releaseNotes(_body), AppUpdater.editionNotes(_body));
+    expect(AppUpdater.releaseNotes('just text'), 'just text');
+  });
+
   test('notes without edition sections fall back to the whole text', () {
     expect(AppUpdater.editionNotes('just text'), 'just text');
   });

@@ -26,8 +26,16 @@ Cada pasta de biblioteca Steam com espaço livre, cada jogo instalado por tamanh
 ## 🗂 Organizar coleções (3.2.4, opcional)
 Cria coleções extras na Steam por regras que você marca: gênero, faixas de tempo de jogo, instalados, licenças grátis, conquistas 100 %. **Por padrão nada acontece.** Suas coleções nunca são tocadas – o programa só grava coleções com o próprio prefixo (`SIA · `). A Steam precisa estar fechada; antes é feito um backup, *Restaurar backup* desfaz.
 
+### Coleções que se enchem sozinhas por regras (3.9.6)
+- **“Todas as demos”, “todos com 100 % das conquistas”, “tudo com 90 % ou mais de aprovação”:** em *🏷 Organizar coleções*, cada regra mantém uma coleção da Steam cheia – ou uma por gênero, tag principal, avaliação, tipo, ano de lançamento ou desenvolvedora.
+- **Modelos e editor de regras:** 11 regras prontas em *De um modelo* ou as suas próprias com 23 condições (tipo, gênero, tags, avaliação, conquistas, tempo de jogo, preço, Steam Deck, coleções próprias …), ligadas por “todas” ou “pelo menos uma”. Tamanho mínimo, “só os 20 melhores” e exceções ficam em *Avançado*; o número de jogos que combinam aparece ao vivo.
+- **Nada sem prévia e backup:** a prévia mostra cada jogo que entra (＋) ou sai (−), só as coleções alteradas são gravadas e o backup é comparado antes com o original. Enquanto faltarem dados da loja, a gravação fica bloqueada. Suas próprias coleções nunca são tocadas.
+
 ## 🧹 Sobras da Steam
 Remove pastas `shadercache` vazias e chaves de registro órfãs de jogos desinstalados (ligado por padrão, `cleanup_steam_leftovers`). Botões *Limpar sobras da Steam* e *Reiniciar Steam*.
+
+## 🔎 Busca na loja (3.9.2)
+Aba principal depois de **📊 Estatísticas**: pesquisa offline em todo o catálogo Steam em cache (~200.000 apps). Filtros por tipo, preço, desconto, conquistas, análises, data de lançamento, plataformas, Steam Deck, tags, categorias, desenvolvedora e publicadora, ou uma linha de busca como `troféus>=5000 preço<=2`. **Ocultar jogos da biblioteca** vem ligado. Predefinições: *5000+ conquistas*, *jogos mais baratos para a contagem de jogos* (jogos pagos de verdade, sem free-to-play, ordenados por preço), *bem avaliados e baratos* e outras; salve as suas. Colunas, ordenação e limite em *Opções de exibição*; exportação CSV. Na primeira vez o catálogo busca os campos extras uma única vez (cerca de 25 minutos em segundo plano).
 
 ## 🔎 Busca em cada coluna (3.0.2)
 Toda tabela tem uma busca por coluna: texto, `!palavra` (sem), `>20`, `<5`, `5..10`, `a | b` (ou).

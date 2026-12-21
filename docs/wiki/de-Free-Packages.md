@@ -19,6 +19,13 @@ Zum Holen braucht es eine Steam-Store-Anmeldung (Cookies `sessionid` + `steamLog
 - **Nur Wunschliste**, Ignorierte überspringen, Besitz überspringen.
 - Eine SubID-Liste von **SteamDB** einfügen.
 
+### Feinfilter für Free Packages (3.9.4)
+
+- **Nach Bewertung, Tags und Sprache filtern:** Free Packages lassen sich nach Mindestbewertung (Anteil positiver Bewertungen, Mindestanzahl), gewünschten und unerwünschten Tags sowie Sprachen eingrenzen, auf Wunsch nur mit voller Sprachausgabe. Bei DLC und Demos ohne eigene Bewertungen zählt die Bewertung des Basisspiels. Nichts wird weggeworfen: Filter lockern, und die Titel sind sofort wieder da.
+- **Playtests sind eine eigene Art:** standardmäßig aus. Offenen Playtests tritt das Programm direkt bei, bei geschlossenen fragt es nur an, wenn du das erlaubst. Sie zählen nicht zu Steams Aktivierungslimit.
+- **Einlösen pausiert, während du spielst:** läuft ein Spiel, das das Programm nicht gestartet hat, wartet das Einlösen und geht weiter, sobald du es schließt, auf Wunsch erst nach ein paar Extraminuten. Standardmäßig an.
+- **Nach dem Update:** der Katalog fragt Steam einmalig nach den Sprachen aller Titel (etwa 25 Minuten im Hintergrund). Alle Optionen stehen in `config.json` (`free_*`).
+
 ## Prüfungen vor dem Holen (3.0.5)
 
 Das Programm fragt Steam, was du schon besitzt, was auf Wunsch- und Ignorierliste steht, und überspringt Pakete, die Steam ohnehin ablehnen würde (DLC ohne Hauptspiel, keine Store-Seite). Spart Zeit und Aktivierungen.

@@ -9,6 +9,61 @@ Steam Idle Automation consists of two separate programs. Each one has its own ch
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.9.9] – 2026-12-21
+
+### New – AI assistants in both programs, with a real Claude plugin
+- **Flutter too:** the Flutter program now has the same AI interface as the Python program, with the same rules: only this PC, own key, control off by default, achievements only after your *yes*.
+- **The connect button shows what happens:** a small window with three lamps tests the program, hands the extension to Claude and turns green as soon as Claude was really there. Before, the button worked silently and looked broken.
+- **A real plugin:** an extension for the Claude app (`.mcpb`, one click) and a plugin for Claude Code (marketplace `Rheinwolf/steam-idle-automation`). It never keeps the program open, so it no longer gets in the way of updates. The newest file is attached to every release, with its own download link.
+- **More options** under *Advanced*: which tools an AI may use, entries per answer, wrong keys until the lock, lock time, test button. The newest MCP version (2026-07-28) is supported next to the older ones.
+- **Status line, `/sia-reload`, survives updates:** Claude Code shows *Steam Idle Automation loaded and running* with a small overview (17 languages, `/sia-bar` for the options). `/sia-reload` pings the program and Claude comments live, in your language, on what works. Plugin and extension keep running through an update and reconnect by themselves, and they explain the program to a Claude that does not know it.
+## [3.9.7] – 2026-12-21
+
+### Added – Unlock pace like a playthrough
+- **Order and pauses from the worldwide unlock rates:** common achievements first, and the rarer the next one is, the longer the pause. You set the hours per game or the average minutes per achievement.
+- **Or like a friend's public profile:** the same order and pauses as in the friend's unlock times, faster if you like. Achievements the friend does not have and games the profile does not show follow the worldwide rates or stay locked – your choice.
+- **Off by default, every value adjustable:** new settings group *Unlock pace (like a playthrough)* with random variation, shortest and longest pause and a live preview (`ach_pace_*` in `config.json`). The exclusion list still applies, a stopped run continues later, and Steam shows the real unlock date as always.
+
+## [3.9.6] – 2026-12-21
+
+### Added – Collections that fill themselves by rules
+- **“All demos”, “all with 100 % achievements”, “everything rated 90 % or better”:** in *🏷 Tidy collections* each rule keeps one Steam collection filled – or one per genre, main tag, rating, type, release year or developer.
+- **Templates and rule editor:** 11 ready-made rules under *From template*, or your own from 23 conditions (type, genre, tags, rating, achievements, playtime, price, Steam Deck, own collections …), combined with “all” or “at least one”. Smallest size, “only the best 20” and exceptions are under *Advanced*; the number of matching games is shown live.
+- **Nothing without preview and backup:** the preview names every game that comes in (＋) or goes out (−), only changed collections are written, and the backup is compared with the original first. While store data is missing, writing is locked. Your own collections are never touched.
+
+## [3.9.5] – 2026-12-21
+
+### Added – Pause while you play on another device
+- **Idling pauses when a game runs on your Steam Deck, laptop or second PC** and continues two minutes after you close it. Games this program idles itself never count, although Steam shows them as “playing” too.
+- **Two sources:** your signed-in Steam devices (Steam login; names the device and works even when the Deck runs the very game that is idled here) and your Steam profile (Web API key, public profile). No answer is never read as “not playing”.
+- **Adjustable** under *Settings → Playing on another device*: pause or only log, per function (playtime, achievements, cards), check interval, waiting time, what happens while Steam is silent, non-Steam games, devices that do not count. *Check now* shows what Steam reports. All options in `config.json` (`other_device_*`).
+
+## [3.9.4] – 2026-12-21
+
+### Added – Fine filter for Free Packages
+- **Filter by rating, tags and language:** Free Packages can be narrowed down by minimum rating (share of positive reviews, minimum number of reviews), wanted and unwanted tags, and languages, if you like only with full audio. For DLC and demos without reviews of their own the base game's rating counts. Nothing is thrown away: relax the filter and the titles are back at once.
+- **Playtests are a type of their own:** switched off by default. Open playtests are joined directly, closed ones are only requested if you allow it. They do not count towards Steam's activation limit.
+- **Claiming pauses while you play:** when a game runs that the program did not start, claiming waits and goes on once you close it, if you like only after some extra minutes. On by default.
+- **After updating:** the catalog asks Steam once for the languages of all titles (about 25 minutes in the background). All options are in `config.json` (`free_*`).
+
+## [3.9.3] – 2026-12-21
+
+### Fixed – Update window and one-click update
+- **The update window shows everything that is new:** changes that concern both programs come first, then the program's own. Before, it only showed the program's own section – which mostly said “No individual changes”.
+- **One-click update for “all users” installations:** in *Program Files* the program may not change its own files, so the built-in updater gave up and only downloaded the Setup. Now Windows asks once whether changes are allowed (*Yes*), the files are swapped in seconds and the program restarts – without a Setup, and running games keep running. *No* changes nothing. The update file is checked again (SHA-256) before anything is replaced.
+- **No more “the program is running, please close it”:** where a Setup is still needed, the program now closes first and then starts it; the Setup waits instead of asking. A brand-new release whose update file is still being uploaded is offered as soon as the file is there.
+- **A connected AI app no longer counts as “the program is running”:** Claude Desktop and similar apps keep a small, invisible bridge (`SteamIdleAutomation.exe --mcp`) open. The Setup took it for the program, and closing it made the AI app complain. Now it stays connected during the one-click update and during the Setup, and works on afterwards.
+- **Coming from 3.9.2 or older:** the old version still updates the old way, so an “all users” installation needs the Setup one last time.
+
+## [3.9.2] – 2026-12-21
+
+### Added – Store search tab
+- **Search the whole Steam catalog:** a new main tab searches every cached store app offline – filters for type, price, discount, achievement count, review score and count, release date, platforms, Steam Deck, tags, categories, developer and publisher, plus a search line (`trophies>=5000 price<=2`).
+- **Hide owned games** (on by default) and a preset for the **cheapest real games** that raise the Steam game count (no free-to-play, sorted by price, price limit adjustable) – unlike Free Packages they are full paid games.
+- **Presets, own presets, CSV export**, selectable columns with price per achievement, double-click opens the store page; all options in `config.json` (`store_search_*`).
+- **After updating:** the catalog asks Steam once for the new fields (reviews, release date, platforms, tags; about 25 minutes in the background). Tag names come from Steam and are cached for 7 days.
+- **Tests:** +33 Python (`tests/test_store_search.py`), +13 Flutter (`test/store_search_test.dart`, `test/l10n_test.dart`)
+
 ## [3.9.0] – 2026-12-21
 
 ### Added – Savegames get their own tab

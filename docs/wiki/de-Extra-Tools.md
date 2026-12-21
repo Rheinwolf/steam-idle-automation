@@ -26,8 +26,16 @@ Jeder Steam-Bibliotheksordner mit freiem Platz, jedes installierte Spiel nach Gr
 ## 🗂 Sammlungen aufräumen (3.2.4, optional)
 Baut zusätzliche Steam-Sammlungen nach Regeln, die du ankreuzt: Genre, Spielzeit-Gruppen, installiert, Gratis-Lizenzen, 100 % Achievements. **Standardmäßig passiert nichts.** Deine eigenen Sammlungen werden nie angefasst – das Programm schreibt nur Sammlungen mit seinem eigenen Namens-Präfix (`SIA · `). Steam muss geschlossen sein; vorher wird eine Sicherung gemacht, *Sicherung wiederherstellen* macht es rückgängig.
 
+### Sammlungen füllen sich nach Regeln von selbst (3.9.6)
+- **„Alle Demos“, „alle mit 100 % Achievements“, „alles ab 90 % Bewertung“:** In *🏷 Sammlungen aufräumen* hält jede Regel eine Steam-Sammlung gefüllt – oder je eine pro Genre, Haupt-Tag, Bewertung, Art, Erscheinungsjahr oder Entwickler.
+- **Vorlagen und Regel-Editor:** 11 fertige Regeln unter *Aus Vorlage* oder eigene aus 23 Bedingungen (Art, Genre, Tags, Bewertung, Achievements, Spielzeit, Preis, Steam Deck, eigene Sammlungen …), verknüpft mit „alle“ oder „mindestens eine“. Mindestgröße, „nur die besten 20“ und Ausnahmen stehen unter *Erweitert*; wie viele Spiele passen, steht live daneben.
+- **Nichts ohne Vorschau und Backup:** Die Vorschau nennt jedes Spiel, das dazukommt (＋) oder rausfliegt (−), geschrieben werden nur geänderte Sammlungen, und das Backup wird vorher mit dem Original verglichen. Solange Store-Daten fehlen, ist das Schreiben gesperrt. Deine eigenen Sammlungen bleiben unberührt.
+
 ## 🧹 Steam-Reste
 Entfernt leere `shadercache`-Ordner und verwaiste Registry-Schlüssel deinstallierter Spiele (standardmäßig an, `cleanup_steam_leftovers`). Knöpfe *Steam-Reste jetzt aufräumen* und *Steam neu starten*.
+
+## 🔎 Store-Suche (3.9.2)
+Eigener Hauptreiter nach **📊 Statistik**: durchsucht den ganzen zwischengespeicherten Steam-Katalog (~200.000 Apps) offline. Filter nach Art, Preis, Rabatt, Achievements, Bewertung, Erscheinungsdatum, Plattformen, Steam Deck, Tags, Kategorien, Entwickler und Publisher – oder eine Suchzeile wie `trophäen>=5000 preis<=2`. **Spiele aus der Bibliothek ausblenden** ist standardmäßig an. Vorlagen: *5000+ Achievements*, *günstigste Spiele für den Game-Count* (echte Kaufspiele, kein Free-to-play, nach Preis sortiert), *gut bewertet und billig* u. a.; eigene speicherbar. Spalten, Sortierung und Trefferlimit unter *Anzeige-Optionen*; Export als CSV. Beim ersten Mal holt der Katalog die Zusatzfelder einmalig nach (ca. 25 Minuten im Hintergrund).
 
 ## 🔎 Suche in jeder Spalte (3.0.2)
 Jede Tabelle hat ein Suchfeld pro Spalte: Text, `!wort` (ohne), `>20`, `<5`, `5..10`, `a | b` (oder).

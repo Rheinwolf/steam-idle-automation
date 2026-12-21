@@ -47,6 +47,9 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `price_source` / `price_goal` / `price_max_hours` / `price_country` / `itad_key` | `regular` / 0.00 / 0 / `DE` / boş | saat başına fiyat hedefi |
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | açık / 14 / 2.0 | iade koruması |
 | `pause_when_playing` / `pause_ignore` | açık / boş | siz oynarken duraklat |
+| `other_device_enabled` / `other_device_action` / `other_device_modes` | açık / `pause` (`notify`) / `playtime, achievements, cards` | Başka bir cihazda oynama |
+| `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | İki denetim arasındaki saniye / Oyun bittikten sonra beklenecek dakika / Yanıtsız geçen bu kadar dakikadan sonra devam et (0 = beklemeyi sürdür) |
+| `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | açık / açık / kapalı / boş | Oturum açık Steam cihazlarıma sor (Steam girişi) / Steam profiline sor (Web API anahtarı) / Steam dışı oyunları da say (yalnızca cihaz listesi) / Sayılmayan cihazlar |
 
 ## Başarımlar
 | Anahtar | Varsayılan | Anlamı |
@@ -55,6 +58,19 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `achievements_max` | 0 | oyun başına en fazla, 0 = hepsi |
 | `achievements_delay_seconds` / `achievements_delay_max_seconds` | 0 / 0 | başarımlar arası duraklama |
 | `achievements_natural` | kapalı | önce yaygın olanlar |
+| `ach_pace_mode` | `manual` | Sıra ve aralar: `manual` = Elle (saniye olarak kendi aran) / `global` = Dünya geneli açılma oranlarına göre / `friend` = Bir arkadaşın herkese açık profili gibi |
+| `ach_pace_basis` | `game` | Süre şu şekilde verilir `game` = oyun başına saat / `achievement` = başarım başına ortalama dakika |
+| `ach_pace_hours` | 10 | Bir oyunun tüm başarımları için saat |
+| `ach_pace_minutes` | 15 | Başarım başına dakika (ortalama) |
+| `ach_pace_even_share` | 25 | Eşit dağıtılan süre payı (%) |
+| `ach_pace_jitter` | 30 | Her aranın rastgele sapması (± %) |
+| `ach_pace_min_gap_seconds` | 20 | En kısa ara (saniye) |
+| `ach_pace_max_gap_minutes` | 180 | En uzun ara (dakika, 0 = sınırsız) |
+| `ach_pace_first_delay_minutes` | 5 | İlk başarımdan önce bekleme (dakika) |
+| `ach_pace_friend` | – | Arkadaş (SteamID64, profil bağlantısı veya özel ad) |
+| `ach_pace_friend_speed` | 1 | Hız (2 = arkadaştan iki kat hızlı) |
+| `ach_pace_missing` | `global` | Arkadaşta olmayan başarımlar: `global` = sonra dünya oranına göre aç / `skip` = kilitli bırak |
+| `ach_pace_fallback` | `global` | Profil bir oyun için bir şey göstermiyorsa: `global` = dünya oranlarını kullan / `skip` = oyuna dokunma |
 | `ach_count_library` | açık | kütüphanedeki tüm başarımları say |
 | `ach_count_steam` | açık | Steam profili gibi say (3.5.2) |
 | `catalog_cache` | kapalı | yalnızca kütüphanen için değil, Steam'deki her uygulama için yanıtları önbelleğe alır (3.6.2) |
@@ -72,6 +88,11 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `free_window_limit` / `free_window_minutes` / `free_cooldown_minutes` | 30 / 90 / 91 | Steam'in aktivasyon sınırı |
 | `free_max_item_rejections` | 3 | N retten sonra otomatik atla, 0 = asla |
 | `free_request_delay` | 1.5 | istekler arası saniye |
+| `free_include_playtests` / `free_playtest_request` | kapalı / kapalı | tür olarak playtestler; kapalı olanlara erişim iste |
+| `free_min_rating` / `free_min_reviews` / `free_keep_unrated` / `free_rating_from_base` | 0 / 0 / kapalı / açık | % olarak en düşük puan, en az inceleme sayısı, incelemesiz oyunları tut, ana oyunun puanını kullan |
+| `free_tags_include` / `free_tags_exclude` / `free_tags_mode` | – / – / any | istenen / istenmeyen Steam etiket kimlikleri; `any` (biri) veya `all` (hepsi) |
+| `free_languages` / `free_languages_mode` / `free_language_audio` / `free_keep_unknown` | – / any / kapalı / açık | Steam dil numaraları; `any` veya `all`, yalnızca tam seslendirmeli, bilgisi olmayanları tut |
+| `free_pause_when_playing` / `free_pause_resume_minutes` | açık / 0 | siz oynarken almayı duraklat; oyun kapandıktan sonraki ek dakikalar |
 | `free_watch_hours` / `free_watch_claim` | 0 / açık | gözcü |
 | `pipeline_loop` | açık | sürekli döngü: beklemeden sonra sıradaki paketler (diğer ardışık düzen adımları 3.4.8’de kaldırıldı) |
 
@@ -85,6 +106,8 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `save_editor_backup` / `_backup_keep` / `_full_backup`, `_confirm`, `_keep_types`, `_check_changed`, `_decompress`, `_hex_fallback`, `_max_mb`, `_sqlite_rows`, `_case` / `_regex` / `_keys` / `_values` / `_whole`, `_hex_width`, `_endian`, `_json_indent`, `_encoding`, `_registry`, `_list_all`, `_format_map` | true / 20 / false, true, true, true, true, true, 64, 5000, false/false/true/true/false, 16, little, auto, auto, true, false, "" | kayıt düzenleyici (3.8.4) |
 | `savetab_show`, `_autoscan`, `_extra`, `_backups`, `_sort`, `_double` | all, true, true, true, name, edit | 💾 Kayıtlar (3.9.0) |
 | `collections_rules` / `collections_prefix` | `tag`, `playtime` / `SIA · ` | koleksiyonları düzenleme |
+| `collections_auto_rules` | [] | koleksiyonlar için kendi otomatik kuralların (3.9.6) |
+| `collections_min_size` | 2 | yerleşik kuralların en küçük koleksiyonu (3.9.6) |
 | `cleanup_steam_leftovers` | açık | Steam artıkları |
 
 ## Telefon kumandası
@@ -102,6 +125,24 @@ Geniş bir ekranda Ayarlar sayfası gruplarını en fazla üç sütunda gösteri
 | `ai_control` | kapalı | kontrole izin ver (kapalı = salt okunur) |
 | `ai_port` | 8766 | port (yalnızca 127.0.0.1) |
 | `ai_key` | – | arayüz anahtarı |
+| `ai_blocked_tools` | `[]` | Bir yapay zekâ neleri kullanabilir: İşareti kaldırın, hiçbir yapay zekâ uygulaması onu artık görmez. Hepsi işaretli = önerilen. |
+| `ai_max_page` | 200 | Yanıt başına en çok kayıt (10–1000) |
+| `ai_lock_tries` | 10 | Kilitlenene kadar yanlış anahtar (3–100) |
+| `ai_lock_seconds` | 60 | Kilit süresi, saniye (10–3600) |
+| `ai_plugin_link` | kapalı | Claude uzantısı/eklentisi adresi ve anahtarı kendisi bulsun (yalnızca kullanıcı hesabınıza ait bir dosya) |
+
+## Komut satırı ve sunucu modu (3.9.8)
+| Anahtar | Varsayılan | Anlamı |
+|---|---|---|
+| `cli_enabled` | açık | Bu pencere komut satırına yanıt verir (önerilir) |
+| `cli_achievements` | açık | Komutlar başarım açmayı başlatabilir (her seferinde yalnızca --yes ile) |
+| `server_start` | `playtime` | Sunucu modu şunu başlatır `playtime` / `achievements` / `both` / `resume` / `none` |
+| `server_wait_minutes` | 10 | Başlangıçta Steam ve oturum için beklenecek dakika (0 = sınırsız) |
+| `server_check_seconds` | 60 | Steam'in hâlâ açık olup olmadığını kontrol aralığı, saniye (0 = asla) |
+| `server_status_minutes` | 30 | Günlükteki iki durum satırı arasındaki dakika (0 = asla) |
+| `server_exit_when_done` | kapalı | Yapacak bir şey kalmayınca sunucu modunu bitir |
+| `server_remote` | açık | Sunucu modu telefon kumandasını da sunar (açıksa) |
+| `server_ai` | açık | Sunucu modu yapay zekâ asistanlarını da sunar (açıksa) |
 
 ## Önbellekler
 | Anahtar | Varsayılan | Anlamı |

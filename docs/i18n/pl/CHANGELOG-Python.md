@@ -4,6 +4,50 @@
 
 Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. Wersja, której tu brakuje, nie zawiera zmian w tym programie.
 
+## [3.9.9] – 2026-12-21
+
+Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+- **Testy:** +25 (`tests/test_mcp_plugin.py`, `tests/test_release_workflow.py`)
+
+## [3.9.8] – 2026-12-21
+
+### Dodano – Wiersz poleceń i tryb serwera
+- **Pisanie zamiast klikania:** `steam-idle status`, `start`, `stop`, `list`, `log`, `config` i inne sterują działającym programem, z `--json` i kodami wyjścia dla skryptów.
+- **Tryb serwera:** `steam-idle serve` działa bez żadnego okna, z tymi samymi ustawieniami, harmonogramami, pauzami, pilotem w telefonie i dostępem AI. Czeka na Steam, robi pauzę, gdy go nie ma, i kończy się porządnie.
+- **Obraz Dockera:** `ghcr.io/rheinwolf/steam-idle-automation:server` ze Steam i oknem w przeglądarce do logowania. Logujesz się samodzielnie. Logowanie i nabijanie czasu w kontenerze nie były jeszcze testowane z prawdziwym kontem.
+- **Regulowane:** nowa grupa *Wiersz poleceń i tryb serwera* (`cli_*`, `server_*` w `config.json`). Osiągnięcia za każdym razem wymagają `--yes`.
+- **Testy:** +24 (`tests/test_server_mode.py`)
+
+## [3.9.7] – 2026-12-21
+
+Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+- **Testy:** +20 (`tests/test_unlock_pacing.py`)
+
+## [3.9.6] – 2026-12-21
+
+Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+- **Testy:** +13 (`tests/test_collection_rules.py`)
+
+## [3.9.5] – 2026-12-21
+
+Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+- **Testy:** +28 (`tests/test_other_device.py`)
+
+## [3.9.4] – 2026-12-21
+
+Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+- **Testy:** +26 (`tests/test_free_filter.py`, `tests/test_macos_workflows.py`)
+
+## [3.9.3] – 2026-12-21
+
+Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+- **Testy:** +11 (`tests/test_mcp.py`, `tests/test_self_update.py`, `tests/test_updater.py`)
+
+## [3.9.1] – 2026-12-21
+
+### Naprawiono – Kółko myszy przewijało dwa okna naraz
+- **Przewija się tylko okno pod myszą:** przy otwartej karcie *Ustawienia* kółko w drugim oknie (zapisy gier, osiągnięcia, listy, każde okno dialogowe) przewijało też stronę ustawień w tle. Strona reagowała na każdy ruch kółka w całym programie. Teraz przewija się tylko wtedy, gdy mysz jest nad nią; pole tekstowe lub lista na stronie, które mogą jeszcze się przewijać, zatrzymują kółko, a lista rozwijana lub pole liczbowe nie przesuwają już strony przy zmianie wartości.
+- **Tests:** +11 (`tests/test_wheel_scope.py`)
 
 ## [3.9.0] – 2026-12-21
 

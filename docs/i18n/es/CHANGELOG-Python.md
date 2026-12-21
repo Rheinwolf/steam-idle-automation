@@ -4,6 +4,50 @@
 
 Ambos programas comparten un mismo número de versión y se publican juntos. Una versión que falta aquí no contiene cambios en este programa.
 
+## [3.9.9] – 2026-12-21
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+- **Pruebas:** +25 (`tests/test_mcp_plugin.py`, `tests/test_release_workflow.py`)
+
+## [3.9.8] – 2026-12-21
+
+### Añadido – Línea de comandos y modo servidor
+- **Escribir en vez de hacer clic:** `steam-idle status`, `start`, `stop`, `list`, `log`, `config` y más controlan el programa en marcha, con `--json` y códigos de salida para scripts.
+- **Modo servidor:** `steam-idle serve` funciona sin ninguna ventana, con los mismos ajustes, horarios, pausas, control remoto y acceso de IA. Espera a Steam, se pausa cuando Steam no está y termina limpiamente.
+- **Imagen de Docker:** `ghcr.io/rheinwolf/steam-idle-automation:server` con Steam y una ventana de navegador para iniciar sesión. La sesión la inicias tú. Iniciar sesión y acumular tiempo en el contenedor aún no se ha probado con una cuenta real.
+- **Ajustable:** nuevo grupo *Línea de comandos y modo servidor* (`cli_*`, `server_*` en `config.json`). Los logros exigen `--yes` cada vez.
+- **Pruebas:** +24 (`tests/test_server_mode.py`)
+
+## [3.9.7] – 2026-12-21
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+- **Pruebas:** +20 (`tests/test_unlock_pacing.py`)
+
+## [3.9.6] – 2026-12-21
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+- **Pruebas:** +13 (`tests/test_collection_rules.py`)
+
+## [3.9.5] – 2026-12-21
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+- **Pruebas:** +28 (`tests/test_other_device.py`)
+
+## [3.9.4] – 2026-12-21
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+- **Pruebas:** +26 (`tests/test_free_filter.py`, `tests/test_macos_workflows.py`)
+
+## [3.9.3] – 2026-12-21
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+- **Pruebas:** +11 (`tests/test_mcp.py`, `tests/test_self_update.py`, `tests/test_updater.py`)
+
+## [3.9.1] – 2026-12-21
+
+### Corregido – La rueda del ratón desplazaba dos ventanas a la vez
+- **Solo se desplaza la ventana bajo el ratón:** con la pestaña *Ajustes* abierta, girar la rueda en una segunda ventana (partidas guardadas, logros, listas, cualquier diálogo) también desplazaba la página de ajustes de detrás. La página escuchaba cada evento de rueda de todo el programa. Ahora solo se desplaza cuando el ratón está sobre ella; un cuadro de texto o una lista de la página que aún puede desplazarse se queda con la rueda, y una lista desplegable o un campo numérico ya no mueven la página al cambiar su valor.
+- **Tests:** +11 (`tests/test_wheel_scope.py`)
 
 ## [3.9.0] – 2026-12-21
 

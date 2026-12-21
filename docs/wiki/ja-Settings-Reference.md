@@ -47,6 +47,9 @@
 | `price_source` / `price_goal` / `price_max_hours` / `price_country` / `itad_key` | `regular` / 0.00 / 0 / `DE` / 空 | 1 時間あたり価格の目標 |
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | オン / 14 / 2.0 | 返金保護 |
 | `pause_when_playing` / `pause_ignore` | オン / 空 | プレイ中は一時停止 |
+| `other_device_enabled` / `other_device_action` / `other_device_modes` | オン / `pause` (`notify`) / `playtime, achievements, cards` | 別のデバイスでのプレイ |
+| `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | 確認の間隔（秒） / ゲーム終了後の待ち時間（分） / 応答がないまま再開するまでの時間（分、0 = 待ち続ける） |
+| `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | オン / オン / オフ / 空 | サインイン中のSteamデバイスに問い合わせる（Steamログイン） / Steamプロフィールに問い合わせる（Web API キー） / Steam以外のゲームも数える（デバイス一覧のみ） / 数えないデバイス |
 
 ## 実績
 | キー | 初期値 | 意味 |
@@ -55,6 +58,19 @@
 | `achievements_max` | 0 | 1 ゲームあたり最大、0 = すべて |
 | `achievements_delay_seconds` / `achievements_delay_max_seconds` | 0 / 0 | 実績間の休止 |
 | `achievements_natural` | オフ | よくあるものから |
+| `ach_pace_mode` | `manual` | 順番と間隔: `manual` = 手動（秒数を自分で指定） / `global` = 世界の解除率から / `friend` = フレンドの公開プロフィールと同じように |
+| `ach_pace_basis` | `game` | 時間の指定方法 `game` = ゲームごとの時間数 / `achievement` = 実績ごとの平均分数 |
+| `ach_pace_hours` | 10 | 1ゲームの全実績にかける時間 |
+| `ach_pace_minutes` | 15 | 実績1つあたりの分数（平均） |
+| `ach_pace_even_share` | 25 | 均等に配分する時間の割合（%） |
+| `ach_pace_jitter` | 30 | 各間隔のランダムな変動（± %） |
+| `ach_pace_min_gap_seconds` | 20 | 最短の間隔（秒） |
+| `ach_pace_max_gap_minutes` | 180 | 最長の間隔（分、0 = 無制限） |
+| `ach_pace_first_delay_minutes` | 5 | 最初の実績までの待ち時間（分） |
+| `ach_pace_friend` | – | フレンド（SteamID64、プロフィールのリンク、カスタム名） |
+| `ach_pace_friend_speed` | 1 | 速さ（2 = フレンドの2倍） |
+| `ach_pace_missing` | `global` | フレンドが持っていない実績: `global` = その後に世界の解除率順で解除 / `skip` = ロックしたままにする |
+| `ach_pace_fallback` | `global` | プロフィールにそのゲームの情報がない場合: `global` = 世界の解除率を使う / `skip` = そのゲームには触れない |
 | `ach_count_library` | オン | ライブラリの全実績を数える |
 | `ach_count_steam` | オン | Steam プロフィールと同じく数える (3.5.2) |
 | `catalog_cache` | オフ | ライブラリだけでなく Steam の全アプリの結果をキャッシュ (3.6.2) |
@@ -72,6 +88,11 @@
 | `free_window_limit` / `free_window_minutes` / `free_cooldown_minutes` | 30 / 90 / 91 | Steam のアクティベーション上限 |
 | `free_max_item_rejections` | 3 | N 回拒否で自動スキップ、0 = しない |
 | `free_request_delay` | 1.5 | リクエスト間の秒数 |
+| `free_include_playtests` / `free_playtest_request` | オフ / オフ | 種類としてのプレイテスト、非公開のものにアクセスを申請 |
+| `free_min_rating` / `free_min_reviews` / `free_keep_unrated` / `free_rating_from_base` | 0 / 0 / オフ / オン | 最低評価 (%)、最低レビュー数、レビューのないタイトルを残す、本編の評価を使う |
+| `free_tags_include` / `free_tags_exclude` / `free_tags_mode` | – / – / any | 欲しい / 不要な Steam タグ ID、`any`（どれか）または `all`（すべて） |
+| `free_languages` / `free_languages_mode` / `free_language_audio` / `free_keep_unknown` | – / any / オフ / オン | Steam の言語番号、`any` または `all`、フル音声のみ、情報のないタイトルを残す |
+| `free_pause_when_playing` / `free_pause_resume_minutes` | オン / 0 | プレイ中は受け取りを一時停止、ゲームを閉じた後の追加の分数 |
 | `free_watch_hours` / `free_watch_claim` | 0 / オン | ウォッチャー |
 | `pipeline_loop` | オン | 連続ループ:クールダウン後に次のパッケージ(ほかのパイプライン手順は 3.4.8 で削除) |
 
@@ -85,6 +106,8 @@
 | `save_editor_backup` / `_backup_keep` / `_full_backup`, `_confirm`, `_keep_types`, `_check_changed`, `_decompress`, `_hex_fallback`, `_max_mb`, `_sqlite_rows`, `_case` / `_regex` / `_keys` / `_values` / `_whole`, `_hex_width`, `_endian`, `_json_indent`, `_encoding`, `_registry`, `_list_all`, `_format_map` | true / 20 / false, true, true, true, true, true, 64, 5000, false/false/true/true/false, 16, little, auto, auto, true, false, "" | セーブデータエディター (3.8.4) |
 | `savetab_show`, `_autoscan`, `_extra`, `_backups`, `_sort`, `_double` | all, true, true, true, name, edit | 💾 セーブデータ (3.9.0) |
 | `collections_rules` / `collections_prefix` | `tag`, `playtime` / `SIA · ` | コレクションの整理 |
+| `collections_auto_rules` | [] | コレクション用の自作自動ルール (3.9.6) |
+| `collections_min_size` | 2 | 組み込みルールの最小コレクション (3.9.6) |
 | `cleanup_steam_leftovers` | オン | Steam の残りカス |
 
 ## スマホリモコン
@@ -102,6 +125,24 @@
 | `ai_control` | オフ | 操作を許可（オフ＝読み取りのみ） |
 | `ai_port` | 8766 | ポート（127.0.0.1のみ） |
 | `ai_key` | – | インターフェースのキー |
+| `ai_blocked_tools` | `[]` | AI が使える機能: チェックを外すと、どの AI アプリからも見えなくなります。すべてオン = 推奨。 |
+| `ai_max_page` | 200 | 1回の回答の最大件数 (10–1000) |
+| `ai_lock_tries` | 10 | ロックまでの間違ったキーの回数 (3–100) |
+| `ai_lock_seconds` | 60 | ロック時間 (10–3600) |
+| `ai_plugin_link` | オフ | Claude の拡張機能/プラグインがアドレスとキーを自動で見つける（自分のユーザーアカウント専用のファイル） |
+
+## コマンドラインとサーバーモード (3.9.8)
+| キー | 初期値 | 意味 |
+|---|---|---|
+| `cli_enabled` | オン | このウィンドウはコマンドラインに応答する（推奨） |
+| `cli_achievements` | オン | コマンドで実績解除を開始できる（毎回 --yes が必要） |
+| `server_start` | `playtime` | サーバーモードで開始するもの `playtime` / `achievements` / `both` / `resume` / `none` |
+| `server_wait_minutes` | 10 | 開始時に Steam とログインを待つ分数（0 = 無制限） |
+| `server_check_seconds` | 60 | Steam がまだ動いているか確認する間隔（秒、0 = しない） |
+| `server_status_minutes` | 30 | ログに状態を書く間隔（分、0 = しない） |
+| `server_exit_when_done` | オフ | やることがなくなったらサーバーモードを終了 |
+| `server_remote` | オン | サーバーモードでもスマホのリモコンを使う（オンの場合） |
+| `server_ai` | オン | サーバーモードでも AI アシスタントを使う（オンの場合） |
 
 ## キャッシュ
 | キー | 初期値 | 意味 |

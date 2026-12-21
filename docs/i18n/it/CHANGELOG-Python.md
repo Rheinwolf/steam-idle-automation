@@ -4,6 +4,50 @@
 
 Entrambi i programmi condividono lo stesso numero di versione e vengono pubblicati insieme. Una versione assente qui non contiene modifiche a questo programma.
 
+## [3.9.9] – 2026-12-21
+
+Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+- **Test:** +25 (`tests/test_mcp_plugin.py`, `tests/test_release_workflow.py`)
+
+## [3.9.8] – 2026-12-21
+
+### Aggiunto – Riga di comando e modalità server
+- **Scrivere invece di cliccare:** `steam-idle status`, `start`, `stop`, `list`, `log`, `config` e altri controllano il programma in esecuzione, con `--json` e codici di uscita per gli script.
+- **Modalità server:** `steam-idle serve` funziona senza alcuna finestra, con le stesse impostazioni, pianificazioni, pause, telecomando e accesso IA. Aspetta Steam, va in pausa quando Steam non c'è e si ferma correttamente.
+- **Immagine Docker:** `ghcr.io/rheinwolf/steam-idle-automation:server` con Steam e una finestra del browser per accedere. L'accesso lo fai tu. Accesso e accumulo di tempo nel container non sono ancora stati testati con un account reale.
+- **Regolabile:** nuovo gruppo *Riga di comando e modalità server* (`cli_*`, `server_*` in `config.json`). Gli achievement richiedono `--yes` ogni volta.
+- **Test:** +24 (`tests/test_server_mode.py`)
+
+## [3.9.7] – 2026-12-21
+
+Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+- **Test:** +20 (`tests/test_unlock_pacing.py`)
+
+## [3.9.6] – 2026-12-21
+
+Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+- **Test:** +13 (`tests/test_collection_rules.py`)
+
+## [3.9.5] – 2026-12-21
+
+Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+- **Test:** +28 (`tests/test_other_device.py`)
+
+## [3.9.4] – 2026-12-21
+
+Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+- **Test:** +26 (`tests/test_free_filter.py`, `tests/test_macos_workflows.py`)
+
+## [3.9.3] – 2026-12-21
+
+Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+- **Test:** +11 (`tests/test_mcp.py`, `tests/test_self_update.py`, `tests/test_updater.py`)
+
+## [3.9.1] – 2026-12-21
+
+### Corretto – La rotella scorreva due finestre insieme
+- **Scorre solo la finestra sotto il mouse:** con la scheda *Impostazioni* aperta, la rotella in una seconda finestra (salvataggi, obiettivi, elenchi, qualsiasi finestra di dialogo) faceva scorrere anche la pagina delle impostazioni dietro. La pagina ascoltava ogni evento della rotella dell'intero programma. Ora scorre solo quando il mouse è sopra di essa; una casella di testo o un elenco nella pagina che può ancora scorrere tiene la rotella, e un menu a tendina o un campo numerico non spostano più la pagina mentre cambia il valore.
+- **Tests:** +11 (`tests/test_wheel_scope.py`)
 
 ## [3.9.0] – 2026-12-21
 

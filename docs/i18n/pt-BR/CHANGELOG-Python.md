@@ -4,6 +4,50 @@
 
 Os dois programas compartilham um mesmo número de versão e saem no mesmo release. Uma versão que não aparece aqui não traz mudanças para este programa.
 
+## [3.9.9] – 2026-12-21
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+- **Testes:** +25 (`tests/test_mcp_plugin.py`, `tests/test_release_workflow.py`)
+
+## [3.9.8] – 2026-12-21
+
+### Adicionado – Linha de comando e modo servidor
+- **Digitar em vez de clicar:** `steam-idle status`, `start`, `stop`, `list`, `log`, `config` e outros controlam o programa em execução, com `--json` e códigos de saída para scripts.
+- **Modo servidor:** `steam-idle serve` roda sem nenhuma janela, com as mesmas configurações, agendas, pausas, controle pelo celular e acesso de IA. Espera pela Steam, pausa quando ela some e encerra corretamente.
+- **Imagem Docker:** `ghcr.io/rheinwolf/steam-idle-automation:server` com Steam e uma janela de navegador para o login. O login é você quem faz. Login e acúmulo de tempo no contêiner ainda não foram testados com uma conta real.
+- **Ajustável:** novo grupo *Linha de comando e modo servidor* (`cli_*`, `server_*` em `config.json`). Conquistas exigem `--yes` toda vez.
+- **Testes:** +24 (`tests/test_server_mode.py`)
+
+## [3.9.7] – 2026-12-21
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+- **Testes:** +20 (`tests/test_unlock_pacing.py`)
+
+## [3.9.6] – 2026-12-21
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+- **Testes:** +13 (`tests/test_collection_rules.py`)
+
+## [3.9.5] – 2026-12-21
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+- **Testes:** +28 (`tests/test_other_device.py`)
+
+## [3.9.4] – 2026-12-21
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+- **Testes:** +26 (`tests/test_free_filter.py`, `tests/test_macos_workflows.py`)
+
+## [3.9.3] – 2026-12-21
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+- **Testes:** +11 (`tests/test_mcp.py`, `tests/test_self_update.py`, `tests/test_updater.py`)
+
+## [3.9.1] – 2026-12-21
+
+### Corrigido – A roda do mouse rolava duas janelas ao mesmo tempo
+- **Só a janela sob o mouse rola:** com a aba *Configurações* aberta, girar a roda numa segunda janela (saves, conquistas, listas, qualquer diálogo) também rolava a página de configurações atrás. A página ouvia cada evento de roda do programa inteiro. Agora ela só rola quando o mouse está sobre ela; uma caixa de texto ou lista da página que ainda pode rolar fica com a roda, e uma lista suspensa ou campo numérico não move mais a página ao mudar de valor.
+- **Tests:** +11 (`tests/test_wheel_scope.py`)
 
 ## [3.9.0] – 2026-12-21
 

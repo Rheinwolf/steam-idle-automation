@@ -1,4 +1,4 @@
-// Plain-text savegames, cheat menu and mods (v4.0.1) – mirror of tests/test_game_cheats.py.
+// Plain-text savegames, cheat menu and mods (v4.0.0) – mirror of tests/test_game_cheats.py.
 // tests/fixtures/shared/game_cheats_saves.json proves that both apps write the same result.
 import 'dart:convert';
 import 'dart:io';

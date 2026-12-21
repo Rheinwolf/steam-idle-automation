@@ -1,0 +1,12 @@
+{
+  "name": "steam-idle-automation",
+  "owner": { "name": "Rheinwolf" },
+  "description": "Claude plugin for Steam Idle Automation: ask how far your library is, find games, read the manual and – if you allow it – start and stop modes.",
+  "plugins": [
+    {
+      "name": "steam-idle",
+      "source": "./integrations/claude-plugin",
+      "description": "Connects Claude to the Steam Idle Automation program on this PC."
+    }
+  ]
+}

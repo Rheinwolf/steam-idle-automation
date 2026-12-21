@@ -1,4 +1,4 @@
-"""Window „Cheats & plain text" (v4.0.1, Tk). All rules are in :mod:`game_cheats` and :mod:`game_mods`;
+"""Window „Cheats & plain text" (v4.0.0, Tk). All rules are in :mod:`game_cheats` and :mod:`game_mods`;
 this file only draws them, so the move to another window toolkit replaces nothing but this file.
 """
 from __future__ import annotations

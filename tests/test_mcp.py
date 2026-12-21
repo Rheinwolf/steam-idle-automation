@@ -4,8 +4,10 @@ import io
 import json
 import os
 import socket
+import subprocess
 import sys
 import tempfile
+import textwrap
 import time
 import unittest
 import urllib.error
@@ -103,6 +105,7 @@ class CoreTests(unittest.TestCase):
         err, data = tool(self.core, "get_status")
         self.assertFalse(err)
         self.assertFalse(data["ai_control_allowed"])
+        self.assertEqual(data["language"], "en")
         self.assertEqual(data["playtime"]["slots"], 29)
 
     def test_search_filters_sorts_and_pages_the_whole_list(self):
@@ -359,6 +362,47 @@ class StdioTests(unittest.TestCase):
             outside.write_text(json.dumps({"ai_enabled": True, "ai_key": "x"}))
             (self.folder / "config.json").symlink_to(outside)
             self.assertEqual(mcp_stdio.read_connection(self.folder), (False, 8766, ""))
+
+    def test_bridge_needs_no_further_import_after_the_start(self):
+        """v3.9.3: an update swaps the program files while the AI app keeps the bridge running."""
+        code = textwrap.dedent("""
+            import json, sys
+            from pathlib import Path
+            from steam_idle import mcp_stdio
+            proxy = mcp_stdio.Proxy(Path(sys.argv[1]))
+            mcp_stdio._load_everything(proxy)
+            late = []
+            class Watch:
+                def find_spec(self, name, path=None, target=None):
+                    late.append(name)
+            sys.meta_path.insert(0, Watch())
+            def ask(method, **params):
+                return proxy.forward({"jsonrpc": "2.0", "id": 1, "method": method, "params": params})
+            online = ask("tools/list")
+            (Path(sys.argv[1]) / "config.json").write_text(json.dumps(
+                {"ai_enabled": True, "ai_port": int(sys.argv[2]), "ai_key": "sia_wrong"}))
+            refused = ask("tools/call", name="get_status", arguments={})
+            (Path(sys.argv[1]) / "config.json").write_text("{}")
+            offline = ask("tools/call", name="get_status", arguments={})
+            ask("resources/list")
+            print(json.dumps([late, len(online["result"]["tools"]), "result" in refused, "result" in offline]))
+        """)
+        port, key = free_port(), ai_server.generate_key()
+        server = ai_server.AiServer(FakeBridge(), version="9.9.9", control_allowed=lambda: False)
+        server.start(port, key)
+        try:
+            with tempfile.TemporaryDirectory() as tmp:
+                (Path(tmp) / "config.json").write_text(json.dumps(
+                    {"ai_enabled": True, "ai_port": port, "ai_key": key}))
+                res = subprocess.run([sys.executable, "-c", code, tmp, str(port)], capture_output=True, text=True,
+                                     timeout=60, env={**os.environ, "PYTHONPATH": str(ROOT / "src")})
+        finally:
+            server.stop()
+        self.assertEqual(res.returncode, 0, res.stderr)
+        late, tools, refused, offline = json.loads(res.stdout.strip().splitlines()[-1])
+        self.assertEqual(late, [])
+        self.assertGreater(tools, 3)
+        self.assertTrue(refused and offline)
 
     def test_garbage_line_gives_parse_error(self):
         inp = io.BytesIO(b"not json\n")

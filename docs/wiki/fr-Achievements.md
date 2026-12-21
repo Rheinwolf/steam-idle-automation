@@ -19,6 +19,14 @@
 | Ordre naturel (`achievements_natural`) | les courants d'abord |
 | Ordre (`achievements_order`) | progression, plus/moins de succès, plus d'ouverts, nom, aléatoire |
 
+## Rythme de déblocage comme une vraie partie (3.9.7)
+
+Pour le mode Succès : l'ordre et les pauses suivent une vraie partie au lieu d'un nombre fixe de secondes. Chaque jeu reste ouvert tout ce temps et occupe sa place. Prévu pour les succès solo de ton propre compte ; la liste d'exclusion (jeux multijoueur et anti-triche) reste valable.
+
+- **Ordre et pauses d'après les taux de déblocage mondiaux :** les succès courants d'abord, et plus le suivant est rare, plus la pause est longue. Tu choisis les heures par jeu ou les minutes moyennes par succès.
+- **Ou comme le profil public d'un ami :** le même ordre et les mêmes pauses que ses dates de déblocage, plus vite si tu veux. Les succès que l'ami n'a pas et les jeux que le profil ne montre pas suivent les taux mondiaux ou restent verrouillés – à toi de choisir.
+- **Désactivé par défaut, chaque valeur réglable :** nouveau groupe *Rythme de déblocage (comme une vraie partie)* dans les réglages avec variation aléatoire, pause minimale et maximale et aperçu en direct (`ach_pace_*` dans `config.json`). La liste d'exclusion s'applique toujours, une exécution arrêtée reprend plus tard et Steam affiche comme toujours la vraie date de déblocage.
+
 ## Listes
 
 Onglets **Tous / Ouverts / Terminés / Vérifiés / Ignorés**. *Vérifiés* = jeux où rien n'a pu être débloqué (ex. succès protégés par le serveur).

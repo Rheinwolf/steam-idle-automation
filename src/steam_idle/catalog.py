@@ -61,6 +61,13 @@ DETAILS_MAX_FAILURES = 8        # failed requests in a row before the details ph
 DETAILS_TTL_SECONDS = 24 * 3600  # store details (price, discount …) are asked again once a day
 DETAILS_FRESH_FOR_FREE = 48 * 3600   # Free Packages trusts catalog prices this long
 STORE_COUNTRY = "DE"
+# v3.9.2: store details carry everything the Store search filters on (reviews, release date,
+# platforms, tags, categories, developer/publisher). Apps answered before have version 0/1 and
+# are asked once more – about 25 minutes for the whole catalog.
+# v3.9.4: version 3 adds the supported languages (Free Packages fine filter).
+DETAILS_VERSION = 3
+TAGS_KEPT = 20                  # the store page shows 20 tags per app, ordered by votes
+PLATFORM_WINDOWS, PLATFORM_MAC, PLATFORM_LINUX, PLATFORM_VR = 1, 2, 4, 8
 CATEGORY_ACHIEVEMENTS = 22
 CATEGORY_CARDS = 29
 
@@ -107,6 +114,20 @@ class CatalogApp:
     # v3.8.8: "Coming soon" (None = details from before v3.8.8, not asked yet). Steam calls
     # thousands of never-released games "free" – there is nothing to add to an account yet.
     coming_soon: Optional[bool] = None
+    # v3.9.2: what the Store search filters on (dv = DETAILS_VERSION of the answer)
+    orig: int = -1                       # price before the discount in cents (-1 = none shown)
+    released: int = 0                    # Steam release date (Unix time, 0 = unknown)
+    rv_pct: int = -1                     # positive reviews in percent (-1 = no reviews)
+    rv_count: int = 0                    # number of reviews
+    platforms: int = 0                   # PLATFORM_* bits
+    deck: int = 0                        # Steam Deck: 0 unknown, 1 unsupported, 2 playable, 3 verified
+    tags: tuple = ()                     # tag IDs, most voted first
+    cats: tuple = ()                     # store category IDs (players, features, controller)
+    dev: str = ""                        # developers, comma separated
+    pub: str = ""                        # publishers, comma separated
+    langs: tuple = ()                    # v3.9.4: ELanguage numbers the app supports at all
+    audio: tuple = ()                    # … and those with full audio
+    dv: int = 0
 
     @property
     def kind_name(self) -> str:
@@ -144,7 +165,42 @@ def _app_to_json(e: CatalogApp) -> dict:
                 out["parent"] = e.parent
             if e.coming_soon is not None:
                 out["soon"] = e.coming_soon
+            if e.dv:
+                out["dv"] = e.dv
+            if e.orig >= 0 and e.orig != e.price:
+                out["orig"] = e.orig
+            if e.released:
+                out["rel"] = e.released
+            if e.rv_pct >= 0:
+                out["rvp"] = e.rv_pct
+                out["rvn"] = e.rv_count
+            if e.platforms:
+                out["plat"] = e.platforms
+            if e.deck:
+                out["deck"] = e.deck
+            if e.tags:
+                out["tags"] = list(e.tags)
+            if e.cats:
+                out["cats"] = list(e.cats)
+            if e.dev:
+                out["dev"] = e.dev
+            if e.pub:
+                out["pub"] = e.pub
+            if e.langs:
+                out["langs"] = list(e.langs)
+            if e.audio:
+                out["audio"] = list(e.audio)
     return out
+
+
+def _ints(raw: Any) -> tuple:
+    out = []
+    for v in raw if isinstance(raw, list) else []:
+        try:
+            out.append(int(v))
+        except (TypeError, ValueError):
+            pass
+    return tuple(out)
 
 
 def _app_from_json(val: dict) -> CatalogApp:
@@ -159,7 +215,17 @@ def _app_from_json(val: dict) -> CatalogApp:
         discount=int(val.get("discount") or 0), package=int(val.get("package") or 0),
         parent=int(val.get("parent") or 0), store_ach=store_ach if isinstance(store_ach, bool) else None,
         cards=val.get("cards") is True, details_at=float(val.get("details_at") or 0.0),
-        coming_soon=soon if isinstance(soon, bool) else None)
+        coming_soon=soon if isinstance(soon, bool) else None,
+        orig=int(val["orig"]) if isinstance(val.get("orig"), int) else -1,
+        released=int(val.get("rel") or 0) if isinstance(val.get("rel"), int) else 0,
+        rv_pct=int(val["rvp"]) if isinstance(val.get("rvp"), int) else -1,
+        rv_count=int(val.get("rvn") or 0) if isinstance(val.get("rvn"), int) else 0,
+        platforms=int(val.get("plat") or 0) if isinstance(val.get("plat"), int) else 0,
+        deck=int(val.get("deck") or 0) if isinstance(val.get("deck"), int) else 0,
+        tags=_ints(val.get("tags")), cats=_ints(val.get("cats")),
+        dev=str(val.get("dev") or ""), pub=str(val.get("pub") or ""),
+        langs=_ints(val.get("langs")), audio=_ints(val.get("audio")),
+        dv=int(val.get("dv") or 0) if isinstance(val.get("dv"), int) else 0)
 
 
 class SteamCatalog:
@@ -205,10 +271,15 @@ class SteamCatalog:
         # as never asked – Free Packages leaves them out until it is known.
         never = sorted(a for a, e in self.apps.items()
                        if not e.details_at or (e.free_now and e.coming_soon is None))
+        # v3.9.2 / v3.9.4: store apps answered by an older version lack some fields
+        upgrade = sorted(a for a, e in self.apps.items()
+                         if e.details_at and e.kind is not None and e.kind >= 0 and e.dv < DETAILS_VERSION
+                         and not (e.free_now and e.coming_soon is None)
+                         and stamp - e.details_at <= DETAILS_TTL_SECONDS)
         old = sorted((e.details_at, a) for a, e in self.apps.items()
                      if e.details_at and stamp - e.details_at > DETAILS_TTL_SECONDS
                      and not (e.free_now and e.coming_soon is None))
-        return never + [a for _, a in old]
+        return never + upgrade + [a for _, a in old]
 
     def profile_candidates(self) -> dict[int, int]:
         """Apps the Steam-profile check should visit -> their achievement count.
@@ -282,6 +353,7 @@ class SteamCatalog:
         if int(item.get("success") or 0) != 1:
             entry.kind = KIND_NO_STORE
             entry.coming_soon = None
+            entry.dv = DETAILS_VERSION
             return []
         try:
             entry.kind = int(item.get("type") or 0)
@@ -301,6 +373,11 @@ class SteamCatalog:
             entry.discount = int(best.get("discount_pct") or 0)
         except (TypeError, ValueError):
             entry.discount = 0
+        try:
+            entry.orig = int(best["original_price_in_cents"]) if "original_price_in_cents" in best else entry.price
+        except (TypeError, ValueError):
+            entry.orig = entry.price
+        self._set_search_fields(entry, item, release)
         try:
             entry.package = int(best.get("packageid") or 0)
         except (TypeError, ValueError):
@@ -324,6 +401,70 @@ class SteamCatalog:
                 except (TypeError, ValueError):
                     pass
         return sorted(set(demos))
+
+    @staticmethod
+    def _set_search_fields(entry: CatalogApp, item: dict, release: dict) -> None:
+        """v3.9.2: reviews, release date, platforms, tags, categories, developer and publisher."""
+        entry.dv = DETAILS_VERSION
+        try:
+            entry.released = int(release.get("steam_release_date") or release.get("original_release_date") or 0)
+        except (TypeError, ValueError):
+            entry.released = 0
+        reviews = item.get("reviews") if isinstance(item.get("reviews"), dict) else {}
+        summary = reviews.get("summary_filtered") if isinstance(reviews.get("summary_filtered"), dict) else {}
+        try:
+            count = int(summary.get("review_count") or 0)
+            entry.rv_count = count
+            entry.rv_pct = int(summary.get("percent_positive") or 0) if count > 0 else -1
+        except (TypeError, ValueError):
+            entry.rv_count, entry.rv_pct = 0, -1
+        plat = item.get("platforms") if isinstance(item.get("platforms"), dict) else {}
+        bits = 0
+        if plat.get("windows") is True:
+            bits |= PLATFORM_WINDOWS
+        if plat.get("mac") is True:
+            bits |= PLATFORM_MAC
+        if plat.get("steamos_linux") is True:
+            bits |= PLATFORM_LINUX
+        vr = plat.get("vr_support")
+        if isinstance(vr, dict) and vr:
+            bits |= PLATFORM_VR
+        entry.platforms = bits
+        try:
+            entry.deck = int(plat.get("steam_deck_compat_category") or 0)
+        except (TypeError, ValueError):
+            entry.deck = 0
+        tags = item.get("tags") if isinstance(item.get("tags"), list) else []
+        ordered = sorted((t for t in tags if isinstance(t, dict)), key=lambda t: -int(t.get("weight") or 0))
+        ids = _ints([t.get("tagid") for t in ordered]) or _ints(item.get("tagids"))
+        entry.tags = ids[:TAGS_KEPT]
+        cats = item.get("categories") if isinstance(item.get("categories"), dict) else {}
+        all_cats: set[int] = set()
+        for key in ("supported_player_categoryids", "feature_categoryids", "controller_categoryids"):
+            all_cats.update(_ints(cats.get(key)))
+        entry.cats = tuple(sorted(all_cats))
+        basic = item.get("basic_info") if isinstance(item.get("basic_info"), dict) else {}
+
+        def names(key: str) -> str:
+            seen: list[str] = []
+            for who in basic.get(key) or []:
+                name = str(who.get("name") or "").strip() if isinstance(who, dict) else ""
+                if name and name not in seen:
+                    seen.append(name)
+            return ", ".join(seen)
+
+        entry.dev, entry.pub = names("developers"), names("publishers")
+        # v3.9.4: interface, full audio or subtitles in a language count as "supported"
+        langs: set[int] = set()
+        audio: set[int] = set()
+        for row in item.get("supported_languages") or []:
+            if not isinstance(row, dict) or not isinstance(row.get("elanguage"), int) or row["elanguage"] < 0:
+                continue
+            if row.get("supported") or row.get("full_audio") or row.get("subtitles"):
+                langs.add(row["elanguage"])
+            if row.get("full_audio"):
+                audio.add(row["elanguage"])
+        entry.langs, entry.audio = tuple(sorted(langs)), tuple(sorted(audio))
 
     def add_found(self, appid: int) -> bool:
         """An app found through another one (a game's demo). True when it is new to the catalog."""
@@ -419,7 +560,9 @@ def fetch_store_items(appids: list[int], opener: Callable[..., Any] = urllib.req
     """Store details of up to 200 apps (no key). Apps Steam leaves out come back as ``{"success": 0}``."""
     req = {"ids": [{"appid": a} for a in appids],
            "context": {"language": "english", "country_code": country},
-           "data_request": {"include_basic_info": False, "include_release": True}}
+           "data_request": {"include_basic_info": True, "include_release": True, "include_reviews": True,
+                            "include_platforms": True, "include_tag_count": TAGS_KEPT,
+                            "include_supported_languages": True}}
     url = STORE_ITEMS_URL + "?" + urllib.parse.urlencode({"input_json": json.dumps(req, separators=(",", ":"))})
     data = _get_json(url, opener, timeout=60)
     items = (data.get("response") or {}).get("store_items") or []

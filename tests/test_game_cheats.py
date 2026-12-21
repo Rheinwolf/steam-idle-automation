@@ -1,4 +1,4 @@
-"""Plain-text savegames, cheat menu and mods (v4.0.1). All saves here are made up."""
+"""Plain-text savegames, cheat menu and mods (v4.0.0). All saves here are made up."""
 import base64
 import gzip
 import hashlib

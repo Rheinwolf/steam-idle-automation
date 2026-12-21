@@ -104,16 +104,28 @@ Ask an AI about your idling instead of clicking through lists: *"How far is my l
 The program speaks **MCP** (Model Context Protocol), the open standard that Claude, ChatGPT/Codex, Gemini CLI, Cursor, VS Code, Windsurf, LM Studio and many more understand. One interface for every AI – none of them needs its own.
 
 1. *Settings → AI assistants (MCP) → Allow AI assistants.*
-2. Click **Connect Claude Desktop** – or **Other AI apps…**, pick your app and copy the text it shows.
-3. Quit the AI app completely and start it again. Ask: *"How far is Steam Idle Automation?"*
+2. Click **Connect Claude** → **Open extension in Claude** and confirm *Install* in Claude. Another AI app: **Other AI apps…**, pick it and copy the text it shows.
+3. The window shows three lamps; the third turns green as soon as Claude was there. Ask Claude: *"How far is my Steam library?"*
 
 - **Always (read-only):** status of all three modes with time left · search the big lists (thousands of games) by name, state, progress, hours or open achievements · statistics of a list · find one game everywhere · the log (secrets filtered) · events (run finished, target reached, packages added) · this manual in 17 languages.
 - **Only with *Allow control*:** start/stop Playtime, Achievements and Free Packages · reload the library · games at once · start/stop one game. Achievements additionally need a *yes* from you in the chat: the AI must ask first.
 - **Off by default.** Control is a second, separate switch (asks once).
 - Listens on **127.0.0.1 only** – nothing on your network or the internet can reach it.
 - Never hands out the Steam Web API key, login cookies, the phone code or its secret. Log lines are filtered.
-- 📖 [Wiki: AI assistants (MCP)](https://github.com/Rheinwolf/steam-idle-automation/wiki/AI-Assistants) · [docs/MCP.md](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/MCP.md) · [Claude Skill](https://github.com/Rheinwolf/steam-idle-automation/tree/main/integrations/claude-skill)
+- 📖 [Wiki: AI assistants (MCP)](https://github.com/Rheinwolf/steam-idle-automation/wiki/AI-Assistants) · [docs/MCP.md](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/MCP.md) · [Claude plugin](https://github.com/Rheinwolf/steam-idle-automation/tree/main/integrations/claude-plugin)
 
+## ⌨️ Command line & server mode (new in 3.9.8)
+
+Start, stop and watch everything by typing commands, or let the program run without a window, for example on a home server. Steam must run there and be logged in. Only this computer and your user account can use it.
+
+```bash
+steam-idle status
+steam-idle start playtime
+steam-idle serve playtime
+```
+
+- **Docker image:** `ghcr.io/rheinwolf/steam-idle-automation:server` with Steam and a browser window for signing in. You sign in yourself. Signing in and idling in the container are not tested with a real account yet.
+- 📖 [Wiki: Command line & server mode](https://github.com/Rheinwolf/steam-idle-automation/wiki/Command-Line-and-Server)
 
 ## Roadmap
 
@@ -263,6 +275,15 @@ The program speaks **MCP** (Model Context Protocol), the open standard that Clau
 | 3.8.8 | Fix: Free Packages no longer lists unreleased ("Coming soon") games | ✅ |
 | 3.8.9 | Cache & Steam catalog in one place, profile check no longer restarts at the library | ✅ |
 | 3.9.0 | Own Savegames tab: search the whole library, edit, back up or open saves in one click; right-click → Edit save | ✅ |
+| 3.9.1 | Fix: mouse wheel scrolled the window behind a dialog as well | ✅ |
+| 3.9.2 | Store search tab: whole Steam catalog, filters, presets, hide owned games | ✅ |
+| 3.9.3 | Update window shows shared changes; one-click update for all-users installations | ✅ |
+| 3.9.4 | Free Packages: fine filter by rating, tags and language, playtests, pause while you play | ✅ |
+| 3.9.5 | Idling pauses while you play on another device (e.g. Steam Deck) | ✅ |
+| 3.9.6 | Collections fill themselves by rules (demos, 100 %, genre, tags, rating …), with preview and backup | ✅ |
+| 3.9.7 | Unlock pace like a playthrough: order and pauses from the worldwide rates or a friend's public profile | ✅ |
+| 3.9.8 | Command line and server mode without a window, plus a Docker image with Steam | ✅ |
+| 3.9.9 | AI assistants in the Flutter program too; real Claude plugin in every release; connect window with lamps | ✅ |
 
 ## For developers
 

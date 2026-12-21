@@ -9,6 +9,61 @@ O Steam Idle Automation é formado por dois programas independentes, cada um com
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.9.9] – 2026-12-21
+
+### Novo – Assistentes de IA nos dois programas, com um plugin de verdade para o Claude
+- **No Flutter também:** o programa Flutter agora tem a mesma interface de IA do programa Python, com as mesmas regras: só este PC, chave própria, controle desligado por padrão, conquistas só depois do seu *sim*.
+- **O botão de conectar mostra o que acontece:** uma pequena janela com três luzes testa o programa, entrega a extensão ao Claude e fica verde assim que o Claude realmente apareceu. Antes o botão trabalhava em silêncio e parecia quebrado.
+- **Um plugin de verdade:** uma extensão para o app Claude (`.mcpb`, um clique) e um plugin para o Claude Code (marketplace `Rheinwolf/steam-idle-automation`). Ele nunca mantém o programa aberto, então não atrapalha mais as atualizações. O arquivo mais novo vai em cada versão, com link próprio.
+- **Mais opções** em *Avançado*: quais ferramentas uma IA pode usar, entradas por resposta, chaves erradas até o bloqueio, tempo de bloqueio, botão de teste. A versão mais nova do MCP (2026-07-28) é aceita ao lado das antigas.
+- **Linha de status, `/sia-reload`, resiste a atualizações:** o Claude Code mostra *Steam Idle Automation carregado e em execução* com um pequeno resumo (17 idiomas, opções com `/sia-bar`). `/sia-reload` chama o programa, e o Claude comenta ao vivo, no seu idioma, o que funciona. O plugin e a extensão sobrevivem a uma atualização, reconectam sozinhos e explicam o programa a um Claude que não o conhece.
+## [3.9.7] – 2026-12-21
+
+### Adicionado – Ritmo de desbloqueio como uma jogatina real
+- **Ordem e pausas pelas taxas mundiais de desbloqueio:** primeiro as conquistas comuns, e quanto mais rara a próxima, maior a pausa. Você define as horas por jogo ou a média de minutos por conquista.
+- **Ou como o perfil público de um amigo:** a mesma ordem e as mesmas pausas das datas de desbloqueio dele, mais rápido se quiser. Conquistas que o amigo não tem e jogos que o perfil não mostra seguem as taxas mundiais ou continuam bloqueados – você escolhe.
+- **Desligado por padrão, cada valor ajustável:** novo grupo *Ritmo de desbloqueio (como uma jogatina)* nas configurações com variação aleatória, menor e maior pausa e prévia ao vivo (`ach_pace_*` em `config.json`). A lista de exclusão continua valendo, uma execução parada continua depois e a Steam mostra como sempre a data real de desbloqueio.
+
+## [3.9.6] – 2026-12-21
+
+### Adicionado – Coleções que se enchem sozinhas por regras
+- **“Todas as demos”, “todos com 100 % das conquistas”, “tudo com 90 % ou mais de aprovação”:** em *🏷 Organizar coleções*, cada regra mantém uma coleção da Steam cheia – ou uma por gênero, tag principal, avaliação, tipo, ano de lançamento ou desenvolvedora.
+- **Modelos e editor de regras:** 11 regras prontas em *De um modelo* ou as suas próprias com 23 condições (tipo, gênero, tags, avaliação, conquistas, tempo de jogo, preço, Steam Deck, coleções próprias …), ligadas por “todas” ou “pelo menos uma”. Tamanho mínimo, “só os 20 melhores” e exceções ficam em *Avançado*; o número de jogos que combinam aparece ao vivo.
+- **Nada sem prévia e backup:** a prévia mostra cada jogo que entra (＋) ou sai (−), só as coleções alteradas são gravadas e o backup é comparado antes com o original. Enquanto faltarem dados da loja, a gravação fica bloqueada. Suas próprias coleções nunca são tocadas.
+
+## [3.9.5] – 2026-12-21
+
+### Adicionado – Pausa enquanto você joga em outro dispositivo
+- **O idle pausa quando um jogo roda no seu Steam Deck, notebook ou segundo PC** e continua dois minutos depois de você fechá-lo. Jogos em idle neste programa nunca contam, embora a Steam também os mostre como «jogando».
+- **Duas fontes:** seus dispositivos Steam conectados (login da Steam; mostra o dispositivo e funciona até quando o Deck roda justamente o jogo em idle aqui) e seu perfil Steam (chave Web API, perfil público). Falta de resposta nunca vale como «não está jogando».
+- **Ajustável** em *Configurações → Jogando em outro dispositivo*: pausar ou só registrar, por função (tempo de jogo, conquistas, cartas), intervalo, tempo de espera, o que fazer se a Steam não responder, jogos fora da Steam, dispositivos que não contam. *Verificar agora* mostra o que a Steam informa. Todas as opções em `config.json` (`other_device_*`).
+
+## [3.9.4] – 2026-12-21
+
+### Adicionado – Filtro fino para Free Packages
+- **Filtrar por avaliação, tags e idioma:** O Free Packages pode ser refinado por avaliação mínima (parcela de análises positivas, número mínimo de análises), tags desejadas e indesejadas e idiomas, se quiser só com dublagem completa. Em DLC e demos sem análises próprias vale a avaliação do jogo base. Nada é jogado fora: afrouxe o filtro e os títulos voltam na hora.
+- **Playtests são um tipo próprio:** desligado por padrão. O programa entra direto nos playtests abertos; nos fechados só pede acesso se você permitir. Eles não contam para o limite de ativações da Steam.
+- **O resgate pausa enquanto você joga:** quando roda um jogo que o programa não iniciou, o resgate espera e continua assim que você o fecha, se quiser só depois de alguns minutos extras. Ligado por padrão.
+- **Depois de atualizar:** o catálogo pergunta uma vez à Steam os idiomas de todos os títulos (cerca de 25 minutos em segundo plano). Todas as opções ficam em `config.json` (`free_*`).
+
+## [3.9.3] – 2026-12-21
+
+### Corrigido – Janela de atualização e atualização com um clique
+- **A janela de atualização mostra todas as novidades:** primeiro as mudanças comuns aos dois programas, depois as próprias. Antes ela só mostrava a seção do próprio programa – onde quase sempre estava “Sem mudanças próprias”.
+- **Atualização com um clique em instalações “para todos os usuários”:** em *Arquivos de Programas* o programa não pode alterar os próprios arquivos, então o atualizador integrado desistia e só baixava o Setup. Agora o Windows pergunta uma vez se as alterações são permitidas (*Sim*), os arquivos são trocados em segundos e o programa reinicia – sem Setup, e os jogos em execução continuam. *Não* não muda nada. O arquivo de atualização é verificado de novo (SHA-256) antes da troca.
+- **Chega de “o programa está em execução, feche-o”:** onde ainda é preciso um Setup, o programa agora fecha primeiro e depois o inicia; o Setup espera em vez de perguntar. Uma versão recém-lançada cujo arquivo de atualização ainda está sendo enviado é oferecida assim que o arquivo estiver disponível.
+- **Um app de IA conectado não conta mais como “o programa está em execução”:** o Claude Desktop e apps parecidos mantêm aberta uma pequena ponte invisível (`SteamIdleAutomation.exe --mcp`). O Setup a confundia com o programa e, ao fechá-la, o app de IA reclamava. Agora ela continua conectada durante a atualização com um clique e durante o Setup, e segue funcionando depois.
+- **Vindo da 3.9.2 ou anterior:** a versão antiga ainda se atualiza do jeito antigo, então uma instalação “para todos os usuários” precisa do Setup uma última vez.
+
+## [3.9.2] – 2026-12-21
+
+### Adicionado – Aba Busca na loja
+- **Pesquisar em todo o catálogo Steam:** uma nova aba principal pesquisa offline todos os apps da loja em cache – filtros de tipo, preço, desconto, número de conquistas, nota e número de análises, data de lançamento, plataformas, Steam Deck, tags, categorias, desenvolvedora e publicadora, além de uma linha de busca (`troféus>=5000 preço<=2`).
+- **Ocultar jogos da biblioteca** (ligado por padrão) e uma predefinição para os **jogos de verdade mais baratos** que aumentam a contagem de jogos da Steam (sem free-to-play, ordenados por preço, limite ajustável) – ao contrário dos Free Packages, são jogos pagos completos.
+- **Predefinições, predefinições próprias, exportação CSV**, colunas à escolha com preço por conquista, clique duplo abre a página da loja; todas as opções em `config.json` (`store_search_*`).
+- **Depois de atualizar:** o catálogo pede uma vez à Steam os novos campos (análises, lançamento, plataformas, tags; cerca de 25 minutos em segundo plano). Os nomes das tags vêm da Steam e ficam 7 dias em cache.
+- **Testes:** +33 Python (`tests/test_store_search.py`), +13 Flutter (`test/store_search_test.dart`, `test/l10n_test.dart`)
+
 ## [3.9.0] – 2026-12-21
 
 ### Adicionado – Saves ganham uma aba própria

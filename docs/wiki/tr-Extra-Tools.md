@@ -26,8 +26,16 @@ Boş alanıyla her Steam kütüphane klasörü, boyuta ve son oynanmaya göre he
 ## 🗂 Koleksiyonları düzenleme (3.2.4, isteğe bağlı)
 İşaretlenen kurallara göre ek Steam koleksiyonları oluşturur: tür, oyun süresi grupları, kurulu, ücretsiz lisanslar, %100 başarım. **Varsayılan olarak hiçbir şey olmaz.** Kendi koleksiyonlarınıza asla dokunulmaz – program yalnızca kendi önekiyle (`SIA · `) koleksiyon yazar. Steam kapalı olmalıdır; önce bir yedek oluşturulur, *Yedeği geri yükle* değişiklikleri geri alır.
 
+### Kurallara göre kendiliğinden dolan koleksiyonlar (3.9.6)
+- **“Tüm demolar”, “başarımları %100 olan tüm oyunlar”, “%90 ve üzeri puanlı her şey”:** *🏷 Koleksiyonları düzenle* bölümünde her kural bir Steam koleksiyonunu dolu tutar – ya da tür, ana etiket, değerlendirme, içerik türü, çıkış yılı veya geliştirici başına bir tane.
+- **Şablonlar ve kural düzenleyici:** *Şablondan* altında 11 hazır kural ya da 23 koşuldan kendi kuralların (içerik türü, tür, etiketler, değerlendirme, başarımlar, oynama süresi, fiyat, Steam Deck, kendi koleksiyonların …); “hepsi” veya “en az biri” ile birleştirilir. En küçük boyut, “yalnızca en iyi 20” ve istisnalar *Gelişmiş* altındadır; uyan oyun sayısı anında görünür.
+- **Önizleme ve yedek olmadan hiçbir şey yazılmaz:** önizleme giren (＋) ve çıkan (−) her oyunu gösterir, yalnızca değişen koleksiyonlar yazılır ve yedek önce aslıyla karşılaştırılır. Mağaza verileri eksik olduğu sürece yazma kilitlidir. Kendi koleksiyonlarına asla dokunulmaz.
+
 ## 🧹 Steam artıkları
 Boş `shadercache` klasörlerini ve kaldırılan oyunların sahipsiz kayıt defteri anahtarlarını siler (varsayılan açık, `cleanup_steam_leftovers`). *Steam artıklarını temizle* ve *Steam'i yeniden başlat* düğmeleri.
+
+## 🔎 Mağaza araması (3.9.2)
+**📊 İstatistikler**'den sonra kendi ana sekmesi: önbellekteki tüm Steam kataloğunu (~200.000 uygulama) çevrimdışı arar. Tür, fiyat, indirim, başarımlar, incelemeler, çıkış tarihi, platformlar, Steam Deck, etiketler, kategoriler, geliştirici ve yayıncıya göre filtre – ya da `kupa>=5000 fiyat<=2` gibi bir arama satırı. **Kütüphanedeki oyunları gizle** varsayılan olarak açık. Hazır ayarlar: *5000+ başarım*, *oyun sayısı için en ucuz oyunlar* (gerçek ücretli oyunlar, free-to-play yok, fiyata göre), *iyi puanlı ve ucuz* ve diğerleri; kendi ayarlarınızı kaydedin. Sütunlar, sıralama ve sınır *Görünüm seçenekleri*'nde; CSV dışa aktarma. İlk seferde katalog ek alanları bir kez getirir (arka planda yaklaşık 25 dakika).
 
 ## 🔎 Her sütunda arama (3.0.2)
 Her tabloda her sütunda bir arama alanı vardır: metin, `!kelime` (hariç), `>20`, `<5`, `5..10`, `a | b` (veya).

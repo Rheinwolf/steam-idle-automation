@@ -47,6 +47,9 @@
 | `price_source` / `price_goal` / `price_max_hours` / `price_country` / `itad_key` | `regular` / 0.00 / 0 / `DE` / 空 | 每小時價格目標 |
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | 開 / 14 / 2.0 | 退款保護 |
 | `pause_when_playing` / `pause_ignore` | 開 / 空 | 你玩時暫停 |
+| `other_device_enabled` / `other_device_action` / `other_device_modes` | 開 / `pause` (`notify`) / `playtime, achievements, cards` | 在其他裝置上玩遊戲 |
+| `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | 兩次檢查的間隔（秒） / 遊戲結束後的等待時間（分鐘） / 沒有回應多少分鐘後繼續（0 = 一直等待） |
+| `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | 開 / 開 / 關 / 空 | 查詢我已登入的 Steam 裝置（Steam 登入） / 查詢 Steam 個人檔案（Web API 金鑰） / 也計入非 Steam 遊戲（僅裝置清單） / 不計入的裝置 |
 
 ## 成就
 | 鍵 | 預設值 | 含義 |
@@ -55,6 +58,19 @@
 | `achievements_max` | 0 | 每款遊戲最多，0 = 全部 |
 | `achievements_delay_seconds` / `achievements_delay_max_seconds` | 0 / 0 | 成就之間的停頓 |
 | `achievements_natural` | 關 | 常見的優先 |
+| `ach_pace_mode` | `manual` | 順序和間隔: `manual` = 手動（自訂秒數） / `global` = 依全球解鎖率 / `friend` = 參照好友的公開個人檔案 |
+| `ach_pace_basis` | `game` | 時間設定方式 `game` = 每個遊戲的小時數 / `achievement` = 每個成就的平均分鐘數 |
+| `ach_pace_hours` | 10 | 一個遊戲全部成就的小時數 |
+| `ach_pace_minutes` | 15 | 每個成就的分鐘數（平均） |
+| `ach_pace_even_share` | 25 | 平均分配的時間比例（%） |
+| `ach_pace_jitter` | 30 | 每次間隔的隨機浮動（± %） |
+| `ach_pace_min_gap_seconds` | 20 | 最短間隔（秒） |
+| `ach_pace_max_gap_minutes` | 180 | 最長間隔（分鐘，0 = 不限） |
+| `ach_pace_first_delay_minutes` | 5 | 第一個成就之前的等待時間（分鐘） |
+| `ach_pace_friend` | – | 好友（SteamID64、個人檔案連結或自訂名稱） |
+| `ach_pace_friend_speed` | 1 | 速度（2 = 比好友快一倍） |
+| `ach_pace_missing` | `global` | 好友沒有的成就: `global` = 之後依全球解鎖率解鎖 / `skip` = 保持鎖定 |
+| `ach_pace_fallback` | `global` | 個人檔案中沒有某個遊戲的資料時: `global` = 使用全球解鎖率 / `skip` = 不處理該遊戲 |
 | `ach_count_library` | 開 | 統計收藏庫中所有成就 |
 | `ach_count_steam` | 開 | 依 Steam 個人檔案統計 (3.5.2) |
 | `catalog_cache` | 關 | 為 Steam 上的每個應用程式快取結果，而不只你的收藏庫 (3.6.2) |
@@ -72,6 +88,11 @@
 | `free_window_limit` / `free_window_minutes` / `free_cooldown_minutes` | 30 / 90 / 91 | Steam 的啟用限制 |
 | `free_max_item_rejections` | 3 | 被拒 N 次後自動跳過，0 = 從不 |
 | `free_request_delay` | 1.5 | 請求之間的秒數 |
+| `free_include_playtests` / `free_playtest_request` | 關 / 關 | Playtest 作為類型；申請封閉 Playtest 的存取 |
+| `free_min_rating` / `free_min_reviews` / `free_keep_unrated` / `free_rating_from_base` | 0 / 0 / 關 / 開 | 最低評價（%）、最少評論數、保留沒有評論的項目、使用主程式遊戲的評價 |
+| `free_tags_include` / `free_tags_exclude` / `free_tags_mode` | – / – / any | 想要 / 不想要的 Steam 標籤 ID；`any`（任一）或 `all`（全部） |
+| `free_languages` / `free_languages_mode` / `free_language_audio` / `free_keep_unknown` | – / any / 關 / 開 | Steam 語言編號；`any` 或 `all`、僅完整語音、保留沒有資訊的項目 |
+| `free_pause_when_playing` / `free_pause_resume_minutes` | 開 / 0 | 你玩遊戲時暫停領取；關閉遊戲後額外等待的分鐘數 |
 | `free_watch_hours` / `free_watch_claim` | 0 / 開 | 監視器 |
 | `pipeline_loop` | 開 | 連續循環:冷卻後領取下一批(其餘流程步驟已在 3.4.8 中移除) |
 
@@ -85,6 +106,8 @@
 | `save_editor_backup` / `_backup_keep` / `_full_backup`, `_confirm`, `_keep_types`, `_check_changed`, `_decompress`, `_hex_fallback`, `_max_mb`, `_sqlite_rows`, `_case` / `_regex` / `_keys` / `_values` / `_whole`, `_hex_width`, `_endian`, `_json_indent`, `_encoding`, `_registry`, `_list_all`, `_format_map` | true / 20 / false, true, true, true, true, true, 64, 5000, false/false/true/true/false, 16, little, auto, auto, true, false, "" | 存檔編輯器 (3.8.4) |
 | `savetab_show`, `_autoscan`, `_extra`, `_backups`, `_sort`, `_double` | all, true, true, true, name, edit | 💾 存檔 (3.9.0) |
 | `collections_rules` / `collections_prefix` | `tag`, `playtime` / `SIA · ` | 整理收藏夾 |
+| `collections_auto_rules` | [] | 收藏夾的自訂自動規則（3.9.6） |
+| `collections_min_size` | 2 | 內建規則的最小收藏夾（3.9.6） |
 | `cleanup_steam_leftovers` | 開 | Steam 殘留 |
 
 ## 手機遙控
@@ -102,6 +125,24 @@
 | `ai_control` | 關 | 允許控制（關 = 唯讀） |
 | `ai_port` | 8766 | 連接埠（僅 127.0.0.1） |
 | `ai_key` | – | 介面金鑰 |
+| `ai_blocked_tools` | `[]` | AI 可以使用什麼: 取消勾選後，任何 AI 應用都不再看到它。全部勾選 = 建議。 |
+| `ai_max_page` | 200 | 每次回答的最多項目 (10–1000) |
+| `ai_lock_tries` | 10 | 鎖定前允許的錯誤金鑰次數 (3–100) |
+| `ai_lock_seconds` | 60 | 鎖定時間，秒 (10–3600) |
+| `ai_plugin_link` | 關 | 讓 Claude 擴充功能/外掛自動找到位址和金鑰（僅限你的使用者帳戶的檔案） |
+
+## 命令列與伺服器模式 (3.9.8)
+| 鍵 | 預設值 | 含義 |
+|---|---|---|
+| `cli_enabled` | 開 | 此視窗回應命令列（建議） |
+| `cli_achievements` | 開 | 命令可以啟動成就解鎖（每次都必須加 --yes） |
+| `server_start` | `playtime` | 伺服器模式啟動 `playtime` / `achievements` / `both` / `resume` / `none` |
+| `server_wait_minutes` | 10 | 啟動時等待 Steam 及其登入的分鐘數（0 = 一直等） |
+| `server_check_seconds` | 60 | 檢查 Steam 是否仍在執行的間隔秒數（0 = 從不） |
+| `server_status_minutes` | 30 | 日誌中兩條狀態列之間的分鐘數（0 = 從不） |
+| `server_exit_when_done` | 關 | 沒有可做的事時結束伺服器模式 |
+| `server_remote` | 開 | 伺服器模式也提供手機遙控（如已開啟） |
+| `server_ai` | 開 | 伺服器模式也提供 AI 助手（如已開啟） |
 
 ## 快取
 | 鍵 | 預設值 | 含義 |

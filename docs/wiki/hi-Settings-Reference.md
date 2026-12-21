@@ -47,6 +47,9 @@
 | `price_source` / `price_goal` / `price_max_hours` / `price_country` / `itad_key` | `regular` / 0.00 / 0 / `DE` / ख़ाली | प्रति घंटा कीमत लक्ष्य |
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | चालू / 14 / 2.0 | रिफ़ंड सुरक्षा |
 | `pause_when_playing` / `pause_ignore` | चालू / ख़ाली | आप खेलें तो रुकें |
+| `other_device_enabled` / `other_device_action` / `other_device_modes` | चालू / `pause` (`notify`) / `playtime, achievements, cards` | दूसरे डिवाइस पर खेलना |
+| `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | दो जाँचों के बीच सेकंड / गेम ख़त्म होने के बाद प्रतीक्षा के मिनट / बिना उत्तर इतने मिनट बाद जारी रखें (0 = प्रतीक्षा करते रहें) |
+| `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | चालू / चालू / बंद / ख़ाली | मेरे साइन-इन Steam डिवाइस से पूछें (Steam लॉगिन) / Steam प्रोफ़ाइल से पूछें (Web API कुंजी) / Steam के बाहर के गेम भी गिनें (केवल डिवाइस सूची) / डिवाइस जो नहीं गिने जाते |
 
 ## उपलब्धियाँ
 | कुंजी | डिफ़ॉल्ट | अर्थ |
@@ -55,6 +58,19 @@
 | `achievements_max` | 0 | हर गेम अधिकतम, 0 = सभी |
 | `achievements_delay_seconds` / `achievements_delay_max_seconds` | 0 / 0 | उपलब्धियों के बीच विराम |
 | `achievements_natural` | बंद | आम वाली पहले |
+| `ach_pace_mode` | `manual` | क्रम और विराम: `manual` = मैनुअल (सेकंड में अपना विराम) / `global` = विश्वव्यापी अनलॉक दरों से / `friend` = किसी मित्र की सार्वजनिक प्रोफ़ाइल जैसा |
+| `ach_pace_basis` | `game` | समय इस रूप में `game` = प्रति गेम घंटे / `achievement` = प्रति उपलब्धि औसत मिनट |
+| `ach_pace_hours` | 10 | एक गेम की सभी उपलब्धियों के घंटे |
+| `ach_pace_minutes` | 15 | प्रति उपलब्धि मिनट (औसत) |
+| `ach_pace_even_share` | 25 | समय का बराबर बँटा हिस्सा (%) |
+| `ach_pace_jitter` | 30 | हर विराम में यादृच्छिक बदलाव (± %) |
+| `ach_pace_min_gap_seconds` | 20 | सबसे छोटा विराम (सेकंड) |
+| `ach_pace_max_gap_minutes` | 180 | सबसे लंबा विराम (मिनट, 0 = कोई सीमा नहीं) |
+| `ach_pace_first_delay_minutes` | 5 | पहली उपलब्धि से पहले प्रतीक्षा (मिनट) |
+| `ach_pace_friend` | – | मित्र (SteamID64, प्रोफ़ाइल लिंक या कस्टम नाम) |
+| `ach_pace_friend_speed` | 1 | गति (2 = मित्र से दोगुनी तेज़) |
+| `ach_pace_missing` | `global` | मित्र के पास न होने वाली उपलब्धियाँ: `global` = बाद में विश्वव्यापी दर से अनलॉक करें / `skip` = लॉक ही रहने दें |
+| `ach_pace_fallback` | `global` | जब प्रोफ़ाइल किसी गेम का कुछ न दिखाए: `global` = विश्वव्यापी दरें इस्तेमाल करें / `skip` = गेम को न छेड़ें |
 | `ach_count_library` | चालू | लाइब्रेरी की हर उपलब्धि गिनें |
 | `ach_count_steam` | चालू | Steam प्रोफ़ाइल की तरह गिनें (3.5.2) |
 | `catalog_cache` | बंद | केवल आपकी लाइब्रेरी नहीं, Steam के हर ऐप के उत्तर कैश करें (3.6.2) |
@@ -72,6 +88,11 @@
 | `free_window_limit` / `free_window_minutes` / `free_cooldown_minutes` | 30 / 90 / 91 | Steam की एक्टिवेशन सीमा |
 | `free_max_item_rejections` | 3 | N इनकार के बाद अपने-आप छोड़ें, 0 = कभी नहीं |
 | `free_request_delay` | 1.5 | अनुरोधों के बीच सेकंड |
+| `free_include_playtests` / `free_playtest_request` | बंद / बंद | प्रकार के रूप में प्लेटेस्ट; बंद वालों का एक्सेस माँगें |
+| `free_min_rating` / `free_min_reviews` / `free_keep_unrated` / `free_rating_from_base` | 0 / 0 / बंद / चालू | % में न्यूनतम रेटिंग, समीक्षाओं की न्यूनतम संख्या, बिना समीक्षा वाले टाइटल रखें, मूल गेम की रेटिंग लें |
+| `free_tags_include` / `free_tags_exclude` / `free_tags_mode` | – / – / any | चाहे / अनचाहे Steam टैग ID; `any` (कोई एक) या `all` (सभी) |
+| `free_languages` / `free_languages_mode` / `free_language_audio` / `free_keep_unknown` | – / any / बंद / चालू | Steam भाषा संख्याएँ; `any` या `all`, केवल पूरी आवाज़ के साथ, बिना जानकारी वाले टाइटल रखें |
+| `free_pause_when_playing` / `free_pause_resume_minutes` | चालू / 0 | आपके खेलते समय लेना रोकें; गेम बंद होने के बाद अतिरिक्त मिनट |
 | `free_watch_hours` / `free_watch_claim` | 0 / चालू | वॉचर |
 | `pipeline_loop` | चालू | लगातार लूप: कूलडाउन के बाद अगले पैकेज (बाकी पाइपलाइन चरण 3.4.8 में हटा दिए गए) |
 
@@ -85,6 +106,8 @@
 | `save_editor_backup` / `_backup_keep` / `_full_backup`, `_confirm`, `_keep_types`, `_check_changed`, `_decompress`, `_hex_fallback`, `_max_mb`, `_sqlite_rows`, `_case` / `_regex` / `_keys` / `_values` / `_whole`, `_hex_width`, `_endian`, `_json_indent`, `_encoding`, `_registry`, `_list_all`, `_format_map` | true / 20 / false, true, true, true, true, true, 64, 5000, false/false/true/true/false, 16, little, auto, auto, true, false, "" | सेवगेम एडिटर (3.8.4) |
 | `savetab_show`, `_autoscan`, `_extra`, `_backups`, `_sort`, `_double` | all, true, true, true, name, edit | 💾 सेव गेम (3.9.0) |
 | `collections_rules` / `collections_prefix` | `tag`, `playtime` / `SIA · ` | कलेक्शन व्यवस्थित करें |
+| `collections_auto_rules` | [] | संग्रहों के लिए अपने ऑटो नियम (3.9.6) |
+| `collections_min_size` | 2 | अंतर्निहित नियमों का सबसे छोटा संग्रह (3.9.6) |
 | `cleanup_steam_leftovers` | चालू | Steam के बचे-खुचे |
 
 ## फ़ोन रिमोट
@@ -102,6 +125,24 @@
 | `ai_control` | बंद | नियंत्रण की अनुमति (बंद = केवल पढ़ना) |
 | `ai_port` | 8766 | पोर्ट (सिर्फ़ 127.0.0.1) |
 | `ai_key` | – | इंटरफ़ेस की कुंजी |
+| `ai_blocked_tools` | `[]` | AI क्या इस्तेमाल कर सकता है: निशान हटाएँ, फिर कोई AI ऐप उसे नहीं देखेगा। सब चुने हुए = अनुशंसित। |
+| `ai_max_page` | 200 | हर जवाब में अधिकतम प्रविष्टियाँ (10–1000) |
+| `ai_lock_tries` | 10 | लॉक होने तक ग़लत कुंजियाँ (3–100) |
+| `ai_lock_seconds` | 60 | लॉक का समय, सेकंड में (10–3600) |
+| `ai_plugin_link` | बंद | Claude एक्सटेंशन/प्लगइन पता और कुंजी खुद ढूँढे (फ़ाइल सिर्फ़ आपके उपयोगकर्ता खाते के लिए) |
+
+## कमांड लाइन और सर्वर मोड (3.9.8)
+| कुंजी | डिफ़ॉल्ट | अर्थ |
+|---|---|---|
+| `cli_enabled` | चालू | यह विंडो कमांड लाइन को जवाब देती है (अनुशंसित) |
+| `cli_achievements` | चालू | कमांड उपलब्धियाँ अनलॉक करना शुरू कर सकते हैं (हर बार केवल --yes के साथ) |
+| `server_start` | `playtime` | सर्वर मोड शुरू करता है `playtime` / `achievements` / `both` / `resume` / `none` |
+| `server_wait_minutes` | 10 | शुरू में Steam और लॉगिन की प्रतीक्षा, मिनट में (0 = हमेशा) |
+| `server_check_seconds` | 60 | Steam अभी चालू है या नहीं, यह जाँचने का अंतराल, सेकंड में (0 = कभी नहीं) |
+| `server_status_minutes` | 30 | लॉग में दो स्थिति पंक्तियों के बीच मिनट (0 = कभी नहीं) |
+| `server_exit_when_done` | बंद | करने को कुछ न बचे तो सर्वर मोड बंद करें |
+| `server_remote` | चालू | सर्वर मोड फ़ोन रिमोट भी चलाता है (अगर वह चालू है) |
+| `server_ai` | चालू | सर्वर मोड AI सहायक भी चलाता है (अगर वे चालू हैं) |
 
 ## कैश
 | कुंजी | डिफ़ॉल्ट | अर्थ |

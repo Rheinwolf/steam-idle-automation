@@ -92,16 +92,28 @@ Interrogez une IA au lieu de parcourir des listes : *« Où en est ma bibliothè
 Le programme parle **MCP** (Model Context Protocol), le standard ouvert que comprennent Claude, ChatGPT/Codex, Gemini CLI, Cursor, VS Code, Windsurf, LM Studio et bien d'autres. Une seule interface pour toutes les IA – aucune n'a besoin de la sienne.
 
 1. *Paramètres → Assistants IA (MCP) → Autoriser les assistants IA.*
-2. Cliquez sur **Connecter Claude Desktop** – ou **Autres applis IA…**, choisissez votre appli et copiez le texte affiché.
-3. Quittez complètement l'appli d'IA et relancez-la. Demandez : *« Où en est Steam Idle Automation ? »*
+2. Clique sur **Connecter Claude** → **Ouvrir l'extension dans Claude** et confirme *Installer* dans Claude. Autre app d'IA : **Autres apps d'IA…**, choisis-la et copie le texte affiché.
+3. La fenêtre montre trois voyants ; le troisième passe au vert dès que Claude est venu. Demande à Claude : *« Où en est ma bibliothèque Steam ? »*
 
 - **Toujours (lecture seule) :** état des trois modes avec temps restant · recherche dans les grandes listes (des milliers de jeux) par nom, état, progression, heures ou succès restants · statistiques d'une liste · trouver un jeu partout · le journal (secrets filtrés) · les événements (fin d'un cycle, objectif atteint, paquets ajoutés) · ce manuel en 17 langues.
 - **Seulement avec *Autoriser le contrôle* :** démarrer/arrêter Temps de jeu, Succès et Free Packages · recharger la bibliothèque · jeux en parallèle · démarrer/arrêter un jeu. Les succès demandent en plus votre *oui* dans le chat : l'IA doit d'abord demander.
 - **Désactivé par défaut.** Le contrôle est un second interrupteur séparé (demande une confirmation).
 - N'écoute que sur **127.0.0.1** – rien sur votre réseau ni sur Internet ne peut l'atteindre.
 - Ne divulgue jamais la clé Steam Web API, les cookies de connexion, le code du téléphone ni son secret. Les lignes du journal sont filtrées.
-- 📖 [Wiki: Assistants IA (MCP)](https://github.com/Rheinwolf/steam-idle-automation/wiki/fr-AI-Assistants) · [docs/MCP.md](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/MCP.md) · [Claude Skill](https://github.com/Rheinwolf/steam-idle-automation/tree/main/integrations/claude-skill)
+- 📖 [Wiki: Assistants IA (MCP)](https://github.com/Rheinwolf/steam-idle-automation/wiki/fr-AI-Assistants) · [docs/MCP.md](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/MCP.md) · [Claude plugin](https://github.com/Rheinwolf/steam-idle-automation/tree/main/integrations/claude-plugin)
 
+## ⌨️ Ligne de commande et mode serveur (nouveau dans 3.9.8)
+
+Démarre, arrête et surveille tout en tapant des commandes, ou laisse le programme tourner sans fenêtre, par exemple sur un serveur à la maison. Steam doit y tourner et être connecté. Seuls cet ordinateur et ton compte utilisateur peuvent s'en servir.
+
+```bash
+steam-idle status
+steam-idle start playtime
+steam-idle serve playtime
+```
+
+- **Image Docker :** `ghcr.io/rheinwolf/steam-idle-automation:server` avec Steam et une fenêtre de navigateur pour se connecter. Vous vous connectez vous-même. La connexion et le temps de jeu dans le conteneur n'ont pas encore été testés avec un vrai compte.
+- 📖 [Wiki: Ligne de commande et mode serveur](https://github.com/Rheinwolf/steam-idle-automation/wiki/fr-Command-Line-and-Server)
 
 ## Feuille de route
 
@@ -251,6 +263,15 @@ Le programme parle **MCP** (Model Context Protocol), le standard ouvert que comp
 | 3.8.8 | Correctif : Free Packages ne liste plus les jeux non sortis (« Bientôt disponible ») | ✅ |
 | 3.8.9 | Cache & catalogue Steam au même endroit, la vérification du profil ne recommence plus à la bibliothèque | ✅ |
 | 3.9.0 | Onglet Sauvegardes : chercher dans toute la bibliothèque, modifier, sauvegarder ou ouvrir en un clic ; clic droit → Modifier la sauvegarde | ✅ |
+| 3.9.1 | Correctif : la molette faisait aussi défiler la fenêtre derrière une boîte de dialogue | ✅ |
+| 3.9.2 | Onglet Recherche dans le Store : tout le catalogue Steam, filtres, préréglages, masquer les jeux possédés | ✅ |
+| 3.9.3 | La fenêtre de mise à jour montre les changements communs ; mise à jour en un clic pour les installations tous utilisateurs | ✅ |
+| 3.9.4 | Free Packages : filtre fin par évaluation, tags et langue, playtests, pause pendant que vous jouez | ✅ |
+| 3.9.5 | L'idle se met en pause quand vous jouez sur un autre appareil (p. ex. Steam Deck) | ✅ |
+| 3.9.6 | Les collections se remplissent selon des règles (démos, 100 %, genre, tags, évaluation …), avec aperçu et sauvegarde | ✅ |
+| 3.9.7 | Rythme de déblocage comme une vraie partie : ordre et pauses d'après les taux mondiaux ou le profil public d'un ami | ✅ |
+| 3.9.8 | Ligne de commande et mode serveur sans fenêtre, plus une image Docker avec Steam | ✅ |
+| 3.9.9 | Assistants IA aussi dans le programme Flutter ; vrai plugin Claude dans chaque version ; fenêtre de connexion avec voyants | ✅ |
 
 ## Communauté
 

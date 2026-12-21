@@ -34,6 +34,15 @@ const int kCatalogDetailsFreshForFreeSec = 48 * 3600;
 const int kCatCategoryAchievements = 22;
 const int kCatCategoryCards = 29;
 const int kCatKindNoStore = -1;
+// v3.9.2: the Store search fields (reviews, release date, platforms, tags …). Entries
+// answered before (dv < kCatDetailsVersion) are asked again once, after the never-asked ones.
+// v3.9.4: 3 = with the supported languages
+const int kCatDetailsVersion = 3;
+const int kCatTagsKept = 20; // the store page shows 20 tags per app, ordered by votes
+const int kCatPlatformWindows = 1;
+const int kCatPlatformMac = 2;
+const int kCatPlatformLinux = 4;
+const int kCatPlatformVr = 8;
 const Map<int, String> kCatKinds = {
   0: 'game',
   1: 'demo',
@@ -95,6 +104,19 @@ class CatalogApp {
     this.cards = false,
     this.detailsAt = 0,
     this.comingSoon,
+    this.orig = -1,
+    this.released = 0,
+    this.rvPct = -1,
+    this.rvCount = 0,
+    this.platforms = 0,
+    this.deck = 0,
+    this.tags = const [],
+    this.cats = const [],
+    this.dev = '',
+    this.pub = '',
+    this.dv = 0,
+    this.langs = const [],
+    this.audio = const [],
   });
   String name;
   int modified;
@@ -112,6 +134,20 @@ class CatalogApp {
   // v3.8.8: "Coming soon" (null = details from before v3.8.8, not asked yet). Steam calls
   // thousands of never-released games "free" – there is nothing to add to an account yet.
   bool? comingSoon;
+  // v3.9.2: what the Store search filters on (dv = kCatDetailsVersion of the answer)
+  int orig; // price before the discount in cents (-1 = none shown)
+  int released; // Steam release date (Unix time, 0 = unknown)
+  int rvPct; // positive reviews in percent (-1 = no reviews)
+  int rvCount; // number of reviews
+  int platforms; // kCatPlatform* bits
+  int deck; // Steam Deck: 0 unknown, 1 unsupported, 2 playable, 3 verified
+  List<int> tags; // tag IDs, most voted first
+  List<int> cats; // store category IDs (players, features, controller)
+  String dev; // developers, comma separated
+  String pub; // publishers, comma separated
+  int dv;
+  List<int> langs; // v3.9.4: ELanguage numbers the app supports at all
+  List<int> audio; // … and those with full audio
 
   String get kindName {
     final k = kind;
@@ -142,6 +178,21 @@ class CatalogApp {
         if (package != 0) out['package'] = package;
         if (parent != 0) out['parent'] = parent;
         if (comingSoon != null) out['soon'] = comingSoon;
+        if (dv != 0) out['dv'] = dv;
+        if (orig >= 0 && orig != price) out['orig'] = orig;
+        if (released != 0) out['rel'] = released;
+        if (rvPct >= 0) {
+          out['rvp'] = rvPct;
+          out['rvn'] = rvCount;
+        }
+        if (platforms != 0) out['plat'] = platforms;
+        if (deck != 0) out['deck'] = deck;
+        if (tags.isNotEmpty) out['tags'] = tags;
+        if (cats.isNotEmpty) out['cats'] = cats;
+        if (dev.isNotEmpty) out['dev'] = dev;
+        if (pub.isNotEmpty) out['pub'] = pub;
+        if (langs.isNotEmpty) out['langs'] = langs;
+        if (audio.isNotEmpty) out['audio'] = audio;
       }
     }
     return out;
@@ -166,9 +217,28 @@ class CatalogApp {
           ? (v['details_at'] as num).toDouble()
           : 0,
       comingSoon: v['soon'] is bool ? v['soon'] as bool : null,
+      orig: v['orig'] is int ? v['orig'] as int : -1,
+      released: v['rel'] is int ? v['rel'] as int : 0,
+      rvPct: v['rvp'] is int ? v['rvp'] as int : -1,
+      rvCount: v['rvn'] is int ? v['rvn'] as int : 0,
+      platforms: v['plat'] is int ? v['plat'] as int : 0,
+      deck: v['deck'] is int ? v['deck'] as int : 0,
+      tags: _ints(v['tags']),
+      cats: _ints(v['cats']),
+      dev: v['dev'] is String ? v['dev'] as String : '',
+      pub: v['pub'] is String ? v['pub'] as String : '',
+      dv: v['dv'] is int ? v['dv'] as int : 0,
+      langs: _ints(v['langs']),
+      audio: _ints(v['audio']),
     );
   }
 }
+
+List<int> _ints(Object? raw) => [
+  if (raw is List)
+    for (final v in raw)
+      if (v is num) v.toInt() else if (int.tryParse('$v') != null) int.parse('$v'),
+];
 
 class CatalogError implements Exception {
   CatalogError(this.message);
@@ -255,7 +325,18 @@ class SteamCatalog {
           final c = x.value.detailsAt.compareTo(y.value.detailsAt);
           return c != 0 ? c : x.key.compareTo(y.key);
         });
-    return [...never, for (final e in old) e.key];
+    // v3.9.2: store apps answered before the Store search existed lack its fields
+    final upgrade = [
+      for (final e in apps.entries)
+        if (e.value.detailsAt > 0 &&
+            e.value.kind != null &&
+            e.value.kind! >= 0 &&
+            e.value.dv < kCatDetailsVersion &&
+            !(e.value.freeNow && e.value.comingSoon == null) &&
+            stamp - e.value.detailsAt <= kCatalogDetailsTtlSec)
+          e.key,
+    ]..sort();
+    return [...never, ...upgrade, for (final e in old) e.key];
   }
 
   /// Apps the Steam-profile check should visit -> their achievement count.
@@ -285,6 +366,7 @@ class SteamCatalog {
     if ((item['success'] is num ? (item['success'] as num).toInt() : 0) != 1) {
       e.kind = kCatKindNoStore;
       e.comingSoon = null;
+      e.dv = kCatDetailsVersion;
       return const [];
     }
     int i(Object? x, [int d = 0]) =>
@@ -301,7 +383,11 @@ class SteamCatalog {
         ? i(best['final_price_in_cents'], -1)
         : -1;
     e.discount = i(best['discount_pct']);
+    e.orig = best.containsKey('original_price_in_cents')
+        ? i(best['original_price_in_cents'], e.price)
+        : e.price;
     e.package = i(best['packageid']);
+    setSearchFields(e, item, release);
     final cats = item['categories'] is Map
         ? item['categories'] as Map
         : const {};
@@ -330,6 +416,76 @@ class SteamCatalog {
       }
     }
     return demos.toList()..sort();
+  }
+
+  /// v3.9.2: reviews, release date, platforms, tags, categories, developer and publisher.
+  static void setSearchFields(CatalogApp e, Map item, Map release) {
+    int i(Object? x, [int d = 0]) =>
+        x is num ? x.toInt() : (int.tryParse('${x ?? ''}') ?? d);
+    e.dv = kCatDetailsVersion;
+    // v3.9.4: interface, full audio or subtitles in a language count as "supported"
+    final langs = <int>{}, audio = <int>{};
+    for (final row in item['supported_languages'] is List ? item['supported_languages'] as List : const []) {
+      if (row is! Map || row['elanguage'] is! num) continue;
+      final id = (row['elanguage'] as num).toInt();
+      if (row['supported'] == true || row['full_audio'] == true || row['subtitles'] == true) langs.add(id);
+      if (row['full_audio'] == true) audio.add(id);
+    }
+    e.langs = langs.toList()..sort();
+    e.audio = audio.toList()..sort();
+    e.released = i(release['steam_release_date'] ?? release['original_release_date']);
+    final reviews = item['reviews'] is Map ? item['reviews'] as Map : const {};
+    final summary = reviews['summary_filtered'] is Map
+        ? reviews['summary_filtered'] as Map
+        : const {};
+    e.rvCount = i(summary['review_count']);
+    e.rvPct = e.rvCount > 0 ? i(summary['percent_positive']) : -1;
+    final plat = item['platforms'] is Map ? item['platforms'] as Map : const {};
+    var bits = 0;
+    if (plat['windows'] == true) bits |= kCatPlatformWindows;
+    if (plat['mac'] == true) bits |= kCatPlatformMac;
+    if (plat['steamos_linux'] == true) bits |= kCatPlatformLinux;
+    final vr = plat['vr_support'];
+    if (vr is Map && vr.isNotEmpty) bits |= kCatPlatformVr;
+    e.platforms = bits;
+    e.deck = i(plat['steam_deck_compat_category']);
+    final tagList = item['tags'] is List
+        ? [for (final t in item['tags'] as List) if (t is Map) t]
+        : <Map>[];
+    // most votes first; a stable sort keeps Steam's order for equal weights
+    final indexed = [for (var n = 0; n < tagList.length; n++) MapEntry(n, tagList[n])];
+    indexed.sort((a, b) {
+      final c = i(b.value['weight']).compareTo(i(a.value['weight']));
+      return c != 0 ? c : a.key.compareTo(b.key);
+    });
+    var ids = _ints([for (final t in indexed) t.value['tagid']]);
+    if (ids.isEmpty) ids = _ints(item['tagids']);
+    e.tags = ids.length > kCatTagsKept ? ids.sublist(0, kCatTagsKept) : ids;
+    final cats = item['categories'] is Map ? item['categories'] as Map : const {};
+    final all = <int>{};
+    for (final key in const [
+      'supported_player_categoryids',
+      'feature_categoryids',
+      'controller_categoryids',
+    ]) {
+      all.addAll(_ints(cats[key]));
+    }
+    e.cats = all.toList()..sort();
+    final basic = item['basic_info'] is Map ? item['basic_info'] as Map : const {};
+    String names(String key) {
+      final seen = <String>[];
+      final list = basic[key];
+      if (list is List) {
+        for (final who in list) {
+          final name = who is Map ? '${who['name'] ?? ''}'.trim() : '';
+          if (name.isNotEmpty && !seen.contains(name)) seen.add(name);
+        }
+      }
+      return seen.join(', ');
+    }
+
+    e.dev = names('developers');
+    e.pub = names('publishers');
   }
 
   bool addFound(int appid) {
@@ -476,7 +632,15 @@ Uri catalogStoreItemsUri(List<int> appids, {String country = 'DE'}) =>
           for (final a in appids) {'appid': a},
         ],
         'context': {'language': 'english', 'country_code': country},
-        'data_request': {'include_basic_info': false, 'include_release': true},
+        // v3.9.2: also what the Store search filters on (reviews, platforms, tags, developer)
+        'data_request': {
+          'include_basic_info': true,
+          'include_release': true,
+          'include_reviews': true,
+          'include_platforms': true,
+          'include_tag_count': kCatTagsKept,
+          'include_supported_languages': true, // v3.9.4: fine filter
+        },
       }),
     });
 

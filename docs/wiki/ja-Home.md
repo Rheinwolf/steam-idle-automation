@@ -18,6 +18,7 @@ Steam Idle Automation は**あなた自身の** Steam ライブラリを巡回�
 | カード、ウィッシュリスト、キー、セーブデータ、ディスク容量 … を使う | [追加ツール](ja-Extra-Tools) |
 | スマホから PC を操作する | [スマホリモコン](ja-Phone-Remote) |
 | AIアプリ（Claude、ChatGPT …）からプログラムに質問・操作する | [AIアシスタント（MCP）](ja-AI-Assistants) |
+| コマンドで操作する、またはサーバーでウィンドウなしで動かす | [コマンドラインとサーバーモード](ja-Command-Line-and-Server) |
 | 1 つの設定を調べる | [設定リファレンス](ja-Settings-Reference) |
 | プログラムが書き込むファイルを知る | [データとプライバシー](ja-Data-and-Privacy) |
 | 問題を解決する | [FAQ とトラブルシューティング](ja-FAQ) |

@@ -92,16 +92,28 @@ Vraag een AI in plaats van door lijsten te klikken: *„Hoe ver is mijn biblioth
 Het programma spreekt **MCP** (Model Context Protocol), de open standaard die Claude, ChatGPT/Codex, Gemini CLI, Cursor, VS Code, Windsurf, LM Studio en vele andere begrijpen. Eén koppeling voor elke AI – geen enkele heeft een eigen nodig.
 
 1. *Instellingen → AI-assistenten (MCP) → AI-assistenten toestaan.*
-2. Klik op **Claude Desktop koppelen** – of **Andere AI-apps…**, kies je app en kopieer de getoonde tekst.
-3. Sluit de AI-app helemaal af en start hem opnieuw. Vraag: *„Hoe ver is Steam Idle Automation?”*
+2. Klik op **Claude verbinden** → **Extensie openen in Claude** en bevestig *Installeren* in Claude. Andere AI-app: **Andere AI-apps…**, kies hem en kopieer de getoonde tekst.
+3. Het venster toont drie lampjes; het derde wordt groen zodra Claude er was. Vraag Claude: *'Hoe ver is mijn Steam-bibliotheek?'*
 
 - **Altijd (alleen lezen):** stand van alle drie de modi met resterende tijd · de grote lijsten (duizenden games) doorzoeken op naam, status, voortgang, uren of open prestaties · statistieken van een lijst · één game overal vinden · het logboek (geheimen gefilterd) · gebeurtenissen (ronde klaar, doel bereikt, pakketten toegevoegd) · deze handleiding in 17 talen.
 - **Alleen met *Besturen toestaan*:** Speeltijd, Prestaties en Free Packages starten/stoppen · bibliotheek herladen · games tegelijk · één game starten/stoppen. Prestaties vragen bovendien jouw *ja* in de chat: de AI moet eerst vragen.
 - **Standaard uit.** Besturen is een tweede, aparte schakelaar (vraagt één keer).
 - Luistert **alleen op 127.0.0.1** – niets in je netwerk of op internet kan erbij.
 - Geeft nooit de Steam Web API-sleutel, inlogcookies, de telefooncode of het geheim ervan prijs. Logregels worden gefilterd.
-- 📖 [Wiki: AI-assistenten (MCP)](https://github.com/Rheinwolf/steam-idle-automation/wiki/nl-AI-Assistants) · [docs/MCP.md](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/MCP.md) · [Claude Skill](https://github.com/Rheinwolf/steam-idle-automation/tree/main/integrations/claude-skill)
+- 📖 [Wiki: AI-assistenten (MCP)](https://github.com/Rheinwolf/steam-idle-automation/wiki/nl-AI-Assistants) · [docs/MCP.md](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/MCP.md) · [Claude plugin](https://github.com/Rheinwolf/steam-idle-automation/tree/main/integrations/claude-plugin)
 
+## ⌨️ Opdrachtregel en servermodus (nieuw in 3.9.8)
+
+Start, stop en volg alles met tekstopdrachten, of laat het programma zonder venster draaien, bijvoorbeeld op een thuisserver. Steam moet daar draaien en ingelogd zijn. Alleen deze computer en jouw gebruikersaccount kunnen dit gebruiken.
+
+```bash
+steam-idle status
+steam-idle start playtime
+steam-idle serve playtime
+```
+
+- **Docker-image:** `ghcr.io/rheinwolf/steam-idle-automation:server` met Steam en een browservenster om je aan te melden. Aanmelden doe je zelf. Aanmelden en idlen in de container zijn nog niet met een echt account getest.
+- 📖 [Wiki: Opdrachtregel en servermodus](https://github.com/Rheinwolf/steam-idle-automation/wiki/nl-Command-Line-and-Server)
 
 ## Roadmap
 
@@ -251,6 +263,15 @@ Het programma spreekt **MCP** (Model Context Protocol), de open standaard die Cl
 | 3.8.8 | Fix: Free Packages toont geen niet-uitgebrachte ("Binnenkort") games meer | ✅ |
 | 3.8.9 | Cache & Steam-catalogus op één plek, profielcontrole begint niet meer opnieuw bij de bibliotheek | ✅ |
 | 3.9.0 | Eigen tabblad Savegames: hele bibliotheek doorzoeken, savegames met één klik bewerken, back-uppen of openen; rechtsklik → Savegame bewerken | ✅ |
+| 3.9.1 | Fix: muiswiel scrolde ook het venster achter een dialoog | ✅ |
+| 3.9.2 | Tabblad Store zoeken: hele Steam-catalogus, filters, voorinstellingen, eigen games verbergen | ✅ |
+| 3.9.3 | Updatevenster toont gezamenlijke wijzigingen; update met één klik bij installatie voor alle gebruikers | ✅ |
+| 3.9.4 | Free Packages: fijnfilter op beoordeling, tags en taal, playtests, pauze terwijl je speelt | ✅ |
+| 3.9.5 | Idlen pauzeert terwijl je op een ander apparaat speelt (bijv. Steam Deck) | ✅ |
+| 3.9.6 | Collecties vullen zichzelf met regels (demo's, 100 %, genre, tags, beoordeling …), met voorbeeld en back-up | ✅ |
+| 3.9.7 | Ontgrendeltempo als bij echt spelen: volgorde en pauzes uit wereldwijde percentages of het openbare profiel van een vriend | ✅ |
+| 3.9.8 | Opdrachtregel en servermodus zonder venster, plus een Docker-image met Steam | ✅ |
+| 3.9.9 | AI-assistenten ook in het Flutter-programma; echte Claude-plugin in elke release; verbindvenster met lampjes | ✅ |
 
 ## Community
 

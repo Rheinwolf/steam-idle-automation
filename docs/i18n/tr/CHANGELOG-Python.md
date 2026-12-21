@@ -4,6 +4,50 @@
 
 İki program aynı sürüm numarasını paylaşır ve aynı sürümde yayınlanır. Burada yer almayan bir sürüm bu programda değişiklik içermez.
 
+## [3.9.9] – 2026-12-21
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+- **Testler:** +25 (`tests/test_mcp_plugin.py`, `tests/test_release_workflow.py`)
+
+## [3.9.8] – 2026-12-21
+
+### Eklendi – Komut satırı ve sunucu modu
+- **Tıklamak yerine yazın:** `steam-idle status`, `start`, `stop`, `list`, `log`, `config` ve diğerleri çalışan programı yönetir; betikler için `--json` ve çıkış kodları vardır.
+- **Sunucu modu:** `steam-idle serve` hiç pencere olmadan, aynı ayarlar, zamanlamalar, duraklamalar, telefon kumandası ve yapay zekâ erişimiyle çalışır. Steam'i bekler, Steam yokken duraklar ve düzgünce kapanır.
+- **Docker imajı:** `ghcr.io/rheinwolf/steam-idle-automation:server`, Steam ve oturum açmak için bir tarayıcı penceresiyle gelir. Oturumu siz açarsınız. Kapsayıcıda oturum açma ve süre biriktirme henüz gerçek bir hesapla denenmedi.
+- **Ayarlanabilir:** yeni ayar grubu *Komut satırı ve sunucu modu* (`config.json` içinde `cli_*`, `server_*`). Başarımlar her seferinde `--yes` ister.
+- **Testler:** +24 (`tests/test_server_mode.py`)
+
+## [3.9.7] – 2026-12-21
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+- **Testler:** +20 (`tests/test_unlock_pacing.py`)
+
+## [3.9.6] – 2026-12-21
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+- **Testler:** +13 (`tests/test_collection_rules.py`)
+
+## [3.9.5] – 2026-12-21
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+- **Testler:** +28 (`tests/test_other_device.py`)
+
+## [3.9.4] – 2026-12-21
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+- **Testler:** +26 (`tests/test_free_filter.py`, `tests/test_macos_workflows.py`)
+
+## [3.9.3] – 2026-12-21
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+- **Testler:** +11 (`tests/test_mcp.py`, `tests/test_self_update.py`, `tests/test_updater.py`)
+
+## [3.9.1] – 2026-12-21
+
+### Düzeltildi – Fare tekerleği iki pencereyi birden kaydırıyordu
+- **Yalnızca farenin altındaki pencere kayar:** *Ayarlar* sekmesi açıkken ikinci bir pencerede (kayıtlar, başarımlar, listeler, herhangi bir iletişim kutusu) tekerleği çevirmek arkadaki ayarlar sayfasını da kaydırıyordu. Sayfa tüm programın her tekerlek olayını dinliyordu. Artık yalnızca fare sayfanın üzerindeyken kayar; sayfadaki hâlâ kayabilen bir metin kutusu veya liste tekerleği kendine alır, açılır liste veya sayı kutusu değeri değişirken artık sayfayı kaydırmaz.
+- **Tests:** +11 (`tests/test_wheel_scope.py`)
 
 ## [3.9.0] – 2026-12-21
 

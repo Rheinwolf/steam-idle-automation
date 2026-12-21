@@ -40,9 +40,11 @@ Abre [Releases](https://github.com/Rheinwolf/steam-idle-automation/releases) y d
 
 ## Actualizaciones
 
-Cada programa busca una versión nueva al iniciarse (se puede desactivar: `check_updates`). Solo muestra sus propios cambios y descarga solo su propio Setup.
+Cada programa busca una versión nueva al iniciarse (se puede desactivar: `check_updates`). Muestra primero los cambios comunes de los dos programas y luego los propios, y descarga solo sus propios archivos.
 
-**Desde 3.6.8 – actualización en segundos, sin instalador:** una actualización encontrada se descarga en segundo plano (`…-Update.zip`, ajuste `update_auto_download`). Luego aparece **⟳ Update now**; un clic sustituye los archivos del programa y reinicia la aplicación en unos segundos. Los juegos de Tiempo de juego y Logros en marcha siguen y la nueva versión los retoma. Una copia portable pasa a una carpeta `Steam Idle Automation (Python)` / `(Flutter)` a su lado en su primera actualización. Una copia instalada para todos los usuarios (Program Files), una copia con sus datos junto al programa y una copia ejecutada desde el código fuente siguen usando el Setup o la página de descarga.
+**Desde 3.6.8 – actualización en segundos, sin instalador:** una actualización encontrada se descarga en segundo plano (`…-Update.zip`, ajuste `update_auto_download`). Luego aparece **⟳ Update now**; un clic sustituye los archivos del programa y reinicia la aplicación en unos segundos. Los juegos de Tiempo de juego y Logros en marcha siguen y la nueva versión los retoma. Una copia portable pasa a una carpeta `Steam Idle Automation (Python)` / `(Flutter)` a su lado en su primera actualización.
+
+**Desde 3.9.3, también si está instalado para todos los usuarios (Archivos de programa):** Windows pregunta una vez si el programa puede hacer cambios; tras *Sí*, la actualización funciona igual, sin Setup y con los juegos en marcha. Una copia con sus datos justo al lado del programa y una copia ejecutada desde el código fuente siguen usando el Setup o la página de descarga.
 
 ## Desinstalar
 

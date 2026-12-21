@@ -4,6 +4,50 @@
 
 Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Release. Fehlt hier eine Version, hat sich an diesem Programm darin nichts geändert.
 
+## [3.9.9] – 2026-12-21
+
+Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
+- **Tests:** +25 (`tests/test_mcp_plugin.py`, `tests/test_release_workflow.py`)
+
+## [3.9.8] – 2026-12-21
+
+### Neu – Kommandozeile & Server-Modus
+- **Tippen statt klicken:** `steam-idle status`, `start`, `stop`, `list`, `log`, `config` und mehr steuern das laufende Programm, mit `--json` und Rückgabewerten für Skripte.
+- **Server-Modus:** `steam-idle serve` läuft ganz ohne Fenster, mit denselben Einstellungen, Zeitplänen, Pausen, Handy-Fernbedienung und KI-Zugang. Er wartet auf Steam, pausiert, wenn Steam weg ist, und beendet sich sauber.
+- **Docker-Image:** `ghcr.io/rheinwolf/steam-idle-automation:server` mit Steam und einem Browserfenster zum Anmelden. Anmelden musst du dich selbst. Anmeldung und Idlen im Container sind noch nicht mit einem echten Konto getestet.
+- **Einstellbar:** neue Einstellungsgruppe *Kommandozeile & Server-Modus* (`cli_*`, `server_*` in `config.json`). Achievements brauchen jedes Mal `--yes`.
+- **Tests:** +24 (`tests/test_server_mode.py`)
+
+## [3.9.7] – 2026-12-21
+
+Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
+- **Tests:** +20 (`tests/test_unlock_pacing.py`)
+
+## [3.9.6] – 2026-12-21
+
+Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
+- **Tests:** +13 (`tests/test_collection_rules.py`)
+
+## [3.9.5] – 2026-12-21
+
+Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
+- **Tests:** +28 (`tests/test_other_device.py`)
+
+## [3.9.4] – 2026-12-21
+
+Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
+- **Tests:** +26 (`tests/test_free_filter.py`, `tests/test_macos_workflows.py`)
+
+## [3.9.3] – 2026-12-21
+
+Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
+- **Tests:** +11 (`tests/test_mcp.py`, `tests/test_self_update.py`, `tests/test_updater.py`)
+
+## [3.9.1] – 2026-12-21
+
+### Behoben – Mausrad scrollte zwei Fenster gleichzeitig
+- **Nur das Fenster unter der Maus scrollt:** War der Reiter *Einstellungen* offen, scrollte das Mausrad in einem zweiten Fenster (Savegames, Achievements, Listen, jeder Dialog) auch die Einstellungsseite dahinter mit. Die Seite hörte auf jedes Mausrad-Ereignis des ganzen Programms. Jetzt scrollt sie nur noch, wenn die Maus über ihr selbst steht; ein Textfeld oder eine Liste in der Seite, die noch scrollen kann, behält das Mausrad, und eine Auswahlliste oder ein Zahlenfeld verschiebt beim Wertwechsel nicht mehr die Seite.
+- **Tests:** +11 (`tests/test_wheel_scope.py`)
 
 ## [3.9.0] – 2026-12-21
 

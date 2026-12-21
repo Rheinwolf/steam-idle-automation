@@ -4,6 +4,50 @@
 
 两个程序共用一个版本号，并在同一个发布中提供。此处缺少的版本表示该程序在该版本中没有变化。
 
+## [3.9.9] – 2026-12-21
+
+没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
+- **Tests:** +25 (`tests/test_mcp_plugin.py`, `tests/test_release_workflow.py`)
+
+## [3.9.8] – 2026-12-21
+
+### 新增 – 命令行与服务器模式
+- **输入代替点击：** `steam-idle status`、`start`、`stop`、`list`、`log`、`config` 等命令可控制正在运行的程序，并为脚本提供 `--json` 和退出代码。
+- **服务器模式：** `steam-idle serve` 完全无窗口运行，设置、时间表、暂停、手机遥控和 AI 访问都相同。它会等待 Steam，Steam 不在时暂停，并能干净地结束。
+- **Docker 镜像：** `ghcr.io/rheinwolf/steam-idle-automation:server` 含 Steam 和用于登录的浏览器窗口。登录由你自己完成。容器内的登录和挂机尚未用真实账户测试。
+- **可调整：** 新设置组 *命令行与服务器模式*（`config.json` 中的 `cli_*`、`server_*`）。成就每次都需要 `--yes`。
+- **Tests:** +24 (`tests/test_server_mode.py`)
+
+## [3.9.7] – 2026-12-21
+
+没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
+- **Tests:** +20 (`tests/test_unlock_pacing.py`)
+
+## [3.9.6] – 2026-12-21
+
+没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
+- **Tests:** +13 (`tests/test_collection_rules.py`)
+
+## [3.9.5] – 2026-12-21
+
+没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
+- **Tests:** +28 (`tests/test_other_device.py`)
+
+## [3.9.4] – 2026-12-21
+
+没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
+- **Tests:** +26 (`tests/test_free_filter.py`, `tests/test_macos_workflows.py`)
+
+## [3.9.3] – 2026-12-21
+
+没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
+- **Tests:** +11 (`tests/test_mcp.py`, `tests/test_self_update.py`, `tests/test_updater.py`)
+
+## [3.9.1] – 2026-12-21
+
+### 修复 – 鼠标滚轮同时滚动两个窗口
+- **只滚动鼠标下方的窗口：** 打开 *设置* 标签页时，在第二个窗口（存档、成就、列表或任何对话框）中滚动滚轮，后面的设置页面也会一起滚动。原因是设置页面接收了整个程序的所有滚轮事件。现在只有鼠标位于页面上方时它才会滚动；页面内仍可滚动的文本框或列表会自己使用滚轮，下拉列表或数字框改变数值时也不再移动页面。
+- **Tests:** +11 (`tests/test_wheel_scope.py`)
 
 ## [3.9.0] – 2026-12-21
 

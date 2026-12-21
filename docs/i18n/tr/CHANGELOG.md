@@ -9,6 +9,61 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.9.9] – 2026-12-21
+
+### Yeni – Her iki programda yapay zekâ asistanları ve gerçek bir Claude eklentisi
+- **Flutter'da da:** Flutter programı artık Python programıyla aynı yapay zekâ arayüzüne ve aynı kurallara sahip: yalnızca bu bilgisayar, kendi anahtarı, denetim varsayılan olarak kapalı, başarımlar yalnızca siz *evet* dedikten sonra.
+- **Bağlan düğmesi ne olduğunu gösterir:** üç lambalı küçük bir pencere programı sınar, uzantıyı Claude'a verir ve Claude gerçekten bağlandığında yeşil olur. Önceden düğme sessizce çalışıyor ve bozuk görünüyordu.
+- **Gerçek bir eklenti:** Claude uygulaması için bir uzantı (`.mcpb`, tek tık) ve Claude Code için bir eklenti (marketplace `Rheinwolf/steam-idle-automation`). Programı asla açık tutmaz, bu yüzden güncellemelere artık engel olmaz. En yeni dosya kendi bağlantısıyla her sürüme eklenir.
+- *Gelişmiş* altında **daha fazla seçenek**: bir yapay zekânın kullanabileceği araçlar, yanıt başına kayıt, kilide kadar yanlış anahtar, kilit süresi, sınama düğmesi. En yeni MCP sürümü (2026-07-28) eskilerin yanında desteklenir.
+- **Durum satırı, `/sia-reload`, güncellemelere dayanıklı:** Claude Code küçük bir özetle *Steam Idle Automation yüklendi ve çalışıyor* gösterir (17 dil, seçenekler `/sia-bar` ile). `/sia-reload` programa seslenir ve Claude neyin çalıştığını canlı olarak senin dilinde anlatır. Eklenti ve uzantı güncellemeyi atlatır, kendiliğinden yeniden bağlanır ve programı tanımayan bir Claude'a onu açıklar.
+## [3.9.7] – 2026-12-21
+
+### Eklendi – Gerçek bir oynanış gibi açma temposu
+- **Dünya geneli açılma oranlarına göre sıra ve aralar:** önce yaygın başarımlar gelir, sıradaki ne kadar nadirse ara o kadar uzun olur. Oyun başına saati veya başarım başına ortalama dakikayı sen belirlersin.
+- **Ya da bir arkadaşın herkese açık profili gibi:** arkadaşın açma zamanlarındaki sıra ve aralar aynen, istersen daha hızlı. Arkadaşta olmayan başarımlar ve profilin göstermediği oyunlar dünya oranlarını izler veya kilitli kalır – seçim senin.
+- **Varsayılan olarak kapalı, her değer ayarlanabilir:** ayarlarda rastgele sapma, en kısa ve en uzun ara ile canlı önizleme sunan yeni *Açma temposu (gerçek oynanış gibi)* grubu (`config.json` içinde `ach_pace_*`). Hariç tutma listesi geçerli kalır, durdurulan çalışma sonra devam eder ve Steam her zamanki gibi gerçek açılma tarihini gösterir.
+
+## [3.9.6] – 2026-12-21
+
+### Eklendi – Kurallara göre kendiliğinden dolan koleksiyonlar
+- **“Tüm demolar”, “başarımları %100 olan tüm oyunlar”, “%90 ve üzeri puanlı her şey”:** *🏷 Koleksiyonları düzenle* bölümünde her kural bir Steam koleksiyonunu dolu tutar – ya da tür, ana etiket, değerlendirme, içerik türü, çıkış yılı veya geliştirici başına bir tane.
+- **Şablonlar ve kural düzenleyici:** *Şablondan* altında 11 hazır kural ya da 23 koşuldan kendi kuralların (içerik türü, tür, etiketler, değerlendirme, başarımlar, oynama süresi, fiyat, Steam Deck, kendi koleksiyonların …); “hepsi” veya “en az biri” ile birleştirilir. En küçük boyut, “yalnızca en iyi 20” ve istisnalar *Gelişmiş* altındadır; uyan oyun sayısı anında görünür.
+- **Önizleme ve yedek olmadan hiçbir şey yazılmaz:** önizleme giren (＋) ve çıkan (−) her oyunu gösterir, yalnızca değişen koleksiyonlar yazılır ve yedek önce aslıyla karşılaştırılır. Mağaza verileri eksik olduğu sürece yazma kilitlidir. Kendi koleksiyonlarına asla dokunulmaz.
+
+## [3.9.5] – 2026-12-21
+
+### Eklendi – Başka bir cihazda oynarken duraklatma
+- **Steam Deck, dizüstü veya ikinci bilgisayarınızda bir oyun çalışınca idle duraklar** ve oyunu kapattıktan iki dakika sonra devam eder. Bu programın idle ettiği oyunlar, Steam onları da "oynuyor" gösterse bile asla sayılmaz.
+- **İki kaynak:** oturum açık Steam cihazlarınız (Steam girişi; cihazın adını verir ve Deck'te tam da burada idle edilen oyun çalışsa bile işler) ve Steam profiliniz (Web API anahtarı, herkese açık profil). Yanıt gelmemesi asla "oynamıyor" sayılmaz.
+- **Ayarlanabilir:** *Ayarlar → Başka bir cihazda oynama* altında duraklatma veya yalnızca günlüğe yazma, işlev başına (oynama süresi, başarımlar, kartlar), kontrol aralığı, bekleme süresi, Steam yanıt vermezse ne olacağı, Steam dışı oyunlar, sayılmayacak cihazlar. *Şimdi denetle* Steam'in ne bildirdiğini gösterir. Tüm seçenekler `config.json` içinde (`other_device_*`).
+
+## [3.9.4] – 2026-12-21
+
+### Eklendi – Free Packages için ince filtre
+- **Puana, etiketlere ve dile göre filtreleme:** Free Packages en düşük puana (olumlu inceleme oranı, en az inceleme sayısı), istenen ve istenmeyen etiketlere ve dillere göre daraltılabilir, istenirse yalnızca tam seslendirmeli olanlar. Kendi incelemesi olmayan DLC ve demolarda ana oyunun puanı geçerlidir. Hiçbir şey atılmaz: filtreyi gevşetin, oyunlar hemen geri gelir.
+- **Playtestler ayrı bir tür:** varsayılan olarak kapalı. Program açık playtestlere doğrudan katılır, kapalı olanlara yalnızca izin verirseniz erişim ister. Steam'in etkinleştirme sınırına sayılmazlar.
+- **Siz oynarken alma duraklar:** programın başlatmadığı bir oyun çalışıyorsa alma bekler ve oyunu kapattığınızda sürer, istenirse birkaç ek dakika sonra. Varsayılan olarak açık.
+- **Güncellemeden sonra:** katalog tüm oyunların dillerini Steam'e bir kez sorar (arka planda yaklaşık 25 dakika). Tüm seçenekler `config.json` içindedir (`free_*`).
+
+## [3.9.3] – 2026-12-21
+
+### Düzeltildi – Güncelleme penceresi ve tek tıkla güncelleme
+- **Güncelleme penceresi tüm yenilikleri gösterir:** önce iki programı da ilgilendiren değişiklikler, sonra programın kendi değişiklikleri. Önceden yalnızca kendi bölümünü gösteriyordu – orada da çoğunlukla “Kendine ait değişiklik yok” yazıyordu.
+- **“Tüm kullanıcılar” kurulumlarında da tek tıkla güncelleme:** *Program Files* içinde program kendi dosyalarını değiştiremez; bu yüzden yerleşik güncelleyici vazgeçip yalnızca Setup'ı indiriyordu. Artık Windows bir kez değişikliklere izin verilip verilmediğini sorar (*Evet*), dosyalar saniyeler içinde değiştirilir ve program yeniden başlar – Setup olmadan, çalışan oyunlar sürer. *Hayır* hiçbir şeyi değiştirmez. Güncelleme dosyası değiştirmeden önce bir kez daha denetlenir (SHA-256).
+- **Artık “program çalışıyor, lütfen kapatın” yok:** hâlâ Setup gereken yerde program önce kapanır, sonra onu başlatır; Setup sormak yerine bekler. Güncelleme dosyası henüz yüklenmekte olan yepyeni bir sürüm, dosya hazır olur olmaz sunulur.
+- **Bağlı bir yapay zekâ uygulaması artık “program çalışıyor” sayılmaz:** Claude Desktop ve benzeri uygulamalar küçük, görünmez bir köprüyü (`SteamIdleAutomation.exe --mcp`) açık tutar. Setup bunu program sanıyordu ve kapatılınca yapay zekâ uygulaması şikâyet ediyordu. Artık tek tıkla güncelleme ve Setup sırasında bağlı kalır ve sonrasında çalışmaya devam eder.
+- **3.9.2 veya daha eskisinden gelirken:** eski sürüm hâlâ eski yolla güncellenir; “tüm kullanıcılar” kurulumu Setup'a son bir kez ihtiyaç duyar.
+
+## [3.9.2] – 2026-12-21
+
+### Eklendi – Mağaza araması sekmesi
+- **Tüm Steam kataloğunda arama:** yeni bir ana sekme önbellekteki tüm mağaza uygulamalarını çevrimdışı arar – tür, fiyat, indirim, başarım sayısı, inceleme puanı ve sayısı, çıkış tarihi, platformlar, Steam Deck, etiketler, kategoriler, geliştirici ve yayıncı filtreleri ile bir arama satırı (`kupa>=5000 fiyat<=2`).
+- **Kütüphanedeki oyunları gizle** (varsayılan açık) ve Steam oyun sayısını artıran **en ucuz gerçek oyunlar** için hazır ayar (free-to-play yok, fiyata göre, fiyat sınırı ayarlanabilir) – Free Packages'ın aksine bunlar tam ücretli oyunlardır.
+- **Hazır ayarlar, kendi ayarlarınız, CSV dışa aktarma**, başarım başına fiyatlı seçilebilir sütunlar, çift tıklama mağaza sayfasını açar; tüm seçenekler `config.json` içinde (`store_search_*`).
+- **Güncellemeden sonra:** katalog yeni alanları Steam'den bir kez ister (incelemeler, çıkış tarihi, platformlar, etiketler; arka planda yaklaşık 25 dakika). Etiket adları Steam'den gelir ve 7 gün önbellekte kalır.
+- **Testler:** +33 Python (`tests/test_store_search.py`), +13 Flutter (`test/store_search_test.dart`, `test/l10n_test.dart`)
+
 ## [3.9.0] – 2026-12-21
 
 ### Eklendi – Kayıtların kendi sekmesi var

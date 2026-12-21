@@ -7,7 +7,7 @@ import 'package:pointycastle/export.dart' as pc;
 
 import 'save_editor.dart';
 
-/// Plain-text savegame values and cheat menu (v4.0.1).
+/// Plain-text savegame values and cheat menu (v4.0.0).
 ///
 /// Mirrors `src/steam_idle/game_cheats.py`: same rules, same file (`assets/game_cheats.json` is an identical
 /// copy of the Python app's `game_cheats.json`). No window code in here.

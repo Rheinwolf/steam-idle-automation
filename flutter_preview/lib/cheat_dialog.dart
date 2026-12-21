@@ -51,7 +51,7 @@ class CheatHost {
   final void Function(String message) log;
 }
 
-/// Values in plain words, ready-made cheats, the game's own codes and mods (v4.0.1).
+/// Values in plain words, ready-made cheats, the game's own codes and mods (v4.0.0).
 /// All rules are in `game_cheats.dart` / `game_mods.dart`.
 class CheatDialog extends StatefulWidget {
   const CheatDialog({super.key, required this.host, required this.defs, this.appid = 0, this.save});

@@ -4,6 +4,36 @@
 
 दोनों प्रोग्राम एक ही संस्करण संख्या साझा करते हैं और एक ही रिलीज़ में आते हैं। जो संस्करण यहाँ नहीं है, उसमें इस प्रोग्राम में कोई बदलाव नहीं है।
 
+## [3.9.9] – 2026-12-21
+
+कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
+- **टेस्ट:** +13 (`flutter_preview/test/mcp_test.dart`)
+## [3.9.7] – 2026-12-21
+
+### ठीक किया गया
+- **रोका गया अचीवमेंट रन अब पूरा नहीं माना जाता:** बीच में रोके गए गेम खुले रहते हैं और अगली शुरुआत पर आगे बढ़ते हैं।
+- **टेस्ट:** +6 (`flutter_preview/test/unlock_pacing_test.dart`)
+
+## [3.9.6] – 2026-12-21
+
+कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
+- **टेस्ट:** +23 (`flutter_preview/test/collection_rules_test.dart`, `flutter_preview/test/collections_dialog_test.dart`)
+
+## [3.9.5] – 2026-12-21
+
+कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
+- **टेस्ट:** +17 (`flutter_preview/test/other_device_test.dart`)
+
+## [3.9.4] – 2026-12-21
+
+कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
+- **टेस्ट:** +16 (`flutter_preview/test/free_filter_test.dart`)
+
+## [3.9.3] – 2026-12-21
+
+कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।
+- **टेस्ट:** +5 (`flutter_preview/test/self_update_test.dart`, `flutter_preview/test/updater_test.dart`)
+
 ## [3.9.0] – 2026-12-21
 
 कोई अलग बदलाव नहीं – [साझा बदलाव लॉग](CHANGELOG.md) देखें।

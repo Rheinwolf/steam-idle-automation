@@ -60,7 +60,8 @@ from .freepackages import (CLAIM_AUTH_ERROR, CLAIM_CHECKING, CLAIM_CLAIMING, CLA
                            normalize_store_sort, normalize_view_sort, scan_sort_for, sort_view_entries, sort_view_items,
                            STEAM_FREE_HOURLY_LIMIT, BatchClaimStats, ClaimedHistory, FreeItem, FreePackageCache,
                            FreePackagesError, FreeSearchFilter, SkippedEntry, SteamWebSession,
-                           achievement_potential, apply_cached_achievements, base_not_added_reason, claim_free_batch, claim_free_license,
+                           achievement_potential, apply_cached_achievements, base_not_added_reason, claim_free_batch, claim_free_license, join_playtest,
+                           PLAYTEST_GRANTED, PLAYTEST_GRANTED_TEXT, PLAYTEST_REQUESTED_TEXT,
                            collect_store_candidates, load_claimed, load_free_cache,
                            parse_subid_import, preset_filter, probe_cooldown_ready, resolve_free_subid, no_free_sub_detail, store_page_reason,
                            save_claimed, save_free_cache, search_free_store_page, sort_free_items,
@@ -79,8 +80,13 @@ from .scheduler import (MODE_ACHIEVEMENTS, MODE_IDLE, SKIP_DONE, SKIP_EXCLUDED, 
 from .steam_login import LoginCaptureResult, capture_steam_login, clear_login_profile, refresh_steam_cookies_headless
 from .steamworks import SteamworksError, find_dll
 from .virtual_table import VirtualTable
+from .collections_window import CollectionsWindowMixin
+from .free_filter_tab import FreeFilterMixin
+from .store_search_tab import StoreSearchTabMixin
+from .server_mode_ui import ServerModeMixin
+from .unlock_pacing_ui import UnlockPacingMixin
 from . import handoff, self_update
-from . import ai_server, autostart, catalog, ludusavi, save_browser, save_editor, stats_editor, tray, tray_panel, window_memory, card_farming, cheat_window, game_cheats, profile_features, collections_tidy, dialog_place, free_watch, play_detect, key_redeem, license_cleanup, mcp_setup, price_target, purchase_result, qrcodegen, refund_guard, remote_server, remote_tls, savegames, schedule, stats_dashboard, storage, updater, wishlist
+from . import ai_connect, ai_server, autostart, catalog, ludusavi, save_browser, save_editor, stats_editor, unlock_pacing, tray, tray_panel, window_memory, card_farming, cheat_window, game_cheats, profile_features, collections_tidy, dialog_place, free_watch, other_device, play_detect, key_redeem, license_cleanup, mcp_core, mcp_setup, price_target, purchase_result, qrcodegen, refund_guard, remote_server, remote_tls, savegames, schedule, stats_dashboard, storage, updater, wheel_scope, wishlist
 
 # Emergency brake for silent session renewals inside the Free Packages pipeline
 RENEW_BRAKE_MAX = 3
@@ -377,13 +383,13 @@ def apply_theme(root: tk.Tk) -> ttk.Style:
 # v3.4.8: which settings group goes into which column, for 1, 2 and 3 columns.
 # Fixed on purpose: a group never jumps to another column when something opens or closes.
 SETTINGS_COLUMNS = {
-    1: [["group_account", "security_group", "group_run", "schedule_group", "group_library", "group_extras", "editor_group",
-         "cache_group", "remote_group", "ai_group", "free_group_session", "free_group_pipeline"]],
-    2: [["group_account", "security_group", "group_run", "schedule_group", "group_library", "remote_group", "ai_group"],
-        ["group_extras", "editor_group", "cache_group", "free_group_session", "free_group_pipeline"]],
-    3: [["group_account", "security_group", "group_run", "schedule_group"],
-        ["group_library", "group_extras", "editor_group"],
-        ["cache_group", "remote_group", "ai_group", "free_group_session", "free_group_pipeline"]],
+    1: [["group_account", "security_group", "group_run", "other_device_group", "schedule_group", "group_library", "group_extras", "pace_group", "editor_group",
+         "cache_group", "remote_group", "ai_group", "cli_group", "free_group_session", "free_group_pipeline"]],
+    2: [["group_account", "security_group", "group_run", "other_device_group", "schedule_group", "group_library", "remote_group", "ai_group", "cli_group"],
+        ["group_extras", "pace_group", "editor_group", "cache_group", "free_group_session", "free_group_pipeline"]],
+    3: [["group_account", "security_group", "group_run", "other_device_group", "schedule_group"],
+        ["group_library", "group_extras", "pace_group", "editor_group"],
+        ["cache_group", "remote_group", "ai_group", "cli_group", "free_group_session", "free_group_pipeline"]],
 }
 
 
@@ -423,9 +429,10 @@ class _QuietMessages:
 
 
 UPDATE_RECHECK_MS = 6 * 60 * 60 * 1000  # v3.6.8: look for a new version every 6 hours
+UPDATE_PENDING_MS = 15 * 60 * 1000  # v3.9.3: new release, its update file is still being uploaded
 
 
-class App:
+class App(StoreSearchTabMixin, FreeFilterMixin, CollectionsWindowMixin, UnlockPacingMixin, ServerModeMixin):
     _pt_random_seed: Optional[int] = None
     _ach_protected_retry: frozenset[int] = frozenset()  # titles the user sent back via "Retry protected"
 
@@ -480,6 +487,13 @@ class App:
         self._card_ui_hook = None
         self._play_detector = play_detect.PlayDetector()
         self._play_next_check = 0.0
+        self._ff_init()   # v3.9.4: Free Packages fine filter + pause while playing
+        self._other_watch = other_device.Watcher()
+        self._other_prober = other_device.Prober(community=self._community_opener)
+        self._other_next_check = 0.0
+        self._other_busy = False
+        self._other_blind = ""          # last "cannot detect" reason written into the log
+        self._other_renew_at = 0.0
         # v3.8.1: idle schedules
         self._schedule_watcher = schedule.ScheduleWatcher()
         self._schedule_paused: set[str] = set()
@@ -509,6 +523,7 @@ class App:
         self._profile_status_var: Optional[tk.StringVar] = None
         self._profile_scan_again = False       # v3.6.2: the catalog grew while a scan ran
         self._catalog: Optional[catalog.SteamCatalog] = None   # v3.6.2: whole Steam catalog
+        self._coll_store: dict[int, catalog.CatalogApp] = {}   # v3.9.6: store facts for the collection rules
         self._catalog_prog: Optional[catalog.CatalogProgress] = None
         self._catalog_running = False
         self._catalog_stop = False
@@ -596,6 +611,7 @@ class App:
             self.root.after(300, self._remote_start)
         if self.settings.ai_enabled:
             self.root.after(400, self._ai_start)
+        self.root.after(600, self._control_begin)   # v3.9.8: command line
         self._autostart_begin()
 
     # -- layout --------------------------------------------------------------
@@ -628,14 +644,17 @@ class App:
         self.log_tab = ttk.Frame(self.tabs, padding=14)
         self.stats_tab = ttk.Frame(self.tabs, padding=14)
         self.savetab_tab = ttk.Frame(self.tabs, padding=14)
+        self.store_search_tab = ttk.Frame(self.tabs, padding=14)   # v3.9.2
         self.tabs.add(self.dashboard_tab, text=t("tab_dashboard"))
         self.tabs.add(self.stats_tab, text=t("tab_stats"))
         self.tabs.add(self.savetab_tab, text=t("svt_tab"))
+        self.tabs.add(self.store_search_tab, text=t("ss_tab"))
         self.tabs.add(self.settings_tab, text=t("tab_settings"))
         self.tabs.add(self.log_tab, text=t("tab_log"))
         self._build_dashboard(self.dashboard_tab)
         self._build_stats(self.stats_tab)
         self._build_savetab(self.savetab_tab)
+        self._build_store_search(self.store_search_tab)
         self._build_settings(self.settings_tab)
         self._build_log(self.log_tab)
         self.tabs.bind("<<NotebookTabChanged>>", lambda _e: self._on_tab_changed(), add="+")
@@ -973,6 +992,7 @@ class App:
             ("free_include_software", "free_type_software"),
             ("free_include_soundtracks", "free_type_soundtracks"),
             ("free_include_mods", "free_type_mods"),
+            ("free_include_playtests", "free_type_playtests"),
         ):
             self.vars[attr] = tk.BooleanVar(value=getattr(s, attr))
             ttk.Checkbutton(types_row, text=t(label_key), variable=self.vars[attr],
@@ -1046,6 +1066,7 @@ class App:
         ttk.Label(watch_row, textvariable=self.vars["free_watch_status"], style="Muted.TLabel").pack(side="left")
         watch_row.grid(row=6, column=1, sticky="w", pady=1)
         self._update_free_watch_status()
+        self._ff_build(flt_grp, 7)   # v3.9.4: rating, tags, languages, playtests, pause while playing
 
         self.vars["free_filter_summary"] = tk.StringVar(value="")
         ttk.Label(flt_grp, textvariable=self.vars["free_filter_summary"], style="Muted.TLabel",
@@ -1127,23 +1148,24 @@ class App:
         vscroll.pack(side="right", fill="y")
         canvas.pack(side="left", fill="both", expand=True)
 
-        def _on_wheel(event):
-            if self.tabs.select() == str(tab):
-                delta = getattr(event, "delta", 0)
-                if not delta:
-                    return
-                if sys.platform == "darwin":
-                    step = -int(delta)
-                else:
-                    step = int(-delta / 120) if abs(delta) >= 120 else (-1 if delta > 0 else 1)
-                canvas.yview_scroll(step, "units")
+        # v3.9.1: bind_all sees every wheel event of the program, so only scroll when the
+        # mouse is over the settings page itself (not over a dialog, another window or an
+        # inner list/text box that scrolls by itself) - see wheel_scope.
+        def _mine(event) -> bool:
+            return self.tabs.select() == str(tab) and wheel_scope.owns_wheel(canvas, event)
 
-        def _on_x11_up(_event):
-            if self.tabs.select() == str(tab):
+        def _on_wheel(event):
+            if _mine(event):
+                step = wheel_scope.wheel_steps(getattr(event, "delta", 0), sys.platform == "darwin")
+                if step:
+                    canvas.yview_scroll(step, "units")
+
+        def _on_x11_up(event):
+            if _mine(event):
                 canvas.yview_scroll(-3, "units")
 
-        def _on_x11_down(_event):
-            if self.tabs.select() == str(tab):
+        def _on_x11_down(event):
+            if _mine(event):
                 canvas.yview_scroll(3, "units")
 
         canvas.bind_all("<MouseWheel>", _on_wheel, add="+")
@@ -1509,9 +1531,12 @@ class App:
 
         self._build_remote_group(inner, 6)
         self._build_ai_group(inner)
+        self._build_cli_group(inner)
         self._build_editor_group(inner)
+        self._build_pace_group(inner)
         self._build_cache_group(inner)
         self._build_security_group(inner)
+        self._build_other_device_group(inner)
         self._build_schedule_group(inner)
 
         actions = ttk.Frame(inner)
@@ -1925,6 +1950,8 @@ class App:
     def _on_job_done(self, _appid: int, mode: str, planned_sec: float, actual_sec: float, unlocked: int) -> None:
         with self._eta_lock:
             if mode == MODE_ACHIEVEMENTS:
+                if unlock_pacing.is_active(unlock_pacing.options_from(self.settings)):
+                    return  # wanted pauses are no measurement for the manual mode
                 self.eta_stats.record_achievement_game(actual_sec, unlocked, self.settings.achievements_delay_seconds)
             else:
                 self.eta_stats.record_playtime_sample(planned_sec, actual_sec)
@@ -2442,6 +2469,9 @@ class App:
                 return True
 
             try:
+                if item.playtest_of is not None:
+                    self._join_single_playtest(item, session, ui)
+                    return
                 if self.settings.free_precheck and skip_for_base_game("before"):
                     return
                 subid = item.subid
@@ -2624,12 +2654,39 @@ class App:
         finally:
             menu.grab_release()
 
+    def _join_single_playtest(self, item: FreeItem, session: SteamWebSession, ui) -> None:
+        """Right-click → claim on a playtest: you chose it yourself, so a closed one is requested."""
+        name = item.display_name
+        status, detail, state = join_playtest(int(item.playtest_of or 0), session, request_access=True)
+        ok = status in (CLAIM_OK, CLAIM_OWNED)
+        if ok or status == CLAIM_SKIPPED:
+            with self._claimed_lock:
+                hist = load_claimed(cfg.CLAIMED_FREE_FILE)
+                if ok:
+                    hist.record_playtest(item, state)
+                else:
+                    hist.record_skipped(item, detail, category=SKIP_CAT_NO_FREE_SUB)
+                save_claimed(hist, cfg.CLAIMED_FREE_FILE)
+                self._manual_skip_overlay[item.key] = None
+        msg = f"🧪 {name}: {detail}" if ok else self.t("free_single_failed", name=name, detail=detail)
+
+        def show() -> None:
+            self._upsert_free_row(item, status, detail)
+            self._invalidate_owned_cache(include_steam=False)
+            self._refresh_skipped_card_count()
+            self._render_free_table(force=True)
+            self._append(msg)
+            self.status.set(msg)
+        ui(show)
+
     def _on_free_row_activate(self, _index: int, entry: tuple[FreeItem, str, str]) -> None:
         item = entry[0]
         if item.appid:
             url = f"https://store.steampowered.com/app/{item.appid}/"
         elif item.subid:
             url = f"https://store.steampowered.com/sub/{item.subid}/"
+        elif item.playtest_of:
+            url = f"https://store.steampowered.com/app/{item.playtest_of}/"
         else:
             return
         dlog_debug("ui", f"Opening Free Package Steam URL: {url}")
@@ -2741,10 +2798,10 @@ class App:
         else:
             menu.add_command(label=t("free_ctx_skip"), command=lambda it=item: self._manual_skip_free_item(it))
         menu.add_separator()
-        if item.appid or item.subid:
+        if item.filter_appid or item.subid:
             menu.add_command(label=t("free_ctx_open_steam"), command=lambda e=entry: self._on_free_row_activate(0, e))
-            id_text = str(item.appid) if item.appid else str(item.subid)
-            id_label = f"App {item.appid}" if item.appid else f"Sub {item.subid}"
+            id_text = str(item.filter_appid or item.subid)
+            id_label = f"App {item.filter_appid}" if item.filter_appid else f"Sub {item.subid}"
 
             def _copy_id(val: str = id_text, lbl: str = id_label) -> None:
                 try:
@@ -2877,6 +2934,8 @@ class App:
         else:
             self._free_eta_last_tick = None
         self._check_own_play(now)
+        self._ff_check_play(now)
+        self._check_other_device(now)
         self._check_schedule(now)
         self._tray_tick(now)
         self._update_controls()
@@ -3510,8 +3569,8 @@ class App:
         self.ai_body = body
         steps = ttk.Frame(body)
         steps.pack(anchor="w", fill="x")
-        ttk.Button(steps, text="⚡ " + t("ai_connect_claude"), style="Accent.TButton",
-                   command=self._ai_connect_claude).pack(side="left")
+        ttk.Button(steps, text="⚡ " + t("ai_wiz_title"), style="Accent.TButton",
+                   command=lambda: ai_connect.open_window(self, PANEL)).pack(side="left")
         ttk.Button(steps, text="🧩 " + t("ai_other_apps"), command=self._ai_setup_dialog).pack(side="left", padx=(8, 0))
         ttk.Label(body, text=t("ai_connect_hint"), style="Hint.TLabel", wraplength=820, justify="left"
                   ).pack(anchor="w", pady=(2, 6))
@@ -3539,7 +3598,116 @@ class App:
         ttk.Label(body, textvariable=self.ai_client_var, style="Muted.TLabel").pack(anchor="w", pady=(2, 0))
         ttk.Label(body, text=t("ai_safety"), style="Muted.TLabel", wraplength=820, justify="left"
                   ).pack(anchor="w", pady=(4, 0))
+        self._build_ai_advanced(body)
         self._ai_refresh_ui()
+
+    def _build_ai_advanced(self, body: ttk.Frame) -> None:
+        """v3.9.9, folded: which tools an AI may use, limits, the plugin's file, test, the old way to connect."""
+        t, s = self.t, self.settings
+        btn = ttk.Button(body, text=t("ai_advanced") + " ▸", style="Compact.TButton")
+        btn.pack(anchor="w", pady=(6, 0))
+        adv = ttk.Frame(body)
+        ttk.Label(adv, text=t("ai_tools_title")).pack(anchor="w", pady=(4, 0))
+        ttk.Label(adv, text=t("ai_tools_hint"), style="Muted.TLabel", wraplength=780, justify="left"
+                  ).pack(anchor="w", pady=(0, 2))
+        grid = ttk.Frame(adv)
+        grid.pack(anchor="w")
+        self._ai_tool_vars: dict[str, tk.BooleanVar] = {}
+        for i, name in enumerate(mcp_core.tool_names()):
+            var = self._ai_tool_vars[name] = tk.BooleanVar(value=name not in s.ai_blocked_tools)
+            mark = "🎮 " if name in mcp_core.CONTROL_TOOLS else "👁 "
+            ttk.Checkbutton(grid, text=mark + t("ai_tool_" + name), variable=var, command=self._ai_apply_advanced
+                            ).grid(row=i // 2, column=i % 2, sticky="w", padx=(0, 18), pady=1)
+        for key, low, high, best in cfg.AI_LIMITS:
+            row = ttk.Frame(adv)
+            row.pack(anchor="w", pady=(4, 0))
+            self.vars[key] = tk.StringVar(value=str(getattr(s, key)))
+            box = ttk.Spinbox(row, from_=low, to=high, increment=1, width=6, textvariable=self.vars[key],
+                              command=self._ai_apply_advanced)
+            box.pack(side="left")
+            box.bind("<FocusOut>", lambda _e: self._ai_apply_advanced())
+            box.bind("<Return>", lambda _e: self._ai_apply_advanced())
+            ttk.Label(row, text=t(key, n=best)).pack(side="left", padx=(6, 0))
+        self.vars["ai_plugin_link"] = tk.BooleanVar(value=s.ai_plugin_link)
+        link = ttk.Frame(adv)
+        link.pack(anchor="w", pady=(6, 0))
+        ttk.Checkbutton(link, variable=self.vars["ai_plugin_link"],
+                        command=lambda: self.ai_link_plugin(bool(self.vars["ai_plugin_link"].get()))
+                        ).pack(side="left", anchor="n")
+        ttk.Label(link, text=t("ai_plugin_link"), wraplength=600, justify="left").pack(side="left")
+        row = ttk.Frame(adv)
+        row.pack(anchor="w", pady=(6, 0))
+        ttk.Button(row, text="🩺 " + t("ai_test"), style="Compact.TButton", command=self._ai_test).pack(side="left")
+        ttk.Button(row, text=t("ai_direct"), style="Compact.TButton", command=self._ai_connect_claude
+                   ).pack(side="left", padx=(8, 0))
+        self.ai_test_var = tk.StringVar(value="")
+        ttk.Label(adv, textvariable=self.ai_test_var, style="Hint.TLabel").pack(anchor="w", pady=(2, 0))
+
+        def toggle() -> None:
+            if adv.winfo_manager():
+                adv.pack_forget()
+                btn.configure(text=t("ai_advanced") + " ▸")
+            else:
+                adv.pack(anchor="w", fill="x")
+                btn.configure(text=t("ai_advanced") + " ▾")
+
+        btn.configure(command=toggle)
+        self._ai_adv_toggle = toggle
+
+    def _ai_apply_advanced(self) -> None:
+        s = self.settings
+        blocked = sorted(name for name, var in self._ai_tool_vars.items() if not var.get())
+        changed = blocked != s.ai_blocked_tools
+        s.ai_blocked_tools = blocked
+        for key, low, high, _best in cfg.AI_LIMITS:
+            try:
+                value = max(low, min(int(str(self.vars[key].get()).strip()), high))
+            except ValueError:
+                value = getattr(s, key)
+            self.vars[key].set(str(value))
+            changed = changed or value != getattr(s, key)
+            setattr(s, key, value)
+        self._ai_push_limits()
+        if changed:
+            self._save_settings(s)
+
+    def _ai_push_limits(self) -> None:
+        server = getattr(self, "_ai_server", None)
+        if server is not None:
+            server.max_failures = self.settings.ai_lock_tries
+            server.lockout_seconds = float(self.settings.ai_lock_seconds)
+
+    def ai_link_plugin(self, on: bool) -> None:
+        """Writes/removes the file in which the Claude plugin/extension finds port and key. Raises OSError."""
+        s = self.settings
+        if s.ai_plugin_link != on:
+            s.ai_plugin_link = on
+            self._save_settings(s)
+        if "ai_plugin_link" in self.vars:
+            self.vars["ai_plugin_link"].set(on)
+        self._ai_sync_link()
+
+    def _ai_sync_link(self) -> None:
+        s = self.settings
+        if s.ai_enabled and s.ai_plugin_link and s.ai_key:
+            mcp_setup.write_connection(s.ai_port, s.ai_key)
+        else:
+            mcp_setup.remove_connection()
+
+    def _ai_test(self) -> None:
+        port, key = int(self.settings.ai_port), self.settings.ai_key
+        self.ai_test_var.set("…")
+
+        def show(result: tuple[bool, str]) -> None:
+            ok, info = result
+            self.ai_test_var.set("✔ " + self.t("ai_wiz_answers", n=info) if ok else
+                                 "✖ " + self.t("ai_wiz_no_answer", error=info))
+
+        def run() -> None:
+            result = ai_server.self_test(port, key)
+            self.events.put(("call", lambda: show(result)))
+
+        threading.Thread(target=run, name="ai-self-test", daemon=True).start()
 
     def _ai_refresh_ui(self) -> None:
         if not hasattr(self, "ai_state_var"):
@@ -3566,9 +3734,10 @@ class App:
         self.ai_show_btn.configure(text=("🙈 " + t("ai_hide")) if self._ai_key_visible else ("👁 " + t("ai_show")))
         if server is not None and server.last_client:
             when = time.strftime("%H:%M", time.localtime(server.last_seen)) if server.last_seen else "–"
-            self.ai_client_var.set(t("ai_last_client", client=server.last_client, time=when))
+            lamp = "✔ " if time.time() - server.last_seen < 600 else "○ "
+            self.ai_client_var.set(lamp + t("ai_last_client", client=server.last_client, time=when))
         else:
-            self.ai_client_var.set(t("ai_no_client"))
+            self.ai_client_var.set("○ " + t("ai_no_client"))
 
     def _ai_start(self) -> None:
         s = self.settings
@@ -3579,11 +3748,19 @@ class App:
             bridge = remote_server.UiThreadBridge(self, lambda fn: self.events.put(("call", fn)))
             self._ai_server = ai_server.AiServer(bridge, version=__version__,
                                                  control_allowed=lambda: bool(self.settings.ai_enabled
-                                                                              and self.settings.ai_control))
+                                                                              and self.settings.ai_control),
+                                                 blocked=lambda: self.settings.ai_blocked_tools,
+                                                 max_page=lambda: self.settings.ai_max_page,
+                                                 language=lambda: self.t.language)
+        self._ai_push_limits()
         try:
             self._ai_server.start(int(s.ai_port), s.ai_key)
             self._ai_error = ""
             self._append(self.t("ai_log_started", url=ai_server.endpoint_url(s.ai_port)), component="remote")
+            try:
+                self._ai_sync_link()
+            except (OSError, ValueError) as exc:
+                self._append(self.t("ai_wiz_failed", error=exc), level=LVL_WARN, component="remote")
             if not getattr(self, "_ai_ui_timer", None):
                 self._ai_ui_timer = self.root.after(10_000, self._ai_ui_tick)
         except OSError as exc:
@@ -3612,6 +3789,7 @@ class App:
             self._ai_start()
         else:
             self._ai_stop()
+            mcp_setup.remove_connection()
             self._ai_error = ""
             self._append(self.t("ai_log_stopped"), component="remote")
             self._ai_refresh_ui()
@@ -4576,8 +4754,11 @@ class App:
         s.watch_for_new_games = bool(self.vars["watch_for_new_games"].get())
         s.pause_when_playing = bool(self.vars["pause_when_playing"].get())
         s.pause_ignore = play_detect.parse_ignore_list(self.vars["pause_ignore"].get())
+        self._other_device_apply()
         s.steam_library = self._steam_library_mode()
         self._editor_apply()
+        self._pace_apply()
+        self._cli_apply()
         s.extra_appids = parse_excluded(self.vars["extra_appids"].get())
         s.steam_path = self.vars["steam_path"].get().strip()
         s.unlock_achievements = False
@@ -5144,6 +5325,8 @@ class App:
                 self._savetab_render()
                 if self.settings.savetab_autoscan:
                     self._savetab_scan()
+            elif self.tabs.select() == str(self.store_search_tab):
+                self._ss_on_tab_shown()
         except tk.TclError:
             pass
 
@@ -7235,6 +7418,9 @@ class App:
 
     def _pacing_summary(self) -> str:
         s = self.settings
+        pace = self._pace_summary()
+        if pace:
+            return pace
         par_label = self._par_text(s.achievements_max_parallel)
         if s.achievements_max <= 0 and s.achievements_delay_seconds <= 0:
             return self.t("pacing_summary_all_instant", par=par_label)
@@ -7397,7 +7583,7 @@ class App:
         s = self.settings
         for attr in (
             "free_include_games", "free_include_demos", "free_include_dlc",
-            "free_include_software", "free_include_soundtracks", "free_include_mods",
+            "free_include_software", "free_include_soundtracks", "free_include_mods", "free_include_playtests",
             "free_only_achievements", "free_only_trading_cards", "free_skip_owned",
             "free_owned_from_steam", "free_precheck", "free_skip_ignored", "free_only_wishlist", "free_only_promos",
             "free_save_cookies", "free_cooldown_probe_enabled", "pipeline_loop",
@@ -7464,6 +7650,7 @@ class App:
             include_software=s.free_include_software,
             include_soundtracks=s.free_include_soundtracks,
             include_mods=s.free_include_mods,
+            include_playtests=s.free_include_playtests,
             only_achievements=s.free_only_achievements,
             only_trading_cards=s.free_only_trading_cards,
             term=s.free_search_term,
@@ -7474,7 +7661,7 @@ class App:
     def _free_filter_signature(self, flt: FreeSearchFilter) -> tuple:
         return (
             flt.include_games, flt.include_demos, flt.include_dlc,
-            flt.include_software, flt.include_soundtracks, flt.include_mods,
+            flt.include_software, flt.include_soundtracks, flt.include_mods, flt.include_playtests,
             flt.only_achievements, flt.only_trading_cards,
             flt.term.strip().lower(), flt.sort_by, flt.skip_owned,
         )
@@ -7497,6 +7684,7 @@ class App:
         self.vars["free_include_software"].set(flt.include_software)
         self.vars["free_include_soundtracks"].set(flt.include_soundtracks)
         self.vars["free_include_mods"].set(flt.include_mods)
+        self.vars["free_include_playtests"].set(flt.include_playtests)
         self.vars["free_only_achievements"].set(flt.only_achievements)
         self.vars["free_only_trading_cards"].set(flt.only_trading_cards)
         # Presets scan in the Store's relevance order; achievement presets list the most achievements first.
@@ -7518,8 +7706,11 @@ class App:
             ("free_include_mods", "free_type_mods"),
         )
         enabled = [t(lbl) for attr, lbl in type_map if self.vars[attr].get()]
+        playtests = bool(self.vars["free_include_playtests"].get())
         if len(enabled) == len(type_map):
-            parts.append(t("free_preset_all"))
+            parts.append(t("free_preset_all") + (" + " + t("free_type_playtests") if playtests else ""))
+        elif playtests:
+            parts.append(", ".join(enabled + [t("free_type_playtests")]))
         elif enabled:
             parts.append(", ".join(enabled))
         else:
@@ -7689,17 +7880,19 @@ class App:
         self._login_thread = threading.Thread(target=work, daemon=True)
         self._login_thread.start()
 
-    def _restore_login_from_profile(self) -> None:
+    def _restore_login_from_profile(self, renew: bool = False) -> None:
         """v3.7.0: get the Steam login back after a restart or update without any clicks.
 
         The Mini-Browser keeps its own Steam login ("Remember me") in ``steam_login_profile``.
         When the app starts without cookies (box "save" off, Credential Manager entry gone, other
         PC …) but that profile exists, the cookies are read from it silently in the background.
         Nothing is written to disk unless the user chose to save the cookies.
+        ``renew`` replaces an expired login the same way (v3.9.5, for the device list).
         """
         s = self.settings
-        if self._login_active or (s.free_sessionid and s.free_steam_login_secure):
+        if self._login_active or (not renew and s.free_sessionid and s.free_steam_login_secure):
             return
+        expired = s.free_steam_login_secure
         # refresh_steam_cookies_headless() itself answers "no_profile" when the folder is missing.
         profile_dir = cfg.LOGIN_PROFILE_DIR
         self._login_active = True
@@ -7709,7 +7902,8 @@ class App:
 
         def work() -> None:
             try:
-                res = refresh_steam_cookies_headless(profile_dir, stop_event=self._login_stop, timeout_seconds=20.0)
+                res = refresh_steam_cookies_headless(profile_dir, stop_event=self._login_stop, timeout_seconds=20.0,
+                                                     ignore_expired_token=expired if renew else "")
             except Exception as exc:  # noqa: BLE001 - a failed restore just means "please sign in"
                 dlog_warn("login", f"restore from profile failed: {exc.__class__.__name__}: {exc}")
                 res = LoginCaptureResult(ok=False, reason=str(exc))
@@ -7720,7 +7914,8 @@ class App:
                 if not res.ok:
                     dlog_info("login", f"restore from profile: not signed in there ({res.reason or 'no login'})")
                     return
-                if self.settings.free_sessionid and self.settings.free_steam_login_secure:
+                if (self.settings.free_sessionid and self.settings.free_steam_login_secure
+                        and self.settings.free_steam_login_secure != expired):
                     return  # the user signed in by hand meanwhile
                 self.settings.free_sessionid = res.sessionid
                 self.settings.free_steam_login_secure = res.steam_login_secure
@@ -7842,6 +8037,8 @@ class App:
             id_str = f"App {item.appid} · Sub {item.subid}"
         elif item.appid:
             id_str = f"App {item.appid}"
+        elif item.playtest_of:
+            id_str = f"🧪 App {item.playtest_of}"
         else:
             id_str = f"Sub {item.subid}"
         ach_str = f"🏆 {item.achievements:,}" if item.achievements is not None else "–"
@@ -7889,8 +8086,10 @@ class App:
 
     def _free_list_filter(self, item: FreeItem) -> Optional[tuple[str, str]]:
         s = self.settings
-        return list_filter_reason(item.appid, item.subid, self._store_userdata,
-                                  skip_ignored=s.free_skip_ignored, only_wishlist=s.free_only_wishlist)
+        hit = list_filter_reason(item.filter_appid, item.subid, self._store_userdata,
+                                 skip_ignored=s.free_skip_ignored, only_wishlist=s.free_only_wishlist)
+        # v3.9.4: rating, tags, languages. Unknown details filter nothing here – the claimer asks first.
+        return hit if hit is not None else self._ff.reason(item.filter_appid)
 
     def _on_free_checks_changed(self) -> None:
         self._sync_free_vars_to_settings()
@@ -8023,21 +8222,23 @@ class App:
         return f"App {appid}"
 
     def _apply_pauses(self) -> None:
-        """Pause or resume each runner: paused while you play yourself (#16) or while an
-        idle schedule (v3.8.1) keeps its function outside the allowed time."""
+        """Pause or resume each runner: paused while you play yourself (#16), while you play
+        on another device (v3.9.5) or while an idle schedule (v3.8.1) keeps its function
+        outside the allowed time."""
         own = self._play_detector.paused
+        other = self._other_device_paused()
         sched = getattr(self, "_schedule_paused", set())
         for mode, runner in (("playtime", self.playtime_scheduler), ("achievements", self.ach_scheduler)):
             if runner is None:
                 continue
-            want = own or mode in sched
+            want = own or mode in other or mode in sched
             if want and not runner.is_paused:
                 runner.pause()
             elif not want and runner.is_paused:
                 runner.resume()
         farmer = getattr(self, "card_farmer", None)
         if farmer is not None:
-            want = own or "cards" in sched
+            want = own or "cards" in other or "cards" in sched
             if want != farmer.paused:
                 farmer.set_paused(want)
 
@@ -8050,6 +8251,233 @@ class App:
         else:
             self._append(self.t("play_resumed"))
             self.status.set(self.t("play_resumed"))
+
+    # -- Playing on another device (v3.9.5) -------------------------------------
+    @staticmethod
+    def _community_opener(sessionid: str, login_secure: str):
+        return card_farming.CommunitySession(sessionid, login_secure).open
+
+    def _other_device_paused(self) -> set[str]:
+        """The functions that wait because a game runs on another device."""
+        s = self.settings
+        watch = getattr(self, "_other_watch", None)
+        if watch is None or not watch.active or not s.other_device_enabled or s.other_device_action != "pause":
+            return set()
+        return set(s.other_device_modes)
+
+    def _check_other_device(self, now: float) -> None:
+        active = bool(self._idle_runners()) or self.card_farmer is not None
+        if not self.settings.other_device_enabled or play_detect.env_disabled() or not active:
+            self._other_next_check = 0.0  # look right away when the next run starts
+            self._other_blind = ""
+            if self._other_watch.active:
+                self._other_watch.reset()
+                self._apply_pauses()
+            return
+        if self._other_watch.active:
+            self._apply_pauses()  # a run started meanwhile waits too
+        if self._other_busy or now < self._other_next_check:
+            return
+        self._other_next_check = now + self.settings.other_device_check_seconds
+        self._other_probe(self._other_device_result)
+
+    def _other_probe(self, done) -> None:
+        """Ask Steam on a worker thread; ``done(result)`` runs on the UI thread."""
+        s = self.settings
+        self._other_busy = True
+        opts = other_device.options_from(s)
+        ours = set(self.slot_pool.active_appids())
+        ignored = set(s.pause_ignore)
+        key, sid = s.api_key, s.steam_id.strip()
+        session, secure = s.free_sessionid, s.free_steam_login_secure
+
+        def work() -> None:
+            steam_id = sid or str(card_farming.steamid_from_login_secure(secure) or "") or self._wishlist_steam_id()
+            try:
+                res = self._other_prober.probe(opts, api_key=key, steam_id=steam_id, sessionid=session,
+                                               login_secure=secure, ours=ours, ignored=ignored)
+            except Exception as exc:  # noqa: BLE001 - a failed look must not stop later ones
+                dlog_warn("app", f"other device check failed: {exc.__class__.__name__}")
+                res = other_device.Result(states={src: other_device.ERROR for src in other_device.SOURCES})
+
+            def finish() -> None:
+                self._other_busy = False
+                if not getattr(self, "_closing", False):
+                    done(res)
+
+            self.events.put(("call", finish))
+
+        threading.Thread(target=work, name="other-device", daemon=True).start()
+
+    def _other_device_games(self, hits) -> str:
+        names = []
+        for hit in hits:
+            name = hit.name or (self._game_name(hit.appid) if hit.appid else self.t("od_nonsteam_game"))
+            names.append(self.t("od_on", game=name, device=hit.device or self.t("od_elsewhere")))
+        return ", ".join(names)
+
+    def _other_device_result(self, res) -> None:
+        s = self.settings
+        self._other_device_show(res)
+        self._other_device_renew(res)
+        if not s.other_device_enabled or not (self._idle_runners() or self.card_farmer is not None):
+            return
+        blind = "" if res.answered or other_device.ERROR in res.states.values() else self._other_device_states(res)
+        if blind and blind != self._other_blind:
+            self._append(self.t("od_blind", reason=blind))
+        self._other_blind = blind
+        action = self._other_watch.update(res, s.other_device_resume_minutes, s.other_device_error_minutes)
+        if not action:
+            return
+        self._apply_pauses()
+        pausing = s.other_device_action == "pause"
+        if action == "pause":
+            games = self._other_device_games(self._other_watch.hits)
+            self._append(self.t("od_paused" if pausing else "od_noticed", games=games))
+            if pausing:
+                self.status.set(self.t("od_paused_status", games=games))
+        elif pausing:
+            text = (self.t("od_resumed") if action == "resume"
+                    else self.t("od_gave_up", minutes=s.other_device_error_minutes))
+            self._append(text)
+            self.status.set(text)
+
+    def _other_device_renew(self, res) -> None:
+        """An expired login is renewed from the Mini-Browser profile, at most every six hours."""
+        now = time.monotonic()
+        if (res.states.get("devices") != other_device.DENIED or self.pipeline_active or self._login_active
+                or now < self._other_renew_at):
+            return
+        self._other_renew_at = now + 6 * 3600
+        self._restore_login_from_profile(renew=True)
+
+    def _other_device_states(self, res) -> str:
+        return " · ".join(f"{self.t('od_src_' + src)}: {self.t('od_state_' + res.states[src])}"
+                          for src in other_device.SOURCES if src in res.states)
+
+    def _other_device_show(self, res) -> None:
+        var = getattr(self, "other_device_state_var", None)
+        if var is None:
+            return
+        lines = [self.t("od_found", games=self._other_device_games(res.hits)) if res.hits
+                 else self.t("od_none") if res.answered else "", self._other_device_states(res)]
+        for dev in res.devices:
+            name = f"{dev.name} ({self.t('od_this_pc')})" if dev.here else dev.name
+            if dev.reachable:
+                games = ", ".join(n or (self._game_name(a) if a else self.t("od_nonsteam_game"))
+                                  for a, n in dev.games[:5])
+                extra = f" … +{len(dev.games) - 5}" if len(dev.games) > 5 else ""
+                lines.append(f"• {name}: {(games + extra) or self.t('od_idle')}")
+            else:
+                lines.append(f"• {name}: {self.t('od_state_error')}")
+        try:
+            var.set("\n".join(line for line in lines if line))
+        except tk.TclError:
+            pass
+
+    def _other_device_test(self) -> None:
+        self._other_device_save()
+        if self._other_busy:
+            return
+        self.other_device_state_var.set(self.t("od_testing"))
+        self._other_probe(self._other_device_result)
+
+    def _build_other_device_group(self, inner: ttk.Frame) -> None:
+        t, s = self.t, self.settings
+        grp = ttk.Labelframe(inner, text=t("od_title"), padding=(10, 6))
+        self._settings_groups["other_device_group"] = grp
+        grp.columnconfigure(0, weight=1)
+        save = self._other_device_save
+
+        def check(parent, key: str, text: str, value: bool) -> ttk.Checkbutton:
+            self.vars[key] = tk.BooleanVar(value=value)
+            return ttk.Checkbutton(parent, text=text, variable=self.vars[key], command=save)
+
+        check(grp, "other_device_enabled", t("od_enable"), s.other_device_enabled).grid(row=0, column=0, sticky="w")
+        ttk.Label(grp, text=t("od_hint"), style="Muted.TLabel", wraplength=780, justify="left"
+                  ).grid(row=1, column=0, sticky="w", pady=(2, 4))
+        row = ttk.Frame(grp)
+        row.grid(row=2, column=0, sticky="w")
+        ttk.Label(row, text=t("od_action")).pack(side="left", padx=(0, 6))
+        self._other_action_labels = {a: t("od_action_" + a) for a in other_device.ACTIONS}
+        self.vars["other_device_action"] = tk.StringVar(value=self._other_action_labels[s.other_device_action])
+        combo = ttk.Combobox(row, textvariable=self.vars["other_device_action"], state="readonly", width=44,
+                             values=list(self._other_action_labels.values()))
+        combo.pack(side="left")
+        combo.bind("<<ComboboxSelected>>", lambda _e: save())
+        row = ttk.Frame(grp)
+        row.grid(row=3, column=0, sticky="w", pady=(4, 0))
+        ttk.Button(row, text=t("od_test"), style="Compact.TButton", command=self._other_device_test).pack(side="left")
+        adv_btn = ttk.Button(row, text=t("schedule_advanced") + " ▸", style="Compact.TButton")
+        adv_btn.pack(side="left", padx=(6, 0))
+        self.other_device_state_var = tk.StringVar(value="")
+        ttk.Label(grp, textvariable=self.other_device_state_var, style="Hint.TLabel", wraplength=780, justify="left"
+                  ).grid(row=4, column=0, sticky="w", pady=(4, 0))
+
+        adv = ttk.Frame(grp)
+        adv.columnconfigure(1, weight=1)
+        check(adv, "other_device_devices", t("od_devices"), s.other_device_devices
+              ).grid(row=0, column=0, columnspan=2, sticky="w")
+        check(adv, "other_device_profile", t("od_profile"), s.other_device_profile
+              ).grid(row=1, column=0, columnspan=2, sticky="w")
+        check(adv, "other_device_nonsteam", t("od_nonsteam"), s.other_device_nonsteam
+              ).grid(row=2, column=0, columnspan=2, sticky="w")
+        ttk.Label(adv, text=t("od_modes")).grid(row=3, column=0, sticky="w", pady=(4, 0))
+        modes = ttk.Frame(adv)
+        modes.grid(row=3, column=1, sticky="w", padx=(8, 0), pady=(4, 0))
+        for mode in other_device.MODES:
+            check(modes, "other_device_mode_" + mode, t("schedule_mode_" + mode), mode in s.other_device_modes
+                  ).pack(side="left", padx=(0, 8))
+        for i, (key, low, high) in enumerate((("check_seconds", other_device.CHECK_MIN, other_device.CHECK_MAX),
+                                              ("resume_minutes", 0, 240), ("error_minutes", 0, 1440)), start=4):
+            ttk.Label(adv, text=t("od_" + key), wraplength=420, justify="left").grid(row=i, column=0, sticky="w", pady=2)
+            self.vars["other_device_" + key] = tk.StringVar(value=str(getattr(s, "other_device_" + key)))
+            box = ttk.Spinbox(adv, from_=low, to=high, increment=1, width=8, command=save,
+                              textvariable=self.vars["other_device_" + key])
+            box.grid(row=i, column=1, sticky="w", padx=(8, 0), pady=2)
+            box.bind("<FocusOut>", lambda _e: save())
+            box.bind("<Return>", lambda _e: save())
+        ttk.Label(adv, text=t("od_skip_devices")).grid(row=7, column=0, sticky="w", pady=2)
+        self.vars["other_device_skip_devices"] = tk.StringVar(value=", ".join(s.other_device_skip_devices))
+        entry = ttk.Entry(adv, textvariable=self.vars["other_device_skip_devices"])
+        entry.grid(row=7, column=1, sticky="we", padx=(8, 0), pady=2)
+        entry.bind("<FocusOut>", lambda _e: save())
+        entry.bind("<Return>", lambda _e: save())
+        ttk.Label(adv, text=t("od_skip_hint"), style="Muted.TLabel", wraplength=780, justify="left"
+                  ).grid(row=8, column=0, columnspan=2, sticky="w")
+
+        def toggle_adv() -> None:
+            if adv.winfo_manager():
+                adv.grid_remove()
+                adv_btn.configure(text=t("schedule_advanced") + " ▸")
+            else:
+                adv.grid(row=5, column=0, sticky="we", pady=(4, 0))
+                adv_btn.configure(text=t("schedule_advanced") + " ▾")
+        adv_btn.configure(command=toggle_adv)
+
+    def _other_device_apply(self) -> None:
+        """Form -> settings (numbers are clamped, the fields show the stored value)."""
+        s, v = self.settings, self.vars
+        if "other_device_enabled" not in v:
+            return
+        for key in ("enabled", "profile", "devices", "nonsteam"):
+            setattr(s, "other_device_" + key, bool(v["other_device_" + key].get()))
+        reverse = {label: a for a, label in self._other_action_labels.items()}
+        s.other_device_action = reverse.get(v["other_device_action"].get(), "pause")
+        s.other_device_modes = [m for m in other_device.MODES if v["other_device_mode_" + m].get()]
+        for key in ("check_seconds", "resume_minutes", "error_minutes", "skip_devices"):
+            setattr(s, "other_device_" + key, v["other_device_" + key].get())
+        for key, value in other_device.options_from(s).items():
+            setattr(s, key, value)
+        for key in ("check_seconds", "resume_minutes", "error_minutes"):
+            v["other_device_" + key].set(str(getattr(s, "other_device_" + key)))
+
+    def _other_device_save(self) -> None:
+        self._other_device_apply()
+        self._save_settings(self.settings)
+        self._other_next_check = min(self._other_next_check,
+                                     time.monotonic() + self.settings.other_device_check_seconds)
+        self._apply_pauses()
 
     # -- Idle schedules (v3.8.1) ----------------------------------------------
     def _schedule_running(self, mode: str) -> bool:
@@ -9162,7 +9590,7 @@ class App:
         self._open_cheats(row.appid if row is not None else 0)
 
     def _open_cheats(self, appid: int = 0, save=None, parent: Optional[tk.Misc] = None) -> "cheat_window.CheatWindow":
-        """v4.0.1: values in plain words, ready-made cheats, the game's own codes and mods."""
+        """v4.0.0: values in plain words, ready-made cheats, the game's own codes and mods."""
         return cheat_window.CheatWindow(self, parent or self.root, appid, save)
 
     def _savetab_backup(self, save) -> None:
@@ -10214,194 +10642,6 @@ class App:
         if file is not None and save is None:
             open_item("file", file)
 
-    # -- Library tidy-up: Steam collections (D) -------------------------------
-    def _collections_folder(self) -> tuple[Optional[Path], int, Optional[Path]]:
-        """(Steam folder, account id, cloudstorage folder) – folder is None when missing."""
-        from .library import find_steam_folder
-        steam = find_steam_folder(self.settings.steam_path)
-        if steam is None:
-            return None, 0, None
-        account = savegames.account_id(self._wishlist_steam_id())
-        if not account:
-            found = savegames.accounts(steam)
-            account = found[0] if len(found) == 1 else 0
-        folder = collections_tidy.cloud_dir(steam, account) if account else None
-        if folder is not None and not (folder / collections_tidy.NS_FILE).is_file():
-            folder = None
-        return steam, account, folder
-
-    def _open_collections(self) -> None:
-        """Optional window: extra Steam collections from rules; the user's own ones are never touched."""
-        from .cleanup import installed_appids, steam_is_running
-        t = self.t
-        steam, account, folder = self._collections_folder()
-        if steam is None or not account:
-            messagebox.showwarning(t("title"), t("coll_no_steam"))
-            return
-        if folder is None:
-            messagebox.showwarning(t("title"), t("coll_no_folder", acc=account))
-            return
-        if not self.games:
-            messagebox.showinfo(t("title"), t("coll_need_games"))
-            return
-        win = tk.Toplevel(self.root)
-        win.title(t("coll_title"))
-        win.geometry("820x640")
-        win.transient(self.root)
-        frame = ttk.Frame(win, padding=10)
-        frame.pack(fill="both", expand=True)
-        ttk.Label(frame, text=t("coll_hint"), style="Muted.TLabel", wraplength=790,
-                  justify="left").pack(anchor="w", pady=(0, 6))
-        rules_box = ttk.LabelFrame(frame, text=t("coll_rules"), padding=6)
-        rules_box.pack(fill="x")
-        chosen = set(self.settings.collections_rules)
-        v_rules = {r: tk.BooleanVar(value=r in chosen) for r in collections_tidy.RULES}
-        for i, r in enumerate(collections_tidy.RULES):
-            ttk.Checkbutton(rules_box, text=t(f"coll_rule_{r}"), variable=v_rules[r],
-                            command=lambda: preview()).grid(row=i // 2, column=i % 2, sticky="w", padx=(0, 20))
-        opts = ttk.Frame(frame)
-        opts.pack(fill="x", pady=(6, 6))
-        ttk.Label(opts, text=t("coll_prefix")).pack(side="left")
-        v_prefix = tk.StringVar(value=self.settings.collections_prefix)
-        ttk.Entry(opts, textvariable=v_prefix, width=16).pack(side="left", padx=(6, 0))
-        ttk.Button(opts, text=t("coll_preview"), command=lambda: preview()).pack(side="left", padx=(8, 0))
-        cols = ("name", "count", "state")
-        tree = ttk.Treeview(frame, columns=cols, show="headings", selectmode="browse")
-        for col, width in zip(cols, (420, 90, 160)):
-            tree.heading(col, text=t(f"coll_col_{col}"))
-            tree.column(col, width=width, anchor="w" if col == "name" else "center")
-        tree.pack(fill="both", expand=True)
-        status = tk.StringVar(value="")
-        ttk.Label(frame, textvariable=status, style="Muted.TLabel").pack(anchor="w", pady=(4, 0))
-        state: dict = {"plan": None, "existing": [], "tags": None, "busy": False}
-        installed = installed_appids(steam)
-        language = steam_language(t.language)
-
-        def rules_now() -> list[str]:
-            return [r for r in collections_tidy.RULES if v_rules[r].get()]
-
-        def save_choice() -> None:
-            self.settings.collections_rules = rules_now()
-            self.settings.collections_prefix = collections_tidy.normalize_prefix(v_prefix.get())
-            self._save_settings(self.settings)
-
-        def show() -> None:
-            if not win.winfo_exists():
-                return
-            existing = collections_tidy.read_collections(folder)
-            wanted = collections_tidy.build(
-                self.games or [], rules_now(), prefix=v_prefix.get(), installed=installed,
-                tags=state["tags"] or {}, labels=lambda k: t(f"coll_{k}"))
-            p = collections_tidy.plan(existing, wanted)
-            state.update(plan=p, existing=existing)
-            old = {c.cid for c in existing if c.own}
-            tree.delete(*tree.get_children())
-            for c in wanted:
-                tree.insert("", "end", values=(c.name, len(c.added),
-                                               t("coll_state_update") if c.cid in old else t("coll_state_new")))
-            names = {c.cid: c for c in existing}
-            for cid in p.delete:
-                c = names[cid]
-                tree.insert("", "end", values=(c.name, len(c.added), t("coll_state_delete")))
-            mine = [c for c in existing if not c.own]
-            for c in mine:
-                tree.insert("", "end", values=(c.name, len(c.added), t("coll_state_user")))
-            status.set(t("coll_summary", w=len(wanted), g=sum(len(c.added) for c in wanted),
-                         d=len(p.delete), u=len(mine)))
-
-        def preview() -> None:
-            if collections_tidy.RULE_TAG in rules_now() and state["tags"] is None and not state["busy"]:
-                state["busy"] = True
-                status.set(t("coll_loading"))
-                ids = [g.appid for g in self.games or []]
-
-                def work() -> None:
-                    tags = collections_tidy.main_tags(ids, cfg.CACHE_DIR, language)
-
-                    def done() -> None:
-                        state.update(tags=tags, busy=False)
-                        show()
-                    self.events.put(("call", done))
-                threading.Thread(target=work, daemon=True).start()
-                return
-            if not state["busy"]:
-                show()
-
-        def steam_closed() -> bool:
-            if steam_is_running():
-                messagebox.showwarning(t("title"), t("coll_steam_running"), parent=win)
-                return False
-            return True
-
-        def write() -> None:
-            p = state["plan"]
-            if p is None or state["busy"] or not steam_closed():
-                return
-            if not messagebox.askyesno(t("title"), t("coll_confirm_write", w=len(p.write), d=len(p.delete)),
-                                       parent=win):
-                return
-            save_choice()
-            try:
-                bak = collections_tidy.backup(folder, cfg.DATA_DIR)
-                w, d = collections_tidy.apply(folder, p)
-            except (OSError, ValueError) as exc:
-                messagebox.showerror(t("title"), t("coll_err", err=exc), parent=win)
-                return
-            self.log(f"Collections: {w} written, {d} removed (backup {bak})")
-            messagebox.showinfo(t("title"), t("coll_done_write", w=w, d=d, path=bak), parent=win)
-            show()
-
-        def remove_all() -> None:
-            own = [c.cid for c in collections_tidy.read_collections(folder) if c.own]
-            if not own:
-                messagebox.showinfo(t("title"), t("coll_nothing"), parent=win)
-                return
-            if not steam_closed() or not messagebox.askyesno(
-                    t("title"), t("coll_confirm_remove", n=len(own)), parent=win):
-                return
-            try:
-                bak = collections_tidy.backup(folder, cfg.DATA_DIR)
-                w, d = collections_tidy.apply(folder, collections_tidy.Plan([], own))
-            except (OSError, ValueError) as exc:
-                messagebox.showerror(t("title"), t("coll_err", err=exc), parent=win)
-                return
-            self.log(f"Collections: {d} app collections removed (backup {bak})")
-            messagebox.showinfo(t("title"), t("coll_done_write", w=w, d=d, path=bak), parent=win)
-            show()
-
-        def restore() -> None:
-            backups = collections_tidy.list_backups(cfg.DATA_DIR)
-            if not backups:
-                messagebox.showinfo(t("title"), t("coll_no_backup"), parent=win)
-                return
-            path = filedialog.askdirectory(parent=win, initialdir=str(backups[0].parent),
-                                           title=t("coll_restore"))
-            if not path:
-                return
-            chosen_dir = Path(path)
-            if not (chosen_dir / collections_tidy.NS_FILE).is_file() or not steam_closed():
-                return
-            if not messagebox.askyesno(t("title"), t("coll_confirm_restore", when=chosen_dir.name), parent=win):
-                return
-            try:
-                n = collections_tidy.restore(chosen_dir, folder)
-            except OSError as exc:
-                messagebox.showerror(t("title"), t("coll_err", err=exc), parent=win)
-                return
-            self.log(f"Collections: backup {chosen_dir} restored")
-            messagebox.showinfo(t("title"), t("coll_done_restore", n=n), parent=win)
-            show()
-
-        buttons = ttk.Frame(frame)
-        buttons.pack(fill="x", pady=(8, 0))
-        ttk.Button(buttons, text=t("coll_write"), command=write, style="Accent.TButton").pack(side="left")
-        ttk.Button(buttons, text=t("coll_remove"), command=remove_all).pack(side="left", padx=(6, 0))
-        ttk.Button(buttons, text=t("coll_restore"), command=restore).pack(side="left", padx=(6, 0))
-        ttk.Button(buttons, text=t("coll_close"), command=win.destroy).pack(side="right")
-        win._sia = {"preview": preview, "show": show, "state": state, "rules": v_rules,  # type: ignore[attr-defined]
-                    "tree": tree, "write": write, "remove": remove_all, "status": status}
-        preview()
-
     # -- Wishlist and deal alarm (E) -------------------------------------------
     def _wishlist_steam_id(self) -> str:
         from .library import detect_local_steam_id, find_steam_folder
@@ -10890,6 +11130,13 @@ class App:
         if hours <= 0 or self._free_watch_busy or self.pipeline_active:
             return
         if self._free_watch_state.is_due(hours):
+            # v3.9.4: you are playing – look again in a minute instead of claiming now
+            now = time.monotonic()
+            if now < self._ff_watch_after:
+                return
+            if self.settings.free_watch_claim and self._ff_playing_now():
+                self._ff_watch_after = now + 60.0
+                return
             self._run_free_watch(manual=False)
 
     def _run_free_watch(self, manual: bool = False) -> None:
@@ -11123,8 +11370,12 @@ class App:
 
         def check(item: FreeItem) -> Optional[tuple[str, str, bool]]:
             flt_hit = self._free_list_filter(item)
+            if flt_hit is None:
+                flt_hit = self._ff_verdict_now(item.filter_appid)
             if flt_hit is not None:
                 return SKIP_CAT_OTHER, flt_hit[1], False
+            if item.playtest_of is not None:
+                return None   # no price, no SubID, no base game to check: the join button decides
             if item.appid is not None and (s.free_only_promos or (s.free_precheck and not s.free_include_demos)):
                 info = cache.get(item.appid)
                 if info is None:
@@ -11204,6 +11455,7 @@ class App:
             self._free_scan_complete = entry.complete
         self._update_free_matches_card()
         self._render_free_table(force=True, reset_scroll=True)
+        self._ff_load_missing()
         state_txt = self.t("free_cache_complete") if entry.complete else self.t("free_cache_partial")
         self.free_status_var.set(self.t(
             "free_cache_loaded",
@@ -11273,9 +11525,13 @@ class App:
                     aid, sid = item.appid, item.subid
                     already = ((aid is not None and (aid in owned_apps or aid in hist_apps))
                                or (sid is not None and (sid in owned_subs or sid in hist_subs)))
+                    joined = hist.playtests.get(item.playtest_of) if item.playtest_of is not None else None
                     filtered = self._free_list_filter(item)
                     if already:
                         st_code, detail = CLAIM_OWNED, "already in library"
+                    elif joined is not None:
+                        st_code = CLAIM_OWNED
+                        detail = PLAYTEST_GRANTED_TEXT if joined[0] == PLAYTEST_GRANTED else PLAYTEST_REQUESTED_TEXT
                     elif filtered is not None:
                         st_code, detail = CLAIM_SKIPPED, filtered[1]
                     else:
@@ -11472,6 +11728,7 @@ class App:
                             self._free_catalog_items = list(entry.items)
                             self._free_total_matches = max(entry.total, len(entry.items))
                             self._free_scan_complete = entry.complete
+                        self._ff_load_missing()
                         self._render_free_table(force=True)
                         owned_apps, owned_subs, hist = self._owned_sets_fast()
                         owned_cnt = sum(
@@ -11795,6 +12052,7 @@ class App:
 
         self.pipeline_active = True
         self.pipeline_stop.clear()
+        self._ff_check_play(time.monotonic(), force=True)   # already playing? then wait from the start
         self._free_eta_last_tick = time.monotonic()
         self._free_session_claimed = 0
         self._free_session_skipped = 0
@@ -11866,7 +12124,7 @@ class App:
                                        self.settings.free_sort_by, self._free_random_seed)
             pending: list[FreeItem] = []
             for it in catalog:
-                if it.key in history.skipped:
+                if it.key in history.skipped or (it.playtest_of is not None and it.playtest_of in history.playtests):
                     continue
                 if self._free_list_filter(it) is not None:
                     continue
@@ -12009,7 +12267,8 @@ class App:
                         owned_apps |= self._store_userdata.owned_apps
                         owned_subs |= self._store_userdata.owned_subs
                     history = load_claimed(cfg.CLAIMED_FREE_FILE)
-                    revived = history.revive_skips(self._base_game_owned_set(owned_apps))
+                    revived = history.revive_skips(self._base_game_owned_set(owned_apps),
+                                                   request_access=self.settings.free_playtest_request)
                     if revived:
                         self._save_claimed_safe(history)
                         with self._free_lock:
@@ -12083,7 +12342,7 @@ class App:
                         pool: list[FreeItem] = []
                         if use_store:
                             for cand in pending_store_snapshot(owned_apps, owned_subs, history):
-                                if cand.key not in exclude_keys:
+                                if cand.key not in exclude_keys and cand.playtest_of is None:
                                     pool.append(cand)
                         if not pool and imported_subids:
                             self._apply_manual_skip_overlay(history)
@@ -12119,6 +12378,11 @@ class App:
                             precheck=self._make_free_precheck(session, owned_apps),
                             postcheck=self._make_free_postcheck(session, owned_apps),
                             on_offline=on_offline,
+                            playtest_fn=lambda aid, sess: join_playtest(
+                                aid, sess, request_access=self.settings.free_playtest_request),
+                            pause_gate=lambda: self._ff_wait_while_playing(
+                                stop, set_phase,
+                                lambda: set_phase(t("free_phase_claim", done=self._free_session_claimed))),
                         )
                     else:
                         stats = BatchClaimStats()
@@ -12186,7 +12450,7 @@ class App:
                 probe_keys: set[str] = set()
                 # Prefer items without prior individual failures first so a broken/region-locked item
                 # (like a 1x-failed package) never blocks cooldown detection!
-                ordered_rejected = sorted(last_rejected, key=lambda it: history.fail_counts.get(it.key, 0))
+                ordered_rejected = sorted((it for it in last_rejected if it.playtest_of is None), key=lambda it: history.fail_counts.get(it.key, 0))
                 top_rejected_keys = {it.key for it in ordered_rejected}
                 for it in ordered_rejected:
                     if it.key not in probe_keys:
@@ -12198,7 +12462,8 @@ class App:
                         probe_candidates.append(imp_item)
                         probe_keys.add(imp_item.key)
                 all_pending_for_probe = pending_store_snapshot(owned_apps, owned_subs, history)
-                sample_pool = [it for it in all_pending_for_probe if it.key not in probe_keys]
+                sample_pool = [it for it in all_pending_for_probe
+                               if it.key not in probe_keys and it.playtest_of is None]
                 if len(sample_pool) > 50:
                     sample_pool = random.sample(sample_pool, 50)
                 else:
@@ -12218,7 +12483,9 @@ class App:
                     left = next_claim_at - now
                     if left <= 0:
                         break
-                    probe_enabled = bool(s.free_cooldown_probe_enabled) and not window_wait
+                    # v3.9.4: no trial claim while you play yourself (the countdown goes on)
+                    probe_enabled = (bool(s.free_cooldown_probe_enabled) and not window_wait
+                                     and not self._ff_gate.blocked)
                     probe_interval = max(15, int(s.free_cooldown_probe_seconds))
 
                     if probe_enabled and probe_candidates and now >= next_probe_at:
@@ -12456,16 +12723,25 @@ class App:
             if manual:
                 self._show_update_dialog(info)
             return
+        if not manual and self._update_files_pending(info):
+            dlog_info("update", f"v{info.version} is out, its update file is not there yet - looking again later")
+            self._schedule_next_update_check(UPDATE_PENDING_MS)
+            return
         self._append(self.t("update_available_log", version=info.version, edition=updater.EDITION))
         if not manual and self.settings.update_auto_download and self._self_update_asset(info) is not None:
             self._start_update_download(info)  # quietly in the background, then the button appears
             return
         self._show_update_dialog(info)
 
-    def _schedule_next_update_check(self) -> None:
+    def _schedule_next_update_check(self, delay_ms: int = 0) -> None:
         """v3.6.8: look again every few hours while the program runs (not only at start)."""
-        if getattr(self, "_update_recheck_id", None) is not None or getattr(self, "_closing", False):
+        if getattr(self, "_closing", False):
             return
+        if getattr(self, "_update_recheck_id", None) is not None:
+            if not delay_ms:
+                return
+            self.root.after_cancel(self._update_recheck_id)  # sooner than planned
+            self._update_recheck_id = None
 
         def again() -> None:
             self._update_recheck_id = None
@@ -12473,7 +12749,7 @@ class App:
                 self.on_check_updates(manual=False)
 
         try:
-            self._update_recheck_id = self.root.after(UPDATE_RECHECK_MS, again)
+            self._update_recheck_id = self.root.after(delay_ms or UPDATE_RECHECK_MS, again)
         except tk.TclError:
             pass
 
@@ -12583,10 +12859,15 @@ class App:
             return None
         if copy.kind == self_update.KIND_ONEFILE and self_update.data_next_to(cfg.DATA_DIR, copy.exe.parent):
             return None  # data "next to the program": a new program folder would not find it
-        check = copy.folder if copy.kind == self_update.KIND_FOLDER else copy.exe.parent
-        if check is None or not self_update.folder_writable(check):
+        if copy.kind == self_update.KIND_ONEFILE and not self_update.folder_writable(copy.exe.parent):
             return None
+        # A locked program folder (all-users Setup) is fine since v3.9.3: Windows asks once.
         return info.asset_for("Update")
+
+    def _update_files_pending(self, info: "updater.ReleaseInfo") -> bool:
+        """v3.9.3: a brand-new release whose Update.zip is still being uploaded (takes up to an hour)."""
+        return (sys.platform == "win32" and self_update.detect_copy().can_swap
+                and info.asset_for("Update") is None)
 
     def _start_update_download(self, info: "updater.ReleaseInfo",
                                status: Optional[tk.StringVar] = None, then_apply: bool = False) -> None:
@@ -12696,6 +12977,8 @@ class App:
             hints = [t("update_self_hint_games", count=running) if running else t("update_self_hint")]
             if copy.kind == self_update.KIND_ONEFILE and copy.folder is not None:
                 hints.append(t("update_onefile_hint", folder=str(copy.folder)))
+            if self_update.needs_elevation(copy):
+                hints.append(t("update_admin_hint"))
             status.set("\n".join(hints))
             btn_now = ttk.Button(bar, text=t("update_now_btn"), style="Accent.TButton")
 
@@ -12704,10 +12987,13 @@ class App:
                 ready = self._update_ready
                 if ready is not None and ready[0].version == info.version and ready[1].is_file():
                     self._apply_self_update()
+                    if not self._update_applying:  # it did not work out: the button may be used again
+                        self._enable_widget(btn_now)
                 else:
                     self._start_update_download(info, status=status, then_apply=True)
 
             btn_now.configure(command=now)
+            self._update_now_btn = btn_now
             btn_now.pack(side="left")
         else:
             setup = info.asset_for("Setup") if sys.platform == "win32" else None
@@ -12731,7 +13017,8 @@ class App:
                             self.events.put(("call", lambda: (status.set(t("update_failed", error=err)),
                                                               btn_install.state(["!disabled"]))))
                             return
-                        self.events.put(("call", lambda: self._run_installer(path)))
+                        self.events.put(("call", lambda: (self._run_installer(path),
+                                                          self._enable_widget(btn_install))))
 
                     threading.Thread(target=work, name="update-download", daemon=True).start()
 
@@ -12766,14 +13053,53 @@ class App:
             self.root.update_idletasks()
         except tk.TclError:
             pass
+        if self_update.needs_elevation(copy):
+            # v3.9.3: all-users installation. Windows asks once; the window stays
+            # alive meanwhile and the games keep running whatever the answer is.
+            dlog_info("update", f"{copy.folder} needs admin rights, asking Windows")
+            digest = next((d for n, d in info.digests.items() if n == zip_path.name), "")
+
+            def work() -> None:
+                try:
+                    exe = self_update.install_elevated(zip_path, copy, info.version, digest)
+                except Exception as exc:  # noqa: BLE001
+                    err = exc  # "exc" is gone once the except block ends
+                    self.events.put(("call", lambda: self._on_self_update_failed(info, err)))
+                    return
+                self.events.put(("call", lambda: self._finish_self_update(info, copy, exe)))
+
+            threading.Thread(target=work, name="update-apply", daemon=True).start()
+            return
         try:
             new_exe = self_update.install(zip_path, copy)  # on failure nothing has changed
         except (self_update.SelfUpdateError, OSError) as exc:
-            self._update_applying = False
-            dlog_error("update", f"update could not be applied: {exc}")
-            self._set_update_button(self.t("update_btn_ready", version=info.version))
-            messagebox.showerror(self.t("update_title"), self.t("update_apply_failed", error=str(exc)))
+            self._on_self_update_failed(info, exc)
             return
+        self._finish_self_update(info, copy, new_exe)
+
+    @staticmethod
+    def _enable_widget(widget: "ttk.Button") -> None:
+        try:
+            widget.state(["!disabled"])
+        except tk.TclError:
+            pass  # its window is closed
+
+    def _on_self_update_failed(self, info: "updater.ReleaseInfo", exc: Exception) -> None:
+        self._update_applying = False
+        self._set_update_button(self.t("update_btn_ready", version=info.version))
+        btn = getattr(self, "_update_now_btn", None)
+        if btn is not None:
+            self._enable_widget(btn)
+        if isinstance(exc, self_update.ElevationDeclined):
+            dlog_info("update", "the Windows question was declined, nothing changed")
+            self.status.set(self.t("update_admin_declined"))
+            messagebox.showinfo(self.t("update_title"), self.t("update_admin_declined"))
+            return
+        dlog_error("update", f"update could not be applied: {exc}")
+        messagebox.showerror(self.t("update_title"), self.t("update_apply_failed", error=str(exc)))
+
+    def _finish_self_update(self, info: "updater.ReleaseInfo", copy: "self_update.CopyInfo", new_exe: Path) -> None:
+        """The new files are in place: hand the running games over and restart."""
         dlog_info("update", f"v{info.version} is in place ({copy.kind}), handing over and restarting")
         records: list[handoff.HandoffJob] = []
         modes: list[str] = []
@@ -12816,16 +13142,34 @@ class App:
                 pass
 
     def _run_installer(self, path: Path) -> None:
+        """The way with a Setup: close this program first, start the Setup as the very last step.
+
+        v3.9.3: it was the other way round. The Setup opened on top of the
+        "games are still running, quit?" question, found the program running
+        and asked to close it.
+        """
+        any_active = (self.playtime_scheduler is not None or self.ach_scheduler is not None
+                      or self.pipeline_active or self._free_scan_active)
+        if any_active and not messagebox.askyesno(self.t("title"), self.t("confirm_quit")):
+            return
+        self._installer_path = path
+        self._closing_for_update = True
+        self.on_close()
+
+    def _launch_installer(self) -> None:
+        path = getattr(self, "_installer_path", None)
+        if path is None:
+            return
+        self._installer_path = None
         dlog_info("update", f"starting installer {path}")
         try:
             if sys.platform == "win32":
-                os.startfile(str(path))  # type: ignore[attr-defined]  # Windows shows the UAC prompt
+                # /SIAUPDATE: the Setup waits for this window to go instead of asking.
+                os.startfile(str(path), arguments="/SIAUPDATE")  # type: ignore[attr-defined,call-arg]
             else:
                 subprocess.Popen([str(path)])
         except OSError as exc:
             messagebox.showerror(self.t("update_title"), self.t("update_failed", error=str(exc)))
-            return
-        self.on_close()
 
     def on_close(self, *, defer_destroy_ms: int = 50) -> None:
         if getattr(self, "_closing", False):
@@ -12873,6 +13217,7 @@ class App:
             if getattr(self, "_tray_icon", None) is not None:
                 self._tray_icon.stop()
                 self._tray_icon = None
+            self._control_stop()
             self._remote_stop()
             self._ai_stop()
             self._dlog.remove_listener(self._on_dlog_entry)
@@ -12880,6 +13225,7 @@ class App:
                                    else "restart into the new version")
         finally:
             self._launch_new_version()
+            self._launch_installer()
             if defer_destroy_ms > 0:
                 try:
                     self.root.after(defer_destroy_ms, self._finish_destroy)
@@ -13186,8 +13532,11 @@ class App:
         s.watch_for_new_games = bool(self.vars["watch_for_new_games"].get())
         s.pause_when_playing = bool(self.vars["pause_when_playing"].get())
         s.pause_ignore = play_detect.parse_ignore_list(self.vars["pause_ignore"].get())
+        self._other_device_apply()
         s.steam_library = self._steam_library_mode()
         self._editor_apply()
+        self._pace_apply()
+        self._cli_apply()
         try:
             s.auto_refresh_minutes = max(0, min(int(str(self.vars["auto_refresh_minutes"].get()).strip()), 1440))
         except (KeyError, ValueError):

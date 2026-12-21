@@ -9,7 +9,7 @@ Voor Steam is idlen hetzelfde als een game die op de achtergrond draait. Valves 
 Nee. Alleen *één* geïnstalleerde game is nuttig, omdat zijn `steam_api64.dll` wordt geleend – en zelfs dat is sinds 3.1.7 niet meer nodig (Steams eigen `steamclient64.dll`).
 
 **Kan ik ondertussen gewoon spelen?**
-Ja. Sinds 3.1.6 pauzeert het idlen terwijl je zelf speelt. Vrienden zien de geïdlede game mogelijk als „speelt nu”.
+Ja. Sinds 3.1.6 pauzeert het idlen terwijl je zelf speelt. Vrienden zien de geïdlede game mogelijk als „speelt nu”. Sinds 3.9.5 ook als je op een ander apparaat speelt, bijv. een Steam Deck.
 
 **Waarom 30 games en niet meer?**
 Steam staat 32 tegelijk per account toe. 30 laat ruimte voor jou.

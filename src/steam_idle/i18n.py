@@ -871,6 +871,8 @@ TEXTS = {
         "update_onefile_hint": "This Portable .exe becomes a program folder next to it: {folder}. Later updates then go even faster; the old .exe is deleted.",
         "update_applying": "Updating to v{version}…",
         "update_apply_failed": "The update could not be applied – the current version stays as it is.\n\n{error}",
+        "update_admin_hint": "The program is installed for all users. Windows therefore asks once whether it may make changes – please answer “Yes”.",
+        "update_admin_declined": "You answered the Windows question with “No”. Nothing was changed and running games keep running. You can try again at any time.",
         "update_restart_failed": "The new version is in place but could not be started. Please start it yourself:\n{path}\n\n{error}",
         "update_done_log": "Updated: v{old} → v{version}.",
         "update_games_kept": "{count} game(s) kept running through the update.",
@@ -1523,7 +1525,6 @@ TEXTS = {
         "ai_control_hint": "Off = read-only. Even with control on, an AI must ask you before it unlocks achievements. Keys, cookies and the phone code are never handed out.",
         "ai_connect_claude": "Connect Claude Desktop",
         "ai_other_apps": "Other AI apps…",
-        "ai_connect_hint": "One click: the entry is written into Claude Desktop's settings. Then quit Claude Desktop completely (tray icon → Quit) and start it again.",
         "ai_address": "Address",
         "ai_copy": "Copy",
         "ai_key": "Key",
@@ -2506,6 +2507,8 @@ TEXTS = {
         "update_onefile_hint": "Aus dieser Portable-EXE wird ein Programmordner daneben: {folder}. Spätere Updates gehen dann noch schneller; die alte EXE wird gelöscht.",
         "update_applying": "Aktualisiere auf v{version}…",
         "update_apply_failed": "Das Update konnte nicht eingespielt werden – die aktuelle Version bleibt, wie sie ist.\n\n{error}",
+        "update_admin_hint": "Das Programm ist für alle Benutzer installiert. Windows fragt deshalb einmal nach, ob es Änderungen vornehmen darf – bitte mit „Ja“ bestätigen.",
+        "update_admin_declined": "Du hast die Windows-Abfrage mit „Nein“ beantwortet. Es wurde nichts verändert, laufende Spiele laufen weiter. Du kannst es jederzeit noch einmal versuchen.",
         "update_restart_failed": "Die neue Version ist da, ließ sich aber nicht starten. Bitte starte sie selbst:\n{path}\n\n{error}",
         "update_done_log": "Aktualisiert: v{old} → v{version}.",
         "update_games_kept": "{count} Spiel(e) sind während des Updates weitergelaufen.",
@@ -3158,7 +3161,6 @@ TEXTS = {
         "ai_control_hint": "Aus = nur lesen. Auch mit Steuern muss eine KI dich fragen, bevor sie Achievements freischaltet. Schlüssel, Cookies und der Handy-Code werden nie herausgegeben.",
         "ai_connect_claude": "Claude Desktop verbinden",
         "ai_other_apps": "Andere KI-Apps…",
-        "ai_connect_hint": "Ein Klick: Der Eintrag wird in die Einstellungen von Claude Desktop geschrieben. Danach Claude Desktop ganz beenden (Symbol unten rechts → Beenden) und neu starten.",
         "ai_address": "Adresse",
         "ai_copy": "Kopieren",
         "ai_key": "Schlüssel",
@@ -3292,6 +3294,48 @@ for _code, _mod in (
 from .i18n_save_editor import TEXTS as _SAVE_EDITOR_TEXTS  # noqa: E402
 
 for _lang, _texts in _SAVE_EDITOR_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
+# v3.9.2: Store search texts, also in their own file (all 17 languages)
+from .i18n_store_search import TEXTS as _STORE_SEARCH_TEXTS  # noqa: E402
+
+for _lang, _texts in _STORE_SEARCH_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
+# v3.9.4: Free Packages fine filter, also in its own file (all 17 languages)
+from .i18n_free_filter import TEXTS as _FREE_FILTER_TEXTS  # noqa: E402
+
+for _lang, _texts in _FREE_FILTER_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
+# v3.9.5: playing on another device, also in their own file (all 17 languages)
+from .i18n_other_device import TEXTS as _OTHER_DEVICE_TEXTS  # noqa: E402
+
+for _lang, _texts in _OTHER_DEVICE_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
+# v3.9.6: auto rules for Steam collections, also in their own file (all 17 languages)
+from .i18n_collection_rules import TEXTS as _COLLECTION_RULES_TEXTS  # noqa: E402
+
+for _lang, _texts in _COLLECTION_RULES_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
+# v3.9.7: unlock pace texts, also in their own file (all 17 languages)
+from .i18n_unlock_pacing import TEXTS as _UNLOCK_PACING_TEXTS  # noqa: E402
+
+for _lang, _texts in _UNLOCK_PACING_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
+# v3.9.8: command line and server mode, also in their own file (all 17 languages)
+from .i18n_server_mode import TEXTS as _SERVER_MODE_TEXTS  # noqa: E402
+
+for _lang, _texts in _SERVER_MODE_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
+# v3.9.9: Claude assistant and advanced AI options, also in their own file (all 17 languages)
+from .i18n_ai import TEXTS as _AI_TEXTS  # noqa: E402
+
+for _lang, _texts in _AI_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
 # Shown in Settings in this order, each in its own language.

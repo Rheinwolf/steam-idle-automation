@@ -47,6 +47,9 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `price_source` / `price_goal` / `price_max_hours` / `price_country` / `itad_key` | `regular` / 0,00 / 0 / `DE` / vacío | objetivo precio por hora |
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | sí / 14 / 2,0 | protección de reembolso |
 | `pause_when_playing` / `pause_ignore` | sí / vacío | pausa mientras juegas |
+| `other_device_enabled` / `other_device_action` / `other_device_modes` | sí / `pause` (`notify`) / `playtime, achievements, cards` | Jugar en otro dispositivo |
+| `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | Segundos entre dos comprobaciones / Minutos de espera al terminar el juego / Continuar tras estos minutos sin respuesta (0 = seguir esperando) |
+| `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | sí / sí / no / vacío | Consultar mis dispositivos de Steam conectados (inicio de sesión) / Consultar el perfil de Steam (clave Web API) / Contar también juegos ajenos a Steam (solo lista de dispositivos) / Dispositivos que no cuentan |
 
 ## Logros
 | Clave | Defecto | Significado |
@@ -55,6 +58,19 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `achievements_max` | 0 | máximo por juego, 0 = todos |
 | `achievements_delay_seconds` / `achievements_delay_max_seconds` | 0 / 0 | pausa entre logros |
 | `achievements_natural` | no | los comunes primero |
+| `ach_pace_mode` | `manual` | Orden y pausas: `manual` = Manual (pausa propia en segundos) / `global` = Según los porcentajes mundiales de desbloqueo / `friend` = Como el perfil público de un amigo |
+| `ach_pace_basis` | `game` | Tiempo indicado como `game` = horas por juego / `achievement` = minutos de media por logro |
+| `ach_pace_hours` | 10 | Horas para todos los logros de un juego |
+| `ach_pace_minutes` | 15 | Minutos por logro (media) |
+| `ach_pace_even_share` | 25 | Parte del tiempo repartida por igual (%) |
+| `ach_pace_jitter` | 30 | Variación aleatoria de cada pausa (± %) |
+| `ach_pace_min_gap_seconds` | 20 | Pausa más corta (segundos) |
+| `ach_pace_max_gap_minutes` | 180 | Pausa más larga (minutos, 0 = sin límite) |
+| `ach_pace_first_delay_minutes` | 5 | Espera antes del primer logro (minutos) |
+| `ach_pace_friend` | – | Amigo (SteamID64, enlace del perfil o nombre personalizado) |
+| `ach_pace_friend_speed` | 1 | Velocidad (2 = el doble de rápido que el amigo) |
+| `ach_pace_missing` | `global` | Logros que el amigo no tiene: `global` = desbloquear después según el porcentaje mundial / `skip` = dejarlos bloqueados |
+| `ach_pace_fallback` | `global` | Si el perfil no muestra nada de un juego: `global` = usar los porcentajes mundiales / `skip` = no tocar el juego |
 | `ach_count_library` | activado | contar todos los logros de la biblioteca |
 | `ach_count_steam` | activado | contar como el perfil de Steam (3.5.2) |
 | `catalog_cache` | desactivado | guardar respuestas para cada aplicación de Steam, no solo tu biblioteca (3.6.2) |
@@ -72,6 +88,11 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `free_window_limit` / `free_window_minutes` / `free_cooldown_minutes` | 30 / 90 / 91 | límite de activaciones de Steam |
 | `free_max_item_rejections` | 3 | omitir tras N rechazos, 0 = nunca |
 | `free_request_delay` | 1,5 | segundos entre peticiones |
+| `free_include_playtests` / `free_playtest_request` | no / no | playtests como tipo; solicitar acceso a los cerrados |
+| `free_min_rating` / `free_min_reviews` / `free_keep_unrated` / `free_rating_from_base` | 0 / 0 / no / sí | valoración mínima en %, número mínimo de reseñas, conservar títulos sin reseñas, usar la valoración del juego base |
+| `free_tags_include` / `free_tags_exclude` / `free_tags_mode` | – / – / any | ID de etiquetas de Steam deseadas / no deseadas; `any` (una) o `all` (todas) |
+| `free_languages` / `free_languages_mode` / `free_language_audio` / `free_keep_unknown` | – / any / no / sí | números de idioma de Steam; `any` o `all`, solo con voces completas, conservar títulos sin datos |
+| `free_pause_when_playing` / `free_pause_resume_minutes` | sí / 0 | pausar el canje mientras juegas; minutos extra tras cerrar el juego |
 | `free_watch_hours` / `free_watch_claim` | 0 / sí | vigilante |
 | `pipeline_loop` | sí | bucle continuo: siguientes paquetes tras la espera (los demás pasos de la pipeline se eliminaron en 3.4.8) |
 
@@ -85,6 +106,8 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `save_editor_backup` / `_backup_keep` / `_full_backup`, `_confirm`, `_keep_types`, `_check_changed`, `_decompress`, `_hex_fallback`, `_max_mb`, `_sqlite_rows`, `_case` / `_regex` / `_keys` / `_values` / `_whole`, `_hex_width`, `_endian`, `_json_indent`, `_encoding`, `_registry`, `_list_all`, `_format_map` | true / 20 / false, true, true, true, true, true, 64, 5000, false/false/true/true/false, 16, little, auto, auto, true, false, "" | editor de partidas (3.8.4) |
 | `savetab_show`, `_autoscan`, `_extra`, `_backups`, `_sort`, `_double` | all, true, true, true, name, edit | 💾 Partidas (3.9.0) |
 | `collections_rules` / `collections_prefix` | `tag`, `playtime` / `SIA · ` | ordenar colecciones |
+| `collections_auto_rules` | [] | reglas automáticas propias para colecciones (3.9.6) |
+| `collections_min_size` | 2 | colección más pequeña de las reglas integradas (3.9.6) |
 | `cleanup_steam_leftovers` | sí | restos de Steam |
 
 ## Mando desde el móvil
@@ -102,6 +125,24 @@ En una pantalla ancha la página de Ajustes muestra sus grupos en hasta tres col
 | `ai_control` | no | permitir control (no = solo lectura) |
 | `ai_port` | 8766 | puerto (solo 127.0.0.1) |
 | `ai_key` | – | clave de la interfaz |
+| `ai_blocked_tools` | `[]` | Qué puede usar una IA: Quita una marca y ninguna app de IA lo verá. Todo marcado = recomendado. |
+| `ai_max_page` | 200 | Máximo de entradas por respuesta (10–1000) |
+| `ai_lock_tries` | 10 | Claves erróneas hasta el bloqueo (3–100) |
+| `ai_lock_seconds` | 60 | Tiempo de bloqueo en segundos (10–3600) |
+| `ai_plugin_link` | no | La extensión/el plugin de Claude encuentra solo la dirección y la clave (un archivo solo para tu cuenta de usuario) |
+
+## Línea de comandos y modo servidor (3.9.8)
+| Clave | Defecto | Significado |
+|---|---|---|
+| `cli_enabled` | sí | Esta ventana responde a la línea de comandos (recomendado) |
+| `cli_achievements` | sí | Los comandos pueden iniciar el desbloqueo de logros (cada vez solo con --yes) |
+| `server_start` | `playtime` | El modo servidor inicia `playtime` / `achievements` / `both` / `resume` / `none` |
+| `server_wait_minutes` | 10 | Minutos de espera a Steam y su inicio de sesión al arrancar (0 = sin límite) |
+| `server_check_seconds` | 60 | Segundos entre dos comprobaciones de que Steam sigue ahí (0 = nunca) |
+| `server_status_minutes` | 30 | Minutos entre dos líneas de estado en el registro (0 = nunca) |
+| `server_exit_when_done` | no | Terminar el modo servidor cuando no quede nada por hacer |
+| `server_remote` | sí | El modo servidor atiende también el mando móvil (si está activado) |
+| `server_ai` | sí | El modo servidor atiende también a los asistentes de IA (si están activados) |
 
 ## Cachés
 | Clave | Defecto | Significado |

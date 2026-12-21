@@ -47,6 +47,9 @@
 | `price_source` / `price_goal` / `price_max_hours` / `price_country` / `itad_key` | ‏`regular` / 0.00 / 0 / `DE` / فارغ | هدف سعر الساعة |
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | مفعّل / 14 / 2.0 | حماية الاسترداد |
 | `pause_when_playing` / `pause_ignore` | مفعّل / فارغ | إيقاف مؤقت أثناء لعبك |
+| `other_device_enabled` / `other_device_action` / `other_device_modes` | مفعّل / `pause` (`notify`) / `playtime, achievements, cards` | اللعب على جهاز آخر |
+| `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | الثواني بين كل فحصين / دقائق الانتظار بعد انتهاء اللعبة / المتابعة بعد هذا العدد من الدقائق دون رد (0 = مواصلة الانتظار) |
+| `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | مفعّل / مفعّل / معطّل / فارغ | سؤال أجهزة Steam المسجّلة لدي (تسجيل دخول Steam) / سؤال ملف Steam الشخصي (مفتاح Web API) / احتساب الألعاب من خارج Steam أيضًا (قائمة الأجهزة فقط) / أجهزة لا تُحسب |
 
 ## الإنجازات
 | المفتاح | الافتراضي | المعنى |
@@ -55,6 +58,19 @@
 | `achievements_max` | 0 | الحد الأقصى لكل لعبة، 0 = الكل |
 | `achievements_delay_seconds` / `achievements_delay_max_seconds` | 0 / 0 | التوقف بين الإنجازات |
 | `achievements_natural` | معطّل | الشائعة أولًا |
+| `ach_pace_mode` | `manual` | الترتيب والفواصل: `manual` = يدوي (فاصل بالثواني) / `global` = حسب نسب الفتح العالمية / `friend` = مثل ملف عام لصديق |
+| `ach_pace_basis` | `game` | يُحدَّد الوقت كـ `game` = ساعات لكل لعبة / `achievement` = متوسط الدقائق لكل إنجاز |
+| `ach_pace_hours` | 10 | الساعات لكل إنجازات اللعبة |
+| `ach_pace_minutes` | 15 | الدقائق لكل إنجاز (متوسط) |
+| `ach_pace_even_share` | 25 | نسبة الوقت الموزعة بالتساوي (%) |
+| `ach_pace_jitter` | 30 | تغيّر عشوائي لكل فاصل (± %) |
+| `ach_pace_min_gap_seconds` | 20 | أقصر فاصل (ثوانٍ) |
+| `ach_pace_max_gap_minutes` | 180 | أطول فاصل (دقائق، 0 = بلا حد) |
+| `ach_pace_first_delay_minutes` | 5 | الانتظار قبل أول إنجاز (دقائق) |
+| `ach_pace_friend` | – | الصديق (SteamID64 أو رابط الملف أو الاسم المخصص) |
+| `ach_pace_friend_speed` | 1 | السرعة (2 = ضعف سرعة الصديق) |
+| `ach_pace_missing` | `global` | إنجازات لا يملكها الصديق: `global` = افتحها لاحقًا حسب النسبة العالمية / `skip` = اتركها مقفلة |
+| `ach_pace_fallback` | `global` | عندما لا يعرض الملف شيئًا عن لعبة: `global` = استخدم النسب العالمية / `skip` = اترك اللعبة كما هي |
 | `ach_count_library` | مفعّل | عدّ كل إنجازات المكتبة |
 | `ach_count_steam` | مفعّل | العدّ كما في ملف Steam (3.5.2) |
 | `catalog_cache` | معطّل | تخزين النتائج مؤقتًا لكل تطبيق على Steam، لا لمكتبتك فقط (3.6.2) |
@@ -72,6 +88,11 @@
 | `free_window_limit` / `free_window_minutes` / `free_cooldown_minutes` | 30 / 90 / 91 | حد التفعيل في Steam |
 | `free_max_item_rejections` | 3 | تخطٍّ تلقائي بعد N رفضات، 0 = أبدًا |
 | `free_request_delay` | 1.5 | ثوانٍ بين الطلبات |
+| `free_include_playtests` / `free_playtest_request` | معطّل / معطّل | اختبارات اللعب كنوع؛ طلب الوصول إلى المغلقة |
+| `free_min_rating` / `free_min_reviews` / `free_keep_unrated` / `free_rating_from_base` | 0 / 0 / معطّل / مفعّل | الحد الأدنى للتقييم بالنسبة المئوية، أقل عدد من المراجعات، إبقاء العناوين بلا مراجعات، استخدام تقييم اللعبة الأساسية |
+| `free_tags_include` / `free_tags_exclude` / `free_tags_mode` | – / – / any | معرّفات وسوم Steam المرغوبة / غير المرغوبة؛ `any` (أحدها) أو `all` (كلها) |
+| `free_languages` / `free_languages_mode` / `free_language_audio` / `free_keep_unknown` | – / any / معطّل / مفعّل | أرقام لغات Steam؛ `any` أو `all`، مع الصوت الكامل فقط، إبقاء العناوين بلا بيانات |
+| `free_pause_when_playing` / `free_pause_resume_minutes` | مفعّل / 0 | إيقاف الاسترداد أثناء لعبك؛ دقائق إضافية بعد إغلاق اللعبة |
 | `free_watch_hours` / `free_watch_claim` | 0 / مفعّل | المراقب |
 | `pipeline_loop` | مفعّل | الحلقة المستمرة: الحزم التالية بعد الانتظار (أُزيلت خطوات السلسلة الأخرى في 3.4.8) |
 
@@ -85,6 +106,8 @@
 | `save_editor_backup` / `_backup_keep` / `_full_backup`, `_confirm`, `_keep_types`, `_check_changed`, `_decompress`, `_hex_fallback`, `_max_mb`, `_sqlite_rows`, `_case` / `_regex` / `_keys` / `_values` / `_whole`, `_hex_width`, `_endian`, `_json_indent`, `_encoding`, `_registry`, `_list_all`, `_format_map` | true / 20 / false, true, true, true, true, true, 64, 5000, false/false/true/true/false, 16, little, auto, auto, true, false, "" | محرّر ملفات الحفظ (3.8.4) |
 | `savetab_show`, `_autoscan`, `_extra`, `_backups`, `_sort`, `_double` | all, true, true, true, name, edit | 💾 ملفات الحفظ (3.9.0) |
 | `collections_rules` / `collections_prefix` | ‏`tag`, `playtime` / `SIA · ` | ترتيب المجموعات |
+| `collections_auto_rules` | [] | قواعد تلقائية خاصة بالمجموعات (3.9.6) |
+| `collections_min_size` | 2 | أصغر مجموعة للقواعد المدمجة (3.9.6) |
 | `cleanup_steam_leftovers` | مفعّل | بقايا Steam |
 
 ## التحكم من الهاتف
@@ -102,6 +125,24 @@
 | `ai_control` | معطّل | السماح بالتحكم (إيقاف = قراءة فقط) |
 | `ai_port` | 8766 | المنفذ (127.0.0.1 فقط) |
 | `ai_key` | – | مفتاح الواجهة |
+| `ai_blocked_tools` | `[]` | ما الذي يجوز للذكاء الاصطناعي استخدامه: أزل العلامة فلا يراه أي تطبيق ذكاء اصطناعي بعد ذلك. الكل محدد = موصى به. |
+| `ai_max_page` | 200 | أقصى عدد من العناصر في الإجابة (10–1000) |
+| `ai_lock_tries` | 10 | المفاتيح الخاطئة حتى القفل (3–100) |
+| `ai_lock_seconds` | 60 | مدة القفل بالثواني (10–3600) |
+| `ai_plugin_link` | معطّل | دع إضافة/ملحق Claude يجد العنوان والمفتاح بنفسه (ملف خاص بحساب المستخدم لديك فقط) |
+
+## سطر الأوامر ووضع الخادم (3.9.8)
+| المفتاح | الافتراضي | المعنى |
+|---|---|---|
+| `cli_enabled` | مفعّل | تستجيب هذه النافذة لسطر الأوامر (موصى به) |
+| `cli_achievements` | مفعّل | يمكن للأوامر بدء فتح الإنجازات (في كل مرة مع --yes فقط) |
+| `server_start` | `playtime` | يبدأ وضع الخادم `playtime` / `achievements` / `both` / `resume` / `none` |
+| `server_wait_minutes` | 10 | دقائق انتظار Steam وتسجيل الدخول عند البدء (0 = بلا نهاية) |
+| `server_check_seconds` | 60 | الثواني بين فحصين لوجود Steam (0 = أبدًا) |
+| `server_status_minutes` | 30 | الدقائق بين سطرَي حالة في السجل (0 = أبدًا) |
+| `server_exit_when_done` | معطّل | إنهاء وضع الخادم عندما لا يبقى ما يُفعل |
+| `server_remote` | مفعّل | يخدم وضع الخادم أيضًا التحكم بالهاتف (إذا كان مفعّلًا) |
+| `server_ai` | مفعّل | يخدم وضع الخادم أيضًا مساعدي الذكاء الاصطناعي (إذا كانوا مفعّلين) |
 
 ## الذاكرة المؤقتة
 | المفتاح | الافتراضي | المعنى |

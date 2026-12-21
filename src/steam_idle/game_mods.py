@@ -1,4 +1,4 @@
-"""Mods that live in their own GitHub repository (v4.0.1).
+"""Mods that live in their own GitHub repository (v4.0.0).
 
 Every mod is developed, versioned and released on its own; this app only connects them. A game in
 ``game_cheats.json`` lists its mods under ``mods``:

@@ -47,6 +47,9 @@
 | `price_source` / `price_goal` / `price_max_hours` / `price_country` / `itad_key` | `regular` / 0.00 / 0 / `DE` / пусто | цель «цена за час» |
 | `refund_guard` / `refund_guard_days` / `refund_guard_hours` | вкл / 14 / 2.0 | защита возврата |
 | `pause_when_playing` / `pause_ignore` | вкл / пусто | пауза, пока вы играете |
+| `other_device_enabled` / `other_device_action` / `other_device_modes` | вкл / `pause` (`notify`) / `playtime, achievements, cards` | Игра на другом устройстве |
+| `other_device_check_seconds` / `other_device_resume_minutes` / `other_device_error_minutes` | 60 / 2 / 15 | Секунд между проверками / Минут ожидания после окончания игры / Продолжить через столько минут без ответа (0 = ждать дальше) |
+| `other_device_devices` / `other_device_profile` / `other_device_nonsteam` / `other_device_skip_devices` | вкл / вкл / выкл / пусто | Спрашивать мои устройства в сети Steam (вход в Steam) / Спрашивать профиль Steam (ключ Web API) / Учитывать и игры не из Steam (только список устройств) / Устройства, которые не учитываются |
 
 ## Достижения
 | Ключ | По умолчанию | Значение |
@@ -55,6 +58,19 @@
 | `achievements_max` | 0 | максимум на игру, 0 = все |
 | `achievements_delay_seconds` / `achievements_delay_max_seconds` | 0 / 0 | пауза между достижениями |
 | `achievements_natural` | выкл | сначала частые |
+| `ach_pace_mode` | `manual` | Порядок и паузы: `manual` = Вручную (своя пауза в секундах) / `global` = По мировому проценту получения / `friend` = Как в открытом профиле друга |
+| `ach_pace_basis` | `game` | Время задаётся как `game` = часы на игру / `achievement` = минут на достижение в среднем |
+| `ach_pace_hours` | 10 | Часов на все достижения игры |
+| `ach_pace_minutes` | 15 | Минут на достижение (в среднем) |
+| `ach_pace_even_share` | 25 | Доля времени, распределённая поровну (%) |
+| `ach_pace_jitter` | 30 | Случайное отклонение каждой паузы (± %) |
+| `ach_pace_min_gap_seconds` | 20 | Самая короткая пауза (секунды) |
+| `ach_pace_max_gap_minutes` | 180 | Самая длинная пауза (минуты, 0 = без ограничения) |
+| `ach_pace_first_delay_minutes` | 5 | Ожидание перед первым достижением (минуты) |
+| `ach_pace_friend` | – | Друг (SteamID64, ссылка на профиль или имя в ссылке) |
+| `ach_pace_friend_speed` | 1 | Скорость (2 = вдвое быстрее друга) |
+| `ach_pace_missing` | `global` | Достижения, которых нет у друга: `global` = открыть потом по мировому проценту / `skip` = оставить закрытыми |
+| `ach_pace_fallback` | `global` | Если в профиле нет данных об игре: `global` = использовать мировой процент / `skip` = не трогать игру |
 | `ach_count_library` | вкл. | считать все достижения библиотеки |
 | `ach_count_steam` | вкл. | считать как профиль Steam (3.5.2) |
 | `catalog_cache` | выкл. | кэшировать ответы для каждого приложения Steam, а не только вашей библиотеки (3.6.2) |
@@ -72,6 +88,11 @@
 | `free_window_limit` / `free_window_minutes` / `free_cooldown_minutes` | 30 / 90 / 91 | лимит активаций Steam |
 | `free_max_item_rejections` | 3 | автопропуск после N отказов, 0 = никогда |
 | `free_request_delay` | 1.5 | секунд между запросами |
+| `free_include_playtests` / `free_playtest_request` | выкл / выкл | плейтесты как тип; запрашивать доступ к закрытым |
+| `free_min_rating` / `free_min_reviews` / `free_keep_unrated` / `free_rating_from_base` | 0 / 0 / выкл / вкл | минимальная оценка в %, минимальное число обзоров, оставлять игры без обзоров, учитывать оценку основной игры |
+| `free_tags_include` / `free_tags_exclude` / `free_tags_mode` | – / – / any | ID меток Steam: нужные / ненужные; `any` (одна) или `all` (все) |
+| `free_languages` / `free_languages_mode` / `free_language_audio` / `free_keep_unknown` | – / any / выкл / вкл | номера языков Steam; `any` или `all`, только с полной озвучкой, оставлять игры без данных |
+| `free_pause_when_playing` / `free_pause_resume_minutes` | вкл / 0 | пауза получения, пока вы играете; дополнительные минуты после закрытия игры |
 | `free_watch_hours` / `free_watch_claim` | 0 / вкл | наблюдатель |
 | `pipeline_loop` | вкл | непрерывный цикл: следующие пакеты после ожидания (остальные шаги конвейера удалены в 3.4.8) |
 
@@ -85,6 +106,8 @@
 | `save_editor_backup` / `_backup_keep` / `_full_backup`, `_confirm`, `_keep_types`, `_check_changed`, `_decompress`, `_hex_fallback`, `_max_mb`, `_sqlite_rows`, `_case` / `_regex` / `_keys` / `_values` / `_whole`, `_hex_width`, `_endian`, `_json_indent`, `_encoding`, `_registry`, `_list_all`, `_format_map` | true / 20 / false, true, true, true, true, true, 64, 5000, false/false/true/true/false, 16, little, auto, auto, true, false, "" | редактор сохранений (3.8.4) |
 | `savetab_show`, `_autoscan`, `_extra`, `_backups`, `_sort`, `_double` | all, true, true, true, name, edit | 💾 Сохранения (3.9.0) |
 | `collections_rules` / `collections_prefix` | `tag`, `playtime` / `SIA · ` | порядок в коллекциях |
+| `collections_auto_rules` | [] | свои автоправила для коллекций (3.9.6) |
+| `collections_min_size` | 2 | наименьшая коллекция встроенных правил (3.9.6) |
 | `cleanup_steam_leftovers` | вкл | остатки Steam |
 
 ## Пульт с телефона
@@ -102,6 +125,24 @@
 | `ai_control` | выкл | разрешить управление (выкл. = только чтение) |
 | `ai_port` | 8766 | порт (только 127.0.0.1) |
 | `ai_key` | – | ключ интерфейса |
+| `ai_blocked_tools` | `[]` | Что можно использовать ИИ: Снимите галочку, и ни одно ИИ-приложение этого больше не увидит. Все включены = рекомендуется. |
+| `ai_max_page` | 200 | Максимум записей в ответе (10–1000) |
+| `ai_lock_tries` | 10 | Неверных ключей до блокировки (3–100) |
+| `ai_lock_seconds` | 60 | Время блокировки в секундах (10–3600) |
+| `ai_plugin_link` | выкл | Расширение/плагин Claude само находит адрес и ключ (файл только для вашей учётной записи) |
+
+## Командная строка и режим сервера (3.9.8)
+| Ключ | По умолчанию | Значение |
+|---|---|---|
+| `cli_enabled` | вкл | Это окно отвечает командной строке (рекомендуется) |
+| `cli_achievements` | вкл | Команды могут запускать открытие достижений (каждый раз только с --yes) |
+| `server_start` | `playtime` | Режим сервера запускает `playtime` / `achievements` / `both` / `resume` / `none` |
+| `server_wait_minutes` | 10 | Сколько минут ждать Steam и вход при запуске (0 = бесконечно) |
+| `server_check_seconds` | 60 | Секунд между проверками, что Steam ещё работает (0 = никогда) |
+| `server_status_minutes` | 30 | Минут между строками состояния в журнале (0 = никогда) |
+| `server_exit_when_done` | выкл | Завершать режим сервера, когда делать больше нечего |
+| `server_remote` | вкл | Режим сервера обслуживает и пульт в телефоне (если он включён) |
+| `server_ai` | вкл | Режим сервера обслуживает и ИИ-ассистентов (если они включены) |
 
 ## Кэши
 | Ключ | По умолчанию | Значение |

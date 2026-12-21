@@ -40,9 +40,11 @@ Ouvrez [Releases](https://github.com/Rheinwolf/steam-idle-automation/releases) e
 
 ## Mises à jour
 
-Chaque programme cherche une nouvelle version au démarrage (désactivable : `check_updates`). Il n'affiche que ses propres changements et ne télécharge que son propre Setup.
+Chaque programme cherche une nouvelle version au démarrage (désactivable : `check_updates`). Il affiche d'abord les changements communs aux deux programmes, puis les siens, et ne télécharge que ses propres fichiers.
 
-**Depuis 3.6.8 – mise à jour en quelques secondes, sans installateur :** une mise à jour trouvée est téléchargée en arrière-plan (`…-Update.zip`, réglage `update_auto_download`). Ensuite **⟳ Update now** apparaît ; un clic remplace les fichiers du programme et redémarre l'application en quelques secondes. Les jeux Temps de jeu et Succès en cours continuent et sont repris par la nouvelle version. Une copie portable passe dans un dossier `Steam Idle Automation (Python)` / `(Flutter)` à côté lors de sa première mise à jour. Une copie installée pour tous les utilisateurs (Program Files), une copie avec ses données juste à côté du programme et une copie lancée depuis les sources utilisent toujours le Setup ou la page de téléchargement.
+**Depuis 3.6.8 – mise à jour en quelques secondes, sans installateur :** une mise à jour trouvée est téléchargée en arrière-plan (`…-Update.zip`, réglage `update_auto_download`). Ensuite **⟳ Update now** apparaît ; un clic remplace les fichiers du programme et redémarre l'application en quelques secondes. Les jeux Temps de jeu et Succès en cours continuent et sont repris par la nouvelle version. Une copie portable passe dans un dossier `Steam Idle Automation (Python)` / `(Flutter)` à côté lors de sa première mise à jour.
+
+**Depuis 3.9.3 – aussi pour une installation pour tous les utilisateurs (Program Files) :** Windows demande une fois si le programme peut apporter des modifications ; après *Oui*, la mise à jour se déroule de la même façon, sans Setup et sans arrêter les jeux. Une copie avec ses données juste à côté du programme et une copie lancée depuis les sources utilisent toujours le Setup ou la page de téléchargement.
 
 ## Désinstaller
 

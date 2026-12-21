@@ -93,7 +93,7 @@ class Proxy:
             req = urllib.request.Request(
                 f"http://127.0.0.1:{port}/mcp", data=json.dumps(payload).encode("utf-8"), method="POST",
                 headers={"Content-Type": "application/json", "Accept": "application/json, text/event-stream",
-                         "Authorization": f"Bearer {key}"})
+                         "Authorization": f"Bearer {key}", **mcp_core.request_headers(payload)})
             opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))  # never via a proxy
             try:
                 with opener.open(req, timeout=TIMEOUT) as res:
@@ -106,6 +106,13 @@ class Proxy:
                     return self._fallback(payload, "Steam Idle Automation refused the AI key (it changed, or "
                                                    "too many wrong tries). Restart this AI app; if it keeps "
                                                    "happening, use 'Connect' in Settings -> AI assistants again.")
+                if err.code in (400, 404):  # 2026-07-28: protocol errors come with their own status
+                    try:
+                        answer = json.loads(err.read().decode("utf-8"))
+                    except (OSError, ValueError):
+                        answer = None
+                    if isinstance(answer, dict) and answer.get("jsonrpc") == "2.0":
+                        return answer
             except (OSError, ValueError):
                 pass
         return self._fallback(payload, mcp_core.APP_OFFLINE)
@@ -152,12 +159,37 @@ def serve(inp: BinaryIO, out: BinaryIO, proxy: Optional[Proxy] = None) -> None:
             out.flush()
 
 
+def _load_everything(proxy: Proxy) -> None:
+    """v3.9.3: import everything this bridge will ever need right at the start.
+
+    The AI app keeps it running for days, so an update may swap the program
+    files underneath it. A packaged program reads its modules from its own
+    .exe: one imported only after the swap would come from the wrong file.
+    """
+    import encodings.idna  # noqa: F401  (urllib)
+    import importlib
+    for name in ("steam_idle.config", "steam_idle.ai_server", "steam_idle.key_vault",
+                 "cryptography.exceptions", "cryptography.hazmat.primitives.ciphers.aead"):
+        try:
+            importlib.import_module(name)
+        except ImportError:  # source start without "cryptography"
+            pass
+    try:
+        read_connection(proxy.folder)
+        for method in ("tools/list", "resources/list", "prompts/list"):
+            proxy.offline.handle_payload({"jsonrpc": "2.0", "id": 0, "method": method})
+    except Exception:  # noqa: BLE001 - only a warm-up, the real answer reports its own problems
+        pass
+
+
 def main() -> int:
     inp, out = _binary_stdio()
     # Anything else that prints must not end up in the protocol stream.
     sys.stdout = sys.stderr if sys.stderr is not None else io.StringIO()
+    proxy = Proxy()
+    _load_everything(proxy)
     try:
-        serve(inp, out)
+        serve(inp, out, proxy)
     except (KeyboardInterrupt, BrokenPipeError):
         pass
     return 0

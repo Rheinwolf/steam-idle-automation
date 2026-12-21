@@ -6,23 +6,31 @@
 
 MCP को एक यूनिवर्सल सॉकेट समझिए: प्रोग्राम सॉकेट है, हर AI ऐप वही प्लग लेकर आता है।
 
-> Python संस्करण (3.5.3 से)। Flutter संस्करण बाद में आएगा।
+> दोनों प्रोग्रामों में: Python 3.5.3 से, Flutter 3.9.9 से।
 
 ## चालू करें (2 क्लिक)
 
 1. *सेटिंग्स → AI असिस्टेंट (MCP) → AI असिस्टेंट की अनुमति दें।*
-2. **Claude Desktop जोड़ें** पर क्लिक करें – या **अन्य AI ऐप…** में अपना ऐप चुनें और दिखाया गया टेक्स्ट कॉपी करें।
-3. AI ऐप को पूरी तरह बंद करके फिर से शुरू करें। पूछें: *“Steam Idle Automation कितना आगे है?”*
+2. **Claude जोड़ें** → **एक्सटेंशन को Claude में खोलें** पर क्लिक करें और Claude में *Install* की पुष्टि करें। दूसरा AI ऐप: **अन्य AI ऐप…**, उसे चुनें और दिखाया गया टेक्स्ट कॉपी करें।
+3. विंडो में तीन लैंप हैं; Claude के जुड़ते ही तीसरा हरा हो जाता है। Claude से पूछें: *"मेरी Steam लाइब्रेरी कहाँ तक पहुँची?"*
 
 प्रोग्राम चालू रखें: AI उससे तभी बात करता है जब वह खुला हो। बंद होने पर AI को साफ़ जवाब मिलता है “कृपया प्रोग्राम शुरू करें”।
 
-3.5.4 से बटन उन नए Claude Desktop संस्करणों को भी ढूँढता है जो अपनी सेटिंग्स `%APPDATA%\Claude\` की जगह `%LOCALAPPDATA%\Claude-Data\claude_<id>\` में रखते हैं।
+3.9.9 से Claude अपने छोटे एक्सटेंशन से जुड़ता है। यह प्रोग्राम को कभी शुरू या लॉक नहीं करता, इसलिए अपडेट नहीं रोक सकता। सबसे नई फ़ाइल हर रिलीज़ में है (*Claude extension*, `.mcpb`)।
+
+**दूसरा तरीका: प्लगइन के रूप में (Claude Code, Code टैब):** Claude में: + → Plugins → Add marketplace, `Rheinwolf/steam-idle-automation` चिपकाएँ, फिर Install। या टर्मिनल में: `claude plugin install steam-idle --marketplace Rheinwolf/steam-idle-automation`
+
+### स्थिति पंक्ति और `/sia-reload`
+
+- **स्थिति पंक्ति** (Claude Code और Claude ऐप का *Code* टैब): इनपुट के ऊपर प्रोग्राम की भाषा में *Steam Idle Automation लोड है और चल रहा है* और एक छोटा सारांश दिखता है। `/sia-bar` सारे विकल्प दिखाता है: संक्षिप्त या पूरा, कौन-से आँकड़े, कितनी बार जाँच हो, भाषा। Claude की सामान्य चैट विंडो ऐसी पंक्ति नहीं दिखा सकती।
+- **`/sia-reload`** प्रोग्राम को पुकारता है और Claude तुरंत आपकी भाषा में बताता है कि क्या काम कर रहा है और क्या नहीं। सामान्य चैट में बस कहें: *“Steam Idle Automation का कनेक्शन जाँचो।”*
+- **अपडेट:** प्रोग्राम बंद हो या अपडेट हो रहा हो, प्लगइन और एक्सटेंशन चलते रहते हैं और बाद में उसे अपने आप फिर ढूँढ लेते हैं। जिस Claude ने प्रोग्राम के बारे में कभी नहीं सुना, उसे भी एक छोटा परिचय मिलता है, चाहे प्रोग्राम बंद हो।
 
 ## कौन-सा ऐप, कौन-सा तरीका?
 
 | AI ऐप | कैसे | कहाँ |
 |---|---|---|
-| Claude Desktop | *Claude Desktop जोड़ें* बटन | आपके लिए लिखा जाता है |
+| Claude Desktop | *Claude जोड़ें* बटन | एक्सटेंशन, कुछ टाइप नहीं करना |
 | Claude Code | टर्मिनल में एक पंक्ति (`claude mcp add …`) | *अन्य AI ऐप…* |
 | Cursor · Windsurf · LM Studio · Gemini CLI | JSON को उनकी `mcp.json`/`settings.json` में चिपकाएँ | *अन्य AI ऐप…* |
 | VS Code (Copilot) | `.vscode/mcp.json` | *अन्य AI ऐप…* |
@@ -54,6 +62,6 @@ MCP को एक यूनिवर्सल सॉकेट समझिए: �
 | Tools | `get_status`, `search_games`, `find_game`, `library_stats`, `get_log`, `get_events`, `get_help` · `start_mode`, `stop_mode`, `reload_library`, `set_playtime_slots`, `toggle_game` |
 | Resources | `sia://status`, `sia://help/<lang>/<page>` |
 | Prompts | `status_report`, `what_next` |
-| Claude skill | `integrations/claude-skill/` |
+| Claude plugin | [`integrations/claude-plugin/`](https://github.com/Rheinwolf/steam-idle-automation/tree/main/integrations/claude-plugin) |
 
 डेवलपर्स के लिए विवरण: [docs/MCP.md](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/MCP.md).

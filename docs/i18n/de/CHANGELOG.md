@@ -9,6 +9,61 @@ Steam Idle Automation besteht aus zwei eigenständigen Programmen. Jedes hat sei
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.9.9] – 2026-12-21
+
+### Neu – KI-Assistenten in beiden Programmen, mit echtem Claude-Plugin
+- **Auch in Flutter:** Das Flutter-Programm hat jetzt dieselbe KI-Schnittstelle wie das Python-Programm, mit denselben Regeln: nur dieser PC, eigener Schlüssel, Steuern standardmäßig aus, Achievements nur nach deinem *Ja*.
+- **Der Verbinden-Knopf zeigt, was passiert:** Ein kleines Fenster mit drei Lampen testet das Programm, übergibt Claude die Erweiterung und wird grün, sobald Claude wirklich da war. Vorher arbeitete der Knopf stumm und wirkte kaputt.
+- **Ein echtes Plugin:** eine Erweiterung für die Claude-App (`.mcpb`, ein Klick) und ein Plugin für Claude Code (Marketplace `Rheinwolf/steam-idle-automation`). Es hält das Programm nie offen und stört deshalb keine Updates mehr. Die neueste Datei hängt an jedem Release, mit eigenem Download-Link.
+- **Mehr Optionen** unter *Erweitert*: welche Werkzeuge eine KI nutzen darf, Einträge je Antwort, falsche Schlüssel bis zur Sperre, Sperrzeit, Test-Knopf. Die neueste MCP-Version (2026-07-28) wird neben den älteren unterstützt.
+- **Statuszeile, `/sia-reload`, updatefest:** Claude Code zeigt *Steam Idle Automation geladen und läuft* mit kleiner Übersicht (17 Sprachen, Optionen mit `/sia-bar`). `/sia-reload` pingt das Programm an, und Claude kommentiert live in deiner Sprache, was klappt. Plugin und Erweiterung überstehen ein Update, verbinden sich selbst wieder und erklären das Programm auch einem Claude, der es nicht kennt.
+## [3.9.7] – 2026-12-21
+
+### Neu – Freischalt-Tempo wie durchgespielt
+- **Reihenfolge und Pausen aus den weltweiten Freischaltquoten:** häufige Achievements zuerst, und je seltener das nächste ist, desto länger die Pause. Du gibst die Stunden pro Spiel oder die durchschnittlichen Minuten pro Achievement vor.
+- **Oder wie im öffentlichen Profil eines Freundes:** dieselbe Reihenfolge und dieselben Pausen wie bei seinen Freischaltzeiten, auf Wunsch schneller. Achievements, die dem Freund fehlen, und Spiele, die das Profil nicht zeigt, folgen den weltweiten Quoten oder bleiben gesperrt – deine Wahl.
+- **Standardmäßig aus, jeder Wert einstellbar:** neue Gruppe *Freischalt-Tempo (wie durchgespielt)* in den Einstellungen mit zufälliger Abweichung, kürzester und längster Pause und Live-Vorschau (`ach_pace_*` in `config.json`). Die Ausschlussliste gilt weiterhin, ein gestoppter Lauf geht später weiter, und Steam zeigt wie immer das echte Freischaltdatum.
+
+## [3.9.6] – 2026-12-21
+
+### Neu – Sammlungen füllen sich nach Regeln von selbst
+- **„Alle Demos“, „alle mit 100 % Achievements“, „alles ab 90 % Bewertung“:** In *🏷 Sammlungen aufräumen* hält jede Regel eine Steam-Sammlung gefüllt – oder je eine pro Genre, Haupt-Tag, Bewertung, Art, Erscheinungsjahr oder Entwickler.
+- **Vorlagen und Regel-Editor:** 11 fertige Regeln unter *Aus Vorlage* oder eigene aus 23 Bedingungen (Art, Genre, Tags, Bewertung, Achievements, Spielzeit, Preis, Steam Deck, eigene Sammlungen …), verknüpft mit „alle“ oder „mindestens eine“. Mindestgröße, „nur die besten 20“ und Ausnahmen stehen unter *Erweitert*; wie viele Spiele passen, steht live daneben.
+- **Nichts ohne Vorschau und Backup:** Die Vorschau nennt jedes Spiel, das dazukommt (＋) oder rausfliegt (−), geschrieben werden nur geänderte Sammlungen, und das Backup wird vorher mit dem Original verglichen. Solange Store-Daten fehlen, ist das Schreiben gesperrt. Deine eigenen Sammlungen bleiben unberührt.
+
+## [3.9.5] – 2026-12-21
+
+### Neu – Pause, wenn du auf einem anderen Gerät spielst
+- **Das Idlen pausiert, wenn ein Spiel auf deinem Steam Deck, Laptop oder Zweit-PC läuft,** und geht zwei Minuten nach dem Schließen weiter. Spiele, die dieses Programm selbst idlet, zählen nie, obwohl Steam sie auch als „spielt gerade“ anzeigt.
+- **Zwei Quellen:** deine angemeldeten Steam-Geräte (Steam-Login; nennt das Gerät und klappt sogar, wenn auf dem Deck genau das Spiel läuft, das hier geidlet wird) und dein Steam-Profil (Web-API-Key, öffentliches Profil). Bleibt die Antwort aus, gilt das nie als „spielt nicht“.
+- **Einstellbar** unter *Einstellungen → Spielen auf einem anderen Gerät*: pausieren oder nur protokollieren, je Funktion (Spielzeit, Achievements, Karten), Prüfabstand, Wartezeit, Verhalten bei Funkstille von Steam, Nicht-Steam-Spiele, Geräte, die nicht zählen. *Jetzt prüfen* zeigt, was Steam meldet. Alle Optionen in `config.json` (`other_device_*`).
+
+## [3.9.4] – 2026-12-21
+
+### Neu – Feinfilter für Free Packages
+- **Nach Bewertung, Tags und Sprache filtern:** Free Packages lassen sich nach Mindestbewertung (Anteil positiver Bewertungen, Mindestanzahl), gewünschten und unerwünschten Tags sowie Sprachen eingrenzen, auf Wunsch nur mit voller Sprachausgabe. Bei DLC und Demos ohne eigene Bewertungen zählt die Bewertung des Basisspiels. Nichts wird weggeworfen: Filter lockern, und die Titel sind sofort wieder da.
+- **Playtests sind eine eigene Art:** standardmäßig aus. Offenen Playtests tritt das Programm direkt bei, bei geschlossenen fragt es nur an, wenn du das erlaubst. Sie zählen nicht zu Steams Aktivierungslimit.
+- **Einlösen pausiert, während du spielst:** läuft ein Spiel, das das Programm nicht gestartet hat, wartet das Einlösen und geht weiter, sobald du es schließt, auf Wunsch erst nach ein paar Extraminuten. Standardmäßig an.
+- **Nach dem Update:** der Katalog fragt Steam einmalig nach den Sprachen aller Titel (etwa 25 Minuten im Hintergrund). Alle Optionen stehen in `config.json` (`free_*`).
+
+## [3.9.3] – 2026-12-21
+
+### Behoben – Update-Fenster und Ein-Klick-Update
+- **Das Update-Fenster zeigt alles Neue:** zuerst die Änderungen, die beide Programme betreffen, dann die eigenen. Bisher zeigte es nur den eigenen Abschnitt – und da stand meistens „Keine eigenen Änderungen“.
+- **Ein-Klick-Update auch bei Installation „für alle Benutzer“:** In *Programme* darf das Programm seine eigenen Dateien nicht ändern, deshalb gab der eingebaute Updater auf und lud nur das Setup. Jetzt fragt Windows einmal, ob Änderungen erlaubt sind (*Ja*), die Dateien werden in Sekunden getauscht und das Programm startet neu – ohne Setup, laufende Spiele laufen weiter. Bei *Nein* ändert sich nichts. Die Update-Datei wird vor dem Tausch noch einmal geprüft (SHA-256).
+- **Kein „Das Programm läuft, bitte schließen“ mehr:** Wo noch ein Setup nötig ist, schließt sich das Programm jetzt zuerst und startet es dann; das Setup wartet, statt zu fragen. Ein ganz frisches Release, dessen Update-Datei noch hochgeladen wird, wird angeboten, sobald die Datei da ist.
+- **Eine verbundene KI-App zählt nicht mehr als „Das Programm läuft“:** Claude Desktop und ähnliche Apps halten eine kleine, unsichtbare Brücke (`SteamIdleAutomation.exe --mcp`) offen. Das Setup hielt sie für das Programm, und beim Beenden meckerte die KI-App. Jetzt bleibt sie beim Ein-Klick-Update und beim Setup verbunden und funktioniert danach weiter.
+- **Von 3.9.2 oder älter kommend:** Die alte Version aktualisiert noch auf die alte Art, eine Installation „für alle Benutzer“ braucht also ein letztes Mal das Setup.
+
+## [3.9.2] – 2026-12-21
+
+### Neu – Reiter Store-Suche
+- **Den ganzen Steam-Katalog durchsuchen:** ein neuer Hauptreiter durchsucht alle zwischengespeicherten Store-Apps offline – Filter für Art, Preis, Rabatt, Achievement-Anzahl, Bewertung und Anzahl, Erscheinungsdatum, Plattformen, Steam Deck, Tags, Kategorien, Entwickler und Publisher, dazu eine Suchzeile (`trophäen>=5000 preis<=2`).
+- **Spiele aus der Bibliothek ausblenden** (standardmäßig an) und eine Vorlage für die **günstigsten echten Spiele**, die den Steam-Game-Count erhöhen (kein Free-to-play, nach Preis sortiert, Preisgrenze einstellbar) – anders als Free Packages sind das vollwertige Kaufspiele.
+- **Vorlagen, eigene Vorlagen, CSV-Export**, wählbare Spalten mit Preis pro Achievement, Doppelklick öffnet die Store-Seite; alle Optionen in `config.json` (`store_search_*`).
+- **Nach dem Update:** der Katalog fragt Steam einmalig nach den neuen Feldern (Bewertungen, Erscheinungsdatum, Plattformen, Tags; ca. 25 Minuten im Hintergrund). Tag-Namen kommen von Steam und werden 7 Tage zwischengespeichert.
+- **Tests:** +33 Python (`tests/test_store_search.py`), +13 Flutter (`test/store_search_test.dart`, `test/l10n_test.dart`)
+
 ## [3.9.0] – 2026-12-21
 
 ### Neu – Spielstände bekommen einen eigenen Reiter

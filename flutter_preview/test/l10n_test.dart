@@ -91,9 +91,27 @@ void main() {
       await tester.pump(const Duration(milliseconds: 100));
       final settings = tr('Themes & Settings');
       expect(find.text(settings), findsWidgets);
+      // v3.9.2: the Store search with both fold-outs open (filters + display options)
+      await tester.tap(find.byIcon(Icons.travel_explore_rounded).first);
+      await tester.pump(const Duration(milliseconds: 300));
+      await tester.tap(find.byKey(const ValueKey('ss_advanced')));
+      await tester.pump(const Duration(milliseconds: 100));
+      await tester.tap(find.byKey(const ValueKey('ss_options')));
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(find.byKey(const ValueKey('ss_sort')), findsOneWidget);
+      await tester.tap(find.text(tr('Spielzeit')).first);
+      await tester.pump(const Duration(milliseconds: 300));
       for (final tab in ['Achievements', 'Free Packages', 'Statistik', 'Themes & Settings', 'Spielzeit']) {
         await tester.tap(find.text(tr(tab)).first);
         await tester.pump(const Duration(milliseconds: 300));
+        // v3.9.5: "playing on another device" with its fold-out open
+        if (tab != 'Themes & Settings') continue;
+        final advanced = find.byKey(const ValueKey('other_device_advanced'));
+        await tester.ensureVisible(advanced);
+        await tester.pump();
+        await tester.tap(advanced);
+        await tester.pump(const Duration(milliseconds: 100));
+        expect(find.byKey(const ValueKey('other_device_skip_devices')), findsOneWidget);
       }
       expect(find.text(tr('🌐 Sprache:')), findsOneWidget);
       if (lang == 'ar') {

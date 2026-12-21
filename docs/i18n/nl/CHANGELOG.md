@@ -9,6 +9,61 @@ Steam Idle Automation bestaat uit twee zelfstandige programma's, elk met een eig
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.9.9] – 2026-12-21
+
+### Nieuw – AI-assistenten in beide programma's, met een echte Claude-plugin
+- **Ook in Flutter:** het Flutter-programma heeft nu dezelfde AI-interface als het Python-programma, met dezelfde regels: alleen deze pc, eigen sleutel, besturen standaard uit, achievements pas na jouw *ja*.
+- **De verbindknop laat zien wat er gebeurt:** een klein venster met drie lampjes test het programma, geeft de extensie aan Claude en wordt groen zodra Claude er echt was. Vroeger werkte de knop stil en leek hij kapot.
+- **Een echte plugin:** een extensie voor de Claude-app (`.mcpb`, één klik) en een plugin voor Claude Code (marketplace `Rheinwolf/steam-idle-automation`). Hij houdt het programma nooit open en zit updates dus niet meer in de weg. Het nieuwste bestand hangt aan elke release, met een eigen link.
+- **Meer opties** onder *Geavanceerd*: welke hulpmiddelen een AI mag gebruiken, items per antwoord, foute sleutels tot de blokkade, duur van de blokkade, testknop. De nieuwste MCP-versie (2026-07-28) werkt naast de oudere.
+- **Statusregel, `/sia-reload`, bestand tegen updates:** Claude Code toont *Steam Idle Automation geladen en actief* met een klein overzicht (17 talen, opties met `/sia-bar`). `/sia-reload` pingt het programma en Claude vertelt live in je eigen taal wat werkt. Plugin en extensie overleven een update, verbinden vanzelf opnieuw en leggen het programma uit aan een Claude die het niet kent.
+## [3.9.7] – 2026-12-21
+
+### Toegevoegd – Ontgrendeltempo als bij echt spelen
+- **Volgorde en pauzes uit de wereldwijde ontgrendelpercentages:** eerst de gewone achievements, en hoe zeldzamer de volgende, hoe langer de pauze. Jij kiest de uren per game of de gemiddelde minuten per achievement.
+- **Of zoals het openbare profiel van een vriend:** dezelfde volgorde en pauzes als bij diens ontgrendeltijden, sneller als je wilt. Achievements die de vriend niet heeft en games die het profiel niet toont, volgen de wereldwijde percentages of blijven vergrendeld – jouw keuze.
+- **Standaard uit, elke waarde instelbaar:** nieuwe groep *Ontgrendeltempo (als een speelbeurt)* in de instellingen met willekeurige afwijking, kortste en langste pauze en live voorbeeld (`ach_pace_*` in `config.json`). De uitsluitingslijst blijft gelden, een gestopte run gaat later verder en Steam toont zoals altijd de echte ontgrendeldatum.
+
+## [3.9.6] – 2026-12-21
+
+### Toegevoegd – Collecties die zichzelf vullen met regels
+- **“Alle demo's”, “alles met 100 % achievements”, “alles vanaf 90 % beoordeling”:** in *🏷 Collecties opruimen* houdt elke regel één Steam-collectie gevuld – of één per genre, hoofdtag, beoordeling, soort, releasejaar of ontwikkelaar.
+- **Sjablonen en regeleditor:** 11 kant-en-klare regels onder *Uit sjabloon*, of eigen regels uit 23 voorwaarden (soort, genre, tags, beoordeling, achievements, speeltijd, prijs, Steam Deck, eigen collecties …), gekoppeld met “alle” of “minstens één”. Minimale grootte, “alleen de beste 20” en uitzonderingen staan onder *Geavanceerd*; hoeveel games passen, zie je live.
+- **Niets zonder voorbeeld en back-up:** het voorbeeld noemt elke game die erbij komt (＋) of eruit gaat (−), alleen gewijzigde collecties worden geschreven en de back-up wordt eerst met het origineel vergeleken. Zolang storegegevens ontbreken, is schrijven geblokkeerd. Je eigen collecties worden nooit aangeraakt.
+
+## [3.9.5] – 2026-12-21
+
+### Toegevoegd – Pauze terwijl je op een ander apparaat speelt
+- **Het idlen pauzeert als er een game draait op je Steam Deck, laptop of tweede pc** en gaat twee minuten na het afsluiten verder. Games die dit programma zelf idlet tellen nooit mee, ook al toont Steam ze als „speelt nu”.
+- **Twee bronnen:** je aangemelde Steam-apparaten (Steam-login; noemt het apparaat en werkt zelfs als op de Deck precies de game draait die hier geïdled wordt) en je Steam-profiel (Web-API-sleutel, openbaar profiel). Geen antwoord geldt nooit als „speelt niet”.
+- **Instelbaar** onder *Instellingen → Spelen op een ander apparaat*: pauzeren of alleen loggen, per functie (speeltijd, prestaties, kaarten), controle-interval, wachttijd, wat er gebeurt als Steam zwijgt, niet-Steam-games, apparaten die niet meetellen. *Nu controleren* laat zien wat Steam meldt. Alle opties in `config.json` (`other_device_*`).
+
+## [3.9.4] – 2026-12-21
+
+### Toegevoegd – Fijnfilter voor Free Packages
+- **Filteren op beoordeling, tags en taal:** Free Packages kun je verfijnen op minimale beoordeling (aandeel positieve recensies, minimaal aantal recensies), gewenste en ongewenste tags en talen, desgewenst alleen met volledige spraak. Bij DLC en demo's zonder eigen recensies telt de beoordeling van het basisspel. Er wordt niets weggegooid: versoepel het filter en de titels zijn meteen terug.
+- **Playtests zijn een eigen soort:** standaard uit. Aan open playtests doet het programma direct mee, bij gesloten vraagt het alleen toegang aan als je dat toestaat. Ze tellen niet mee voor Steams activeringslimiet.
+- **Claimen pauzeert terwijl je speelt:** draait er een spel dat het programma niet heeft gestart, dan wacht het claimen en gaat het verder zodra je het sluit, desgewenst pas na een paar extra minuten. Standaard aan.
+- **Na de update:** de catalogus vraagt Steam één keer naar de talen van alle titels (ongeveer 25 minuten op de achtergrond). Alle opties staan in `config.json` (`free_*`).
+
+## [3.9.3] – 2026-12-21
+
+### Opgelost – Updatevenster en update met één klik
+- **Het updatevenster toont alles wat nieuw is:** eerst de wijzigingen die beide programma's betreffen, daarna de eigen. Voorheen toonde het alleen het eigen deel – en daar stond meestal “Geen eigen wijzigingen”.
+- **Update met één klik bij installatie “voor alle gebruikers”:** in *Program Files* mag het programma zijn eigen bestanden niet wijzigen, dus gaf de ingebouwde updater op en downloadde alleen de Setup. Nu vraagt Windows één keer of wijzigingen zijn toegestaan (*Ja*), de bestanden worden in seconden verwisseld en het programma herstart – zonder Setup, lopende spellen blijven draaien. *Nee* verandert niets. Het updatebestand wordt vóór het verwisselen nog eens gecontroleerd (SHA-256).
+- **Geen “het programma is actief, sluit het” meer:** waar nog een Setup nodig is, sluit het programma nu eerst en start het daarna; de Setup wacht in plaats van te vragen. Een gloednieuwe release waarvan het updatebestand nog wordt geüpload, wordt aangeboden zodra het bestand er is.
+- **Een verbonden AI-app telt niet meer als “het programma is actief”:** Claude Desktop en soortgelijke apps houden een kleine, onzichtbare brug (`SteamIdleAutomation.exe --mcp`) open. De Setup zag die aan voor het programma, en na het sluiten klaagde de AI-app. Nu blijft de brug verbonden tijdens de update met één klik en tijdens de Setup, en werkt hij daarna gewoon door.
+- **Komend van 3.9.2 of ouder:** de oude versie werkt zich nog op de oude manier bij; een installatie “voor alle gebruikers” heeft de Setup dus nog één keer nodig.
+
+## [3.9.2] – 2026-12-21
+
+### Toegevoegd – Tabblad Store zoeken
+- **De hele Steam-catalogus doorzoeken:** een nieuw hoofdtabblad doorzoekt offline alle gecachte Store-apps – filters voor soort, prijs, korting, aantal achievements, recensiescore en -aantal, releasedatum, platforms, Steam Deck, tags, categorieën, ontwikkelaar en uitgever, plus een zoekregel (`trofeeën>=5000 prijs<=2`).
+- **Games uit de bibliotheek verbergen** (standaard aan) en een voorinstelling voor de **goedkoopste echte games** die de Steam-game-telling verhogen (geen free-to-play, op prijs gesorteerd, prijsgrens instelbaar) – anders dan Free Packages zijn dat volwaardige betaalde games.
+- **Voorinstellingen, eigen voorinstellingen, CSV-export**, kiesbare kolommen met prijs per achievement, dubbelklik opent de Store-pagina; alle opties in `config.json` (`store_search_*`).
+- **Na de update:** de catalogus vraagt Steam eenmalig om de nieuwe velden (recensies, releasedatum, platforms, tags; ongeveer 25 minuten op de achtergrond). Tagnamen komen van Steam en blijven 7 dagen in de cache.
+- **Tests:** +33 Python (`tests/test_store_search.py`), +13 Flutter (`test/store_search_test.dart`, `test/l10n_test.dart`)
+
 ## [3.9.0] – 2026-12-21
 
 ### Toegevoegd – Savegames krijgen een eigen tabblad

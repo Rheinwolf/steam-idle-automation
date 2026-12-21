@@ -92,16 +92,28 @@ Pregunta a una IA en lugar de recorrer listas: *«¿Cómo va mi biblioteca?»*, 
 El programa habla **MCP** (Model Context Protocol), el estándar abierto que entienden Claude, ChatGPT/Codex, Gemini CLI, Cursor, VS Code, Windsurf, LM Studio y muchos más. Una sola interfaz para todas las IA – ninguna necesita la suya propia.
 
 1. *Ajustes → Asistentes de IA (MCP) → Permitir asistentes de IA.*
-2. Pulsa **Conectar Claude Desktop** – o **Otras apps de IA…**, elige tu app y copia el texto que aparece.
-3. Cierra la app de IA por completo y vuelve a abrirla. Pregunta: *«¿Cómo va Steam Idle Automation?»*
+2. Haz clic en **Conectar Claude** → **Abrir la extensión en Claude** y confirma *Instalar* en Claude. Otra app de IA: **Otras apps de IA…**, elígela y copia el texto que muestra.
+3. La ventana muestra tres luces; la tercera se pone verde en cuanto Claude ha estado allí. Pregunta a Claude: *«¿Cómo va mi biblioteca de Steam?»*
 
 - **Siempre (solo lectura):** estado de los tres modos con tiempo restante · buscar en las listas grandes (miles de juegos) por nombre, estado, progreso, horas o logros pendientes · estadísticas de una lista · encontrar un juego en todas partes · el registro (secretos filtrados) · eventos (ciclo terminado, objetivo alcanzado, paquetes añadidos) · este manual en 17 idiomas.
 - **Solo con *Permitir control*:** iniciar/detener Tiempo de juego, Logros y Free Packages · recargar la biblioteca · juegos a la vez · iniciar/detener un juego. Los logros necesitan además tu *sí* en el chat: la IA debe preguntar antes.
 - **Desactivado por defecto.** El control es un segundo interruptor aparte (pide confirmación).
 - Escucha **solo en 127.0.0.1** – nada de tu red ni de Internet puede alcanzarlo.
 - Nunca entrega la clave de la Steam Web API, las cookies de sesión, el código del móvil ni su secreto. Las líneas del registro se filtran.
-- 📖 [Wiki: Asistentes de IA (MCP)](https://github.com/Rheinwolf/steam-idle-automation/wiki/es-AI-Assistants) · [docs/MCP.md](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/MCP.md) · [Claude Skill](https://github.com/Rheinwolf/steam-idle-automation/tree/main/integrations/claude-skill)
+- 📖 [Wiki: Asistentes de IA (MCP)](https://github.com/Rheinwolf/steam-idle-automation/wiki/es-AI-Assistants) · [docs/MCP.md](https://github.com/Rheinwolf/steam-idle-automation/blob/main/docs/MCP.md) · [Claude plugin](https://github.com/Rheinwolf/steam-idle-automation/tree/main/integrations/claude-plugin)
 
+## ⌨️ Línea de comandos y modo servidor (nuevo en 3.9.8)
+
+Inicia, detén y vigila todo con comandos de texto, o deja el programa funcionando sin ventana, por ejemplo en un servidor doméstico. Steam debe estar abierto allí y con la sesión iniciada. Solo este ordenador y tu cuenta de usuario pueden usarlo.
+
+```bash
+steam-idle status
+steam-idle start playtime
+steam-idle serve playtime
+```
+
+- **Imagen de Docker:** `ghcr.io/rheinwolf/steam-idle-automation:server` con Steam y una ventana de navegador para iniciar sesión. La sesión la inicias tú. Iniciar sesión y acumular tiempo en el contenedor aún no se ha probado con una cuenta real.
+- 📖 [Wiki: Línea de comandos y modo servidor](https://github.com/Rheinwolf/steam-idle-automation/wiki/es-Command-Line-and-Server)
 
 ## Hoja de ruta
 
@@ -251,6 +263,15 @@ El programa habla **MCP** (Model Context Protocol), el estándar abierto que ent
 | 3.8.8 | Corrección: Free Packages ya no muestra juegos no publicados («Próximamente») | ✅ |
 | 3.8.9 | Caché y catálogo de Steam en un solo lugar, la comprobación del perfil ya no reinicia en la biblioteca | ✅ |
 | 3.9.0 | Pestaña Partidas propia: buscar en toda la biblioteca, editar, copiar o abrir partidas con un clic; clic derecho → Editar partida | ✅ |
+| 3.9.1 | Corrección: la rueda del ratón también desplazaba la ventana detrás de un diálogo | ✅ |
+| 3.9.2 | Pestaña Búsqueda en la tienda: todo el catálogo de Steam, filtros, plantillas, ocultar juegos propios | ✅ |
+| 3.9.3 | La ventana de actualización muestra los cambios comunes; actualización con un clic en instalaciones para todos los usuarios | ✅ |
+| 3.9.4 | Free Packages: filtro fino por valoración, etiquetas e idioma, playtests, pausa mientras juegas | ✅ |
+| 3.9.5 | El idle se pausa mientras juegas en otro dispositivo (p. ej. Steam Deck) | ✅ |
+| 3.9.6 | Las colecciones se llenan solas según reglas (demos, 100 %, género, etiquetas, valoración …), con vista previa y copia de seguridad | ✅ |
+| 3.9.7 | Ritmo de desbloqueo como una partida real: orden y pausas según los porcentajes mundiales o el perfil público de un amigo | ✅ |
+| 3.9.8 | Línea de comandos y modo servidor sin ventana, además de una imagen de Docker con Steam | ✅ |
+| 3.9.9 | Asistentes de IA también en el programa Flutter; plugin real de Claude en cada versión; ventana de conexión con luces | ✅ |
 
 ## Comunidad
 
