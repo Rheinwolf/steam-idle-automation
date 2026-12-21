@@ -248,6 +248,7 @@ The program speaks **MCP** (Model Context Protocol), the open standard that Clau
 | 1.3.0 | Every deployment names its version, no more gaps | ✅ |
 | 1.3.1 | All caches in one SQLite file (steam_cache.db), cache management in the settings | ✅ |
 | 1.3.2 | Complete Windows release of 1.3.1 (Flutter tests also on Windows) | ✅ |
+| 1.3.3 | Always the newest SQLite in both programs, version shown in the cache management | ✅ |
 
 ## For developers
 

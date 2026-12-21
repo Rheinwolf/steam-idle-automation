@@ -236,6 +236,7 @@ Il programma parla **MCP** (Model Context Protocol), lo standard aperto che capi
 | 1.3.0 | Ogni deployment indica la sua versione, niente più buchi | ✅ |
 | 1.3.1 | Tutte le cache in un unico file SQLite (steam_cache.db), gestione cache nelle impostazioni | ✅ |
 | 1.3.2 | Versione Windows completa della 1.3.1 (test Flutter anche su Windows) | ✅ |
+| 1.3.3 | Sempre lo SQLite più recente in entrambi i programmi, versione nella gestione cache | ✅ |
 
 ## Comunità
 

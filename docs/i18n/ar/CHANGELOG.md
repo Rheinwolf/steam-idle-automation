@@ -9,6 +9,12 @@
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [1.3.3] – 2026-12-21
+
+### تغيّر – البرنامجان يأتيان دائمًا بأحدث SQLite
+- **أحدث SQLite في كل مكان:** صار تطبيق Flutter يبني SQLite من المصدر الرسمي (`third_party/sqlite`، SQLite 3.55.0) بدل مكتبة جاهزة، وصار تطبيق Python لنظام Windows يأتي بملف `sqlite3.dll` الرسمي من الإصدار نفسه بدل الملف المرفق مع Python (3.49.1). فحص جديد يقارن ذلك مع sqlite.org في كل طلب سحب، ويرفض البناء أي برنامج Windows بإصدار SQLite أقدم.
+- **الإصدار ظاهر وقاعدة البيانات بحالة جيدة:** تعرض *الإعدادات ← إدارة الذاكرة المؤقتة* إصدار SQLite وتنسيق قاعدة البيانات. عندما يأتي تحديث بإصدار SQLite أحدث، يفحص البرنامجان `steam_cache.db` مرة واحدة (`quick_check`) ويتركان SQLite يحسّنها (`optimize`)؛ لا يحتاج الملف إلى تحويل أبدًا. ويعيد بناء مثبّت macOS المحاولة عندما يردّ Mac بعبارة «Resource busy».
+
 ## [1.3.2] – 2026-12-21
 
 ### أُصلح – تنزيلات Windows للإصدار 1.3.1 مكتملة من جديد
