@@ -542,6 +542,8 @@ class Settings:
     savegame_ludusavi_url: str = ""        # "" = the official manifest (only https:// accepted)
     collections_rules: list[str] = field(default_factory=lambda: ["tag", "playtime"])  # D: rules for app collections
     collections_prefix: str = "SIA · "     # D: name prefix of the collections the app writes
+    collections_auto_rules: list = field(default_factory=list)   # v3.9.6: own rules (see collection_rules.py)
+    collections_min_size: int = 2          # v3.9.6: built-in rules leave out smaller collections
     target_mode: str = "hours"             # "hours" = fixed target playtime, "price" = per game until price per hour
     price_source: str = "regular"          # regular | current | lowest (IsThereAnyDeal) | own
     price_goal: float = 0.0                # price per hour to reach, rounded to cents (0.00 = below 0.005)
@@ -791,6 +793,9 @@ def load_settings(path: Optional[Path] = None) -> Settings:
         from . import collections_tidy as _ct
         settings.collections_rules = _ct.normalize_rules(settings.collections_rules)
         settings.collections_prefix = _ct.normalize_prefix(settings.collections_prefix)
+        from . import collection_rules as _cr
+        settings.collections_auto_rules = _cr.normalize_auto_rules(settings.collections_auto_rules)
+        settings.collections_min_size = _cr._whole(settings.collections_min_size, 1, 9999, 2)
         from . import price_target as _pt
         settings.target_mode = _pt.normalize_mode(settings.target_mode)
         settings.price_source = _pt.normalize_source(settings.price_source)

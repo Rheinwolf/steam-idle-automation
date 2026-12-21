@@ -3304,6 +3304,12 @@ from .i18n_store_search import TEXTS as _STORE_SEARCH_TEXTS  # noqa: E402
 for _lang, _texts in _STORE_SEARCH_TEXTS.items():
     TEXTS.setdefault(_lang, {}).update(_texts)
 
+# v3.9.6: auto rules for Steam collections, also in their own file (all 17 languages)
+from .i18n_collection_rules import TEXTS as _COLLECTION_RULES_TEXTS  # noqa: E402
+
+for _lang, _texts in _COLLECTION_RULES_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
 # Shown in Settings in this order, each in its own language.
 LANGUAGE_NAMES = {
     "en": "English",
