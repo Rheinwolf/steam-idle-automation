@@ -9,7 +9,11 @@
 |---|---|---|
 | `api_key` | فارغ | مفتاح Steam Web API (اختياري، 32 حرفًا) |
 | `steam_id` | تلقائي | ‏SteamID64 الخاص بك المكوّن من 17 رقمًا |
-| `language` | تلقائي | لغة البرنامج: فارغ = لغة النظام (وإلا الإنجليزية)، أو إحدى `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi`؛ يعرف Flutter ‏`en` و`de` فقط؛ يسري بعد إعادة التشغيل (3.8.3) |
+| `language` | تلقائي | لغة البرنامج: فارغ = لغة النظام (وإلا الإنجليزية)، أو إحدى `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi`؛ ويعرف Flutter منذ 3.8.6 اللغات الـ 17 كلها ويبدّل فوراً؛ يسري بعد إعادة التشغيل (3.8.3, Flutter 3.8.6) |
+| `language_fallback` | `en` | Flutter ‏(3.8.6): تظهر النصوص غير المترجمة بعد بـ `en` (مُوصى به) أو `de` (النص الألماني الأصلي) |
+| `text_direction` | `auto` | Flutter ‏(3.8.6): `auto` = العربية من اليمين لليسار (مُوصى به)، `ltr` = دائماً من اليسار لليمين، `rtl` = دائماً من اليمين لليسار |
+| `number_format` | `auto` | Flutter ‏(3.8.6): `auto` = حسب اللغة (مُوصى به)، `comma` = 1.234,5، `point` = 1,234.5 |
+| `store_language` | `auto` | Flutter ‏(3.8.6): بيانات متجر Steam (الأنواع، الأسماء) بلغة التطبيق (`auto`، مُوصى به) أو دائماً `english`؛ الهندية تأخذ الإنجليزية دائماً |
 | `steam_path` | تلقائي | مجلد Steam |
 | `steam_library` | `steamclient` | ‏`steamclient` = ملف `steamclient64.dll` الخاص بـ Steam (موصى به)؛ `game` = تصحيح: ملف `steam_api64.dll` من إحدى الألعاب، وإلا مكتبة Steam. القيمة القديمة `auto` تصبح `steamclient` |
 | `check_updates` | مفعّل | البحث عن إصدار جديد عند التشغيل |

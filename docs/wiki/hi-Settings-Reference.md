@@ -9,7 +9,11 @@
 |---|---|---|
 | `api_key` | ख़ाली | Steam Web API कुंजी (वैकल्पिक, 32 अक्षर) |
 | `steam_id` | ऑटो | आपका 17 अंकों का SteamID64 |
-| `language` | ऑटो | प्रोग्राम की भाषा: खाली = सिस्टम भाषा (वरना अंग्रेज़ी), या `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi` में से एक; Flutter केवल `en` और `de` जानता है; पुनः आरंभ के बाद लागू (3.8.3) |
+| `language` | ऑटो | प्रोग्राम की भाषा: खाली = सिस्टम भाषा (वरना अंग्रेज़ी), या `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi` में से एक; Flutter भी 3.8.6 से सभी 17 जानता है और तुरंत बदलता है; पुनः आरंभ के बाद लागू (3.8.3, Flutter 3.8.6) |
+| `language_fallback` | `en` | Flutter (3.8.6): अभी तक अनूदित न हुए पाठ `en` (अनुशंसित) या `de` (जर्मन मूल पाठ) में दिखते हैं |
+| `text_direction` | `auto` | Flutter (3.8.6): `auto` = अरबी दाएँ से बाएँ (अनुशंसित), `ltr` = हमेशा बाएँ से दाएँ, `rtl` = हमेशा दाएँ से बाएँ |
+| `number_format` | `auto` | Flutter (3.8.6): `auto` = भाषा के अनुसार (अनुशंसित), `comma` = 1.234,5, `point` = 1,234.5 |
+| `store_language` | `auto` | Flutter (3.8.6): Steam स्टोर डेटा (शैलियाँ, नाम) ऐप की भाषा में (`auto`, अनुशंसित) या हमेशा `english`; हिंदी को हमेशा अंग्रेज़ी मिलती है |
 | `steam_path` | ऑटो | Steam फ़ोल्डर |
 | `steam_library` | `steamclient` | `steamclient` = Steam की अपनी `steamclient64.dll` (सुझाया गया); `game` = डिबग: किसी गेम की `steam_api64.dll`, नहीं तो Steam की अपनी। पुराना `auto` अब `steamclient` बन जाता है |
 | `check_updates` | चालू | शुरू होने पर नई रिलीज़ देखें |

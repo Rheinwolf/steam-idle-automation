@@ -65,7 +65,7 @@ import 'core/ach_potential.dart';
 import 'core/catalog.dart';
 
 /// The one place for the app version (window, sidebar, debug log).
-const String kAppVersion = '3.8.5';
+const String kAppVersion = '3.8.6';
 
 void main(List<String> args) {
   Autostart.launchArgs = args;
@@ -113,6 +113,11 @@ class _SteamIdlePreviewAppState extends State<SteamIdlePreviewApp> {
       debugShowCheckedModeBanner: false,
       title: 'Steam Idle Automation v$kAppVersion (${AppUpdater.edition})',
       theme: palette.toThemeData(),
+      // v3.8.6: right-to-left for Arabic (Settings › Language › Advanced › Text direction).
+      builder: (context, child) => ValueListenableBuilder<int>(
+        valueListenable: L10n.changes,
+        builder: (context, _, _) => Directionality(textDirection: L10n.textDirection, child: child ?? const SizedBox()),
+      ),
       home: PreviewShell(
         preset: _preset,
         palette: palette,
@@ -418,6 +423,11 @@ class _PreviewShellState extends State<PreviewShell>
   String _storageMode = 'documents';
   final TextEditingController _customDataDirCtrl = TextEditingController();
   String _language = '';
+  // v3.8.6: advanced language options (config.json)
+  String _langFallback = 'en';
+  String _textDirection = 'auto';
+  String _numberFormat = 'auto';
+  String _storeLanguage = 'auto';
   bool _checkUpdates = true;
   // v3.6.8: built-in updater (download in the background, swap, restart in seconds)
   bool _updateAutoDownload = true;
@@ -2030,7 +2040,7 @@ class _PreviewShellState extends State<PreviewShell>
                 unawaited(save());
               },
             ),
-            Text(tr('Neu gekaufte Spiele nicht automatisch idlen'), style: TextStyle(color: p.muted, fontSize: 12)),
+            Flexible(child: Text(tr('Neu gekaufte Spiele nicht automatisch idlen'), style: TextStyle(color: p.muted, fontSize: 12))),
           ],
         ),
         Text(tr('Tage:'), style: TextStyle(color: p.muted, fontSize: 12)),
@@ -2791,34 +2801,100 @@ class _PreviewShellState extends State<PreviewShell>
 
   /// Language row (Settings › Themes card). Switches the UI immediately and
   /// stores the choice in config.json – same "language" key as the Python app.
+  /// v3.8.6: 17 languages + "Erweitert" (fallback, text direction, numbers, Steam store data).
   Widget _languagePicker(AppPalette p) {
-    return Wrap(
-      spacing: 8,
-      runSpacing: 8,
-      crossAxisAlignment: WrapCrossAlignment.center,
-      children: [
-        Text(tr('🌐 Sprache:'), style: TextStyle(color: p.text, fontSize: 12.5, fontWeight: FontWeight.w700)),
-        for (final lg in [
-          ('', tr('Automatisch (System)')),
-          for (final e in L10n.languageNames.entries) (e.key, e.value),
-        ])
-          InkWell(
-            key: ValueKey('lang_${lg.$1.isEmpty ? 'auto' : lg.$1}'),
-            borderRadius: BorderRadius.circular(10),
-            onTap: () => _setLanguage(lg.$1),
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-              decoration: BoxDecoration(
-                color: _language == lg.$1 ? p.accent.withValues(alpha: 0.2) : p.surface,
-                borderRadius: BorderRadius.circular(10),
-                border: Border.all(color: _language == lg.$1 ? p.accent : p.cardBorder),
-              ),
-              child: Text(lg.$2,
-                  style: TextStyle(color: _language == lg.$1 ? p.accent : p.muted, fontSize: 11.5, fontWeight: FontWeight.w600)),
-            ),
+    TextStyle cell([Color? c]) => TextStyle(color: c ?? p.text, fontSize: 12);
+    Widget option(String keyName, String label, String value, List<(String, String)> items, void Function(String) set) {
+      return Padding(
+        padding: const EdgeInsets.only(bottom: 4),
+        child: Wrap(crossAxisAlignment: WrapCrossAlignment.center, spacing: 8, children: [
+          SizedBox(width: 230, child: Text(label, style: cell())),
+          DropdownButton<String>(
+            key: ValueKey(keyName),
+            value: value,
+            isDense: true,
+            dropdownColor: p.surface,
+            style: cell(),
+            items: [for (final (v, t) in items) DropdownMenuItem(value: v, child: Text(t))],
+            onChanged: (v) {
+              if (v != null) set(v);
+            },
           ),
-      ],
-    );
+        ]),
+      );
+    }
+
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Wrap(
+        spacing: 8,
+        runSpacing: 8,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        children: [
+          Text(tr('🌐 Sprache:'), style: TextStyle(color: p.text, fontSize: 12.5, fontWeight: FontWeight.w700)),
+          for (final lg in [
+            ('', tr('Automatisch (System)')),
+            for (final e in L10n.languageNames.entries) (e.key, e.value),
+          ])
+            InkWell(
+              key: ValueKey('lang_${lg.$1.isEmpty ? 'auto' : lg.$1}'),
+              borderRadius: BorderRadius.circular(10),
+              onTap: () => _setLanguage(lg.$1),
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                decoration: BoxDecoration(
+                  color: _language == lg.$1 ? p.accent.withValues(alpha: 0.2) : p.surface,
+                  borderRadius: BorderRadius.circular(10),
+                  border: Border.all(color: _language == lg.$1 ? p.accent : p.cardBorder),
+                ),
+                child: Text(lg.$2,
+                    style: TextStyle(color: _language == lg.$1 ? p.accent : p.muted, fontSize: 11.5, fontWeight: FontWeight.w600)),
+              ),
+            ),
+        ],
+      ),
+      Theme(
+        data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
+        child: ExpansionTile(
+          key: const ValueKey('lang_advanced'),
+          dense: true,
+          tilePadding: EdgeInsets.zero,
+          title: Text(tr('Erweitert'), style: cell(p.accent)),
+          children: [
+            option('lang_fallback', tr('Noch nicht übersetzte Texte zeigen auf:'), _langFallback, [
+              ('en', tr('Englisch (empfohlen)')),
+              ('de', tr('Deutsch (Originaltext)')),
+            ], (v) => _setLangOption(() => _langFallback = v, 'language_fallback', v)),
+            option('lang_direction', tr('Schreibrichtung:'), _textDirection, [
+              ('auto', tr('Automatisch – Arabisch von rechts nach links (empfohlen)')),
+              ('ltr', tr('Immer von links nach rechts')),
+              ('rtl', tr('Immer von rechts nach links')),
+            ], (v) => _setLangOption(() => _textDirection = v, 'text_direction', v)),
+            option('lang_numbers', tr('Zahlenformat:'), _numberFormat, [
+              ('auto', tr('Wie die Sprache (empfohlen)')),
+              ('comma', tr('1.234,5 (Komma)')),
+              ('point', tr('1,234.5 (Punkt)')),
+            ], (v) => _setLangOption(() => _numberFormat = v, 'number_format', v)),
+            option('lang_store', tr('Steam-Store-Daten (Genres, Namen):'), _storeLanguage, [
+              ('auto', tr('In der App-Sprache (empfohlen)')),
+              ('english', tr('Immer Englisch')),
+            ], (v) => _setLangOption(() => _storeLanguage = v, 'store_language', v)),
+            Text(
+                tr('Alles wirkt sofort und steht in config.json. Hindi: Steam hat keine Hindi-Daten, dort kommen Store-Daten auf Englisch.'),
+                style: TextStyle(color: p.muted, fontSize: 11)),
+          ],
+        ),
+      ),
+    ]);
+  }
+
+  /// v3.8.6: stores one advanced language option and applies it at once.
+  void _setLangOption(VoidCallback change, String key, String value) {
+    setState(() {
+      change();
+      L10n.setOptions(
+          fallback: _langFallback, direction: _textDirection, numberFormat: _numberFormat, storeLanguage: _storeLanguage);
+    });
+    unawaited(ConfigStore.savePatch({key: value}));
   }
 
   void _setLanguage(String code) {
@@ -3314,20 +3390,25 @@ class _PreviewShellState extends State<PreviewShell>
         Wrap(crossAxisAlignment: WrapCrossAlignment.center, spacing: 10, runSpacing: 2, children: [
           SizedBox(width: 120, child: Text(_schedModeName(m), style: text)),
           Text(tr('Außerhalb der erlaubten Zeit …'), style: small),
-          DropdownButton<String>(
-            value: _schedModes[m]?.outside ?? 'pause',
-            dropdownColor: p.surface,
-            style: text,
-            items: [
-              for (final o in kScheduleOutside)
-                if (o != 'pause' || kSchedulePausable.contains(m))
-                  DropdownMenuItem(value: o, child: Text(_schedOutsideLabel(o))),
-            ],
-            onChanged: (v) {
-              if (v == null) return;
-              setState(() => _schedModes = {..._schedModes, m: ScheduleModeOption(outside: v, autoStart: _schedModes[m]?.autoStart ?? false)});
-              _schedSave();
-            },
+          // Bounded and expanded so long translations shrink with an ellipsis instead of overflowing.
+          ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 320),
+            child: DropdownButton<String>(
+              isExpanded: true,
+              value: _schedModes[m]?.outside ?? 'pause',
+              dropdownColor: p.surface,
+              style: text,
+              items: [
+                for (final o in kScheduleOutside)
+                  if (o != 'pause' || kSchedulePausable.contains(m))
+                    DropdownMenuItem(value: o, child: Text(_schedOutsideLabel(o), overflow: TextOverflow.ellipsis)),
+              ],
+              onChanged: (v) {
+                if (v == null) return;
+                setState(() => _schedModes = {..._schedModes, m: ScheduleModeOption(outside: v, autoStart: _schedModes[m]?.autoStart ?? false)});
+                _schedSave();
+              },
+            ),
           ),
           Row(mainAxisSize: MainAxisSize.min, children: [
             Checkbox(
@@ -3340,7 +3421,7 @@ class _PreviewShellState extends State<PreviewShell>
                 _schedSave();
               },
             ),
-            Text(tr('Zu Beginn der Zeit selbst starten'), style: small),
+            Flexible(child: Text(tr('Zu Beginn der Zeit selbst starten'), style: small)),
           ]),
         ]),
       Text(
@@ -5598,7 +5679,7 @@ class _PreviewShellState extends State<PreviewShell>
               status = tr('Lade Genres aus dem Steam-Store …');
             });
             final got = await CollectionsTidy.mainTags([for (final g in _games) g.appid], _dataDir,
-                L10n.language == 'de' ? 'german' : 'english');
+                L10n.steamLanguage);
             if (!ctx.mounted) return;
             tags = got;
             setD(() => busy = false);
@@ -5823,7 +5904,7 @@ class _PreviewShellState extends State<PreviewShell>
       }
       final country = _wishCountry.isNotEmpty ? _wishCountry : Wishlist.defaultCountry();
       final prices = await Wishlist.fetchPrices([for (final w in wish) w.appid], country,
-          language: L10n.language == 'de' ? 'german' : 'english');
+          language: L10n.steamLanguage);
       final items = Wishlist.sortItems(Wishlist.merge(wish, prices));
       final (reported, _) = await Wishlist.loadAlerts(_userConfig.dataDirPath);
       final (deals, updated) = Wishlist.newDeals(items, reported, _wishMinDiscount, _wishMaxPrice);
@@ -6902,6 +6983,12 @@ class _PreviewShellState extends State<PreviewShell>
           _storageMode = ptrMode;
           _customDataDirCtrl.text = ptrCustom;
           _language = userState.config.language;
+          _langFallback = userState.config.languageFallback;
+          _textDirection = userState.config.textDirection;
+          _numberFormat = userState.config.numberFormat;
+          _storeLanguage = userState.config.storeLanguage;
+          L10n.setOptions(
+              fallback: _langFallback, direction: _textDirection, numberFormat: _numberFormat, storeLanguage: _storeLanguage);
           L10n.setLanguage(_language);
           _checkUpdates = userState.config.checkUpdates;
           _updateAutoDownload = userState.config.updateAutoDownload;
@@ -10700,7 +10787,7 @@ class _PreviewShellState extends State<PreviewShell>
 
   // -- v3.5.2: achievement counts like the Steam profile ---------------------------
   String _fmtNum(int v) {
-    final sep = L10n.language == 'de' ? '.' : ',';
+    final sep = L10n.thousandsSeparator;
     final s = '$v';
     final b = StringBuffer();
     for (var i = 0; i < s.length; i++) {
@@ -11001,7 +11088,7 @@ class _PreviewShellState extends State<PreviewShell>
   List<(String, String)> catalogStatsRows() {
     final cat = _ensureCatalog();
     final st = catalogStats(cat, owned: {for (final g in _games) g.appid});
-    final dec = L10n.language == 'de' ? ',' : '.';
+    final dec = L10n.decimalSeparator;
     String pct(int part, int whole) =>
         whole == 0 ? _fmtNum(part) : '${_fmtNum(part)} (${(part * 100 / whole).toStringAsFixed(1).replaceAll('.', dec)} %)';
     final rows = <(String, String)>[
@@ -11047,7 +11134,7 @@ class _PreviewShellState extends State<PreviewShell>
 
   /// v3.6.3: rows of the achievement potential dialog (also used by tests).
   List<(String, String)> achPotentialRows(AchievementPotential pot) {
-    final dec = L10n.language == 'de' ? ',' : '.';
+    final dec = L10n.decimalSeparator;
     return [
       (tr('Deine Achievements (freigeschaltet / gesamt)'), '${_fmtNum(pot.ownedUnlocked)} / ${_fmtNum(pot.ownedTotal)}'),
       (tr('Deine Spiele mit Achievements'), _fmtNum(pot.ownedGames)),
@@ -11870,6 +11957,10 @@ class _PreviewShellState extends State<PreviewShell>
       'steam_path': _steamPathCtrl.text.trim(),
       'test_appid': testId.clamp(1, 99999999),
       'language': _language,
+      'language_fallback': _langFallback,
+      'text_direction': _textDirection,
+      'number_format': _numberFormat,
+      'store_language': _storeLanguage,
       'storage_mode': _storageMode,
       'include_games': _includeGames,
       'include_free': _includeFree,
@@ -12432,7 +12523,7 @@ class _PreviewShellState extends State<PreviewShell>
   }
 
   Widget _buildStatsView(AppPalette p) {
-    final de = L10n.language == 'de';
+    final de = L10n.decimalComma;
     final cfg = _userConfig;
     final source = PriceTarget.normalizeSource(cfg.priceSource);
     final st = StatsDashboard.compute(_games, _statsStore, _statsOwn, source);

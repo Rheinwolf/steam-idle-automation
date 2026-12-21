@@ -9,7 +9,11 @@
 |---|---|---|
 | `api_key` | 空 | Steam Web API キー（任意、32 文字） |
 | `steam_id` | 自動 | 17 桁の SteamID64 |
-| `language` | 自動 | プログラムの言語: 空 = システムの言語（なければ英語）、または `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi` のいずれか。Flutter は `en` と `de` のみ。再起動後に反映 (3.8.3) |
+| `language` | 自動 | プログラムの言語: 空 = システムの言語（なければ英語）、または `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi` のいずれか。Flutter も 3.8.6 から 17 言語すべてに対応し、すぐに切り替わる。再起動後に反映 (3.8.3, Flutter 3.8.6) |
+| `language_fallback` | `en` | Flutter (3.8.6)：未翻訳のテキストを `en`（推奨）または `de`（ドイツ語の原文）で表示 |
+| `text_direction` | `auto` | Flutter (3.8.6)：`auto` = アラビア語は右から左（推奨）、`ltr` = 常に左から右、`rtl` = 常に右から左 |
+| `number_format` | `auto` | Flutter (3.8.6)：`auto` = 言語に合わせる（推奨）、`comma` = 1.234,5、`point` = 1,234.5 |
+| `store_language` | `auto` | Flutter (3.8.6)：Steam ストアのデータ（ジャンル、名前）をアプリの言語（`auto`、推奨）または常に `english` で取得。ヒンディー語は常に英語 |
 | `steam_path` | 自動 | Steam フォルダー |
 | `steam_library` | `steamclient` | `steamclient` = Steam 自身の `steamclient64.dll`（推奨）。`game` = デバッグ：いずれかのゲームの `steam_api64.dll`、なければ Steam 自身のもの。以前の `auto` は `steamclient` になります |
 | `check_updates` | オン | 起動時に新しいリリースを確認 |

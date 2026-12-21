@@ -9,7 +9,11 @@
 |---|---|---|
 | `api_key` | 空 | Steam Web API 密钥（可选，32 个字符） |
 | `steam_id` | 自动 | 你的 17 位 SteamID64 |
-| `language` | 自动 | 程序语言：留空 = 系统语言（否则英语），或 `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi` 之一；Flutter 只支持 `en` 和 `de`；重新启动后生效 (3.8.3) |
+| `language` | 自动 | 程序语言：留空 = 系统语言（否则英语），或 `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi` 之一；Flutter 从 3.8.6 起也支持全部 17 种并立即切换；重新启动后生效 (3.8.3, Flutter 3.8.6) |
+| `language_fallback` | `en` | Flutter (3.8.6)：尚未翻译的文本以 `en`（推荐）或 `de`（德语原文）显示 |
+| `text_direction` | `auto` | Flutter (3.8.6)：`auto` = 阿拉伯语从右到左（推荐），`ltr` = 始终从左到右，`rtl` = 始终从右到左 |
+| `number_format` | `auto` | Flutter (3.8.6)：`auto` = 跟随语言（推荐），`comma` = 1.234,5，`point` = 1,234.5 |
+| `store_language` | `auto` | Flutter (3.8.6)：Steam 商店数据（类型、名称）使用应用语言（`auto`，推荐）或始终 `english`；印地语始终为英语 |
 | `steam_path` | 自动 | Steam 文件夹 |
 | `steam_library` | `steamclient` | `steamclient` = Steam 自己的 `steamclient64.dll`（推荐）；`game` = 调试：某款游戏的 `steam_api64.dll`，否则用 Steam 自己的。旧值 `auto` 会变为 `steamclient` |
 | `check_updates` | 开 | 启动时检查新版本 |

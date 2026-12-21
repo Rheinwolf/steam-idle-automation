@@ -4,6 +4,14 @@
 
 Beide programma's delen één versienummer en verschijnen in dezelfde release. Een versie die hier ontbreekt, bevat geen wijzigingen aan dit programma.
 
+## [3.8.6] – 2026-12-21
+
+### Toegevoegd – Het Flutter-programma spreekt 17 talen
+- **15 nieuwe talen:** net als in het Python-programma (3.8.3) komen Frans, Spaans, Italiaans, Portugees (Brazilië), Nederlands, Pools, Russisch, Oekraïens, Turks, Japans, Chinees (vereenvoudigd), Chinees (traditioneel), Koreaans, Arabisch en Hindi bij Engels en Duits – alle ongeveer 1.400 teksten van het programma, met dezelfde plaatshouders (een test controleert ze allemaal). Waar het Python-programma al een tekst had, wordt de vertaling overgenomen, zodat beide programma's dezelfde woorden gebruiken.
+- **Volgt de systeemtaal:** *Thema's & instellingen → Taal* staat op *Auto / System* (aanbevolen) en neemt Engels als de systeemtaal niet een van de 17 is. Een wissel geldt meteen, zonder herstart.
+- **Geavanceerd:** de reservetaal voor nog niet vertaalde teksten (Engels, aanbevolen, of het Duitse origineel), de tekstrichting (automatisch: Arabisch van rechts naar links), de getalnotatie (zoals de taal, 1.234,5 of 1,234.5) en de taal van Steam Store-gegevens (app-taal, aanbevolen, of altijd Engels). Alles staat in `config.json`.
+- **Tests:** +19 (`flutter_preview/test/l10n_test.dart`, elke taal opent elk tabblad zonder overloop)
+
 ## [3.8.5] – 2026-12-21
 
 Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
