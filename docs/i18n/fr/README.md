@@ -243,6 +243,7 @@ Le programme parle **MCP** (Model Context Protocol), le standard ouvert que comp
 | 3.8.0 | Éditeur de statistiques et de succès (modifier les valeurs comme SAM/SGI, sauvegardes, 20 options) | ✅ |
 | 3.8.1 | Plannings d'idle : quand chaque fonction peut tourner (règles, par fonction, période) | ✅ |
 | 3.8.2 | Emplacements de sauvegarde hors de Steam Cloud via la base Ludusavi | ✅ |
+| 3.8.3 | Interface Python en 17 langues, suit la langue du système | ✅ |
 
 ## Communauté
 

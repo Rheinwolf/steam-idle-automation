@@ -65,7 +65,7 @@ from .freepackages import (CLAIM_AUTH_ERROR, CLAIM_CHECKING, CLAIM_CLAIMING, CLA
                            save_claimed, save_free_cache, search_free_store_page, sort_free_items,
                            stream_all_kinds, cached_kinds_view, rewalk_free_searches, verify_session, internet_available,
                            wait_for_internet)
-from .i18n import LANGUAGE_NAMES, TEXTS, Translator
+from .i18n import AUTO_LANGUAGE_LABEL, LANGUAGE_NAMES, TEXTS, Translator, decimal_comma, steam_language
 from .library import (KIND_FREE, Game, LibraryError, apply_achievement_progress, fetch_achievement_progress,
                       fetch_library, find_steam_folder, read_owned_package_ids, read_packageinfo)
 from .progress import (ACH_TAB_ALL, ACH_TAB_CHECKED, ACH_TAB_OPEN, ACH_TABS, achievement_tab_of, checked_appids,
@@ -1311,8 +1311,9 @@ class App:
         self.vars["test_appid"] = tk.StringVar(value=str(s.test_appid))
         field(extras, 3, "test_appid", ttk.Entry(extras, textvariable=self.vars["test_appid"], width=10),
               t("hint_test_appid"))
-        self.vars["language"] = tk.StringVar(value=LANGUAGE_NAMES[self.t.language])
-        field(extras, 4, "language", ttk.Combobox(extras, values=list(LANGUAGE_NAMES.values()), width=12,
+        self.vars["language"] = tk.StringVar(value=LANGUAGE_NAMES.get(s.language, AUTO_LANGUAGE_LABEL))
+        field(extras, 4, "language", ttk.Combobox(extras, values=[AUTO_LANGUAGE_LABEL, *LANGUAGE_NAMES.values()],
+                                                  width=20,
                                                   textvariable=self.vars["language"], state="readonly"),
               t("hint_language"))
         self._debug_labels = {lvl: t("debug_level_" + lvl) for lvl in LOG_LEVELS}
@@ -4616,6 +4617,7 @@ class App:
         self._sync_free_vars_to_settings()
         self._sync_log_secrets()
         chosen = self.vars["language"].get()
+        language_before = s.language
         s.language = next((code for code, name in LANGUAGE_NAMES.items() if name == chosen), "")
         problems += s.validate()
         self._save_settings(s)
@@ -4624,6 +4626,8 @@ class App:
         self._dlog.set_level(s.debug_log_level, header_lines=header_extra)
         self._update_log_file_info()
         dlog_debug("config", f"Settings saved: {format_settings_summary(s)}")
+        if s.language != language_before and Translator(s.language).language != self.t.language:
+            messagebox.showinfo(self.t("title"), Translator(s.language)("language_restart"))
         if problems:
             self.tabs.select(self.settings_tab)
             messagebox.showwarning(self.t("title"), self.t("invalid", fields=", ".join(self.t(p) for p in dict.fromkeys(problems))))
@@ -5179,7 +5183,7 @@ class App:
         if not games:
             self.stats_status.set(t("stats_empty"))
             return
-        de = t.language == "de"
+        de = decimal_comma(t.language)
         try:
             store, own = self._stats_prices()
         except Exception:  # noqa: BLE001 - a broken cache file must not break the tab
@@ -5413,7 +5417,7 @@ class App:
 
     # -- v3.5.2: achievement counts, library and Steam profile -------------------------
     def _num(self, value: int) -> str:
-        sep = "." if self.t.language == "de" else ","
+        sep = "." if decimal_comma(self.t.language) else ","
         return f"{int(value):,}".replace(",", sep)
 
     def _ach_summary_text(self, view) -> str:
@@ -6158,7 +6162,7 @@ class App:
         cat = self._ensure_catalog()
         owned = {g.appid for g in (self.games or [])}
         st = catalog.stats(cat, owned)
-        dec = "," if self.t.language == "de" else "."
+        dec = "," if decimal_comma(self.t.language) else "."
         def pct(part: int, whole: int) -> str:
             if not whole:
                 return n(part)
@@ -6228,7 +6232,7 @@ class App:
         t, n = self.t, self._num
         pot = self.achievement_potential(load_catalog=True)
         self._ach_pot_cache = None
-        dec = "," if self.t.language == "de" else "."
+        dec = "," if decimal_comma(self.t.language) else "."
         share = f"{pot.fraction * 100:.1f}".replace(".", dec)
         rows = [(t("ach_pot_owned"), f"{n(pot.owned_unlocked)} / {n(pot.owned_total)}"),
                 (t("ach_pot_owned_games"), n(pot.owned_games)),
@@ -9207,7 +9211,7 @@ class App:
         ttk.Label(frame, textvariable=status, style="Muted.TLabel").pack(anchor="w", pady=(4, 0))
         state: dict = {"plan": None, "existing": [], "tags": None, "busy": False}
         installed = installed_appids(steam)
-        language = "german" if t.language == "de" else "english"
+        language = steam_language(t.language)
 
         def rules_now() -> list[str]:
             return [r for r in collections_tidy.RULES if v_rules[r].get()]
@@ -9368,7 +9372,7 @@ class App:
             return
         self._wishlist_busy = True
         country = s.wishlist_country or wishlist.default_country()
-        language = "german" if self.t.language == "de" else "english"
+        language = steam_language(self.t.language)
         min_discount, max_price = s.wishlist_min_discount, s.wishlist_max_price
         alerts_path = cfg.DATA_DIR / wishlist.ALERTS_FILE
 

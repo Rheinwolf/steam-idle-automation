@@ -29,6 +29,9 @@ Fehler: öffne ein [Issue](https://github.com/Rheinwolf/steam-idle-automation/is
 **Kann ich Claude, ChatGPT oder eine andere KI nach dem Stand fragen?**
 Ja: *Einstellungen → KI-Assistenten (MCP)*, siehe [KI-Assistenten](de-AI-Assistants).
 
+**Welche Sprachen spricht das Programm?**
+Das Python-Programm spricht 17: Englisch, Deutsch, Französisch, Spanisch, Italienisch, Portugiesisch (Brasilien), Niederländisch, Polnisch, Russisch, Ukrainisch, Türkisch, Japanisch, Chinesisch (vereinfacht und traditionell), Koreanisch, Arabisch und Hindi (3.8.3). Mit *Einstellungen → Sprache: Auto / System* folgt es der Windows-Anzeigesprache und nimmt Englisch, wenn diese Sprache fehlt. Ein Wechsel gilt nach einem Neustart. Das Flutter-Programm spricht Englisch und Deutsch.
+
 ## Probleme
 
 | Problem | Lösung |

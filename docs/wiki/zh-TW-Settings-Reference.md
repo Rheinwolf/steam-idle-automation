@@ -9,7 +9,7 @@
 |---|---|---|
 | `api_key` | 空 | Steam Web API 金鑰（可選，32 個字元） |
 | `steam_id` | 自動 | 你的 17 位 SteamID64 |
-| `language` | 自動 | 程式語言 |
+| `language` | 自動 | 程式語言：留空 = 系統語言（否則英語），或 `en` `de` `fr` `es` `it` `pt-BR` `nl` `pl` `ru` `uk` `tr` `ja` `zh-CN` `zh-TW` `ko` `ar` `hi` 之一；Flutter 只支援 `en` 和 `de`；重新啟動後生效 (3.8.3) |
 | `steam_path` | 自動 | Steam 資料夾 |
 | `steam_library` | `steamclient` | `steamclient` = Steam 自己的 `steamclient64.dll`（推薦）；`game` = 除錯：某款遊戲的 `steam_api64.dll`，否則用 Steam 自己的。舊值 `auto` 會變為 `steamclient` |
 | `check_updates` | 開 | 啟動時檢查新版本 |
