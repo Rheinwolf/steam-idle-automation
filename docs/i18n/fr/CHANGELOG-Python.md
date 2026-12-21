@@ -4,6 +4,11 @@
 
 Les deux programmes partagent un même numéro de version et sont publiés ensemble. Une version absente ici ne contient aucune modification de ce programme.
 
+## [3.8.4] – 2026-12-21
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+- **Tests :** +22 (`tests/test_save_editor.py`)
+
 ## [3.8.3] – 2026-12-21
 
 ### Ajouté – Le programme parle 17 langues

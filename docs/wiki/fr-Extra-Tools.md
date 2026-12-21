@@ -16,6 +16,8 @@ Liste chaque jeu avec sauvegardes Steam Cloud sur ce PC. Sauvegardez certains ou
 
 **Sauvegardes hors de Steam Cloud (3.8.2) :** avec la base Ludusavi (manifeste ouvert, téléchargé à la demande, en cache, mis à jour chaque semaine par ETag), la fenêtre trouve aussi les sauvegardes dans AppData, Documents, le dossier du jeu et le registre. Chaque emplacement est stocké de façon portable (`<winAppData>/…`). Options : jeux, emplacements, autres systèmes, Proton, registre, freins de sécurité – vue de base plus « Avancé ». Licence : Ludusavi Manifest MIT, données PCGamingWiki CC BY-NC-SA 3.0.
 
+**Éditeur de sauvegardes (3.8.4) :** *✏ Modifier la sauvegarde…* ouvre les fichiers de sauvegarde du jeu choisi et modifie des valeurs isolées : JSON, INI/CFG, XML, plist, SQLite, PlayerPrefs Unity du registre et sauvegardes gzip/zlib dans leur format, le reste en hexadécimal (recherche de nombres et de texte, modification d'octets). Seules les valeurs modifiées sont écrites, le reste reste identique octet par octet. Avant chaque enregistrement le fichier est copié dans `savegames/editor/<AppID>/` (*Annuler* le restaure) ; si le jeu a modifié le fichier entre-temps, rien n'est écrit. Fermez le jeu avant. 22 options (`save_editor_*`).
+
 ## 💽 Espace disque et installations (3.2.0)
 Chaque dossier de bibliothèque Steam avec espace libre, chaque jeu installé par taille et date de dernier jeu, *Ouvrir le dossier*, *Désinstaller dans Steam*. Les **restes** (cache de shaders, fichiers workshop, téléchargements abandonnés de jeux disparus) vont uniquement à la **corbeille** – jamais supprimés définitivement, jamais un dossier de jeu.
 

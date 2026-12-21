@@ -9,6 +9,13 @@ Steam Idle Automation è composto da due programmi indipendenti, ciascuno con il
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.8.4] – 2026-12-21
+
+### Aggiunto – Editor dei salvataggi
+- **Modificare valori nei salvataggi:** nella finestra dei salvataggi scegli un gioco → *✏ Modifica salvataggio…*. L'editor elenca i file di salvataggio (Steam Cloud e percorsi Ludusavi, chiavi di registro su Windows) e apre JSON, INI/CFG, XML, plist (XML e binario), SQLite, PlayerPrefs di Unity nel registro e salvataggi compressi gzip/zlib nel loro formato; il resto si apre in vista esadecimale con ricerca di numeri (8–64 bit, float, double) e testo. Vengono toccati solo i valori modificati – il resto del file resta identico byte per byte.
+- **Sicuro di default:** ogni file viene copiato prima della scrittura (*Annulla* ripristina l'ultima copia), l'editor si ferma se il gioco ha cambiato il file nel frattempo, la scrittura è atomica e le modifiche vengono elencate prima di salvare. Cerca e sostituisci agiscono su nomi e valori (maiuscole, espressioni regolari, valore intero).
+- **22 opzioni, valori consigliati:** copie per gioco, backup ZIP completo, controllo dei tipi, limiti di dimensione, larghezza hex, ordine dei byte, rientro JSON, codifica, registro, regole di formato proprie (`sav=json; dat=hex`) – vista base più «Avanzate», tutto in `config.json`.
+
 ## [3.8.2] – 2026-12-21
 
 ### Aggiunto – Salvataggi fuori da Steam Cloud (database Ludusavi)

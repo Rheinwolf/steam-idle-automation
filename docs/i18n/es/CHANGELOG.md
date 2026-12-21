@@ -9,6 +9,13 @@ Steam Idle Automation consta de dos programas independientes, cada uno con su pr
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.8.4] – 2026-12-21
+
+### Añadido – Editor de partidas guardadas
+- **Cambiar valores dentro de las partidas:** en la ventana de partidas elige un juego → *✏ Editar partida…*. El editor lista los archivos de guardado (Steam Cloud y lugares de Ludusavi, claves del registro en Windows) y abre JSON, INI/CFG, XML, plist (XML y binario), SQLite, PlayerPrefs de Unity en el registro y partidas comprimidas con gzip/zlib en su propio formato; lo demás se abre en una vista hexadecimal con búsqueda de números (8–64 bits, float, double) y texto. Solo se tocan los valores cambiados – el resto del archivo queda byte a byte como estaba.
+- **Seguro por defecto:** cada archivo se copia antes de escribirlo (*Deshacer* recupera la última copia), el editor se detiene si el juego cambió el archivo mientras tanto, la escritura es atómica y los cambios se listan antes de guardar. Buscar y reemplazar actúan sobre nombres y valores (mayúsculas, expresiones regulares, valor completo).
+- **22 opciones, valores recomendados:** copias por juego, copia ZIP completa, control de tipos, límites de tamaño, ancho hex, orden de bytes, sangría JSON, codificación, registro, reglas de formato propias (`sav=json; dat=hex`) – vista básica más «Avanzado», todo en `config.json`.
+
 ## [3.8.2] – 2026-12-21
 
 ### Añadido – Partidas guardadas fuera de Steam Cloud (base Ludusavi)

@@ -16,6 +16,8 @@ Pokazuje każdą grę z zapisami Steam Cloud na tym komputerze. Zrób kopię wyb
 
 **Zapisy poza Steam Cloud (3.8.2):** z bazą Ludusavi (otwarty manifest, pobierany na żądanie, w pamięci podręcznej, aktualizowany co tydzień przez ETag) okno znajduje też zapisy w AppData, Dokumentach, folderze gry i rejestrze. Każde miejsce zapisywane jest przenośnie (`<winAppData>/…`). Opcje: gry, miejsca, inne systemy, Proton, rejestr, hamulce bezpieczeństwa – widok podstawowy plus „Zaawansowane”. Licencja: Ludusavi Manifest MIT, dane PCGamingWiki CC BY-NC-SA 3.0.
 
+**Edytor zapisów (3.8.4):** *✏ Edytuj zapis…* otwiera pliki zapisów wybranej gry i zmienia pojedyncze wartości: JSON, INI/CFG, XML, plist, SQLite, PlayerPrefs Unity w rejestrze i zapisy gzip/zlib w ich formacie, resztę jako hex (szukanie liczb i tekstu, zmiana bajtów). Zapisywane są tylko zmienione wartości, reszta zostaje bajt w bajt. Przed każdym zapisem plik jest kopiowany do `savegames/editor/<AppID>/` (*Cofnij* go przywraca); jeśli gra w międzyczasie zmieniła plik, nic nie jest zapisywane. Najpierw zamknij grę. 22 opcje (`save_editor_*`).
+
 ## 💽 Miejsce na dysku i instalacje (3.2.0)
 Każdy folder biblioteki Steam z wolnym miejscem, każda zainstalowana gra wg rozmiaru i ostatniej gry, *Otwórz folder*, *Odinstaluj w Steam*. **Resztki** (pamięć shaderów, pliki warsztatu, porzucone pobrania nieobecnych gier) trafiają wyłącznie do **kosza** – nigdy nie są usuwane na stałe, nigdy folder gry.
 

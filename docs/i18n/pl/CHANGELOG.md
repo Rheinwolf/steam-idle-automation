@@ -9,6 +9,13 @@ Steam Idle Automation składa się z dwóch niezależnych programów, każdy z w
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.8.4] – 2026-12-21
+
+### Dodano – Edytor zapisów gier
+- **Zmiana wartości w zapisach:** w oknie zapisów wybierz grę → *✏ Edytuj zapis…*. Edytor pokazuje pliki zapisów (Steam Cloud i miejsca z Ludusavi, klucze rejestru w Windows) i otwiera JSON, INI/CFG, XML, plist (XML i binarny), SQLite, PlayerPrefs Unity w rejestrze oraz zapisy spakowane gzip/zlib w ich własnym formacie; resztę otwiera widok szesnastkowy z wyszukiwaniem liczb (8–64 bity, float, double) i tekstu. Zmieniane są tylko edytowane wartości – reszta pliku zostaje bajt w bajt taka sama.
+- **Domyślnie bezpiecznie:** każdy plik jest kopiowany przed zapisem (*Cofnij* przywraca ostatnią kopię), edytor przerywa, gdy gra w międzyczasie zmieniła plik, zapis jest atomowy, a zmiany są wypisywane przed zapisaniem. Szukanie i zamiana działają na nazwach i wartościach (wielkość liter, wyrażenia regularne, cała wartość).
+- **22 opcje, zalecane wartości domyślne:** kopie na grę, pełna kopia ZIP, kontrola typów, limity rozmiaru, szerokość hex, kolejność bajtów, wcięcie JSON, kodowanie tekstu, rejestr, własne reguły formatów (`sav=json; dat=hex`) – widok podstawowy plus „Zaawansowane”, wszystko w `config.json`.
+
 ## [3.8.2] – 2026-12-21
 
 ### Dodano – Zapisy gier poza Steam Cloud (baza Ludusavi)

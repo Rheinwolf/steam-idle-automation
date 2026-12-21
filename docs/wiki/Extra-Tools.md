@@ -16,6 +16,8 @@ Lists every game with Steam Cloud saves on this PC. Back up selected or all game
 
 **Save places beyond Steam Cloud (3.8.2):** with the Ludusavi database (open manifest, downloaded on demand, cached, updated weekly by ETag) the window also finds saves in AppData, Documents, the game folder and the registry. Each place is stored portably (`<winAppData>/…`), so a restore works on another PC. Options: which games, save/config places, other systems, Proton, registry, safety brakes, more game folders – basic view plus "Advanced". Licence: Ludusavi Manifest MIT, data PCGamingWiki CC BY-NC-SA 3.0.
 
+**Savegame editor (3.8.4):** *✏ Edit save…* opens the selected game's save files and changes single values: JSON, INI/CFG, XML, plist, SQLite, Unity PlayerPrefs in the registry and gzip/zlib-packed saves in their own format, everything else as hex (search for numbers and text, patch bytes). Only changed values are written, the rest stays byte for byte. Before every save the file is copied to `savegames/editor/<AppID>/` (*Undo* brings it back); if the game changed the file meanwhile nothing is written. Close the game first. 22 options (`save_editor_*`).
+
 ## 💽 Disk space & installs (3.2.0)
 Every Steam library folder with free space, every installed game by size and last played date, *Open folder*, *Uninstall in Steam*. **Leftovers** (shader cache, workshop files, abandoned downloads of games that are gone) go to the **recycle bin** only – never deleted for good, never a game folder.
 
