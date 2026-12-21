@@ -177,7 +177,9 @@ class SavegameWindowTests(unittest.TestCase):
                 app = App(root)
                 try:
                     with mock.patch("steam_idle.library.find_steam_folder", lambda *a, **k: steam), \
-                            mock.patch.object(app_mod.messagebox, "showerror", lambda *a, **k: None):
+                            mock.patch.object(app_mod.messagebox, "showerror", lambda *a, **k: None), \
+                            mock.patch.object(app_mod.ludusavi.Manifest, "update", lambda *a, **k: None):
+                        # no 18 MB Ludusavi download in a test (it ran into the 5 s wait on Windows CI)
                         app._open_savegames()
                         win = [w for w in root.winfo_children() if isinstance(w, tk.Toplevel)][-1]
                         trees, buttons = [], {}

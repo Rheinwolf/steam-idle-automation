@@ -14,6 +14,8 @@ Plak veel Steam-keys tegelijk; het programma activeert ze één voor één en ho
 ## 💾 Savegames (0.7.8)
 Toont elke game met Steam Cloud-saves op deze pc. Maak een back-up van gekozen of alle games als ZIP, bewaar de nieuwste N per game (`savegame_keep`) en zet elke back-up terug. Vóór elk terugzetten worden de huidige bestanden eerst geback-upt. Naar een andere pc: kopieer de back-upmap, kies die daar, zet terug.
 
+**Savegames buiten Steam Cloud (1.3.9):** met de Ludusavi-database (open manifest, op verzoek gedownload, in de cache, wekelijks via ETag bijgewerkt) vindt het venster ook saves in AppData, Documenten, de spelmap en het register. Elke locatie wordt overdraagbaar opgeslagen (`<winAppData>/…`). Opties: games, locaties, andere systemen, Proton, register, veiligheidsremmen – basisweergave plus „Geavanceerd”. Licentie: Ludusavi Manifest MIT, gegevens PCGamingWiki CC BY-NC-SA 3.0.
+
 ## 💽 Schijfruimte en installaties (0.7.6)
 Elke Steam-bibliotheekmap met vrije ruimte, elke geïnstalleerde game op grootte en laatst gespeeld, *Map openen*, *Verwijderen in Steam*. **Restanten** (shader-cache, workshopbestanden, afgebroken downloads van verdwenen games) gaan alleen naar de **prullenbak** – nooit definitief verwijderd, nooit een gamemap.
 

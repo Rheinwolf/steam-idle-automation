@@ -242,6 +242,7 @@ Il programma parla **MCP** (Model Context Protocol), lo standard aperto che capi
 | 1.3.6 | Cifratura AES-256 di tutti i segreti su ogni sistema + pacchetto di trasloco (Argon2id) | ✅ |
 | 1.3.7 | Editor di statistiche e obiettivi (modificare valori come SAM/SGI, backup, 20 opzioni) | ✅ |
 | 1.3.8 | Pianificazioni di idle: quando può girare ogni funzione (regole, per funzione, periodo) | ✅ |
+| 1.3.9 | Percorsi dei salvataggi fuori da Steam Cloud dal database Ludusavi | ✅ |
 
 ## Comunità
 
