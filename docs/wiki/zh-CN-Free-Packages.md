@@ -8,7 +8,7 @@ Steam 经常免费赠送游戏、DLC 和工具（“免费许可”）。程序�
 
 1. 选项卡 🎁 → **🌐 Steam 登录**。会打开一个小浏览器窗口（Edge/Chrome/Brave）。
 2. 像平常一样登录（包括 Steam 令牌）。窗口会自动关闭。
-3. 在 Windows 上，Cookie 保存在 **Windows 凭据管理器**中（条目 `SteamIdleAutomation/FreePackagesCookies`），而不是明文。*记住我* 会每 24 小时在后台续期。
+3. Cookie 保存在 `config.json` 中，在每个系统上都用 AES-256-GCM 加密（自 3.7.9 起；之前 Windows 将其保存在凭据管理器中），绝不以明文保存。*记住我* 会每 24 小时在后台续期。
 4. **自 3.7.0 起**登录在更新和重启后也会保留：程序在没有 Cookie 的情况下启动时，会在后台从迷你浏览器读取（它保存着自己的 Steam 登录）。关闭登录窗口算作*取消*。
 
 ## 搜索与筛选

@@ -4,6 +4,11 @@
 
 两个程序共用一个版本号，并在同一个发布中提供。此处缺少的版本表示该程序在该版本中没有变化。
 
+## [3.7.9] – 2026-12-21
+
+没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
+- **Tests:** +10 (`flutter_preview/test/transfer_pack_test.dart`, `flutter_preview/test/pairing_v365_test.dart`, `flutter_preview/test/credential_store_test.dart`)
+
 ## [3.7.8] – 2026-12-21
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
