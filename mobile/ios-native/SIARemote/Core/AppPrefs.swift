@@ -1,0 +1,96 @@
+import Foundation
+
+/// Every setting of the iPhone app (Tobias' rule: many detailed options, nothing forced, the
+/// defaults are only marked "recommended"). Stored as JSON in the Keychain next to the PCs.
+/// Unknown or missing keys fall back to the recommended value, so older/newer apps agree.
+struct AppPrefs: Codable, Equatable {
+    // ---- start screen (same keys as the Flutter app, v3.6.5) ----
+    /// `auto`, `overview`, `last` or the id of one PC.
+    var start = "auto"
+    var hidden: [String] = []
+    var lastOpen = ""
+
+    // ---- design: basic ----
+    /// `auto` (Liquid Glass on iOS 26, frosted glass before) · `glass` · `material` · `solid`
+    var look = "auto"
+    /// `regular` · `clear`
+    var glassVariant = "regular"
+    var tintByStatus = true
+    /// `steam` · `purple` · `green` · `orange` · `pink` · `teal`
+    var accent = "steam"
+    /// `aurora` · `gradient` · `art` · `plain`
+    var background = "aurora"
+    /// `dark` · `light` · `system`
+    var scheme = "dark"
+    var haptics = true
+
+    // ---- design: advanced ----
+    var interactiveGlass = true
+    var cornerRadius = 22.0
+    var cardSpacing = 14.0
+    var morphing = true
+    var tabBarMinimize = true
+    var statusAccessory = true
+    var backgroundSpeed = 1.0
+    var showCovers = true
+    /// `ring` · `bar`
+    var progressStyle = "ring"
+
+    // ---- behaviour ----
+    var refreshSeconds = 3
+    var logLines = 200
+    var logFontSize = 11.5
+    var confirmStop = false
+
+    // ---- notifications: which events become a notification ----
+    var notifyGameFinished = true
+    var notifyModuleFinished = true
+    var notifyStopped = true
+    var notifyStandby = true
+    var notifyFreeClaimed = true
+    var notifyStarted = false
+
+    static let recommended = AppPrefs()
+
+    init() {}
+
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        let d = AppPrefs()
+        func v<T: Decodable>(_ k: CodingKeys, _ def: T) -> T { (try? c.decode(T.self, forKey: k)) ?? def }
+        start = v(.start, d.start); if start.isEmpty { start = "auto" }
+        hidden = v(.hidden, d.hidden); lastOpen = v(.lastOpen, d.lastOpen)
+        look = v(.look, d.look); glassVariant = v(.glassVariant, d.glassVariant); tintByStatus = v(.tintByStatus, d.tintByStatus)
+        accent = v(.accent, d.accent); background = v(.background, d.background); scheme = v(.scheme, d.scheme)
+        haptics = v(.haptics, d.haptics); interactiveGlass = v(.interactiveGlass, d.interactiveGlass)
+        cornerRadius = min(32, max(8, v(.cornerRadius, d.cornerRadius))); cardSpacing = min(28, max(6, v(.cardSpacing, d.cardSpacing)))
+        morphing = v(.morphing, d.morphing); tabBarMinimize = v(.tabBarMinimize, d.tabBarMinimize)
+        statusAccessory = v(.statusAccessory, d.statusAccessory)
+        backgroundSpeed = min(3, max(0.25, v(.backgroundSpeed, d.backgroundSpeed)))
+        showCovers = v(.showCovers, d.showCovers); progressStyle = v(.progressStyle, d.progressStyle)
+        refreshSeconds = min(60, max(1, v(.refreshSeconds, d.refreshSeconds)))
+        logLines = min(1000, max(20, v(.logLines, d.logLines))); logFontSize = min(18, max(8, v(.logFontSize, d.logFontSize)))
+        confirmStop = v(.confirmStop, d.confirmStop)
+        notifyGameFinished = v(.notifyGameFinished, d.notifyGameFinished); notifyModuleFinished = v(.notifyModuleFinished, d.notifyModuleFinished)
+        notifyStopped = v(.notifyStopped, d.notifyStopped); notifyStandby = v(.notifyStandby, d.notifyStandby)
+        notifyFreeClaimed = v(.notifyFreeClaimed, d.notifyFreeClaimed); notifyStarted = v(.notifyStarted, d.notifyStarted)
+    }
+
+    /// Puts every design setting back to the recommended value (start screen and PCs stay).
+    mutating func resetDesign() {
+        let keep = (start, hidden, lastOpen)
+        self = AppPrefs()
+        (start, hidden, lastOpen) = keep
+    }
+
+    /// The PC to open when the app starts, nil = the overview. [ids] = all paired PCs in order.
+    func startPC(_ ids: [String]) -> String? {
+        let shown = ids.filter { !hidden.contains($0) }
+        switch start {
+        case "overview": return nil
+        case "last": return ids.contains(lastOpen) ? lastOpen : (shown.count == 1 ? shown[0] : nil)
+        case "auto": return shown.count == 1 ? shown[0] : (ids.count == 1 ? ids[0] : nil)
+        default: return ids.contains(start) ? start : (shown.count == 1 ? shown[0] : nil)
+        }
+    }
+}

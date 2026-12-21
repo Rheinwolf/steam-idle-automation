@@ -4,6 +4,15 @@
 
 Die Handy-App hat dieselbe Versionsnummer wie die PC-Programme und wird für jedes Release neu gebaut. Fehlt hier eine Version, hat sich an der App darin nichts geändert.
 
+## [3.8.5] – 2026-12-21
+
+### Neu – Native iPhone-App mit Liquid Glass
+- **Gleiche Funktionen, nativ neu gebaut:** Übersicht, Listen mit Suche und Filtern, Protokoll, Start/Stopp, Spiele gleichzeitig, Koppeln per QR-Code oder Eintippen, Zertifikats-Pinning, Einmal-Codes, Benachrichtigungen im Hintergrund und der Offline-Alarm – dieselbe Remote-API wie bisher.
+- **Liquid Glass (iOS 26):** Karten, Filter-Chips, Knöpfe und Meldungen sind echtes Glas, das auf Berührung reagiert und ineinander verschmilzt, über einem animierten Polarlicht (oder dem Bild eines laufenden Spiels, einem ruhigen Verlauf, einfarbig). iOS 17–18: Milchglas.
+- **26 neue Einstellungen** unter *Einstellungen → Design* (Darstellung, normales/klares Glas, Statusfarbe, Akzentfarbe, Hintergrund, dunkel/hell, Vibration) und *Erweitert* (Eckenradius, Abstand, Verschmelzen, Tab-Leiste, Statusleiste, Spielbilder, Ring oder Balken, Aktualisierung, Protokollzeilen und -größe, vor dem Stoppen fragen, zurücksetzen) sowie welche Ereignisse eine Benachrichtigung auslösen. Empfohlene Werte sind markiert, nichts ist vorgegeben.
+- **App-Symbol** für hell, dunkel, getönt und die klaren/getönten Glas-Looks von iOS 26.
+- **Tests:** +12 (`mobile/ios-native/SIARemoteTests/CoreTests.swift`)
+
 ## [3.6.5] – 2026-12-20
 
 ### Neu – Startbildschirm, ausgeblendete PCs, Einmal-Codes

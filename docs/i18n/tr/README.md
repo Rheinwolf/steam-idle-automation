@@ -245,6 +245,7 @@ Program **MCP** (Model Context Protocol) konuşur; Claude, ChatGPT/Codex, Gemini
 | 3.8.2 | Ludusavi veritabanından Steam Cloud dışı kayıt konumları | ✅ |
 | 3.8.3 | 17 dilde Python arayüzü, sistem dilini izler | ✅ |
 | 3.8.4 | Kayıt dosyası düzenleyici (JSON/INI/XML/plist/SQLite/kayıt defteri/hex, her değişiklikten önce yedek, 22 seçenek) | ✅ |
+| 3.8.5 | Liquid Glass'lı yerel iPhone uygulaması (iOS 26), yeni simgeler, 26 tasarım seçeneği | ✅ |
 
 ## Topluluk
 

@@ -245,6 +245,7 @@ Steam Idle Automation은 따로 또는 나란히 설치·사용·업데이트할
 | 3.8.2 | Ludusavi 데이터베이스의 Steam Cloud 밖 세이브 위치 | ✅ |
 | 3.8.3 | Python 화면 17개 언어 지원, 시스템 언어를 따름 | ✅ |
 | 3.8.4 | 세이브 편집기(JSON/INI/XML/plist/SQLite/레지스트리/16진수, 변경 전마다 백업, 22개 옵션) | ✅ |
+| 3.8.5 | Liquid Glass(iOS 26)를 지원하는 네이티브 iPhone 앱, 새 앱 아이콘, 디자인 옵션 26개 | ✅ |
 
 ## 커뮤니티
 

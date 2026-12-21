@@ -9,6 +9,13 @@ Steam Idle Automation 由兩個獨立程式組成，每個程式都有自己的�
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.8.5] – 2026-12-21
+
+### 新增 – 全新原生 iPhone App，支援 Liquid Glass
+- **原生 iPhone App：** iPhone 遙控器現在是真正的 SwiftUI App，取代了 Flutter 版本。在 iOS 26 上使用 Apple 的 Liquid Glass（相互融合的玻璃卡片、玻璃按鈕、捲動時縮小的標籤列、標籤上方的狀態列）；iOS 17 和 18 顯示毛玻璃。覆蓋安裝舊 App 會保留已配對的電腦。詳情：[手機 App 更新紀錄](CHANGELOG-Mobile.md)。
+- **全新 App 圖示，適配所有外觀：** 淺色、深色、著色以及 iOS 26 的玻璃圖示（透明與著色），採用 Apple 的 Icon Composer 格式。
+- 電腦程式沒有變化。經典的 Flutter 版 iPhone 建置保留在 All-Files ZIP 中（`-iOS-Flutter-classic.ipa`），Android 繼續使用 Flutter App。
+
 ## [3.8.4] – 2026-12-21
 
 ### 新增 – 存檔編輯器

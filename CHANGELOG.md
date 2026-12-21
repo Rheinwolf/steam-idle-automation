@@ -9,6 +9,13 @@ Steam Idle Automation consists of two separate programs. Each one has its own ch
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.8.5] – 2026-12-21
+
+### Added – New native iPhone app with Liquid Glass
+- **Native iPhone app:** the iPhone remote is now a real SwiftUI app instead of the Flutter build. On iOS 26 it uses Apple's Liquid Glass (glass cards that melt into each other, glass buttons, a tab bar that shrinks while scrolling, a status bar above the tabs); iOS 17 and 18 get frosted glass. Installing it over the old app keeps the paired PCs. Details: [phone app change log](CHANGELOG-Mobile.md).
+- **New app icon in every look:** light, dark, tinted and the iOS 26 glass icons (clear and tinted), in Apple's Icon Composer format.
+- The PC programs are unchanged. The classic Flutter iPhone build stays in the All-Files ZIP (`-iOS-Flutter-classic.ipa`), Android keeps the Flutter app.
+
 ## [3.8.4] – 2026-12-21
 
 ### Added – Savegame editor

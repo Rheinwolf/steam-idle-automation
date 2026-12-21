@@ -131,7 +131,7 @@ jobs:
             echo "| 🐧 **Linux** | [x86_64 Setup](${dl}-Linux-x86_64-Setup.run) · [ARM64 Setup](${dl}-Linux-arm64-Setup.run) – one Setup for both programs: start it with sh file.run (or make it executable and double-click), pick Python, Flutter or both; it shows new install or update |"
             echo "| 🍏 **macOS** (Apple Silicon) | [macOS Setup (.dmg)](${dl}-macOS-Setup.dmg) – both programs in one disk image: drag the one(s) you want into *Applications* |"
             echo "| 📱 **Android** | [Android app (.apk)](${dl}-Android.apk) – remote control for the PC programs |"
-            echo "| 📲 **iPhone** | [iPhone app (.ipa, unsigned – install with Sideloadly)](${dl}-iOS-unsigned.ipa) |"
+            echo "| 📲 **iPhone** | [iPhone app (.ipa, unsigned – install with Sideloadly)](${dl}-iOS-unsigned.ipa) – native, Liquid Glass on iOS 26 (runs from iOS 17; the classic Flutter build is in the All-Files ZIP) |"
             echo "| 📦 **All single files** | [All-Files ZIP](${dl}-All-Files.zip) – every program's own Setup and Portable for Windows x64/ARM64, macOS and Linux (.dmg, .zip, .AppImage, .deb, .tar.gz), with SHA256SUMS.txt |"
             echo
             echo "<sub>The four …-windows-…-Update.zip files are for the programs' built-in updater; you don't need to download them.</sub>"
@@ -922,13 +922,19 @@ jobs:
           git fetch -q --depth 1 origin "$GITHUB_SHA"
           git checkout -q FETCH_HEAD
 
+      # v3.8.5: the iPhone app is native SwiftUI (Liquid Glass on iOS 26, frosted glass from iOS 17)
+      # and is THE "-iOS-unsigned.ipa". The Flutter build of the same app stays available as
+      # "-iOS-Flutter-classic.ipa" in the All-Files ZIP (e.g. for iPhones older than iOS 17).
+      - name: Build the native iPhone app (unsigned IPA)
+        run: bash packaging/build_ios_native.sh "${{ needs.release.outputs.version }}" "$PWD/dist/SteamIdleAutomation-v${{ needs.release.outputs.version }}-iOS-unsigned.ipa"
+
       - name: Set up Flutter (stable)
         uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
         with:
           channel: stable
           cache: true
 
-      - name: Build the unsigned IPA
+      - name: Build the classic Flutter IPA
         working-directory: mobile
         run: |
           v="${{ needs.release.outputs.version }}"
@@ -938,14 +944,15 @@ jobs:
           rm -rf Payload && mkdir Payload
           cp -R build/ios/iphoneos/Runner.app Payload/
           mkdir -p ../dist
-          zip -qry "../dist/SteamIdleAutomation-v$v-iOS-unsigned.ipa" Payload
+          zip -qry "../dist/SteamIdleAutomation-v$v-iOS-Flutter-classic.ipa" Payload
 
       - name: Upload to release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           tag="v${{ needs.release.outputs.version }}"
-          gh release upload "$tag" "dist/SteamIdleAutomation-v${{ needs.release.outputs.version }}-iOS-unsigned.ipa" --clobber
+          gh release upload "$tag" "dist/SteamIdleAutomation-v${{ needs.release.outputs.version }}-iOS-unsigned.ipa" \
+            "dist/SteamIdleAutomation-v${{ needs.release.outputs.version }}-iOS-Flutter-classic.ipa" --clobber
 
   pack-all-files:
     # Keeps the release page short (v3.6.7, Tobias' wish): on top only the

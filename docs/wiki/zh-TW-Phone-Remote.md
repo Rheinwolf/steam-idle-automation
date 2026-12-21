@@ -54,6 +54,12 @@
 
 App 中的齒輪圖示：**啟動畫面**——自動（只顯示一台電腦時直接進入）、一律顯示總覽、上次開啟的電腦或固定的某台電腦。**顯示的電腦**——隱藏你不用的電腦；它們仍保持配對。
 
+## 支援 Liquid Glass 的 iPhone App（3.8.5）
+
+- 自 3.8.5 起 iPhone App 為原生（SwiftUI）。在 **iOS 26** 上以 Apple 的 *Liquid Glass* 呈現，在 iOS 17–18 上為毛玻璃。照舊用 Sideloadly 安裝 `…-iOS-unsigned.ipa`——已配對的電腦會保留。
+- **設定 → 外觀** 可選擇風格（自動、Liquid Glass、毛玻璃、實色卡片）、透明或一般玻璃、強調色、背景（極光、漸層、遊戲封面、純色）、深色/淺色與震動。**進階** 可展開圓角、間距、融合動畫、標籤列與狀態列（iOS 26）、封面、圓環或進度條、更新間隔、日誌字型大小以及 *停止前詢問*。建議值已標示。
+- App 圖示會跟隨主畫面：淺色、深色、著色，iOS 26 上還有透明或著色玻璃。低於 iOS 17 的 iPhone 可使用經典 Flutter 版本（All-Files ZIP 中的 `…-iOS-Flutter-classic.ipa`）。
+
 ## 在外面
 
 在電腦和手機上安裝 [Tailscale](https://tailscale.com/)，使用標有 *Tailscale* 的地址（100.x.x.x）。不要在路由器上開放埠。

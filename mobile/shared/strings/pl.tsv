@@ -120,3 +120,55 @@ shown_title	Komputery na liście
 shown_hint	Ukryte komputery pozostają sparowane i nadal wysyłają powiadomienia.
 hidden_show	Pokaż ukryte komputery: %1$d
 hidden_hide	Ukryj ponownie
+ios_recommended	(zalecane)
+ios_stop_confirm	Na pewno zatrzymać %1$s?
+ios_design	Wygląd
+ios_design_hint	Wygląd aplikacji. Nic nie jest narzucone – zalecane wartości są tylko oznaczone.
+ios_advanced	Zaawansowane
+ios_look	Styl
+ios_look_auto	Automatycznie
+ios_look_glass	Liquid Glass
+ios_look_material	Szkło matowe
+ios_look_solid	Pełne karty
+ios_look_glass_note	Liquid Glass wymaga iOS 26. Ten iPhone ma iOS %1$s, więc używane jest szkło matowe.
+ios_glass_variant	Szkło
+ios_glass_regular	Zwykłe
+ios_glass_clear	Przezroczyste
+ios_tint	Barwij szkło kolorem stanu
+ios_accent	Kolor akcentu
+ios_acc_steam	Niebieski Steam
+ios_acc_purple	Fioletowy
+ios_acc_green	Zielony
+ios_acc_orange	Pomarańczowy
+ios_acc_pink	Różowy
+ios_acc_teal	Turkusowy
+ios_background	Tło
+ios_bg_aurora	Animowana zorza
+ios_bg_gradient	Stały gradient
+ios_bg_art	Okładka uruchomionej gry
+ios_bg_plain	Jednolite
+ios_scheme	Motyw
+ios_scheme_dark	Ciemny
+ios_scheme_light	Jasny
+ios_scheme_system	Jak iPhone
+ios_haptics	Wibracja przy dotknięciu
+ios_interactive	Szkło reaguje na dotyk
+ios_morph	Animacje łączącego się szkła
+ios_radius	Zaokrąglenie rogów
+ios_spacing	Odstęp między kartami
+ios_bg_speed	Szybkość animacji tła
+ios_tab_minimize	Zmniejszaj pasek kart podczas przewijania (iOS 26)
+ios_accessory	Pasek stanu nad kartami (iOS 26)
+ios_covers	Pokazuj okładki gier
+ios_progress	Wskaźnik postępu
+ios_progress_ring	Pierścień
+ios_progress_bar	Pasek
+ios_refresh	Odświeżaj co
+ios_seconds_n	%1$d s
+ios_log_lines	Wiersze dziennika
+ios_log_size	Rozmiar tekstu dziennika
+ios_confirm_stop	Pytaj przed zatrzymaniem
+ios_reset_design	Przywróć zalecany wygląd
+ios_notify_kinds	O czym powiadamiać
+ios_preview	Podgląd
+ios_done	Gotowe
