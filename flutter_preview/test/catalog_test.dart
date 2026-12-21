@@ -215,4 +215,22 @@ void main() {
     d.apps[3] = CatalogApp(detailsAt: kCatalogDetailsTtlSec + 900);
     expect(d.needsDetails(now: kCatalogDetailsTtlSec + 1000), [7, 5, 9]);
   });
+
+  test('v3.8.8: unreleased free apps stay out of Free Packages, but stay cached', () {
+    final c = SteamCatalog(null);
+    c.setDetails(1, {'success': 1, 'type': 0, 'is_free': true, 'release': {'is_coming_soon': true}}, 1000);
+    c.setDetails(2, {'success': 1, 'type': 0, 'is_free': true, 'release': {'is_coming_soon': false}}, 1000);
+    c.apps[3] = CatalogApp(name: 'pre-3.8.8', kind: 0, free: true, detailsAt: 1000);
+    expect(c.apps[1]!.comingSoon, isTrue);
+    expect(c.apps[3]!.comingSoon, isNull);
+    expect([for (final f in catalogFreeCandidates(c, {0}, now: 1000)) f.$1], [2]);
+    expect(catalogStats(c).freeNow, 2);
+    expect(c.needsDetails(now: 1000), [3]);
+    final row = c.apps[1]!.toJson();
+    expect(row['soon'], isTrue);
+    expect(CatalogApp.fromJson(row).comingSoon, isTrue);
+    expect(c.apps[3]!.toJson().containsKey('soon'), isFalse);
+    c.setDetails(1, {'success': 1, 'type': 0, 'is_free': true, 'release': {'is_coming_soon': false}}, 2000);
+    expect([for (final f in catalogFreeCandidates(c, {0}, now: 2000)) f.$1], [1, 2]);
+  });
 }

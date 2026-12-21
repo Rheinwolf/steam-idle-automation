@@ -9,6 +9,21 @@ Steam Idle Automation consta de dos programas independientes, cada uno con su pr
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.9.0] – 2026-12-21
+
+### Añadido – Las partidas guardadas tienen su propia pestaña
+- **Nueva pestaña principal *💾 Partidas*:** cada juego de tu biblioteca en una lista, junto a las partidas encontradas en este PC (carpetas de Steam Cloud y ubicaciones de Ludusavi): origen, archivos, tamaño, último cambio y copias hechas. Busca por nombre o AppID, muestra todos los juegos, solo los que tienen partidas o solo los que no, y ordena por nombre, último cambio, tamaño o AppID, se esté idleando lo que sea.
+- **Un clic hasta el editor:** *✏ Editar partida…*, *💾 Hacer copia ahora*, *📂 Abrir carpeta* y *Mostrar ubicaciones* actúan sobre el juego elegido; *📄 Abrir cualquier archivo…* abre una partida que la búsqueda no encontró. Antes el editor estaba a cuatro clics bajo *Ajustes → Extras → Partidas*.
+- **Clic derecho en la lista de juegos:** *✏ Editar partida…* abre el editor de ese juego directamente, *🗂 Partidas …* abre la ventana de copias con el juego ya seleccionado.
+- **Opciones en «Avanzado», valores recomendados:** buscar automáticamente al abrir la pestaña, mostrar también partidas de juegos fuera de la biblioteca, mostrar copias y qué hace el doble clic (editar, ubicaciones, carpeta, copia; en el programa Flutter, pulsación larga). Se guardan en `config.json` (`savetab_*`).
+## [3.8.8] – 2026-12-21
+
+### Corregido – Free Packages mostraba juegos no publicados
+- **Unas 4.600 entradas muertas menos:** el catálogo completo de Steam añadía a la lista de Free Packages toda app que Steam llama «gratis», incluidos miles de juegos anunciados como *Próximamente* y nunca publicados. No hay nada que añadir a una cuenta para ellos, por eso la lista pasó de unos 24.700 a unos 29.400 aunque el filtro de demos estaba desactivado (no había demos). El catálogo guarda ahora también el estado de lanzamiento; las apps no publicadas siguen en la caché y aparecen solas en Free Packages el día que Steam las publica, sin nuevo escaneo.
+- **La barra de estado solo cuenta lo que se muestra:** mientras corría el escaneo oculto de demos (las tiene listas para el interruptor de demos), un aviso de límite de peticiones mostraba las cifras de las demos («35.425 / 35.425»). Ahora muestra las de la lista visible.
+- **Tras actualizar:** el catálogo pregunta una vez a Steam el estado de lanzamiento de sus apps gratuitas (unos minutos, en segundo plano); hasta entonces esos añadidos del catálogo quedan fuera.
+- **Pruebas:** +3 Python (`tests/test_catalog.py`, `tests/test_free_all_kinds.py`), +1 Flutter (`test/catalog_test.dart`)
+
 ## [3.8.5] – 2026-12-21
 
 ### Añadido – Nueva app nativa para iPhone con Liquid Glass

@@ -84,3 +84,5 @@ Procura a cada N horas novos brindes (`free_watch_hours`, 0 = desligado) e os re
 ## Limpar licenças gratuitas (3.1.3)
 
 Lista as licenças grátis da sua conta com tipo (jogo, demo, DLC, software) e conquistas. Remova as que não quiser (ex.: todas as demos). **Jogos com conquistas ficam protegidos** por padrão.
+
+**Por que o Free Packages mostrou de repente ~29.000 entradas em vez de ~24.700?** Até a 3.8.7 o catálogo completo da Steam adicionava cerca de 4.600 jogos anunciados mas não lançados (*Em breve*) que a Steam chama de grátis. Não eram demos. Desde a 3.8.8 eles ficam no cache e só aparecem quando lançados.

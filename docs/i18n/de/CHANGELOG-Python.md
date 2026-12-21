@@ -10,6 +10,10 @@ Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Releas
 ### Behoben – Mausrad scrollte zwei Fenster gleichzeitig
 - **Nur das Fenster unter der Maus scrollt:** War der Reiter *Einstellungen* offen, scrollte das Mausrad in einem zweiten Fenster (Savegames, Achievements, Listen, jeder Dialog) auch die Einstellungsseite dahinter mit. Die Seite hörte auf jedes Mausrad-Ereignis des ganzen Programms. Jetzt scrollt sie nur noch, wenn die Maus über ihr selbst steht; ein Textfeld oder eine Liste in der Seite, die noch scrollen kann, behält das Mausrad, und eine Auswahlliste oder ein Zahlenfeld verschiebt beim Wertwechsel nicht mehr die Seite.
 - **Tests:** +11 (`tests/test_wheel_scope.py`)
+## [3.9.0] – 2026-12-21
+
+Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
+- **Tests:** +10 (`tests/test_save_browser.py`, `tests/test_savegames.py`)
 
 ## [3.8.7] – 2026-12-21
 

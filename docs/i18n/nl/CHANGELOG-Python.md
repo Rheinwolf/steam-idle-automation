@@ -10,6 +10,10 @@ Beide programma's delen één versienummer en verschijnen in dezelfde release. E
 ### Opgelost – Muiswiel scrolde twee vensters tegelijk
 - **Alleen het venster onder de muis scrolt:** met het tabblad *Instellingen* open scrolde het muiswiel in een tweede venster (savegames, prestaties, lijsten, elk dialoogvenster) ook de instellingenpagina erachter. De pagina luisterde naar elke muiswielbeweging van het hele programma. Nu scrolt ze alleen als de muis boven de pagina zelf staat; een tekstvak of lijst in de pagina die nog kan scrollen houdt het muiswiel, en een keuzelijst of getalveld verschuift de pagina niet meer terwijl de waarde verandert.
 - **Tests:** +11 (`tests/test_wheel_scope.py`)
+## [3.9.0] – 2026-12-21
+
+Geen eigen wijzigingen – zie het [gezamenlijke wijzigingslogboek](CHANGELOG.md).
+- **Tests:** +10 (`tests/test_save_browser.py`, `tests/test_savegames.py`)
 
 ## [3.8.7] – 2026-12-21
 

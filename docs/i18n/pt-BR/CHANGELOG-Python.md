@@ -10,6 +10,10 @@ Os dois programas compartilham um mesmo número de versão e saem no mesmo relea
 ### Corrigido – A roda do mouse rolava duas janelas ao mesmo tempo
 - **Só a janela sob o mouse rola:** com a aba *Configurações* aberta, girar a roda numa segunda janela (saves, conquistas, listas, qualquer diálogo) também rolava a página de configurações atrás. A página ouvia cada evento de roda do programa inteiro. Agora ela só rola quando o mouse está sobre ela; uma caixa de texto ou lista da página que ainda pode rolar fica com a roda, e uma lista suspensa ou campo numérico não move mais a página ao mudar de valor.
 - **Tests:** +11 (`tests/test_wheel_scope.py`)
+## [3.9.0] – 2026-12-21
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+- **Testes:** +10 (`tests/test_save_browser.py`, `tests/test_savegames.py`)
 
 ## [3.8.7] – 2026-12-21
 
