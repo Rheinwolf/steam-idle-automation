@@ -17,6 +17,14 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - **Hazır ayarlar, kendi ayarlarınız, CSV dışa aktarma**, başarım başına fiyatlı seçilebilir sütunlar, çift tıklama mağaza sayfasını açar; tüm seçenekler `config.json` içinde (`store_search_*`).
 - **Güncellemeden sonra:** katalog yeni alanları Steam'den bir kez ister (incelemeler, çıkış tarihi, platformlar, etiketler; arka planda yaklaşık 25 dakika). Etiket adları Steam'den gelir ve 7 gün önbellekte kalır.
 - **Testler:** +33 Python (`tests/test_store_search.py`), +13 Flutter (`test/store_search_test.dart`, `test/l10n_test.dart`)
+## [3.9.0] – 2026-12-21
+
+### Eklendi – Kayıtların kendi sekmesi var
+- **Yeni ana sekme *💾 Kayıtlar*:** kitaplığındaki her oyun tek listede, yanında bu bilgisayarda bulunan kayıtlar (Steam Cloud klasörleri ve Ludusavi konumları): kaynak, dosyalar, boyut, son değişiklik ve şimdiye kadarki yedekler. Ada veya AppID'ye göre ara, tüm oyunları, yalnızca kayıtlı ya da yalnızca kayıtsız olanları göster ve ada, son değişikliğe, boyuta veya AppID'ye göre sırala – o an ne idle'da olursa olsun.
+- **Düzenleyiciye tek tık:** *✏ Kaydı düzenle…*, *💾 Şimdi yedekle*, *📂 Klasörü aç* ve *Konumları göster* seçili oyun için çalışır; *📄 Herhangi bir dosya aç…* aramanın bulamadığı bir kaydı açar. Önceden düzenleyici dört tık derinde, *Ayarlar → Ekstralar → Kayıtlar* altındaydı.
+- **Oyun listesinde sağ tık:** *✏ Kaydı düzenle…* o oyunun düzenleyicisini hemen açar, *🗂 Kayıtlar …* yedek penceresini oyun seçili olarak açar.
+- **„Gelişmiş“ altında seçenekler, önerilen varsayılanlar:** sekme açılınca otomatik ara, kitaplıkta olmayan oyunların kayıtlarını da listele, yedekleri göster ve çift tıkın ne yapacağı (düzenle, konumlar, klasör, yedek; Flutter programında uzun basma). `config.json` içinde saklanır (`savetab_*`).
+
 ## [3.8.9] – 2026-12-21
 
 ### Değişti – Önbellek ve Steam kataloğu tek yerde

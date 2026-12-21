@@ -17,6 +17,14 @@ Steam Idle Automation consta de dos programas independientes, cada uno con su pr
 - **Plantillas, plantillas propias, exportación CSV**, columnas a elegir con precio por logro, doble clic abre la página de la tienda; todas las opciones en `config.json` (`store_search_*`).
 - **Tras actualizar:** el catálogo pide una vez a Steam los campos nuevos (reseñas, fecha, plataformas, etiquetas; unos 25 minutos en segundo plano). Los nombres de etiquetas vienen de Steam y se guardan 7 días en caché.
 - **Tests:** +33 Python (`tests/test_store_search.py`), +13 Flutter (`test/store_search_test.dart`, `test/l10n_test.dart`)
+## [3.9.0] – 2026-12-21
+
+### Añadido – Las partidas guardadas tienen su propia pestaña
+- **Nueva pestaña principal *💾 Partidas*:** cada juego de tu biblioteca en una lista, junto a las partidas encontradas en este PC (carpetas de Steam Cloud y ubicaciones de Ludusavi): origen, archivos, tamaño, último cambio y copias hechas. Busca por nombre o AppID, muestra todos los juegos, solo los que tienen partidas o solo los que no, y ordena por nombre, último cambio, tamaño o AppID, se esté idleando lo que sea.
+- **Un clic hasta el editor:** *✏ Editar partida…*, *💾 Hacer copia ahora*, *📂 Abrir carpeta* y *Mostrar ubicaciones* actúan sobre el juego elegido; *📄 Abrir cualquier archivo…* abre una partida que la búsqueda no encontró. Antes el editor estaba a cuatro clics bajo *Ajustes → Extras → Partidas*.
+- **Clic derecho en la lista de juegos:** *✏ Editar partida…* abre el editor de ese juego directamente, *🗂 Partidas …* abre la ventana de copias con el juego ya seleccionado.
+- **Opciones en «Avanzado», valores recomendados:** buscar automáticamente al abrir la pestaña, mostrar también partidas de juegos fuera de la biblioteca, mostrar copias y qué hace el doble clic (editar, ubicaciones, carpeta, copia; en el programa Flutter, pulsación larga). Se guardan en `config.json` (`savetab_*`).
+
 ## [3.8.9] – 2026-12-21
 
 ### Cambiado – Caché y catálogo de Steam en un solo lugar

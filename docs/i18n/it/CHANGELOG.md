@@ -17,6 +17,14 @@ Steam Idle Automation è composto da due programmi indipendenti, ciascuno con il
 - **Preset, preset personali, esportazione CSV**, colonne a scelta con prezzo per obiettivo, doppio clic apre la pagina dello Store; tutte le opzioni in `config.json` (`store_search_*`).
 - **Dopo l'aggiornamento:** il catalogo chiede una volta a Steam i nuovi campi (recensioni, data di uscita, piattaforme, tag; circa 25 minuti in background). I nomi dei tag arrivano da Steam e restano in cache 7 giorni.
 - **Test:** +33 Python (`tests/test_store_search.py`), +13 Flutter (`test/store_search_test.dart`, `test/l10n_test.dart`)
+## [3.9.0] – 2026-12-21
+
+### Aggiunto – I salvataggi hanno una scheda tutta loro
+- **Nuova scheda principale *💾 Salvataggi*:** ogni gioco della libreria in un elenco, accanto ai salvataggi trovati su questo PC (cartelle Steam Cloud e percorsi Ludusavi): origine, file, dimensione, ultima modifica e backup già fatti. Cerca per nome o AppID, mostra tutti i giochi, solo quelli con o senza salvataggi, e ordina per nome, ultima modifica, dimensione o AppID, qualunque cosa sia in idle.
+- **Un clic fino all'editor:** *✏ Modifica salvataggio…*, *💾 Backup ora*, *📂 Apri cartella* e *Mostra percorsi* valgono per il gioco scelto; *📄 Apri un file qualsiasi…* apre un salvataggio che la ricerca non ha trovato. Prima l'editor era a quattro clic sotto *Impostazioni → Extra → Salvataggi*.
+- **Clic destro nell'elenco giochi:** *✏ Modifica salvataggio…* apre subito l'editor per quel gioco, *🗂 Salvataggi …* apre la finestra dei backup con il gioco già selezionato.
+- **Opzioni in «Avanzate», valori consigliati:** cerca automaticamente all'apertura della scheda, elenca anche i salvataggi di giochi fuori libreria, mostra i backup e cosa fa il doppio clic (modifica, percorsi, cartella, backup; nel programma Flutter pressione lunga). Salvate in `config.json` (`savetab_*`).
+
 ## [3.8.9] – 2026-12-21
 
 ### Modificato – Cache e catalogo Steam in un unico posto

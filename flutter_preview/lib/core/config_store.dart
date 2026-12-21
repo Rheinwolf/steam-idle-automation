@@ -114,6 +114,7 @@ class AppConfig {
     this.savegameKeep = 10,
     this.savegameLudusavi = const {},
     this.saveEditor = const {},
+    this.saveTab = const {},
     this.storeSearch = const {},
     this.collectionsRules = const ['tag', 'playtime'],
     this.collectionsPrefix = 'SIA · ',
@@ -344,6 +345,7 @@ class AppConfig {
 
   /// v3.8.4: the `save_editor_*` keys as stored (read through `SedOptions.fromConfig`).
   final Map<String, dynamic> saveEditor;
+  final Map<String, dynamic> saveTab; // v3.9.0: savegame tab options (savetab_*)
 
   /// v3.9.2: the `store_search_*` keys as stored (read through `SsOptions.fromConfig`).
   final Map<String, dynamic> storeSearch;
@@ -748,6 +750,10 @@ class ConfigStore {
             saveEditor: {
               for (final MapEntry(:key, :value) in raw.entries)
                 if (key.startsWith('save_editor_')) key: value
+            },
+            saveTab: {
+              for (final MapEntry(:key, :value) in raw.entries)
+                if (key.startsWith('savetab_')) key: value
             },
             storeSearch: {
               for (final MapEntry(:key, :value) in raw.entries)

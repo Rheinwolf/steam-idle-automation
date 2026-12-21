@@ -17,6 +17,14 @@ Steam Idle Automation besteht aus zwei eigenständigen Programmen. Jedes hat sei
 - **Vorlagen, eigene Vorlagen, CSV-Export**, wählbare Spalten mit Preis pro Achievement, Doppelklick öffnet die Store-Seite; alle Optionen in `config.json` (`store_search_*`).
 - **Nach dem Update:** der Katalog fragt Steam einmalig nach den neuen Feldern (Bewertungen, Erscheinungsdatum, Plattformen, Tags; ca. 25 Minuten im Hintergrund). Tag-Namen kommen von Steam und werden 7 Tage zwischengespeichert.
 - **Tests:** +33 Python (`tests/test_store_search.py`), +13 Flutter (`test/store_search_test.dart`, `test/l10n_test.dart`)
+## [3.9.0] – 2026-12-21
+
+### Neu – Spielstände bekommen einen eigenen Reiter
+- **Neuer Hauptreiter *💾 Spielstände*:** jedes Spiel deiner Bibliothek in einer Liste, daneben die auf diesem PC gefundenen Spielstände (Steam-Cloud-Ordner und Ludusavi-Orte): Quelle, Dateien, Größe, letzte Änderung und die bisherigen Sicherungen. Suche nach Name oder AppID, zeige alle Spiele, nur die mit oder nur die ohne Spielstand, und sortiere nach Name, letzter Änderung, Größe oder AppID – egal, was gerade idlet.
+- **Ein Klick zum Editor:** *✏ Spielstand bearbeiten…*, *💾 Jetzt sichern*, *📂 Ordner öffnen* und *Orte anzeigen* gelten für das gewählte Spiel; *📄 Beliebige Datei öffnen…* öffnet einen Spielstand, den die Suche nicht gefunden hat. Vorher lag der Editor vier Klicks tief unter *Einstellungen → Extras → Savegames*.
+- **Rechtsklick in der Spieleliste:** *✏ Spielstand bearbeiten…* öffnet den Editor direkt für dieses Spiel, *🗂 Savegames …* öffnet das Sicherungsfenster mit dem Spiel schon ausgewählt.
+- **Optionen unter „Erweitert“, empfohlene Standardwerte:** beim Öffnen des Reiters automatisch suchen, auch Spielstände von Spielen außerhalb der Bibliothek zeigen, Sicherungen anzeigen und was ein Doppelklick macht (bearbeiten, Orte zeigen, Ordner öffnen, sichern; im Flutter-Programm langes Drücken). Gespeichert in `config.json` (`savetab_*`).
+
 ## [3.8.9] – 2026-12-21
 
 ### Geändert – Cache und Steam-Katalog an einem Platz

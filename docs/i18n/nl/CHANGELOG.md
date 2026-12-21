@@ -17,6 +17,14 @@ Steam Idle Automation bestaat uit twee zelfstandige programma's, elk met een eig
 - **Voorinstellingen, eigen voorinstellingen, CSV-export**, kiesbare kolommen met prijs per achievement, dubbelklik opent de Store-pagina; alle opties in `config.json` (`store_search_*`).
 - **Na de update:** de catalogus vraagt Steam eenmalig om de nieuwe velden (recensies, releasedatum, platforms, tags; ongeveer 25 minuten op de achtergrond). Tagnamen komen van Steam en blijven 7 dagen in de cache.
 - **Tests:** +33 Python (`tests/test_store_search.py`), +13 Flutter (`test/store_search_test.dart`, `test/l10n_test.dart`)
+## [3.9.0] – 2026-12-21
+
+### Toegevoegd – Savegames krijgen een eigen tabblad
+- **Nieuw hoofdtabblad *💾 Savegames*:** elk spel uit je bibliotheek in één lijst, met daarnaast de savegames die op deze pc gevonden zijn (Steam Cloud-mappen en Ludusavi-locaties): bron, bestanden, grootte, laatste wijziging en de back-ups tot nu toe. Zoek op naam of AppID, toon alle spellen, alleen met of alleen zonder savegame, en sorteer op naam, laatste wijziging, grootte of AppID – wat er ook idlet.
+- **Eén klik naar de editor:** *✏ Savegame bewerken…*, *💾 Nu back-uppen*, *📂 Map openen* en *Locaties tonen* werken op het gekozen spel; *📄 Willekeurig bestand openen…* opent een savegame die de zoekfunctie niet vond. Voorheen zat de editor vier klikken diep onder *Instellingen → Extra's → Savegames*.
+- **Rechtsklik in de spellenlijst:** *✏ Savegame bewerken…* opent de editor direct voor dat spel, *🗂 Savegames …* opent het back-upvenster met het spel al geselecteerd.
+- **Opties onder ‘Geavanceerd’, aanbevolen standaarden:** automatisch zoeken bij het openen van het tabblad, ook savegames van spellen buiten de bibliotheek tonen, back-ups tonen en wat een dubbelklik doet (bewerken, locaties, map, back-up; in het Flutter-programma lang drukken). Opgeslagen in `config.json` (`savetab_*`).
+
 ## [3.8.9] – 2026-12-21
 
 ### Gewijzigd – Cache en Steam-catalogus op één plek

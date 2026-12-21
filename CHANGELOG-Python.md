@@ -4,6 +4,10 @@
 
 Both programs share one version number and come in the same release. A version that is missing here contains no changes to this program.
 
+## [3.9.0] – 2026-12-21
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+- **Tests:** +10 (`tests/test_save_browser.py`, `tests/test_savegames.py`)
 
 ## [3.8.9] – 2026-12-21
 

@@ -4,6 +4,11 @@
 
 Les deux programmes partagent un même numéro de version et sont publiés ensemble. Une version absente ici ne contient aucune modification de ce programme.
 
+## [3.9.0] – 2026-12-21
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+- **Tests :** +4 (`flutter_preview/test/save_browser_test.dart`)
+
 ## [3.8.9] – 2026-12-21
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).

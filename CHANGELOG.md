@@ -17,6 +17,14 @@ Steam Idle Automation consists of two separate programs. Each one has its own ch
 - **Presets, own presets, CSV export**, selectable columns with price per achievement, double-click opens the store page; all options in `config.json` (`store_search_*`).
 - **After updating:** the catalog asks Steam once for the new fields (reviews, release date, platforms, tags; about 25 minutes in the background). Tag names come from Steam and are cached for 7 days.
 - **Tests:** +33 Python (`tests/test_store_search.py`), +13 Flutter (`test/store_search_test.dart`, `test/l10n_test.dart`)
+## [3.9.0] – 2026-12-21
+
+### Added – Savegames get their own tab
+- **New main tab *💾 Savegames*:** every game of your library in one list, with the saves found on this PC next to it (Steam Cloud folders and the Ludusavi places): source, files, size, last change and the backups made so far. Search by name or AppID, show all games, only those with saves or only those without, and sort by name, last change, size or AppID – no matter what is idling.
+- **One click to the editor:** *✏ Edit save…*, *💾 Back up now*, *📂 Open folder* and *Show places* work on the selected game; *📄 Open any file…* opens a save the search did not find. Before, the savegame editor was four clicks deep under *Settings → Extras → Savegames*.
+- **Right-click in the game list:** *✏ Edit save…* opens the editor for that game right away, *🗂 Savegames …* opens the backup window with the game already selected.
+- **Options under Advanced, recommended defaults:** search automatically when the tab opens, also list saves of games that are not in the library, show backups, and what a double-click does (edit, show places, open folder, back up; in the Flutter program a long press). Stored in `config.json` (`savetab_*`).
+
 ## [3.8.9] – 2026-12-21
 
 ### Changed – Cache and Steam catalog in one place

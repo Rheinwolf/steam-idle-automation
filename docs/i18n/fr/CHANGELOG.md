@@ -17,6 +17,14 @@ Steam Idle Automation se compose de deux programmes indépendants, chacun avec s
 - **Préréglages, préréglages personnels, export CSV**, colonnes au choix avec prix par succès, double-clic pour ouvrir la page du Store ; toutes les options dans `config.json` (`store_search_*`).
 - **Après la mise à jour :** le catalogue demande une fois à Steam les nouveaux champs (évaluations, date de sortie, plateformes, tags ; environ 25 minutes en arrière-plan). Les noms des tags viennent de Steam et restent 7 jours en cache.
 - **Tests :** +33 Python (`tests/test_store_search.py`), +13 Flutter (`test/store_search_test.dart`, `test/l10n_test.dart`)
+## [3.9.0] – 2026-12-21
+
+### Ajouté – Les sauvegardes ont leur propre onglet
+- **Nouvel onglet principal *💾 Sauvegardes* :** chaque jeu de votre bibliothèque dans une liste, avec à côté les sauvegardes trouvées sur ce PC (dossiers Steam Cloud et emplacements Ludusavi) : source, fichiers, taille, dernière modification et copies déjà faites. Cherchez par nom ou AppID, affichez tous les jeux, seulement ceux avec ou sans sauvegarde, et triez par nom, dernière modification, taille ou AppID – quoi qu'il tourne en ce moment.
+- **Un clic vers l'éditeur :** *✏ Modifier la sauvegarde…*, *💾 Sauvegarder maintenant*, *📂 Ouvrir le dossier* et *Afficher les emplacements* agissent sur le jeu choisi ; *📄 Ouvrir un fichier…* ouvre une sauvegarde que la recherche n'a pas trouvée. Avant, l'éditeur était caché à quatre clics sous *Paramètres → Extras → Sauvegardes*.
+- **Clic droit dans la liste des jeux :** *✏ Modifier la sauvegarde…* ouvre directement l'éditeur pour ce jeu, *🗂 Sauvegardes …* ouvre la fenêtre de sauvegarde avec le jeu déjà sélectionné.
+- **Options sous « Avancé », valeurs recommandées par défaut :** chercher automatiquement à l'ouverture de l'onglet, lister aussi les sauvegardes de jeux hors bibliothèque, afficher les copies, et l'action du double-clic (modifier, emplacements, dossier, sauvegarder ; appui long dans le programme Flutter). Enregistré dans `config.json` (`savetab_*`).
+
 ## [3.8.9] – 2026-12-21
 
 ### Modifié – Cache et catalogue Steam au même endroit
