@@ -221,7 +221,8 @@ class OverviewPage(QWidget):
         s = self.win.settings
         self.table.verticalHeader().setDefaultSectionSize(clamp(s.qt_row_height, 20, 60, 30))
         self.table.setAlternatingRowColors(bool(s.qt_alt_rows))
-        apply_scrolling(s, self.table.scrollDelagate, self.table)
+        apply_scrolling(s, self.table.scrollDelagate, self.table,
+                        row_px=self.table.verticalHeader().defaultSectionSize())
         self.table.viewport().update()
 
     # -- data -------------------------------------------------------------------
@@ -311,10 +312,12 @@ class OverviewPage(QWidget):
             webbrowser.open(f"https://store.steampowered.com/app/{appid}/")
 
 
-def apply_scrolling(s: Settings, delegate, widget) -> None:
+def apply_scrolling(s: Settings, delegate, widget, row_px: int = 0) -> None:
+    snap = row_px if (row_px and s.qt_scroll_snap != "pixel") else 0
     scrolling.apply(delegate, widget, enabled=bool(s.qt_smooth_scroll),
                     duration_ms=clamp(s.qt_scroll_ms, 0, 600, scrolling.DEFAULT_MS),
-                    fps=clamp(s.qt_scroll_fps, 0, 360, 0), acceleration=bool(s.qt_scroll_accel))
+                    fps=clamp(s.qt_scroll_fps, 0, 360, 0), acceleration=bool(s.qt_scroll_accel),
+                    snap_px=snap, rows_per_notch=clamp(s.qt_scroll_rows, 1, 10, 3))
 
 
 class PlaceholderPage(QWidget):
@@ -379,6 +382,9 @@ class LookSettingsPage(ScrollArea):
         apply_scrolling(s, self.scrollDelagate, self)
         adv = ExpandGroupSettingCard(FIF.DEVELOPER_TOOLS, t("qt_group_advanced"), t("qt_group_advanced_hint"), body)
         adv.addGroupWidget(self._switch_row(adv, "qt_smooth_scroll", "qt_smooth_scroll"))
+        adv.addGroupWidget(self._switch_row(adv, "qt_scroll_snap", "qt_scroll_snap",
+                                            on_value="row", off_value="pixel"))
+        adv.addGroupWidget(self._spin_row(adv, "qt_scroll_rows", "qt_scroll_rows", 1, 10, 3))
         adv.addGroupWidget(self._spin_row(adv, "qt_scroll_ms", "qt_scroll_ms", 0, 600, scrolling.DEFAULT_MS, step=20))
         adv.addGroupWidget(self._spin_row(adv, "qt_scroll_fps", "qt_scroll_fps", 0, 360, 0, step=1))
         adv.addGroupWidget(self._switch_row(adv, "qt_scroll_accel", "qt_scroll_accel"))
@@ -409,13 +415,14 @@ class LookSettingsPage(ScrollArea):
         lay.addStretch(1)
         return w, lay
 
-    def _switch_row(self, parent, title_key, attr) -> QWidget:
+    def _switch_row(self, parent, title_key, attr, on_value=True, off_value=False) -> QWidget:
         w, lay = self._row(parent, title_key)
         sw = SwitchButton(w)
         sw.setOnText(self.win.t("qt_on"))
         sw.setOffText(self.win.t("qt_off"))
-        sw.setChecked(bool(getattr(self.win.settings, attr)))
-        sw.checkedChanged.connect(lambda v, a=attr: self.win.set_option(a, bool(v)))
+        sw.setChecked(getattr(self.win.settings, attr) == on_value if on_value is not True
+                      else bool(getattr(self.win.settings, attr)))
+        sw.checkedChanged.connect(lambda v, a=attr: self.win.set_option(a, on_value if v else off_value))
         lay.addWidget(sw)
         return w
 
@@ -476,7 +483,7 @@ class MainWindow(FluentWindow):
         elif attr == "qt_font_scale":
             apply_font_scale(QApplication.instance(), value)
         if attr in ("qt_row_height", "qt_alt_rows", "qt_smooth_scroll", "qt_scroll_ms", "qt_scroll_fps",
-                    "qt_scroll_accel"):
+                    "qt_scroll_accel", "qt_scroll_snap", "qt_scroll_rows"):
             self.overview.apply_look()
             apply_scrolling(self.settings, self.look.scrollDelagate, self.look)
         self._save_timer.start()

@@ -3,6 +3,8 @@ from __future__ import annotations
 
 TEXTS = {
     "en": {
+        "qt_scroll_snap": "Stop on whole rows (no half-cut rows, like the classic window)",
+        "qt_scroll_rows": "Rows per wheel notch (3 recommended)",
         "qt_scroll_ms": "Glide per wheel notch (ms, 0 = none, 120 recommended)",
         "qt_scroll_fps": "Scroll frame rate (0 = like the monitor, recommended)",
         "qt_scroll_accel": "Speed up when the wheel spins fast",
@@ -42,6 +44,8 @@ TEXTS = {
         "qt_off": "Off",
     },
     "de": {
+        "qt_scroll_snap": "Auf ganzen Zeilen stehen bleiben (keine halb abgeschnittenen, wie im klassischen Fenster)",
+        "qt_scroll_rows": "Zeilen pro Mausrad-Rasten (3 empfohlen)",
         "qt_scroll_ms": "Gleiten pro Mausrad-Rasten (ms, 0 = aus, 120 empfohlen)",
         "qt_scroll_fps": "Scroll-Bildrate (0 = wie der Monitor, empfohlen)",
         "qt_scroll_accel": "Schneller werden, wenn das Rad schnell dreht",
@@ -81,6 +85,8 @@ TEXTS = {
         "qt_off": "Aus",
     },
     "fr": {
+        "qt_scroll_snap": "S'arrêter sur des lignes entières (pas de ligne coupée, comme la fenêtre classique)",
+        "qt_scroll_rows": "Lignes par cran de molette (3 recommandé)",
         "qt_scroll_ms": "Glissement par cran de molette (ms, 0 = aucun, 120 recommandé)",
         "qt_scroll_fps": "Fréquence d'images du défilement (0 = comme l'écran, recommandé)",
         "qt_scroll_accel": "Accélérer quand la molette tourne vite",
@@ -120,6 +126,8 @@ TEXTS = {
         "qt_off": "Désactivé",
     },
     "es": {
+        "qt_scroll_snap": "Detenerse en filas completas (sin filas cortadas, como la ventana clásica)",
+        "qt_scroll_rows": "Filas por paso de rueda (3 recomendado)",
         "qt_scroll_ms": "Deslizamiento por paso de rueda (ms, 0 = ninguno, 120 recomendado)",
         "qt_scroll_fps": "Fotogramas del desplazamiento (0 = como el monitor, recomendado)",
         "qt_scroll_accel": "Acelerar cuando la rueda gira rápido",
@@ -159,6 +167,8 @@ TEXTS = {
         "qt_off": "No",
     },
     "it": {
+        "qt_scroll_snap": "Fermarsi su righe intere (niente righe tagliate, come la finestra classica)",
+        "qt_scroll_rows": "Righe per scatto della rotella (3 consigliato)",
         "qt_scroll_ms": "Scorrimento per scatto della rotella (ms, 0 = nessuno, 120 consigliato)",
         "qt_scroll_fps": "Frequenza dello scorrimento (0 = come il monitor, consigliato)",
         "qt_scroll_accel": "Accelera quando la rotella gira veloce",
@@ -198,6 +208,8 @@ TEXTS = {
         "qt_off": "Spento",
     },
     "pt-BR": {
+        "qt_scroll_snap": "Parar em linhas inteiras (sem linhas cortadas, como a janela clássica)",
+        "qt_scroll_rows": "Linhas por clique da roda (3 recomendado)",
         "qt_scroll_ms": "Deslize por clique da roda (ms, 0 = nenhum, 120 recomendado)",
         "qt_scroll_fps": "Taxa de quadros da rolagem (0 = como o monitor, recomendado)",
         "qt_scroll_accel": "Acelerar quando a roda gira rápido",
@@ -237,6 +249,8 @@ TEXTS = {
         "qt_off": "Desligado",
     },
     "nl": {
+        "qt_scroll_snap": "Op hele regels stoppen (geen half afgesneden regels, zoals het klassieke venster)",
+        "qt_scroll_rows": "Regels per wielklik (3 aanbevolen)",
         "qt_scroll_ms": "Glijden per scrollwielklik (ms, 0 = geen, 120 aanbevolen)",
         "qt_scroll_fps": "Beeldsnelheid bij scrollen (0 = zoals de monitor, aanbevolen)",
         "qt_scroll_accel": "Versnellen als het wiel snel draait",
@@ -276,6 +290,8 @@ TEXTS = {
         "qt_off": "Uit",
     },
     "pl": {
+        "qt_scroll_snap": "Zatrzymuj na całych wierszach (bez uciętych, jak w klasycznym oknie)",
+        "qt_scroll_rows": "Wiersze na jeden skok kółka (zalecane 3)",
         "qt_scroll_ms": "Płynięcie na jeden skok kółka (ms, 0 = brak, zalecane 120)",
         "qt_scroll_fps": "Liczba klatek przewijania (0 = jak monitor, zalecane)",
         "qt_scroll_accel": "Przyspieszaj, gdy kółko kręci się szybko",
@@ -315,6 +331,8 @@ TEXTS = {
         "qt_off": "Wył.",
     },
     "ru": {
+        "qt_scroll_snap": "Останавливаться на целых строках (без обрезанных, как в классическом окне)",
+        "qt_scroll_rows": "Строк на один щелчок колеса (рекомендуется 3)",
         "qt_scroll_ms": "Плавность на один щелчок колеса (мс, 0 = нет, рекомендуется 120)",
         "qt_scroll_fps": "Частота кадров прокрутки (0 = как у монитора, рекомендуется)",
         "qt_scroll_accel": "Ускорять при быстром вращении колеса",
@@ -354,6 +372,8 @@ TEXTS = {
         "qt_off": "Выкл.",
     },
     "uk": {
+        "qt_scroll_snap": "Зупинятися на цілих рядках (без обрізаних, як у класичному вікні)",
+        "qt_scroll_rows": "Рядків на один клік колеса (рекомендовано 3)",
         "qt_scroll_ms": "Плавність на один клік колеса (мс, 0 = немає, рекомендовано 120)",
         "qt_scroll_fps": "Частота кадрів прокручування (0 = як у монітора, рекомендовано)",
         "qt_scroll_accel": "Пришвидшувати при швидкому обертанні колеса",
@@ -393,6 +413,8 @@ TEXTS = {
         "qt_off": "Вимк.",
     },
     "tr": {
+        "qt_scroll_snap": "Tam satırlarda dur (yarım kesik satır yok, klasik pencere gibi)",
+        "qt_scroll_rows": "Tekerlek adımı başına satır (önerilen 3)",
         "qt_scroll_ms": "Tekerlek adımı başına kayma (ms, 0 = yok, önerilen 120)",
         "qt_scroll_fps": "Kaydırma kare hızı (0 = monitör gibi, önerilen)",
         "qt_scroll_accel": "Tekerlek hızlı dönünce hızlan",
@@ -432,6 +454,8 @@ TEXTS = {
         "qt_off": "Kapalı",
     },
     "ja": {
+        "qt_scroll_snap": "行単位で止める（途中で切れた行なし、従来のウィンドウと同じ）",
+        "qt_scroll_rows": "ホイール 1 ノッチあたりの行数（推奨 3）",
         "qt_scroll_ms": "ホイール 1 ノッチあたりのスクロール時間（ms、0 = なし、推奨 120）",
         "qt_scroll_fps": "スクロールのフレームレート（0 = モニターに合わせる、推奨）",
         "qt_scroll_accel": "ホイールを速く回したら加速する",
@@ -471,6 +495,8 @@ TEXTS = {
         "qt_off": "オフ",
     },
     "zh-CN": {
+        "qt_scroll_snap": "停在整行上（没有被截断的行，和经典窗口一样）",
+        "qt_scroll_rows": "每格滚轮滚动的行数（推荐 3）",
         "qt_scroll_ms": "每格滚轮的滑动时间（毫秒，0 = 无，推荐 120）",
         "qt_scroll_fps": "滚动帧率（0 = 跟随显示器，推荐）",
         "qt_scroll_accel": "滚轮转得快时加速",
@@ -510,6 +536,8 @@ TEXTS = {
         "qt_off": "关",
     },
     "zh-TW": {
+        "qt_scroll_snap": "停在整列上（沒有被截斷的列，和經典視窗一樣）",
+        "qt_scroll_rows": "每格滾輪捲動的列數（建議 3）",
         "qt_scroll_ms": "每格滾輪的滑動時間（毫秒，0 = 無，建議 120）",
         "qt_scroll_fps": "捲動影格率（0 = 跟隨顯示器，建議）",
         "qt_scroll_accel": "滾輪轉得快時加速",
@@ -549,6 +577,8 @@ TEXTS = {
         "qt_off": "關",
     },
     "ko": {
+        "qt_scroll_snap": "행 단위로 멈춤(잘린 행 없음, 기존 창과 같음)",
+        "qt_scroll_rows": "휠 한 칸당 행 수(권장 3)",
         "qt_scroll_ms": "휠 한 칸당 미끄러짐(ms, 0 = 없음, 권장 120)",
         "qt_scroll_fps": "스크롤 프레임 속도(0 = 모니터와 같게, 권장)",
         "qt_scroll_accel": "휠을 빠르게 돌리면 가속",
@@ -588,6 +618,8 @@ TEXTS = {
         "qt_off": "끔",
     },
     "ar": {
+        "qt_scroll_snap": "التوقف عند صفوف كاملة (بلا صفوف مقطوعة، مثل النافذة الكلاسيكية)",
+        "qt_scroll_rows": "عدد الصفوف لكل نقرة عجلة (3 موصى به)",
         "qt_scroll_ms": "الانزلاق لكل نقرة عجلة (مللي ثانية، 0 = بدون، 120 موصى به)",
         "qt_scroll_fps": "معدل إطارات التمرير (0 = مثل الشاشة، موصى به)",
         "qt_scroll_accel": "التسريع عند تدوير العجلة بسرعة",
@@ -627,6 +659,8 @@ TEXTS = {
         "qt_off": "إيقاف",
     },
     "hi": {
+        "qt_scroll_snap": "पूरी पंक्तियों पर रुकें (कोई आधी कटी पंक्ति नहीं, क्लासिक विंडो जैसा)",
+        "qt_scroll_rows": "हर व्हील क्लिक पर पंक्तियाँ (3 अनुशंसित)",
         "qt_scroll_ms": "हर व्हील क्लिक पर स्लाइड (ms, 0 = बंद, 120 अनुशंसित)",
         "qt_scroll_fps": "स्क्रॉल फ़्रेम दर (0 = मॉनिटर जैसी, अनुशंसित)",
         "qt_scroll_accel": "व्हील तेज़ घूमने पर तेज़ करें",

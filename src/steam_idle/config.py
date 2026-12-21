@@ -622,6 +622,8 @@ class Settings:
     qt_scroll_ms: int = 120                 # glide per wheel notch in ms (0–600, 120 recommended)
     qt_scroll_fps: int = 0                  # scroll animation frame rate (0 = monitor refresh rate)
     qt_scroll_accel: bool = False           # speed up when the wheel spins fast
+    qt_scroll_snap: str = "row"             # row = always stop on a whole row (like Tk) · pixel = anywhere
+    qt_scroll_rows: int = 3                 # rows per wheel notch (1–10, 3 = Windows default)
     qt_row_height: int = 30                 # table row height in pixels (20–60)
     qt_alt_rows: bool = True                # alternate row colours in tables
     qt_font_scale: int = 100                # text size in percent (80–150)

@@ -227,9 +227,23 @@ class QtWindowTest(unittest.TestCase):
         self.assertEqual(engine.stepsTotal, 17)
         self.assertTrue(self._wait(lambda: not engine.stepsLeftQueue, 2000), "glide never finished")
         self.assertLess(timer.elapsed(), 600)
-        self.assertGreater(bar.value(), 0)
+        # default: stop on whole rows (Tk feel), 3 rows per notch
+        row = page.table.verticalHeader().defaultSectionSize()
+        self.assertEqual(bar.value(), 3 * row)
+        # two quick notches in a row still end exactly on a row
+        vs.wheelEvent(ev)
+        vs.wheelEvent(ev)
+        self.assertTrue(self._wait(lambda: not engine.stepsLeftQueue, 2000))
+        self.assertEqual(bar.value(), 9 * row)
+        # pixel mode: free position again
+        win.set_option("qt_scroll_snap", "pixel")
+        self.assertEqual(engine.snap_px, 0)
+        # no glide + rows: Qt scrolls per item, exactly like the Tk table
+        win.set_option("qt_scroll_snap", "row")
         win.set_option("qt_scroll_ms", 0)
         self.assertEqual(vs.smoothMode, SmoothMode.NO_SMOOTH)
+        from PySide6.QtWidgets import QAbstractItemView
+        self.assertEqual(page.table.verticalScrollMode(), QAbstractItemView.ScrollMode.ScrollPerItem)
         win.close()
 
     def test_no_gpu_rendering_library_loaded(self):
