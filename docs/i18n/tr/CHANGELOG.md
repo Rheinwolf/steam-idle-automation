@@ -16,6 +16,13 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - **Yedekler PC'ler arasında taşınır:** bulunan her konum taşınabilir bir yolla kaydedilir (`<winAppData>/Oyun`, `<base>/saves` …); böylece başka bir PC'de, kullanıcı adında veya sürücüde geri yükleme doğru yere gider. Her geri yüklemeden önce mevcut durum yedeklenir; bulunmayan konumlar atlanır ve sayılır.
 - **Çok sayıda seçenek, önerilen varsayılanlar:** hangi oyunlar, save/config konumları, diğer sistemler, Proton önekleri, kayıt defteri, Steam'in kendi bulut klasörü, güvenlik frenleri, ek oyun klasörleri, kendi manifest adresi, çevrimdışı dosya yükleme. Temel görünüm artı „Gelişmiş”.
 
+## [3.7.9] – 2026-12-21
+
+### Eklendi – Her sistemde AES-256 şifreleme + taşıma paketi
+- **Windows, macOS ve Linux'ta tüm gizli bilgiler AES-256-GCM:** Steam Web API anahtarı, telefon eşleştirmesi, YZ anahtarı, IsThereAnyDeal anahtarı ve hatırlanan Steam girişi `sia1:` değerleri olarak saklanır (tek bir rastgele ana anahtarla AES-256-GCM). Sistemin kasasına yalnızca ana anahtar gider: Windows DPAPI, macOS anahtar zinciri, Linux Secret Service (GNOME anahtarlığı/KWallet); kasa yoksa yalnızca senin kullanıcının okuyabildiği bir anahtar dosyası (ayarlar bunu söyler). Günlük kullanımda kimse parola yazmaz. Eski `dpapi1:` değerleri sessizce dönüştürülür.
+- **Steam girişi şifreli olarak config.json'a taşınır:** Şimdiye kadar Windows Kimlik Bilgisi Yöneticisi'nde duran çerezler bir kez `sia1:` değerleri olarak `config.json`'a taşınır ve eski kayıt silinir – her sistemde aynı.
+- **Taşıma paketi:** *Ayarlar → Şifreleme ve taşıma*, tüm gizli bilgileri (ve telefon kumandasının sertifikasını) içeren, seçtiğin bir parolayla korunan bir `.siapack` dosyası oluşturur (Argon2id 64 MiB + AES-256-GCM, yalnızca kanıtlanmış kütüphaneler). Yeni PC'de veya Windows hesabında içe aktar; bir programın paketi diğerinde de açılır.
+
 ## [3.7.8] – 2026-12-21
 
 ### Eklendi – Yeni bir sürümü yayımlanmadan önce deneme

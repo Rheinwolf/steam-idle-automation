@@ -1,43 +1,64 @@
 import 'dart:convert';
 import 'dart:ffi';
 import 'dart:io';
+import 'dart:math';
 import 'dart:typed_data';
 
-/// Secrets in `config.json` encrypted with the Windows login (DPAPI), v3.6.5.
+import 'package:pointycastle/export.dart';
+
+import 'master_key.dart';
+
+/// Secrets of both apps as `sia1:` AES-256-GCM, on every system (v3.7.9).
 ///
-/// Until v3.6.4 the Steam Web API key, the phone pairing code and secret, the AI
-/// key and the IsThereAnyDeal key were written in plain text. On Windows both
-/// apps now store them as `dpapi1:<base64>`, encrypted with `CryptProtectData`
-/// and bound to the Windows user account. Other systems keep plain text.
+/// v3.6.5–v3.7.8 sealed them with Windows DPAPI only (`dpapi1:`, other systems
+/// kept plain text). Now every secret is `sia1:<base64(nonce 12 | ciphertext | tag 16)>`,
+/// AES-256-GCM (pointycastle, no own crypto) under the master key of
+/// [MasterKey], whose only copy is guarded by the system vault. `dpapi1:` and
+/// plain text of older versions open and are sealed again as `sia1:` on the next save.
 ///
-/// Same prefix, entropy and base64 as `secret_box.py`, so a value sealed by one
-/// app opens in the other. A sealed value is cached per plain text, so saving an
-/// unchanged secret writes the same text again (DPAPI output is random and would
-/// otherwise look like a change to the three-way merge of `config.json`).
-/// Pure `dart:ffi` (no Flutter import), so `tool/secret_box_selftest.dart` runs on
-/// a Windows runner.
+/// Same prefix, associated data and base64 as `secret_box.py`, so a value sealed
+/// by one app opens in the other. A sealed value is cached per plain text, so
+/// saving an unchanged secret writes the same text again (every encryption uses a
+/// new random nonce, which would otherwise look like a change to the merge).
+/// Pure `dart:ffi`/`dart:io` (no Flutter import), so the self tests run with `dart`.
 abstract class SecretVault {
   Uint8List protect(Uint8List data);
   Uint8List unprotect(Uint8List blob);
 }
 
 class SecretBox {
-  static const prefix = 'dpapi1:';
+  static const prefix = 'sia1:';
+  static const legacyPrefix = 'dpapi1:';
+  static const aad = 'SteamIdleAutomation/sia1';
+  static const nonceBytes = 12;
   static const entropy = 'SteamIdleAutomation/config-secrets/v1';
-  static const keys = ['api_key', 'itad_key', 'remote_token', 'remote_pair_secret', 'ai_key'];
+  static const keys = [
+    'api_key', 'itad_key', 'remote_token', 'remote_pair_secret', 'ai_key',
+    'free_sessionid', 'free_steam_login_secure', // v3.7.9: the Steam login cookies too
+  ];
 
   static SecretVault? _vault;
   static bool _checked = false;
   static final Map<String, String> _cache = {};
+  static Uint8List? Function()? _keyOverride;
 
-  /// Tests can plug in their own vault; `null` = automatic (Windows only).
+  /// Tests can plug in their own DPAPI; `null` = automatic (Windows only).
   static void setVault(SecretVault? v, {bool disableAuto = false}) {
     _vault = v;
     _checked = v != null || disableAuto;
     _cache.clear();
   }
 
-  static SecretVault? get _v {
+  /// Tests: replace the master key source (null = [MasterKey]).
+  static void setKeySource(Uint8List? Function()? source) {
+    _keyOverride = source;
+    _cache.clear();
+  }
+
+  static void clearCache() => _cache.clear();
+
+  /// Windows DPAPI (opens `dpapi1:` values and guards the master key), null elsewhere.
+  static SecretVault? get legacyVault {
     if (!_checked) {
       _checked = true;
       if (Platform.isWindows) {
@@ -51,38 +72,83 @@ class SecretBox {
     return _vault;
   }
 
-  static bool get available => _v != null;
+  static Uint8List? _key() => _keyOverride != null ? _keyOverride!() : MasterKey.key();
 
-  static bool isSealed(Object? value) => value is String && value.startsWith(prefix);
+  /// True when new secrets can be sealed (the master key is at hand).
+  static bool get available => _key() != null;
 
-  /// Plain text -> `dpapi1:…`. Empty, already sealed or no vault: unchanged.
+  static bool isSealed(Object? value) =>
+      value is String && (value.startsWith(prefix) || value.startsWith(legacyPrefix));
+
+  /// Plain text or an old `dpapi1:` value: to be sealed as `sia1:`.
+  static bool needsSeal(Object? value) => value is String && value.isNotEmpty && !value.startsWith(prefix);
+
+  static Uint8List _random(int n) {
+    final r = Random.secure();
+    return Uint8List.fromList(List.generate(n, (_) => r.nextInt(256)));
+  }
+
+  static GCMBlockCipher _gcm(bool encrypt, Uint8List key, Uint8List nonce) => GCMBlockCipher(AESEngine())
+    ..init(encrypt, AEADParameters(KeyParameter(key), 128, nonce, Uint8List.fromList(utf8.encode(aad))));
+
+  static String encrypt(String plain, Uint8List key) {
+    final nonce = _random(nonceBytes);
+    final ct = _gcm(true, key, nonce).process(Uint8List.fromList(utf8.encode(plain)));
+    return prefix + base64.encode([...nonce, ...ct]);
+  }
+
+  /// Throws when the value is damaged or sealed with another key.
+  static String decrypt(String value, Uint8List key) {
+    final raw = base64.decode(value.substring(prefix.length));
+    if (raw.length < nonceBytes + 16) throw const FormatException('too short');
+    final nonce = Uint8List.sublistView(raw, 0, nonceBytes);
+    return utf8.decode(_gcm(false, key, nonce).process(Uint8List.sublistView(raw, nonceBytes)));
+  }
+
+  /// Plain text (or `dpapi1:`) -> `sia1:…`. Empty, already `sia1:` or no key: unchanged.
   static String seal(String plain) {
-    if (plain.isEmpty || isSealed(plain)) return plain;
-    final v = _v;
-    if (v == null) return plain;
+    if (plain.isEmpty || plain.startsWith(prefix)) return plain;
+    final original = plain;
+    if (plain.startsWith(legacyPrefix)) {
+      final (opened, ok) = open(plain);
+      if (!ok) return plain; // keep what cannot be opened here untouched
+      if (opened.isEmpty) return '';
+      plain = opened;
+    }
+    final key = _key();
+    if (key == null) return original; // never turn a dpapi1: value into plain text
     final hit = _cache[plain];
     if (hit != null) return hit;
     try {
-      final sealed = prefix + base64.encode(v.protect(Uint8List.fromList(utf8.encode(plain))));
+      final sealed = encrypt(plain, key);
       _cache[plain] = sealed;
       return sealed;
     } catch (_) {
-      return plain;
+      return original;
     }
   }
 
   /// `(plain text, ok)`; `ok` is false when a sealed value cannot be opened
-  /// (other PC or Windows account, damaged, no vault) – the text is empty then.
+  /// (other PC or account, damaged, vault locked) – the text is empty then.
   static (String, bool) open(Object? value) {
     if (value == null) return ('', true);
     if (value is! String) return ('$value', true);
-    if (!isSealed(value)) return (value, true);
-    final v = _v;
+    if (value.startsWith(prefix)) {
+      final key = _key();
+      if (key == null) return ('', false);
+      try {
+        final plain = decrypt(value, key);
+        _cache[plain] = value;
+        return (plain, true);
+      } catch (_) {
+        return ('', false);
+      }
+    }
+    if (!value.startsWith(legacyPrefix)) return (value, true);
+    final v = legacyVault;
     if (v == null) return ('', false);
     try {
-      final plain = utf8.decode(v.unprotect(base64.decode(value.substring(prefix.length))));
-      _cache[plain] = value;
-      return (plain, true);
+      return (utf8.decode(v.unprotect(base64.decode(value.substring(legacyPrefix.length)))), true);
     } catch (_) {
       return ('', false);
     }
@@ -100,18 +166,17 @@ class SecretBox {
     return failed;
   }
 
-  /// Seals the plain-text secret keys of a config map in place (and returns it).
+  /// Seals plain-text and `dpapi1:` secret keys of a config map in place (and returns it).
   static Map<String, dynamic> sealMap(Map<String, dynamic> data) {
     for (final k in keys) {
       final v = data[k];
-      if (v is String && v.isNotEmpty && !isSealed(v)) data[k] = seal(v.trim());
+      if (needsSeal(v)) data[k] = seal((v as String).startsWith(legacyPrefix) ? v : v.trim());
     }
     return data;
   }
 
-  /// True when a secret key holds plain text the vault could seal.
-  static bool hasPlain(Map<String, dynamic> data) =>
-      available && keys.any((k) => data[k] is String && (data[k] as String).isNotEmpty && !isSealed(data[k]));
+  /// True when a secret key holds plain text or `dpapi1:` that can be sealed as `sia1:` now.
+  static bool hasPlain(Map<String, dynamic> data) => keys.any((k) => needsSeal(data[k])) && available;
 }
 
 // ---- crypt32 ----------------------------------------------------------------

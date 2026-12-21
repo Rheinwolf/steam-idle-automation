@@ -16,6 +16,13 @@ Steam Idle Automation consists of two separate programs. Each one has its own ch
 - **Backups move between PCs:** every found place is stored with a portable path (`<winAppData>/Game`, `<base>/saves` …), so a restore on another PC, another user name or another drive lands in the right place. Before every restore the current state is backed up first, as before; places without meaning on the PC are skipped and counted.
 - **Many options, recommended defaults:** which games (library / installed / Steam Cloud only), save and config places, untagged places, other operating systems, Proton prefixes on Linux, registry, Steam's own cloud folder, safety brakes (files and MB per game), more game folders, own manifest address, loading a manifest file offline. Basic view plus "Advanced". A list shows the places of each game.
 
+## [3.7.9] – 2026-12-21
+
+### Added – AES-256 encryption on every system + transfer package
+- **All secrets as AES-256-GCM on Windows, macOS and Linux:** the Steam Web API key, phone pairing, AI key, IsThereAnyDeal key and the remembered Steam login are stored as `sia1:` values (AES-256-GCM under one random master key). Only the master key goes to the system vault: Windows DPAPI, macOS keychain, Linux Secret Service (GNOME keyring/KWallet); without one, a key file readable only by your user (the settings say so). Day to day nobody types a password. Old `dpapi1:` values are converted quietly.
+- **Steam login moves into config.json (encrypted):** the cookies kept in the Windows Credential Manager until now move once into `config.json` as `sia1:` values and the old entry is removed – the same on every system.
+- **Transfer package:** *Settings → Encryption & transfer* creates a `.siapack` file with all secrets (and the phone remote's certificate), protected by a password you choose (Argon2id 64 MiB + AES-256-GCM, only proven libraries). Import it on the new PC or Windows account; a package from one program opens in the other.
+
 ## [3.7.8] – 2026-12-21
 
 ### Added – Try a new version before it is released

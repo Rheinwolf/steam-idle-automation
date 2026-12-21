@@ -6,6 +6,7 @@ import 'dart:typed_data';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:steam_idle_preview/core/config_store.dart';
 import 'package:steam_idle_preview/core/credential_store.dart';
+import 'package:steam_idle_preview/core/master_key.dart';
 import 'package:steam_idle_preview/core/remote_server.dart';
 import 'package:steam_idle_preview/core/remote_tls.dart';
 import 'package:steam_idle_preview/core/safe_store.dart';
@@ -49,30 +50,70 @@ class _Bridge implements RemoteBridge {
 void main() {
   final shared = '${Directory.current.path}/../tests/fixtures/shared';
 
-  group('SecretBox', () {
-    setUp(() => SecretBox.setVault(_FakeVault()));
+  String legacy(SecretVault v, String plain) => 'dpapi1:${base64.encode(v.protect(Uint8List.fromList(utf8.encode(plain))))}';
+
+  group('SecretBox (v3.7.9: sia1: AES-256-GCM)', () {
+    late _FakeVault vault;
+    setUp(() => SecretBox.setVault(vault = _FakeVault()));
     tearDown(() => SecretBox.setVault(null));
 
     test('seal / open round trip, unchanged secret keeps its text', () {
       final sealed = SecretBox.seal('ABCD2345');
-      expect(sealed, startsWith('dpapi1:'));
+      expect(sealed, startsWith('sia1:'));
       expect(sealed.contains('ABCD2345'), isFalse);
+      expect(base64.decode(sealed.substring(5)).length, 12 + 8 + 16);
       expect(SecretBox.seal('ABCD2345'), sealed);
       expect(SecretBox.open(sealed), ('ABCD2345', true));
       expect(SecretBox.seal(''), '');
+      expect(SecretBox.seal(sealed), sealed);
     });
 
-    test('other account gives an empty value, plain text passes', () {
+    test('other master key or damage gives an empty value, plain text passes', () {
       final sealed = SecretBox.seal('secret');
-      SecretBox.setVault(_FakeVault('someone-else'));
-      expect(SecretBox.open(sealed), ('', false));
+      final before = MasterKey.keyDir();
+      try {
+        MasterKey.setKeyDir(Directory.systemTemp.createTempSync('sia_other').path);
+        SecretBox.clearCache();
+        expect(SecretBox.open(sealed), ('', false));
+      } finally {
+        MasterKey.setKeyDir(before);
+        SecretBox.clearCache();
+      }
+      expect(SecretBox.open(sealed), ('secret', true));
+      expect(SecretBox.open('sia1:!!not base64!!'), ('', false));
       expect(SecretBox.open('plain'), ('plain', true));
     });
 
-    test('no vault (Linux, macOS): plain text stays', () {
-      SecretBox.setVault(null, disableAuto: true);
-      expect(SecretBox.seal('abc'), 'abc');
-      expect(SecretBox.hasPlain({'api_key': 'abc'}), isFalse);
+    test('old dpapi1: value opens and is sealed again as sia1:', () {
+      final old = legacy(vault, 'K' * 32);
+      expect(SecretBox.open(old), ('K' * 32, true));
+      expect(SecretBox.hasPlain({'api_key': old}), isTrue);
+      final fresh = SecretBox.seal(old);
+      expect(fresh, startsWith('sia1:'));
+      expect(SecretBox.open(fresh), ('K' * 32, true));
+      SecretBox.setVault(_FakeVault('someone-else'));
+      expect(SecretBox.open(old), ('', false));
+      expect(SecretBox.seal(old), old); // what cannot be opened stays untouched
+    });
+
+    test('no master key: plain text stays, dpapi1: never becomes plain text', () {
+      SecretBox.setKeySource(() => null);
+      try {
+        expect(SecretBox.seal('abc'), 'abc');
+        expect(SecretBox.hasPlain({'api_key': 'abc'}), isFalse);
+        final old = legacy(vault, 'abc');
+        expect(SecretBox.seal(old), old);
+      } finally {
+        SecretBox.setKeySource(null);
+      }
+    });
+
+    test('shared vectors: values sealed by the Python app open here', () {
+      final data = jsonDecode(File('$shared/sia1_vectors.json').readAsStringSync()) as Map<String, dynamic>;
+      final key = Uint8List.fromList(base64.decode(data['key'] as String));
+      for (final v in data['values'] as List) {
+        expect(SecretBox.decrypt(v['sealed'] as String, key), v['plain'], reason: '${v['by']}');
+      }
     });
   });
 
@@ -100,16 +141,28 @@ void main() {
       expect(st.config.apiKey, 'K' * 32);
       expect(st.config.remoteToken, 'ABCD2345');
       expect(st.config.remotePairSecret, 's' * 43);
-      for (var i = 0; i < 50 && !SecretBox.isSealed(disk()['remote_token']); i++) {
+      for (var i = 0; i < 50 && !'${disk()['remote_token']}'.startsWith('sia1:'); i++) {
         await Future<void>.delayed(const Duration(milliseconds: 20));
       }
       final d = disk();
       for (final k in ['api_key', 'remote_token', 'remote_pair_secret']) {
-        expect(d[k], startsWith('dpapi1:'), reason: k);
+        expect(d[k], startsWith('sia1:'), reason: k);
       }
       expect(d['steam_id'], '7656');
       final again = await ConfigStore.loadReadOnly(overrideDir: tmp.path);
       expect(again.config.remoteToken, 'ABCD2345');
+    });
+
+    test('old dpapi1: file is sealed as sia1: on load', () async {
+      final v = _FakeVault();
+      SecretBox.setVault(v);
+      File('${tmp.path}${Platform.pathSeparator}config.json')
+          .writeAsStringSync(jsonEncode({'api_key': legacy(v, 'K' * 32)}));
+      final st = await ConfigStore.loadReadOnly(overrideDir: tmp.path, asBaseline: true);
+      expect(st.config.apiKey, 'K' * 32);
+      expect(disk()['api_key'], startsWith('sia1:'));
+      final again = await ConfigStore.loadReadOnly(overrideDir: tmp.path);
+      expect(again.config.apiKey, 'K' * 32);
     });
 
     test('savePatch seals a new code', () async {

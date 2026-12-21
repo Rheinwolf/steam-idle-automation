@@ -9,6 +9,11 @@
 개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
 - **테스트:** +10 (`flutter_preview/test/ludusavi_test.dart`)
 
+## [3.7.9] – 2026-12-21
+
+개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.
+- **테스트:** +10 (`flutter_preview/test/transfer_pack_test.dart`, `flutter_preview/test/pairing_v365_test.dart`, `flutter_preview/test/credential_store_test.dart`)
+
 ## [3.7.8] – 2026-12-21
 
 개별 변경 사항 없음 – [공통 변경 기록](CHANGELOG.md)을 참고하세요.

@@ -16,6 +16,13 @@ Steam Idle Automation è composto da due programmi indipendenti, ciascuno con il
 - **I backup passano tra PC:** ogni posizione è salvata con un percorso portabile (`<winAppData>/Gioco`, `<base>/saves` …), quindi il ripristino su un altro PC, utente o disco va al posto giusto. Prima di ogni ripristino lo stato attuale viene salvato; le posizioni inesistenti vengono saltate e contate.
 - **Molte opzioni, valori consigliati:** quali giochi, posizioni save/config, altri sistemi, prefissi Proton, registro, cartella cloud di Steam, freni di sicurezza, cartelle di giochi extra, indirizzo del manifesto, caricamento offline di un file. Vista base più «Avanzate».
 
+## [3.7.9] – 2026-12-21
+
+### Aggiunto – Cifratura AES-256 su ogni sistema + pacchetto di trasloco
+- **Tutti i segreti in AES-256-GCM su Windows, macOS e Linux:** la chiave Steam Web API, l'abbinamento del telefono, la chiave IA, la chiave IsThereAnyDeal e l'accesso Steam memorizzato sono salvati come valori `sia1:` (AES-256-GCM con una chiave principale casuale). Solo la chiave principale va nella cassaforte del sistema: Windows DPAPI, portachiavi di macOS, Secret Service di Linux (portachiavi GNOME/KWallet); senza, un file di chiave leggibile solo dal tuo utente (le impostazioni lo dicono). Nell'uso quotidiano nessuno digita una password. I vecchi valori `dpapi1:` vengono convertiti in silenzio.
+- **L'accesso Steam passa in config.json (cifrato):** i cookie finora conservati in Gestione credenziali di Windows passano una volta in `config.json` come valori `sia1:` e la vecchia voce viene rimossa – uguale su ogni sistema.
+- **Pacchetto di trasloco:** *Impostazioni → Cifratura e trasloco* crea un file `.siapack` con tutti i segreti (e il certificato del telecomando del telefono), protetto da una password a tua scelta (Argon2id 64 MiB + AES-256-GCM, solo librerie collaudate). Importalo sul nuovo PC o account Windows; un pacchetto di un programma si apre anche nell'altro.
+
 ## [3.7.8] – 2026-12-21
 
 ### Aggiunto – Provare una nuova versione prima del rilascio

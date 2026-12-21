@@ -16,6 +16,13 @@ Steam Idle Automation składa się z dwóch niezależnych programów, każdy z w
 - **Kopie przechodzą między komputerami:** każde miejsce jest zapisywane z przenośną ścieżką (`<winAppData>/Gra`, `<base>/saves` …), więc przywracanie na innym PC, innym użytkowniku lub dysku trafia we właściwe miejsce. Przed każdym przywróceniem obecny stan jest najpierw zapisywany; nieistniejące miejsca są pomijane i liczone.
 - **Wiele opcji, zalecane wartości:** które gry, miejsca save/config, inne systemy, prefiksy Proton, rejestr, własny folder chmury Steam, hamulce bezpieczeństwa, dodatkowe foldery gier, własny adres manifestu, wczytanie pliku offline. Widok podstawowy plus „Zaawansowane”.
 
+## [3.7.9] – 2026-12-21
+
+### Dodano – szyfrowanie AES-256 w każdym systemie + paczka przeprowadzki
+- **Wszystkie sekrety jako AES-256-GCM w Windows, macOS i Linux:** klucz Steam Web API, parowanie telefonu, klucz AI, klucz IsThereAnyDeal i zapamiętane logowanie do Steam są zapisywane jako wartości `sia1:` (AES-256-GCM z jednym losowym kluczem głównym). Do sejfu systemu trafia tylko klucz główny: Windows DPAPI, pęk kluczy macOS, Secret Service w Linuksie (pęk kluczy GNOME/KWallet); bez sejfu plik klucza czytelny tylko dla twojego użytkownika (ustawienia to mówią). Na co dzień nikt nie wpisuje hasła. Stare wartości `dpapi1:` są po cichu przestawiane.
+- **Logowanie do Steam trafia do config.json (zaszyfrowane):** ciasteczka trzymane dotąd w Menedżerze poświadczeń Windows przechodzą jednorazowo do `config.json` jako wartości `sia1:`, a stary wpis jest usuwany – tak samo w każdym systemie.
+- **Paczka przeprowadzki:** *Ustawienia → Szyfrowanie i przeprowadzka* tworzy plik `.siapack` ze wszystkimi sekretami (i certyfikatem pilota w telefonie), chroniony wybranym przez ciebie hasłem (Argon2id 64 MiB + AES-256-GCM, tylko sprawdzone biblioteki). Zaimportuj go na nowym PC lub koncie Windows; paczka z jednego programu otwiera się w drugim.
+
 ## [3.7.8] – 2026-12-21
 
 ### Dodano – Wypróbowanie nowej wersji przed wydaniem

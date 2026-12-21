@@ -9,6 +9,11 @@ Ambos programas comparten un mismo número de versión y se publican juntos. Una
 Sin cambios propios – ver el [registro común](CHANGELOG.md).
 - **Pruebas:** +12 (`tests/test_ludusavi.py`)
 
+## [3.7.9] – 2026-12-21
+
+Sin cambios propios – ver el [registro común](CHANGELOG.md).
+- **Pruebas:** +17 (`tests/test_key_vault_v379.py`, `tests/test_transfer_pack.py`, `tests/test_pairing_v365.py`, `tests/test_credstore.py`, `tests/test_000_key_isolation.py`)
+
 ## [3.7.8] – 2026-12-21
 
 Sin cambios propios – ver el [registro común](CHANGELOG.md).

@@ -45,13 +45,13 @@ Alle JSON-bestanden worden leesbaar opgeslagen, één item per regel, gesorteerd
 ## Geheimen
 
 - **Steam-wachtwoord:** nooit nodig, nooit opgeslagen.
-- **Winkelcookies:** op Windows in Referentiebeheer; elders alleen in `config.json` als *Onthoud mij* aanstaat.
-- **API-key:** in `config.json`. Het logboek verbergt keys, cookies en codes automatisch.
-- Deel `config.json` of screenshots van de instellingen niet.
+- **Alle andere geheimen** (API-sleutel, telefoonkoppeling, AI-sleutel, IsThereAnyDeal-sleutel, onthouden Steam-aanmelding): in `config.json`, versleuteld met AES-256-GCM (`sia1:…`). De hoofdsleutel staat in de kluis van het systeem (Windows DPAPI, macOS-sleutelhanger, Linux Secret Service) of, zonder kluis, in een sleutelbestand dat alleen jij kunt lezen (`master_key.json`). Het logboek verbergt sleutels, cookies en codes automatisch.
+- **Nieuwe pc of account (3.7.9):** *Instellingen → Versleuteling & verhuizing → Verhuispakket maken*, kies een wachtwoord, kopieer de gegevensmap en het pakket en kies daarna op de nieuwe pc *Verhuispakket importeren*.
+- Deel `config.json` of schermafbeeldingen van de instellingen niet.
 
 ## Alles verwijderen
 
-Verwijder het programma en daarna `Documenten/Steam Idle Automation`. Verwijder op Windows het item `SteamIdleAutomation/FreePackagesCookies` in Referentiebeheer.
+Verwijder het programma en daarna `Documenten/Steam Idle Automation` en de map van de hoofdsleutel: Windows `%LOCALAPPDATA%\SteamIdleAutomation`, macOS `~/Library/Application Support/SteamIdleAutomation` (plus het sleutelhanger-item `SteamIdleAutomation`), Linux `~/.config/SteamIdleAutomation`.
 
 ## In steam_cache.db kijken (3.7.4)
 

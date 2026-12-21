@@ -45,13 +45,13 @@ All JSON files are saved readable, one entry per line, with their entries sorted
 ## Secrets
 
 - **Steam password:** never needed, never stored.
-- **Store cookies:** on Windows in the Credential Manager; elsewhere in `config.json` only if *Remember me* is on.
-- **API key:** in `config.json`. The log hides keys, cookies and codes automatically.
+- **All other secrets** (API key, phone pairing, AI key, IsThereAnyDeal key, remembered Steam login): in `config.json`, encrypted with AES-256-GCM (`sia1:…`). The master key lives in the system vault (Windows DPAPI, macOS keychain, Linux Secret Service) or, without one, in a key file only you can read (`master_key.json`). The log hides keys, cookies and codes automatically.
+- **New PC or account (3.7.9):** *Settings → Encryption & transfer → Create transfer package*, choose a password, copy the data folder and the package, then *Import transfer package* on the new PC.
 - Don't share `config.json` or screenshots of the settings.
 
 ## Delete everything
 
-Uninstall the program, then delete `Documents/Steam Idle Automation`. On Windows remove the entry `SteamIdleAutomation/FreePackagesCookies` in the Credential Manager.
+Uninstall the program, then delete `Documents/Steam Idle Automation` and the master key folder: Windows `%LOCALAPPDATA%\SteamIdleAutomation`, macOS `~/Library/Application Support/SteamIdleAutomation` (plus the keychain entry `SteamIdleAutomation`), Linux `~/.config/SteamIdleAutomation`.
 
 ## Looking inside steam_cache.db (3.7.4)
 
