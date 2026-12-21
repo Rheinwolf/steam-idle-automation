@@ -85,6 +85,17 @@ def parse_args(argv: Optional[list[str]] = None) -> argparse.Namespace:
                         help="print every achievement as 'ACH_ITEM <json>' and exit")
     parser.add_argument("--unlock", default="", help="comma-separated achievement API names to unlock")
     parser.add_argument("--lock", default="", help="comma-separated achievement API names to lock again")
+    parser.add_argument("--allow-protected", action="store_true",
+                        help="achievement view: also try protected achievements (Steam usually ignores it)")
+    parser.add_argument("--list-stats", action="store_true",
+                        help="stats editor: print every numeric stat of the game (STAT_ITEM lines)")
+    parser.add_argument("--set-stat", action="append", default=[], metavar="NAME=i:123|NAME=f:1.5",
+                        help="stats editor: set one stat (repeatable)")
+    parser.add_argument("--reset-stats", action="store_true", help="stats editor: reset every stat of the game")
+    parser.add_argument("--reset-achievements-too", action="store_true",
+                        help="with --reset-stats: lock every achievement again as well")
+    parser.add_argument("--save-wait", type=float, default=0.0,
+                        help="seconds to stay connected after a change so Steam uploads it")
     parser.add_argument("--dll", help="path to steam_api64.dll")
     parser.add_argument("--steam-path", default="",
                         help="Steam folder (for the protected-achievement list; found automatically if empty)")
@@ -111,12 +122,31 @@ def parse_args(argv: Optional[list[str]] = None) -> argparse.Namespace:
         args.seconds = ACHIEVEMENT_FLUSH_SECONDS
     args.unlock_names = split_names(args.unlock)
     args.lock_names = split_names(args.lock)
-    args.manage = bool(args.list_achievements or args.unlock_names or args.lock_names)
+    args.stat_changes = []
+    for item in args.set_stat:
+        parsed = _parse_set_stat(item)
+        if parsed is None:
+            parser.error(f"--set-stat expects NAME=i:123 or NAME=f:1.5, got {item!r}")
+        args.stat_changes.append(parsed)
+    args.stats = bool(args.list_stats or args.stat_changes or args.reset_stats)
+    if args.save_wait < 0:
+        parser.error("--save-wait must be zero or positive")
+    args.manage = bool(args.list_achievements or args.unlock_names or args.lock_names or args.stats)
     if args.manage:
         args.achievements = False
         args.achievements_only = False
         args.seconds = ACHIEVEMENT_FLUSH_SECONDS if (args.unlock_names or args.lock_names) else 0.0
+        if args.stat_changes or args.reset_stats:
+            args.seconds = max(args.seconds, args.save_wait or ACHIEVEMENT_FLUSH_SECONDS)
     return args
+
+
+def _parse_set_stat(text: str):
+    if __package__ in (None, ""):
+        from steam_idle.stats_editor import parse_set_stat
+    else:
+        from .stats_editor import parse_set_stat
+    return parse_set_stat(text)
 
 
 def split_names(text: str) -> list[str]:
@@ -396,8 +426,16 @@ def _manage_achievements(steam: Steamworks, args: argparse.Namespace, should_sto
             for item in items:
                 say(appid, "ACH_ITEM " + json.dumps(item, ensure_ascii=False))
             say(appid, f"ACH_LIST_DONE {len(items)}")
+        changed_stats = _manage_stats(steam, args) if getattr(args, "stats", False) else False
+        if changed_stats and not (args.unlock_names or args.lock_names):
+            status(appid, "saving")
+            end = time.monotonic() + args.seconds  # let Steam send the change to its servers
+            while time.monotonic() < end and not should_stop():
+                steam.run_callbacks()
+                time.sleep(0.25)
         if args.unlock_names or args.lock_names:
-            results = steam.set_achievements(args.unlock_names, args.lock_names, skip=protected)
+            skip = set() if getattr(args, "allow_protected", False) else protected
+            results = steam.set_achievements(args.unlock_names, args.lock_names, skip=skip)
             for name, result in results:
                 say(appid, f"ACH_SET {result} {name}")
             changed = sum(1 for _, r in results if r in ("unlocked", "locked"))
@@ -414,6 +452,48 @@ def _manage_achievements(steam: Steamworks, args: argparse.Namespace, should_sto
     steam.shutdown()
     status(appid, "finished")
     return EXIT_OK
+
+
+def _stat_schema(appid: int, steam_path: str = "") -> list:
+    try:
+        if __package__ in (None, ""):
+            from steam_idle.library import find_steam_folder
+            from steam_idle.stats_editor import read_stat_schema
+        else:
+            from .library import find_steam_folder
+            from .stats_editor import read_stat_schema
+        return read_stat_schema(find_steam_folder(steam_path or ""), appid)
+    except Exception:  # never let a cache problem stop the worker
+        return []
+
+
+def _manage_stats(steam: Steamworks, args: argparse.Namespace) -> bool:
+    """Stats editor: list / set / reset. Returns True when something was changed."""
+    appid = args.appid
+    changed = False
+    if args.reset_stats:
+        ok = steam.reset_all_stats(achievements_too=args.reset_achievements_too)
+        say(appid, f"STAT_RESET {'ok' if ok else 'failed'}")
+        changed = changed or ok
+    if args.stat_changes:
+        results = steam.set_stats(args.stat_changes)
+        for name, result in results:
+            say(appid, f"STAT_SET {result} {name}")
+        count = sum(1 for _, r in results if r == "set")
+        say(appid, f"STAT_SET_DONE {count}/{len(results)}")
+        changed = changed or count > 0
+    if args.list_stats:
+        defs = _stat_schema(appid, getattr(args, "steam_path", ""))
+        values = dict(steam.list_stats([(d.name, d.kind) for d in defs])) if defs else {}
+        for d in defs:
+            value = values.get(d.name)
+            say(appid, "STAT_ITEM " + json.dumps({
+                "name": d.name, "display": d.display, "kind": d.kind, "value": value, "ok": value is not None,
+                "default": d.default, "min": d.min, "max": d.max, "max_change": d.max_change,
+                "increment_only": d.increment_only, "protected": d.protected,
+            }, ensure_ascii=False))
+        say(appid, f"STAT_LIST_DONE {len(defs)}")
+    return changed
 
 
 def main(argv: Optional[list[str]] = None) -> int:

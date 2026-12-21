@@ -11,7 +11,7 @@ from unittest import mock
 
 from steam_idle.app import SETTINGS_COLUMNS, settings_columns_for
 
-ALL_GROUPS = {"group_account", "group_run", "group_library", "group_extras",
+ALL_GROUPS = {"group_account", "group_run", "group_library", "group_extras", "editor_group",
               "cache_group", "remote_group", "ai_group", "free_group_session", "free_group_pipeline"}
 
 
