@@ -47,6 +47,10 @@ Oba programy używają SQLite przypiętego w `third_party/sqlite` (`VERSION.json
 
 Wyszukiwanie w Sklepie działa raz na rodzaj treści (`stream_all_kinds` / `FreeScanOptions.onlyKind`), najpierw wyświetlane rodzaje; filtr działa przy wyświetlaniu (`cached_kinds_view` / `filterAndSort`). `cache_store` wykonuje pasywny `wal_checkpoint` po każdym zapisie i `TRUNCATE` przy zamknięciu; `info()` liczy część `items` jako wpisy, a każdy wiersz jako rozmiar.
 
+## Instalator podglądowy na pull request (3.7.8)
+
+`.github/workflows/preview-setup.yml` buduje równolegle instalatory x64 Pythona i Fluttera, potem wspólny `…-Windows-Setup.exe` przez `installer_combo.iss` (bez programów ARM64; skrypt dodaje je tylko, gdy istnieją), uruchamia autotest okna instalatora i wysyła go jako artefakt `preview-windows-setup` (przechowywany 7 dni). Nowszy push do tego samego pull requesta anuluje starszą kompilację.
+
 ## Aktualizowanie tego wiki
 
 Wiki jest w **`docs/wiki/`** w repozytorium. Workflow `wiki.yml` kopiuje je do wiki GitHub przy każdym pushu do `main`, który zmienia `docs/wiki/`. **Nie edytuj stron na stronie wiki** – zostaną nadpisane.

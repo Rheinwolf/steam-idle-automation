@@ -47,6 +47,10 @@ cd flutter_preview && flutter test
 
 ストア検索はコンテンツの種類ごとに 1 回実行され（`stream_all_kinds` / `FreeScanOptions.onlyKind`）、表示中の種類が先です。フィルターは表示時に適用されます（`cached_kinds_view` / `filterAndSort`）。`cache_store` は保存のたびにパッシブな `wal_checkpoint`、終了時に `TRUNCATE` を実行し、`info()` は `items` 部分を件数、全行をサイズとして数えます。
 
+## プルリクエストごとのプレビュー用セットアップ (3.7.8)
+
+`.github/workflows/preview-setup.yml` は Python と Flutter の x64 セットアップを並行してビルドし、続いて `installer_combo.iss` で統合 `…-Windows-Setup.exe` を作ります（ARM64 プログラムは含みません。スクリプトは存在するときだけ追加します）。セットアップ画面のセルフテストを実行し、成果物 `preview-windows-setup`（7 日間保存）としてアップロードします。同じプルリクエストへの新しいプッシュは古いビルドを取り消します。
+
 ## この Wiki を最新に保つ
 
 Wiki はリポジトリの **`docs/wiki/`** にあります。ワークフロー `wiki.yml` は、`docs/wiki/` に触れる `main` への push ごとにそれを GitHub Wiki にコピーします。**Wiki のウェブサイトでページを編集しないでください**――上書きされます。

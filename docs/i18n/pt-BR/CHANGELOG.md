@@ -9,6 +9,11 @@ O Steam Idle Automation é formado por dois programas independentes, cada um com
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.7.8] – 2026-12-21
+
+### Adicionado – Testar uma versão nova antes do lançamento
+- **Instalador de prévia para cada pull request:** um novo workflow gera o instalador do Windows com os dois programas (x64) assim que um pull request é aberto ou atualizado, junto com os testes. Cerca de 15 minutos depois ele pode ser instalado e testado, em vez de só depois dos testes, do merge e de todo o lançamento. O instalador do lançamento continua com as duas arquiteturas (x64 e ARM64).
+
 ## [3.7.7] – 2026-12-21
 
 ### Corrigido – O gerenciamento de caches mostra números corretos ao vivo
