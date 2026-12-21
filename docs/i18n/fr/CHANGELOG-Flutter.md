@@ -8,6 +8,11 @@ Les deux programmes partagent un même numéro de version et sont publiés ensem
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).
 
+## [3.8.4] – 2026-12-21
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+- **Tests :** +18 (`flutter_preview/test/save_editor_test.dart`)
+
 ## [3.8.2] – 2026-12-21
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).

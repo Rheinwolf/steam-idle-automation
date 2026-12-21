@@ -8,6 +8,11 @@ Entrambi i programmi condividono lo stesso numero di versione e vengono pubblica
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
 
+## [3.8.4] – 2026-12-21
+
+Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).
+- **Test:** +18 (`flutter_preview/test/save_editor_test.dart`)
+
 ## [3.8.2] – 2026-12-21
 
 Nessuna modifica propria – vedi il [registro comune](CHANGELOG.md).

@@ -8,6 +8,11 @@ Both programs share one version number and come in the same release. A version t
 
 No individual changes – see the [shared change log](CHANGELOG.md).
 
+## [3.8.4] – 2026-12-21
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+- **Tests:** +22 (`tests/test_save_editor.py`)
+
 ## [3.8.3] – 2026-12-21
 
 ### Added – The program speaks 17 languages

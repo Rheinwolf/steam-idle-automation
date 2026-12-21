@@ -16,6 +16,13 @@ Steam Idle Automation se compose de deux programmes indépendants, chacun avec s
 - **Nouvelle icône dans tous les styles :** claire, sombre, teintée et les icônes en verre d'iOS 26 (transparente et teintée), au format Icon Composer d'Apple.
 - Les programmes PC ne changent pas. La version Flutter classique pour iPhone reste dans le ZIP All-Files (`-iOS-Flutter-classic.ipa`), Android garde l'app Flutter.
 
+## [3.8.4] – 2026-12-21
+
+### Ajouté – Éditeur de sauvegardes
+- **Modifier des valeurs dans les sauvegardes :** dans la fenêtre des sauvegardes, choisir un jeu → *✏ Modifier la sauvegarde…*. L'éditeur liste les fichiers de sauvegarde (Steam Cloud et emplacements Ludusavi, clés du registre sous Windows) et ouvre JSON, INI/CFG, XML, plist (XML et binaire), SQLite, les PlayerPrefs Unity du registre et les sauvegardes compressées gzip/zlib dans leur propre format ; le reste s'ouvre en vue hexadécimale avec recherche de nombres (8–64 bits, float, double) et de texte. Seules les valeurs modifiées sont touchées – le reste du fichier reste identique octet par octet.
+- **Sûr par défaut :** chaque fichier est copié avant l'écriture (*Annuler* restaure la dernière copie), l'éditeur s'arrête si le jeu a modifié le fichier entre-temps, l'écriture est atomique et les changements sont listés avant l'enregistrement. Rechercher et remplacer agissent sur les noms et les valeurs (casse, expressions régulières, valeur entière).
+- **22 options, valeurs recommandées :** sauvegardes par jeu, sauvegarde ZIP complète, contrôle des types, limites de taille, largeur hex, ordre des octets, indentation JSON, encodage, registre, règles de format propres (`sav=json; dat=hex`) – vue de base plus « Avancé », tout dans `config.json`.
+
 ## [3.8.2] – 2026-12-21
 
 ### Ajouté – Sauvegardes hors de Steam Cloud (base Ludusavi)

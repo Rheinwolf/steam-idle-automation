@@ -16,6 +16,8 @@ Lista cada juego con partidas en Steam Cloud en este PC. Haz copia de juegos ele
 
 **Partidas fuera de Steam Cloud (3.8.2):** con la base Ludusavi (manifiesto abierto, descargado bajo demanda, en caché, actualizado cada semana por ETag) la ventana también encuentra partidas en AppData, Documentos, la carpeta del juego y el registro. Cada lugar se guarda de forma portable (`<winAppData>/…`). Opciones: juegos, lugares, otros sistemas, Proton, registro, frenos de seguridad – vista básica más «Avanzado». Licencia: Ludusavi Manifest MIT, datos PCGamingWiki CC BY-NC-SA 3.0.
 
+**Editor de partidas (3.8.4):** *✏ Editar partida…* abre los archivos de guardado del juego elegido y cambia valores sueltos: JSON, INI/CFG, XML, plist, SQLite, PlayerPrefs de Unity en el registro y partidas gzip/zlib en su formato, lo demás en hexadecimal (búsqueda de números y texto, cambiar bytes). Solo se escriben los valores cambiados, el resto queda byte a byte. Antes de cada guardado el archivo se copia a `savegames/editor/<AppID>/` (*Deshacer* lo recupera); si el juego cambió el archivo mientras tanto, no se escribe nada. Cierra el juego antes. 22 opciones (`save_editor_*`).
+
 ## 💽 Espacio en disco e instalaciones (3.2.0)
 Cada carpeta de biblioteca de Steam con espacio libre, cada juego instalado por tamaño y última partida, *Abrir carpeta*, *Desinstalar en Steam*. Los **restos** (caché de sombreadores, archivos del workshop, descargas abandonadas de juegos que ya no están) van solo a la **papelera** – nunca se borran definitivamente, nunca una carpeta de juego.
 

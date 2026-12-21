@@ -16,6 +16,13 @@ Steam Idle Automation besteht aus zwei eigenständigen Programmen. Jedes hat sei
 - **Neues App-Symbol in jeder Darstellung:** hell, dunkel, getönt und die Glas-Symbole von iOS 26 (klar und getönt), im Icon-Composer-Format von Apple.
 - Die PC-Programme sind unverändert. Der klassische Flutter-Build fürs iPhone bleibt im All-Files-ZIP (`-iOS-Flutter-classic.ipa`), Android behält die Flutter-App.
 
+## [3.8.4] – 2026-12-21
+
+### Neu – Savegame-Editor
+- **Werte in Spielständen ändern:** im Savegame-Fenster ein Spiel wählen → *✏ Spielstand bearbeiten…*. Der Editor listet die Spielstand-Dateien (Steam Cloud und Ludusavi-Orte, unter Windows auch Registry-Schlüssel) und öffnet JSON, INI/CFG, XML, plist (XML und binär), SQLite, Unity-PlayerPrefs in der Registry sowie gzip/zlib-gepackte Spielstände in ihrem eigenen Format; alles andere öffnet eine Hex-Ansicht mit Suche nach Zahlen (8–64 Bit, float, double) und Text. Nur die geänderten Werte werden angefasst – der Rest der Datei bleibt Byte für Byte, wie er war.
+- **Sicher von Haus aus:** jede Datei wird vor dem Schreiben kopiert (*Rückgängig* holt die letzte Kopie zurück), der Editor bricht ab, wenn das Spiel die Datei inzwischen geändert hat, geschrieben wird atomar, und vor dem Speichern werden die Änderungen aufgelistet. Suchen und Ersetzen wirken auf Namen und Werte (Groß/klein, reguläre Ausdrücke, ganzer Wert).
+- **22 Optionen, empfohlene Standardwerte:** Sicherungen pro Spiel, komplette ZIP-Sicherung, Typprüfung, Größengrenzen, Hex-Breite, Byte-Reihenfolge, JSON-Einrückung, Text-Kodierung, Registry, eigene Formatregeln (`sav=json; dat=hex`) – Grundansicht plus „Erweitert“, alles in `config.json`.
+
 ## [3.8.2] – 2026-12-21
 
 ### Neu – Spielstände außerhalb der Steam Cloud (Ludusavi-Datenbank)

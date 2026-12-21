@@ -8,6 +8,11 @@
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
 
+## [3.8.4] – 2026-12-21
+
+没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。
+- **Tests:** +18 (`flutter_preview/test/save_editor_test.dart`)
+
 ## [3.8.2] – 2026-12-21
 
 没有单独的更改 – 请看[共同更新日志](CHANGELOG.md)。

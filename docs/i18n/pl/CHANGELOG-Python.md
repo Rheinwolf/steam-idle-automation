@@ -8,6 +8,11 @@ Oba programy mają wspólny numer wersji i ukazują się w tym samym wydaniu. We
 
 Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
 
+## [3.8.4] – 2026-12-21
+
+Brak własnych zmian – zobacz [wspólny dziennik zmian](CHANGELOG.md).
+- **Testy:** +22 (`tests/test_save_editor.py`)
+
 ## [3.8.3] – 2026-12-21
 
 ### Dodano – Program mówi w 17 językach

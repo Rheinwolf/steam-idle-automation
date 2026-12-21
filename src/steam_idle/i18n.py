@@ -3230,6 +3230,12 @@ for _code, _mod in (
 ):
     TEXTS[_code] = _mod.TEXTS
 
+# v3.8.4: savegame editor texts live in their own file (all 17 languages)
+from .i18n_save_editor import TEXTS as _SAVE_EDITOR_TEXTS  # noqa: E402
+
+for _lang, _texts in _SAVE_EDITOR_TEXTS.items():
+    TEXTS.setdefault(_lang, {}).update(_texts)
+
 # Shown in Settings in this order, each in its own language.
 LANGUAGE_NAMES = {
     "en": "English",

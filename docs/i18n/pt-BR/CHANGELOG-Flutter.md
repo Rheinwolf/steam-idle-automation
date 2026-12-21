@@ -8,6 +8,11 @@ Os dois programas compartilham um mesmo número de versão e saem no mesmo relea
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
 
+## [3.8.4] – 2026-12-21
+
+Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).
+- **Testes:** +18 (`flutter_preview/test/save_editor_test.dart`)
+
 ## [3.8.2] – 2026-12-21
 
 Sem mudanças próprias – veja o [registro comum](CHANGELOG.md).

@@ -16,6 +16,13 @@ Steam Idle Automation bestaat uit twee zelfstandige programma's, elk met een eig
 - **Nieuw app-icoon in elke stijl:** licht, donker, getint en de glazen iconen van iOS 26 (helder en getint), in Apples Icon Composer-formaat.
 - De pc-programma's zijn ongewijzigd. De klassieke Flutter-build voor de iPhone blijft in de All-Files-ZIP (`-iOS-Flutter-classic.ipa`); Android houdt de Flutter-app.
 
+## [3.8.4] – 2026-12-21
+
+### Toegevoegd – Savegame-editor
+- **Waarden in savegames wijzigen:** kies in het savegame-venster een spel → *✏ Savegame bewerken…*. De editor toont de savebestanden (Steam Cloud en Ludusavi-plekken, registersleutels op Windows) en opent JSON, INI/CFG, XML, plist (XML en binair), SQLite, Unity-PlayerPrefs in het register en met gzip/zlib ingepakte saves in hun eigen formaat; al het andere opent in een hex-weergave met zoeken naar getallen (8–64 bit, float, double) en tekst. Alleen de gewijzigde waarden worden aangeraakt – de rest van het bestand blijft byte voor byte zoals het was.
+- **Standaard veilig:** elk bestand wordt gekopieerd voordat het wordt geschreven (*Ongedaan maken* zet de laatste kopie terug), de editor stopt als het spel het bestand intussen heeft gewijzigd, schrijven gebeurt atomair en de wijzigingen worden vóór het opslaan getoond. Zoeken en vervangen werken op namen en waarden (hoofdletters, reguliere expressies, hele waarde).
+- **22 opties, aanbevolen standaardwaarden:** back-ups per spel, volledige ZIP-back-up, typecontrole, groottegrenzen, hex-breedte, bytevolgorde, JSON-inspringing, tekstcodering, register, eigen formaatregels (`sav=json; dat=hex`) – basisweergave plus "Geavanceerd", alles in `config.json`.
+
 ## [3.8.2] – 2026-12-21
 
 ### Toegevoegd – Savegames buiten Steam Cloud (Ludusavi-database)

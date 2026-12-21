@@ -16,6 +16,13 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - **Her görünümde yeni uygulama simgesi:** açık, koyu, renklendirilmiş ve iOS 26 cam simgeleri (şeffaf ve renklendirilmiş), Apple'ın Icon Composer biçiminde.
 - PC programları değişmedi. Klasik Flutter iPhone sürümü All-Files ZIP'inde kalır (`-iOS-Flutter-classic.ipa`); Android, Flutter uygulamasını kullanmaya devam eder.
 
+## [3.8.4] – 2026-12-21
+
+### Eklendi – Kayıt dosyası düzenleyici
+- **Kayıtların içindeki değerleri değiştirme:** kayıt penceresinde bir oyun seçin → *✏ Kaydı düzenle…*. Düzenleyici oyunun kayıt dosyalarını (Steam Cloud ve Ludusavi konumları, Windows'ta kayıt defteri anahtarları) listeler ve JSON, INI/CFG, XML, plist (XML ve ikili), SQLite, kayıt defterindeki Unity PlayerPrefs ile gzip/zlib ile paketlenmiş kayıtları kendi biçimlerinde açar; geri kalan her şey sayı (8–64 bit, float, double) ve metin aramalı bir hex görünümünde açılır. Yalnızca değiştirilen değerlere dokunulur – dosyanın geri kalanı bayt bayt aynı kalır.
+- **Varsayılan olarak güvenli:** her dosya yazılmadan önce kopyalanır (*Geri al* son kopyayı geri getirir), oyun dosyayı bu arada değiştirdiyse düzenleyici durur, yazma atomiktir ve kaydetmeden önce değişiklikler listelenir. Bul ve değiştir adlar ve değerler üzerinde çalışır (büyük/küçük harf, düzenli ifadeler, tam değer).
+- **22 seçenek, önerilen varsayılanlar:** oyun başına yedek, tam ZIP yedeği, tür denetimi, boyut sınırları, hex genişliği, bayt sırası, JSON girintisi, metin kodlaması, kayıt defteri, kendi biçim kuralları (`sav=json; dat=hex`) – temel görünüm artı "Gelişmiş", hepsi `config.json` içinde.
+
 ## [3.8.2] – 2026-12-21
 
 ### Eklendi – Steam Cloud dışındaki kayıtlar (Ludusavi veritabanı)
