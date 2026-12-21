@@ -465,6 +465,19 @@ class Settings:
     achievements_delay_seconds: float = 0.0  # 0 = instant; >0 = wait N seconds between achievements
     achievements_delay_max_seconds: float = 0.0  # > delay = random pause between the two (natural unlocking)
     achievements_natural: bool = False       # most common achievements first (worldwide unlock rate)
+    # v4.0.9 (slot_share.py): Playtime uses every place and lends some to Achievements
+    slot_share: bool = False
+    slot_share_total: int = 32
+    slot_share_pick: str = "most_left"
+    slot_share_same_game: bool = True
+    slot_share_resume: str = "first"
+    slot_share_batch: int = 1
+    slot_share_wait_minutes: float = 60.0
+    slot_share_keep_minutes: float = 5.0
+    slot_share_min_run_minutes: float = 0.0
+    slot_share_return_seconds: float = 30.0
+    slot_share_slow_minutes: float = 30.0
+    slot_share_slow_max: int = 0
     # v3.9.7 playthrough pace (unlock_pacing.DEFAULTS): order and pauses like a real playthrough
     ach_pace_mode: str = "manual"            # manual (the options above) | global | friend
     ach_pace_basis: str = "game"             # game | achievement
@@ -998,6 +1011,9 @@ def load_settings(path: Optional[Path] = None) -> Settings:
     settings.achievements_natural = bool(settings.achievements_natural)
     from . import unlock_pacing
     for key, value in unlock_pacing.options_from(settings).items():
+        setattr(settings, key, value)
+    from . import slot_share
+    for key, value in slot_share.options_from(settings).items():
         setattr(settings, key, value)
     settings.ach_count_library = bool(settings.ach_count_library)
     settings.ach_count_steam = bool(settings.ach_count_steam)
