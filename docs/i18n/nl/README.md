@@ -251,6 +251,7 @@ Het programma spreekt **MCP** (Model Context Protocol), de open standaard die Cl
 | 3.8.8 | Fix: Free Packages toont geen niet-uitgebrachte ("Binnenkort") games meer | ✅ |
 | 3.8.9 | Cache & Steam-catalogus op één plek, profielcontrole begint niet meer opnieuw bij de bibliotheek | ✅ |
 | 3.9.0 | Eigen tabblad Savegames: hele bibliotheek doorzoeken, savegames met één klik bewerken, back-uppen of openen; rechtsklik → Savegame bewerken | ✅ |
+| 3.9.1 | Fix: muiswiel scrolde ook het venster achter een dialoog | ✅ |
 
 ## Community
 

@@ -5,6 +5,11 @@
 Les deux programmes partagent un même numéro de version et sont publiés ensemble. Une version absente ici ne contient aucune modification de ce programme.
 
 
+## [3.9.1] – 2026-12-21
+
+### Corrigé – La molette faisait défiler deux fenêtres à la fois
+- **Seule la fenêtre sous la souris défile :** avec l'onglet *Paramètres* ouvert, la molette dans une deuxième fenêtre (sauvegardes, succès, listes, toute boîte de dialogue) faisait aussi défiler la page des paramètres derrière. La page écoutait chaque mouvement de molette du programme entier. Elle ne défile désormais que si la souris est au-dessus d'elle ; une zone de texte ou une liste de la page qui peut encore défiler garde la molette, et une liste déroulante ou un champ numérique ne déplace plus la page quand sa valeur change.
+- **Tests:** +11 (`tests/test_wheel_scope.py`)
 ## [3.9.0] – 2026-12-21
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).

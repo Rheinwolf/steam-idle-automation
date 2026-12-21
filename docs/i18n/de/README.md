@@ -256,6 +256,7 @@ Das Programm spricht **MCP** (Model Context Protocol), den offenen Standard, den
 | 3.8.8 | Fix: Free Packages zeigt keine unveröffentlichten („Demnächst“) Spiele mehr | ✅ |
 | 3.8.9 | Cache & Steam-Katalog an einem Platz, Profil-Prüfung fängt nicht mehr bei der Bibliothek neu an | ✅ |
 | 3.9.0 | Eigener Reiter Spielstände: ganze Bibliothek durchsuchen, Spielstände mit einem Klick bearbeiten, sichern oder öffnen; Rechtsklick → Spielstand bearbeiten | ✅ |
+| 3.9.1 | Fix: Mausrad scrollte das Fenster hinter einem Dialog mit | ✅ |
 
 ## Community
 
