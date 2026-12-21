@@ -4,6 +4,11 @@
 
 2つのプログラムは同じバージョン番号を共有し、同じリリースで配布されます。ここに載っていないバージョンでは、このプログラムに変更はありません。
 
+## [3.9.6] – 2026-12-21
+
+個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。
+- **テスト:** +23 (`flutter_preview/test/collection_rules_test.dart`, `flutter_preview/test/collections_dialog_test.dart`)
+
 ## [3.9.3] – 2026-12-21
 
 個別の変更はありません – [共通の変更履歴](CHANGELOG.md)を参照してください。
