@@ -131,6 +131,8 @@ def format_status(answer: dict) -> str:
             notes.append("about to start: " + ", ".join(srv["starting"]))
         if srv["own_play"]:
             notes.append("paused while you play yourself")
+        if srv.get("other_device"):
+            notes.append("paused while you play on another device: " + ", ".join(srv["other_device"]))
         if srv["schedule_paused"]:
             notes.append("paused by the schedule: " + ", ".join(srv["schedule_paused"]))
         lines += [f"  Note          {n}" for n in notes]
@@ -435,12 +437,22 @@ def _serve_overrides(args) -> dict:
 
 def self_command() -> list[str]:
     if getattr(sys, "frozen", False):
-        return [sys.executable, "--cli"]
+        return [os.environ.get("APPIMAGE") or sys.executable, "--cli"]
     return [sys.executable, "-m", "steam_idle.cli"]
+
+
+def command_text(*args: str) -> str:
+    """The command a person types, with the path of this installation."""
+    if not getattr(sys, "frozen", False):
+        return " ".join(["python -m steam_idle.cli", *args])
+    exe = os.environ.get("APPIMAGE") or sys.executable
+    short = os.path.join(os.path.dirname(exe), "steam-idle.cmd")
+    return " ".join([f'"{short}"' if os.path.isfile(short) else f'"{exe}" --cli', *args])
 
 
 def _serve_background(argv: list[str]) -> int:
     env = dict(os.environ)
+    env["PYINSTALLER_RESET_ENVIRONMENT"] = "1"  # a portable .exe unpacks itself again instead of sharing our folder
     if not getattr(sys, "frozen", False):
         from pathlib import Path
         env["PYTHONPATH"] = str(Path(__file__).resolve().parent.parent) + os.pathsep + env.get("PYTHONPATH", "")

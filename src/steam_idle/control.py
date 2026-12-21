@@ -30,7 +30,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any, Callable, Optional
 
-from . import __version__, config as cfg
+from . import __version__, config as cfg, key_vault
 
 KIND_WINDOW = "window"
 KIND_SERVER = "server"
@@ -46,7 +46,7 @@ def _inside(path: str, base: str) -> Optional[str]:
 
 def control_file(data_dir: Optional[Path] = None, folder: Optional[Path] = None) -> Path:
     """One file per data folder, so two installations with separate data do not mix."""
-    base = Path(folder) if folder is not None else cfg.location_pointer_file().parent
+    base = Path(folder) if folder is not None else Path(key_vault.key_dir())  # local, private, never synced
     tag = hashlib.sha256(os.path.normcase(os.path.realpath(str(data_dir or cfg.DATA_DIR))).encode("utf-8", "replace"))
     name = f"control_{tag.hexdigest()[:12]}.json"
     safe = _inside(os.path.join(str(base), name), str(base))

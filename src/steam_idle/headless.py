@@ -24,15 +24,15 @@ import time
 from pathlib import Path
 from typing import Any, Callable, Optional
 
-from . import (__version__, ai_server, autostart, cache_manager, cache_store, config as cfg, control, play_detect,
-               price_target, refund_guard, remote_server, remote_tls, schedule, steam_state)
+from . import (__version__, ai_server, autostart, cache_manager, cache_store, card_farming, config as cfg, control,
+               other_device, play_detect, price_target, refund_guard, remote_server, remote_tls, schedule, steam_state)
 from .cleanup import cleanup_steam_leftovers
 from .debug_log import LVL_INFO, LVL_WARN, get_logger
 from .eta import (CONF_EXACT, estimate_achievements_eta, estimate_playtime_eta, format_eta_duration,
                   format_eta_finish, load_eta_stats, save_eta_stats)
 from .i18n import Translator
-from .library import (Game, LibraryError, apply_achievement_progress, fetch_achievement_progress, fetch_library,
-                      find_steam_folder)
+from .library import (Game, LibraryError, apply_achievement_progress, detect_local_steam_id,
+                      fetch_achievement_progress, fetch_library, find_steam_folder)
 from .progress import (ACH_TAB_OPEN, achievement_tab_of, build_achievement_view, build_view, ROW_CHECKED, ROW_DONE,
                        ROW_OPEN, ROW_RUNNING, ROW_WAITING)
 from .scheduler import (MODE_ACHIEVEMENTS, MODE_IDLE, SKIP_DONE, SKIP_NO_STATS, Scheduler, SteamSlotPool,
@@ -104,6 +104,12 @@ class Engine:
         self._started = time.monotonic()
         self._detector = play_detect.PlayDetector()
         self._next_play_check = 0.0
+        self._other_watch = other_device.Watcher()
+        self._other_prober = other_device.Prober(
+            community=lambda sid, secure: card_farming.CommunitySession(sid, secure).open)
+        self._other_next_check = 0.0
+        self._other_busy = False
+        self._other_blind = ""
         self._watcher = schedule.ScheduleWatcher()
         self._schedule_first = True
         self._schedule_paused: set[str] = set()
@@ -230,6 +236,7 @@ class Engine:
         self._check_errors(now)
         self._check_schedule(now)
         self._check_own_play(now)
+        self._check_other_device(now)
         if self._want and self._ready() and not self.loading:
             self._start_wanted()
         minutes = self.settings.auto_refresh_minutes
@@ -591,7 +598,7 @@ class Engine:
 
         self.post(apply)
 
-    # -- pauses: own play, schedule, Steam gone ----------------------------------------------------
+    # -- pauses: own play, other device, schedule, Steam gone ----------------------------------------------------
     def _check_own_play(self, now: float) -> None:
         det = self._detector
         if not self.settings.pause_when_playing or play_detect.env_disabled() or not self.runners:
@@ -611,9 +618,69 @@ class Engine:
             self.log("You stopped playing: carrying on.")
         self._apply_pauses()
 
+    def _other_paused(self) -> set[str]:
+        """The functions that wait because a game runs on another device (v3.9.5)."""
+        s = self.settings
+        if not self._other_watch.active or not s.other_device_enabled or s.other_device_action != "pause":
+            return set()
+        return set(s.other_device_modes)
+
+    def _check_other_device(self, now: float) -> None:
+        if not self.settings.other_device_enabled or play_detect.env_disabled() or not self.runners:
+            self._other_next_check = 0.0
+            self._other_blind = ""
+            if self._other_watch.active:
+                self._other_watch.reset()
+                self._apply_pauses()
+            return
+        if self._other_busy or now < self._other_next_check:
+            return
+        self._other_next_check = now + self.settings.other_device_check_seconds
+        self._other_busy = True
+        s = dataclasses.replace(self.settings)
+        ours, ignored = set(self.slot_pool.active_appids()), set(s.pause_ignore)
+
+        def work() -> None:
+            try:
+                steam_id = (s.steam_id.strip() or str(card_farming.steamid_from_login_secure(s.free_steam_login_secure)
+                                                      or "") or detect_local_steam_id(find_steam_folder(s.steam_path)))
+                res = self._other_prober.probe(other_device.options_from(s), api_key=s.api_key, steam_id=steam_id,
+                                               sessionid=s.free_sessionid, login_secure=s.free_steam_login_secure,
+                                               ours=ours, ignored=ignored)
+            except Exception as exc:  # noqa: BLE001 - a failed look must not stop later ones
+                get_logger().log(LVL_WARN, "server", f"other device check failed: {exc.__class__.__name__}")
+                res = other_device.Result(states={src: other_device.ERROR for src in other_device.SOURCES})
+            self.post(lambda: self._other_answer(res))
+
+        threading.Thread(target=work, name="other-device", daemon=True).start()
+
+    def _other_answer(self, res: other_device.Result) -> None:
+        self._other_busy = False
+        s, t = self.settings, self.t
+        if not s.other_device_enabled or not self.runners:
+            return
+        blind = "" if res.answered or other_device.ERROR in res.states.values() else " · ".join(
+            f"{t('od_src_' + src)}: {t('od_state_' + res.states[src])}" for src in other_device.SOURCES
+            if src in res.states)
+        if blind and blind != self._other_blind:
+            self.log(t("od_blind", reason=blind))
+        self._other_blind = blind
+        action = self._other_watch.update(res, s.other_device_resume_minutes, s.other_device_error_minutes)
+        pausing = s.other_device_action == "pause"
+        if action == "pause":
+            known = {g.appid: g.name for g in self.games or []}
+            games = ", ".join(t("od_on", game=h.name or known.get(h.appid) or
+                                (f"App {h.appid}" if h.appid else t("od_nonsteam_game")),
+                                device=h.device or t("od_elsewhere")) for h in self._other_watch.hits)
+            self.log(t("od_paused" if pausing else "od_noticed", games=games))
+        elif action and pausing:
+            self.log(t("od_resumed") if action == "resume" else t("od_gave_up", minutes=s.other_device_error_minutes))
+        self._apply_pauses()
+
     def _apply_pauses(self) -> None:
+        other = self._other_paused()
         for mode, runner in self.runners.items():
-            want = self._steam_down or self._detector.paused or mode in self._schedule_paused
+            want = (self._steam_down or self._detector.paused or mode in other or mode in self._schedule_paused)
             if want and not runner.is_paused:
                 runner.pause()
             elif not want and runner.is_paused:
@@ -713,15 +780,6 @@ class Engine:
             except OSError as exc:
                 self.log(f"{self.t('remote_port_busy', port=s.ai_port)} ({exc})", LVL_WARN)
 
-    def pairing_url(self) -> Optional[str]:
-        """The link behind the QR code, None while the phone remote is off."""
-        addresses = remote_server.local_addresses()
-        if self._remote is None or not addresses:
-            return None
-        s, tls = self.settings, self._remote.tls if self._remote.encrypted else None
-        return remote_server.remote_url(addresses[0][0], s.remote_port, s.remote_token,
-                                        tls.fingerprint if tls else "", s.remote_pair_secret)
-
     # RemoteBridge – same answers as the window, so phone, AI and command line see no difference
     def _views(self):
         pt, ach = self.runners.get(PLAYTIME), self.runners.get(ACHIEVEMENTS)
@@ -787,9 +845,9 @@ class Engine:
                      "claimed_session": 0, "pause_reason": "", "pause_until": None},
             "active": active,
             "server": {"steam": self.steam, "steam_down": self._steam_down, "own_play": self._detector.paused,
+                       "other_device": sorted(self._other_paused() & set(self.runners)),
                        "schedule_paused": sorted(self._schedule_paused & set(self.runners)),
-                       "starting": list(self._want), "uptime": int(time.monotonic() - self._started),
-                       "pairing_url": None},
+                       "starting": list(self._want), "uptime": int(time.monotonic() - self._started)},
         }
 
     def remote_list(self, list_name: str, flt: str, query: str, offset: int, limit: int) -> dict:
@@ -899,6 +957,8 @@ def status_line(st: dict) -> str:
         parts.append("waiting for Steam")
     if srv.get("own_play"):
         parts.append("paused while you play")
+    if srv.get("other_device"):
+        parts.append("paused: you play on another device")
     if srv.get("schedule_paused"):
         parts.append("paused by schedule: " + ", ".join(srv["schedule_paused"]))
     return " · ".join(parts)

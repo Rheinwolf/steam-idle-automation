@@ -81,6 +81,7 @@ from .steamworks import SteamworksError, find_dll
 from .virtual_table import VirtualTable
 from .collections_window import CollectionsWindowMixin
 from .store_search_tab import StoreSearchTabMixin
+from .server_mode_ui import ServerModeMixin
 from .unlock_pacing_ui import UnlockPacingMixin
 from . import handoff, self_update
 from . import ai_server, autostart, catalog, ludusavi, save_browser, save_editor, stats_editor, unlock_pacing, tray, tray_panel, window_memory, card_farming, profile_features, collections_tidy, dialog_place, free_watch, other_device, play_detect, key_redeem, license_cleanup, mcp_setup, price_target, purchase_result, qrcodegen, refund_guard, remote_server, remote_tls, savegames, schedule, stats_dashboard, storage, updater, wheel_scope, wishlist
@@ -381,12 +382,12 @@ def apply_theme(root: tk.Tk) -> ttk.Style:
 # Fixed on purpose: a group never jumps to another column when something opens or closes.
 SETTINGS_COLUMNS = {
     1: [["group_account", "security_group", "group_run", "other_device_group", "schedule_group", "group_library", "group_extras", "pace_group", "editor_group",
-         "cache_group", "remote_group", "ai_group", "free_group_session", "free_group_pipeline"]],
-    2: [["group_account", "security_group", "group_run", "other_device_group", "schedule_group", "group_library", "remote_group", "ai_group"],
+         "cache_group", "remote_group", "ai_group", "cli_group", "free_group_session", "free_group_pipeline"]],
+    2: [["group_account", "security_group", "group_run", "other_device_group", "schedule_group", "group_library", "remote_group", "ai_group", "cli_group"],
         ["group_extras", "pace_group", "editor_group", "cache_group", "free_group_session", "free_group_pipeline"]],
     3: [["group_account", "security_group", "group_run", "other_device_group", "schedule_group"],
         ["group_library", "group_extras", "pace_group", "editor_group"],
-        ["cache_group", "remote_group", "ai_group", "free_group_session", "free_group_pipeline"]],
+        ["cache_group", "remote_group", "ai_group", "cli_group", "free_group_session", "free_group_pipeline"]],
 }
 
 
@@ -429,7 +430,7 @@ UPDATE_RECHECK_MS = 6 * 60 * 60 * 1000  # v3.6.8: look for a new version every 6
 UPDATE_PENDING_MS = 15 * 60 * 1000  # v3.9.3: new release, its update file is still being uploaded
 
 
-class App(StoreSearchTabMixin, CollectionsWindowMixin, UnlockPacingMixin):
+class App(StoreSearchTabMixin, CollectionsWindowMixin, UnlockPacingMixin, ServerModeMixin):
     _pt_random_seed: Optional[int] = None
     _ach_protected_retry: frozenset[int] = frozenset()  # titles the user sent back via "Retry protected"
 
@@ -607,6 +608,7 @@ class App(StoreSearchTabMixin, CollectionsWindowMixin, UnlockPacingMixin):
             self.root.after(300, self._remote_start)
         if self.settings.ai_enabled:
             self.root.after(400, self._ai_start)
+        self.root.after(600, self._control_begin)   # v3.9.8: command line
         self._autostart_begin()
 
     # -- layout --------------------------------------------------------------
@@ -1524,6 +1526,7 @@ class App(StoreSearchTabMixin, CollectionsWindowMixin, UnlockPacingMixin):
 
         self._build_remote_group(inner, 6)
         self._build_ai_group(inner)
+        self._build_cli_group(inner)
         self._build_editor_group(inner)
         self._build_pace_group(inner)
         self._build_cache_group(inner)
@@ -4598,6 +4601,7 @@ class App(StoreSearchTabMixin, CollectionsWindowMixin, UnlockPacingMixin):
         s.steam_library = self._steam_library_mode()
         self._editor_apply()
         self._pace_apply()
+        self._cli_apply()
         s.extra_appids = parse_excluded(self.vars["extra_appids"].get())
         s.steam_path = self.vars["steam_path"].get().strip()
         s.unlock_achievements = False
@@ -12997,6 +13001,7 @@ class App(StoreSearchTabMixin, CollectionsWindowMixin, UnlockPacingMixin):
             if getattr(self, "_tray_icon", None) is not None:
                 self._tray_icon.stop()
                 self._tray_icon = None
+            self._control_stop()
             self._remote_stop()
             self._ai_stop()
             self._dlog.remove_listener(self._on_dlog_entry)
@@ -13315,6 +13320,7 @@ class App(StoreSearchTabMixin, CollectionsWindowMixin, UnlockPacingMixin):
         s.steam_library = self._steam_library_mode()
         self._editor_apply()
         self._pace_apply()
+        self._cli_apply()
         try:
             s.auto_refresh_minutes = max(0, min(int(str(self.vars["auto_refresh_minutes"].get()).strip()), 1440))
         except (KeyError, ValueError):
