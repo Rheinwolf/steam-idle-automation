@@ -1,4 +1,4 @@
-"""v3.6.5: secrets sealed with the Windows login, one-time codes and finding a moved PC."""
+"""v3.6.5/v3.7.9: sealed secrets (sia1: AES-256-GCM, old dpapi1:), one-time codes and finding a moved PC."""
 
 import base64
 import json
@@ -38,7 +38,14 @@ class FakeVault:
         return bytes(b ^ 0x5A for b in blob[len(head):-1])
 
 
+def legacy(vault, plain):
+    """A dpapi1: value as v3.6.5–v3.7.8 wrote it."""
+    return "dpapi1:" + base64.b64encode(vault.protect(plain.encode("utf-8"))).decode("ascii")
+
+
 class SecretBoxTests(unittest.TestCase):
+    """v3.7.9: sia1: AES-256-GCM; dpapi1: of older versions still opens and is sealed again."""
+
     def setUp(self):
         self.vault = FakeVault()
         secret_box.set_backend(self.vault)
@@ -48,29 +55,57 @@ class SecretBoxTests(unittest.TestCase):
 
     def test_seal_and_open_round_trip_with_stable_ciphertext(self):
         sealed = secret_box.seal("ABCD2345")
-        self.assertTrue(sealed.startswith("dpapi1:"))
+        self.assertTrue(sealed.startswith("sia1:"))
         self.assertNotIn("ABCD2345", sealed)
+        self.assertEqual(len(base64.b64decode(sealed[5:])), 12 + len("ABCD2345") + 16)
         self.assertEqual(secret_box.seal("ABCD2345"), sealed)  # unchanged secret = same text in the file
         self.assertEqual(secret_box.open_value(sealed), ("ABCD2345", True))
         self.assertEqual(secret_box.seal(""), "")
         self.assertEqual(secret_box.seal(sealed), sealed)
 
-    def test_other_account_or_damage_gives_empty_value(self):
+    def test_other_key_or_damage_gives_empty_value(self):
+        from steam_idle import key_vault
         sealed = secret_box.seal("secret")
-        secret_box.set_backend(FakeVault(b"someone-else"))
-        self.assertEqual(secret_box.open_value(sealed), ("", False))
-        self.assertEqual(secret_box.open_value("dpapi1:!!not base64!!"), ("", False))
+        try:
+            key_vault.set_key_dir(Path(tempfile.mkdtemp()))  # another PC = another master key
+            secret_box.clear_cache()
+            self.assertEqual(secret_box.open_value(sealed), ("", False))
+        finally:
+            key_vault.set_key_dir(None)
+            secret_box.clear_cache()
+        self.assertEqual(secret_box.open_value(sealed), ("secret", True))
+        self.assertEqual(secret_box.open_value("sia1:!!not base64!!"), ("", False))
+        broken = sealed[:-4] + ("AAAA" if not sealed.endswith("AAAA") else "BBBB")
+        self.assertEqual(secret_box.open_value(broken), ("", False))
         self.assertEqual(secret_box.open_value("plain"), ("plain", True))
 
-    def test_without_vault_plain_text_stays(self):
-        secret_box.set_backend(None)
-        secret_box._backend_checked = True  # no automatic DPAPI, as on Linux/macOS
-        try:
+    def test_old_dpapi_value_opens_and_is_sealed_as_sia1(self):
+        old = legacy(self.vault, "K" * 32)
+        self.assertEqual(secret_box.open_value(old), ("K" * 32, True))
+        self.assertTrue(secret_box.has_plain({"api_key": old}))
+        new = secret_box.seal(old)
+        self.assertTrue(new.startswith("sia1:"))
+        self.assertEqual(secret_box.open_value(new), ("K" * 32, True))
+        secret_box.set_backend(FakeVault(b"someone-else"))
+        self.assertEqual(secret_box.open_value(old), ("", False))
+        self.assertEqual(secret_box.seal(old), old)  # what cannot be opened stays untouched
+        self.assertEqual(secret_box.open_value("dpapi1:!!not base64!!"), ("", False))
+
+    def test_without_key_plain_text_stays(self):
+        with unittest.mock.patch.object(secret_box, "_key", return_value=None):
             self.assertEqual(secret_box.seal("abc"), "abc")
             self.assertFalse(secret_box.has_plain({"api_key": "abc"}))
-            self.assertEqual(secret_box.open_value("dpapi1:QUJD"), ("", False))
-        finally:
-            secret_box._backend_checked = False
+            old = legacy(self.vault, "abc")
+            self.assertEqual(secret_box.seal(old), old)  # never turned into plain text
+            self.assertEqual(secret_box.open_value("sia1:QUJD"), ("", False))
+
+    def test_shared_vectors_open(self):
+        """Values sealed by the Dart app with the fixed key of the fixture open here."""
+        data = json.loads((ROOT / "tests" / "fixtures" / "shared" / "sia1_vectors.json").read_text(encoding="utf-8"))
+        key = base64.b64decode(data["key"])
+        for v in data["values"]:
+            self.assertEqual(secret_box.decrypt(v["sealed"], key), v["plain"])
+        self.assertTrue(secret_box.encrypt("x", key).startswith("sia1:"))
 
 
 class ConfigSealingTests(unittest.TestCase):
@@ -98,12 +133,23 @@ class ConfigSealingTests(unittest.TestCase):
         self.assertEqual((s.api_key, s.remote_token, s.remote_pair_secret), ("K" * 32, "ABCD2345", "s" * 43))
         disk = self._disk()
         for key in ("api_key", "remote_token", "remote_pair_secret"):
-            self.assertTrue(disk[key].startswith("dpapi1:"), key)
+            self.assertTrue(disk[key].startswith("sia1:"), key)
         self.assertEqual(disk["steam_id"], "7656")  # not a secret
         self.assertNotIn("ABCD2345", self.path.read_text(encoding="utf-8"))
         safe_store.forget(self.path)
         again = cfg.load_settings(self.path)  # "after a restart"
         self.assertEqual((again.remote_token, again.remote_pair_secret), ("ABCD2345", "s" * 43))
+
+    def test_old_dpapi_file_is_sealed_as_sia1_on_load(self):
+        self.path.write_text(json.dumps({"api_key": legacy(self.vault, "K" * 32),
+                                         "ai_key": legacy(self.vault, "sia_x")}), encoding="utf-8")
+        s = cfg.load_settings(self.path)
+        self.assertEqual((s.api_key, s.ai_key), ("K" * 32, "sia_x"))
+        disk = self._disk()
+        self.assertTrue(disk["api_key"].startswith("sia1:"))
+        self.assertTrue(disk["ai_key"].startswith("sia1:"))
+        safe_store.forget(self.path)
+        self.assertEqual(cfg.load_settings(self.path).api_key, "K" * 32)
 
     def test_saving_unchanged_secret_keeps_ciphertext_and_other_apps_change(self):
         self.path.write_text(json.dumps({"remote_token": "ABCD2345"}), encoding="utf-8")
@@ -237,12 +283,28 @@ class RealDpapiTests(unittest.TestCase):
     def setUp(self):
         secret_box.set_backend(None)
 
-    def test_round_trip_with_the_windows_vault(self):
-        self.assertTrue(secret_box.available())
-        sealed = secret_box.seal("ABCD2345-äöü")
-        self.assertTrue(sealed.startswith("dpapi1:"))
-        base64.b64decode(sealed[7:], validate=True)
-        self.assertEqual(secret_box.open_value(sealed), ("ABCD2345-äöü", True))
+    def test_old_dpapi_value_opens_with_the_windows_vault(self):
+        backend = secret_box.legacy_backend()
+        self.assertIsNotNone(backend)
+        old = legacy(backend, "ABCD2345-äöü")
+        self.assertEqual(secret_box.open_value(old), ("ABCD2345-äöü", True))
+
+    def test_master_key_is_guarded_by_dpapi(self):
+        from steam_idle import key_vault
+        try:
+            key_vault.set_key_dir(Path(tempfile.mkdtemp()))
+            secret_box.clear_cache()
+            sealed = secret_box.seal("ABCD2345-äöü")
+            self.assertTrue(sealed.startswith("sia1:"))
+            self.assertEqual(key_vault.vault_name(), "dpapi")
+            entry = json.loads(key_vault.key_file().read_text(encoding="utf-8"))
+            self.assertTrue(entry["key"].startswith("dpapi1:"))
+            key_vault.reset()  # "after a restart"
+            secret_box.clear_cache()
+            self.assertEqual(secret_box.open_value(sealed), ("ABCD2345-äöü", True))
+        finally:
+            key_vault.set_key_dir(None)
+            secret_box.clear_cache()
 
 
 import unittest.mock  # noqa: E402  (used above via unittest.mock.patch)

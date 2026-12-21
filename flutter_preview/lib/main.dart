@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'dart:isolate';
 import 'dart:math' as math;
 import 'dart:ui' show AppExitResponse;
 
@@ -13,7 +14,8 @@ import 'core/claim_window.dart';
 import 'core/cleanup.dart';
 import 'core/column_filter.dart';
 import 'core/config_store.dart';
-import 'core/credential_store.dart';
+import 'core/master_key.dart';
+import 'core/transfer_pack.dart';
 import 'core/cover_cache.dart';
 import 'core/debug_log.dart';
 import 'core/desktop_shell.dart';
@@ -2520,6 +2522,204 @@ class _PreviewShellState extends State<PreviewShell>
     _logs
       ..clear()
       ..addAll(DebugLogger.instance.visibleLines);
+  }
+
+  // ---- v3.7.9: encryption (AES-256-GCM, master key in the system vault) + transfer package ----
+
+  String _vaultLabel(String vault) => switch (vault) {
+        'dpapi' => tr('Windows-Anmeldung (DPAPI)'),
+        'keychain' => tr('macOS-Schlüsselbund'),
+        'secret-service' => tr('Secret Service (GNOME-Schlüsselbund / KWallet)'),
+        _ => tr('Schlüsseldatei'),
+      };
+
+  String get _transferDir => '$_dataDir${Platform.pathSeparator}transfer';
+
+  List<Widget> _securityWidgets(AppPalette p) {
+    final key = MasterKey.key();
+    final vault = MasterKey.vaultName;
+    var state = key != null
+        ? tr('🔒 Aktiv · Hauptschlüssel liegt in: {0}.', [_vaultLabel(vault)])
+        : tr('⚠ Der Hauptschlüssel lässt sich gerade nicht öffnen ({0}: {1}). Verschlüsselte Werte bleiben unangetastet; auf einem neuen PC ein Umzugspaket importieren.',
+            [_vaultLabel(vault), MasterKey.lastError]);
+    if (key != null && vault == 'file') {
+      state += ' ${tr('Kein System-Tresor gefunden: die Schlüsseldatei {0} ist nur für dein Benutzerkonto lesbar – sie ist nur so sicher wie dieses Konto.', [MasterKey.keyFile()])}';
+    }
+    final muted = TextStyle(color: p.muted, fontSize: 11.5, height: 1.35);
+    return [
+      const SizedBox(height: 12),
+      Text(tr('🔐 Verschlüsselung & Umzug'), style: TextStyle(color: p.text, fontSize: 13, fontWeight: FontWeight.w700)),
+      const SizedBox(height: 4),
+      Text(tr('Alle Geheimnisse (API-Keys, Handy-Kopplung, KI-Schlüssel, Steam-Anmeldung) liegen mit AES-256-GCM verschlüsselt. Nur der Hauptschlüssel liegt im Tresor deines Systems – im Alltag tippst du nie ein Passwort.'),
+          style: muted),
+      const SizedBox(height: 4),
+      Text(state, key: const ValueKey('security_state'), style: TextStyle(color: key != null ? p.success : p.warning, fontSize: 11.5)),
+      const SizedBox(height: 6),
+      Wrap(spacing: 8, runSpacing: 6, children: [
+        OutlinedButton.icon(
+          key: const ValueKey('transfer_export'),
+          onPressed: () => unawaited(_transferExport()),
+          style: OutlinedButton.styleFrom(foregroundColor: p.accent, side: BorderSide(color: p.cardBorder)),
+          icon: const Icon(Icons.inventory_2_rounded, size: 15),
+          label: Text(tr('Umzugspaket erstellen…'), style: const TextStyle(fontSize: 12)),
+        ),
+        OutlinedButton.icon(
+          key: const ValueKey('transfer_import'),
+          onPressed: () => unawaited(_transferImport()),
+          style: OutlinedButton.styleFrom(foregroundColor: p.accentSecondary, side: BorderSide(color: p.cardBorder)),
+          icon: const Icon(Icons.move_to_inbox_rounded, size: 15),
+          label: Text(tr('Umzugspaket importieren…'), style: const TextStyle(fontSize: 12)),
+        ),
+      ]),
+      const SizedBox(height: 4),
+      Text(tr('Für einen neuen PC oder ein anderes Windows-Konto: Das Paket enthält alle Geheimnisse (und das Zertifikat der Handy-Fernbedienung), geschützt mit einem Passwort deiner Wahl (Argon2id + AES-256-GCM). Datenordner wie gewohnt kopieren, dann dort das Paket importieren.'),
+          style: muted),
+    ];
+  }
+
+  /// Password dialog (twice for a new package); for an import also the file path.
+  Future<(String, String)?> _askTransferPassword({required bool confirm, String path = ''}) async {
+    final pw1 = TextEditingController(), pw2 = TextEditingController(), file = TextEditingController(text: path);
+    String problem = '';
+    final result = await showDialog<(String, String)>(
+      context: context,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setD) => AlertDialog(
+          title: Text(tr('Passwort des Umzugspakets')),
+          content: SizedBox(
+            width: 480,
+            child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(confirm
+                  ? tr('Wähle ein Passwort für das Paket (mindestens {0} Zeichen). Ohne dieses Passwort lässt sich das Paket nicht öffnen – niemand kann es wiederherstellen.',
+                      [TransferPack.minPassword])
+                  : tr('Passwort des Umzugspakets:')),
+              if (!confirm)
+                TextField(
+                  key: const ValueKey('transfer_file_field'),
+                  controller: file,
+                  decoration: InputDecoration(labelText: tr('Datei (kompletter Pfad)'), isDense: true),
+                ),
+              TextField(
+                key: const ValueKey('transfer_pw1'),
+                controller: pw1,
+                obscureText: true,
+                autofocus: true,
+                decoration: InputDecoration(labelText: tr('Passwort'), isDense: true),
+              ),
+              if (confirm)
+                TextField(
+                  key: const ValueKey('transfer_pw2'),
+                  controller: pw2,
+                  obscureText: true,
+                  decoration: InputDecoration(labelText: tr('Wiederholen'), isDense: true),
+                ),
+              if (problem.isNotEmpty)
+                Padding(padding: const EdgeInsets.only(top: 6), child: Text(problem, style: const TextStyle(color: Colors.redAccent))),
+            ]),
+          ),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(ctx), child: Text(tr('Abbrechen'))),
+            FilledButton(
+              key: const ValueKey('transfer_ok'),
+              onPressed: () {
+                if (confirm && pw1.text.length < TransferPack.minPassword) {
+                  setD(() => problem = tr('Bitte mindestens {0} Zeichen.', [TransferPack.minPassword]));
+                  return;
+                }
+                if (confirm && pw1.text != pw2.text) {
+                  setD(() => problem = tr('Die beiden Passwörter sind verschieden.'));
+                  return;
+                }
+                if (pw1.text.isEmpty || (!confirm && file.text.trim().isEmpty)) return;
+                Navigator.pop(ctx, (pw1.text, file.text.trim()));
+              },
+              child: const Text('OK'),
+            ),
+          ],
+        ),
+      ),
+    );
+    pw1.dispose();
+    pw2.dispose();
+    file.dispose();
+    return result;
+  }
+
+  Map<String, String> _transferSecretsNow() {
+    final (fileSecrets, _) = ConfigStore.readSecretsSync(_dataDir);
+    return {
+      ...fileSecrets,
+      'api_key': _apiKeyCtrl.text.trim(),
+      'itad_key': _itadKeyCtrl.text.trim(),
+      'remote_token': _remoteToken,
+      'remote_pair_secret': _remotePairSecret,
+      if (_freeSaveCookies) 'free_sessionid': _freeSessionIdCtrl.text.trim(),
+      if (_freeSaveCookies) 'free_steam_login_secure': _freeLoginSecureCtrl.text.trim(),
+    };
+  }
+
+  Future<void> _transferExport() async {
+    final content = TransferPack.buildContent(_transferSecretsNow(), _dataDir, 'flutter $kAppVersion');
+    if ((content['secrets'] as Map).isEmpty) {
+      _showToast(tr('Es gibt noch keine Geheimnisse zum Exportieren.'));
+      return;
+    }
+    final answer = await _askTransferPassword(confirm: true);
+    if (answer == null) return;
+    try {
+      final pack = await Isolate.run(() => TransferPack.seal(content, answer.$1));
+      final dir = Directory(_transferDir)..createSync(recursive: true);
+      final target = File('${dir.path}${Platform.pathSeparator}${TransferPack.defaultName()}');
+      await target.writeAsString(TransferPack.encodeFile(pack), flush: true);
+      final msg = tr('Umzugspaket gespeichert: {0} ({1} Geheimnisse).', [target.path, (content['secrets'] as Map).length]);
+      _addLog('📦 $msg');
+      _showToast(msg);
+      _openFolder(dir.path);
+    } catch (e) {
+      _showToast('$e');
+    }
+  }
+
+  Future<void> _transferImport() async {
+    var suggestion = '';
+    try {
+      final files = Directory(_transferDir).listSync().whereType<File>().where((f) => f.path.endsWith(TransferPack.suffix)).toList()
+        ..sort((a, b) => b.lastModifiedSync().compareTo(a.lastModifiedSync()));
+      if (files.isNotEmpty) suggestion = files.first.path;
+    } catch (_) {}
+    final answer = await _askTransferPassword(confirm: false, path: suggestion);
+    if (answer == null) return;
+    Map<String, dynamic> content;
+    try {
+      final raw = await File(answer.$2).readAsString();
+      final password = answer.$1;
+      content = await Isolate.run(() => TransferPack.open(jsonDecode(raw), password));
+    } on TransferError catch (e) {
+      _showToast(e.code == 'password' ? tr('Falsches Passwort (oder die Datei ist beschädigt).') : tr('Das ist kein lesbares Umzugspaket.'));
+      return;
+    } catch (_) {
+      _showToast(tr('Das ist kein lesbares Umzugspaket.'));
+      return;
+    }
+    final secrets = TransferPack.secretsOf(content);
+    final cookies = secrets.containsKey('free_sessionid') || secrets.containsKey('free_steam_login_secure');
+    setState(() {
+      if (secrets['api_key'] != null) _apiKeyCtrl.text = secrets['api_key']!;
+      if (secrets['itad_key'] != null) _itadKeyCtrl.text = secrets['itad_key']!;
+      if (secrets['remote_token'] != null) _remoteToken = secrets['remote_token']!;
+      if (secrets['remote_pair_secret'] != null) _remotePairSecret = secrets['remote_pair_secret']!;
+      if (secrets['free_sessionid'] != null) _freeSessionIdCtrl.text = secrets['free_sessionid']!;
+      if (secrets['free_steam_login_secure'] != null) _freeLoginSecureCtrl.text = secrets['free_steam_login_secure']!;
+      if (cookies) _freeSaveCookies = true;
+    });
+    final files = TransferPack.restoreFiles(content, _dataDir);
+    final ok = await ConfigStore.savePatch({...secrets, if (cookies) 'free_save_cookies': true});
+    var msg = tr('{0} Geheimnisse importiert und mit dem Hauptschlüssel dieses PCs verschlüsselt.', [secrets.length]);
+    if (files.isNotEmpty) {
+      msg += ' ${tr('Das Zertifikat der Handy-Fernbedienung wurde wiederhergestellt – Programm neu starten, damit sich das gekoppelte Handy wieder verbindet.')}';
+    }
+    _addLog('📥 $msg');
+    if (ok) _showToast(msg);
   }
 
   void _openFolder(String dirPath) {
@@ -10884,6 +11084,7 @@ class _PreviewShellState extends State<PreviewShell>
               tr('Aktueller Datenordner: {0}\nBeim Speichern mit anderem Speicherort werden config.json, Fortschritt, Free-Packages-Verlauf und Cache dorthin kopiert (die Originale bleiben erhalten). Gilt auch für die Python-App.', [dataDir]),
               style: TextStyle(color: p.muted, fontSize: 11.5, height: 1.35),
             ),
+            ..._securityWidgets(p),
           ]),
 
           // Card 4: Library & Filters
@@ -11318,7 +11519,7 @@ class _PreviewShellState extends State<PreviewShell>
               children: [
                 _miniToggleChip(p, tr('Cooldown-Früh-Probe aktiv'), _cooldownProbeEnabled, (v) => setState(() => _cooldownProbeEnabled = v)),
                 _miniToggleChip(p, tr('Endlos-Schleife (nach Cooldown nächste Pakete holen)'), _pipelineLoop, (v) => setState(() => _pipelineLoop = v)),
-                _miniToggleChip(p, CredentialStore.available ? tr('Steam-Anmeldung merken (verschlüsselt in der Windows-Anmeldeinformationsverwaltung)') : tr('Steam-Anmeldung in config.json merken'), _freeSaveCookies, (v) => setState(() => _freeSaveCookies = v)),
+                _miniToggleChip(p, tr('Steam-Anmeldung merken (wie alle Geheimnisse mit AES-256 verschlüsselt)'), _freeSaveCookies, (v) => setState(() => _freeSaveCookies = v)),
               ],
             ),
             const SizedBox(height: 10),

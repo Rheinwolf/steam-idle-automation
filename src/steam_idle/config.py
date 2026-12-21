@@ -639,15 +639,16 @@ def load_settings(path: Optional[Path] = None) -> Settings:
         safe_store.remember(target, asdict(settings))
         return settings
     plain = dict(data)
-    unreadable = secret_box.open_dict(plain)  # v3.6.5: secrets are sealed with the Windows login
+    unreadable = secret_box.open_dict(plain)  # v3.7.9: secrets are sealed as sia1: (AES-256-GCM)
     for key, value in plain.items():
         if hasattr(settings, key):
             setattr(settings, key, value)
     if unreadable:
         from .debug_log import dlog_warn
-        dlog_warn("config", "Encrypted settings could not be opened (other PC or Windows account?): "
-                            + ", ".join(unreadable))
-    _apply_credential_store(settings, data, target)
+        from . import key_vault
+        dlog_warn("config", "Encrypted settings could not be opened (other PC or account? import a transfer "
+                            "package): " + ", ".join(unreadable) + (f" – {key_vault.last_error()}"
+                                                                   if key_vault.last_error() else ""))
     _migrate_free_sort(settings, data)
     _migrate_free_window(settings, data)
     settings.pipeline_claim = True
@@ -774,6 +775,7 @@ def load_settings(path: Optional[Path] = None) -> Settings:
         except (OSError, safe_store.StoreError) as exc:
             from .debug_log import dlog_warn
             dlog_warn("config", f"Could not encrypt the secrets in {target.name}: {exc.__class__.__name__}")
+    _apply_credential_store(settings, data, target)
     return settings
 
 
@@ -813,53 +815,51 @@ def save_settings(settings: Settings, path: Optional[Path] = None) -> None:
     for key in ID_SET_KEYS:  # v3.6.0: AppID lists are sets – stored 0 to infinity
         if isinstance(ours.get(key), list):
             ours[key] = sorted({int(x) for x in ours[key]})
-    blank_cookies = False
-    if not settings.free_save_cookies:
-        # Keep Steam web cookies strictly in RAM unless the user explicitly opted into disk storage.
-        blank_cookies = True
-        if credstore.available() and credstore.load_cookies() != ("", ""):
-            credstore.clear_cookies()
-    elif credstore.save_cookies(settings.free_sessionid, settings.free_steam_login_secure):
-        # Windows: the cookies live in the Credential Manager, never in the file.
-        blank_cookies = True
+    # v3.7.9: remembered Steam login cookies are sealed as sia1: in the file like every other
+    # secret (no longer in the Windows Credential Manager); box off = strictly in RAM.
+    blank_cookies = not settings.free_save_cookies
     if blank_cookies:
+        if credstore.available() and credstore.load_cookies() != ("", ""):
+            credstore.clear_cookies()  # an entry left by v3.0.7–v3.7.8
         ours["free_sessionid"] = ""
         ours["free_steam_login_secure"] = ""
 
-    # v3.6.5: secrets as dpapi1:… (stable ciphertext per value, so unchanged ones merge as unchanged).
+    # Secrets as sia1:… (stable ciphertext per value, so unchanged ones merge as unchanged).
     secret_box.seal_dict(ours)
 
     def _never_cookies(merged: dict) -> dict:
-        secret_box.seal_dict(merged)  # also seals plain text another (older) app left on disk
         if blank_cookies:
             merged["free_sessionid"] = ""
             merged["free_steam_login_secure"] = ""
+        secret_box.seal_dict(merged)  # also seals plain text / dpapi1: another (older) app left on disk
         return merged
 
     safe_store.save_json_merged(target, ours, transform=_never_cookies)
 
 
 def _apply_credential_store(settings: Settings, data: dict, target: Path) -> None:
-    """Windows: fill the cookies from the Credential Manager; move plain-text
-    cookies left in an older ``config.json`` there and blank them in the file."""
+    """Up to v3.7.8 Windows kept the cookies in the Credential Manager. v3.7.9 moves them
+    into ``config.json`` (sealed as ``sia1:``, only with the box "remember" on) and
+    removes the old entry once the file holds them."""
     if not credstore.available():
         return
-    file_sid = str(data.get("free_sessionid") or "").strip()
-    file_sec = str(data.get("free_steam_login_secure") or "").strip()
-    if file_sid or file_sec:
-        if credstore.save_cookies(file_sid, file_sec):
-            data["free_sessionid"] = ""
-            data["free_steam_login_secure"] = ""
-            try:
-                _write_json(target, data)
-            except OSError as exc:  # cookies stay in the file until the next successful save
-                from .debug_log import dlog_warn
-                dlog_warn("config", f"Could not blank cookies in {target.name}: {exc.__class__.__name__}")
-        return
     sid, sec = credstore.load_cookies()
-    if sid or sec:
-        settings.free_sessionid = sid
-        settings.free_steam_login_secure = sec
+    if not sid and not sec:
+        return
+    if not settings.free_save_cookies:
+        credstore.clear_cookies()
+        return
+    if not (settings.free_sessionid or settings.free_steam_login_secure):
+        settings.free_sessionid, settings.free_steam_login_secure = sid, sec
+    if not secret_box.available():
+        return  # keep the old entry until the cookies can be sealed
+    try:
+        save_settings(settings, target)
+    except (OSError, safe_store.StoreError) as exc:
+        from .debug_log import dlog_warn
+        dlog_warn("config", f"Could not move the Steam login into {target.name}: {exc.__class__.__name__}")
+        return
+    credstore.clear_cookies()
 
 
 def load_done(path: Optional[Path] = None) -> set[int]:
