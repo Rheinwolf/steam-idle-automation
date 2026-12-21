@@ -232,6 +232,7 @@ Het programma spreekt **MCP** (Model Context Protocol), de open standaard die Cl
 | 1.2.6 | Flutter-programma op Linux en macOS, één Setup voor Linux (.run) en één voor macOS (.dmg) | ✅ |
 | 1.2.7 | Steam-aanmelding overleeft updates, aanmeldvenster sluiten laat de knop niet meer hangen | ✅ |
 | 1.2.8 | Steam-profielcontrole omvat weer de hele catalogus (aantallen eerst, 429 remt af) | ✅ |
+| 1.2.9 | Steams eigen steamclient64.dll is overal de standaard (game-DLL = debugoptie) | ✅ |
 
 ## Community
 

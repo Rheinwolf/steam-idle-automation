@@ -4,6 +4,11 @@
 
 Les deux programmes partagent un même numéro de version et sont publiés ensemble. Une version absente ici ne contient aucune modification de ce programme.
 
+## [1.2.9] – 2026-12-21
+
+Aucun changement propre – voir le [journal commun](CHANGELOG.md).
+- **Tests :** +1 (`tests/test_steamclient.py`)
+
 ## [1.2.8] – 2026-12-21
 
 Aucun changement propre – voir le [journal commun](CHANGELOG.md).

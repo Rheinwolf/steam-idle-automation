@@ -10,12 +10,15 @@ class SteamworksFinder {
   /// Returns the path to a valid 64-bit Steamworks library for this system
   /// (`steam_api64.dll` / `libsteam_api.so` / `libsteam_api.dylib`), or `null`.
   ///
-  /// #17: when no game ships one, Steam's own client library is used instead.
-  /// [mode] `steamclient` skips the search and always uses Steam's own library.
-  static Future<String?> findDll({String customSteamPath = '', String mode = 'auto'}) async {
-    if (mode == 'steamclient') return findSteamClient(customSteamPath: customSteamPath);
-    final found = await _findSteamApi(customSteamPath: customSteamPath);
-    return found ?? await findSteamClient(customSteamPath: customSteamPath);
+  /// [mode] `steamclient` (default): Steam's own client library; a game's library only when
+  /// Steam's own is missing. `game` (debug option): a game's library first, else Steam's own.
+  static Future<String?> findDll({String customSteamPath = '', String mode = 'steamclient'}) async {
+    if (mode == 'game') {
+      final found = await _findSteamApi(customSteamPath: customSteamPath);
+      return found ?? await findSteamClient(customSteamPath: customSteamPath);
+    }
+    final own = await findSteamClient(customSteamPath: customSteamPath);
+    return own ?? await _findSteamApi(customSteamPath: customSteamPath);
   }
 
   /// Steam's own 64-bit client library (`<Steam>\steamclient64.dll`, `linux64/steamclient.so`,

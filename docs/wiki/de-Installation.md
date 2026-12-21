@@ -36,7 +36,7 @@
 
 - Den **Steam-Client**, gestartet und angemeldet (für Spielzeit und Achievements).
 - Optional: einen **Steam-Web-API-Key** für exakte Cloud-Spielzeiten – siehe [Erste Schritte](de-Getting-Started).
-- Steams Bibliotheksdatei (`steam_api64.dll` / `libsteam_api.dylib` / `libsteam_api.so`) wird **automatisch** in deinen installierten Spielen gefunden. Fehlt sie, nimmt das Programm Steams eigene `steamclient64.dll`.
+- Das Programm nutzt **automatisch** Steams eigene `steamclient64.dll` (`steamclient.so` / `steamclient.dylib`) – es muss kein Spiel installiert sein. Die `steam_api64.dll` eines Spiels ist nur noch eine Debug-Option in den Einstellungen.
 
 ## Updates
 

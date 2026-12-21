@@ -36,7 +36,7 @@
 
 - **Steam istemcisi**, açık ve oturum açılmış (idle ve başarımlar için).
 - İsteğe bağlı: buluttaki kesin oyun süreleri için bir **Steam Web API anahtarı** – bkz. [Başlarken](tr-Getting-Started).
-- Steam'in kütüphane dosyası (`steam_api64.dll` / `libsteam_api.dylib` / `libsteam_api.so`) kurulu oyunlarınızda **otomatik** bulunur. Hiç bulunmazsa program Steam'in kendi `steamclient64.dll` dosyasını kullanır.
+- Program Steam'in kendi `steamclient64.dll` dosyasını (`steamclient.so` / `steamclient.dylib`) **otomatik olarak** kullanır – hiçbir oyunun kurulu olması gerekmez. Bir oyunun `steam_api64.dll` dosyası artık yalnızca ayarlardaki bir hata ayıklama seçeneğidir.
 
 ## Güncellemeler
 

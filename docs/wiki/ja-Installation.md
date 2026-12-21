@@ -36,7 +36,7 @@
 
 - 起動してログイン済みの **Steam クライアント**（アイドルと実績用）。
 - 任意：正確なクラウドのプレイ時間のための **Steam Web API キー**――[はじめに](ja-Getting-Started)を参照。
-- Steam のライブラリファイル（`steam_api64.dll` / `libsteam_api.dylib` / `libsteam_api.so`）はインストール済みのゲームから**自動的に**見つかります。見つからない場合は Steam 自身の `steamclient64.dll` を使います。
+- プログラムは Steam 自身の `steamclient64.dll`（`steamclient.so` / `steamclient.dylib`）を**自動的に**使います。ゲームをインストールしておく必要はありません。ゲームの `steam_api64.dll` は設定内のデバッグ用オプションにすぎません。
 
 ## アップデート
 

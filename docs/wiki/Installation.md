@@ -36,7 +36,7 @@ Open [Releases](https://github.com/Rheinwolf/steam-idle-automation/releases) and
 
 - The **Steam client**, running and logged in (for idling and achievements).
 - Optional: a **Steam Web API key** for exact cloud playtimes – see [Getting started](Getting-Started).
-- Steam's library file (`steam_api64.dll` / `libsteam_api.dylib` / `libsteam_api.so`) is found **automatically** in your installed games. If none is found, the program uses Steam's own `steamclient64.dll`.
+- The program uses Steam's own `steamclient64.dll` (`steamclient.so` / `steamclient.dylib`) **automatically** – no game has to be installed. A game's `steam_api64.dll` is only a debug option in Settings.
 
 ## Updates
 

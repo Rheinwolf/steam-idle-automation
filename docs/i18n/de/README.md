@@ -237,6 +237,7 @@ Das Programm spricht **MCP** (Model Context Protocol), den offenen Standard, den
 | 1.2.6 | Flutter-Programm auf Linux und macOS, je ein Setup für Linux (.run) und macOS (.dmg) | ✅ |
 | 1.2.7 | Steam-Anmeldung übersteht Updates, Login-Fenster schließen klemmt den Knopf nicht mehr | ✅ |
 | 1.2.8 | Steam-Profil-Prüfung umfasst wieder den ganzen Katalog (Zahlen zuerst, 429 bremst) | ✅ |
+| 1.2.9 | Steams eigene steamclient64.dll ist überall Standard (Spiel-DLL = Debug-Option) | ✅ |
 
 ## Community
 

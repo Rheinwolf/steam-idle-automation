@@ -89,7 +89,7 @@ class AppConfig {
     this.cardsCheckMinutes = 20,
     this.pauseWhenPlaying = true,
     this.pauseIgnore = const {},
-    this.steamLibrary = 'auto',
+    this.steamLibrary = 'steamclient',
     this.savegameDir = '',
     this.savegameKeep = 10,
     this.collectionsRules = const ['tag', 'playtime'],
@@ -272,7 +272,8 @@ class AppConfig {
   final bool pauseWhenPlaying;
   final Set<int> pauseIgnore;
 
-  /// #17: `auto` = a game's steam_api64.dll, else Steam's own steamclient64.dll; `steamclient` = always Steam's own.
+  /// #17: `steamclient` (default) = Steam's own steamclient64.dll; `game` = debug option: a game's
+  /// steam_api64.dll, else Steam's own. The old default `auto` is read as `steamclient`.
   final String steamLibrary;
 
   /// E: wishlist deal alarm – check every N hours (0 = off), report from this discount (%) or price.
@@ -651,7 +652,7 @@ class ConfigStore {
             cardsCheckMinutes: _toInt(raw['cards_check_minutes'], 20).clamp(5, 120),
             pauseWhenPlaying: raw['pause_when_playing'] != false,
             pauseIgnore: _parseIntList(raw['pause_ignore']).toSet(),
-            steamLibrary: raw['steam_library'] == 'steamclient' ? 'steamclient' : 'auto',
+            steamLibrary: raw['steam_library'] == 'game' ? 'game' : 'steamclient',
             savegameDir: '${raw['savegame_dir'] ?? ''}'.trim(),
             savegameKeep: _toInt(raw['savegame_keep'], 10).clamp(0, 999),
             collectionsRules: raw.containsKey('collections_rules')
