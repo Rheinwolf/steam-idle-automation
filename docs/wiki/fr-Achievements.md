@@ -42,3 +42,9 @@ Avec une clé API vous voyez *débloqués / total* pour chaque jeu immédiatemen
 **La vérification du profil Steam couvre de nouveau tout le catalogue (nombres d'abord, 429 ralentit)** (3.7.1): les jeux marqués *Succès Steam* dans la boutique sont vérifiés même si leur nombre exact est encore inconnu, et la vérification intègre tout le catalogue dès que les nombres sont là, sans attendre les détails de la boutique.
 
 **Potentiel de succès** (3.6.3) : l'onglet Succès indique aussi combien de succès vous auriez si chaque free package était activé et chaque succès débloqué (*Potentiel …* : vos succès, les free packages que vous n'avez pas encore, leurs succès, le total, ce qui reste ouvert et les free packages avec le plus de succès). Les applications déjà possédées ne comptent qu'une fois.
+
+## Éditeur de statistiques et de succès (3.8.0)
+
+Clic droit sur un jeu → *Modifier les statistiques (changer les valeurs) …* ouvre toutes les statistiques du jeu : nom, valeur actuelle, valeur par défaut et limites fixées par le jeu. Touchez une ligne, saisissez une nouvelle valeur (`1 000`, `1,5` et `1.5` fonctionnent) puis *Enregistrer*. Avant tout envoi à Steam, le programme vérifie les règles du jeu : sous le minimum, au-dessus du maximum ou plus bas qu'avant pour une statistique qui ne peut qu'augmenter est bloqué ; un saut plus grand que ce que le jeu autorise ou un très grand changement affiche un avertissement. 🔒 marque les statistiques protégées (seul le serveur du jeu peut les modifier), ⌀ les moyennes (lecture seule).
+
+Avant chaque enregistrement, les anciennes valeurs vont dans `stats_backups/<AppID>/` du dossier de données ; *Sauvegarde …* les remet. *Tout réinitialiser …* (à activer d'abord dans les réglages) remet chaque statistique à zéro, et si on le souhaite chaque succès – Steam ne peut pas l'annuler. Toutes les options sont dans *Réglages → Éditeur de statistiques et de succès* ; voir la [référence des réglages](fr-Settings-Reference).

@@ -9,6 +9,11 @@ Both programs share one version number and come in the same release. A version t
 No individual changes – see the [shared change log](CHANGELOG.md).
 - **Tests:** +18 (`tests/test_schedule.py`)
 
+## [3.8.0] – 2026-12-21
+
+No individual changes – see the [shared change log](CHANGELOG.md).
+- **Tests:** +18 (`tests/test_stats_editor.py`)
+
 ## [3.7.9] – 2026-12-21
 
 No individual changes – see the [shared change log](CHANGELOG.md).

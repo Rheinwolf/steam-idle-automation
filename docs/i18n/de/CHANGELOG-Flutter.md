@@ -9,6 +9,11 @@ Beide Programme haben eine gemeinsame Versionsnummer und kommen im selben Releas
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
 - **Tests:** +11 (`test/schedule_test.dart`)
 
+## [3.8.0] – 2026-12-21
+
+Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).
+- **Tests:** +8 (`flutter_preview/test/stats_editor_test.dart`)
+
 ## [3.7.9] – 2026-12-21
 
 Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGELOG.md).

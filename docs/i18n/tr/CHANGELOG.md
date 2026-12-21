@@ -16,6 +16,13 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - **İşlev başına:** izin verilen zamanın dışında ne olacağı – duraklat ve sonra devam et (önerilen), tamamen durdur ya da çalışmaya devam et ve yalnızca planı göster – ve işlevin zamanı başladığında kendiliğinden başlayıp başlamayacağı. Canlı durum, her işlev için şu an çalışıp çalışamayacağını ve bunun ne zaman değişeceğini gösterir; her geçiş günlüğe yazılır.
 - İki program da `config.json` içinde aynı anahtarları okur (`schedule_enabled`, `schedule_rules`, `schedule_modes`, `schedule_log`, `schedule_apply_parallel`): bir programda yapılan plan diğerinde de geçerlidir.
 
+## [3.8.0] – 2026-12-21
+
+### Eklendi – İstatistik ve başarım düzenleyici
+- **İstatistikleri SAM / SGI gibi düzenleme:** bir oyuna sağ tık → *İstatistikleri düzenle*. Oyunun her istatistiği (tam sayılar, ondalıklar, ortalamalar) değeri, varsayılanı ve sınırlarıyla listelenir. Yeni değerler oyunun kendi kurallarına göre denetlenir (min./maks., “yalnızca artabilir”, kayıt başına en büyük sıçrama) ve çok büyük değişiklikler kaydetmeden önce işaretlenir. Her kayıt geri yüklenebilen bir yedek oluşturur; isteğe bağlı *Her şeyi sıfırla* düğmesi (varsayılan olarak kapalı) tüm istatistikleri, istenirse başarımları da sıfırlar.
+- **Başarım penceresi genişletildi:** tümünü seç / tersine çevir / hiçbiri, istatistiklere giden bir düğme ve yeni seçenekler: açmadan veya kilitlemeden önce sor, küresel yüzdeleri yükle, açılışta filtre, korumalı başarımları yine de değiştir.
+- **Her ayrıntı ayarlanabilir:** yeni *İstatistik ve başarım düzenleyici* kartında 20 ayar (günlük anahtarlar artı *Gelişmiş*), hepsi `config.json` içinde saklanır. Hiçbir şey zorunlu değil – varsayılanlar yalnızca önerilen olarak işaretlidir.
+
 ## [3.7.9] – 2026-12-21
 
 ### Eklendi – Her sistemde AES-256 şifreleme + taşıma paketi

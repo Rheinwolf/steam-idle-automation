@@ -9,6 +9,11 @@
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
 - **Testler:** +11 (`test/schedule_test.dart`)
 
+## [3.8.0] – 2026-12-21
+
+Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.
+- **Testler:** +8 (`flutter_preview/test/stats_editor_test.dart`)
+
 ## [3.7.9] – 2026-12-21
 
 Kendine ait değişiklik yok – [ortak değişiklik günlüğüne](CHANGELOG.md) bakın.

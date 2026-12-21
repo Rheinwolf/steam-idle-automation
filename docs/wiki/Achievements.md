@@ -42,3 +42,9 @@ With an API key you see *unlocked / total* for every game at once, and games at 
 **Steam-profile check covers the whole catalog again (counts first, 429 slows down)** (3.7.1): games the store marks with *Steam Achievements* are checked even while their exact count is still unknown, and the check takes the whole catalog in as soon as the counts are in instead of waiting for the store details.
 
 **Achievement potential** (3.6.3): the Achievements tab now also shows how many achievements you could have with every free package redeemed and every achievement in it unlocked (*Potential …*: your achievements, the free packages you do not own yet, their achievements, the total, what is still open and the free packages with the most achievements). Apps you already own are counted once.
+
+## Stats & achievement editor (3.8.0)
+
+Right-click a game → *Edit stats (change values) …* opens every stat of the game: name, current value, default and the limits the game sets. Tap a row, type a new value (`1 000`, `1,5` and `1.5` all work) and press *Save*. Before anything goes to Steam the program checks the game's rules: below the minimum, above the maximum or lower than before for a stat that may only increase is blocked; a bigger jump than the game allows per save or a very large change shows a warning. 🔒 marks protected stats (only the game's server may change them), ⌀ average rates (read-only).
+
+Before every save the old values go into `stats_backups/<AppID>/` in the data folder; *Backup …* puts them back. *Reset everything …* (switch it on in the settings first) resets every stat, optionally every achievement too – Steam cannot undo that. Every option is in *Settings → Stats & achievement editor*; see the [settings reference](Settings-Reference).

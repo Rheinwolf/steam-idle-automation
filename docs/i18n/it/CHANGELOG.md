@@ -16,6 +16,13 @@ Steam Idle Automation è composto da due programmi indipendenti, ciascuno con il
 - **Per funzione:** cosa succede fuori dal tempo consentito – pausa e riprendi dopo (consigliato), ferma del tutto oppure continua e mostra solo il piano – e se la funzione parte da sola all'inizio della sua fascia. Uno stato dal vivo mostra per ogni funzione se ora può girare e quando cambia; ogni cambio finisce nel registro.
 - Entrambi i programmi leggono le stesse chiavi in `config.json` (`schedule_enabled`, `schedule_rules`, `schedule_modes`, `schedule_log`, `schedule_apply_parallel`): un piano fatto in uno vale anche nell'altro.
 
+## [3.8.0] – 2026-12-21
+
+### Aggiunto – Editor di statistiche e obiettivi
+- **Modificare le statistiche come con SAM / SGI:** clic destro su un gioco → *Modifica statistiche*. Ogni statistica del gioco (numeri interi, decimali, medie) è elencata con valore, valore predefinito e limiti. I nuovi valori vengono controllati secondo le regole del gioco (min./max., «può solo aumentare», salto massimo per salvataggio) e le modifiche molto grandi vengono segnalate prima del salvataggio. Ogni salvataggio crea un backup ripristinabile; un pulsante facoltativo *Azzera tutto* (spento di default) azzera tutte le statistiche e, se si vuole, anche gli obiettivi.
+- **Finestra degli obiettivi ampliata:** seleziona tutto / inverti / nessuno, un pulsante verso le statistiche e nuove opzioni: chiedi prima di sbloccare o bloccare, carica le percentuali globali, filtro all'apertura, modifica comunque gli obiettivi protetti.
+- **Tutto regolabile nel dettaglio:** 20 impostazioni nella nuova scheda *Editor di statistiche e obiettivi* (interruttori di tutti i giorni più *Avanzate*), tutte salvate in `config.json`. Niente è imposto: i valori predefiniti sono solo indicati come consigliati.
+
 ## [3.7.9] – 2026-12-21
 
 ### Aggiunto – Cifratura AES-256 su ogni sistema + pacchetto di trasloco

@@ -240,6 +240,7 @@ Le programme parle **MCP** (Model Context Protocol), le standard ouvert que comp
 | 3.7.7 | Gestion des caches en direct et juste, cache Free Packages avec tous les types | ✅ |
 | 3.7.8 | Installateur Windows d'aperçu pour chaque pull request (essayer avant la publication) | ✅ |
 | 3.7.9 | Chiffrement AES-256 de tous les secrets sur chaque système + paquet de transfert (Argon2id) | ✅ |
+| 3.8.0 | Éditeur de statistiques et de succès (modifier les valeurs comme SAM/SGI, sauvegardes, 20 options) | ✅ |
 | 3.8.1 | Plannings d'idle : quand chaque fonction peut tourner (règles, par fonction, période) | ✅ |
 
 ## Communauté

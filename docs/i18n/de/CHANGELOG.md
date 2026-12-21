@@ -16,6 +16,13 @@ Steam Idle Automation besteht aus zwei eigenständigen Programmen. Jedes hat sei
 - **Pro Funktion:** was außerhalb der erlaubten Zeit passiert – pausieren und später weiter (empfohlen), ganz stoppen oder weiterlaufen und nur den Plan zeigen – und ob die Funktion zu Beginn ihrer Zeit selbst startet. Ein Live-Status zeigt für jede Funktion, ob sie gerade darf und wann sich das ändert; jeder Wechsel steht im Protokoll.
 - Beide Programme lesen dieselben Schlüssel in `config.json` (`schedule_enabled`, `schedule_rules`, `schedule_modes`, `schedule_log`, `schedule_apply_parallel`) – ein Plan aus dem einen Programm gilt auch im anderen.
 
+## [3.8.0] – 2026-12-21
+
+### Neu – Statistik- & Achievement-Editor
+- **Statistiken bearbeiten wie mit SAM / SGI:** Rechtsklick auf ein Spiel → *Statistiken bearbeiten*. Jede Statistik des Spiels (Ganzzahlen, Kommazahlen, Durchschnittswerte) steht mit Wert, Standardwert und Grenzen in der Liste. Neue Werte werden gegen die Regeln des Spiels geprüft (Min./Max., „darf nur steigen“, größter Sprung pro Speichern), sehr große Änderungen werden vor dem Speichern markiert. Jedes Speichern legt eine Sicherung an, die sich wiederherstellen lässt; ein optionaler Knopf *Alles zurücksetzen* (standardmäßig aus) setzt alle Statistiken zurück, auf Wunsch auch die Achievements.
+- **Achievement-Fenster erweitert:** alle markieren / umkehren / keine, ein Knopf zu den Statistiken und neue Optionen: vor Freischalten/Sperren nachfragen, globale Prozente laden, Filter beim Öffnen, geschützte Achievements trotzdem ändern.
+- **Alles im Detail einstellbar:** 20 Einstellungen in der neuen Einstellungs-Karte *Statistik- & Achievement-Editor* (Alltags-Schalter plus *Erweitert*), alle in `config.json` gespeichert. Nichts ist vorgeschrieben – die Standardwerte sind nur als empfohlen markiert.
+
 ## [3.7.9] – 2026-12-21
 
 ### Neu – AES-256-Verschlüsselung auf jedem System + Umzugspaket

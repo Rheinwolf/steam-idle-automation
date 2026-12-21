@@ -42,3 +42,9 @@ Com chave de API você vê *desbloqueadas / total* de cada jogo na hora, e jogos
 **Verificação do perfil Steam volta a cobrir todo o catálogo (números primeiro, 429 desacelera)** (3.7.1): jogos com *Conquistas Steam* na loja são verificados mesmo sem o número exato, e a verificação inclui todo o catálogo assim que os números chegam, sem esperar os detalhes da loja.
 
 **Potencial de conquistas** (3.6.3): a aba Conquistas mostra também quantas conquistas você teria com todos os free packages resgatados e cada conquista desbloqueada (*Potencial …*: suas conquistas, os free packages que você ainda não tem, as conquistas deles, o total, o que falta e os free packages com mais conquistas). Apps que você já tem contam só uma vez.
+
+## Editor de estatísticas e conquistas (3.8.0)
+
+Clique direito em um jogo → *Editar estatísticas (alterar valores) …* abre todas as estatísticas do jogo: nome, valor atual, valor padrão e os limites definidos pelo jogo. Toque em uma linha, digite um novo valor (`1 000`, `1,5` e `1.5` funcionam) e pressione *Salvar*. Antes de enviar algo à Steam, o programa verifica as regras do jogo: abaixo do mínimo, acima do máximo ou menor que antes em uma estatística que só pode aumentar é bloqueado; um salto maior do que o jogo permite ou uma mudança muito grande mostra um aviso. 🔒 marca estatísticas protegidas (só o servidor do jogo pode alterá-las), ⌀ médias (somente leitura).
+
+Antes de cada salvamento os valores antigos vão para `stats_backups/<AppID>/` na pasta de dados; *Backup …* os traz de volta. *Redefinir tudo …* (ative antes nas configurações) redefine cada estatística e, se desejado, cada conquista – a Steam não pode desfazer isso. Todas as opções estão em *Configurações → Editor de estatísticas e conquistas*; veja a [referência de configurações](pt-BR-Settings-Reference).
