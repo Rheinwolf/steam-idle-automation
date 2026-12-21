@@ -18,7 +18,7 @@ from .. import card_farming as cf, config as cfg, key_redeem, license_cleanup as
 from ..freepackages import SteamWebSession, parse_subid_import
 from ..library import find_steam_folder, read_owned_package_ids
 from .common import DecimalBox, IntBox, ask, in_background, mnemonic_safe, plain, tell
-from .free_filters import CheckLine
+from .side_panel import CheckLine
 from .tables import Column, ListTable
 
 GREEN, GREY, AMBER, RED = "#4caf50", "#8a8a8a", "#e0a030", "#e5605a"

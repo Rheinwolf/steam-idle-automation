@@ -5,6 +5,7 @@ import contextlib
 import io
 import subprocess
 import sys
+import webbrowser
 from typing import Optional
 
 from PySide6.QtCore import QPoint, QRect, QRectF, Qt, QTimer, Signal
@@ -31,6 +32,7 @@ from .overview_page import OverviewPage
 from .settings_page import SettingsPage
 from .stats_page import StatsPage
 from .steam_login import SteamLogin
+from .store_page import StorePage
 
 THEMES = {"auto": Theme.AUTO, "light": Theme.LIGHT, "dark": Theme.DARK}
 
@@ -298,12 +300,14 @@ class MainWindow(FluentWindow):
 
         self.overview = OverviewPage(self)
         self.free = FreePage(self)
+        self.store = StorePage(self)
         self.stats = StatsPage(self)
         self.log = LogPage(self)
         self.look = LookSettingsPage(self)
         self.settings_page = SettingsPage(self, self.look)
         self.addSubInterface(self.overview, FIF.HOME, plain(tr("tab_dashboard")))
         self.addSubInterface(self.free, FIF.TAG, plain(tr("view_free")))
+        self.addSubInterface(self.store, FIF.SHOPPING_CART, plain(tr("ss_tab")))
         self.addSubInterface(self.stats, FIF.PIE_SINGLE, plain(tr("tab_stats")))
         self.addSubInterface(self.log, FIF.DOCUMENT, plain(tr("tab_log")))
         self.addSubInterface(self.settings_page, FIF.SETTING, plain(tr("tab_settings")), NavigationItemPosition.BOTTOM)
@@ -338,6 +342,10 @@ class MainWindow(FluentWindow):
     def open_settings(self, group: str) -> None:
         self.switchTo(self.settings_page)
         self.settings_page.open(group)
+
+    def open_achievements(self, appid: int, _name: str) -> None:
+        """The achievements of the own account on Steam's site."""
+        webbrowser.open(f"https://steamcommunity.com/my/stats/{appid}/achievements/")
 
     def games(self) -> list[Game]:
         engine = self.live.engine
@@ -384,10 +392,10 @@ class MainWindow(FluentWindow):
             rounded = sys.platform in ("win32", "darwin") and not (self.isMaximized() or self.isFullScreen())
             out.append((self.rect(), 8.0 if rounded else 0.0, True))
         page = self.stackedWidget.currentWidget()
-        if page in (self.overview, self.free) and page.isVisible():
+        if page in (self.overview, self.free, self.store) and page.isVisible():
             widgets = []
             if where in ("cards", "all"):
-                widgets += [(c, 3.0) for c in page.cards]
+                widgets += [(c, 3.0) for c in getattr(page, "cards", ())]
             if where in ("table", "all"):
                 widgets.append((page.table, 4.0))
             out += [(QRect(w.mapTo(self, QPoint(0, 0)), w.size()), r, False) for w, r in widgets]
@@ -396,7 +404,8 @@ class MainWindow(FluentWindow):
     def _scrolling(self) -> bool:
         return any(d.verticalSmoothScroll.fixedStepScrollEngine.stepsLeftQueue
                    for d in (self.overview.table.scrollDelagate, self.free.table.scrollDelagate,
-                             self.free.panel.scrollDelagate, self.stats.scrollDelagate, *self.settings_page.delegates()))
+                             self.free.panel.scrollDelagate, self.store.table.scrollDelagate,
+                             self.store.panel.scrollDelagate, self.stats.scrollDelagate, *self.settings_page.delegates()))
 
     def set_option(self, attr: str, value) -> None:
         setattr(self.settings, attr, value)
@@ -419,6 +428,7 @@ class MainWindow(FluentWindow):
                     "qt_scroll_accel", "qt_scroll_snap", "qt_scroll_rows"):
             self.overview.apply_look()
             self.free.apply_look()
+            self.store.apply_look()
             self.stats.apply_look()
             apply_scrolling(self.settings, self.look.scrollDelagate, self.look)
             self.settings_page.apply_look()

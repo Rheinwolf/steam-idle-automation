@@ -731,6 +731,8 @@ class Settings:
     qt_font_scale: int = 100                # text size in percent (80–150)
     qt_free_panel: bool = True              # Free Packages: the filter panel is open
     qt_free_open: list[str] = field(default_factory=lambda: ["presets", "types", "search"])   # its unfolded parts
+    qt_store_panel: bool = True             # Store search: the filter panel is open
+    qt_store_open: list[str] = field(default_factory=lambda: ["kinds", "price"])   # its unfolded parts
     qt_demo_rows: int = 0                   # extra test rows for the scroll test (0 = off, max 200000)
 
     @property

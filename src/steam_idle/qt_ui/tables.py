@@ -260,7 +260,8 @@ class ListTable(QWidget):
     shown = Signal()                    # another set of rows is visible
 
     def __init__(self, columns: Iterable[Column], key: Callable[[Any], Any], tr: Callable[..., str], parent=None, *,
-                 search: bool = True, multi: bool = False) -> None:
+                 search: bool = True, multi: bool = False, on_header: Optional[Callable[[int], None]] = None) -> None:
+        """``on_header``: the owner sorts by itself, e.g. because the list only shows a part of its hits."""
         super().__init__(parent)
         self.model = ListModel(columns, key, self)
         self._waiting: Optional[list] = None      # rows that arrived while the list was scrolling
@@ -282,9 +283,14 @@ class ListTable(QWidget):
                                         else QHeaderView.ResizeMode.Stretch)
             if col.width:
                 self.table.setColumnWidth(i, col.width)
-        header.setSortIndicatorClearable(True)     # third click: back to the original order
+        header.setSortIndicatorClearable(on_header is None)     # third click: back to the original order
         header.setSortIndicator(NO_SORT, Qt.SortOrder.AscendingOrder)
-        self.table.setSortingEnabled(True)
+        if on_header is None:
+            self.table.setSortingEnabled(True)
+        else:
+            header.setSectionsClickable(True)
+            header.setSortIndicatorShown(True)
+            header.sectionClicked.connect(on_header)
         self.table.doubleClicked.connect(lambda ix: self.activated.emit(ix.data(ROW_ROLE)))
         self.table.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
         self.table.customContextMenuRequested.connect(self._menu)
@@ -331,6 +337,16 @@ class ListTable(QWidget):
         self.model.keep = keep
         self.model.refresh()
         self.shown.emit()
+
+    def show_columns(self, wanted: Callable[[int], bool]) -> None:
+        """Hide the other columns; what was typed above them no longer counts."""
+        for i in range(len(self.model.columns)):
+            hide = not wanted(i)
+            self.table.setColumnHidden(i, hide)
+            if hide and self.search is not None and i in self.search.columns:
+                self.search.boxes[self.search.columns.index(i)].clear()
+        if self.search is not None:
+            QTimer.singleShot(0, self.search.place)
 
     def _searched(self) -> None:
         self.model.queries = {c: q for c, q in self.search.queries().items() if q.strip()} if self.search else {}

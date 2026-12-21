@@ -14,7 +14,7 @@ from PySide6.QtCore import QEvent, QObject, Qt, Signal
 from PySide6.QtWidgets import QWidget
 
 with contextlib.redirect_stdout(io.StringIO()):  # QFluentWidgets prints an advert on import
-    from qfluentwidgets import (DoubleSpinBox, InfoBar, MessageBox, MessageBoxBase, PlainTextEdit, SpinBox,
+    from qfluentwidgets import (DoubleSpinBox, InfoBar, LineEdit, MessageBox, MessageBoxBase, PlainTextEdit, SpinBox,
                                 SubtitleLabel)
 
 from ..config import Settings
@@ -153,6 +153,30 @@ class TextDialog(MessageBoxBase):
         self.viewLayout.addWidget(self.box)
         self.yesButton.setText(close)
         self.cancelButton.hide()
+
+
+class NameDialog(MessageBoxBase):
+    """Asks for one short text."""
+
+    def __init__(self, title: str, hint: str, parent, ok: str, cancel: str, value: str = "") -> None:
+        super().__init__(parent)
+        self.box = LineEdit(self)
+        self.box.setText(value)
+        self.box.setMaxLength(80)
+        self.box.setMinimumWidth(360)
+        self.box.setPlaceholderText(hint)
+        self.box.setAccessibleName(hint)
+        self.box.returnPressed.connect(lambda: self.yesButton.click())
+        self.box.textChanged.connect(lambda text: self.yesButton.setEnabled(bool(text.strip())))
+        self.yesButton.setEnabled(bool(value.strip()))
+        self.viewLayout.addWidget(SubtitleLabel(title, self))
+        self.viewLayout.addWidget(self.box)
+        self.yesButton.setText(ok)
+        self.cancelButton.setText(cancel)
+        self.box.setFocus()
+
+    def name(self) -> str:
+        return self.box.text().strip()
 
 
 def ask(win, text: str, title: str = "") -> bool:

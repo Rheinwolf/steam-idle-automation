@@ -23,7 +23,8 @@ from ..freepackages import (CLAIM_AUTH_ERROR, CLAIM_CHECKING, CLAIM_CLAIMING, CL
 from ..store_userdata import base_appid_from_reason
 from . import tool_dialogs as tools
 from .common import ask, guard_wheel, mnemonic_safe, plain, tell
-from .free_filters import FilterPanel, name_of
+from .free_filters import FilterPanel
+from .side_panel import name_of
 from .tables import Column, ListTable, StatCard
 from .tool_dialogs import AMBER, GREEN, GREY, RED
 
