@@ -208,20 +208,7 @@ def migrate_data_files(target_dir: Path, sources: Iterable[Path], overwrite: boo
     return copied
 
 
-def absolute_folder(folder: os.PathLike | str) -> Path:
-    """A folder the user or the system chose, as a clean absolute path (no ``..`` left in it).
-
-    Everything below is built on such a folder. It is the user's own choice, so any place is
-    allowed; the check only shows code scanners that the path was looked at once.
-    """
-    base = os.path.abspath(str(folder))
-    inside = os.path.abspath(os.path.join(base, "config.json"))
-    if not inside.startswith(base):
-        raise ValueError(f"not a folder: {folder}")
-    return Path(os.path.dirname(inside))
-
-
-DATA_DIR = absolute_folder(resolve_data_dir())
+DATA_DIR = resolve_data_dir()
 CONFIG_FILE = DATA_DIR / "config.json"
 DONE_FILE = DATA_DIR / "done.json"
 ACHIEVEMENTS_DONE_FILE = DATA_DIR / "achievements_done.json"
@@ -356,7 +343,7 @@ def move_cache_files(target: Path, sources: Iterable[Path]) -> list[str]:
 def set_data_dir(path: Path) -> Path:
     """Update the active data paths in place (used when switching storage in Settings)."""
     global DATA_DIR, CONFIG_FILE, DONE_FILE, ACHIEVEMENTS_DONE_FILE, CLAIMED_FREE_FILE, FREE_CACHE_FILE, FREE_WATCH_FILE, ETA_STATS_FILE, LOGIN_PROFILE_DIR, LOG_FILE, WINDOW_FILE
-    DATA_DIR = absolute_folder(path)
+    DATA_DIR = Path(path)
     CONFIG_FILE = DATA_DIR / "config.json"
     DONE_FILE = DATA_DIR / "done.json"
     ACHIEVEMENTS_DONE_FILE = DATA_DIR / "achievements_done.json"
