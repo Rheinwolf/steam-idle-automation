@@ -6,8 +6,8 @@
 On top a table: the platform on the left, on the right one box for the Setup and
 one for the Portable, each with links and a short description (v3.9.9; GitHub
 needs HTML for the tall platform cell). Below it the changes both programs share,
-then a section per program and for the phone app. A program without changes of its
-own just says "No individual changes"; lists of new tests stay in the change logs.
+then a section per program and for the phone app. New tests count as
+changes of that program; one without any just says "No individual changes".
 
 Mac and iPhone files are built after the release (mac-files.yml). Until then their
 boxes say "later"; ``--links`` turns them into links once the files are there.
@@ -72,9 +72,8 @@ def section(log: str, version: str) -> str:
 
 
 def own_changes(text: str) -> str:
-    """Without the "No individual changes" line and the test list; empty if nothing is left."""
-    lines = [line for line in text.splitlines()
-             if not line.startswith("No individual changes") and not re.match(r"[-*] \*\*Tests:\*\*", line)]
+    """Without the "No individual changes" line; new tests count as changes. Empty if nothing is left."""
+    lines = [line for line in text.splitlines() if not line.startswith("No individual changes")]
     return "\n".join(lines).strip()
 
 

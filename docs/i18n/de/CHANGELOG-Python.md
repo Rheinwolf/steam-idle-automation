@@ -220,7 +220,6 @@ Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGEL
 - **Packages für jedes Release:** der Workflow *Record a deployment* prüft jetzt auch, ob die Version ihr Package auf ghcr.io hat. Fehlt es, baut er es einmal aus dem Tag dieser Version und veröffentlicht es. Gefehlt hat nur 0.1.1, alle anderen Releases hatten schon eins.
 - **Deployments für jedes Release:** alle 111 Releases von 0.1.1 bis 3.5.7 sind jetzt als GitHub-Deployments mit Link auf ihre Release-Seite eingetragen.
 - **Tests:** +1 (`tests/test_release_workflow.py`)
-
 ## [3.5.8] – 2026-12-20
 
 ### Geändert – Windows-.exe-Dateien sehen für Microsoft Defender nicht mehr wie Schadsoftware aus
@@ -277,7 +276,6 @@ Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGEL
 - **Zwei Zählungen, jede einzeln an- und abschaltbar:** *Ganze Bibliothek* zählt jedes Achievement jedes Spiels, das du besitzt (wie bisher). *Wie das Steam-Profil* lässt die Spiele weg, auf deren Store-Seite "Steam is learning about this game" steht – Steam zählt sie in den Achievement- und Abgeschlossen-Zahlen des Profils nicht mit, deshalb zeigte das Profil weniger. Beide Schalter stehen in den Einstellungen neben *Natürlich freischalten*; *Warum zwei Zahlen?* erklärt es ausführlich.
 - **So findet die App es heraus:** Mehr als 100 Achievements oder Steam-Sammelkarten zählen immer; sonst wird die Store-Seite einmal gelesen (eine Seite alle 2 Sekunden, damit Steam nicht blockt) und in `profile_features_cache.json` gemerkt (von beiden Programmen gemeinsam genutzt).
 - **Tests:** 9 neue Tests (`test_profile_features.py`), insgesamt 579.
-
 ## [3.5.1] – 2026-12-20
 
 ### Neu – Kombiniertes Ziel: Kaufspiele nach Preis, alles andere nach Spielzeit
@@ -292,7 +290,6 @@ Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGEL
 - **Eine Fertig-Zeit für alles:** Ein neuer Streifen *Gesamt-Restzeit (alle Modi)* oben in der Übersicht sagt dir, wie lange es dauert, bis Free Packages alles geholt hat, alle Achievements freigeschaltet sind und jedes Spiel seine Ziel-Stunden erreicht hat. Die Modi laufen gleichzeitig, deshalb ist das nicht die Summe der drei ETAs, sondern der Moment, in dem der langsamste Modus fertig ist – der *Engpass*, der direkt neben dem Datum steht.
 - **Bewusst parallel gerechnet:** Geholte Spiele kommen im gemessenen Free-Packages-Tempo an, ein Spiel mit Achievements wird erst freigeschaltet und danach geidlet, Achievements und Playtime behalten ihre eigenen Grenzen und teilen sich Steams 32 Plätze. Dein Tagesrhythmus macht aus der Laufzeit ein echtes Datum. Läuft noch nichts, zeigt es eine Vorschau der angehakten Free-Packages-Schritte. Mit der Maus darüber siehst du die Rechnung Schritt für Schritt.
 - **Tests:** 13 neue Tests (`test_total_eta.py`, Testfälle gemeinsam mit dem Flutter-Programm), insgesamt 564.
-
 ## [3.4.9] – 2026-12-20
 
 ### Geändert – Die Einstellungsseite nutzt die Breite großer Bildschirme
@@ -441,7 +438,6 @@ Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGEL
 - **Neue Seite „Statistik“:** Titel, gespielt vs. nie gestartet, Gesamtspielzeit, Durchschnitt und Median pro gespieltem Spiel, ein Diagramm zur Verteilung der Spielzeit und deine meistgespielten Spiele. Achievements: freigeschaltet von gesamt, perfekte Spiele, angefangene Spiele und durchschnittlicher Fortschritt.
 - **Kontowert wie bei SteamDB:** Wert deiner Bibliothek zum Normalpreis, aktuellen Preis und Tiefstpreis aller Zeiten (IsThereAnyDeal-Schlüssel), Wert der nie gespielten Spiele, dein Gesamt-Preis pro Stunde, wie viele Spiele schon auf 0,00 €/h runden und zwei Listen: teuerste Stunden und Spiele fast bei 0,00 €/h. *Preise laden* holt Store-Preise ohne API-Key; eigene Preise gewinnen immer.
 - **Tests:** 6 neue Tests (`test_stats_dashboard.py`), insgesamt 396.
-
 ## [3.2.8] – 2026-12-19
 
 ### Sicherheit – Sicherere Updates und Handy-Fernbedienung
@@ -614,7 +610,6 @@ Keine eigenen Änderungen – siehe das [gemeinsame Änderungsprotokoll](CHANGEL
 - **macOS-Portable-ZIP:** `…-Python-Tkinter-macos-arm64-Portable.zip` enthält dieselbe ad-hoc signierte `SteamIdleAutomation.app` wie die `.dmg` plus eine kurze *First Launch*-Anleitung. Entpacken, ablegen wo du willst, starten (beim ersten Mal: Rechtsklick → *Öffnen*).
 - **Datenordner neben der AppImage:** Eine AppImage läuft aus einem temporären Ordner, der sich bei jedem Start ändert. Das Programm nimmt jetzt den Ordner, in dem die `.AppImage`-Datei liegt, als eigenen Ordner – *Datenordner → Neben dem Programm* und eine danebengelegte `libsteam_api.so` funktionieren also.
 - **In jedem Pull Request geprüft:** Ein neuer Check baut und testet die AppImage (x86_64 + ARM64) und das macOS-ZIP. 4 neue Tests (`test_portable_builds.py`).
-
 ## [3.0.3] – 2026-12-19
 
 ### Behoben – Free Packages: Steams echtes Limit und klare Fehlermeldungen
