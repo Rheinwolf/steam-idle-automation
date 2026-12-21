@@ -816,6 +816,8 @@ TEXTS = {
     "update_onefile_hint": "Deze portable .exe wordt een programmamap ernaast: {folder}. Latere updates gaan dan nog sneller; de oude .exe wordt gewist.",
     "update_applying": "Bijwerken naar v{version}…",
     "update_apply_failed": "De update kon niet worden toegepast – de huidige versie blijft zoals hij is.\n\n{error}",
+    "update_admin_hint": "Het programma is voor alle gebruikers geïnstalleerd. Windows vraagt daarom één keer of het wijzigingen mag aanbrengen – antwoord met “Ja”.",
+    "update_admin_declined": "Je hebt de vraag van Windows met “Nee” beantwoord. Er is niets gewijzigd en lopende spellen blijven draaien. Je kunt het altijd opnieuw proberen.",
     "update_restart_failed": "De nieuwe versie staat klaar maar kon niet worden gestart. Start hem zelf:\n{path}\n\n{error}",
     "update_done_log": "Bijgewerkt: v{old} → v{version}.",
     "update_games_kept": "{count} game(s) bleven draaien tijdens de update.",

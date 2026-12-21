@@ -816,6 +816,8 @@ TEXTS = {
     "update_onefile_hint": "このポータブル .exe は隣のプログラムフォルダーに変わります：{folder}。以降の更新はさらに速くなり、古い .exe は削除されます。",
     "update_applying": "v{version} に更新中…",
     "update_apply_failed": "更新を適用できませんでした – 現在のバージョンのままです。\n\n{error}",
+    "update_admin_hint": "このプログラムはすべてのユーザー用にインストールされています。そのため、Windows が変更を許可するかどうかを 1 回確認します。「はい」を選んでください。",
+    "update_admin_declined": "Windows の確認で「いいえ」が選ばれました。何も変更されておらず、実行中のゲームはそのまま続きます。いつでももう一度試せます。",
     "update_restart_failed": "新しいバージョンは配置されましたが起動しませんでした。手動で起動してください：\n{path}\n\n{error}",
     "update_done_log": "更新しました：v{old} → v{version}。",
     "update_games_kept": "更新中も実行を続けたゲーム：{count} 本。",

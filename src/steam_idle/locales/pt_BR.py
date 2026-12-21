@@ -816,6 +816,8 @@ TEXTS = {
     "update_onefile_hint": "Este .exe portátil vira uma pasta de programa ao lado dele: {folder}. As próximas atualizações ficam ainda mais rápidas; o .exe antigo é apagado.",
     "update_applying": "Atualizando para v{version}…",
     "update_apply_failed": "Não foi possível aplicar a atualização – a versão atual continua como está.\n\n{error}",
+    "update_admin_hint": "O programa está instalado para todos os usuários. Por isso, o Windows pergunta uma vez se ele pode fazer alterações – responda “Sim”.",
+    "update_admin_declined": "Você respondeu “Não” à pergunta do Windows. Nada foi alterado e os jogos em execução continuam. Você pode tentar de novo quando quiser.",
     "update_restart_failed": "A nova versão está no lugar, mas não pôde ser iniciada. Inicie-a você mesmo:\n{path}\n\n{error}",
     "update_done_log": "Atualizado: v{old} → v{version}.",
     "update_games_kept": "{count} jogo(s) continuaram rodando durante a atualização.",

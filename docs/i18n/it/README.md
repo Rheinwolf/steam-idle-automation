@@ -253,6 +253,7 @@ Il programma parla **MCP** (Model Context Protocol), lo standard aperto che capi
 | 1.4.7 | Scheda Salvataggi: cerca in tutta la libreria, modifica, fai il backup o apri i salvataggi con un clic; clic destro → Modifica salvataggio | ✅ |
 | 1.4.8 | Correzione: la rotella scorreva anche la finestra dietro una finestra di dialogo | ✅ |
 | 1.4.9 | Scheda Ricerca nello Store: tutto il catalogo Steam, filtri, preset, nascondi giochi posseduti | ✅ |
+| 1.5.0 | La finestra di aggiornamento mostra le modifiche comuni; aggiornamento con un clic per le installazioni per tutti gli utenti | ✅ |
 
 ## Comunità
 
