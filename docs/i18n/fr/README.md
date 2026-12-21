@@ -233,6 +233,7 @@ Le programme parle **MCP** (Model Context Protocol), le standard ouvert que comp
 | 1.2.7 | La connexion Steam survit aux mises à jour, fermer la fenêtre de connexion ne bloque plus le bouton | ✅ |
 | 1.2.8 | La vérification du profil Steam couvre de nouveau tout le catalogue (nombres d'abord, 429 ralentit) | ✅ |
 | 1.2.9 | Le steamclient64.dll de Steam est la valeur par défaut partout (DLL du jeu = option de débogage) | ✅ |
+| 1.3.0 | Chaque déploiement indique sa version, plus de trous | ✅ |
 
 ## Communauté
 

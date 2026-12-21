@@ -9,6 +9,12 @@ Steam Idle Automation se compose de deux programmes indépendants, chacun avec s
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [1.3.0] – 2026-12-21
+
+### Modifié – Chaque déploiement indique sa version
+- **Distinguables :** chaque entrée sous *Deployments* sur la page GitHub affiche maintenant son tag de version (p. ex. `v1.3.0`) et « Steam Idle Automation v1.3.0 » comme description, au lieu de toutes s'appeler « release » sur « main ».
+- **Plus de trous :** si un seul téléchargement ne peut pas être construit, la version est quand même enregistrée (marquée comme échouée) au lieu de manquer. v1.2.2 et v1.2.4, qui n'avaient pas de déploiement, ont été ajoutées après coup.
+
 ## [1.2.9] – 2026-12-21
 
 ### Modifié – le steamclient64.dll de Steam est désormais la valeur par défaut partout

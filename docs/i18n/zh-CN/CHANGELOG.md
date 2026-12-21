@@ -9,6 +9,12 @@ Steam Idle Automation 由两个独立程序组成，每个程序都有自己的�
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [1.3.0] – 2026-12-21
+
+### 变更 – 每个部署都显示自己的版本
+- **可区分：** GitHub 页面 *Deployments* 下的每一条现在都显示其发布标签（例如 `v1.3.0`）以及描述“Steam Idle Automation v1.3.0”，而不再全部显示为“main”上的“release”。
+- **不再缺漏：** 即使某个下载文件构建失败，该版本也会被记录（标记为失败），而不是缺失。原本没有部署的 v1.2.2 和 v1.2.4 已补上。
+
 ## [1.2.9] – 2026-12-21
 
 ### 更改 – 现在各处默认使用 Steam 自己的 steamclient64.dll

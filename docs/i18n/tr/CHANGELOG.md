@@ -9,6 +9,12 @@ Steam Idle Automation iki bağımsız programdan oluşur; her birinin kendi değ
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [1.3.0] – 2026-12-21
+
+### Değişti – Her dağıtım kendi sürümünü gösterir
+- **Ayırt edilebilir:** GitHub sayfasındaki *Deployments* altındaki her kayıt artık kendi sürüm etiketini (ör. `v1.3.0`) ve açıklama olarak "Steam Idle Automation v1.3.0" metnini gösteriyor; hepsi "main" üzerinde "release" diye görünmüyor.
+- **Boşluk yok:** tek bir indirme dosyası derlenemezse sürüm yine de kaydedilir (başarısız olarak işaretlenir), eksik kalmaz. Dağıtımı olmayan v1.2.2 ve v1.2.4 sonradan eklendi.
+
 ## [1.2.9] – 2026-12-21
 
 ### Değişti – Steam'in kendi steamclient64.dll dosyası artık her yerde varsayılan
