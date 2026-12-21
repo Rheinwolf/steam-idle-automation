@@ -67,6 +67,8 @@ import 'core/ach_potential.dart';
 import 'core/catalog.dart';
 import 'core/store_search.dart';
 import 'core/store_search_texts.dart';
+import 'core/unlock_pacing.dart';
+import 'unlock_pacing_card.dart';
 
 /// The one place for the app version (window, sidebar, debug log).
 const String kAppVersion = '3.9.3';
@@ -282,6 +284,7 @@ class _PreviewShellState extends State<PreviewShell>
   bool _achCountSteam = true;
   // v3.8.0: stats & achievement editor options (config.json keys, see kStatsEditorDefaults)
   Map<String, Object> _editorOpts = Map.of(kStatsEditorDefaults);
+  Map<String, Object> _paceOpts = Map.of(kPaceDefaults);
   bool _editorAdvanced = false;
   ProfileFeaturesCache? _profileCache;
   Map<int, String> _profileStatuses = {};
@@ -1518,8 +1521,11 @@ class _PreviewShellState extends State<PreviewShell>
   }
 
   void _onAchDone(int aid, int newly, int u, int t, double elapsedSec) {
-    _eta.recordAchGame(elapsedSec, unlocked: newly, delaySeconds: _userConfig.achievementsDelaySeconds);
-    unawaited(_eta.save(_userConfig.dataDirPath));
+    // Wanted pauses are no measurement for the manual mode.
+    if (!UnlockPacing.isActive(_userConfig.paceOptions)) {
+      _eta.recordAchGame(elapsedSec, unlocked: newly, delaySeconds: _userConfig.achievementsDelaySeconds);
+      unawaited(_eta.save(_userConfig.dataDirPath));
+    }
     if (!mounted) return;
     var name = 'App $aid';
     setState(() {
@@ -1529,7 +1535,9 @@ class _PreviewShellState extends State<PreviewShell>
           item.achUnlocked = u;
           if (t > 0) item.achTotal = t;
           final capped = _userConfig.achievementsMax > 0 && newly >= _userConfig.achievementsMax;
-          if (!capped) {
+          if (u < t && UnlockPacing.mayLeaveLocked(_userConfig.paceOptions)) {
+            _achFailedIds.add(aid); // left locked on purpose: enough for this run, but not finished
+          } else if (!capped) {
             item.achCheckedProtected = true;
             _achDoneIds.add(aid);
             if (_usingRealSteam) {
@@ -7190,6 +7198,7 @@ class _PreviewShellState extends State<PreviewShell>
           _achCountLibrary = userState.config.achCountLibrary;
           _achCountSteam = userState.config.achCountSteam;
           _editorOpts = Map.of(userState.config.editorOptions);
+          _paceOpts = Map.of(userState.config.paceOptions);
           _catalogCache = userState.config.catalogCache;
           _cacheDirCtrl.text = userState.config.cacheDir;
           _cacheStorage = userState.config.cacheStorage;
@@ -7830,9 +7839,14 @@ class _PreviewShellState extends State<PreviewShell>
     }
     if (_canRunNativeSteamworks && !_freeRunning && !confirmed) {
       final maxTxt = _userConfig.achievementsMax > 0 ? tr('max. {0} pro Spiel', [_userConfig.achievementsMax]) : tr('alle pro Spiel');
+      final pace = _userConfig.paceOptions;
+      final paceNote = UnlockPacing.isActive(pace)
+          ? '${paceT('pace_mode')} ${paceT('pace_mode_${pace['ach_pace_mode']}')}\n'
+              '${pacePreview(pace, maxCount: _userConfig.achievementsMax)}\n\n'
+          : '';
       final ok = await _confirm(
         title: tr('Achievements freischalten?'),
-        message: tr('Für jedes Spiel mit offenen Achievements werden diese freigeschaltet ({0} parallel, {1}, {2} s Pause).\n\nDas sieht man auf deinem Steam-Profil und es ist kaum rückgängig zu machen. Fortfahren?', [_achSlots, maxTxt, _userConfig.achievementsDelaySeconds.toStringAsFixed(1)]),
+        message: paceNote + tr('Für jedes Spiel mit offenen Achievements werden diese freigeschaltet ({0} parallel, {1}, {2} s Pause).\n\nDas sieht man auf deinem Steam-Profil und es ist kaum rückgängig zu machen. Fortfahren?', [_achSlots, maxTxt, _userConfig.achievementsDelaySeconds.toStringAsFixed(1)]),
         okLabel: tr('Ja, freischalten'),
         danger: true,
       );
@@ -8507,6 +8521,8 @@ class _PreviewShellState extends State<PreviewShell>
         achievementsDelay: _userConfig.achievementsDelaySeconds,
         achievementsDelayMax: _userConfig.achievementsDelayMaxSeconds,
         achievementsNatural: _userConfig.achievementsNatural,
+        pacing: UnlockPacing.isActive(_userConfig.paceOptions) ? UnlockPacing.encode(_userConfig.paceOptions) : '',
+        pacingKey: UnlockPacing.isFriend(_userConfig.paceOptions) ? _userConfig.apiKey : '',
         onAchProgress: _onAchProgress,
         onAchDone: _onAchDone,
       );
@@ -12278,6 +12294,7 @@ class _PreviewShellState extends State<PreviewShell>
       'ach_count_library': _achCountLibrary,
       'ach_count_steam': _achCountSteam,
       ...StatsEditor.normalizeOptions(_editorOpts),
+      ...UnlockPacing.normalize(_paceOpts),
       'catalog_cache': _catalogCache,
       'achievements_order': _achOrder,
       'playtime_order': _ptOrder,
@@ -15213,6 +15230,16 @@ class _PreviewShellState extends State<PreviewShell>
           _editorSettingsCard(p),
           // Card 9 (v3.8.1): idle schedules
           _scheduleSettingsCard(p),
+          // Card 10 (v3.9.7): unlock pace like a real playthrough
+          _settingsCard(p, '🎯 ${paceT('pace_group')}', [
+            UnlockPacingCard(
+              palette: p,
+              options: _paceOpts,
+              onChanged: (o) => setState(() => _paceOpts = o),
+              apiKey: () => _apiKeyCtrl.text.trim(),
+              maxCount: int.tryParse(_achMaxCtrl.text.trim()) ?? 0,
+            ),
+          ]),
           ]),
         ],
       ),

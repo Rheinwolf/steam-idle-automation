@@ -7,6 +7,7 @@ import 'config_store.dart';
 import 'l10n.dart';
 import 'price_target.dart';
 import 'safe_store.dart';
+import 'unlock_pacing.dart';
 
 /// Result shown on an ETA card. [details] explains every stage (hover tooltip).
 class EtaResult {
@@ -575,6 +576,10 @@ class EtaEngine {
     );
   }
 
+  /// v3.9.7: with an unlock pace the wanted pauses decide, not the measured ones.
+  static double _pacedGameSeconds(double open, int total, double perGame, AppConfig cfg) => math.max(
+      4.0, perGame + UnlockPacing.estimateSeconds(open.round(), total, cfg.paceOptions, cfg.achievementsMax));
+
   EtaResult estimateAchievements(List<PreviewGame> games, AppConfig cfg, int parallel,
       {bool running = false, FreeInflow? inflow}) {
     final open = games
@@ -590,6 +595,7 @@ class EtaEngine {
     double gameSec(PreviewGame g) {
       final rem = g.achTotal > 0 ? math.max(1, g.achTotal - g.achUnlocked).toDouble() : avgUnknown;
       final capped = cfg.achievementsMax > 0 ? math.min(rem, cfg.achievementsMax.toDouble()) : rem;
+      if (UnlockPacing.isActive(cfg.paceOptions)) return _pacedGameSeconds(rem, g.achTotal, perGame, cfg);
       return math.max(4.0, perGame + capped * perAch);
     }
 
@@ -892,13 +898,15 @@ class EtaEngine {
     final perAch = perAchBase + (cfg.achievementsNatural ? math.max(0.0, cfg.achievementsDelayMaxSeconds) / 2 : 0.0);
     final known = [for (final g in games) if (g.achTotal > g.achUnlocked) math.max(1, g.achTotal - g.achUnlocked)];
     final avgUnknown = known.isEmpty ? 12.0 : known.reduce((a, b) => a + b) / known.length;
-    double secFor(double rem) {
+    double secFor(double rem, [int total = 0]) {
+      if (UnlockPacing.isActive(cfg.paceOptions)) return _pacedGameSeconds(rem, total, perGame, cfg);
       final capped = cfg.achievementsMax > 0 ? math.min(rem, cfg.achievementsMax.toDouble()) : rem;
       return math.max(4.0, perGame + capped * perAch);
     }
 
     final pending = [
-      for (final g in open) secFor(g.achTotal > 0 ? math.max(1, g.achTotal - g.achUnlocked).toDouble() : avgUnknown)
+      for (final g in open)
+        secFor(g.achTotal > 0 ? math.max(1, g.achTotal - g.achUnlocked).toDouble() : avgUnknown, g.achTotal)
     ];
     final avgNew = inflow?.avgAchievements ?? avgUnknown;
     return ModeLoad(
