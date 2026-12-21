@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:steam_idle_preview/core/readable_json.dart';
 import 'package:steam_idle_preview/core/safe_store.dart';
+import 'package:steam_idle_preview/core/cache_store.dart';
 
 void main() {
   test('free cache JSON: one item per line, same layout as Python', () {
@@ -62,6 +63,7 @@ void main() {
       expect(File(a).readAsStringSync(), want);
       expect(File(b).readAsStringSync(), want);
     } finally {
+      CacheStore.closeAll(); // v3.7.5: Windows keeps an open steam_cache.db
       await dir.delete(recursive: true);
     }
   });

@@ -91,6 +91,7 @@ void main() {
       expect(await CollectionsTidy.listBackups(tmp.path), [bak]);
       expect(await CollectionsTidy.restore(bak, folder), 3);
     } finally {
+      CacheStore.closeAll(); // v3.7.5: Windows keeps an open steam_cache.db
       await tmp.delete(recursive: true);
     }
   });
@@ -116,8 +117,10 @@ void main() {
       expect(await CollectionsTidy.mainTags([10], tmp2.path, 'english', get: (u) async => throw const SocketException('x')), isEmpty);
       final cache = CacheStore.load(CacheDir.file(tmp2.path, CollectionsTidy.tagsCache))!;
       expect(cache['apps'], isEmpty);
+      CacheStore.closeAll(); // v3.7.5: Windows keeps an open steam_cache.db
       await tmp2.delete(recursive: true);
     } finally {
+      CacheStore.closeAll(); // v3.7.5: Windows keeps an open steam_cache.db
       await tmp.delete(recursive: true);
     }
   });

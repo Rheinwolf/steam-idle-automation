@@ -3,6 +3,7 @@ import 'package:steam_idle_preview/core/updater.dart';
 import 'package:steam_idle_preview/main.dart' show kAppVersion;
 
 import 'dart:io';
+import 'package:steam_idle_preview/core/cache_store.dart';
 
 const _body = '''Both editions in one release.
 
@@ -86,6 +87,7 @@ void main() {
     expect(AppUpdater.isInstalledCopy(dir.path), isFalse);
     File('${dir.path}${Platform.pathSeparator}unins000.exe').writeAsStringSync('');
     expect(AppUpdater.isInstalledCopy(dir.path), isTrue);
+    CacheStore.closeAll(); // v3.7.5: Windows keeps an open steam_cache.db
     dir.deleteSync(recursive: true);
   });
 

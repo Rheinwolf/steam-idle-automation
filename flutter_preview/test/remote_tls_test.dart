@@ -6,6 +6,7 @@ import 'package:crypto/crypto.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:steam_idle_preview/core/remote_server.dart';
 import 'package:steam_idle_preview/core/remote_tls.dart';
+import 'package:steam_idle_preview/core/cache_store.dart';
 
 class _Bridge implements RemoteBridge {
   @override
@@ -40,6 +41,7 @@ void main() {
       // A second certificate has another key and fingerprint.
       expect(RemoteCertStore(dir).create().fingerprint, isNot(info.fingerprint));
     } finally {
+      CacheStore.closeAll(); // v3.7.5: Windows keeps an open steam_cache.db
       dir.deleteSync(recursive: true);
     }
   });
@@ -79,6 +81,7 @@ void main() {
 
     tearDown(() async {
       await server.stop();
+      CacheStore.closeAll(); // v3.7.5: Windows keeps an open steam_cache.db
       dir.deleteSync(recursive: true);
     });
 

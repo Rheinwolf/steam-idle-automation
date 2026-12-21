@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:steam_idle_preview/core/config_store.dart';
 import 'package:steam_idle_preview/core/license_cleanup.dart';
+import 'package:steam_idle_preview/core/cache_store.dart';
 
 const _page = '''
 <script>g_sessionID = "abcdef0123456789abcdef01";</script>
@@ -100,6 +101,7 @@ void main() {
       await LicenseCleanup.applyKinds(LicenseCleanup.parsePage(_page), tmp.path, get: get, now: 2000);
       expect(calls, 1);
     } finally {
+      CacheStore.closeAll(); // v3.7.5: Windows keeps an open steam_cache.db
       await tmp.delete(recursive: true);
     }
   });

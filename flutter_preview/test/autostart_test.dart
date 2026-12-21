@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:steam_idle_preview/core/autostart.dart';
+import 'package:steam_idle_preview/core/cache_store.dart';
 
 void main() {
   test('command prefers the portable launcher, then AppImage, then this exe', () {
@@ -46,6 +47,7 @@ void main() {
       File('${dir.path}/resume.json').writeAsStringSync('{nope');
       expect(await Autostart.resumeModes(dir.path), isEmpty);
     } finally {
+      CacheStore.closeAll(); // v3.7.5: Windows keeps an open steam_cache.db
       await dir.delete(recursive: true);
     }
   });
@@ -69,6 +71,7 @@ void main() {
       expect(await Autostart.setEnabled(false, env: env), isNull);
       expect(await Autostart.isEnabled(env: env), isFalse);
     } finally {
+      CacheStore.closeAll(); // v3.7.5: Windows keeps an open steam_cache.db
       await dir.delete(recursive: true);
     }
   });

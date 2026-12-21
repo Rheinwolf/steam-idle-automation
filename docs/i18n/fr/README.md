@@ -235,6 +235,7 @@ Le programme parle **MCP** (Model Context Protocol), le standard ouvert que comp
 | 3.7.2 | Le steamclient64.dll de Steam est la valeur par défaut partout (DLL du jeu = option de débogage) | ✅ |
 | 3.7.3 | Chaque déploiement indique sa version, plus de trous | ✅ |
 | 3.7.4 | Tous les caches dans un seul fichier SQLite (steam_cache.db), gestion des caches dans les paramètres | ✅ |
+| 3.7.5 | Version Windows complète de la 3.7.4 (tests Flutter aussi sous Windows) | ✅ |
 
 ## Communauté
 

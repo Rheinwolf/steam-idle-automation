@@ -19,6 +19,7 @@ void main() {
   tearDown(() {
     CacheStore.closeAll();
     CacheStore.setMemoryOnly(false);
+    CacheStore.closeAll(); // v3.7.5: Windows keeps an open steam_cache.db
     dir.deleteSync(recursive: true);
   });
 

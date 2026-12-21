@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:steam_idle_preview/core/ach_schema.dart';
 import 'package:steam_idle_preview/core/refund_guard.dart';
 import 'package:steam_idle_preview/models.dart';
+import 'package:steam_idle_preview/core/cache_store.dart';
 
 /// Minimal binary-KV writer (0 = subtree, 1 = string, 2 = int32, 8 = end).
 List<int> _kv(Map<String, Object> m) {
@@ -88,6 +89,7 @@ void main() {
       expect(counts, {440: 2});
       expect(AchSchema.readProtectedSync(tmp, 440), contains('ACH_SERVER'));
     } finally {
+      CacheStore.closeAll(); // v3.7.5: Windows keeps an open steam_cache.db
       tmp.deleteSync(recursive: true);
     }
   });

@@ -9,6 +9,11 @@ Steam Idle Automation se compose de deux programmes indépendants, chacun avec s
 - 🐍 [Steam Idle Automation (Python/Tkinter)](CHANGELOG-Python.md)
 - 🎯 [Steam Idle Automation (Flutter/Dart)](CHANGELOG-Flutter.md)
 
+## [3.7.5] – 2026-12-21
+
+### Corrigé – Les téléchargements Windows de 3.7.4 sont de nouveau complets
+- **Version Windows complète :** la 3.7.4 est sortie sans l’installateur Windows ni l’app Flutter pour Windows, car les tests Flutter sous Windows ne pouvaient pas supprimer leurs dossiers temporaires tant que `steam_cache.db` restait ouvert (Windows verrouille les fichiers ouverts). Les tests ferment désormais la base d’abord, et chaque pull request lance aussi les tests Flutter sous Windows, pour le repérer avant une version. Les programmes eux-mêmes ne changent pas : la 3.7.5 est la 3.7.4 avec tous les téléchargements.
+
 ## [3.7.4] – 2026-12-21
 
 ### Ajouté – Tous les caches dans un seul fichier SQLite, gérés dans les paramètres

@@ -7,6 +7,7 @@ import 'package:steam_idle_preview/core/eta.dart';
 import 'package:steam_idle_preview/core/price_target.dart';
 import 'package:steam_idle_preview/core/run_control.dart';
 import 'package:steam_idle_preview/models.dart';
+import 'package:steam_idle_preview/core/cache_store.dart';
 
 PreviewGame _g(int id, double hours) => PreviewGame(
     appid: id, name: 'G$id', playtimeMinutes: hours * 60, targetMinutes: 0, achUnlocked: 0, achTotal: -1);
@@ -78,6 +79,7 @@ void main() {
     final again = await PriceTarget.refreshPrices([10, 11], dir.path, source: 'regular', fetch: fetch, now: 2000);
     expect(calls, n);
     expect(again[10]!.lowestCents, 89);
+    CacheStore.closeAll(); // v3.7.5: Windows keeps an open steam_cache.db
     await dir.delete(recursive: true);
   });
 

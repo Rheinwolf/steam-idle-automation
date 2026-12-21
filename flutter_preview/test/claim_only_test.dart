@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:steam_idle_preview/core/config_store.dart';
 import 'package:steam_idle_preview/core/safe_store.dart';
+import 'package:steam_idle_preview/core/cache_store.dart';
 
 void main() {
   test('defaults are claim only', () {
@@ -29,6 +30,7 @@ void main() {
       expect(st.config.pipelinePlaytime, isFalse);
       expect(st.config.pipelineLoop, isFalse);
     } finally {
+      CacheStore.closeAll(); // v3.7.5: Windows keeps an open steam_cache.db
       await tmp.delete(recursive: true);
     }
   });

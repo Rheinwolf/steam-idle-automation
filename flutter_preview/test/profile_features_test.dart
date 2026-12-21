@@ -61,6 +61,7 @@ void main() {
     CacheStore.delete(path);
     File(path).writeAsStringSync('{"apps": {"7": {"status": "limited", "checked_at": 1797727779.5}}}');
     expect(ProfileFeaturesCache.load(path).peek(7), kPfLimited);
+    CacheStore.closeAll(); // v3.7.5: Windows keeps an open steam_cache.db
     dir.deleteSync(recursive: true);
   });
 
@@ -98,6 +99,7 @@ void main() {
       cache.save();
       expect(CacheStore.exists(path), isFalse);
     } finally {
+      CacheStore.closeAll(); // v3.7.5: Windows keeps an open steam_cache.db
       dir.deleteSync(recursive: true);
     }
   });
